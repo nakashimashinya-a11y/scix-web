@@ -297,6 +297,7 @@
 <p><span>毎朝の頁 02</span><a href="https://www.scix.co.jp/research/flash#outlook">管区を並べて見る｜需給調整市場</a></p>
 <dl>
 <dt><a href="https://www.scix.co.jp/research/flash#grid">商品 × 管区のます目</a></dt><dd>自分の管区は、ほかより高い側か、低い側か。最新の1日・直近7日の平均・あすの見通し・これから1週間の見通しを切り替えます。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#chart">図の読み方</a>・<a href="https://www.scix.co.jp/column-balancing-stats-quantity#area">エリアで値段が違う訳</a></span></dd>
+<dt>「幅も見る」の図</dt><dd>ます目を見通しに切り替えた時に出ます。選んだ商品の見通し（点）と幅（縦の線）を、全国と9つの管区で並べた図。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#chart">図の読み方</a></span></dd>
 <dt>管区ごとの推移と見通し</dt><dd>選んだ商品の、9つの管区の小さな図。実際の線、全国の線、前の日の時点の見通し、これからの見通しと幅。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#chart">図の読み方</a></span></dd>
 <dt><a href="https://www.scix.co.jp/research/flash#area-pick">選んだ管区をくわしく</a></dt><dd>商品ごとの札。あすと、これから1週間の値と幅、理由（水準・幅）、気をつける予定。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#why">「理由」の読み方</a></span></dd>
 <dt>管区の違いのもと：約定率</dt><dd>札が落ちやすい管区と時間。通った割合です。受け取りは 値段 × 通った割合。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats#k1">入口の1番</a></span></dd>
@@ -325,7 +326,7 @@
 <div>
 <p><span>毎朝の頁 05</span><a href="https://www.scix.co.jp/research/flash#schedule">これからの予定と、見通しの材料</a></p>
 <dl>
-<dt>決まっている予定</dt><dd>これから3か月の年表。必要量の表が替わる日、ルールの変わり目、祝日、入札の日程。必要量の表は、前の月と次の月の量を、商品ごとの棒で並べています。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#schedule">決まっている予定</a></span></dd>
+<dt>決まっている予定</dt><dd>これから3か月の年表。必要量の表が替わる日、ルールの変わり目、祝日、入札の日程。必要量の表は、替わる前の月と後の月の量を、商品ごとの棒で並べています。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#schedule">決まっている予定</a></span></dd>
 <dt>発電所の停止</dt><dd>火力・揚水・原子力の、号機ごとの横棒と、止まっている量。揚水が止まると、市場で買う量が増える事があります。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#schedule">決まっている予定</a>・<a href="https://www.scix.co.jp/column-balancing-stats-quantity#need">買う量はどう決まるか</a></span></dd>
 <dt>天気と気温</dt><dd>9エリア・向こう7日のます目。三次②の買う量と、火力・揚水の札に届く材料です。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#weather">天気・気温</a></span></dd>
 <dt>暦</dt><dd>今日から14日の、平日・土日・祝日の帯。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#calendar">曜日・休日</a></span></dd>
@@ -863,7 +864,7 @@
 <li><strong>日々の上がり下がりは、ほとんど読めません。</strong>分かるのは、おおよその水準と、前もって決まっている予定までです。</li>
 </ol>
 <p><strong>これは予想ではありません。</strong>書いてあるのは過去に起きた事の説明で、これから先の値段や収入を示すものではありません。</p>
-<p><strong>毎日・毎月どこを見るか：</strong>毎朝の頁「<a href="https://www.scix.co.jp/research/flash">市場ノート 見通し</a>」（<a href="https://www.scix.co.jp/research/flash#outlook">管区を並べて見る</a>・<a href="https://www.scix.co.jp/research/flash#national">全国の流れ</a>と、<a href="https://www.scix.co.jp/research/flash#schedule">これからの予定と、見通しの材料</a>）と、毎月の<a href="https://www.scix.co.jp/research">月報（蓄電所の市場ノート）</a>です。どの節が何に当たるかは、下の<a href="https://www.scix.co.jp/column-balancing-stats#words">言葉の対応表</a>と、<a href="https://www.scix.co.jp/column-balancing-stats-daily#map">早見表</a>にまとめました。</p>
+<p><strong>毎日・毎月どこを見るか：</strong>毎朝の頁「<a href="https://www.scix.co.jp/research/flash">市場ノート 見通し</a>」（「<a href="https://www.scix.co.jp/research/flash#outlook">管区を並べて見る</a>」「<a href="https://www.scix.co.jp/research/flash#national">全国の流れ</a>」「<a href="https://www.scix.co.jp/research/flash#schedule">これからの予定と、見通しの材料</a>」）と、毎月の<a href="https://www.scix.co.jp/research">月報（蓄電所の市場ノート）</a>です。どの節が何に当たるかは、下の<a href="https://www.scix.co.jp/column-balancing-stats#words">言葉の対応表</a>と、<a href="https://www.scix.co.jp/column-balancing-stats-daily#map">早見表</a>にまとめました。</p>
 </div>
 
 <h2>先に、言葉をそろえます</h2>
