@@ -41,6 +41,7 @@
 - [見通し（全国と管区ごと・あすと週）](https://www.scix.co.jp/research/flash/balancing-outlook-long.csv)
 - [見通しの幅に入った割合（過去の試し）](https://www.scix.co.jp/research/flash/balancing-outlook-long-accuracy.csv)
 - [必要量の表（管区ごと・月ごと）](https://www.scix.co.jp/research/flash/balancing-need-table.csv)
+- [発電所の停止（これから14日・200MW以上）](https://www.scix.co.jp/research/flash/balancing-outages.csv)
 - [CSV（日ごとの平均と4時間の値差）](https://www.scix.co.jp/research/flash/jepx-daily.csv)
 - [蓄電所の市場ノート 2026年11月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-11): 蓄電所の市場ノート 2026年11月号。需給調整市場（EPRX）では、一次調整力（オンライン）は2026年9月（確報値）→2026年10月（速報値）で応札倍率124.3%→145.9%、平均落札価格3.42円→3.22円（円/kW・30分）でした。
 - [蓄電所の市場ノート 2026年10月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-10): 蓄電所の市場ノート 2026年10月号。需給調整市場（EPRX）では、一次調整力（オンライン）の応札倍率が2026年6月に106.8%と100%を超え、2026年9月は123.1%、平均落札価格は3.43円/kW・30分でした。
@@ -65,6 +66,7 @@
 - [outlook (national and by area, tomorrow and weeks)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long.csv)
 - [share of actual values inside the outlook range (past tests)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long-accuracy.csv)
 - [requirement table (by area and month)](https://www.scix.co.jp/en/research/flash/balancing-need-table.csv)
+- [power plant outages (next 14 days, 200 MW or more)](https://www.scix.co.jp/en/research/flash/balancing-outages.csv)
 - [CSV (daily averages and 4-hour spreads)](https://www.scix.co.jp/en/research/flash/jepx-daily.csv)
 - [Battery Storage Market Notes, November 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-11): Battery Storage Market Notes, November 2026 issue. In the balancing market (EPRX), Primary reserve (online) went from September 2026 (final) to October…
 - [Battery Storage Market Notes, October 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-10): Battery Storage Market Notes, October 2026 issue. In the balancing market (EPRX), the bid ratio for Primary reserve (online) went above 100% in June…

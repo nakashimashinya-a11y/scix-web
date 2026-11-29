@@ -8,6 +8,7 @@ from __future__ import annotations  # launchd の python3 は 3.9
 
 import copy
 import datetime
+import html as htmllib
 import json
 import os
 import re
@@ -71,9 +72,11 @@ def make_outlook(made_on="2026-11-24", weather=True, outages=True):
         lv = 2.0 + i * 0.5
         daily[c] = {"recent": [{"date": day(k - 27), "price": lv + (k % 3) * 0.1, "req": 1000.0 + i * 100} for k in range(28)],
                     "fcst": [{"date": day(h), "h": h, "dow": (D + datetime.timedelta(days=h)).weekday(), "holiday": (D + datetime.timedelta(days=h)).weekday() >= 5,
-                              "price": {"mid": lv, "lo80": lv * 0.8, "hi80": lv * 1.2, "lo50": lv * 0.9, "hi50": lv * 1.1, "base": lv},
+                              "price": {"mid": lv - (1.0 if (c == "3-2" and (D + datetime.timedelta(days=h)).weekday() >= 5) else 0.0), "lo80": lv * 0.8, "hi80": lv * 1.2,
+                                        "lo50": lv * 0.9, "hi50": lv * 1.1, "base": lv},
                               "req": {"mid": 1010.0 + i * 100, "lo80": 900.0, "hi80": 1100.0, "basis": "table"}} for h in range(1, 8)],
                     "method": {"price": "level7", "base": "level7", "base_ja": "直近7日の平均", "adj": ["cal_off"] if c == "3-2" else [], "why": "…",
+                               "adj_labels": [{"key": "cal_off", "label": "休日（土日・祝日）", "label_en": "Weekends and holidays"}] if c == "3-2" else [],
                                "req": "table", "req_adj": [], "req_why": "…"},
                     "skill": {"window": "2026-05-11..2026-11-23", "n": 190, "mae": [0.3 + h / 100 for h in range(7)], "mae_base": [0.3] * 7,
                               "mae_naive": [0.35 + h / 100 for h in range(7)], "cover80": [0.8] * 7, "cover50": [0.55] * 7, "level": lv}}
@@ -274,9 +277,9 @@ def make_long(made_on="2026-11-24"):
 
 
 
-def with_simple(d, show=None):
-    """見通しの段の材料（long.show・area_hist〔始めの日と28日の値〕）つきの入力。"""
-    x = with_outlook(d)
+def with_simple(d, show=None, **kw):
+    """見通しの段の材料（long.show・area_hist〔始めの日と28日の値〕）つきの入力。kw は with_outlook へ（weather=False・outages=False＝その材料が無い日）。"""
+    x = with_outlook(d, **kw)
     L = make_long(x["made_on"])
     D = datetime.date.fromisoformat(x["made_on"])
     L["area_hist"] = {c: {a: {"from": (D - datetime.timedelta(days=27)).isoformat(), "prices": [1.0 + i / 100 for i in range(28)]} for a in b.AREAS9} for c, _ in CODES}
@@ -287,8 +290,28 @@ def with_simple(d, show=None):
     sh["1-1"]["四国"] = {"tomorrow": False, "weeks": 0}                                                # 出さない
     L["show"] = show or sh
     L["weeks"] = L["weeks"][:4]
+    L["table"]["1-0"]["関西"] = [{"month": "2026-11", "mw": 100.0}, {"month": "2026-12", "mw": 112.0}]
+    L["table"]["1-0"]["東京"] = [{"month": "2026-11", "mw": 389.0}, {"month": "2026-12", "mw": 368.7}]
     x["outlook"]["long"] = L
     x["figs"]["outlook"] = list(b.OFIG_NAMES) + list(b.LFIG_NAMES)
+    # bin/market_flash.py の slim の束と同じ形の材料（context.outages.units＝200MW以上・同じ号機の同じ期間は1行）と、台帳（past）・成績（track）
+    day = lambda k: (D + datetime.timedelta(days=k)).isoformat()  # noqa: E731
+    cx = x["outlook"]["context"]
+    if cx.get("outages"):
+        big = cx["outages"].pop("big")
+        cx["outages"]["units"] = [{k: v for k, v in u.items() if k != "change"} for u in big] + [
+            {"plant": "ある揚水発電所", "unit": "1号機", "mw": 300.0, "area": "関西", "fuel": "揚水", "kind": "計画停止", "start": day(8), "end_planned": day(30)},      # 同じ号機の続きの登録＝1本にまとまる
+            {"plant": "別の揚水発電所", "unit": "単独", "mw": 250.0, "area": "中部", "fuel": "揚水", "kind": "計画停止", "start": day(20), "end_planned": day(25)},    # 14日より先＝図に出ない
+            {"plant": "ある火力発電所", "unit": "3号機", "mw": 700.0, "area": "東京", "fuel": "火力", "kind": "出力低下", "start": day(4), "end_planned": None}]
+        cx["outages"]["window"] = [day(0), day(14)]
+        cx["outages"]["min_mw"] = 200
+        cx["outages"]["by_area_next7"] = {a: {"火力": 1000.0 + 10 * i, "揚水": 100.0 * i, "原子力": 500.0} for i, a in enumerate(b.AREAS9)}
+    if cx.get("reserve"):
+        cx["reserve"]["ahead2"][0]["source"] = "two_day"
+    x["outlook"]["past"] = {"from": day(-27), "days": 28, "live_from": None,
+                            "nat": {c: [[2.0 + i * 0.5, 1.6 + i * 0.5, 2.5 + i * 0.5]] * 27 + [None] for i, (c, _) in enumerate(CODES)},
+                            "area": {c: {a: [1.4] * 28 for a in b.AREAS9} for c, _ in CODES}}
+    x["outlook"]["track"] = {"since": None, "n": 0, "h1": {"days": 0, "from": None, "to": None, "by_code": {}}}
     return x
 
 
@@ -317,15 +340,16 @@ def simple_tests(d):
         assert not b.safety([core]) and not b.safety([core], b.brp.FORBIDDEN_EN if lang == "en" else None), (b.safety([core]), lang)
         o = html.split('id="outlook"')[1].split('id="moves"')[0]
         vt = visible_text(o)
-        for bad in ("目安", "※", "80%", "50%", "真ん中", "土台", "翌月", "3か月先", "5週先", "rough guide", "Next month"):
+        for bad in ("目安", "※", "80%の幅", "50%の幅", "80% range", "50% range", "見通しの真ん中", "土台", "翌月", "3か月先", "5週先", "rough guide", "Next month"):
             assert bad not in vt, bad                                              # 当たらない物・専門の語を出さない
         assert 'id="accuracy"' in o and 'id="drivers"' in o and 'id="area-pick"' in o, "ナレッジから結んでいる印を残す"
         assert o.count('<details class="fl-ad"') == 18 and o.count('class="fl-nat"') == 2, "全国＋9管区（見通しと決まっている事）"
         tk = o[o.index('<details class="fl-ad" data-area="tokyo"'):].split("</details>")[0]
         c10 = tk[tk.index('<div class="n">%s</div>' % b.esc(b.PROD_JA["1-0"] if J else b.PROD_EN["1-0"])):].split("</svg>")[0]
-        assert ("あす" if J else "Tomorrow") in c10 and ("これから1週間" if J else "Next week") not in c10, "東京の一次調整力はあすだけ"
+        assert ("あす" if J else "Tomorrow") in c10 and ("これから1週間" if J else "Next 7 days") not in c10.split('class="fl-why"')[0], "東京の一次調整力はあすだけ"
         c31 = tk[tk.index('<div class="n">%s</div>' % b.esc(b.PROD_JA["3-1"] if J else b.PROD_EN["3-1"])):].split("</svg>")[0]
-        assert ("あす" if J else "Tomorrow") not in c31 and ("これから1週間" if J else "Next week") in c31, "東京の三次①は週だけ"
+        assert ("あす" if J else "Tomorrow") not in c31.split('class="fl-why"')[0] and ("これから1週間" if J else "Next 7 days") in c31, "東京の三次①は週だけ"
+        assert "Next week" not in visible_text(o).replace("next week", ""), "札の英語は Next 7 days（来週と読めないように）"
         sk = o[o.index('<details class="fl-ad" data-area="shikoku"'):].split("</details>")[0]
         assert sk.count('<div class="fl-card">') == 6 and ("見通しを出していない商品" if J else "Products without an outlook") in sk, "出さない商品は札を出さず1行だけ"
         assert 'href="https://dealroom.scix.co.jp/catalog/area/tokyo"' in tk if J else 'href="https://dealroom.scix.co.jp/en"' in tk, "管区の売り案件への結び"
@@ -339,6 +363,7 @@ def simple_tests(d):
         assert '<div class="fl-ach fl-cmp"></div>' in o and o.index("fl-cmp") < o.index('id="accuracy"')
         assert "<table" not in o, "見通しの段に表は1つも置かない（2026-11-29 中島「表は使わない。全部グラフにして」）"
         assert "<table" not in body(html).split("<footer")[0], "実績の段の表も図に替える"
+        why_tests(x, lang, html, o, J_)
         assert o.count('class="fl-ten"') == 1 and o.count("<circle") >= 10, "10回のうち8回の絵"
         assert html.count('class="fl-wide fl-act"') == 4 and 'data-k="d-s4"' in html
         sc = html.split('id="schedule"')[1].split("</section>")[0]
@@ -359,6 +384,155 @@ def simple_tests(d):
     oc = b.simple_csv(x, "ja", "outlook").decode("utf-8")
     assert oc.count("\r\n") == 1 + 7 * 1 + 1, "全国の CSV もあすの行だけ（商品7つ×1日）"
     assert b.simple_csv(d, "ja", "long").decode("utf-8").count("\r\n") == 3, "見通しの無い日は出どころと見出しと注だけ"
+    material_tests(d)
+
+
+def card_of(block, name):
+    """管区の中身（HTML）から、1つの商品の札。"""
+    i = block.index('<div class="n">%s</div>' % b.esc(name))
+    return htmllib.unescape(block[i:].split('<div class="fl-card">')[0])
+
+
+def why_tests(x, lang, html, o, J_):
+    """見通しの理由（2026-11-29 中島「予想に理由も欲しいよね。その方が納得感がある」）と、予実の重ね（前の日の時点の見通し）。数字は入力のまま・式に入っている物と入れていない予定を分ける。"""
+    J = lang == "ja"
+    pn = (lambda c: b.PROD_JA[c]) if J else (lambda c: b.PROD_EN[c])
+    nat = o.split('<div class="fl-nat">')[1].split('<details class="fl-ad"')[0]
+    area = lambda slug: o[o.index('<details class="fl-ad" data-area="%s"' % slug):].split("</details>")[0]  # noqa: E731
+    assert nat.count('class="fl-why"') == 7 and nat.count('class="fl-leadw"') == 1, "札ごとに理由・ひとことの後ろに理由の1文"
+    c10 = card_of(nat, pn("1-0"))
+    assert ("直近7日の平均（2.00円）が続くと見ています。" if J else "We expect the average of the last 7 days (2.00 yen) to continue.") in c10, "いまの水準（全国は見通しの計算が出す値）"
+    assert ("あすは50回のうち約8割、1週間は重ならない20回分で約8割が幅の中" if J else "about 8 in 10 of 50 tomorrow outlooks and about 8 in 10 over 20 non-overlapping 7-day periods") in c10, "幅の理由（件数と割合は入力のまま）"
+    assert ("12月1日に必要量の表が替わります（全国のこの商品は −25MW）。" if J else "The requirement table switches on Dec 1 (Japan, this product: −25 MW).") in c10, "出している期間に入る表の月替わり"
+    assert c10.index("fl-why") < c10.index('class="w"') and ("式には入れていません" if J else "not in the formula") in c10, "式に入っている物と入れていない予定を分ける"
+    c32 = card_of(nat, pn("3-2"))
+    assert ("土日・祝日は平日より約1.0円低く見ています（三次調整力②は、休日に売りの札が厚くなって安くなる動きが続いています）。" if J else
+            "Weekends and holidays are set about 1.0 yen lower than weekdays (for tertiary reserve 2, sell offers have kept getting thicker and prices lower on holidays).") in c32, "休日の足し引き（日ごとの見通しの数字から）"
+    assert ("11月27日に、必要量の表が新しい版に替わります（11月22日公表）。" if J else "On Nov 27 the requirement table switches to a new version (published Nov 22).") in c32, "三次②の表の新しい版"
+    assert ("休日" if J else "Holidays") not in card_of(nat, pn("2-1")), "足し引きの無い商品に足し引きの理由を書かない"
+    ks, tk, sk = area("kansai"), area("tokyo"), area("shikoku")
+    assert ("（この管区のこの商品は +12MW）" if J else "(this area, this product: +12 MW)") in card_of(ks, pn("1-0")), "管区の表の差"
+    t10 = card_of(tk, pn("1-0"))
+    assert ("直近7日の平均（1.50円）が続くと見ています。" if J else "the average of the last 7 days (1.50 yen)") in t10, "管区の水準＝足し引きの無い商品は「あす」の値と同じ"
+    assert 'class="w"' not in t10, "あすだけ出す札は、あすより先の表の月替わりを書かない"
+    a32 = card_of(ks, pn("3-2"))
+    assert ("直近7日の平均が続くと見ています。" if J else "We expect the average of the last 7 days to continue.") in a32, "足し引きのある商品の管区は、水準の数字を言わない（入力に無い）"
+    assert ("土日・祝日の分を足し引きしています。" if J else "Weekends and holidays are adjusted for.") in a32
+    assert ("この管区のオフライン枠は、今月50%のコマで席がいっぱいでした。" if J else "the offline category's seats were full in 50% of slots this month.") in card_of(ks, pn("1-1")), "席"
+    assert ("席" if J else "Seats") not in card_of(nat, pn("1-1")).split('class="fl-why"')[1].replace("席がいっぱい", ""), "全国の札には席の行を出さない"
+    wn = htmllib.unescape(ks.split('class="fl-wn"')[1].split("</div>")[0])
+    assert ("ある揚水発電所 1号機で揚水 300MW の停止の計画（11月25日〜12月24日）" if J else "a 300 MW unit in this area (Nov 25–Dec 24)") in wn, "その管区の揚水の停止（同じ号機の続きの登録は1つに）"
+    assert ("中部と関西で確かめた動き" if J else "seen in Chubu and Kansai") in wn and ("蓄電池の値段" not in wn), "揚水は買う量までを書く（蓄電池の値段に届くとは書かない）"
+    assert ("席がいっぱいの管区では、同じ管区の札どうしの取り合いになります。" if J else "bids in the same area compete with each other") in wn
+    assert ("お知らせの日にそのまま入ります" if J else "take effect exactly on the announced date") in wn
+    nwn = htmllib.unescape(nat.split('class="fl-wn"')[1].split("</div>")[0])
+    assert ("全国で1基・合わせて300MWあります" if J else "1 units, 300 MW in total across Japan") in nwn, "全国は数と合計（期間の外の停止は数えない）"
+    assert "揚水" not in tk.split('class="fl-wn"')[1].split("</div>")[0] if J else "pumped" not in tk.split('class="fl-wn"')[1].split("</div>")[0], "揚水の停止の無い管区には書かない"
+    assert sk.count('class="fl-why"') == 6, "出していない商品の理由は書かない"
+    vt = htmllib.unescape(visible_text(o)).replace("whether they will rise or fall", "")   # 「上がるか下がるかは読めない」は言い切りでない
+    for bad in ("上がる見込み", "下がる見込み", "値上がり", "値下がり", "精度が高い", "海外の理論", "おすすめ", "will rise", "will fall", "highly accurate", "we recommend"):
+        assert bad not in vt, bad                                                  # 先の値段の言い切り・助言・精度の自慢を書かない
+    assert "かっこの幅は" not in vt and "The range in brackets is" not in vt
+    assert ("幅（札と文ではかっこの中の数字、図では薄い色の帯と縦の線）は、過去の試しで10回のうち約8回" if J else "the light band and the vertical line in the charts) is where the actual value fell about 8 times in 10") in vt
+    # 予実の重ね: 全国は幅（[真ん中, 下, 上]）、管区は真ん中の点線。あすを出していない商品には重ねない。台帳に無い日は null
+    p = J_["areas"]["all"]["1-0"]
+    assert p["pk"] == "band" and len(p["p"]) == 28 and p["p"][0] == [2.0, 1.6, 2.5] and p["p"][-1] is None, p.get("p")
+    assert J_["areas"]["tokyo"]["1-0"]["pk"] == "line" and J_["areas"]["tokyo"]["1-0"]["p"][0] == 1.4
+    assert "p" not in J_["areas"]["tokyo"]["3-1"], "あすを出していない商品（週だけ）には過去の「あす」を重ねない"
+    assert ("前の日の時点の「あす」の見通しの幅（その日までのデータだけで計算し直した過去の試し）" if J else "as of the day before (past tests, recalculated from data up to each day)") in htmllib.unescape(nat)
+    assert "fl-pb" in html and "fl-pl" in html and 'id="track"' not in html, "台本が帯と点線を描く・成績の1文は数がそろうまで出さない"
+
+
+def material_tests(d):
+    """これからの予定と見通しの材料（2026-11-29 中島「発電所の停止とかいろいろ、あれってここでしか取れない。揚水とか、あれ楽しいデータだったのに」）。全部、図で・表は0。"""
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    body = lambda h: h.split("<body")[1]  # noqa: E731
+    sched = lambda h: h.split('id="schedule"')[1].split('id="moves"')[0]  # noqa: E731
+    x = with_simple(d)
+    pages = {lang: b.render(x, lang, "2026-11-24", "2026-11", allf)[0] for lang in ("ja", "en")}
+    for lang in ("ja", "en"):
+        J = lang == "ja"
+        sc = sched(pages[lang])
+        assert sc.count('class="fl-svg"') == 7 and "<table" not in sc, sc.count('class="fl-svg"')        # 停止の横棒・停止の量・揚水のエリア・天気・暦・予備率・席
+        for t in (("発電所の停止（火力・揚水・原子力）", "天気と気温（9エリア・向こう7日）", "暦（今日から14日）", "広域予備率が10%を切るコマの数（11月25日・翌々日の計画）",
+                   "一次調整力（オフライン枠）の席（今月・エリアごと）", "決まっている予定（これから3か月）") if J else
+                  ("Power plant outages (thermal, pumped hydro, nuclear)", "Weather and temperature (9 areas, next 7 days)", "Calendar (next 14 days)",
+                   "Slots with a wide-area reserve margin below 10% (Nov 25, two-day-ahead plan)", "Primary reserve (offline category) seats (this month, by area)", "Scheduled items (next 3 months)")):
+            assert "<h3>%s</h3>" % b.esc(t) in sc, t
+        assert sc.index('id="drivers"') < sc.index("fl-tlc") < sc.index('class="fl-svg"'), "節の住所 #drivers を残す・年表が先"
+        assert ("%s/%s" % (b.PATH if J else b.PATH_EN, b.OUTAGE_CSV)) in sc and sc.count('class="fl-ao"') == 9 and sc.count('class="fl-at"') == 3, "CSV・管区ごとの1行・材料の時点（停止・天気・予備率）"
+        g = sc.split('class="fl-svg"')[1]
+        if J:
+            assert g.count("関西・ある揚水発電所 1号機・300MW") == 1 and "東京・ある火力発電所 2号機・500MW" in g and "東京・ある火力発電所 3号機・700MW（出力低下）" in g and "別の揚水発電所" not in sc
+            assert "大きい発電所の停止の計画" not in sc, "停止の図がある日は、年表の下に同じ停止を字で並べない"
+            assert "揚水が止まると、市場で買う量が増える事があります" in sc and "約6割小さく" in sc and "休日は平日より安くなる動き" in sc
+        else:
+            assert "Kansai · pumped hydro · Unit 1 · 300 MW" in g and "Tokyo · thermal · Unit 3 · 700 MW (derated)" in g
+            assert not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", visible_text(sc).replace("℃", "")), "英語の頁の材料の段に日本語（発電所の名前など）を出さない"
+        assert g.count('data-area="kansai"') >= 1 and g.count('class="fl-ob2"') == 3, "号機ごとに1本（同じ号機の続きの登録は1つの棒）・管区の印"
+        assert "None" not in body(pages[lang]) and "nan" not in body(pages[lang]).lower().replace("finance", "")
+        assert not b.safety([pages[lang].split("<footer")[0].split("</head>")[1]], b.brp.FORBIDDEN_EN if lang == "en" else None)
+        nw = sched(b.render(dict(x, outlook=dict(x["outlook"], news=[{"date": "2026-11-22", "url": "https://example.org/n", "title_ja": "新しい発表の題", "title_en": "A new notice",
+                                                                     "summary_ja": "要点の文。", "summary_en": "The key point."}])), lang, "2026-11-24", "2026-11", allf)[0])
+        assert ('<span class="s">%s</span>' % ("要点の文。" if J else "The key point.")) in nw and "<table" not in nw, "新しい発表は題と要点の箇条"
+    # CSV: 図に出した号機に印・1行目は出典・14日より先の停止は入れない
+    cs = b.outage_csv(x, "ja").decode("utf-8").split("\r\n")
+    assert cs[0].startswith("\ufeff\"出典: 発電情報公開システム（HJKS）") and len(cs) == 2 + 3 + 1 and sum(1 for r in cs if r.endswith(",○")) == 3, cs
+    assert "関西,揚水,ある揚水発電所,1号機,300,計画停止,2026-11-25,2026-12-24,○" in cs and b.outage_csv(d, "en").decode("utf-8").count("\r\n") == 3
+    # 材料の無い・古い日は、その図だけ抜けて頁は出る（黙って古い物を出さない）
+    for kw, gone, n in (({"weather": False}, "<h3>天気と気温", 6), ({"outages": False}, "<h3>発電所の停止（火力", 4)):
+        y = with_simple(d, **kw)
+        sc = sched(b.render(y, "ja", "2026-11-24", "2026-11", allf)[0])
+        assert gone not in sc and sc.count('class="fl-svg"') == n and "暦（今日から14日）" in sc, (kw, sc.count('class="fl-svg"'))
+    assert "大きい発電所の停止の計画" in sc, "停止の図が無い日は、年表の下の箇条に停止を残す"
+    y = with_simple(d)
+    y["outlook"]["context"] = {}
+    sc = sched(b.render(y, "ja", "2026-11-24", "2026-11", allf)[0])
+    assert sc.count('class="fl-svg"') == 0 and "fl-tlc" in sc, "材料が1つも無い日も、年表と頁は出る"
+    # 欠けた値・壊れた値で落ちない／1つの図が作れなくても、ほかの図と頁は出る
+    y = with_simple(d)
+    cx = y["outlook"]["context"]
+    cx["weather"]["東京"][0].update(tmax=None, tmax_norm=None, weather=None)
+    cx["weather"]["九州"] = []
+    cx["outages"]["daily"][3]["揚水"] = None
+    cx["outages"]["units"].append({"plant": "名前だけ", "unit": "", "area": "どこか", "fuel": "風力", "start": "x"})
+    cx["seat"].pop("北陸")
+    cx["seat"]["東北"] = {"q": None, "full_share_mtd": None}
+    cx["reserve"]["ahead2"][0]["areas"].pop("四国")
+    cx["calendar"][2]["name"] = "勤労感謝の日"
+    y["outlook"]["past"]["nat"]["1-0"][5] = ["x", 1, 2]
+    y["outlook"]["long"]["table"]["1-0"]["全国"].append({"month": "bad"})
+    for lang in ("ja", "en"):
+        h = b.render(y, lang, "2026-11-24", "2026-11", allf)[0]
+        assert sched(h).count('class="fl-svg"') == 7 and "None" not in body(h), "欠けた値でも図は出る"
+        assert json.loads(re.search(r'<script type="application/json" id="fl-area-data">(.*?)</script>', h, re.S).group(1))["areas"]["all"]["1-0"]["p"][5] is None
+    keep = b.svg_weather
+    b.svg_weather = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x"))
+    try:
+        sc = sched(b.render(x, "ja", "2026-11-24", "2026-11", allf)[0])
+    finally:
+        b.svg_weather = keep
+    assert "<h3>天気と気温" not in sc and sc.count('class="fl-svg"') == 6, "1つの図が作れない日は、その図だけ抜く"
+    # 実際に出した見通しの成績の1文（親の指図）: 行の数 track.n が 14 以上・あすの見通しを比べた受渡日が 14 日以上になってから。数えるのは、いま出している商品だけ
+    for tr, want in (({"n": 98, "h1": {"days": 14, "by_code": {"1-0": [14, 12], "1-1": [14, 10]}}}, "実際に出した見通しの成績: 14日分・幅に入った割合 79%（全国の「あす」の見通し・いま出している商品の28件のうち22件）"),
+                     ({"n": 13, "h1": {"days": 14, "by_code": {"1-0": [14, 12]}}}, None), ({"n": 98, "h1": {"days": 13, "by_code": {"1-0": [13, 12]}}}, None),
+                     ({"n": 98, "h1": {"days": 14, "by_code": {}}}, None), ({"n": 0}, None)):
+        y = with_simple(d)
+        y["outlook"]["track"] = tr
+        h = b.render(y, "ja", "2026-11-24", "2026-11", allf)[0]
+        assert (want in h and h.index('class="fl-ten"') < h.index('id="track"') < h.index('id="accuracy"')) if want else 'id="track"' not in h, tr
+    y = with_simple(d, show=dict(with_simple(d)["outlook"]["long"]["show"], **{"1-1": {a: {"tomorrow": False, "weeks": 0} for a in ["全国"] + list(b.AREAS9)}}))
+    y["outlook"]["track"] = {"n": 98, "h1": {"days": 14, "by_code": {"1-0": [14, 12], "1-1": [14, 10]}}}
+    assert "14日分・幅に入った割合 86%" in b.render(y, "ja", "2026-11-24", "2026-11", allf)[0], "頁に出していない商品は成績に数えない"
+    assert "Results of the outlooks actually published: 14 days, 86% inside the range" in b.render(y, "en", "2026-11-24", "2026-11", allf)[0]
+    # 言い方（表を前提にした古い言い方を、図の頁に合わせる）: 見通しの段がある日は、日ごとの数字は線の図と CSV・月号の説明はどちらの号にも合う言い方
+    ja, en = pages["ja"], pages["en"]
+    assert "日ごとの数字（1日から・線の図と CSV）" in ja and "資料にそのまま使える表" not in ja and "図と表" not in body(ja) and "図も表も" not in body(ja)
+    assert "Daily figures from the 1st (line charts and CSV)" in en and "tables you can reuse" not in en and "charts and tables" not in body(en)
+    base = b.render(d, "ja", "2026-11-24", "2026-11", figs())[0]
+    assert "資料にそのまま使える表" in base and "前月まるごとのまとめ" in base and "図と表" not in body(base), "表のある頁（見通しの無い日）は表の見出しのまま・月号の説明は直す"
+    # 台本が動かない時だけ見える案内は noscript の中（台本が動いている時は見えない）
+    assert re.search(r"<noscript><p class=\"md-note\">[^<]*開くと見られます。</p></noscript>", ja), "管区の案内は noscript の中"
 
 
 if __name__ == "__main__":
