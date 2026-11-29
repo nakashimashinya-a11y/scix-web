@@ -57,8 +57,14 @@ AREAS = ["システム", "北海道", "東北", "東京", "中部", "北陸", "�
 AREA_JA = {"システム": "システム（全国）"}
 AREA_EN = {"システム": "System (Japan)", "北海道": "Hokkaido", "東北": "Tohoku", "東京": "Tokyo", "中部": "Chubu", "北陸": "Hokuriku", "関西": "Kansai",
            "中国": "Chugoku", "四国": "Shikoku", "九州": "Kyushu"}
-PROD_EN = {"1-0": "Primary reserve (online)", "1-1": "Primary reserve (offline)", "2-1": "Secondary reserve 1", "2-2": "Secondary reserve 2",
+# 一次の2つの商品（2026-11-29）: 取引所の CSV の商品区分は 1-0＝「一次調整力」・1-1＝「一次オフライン」で、1-1 の募集・応札・落札は 1-0 を上回らない
+#   ＝1-0 はオフライン枠の分を含む一次の全体、1-1 はその内数（足すと二重に数える）。前は 1-0 を「オンライン」と呼んでいた（取り違え）
+PROD_JA = {"1-0": "一次調整力", "1-1": "一次調整力（オフライン枠）", "2-1": "二次調整力①", "2-2": "二次調整力②",
+           "3-1": "三次調整力①", "3-2": "三次調整力②", "4-0": "複合商品"}
+PROD_EN = {"1-0": "Primary reserve", "1-1": "Primary reserve (offline category)", "2-1": "Secondary reserve 1", "2-2": "Secondary reserve 2",
            "3-1": "Tertiary reserve 1", "3-2": "Tertiary reserve 2", "4-0": "Composite product"}
+PRIMARY_NOTE = {"ja": "「一次調整力」はオフライン枠の分を含む一次調整力の全体で、「一次調整力（オフライン枠）」はその内数です（2つを足すと二重に数えます）。",
+                "en": "“Primary reserve” is the whole product, including the offline category; “Primary reserve (offline category)” is part of that total (adding the two counts it twice)."}
 WD_JA = "月火水木金土日"
 MONTHS_EN = brp.MONTHS_EN
 JEPX_URL = "https://www.jepx.jp/electricpower/market-data/spot/"
@@ -276,7 +282,7 @@ def month_moves(d, lang):
     many = j["mtd"]["days"] > 1
     out = []
     if lang == "ja":
-        s = "需給調整市場（EPRX）では、%sの一次調整力（オンライン）の応札倍率は%s、平均落札価格は%s円/kW・30分でした（速報値）。" % (
+        s = "需給調整市場（EPRX）では、%sの一次調整力（オフライン枠の分を含む全体）の応札倍率は%s、平均落札価格は%s円/kW・30分でした（速報値）。" % (
             per_ja(e["mtd"]), f(er["1-0"]["ratio"], 1, "%"), f(er["1-0"]["price"]))
         if p10 and epm:
             s += "前月（%s・全日）は%s、%s円でした。" % (mon_ja(epm), f(pr["1-0"]["ratio"], 1, "%"), f(pr["1-0"]["price"]))
@@ -286,7 +292,7 @@ def month_moves(d, lang):
             per_ja(j["mtd"]), f(ja["システム"]["avg"]), "（日ごとの差の平均）" if many else "", f(ja["東京"]["s4"]), f(ja["九州"]["s4"]))
         out.append(s + ("（前月（%s・全日）は%s円、%s円、%s円）。" % (mon_ja(jpm), f(pa["システム"]["avg"]), f(pa["東京"]["s4"]), f(pa["九州"]["s4"])) if pok and jpm else "。"))
     else:
-        s = "In the EPRX balancing market, primary reserve (online) had a bid ratio of %s and an average winning price of %s yen/kW per 30 min for %s (preliminary)." % (
+        s = "In the EPRX balancing market, primary reserve (the whole product, including the offline category) had a bid ratio of %s and an average winning price of %s yen/kW per 30 min for %s (preliminary)." % (
             f(er["1-0"]["ratio"], 1, "%"), f(er["1-0"]["price"]), per_en(e["mtd"]))
         if p10 and epm:
             s += " Last month (%s, all days): %s and %s yen." % (mon_en(epm), f(pr["1-0"]["ratio"], 1, "%"), f(pr["1-0"]["price"]))
@@ -307,9 +313,9 @@ def kpis(d, lang):
     pa = (j.get("prev") or {}).get("areas") or {}
     J = lang == "ja"
     rows = [
-        (f(er["1-0"]["ratio"], 1, "%"), "", "一次調整力（オンライン）の応札倍率・速報値" if J else "Primary reserve (online) bid ratio, preliminary",
+        (f(er["1-0"]["ratio"], 1, "%"), "", "一次調整力の応札倍率・速報値" if J else "Primary reserve bid ratio, preliminary",
          f((pr.get("1-0") or {}).get("ratio"), 1, "%")),
-        (f(er["1-0"]["price"]), "円" if J else "yen", "一次調整力（オンライン）の平均落札価格（円/kW・30分）" if J else "Primary reserve (online) average winning price (yen/kW per 30 min)",
+        (f(er["1-0"]["price"]), "円" if J else "yen", "一次調整力の平均落札価格（円/kW・30分）" if J else "Primary reserve average winning price (yen/kW per 30 min)",
          f((pr.get("1-0") or {}).get("price"))),
         (f(er["3-2"]["price"]), "円" if J else "yen", "三次調整力②の平均落札価格（円/kW・30分）" if J else "Tertiary reserve 2 average winning price (yen/kW per 30 min)",
          f((pr.get("3-2") or {}).get("price"))),
@@ -355,7 +361,7 @@ def eprx_table(d, lang):
     rows = []
     for r in e["mtd"]["rows"]:
         c = r["code"]
-        rows.append([r["name"] if J else PROD_EN[c], f(r["ratio"], 1, "%"), f(dr[c]["ratio"], 1, "%"), f((pr.get(c) or {}).get("ratio"), 1, "%"),
+        rows.append([PROD_JA[c] if J else PROD_EN[c], f(r["ratio"], 1, "%"), f(dr[c]["ratio"], 1, "%"), f((pr.get(c) or {}).get("ratio"), 1, "%"),
                      f(r["price"]), f(dr[c]["price"]), f((pr.get(c) or {}).get("price"))])
     return table(head, rows)
 
@@ -390,9 +396,9 @@ def daily_table(d, lang):
     em = {x["date"]: x["rows"] for x in e["daily"]}
     jm = {x["date"]: x["areas"] for x in (j.get("daily") or [])}
     days = sorted(set(em) | {x for x in jm if x >= j["mtd"]["from"]})
-    head = (["受渡日", "一次調整力（オンライン）の応札倍率", "一次調整力（オンライン）の平均落札価格", "一次調整力（オフライン）の平均落札価格", "三次調整力②の平均落札価格",
+    head = (["受渡日", "一次調整力の応札倍率", "一次調整力の平均落札価格", "一次調整力（オフライン枠）の平均落札価格", "三次調整力②の平均落札価格",
              "システムプライスの平均（円/kWh）", "東京の4時間の値差（円/kWh）", "九州の4時間の値差（円/kWh）"] if J else
-            ["Delivery day", "Primary (online) bid ratio", "Primary (online) avg. winning price", "Primary (offline) avg. winning price", "Tertiary 2 avg. winning price",
+            ["Delivery day", "Primary bid ratio", "Primary avg. winning price", "Primary (offline category) avg. winning price", "Tertiary 2 avg. winning price",
              "System price average (yen/kWh)", "Tokyo 4-hour spread (yen/kWh)", "Kyushu 4-hour spread (yen/kWh)"])
     rows = []
     for x in days:
@@ -425,7 +431,7 @@ def fig_sections(d, lang, figs, ver, start=0):
     ja, pa = j["mtd"]["areas"], (j.get("prev") or {}).get("areas") or {}
     EP, JP = (per_ja(e["mtd"]), per_ja(j["mtd"])) if J else (per_en(e["mtd"]), per_en(j["mtd"]))
     EPY, JPY = (per_ja(e["mtd"], True), per_ja(j["mtd"], True)) if J else (per_en(e["mtd"], True), per_en(j["mtd"], True))
-    pn = (lambda c: er[c]["name"]) if J else (lambda c: PROD_EN[c])
+    pn = (lambda c: PROD_JA[c]) if J else (lambda c: PROD_EN[c])
     an = (lambda a: AREA_JA.get(a, a)) if J else (lambda a: AREA_EN[a])
     dn = md_ja if J else md_en
     base = PATH if J else PATH_EN
@@ -453,42 +459,42 @@ def fig_sections(d, lang, figs, ver, start=0):
     off = er["1-1"]["ratio"] is not None and er["1-1"]["price"] is not None
     many_e, many_j = n_all > 1, len(jd) > 1
     if J:
-        lead = ("一次調整力は、周波数の変化を受けてすぐに出力を変える、いちばん速い商品で、蓄電池がよく使われます。左がオンライン、右がオフラインの枠です。"
+        lead = ("一次調整力は、周波数の変化を受けてすぐに出力を変える、いちばん速い商品で、蓄電池がよく使われます。左が一次調整力の全体（オフライン枠の分を含む）、右がそのうちのオフライン枠です。"
                 "棒は日ごとの応札倍率（応札した量÷送配電会社が募集した量）で、金の棒は100%以上の日（募集と同じか、それより多くの札が集まった日）です。線は日ごとの平均落札価格です。")
-        fact = "%sの一次調整力（オンライン）の応札倍率は%s%s、平均落札価格は%s円/kW・30分%sでした。" % (
+        fact = "%sの一次調整力の応札倍率は%s%s、平均落札価格は%s円/kW・30分%sでした。" % (
             EP, f(er["1-0"]["ratio"], 1, "%"), "（前月の全日は%s）" % f(p10.get("ratio"), 1, "%") if p10 else "", f(er["1-0"]["price"]),
             "（前月は%s円）" % f(p10.get("price")) if p10 else "")
         if many_e:
             fact += "応札倍率が100%%以上の日は%d日のうち%d日でした。" % (n_all, over("1-0"))
         if off:
-            fact += "一次調整力（オフライン）は応札倍率%s、平均落札価格%s円%s。" % (f(er["1-1"]["ratio"], 1, "%"), f(er["1-1"]["price"]),
+            fact += "一次調整力（オフライン枠）は応札倍率%s、平均落札価格%s円%s。" % (f(er["1-1"]["ratio"], 1, "%"), f(er["1-1"]["price"]),
                                                                    "で、100%%以上の日は%d日でした" % over("1-1") if many_e else "でした")
-        cap = "一次調整力の応札倍率（棒）と平均落札価格（線）（%s・日ごと。左がオンライン、右がオフライン。金の棒は応札倍率が100%%以上の日）" % EPY
+        cap = "一次調整力の応札倍率（棒）と平均落札価格（線）（%s・日ごと。左が一次調整力の全体、右がそのうちのオフライン枠。金の棒は応札倍率が100%%以上の日）" % EPY
         ttl = "一次調整力の応札倍率と値段（1日から毎日）"
     else:
-        lead = ("Primary reserve is the fastest product, responding to frequency changes within seconds, and batteries are widely used for it. Online is on the left, offline on the right. "
+        lead = ("Primary reserve is the fastest product, responding to frequency changes within seconds, and batteries are widely used for it. The left panel is the whole of primary reserve (including the offline category); the right panel is the offline category within it. "
                 "Bars show the daily bid ratio (bids ÷ the volume requested by grid operators); gold bars are days at 100% or higher. The line is the daily average winning price.")
-        fact = "For %s, primary reserve (online) had a bid ratio of %s%s and an average winning price of %s yen/kW per 30 min%s." % (
+        fact = "For %s, primary reserve had a bid ratio of %s%s and an average winning price of %s yen/kW per 30 min%s." % (
             EP, f(er["1-0"]["ratio"], 1, "%"), " (last month, all days: %s)" % f(p10.get("ratio"), 1, "%") if p10 else "", f(er["1-0"]["price"]),
             " (last month: %s yen)" % f(p10.get("price")) if p10 else "")
         if many_e:
             fact += " The bid ratio was 100%% or higher on %d of %d days." % (over("1-0"), n_all)
         if off:
-            fact += " Primary reserve (offline): bid ratio %s, average winning price %s yen%s." % (f(er["1-1"]["ratio"], 1, "%"), f(er["1-1"]["price"]),
+            fact += " Primary reserve (offline category): bid ratio %s, average winning price %s yen%s." % (f(er["1-1"]["ratio"], 1, "%"), f(er["1-1"]["price"]),
                                                                                               ", 100%% or higher on %d days" % over("1-1") if many_e else "")
-        cap = "Bid ratio (bars) and average winning price (line) for primary reserve (%s, daily; online on the left, offline on the right; gold bars are days with a bid ratio of 100%% or higher)" % EPY
+        cap = "Bid ratio (bars) and average winning price (line) for primary reserve (%s, daily; the whole product on the left, the offline category within it on the right; gold bars are days with a bid ratio of 100%% or higher)" % EPY
         ttl = "Primary reserve: bid ratio and price, every day from the 1st"
     out.append(("e1", E1 + ttl, body(lead, fact, "e1", cap, src_e)))
     # ---- 図2 商品ごとの値段（日ごと）
     top = {c: _best([(x["date"], (x["rows"].get(c) or {}).get("price")) for x in ed]) for c in ("3-2", "1-0")}
     if J:
-        lead = "7つの商品の平均落札価格（落札量で重みを付けた平均・円/kW・30分）を、日ごとに並べました。太い線は一次調整力（オンライン・オフライン）と三次調整力②です。"
-        fact = ("%sで日ごとの平均がいちばん高かったのは、三次調整力②が%sの%s円、一次調整力（オンライン）が%sの%s円でした。" % (
+        lead = "7つの商品の平均落札価格（落札量で重みを付けた平均・円/kW・30分）を、日ごとに並べました。太い線は一次調整力と一次調整力（オフライン枠）と三次調整力②です。"
+        fact = ("%sで日ごとの平均がいちばん高かったのは、三次調整力②が%sの%s円、一次調整力が%sの%s円でした。" % (
             EP, dn(top["3-2"][0]), f(top["3-2"][1]), dn(top["1-0"][0]), f(top["1-0"][1]))) if top["3-2"] and top["1-0"] and many_e else ""
         cap, ttl = "需給調整市場の商品ごとの平均落札価格（円/kW・30分・%s・日ごと）" % EPY, "商品ごとの値段（1日から毎日）"
     else:
-        lead = "Average winning prices (weighted by awarded volume, yen/kW per 30 min) for the seven products, by day. Thick lines are primary reserve (online and offline) and tertiary reserve 2."
-        fact = ("For %s, the highest daily average was %s yen on %s for tertiary reserve 2 and %s yen on %s for primary reserve (online)." % (
+        lead = "Average winning prices (weighted by awarded volume, yen/kW per 30 min) for the seven products, by day. Thick lines are primary reserve, primary reserve (offline category) and tertiary reserve 2."
+        fact = ("For %s, the highest daily average was %s yen on %s for tertiary reserve 2 and %s yen on %s for primary reserve." % (
             EP, f(top["3-2"][1]), dn(top["3-2"][0]), f(top["1-0"][1]), dn(top["1-0"][0]))) if top["3-2"] and top["1-0"] and many_e else ""
         cap, ttl = "Average winning price by product in the balancing market (yen/kW per 30 min, %s, daily)" % EPY, "Prices by product, every day from the 1st"
     out.append(("e2", E1 + ttl, body(lead, fact, "e2", cap, src_e)))
@@ -509,12 +515,12 @@ def fig_sections(d, lang, figs, ver, start=0):
     hb = {c: _best(list(enumerate((D.get("hourly") or {}).get(c) or []))) for c in ("1-0", "3-2")}
     if J:
         lead = "今月ここまでの平均落札価格を、1日の時刻ごとに並べました（1時間ごと・落札量で重みを付けた平均）。"
-        fact = ("%sの平均落札価格がいちばん高い時刻は、一次調整力（オンライン）が%d時台の%s円、三次調整力②が%d時台の%s円でした。" % (
+        fact = ("%sの平均落札価格がいちばん高い時刻は、一次調整力が%d時台の%s円、三次調整力②が%d時台の%s円でした。" % (
             EP, hb["1-0"][0], f(hb["1-0"][1]), hb["3-2"][0], f(hb["3-2"][1]))) if hb["1-0"] and hb["3-2"] else ""
         cap, ttl = "需給調整市場の時間帯ごとの平均落札価格（%s・円/kW・30分）" % EPY, "1日のどの時間が高いか（今月ここまで）"
     else:
         lead = "Average winning prices for the month so far, by hour of day (hourly, weighted by awarded volume)."
-        fact = ("For %s, the highest hourly average was %s yen in the %d:00 hour for primary reserve (online) and %s yen in the %d:00 hour for tertiary reserve 2." % (
+        fact = ("For %s, the highest hourly average was %s yen in the %d:00 hour for primary reserve and %s yen in the %d:00 hour for tertiary reserve 2." % (
             EP, f(hb["1-0"][1]), hb["1-0"][0], f(hb["3-2"][1]), hb["3-2"][0])) if hb["1-0"] and hb["3-2"] else ""
         cap, ttl = "Average winning price by hour of day in the balancing market (%s, yen/kW per 30 min)" % EPY, "Which hours of the day are expensive (month so far)"
     out.append(("e4", E1 + ttl, body(lead, fact, "e4", cap, src_e)))
@@ -524,12 +530,12 @@ def fig_sections(d, lang, figs, ver, start=0):
     if J:
         lead = ("商品ごとに、電源のあるエリア別の落札価格の幅を並べました。細い線はこの期間でいちばん安い札からいちばん高い札まで、太い帯は10コマのうち8コマが入る幅、"
                 "点は落札量で重みを付けた平均です。三次調整力②は値段の桁が違うので、目盛りを別にしています。")
-        fact = ("%sの一次調整力（オンライン）の平均落札価格は、いちばん高い%sが%s円、いちばん低い%sが%s円でした（円/kW・30分）。" % (EP, an(hi[0]), f(hi[1]), an(lo[0]), f(lo[1]))) if hi and lo else ""
+        fact = ("%sの一次調整力の平均落札価格は、いちばん高い%sが%s円、いちばん低い%sが%s円でした（円/kW・30分）。" % (EP, an(hi[0]), f(hi[1]), an(lo[0]), f(lo[1]))) if hi and lo else ""
         cap, ttl = "需給調整市場のエリアごとの落札価格の幅と平均（%s・電源のあるエリア別）" % EPY, "エリアごとの値段の幅（今月ここまで）"
     else:
         lead = ("The range of winning prices by product and by area where the power source is. The thin line runs from the lowest to the highest winning bid in the period, "
                 "the thick band holds 8 in 10 slots, and the dot is the average weighted by awarded volume. Tertiary reserve 2 uses its own scale.")
-        fact = ("For %s, the average winning price for primary reserve (online) was highest in %s (%s yen) and lowest in %s (%s yen), in yen/kW per 30 min." % (
+        fact = ("For %s, the average winning price for primary reserve was highest in %s (%s yen) and lowest in %s (%s yen), in yen/kW per 30 min." % (
             EP, an(hi[0]), f(hi[1]), an(lo[0]), f(lo[1]))) if hi and lo else ""
         cap, ttl = "Range and average of winning prices by area in the balancing market (%s, by area where the power source is)" % EPY, "Price ranges by area (month so far)"
     out.append(("e5", E1 + ttl, body(lead, fact, "e5", cap, src_e)))
@@ -705,7 +711,7 @@ OUTLOOK_CSV = "balancing-outlook.csv"
 OFIG_MINW = {"o1": 640, "o2": 640, "o3": 560, "o4": 560}   # 狭い画面で図を縮める下限の幅（px）
 KN, KN_EN = "/column-balancing-stats", "/en/column-balancing-stats"    # ナレッジ「需給調整市場を統計で読む」（入口）
 OCODES = ["1-0", "1-1", "2-1", "2-2", "3-1", "3-2", "4-0"]
-AREA_ORDER = ["1-0", "1-1", "3-2", "2-1", "2-2", "3-1", "4-0"]          # エリアの表は一次オンライン・一次オフライン・三次②を先に
+AREA_ORDER = ["1-0", "1-1", "3-2", "2-1", "2-2", "3-1", "4-0"]          # エリアの表は一次調整力・一次調整力（オフライン枠）・三次②を先に
 AREAS9 = AREAS[1:]
 WD_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 DISCLAIM = "この見通しは、公表データから機械で計算した参考の値です。将来の値段を約束するものではなく、投資や入札の判断の助言でもありません。1か所の蓄電所の収益を示すものでもありません。"
@@ -725,7 +731,7 @@ KEY_EN = {   # 試した材料の名前（英語）。ここに無い材料は�
     "need_p": "Change in the requirement table (rises and falls separately)", "out_th": "Thermal plant outages (national)",
     "out_pump_p": "Pumped hydro outages (national)", "ev_cap": "Change in the price cap", "recent": "Carry-over from the previous day",
     "bias": "Recent drift (usual gap from the base)", "req_off": "Holidays (weekends and public holidays)", "req_pump": "Pumped hydro outages (national)",
-    "lag_10": "Previous day's move in primary reserve (online)", "wx_sky_p": "Type of weather (share of cloudy or sunny-with-clouds days and rainy days)",
+    "lag_10": "Previous day's move in primary reserve", "wx_sky_p": "Type of weather (share of cloudy or sunny-with-clouds days and rainy days)",
     "wx_sun_p": "Hours of sunshine (national)", "req_sky": "Type of weather (share of cloudy or sunny-with-clouds days and rainy days)",
     "req_sun": "Hours of sunshine (national)", "req_reserve": "Share of slots with a wide-area reserve margin below 10% (known the morning before)",
     "req_reserve_week": "Weekly wide-area reserve margin (from 3 days ahead)", "req_dow": "Day of the week", "req_rain": "Share of rainy days (national)",
@@ -847,7 +853,7 @@ def outlook_csv(d, lang):
         for c in OCODES:
             for x in ((o["daily"].get(c) or {}).get("fcst") or []):
                 p, r = x.get("price") or {}, x.get("req") or {}
-                vals = [x["date"], (o["names"].get(c) or c) if J else PROD_EN[c]] + ["" if p.get(k) is None else "%.2f" % p[k] for k in ("mid", "lo80", "hi80", "lo50", "hi50")] + \
+                vals = [x["date"], PROD_JA.get(c, c) if J else PROD_EN[c]] + ["" if p.get(k) is None else "%.2f" % p[k] for k in ("mid", "lo80", "hi80", "lo50", "hi50")] + \
                        ["" if r.get("mid") is None else "%d" % round(r["mid"]), o["made_on"]]
                 out.append(",".join(vals))
         src = ("出典: 電力需給調整力取引所（EPRX）の取引結果（速報値）・調整力必要量、内閣府、気象庁 ほかから サイエンスエックス株式会社が機械で計算した参考の値（%s%s）" % (BASE, PATH)) if J else \
@@ -880,7 +886,7 @@ def outlook_sections(d, lang, figs, ver, no):
     J = lang == "ja"
     o = outlook_of(d)
     base = PATH if J else PATH_EN
-    pn = (lambda c: o["names"].get(c) or c) if J else (lambda c: PROD_EN[c])
+    pn = (lambda c: PROD_JA.get(c, c)) if J else (lambda c: PROD_EN[c])
     an = (lambda a: a) if J else (lambda a: AREA_EN[a])
     dl, ctx = o["daily"], o.get("context") or {}
     have = [c for c in OCODES if c in dl]
@@ -1170,7 +1176,7 @@ def outlook_sections(d, lang, figs, ver, no):
             continue
         rows.append([esc(an(a)), esc(f(v["q"], 1)), esc("%d%%" % round(v["full_share_mtd"] * 100)), esc("%d%%" % round(v["r_mtd"] * 100) if v.get("r_mtd") is not None else "")])
     if rows and sw.get("from") and sw.get("to"):
-        pb.append("<h3>%s</h3>" % esc("一次調整力（オフライン）の席（%s〜%s）" % (md_ja(sw["from"]), md_ja(sw["to"])) if J else "Primary reserve (offline) seats (%s–%s)" % (md_en(sw["from"]), md_en(sw["to"]))))
+        pb.append("<h3>%s</h3>" % esc("一次調整力（オフライン枠）の席（%s〜%s）" % (md_ja(sw["from"]), md_ja(sw["to"])) if J else "Primary reserve (offline category) seats (%s–%s)" % (md_en(sw["from"]), md_en(sw["to"]))))
         pb.append("<p>%s %s</p>" % (esc("一次調整力のオフラインの枠（席）は、エリアごとに量が決まっていて、そのエリアにある電源が落札できるのは、その量までです。席がいっぱいだったコマの割合が高いエリアでは、それ以上は通らないので、同じエリアの札どうしの取り合いになります。値段の動きは下の表のとおりです。" if J else
                                                          "The offline primary reserve slot (seats) has a fixed amount in each area, and power sources in that area can win only up to that amount. In areas where a high share of slots had full seats, nothing more can get through, so bids within the same area compete with each other. Prices are shown in the table below."),
                                                      kl(lang, "quantity", "seat", "席の読み方（ナレッジ）" if J else "How seats work (knowledge)")))
@@ -1235,8 +1241,8 @@ def outlook_sections(d, lang, figs, ver, no):
     o4c = (o.get("o4") or {}).get("codes") or {}
     if o4c and "o4" in ofigs:
         test = "test" in ((o.get("o4") or {}).get("kinds") or [])
-        cap = ("見通しと実際（一次調整力（オンライン）と三次調整力②・直近30日・前の日に出した1日先の見通しと幅）%s" % ("。金の破線は過去のデータで試した値（その日までのデータだけで出し直した物）" if test else "")) if J else \
-              ("Outlook versus outcome (primary reserve (online) and tertiary reserve 2; last 30 days; 1-day-ahead outlook made the day before, with ranges)%s" % (
+        cap = ("見通しと実際（一次調整力と三次調整力②・直近30日・前の日に出した1日先の見通しと幅）%s" % ("。金の破線は過去のデータで試した値（その日までのデータだけで出し直した物）" if test else "")) if J else \
+              ("Outlook versus outcome (primary reserve and tertiary reserve 2; last 30 days; 1-day-ahead outlook made the day before, with ranges)%s" % (
                   "; dashed gold = values from tests on past data (re-made using only data up to each day)" if test else ""))
         pc.append(fig("o4", cap))
     rows = []
@@ -1334,7 +1340,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
                               "日ごとの数字（1日から・資料にそのまま使える表）", "データの時点と出典")
         d_lead = "図の元の数字を、受渡日ごとに並べました。需給調整市場は速報値です。「—」は、まだ公表されていない日です。"
         e_note = ("応札倍率＝応札量÷募集量、平均落札価格＝落札量で重みを付けた平均（円/kW・30分）。全国の値（公表ファイルの合計の列）。今月の数字は月の途中の速報値で、"
-                  "月が終わると変わります。月が終わってから公表される確報値とは少し違うことがあります。出典: 電力需給調整力取引所（EPRX）公表の取引結果（速報値）。当社集計。")
+                  "月が終わると変わります。月が終わってから公表される確報値とは少し違うことがあります。" + PRIMARY_NOTE["ja"] + "出典: 電力需給調整力取引所（EPRX）公表の取引結果（速報値）。当社集計。")
         j_note = ("平均は30分コマの単純平均。4時間の値差は、その日の高い8コマ（4時間）の平均から安い8コマの平均を引いた差の、日ごとの平均です（安い時間と高い時間の順番、"
                   "充放電で失う電気、手数料・税・託送の費用は見ていません。収益を示すものではありません）。出典: 日本卸電力取引所（JEPX）公表のスポット市場の取引結果。当社集計。")
         csvl = '<p class="md-note">卸電気の日ごとの数字（今月と前月・10エリア）: <a href="/research/flash/jepx-daily.csv" download>CSV（日ごとの平均と4時間の値差）</a></p>'
@@ -1372,7 +1378,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
                               "Daily figures from the 1st (tables you can reuse)", "Data dates and sources")
         d_lead = "The numbers behind the charts, by delivery day. Balancing market figures are preliminary. A dash means the day has not been published yet."
         e_note = ("Bid ratio = bids / procurement; average winning price = weighted by awarded volume (yen/kW per 30 min). National totals. This month's figures are preliminary "
-                  "and change after the month ends; final values published later can differ slightly. Source: EPRX trading results (preliminary), aggregated by ScienceX.")
+                  "and change after the month ends; final values published later can differ slightly. " + PRIMARY_NOTE["en"] + " Source: EPRX trading results (preliminary), aggregated by ScienceX.")
         j_note = ("Averages are simple averages of half-hour slots. The 4-hour spread is the average of the 8 most expensive slots minus the average of the 8 cheapest, averaged over days "
                   "(it ignores slot order, losses, fees, taxes and network charges, and is not a revenue figure). Source: JEPX spot market results, aggregated by ScienceX.")
         csvl = '<p class="md-note">JEPX daily figures (this month and last month, 10 areas): <a href="/en/research/flash/jepx-daily.csv" download>CSV (daily averages and 4-hour spreads)</a></p>'
