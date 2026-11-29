@@ -372,7 +372,7 @@
  "en/column-balancing-stats-bids.html": [
   "There are two kinds of bidders. For large thermal plants, the guide price of a bid is “the profit it could have made selling wholesale + ¥0.33 + fees”, and thermal bids for Primary Reserve stayed at ¥1.9–3.3.",
   "The price cap for Primary Reserve, Secondary Reserve 1 and the combined product came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September), and the battery price in the seats went from ¥12.25 in April to ¥2.69 in October.",
-  "While Primary bids in the region fell short of the volume sought, the seat price stayed at around 80% of the price cap; it fell after bids came to exceed the volume sought, in the West in June and in the East in October."
+  "While Primary bids in the region were below the volume sought, the seat price stayed at around 80% of the price cap; it fell after bids came to exceed the volume sought, in the West in June and in the East in October."
  ],
  "en/column-balancing-stats-daily.html": [
   "Battery bids carried over from the previous day, and the price level tended to land near the previous day's. Whether it would rise or fall could hardly be read.",
@@ -380,7 +380,7 @@
   "The big steps appeared in public papers 4 days to about 2 months before they took effect; read the outlook in our market reports as a range, built on the most recent level."
  ],
  "en/column-balancing-stats-quantity.html": [
-  "The volume sought is “the required-volume table − what is secured outside the market”; from 14 March 2026, for every product except Tertiary Reserve 2, the market buys only up to the ordinary fluctuation (1σ).",
+  "The volume sought is “the required-volume table − what is secured outside the market”; from 14 March 2026, for every product except Tertiary Reserve 2, the cover against ordinary fluctuations is bought in the market only up to one width of the fluctuation (1σ).",
   "The number of seats (the offline quota of Primary Reserve) is set area by area; in November 2026 seats were full in 81% of slots in Tokyo and 96% in Chubu, and 0% in Kansai and Chugoku.",
   "When the volume sought in the West rose in November 2026, Kansai, where seats were open, went back up to ¥6.80, while Chubu, where they were full, stayed at ¥1.87."
  ],
@@ -648,6 +648,26 @@
   "募集量并没有减到三分之一：必要量为0.55，实际投放到市场的募集量为0.62，最大的复合商品为0.97，几乎持平。",
   "储能专属额度的不足率从4〜6月的67.9%降至8月的53%，仍空着一半，填到八成的只有东京。",
   "九州在上限仍为15日元的情况下8月降到4.9日元，从投标增加的分区开始，价格已不再由上限、而是由投标来决定。"
+ ],
+ "zh-column-balancing-stats-bids.html": [
+  "卖方有2种。大型火电的报价参考为“在批发市场本可赚到的利润＋0.33日元＋手续费”。一次调频的火电报价一直在1.9〜3.3日元。",
+  "一次调频・二次调频①・复合产品的上限价格从19.51日元降到15日元（2026年3月14日）、10日元（9月1日），座位中储能的价格从4月的12.25日元变为10月的2.69日元。",
+  "在采购范围内的一次调频报价少于采购量期间，座位的价格一直在上限价格的8成左右；西在6月、东在10月报价超过采购量之后才下降。"
+ ],
+ "zh-column-balancing-stats-daily.html": [
+  "储能的报价会延续前一天，价格水平容易落在前一天附近。涨还是跌，几乎无法预判。",
+  "周六日・节假日，批发电价与火电・抽水蓄能的报价下降，储能的报价几乎不随星期变化。天气影响到的，是三次备用②的采购量，以及火电・抽水蓄能的报价。",
+  "大的台阶，在开始前4天〜约2个月就出现在公开资料里。市场报告的展望，以最近的水平为基础，按区间来读。"
+ ],
+ "zh-column-balancing-stats-quantity.html": [
+  "采购量由“所需量的表 − 在市场之外确保的部分”决定。2026年3月14日起，除三次备用②外的所有产品，应对日常波动的部分在市场里只买到1个波动幅度（1σ）。",
+  "座位（一次调频离线类别）数按分区决定。2026年11月座位已满的时段，东京81%・中部96%，关西・中国地区为0%。",
+  "2026年11月西的采购量增加时，座位有空的关西回升到6.80日元，座位已满的中部仍为1.87日元。"
+ ],
+ "zh-column-balancing-stats.html": [
+  "收入＝“中标价格 × 中标比例”。座位的全国平均，从2026年2月的18.14日元×94%，变为10月的2.69日元×65%。",
+  "采购量与价格无关，由规则决定。一次调频（含座位部分的整体）从2024年4月的3,354MW减到2026年10月的1,096MW，在改变规则的那天像台阶一样减少。",
+  "卖方有火电・抽水蓄能与储能2种，每天的涨跌几乎无法预判。大的转折点，在开始前4天〜约2个月就出现在公开资料里。"
  ],
  "zh-column-bess-insurance.html": [
   "光伏的\"动产综合＋营业中断\"无法直接套用于储能电站：动产综合保险在各家条款中明文将出力500kW以上的发电站列为对象之外。",

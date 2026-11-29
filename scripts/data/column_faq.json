@@ -551,7 +551,7 @@
  ],
  "en/column-balancing-stats-quantity.html": [
   {
-   "a": "The volume bought in the market is “the required-volume table − what is secured outside the market”. The required volume is set by a formula for covering fluctuations in electricity, and the exchange publishes it, half a year at a time, as the “Required balancing capacity”. From that, what is secured outside the market, such as negotiated contracts with pumped-hydro plants, is subtracted. From 14 March 2026, for every product except Tertiary Reserve 2, the market buys up to the ordinary fluctuation (1σ), and the rest is secured outside the market. Price does not enter this formula.",
+   "a": "The volume bought in the market is “the required-volume table − what is secured outside the market”. The required volume is set by a formula for covering fluctuations in electricity, and the exchange publishes it, half a year at a time, as the “Required balancing capacity”. From that, what is secured outside the market, such as negotiated contracts with pumped-hydro plants, is subtracted. From 14 March 2026, for every product except Tertiary Reserve 2, the cover against ordinary fluctuations is bought in the market up to one width of the fluctuation (1σ), and anything beyond that is secured outside the market (for Primary Reserve, the cover for the largest generator tripping is still bought in the market). Price does not enter this formula.",
    "q": "How is the volume sought (procurement volume) in Japan's balancing market decided?"
   },
   {
@@ -954,6 +954,62 @@
   {
    "a": "没有。以一次为例，必要量由σ乘在其上的平常时部分，与为分区内最大发电厂停机做准备、不随σ变化的异常时部分相加而成。本公司按EPRX公布的数字相除，2026年度对2025年度，一次的必要量为0.55、募集量为0.62，复合商品为0.97，变成三分之一的商品×分区一个也没有。全国的募集量中，减到一半以下的，只有储能中标份额占98〜100%的一次离线额度（0.45）。",
    "q": "由3σ改为1σ后，募集量变成三分之一了吗？"
+  }
+ ],
+ "zh-column-balancing-stats-bids.html": [
+  {
+   "a": "上限价格设在除三次备用②外的5种产品上。一次调频・二次调频①・复合产品，从19.51日元降到15日元（2026年3月14日）、10日元（2026年9月1日）。二次调频②・三次备用①仍为7.21日元，三次备用②没有上限价格。单位是 日元/kW・30分钟。2026年11月24日的政府报告，对辅助服务市场的应有形态写的是“继续研讨”（原文：引き続き検討）。",
+   "q": "辅助服务市场的上限价格是多少？"
+  },
+  {
+   "a": "大型火电・抽水蓄能的报价参考为“在批发市场本可赚到的利润（机会成本）＋0.33日元＋手续费”，它不是由批发电价本身，而是由批发电价与燃料成本之差决定的。燃料上涨时，批发电价与成本一起上涨。2026年4月到11月批发电价从14.8日元涨到29.2日元/kWh，一次调频的火电报价仍在2.15〜3.10日元。",
+   "q": "批发电价上涨，为什么火电的报价仍在2〜3日元？"
+  },
+  {
+   "a": "西（中部〜九州）在2026年6月一次调频的报价增加，超过了采购量（报价÷采购量从0.91升到1.28）。东（东北・东京）是在10月1日采购量减少后超过的（从0.86升到1.45）。超过之前，座位的价格一直在上限价格的8成左右；超过之后，先出现不中标的报价，接着价格下降。",
+   "q": "座位的价格，为什么西先下降？"
+  }
+ ],
+ "zh-column-balancing-stats-daily.html": [
+  {
+   "a": "涨还是跌，几乎读不出来。价格水平容易落在前一天附近，但“与前一天相同”这一预测准确的，是因规则变更出现台阶的时期（2026年9月18日〜11月27日），没有台阶的7〜8月并不准。大幅变动的，是采购量与上限价格规则改变的日子。",
+   "q": "能预测辅助服务市场第二天的价格吗？"
+  },
+  {
+   "a": "影响方式因产品而不同。三次备用②的采购量随天空状况变化，在太阳能出力中等的日子采购最多。炎热经由批发电价，影响火电・抽水蓄能的报价。天气影响储能报价的形态，在2026年4〜8月没有找到。同一个月内每天的涨跌中，天气通过批发电价与需求猜中的部分为5〜8%。",
+   "q": "天气会影响辅助服务市场的价格吗？"
+  },
+  {
+   "a": "过去的例子中，都在开始前4天〜约2个月（69天）就出现在公开资料里。上限价格10日元（2026年9月1日）在49天前提出方案，东日本一次调频公式的重新审定（10月1日）在62天前决定，关西采购量的增加（11月4日起）在36天前用图预告。出现的地方有：广域机构的小委员会、政府的工作部会、监视等委员会的专门会议、交易所的通知、输配电企业的通知。",
+   "q": "采购量与上限价格的变更，能提前多久知道？"
+  }
+ ],
+ "zh-column-balancing-stats-quantity.html": [
+  {
+   "a": "市场采购量＝“所需量的表 − 在市场之外确保的部分”。所需量由应对电力波动的公式决定，交易所以“调整力必要量”为名，每次公布半年的量。再从中扣除抽水蓄能随意合同等在市场之外确保的部分。2026年3月14日起，除三次备用②外的所有产品，应对日常波动的部分在市场里只买到1个波动幅度（1σ），超出的部分在市场之外确保（一次调频中，应对最大一台发电机停机的备量，现在仍在市场里买）。价格不在这个公式里。",
+   "q": "辅助服务市场的采购量（募集量）是怎样决定的？"
+  },
+  {
+   "a": "不会。即使是电力余裕小的时段（后天的广域备用率低于10%），市场采购量也不会增加。按规则，增加的部分靠未进入市场的电厂余力来确保。三次备用②则相反，在这样的时段表会换掉，采购量减少约6成（2026年3月14日〜8月为 −61%）。",
+   "q": "电力余裕小的日子，市场会多买吗？"
+  },
+  {
+   "a": "2026年11月（截至27日）座位已满的时段比例，中部96%・东京81%・九州56%・东北10%，关西・中国地区・北陆・四国・北海道为0%。这是统计位于该分区的座位电源中标量达到“座位数 − 1MW”以上的30分钟所得的值（本公司汇总电力供需调整力交易所的交易结果）。",
+   "q": "一次调频离线类别（座位）在哪些分区被填满？"
+  }
+ ],
+ "zh-column-balancing-stats.html": [
+  {
+   "a": "由卖方提交的报价价格决定。中标的报价，各自按自己报出的价格结算（只有超过上限价格的部分，改按上限价格结算）。买方输配电企业只决定量，不定价格。收入＝“中标价格 × 中标比例”。",
+   "q": "辅助服务市场的价格由什么决定？"
+  },
+  {
+   "a": "它与2件事在同一时期发生下降。①一次调频的上限价格从19.51日元降到15日元、10日元。②在座位所在的一次调频采购范围内，报价开始超过采购量（西＝中部〜九州在6月，东＝东北・东京在10月）。哪件事起了多大作用，无法分开。座位的全国平均，从2026年2月的18.14日元×94%，变为10月的2.69日元×65%。",
+   "q": "储能的座位（一次调频离线类别）的价格，为什么在2026年下降了？"
+  },
+  {
+   "a": "本页是对过去已发生之事的说明，没有写今后的价格。每天的价格容易落在前一天附近，但涨还是跌，几乎读不出来。能事先知道的，是采购量与上限价格规则改变的日子。核实过的5次大的转折点，都在开始前4天〜约2个月就出现在公开资料里。",
+   "q": "能知道辅助服务市场今后的价格吗？"
   }
  ],
  "zh-column-bess-insurance.html": [
