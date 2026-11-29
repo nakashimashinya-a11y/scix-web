@@ -849,6 +849,7 @@ PROD_HINT = {"1-0": ("電気の乱れに10秒以内で応える力", "responds t
              "3-2": ("60分以内に応える力（太陽光などの読み違いを埋める）", "responds within 60 minutes, covering solar and other forecast errors")}
 SCSS = """
 #outlook .rp-body,#schedule .rp-body,#outlook .rp-table,#schedule .rp-table{max-width:1120px}
+#outlook,#schedule,#accuracy,#drivers{scroll-margin-top:96px}   /* 印（#outlook など）に着いた時に、上の帯が見出しを隠さない（蓄電所マーケットのエリアの頁から ?area=<slug>#outlook で来る） */
 #outlook h3,#schedule h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px}
 .fl-pickbox{margin:4px 0 14px;padding:12px 14px;border:1.5px solid #D2DCF2;border-radius:14px;background:#F7F9FE}
 .fl-pickbox .h{font-size:.86rem;font-weight:800;color:var(--navy);margin:0 0 6px}
