@@ -22,6 +22,8 @@ CODES = [("1-0", "一次調整力"), ("1-1", "一次調整力（オフライン�
          ("3-1", "三次調整力①"), ("3-2", "三次調整力②"), ("4-0", "複合商品")]
 ORDER = ["moves", "e1", "e2", "e3", "e4", "e5", "e6", "eprx", "j1", "j2", "j3", "j4", "j5", "jepx", "daily", "asof"]
 ORDER_O = ORDER[:1] + ["outlook", "drivers", "accuracy"] + ORDER[1:]     # 見通しがある日（「今月の動き3つ」のすぐ後に節A〜C）
+ORDER_L = ORDER[:1] + ["outlook", "outlook-long", "outlook-area", "schedule", "drivers", "accuracy", "accuracy-long"] + ORDER[1:]   # 長い先もある日
+FIGS_L = ["o1", "l1", "l2", "o2", "o3", "o4"]                          # 長い先もある日の見通しの図の並び（頁の順）
 SVG = b'<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="100pt" height="50pt" viewBox="0 0 100 50"></svg>\n'
 
 
@@ -237,6 +239,7 @@ def main():
         got, why = b.load_figs(d, os.path.join(t, "figs"))
         assert got == {} and "j5" in why, why
     outlook_tests(d)
+    long_tests(d)
     print("ok")
 
 
@@ -344,6 +347,89 @@ def outlook_tests(d):
         assert len(got) == 22, "見通しの無い日は今までの22枚だけ"
     shutil.rmtree(kroot, ignore_errors=True)
     b.KN_ROOT = b.ROOT
+
+
+
+def make_long(made_on="2026-11-24"):
+    """合成の長い先（outlook.json の long と同じ形）。"""
+    D = datetime.date.fromisoformat(made_on)
+    day = lambda k: (D + datetime.timedelta(days=k)).isoformat()  # noqa: E731
+    weeks = [{"k": k, "from": day(7 * k - 6), "to": day(7 * k)} for k in range(1, 9)]
+    months = [{"key": "2026-11", "label": "当月の残り", "from": day(1), "to": "2026-11-30"}, {"key": "2026-12", "label": "翌月", "from": "2026-12-01", "to": "2026-12-31"},
+              {"key": "2027-01", "label": "翌々月", "from": "2027-01-01", "to": "2027-01-31"}, {"key": "2027-02", "label": "3か月先", "from": "2027-02-01", "to": "2027-02-28"}]
+    pr = lambda v: {"mid": v, "lo80": v * 0.8, "hi80": v * 1.25, "lo50": v * 0.9, "hi50": v * 1.1}  # noqa: E731
+    nat = {c: {"weeks": [{"k": k, "price": pr(2.0 + i), "req": {"mid": 1000.0 + i, "basis": "level"}, "band_is": "80%" if k <= 2 else "目安"} for k in range(1, 9)],
+               "months": [dict({"key": m["key"], "price": pr(2.0 + i), "req": {"mid": 1000.0 + i, "basis": "level"}, "band_is": "目安", "known_days": 20 if j == 0 else 0},
+                               **({"month_mid": 2.5 + i} if j == 0 else {})) for j, m in enumerate(months)]} for i, (c, _) in enumerate(CODES)}
+    area = {c: {a: {"days": [{"date": day(h), "price": pr(1.5)} for h in range(1, 8)], "weeks": [{"k": k, "price": pr(1.5)} for k in range(1, 9)],
+                    "months": [{"key": m["key"], "price": pr(1.5)} for m in months], "req": {"weeks": [], "months": []}} for a in b.AREAS9} for c, _ in CODES}
+    area["1-1"]["四国"]["weeks"][0]["price"] = {"mid": None}                 # 落札の無い所＝「—」
+    sk = lambda: {"weeks": [{"k": k, "n": 100, "n_indep": 20, "mae": 0.3 + k / 10, "mae_naive": 0.35 + k / 10, "cover80": 0.8, "band_is": "80%" if k <= 2 else "目安"} for k in range(1, 9)],  # noqa: E731
+                  "months": [{"h": h, "n": 50, "n_indep": n, "mae": 0.5, "mae_naive": 0.6, "cover80": 0.4, "band_is": "目安"} for h, n in (("当月の残り", 5), ("1か月先", 4), ("2か月先", 3), ("3か月先", 2))]}
+    skill = {c: sk() for c, _ in CODES}
+    skill["area"] = {c: sk() for c, _ in CODES}
+    return {"made_on": made_on, "weeks": weeks, "months": months, "national": nat, "area": area,
+            "table": {"1-0": {"全国": [{"month": "2026-11", "mw": 1526.1}, {"month": "2026-12", "mw": 1500.7}]}}, "skill": skill,
+            "scheduled": [{"date": "2026-12-01", "kind": "need", "title": "必要量の表の月替わり（表の値の変わり・MW）", "effect": {"1-0": -25.4}},
+                          {"date": "2026-12-01", "kind": "need", "title": "必要量の表の月替わりで買う量が変わる", "effect": {}, "source_url": "https://www.eprx.or.jp/information/requirements_table.php"},
+                          {"date": "2026-12-05", "kind": "outage", "title": "ある火力発電所 1号機 の停止（中部）", "effect": {"mw": 700.0, "end_planned": "2026-12-06", "fuel": "火力"}},
+                          {"date": "2026-12-29", "kind": "holiday", "title": "年末年始（休日の多い時期）", "effect": {}},
+                          {"date": "2027-01-05", "kind": "other", "title": "売主の都合", "effect": {}}],
+            "notes": ["決まりが今のままなら、の見通しです。", "予定に載っている決まりの変わり目は、下の一覧（scheduled）です。"],
+            "rule_share": {"share_err": 0.734, "share_rows": 0.616, "n": 3430, "days": ["2026-09-01", "2026-10-01"]},
+            "req_basis": {c: "level" for c, _ in CODES}, "basis": {}, "past_weeks": {}}
+
+
+def long_tests(d):
+    """長い先・エリアごと（2026-11-29 中島「エリアごと、商品ごとにもっと長く出せるよね」）。無い日は今のまま（上の試験）、ある日は4節と図2枚。"""
+    body = lambda h: h.split("<body")[1]  # noqa: E731
+    x = with_outlook(d)
+    x["outlook"]["long"] = make_long(x["made_on"])
+    x["figs"]["outlook"] = list(b.OFIG_NAMES) + list(b.LFIG_NAMES)
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    for lang in ("ja", "en"):
+        html, _, _, core = b.render(x, lang, "2026-11-24", "2026-11", allf)
+        check_page(html, lang, x, ORDER_L, FIGS_L)
+        assert "None" not in body(html) and "nan" not in body(html).lower().replace("finance", "") and "\x00" not in html, lang
+        assert not b.safety([core]) and not b.safety([core], b.brp.FORBIDDEN_EN if lang == "en" else None), lang
+        a = html.split('id="outlook-long"')[1].split("</section>")[0]
+        assert a.count("※") >= 6 * 7, "目安の印"
+        assert (b.DISCLAIM if lang == "ja" else b.esc(b.DISCLAIM_EN)) in a
+        ar = html.split('id="outlook-area"')[1].split("</section>")[0]
+        assert ar.count("<details") == 7 and ar.count("<details class=\"fl-det\" open>") == 2 and "—" in ar, "折りたたみと欠け"
+        row = re.search(r"<tr><th scope=\"row\">%s</th>(.*?)</tr>" % re.escape(b.AREA_EN["東京"] if lang == "en" else "東京"), ar).group(1)
+        marks = [("※" in td) for td in re.findall(r"<td>(.*?)</td>", row)]
+        assert marks == [False, False, True, True, True, True, True], marks     # 幅が目安の長さ（9エリアまとめの band_is・月は全部）に※
+        c = html.split('id="accuracy-long"')[1].split("</section>")[0]
+        assert ("まだ3つ・2つしか無く" if lang == "ja" else "only 3 and 2 non-overlapping") in c and "0.00" not in c, "月の数が足りない所"
+        assert ("73%" in c) and ("62%" in c), "外れの出どころ"
+        sc = html.split('id="schedule"')[1].split("</section>")[0]
+        assert sc.count("<tr>") == 3 + 3, "表の月替わりの2行は1行に・禁止語の行は出さない・種類ごとの表"
+        assert "売主" not in html and "（scheduled）" not in html and "下の一覧" not in html
+        dr = html.split('id="drivers"')[1].split("</section>")[0]
+        assert 'href="#schedule"' in dr, "#drivers の予定は #schedule へ"
+        for n in (b.LONG_CSV, b.NEED_CSV):
+            assert n in html
+    # 今日の物でない long は出さない（見通しの頁は今のまま）
+    y = copy.deepcopy(x)
+    y["outlook"]["long"]["made_on"] = "2026-11-23"
+    h = b.render(y, "ja", "2026-11-24", "2026-11", allf)[0]
+    check_page(h, "ja", y, ORDER_O, b.OFIG_NAMES)
+    assert "outlook-long" not in h and "#outlook-long" not in h
+    # 節が1つ落ちても他は出る（壊れた材料）
+    z = copy.deepcopy(x)
+    z["outlook"]["long"]["skill"] = None
+    h = b.render(z, "ja", "2026-11-24", "2026-11", allf)[0]
+    assert 'id="accuracy-long"' not in h and 'id="outlook-long"' in h and 'id="outlook-area"' in h
+    z["outlook"]["long"]["area"] = "壊れた形"                                  # 例外で落ちる節は、その節だけ出さない
+    h = b.render(z, "en", "2026-11-24", "2026-11", allf)[0]
+    assert 'id="outlook-area"' not in h and 'id="outlook-long"' in h and 'id="schedule"' in h
+    # CSV
+    lc = b.long_csv(x, "ja", "long").decode("utf-8").split("\r\n")
+    assert lc[0].startswith('\ufeff"出典:') and len(lc) == 2 + 7 * (8 + 4 + 9 * (7 + 8 + 4)) + 1, len(lc)
+    assert b.long_csv(x, "en", "acc").decode("utf-8").count("\r\n") == 2 + 7 * 2 * 12
+    assert b.long_csv(x, "ja", "need").decode("utf-8").count("\r\n") == 2 + 2
+    assert b.long_csv(d, "ja", "long").decode("utf-8").count("\r\n") == 2 + 1, "無い日は出どころと見出しと注だけ"
 
 
 if __name__ == "__main__":
