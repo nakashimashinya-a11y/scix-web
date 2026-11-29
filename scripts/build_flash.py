@@ -1089,9 +1089,9 @@ def series(d, L, c, a):
     r7 = [v for v in hist[-7:] if v is not None]
     # 予実を図で（2026-11-29 中島「予実管理をして最新の予測データを提供し続けて」）: 前の日の朝の時点の「あす」の見通し（台帳・直近28日）を、実際の線と同じ日に並べる。
     # 全国は [真ん中, 幅の下, 幅の上]、管区は真ん中だけ。あすを出している商品だけ（幅が当たらない商品の過去の幅は出さない）。台帳に無い日は None（描かない）
-    past, PA = None, (o.get("past") or {})
-    src = ((PA.get("nat") or {}).get(c)) if a == NAT else (((PA.get("area") or {}).get(c) or {}).get(a))
-    if tom and hist and isinstance(src, list) and all(re.match(r"^\d{4}-\d{2}-\d{2}$", str(x or "")) for x in (d0, PA.get("from"))):
+    past, PA = None, o.get("past")
+    src = dig(PA, "nat", c) if a == NAT else dig(PA, "area", c, a)
+    if tom and hist and isinstance(src, list) and is_day(d0) and is_day(dig(PA, "from")):
         p0, h0 = datetime.date.fromisoformat(PA["from"]), datetime.date.fromisoformat(d0)
         pm = {(p0 + datetime.timedelta(days=i)).isoformat(): v for i, v in enumerate(src)}
         good = (lambda v: isinstance(v, list) and len(v) == 3 and all(num_ok(x) for x in v)) if a == NAT else num_ok
@@ -1251,8 +1251,9 @@ def simple_block(d, L, lang, a):
 def past_label(d, lang, a):
     """図に重ねる「前の日の時点の見通し」の色の見出し。実際に毎朝出した見通しが台帳に入るまでは、その日までのデータだけで計算し直した物（過去の試し）と書く。"""
     J = lang == "ja"
-    PA = (outlook_of(d) or {}).get("past") or {}
-    lf, p0 = PA.get("live_from"), PA.get("from")
+    PA = (outlook_of(d) or {}).get("past")
+    lf, p0 = dig(PA, "live_from"), dig(PA, "from")
+    lf, p0 = (lf if is_day(lf) else None), (p0 if is_day(p0) else None)
     what = ("「あす」の見通しの幅" if a == NAT else "「あす」の見通し（点線）") if J else ("range of the “tomorrow” outlook" if a == NAT else "“tomorrow” outlook (dotted)")
     if lf and p0 and lf <= p0:
         return ("前の日に出していた%s" % what) if J else "%s published the day before" % what.capitalize()
@@ -1267,9 +1268,10 @@ def track_line(d, L, lang):
     あすの見通しを実際と比べた受渡日が TRACK_MIN 日に満たない間）は出さない。数えるのは、全国の「あす」を、いま出している商品だけ（頁に出していない商品は数えない）。
     入力の track.n は 商品×何日先×出した日 の行の数なので「◯日分」には使わず、日数は track.h1.days（あすの見通しを比べた受渡日の数）を使う。"""
     J = lang == "ja"
-    tr = (outlook_of(d) or {}).get("track") or {}
-    h1 = tr.get("h1") or {}
-    by = h1.get("by_code") or {}
+    tr = (outlook_of(d) or {}).get("track")
+    tr = tr if isinstance(tr, dict) else {}
+    h1 = tr.get("h1") if isinstance(tr.get("h1"), dict) else {}
+    by = h1.get("by_code") if isinstance(h1.get("by_code"), dict) else {}
     codes = [c for c in SIMPLE_ORDER if _sh(L, c, NAT)[0] and isinstance(by.get(c), list) and len(by[c]) == 2 and all(num_ok(x) for x in by[c])]
     n, k = sum(by[c][0] for c in codes), sum(by[c][1] for c in codes)
     days = h1.get("days")
@@ -1502,6 +1504,19 @@ def num_ok(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and not (isinstance(v, float) and math.isnan(v))
 
 
+def dig(x, *keys):
+    """入れ子の辞書を順にたどる。途中が辞書でなければ None（形の違う入力で落ちない）。"""
+    for k in keys:
+        if not isinstance(x, dict):
+            return None
+        x = x.get(k)
+    return x
+
+
+def is_day(v):
+    return isinstance(v, str) and bool(re.match(r"^\d{4}-\d{2}-\d{2}$", v))
+
+
 def at_note(label_ja, label_en, iso, lang):
     """材料の時点（図の脇に小さく書く＝古い物を今の物として出さない）。読めなければ ""。"""
     day, t = hm_of(iso)
@@ -1571,7 +1586,7 @@ def why_card(d, L, lang, c, a, S):
     today = o["made_on"]
     m = (((o.get("daily") or {}).get(c) or {}).get("method")) or {}
     sh = ((L.get("show") or {}).get(c) or {}).get(a) or {}
-    ctx = o.get("context") or {}
+    ctx = o.get("context") if isinstance(o.get("context"), dict) else {}
     per = period_of(S, today)
     ins, outs, kinds = [], [], set()
     # 決め方: いまの水準
@@ -1653,19 +1668,23 @@ def why_card(d, L, lang, c, a, S):
 def pumped_in(ctx, a, per):
     """出している期間に掛かる、揚水の停止の計画（200MW 以上・その管区。全国は全部）。号機ごとに1つ。返り: [{plant, unit, area, mw, start, end}]（大きい順）。"""
     by = {}
-    for b in ((ctx.get("outages") or {}).get("units") or []):
-        if b.get("fuel") != "揚水" or b.get("kind") != "計画停止" or not num_ok(b.get("mw")) or not b.get("start") or b.get("area") not in AREA_SLUG:
+    units = dig(ctx, "outages", "units")
+    for b in (units if isinstance(units, list) else []):
+        if not isinstance(b, dict) or b.get("fuel") != "揚水" or b.get("kind") != "計画停止" or not num_ok(b.get("mw")) or not is_day(b.get("start")):
             continue
-        if (a != NAT and b.get("area") != a) or b["start"] > per[1] or (b.get("end_planned") or "9999") < per[0]:
+        if not isinstance(b.get("area"), str) or b["area"] not in AREA_SLUG or not all(isinstance(b.get(k), str) for k in ("plant", "unit") if b.get(k) is not None):
+            continue
+        end = b.get("end_planned") if is_day(b.get("end_planned")) else None
+        if (a != NAT and b["area"] != a) or b["start"] > per[1] or (end or "9999") < per[0]:
             continue
         k = (b.get("plant") or "", b.get("unit") or "", b["area"])
         x = by.get(k)
         if not x:
-            by[k] = {"plant": k[0], "unit": k[1], "area": k[2], "mw": b["mw"], "start": b["start"], "end": b.get("end_planned")}
+            by[k] = {"plant": k[0], "unit": k[1], "area": k[2], "mw": b["mw"], "start": b["start"], "end": end}
         else:                                           # 同じ号機の重なった登録は、いちばん早い始まり〜いちばん遅い終わり・大きい出力
             x["mw"] = max(x["mw"], b["mw"])
             x["start"] = min(x["start"], b["start"])
-            x["end"] = None if (x["end"] is None or not b.get("end_planned")) else max(x["end"], b["end_planned"])
+            x["end"] = None if (x["end"] is None or not end) else max(x["end"], end)
     return sorted(by.values(), key=lambda x: (-x["mw"], x["start"], x["plant"], x["unit"]))
 
 
@@ -1673,15 +1692,16 @@ def watch_notes(d, L, lang, a, S, kinds):
     """管区の札の下の「気をつける予定」の読み方（札に出た種類の説明を1回ずつ）と、その管区の揚水の停止の計画。式に入れていない物だけ。返り: HTML か ""。"""
     J = lang == "ja"
     o = outlook_of(d)
-    ctx = o.get("context") or {}
+    ctx = o.get("context") if isinstance(o.get("context"), dict) else {}
     pers = [p for p in (period_of(s, o["made_on"]) for s in S.values()) if p]
     if not pers:
         return ""
     per = (min(p[0] for p in pers), max(p[1] for p in pers))
     li = []
     if "table" in kinds:
-        li.append("必要量の表が替わる日: 買う量の変わり目は、お知らせの日にそのまま入ります。この前後は、見通し（いまの水準が続くと置いた値）が外れやすくなります。" if J else
-                  "Requirement table switch: changes in the volume bought take effect exactly on the announced date. Around that date the outlook (which assumes the current level continues) is more likely to miss.")
+        li.append("必要量の表（送配電会社が要るとした量の表）が替わる日: 買う量の変わり目は、お知らせの日にそのまま入ります。この前後は、見通し（いまの水準が続くと置いた値）が外れやすくなります。" if J else
+                  "Requirement table switch (the table of volumes grid operators say they need): changes in the volume bought take effect exactly on the announced date. "
+                  "Around that date the outlook (which assumes the current level continues) is more likely to miss.")
     pm = pumped_in(ctx, a, per)
     if pm:
         x = pm[0]
@@ -1714,15 +1734,21 @@ def watch_notes(d, L, lang, a, S, kinds):
 def outage_lanes(og, today, n_each=10, n_all=20):
     """停止の横棒に出す号機: 今日〜14日先に掛かる停止（入力は200MW以上）を号機ごとに1本にまとめ（重なる登録は1つの棒に）、揚水とそれ以外を大きい順に n_each 本ずつ
     （片方が少なければ他方を足して n_all 本まで）。揚水を分けるのは、大きい順だけだと火力で埋まって揚水が1本も出ないため。返り: (揚水, それ以外, 全部の号機, 窓の終わり)。"""
-    win = og.get("window") or []
-    end = win[1] if len(win) == 2 and re.match(r"^\d{4}-\d{2}-\d{2}$", str(win[1])) else (datetime.date.fromisoformat(today) + datetime.timedelta(days=14)).isoformat()
+    win = og.get("window") if isinstance(og.get("window"), list) else []
+    end = win[1] if (len(win) == 2 and is_day(win[1]) and today <= win[1] <= (datetime.date.fromisoformat(today) + datetime.timedelta(days=21)).isoformat()) else \
+        (datetime.date.fromisoformat(today) + datetime.timedelta(days=14)).isoformat()
     far = "9999-12-31"
     by = {}
-    for b in og.get("units") or []:
-        s, e = b.get("start"), b.get("end_planned") or far
-        if not isinstance(s, str) or not re.match(r"^\d{4}-\d{2}-\d{2}$", s) or s > end or e < today or not num_ok(b.get("mw")) or b.get("area") not in AREA_SLUG:
+    for b in (og.get("units") if isinstance(og.get("units"), list) else []):
+        if not isinstance(b, dict):
             continue
-        fuel = b.get("fuel") if b.get("fuel") in FUEL_COL else "その他"
+        s, e = b.get("start"), b.get("end_planned")
+        e = e if is_day(e) else far                      # 復旧の予定が無い・読めない＝未定として端まで
+        if not is_day(s) or s > end or e < today or not num_ok(b.get("mw")) or not isinstance(b.get("area"), str) or b["area"] not in AREA_SLUG:
+            continue
+        if not all(isinstance(b.get(k), str) for k in ("plant", "unit") if b.get(k) is not None):
+            continue
+        fuel = b.get("fuel") if (isinstance(b.get("fuel"), str) and b.get("fuel") in FUEL_COL) else "その他"
         k = (b.get("plant") or "", b.get("unit") or "", b["area"], fuel)
         ln = by.setdefault(k, {"plant": k[0], "unit": k[1], "area": k[2], "fuel": fuel, "mw": 0.0, "kinds": set(), "raw": []})
         ln["mw"] = max(ln["mw"], b["mw"])
@@ -2078,8 +2104,8 @@ def alg(items):
     return '<div class="fl-alg">%s</div>' % "".join(('<span><i style="background:%s"></i>%s</span>' % (c, esc(t))) if c else "<span>%s</span>" % esc(t) for c, t in items)
 
 
-def area_outage_lines(lanes, lang):
-    """管区を選んだ時に出す1行（その管区の、これから14日に掛かる200MW以上の停止の数と出力の合計）。台本が選んだ管区の行だけ見せる。"""
+def area_outage_lines(lanes, lang, by7=None):
+    """管区を選んだ時に出す1行（その管区の、これから14日に掛かる200MW以上の停止の数と出力の合計と、止まっている揚水の量＝これから7日の平均）。台本が選んだ管区の行だけ見せる。"""
     J = lang == "ja"
     out = []
     for a, slug in AREA_SLUG.items():
@@ -2088,6 +2114,10 @@ def area_outage_lines(lanes, lang):
         f = lambda xs: (("%d基・%s" % (len(xs), mw(sum(l["mw"] for l in xs)))) if J else "%d units, %s" % (len(xs), mw(sum(l["mw"] for l in xs)).replace("MW", " MW"))) if xs else ("なし" if J else "none")  # noqa: E731
         t = ("%sでこれから14日に掛かる停止（200MW以上）: 揚水 %s／火力・原子力ほか %s" % (a, f(P), f(Q))) if J else \
             "Outages overlapping the next 14 days in %s (200 MW or more): pumped hydro %s; thermal, nuclear and other %s" % (AREA_EN[a], f(P), f(Q))
+        v = ((by7 or {}).get(a) or {}).get("揚水")
+        if num_ok(v) and v > 0:                         # 横棒に出ない、ずっと止まっている揚水も入った量（その管区のいまの水準）
+            t += ("。止まっている揚水の量は、これから7日の平均で%s（この間ずっと止まっている号機を含む）" % mw(v)) if J else \
+                 ". Pumped hydro on outage averages %s over the next 7 days (including units out for the whole period)" % mw(v).replace("MW", " MW")
         out.append('<p class="fl-ao" data-area="%s" hidden>%s</p>' % (slug, esc(t)))
     return "".join(out)
 
@@ -2097,7 +2127,7 @@ def materials(d, L, lang):
     材料の無い・古い日は、その図だけ抜ける（入力の outlook.context に無い物は出さない）。1つの図が作れなくても、ほかの図と頁は出る。返り: ([HTML], 図に出した停止の号機, 全部の号機)。"""
     J = lang == "ja"
     o = outlook_of(d)
-    ctx = o.get("context") or {}
+    ctx = o.get("context") if isinstance(o.get("context"), dict) else {}
     today = o["made_on"]
     base = PATH if J else PATH_EN
     q, shown, lanes = [], [], []
@@ -2126,7 +2156,7 @@ def materials(d, L, lang):
             left = '<div class="fl-mg fl-hl">%s%s%s</div>' % (
                 g1, alg([(FUEL_COL["揚水"], "揚水" if J else "Pumped hydro"), (FUEL_COL["火力"], "火力" if J else "Thermal"), (FUEL_COL["原子力"], "原子力" if J else "Nuclear"),
                          (FUEL_COL["その他"], "その他" if J else "Other"), ("#F6F1E2", "土日・祝日" if J else "Weekends and holidays"), ("", "左端の破線＝今日" if J else "dashed line at the left = today")]),
-                area_outage_lines(ln, lang))
+                area_outage_lines(ln, lang, og.get("by_area_next7")))
         t = ["<p>%s</p>" % esc(("これから14日に掛かる発電所の停止です（1本＝1つの号機・200MW以上・揚水と、火力・原子力ほかを、出力の大きい順に%d本まで）。"
                                  "棒は停止の始まりから復旧の予定までで、色の薄い棒は出力を下げる運転（出力低下）です。" % len(sh)) if J else
                                 ("Power plant outages overlapping the next 14 days (one bar per unit, 200 MW or more; up to %d bars: the largest pumped hydro units and the largest thermal, nuclear and other units). "
@@ -2134,8 +2164,8 @@ def materials(d, L, lang):
              "<p>%s</p>" % esc("揚水が止まると、市場で買う量が増える事があります（送配電会社が、市場の外で揚水から確保していた分を引けなくなるためです。中部と関西で確かめた動き）。" if J else
                                "When pumped hydro stops, the volume bought in the market can rise (the grid operator can no longer deduct what it had secured from pumped hydro outside the market; seen in Chubu and Kansai).")]
         if g2:
-            t.append("<p>%s</p>%s" % (esc("停止している発電設備の量（全国・MW）。色の薄い棒は、これからの予定です。" if J else
-                                           "Generating capacity on outage (Japan, MW). Lighter bars are scheduled days ahead."), g2))
+            t.append("<p>%s</p>%s" % (esc("停止している発電設備の量（全国・MW）。色の薄い棒は、これからの予定です。上の横棒に出ない、この間ずっと止まっている号機も入った量です。" if J else
+                                           "Generating capacity on outage (Japan, MW). Lighter bars are scheduled days ahead. The total includes units that stay out for the whole period and so do not appear as bars."), g2))
         if g3:
             t.append('<p>%s</p><div class="fl-hl">%s</div>' % (esc("揚水の停止の量（エリアごと・これから7日の平均・MW）。" if J else "Pumped hydro on outage by area (average of the next 7 days, MW)."), g3))
         t.append(at_note("HJKS の停止情報", "HJKS outage data", og.get("made_at"), lang))
@@ -2205,28 +2235,30 @@ def outage_csv(d, lang):
     J = lang == "ja"
     L = simple_of(d)
     o = outlook_of(d) if L else None
-    og = ((o or {}).get("context") or {}).get("outages") or {}
+    og = dig(o, "context", "outages") or {}
     src = ('"出典: 発電情報公開システム（HJKS）「発電所の停止」（https://hjks.jepx.or.jp/）から サイエンスエックス株式会社が集計（%s%s）"' % (BASE, PATH)) if J else \
           ('"Source: power plant outage data from the JEPX power generation information system (HJKS, https://hjks.jepx.or.jp/), aggregated by Science X Inc. (%s%s)"' % (BASE, PATH_EN))
     out = [src, ",".join(["エリア", "種別", "発電所", "号機", "出力（MW）", "区分", "停止の始まり", "復旧の予定", "図に出した"] if J else
                          ["area", "type", "plant_name_ja", "unit_ja", "output_mw", "kind", "outage_start", "planned_return", "shown_in_chart"])]
-    rows = 0
-    if og.get("units"):
-        try:
-            _, shown, lanes = svg_outages(og, ((o.get("context") or {}).get("calendar")), o["made_on"], lang)
-        except Exception:  # noqa: BLE001
-            shown, lanes = [], []
-        keys = {(l["plant"], l["unit"], l["area"]) for l in shown}
-        cell = lambda s: '"%s"' % str(s).replace('"', '""') if re.search(r'[",\r\n]', str(s)) else str(s)  # noqa: E731
-        for ln in lanes:
-            if not clean_ok(ln["plant"], ln["unit"]):
-                continue
-            for s, e in ln["segs"]:
-                rows += 1
-                out.append(",".join(cell(x) for x in [
-                    ln["area"] if J else AREA_EN[ln["area"]], ln["fuel"] if J else FUEL_LOW[ln["fuel"]], ln["plant"], ln["unit"], "%g" % ln["mw"],
-                    ("出力低下" if ln["derate"] else "計画停止") if J else ("derating" if ln["derate"] else "planned outage"), s, e or "",
-                    ("○" if J else "yes") if (ln["plant"], ln["unit"], ln["area"]) in keys else ""]))
+    rows, body = 0, []
+    try:
+        if isinstance(og, dict) and og.get("units"):
+            _, shown, lanes = svg_outages(og, dig(o, "context", "calendar"), o["made_on"], lang)
+            keys = {(l["plant"], l["unit"], l["area"]) for l in shown}
+            cell = lambda s: '"%s"' % str(s).replace('"', '""') if re.search(r'[",\r\n]', str(s)) else str(s)  # noqa: E731
+            for ln in lanes:
+                if not clean_ok(ln["plant"], ln["unit"]):
+                    continue
+                for s, e in ln["segs"]:
+                    body.append(",".join(cell(x) for x in [
+                        ln["area"] if J else AREA_EN[ln["area"]], ln["fuel"] if J else FUEL_LOW[ln["fuel"]], ln["plant"], ln["unit"], "%g" % ln["mw"],
+                        ("出力低下" if ln["derate"] else "計画停止") if J else ("derating" if ln["derate"] else "planned outage"), s, e or "",
+                        ("○" if J else "yes") if (ln["plant"], ln["unit"], ln["area"]) in keys else ""]))
+            rows = len(body)
+    except Exception as ex:  # noqa: BLE001  作れない日は一覧なし（焼きを止めない）
+        print("注: 発電所の停止の CSV を作れなかった＝出典と注だけにする: %s" % str(ex)[:120])
+        rows, body = 0, []
+    out += body
     if not rows:
         out.append('"%s"' % ("今日は発電所の停止の一覧を出していません" if J else "No outage list today"))
     return ("﻿" + "\r\n".join(out) + "\r\n").encode("utf-8")
@@ -2282,7 +2314,10 @@ def simple_sections(d, lang, figs, ver):
     dots10 = "".join('<circle cx="%d" cy="11" r="8" fill="%s"/>' % (12 + 22 * i, "#C49A3C" if i < 8 else "#D6D9DF") for i in range(10))
     p.append('<div class="fl-ten"><svg viewBox="0 0 224 22" role="img" aria-label="%s">%s</svg><span>%s</span></div>' % (
         esc("10回のうち約8回" if J else "about 8 times in 10"), dots10, esc("10回のうち約8回、実際の値が幅の中に入りました（過去の試し）" if J else "About 8 times in 10, the actual value fell inside the range (past tests)")))
-    p.append(track_line(d, L, lang))
+    try:
+        p.append(track_line(d, L, lang))
+    except Exception as ex:  # noqa: BLE001
+        print("注: 実際に出した見通しの成績の1文を作れなかった: %s" % str(ex)[:120])
     p.append('<div id="accuracy"><p>%s</p>%s</div>' % (
         esc("見通しは、その管区のいまの水準と暦から機械で計算した値です。幅（札と文ではかっこの中の数字、図では薄い色の帯と縦の線）は、過去の試しで10回のうち約8回、実際の値が入った範囲です。" if J else
             "The outlook is calculated automatically from each area's current level and the calendar. The range (the figures in brackets on the cards and in the text; the light band and the vertical line in the charts) "
@@ -2302,7 +2337,7 @@ def simple_sections(d, lang, figs, ver):
     data["sched"] = {}
     S = sched_data(d, L, lang, NAT)
     data["sched"]["all"] = S
-    lst = not (((o.get("context") or {}).get("outages") or {}).get("units"))     # 停止の一覧を字でも並べるのは、下の停止の図が無い日だけ
+    lst = not dig(o, "context", "outages", "units")     # 停止の一覧を字でも並べるのは、下の停止の図が無い日だけ
     q.append('<div class="fl-nat">%s</div>' % sched_block(S, lang, "all", lst))
     for a, slug in AREA_SLUG.items():
         S = sched_data(d, L, lang, a)
