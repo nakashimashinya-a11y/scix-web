@@ -19,17 +19,17 @@
    "q": "需給調整市場の取引実績・約定結果はどこで見られますか？"
   },
   {
-   "a": "2026年4〜6月の平均落札単価は、一次オフラインが約12円/ΔkW・30分、一次オンラインが約5円でした。上限価格は2026年3月14日実需給分から19.51円が15円に下がり、2026年9月1日実需給分からは一次調整力（一次オフライン枠を含む）・二次調整力①・複合商品が10円になっています（二次調整力②・三次調整力①は7.21円のまま。EPRX「ΔkW上限価格について」2026年7月30日で確認）。",
+   "a": "2026年4〜6月の平均落札単価は、一次調整力のオフライン枠が約12円/ΔkW・30分、一次調整力全体が約5円（オフライン枠を除く分は約3円）でした。上限価格は2026年3月14日実需給分から19.51円が15円に下がり、2026年9月1日実需給分からは一次調整力（一次オフライン枠を含む）・二次調整力①・複合商品が10円になっています（二次調整力②・三次調整力①は7.21円のまま。EPRX「ΔkW上限価格について」2026年7月30日で確認）。",
    "q": "需給調整市場の単価（約定価格）はいくらですか？上限価格は？"
   },
   {
-   "a": "EPRX取引規程により、一次オフラインに参入できる蓄電池は、設備容量1MW以上10MW未満（電圧階級が特別高圧または高圧）か、1MW未満の蓄電池をアグリゲートする場合に限られます。10MW以上の蓄電池は一次オフラインに入れず、一次調整力に参加するにはオンライン接続が必須です。この区分は事業者が自由に選べるものではありません。",
-   "q": "一次調整力のオフラインには、どの蓄電池が参加できますか？"
+   "a": "EPRX取引規程により、オフライン枠に参入できる蓄電池は、設備容量1MW以上10MW未満（電圧階級が特別高圧または高圧）か、1MW未満の蓄電池をアグリゲートする場合に限られます。10MW以上の蓄電池はオフライン枠に入れず、一次調整力に参加するにはオンライン接続が必須です。この区分は事業者が自由に選べるものではありません。",
+   "q": "一次調整力のオフライン枠には、どの蓄電池が参加できますか？"
   }
  ],
  "column-balancing-market.html": [
   {
-   "a": "一次調整力、二次調整力①、二次調整力②、三次調整力①、三次調整力②の5商品です。商品の違いは「どれだけ速く反応できるか」と「どれだけ長く持続するか」で決まります。商品ごとの要件（商品要件）のうち応動時間は、一次調整力が10秒以内（オフラインは30秒以内）、二次調整力①②が5分以内、三次調整力①が15分以内、三次調整力②が60分以内です。継続時間は2026年度の仕様で、一次調整力（オンライン）が5分以上、二次調整力①から三次調整力②までが30分です。",
+   "a": "一次調整力、二次調整力①、二次調整力②、三次調整力①、三次調整力②の5商品です。商品の違いは「どれだけ速く反応できるか」と「どれだけ長く持続するか」で決まります。商品ごとの要件（商品要件）のうち応動時間は、一次調整力が10秒以内（オフラインは30秒以内）、二次調整力①②が5分以内、三次調整力①が15分以内、三次調整力②が60分以内です。継続時間は2026年度の仕様で、一次調整力（専用線でつなぐオンライン接続）が5分以上（オフライン枠は設定なし）、二次調整力①から三次調整力②までが30分です。",
    "q": "需給調整市場の商品一覧は？"
   },
   {
@@ -43,11 +43,11 @@
  ],
  "column-balancing-saturation-volume.html": [
   {
-   "a": "一次調整力の必要量は、日々の需要のぶれに備える平常時分と、管区でいちばん大きな発電所が1台止まったときに備える異常時分の足し算です（二次①も同じ考え方）。その必要量から、揚水発電の随意契約や容量市場の落札電源との余力活用契約など市場の外で確保する分を差し引いたものが、市場の募集量です。2026年度を2025年度で割ると、一次調整力は必要量0.55に対し募集量0.62で、「必要量」と「募集量」は別の数字です。",
+   "a": "一次調整力の必要量は、日々の需要のぶれに備える平常時分と、管区でいちばん大きな発電所が1台止まったときに備える異常時分の足し算です（二次①も同じ考え方）。その必要量から、揚水発電の随意契約や容量市場の落札電源との余力活用契約など市場の外で確保する分を差し引いたものが、市場の募集量です。2026年度を2025年度で割ると、一次調整力（オフライン枠の分を含む全体）は必要量0.55に対し募集量0.71で、「必要量」と「募集量」は別の数字です。",
    "q": "需給調整市場の募集量とは？必要量との違いは？"
   },
   {
-   "a": "なっていません。1σは、正規分布で見ると平均より上に振れるぶれの84%を覆う量（3σは99.9%）です。ただ、幅を狭めても、σに関係しない異常時分（いちばん大きな発電所の備え）が残ります。EPRXの公表値から当社が割ると、一次調整力の必要量は0.55、募集量は0.62、複合商品は0.97で、3分の1になった商品×管区は一つもありません。全国の募集量で半分以下になったのは、蓄電池の落札が98〜100%を占める一次オフライン枠（0.45）だけです。",
+   "a": "なっていません。1σは、正規分布で見ると平均より上に振れるぶれの84%を覆う量（3σは99.9%）です。ただ、幅を狭めても、σに関係しない異常時分（いちばん大きな発電所の備え）が残ります。EPRXの公表値から当社が割ると、一次調整力（オフライン枠の分を含む全体）の必要量は0.55、募集量は0.71、複合商品は0.97で、3分の1になった商品×管区は一つもありません。全国の募集量で半分以下になったのは、蓄電池の落札が98〜100%を占めるオフライン枠（一次調整力の内数・0.45）だけです。",
    "q": "1σ化で募集量は3分の1になった？"
   },
   {
@@ -485,17 +485,17 @@
    "q": "Where are Japan's balancing market trading results published?"
   },
   {
-   "a": "In April–June 2026 the average awarded price was about 12 yen/delta-kW per 30 min for Primary Offline and about 5 yen for Primary Online. The cap fell from 19.51 yen to 15 yen from the March 14, 2026 delivery date. From September 1, 2026 delivery, the cap is 10 yen for Primary Reserve (including the Primary Offline category), Secondary Reserve 1 and Composite; Secondary 2 and Tertiary 1 stay at 7.21 yen (checked against EPRX's price-cap table of July 30, 2026).",
+   "a": "In April–June 2026 the average awarded price was about 12 yen/delta-kW per 30 min for the offline category of Primary Reserve and about 5 yen for Primary Reserve (whole) (about 3 yen excluding the offline category). The cap fell from 19.51 yen to 15 yen from the March 14, 2026 delivery date. From September 1, 2026 delivery, the cap is 10 yen for Primary Reserve (including the Primary Offline category), Secondary Reserve 1 and Composite; Secondary 2 and Tertiary 1 stay at 7.21 yen (checked against EPRX's price-cap table of July 30, 2026).",
    "q": "What are balancing market prices, and what is the price cap?"
   },
   {
-   "a": "Under EPRX trading rules, only batteries with installed capacity of 1 MW or more but less than 10 MW (at extra-high or high voltage), or aggregated batteries under 1 MW, are eligible. Batteries of 10 MW or more cannot enter Primary Offline and must use an Online connection to take part in Primary Reserve. Developers cannot freely choose between Online and Offline.",
-   "q": "Which batteries can bid into Primary Reserve Offline?"
+   "a": "Under EPRX trading rules, only batteries with installed capacity of 1 MW or more but less than 10 MW (at extra-high or high voltage), or aggregated batteries under 1 MW, are eligible. Batteries of 10 MW or more cannot enter the offline category and must use an online connection to take part in Primary Reserve. This classification is not something developers can freely choose.",
+   "q": "Which batteries can bid into the offline category of Primary Reserve?"
   }
  ],
  "en/column-balancing-market.html": [
   {
-   "a": "Five: Primary Reserve, Secondary Reserve 1, Secondary Reserve 2, Tertiary Reserve 1 and Tertiary Reserve 2. They differ in how quickly they respond and how long they sustain output. Response time is within 10 seconds for Primary Reserve (within 30 seconds Offline), within 5 minutes for Secondary 1 and 2, within 15 minutes for Tertiary 1 and within 60 minutes for Tertiary 2. Under the FY2026 specification, duration is 5 minutes or more for Primary Online and 30 minutes for Secondary 1 through Tertiary 2.",
+   "a": "Five: Primary Reserve, Secondary Reserve 1, Secondary Reserve 2, Tertiary Reserve 1 and Tertiary Reserve 2. They differ in how quickly they respond and how long they sustain output. Response time is within 10 seconds for Primary Reserve (within 30 seconds for the offline category), within 5 minutes for Secondary 1 and 2, within 15 minutes for Tertiary 1 and within 60 minutes for Tertiary 2. Under the FY2026 specification, duration is 5 minutes or more for Primary Reserve (online connection by dedicated line; no setting for the offline category) and 30 minutes for Secondary 1 through Tertiary 2.",
    "q": "What products does Japan's balancing market have?"
   },
   {
@@ -503,7 +503,7 @@
    "q": "What is a composite bid in the balancing market?"
   },
   {
-   "a": "Primary Reserve and Secondary Reserve 1, which have the fastest response. In FY2025 the annual fulfillment rate was 40.8% for Primary Online and 3.4% for Primary Offline, so shortages continue, and battery awarded unit prices reach 3-6 times those of thermal.",
+   "a": "Primary Reserve and Secondary Reserve 1, which have the fastest response. In FY2025 the fulfillment rate was 40.8% for Primary Reserve (whole, including the offline category) and 3.4% for the offline category, so shortages continue, and battery awarded unit prices reach 3-6 times those of thermal.",
    "q": "Which product is most advantageous for batteries?"
   }
  ],
@@ -513,7 +513,7 @@
    "q": "What does 1σ procurement volume mean in Japan's balancing market?"
   },
   {
-   "a": "No. For primary, required volume has two parts: a normal-condition portion that σ multiplies, and a contingency portion for the largest plant in an area stopping, which σ does not change. Divided out by ScienceX from EPRX figures, FY2026 against FY2025 is 0.55 for primary required volume, 0.62 for primary procurement volume and 0.97 for the combined product, and not one product × area combination fell to one third. Nationwide, the only procurement volume that fell by more than half is the primary offline frame (0.45), where batteries take 98–100% of the awarded volume.",
+   "a": "No. For primary, required volume has two parts: a normal-condition portion that σ multiplies, and a contingency portion for the largest plant in an area stopping, which σ does not change. Divided out by ScienceX from EPRX figures, FY2026 against FY2025 is 0.55 for required volume of Primary Reserve (whole, including the offline category), 0.71 for its procurement volume and 0.97 for the combined product, and not one product × area combination fell to one third. Nationwide, the only procurement volume that fell by more than half is the offline category (part of Primary Reserve, 0.45), where batteries take 98–100% of the awarded volume.",
    "q": "Did the move from 3σ to 1σ cut procurement volume to one third?"
   },
   {
@@ -835,7 +835,7 @@
  ],
  "en/column-price-cap.html": [
   {
-   "a": "From delivery on September 1, 2026, the cap for primary reserve (including the offline quota), secondary reserve 1 and the composite product is ¥10.00/ΔkW·30min. Secondary 2 and tertiary 1 stay at ¥7.21, and tertiary 2 has never had a cap. Because trading is day-ahead, the new cap bites from the August 31 clearing. A bid above the cap can still clear, but it is clipped down to ¥10 at settlement.",
+   "a": "From delivery on September 1, 2026, the cap for primary reserve (including the offline category), secondary reserve 1 and the composite product is ¥10.00/ΔkW·30min. Secondary 2 and tertiary 1 stay at ¥7.21, and tertiary 2 has never had a cap. Because trading is day-ahead, the new cap bites from the August 31 clearing. A bid above the cap can still clear, but it is clipped down to ¥10 at settlement.",
    "q": "What is the price cap in Japan's balancing market now, and since when is it ¥10?"
   },
   {
@@ -924,17 +924,17 @@
    "q": "日本辅助服务市场（需給調整市場）的交易数据在哪里看？"
   },
   {
-   "a": "2026年4〜6月的平均中标单价，一次离线约12日元/ΔkW·30分，一次在线约5日元。上限价自2026年3月14日实际供需日起由19.51日元降至15日元；自2026年9月1日实际供需日起，一次调频（含一次离线）、二次调频①、复合产品的上限价为10日元，二次调频②、三次备用①仍为7.21日元（已对照 EPRX 2026年7月30日公布的上限价表确认）。",
+   "a": "2026年4〜6月的平均中标单价，一次调频中的离线类别约12日元/ΔkW·30分，一次调频整体约5日元（离线类别以外的部分约3日元）。上限价自2026年3月14日实际供需日起由19.51日元降至15日元；自2026年9月1日实际供需日起，一次调频（含一次离线）、二次调频①、复合产品的上限价为10日元，二次调频②、三次备用①仍为7.21日元（已对照 EPRX 2026年7月30日公布的上限价表确认）。",
    "q": "辅助服务市场的成交单价是多少？上限价格是多少？"
   },
   {
-   "a": "依 EPRX 交易规程，可参与一次离线的储能限定为设备容量1MW以上不足10MW（电压等级为特别高压或高压），或聚合不足1MW储能的情形。10MW以上的储能无法参与一次离线，参与一次调频必须在线接入。在线与离线的区分，并非企业可自由选择。",
-   "q": "哪些储能可以参与一次调频（离线）？"
+   "a": "依 EPRX 交易规程，可参与离线类别的储能限定为设备容量1MW以上不足10MW（电压等级为特别高压或高压），或聚合不足1MW储能的情形。10MW以上的储能无法参与离线类别，参与一次调频必须在线接入。这一区分，并非企业可自由选择。",
+   "q": "哪些储能可以参与一次调频的离线类别？"
   }
  ],
  "zh-column-balancing-market.html": [
   {
-   "a": "共 5 项：一次调频、二次调频①、二次调频②、三次备用①、三次备用②，差异由“反应多快”与“持续多久”决定。反应时间为一次调频 10 秒以内（离线 30 秒以内）、二次调频①② 5 分以内、三次备用① 15 分以内、三次备用② 60 分以内。持续时间按 2026 年度规格，一次在线为 5 分以上，二次调频①至三次备用② 为 30 分。",
+   "a": "共 5 项：一次调频、二次调频①、二次调频②、三次备用①、三次备用②，差异由“反应多快”与“持续多久”决定。反应时间为一次调频 10 秒以内（离线 30 秒以内）、二次调频①② 5 分以内、三次备用① 15 分以内、三次备用② 60 分以内。持续时间按 2026 年度规格，一次调频（专线连接的在线接入）为 5 分以上（离线类别无设置），二次调频①至三次备用② 为 30 分。",
    "q": "日本辅助服务市场（调整力市场）有哪些商品？"
   },
   {
@@ -942,7 +942,7 @@
    "q": "复合商品是什么？"
   },
   {
-   "a": "反应速度快的一次调频与二次调频①。2025年度的年度充足率为一次在线40.8%、一次离线3.4%，供给不足持续，储能的中标单价达火力的3〜6倍。",
+   "a": "反应速度快的一次调频与二次调频①。2025年度，一次调频（整体，含离线类别的部分）的充足率为40.8%，其中离线类别（一次调频的内数）为3.4%，供给不足持续，储能的中标单价达火力的3〜6倍。",
    "q": "对储能最有利的商品是哪一个？"
   }
  ],
@@ -952,7 +952,7 @@
    "q": "辅助服务市场的“1σ相当量”是什么意思？"
   },
   {
-   "a": "没有。以一次为例，必要量由σ乘在其上的平常时部分，与为分区内最大发电厂停机做准备、不随σ变化的异常时部分相加而成。本公司按EPRX公布的数字相除，2026年度对2025年度，一次的必要量为0.55、募集量为0.62，复合商品为0.97，变成三分之一的商品×分区一个也没有。全国的募集量中，减到一半以下的，只有储能中标份额占98〜100%的一次离线额度（0.45）。",
+   "a": "没有。以一次为例，必要量由σ乘在其上的平常时部分，与为分区内最大发电厂停机做准备、不随σ变化的异常时部分相加而成。本公司按EPRX公布的数字相除，2026年度对2025年度，一次调频（整体，含离线类别的部分）的必要量为0.55、募集量为0.71，复合商品为0.97，变成三分之一的商品×分区一个也没有。全国的募集量中，减到一半以下的，只有储能中标份额占98〜100%的离线类别（一次调频的内数・0.45）。",
    "q": "由3σ改为1σ后，募集量变成三分之一了吗？"
   }
  ],
@@ -1250,7 +1250,7 @@
  ],
  "zh-column-price-cap.html": [
   {
-   "a": "自2026年9月1日实际供需起，一次调频（含离线额度）、二次调频①、复合产品的上限价格为10.00日元/ΔkW·30分钟。二次②、三次①维持7.21日元，三次②本来就没有上限。由于实行日前交易，新上限从8月31日的成交处理起生效。超过上限的报单即便成交，也会在结算环节被削减至10日元。",
+   "a": "自2026年9月1日实际供需起，一次调频（含离线类别）、二次调频①、复合产品的上限价格为10.00日元/ΔkW·30分钟。二次②、三次①维持7.21日元，三次②本来就没有上限。由于实行日前交易，新上限从8月31日的成交处理起生效。超过上限的报单即便成交，也会在结算环节被削减至10日元。",
    "q": "日本辅助服务市场的上限价格现在是多少？10日元从何时开始？"
   },
   {

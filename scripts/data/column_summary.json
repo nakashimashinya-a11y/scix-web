@@ -6,8 +6,8 @@
  ],
  "column-area-data.html": [
   "EPRX（電力需給調整力取引所）が公開する取引実績データを、9エリア×5商品に分けて分析しました。",
-  "2026年4〜6月（速報値）の一次オフラインは、全国不足率67.9%・蓄電池の落札シェア98.9%、平均落札単価は約12円/ΔkW・30分でオンライン（約5円）の2倍超です。",
-  "一次調整力の不足率はエリアで大きく違い、新制度下のオンライン＋オフライン合算では東北65.9%・北陸49.4%・東京43.9%の順です。"
+  "2026年4〜6月（速報値）の一次調整力のオフライン枠は、全国不足率67.9%・蓄電池の落札シェア98.9%、平均落札単価は約12円/ΔkW・30分で、一次調整力全体（約5円）の2倍超、オフライン枠を除く分（約3円）の約4倍です。",
+  "一次調整力（全体）の不足率はエリアで大きく違い、新制度下では東北60.9%・東京46.2%・北陸34.7%の順です。"
  ],
  "column-auction.html": [
   "メインオークションは既存電源の維持管理費を毎年もらう1年契約、LDAは新設電源の建設費＋固定費を20年もらう新設限定の制度で、設計思想が根本から違います。",
@@ -25,17 +25,17 @@
   "海外4市場では蓄電池は使われ続け、収益の主軸が裁定と容量へ移り、日本は天井があるぶん動きが穏やかです。"
  ],
  "column-balancing-saturation-supply.html": [
-  "蓄電池の席は2種類で、自分たちの枠（約500MW）は100%、オンラインの席では1〜2割で、残りは火力・揚水です。",
+  "蓄電池の席は2種類で、自分たちの枠（約500MW）は100%、オンラインの席では約1割（2026年4〜8月で、一次調整力のオフライン枠を除く分は10%、複合は8%）で、残りは火力・揚水です。",
   "蓄電池だけの枠は4〜6月の不足率67.9%が8月に53%になり、東京は8割埋まる一方、関西・中国・北海道はまだ大きく空いています。",
-  "来る量は申込（3,527万kW）の一部で、事業者の計画では2030年度に631万kW、器全体（約1,140万kW）は2030年度でも広いままです。"
+  "来る量は申込（3,527万kW）の一部で、事業者の計画では2030年度に631万kW、器全体（約1,090万kW）は2030年度でも広いままです。"
  ],
  "column-balancing-saturation-volume.html": [
-  "1σ化の後も需給調整市場の募集量は3分の1にならず、前年度比で一次の必要量0.55・募集量0.62、複合は0.97です。",
-  "全国の募集量で半分以下になったのは蓄電池の席の一次オフライン枠（0.45・約500MW）だけで、複合3,700MWの器は前年並みです。",
+  "1σ化の後も需給調整市場の募集量は3分の1にならず、前年度比で一次調整力（全体・オフライン枠の分を含む）の必要量0.55・募集量0.71、複合は0.97です。",
+  "全国の募集量で半分以下になったのは蓄電池の席のオフライン枠（一次調整力の内数・0.45・約500MW）だけで、枠を除く一次（約1,000MW・0.99）と複合3,700MWの器は前年並みです。",
   "募集量が見込みほど増えなかったのは市場の外で確保した分があるためで、揚水随契は合計266万kW。競争が確認されれば募集量を増やす手順もあります。"
  ],
  "column-balancing-saturation.html": [
-  "募集量は「3分の1」になっておらず、必要量0.55に対し市場に出た募集量は0.62、いちばん大きい複合商品は0.97でほぼ横ばいです。",
+  "募集量は「3分の1」になっておらず、必要量0.55に対し市場に出た一次調整力の募集量は0.71（オフライン枠を除くと0.99）、いちばん大きい複合商品は0.97でほぼ横ばいです。",
   "蓄電池だけの枠の不足率は4〜6月の67.9%から8月に53%へ下がりましたが、まだ半分空いており、東京だけが8割埋まっています。",
   "九州は上限15円のまま8月に4.9円まで下がり、応札が増えた管区から、価格は上限でなく応札で決まり始めています。"
  ],
@@ -266,7 +266,7 @@
  ],
  "column-price-cap.html": [
   "需給調整市場の一次調整力・二次調整力①・複合商品の上限価格は、2026年9月1日の実需給分から15円→10.00円/ΔkW・30分になりました。",
-  "当社の静的推計では、対象4商品のΔkW代金は中央で▲8.6%・年約300億円減ります（幅3〜18%）。複合・一次・二次①の平均価格は、もともと10円を下回っていました。",
+  "当社の静的推計では、対象3商品（一次調整力〔オフライン枠の分を含む〕・二次調整力①・複合商品）のΔkW代金は中央で▲7.2%・年約230億円減ります（幅1.5〜17%）。複合・一次調整力（全体）・二次①の平均価格は、もともと10円を下回っていました。",
   "最も深く効くのは、蓄電池が99%を占める一次オフライン（中央推計▲22%、東北は▲32%）です。その8月の全国平均は9.80円と、適用前に10円を割っていました。"
  ],
  "column-pricing.html": [
@@ -336,8 +336,8 @@
  ],
  "en/column-area-data.html": [
   "We analyzed the trading results published by EPRX (Electric Power Reserve Exchange) by 9 power areas and all 5 products of Japan's balancing market.",
-  "In April–June 2026 (preliminary values), Primary Offline had a national shortage rate of 67.9% and a 98.9% battery award share; its average awarded price was about 12 yen/delta-kW per 30 min, over twice Online (about 5 yen).",
-  "Shortage rates differ widely by area: for Primary Reserve (Online + Offline combined) under the new regime, Tohoku is highest at 65.9%, followed by Hokuriku 49.4% and Tokyo 43.9%."
+  "In April–June 2026 (preliminary values), the offline category of Primary Reserve had a national shortage rate of 67.9% and a 98.9% battery award share; its average awarded price was about 12 yen/delta-kW per 30 min, over twice Primary Reserve (whole) (about 5 yen) and about four times Primary Reserve excluding the offline category (about 3 yen).",
+  "Shortage rates differ widely by area: for Primary Reserve (whole) under the new regime, Tohoku is highest at 60.9%, followed by Tokyo 46.2% and Hokuriku 34.7%."
  ],
  "en/column-auction.html": [
   "The Main Auction pays annual maintenance costs for existing sources on a 1-year contract, while the LDA pays construction plus fixed costs over 20 years for new sources only, so their design philosophies differ fundamentally.",
@@ -355,17 +355,17 @@
   "In the 4 overseas markets batteries kept being used and the center of revenue moved to arbitrage and capacity, and Japan, with a ceiling, moves more gently."
  ],
  "en/column-balancing-saturation-supply.html": [
-  "Batteries have 2 kinds of seat: their own frame (about 500 MW) is 100% theirs, in the online seats they are 10–20%, and the rest is thermal and pumped storage.",
+  "Batteries have 2 kinds of seat: their own frame (about 500 MW) is 100% theirs, in the online seats they are about 10% (April–August 2026: 10% in Primary Reserve excluding the offline category, 8% in the combined product), and the rest is thermal and pumped storage.",
   "The batteries-only frame went from a shortfall rate of 67.9% in April–June to 53% in August; Tokyo is 80% full, while Kansai, Chugoku and Hokkaido are still largely open.",
-  "What arrives is only part of the applications (3,527 × 10,000 kW): on the developers' plans it is 631 × 10,000 kW in FY2030, and the vessel as a whole (about 1,140 × 10,000 kW) is still wide."
+  "What arrives is only part of the applications (3,527 × 10,000 kW): on the developers' plans it is 631 × 10,000 kW in FY2030, and the vessel as a whole (about 1,090 × 10,000 kW) is still wide."
  ],
  "en/column-balancing-saturation-volume.html": [
-  "After the 1σ change, procurement volume in Japan's balancing market did not fall to one third: against FY2025, primary required volume is 0.55, procurement 0.62, and the combined product 0.97.",
-  "Nationwide, the only product whose procurement volume fell below half is the battery seat, the primary offline frame (0.45, about 500 MW per slot); the 3,700 MW combined vessel stays at last year's level.",
+  "After the 1σ change, procurement volume in Japan's balancing market did not fall to one third: against FY2025, required volume for Primary Reserve (whole, including the offline category) is 0.55, procurement 0.71, and the combined product 0.97.",
+  "Nationwide, the only product whose procurement volume fell below half is the battery seat, the offline category (part of Primary Reserve; 0.45, about 500 MW per slot); Primary Reserve excluding the offline category (about 1,000 MW, 0.99) and the 3,700 MW combined vessel stay at last year's level.",
   "Procurement volume did not rise as the outlook suggested because volume is secured outside the market; bilateral pumped storage contracts alone total 2.66 million kW in FY2026. The rules also say procurement volume will be increased once sufficient competition is confirmed."
  ],
  "en/column-balancing-saturation.html": [
-  "Procurement volume did not fall to one third: required volume is 0.55, the volume actually put to the market is 0.62, and the combined product is essentially flat at 0.97.",
+  "Procurement volume did not fall to one third: required volume is 0.55, the Primary Reserve volume actually put to the market is 0.71 (0.99 excluding the offline category), and the combined product is essentially flat at 0.97.",
   "The shortfall rate of the batteries-only frame went from 67.9% in April–June to 53% in August, so it is still half open, and only Tokyo is 80% full.",
   "In Kyushu the price fell to ¥4.9 in August with the cap still at ¥15, and in areas where bidding has grown the price has begun to be set by bids rather than by the cap."
  ],
@@ -566,7 +566,7 @@
  ],
  "en/column-price-cap.html": [
   "From delivery on September 1, 2026, Japan's balancing-market ΔkW price cap for primary reserve, secondary reserve 1 and the composite product fell from ¥15 to ¥10.00/ΔkW·30min.",
-  "Our aggregation of EPRX results puts the loss at a central −8.6% of ΔkW fees on the four capped products, about ¥30 billion a year (range −3% to −18%, static estimate). Composite, primary and secondary-1 averages were already below ¥10.",
+  "Our aggregation of EPRX results puts the loss at a central −7.2% of ΔkW fees on the three capped products (Primary Reserve as a whole, including the offline category; secondary reserve 1; and the composite product), about ¥23 billion a year (range −1.5% to −17%, static estimate). Composite, Primary Reserve (whole) and secondary-1 averages were already below ¥10.",
   "The deepest cut is in primary offline, where batteries hold a 99% share (central −22%; Tohoku −32%). Its August national average, ¥9.80, was already under ¥10 before the cap applied."
  ],
  "en/column-pricing.html": [
@@ -616,8 +616,8 @@
  ],
  "zh-column-area-data.html": [
   "本文将 EPRX（电力供需调整力交易所）公开的交易数据，按9电力分区、全5商品加以分析，对象是日本辅助服务市场（需給調整市場）。",
-  "2026年4〜6月（速报值），一次离线的全国不足率为67.9%、储能中标份额98.9%，平均中标单价约12日元/ΔkW·30分，为在线（约5日元）的2倍余。",
-  "一次调频的不足率分区差异很大：新制度下在线＋离线合算，东北65.9%最高，北陆49.4%、东京43.9%居次。"
+  "2026年4〜6月（速报值），一次调频中离线类别的全国不足率为67.9%、储能中标份额98.9%，平均中标单价约12日元/ΔkW·30分，为一次调频整体（约5日元）的2倍余、一次调频中除离线类别以外的部分（约3日元）的约4倍。",
+  "一次调频（整体）的不足率分区差异很大：新制度下东北60.9%最高，东京46.2%、北陆34.7%居次。"
  ],
  "zh-column-auction.html": [
   "主拍卖为既有电源逐年支付维持管理费、合同1年；LDA为新建电源支付建设费＋固定费、为期20年且仅限新建，两者设计思想根本不同。",
@@ -635,17 +635,17 @@
   "在海外4个市场中，储能都在持续被使用，收益的主轴转向了套利与容量，日本因为有天花板，变动更为平缓。"
  ],
  "zh-column-balancing-saturation-supply.html": [
-  "储能的座位有2种：自己的额度（约500MW）为100%，在线座位上只占1〜2成，其余是火力与抽蓄。",
+  "储能的座位有2种：自己的额度（约500MW）为100%，在线座位上约占一成（2026年4〜8月，一次调频中除离线类别以外的部分为10%、复合为8%），其余是火力与抽蓄。",
   "储能专属额度的不足率从4〜6月的67.9%降至8月的53%，东京已坐满八成，关西、中国、北海道仍大幅空着。",
-  "会来的量只是申请量（3,527万kW）的一部分，按企业的计划2030年度为631万kW，容器整体（约1,140万kW）到2030年度也仍然宽。"
+  "会来的量只是申请量（3,527万kW）的一部分，按企业的计划2030年度为631万kW，容器整体（约1,090万kW）到2030年度也仍然宽。"
  ],
  "zh-column-balancing-saturation-volume.html": [
-  "1σ化之后，辅助服务市场的募集量并没有变成三分之一：与2025年度相比，一次的必要量为0.55、募集量为0.62，复合商品为0.97。",
-  "全国的募集量中，减到一半以下的只有储能的座位——一次离线额度（0.45、约500MW）；复合3,700MW的容器仍与上年相当。",
+  "1σ化之后，辅助服务市场的募集量并没有变成三分之一：与2025年度相比，一次调频（整体，含离线类别的部分）的必要量为0.55、募集量为0.71，复合商品为0.97。",
+  "全国的募集量中，减到一半以下的只有储能的座位——离线类别（一次调频的内数・0.45、约500MW）；离线类别以外的一次（约1,000MW・0.99）与复合3,700MW的容器仍与上年相当。",
   "募集量没有像预计的那样增加，是因为有一部分在市场之外确保，仅抽蓄随意合同就合计266万kW；确认竞争充分时将增加募集量的条款也已写明。"
  ],
  "zh-column-balancing-saturation.html": [
-  "募集量并没有减到三分之一：必要量为0.55，实际投放到市场的募集量为0.62，最大的复合商品为0.97，几乎持平。",
+  "募集量并没有减到三分之一：必要量为0.55，实际投放到市场的一次调频募集量为0.71（除去离线类别为0.99），最大的复合商品为0.97，几乎持平。",
   "储能专属额度的不足率从4〜6月的67.9%降至8月的53%，仍空着一半，填到八成的只有东京。",
   "九州在上限仍为15日元的情况下8月降到4.9日元，从投标增加的分区开始，价格已不再由上限、而是由投标来决定。"
  ],
@@ -846,7 +846,7 @@
  ],
  "zh-column-price-cap.html": [
   "自2026年9月1日实际供需起，辅助服务市场一次调频、二次调频①、复合产品的ΔkW上限价格由15日元降至10.00日元/ΔkW·30分钟。",
-  "按EPRX成交结果的本公司静态估算，4个受限产品的ΔkW费用中位减少−8.6%、每年约300亿日元（区间−3～18%）；复合、一次、二次①的平均价本来就在10日元以下。",
+  "按EPRX成交结果的本公司静态估算，3个受限产品（一次调频〔含离线类别的部分〕、二次调频①、复合产品）的ΔkW费用中位减少−7.2%、每年约230亿日元（区间−1.5～17%）；复合、一次调频（整体）、二次①的平均价本来就在10日元以下。",
   "降幅最大的是储能份额99%的一次离线（中位估算−22%，东北−32%）；其8月全国平均为9.80日元，在上限适用前就已低于10日元。"
  ],
  "zh-column-pricing.html": [
