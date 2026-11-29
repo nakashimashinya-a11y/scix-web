@@ -55,6 +55,20 @@
    "q": "需給調整市場の上限価格はいくら？次の7.21円はいつ？"
   }
  ],
+ "column-balancing-stats-abroad.html": [
+  {
+   "a": "いいえ。海外の研究と公表資料で分かっていた11の型を、日本の公表データ（2024年4月〜2026年11月27日）に当てて確かめましたが、そのまま成り立った型はありませんでした。見通しの考え方は、日本の市場の決まりと国内の公表データから作りました。値は、その管区（エリア）のいまの水準と暦から計算し、幅は、過去の試しで10回のうち約8回、実際の値が入った範囲です。幅が当たらなかった物と、幅が広すぎる物は、出していません。",
+   "q": "市場レポートの見通しは、海外の研究の式で作っているのですか？"
+  },
+  {
+   "a": "台湾の速い待機（調頻備轉）は、民間の札が買う量 500MW を超えた2024年1〜2月に0になり、0は2026年11月27日まで1,037日続いています。英国の DC-L は、2022年10月から2023年5月の7か月で 11.3 → 1.37ポンド/MW・時に下がりました（燃料高が引いた時期と重なります）。ドイツの一次の待機（FCR）は、2023〜2025年の年平均が 13〜16ユーロ/MW・時（報告の図から読んだおよその値）と、2017年並みに戻っています。日本で同じ事が起きるとは言えません。",
+   "q": "海外では、蓄電池が増えた後、待機の値段はどうなりましたか？"
+  },
+  {
+   "a": "当社の読み（推定）では、前提が3つ違うためです。日本は、通った札にそれぞれ自分の値段で払います。大手の火力・揚水の札には「卸で売れたはずの儲け＋0.33円＋手数料」の目安があります。買い手は送配電で、市場の外にも手当ての道があります。当たらなかった型は2つで、ドイツの「残りの需要で値段を説明する」型は、日本では単独で 0.4〜7% しか説明できませんでした。",
+   "q": "海外の型が、日本で当たらなかったのは、なぜですか？"
+  }
+ ],
  "column-balancing-stats-bids.html": [
   {
    "a": "上限価格は、三次②を除く5つの商品に付いています。一次・二次①・複合は、19.51円から15円（2026年3月14日）、10円（2026年9月1日）へ下がりました。二次②・三次①は7.21円のままで、三次②に上限価格はありません。単位は 円/kW・30分 です。2026年11月24日の国の報告は、需給調整市場の在り方について「引き続き検討」としています。",
@@ -521,6 +535,20 @@
    "q": "What is the balancing market price cap now, and is ¥7.21 next?"
   }
  ],
+ "en/column-balancing-stats-abroad.html": [
+  {
+   "a": "No. We tested 11 patterns found in overseas research and published papers against Japan's published data (April 2024 to 27 November 2026), and none held as it is. The approach behind the outlook was built from the rules of Japan's market and from Japanese published data. The value is calculated from each area's current level and the calendar, and the range is where the actual value fell about 8 times in 10 in past tests. What missed its range, or has too wide a range, is not shown.",
+   "q": "Is the outlook in your market reports built with formulas from overseas research?"
+  },
+  {
+   "a": "Taiwan's fast standby (調頻備轉) went to 0 in January–February 2024, when private bids exceeded the volume sought of 500 MW, and the 0 has lasted 1,037 days to 27 November 2026. The UK's DC-L fell from £11.3 to £1.37/MW·h over the seven months from October 2022 to May 2023 (this overlaps the easing of high fuel prices). For Germany's Primary Reserve standby (FCR), the annual average for 2023–2025 has come back to the 2017 level, at €13–16/MW·h (approximate values read from a chart in a report). It cannot be said that the same will happen in Japan.",
+   "q": "Abroad, what happened to standby prices after batteries increased?"
+  },
+  {
+   "a": "In our reading (an estimate), because three assumptions differ. Japan pays each accepted bid at its own price. Bids by large thermal and pumped-hydro plants have a guide: “the profit they could have made in wholesale + ¥0.33 + fees”. The buyers are the grid companies, who also have ways to secure standby outside the market. Two patterns did not hold; Germany's pattern of “explaining prices by residual demand” explained only 0.4–7% on its own in Japan.",
+   "q": "Why did the overseas patterns not hold in Japan?"
+  }
+ ],
  "en/column-balancing-stats-bids.html": [
   {
    "a": "Five products, all except Tertiary Reserve 2, have a price cap. For Primary Reserve, Secondary Reserve 1 and the combined product it came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September 2026). Secondary Reserve 2 and Tertiary Reserve 1 stay at ¥7.21, and Tertiary Reserve 2 has no price cap. The unit is ¥ per kW per 30 minutes. The government's report of 24 November 2026 says the shape of the balancing market will be “examined further”.",
@@ -954,6 +982,20 @@
   {
    "a": "没有。以一次为例，必要量由σ乘在其上的平常时部分，与为分区内最大发电厂停机做准备、不随σ变化的异常时部分相加而成。本公司按EPRX公布的数字相除，2026年度对2025年度，一次调频（整体，含离线类别的部分）的必要量为0.55、募集量为0.71，复合商品为0.97，变成三分之一的商品×分区一个也没有。全国的募集量中，减到一半以下的，只有储能中标份额占98〜100%的离线类别（一次调频的内数・0.45）。",
    "q": "由3σ改为1σ后，募集量变成三分之一了吗？"
+  }
+ ],
+ "zh-column-balancing-stats-abroad.html": [
+  {
+   "a": "不是。我们把海外研究与公开资料中已知的11个模式，拿来与日本的公开数据（2024年4月〜2026年11月27日）对照、验证，没有一个模式原样成立。展望的思路，来自日本市场的规则与日本国内的公开数据。数值根据该分区目前的水平与日历计算，区间是在过去的检验中，10次中约8次实际值落入的范围。区间没有命中的，以及区间过宽的，不公布。",
+   "q": "市场报告的展望，是用海外研究的公式做的吗？"
+  },
+  {
+   "a": "台湾的快速待命（調頻備轉），在民间报价超过采购量 500MW 的2024年1〜2月变成了0，0的状态到2026年11月27日已持续1,037天。英国的 DC-L，在2022年10月到2023年5月的7个月里，从 11.3 → 1.37英镑/MW・小时下降（与燃料价格回落的时期重叠）。德国的一次调频待命（FCR），2023〜2025年的年均价格为 13〜16欧元/MW・小时（从报告的图中读取的大致数值），回到了2017年的水平。不能说日本也会发生同样的事。",
+   "q": "在海外，储能增加后，待命的价格怎样了？"
+  },
+  {
+   "a": "按本公司的解读（推测），是因为有3个前提不同。日本对中标的报价，各自按自己的价格支付。大型火电・抽水蓄能的报价，有“在批发市场本可赚到的利润＋0.33日元＋手续费”的参考值。买方是输配电企业，在市场之外也有确保的途径。未命中的模式有2个，德国“用剩余需求解释价格”的模式，在日本单独只能解释 0.4〜7%。",
+   "q": "海外的模式在日本没有命中，是为什么？"
   }
  ],
  "zh-column-balancing-stats-bids.html": [
