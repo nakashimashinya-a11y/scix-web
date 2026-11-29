@@ -65,12 +65,12 @@ def has_file(path):
 
 months = sorted(d for d in os.listdir(os.path.join(ROOT, "research")) if re.match(r"^\d{4}-\d{2}$", d))
 en_months = sorted(d for d in os.listdir(os.path.join(ROOT, "en", "research")) if re.match(r"^\d{4}-\d{2}$", d))
-pairs = [("/report", "/research"), ("/report/flash", "/research/flash"), ("/report/data", "/research/data"),
+pairs = [("/report", "/research/flash"), ("/report/flash", "/research/flash"),   # 入口は速報へ（2026-11-29 中島「全部速報に変えて」） ("/report/data", "/research/data"),
          ("/report/area/tokyo", "/research/area/tokyo"), ("/report/area/kyushu", "/research/area/kyushu"),
          ("/report/latest.json", "/research/latest.json"), ("/report/flash/latest.json", "/research/flash/latest.json"),
          ("/report/flash/jepx-daily.csv", "/research/flash/jepx-daily.csv"),
          ("/report/data/jepx-spot-monthly.csv", "/research/data/jepx-spot-monthly.csv"),
-         ("/en/report", "/en/research"), ("/en/report/flash", "/en/research/flash"), ("/en/report/data", "/en/research/data"),
+         ("/en/report", "/en/research/flash"), ("/en/report/flash", "/en/research/flash"), ("/en/report/data", "/en/research/data"),
          ("/en/report/flash/jepx-daily.csv", "/en/research/flash/jepx-daily.csv")]
 for k in months:
     pairs.append((f"/report/{k}", f"/research/{k}"))
