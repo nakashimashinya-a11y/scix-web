@@ -78,7 +78,7 @@ DR2_REGISTER = "https://dealroom.scix.co.jp/register"
 TITLE_V2_FROM = "2026-12"
 DR2_REGISTER_EN = "https://dealroom.scix.co.jp/en/register"
 # 図N → 図のファイル（bin/monthly_report.py の FIG_FILE と同じ。月報の節の並び）
-FIG_FILE = {1: "f9", 2: "f15", 3: "f18", 4: "f16", 5: "f13", 6: "f14", 7: "f5", 8: "f17", 9: "f1", 10: "f2", 11: "f12", 12: "f3", 13: "f10", 14: "f6", 15: "f7"}   # bin/monthly_report.py の FIG_FILE と同じ（2026-11-05 の並び: 3つの稼ぎ口→①需給調整→②卸電気→③容量→当社の記録。2026-11-05 に図7＝管区ごとの約定率 f18 を足した）
+FIG_FILE = {1: "f9", 2: "f15", 3: "f18", 4: "f16", 5: "f13", 6: "f14", 7: "f5", 8: "f17", 9: "f1", 10: "f2", 11: "f12", 12: "f3", 13: "f10", 14: "f6", 15: "f7", 16: "f19"}   # bin/monthly_report.py の FIG_FILE と同じ（2026-11-05 の並び: 3つの稼ぎ口→①需給調整→②卸電気→③容量→当社の記録。2026-11-05 に図7＝管区ごとの約定率 f18 を足した。2026-11-29 に図16＝今月の見通し f19 を足した＝その節のある号だけ）
 NAME, NAME_EN = "蓄電所の市場ノート", "Battery Storage Market Notes"
 HOME_FIG = "f16"          # トップの札に出す図（一次調整力の席の取り合い）
 # 号の頁の SNS 用の画像（og:image）。号ごとに数字の変わる図を、トップの札と同じ図から先に選ぶ。図1（3つの稼ぎ口の模式図）は
@@ -88,7 +88,7 @@ OG_MIN_W, OG_RATIO = 1200, (1.6, 2.1)
 # （無い記事・英語版の無い記事は出さない＝JA 専用の記事は英語の頁に出ない）。
 READING = [
     (("①需給調整市場（EPRX）", "① Balancing market (EPRX)"),
-     ["balancing-market", "eprx", "area-data", "price-cap", "balancing-saturation"]),
+     ["balancing-stats", "balancing-market", "eprx", "area-data", "price-cap", "balancing-saturation"]),   # balancing-stats＝需給調整市場の数字の読み方（2026-11-29・ナレッジの入口。頁が無ければ出ない）
     (("②卸電気（JEPX）と、3つの稼ぎ方の組み合わせ", "② Wholesale power (JEPX) and stacking the three"),
      ["revenue", "regional-revenue", "merchant"]),
     (("③容量市場（OCCTO）", "③ Capacity market (OCCTO)"),
@@ -510,8 +510,36 @@ def move_partial(doc, lang="ja"):
     return True
 
 
+# 「これから」の節（月報の今月の見通し・先月の見通しの振り返り・新しい発表と論文＝bin/market_outlook_report.py・2026-11-29）だけ、本文の URL をリンクにする。
+# ほかの節の URL は今までどおり文字のまま（前に出した号の頁を変えない）。英語の見出しは bin/monthly_report.py の EN_OUTLOOK のとおり。
+OUTLOOK_SEC_RE = re.compile(r"の見通し｜需給調整市場$|^\d{4}年\d{1,2}月の見通しの振り返り$|^新しい発表・論文（|^Outlook for this month|^Looking back at the .*outlook|^New publications and papers")
+URL_IN_TEXT = re.compile(r"https?://[A-Za-z0-9._~:/?#\[\]@!$&;=%+,*'-]+")
+
+
+def linkify(escaped, lang="ja"):
+    """esc 済みの文の URL を <a> にする。当社の頁は住所だけにし、英語の頁では英語版がある物を /en/ へ（無ければ日本語の頁）。"""
+    def one(mt):
+        u = mt.group(0)
+        tail = ""
+        while u and u[-1] in ".,;:":
+            if u.endswith("&amp;"):
+                break
+            tail, u = u[-1] + tail, u[:-1]
+        href = u
+        own = re.match(r"https://www\.scix\.co\.jp(/[^#?]*)?(.*)$", html.unescape(u))
+        if own:
+            path, rest = own.group(1) or "/", own.group(2)
+            if lang == "en" and not path.startswith("/en/"):
+                if path == "/research/flash" or os.path.isfile(os.path.join(ROOT, "en", path.lstrip("/") + ".html")):
+                    path = "/en" + path
+            return f'<a href="{esc(path + rest)}">{u}</a>{tail}'
+        return f'<a href="{href}" rel="noopener" target="_blank">{u}</a>{tail}'
+    return URL_IN_TEXT.sub(one, escaped)
+
+
 def render_section(sec, figs, month_key, used, lang="ja"):
     src_pre = "出典:" if lang == "ja" else "Source"
+    ln = (lambda t: linkify(esc(t), lang)) if OUTLOOK_SEC_RE.search(sec["title"]) else esc
     base = "/research" if lang == "ja" else "/en/research"
     out = [f'<section class="md" id="s{sec["num"] or ""}"><div class="container rp-body">']
     if sec["num"]:
@@ -523,18 +551,18 @@ def render_section(sec, figs, month_key, used, lang="ja"):
     while i < len(items):
         kind, txt = items[i]
         if kind == "p":
-            out.append(f"<p>{esc(txt)}</p>")
+            out.append(f"<p>{ln(txt)}</p>")
             prev_fig = False
         elif kind == "li":
             if txt.startswith(src_pre) and prev_fig:
-                out.append(f'<p class="md-note">{esc(txt)}</p>')
+                out.append(f'<p class="md-note">{ln(txt)}</p>')
             else:
                 j = i
                 lis = []
                 while j < len(items) and items[j][0] == "li" and not (items[j][1].startswith(src_pre) and prev_fig):
                     lis.append(items[j][1]); j += 1
                 cls = ' class="rp-three"' if first and lis else ""
-                out.append(f"<ul{cls}>" + "".join(f"<li>{esc(t)}</li>" for t in lis) + "</ul>")
+                out.append(f"<ul{cls}>" + "".join(f"<li>{ln(t)}</li>" for t in lis) + "</ul>")
                 i = j - 1
             prev_fig = False
         elif kind == "table":
