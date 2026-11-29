@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* Figures that do not fit the 712px text column widen beyond it rather than shrinking the type;
+   only when the screen is narrower than that do they scroll sideways inside. */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+.ja-tag{display:inline-block;margin-left:.35em;padding:0 .4em;font-size:.66em;font-weight:700;letter-spacing:.07em;color:#A07916;background:rgba(196,154,60,.15);border-radius:2px;vertical-align:.14em;text-decoration:none}
+
+/* COLUMN 54（需給調整市場を統計で読む）だけの小さな足し */
+.article-body a.c54a{color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C}
+.c54go{font-size:.88em;background:var(--light-bg);border-left:3px solid var(--accent);padding:10px 16px;margin:0 0 26px;line-height:1.95;border-radius:0 6px 6px 0}
+.c54go b{color:var(--navy);font-weight:700}
+.c54words{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+.c54words dt{font-weight:700;color:var(--navy);white-space:nowrap}
+.c54words dd{margin:0}
+@media(max-width:600px){.c54words{grid-template-columns:1fr;gap:0}.c54words dd{margin:0 0 8px}}
+.c54note{font-size:.86em;color:var(--text-light);line-height:1.85}
+figure.c50fig figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+details.c54fold{margin:0 0 26px;border:1px solid var(--border);border-radius:6px;background:var(--white);padding:0 16px}
+details.c54fold>summary{cursor:pointer;padding:12px 0;font-size:.9em;font-weight:600;color:var(--navy)}
+details.c54fold[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
+details.c54fold ul{font-size:.92em}
+details.c54fold .table-wrap{margin:0 0 12px}
+figure.c50fig .c50top{margin-top:0}
+
+/* COLUMN 54-5（海外の研究を日本に当てると）だけの足し。表は使わず、札（箇条）と図で見せる */
+.k5v{display:inline-block;font-size:.82em;font-weight:700;line-height:1.5;padding:1px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.k5v.v-hit{background:#E8F3EC;color:#1A7A4C;border-color:#BFDCCB}
+.k5v.v-half{background:#FBF3E0;color:#8A6A1E;border-color:#E9D6A6}
+.k5v.v-no{background:#FBEAE7;color:#B03A2E;border-color:#EBC4BD}
+.k5v.v-na{background:#F0F0EE;color:#555555;border-color:#D9D9D6}
+.k5legend{font-size:.86em;color:var(--text-light);line-height:2.1;margin:0 0 14px}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 20px}
+ul.k5list{list-style:none;padding:0;margin:22px 0 14px}
+ul.k5list>li{border:1px solid var(--border);border-left:5px solid #C9C9C6;border-radius:0 6px 6px 0;background:var(--white);padding:13px 18px 9px;margin:0 0 12px}
+ul.k5list>li.v-hit{border-left-color:#3E9C6E}
+ul.k5list>li.v-half{border-left-color:#C49A3C}
+ul.k5list>li.v-no{border-left-color:#B03A2E}
+ul.k5list>li.v-na{border-left-color:#9A9A9A}
+ul.k5list p{margin:0 0 7px;font-size:.92em;line-height:1.85}
+ul.k5list p.k5h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:1em;line-height:1.6;margin:0 0 8px;color:var(--navy)}
+ul.k5list .k5n{font-size:.8em;font-weight:700;color:var(--text-light);white-space:nowrap}
+ul.k5list .k5lb{display:inline-block;font-size:.8em;font-weight:700;color:var(--navy);background:var(--light-bg);border:1px solid var(--border);border-radius:3px;padding:0 7px;margin-right:8px;line-height:1.65;white-space:nowrap}
+ul.k5list p.k5src{font-size:.8em;color:var(--text-light);line-height:1.7;margin:-3px 0 8px}
+details.c54fold ul.k5nums{font-size:.9em;line-height:1.9;margin:0 0 12px;padding-left:1.2em}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+</style>
+<title>Overseas Research vs Japan's Balancing Market: 0 of 11 Held | ScienceX</title>
+<meta name="description" content="11 patterns from overseas research, tested on Japan&#x27;s balancing market data (April 2024 to 27 November 2026). None held as it is: 2 Japan-side predictions held, 5 partly, 2 did not hold, 2 could not be tested. Taiwan, the UK, Germany, with sources.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/en/column-balancing-stats-abroad">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-balancing-stats-abroad">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-balancing-stats-abroad">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-balancing-stats-abroad">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-balancing-stats-abroad">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Overseas Research vs Japan&#x27;s Balancing Market: 0 of 11 Held | ScienceX">
+<meta property="og:description" content="We tested 11 patterns found in overseas research and published papers against Japan&#x27;s published data. None held as it is. Taiwan, the UK, Texas and Germany, and how Japan differs, in charts.">
+<meta property="og:url" content="https://www.scix.co.jp/en/column-balancing-stats-abroad">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Overseas Research vs Japan&#x27;s Balancing Market: 0 of 11 Held | ScienceX">
+<meta name="twitter:description" content="We tested 11 patterns found in overseas research and published papers against Japan&#x27;s published data. None held as it is. Taiwan, the UK, Texas and Germany, and how Japan differs, in charts.">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-11-29">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Overseas Research vs Japan's Balancing Market: 0 of 11 Held | ScienceX",
+  "description": "11 patterns from overseas research, tested on Japan's balancing market data (April 2024 to 27 November 2026). None held as it is: 2 Japan-side predictions held, 5 partly, 2 did not hold, 2 could not be tested. Taiwan, the UK, Germany, with sources.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "Shinya Nakashima",
+    "url": "https://www.scix.co.jp/en/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://www.scix.co.jp/en/column-balancing-stats-abroad",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 54",
+    "url": "https://www.scix.co.jp/en/column-balancing-stats"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.scix.co.jp/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Knowledge",
+      "item": "https://www.scix.co.jp/en/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EPRX and Japan's Balancing Market: A Guide",
+      "item": "https://www.scix.co.jp/en/guide-balancing-market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Overseas research, tested against Japan's balancing market — of 11 patterns, 0 held as they are",
+      "item": "https://www.scix.co.jp/en/column-balancing-stats-abroad"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge" style="color:#555555;text-decoration:none">Knowledge</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge#cat-market" style="color:#555555;text-decoration:none">Revenue &amp; Markets</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/en/guide-balancing-market" style="color:#555555;text-decoration:none">EPRX and Japan's Balancing Market: A Guide</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">Overseas research, tested against Japan's balancing market — of 11 patterns, 0 held as they are</span></nav>
+<div class="article-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 54-5</span>
+      <span class="header-tag">Market Analysis</span>
+      <time class="header-date" datetime="2026-11-29">2026.11.29</time>
+    </div>
+    <h1>Overseas research, tested against Japan's balancing market<br>— of 11 patterns, 0 held as they are</h1>
+    <p class="header-desc">Does what was found abroad also hold in Japan's balancing market? We took 11 patterns from research and published papers and tested them one by one against Japan's published data. Here we record which research we tested, and what came out.</p>
+  </div>
+</div>
+<div class="article-body">
+<!-- scix-summary:begin -->
+<div class="sum3" data-scix-summary><div class="s3-t">In three lines</div><ol><li>We tested 11 patterns found in overseas research and published papers against Japan's published data (April 2024 to 27 November 2026). There was no case in which an overseas pattern held in Japan as it is.</li><li>The verdicts: 2 held, 5 partly, 2 did not hold, 2 could not be tested. The 2 that held were both predictions made from Japan's rules and papers.</li><li>Japan pays each accepted bid at its own price, large bidders' bid prices have a guide, and the buyers are the grid companies, who also have ways to secure standby outside the market. Overseas examples cannot be applied to Japan as they are.</li></ol></div>
+<!-- scix-summary:end -->
+<a target="_top" href="/en/knowledge" class="back-link">← Back to Knowledge</a>
+<nav class="c50series" aria-label="COLUMN 54"><span class="lb">A five-part series</span><a target="_top" href="/en/column-balancing-stats">COLUMN 54 Entry</a><a target="_top" href="/en/column-balancing-stats-quantity">54-2 Volume and seats</a><a target="_top" href="/en/column-balancing-stats-bids">54-3 Bids and prices</a><a target="_top" href="/en/column-balancing-stats-daily">54-4 Day to day</a><span class="cur">54-5 Overseas research</span></nav>
+<p>You may have heard that, abroad, standby prices collapsed after batteries increased: Taiwan, the United Kingdom, Texas. So does what was found abroad also hold in Japan's balancing market?</p>
+<p>“Standby” means waiting in a state where you can deliver electricity at any moment, before actually delivering it. The grid companies buy it in advance, and it is one source of income for battery owners. This page is about the price of that standby.</p>
+<p>From overseas research and published papers, we took 11 patterns of the form “when this happens, that follows”, and tested them one by one against Japan's published data. To give the result first: <strong>there was no case in which an overseas pattern held in Japan as it is</strong>. Here we record which research we tested, and what came out.</p>
+<p class="c54note">The Japanese figures are ScienceX's tally of figures published by the exchange (EPRX) and others (April 2024 to 27 November 2026; October 2026 is preliminary, and November runs to the 27th). This explains the past; it does not show future prices.</p>
+
+<div class="data-box">
+<p style="margin:0 0 8px"><strong>The conclusions of this page, first, in three lines</strong></p>
+<ol style="margin:0;padding-left:1.4em">
+<li>Of what overseas research said, the patterns that could be confirmed as they are in Japan's figures were 0 out of 11.</li>
+<li>In our reading, the 2 patterns that did not hold failed because Japan differs from abroad in how bids are paid, how bid prices are set, and the buyers' circumstances.</li>
+<li>Overseas examples of falling prices cannot be applied as they are to the income of batteries in Japan.</li>
+</ol>
+</div>
+
+<div class="data-box">
+<p style="margin:0 0 8px"><strong>Words used on this page</strong></p>
+<dl class="c54words">
+<dt>Bid</dt><dd>An offer of a volume and a price that a bidder submits (formally, a tender). Being bought is called being “accepted”.</dd>
+<dt>Volume sought</dt><dd>The volume of standby the grid companies have decided to buy in advance (the procurement volume).</dd>
+<dt>Seats</dt><dd>Within the standby product “Primary Reserve”, the category where most batteries bid (the offline category of Primary Reserve). Figures for Primary Reserve cover the whole product, seats included.</dd>
+<dt>Price cap</dt><dd>The highest price for standby (Tertiary Reserve 2 has none). The unit is ¥/kW per 30 min.</dd>
+<dt>Wholesale</dt><dd>The market of the exchange (JEPX) where electricity itself is bought and sold.</dd>
+</dl>
+<p class="c54note" style="margin:12px 0 0">Primary Reserve, Secondary Reserve 1, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2 and the combined product are the names of the standby products (they differ in how fast they start to respond). More detail is in the entry page's “<a class="c54a" target="_top" href="/en/column-balancing-stats#words">First, the words we use</a>”.</p>
+</div>
+
+<!-- scix-mid-cta:begin -->
+<aside class="scix-midcta" data-scix-midcta data-side="buy"><p>Projects that hold a grid connection study response are for sale on Chikudensho Market. Project name, prefecture and city, scale, grid procedure stage and photos can be viewed without registration; prices and documents follow free registration.</p><a class="scix-midcta-btn" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="mid" data-cta-target="market">See projects on Chikudensho Market →</a></aside>
+<!-- scix-mid-cta:end -->
+<h2 id="what">What we did</h2>
+<p>Abroad, there is research on standby markets, and there are reports by system operators and regulators. From these, we chose 11 patterns to test against Japan's data. They say things like “when batteries increase, prices do this” and “the volume sought is decided like this”.</p>
+<p>Next, we tested each pattern against Japan's published data. What we looked at was <strong>whether the shape the overseas research described also appeared in Japan's figures</strong>. We sorted the verdicts into four.</p>
+<p class="k5legend">
+<span class="k5v v-hit">Held (Japan-side prediction)</span> Not the overseas shape, but a prediction we made from Japan's rules and papers, matched in both direction and size<br>
+<span class="k5v v-half">Partly</span> The direction appeared, but the size or scope differed (or it cannot be separated from another explanation)<br>
+<span class="k5v v-no">Did not hold</span> The direction did not appear, or was the reverse<br>
+<span class="k5v v-na">Could not be tested</span> Not enough material or time to compare
+</p>
+<figure class="c50fig" id="fig-a1" style="--fmin:600px"><figcaption class="c50top">Figure 1 The 11 patterns and the results of testing them in Japan. There was no case in which an overseas pattern held in Japan as it is</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 518" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a1-t a1-d">
+<title id="a1-t">The 11 patterns and the results of testing them in Japan. There was no case in which an overseas pattern held in Japan as it is</title>
+<desc id="a1-d">Overseas patterns that held in Japan as they are: 0 / Held (not the overseas shape: the Japan-side prediction held): 2: 4 The volume sought moves in steps on the days rules change (Europe, Germany); 10 Finer trading intervals reduce the energy used for balancing (Germany) / Partly: 5: 1 Thermal bids move in a V against the wholesale price (Germany); 2 Bidders set their bids by the previous round's bids (Germany, Switzerland); 6 Deciding standby and wholesale separately is worse (Europe); 7 Slow standby can be priced higher than fast standby (US); 9 After prices collapse, battery income moves to wholesale (Australia) / Did not hold: 2: 5 Buying outside the market lowers market prices (US, Italy); 8 Standby prices can be explained by “residual demand” (Germany) / Could not be tested: 2: 3 When batteries increase, standby prices collapse (Taiwan); 11 Cutting the volume sought means it is used up more often (Germany)</desc>
+<text x="24.0" y="30.0" font-size="15" fill="#1F2A48" text-anchor="start" font-weight="700">Overseas patterns that held in Japan as they are: 0</text>
+<rect x="24.0" y="48.0" width="6" height="76.0" fill="#3E9C6E" rx="2"/>
+<text x="40.0" y="66.0" font-size="13.5" fill="#1A7A4C" text-anchor="start" font-weight="700">Held (not the overseas shape: the Japan-side prediction held): 2</text>
+<rect x="40.0" y="76.5" width="656.0" height="22" fill="#E8F3EC" stroke="#BFDCCB" stroke-width="1" rx="4"/>
+<text x="60.0" y="92.5" font-size="13" fill="#1A7A4C" text-anchor="middle" font-weight="700">4</text>
+<text x="84.0" y="92.5" font-size="13" fill="#1F2A48" text-anchor="start">The volume sought moves in steps on the days rules change</text>
+<text x="686.0" y="92.0" font-size="11.5" fill="#666666" text-anchor="end">Europe, Germany</text>
+<rect x="40.0" y="103.5" width="656.0" height="22" fill="#E8F3EC" stroke="#BFDCCB" stroke-width="1" rx="4"/>
+<text x="60.0" y="119.5" font-size="13" fill="#1A7A4C" text-anchor="middle" font-weight="700">10</text>
+<text x="84.0" y="119.5" font-size="13" fill="#1F2A48" text-anchor="start">Finer trading intervals reduce the energy used for balancing</text>
+<text x="686.0" y="119.0" font-size="11.5" fill="#666666" text-anchor="end">Germany</text>
+<rect x="24.0" y="138.0" width="6" height="157.0" fill="#C49A3C" rx="2"/>
+<text x="40.0" y="156.0" font-size="13.5" fill="#8A6A1E" text-anchor="start" font-weight="700">Partly: 5</text>
+<rect x="40.0" y="166.5" width="656.0" height="22" fill="#FBF3E0" stroke="#E9D6A6" stroke-width="1" rx="4"/>
+<text x="60.0" y="182.5" font-size="13" fill="#8A6A1E" text-anchor="middle" font-weight="700">1</text>
+<text x="84.0" y="182.5" font-size="13" fill="#1F2A48" text-anchor="start">Thermal bids move in a V against the wholesale price</text>
+<text x="686.0" y="182.0" font-size="11.5" fill="#666666" text-anchor="end">Germany</text>
+<rect x="40.0" y="193.5" width="656.0" height="22" fill="#FBF3E0" stroke="#E9D6A6" stroke-width="1" rx="4"/>
+<text x="60.0" y="209.5" font-size="13" fill="#8A6A1E" text-anchor="middle" font-weight="700">2</text>
+<text x="84.0" y="209.5" font-size="13" fill="#1F2A48" text-anchor="start">Bidders set their bids by the previous round's bids</text>
+<text x="686.0" y="209.0" font-size="11.5" fill="#666666" text-anchor="end">Germany, Switzerland</text>
+<rect x="40.0" y="220.5" width="656.0" height="22" fill="#FBF3E0" stroke="#E9D6A6" stroke-width="1" rx="4"/>
+<text x="60.0" y="236.5" font-size="13" fill="#8A6A1E" text-anchor="middle" font-weight="700">6</text>
+<text x="84.0" y="236.5" font-size="13" fill="#1F2A48" text-anchor="start">Deciding standby and wholesale separately is worse</text>
+<text x="686.0" y="236.0" font-size="11.5" fill="#666666" text-anchor="end">Europe</text>
+<rect x="40.0" y="247.5" width="656.0" height="22" fill="#FBF3E0" stroke="#E9D6A6" stroke-width="1" rx="4"/>
+<text x="60.0" y="263.5" font-size="13" fill="#8A6A1E" text-anchor="middle" font-weight="700">7</text>
+<text x="84.0" y="263.5" font-size="13" fill="#1F2A48" text-anchor="start">Slow standby can be priced higher than fast standby</text>
+<text x="686.0" y="263.0" font-size="11.5" fill="#666666" text-anchor="end">US</text>
+<rect x="40.0" y="274.5" width="656.0" height="22" fill="#FBF3E0" stroke="#E9D6A6" stroke-width="1" rx="4"/>
+<text x="60.0" y="290.5" font-size="13" fill="#8A6A1E" text-anchor="middle" font-weight="700">9</text>
+<text x="84.0" y="290.5" font-size="13" fill="#1F2A48" text-anchor="start">After prices collapse, battery income moves to wholesale</text>
+<text x="686.0" y="290.0" font-size="11.5" fill="#666666" text-anchor="end">Australia</text>
+<rect x="24.0" y="309.0" width="6" height="76.0" fill="#B03A2E" rx="2"/>
+<text x="40.0" y="327.0" font-size="13.5" fill="#B03A2E" text-anchor="start" font-weight="700">Did not hold: 2</text>
+<rect x="40.0" y="337.5" width="656.0" height="22" fill="#FBEAE7" stroke="#EBC4BD" stroke-width="1" rx="4"/>
+<text x="60.0" y="353.5" font-size="13" fill="#B03A2E" text-anchor="middle" font-weight="700">5</text>
+<text x="84.0" y="353.5" font-size="13" fill="#1F2A48" text-anchor="start">Buying outside the market lowers market prices</text>
+<text x="686.0" y="353.0" font-size="11.5" fill="#666666" text-anchor="end">US, Italy</text>
+<rect x="40.0" y="364.5" width="656.0" height="22" fill="#FBEAE7" stroke="#EBC4BD" stroke-width="1" rx="4"/>
+<text x="60.0" y="380.5" font-size="13" fill="#B03A2E" text-anchor="middle" font-weight="700">8</text>
+<text x="84.0" y="380.5" font-size="13" fill="#1F2A48" text-anchor="start">Standby prices can be explained by “residual demand”</text>
+<text x="686.0" y="380.0" font-size="11.5" fill="#666666" text-anchor="end">Germany</text>
+<rect x="24.0" y="399.0" width="6" height="76.0" fill="#9A9A9A" rx="2"/>
+<text x="40.0" y="417.0" font-size="13.5" fill="#555555" text-anchor="start" font-weight="700">Could not be tested: 2</text>
+<rect x="40.0" y="427.5" width="656.0" height="22" fill="#F0F0EE" stroke="#D9D9D6" stroke-width="1" rx="4"/>
+<text x="60.0" y="443.5" font-size="13" fill="#555555" text-anchor="middle" font-weight="700">3</text>
+<text x="84.0" y="443.5" font-size="13" fill="#1F2A48" text-anchor="start">When batteries increase, standby prices collapse</text>
+<text x="686.0" y="443.0" font-size="11.5" fill="#666666" text-anchor="end">Taiwan</text>
+<rect x="40.0" y="454.5" width="656.0" height="22" fill="#F0F0EE" stroke="#D9D9D6" stroke-width="1" rx="4"/>
+<text x="60.0" y="470.5" font-size="13" fill="#555555" text-anchor="middle" font-weight="700">11</text>
+<text x="84.0" y="470.5" font-size="13" fill="#1F2A48" text-anchor="start">Cutting the volume sought means it is used up more often</text>
+<text x="686.0" y="470.0" font-size="11.5" fill="#666666" text-anchor="end">Germany</text>
+<text x="24.0" y="506.0" font-size="11.5" fill="#666666" text-anchor="start">Colour = verdict. Right: the country of the research or paper. The 2 “Held” are predictions made from Japan's rules and papers.</text>
+</svg></div><figcaption>Source: ScienceX tally. Japanese figures are published values such as trading results from the Electric Power Reserve Exchange (EPRX) (1 April 2024 to 27 November 2026). What each pattern covers is in “The 11 patterns, and the results of testing them in Japan” below.</figcaption></figure>
+<p>Two patterns are marked “Held”: how the volume sought is decided (pattern 4) and the volume sought for Tertiary Reserve 2 (pattern 10). But in both, what held was a prediction we made from Japan's rules and papers. The shape the overseas research described did not appear as it is. That is why we count 0 cases in which an overseas pattern held as it is.</p>
+<p>The two that could not be tested (patterns 3 and 11) are not about differing assumptions; there is not enough material and time. Japan's current way of trading (every 30 minutes, traded the day before) only began on 14 March 2026.</p>
+
+<h2 id="eleven">The 11 patterns, and the results of testing them in Japan</h2>
+<p>Each pattern has a card with what was found abroad (“Abroad”) and the result of testing it in Japan (“Japan”). For the Japanese result, the first words are the conclusion. The colour on the left of each card is the colour of its verdict.</p>
+<ul class="k5list">
+<li class="v-half"><p class="k5h"><span class="k5n">Pattern 1</span><b>Thermal bids move in a V shape against the wholesale price</b><span class="k5v v-half">Partly</span></p>
+<p><span class="k5lb">Abroad</span>Theoretical research from Germany. If the wholesale price (the market where electricity itself is bought and sold) is above the fuel cost, “the profit it could have made selling in wholesale” is added to a thermal bid; if it is below, “the loss of running at minimum output” is added. Plotting the wholesale price across, the bid forms a V.</p>
+<p class="k5src">Germany: Just and Weber (2008, journal article); Müsgens, Ockenfels and Peek (2011, university working paper). The V shape is ScienceX's restatement of the papers' formulas</p>
+<p><span class="k5lb">Japan</span><strong>It appeared only in part.</strong> The highest accepted thermal bid showed a V (only while the price cap was ¥15). The average price was close to a straight line, and the prices of accepted battery bids did not move with wholesale.</p></li>
+<li class="v-half"><p class="k5h"><span class="k5n">Pattern 2</span><b>Where each bid is paid its own price, bidders set their bids by the previous round's bids</b><span class="k5v v-half">Partly</span></p>
+<p><span class="k5lb">Abroad</span>In Germany's standby auctions (downward Secondary Reserve, 2009–2010), the largest bidder matched the second-largest bidder's bid from the previous round. In Switzerland, right after a cap was introduced, bids were observed to gather just below the cap (bids on the energy side).</p>
+<p class="k5src">Germany: Heim and Götz (2013, research institute working paper). Switzerland: report commissioned by the electricity regulator ElCom (2025)</p>
+<p><span class="k5lb">Japan</span><strong>It appeared only in part.</strong> The highest accepted battery bid carried over its own value from the previous day (in Secondary Reserve 1, Secondary Reserve 2 and Tertiary Reserve 1, it followed the previous day's value at a ratio of 0.60–0.70; 14 March to 31 August 2026). The German shape, following other bidders' previous bids, did not appear (it did not follow other resources' highest accepted bids from the previous day).</p></li>
+<li class="v-na"><p class="k5h"><span class="k5n">Pattern 3</span><b>When batteries increase, standby prices collapse</b><span class="k5v v-na">Could not be tested</span></p>
+<p><span class="k5lb">Abroad</span>Taiwan's fast standby (調頻備轉, frequency regulation reserve) went to NT$0/MW in the months when private bids exceeded the set volume sought of 500 MW (in some hours in January 2024, and in all hours from February).</p>
+<p class="k5src">Taiwan: public values on Taipower's “Electricity Trading Platform” (system operator, 2021–2026)</p>
+<p><span class="k5lb">Japan</span><strong>It cannot yet be separated and checked.</strong> The seat price was lower the later the period. But the passage of time, the cuts in the price cap and the fall in the volume sought overlap in the same direction, so the part due to more batteries alone cannot be taken out. The fall in price came after bids reached the volume sought, in each region where Primary Reserve is bought (Hokkaido; Tohoku and Tokyo; Chubu to Kyushu).</p></li>
+<li class="v-hit"><p class="k5h"><span class="k5n">Pattern 4</span><b>The volume sought moves in steps on the days rules change</b><span class="k5v v-hit">Held (Japan-side prediction)</span></p>
+<p><span class="k5lb">Abroad</span>Europe sets by law the size of the incident that must be covered. In Germany, even as wind and solar grew about 2.9 times, Secondary and Tertiary (slower standby) reserves fell by 15%.</p>
+<p class="k5src">Europe: Commission Regulation (EU) 2017/1485 (2017). Germany: Hirth and Ziegenhagen (2015, journal article; 27 → 78 GW from 2008)</p>
+<p><span class="k5lb">Japan</span><strong>The Japan-side prediction held.</strong> 89% of the fall in the Primary Reserve volume sought happened on days the rules changed. The required volume of Primary Reserve in eastern Japan (Hokkaido, Tohoku and Tokyo) moved as the formula in Japan's papers says (tied to the minimum demand in the same month of the previous year, with a slope of −0.006). Germany's shape of “a step comes on the rule day” showed clearly in Primary Reserve. It was weak in Tertiary Reserve 2 and the combined product, and no different from chance in Secondary Reserve 1 to Tertiary Reserve 1.</p></li>
+<li class="v-no"><p class="k5h"><span class="k5n">Pattern 5</span><b>When the buyer secures standby outside the market, market prices fall</b><span class="k5v v-no">Did not hold</span></p>
+<p><span class="k5lb">Abroad</span>At the US system operator MISO, generators were often started outside the market, and short-term standby prices averaged almost 0 (2022, excluding the winter storm period). In Italy, in 2022, when an incentive for the system operator to cut costs was introduced, the volume bought in the market fell from 14.6 to 5.5 TWh (bidders' bid prices rose; this overlapped high gas prices, and it is not causal).</p>
+<p class="k5src">US: annual report by Potomac Economics, MISO's market monitor (2023). Italy: report by the transmission company Terna (for 2022)</p>
+<p><span class="k5lb">Japan</span><strong>It did not appear.</strong> Even when more volume was moved outside the market, prices did not fall much (per 100 MW, a fall of less than ¥0.04 at most in the combined product and of up to ¥0.10 in Tertiary Reserve 1; a rise of up to ¥0.34 in either). A separate Japan-side prediction (a step in the volume sought on the announced date) held.</p></li>
+<li class="v-half"><p class="k5h"><span class="k5n">Pattern 6</span><b>Deciding standby and wholesale separately, one after the other, is worse than deciding them together</b><span class="k5v v-half">Partly</span></p>
+<p><span class="k5lb">Abroad</span>A European estimate found that deciding them together would cut operating costs by about 2.1% compared with today's way of deciding them separately, standby first and wholesale after.</p>
+<p class="k5src">Europe: Papavasiliou and Avila (2024, estimate commissioned by ACER, the body of European regulators)</p>
+<p><span class="k5lb">Japan</span><strong>It appeared only in part.</strong> Japan's order is the reverse of the one this estimate assumes (standby first): from 14 March 2026, it buys standby after wholesale (Tertiary Reserve 2 has been bought after wholesale since trading in it began in fiscal 2021). In slots where interconnector room (the spare capacity to buy from the neighbouring area) was 0, the share of volume that could not be bought was higher (in the combined product, a difference of +6.6 points with conditions matched). The effect of the order itself could not be isolated. The difference in cost from deciding them together has not been tested in Japan.</p></li>
+<li class="v-half"><p class="k5h"><span class="k5n">Pattern 7</span><b>Slow standby can be priced higher than fast standby</b><span class="k5v v-half">Partly</span></p>
+<p><span class="k5lb">Abroad</span>In New England in the US, slow standby got the higher price (1999).</p>
+<p class="k5src">US: Oren (2001, international conference paper)</p>
+<p><span class="k5lb">Japan</span><strong>It appeared only in part.</strong> Comparing average prices, the order was reversed in 9–47% of slots. Comparing the highest accepted bids, the order Primary Reserve → Secondary Reserve 1 (fastest first) was kept (from fiscal 2025, reversals of 0.4–1.0%).</p></li>
+<li class="v-no"><p class="k5h"><span class="k5n">Pattern 8</span><b>Standby prices can be explained by “residual demand”</b><span class="k5v v-no">Did not hold</span></p>
+<p><span class="k5lb">Abroad</span>For Germany's Primary Reserve standby (FCR), adding residual demand (electricity use − wind and solar) explained 36% (2022) and more than 53% (2021) of the price movement (unpublished paper).</p>
+<p class="k5src">Germany: Seifert et al. (2024, unpublished paper)</p>
+<p><span class="k5lb">Japan</span><strong>It did not appear.</strong> Residual demand alone explained only 0.4–7% of the price movement. What mattered were whether there were enough bids, and the wholesale price.</p></li>
+<li class="v-half"><p class="k5h"><span class="k5n">Pattern 9</span><b>After standby prices collapse, the main part of battery income moves to wholesale</b><span class="k5v v-half">Partly</span></p>
+<p><span class="k5lb">Abroad</span>In Australia's standby market (FCAS), its share of battery net income went from 13% to 2.3% (2025–2026).</p>
+<p class="k5src">Australia: quarterly reports by the system operator AEMO (October–December 2025 and July–September 2026 quarters)</p>
+<p><span class="k5lb">Japan</span><strong>It appeared only in part.</strong> A shift of the main income from standby toward wholesale showed only in the seats (the offline category of Primary Reserve). But most of the fall coincides with days the rules changed (our estimate), which gives another explanation. The pattern “the larger the wholesale price spread in a month, the larger the estimated income from the seats too” went the other way.</p></li>
+<li class="v-hit"><p class="k5h"><span class="k5n">Pattern 10</span><b>Making trading intervals finer reduces the energy used for balancing</b><span class="k5v v-hit">Held (Japan-side prediction)</span></p>
+<p><span class="k5lb">Abroad</span>In Germany, the shift of intraday trading to 15-minute products alone explains a 17% decrease in the energy used for balancing (the wording of the paper's abstract).</p>
+<p class="k5src">Germany: Koch and Hirth (2019, journal article)</p>
+<p><span class="k5lb">Japan</span><strong>The Japan-side prediction held.</strong> The Tertiary Reserve 2 volume sought moved in steps on the days Japan's rules changed (April, May and June 2024) (from 5,839 MW in April 2024 to 363 MW in December 2025). On the day Tertiary Reserve 2 moved to 30-minute units (14 March 2025), there was no step in the volume sought. The German shape itself (less energy used for balancing) cannot be checked in Japan (the volume actually used is not published by product).</p></li>
+<li class="v-na"><p class="k5h"><span class="k5n">Pattern 11</span><b>Cutting the volume sought increases the moments when the prepared volume is used up</b><span class="k5v v-na">Could not be tested</span></p>
+<p><span class="k5lb">Abroad</span>In Germany, after Tertiary provision was cut by 53.6%, the number of 15-minute periods using more than 80% of the prepared volume increased (a government answer).</p>
+<p class="k5src">Germany: the Federal Government's answer to the Bundestag (2019, document no. 19/7643)</p>
+<p><span class="k5lb">Japan</span><strong>There is no material to check it.</strong> Japan does not publish the volume actually used by product. A substitute measure (upward instructions in the forecast 20 minutes ahead ÷ standby) was 7–36%, depending on how it is counted. The turning point at which “using it up” increased is not clear.</p></li>
+</ul>
+<div class="source">Sources: the results of testing in Japan are ScienceX's tally of trading results and the “Required balancing capacity” from the Electric Power Reserve Exchange (EPRX), and of published figures from the Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO), the general transmission and distribution companies and the Japan Electric Power Exchange (JEPX) (1 April 2024 to 27 November 2026; Tertiary Reserve 2 from April 2021; October 2026 is preliminary, and November runs to the 27th). Where what was found abroad comes from is in the small print on each card and in “<a href="#sources">Sources</a>” at the end of this page.</div>
+<details class="c54fold"><summary>See how the verdicts were given</summary>
+<ul>
+<li>The verdict asks “did the direction the overseas research described appear in Japan's figures?”. Each pattern's verdict is set by the prediction at its core (not by a majority of the tests run).</li>
+<li>Predictions that the overseas research did not make are not written as “what the overseas research said”; we kept them apart as Japan-side predictions.</li>
+<li>Under the 11 patterns, we ran 222 tests in all, including detailed predictions. The breakdown: 16 held, 66 partly, 52 did not hold, 87 could not be tested, and 1 prediction made afterwards. Of the 16 that held, 12 were predictions made from Japan's rules or papers.</li>
+<li>Within what we opened, we found no journal article that measured the effect of a price cap before and after, in a standby market that pays each bid its own price. Nor did we find a journal article that explained standby prices with two states, one where bids are enough and one where they are not.</li>
+</ul>
+</details>
+<p class="c54go"><b>Elsewhere in this series</b> → How the volume sought is decided (pattern 4) is covered in detail in “<a class="c54a" target="_top" href="/en/column-balancing-stats-quantity">Volume and seats</a>”, bids and prices (patterns 1, 2 and 3) in “<a class="c54a" target="_top" href="/en/column-balancing-stats-bids">Bids and prices</a>”, and “carrying over from the previous day” (pattern 2) in “<a class="c54a" target="_top" href="/en/column-balancing-stats-daily#persist">Day to day</a>” (figures for battery bids in Primary Reserve, measured on a different yardstick).</p>
+
+<h2 id="miss">The two patterns that did not hold, and why</h2>
+<p>Two patterns did not hold.</p>
+<ul>
+<li><strong>Pattern 8 (residual demand)</strong>: in Germany, the size of residual demand explained standby prices well. In Japan, on its own it explained only 0.4–7%.</li>
+<li><strong>Pattern 5 (securing standby outside the market)</strong>: in the US, standby prices were almost 0 amid a lot of securing outside the market. In Japan, per 100 MW, the fall was less than ¥0.04 at most in the combined product, and up to ¥0.10 in Tertiary Reserve 1.</li>
+</ul>
+<p>Why did they not hold? From here on, this is our reading (an estimate). The markets the overseas research assumed and Japan's market differ in the following three ways.</p>
+<ul class="k5list">
+<li><p class="k5h"><span class="k5n">Difference 1</span><b>How bids are paid</b></p>
+<p><span class="k5lb">Assumed abroad</span>Germany's Primary Reserve standby (FCR) pays every accepted bid the same price (a uniform price).</p>
+<p><span class="k5lb">In Japan</span>Japan pays each accepted bid at its own price. The highest accepted battery bid carried on day after day, and the price cap became the ceiling.</p></li>
+<li><p class="k5h"><span class="k5n">Difference 2</span><b>How bid prices are set</b></p>
+<p><span class="k5lb">Assumed abroad</span>Bids move along with the wholesale price and residual demand.</p>
+<p><span class="k5lb">In Japan</span>Bids by large thermal and pumped-hydro plants have a guide: “the profit they could have made in wholesale + ¥0.33 + fees” (Balancing Market Guideline, revised 13 March 2026). Residual demand reaches bids only through the wholesale price.</p></li>
+<li><p class="k5h"><span class="k5n">Difference 3</span><b>The buyers' circumstances</b></p>
+<p><span class="k5lb">Assumed abroad</span>The US operator MISO often started generators outside the market, and short-term standby prices averaged almost 0 (2022).</p>
+<p><span class="k5lb">In Japan</span>Japan's buyers are the grid companies, and they also have ways to secure standby outside the market (such as negotiated contracts with pumped hydro). But because the guide rule already lines bids up low, moving the high bids' share outside the market leaves little room for the average price to fall. On days when the volume moved outside the market rose by 100 MW, the volume bought in the market fell by 40–77 MW, and the volume that could not be bought fell by 12–41 MW.</p></li>
+</ul>
+<div class="source">Sources: the Japanese shapes are ScienceX's tally of trading results from the Electric Power Reserve Exchange (EPRX) and others (1 April 2024 to 27 November 2026). The bid price guide is from the Ministry of Economy, Trade and Industry, “Balancing Market Guideline” (revised 13 March 2026). The overseas assumptions are from the papers in “<a href="#sources">Sources</a>” at the end of this page. The “why” part is ScienceX's estimate; cause and effect have not been confirmed.</div>
+
+<!-- scix-guide: 立場別の導線と用語集（2026-11-29） -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0 0 8px">To see the projects on sale now, open <a target="_top" href="https://dealroom.scix.co.jp/en" style="color:#1F2A48;font-weight:600">Chikudensho Market</a>, our marketplace for grid-scale BESS projects (browsing needs no registration). It shows the project name, prefecture and city, size, grid procedure stage and photos; prices and documents are available after free registration. How a purchase runs, step by step, is in <a target="_top" href="/en/column-transfer" style="color:#1F2A48;font-weight:600">buying a project</a>.</p>
+  <p style="margin:0;font-size:13px;color:#555555">Terms used here: <a target="_top" href="/en/glossary#term-balancing-market" style="color:#1F2A48">Balancing Market</a> · <a target="_top" href="/en/glossary#term-price-cap" style="color:#1F2A48">Price cap in the Balancing Market</a> · <a target="_top" href="/en/glossary#term-composite-product" style="color:#1F2A48">Composite product</a> · <a target="_top" href="/en/glossary#term-jepx" style="color:#1F2A48">JEPX</a> / <a target="_top" href="/en/glossary" style="color:#1F2A48">glossary</a></p>
+  <p style="margin:8px 0 0;font-size:13px;color:#555555">Market numbers: <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">Battery Storage Market Data</a> · <a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600">Battery Storage Market Notes</a></p>
+</aside>
+
+<h2 id="abroad">What happened abroad</h2>
+<p>Apart from the research, we also checked, with published figures, what actually happened abroad. What is written here is what happened in other countries in the past. It cannot be said that the same will happen in Japan.</p>
+
+<h3>Taiwan: it went to 0 in the month bids exceeded the volume sought</h3>
+<p>Taiwan's fast standby product (調頻備轉, frequency regulation reserve) is a product bought with the volume sought set at 500 MW (since October 2021; Taipower's public values). In January 2024, when the monthly average of private bids exceeded it (518 MW), the price went to NT$0/MW (per hour) in some hours, and from February (656 MW) it was 0 in all hours. The 0 has lasted 1,037 days, from 26 January 2024 to 27 November 2026 (days counted by ScienceX from Taipower's public hourly values).</p>
+<figure class="c50fig" id="fig-a2" style="--fmin:600px"><figcaption class="c50top">Figure 2 Taiwan's fast standby (調頻備轉) went to a price of 0 in January–February 2024, when private bids exceeded the volume sought</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a2-t a2-d">
+<title id="a2-t">Taiwan's fast standby (調頻備轉) went to a price of 0 in January–February 2024, when private bids exceeded the volume sought</title>
+<desc id="a2-d">Aug 2022: Price ÷ cap 99.9%, Private bids ÷ volume 10.4% / Sep 2023: Price ÷ cap 64.0%, Private bids ÷ volume 73.5% / Dec 2023: Price ÷ cap 66.0%, Private bids ÷ volume 85.7% / Jan 2024: Price ÷ cap 37.6%, Private bids ÷ volume 103.6% / Feb 2024: Price ÷ cap 0.0%, Private bids ÷ volume 131.2% / Nov 2026: Price ÷ cap 0.0%, Private bids ÷ volume 151.1%</desc>
+<line x1="58.0" y1="354.0" x2="550.0" y2="354.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="358.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="257.8" x2="550.0" y2="257.8" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="262.2" font-size="12.5" fill="#666666" text-anchor="end">50</text>
+<line x1="58.0" y1="161.5" x2="550.0" y2="161.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="166.0" font-size="12.5" fill="#666666" text-anchor="end">100</text>
+<line x1="58.0" y1="65.2" x2="550.0" y2="65.2" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="69.8" font-size="12.5" fill="#666666" text-anchor="end">150</text>
+<text x="12" y="20" font-size="12.5" fill="#666666">%</text>
+<text x="78.2" y="372.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">2022</text>
+<text x="175.0" y="372.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">2023</text>
+<text x="271.7" y="372.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">2024</text>
+<text x="368.5" y="372.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">2025</text>
+<text x="465.3" y="372.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">2026</text>
+<line x1="58.0" y1="161.5" x2="550.0" y2="161.5" stroke="#666666" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="558.0" y="165.5" font-size="11.5" fill="#666666">100% = bids equal volume</text>
+<line x1="271.7" y1="42.0" x2="271.7" y2="354.0" stroke="#B03A2E" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="271.7" y="37.0" font-size="11.5" fill="#B03A2E" text-anchor="end">Jan 2024: bids exceeded the volume sought</text>
+<path d="M62.0,348.6 L70.1,348.6 L78.2,348.4 L86.2,348.0 L94.3,345.9 L102.4,345.5 L110.4,346.3 L118.5,345.5 L126.6,342.3 L134.6,334.0 L142.7,330.5 L150.8,327.2 L158.8,324.9 L166.9,318.8 L175.0,315.1 L183.0,308.2 L191.1,300.1 L199.1,293.2 L207.2,287.4 L215.3,265.4 L223.3,251.8 L231.4,223.9 L239.5,212.5 L247.5,205.6 L255.6,195.8 L263.7,189.0 L271.7,154.6 L279.8,101.4 L287.9,91.4 L295.9,83.9 L304.0,72.6 L312.1,68.7 L320.1,66.4 L328.2,65.8 L336.3,66.0 L344.3,66.4 L352.4,80.5 L360.5,63.5 L368.5,59.3 L376.6,62.4 L384.7,62.2 L392.7,62.2 L400.8,69.7 L408.9,59.1 L416.9,63.3 L425.0,71.0 L433.0,66.2 L441.1,70.8 L449.2,60.4 L457.2,54.9 L465.3,63.7 L473.4,65.1 L481.4,71.2 L489.5,67.0 L497.6,59.9 L505.6,68.9 L513.7,71.4 L521.8,67.9 L529.8,66.8 L537.9,62.7 L546.0,63.1" stroke="#C49A3C" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62.0,164.0 L70.1,163.4 L78.2,162.5 L86.2,162.1 L94.3,161.7 L102.4,162.1 L110.4,162.5 L118.5,162.1 L126.6,161.9 L134.6,161.7 L142.7,161.9 L150.8,161.9 L158.8,161.7 L166.9,169.4 L175.0,166.9 L183.0,166.5 L191.1,189.6 L199.1,191.9 L207.2,190.2 L215.3,186.5 L223.3,191.3 L231.4,210.2 L239.5,230.8 L247.5,227.7 L255.6,231.6 L263.7,226.9 L271.7,281.6 L279.8,354.0 L287.9,354.0 L295.9,354.0 L304.0,354.0 L312.1,354.0 L320.1,354.0 L328.2,354.0 L336.3,354.0 L344.3,354.0 L352.4,354.0 L360.5,354.0 L368.5,354.0 L376.6,354.0 L384.7,354.0 L392.7,354.0 L400.8,354.0 L408.9,354.0 L416.9,354.0 L425.0,354.0 L433.0,354.0 L441.1,354.0 L449.2,354.0 L457.2,354.0 L465.3,354.0 L473.4,354.0 L481.4,354.0 L489.5,354.0 L497.6,354.0 L505.6,354.0 L513.7,354.0 L521.8,354.0 L529.8,354.0 L537.9,354.0 L546.0,354.0" stroke="#1F2A48" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="558.0" y="67.1" font-size="12.5" fill="#C49A3C" font-weight="700">Private bids ÷ volume</text>
+<text x="558.0" y="358.0" font-size="12.5" fill="#1F2A48" font-weight="700">Price ÷ cap</text>
+</svg></div><figcaption>Source: Taipower's “Electricity Trading Platform” public hourly values (prices, awards and bids), averaged by month by ScienceX (16 November 2021 to 27 November 2026; November 2026 runs to the 27th). The price is shown as a share of the cap of NT$600/MW (per hour); bids are the monthly average of private bids ÷ the volume sought (500 MW). The public tables do not separate the two kinds of 調頻備轉 (dReg and sReg).</figcaption></figure>
+<p>The price had begun to fall even before bids were in surplus (NT$599 in August 2022 → NT$384/MW in September 2023). This was the period when private bids were pushing out Taipower's own awards.</p>
+<p>For another product (E-dReg), the way of buying changed from 22 July 2024. It is a method that pays a lower price as the volume grows (called a demand curve). In December 2025, when bids went beyond the right end of that curve, this product also went to 0 (346 days from 17 December 2025). The head of the section at Taipower that monitors trading has written that, when the volume sought is set at a fixed amount, a small increase in bids can make the price fall a lot (a contributed article by the operator). What went to 0 here is the capacity price set in the auction. Income from E-dReg also includes a fixed performance fee (效能費) and a fee for shifting energy (電能移轉服務費) (the same article).</p>
+
+<h3>United Kingdom and Texas: after batteries increased, prices moved to a low level</h3>
+<ul>
+<li><strong>United Kingdom</strong>: the price of a fast standby product (DC-L) fell from £11.3 to £1.37/MW·h over the seven months from October 2022 to May 2023, after batteries increased. Since then, the monthly average has stayed low, at £1.1–6.4 (June 2023 to November 2026; November is part-month). The peak was £38.03 in June 2022, during the high fuel prices. This overlaps the period when high fuel prices eased, and which had the effect cannot be separated.</li>
+<li><strong>Texas</strong>: the monthly average price of a standby product (RRS), comparing the same February–October period, went from $2.85 in 2025 to $0.94/MW·h in 2026. Around the same time, the buyer switched its system, so this cannot be separated from the growth in batteries.</li>
+</ul>
+
+<h3>Germany: even with batteries in the majority, prices came back</h3>
+<p>For Germany's Primary Reserve standby (FCR), the German transmission companies have stated that batteries make up the majority. Even so, the annual average price has come back to the 2017 level, at roughly €13–16/MW·h (2023–2025). It is the opposite case to the UK and Texas. These figures are approximate values (±2) read from a chart in a report by the body of European system operators (ENTSO-E), and come from a different source than an annual average counted from operators' award tables.</p>
+
+<h3>Side by side</h3>
+<p>For nine products that took in many batteries, we set the high-price period at 100 and lined up the later prices. The lower the bar, the more that product fell.</p>
+<figure class="c50fig" id="fig-a3" style="--fmin:600px"><figcaption class="c50top">Figure 3 With the high-price period set at 100, what were later prices? In overseas products that took in many batteries, many fell to 0–13, and some did not</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a3-t a3-d">
+<title id="a3-t">With the high-price period set at 100, what were later prices? In overseas products that took in many batteries, many fell to 0–13, and some did not</title>
+<desc id="a3-d">Taiwan dReg 0% / Taiwan E-dReg 0% / Sweden FCR-D up 2.2% / UK DC-L 3.6% / Texas ECRS 3.6% / Texas Reg-Up 8.5% / Texas RRS 13.0% / Germany Primary (FCR) About 50% / US ISO-NE Regulation 63.5%</desc>
+<line x1="58.0" y1="332.0" x2="696.0" y2="332.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="336.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="265.6" x2="696.0" y2="265.6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="270.1" font-size="12.5" fill="#666666" text-anchor="end">25</text>
+<line x1="58.0" y1="199.3" x2="696.0" y2="199.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="203.8" font-size="12.5" fill="#666666" text-anchor="end">50</text>
+<line x1="58.0" y1="132.9" x2="696.0" y2="132.9" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="137.4" font-size="12.5" fill="#666666" text-anchor="end">75</text>
+<line x1="58.0" y1="66.5" x2="696.0" y2="66.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="71.0" font-size="12.5" fill="#666666" text-anchor="end">100</text>
+<text x="12" y="20" font-size="12.5" fill="#666666">High period = 100</text>
+<line x1="58.0" y1="66.5" x2="696.0" y2="66.5" stroke="#666666" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="64.0" y="59.5" font-size="11.5" fill="#666666" text-anchor="start">100 = same as the high period</text>
+<text x="64.0" y="225.8" font-size="12.5" fill="#1F2A48" text-anchor="start" font-weight="700">↓ The lower the bar, the bigger the fall</text>
+<rect x="71.5" y="332.0" width="44.0" height="0.0" fill="#1F2A48" rx="2"/>
+<text x="93.4" y="326.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">0%</text>
+<rect x="142.4" y="332.0" width="44.0" height="0.0" fill="#1F2A48" rx="2"/>
+<text x="164.3" y="326.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">0%</text>
+<rect x="213.2" y="326.2" width="44.0" height="5.8" fill="#1F2A48" rx="2"/>
+<text x="235.2" y="320.2" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">2.2%</text>
+<rect x="284.1" y="322.4" width="44.0" height="9.6" fill="#1F2A48" rx="2"/>
+<text x="306.1" y="316.4" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">3.6%</text>
+<rect x="355.0" y="322.4" width="44.0" height="9.6" fill="#1F2A48" rx="2"/>
+<text x="377.0" y="316.4" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">3.6%</text>
+<rect x="425.9" y="309.4" width="44.0" height="22.6" fill="#1F2A48" rx="2"/>
+<text x="447.9" y="303.4" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">8.5%</text>
+<rect x="496.8" y="297.4" width="44.0" height="34.6" fill="#1F2A48" rx="2"/>
+<text x="518.8" y="291.4" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">13.0%</text>
+<rect x="567.7" y="199.3" width="44.0" height="132.7" fill="#666666" rx="2"/>
+<text x="589.7" y="193.3" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">About 50%</text>
+<rect x="638.6" y="163.5" width="44.0" height="168.5" fill="#1F2A48" rx="2"/>
+<text x="660.6" y="157.5" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">63.5%</text>
+<text x="93.4" y="350.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Taiwan</text>
+<text x="93.4" y="366.0" font-size="11.5" fill="#666666" text-anchor="middle">dReg</text>
+<text x="164.3" y="350.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Taiwan</text>
+<text x="164.3" y="366.0" font-size="11.5" fill="#666666" text-anchor="middle">E-dReg</text>
+<text x="235.2" y="350.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Sweden</text>
+<text x="235.2" y="366.0" font-size="11.5" fill="#666666" text-anchor="middle">FCR-D up</text>
+<text x="306.1" y="350.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">UK</text>
+<text x="306.1" y="366.0" font-size="11.5" fill="#666666" text-anchor="middle">DC-L</text>
+<text x="377.0" y="350.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Texas</text>
+<text x="377.0" y="366.0" font-size="11.5" fill="#666666" text-anchor="middle">ECRS</text>
+<text x="447.9" y="350.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Texas</text>
+<text x="447.9" y="366.0" font-size="11.5" fill="#666666" text-anchor="middle">Reg-Up</text>
+<text x="518.8" y="350.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Texas</text>
+<text x="518.8" y="366.0" font-size="11.5" fill="#666666" text-anchor="middle">RRS</text>
+<text x="589.7" y="350.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Germany</text>
+<text x="589.7" y="366.0" font-size="11.5" fill="#666666" text-anchor="middle">Primary (FCR)</text>
+<text x="660.6" y="350.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">US ISO-NE</text>
+<text x="660.6" y="366.0" font-size="11.5" fill="#666666" text-anchor="middle">Regulation</text>
+<text x="58.0" y="398.0" font-size="11.5" fill="#666666" text-anchor="start">Bar = later price ÷ high-period price. Periods differ by market (list below). Grey Germany: a paper's text.</text>
+</svg></div><figcaption>Source: calculated by ScienceX from Taipower's Electricity Trading Platform, Svenska kraftnät (Mimer), NESO, Potomac Economics (annual reports on ERCOT), ISO New England's market monitoring reports, and Figgener et al. (2021). High periods include the peak of high fuel prices and the year a new product began. Batteries are not the only reason prices fell. Currencies and units differ by market, so only the ratios are lined up. Germany is the ratio from a paper's words (fell by half). US ISO-NE compares 2021 with 2025; in 2022, in between, it was $30.96.</figcaption></figure>
+<p class="c54note">dReg, E-dReg, FCR-D, DC-L, ECRS, Reg-Up, RRS and FCR are the names of standby products in each country. This chart only lines up what happened in the past. It does not mean that Japan will follow the same path.</p>
+<details class="c54fold"><summary>See the chart's figures (the high period and the later price)</summary>
+<p class="c54note" style="margin:0 0 6px">Each line reads “product: price in the high period (when) → later price (when) = later ÷ high period”.</p>
+<ul class="k5nums">
+<li><b>Taiwan dReg</b>: NT$599.27/MW (August 2022) → 0 (February 2024 to November 2026) = 0%</li>
+<li><b>Taiwan E-dReg</b>: NT$600/MW (October 2023 to May 2024) → 0 (January to November 2026) = 0%</li>
+<li><b>Sweden FCR-D up</b>: €123.8/MW·h (June 2022) → 2.7 (September 2026) = 2.2%</li>
+<li><b>UK DC-L</b>: £38.03/MW·h (June 2022) → 1.37 (May 2023) = 3.6%</li>
+<li><b>Texas ECRS</b>: $73.18/MW·h (2023) → 2.65 (2025) = 3.6%</li>
+<li><b>Texas Reg-Up</b>: $34.88/MW·h (2023) → 2.97 (2025) = 8.5%</li>
+<li><b>Texas RRS</b>: $21.04/MW·h (2023) → 2.74 (2025) = 13.0%</li>
+<li><b>Germany Primary Reserve (FCR)</b>: 2015 → 2020 = about 50% (the paper's words: “fell by half”)</li>
+<li><b>US ISO-NE regulation</b>: $19.23/MW·h (2021) → 12.21 (2025) = 63.5%</li>
+</ul>
+<p class="c54note">In Sweden, the way of paying changed in February 2024, so the yardstick differs before and after. The UK's high period is the peak month of high fuel prices. For Texas, 2023 is the year ECRS began (from 10 June). Taiwan's prices are per hour, and dReg is the public value for 調頻備轉 (frequency regulation reserve). US ISO-NE compares 2021 with 2025. In 2022, in between, it rose to $30.96; counted from that year, it is about 39%.</p>
+</details>
+
+<h2 id="japan">Cautions when applying this to Japan</h2>
+<p>Overseas examples cannot be applied to Japan as they are. When comparing with the Taiwan example, watch two things: how bids are paid, and how the volume sought moves.</p>
+<ul>
+<li><strong>How bids are paid</strong>: Taiwan pays every accepted bid the same price, and after bids were in surplus, that price fell to 0. Japan pays each accepted bid at its own price. Even when bids are in surplus, the price paid does not go below the price of the bid the bidder submitted (Japan's rules; only a bid above the price cap is cut down to the cap). That the price went to 0 in Taiwan cannot be read as meaning it will go to 0 in Japan too (our reading).</li>
+<li><strong>Volume sought</strong>: the overseas price falls happened mainly on the side of “more was offered”. In Japan, “more was offered” and “the volume sought fell” overlap (the Primary Reserve volume sought fell from 3,354 MW in April 2024 to 1,096 MW in October 2026; the fiscal 2026 average is 1,402 MW, about 40% of April 2024).</li>
+</ul>
+<p>In Japan too, the price of the seats where batteries bid fell in 2026 (nationwide average, from ¥12.25 in April to ¥2.69 in October). That course is described in “<a class="c54a" target="_top" href="/en/column-balancing-stats-bids#fall">Bids and prices: “How prices fell”</a>”. This page does not say what prices will do from here.</p>
+
+<h2 id="outlook">So this is how we build the outlook</h2>
+<p>The Daily Flash of our market reports has an “<a class="c54a" target="_top" href="/en/research/flash#outlook">Outlook</a>”. For Japan as a whole and each of the 9 grid areas, and for each product, it gives an outlook and a range for the price tomorrow and over the next week. The charts and the CSV go as far as 4 weeks ahead, only where the range has held in past tests. These are reference values calculated automatically from published data, not a promise or a prophecy.</p>
+<p>This outlook is not built by applying formulas from overseas research. The approach was built from the rules of Japan's market and from Japanese published data. The overseas research is, as shown above, what we tested against Japan's data.</p>
+<ol>
+<li><strong>The value is calculated from that area's current level and the calendar.</strong> That is because we found that, apart from days when a rule puts a step in them, Japan's prices tend to land near the previous day's (<a class="c54a" target="_top" href="/en/column-balancing-stats-daily#persist">Day to day</a>). How it is set for each product is written on the cards in the Daily Flash.</li>
+<li><strong>The range is set by past tests.</strong> The range in brackets is where the actual value fell about 8 times in 10 in past tests. The share that fell inside the range (for tomorrow and 1 week ahead) is published as a CSV.</li>
+<li><strong>What missed its range, or has too wide a range, is not shown.</strong> We test by product, by area and by how far ahead, and show only those whose range has held and is not too wide. Products that are not shown are named, with the reason.</li>
+<li><strong>The known schedule and the inputs are listed separately.</strong> The Primary Reserve volume sought moved in steps on the days rules changed (pattern 4). In a section separate from the outlook, the Daily Flash lists, with sources, the days the required-volume table (the “requirement table” there) changes, public holidays and auction dates, and the inputs for reading the outlook (plant outages, weather and temperature, the reserve margin and so on).</li>
+</ol>
+<p>Every month, the outlook is reviewed against the gap between the values given and what actually happened. We will keep reading overseas research and published papers as something to test against Japan's data.</p>
+<p class="c54go"><b>In our market reports</b> → The Daily Flash's “<a class="c54a" target="_top" href="/en/research/flash#outlook">Outlook</a>” and “<a class="c54a" target="_top" href="/en/research/flash#schedule">Upcoming schedule and inputs to the outlook</a>”. How to read the outlook is summarised in “<a class="c54a" target="_top" href="/en/column-balancing-stats-daily#outlook">Day to day: “How to read the outlook”</a>”.</p>
+
+<h2 id="sources">Sources</h2>
+<p>The overseas research and papers are what ScienceX tested against Japan's data. We have marked each as a journal article, a working paper or unpublished paper, an international conference paper, legislation, a report by a regulator or system operator, or a government answer.</p>
+<h3>Japanese data</h3>
+<ul class="source-list">
+<li>Electric Power Reserve Exchange (EPRX) trading results (preliminary and final trading results, preliminary values by resource type, and interconnector capacity secured) and the “Required balancing capacity”, tallied by ScienceX (delivery 1 April 2024 to 27 November 2026; Tertiary Reserve 2 from April 2021) <a href="https://www.eprx.or.jp/information/results.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/results.php</a></li>
+<li>Ministry of Economy, Trade and Industry, “Balancing Market Guideline”, revised 13 March 2026 (the guide for bid prices) <a href="https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf" target="_blank" rel="noopener">https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf</a></li>
+<li>Japan Electric Power Exchange (JEPX), spot market results (wholesale prices) <a href="https://www.jepx.jp/electricpower/market-data/spot/" target="_blank" rel="noopener">https://www.jepx.jp/electricpower/market-data/spot/</a></li>
+<li>Published figures from the Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO) (cross-regional reserve margin); the calculation basis files on the Imbalance Price Information website (インバランス料金情報公表ウェブサイト) (volumes instructed in cross-regional operation) <a href="https://www.imbalanceprices-cs.jp/" target="_blank" rel="noopener">https://www.imbalanceprices-cs.jp/</a>; and area supply-and-demand results from each general transmission and distribution company</li>
+</ul>
+<h3>The 11 patterns (what was found abroad)</h3>
+<ul class="source-list">
+<li>Pattern 1: S. Just and C. Weber, “Pricing of reserves: Valuing system reserve capacity against spot prices in electricity markets”, Energy Economics, 2008 (journal article) <a href="https://ideas.repec.org/a/eee/eneeco/v30y2008i6p3198-3221.html" target="_blank" rel="noopener">https://ideas.repec.org/a/eee/eneeco/v30y2008i6p3198-3221.html</a></li>
+<li>Pattern 1: F. Müsgens, A. Ockenfels and M. Peek, “Economics and Design of Balancing Power Markets in Germany”, Working Paper 2011/01, 2011 (university working paper; it does not cover pumped hydro) <a href="https://www-docs.b-tu.de/fg-energiewirtschaft/public/Veroeffentlichungen/WorkingPaper/2014%20Economics%20and%20Design%20of%20Balancing%20Power%20Markets%20in%20Germany.pdf" target="_blank" rel="noopener">https://www-docs.b-tu.de/fg-energiewirtschaft/public/Veroeffentlichungen/WorkingPaper/2014%20Economics%20and%20Design%20of%20Balancing%20Power%20Markets%20in%20Germany.pdf</a></li>
+<li>Pattern 2: S. Heim and G. Götz, “Do pay-as-bid auctions favor collusion? Evidence from Germany's market for reserve power”, ZEW Discussion Paper, 2013 (research institute working paper; it concerns a night-time product in downward Secondary Reserve; the authors write that, where each bid is paid its own price, it is hard to prove whether such behaviour amounts to abuse) <a href="https://zew.de/fileadmin/FTP/dp/dp13035.pdf" target="_blank" rel="noopener">https://zew.de/fileadmin/FTP/dp/dp13035.pdf</a></li>
+<li>Pattern 2: report commissioned by the Swiss Federal Electricity Commission (ElCom), “Analyse und Optimierung des Marktdesigns für die Regelleistung und -energie in der Schweiz”, 27 November 2025 (report commissioned by the regulator; an observation of energy-side bids, not about a cap on standby prices) <a href="https://www.elcom.admin.ch/dam/de/sd-web/qMExbjqI0M9Q/Analyse%20und%20Optimierung%20des%20Marktdesigns%20f%C3%BCr%20die%20Regelleistung%20und%20-energie%20in%20der%20Schweiz%20%E2%80%93%20Studie%20im%20Auftrag%20der%20ElCom.pdf" target="_blank" rel="noopener">https://www.elcom.admin.ch/dam/de/sd-web/qMExbjqI0M9Q/Analyse%20und%20Optimierung%20des%20Marktdesigns%20f%C3%BCr%20die%20Regelleistung%20und%20-energie%20in%20der%20Schweiz%20%E2%80%93%20Studie%20im%20Auftrag%20der%20ElCom.pdf</a></li>
+<li>Pattern 3: Taipower, “Electricity Trading Platform” public market data (hourly prices, awards and bids) and notices, 2021–2026 (system operator) <a href="https://etp.taipower.com.tw/" target="_blank" rel="noopener">https://etp.taipower.com.tw/</a></li>
+<li>Pattern 4: Commission Regulation (EU) 2017/1485, Articles 153 and 157, 2017 (legislation) <a href="https://www.legislation.gov.uk/eur/2017/1485/article/157/adopted" target="_blank" rel="noopener">https://www.legislation.gov.uk/eur/2017/1485/article/157/adopted</a></li>
+<li>Pattern 4: L. Hirth and I. Ziegenhagen, “Balancing power and variable renewables: Three links”, Renewable and Sustainable Energy Reviews, 2015 (journal article; it lists candidate reasons and says there is no study confirming them with numbers) <a href="https://doi.org/10.1016/j.rser.2015.04.180" target="_blank" rel="noopener">https://doi.org/10.1016/j.rser.2015.04.180</a></li>
+<li>Pattern 5: Potomac Economics, “2022 State of the Market Report for the MISO Electricity Markets”, 2023 (annual report by the market monitor of the US operator MISO) <a href="https://potomaceconomics.com/wp-content/uploads/2023/06/2022-MISO-SOM_Report_Body-Final.pdf" target="_blank" rel="noopener">https://potomaceconomics.com/wp-content/uploads/2023/06/2022-MISO-SOM_Report_Body-Final.pdf</a></li>
+<li>Pattern 5: Terna, “Relazione 2022 – Incentivo per la riduzione dei costi di dispacciamento” (report by the Italian transmission company; the 14.6 TWh for 2021 is a value from a chart; this overlapped high gas prices and is not causal) <a href="https://download.terna.it/terna/Relazione_2022_costi_di_dispacciamento_8db9a8865e2ab99.pdf" target="_blank" rel="noopener">https://download.terna.it/terna/Relazione_2022_costi_di_dispacciamento_8db9a8865e2ab99.pdf</a></li>
+<li>Pattern 6: A. Papavasiliou and D. Avila, “Welfare Benefits of Co-Optimising Energy and Reserves”, 2024 (estimate commissioned by ACER, the body of European regulators) <a href="https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER_Cooptimisation_Benefits_Study_2024.pdf" target="_blank" rel="noopener">https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER_Cooptimisation_Benefits_Study_2024.pdf</a></li>
+<li>Pattern 7: S. S. Oren, “Design of Ancillary Service Markets”, Proceedings of the 34th Hawaii International Conference on System Sciences, 2001 (international conference paper; it concerns a uniform-price market) <a href="https://oren.ieor.berkeley.edu/pubs/Design2001.pdf" target="_blank" rel="noopener">https://oren.ieor.berkeley.edu/pubs/Design2001.pdf</a></li>
+<li>Pattern 8: P. Seifert et al., “Coordinated Trading Strategies for Battery Storage in Reserve and Spot Markets”, 2024 (unpublished paper) <a href="https://arxiv.org/abs/2406.08390" target="_blank" rel="noopener">https://arxiv.org/abs/2406.08390</a></li>
+<li>Pattern 9: AEMO, “Quarterly Energy Dynamics”, Q4 2025, Q3 2026 and others (quarterly reports by the Australian system operator) <a href="https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q3-2026.pdf" target="_blank" rel="noopener">https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q3-2026.pdf</a></li>
+<li>Pattern 10: C. Koch and L. Hirth, “Short-term electricity trading for system balancing: An empirical analysis of the role of intraday trading in balancing Germany's electricity system”, Renewable and Sustainable Energy Reviews, 2019 (journal article; the 17% is the wording of the abstract) <a href="https://doi.org/10.1016/j.rser.2019.109275" target="_blank" rel="noopener">https://doi.org/10.1016/j.rser.2019.109275</a></li>
+<li>Pattern 11: German Bundestag, “Kosten und Marktentwicklung bei der Regelenergie”, Drucksache 19/7643, 2019 (the Federal Government's answer; not a study that confirmed cause and effect) <a href="https://dserver.bundestag.de/btd/19/076/1907643.pdf" target="_blank" rel="noopener">https://dserver.bundestag.de/btd/19/076/1907643.pdf</a></li>
+</ul>
+<h3>What happened abroad</h3>
+<ul class="source-list">
+<li>Taiwan: Taipower, “Electricity Trading Platform” public market data and notices (hourly values from 16 November 2021 to 27 November 2026, tallied by ScienceX) <a href="https://etp.taipower.com.tw/" target="_blank" rel="noopener">https://etp.taipower.com.tw/</a></li>
+<li>Taiwan: 黃晏奇 (head of the Trading Monitoring Section, Power Dispatching Department, Taipower), “淺談日前輔助服務市場E-dReg需求曲線機制”, TEPA e-newsletter No. 92, 20 January 2025 (contributed article by the operator) <a href="http://www.tepa108.org.tw/EpaperHtm/20250120143609.htm" target="_blank" rel="noopener">http://www.tepa108.org.tw/EpaperHtm/20250120143609.htm</a></li>
+<li>United Kingdom: NESO Data Portal, “Dynamic Containment, Regulation and Moderation auction results” (2020–2023) and “Enduring Auction Capability (EAC) auction results” (2023–2026), tallied by ScienceX (system operator) <a href="https://api.neso.energy/api/3/action/package_show?id=dynamic-containment-data" target="_blank" rel="noopener">https://api.neso.energy/api/3/action/package_show?id=dynamic-containment-data</a>, <a href="https://api.neso.energy/api/3/action/package_show?id=eac-auction-results" target="_blank" rel="noopener">https://api.neso.energy/api/3/action/package_show?id=eac-auction-results</a></li>
+<li>Texas: Potomac Economics, “ERCOT Nodal Monthly Report”, October 2026 (monthly report by the market monitor; calculated by ScienceX from the monthly tables) <a href="https://www.potomaceconomics.com/wp-content/uploads/2026/11/Nodal_Monthly_Report_2026-10.pdf" target="_blank" rel="noopener">https://www.potomaceconomics.com/wp-content/uploads/2026/11/Nodal_Monthly_Report_2026-10.pdf</a>; same, “2025 State of the Market Report for ERCOT”, 2026 <a href="https://www.potomaceconomics.com/wp-content/uploads/2026/06/2025-State-of-the-Market-Report-for-ERCOT.pdf" target="_blank" rel="noopener">https://www.potomaceconomics.com/wp-content/uploads/2026/06/2025-State-of-the-Market-Report-for-ERCOT.pdf</a></li>
+<li>Germany and Europe: ENTSO-E, “Balancing Report 2026”, 2026 (report by the body of European system operators; the chart of annual Primary Reserve standby prices, pp.35–36) <a href="https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Reports/2026/260629_ENTSO-E_Balancing_Report.pdf" target="_blank" rel="noopener">https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Reports/2026/260629_ENTSO-E_Balancing_Report.pdf</a></li>
+<li>Germany: Figgener et al., “The Influence of Frequency Containment Reserve Flexibilization on the Economics of Electric Vehicle Fleet Operation”, 2021 (paper published on arXiv; the sentence that prices fell by half from 2015 to 2020) <a href="https://arxiv.org/abs/2107.03489" target="_blank" rel="noopener">https://arxiv.org/abs/2107.03489</a></li>
+<li>Sweden: Svenska kraftnät, “Mimer – FCR” (the system operator's public values, 2021–2026) <a href="https://mimer.svk.se/PrimaryRegulation/PrimaryRegulationIndex" target="_blank" rel="noopener">https://mimer.svk.se/PrimaryRegulation/PrimaryRegulationIndex</a></li>
+<li>New England, US: ISO New England Internal Market Monitor, “2025 Annual Markets Report”, 2026 (annual market monitoring report) <a href="https://www.iso-ne.com/static-assets/documents/100035/2025-annual-markets-report.pdf" target="_blank" rel="noopener">https://www.iso-ne.com/static-assets/documents/100035/2025-annual-markets-report.pdf</a></li>
+</ul>
+<p class="c54note">Overseas figures are as of when each paper was published. Countries differ in how they pay bids, how they decide the volume sought, and their cap rules.</p>
+<!-- scix-faq:begin -->
+<section class="scix-faq" data-scix-faq id="faq">
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3 class="faq-q">Is the outlook in your market reports built with formulas from overseas research?</h3><p class="faq-a">No. We tested 11 patterns found in overseas research and published papers against Japan's published data (April 2024 to 27 November 2026), and none held as it is. The approach behind the outlook was built from the rules of Japan's market and from Japanese published data. The value is calculated from each area's current level and the calendar, and the range is where the actual value fell about 8 times in 10 in past tests. What missed its range, or has too wide a range, is not shown.</p></div>
+<div class="faq-item"><h3 class="faq-q">Abroad, what happened to standby prices after batteries increased?</h3><p class="faq-a">Taiwan's fast standby (調頻備轉) went to 0 in January–February 2024, when private bids exceeded the volume sought of 500 MW, and the 0 has lasted 1,037 days to 27 November 2026. The UK's DC-L fell from £11.3 to £1.37/MW·h over the seven months from October 2022 to May 2023 (this overlaps the easing of high fuel prices). For Germany's Primary Reserve standby (FCR), the annual average for 2023–2025 has come back to the 2017 level, at €13–16/MW·h (approximate values read from a chart in a report). It cannot be said that the same will happen in Japan.</p></div>
+<div class="faq-item"><h3 class="faq-q">Why did the overseas patterns not hold in Japan?</h3><p class="faq-a">In our reading (an estimate), because three assumptions differ. Japan pays each accepted bid at its own price. Bids by large thermal and pumped-hydro plants have a guide: “the profit they could have made in wholesale + ¥0.33 + fees”. The buyers are the grid companies, who also have ways to secure standby outside the market. Two patterns did not hold; Germany's pattern of “explaining prices by residual demand” explained only 0.4–7% on its own in Japan.</p></div>
+</section>
+<!-- scix-faq:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">The big picture on this topic: <a target="_top" href="/en/guide-balancing-market" style="color:#1F2A48;font-weight:700">EPRX and Japan's Balancing Market: A Guide →</a></p>
+<!-- scix-cluster:end -->
+<div class="author-box">
+  <div class="ab-label">Supervised by</div>
+  <div><span class="ab-name"><a href="/en/company" target="_top" rel="author">Shinya Nakashima, Ph.D. (Eng.)</a></span> — Representative Director, Science X Inc.</div>
+  <p style="margin:6px 0 0">Works on the development, sale and technical due diligence of grid-scale battery storage plants in Japan. This column is written and supervised on the basis of that hands-on transaction and due-diligence practice. This English edition is a translation of the Japanese original; where the wording of the guideline matters, the Japanese primary sources govern.</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝蓄電所マーケット、副＝市場レポートの速報（それぞれ行き先の中身を明記） -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">Once you can read the numbers, look at the projects on sale now</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">Chikudensho Market, our marketplace for grid-scale BESS projects, shows the project name, prefecture and city, size, grid procedure stage and photos without registration. We list only projects that already have a connection study response.</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://dealroom.scix.co.jp/en" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">See projects on Chikudensho Market →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">Opens the project list on Chikudensho Market (English screens). Browsing needs no registration; prices and documents are available after free registration.</p>
+  </div>
+
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px solid #C49A3C;padding-bottom:2px">For the daily numbers, go to the Daily Flash of our market reports →</a>
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:10px 0 0">Day-by-day figures for the balancing market and wholesale electricity, from the 1st of the month, updated every morning. The monthly summary is in Battery Storage Market Notes (the monthly report).</p>
+  </div>
+</div>
+
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">Where to go next</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Projects for sale on Chikudensho Market<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">No registration to browse →</span></a><a target="_top" href="/en/contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Selling a project? Contact us<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">We buy it or introduce a buyer →</span></a><a target="_top" href="/en/research/data" data-cta="end" data-cta-target="site-en/report/data" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Battery Storage Market Data<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">JEPX and capacity prices →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained for Wix HTML embed -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+<div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans JP',sans-serif">
+  <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">Related reading</div>
+  <a target="_top" href="/en/column-balancing-stats" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Why Japan's Balancing Market Prices Move: 7 Points →</a>
+  <a target="_top" href="/en/column-balancing-stats-quantity" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Japan's Balancing Market: Volume Sought and Seats by Area →</a>
+  <a target="_top" href="/en/column-balancing-stats-bids" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Bids in Japan's Balancing Market: Cap ¥19.51→¥15→¥10 →</a>
+  <a target="_top" href="/en/column-balancing-stats-daily" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Balancing Market Day to Day: How to Read Our Reports →</a>
+</div>
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/en" class="scix-footer-logo" aria-label="ScienceX Home">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX — Science X Inc."
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.</div>
+        8-2 Nihonbashi Koamicho, Chuo-ku, Tokyo 103-0016, Japan<br>
+        BIZMARKS Nihonbashi Kayabacho<br>
+        TEL: <a href="tel:+81366913484">+81-3-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
+        <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
+        <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
+        <a href="/en/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Glossary</a>
+        <a href="/en/market-entry-guide" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Entry Guide</a>
+        <a href="/en/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Company</a>
+        <a href="/en/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Contact</a>
+        <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
