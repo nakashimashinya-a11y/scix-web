@@ -136,10 +136,10 @@ def _tables(doc, src_prefix):
         items = s["items"]
         cap, before = "", ""
         for i, (kind, t) in enumerate(items):
-            if kind == "table":
+            if kind in ("table", "dtable"):                  # dtable＝表を使わない号の隠れた表（頁には出さないが、号をまたいだ数字はここから読む）
                 src = ""
                 for k2, t2 in items[i + 1:]:
-                    if k2 == "table":
+                    if k2 in ("table", "dtable"):
                         break
                     if k2 == "li" and t2.startswith(src_prefix):
                         src = t2
