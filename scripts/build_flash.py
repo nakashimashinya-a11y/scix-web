@@ -1540,20 +1540,24 @@ def long_sections(d, lang, figs, ver, fig):
             p.append(fig("l2", ("エリアごとの来週の見通し（%s・%s・色は商品ごとに濃いほど高い）" % (_wlab(w1, "ja"), U)) if J else "Next week's outlook by area (%s, %s; shading per product, darker = higher)" % (_wlab(w1, "en"), U)))
         cols = [("w", 1, "来週" if J else "Next week"), ("w", 2, "2週先" if J else "2 weeks"), ("w", 4, "4週先" if J else "4 weeks"), ("w", 8, "8週先" if J else "8 weeks")]
         cols += [("m", m["key"], (m.get("label") if J else MONTH_LABEL_EN.get(m.get("label"), m["key"])) + ("（%s）" % mon_ja(m["key"]) if J else " (%s)" % mon_en(m["key"]))) for m in L["months"][1:]]
+        SA = (L.get("skill") or {}).get("area") or {}
         for c in AREA_ORDER:
             if c not in A:
                 continue
+            sw = {x.get("k"): x.get("band_is") for x in ((SA.get(c) or {}).get("weeks") or [])}
+            rough = {(t, k): (t == "m" or sw.get(k) != "80%") for t, k, _ in cols}   # 幅が目安の長さ（9エリアまとめの当たりで決まる・月は全部）
             rows = []
             for a in AREAS9:
                 X = A[c].get(a) or {}
                 ws = {x.get("k"): x for x in X.get("weeks") or []}
                 ms = {x.get("key"): x for x in X.get("months") or []}
-                rows.append([esc(an(a))] + [_cell(((ws if t == "w" else ms).get(k) or {}).get("price"), lang=lang) for t, k, _ in cols])
+                rows.append([esc(an(a))] + [_cell(((ws if t == "w" else ms).get(k) or {}).get("price"), rough[(t, k)], lang=lang) for t, k, _ in cols])
             p.append('<details class="fl-det"%s><summary>%s</summary>%s<div class="fl-lt">%s</div></details>' % (
                 " open" if c in ("1-0", "1-1") else "", esc(pn(c)), scroll, table_html([esc("エリア" if J else "Area")] + [esc(t) for _, _, t in cols], rows)))
         if not any("<details" in x for x in p):        # エリアの表が1つも作れない日は節を出さない
             return None
-        p.append('<p class="md-note">%s</p>' % esc("上の数字が真ん中、小さい字が80%の幅。「—」は落札の無い所です。" if J else "Large figure = middle; small figures = 80% range. A dash means no awarded volume."))
+        p.append('<p class="md-note">%s</p>' % esc("上の数字が真ん中、小さい字が幅。※は幅が目安の長さ。「—」は落札の無い所です。" if J else
+                                                   "Large figure = middle; small figures = range. ※ = lengths where the range is only a rough guide. A dash means no awarded volume."))
         S = (L.get("skill") or {}).get("area") or {}
         rows = []
         for c in OCODES:

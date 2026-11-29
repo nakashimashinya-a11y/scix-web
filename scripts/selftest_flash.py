@@ -397,6 +397,9 @@ def long_tests(d):
         assert (b.DISCLAIM if lang == "ja" else b.esc(b.DISCLAIM_EN)) in a
         ar = html.split('id="outlook-area"')[1].split("</section>")[0]
         assert ar.count("<details") == 7 and ar.count("<details class=\"fl-det\" open>") == 2 and "—" in ar, "折りたたみと欠け"
+        row = re.search(r"<tr><th scope=\"row\">%s</th>(.*?)</tr>" % re.escape(b.AREA_EN["東京"] if lang == "en" else "東京"), ar).group(1)
+        marks = [("※" in td) for td in re.findall(r"<td>(.*?)</td>", row)]
+        assert marks == [False, False, True, True, True, True, True], marks     # 幅が目安の長さ（9エリアまとめの band_is・月は全部）に※
         c = html.split('id="accuracy-long"')[1].split("</section>")[0]
         assert ("まだ3つ・2つしか無く" if lang == "ja" else "only 3 and 2 non-overlapping") in c and "0.00" not in c, "月の数が足りない所"
         assert ("73%" in c) and ("62%" in c), "外れの出どころ"
