@@ -261,10 +261,15 @@ blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--t
 @media(max-width:600px){.c54words{grid-template-columns:1fr;gap:0}.c54words dd{margin:0 0 8px}}
 .c54note{font-size:.86em;color:var(--text-light);line-height:1.85}
 figure.c50fig figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+details.c54fold{margin:0 0 26px;border:1px solid var(--border);border-radius:6px;background:var(--white);padding:0 16px}
+details.c54fold>summary{cursor:pointer;padding:12px 0;font-size:.9em;font-weight:600;color:var(--navy)}
+details.c54fold[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
+details.c54fold ul{font-size:.92em}
+details.c54fold .table-wrap{margin:0 0 12px}
 figure.c50fig .c50top{margin-top:0}
 </style>
 <title>需給調整市場の日々の動きと、市場レポートの読み方 — 前の日・曜日・天気・予定｜サイエンスエックス</title>
-<meta name="description" content="需給調整市場の日々の値段は、前の日を引きずります。蓄電池の札は前の日の約56%を引き継ぎ、下げは当日、上げは10日かかりました。曜日・休日、天気と三次②、前もって公表される予定まで、速報と月報のどの節に当たるかの対応表つきで、見通しの読み方をまとめます。">
+<meta name="description" content="需給調整市場の日々の値段は、前の日の近くに来やすく、上がるか下がるかはほとんど読めません。大きく動いたのは、ルールが変わった日でした。曜日・休日、天気と三次②、前もって公表される予定まで、速報と月報の早見表つきで、見通しの読み方をまとめます。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/column-balancing-stats-daily">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-balancing-stats-daily">
@@ -273,14 +278,14 @@ figure.c50fig .c50top{margin-top:0}
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-balancing-stats-daily">
 <meta property="og:type" content="article">
 <meta property="og:title" content="需給調整市場の日々の動きと、市場レポートの読み方 — 前の日・曜日・天気・予定｜サイエンスエックス">
-<meta property="og:description" content="蓄電池の札は前の日の約56%を引き継ぎ、下げは当日、上げは10日。曜日・天気・予定まで、速報と月報の読み方を対応表つきでまとめます。">
+<meta property="og:description" content="日々の値段は前の日の近くに来やすく、上がり下がりは読めません。大きく動くのはルールが変わった日。曜日・天気・予定と、速報・月報の見通しの読み方を早見表つきで。">
 <meta property="og:url" content="https://www.scix.co.jp/column-balancing-stats-daily">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="需給調整市場の日々の動きと、市場レポートの読み方 — 前の日・曜日・天気・予定｜サイエンスエックス">
-<meta name="twitter:description" content="蓄電池の札は前の日の約56%を引き継ぎ、下げは当日、上げは10日。曜日・天気・予定まで、速報と月報の読み方を対応表つきでまとめます。">
+<meta name="twitter:description" content="日々の値段は前の日の近くに来やすく、上がり下がりは読めません。大きく動くのはルールが変わった日。曜日・天気・予定と、速報・月報の見通しの読み方を早見表つきで。">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="article:published_time" content="2026-11-29">
 <script type="application/ld+json">
@@ -288,7 +293,7 @@ figure.c50fig .c50top{margin-top:0}
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "需給調整市場の日々の動きと、市場レポートの読み方 — 前の日・曜日・天気・予定｜サイエンスエックス",
-  "description": "需給調整市場の日々の値段は、前の日を引きずります。蓄電池の札は前の日の約56%を引き継ぎ、下げは当日、上げは10日かかりました。曜日・休日、天気と三次②、前もって公表される予定まで、速報と月報のどの節に当たるかの対応表つきで、見通しの読み方をまとめます。",
+  "description": "需給調整市場の日々の値段は、前の日の近くに来やすく、上がるか下がるかはほとんど読めません。大きく動いたのは、ルールが変わった日でした。曜日・休日、天気と三次②、前もって公表される予定まで、速報と月報の早見表つきで、見通しの読み方をまとめます。",
   "author": {
     "@type": "Person",
     "@id": "https://www.scix.co.jp/company#shinya-nakashima",
@@ -366,55 +371,62 @@ figure.c50fig .c50top{margin-top:0}
       <time class="header-date" datetime="2026-11-29">2026.11.29</time>
     </div>
     <h1>需給調整市場の日々の動きと、市場レポートの読み方<br>— 前の日・曜日・天気・予定</h1>
-    <p class="header-desc">毎朝の値段を見る時、いちばん当たる予想は「きのうと同じ」でした。そこに曜日・天気・決まっている予定を、どこまで足せるのか。市場レポートの節との対応表も付けました。</p>
+    <p class="header-desc">毎朝の値段は、前の日の近くに来やすい物でした。ただし、上がるか下がるかは読めません。曜日・天気・決まっている予定が、どこまで手がかりになったか。市場レポートの節の早見表も付けました。</p>
   </div>
 </div>
 <div class="article-body">
 <!-- scix-summary:begin -->
-<div class="sum3" data-scix-summary><div class="s3-t">3行で言うと</div><ol><li>蓄電池の札は前の日の値段の約56%を次の日に引き継ぎ、いちばん当たった予想は「前の日と同じ」でした。</li><li>土日・祝日は卸の値段と火力・揚水の札が下がり、蓄電池の札は曜日でほとんど変わりません。天気が効いたのは、三次②の買う量と火力・揚水の札です。</li><li>大きな段は適用の4日〜2か月前に公開の資料に出ていて、市場レポートの見通しは、直近の水準を土台に、幅で読みます。</li></ol></div>
+<div class="sum3" data-scix-summary><div class="s3-t">3行で言うと</div><ol><li>蓄電池の札は前の日を引きずり、値段の水準は前の日の近くに来やすい物でした。上がるか下がるかは、ほとんど読めません。</li><li>土日・祝日は卸の値段と火力・揚水の札が下がり、蓄電池の札は曜日でほとんど変わりません。天気が届いたのは、三次②の買う量と、火力・揚水の札です。</li><li>大きな段は、始まる4日〜約2か月前に公開の資料に出ていて、市場レポートの見通しは、直近の水準を土台に、幅で読みます。</li></ol></div>
 <!-- scix-summary:end -->
 <a target="_top" href="/knowledge" class="back-link">← ナレッジ一覧に戻る</a>
 <nav class="c50series" aria-label="COLUMN 54"><span class="lb">この連載は4本です</span><a target="_top" href="/column-balancing-stats">COLUMN 54 入口</a><a target="_top" href="/column-balancing-stats-quantity">54-2 買う量と席</a><a target="_top" href="/column-balancing-stats-bids">54-3 札と値段</a><span class="cur">54-4 日々の動き</span></nav>
-<p>毎朝、きのうの値段が出ます。それを見て「きょうはどうなるか」を考える時、何を手がかりにすればよいのか。過去の数字で確かめると、いちばん当たった予想は、拍子抜けするほど簡単でした。「きのうと同じ」です。</p>
-<p>このページは、その上に何を足せるかを順に見ます。前の日、曜日と休日、天気、前もって決まっている予定。最後に、市場レポート（<a class="c54a" target="_top" href="/research/flash">速報</a>と<a class="c54a" target="_top" href="/research">月報</a>）の見通しの読み方と、どの節が何に当たるかの対応表を置きました。数字は、取引所（EPRX）の公表値ほかを当社が集計した物です。過去の説明で、この先の値段を示すものではありません。</p>
+<p>毎朝、きのうの値段が出ます。それを見て「きょうはどうなるか」を考える時、何を手がかりにすればよいのか。過去の数字で確かめると、値段の水準は、前の日の近くに来やすい物でした。ただし、上がるか下がるかは、ほとんど読めません。大きく動いたのは、ルールが変わった日です。</p>
+<p>このページは、前の日、曜日と休日、天気、前もって決まっている予定の順に、何がどこまで手がかりになったかを見ます。最後に、市場レポート（<a class="c54a" target="_top" href="/research/flash">速報</a>と<a class="c54a" target="_top" href="/research">月報</a>）の見通しの読み方と、どの節が何に当たるかの早見表を置きました。数字は、取引所（EPRX）の公表値ほかを当社が集計した物です。過去の説明で、この先の値段を示すものではありません。</p>
+<p class="c54note">言葉に迷ったら → 入口の「<a class="c54a" target="_top" href="/column-balancing-stats#words">先に、言葉をそろえます</a>」（待機・買う量・札・通る・札が足りないコマ・席・上限価格と、商品の一覧）。</p>
 
 <h2 id="persist">前の日を引きずる</h2>
-<figure class="c50fig" id="fig-d1" style="--fmin:600px"><figcaption class="c50top">図1　蓄電池の札は、前の日の値段を強く引きずります。火力・揚水は小さめです</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d1-t d1-d">
-<title id="d1-t">蓄電池の札は、前の日の値段を強く引きずります。火力・揚水は小さめです</title>
-<desc id="d1-d">蓄電池 0.57 / 火力 0.18 / 水力・揚水 0.14 / 偶然でも出る大きさ（ここまで） 0.10</desc>
-<line x1="58.0" y1="294.0" x2="470.0" y2="294.0" stroke="#E6E6E6" stroke-width="1"/>
-<text x="50.0" y="298.5" font-size="12.5" fill="#666666" text-anchor="end">0.0</text>
-<line x1="58.0" y1="221.4" x2="470.0" y2="221.4" stroke="#E6E6E6" stroke-width="1"/>
-<text x="50.0" y="225.9" font-size="12.5" fill="#666666" text-anchor="end">0.2</text>
-<line x1="58.0" y1="148.9" x2="470.0" y2="148.9" stroke="#E6E6E6" stroke-width="1"/>
-<text x="50.0" y="153.4" font-size="12.5" fill="#666666" text-anchor="end">0.4</text>
-<line x1="58.0" y1="76.3" x2="470.0" y2="76.3" stroke="#E6E6E6" stroke-width="1"/>
-<text x="50.0" y="80.8" font-size="12.5" fill="#666666" text-anchor="end">0.6</text>
-<text x="12" y="20" font-size="12.5" fill="#666666">前の日と似る度合い（0〜1）</text>
-<rect x="58.0" y="258.0" width="412.0" height="36.0" fill="#B03A2E" opacity="0.10"/>
-<line x1="58.0" y1="258.0" x2="470.0" y2="258.0" stroke="#B03A2E" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="478.0" y="262.0" font-size="11.5" fill="#B03A2E">偶然でも出る大きさ（ここまで） 0.10</text>
-<rect x="92.3" y="86.0" width="68.7" height="208.0" fill="#1F2A48" rx="2"/>
-<text x="126.7" y="80.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">0.57</text>
-<rect x="229.7" y="227.9" width="68.7" height="66.1" fill="#666666" rx="2"/>
-<text x="264.0" y="221.9" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">0.18</text>
-<rect x="367.0" y="241.4" width="68.7" height="52.6" fill="#4599c6" rx="2"/>
-<text x="401.3" y="235.4" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">0.14</text>
-<text x="126.7" y="312.0" font-size="13" fill="#1F2A48" text-anchor="middle">蓄電池</text>
-<text x="264.0" y="312.0" font-size="13" fill="#1F2A48" text-anchor="middle">火力</text>
-<text x="401.3" y="312.0" font-size="13" fill="#1F2A48" text-anchor="middle">水力・揚水</text>
-</svg></div><figcaption>出典: 電力需給調整力取引所（EPRX）の取引結果（電源種別別・速報値）ほかを当社が集計（一次・全国・日ごとの平均の落札の値段・2026年4月1日〜11月27日）。需給・天気・卸の値段・買う量・曜日・月で説明できる分を引いた後に残る、前の日との相関。</figcaption></figure>
-<p>蓄電池の札は、前の日の値段を強く引きずります。需給・天気・卸の値段・買う量・曜日・月で説明できる分を全部引いた後でも、前の日との似る度合いは 0.57 ありました。偶然でも出る大きさ（0.10 まで）を、大きく超えています。火力は 0.18、水力・揚水は 0.14 です（一次・全国・2026年4月1日〜11月27日）。</p>
-<p>言いかえると、蓄電池の札は、前の日の値段の約56%を次の日に引き継ぎます。説明の付かない上げが1円あれば、翌日に 0.56円、翌々日に 0.31円が残ります。半分に減るまで、約1.2日です。</p>
+<p>蓄電池の札は、前の日を引きずりました。需要・天気・卸の値段・買う量・曜日・月で説明できる分を引くと、「説明の付かない上がり下がり」が残ります。その上がり下がりが、次の日にも残っていた、という意味です。値段そのものの何割かが前の日で決まる、という意味ではありません。</p>
+<figure class="c50fig" id="fig-d1" style="--fmin:600px"><figcaption class="c50top">図1　蓄電池の札は、前の日を引きずります。上限価格と買う量が変わった9月からは、火力にも出ました</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d1-t d1-d">
+<title id="d1-t">蓄電池の札は、前の日を引きずります。上限価格と買う量が変わった9月からは、火力にも出ました</title>
+<desc id="d1-d">蓄電池 2026年4〜8月 0.36 / 蓄電池 2026年9月〜11月27日 0.70 / 火力 2026年4〜8月 0.03 / 火力 2026年9月〜11月27日 0.38 / 偶然でも出る大きさ（ここまで） 0.21</desc>
+<line x1="58.0" y1="304.0" x2="470.0" y2="304.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="308.5" font-size="12.5" fill="#666666" text-anchor="end">0.0</text>
+<line x1="58.0" y1="244.0" x2="470.0" y2="244.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="248.5" font-size="12.5" fill="#666666" text-anchor="end">0.2</text>
+<line x1="58.0" y1="184.0" x2="470.0" y2="184.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="188.5" font-size="12.5" fill="#666666" text-anchor="end">0.4</text>
+<line x1="58.0" y1="124.0" x2="470.0" y2="124.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="128.5" font-size="12.5" fill="#666666" text-anchor="end">0.6</text>
+<line x1="58.0" y1="64.0" x2="470.0" y2="64.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="68.5" font-size="12.5" fill="#666666" text-anchor="end">0.8</text>
+<text x="12" y="20" font-size="12.5" fill="#666666">前の日と似る度合い（0〜1。高いほど、前の日の上下が次の日にも残る）</text>
+<rect x="58.0" y="242.2" width="412.0" height="61.8" fill="#B03A2E" opacity="0.10"/>
+<line x1="58.0" y1="242.2" x2="470.0" y2="242.2" stroke="#B03A2E" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="478.0" y="246.2" font-size="11.5" fill="#B03A2E">偶然でも出る大きさ（ここまで） 0.21</text>
+<rect x="100.0" y="195.7" width="58" height="108.3" fill="#4599c6" rx="2"/>
+<text x="129.0" y="189.7" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">0.36</text>
+<rect x="164.0" y="93.4" width="58" height="210.6" fill="#1F2A48" rx="2"/>
+<text x="193.0" y="87.4" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">0.70</text>
+<text x="161.0" y="322.0" font-size="13" fill="#1F2A48" text-anchor="middle">蓄電池</text>
+<rect x="306.0" y="294.4" width="58" height="9.6" fill="#4599c6" rx="2"/>
+<text x="335.0" y="288.4" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">0.03</text>
+<rect x="370.0" y="189.4" width="58" height="114.6" fill="#1F2A48" rx="2"/>
+<text x="399.0" y="183.4" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">0.38</text>
+<text x="367.0" y="322.0" font-size="13" fill="#1F2A48" text-anchor="middle">火力</text>
+<rect x="58.0" y="26.0" width="12" height="12" fill="#4599c6" rx="2"/>
+<text x="75.0" y="36.0" font-size="12" fill="#1F2A48">2026年4〜8月</text>
+<rect x="209.5" y="26.0" width="12" height="12" fill="#1F2A48" rx="2"/>
+<text x="226.5" y="36.0" font-size="12" fill="#1F2A48">2026年9月〜11月27日</text>
+</svg></div><figcaption>出典: 電力需給調整力取引所（EPRX）の取引結果（電源種別別・速報値）ほかを当社が集計（一次・全国・日ごとの平均の落札の値段）。需給・天気・卸の値段・買う量・曜日・月で説明できる分を引いた後に残る「説明の付かない上下」の、前の日との相関。9月〜11月は、上限価格の変更（9月1日）と買う量の変更（10月1日・11月初め）があった時期。</figcaption></figure>
+<p>前の日との似る度合いは、蓄電池の札で、2026年4〜8月が 0.36、9月〜11月27日が 0.70 でした（一次・全国）。火力の札は、4〜8月が 0.03、9月からが 0.38 です。偶然でも出る大きさは、0.16〜0.21 までです。上限価格と買う量が変わった9月からは、蓄電池でも火力でも、強く出ています。</p>
 
-<h3>水準は読めるが、上下は読めない</h3>
-<p>蓄電池の値段は、「前の日と同じ」と置くだけで、その後の動きの約9割を説明できました（2026年9月18日〜11月27日で試した値）。需給や天気や決まりを入れて作った式は、同じ期間では外れました。平均を言うより悪い結果です。</p>
-<p>一方、上がるか下がるかは、ほとんど読めません。前の日に上がった分は、次の日に少し戻る程度でした（上げの 12%・下げの 17% が戻る）。</p>
+<h3>水準は前の日の近く。上がり下がりは読めない</h3>
+<p>水準は、前の日の近くに来やすい物でした。ただし、「前の日と同じ」と置く予想がよく当たったのは、ルールの変更で段があった時期（2026年9月18日〜11月27日）です。段の無い7〜8月は、当たりませんでした。上がるか下がるかは、ほとんど読めません。</p>
 
-<h3>下げは当日、上げはゆっくり</h3>
-<figure class="c50fig" id="fig-d2" style="--fmin:600px"><figcaption class="c50top">図2　下げは当日、上げはゆっくり。蓄電池の札が新しい水準に着くまでの日数</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d2-t d2-d">
-<title id="d2-t">下げは当日、上げはゆっくり。蓄電池の札が新しい水準に着くまでの日数</title>
-<desc id="d2-d">10月1日（買う量が減った・下げ）: 0 1.03, 1 0.89, 2 0.91, 3 0.84, 4 1.12, 5 1.07, 6 0.99, 7 0.93, 8 0.95, 9 1.01, 10 0.81, 11 0.90, 12 1.04, 13 0.90, 14 0.98 / 9月1日（上限 15→10円・下げ）: 0 0.43, 1 0.53, 2 0.72, 3 0.75, 4 0.81, 5 0.84, 6 0.78, 7 0.79, 8 0.91, 9 0.96, 10 0.97, 11 1.01, 12 1.03, 13 1.02, 14 0.94 / 11月5日（買う量が増えた・上げ）: 0 0.09, 1 0.17, 2 0.30, 3 0.32, 4 0.39, 5 0.60, 6 0.68, 7 0.58, 8 0.75, 9 0.89, 10 0.98, 11 1.15, 12 1.27, 13 1.09, 14 0.99</desc>
+<h3>ルールが変わった後、新しい水準に着くまでの日数</h3>
+<figure class="c50fig" id="fig-d2" style="--fmin:600px"><figcaption class="c50top">図2　ルールが変わった後、蓄電池の札が新しい水準に着くまでの日数（3回）</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d2-t d2-d">
+<title id="d2-t">ルールが変わった後、蓄電池の札が新しい水準に着くまでの日数（3回）</title>
+<desc id="d2-d">10月1日（買う量が減った）: 0 1.03, 1 0.89, 2 0.91, 3 0.84, 4 1.12, 5 1.07, 6 0.99, 7 0.93, 8 0.95, 9 1.01, 10 0.81, 11 0.90, 12 1.04, 13 0.90, 14 0.98 / 9月1日（上限価格 15→10円）: 0 0.43, 1 0.53, 2 0.72, 3 0.75, 4 0.81, 5 0.84, 6 0.78, 7 0.79, 8 0.91, 9 0.96, 10 0.97, 11 1.01, 12 1.03, 13 1.02, 14 0.94 / 11月5日（買う量が増えた）: 0 0.09, 1 0.17, 2 0.30, 3 0.32, 4 0.39, 5 0.60, 6 0.68, 7 0.58, 8 0.75, 9 0.89, 10 0.98, 11 1.15, 12 1.27, 13 1.09, 14 0.99</desc>
 <line x1="58.0" y1="334.0" x2="696.0" y2="334.0" stroke="#E6E6E6" stroke-width="1"/>
 <text x="50.0" y="338.5" font-size="12.5" fill="#666666" text-anchor="end">0.0</text>
 <line x1="58.0" y1="241.1" x2="696.0" y2="241.1" stroke="#E6E6E6" stroke-width="1"/>
@@ -489,31 +501,27 @@ figure.c50fig .c50top{margin-top:0}
 <circle cx="632.2" cy="131.6" r="3" fill="#1F2A48"/>
 <circle cx="674.7" cy="150.1" r="3" fill="#1F2A48"/>
 <rect x="58" y="30" width="12" height="12" fill="#4599c6" rx="2"/>
-<text x="75.0" y="40.0" font-size="12" fill="#1F2A48" text-anchor="start">10月1日（買う量が減った・下げ）</text>
+<text x="75.0" y="40.0" font-size="12" fill="#1F2A48" text-anchor="start">10月1日（買う量が減った）</text>
 <rect x="290" y="30" width="12" height="12" fill="#666666" rx="2"/>
-<text x="307.0" y="40.0" font-size="12" fill="#1F2A48" text-anchor="start">9月1日（上限 15→10円・下げ）</text>
+<text x="307.0" y="40.0" font-size="12" fill="#1F2A48" text-anchor="start">9月1日（上限価格 15→10円）</text>
 <rect x="58" y="48" width="12" height="12" fill="#1F2A48" rx="2"/>
-<text x="75.0" y="58.0" font-size="12" fill="#1F2A48" text-anchor="start">11月5日（買う量が増えた・上げ）</text>
-</svg></div><figcaption>出典: 電力需給調整力取引所（EPRX）の取引結果（電源種別別・速報値）を当社が集計（一次・全国・蓄電池の落札の値段の日ごとの平均）。0日目＝決まりが変わった日。前の水準と後の水準の間を、何割まで進んだか。</figcaption></figure>
-<p>買う量や上限が変わった後、蓄電池の札が新しい水準に着くまでの日数を数えました。</p>
+<text x="75.0" y="58.0" font-size="12" fill="#1F2A48" text-anchor="start">11月5日（買う量が増えた）</text>
+</svg></div><figcaption>出典: 電力需給調整力取引所（EPRX）の取引結果（電源種別別・速報値）を当社が集計（一次・全国・蓄電池の落札の値段の日ごとの平均）。0日目＝ルールが変わった日。前の水準と後の水準の間を、何割まで進んだか。段は3回だけで、決まった型とは言えません。</figcaption></figure>
+<p>買う量や上限価格が変わった後、蓄電池の札の平均が新しい水準に着くまでの日数を数えました。</p>
 <ul>
-<li><strong>下げ（10月1日・買う量が減った）</strong>：当日に、新しい水準まで下がりました。</li>
-<li><strong>下げ（9月1日・上限が15円から10円に）</strong>：当日に 43%。9割まで8日かかりました。上限より下にあった札が、後から下がったためです。</li>
-<li><strong>上げ（11月5日・関西と中部の買う量が増えた）</strong>：足りないコマは、その日に 9% から 31% に増えました。それでも値段（1.99円 → 3.97円）は、当日に 9%、5日目に半分、10日目に9割と、少しずつ上がりました。</li>
+<li><strong>10月1日（買う量が減った）</strong>：高い札が通らなくなったので、平均は、その日のうちに新しい水準まで下がりました。</li>
+<li><strong>9月1日（上限価格が15円から10円に）</strong>：当日に 43%。9割まで8日かかりました。</li>
+<li><strong>11月5日（関西と中部の買う量が増えた）</strong>：札が足りないコマは、その日のうちに増えました。それでも値段（1.99円 → 3.97円）は、当日は1割に届かず、5日目に半分、10日目に9割まで進みました。</li>
 </ul>
-<p>通らない札が出れば、売り手はすぐ下げます。通るようになっても、どこまで上げてよいかは、様子を見ながら探る。そう読める動きです（推定です）。</p>
+<p>段は3回だけで、決まった型とは言えません。仕組みの上では、買う量が減ると高い札が通らなくなるので、売り手が札を変えなくても、平均はその日に下がります。買う量が増えて札が足りなくなると、入っている札は全部通るので、平均が上がるには、札の値段そのものが上がる必要があります。</p>
 
-<h3>同じ1つの値に寄る</h3>
-<p>蓄電池の札の最高値は、同じ値に固まります。2026年4〜5月は、落札のあるコマの 100% で、最高がちょうど 15.00円（その時の上限）でした。9月は 89% で、ちょうど 10.00円。11月は、上限の1銭下の 9.99円が 43% を占めました。寄る先は、いつも上限です。</p>
+<h3>いちばん高い札は、上限価格の近くに寄る</h3>
+<p>その30分に通った蓄電池の札（約100〜150件）の中で、<strong>いちばん高い1本</strong>は、同じ値に固まりました。2026年4〜5月は、落札のあるコマの 100% で、ちょうど 15.00円（その時の上限価格）。9月は 89% で、ちょうど 10.00円。10月からは、上限価格の少し下に寄っています（11月は 9.99円が 43%）。安い札もたくさん混ざっているので、蓄電池の札の平均は、2〜9円です。</p>
 
-<h3>見えなかった物</h3>
-<p>「あるはずだ」と思って探して、数字に出なかった物もあります。</p>
-<ul>
-<li><strong>先回り</strong>：上限10円の公表（7月30日）から適用（9月1日）までの間、蓄電池の値段は 8.53 → 8.17 → 8.01円で、ふだんの上下の中でした。下がったのは、適用の後（5.48円）です。</li>
-<li><strong>卸や株への追随</strong>：前の日の卸の値段や、株の上げ下げを追う動きは、偶然と区別できませんでした。</li>
-<li><strong>新しい売り手が入った直後の値下がり</strong>：札の件数が急に増えた7回の前後7日で、蓄電池の値段の動きは偶然の幅の中でした。</li>
-</ul>
-<p class="c54go"><b>市場レポートでは</b> → 速報の「<a class="c54a" target="_top" href="/research/flash#e2">商品ごとの値段（1日から毎日）</a>」の線は、段が無い限り、前の日の近くに来ます。線が1日で大きく動いた日は、<a class="c54a" href="#schedule">決まっている予定</a>に当たる変更が無かったかを見ます。</p>
+<h3>探して、見えなかった物</h3>
+<p>「上限価格10円の公表の後、始まる前に値段が下がり始める」「卸や株の動きに連れて動く」「新しい売り手が入った直後に下がる」といった、ありそうな動きも探しましたが、偶然と区別できませんでした。</p>
+<p class="c54note">今あるコラムとの関係: <a class="c54a" target="_top" href="/column-price-cap">COLUMN 41</a> は、月の値で2026年7月の下がりを「新しい上限価格の先取り」と読みました。公表日（7月30日）の前後の2週で比べると、蓄電池の値段は 8.53円 → 8.17円で、ふだんの上がり下がりの中でした（始まった後は 5.48円）。7月の下がりは、西で6月に札が買う量を超えた後の流れと重なります。</p>
+<p class="c54go"><b>市場レポートでは</b> → 速報の「<a class="c54a" target="_top" href="/research/flash#e2">商品ごとの値段（1日から毎日）</a>」の線は、段が無い限り、前の日の近くに来ます。線が1日で大きく動いた日は、速報の「<a class="c54a" target="_top" href="/research/flash#drivers">材料</a>」で、<a class="c54a" href="#schedule">決まっている予定</a>に当たる変更が無かったかを見ます。</p>
 
 <!-- scix-guide: 立場別の導線と用語集（2026-11-29） -->
 <aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
@@ -575,28 +583,18 @@ figure.c50fig .c50top{margin-top:0}
 <text x="568.0" y="217.8" font-size="12.5" fill="#666666" font-weight="700">火力の札（一次）</text>
 <text x="568.0" y="292.9" font-size="12.5" fill="#9A7420" font-weight="700">卸の値段</text>
 </svg></div><figcaption>出典: 電力需給調整力取引所（EPRX）の取引結果（電源種別別・速報値）と、日本卸電力取引所（JEPX）のスポット市場の取引結果を当社が集計（全国・2026年4月1日〜11月27日・同じ月の平均に対する割合）。</figcaption></figure>
-<p>土曜・日曜・祝日は、電気を使う量が減り、卸の値段が下がります（同じ月の平均に対して、土曜 −16.1%・日曜 −21.0%・祝日 −18.1%）。火力・揚水の札は、卸の値段に沿って決まるので、一緒に下がります。一次の火力の札は日曜に −9.9%、揚水の札は土日祝に −30% 前後でした。</p>
-<p>蓄電池の札は、曜日でほとんど変わりません（月曜から日曜で −1.1〜+2.0%、祝日で −3.5%）。値段は変わらないのに、蓄電池の落札の量は、土日祝に 3.4〜3.6% 多くなりました。火力の売りが減った分が、量として回って来る形です。</p>
-<p>商品ごとに見ると、休みの日には、火力・揚水が主の商品の値段が下がりました。</p>
-<div class="table-wrap"><table class="comparison-table">
-<thead><tr><th>休みの日に</th><th>どれだけ動いたか</th></tr></thead>
-<tbody>
-<tr><td>一次の値段</td><td>−0.155〜−0.521円</td></tr>
-<tr><td>二次①の値段</td><td>−0.420〜−0.437円</td></tr>
-<tr><td>三次②の値段</td><td>−0.35〜−2.04円（−30〜−60%。数え方で動きます）</td></tr>
-<tr><td>二次①の売りの量</td><td>−94〜−336MW</td></tr>
-</tbody></table></div>
-<div class="source">出典: 電力需給調整力取引所（EPRX）の取引結果と、日本卸電力取引所（JEPX）のスポット市場の取引結果を当社が集計（全国・日ごと・2024年4月〜2026年11月27日。幅は、時期と数え方による違いです）。値段は 円/kW・30分。</div>
-<p><strong>お盆・年末年始・大型連休</strong>は、日数が少なく、まだはっきり言えません。お盆と年末年始には、需要と卸が2〜4割下がり、待機の値段も −6〜−22% と同じ向きでしたが、偶然と区別できるほどの大きさではありませんでした。2026年のお盆（8月13〜16日）は、一次の売りが 269MW 少なくなりました。1回だけの出来事です。</p>
-<p class="c54go"><b>市場レポートでは</b> → 速報の日ごとの線で、週末に下がるのは、火力・揚水が主の商品（二次①・二次②・三次①・複合）です。一次オフラインの線は、曜日では動かないのがふつうです。</p>
+<p>土曜・日曜・祝日は、電気を使う量が減り、卸の値段が下がります（同じ月の平均に対して、土曜 −16.1%・日曜 −21.0%・祝日 −18.1%。2026年4月〜11月27日）。休みの日は、需要と、卸の値段と、火力・揚水の札が、一緒に下がりました（どの道で下がったかは、1つに決めていません）。一次の火力の札は日曜に −9.9%、揚水の札は土日祝に −30% 前後です。</p>
+<p>蓄電池の札は、曜日でほとんど変わりません（月曜から日曜で −1.1〜+2.0%、祝日で −3.5%）。値段は変わらないのに、蓄電池の落札の量は、土日祝に 3.4〜3.6% 多くなりました。火力の売りが減った分が、量として回って来る形です（推定です）。</p>
+<p><strong>お盆・年末年始・大型連休</strong>は、日数が少なく、まだはっきり言えません。お盆と年末年始には、需要と卸が2〜4割下がり、待機の値段も同じ向きに下がりましたが、偶然と区別できるほどの大きさではありませんでした。</p>
+<p class="c54go"><b>市場レポートでは</b> → 速報の日ごとの線で、週末に下がるのは、火力・揚水が主の商品（二次①・二次②・三次①・複合）です。席（一次オフライン）の線は、曜日では動かないのがふつうです。休日の並びは、速報の「<a class="c54a" target="_top" href="/research/flash#drivers">材料</a>」にあります。</p>
 
 <h2 id="weather">天気・気温</h2>
-<p>天気が待機の市場に届く道は、2本ありました。買う側の決まりを通る道と、卸の値段を通る道です。蓄電池の札に届いた形は、見つかっていません。</p>
+<p>天気が待機の市場に届く道は、2本ありました。買う側のルールを通る道と、卸の値段を通る道です。蓄電池の札に届いた形は、見つかっていません。</p>
 
 <h3>三次②は、空模様で買う量が変わる</h3>
 <p>三次②は、太陽光などの発電が、前の日の予測から外れた時に備える待機です。買う量の表は、前の日の太陽光の予測の出力の大きさごとに、過去の外れの大きさで決まっています。だから、空模様で買う量が変わります。</p>
-<figure class="c50fig" id="fig-d4" style="--fmin:600px"><figcaption class="c50top">図4　三次②をいちばん多く買うのは、太陽光が「中くらい」に出た日。よく晴れた日と、ほとんど出ない日は少なめです</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d4-t d4-d">
-<title id="d4-t">三次②をいちばん多く買うのは、太陽光が「中くらい」に出た日。よく晴れた日と、ほとんど出ない日は少なめです</title>
+<figure class="c50fig" id="fig-d4" style="--fmin:600px"><figcaption class="c50top">図4　三次②（天気の予測外れに備える待機）をいちばん多く買うのは、太陽光が「中くらい」に出た日でした</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d4-t d4-d">
+<title id="d4-t">三次②（天気の予測外れに備える待機）をいちばん多く買うのは、太陽光が「中くらい」に出た日でした</title>
 <desc id="d4-d">0〜10% 0.42 / 10〜20% 0.40 / 20〜30% 0.66 / 30〜40% 1.07 / 40〜50% 1.19 / 50〜60% 1.32 / 60〜70% 1.18 / 70〜80% 1.15 / 80〜90% 1.06 / 90〜100% 0.83</desc>
 <line x1="58.0" y1="322.0" x2="610.0" y2="322.0" stroke="#E6E6E6" stroke-width="1"/>
 <text x="50.0" y="326.5" font-size="12.5" fill="#666666" text-anchor="end">0.0</text>
@@ -640,83 +638,105 @@ figure.c50fig .c50top{margin-top:0}
 <text x="527.2" y="340.0" font-size="12" fill="#1F2A48" text-anchor="middle">80–90</text>
 <text x="582.4" y="340.0" font-size="12" fill="#1F2A48" text-anchor="middle">90–100</text>
 <text x="334.0" y="362.0" font-size="12" fill="#666666" text-anchor="middle">その日の昼の太陽光の出力（その月の最大を100%として）</text>
-</svg></div><figcaption>出典: 電力需給調整力取引所（EPRX）の取引結果と、一般送配電事業者各社のエリア需給実績を当社が集計（2026年3月14日〜8月31日・昼＝9〜15時）。太陽光の昼の出力をその月の最大で割って10に分け、区分ごとに三次②の昼の買う量（月の平均との比）を平均した。</figcaption></figure>
-<p>いちばん多く買うのは、よく晴れた日ではありません。太陽光が「中くらい」に出た日です。その月の最大の5〜6割だった日は、月の平均の 1.32倍。最大に近い日（9〜10割）は 0.83倍、ほとんど出ない日（1割未満）は 0.42倍でした（2026年3月14日〜8月31日）。予測が読みにくい「晴れたり曇ったり」の日に、いちばん多く備える形です。</p>
-<p>天気の種類で数えても同じでした。三次②の昼の買う量は、晴れの日に比べて、曇りの日は約4割多く（+40〜+44%）、雨の日は1割ほど少なく（−11〜−15%）なっています（2024年7月〜2026年8月）。</p>
-<p>三次②は、ほぼ昼だけの商品です。2026年度の買う量は、昼（9〜15時）が平均 1,518MW、夜（0〜6時）が 15MW でした。上限が無く、足りないコマの値段は、足りるコマの約7倍です（2026年4〜8月に 11.48円と 1.65円）。</p>
-<p>もう1つ、決まりがあります。需給が苦しいコマ（翌々日の広域予備率が10%未満）では、三次②の表が替わり、買う量が約6割減ります。そのコマは、2026年4〜9月の 12〜23% から、10月に 30%、11月（28日まで）に 47% へ増えました。</p>
+</svg></div><figcaption>出典: 電力需給調整力取引所（EPRX）の取引結果と、一般送配電事業者各社のエリア需給実績を当社が集計（2026年3月14日〜8月31日・昼＝9〜15時）。太陽光の昼の出力をその月の最大で割って10に分け、区分ごとに三次②の昼の買う量（月の平均との比）を平均した。0〜10% の区分は8日分（エリア×日）だけです。9〜11月は、この山の形が見えません。</figcaption></figure>
+<p>いちばん多く買うのは、よく晴れた日ではありません。太陽光が「中くらい」に出た日です。その月の最大の5〜6割だった日は、月の平均の 1.32倍。最大に近い日（9〜10割）は 0.83倍でした（2026年3月14日〜8月31日）。予測が読みにくい「晴れたり曇ったり」の日に、いちばん多く備える形です。9〜11月は、この山の形が見えていません。</p>
+<p>三次②は、ほぼ昼だけの商品です。2026年度の買う量は、昼（9〜15時）が平均 1,518MW、夜（0〜6時）はほぼ0（15MW）でした。上限価格が無く、札が足りないコマの値段は、札が足りているコマの約7倍です。</p>
+<p>もう1つ、ルールがあります。電気の余裕が小さいコマ（翌々日の広域予備率が10%未満）では、三次②の表が替わり、買う量が減ります。</p>
+<details class="c54fold"><summary>三次②の細かい数字を見る</summary>
+<ul>
+<li>太陽光の出方ごとの買う量（月の平均＝1）：1割未満の日は 0.42倍（ただし8日分だけ）、1〜2割の日は 0.40倍。</li>
+<li>天気の種類で数えると、昼の買う量は、晴れの日に比べて、曇りの日は約4割多く（+40〜+44%）、雨の日は1割ほど少ない（−11〜−15%）（2024年7月〜2026年8月）。</li>
+<li>札が足りないコマの値段 11.48円、札が足りているコマ 1.65円（2026年4〜8月）。</li>
+<li>電気の余裕が小さいコマでは、買う量が約6割減（2026年3月14日〜8月で −61%。数え方によって4〜7割）。そのコマの割合は、2026年4〜9月の 12〜23% から、10月に 30%、11月に 47% へ増えました（11月のこの数字だけ、28日までの値です）。</li>
+</ul>
+</details>
 
 <h3>暑さは、卸を通って火力・揚水の札に届く</h3>
-<p>暑い日は、電気を使う量が増え、卸の値段が上がり、火力・揚水の札が上がります。冷房の要る暑さが1℃分増えると、二次①の夕方の値段は +0.63円でした（2026年3月14日〜8月）。</p>
-<p>熱帯夜の地点がふだんより一段多い日、一次の札は、火力が +0.215円、揚水が +0.787円、蓄電池が +0.012円でした（2026年4〜8月）。暑さは、火力・揚水の札には乗り、蓄電池の札には乗っていません。</p>
+<p>暑い日は、電気を使う量が増え、卸の値段が上がり、火力・揚水の札が上がりました。蓄電池の札は、ほとんど動いていません。</p>
+<details class="c54fold"><summary>暑さの細かい数字を見る</summary>
+<ul>
+<li>冷房の要る暑さの目安（冷房度日）が1℃分増えると、二次①の夕方の値段は +0.63円（2026年3月14日〜8月）。</li>
+<li>熱帯夜の地点がふだんより多い日（ばらつきの1つ分）、一次の札は、火力 +0.215円、揚水 +0.787円、蓄電池 +0.012円（2026年4〜8月）。</li>
+<li>同じ月の中の日ごとの上がり下がりのうち、天気が卸と需要を通して言い当てた分は 5〜8%。</li>
+</ul>
+</details>
 
 <h3>届かなかった物</h3>
-<p>風、台風、地震、株、為替は、待機の値段・買う量・通った割合のどれにも、はっきりとは届いていませんでした。比べ用に入れた、関係ないはずの物（月の満ち欠け・六曜・乱数）と同じくらいです。同じ月の中の日々の値段のうち、天気が卸と需要を通して説明した分は 5〜8% でした。</p>
-<p class="c54note">「届かない」は、効きが無いという意味ではありません。この期間の数字では、偶然と見分けられない、という意味です。蓄電池の札に天気が届かなかったと言えるのは2026年4〜8月で、9月からは、蓄電池の札が火力と同じ帯に入り、見分けられません。また、30分ごと・前日の取引という今の形は2026年3月14日からで、まだ冬を越していません。寒さと値段の関係は、今の形ではこれから数字になります。</p>
-<p class="c54go"><b>市場レポートでは</b> → 三次②の値段と量が1日で跳ねた時は、まず空模様（晴れたり曇ったりの日か）と、需給が苦しい日かを見ます。速報の「<a class="c54a" target="_top" href="/research/flash#e4">1日のどの時間が高いか</a>」で、三次②が昼に偏るのも、この商品の作りのためです。</p>
+<p>風、台風、地震、株、為替は、待機の値段・買う量・通った割合のどれにも、はっきりとは届いていませんでした。比べ用に入れた、関係ないはずの物（月の満ち欠け・六曜・乱数）と同じくらいです。</p>
+<p class="c54note">「届かない」は、効きが無いという意味ではありません。この期間の数字では、偶然と見分けられない、という意味です。蓄電池の札に天気が届かなかったと言えるのは2026年4〜8月で、9月からは、蓄電池の札が火力と同じ水準に入り、見分けられません。また、30分ごと・前日の取引という今の形は2026年3月14日からで、まだ冬を越していません。寒さと値段の関係は、今の形ではこれから数字になります。</p>
+<p class="c54go"><b>市場レポートでは</b> → 天気と気温は、速報の「<a class="c54a" target="_top" href="/research/flash#drivers">材料</a>」に並べています。三次②の値段と量が1日で跳ねた時は、まず空模様（晴れたり曇ったりの日か）と、電気の余裕が小さい日かを見ます。速報の「<a class="c54a" target="_top" href="/research/flash#e4">1日のどの時間が高いか</a>」で、三次②が昼に偏るのも、この商品の作りのためです。</p>
 
 <h2 id="schedule">決まっている予定</h2>
-<p>日々の上下は読めませんが、<strong>大きな段は、前もって公開されていました</strong>。買う量の決まり15件のうち14件は、適用の日（前後1日）に買う量が段で動いています。そして、その変わり目は、適用の4日〜2か月前に、公開の資料に出ていました。</p>
+<p>日々の上がり下がりは読めませんが、<strong>大きな段は、前もって公開されていました</strong>。確かめた5つの大きな変わり目は、始まる4日〜約2か月（69日）前に、公開の資料に出ています（上限価格10円は、約7か月前に、条件つきで示されていました）。</p>
 <div class="table-wrap"><table class="comparison-table">
-<thead><tr><th>どこに出るか</th><th>何が分かるか</th><th>過去の例（適用の何日前か）</th></tr></thead>
+<thead><tr><th>先に出る所</th><th>何が分かるか</th></tr></thead>
 <tbody>
-<tr><td>電力広域的運営推進機関の需給調整市場検討小委員会</td><td>要る量の式・表の見直し、一次を買う範囲</td><td>東の一次の見直し（2026年10月1日）は、69日前に議題名、62日前に決定、27日前に要る量の表</td></tr>
-<tr><td>国の作業部会・電力安定供給ワーキンググループ</td><td>上限の変更</td><td>15円は50日前、10円は49日前に案。取引所の公表は37日前・33日前</td></tr>
-<tr><td>電力・ガス取引監視等委員会の専門会合</td><td>揚水の随意契約</td><td>中国は12日前</td></tr>
-<tr><td>取引所（EPRX）のお知らせ</td><td>買う量の決まり、要る量の表の新しい版</td><td>1〜37日前。要る量の表は半年分ずつ（2026年度は3月9日、9月4日・16日）</td></tr>
-<tr><td>送配電のお知らせ、発電所の停止の公表</td><td>揚水の点検で買う量が増える・減る日</td><td>関西の増加（2026年11月4日〜）は、36日前に図で予告</td></tr>
+<tr><td>電力広域的運営推進機関の「需給調整市場検討小委員会」（会議の資料）</td><td>要る量の式・表の見直し</td></tr>
+<tr><td>国（資源エネルギー庁）の作業部会・電力安定供給ワーキンググループ（会議の資料）</td><td>上限価格の変更</td></tr>
+<tr><td><a class="c54a" href="https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/" target="_blank" rel="noopener">電力・ガス取引監視等委員会の専門会合</a>（会議の資料）</td><td>揚水の随意契約（市場の外で確保する分）</td></tr>
+<tr><td><a class="c54a" href="https://www.eprx.or.jp/information/post.php" target="_blank" rel="noopener">取引所（EPRX）のお知らせ</a>と「<a class="c54a" href="https://www.eprx.or.jp/information/requirements_table.php" target="_blank" rel="noopener">調整力必要量</a>」</td><td>買う量のルール変更、要る量の表の新しい版（半年分ずつ）</td></tr>
+<tr><td>送配電の会社のお知らせ、発電所の停止の公表</td><td>揚水の点検で、買う量が増える日・減る日</td></tr>
 </tbody></table></div>
+<details class="c54fold"><summary>過去の例：何日前に出ていたか</summary>
+<ul>
+<li>東日本の一次の式の見直し（2026年10月1日）：69日前に会議の議題名、62日前に決定、27日前に要る量の表。</li>
+<li>上限価格：15円は50日前、10円は49日前に案。取引所の公表は37日前・33日前。</li>
+<li>揚水の随意契約：中国は12日前、東京は4日前。</li>
+<li>取引所のお知らせ（買う量のルール変更）：1〜37日前。</li>
+<li>関西の買う量の増加（2026年11月4日〜）：36日前に、送配電が図で予告。</li>
+</ul>
 <div class="source">出典: 各会合の開催案内と資料、電力需給調整力取引所のお知らせ、関西の送配電のお知らせ（2026年9月29日）を、当社が日付で並べた物。日付は、当社が確かめた一番早い日です。</div>
-<p>予告の間に、値段が先に動いた形は見えませんでした。上限10円の予告の間も、蓄電池の最高の札が上限ちょうどのコマは、8割台のままでした。値段が動いたのは、実際に変わった日か、その後です。予定を知っていれば、「いつ段が来るか」は分かります。「どこまで動くか」は、その日にならないと分かりません。</p>
-<p>決まった日付で毎年動く物もあります。取引所の手数料は毎年4月1日に改定され、一番安く通る札は、その日に 0.34円 → 0.36円 → 0.39円と段になりました。</p>
-<p class="c54note">いま公開の資料にある検討も、言葉のまま置いておきます。上限について、国の資料は「10円、7.21円等と段階的に」「改善が見られれば、それ以上の上限価格の引下げは行わない」（2026年1月23日）と書き、2026年11月24日の報告は「引き続き検討」としています。二次①は、広域機関の小委員会が「2027年度以降は広域調達を開始する」と整理しました。どれも、決まった日付はまだ出ていません。</p>
-<p class="c54go"><b>市場レポートでは</b> → 月報の「これからの日程」の節に、公開の資料で確かめた予定を載せています。買う量と上限の予定は、ここがいちばん役に立ちます。</p>
+</details>
+<p>予告の間に、値段が先に動いた形は見えませんでした。値段が動いたのは、実際に変わった日か、その後です。予定を知っていれば、「いつ段が来るか」は分かります。「どこまで動くか」は、その日にならないと分かりません。</p>
+<p class="c54note">検討の途中の話も、公開の資料にあります。上限価格については、2026年1月の国の資料に、まず15円にして改善が無ければ段階的に下げる、という形が書かれ、2026年11月24日の報告は「引き続き検討」としています。二次①は、エリアをまたいで買う形（広域調達）を2027年度以降に始める、と広域機関の小委員会が整理しました。どちらも、決まった日付はまだ出ていません。このページは、この先どうなるかを予想するものではありません。</p>
+<p class="c54go"><b>市場レポートでは</b> → 速報の「<a class="c54a" target="_top" href="/research/flash#drivers">材料</a>」と、月報の「これからの日程」に、公開の資料で確かめた予定を載せています。買う量と上限価格の予定は、ここがいちばん役に立ちます。</p>
 
 <h2 id="outlook">見通しの読み方</h2>
-<p>市場レポートの見通しは、ここまでの結果をそのまま形にした物です。読む時は、次の4つを頭に置いてください。</p>
+<p>市場レポートには「見通し」の節があります（速報の「<a class="c54a" target="_top" href="/research/flash#outlook">見通し</a>」、月報の「今月の見通し」）。これは、<strong>過去の数字に同じやり方を当てはめて出した幅</strong>で、約束や予言ではありません。読む時は、次の4つを頭に置いてください。</p>
 <ol>
-<li><strong>土台は、直近の水準です。</strong> いちばん当たった予想が「前の日と同じ」だったからです。曜日・休日・買う量の変わり目などの足し引きは、過去の数字で試して、土台だけの時より確かに外れが小さくなった物だけを入れます。</li>
-<li><strong>点ではなく、幅で読みます。</strong> 見通しには幅を付けます。「80%の幅」は、同じやり方で過去を当ててみた時に、10回のうち8回が入った広さ、という意味です。幅が広い商品は、それだけ読めない商品です。</li>
-<li><strong>当たらない物は、当たらないと書きます。</strong> 試して効かなかった材料も、「効かなかった」と出します。天気を足しても先の日が当たるようにならなかった、という結果も、その1つです。</li>
-<li><strong>いちばん確かなのは、決まっている予定です。</strong> 要る量の表の版が替わる日、上限の変更、揚水の点検。これらは、日付と向きが前もって分かります。</li>
+<li><strong>出しているのは、値段と買う量です。</strong> 1つの蓄電所の収入の試算ではなく、売り買いの勧めでもありません。</li>
+<li><strong>土台は、直近の水準です。</strong> 多くの商品で、直近7日の平均を土台にしています。曜日・休日・天気などの足し引きは、過去の数字で試して、土台だけの時より確かに外れが小さくなった物だけを入れます。試して採られなかった材料も、「採られなかった」と出します。今どの材料が採られているかは、試すたびに替わりうるので、速報に出しています。</li>
+<li><strong>点ではなく、幅で読みます。</strong> 幅は、同じやり方で過去を当ててみた時の外れから作った、10回のうち8回が入る広さです。幅が広い商品は、それだけ読めない商品です。</li>
+<li><strong>いちばん確かなのは、決まっている予定です。</strong> 要る量の表の版が替わる日、上限価格の変更、揚水の点検。これらは、日付と向きが前もって分かります。</li>
 </ol>
-<p>見通しがどれだけ当たったかの数字は、このページには固定で書きません。日々変わるからです。<strong>速報の頁に、毎日出しています。</strong>過去の数字で試した結果と、実際に出した見通しの成績は、別の物として分けて載せます。</p>
-<p class="c54note">見通しに出すのは、値段・買う量・応札の倍率までです。1つの蓄電所の収入の試算ではなく、売り買いの勧めでもありません。</p>
+<p>見通しがどれだけ当たったかの数字は、このページには固定で書きません。日々変わるからです。<strong>速報の「<a class="c54a" target="_top" href="/research/flash#accuracy">当たり具合</a>」に、毎日出しています。</strong>月報には「先月の見通しの振り返り」があります。過去の数字で試した結果と、実際に出した見通しの成績は、別の物として分けて載せます。</p>
 
-<h2 id="map">市場レポートのどの節が、何に当たるか</h2>
+<h2 id="map">市場レポートのどの節が、何に当たるか（早見表）</h2>
 <div class="table-wrap"><table class="comparison-table">
 <thead><tr><th>市場レポートの節</th><th>そこで見る事</th><th>考え方はここ</th></tr></thead>
 <tbody>
+<tr><td>速報「<a class="c54a" target="_top" href="/research/flash#outlook">見通し</a>」・月報「今月の見通し」</td><td>値段と買う量の、土台と幅</td><td><a class="c54a" href="#outlook">見通しの読み方</a></td></tr>
+<tr><td>速報「<a class="c54a" target="_top" href="/research/flash#drivers">材料</a>」（暦・天気・予定・発電所の停止・席）</td><td>休日、空模様、決まっている予定、席の埋まり具合</td><td><a class="c54a" href="#calendar">曜日・休日</a>・<a class="c54a" href="#weather">天気</a>・<a class="c54a" href="#schedule">予定</a>・<a class="c54a" target="_top" href="/column-balancing-stats-quantity#seat">席</a></td></tr>
+<tr><td>速報「<a class="c54a" target="_top" href="/research/flash#accuracy">当たり具合</a>」・月報「先月の見通しの振り返り」</td><td>見通しが、実際とどれだけ合ったか</td><td><a class="c54a" href="#outlook">見通しの読み方</a></td></tr>
 <tr><td>速報「<a class="c54a" target="_top" href="/research/flash#e1">一次調整力の応札倍率と値段</a>」</td><td>札 ÷ 買う量が1を超えたか。値段がそれに付いて動いたか</td><td><a class="c54a" target="_top" href="/column-balancing-stats-bids#fall">値段はどう下がったか</a></td></tr>
-<tr><td>速報「<a class="c54a" target="_top" href="/research/flash#e2">商品ごとの値段</a>」</td><td>平らな線は火力・揚水の札、段で動く線は蓄電池の札</td><td><a class="c54a" target="_top" href="/column-balancing-stats-bids#sellers">売り手は2種類</a>・<a class="c54a" href="#persist">前の日を引きずる</a></td></tr>
+<tr><td>速報「<a class="c54a" target="_top" href="/research/flash#e2">商品ごとの値段</a>」</td><td>平らな線は火力・揚水の札、段で動く線は蓄電池の札</td><td><a class="c54a" target="_top" href="/column-balancing-stats-bids#bidders">売り手は2種類</a>・<a class="c54a" href="#persist">前の日を引きずる</a></td></tr>
 <tr><td>速報「<a class="c54a" target="_top" href="/research/flash#e3">商品ごとの応札倍率</a>」</td><td>倍率が動いたのは、札か、買う量か</td><td><a class="c54a" target="_top" href="/column-balancing-stats-quantity#need">買う量はどう決まるか</a></td></tr>
-<tr><td>速報「<a class="c54a" target="_top" href="/research/flash#e4">1日のどの時間が高いか</a>」</td><td>三次②は昼に偏る。席は、足りる範囲では時間帯の差が出る</td><td><a class="c54a" href="#weather">天気・気温</a></td></tr>
-<tr><td>速報「<a class="c54a" target="_top" href="/research/flash#e5">エリアごとの値段の幅</a>」</td><td>自分のエリアは、席が空いている側か、いっぱいの側か</td><td><a class="c54a" target="_top" href="/column-balancing-stats-quantity#seat">席はエリアごとの上限</a>・<a class="c54a" target="_top" href="/column-balancing-stats-quantity#area">連系線</a></td></tr>
+<tr><td>速報「<a class="c54a" target="_top" href="/research/flash#e4">1日のどの時間が高いか</a>」</td><td>三次②は昼に偏る</td><td><a class="c54a" href="#weather">天気・気温</a></td></tr>
+<tr><td>速報「<a class="c54a" target="_top" href="/research/flash#e5">エリアごとの値段の幅</a>」</td><td>自分のエリアは、席が空いている側か、いっぱいの側か</td><td><a class="c54a" target="_top" href="/column-balancing-stats-quantity#seat">席の数</a>・<a class="c54a" target="_top" href="/column-balancing-stats-quantity#area">連系線</a></td></tr>
 <tr><td>速報「<a class="c54a" target="_top" href="/research/flash#e6">札が落ちやすい管区と時間</a>」</td><td>通った割合。受け取りは 値段 × 通った割合</td><td><a class="c54a" target="_top" href="/column-balancing-stats#k1">入口の1番</a></td></tr>
 <tr><td>速報「<a class="c54a" target="_top" href="/research/flash#daily">日ごとの数字</a>」</td><td>前の日と並べる。曜日で動く商品と動かない商品</td><td><a class="c54a" href="#persist">前の日</a>・<a class="c54a" href="#calendar">曜日・休日</a></td></tr>
-<tr><td>速報・月報の「見通し」</td><td>土台と幅。当たり具合</td><td><a class="c54a" href="#outlook">見通しの読み方</a></td></tr>
-<tr><td>月報「商品ごとの値段は、こう動いてきた」</td><td>上限の階段と、席の値段の段</td><td><a class="c54a" target="_top" href="/column-balancing-stats-bids#cap">上限の階段</a></td></tr>
+<tr><td>月報「商品ごとの値段は、こう動いてきた」</td><td>上限価格の階段と、席の値段の段</td><td><a class="c54a" target="_top" href="/column-balancing-stats-bids#cap">上限価格の階段</a></td></tr>
 <tr><td>月報「蓄電池は、どの商品で使われているか」</td><td>蓄電池の落札は席に集まる</td><td><a class="c54a" target="_top" href="/column-balancing-stats-bids#battery">蓄電池の商品ごとの量と値段</a></td></tr>
-<tr><td>月報「これからの日程」</td><td>買う量と上限の、決まっている予定</td><td><a class="c54a" href="#schedule">決まっている予定</a></td></tr>
+<tr><td>月報「これからの日程」・「新しい発表・論文」</td><td>買う量と上限価格の、決まっている予定。ルールの検討の動き</td><td><a class="c54a" href="#schedule">決まっている予定</a></td></tr>
 </tbody></table></div>
-<p class="c54note">市場レポートの言葉との対応: 応札倍率＝札 ÷ 買う量、管区＝エリア、一次調整力（オフライン）＝席。値段の単位（円/ΔkW・30分）は、このページの 円/kW・30分 と同じです。</p>
+<p class="c54note">市場レポートの言葉との対応: 応札倍率＝札 ÷ 買う量、管区＝エリア、一次調整力（オフライン）＝席。値段の単位（円/ΔkW・30分）は、このページの 円/kW・30分 と同じです。月報の「一次調整力（オンライン）は、席の取り合いになった」の節の「席」は、たとえとして使った言葉で、このページの席（一次オフライン枠）とは別の意味です。</p>
 
 <h2 id="sources">出どころ</h2>
 <ul class="source-list">
 <li>電力需給調整力取引所（EPRX）取引実績（取引結果の速報値・確報値、電源種別別の速報値。受渡 2024年4月1日〜2026年11月27日）を当社が集計 <a href="https://www.eprx.or.jp/information/results.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/results.php</a></li>
-<li>電力需給調整力取引所（EPRX）「調整力必要量」と、お知らせ（買う量の決まり・手数料の改定） <a href="https://www.eprx.or.jp/information/requirements_table.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/requirements_table.php</a></li>
+<li>電力需給調整力取引所（EPRX）「調整力必要量」と、お知らせ（買う量のルール変更） <a href="https://www.eprx.or.jp/information/requirements_table.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/requirements_table.php</a></li>
 <li>日本卸電力取引所（JEPX）スポット市場の取引結果 <a href="https://www.jepx.jp/electricpower/market-data/spot/" target="_blank" rel="noopener">https://www.jepx.jp/electricpower/market-data/spot/</a></li>
 <li>気象庁「過去の気象データ」（代表9地点・1エリア1地点）を当社が加工して作成</li>
 <li>一般送配電事業者各社のエリア需給実績（需要・太陽光の出力）を当社が集計</li>
-<li>電力広域的運営推進機関 需給調整市場検討小委員会 第60回 資料3 p.73（需給が苦しいコマの決まり） <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf</a>、第62回 資料4（東の一次の見直し） <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf</a>、第63回・第64回（二次①の広域調達）</li>
-<li>資源エネルギー庁 制度検討作業部会 第110回 資料4（2026年1月23日・上限の段階の引き下げ） <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf</a>、電力安定供給ワーキンググループ 第8回 資料6（2026年11月24日） <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li>
+<li>電力広域的運営推進機関 需給調整市場検討小委員会 第60回 資料3 p.73（電気の余裕が小さいコマのルール） <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf</a>、第62回 資料4（東日本の一次の式の見直し） <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf</a>、第63回 資料2（2026年9月15日・二次①の広域調達）</li>
+<li>資源エネルギー庁 制度検討作業部会 第110回 資料4 p.6（2026年1月23日・上限価格の段階の引き下げ） <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf</a>、電力安定供給ワーキンググループ 第8回 資料6（2026年11月24日） <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li>
 </ul>
 <!-- scix-faq:begin -->
 <section class="scix-faq" data-scix-faq id="faq">
 <h2>よくある質問</h2>
-<div class="faq-item"><h3 class="faq-q">需給調整市場の値段は、翌日を予想できますか？</h3><p class="faq-a">水準は、ある程度読めます。蓄電池の札は前の日の値段の約56%を次の日に引き継ぎ、いちばん当たった予想は「前の日と同じ」でした（一次・2026年4月1日〜11月27日）。上がるか下がるかは、ほとんど読めません。大きく動くのは、買う量や上限の決まりが変わった日でした。</p></div>
-<div class="faq-item"><h3 class="faq-q">天気は、需給調整市場の値段に効きますか？</h3><p class="faq-a">効き方は商品で違います。三次②は、空模様で買う量が変わり、太陽光が中くらいに出た日にいちばん多く買われました。暑さは、卸の値段を通って火力・揚水の札に届きます。蓄電池の札に天気が届いた形は、2026年4〜8月には見つかっていません。同じ月の中の日々の値段のうち、天気が卸と需要を通して説明した分は5〜8%でした。</p></div>
-<div class="faq-item"><h3 class="faq-q">買う量や上限の変更は、どのくらい前に分かりますか？</h3><p class="faq-a">過去の例では、適用の4日〜2か月前に公開の資料に出ていました。上限10円（2026年9月1日）は49日前に案、東の一次の見直し（10月1日）は62日前に決定、関西の買う量の増加（11月4日から）は36日前に図で予告されています。出る場所は、広域機関の小委員会、国の作業部会、監視等委員会の専門会合、取引所のお知らせ、送配電のお知らせです。</p></div>
+<div class="faq-item"><h3 class="faq-q">需給調整市場の値段は、翌日を予想できますか？</h3><p class="faq-a">上がるか下がるかは、ほとんど読めません。値段の水準は前の日の近くに来やすい物でしたが、「前の日と同じ」と置く予想がよく当たったのは、ルールの変更で段があった時期（2026年9月18日〜11月27日）で、段の無い7〜8月は当たりませんでした。大きく動いたのは、買う量や上限価格のルールが変わった日です。</p></div>
+<div class="faq-item"><h3 class="faq-q">天気は、需給調整市場の値段に効きますか？</h3><p class="faq-a">効き方は商品で違います。三次②は、空模様で買う量が変わり、太陽光が中くらいに出た日にいちばん多く買われました。暑さは、卸の値段を通って火力・揚水の札に届きます。蓄電池の札に天気が届いた形は、2026年4〜8月には見つかっていません。同じ月の中の日ごとの上がり下がりのうち、天気が卸と需要を通して言い当てた分は5〜8%でした。</p></div>
+<div class="faq-item"><h3 class="faq-q">買う量や上限価格の変更は、どのくらい前に分かりますか？</h3><p class="faq-a">過去の例では、始まる4日〜約2か月（69日）前に、公開の資料に出ていました。上限価格10円（2026年9月1日）は49日前に案、東日本の一次の式の見直し（10月1日）は62日前に決定、関西の買う量の増加（11月4日から）は36日前に図で予告されています。出る場所は、広域機関の小委員会、国の作業部会、監視等委員会の専門会合、取引所のお知らせ、送配電のお知らせです。</p></div>
 </section>
 <!-- scix-faq:end -->
 <!-- scix-cluster:begin -->
@@ -841,8 +861,8 @@ figure.c50fig .c50top{margin-top:0}
 <div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans JP',sans-serif">
   <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">関連記事</div>
   <a target="_top" href="/column-balancing-stats" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">需給調整市場の値段は、なぜ動くのか — 統計で読む7つの要点 →</a>
-  <a target="_top" href="/column-balancing-stats-quantity" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">需給調整市場の買う量と「席」 — 募集量は決まりで決まり、席はエリアごとの上限 →</a>
-  <a target="_top" href="/column-balancing-stats-bids" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">需給調整市場の札と値段 — 売り手は2種類、上限は19.51→15→10円 →</a>
+  <a target="_top" href="/column-balancing-stats-quantity" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">需給調整市場の買う量と「席」 — 募集量はルールで決まり、席の数はエリアごとに決まる →</a>
+  <a target="_top" href="/column-balancing-stats-bids" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">需給調整市場の札と値段 — 売り手は2種類、上限価格は19.51→15→10円 →</a>
 </div>
 
 <footer class="scix-footer">
