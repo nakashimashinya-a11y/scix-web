@@ -37,6 +37,7 @@
 
 - [市場リサーチ｜市場ノート 速報と月号｜サイエンスエックス](https://www.scix.co.jp/research): 蓄電所（系統用蓄電池）の市場を数字で見るための入口。卸電気と需給調整市場の最新の数字を毎日出す速報と、前の月の数字を毎月1日にまとめる月号の2本。出典つき、CSV と PDF あり。
 - [市場ノート 速報｜需給調整市場・卸電気を毎日更新｜サイエンスエックス](https://www.scix.co.jp/research/flash): 需給調整市場（EPRX）と卸電気（JEPX）の最新の数字を、公表データを毎朝取り直して出す速報。今月1日からの毎日の動きを月号と同じ図で、7商品の応札倍率と平均落札価格、システムプライスと9エリアの平均価格と4時間の値差を、今月ここまで・最新の1日・前月（全日）の表で比べます。出典つき、CSV あり。
+- [CSV（見通し）](https://www.scix.co.jp/research/flash/balancing-outlook.csv)
 - [CSV（日ごとの平均と4時間の値差）](https://www.scix.co.jp/research/flash/jepx-daily.csv)
 - [蓄電所の市場ノート 2026年11月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-11): 蓄電所の市場ノート 2026年11月号。需給調整市場（EPRX）では、一次調整力（オンライン）は2026年9月（確報値）→2026年10月（速報値）で応札倍率124.3%→145.9%、平均落札価格3.42円→3.22円（円/kW・30分）でした。
 - [蓄電所の市場ノート 2026年10月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-10): 蓄電所の市場ノート 2026年10月号。需給調整市場（EPRX）では、一次調整力（オンライン）の応札倍率が2026年6月に106.8%と100%を超え、2026年9月は123.1%、平均落札価格は3.43円/kW・30分でした。
@@ -57,6 +58,7 @@
 
 - [Market Research | Daily Flash and Monthly Market Notes | ScienceX](https://www.scix.co.jp/en/research): Market research on Japan's grid-scale battery storage, in two products: a Daily Flash with the latest JEPX and EPRX figures, and monthly Market Notes on the previous month, out on the 1st. Sources cited.
 - [Daily Flash: Japan EPRX and JEPX figures | ScienceX](https://www.scix.co.jp/en/research/flash): Japan's latest EPRX balancing and JEPX wholesale figures, re-fetched every morning: daily charts from the 1st of the month in the same format as the monthly issue, plus tables for the month so far, the latest day and last month.
+- [CSV (outlook)](https://www.scix.co.jp/en/research/flash/balancing-outlook.csv)
 - [CSV (daily averages and 4-hour spreads)](https://www.scix.co.jp/en/research/flash/jepx-daily.csv)
 - [Battery Storage Market Notes, November 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-11): Battery Storage Market Notes, November 2026 issue. In the balancing market (EPRX), Primary reserve (online) went from September 2026 (final) to October…
 - [Battery Storage Market Notes, October 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-10): Battery Storage Market Notes, October 2026 issue. In the balancing market (EPRX), the bid ratio for Primary reserve (online) went above 100% in June…
