@@ -843,7 +843,7 @@ PROD_HINT = {"1-0": ("電気の乱れに10秒以内で応える力", "responds t
              "2-1": ("5分以内に応える力（周波数に合わせて）", "responds within 5 minutes, following frequency"),
              "2-2": ("5分以内に応える力（指令に合わせて）", "responds within 5 minutes, following dispatch"),
              "3-1": ("15分以内に応える力", "responds within 15 minutes"),
-             "3-2": ("45分以内に応える力（太陽光などの読み違いを埋める）", "responds within 45 minutes, covering solar and other forecast errors")}
+             "3-2": ("60分以内に応える力（太陽光などの読み違いを埋める）", "responds within 60 minutes, covering solar and other forecast errors")}
 SCSS = """
 #outlook .rp-body,#schedule .rp-body,#outlook .rp-table,#schedule .rp-table{max-width:1120px}
 #outlook h3,#schedule h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px}
@@ -1390,8 +1390,8 @@ def simple_sections(d, lang, figs, ver):
     p.append('<div id="accuracy"><p>%s</p>%s</div>' % (
         esc("見通しは、その管区のいまの水準と暦から機械で計算した値です。かっこの幅は、過去の試しで10回のうち約8回、実際の値が入った範囲です。" if J else
             "The outlook is calculated automatically from each area's current level and the calendar. The range in brackets is where the actual value fell about 8 times in 10 in past tests."),
-        ('<p class="md-note">%s %s</p>' % (esc("考え方は、海外の先行研究を日本に当てはめた解析と国内の公表データの数え直しから作り、毎月、出した見通しと実際の差で見直しています。" if J else
-                                                "The approach draws on overseas research applied to Japan and on re-counting Japanese public data, and it is reviewed every month against what actually happened."), lk))))
+        ('<p class="md-note">%s %s</p>' % (esc("考え方は、日本の市場の決まりと国内の公表データの数え直しから作り、海外の先行研究は日本のデータに当てて確かめています。毎月、出した見通しと実際の差で見直しています。" if J else
+                                                "The approach is built from Japan's market rules and a re-count of Japanese public data; overseas research was tested against the Japanese data. It is reviewed every month against what actually happened."), lk))))
     p.append('<p class="md-note">%s <a href="%s/%s" download>%s</a> ・ <a href="%s/%s" download>%s</a></p>' % (
         esc("見通しの数字の CSV:" if J else "Outlook CSV:"), base, OUTLOOK_CSV, esc("全国の日ごと" if J else "national, by day"), base, LONG_CSV, esc("管区ごとの日と週" if J else "by area, day and week")))
     p.append(src_note(o, ["eprx", "need", "calendar"], lang))
