@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+
+/* COLUMN 54（需給調整市場を統計で読む）だけの小さな足し */
+.article-body a.c54a{color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C}
+.c54go{font-size:.88em;background:var(--light-bg);border-left:3px solid var(--accent);padding:10px 16px;margin:0 0 26px;line-height:1.95;border-radius:0 6px 6px 0}
+.c54go b{color:var(--navy);font-weight:700}
+.c54words{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+.c54words dt{font-weight:700;color:var(--navy);white-space:nowrap}
+.c54words dd{margin:0}
+@media(max-width:600px){.c54words{grid-template-columns:1fr;gap:0}.c54words dd{margin:0 0 8px}}
+.c54note{font-size:.86em;color:var(--text-light);line-height:1.85}
+figure.c50fig figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50fig .c50top{margin-top:0}
+</style>
+<title>需給調整市場の買う量と「席」 — 募集量は決まりで決まり、席はエリアごとの上限｜サイエンスエックス</title>
+<meta name="description" content="需給調整市場の買う量（募集量）は決まりで決まり、一次は2024年4月の3,354MWから2026年10月の1,096MWへ減りました。蓄電池の入る席（一次オフライン枠）はエリアごとの上限で、東京・中部は夏から埋まり、関西・中国は空いたまま。エリアで値段が違う訳を読みます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/column-balancing-stats-quantity">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-balancing-stats-quantity">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-balancing-stats-quantity">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-balancing-stats-quantity">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-balancing-stats-quantity">
+<meta property="og:type" content="article">
+<meta property="og:title" content="需給調整市場の買う量と「席」 — 募集量は決まりで決まり、席はエリアごとの上限｜サイエンスエックス">
+<meta property="og:description" content="買う量（募集量）は決まりで決まり、一次は3,354MWから1,096MWへ階段で減りました。席はエリアごとの上限。エリアで値段が違う訳を図で読みます。">
+<meta property="og:url" content="https://www.scix.co.jp/column-balancing-stats-quantity">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="需給調整市場の買う量と「席」 — 募集量は決まりで決まり、席はエリアごとの上限｜サイエンスエックス">
+<meta name="twitter:description" content="買う量（募集量）は決まりで決まり、一次は3,354MWから1,096MWへ階段で減りました。席はエリアごとの上限。エリアで値段が違う訳を図で読みます。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-11-29">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "需給調整市場の買う量と「席」 — 募集量は決まりで決まり、席はエリアごとの上限｜サイエンスエックス",
+  "description": "需給調整市場の買う量（募集量）は決まりで決まり、一次は2024年4月の3,354MWから2026年10月の1,096MWへ減りました。蓄電池の入る席（一次オフライン枠）はエリアごとの上限で、東京・中部は夏から埋まり、関西・中国は空いたまま。エリアで値段が違う訳を読みます。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "中島 晋也",
+    "url": "https://www.scix.co.jp/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://www.scix.co.jp/column-balancing-stats-quantity",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 54",
+    "url": "https://www.scix.co.jp/column-balancing-stats"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://www.scix.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ナレッジ",
+      "item": "https://www.scix.co.jp/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EPRX（電力需給調整力取引所）と需給調整市場のガイド",
+      "item": "https://www.scix.co.jp/guide-balancing-market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "需給調整市場の買う量と「席」 — 募集量は決まりで決まり、席はエリアごとの上限",
+      "item": "https://www.scix.co.jp/column-balancing-stats-quantity"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/" style="color:#555555;text-decoration:none">ホーム</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge" style="color:#555555;text-decoration:none">ナレッジ</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge#cat-market" style="color:#555555;text-decoration:none">収益・市場</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/guide-balancing-market" style="color:#555555;text-decoration:none">EPRX（電力需給調整力取引所）と需給調整市場のガイド</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">需給調整市場の買う量と「席」 — 募集量は決まりで決まり、席はエリアごとの上限</span></nav>
+<div class="article-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 54-2</span>
+      <span class="header-tag">市場分析</span>
+      <time class="header-date" datetime="2026-11-29">2026.11.29</time>
+    </div>
+    <h1>需給調整市場の買う量と「席」<br>— 募集量は決まりで決まり、席はエリアごとの上限</h1>
+    <p class="header-desc">送配電は、値段がいくらでも、決まった量を買おうとします。その量はどう決まり、蓄電池が入る「席」はどこで埋まったのか。エリアで値段が違う訳まで、図で追います。</p>
+  </div>
+</div>
+<div class="article-body">
+<!-- scix-summary:begin -->
+<div class="sum3" data-scix-summary><div class="s3-t">3行で言うと</div><ol><li>買う量は「要る量の表 − 市場の外で確保する分」で決まり、2026年3月14日からは、市場で買うのは全ての商品で1σ分までです。</li><li>席（一次オフライン枠）はエリアごとの上限で、席がいっぱいだったコマは2026年11月に東京81%・中部96%、関西・中国は0%でした。</li><li>2026年11月に西の買う量が増えた時、席が空いていた関西は6.80円に戻り、いっぱいだった中部は1.87円のままでした。</li></ol></div>
+<!-- scix-summary:end -->
+<a target="_top" href="/knowledge" class="back-link">← ナレッジ一覧に戻る</a>
+<nav class="c50series" aria-label="COLUMN 54"><span class="lb">この連載は4本です</span><a target="_top" href="/column-balancing-stats">COLUMN 54 入口</a><span class="cur">54-2 買う量と席</span><a target="_top" href="/column-balancing-stats-bids">54-3 札と値段</a><a target="_top" href="/column-balancing-stats-daily">54-4 日々の動き</a></nav>
+<p>店で物を買う時、安ければ多めに買い、高ければ控えます。需給調整市場の買い手は、そうではありません。送配電の会社は、値段がいくらでも、前もって決めた量を買おうとします。</p>
+<p>だから、値段を読む前に、買う量がどう決まるかを知っておく必要があります。このページは、<a class="c54a" target="_top" href="/column-balancing-stats">入口のページ</a>の2番目と4番目の話を、図と表でくわしく見ます。数字は、取引所（EPRX）の公表値を当社が集計した物です（2024年4月〜2026年11月27日。10月は速報値、11月は27日まで）。</p>
+
+<h2 id="need">買う量は、どう決まるか</h2>
+<p><strong>買う量 ＝ 要る量（表）− 市場の外で確保する分</strong>です。値段は、この式のどこにも入っていません。</p>
+
+<h3>要る量の表</h3>
+<p>送配電は、周波数を保つのに要る量を、式で出します。取引所はこれを「調整力必要量」という表にして公表しています。月ごと・時刻ごとの値を、半年分まとめて出す表です。2026年度は、3月9日に4〜9月分、9月4日と9月16日に10〜3月分が出ました。</p>
+<p>表は、月の途中ではほとんど動きません。2026年3月14日から11月27日までに、買う量が段で動いたのは231回（エリア×日）。そのうち、表で説明が付くのは33回で、多くは月の初めでした。</p>
+
+<h3>市場で買うのは「ゆれの幅の1つ分」まで</h3>
+<p>要る量は、数秒ごとの電気のゆれの統計から決まります。ゆれの幅を σ（シグマ）と呼び、その3倍（3σ）まで備えるのが、もとの考え方でした。</p>
+<p>2026年3月14日からは、<strong>市場で買うのは、全ての商品で1σ分まで</strong>になりました。残り（3σ−1σ）は、市場に出ていない発電所の空き（余力）で確保します。市場で買えなかった分も、余力で確保する量に足されます。</p>
+<div class="warning-box">
+<strong>よくある思い違い</strong><br>
+「需給が苦しい日は、市場で3倍買う」と説明されることがありますが、決まりは違います。需給が苦しいコマ（翌々日の広域予備率が10%未満）でも、市場で買う上限は1σのままです。増えた分は余力に回ります。実際に、表だけで買う4つのエリア（北海道・北陸・四国・九州）では、苦しいコマも、買う量は表と同じでした。<br>
+逆に、三次②は、苦しいコマで表が替わり、買う量が約6割減りました（2026年3月14日〜8月で −61%、9〜11月で −56%）。
+</div>
+
+<h3>市場の外で確保する分</h3>
+<p>送配電は、揚水発電と前もって契約を結び（随意契約）、その分を買う量から引いています。2024年7月20日に中部で始まり、2026年度は東北・東京・中部・関西・中国の5エリアです。北海道・北陸・四国・九州には無く、この4エリアは毎コマ、表どおりに買いました。</p>
+<p>一次で見ると、買い方はこの2年で入れ替わりました。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead><tr><th>一次の「要る量」のうち</th><th>2024年度</th><th>2026年度（4月〜11月27日）</th></tr></thead>
+<tbody>
+<tr><td>市場で買えた</td><td>12〜20%</td><td class="em">38〜52%</td></tr>
+<tr><td>市場で買えなかった（余力で補う）</td><td>76〜86%</td><td>2〜24%</td></tr>
+<tr><td>初めから市場の外</td><td>0.4〜6.3%</td><td class="em">37〜51%</td></tr>
+</tbody></table></div>
+<div class="source">出典: 電力需給調整力取引所（EPRX）「調整力必要量」と取引結果を当社が集計（全国・月ごとの割合の幅）。分母は3σの要る量。2026年度の「初めから市場の外」のうち、決まりで余力に任せた分は、2026年3月14日の前の表を当てた推定です。</div>
+<p>2024年度は、要る量のほぼ全部を市場で買おうとして、8割前後が買えませんでした。2026年度は、半分近くを初めから市場の外に置き、残りを市場で買っています。</p>
+
+<h3>階段のように減った</h3>
+<figure class="c50fig" id="fig-q1" style="--fmin:600px"><figcaption class="c50top">図1　一次の買う量は、決まりが変わった日に、階段のように減りました（全国）</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="q1-t q1-d">
+<title id="q1-t">一次の買う量は、決まりが変わった日に、階段のように減りました（全国）</title>
+<desc id="q1-d">要る量の表: 24年4月 3366, 24年5月 3370, 24年6月 3345, 24年7月 3341, 24年8月 3332, 24年9月 3341, 24年10月 3346, 24年11月 3340, 24年12月 3333, 25年1月 3336, 25年2月 3365, 25年3月 3398, 25年4月 3255, 25年5月 2424, 25年6月 2390, 25年7月 2368, 25年8月 2363, 25年9月 2324, 25年10月 2325, 25年11月 2323, 25年12月 2330, 26年1月 2346, 26年2月 2360, 26年3月 2093, 26年4月 1860, 26年5月 1860, 26年6月 1858, 26年7月 1855, 26年8月 1857, 26年9月 1859, 26年10月 1534, 26年11月 1526 / 市場で買おうとした量: 24年4月 3354, 24年5月 3360, 24年6月 3332, 24年7月 3306, 24年8月 3258, 24年9月 3264, 24年10月 3283, 24年11月 3163, 24年12月 3124, 25年1月 3146, 25年2月 3169, 25年3月 3205, 25年4月 3066, 25年5月 2235, 25年6月 1988, 25年7月 1714, 25年8月 1549, 25年9月 1620, 25年10月 1560, 25年11月 1643, 25年12月 1598, 26年1月 1562, 26年2月 1537, 26年3月 1501, 26年4月 1598, 26年5月 1581, 26年6月 1388, 26年7月 1408, 26年8月 1508, 26年9月 1386, 26年10月 1096, 26年11月 1233</desc>
+<line x1="58.0" y1="354.0" x2="555.0" y2="354.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="358.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="264.3" x2="555.0" y2="264.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="268.8" font-size="12.5" fill="#666666" text-anchor="end">1000</text>
+<line x1="58.0" y1="174.6" x2="555.0" y2="174.6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="179.1" font-size="12.5" fill="#666666" text-anchor="end">2000</text>
+<line x1="58.0" y1="84.9" x2="555.0" y2="84.9" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="89.4" font-size="12.5" fill="#666666" text-anchor="end">3000</text>
+<text x="12" y="20" font-size="12.5" fill="#666666">MW</text>
+<text x="65.8" y="372.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">24年4月</text>
+<text x="159.0" y="372.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">24年10月</text>
+<text x="252.1" y="372.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">25年4月</text>
+<text x="345.3" y="372.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">25年10月</text>
+<text x="438.5" y="372.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">26年4月</text>
+<text x="531.7" y="372.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">26年10月</text>
+<path d="M65.8,52.0 L81.3,51.7 L96.8,53.9 L112.4,54.3 L127.9,55.1 L143.4,54.2 L159.0,53.9 L174.5,54.4 L190.0,55.0 L205.5,54.7 L221.1,52.1 L236.6,49.1 L252.1,62.0 L267.7,136.5 L283.2,139.5 L298.7,141.6 L314.3,142.0 L329.8,145.5 L345.3,145.5 L360.9,145.6 L376.4,144.9 L391.9,143.5 L407.5,142.3 L423.0,166.2 L438.5,187.1 L454.0,187.1 L469.6,187.3 L485.1,187.6 L500.6,187.4 L516.2,187.2 L531.7,216.3 L547.2,217.1" stroke="#666666" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<path d="M65.8,53.1 L81.3,52.6 L96.8,55.1 L112.4,57.4 L127.9,61.7 L143.4,61.2 L159.0,59.5 L174.5,70.2 L190.0,73.7 L205.5,71.7 L221.1,69.7 L236.6,66.5 L252.1,78.9 L267.7,153.5 L283.2,175.7 L298.7,200.2 L314.3,215.1 L329.8,208.7 L345.3,214.0 L360.9,206.6 L376.4,210.6 L391.9,213.9 L407.5,216.1 L423.0,219.4 L438.5,210.6 L454.0,212.2 L469.6,229.5 L485.1,227.7 L500.6,218.7 L516.2,229.7 L531.7,255.7 L547.2,243.4" stroke="#1F2A48" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="563.0" y="221.1" font-size="12.5" fill="#666666" font-weight="700">要る量の表</text>
+<text x="563.0" y="247.4" font-size="12.5" fill="#1F2A48" font-weight="700">市場で買おうとした量</text>
+<line x1="257.6" y1="36.0" x2="257.6" y2="354.0" stroke="#B03A2E" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="257.6" y="31.0" font-size="11.5" fill="#B03A2E" text-anchor="middle">2025年4月26日</text>
+<line x1="422.2" y1="36.0" x2="422.2" y2="354.0" stroke="#B03A2E" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="422.2" y="31.0" font-size="11.5" fill="#B03A2E" text-anchor="end">2026年3月14日</text>
+<line x1="523.9" y1="36.0" x2="523.9" y2="354.0" stroke="#B03A2E" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="523.9" y="31.0" font-size="11.5" fill="#B03A2E" text-anchor="start">10月1日</text>
+</svg></div><figcaption>出典: 電力需給調整力取引所（EPRX）の「調整力必要量」と取引結果を当社が集計（一次・全国・コマ平均の MW・2024年4月〜2026年11月27日）。2本の線の差は、揚水の随意契約など市場の外で確保する分。10月は速報、11月は27日まで。</figcaption></figure>
+<p>一次の買う量は、2024年4月の 3,354MW から、2026年10月の 1,096MW に減りました。減りの 89% は、決まりを変えた日の段です。大きい段は3つあります。</p>
+<ul>
+<li><strong>2025年4月26日</strong>：変換所の融通 600MW を、備えから引くようにした（約 −1,000MW）。</li>
+<li><strong>2026年3月14日</strong>：市場で買うのは1σ分までにした。</li>
+<li><strong>2026年10月1日</strong>：東の一次の式を見直した。大きな発電機が止まって周波数が下がると、需要も自然に減ります。その分を備えから引いたので、東の3エリア（北海道・東北・東京）の表は合わせて 332MW 減りました。</li>
+</ul>
+<p>電気の使われ方が変わって減ったのではありません。買い方の決まりを変えた日に、その分だけ減りました。買う量の決まり15件のうち14件が、適用の日（前後1日）に段で動いています。</p>
+
+<h3>月の途中の段は、揚水が止まる日・戻る日</h3>
+<p>随意契約の揚水が点検で止まると、その分を引けなくなり、市場で買う量が増えます。関西の一次の買う量は、2026年11月2〜5日に 159MW から 267MW に増えました。関西の送配電が、36日前の9月29日に図で予告していたとおりです。</p>
+<p>買う量が増えたり減ったりする日は、天気や需要よりも、<strong>決まりの変更と、揚水の点検の予定</strong>で決まっていました。</p>
+<p class="c54go"><b>市場レポートでは</b> → 速報の「<a class="c54a" target="_top" href="/research/flash#e3">商品ごとの応札倍率</a>」は 札 ÷ 買う量 です。倍率が1日で大きく動いた時は、札が増減したのか、買う量が動いたのかを分けて見ます。決まっている予定は、月報の「これからの日程」と、<a class="c54a" target="_top" href="/column-balancing-stats-daily#schedule">日々の動き「決まっている予定」</a>に。</p>
+
+<!-- scix-guide: 立場別の導線と用語集（2026-11-29） -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0 0 8px">いま売りに出ている案件を見るなら、<a target="_top" href="https://dealroom.scix.co.jp/" style="color:#1F2A48;font-weight:600" data-cta="mid" data-cta-target="market">蓄電所マーケット</a>へ（登録なしで見られます）。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せています。価格と資料は無料登録のあとです。買い方の順番は <a target="_top" href="/transfer" style="color:#1F2A48;font-weight:600">案件を買う</a> に。</p>
+  <p style="margin:0;font-size:13px;color:#555555">この記事の用語: <a target="_top" href="/glossary#term-需給調整市場" style="color:#1F2A48">需給調整市場</a> ・ <a target="_top" href="/glossary#term-EPRX電力需給調整力取引所" style="color:#1F2A48">EPRX</a> ・ <a target="_top" href="/glossary#term-一次調整力" style="color:#1F2A48">一次調整力</a> ・ <a target="_top" href="/glossary#term-募集量の1σ化" style="color:#1F2A48">募集量の1σ化</a> ・ <a target="_top" href="/glossary#term-一般送配電事業者" style="color:#1F2A48">一般送配電事業者</a> ／ <a target="_top" href="/glossary" style="color:#1F2A48">用語集</a></p>
+</aside>
+
+<h2 id="seat">席は、エリアごとの上限</h2>
+<p>「席」は、一次調整力のうち、動いた記録をあとから出せばよい枠（一次調整力のオフライン枠）です。専用の通信線を引かずに一次に入れるのは、決まりの上で、この席だけです。入れるのは 1MW以上10MW未満の蓄電池などで、10MW以上は専用線でつなぐ決まりです。</p>
+
+<h3>席の量は、蓄電池の数では決まらない</h3>
+<p>席の量は、ふだんの需要のゆれの統計で決まります。2026年3月14日に、ゆれの幅の3つ分から1つ分になり、全国で 1,201MW から 507MW になりました。その後は、月ごとに数%しか動いていません。蓄電池が増えても、席は増えません。</p>
+<p>席に入った札は、2026年2月の 101MW から、11月の 487MW に増えました。</p>
+
+<h3>エリアごとの席の量を、落札は超えない</h3>
+<p>席の量は、エリアごとに決まっています（2026年11月の平均で、東京 89MW・中部 78MW・関西 91MW・中国 74MW・九州 62MW）。そのエリアにある席の電源の落札は、この量をほぼ超えませんでした。2026年3月14日から11月27日の 111,888（エリア×コマ）のうち、1MW より多く超えたのは20コマだけです。</p>
+<p>つまり、席の量は<strong>エリアごとの上限</strong>として働いています。あるエリアの札が席の量を超えると、落札が席の量に届き、残りの札は通りません。これを「席がいっぱい」と呼ぶことにします。</p>
+
+<figure class="c50fig" id="fig-q2" style="--fmin:600px"><figcaption class="c50top">図2　東京・中部・九州は、夏から席がいっぱいのコマが増えました。関西・中国は一度も埋まっていません</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="q2-t q2-d">
+<title id="q2-t">東京・中部・九州は、夏から席がいっぱいのコマが増えました。関西・中国は一度も埋まっていません</title>
+<desc id="q2-d">東京: 4月 0, 5月 0, 6月 15, 7月 35, 8月 41, 9月 83, 10月 71, 11月 81 / 中部: 4月 0, 5月 0, 6月 1, 7月 27, 8月 60, 9月 28, 10月 82, 11月 96 / 九州: 4月 0, 5月 0, 6月 0, 7月 10, 8月 23, 9月 33, 10月 56, 11月 56 / 東北: 4月 0, 5月 0, 6月 0, 7月 0, 8月 2, 9月 9, 10月 9, 11月 10 / 関西・中国（0%）: 4月 0, 5月 0, 6月 0, 7月 0, 8月 0, 9月 0, 10月 0, 11月 0</desc>
+<line x1="58.0" y1="334.0" x2="570.0" y2="334.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="338.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="260.5" x2="570.0" y2="260.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="265.0" font-size="12.5" fill="#666666" text-anchor="end">25</text>
+<line x1="58.0" y1="187.0" x2="570.0" y2="187.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="191.5" font-size="12.5" fill="#666666" text-anchor="end">50</text>
+<line x1="58.0" y1="113.5" x2="570.0" y2="113.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="118.0" font-size="12.5" fill="#666666" text-anchor="end">75</text>
+<line x1="58.0" y1="40.0" x2="570.0" y2="40.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="44.5" font-size="12.5" fill="#666666" text-anchor="end">100</text>
+<text x="12" y="20" font-size="12.5" fill="#666666">%</text>
+<text x="90.0" y="352.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">4月</text>
+<text x="154.0" y="352.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">5月</text>
+<text x="218.0" y="352.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">6月</text>
+<text x="282.0" y="352.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">7月</text>
+<text x="346.0" y="352.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">8月</text>
+<text x="410.0" y="352.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">9月</text>
+<text x="474.0" y="352.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">10月</text>
+<text x="538.0" y="352.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">11月</text>
+<path d="M90.0,334.0 L154.0,332.6 L218.0,288.5 L282.0,229.7 L346.0,212.5 L410.0,90.2 L474.0,124.6 L538.0,96.3" stroke="#1F2A48" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="334.0" r="3" fill="#1F2A48"/>
+<circle cx="154.0" cy="332.6" r="3" fill="#1F2A48"/>
+<circle cx="218.0" cy="288.5" r="3" fill="#1F2A48"/>
+<circle cx="282.0" cy="229.7" r="3" fill="#1F2A48"/>
+<circle cx="346.0" cy="212.5" r="3" fill="#1F2A48"/>
+<circle cx="410.0" cy="90.2" r="3" fill="#1F2A48"/>
+<circle cx="474.0" cy="124.6" r="3" fill="#1F2A48"/>
+<circle cx="538.0" cy="96.3" r="3" fill="#1F2A48"/>
+<path d="M90.0,334.0 L154.0,334.0 L218.0,330.5 L282.0,253.6 L346.0,158.4 L410.0,252.1 L474.0,91.8 L538.0,50.9" stroke="#C49A3C" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="334.0" r="3" fill="#C49A3C"/>
+<circle cx="154.0" cy="334.0" r="3" fill="#C49A3C"/>
+<circle cx="218.0" cy="330.5" r="3" fill="#C49A3C"/>
+<circle cx="282.0" cy="253.6" r="3" fill="#C49A3C"/>
+<circle cx="346.0" cy="158.4" r="3" fill="#C49A3C"/>
+<circle cx="410.0" cy="252.1" r="3" fill="#C49A3C"/>
+<circle cx="474.0" cy="91.8" r="3" fill="#C49A3C"/>
+<circle cx="538.0" cy="50.9" r="3" fill="#C49A3C"/>
+<path d="M90.0,334.0 L154.0,334.0 L218.0,333.2 L282.0,305.0 L346.0,267.2 L410.0,237.4 L474.0,168.8 L538.0,169.1" stroke="#4599c6" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="334.0" r="3" fill="#4599c6"/>
+<circle cx="154.0" cy="334.0" r="3" fill="#4599c6"/>
+<circle cx="218.0" cy="333.2" r="3" fill="#4599c6"/>
+<circle cx="282.0" cy="305.0" r="3" fill="#4599c6"/>
+<circle cx="346.0" cy="267.2" r="3" fill="#4599c6"/>
+<circle cx="410.0" cy="237.4" r="3" fill="#4599c6"/>
+<circle cx="474.0" cy="168.8" r="3" fill="#4599c6"/>
+<circle cx="538.0" cy="169.1" r="3" fill="#4599c6"/>
+<path d="M90.0,334.0 L154.0,334.0 L218.0,334.0 L282.0,334.0 L346.0,328.3 L410.0,307.7 L474.0,307.7 L538.0,303.6" stroke="#1A7A4C" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="334.0" r="3" fill="#1A7A4C"/>
+<circle cx="154.0" cy="334.0" r="3" fill="#1A7A4C"/>
+<circle cx="218.0" cy="334.0" r="3" fill="#1A7A4C"/>
+<circle cx="282.0" cy="334.0" r="3" fill="#1A7A4C"/>
+<circle cx="346.0" cy="328.3" r="3" fill="#1A7A4C"/>
+<circle cx="410.0" cy="307.7" r="3" fill="#1A7A4C"/>
+<circle cx="474.0" cy="307.7" r="3" fill="#1A7A4C"/>
+<circle cx="538.0" cy="303.6" r="3" fill="#1A7A4C"/>
+<path d="M90.0,334.0 L154.0,334.0 L218.0,334.0 L282.0,334.0 L346.0,334.0 L410.0,334.0 L474.0,334.0 L538.0,334.0" stroke="#666666" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<circle cx="90.0" cy="334.0" r="3" fill="#666666"/>
+<circle cx="154.0" cy="334.0" r="3" fill="#666666"/>
+<circle cx="218.0" cy="334.0" r="3" fill="#666666"/>
+<circle cx="282.0" cy="334.0" r="3" fill="#666666"/>
+<circle cx="346.0" cy="334.0" r="3" fill="#666666"/>
+<circle cx="410.0" cy="334.0" r="3" fill="#666666"/>
+<circle cx="474.0" cy="334.0" r="3" fill="#666666"/>
+<circle cx="538.0" cy="334.0" r="3" fill="#666666"/>
+<text x="578.0" y="54.9" font-size="12.5" fill="#C49A3C" font-weight="700">中部 96%</text>
+<text x="578.0" y="100.3" font-size="12.5" fill="#1F2A48" font-weight="700">東京 81%</text>
+<text x="578.0" y="173.1" font-size="12.5" fill="#4599c6" font-weight="700">九州 56%</text>
+<text x="578.0" y="307.6" font-size="12.5" fill="#1A7A4C" font-weight="700">東北 10%</text>
+<text x="578.0" y="338.0" font-size="12.5" fill="#666666" font-weight="700">関西・中国（0%）</text>
+</svg></div><figcaption>出典: 電力需給調整力取引所（EPRX）の取引結果を当社が集計（2026年4月〜11月27日）。席がいっぱいのコマ＝そのエリアにある席の電源の落札が、そのエリアの席の量（一次オフライン枠の募集量）− 1MW 以上になった30分。月ごとの、コマの割合。10月は速報、11月は27日まで。</figcaption></figure>
+<div class="table-wrap"><table class="comparison-table">
+<thead><tr><th>2026年</th><th>東京</th><th>中部</th><th>九州</th><th>東北</th><th>関西・中国</th></tr></thead>
+<tbody>
+<tr><td>4月</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr>
+<tr><td>5月</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr>
+<tr><td>6月</td><td>15%</td><td>1%</td><td>0%</td><td>0%</td><td>0%</td></tr>
+<tr><td>7月</td><td>35%</td><td>27%</td><td>10%</td><td>0%</td><td>0%</td></tr>
+<tr><td>8月</td><td>41%</td><td>60%</td><td>23%</td><td>2%</td><td>0%</td></tr>
+<tr><td>9月</td><td class="em">83%</td><td>28%</td><td>33%</td><td>9%</td><td>0%</td></tr>
+<tr><td>10月（速報）</td><td>71%</td><td class="em">82%</td><td>56%</td><td>9%</td><td>0%</td></tr>
+<tr><td>11月（27日まで）</td><td class="em">81%</td><td class="em">96%</td><td>56%</td><td>10%</td><td>0%</td></tr>
+</tbody></table></div>
+<div class="source">出典: 電力需給調整力取引所（EPRX）の取引結果を当社が集計。席がいっぱいだったコマの割合（そのエリアにある席の電源の落札が、席の量 − 1MW 以上になった30分の割合）。北陸・四国・北海道も 0% です。</div>
+
+<h3>席がいっぱいになるだけでは、値段は下がらなかった</h3>
+<p>ここは、思い違いをしやすい所です。席がいっぱいになったエリアから値段が下がった、とは言えませんでした。</p>
+<ul>
+<li>東京は、2026年9月にコマの 83% で席がいっぱいでしたが、席の値段は上限の 0.86倍のままでした。</li>
+<li>関西は、席が一度もいっぱいになっていません。それでも席の値段は、4月の上限の 0.87倍から、10月の 0.21倍まで下がりました。中部（0.97倍 → 0.21倍）と同じ下がり方です。</li>
+</ul>
+<p>値段が下がったきっかけは、席が入っている範囲（東・西）の一次の札が、買う量に届いた事でした。くわしくは<a class="c54a" target="_top" href="/column-balancing-stats-bids#fall">札と値段「値段はどう下がったか」</a>に書いています。</p>
+
+<h3>席の量が効いたのは、値段が戻る時だった</h3>
+<p>2026年11月、西の買う量が増えました（関西の揚水の点検）。この時、席が空いていたエリアは値段が戻り、いっぱいだったエリアは戻りませんでした。</p>
+<figure class="c50fig" id="fig-q3" style="--fmin:600px"><figcaption class="c50top">図3　2026年11月の席の値段は、席が空いていたエリアで高く、いっぱいだったエリアで低くなりました</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="q3-t q3-d">
+<title id="q3-t">2026年11月の席の値段は、席が空いていたエリアで高く、いっぱいだったエリアで低くなりました</title>
+<desc id="q3-d">関西 6.80 (0%) / 北陸 6.56 (0%) / 北海道 5.42 (0%) / 中国 4.76 (0%) / 四国 4.22 (0%) / 東北 3.37 (10%) / 中部 1.87 (96%) / 九州 1.80 (56%) / 東京 1.17 (81%)</desc>
+<line x1="58.0" y1="326.0" x2="696.0" y2="326.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="330.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="259.0" x2="696.0" y2="259.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="263.5" font-size="12.5" fill="#666666" text-anchor="end">2</text>
+<line x1="58.0" y1="192.0" x2="696.0" y2="192.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="196.5" font-size="12.5" fill="#666666" text-anchor="end">4</text>
+<line x1="58.0" y1="125.0" x2="696.0" y2="125.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="129.5" font-size="12.5" fill="#666666" text-anchor="end">6</text>
+<line x1="58.0" y1="58.0" x2="696.0" y2="58.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="62.5" font-size="12.5" fill="#666666" text-anchor="end">8</text>
+<text x="12" y="20" font-size="12.5" fill="#666666">円/kW・30分</text>
+<rect x="72.2" y="98.2" width="42.5" height="227.8" fill="#1F2A48" rx="2"/>
+<text x="93.4" y="92.2" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">6.80</text>
+<rect x="143.1" y="106.3" width="42.5" height="219.7" fill="#1F2A48" rx="2"/>
+<text x="164.3" y="100.3" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">6.56</text>
+<rect x="214.0" y="144.6" width="42.5" height="181.4" fill="#1F2A48" rx="2"/>
+<text x="235.2" y="138.6" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">5.42</text>
+<rect x="284.8" y="166.4" width="42.5" height="159.6" fill="#1F2A48" rx="2"/>
+<text x="306.1" y="160.4" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">4.76</text>
+<rect x="355.7" y="184.6" width="42.5" height="141.4" fill="#1F2A48" rx="2"/>
+<text x="377.0" y="178.6" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">4.22</text>
+<rect x="426.6" y="213.1" width="42.5" height="112.9" fill="#1F2A48" rx="2"/>
+<text x="447.9" y="207.1" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">3.37</text>
+<rect x="497.5" y="263.4" width="42.5" height="62.6" fill="#C49A3C" rx="2"/>
+<text x="518.8" y="257.4" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">1.87</text>
+<rect x="568.4" y="265.8" width="42.5" height="60.2" fill="#C49A3C" rx="2"/>
+<text x="589.7" y="259.8" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">1.80</text>
+<rect x="639.3" y="286.7" width="42.5" height="39.3" fill="#C49A3C" rx="2"/>
+<text x="660.6" y="280.7" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">1.17</text>
+<text x="93.4" y="344.0" font-size="13" fill="#1F2A48" text-anchor="middle">関西</text>
+<text x="164.3" y="344.0" font-size="13" fill="#1F2A48" text-anchor="middle">北陸</text>
+<text x="235.2" y="344.0" font-size="13" fill="#1F2A48" text-anchor="middle">北海道</text>
+<text x="306.1" y="344.0" font-size="13" fill="#1F2A48" text-anchor="middle">中国</text>
+<text x="377.0" y="344.0" font-size="13" fill="#1F2A48" text-anchor="middle">四国</text>
+<text x="447.9" y="344.0" font-size="13" fill="#1F2A48" text-anchor="middle">東北</text>
+<text x="518.8" y="344.0" font-size="13" fill="#1F2A48" text-anchor="middle">中部</text>
+<text x="589.7" y="344.0" font-size="13" fill="#1F2A48" text-anchor="middle">九州</text>
+<text x="660.6" y="344.0" font-size="13" fill="#1F2A48" text-anchor="middle">東京</text>
+<text x="93.4" y="362.0" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<text x="164.3" y="362.0" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<text x="235.2" y="362.0" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<text x="306.1" y="362.0" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<text x="377.0" y="362.0" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<text x="447.9" y="362.0" font-size="12" fill="#666666" text-anchor="middle">10%</text>
+<text x="518.8" y="362.0" font-size="12" fill="#666666" text-anchor="middle">96%</text>
+<text x="589.7" y="362.0" font-size="12" fill="#666666" text-anchor="middle">56%</text>
+<text x="660.6" y="362.0" font-size="12" fill="#666666" text-anchor="middle">81%</text>
+<text x="58.0" y="380.0" font-size="11.5" fill="#666666" text-anchor="start">下の数字＝席がいっぱいだったコマの割合</text>
+<rect x="208.0" y="24.0" width="12" height="12" fill="#1F2A48" rx="2"/>
+<text x="225.0" y="34.0" font-size="12" fill="#1F2A48">席がいっぱいのコマが5割未満</text>
+<rect x="422.0" y="24.0" width="12" height="12" fill="#C49A3C" rx="2"/>
+<text x="439.0" y="34.0" font-size="12" fill="#1F2A48">席がいっぱいのコマが5割以上</text>
+</svg></div><figcaption>出典: 電力需給調整力取引所（EPRX）の取引結果を当社が集計（2026年11月1日〜27日・速報・そのエリアにある電源の席の落札の値段・落札量で重み付け）。北海道は、ほかのエリアと別の範囲で買われます。</figcaption></figure>
+<div class="table-wrap"><table class="comparison-table">
+<thead><tr><th>西のエリア</th><th>席の値段 10月</th><th>席の値段 11月</th><th>11月に席がいっぱいだったコマ</th></tr></thead>
+<tbody>
+<tr><td>関西</td><td>2.08円</td><td class="em">6.80円</td><td>0%</td></tr>
+<tr><td>北陸</td><td>3.01円</td><td class="em">6.56円</td><td>0%</td></tr>
+<tr><td>中国</td><td>1.71円</td><td class="em">4.76円</td><td>0%</td></tr>
+<tr><td>四国</td><td>1.62円</td><td class="em">4.22円</td><td>0%</td></tr>
+<tr><td>中部</td><td>2.08円</td><td>1.87円</td><td>96%</td></tr>
+<tr><td>九州</td><td>1.38円</td><td>1.80円</td><td>56%</td></tr>
+</tbody></table></div>
+<div class="source">出典: 電力需給調整力取引所（EPRX）の取引結果を当社が集計（そのエリアにある電源の席の落札の値段・円/kW・30分・落札量で重み付け）。10月は速報値、11月は27日まで。</div>
+<p>東も同じ向きです。11月の席の値段は、東北（席がいっぱいだったコマ 10%）が 3.37円、東京（81%）が 1.17円でした。</p>
+<p class="c54note">COLUMN 47（<a class="c54a" target="_top" href="/column-balancing-saturation-supply">蓄電池はいつ・どこに来るか</a>）は、2026年8月までの数字で、席の空き具合を「不足率」（買う側で数えた、買えなかった量の割合）で見ました。このページは、その後のデータ（2026年11月まで）で見ると、という続きです。数え方も、電源のあるエリアごとの落札に替えています。数え方が違うので、割合はそのままでは並べられません。</p>
+<p class="c54go"><b>市場レポートでは</b> → 速報の「<a class="c54a" target="_top" href="/research/flash#e5">エリアごとの値段の幅</a>」と「<a class="c54a" target="_top" href="/research/flash#e6">札が落ちやすい管区と時間</a>」（管区＝エリア）。同じ一次でも、エリアで値段と通りやすさが違う訳は、席の埋まり方と、次の節の連系線です。</p>
+
+<h2 id="area">エリアで値段が違う訳と、連系線</h2>
+<p>一次は、エリアごとではなく、<strong>3つの範囲</strong>でまとめて買います。北海道／東（東北・東京）／西（中部〜九州）です。同じ範囲の中なら、ほかのエリアの札も買われます。</p>
+<p>ただし、条件があります。エリアをまたいで買えるのは、エリアをつなぐ送電線（連系線）に残った枠の中だけです。枠は、卸の取引（スポット）が先に使い、残った分が待機に回ります（2026年3月14日から）。枠が0のコマは、同じ範囲の中でも、隣の札を買えません。</p>
+<figure class="c50fig" id="fig-q4" style="--fmin:600px"><figcaption class="c50top">図4　足りないエリアの隣に売れ残りがあっても、連系線の枠が0なら買えません</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="q4-t q4-d">
+<title id="q4-t">足りないエリアの隣に売れ残りがあっても、連系線の枠が0なら買えません</title>
+<desc id="q4-d">東京が足りず、東北に売れ残り 87.7% / 関西が足りず、四国に売れ残り 100.0% / 中国が足りず、九州に売れ残り 70.1% / 東北が足りず、東京に売れ残り 1.1%</desc>
+<text x="300.0" y="22.0" font-size="12" fill="#666666" text-anchor="start">枠が0だったコマの割合</text>
+<text x="288.0" y="63.0" font-size="12.5" fill="#1F2A48" text-anchor="end">東京が足りず、東北に売れ残り</text>
+<rect x="300" y="46" width="350" height="26" fill="#EEEEEE" rx="2"/>
+<rect x="300" y="46" width="306.9" height="26" fill="#B03A2E" rx="2"/>
+<text x="658.0" y="64.0" font-size="13" fill="#1F2A48" text-anchor="start" font-weight="700">87.7%</text>
+<text x="288.0" y="109.0" font-size="12.5" fill="#1F2A48" text-anchor="end">関西が足りず、四国に売れ残り</text>
+<rect x="300" y="92" width="350" height="26" fill="#EEEEEE" rx="2"/>
+<rect x="300" y="92" width="350.0" height="26" fill="#B03A2E" rx="2"/>
+<text x="658.0" y="110.0" font-size="13" fill="#1F2A48" text-anchor="start" font-weight="700">100%</text>
+<text x="288.0" y="155.0" font-size="12.5" fill="#1F2A48" text-anchor="end">中国が足りず、九州に売れ残り</text>
+<rect x="300" y="138" width="350" height="26" fill="#EEEEEE" rx="2"/>
+<rect x="300" y="138" width="245.3" height="26" fill="#B03A2E" rx="2"/>
+<text x="658.0" y="156.0" font-size="13" fill="#1F2A48" text-anchor="start" font-weight="700">70.1%</text>
+<text x="288.0" y="201.0" font-size="12.5" fill="#1F2A48" text-anchor="end">東北が足りず、東京に売れ残り</text>
+<rect x="300" y="184" width="350" height="26" fill="#EEEEEE" rx="2"/>
+<rect x="300" y="184" width="3.9" height="26" fill="#1A7A4C" rx="2"/>
+<text x="658.0" y="202.0" font-size="13" fill="#1F2A48" text-anchor="start" font-weight="700">1.1%</text>
+</svg></div><figcaption>出典: 電力需給調整力取引所（EPRX）の「連系線確保量」（複合市場）と取引結果を当社が集計（2026年3月14日〜11月27日・30分コマ）。</figcaption></figure>
+<p>関西が足りず、隣に売れ残りがあったコマは、100% で連系線の枠が0でした。東京（東北に売れ残り）は 88%、中国（九州に売れ残り）は 70% です。逆に、東北が足りず東京に売れ残りがあったコマは、99% で枠が空いていました。東北の不足は、連系線のせいではありません。</p>
+<p>商品によって、買える範囲も違います。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead><tr><th>商品</th><th>どこの札を買えるか</th></tr></thead>
+<tbody>
+<tr><td>一次</td><td>3つの範囲（北海道／東北・東京／中部〜九州）の中。連系線の枠の中で</td></tr>
+<tr><td>二次①</td><td>そのエリアの中の札だけ（連系線は使わない）</td></tr>
+<tr><td>二次②・三次①・三次②・複合</td><td>連系線の枠の中で、ほかのエリアの札も買える</td></tr>
+</tbody></table></div>
+<p>二次①は、エリアの中でしか買えないので、足りないエリアと余るエリアが並びます。2026年4〜11月に買えなかった量の割合は、関西 84%・北陸 64%・東北 52%・東京 30% でした。</p>
+
+<h3>まだ分からない事</h3>
+<ul>
+<li>範囲の中で、どの送配電が、どのエリアの席の電源を買うかの決まりの文は、見つかっていません。</li>
+<li>2026年11月に、中部の安い札が全部は通らず、関西・中国の高い札が通った訳のうち、中部の席がいっぱいだった分と、連系線の枠で切れた分は、数字では分けられません。</li>
+<li>随意契約の対象の発電機と、日ごとに引いた量は、公表されていません。</li>
+</ul>
+
+<h2 id="sources">出どころ</h2>
+<ul class="source-list">
+<li>電力需給調整力取引所（EPRX）取引実績（取引結果の速報値・確報値、連系線確保量。受渡 2024年4月1日〜2026年11月27日）を当社が集計 <a href="https://www.eprx.or.jp/information/results.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/results.php</a></li>
+<li>電力需給調整力取引所（EPRX）「調整力必要量」（要る量の表。2026年3月9日・9月4日・9月16日 公表の版ほか） <a href="https://www.eprx.or.jp/information/requirements_table.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/requirements_table.php</a></li>
+<li>電力広域的運営推進機関 需給調整市場検討小委員会 第60回 資料3 p.73（市場で買うのは1σ分まで・買えなかった分は余力へ） <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf</a></li>
+<li>同 第62回 資料3 p.21（2026年7月31日・席に入れる蓄電池の大きさ） <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_03.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_03.pdf</a></li>
+<li>同 第62回 資料4 p.32（2026年7月31日・東の一次の見直し） <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf</a></li>
+<li>資源エネルギー庁 制度検討作業部会 第110回 資料4 p.6（2026年1月23日・席の量を1σに） <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf</a></li>
+<li>関西の送配電のお知らせ（2026年9月29日・揚水の随意契約に伴う募集量の推移の図）、取引所のお知らせ（買う量の決まり15件）</li>
+</ul>
+<!-- scix-faq:begin -->
+<section class="scix-faq" data-scix-faq id="faq">
+<h2>よくある質問</h2>
+<div class="faq-item"><h3 class="faq-q">需給調整市場の買う量（募集量）は、どう決まりますか？</h3><p class="faq-a">買う量は「要る量の表 − 市場の外で確保する分」です。要る量は周波数を保つための式で決まり、取引所が「調整力必要量」として半年分ずつ公表します。そこから、揚水発電の随意契約など市場の外で確保する分を引きます。2026年3月14日からは、市場で買うのは全ての商品で1σ分までです。値段は、この式に入っていません。</p></div>
+<div class="faq-item"><h3 class="faq-q">需給が苦しい日は、市場で多く買うのですか？</h3><p class="faq-a">いいえ。需給が苦しいコマ（翌々日の広域予備率が10%未満）でも、市場で買う上限は1σのままです。増えた分は、市場に出ていない発電所の空き（余力）で確保する決まりです。三次②は逆に、苦しいコマで表が替わり、買う量が約6割減りました（2026年3月14日〜8月で −61%）。</p></div>
+<div class="faq-item"><h3 class="faq-q">一次オフライン枠（席）は、どのエリアで埋まっていますか？</h3><p class="faq-a">2026年11月（27日まで）に席がいっぱいだったコマの割合は、中部96%・東京81%・九州56%・東北10%で、関西・中国・北陸・四国・北海道は0%でした。そのエリアにある席の電源の落札が、席の量 − 1MW 以上になった30分を数えた値です（電力需給調整力取引所の取引結果を当社が集計）。</p></div>
+</section>
+<!-- scix-faq:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">このテーマの全体像: <a target="_top" href="/guide-balancing-market" style="color:#1F2A48;font-weight:700">EPRX（電力需給調整力取引所）と需給調整市場のガイド →</a></p>
+<!-- scix-cluster:end -->
+<div class="author-box">
+  <div class="ab-label">この記事の監修</div>
+  <div><span class="ab-name"><a href="/company" target="_top" rel="author">中島 晋也</a></span>（サイエンスエックス株式会社 代表取締役・工学博士）</div>
+  <p style="margin:6px 0 0">系統用蓄電池発電所の開発・売買・技術デューデリジェンスを手がける。本コラムは、実案件の組成と評価の実務に基づいて執筆・監修しています。</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝蓄電所マーケット、副＝市場レポートの速報（それぞれ行き先の中身を明記） -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">数字の読み方が分かったら、いま売りに出ている案件を</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">案件名・県と市区町村・規模・電力の手続きの段・写真まで、登録なしで見られます。載せているのは接続検討の回答が出た案件だけです。</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://dealroom.scix.co.jp/" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">蓄電所マーケットで案件を見る →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">蓄電所マーケットの案件一覧が開きます。登録なしで見られます。価格と資料は無料登録のあとです。</p>
+  </div>
+
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <a target="_top" href="/research/flash" style="color:#1F2A48;font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px solid #C49A3C;padding-bottom:2px">毎日の数字は、市場レポートの速報へ →</a>
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:10px 0 0">需給調整市場と卸電気の、今月1日からの日ごとの数字を、毎朝更新しています。月のまとめは「蓄電所の市場ノート」（月報）にあります。</p>
+  </div>
+</div>
+
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">この話題に近い入口</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="/en" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">海外の投資家の方へ<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">English page →</span></a><a target="_top" href="/for/major" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">大手事業者・電力・商社の方へ<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">特別高圧と高圧 →</span></a><a target="_top" href="/for/sme" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">事業会社の方へ（高圧1件から）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">1件から買う →</span></a></div>
+  <p style="margin:14px 0 0;font-size:13px;line-height:2.1;color:#555555">今ある案件を見る（登録なし）：<a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage" style="color:#1F2A48;font-weight:700">特別高圧</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/high-voltage" style="color:#1F2A48;font-weight:700">高圧</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/pref/hokkaido" style="color:#1F2A48;font-weight:700">北海道エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/tohoku" style="color:#1F2A48;font-weight:700">東北エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/tokyo" style="color:#1F2A48;font-weight:700">東京エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/chubu" style="color:#1F2A48;font-weight:700">中部エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/hokuriku" style="color:#1F2A48;font-weight:700">北陸エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/kansai" style="color:#1F2A48;font-weight:700">関西エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/chugoku" style="color:#1F2A48;font-weight:700">中国エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/shikoku" style="color:#1F2A48;font-weight:700">四国エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/kyushu" style="color:#1F2A48;font-weight:700">九州エリア</a></p>
+  <p style="margin:10px 0 0;font-size:13px;line-height:2.1;color:#555555">市場の数字：<a target="_top" href="/research/data" style="color:#1F2A48;font-weight:700">蓄電所の市場データ</a>・<a target="_top" href="/research" style="color:#1F2A48;font-weight:700">蓄電所の市場ノート</a></p>
+  <p style="margin:18px 0 0;text-align:center"><a target="_top" href="https://dealroom.scix.co.jp/register" onclick="window.gtag&&gtag('event','dr2_register_click',{target:'column_end'})" style="display:inline-block;background:#1F2A48;color:#fff;font-weight:700;font-size:14px;padding:13px 30px;text-decoration:none">蓄電所マーケットに無料登録 →</a></p>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — Wix HTML embed用 self-contained -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+<div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans JP',sans-serif">
+  <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">関連記事</div>
+  <a target="_top" href="/column-balancing-stats" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">需給調整市場の値段は、なぜ動くのか — 統計で読む7つの要点 →</a>
+  <a target="_top" href="/column-balancing-stats-bids" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">需給調整市場の札と値段 — 売り手は2種類、上限は19.51→15→10円 →</a>
+  <a target="_top" href="/column-balancing-stats-daily" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">需給調整市場の日々の動きと、市場レポートの読み方 — 前の日・曜日・天気・予定 →</a>
+</div>
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX サイエンスエックス株式会社"
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">サイエンスエックス株式会社</div>
+        〒103-0016 東京都中央区日本橋小網町8-2<br>
+        BIZMARKS日本橋茅場町<br>
+        TEL: <a href="tel:0366913484">03-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
+        <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
+        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
+        <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
+        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
+        <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
+        <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
+        <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
+        <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
+        <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
+        <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
+        <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
+        <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
