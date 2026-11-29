@@ -42,7 +42,7 @@
  "column-balancing-stats-bids.html": [
   "売り手は2種類で、大手の火力の札の目安は「卸で売れたはずの儲け＋0.33円＋手数料」。一次の火力の札は1.9〜3.3円のままでした。",
   "一次・二次①・複合の上限価格は19.51円から15円（2026年3月14日）、10円（9月1日）へ下がり、席の蓄電池の値段は4月の12.25円から10月の2.69円になりました。",
-  "席の値段は、範囲の一次の札が買う量に届かない間は上限価格の8割前後のままで、西は6月、東は10月に、札が買う量を超えた後に下がりました。"
+  "席の値段は、範囲の一次の札が買う量より少ない間は上限価格の8割前後のままで、西は6月、東は10月に、札が買う量を超えた後に下がりました。"
  ],
  "column-balancing-stats-daily.html": [
   "蓄電池の札は前の日を引きずり、値段の水準は前の日の近くに来やすい物でした。上がるか下がるかは、ほとんど読めません。",
@@ -50,7 +50,7 @@
   "大きな段は、始まる4日〜約2か月前に公開の資料に出ていて、市場レポートの見通しは、直近の水準を土台に、幅で読みます。"
  ],
  "column-balancing-stats-quantity.html": [
-  "買う量は「要る量の表 − 市場の外で確保する分」で決まり、2026年3月14日からは、三次②を除く全ての商品で、市場で買うのは、ふだんのゆれの分（1σ）までです。",
+  "買う量は「要る量の表 − 市場の外で確保する分」で決まり、2026年3月14日からは、三次②を除く全ての商品で、ふだんのゆれに備える分を市場で買うのは、ゆれの幅の1つ分（1σ）までです。",
   "席（一次オフライン枠）の数はエリアごとに決まっていて、席がいっぱいだったコマは2026年11月に東京81%・中部96%、関西・中国は0%でした。",
   "2026年11月に西の買う量が増えた時、席が空いていた関西は6.80円に戻り、いっぱいだった中部は1.87円のままでした。"
  ],
@@ -368,6 +368,26 @@
   "Procurement volume did not fall to one third: required volume is 0.55, the volume actually put to the market is 0.62, and the combined product is essentially flat at 0.97.",
   "The shortfall rate of the batteries-only frame went from 67.9% in April–June to 53% in August, so it is still half open, and only Tokyo is 80% full.",
   "In Kyushu the price fell to ¥4.9 in August with the cap still at ¥15, and in areas where bidding has grown the price has begun to be set by bids rather than by the cap."
+ ],
+ "en/column-balancing-stats-bids.html": [
+  "There are two kinds of bidders. For large thermal plants, the guide price of a bid is “the profit it could have made selling wholesale + ¥0.33 + fees”, and thermal bids for Primary Reserve stayed at ¥1.9–3.3.",
+  "The price cap for Primary Reserve, Secondary Reserve 1 and the combined product came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September), and the battery price in the seats went from ¥12.25 in April to ¥2.69 in October.",
+  "While Primary bids in the region fell short of the volume sought, the seat price stayed at around 80% of the price cap; it fell after bids came to exceed the volume sought, in the West in June and in the East in October."
+ ],
+ "en/column-balancing-stats-daily.html": [
+  "Battery bids carried over from the previous day, and the price level tended to land near the previous day's. Whether it would rise or fall could hardly be read.",
+  "On weekends and public holidays, wholesale prices and thermal and pumped-hydro bids fall, while battery bids hardly change by weekday. The weather reached the volume sought for Tertiary Reserve 2 and thermal and pumped-hydro bids.",
+  "The big steps appeared in public papers 4 days to about 2 months before they took effect; read the outlook in our market reports as a range, built on the most recent level."
+ ],
+ "en/column-balancing-stats-quantity.html": [
+  "The volume sought is “the required-volume table − what is secured outside the market”; from 14 March 2026, for every product except Tertiary Reserve 2, the market buys only up to the ordinary fluctuation (1σ).",
+  "The number of seats (the offline quota of Primary Reserve) is set area by area; in November 2026 seats were full in 81% of slots in Tokyo and 96% in Chubu, and 0% in Kansai and Chugoku.",
+  "When the volume sought in the West rose in November 2026, Kansai, where seats were open, went back up to ¥6.80, while Chubu, where they were full, stayed at ¥1.87."
+ ],
+ "en/column-balancing-stats.html": [
+  "Income is “the price of accepted bids × the share accepted”; for the seats, the nationwide average went from ¥18.14 × 94% in February 2026 to ¥2.69 × 65% in October.",
+  "The volume sought is set by rules, regardless of price; for Primary Reserve (total including seats) it fell from 3,354 MW in April 2024 to 1,096 MW in October 2026, like a staircase, on the days the rules changed.",
+  "There are two kinds of bidders, thermal and pumped hydro, and batteries, and day-to-day rises and falls can hardly be read. The big turning points appeared in public papers 4 days to about 2 months before they took effect."
  ],
  "en/column-bess-insurance.html": [
   "Solar's \"movables + business interruption\" package does not carry over: movables comprehensive policies explicitly exclude generation facilities of 500kW or more.",

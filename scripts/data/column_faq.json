@@ -85,7 +85,7 @@
  ],
  "column-balancing-stats-quantity.html": [
   {
-   "a": "市場で買う量は「要る量の表 − 市場の外で確保する分」です。要る量は、電気のゆれに備えるための式で決まり、取引所が「調整力必要量」として半年分ずつ公表します。そこから、揚水発電の随意契約など市場の外で確保する分を引きます。2026年3月14日からは、三次②を除く全ての商品で、ふだんのゆれの分（1σ）までを市場で買い、残りは市場の外で確保します。値段は、この式に入っていません。",
+   "a": "市場で買う量は「要る量の表 − 市場の外で確保する分」です。要る量は、電気のゆれに備えるための式で決まり、取引所が「調整力必要量」として半年分ずつ公表します。そこから、揚水発電の随意契約など市場の外で確保する分を引きます。2026年3月14日からは、三次②を除く全ての商品で、ふだんのゆれに備える分は、ゆれの幅の1つ分（1σ）までを市場で買い、それを超える分は市場の外で確保します（一次のうち、いちばん大きな発電機が止まった時の備えは、今も市場で買います）。値段は、この式に入っていません。",
    "q": "需給調整市場の買う量（募集量）は、どう決まりますか？"
   },
   {
@@ -519,6 +519,62 @@
   {
    "a": "For primary, secondary ① and the combined product the cap went from ¥19.51 to ¥15/ΔkW·30min from the 14 March 2026 delivery, and to ¥10 from the 1 September delivery. ¥7.21 is shown as the next step, but with no date set (it is conditional). The trigger is \"if no improvement is seen in the state of competition in the market,\" judged on the record 1, 2, 3 and 6 months and so on after day-ahead trading started. The same documents also say procurement volume will be increased once sufficient competition is confirmed.",
    "q": "What is the balancing market price cap now, and is ¥7.21 next?"
+  }
+ ],
+ "en/column-balancing-stats-bids.html": [
+  {
+   "a": "Five products, all except Tertiary Reserve 2, have a price cap. For Primary Reserve, Secondary Reserve 1 and the combined product it came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September 2026). Secondary Reserve 2 and Tertiary Reserve 1 stay at ¥7.21, and Tertiary Reserve 2 has no price cap. The unit is ¥ per kW per 30 minutes. The government's report of 24 November 2026 says the shape of the balancing market will be “examined further”.",
+   "q": "What is the price cap in Japan's balancing market?"
+  },
+  {
+   "a": "For large thermal and pumped-hydro plants, the guide price of a bid is “the profit it could have made selling wholesale (the opportunity cost) + ¥0.33 + fees”. It is set by the gap between the wholesale price and the fuel cost, not by the wholesale price itself. When fuel goes up, wholesale prices and costs go up together. From April to November 2026, wholesale prices rose from ¥14.8 to ¥29.2/kWh, yet thermal bids for Primary Reserve stayed at ¥2.15–3.10.",
+   "q": "Why do thermal bids stay at ¥2–3 even when wholesale prices rise?"
+  },
+  {
+   "a": "In the West (Chubu to Kyushu), Primary Reserve bids increased in June 2026 and came to exceed the volume sought (bids ÷ volume sought went from 0.91 to 1.28). In the East (Tohoku and Tokyo), the volume sought was cut on 1 October and bids came to exceed it (from 0.86 to 1.45). Until then the seat price stayed at around 80% of the price cap; afterwards, bids first began to go unaccepted, and then the price fell.",
+   "q": "Why did the seat price fall first in the West?"
+  }
+ ],
+ "en/column-balancing-stats-daily.html": [
+  {
+   "a": "Whether it will rise or fall can hardly be read. The price level tended to land near the previous day's, but a forecast of “the same as the previous day” did well only in a period with steps from rule changes (18 September to 27 November 2026), and did not do well in July and August, when there were no steps. The big moves came on days when the rules on the volume sought or the price cap changed.",
+   "q": "Can you forecast tomorrow's price in Japan's balancing market?"
+  },
+  {
+   "a": "It depends on the product. For Tertiary Reserve 2, the volume sought changes with the sky, and the most was bought on days when solar output was middling. Heat reaches thermal and pumped-hydro bids through wholesale prices. No sign of the weather reaching battery bids was found in April–August 2026. Of the day-to-day rises and falls within the same month, the share the weather explained through wholesale prices and demand was 5–8%.",
+   "q": "Does the weather affect prices in Japan's balancing market?"
+  },
+  {
+   "a": "In past cases they appeared in public papers 4 days to about 2 months (69 days) before they took effect. The ¥10 price cap (1 September 2026) was proposed 49 days before; the review of Primary Reserve's formula for eastern Japan (1 October) was decided 62 days before; and the increase in Kansai's volume sought (from 4 November) was announced in a chart 36 days before. They appear in OCCTO's subcommittee, the government's working groups, the monitoring commission's expert meetings, the exchange's notices and the grid companies' notices.",
+   "q": "How far in advance are changes to the volume sought or the price cap known?"
+  }
+ ],
+ "en/column-balancing-stats-quantity.html": [
+  {
+   "a": "The volume bought in the market is “the required-volume table − what is secured outside the market”. The required volume is set by a formula for covering fluctuations in electricity, and the exchange publishes it, half a year at a time, as the “Required balancing capacity”. From that, what is secured outside the market, such as negotiated contracts with pumped-hydro plants, is subtracted. From 14 March 2026, for every product except Tertiary Reserve 2, the market buys up to the ordinary fluctuation (1σ), and the rest is secured outside the market. Price does not enter this formula.",
+   "q": "How is the volume sought (procurement volume) in Japan's balancing market decided?"
+  },
+  {
+   "a": "No. Even in slots where the margin is small (a cross-regional reserve margin below 10% for the day after next), the volume bought in the market does not increase. The rule is that the extra is secured from the spare capacity of plants not offered in the market. Tertiary Reserve 2 goes the other way: in those slots its table switches, and the volume sought fell by about 60% (−61% from 14 March to August 2026).",
+   "q": "On days when the power supply margin is small, does the market buy more?"
+  },
+  {
+   "a": "In November 2026 (to the 27th), the share of slots with seats full was 96% in Chubu, 81% in Tokyo, 56% in Kyushu and 10% in Tohoku, and 0% in Kansai, Chugoku, Hokuriku, Shikoku and Hokkaido. It counts the 30-minute slots in which awards to seat resources located in the area reached the number of seats minus 1 MW or more (ScienceX tally of trading results from the Electric Power Reserve Exchange).",
+   "q": "In which areas is the offline quota of Primary Reserve (the seats) full?"
+  }
+ ],
+ "en/column-balancing-stats.html": [
+  {
+   "a": "The prices of the bids that bidders submit. Each accepted bid is paid at the price it named (only the part above the price cap is brought down to the cap). The buyers, the grid companies, set only the volume and do not set a price. Income is “the price of accepted bids × the share accepted”.",
+   "q": "What sets prices in Japan's balancing market?"
+  },
+  {
+   "a": "It fell at the same time as two things happened. ① The price cap for Primary Reserve came down from ¥19.51 to ¥15 and then ¥10. ② In the Primary Reserve regions that contain the seats, bids came to exceed the volume sought (the West, Chubu to Kyushu, in June; the East, Tohoku and Tokyo, in October). How much each contributed cannot be separated. The nationwide average for the seats went from ¥18.14 × 94% in February 2026 to ¥2.69 × 65% in October.",
+   "q": "Why did the price of the battery seats (the offline quota of Primary Reserve) fall in 2026?"
+  },
+  {
+   "a": "This page explains what happened in the past and does not give future prices. Daily prices tended to land near the previous day's, but whether they would rise or fall could hardly be read. What can be known in advance are the days when the rules on the volume sought or the price cap change. The five big turning points we checked appeared in public papers 4 days to about 2 months before they took effect.",
+   "q": "Can you tell future prices in Japan's balancing market?"
   }
  ],
  "en/column-bess-insurance.html": [
