@@ -35,8 +35,8 @@
 
 ### 日本語
 
-- [市場リサーチ｜市場ノート 速報と月号｜サイエンスエックス](https://www.scix.co.jp/research): 蓄電所（系統用蓄電池）の市場を数字で見るための入口。卸電気と需給調整市場の最新の数字を毎日出す速報と、前の月の数字を毎月1日にまとめる月号の2本。出典つき、CSV と PDF あり。
-- [市場ノート 速報｜需給調整市場・卸電気を毎日更新｜サイエンスエックス](https://www.scix.co.jp/research/flash): 需給調整市場（EPRX）と卸電気（JEPX）の最新の数字を、公表データを毎朝取り直して出す速報。今月1日からの毎日の動きを月号と同じ図で、7商品の応札倍率と平均落札価格、システムプライスと9エリアの平均価格と4時間の値差を、今月ここまで・最新の1日・前月（全日）の表で比べます。出典つき、CSV あり。
+- [市場リサーチ｜市場ノート 見通しと月号｜サイエンスエックス](https://www.scix.co.jp/research): 蓄電所（系統用蓄電池）の市場を数字で見るための入口。需給調整市場の管区ごとの見通しと、卸電気・需給調整市場の最新の数字を毎朝出す「市場ノート 見通し」と、前の月の数字を毎月1日にまとめる月号の2本。出典つき、CSV と PDF あり。
+- [需給調整市場の見通しと価格推移（管区ごと・落札価格・応札倍率）｜JEPXエリア価格も毎日更新｜サイエンスエックス](https://www.scix.co.jp/research/flash): 需給調整市場（EPRX）の商品ごと・管区ごとの、あすとこれから1〜4週間の落札価格の見通し（過去の試しで幅が当たっている物だけ）と、取引実績（速報値）の7商品の平均落札価格・応札倍率、卸電気（JEPX）のエリア価格と4時間の値差を、公表データから毎朝更新。出典つき、CSV あり。
 - [見通し（全国・あす）](https://www.scix.co.jp/research/flash/balancing-outlook.csv)
 - [見通し（全国と管区ごと・あすと週）](https://www.scix.co.jp/research/flash/balancing-outlook-long.csv)
 - [見通しの幅に入った割合（過去の試し）](https://www.scix.co.jp/research/flash/balancing-outlook-long-accuracy.csv)
@@ -60,8 +60,8 @@
 
 ### English
 
-- [Market Research | Daily Flash and Monthly Market Notes | ScienceX](https://www.scix.co.jp/en/research): Market research on Japan's grid-scale battery storage, in two products: a Daily Flash with the latest JEPX and EPRX figures, and monthly Market Notes on the previous month, out on the 1st. Sources cited.
-- [Daily Flash: Japan EPRX and JEPX figures | ScienceX](https://www.scix.co.jp/en/research/flash): Japan's latest EPRX balancing and JEPX wholesale figures, re-fetched every morning: daily charts from the 1st of the month in the same format as the monthly issue, plus tables for the month so far, the latest day and last month.
+- [Market Research | Daily Outlook and Monthly Market Notes | ScienceX](https://www.scix.co.jp/en/research): Market research on Japan's grid-scale battery storage, in two products: a Daily Outlook with the EPRX outlook by area and the latest JEPX and EPRX figures, and monthly Market Notes on the previous month, out on the 1st. Sources cited.
+- [Japan Balancing Market Outlook by Area and Daily EPRX/JEPX Figures | ScienceX](https://www.scix.co.jp/en/research/flash): Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and the next 1–4 weeks (only where past ranges held), plus daily EPRX and JEPX figures re-fetched every morning. Sources and CSV included.
 - [outlook (national, tomorrow)](https://www.scix.co.jp/en/research/flash/balancing-outlook.csv)
 - [outlook (national and by area, tomorrow and weeks)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long.csv)
 - [share of actual values inside the outlook range (past tests)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long-accuracy.csv)
@@ -230,7 +230,7 @@
 - [需給調整市場の値段は、なぜ動くのか — 統計で読む7つの要点｜サイエンスエックス](https://www.scix.co.jp/column-balancing-stats): 需給調整市場の値段・買う量・札を、取引所（EPRX）の公表値と国の資料で2024年4月〜2026年11月27日まで数え直しました。受け取りは「通った札の値段×通った割合」。買う量はルールで決まり、売り手は2種類。電力の専門でない方に向けた、7つの要点です。
 - [需給調整市場の買う量と「席」 — 募集量はルールで決まり、席の数はエリアごとに決まる｜サイエンスエックス](https://www.scix.co.jp/column-balancing-stats-quantity): 需給調整市場の買う量（募集量）はルールで決まり、一次は2024年4月の3,354MWから2026年10月の1,096MWへ減りました。蓄電池の入る席（一次オフライン枠）は数がエリアごとに決まり、東京・中部は夏から埋まり、関西・中国は空いたまま。エリア差の訳を読みます。
 - [需給調整市場の札と値段 — 売り手は2種類、上限価格は19.51→15→10円｜サイエンスエックス](https://www.scix.co.jp/column-balancing-stats-bids): 需給調整市場の売り手は、火力・揚水と蓄電池の2種類です。火力の札は2〜3円前後のまま、蓄電池の席の値段は、上限価格が19.51→15→10円と下がる中で段で下がり、2026年10月は2.69円でした。西は6月、東は10月に札が買う量を超えた後の流れを読みます。
-- [需給調整市場の日々の動きと、市場レポートの読み方 — 前の日・曜日・天気・予定｜サイエンスエックス](https://www.scix.co.jp/column-balancing-stats-daily): 需給調整市場の日々の値段は、前の日の近くに来やすく、上がるか下がるかはほとんど読めません。大きく動いたのは、ルールが変わった日でした。曜日・休日、天気と三次②、前もって公表される予定まで、速報と月報の早見表つきで、見通しの読み方をまとめます。
+- [需給調整市場の日々の動きと、市場レポートの読み方 — 前の日・曜日・天気・予定｜サイエンスエックス](https://www.scix.co.jp/column-balancing-stats-daily): 需給調整市場の日々の値段は、前の日の近くに来やすく、上がるか下がるかはほとんど読めません。大きく動いたのは、ルールが変わった日でした。曜日・休日、天気と三次②、前もって公表される予定まで、市場ノート 見通しと月報の早見表つきで、見通しの読み方をまとめます。
 - [海外の研究を日本の需給調整市場に当てると — 11の型のうち、そのまま成り立った型は0｜サイエンスエックス](https://www.scix.co.jp/column-balancing-stats-abroad): 海外の研究と公表資料の11の型を、日本の需給調整市場の公表データ（2024年4月〜2026年11月27日）に当てました。そのまま成り立った型は無く、日本側の予想の当たり2・半分5・当たらない2・試せない2。台湾・英国・ドイツの例と日本との違いも、出どころ付きで。
 - [蓄電池の、そもそも — なぜ日本に蓄電池が要るのか。18の素朴な疑問に、一行で答える｜サイエンスエックス](https://www.scix.co.jp/column-somosomo): 電気は貯められない。昔は回る機械のおまけで調整できていたが、そのおまけが消えていく。だから蓄電池。なぜ10秒か、原発が増えたらどうなるか、揚水ではだめか、どこに置いても同じか。18の素朴な疑問に、一行で答える入口。
 - [周波数を保つ「おまけ」と調整力の値段 — 昔は蓄電池がなくても回っていたよね｜蓄電池の、そもそも｜サイエンスエックス](https://www.scix.co.jp/column-somosomo-2): 回っていました。火力・水力・原子力は大きな機械が回って発電し、周波数や電圧を保つ働きが「おまけ」で付いてきたからです。おまけに値段がついたのは2016年度、市場になったのは2021年4月、5つの商品が揃ったのは2024年4月です。
@@ -408,7 +408,7 @@
 - [辅助服务市场的价格为什么会变动 — 用统计读懂的7个要点｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats): 本公司用交易所（EPRX）的公开数值与日本政府资料，把辅助服务市场2024年4月〜2026年11月27日的价格、采购量与报价重新清点了一遍。收入＝“中标价格×中标比例”。采购量由规则决定，卖方有2种。写给非电力专业读者的7个要点。
 - [辅助服务市场的采购量与“座位” — 募集量由规则决定，座位数按分区决定｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-quantity): 辅助服务市场的采购量（募集量）由规则决定，一次调频从2024年4月的3,354MW减到2026年10月的1,096MW。储能进入的座位（一次调频离线类别）数量按分区决定，东京・中部从夏天起被填满，关西・中国地区一直空着。解读各分区差异的原因。
 - [辅助服务市场的报价与价格 — 卖方有2种，上限价格19.51→15→10日元｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-bids): 辅助服务市场的卖方有火电・抽水蓄能与储能2种。火电的报价一直在2〜3日元左右；在上限价格19.51→15→10日元下调的过程中，储能座位的价格分阶段下降，2026年10月为2.69日元。解读西在6月、东在10月报价超过采购量之后的过程。
-- [辅助服务市场的每日走势与市场报告的读法 — 前一天・星期・天气・日程｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-daily): 辅助服务市场每天的价格容易落在前一天附近，涨还是跌几乎无法预判。大幅变动发生在规则改变的那天。从星期・节假日、天气与三次备用②，到事先公布的日程，附速报与月报的速查表，归纳展望的读法。
+- [辅助服务市场的每日走势与市场报告的读法 — 前一天・星期・天气・日程｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-daily): 辅助服务市场每天的价格容易落在前一天附近，涨还是跌几乎无法预判。大幅变动发生在规则改变的那天。从星期・节假日、天气与三次备用②，到事先公布的日程，附每日展望与月报的速查表，归纳展望的读法。
 - [用日本的辅助服务市场验证海外研究 — 11个模式中原样成立的为0｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-abroad): 把海外研究与公开资料中已知的11个模式，拿来与日本辅助服务市场的公开数据（2024年4月〜2026年11月27日）对照、验证。没有一个模式原样成立：日本侧的预测命中2・部分命中5・未命中2・无法检验2。附出处，归纳台湾・英国・德国的例子，以及与日本的不同。
 - [储能的根本 — 日本为什么需要储能。18个朴素的疑问，一行作答｜ScienceX](https://www.scix.co.jp/zh-column-somosomo): 电存不住。过去靠旋转机械的附带能力来调节，而这份附带能力正在消失，所以需要储能。为什么是10秒？核电增加了会怎样？只用抽蓄不行吗？放在哪里都一样吗？18个朴素的疑问，一行作答的入口。
 - [保持频率的“附带功能”与调整力的价格 — 过去没有储能，不也转得好好的吗｜储能的根本｜ScienceX](https://www.scix.co.jp/zh-column-somosomo-2): 转得动。因为火电·水电·核电都是靠大机械旋转发电，维持频率和电压的能力是“附带”送来的。这份附带能力开始有价格是2016年度，变成市场是2021年4月，5个商品配齐是2024年4月。
