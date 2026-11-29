@@ -88,6 +88,9 @@ CSS = """
 OCSS = """
 #outlook .rp-body,#drivers .rp-body,#accuracy .rp-body,#outlook .rp-table,#drivers .rp-table,#accuracy .rp-table{max-width:1120px}
 #outlook h3,#drivers h3,#accuracy h3{font-size:1.05rem;color:var(--navy);margin:26px 0 8px}
+.fl-obox{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.fl-ohint{display:none;font-size:.78rem;color:var(--text-3);text-align:center;margin:0 0 4px}
+@media(max-width:700px){.fl-ohint{display:block}.rp-fig .fl-obox img{width:var(--mw);max-width:none}}
 """   # 見通しの節がある日だけ足す（無い日は前と同じ頁）
 
 
@@ -699,6 +702,7 @@ def market_inputs(root=ROOT):
 # 入力は latest.json の outlook（bin/market_flash.py が旗の後ろで入れる・無ければ今の頁のまま）。文は決まった型で、数字は入力のまま（LLM を使わない）。
 OFIG_NAMES = ["o1", "o2", "o3", "o4"]          # 見通しの図（あれば・節A〜C の中で 図1〜 を先に数える）
 OUTLOOK_CSV = "balancing-outlook.csv"
+OFIG_MINW = {"o1": 640, "o2": 640, "o3": 560, "o4": 560}   # 狭い画面で図を縮める下限の幅（px）
 KN, KN_EN = "/column-balancing-stats", "/en/column-balancing-stats"    # ナレッジ「需給調整市場を統計で読む」（入口）
 OCODES = ["1-0", "1-1", "2-1", "2-2", "3-1", "3-2", "4-0"]
 AREA_ORDER = ["1-0", "1-1", "3-2", "2-1", "2-2", "3-1", "4-0"]          # エリアの表は一次オンライン・一次オフライン・三次②を先に
@@ -738,6 +742,12 @@ EVENT_EN = [("need-3-2-", "The tertiary reserve 2 requirement table (by forecast
             ("ltda-register", "Long-Term Decarbonization Auction (FY2026 round): registration of expected capacity"),
             ("ltda-bid", "Long-Term Decarbonization Auction (FY2026 round): bidding window")]
 EVENT_KIND_EN = {"rule": "Rule change", "need": "Requirement table change", "cap": "Price cap change", "auction": "Auction schedule", "other": "Scheduled item"}
+
+
+def label_en(t, k=None):
+    """材料の英語の名前: 見通しの計算が出す label_en → 無ければ辞書（KEY_EN）→ どちらにも無ければ None（日英とも出さない）。"""
+    k = k or (t or {}).get("key")
+    return ((t or {}).get("label_en") or KEY_EN.get(k)) if k else None
 
 
 def _mean(xs):
@@ -810,6 +820,18 @@ def src_note(o, keys, lang):
                                              "。当社集計。" if lang == "ja" else ". Aggregated by ScienceX.")
 
 
+KN_ROOT = ROOT          # ナレッジの頁の有無を見る所（試験で替える）
+
+
+def kl(lang, page, frag, text):
+    """ナレッジへのリンク。行き先の頁（日本語は日本語・英語は英語の .html）がリポジトリにある時だけ <a>、無ければ ""（文ごと出さない）。
+    ナレッジは別の PR で入るので、入った次の朝の焼きで自動でリンクが出る（月報の「この号の数字の読み方」と同じ考え）。"""
+    path = kn(lang, page)
+    if not os.path.isfile(os.path.join(KN_ROOT, path.lstrip("/") + ".html")):
+        return ""
+    return '<a href="%s">%s</a>' % (kn(lang, page, frag), esc(text))
+
+
 def kn(lang, page="", frag=""):
     return "%s%s%s" % (KN if lang == "ja" else KN_EN, ("-" + page) if page else "", ("#" + frag) if frag else "")
 
@@ -870,8 +892,10 @@ def outlook_sections(d, lang, figs, ver, no):
             return ""
         no[0] += 1
         lab = ("図%d　%s" if J else "Figure %d  %s") % (no[0], cap)
-        return '<figure class="rp-fig"><img src="%s/%s.svg?v=%s"%s alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>' % (
-            base, name, ver, svg_dims(figs[(lang, name)]), esc(lab), esc(lab))
+        # 狭い画面では図を縮めきらず、図の入れ物の中で横にずらして見る（頁そのものは横にはみ出さない）。見通しの図だけ（今の11枚は変えない）
+        return ('<figure class="rp-fig"><p class="fl-ohint">%s</p><div class="fl-obox" style="--mw:%dpx"><img src="%s/%s.svg?v=%s"%s alt="%s" loading="lazy"></div>'
+                '<figcaption>%s</figcaption></figure>') % (esc("← 横にスクロールできます →" if J else "← Scroll sideways →"), OFIG_MINW.get(name, 560),
+                                                         base, name, ver, svg_dims(figs[(lang, name)]), esc(lab), esc(lab))
 
     tm = (have and dl[have[0]]["fcst"][0]["date"]) or None
     t7 = dl[have[0]]["fcst"][-1]["date"]
@@ -880,12 +904,16 @@ def outlook_sections(d, lang, figs, ver, no):
         lead = ("%sから%sまでの7日間の、需給調整市場の商品ごとの平均落札価格と募集量（送配電会社が市場で買おうとする量）の見通しです。"
                 "土台は直近の水準で、決まっている予定（休日・必要量の表の変わり目など）のうち、過去のデータで試して効いた物だけを足し引きしています。"
                 "幅は、過去に同じやり方で出した時の外れから作った、10回のうち8回が入る幅です（図の濃い帯は、半分ほどが入る幅）。" % (dw(tm, "ja"), dw(t7, "ja")))
-        more = '<p class="md-note">見通しの読み方は <a href="%s">ナレッジ「需給調整市場を統計で読む」</a>（<a href="%s">見通しの作り方</a>）にまとめています。</p>' % (kn(lang), kn(lang, "daily", "outlook"))
+        a_, b_ = kl(lang, "", "", "ナレッジ「需給調整市場を統計で読む」"), kl(lang, "daily", "outlook", "見通しの作り方")
+        more = ('<p class="md-note">見通しの読み方は %s%s にまとめています。</p>' % (a_, "（%s）" % b_ if b_ else "")) if a_ else \
+               ('<p class="md-note">見通しの作り方は %s にまとめています。</p>' % b_) if b_ else ""
     else:
         lead = ("An outlook for the 7 days from %s to %s: the average winning price and the requested volume (the amount grid operators plan to buy in the market) for each balancing product. "
                 "The base is the recent level; scheduled factors (holidays, changes in the requirement table and so on) are added only where they improved past tests. "
                 "The range is built from past errors of the same method and holds 8 in 10 outcomes (the darker band in the chart holds about half)." % (dw(tm, "en"), dw(t7, "en")))
-        more = '<p class="md-note">How to read it: <a href="%s">Knowledge: reading the balancing market with statistics</a> (<a href="%s">how the outlook is made</a>).</p>' % (kn(lang), kn(lang, "daily", "outlook"))
+        a_, b_ = kl(lang, "", "", "Knowledge: reading the balancing market with statistics"), kl(lang, "daily", "outlook", "how the outlook is made")
+        more = ('<p class="md-note">How to read it: %s%s.</p>' % (a_, " (%s)" % b_ if b_ else "")) if a_ else \
+               ('<p class="md-note">How the outlook is made: %s.</p>' % b_) if b_ else ""
     parts_a = ["<p>%s</p>" % esc(lead), more]
     parts_a.append(fig("o1", ("需給調整市場の商品ごとの平均落札価格: 直近28日の実績と向こう7日の見通し（%s・薄い帯は80%%の幅、濃い帯は50%%の幅、縦の破線は今日、灰の帯は土日・祝日）" % U) if J else
                         "Average winning price by balancing product: last 28 days and the 7-day outlook (%s; light band = 80%% range, dark band = 50%% range, dashed line = today, grey = weekends and holidays)" % U))
@@ -916,6 +944,14 @@ def outlook_sections(d, lang, figs, ver, no):
     parts_a.append('<p class="md-note">%s</p>' % esc(
         "値段は%s（落札量で重みを付けた日の平均・全国）。募集量は1日のコマ平均・全国（MW）。見通しは、その日までに公表されたデータだけから作った値です。" % U if J else
         "Prices in %s (daily average weighted by awarded volume, national). Requested volume is the daily average over slots, national (MW). The outlook uses only data published up to today." % U))
+    notes = []
+    for c in have:                                     # 幅が当てになりにくい商品の注（見通しの計算の method.band_note）
+        m = dl[c].get("method") or {}
+        if m.get("band_note"):
+            notes.append(("%s: %s" % (pn(c), m["band_note"])) if J else
+                         "%s: %s" % (pn(c), m.get("band_note_en") or "in past tests, the range for this product has been less reliable than for the others."))
+    if notes:
+        parts_a.append('<ul class="md-note">%s</ul>' % "".join("<li>%s</li>" % esc(n) for n in notes))
     # この7日に効く材料
     used, known = [], []
     tested = o.get("tested") or []
@@ -924,7 +960,7 @@ def outlook_sections(d, lang, figs, ver, no):
         for y, keys, unit in (("price", m.get("adj") or [], "円" if J else " yen"), ("req", m.get("req_adj") or [], "MW" if J else " MW")):
             for k in keys:
                 t = next((t for t in tested if t.get("code") == c and t.get("y") == y and t.get("key") == k), None)
-                if not t or k not in KEY_EN:
+                if not t or not label_en(t, k):
                     continue
                 nb = t.get("numbers") or {}
                 num = ""
@@ -933,7 +969,7 @@ def outlook_sections(d, lang, figs, ver, no):
                     num = ("（過去のデータで試すと、外れが平均 %s%s → %s%s）" % (format(nb["base_avg"], ",.%df" % nd), unit, format(nb["cand_avg"], ",.%df" % nd), unit)) if J else \
                           (" (in past tests, the average error went from %s%s to %s%s)" % (format(nb["base_avg"], ",.%df" % nd), unit, format(nb["cand_avg"], ",.%df" % nd), unit))
                 used.append(("%sの%s: 「%s」の分を足し引きしています%s。" % (pn(c), "値段" if y == "price" else "募集量", t["label"], num)) if J else
-                            "%s, %s: adjusted for “%s”%s." % (pn(c), "price" if y == "price" else "requested volume", KEY_EN[k], num))
+                            "%s, %s: adjusted for “%s”%s." % (pn(c), "price" if y == "price" else "requested volume", label_en(t, k), num))
     # 必要量の表の変わり目（7日以内）
     ch = []
     for c in have:
@@ -942,12 +978,15 @@ def outlook_sections(d, lang, figs, ver, no):
             ch.append((cg["date"], c, cg["diff_mw"], cg.get("pct")))
     if ch:
         dd0 = ch[0][0]
+        tabc = [c for c in have if any(((z.get("req") or {}).get("basis") == "table") for z in dl[c]["fcst"])]   # 募集量の見通しが表を使う商品だけ名指し
         if J:
-            known.append("%sに必要量の表（送配電会社が要るとした量の表）の月が替わり、表の上の量（9エリアの合計・コマ平均）は、%sと変わります。見通しの募集量は、この段を入れています（表から読める商品）。" % (
-                dw(dd0, "ja"), "、".join("%sが%s（%s）" % (pn(c), sgn(v, 0, "MW"), sgn(p, 1, "%")) for _, c, v, p in ch if p is not None)))
+            known.append("%sに必要量の表（送配電会社が要るとした量の表）の月が替わり、表の上の量（9エリアの合計・コマ平均）は、%sと変わります。" % (
+                dw(dd0, "ja"), "、".join("%sが%s（%s）" % (pn(c), sgn(v, 0, "MW"), sgn(p, 1, "%")) for _, c, v, p in ch if p is not None))
+                         + ("見通しの募集量は、%sでこの表の変わりを入れています（表から募集量を読む商品）。" % "・".join(pn(c) for c in tabc) if tabc else ""))
         else:
-            known.append("On %s the requirement table (the volumes grid operators say they need) moves to a new month, and the table volume (9-area total, slot average) changes: %s. The volume outlook includes this step (for products read from the table)." % (
-                dw(dd0, "en"), ", ".join("%s %s (%s)" % (pn(c), sgn(v, 0, " MW"), sgn(p, 1, "%")) for _, c, v, p in ch if p is not None)))
+            known.append("On %s the requirement table (the volumes grid operators say they need) moves to a new month, and the table volume (9-area total, slot average) changes: %s." % (
+                dw(dd0, "en"), ", ".join("%s %s (%s)" % (pn(c), sgn(v, 0, " MW"), sgn(p, 1, "%")) for _, c, v, p in ch if p is not None))
+                         + (" The volume outlook includes this table change for %s (products whose volume is read from the table)." % ", ".join(pn(c) for c in tabc) if tabc else ""))
     nx = ctx.get("need_next_change") or {}
     if nx.get("effective_from") and tm <= nx["effective_from"] <= t7 and nx.get("code") in PROD_EN:
         known.append(("%sから、%sの必要量のテーブル（予測誤差のランク別）が%s公表の新しい版に替わります。この日から%sの募集量の決まり方が変わりえます（見通しには、まだ入れていません）。" % (
@@ -980,9 +1019,9 @@ def outlook_sections(d, lang, figs, ver, no):
         cnt = [(a, (x.get("areas") or {}).get(a, {}).get("n_lt10")) for a in AREAS9]
         cnt = [(a, n) for a, n in cnt if n]
         if cnt and x.get("date"):
-            known.append(("%sは、広域予備率が10%%を切るコマが %s あります（そのコマでは、決まりで三次調整力②の募集量が約3分の1になります）。" % (
+            known.append(("%sは、広域予備率が10%%を切るコマが %s あります（決まりで三次調整力②の必要量の表が替わり、募集量は約6割小さくなりました＝2026年3月14日〜11月の実績の比べ）。" % (
                 dw(x["date"], "ja"), "、".join("%s %dコマ" % (a, n) for a, n in cnt))) if J else
-                "On %s, slots with a wide-area reserve margin below 10%%: %s (in those slots the rules cut the tertiary reserve 2 volume to about one third)." % (
+                "On %s, slots with a wide-area reserve margin below 10%%: %s (under the rules a different tertiary reserve 2 requirement table applies, and the requested volume was about 60%% smaller, comparing actual results from March 14 to November 2026)." % (
                 dw(x["date"], "en"), ", ".join("%s %d" % (an(a), n) for a, n in cnt)))
     known = [k for k in known if k]
     if used or known:
@@ -1044,8 +1083,8 @@ def outlook_sections(d, lang, figs, ver, no):
                                                esc("平日" if J else "Weekday") for x in cal]
         pb.append('<p class="fl-scroll">%s</p>' % ("表は横にずらして見られます →" if J else "Swipe the table sideways to see all columns →"))
         pb.append(table_html(hd, [r1, r2]))
-        pb.append('<p class="md-note">%s <a href="%s">%s</a></p>%s' % (esc("休日の効き方:" if J else "How holidays matter:"), kn(lang, "daily", "calendar"),
-                                                               esc("ナレッジ（暦）" if J else "Knowledge (calendar)"), src_note(o, ["calendar"], lang)))
+        lk = kl(lang, "daily", "calendar", "ナレッジ（暦）" if J else "Knowledge (calendar)")
+        pb.append(('<p class="md-note">%s %s</p>' % (esc("休日の効き方:" if J else "How holidays matter:"), lk) if lk else "") + src_note(o, ["calendar"], lang))
     pb.append("<h3>%s</h3>" % esc("天気と気温（9エリア・向こう7日）" if J else "Weather and temperature (9 areas, next 7 days)"))
     if ctx.get("weather") and "o2" in ofigs:
         pb.append("<p>%s</p>" % esc("三次調整力②の募集量は、予報が「曇り」「晴れ時々曇り」の日に多く、快晴と雨の日は少なくなりがちです（太陽光の出方の読みにくさで、要る量が変わるため）。"
@@ -1053,7 +1092,8 @@ def outlook_sections(d, lang, figs, ver, no):
                                     "The tertiary reserve 2 volume tends to be larger on days forecast as cloudy or sunny with clouds, and smaller on clear and rainy days (solar output is harder to predict). "
                                     "Temperature reaches thermal and pumped hydro bids through wholesale prices, but reaches battery bids less."))
         pb.append(fig("o2", "気象庁の週間予報: エリアごとの天気と最高気温（色は平年との差・℃）" if J else "JMA one-week forecast: weather and maximum temperature by area (colour = difference from normal, °C)"))
-        pb.append('<p class="md-note"><a href="%s">%s</a></p>%s' % (kn(lang, "daily", "weather"), esc("天気の読み方（ナレッジ）" if J else "How to read the weather (knowledge)"), src_note(o, ["wx_fcst", "wx_normal"], lang)))
+        lk = kl(lang, "daily", "weather", "天気の読み方（ナレッジ）" if J else "How to read the weather (knowledge)")
+        pb.append(('<p class="md-note">%s</p>' % lk if lk else "") + src_note(o, ["wx_fcst", "wx_normal"], lang))
     else:
         pb.append("<p>%s</p>" % esc(gone))
     ev = [x for x in (ctx.get("events") or []) if clean_ok(x.get("title"), x.get("what"), x.get("source_title"), x.get("source_url"))]
@@ -1071,8 +1111,8 @@ def outlook_sections(d, lang, figs, ver, no):
             link = '<a href="%s" rel="noopener">%s</a>' % (esc(x["source_url"]), esc(srct)) if x.get("source_url") else ""
             rows.append([esc(dd), esc(ttl), esc(what), link] if J else [esc(dd), esc(ttl), link])
         pb.append(table_html([esc(h) for h in (["日付", "予定", "何が変わるか", "出どころ"] if J else ["Date", "Item", "Source"])], rows))
-        pb.append('<p class="md-note">%s <a href="%s">%s</a></p>' % (esc("出どころの頁で日付を確かめた予定だけを載せています。" if J else "Only items whose dates were confirmed on the source page."),
-                                                                  kn(lang, "daily", "schedule"), esc("予定の読み方（ナレッジ）" if J else "Reading the schedule (knowledge)")))
+        pb.append('<p class="md-note">%s %s</p>' % (esc("出どころの頁で日付を確かめた予定だけを載せています。" if J else "Only items whose dates were confirmed on the source page."),
+                                                 kl(lang, "daily", "schedule", "予定の読み方（ナレッジ）" if J else "Reading the schedule (knowledge)")))
     else:
         pb.append("<p>%s</p>" % esc("今日から60日に、確かめた予定はありません。" if J else "No confirmed scheduled items in the next 60 days."))
     pb.append("<h3>%s</h3>" % esc("発電所の停止（全国）" if J else "Power plant outages (national)"))
@@ -1113,9 +1153,9 @@ def outlook_sections(d, lang, figs, ver, no):
     rows = [r for r in rows if any(r[1:])]               # 数の無い日（まだ公表されていない）は行を出さない
     if rows:
         pb.append("<h3>%s</h3>" % esc("広域予備率が10%を切るコマの数（翌々日の計画）" if J else "Slots with a wide-area reserve margin below 10% (two-day-ahead plan)"))
-        pb.append("<p>%s <a href=\"%s\">%s</a></p>" % (esc("予備率が10%を切るコマでは、決まりで三次調整力②の募集量が約3分の1になります（48コマのうちの数）。" if J else
-                                                         "In slots below 10%, the rules cut the tertiary reserve 2 volume to about one third (count out of 48 slots)."),
-                                                     kn(lang, "quantity", "need"), esc("募集量の決まり（ナレッジ）" if J else "How volumes are set (knowledge)")))
+        pb.append("<p>%s %s</p>" % (esc("予備率が10%を切るコマでは、決まりで三次調整力②の必要量の表が替わり、募集量は約6割小さくなりました（2026年3月14日〜11月の実績の比べ）。数は48コマのうちのコマの数です。" if J else
+                                                         "In slots below 10%, the rules switch the tertiary reserve 2 requirement table, and the requested volume was about 60% smaller (comparing actual results from March 14 to November 2026). Counts are out of 48 slots."),
+                                                     kl(lang, "quantity", "need", "募集量の決まり（ナレッジ）" if J else "How volumes are set (knowledge)")))
         pb.append('<p class="fl-scroll">%s</p>' % ("表は横にずらして見られます →" if J else "Swipe the table sideways to see all columns →"))
         pb.append(table_html([esc("日" if J else "Day")] + [esc(an(a)) for a in AREAS9], rows))
         pb.append(src_note(o, ["reserve"], lang))
@@ -1131,10 +1171,10 @@ def outlook_sections(d, lang, figs, ver, no):
         rows.append([esc(an(a)), esc(f(v["q"], 1)), esc("%d%%" % round(v["full_share_mtd"] * 100)), esc("%d%%" % round(v["r_mtd"] * 100) if v.get("r_mtd") is not None else "")])
     if rows and sw.get("from") and sw.get("to"):
         pb.append("<h3>%s</h3>" % esc("一次調整力（オフライン）の席（%s〜%s）" % (md_ja(sw["from"]), md_ja(sw["to"])) if J else "Primary reserve (offline) seats (%s–%s)" % (md_en(sw["from"]), md_en(sw["to"]))))
-        pb.append("<p>%s <a href=\"%s\">%s</a></p>" % (esc("一次調整力のオフラインの枠は、エリアごとに市場で買う量（席）が決まっています。札が席を埋めたコマが多いエリアほど取り合いになり、値段は上限（%s円）より下へ押されがちです。" % f(next(iter(st.values())).get("cap"), 0) if J else
-                                                         "The offline primary reserve slot has a fixed amount bought in each area (seats). Where bids fill the seats in more slots, competition is tighter and prices tend to sit further below the cap (%s yen)." % f(next(iter(st.values())).get("cap"), 0)),
-                                                     kn(lang, "quantity", "seat"), esc("席の読み方（ナレッジ）" if J else "How seats work (knowledge)")))
-        pb.append(table_html([esc(h) for h in (["エリア", "席の量（MW・コマ平均）", "札が席を埋めたコマの割合", "平均落札価格÷上限"] if J else ["Area", "Seats (MW, slot average)", "Share of slots where bids filled the seats", "Average winning price ÷ cap"])], rows))
+        pb.append("<p>%s %s</p>" % (esc("一次調整力のオフラインの枠（席）は、エリアごとに量が決まっていて、そのエリアにある電源が落札できるのは、その量までです。席がいっぱいだったコマの割合が高いエリアでは、それ以上は通らないので、同じエリアの札どうしの取り合いになります。値段の動きは下の表のとおりです。" if J else
+                                                         "The offline primary reserve slot (seats) has a fixed amount in each area, and power sources in that area can win only up to that amount. In areas where a high share of slots had full seats, nothing more can get through, so bids within the same area compete with each other. Prices are shown in the table below."),
+                                                     kl(lang, "quantity", "seat", "席の読み方（ナレッジ）" if J else "How seats work (knowledge)")))
+        pb.append(table_html([esc(h) for h in (["エリア", "席の量（MW・コマ平均）", "席がいっぱいだったコマの割合", "平均落札価格÷上限"] if J else ["Area", "Seats (MW, slot average)", "Share of slots with full seats", "Average winning price ÷ cap"])], rows))
         pb.append(src_note(o, ["eprx"], lang))
     news = [n for n in (o.get("news") or []) if n.get("url") and clean_ok(n.get("title_ja"), n.get("summary_ja"), n.get("title"), n.get("summary_en"), n.get("url"))]
     news = [n for n in news if (n.get("title_ja") if J else (n.get("title_en") or n.get("title")))]
@@ -1147,7 +1187,7 @@ def outlook_sections(d, lang, figs, ver, no):
             why = (n.get("why_ja") or "") if J else (n.get("why_en") or "")
             day = (md_ja(n["date"]) if J else md_en(n["date"])) if re.match(r"^\d{4}-\d{2}-\d{2}$", n.get("date") or "") else ""
             li.append('<li>%s<a href="%s" rel="noopener">%s</a>%s%s%s</li>' % (esc(day + "　" if J and day else day + " " if day else ""), esc(n["url"]), esc(ttl),
-                                                                       esc("（%s）" % n["org"] if J and n.get("org") else " (%s)" % n["org"] if n.get("org") else ""),
+                                                                       esc("（%s）" % n["org"] if J and n.get("org") else " (%s)" % n["org"] if n.get("org") and not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", n["org"]) else ""),   # 英語の頁に日本語の機関名を出さない
                                                                        ("<br>" + esc(summ)) if summ else "", ("<br>" + esc(why)) if why else ""))
         pb.append('<ul>%s</ul>' % "".join(li))
     secs.append(("drivers", "見通しの材料（暦・天気・決まっている予定・発電所の停止）" if J else "Inputs to the outlook (calendar, weather, schedule, plant outages)", "\n".join(p for p in pb if p)))
@@ -1181,10 +1221,11 @@ def outlook_sections(d, lang, figs, ver, no):
                      esc("%d%%" % round(cv[0] * 100) if cv and cv[0] is not None else ""), esc(f(sk.get("level")))])
     if rows:
         w0, w1 = (win.split("..") + [""])[:2] if isinstance(win, str) else (list(win) + [""])[:2] if win else ("", "")
-        pc.append("<p>%s</p>" % esc(("%s〜%sの毎日を起点に、その日までのデータだけで1〜7日先を出し、あとの実際と比べました（値段・円/kW・30分）。「前の日の値のまま」は、何もしないで前の日の値を使った場合の外れです。" % (
-            d_ja(w0), md_ja(w1))) if J and w0 and w1 else
-            ("Each day from %s to %s was used as a starting point: the 1–7 day outlook was made from data up to that day only and compared with what happened (price, yen/kW per 30 min). "
-             "“Previous day as is” is the error of simply reusing the previous day's value." % (d_en(w0), d_en(w1))) if w0 and w1 else ""))
+        rp = any((dl[c].get("skill") or {}).get("kind") == "replay" for c in have)     # 式の選びもその日の物（見通しの計算が replay と書く時）
+        pc.append("<p>%s</p>" % esc(("%s〜%sの毎日を起点に、その日までのデータだけで%s1〜7日先を出し、あとの実際と比べました（値段・円/kW・30分）。「前の日の値のまま」は、何もしないで前の日の値を使った場合の外れです。" % (
+            d_ja(w0), md_ja(w1), "（土台と足し引きの選びも、その日までのデータでやり直して）" if rp else "")) if J and w0 and w1 else
+            ("Each day from %s to %s was used as a starting point: the 1–7 day outlook was made from data up to that day only%s and compared with what happened (price, yen/kW per 30 min). "
+             "“Previous day as is” is the error of simply reusing the previous day's value." % (d_en(w0), d_en(w1), " (with the choice of base and adjustments also redone on that data)" if rp else "")) if w0 and w1 else ""))
         pc.append('<p class="fl-scroll">%s</p>' % ("表は横にずらして見られます →" if J else "Swipe the table sideways to see all columns →"))
         pc.append(table_html([esc(h) for h in (["商品", "起点の数", "外れ 1日先", "外れ 7日先", "前の日の値のまま 1日先", "前の日の値のまま 7日先", "80%の幅に入った割合（1日先）", "値段の平均の水準"] if J else
                                                 ["Product", "Starting days", "Error, 1 day ahead", "Error, 7 days ahead", "Previous day as is, 1 day", "Previous day as is, 7 days",
@@ -1205,9 +1246,9 @@ def outlook_sections(d, lang, figs, ver, no):
             seen.append((t.get("y"), t.get("key")))
     tb = (o.get("tert2_tested") or {}).get("base_brier_half")
     for y, k in seen:
-        if k not in KEY_EN:
-            continue
         ts = [t for t in tested if t.get("y") == y and t.get("key") == k]
+        if not ts or not label_en(ts[0], k):
+            continue
         if not ts or any(t.get("used") for t in ts) and all(t.get("used") for t in ts):
             continue
         bad = [t for t in ts if not t.get("used")]
@@ -1226,7 +1267,7 @@ def outlook_sections(d, lang, figs, ver, no):
         res = ("効かなかった" if all(t.get("result") == "効かなかった" for t in bad) else "試せなかった" if all(t.get("result") == "試せなかった" for t in bad) else "効かなかった・試せなかった") if J else \
               ("did not help" if all(t.get("result") == "効かなかった" for t in bad) else "could not be tested" if all(t.get("result") == "試せなかった" for t in bad) else "did not help / could not be tested")
         what = {"price": "値段" if J else "price", "req": "募集量" if J else "volume", "spike": "跳ねる日" if J else "spike days"}.get(y, y)
-        rows.append([esc(t["label"] if J else KEY_EN[k]) for t in ts[:1]] + [esc(what), esc("%d" % len(bad)), esc(res + ((("（%sでは効いた）" % "・".join(pn(t["code"]) for t in ok_)) if J else " (helped for %s)" % ", ".join(pn(t["code"]) for t in ok_)) if ok_ else "")), esc(num)])
+        rows.append([esc(t["label"] if J else label_en(t, k)) for t in ts[:1]] + [esc(what), esc("%d" % len(bad)), esc(res + ((("（%sでは効いた）" % "・".join(pn(t["code"]) for t in ok_)) if J else " (helped for %s)" % ", ".join(pn(t["code"]) for t in ok_)) if ok_ else "")), esc(num)])
     if rows:
         pc.append("<h3>%s</h3>" % esc("試して効かなかった材料" if J else "Factors that did not help in tests"))
         pc.append("<p>%s</p>" % esc("過去のデータで1つずつ足して試し、試した期間の前半でも後半でも外れが3%以上小さくならなかった物は使っていません。数字は例（いちばん上の商品）。" if J else
@@ -1246,9 +1287,10 @@ def outlook_sections(d, lang, figs, ver, no):
               "Ranges come from the distribution of past errors (the latest 60) before each day.",
               "Every outlook is saved and later compared with the outcome (① above). The current market design (since March 14, 2026, day-ahead in 30-minute slots) has not yet been through a winter."])
     pc.append("<ol>%s</ol>" % "".join("<li>%s</li>" % esc(s) for s in steps))
-    pc.append('<p class="md-note">%s <a href="%s">%s</a>・<a href="%s">%s</a></p>' % (
-        esc("詳しくは" if J else "More in"), kn(lang, "daily", "persist"), esc("値段は前の日を引きずる（ナレッジ）" if J else "Prices carry over from the previous day (knowledge)"),
-        kn(lang, "bids", "sellers" if J else ""), esc("誰が札を出しているか（ナレッジ）" if J else "Who is bidding (knowledge)")))
+    lks = [x for x in (kl(lang, "daily", "persist", "値段は前の日を引きずる（ナレッジ）" if J else "Prices carry over from the previous day (knowledge)"),
+                       kl(lang, "bids", "bidders", "誰が札を出しているか（ナレッジ）" if J else "Who is bidding (knowledge)")) if x]
+    if lks:
+        pc.append('<p class="md-note">%s %s</p>' % (esc("詳しくは" if J else "More in"), ("・" if J else " · ").join(lks)))
     pc.append(src_note(o, ["eprx", "need", "calendar", "wx_obs", "wx_normal", "wx_fcst", "jepx", "outages", "reserve"], lang))
     pc.append('<p class="md-note"><b>%s</b></p>' % esc(DISCLAIM if J else DISCLAIM_EN))
     secs.append(("accuracy", "見通しの当たり具合" if J else "How accurate the outlook is", "\n".join(p for p in pc if p)))
@@ -1263,6 +1305,8 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
     ver = j["latest_day"].replace("-", "") + e["latest_day"][8:]        # 図の住所に付ける版（データの日付が変わると変わる＝古い図を読ませない）
     ol = outlook_of(d) if outlook else None             # 見通し（あれば「今月の動き3つ」のすぐ後に節A〜C・無ければ今の頁のまま）
     ol_asof = outlook_asof(ol, lang) if ol else ""
+    ol_hero = esc(("このすぐ下に、これから7日間の見通しと、その材料（天気・暦・決まっている予定・発電所の停止）も載せています。" if J else
+                   " Just below, you will also find the outlook for the next 7 days and its inputs (weather, calendar, scheduled items and power plant outages).")) if ol else ""
     if J:
         title = "市場ノート 速報｜需給調整市場・卸電気を毎日更新｜サイエンスエックス"
         desc = ("需給調整市場（EPRX）と卸電気（JEPX）の最新の数字を、公表データを毎朝取り直して出す速報。今月1日からの毎日の動きを月号と同じ図で、"
@@ -1278,7 +1322,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
   <h1>{esc(NAME)}</h1>
   <p class="fl-pair"><b>速報</b>＝今月1日からの毎日の動き（この頁・毎朝更新）。<b>月号</b>＝毎月1日に出す、前月まるごとの図と表。</p>
   <div class="fl-asof"><div class="h">データの時点（{esc(d_ja(d['made_on']))}の朝に公表データを取り直し）</div><b>需給調整市場（EPRX）: {esc(d_ja(e['latest_day'], True))}分まで（速報値）</b><b>卸電気（JEPX）: {esc(d_ja(j['latest_day'], True))}分まで</b><span>日付は電気を受け渡す日（受渡日）です。卸電気は前日に売買が決まるので、翌日分まで入ることがあります。</span>{ol_asof}</div>
-  <p>需給調整市場（EPRX）と卸電気（JEPX）の、今月1日からの毎日の動きを、月号と同じ図と並びで出しています。数字は、公表された最新のデータから毎朝作り直します。</p>
+  <p>需給調整市場（EPRX）と卸電気（JEPX）の、今月1日からの毎日の動きを、月号と同じ図と並びで出しています。数字は、公表された最新のデータから毎朝作り直します。{ol_hero}</p>
   <p class="fl-two">{issue}<a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/research">月号の一覧</a></p>
 </div></section>"""
         same = e["month"] == j["month"]
@@ -1316,7 +1360,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
   <h1>{esc(NAME_EN)}</h1>
   <p class="fl-pair"><b>Daily Flash</b> = every day of this month from the 1st (this page, updated each morning). <b>Monthly issue</b> = the whole previous month in charts and tables, out on the 1st.</p>
   <div class="fl-asof"><div class="h">Data as of (re-fetched from published data on the morning of {esc(d_en(d['made_on']))})</div><b>EPRX balancing market: up to delivery on {esc(d_en(e['latest_day']))} (preliminary)</b><b>JEPX wholesale: up to delivery on {esc(d_en(j['latest_day']))}</b><span>Dates are delivery days (the day the power is delivered). JEPX trades the day before, so it can run one day ahead.</span>{ol_asof}</div>
-  <p>Daily movements since the 1st of the month for two markets that pay battery storage sites in Japan, the EPRX balancing market and JEPX wholesale power, in the same charts and order as the monthly issue. Figures are rebuilt from the latest published data every morning.</p>
+  <p>Daily movements since the 1st of the month for two markets that pay battery storage sites in Japan, the EPRX balancing market and JEPX wholesale power, in the same charts and order as the monthly issue. Figures are rebuilt from the latest published data every morning.{ol_hero}</p>
   <p class="fl-two">{issue}<a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/en/research">All monthly issues</a></p>
 </div></section>"""
         same = e["month"] == j["month"]

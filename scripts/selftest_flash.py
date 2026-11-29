@@ -11,6 +11,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 
@@ -234,6 +235,12 @@ def main():
 def outlook_tests(d):
     """見通しの節（2026-11-29 中島「過去の関連するデータをもとに将来の予測データも含めて提供したら」）。無い日は今までどおり（上の試験）、ある日は節A〜C と図4枚。"""
     body = lambda h: h.split("<body")[1]  # noqa: E731
+    kroot = tempfile.mkdtemp()                         # ナレッジの頁がある場合（リンクを出す）。無い場合は下で試す
+    for pg in ("", "-daily", "-quantity", "-bids"):
+        for pre in ("", "en/"):
+            os.makedirs(os.path.join(kroot, pre or "."), exist_ok=True)
+            open(os.path.join(kroot, pre + "column-balancing-stats%s.html" % pg), "w").close()
+    b.KN_ROOT = kroot
     x = with_outlook(d)
     for lang in ("ja", "en"):
         html, _, _, core = b.render(x, lang, "2026-11-24", "2026-11", figs(b.OFIG_NAMES))
@@ -252,6 +259,35 @@ def outlook_tests(d):
         assert ('見通し: ' if lang == "ja" else "Outlook: calculated") in html.split('class="fl-asof"')[1].split("</div></section>")[0], "データの時点に見通しの材料の時点"
     ja = b.render(x, "ja", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
     assert "売主の都合" not in ja, "禁止語に当たる予定の行は出さない"
+    assert "#bidders" in ja and "#sellers" not in ja and "/en/column-balancing-stats-bids#bidders" in b.render(x, "en", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+    assert "このすぐ下に、これから7日間の見通し" in ja.split('class="hero"')[1].split("</section>")[0], "頭の文"
+    assert "このすぐ下に" not in b.render(d, "ja", "2026-11-24", "2026-11", figs())[0]
+    assert "席がいっぱいだったコマの割合" in ja and "押されがち" not in ja and "約3分の1" not in ja and "約6割小さく" in ja
+    assert ja.count('class="fl-obox"') == 4 and "横にスクロールできます" in ja, "見通しの図だけ横にずらせる"
+    assert "やり直して" not in ja.split('id="accuracy"')[1].split("</section>")[0]
+    # ナレッジの頁が無い間はリンクを出さない（日本語と英語は別々に見る）
+    os.remove(os.path.join(kroot, "en", "column-balancing-stats-bids.html"))
+    en_ = b.render(x, "en", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+    assert "column-balancing-stats-bids" not in en_ and "/en/column-balancing-stats-daily#persist" in en_ and "column-balancing-stats-bids#bidders" in b.render(x, "ja", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+    b.KN_ROOT = os.path.join(kroot, "none")
+    for lang in ("ja", "en"):
+        h = b.render(x, lang, "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+        assert "column-balancing-stats" not in h and "ナレッジ" not in h.split('id="outlook"')[1].split('id="e1"')[0] and "(knowledge)" not in h, lang
+        check_page(h, lang, x, ORDER_O, b.OFIG_NAMES)
+    b.KN_ROOT = kroot
+    # 見通しの計算が足す鍵: skill.kind＝replay・method.band_note・tested[].label_en
+    y = copy.deepcopy(x)
+    for c in y["outlook"]["daily"]:
+        y["outlook"]["daily"][c]["skill"]["kind"] = "replay"
+    y["outlook"]["daily"]["3-2"]["method"]["band_note"] = "跳ねる日が多く、幅に入らない日が多い"
+    y["outlook"]["tested"][-1]["label_en"] = "A factor named by the outlook"
+    for lang in ("ja", "en"):
+        h = b.render(y, lang, "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+        c = h.split('id="accuracy"')[1].split("</section>")[0]
+        assert ("やり直して" if lang == "ja" else "also redone") in c, "式の選びもその日の物"
+        a_ = h.split('id="outlook"')[1].split("</section>")[0]
+        assert ("跳ねる日が多く" if lang == "ja" else "less reliable") in a_, "幅の注"
+        assert ("英語の名前がまだ無い材料" if lang == "ja" else "A factor named by the outlook") in c, "label_en があれば出す"
     assert "#outlook" not in b.render(d, "ja", "2026-11-24", "2026-11", figs())[0], "見通しの無い頁は今のまま（CSS も足さない）"
     # 図が欠けた・材料が古い日: 図の段・材料の段を出さず、1文だけ
     x2 = with_outlook(d, weather=False, outages=False)
@@ -295,6 +331,8 @@ def outlook_tests(d):
         assert len(got) == 22 + 6 and ("ja", "o2") not in got and not why, (len(got), why)
         got, why = b.load_figs(d, os.path.join(t, "figs"))
         assert len(got) == 22, "見通しの無い日は今までの22枚だけ"
+    shutil.rmtree(kroot, ignore_errors=True)
+    b.KN_ROOT = b.ROOT
 
 
 if __name__ == "__main__":
