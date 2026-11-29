@@ -18,7 +18,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_flash as b  # noqa: E402
 
-CODES = [("1-0", "一次調整力（オンライン）"), ("1-1", "一次調整力（オフライン）"), ("2-1", "二次調整力①"), ("2-2", "二次調整力②"),
+CODES = [("1-0", "一次調整力"), ("1-1", "一次調整力（オフライン枠）"), ("2-1", "二次調整力①"), ("2-2", "二次調整力②"),
          ("3-1", "三次調整力①"), ("3-2", "三次調整力②"), ("4-0", "複合商品")]
 ORDER = ["moves", "e1", "e2", "e3", "e4", "e5", "e6", "eprx", "j1", "j2", "j3", "j4", "j5", "jepx", "daily", "asof"]
 ORDER_O = ORDER[:1] + ["outlook", "drivers", "accuracy"] + ORDER[1:]     # 見通しがある日（「今月の動き3つ」のすぐ後に節A〜C）
@@ -156,6 +156,14 @@ def main():
         assert w is None and not b.safety([core]), b.safety([core])
     ja = b.render(d, "ja", "2026-11-24", "2026-11", figs())[0]
     assert "<h2 class=\"md-h\">今月の動き3つ（2026年11月）</h2>" in ja
+    # 一次の2つの商品の呼び名（2026-11-29）: 1-0＝一次調整力（オフライン枠の分を含む全体）・1-1＝一次調整力（オフライン枠）＝内数。商品の名前に「オンライン」を使わない
+    en = b.render(d, "en", "2026-11-24", "2026-11", figs())[0]
+    for bad in ("一次調整力（オンライン）", "一次調整力（オフライン）", "左がオンライン", "一次オンライン"):
+        assert bad not in ja, bad
+    for bad in ("(online)", "(offline)", "Online is on the left", "online and offline"):
+        assert bad not in en, bad
+    assert "一次調整力（オフライン枠の分を含む全体）の応札倍率は" in ja and b.PRIMARY_NOTE["ja"] in ja and "一次調整力（オフライン枠）" in ja
+    assert "including the offline category" in en and "Primary reserve (offline category)" in en
     assert "応札倍率が100%以上の日は23日のうち" in ja and "11月1日〜24日（24日分）のうち" in ja
     # 題・説明・マーケットの入口の新しい版は、切り替えの日（HEAD_V2_FROM）から・日本語だけ。前の日までは今の版のまま（同じ頁を14日以内に2度変えない）
     old_t = "<title>市場ノート 速報｜需給調整市場・卸電気を毎日更新｜サイエンスエックス</title>"
@@ -308,7 +316,10 @@ def outlook_tests(d):
     check_page(b.render(z, "ja", "2026-11-23", "2026-11", figs(b.OFIG_NAMES))[0], "ja", z, ORDER_O, b.OFIG_NAMES)
     # CSV
     csv = b.outlook_csv(x, "ja").decode("utf-8")
-    assert csv.count("\r\n") == 1 + 7 * 7 + 1 and "一次調整力（オンライン）" in csv and "None" not in csv
+    assert csv.count("\r\n") == 1 + 7 * 7 + 1 and ",一次調整力," in csv and ",一次調整力（オフライン枠）," in csv and "None" not in csv
+    old = make_outlook(x["made_on"])                    # 前の日の outlook.json の古い呼び名（names）が来ても、CSV は新しい呼び名
+    old["names"] = dict(old["names"], **{"1-0": "一次調整力（オンライン）", "1-1": "一次調整力（オフライン）"})
+    assert "（オンライン）" not in b.outlook_csv(dict(x, outlook=old), "ja").decode("utf-8")
     assert b.outlook_csv(d, "en").decode("utf-8").count("\r\n") == 2, "見通しの無い日は見出しと注だけ"
     # 入力の検査: schema 2 を読む・見通しが古ければ外して焼く・見通しの図は両方の言葉がそろった物だけ
     with tempfile.TemporaryDirectory() as t:

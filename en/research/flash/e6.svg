@@ -5918,7 +5918,7 @@ L 33.350562 38.708
 " style="fill: none; stroke: #1b2a4a; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="text_36">
-    <!-- Primary reserve (online) -->
+    <!-- Primary reserve -->
     <g transform="translate(39.110563 41.228) scale(0.072 -0.072)">
      <defs>
       <path id="HiraginoSans-W4-31" d="M 1178 0 
@@ -5942,32 +5942,6 @@ C 3507 2842 3142 2490 2496 2490
 L 1126 2490 
 z
 " transform="scale(0.015625)"/>
-      <path id="HiraginoSans-W4-9" d="M 2195 -749 
-C 1830 -198 1683 90 1542 538 
-C 1402 986 1331 1472 1331 1978 
-C 1331 2483 1402 2963 1542 3411 
-C 1683 3859 1830 4147 2195 4698 
-L 1715 5018 
-C 1350 4461 1197 4173 1037 3712 
-C 838 3155 742 2579 742 1978 
-C 742 1376 838 794 1037 243 
-C 1197 -218 1350 -512 1715 -1062 
-L 2195 -749 
-z
-" transform="scale(0.015625)"/>
-      <path id="HiraginoSans-W4-a" d="M 653 -1062 
-C 1018 -512 1171 -218 1331 243 
-C 1530 794 1626 1370 1626 1978 
-C 1626 2579 1530 3155 1331 3712 
-C 1171 4173 1018 4461 653 5018 
-L 173 4698 
-C 538 4147 685 3859 826 3411 
-C 966 2963 1037 2490 1037 1978 
-C 1037 1466 966 986 826 538 
-C 685 90 538 -198 173 -749 
-L 653 -1062 
-z
-" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#HiraginoSans-W4-31"/>
      <use xlink:href="#HiraginoSans-W4-53" transform="translate(67.59375 0)"/>
@@ -5984,15 +5958,6 @@ z
      <use xlink:href="#HiraginoSans-W4-53" transform="translate(647.515625 0)"/>
      <use xlink:href="#HiraginoSans-W4-57" transform="translate(692.21875 0)"/>
      <use xlink:href="#HiraginoSans-W4-46" transform="translate(748.3125 0)"/>
-     <use xlink:href="#HiraginoSans-W4-1" transform="translate(808.515625 0)"/>
-     <use xlink:href="#HiraginoSans-W4-9" transform="translate(841.8125 0)"/>
-     <use xlink:href="#HiraginoSans-W4-50" transform="translate(878.8125 0)"/>
-     <use xlink:href="#HiraginoSans-W4-4f" transform="translate(942.609375 0)"/>
-     <use xlink:href="#HiraginoSans-W4-4d" transform="translate(1006.015625 0)"/>
-     <use xlink:href="#HiraginoSans-W4-4a" transform="translate(1030.3125 0)"/>
-     <use xlink:href="#HiraginoSans-W4-4f" transform="translate(1055.109375 0)"/>
-     <use xlink:href="#HiraginoSans-W4-46" transform="translate(1118.515625 0)"/>
-     <use xlink:href="#HiraginoSans-W4-a" transform="translate(1178.71875 0)"/>
     </g>
    </g>
    <g id="line2d_164">
@@ -6002,9 +5967,22 @@ L 33.350562 50.156
 " style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #1b2a4a; stroke-width: 2"/>
    </g>
    <g id="text_37">
-    <!-- Primary reserve (offline) -->
+    <!-- Primary reserve (offline category) -->
     <g transform="translate(39.110563 52.676) scale(0.072 -0.072)">
      <defs>
+      <path id="HiraginoSans-W4-9" d="M 2195 -749 
+C 1830 -198 1683 90 1542 538 
+C 1402 986 1331 1472 1331 1978 
+C 1331 2483 1402 2963 1542 3411 
+C 1683 3859 1830 4147 2195 4698 
+L 1715 5018 
+C 1350 4461 1197 4173 1037 3712 
+C 838 3155 742 2579 742 1978 
+C 742 1376 838 794 1037 243 
+C 1197 -218 1350 -512 1715 -1062 
+L 2195 -749 
+z
+" transform="scale(0.015625)"/>
       <path id="HiraginoSans-W4-2490" d="M 1504 3520 
 L 1504 3846 
 C 1504 4122 1530 4269 1600 4358 
@@ -6058,6 +6036,61 @@ C 5741 4512 5754 4698 5786 4934
 L 5107 4934 
 z
 " transform="scale(0.015625)"/>
+      <path id="HiraginoSans-W4-44" d="M 3475 2573 
+C 3405 2758 3347 2867 3251 3002 
+C 2970 3405 2522 3616 1965 3616 
+C 947 3616 282 2874 282 1747 
+C 282 627 954 -90 1990 -90 
+C 2534 -90 2970 102 3258 480 
+C 3366 621 3430 742 3520 986 
+L 2950 1126 
+C 2899 966 2867 890 2816 806 
+C 2650 550 2362 410 2010 410 
+C 1312 410 870 934 870 1760 
+C 870 2598 1299 3130 1984 3130 
+C 2438 3130 2739 2899 2912 2413 
+L 3475 2573 
+z
+" transform="scale(0.015625)"/>
+      <path id="HiraginoSans-W4-48" d="M 416 -678 
+C 838 -1146 1261 -1325 1920 -1325 
+C 2509 -1325 3014 -1152 3290 -858 
+C 3578 -557 3699 -147 3699 531 
+L 3699 2778 
+C 3699 3091 3712 3258 3744 3520 
+L 3142 3520 
+L 3142 3194 
+C 3142 3123 3142 3078 3155 2976 
+C 2886 3373 2477 3578 1939 3578 
+C 928 3578 288 2880 288 1792 
+C 288 710 915 26 1907 26 
+C 2285 26 2630 134 2880 326 
+C 2989 416 3053 493 3155 659 
+C 3142 237 3098 -38 3027 -218 
+C 2861 -627 2470 -851 1933 -851 
+C 1485 -851 1165 -698 896 -346 
+L 416 -678 
+z
+M 883 1779 
+C 883 2592 1306 3098 1990 3098 
+C 2675 3098 3130 2592 3130 1830 
+C 3130 1037 2650 499 1952 499 
+C 1293 499 883 992 883 1779 
+z
+" transform="scale(0.015625)"/>
+      <path id="HiraginoSans-W4-a" d="M 653 -1062 
+C 1018 -512 1171 -218 1331 243 
+C 1530 794 1626 1370 1626 1978 
+C 1626 2579 1530 3155 1331 3712 
+C 1171 4173 1018 4461 653 5018 
+L 173 4698 
+C 538 4147 685 3859 826 3411 
+C 966 2963 1037 2490 1037 1978 
+C 1037 1466 966 986 826 538 
+C 685 90 538 -198 173 -749 
+L 653 -1062 
+z
+" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#HiraginoSans-W4-31"/>
      <use xlink:href="#HiraginoSans-W4-53" transform="translate(67.59375 0)"/>
@@ -6081,36 +6114,27 @@ z
      <use xlink:href="#HiraginoSans-W4-4a" transform="translate(1039.90625 0)"/>
      <use xlink:href="#HiraginoSans-W4-4f" transform="translate(1064.703125 0)"/>
      <use xlink:href="#HiraginoSans-W4-46" transform="translate(1128.109375 0)"/>
-     <use xlink:href="#HiraginoSans-W4-a" transform="translate(1188.3125 0)"/>
+     <use xlink:href="#HiraginoSans-W4-1" transform="translate(1188.3125 0)"/>
+     <use xlink:href="#HiraginoSans-W4-44" transform="translate(1221.609375 0)"/>
+     <use xlink:href="#HiraginoSans-W4-42" transform="translate(1280.703125 0)"/>
+     <use xlink:href="#HiraginoSans-W4-55" transform="translate(1339.90625 0)"/>
+     <use xlink:href="#HiraginoSans-W4-46" transform="translate(1380.40625 0)"/>
+     <use xlink:href="#HiraginoSans-W4-48" transform="translate(1440.609375 0)"/>
+     <use xlink:href="#HiraginoSans-W4-50" transform="translate(1505.90625 0)"/>
+     <use xlink:href="#HiraginoSans-W4-53" transform="translate(1569.703125 0)"/>
+     <use xlink:href="#HiraginoSans-W4-5a" transform="translate(1614.40625 0)"/>
+     <use xlink:href="#HiraginoSans-W4-a" transform="translate(1671.8125 0)"/>
     </g>
    </g>
    <g id="line2d_165">
-    <path d="M 134.533062 38.708 
-L 141.013062 38.708 
-L 147.493063 38.708 
+    <path d="M 169.345062 38.708 
+L 175.825062 38.708 
+L 182.305062 38.708 
 " style="fill: none; stroke: #3a6ea5; stroke-width: 1.1; stroke-linecap: square"/>
    </g>
    <g id="text_38">
     <!-- Secondary reserve 1 -->
-    <g transform="translate(153.253062 41.228) scale(0.072 -0.072)">
-     <defs>
-      <path id="HiraginoSans-W4-44" d="M 3475 2573 
-C 3405 2758 3347 2867 3251 3002 
-C 2970 3405 2522 3616 1965 3616 
-C 947 3616 282 2874 282 1747 
-C 282 627 954 -90 1990 -90 
-C 2534 -90 2970 102 3258 480 
-C 3366 621 3430 742 3520 986 
-L 2950 1126 
-C 2899 966 2867 890 2816 806 
-C 2650 550 2362 410 2010 410 
-C 1312 410 870 934 870 1760 
-C 870 2598 1299 3130 1984 3130 
-C 2438 3130 2739 2899 2912 2413 
-L 3475 2573 
-z
-" transform="scale(0.015625)"/>
-     </defs>
+    <g transform="translate(188.065062 41.228) scale(0.072 -0.072)">
      <use xlink:href="#HiraginoSans-W4-34"/>
      <use xlink:href="#HiraginoSans-W4-46" transform="translate(68.203125 0)"/>
      <use xlink:href="#HiraginoSans-W4-44" transform="translate(128.40625 0)"/>
@@ -6133,14 +6157,14 @@ z
     </g>
    </g>
    <g id="line2d_166">
-    <path d="M 134.533062 50.156 
-L 141.013062 50.156 
-L 147.493063 50.156 
+    <path d="M 169.345062 50.156 
+L 175.825062 50.156 
+L 182.305062 50.156 
 " style="fill: none; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #3a6ea5; stroke-width: 1.1"/>
    </g>
    <g id="text_39">
     <!-- Secondary reserve 2 -->
-    <g transform="translate(153.253062 52.676) scale(0.072 -0.072)">
+    <g transform="translate(188.065062 52.676) scale(0.072 -0.072)">
      <use xlink:href="#HiraginoSans-W4-34"/>
      <use xlink:href="#HiraginoSans-W4-46" transform="translate(68.203125 0)"/>
      <use xlink:href="#HiraginoSans-W4-44" transform="translate(128.40625 0)"/>
@@ -6163,14 +6187,14 @@ L 147.493063 50.156
     </g>
    </g>
    <g id="line2d_167">
-    <path d="M 236.600938 38.708 
-L 243.080938 38.708 
-L 249.560938 38.708 
+    <path d="M 271.412937 38.708 
+L 277.892938 38.708 
+L 284.372937 38.708 
 " style="fill: none; stroke: #2f9e8f; stroke-width: 1.1; stroke-linecap: square"/>
    </g>
    <g id="text_40">
     <!-- Tertiary reserve 1 -->
-    <g transform="translate(255.320938 41.228) scale(0.072 -0.072)">
+    <g transform="translate(290.132938 41.228) scale(0.072 -0.072)">
      <defs>
       <path id="HiraginoSans-W4-35" d="M 2419 4397 
 L 3354 4397 
@@ -6211,14 +6235,14 @@ z
     </g>
    </g>
    <g id="line2d_168">
-    <path d="M 236.600938 50.156 
-L 243.080938 50.156 
-L 249.560938 50.156 
+    <path d="M 271.412937 50.156 
+L 277.892938 50.156 
+L 284.372937 50.156 
 " style="fill: none; stroke: #c49a3c; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="text_41">
     <!-- Tertiary reserve 2 -->
-    <g transform="translate(255.320938 52.676) scale(0.072 -0.072)">
+    <g transform="translate(290.132938 52.676) scale(0.072 -0.072)">
      <use xlink:href="#HiraginoSans-W4-35"/>
      <use xlink:href="#HiraginoSans-W4-46" transform="translate(57.40625 0)"/>
      <use xlink:href="#HiraginoSans-W4-53" transform="translate(117.609375 0)"/>
@@ -6240,14 +6264,14 @@ L 249.560938 50.156
     </g>
    </g>
    <g id="line2d_169">
-    <path d="M 327.624688 38.708 
-L 334.104688 38.708 
-L 340.584688 38.708 
+    <path d="M 362.436688 38.708 
+L 368.916688 38.708 
+L 375.396687 38.708 
 " style="fill: none; stroke-dasharray: 1.1,1.815; stroke-dashoffset: 0; stroke: #6b7280; stroke-width: 1.1"/>
    </g>
    <g id="text_42">
     <!-- Composite product -->
-    <g transform="translate(346.344688 41.228) scale(0.072 -0.072)">
+    <g transform="translate(381.156688 41.228) scale(0.072 -0.072)">
      <defs>
       <path id="HiraginoSans-W4-24" d="M 4544 3654 
 C 4390 4064 4269 4269 4026 4506 
