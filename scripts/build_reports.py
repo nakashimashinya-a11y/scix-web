@@ -88,7 +88,7 @@ OG_MIN_W, OG_RATIO = 1200, (1.6, 2.1)
 # （無い記事・英語版の無い記事は出さない＝JA 専用の記事は英語の頁に出ない）。
 READING = [
     (("①需給調整市場（EPRX）", "① Balancing market (EPRX)"),
-     ["balancing-stats", "balancing-market", "eprx", "area-data", "price-cap", "balancing-saturation"]),   # balancing-stats＝需給調整市場の数字の読み方（2026-11-29・ナレッジの入口。頁が無ければ出ない）
+     ["balancing-stats", "balancing-market", "eprx", "area-data", "price-cap", "balancing-saturation"]),   # balancing-stats＝需給調整市場の数字の読み方（2026-11-29・ナレッジの入口。頁が無ければ出ない・READING_FROM の号から）
     (("②卸電気（JEPX）と、3つの稼ぎ方の組み合わせ", "② Wholesale power (JEPX) and stacking the three"),
      ["revenue", "regional-revenue", "merchant"]),
     (("③容量市場（OCCTO）", "③ Capacity market (OCCTO)"),
@@ -96,6 +96,8 @@ READING = [
     (("当社の記録（系統につなぐ期間と費用）", "Our records (connecting to the grid)"),
      ["study-reply-4", "grid"]),
 ]
+# 記事ごとの、出し始める号（これより前の号の頁には出さない＝出ている号の頁を変えない・同じ頁を14日以内に2度変えない決まり O16-37）
+READING_FROM = {"balancing-stats": "2026-12"}
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 EN_ORG = {"@type": "Organization", "@id": bmd.BASE + "/#organization", "name": "ScienceX", "legalName": "Science X Inc.", "url": bmd.BASE + "/en"}
 # publisher には、会社と同じ @id・名前に、紺のロゴ（画面の img のロゴとは別。構造化データのロゴは白地で読める紺の版＝2026-11-22 中島「Seo 対策も徹底してやって」）
@@ -283,12 +285,14 @@ def column_title(rel, lang):
     return t.strip()
 
 
-def reading_section(lang="ja"):
-    """「この号の数字の読み方」の段（記事への短いリンクの一覧だけ。説明の文は足さない）。"""
+def reading_section(lang="ja", key=""):
+    """「この号の数字の読み方」の段（記事への短いリンクの一覧だけ。説明の文は足さない）。key＝号（READING_FROM より前の号には、その記事を出さない）。"""
     groups = []
     for (h_ja, h_en), slugs in READING:
         links = []
         for s in slugs:
+            if key < READING_FROM.get(s, ""):
+                continue
             rel, href = (f"column-{s}.html", f"/column-{s}") if lang == "ja" else (f"en/column-{s}.html", f"/en/column-{s}")
             t = column_title(rel, lang)
             if t:
@@ -662,7 +666,7 @@ def render_month(m, doc, figs, page_imgs, has_en=False, nav=None):
 </div></section>
 {chr(10).join(secs)}
 {gallery}
-{reading_section("ja")}
+{reading_section("ja", key)}
 {data_section("ja")}
 {cite}
 {cta}{bmd.FOOTER}
@@ -726,7 +730,7 @@ def render_month_en(m, doc, figs, nav=None):
   {issue_nav(nav, "en")}
 </div></section>
 {chr(10).join(secs)}
-{reading_section("en")}
+{reading_section("en", key)}
 {data_section("en")}
 {cite}
 {cta}{bmd.EN_FOOTER}
