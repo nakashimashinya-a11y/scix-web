@@ -1,16 +1,33 @@
 {
-  "generatedAt": "2026-11-29",
+  "generatedAt": "2026-11-30",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 261,
+  "projectCount": 262,
   "projects": [
+    {
+      "id": "HV-643",
+      "area": "東京",
+      "pref": "山梨県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": 8.4,
+      "cod": "2029年度",
+      "codYm": "2029-12",
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-11-30",
+      "updatedAt": null
+    },
     {
       "id": "HV-642",
       "area": "関西",
       "pref": "京都府",
       "voltage": "高圧",
-      "mw": null,
-      "mwh": null,
+      "mw": 1.97,
+      "mwh": 8.0,
       "cod": null,
       "codYm": null,
       "leadMonths": null,
@@ -19,7 +36,7 @@
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-29",
-      "updatedAt": null
+      "updatedAt": "2026-11-30"
     },
     {
       "id": "HV-641",
