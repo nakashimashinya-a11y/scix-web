@@ -55,6 +55,62 @@
    "q": "需給調整市場の上限価格はいくら？次の7.21円はいつ？"
   }
  ],
+ "column-balancing-stats-bids.html": [
+  {
+   "a": "上限価格は、三次②を除く5つの商品に付いています。一次・二次①・複合は、19.51円から15円（2026年3月14日）、10円（2026年9月1日）へ下がりました。二次②・三次①は7.21円のままで、三次②に上限価格はありません。単位は 円/kW・30分 です。2026年11月24日の国の報告は、需給調整市場の在り方について「引き続き検討」としています。",
+   "q": "需給調整市場の上限価格は、いくらですか？"
+  },
+  {
+   "a": "大手の火力・揚水の札の目安は「卸で売れたはずの儲け（機会費用）＋0.33円＋手数料」で、卸の値段そのものではなく、卸の値段と燃料の原価の差で決まるからです。燃料が上がれば、卸も原価も一緒に上がります。2026年4月から11月に卸が14.8円から29.2円/kWhに上がっても、一次の火力の札は2.15〜3.10円のままでした。",
+   "q": "火力の札は、なぜ卸の値段が上がっても2〜3円のままなのですか？"
+  },
+  {
+   "a": "西（中部〜九州）は2026年6月に一次の札が増えて、札が買う量を超えました（札÷買う量が0.91から1.28へ）。東（東北・東京）は、10月1日に買う量が減って超えました（0.86から1.45へ）。超えるまでは、席の値段は上限価格の8割前後のままで、超えた後に、まず通らない札が出て、続いて値段が下がりました。",
+   "q": "席の値段は、なぜ西が先に下がったのですか？"
+  }
+ ],
+ "column-balancing-stats-daily.html": [
+  {
+   "a": "上がるか下がるかは、ほとんど読めません。値段の水準は前の日の近くに来やすい物でしたが、「前の日と同じ」と置く予想がよく当たったのは、ルールの変更で段があった時期（2026年9月18日〜11月27日）で、段の無い7〜8月は当たりませんでした。大きく動いたのは、買う量や上限価格のルールが変わった日です。",
+   "q": "需給調整市場の値段は、翌日を予想できますか？"
+  },
+  {
+   "a": "効き方は商品で違います。三次②は、空模様で買う量が変わり、太陽光が中くらいに出た日にいちばん多く買われました。暑さは、卸の値段を通って火力・揚水の札に届きます。蓄電池の札に天気が届いた形は、2026年4〜8月には見つかっていません。同じ月の中の日ごとの上がり下がりのうち、天気が卸と需要を通して言い当てた分は5〜8%でした。",
+   "q": "天気は、需給調整市場の値段に効きますか？"
+  },
+  {
+   "a": "過去の例では、始まる4日〜約2か月（69日）前に、公開の資料に出ていました。上限価格10円（2026年9月1日）は49日前に案、東日本の一次の式の見直し（10月1日）は62日前に決定、関西の買う量の増加（11月4日から）は36日前に図で予告されています。出る場所は、広域機関の小委員会、国の作業部会、監視等委員会の専門会合、取引所のお知らせ、送配電のお知らせです。",
+   "q": "買う量や上限価格の変更は、どのくらい前に分かりますか？"
+  }
+ ],
+ "column-balancing-stats-quantity.html": [
+  {
+   "a": "市場で買う量は「要る量の表 − 市場の外で確保する分」です。要る量は、電気のゆれに備えるための式で決まり、取引所が「調整力必要量」として半年分ずつ公表します。そこから、揚水発電の随意契約など市場の外で確保する分を引きます。2026年3月14日からは、三次②を除く全ての商品で、ふだんのゆれに備える分は、ゆれの幅の1つ分（1σ）までを市場で買い、それを超える分は市場の外で確保します（一次のうち、いちばん大きな発電機が止まった時の備えは、今も市場で買います）。値段は、この式に入っていません。",
+   "q": "需給調整市場の買う量（募集量）は、どう決まりますか？"
+  },
+  {
+   "a": "いいえ。電気の余裕が小さいコマ（翌々日の広域予備率が10%未満）でも、市場で買う量は増えません。増やす分は、市場に出ていない発電所の余力で確保するルールです。三次②は逆に、そのコマで表が替わり、買う量が約6割減りました（2026年3月14日〜8月で −61%）。",
+   "q": "電気の余裕が小さい日は、市場で多く買うのですか？"
+  },
+  {
+   "a": "2026年11月（27日まで）に席がいっぱいだったコマの割合は、中部96%・東京81%・九州56%・東北10%で、関西・中国・北陸・四国・北海道は0%でした。そのエリアにある席の電源の落札が、席の数 − 1MW 以上になった30分を数えた値です（電力需給調整力取引所の取引結果を当社が集計）。",
+   "q": "一次オフライン枠（席）は、どのエリアで埋まっていますか？"
+  }
+ ],
+ "column-balancing-stats.html": [
+  {
+   "a": "売り手が入れた札の値段で決まります。通った札は、それぞれ自分が付けた値段で払われます（上限価格を超えた分だけ、上限価格に直ります）。買い手の送配電は量だけを決め、値段は付けません。受け取りは「通った札の値段 × 通った割合」です。",
+   "q": "需給調整市場の値段は、何で決まりますか？"
+  },
+  {
+   "a": "2つの事と同じ時期に下がりました。①一次の上限価格が、19.51円から15円、10円へ下がった。②席が入っている一次の範囲で、札が買う量を超えるようになった（西＝中部〜九州は6月、東＝東北・東京は10月）。どれがどれだけ効いたかは、分けられません。席の全国の平均は、2026年2月の18.14円×94%から、10月の2.69円×65%になりました。",
+   "q": "蓄電池の席（一次オフライン枠）の値段は、なぜ2026年に下がったのですか？"
+  },
+  {
+   "a": "このページは過去に起きた事の説明で、先の値段は書いていません。日々の値段は前の日の近くに来やすい物でしたが、上がるか下がるかは、ほとんど読めませんでした。前もって分かるのは、買う量や上限価格のルールが変わる日です。確かめた5つの大きな変わり目は、始まる4日〜約2か月前に、公開の資料に出ていました。",
+   "q": "需給調整市場の、この先の値段は分かりますか？"
+  }
+ ],
  "column-bess-insurance.html": [
   {
    "a": "そのままでは使えません。太陽光で主流の動産総合保険は、出力500kW以上の発電所を対象外と各社の約款で定めていて、系統用蓄電所の本体は基本的に動産総合保険では受けられません。財物保険（企業財産包括）と機械保険に振り替え、BI・PL・サイバー・盗難を加えた6層で組み、蓄電池の実績がある代理店・ブローカーから見積を取ります。",
@@ -465,6 +521,62 @@
    "q": "What is the balancing market price cap now, and is ¥7.21 next?"
   }
  ],
+ "en/column-balancing-stats-bids.html": [
+  {
+   "a": "Five products, all except Tertiary Reserve 2, have a price cap. For Primary Reserve, Secondary Reserve 1 and the combined product it came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September 2026). Secondary Reserve 2 and Tertiary Reserve 1 stay at ¥7.21, and Tertiary Reserve 2 has no price cap. The unit is ¥ per kW per 30 minutes. The government's report of 24 November 2026 says the shape of the balancing market will be “examined further”.",
+   "q": "What is the price cap in Japan's balancing market?"
+  },
+  {
+   "a": "For large thermal and pumped-hydro plants, the guide price of a bid is “the profit it could have made selling wholesale (the opportunity cost) + ¥0.33 + fees”. It is set by the gap between the wholesale price and the fuel cost, not by the wholesale price itself. When fuel goes up, wholesale prices and costs go up together. From April to November 2026, wholesale prices rose from ¥14.8 to ¥29.2/kWh, yet thermal bids for Primary Reserve stayed at ¥2.15–3.10.",
+   "q": "Why do thermal bids stay at ¥2–3 even when wholesale prices rise?"
+  },
+  {
+   "a": "In the West (Chubu to Kyushu), Primary Reserve bids increased in June 2026 and came to exceed the volume sought (bids ÷ volume sought went from 0.91 to 1.28). In the East (Tohoku and Tokyo), the volume sought was cut on 1 October and bids came to exceed it (from 0.86 to 1.45). Until then the seat price stayed at around 80% of the price cap; afterwards, bids first began to go unaccepted, and then the price fell.",
+   "q": "Why did the seat price fall first in the West?"
+  }
+ ],
+ "en/column-balancing-stats-daily.html": [
+  {
+   "a": "Whether it will rise or fall can hardly be read. The price level tended to land near the previous day's, but a forecast of “the same as the previous day” did well only in a period with steps from rule changes (18 September to 27 November 2026), and did not do well in July and August, when there were no steps. The big moves came on days when the rules on the volume sought or the price cap changed.",
+   "q": "Can you forecast tomorrow's price in Japan's balancing market?"
+  },
+  {
+   "a": "It depends on the product. For Tertiary Reserve 2, the volume sought changes with the sky, and the most was bought on days when solar output was middling. Heat reaches thermal and pumped-hydro bids through wholesale prices. No sign of the weather reaching battery bids was found in April–August 2026. Of the day-to-day rises and falls within the same month, the share the weather explained through wholesale prices and demand was 5–8%.",
+   "q": "Does the weather affect prices in Japan's balancing market?"
+  },
+  {
+   "a": "In past cases they appeared in public papers 4 days to about 2 months (69 days) before they took effect. The ¥10 price cap (1 September 2026) was proposed 49 days before; the review of Primary Reserve's formula for eastern Japan (1 October) was decided 62 days before; and the increase in Kansai's volume sought (from 4 November) was announced in a chart 36 days before. They appear in OCCTO's subcommittee, the government's working groups, the monitoring commission's expert meetings, the exchange's notices and the grid companies' notices.",
+   "q": "How far in advance are changes to the volume sought or the price cap known?"
+  }
+ ],
+ "en/column-balancing-stats-quantity.html": [
+  {
+   "a": "The volume bought in the market is “the required-volume table − what is secured outside the market”. The required volume is set by a formula for covering fluctuations in electricity, and the exchange publishes it, half a year at a time, as the “Required balancing capacity”. From that, what is secured outside the market, such as negotiated contracts with pumped-hydro plants, is subtracted. From 14 March 2026, for every product except Tertiary Reserve 2, the cover against ordinary fluctuations is bought in the market up to one width of the fluctuation (1σ), and anything beyond that is secured outside the market (for Primary Reserve, the cover for the largest generator tripping is still bought in the market). Price does not enter this formula.",
+   "q": "How is the volume sought (procurement volume) in Japan's balancing market decided?"
+  },
+  {
+   "a": "No. Even in slots where the margin is small (a cross-regional reserve margin below 10% for the day after next), the volume bought in the market does not increase. The rule is that the extra is secured from the spare capacity of plants not offered in the market. Tertiary Reserve 2 goes the other way: in those slots its table switches, and the volume sought fell by about 60% (−61% from 14 March to August 2026).",
+   "q": "On days when the power supply margin is small, does the market buy more?"
+  },
+  {
+   "a": "In November 2026 (to the 27th), the share of slots with seats full was 96% in Chubu, 81% in Tokyo, 56% in Kyushu and 10% in Tohoku, and 0% in Kansai, Chugoku, Hokuriku, Shikoku and Hokkaido. It counts the 30-minute slots in which awards to seat resources located in the area reached the number of seats minus 1 MW or more (ScienceX tally of trading results from the Electric Power Reserve Exchange).",
+   "q": "In which areas is the offline category of Primary Reserve (the seats) full?"
+  }
+ ],
+ "en/column-balancing-stats.html": [
+  {
+   "a": "The prices of the bids that bidders submit. Each accepted bid is paid at the price it named (only the part above the price cap is brought down to the cap). The buyers, the grid companies, set only the volume and do not set a price. Income is “the price of accepted bids × the share accepted”.",
+   "q": "What sets prices in Japan's balancing market?"
+  },
+  {
+   "a": "It fell at the same time as two things happened. ① The price cap for Primary Reserve came down from ¥19.51 to ¥15 and then ¥10. ② In the Primary Reserve regions that contain the seats, bids came to exceed the volume sought (the West, Chubu to Kyushu, in June; the East, Tohoku and Tokyo, in October). How much each contributed cannot be separated. The nationwide average for the seats went from ¥18.14 × 94% in February 2026 to ¥2.69 × 65% in October.",
+   "q": "Why did the price of the battery seats (the offline category of Primary Reserve) fall in 2026?"
+  },
+  {
+   "a": "This page explains what happened in the past and does not give future prices. Daily prices tended to land near the previous day's, but whether they would rise or fall could hardly be read. What can be known in advance are the days when the rules on the volume sought or the price cap change. The five big turning points we checked appeared in public papers 4 days to about 2 months before they took effect.",
+   "q": "Can you tell future prices in Japan's balancing market?"
+  }
+ ],
  "en/column-bess-insurance.html": [
   {
    "a": "Not as it is. Movables comprehensive insurance, the mainstay for solar, excludes generation facilities of 500kW or more in each carrier's policy wording, so a grid-scale battery site cannot, in principle, be underwritten under it. Owners shift to property insurance plus machinery breakdown, add BI, liability, cyber and theft, and request quotes through a broker with battery storage experience.",
@@ -842,6 +954,62 @@
   {
    "a": "没有。以一次为例，必要量由σ乘在其上的平常时部分，与为分区内最大发电厂停机做准备、不随σ变化的异常时部分相加而成。本公司按EPRX公布的数字相除，2026年度对2025年度，一次的必要量为0.55、募集量为0.62，复合商品为0.97，变成三分之一的商品×分区一个也没有。全国的募集量中，减到一半以下的，只有储能中标份额占98〜100%的一次离线额度（0.45）。",
    "q": "由3σ改为1σ后，募集量变成三分之一了吗？"
+  }
+ ],
+ "zh-column-balancing-stats-bids.html": [
+  {
+   "a": "上限价格设在除三次备用②外的5种产品上。一次调频・二次调频①・复合产品，从19.51日元降到15日元（2026年3月14日）、10日元（2026年9月1日）。二次调频②・三次备用①仍为7.21日元，三次备用②没有上限价格。单位是 日元/kW・30分钟。2026年11月24日的政府报告，对辅助服务市场的应有形态写的是“继续研讨”（原文：引き続き検討）。",
+   "q": "辅助服务市场的上限价格是多少？"
+  },
+  {
+   "a": "大型火电・抽水蓄能的报价参考为“在批发市场本可赚到的利润（机会成本）＋0.33日元＋手续费”，它不是由批发电价本身，而是由批发电价与燃料成本之差决定的。燃料上涨时，批发电价与成本一起上涨。2026年4月到11月批发电价从14.8日元涨到29.2日元/kWh，一次调频的火电报价仍在2.15〜3.10日元。",
+   "q": "批发电价上涨，为什么火电的报价仍在2〜3日元？"
+  },
+  {
+   "a": "西（中部〜九州）在2026年6月一次调频的报价增加，超过了采购量（报价÷采购量从0.91升到1.28）。东（东北・东京）是在10月1日采购量减少后超过的（从0.86升到1.45）。超过之前，座位的价格一直在上限价格的8成左右；超过之后，先出现不中标的报价，接着价格下降。",
+   "q": "座位的价格，为什么西先下降？"
+  }
+ ],
+ "zh-column-balancing-stats-daily.html": [
+  {
+   "a": "涨还是跌，几乎读不出来。价格水平容易落在前一天附近，但“与前一天相同”这一预测准确的，是因规则变更出现台阶的时期（2026年9月18日〜11月27日），没有台阶的7〜8月并不准。大幅变动的，是采购量与上限价格规则改变的日子。",
+   "q": "能预测辅助服务市场第二天的价格吗？"
+  },
+  {
+   "a": "影响方式因产品而不同。三次备用②的采购量随天空状况变化，在太阳能出力中等的日子采购最多。炎热经由批发电价，影响火电・抽水蓄能的报价。天气影响储能报价的形态，在2026年4〜8月没有找到。同一个月内每天的涨跌中，天气通过批发电价与需求猜中的部分为5〜8%。",
+   "q": "天气会影响辅助服务市场的价格吗？"
+  },
+  {
+   "a": "过去的例子中，都在开始前4天〜约2个月（69天）就出现在公开资料里。上限价格10日元（2026年9月1日）在49天前提出方案，东日本一次调频公式的重新审定（10月1日）在62天前决定，关西采购量的增加（11月4日起）在36天前用图预告。出现的地方有：广域机构的小委员会、政府的工作部会、监视等委员会的专门会议、交易所的通知、输配电企业的通知。",
+   "q": "采购量与上限价格的变更，能提前多久知道？"
+  }
+ ],
+ "zh-column-balancing-stats-quantity.html": [
+  {
+   "a": "市场采购量＝“所需量的表 − 在市场之外确保的部分”。所需量由应对电力波动的公式决定，交易所以“调整力必要量”为名，每次公布半年的量。再从中扣除抽水蓄能随意合同等在市场之外确保的部分。2026年3月14日起，除三次备用②外的所有产品，应对日常波动的部分在市场里只买到1个波动幅度（1σ），超出的部分在市场之外确保（一次调频中，应对最大一台发电机停机的备量，现在仍在市场里买）。价格不在这个公式里。",
+   "q": "辅助服务市场的采购量（募集量）是怎样决定的？"
+  },
+  {
+   "a": "不会。即使是电力余裕小的时段（后天的广域备用率低于10%），市场采购量也不会增加。按规则，增加的部分靠未进入市场的电厂余力来确保。三次备用②则相反，在这样的时段表会换掉，采购量减少约6成（2026年3月14日〜8月为 −61%）。",
+   "q": "电力余裕小的日子，市场会多买吗？"
+  },
+  {
+   "a": "2026年11月（截至27日）座位已满的时段比例，中部96%・东京81%・九州56%・东北10%，关西・中国地区・北陆・四国・北海道为0%。这是统计位于该分区的座位电源中标量达到“座位数 − 1MW”以上的30分钟所得的值（本公司汇总电力供需调整力交易所的交易结果）。",
+   "q": "一次调频离线类别（座位）在哪些分区被填满？"
+  }
+ ],
+ "zh-column-balancing-stats.html": [
+  {
+   "a": "由卖方提交的报价价格决定。中标的报价，各自按自己报出的价格结算（只有超过上限价格的部分，改按上限价格结算）。买方输配电企业只决定量，不定价格。收入＝“中标价格 × 中标比例”。",
+   "q": "辅助服务市场的价格由什么决定？"
+  },
+  {
+   "a": "它与2件事在同一时期发生下降。①一次调频的上限价格从19.51日元降到15日元、10日元。②在座位所在的一次调频采购范围内，报价开始超过采购量（西＝中部〜九州在6月，东＝东北・东京在10月）。哪件事起了多大作用，无法分开。座位的全国平均，从2026年2月的18.14日元×94%，变为10月的2.69日元×65%。",
+   "q": "储能的座位（一次调频离线类别）的价格，为什么在2026年下降了？"
+  },
+  {
+   "a": "本页是对过去已发生之事的说明，没有写今后的价格。每天的价格容易落在前一天附近，但涨还是跌，几乎读不出来。能事先知道的，是采购量与上限价格规则改变的日子。核实过的5次大的转折点，都在开始前4天〜约2个月就出现在公开资料里。",
+   "q": "能知道辅助服务市场今后的价格吗？"
   }
  ],
  "zh-column-bess-insurance.html": [

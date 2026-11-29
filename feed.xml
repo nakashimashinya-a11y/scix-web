@@ -6,7 +6,35 @@
 <description>系統用蓄電池の制度・市場・税制・用地・売買の解説コラムの新着。</description>
 <language>ja</language>
 <atom:link href="https://www.scix.co.jp/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 24 Nov 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Sun, 29 Nov 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>需給調整市場の買う量と「席」 — 募集量はルールで決まり、席の数はエリアごとに決まる</title>
+<link>https://www.scix.co.jp/column-balancing-stats-quantity</link>
+<description>需給調整市場の買う量（募集量）はルールで決まり、一次は2024年4月の3,354MWから2026年10月の1,096MWへ減りました。蓄電池の入る席（一次オフライン枠）は数がエリアごとに決まり、東京・中部は夏から埋まり、関西・中国は空いたまま。エリア差の訳を読みます。</description>
+<pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats-quantity</guid>
+</item>
+<item>
+<title>需給調整市場の日々の動きと、市場レポートの読み方 — 前の日・曜日・天気・予定</title>
+<link>https://www.scix.co.jp/column-balancing-stats-daily</link>
+<description>需給調整市場の日々の値段は、前の日の近くに来やすく、上がるか下がるかはほとんど読めません。大きく動いたのは、ルールが変わった日でした。曜日・休日、天気と三次②、前もって公表される予定まで、速報と月報の早見表つきで、見通しの読み方をまとめます。</description>
+<pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats-daily</guid>
+</item>
+<item>
+<title>需給調整市場の札と値段 — 売り手は2種類、上限価格は19.51→15→10円</title>
+<link>https://www.scix.co.jp/column-balancing-stats-bids</link>
+<description>需給調整市場の売り手は、火力・揚水と蓄電池の2種類です。火力の札は2〜3円前後のまま、蓄電池の席の値段は、上限価格が19.51→15→10円と下がる中で段で下がり、2026年10月は2.69円でした。西は6月、東は10月に札が買う量を超えた後の流れを読みます。</description>
+<pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats-bids</guid>
+</item>
+<item>
+<title>需給調整市場の値段は、なぜ動くのか — 統計で読む7つの要点</title>
+<link>https://www.scix.co.jp/column-balancing-stats</link>
+<description>需給調整市場の値段・買う量・札を、取引所（EPRX）の公表値と国の資料で2024年4月〜2026年11月27日まで数え直しました。受け取りは「通った札の値段×通った割合」。買う量はルールで決まり、売り手は2種類。電力の専門でない方に向けた、7つの要点です。</description>
+<pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats</guid>
+</item>
 <item>
 <title>アグリゲーターの「何MW」は、見込みか、動いている分か</title>
 <link>https://www.scix.co.jp/column-aggregators-volume</link>
@@ -188,34 +216,6 @@
 <description>大きな発電所が1台止まると、周波数は数秒で落ちます。回る機械が減るほど落ち方は速くなるので、穴を埋める側も速く動く必要があります。日本のいちばん速い調整力は10秒以内。英国と豪州は1秒以内の商品を作りました。</description>
 <pubDate>Sun, 13 Sep 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-somosomo-4</guid>
-</item>
-<item>
-<title>電圧を保つ働きと停電（スペイン・ポルトガル）— 回る機械が減った系統では、何が消えるのか</title>
-<link>https://www.scix.co.jp/column-somosomo-3</link>
-<description>2025年4月28日、スペインとポルトガルの全域が停電しました。原因を調べたENTSO-Eの最終報告（2026年3月20日）が指したのは、はずみの不足ではなく、電圧を保つ働きの不足でした。回る機械が黙ってしていた仕事の一つが、消えていたのです。</description>
-<pubDate>Sun, 13 Sep 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-somosomo-3</guid>
-</item>
-<item>
-<title>蓄電池の採算を自分で計算する — いくらで買って、いくら戻るのか</title>
-<link>https://www.scix.co.jp/column-somosomo-20</link>
-<description>答えは案件ごとに違うので、計算機を置きました。目盛りは全部公表値——調整力の単価（3〜10円）、約定率、席代（8,785〜15,112円/kW）、差益、建設費（2〜8万円/kWh）。</description>
-<pubDate>Sun, 13 Sep 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-somosomo-20</guid>
-</item>
-<item>
-<title>周波数を保つ「おまけ」と調整力の値段 — 昔は蓄電池がなくても回っていたよね</title>
-<link>https://www.scix.co.jp/column-somosomo-2</link>
-<description>回っていました。火力・水力・原子力は大きな機械が回って発電し、周波数や電圧を保つ働きが「おまけ」で付いてきたからです。おまけに値段がついたのは2016年度、市場になったのは2021年4月、5つの商品が揃ったのは2024年4月です。</description>
-<pubDate>Sun, 13 Sep 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-somosomo-2</guid>
-</item>
-<item>
-<title>蓄電池の置き場所と系統の制約 — 蓄電池は、どこに置いても同じなのか</title>
-<link>https://www.scix.co.jp/column-somosomo-19</link>
-<description>同じエリアの中なら、周波数はほぼ一つで、電気は一瞬で伝わります。新潟の発電所の電気を東京で使えるのと同じで、周波数を戻す働きは場所を選びません。ただし3つの制約があります。エリアをつなぐ線の太さ、送電線の混み具合、そして東と西で周波数が違うことです。</description>
-<pubDate>Sun, 13 Sep 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-somosomo-19</guid>
 </item>
 </channel>
 </rss>
