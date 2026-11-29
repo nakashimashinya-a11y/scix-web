@@ -1687,7 +1687,7 @@ def long_sections(d, lang, figs, ver, fig):
                 round(rs["share_err"] * 100), "・".join(d_ja(x) for x in rs["days"]), round(rs["share_rows"] * 100))) if J else
                 "In past 5–8 week outlooks, %d%% of the error came from outlooks that spanned a rule change (%s), which were %d%% of all outlooks. When the rules change, long-range outlooks miss by a lot." % (
                 round(rs["share_err"] * 100), ", ".join(d_en(x) for x in rs["days"]), round(rs["share_rows"] * 100))))
-        p.append('<p class="md-note">%s <a href="%s/%s" download>%s</a></p>' % (esc("長さごとの当たり具合（全国と9エリアまとめ）:" if J else "Accuracy by horizon (national and 9 areas pooled):"), base, LONG_ACC_CSV, esc("CSV")))
+        p.append('<p class="md-note">%s <a href="%s/%s" download>%s</a></p>' % (esc("数字の CSV:" if J else "CSV:"), base, LONG_ACC_CSV, esc("長さごとの当たり具合（全国と9エリアまとめ）" if J else "accuracy by horizon (national and 9 areas pooled)")))
         p.append(disc)
         return ("accuracy-long", "長い先はどこまで当たるか" if J else "How far ahead the outlook holds", "\n".join(x for x in p if x))
 
