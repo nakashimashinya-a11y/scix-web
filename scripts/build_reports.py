@@ -81,6 +81,36 @@ DR2_REGISTER_EN = "https://dealroom.scix.co.jp/en/register"
 FIG_FILE = {1: "f9", 2: "f15", 3: "f18", 4: "f16", 5: "f13", 6: "f14", 7: "f5", 8: "f17", 9: "f1", 10: "f2", 11: "f12", 12: "f3", 13: "f10", 14: "f6", 15: "f7", 16: "f21", 17: "f22", 18: "f23", 19: "f24", 20: "f25"}   # bin/monthly_report.py の FIG_FILE と同じ（2026-11-05 の並び: 3つの稼ぎ口→①需給調整→②卸電気→③容量→当社の記録。2026-11-05 に図7＝管区ごとの約定率 f18 を足した。2026-11-29 に図16〜20＝「これから」のかたまりの図（見通し f21・必要量の表 f22・停止の計画 f23・これからの日程 f24・振り返り f25）を足した＝その図のある号だけ。同じ日に試した f19・f20 は外した）
 NAME, NAME_EN = "蓄電所の市場ノート", "Battery Storage Market Notes"
 HOME_FIG = "f16"          # トップの札に出す図（一次調整力の席の取り合い）
+# 表を使わない号（bin/monthly_report.py の旗 monthly_no_tables_enabled・2026-11-29）は、図の番号を号の中の並びで振り、番号→ファイルを
+# md と同じフォルダの <md の名前>_figs.json に置く。ある号はそれを、無い号（今までの号）は FIG_FILE を使う（set_fig_map が切り替える）。
+FIG_ACTIVE = dict(FIG_FILE)
+DT_MARK = "<!-- data-table -->"   # 表を使わない号の隠れた表（頁には出さず、CSV への結びにする。号をまたいだ数字の頁は今までどおり読む）
+CSV_OUT = []                      # render_section が見つけた隠れた表 [(ファイル名, 行, 出典)]（render_month が号の CSV にする）
+
+
+def csv_bytes(rows, src, key, lang="ja"):
+    """隠れた表を CSV に（1行目に出典と号）。表の字のまま（数字を作り直さない）。"""
+    import csv as _csv
+    import io as _io
+    buf = _io.StringIO()
+    w = _csv.writer(buf, lineterminator="\n")
+    w.writerow([("# 出典: %s（%s 号・サイエンスエックス株式会社 蓄電所の市場ノート）" if lang == "ja" else "# Source: %s (%s issue, Science X Inc. Battery Storage Market Notes)")
+                % ((src.split(":", 1)[-1].strip() if src else ("公表データの当社集計" if lang == "ja" else "our tally of published data")), key)])
+    for r in rows:
+        w.writerow(r)
+    return ("\ufeff" + buf.getvalue()).encode("utf-8")
+
+
+def set_fig_map(m):
+    """号 m の図の番号→ファイルに切り替える（_figs.json が無ければ FIG_FILE）。"""
+    global FIG_ACTIVE
+    FIG_ACTIVE = dict(FIG_FILE)
+    p = (m.get("md") or "")[:-3] + "_figs.json" if m.get("md") else ""
+    if p and os.path.isfile(p):
+        try:
+            FIG_ACTIVE = {int(k): v for k, v in json.load(open(p, encoding="utf-8")).items()}
+        except (OSError, ValueError, AttributeError):
+            FIG_ACTIVE = dict(FIG_FILE)
 # 号の頁の SNS 用の画像（og:image）。号ごとに数字の変わる図を、トップの札と同じ図から先に選ぶ。図1（3つの稼ぎ口の模式図）は
 # 毎号同じなので使わない。大きさと縦横比（1.91:1 に近い）が合わなければ次の図、どれも合わなければ今の共通の1枚のまま。
 OG_MIN_W, OG_RATIO = 1200, (1.6, 2.1)
@@ -178,8 +208,14 @@ def parse_md(text, lang="ja"):
     body = text.split("\n---\n")[0]
     footer = text.split("\n---\n")[1] if "\n---\n" in text else ""
     sections, cur, intro = [], None, []
+    dt = False
     for l in body.splitlines():
         s = l.strip()
+        if s == DT_MARK:                                 # 次の表は隠れた表（頁には CSV への結びだけ）
+            dt = True
+            continue
+        if not s.startswith("|"):
+            dt = False if s else dt
         if not s or s.startswith("<!--") or s.startswith("# "):
             continue
         if re.match(r"サイエンスエックス株式会社　発行", s) or re.match(r"Science X Inc\.\s+Published", s):
@@ -194,10 +230,11 @@ def parse_md(text, lang="ja"):
                 cells = [c.strip() for c in s.strip("|").split("|")]
                 if set("".join(cells)) <= set("-: "):
                     continue
-                if cur["items"] and cur["items"][-1][0] == "table":
+                tk = "dtable" if dt else "table"
+                if cur["items"] and cur["items"][-1][0] == tk:
                     cur["items"][-1][1].append(cells)
                 else:
-                    cur["items"].append(("table", [cells]))
+                    cur["items"].append((tk, [cells]))
             elif s.startswith("- "):
                 cur["items"].append(("li", s[2:].strip()))
             elif re.match(r"^（図\d+", s):
@@ -232,7 +269,7 @@ def fig_sources(m, sub="figs"):
 
 def en_fig_by_number(files):
     """英語の図（ファイル番号 → パス）を、図の番号 → パスにする（図4 は f9.png など）。"""
-    return {n: files[k] for n, k in ((n, int(f[1:])) for n, f in FIG_FILE.items()) if k in files}
+    return {n: files[k] for n, k in ((n, int(f[1:])) for n, f in FIG_ACTIVE.items()) if k in files}
 
 
 def render_pdf_pages(pdf, tmp):
@@ -256,7 +293,7 @@ def png_size(p):
 
 def pick_og(figs):
     """号の SNS 用の画像にする図の番号（figs＝図の番号 → パス）。合う物が無ければ None（共通の1枚のまま）。"""
-    home_n = next((n for n, f in FIG_FILE.items() if f == HOME_FIG), None)
+    home_n = next((n for n, f in FIG_ACTIVE.items() if f == HOME_FIG), None)
     order = ([home_n] if home_n in figs else []) + [n for n in sorted(figs) if n not in (home_n, 1)]
     for n in order:
         w, h = png_size(figs[n])
@@ -575,6 +612,13 @@ def render_section(sec, figs, month_key, used, lang="ja"):
             out.append('<div class="rp-table"><table><thead><tr>' + "".join(f"<th>{esc(c)}</th>" for c in head) + "</tr></thead><tbody>"
                        + "".join("<tr>" + "".join(f'<td{" class=rp-n" if j and num.match(c) else ""}>{esc(c)}</td>' for j, c in enumerate(r)) + "</tr>" for r in body_rows)
                        + "</tbody></table></div>")
+            prev_fig = False
+        elif kind == "dtable":                         # 表を使わない号の隠れた表: 頁には CSV への結び（細かい数字は CSV で）
+            src = next((t for k2, t in items[i + 1:] if k2 == "li" and t.startswith(src_pre)), "")
+            name = "data-s%s-%d.csv" % (sec["num"] or "0", sum(1 for k2, _ in items[:i] if k2 == "dtable") + 1)
+            CSV_OUT.append((name, txt, src))
+            lab = ("この数字の表（CSV）" if lang == "ja" else "These figures as a table (CSV)")
+            out.append(f'<p class="md-note"><a href="{base}/{month_key}/{name}" download>{esc(lab)}: {esc(" / ".join(txt[0][:4]))}{" …" if len(txt[0]) > 4 else ""}</a></p>')
             prev_fig = False
         elif kind == "html":                           # move_partial が置く速報への案内（中身は決まった文だけ）
             out.append(txt)
@@ -898,7 +942,7 @@ def home_card(m, doc, figs, lang="ja"):
     s1 = moves_sec(doc)
     src = "出典:" if lang == "ja" else "Source"
     moves = [t for k, t in (s1["items"] if s1 else []) if k == "li" and not t.startswith(src)][:3]
-    fn = next((n for n, f in FIG_FILE.items() if f == HOME_FIG), None)
+    fn = next((n for n, f in FIG_ACTIVE.items() if f == HOME_FIG), None)
     hit = next(((s, t) for s in doc["sections"] for k, t in s["items"] if k == "fig" and fn and re.match(r"(?:図|Figure )%d\b" % fn, t)), (None, ""))
     sec_f, cap_f = hit
     if lang == "ja":
@@ -1025,11 +1069,15 @@ def main():
             nav = (months[i + 1]["key"] if i + 1 < len(months) else None, months[i - 1]["key"] if i > 0 else None)
             if not doc["issued"]:
                 print(f"NG {m['key']}: 発行日が MD に無い"); return 2
+            set_fig_map(m)                               # 表を使わない号は号の図の番号（_figs.json）
+            CSV_OUT.clear()
             figs = en_fig_by_number(fig_sources(m))      # 図N → ファイル（図4 は f9.png など。日本語も同じ対応＝2026-11-02 まで図4〜10 が題と別の図だった）
             page_imgs = {} if figs else render_pdf_pages(m["pdf"], tmp)
             html_, _ = render_month(m, doc, figs, page_imgs, bool(m["en_md"]), nav)
             d = f"research/{m['key']}"
             files[f"{d}/index.html"] = html_.encode("utf-8")
+            for name, rows, src in CSV_OUT:              # 隠れた表の CSV（1行目に出典）
+                files[f"{d}/{name}"] = csv_bytes(rows, src, m["key"], "ja")
             files[f"{d}/scix-bess-monthly-{m['key']}.pdf"] = open(m["pdf"], "rb").read()
             for n, p in figs.items():
                 files[f"{d}/f{n}.png"] = open(p, "rb").read()
@@ -1042,6 +1090,7 @@ def main():
                          "lead": " ".join(moves[:2]) or doc["intro"]})
         files["research/index.html"] = render_index(rows, any(m["en_md"] for m in months)).encode("utf-8")
         latest = months[0]                                # find_months は新しい月が先（2026-11-05 バックナンバーを足したら [-1] は一番古い4月号になる。最新月が一番上に来るようにする）
+        set_fig_map(latest)
         home = put_home("index.html", home_card(latest, docs[latest["key"]], en_fig_by_number(fig_sources(latest))))
         if home is not None:
             files["index.html"] = home.encode("utf-8")
@@ -1052,10 +1101,14 @@ def main():
             doc = docs[m["key"] + ":en"]
             if not doc["issued"]:
                 print(f"NG {m['key']}: 英語版の発行日（Published …）が MD に無い"); return 2
+            set_fig_map(m)
+            CSV_OUT.clear()
             figs = en_fig_by_number(fig_sources(m, "figs_en"))
             html_, _ = render_month_en(m, doc, figs, nav_en)
             d = f"en/research/{m['key']}"
             files[f"{d}/index.html"] = html_.encode("utf-8")
+            for name, rows, src in CSV_OUT:
+                files[f"{d}/{name}"] = csv_bytes(rows, src, m["key"], "en")
             files[f"{d}/scix-bess-monthly-{m['key']}-en.pdf"] = open(m["en_pdf"], "rb").read()
             for n, p in figs.items():
                 files[f"{d}/f{n}.png"] = open(p, "rb").read()
@@ -1065,6 +1118,7 @@ def main():
         if en_rows:
             files["en/research/index.html"] = render_index_en(en_rows).encode("utf-8")
             le = [m for m in months if m["en_md"]][0]     # 英語版のある最新の月
+            set_fig_map(le)
             home = put_home("en/index.html", home_card(le, docs[le["key"] + ":en"], en_fig_by_number(fig_sources(le, "figs_en")), "en"))
             if home is not None:
                 files["en/index.html"] = home.encode("utf-8")
