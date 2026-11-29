@@ -228,7 +228,7 @@
 <h3>届かなかった物</h3>
 <p>風、台風、地震、株、為替は、待機の値段・買う量・通った割合のどれにも、はっきりとは届いていませんでした。比べ用に入れた、関係ないはずの物（月の満ち欠け・六曜・乱数）と同じくらいです。</p>
 <p>「届かない」は、効きが無いという意味ではありません。この期間の数字では、偶然と見分けられない、という意味です。蓄電池の札に天気が届かなかったと言えるのは2026年4〜8月で、9月からは、蓄電池の札が火力と同じ水準に入り、見分けられません。また、30分ごと・前日の取引という今の形は2026年3月14日からで、まだ冬を越していません。寒さと値段の関係は、今の形ではこれから数字になります。</p>
-<p><b>市場レポートでは</b> → 天気と気温は、速報の「<a href="https://www.scix.co.jp/research/flash#schedule">これからの予定と、見通しの材料</a>」に、9エリア・向こう7日のます目で並べています。三次②の値段と量が1日で跳ねた時は、まず空模様（晴れたり曇ったりの日か）と、電気の余裕が小さい日か（同じ節の「広域予備率が10%を切るコマの数」の図）を見ます。速報の「<a href="https://www.scix.co.jp/research/flash#e4">1日のどの時間が高いか</a>」で、三次②が昼に偏るのも、この商品の作りのためです。</p>
+<p><b>市場レポートでは</b> → 天気と気温は、速報の「<a href="https://www.scix.co.jp/research/flash#schedule">これからの予定と、見通しの材料</a>」に、9エリア・向こう7日のます目で並べています。三次②の値段と量が1日で跳ねた時は、まず空模様（晴れたり曇ったりの日か）と、電気の余裕が小さい日か（同じ節の「広域予備率が10%を切るコマの数」の図）を見ます。速報の「<a href="https://www.scix.co.jp/research/flash#e4">1日のどの時間が高いか</a>」は、時刻ごとの値段の図です。三次②は、買う量がほぼ昼だけなので、量の少ない時刻の値段は、ごく少ない落札から出た値として読みます。</p>
 
 <h2>決まっている予定</h2>
 <p>日々の上がり下がりは読めませんが、<strong>大きな段は、前もって公開されていました</strong>。確かめた5つの大きな変わり目は、始まる4日〜約2か月（69日）前に、公開の資料に出ています（上限価格10円は、約7か月前に、条件つきで示されていました）。</p>
@@ -265,7 +265,7 @@
 </ol>
 
 <h3>速報の札の「理由」の読み方</h3>
-<p>速報では、商品ごとの札に「理由（見通しの決め方）」を付けています。見る所は3つです。</p>
+<p>速報では、商品ごとの札（見通しを書いた枠。売りの札の事ではありません）に、「理由（見通しの決め方）」を付けています。見る所は3つです。</p>
 <dl>
 <dt>水準</dt><dd>真ん中の値の決め方です。「直近7日の真ん中の値（◯円）が続くと見ています」のように、<strong>いまの水準が続くと置いた値</strong>を書いています。何日分の、平均か真ん中の値かは、商品ごとに違います。休日や広域予備率の足し引きが式に入っている商品には、「休日」「予備率」の行が加わります。足し引きは、過去の数字で試して、入れない時より確かに外れが小さくなった物だけです。</dd>
 <dt>幅</dt><dd><strong>過去の試しの外れ方</strong>から決めた範囲です。試した回数と、そのうち幅の中に入った割合を書いています。</dd>
@@ -274,7 +274,7 @@
 
 <h3>速報の図の読み方</h3>
 <ul>
-<li><strong>管区の図の「前の日の時点の見通し」</strong>：実際の値段の線（直近4週）に、前の日の時点の「あす」の見通しを重ねています（全国は幅の帯、管区は点線）。前の日までのデータだけで計算し直した、過去の試しです。実際の線が、帯の中にあるか（全国）、点線からどれだけ離れているか（管区）で、見通しがどれだけ合っていたかを、日ごとに確かめられます。</li>
+<li><strong>管区の図の、前の日の時点の「あす」の見通し</strong>：実際の値段の線（直近4週）に重ねています（全国は幅の帯、管区は点線）。前の日までのデータだけで計算し直した、過去の試しです。実際の線が、帯の中にあるか（全国）、点線からどれだけ離れているか（管区）で、見通しがどれだけ合っていたかを、日ごとに確かめられます。</li>
 <li><strong>管区の図の「これから」</strong>：破線（今日）より右が、あすと、これから1週ずつの見通しと幅です。</li>
 <li><strong>管区どうしを比べる図</strong>：これから1週間の見通しと幅を、管区ごとに並べています。点や線の無い管区は、見通しを出していない所です。</li>
 </ul>
@@ -287,7 +287,7 @@
 <div>
 <p><span>速報のいちばん上</span><a href="https://www.scix.co.jp/research/flash#outlook">需給調整市場の見通し（管区ごと・毎朝更新）</a></p>
 <dl>
-<dt><a href="https://www.scix.co.jp/research/flash#area-pick">管区の選び口</a></dt><dd>全国と9つの管区から選ぶと、札と図が、その管区の物に替わります。</dd>
+<dt><a href="https://www.scix.co.jp/research/flash#area-pick">管区（エリア）を選ぶ</a></dt><dd>全国と9つの管区から選ぶと、札と図が、その管区の物に替わります。</dd>
 <dt>商品ごとの札</dt><dd>あすと、これから1週間の見通し（かっこの中が幅）。直近1週間の実際と並べて読みます。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#outlook">見通しの読み方</a></span></dd>
 <dt>札の「理由」</dt><dd>水準・幅・気をつける予定の3つ。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#why">「理由」の読み方</a></span></dd>
 <dt>管区の図</dt><dd>実際の線、前の日の時点の見通し、これからの見通しと幅。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#chart">図の読み方</a></span></dd>
@@ -313,8 +313,8 @@
 <dt><a href="https://www.scix.co.jp/research/flash#e1">一次調整力の応札倍率と値段</a></dt><dd>札 ÷ 買う量が1を超えたか。値段がそれに付いて動いたか。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-bids#fall">値段はどう下がったか</a></span></dd>
 <dt><a href="https://www.scix.co.jp/research/flash#e2">商品ごとの値段</a></dt><dd>平らな線は火力・揚水の札、段で動く線は蓄電池の札。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-bids#bidders">売り手は2種類</a>・<a href="https://www.scix.co.jp/column-balancing-stats-daily#persist">前の日を引きずる</a></span></dd>
 <dt><a href="https://www.scix.co.jp/research/flash#e3">商品ごとの応札倍率</a></dt><dd>倍率が動いたのは、札か、買う量か。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-quantity#need">買う量はどう決まるか</a></span></dd>
-<dt><a href="https://www.scix.co.jp/research/flash#e4">1日のどの時間が高いか</a></dt><dd>三次②は昼に偏る。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#weather">天気・気温</a></span></dd>
-<dt><a href="https://www.scix.co.jp/research/flash#e5">エリアごとの値段の幅</a></dt><dd>自分のエリアは、席が空いている側か、いっぱいの側か。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-quantity#seat">席の数</a>・<a href="https://www.scix.co.jp/column-balancing-stats-quantity#area">連系線</a></span></dd>
+<dt><a href="https://www.scix.co.jp/research/flash#e4">1日のどの時間が高いか</a></dt><dd>時刻ごとの値段。三次②は、買う量がほぼ昼だけなので、量の少ない時刻の値段は、ごく少ない落札から出た値です。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#weather">天気・気温</a></span></dd>
+<dt><a href="https://www.scix.co.jp/research/flash#e5">エリアごとの値段の幅</a></dt><dd>自分のエリアの値段の幅。エリアで違う訳は、席の埋まり方と連系線です。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-quantity#seat">席の数</a>・<a href="https://www.scix.co.jp/column-balancing-stats-quantity#area">連系線</a></span></dd>
 <dt><a href="https://www.scix.co.jp/research/flash#e6">札が落ちやすい管区と時間</a></dt><dd>通った割合。受け取りは 値段 × 通った割合。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats#k1">入口の1番</a></span></dd>
 <dt><a href="https://www.scix.co.jp/research/flash#daily">日ごとの数字</a></dt><dd>前の日と並べる。曜日で動く商品と動かない商品。<span>→ <a href="https://www.scix.co.jp/column-balancing-stats-daily#persist">前の日</a>・<a href="https://www.scix.co.jp/column-balancing-stats-daily#calendar">曜日・休日</a></span></dd>
 </dl>
