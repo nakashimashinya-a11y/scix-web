@@ -78,7 +78,7 @@ DR2_REGISTER = "https://dealroom.scix.co.jp/register"
 TITLE_V2_FROM = "2026-12"
 DR2_REGISTER_EN = "https://dealroom.scix.co.jp/en/register"
 # 図N → 図のファイル（bin/monthly_report.py の FIG_FILE と同じ。月報の節の並び）
-FIG_FILE = {1: "f9", 2: "f15", 3: "f18", 4: "f16", 5: "f13", 6: "f14", 7: "f5", 8: "f17", 9: "f1", 10: "f2", 11: "f12", 12: "f3", 13: "f10", 14: "f6", 15: "f7", 16: "f19", 17: "f20"}   # bin/monthly_report.py の FIG_FILE と同じ（2026-11-05 の並び: 3つの稼ぎ口→①需給調整→②卸電気→③容量→当社の記録。2026-11-05 に図7＝管区ごとの約定率 f18 を足した。2026-11-29 に図16＝今月の見通し f19 と図17＝向こう3か月の見通し f20 を足した＝その節のある号だけ）
+FIG_FILE = {1: "f9", 2: "f15", 3: "f18", 4: "f16", 5: "f13", 6: "f14", 7: "f5", 8: "f17", 9: "f1", 10: "f2", 11: "f12", 12: "f3", 13: "f10", 14: "f6", 15: "f7", 16: "f21"}   # bin/monthly_report.py の FIG_FILE と同じ（2026-11-05 の並び: 3つの稼ぎ口→①需給調整→②卸電気→③容量→当社の記録。2026-11-05 に図7＝管区ごとの約定率 f18 を足した。2026-11-29 に図16＝これから1〜2週間の見通し（管区×商品の格子）f21 を足した＝その節のある号だけ。同じ日に試した f19・f20 は外した）
 NAME, NAME_EN = "蓄電所の市場ノート", "Battery Storage Market Notes"
 HOME_FIG = "f16"          # トップの札に出す図（一次調整力の席の取り合い）
 # 号の頁の SNS 用の画像（og:image）。号ごとに数字の変わる図を、トップの札と同じ図から先に選ぶ。図1（3つの稼ぎ口の模式図）は
@@ -516,7 +516,7 @@ def move_partial(doc, lang="ja"):
 
 # 「これから」の節（月報の今月の見通し・先月の見通しの振り返り・新しい発表と論文＝bin/market_outlook_report.py・2026-11-29）だけ、本文の URL をリンクにする。
 # ほかの節の URL は今までどおり文字のまま（前に出した号の頁を変えない）。英語の見出しは bin/monthly_report.py の EN_OUTLOOK のとおり。
-OUTLOOK_SEC_RE = re.compile(r"の見通し｜需給調整市場$|^\d{4}年\d{1,2}月の見通しの振り返り$|^新しい発表・論文（|^Outlook for this month|^Looking back at the .*outlook|^New publications and papers|^必要量の表の月ごとの値｜需給調整市場$|^Outlook for the next three months|^Outlook by area|^Monthly values in the requirement tables")   # 2026-11-29 向こう3か月・エリアごと・必要量の表の節も
+OUTLOOK_SEC_RE = re.compile(r"の見通し｜需給調整市場$|^\d{4}年\d{1,2}月の見通しの振り返り$|^新しい発表・論文（|^Outlook for this month|^Looking back at the .*outlook|^New publications and papers|^必要量の表の月ごとの値｜需給調整市場$|^Outlook for the next three months|^Outlook by area|^Monthly values in the requirement tables|見通し｜需給調整市場（管区ごと）$|に決まっている事｜需給調整市場$|^Outlook for the next one to two weeks|^Already set for this month")   # 2026-11-29 夜: これから1〜2週間（管区ごと）と今月決まっている事の節も
 URL_IN_TEXT = re.compile(r"https?://[A-Za-z0-9._~:/?#\[\]@!$&;=%+,*'-]+")
 
 
