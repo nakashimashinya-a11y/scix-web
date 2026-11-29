@@ -11,6 +11,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 
@@ -20,6 +21,7 @@ import build_flash as b  # noqa: E402
 CODES = [("1-0", "一次調整力（オンライン）"), ("1-1", "一次調整力（オフライン）"), ("2-1", "二次調整力①"), ("2-2", "二次調整力②"),
          ("3-1", "三次調整力①"), ("3-2", "三次調整力②"), ("4-0", "複合商品")]
 ORDER = ["moves", "e1", "e2", "e3", "e4", "e5", "e6", "eprx", "j1", "j2", "j3", "j4", "j5", "jepx", "daily", "asof"]
+ORDER_O = ORDER[:1] + ["outlook", "drivers", "accuracy"] + ORDER[1:]     # 見通しがある日（「今月の動き3つ」のすぐ後に節A〜C）
 SVG = b'<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="100pt" height="50pt" viewBox="0 0 100 50"></svg>\n'
 
 
@@ -55,21 +57,82 @@ def make(e_month="2026-11", e_days=23, j_month="2026-11", j_days=24, prev=True, 
                      "for": {"jepx_day": j["latest_day"], "eprx_day": e["latest_day"]}}}
 
 
-def figs():
-    return {(lang, n): SVG for lang in ("ja", "en") for n in b.FIG_NAMES}
+def figs(outlook=()):
+    return {(lang, n): SVG for lang in ("ja", "en") for n in list(b.FIG_NAMES) + list(outlook)}
 
 
-def check_page(html, lang, d):
+def make_outlook(made_on="2026-11-24", weather=True, outages=True):
+    """合成の見通し（bin/market_flash.py の latest.json の outlook と同じ形）。"""
+    D = datetime.date.fromisoformat(made_on)
+    day = lambda k: (D + datetime.timedelta(days=k)).isoformat()  # noqa: E731
+    names = dict(CODES)
+    daily = {}
+    for i, (c, _) in enumerate(CODES):
+        lv = 2.0 + i * 0.5
+        daily[c] = {"recent": [{"date": day(k - 27), "price": lv + (k % 3) * 0.1, "req": 1000.0 + i * 100} for k in range(28)],
+                    "fcst": [{"date": day(h), "h": h, "dow": (D + datetime.timedelta(days=h)).weekday(), "holiday": (D + datetime.timedelta(days=h)).weekday() >= 5,
+                              "price": {"mid": lv, "lo80": lv * 0.8, "hi80": lv * 1.2, "lo50": lv * 0.9, "hi50": lv * 1.1, "base": lv},
+                              "req": {"mid": 1010.0 + i * 100, "lo80": 900.0, "hi80": 1100.0, "basis": "table"}} for h in range(1, 8)],
+                    "method": {"price": "level7", "base": "level7", "base_ja": "直近7日の平均", "adj": ["cal_off"] if c == "3-2" else [], "why": "…",
+                               "req": "table", "req_adj": [], "req_why": "…"},
+                    "skill": {"window": "2026-05-11..2026-11-23", "n": 190, "mae": [0.3 + h / 100 for h in range(7)], "mae_base": [0.3] * 7,
+                              "mae_naive": [0.35 + h / 100 for h in range(7)], "cover80": [0.8] * 7, "cover50": [0.55] * 7, "level": lv}}
+    ctx = {"calendar": [{"date": day(k), "dow": (D + datetime.timedelta(days=k)).weekday(), "holiday": (D + datetime.timedelta(days=k)).weekday() >= 5, "name": ""} for k in range(14)],
+           "holidays": [], "need": {"1-0": {"now": 1500.0, "next7": 1480.0, "change": {"date": day(3), "from": 1500.0, "to": 1475.0, "diff_mw": -25.0, "pct": -1.7}}},
+           "need_next_change": {"code": "3-2", "published": day(-2), "effective_from": day(3), "what": "…"},
+           "events": [{"id": "need-main-x", "date": day(3), "title": "必要量の表の月替わりで買う量が変わる", "what": "9エリア合計のコマ平均が変わる", "kind": "need",
+                       "source_title": "EPRX 調整力必要量", "source_url": "https://www.eprx.or.jp/information/requirements_table.php"},
+                      {"id": "bad", "date": day(5), "title": "売主の都合で止まる", "what": "x", "kind": "other", "source_title": "x", "source_url": "https://example.org/"}],
+           "seat": {a: {"q": 50.0, "full_share_mtd": 0.5, "p_mtd": 3.0, "r_mtd": 0.3, "cap": 10.0} for a in b.AREAS9}, "seat_window": {"from": made_on[:8] + "01", "to": made_on},
+           "reserve": {"ahead2": [{"date": day(1), "areas": {a: {"n_lt10": 3, "min": 8.0, "n_slots": 48} for a in b.AREAS9}}], "made_at": made_on + "T11:00:00+09:00"}}
+    miss = {}
+    if weather:
+        ctx["weather"] = {a: [{"date": day(h), "weather": "くもり", "pop": 30, "tmax": 10, "tmin": 2, "tmax_norm": 9.0, "tmin_norm": 1.0} for h in range(1, 8)] for a in b.AREAS9}
+        ctx["weather_made_at"] = made_on + "T11:07:00+09:00"
+    else:
+        miss["weather"] = "古い"
+    if outages:
+        ctx["outages"] = {"daily": [{"date": day(k), "火力": 40000.0, "揚水": 6000.0, "原子力": 20000.0} for k in range(-7, 15)], "made_at": made_on + "T11:02:00+09:00",
+                          "big": [{"plant": "ある揚水発電所", "unit": "1号機", "mw": 300.0, "area": "関西", "fuel": "揚水", "kind": "計画停止", "start": day(1), "end_planned": day(9), "change": "starting"},
+                                  {"plant": "ある火力発電所", "unit": "2号機", "mw": 500.0, "area": "東京", "fuel": "火力", "kind": "計画停止", "start": day(-20), "end_planned": day(2), "change": "ending"}]}
+    else:
+        miss["outages"] = "古い"
+    tested = [{"key": "cal_off", "label": "休日（土日・祝日）", "code": c, "y": "price", "result": "効いた" if c == "3-2" else "効かなかった", "detail": "…", "used": c == "3-2",
+               "numbers": {"base_half": [0.4, 0.38], "cand_half": [0.41, 0.37], "base_avg": 0.39, "cand_avg": 0.39}} for c, _ in CODES] + \
+             [{"key": "wx_tmax", "label": "最高気温（全国）", "code": "1-0", "y": "price", "result": "効かなかった", "detail": "…", "used": False,
+               "numbers": {"base_half": [0.4, 0.38], "cand_half": [0.41, 0.37]}},
+              {"key": "t2_off", "label": "三次②の跳ねる日: 休日かどうか", "code": "3-2", "y": "spike", "result": "効かなかった", "detail": "…", "used": False, "numbers": {"brier_half": [0.12, 0.2]}},
+              {"key": "new_unknown", "label": "英語の名前がまだ無い材料", "code": "1-0", "y": "price", "result": "効かなかった", "detail": "…", "used": False, "numbers": {}}]
+    o4 = {c: [{"date": day(k - 29), "kind": "test", "actual": 2.5, "mid": 2.4, "lo80": 2.0, "hi80": 2.9, "lo50": 2.2, "hi50": 2.6} for k in range(30)] for c in ("1-0", "3-2")}
+    return {"ok": True, "made_on": made_on, "generated_at": made_on + "T11:17:44+09:00", "basis": {}, "codes": [c for c, _ in CODES], "names": names, "daily": daily,
+            "area": {c: {a: {"recent7": 2.0, "fcst7": {"mid": 2.0, "lo80": 1.5, "hi80": 3.0}} for a in b.AREAS9} for c, _ in CODES},
+            "area_skill": {c: {"cover80": 0.8, "mae": 0.7, "n": 1700} for c, _ in CODES}, "tert2": None, "tert2_tested": {"threshold": 5.0, "base_rate": 0.2, "base_brier_half": [0.11, 0.23]},
+            "track": {"since": None, "n": 0, "summary": {}}, "tested": tested, "context": ctx, "missing": miss,
+            "sources": [{"key": k, "name": "出典%s" % k, "url": "https://example.org/%s" % k} for k in ("eprx", "need", "calendar", "wx_fcst", "wx_normal", "wx_obs", "jepx", "outages", "reserve")],
+            "news": [], "o4": {"codes": o4, "kinds": ["test"]}}
+
+
+def with_outlook(d, **kw):
+    x = copy.deepcopy(d)
+    x["schema"] = 2
+    x["outlook"] = make_outlook(x["made_on"], **kw)
+    x["figs"]["outlook"] = list(b.OFIG_NAMES)
+    return x
+
+
+def check_page(html, lang, d, order=None, ofigs=()):
+    order = order or ORDER
     ids = re.findall(r'<section class="md" id="([^"]+)">', html)
-    assert ids == ORDER, ids
+    assert ids == order, ids
     labels = re.findall(r'<div class="section-label">(\d\d)</div>', html)
-    assert labels == ["%02d" % i for i in range(1, len(ORDER) + 1)], labels
+    assert labels == ["%02d" % i for i in range(1, len(order) + 1)], labels
     caps = re.findall(r"<figcaption>(.*?)</figcaption>", html)
-    assert len(caps) == 11 and html.count('<figure class="rp-fig">') == 11, len(caps)
+    nf = 11 + len(ofigs)
+    assert len(caps) == nf and html.count('<figure class="rp-fig">') == nf, len(caps)
     for i, c in enumerate(caps, 1):
         assert c.startswith(("図%d　" if lang == "ja" else "Figure %d  ") % i), c[:20]
     srcs = re.findall(r'<img src="([^"?]+)\?v=\d+" width="200" height="100"', html)
-    assert srcs == ["%s/%s.svg" % (b.PATH if lang == "ja" else b.PATH_EN, n) for n in b.FIG_NAMES], srcs
+    assert srcs == ["%s/%s.svg" % (b.PATH if lang == "ja" else b.PATH_EN, n) for n in list(ofigs) + list(b.FIG_NAMES)], srcs
     for bad in ("先週の動き", "Last week (", "週ごとの数字", "By week"):
         assert bad not in html, bad
     hero = html.split('class="fl-asof"')[1].split("</div></section>")[0]
@@ -165,7 +228,111 @@ def main():
         os.remove(os.path.join(t, "figs", "en", "j5.svg"))
         got, why = b.load_figs(d, os.path.join(t, "figs"))
         assert got == {} and "j5" in why, why
+    outlook_tests(d)
     print("ok")
+
+
+def outlook_tests(d):
+    """見通しの節（2026-11-29 中島「過去の関連するデータをもとに将来の予測データも含めて提供したら」）。無い日は今までどおり（上の試験）、ある日は節A〜C と図4枚。"""
+    body = lambda h: h.split("<body")[1]  # noqa: E731
+    kroot = tempfile.mkdtemp()                         # ナレッジの頁がある場合（リンクを出す）。無い場合は下で試す
+    for pg in ("", "-daily", "-quantity", "-bids"):
+        for pre in ("", "en/"):
+            os.makedirs(os.path.join(kroot, pre or "."), exist_ok=True)
+            open(os.path.join(kroot, pre + "column-balancing-stats%s.html" % pg), "w").close()
+    b.KN_ROOT = kroot
+    x = with_outlook(d)
+    for lang in ("ja", "en"):
+        html, _, _, core = b.render(x, lang, "2026-11-24", "2026-11", figs(b.OFIG_NAMES))
+        check_page(html, lang, x, ORDER_O, b.OFIG_NAMES)
+        assert "None" not in body(html) and "nan" not in body(html).lower().replace("finance", ""), lang
+        assert not b.safety([core]) and not b.safety([core], b.brp.FORBIDDEN_EN if lang == "en" else None), b.safety([core])
+        assert (b.DISCLAIM if lang == "ja" else b.esc(b.DISCLAIM_EN)) in html, "断りの文"
+        assert ("/research/flash/" if lang == "ja" else "/en/research/flash/") + b.OUTLOOK_CSV in html, "見通しの CSV"
+        assert "売主" not in html, "禁止語に当たる予定の行は出さない"
+        a = html.split('id="outlook"')[1].split("</section>")[0]
+        assert a.count("<tr>") == 1 + 7 + 1 + 7, "商品ごとの表（7行）とエリアの表（7行）"
+        assert ("/column-balancing-stats" if lang == "ja" else "/en/column-balancing-stats") in a, "ナレッジへのリンク"
+        c = html.split('id="accuracy"')[1].split("</section>")[0]
+        assert ("英語の名前がまだ無い材料" not in c) and ("最高気温（全国）" in c if lang == "ja" else "Maximum temperature (national)" in c), "試して効かなかった材料"
+        assert html.index('id="moves"') < html.index('id="outlook"') < html.index('id="drivers"') < html.index('id="accuracy"') < html.index('id="e1"')
+        assert ('見通し: ' if lang == "ja" else "Outlook: calculated") in html.split('class="fl-asof"')[1].split("</div></section>")[0], "データの時点に見通しの材料の時点"
+    ja = b.render(x, "ja", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+    assert "売主の都合" not in ja, "禁止語に当たる予定の行は出さない"
+    assert "#bidders" in ja and "#sellers" not in ja and "/en/column-balancing-stats-bids#bidders" in b.render(x, "en", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+    assert "このすぐ下に、これから7日間の見通し" in ja.split('class="hero"')[1].split("</section>")[0], "頭の文"
+    assert "このすぐ下に" not in b.render(d, "ja", "2026-11-24", "2026-11", figs())[0]
+    assert "席がいっぱいだったコマの割合" in ja and "押されがち" not in ja and "約3分の1" not in ja and "約6割小さく" in ja
+    assert ja.count('class="fl-obox"') == 4 and "横にスクロールできます" in ja, "見通しの図だけ横にずらせる"
+    assert "やり直して" not in ja.split('id="accuracy"')[1].split("</section>")[0]
+    # ナレッジの頁が無い間はリンクを出さない（日本語と英語は別々に見る）
+    os.remove(os.path.join(kroot, "en", "column-balancing-stats-bids.html"))
+    en_ = b.render(x, "en", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+    assert "column-balancing-stats-bids" not in en_ and "/en/column-balancing-stats-daily#persist" in en_ and "column-balancing-stats-bids#bidders" in b.render(x, "ja", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+    b.KN_ROOT = os.path.join(kroot, "none")
+    for lang in ("ja", "en"):
+        h = b.render(x, lang, "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+        assert "column-balancing-stats" not in h and "ナレッジ" not in h.split('id="outlook"')[1].split('id="e1"')[0] and "(knowledge)" not in h, lang
+        check_page(h, lang, x, ORDER_O, b.OFIG_NAMES)
+    b.KN_ROOT = kroot
+    # 見通しの計算が足す鍵: skill.kind＝replay・method.band_note・tested[].label_en
+    y = copy.deepcopy(x)
+    for c in y["outlook"]["daily"]:
+        y["outlook"]["daily"][c]["skill"]["kind"] = "replay"
+    y["outlook"]["daily"]["3-2"]["method"]["band_note"] = "跳ねる日が多く、幅に入らない日が多い"
+    y["outlook"]["tested"][-1]["label_en"] = "A factor named by the outlook"
+    for lang in ("ja", "en"):
+        h = b.render(y, lang, "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+        c = h.split('id="accuracy"')[1].split("</section>")[0]
+        assert ("やり直して" if lang == "ja" else "also redone") in c, "式の選びもその日の物"
+        a_ = h.split('id="outlook"')[1].split("</section>")[0]
+        assert ("跳ねる日が多く" if lang == "ja" else "less reliable") in a_, "幅の注"
+        assert ("英語の名前がまだ無い材料" if lang == "ja" else "A factor named by the outlook") in c, "label_en があれば出す"
+    assert "#outlook" not in b.render(d, "ja", "2026-11-24", "2026-11", figs())[0], "見通しの無い頁は今のまま（CSS も足さない）"
+    # 図が欠けた・材料が古い日: 図の段・材料の段を出さず、1文だけ
+    x2 = with_outlook(d, weather=False, outages=False)
+    for lang in ("ja", "en"):
+        html = b.render(x2, lang, "2026-11-24", "2026-11", figs(["o1", "o4"]))[0]
+        check_page(html, lang, x2, ORDER_O, ["o1", "o4"])
+        dr = html.split('id="drivers"')[1].split("</section>")[0]
+        assert dr.count("取得できなかったため" if lang == "ja" else "could not be fetched") == 2, "天気と停止の段は1文だけ"
+    # 今日の物でない・ok でない見通しは出さない（頁は今のまま）
+    for bad in ({"made_on": "2026-11-23"}, {"ok": False}):
+        y = with_outlook(d)
+        y["outlook"].update(bad)
+        for lang in ("ja", "en"):
+            html = b.render(y, lang, "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
+            check_page(html, lang, y)
+    # 頁の日付が前のままの日（数字が同じ）でも、数字を作った日の見通しは出す
+    z = dict(with_outlook(d), made_on="2026-11-23", _made_on="2026-11-24")
+    check_page(b.render(z, "ja", "2026-11-23", "2026-11", figs(b.OFIG_NAMES))[0], "ja", z, ORDER_O, b.OFIG_NAMES)
+    # CSV
+    csv = b.outlook_csv(x, "ja").decode("utf-8")
+    assert csv.count("\r\n") == 1 + 7 * 7 + 1 and "一次調整力（オンライン）" in csv and "None" not in csv
+    assert b.outlook_csv(d, "en").decode("utf-8").count("\r\n") == 2, "見通しの無い日は見出しと注だけ"
+    # 入力の検査: schema 2 を読む・見通しが古ければ外して焼く・見通しの図は両方の言葉がそろった物だけ
+    with tempfile.TemporaryDirectory() as t:
+        p = os.path.join(t, "latest.json")
+        json.dump(x, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        got, why = b.load(p)
+        assert got and b.outlook_of(got), why
+        y = copy.deepcopy(x)
+        y["outlook"]["made_on"] = "2026-11-01"
+        json.dump(y, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+        got, why = b.load(p)
+        assert got and got["outlook"] is None, why
+        for lang in ("ja", "en"):
+            os.makedirs(os.path.join(t, "figs", lang))
+            for n in list(b.FIG_NAMES) + list(b.OFIG_NAMES):
+                if not (lang == "en" and n == "o2"):
+                    open(os.path.join(t, "figs", lang, n + ".svg"), "wb").write(SVG)
+        json.dump(x["figs"]["for"], open(os.path.join(t, "figs", "made_for.json"), "w"))
+        got, why = b.load_figs(x, os.path.join(t, "figs"))
+        assert len(got) == 22 + 6 and ("ja", "o2") not in got and not why, (len(got), why)
+        got, why = b.load_figs(d, os.path.join(t, "figs"))
+        assert len(got) == 22, "見通しの無い日は今までの22枚だけ"
+    shutil.rmtree(kroot, ignore_errors=True)
+    b.KN_ROOT = b.ROOT
 
 
 if __name__ == "__main__":
