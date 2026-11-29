@@ -30,7 +30,7 @@
 | 三次調整力① | Tertiary Reserve 1 (RR) | EPRX "Tertiary balancing capacity (1)" | 三次备用①（三次調整力①） |
 | 三次調整力② | Tertiary Reserve 2 (RR-FIT) | EPRX "Tertiary balancing capacity (2)" | 三次备用②（三次調整力②） |
 | 複合商品 | combined product | 公的な英語名は未確認 | 复合产品 |
-| オフライン枠 | offline category | 公的な英語名は未確認 | 离线类别（オフライン枠） |
+| オフライン枠 | offline category (a category inside Primary Reserve; its volume is part of the Primary Reserve total) | 公的な英語名は未確認 | 离线类别（オフライン枠。一次调频总量的一部分） |
 | 調達（需給調整市場で調整力を買うこと） | procurement | — | 采购（「调度」は給電指令の意味なので使わない） |
 | 落札率 | award rate | — | 中标率 |
 | 第N回（入札・会合） | Round N（会合は the Nth meeting） | — | 第N次 |
@@ -60,7 +60,7 @@
 | 買い切れなかったコマ／買い切れたコマ | slot not fully bought（"short slot"）／fully bought slot | — | 未买足的时段／已买足的时段 |
 | 札が買う量より少ない | bids below the volume sought | — | 报价少于采购量 |
 | 応札倍率（札 ÷ 買う量） | bids ÷ volume sought（bid ratio） | — | 投标倍率 |
-| 席（一次調整力のオフライン枠） | seats（the offline category of Primary Reserve。上の「オフライン枠」の行に合わせる） | — | 座位（一次调频的离线类别） |
+| 席（一次調整力のオフライン枠） | seats（the offline category within Primary Reserve。上の「オフライン枠」の行に合わせる） | — | 座位（一次调频内的离线类别） |
 | 席の数（枠の大きさ） | number of seats | — | 座位数（额度的大小） |
 | 席がいっぱい | seats full | — | 座位已满 |
 | 要る量（調整力必要量） | required volume | — | 所需量 |

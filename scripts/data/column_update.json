@@ -45,11 +45,27 @@
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
    }
   ],
-  "text": "本文の充足率と約定単価は2025年度（約定単価は上期）の数字です。2026年9月（速報値・全国。受渡日が29日までの分、一次調整力（オフライン）は30日までの分）は、一次調整力（オンライン）の応札倍率（応札量÷募集量）が123.1%と募集量を上回り（6月に106.8%で100%を超えました）、平均落札価格は3.43円/ΔkW・30分でした。一次調整力（オフライン）は応札倍率84.0%・平均5.79円、二次調整力①は207.4%・2.49円、複合商品は196.3%・2.64円です。応札倍率は応札量÷募集量で、本文の充足率（落札量÷募集量）とは定義が違うため、並べて比べないでください。一次調整力・二次調整力①・複合商品の上限価格は、2026年9月1日の実需給分から10.00円/ΔkW・30分です（二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なし。EPRXは「当面の間」の適用としています）。"
+  "text": "本文の充足率と約定単価は2025年度（約定単価は上期）の数字です。2026年9月（速報値・全国。受渡日が29日までの分、オフライン枠は30日までの分）は、一次調整力（全体・オフライン枠の分を含む）の応札倍率（応札量÷募集量）が123.1%と募集量を上回り（6月に106.8%で100%を超えました）、平均落札価格は3.43円/ΔkW・30分でした。うちオフライン枠（一次調整力の内数）は応札倍率84.0%・平均5.79円、オフライン枠を除く分（29日までの分）は144.8%・2.84円です。二次調整力①は207.4%・2.49円、複合商品は196.3%・2.64円です。応札倍率は応札量÷募集量で、本文の充足率（落札量÷募集量）とは定義が違うため、並べて比べないでください。一次調整力・二次調整力①・複合商品の上限価格は、2026年9月1日の実需給分から10.00円/ΔkW・30分です（二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なし。EPRXは「当面の間」の適用としています）。"
+ },
+ "column-balancing-saturation-supply.html": {
+  "label": "2026年11月時点の追記",
+  "sources": [
+   {
+    "date": "2026-11-29 閲覧",
+    "name": "電力需給調整力取引所「取引結果」（商品区分「一次調整力」「一次オフライン」・2025年4月〜2026年8月）",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   }
+  ],
+  "text": "2026年11月29日の訂正：一次調整力（オフライン枠の分を含む全体）を「一次オンライン」と呼び、器の大きさでオフライン枠を重ねて足していました。一次・二次①・複合の器は約680万kWでなく約630万kW、全商品は約1,140万kWでなく約1,090万kW、オンラインの席での蓄電池の割合は約1割です。"
  },
  "column-balancing-saturation-volume.html": {
   "label": "2026年11月時点の追記",
   "sources": [
+   {
+    "date": "2026-11-29 閲覧",
+    "name": "電力需給調整力取引所「取引結果」（商品区分「一次調整力」「一次オフライン」・2025年4月〜2026年8月）",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   },
    {
     "date": "2026-11-01 発行",
     "name": "サイエンスエックス「蓄電所の市場ノート」2026年10月号 17「市場の数字」の需給調整市場の表（EPRX公表の取引結果・速報値を当社集計。募集量は送配電会社別の値・30分コマあたりの平均）",
@@ -76,7 +92,18 @@
     "url": "https://www.eprx.or.jp/j_information/docs/news_202611061700.pdf"
    }
   ],
-  "text": "本文の募集量は2026年4〜8月の平均です。2026年9月（1日〜29日・速報値・全国・30分コマあたりの平均。一次調整力（オフライン）は30日まで）の募集量は、一次調整力（オンライン）1,388.7MW、一次調整力（オフライン）497.8MW、二次調整力①962.6MW、二次調整力②983.1MW、三次調整力①2,498.5MW、三次調整力②376.3MW、複合商品3,383.8MWでした（当社の月報による）。上限価格は、EPRXの2026年7月30日付の資料のとおり、一次調整力・二次調整力①・複合商品が9月1日実需給分から当面の間10.00円/ΔkW・30分です（二次調整力②・三次調整力①は7.21円、三次調整力②は上限なし）。EPRXは、一次調整力・二次調整力①・複合商品の上限価格が今後、関係する審議会等の結果を踏まえて変更される場合があると注記しています。2026年11月22日にEPRXの上限価格の頁を見た時点で、これより新しい上限価格の資料は出ていません。中国エリアでは、揚水発電機を用いた随意契約の運用権貸与が、契約対象の揚水発電機の運転上の制約で中断していましたが、2026年11月10日から再開される見通しと、中国電力ネットワークが11月6日に公表しました。"
+  "text": "2026年11月29日の訂正：この頁の表1・図3・本文で「一次オンライン」と呼んでいた数字は、取引所（EPRX）の商品区分「一次調整力」で、オフライン枠の分を含む全体でした。オフライン枠はその内数なので、「一次 合計」（3,203→1,995MW・0.62）は同じ量を二重に数えていました。正しくは、一次調整力の募集量の比は0.71（2,105→1,497MW）、うちオフライン枠0.45（1,099→498MW）、オフライン枠を除く分0.99（1,006→999MW）です。題・要点・表・図・よくある質問の数字を直しました。必要量の比0.55と複合商品の0.97は変わりません。本文の募集量は2026年4〜8月の平均です。2026年9月（1日〜29日・速報値・全国・30分コマあたりの平均。オフライン枠は30日まで）の募集量は、一次調整力（全体・オフライン枠の分を含む）1,388.7MW、うちオフライン枠497.8MW、二次調整力①962.6MW、二次調整力②983.1MW、三次調整力①2,498.5MW、三次調整力②376.3MW、複合商品3,383.8MWでした（当社の月報による）。上限価格は、EPRXの2026年7月30日付の資料のとおり、一次調整力・二次調整力①・複合商品が9月1日実需給分から当面の間10.00円/ΔkW・30分です（二次調整力②・三次調整力①は7.21円、三次調整力②は上限なし）。EPRXは、一次調整力・二次調整力①・複合商品の上限価格が今後、関係する審議会等の結果を踏まえて変更される場合があると注記しています。2026年11月22日にEPRXの上限価格の頁を見た時点で、これより新しい上限価格の資料は出ていません。中国エリアでは、揚水発電機を用いた随意契約の運用権貸与が、契約対象の揚水発電機の運転上の制約で中断していましたが、2026年11月10日から再開される見通しと、中国電力ネットワークが11月6日に公表しました。"
+ },
+ "column-balancing-saturation.html": {
+  "label": "2026年11月時点の追記",
+  "sources": [
+   {
+    "date": "2026-11-29 閲覧",
+    "name": "電力需給調整力取引所「取引結果」（商品区分「一次調整力」「一次オフライン」・2025年4月〜2026年8月）",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   }
+  ],
+  "text": "2026年11月29日の訂正：「5つの数字」の1と2、図1で、取引所の商品区分「一次調整力」（オフライン枠の分を含む全体）を「一次オンライン」と呼び、オフライン枠と足していました。一次調整力の募集量の比は0.62でなく0.71（オフライン枠を除く分は0.99）、オンラインの席での蓄電池の割合は23%でなく約1割（一次調整力のオフライン枠を除く分・2026年4〜8月で10%）、一次・二次①・複合を合わせた器は680万kWでなく約630万kWです。数字を直しました。"
  },
  "column-bess-insurance.html": {
   "label": "2026年11月時点の追記",
@@ -146,7 +173,7 @@
     "url": "https://www.scix.co.jp/research/2026-10#s17"
    }
   ],
-  "text": "EPRXの上限価格表では、一次調整力・二次調整力①・複合商品の10円は2026年9月1日の実需給分から適用とされ、適用の終了は「当面の間」です（表の注記には、今後の審議会等の結果を踏まえて変更される場合があるとあります）。7.21円への引下げの時期は表に載っていません。二次調整力②・三次調整力①の7.21円は、当面の間続きます。一次調整力の2026年9月（速報値・全国）の応札倍率（応札量÷募集量）は、オンライン123.1%、オフライン84.0%でした。本文の充足率（2025年4月〜2026年2月の確報値）とは期間も指標も違うので、そのまま比べることはできません。3月に募集量が1σ相当へ縮んだあとの9月は、オンラインで募集を上回る応札が集まりました。"
+  "text": "EPRXの上限価格表では、一次調整力・二次調整力①・複合商品の10円は2026年9月1日の実需給分から適用とされ、適用の終了は「当面の間」です（表の注記には、今後の審議会等の結果を踏まえて変更される場合があるとあります）。7.21円への引下げの時期は表に載っていません。二次調整力②・三次調整力①の7.21円は、当面の間続きます。一次調整力の2026年9月（速報値・全国）の応札倍率（応札量÷募集量）は、全体で123.1%、うちオフライン枠で84.0%でした（オフライン枠を除く分は約145%）。本文の充足率（2025年4月〜2026年2月の確報値）とは期間も指標も違うので、そのまま比べることはできません。3月に募集量が1σ相当へ縮んだあとの9月は、オフライン枠を除く分で募集を上回る応札が集まりました（オフライン枠は募集の84%にとどまります）。"
  },
  "column-development.html": {
   "label": "2026年11月時点の追記",
@@ -173,7 +200,7 @@
     "url": "https://www.scix.co.jp/research/2026-10#s17"
    }
   ],
-  "text": "一次調整力・二次調整力①・複合商品の上限価格は、2026年3月14日の実需給分からの15.00円に続き、2026年9月1日の実需給分から10.00円/ΔkW・30分になりました（二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なし。EPRXは「当面の間」の適用としています）。2026年9月（速報値・全国。受渡日が29日までの分）の一次調整力（オンライン）の応札倍率（応札量÷募集量）は123.1%と募集量を上回り（6月に106.8%で100%を超えました）、平均落札価格は3.43円/ΔkW・30分でした。応札倍率は応札量÷募集量で、落札量÷募集量の充足率とは定義が違います。"
+  "text": "一次調整力・二次調整力①・複合商品の上限価格は、2026年3月14日の実需給分からの15.00円に続き、2026年9月1日の実需給分から10.00円/ΔkW・30分になりました（二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なし。EPRXは「当面の間」の適用としています）。2026年9月（速報値・全国。受渡日が29日までの分）の一次調整力（全体・オフライン枠の分を含む）の応札倍率（応札量÷募集量）は123.1%と募集量を上回り（6月に106.8%で100%を超えました）、平均落札価格は3.43円/ΔkW・30分でした。応札倍率は応札量÷募集量で、落札量÷募集量の充足率とは定義が違います。"
  },
  "column-equipment.html": {
   "label": "2026年11月時点の追記",
@@ -379,6 +406,11 @@
   },
   "sources": [
    {
+    "date": "2026-11-29 閲覧",
+    "name": "電力需給調整力取引所「取引結果」（商品区分「一次調整力」「一次オフライン」・2026年3月〜8月）",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   },
+   {
     "date": "2026-07-30",
     "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」（上限価格の頁 https://www.eprx.or.jp/information/post.php に「※2026/7/30更新」として掲載の版）",
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
@@ -399,7 +431,7 @@
     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
    }
   ],
-  "text": "上限10.00円は、2026年9月1日の実需給分から予定どおり適用されました。EPRXの上限価格表（2026年7月30日更新）は2026年11月22日時点でも10.00円を「当面の間」としていて、7.21円への引下げは公表されていません。適用後の9月（確報値）、一次オフラインの全国の加重平均は11.08円（4〜8月）から5.80円になり、東北9.51円・東京8.57円は上限のすぐ下に残り、ほかの7管区は1〜3円台でした（続きの記事「上限10円の9月、一次オフラインは5.80円」）。本文09の容量市場（2030年度実需給分）は、募集要綱で応札の受付期間が2026年10月13日〜23日と定められ、需要曲線（2026年7月30日公表）では指標価格が20,911円/kW、上限価格が31,366.5円/kWです。約定結果は2026年12月頃に公表の予定です。"
+  "text": "2026年11月29日の訂正：対象の商品を数える時、取引所の「一次調整力」（オフライン枠の分を含む全体）とオフライン枠を別々の商品として足していたため、同じ代金を二重に数えていました。対象は3商品で、ΔkW代金の減りは中央で▲7.2%・年約230億円です（前は4商品・▲8.6%・年約300億円）。題・要点・表・図・本文の数字を直しました。上限10.00円は、2026年9月1日の実需給分から予定どおり適用されました。EPRXの上限価格表（2026年7月30日更新）は2026年11月22日時点でも10.00円を「当面の間」としていて、7.21円への引下げは公表されていません。適用後の9月（確報値）、一次オフラインの全国の加重平均は11.08円（4〜8月）から5.80円になり、東北9.51円・東京8.57円は上限のすぐ下に残り、ほかの7管区は1〜3円台でした（続きの記事「上限10円の9月、一次オフラインは5.80円」）。本文09の容量市場（2030年度実需給分）は、募集要綱で応札の受付期間が2026年10月13日〜23日と定められ、需要曲線（2026年7月30日公表）では指標価格が20,911円/kW、上限価格が31,366.5円/kWです。約定結果は2026年12月頃に公表の予定です。"
  },
  "column-regional-revenue.html": {
   "label": "2026年11月時点の追記",
@@ -456,7 +488,7 @@
     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
    }
   ],
-  "text": "需給調整市場：一次調整力・二次調整力①・複合商品の上限価格は、2026年3月14日の実需給分から15.00円、2026年9月1日の実需給分から10.00円/ΔkW・30分になりました（二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なし）。2026年9月（1日〜29日・速報値・全国・当社集計）の平均落札価格は、一次調整力（オンライン）3.43円・二次調整力①2.49円・複合商品2.64円/ΔkW・30分でした。容量市場：2025年度に行われたメインオークション（2029年度実需給分・2026年1月20日公表）のエリアプライスは、北海道14,972円/kW・東北と東京15,111円/kW・中部・北陸・関西・中国・四国12,388円/kW・九州15,112円/kWで、約定総額は経過措置を踏まえて2兆2,094億円でした。次の2030年度実需給分は、募集要綱で応札の受付期間が2026年10月13日〜23日と定められ（需要曲線の指標価格は20,911円/kW）、約定結果は2026年12月頃に公表の予定です。"
+  "text": "需給調整市場：一次調整力・二次調整力①・複合商品の上限価格は、2026年3月14日の実需給分から15.00円、2026年9月1日の実需給分から10.00円/ΔkW・30分になりました（二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なし）。2026年9月（1日〜29日・速報値・全国・当社集計）の平均落札価格は、一次調整力（オフライン枠の分を含む全体）3.43円・二次調整力①2.49円・複合商品2.64円/ΔkW・30分でした。容量市場：2025年度に行われたメインオークション（2029年度実需給分・2026年1月20日公表）のエリアプライスは、北海道14,972円/kW・東北と東京15,111円/kW・中部・北陸・関西・中国・四国12,388円/kW・九州15,112円/kWで、約定総額は経過措置を踏まえて2兆2,094億円でした。次の2030年度実需給分は、募集要綱で応札の受付期間が2026年10月13日〜23日と定められ（需要曲線の指標価格は20,911円/kW）、約定結果は2026年12月頃に公表の予定です。"
  },
  "column-subsidies.html": {
   "label": "2026年11月時点の追記",
@@ -546,11 +578,27 @@
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
    }
   ],
-  "text": "The fulfillment rates and unit prices in this article are FY2025 figures (unit prices: first half of FY2025). In September 2026 (preliminary values, national; deliveries through September 29, and through September 30 for Primary Offline), the bid ratio (bid volume / solicited volume) for Primary Reserve Online was 123.1%, above the solicited volume (it went above 100% in June, at 106.8%), and the average awarded price was 3.43 yen/delta-kW per 30 min. Primary Offline was 84.0% at an average of 5.79 yen, Secondary Reserve 1 was 207.4% at 2.49 yen, and the Composite product was 196.3% at 2.64 yen. The bid ratio is bids divided by solicited volume, so it is defined differently from the fulfillment rate in this article (awarded volume divided by solicited volume); please do not compare the two directly. From delivery on September 1, 2026, the price cap for Primary, Secondary 1 and the Composite product is 10.00 yen/delta-kW per 30 min (Secondary 2 and Tertiary 1 stay at 7.21 yen; Tertiary 2 has no cap). EPRX applies this cap for the time being."
+  "text": "The fulfillment rates and unit prices in this article are FY2025 figures (unit prices: first half of FY2025). In September 2026 (preliminary values, national; deliveries through September 29, and through September 30 for the offline category), the bid ratio (bid volume / solicited volume) for Primary Reserve (whole product, including the offline category) was 123.1%, above the solicited volume (it went above 100% in June, at 106.8%), and the average awarded price was 3.43 yen/delta-kW per 30 min. Of this, the offline category (part of Primary Reserve) was 84.0% at an average of 5.79 yen, and Primary Reserve excluding the offline category (deliveries through September 29) was 144.8% at 2.84 yen. Secondary Reserve 1 was 207.4% at 2.49 yen, and the Composite product was 196.3% at 2.64 yen. The bid ratio is bids divided by solicited volume, so it is defined differently from the fulfillment rate in this article (awarded volume divided by solicited volume); please do not compare the two directly. From delivery on September 1, 2026, the price cap for Primary, Secondary 1 and the Composite product is 10.00 yen/delta-kW per 30 min (Secondary 2 and Tertiary 1 stay at 7.21 yen; Tertiary 2 has no cap). EPRX applies this cap for the time being."
+ },
+ "en/column-balancing-saturation-supply.html": {
+  "label": "Update as of November 2026",
+  "sources": [
+   {
+    "date": "viewed 2026-11-29",
+    "name": "Electric Power Reserve eXchange (EPRX), \"Trading results\" (product categories \"Primary Reserve\" and \"Primary Offline\", April 2025–August 2026; Japanese title: 取引結果)",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   }
+  ],
+  "text": "Correction, 29 November 2026: this page called Primary Reserve (the whole product, including the offline category) “primary online” and added the offline category on top of it when sizing the vessel. The vessel for primary, secondary ① and combined is about 630 × 10,000 kW, not about 680 × 10,000 kW; all products come to about 1,090 × 10,000 kW, not about 1,140 × 10,000 kW; and the battery share of the online seats is about 10%."
  },
  "en/column-balancing-saturation-volume.html": {
   "label": "Update as of November 2026",
   "sources": [
+   {
+    "date": "viewed 2026-11-29",
+    "name": "Electric Power Reserve eXchange (EPRX), \"Trading results\" (product categories \"Primary Reserve\" and \"Primary Offline\", April 2025–August 2026; Japanese title: 取引結果)",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   },
    {
     "date": "issued 2026-11-01",
     "name": "ScienceX, Battery Storage Market Notes, October 2026 issue, section 17 'Market numbers', balancing market table (our totals from EPRX preliminary trading results; procured volume by TSO, average per 30-minute slot)",
@@ -572,7 +620,18 @@
     "url": "https://www.energia.co.jp/nw/information/news/16765.html"
    }
   ],
-  "text": "Procurement volumes in the body are April–August 2026 averages. In September 2026 (1st–29th, preliminary, nationwide, average per 30-minute slot; primary offline through the 30th), procurement volume was 1,388.7 MW for primary online, 497.8 MW for primary offline, 962.6 MW for secondary ①, 983.1 MW for secondary ②, 2,498.5 MW for tertiary ①, 376.3 MW for tertiary ② and 3,383.8 MW for the combined product (from our October 2026 market note). Under EPRX's document of 30 July 2026, the cap for primary, secondary ① and the combined product is ¥10.00/ΔkW·30min from the 1 September delivery day, for the time being (¥7.21 for secondary ② and tertiary ①; no cap for tertiary ②). EPRX notes that the cap for primary, secondary ① and the combined product may change following the results of related council deliberations. When we checked EPRX's price-cap page on 22 November 2026, no newer cap document had been posted. In the Chugoku area, the lease of operating rights under the bilateral pumped storage contract had been suspended because of an operating restriction on the contracted pumped storage unit; Chugoku Electric Power Transmission & Distribution announced on 6 November that it expects the lease to resume on 10 November 2026."
+  "text": "Correction of 29 November 2026: In Table 1, Figure 3 and the body of this page, the figures we called \"primary online\" were the EPRX product category \"Primary Reserve\", which is the whole including the offline category. The offline category is part of it, so \"Primary, total\" (3,203 → 1,995 MW, 0.62) counted the same volume twice. The correct figures are: Primary Reserve procurement volume ratio 0.71 (2,105 → 1,497 MW), of which the offline category 0.45 (1,099 → 498 MW), and Primary Reserve excluding the offline category 0.99 (1,006 → 999 MW). We corrected the figures in the title, summary, table, figures and FAQ. The required-volume ratio of 0.55 and the combined product's 0.97 are unchanged. Procurement volumes in the body are April–August 2026 averages. In September 2026 (1st–29th, preliminary, nationwide, average per 30-minute slot; the offline category through the 30th), procurement volume was 1,388.7 MW for Primary Reserve (whole, including the offline category), of which 497.8 MW for the offline category, 962.6 MW for secondary ①, 983.1 MW for secondary ②, 2,498.5 MW for tertiary ①, 376.3 MW for tertiary ② and 3,383.8 MW for the combined product (from our October 2026 market note). Under EPRX's document of 30 July 2026, the cap for primary, secondary ① and the combined product is ¥10.00/ΔkW·30min from the 1 September delivery day, for the time being (¥7.21 for secondary ② and tertiary ①; no cap for tertiary ②). EPRX notes that the cap for primary, secondary ① and the combined product may change following the results of related council deliberations. When we checked EPRX's price-cap page on 22 November 2026, no newer cap document had been posted. In the Chugoku area, the lease of operating rights under the bilateral pumped storage contract had been suspended because of an operating restriction on the contracted pumped storage unit; Chugoku Electric Power Transmission & Distribution announced on 6 November that it expects the lease to resume on 10 November 2026."
+ },
+ "en/column-balancing-saturation.html": {
+  "label": "Update as of November 2026",
+  "sources": [
+   {
+    "date": "viewed 2026-11-29",
+    "name": "Electric Power Reserve eXchange (EPRX), \"Trading results\" (product categories \"Primary Reserve\" and \"Primary Offline\", April 2025–August 2026; Japanese title: 取引結果)",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   }
+  ],
+  "text": "Correction of 29 November 2026: In items 1 and 2 of the \"five numbers\" and in Figure 1, we called the EPRX product category \"Primary Reserve\" (the whole, including the offline category) \"primary online\" and added it to the offline category. The Primary Reserve procurement volume ratio is 0.71, not 0.62 (0.99 excluding the offline category); batteries' share in the online seats is about a tenth (10% of Primary Reserve excluding the offline category, April–August 2026), not 23%; and the vessel formed by primary, secondary ① and the combined product together is about 630 × 10,000 kW, not 680 × 10,000 kW. We corrected the numbers."
  },
  "en/column-bess-insurance.html": {
   "label": "Update as of November 2026",
@@ -642,7 +701,7 @@
     "url": "https://www.scix.co.jp/en/research/2026-10#s17"
    }
   ],
-  "text": "In EPRX's price cap table, the ¥10 cap for Primary Reserve, Secondary Reserve 1 and the combined product applies from delivery on September 1, 2026, with the end date given as \"for the time being\" (a note says it may change depending on the outcome of future council deliberations). The table gives no date for a cut to ¥7.21. The ¥7.21 cap for Secondary Reserve 2 and Tertiary Reserve 1 continues for the time being. For Primary Reserve in September 2026 (preliminary values, nationwide), the bid ratio (bid volume ÷ procured volume) was 123.1% online and 84.0% offline. This is a different period and a different measure from the fulfillment rate in the text (final figures, April 2025 – February 2026), so the two cannot be compared directly. In September, after procurement volume was reduced to the 1σ equivalent in March, online bids exceeded the volume procured."
+  "text": "In EPRX's price cap table, the ¥10 cap for Primary Reserve, Secondary Reserve 1 and the combined product applies from delivery on September 1, 2026, with the end date given as \"for the time being\" (a note says it may change depending on the outcome of future council deliberations). The table gives no date for a cut to ¥7.21. The ¥7.21 cap for Secondary Reserve 2 and Tertiary Reserve 1 continues for the time being. For Primary Reserve in September 2026 (preliminary values, nationwide), the bid ratio (bid volume ÷ procured volume) was 123.1% for the whole product (including the offline category) and 84.0% for the offline category (about 145% excluding the offline category). This is a different period and a different measure from the fulfillment rate in the text (final figures, April 2025 – February 2026), so the two cannot be compared directly. In September, after procurement volume was reduced to the 1σ equivalent in March, bids excluding the offline category exceeded the volume procured (the offline category stayed at 84% of the volume procured)."
  },
  "en/column-development.html": {
   "label": "Update as of November 2026",
@@ -669,7 +728,7 @@
     "url": "https://www.scix.co.jp/en/research/2026-10#s17"
    }
   ],
-  "text": "After 15.00 yen from delivery on March 14, 2026, the price cap for Primary Reserve, Secondary Reserve 1 and the Composite product has been 10.00 yen/delta-kW per 30 min from delivery on September 1, 2026 (Secondary 2 and Tertiary 1 stay at 7.21 yen; Tertiary 2 has no cap). EPRX applies this cap for the time being. In September 2026 (preliminary values, national; deliveries through September 29), the bid ratio (bid volume / solicited volume) for Primary Reserve Online was 123.1%, above the solicited volume (it went above 100% in June, at 106.8%), and the average awarded price was 3.43 yen/delta-kW per 30 min. The bid ratio is bids divided by solicited volume, so it is defined differently from a fulfillment rate (awarded volume divided by solicited volume)."
+  "text": "After 15.00 yen from delivery on March 14, 2026, the price cap for Primary Reserve, Secondary Reserve 1 and the Composite product has been 10.00 yen/delta-kW per 30 min from delivery on September 1, 2026 (Secondary 2 and Tertiary 1 stay at 7.21 yen; Tertiary 2 has no cap). EPRX applies this cap for the time being. In September 2026 (preliminary values, national; deliveries through September 29), the bid ratio (bid volume / solicited volume) for Primary Reserve (whole product, including the offline category) was 123.1%, above the solicited volume (it went above 100% in June, at 106.8%), and the average awarded price was 3.43 yen/delta-kW per 30 min. The bid ratio is bids divided by solicited volume, so it is defined differently from a fulfillment rate (awarded volume divided by solicited volume)."
  },
  "en/column-equipment.html": {
   "label": "Update as of November 2026",
@@ -853,6 +912,11 @@
   },
   "sources": [
    {
+    "date": "viewed 2026-11-29",
+    "name": "Electric Power Reserve eXchange (EPRX), \"Trading results\" (product categories \"Primary Reserve\" and \"Primary Offline\", March–August 2026; Japanese title: 取引結果)",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   },
+   {
     "date": "2026-07-30",
     "name": "Electric Power Reserve Exchange (EPRX), \"需給調整市場のΔkW上限価格について\" (Balancing Market ΔkW price caps; the version marked \"updated 2026/7/30\" on https://www.eprx.or.jp/information/post.php)",
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
@@ -873,7 +937,7 @@
     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
    }
   ],
-  "text": "The ¥10.00 cap took effect as scheduled from delivery on September 1, 2026. As of November 22, 2026, EPRX's cap table (updated July 30, 2026) still lists ¥10.00 \"until further notice,\" and no cut to ¥7.21 has been announced. In September (final values), the national weighted average for primary offline fell from ¥11.08 (April–August) to ¥5.80; Tohoku at ¥9.51 and Tokyo at ¥8.57 stayed just under the cap, while the other seven areas fell to between ¥1.37 and ¥3.65 (follow-up column \"Primary Offline Under the ¥10 Cap\"). For the FY2030 capacity-market main auction mentioned in section 09, the OCCTO bidding rules set the bid-acceptance period at October 13–23, 2026, and the demand curve published July 30, 2026 shows a benchmark price of ¥20,911/kW (price cap ¥31,366.5/kW); results are scheduled for around December 2026."
+  "text": "Correction of November 29, 2026: When counting the capped products, we added EPRX's \"Primary Reserve\" (the whole, including the offline category) and the offline category as separate products, so the same ΔkW fees were counted twice. There are three capped products, and the cut in ΔkW fees is a central −7.2%, about ¥23 billion a year (previously four products, −8.6%, about ¥30 billion a year). We corrected the figures in the summary, tables, figure and body. The ¥10.00 cap took effect as scheduled from delivery on September 1, 2026. As of November 22, 2026, EPRX's cap table (updated July 30, 2026) still lists ¥10.00 \"until further notice,\" and no cut to ¥7.21 has been announced. In September (final values), the national weighted average for primary offline fell from ¥11.08 (April–August) to ¥5.80; Tohoku at ¥9.51 and Tokyo at ¥8.57 stayed just under the cap, while the other seven areas fell to between ¥1.37 and ¥3.65 (follow-up column \"Primary Offline Under the ¥10 Cap\"). For the FY2030 capacity-market main auction mentioned in section 09, the OCCTO bidding rules set the bid-acceptance period at October 13–23, 2026, and the demand curve published July 30, 2026 shows a benchmark price of ¥20,911/kW (price cap ¥31,366.5/kW); results are scheduled for around December 2026."
  },
  "en/column-regional-revenue.html": {
   "label": "Update as of November 2026",
@@ -899,7 +963,7 @@
     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
    }
   ],
-  "text": "The further cut to a ¥10 cap, which Sections 02, 11 and 13 treated as decided in principle but not triggered, has now been decided after the 4th Stable Power Supply Working Group (14 July 2026): from delivery on 1 September 2026, the cap for primary (including the offline tranche), secondary-① and the composite product is ¥10.00 per ΔkW per 30-minute slot (¥15.00 up to delivery on 31 August; secondary-② and tertiary-① stay at ¥7.21; tertiary-② remains uncapped; EPRX lists the new cap as applying \"for the time being\"). The bull case in Section 12, which assumed the ¥15 cap holds, no longer applies. For the FY2030-delivery capacity main auction, OCCTO published the demand curve — the \"around end-July\" item in the Section 05 timeline — on 30 July 2026, the same day as the application guidelines: the reference price is ¥20,911/kW and the cap ¥31,366.5/kW (against the roughly ¥20,500/kW and ¥30,750/kW proposals described in Section 05). The clearing price is set by the single-price method: where the highest winning bid exceeds the reference price, bids at or below it clear at the reference price. The guidelines set the bid window at 13–23 October 2026, and results are scheduled for around December 2026 — earlier than the \"around January 2027\" in Section 05."
+  "text": "The further cut to a ¥10 cap, which Sections 02, 11 and 13 treated as decided in principle but not triggered, has now been decided after the 4th Stable Power Supply Working Group (14 July 2026): from delivery on 1 September 2026, the cap for primary (including the offline category), secondary-① and the composite product is ¥10.00 per ΔkW per 30-minute slot (¥15.00 up to delivery on 31 August; secondary-② and tertiary-① stay at ¥7.21; tertiary-② remains uncapped; EPRX lists the new cap as applying \"for the time being\"). The bull case in Section 12, which assumed the ¥15 cap holds, no longer applies. For the FY2030-delivery capacity main auction, OCCTO published the demand curve — the \"around end-July\" item in the Section 05 timeline — on 30 July 2026, the same day as the application guidelines: the reference price is ¥20,911/kW and the cap ¥31,366.5/kW (against the roughly ¥20,500/kW and ¥30,750/kW proposals described in Section 05). The clearing price is set by the single-price method: where the highest winning bid exceeds the reference price, bids at or below it clear at the reference price. The guidelines set the bid window at 13–23 October 2026, and results are scheduled for around December 2026 — earlier than the \"around January 2027\" in Section 05."
  },
  "en/column-revenue.html": {
   "label": "Update as of November 2026",
@@ -930,7 +994,7 @@
     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
    }
   ],
-  "text": "Balancing market: the cap for primary reserve, secondary reserve 1 and the composite product was 15.00 yen from delivery on March 14, 2026 and has been 10.00 yen/ΔkW per 30 min since delivery on September 1, 2026 (secondary 2 and tertiary 1 stay at 7.21 yen; tertiary 2 has no cap). In September 2026 (1–29, preliminary, nationwide, our aggregation), average awarded prices were 3.43 yen for primary reserve (online), 2.49 yen for secondary reserve 1 and 2.64 yen for the composite product per ΔkW per 30 min. Capacity market: the Main Auction held in FY2025 (for FY2029 delivery, published January 20, 2026) cleared at 14,972 yen/kW in Hokkaido, 15,111 yen/kW in Tohoku and Tokyo, 12,388 yen/kW in Chubu, Hokuriku, Kansai, Chugoku and Shikoku, and 15,112 yen/kW in Kyushu, for a total of ¥2.2094 trillion after transitional measures. For FY2030 delivery, the OCCTO bidding rules set the bid-acceptance period at October 13–23, 2026 (benchmark price 20,911 yen/kW), with results scheduled for around December 2026."
+  "text": "Balancing market: the cap for primary reserve, secondary reserve 1 and the composite product was 15.00 yen from delivery on March 14, 2026 and has been 10.00 yen/ΔkW per 30 min since delivery on September 1, 2026 (secondary 2 and tertiary 1 stay at 7.21 yen; tertiary 2 has no cap). In September 2026 (1–29, preliminary, nationwide, our aggregation), average awarded prices were 3.43 yen for primary reserve (whole, including the offline category), 2.49 yen for secondary reserve 1 and 2.64 yen for the composite product per ΔkW per 30 min. Capacity market: the Main Auction held in FY2025 (for FY2029 delivery, published January 20, 2026) cleared at 14,972 yen/kW in Hokkaido, 15,111 yen/kW in Tohoku and Tokyo, 12,388 yen/kW in Chubu, Hokuriku, Kansai, Chugoku and Shikoku, and 15,112 yen/kW in Kyushu, for a total of ¥2.2094 trillion after transitional measures. For FY2030 delivery, the OCCTO bidding rules set the bid-acceptance period at October 13–23, 2026 (benchmark price 20,911 yen/kW), with results scheduled for around December 2026."
  },
  "en/column-subsidies.html": {
   "label": "Update as of November 2026",
@@ -1020,11 +1084,27 @@
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
    }
   ],
-  "text": "本文的充足率与中标单价为 2025 年度数据（中标单价为上半年）。2026 年 9 月（速报值・全国；实际供需日截至 29 日，一次调频（离线）截至 30 日），一次调频（在线）的应标倍率（应标量÷招标量）为 123.1%，超过招标量（6 月为 106.8%，超过 100%），平均中标价格为 3.43 日元/ΔkW·30分。一次调频（离线）应标倍率 84.0%、平均 5.79 日元，二次调频① 为 207.4%、2.49 日元，复合商品为 196.3%、2.64 日元。应标倍率是应标量÷招标量，与本文的充足率（中标量÷招标量）定义不同，请勿直接并列比较。一次、二次①、复合商品的上限价格，自 2026 年 9 月 1 日实际供需日起为 10.00 日元/ΔkW·30分（二次②、三次① 维持 7.21 日元，三次② 无上限；EPRX 的适用期间标注为“当面の間”（日文原文））。"
+  "text": "本文的充足率与中标单价为 2025 年度数据（中标单价为上半年）。2026 年 9 月（速报值・全国；实际供需日截至 29 日，离线类别截至 30 日），一次调频（整体，含离线类别的部分）的应标倍率（应标量÷招标量）为 123.1%，超过招标量（6 月为 106.8%，超过 100%），平均中标价格为 3.43 日元/ΔkW·30分。其中离线类别（一次调频的内数）应标倍率 84.0%、平均 5.79 日元，离线类别以外的部分（截至 29 日）为 144.8%、2.84 日元。二次调频① 为 207.4%、2.49 日元，复合商品为 196.3%、2.64 日元。应标倍率是应标量÷招标量，与本文的充足率（中标量÷招标量）定义不同，请勿直接并列比较。一次、二次①、复合商品的上限价格，自 2026 年 9 月 1 日实际供需日起为 10.00 日元/ΔkW·30分（二次②、三次① 维持 7.21 日元，三次② 无上限；EPRX 的适用期间标注为“当面の間”（日文原文））。"
+ },
+ "zh-column-balancing-saturation-supply.html": {
+  "label": "2026年11月补记",
+  "sources": [
+   {
+    "date": "2026-11-29 查看",
+    "name": "电力需给调整力交易所（EPRX）「取引結果」（商品区分「一次調整力」「一次オフライン」・2025年4月〜2026年8月）",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   }
+  ],
+  "text": "2026年11月29日的订正：把一次调频（包含离线类别部分在内的整体）称作“一次在线”，并在容器的大小中把离线类别重复相加了。一次、二次①与复合的容器不是约680万kW而是约630万kW，全部商品不是约1,140万kW而是约1,090万kW，在线座位上储能的占比约为一成。"
  },
  "zh-column-balancing-saturation-volume.html": {
   "label": "2026年11月时点的补记",
   "sources": [
+   {
+    "date": "2026-11-29 查看",
+    "name": "电力需给调整力交易所（EPRX）「取引結果」（商品区分「一次調整力」「一次オフライン」・2025年4月〜2026年8月）",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   },
    {
     "date": "2026-11-01 发行",
     "name": "ScienceX《蓄電所の市場ノート》2026年10月号 17「市場の数字」需給調整市場表（EPRX公布的交易结果・速报值，本公司汇总；募集量为各输配电企业的值、每30分钟时段的平均）",
@@ -1046,7 +1126,18 @@
     "url": "https://www.energia.co.jp/nw/information/news/16765.html"
    }
   ],
-  "text": "正文的募集量是2026年4〜8月的平均。2026年9月（1日〜29日・速报值・全国・每30分钟时段的平均；一次离线至30日）的募集量为：一次在线1,388.7MW、一次离线497.8MW、二次①962.6MW、二次②983.1MW、三次①2,498.5MW、三次②376.3MW、复合商品3,383.8MW（出自本公司的日文月报）。上限价格按EPRX 2026年7月30日的资料，一次、二次①与复合商品自9月1日实需给分起暂时为10.00日元/ΔkW·30分钟（二次②、三次①为7.21日元，三次②无上限）。EPRX注明，一次、二次①与复合商品的上限价格今后可能依据相关审议会等的结果变更。2026年11月22日查看EPRX的上限价格页面时，没有比这更新的上限价格资料。在中国分区，使用抽蓄机组的随意合同的运行权出借，曾因签约的抽蓄机组运行受限而中断；中国电力Network于11月6日公布，预计自2026年11月10日起恢复。"
+  "text": "2026年11月29日的订正：本页的表1、图3与正文中称作“一次在线”的数字，其实是交易所（EPRX）的商品类别“一次调频”，是包含离线类别部分在内的整体。离线类别是它的内数，因此“一次 合计”（3,203→1,995MW・0.62）把同一个量重复计算了两次。正确的是：一次调频的募集量之比为0.71（2,105→1,497MW），其中离线类别0.45（1,099→498MW），离线类别以外的部分0.99（1,006→999MW）。标题、要点、表、图与常见问题中的数字已改正。必要量之比0.55与复合商品的0.97不变。正文的募集量是2026年4〜8月的平均。2026年9月（1日〜29日・速报值・全国・每30分钟时段的平均；离线类别至30日）的募集量为：一次调频（整体，含离线类别的部分）1,388.7MW、其中离线类别497.8MW、二次①962.6MW、二次②983.1MW、三次①2,498.5MW、三次②376.3MW、复合商品3,383.8MW（出自本公司的日文月报）。上限价格按EPRX 2026年7月30日的资料，一次、二次①与复合商品自9月1日实需给分起暂时为10.00日元/ΔkW·30分钟（二次②、三次①为7.21日元，三次②无上限）。EPRX注明，一次、二次①与复合商品的上限价格今后可能依据相关审议会等的结果变更。2026年11月22日查看EPRX的上限价格页面时，没有比这更新的上限价格资料。在中国分区，使用抽蓄机组的随意合同的运行权出借，曾因签约的抽蓄机组运行受限而中断；中国电力Network于11月6日公布，预计自2026年11月10日起恢复。"
+ },
+ "zh-column-balancing-saturation.html": {
+  "label": "2026年11月补记",
+  "sources": [
+   {
+    "date": "2026-11-29 查看",
+    "name": "电力需给调整力交易所（EPRX）「取引結果」（商品区分「一次調整力」「一次オフライン」・2025年4月〜2026年8月）",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   }
+  ],
+  "text": "2026年11月29日的订正：在“5个数字”的1与2、以及图1中，把交易所的商品类别“一次调频”（包含离线类别部分在内的整体）称作“一次在线”，并与离线类别相加了。一次调频的募集量之比不是0.62而是0.71（离线类别以外的部分为0.99），在线座位上储能的占比不是23%而是约一成（一次调频中除离线类别以外的部分，2026年4〜8月为10%），一次、二次①与复合合起来的容器不是680万kW而是约630万kW。数字已改正。"
  },
  "zh-column-bess-insurance.html": {
   "label": "2026年11月补充",
@@ -1106,7 +1197,7 @@
     "url": "https://www.scix.co.jp/en/research/2026-10#s17"
    }
   ],
-  "text": "一次调频、二次调频①、复合商品的上限价格，继 2026 年 3 月 14 日实际供需日起的 15.00 日元之后，自 2026 年 9 月 1 日实际供需日起为 10.00 日元/ΔkW·30分（二次②、三次① 维持 7.21 日元，三次② 无上限；EPRX 的适用期间标注为“当面の間”（日文原文））。2026 年 9 月（速报值・全国；实际供需日截至 29 日），一次调频（在线）的应标倍率（应标量÷招标量）为 123.1%，超过招标量（6 月为 106.8%，超过 100%），平均中标价格为 3.43 日元/ΔkW·30分。应标倍率是应标量÷招标量，与充足率（中标量÷招标量）定义不同。"
+  "text": "一次调频、二次调频①、复合商品的上限价格，继 2026 年 3 月 14 日实际供需日起的 15.00 日元之后，自 2026 年 9 月 1 日实际供需日起为 10.00 日元/ΔkW·30分（二次②、三次① 维持 7.21 日元，三次② 无上限；EPRX 的适用期间标注为“当面の間”（日文原文））。2026 年 9 月（速报值・全国；实际供需日截至 29 日），一次调频（整体，含离线类别的部分）的应标倍率（应标量÷招标量）为 123.1%，超过招标量（6 月为 106.8%，超过 100%），平均中标价格为 3.43 日元/ΔkW·30分。应标倍率是应标量÷招标量，与充足率（中标量÷招标量）定义不同。"
  },
  "zh-column-equipment.html": {
   "label": "2026年11月补充",
@@ -1290,6 +1381,11 @@
   },
   "sources": [
    {
+    "date": "2026-11-29 查看",
+    "name": "电力供需调整力交易所（EPRX）「取引結果」（商品类别“一次调频”“一次离线”・2026年3月～8月）",
+    "url": "https://www.eprx.or.jp/information/results.php"
+   },
+   {
     "date": "2026-07-30",
     "name": "电力供需调整力交易所（EPRX）「需給調整市場のΔkW上限価格について」（上限价格页面标注「※2026/7/30更新」的版本）",
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
@@ -1310,7 +1406,7 @@
     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
    }
   ],
-  "text": "10.00日元上限已按计划自2026年9月1日实际供需起适用。截至2026年11月22日，EPRX的上限价格表（2026年7月30日更新）仍将10.00日元的适用终止日记为“暂无期限”，尚未公布下调至7.21日元。适用后的9月（确报值），一次离线的全国加权平均由11.08日元（4〜8月）降至5.80日元；东北9.51日元、东京8.57日元留在上限正下方，其余7个分区降到1.37〜3.65日元之间（续篇《上限10日元的9月，一次离线为5.80日元》）。本文09提到的容量市场（2030财年实际供需）主拍卖，募集要纲规定投标受理期为2026年10月13〜23日，2026年7月30日公布的需求曲线中指标价格为20,911日元/kW（上限价格31,366.5日元/kW），成交结果预计于2026年12月前后公布。"
+  "text": "2026年11月29日的订正：计算对象产品时，把EPRX的“一次调频”（含离线类别的部分的整体）与离线类别当作各自独立的产品相加，同一笔费用被重复计算了。对象是3个产品，ΔkW费用的减少中位为−7.2%、每年约230亿日元（此前为4个产品、−8.6%、每年约300亿日元）。标题、要点、表、图、正文的数字均已订正。10.00日元上限已按计划自2026年9月1日实际供需起适用。截至2026年11月22日，EPRX的上限价格表（2026年7月30日更新）仍将10.00日元的适用终止日记为“暂无期限”，尚未公布下调至7.21日元。适用后的9月（确报值），一次离线的全国加权平均由11.08日元（4〜8月）降至5.80日元；东北9.51日元、东京8.57日元留在上限正下方，其余7个分区降到1.37〜3.65日元之间（续篇《上限10日元的9月，一次离线为5.80日元》）。本文09提到的容量市场（2030财年实际供需）主拍卖，募集要纲规定投标受理期为2026年10月13〜23日，2026年7月30日公布的需求曲线中指标价格为20,911日元/kW（上限价格31,366.5日元/kW），成交结果预计于2026年12月前后公布。"
  },
  "zh-column-regional-revenue.html": {
   "label": "2026年11月补记",
@@ -1336,7 +1432,7 @@
     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
    }
   ],
-  "text": "02、11、13中按“方针已定”阶段（有条件·未发动）处理的上限降至10日元，已经第4次电力稳定供给工作组（2026年7月14日）审议后决定：自2026年9月1日交割分起，一次调频（含离线档）、二次①与复合商品的上限价格为10.00日元/ΔkW·30分钟（8月31日交割分之前为15.00日元；二次②、三次①仍为7.21日元，三次②无上限；EPRX注明为“当面期间”的上限）。12中以“维持上限15日元”为前提的乐观情景，前提已不再成立。05时间表中写作“7月底前后”公布的需求曲线，OCCTO已于2026年7月30日与FY2030主拍卖的募集要纲同日公布：指标价格20,911日元/kW，上限价格31,366.5日元/kW（对照05中作为审议案写出的约2.05万日元/kW、上限3.075万日元/kW）。成交价格按单一价格方式确定：若中标电源的最高报价超过指标价格，则报价在指标价格以下者按指标价格成交。募集要纲规定的应标受理期间为2026年10月13日～23日，成交结果预定于2026年12月前后公布（早于05时间表中的“2027年1月前后”）。"
+  "text": "02、11、13中按“方针已定”阶段（有条件·未发动）处理的上限降至10日元，已经第4次电力稳定供给工作组（2026年7月14日）审议后决定：自2026年9月1日交割分起，一次调频（含离线类别）、二次①与复合商品的上限价格为10.00日元/ΔkW·30分钟（8月31日交割分之前为15.00日元；二次②、三次①仍为7.21日元，三次②无上限；EPRX注明为“当面期间”的上限）。12中以“维持上限15日元”为前提的乐观情景，前提已不再成立。05时间表中写作“7月底前后”公布的需求曲线，OCCTO已于2026年7月30日与FY2030主拍卖的募集要纲同日公布：指标价格20,911日元/kW，上限价格31,366.5日元/kW（对照05中作为审议案写出的约2.05万日元/kW、上限3.075万日元/kW）。成交价格按单一价格方式确定：若中标电源的最高报价超过指标价格，则报价在指标价格以下者按指标价格成交。募集要纲规定的应标受理期间为2026年10月13日～23日，成交结果预定于2026年12月前后公布（早于05时间表中的“2027年1月前后”）。"
  },
  "zh-column-revenue.html": {
   "label": "2026 年 11 月补记",
@@ -1367,7 +1463,7 @@
     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
    }
   ],
-  "text": "辅助服务市场：一次调频、二次调频①与复合产品的上限价格，自 2026 年 3 月 14 日实际供需日起为 15.00 日元，自 2026 年 9 月 1 日实际供需日起为 10.00 日元/ΔkW·30分（二次②、三次①维持 7.21 日元，三次②无上限）。2026 年 9 月（1〜29 日、速报值、全国、本公司汇总）的平均中标价格为：一次调频（在线）3.43 日元、二次调频① 2.49 日元、复合产品 2.64 日元。容量市场：2025 年度举办的主拍卖（2029 年度实际供需分，2026 年 1 月 20 日公布）的分区价格为北海道 14,972 日元/kW、东北与东京 15,111 日元/kW、中部、北陆、关西、中国、四国 12,388 日元/kW、九州 15,112 日元/kW，扣除过渡措施后的中标总额为 2 兆 2,094 亿日元。2030 年度实际供需分的主拍卖，募集要纲规定投标受理期为 2026 年 10 月 13〜23 日（指标价格 20,911 日元/kW），成交结果预计于 2026 年 12 月前后公布。"
+  "text": "辅助服务市场：一次调频、二次调频①与复合产品的上限价格，自 2026 年 3 月 14 日实际供需日起为 15.00 日元，自 2026 年 9 月 1 日实际供需日起为 10.00 日元/ΔkW·30分（二次②、三次①维持 7.21 日元，三次②无上限）。2026 年 9 月（1〜29 日、速报值、全国、本公司汇总）的平均中标价格为：一次调频（整体，含离线类别的部分）3.43 日元、二次调频① 2.49 日元、复合产品 2.64 日元。容量市场：2025 年度举办的主拍卖（2029 年度实际供需分，2026 年 1 月 20 日公布）的分区价格为北海道 14,972 日元/kW、东北与东京 15,111 日元/kW、中部、北陆、关西、中国、四国 12,388 日元/kW、九州 15,112 日元/kW，扣除过渡措施后的中标总额为 2 兆 2,094 亿日元。2030 年度实际供需分的主拍卖，募集要纲规定投标受理期为 2026 年 10 月 13〜23 日（指标价格 20,911 日元/kW），成交结果预计于 2026 年 12 月前后公布。"
  },
  "zh-column-subsidies.html": {
   "label": "2026年11月时点的补记",
