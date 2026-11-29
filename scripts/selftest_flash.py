@@ -350,13 +350,14 @@ def simple_tests(d):
     for a in ["全国"] + list(b.AREA_SLUG):
         for c, _ in CODES:
             s = b.series(x, x["outlook"]["long"], c, a)
-            want += len(s["days"]) + len(s["weeks"])
+            want += len(s["days"][:1]) + len(s["weeks"])                           # 日ごとの行はあすだけ（2〜7日先の日ごとの幅は出さない）
     assert len(lc) == 2 + want + 1, (len(lc), want)
+    assert ",日," not in "\n".join(lc) and ",あす," in "\n".join(lc), "CSV の日ごとの行は「あす」だけ"
     assert "3か月先" not in "\n".join(lc) and "翌月" not in "\n".join(lc)
     ac = b.simple_csv(x, "en", "acc").decode("utf-8").count("\r\n")
     assert ac == 2 + 10 * 7 - 1, ac                                                # 出さない1つ（四国のオフライン枠）を除く
     oc = b.simple_csv(x, "ja", "outlook").decode("utf-8")
-    assert oc.count("\r\n") == 1 + 7 * 7 + 1
+    assert oc.count("\r\n") == 1 + 7 * 1 + 1, "全国の CSV もあすの行だけ（商品7つ×1日）"
     assert b.simple_csv(d, "ja", "long").decode("utf-8").count("\r\n") == 3, "見通しの無い日は出どころと見出しと注だけ"
 
 

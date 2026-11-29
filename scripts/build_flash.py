@@ -1392,8 +1392,9 @@ def simple_sections(d, lang, figs, ver):
             "The outlook is calculated automatically from each area's current level and the calendar. The range in brackets is where the actual value fell about 8 times in 10 in past tests."),
         ('<p class="md-note">%s %s</p>' % (esc("考え方は、日本の市場の決まりと国内の公表データの数え直しから作り、海外の先行研究は日本のデータに当てて確かめています。毎月、出した見通しと実際の差で見直しています。" if J else
                                                 "The approach is built from Japan's market rules and a re-count of Japanese public data; overseas research was tested against the Japanese data. It is reviewed every month against what actually happened."), lk))))
-    p.append('<p class="md-note">%s <a href="%s/%s" download>%s</a> ・ <a href="%s/%s" download>%s</a></p>' % (
-        esc("見通しの数字の CSV:" if J else "Outlook CSV:"), base, OUTLOOK_CSV, esc("全国の日ごと" if J else "national, by day"), base, LONG_CSV, esc("管区ごとの日と週" if J else "by area, day and week")))
+    p.append('<p class="md-note">%s <a href="%s/%s" download>%s</a> ・ <a href="%s/%s" download>%s</a> ・ <a href="%s/%s" download>%s</a></p>' % (
+        esc("数字の CSV:" if J else "CSV:"), base, OUTLOOK_CSV, esc("見通し（全国・あす）" if J else "outlook (national, tomorrow)"), base, LONG_CSV, esc("見通し（全国と管区ごと・あすと週）" if J else "outlook (national and by area, tomorrow and weeks)"),
+        base, LONG_ACC_CSV, esc("見通しの幅に入った割合（過去の試し）" if J else "share of actual values inside the outlook range (past tests)")))
     p.append(src_note(o, ["eprx", "need", "calendar"], lang))
     p.append('<p class="md-note">%s</p>' % esc(DISCLAIM if J else DISCLAIM_EN))
     sec_o = ("outlook", "需給調整市場の見通し（管区ごと・毎朝更新）" if J else "Balancing market outlook by area (updated every morning)", "\n".join(x for x in p if x))
@@ -1414,6 +1415,8 @@ def simple_sections(d, lang, figs, ver):
             '<li>%s<a href="%s" rel="noopener">%s</a></li>' % (esc((md_ja(n["date"]) + "　") if J and re.match(r"^\d{4}-\d{2}-\d{2}$", n.get("date") or "") else
                                                                  (md_en(n["date"]) + " ") if re.match(r"^\d{4}-\d{2}-\d{2}$", n.get("date") or "") else ""),
                                                              esc(n["url"]), esc(n.get("title_ja") if J else (n.get("title_en") or n.get("title")))) for n in news)))
+    q.append('<p class="md-note">%s <a href="%s/%s" download>%s</a></p>' % (
+        esc("数字の CSV:" if J else "CSV:"), base, NEED_CSV, esc("必要量の表（管区ごと・月ごと）" if J else "requirement table (by area and month)")))
     q.append(src_note(o, ["need", "calendar", "outages", "events"], lang))
     sec_s = ("schedule", "これから決まっている事" if J else "What is already scheduled", "\n".join(x for x in q if x))
     return [sec_o, sec_s], data
@@ -1469,7 +1472,7 @@ def act_data(d, lang):
 
 
 def simple_csv(d, lang, which):
-    """出している物だけの CSV。which: outlook＝全国の日ごと（今の balancing-outlook.csv の形）／long＝管区×商品×あす・日ごと・週／acc＝出している物の件数と入った割合。"""
+    """出している物だけの CSV。which: outlook＝全国のあす（balancing-outlook.csv の形のまま・行はあすだけ）／long＝管区×商品×あす・週／acc＝出している物の件数と入った割合。"""
     J = lang == "ja"
     L = simple_of(d)
     pn = (lambda c: PROD_JA.get(c, c)) if J else (lambda c: PROD_EN[c])
@@ -1481,7 +1484,7 @@ def simple_csv(d, lang, which):
         if L:
             for c in OCODES:
                 s = series(d, L, c, NAT)
-                for dt, p in s["days"]:
+                for dt, p in s["days"][:1]:      # あすの行だけ（2〜7日先の日ごとの幅は、過去の試しで確かめた物に入っていない＝出さない）
                     out.append(",".join([dt, pn(c), f2(p.get("mid")), f2(p.get("lo80")), f2(p.get("hi80")), "", "", "", L["made_on"]]))
             out.append('"%s"' % (("出典: 電力需給調整力取引所（EPRX）の取引結果（速報値）・調整力必要量、内閣府 ほかから サイエンスエックス株式会社が機械で計算した参考の値。過去の試しで幅が当たっている物だけ（%s%s）" % (BASE, PATH)) if J else
                                  "Source: reference values calculated automatically by Science X Inc. from EPRX trading results and requirement tables, the Cabinet Office and others; only outlooks whose ranges held in past tests (%s%s)" % (BASE, PATH_EN)))
@@ -1503,8 +1506,8 @@ def simple_csv(d, lang, which):
                         continue
                     s = series(d, L, c, a)
                     nm = area_name(a, lang)
-                    for dt, p in s["days"]:
-                        out.append(",".join([nm, pn(c), "日" if J else "day", dt, dt, f2(p["mid"]), f2(p["lo80"]), f2(p["hi80"]), L["made_on"]]))
+                    for dt, p in s["days"][:1]:  # あすの行だけ（頁に出している物と同じ＝あすと週）
+                        out.append(",".join([nm, pn(c), "あす" if J else "tomorrow", dt, dt, f2(p["mid"]), f2(p["lo80"]), f2(p["hi80"]), L["made_on"]]))
                     for w, p in s["weeks"]:
                         out.append(",".join([nm, pn(c), ("%d週先" % w["k"]) if J else "week %d" % w["k"], w["from"], w["to"], f2(p["mid"]), f2(p["lo80"]), f2(p["hi80"]), L["made_on"]]))
     elif which == "need":
