@@ -51,6 +51,7 @@ FOUR = ["北海道", "東京", "関西", "九州"]               # 図の線に�
 SPREAD_BIG = 10.0                                       # 4時間の値差がこの円/kWh 以上の日を数える（月号と同じ）
 PATH, PATH_EN = "/research/flash", "/en/research/flash"
 FIRST = "2026-11-23"      # 頁を作った日（JSON-LD の datePublished。dateModified はデータを取り直した日）
+OUTLOOK_SINCE = "2026-11-29"   # 管区ごとの見通しを毎朝出し始めた日（頁の「この見通しは、◯◯から毎朝出しています」。報道発表の「始めた日」の根拠にもなる）
 # 題・説明・頁の中のマーケットの入口の新しい版（日本語）を出し始める日。同じ頁を14日以内に2度変えない決まり（O16-37）のため、
 # 住所を /research へ移した 2026-11-25 の14日後から＝その日以降の最初の取り直しで切り替わる（構造化データは頁を変えた日に数えないので、すぐ出す）。
 HEAD_V2_FROM = "2026-12-09"
@@ -2349,8 +2350,8 @@ def simple_sections(d, lang, figs, ver):
         esc("見通しは、その管区のいまの水準と暦から機械で計算した値です。幅（札と文ではかっこの中の数字、図では薄い色の帯と縦の線）は、過去の試しで10回のうち約8回、実際の値が入った範囲です。" if J else
             "The outlook is calculated automatically from each area's current level and the calendar. The range (the figures in brackets on the cards and in the text; the light band and the vertical line in the charts) "
             "is where the actual value fell about 8 times in 10 in past tests."),
-        ('<p class="md-note">%s %s</p>' % (esc("考え方は、日本の市場の決まりと国内の公表データの数え直しから作り、海外の先行研究は日本のデータに当てて確かめています。毎月、出した見通しと実際の差で見直しています。" if J else
-                                                "The approach is built from Japan's market rules and a re-count of Japanese public data; overseas research was tested against the Japanese data. It is reviewed every month against what actually happened."), lk))))
+        ('<p class="md-note">%s %s</p>' % (esc(("この見通しは、%sから毎朝出しています。考え方は、日本の市場の決まりと国内の公表データの数え直しから作り、海外の先行研究は日本のデータに当てて確かめています。毎月、出した見通しと実際の差で見直しています。" % d_ja(OUTLOOK_SINCE)) if J else
+                                                ("This outlook has been published every morning since %s. The approach is built from Japan's market rules and a re-count of Japanese public data; overseas research was tested against the Japanese data. It is reviewed every month against what actually happened." % d_en(OUTLOOK_SINCE))), lk))))
     p.append('<p class="md-note">%s <a href="%s/%s" download>%s</a> ・ <a href="%s/%s" download>%s</a> ・ <a href="%s/%s" download>%s</a></p>' % (
         esc("数字の CSV:" if J else "CSV:"), base, OUTLOOK_CSV, esc("見通し（全国・あす）" if J else "outlook (national, tomorrow)"), base, LONG_CSV, esc("見通し（全国と管区ごと・あすと週）" if J else "outlook (national and by area, tomorrow and weeks)"),
         base, LONG_ACC_CSV, esc("見通しの幅に入った割合（過去の試し）" if J else "share of actual values inside the outlook range (past tests)")))
