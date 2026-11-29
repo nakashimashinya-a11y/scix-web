@@ -39,6 +39,11 @@
   "蓄電池だけの枠の不足率は4〜6月の67.9%から8月に53%へ下がりましたが、まだ半分空いており、東京だけが8割埋まっています。",
   "九州は上限15円のまま8月に4.9円まで下がり、応札が増えた管区から、価格は上限でなく応札で決まり始めています。"
  ],
+ "column-balancing-stats-abroad.html": [
+  "海外の研究と公表資料で分かっていた11の型を、日本の公表データ（2024年4月〜2026年11月27日）に当てました。海外の型が、そのまま日本で成り立った例はありませんでした。",
+  "判定は、当たり2・半分5・当たらない2・試せない2。当たりの2つは、どちらも日本の決まりと資料から立てた予想の当たりでした。",
+  "日本は、通った札に自分の値段で払い、大手の札の値段に目安があり、買い手は送配電で、市場の外にも手当ての道があります。海外の例を、そのまま日本に当てはめる事はできません。"
+ ],
  "column-balancing-stats-bids.html": [
   "売り手は2種類で、大手の火力の札の目安は「卸で売れたはずの儲け＋0.33円＋手数料」。一次の火力の札は1.9〜3.3円のままでした。",
   "一次・二次①・複合の上限価格は19.51円から15円（2026年3月14日）、10円（9月1日）へ下がり、席の蓄電池の値段は4月の12.25円から10月の2.69円になりました。",
@@ -369,6 +374,11 @@
   "The shortfall rate of the batteries-only frame went from 67.9% in April–June to 53% in August, so it is still half open, and only Tokyo is 80% full.",
   "In Kyushu the price fell to ¥4.9 in August with the cap still at ¥15, and in areas where bidding has grown the price has begun to be set by bids rather than by the cap."
  ],
+ "en/column-balancing-stats-abroad.html": [
+  "We tested 11 patterns found in overseas research and published papers against Japan's published data (April 2024 to 27 November 2026). There was no case in which an overseas pattern held in Japan as it is.",
+  "The verdicts: 2 held, 5 partly, 2 did not hold, 2 could not be tested. The 2 that held were both predictions made from Japan's rules and papers.",
+  "Japan pays each accepted bid at its own price, large bidders' bid prices have a guide, and the buyers are the grid companies, who also have ways to secure standby outside the market. Overseas examples cannot be applied to Japan as they are."
+ ],
  "en/column-balancing-stats-bids.html": [
   "There are two kinds of bidders. For large thermal plants, the guide price of a bid is “the profit it could have made selling wholesale + ¥0.33 + fees”, and thermal bids for Primary Reserve stayed at ¥1.9–3.3.",
   "The price cap for Primary Reserve, Secondary Reserve 1 and the combined product came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September), and the battery price in the seats went from ¥12.25 in April to ¥2.69 in October.",
@@ -648,6 +658,11 @@
   "募集量并没有减到三分之一：必要量为0.55，实际投放到市场的一次调频募集量为0.71（除去离线类别为0.99），最大的复合商品为0.97，几乎持平。",
   "储能专属额度的不足率从4〜6月的67.9%降至8月的53%，仍空着一半，填到八成的只有东京。",
   "九州在上限仍为15日元的情况下8月降到4.9日元，从投标增加的分区开始，价格已不再由上限、而是由投标来决定。"
+ ],
+ "zh-column-balancing-stats-abroad.html": [
+  "把海外研究与公开资料中已知的11个模式，拿来与日本的公开数据（2024年4月〜2026年11月27日）对照。海外的模式原样在日本成立的例子，一个也没有。",
+  "判定为命中2・部分命中5・未命中2・无法检验2。命中的2个，都是根据日本的规则与资料提出的预测命中了。",
+  "日本对中标的报价按各自的价格支付，大型卖方的报价有参考值，买方是输配电企业，在市场之外也有确保的途径。不能把海外的例子原样套用到日本。"
  ],
  "zh-column-balancing-stats-bids.html": [
   "卖方有2种。大型火电的报价参考为“在批发市场本可赚到的利润＋0.33日元＋手续费”。一次调频的火电报价一直在1.9〜3.3日元。",

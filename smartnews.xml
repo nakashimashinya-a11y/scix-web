@@ -464,6 +464,236 @@
 <media:status>active</media:status>
 </item>
 <item>
+<title>海外の研究を日本の需給調整市場に当てると — 11の型のうち、そのまま成り立った型は0</title>
+<link>https://www.scix.co.jp/column-balancing-stats-abroad</link>
+<guid>https://www.scix.co.jp/column-balancing-stats-abroad</guid>
+<description><![CDATA[海外の研究と公表資料の11の型を、日本の需給調整市場の公表データ（2024年4月〜2026年11月27日）に当てました。そのまま成り立った型は無く、日本側の予想の当たり2・半分5・当たらない2・試せない2。台湾・英国・ドイツの例と日本との違いも、出どころ付きで。]]></description>
+<pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="海外の研究を日本の需給調整市場に当てると — 11の型のうち、そのまま成り立った型は0" />
+<p>海外で、蓄電池が増えた後に待機の値段が崩れた、という話を聞いた事があるかもしれません。台湾、英国、テキサス。では、海外で分かっていた事は、日本の需給調整市場でも成り立つのでしょうか。</p>
+<p>「待機」は、電気を出す前に、いつでも出せる状態で待つ事です。送配電の会社が前もって買い、蓄電池を持つ人の収入の1つになります。このページは、その待機の値段の話です。</p>
+<p>当社は、海外の研究と公表資料から「こういう時は、こうなる」という型を11取り出し、日本の公表データに1つずつ当てて確かめました。結果を先に言うと、<strong>海外の型が、そのまま日本で成り立った例はありませんでした</strong>。どの研究を当てて、どうだったかを、ここに残します。</p>
+<p>日本の数字は、取引所（EPRX）の公表値ほかを当社が集計しました（2024年4月〜2026年11月27日。2026年10月は速報値、11月は27日まで）。過去の説明で、この先の値段を示すものではありません。</p>
+
+<div>
+<p><strong>このページの結論を、先に3行で</strong></p>
+<ol>
+<li>海外の研究が言った事のうち、日本の数字でそのまま確かめられた型は、11のうち0でした。</li>
+<li>当たらなかった2つの型の訳は、当社の読みでは、日本の払い方・札の値段の決め方・買い手の事情が、海外と違うためです。</li>
+<li>海外の値下がりの例を、日本の蓄電池の収入に、そのまま当てはめる事はできません。</li>
+</ol>
+</div>
+
+<div>
+<p><strong>このページで使う言葉</strong></p>
+<dl>
+<dt>札</dt><dd>売り手が入れる、量と値段の申し込み（応札）。買われる事を「通る」と言います。</dd>
+<dt>買う量</dt><dd>送配電が、前もって買うと決めた待機の量（募集量）。</dd>
+<dt>席</dt><dd>待機の商品「一次」（一次調整力）のうち、蓄電池の多くが入る枠（一次調整力のオフライン枠）。一次の数字は、席の分を含む全体です。</dd>
+<dt>上限価格</dt><dd>待機の値段の最高（三次②には、ありません）。単位は 円/kW・30分 です。</dd>
+<dt>卸</dt><dd>電気そのものを売り買いする取引所（JEPX）の市場。</dd>
+</dl>
+<p>一次・二次①・二次②・三次①・三次②・複合は、待機の商品の名前です（動き出す速さが違います）。くわしくは、入口の「<a href="https://www.scix.co.jp/column-balancing-stats#words">先に、言葉をそろえます</a>」に。</p>
+</div>
+
+<h2>何をしたか</h2>
+<p>海外には、待機の市場を調べた研究や、運用者・規制機関の報告があります。そこから、日本のデータに当てる型を11選びました。「蓄電池が増えると、値段はこうなる」「買う量は、こう決まる」といった内容です。</p>
+<p>次に、それぞれの型を、日本の公表データで試しました。見たのは、<strong>海外の研究が言った形が、日本の数字にも出たか</strong>です。判定は4つに分けました。</p>
+<p>
+<span>当たり（日本側の予想）</span> 海外の形ではなく、日本の決まりと資料から立てた予想が、向きも大きさも当たった<br />
+<span>半分</span> 向きは出たが、大きさや範囲が違う（または、別の説明と分けられない）<br />
+<span>当たらない</span> 向きが出ないか、逆<br />
+<span>試せない</span> 材料や期間が足りず、比べられない
+</p>
+<figure><figcaption>図1　11の型と、日本で試した結果。海外の型が、そのまま日本で成り立った例はありませんでした</figcaption><p>← 横にスクロールできます →</p><figcaption>出典: 当社の集計。日本の数字は、電力需給調整力取引所（EPRX）の取引結果ほかの公表値（2024年4月1日〜2026年11月27日）。型ごとの中身は、下の「11の型と、日本で試した結果」に。</figcaption></figure>
+<p>「当たり」が付いた型は2つあります。買う量の決め方（型4）と、三次②の買う量（型10）です。ただ、どちらも、当たったのは日本の決まりと資料から立てた予想でした。海外の研究が言った形が、そのまま出たのではありません。だから、海外の型がそのまま成り立った例は0、と数えています。</p>
+<p>試せなかった2つ（型3と型11）は、前提の違いではなく、材料と期間が足りないためです。日本の今の取引の形（30分ごと・前日の取引）は、2026年3月14日に始まったばかりです。</p>
+
+<h2>11の型と、日本で試した結果</h2>
+<p>型ごとの札に、海外で分かっていた事（海外）と、日本で試した結果（日本）を書きました。日本の結果は、最初の一言が結論です。札の左の色は、判定の色です。</p>
+<ul>
+<li><p><span>型1</span><b>火力の札は、卸の値段に合わせて V の字に動く</b><span>半分</span></p>
+<p><span>海外</span>ドイツの理論の研究。卸（電気そのものを売り買いする市場）の値段が、燃料の原価より高ければ「卸で売れたはずの儲け」、低ければ「最低の出力で回す損」が、火力の札に乗る。卸の値段を横に取ると、札は V の字になる。</p>
+<p>ドイツ：Just・Weber（2008年・学術誌の論文）、Müsgens・Ockenfels・Peek（2011年・大学の作業論文）。V の字は、論文の式を当社が言い直した形</p>
+<p><span>日本</span><strong>一部だけ出ました。</strong>火力のいちばん高い落札には、V の字が出ました（上限価格が15円の間だけ）。平均の値段は直線に近く、蓄電池の通った札の値段は、卸に合わせては動きませんでした。</p></li>
+<li><p><span>型2</span><b>札ごとに払う市場では、売り手は前の回の札を見て札を入れる</b><span>半分</span></p>
+<p><span>海外</span>ドイツの待機の入札（下げの二次・2009〜2010年）で、いちばん大きな売り手が、2番手の売り手の前の回の札に合わせていた。スイスでは、上限を入れた直後に、札が上限のすぐ下へ寄った観測がある（電気の側の札）。</p>
+<p>ドイツ：Heim・Götz（2013年・研究機関の作業論文）。スイス：電力の規制機関 ElCom が委託した報告（2025年）</p>
+<p><span>日本</span><strong>一部だけ出ました。</strong>蓄電池のいちばん高い落札は、前の日の自分の値を引きずりました（二次①・二次②・三次①で、きのうの値に 0.60〜0.70 の割合で連れた。2026年3月14日〜8月31日）。ドイツのように、ほかの売り手の前の札に連れる形は、出ませんでした（ほかの電源の、きのうのいちばん高い落札には、連れませんでした）。</p></li>
+<li><p><span>型3</span><b>蓄電池が増えると、待機の値段が崩れる</b><span>試せない</span></p>
+<p><span>海外</span>台湾の速い待機（調頻備轉）は、民間の札が、決まった買う量 500MW を超えた月（2024年1月に一部の時間、2月から全部の時間）に、0元/MW になった。</p>
+<p>台湾：台湾電力「電力交易平台」の公開の値（運用者・2021〜2026年）</p>
+<p><span>日本</span><strong>まだ、分けて確かめられません。</strong>席の値段は、時期が遅いほど低くなりました。ただ、時間の流れ・上限価格の引き下げ・買う量の減りが同じ向きに重なっていて、蓄電池が増えた分だけを取り出せません。値段の下がりは、一次を買う範囲（北海道／東北・東京／中部〜九州）ごとに、札が買う量に届いた後に起きました。</p></li>
+<li><p><span>型4</span><b>買う量は、決まりが変わった日に段で動く</b><span>当たり（日本側の予想）</span></p>
+<p><span>海外</span>欧州は、備える事故の大きさを法で決める。ドイツは、風力・太陽光が約2.9倍になっても、二次・三次（遅めの待機）の予備力は15%減った。</p>
+<p>欧州：欧州委員会規則 (EU) 2017/1485（2017年）。ドイツ：Hirth・Ziegenhagen（2015年・学術誌の論文。2008年から 27 → 78GW）</p>
+<p><span>日本</span><strong>日本側の予想が当たりました。</strong>一次の買う量の減りの 89% は、決まりが変わった日に起きました。東日本（北海道・東北・東京）の一次の要る量は、日本の資料の式のとおりに動いていました（前の年の同じ月の最小の需要に、−0.006 の傾きで付く）。ドイツの「決まりの日に段が来る」形は、一次でははっきり出ました。三次②・複合では弱く、二次①〜三次①では偶然と同じでした。</p></li>
+<li><p><span>型5</span><b>買い手が市場の外で手当てすると、市場の値段が下がる</b><span>当たらない</span></p>
+<p><span>海外</span>米国の系統運用者 MISO は、市場の外での発電機の起動が多く、短い時間の待機の値段が、平均でほぼ0だった（2022年。冬の嵐の時期を除く）。イタリアは、運用者に費用を下げる誘因を入れた2022年に、市場で買った量が 14.6 → 5.5TWh に減った（売り手の札の値段は上がった。ガス高と重なり、因果ではない）。</p>
+<p>米国：MISO の市場監視人 Potomac Economics の年次報告（2023年）。イタリア：送電会社 Terna の報告（2022年の分）</p>
+<p><span>日本</span><strong>出ませんでした。</strong>市場の外へ回す量を増やしても、値段が大きく下がる形は出ていません（100MW あたり、下がるとしても、複合で 0.04円未満・三次①で 0.10円まで。上がるとしても、どちらも 0.34円まで）。別に立てた日本側の予想（予告の日に、買う量の段が出る）は当たりました。</p></li>
+<li><p><span>型6</span><b>待機と卸を別々に順に決めると、同時に決めるより損が出る</b><span>半分</span></p>
+<p><span>海外</span>欧州の試算では、待機を先に、卸を後に、別々に決める今のやり方より、同時に決める方が、運用の費用が約2.1%下がる。</p>
+<p>欧州：Papavasiliou・Avila（2024年・規制機関の団体 ACER が委託した試算）</p>
+<p><span>日本</span><strong>一部だけ出ました。</strong>日本は、この試算の前提（待機が先）とは逆の順番で、2026年3月14日から、待機を卸の後に買っています（三次②は、取引が始まった2021年度から卸の後）。連系線の枠（隣のエリアから買える空き）が0のコマは、買えなかった量の割合が高めでした（複合で、条件をそろえた差が +6.6ポイント）。順番そのものの効きは、取り出せませんでした。同時に決めた場合との費用の差は、日本では試せていません。</p></li>
+<li><p><span>型7</span><b>遅い待機の方が、速い待機より高くなる事がある</b><span>半分</span></p>
+<p><span>海外</span>米国のニューイングランドで、遅い待機の方に高い値段が付いた（1999年）。</p>
+<p>米国：Oren（2001年・国際会議の論文）</p>
+<p><span>日本</span><strong>一部だけ出ました。</strong>平均の値段で比べると、9〜47% のコマで逆転していました。いちばん高い落札で比べると、一次 → 二次①（速い順）の順は保たれていました（2025年度から、逆転は 0.4〜1.0%）。</p></li>
+<li><p><span>型8</span><b>待機の値段は、「残りの需要」で説明できる</b><span>当たらない</span></p>
+<p><span>海外</span>ドイツの一次の待機（FCR）は、残りの需要（電気の使う量 − 風力・太陽光）を入れると、値段の動きの 36%（2022年）・53%超（2021年）を説明できた（未公刊の論文）。</p>
+<p>ドイツ：Seifert ほか（2024年・未公刊の論文）</p>
+<p><span>日本</span><strong>出ませんでした。</strong>残りの需要だけで説明できたのは、値段の動きの 0.4〜7% でした。効いていたのは、札が足りているかどうかと、卸の値段でした。</p></li>
+<li><p><span>型9</span><b>待機の値段が崩れた後、蓄電池の収入の中心は卸へ移る</b><span>半分</span></p>
+<p><span>海外</span>豪州の待機の市場（FCAS）は、蓄電池の純収入に占める割合が 13% → 2.3% になった（2025〜2026年）。</p>
+<p>豪州：運用者 AEMO の四半期報告（2025年10〜12月期・2026年7〜9月期）</p>
+<p><span>日本</span><strong>一部だけ出ました。</strong>収入の中心が待機から卸へ寄る向きは、席（一次調整力のオフライン枠）だけに出ました。ただ、下がりの大半は決まりが変わった日と重なり（当社の推定）、別の説明が付きます。「卸の値差が大きい月ほど、席の受け取りの目安も大きい」という形は、逆向きでした。</p></li>
+<li><p><span>型10</span><b>取引の刻みを細かくすると、調整に使う電力量が減る</b><span>当たり（日本側の予想）</span></p>
+<p><span>海外</span>ドイツでは、当日の取引が15分単位の商品に移った事だけで、調整に使う電力量が 17% 減った分を説明できる（論文の要旨の文）。</p>
+<p>ドイツ：Koch・Hirth（2019年・学術誌の論文）</p>
+<p><span>日本</span><strong>日本側の予想が当たりました。</strong>三次②の買う量は、日本の決まりが変わった日（2024年4・5・6月）に、段で動きました（2024年4月の 5,839MW から、2025年12月の 363MW へ）。三次②を30分単位にした日（2025年3月14日）に、買う量の段はありませんでした。ドイツの形（調整に使う電力量が減る）そのものは、日本では確かめられません（商品ごとに使われた量が公表されていないため）。</p></li>
+<li><p><span>型11</span><b>買う量を絞ると、用意した量を使い切る場面が増える</b><span>試せない</span></p>
+<p><span>海外</span>ドイツは、三次の用意を 53.6% 減らした後、用意した量の8割以上を使う15分が増えた（政府の答弁）。</p>
+<p>ドイツ：連邦議会への連邦政府の答弁（2019年・文書番号 19/7643）</p>
+<p><span>日本</span><strong>確かめる材料がありません。</strong>日本は、商品ごとに実際に使われた量が公表されていません。代わりの物差し（20分前の見込みの上げの指令 ÷ 待機）は、数え方で 7〜36% でした。「使い切り」が増えた節目は、はっきりしません。</p></li>
+</ul>
+<div>出典: 日本で試した結果は、電力需給調整力取引所（EPRX）の取引結果・「調整力必要量」、電力広域的運営推進機関・一般送配電事業者各社・日本卸電力取引所（JEPX）の公表値を当社が集計（2024年4月1日〜2026年11月27日。三次②は2021年4月から。2026年10月は速報値、11月は27日まで）。海外で分かっていた事の出どころは、各札の小さい字と、このページの終わりの「<a href="https://www.scix.co.jp/column-balancing-stats-abroad#sources">出どころ</a>」に。</div>
+判定の付け方を見る
+<ul>
+<li>判定は、「海外の研究が言った向きが、日本の数字に出たか」で付けました。型の判定は、その型の芯になる予想で決めています（試した数の多数決ではありません）。</li>
+<li>海外の研究が言っていない予想は、「海外の研究が言った」とは書かず、日本側の予想として分けました。</li>
+<li>11の型の下で、細かい予想を合わせて222本試しました。内訳は、当たった16・半分66・当たらない52・試せない87・あとから立てた予想1 です。当たった16本のうち12本は、日本の決まりや資料から立てた予想でした。</li>
+<li>当社が開いた範囲では、札ごとに払う待機の市場で、上限価格の効き目を前後で測った学術誌の論文は、見つかりませんでした。札が足りる時・足りない時の2つの状態で待機の値段を説明した学術誌の論文も、見つかりませんでした。</li>
+</ul>
+
+<p><b>連載のほかの頁では</b> → 型4の買う量の決まり方は「<a href="https://www.scix.co.jp/column-balancing-stats-quantity">買う量と席</a>」、型1・2・3の札と値段は「<a href="https://www.scix.co.jp/column-balancing-stats-bids">札と値段</a>」、型2の「前の日を引きずる」は「<a href="https://www.scix.co.jp/column-balancing-stats-daily#persist">日々の動き</a>」（一次の蓄電池の札を、別の物差しで見た数字）にくわしく書いています。</p>
+
+<h2>当たらなかった2つの型と、その訳</h2>
+<p>当たらなかった型は、2つです。</p>
+<ul>
+<li><strong>型8（残りの需要）</strong>：ドイツでは、残りの需要の大きさが、待機の値段をよく説明しました。日本では、単独で 0.4〜7% しか説明できませんでした。</li>
+<li><strong>型5（市場の外の手当て）</strong>：米国では、市場の外での手当てが多い中で、待機の値段がほぼ0でした。日本では、100MW あたり、下がるとしても、複合で 0.04円未満・三次①で 0.10円まででした。</li>
+</ul>
+<p>なぜ当たらなかったのか。ここからは、当社の読み（推定）です。海外の研究が前提にした市場と、日本の市場は、次の3つが違います。</p>
+<ul>
+<li><p><span>違い1</span><b>払い方</b></p>
+<p><span>海外の前提</span>ドイツの一次の待機（FCR）は、通った札の全部に、同じ値段を払う（一律の値段）。</p>
+<p><span>日本の形</span>日本は、通った札に、それぞれ自分の値段で払います。蓄電池のいちばん高い落札は日々続き、上限価格が天井になりました。</p></li>
+<li><p><span>違い2</span><b>札の値段の決め方</b></p>
+<p><span>海外の前提</span>卸の値段や残りの需要に、札が連れて動く。</p>
+<p><span>日本の形</span>大手の火力・揚水の札には、「卸で売れたはずの儲け＋0.33円＋手数料」という目安があります（需給調整市場ガイドライン・2026年3月13日改定）。残りの需要は、卸の値段を通ってしか、札に届きません。</p></li>
+<li><p><span>違い3</span><b>買い手の事情</b></p>
+<p><span>海外の前提</span>米国の MISO は、市場の外で発電機を起こす事が多く、短い時間の待機の値段が、平均でほぼ0だった（2022年）。</p>
+<p><span>日本の形</span>日本の買い手は送配電で、市場の外にも手当ての道があります（揚水の随意契約など）。ただ、目安の決まりで札が元から低く並んでいるので、高い札の分を市場の外へ回しても、平均の値段が下がる余地は小さくなります。外へ回す量を 100MW 増やした日、市場で買えた量は 40〜77MW、買えなかった量は 12〜41MW 減りました。</p></li>
+</ul>
+<div>出典: 日本の形は、電力需給調整力取引所（EPRX）の取引結果ほかを当社が集計（2024年4月1日〜2026年11月27日）。札の目安は、経済産業省「需給調整市場ガイドライン」（2026年3月13日改定）。海外の前提は、このページの終わりの「<a href="https://www.scix.co.jp/column-balancing-stats-abroad#sources">出どころ</a>」の資料。「訳」の部分は当社の推定で、因果を確かめてはいません。</div>
+
+<h2>海外で起きた事</h2>
+<p>研究とは別に、公表されている数字で、海外で実際に起きた事も確かめました。ここに書くのは、ほかの国で過去に起きた事です。日本で同じ事が起きるとは言えません。</p>
+
+<h3>台湾 ―― 札が買う量を超えた月に、0になった</h3>
+<p>台湾の速い待機の商品（調頻備轉）は、買う量を 500MW に決めて買う商品です（2021年10月から。台湾電力の公開の値）。民間の札の月平均がそれを超えた2024年1月（518MW）に、一部の時間で値段が 0元/MW（1時間あたり）になり、2月（656MW）からは全部の時間で0になりました。0は、2024年1月26日から2026年11月27日まで、1,037日続いています（台湾電力の公開の時間ごとの値から、当社が数えた日数）。</p>
+<figure><figcaption>図2　台湾の速い待機（調頻備轉）は、民間の札が買う量を超えた2024年1〜2月に、値段が0になりました</figcaption><p>← 横にスクロールできます →</p><figcaption>出典: 台湾電力「電力交易平台」の公開の時間ごとの値（値段・落札・札）を当社が月に平均（2021年11月16日〜2026年11月27日。2026年11月は27日まで）。値段は上限 600元/MW（1時間あたり）に対する割合、札は民間の札の月平均 ÷ 買う量（500MW）。公開の表は、調頻備轉の2つの種類（dReg・sReg）を分けていません。</figcaption></figure>
+<p>値段は、札が余る前から下がり始めていました（2022年8月 599元 → 2023年9月 384元/MW）。民間の札が、台湾電力自身の落札を押し出していた時期です。</p>
+<p>もう1つの商品（E-dReg）は、2024年7月22日から、買い方が替わりました。量が増えるほど、払う値段を下げて買う方式です（需要曲線と言います）。札がその曲線の右の端を超えた2025年12月に、こちらも0になりました（2025年12月17日から 346日）。台湾電力で取引を見る課の課長は、買う量を決まった量にして買うと、札が少し増えただけで値段が大きく下がり得る、と書いています（運用者の寄稿）。ここで0になったのは、競りで決まる容量の値段です。E-dReg の受け取りには、ほかに、固定の效能費と、電気を移す分の対価（電能移轉服務費）があります（同じ寄稿）。</p>
+
+<h3>英国・テキサス ―― 蓄電池が増えた後、低い所へ移った</h3>
+<ul>
+<li><strong>英国</strong>：速い待機の商品（DC-L）の値段は、蓄電池が増えた後の2022年10月から2023年5月までの7か月で、11.3 → 1.37ポンド/MW・時に下がりました。その後も、月平均は 1.1〜6.4ポンドの低い所にあります（2023年6月〜2026年11月。11月は途中まで）。山は、燃料高の2022年6月の 38.03ポンドでした。燃料高が引いた時期と重なっていて、どちらが効いたかは分けられません。</li>
+<li><strong>テキサス</strong>：待機の商品（RRS）の月平均の値段は、同じ2〜10月で比べて、2025年の 2.85ドルから2026年の 0.94ドル/MW・時になりました。同じ頃に買い手が仕組みを切り替えていて、蓄電池が増えた分とは分けられません。</li>
+</ul>
+
+<h3>ドイツ ―― 蓄電池が大半でも、戻った</h3>
+<p>ドイツの一次の待機（FCR）は、蓄電池が大半を占める、とドイツの送電会社が答えています。それでも、年平均の値段は、概数で 13〜16ユーロ/MW・時（2023〜2025年）と、2017年並みに戻っています。英国・テキサスとは逆の例です。この数字は、欧州の系統運用者の団体（ENTSO-E）の報告の図から読み取った概数（±2）で、運用者の落札の表から数えた年平均とは出どころが違います。</p>
+
+<h3>並べて見ると</h3>
+<p>蓄電池が多く入った9つの商品について、値段が高かった時期を100として、後の値段を並べました。棒が低いほど、大きく下がった商品です。</p>
+<figure><figcaption>図3　値段が高かった時期を100とすると、後の値段はいくつか。蓄電池が多く入った海外の商品では、0〜13 まで下がった所が多く、そうならなかった所もあります</figcaption><p>← 横にスクロールできます →</p><figcaption>出典: 台湾電力 電力交易平台、Svenska kraftnät（Mimer）、NESO、Potomac Economics（ERCOT の年次報告）、ISO New England の市場監視の報告、Figgener ほか（2021）から当社が計算。高い時期には、燃料高の山や、新しい商品が始まった年を含みます。下がった訳は、蓄電池だけではありません。通貨と単位は市場ごとに違うので、割合だけを並べました。ドイツは、論文の文（5割下がった）の割合です。米 ISO-NE は2021年と2025年の比べで、間の2022年は 30.96ドルでした。</figcaption></figure>
+<p>dReg・E-dReg・FCR-D・DC-L・ECRS・Reg-Up・RRS・FCR は、それぞれの国の待機の商品の名前です。この図は、過去に起きた事を並べただけです。日本が同じ道を進む、という意味ではありません。</p>
+図の数字を見る（高い時期と、後の値段）
+<p>並びは、「商品：高い時期の値段（時期）→ 後の値段（時期）＝後 ÷ 高い時期」です。</p>
+<ul>
+<li><b>台湾 dReg</b>：599.27元/MW（2022年8月） → 0（2024年2月〜2026年11月）＝0%</li>
+<li><b>台湾 E-dReg</b>：600元/MW（2023年10月〜2024年5月） → 0（2026年1月〜11月）＝0%</li>
+<li><b>スウェーデン FCR-D 上げ</b>：123.8ユーロ/MW・時（2022年6月） → 2.7（2026年9月）＝2.2%</li>
+<li><b>英国 DC-L</b>：38.03ポンド/MW・時（2022年6月） → 1.37（2023年5月）＝3.6%</li>
+<li><b>テキサス ECRS</b>：73.18ドル/MW・時（2023年） → 2.65（2025年）＝3.6%</li>
+<li><b>テキサス Reg-Up</b>：34.88ドル/MW・時（2023年） → 2.97（2025年）＝8.5%</li>
+<li><b>テキサス RRS</b>：21.04ドル/MW・時（2023年） → 2.74（2025年）＝13.0%</li>
+<li><b>ドイツ 一次（FCR）</b>：2015年 → 2020年＝約50%（論文の文「5割下がった」）</li>
+<li><b>米 ISO-NE 調整</b>：19.23ドル/MW・時（2021年） → 12.21（2025年）＝63.5%</li>
+</ul>
+<p>スウェーデンは、2024年2月に払い方が替わり、前後で物差しが違います。英国の高い時期は、燃料高の山の月です。テキサスの2023年は、ECRS が始まった年です（6月10日から）。台湾の値段は1時間あたりで、dReg は調頻備轉の公開の値です。米 ISO-NE は、2021年と2025年の比べです。間の2022年には 30.96ドルに上がっていて、その年から数えると約39%です。</p>
+
+<h2>日本に当てはめる時の注意</h2>
+<p>海外の例を、そのまま日本に当てはめる事はできません。台湾の例と比べる時は、払い方と、買う量の動き方の2つに気を付けます。</p>
+<ul>
+<li><strong>払い方</strong>：台湾は、通った札の全部に同じ値段を払う方式で、札が余った後、その値段が0まで落ちました。日本は、通った札に、それぞれ自分の値段で払います。札が余っても、払われる値段は、売り手が入れた札の値段より下には行きません（日本の決まり。上限価格を超えた札だけは、上限価格に直ります）。台湾で0になったからといって、日本も0になる、とは読めません（当社の読み）。</li>
+<li><strong>買う量</strong>：海外の値段の下げは、主に「売りが増えた」側で起きました。日本は、「売りが増えた」事と「買う量が減った」事が重なっています（一次の買う量は、2024年4月の 3,354MW から、2026年10月の 1,096MW に減りました。2026年度の平均は 1,402MW で、2024年4月の約4割です）。</li>
+</ul>
+<p>日本でも、蓄電池の入る席の値段は、2026年に下がりました（全国の平均で、4月の 12.25円から10月の 2.69円へ）。その流れは、「<a href="https://www.scix.co.jp/column-balancing-stats-bids#fall">札と値段「値段は、どう下がったか」</a>」に書いています。この先の値段がどうなるかは、このページでは書きません。</p>
+
+<h2>だから、見通しはこう作っています</h2>
+<p>市場レポートの速報には「<a href="https://www.scix.co.jp/research/flash#outlook">見通し</a>」があります。全国と9つの管区（エリア）ごと・商品ごとに、あすと、これから1週間の値段の見通しと幅を出しています。図と CSV には、過去の試しで幅が当たった所だけ、長い所で4週先まで載せています。公表データから機械で計算した参考の値で、約束や予言ではありません。</p>
+<p>この見通しは、海外の研究の式を当てはめて作ってはいません。考え方は、日本の市場の決まりと、国内の公表データから作りました。海外の研究は、上のとおり、日本のデータに当てて確かめた相手です。</p>
+<ol>
+<li><strong>値は、その管区のいまの水準と暦から計算します。</strong> 決まりで段が付く日を除くと、日本の値段は、前の日の近くに来やすい、と分かったからです（<a href="https://www.scix.co.jp/column-balancing-stats-daily#persist">日々の動き</a>）。商品ごとの決め方は、速報の札に書いています。</li>
+<li><strong>幅は、過去の試しで決めます。</strong> かっこの幅は、過去の試しで、10回のうち約8回、実際の値が入った範囲です。幅に入った割合（あすと1週先）は、CSV で出しています。</li>
+<li><strong>幅が当たらなかった物と、幅が広すぎる物は、出しません。</strong> 商品・管区・先の長さごとに試して、幅が当たっていて、広すぎない物だけを載せています。出していない商品は、名前と訳を書いています。</li>
+<li><strong>決まっている予定と材料は、別に並べます。</strong> 一次の買う量は、決まりが変わった日に段で動きました（型4）。速報では、要る量の表（必要量の表）が替わる日・祝日・入札の日程と、見通しを読む時の材料（発電所の停止・天気と気温・広域予備率など）を、見通しとは別の節に、出どころ付きで並べています。</li>
+</ol>
+<p>見通しは、毎月、出した値と実際の差で見直しています。海外の研究や公表資料は、これからも、日本のデータに当てて確かめる相手として読み続けます。</p>
+<p><b>市場レポートでは</b> → 速報の「<a href="https://www.scix.co.jp/research/flash#outlook">見通し</a>」と「<a href="https://www.scix.co.jp/research/flash#schedule">これからの予定と、見通しの材料</a>」。見通しの読み方は「<a href="https://www.scix.co.jp/column-balancing-stats-daily#outlook">日々の動き「見通しの読み方」</a>」にまとめています。</p>
+
+<h2>出どころ</h2>
+<p>海外の研究と資料は、当社が日本のデータに当てて確かめた相手です。学術誌の論文、作業論文や未公刊の論文、国際会議の論文、法令、規制機関・運用者の報告、政府の答弁を書き分けました。</p>
+<h3>日本のデータ</h3>
+<ul>
+<li>電力需給調整力取引所（EPRX）取引実績（取引結果の速報値・確報値、電源種別別の速報値、連系線確保量）と「調整力必要量」を当社が集計（受渡 2024年4月1日〜2026年11月27日。三次②は2021年4月から） <a href="https://www.eprx.or.jp/information/results.php">https://www.eprx.or.jp/information/results.php</a></li>
+<li>経済産業省「需給調整市場ガイドライン」2026年3月13日改定（札の値段の目安） <a href="https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf">https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf</a></li>
+<li>日本卸電力取引所（JEPX）スポット市場の取引結果（卸の値段） <a href="https://www.jepx.jp/electricpower/market-data/spot/">https://www.jepx.jp/electricpower/market-data/spot/</a></li>
+<li>電力広域的運営推進機関の公表値（広域予備率）、インバランス料金情報公表ウェブサイトの算定根拠（広域運用の指令量） <a href="https://www.imbalanceprices-cs.jp/">https://www.imbalanceprices-cs.jp/</a>、一般送配電事業者各社のエリア需給実績</li>
+</ul>
+<h3>11の型（海外で分かっていた事）</h3>
+<ul>
+<li>型1：S. Just・C. Weber「Pricing of reserves: Valuing system reserve capacity against spot prices in electricity markets」Energy Economics、2008年（学術誌の論文） <a href="https://ideas.repec.org/a/eee/eneeco/v30y2008i6p3198-3221.html">https://ideas.repec.org/a/eee/eneeco/v30y2008i6p3198-3221.html</a></li>
+<li>型1：F. Müsgens・A. Ockenfels・M. Peek「Economics and Design of Balancing Power Markets in Germany」Working Paper 2011/01、2011年（大学の作業論文。揚水は扱っていません） <a href="https://www-docs.b-tu.de/fg-energiewirtschaft/public/Veroeffentlichungen/WorkingPaper/2014%20Economics%20and%20Design%20of%20Balancing%20Power%20Markets%20in%20Germany.pdf">https://www-docs.b-tu.de/fg-energiewirtschaft/public/Veroeffentlichungen/WorkingPaper/2014%20Economics%20and%20Design%20of%20Balancing%20Power%20Markets%20in%20Germany.pdf</a></li>
+<li>型2：S. Heim・G. Götz「Do pay-as-bid auctions favor collusion? Evidence from Germany's market for reserve power」ZEW Discussion Paper、2013年（研究機関の作業論文。下げの二次の、夜の商品の話です。著者は、札ごとの払いでは、こうした動きが濫用に当たるかを証明しにくい、と書いています） <a href="https://zew.de/fileadmin/FTP/dp/dp13035.pdf">https://zew.de/fileadmin/FTP/dp/dp13035.pdf</a></li>
+<li>型2：スイス連邦電力委員会（ElCom）が委託した報告「Analyse und Optimierung des Marktdesigns für die Regelleistung und -energie in der Schweiz」2025年11月27日（規制機関の委託の報告。電気の側の札の観測で、待機の値段の上限の話ではありません） <a href="https://www.elcom.admin.ch/dam/de/sd-web/qMExbjqI0M9Q/Analyse%20und%20Optimierung%20des%20Marktdesigns%20f%C3%BCr%20die%20Regelleistung%20und%20-energie%20in%20der%20Schweiz%20%E2%80%93%20Studie%20im%20Auftrag%20der%20ElCom.pdf">https://www.elcom.admin.ch/dam/de/sd-web/qMExbjqI0M9Q/Analyse%20und%20Optimierung%20des%20Marktdesigns%20f%C3%BCr%20die%20Regelleistung%20und%20-energie%20in%20der%20Schweiz%20%E2%80%93%20Studie%20im%20Auftrag%20der%20ElCom.pdf</a></li>
+<li>型3：台湾電力「電力交易平台」公開の市場資料（時間ごとの値段・落札・札）と公告、2021〜2026年（運用者） <a href="https://etp.taipower.com.tw/">https://etp.taipower.com.tw/</a></li>
+<li>型4：欧州委員会規則 (EU) 2017/1485 第153条・第157条、2017年（法令） <a href="https://www.legislation.gov.uk/eur/2017/1485/article/157/adopted">https://www.legislation.gov.uk/eur/2017/1485/article/157/adopted</a></li>
+<li>型4：L. Hirth・I. Ziegenhagen「Balancing power and variable renewables: Three links」Renewable and Sustainable Energy Reviews、2015年（学術誌の論文。訳の候補を挙げていて、量で確かめた研究は無い、と書いています） <a href="https://doi.org/10.1016/j.rser.2015.04.180">https://doi.org/10.1016/j.rser.2015.04.180</a></li>
+<li>型5：Potomac Economics「2022 State of the Market Report for the MISO Electricity Markets」2023年（米国 MISO の市場監視人の年次報告） <a href="https://potomaceconomics.com/wp-content/uploads/2023/06/2022-MISO-SOM_Report_Body-Final.pdf">https://potomaceconomics.com/wp-content/uploads/2023/06/2022-MISO-SOM_Report_Body-Final.pdf</a></li>
+<li>型5：Terna「Relazione 2022 – Incentivo per la riduzione dei costi di dispacciamento」（イタリアの送電会社の報告。2021年の 14.6TWh は図の値。ガス高と重なり、因果ではありません） <a href="https://download.terna.it/terna/Relazione_2022_costi_di_dispacciamento_8db9a8865e2ab99.pdf">https://download.terna.it/terna/Relazione_2022_costi_di_dispacciamento_8db9a8865e2ab99.pdf</a></li>
+<li>型6：A. Papavasiliou・D. Avila「Welfare Benefits of Co-Optimising Energy and Reserves」2024年（欧州の規制機関の団体 ACER が委託した試算） <a href="https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER_Cooptimisation_Benefits_Study_2024.pdf">https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER_Cooptimisation_Benefits_Study_2024.pdf</a></li>
+<li>型7：S. S. Oren「Design of Ancillary Service Markets」Proceedings of the 34th Hawaii International Conference on System Sciences、2001年（国際会議の論文。一律の値段の市場の話です） <a href="https://oren.ieor.berkeley.edu/pubs/Design2001.pdf">https://oren.ieor.berkeley.edu/pubs/Design2001.pdf</a></li>
+<li>型8：P. Seifert ほか「Coordinated Trading Strategies for Battery Storage in Reserve and Spot Markets」2024年（未公刊の論文） <a href="https://arxiv.org/abs/2406.08390">https://arxiv.org/abs/2406.08390</a></li>
+<li>型9：AEMO「Quarterly Energy Dynamics」Q4 2025・Q3 2026 ほか（豪州の運用者の四半期報告） <a href="https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q3-2026.pdf">https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q3-2026.pdf</a></li>
+<li>型10：C. Koch・L. Hirth「Short-term electricity trading for system balancing: An empirical analysis of the role of intraday trading in balancing Germany's electricity system」Renewable and Sustainable Energy Reviews、2019年（学術誌の論文。17% は要旨の文） <a href="https://doi.org/10.1016/j.rser.2019.109275">https://doi.org/10.1016/j.rser.2019.109275</a></li>
+<li>型11：ドイツ連邦議会「Kosten und Marktentwicklung bei der Regelenergie」Drucksache 19/7643、2019年（連邦政府の答弁。因果を確かめた研究ではありません） <a href="https://dserver.bundestag.de/btd/19/076/1907643.pdf">https://dserver.bundestag.de/btd/19/076/1907643.pdf</a></li>
+</ul>
+<h3>海外で起きた事</h3>
+<ul>
+<li>台湾：台湾電力「電力交易平台」公開の市場資料・公告（2021年11月16日〜2026年11月27日の時間ごとの値を当社が集計） <a href="https://etp.taipower.com.tw/">https://etp.taipower.com.tw/</a></li>
+<li>台湾：黃晏奇（台湾電力 電力調度處 交易營運組 交易監測課 課長）「淺談日前輔助服務市場E-dReg需求曲線機制」TEPA 電子報 第92期、2025年1月20日（運用者の寄稿） <a href="http://www.tepa108.org.tw/EpaperHtm/20250120143609.htm">http://www.tepa108.org.tw/EpaperHtm/20250120143609.htm</a></li>
+<li>英国：NESO Data Portal「Dynamic Containment, Regulation and Moderation auction results」（2020〜2023年）と「Enduring Auction Capability (EAC) auction results」（2023〜2026年）を当社が集計（運用者） <a href="https://api.neso.energy/api/3/action/package_show?id=dynamic-containment-data">https://api.neso.energy/api/3/action/package_show?id=dynamic-containment-data</a>、<a href="https://api.neso.energy/api/3/action/package_show?id=eac-auction-results">https://api.neso.energy/api/3/action/package_show?id=eac-auction-results</a></li>
+<li>テキサス：Potomac Economics「ERCOT Nodal Monthly Report」2026年10月（市場監視人の月次報告。月の表から当社が計算） <a href="https://www.potomaceconomics.com/wp-content/uploads/2026/11/Nodal_Monthly_Report_2026-10.pdf">https://www.potomaceconomics.com/wp-content/uploads/2026/11/Nodal_Monthly_Report_2026-10.pdf</a>、同「2025 State of the Market Report for ERCOT」2026年 <a href="https://www.potomaceconomics.com/wp-content/uploads/2026/06/2025-State-of-the-Market-Report-for-ERCOT.pdf">https://www.potomaceconomics.com/wp-content/uploads/2026/06/2025-State-of-the-Market-Report-for-ERCOT.pdf</a></li>
+<li>ドイツ・欧州：ENTSO-E「Balancing Report 2026」2026年（欧州の系統運用者の団体の報告。一次の待機の年ごとの値段の図・p.35〜36） <a href="https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Reports/2026/260629_ENTSO-E_Balancing_Report.pdf">https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Reports/2026/260629_ENTSO-E_Balancing_Report.pdf</a></li>
+<li>ドイツ：Figgener ほか「The Influence of Frequency Containment Reserve Flexibilization on the Economics of Electric Vehicle Fleet Operation」2021年（arXiv で公開の論文。2015年から2020年に値段が5割下がった、の文） <a href="https://arxiv.org/abs/2107.03489">https://arxiv.org/abs/2107.03489</a></li>
+<li>スウェーデン：Svenska kraftnät「Mimer – FCR」（運用者の公開の値、2021〜2026年） <a href="https://mimer.svk.se/PrimaryRegulation/PrimaryRegulationIndex">https://mimer.svk.se/PrimaryRegulation/PrimaryRegulationIndex</a></li>
+<li>米国ニューイングランド：ISO New England Internal Market Monitor「2025 Annual Markets Report」2026年（市場監視の年次報告） <a href="https://www.iso-ne.com/static-assets/documents/100035/2025-annual-markets-report.pdf">https://www.iso-ne.com/static-assets/documents/100035/2025-annual-markets-report.pdf</a></li>
+</ul>
+<p>海外の数字は、それぞれの資料が出した時点の物です。国によって、払い方・買う量の決め方・上限の決まりが違います。</p>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-balancing-stats-abroad">https://www.scix.co.jp/column-balancing-stats-abroad</a></p>]]></content:encoded>
+<category>市場分析,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
 <title>需給調整市場の値段は、なぜ動くのか — 統計で読む7つの要点</title>
 <link>https://www.scix.co.jp/column-balancing-stats</link>
 <guid>https://www.scix.co.jp/column-balancing-stats</guid>
@@ -3390,80 +3620,6 @@
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bidding-ceiling-monitoring">https://www.scix.co.jp/column-bidding-ceiling-monitoring</a></p>]]></content:encoded>
 <category>制度,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>上限10円の9月、一次オフラインは5.80円 — 東北・東京だけが天井の下に残った</title>
-<link>https://www.scix.co.jp/column-bidding-ceiling-market</link>
-<guid>https://www.scix.co.jp/column-bidding-ceiling-market</guid>
-<description><![CDATA[2026年9月、上限10円になった一次オフラインの札はどこに落ちたか。全国の加重平均は11.08円→5.80円、東北9.51円・東京8.57円は上限の下に残り7管区は1〜3円台。月別、管区別、札が通る割合、時間帯別まで、EPRX取引結果の当社集計を図で解説。]]></description>
-<pubDate>Sun, 04 Oct 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="上限10円の9月、一次オフラインは5.80円 — 東北・東京だけが天井の下に残った" />
-<p>2026年9月1日の実需給分から、一次オフラインの上限は10.00円/ΔkW・30分になりました。この記事は、その前と後で一次オフラインの札がどこに落ちたかを、EPRX（電力需給調整力取引所）の取引結果で数えます。問いは一つ、「上限が10円になった9月、蓄電池の札はどこまで下がり、どこに残ったか」です。</p>
-<p>集計の窓は二つです。上限15円の4月1日〜8月31日（153日）と、上限10円の9月1日〜30日（30日）。どちらもEPRXの確報値で、管区は電源のあるエリア別、価格は落札量で重みを付けた平均（Σ平均落札価格×落札量÷Σ落札量）です。上限が下がった経緯と影響額は<a href="https://www.scix.co.jp/column-price-cap">COLUMN 41</a>にあります。</p>
-<div><strong>この記事の読み方。</strong>この記事の集計は、電源の種類で分けていません。一次オフラインは、当社が以前に数えた2026年4月から8月中旬までの期間で落札量の99%超が蓄電池だったので（<a href="https://www.scix.co.jp/column-price-cap">COLUMN 41</a>）、オフライン全体の値を2MW/8MWh級の蓄電池の値として読みます。</div>
-
-<h2>1. 全国では半分になった</h2>
-<figure><figcaption>図1　一次オフラインの月別価格（落札量加重平均・確報値・2026年4〜9月）</figcaption><p>← 横にスクロールできます →</p><figcaption>EPRX取引結果（確報値）より当社集計。9月は1日〜30日。全国の値は、下がり方が違う管区を足し合わせたもの。</figcaption></figure>
-<p>一次オフラインの全国の加重平均は、4〜8月の11.08円から、9月は5.80円になりました（どちらも確報値）。速報値では11.07円と5.79円で、差は0.01円です。</p>
-<div><table>
-<tr><th>管区</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th></tr>
-<tr><td>東北</td><td>13.49</td><td>14.85</td><td>14.66</td><td>14.50</td><td>14.52</td><td>9.51</td></tr><tr><td>東京</td><td>11.50</td><td>11.60</td><td>12.10</td><td>11.76</td><td>11.43</td><td>8.57</td></tr><tr><td>中部</td><td>14.57</td><td>14.35</td><td>13.15</td><td>10.26</td><td>9.08</td><td>3.65</td></tr><tr><td>九州</td><td>11.95</td><td>10.87</td><td>6.90</td><td>5.67</td><td>4.97</td><td>3.02</td></tr><tr><td>全国</td><td>12.31</td><td>12.53</td><td>11.72</td><td>10.27</td><td>9.64</td><td>5.80</td></tr>
-</table></div>
-<p>全国は5月の12.53円から、上限が下がる前の7月・8月にすでに10円台・9円台へ下がっていました。中部・九州は夏のうちに大きく下がり、9月にもう一段下がりました。東北と東京は8月まで動かず、9月1日に上限と一緒に下がっています。全国の数字は、この二つの違う動きを足したものです。</p>
-
-<h2>2. 二つに割れた</h2>
-<figure><figcaption>図2　管区別：上限15円の4〜8月と、上限10円の9月（落札量加重平均・確報値）</figcaption><p>← 横にスクロールできます →</p><figcaption>EPRX取引結果より当社集計。価格は精算前の表示値。上限を超える表示の札は精算で上限に切られる。</figcaption></figure>
-<div><table>
-<tr><th>管区</th><th>4〜8月</th><th>9月</th><th>札が通る割合（9月）</th></tr>
-<tr><td>北海道</td><td>5.50</td><td>1.37</td><td>77.6%</td></tr><tr><td>東北</td><td>14.51</td><td>9.51</td><td>95.4%</td></tr><tr><td>東京</td><td>11.68</td><td>8.57</td><td>84.8%</td></tr><tr><td>中部</td><td>11.75</td><td>3.65</td><td>46.0%</td></tr><tr><td>北陸</td><td>9.41</td><td>3.18</td><td>66.2%</td></tr><tr><td>関西</td><td>11.70</td><td>3.24</td><td>62.7%</td></tr><tr><td>中国</td><td>10.03</td><td>3.31</td><td>48.8%</td></tr><tr><td>四国</td><td>5.92</td><td>2.72</td><td>33.1%</td></tr><tr><td>九州</td><td>7.54</td><td>3.02</td><td>53.9%</td></tr>
-<tr><td>全国</td><td>11.08</td><td>5.80</td><td>63.3%</td></tr>
-</table></div>
-<p>東北と東京は、上限のすぐ下に残りました。東北は9月の30日すべてで、10円以上の札が落札されています。その数は1,298コマで、10円を超える表示は9月1日の21コマだけ。残りは10.00円ちょうど、上限に張り付いています。東京は8.57円で、10円以上が付いたのは11日です。</p>
-<p>残りの7管区は、1〜3円台に下がりました。中部は11.75円から3.65円、関西は11.70円から3.24円です。上限が10円に下がった月に、上限から6円以上離れたところで落札されています。</p>
-<p>最高落札価格の表示も、9月で様子が変わりました。4〜8月は9管区すべてで最高が15.00円に届いていました。9月に10円を超える表示が出たのは、東北の15.00円と関西の12.50円で、どちらも9月1日です。EPRXのシステムは上限を超える札を弾かず、精算で上限に切るので、受け取りは10.00円です。2日目からは、10円を超える表示は出ていません。</p>
-
-<h2>3. なぜ割れたのか ── 札が通る割合</h2>
-<figure><figcaption>図3　札が通る割合と、9月の価格（9管区）</figcaption><p>← 横にスクロールできます →</p><figcaption>横軸は、出した札のうち落札された割合（落札量÷応札量）。縦軸は9月の落札量加重平均。EPRX取引結果（確報値）より当社集計。</figcaption></figure>
-<p>二つを分けた数字を一つ挙げるなら、「札が通る割合」です。出した札のうち落札された割合で、東北は95.4%、東京は84.8%。<strong>出した札がほぼ全部通る管区では、価格は上限に寄ります。</strong>中部46.0%・中国48.8%・九州53.9%と、札の半分ほどが落ちる管区では、価格は3円台です。</p>
-<p>東北は4〜8月も14.51円で、上限の15円に近いところにいました。オフライン枠の募集量（枠の上限）に対する応札量は0.28倍で、枠の3割にも札が届かない市場です。9月は0.62倍まで増えましたが、まだ枠に届いていません。足りない市場では札を下げる理由がなく、上限が下がればその分だけ下がる。東北の9.51円はその形です。東京は応札が枠の上限を上回り（1.16倍）、それでも85%の札が通っています。</p>
-
-<h2>4. 時間帯で、ほとんど変わらない</h2>
-<figure><figcaption>図4　時間帯別の価格（2026年9月1日〜30日・一次オフライン・落札量加重平均）</figcaption><p>← 横にスクロールできます →</p><figcaption>4時間ごとに6つに分けた平均。9管区すべての表は当社の集計ファイルにある。EPRX取引結果より当社集計。</figcaption></figure>
-<div><table>
-<tr><th>管区</th><th>0〜4時</th><th>4〜8時</th><th>8〜12時</th><th>12〜16時</th><th>16〜20時</th><th>20〜24時</th></tr>
-<tr><td>東北</td><td>9.57</td><td>9.54</td><td>9.51</td><td>9.43</td><td>9.52</td><td>9.49</td></tr><tr><td>東京</td><td>8.49</td><td>8.49</td><td>8.59</td><td>8.57</td><td>8.63</td><td>8.64</td></tr><tr><td>中部</td><td>3.26</td><td>3.33</td><td>4.29</td><td>4.10</td><td>3.45</td><td>2.91</td></tr><tr><td>九州</td><td>2.74</td><td>2.75</td><td>3.11</td><td>3.32</td><td>3.25</td><td>2.76</td></tr><tr><td>全国</td><td>5.66</td><td>5.73</td><td>5.93</td><td>5.89</td><td>5.80</td><td>5.71</td></tr>
-</table></div>
-<p>全国では5.66円から5.93円の間に収まり、東北は夜中の0〜4時でも9.57円です。一方、蓄電池がJEPX（卸電力市場）で稼げる額は時間帯で大きく違い、夕方の8コマは管区により5.8〜8.5円、48コマに均すと1.0〜1.4円でした（<a href="https://www.scix.co.jp/column-balancing-saturation-floor">47-4 床編</a>）。</p>
-<p>ガイドラインの天井は「逸失利益＋一定額＋売買手数料」です。蓄電池の逸失利益の数え方は条文で決まっていませんが（未確定）、「卸電力市場で稼ぎそこねる分」に近い考え方を取るなら、夜の逸失利益は小さくなります。公表値で置いた一定額は、運開1年目でも1円台です（<a href="https://www.scix.co.jp/column-bidding-ceiling-calc">50-3 試算編</a>）。夜の札は逸失利益の分が小さく出やすいので、<strong>説明の材料を昼の札より丁寧に用意しておく</strong>のが安全です。もう一枚の天井がいちばん関係するのは、価格が上限に張り付いた管区の、夜の札です。</p>
-
-<h2>5. 数字の読み方</h2>
-<ul>
-<li><strong>確報値です。</strong>9月も含めて、EPRXの確報値で数えています。最初に載せた9月の数字は1〜29日の速報値で、確報値が公表されたあとに差し替えました。4〜8月で比べると、速報値と確報値の差は0.03円以内でした。</li>
-<li><strong>精算前の表示値です。</strong>EPRXのシステムは上限を超える札を弾かず、精算で上限に切ります。9月の一次オフラインで10円を超えた表示は、9月1日の東北21コマと関西2コマだけでした。</li>
-<li><strong>管区によって薄い市場です。</strong>9月の四国は1,440コマのうち922コマで落札がありませんでした。北陸は323コマです。管区の平均は、その分少ないコマから出ています。</li>
-<li><strong>30日分です。</strong>上限10円の下での1か月目で、季節の違いはまだ見えません。</li>
-</ul>
-
-<h2>6. 2MW/8MWhの所有者にとって</h2>
-<p>同じ一次オフラインでも、9月の位置は管区で二つに割れました。東北と東京では、市場の上限10円がそのまま天井です。ほかの7管区では、価格は上限から6円以上下にあり、天井より先に競争が値段を決めています。</p>
-<p>どちらの管区でも、ガイドラインのもう一枚の天井は消えていません。上限に張り付いた管区では、夜中の札まで10円近くで落札されています。それを逸失利益と一定額で説明できる材料を持っておけば、委員会が高値の約定を後から確かめるときにも困りません（<a href="https://www.scix.co.jp/column-bidding-ceiling-monitoring">50-5 監視編</a>）。収支計画に使う単価は、上限の10円ではなく、自分の管区の9月の実際の価格と、自分の札を式で説明できる高さの低いほうで置くのが安全です。</p>
-
-<h2>出典</h2>
-<ul>
-<li>EPRX 取引実績（一次オフラインの取引結果 速報値・確報値） <a href="https://www.eprx.or.jp/information/results.php">https://www.eprx.or.jp/information/results.php</a>（2026年9月29日・10月4日・11月23日取得。受渡2026年4月1日〜9月30日）</li>
-<li>EPRX「需給調整市場のΔkW上限価格について」（2026年7月30日） <a href="https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf">https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf</a></li>
-<li>経済産業省「需給調整市場ガイドライン」2026年3月13日改定 <a href="https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf">https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf</a></li>
-</ul>
-<p>集計の式・CSVの項目名・集計結果の全表は、当社が公開している集計スクリプトの説明（scix-web リポジトリ scripts/eprx/README.md）に置いています。</p>
-
-</div>
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bidding-ceiling-market">https://www.scix.co.jp/column-bidding-ceiling-market</a></p>]]></content:encoded>
-<category>市場分析,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>
 <media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />

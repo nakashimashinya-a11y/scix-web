@@ -80,6 +80,22 @@
 | 制度検討作業部会 | System Review Working Group | 公的な英語名は未確認 | 制度研讨工作部会 |
 | 電力安定供給ワーキンググループ（電力安定供給WG） | Stable Power Supply Working Group | 公的な英語名は未確認 | 电力稳定供应工作组 |
 | 需給調整市場ガイドライン | Balancing Market Guideline | 公的な英語名は未確認 | 辅助服务市场指南（需給調整市場ガイドライン） |
+| 型（海外の研究や公表資料から取り出した「こういう時は、こうなる」） | pattern | — | 模式（型） |
+| 当てて確かめる（海外の研究を日本のデータに） | test against（tested against Japan's data）。「使っている」と読める訳にしない | — | 拿来对照、验证 |
+| 判定: 当たり（日本側の予想）／半分／当たらない／試せない | Held (Japan-side prediction)／Partly／Did not hold／Could not be tested | — | 命中（日本侧的预测）／部分命中／未命中／无法检验 |
+| 海外で分かっていた事／日本で試した結果 | what was found abroad／result of testing in Japan | — | 海外已知的情况／在日本检验的结果 |
+| 残りの需要（使う量 − 風力・太陽光） | residual demand | — | 剩余需求 |
+| いちばん高い落札 | highest accepted bid | — | 最高中标价格 |
+| 学術誌の論文／大学・研究機関の作業論文／国際会議の論文／未公刊の論文 | journal article／university・research institute working paper／international conference paper／unpublished paper | — | 学术期刊论文／大学・研究机构的工作论文／国际会议论文／未正式发表的论文 |
+| 要旨の文 | the wording of the paper's abstract | — | 论文摘要的原句 |
+| 政府の答弁 | government answer | — | 政府的答复 |
+| 市場監視人 | market monitor | — | 市场监测机构 |
+| 運用者（系統運用者）／規制機関 | system operator／regulator | — | 运营者／监管机构 |
+| 需要曲線（量が増えるほど払う値段を下げる買い方） | demand curve | — | 需求曲线 |
+| 当社の読み（推定） | our reading (an estimate) | — | 本公司的解读（推测） |
+| 概数（図から読んだおよその値） | approximate value (read from a chart) | — | 概数（从图中读取的大致数值） |
+| 過去の試し（速報の見通しの幅の決め方） | past tests | 速報の頁の言い方 | 过去的检验 |
+| 速報の節「これからの予定と、見通しの材料」 | Upcoming schedule and inputs to the outlook | 速報の頁の節の名前 | 今后的日程与展望的材料 |
 
 ## 中国語で使わない語（日本語の漢字の流用・誤訳）
 
