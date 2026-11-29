@@ -53,6 +53,33 @@
 | 蓄電所マーケット | Chikudensho Market（初出は our marketplace for grid-scale BESS projects を添える） | 当社のサービス名 | 蓄电所市场（Chikudensho Market） |
 | 管区・エリア「中国」 | Chugoku | — | 中国地区（日本本州西部） |
 | 1兆8,506億円 | ¥1.8506 trillion（表示どおり。丸めない） | — | 1.8506万亿日元 |
+| 待機（調整力＝ΔkW を控えておくこと） | standby | — | 待命 |
+| 買う量（募集量） | volume sought（初出に procurement volume） | — | 采购量（正式名称为募集量） |
+| 札／通る（入札／落札・約定の言い換え） | bid／accepted（初出に awarded or cleared） | — | 报价／中标 |
+| 通った割合（落札率の言い換え） | share accepted（award rate） | — | 中标比例 |
+| 買い切れなかったコマ／買い切れたコマ | slot not fully bought（"short slot"）／fully bought slot | — | 未买足的时段／已买足的时段 |
+| 札が買う量より少ない | bids below the volume sought | — | 报价少于采购量 |
+| 応札倍率（札 ÷ 買う量） | bids ÷ volume sought（bid ratio） | — | 投标倍率 |
+| 席（一次調整力のオフライン枠） | seats（the offline category of Primary Reserve。上の「オフライン枠」の行に合わせる） | — | 座位（一次调频的离线类别） |
+| 席の数（枠の大きさ） | number of seats | — | 座位数（额度的大小） |
+| 席がいっぱい | seats full | — | 座位已满 |
+| 要る量（調整力必要量） | required volume | — | 所需量 |
+| ふだんのゆれに備える分（1σ） | cover against ordinary fluctuations, up to one width of the fluctuation (1σ) | — | 应对日常波动的部分（1个波动幅度，1σ） |
+| 随意契約 | negotiated contract | — | 随意合同 |
+| 余力（市場の外で確保する電源の余力） | spare capacity | — | 余力 |
+| 連系線 | interconnector | — | 联络线 |
+| 範囲（調達の範囲：東・西） | region（East = Tohoku, Tokyo; West = Chubu to Kyushu） | — | 采购范围 |
+| エリア | area | — | 分区 |
+| 揚水 | pumped hydro | — | 抽水蓄能 |
+| 火力 | thermal | — | 火电 |
+| 売り手（需給調整市場で札を入れる側） | bidders | — | 卖方 |
+| 広域予備率 | cross-regional reserve margin | — | 广域备用率 |
+| 速報・月報（当社の市場レポート） | Daily Flash・monthly report (Battery Storage Market Notes) | このサイトの呼び方（`/en/research`） | 速报・月报（蓄电所市场笔记） |
+| 速報の節「見通し・材料・当たり具合」 | Outlook・Inputs・How accurate | 速報の頁の節の名前 | 展望・影响因素・命中情况 |
+| 需給調整市場検討小委員会 | Balancing Market Subcommittee | 公的な英語名は未確認 | 辅助服务市场研讨小委员会 |
+| 制度検討作業部会 | System Review Working Group | 公的な英語名は未確認 | 制度研讨工作部会 |
+| 電力安定供給ワーキンググループ（電力安定供給WG） | Stable Power Supply Working Group | 公的な英語名は未確認 | 电力稳定供应工作组 |
+| 需給調整市場ガイドライン | Balancing Market Guideline | 公的な英語名は未確認 | 辅助服务市场指南（需給調整市場ガイドライン） |
 
 ## 中国語で使わない語（日本語の漢字の流用・誤訳）
 
