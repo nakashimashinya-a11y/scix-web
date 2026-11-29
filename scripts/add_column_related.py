@@ -38,10 +38,10 @@ STYLE_GUIDE = "margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1p
 LINK = "display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0"
 LANGS = {
     "en": dict(pre="en/column-", url="/en/column-", gl="/en/glossary", gl_name="glossary", terms="Terms used here:", rn="Related reading",
-               font="'Noto Sans JP',sans-serif", report=[("/en/research/data", "Battery Storage Market Data"), ("/en/research", "Battery Storage Market Notes")],
+               font="'Noto Sans JP',sans-serif", report=[("/en/research/data", "Battery Storage Market Data"), ("/en/research/flash", "Battery Storage Market Notes")],
                numbers="Market numbers:", sep=" · ", slash=" / "),
     "zh": dict(pre="zh-column-", url="/zh-column-", gl="/zh-glossary", gl_name="术语表", terms="本文术语：", rn="相关文章",
-               font="'Noto Sans SC','Noto Sans JP',sans-serif", report=[("/en/research/data", "市场数据（英文页面）"), ("/en/research", "市场笔记（英文页面）")],
+               font="'Noto Sans SC','Noto Sans JP',sans-serif", report=[("/en/research/data", "市场数据（英文页面）"), ("/en/research/flash", "市场笔记（英文页面）")],
                numbers="市场数字：", sep="・", slash="／"),
 }
 # 受けが少ない頁へ、話題の合う頁から（相手の言葉の頁・あるものだけ）。(話題の slug の正規表現, 行き先の頁) 。行き先は読み込みの札が頁の h1・題。

@@ -33,7 +33,7 @@ FILTERS = [("voltage", "特別高圧", "extra-high-voltage"), ("voltage", "高�
 # /fund へは足さない（O16-67）。
 DATA_RE = re.compile(r"balancing|eprx|day-ahead|price-cap|bidding-ceiling|capacity|auction|^lda$|merchant|trading|long-term|revenue|area-data")
 AREA_RE = re.compile(r"regional-revenue|area-data")
-REPORT = ("/research", "蓄電所の市場ノート")
+REPORT = ("/research/flash", "蓄電所の市場ノート")   # 2026-11-29 中島「全部速報に変えて」＝入口の案内は速報へ（月号の一覧を名指しする所は /research のまま）
 REPORT_DATA = ("/research/data", "蓄電所の市場データ")
 REPORT_AREAS = [("/research/area/tokyo", "東京エリアの市場データ"), ("/research/area/kyushu", "九州エリアの市場データ")]
 BEGIN = "<!-- scix-entrances:begin -->"

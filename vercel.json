@@ -89,7 +89,7 @@
   "redirects": [
     {
       "source": "/report",
-      "destination": "/research",
+      "destination": "/research/flash",
       "permanent": true
     },
     {
@@ -99,7 +99,7 @@
     },
     {
       "source": "/en/report",
-      "destination": "/en/research",
+      "destination": "/en/research/flash",
       "permanent": true
     },
     {

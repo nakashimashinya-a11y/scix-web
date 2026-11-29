@@ -9,7 +9,7 @@
        ・細い区切りのあと、ナレッジ・市場リサーチ・会社案内・お問い合わせを一段軽く（普通の太さ・地色なし・絵なし）。
        ・引き出しのある札（買いたい・売りたい・ナレッジ・市場リサーチ）は、札そのものが頁へのリンク。マウス（hover あり・広い帯）は合わせると開き押すと頁へ、
          指と畳んだメニューは1回目の押下で開き（頁は移らない）2回目で頁へ、キーボードは Enter＝頁へ・↓＝開いて最初のリンクへ・Esc＝閉じる（3b）。割りボタン（▾ だけが開く形）は廃止。
-       ・市場リサーチの札は入口の頁 /research（英語 /en/research）へ。2026-11-25 から入口は月号の一覧を兼ね、速報・月号・市場データも /research の下（旧 /report は vercel.json で 308）。中国語は入口の頁を作らず、今の札（市场研究＝英語の市場ノート）のまま。
+       ・市場リサーチの札は速報の頁 /research/flash（英語・中国語は /en/research/flash）へ（2026-11-29 中島「全部速報に変えて」＝メニューと入口の案内の行き先を月号の入口から速報に）。月号の一覧 /research（英語 /en/research）は引き出しの中の札と、月号を名指しした案内に残る。2026-11-25 から /research は月号の一覧を兼ね、速報・月号・市場データも /research の下（旧 /report は vercel.json で 308）。中国語は入口の頁を作らず、札（市场研究＝英語の市場ノート）は英語の速報へ。
        ・幅: 1600 以上は一回り大きく／1440 以上は外の札の余白を広げ／1359 以下はログインを人の印だけに／1199 以下は名前を枠の上の縁の見出し（12px）に／1100 以下は畳んだメニュー（一番上にまとまり）。蓄電所マーケットの帯（public/platform-nav.js・dr2.css）へ同じ値で写す。
 
      2026-11-22: 上の帯を蓄電所マーケットと同じ並びにした（買いたい・売りたい・ナレッジ・市場リサーチ・会社案内・お問い合わせ＋右端にログイン・無料で登録）。
@@ -581,7 +581,7 @@
       ['/zh-knowledge', '洞见', '', '/knowledge'],
       ['/zh-qa',        '问答', '', '/qa']
     ], 'book'),
-    '<a href="/en/research" data-page="/research">' + ic('chart') + '<span>市场研究</span>' + EN_TAG + '</a>',
+    '<a href="/en/research/flash" data-page="/research">' + ic('chart') + '<span>市场研究</span>' + EN_TAG + '</a>',
     '<a href="/zh-company" data-page="/company">' + ic('co') + '<span>公司介绍</span></a>',
     '<a href="/zh-contact" data-page="/contact">' + ic('mail') + '<span>联系我们</span></a>'
   ] : isEn ? [
@@ -595,7 +595,7 @@
       ['/en/qa',                 'Q&amp;A',     '', '/qa'],
       ['/en/market-entry-guide', 'Entry Guide', '', '/market-entry-guide']
     ], 'book'),
-    ddNav('research', 'Market Research', '/en/research', [
+    ddNav('research', 'Market Research', '/en/research/flash', [
       ['/en/research/flash', 'Market Notes: Daily Flash', '', '/research/flash'],
       ['/en/research',       'Market Notes: Monthly Issue (on the 1st)', '', '/research']
     ], 'chart'),
@@ -618,10 +618,10 @@
       ['/qa',        '入門Q&amp;A（24問）'],
       ['/glossary',  '用語集']
     ], 'book'),
-    // 市場リサーチ: 札そのものは入口の頁 /research へ（2026-11-23）。引き出しの中の札は、行き先の h1 と同じ言葉（O16-27）。
+    // 市場リサーチ: 札そのものは速報の頁 /research/flash へ（2026-11-29・それまでは月号の入口 /research）。引き出しの中の札は、行き先の h1 と同じ言葉（O16-27）。
     // 2026-11-23 中島「メニュー多いのは良くない。シンプルに。速報で毎日の最新データ。毎月１日の前月最新データがいい。」＝引き出しは速報と月号の2つだけ。
     // 号をまたいだ推移（/research/data）は速報・月号の頁の中から、売り案件の市場データ（/market-data）は「買いたい」の引き出しへ。
-    ddNav('research', '市場リサーチ', '/research', [
+    ddNav('research', '市場リサーチ', '/research/flash', [
       ['/research/flash', '市場ノート 速報（毎日更新）'],
       ['/research',       '市場ノート 月号（毎月1日）']
     ], 'chart'),
@@ -1814,7 +1814,7 @@
     var COLS = isZh ? [
       { k: 'buy', h: '购买', items: [['/zh-market-data', '市场数据']] },
       { k: 'knowledge', h: '洞见', items: [['/zh-knowledge', '洞见'], ['/zh-qa', '问答'], ['/zh-faq', '常见问题'], ['/zh-glossary', '术语表']] },
-      { k: 'research', h: '市场研究', items: [['/en/research', '市场研究' + TAG]] },
+      { k: 'research', h: '市场研究', items: [['/en/research/flash', '市场研究' + TAG]] },
       { k: 'co', h: '公司', items: [['/zh-company', '公司介绍'], ['/zh-contact', '联系我们'], ['@privacy', '隐私政策']] }
     ] : isEn ? [
       { k: 'buy', h: 'Buy', items: [['/en/market-data', 'Japan BESS Projects for Sale: Market Data']] },
