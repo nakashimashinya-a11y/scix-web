@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 百度/中文搜索引擎向け -->
+<meta name="applicable-device" content="pc,mobile">
+<meta name="renderer" content="webkit">
+<meta http-equiv="Cache-Control" content="no-transform">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>
+<style>
+
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans SC','Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+
+/* COLUMN 54（需給調整市場を統計で読む）だけの小さな足し */
+.article-body a.c54a{color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C}
+.c54go{font-size:.88em;background:var(--light-bg);border-left:3px solid var(--accent);padding:10px 16px;margin:0 0 26px;line-height:1.95;border-radius:0 6px 6px 0}
+.c54go b{color:var(--navy);font-weight:700}
+.c54words{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+.c54words dt{font-weight:700;color:var(--navy);white-space:nowrap}
+.c54words dd{margin:0}
+@media(max-width:600px){.c54words{grid-template-columns:1fr;gap:0}.c54words dd{margin:0 0 8px}}
+.c54note{font-size:.86em;color:var(--text-light);line-height:1.85}
+figure.c50fig figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+details.c54fold{margin:0 0 26px;border:1px solid var(--border);border-radius:6px;background:var(--white);padding:0 16px}
+details.c54fold>summary{cursor:pointer;padding:12px 0;font-size:.9em;font-weight:600;color:var(--navy)}
+details.c54fold[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
+details.c54fold ul{font-size:.92em}
+details.c54fold .table-wrap{margin:0 0 12px}
+figure.c50fig .c50top{margin-top:0}
+</style>
+<title>辅助服务市场的价格为什么会变动 — 用统计读懂的7个要点｜ScienceX</title>
+<meta name="description" content="本公司用交易所（EPRX）的公开数值与日本政府资料，把辅助服务市场2024年4月〜2026年11月27日的价格、采购量与报价重新清点了一遍。收入＝“中标价格×中标比例”。采购量由规则决定，卖方有2种。写给非电力专业读者的7个要点。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/zh-column-balancing-stats">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-balancing-stats">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-balancing-stats">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-balancing-stats">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-balancing-stats">
+<meta property="og:type" content="article">
+<meta property="og:title" content="辅助服务市场的价格为什么会变动 — 用统计读懂的7个要点｜ScienceX">
+<meta property="og:description" content="收入＝“中标价格×中标比例”。采购量由规则决定，卖方有2种。用EPRX公开数值与政府资料核实的7个要点，用浅显的语言说明。">
+<meta property="og:url" content="https://www.scix.co.jp/zh-column-balancing-stats">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="辅助服务市场的价格为什么会变动 — 用统计读懂的7个要点｜ScienceX">
+<meta name="twitter:description" content="收入＝“中标价格×中标比例”。采购量由规则决定，卖方有2种。用EPRX公开数值与政府资料核实的7个要点，用浅显的语言说明。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-11-29">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "辅助服务市场的价格为什么会变动 — 用统计读懂的7个要点｜ScienceX",
+  "description": "本公司用交易所（EPRX）的公开数值与日本政府资料，把辅助服务市场2024年4月〜2026年11月27日的价格、采购量与报价重新清点了一遍。收入＝“中标价格×中标比例”。采购量由规则决定，卖方有2种。写给非电力专业读者的7个要点。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "中岛晋也",
+    "url": "https://www.scix.co.jp/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://www.scix.co.jp/zh-column-balancing-stats",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 54",
+    "url": "https://www.scix.co.jp/zh-column-balancing-stats"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://www.scix.co.jp/zh"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "洞见",
+      "item": "https://www.scix.co.jp/zh-knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EPRX与日本辅助服务市场指南",
+      "item": "https://www.scix.co.jp/zh-guide-balancing-market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "辅助服务市场的价格， 为什么会变动 — 用统计读懂的7个要点",
+      "item": "https://www.scix.co.jp/zh-column-balancing-stats"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge#kn-cat-market" style="color:#555555;text-decoration:none">收益·市场</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-balancing-market" style="color:#555555;text-decoration:none">EPRX与日本辅助服务市场指南</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">辅助服务市场的价格， 为什么会变动 — 用统计读懂的7个要点</span></nav>
+<div class="article-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 54</span>
+      <span class="header-tag">市场分析</span>
+      <time class="header-date" datetime="2026-11-29">2026.11.29</time>
+    </div>
+    <h1>辅助服务市场的价格，<br>为什么会变动<br>— 用统计读懂的7个要点</h1>
+    <p class="header-desc">写给持有储能电站、以及准备持有储能电站的您。辅助服务市场的价格过去因什么而变动，我们用交易所的公开数值与日本政府资料重新清点了一遍。这是阅读市场报告（速报・月报）时的基础思路。</p>
+  </div>
+</div>
+<div class="article-body">
+<!-- scix-summary:begin -->
+<div class="sum3" data-scix-summary><div class="s3-t">三句话说清</div><ol><li>收入＝“中标价格 × 中标比例”。座位的全国平均，从2026年2月的18.14日元×94%，变为10月的2.69日元×65%。</li><li>采购量与价格无关，由规则决定。一次调频（含座位部分的整体）从2024年4月的3,354MW减到2026年10月的1,096MW，在改变规则的那天像台阶一样减少。</li><li>卖方有火电・抽水蓄能与储能2种，每天的涨跌几乎无法预判。大的转折点，在开始前4天〜约2个月就出现在公开资料里。</li></ol></div>
+<!-- scix-summary:end -->
+<a target="_top" href="/zh-knowledge" class="back-link">← 返回洞见一览</a>
+<nav class="c50series" aria-label="COLUMN 54"><span class="lb">本系列共4篇</span><span class="cur">COLUMN 54 导读</span><a target="_top" href="/zh-column-balancing-stats-quantity">54-2 采购量与座位</a><a target="_top" href="/zh-column-balancing-stats-bids">54-3 报价与价格</a><a target="_top" href="/zh-column-balancing-stats-daily">54-4 每日走势</a></nav>
+<div class="highlight-box">
+<p style="margin:0 0 8px"><strong>这个市场，在储能电站的收入中处于什么位置</strong></p>
+<p style="margin:0">储能电站的收入来源，大致有3个：①出售“随时可以放电的待命状态”（待命，待機）的<strong>辅助服务市场（需給調整市場）</strong>；②在便宜的时段充电、在贵的时段卖电的批发电力市场（JEPX）；③为将来的供电能力付费的容量市场。本页讲的是①。单个储能电站的收入金额，本页不涉及。</p>
+</div>
+
+<p>持有储能电站后，每天早上都会在意“昨天的待命价格”。有上涨的日子，也有下跌的日子。但只盯着价格表，看不出价格为什么会动。</p>
+<p>本公司把交易所（EPRX）公布的交易结果，以及日本政府和广域机构的资料，从2024年4月到2026年11月27日重新清点了一遍。本页把结果归纳为7点，作为导读。写给非电力专业的读者。</p>
+
+<div class="data-box">
+<p style="margin:0 0 8px"><strong>先带走3件事</strong></p>
+<ol style="margin:0 0 10px;padding-left:1.4em">
+<li><strong>收入由“中标价格 × 中标比例”决定。</strong>不只看价格，两者都要看。</li>
+<li><strong>大幅变动发生在规则改变的那天。</strong>这些日程会提前公开。过去5次大的转折点，都在开始前4天〜约2个月（69天）就出现在公开资料里。</li>
+<li><strong>每天的涨跌，几乎无法预判。</strong>能知道的，只是大致的水平，以及事先已定的日程。</li>
+</ol>
+<p style="margin:0 0 6px"><strong>这不是预测。</strong>这里写的是对过去已发生之事的说明，并不表示今后的价格或收入。</p>
+<p style="margin:0"><strong>每天、每月看哪里：</strong>每天早上的<a class="c54a" target="_top" href="/en/research/flash">速报</a>（英文。<a class="c54a" target="_top" href="/en/research/flash#outlook">展望</a>・<a class="c54a" target="_top" href="/en/research/flash#drivers">影响因素</a>・<a class="c54a" target="_top" href="/en/research/flash#accuracy">命中情况</a>），以及每月的<a class="c54a" target="_top" href="/en/research">月报（蓄电所市场笔记）</a>。哪一节对应什么，整理在下面的<a class="c54a" href="#words">用语对照表</a>和<a class="c54a" target="_top" href="/zh-column-balancing-stats-daily#map">速查表</a>里。</p>
+</div>
+
+<!-- scix-mid-cta:begin -->
+<aside class="scix-midcta" data-scix-midcta data-side="buy"><p>已取得接入系统研究答复的项目，在蓄电所市场销售。项目名称、所在县市、规模、电力手续阶段与照片，无需注册即可查看；价格与资料在免费注册后查看。</p><a class="scix-midcta-btn" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="mid" data-cta-target="market">在蓄电所市场查看在售项目（英文页面） →</a></aside>
+<!-- scix-mid-cta:end -->
+<h2 id="words">先统一用语</h2>
+<div class="data-box">
+<dl class="c54words">
+<dt>待命</dt><dd>在实际放电之前，以“随时能放”的状态等着。它像防停电的保险，由输配电企业（管理当地电力流动的公司）事先购买。</dd>
+<dt>采购量</dt><dd>输配电企业事先决定要买的量（正式名称为募集量）。</dd>
+<dt>报价</dt><dd>卖方提交的、含数量与价格的申报（投标，応札）。被买下称为“中标”（落札・約定）。</dd>
+<dt>中标比例</dt><dd>提交的报价中，中标的量所占的比例。</dd>
+<dt>未买足的时段</dt><dd>中标量未达到采购量的30分钟（时段，コマ）。也写作“不足的时段”。除了报价本身少的时候，也包括虽有报价、但联络线没有空余而买不到相邻分区报价的时候。</dd>
+<dt>报价 ÷ 采购量</dt><dd>卖出的报价量除以采购量的值（市场报告中的“投标倍率”）。小于1，意思是报价少于采购量。</dd>
+<dt>座位</dt><dd>一次调频这一产品中，不必铺设专用通信线就能进入的额度（一次调频的离线类别，一次調整力のオフライン枠）。多数储能进入这里。座位数（额度的大小）全国约500MW，按分区分别决定。</dd>
+<dt>上限价格</dt><dd>让1kW待命30分钟的价格的最高值。除三次备用②外的5种产品都设有。本页写“上限”时，指的都是这个价格。</dd>
+</dl>
+<p class="c54note" style="margin:12px 0 0">价格单位为 日元/kW・30分钟（让1kW待命30分钟的价格）。30分钟为一个“时段”，1天48个时段。1MW＝1,000kW。分区（エリア）指北海道、东北、东京等，按输配电企业划分的地区。批发市场，指买卖电力本身的交易所（JEPX）的市场。</p>
+</div>
+
+<h3>产品共6种</h3>
+<p>待命按启动速度分为几种，各自作为不同的产品买卖。</p>
+<div class="table-wrap"><table class="comparison-table">
+<thead><tr><th>产品</th><th>为应对什么而待命</th><th>主要卖方</th><th>上限价格</th></tr></thead>
+<tbody>
+<tr><td class="em">一次调频（一次調整力，FCR）</td><td>最先响应电力的波动（频率偏差）。10秒以内动作（座位为30秒以内）</td><td>火电6〜7成，储能2〜3.5成</td><td>10日元（19.51日元→15日元→10日元）</td></tr>
+<tr><td class="em">　座位（一次调频离线类别）</td><td>一次调频中，不需要专用通信线的额度</td><td>几乎全部是储能</td><td>与一次调频相同</td></tr>
+<tr><td class="em">二次调频①（二次調整力①）</td><td>5分钟以内动作，持续30分钟。只买本分区内的报价</td><td>火电・抽水蓄能</td><td>10日元（与一次调频同样变动）</td></tr>
+<tr><td class="em">二次调频②（二次調整力②）</td><td>5分钟以内动作，持续30分钟。也能买其他分区的报价</td><td>火电・抽水蓄能</td><td>7.21日元（未变）</td></tr>
+<tr><td class="em">三次备用①（三次調整力①）</td><td>15分钟以内动作，持续30分钟。也能买其他分区的报价</td><td>火电・抽水蓄能</td><td>7.21日元（未变）</td></tr>
+<tr><td class="em">三次备用②（三次調整力②）</td><td>应对太阳能等发电偏离前一天预测的情况</td><td>火电・抽水蓄能</td><td>无</td></tr>
+<tr><td class="em">复合产品（複合商品）</td><td>把同一座电厂的同一段出力，在一次调频〜三次备用①中的2种以上共用而提交的报价</td><td>火电・抽水蓄能</td><td>10日元（与一次调频同样变动）</td></tr>
+</tbody></table></div>
+<p class="c54note">现在，所有产品都只采购提高出力一侧。</p>
+<div class="source">出处：产品要求依据电力供需调整力交易所「辅助服务市场的产品要求与交易日程」（需給調整市場の商品要件と取引スケジュール）第6版（2026年3月13日）。上限价格依据电力供需调整力交易所「关于辅助服务市场的ΔkW上限价格」（需給調整市場のΔkW上限価格について，2026年7月30日）。卖方的占比由本公司汇总交易所的交易结果（按电源类型・速报值）（一次调频中标量中火电 56〜71%・储能 22〜35%，2026年4〜10月。在二次调频①・二次调频②・三次备用①・三次备用②中，储能不足中标量的 3%）。抽水蓄能（揚水）＝让水在上下两个水池间往返来储存电力的电站。</div>
+
+<h3>与市场报告用语的对照</h3>
+<div class="table-wrap"><table class="comparison-table">
+<thead><tr><th>市场报告（速报・月报）的用语</th><th>本页的说法</th></tr></thead>
+<tbody>
+<tr><td>募集量</td><td>采购量</td></tr>
+<tr><td>投标・中标（成交）</td><td>报价・中标</td></tr>
+<tr><td>投标倍率</td><td>报价 ÷ 采购量（小于1，即报价少于采购量）</td></tr>
+<tr><td>报价容易中标</td><td>中标比例高</td></tr>
+<tr><td>一次调频（离线）</td><td>座位</td></tr>
+<tr><td>管区</td><td>分区</td></tr>
+<tr><td>日元/ΔkW・30分钟</td><td>日元/kW・30分钟（同一个东西）</td></tr>
+</tbody></table></div>
+
+<h2 id="first">先看1张图</h2>
+<p>价格的走法，因产品而完全不同。多数储能进入的“座位”的价格，在2026年大幅下降。火电・抽水蓄能主要出售的“复合产品”，几乎一直是平的。</p>
+<figure class="c50fig" id="fig-e1" style="--fmin:600px"><figcaption class="c50top">图1　座位的价格在2026年大幅下降（3月・9月・10月的台阶，以及4〜8月的平缓下降）。同一时期，上限价格也从 19.51日元 → 15日元 → 10日元下调。复合产品几乎是平的</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="e1-t e1-d">
+<title id="e1-t">座位的价格在2026年大幅下降（3月・9月・10月的台阶，以及4〜8月的平缓下降）。同一时期，上限价格也从 19.51日元 → 15日元 → 10日元下调。复合产品几乎是平的</title>
+<desc id="e1-d">上限价格: 25年4月 19.51, 25年5月 19.51, 25年6月 19.51, 25年7月 19.51, 25年8月 19.51, 25年9月 19.51, 25年10月 19.51, 25年11月 19.51, 25年12月 19.51, 26年1月 19.51, 26年2月 19.51, 26年3月 19.51→15.00, 26年4月 15.00, 26年5月 15.00, 26年6月 15.00, 26年7月 15.00, 26年8月 15.00, 26年9月 10.00, 26年10月 10.00, 26年11月 10.00 / 座位（一次调频离线类别）: 25年4月 15.04, 25年5月 15.98, 25年6月 17.90, 25年7月 18.44, 25年8月 17.26, 25年9月 17.26, 25年10月 17.51, 25年11月 17.64, 25年12月 18.17, 26年1月 18.14, 26年2月 18.14, 26年3月 14.03, 26年4月 12.31, 26年5月 12.53, 26年6月 11.72, 26年7月 10.27, 26年8月 9.64, 26年9月 5.80, 26年10月 2.69, 26年11月 2.80 / 一次调频（整体）: 25年4月 2.85, 25年5月 3.53, 25年6月 3.81, 25年7月 4.38, 25年8月 3.76, 25年9月 3.40, 25年10月 3.33, 25年11月 4.03, 25年12月 3.98, 26年1月 4.47, 26年2月 4.77, 26年3月 4.31, 26年4月 4.26, 26年5月 4.83, 26年6月 3.98, 26年7月 4.33, 26年8月 4.36, 26年9月 3.42, 26年10月 3.22, 26年11月 2.92 / 复合产品: 25年4月 2.39, 25年5月 2.82, 25年6月 2.76, 25年7月 3.72, 25年8月 3.07, 25年9月 2.81, 25年10月 2.57, 25年11月 2.72, 25年12月 3.03, 26年1月 2.93, 26年2月 2.86, 26年3月 2.67, 26年4月 2.89, 26年5月 3.05, 26年6月 2.64, 26年7月 2.89, 26年8月 3.10, 26年9月 2.61, 26年10月 2.65, 26年11月 2.48</desc>
+<line x1="58.0" y1="354.0" x2="570.0" y2="354.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="358.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="275.5" x2="570.0" y2="275.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="280.0" font-size="12.5" fill="#666666" text-anchor="end">5</text>
+<line x1="58.0" y1="197.0" x2="570.0" y2="197.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="201.5" font-size="12.5" fill="#666666" text-anchor="end">10</text>
+<line x1="58.0" y1="118.5" x2="570.0" y2="118.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="123.0" font-size="12.5" fill="#666666" text-anchor="end">15</text>
+<line x1="58.0" y1="40.0" x2="570.0" y2="40.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="44.5" font-size="12.5" fill="#666666" text-anchor="end">20</text>
+<text x="12" y="20" font-size="12.5" fill="#666666">日元/kW・30分钟</text>
+<text x="70.8" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">25年4月</text>
+<text x="147.6" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">7月</text>
+<text x="224.4" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">10月</text>
+<text x="301.2" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">26年1月</text>
+<text x="378.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">26年4月</text>
+<text x="454.8" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">7月</text>
+<text x="531.6" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">10月</text>
+<path d="M58.0,47.7 L83.6,47.7 L83.6,47.7 L109.2,47.7 L109.2,47.7 L134.8,47.7 L134.8,47.7 L160.4,47.7 L160.4,47.7 L186.0,47.7 L186.0,47.7 L211.6,47.7 L211.6,47.7 L237.2,47.7 L237.2,47.7 L262.8,47.7 L262.8,47.7 L288.4,47.7 L288.4,47.7 L314.0,47.7 L314.0,47.7 L339.6,47.7 L339.6,47.7 L352.4,47.7 L352.4,118.5 L365.2,118.5 L365.2,118.5 L390.8,118.5 L390.8,118.5 L416.4,118.5 L416.4,118.5 L442.0,118.5 L442.0,118.5 L467.6,118.5 L467.6,118.5 L493.2,118.5 L493.2,197.0 L518.8,197.0 L518.8,197.0 L544.4,197.0 L544.4,197.0 L570.0,197.0" stroke="#B03A2E" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<path d="M70.8,316.5 L96.4,309.8 L122.0,310.7 L147.6,295.6 L173.2,305.8 L198.8,309.8 L224.4,313.6 L250.0,311.3 L275.6,306.4 L301.2,308.1 L326.8,309.0 L352.4,312.2 L378.0,308.6 L403.6,306.1 L429.2,312.5 L454.8,308.7 L480.4,305.3 L506.0,313.0 L531.6,312.4 L557.2,315.0" stroke="#666666" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.8" cy="316.5" r="3" fill="#666666"/>
+<circle cx="96.4" cy="309.8" r="3" fill="#666666"/>
+<circle cx="122.0" cy="310.7" r="3" fill="#666666"/>
+<circle cx="147.6" cy="295.6" r="3" fill="#666666"/>
+<circle cx="173.2" cy="305.8" r="3" fill="#666666"/>
+<circle cx="198.8" cy="309.8" r="3" fill="#666666"/>
+<circle cx="224.4" cy="313.6" r="3" fill="#666666"/>
+<circle cx="250.0" cy="311.3" r="3" fill="#666666"/>
+<circle cx="275.6" cy="306.4" r="3" fill="#666666"/>
+<circle cx="301.2" cy="308.1" r="3" fill="#666666"/>
+<circle cx="326.8" cy="309.0" r="3" fill="#666666"/>
+<circle cx="352.4" cy="312.2" r="3" fill="#666666"/>
+<circle cx="378.0" cy="308.6" r="3" fill="#666666"/>
+<circle cx="403.6" cy="306.1" r="3" fill="#666666"/>
+<circle cx="429.2" cy="312.5" r="3" fill="#666666"/>
+<circle cx="454.8" cy="308.7" r="3" fill="#666666"/>
+<circle cx="480.4" cy="305.3" r="3" fill="#666666"/>
+<circle cx="506.0" cy="313.0" r="3" fill="#666666"/>
+<circle cx="531.6" cy="312.4" r="3" fill="#666666"/>
+<circle cx="557.2" cy="315.0" r="3" fill="#666666"/>
+<path d="M70.8,309.2 L96.4,298.5 L122.0,294.2 L147.6,285.2 L173.2,295.0 L198.8,300.6 L224.4,301.7 L250.0,290.7 L275.6,291.5 L301.2,283.9 L326.8,279.1 L352.4,286.4 L378.0,287.2 L403.6,278.2 L429.2,291.4 L454.8,286.1 L480.4,285.6 L506.0,300.4 L531.6,303.4 L557.2,308.1" stroke="#4599c6" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.8" cy="309.2" r="3" fill="#4599c6"/>
+<circle cx="96.4" cy="298.5" r="3" fill="#4599c6"/>
+<circle cx="122.0" cy="294.2" r="3" fill="#4599c6"/>
+<circle cx="147.6" cy="285.2" r="3" fill="#4599c6"/>
+<circle cx="173.2" cy="295.0" r="3" fill="#4599c6"/>
+<circle cx="198.8" cy="300.6" r="3" fill="#4599c6"/>
+<circle cx="224.4" cy="301.7" r="3" fill="#4599c6"/>
+<circle cx="250.0" cy="290.7" r="3" fill="#4599c6"/>
+<circle cx="275.6" cy="291.5" r="3" fill="#4599c6"/>
+<circle cx="301.2" cy="283.9" r="3" fill="#4599c6"/>
+<circle cx="326.8" cy="279.1" r="3" fill="#4599c6"/>
+<circle cx="352.4" cy="286.4" r="3" fill="#4599c6"/>
+<circle cx="378.0" cy="287.2" r="3" fill="#4599c6"/>
+<circle cx="403.6" cy="278.2" r="3" fill="#4599c6"/>
+<circle cx="429.2" cy="291.4" r="3" fill="#4599c6"/>
+<circle cx="454.8" cy="286.1" r="3" fill="#4599c6"/>
+<circle cx="480.4" cy="285.6" r="3" fill="#4599c6"/>
+<circle cx="506.0" cy="300.4" r="3" fill="#4599c6"/>
+<circle cx="531.6" cy="303.4" r="3" fill="#4599c6"/>
+<circle cx="557.2" cy="308.1" r="3" fill="#4599c6"/>
+<path d="M70.8,117.9 L96.4,103.1 L122.0,72.9 L147.6,64.6 L173.2,83.0 L198.8,83.0 L224.4,79.0 L250.0,77.0 L275.6,68.8 L301.2,69.2 L326.8,69.2 L352.4,133.8 L378.0,160.8 L403.6,157.2 L429.2,170.0 L454.8,192.8 L480.4,202.7 L506.0,263.0 L531.6,311.7 L557.2,310.1" stroke="#1F2A48" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.8" cy="117.9" r="3" fill="#1F2A48"/>
+<circle cx="96.4" cy="103.1" r="3" fill="#1F2A48"/>
+<circle cx="122.0" cy="72.9" r="3" fill="#1F2A48"/>
+<circle cx="147.6" cy="64.6" r="3" fill="#1F2A48"/>
+<circle cx="173.2" cy="83.0" r="3" fill="#1F2A48"/>
+<circle cx="198.8" cy="83.0" r="3" fill="#1F2A48"/>
+<circle cx="224.4" cy="79.0" r="3" fill="#1F2A48"/>
+<circle cx="250.0" cy="77.0" r="3" fill="#1F2A48"/>
+<circle cx="275.6" cy="68.8" r="3" fill="#1F2A48"/>
+<circle cx="301.2" cy="69.2" r="3" fill="#1F2A48"/>
+<circle cx="326.8" cy="69.2" r="3" fill="#1F2A48"/>
+<circle cx="352.4" cy="133.8" r="3" fill="#1F2A48"/>
+<circle cx="378.0" cy="160.8" r="3" fill="#1F2A48"/>
+<circle cx="403.6" cy="157.2" r="3" fill="#1F2A48"/>
+<circle cx="429.2" cy="170.0" r="3" fill="#1F2A48"/>
+<circle cx="454.8" cy="192.8" r="3" fill="#1F2A48"/>
+<circle cx="480.4" cy="202.7" r="3" fill="#1F2A48"/>
+<circle cx="506.0" cy="263.0" r="3" fill="#1F2A48"/>
+<circle cx="531.6" cy="311.7" r="3" fill="#1F2A48"/>
+<circle cx="557.2" cy="310.1" r="3" fill="#1F2A48"/>
+<text x="578.0" y="201.0" font-size="12.5" fill="#B03A2E" font-weight="700">上限价格</text>
+<text x="578.0" y="312.1" font-size="12.5" fill="#4599c6" font-weight="700">一次调频（整体）</text>
+<text x="578.0" y="328.1" font-size="12.5" fill="#1F2A48" font-weight="700">座位（一次调频离线类别）</text>
+<text x="578.0" y="344.1" font-size="12.5" fill="#666666" font-weight="700">复合产品</text>
+<text x="147.6" y="39.7" font-size="12" fill="#B03A2E" text-anchor="middle" font-weight="700">19.51</text>
+<text x="429.2" y="110.5" font-size="12" fill="#B03A2E" text-anchor="middle" font-weight="700">15</text>
+<text x="544.4" y="189.0" font-size="12" fill="#B03A2E" text-anchor="middle" font-weight="700">10</text>
+</svg></div><figcaption>出处：本公司汇总电力供需调整力交易所（EPRX）的交易结果（全国・月均・按中标量加权・2025年4月〜2026年11月27日）。上限价格依据交易所「关于辅助服务市场的ΔkW上限价格」（2026年3月于14日从 19.51日元改为15日元，所以在月中画成台阶。座位3月的点，是混合了前后两个时期的月均）。座位＝多数储能进入的一次调频离线类别。一次调频（整体）＝也包含火电・抽水蓄能报价的一次调频全部。10月为速报，11月截至27日。</figcaption></figure>
+<p>二次调频①・二次调频②・三次备用①，也与复合产品处在同一水平（全国月均 2.0〜3.9日元・2024年4月〜2026年11月）。为什么只有座位大幅变动？下面依次来看。</p>
+
+<h2 id="seven">弄清楚的7件事</h2>
+
+<h3 id="k1">1. 收入＝“中标价格 × 中标比例”</h3>
+<p>能改变收入的只有2样东西：报价的价格，以及报价能否中标。中标的报价，各自按自己报出的价格结算。</p>
+<p>座位的全国平均，2026年2月为 18.14日元 × 94%，10月为 2.69日元 × 65%。相乘后，约为1/10。</p>
+<figure class="c50fig" id="fig-e2" style="--fmin:600px"><figcaption class="c50top">图2　收入＝“中标价格 × 中标比例”。方块的面积就是它的大小（座位・全国）</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="e2-t e2-d">
+<title id="e2-t">收入＝“中标价格 × 中标比例”。方块的面积就是它的大小（座位・全国）</title>
+<desc id="e2-d">2026年2月: 18.14 × 94% / 2026年4月: 12.31 × 85% / 2026年10月: 2.69 × 65%</desc>
+<line x1="58.0" y1="314.0" x2="690.0" y2="314.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="318.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="245.5" x2="690.0" y2="245.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="250.0" font-size="12.5" fill="#666666" text-anchor="end">5</text>
+<line x1="58.0" y1="177.0" x2="690.0" y2="177.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="181.5" font-size="12.5" fill="#666666" text-anchor="end">10</text>
+<line x1="58.0" y1="108.5" x2="690.0" y2="108.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="113.0" font-size="12.5" fill="#666666" text-anchor="end">15</text>
+<line x1="58.0" y1="40.0" x2="690.0" y2="40.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="44.5" font-size="12.5" fill="#666666" text-anchor="end">20</text>
+<text x="12" y="20" font-size="12.5" fill="#666666">中标价格（纵・日元/kW・30分钟）</text>
+<rect x="72.0" y="40.0" width="184.0" height="274.0" fill="none" stroke="#B9C2CE" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="72.0" y="65.5" width="172.5" height="248.5" fill="#1F2A48" opacity="0.88" rx="2"/>
+<text x="76.0" y="57.5" font-size="13" fill="#1F2A48" text-anchor="start" font-weight="700">18.14 日元 × 94%</text>
+<text x="164.0" y="332.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">2026年2月</text>
+<rect x="282.0" y="40.0" width="184.0" height="274.0" fill="none" stroke="#B9C2CE" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="282.0" y="145.4" width="156.3" height="168.6" fill="#4599c6" opacity="0.88" rx="2"/>
+<text x="286.0" y="137.4" font-size="13" fill="#1F2A48" text-anchor="start" font-weight="700">12.31 日元 × 85%</text>
+<text x="374.0" y="332.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">2026年4月</text>
+<rect x="492.0" y="40.0" width="184.0" height="274.0" fill="none" stroke="#B9C2CE" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="492.0" y="277.1" width="119.0" height="36.9" fill="#C49A3C" opacity="0.88" rx="2"/>
+<text x="496.0" y="269.1" font-size="13" fill="#1F2A48" text-anchor="start" font-weight="700">2.69 日元 × 65%</text>
+<text x="584.0" y="332.0" font-size="12.5" fill="#1F2A48" text-anchor="middle">2026年10月</text>
+<text x="690.0" y="350.0" font-size="11.5" fill="#666666" text-anchor="end">中标比例（横）  0% ─ 100%</text>
+</svg></div><figcaption>出处：本公司汇总电力供需调整力交易所（EPRX）的交易结果（一次调频离线类别・全国・月均）。价格是按中标量加权的平均，中标比例＝中标 ÷ 提交的报价。这是每 1kW 提交报价的平均情形，不是单个储能电站的收入。10月为速报。</figcaption></figure>
+<p class="c54go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-bids#fall">报价与价格「价格是怎样下降的」</a><br><b>在市场报告中</b> → 速报（英文）的「<a class="c54a" target="_top" href="/en/research/flash#e2">各产品的价格</a>」对应价格，「<a class="c54a" target="_top" href="/en/research/flash#e6">报价容易中标的分区与时间</a>」对应中标比例。</p>
+
+<h3 id="k2">2. 采购量与价格无关，由规则决定</h3>
+<p>输配电企业用公式算出应对电力波动所需的量，减去在市场之外确保的部分，剩下的量不论价格多少都要买。它不是“便宜就多买”的买方。</p>
+<p>一次调频的采购量（含座位部分的整体），从2024年4月的 3,354MW 减到2026年10月的 1,096MW。减少量的 89% 发生在规则改变的那天，像台阶一样下降。</p>
+<p class="c54go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-quantity#need">采购量与座位「采购量是怎样决定的」</a><br><b>在市场报告中</b> → 速报（英文）的「<a class="c54a" target="_top" href="/en/research/flash#e3">各产品的投标倍率</a>」，就是报价 ÷ 采购量。倍率突然变动的日子，先看采购量的规则有没有改变。</p>
+
+<h3 id="k3">3. 卖方有2种</h3>
+<p>一种是大型的火电・抽水蓄能。报价的价格有参考规则，一次调频的火电报价一直在 1.9〜3.3日元，几乎没有变动（2025年10月〜2026年11月）。</p>
+<p>另一种是储能。储能是从上限价格附近开始报价的。在政府的听证中，作为其原因被提到的，是规则允许在报价里加上用于回收固定费用的金额，以及这个金额较大。座位中储能的平均价格，从上限价格为 19.51日元时的 17〜18日元多，降到上限价格变为10日元后的2026年10・11月的 2.7〜2.8日元。</p>
+<p class="c54go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-bids#bidders">报价与价格「卖方有2种」</a><br><b>在市场报告中</b> → 月报（英文）中「储能用在哪些产品上」一节，就是卖方的构成。</p>
+
+<h3 id="k4">4. 座位的价格开始下降，是在报价超过采购量之后</h3>
+<p>座位的报价，在一次调频的采购范围（东＝东北・东京，西＝中部〜九州。北海道为另一个范围）内，与其他一次调频的报价一起被购买。在该范围内，报价少于采购量期间，座位报价的8〜10成中标，座位的价格一直在上限价格的8成左右。报价超过采购量、开始出现不中标的报价之后，价格才下降。西是2026年6月，东是10月。</p>
+<p>座位数（额度的大小）按分区决定。座位的填满情况，各分区差别很大（2026年11月座位已满的时段，中部 96%，关西 0%）。</p>
+<p class="c54go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-quantity#seat">采购量与座位「座位数按分区决定」</a><br><b>在市场报告中</b> → 在速报（英文）的「<a class="c54a" target="_top" href="/en/research/flash#e5">各分区的价格区间</a>」里，看自己所在分区的价格。</p>
+
+<h3 id="k5">5. 价格变动的大部分，是报价价格本身的变动</h3>
+<p>人们容易想成“未买足的时段增加了，所以价格上涨”，但数下来并非如此。价格按月变动时，大部分是中标价格本身变化的部分。未买足的时段增减所带来的部分，除三次备用②外，只占变动的 0〜15%。</p>
+<p>例外只有没有上限价格的三次备用②（29〜43%）。</p>
+<p class="c54go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-bids#fall">报价与价格「价格是怎样下降的」</a><br><b>在市场报告中</b> → 仅凭投标倍率上升或下降，定不了价格的方向。速报（英文）的「<a class="c54a" target="_top" href="/en/research/flash#e1">一次调频的投标倍率与价格</a>」，要把2条线放在一起看。</p>
+
+<h3 id="k6">6. 每天的价格容易落在前一天附近。但涨还是跌，无法预判</h3>
+<p>储能的报价会延续前一天的状态。用供需和天气解释不了的涨跌，第二天仍会留下。不过，这并不意味着能知道“明天涨还是跌”。</p>
+<p>大幅变动发生在规则改变的那天。之后，有时要过好几天才稳定到新的水平（走到9成，2026年9月1日之后用了8天，11月5日之后用了10天）。</p>
+<p class="c54go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-daily#persist">每日走势「前一天的影响会延续下去」</a><br><b>在市场报告中</b> → 速报（英文）的「<a class="c54a" target="_top" href="/en/research/flash#outlook">展望</a>」以最近的水平为基础。「<a class="c54a" target="_top" href="/en/research/flash#daily">每日数字</a>」的表，要与前一天对照着读。</p>
+
+<h3 id="k7">7. 规则是看着结果一再重订的</h3>
+<p>一次调频・二次调频①・复合产品的上限价格，从19.51日元降到15日元（2026年3月14日），再降到10日元（9月1日）。作为降到10日元的理由，政府资料列出的是：超过14日元的中标，只占复合产品量的 3.4%，却占了采购费用的 16.8%。高价，以及没能买到而剩下的量，引出了下一轮规则。</p>
+<p class="c54go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-bids#cap">报价与价格「上限价格的阶梯」</a>、<a class="c54a" target="_top" href="/zh-column-balancing-stats-daily#schedule">每日走势「已定的日程」</a><br><b>在市场报告中</b> → 速报（英文）的「<a class="c54a" target="_top" href="/en/research/flash#drivers">影响因素</a>」和月报的「今后的日程」，登载已定的日程。</p>
+
+<h2 id="series">3篇深入</h2>
+<ul>
+<li><strong><a class="c54a" target="_top" href="/zh-column-balancing-stats-quantity">采购量与座位</a></strong>：采购量如何决定、进入座位的条件、座位已满的时段比例、各分区价格不同的原因。</li>
+<li><strong><a class="c54a" target="_top" href="/zh-column-balancing-stats-bids">报价与价格</a></strong>：2种卖方、上限价格的阶梯、西在6月・东在10月下降的过程、储能在各产品的量与价格、海外的例子。</li>
+<li><strong><a class="c54a" target="_top" href="/zh-column-balancing-stats-daily">每日走势与市场报告的读法</a></strong>：前一天・星期与节假日・天气・已定的日程、展望的读法、速报与月报各节的速查表。</li>
+</ul>
+
+<!-- scix-guide: 立場別の導線と用語集（2026-11-29） -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0 0 8px">想看现在在售的项目，请打开<a target="_top" href="https://dealroom.scix.co.jp/en" style="color:#1F2A48;font-weight:600" data-cta="mid" data-cta-target="market">蓄电所市场</a>（浏览无需注册，画面为英文）。项目名称、所在县市、规模、电力手续阶段与照片都可查看；价格与资料在免费注册后可见。购买的步骤见<a target="_top" href="/zh-column-transfer" style="color:#1F2A48;font-weight:600">如何购买项目</a>。</p>
+  <p style="margin:0;font-size:13px;color:#555555">本文术语：<a target="_top" href="/zh-glossary#term-辅助服务市场需給調整市場" style="color:#1F2A48">辅助服务市场</a> ・ <a target="_top" href="/zh-glossary#term-EPRX电力供需调整力交易所" style="color:#1F2A48">EPRX</a> ・ <a target="_top" href="/zh-glossary#term-一次调整力" style="color:#1F2A48">一次调频</a> ・ <a target="_top" href="/zh-glossary#term-复合商品" style="color:#1F2A48">复合产品</a> ・ <a target="_top" href="/zh-glossary#term-上限价格辅助服务市场" style="color:#1F2A48">上限价格</a> ・ <a target="_top" href="/zh-glossary#term-募集量的1σ化" style="color:#1F2A48">募集量的1σ化</a> ／ <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
+  <p style="margin:8px 0 0;font-size:13px;color:#555555">市场数字： <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">市场数据（英文页面）</a>・<a target="_top" href="/en/research" style="color:#1F2A48;font-weight:600">市场笔记（英文页面）</a></p>
+</aside>
+
+<h2 id="unknown">事先能知道的，与尚不清楚的</h2>
+<h3>事先能知道的</h3>
+<p>采购量与上限价格的规则变更会事先公开。核实过的5次大的转折点，都在开始前4天〜约2个月（69天）就出现在公开资料里（上限价格10日元，在约7个月前就已附条件提出）。该看哪里，写在<a class="c54a" target="_top" href="/zh-column-balancing-stats-daily#schedule">每日走势「已定的日程」</a>。能知道的只到“何时改变”，“价格会变到哪里”是不知道的。</p>
+<h3>尚不清楚的</h3>
+<ul>
+<li><strong>各卖方的报价没有公布。</strong> 价格下降，是同一卖方降了价，还是换成了报低价的卖方，无从得知。</li>
+<li><strong>2026年3月14日的4项变更在同一天。</strong> 上限价格15日元・日前交易・按30分钟交易・座位数的定法一次全变了，所以分不清哪项起了多大作用。</li>
+<li><strong>同一个月内每天的涨跌，一半以上猜不中。</strong> 用需求・天气・批发电价等公开数字建立公式，能猜中的也只是每日涨跌的 35〜41%（一次调频・二次调频①・二次调频②・三次备用①・三次备用②）。</li>
+<li><strong>改为现在的交易形式后，还没有经历过冬天。</strong> 改为按30分钟・日前交易是在2026年3月14日。冬季的寒冷与价格的关系，在现在的形式下，今后才会第一次有数字。</li>
+</ul>
+<p class="c54note">本页的“东”指东北・东京，“西”指中部〜九州。2026年10月为速报值，11月为截至27日的值。一起变动，并不表示存在因果关系。</p>
+<p class="c54note">与已有专栏的关系：COLUMN 47（<a class="c54a" target="_top" href="/zh-column-balancing-saturation">储能饱和了吗</a>）是用截至2026年8月的数字写的系列，用从买方一侧数的“不足率”来看座位的空余情况（截至8月，填到8成的只有东京）。本页加入此后的数据（截至2026年11月），并按电源所在的分区重新清点。11月，东京・中部・九州座位已满的时段过了一半。由于计数方法不同，比例不能直接并列比较。</p>
+
+<h2 id="sources">出处</h2>
+<ul class="source-list">
+<li>电力供需调整力交易所（EPRX）交易结果（速报值・确报值。交割 2024年4月1日〜2026年11月27日。2026年10月为速报值，11月截至27日），由本公司汇总 <a href="https://www.eprx.or.jp/information/results.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/results.php</a></li>
+<li>电力供需调整力交易所（EPRX）「调整力必要量」（調整力必要量） <a href="https://www.eprx.or.jp/information/requirements_table.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/requirements_table.php</a></li>
+<li>电力供需调整力交易所（EPRX）「关于辅助服务市场的ΔkW上限价格」（需給調整市場のΔkW上限価格について，2026年7月30日） <a href="https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf" target="_blank" rel="noopener">https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf</a></li>
+<li>经济产业省《辅助服务市场指南》（需給調整市場ガイドライン）2026年3月13日修订版（报价价格的参考规则） <a href="https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf" target="_blank" rel="noopener">https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf</a></li>
+<li>电力广域运营推进机构（OCCTO） 辅助服务市场研讨小委员会（需給調整市場検討小委員会） 第60次 资料3 p.73（市场采购量的规则） <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf</a></li>
+<li>资源能源厅 电力稳定供应工作组（電力安定供給ワーキンググループ） 第4次 资料6 p.14（2026年7月14日・上限价格降到10日元的理由） <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/004_06_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/004_06_00.pdf</a></li>
+<li>更详细的出处，按节放在3篇深入的文末。</li>
+</ul>
+<!-- scix-faq:begin -->
+<section class="scix-faq" data-scix-faq id="faq">
+<h2>常见问题</h2>
+<div class="faq-item"><h3 class="faq-q">辅助服务市场的价格由什么决定？</h3><p class="faq-a">由卖方提交的报价价格决定。中标的报价，各自按自己报出的价格结算（只有超过上限价格的部分，改按上限价格结算）。买方输配电企业只决定量，不定价格。收入＝“中标价格 × 中标比例”。</p></div>
+<div class="faq-item"><h3 class="faq-q">储能的座位（一次调频离线类别）的价格，为什么在2026年下降了？</h3><p class="faq-a">它与2件事在同一时期发生下降。①一次调频的上限价格从19.51日元降到15日元、10日元。②在座位所在的一次调频采购范围内，报价开始超过采购量（西＝中部〜九州在6月，东＝东北・东京在10月）。哪件事起了多大作用，无法分开。座位的全国平均，从2026年2月的18.14日元×94%，变为10月的2.69日元×65%。</p></div>
+<div class="faq-item"><h3 class="faq-q">能知道辅助服务市场今后的价格吗？</h3><p class="faq-a">本页是对过去已发生之事的说明，没有写今后的价格。每天的价格容易落在前一天附近，但涨还是跌，几乎读不出来。能事先知道的，是采购量与上限价格规则改变的日子。核实过的5次大的转折点，都在开始前4天〜约2个月就出现在公开资料里。</p></div>
+</section>
+<!-- scix-faq:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">本主题的全貌：<a target="_top" href="/zh-guide-balancing-market" style="color:#1F2A48;font-weight:700">EPRX与日本辅助服务市场指南 →</a></p>
+<!-- scix-cluster:end -->
+<div class="author-box">
+  <div class="ab-label">本文监修</div>
+  <div><span class="ab-name"><a href="/zh-company" target="_top" rel="author">中岛晋也</a></span>（Science X Inc. 代表董事、工学博士）</div>
+  <p style="margin:6px 0 0">从事日本电网侧储能电站的开发、买卖与技术尽职调查。本文基于实际项目的组建与评估经验撰写并监修。</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝蓄電所マーケット、副＝市場レポートの速報（それぞれ行き先の中身を明記） -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">读懂数字之后，再看现在在售的项目</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">项目名称、所在县市、规模、电力手续阶段与照片，无需注册即可查看。只刊登已取得接入系统研究答复的项目。</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://dealroom.scix.co.jp/en" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">在蓄电所市场查看项目（英文页面） →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">将打开蓄电所市场的项目一览（画面为英文）。无需注册即可查看；价格与资料在免费注册后可见。</p>
+  </div>
+
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px solid #C49A3C;padding-bottom:2px">每天的数字，请看市场报告的速报（英文） →</a>
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:10px 0 0">辅助服务市场与批发电力自本月1日起的每日数字，每天早上更新。月度汇总见“蓄电所市场笔记”（月报，英文）。</p>
+  </div>
+</div>
+
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">下一步</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">蓄电所市场的在售项目（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">无需注册即可查看 →</span></a><a target="_top" href="/zh-contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">想出售项目，请联系我们<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">由本公司收购，或为您引荐买家 →</span></a><a target="_top" href="/en/research/data" data-cta="end" data-cta-target="site-en/report/data" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">市场数据（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">JEPX 与容量市场价格 →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained (zh-CN) -->
+<style>
+  .scix-footer *{margin:0;padding:0;box-sizing:border-box}
+  .scix-footer{background-color:#1F2A48;color:rgba(255,255,255,0.85);font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:300;font-size:12.5px;line-height:1.9;padding:44px 28px 32px;width:100%}
+  .scix-footer-inner{display:flex;flex-direction:column;align-items:center;gap:28px}
+  .scix-footer-logo img{height:48px;width:auto;display:block;opacity:0.95}
+  .scix-footer-info{text-align:center}
+  .scix-footer-copyright{font-size:11px;letter-spacing:0.04em;color:rgba(255,255,255,0.55);margin-top:20px}
+  .scix-footer-company{font-size:12.5px;line-height:2;color:rgba(255,255,255,0.8)}
+  .scix-footer-company .company-name{font-weight:500;font-size:13.5px;color:rgba(255,255,255,0.92);margin-bottom:2px}
+  .scix-footer-company .representative{margin-top:4px;color:rgba(255,255,255,0.6);font-size:12px}
+  .scix-footer-company a{color:rgba(255,255,255,0.8);text-decoration:none;transition:color 0.2s ease}
+  .scix-footer-company a:hover{color:#C49A3C}
+  .scix-footer-divider{width:60px;border:none;border-top:1px solid rgba(255,255,255,0.12);margin:0 auto}
+</style>
+<div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans JP',sans-serif">
+  <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">相关文章</div>
+  <a target="_top" href="/zh-column-balancing-stats-quantity" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">辅助服务市场的采购量与“座位” — 募集量由规则决定，座位数按分区决定 →</a>
+  <a target="_top" href="/zh-column-balancing-stats-bids" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">辅助服务市场的报价与价格 — 卖方有2种，上限价格19.51→15→10日元 →</a>
+  <a target="_top" href="/zh-column-balancing-stats-daily" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">辅助服务市场的每日走势与市场报告的读法 — 前一天・星期・天气・日程 →</a>
+</div>
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+    <a href="https://www.scix.co.jp/zh" class="scix-footer-logo" aria-label="ScienceX 首页">
+      <img width="300" height="118" src="/img/logo-white.png" alt="ScienceX Science X Inc." loading="lazy" />
+    </a>
+    <hr class="scix-footer-divider" />
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.（赛恩斯艾克斯）</div>
+        日本〒103-0016 东京都中央区日本桥小网町8-2<br>
+        BIZMARKS日本桥茅场町<br>
+        TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表董事 中岛晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>
+        <a href="/zh-knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">洞见</a>
+        <a href="/zh-qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">问答</a>
+        <a href="/zh-glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">术语表</a>
+        <a href="/zh-company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">公司介绍</a>
+        <a href="/zh-contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">联系我们</a>
+        <a href="/zh-privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">隐私政策</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
