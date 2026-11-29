@@ -596,7 +596,7 @@
       ['/en/market-entry-guide', 'Entry Guide', '', '/market-entry-guide']
     ], 'book'),
     ddNav('research', 'Market Research', '/en/research/flash', [
-      ['/en/research/flash', 'Market Notes: Daily Flash', '', '/research/flash'],
+      ['/en/research/flash', 'Market Notes: Daily Outlook', '', '/research/flash'],
       ['/en/research',       'Market Notes: Monthly Issue (on the 1st)', '', '/research']
     ], 'chart'),
     '<a href="/en/company" data-page="/company">' + ic('co') + '<span>Company</span></a>',
@@ -622,7 +622,7 @@
     // 2026-11-23 中島「メニュー多いのは良くない。シンプルに。速報で毎日の最新データ。毎月１日の前月最新データがいい。」＝引き出しは速報と月号の2つだけ。
     // 号をまたいだ推移（/research/data）は速報・月号の頁の中から、売り案件の市場データ（/market-data）は「買いたい」の引き出しへ。
     ddNav('research', '市場リサーチ', '/research/flash', [
-      ['/research/flash', '市場ノート 速報（毎日更新）'],
+      ['/research/flash', '市場ノート 見通し（毎朝更新）'],
       ['/research',       '市場ノート 月号（毎月1日）']
     ], 'chart'),
     '<a href="/company"  data-page="/company">' + ic('co') + '<span>会社案内</span></a>',
@@ -1820,14 +1820,14 @@
       { k: 'buy', h: 'Buy', items: [['/en/market-data', 'Japan BESS Projects for Sale: Market Data']] },
       { k: 'knowledge', h: 'Knowledge', items: [['/en/knowledge', 'Knowledge'], ['/en/qa', 'Q&amp;A'], ['/en/glossary', 'Glossary'], ['/en/market-entry-guide', 'Market Entry Guide']] },
       // 2026-11-23: 市場リサーチは速報と月号の2本だけ（上の帯と同じ）。/en/market-data は行き先の title の言葉で「Buy」の列へ（O16-27）
-      { k: 'research', h: 'Market Research', items: [['/en/research/flash', 'Market Notes: Daily Flash'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)']] },
+      { k: 'research', h: 'Market Research', items: [['/en/research/flash', 'Market Notes: Daily Outlook'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)']] },
       { k: 'co', h: 'Company', items: [['/en/company', 'Company'], ['/en/contact', 'Contact'], ['@privacy', 'Privacy Policy']] }
     ] : [
       // 2026-11-23（O16-72）: 列ごとに4つまで。上の帯から外した行き先の受け皿。売りたいの列の先頭は「蓄電所を出す（無料）」
       { k: 'buy', h: '買いたい', items: [['/transfer', '買うまでの流れ・買い方3つ'], ['/fund', 'ファンドで持つ'], ['/investors', '系統用蓄電池への投資'], ['/market-data', '系統用蓄電池の売り案件 市場データ']] },
       { k: 'sell', h: '売りたい', items: [[MKT + '/start/sell', '蓄電所を出す（無料）'], ['/sell-form', '当社に無料で売却査定'], ['/sourcing', '売るまでの流れ'], ['/partners', '案件・投資家を紹介する']] },
       { k: 'knowledge', h: 'ナレッジ', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/qa', '入門Q&amp;A'], ['/grid-storage', '蓄電池事業のしくみ'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
-      { k: 'research', h: '市場リサーチ', items: [['/research/flash', '市場ノート 速報（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）'], ['/research/data', '蓄電所の市場データ']] },
+      { k: 'research', h: '市場リサーチ', items: [['/research/flash', '市場ノート 見通し（毎朝更新）'], ['/research', '市場ノート 月号（毎月1日）'], ['/research/data', '蓄電所の市場データ']] },
       { k: 'co', h: '会社', items: [['/company', '会社案内'], ['/contact', 'お問い合わせ'], ['@privacy', 'プライバシーポリシー']] }
     ];
     var PRIVACY_DEFAULT = isZh ? '/zh-privacy' : (isEn ? '/en/privacy' : '/privacy');

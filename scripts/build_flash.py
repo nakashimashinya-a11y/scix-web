@@ -54,9 +54,9 @@ FIRST = "2026-11-23"      # 頁を作った日（JSON-LD の datePublished。dat
 OUTLOOK_SINCE = "2026-11-29"   # 管区ごとの見通しを毎朝出し始めた日（頁の「この見通しは、◯◯から毎朝出しています」。報道発表の「始めた日」の根拠にもなる）
 # 題・説明・頁の中のマーケットの入口の新しい版（日本語）を出し始める日。同じ頁を14日以内に2度変えない決まり（O16-37）のため、
 # 住所を /research へ移した 2026-11-25 の14日後から＝その日以降の最初の取り直しで切り替わる（構造化データは頁を変えた日に数えないので、すぐ出す）。
-HEAD_V2_FROM = "2026-12-09"
+HEAD_V2_FROM = "2026-11-29"   # 2026-11-29 中島「名前は、もう速報じゃないね」→「市場ノート 見通し」。名前を替える指示なので、見通し入りの題と説明を今日から（14日の線の例外）
 MARKET = "https://dealroom.scix.co.jp"
-NAME, NAME_EN = "蓄電所の市場ノート 速報", "Battery Storage Market Notes: Daily Flash"
+NAME, NAME_EN = "蓄電所の市場ノート 見通し", "Battery Storage Market Notes: Daily Outlook"
 AREAS = ["システム", "北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州"]
 AREA_JA = {"システム": "システム（全国）"}
 AREA_EN = {"システム": "System (Japan)", "北海道": "Hokkaido", "東北": "Tohoku", "東京": "Tokyo", "中部": "Chubu", "北陸": "Hokuriku", "関西": "Kansai",
@@ -671,8 +671,8 @@ def jsonld(d, lang, title, desc, modified, outlook=False):
                                    "name": "需給調整市場の向こう7日の見通しと幅（CSV・参考の値）" if J else "Balancing market 7-day outlook with ranges (CSV, reference values)"})
         ds["variableMeasured"].append({"@type": "PropertyValue", "name": "需給調整市場の平均落札価格の見通し（商品ごと・7日先まで）" if J else
                                        "Balancing market average winning price outlook by product (up to 7 days ahead)", "unitText": "円/kW・30分" if J else "JPY/kW per 30 min"})
-    cr = bmd.crumbs([("ホーム", BASE + "/"), ("市場ノート", BASE + "/research"), ("速報", BASE + path)] if J else
-                    [("Home", BASE + "/en"), ("Market Notes", BASE + "/en/research"), ("Daily Flash", BASE + path)])
+    cr = bmd.crumbs([("ホーム", BASE + "/"), ("市場ノート", BASE + "/research"), ("見通し", BASE + path)] if J else
+                    [("Home", BASE + "/en"), ("Market Notes", BASE + "/en/research"), ("Daily Outlook", BASE + path)])
     return "\n".join(bmd.ld(x) for x in (page, ds, cr))
 
 
@@ -2538,23 +2538,23 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
                                        "Outlook: calculated %s %s (from exchange data)" % (md_en(gday), gtime))) if sv and gday else ""
     ol_hero = ""
     if J:
-        title = "市場ノート 速報｜需給調整市場・卸電気を毎日更新｜サイエンスエックス"
-        desc = ("需給調整市場（EPRX）と卸電気（JEPX）の最新の数字を、公表データを毎朝取り直して出す速報。今月1日からの毎日の動きを月号と同じ図で、"
+        title = "市場ノート 見通し｜需給調整市場・卸電気を毎朝更新｜サイエンスエックス"
+        desc = ("需給調整市場（EPRX）と卸電気（JEPX）の最新の数字を、公表データを毎朝取り直して出します。今月1日からの毎日の動きを月号と同じ図で、"
                 "7商品の応札倍率と平均落札価格、システムプライスと9エリアの平均価格と4時間の値差を、今月ここまで・最新の1日・前月（全日）の表で比べます。出典つき、CSV あり。")   # 日付は頁の頭と dateModified に（説明は毎日変えない＝llms.txt を日ごとに古くしない）
         if v2:   # 検索で多い言葉（需給調整市場の価格の推移・取引実績・落札＝約定の価格、卸電気のエリアの価格）を題と説明の頭に置く。h1 と本文は同じ
             title = "需給調整市場の価格推移と取引実績（落札価格・応札倍率）｜JEPXエリア価格も毎日更新｜サイエンスエックス"
             desc = ("需給調整市場（EPRX）の取引実績（速報値）から7商品の平均落札価格（約定価格の平均）と応札倍率を、卸電気（JEPX）からシステムプライスと9エリアの平均価格と4時間の値差を、"
-                    "公表データを毎朝取り直して図と表で出す速報。今月1日からの毎日の推移を、今月ここまで・最新の1日・前月（全日）と比べます。出典つき、CSV あり。")
+                    "公表データを毎朝取り直して図と表で出します。今月1日からの毎日の推移を、今月ここまで・最新の1日・前月（全日）と比べます。出典つき、CSV あり。")
         if v2 and sv:   # 見通しの段がある日は、題と説明にも「見通し」（切り替えの日は今の新しい版と同じ＝同じ頁を14日以内に2度変えない）
             title = "需給調整市場の見通しと価格推移（管区ごと・落札価格・応札倍率）｜JEPXエリア価格も毎日更新｜サイエンスエックス"
             desc = ("需給調整市場（EPRX）の商品ごと・管区ごとの、あすとこれから1〜4週間の落札価格の見通し（過去の試しで幅が当たっている物だけ）と、取引実績（速報値）の7商品の平均落札価格・応札倍率、"
                     "卸電気（JEPX）のエリア価格と4時間の値差を、公表データから毎朝更新。出典つき、CSV あり。")
-        crumbs = bmd.nav_crumbs([("ホーム", "/"), ("市場ノート", "/research"), ("速報", PATH)])
+        crumbs = bmd.nav_crumbs([("ホーム", "/"), ("市場ノート", "/research"), ("見通し", PATH)])
         issue = ('<a class="btn-primary" href="/research/%s">最新の月号を読む（%s号＝%sの数字）</a>' % (latest_issue, mon_ja(latest_issue), mon_ja(issue_data_month(latest_issue)))) if latest_issue else ""
         hero = f"""<section class="hero"><div class="container">
-  <div class="section-label">毎日更新（速報）</div>
+  <div class="section-label">毎朝更新（見通し）</div>
   <h1>{esc(NAME)}</h1>
-  <p class="fl-pair"><b>速報</b>＝今月1日からの毎日の動き（この頁・毎朝更新）。<b>月号</b>＝毎月1日に出す、前月まるごとのまとめ。</p>
+  <p class="fl-pair"><b>見通し</b>＝今月1日からの毎日の動き（この頁・毎朝更新）。<b>月号</b>＝毎月1日に出す、前月まるごとのまとめ。</p>
   <div class="fl-asof"><div class="h">データの時点（{esc(d_ja(d['made_on']))}の朝に公表データを取り直し）</div><b>需給調整市場（EPRX）: {esc(d_ja(e['latest_day'], True))}分まで（速報値）</b><b>卸電気（JEPX）: {esc(d_ja(j['latest_day'], True))}分まで</b><span>日付は電気を受け渡す日（受渡日）です。卸電気は前日に売買が決まるので、翌日分まで入ることがあります。</span>{ol_asof}</div>
   <p>需給調整市場（EPRX）と卸電気（JEPX）の、今月1日からの毎日の動きを、月号と同じ図と並びで出しています。数字は、公表された最新のデータから毎朝作り直します。{ol_hero}</p>
   <p class="fl-two">{issue}<a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/research">月号の一覧</a></p>
@@ -2584,19 +2584,19 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
                 '</ul><p class="md-note" style="margin-top:12px">図表や数値は、出典を明記すればそのままお使いいただけます（<a href="/press">引用・転載ガイド</a>）。</p>')
         footer = bmd.FOOTER
     else:
-        title = "Daily Flash: Japan EPRX and JEPX figures | ScienceX"
+        title = "Daily Outlook: Japan EPRX and JEPX figures | ScienceX"
         desc = ("Japan's latest EPRX balancing and JEPX wholesale figures, re-fetched every morning: daily charts from the 1st of the month in the same format as the "
                 "monthly issue, plus tables for the month so far, the latest day and last month.")
         if sv and (modified or "") >= HEAD_V2_FROM:
             title = "Japan Balancing Market Outlook by Area and Daily EPRX/JEPX Figures | ScienceX"
             desc = ("Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and the next 1–4 weeks (only where past ranges held), plus daily EPRX "
                     "and JEPX figures re-fetched every morning. Sources and CSV included.")
-        crumbs = bmd.nav_crumbs([("Home", "/en"), ("Market Notes", "/en/research"), ("Daily Flash", PATH_EN)])
+        crumbs = bmd.nav_crumbs([("Home", "/en"), ("Market Notes", "/en/research"), ("Daily Outlook", PATH_EN)])
         issue = ('<a class="btn-primary" href="/en/research/%s">Read the latest monthly issue (%s issue, %s data)</a>' % (latest_issue, mon_en(latest_issue), mon_en(issue_data_month(latest_issue)))) if latest_issue else ""
         hero = f"""<section class="hero"><div class="container">
-  <div class="section-label">Updated daily (flash)</div>
+  <div class="section-label">Updated every morning (outlook)</div>
   <h1>{esc(NAME_EN)}</h1>
-  <p class="fl-pair"><b>Daily Flash</b> = every day of this month from the 1st (this page, updated each morning). <b>Monthly issue</b> = a full review of the previous month, out on the 1st.</p>
+  <p class="fl-pair"><b>Daily Outlook</b> = every day of this month from the 1st (this page, updated each morning). <b>Monthly issue</b> = a full review of the previous month, out on the 1st.</p>
   <div class="fl-asof"><div class="h">Data as of (re-fetched from published data on the morning of {esc(d_en(d['made_on']))})</div><b>EPRX balancing market: up to delivery on {esc(d_en(e['latest_day']))} (preliminary)</b><b>JEPX wholesale: up to delivery on {esc(d_en(j['latest_day']))}</b><span>Dates are delivery days (the day the power is delivered). JEPX trades the day before, so it can run one day ahead.</span>{ol_asof}</div>
   <p>Daily movements since the 1st of the month for two markets that pay battery storage sites in Japan, the EPRX balancing market and JEPX wholesale power, in the same charts and order as the monthly issue. Figures are rebuilt from the latest published data every morning.{ol_hero}</p>
   <p class="fl-two">{issue}<a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/en/research">All monthly issues</a></p>
@@ -2628,6 +2628,10 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
     if sv:                                              # 表を前提にした言い方を、図の頁に合わせる（見通しの段がある日は、日ごとの数字は線の図と CSV）
         s4h = "日ごとの数字（1日から・線の図と CSV）" if J else "Daily figures from the 1st (line charts and CSV)"
         notes[0] = notes[0].replace("図も表も毎朝作り直します", "図も数字も毎朝作り直します").replace("charts and tables are rebuilt every morning", "charts and figures are rebuilt every morning")
+    if sv:                                              # 月号との対の説明（名前の決め 2026-11-29: 見通しの段がある日の字）
+        hero = hero.replace("<b>見通し</b>＝今月1日からの毎日の動き（この頁・毎朝更新）。", "<b>見通し</b>＝管区ごとの見通しと、今月1日からの毎日の実績（この頁・毎朝更新）。")
+        hero = hero.replace("<b>Daily Outlook</b> = every day of this month from the 1st (this page, updated each morning). <b>Monthly issue</b> = a full review of the previous month, out on the 1st.",
+                            "<b>Daily Outlook</b> = the outlook by area plus every day of this month from the 1st (this page, updated each morning). <b>Monthly issue</b> = the whole previous month, out on the 1st.")
     if sv:                                              # 頭の説明: 見通しが先（2026-11-29 中島「これ、速報じゃなくてもう見通しだよね」）
         hero = hero.replace("<p>需給調整市場（EPRX）と卸電気（JEPX）の、今月1日からの毎日の動きを、月号と同じ図と並びで出しています。数字は、公表された最新のデータから毎朝作り直します。</p>",
                             "<p>需給調整市場のこれから1〜2週間の見通し（管区ごと）と、きょうまでの実績（需給調整市場・卸電気）。毎朝、公表データから作り直します。</p>")
