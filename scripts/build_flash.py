@@ -1110,6 +1110,26 @@ def _rng(p, lang, nd=2):
     return ("%s〜%s円" if lang == "ja" else "%s–%s yen") % (_r(p["lo80"], nd), _r(p["hi80"], nd))
 
 
+def hidden_why(L, c, a):
+    """見通しを出していない商品の訳を、出す印の中身（long.show の今日の幅の比）から決める。出す印は「過去の試しで幅が当たっている」かつ「今日の幅が見通しの値の 1/X〜X 倍の中」
+    の時だけ付く（X は show_rule の「1/3〜3倍」）＝出していない訳は2つ: 幅が広すぎる（wide）か、幅は広すぎないのに当たらなかった（miss）。
+    あすと週（1週先）の両方が広すぎる＝wide・両方とも広すぎない＝miss・あすと週で違う・比が読めない＝both（どちらかと書く）。"""
+    s = dig(L, "show", c, a)
+    s = s if isinstance(s, dict) else {}
+    m = re.search(r"1/(\d+(?:\.\d+)?)〜(\d+(?:\.\d+)?)倍", str(L.get("show_rule") or ""))
+    X = float(m.group(2)) if (m and 1.0 < float(m.group(2)) < 100.0) else 3.0
+
+    def wide(lo, hi):
+        return (lo < 1.0 / X or hi > X) if (num_ok(lo) and num_ok(hi)) else None
+    w1 = s.get("ratio_w")[0] if (isinstance(s.get("ratio_w"), list) and s.get("ratio_w")) else None
+    ks = [wide(s.get("ratio_lo"), s.get("ratio_hi")), wide(*w1) if (isinstance(w1, list) and len(w1) == 2) else None]
+    if all(k is True for k in ks):
+        return "wide"
+    if all(k is False for k in ks):
+        return "miss"
+    return "both"
+
+
 def spark(S, w=200, h=44):
     """札の小さな線（直近4週の実際＋これからの幅）。台本が動かなくても見える（頁に書いた SVG）。"""
     hist, weeks, tom = S["hist"], S["weeks"], S["tom"]
@@ -1193,8 +1213,8 @@ def simple_block(d, L, lang, a):
     if lead:
         out.append('<p class="fl-lead">%s</p>' % esc("".join(lead) if J else " ".join(lead)))
         out.append('<p class="fl-leadw">%s</p>' % esc(
-            "理由: 値段は、決まりが変わらない間は前の日の近くに来やすく、上がるか下がるかは過去のデータでは読めないので、いまの水準が続くと見ています（商品ごとの決め方は、下の札に）。" if J else
-            "Why: while the rules stay unchanged, prices tend to stay near the previous day's level, and past data does not tell whether they will rise or fall, so the outlook assumes the current level continues (see each card below for how it is set)."))
+            "理由: 値段は、決まりが変わらない間は前の日の近くに来やすく、上がるか下がるかは過去のデータではほとんど読めないので、いまの水準が続くと見ています（商品ごとの決め方は、下の札に）。" if J else
+            "Why: while the rules stay unchanged, prices tend to stay near the previous day's level, and whether they will rise or fall can hardly be predicted from past data, so the outlook assumes the current level continues (see each card below for how it is set)."))
     else:
         out.append('<p class="fl-lead">%s</p>' % esc(("%sは、いま見通しを出している商品がありません。" % an) if J else "No outlook is shown for %s at the moment." % an))
     # 札
@@ -1225,9 +1245,15 @@ def simple_block(d, L, lang, a):
         except Exception as ex:  # noqa: BLE001
             print("注: 気をつける予定を作れなかった（%s）: %s" % (a, str(ex)[:120]))
     out.append(market_link(a, lang))
-    if hidden:
-        out.append('<p class="md-note">%s</p>' % esc(("%sで見通しを出していない商品: %s（過去の試しで幅が当たらなかったため）" % (an, "・".join(pn(c) for c in hidden))) if J else
-                                                     "Products without an outlook for %s: %s (their ranges did not hold in past tests)." % (an, ", ".join(pn(c) for c in hidden))))
+    if hidden:                                           # 出していない訳は、出す印の中身で分ける（幅が当たらなかった／当たっていても広すぎる）
+        grp = {}
+        for c in hidden:
+            grp.setdefault(hidden_why(L, c, a), []).append(pn(c))
+        wj = {"miss": "過去の試しで幅が当たらなかったため", "wide": "幅が広すぎて役に立たないため", "both": "過去の試しで幅が当たらなかったか、幅が広すぎて役に立たないため"}
+        we = {"miss": "range did not hold in past tests", "wide": "range too wide to be useful", "both": "range did not hold in past tests or is too wide to be useful"}
+        ks = [k for k in ("miss", "wide", "both") if k in grp]
+        out.append('<p class="md-note">%s</p>' % esc(("%sで見通しを出していない商品: %s" % (an, "、".join("%s（%s）" % ("・".join(grp[k]), wj[k]) for k in ks))) if J else
+                                                     "Products without an outlook for %s: %s." % (an, "; ".join("%s (%s)" % (", ".join(grp[k]), we[k]) for k in ks))))
     # 図の置き場（台本が描く）
     slug = "all" if a == NAT else AREA_SLUG[a]
     if shown:
@@ -1399,7 +1425,7 @@ def sched_block(S, lang, slug, outs=True):
 # 「速報にこれからのイベント消えた。発電所の停止とかいろいろ、あれってここでしか取れない。揚水とか、あれ楽しいデータだったのに」
 # 文は決まった型で、数字は入力（latest.json の outlook）のまま（LLM を使わない）。説明に書くのは、考え方の正本（Drive 9_システム/市場の理論/需給調整市場の値段の理論.md）に
 # 「確か」とある事だけ: T3 買う量の変わり目はお知らせの日にそのまま入る／T4 揚水が止まると市場で買う量が増える（中部・関西）／T5 三次②の買う量は天気と予備率で動く／
-# T9 席の量はエリアごとの上限として効く／T12 値段は前の日の近くに来やすく、上がるか下がるかは読めない／T15 休日は安い（三次②）／T16 天気は卸を通って火力と揚水の札に届く。
+# T9 席の量はエリアごとの上限として効く／T12 値段は前の日の近くに来やすく、上がるか下がるかはほとんど読めない／T15 休日は安い（三次②）／T16 天気は卸を通って火力と揚水の札に届く。
 # これから先の値段の言い切り・上がる下がるの予想・助言・1か所の収益・会社の善し悪しは書かない。出していない商品の理由は書かない。
 BASE_JA = {"level1": "前の日の値", "level3": "直近3日の平均", "level7": "直近7日の平均", "med7": "直近7日の真ん中の値", "mean14": "直近14日の平均",
            "med14": "直近14日の真ん中の値", "ew7": "前の日を重く見た直近7日の平均"}

@@ -429,6 +429,11 @@ def why_tests(x, lang, html, o, J_):
     assert ("全国で1基・合わせて300MWあります" if J else "1 units, 300 MW in total across Japan") in nwn, "全国は数と合計（期間の外の停止は数えない）"
     assert "揚水" not in tk.split('class="fl-wn"')[1].split("</div>")[0] if J else "pumped" not in tk.split('class="fl-wn"')[1].split("</div>")[0], "揚水の停止の無い管区には書かない"
     assert sk.count('class="fl-why"') == 6, "出していない商品の理由は書かない"
+    assert ("上がるか下がるかは過去のデータではほとんど読めないので" if J else "whether they will rise or fall can hardly be predicted from past data") in htmllib.unescape(nat), "考え方の正本（T12）の言い方"
+    assert ("過去のデータでは読めない" not in o) and ("does not tell whether" not in o)
+    # 出していない商品の訳（出す印の中身で分ける）: 比が読めない＝どちらかと書く
+    assert ("四国で見通しを出していない商品: 一次調整力（オフライン枠）（過去の試しで幅が当たらなかったか、幅が広すぎて役に立たないため）" if J else
+            "Products without an outlook for Shikoku: Primary reserve (offline category) (range did not hold in past tests or is too wide to be useful).") in htmllib.unescape(sk)
     vt = htmllib.unescape(visible_text(o)).replace("whether they will rise or fall", "")   # 「上がるか下がるかは読めない」は言い切りでない
     for bad in ("上がる見込み", "下がる見込み", "値上がり", "値下がり", "精度が高い", "海外の理論", "おすすめ", "will rise", "will fall", "highly accurate", "we recommend"):
         assert bad not in vt, bad                                                  # 先の値段の言い切り・助言・精度の自慢を書かない
@@ -525,6 +530,21 @@ def material_tests(d):
     y["outlook"]["track"] = {"n": 98, "h1": {"days": 14, "by_code": {"1-0": [14, 12], "1-1": [14, 10]}}}
     assert "14日分・幅に入った割合 86%" in b.render(y, "ja", "2026-11-24", "2026-11", allf)[0], "頁に出していない商品は成績に数えない"
     assert "Results of the outlooks actually published: 14 days, 86% inside the range" in b.render(y, "en", "2026-11-24", "2026-11", allf)[0]
+    # 見通しを出していない商品の訳: 今日の幅の比（long.show）で分ける。あすも週も広すぎる＝広すぎる／どちらも広すぎない＝当たらなかった／違う＝どちらか
+    sh0 = with_simple(d)["outlook"]["long"]["show"]
+    off = lambda **kw: dict({"tomorrow": False, "weeks": 0, "n_tomorrow": 160, "cover_tomorrow": 0.8, "n_indep_w1": 23, "cover_w1": 0.8}, **kw)  # noqa: E731
+    sh = dict(sh0, **{"3-2": dict(sh0["3-2"], 東京=off(ratio_lo=0.18, ratio_hi=7.8, ratio_w=[[0.44, 8.7]])),          # あすも週も広すぎる（幅は当たっている）
+                      "1-1": dict(sh0["1-1"], 東京=off(cover_tomorrow=0.66, ratio_lo=0.84, ratio_hi=1.16, ratio_w=[[0.76, 1.45]])),   # 広すぎないのに出ない＝当たらなかった
+                      "2-1": dict(sh0["2-1"], 東京=off(ratio_lo=0.5, ratio_hi=1.9, ratio_w=[[0.3, 3.4]]))})           # あすは当たらず・週は広すぎる
+    y = with_simple(d, show=sh)
+    for lang, want in (("ja", "東京で見通しを出していない商品: 一次調整力（オフライン枠）（過去の試しで幅が当たらなかったため）、三次調整力②（幅が広すぎて役に立たないため）、"
+                              "二次調整力①（過去の試しで幅が当たらなかったか、幅が広すぎて役に立たないため）"),
+                       ("en", "Products without an outlook for Tokyo: Primary reserve (offline category) (range did not hold in past tests); Tertiary reserve 2 (range too wide to be useful); "
+                              "Secondary reserve 1 (range did not hold in past tests or is too wide to be useful).")):
+        h = htmllib.unescape(b.render(y, lang, "2026-11-24", "2026-11", allf)[0])
+        assert want in h, lang
+    y["outlook"]["long"]["show_rule"] = "あす＝…今日の幅が見通しの値の1/10〜10倍の中／週＝…"                       # 幅の線が替わったら、束の決まり（show_rule）の数で読む
+    assert "東京で見通しを出していない商品: 一次調整力（オフライン枠）・二次調整力①・三次調整力②（過去の試しで幅が当たらなかったため）" in htmllib.unescape(b.render(y, "ja", "2026-11-24", "2026-11", allf)[0])
     # 言い方（表を前提にした古い言い方を、図の頁に合わせる）: 見通しの段がある日は、日ごとの数字は線の図と CSV・月号の説明はどちらの号にも合う言い方
     ja, en = pages["ja"], pages["en"]
     assert "日ごとの数字（1日から・線の図と CSV）" in ja and "資料にそのまま使える表" not in ja and "図と表" not in body(ja) and "図も表も" not in body(ja)
