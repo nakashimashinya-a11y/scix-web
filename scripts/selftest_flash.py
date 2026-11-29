@@ -21,9 +21,7 @@ import build_flash as b  # noqa: E402
 CODES = [("1-0", "一次調整力"), ("1-1", "一次調整力（オフライン枠）"), ("2-1", "二次調整力①"), ("2-2", "二次調整力②"),
          ("3-1", "三次調整力①"), ("3-2", "三次調整力②"), ("4-0", "複合商品")]
 ORDER = ["moves", "e1", "e2", "e3", "e4", "e5", "e6", "eprx", "j1", "j2", "j3", "j4", "j5", "jepx", "daily", "asof"]
-ORDER_O = ORDER[:1] + ["outlook", "drivers", "accuracy"] + ORDER[1:]     # 見通しがある日（「今月の動き3つ」のすぐ後に節A〜C）
-ORDER_L = ORDER[:1] + ["outlook", "outlook-long", "outlook-area", "schedule", "drivers", "accuracy", "accuracy-long"] + ORDER[1:]   # 長い先もある日
-FIGS_L = ["o1", "l1", "l2", "o2", "o3", "o4"]                          # 長い先もある日の見通しの図の並び（頁の順）
+ORDER_S = ["outlook", "schedule"] + ORDER                                # 見通しの段がある日（頁の頭に見通し・決まっている事、そのあと実績）
 SVG = b'<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="100pt" height="50pt" viewBox="0 0 100 50"></svg>\n'
 
 
@@ -140,6 +138,9 @@ def check_page(html, lang, d, order=None, ofigs=()):
     hero = html.split('class="fl-asof"')[1].split("</div></section>")[0]
     assert hero.index("EPRX") < hero.index("JEPX"), "データの時点は需給調整市場が先"
     daily = html.split('id="daily"')[1].split("</section>")[0]
+    if "<table" not in daily:                         # 見通しの段がある日は、日ごとの数字は線の図（表にしない）
+        assert daily.count('class="fl-act"') == 6, "日ごとの線の図"
+        return
     n_rows = daily.count("<tr>") - 1
     want = len(set(x["date"] for x in d["eprx"]["daily"]) | set(x["date"] for x in d["jepx"]["daily"] if x["date"] >= d["jepx"]["mtd"]["from"]))
     assert n_rows == want, (n_rows, want)
@@ -238,116 +239,8 @@ def main():
         os.remove(os.path.join(t, "figs", "en", "j5.svg"))
         got, why = b.load_figs(d, os.path.join(t, "figs"))
         assert got == {} and "j5" in why, why
-    outlook_tests(d)
-    long_tests(d)
+    simple_tests(d)
     print("ok")
-
-
-def outlook_tests(d):
-    """見通しの節（2026-11-29 中島「過去の関連するデータをもとに将来の予測データも含めて提供したら」）。無い日は今までどおり（上の試験）、ある日は節A〜C と図4枚。"""
-    body = lambda h: h.split("<body")[1]  # noqa: E731
-    kroot = tempfile.mkdtemp()                         # ナレッジの頁がある場合（リンクを出す）。無い場合は下で試す
-    for pg in ("", "-daily", "-quantity", "-bids"):
-        for pre in ("", "en/"):
-            os.makedirs(os.path.join(kroot, pre or "."), exist_ok=True)
-            open(os.path.join(kroot, pre + "column-balancing-stats%s.html" % pg), "w").close()
-    b.KN_ROOT = kroot
-    x = with_outlook(d)
-    for lang in ("ja", "en"):
-        html, _, _, core = b.render(x, lang, "2026-11-24", "2026-11", figs(b.OFIG_NAMES))
-        check_page(html, lang, x, ORDER_O, b.OFIG_NAMES)
-        assert "None" not in body(html) and "nan" not in body(html).lower().replace("finance", ""), lang
-        assert not b.safety([core]) and not b.safety([core], b.brp.FORBIDDEN_EN if lang == "en" else None), b.safety([core])
-        assert (b.DISCLAIM if lang == "ja" else b.esc(b.DISCLAIM_EN)) in html, "断りの文"
-        assert ("/research/flash/" if lang == "ja" else "/en/research/flash/") + b.OUTLOOK_CSV in html, "見通しの CSV"
-        assert "売主" not in html, "禁止語に当たる予定の行は出さない"
-        a = html.split('id="outlook"')[1].split("</section>")[0]
-        assert a.count("<tr>") == 1 + 7 + 1 + 7, "商品ごとの表（7行）とエリアの表（7行）"
-        assert ("/column-balancing-stats" if lang == "ja" else "/en/column-balancing-stats") in a, "ナレッジへのリンク"
-        c = html.split('id="accuracy"')[1].split("</section>")[0]
-        assert ("英語の名前がまだ無い材料" not in c) and ("最高気温（全国）" in c if lang == "ja" else "Maximum temperature (national)" in c), "試して効かなかった材料"
-        assert html.index('id="moves"') < html.index('id="outlook"') < html.index('id="drivers"') < html.index('id="accuracy"') < html.index('id="e1"')
-        assert ('見通し: ' if lang == "ja" else "Outlook: calculated") in html.split('class="fl-asof"')[1].split("</div></section>")[0], "データの時点に見通しの材料の時点"
-    ja = b.render(x, "ja", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
-    assert "売主の都合" not in ja, "禁止語に当たる予定の行は出さない"
-    assert "#bidders" in ja and "#sellers" not in ja and "/en/column-balancing-stats-bids#bidders" in b.render(x, "en", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
-    assert "このすぐ下に、これから7日間の見通し" in ja.split('class="hero"')[1].split("</section>")[0], "頭の文"
-    assert "このすぐ下に" not in b.render(d, "ja", "2026-11-24", "2026-11", figs())[0]
-    assert "席がいっぱいだったコマの割合" in ja and "押されがち" not in ja and "約3分の1" not in ja and "約6割小さく" in ja
-    assert ja.count('class="fl-obox"') == 4 and "横にスクロールできます" in ja, "見通しの図だけ横にずらせる"
-    assert "やり直して" not in ja.split('id="accuracy"')[1].split("</section>")[0]
-    # ナレッジの頁が無い間はリンクを出さない（日本語と英語は別々に見る）
-    os.remove(os.path.join(kroot, "en", "column-balancing-stats-bids.html"))
-    en_ = b.render(x, "en", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
-    assert "column-balancing-stats-bids" not in en_ and "/en/column-balancing-stats-daily#persist" in en_ and "column-balancing-stats-bids#bidders" in b.render(x, "ja", "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
-    b.KN_ROOT = os.path.join(kroot, "none")
-    for lang in ("ja", "en"):
-        h = b.render(x, lang, "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
-        assert "column-balancing-stats" not in h and "ナレッジ" not in h.split('id="outlook"')[1].split('id="e1"')[0] and "(knowledge)" not in h, lang
-        check_page(h, lang, x, ORDER_O, b.OFIG_NAMES)
-    b.KN_ROOT = kroot
-    # 見通しの計算が足す鍵: skill.kind＝replay・method.band_note・tested[].label_en
-    y = copy.deepcopy(x)
-    for c in y["outlook"]["daily"]:
-        y["outlook"]["daily"][c]["skill"]["kind"] = "replay"
-    y["outlook"]["daily"]["3-2"]["method"]["band_note"] = "跳ねる日が多く、幅に入らない日が多い"
-    y["outlook"]["tested"][-1]["label_en"] = "A factor named by the outlook"
-    for lang in ("ja", "en"):
-        h = b.render(y, lang, "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
-        c = h.split('id="accuracy"')[1].split("</section>")[0]
-        assert ("やり直して" if lang == "ja" else "also redone") in c, "式の選びもその日の物"
-        a_ = h.split('id="outlook"')[1].split("</section>")[0]
-        assert ("跳ねる日が多く" if lang == "ja" else "less reliable") in a_, "幅の注"
-        assert ("英語の名前がまだ無い材料" if lang == "ja" else "A factor named by the outlook") in c, "label_en があれば出す"
-    assert "#outlook" not in b.render(d, "ja", "2026-11-24", "2026-11", figs())[0], "見通しの無い頁は今のまま（CSS も足さない）"
-    # 図が欠けた・材料が古い日: 図の段・材料の段を出さず、1文だけ
-    x2 = with_outlook(d, weather=False, outages=False)
-    for lang in ("ja", "en"):
-        html = b.render(x2, lang, "2026-11-24", "2026-11", figs(["o1", "o4"]))[0]
-        check_page(html, lang, x2, ORDER_O, ["o1", "o4"])
-        dr = html.split('id="drivers"')[1].split("</section>")[0]
-        assert dr.count("取得できなかったため" if lang == "ja" else "could not be fetched") == 2, "天気と停止の段は1文だけ"
-    # 今日の物でない・ok でない見通しは出さない（頁は今のまま）
-    for bad in ({"made_on": "2026-11-23"}, {"ok": False}):
-        y = with_outlook(d)
-        y["outlook"].update(bad)
-        for lang in ("ja", "en"):
-            html = b.render(y, lang, "2026-11-24", "2026-11", figs(b.OFIG_NAMES))[0]
-            check_page(html, lang, y)
-    # 頁の日付が前のままの日（数字が同じ）でも、数字を作った日の見通しは出す
-    z = dict(with_outlook(d), made_on="2026-11-23", _made_on="2026-11-24")
-    check_page(b.render(z, "ja", "2026-11-23", "2026-11", figs(b.OFIG_NAMES))[0], "ja", z, ORDER_O, b.OFIG_NAMES)
-    # CSV
-    csv = b.outlook_csv(x, "ja").decode("utf-8")
-    assert csv.count("\r\n") == 1 + 7 * 7 + 1 and ",一次調整力," in csv and ",一次調整力（オフライン枠）," in csv and "None" not in csv
-    old = make_outlook(x["made_on"])                    # 前の日の outlook.json の古い呼び名（names）が来ても、CSV は新しい呼び名
-    old["names"] = dict(old["names"], **{"1-0": "一次調整力（オンライン）", "1-1": "一次調整力（オフライン）"})
-    assert "（オンライン）" not in b.outlook_csv(dict(x, outlook=old), "ja").decode("utf-8")
-    assert b.outlook_csv(d, "en").decode("utf-8").count("\r\n") == 2, "見通しの無い日は見出しと注だけ"
-    # 入力の検査: schema 2 を読む・見通しが古ければ外して焼く・見通しの図は両方の言葉がそろった物だけ
-    with tempfile.TemporaryDirectory() as t:
-        p = os.path.join(t, "latest.json")
-        json.dump(x, open(p, "w", encoding="utf-8"), ensure_ascii=False)
-        got, why = b.load(p)
-        assert got and b.outlook_of(got), why
-        y = copy.deepcopy(x)
-        y["outlook"]["made_on"] = "2026-11-01"
-        json.dump(y, open(p, "w", encoding="utf-8"), ensure_ascii=False)
-        got, why = b.load(p)
-        assert got and got["outlook"] is None, why
-        for lang in ("ja", "en"):
-            os.makedirs(os.path.join(t, "figs", lang))
-            for n in list(b.FIG_NAMES) + list(b.OFIG_NAMES):
-                if not (lang == "en" and n == "o2"):
-                    open(os.path.join(t, "figs", lang, n + ".svg"), "wb").write(SVG)
-        json.dump(x["figs"]["for"], open(os.path.join(t, "figs", "made_for.json"), "w"))
-        got, why = b.load_figs(x, os.path.join(t, "figs"))
-        assert len(got) == 22 + 6 and ("ja", "o2") not in got and not why, (len(got), why)
-        got, why = b.load_figs(d, os.path.join(t, "figs"))
-        assert len(got) == 22, "見通しの無い日は今までの22枚だけ"
-    shutil.rmtree(kroot, ignore_errors=True)
-    b.KN_ROOT = b.ROOT
-
 
 
 def make_long(made_on="2026-11-24"):
@@ -380,56 +273,92 @@ def make_long(made_on="2026-11-24"):
             "req_basis": {c: "level" for c, _ in CODES}, "basis": {}, "past_weeks": {}}
 
 
-def long_tests(d):
-    """長い先・エリアごと（2026-11-29 中島「エリアごと、商品ごとにもっと長く出せるよね」）。無い日は今のまま（上の試験）、ある日は4節と図2枚。"""
-    body = lambda h: h.split("<body")[1]  # noqa: E731
+
+def with_simple(d, show=None):
+    """見通しの段の材料（long.show・area_hist〔始めの日と28日の値〕）つきの入力。"""
     x = with_outlook(d)
-    x["outlook"]["long"] = make_long(x["made_on"])
+    L = make_long(x["made_on"])
+    D = datetime.date.fromisoformat(x["made_on"])
+    L["area_hist"] = {c: {a: {"from": (D - datetime.timedelta(days=27)).isoformat(), "prices": [1.0 + i / 100 for i in range(28)]} for a in b.AREAS9} for c, _ in CODES}
+    L["area_hist"]["1-1"]["四国"] = {"from": (D - datetime.timedelta(days=27)).isoformat(), "prices": [None] * 28}
+    sh = {c: {a: {"tomorrow": True, "weeks": 2, "n_tomorrow": 50, "cover_tomorrow": 0.8, "n_indep_w1": 20, "cover_w1": 0.81} for a in ["全国"] + list(b.AREAS9)} for c, _ in CODES}
+    sh["1-0"]["東京"] = {"tomorrow": True, "weeks": 0, "n_tomorrow": 50, "cover_tomorrow": 0.8}       # あすだけ
+    sh["3-1"]["東京"] = {"tomorrow": False, "weeks": 1, "n_indep_w1": 20, "cover_w1": 0.8}            # 週だけ
+    sh["1-1"]["四国"] = {"tomorrow": False, "weeks": 0}                                                # 出さない
+    L["show"] = show or sh
+    L["weeks"] = L["weeks"][:4]
+    x["outlook"]["long"] = L
     x["figs"]["outlook"] = list(b.OFIG_NAMES) + list(b.LFIG_NAMES)
+    return x
+
+
+def visible_text(h):
+    h = re.sub(r"<script.*?</script>", " ", h, flags=re.S)
+    h = re.sub(r"<style.*?</style>", " ", h, flags=re.S)
+    return re.sub(r"<[^>]+>", " ", h)
+
+
+def simple_tests(d):
+    """見通し（2026-11-29 中島「当たらないことは出さなくていい。もっとスッとみんなが理解できて役立つように」・「見通しは管区事にならないの？」）。"""
+    body = lambda h: h.split("<body")[1]  # noqa: E731
     allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    base = {lang: b.render(d, lang, "2026-11-24", "2026-11", figs())[0] for lang in ("ja", "en")}
+    # 1) 見通しが ok でも、long・show が無い日は実績だけの頁（旗なしの頁と1文字も違わない）
+    for x in (with_outlook(d), dict(with_simple(d), outlook=dict(with_simple(d)["outlook"], long=dict(with_simple(d)["outlook"]["long"], show={})))):
+        for lang in ("ja", "en"):
+            assert b.render(x, lang, "2026-11-24", "2026-11", allf)[0] == base[lang], "show が無い日は今の頁と同じ"
+    # 2) 見通しの段
+    x = with_simple(d)
     for lang in ("ja", "en"):
+        J = lang == "ja"
         html, _, _, core = b.render(x, lang, "2026-11-24", "2026-11", allf)
-        check_page(html, lang, x, ORDER_L, FIGS_L)
-        assert "None" not in body(html) and "nan" not in body(html).lower().replace("finance", "") and "\x00" not in html, lang
-        assert not b.safety([core]) and not b.safety([core], b.brp.FORBIDDEN_EN if lang == "en" else None), lang
-        a = html.split('id="outlook-long"')[1].split("</section>")[0]
-        assert a.count("※") >= 6 * 7, "目安の印"
-        assert (b.DISCLAIM if lang == "ja" else b.esc(b.DISCLAIM_EN)) in a
-        ar = html.split('id="outlook-area"')[1].split("</section>")[0]
-        assert ar.count("<details") == 7 and ar.count("<details class=\"fl-det\" open>") == 2 and "—" in ar, "折りたたみと欠け"
-        row = re.search(r"<tr><th scope=\"row\">%s</th>(.*?)</tr>" % re.escape(b.AREA_EN["東京"] if lang == "en" else "東京"), ar).group(1)
-        marks = [("※" in td) for td in re.findall(r"<td>(.*?)</td>", row)]
-        assert marks == [False, False, True, True, True, True, True], marks     # 幅が目安の長さ（9エリアまとめの band_is・月は全部）に※
-        c = html.split('id="accuracy-long"')[1].split("</section>")[0]
-        assert ("まだ3つ・2つしか無く" if lang == "ja" else "only 3 and 2 non-overlapping") in c and "0.00" not in c, "月の数が足りない所"
-        assert ("73%" in c) and ("62%" in c), "外れの出どころ"
+        check_page(html, lang, x, ORDER_S)
+        assert "None" not in body(html) and "nan" not in body(html).lower().replace("finance", ""), lang
+        assert not b.safety([core]) and not b.safety([core], b.brp.FORBIDDEN_EN if lang == "en" else None), (b.safety([core]), lang)
+        o = html.split('id="outlook"')[1].split('id="moves"')[0]
+        vt = visible_text(o)
+        for bad in ("目安", "※", "80%", "50%", "真ん中", "土台", "翌月", "3か月先", "5週先", "rough guide", "Next month"):
+            assert bad not in vt, bad                                              # 当たらない物・専門の語を出さない
+        assert 'id="accuracy"' in o and 'id="drivers"' in o and 'id="area-pick"' in o, "ナレッジから結んでいる印を残す"
+        assert o.count('<details class="fl-ad"') == 18 and o.count('class="fl-nat"') == 2, "全国＋9管区（見通しと決まっている事）"
+        tk = o[o.index('<details class="fl-ad" data-area="tokyo"'):].split("</details>")[0]
+        c10 = tk[tk.index('<div class="n">%s</div>' % b.esc(b.PROD_JA["1-0"] if J else b.PROD_EN["1-0"])):].split("</svg>")[0]
+        assert ("あす" if J else "Tomorrow") in c10 and ("これから1週間" if J else "Next week") not in c10, "東京の一次調整力はあすだけ"
+        c31 = tk[tk.index('<div class="n">%s</div>' % b.esc(b.PROD_JA["3-1"] if J else b.PROD_EN["3-1"])):].split("</svg>")[0]
+        assert ("あす" if J else "Tomorrow") not in c31 and ("これから1週間" if J else "Next week") in c31, "東京の三次①は週だけ"
+        sk = o[o.index('<details class="fl-ad" data-area="shikoku"'):].split("</details>")[0]
+        assert sk.count('<div class="fl-card">') == 6 and ("見通しを出していない商品" if J else "Products without an outlook") in sk, "出さない商品は札を出さず1行だけ"
+        assert 'href="https://dealroom.scix.co.jp/catalog/area/tokyo"' in tk if J else 'href="https://dealroom.scix.co.jp/en"' in tk, "管区の売り案件への結び"
+        assert ("1kWの力を30分" if J else "keeping 1 kW available for 30 minutes") in o and o.count("円/kW・30分" if J else "yen/kW per 30 min") <= 4, "単位の説明は1回"
+        J_ = json.loads(re.search(r'<script type="application/json" id="fl-area-data">(.*?)</script>', html, re.S).group(1))
+        assert sorted(J_["areas"]) == sorted(["all"] + list(b.AREA_SLUG.values()))
+        assert J_["areas"]["tokyo"]["1-0"]["w"] == [] and J_["areas"]["tokyo"]["1-0"]["t"][0] == x["outlook"]["long"]["area"]["1-0"]["東京"]["days"][0]["price"]["mid"]
+        assert "1-1" not in J_["areas"]["shikoku"], "出さない商品は図の数字にも入れない"
+        assert "localStorage" in html and "URLSearchParams" in html and "replaceState" in html
+        assert J_["cmp"]["1-0"]["tokyo"] is None and J_["cmp"]["3-1"]["tokyo"] is not None and "1-1" not in J_["cmp"] or J_["cmp"]["1-1"]["shikoku"] is None, "比べる図: 週を出さない管区は空ける"
+        assert '<div class="fl-ach fl-cmp"></div>' in o and o.index("fl-cmp") < o.index('id="accuracy"')
+        assert "<table" not in o, "見通しの段に表は1つも置かない（2026-11-29 中島「表は使わない。全部グラフにして」）"
+        assert "<table" not in body(html).split("<footer")[0], "実績の段の表も図に替える"
+        assert o.count('class="fl-ten"') == 1 and o.count("<circle") >= 10, "10回のうち8回の絵"
+        assert html.count('class="fl-wide fl-act"') == 4 and 'data-k="d-s4"' in html
         sc = html.split('id="schedule"')[1].split("</section>")[0]
-        assert sc.count("<tr>") == 3 + 3, "表の月替わりの2行は1行に・禁止語の行は出さない・種類ごとの表"
-        assert "売主" not in html and "（scheduled）" not in html and "下の一覧" not in html
-        dr = html.split('id="drivers"')[1].split("</section>")[0]
-        assert 'href="#schedule"' in dr, "#drivers の予定は #schedule へ"
-        for n in (b.LONG_CSV, b.NEED_CSV):
-            assert n in html
-    # 今日の物でない long は出さない（見通しの頁は今のまま）
-    y = copy.deepcopy(x)
-    y["outlook"]["long"]["made_on"] = "2026-11-23"
-    h = b.render(y, "ja", "2026-11-24", "2026-11", allf)[0]
-    check_page(h, "ja", y, ORDER_O, b.OFIG_NAMES)
-    assert "outlook-long" not in h and "#outlook-long" not in h
-    # 節が1つ落ちても他は出る（壊れた材料）
-    z = copy.deepcopy(x)
-    z["outlook"]["long"]["skill"] = None
-    h = b.render(z, "ja", "2026-11-24", "2026-11", allf)[0]
-    assert 'id="accuracy-long"' not in h and 'id="outlook-long"' in h and 'id="outlook-area"' in h
-    z["outlook"]["long"]["area"] = "壊れた形"                                  # 例外で落ちる節は、その節だけ出さない
-    h = b.render(z, "en", "2026-11-24", "2026-11", allf)[0]
-    assert 'id="outlook-area"' not in h and 'id="outlook-long"' in h and 'id="schedule"' in h
-    # CSV
-    lc = b.long_csv(x, "ja", "long").decode("utf-8").split("\r\n")
-    assert lc[0].startswith('\ufeff"出典:') and len(lc) == 2 + 7 * (8 + 4 + 9 * (7 + 8 + 4)) + 1, len(lc)
-    assert b.long_csv(x, "en", "acc").decode("utf-8").count("\r\n") == 2 + 7 * 2 * 12
-    assert b.long_csv(x, "ja", "need").decode("utf-8").count("\r\n") == 2 + 2
-    assert b.long_csv(d, "ja", "long").decode("utf-8").count("\r\n") == 2 + 1, "無い日は出どころと見出しと注だけ"
+        assert "売主" not in sc and "<table" not in sc and sc.count('fl-tlc') == 10 and 'fl-nbc' in sc, "決まっている事は年表と棒の図（表にしない）"
+        assert set(J_["sched"]) == set(["all"] + list(b.AREA_SLUG.values())) and J_["sched"]["all"]["need"]["rows"], "決まっている事の図の数字"
+    # 3) CSV は出している物だけ
+    lc = b.simple_csv(x, "ja", "long").decode("utf-8").split("\r\n")
+    want = 0
+    for a in ["全国"] + list(b.AREA_SLUG):
+        for c, _ in CODES:
+            s = b.series(x, x["outlook"]["long"], c, a)
+            want += len(s["days"][:1]) + len(s["weeks"])                           # 日ごとの行はあすだけ（2〜7日先の日ごとの幅は出さない）
+    assert len(lc) == 2 + want + 1, (len(lc), want)
+    assert ",日," not in "\n".join(lc) and ",あす," in "\n".join(lc), "CSV の日ごとの行は「あす」だけ"
+    assert "3か月先" not in "\n".join(lc) and "翌月" not in "\n".join(lc)
+    ac = b.simple_csv(x, "en", "acc").decode("utf-8").count("\r\n")
+    assert ac == 2 + 10 * 7 - 1, ac                                                # 出さない1つ（四国のオフライン枠）を除く
+    oc = b.simple_csv(x, "ja", "outlook").decode("utf-8")
+    assert oc.count("\r\n") == 1 + 7 * 1 + 1, "全国の CSV もあすの行だけ（商品7つ×1日）"
+    assert b.simple_csv(d, "ja", "long").decode("utf-8").count("\r\n") == 3, "見通しの無い日は出どころと見出しと注だけ"
 
 
 if __name__ == "__main__":
