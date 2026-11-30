@@ -2522,6 +2522,8 @@ WHY_CSV = "balancing-area-why.csv"
 WHY_AGO_DIFF = 0.30          # 3か月前の月の平均と、値段がこれ以上（割合）違う時だけ、比べの文を足す
 WHY_DAY_BID = 2.0            # 7日の中で札の量が平均の何倍（か何分の1）違う日を「札が◯MWだった日」に出すか
 WHY_BAR_MAX = 5.0            # 右の棒の目盛り（0〜5倍）
+WHY_CAP_HI = 30              # 上限の近くの札が通ったコマの割合（%・四捨五入した値）がこれ以上＝「上限（◯円）の近くの札が、コマの◯%で通っています」・事実だけの行の札「上限近くも通る」
+WHY_CAP_LO = 5               # これ以下＝「ほとんど通っていません」・事実だけの行の札「上限近くは通らない」（間は割合だけ・札なし）
 WCSS = """
 .fl-why{margin:8px 0 20px;max-width:1000px}
 .fl-why .fl-wpc{margin:6px 0 10px}
@@ -2554,6 +2556,89 @@ WCSS = """
 WHY_KIND_JA = {"tiny": "札がごく少ない", "pick": "安い札から通る", "cheap": "札が多く、ほぼ通る", "short": "札が足りない", "plain": "", "noreq": "買う量ほぼ0", "none": "落札なし"}
 WHY_KIND_EN = {"tiny": "Very few bids", "pick": "Cheapest bids clear", "cheap": "Many bids, nearly all clear", "short": "Bids fall short", "plain": "",
                "noreq": "Almost no own volume", "none": "No awards"}
+WHY_CAPK_JA = {"hi": "上限近くも通る", "lo": "上限近くは通らない"}          # 事実だけ（plain）の行にだけ付ける札
+WHY_CAPK_EN = {"hi": "Near-cap bids clear too", "lo": "Near-cap bids don't clear"}
+
+
+def _wcapv(v):
+    """上限の円（10 → "10"・7.21 → "7.21"）。"""
+    return ("%d" % round(v)) if abs(v - round(v)) < 1e-9 else ("%.2f" % v)
+
+
+def why_cap(W, c, a):
+    """(上限の円, 上限の近くの札が通ったコマの割合 0〜1, 落札のあったコマの数) か None（上限の無い商品・数えられない日・束が古い形）。"""
+    caps = (W.get("basis") or {}).get("caps")
+    x = _wx(W, c, a)
+    if not isinstance(caps, dict) or not num_ok(caps.get(c)) or not x:
+        return None
+    ch, n = x["w7"].get("cap_hit"), x["w7"].get("cap_n")
+    if not num_ok(ch) or not num_ok(n) or n <= 0 or not 0 <= ch <= 1:
+        return None
+    return caps[c], ch, int(n)
+
+
+def why_cap_level(ch):
+    """割合（0〜1）→ "hi"（30%以上）・"lo"（5%以下）・""（間）。四捨五入した % で決める（文の数字と札が食い違わない）。"""
+    pc = round(ch * 100)
+    return "hi" if pc >= WHY_CAP_HI else ("lo" if pc <= WHY_CAP_LO else "")
+
+
+def _wcpct(ch, lang):
+    if 0 < ch < 0.005:
+        return "1%未満" if lang == "ja" else "under 1%"
+    return _wpct(ch) + "%"
+
+
+def why_cap_text(W, c, a, lang):
+    """上限のある商品の、どの型の文にも後ろに足す1文（事実だけ）。出せない時は ""。"""
+    cp = why_cap(W, c, a)
+    if not cp:
+        return ""
+    cap, ch, _ = cp
+    J, lv, pc = lang == "ja", why_cap_level(ch), _wcpct(ch, lang)
+    if lv == "hi":
+        return ("上限（%s円）の近くの札が、コマの%sで通っています。" % (_wcapv(cap), pc)) if J else " Bids near the price cap (%s yen) cleared in %s of slots." % (_wcapv(cap), pc)
+    if lv == "lo" and ch == 0:
+        return "上限の近くの札は、通っていません（コマの0%）。" if J else " Bids near the price cap did not clear (0% of slots)."
+    if lv == "lo":
+        return ("上限の近くの札は、ほとんど通っていません（コマの%s）。" % pc) if J else " Bids near the price cap almost never cleared (%s of slots)." % pc
+    return ("上限の近くの札が通ったコマは%sです。" % pc) if J else " Bids near the price cap cleared in %s of slots." % pc
+
+
+def why_slot(W, c, lang):
+    """札の本数の単位（束の basis.slot_min＝直近7日のその商品の取引の単位）。"""
+    m = ((W.get("basis") or {}).get("slot_min") or {}).get(c)
+    if m == 30:
+        return "30分のコマごとに" if lang == "ja" else "per 30-minute slot"
+    if m == 180:
+        return "3時間の枠ごとに" if lang == "ja" else "per 3-hour block"
+    return "取引の枠ごとに" if lang == "ja" else "per time block"
+
+
+def why_cap_note(W, lang):
+    """数え方の注に足す、上限の近くの札の数え方と、使った上限（束の basis.caps）。出せない日は ""。"""
+    caps = (W.get("basis") or {}).get("caps")
+    if not isinstance(caps, dict) or not caps:
+        return ""
+    J = lang == "ja"
+    grp = {}
+    for c in SIMPLE_ORDER:
+        if num_ok(caps.get(c)):
+            grp.setdefault(caps[c], []).append(PROD_JA[c] if J else PROD_EN[c])
+    if not grp:
+        return ""
+    off = [PROD_JA[c] if J else PROD_EN[c] for c in SIMPLE_ORDER if c != "3-2" and not num_ok(caps.get(c)) and (W.get("by_code") or {}).get(c)]
+    if J:
+        t = "上限の近くの札が通ったコマ＝その管区の最高落札価格が上限の99%以上だったコマの割合（落札のあったコマのうち）。上限は" + "、".join(
+            "%sが%s円" % ("・".join(v), _wcapv(k)) for k, v in sorted(grp.items(), key=lambda kv: -kv[0])) + "で、三次調整力②には上限がありません。"
+        if off:
+            t += "%sは、この割合を出していません。" % "・".join(off)
+        return t
+    t = ("Slots where bids near the price cap cleared = the share of slots (among slots with awards) in which the area's highest winning price was at least 99% of the cap. The cap is " +
+         "; ".join("%s yen for %s" % (_wcapv(k), ", ".join(v)) for k, v in sorted(grp.items(), key=lambda kv: -kv[0])) + "; tertiary reserve 2 has no cap.")
+    if off:
+        t += " This share is not shown for %s." % ", ".join(off)
+    return t
 
 
 def why_of(d):
@@ -2598,6 +2683,13 @@ def why_cheapish(W, c, a):
     return me["w7"]["price"] <= ps[(len(ps) - 1) // 2]
 
 
+def why_ago_ok(x):
+    """3か月前の月の比べを出すか（その月の平均が在り、値段が WHY_AGO_DIFF 以上違う）。"""
+    ag, w = x.get("ago"), x.get("w7") or {}
+    return bool(isinstance(ag, dict) and num_ok(ag.get("price")) and ag["price"] > 0 and num_ok(w.get("price")) and abs(w["price"] / ag["price"] - 1) >= WHY_AGO_DIFF
+                and re.match(r"^\d{4}-\d\d$", ag.get("month") or ""))
+
+
 def why_text(W, c, a, lang):
     """管区の訳の文（直近7日・型ごと）。作れない時は ""。"""
     J = lang == "ja"
@@ -2609,7 +2701,7 @@ def why_text(W, c, a, lang):
     nb = x.get("n_bid")
     nbt = ""
     if num_ok(nb) and nb >= 1:
-        nbt = ("・取引の枠ごとに札%d本ほど" % round(nb)) if J else "; about %d bids per time block" % round(nb)
+        nbt = ("・%s札%d本ほど" % (why_slot(W, c, lang), round(nb))) if J else "; about %d bids %s" % (round(nb), why_slot(W, c, lang))
     t = ""
     if k == "none":
         t = "この7日、この管区の電源の落札はありません。" if J else "No awards to power sources in this area in the last 7 days."
@@ -2630,7 +2722,7 @@ def why_text(W, c, a, lang):
                  " On %s, with %s of bids, it was %s yen." % (md_en(y["date"]), _wmw(y["bid"], lang), f(y["price"]))
     elif k == "pick":
         t = ("売りの札が買う量の%s倍%sあります。安い札から通り、通ったのは札の%s%%です。" % (_wr(r, lang), ("（%s）" % nbt[1:]) if nbt else "", _wpct(aw))) if J else \
-            ("Sell bids are %s times the volume sought%s. The cheapest bids are accepted first; %s%% of the bids were accepted." % (_wr(r, lang), (" (%s)" % nbt[2:]) if nbt else "", _wpct(aw)))
+            ("Sell bids are %s times the volume sought%s. The cheapest clear first; %s%% of bids were accepted." % (_wr(r, lang), (" (%s)" % nbt[2:]) if nbt else "", _wpct(aw)))
     elif k == "cheap":
         t = ("売りの札は買う量の%s倍あり、%s%%が通っています。" % (_wr(r, lang), _wpct(aw))) if J else \
             "Sell bids are %s times the volume sought, and %s%% are accepted." % (_wr(r, lang), _wpct(aw))
@@ -2645,8 +2737,9 @@ def why_text(W, c, a, lang):
     else:
         t = ("売りの札は買う量の%s倍、通ったのは%s%%です。" % (_wr(r, lang), _wpct(aw))) if J else \
             "Sell bids are %s times the volume sought; %s%% were accepted." % (_wr(r, lang), _wpct(aw))
-    ag = x.get("ago") if isinstance(x.get("ago"), dict) else None
-    if ag and num_ok(ag.get("price")) and ag["price"] > 0 and num_ok(w.get("price")) and abs(w["price"] / ag["price"] - 1) >= WHY_AGO_DIFF and re.match(r"^\d{4}-\d\d$", ag.get("month") or ""):
+    t += why_cap_text(W, c, a, lang)                 # 上限の近くの札が通ったコマの割合（型の文の後ろ・3か月前の比べの前）
+    ag = x.get("ago") if why_ago_ok(x) else None
+    if ag:
         m = int(ag["month"][5:7])
         rr = ag.get("ratio")
         t += ("%d月は%s円%sでした。" % (m, f(ag["price"]), ("（札は買う量の%s倍）" % _wr(rr, lang)) if num_ok(rr) else "")) if J else \
@@ -2681,17 +2774,24 @@ def why_today(W, a, lang):
     if k == "short":
         return ("%sは、売りの札が買う量の%s倍で届かず、出した札の%s%%が通った値段です。" % (an, _wr(r, lang), _wpct(aw))) if J else \
                "In %s, sell bids were %s times the volume sought, short of it; the price is that of the %s%% of bids accepted." % (an, _wr(r, lang), _wpct(aw))
+    cp = why_cap(W, "1-0", a)                        # 事実だけの型の管区は、上限の近くの札の割合が決め手になる時だけ（30%以上か5%以下・直近7日）
+    if k == "plain" and cp and why_cap_level(cp[1]):
+        if why_cap_level(cp[1]) == "hi":
+            return ("%sは、直近7日に上限（%s円）の近くの札がコマの%sで通りました。" % (an, _wcapv(cp[0]), _wcpct(cp[1], lang))) if J else \
+                   "In %s, bids near the price cap (%s yen) cleared in %s of slots over the last 7 days." % (an, _wcapv(cp[0]), _wcpct(cp[1], lang))
+        return ("%sは、直近7日に上限の近くの札がほとんど通っていません（コマの%s）。" % (an, _wcpct(cp[1], lang))) if J else \
+               "In %s, bids near the price cap almost never cleared over the last 7 days (%s of slots)." % (an, _wcpct(cp[1], lang))
     return ""
 
 
 def why_rows_html(W, c, lang, sel="all"):
-    """1つの商品の、9管区を値段の高い順に並べた横棒の組（左＝値段、右＝売りの札÷買う量〔濃い＝通った分〕）と訳の文。"""
+    """1つの商品の、9管区を決まった順（北海道→九州。値段で並べ替えない＝2026-11-30 中島「管区の並びが値段で変わると嫌だ。北海道が最初で最後が九州の並びで固定して。全部」）に
+    並べた横棒の組（左＝値段、右＝売りの札÷買う量〔濃い＝通った分〕）と訳の文。"""
     J = lang == "ja"
     by = W["by_code"].get(c) or {}
     xs = [(a, _wx(W, c, a)) for a in AREA_SLUG if _wx(W, c, a)]
     if not xs:
         return ""
-    xs.sort(key=lambda t: -(t[1]["w7"]["price"] if num_ok(t[1]["w7"].get("price")) else -1))
     pmax = max([t[1]["w7"]["price"] for t in xs if num_ok(t[1]["w7"].get("price"))] or [0])
     li = []
     for a, x in xs:
@@ -2711,6 +2811,9 @@ def why_rows_html(W, c, lang, sel="all"):
         else:
             qb, tip = '<b class="g">%s</b>' % esc("買う量ほぼ0" if J else "almost no own volume"), ""
         kn_ = (WHY_KIND_JA if J else WHY_KIND_EN).get(x.get("kind")) or ""
+        cp = why_cap(W, c, a)
+        if x.get("kind") == "plain" and cp and why_cap_level(cp[1]):
+            kn_ = (WHY_CAPK_JA if J else WHY_CAPK_EN)[why_cap_level(cp[1])]
         t = why_text(W, c, a, lang)
         slug = AREA_SLUG[a]
         li.append('<li class="fl-wr%s" data-area="%s" role="button" tabindex="0"%s><span class="a">%s</span><span class="fl-wb fl-wp">%s</span><span class="fl-wb fl-wq">%s</span>%s</li>' % (
@@ -2734,13 +2837,16 @@ def why_block(d, lang):
         return ""
     per = ("%s〜%s（%d日）" % (md_ja(b["from"]), md_ja(b["to"]), b.get("days") or 0)) if J else "%s–%s (%d days)" % (md_en(b["from"]), md_en(b["to"]), b.get("days") or 0)
     p = ['<h3 id="why">%s <small>%s</small></h3>' % (esc("なぜ高い・なぜ安い｜売りの札と買う量（直近7日）" if J else "Why high, why low | sell bids and volume sought (last 7 days)"), esc(per))]
-    p.append("<p>%s</p>" % esc(
-        "同じ商品でも、管区で値段が違います。売りの札は、電源を持つ人が「この量をこの値段で」と出す申し込み、買う量は、その管区の送配電会社が買う量です。ここの値段は、その管区に電源がある札のうち、通った札の平均です。"
-        "札が買う量に届かない管区では、出した札がほぼそのまま通るので、値段は売り手の値付けしだいです。札が買う量より多く、一部しか通らない管区では、安い札から先に通ります。" if J else
-        "The same product can carry very different prices by area. A sell bid is an offer from a power source owner of a volume at a price; the volume sought is what the area's grid operator buys. "
-        "The price here is the average of the accepted bids from power sources in that area. "
-        "Where bids fall short of the volume sought, almost every bid offered is accepted, so the price depends on how bidders priced them. "
-        "Where bids exceed the volume sought and only some are accepted, the cheapest are accepted first."))
+    intro = ("同じ商品でも、管区で値段が違います。売りの札は、電源を持つ人が「この量をこの値段で」と出す申し込み、買う量は、その管区の送配電会社が買う量です。ここの値段は、その管区に電源がある札のうち、通った札の平均です。"
+             "札が買う量に届かない管区では、出した札がほぼそのまま通るので、値段は売り手の値付けしだいです。札が買う量より多く、一部しか通らない管区では、安い札から先に通ります。" if J else
+             "The same product can carry very different prices by area. A sell bid is an offer from a power source owner of a volume at a price; the volume sought is what the area's grid operator buys. "
+             "The price here is the average of the accepted bids from power sources in that area. "
+             "Where bids fall short of the volume sought, almost every bid offered is accepted, so the price depends on how bidders priced them. "
+             "Where bids exceed the volume sought and only some are accepted, the cheapest are accepted first.")
+    if (b.get("caps") or {}) and any(why_cap(W, c, a) for c in codes for a in AREA_SLUG):     # 上限の近くの札の割合を出せる日だけ
+        intro += "同じ管区でも、高い札（上限の近く）がどれだけ通っているかで平均が変わります。" if J else \
+                 " Even within one area, the average shifts with how often high bids (near the price cap) are accepted."
+    p.append("<p>%s</p>" % esc(intro))
     p.append('<div class="fl-why%s">' % ("" if J else " fl-en"))
     p.append('<div class="fl-pc fl-wpc" role="group" aria-label="%s">%s</div>' % (esc("商品" if J else "Product"), "".join(
         '<button type="button" data-code="%s" aria-pressed="%s">%s</button>' % (c, "true" if c == "1-0" else "false", esc(SHORTP_JA[c] if J else SHORTP_EN[c])) for c in codes)))
@@ -2753,12 +2859,12 @@ def why_block(d, lang):
         "数え方: 売りの札＝その管区に電源がある札の応札量（1コマあたりの平均）／買う量＝その管区の送配電の募集量／通った割合＝落札量÷応札量／値段＝通った札の平均（落札量で重み）／"
         "幅＝落札のあったコマの平均落札価格の10%点〜90%点。一次調整力・二次調整力①・二次調整力②・三次調整力①の札と落札には、複合商品の札が入ります（だから通った分が買う量を超えることがあります）。"
         "需給調整市場は管区をまたいで買うので、札が足りない管区の不足分は、連系線の枠の中で、ほかの管区の札から入ることがあります。"
-        "出典: 需給調整市場の取引結果（速報値）から サイエンスエックス株式会社が集計。" if J else
+        "{cap}出典: 需給調整市場の取引結果（速報値）から サイエンスエックス株式会社が集計。" if J else
         "How it is counted: sell bids = bid volume from power sources in the area (average per slot); volume sought = the procurement volume of the area's grid operator; "
         "share accepted = awarded ÷ bid volume; price = average of accepted bids (weighted by awarded volume); range = 10th–90th percentile of slot average winning prices. "
         "Bids and awards for primary reserve, secondary reserve 1 and 2 and tertiary reserve 1 include composite-product bids (so the accepted amount can exceed the volume sought). "
         "The balancing market buys across areas, so a shortfall in one area can be met by bids from other areas, within interconnection limits. "
-        "Source: balancing market trading results (preliminary), aggregated by Science X Inc."), base, WHY_CSV, esc("数字の CSV" if J else "CSV")))
+        "{cap}Source: balancing market trading results (preliminary), aggregated by Science X Inc.").replace("{cap}", esc(why_cap_note(W, lang) + ("" if J else " ")) if why_cap_note(W, lang) else ""), base, WHY_CSV, esc("数字の CSV" if J else "CSV")))
     p.append(colcards(lang, ["area"], head=("管区で値段が違う訳を、コラムで" if J else "Why prices differ by area, in the column")))
     return "\n".join(p)
 
@@ -2767,9 +2873,11 @@ def why_csv(d, lang):
     """管区ごとの値段の訳の数字（7商品×9管区・直近7日と最新の1日）。無い日は見出しと注だけ。"""
     J = lang == "ja"
     head = (["商品", "管区", "期間の始め", "期間の終わり", "日数", "平均落札価格（円/kW・30分）", "応札量（MW・1コマ平均）", "募集量（MW・1コマ平均）", "落札量（MW・1コマ平均）",
-             "応札量÷募集量（倍）", "落札量÷応札量", "コマの平均落札価格の10%点", "90%点", "1コマの応札件数", "最新の日", "最新の日の平均落札価格", "最新の日の応札量÷募集量", "型"] if J else
+             "応札量÷募集量（倍）", "落札量÷応札量", "コマの平均落札価格の10%点", "90%点", "1コマの応札件数", "最新の日", "最新の日の平均落札価格", "最新の日の応札量÷募集量", "型",
+             "上限（円/kW・30分）", "上限の近くの札が通ったコマの割合", "落札のあったコマの数"] if J else
             ["product", "area", "from", "to", "days", "avg_price_yen_per_kw_30min", "bid_mw_per_slot", "procurement_mw_per_slot", "awarded_mw_per_slot",
-             "bid_to_procurement", "awarded_to_bid", "slot_avg_price_p10", "slot_avg_price_p90", "bids_per_slot", "latest_day", "latest_avg_price", "latest_bid_to_procurement", "kind"])
+             "bid_to_procurement", "awarded_to_bid", "slot_avg_price_p10", "slot_avg_price_p90", "bids_per_slot", "latest_day", "latest_avg_price", "latest_bid_to_procurement", "kind",
+             "price_cap", "share_of_slots_near_cap", "slots_with_awards"])
     out = [",".join(head)]
     W = why_of(d)
     if W:
@@ -2780,11 +2888,13 @@ def why_csv(d, lang):
                 if not x:
                     continue
                 w, la = x["w7"], x.get("latest") or {}
+                cp = why_cap(W, c, a)
                 bd = w.get("band") if isinstance(w.get("band"), dict) else {}
                 g = lambda v, nd=2: (f(v, nd) if num_ok(v) else "").replace(",", "").replace("—", "")  # noqa: E731
                 out.append(",".join([PROD_JA.get(c, c) if J else PROD_EN.get(c, c), a if J else AREA_EN[a], b["from"], b["to"], str(w.get("days") or ""),
                                      g(w.get("price")), g(w.get("bid"), 1), g(w.get("req"), 1), g(w.get("won"), 1), g(w.get("ratio")), g(w.get("award"), 3),
-                                     g(bd.get("p10")), g(bd.get("p90")), g(x.get("n_bid"), 1), la.get("date") or "", g(la.get("price")), g(la.get("ratio")), x.get("kind") or ""]))
+                                     g(bd.get("p10")), g(bd.get("p90")), g(x.get("n_bid"), 1), la.get("date") or "", g(la.get("price")), g(la.get("ratio")), x.get("kind") or "",
+                                     g(cp[0]) if cp else "", g(cp[1], 3) if cp else "", str(cp[2]) if cp else ""]))
     src = ("出典: 需給調整市場の取引結果（速報値）から サイエンスエックス株式会社が集計（%s%s#why）。複合商品の札を含む商品があります" % (BASE, PATH)) if J else \
           ("Source: balancing market trading results (preliminary), aggregated by Science X Inc. (%s%s#why). Some products include composite-product bids" % (BASE, PATH_EN))
     out.append('"%s"' % src)
