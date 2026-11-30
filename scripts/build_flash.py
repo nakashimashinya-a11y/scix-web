@@ -3017,6 +3017,9 @@ def why_block(d, lang, bars=True):
                                           "(weighted by awarded volume; the monthly prices quoted in the notes use it), so the figures can differ even for the same 7 days. ")),
         base, WHY_CSV, esc("数字の CSV" if J else "CSV")))
     p.append(colcards(lang, ["area"], head=("管区で値段が違う訳を、コラムで" if J else "Why prices differ by area, in the column")))
+    sn = dig(W, "events", "source_note", lang)        # 出来事の理由の出どころの一覧（束に在る時だけ。文は束の側＝事実の表が持つ）
+    if isinstance(sn, str) and sn.strip():
+        p.append('<p class="md-note">%s</p>' % esc(sn.strip()))
     return "\n".join(p)
 
 

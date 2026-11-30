@@ -1121,6 +1121,14 @@ def area_why_events_tests(d):
         full = htmllib.escape(b.why_text(y["eprx"]["why"], "1-0", "関西", lang, full=True), quote=False)
         assert full in base[lang] and base[lang].count(full) == 1, lang              # 全部の理由は、選んだ管区のくわしい札に1回だけ
     assert "数字で見ると、" in base["ja"] and " In numbers: " in base["en"]
+    # 理由の出どころの一覧（束の eprx.why.events.source_note）は、訳の段の注に出す。束に無ければ出さない
+    assert "管区ごとの理由の出どころ" not in base["ja"]
+    ys = copy.deepcopy(y)
+    ys["eprx"]["why"]["events"] = {"source_note": {"ja": "管区ごとの理由の出どころ: 試験の出どころ。", "en": "Sources for the area notes: test sources."}}
+    for lang, want in (("ja", "管区ごとの理由の出どころ: 試験の出どころ。"), ("en", "Sources for the area notes: test sources.")):
+        hs = b.render(ys, lang, "2026-11-24", "2026-11", allf)[0]
+        check_page(hs, lang, ys, ORDER_S)
+        assert hs.count('<p class="md-note">%s</p>' % want) == 1, lang
     # 見通しの札: 束に あす・これから1週間 の理由が在れば、札の理由の頭に出す。全国共通の理由は全国の札だけ・同じ種類は1回・表の替わりは繰り返さない
     o = y["outlook"]
     wk = (datetime.date.fromisoformat(o["made_on"]) + datetime.timedelta(days=5)).isoformat()
