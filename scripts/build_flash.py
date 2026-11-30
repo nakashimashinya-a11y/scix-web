@@ -2982,12 +2982,12 @@ def cmp_same_note(d, lang, hm):
     if not same:
         return ""
     if J:
-        return ('見通しの真ん中の値は、いまの水準をもとに置いています（水準の取り方と足し引きは商品ごとに違い、「<a href="#accuracy">見通しの決め方と確かさ</a>」に並べています）。'
-                '%sは、水準に直近7日の平均を使うので、棒の下の「7日」と「あす」がほぼ同じ数字になります（見通しで加わるのは、幅＝過去の試しで実際の値が入った範囲です）。') % esc("・".join(same))
+        return ('%sは、棒の下の「7日」と「あす」がほぼ同じ数字です。見通しの真ん中の値を、直近7日の平均から置いているためです'
+                '（水準の取り方と足し引きは商品ごとに違い、「<a href="#accuracy">見通しの決め方と確かさ</a>」に並べています）。見通しで加わるのは、幅（過去の試しで実際の値が入った範囲）です。') % esc("・".join(same))
     names = same[0] if len(same) == 1 else (", ".join(same[:-1]) + " and " + same[-1])
-    return (' The outlook\'s central value is based on the recent level (how that level is taken, and any adjustments, differ by product; see <a href="#accuracy">How the outlook is made, and how often it holds</a>). '
-            '%s use%s the average of the last 7 days as that level, so the 7d and D+1 figures under each area are almost the same (what the outlook adds there is the range, i.e. where actual values fell in past tests).') % (
-                esc(names), "s" if len(same) == 1 else "")
+    return ('For %s, the 7d and D+1 figures under each area are almost the same. That is because the outlook\'s central value is set from the average of the last 7 days '
+            '(how the level is taken, and any adjustments, differ by product; see <a href="#accuracy">How the outlook is made, and how often it holds</a>). '
+            'What the outlook adds is the range (where actual values fell in past tests).') % esc(names)
 
 
 def cmp_legend(lang, labs, ratio, has_t=True, has_w=True):
@@ -3105,11 +3105,14 @@ def sec_outlook(d, lang, L, F, data):
                 "Hover over or tap an area to see its figures. The area and product you tap also show under “Why high, why low”, “Trend and outlook by area” and “The chosen area in detail” below."),
             esc("この段の図は、頁の台本（JavaScript）が描きます。数字は下の CSV にあります。" if J else "The charts in this section are drawn by a script. The figures are in the CSV files below.")))
         # 読み方のこつは図の下（毎日見る人が、見出しと凡例のすぐ後で図に着けるように。初めての人は、図を見てから読む）
-        p.append('<p class="fl-sub">%s%s</p>' % (esc(
+        p.append('<p class="fl-sub">%s</p>' % esc(
             ("管区は、どの図も北海道から九州の同じ順です。棒（7日の平均）と横線（最新の1日）が離れている管区は、最新の1日が、この7日の平均から離れている管区です（7日のあいだに値が動いています）。" +
              ("下の段の棒が点線（1倍）より低い管区は、売りの札が買う量に届いていません。" if wq else "")) if J else
             ("Areas run in the same order, Hokkaido to Kyushu, in every panel. Where the bar (7-day average) and the line (latest day) are far apart, the latest day is away from the 7-day average (prices moved within those 7 days)." +
-             (" In the lower part, a bar below the dotted 1× line means sell bids fall short of the volume sought." if wq else ""))), cmp_same_note(d, lang, hm)))
+             (" In the lower part, a bar below the dotted 1× line means sell bids fall short of the volume sought." if wq else ""))))
+        same_note = cmp_same_note(d, lang, hm)           # 「7日」と「あす」が同じ数字に見える商品がある日だけ、その訳を別の段で
+        if same_note:
+            p.append('<p class="fl-sub">%s</p>' % same_note)
         p.append('<p class="md-note">%s <a href="%s/%s" download>%s</a>%s</p>' % (
             esc("見通しを出していないのは、過去の試しで幅が当たらなかったか、幅が広すぎる所です。直近7日の平均＝日ごとの平均落札価格の、7日の平均（落札の無い日は除く）。幅＝過去の試しで10回のうち約8回、実際の値が入った範囲。"
                 "縦の目盛りは0から始め、途中で切っていません（商品ごとに違います）。" + (("下の段の棒の目盛りは、どの商品も0〜%g倍です。" % WHY_BAR_MAX) if wq else "") + "数字の CSV:" if J else

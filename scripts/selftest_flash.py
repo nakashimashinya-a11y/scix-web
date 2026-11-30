@@ -390,8 +390,8 @@ def cmp_same_tests():
     for _lang in ("ja", "en"):
         _t = b.cmp_same_note(_dd, _lang, _hm)
         assert '<a href="#accuracy">' in _t and "<script" not in _t, _t
-        assert ("二次調整力①は" in _t and "二次調整力②" not in _t and "一次調整力" not in _t) if _lang == "ja" else ("Secondary reserve 1 uses the average" in _t and "Secondary reserve 2" not in _t and "Primary" not in _t), _t
-    assert "Secondary reserve 1 and Secondary reserve 2 use the average" in b.cmp_same_note(_dd, "en", dict(_hm, **{"2-2": {"hokkaido": {"a7": 4.04, "t": [4.05, 2.0, 7.0]}}}))
+        assert ("二次調整力①は" in _t and "二次調整力②" not in _t and "一次調整力" not in _t) if _lang == "ja" else ("For Secondary reserve 1, the 7d and D+1" in _t and "Secondary reserve 2" not in _t and "Primary" not in _t), _t
+    assert "For Secondary reserve 1 and Secondary reserve 2, the 7d and D+1" in b.cmp_same_note(_dd, "en", dict(_hm, **{"2-2": {"hokkaido": {"a7": 4.04, "t": [4.05, 2.0, 7.0]}}}))
     assert b.cmp_same_note({"outlook": {"daily": {}}}, "ja", _hm) == "" and b.cmp_same_note(_dd, "ja", {"2-2": _hm["2-2"]}) == "" and b.cmp_same_note({}, "en", {}) == ""
 
 
