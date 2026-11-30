@@ -206,8 +206,21 @@ def check_page(html, lang, d, order=None):
             rec = {q["date"]: q["price"] for q in d["outlook"]["daily"][c]["recent"]}
             assert d["eprx"]["mtd"]["days"] < b.HIST_MIN and len(v["x"]) <= b.HIST_MIN and v["p"][:m0] == [rec[q] for q in v["x"][:m0]] and v["x"][:m0] == sorted(v["x"][:m0]) and v["x"][m0 - 1] < v["x"][m0], c
     has_o = "schedule" in order
-    for k in ("hm", "hmLabel", "hmEmpty", "areas", "sched"):           # hmEmpty＝ます目の空きの訳（前の名前は hmNone）
+    for k in ("hm", "cmpL", "areas", "sched"):                         # cmpL＝「9管区を並べる」図の札の字（前は色のます目の hmLabel・hmEmpty）
         assert (k in P) == has_o, (k, has_o)
+    # 「9管区を並べる」図（押さなくても全部の商品が見える・2026-11-30 中島「クリック多すぎて面倒。みんな管区を比較したい」）: 色のます目と切り替えの札・「幅も見る」は無い
+    for old in ("fl-heat", "fl-pm", "fl-rng", "fl-cmp1", "data-mode=", "hmLabel", "hmEmpty", "hmLeg", "heat(", "range1(", "setMode("):
+        assert old not in html, old
+    assert html.count('id="grid"') == (1 if has_o else 0), "印 grid は、並べる図の箱に（ナレッジの頁が結んでいる）"
+    if has_o:
+        assert html.count('<div class="fl-cmp" id="grid">') == 1 and html.count('class="fl-alg fl-cl"') == 1 and "function cmp()" in html
+        assert html.count('class="md-note fl-abbr"') == (0 if J else 1), "英語の頁にだけ、管区の3字の一覧"
+        assert ("qmax" in P) == ("wq" in P) and set(P.get("wq") or {}) <= set(b.SIMPLE_ORDER)
+        assert set(P["cmpL"]) >= {"y", "a7", "t", "w", "none", "q", "z", "qh"} and all(isinstance(v, str) and v for v in P["cmpL"].values()), P["cmpL"]
+        for c, row in (P.get("wq") or {}).items():           # 下の段（売りの札÷買う量）の数字: 管区は決まった順の中の物だけ・倍の字は数字と同じ
+            assert c in b.SIMPLE_ORDER and set(row) <= set(b.AREA_SLUG.values()), (c, sorted(row))
+            for k, v in row.items():
+                assert v == {"z": 1} or (v["r"] >= 0 and v["s"] == b._wr(v["r"], lang) and v["l"] == v["s"] + ("倍" if J else "×")), (c, k, v)
     for i in ("outlook", "schedule", "drivers", "accuracy"):
         assert html.count('id="%s"' % i) == ((1 if has_o else 0) if i != "outlook" else 1), i
     if J:   # 「需給調整市場の見通し」は見通しの段がある日の頁の字にだけ（<head> の題は除く）
@@ -364,7 +377,22 @@ def main():
     simple_tests(d)
     area_why_tests(d)
     area_why_cap_tests(d)
+    cmp_same_tests()
     print("ok")
+
+
+def cmp_same_tests():
+    """棒の下の2行（7日・あす）が同じに見える訳の文（b.cmp_same_note）: 取り方が「直近7日の平均」（method.base＝level7）の商品で、数字が実際に全部の管区でほぼ同じ日だけ出す。"""
+    _dd = {"outlook": {"daily": {"2-1": {"method": {"base": "level7"}}, "2-2": {"method": {"base": "level7"}}, "1-0": {"method": {"base": "med7"}}}}}
+    _hm = {"2-1": {"all": {"a7": 3.0, "t": [9.0, 2.0, 4.0]}, "hokkaido": {"a7": 4.72, "t": [4.72, 2.2, 8.2]}, "tokyo": {"a7": 1.81, "t": [1.80, 1.0, 3.0]}, "kansai": None, "kyushu": {"a7": 6.3, "t": None}},
+           "2-2": {"hokkaido": {"a7": 4.04, "t": [4.50, 2.0, 7.0]}},          # 差が大きい＝書かない
+           "1-0": {"hokkaido": {"a7": 4.67, "t": [4.67, 3.0, 8.0]}}}          # 取り方が違う＝書かない
+    for _lang in ("ja", "en"):
+        _t = b.cmp_same_note(_dd, _lang, _hm)
+        assert '<a href="#accuracy">' in _t and "<script" not in _t, _t
+        assert ("二次調整力①は" in _t and "二次調整力②" not in _t and "一次調整力" not in _t) if _lang == "ja" else ("For Secondary reserve 1, the 7d and D+1" in _t and "Secondary reserve 2" not in _t and "Primary" not in _t), _t
+    assert "For Secondary reserve 1 and Secondary reserve 2, the 7d and D+1" in b.cmp_same_note(_dd, "en", dict(_hm, **{"2-2": {"hokkaido": {"a7": 4.04, "t": [4.05, 2.0, 7.0]}}}))
+    assert b.cmp_same_note({"outlook": {"daily": {}}}, "ja", _hm) == "" and b.cmp_same_note(_dd, "ja", {"2-2": _hm["2-2"]}) == "" and b.cmp_same_note({}, "en", {}) == ""
 
 
 def column_tests(d):
@@ -560,7 +588,12 @@ def simple_tests(d):
             tom, nw = b._sh(L, c, b.NAT)
             assert ("t" in v) == tom and ("w" in v) == (nw > 0), c
         assert "localStorage" in html and "URLSearchParams" in html and "replaceState" in html
-        assert "fl-cmp1" in o and o.index("fl-cmp1") < o.index('id="area-pick"')
+        assert o.index('id="grid"') < o.index('class="fl-sm"') < o.index('id="area-pick"'), "並べる図 → 管区ごとの推移 → 選んだ管区"
+        assert [k for k in P["slugs"]] == list(b.AREA_SLUG.values()) == ["hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu"], "管区は決まった順（北海道→九州）"
+        assert "sort(" not in html[html.index("function cmp()"):html.index("function cmpSel()")], "並べる図は、値段で並べ替えない"
+        # 押した物が、押した後も画面の同じ高さに在る: 選び口は全部 keepAt を通す（その間だけブラウザ自身の位置合わせ〔overflow-anchor〕を止めて、台本だけで合わせる。
+        # 頁の位置を戻すだけの作り〔var y=window.scrollY … scrollTo(0,y)〕に戻すと、上の段の文の長さが替わった時に、押した所が指の下から動く）
+        assert "function keepAt(a,fn)" in html and "overflowAnchor='none'" in html and html.count("keepAt(") >= 7 and "var y=window.scrollY;set" not in html, "押した物の位置合わせ"
         why_tests(x, lang, html, o, P)
         assert ac.count('class="fl-ten"') == 1 and ac.count("<circle") >= 10, "10回のうち8回の絵"
         assert "売主" not in sc and sc.count('fl-tlc') == 10 and 'fl-nbc' in sc, "決まっている事は年表と棒の図（表にしない）"
@@ -871,8 +904,23 @@ def area_why_tests(d):
             assert not b.safety([core]) and not b.safety([core], b.brp.FORBIDDEN_EN), (b.safety([core]), b.safety([core], b.brp.FORBIDDEN_EN))
             o = sec(h, "outlook")
             assert o.count('<h3 id="why">') == 1 and h.count('id="why"') == 1
-            if simple:                                   # 色のます目のすぐ下・9管区の小さな図の前
+            Pw = page_data(h)
+            if simple:                                   # 「9管区を並べる」図のすぐ下・9管区の小さな図の前
                 assert o.index('id="grid"') < o.index('id="why"') < o.index('class="fl-sm"'), "段の置き場"
+                # 並べる図がある日: 値段と「売りの札÷買う量」の棒は図の下の段（頁の中の数字 wq）に全部の商品ぶん。訳の段は文と型の札だけ（同じ棒を2回出さない）
+                assert "fl-wb" not in o and 'class="fl-wh"' not in o and o.count('<ol class="fl-wl fl-wt"') == 2, "訳の段は文だけ"
+                assert Pw["qmax"] == b.WHY_BAR_MAX and Pw["wq"]["1-0"]["hokuriku"] == {"r": 0.1, "a": 0.858, "s": "0.10", "l": "0.10倍" if J else "0.10×", "p": "86"}, Pw["wq"]["1-0"]["hokuriku"]
+                assert list(Pw["wq"]["1-0"]) == list(b.AREA_SLUG.values()) and Pw["wq"]["3-2"] == {"tokyo": {"z": 1}, "hokuriku": {"r": 0.07, "a": 0.0, "s": "0.07", "l": "0.07倍" if J else "0.07×", "p": "0"}}, Pw["wq"]["3-2"]
+                assert ("▲＝5倍を超える" if J else "▲ = above 5×") in o and ("—＝買う量がほぼ0" if J else "— = the area's operator seeks almost no volume") in htmllib.unescape(o), "下の段の印の読み方は凡例に"
+                # 上の図の棒（日ごとの平均の7日平均）と、ここの数え方（落札量で重み）は違う、と注に1文（同じ「直近7日」で数字が違って見える訳）
+                assert ("上の図の棒（直近7日の平均）は、日ごとの平均落札価格を" if J else "The bars in the panels above (last 7 days, average)") in o, "数え方の違いの注"
+                ma = re.search(r'<a href="#accuracy">([^<]+)</a>', o)            # 図の下の文から「見通しの決め方」への結びの字は、その節の見出しと同じ
+                if ma:
+                    h2a = re.search(r"<h2[^>]*>(.*?)</h2>", sec(h, "accuracy"), re.S)
+                    assert h2a and htmllib.unescape(ma.group(1)) in htmllib.unescape(re.sub(r"<[^>]+>", "", h2a.group(1))), (ma.group(1), h2a and h2a.group(1))
+            else:                                        # 見通しの無い日（並べる図が無い）: 前のまま、値段と売りの札÷買う量の横棒つき
+                assert "fl-wb" in o and 'class="fl-wh"' in o and 'class="fl-cmp"' not in h and 'id="grid"' not in h and "wq" not in Pw and "fl-wt" not in o, "見通しの無い日は棒つきの段"
+                assert "上の図の棒" not in o and "The bars in the panels above" not in o, "並べる図の無い日は、数え方の違いの注を出さない"
             blk = o[o.index('class="fl-wc" data-code="1-0"'):]
             blk = blk[:blk.index("</ol>")]
             names = re.findall(r'<li class="fl-wr[^"]*" data-area="([a-z]+)"', blk)

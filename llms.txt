@@ -37,12 +37,12 @@
 
 - [市場リサーチ｜市場ノート 見通しと月号｜サイエンスエックス](https://www.scix.co.jp/research): 蓄電所（系統用蓄電池）の市場を数字で見るための入口。需給調整市場の管区ごとの見通しと、卸電気・需給調整市場の最新の数字を毎朝出す「市場ノート 見通し」と、前の月の数字を毎月1日にまとめる月号の2本。出典つき、CSV と PDF あり。
 - [需給調整市場の見通しと価格推移（管区ごと・落札価格・応札倍率）｜JEPXエリア価格も毎日更新｜サイエンスエックス](https://www.scix.co.jp/research/flash): 需給調整市場（EPRX）の商品ごと・管区ごとの、あすとこれから1〜4週間の落札価格の見通し（過去の試しで幅が当たっている物だけ）と、取引実績（速報値）の7商品の平均落札価格・応札倍率、卸電気（JEPX）のエリア価格と4時間の値差を、公表データから毎朝更新。出典つき、CSV あり。
-- [数字の CSV](https://www.scix.co.jp/research/flash/balancing-area-why.csv)
+- [見通し（全国と管区ごと・あすと週）](https://www.scix.co.jp/research/flash/balancing-outlook-long.csv)
+- [売りの札と買う量（管区ごと・直近7日）](https://www.scix.co.jp/research/flash/balancing-area-why.csv)
 - [CSV（日ごとの平均と4時間の値差）](https://www.scix.co.jp/research/flash/jepx-daily.csv)
 - [必要量の表（管区ごと・月ごと）](https://www.scix.co.jp/research/flash/balancing-need-table.csv)
 - [発電所の停止（これから14日・200MW以上）](https://www.scix.co.jp/research/flash/balancing-outages.csv)
 - [見通し（全国・あす）](https://www.scix.co.jp/research/flash/balancing-outlook.csv)
-- [見通し（全国と管区ごと・あすと週）](https://www.scix.co.jp/research/flash/balancing-outlook-long.csv)
 - [見通しの幅に入った割合（過去の試し）](https://www.scix.co.jp/research/flash/balancing-outlook-long-accuracy.csv)
 - [蓄電所の市場ノート 2026年11月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-11): 蓄電所の市場ノート 2026年11月号。需給調整市場（EPRX）では、一次調整力（オンライン）は2026年9月（確報値）→2026年10月（速報値）で応札倍率124.3%→145.9%、平均落札価格3.42円→3.22円（円/kW・30分）でした。
 - [蓄電所の市場ノート 2026年10月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-10): 蓄電所の市場ノート 2026年10月号。需給調整市場（EPRX）では、一次調整力（オンライン）の応札倍率が2026年6月に106.8%と100%を超え、2026年9月は123.1%、平均落札価格は3.43円/kW・30分でした。
@@ -63,12 +63,12 @@
 
 - [Market Research | Daily Outlook and Monthly Market Notes | ScienceX](https://www.scix.co.jp/en/research): Market research on Japan's grid-scale battery storage, in two products: a Daily Outlook with the EPRX outlook by area and the latest JEPX and EPRX figures, and monthly Market Notes on the previous month, out on the 1st. Sources cited.
 - [Japan Balancing Market Outlook by Area and Daily EPRX/JEPX Figures | ScienceX](https://www.scix.co.jp/en/research/flash): Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and the next 1–4 weeks (only where past ranges held), plus daily EPRX and JEPX figures re-fetched every morning. Sources and CSV included.
-- [CSV](https://www.scix.co.jp/en/research/flash/balancing-area-why.csv)
+- [outlook (national and by area, tomorrow and weeks)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long.csv)
+- [sell bids and volume sought (by area, last 7 days)](https://www.scix.co.jp/en/research/flash/balancing-area-why.csv)
 - [CSV (daily averages and 4-hour spreads)](https://www.scix.co.jp/en/research/flash/jepx-daily.csv)
 - [requirement table (by area and month)](https://www.scix.co.jp/en/research/flash/balancing-need-table.csv)
 - [power plant outages (next 14 days, 200 MW or more)](https://www.scix.co.jp/en/research/flash/balancing-outages.csv)
 - [outlook (national, tomorrow)](https://www.scix.co.jp/en/research/flash/balancing-outlook.csv)
-- [outlook (national and by area, tomorrow and weeks)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long.csv)
 - [share of actual values inside the outlook range (past tests)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long-accuracy.csv)
 - [Battery Storage Market Notes, November 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-11): Battery Storage Market Notes, November 2026 issue. In the balancing market (EPRX), Primary reserve (online) went from September 2026 (final) to October…
 - [Battery Storage Market Notes, October 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-10): Battery Storage Market Notes, October 2026 issue. In the balancing market (EPRX), the bid ratio for Primary reserve (online) went above 100% in June…
