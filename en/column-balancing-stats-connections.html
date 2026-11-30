@@ -429,7 +429,7 @@ ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
 <p style="margin:0 0 8px"><strong>Words used on this page</strong></p>
 <dl class="c54words">
 <dt>Distant things</dt><dd>Seen from the price of standby and the volume sought, things outside the market: weather, the calendar, events, plant outages, fuel, stocks and so on.</dd>
-<dt>Slot</dt><dd>The 30-minute unit in which standby is bought and sold. 1 day has 48 slots.</dd>
+<dt>Slot</dt><dd>The 30-minute unit in which standby is bought and sold. 1 day has 48 slots (trading by 30-minute slot began on 14 March 2026; before that, it was in 3-hour blocks).</dd>
 <dt>The table</dt><dd>The table of how much standby is required, by month and by time of day (the required-volume table). The exchange (EPRX) publishes it.</dd>
 <dt>Volume sought</dt><dd>The volume of standby the grid companies have decided to buy in advance in the market (the procurement volume). It is what remains after subtracting what is secured outside the market from the volume in the table.</dd>
 <dt>Bid</dt><dd>An offer of a volume and a price that a bidder submits (formally, a tender). Being bought is called being “accepted”.</dd>
@@ -450,7 +450,7 @@ ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
 <li class="v-rule">
 <p class="k6h"><b>Path 1: through the buying-side rules</b><span class="k6v v-rule">By rule</span></p>
 <p class="k6flow"><span>Plant outages and returns, the previous year's holiday nights, the sky (cloud and rain)</span><i>→</i><span>The table, and the volume subtracted from it</span><i>→</i><span>Volume sought</span></p>
-<p>The volume sought is set by taking the table, which is built from published rules (formulas and conditions), and subtracting what is secured outside the market. So only the things that are in those rules moved the volume sought, on the days written in the papers and by the sizes written there. Slots where the power supply margin is small, and the days of pumped-hydro contracts, also moved the volume sought by the same path.</p>
+<p>The volume sought is set by taking the table, which is built from published rules (formulas and conditions), and subtracting what is secured outside the market. So the things that are in those rules moved the volume sought as the rules say. In some cases, such as the outage of Kashiwazaki-Kariwa Unit 6, even the size matched the values in the published table (the volume of the pumped-hydro contracts is not written in the papers). Slots where the power supply margin is small, and the days of pumped-hydro contracts, also moved the volume sought by the same path.</p>
 </li>
 <li class="v-hit">
 <p class="k6h"><b>Path 2: through the wholesale price</b><span class="k6v v-hit">Reached</span></p>
@@ -460,12 +460,12 @@ ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
 <li class="v-half">
 <p class="k6h"><b>Path 3: through the volume bidders can offer</b><span class="k6v v-half">Partly</span></p>
 <p class="k6flow"><span>Days off, slots where the power supply margin is very small</span><i>→</i><span>The volume bidders can offer</span><i>→</i><span>Volume of bids, share bought</span></p>
-<p>On days off, the volume of bids for Secondary Reserve 1 fell by 94–336 MW (fiscal 2025 to November 2026). For 2026, this can be read as the amount by which running thermal plants decrease (this is an estimate; fiscal 2025 cannot be explained by this path). In slots where the power supply margin is very small (a cross-regional reserve margin below 5%), the volume of bids for Tertiary Reserve 1 was 17–59% lower. Whether this reached as far as the price has not been separated out.</p>
+<p>On days off, the volume of bids for Secondary Reserve 1 fell by 94–336 MW (fiscal 2025 to November 2026). For 2026, this can be read as the amount by which running thermal plants decrease (this is an estimate; in fiscal 2025, the fall cannot be explained by thermal output). In slots where the power supply margin is very small (a cross-regional reserve margin below 5%), the volume of bids for Tertiary Reserve 1 was 17–59% lower. Whether this reached as far as the price has not been separated out.</p>
 </li>
 </ol>
 <p class="c54note">The verdict words are as follows. The 9 connections and the maps below use the same colours.</p>
 <p class="k6legend">
-<span class="k6v v-rule">By rule</span> The papers give a formula or condition, and the dates and sizes in the data also matched<br>
+<span class="k6v v-rule">By rule</span> The papers give a formula or condition, and the data also matched<br>
 <span class="k6v v-hit">Reached</span> It appeared in the same direction in 2 or more periods, and went beyond the range of chance<br>
 <span class="k6v v-half">Partly</span> In only 1 period, or it cannot be separated from another explanation<br>
 <span class="k6v v-no">Not detected</span> It cannot be told apart from chance. Or, reading the rules, it is something that should not move (Connection ⑨ is an example)<br>
@@ -610,13 +610,13 @@ ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
 </li>
 
 <li class="v-no" id="c9">
-<p class="k6h"><span class="k6n">9</span><b>Even when wholesale rose about threefold, the standby price stayed flat</b><span class="k6v v-no">Not detected (as the rules say)</span><span class="k6v v-est">Includes an estimate</span></p>
-<p class="k6flow"><span>In the same period as high fuel prices, the wholesale price rose about threefold</span><i>→</i><span>The standby price did not move</span></p>
-<p><span class="k6lb">What, and how much</span>The wholesale price rose about threefold, from ¥9.4/kWh in April 2024 to ¥29.2/kWh in November 2026. Over the same time, the Tertiary Reserve 1 price stayed flat, from ¥2.53 to ¥2.46.</p>
-<p><span class="k6lb">Path</span>The guide for thermal bids is the “gap” between the wholesale price and the fuel cost. If the rise in wholesale is due to high fuel prices, the gap does not widen, so it is as the logic says that bids do not move (an estimate; the monthly values of the gap have not been worked out yet). That fuel pushed wholesale up cannot be confirmed with the number of months in this period. Nor can the reason the standby price did not move be separated from the rule changes of the same period (the switch to day-ahead trading, the revision of the guide for bid prices, and the lowering of the price cap).</p>
-<p><span class="k6lb">What we found</span>While the wholesale price rose about threefold, the standby price did not move. This fits the rule that, if the gap between wholesale and the fuel cost does not widen, the guide for bids does not move.</p>
-<figure class="c50fig" id="fig-k2" style="--fmin:600px"><figcaption class="c50top">Figure 2 The wholesale price rose about threefold, while the standby price (Tertiary Reserve 1) stayed flat (April 2024 = 100)</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="k2-t k2-d">
-<title id="k2-t">The wholesale price rose about threefold, while the standby price (Tertiary Reserve 1) stayed flat (April 2024 = 100)</title>
+<p class="k6h"><span class="k6n">9</span><b>Even when wholesale rose about threefold, the Tertiary Reserve 1 price stayed flat</b><span class="k6v v-no">Not detected (as the rules say)</span><span class="k6v v-est">Includes an estimate</span></p>
+<p class="k6flow"><span>In the same period as high fuel prices, the wholesale price rose about threefold</span><i>→</i><span>The Tertiary Reserve 1 price stayed flat</span></p>
+<p><span class="k6lb">What, and how much</span>The wholesale price rose about threefold, from ¥9.4/kWh in April 2024 to ¥29.2/kWh in November 2026. Comparing the same 2 months, the Tertiary Reserve 1 price stayed flat, from ¥2.53 to ¥2.46. Even from February to November 2026, when fuel prices rose further, wholesale rose about 2.8 times, while standby prices (Secondary Reserve 1, Tertiary Reserve 1 and the combined product) stayed within 0.9–1.4 times.</p>
+<p><span class="k6lb">Path</span>The guide for thermal bids is the “gap” between the wholesale price and the fuel cost. If the rise in wholesale is due to high fuel prices, the gap does not widen, so it is as the logic says that bids do not move (an estimate; the monthly values of the gap have not been worked out yet). That fuel pushed wholesale up cannot be confirmed with the number of months in this period. Nor can the reason standby prices moved less than wholesale be separated from the rule changes of the same period (the switch to day-ahead trading, the revision of the guide for bid prices, and the lowering of the price cap).</p>
+<p><span class="k6lb">What we found</span>Even when the wholesale price rose about threefold, standby prices did not move as much as wholesale. This fits the rule that, if the gap between wholesale and the fuel cost does not widen, the guide for bids does not move.</p>
+<figure class="c50fig" id="fig-k2" style="--fmin:600px"><figcaption class="c50top">Figure 2 The wholesale price rose about threefold, while the Tertiary Reserve 1 price in November 2026 was about the same as in April 2024 (April 2024 = 100)</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="k2-t k2-d">
+<title id="k2-t">The wholesale price rose about threefold, while the Tertiary Reserve 1 price in November 2026 was about the same as in April 2024 (April 2024 = 100)</title>
 <desc id="k2-d">Wholesale price: 9.44→29.18 (100→309) / Tertiary Reserve 1 price: 2.53→2.46 (100→97)</desc>
 <line x1="58.0" y1="354.0" x2="514.0" y2="354.0" stroke="#E6E6E6" stroke-width="1"/>
 <text x="50.0" y="358.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
@@ -666,8 +666,8 @@ ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
 <p class="c54note">For Tertiary Reserve 1 and the combined product, the same bids appear in both. Counted as one, there are 162 cells: something reached in 37 (By rule 6, Reached 12, Partly 19), and nothing was detected in 125.</p>
 
 <h3>Price</h3>
-<figure class="c50fig" id="fig-m1" style="--fmin:600px"><figcaption class="c50top">Figure 3 The price map. “Reached” lined up in the products mainly sold by thermal and pumped hydro</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="m1-t m1-d">
-<title id="m1-t">The price map. “Reached” lined up in the products mainly sold by thermal and pumped hydro</title>
+<figure class="c50fig" id="fig-m1" style="--fmin:600px"><figcaption class="c50top">Figure 3 The price map. “Reached” lined up in the products mainly sold by thermal and pumped hydro, and in Primary Reserve on days off</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="m1-t m1-d">
+<title id="m1-t">The price map. “Reached” lined up in the products mainly sold by thermal and pumped hydro, and in Primary Reserve on days off</title>
 <desc id="m1-d">By rule 0, Reached 15, Partly 6, Not detected 42 / ① Temperature, humidity: Primary Partly, Second. 1 Reached, Second. 2 Reached, Tert. 1 Reached, Combined Reached, Tert. 2 Partly / ② Sunshine, cloud, rain: Second. 1 Reached, Second. 2 Reached, Tert. 1 Reached, Combined Reached, Tert. 2 Reached / ③ Wind: Not detected / ④ Calendar, days off: Primary Reached, Second. 1 Reached, Second. 2 Reached, Tert. 1 Reached, Combined Reached, Tert. 2 Reached / ⑤ Events (typhoons, quakes etc.): Tert. 2 Partly / ⑥ Plant outages and returns: Primary Partly, Seats Partly, Second. 2 Partly / ⑦ Fuel, exchange rates: Not detected / ⑧ Stocks, interest rates: Not detected / ⑨ Things that should have no link: Not detected</desc>
 <text x="24.0" y="26.0" font-size="13.5" fill="#1F2A48" text-anchor="start" font-weight="700">By rule 0, Reached 15, Partly 6, Not detected 42</text>
 <text x="24.0" y="62.0" font-size="11.5" fill="#666666" text-anchor="start">Family of distant things</text>
@@ -774,7 +774,7 @@ ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
 <text x="334.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">Not detected</text>
 <text x="24.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="start">Tert. 1 and Combined carry the same bids (one fact across two columns). Primary is the whole product, seats included.</text>
 </svg></div><figcaption>Source: ScienceX tally of published values such as trading results from the Electric Power Reserve Exchange (EPRX) (1 April 2024 to 27 November 2026). The verdict words are explained in “Distant things reached the market by 3 paths” in the text.</figcaption></figure>
-<p>All 15 “Reached” cells are in the price map. They line up in 3 rows, temperature and humidity (①), the sky (②) and days off (④), in the columns of the products mainly sold by thermal and pumped hydro. The seats column had only 1 “Partly” (a single case, after contracted pumped hydro stopped in Kansai). The rows for wind (③), fuel and exchange rates (⑦), stocks and interest rates (⑧) and things that should have no link (⑨) are all “Not detected”.</p>
+<p>All 15 “Reached” cells are in the price map. They line up in 3 rows, temperature and humidity (①), the sky (②) and days off (④), in the columns of the products mainly sold by thermal and pumped hydro, and Primary Reserve. The seats column had only 1 “Partly” (a single case, after contracted pumped hydro stopped in Kansai). The rows for wind (③), fuel and exchange rates (⑦), stocks and interest rates (⑧) and things that should have no link (⑨) are all “Not detected”.</p>
 
 <h3>Volume sought</h3>
 <figure class="c50fig" id="fig-m2" style="--fmin:600px"><figcaption class="c50top">Figure 4 The volume-sought map. “By rule” lined up in the row for plant outages and returns</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="m2-t m2-d">
@@ -885,7 +885,7 @@ ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
 <text x="334.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">Not detected</text>
 <text x="24.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="start">Tert. 1 and Combined carry the same bids (one fact across two columns). Primary is the whole product, seats included.</text>
 </svg></div><figcaption>Source: ScienceX tally of published values such as trading results from the Electric Power Reserve Exchange (EPRX) (1 April 2024 to 27 November 2026). The verdict words are explained in “Distant things reached the market by 3 paths” in the text.</figcaption></figure>
-<p>All 7 “By rule” cells are in the volume-sought map. There are 5 in the row for plant outages and returns (⑥; this includes changes in pumped-hydro contracts), and one each at the sky (②) × Tertiary Reserve 2 and the calendar (④) × Primary Reserve. Slots where the power supply margin is small (Connection ①) are not placed in any of the 9 families, so they are outside the maps.</p>
+<p>All 7 “By rule” cells are in the volume-sought map. There are 5 in the row for plant outages and returns (⑥; this includes changes in pumped-hydro contracts), and one each at the sky (②) × Tertiary Reserve 2 and the calendar (④) × Primary Reserve. The rule that switches the Tertiary Reserve 2 table in slots where the power supply margin is small (Connection ①) is not placed in any of the 9 families, so it is outside the maps (the increase in slots not fully bought in those same slots is placed in the temperature and humidity row ①).</p>
 
 <h3>Share bought</h3>
 <figure class="c50fig" id="fig-m3" style="--fmin:600px"><figcaption class="c50top">Figure 5 The share-bought map. Nothing reached clearly; it went only as far as “Partly”</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="m3-t m3-d">
@@ -999,7 +999,7 @@ ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
 <p>The share-bought map has neither “By rule” nor “Reached”. It has 11 “Partly” cells. They mainly consist of 2 things: the fall in the volume of bids on days off, and the increase in slots not fully bought among slots where the power supply margin is small. The 2nd shrinks to about half once the part due to the wholesale price and electricity use in the same slots is removed. We read it as having appeared together with them.</p>
 
 <h2 id="none">What was not detected, and the smallest effect that could be told apart</h2>
-<p><strong>“Not detected” does not mean there is no effect.</strong> Take wind: if Secondary Reserve prices had moved by more than ¥0.09 on windy days, it should have been found. It was not found. A smaller effect, even if it exists, cannot be told apart from chance in the figures for this period. Below, we list “the smallest effect that could be told apart” for each thing. The values are a guide, not exact boundaries.</p>
+<p><strong>“Not detected” does not mean there is no effect.</strong> Take wind: if Secondary Reserve prices had moved by more than about ¥0.09 on days with stronger wind than usual (by one standard deviation), it should have been found. It was not found. A smaller effect, even if it exists, cannot be told apart from chance in the figures for this period. Below, we list “the smallest effect that could be told apart” for each thing. The values are a guide, not exact boundaries.</p>
 <ul class="k6none">
 <li><b>Wind (wind speed)</b>In the prices of Secondary Reserve 1 and Secondary Reserve 2, ¥0.083–0.094 (per one standard deviation of wind).</li>
 <li><b>Typhoons, earthquakes, unplanned plant outages, and instructions issued when supply and demand are tight</b>In Secondary Reserve prices, ¥0.063–0.079.</li>
@@ -1032,7 +1032,7 @@ ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
 <li><strong>Some are events that happened only once.</strong> These are the outage of Kashiwazaki-Kariwa Unit 6 and the pumped-hydro outage in Kansai. Whether things would move by the same size if the same happened again is not known.</li>
 <li><strong>September–November 2026 is a short period, about 3 months (88 days).</strong> October is preliminary, and November runs to the 27th. We treat things that appeared only in this period as less certain.</li>
 </ul>
-<p class="c54note">Things that moved together do not show cause. A cause can be claimed only for the “By rule” items, where the papers give a formula or condition and the dates and sizes matched.</p>
+<p class="c54note">Things that moved together do not show cause. A cause can be claimed only for the “By rule” items, where the papers give a formula or condition and the data also matched.</p>
 
 <h2 id="sources">Sources</h2>
 <ul class="source-list">
