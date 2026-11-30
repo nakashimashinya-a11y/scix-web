@@ -1143,7 +1143,7 @@ def simple_block(d, L, lang, a):
             print("注: 札の理由を作れなかった（%s %s）: %s" % (a, c, str(ex)[:120]))
             why, ks = "", set()
         kinds |= ks
-        wt = why_text(why_of(d), c, a, lang) if (a != NAT and why_of(d)) else ""
+        wt = why_text(why_of(d), c, a, lang, full=True) if (a != NAT and why_of(d)) else ""
         if wt:
             why += '<div class="fl-cw"><b>%s</b>%s</div>' % (esc("値段の訳（直近7日）: " if J else "Why this price (last 7 days): "), esc(wt))
         cards.append('<div class="fl-card"><div class="n">%s</div><div class="q">%s</div>%s%s</div>' % (esc(pn(c)), esc(PROD_HINT[c][0 if J else 1]), "".join(rows), why))
@@ -1509,6 +1509,8 @@ def why_card(d, L, lang, c, a, S):
     ctx = o.get("context") if isinstance(o.get("context"), dict) else {}
     per = period_of(S, today)
     ins, outs, kinds = [], [], set()
+    evs = why_events_ahead(d, c, a, S, lang)         # 束に出来事の理由が在れば、札の頭に出す
+    need_said = any(r.get("type") == "need" for r in evs)
     # 決め方: いまの水準
     bn = (BASE_JA.get(m.get("base")) or m.get("base_ja") or "いまの水準") if J else (BASE_EN.get(m.get("base")) or "the recent level")
     bv = base_value(d, L, c, a)
@@ -1559,24 +1561,30 @@ def why_card(d, L, lang, c, a, S):
         sw = table_switch(L, c, a, per)
         if sw:
             kinds.add("table")
-            outs.append((smd(sw[0], lang), ("%sに必要量の表が替わります（%sのこの商品は %s）。" % (md_ja(sw[0]), "全国" if a == NAT else "この管区", sgn(sw[1], 0, "MW"))) if J else
-                         "The requirement table switches on %s (%s, this product: %s)." % (md_en(sw[0]), "Japan" if a == NAT else "this area", sgn(sw[1], 0, " MW"))))
+            if not need_said:
+                outs.append((smd(sw[0], lang), ("%sに必要量の表が替わります（%sのこの商品は %s）。" % (md_ja(sw[0]), "全国" if a == NAT else "この管区", sgn(sw[1], 0, "MW"))) if J else
+                             "The requirement table switches on %s (%s, this product: %s)." % (md_en(sw[0]), "Japan" if a == NAT else "this area", sgn(sw[1], 0, " MW"))))
         nx = ctx.get("need_next_change") or {}
         if nx.get("code") == c and re.match(r"^\d{4}-\d{2}-\d{2}$", nx.get("effective_from") or "") and per[0] <= nx["effective_from"] <= per[1] and not sw:
             kinds.add("table")
             pub = nx.get("published") if re.match(r"^\d{4}-\d{2}-\d{2}$", nx.get("published") or "") else None
-            outs.append((smd(nx["effective_from"], lang), ("%sに、必要量の表が新しい版に替わります%s。" % (md_ja(nx["effective_from"]), "（%s公表）" % md_ja(pub) if pub else "")) if J else
-                         "On %s the requirement table switches to a new version%s." % (md_en(nx["effective_from"]), " (published %s)" % md_en(pub) if pub else "")))
+            if not need_said:
+                outs.append((smd(nx["effective_from"], lang), ("%sに、必要量の表が新しい版に替わります%s。" % (md_ja(nx["effective_from"]), "（%s公表）" % md_ja(pub) if pub else "")) if J else
+                             "On %s the requirement table switches to a new version%s." % (md_en(nx["effective_from"]), " (published %s)" % md_en(pub) if pub else "")))
     if c == "1-1" and a != NAT:
         fs = ((ctx.get("seat") or {}).get(a) or {}).get("full_share_mtd")
         if num_ok(fs) and round(fs * 100) >= 1:
             kinds.add("seat")
             outs.append(("席" if J else "Seats", ("この管区のオフライン枠は、今月%d%%のコマで席がいっぱいでした。" % round(fs * 100)) if J else
                          "In this area, the offline category's seats were full in %d%% of slots this month." % round(fs * 100)))
-    if not ins and not outs:
+    if not ins and not outs and not evs:
         return "", kinds
     li = lambda rows: "".join("<li><i>%s</i>%s</li>" % (esc(k), esc(t)) for k, t in rows)  # noqa: E731
     h = ['<div class="fl-why">']
+    if evs:                                          # 決まっている予定（出来事）と、過去に確かめた大きさ。札の理由の頭に出す
+        rows = [((smd(r["when"], lang, today) if is_day(r.get("when")) else ("予定" if J else "Event")), r[lang].strip()) for r in evs]
+        h.append('<p class="h">%s <small>%s</small></p><ul>%s</ul>' % (esc("理由（決まっている予定）" if J else "Why (what is already scheduled)"),
+                                                                      esc("（過去の日で確かめた大きさつき。先の値段は言い切れません）" if J else "(with what past data showed; not a price call)"), li(rows)))
     if ins:
         h.append('<p class="h">%s</p><ul>%s</ul>' % (esc("理由（見通しの決め方）" if J else "Why (how it is set)"), li(ins)))
     if outs:
@@ -2708,8 +2716,122 @@ def why_ago_ok(x):
                 and re.match(r"^\d{4}-\d\d$", ag.get("month") or ""))
 
 
-def why_text(W, c, a, lang):
-    """管区の訳の文（直近7日・型ごと）。作れない時は ""。"""
+# ---- 出来事の理由（束の eprx.why.by_code.<商品>.<管区>.reasons と outlook.why_events。束に無ければ、頁は今までどおりの文）
+# 2026-11-30 中島「揚水が契約してとか火力がとまってとか曇が続く予定だから、休日があるからとかもっと理由をつけてわかりやすくして。札が多いか、需要が多い少ないとかじゃなくて。
+# 納得感を持ってほしい」。文は作業域の bin/market_why_events.py が作る（過去の日で向きを確かめた型だけ・旗 market_why_events_enabled の後ろ）。頁は出す場所だけを決める:
+# 出来事の文を頭に出し、比の説明（◯倍・通った割合）は後ろに「数字で見ると」として残す。同じ事（上限の近くの札・3か月前の月との比べ）は2度言わない。
+def why_events(x, lang):
+    """1つの管区×商品の出来事の理由。返り: {text: 全部の理由をつないだ文, cap・rule: その中で上限の近くの札・決まりの替わりをもう言った,
+    top: いちばんの訳の1文（短い版が在ればそれ。9管区を並べる段に出す）, top_cap・top_rule: その1文が同じ事をもう言った,
+    lead: きょうの要点に出す1文（いちばんの訳が、出来事か取引の結果の時だけ）}。"""
+    out = {"text": "", "lead": "", "cap": False, "rule": False, "top": "", "top_cap": False, "top_rule": False}
+    rs = x.get("reasons") if isinstance(x, dict) else None
+    if not isinstance(rs, list):
+        return out
+    ok = [r for r in rs if isinstance(r, dict) and isinstance(r.get(lang), str) and r[lang].strip()]
+    out["text"] = ("" if lang == "ja" else " ").join(r[lang].strip() for r in ok)
+    ld = next((r for r in ok if r.get("lead")), None)
+    if ld:
+        sh = ld.get("short_" + lang)                       # 短い1文（束に在れば。無ければ、いちばんの訳の文そのもの）
+        short = isinstance(sh, str) and bool(sh.strip())
+        out["top"] = sh.strip() if short else ld[lang].strip()
+        out["top_cap"] = bool(ld.get("says_cap")) and not short      # 短い版は、上限の近くの札の添えを省いている
+        out["top_rule"] = ld.get("type") == "rule"
+        if ld.get("cls") in ("event", "outcome"):          # いつもの形の説明（表どおり買う など）は、きょうの要点には使わない
+            out["lead"] = out["top"]
+    out["cap"] = any(r.get("says_cap") for r in ok)
+    out["rule"] = any(r.get("type") == "rule" for r in ok)
+    return out
+
+
+def why_events_ahead(d, c, a, S, lang):
+    """1つの札（商品×範囲）の、あす・これから1週間の出来事の理由（束の outlook.why_events）。返り: [理由]。
+    1週間を出している札は1週間の理由を先に取り、あすの理由は同じ種類が無い物だけ足す（同じ出来事を2度言わない）。全国共通の理由は全国の札にだけ出す。"""
+    o = outlook_of(d) or {}
+    we = o.get("why_events")
+    if not isinstance(we, dict) or we.get("made_on") != o.get("made_on"):
+        return []
+    x = dig(we, "by_code", c, a)
+    if not isinstance(x, dict):
+        return []
+    good = lambda r: isinstance(r, dict) and isinstance(r.get(lang), str) and r[lang].strip() and not (r.get("common") and a != NAT)  # noqa: E731
+    wk = [r for r in (x.get("week") or []) if good(r)] if S.get("weeks") else []
+    tm = [r for r in (x.get("tomorrow") or []) if good(r)] if S.get("tom") else []
+    kinds = {r.get("type") for r in wk}
+    return wk + [r for r in tm if r.get("type") not in kinds]
+
+
+def why_text(W, c, a, lang, full=False):
+    """管区の訳の文（直近7日）。束に出来事の理由が在れば、それを頭に出し、比の説明は後ろに「数字で見ると」として残す。作れない時は ""。
+    full=False＝9管区を並べる段（#why）: いちばんの訳の短い1文と数字だけ（並べて比べられる長さに）。full=True＝選んだ管区のくわしい札: 全部の理由と数字。"""
+    x = _wx(W, c, a)
+    if not x:
+        return ""
+    ev = why_events(x, lang)
+    if not ev["text"]:
+        return why_text_ratio(W, c, a, lang)
+    head = ev["text"] if (full or not ev["top"]) else ev["top"]
+    cap, rule = (ev["cap"], ev["rule"]) if (full or not ev["top"]) else (ev["top_cap"], ev["top_rule"])
+    t = why_numbers(W, c, a, lang, cap=not cap, ago=not rule)
+    return head + ((("数字で見ると、" if lang == "ja" else " In numbers: ") + t) if t else "")
+
+
+def why_day_note(x, lang):
+    """札がごく少ない管区の「札が◯MWだった◯日は◯円でした。」（7日の中で札の量が平均の WHY_DAY_BID 倍か何分の1か違う日が在る時だけ）。"""
+    w = x["w7"]
+    bid = w.get("bid")
+    dd = [y for y in (w.get("day_hi"), w.get("day_lo")) if isinstance(y, dict) and num_ok(y.get("bid")) and num_ok(y.get("price")) and is_day(y.get("date"))]
+    dd = [y for y in dd if num_ok(bid) and bid > 0 and y["bid"] > 0 and max(y["bid"] / bid, bid / y["bid"]) >= WHY_DAY_BID]
+    if not dd:
+        return ""
+    y = max(dd, key=lambda y: max(y["bid"] / bid, bid / y["bid"]))
+    return ("札が%sだった%sは%s円でした。" % (_wmw(y["bid"], lang), md_ja(y["date"]), f(y["price"]))) if lang == "ja" else \
+        " On %s, with %s of bids, it was %s yen." % (md_en(y["date"]), _wmw(y["bid"], lang), f(y["price"]))
+
+
+def why_ago_note(x, lang):
+    """3か月前の月の比べの1文（値段が WHY_AGO_DIFF 以上違う時だけ）。"""
+    if not why_ago_ok(x):
+        return ""
+    ag = x["ago"]
+    m = int(ag["month"][5:7])
+    rr = ag.get("ratio")
+    return ("%d月は%s円%sでした。" % (m, f(ag["price"]), ("（札は買う量の%s倍）" % _wr(rr, lang)) if num_ok(rr) else "")) if lang == "ja" else \
+        " In %s it was %s yen%s." % (MONTHS_EN[m - 1], f(ag["price"]), (" (bids %s times the volume sought)" % _wr(rr, lang)) if num_ok(rr) else "")
+
+
+def why_numbers(W, c, a, lang, cap=True, ago=True):
+    """出来事の文の後ろに残す、数字だけの短い文（売りの札 ÷ 買う量・通った割合。まだ言っていなければ、上限の近くの札と3か月前の月）。
+    型の説明は付けない（出来事の文で言っている）。買う量がほぼ0・落札なしの管区は ""。"""
+    J = lang == "ja"
+    x = _wx(W, c, a)
+    if not x:
+        return ""
+    w, k = x["w7"], x.get("kind")
+    r, aw, bid = w.get("ratio"), w.get("award"), w.get("bid")
+    if k in ("none", "noreq") or not (num_ok(r) and num_ok(aw)):
+        return ""
+    if k == "tiny" and num_ok(bid):
+        pct = ("1%未満" if r < 0.005 else _wpct(r) + "%") if J else ("under 1%" if r < 0.005 else _wpct(r) + "%")
+        t = ("売りの札は%s（買う量の%s）、通ったのは%s%%です。" % (_wmw(bid, lang), pct, _wpct(aw))) if J else \
+            "sell bids total %s (%s of the volume sought) and %s%% were accepted." % (_wmw(bid, lang), pct, _wpct(aw))
+        t += why_day_note(x, lang)
+    else:
+        t = ("売りの札は買う量の%s倍、通ったのは%s%%です。" % (_wr(r, lang), _wpct(aw))) if J else \
+            "sell bids are %s times the volume sought and %s%% were accepted." % (_wr(r, lang), _wpct(aw))
+        b = w.get("band") if isinstance(w.get("band"), dict) else {}
+        if k == "cheap" and num_ok(b.get("p10")) and num_ok(b.get("p90")):
+            t += ("通った札は、多くのコマで%s〜%s円の値付けです。" % (f(b["p10"]), f(b["p90"]))) if J else \
+                 " In most slots, accepted bids were priced at %s–%s yen." % (f(b["p10"]), f(b["p90"]))
+    if cap:
+        t += why_cap_text(W, c, a, lang)
+    if ago:
+        t += why_ago_note(x, lang)
+    return t
+
+
+def why_text_ratio(W, c, a, lang):
+    """管区の訳の文のうち、比の説明（売りの札 ÷ 買う量・通った割合。直近7日・型ごと）。束に出来事の理由が無い時の文＝今までの文。作れない時は ""。"""
     J = lang == "ja"
     x = _wx(W, c, a)
     if not x:
@@ -2732,12 +2854,7 @@ def why_text(W, c, a, lang):
         pct = ("1%未満" if r < 0.005 else _wpct(r) + "%") if J else ("under 1%" if r < 0.005 else _wpct(r) + "%")
         t = ("売りの札が%s（買う量の%s%s）しかありません。出した札の%s%%が通り、平均は少ない札の値付けで決まります。" % (_wmw(bid, lang), pct, nbt, _wpct(aw))) if J else \
             ("Sell bids total only %s (%s of the volume sought%s). %s%% of the bids offered were accepted, so the average is set by the prices on those few bids." % (_wmw(bid, lang), pct, nbt, _wpct(aw)))
-        dd = [y for y in (w.get("day_hi"), w.get("day_lo")) if isinstance(y, dict) and num_ok(y.get("bid")) and num_ok(y.get("price")) and is_day(y.get("date"))]
-        dd = [y for y in dd if bid > 0 and y["bid"] > 0 and max(y["bid"] / bid, bid / y["bid"]) >= WHY_DAY_BID]
-        if dd:
-            y = max(dd, key=lambda y: max(y["bid"] / bid, bid / y["bid"]))
-            t += ("札が%sだった%sは%s円でした。" % (_wmw(y["bid"], lang), md_ja(y["date"]), f(y["price"]))) if J else \
-                 " On %s, with %s of bids, it was %s yen." % (md_en(y["date"]), _wmw(y["bid"], lang), f(y["price"]))
+        t += why_day_note(x, lang)
     elif k == "pick":
         t = ("売りの札が買う量の%s倍%sあります。安い札から通り、通ったのは札の%s%%です。" % (_wr(r, lang), ("（%s）" % nbt[1:]) if nbt else "", _wpct(aw))) if J else \
             ("Sell bids are %s times the volume sought%s. The cheapest clear first; %s%% of bids were accepted." % (_wr(r, lang), (" (%s)" % nbt[2:]) if nbt else "", _wpct(aw)))
@@ -2756,19 +2873,16 @@ def why_text(W, c, a, lang):
         t = ("売りの札は買う量の%s倍、通ったのは%s%%です。" % (_wr(r, lang), _wpct(aw))) if J else \
             "Sell bids are %s times the volume sought; %s%% were accepted." % (_wr(r, lang), _wpct(aw))
     t += why_cap_text(W, c, a, lang)                 # 上限の近くの札が通ったコマの割合（型の文の後ろ・3か月前の比べの前）
-    ag = x.get("ago") if why_ago_ok(x) else None
-    if ag:
-        m = int(ag["month"][5:7])
-        rr = ag.get("ratio")
-        t += ("%d月は%s円%sでした。" % (m, f(ag["price"]), ("（札は買う量の%s倍）" % _wr(rr, lang)) if num_ok(rr) else "")) if J else \
-             " In %s it was %s yen%s." % (MONTHS_EN[m - 1], f(ag["price"]), (" (bids %s times the volume sought)" % _wr(rr, lang)) if num_ok(rr) else "")
-    return t
+    return t + why_ago_note(x, lang)
 
 
 def why_today(W, a, lang):
     """きょうの要点の「管区の違い」に足す1文（一次調整力・最新の1日の数字・型は直近7日）。決められない管区は ""。"""
     J = lang == "ja"
     x = _wx(W, "1-0", a)
+    ev = why_events(x, lang)["lead"]                 # 出来事の理由が束に在れば、そのいちばんの訳（直近7日）
+    if ev:
+        return ev
     if not x or not isinstance(x.get("latest"), dict):
         return ""
     la, k = x["latest"], x.get("kind")
@@ -2903,6 +3017,9 @@ def why_block(d, lang, bars=True):
                                           "(weighted by awarded volume; the monthly prices quoted in the notes use it), so the figures can differ even for the same 7 days. ")),
         base, WHY_CSV, esc("数字の CSV" if J else "CSV")))
     p.append(colcards(lang, ["area"], head=("管区で値段が違う訳を、コラムで" if J else "Why prices differ by area, in the column")))
+    sn = dig(W, "events", "source_note", lang)        # 出来事の理由の出どころの一覧（束に在る時だけ。文は束の側＝事実の表が持つ）
+    if isinstance(sn, str) and sn.strip():
+        p.append('<p class="md-note">%s</p>' % esc(sn.strip()))
     return "\n".join(p)
 
 

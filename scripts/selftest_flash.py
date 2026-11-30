@@ -378,6 +378,7 @@ def main():
     area_why_tests(d)
     area_why_cap_tests(d)
     cmp_same_tests()
+    area_why_events_tests(d)
     print("ok")
 
 
@@ -1054,6 +1055,124 @@ def area_why_cap_tests(d):
     del W4["basis"]["caps"]["1-0"]
     assert b.why_cap(W4, "1-0", "北陸") is None and "上限" not in b.why_text(W4, "1-0", "北陸", "ja")
     assert "一次調整力は、この割合を出していません。" in b.why_cap_note(W4, "ja")
+
+
+def area_why_events_tests(d):
+    """出来事の理由の受け口（束の eprx.why.by_code.<商品>.<管区>.reasons と outlook.why_events。作るのは作業域の bin/market_why_events.py）。
+    2026-11-30 中島「揚水が契約してとか火力がとまってとか曇が続く予定だから、休日があるからとかもっと理由をつけてわかりやすくして。札が多いか、需要が多い少ないとかじゃなくて」:
+    束に理由が在れば、出来事の文を頭に出し、比の説明は後ろに「数字で見ると」として残す。束に無ければ頁は1文字も変わらない。"""
+    W = make_why_cap("2026-11-24")
+    old = {(a, lang): b.why_text(W, "1-0", a, lang) for a in b.AREA_SLUG for lang in ("ja", "en")}
+    old_today = {(a, lang): b.why_today(W, a, lang) for a in b.AREA_SLUG for lang in ("ja", "en")}
+    assert all(b.why_text_ratio(W, "1-0", a, lang) == old[(a, lang)] for (a, lang) in old)                 # 理由の無い束は、今までの文そのまま
+    W1 = copy.deepcopy(W)
+    R = W1["by_code"]["1-0"]
+    R["関西"]["reasons"] = [
+        {"type": "pumped", "sub": "off", "cls": "event", "lead": True, "ja": "関西は、送配電が契約で押さえている揚水（47万kW）が止まる計画で、その分も市場で買っています。",
+         "en": "In Kansai, the pumped storage the grid operator holds under contract (470 MW) is scheduled to be out, so that volume is also bought in the market."},
+        {"type": "outcome", "sub": "short", "cls": "outcome", "says_cap": True, "ja": "関西から出た売りの札は、関西の送配電が買う量より少なく、出した札はほとんど通りました（上限の10円に近い値付けの札も、コマの35%で通っています）。",
+         "en": "Sell bids from Kansai were smaller than the volume its grid operator sought, and almost every bid offered cleared (bids priced near the 10-yen price cap cleared in 35% of slots)."}]
+    R["東京"]["reasons"] = [
+        {"type": "pumped", "sub": "on", "cls": "struct", "lead": True, "ja": "東京は、契約の揚水の分を、買う量から差し引いています。", "en": "In Tokyo, the grid operator deducts the volume covered by contracted pumped storage."},
+        {"type": "rule", "sub": "since_ago", "cls": "event", "ja": "8月（平均4.15円）のあと、上限価格の引き下げ（9月1日・15円→10円）がありました。", "en": "Since Aug. (average 4.15 yen), the price cap was lowered from 15 to 10 yen (Sept. 1)."}]
+    R["北陸"]["reasons"] = "こわれた欄"                                                                    # 形の崩れた欄は読まない（今までの文）
+    R["九州"]["reasons"] = [{"type": "outcome", "ja": "", "en": None}, 3]                                  # 文の無い理由は捨てる
+    # 選んだ管区のくわしい札（full=True）: 全部の理由と、数字だけの文
+    tj = b.why_text(W1, "1-0", "関西", "ja", full=True)
+    assert tj.startswith("関西は、送配電が契約で押さえている揚水（47万kW）が止まる計画で") and tj.endswith("数字で見ると、売りの札は買う量の0.56倍、通ったのは84%です。"), tj
+    assert tj.count("上限") == 1 and "届いていません" not in tj and "表れやすく" not in tj, tj                  # 後ろに残すのは数字だけ（型の説明と、上限の近くの札の事は、出来事の文で言ったら繰り返さない）
+    te = b.why_text(W1, "1-0", "関西", "en", full=True)
+    assert te.startswith("In Kansai, the pumped storage") and te.endswith(" In numbers: sell bids are 0.56 times the volume sought and 84% were accepted.") and te.count("price cap") == 1, te
+    tk = b.why_text(W1, "1-0", "東京", "ja", full=True)
+    assert tk.startswith("東京は、契約の揚水の分を") and tk.count("8月") == 1 and "数字で見ると、売りの札は買う量の2.8倍、通ったのは51%です。" in tk, tk      # 3か月前の月の比べは、決まりの替わりの文で言ったら繰り返さない
+    # 9管区を並べる段（既定）: いちばんの訳の1文と数字だけ。その1文が言っていない事（上限の近くの札・3か月前の月）は、数字の側に残る
+    ts = b.why_text(W1, "1-0", "関西", "ja")
+    assert ts == R["関西"]["reasons"][0]["ja"] + "数字で見ると、売りの札は買う量の0.56倍、通ったのは84%です。上限（10円）の近くの札が、コマの35%で通っています。", ts
+    assert "関西から出た売りの札" not in ts and len(ts) < len(tj), ts
+    tks = b.why_text(W1, "1-0", "東京", "ja")
+    assert tks == "東京は、契約の揚水の分を、買う量から差し引いています。数字で見ると、売りの札は買う量の2.8倍、通ったのは51%です。上限の近くの札は、ほとんど通っていません（コマの1%未満）。8月は4.15円（札は買う量の0.93倍）でした。", tks
+    # 数字だけの文: 札がごく少ない管区は MW と割合・「札が◯MWだった日」は残す。札が多くほぼ通る管区は通った札の値付けの幅。買う量がほぼ0・落札なしは空
+    W6 = copy.deepcopy(W)
+    assert b.why_numbers(W6, "1-0", "北陸", "ja") == "売りの札は7MW（買う量の10%）、通ったのは86%です。札が16MWだった11月18日は5.65円でした。上限（10円）の近くの札が、コマの60%で通っています。", b.why_numbers(W6, "1-0", "北陸", "ja")
+    assert b.why_numbers(W6, "1-0", "北陸", "ja", cap=False) == "売りの札は7MW（買う量の10%）、通ったのは86%です。札が16MWだった11月18日は5.65円でした。"
+    assert "通った札は、多くのコマで0.74〜1.41円の値付けです。" in b.why_numbers(W6, "1-0", "四国", "ja"), b.why_numbers(W6, "1-0", "四国", "ja")
+    assert b.why_numbers(W6, "3-2", "東京", "ja") == "" and b.why_numbers(W6, "3-2", "北陸", "ja") == "" and b.why_numbers(W6, "1-0", "沖縄", "ja") == ""
+    assert "8月は4.15円" in old[("東京", "ja")]
+    for a in ("北陸", "九州", "北海道"):
+        assert b.why_text(W1, "1-0", a, "ja") == old[(a, "ja")] and b.why_text(W1, "1-0", a, "en") == old[(a, "en")], a
+    # きょうの要点の1文: 出来事か取引の結果の「いちばんの訳」だけ。いつもの形の説明（struct）は使わず、今までの文
+    assert b.why_today(W1, "関西", "ja") == R["関西"]["reasons"][0]["ja"] and b.why_today(W1, "関西", "en") == R["関西"]["reasons"][0]["en"]
+    assert b.why_today(W1, "東京", "ja") == old_today[("東京", "ja")] and b.why_today(W1, "北陸", "ja") == old_today[("北陸", "ja")]
+    W7 = copy.deepcopy(W1)                                                                                 # 短い版（short_ja・short_en）が束に在れば、要点にはそれを出す（管区の札の文は長い版のまま）
+    W7["by_code"]["1-0"]["関西"]["reasons"][0].update(short_ja="関西は、契約の揚水（47万kW）が止まる計画の期間で、その分も市場で買っています。", short_en="  ")
+    assert b.why_today(W7, "関西", "ja") == "関西は、契約の揚水（47万kW）が止まる計画の期間で、その分も市場で買っています。"
+    assert b.why_today(W7, "関西", "en") == R["関西"]["reasons"][0]["en"]                                   # 空の短い版は使わない
+    assert b.why_text(W7, "1-0", "関西", "ja", full=True) == b.why_text(W1, "1-0", "関西", "ja", full=True)     # くわしい札は長い版のまま
+    assert b.why_text(W7, "1-0", "関西", "ja").startswith("関西は、契約の揚水（47万kW）が止まる計画の期間で、その分も市場で買っています。数字で見ると、")   # 並べる段は短い版
+    # 頁: 段と選んだ管区の札に同じ文が出て、検査（禁止の語・形）を通る
+    y = with_simple(d)
+    y["eprx"]["why"] = copy.deepcopy(W1)
+    y["eprx"]["why"]["basis"]["latest"] = y["eprx"]["latest_day"]
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    base = {lang: b.render(y, lang, "2026-11-24", "2026-11", allf)[0] for lang in ("ja", "en")}
+    for lang in ("ja", "en"):
+        check_page(base[lang], lang, y, ORDER_S)
+        assert htmllib.escape(b.why_text(y["eprx"]["why"], "1-0", "関西", lang), quote=False)[:60] in base[lang], lang
+        full = htmllib.escape(b.why_text(y["eprx"]["why"], "1-0", "関西", lang, full=True), quote=False)
+        assert full in base[lang] and base[lang].count(full) == 1, lang              # 全部の理由は、選んだ管区のくわしい札に1回だけ
+    assert "数字で見ると、" in base["ja"] and " In numbers: " in base["en"]
+    # 理由の出どころの一覧（束の eprx.why.events.source_note）は、訳の段の注に出す。束に無ければ出さない
+    assert "管区ごとの理由の出どころ" not in base["ja"]
+    ys = copy.deepcopy(y)
+    ys["eprx"]["why"]["events"] = {"source_note": {"ja": "管区ごとの理由の出どころ: 試験の出どころ。", "en": "Sources for the area notes: test sources."}}
+    for lang, want in (("ja", "管区ごとの理由の出どころ: 試験の出どころ。"), ("en", "Sources for the area notes: test sources.")):
+        hs = b.render(ys, lang, "2026-11-24", "2026-11", allf)[0]
+        check_page(hs, lang, ys, ORDER_S)
+        assert hs.count('<p class="md-note">%s</p>' % want) == 1, lang
+    # 見通しの札: 束に あす・これから1週間 の理由が在れば、札の理由の頭に出す。全国共通の理由は全国の札だけ・同じ種類は1回・表の替わりは繰り返さない
+    o = y["outlook"]
+    wk = (datetime.date.fromisoformat(o["made_on"]) + datetime.timedelta(days=5)).isoformat()
+    ev = lambda t, ja, **k: dict({"type": t, "cls": "event", "when": wk, "ja": ja, "en": "EN " + ja}, **k)      # noqa: E731
+    o["why_events"] = {"made_on": o["made_on"], "by_code": {"1-0": {
+        "全国": {"week": [ev("need", "全国共通の表の替わりの文です。", common=True), ev("holiday", "全国の休みの日の文です。")]},
+        "東京": {"tomorrow": [ev("need", "あすの表の替わりの文です。"), ev("weather", "あすの天気の文です。")],
+                 "week": [ev("need", "東京の表の替わりの文です。", common=True), ev("need", "東京だけの表の替わりの文です。"), ev("holiday", "東京の休みの日の文です。")]}}}}
+    L = b.long_of(y)
+    assert L, "見通しの合成の束が読めない"
+    S = b.series(y, L, "1-0", "東京")
+    S1 = dict(S, weeks=[])                                                                                           # あす だけを出している札
+    S7 = dict(S, weeks=[({"from": o["made_on"], "to": wk}, {"mid": 1.0})])                                           # これから1週間 も出している札
+    assert S["tom"], "合成の束の東京の一次調整力は、あすを出している"
+    h1_, _ = b.why_card(y, L, "ja", "1-0", "東京", S1)
+    assert "理由（決まっている予定）" in h1_ and h1_.index("理由（決まっている予定）") < h1_.index("理由（見通しの決め方）"), h1_
+    assert "あすの表の替わりの文です。" in h1_ and "あすの天気の文です。" in h1_ and "東京の休みの日の文です。" not in h1_, h1_          # 1週間を出していない札に、1週間の理由は出さない
+    h, kinds = b.why_card(y, L, "ja", "1-0", "東京", S7)
+    assert "東京だけの表の替わりの文です。" in h and "東京の休みの日の文です。" in h and "あすの天気の文です。" in h, h
+    assert "あすの表の替わりの文です。" not in h and "全国共通" not in h and "東京の表の替わりの文です。" not in h, h      # 同じ種類は1週間の文だけ・全国共通の物は管区の札に出さない
+    assert "に必要量の表が替わります" not in h and "新しい版に替わります" not in h, h                                    # 出来事の文で言った表の替わりは、「気をつける予定」で繰り返さない
+    SN = b.series(y, L, "1-0", b.NAT)
+    hn, _ = b.why_card(y, L, "ja", "1-0", b.NAT, dict(SN, weeks=S7["weeks"]))
+    assert "全国共通の表の替わりの文です。" in hn and "全国の休みの日の文です。" in hn, hn
+    he, _ = b.why_card(y, L, "en", "1-0", "東京", S7)
+    assert "Why (what is already scheduled)" in he and "EN 東京の休みの日の文です。" in he, he
+    z = copy.deepcopy(y)
+    z["outlook"]["why_events"]["made_on"] = "2026-11-20"                                                              # 古い理由（作った日が違う）は出さない
+    h0, _ = b.why_card(z, b.long_of(z), "ja", "1-0", "東京", b.series(z, b.long_of(z), "1-0", "東京"))
+    z2 = copy.deepcopy(y)
+    del z2["outlook"]["why_events"]
+    h1, _ = b.why_card(z2, b.long_of(z2), "ja", "1-0", "東京", b.series(z2, b.long_of(z2), "1-0", "東京"))
+    assert h0 == h1 and "理由（決まっている予定）" not in h0, "古い理由の束は、理由の無い束と同じ札"
+    for lang in ("ja", "en"):
+        check_page(b.render(y, lang, "2026-11-24", "2026-11", allf)[0], lang, y, ORDER_S)
+    # 理由の無い束の頁は、受け口を入れる前と1文字も変わらない（今までの試験の束＝理由なし、で焼いた頁を2通りの呼び方で比べる）
+    y0 = with_simple(d)
+    y0["eprx"]["why"] = make_why_cap(y0["eprx"]["latest_day"])
+    y0b = copy.deepcopy(y0)
+    for ar in y0b["eprx"]["why"]["by_code"].values():
+        for x in ar.values():
+            x["reasons"] = []                                                                                         # 空の理由は、無いのと同じ
+    for lang in ("ja", "en"):
+        assert b.render(y0, lang, "2026-11-24", "2026-11", allf)[0] == b.render(y0b, lang, "2026-11-24", "2026-11", allf)[0], lang
 
 
 if __name__ == "__main__":
