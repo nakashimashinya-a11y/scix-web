@@ -379,6 +379,7 @@ def main():
     area_why_cap_tests(d)
     cmp_same_tests()
     area_why_events_tests(d)
+    area_why_v2_tests(d)
     print("ok")
 
 
@@ -1173,6 +1174,102 @@ def area_why_events_tests(d):
             x["reasons"] = []                                                                                         # 空の理由は、無いのと同じ
     for lang in ("ja", "en"):
         assert b.render(y0, lang, "2026-11-24", "2026-11", allf)[0] == b.render(y0b, lang, "2026-11-24", "2026-11", allf)[0], lang
+
+
+
+def area_why_v2_tests(d):
+    """v2（束の eprx.why.events.v2 が true）: 理由が先・倍率は後ろ（2026-11-30 中島「倍率は結果。理由を知りたい。ちゃんと仕事をやれ」）。
+    印の無い束では今の題と札の言葉のまま。印のある束では新しい題・「こうなると、こう動く」の札（fl-wu）・数字の小さな行（fl-wnum）・訳の札（tag）・しくみの箱（fl-wd）・図の下の1文。
+    rules の欄が欠けても落ちない。"""
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    y = with_simple(d)
+    W = make_why_cap(y["eprx"]["latest_day"])
+    R = W["by_code"]["1-0"]
+    R["関西"]["reasons"] = [
+        {"type": "pumped", "cls": "event", "lead": True, "side": "req", "row": True, "ja": "関西は、契約の揚水が止まる計画で、その分も市場で買っています。",
+         "short_ja": "関西は、契約の揚水が止まっています。", "en": "In Kansai, contracted pumped storage is scheduled out, so that volume is bought in the market.",
+         "short_en": "In Kansai, contracted pumped storage is out."},
+        {"type": "outage", "cls": "event", "side": "bid", "ja": "関西の火力の1基が止まり、売りの札が減りました。", "en": "A thermal unit in Kansai went offline, so sell bids fell."},
+        {"type": "outcome", "cls": "outcome", "side": "result", "says_cap": True, "ja": "上限の10円に近い札も、コマの35%で通っています。", "en": "Bids near the 10-yen cap cleared in 35% of slots."},
+        {"type": "weather", "cls": "event", "side": "なにか", "ja": "曇りの日が続きました。", "en": "Cloudy days continued."}]
+    R["関西"]["tag"] = {"ja": "揚水が計画停止中", "en": "Contracted pumped storage out"}
+    R["東京"]["reasons"] = [{"type": "pumped", "cls": "struct", "lead": True, "ja": "東京は、契約の揚水の分を、買う量から差し引いています。", "en": "In Tokyo, the grid operator deducts contracted pumped storage."}]
+    R["九州"]["reasons"] = []
+    y["eprx"]["why"] = W
+    v1 = {lang: b.render(y, lang, "2026-11-24", "2026-11", allf)[0] for lang in ("ja", "en")}
+    for lang in ("ja", "en"):                                                                                   # 印なし: 今の題と札の言葉のまま・新しい作りは出ない
+        h = v1[lang]
+        assert ("なぜ高い・なぜ安い｜売りの札と買う量（直近7日）" if lang == "ja" else "Why high, why low | sell bids and volume sought (last 7 days)") in h, lang
+        assert not any(k in h for k in ('class="fl-wu"', "fl-wnum", 'class="fl-wd"', "fl-cws", "fl-wus", "揚水が計画停止中", "Contracted pumped storage out")), lang
+    assert "安い札から通る" in sec(v1["ja"], "outlook") or "札が足りない" in sec(v1["ja"], "outlook")
+    y2 = copy.deepcopy(y)
+    W2 = y2["eprx"]["why"]
+    W2.setdefault("events", {})["v2"] = True
+    W2["rules"] = {"made_for": "2026-11-24", "items": [
+        {"key": "pumped", "title": {"ja": "揚水が止まると", "en": "When contracted pumped storage is out"}, "arrow": {"ja": "買う量が増える", "en": "the volume sought rises"},
+         "now_short": {"ja": "いま: 関西", "en": "Now: Kansai"}, "now_n": 1, "move": {"ja": "動く事の1文。", "en": "What moves."},
+         "size": {"ja": "大きさの1文。", "en": "Size."}, "now": {"ja": "いまの事実。", "en": "Now fact."}, "ahead": {"ja": "1週間の事。", "en": "Week."}, "link": "c5"},
+        {"key": "cloud", "title": {"ja": "曇りが続くと", "en": "When cloudy days continue"}, "arrow": {"ja": "買う量が増える", "en": "the volume sought rises"},
+         "now_short": {"ja": "いま: なし", "en": "Now: none"}, "now_n": 0, "move": {"ja": "曇りの1文。", "en": "Cloud."}, "size": {"ja": "曇りの大きさ。", "en": "Cloud size."},
+         "now": {"ja": "直近7日はありません。", "en": "Nothing in the last 7 days."}, "link": "c2\"><script>"},
+        {"key": "broken", "title": {"ja": "欄が欠けた札"}}, "こわれた札", None]}
+    v2 = {lang: b.render(y2, lang, "2026-11-24", "2026-11", allf)[0] for lang in ("ja", "en")}
+    for lang in ("ja", "en"):
+        J = lang == "ja"
+        h, o = v2[lang], sec(v2[lang], "outlook")
+        check_page(h, lang, y2, ORDER_S)
+        assert ("なぜ高い・なぜ安い｜管区ごとの訳（直近7日）" if J else "Why high, why low | reasons by area (last 7 days)") in o and o.count('<h3 id="why">') == 1, lang
+        assert o.count('<details class="fl-wu">') == 2 and "欄が欠けた札" not in o and "<script>" not in o.split('id="why"')[1], lang       # 欠けた札は出さない・行き先の印は字を確かめる
+        assert '<span class="fl-wun z">' in o and ("こうなると、こう動く" if J else "When this happens, this moves") in o and "<table" not in o.split('id="why"')[1].split("<h3")[0], lang
+        assert o.count('class="fl-wd"') == 1 and o.index("fl-wus") < o.index('fl-wpc') < o.index('class="fl-wd"') < o.index('class="md-note"', o.index('class="fl-wd"')), lang
+        assert ("揚水が計画停止中" if J else "Contracted pumped storage out") in o and ("安い札から通る" if J else "Cheapest bids clear") not in o.split('id="why"')[1].split("<h3")[0], lang
+        assert ("関西は、契約の揚水が止まっています。" if J else "In Kansai, contracted pumped storage is out.") in o and "fl-wnum" in o, lang
+        assert ("この7日の訳は、まだ分かっていません。" if J else "The reason for these 7 days is not yet understood.") in o, lang
+        assert ("「売りの札 ÷ 買う量」は結果です。" if J else "Sell bids ÷ volume sought is a result.") in o and o.index("は結果です" if J else "is a result") < o.index('id="why"'), lang
+        assert ("買う量の側" if J else "Volume sought") in h and ("売りの札の側" if J else "Sell bids</span>") in h and ("取引の結果（数字）" if J else "Auction outcome (figures)") in h, lang
+    # 行の作り: 訳が先・数字は小さく後ろ。理由の無い管区は「まだ分かっていません」と数字
+    hd, nm = b.why_v2_row(W2, "1-0", "関西", "ja")
+    assert hd == "関西は、契約の揚水が止まっています。" and nm == "数字: 売りの札は買う量の0.56倍・通ったのは84%", (hd, nm)          # 行の数字は、倍と通った割合だけの短い1行
+    assert b.why_v2_row(W2, "1-0", "関西", "en")[1] == "Figures: sell bids 0.56× the volume sought; 84% accepted", b.why_v2_row(W2, "1-0", "関西", "en")
+    assert b.why_v2_row(W2, "1-0", "北陸", "ja")[1] == "数字: 売りの札は7MW（買う量の10%）・通ったのは86%", b.why_v2_row(W2, "1-0", "北陸", "ja")   # 札がごく少ない管区
+    W2b = copy.deepcopy(W2)                                                                                   # row は束の側で最大2つ・2つ目の頭の言葉も束の側＝頁はそのままつなぐ（日本語は空きなし・英語は空き1つ）
+    W2b["by_code"]["1-0"]["関西"]["reasons"][1].update(row=True, short_ja="売りの札の側では、火力の1基が止まりました。", short_en="Sell-bid side: a thermal unit went offline.")
+    assert b.why_v2_row(W2b, "1-0", "関西", "ja")[0] == "関西は、契約の揚水が止まっています。売りの札の側では、火力の1基が止まりました。"
+    assert b.why_v2_row(W2b, "1-0", "関西", "en")[0] == "In Kansai, contracted pumped storage is out. Sell-bid side: a thermal unit went offline."
+    W2c = copy.deepcopy(W2)                                                                                   # 新しい type の名前（few・noreq・noevent）にも依らない
+    W2c["by_code"]["1-0"]["九州"]["reasons"] = [{"type": "noevent", "side": "price", "row": True, "cls": "outcome", "lead": True, "ja": "出来事は見当たりません。", "en": "No event found."}]
+    hd, nm = b.why_v2_row(W2c, "1-0", "九州", "ja")
+    assert hd == "出来事は見当たりません。" and nm.startswith("数字: 売りの札は買う量の"), (hd, nm)
+    assert "上限" not in "".join(b.why_v2_row(W2, "1-0", a, "ja")[1] for a in b.AREA_SLUG) and "8月" not in "".join(b.why_v2_row(W2, "1-0", a, "ja")[1] for a in b.AREA_SLUG)
+    hd, nm = b.why_v2_row(W2, "1-0", "九州", "ja")
+    assert hd == "この7日の訳は、まだ分かっていません。" and nm.startswith("数字: 売りの札は"), (hd, nm)
+    hd, nm = b.why_v2_row(W2, "1-0", "東京", "ja")                                                             # row の無い管区は、いちばんの訳の短い1文
+    assert hd == "東京は、契約の揚水の分を、買う量から差し引いています。" and nm, (hd, nm)
+    assert b.why_v2_row(W2, "3-2", "東京", "ja")[1] == ""                                                       # 買う量ほぼ0・落札なしの管区は数字を付けない
+    fh = b.why_v2_full_html(W2, "1-0", "関西", "ja")
+    assert fh.index("買う量の側") < fh.index("売りの札の側") < fh.index("値段の側") < fh.index("取引の結果（数字）") and "曇りの日が続きました。" in fh.split("値段の側")[1], fh
+    assert fh.count("上限") == 1, fh                                                                            # 理由で言った上限の事は、数字で繰り返さない
+    # rules の欄が欠けても落ちない
+    for bad in (None, [], {"items": None}, {"items": [{}]}, {"items": [{"title": "字", "arrow": 3, "move": [], "now": {}}]}, "こわれた"):
+        W3 = copy.deepcopy(W2)
+        W3["rules"] = bad
+        assert b.why_rules_html(W3, "ja") == "", bad
+        y3 = copy.deepcopy(y2)
+        y3["eprx"]["why"] = W3
+        h3 = b.render(y3, "ja", "2026-11-24", "2026-11", allf)[0]
+        assert 'class="fl-wu"' not in h3 and "管区ごとの訳（直近7日）" in h3, bad
+    y5 = copy.deepcopy(d)                                                                                      # 上に「9管区を並べる」図の無い日（棒の形）も、訳が先・数字は小さく後ろ
+    y5["eprx"]["why"] = copy.deepcopy(W2)
+    y5["eprx"]["why"]["basis"]["latest"] = y5["eprx"]["latest_day"]
+    for lang in ("ja", "en"):
+        h5 = b.render(y5, lang, "2026-11-24", "2026-11", figs())[0]
+        o5 = h5.split('id="why"')[1].split("<h3")[0]
+        assert 'class="fl-wb fl-wp"' in o5 and "fl-wnum" in o5 and 'class="fl-wu"' in o5 and ("揚水が計画停止中" if lang == "ja" else "Contracted pumped storage out") in o5, lang
+        assert ("すぐ上の図にあります" if lang == "ja" else "in the panels just above") not in o5, lang
+    W4 = copy.deepcopy(W2)                                                                                     # 印が true 以外（"true"・1）は v2 にしない
+    for v in ("true", 1, False):
+        W4["events"]["v2"] = v
+        assert not b.why_v2(W4), v
 
 
 if __name__ == "__main__":
