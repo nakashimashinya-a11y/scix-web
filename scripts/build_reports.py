@@ -1076,8 +1076,8 @@ def main():
             html_, _ = render_month(m, doc, figs, page_imgs, bool(m["en_md"]), nav)
             d = f"research/{m['key']}"
             files[f"{d}/index.html"] = html_.encode("utf-8")
-            for name, rows, src in CSV_OUT:              # 隠れた表の CSV（1行目に出典）
-                files[f"{d}/{name}"] = csv_bytes(rows, src, m["key"], "ja")
+            for name, crows, src in CSV_OUT:             # 隠れた表の CSV（1行目に出典）。名前は crows（外の rows＝号の一覧を上書きしない。表を使わない号で一覧が壊れて落ちた＝2026-12-01）
+                files[f"{d}/{name}"] = csv_bytes(crows, src, m["key"], "ja")
             files[f"{d}/scix-bess-monthly-{m['key']}.pdf"] = open(m["pdf"], "rb").read()
             for n, p in figs.items():
                 files[f"{d}/f{n}.png"] = open(p, "rb").read()
@@ -1107,8 +1107,8 @@ def main():
             html_, _ = render_month_en(m, doc, figs, nav_en)
             d = f"en/research/{m['key']}"
             files[f"{d}/index.html"] = html_.encode("utf-8")
-            for name, rows, src in CSV_OUT:
-                files[f"{d}/{name}"] = csv_bytes(rows, src, m["key"], "en")
+            for name, crows, src in CSV_OUT:
+                files[f"{d}/{name}"] = csv_bytes(crows, src, m["key"], "en")
             files[f"{d}/scix-bess-monthly-{m['key']}-en.pdf"] = open(m["en_pdf"], "rb").read()
             for n, p in figs.items():
                 files[f"{d}/f{n}.png"] = open(p, "rb").read()

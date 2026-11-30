@@ -44,6 +44,13 @@
 - [発電所の停止（これから14日・200MW以上）](https://www.scix.co.jp/research/flash/balancing-outages.csv)
 - [見通し（全国・あす）](https://www.scix.co.jp/research/flash/balancing-outlook.csv)
 - [見通しの幅に入った割合（過去の試し）](https://www.scix.co.jp/research/flash/balancing-outlook-long-accuracy.csv)
+- [蓄電所の市場ノート 2026年12月号（2026年11月の数字）｜需給調整市場・卸電気・容量市場｜サイエンスエックス](https://www.scix.co.jp/research/2026-12): 蓄電所の市場ノート 2026年12月号（2026年11月の数字）。需給調整市場（EPRX）では、一次調整力の応札倍率は2026年10月（確報値）146.9%→2026年11月（速報値）134.1%、平均落札価格3.22円/kW・30分→2.90円/kW・30分です。
+- [この数字の表（CSV）: エリア / 2時間の値差（円/kWh） / 4時間の値差（円/kWh） / 4時間の値差が10円以上の日](https://www.scix.co.jp/research/2026-12/data-s14-1.csv)
+- [この数字の表（CSV）: 商品 / 募集量（MW） / 応札量（MW） / 落札量（MW） …](https://www.scix.co.jp/research/2026-12/data-s19-1.csv)
+- [この数字の表（CSV）: エリア / 月平均 / 前年同月 / 日中（8〜16時） …](https://www.scix.co.jp/research/2026-12/data-s19-2.csv)
+- [この数字の表（CSV）: 実需給年度 / 北海道 / 東北 / 東京 …](https://www.scix.co.jp/research/2026-12/data-s19-3.csv)
+- [この数字の表（CSV）: 追加オークションの実需給年度 / 北海道 / 東北 / 東京 …](https://www.scix.co.jp/research/2026-12/data-s19-4.csv)
+- [この数字の表（CSV）: 応札年度 / 区分 / 約定容量（万kW）](https://www.scix.co.jp/research/2026-12/data-s19-5.csv)
 - [蓄電所の市場ノート 2026年11月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-11): 蓄電所の市場ノート 2026年11月号。需給調整市場（EPRX）では、一次調整力（オンライン）は2026年9月（確報値）→2026年10月（速報値）で応札倍率124.3%→145.9%、平均落札価格3.42円→3.22円（円/kW・30分）でした。
 - [蓄電所の市場ノート 2026年10月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-10): 蓄電所の市場ノート 2026年10月号。需給調整市場（EPRX）では、一次調整力（オンライン）の応札倍率が2026年6月に106.8%と100%を超え、2026年9月は123.1%、平均落札価格は3.43円/kW・30分でした。
 - [蓄電所の市場ノート 2026年9月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-09): 蓄電所の市場ノート 2026年9月号。需給調整市場（EPRX）では、一次調整力（オンライン）の応札倍率が2026年6月に106.8%と100%を超え、今月は123.1%、平均落札価格は3.43円/kW・30分でした。
@@ -52,12 +59,12 @@
 - [蓄電所の市場ノート 2026年6月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-06): 蓄電所の市場ノート 2026年6月号。需給調整市場（EPRX）では、一次調整力（オンライン）の応札倍率が今月（2026年6月）106.8%と2025年4月以降で初めて100%を超え、平均落札価格は4.00円/kW・30分でした。
 - [蓄電所の市場ノート 2026年5月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-05): 蓄電所の市場ノート 2026年5月号。需給調整市場（EPRX）では、一次調整力（オンライン）の今月の応札倍率が71.0%で、100%を超えた月はまだ無く、平均落札価格は4.84円/kW・30分でした。
 - [蓄電所の市場ノート 2026年4月号｜需給調整市場・卸電気の価格・容量市場・接続検討｜サイエンスエックス](https://www.scix.co.jp/research/2026-04): 蓄電所の市場ノート 2026年4月号。需給調整市場（EPRX）では、一次調整力（オンライン）の今月の応札倍率が74.3%で、100%を超えた月はまだ無く、平均落札価格は4.27円/kW・30分でした。
-- [蓄電所の市場データ｜卸電気・容量市場の月ごとの推移（エリア別・前月差・CSV）｜サイエンスエックス](https://www.scix.co.jp/research/data): 卸電気（JEPX）のエリア別の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年10月の月ごとに表と図で。2026年10月のシステム（全国）の月平均は22.51円/kWh、4時間の値差は20.42円/kWh。容量市場のエリアプライスと長期脱炭素電源オークションの約定容量も。出典つき・CSV あり。
+- [蓄電所の市場データ｜卸電気・容量市場の月ごとの推移（エリア別・前月差・CSV）｜サイエンスエックス](https://www.scix.co.jp/research/data): 卸電気（JEPX）のエリア別の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年11月の月ごとに表と図で。2026年11月のシステム（全国）の月平均は28.88円/kWh、4時間の値差は22.59円/kWh。容量市場のエリアプライスと長期脱炭素電源オークションの約定容量も。出典つき・CSV あり。
 - [CSV をダウンロード（月×エリア・全指標）](https://www.scix.co.jp/research/data/jepx-spot-monthly.csv)
 - [CSV をダウンロード（エリアプライス）](https://www.scix.co.jp/research/data/capacity-main-auction.csv)
 - [CSV をダウンロード（約定容量）](https://www.scix.co.jp/research/data/long-term-decarbonization-auction.csv)
-- [東京エリアの市場データ｜卸電気の月平均・値差と容量市場の約定価格（月ごと）｜サイエンスエックス](https://www.scix.co.jp/research/area/tokyo): 東京エリアの卸電気（JEPX）の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年10月の月ごとに表と図で。2026年10月の月平均は27.02円/kWh、4時間の値差は17.14円/kWh。容量市場のエリアプライスと、このエリアの公開案件の件数も。
-- [九州エリアの市場データ｜卸電気の月平均・値差と容量市場の約定価格（月ごと）｜サイエンスエックス](https://www.scix.co.jp/research/area/kyushu): 九州エリアの卸電気（JEPX）の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年10月の月ごとに表と図で。2026年10月の月平均は15.07円/kWh、4時間の値差は19.30円/kWh。容量市場のエリアプライスと、このエリアの公開案件の件数も。
+- [東京エリアの市場データ｜卸電気の月平均・値差と容量市場の約定価格（月ごと）｜サイエンスエックス](https://www.scix.co.jp/research/area/tokyo): 東京エリアの卸電気（JEPX）の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年11月の月ごとに表と図で。2026年11月の月平均は31.94円/kWh、4時間の値差は17.83円/kWh。容量市場のエリアプライスと、このエリアの公開案件の件数も。
+- [九州エリアの市場データ｜卸電気の月平均・値差と容量市場の約定価格（月ごと）｜サイエンスエックス](https://www.scix.co.jp/research/area/kyushu): 九州エリアの卸電気（JEPX）の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年11月の月ごとに表と図で。2026年11月の月平均は23.28円/kWh、4時間の値差は25.38円/kWh。容量市場のエリアプライスと、このエリアの公開案件の件数も。
 
 ### English
 
@@ -70,6 +77,13 @@
 - [power plant outages (next 14 days, 200 MW or more)](https://www.scix.co.jp/en/research/flash/balancing-outages.csv)
 - [outlook (national, tomorrow)](https://www.scix.co.jp/en/research/flash/balancing-outlook.csv)
 - [share of actual values inside the outlook range (past tests)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long-accuracy.csv)
+- [Battery Storage Market Notes, December 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-12): Battery Storage Market Notes, December 2026 issue. In the balancing market (EPRX), the bid ratio for Primary reserve went from 146.9% in October 2026…
+- [These figures as a table (CSV): Area / 2-hour gap (yen/kWh) / 4-hour gap (yen/kWh) / Days with a 4-hour gap of 10 yen or more](https://www.scix.co.jp/en/research/2026-12/data-s14-1.csv)
+- [These figures as a table (CSV): Product / Requirement (MW) / Offered volume (MW) / Winning volume (MW) …](https://www.scix.co.jp/en/research/2026-12/data-s19-1.csv)
+- [These figures as a table (CSV): Area / Monthly average / Same month last year / Daytime (8:00 to 16:00) …](https://www.scix.co.jp/en/research/2026-12/data-s19-2.csv)
+- [These figures as a table (CSV): Delivery fiscal year / Hokkaido / Tohoku / Tokyo …](https://www.scix.co.jp/en/research/2026-12/data-s19-3.csv)
+- [These figures as a table (CSV): Delivery fiscal year of the additional auction / Hokkaido / Tohoku / Tokyo …](https://www.scix.co.jp/en/research/2026-12/data-s19-4.csv)
+- [These figures as a table (CSV): Bid fiscal year / Category / Contracted capacity (10,000 kW)](https://www.scix.co.jp/en/research/2026-12/data-s19-5.csv)
 - [Battery Storage Market Notes, November 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-11): Battery Storage Market Notes, November 2026 issue. In the balancing market (EPRX), Primary reserve (online) went from September 2026 (final) to October…
 - [Battery Storage Market Notes, October 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-10): Battery Storage Market Notes, October 2026 issue. In the balancing market (EPRX), the bid ratio for Primary reserve (online) went above 100% in June…
 - [Battery Storage Market Notes, September 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-09): Battery Storage Market Notes, September 2026 issue. In the balancing market (EPRX), the bid-to-requirement ratio for Primary reserve (online) passed 100%…
@@ -78,7 +92,7 @@
 - [Battery Storage Market Notes, June 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-06): Battery Storage Market Notes, June 2026 issue. In the balancing market (EPRX), the bid-to-offer ratio for Primary reserve (online) was 106.8% this month…
 - [Battery Storage Market Notes, May 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-05): Battery Storage Market Notes, May 2026 issue. In the balancing market (EPRX), this month's bid-to-procurement ratio for Primary reserve (online) was…
 - [Battery Storage Market Notes, April 2026 issue | ScienceX](https://www.scix.co.jp/en/research/2026-04): Battery Storage Market Notes, April 2026 issue. In the balancing market (EPRX), the bid ratio for Primary reserve (online) was 74.3% this month. No month…
-- [Battery Storage Market Data: JEPX spot and capacity prices | ScienceX](https://www.scix.co.jp/en/research/data): JEPX spot prices by area, monthly from Apr 2026 to Oct 2026: averages, daytime, evening, 4-hour and 2-hour spreads. Capacity market prices. Sources…
+- [Battery Storage Market Data: JEPX spot and capacity prices | ScienceX](https://www.scix.co.jp/en/research/data): JEPX spot prices by area, monthly from Apr 2026 to Nov 2026: averages, daytime, evening, 4-hour and 2-hour spreads. Capacity market prices. Sources…
 - [Download CSV (month × area, all measures)](https://www.scix.co.jp/en/research/data/jepx-spot-monthly.csv)
 - [Download CSV (area prices)](https://www.scix.co.jp/en/research/data/capacity-main-auction.csv)
 - [Download CSV (contracted capacity)](https://www.scix.co.jp/en/research/data/long-term-decarbonization-auction.csv)
