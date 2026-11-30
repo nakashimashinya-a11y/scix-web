@@ -363,6 +363,7 @@ def main():
     column_tests(d)
     simple_tests(d)
     area_why_tests(d)
+    area_why_cap_tests(d)
     print("ok")
 
 
@@ -889,7 +890,7 @@ def area_why_tests(d):
                 for bad in ("だから高い", "高く売れる", "蓄電池が", "火力が", "上がる見込み", "下がる見込み"):
                     assert bad not in txt, bad
             else:
-                for k in ("Sell bids total only 7 MW (10% of the volume sought; about 2 bids per time block).", "The cheapest bids are accepted first; 51% of the bids were accepted.",
+                for k in ("Sell bids total only 7 MW (10% of the volume sought; about 2 bids per time block).", "The cheapest clear first; 51% of bids were accepted.",
                           "In most slots, accepted bids were priced at 0.74–1.41 yen, a low level.", "This area's own volume sought is almost zero.", "include composite-product bids"):
                     assert k in txt, k
             # 東京の比べの月（値段が3割以上違う）は出し、四国（比べの月が無い）は出さない
@@ -925,6 +926,86 @@ def area_why_tests(d):
     assert b.why_today(W, "北陸", "ja") == "この日、北陸は、売りの札が買う量の4%（3MW）しかなく、平均はその少ない札のうち通った分（75%）の値付けです。", b.why_today(W, "北陸", "ja")
     assert b.why_today(W, "四国", "ja") == "四国は、売りの札が買う量の4.1倍あり、その93%が通りました（札の多くが安い値付け）。", b.why_today(W, "四国", "ja")
     assert b.why_today(W, "北海道", "ja") == "" and b.why_text(W, "1-0", "沖縄", "ja") == ""
+
+
+def make_why_cap(latest):
+    """make_why に、上限の近くの札が通ったコマの割合（cap_hit・2026-11-24〜30 に数えた値）と、使った上限・取引の単位を足した物（第2版の束の形）。"""
+    W = make_why(latest)
+    W["basis"]["caps"] = {"1-0": 10.0, "1-1": 10.0, "2-1": 10.0, "4-0": 10.0}
+    W["basis"]["slot_min"] = {"1-0": 30, "3-2": 30}
+    for a, ch in {"北海道": 0.22, "東北": 0.11, "東京": 0.003, "中部": 0.006, "北陸": 0.596, "関西": 0.354, "中国": 0.048, "四国": 0.054, "九州": 0.235}.items():
+        W["by_code"]["1-0"][a]["w7"].update(cap_hit=ch, cap_n=336)
+    W["by_code"]["3-2"]["東京"]["w7"].update(cap_hit=0.5, cap_n=10)     # 上限の無い商品に欄が在っても出さない
+    return W
+
+
+def area_why_cap_tests(d):
+    """第2版: 上限の近くの札が通ったコマの割合の文・事実だけの行の札・30分のコマの言い方・前置きと注・CSV の列・要点の1文。"""
+    y = with_simple(d)
+    y["eprx"]["why"] = make_why_cap(y["eprx"]["latest_day"])
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    for lang in ("ja", "en"):
+        J = lang == "ja"
+        h, _, _, core = b.render(y, lang, "2026-11-24", "2026-11", allf)
+        check_page(h, lang, y, ORDER_S)
+        assert not b.safety([core]) and not b.safety([core], b.brp.FORBIDDEN_EN), (b.safety([core]), b.safety([core], b.brp.FORBIDDEN_EN))
+        o = sec(h, "outlook")
+        txt = htmllib.unescape(re.sub(r"<[^>]+>", " ", o))
+        blk = o[o.index('class="fl-wc" data-code="1-0"'):]
+        blk = blk[:blk.index("</ol>")]
+        kinds = dict(re.findall(r'data-area="([a-z]+)".*?(?:<span class="fl-wk">([^<]*)</span>|<p class="t">(?!<span))', blk))
+        if J:
+            for k in ("上限（10円）の近くの札が、コマの60%で通っています。", "上限の近くの札が通ったコマは24%です。", "上限の近くの札は、ほとんど通っていません（コマの1%）。",
+                      "上限の近くの札は、ほとんど通っていません（コマの1%未満）。", "30分のコマごとに札2本ほど", "30分のコマごとに札91本ほど",
+                      "同じ管区でも、高い札（上限の近く）がどれだけ通っているかで平均が変わります。",
+                      "上限の近くの札が通ったコマ＝その管区の最高落札価格が上限の99%以上だったコマの割合（落札のあったコマのうち）。",
+                      "上限は一次調整力・一次調整力（オフライン枠）・複合商品・二次調整力①が10円で、三次調整力②には上限がありません。"):
+                assert k in txt, k
+            assert "取引の枠ごとに" not in blk and "札が16MWだった" in blk         # 30分と分かる日は30分・北陸は比べの月が無いので日の文は残す
+            assert "8月は4.15円" in blk
+            assert kinds.get("chubu") == "高い札は通らない" and kinds.get("chugoku") == "高い札は通らない", kinds
+            assert kinds.get("hokuriku") == "札がごく少ない" and kinds.get("tokyo") == "安い札から通る", kinds    # ほかの型の札は今のまま
+            assert kinds.get("kyushu", "") == "" and kinds.get("hokkaido", "") == "", kinds                     # 間（5%超〜30%未満）は札なし
+            # 文の順: 型の文 → 上限の文 → 3か月前の比べ
+            tk = re.search(r'data-area="tokyo".*?<p class="t">(.*?)</p>', blk).group(1)
+            assert tk.index("上限の近く") < tk.index("8月は"), tk
+            for bad in ("だから高い", "高く売れる", "蓄電池が", "火力が", "高い札が通るから"):
+                assert bad not in txt, bad
+        else:
+            for k in ("Bids near the price cap (10 yen) cleared in 60% of slots.", "Bids near the price cap cleared in 24% of slots.",
+                      "Bids near the price cap almost never cleared (1% of slots).", "about 2 bids per 30-minute slot", "Even within one area, the average shifts",
+                      "tertiary reserve 2 has no cap."):
+                assert k in txt, k
+            assert "High bids don" in blk
+        b32 = o[o.index('class="fl-wc" data-code="3-2"'):]
+        assert "上限" not in b32[:b32.index("</ol>")] and "price cap" not in b32[:b32.index("</ol>")], "上限の無い商品に上限の文"
+    c = b.why_csv(y, "ja").decode("utf-8")
+    head = c.splitlines()[0]
+    assert head.endswith(",型,上限（円/kW・30分）,上限の近くの札が通ったコマの割合,落札のあったコマの数"), head
+    assert "一次調整力,北陸," in c and ",tiny,10.00,0.596,336" in c, c
+    ce = b.why_csv(y, "en").decode("utf-8").splitlines()[0]
+    assert ce.endswith(",kind,price_cap,share_of_slots_near_cap,slots_with_awards"), ce
+    # 要点の1文: 事実だけの型の管区は、決め手になる時（30%以上か5%以下）だけ
+    W = y["eprx"]["why"]
+    assert b.why_today(W, "中部", "ja") == "中部は、直近7日に上限の近くの札がほとんど通っていません（コマの1%）。", b.why_today(W, "中部", "ja")
+    assert b.why_today(W, "九州", "ja") == "", b.why_today(W, "九州", "ja")
+    W2 = copy.deepcopy(W)
+    W2["by_code"]["1-0"]["九州"]["w7"]["cap_hit"] = 0.37
+    assert b.why_today(W2, "九州", "ja") == "九州は、直近7日に上限（10円）の近くの札がコマの37%で通りました。", b.why_today(W2, "九州", "ja")
+    assert b.why_cap_level(0.048) == "lo" and b.why_cap_level(0.054) == "lo" and b.why_cap_level(0.06) == "" and b.why_cap_level(0.295) == "hi"
+    # 札がごく少ない管区は、上限の文と3か月前の比べが両方ある日は「札が◯MWだった日」の文を省く（幅400で5行を超えないように）
+    W5 = copy.deepcopy(W)
+    W5["by_code"]["1-0"]["北陸"]["ago"] = {"month": "2026-08", "price": 3.59, "ratio": 0.26}
+    t5 = b.why_text(W5, "1-0", "北陸", "ja")
+    assert "札が16MWだった" not in t5 and t5.endswith("上限（10円）の近くの札が、コマの60%で通っています。8月は3.59円（札は買う量の0.26倍）でした。"), t5
+    # 上限の欄が無い束（第1版の形）では上限の文も札も出さない
+    W3 = make_why("2026-11-24")
+    assert "上限" not in b.why_text(W3, "1-0", "九州", "ja") and b.why_cap(W3, "1-0", "九州") is None
+    # 守りで外した商品（caps に無い）は、割合の欄が在っても出さない
+    W4 = copy.deepcopy(W)
+    del W4["basis"]["caps"]["1-0"]
+    assert b.why_cap(W4, "1-0", "北陸") is None and "上限" not in b.why_text(W4, "1-0", "北陸", "ja")
+    assert "一次調整力は、この割合を出していません。" in b.why_cap_note(W4, "ja")
 
 
 if __name__ == "__main__":
