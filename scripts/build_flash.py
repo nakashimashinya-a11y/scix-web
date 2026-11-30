@@ -1143,7 +1143,9 @@ def simple_block(d, L, lang, a):
             print("注: 札の理由を作れなかった（%s %s）: %s" % (a, c, str(ex)[:120]))
             why, ks = "", set()
         kinds |= ks
-        wt = why_text(why_of(d), c, a, lang, full=True) if (a != NAT and why_of(d)) else ""
+        wt = why_text(why_of(d), c, a, lang, full=True) if (a != NAT and why_of(d) and not why_v2(why_of(d))) else ""
+        if a != NAT and why_v2(why_of(d)):               # v2: 理由を側ごとにまとめた札（HTML）
+            why += why_v2_full_html(why_of(d), c, a, lang)
         if wt:
             why += '<div class="fl-cw"><b>%s</b>%s</div>' % (esc("値段の訳（直近7日）: " if J else "Why this price (last 7 days): "), esc(wt))
         cards.append('<div class="fl-card"><div class="n">%s</div><div class="q">%s</div>%s%s</div>' % (esc(pn(c)), esc(PROD_HINT[c][0 if J else 1]), "".join(rows), why))
@@ -2579,6 +2581,29 @@ WCSS = """
 .fl-wl.fl-wt .fl-wr .t{grid-column:auto}
 @media (max-width:600px){.fl-wl.fl-wt .fl-wr,.fl-en .fl-wl.fl-wt .fl-wr{grid-template-columns:minmax(0,1fr)}}
 """
+# v2（束の eprx.why.events.v2 が true の日だけ）: 理由が先・倍率は後ろ。「こうなると、こう動く」の札（fl-wu）・数字の小さな行（fl-wnum）・しくみの説明（fl-wd）・くわしい札の側ごとの段（fl-cws）
+WHY_CSS_V2 = """
+.fl-wuh{font-size:.95rem;color:var(--navy);margin:14px 0 6px;font-weight:800}
+.fl-wus{margin:0 0 12px;max-width:980px}
+.fl-wu{border:1px solid var(--border);border-radius:10px;background:#fff;margin:0 0 6px;padding:0 12px}
+.fl-wu>summary{cursor:pointer;padding:7px 0;font-size:.88rem;line-height:1.55;color:var(--text)}
+.fl-wu>summary b{color:var(--navy);font-weight:800}
+.fl-wu>summary .ar{margin-left:4px}
+.fl-wu>summary .fl-wun{margin-left:8px;font-size:.76rem;font-weight:700;color:#8A6420;overflow-wrap:anywhere}
+.fl-wu>summary .fl-wun.z{color:var(--text-2);font-weight:500}
+.fl-wu .b{padding:0 0 8px;font-size:.86rem;line-height:1.7}
+.fl-wu .b p{margin:0 0 5px}
+.fl-wu .b .sz{font-size:.8rem;color:var(--text-2)}
+.fl-wu .b .h{font-weight:800;color:var(--navy);margin-right:6px}
+.fl-wd{margin:8px 0 10px;max-width:980px}
+.fl-wd>summary{cursor:pointer;font-size:.88rem;font-weight:700;color:var(--navy);padding:4px 0}
+.fl-wd p{font-size:.88rem;line-height:1.75;color:var(--text-2);margin:4px 0 6px}
+.fl-wr .t .fl-wnum{display:block;font-size:.76rem;line-height:1.55;color:var(--text-2);margin-top:2px}
+.fl-cws{margin:4px 0 0}
+.fl-cws .h{display:block;font-size:.74rem;font-weight:800;color:var(--navy)}
+.fl-cws.r{font-size:.76rem}
+@media (max-width:600px){.fl-wu{padding:0 10px}.fl-wu>summary{font-size:.82rem;padding:6px 0}.fl-wu>summary .fl-wun{font-size:.72rem;margin-left:6px}}
+"""
 WHY_KIND_JA = {"tiny": "札がごく少ない", "pick": "安い札から通る", "cheap": "札が多く、ほぼ通る", "short": "札が足りない", "plain": "", "noreq": "買う量ほぼ0", "none": "落札なし"}
 WHY_KIND_EN = {"tiny": "Very few bids", "pick": "Cheapest bids clear", "cheap": "Many bids, nearly all clear", "short": "Bids fall short", "plain": "",
                "noreq": "Almost no own volume", "none": "No awards"}
@@ -2916,11 +2941,171 @@ def why_today(W, a, lang):
     return ""
 
 
+# ---- v2（束の eprx.why.events.v2 が true の日だけ）: 理由が先・倍率は後ろ
+# 2026-11-30 中島「倍率は結果。理由を知りたい。ちゃんと仕事をやれ」「揚水止まったらとか火力止まったら、曇り続いたらとか理由書いて」。
+# 束の側（作業域の bin/market_why_events.py）が足す欄: why.rules（「こうなると、こう動く」の札）・管区の tag（訳の札）・reasons[].side（買う量／売りの札／値段／取引の結果）・
+# reasons[].row（9管区を並べる段に出す文）。印の無い束では、頁は前と1バイトも変わらない（ここの関数は v2 の時だけ呼ぶ）。
+WHY_SIDES = ("req", "bid", "price", "result")
+WHY_SIDE_JA = {"req": "買う量の側", "bid": "売りの札の側", "price": "値段の側", "result": "取引の結果（数字）"}
+WHY_SIDE_EN = {"req": "Volume sought", "bid": "Sell bids", "price": "Price", "result": "Auction outcome (figures)"}
+WHY_UNKNOWN_JA = "この7日の訳は、まだ分かっていません。"
+WHY_UNKNOWN_EN = "The reason for these 7 days is not yet understood."
+WHY_RULE_PAGE = "column-balancing-stats-connections"   # 「こうなると、こう動く」の札の行き先（ナレッジ「えっ」と思う結びつき・印 #c1〜）
+
+
+def why_v2(W):
+    """束が v2（理由が先・倍率は後ろ）の見せ方を求めているか（印 eprx.why.events.v2 が true の時だけ）。"""
+    return bool(W) and dig(W, "events", "v2") is True
+
+
+def _wt(o, lang):
+    """{"ja": …, "en": …} の、その言葉の字（無い・字でない時は ""）。"""
+    v = o.get(lang) if isinstance(o, dict) else None
+    return v.strip() if isinstance(v, str) else ""
+
+
+def _wreasons(x, lang):
+    """その言葉の文が在る理由だけ（並びは束のまま）。"""
+    rs = x.get("reasons") if isinstance(x, dict) else None
+    return [r for r in rs if isinstance(r, dict) and isinstance(r.get(lang), str) and r[lang].strip()] if isinstance(rs, list) else []
+
+
+def _wside(r):
+    s = r.get("side")
+    return s if s in WHY_SIDES else "price"
+
+
+def why_tag(x, lang):
+    """管区の名前の横の札（束の tag＝訳の言葉）。無ければ ""。"""
+    return _wt(x.get("tag"), lang) if isinstance(x, dict) else ""
+
+
+def why_v2_row(W, c, a, lang):
+    """9管区を並べる段の1行（v2）: (訳の文, 数字の文)。訳＝reasons の row の文（短い版が在ればそれ・束の側で最大2つ）を、そのままつなぐ。row が無ければ、いちばんの訳の短い1文。
+    理由が無い管区は「まだ分かっていません」（落札なし・買う量ほぼ0の管区は今の文のまま）。数字は短い1行（why_numbers_short）を後ろに小さく出す（倍率が理由の顔をして出ない）。
+    理由の種類（type）の名前には依らない（side・row・lead・cls・short_* だけを見る）。"""
+    x = _wx(W, c, a)
+    if not x:
+        return "", ""
+    J = lang == "ja"
+    ok = _wreasons(x, lang)
+    if not ok:
+        if x.get("kind") in ("none", "noreq"):
+            return why_text_ratio(W, c, a, lang), ""
+        return (WHY_UNKNOWN_JA if J else WHY_UNKNOWN_EN), why_numbers_short(W, c, a, lang)
+    rows = [r for r in ok if r.get("row")]
+    if rows:
+        parts = []
+        for r in rows:
+            sh = r.get("short_" + lang)
+            parts.append(sh.strip() if (isinstance(sh, str) and sh.strip()) else r[lang].strip())
+        head = ("" if J else " ").join(parts)
+    else:
+        ev = why_events(x, lang)
+        head = ev["top"] or ev["text"]
+    return head, why_numbers_short(W, c, a, lang)
+
+
+def why_numbers_short(W, c, a, lang):
+    """並べる段の行の、数字の短い1行（売りの札 ÷ 買う量 と 通った割合だけ）。札がごく少ない管区は MW と割合。買う量ほぼ0・落札なしの管区は ""。
+    上限の近くの札・3か月前の月・値付けの幅は、行には出さず、選んだ管区のくわしい札の「取引の結果（数字）」にだけ出す。"""
+    J = lang == "ja"
+    x = _wx(W, c, a)
+    if not x:
+        return ""
+    w, k = x["w7"], x.get("kind")
+    r, aw, bid = w.get("ratio"), w.get("award"), w.get("bid")
+    if k in ("none", "noreq") or not (num_ok(r) and num_ok(aw)):
+        return ""
+    if k == "tiny" and num_ok(bid):
+        pct = ("1%未満" if r < 0.005 else _wpct(r) + "%") if J else ("under 1%" if r < 0.005 else _wpct(r) + "%")
+        return ("数字: 売りの札は%s（買う量の%s）・通ったのは%s%%" % (_wmw(bid, lang), pct, _wpct(aw))) if J else \
+            "Figures: sell bids %s (%s of the volume sought); %s%% accepted" % (_wmw(bid, lang), pct, _wpct(aw))
+    return ("数字: 売りの札は買う量の%s倍・通ったのは%s%%" % (_wr(r, lang), _wpct(aw))) if J else \
+        "Figures: sell bids %s× the volume sought; %s%% accepted" % (_wr(r, lang), _wpct(aw))
+
+
+def why_v2_row_html(W, c, a, lang):
+    """v2 の行の <p class="t"> の中身（札・訳の文・数字の小さな行）。作れない時は ""。"""
+    head, nums = why_v2_row(W, c, a, lang)
+    if not head:
+        return ""
+    tag = why_tag(_wx(W, c, a), lang)
+    return '%s%s%s' % (('<span class="fl-wk">%s</span>' % esc(tag)) if tag else "", esc(head),
+                       ('<span class="fl-wnum">%s</span>' % esc(nums)) if nums else "")
+
+
+def why_v2_full_html(W, c, a, lang):
+    """選んだ管区のくわしい札の「値段の訳（直近7日）」（v2・HTML）: 理由を側ごと（買う量／売りの札／値段）にまとめ、取引の結果と数字は最後に小さく。作れない時は ""。"""
+    x = _wx(W, c, a)
+    if not x:
+        return ""
+    J = lang == "ja"
+    sep = "" if J else " "
+    ok = _wreasons(x, lang)
+    grp = {s: [r[lang].strip() for r in ok if _wside(r) == s] for s in WHY_SIDES}
+    ev = why_events(x, lang)
+    nums = why_numbers(W, c, a, lang, cap=not ev["cap"], ago=not ev["rule"]).strip()
+    out = []
+    if not ok:
+        if x.get("kind") in ("none", "noreq"):
+            grp["result"] = [why_text_ratio(W, c, a, lang)]
+        else:
+            out.append('<p class="fl-cws">%s</p>' % esc(WHY_UNKNOWN_JA if J else WHY_UNKNOWN_EN))
+    if nums:
+        grp["result"] = grp["result"] + [("数字で見ると、" if J else "In numbers: ") + nums]
+    sh = WHY_SIDE_JA if J else WHY_SIDE_EN
+    for s in WHY_SIDES:
+        t = sep.join(y for y in grp[s] if y)
+        if t:
+            out.append('<p class="fl-cws%s"><span class="h">%s</span>%s</p>' % (" r" if s == "result" else "", esc(sh[s]), esc(t)))
+    if not out:
+        return ""
+    tag = why_tag(x, lang)
+    return '<div class="fl-cw"><b>%s</b>%s%s</div>' % (esc("値段の訳（直近7日）" if J else "Why this price (last 7 days)"),
+                                                       (' <span class="fl-wk">%s</span>' % esc(tag)) if tag else "", "".join(out))
+
+
+def why_rules_html(W, lang):
+    """「こうなると、こう動く」の段（v2・束の why.rules.items）。1枚ずつ閉じた <details class="fl-wu">。表は使わない。欄の欠けた札は出さない。1枚も無ければ ""。"""
+    J = lang == "ja"
+    its = dig(W, "rules", "items")
+    if not isinstance(its, list):
+        return ""
+    has_page = os.path.isfile(os.path.join(KN_ROOT, (WHY_RULE_PAGE if J else "en/" + WHY_RULE_PAGE) + ".html"))
+    cards = []
+    for it in its:
+        if not isinstance(it, dict):
+            continue
+        title, arrow, move, now = (_wt(it.get(k), lang) for k in ("title", "arrow", "move", "now"))
+        if not (title and arrow and move and now):
+            continue
+        size, ahead, nsh = (_wt(it.get(k), lang) for k in ("size", "ahead", "now_short"))
+        nn = it.get("now_n")
+        zero = isinstance(nn, (int, float)) and not isinstance(nn, bool) and nn == 0
+        lk = it.get("link")
+        href = (("/" if J else "/en/") + WHY_RULE_PAGE + "#" + lk) if (has_page and isinstance(lk, str) and re.match(r"^[A-Za-z0-9_-]{1,40}$", lk)) else ""
+        b = ['<p>%s</p>' % esc(move)]
+        if size:
+            b.append('<p class="sz">%s</p>' % esc(size))
+        b.append('<p><span class="h">%s</span>%s</p>' % (esc("いま（直近7日）" if J else "Now (last 7 days)"), esc(now)))
+        if ahead:
+            b.append('<p><span class="h">%s</span>%s</p>' % (esc("これから1週間" if J else "Next 7 days"), esc(ahead)))
+        if href:
+            b.append('<p><a href="%s">%s</a></p>' % (href, esc("くわしくは → 「えっ」と思う結びつき" if J else "More → Surprising connections")))
+        cards.append('<details class="fl-wu"><summary><b>%s</b><span class="ar">%s</span>%s</summary><div class="b">%s</div></details>' % (
+            esc(title), esc("→ " + arrow), ('<span class="fl-wun%s">%s</span>' % (" z" if zero else "", esc(nsh))) if nsh else "", "".join(b)))
+    if not cards:
+        return ""
+    return '<div class="fl-wus"><h4 class="fl-wuh">%s</h4>%s</div>' % (esc("こうなると、こう動く" if J else "When this happens, this moves"), "".join(cards))
+
+
 def why_rows_html(W, c, lang, sel="all", bars=True):
     """1つの商品の、9管区を決まった順（北海道→九州。値段で並べ替えない＝2026-11-30 中島「管区の並びが値段で変わると嫌だ。北海道が最初で最後が九州の並びで固定して。全部」）に
     並べた横棒の組（左＝値段、右＝売りの札÷買う量〔濃い＝通った分〕）と訳の文。bars=False（上に「9管区を並べる」図がある日）は、棒を出さずに管区の名前と訳の文だけ
     （値段と、売りの札÷買う量の棒は、その図に全部の商品ぶん並んでいる＝同じ棒を2回出さない）。"""
     J = lang == "ja"
+    v2 = why_v2(W)
     by = W["by_code"].get(c) or {}
     xs = [(a, _wx(W, c, a)) for a in AREA_SLUG if _wx(W, c, a)]
     if not xs:
@@ -2947,16 +3132,20 @@ def why_rows_html(W, c, lang, sel="all", bars=True):
         cp = why_cap(W, c, a)
         if x.get("kind") == "plain" and cp and why_cap_level(cp[1]):
             kn_ = (WHY_CAPK_JA if J else WHY_CAPK_EN)[why_cap_level(cp[1])]
-        t = why_text(W, c, a, lang)
         slug = AREA_SLUG[a]
+        if v2:                                       # 理由が先・倍率は後ろ（札は束の訳の言葉・数字は小さく後ろ）
+            th = why_v2_row_html(W, c, a, lang)
+        else:
+            t = why_text(W, c, a, lang)
+            th = ('%s%s' % (('<span class="fl-wk">%s</span>' % esc(kn_)) if kn_ else "", esc(t))) if t else ""
         if not bars:
-            if t:
-                li.append('<li class="fl-wr%s" data-area="%s" role="button" tabindex="0"><span class="a">%s</span><p class="t">%s%s</p></li>' % (
-                    " on" if sel == slug else "", slug, esc(a if J else AREA_EN[a]), ('<span class="fl-wk">%s</span>' % esc(kn_)) if kn_ else "", esc(t)))
+            if th:
+                li.append('<li class="fl-wr%s" data-area="%s" role="button" tabindex="0"><span class="a">%s</span><p class="t">%s</p></li>' % (
+                    " on" if sel == slug else "", slug, esc(a if J else AREA_EN[a]), th))
             continue
         li.append('<li class="fl-wr%s" data-area="%s" role="button" tabindex="0"%s><span class="a">%s</span><span class="fl-wb fl-wp">%s</span><span class="fl-wb fl-wq">%s</span>%s</li>' % (
             " on" if sel == slug else "", slug, (' title="%s"' % esc(tip)) if tip else "", esc(a if J else AREA_EN[a]), pb, qb,
-            ('<p class="t">%s%s</p>' % (('<span class="fl-wk">%s</span>' % esc(kn_)) if kn_ else "", esc(t))) if t else ""))
+            ('<p class="t">%s</p>' % th) if th else ""))
     if not bars:
         return ('<ol class="fl-wl fl-wt" aria-label="%s">%s</ol>' % (esc(("%s・管区ごとの値段の訳" % PROD_JA.get(c, c)) if J else "%s: why the price is what it is, by area" % PROD_EN.get(c, c)), "".join(li))) if li else ""
     head = '<div class="fl-wh" aria-hidden="true"><span></span><span>%s</span><span>%s</span></div>' % (
@@ -2978,7 +3167,12 @@ def why_block(d, lang, bars=True):
     if not codes:
         return ""
     per = ("%s〜%s（%d日）" % (md_ja(b["from"]), md_ja(b["to"]), b.get("days") or 0)) if J else "%s–%s (%d days)" % (md_en(b["from"]), md_en(b["to"]), b.get("days") or 0)
-    p = ['<h3 id="why">%s <small>%s</small></h3>' % (esc("なぜ高い・なぜ安い｜売りの札と買う量（直近7日）" if J else "Why high, why low | sell bids and volume sought (last 7 days)"), esc(per))]
+    v2 = why_v2(W)
+    if v2:
+        ttl = "なぜ高い・なぜ安い｜管区ごとの訳（直近7日）" if J else "Why high, why low | reasons by area (last 7 days)"
+    else:
+        ttl = "なぜ高い・なぜ安い｜売りの札と買う量（直近7日）" if J else "Why high, why low | sell bids and volume sought (last 7 days)"
+    p = ['<h3 id="why">%s <small>%s</small></h3>' % (esc(ttl), esc(per))]
     intro = ("同じ商品でも、管区で値段が違います。売りの札は、電源を持つ人が「この量をこの値段で」と出す申し込み、買う量は、その管区の送配電会社が買う量です。ここの値段は、その管区に電源がある札のうち、通った札の平均です。"
              "札が買う量に届かない管区では、出した札がほぼそのまま通るので、値段は売り手の値付けしだいです。札が買う量より多く、一部しか通らない管区では、安い札から先に通ります。" if J else
              "The same product can carry very different prices by area. A sell bid is an offer from a power source owner of a volume at a price; the volume sought is what the area's grid operator buys. "
@@ -2988,8 +3182,17 @@ def why_block(d, lang, bars=True):
     if (b.get("caps") or {}) and any(why_cap(W, c, a) for c in codes for a in AREA_SLUG):     # 上限の近くの札の割合を出せる日だけ
         intro += "同じ管区でも、高い札（上限の近く）がどれだけ通っているかで平均が変わります。" if J else \
                  " Even within one area, the average shifts with how often high bids (near the price cap) are accepted."
-    p.append("<p>%s</p>" % esc(intro))
-    if not bars:
+    if v2:                                           # 理由が先: 頭の説明は2文だけ。しくみの長い説明は後ろの開く箱に
+        p.append("<p>%s</p>" % esc("同じ商品でも、管区で値段が違います。その訳を、買う量（送配電が市場で買う量）を動かした出来事と、売りの札を動かした出来事に分けて書きます（倍率などの数字は結果なので、後ろに小さく添えます）。" if J else
+                                   "The same product can carry very different prices by area. The notes below give the reasons, split into events that moved the volume sought "
+                                   "(what the grid operator buys in the market) and events that moved sell bids; ratios and other figures are results, so they follow in small type."))
+        p.append(why_rules_html(W, lang))
+        if not bars:
+            p.append('<p class="fl-sub">%s</p>' % esc("値段と「売りの札 ÷ 買う量」の棒（結果）は、すぐ上の図にあります。下は、管区ごとの訳です（商品を選ぶと替わります）。" if J else
+                                                      "Prices and the sell bids ÷ volume sought bars (the results) are in the panels just above. Below are the reasons for each area (choose a product to switch)."))
+    else:
+        p.append("<p>%s</p>" % esc(intro))
+    if not bars and not v2:
         p.append('<p class="fl-sub">%s</p>' % esc("値段と「売りの札 ÷ 買う量」の棒は、すぐ上の図に、全部の商品を並べています。ここは、管区ごとの訳の文です（商品を選ぶと替わります。上の図の管区を押しても替わります）。" if J else
                                                   "Prices and the sell bids ÷ volume sought bars are in the panels just above, for every product. Below are the notes for each area "
                                                   "(choose a product to switch; tapping an area in the panels above switches too)."))
@@ -3001,6 +3204,8 @@ def why_block(d, lang, bars=True):
         p.append('<div class="fl-wc" data-code="%s"%s><p class="fl-sub"><b>%s</b></p>%s</div>' % (c, "" if c == first else " hidden", esc(PROD_JA.get(c, c) if J else PROD_EN.get(c, c)), rows[c]))
     p.append("</div>")
     p.append('<p class="fl-sub">%s</p>' % esc("行を押すと、その管区が選ばれます（上の図と下の図の印も替わります）。" if J else "Tap a row to choose that area (the marks in the charts above and below switch too)."))
+    if v2:
+        p.append('<details class="fl-wd"><summary>%s</summary><p>%s</p></details>' % (esc("売りの札・買う量・値段のしくみ" if J else "How sell bids, the volume sought and the price work"), esc(intro.strip())))
     base = PATH if J else PATH_EN
     p.append('<p class="md-note">%s <a href="%s/%s" download>%s</a></p>' % (esc(
         "数え方: 売りの札＝その管区に電源がある札の応札量（1コマあたりの平均）／買う量＝その管区の送配電の募集量／通った割合＝落札量÷応札量／値段＝通った札の平均（落札量で重み）／"
@@ -3227,6 +3432,11 @@ def sec_outlook(d, lang, L, F, data):
              ("下の段の棒が点線（1倍）より低い管区は、売りの札が買う量に届いていません。" if wq else "")) if J else
             ("Areas run in the same order, Hokkaido to Kyushu, in every panel. Where the bar (7-day average) and the line (latest day) are far apart, the latest day is away from the 7-day average (prices moved within those 7 days)." +
              (" In the lower part, a bar below the dotted 1× line means sell bids fall short of the volume sought." if wq else ""))))
+        if wq and why_v2(why_of(d)):                 # v2: 図の「売りの札 ÷ 買う量」は結果で、その訳は下の段に
+            p.append('<p class="fl-sub">%s<a href="#why">%s</a>%s</p>' % (
+                esc("「売りの札 ÷ 買う量」は結果です。その訳（揚水・発電機の停止・天気・休みの日・表の替わり）は、下の「" if J else
+                    "Sell bids ÷ volume sought is a result. The reasons behind it (pumped storage, generator outages, weather, non-working days, table changes) are in “"),
+                esc("なぜ高い・なぜ安い" if J else "Why high, why low"), esc("」に書いています。" if J else "” below.")))
         same_note = cmp_same_note(d, lang, hm)           # 「7日」と「あす」が同じ数字に見える商品がある日だけ、その訳を別の段で
         if same_note:
             p.append('<p class="fl-sub">%s</p>' % same_note)
@@ -3778,7 +3988,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
     else:
         h = brp.page_head_en(title, desc, PATH_EN, js, PATH)
     core = body.split(footer)[0]                    # 下の帯（会社の住所）を除いた中身＝禁止の語を見る相手
-    return h.replace("</style>", CSS + SCSS + WSCSS + NCSS + WCSS + "</style>", 1) + body, moves, week_of(d), core
+    return h.replace("</style>", CSS + SCSS + WSCSS + NCSS + WCSS + (WHY_CSS_V2 if why_v2(why_of(d)) else "") + "</style>", 1) + body, moves, week_of(d), core
 
 
 def csv_daily(d, lang):
