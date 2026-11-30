@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 百度/中文搜索引擎向け -->
+<meta name="applicable-device" content="pc,mobile">
+<meta name="renderer" content="webkit">
+<meta http-equiv="Cache-Control" content="no-transform">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>
+<style>
+
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans SC','Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+
+/* COLUMN 54（需給調整市場を統計で読む）だけの小さな足し */
+.article-body a.c54a{color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C}
+.c54go{font-size:.88em;background:var(--light-bg);border-left:3px solid var(--accent);padding:10px 16px;margin:0 0 26px;line-height:1.95;border-radius:0 6px 6px 0}
+.c54go b{color:var(--navy);font-weight:700}
+.c54words{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+.c54words dt{font-weight:700;color:var(--navy);white-space:nowrap}
+.c54words dd{margin:0}
+@media(max-width:600px){.c54words{grid-template-columns:1fr;gap:0}.c54words dd{margin:0 0 8px}}
+.c54note{font-size:.86em;color:var(--text-light);line-height:1.85}
+figure.c50fig figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+details.c54fold{margin:0 0 26px;border:1px solid var(--border);border-radius:6px;background:var(--white);padding:0 16px}
+details.c54fold>summary{cursor:pointer;padding:12px 0;font-size:.9em;font-weight:600;color:var(--navy)}
+details.c54fold[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
+details.c54fold ul{font-size:.92em}
+details.c54fold .table-wrap{margin:0 0 12px}
+figure.c50fig .c50top{margin-top:0}
+
+/* COLUMN 54-6（「えっ」と思う結びつき）だけの足し。表は使わず、札（箇条）と図で見せる */
+.k6v{display:inline-block;font-size:.8em;font-weight:700;line-height:1.5;padding:1px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.k6v.v-rule{background:#E9EEF8;color:#27407F;border-color:#BFCBE6}
+.k6v.v-hit{background:#E8F3EC;color:#1A7A4C;border-color:#BFDCCB}
+.k6v.v-half{background:#FBF3E0;color:#8A6A1E;border-color:#E9D6A6}
+.k6v.v-no{background:#F0F0EE;color:#555555;border-color:#D9D9D6}
+.k6v.v-est{background:#FFFFFF;color:#555555;border:1px dashed #9A9A9A}
+.k6legend{font-size:.86em;color:var(--text-light);line-height:2.1;margin:0 0 14px}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 20px}
+ol.k6path,ul.k6list,ul.k6none{list-style:none;padding:0;margin:22px 0 14px}
+ol.k6path>li,ul.k6list>li{border:1px solid var(--border);border-left:5px solid #C9C9C6;border-radius:0 6px 6px 0;background:var(--white);padding:13px 18px 9px;margin:0 0 12px}
+ol.k6path>li.v-rule,ul.k6list>li.v-rule{border-left-color:#3B5BA9}
+ol.k6path>li.v-hit,ul.k6list>li.v-hit{border-left-color:#2E8B62}
+ol.k6path>li.v-half,ul.k6list>li.v-half{border-left-color:#C49A3C}
+ul.k6list>li.v-no{border-left-color:#9A9A9A}
+ol.k6path p,ul.k6list p{margin:0 0 7px;font-size:.92em;line-height:1.85}
+ol.k6path p.k6h,ul.k6list p.k6h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:1em;line-height:1.6;margin:0 0 8px;color:var(--navy)}
+ul.k6list .k6n{display:inline-block;font-size:.78em;font-weight:700;color:var(--white);background:var(--navy);border-radius:999px;min-width:1.75em;text-align:center;line-height:1.75}
+ol.k6path p.k6flow,ul.k6list p.k6flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:.84em;line-height:1.5;margin:0 0 10px}
+p.k6flow span{background:var(--light-bg);border:1px solid var(--border);border-radius:4px;padding:2px 8px;color:var(--navy);font-weight:600}
+p.k6flow i{font-style:normal;color:#C49A3C;font-weight:700}
+ul.k6list .k6lb{display:inline-block;font-size:.8em;font-weight:700;color:var(--navy);background:var(--light-bg);border:1px solid var(--border);border-radius:3px;padding:0 7px;margin-right:8px;line-height:1.65;white-space:nowrap}
+ul.k6list p.k6go{font-size:.84em;color:var(--text-light);margin:4px 0 8px}
+ul.k6list p.k6go b{color:var(--navy)}
+ul.k6list figure.c50fig{margin:14px 0 10px}
+ul.k6none>li{border-left:3px solid #C9C9C6;padding:2px 0 2px 14px;margin:0 0 12px;font-size:.92em;line-height:1.85}
+ul.k6none>li>b{display:block;color:var(--navy)}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+
+/* COLUMN 54-7（管区ごとの値段の訳）だけの足し。札の形と色の札は 54-6 と同じ（確か＝緑・おそらく＝金・分からない＝灰） */
+ul.k7areas>li{border-left-color:#1F2A48;scroll-margin-top:80px}
+ul.k7areas p.k6h b{font-size:1.12em}
+.k7tag{font-size:.84em;color:var(--text-light);font-weight:600}
+ul.k7areas .k6lb{margin-right:6px}
+ul.k7areas .k6v{margin-right:8px}
+ul.k7areas>li>ul{margin:0 0 8px;padding-left:1.3em;font-size:.92em;line-height:1.85}
+ul.k7areas>li>ul>li{margin:0 0 4px}
+ul.k6none>li>b .k6v{margin-left:6px;vertical-align:1px}
+ol.k6path>li{border-left-color:#1F2A48}
+</style>
+<title>日本辅助服务市场的价格为什么因分区而异 — 从采购量、卖方报价与定价看北陆高、四国低的原因｜ScienceX</title>
+<meta name="description" content="即使是同一种产品，辅助服务市场的价格也因分区（area）而异。2026年11月3日〜30日的一次调频，排列是北陆最高、四国最低。我们把原因分为采购量・卖方报价・定价3个环节，用公开数据对北海道到九州的9个分区逐一做了核实。不清楚的地方，写明了不清楚。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/zh-column-balancing-stats-areas">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-balancing-stats-areas">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-balancing-stats-areas">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-balancing-stats-areas">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-balancing-stats-areas">
+<meta property="og:type" content="article">
+<meta property="og:title" content="日本辅助服务市场的价格为什么因分区而异 — 从采购量、卖方报价与定价看北陆高、四国低的原因｜ScienceX">
+<meta property="og:description" content="北陆为什么贵？四国为什么便宜？我们把辅助服务市场价格因分区而异的原因，分为采购量・卖方报价・定价3个环节，对全部9个分区用公开数据做了核实。">
+<meta property="og:url" content="https://www.scix.co.jp/zh-column-balancing-stats-areas">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="日本辅助服务市场的价格为什么因分区而异 — 从采购量、卖方报价与定价看北陆高、四国低的原因｜ScienceX">
+<meta name="twitter:description" content="北陆为什么贵？四国为什么便宜？我们把辅助服务市场价格因分区而异的原因，分为采购量・卖方报价・定价3个环节，对全部9个分区用公开数据做了核实。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-11-30">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "日本辅助服务市场的价格为什么因分区而异 — 从采购量、卖方报价与定价看北陆高、四国低的原因｜ScienceX",
+  "description": "即使是同一种产品，辅助服务市场的价格也因分区（area）而异。2026年11月3日〜30日的一次调频，排列是北陆最高、四国最低。我们把原因分为采购量・卖方报价・定价3个环节，用公开数据对北海道到九州的9个分区逐一做了核实。不清楚的地方，写明了不清楚。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "中岛晋也",
+    "url": "https://www.scix.co.jp/zh-company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://www.scix.co.jp/zh-column-balancing-stats-areas",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 54",
+    "url": "https://www.scix.co.jp/zh-column-balancing-stats"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://www.scix.co.jp/zh"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "洞见",
+      "item": "https://www.scix.co.jp/zh-knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EPRX与日本辅助服务市场指南",
+      "item": "https://www.scix.co.jp/zh-guide-balancing-market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "日本辅助服务市场的价格 为什么因分区而异 — 从采购量、卖方报价与定价 看北陆高、四国低的原因",
+      "item": "https://www.scix.co.jp/zh-column-balancing-stats-areas"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge#kn-cat-market" style="color:#555555;text-decoration:none">收益·市场</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-balancing-market" style="color:#555555;text-decoration:none">EPRX与日本辅助服务市场指南</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">日本辅助服务市场的价格 为什么因分区而异 — 从采购量、卖方报价与定价 看北陆高、四国低的原因</span></nav>
+<div class="article-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 54-7</span>
+      <span class="header-tag">市场分析</span>
+      <time class="header-date" datetime="2026-11-30">2026.11.30</time>
+    </div>
+    <h1>日本辅助服务市场的价格<br>为什么因分区而异<br>— 从采购量、卖方报价与定价<br>看北陆高、四国低的原因</h1>
+    <p class="header-desc">北陆为什么贵？四国为什么便宜？即使是同一种产品，价格也因分区而异。我们把原因分为采购量・卖方报价・定价3个环节，用公开数据对北海道到九州逐一做了核实。</p>
+  </div>
+</div>
+<div class="article-body">
+<!-- scix-summary:begin -->
+<div class="sum3" data-scix-summary><div class="s3-t">三句话说清</div><ol><li>分区价格的差异，产生于3个环节。采购量（所需量的表，以及签约抽水蓄能的扣除）、卖方报价（该分区内的电源，以及与批发市场的争夺・停运）、价格（产品的规则与联络线的额度）。</li><li>市场报告中的分区价格，是位于该分区的电源的报价中标的价格。2026年11月3日〜30日北陆的一次调频，每个时段的报价只有2笔左右，其定价直接成了价格。四国中标的报价，约6成被其他分区的输配电企业买走。</li><li>排列随月份而变。北陆的一次调频，从2026年3月14日起整体来看处于便宜的一侧。只有九州的报价接近上限价格的原因、东北的报价定价偏高的原因等，目前还不清楚。</li></ol></div>
+<!-- scix-summary:end -->
+<a target="_top" href="/zh-knowledge" class="back-link">← 返回洞见一览</a>
+<nav class="c50series" aria-label="COLUMN 54"><span class="lb">本系列共7篇</span><a target="_top" href="/zh-column-balancing-stats">COLUMN 54 导读</a><a target="_top" href="/zh-column-balancing-stats-quantity">54-2 采购量与座位</a><a target="_top" href="/zh-column-balancing-stats-bids">54-3 报价与价格</a><a target="_top" href="/zh-column-balancing-stats-daily">54-4 每日走势</a><a target="_top" href="/zh-column-balancing-stats-abroad">54-5 海外的先行研究</a><a target="_top" href="/zh-column-balancing-stats-connections">54-6 意想不到的关联</a><span class="cur">54-7 各分区价格的原因</span></nav>
+<p>“待命”是指在实际放电之前，以“随时能放”的状态等着。由输配电企业事先购买，是储能电站持有者的收入之一。买卖这种待命的，就是辅助服务市场（需給調整市場）。</p>
+<p>在这个市场，即使是同一种产品，价格也因分区（area）而异。2026年11月3日〜30日的一次调频（一次調整力，待命产品之一），排列是北陆最高（4.96日元）、四国最低（0.91日元）。差距超过5倍。</p>
+<p>这里说的分区价格，是<strong>位于该分区的电源的报价中标的价格</strong>。并不是该分区的输配电企业支付的价格（北陆输配电企业买下的报价平均为3.05日元）。</p>
+<p>看卖方报价是采购量的几倍（倍率），就能大致判断价格的高低。但是，倍率是结果。我们想知道的，是为什么采购量是这个大小，为什么卖方报价是这个量、这个定价。本公司用公开数据，对北海道到九州的9个分区逐一做了核实。</p>
+<p>先说结论：<strong>价格的差异，产生于采购量・卖方报价・价格的决定方式这3个环节</strong>。<strong>排列随月份而变，但不论哪个分区，差异产生的路径都是这3个环节</strong>。没能核实的地方，我们写明了不清楚。</p>
+<p class="c54note">数字由本公司汇总交易所（EPRX）的公开数值等得出。举例的数字，如无说明，均为2026年11月3日〜30日的平均（速报值）。只写“11月”的数字，是11月1日〜30日的平均。分区的需求为2026年4〜9月的平均，太阳能与风电的装机为2026年3月底的数量。价格的单位为 日元/kW・30分钟（让1kW以“随时能放”的状态待命30分钟的价格）。与批发电价（日元/kWh）的单位不同。1万kW即10MW。这是对过去的说明，并不表示今后的价格或采购量。现在的数字，刊登在每天早上的页面「<a class="c54a" target="_top" href="/en/research/flash#why">市场笔记：每日展望</a>」（英文）。</p>
+
+<div class="data-box">
+<p style="margin:0 0 8px"><strong>本页的结论，先用3行说</strong></p>
+<ol style="margin:0;padding-left:1.4em">
+<li>分区价格的差异，产生于3个环节。采购量（所需量的表，以及签约抽水蓄能的扣除）、卖方报价（该分区内的电源，以及与批发市场的争夺・停运）、价格（产品的规则与联络线的额度）。</li>
+<li>市场报告中的分区价格，是位于该分区的电源的报价中标的价格。2026年11月3日〜30日北陆的一次调频，每个时段的报价只有2笔左右，其定价直接成了价格。四国中标的报价，约6成被其他分区的输配电企业买走。</li>
+<li>排列随月份而变。北陆的一次调频，从2026年3月14日起整体来看处于便宜的一侧。只有九州的报价接近上限价格的原因、东北的报价定价偏高的原因等，目前还不清楚。</li>
+</ol>
+</div>
+
+<div class="data-box">
+<p style="margin:0 0 8px"><strong>本页使用的用语</strong></p>
+<dl class="c54words">
+<dt>分区</dt><dd>按输配电企业划分的地理范围（area）。即北海道・东北・东京・中部・北陆・关西・中国地区（日本本州西部）・四国・九州这9个（冲绳不在这个市场之内）。</dd>
+<dt>输配电企业</dt><dd>拥有分区内的输电线与配电线、保持电力平衡的企业（一般输配电企业，一般送配電事業者）。是待命的买方。</dd>
+<dt>时段</dt><dd>买卖待命时，每30分钟的一个区间。1天有48个时段。</dd>
+<dt>所需量的表</dt><dd>按月份・时间段列出需要多少待命的表（必要量の表）。由交易所（EPRX）公布。“表的大小”即所需的量。</dd>
+<dt>采购量</dt><dd>输配电企业决定在市场上事先购买的待命量（募集量）。是从表中的量，减去在市场之外确保的部分后剩下的量。</dd>
+<dt>签约抽水蓄能</dt><dd>输配电企业不经过市场、以合同锁定的抽水蓄能电站。能动用的日子，从表中扣除这部分。</dd>
+<dt>报价</dt><dd>卖方提交的量与价格的申报（応札）。决定价格称为“定价”，被买下称为“中标”。</dd>
+<dt>座位</dt><dd>待命产品“一次调频”（一次調整力）中，多数储能进入的类别（一次调频的离线类别，オフライン枠）。座位的报价是一次调频报价的一部分。</dd>
+<dt>上限价格</dt><dd>报价可以设定的价格上限。一次调频・二次调频①・复合产品，从2026年9月起为10日元。</dd>
+<dt>批发</dt><dd>买卖电力本身的交易所（JEPX）的市场。</dd>
+<dt>联络线</dt><dd>连接分区与分区的输电线。可用于待命交易的量（额度），按时段决定。</dd>
+<dt>削减系数</dt><dd>决定三次备用②的采购量时，乘在表上的、按分区・按月份的系数（0〜1）。</dd>
+</dl>
+<p class="c54note" style="margin:12px 0 0">一次调频・二次调频①・二次调频②・三次备用①・三次备用②・复合产品，是待命产品的名称（启动速度不同）。详细内容见系列入口的「<a class="c54a" target="_top" href="/zh-column-balancing-stats#words">先统一用语</a>」。</p>
+</div>
+
+<!-- scix-mid-cta:begin -->
+<aside class="scix-midcta" data-scix-midcta data-side="buy"><p>已取得接入系统研究答复的项目，在蓄电所市场销售。项目名称、所在县市、规模、电力手续阶段与照片，无需注册即可查看；价格与资料在免费注册后查看。</p><a class="scix-midcta-btn" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="mid" data-cta-target="market">在蓄电所市场查看在售项目（英文页面） →</a></aside>
+<!-- scix-mid-cta:end -->
+<h2 id="steps">价格的差异，产生于3个环节</h2>
+<p>分区的价格，依次经过以下3个环节决定。下面的带状图，从左到右读作“决定的因素 → 被决定的结果”。</p>
+<ol class="k6path">
+<li>
+<p class="k6h"><b>环节1　采购量，由所需量的表与扣除决定</b></p>
+<p class="k6flow"><span>分区需求的大小・太阳能与风电的量</span><i>→</i><span>所需量的表</span><i>→</i><span>签约抽水蓄能的扣除</span><i>→</i><span>采购量</span></p>
+<p>表的大小，与分区需求的大小，排列大致相同。决定表的因素因产品而异。一次调频与二次调频①，是应对最大一台发电机突然停机，以及日常波动的备量。二次调频②・三次备用①・复合产品，含有应对需求与可再生能源预测偏差的部分，因此有太阳能与风电越多的分区、相对需求越大的倾向（这是按9个分区的排名看到的倾向）。三次备用②是只应对太阳能与风电预测偏差的产品，规则不同（<a class="c54a" href="#tert2">见下文</a>）。</p>
+<p>接着，从表中扣除输配电企业以合同锁定的抽水蓄能部分。东北・东京・中部・关西・中国地区做扣除，北海道・北陆・四国・九州则把表中的量全部在市场上购买。在做扣除的分区，抽水蓄能停运的日子・恢复的日子，采购量会阶梯式变化。</p>
+</li>
+<li>
+<p class="k6h"><b>环节2　卖方报价，由该分区内的电源决定</b></p>
+<p class="k6flow"><span>现有电源（大型发电机・抽水蓄能・储能）</span><i>→</i><span>与批发的争夺・停运・天气</span><i>→</i><span>卖方报价的量与定价</span></p>
+<p>能提交报价的，只有位于该分区的电源。一次调频的报价中混有2种。进入座位的小额报价（1笔约2MW），与不进入座位的大额报价（非座位报价，1笔为13〜40MW）。在全国，在座位中标的报价全部是储能。全国中标的一次调频报价，含座位部分在内，火电占58%，储能占34%，水电・抽水蓄能占8%。二次调频①，火电占87%。</p>
+<p>发电机要选择是把电力本身卖到批发市场，还是拿出来做待命。批发电价高的时候，会转向卖电，待命的报价就减少。发电机一停运，这部分的报价也减少。抽水蓄能的报价，还会因白天是否抽水（天气）而变化。</p>
+</li>
+<li>
+<p class="k6h"><b>环节3　价格，由产品的规则与联络线的额度决定</b></p>
+<p class="k6flow"><span>分区报价的定价</span><i>→</i><span>能否也买其他分区的报价（产品的规则・联络线的额度）</span><i>→</i><span>分区的价格</span></p>
+<p>报价从便宜的开始依次中标。能买到哪里的报价，因产品而异。二次调频①只在分区内购买。一次调频与座位，只能在“北海道”“东北・东京”“中部到九州”这3个范围各自之内，也购买其他分区的报价。二次调频②・三次备用①・三次备用②・复合产品，可以在联络线额度之内，购买其他分区的报价。</p>
+<p>联络线的额度有方向。关西与四国之间，可用于待命交易的额度，在全部时段都是0。从东北流向东京的方向，额度为0的时段约占6成。北海道与本州之间（北本联络线），除三次备用②以外的产品额度平均约50MW、很小，北海道从本州买入的方向，在7成的时段被用完。</p>
+</li>
+</ol>
+<p class="c54go"><b>价格的读法</b>　市场报告中各分区的价格，是<b>位于该分区的电源的报价中标的价格</b>。在大量购买其他分区低价报价的分区，输配电企业支付的价格会比这更低（北陆的一次调频，电源的报价为4.96日元，输配电企业买下的报价平均为3.05日元）。</p>
+
+<figure class="c50fig" id="fig-a1" style="--fmin:600px"><figcaption class="c50top">图1　一次调频的“所需量的表”与“在市场上的采购量”。差额是签约抽水蓄能等的扣除（2026年11月3日〜30日的平均）</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a1-t a1-d">
+<title id="a1-t">一次调频的“所需量的表”与“在市场上的采购量”。差额是签约抽水蓄能等的扣除（2026年11月3日〜30日的平均）</title>
+<desc id="a1-d">北海道 51→51MW / 东北 136→107MW / 东京 389→242MW / 中部 253→177MW / 北陆 67→67MW / 关西 267→261MW / 中国地区 148→118MW / 四国 43→43MW / 九州 172→172MW</desc>
+<line x1="58.0" y1="354.0" x2="696.0" y2="354.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="358.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="286.4" x2="696.0" y2="286.4" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="290.9" font-size="12.5" fill="#666666" text-anchor="end">100</text>
+<line x1="58.0" y1="218.8" x2="696.0" y2="218.8" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="223.3" font-size="12.5" fill="#666666" text-anchor="end">200</text>
+<line x1="58.0" y1="151.1" x2="696.0" y2="151.1" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="155.6" font-size="12.5" fill="#666666" text-anchor="end">300</text>
+<line x1="58.0" y1="83.5" x2="696.0" y2="83.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="88.0" font-size="12.5" fill="#666666" text-anchor="end">400</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">MW</text>
+<rect x="58.0" y="34.0" width="12" height="12" fill="#B9C3DA" rx="2"/>
+<text x="75.0" y="44.0" font-size="12" fill="#1F2A48" text-anchor="start">表的大小</text>
+<rect x="149.6" y="34.0" width="12" height="12" fill="#1F2A48" rx="2"/>
+<text x="166.6" y="44.0" font-size="12" fill="#1F2A48" text-anchor="start">在市场上的采购量</text>
+<path d="M67.9,354.0 V323.5 Q67.9,319.5 71.9,319.5 H87.9 Q91.9,319.5 91.9,323.5 V354.0 Z" fill="#B9C3DA"><title>北海道・表的大小: 51MW</title></path>
+<path d="M94.9,354.0 V323.5 Q94.9,319.5 98.9,319.5 H114.9 Q118.9,319.5 118.9,323.5 V354.0 Z" fill="#1F2A48"><title>北海道・在市场上的采购量: 51MW</title></path>
+<text x="93.4" y="312.5" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">51</text>
+<path d="M138.8,354.0 V266.2 Q138.8,262.2 142.8,262.2 H158.8 Q162.8,262.2 162.8,266.2 V354.0 Z" fill="#B9C3DA"><title>东北・表的大小: 136MW</title></path>
+<path d="M165.8,354.0 V285.9 Q165.8,281.9 169.8,281.9 H185.8 Q189.8,281.9 189.8,285.9 V354.0 Z" fill="#1F2A48"><title>东北・在市场上的采购量: 107MW</title></path>
+<text x="164.3" y="255.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">136→107</text>
+<path d="M209.7,354.0 V95.0 Q209.7,91.0 213.7,91.0 H229.7 Q233.7,91.0 233.7,95.0 V354.0 Z" fill="#B9C3DA"><title>东京・表的大小: 389MW</title></path>
+<path d="M236.7,354.0 V194.6 Q236.7,190.6 240.7,190.6 H256.7 Q260.7,190.6 260.7,194.6 V354.0 Z" fill="#1F2A48"><title>东京・在市场上的采购量: 242MW</title></path>
+<text x="235.2" y="84.0" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">389→242</text>
+<path d="M280.6,354.0 V186.8 Q280.6,182.8 284.6,182.8 H300.6 Q304.6,182.8 304.6,186.8 V354.0 Z" fill="#B9C3DA"><title>中部・表的大小: 253MW</title></path>
+<path d="M307.6,354.0 V238.3 Q307.6,234.3 311.6,234.3 H327.6 Q331.6,234.3 331.6,238.3 V354.0 Z" fill="#1F2A48"><title>中部・在市场上的采购量: 177MW</title></path>
+<text x="306.1" y="175.8" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">253→177</text>
+<path d="M351.5,354.0 V313.0 Q351.5,309.0 355.5,309.0 H371.5 Q375.5,309.0 375.5,313.0 V354.0 Z" fill="#B9C3DA"><title>北陆・表的大小: 67MW</title></path>
+<path d="M378.5,354.0 V313.0 Q378.5,309.0 382.5,309.0 H398.5 Q402.5,309.0 402.5,313.0 V354.0 Z" fill="#1F2A48"><title>北陆・在市场上的采购量: 67MW</title></path>
+<text x="377.0" y="302.0" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">67</text>
+<path d="M422.4,354.0 V177.3 Q422.4,173.3 426.4,173.3 H442.4 Q446.4,173.3 446.4,177.3 V354.0 Z" fill="#B9C3DA"><title>关西・表的大小: 267MW</title></path>
+<path d="M449.4,354.0 V181.6 Q449.4,177.6 453.4,177.6 H469.4 Q473.4,177.6 473.4,181.6 V354.0 Z" fill="#1F2A48"><title>关西・在市场上的采购量: 261MW</title></path>
+<text x="447.9" y="166.3" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">267→261</text>
+<path d="M493.3,354.0 V257.9 Q493.3,253.9 497.3,253.9 H513.3 Q517.3,253.9 517.3,257.9 V354.0 Z" fill="#B9C3DA"><title>中国地区・表的大小: 148MW</title></path>
+<path d="M520.3,354.0 V278.2 Q520.3,274.2 524.3,274.2 H540.3 Q544.3,274.2 544.3,278.2 V354.0 Z" fill="#1F2A48"><title>中国地区・在市场上的采购量: 118MW</title></path>
+<text x="518.8" y="246.9" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">148→118</text>
+<path d="M564.2,354.0 V328.9 Q564.2,324.9 568.2,324.9 H584.2 Q588.2,324.9 588.2,328.9 V354.0 Z" fill="#B9C3DA"><title>四国・表的大小: 43MW</title></path>
+<path d="M591.2,354.0 V328.9 Q591.2,324.9 595.2,324.9 H611.2 Q615.2,324.9 615.2,328.9 V354.0 Z" fill="#1F2A48"><title>四国・在市场上的采购量: 43MW</title></path>
+<text x="589.7" y="317.9" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">43</text>
+<path d="M635.1,354.0 V241.5 Q635.1,237.5 639.1,237.5 H655.1 Q659.1,237.5 659.1,241.5 V354.0 Z" fill="#B9C3DA"><title>九州・表的大小: 172MW</title></path>
+<path d="M662.1,354.0 V241.5 Q662.1,237.5 666.1,237.5 H682.1 Q686.1,237.5 686.1,241.5 V354.0 Z" fill="#1F2A48"><title>九州・在市场上的采购量: 172MW</title></path>
+<text x="660.6" y="230.5" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">172</text>
+<text x="93.4" y="373.0" font-size="12" fill="#1F2A48" text-anchor="middle">北海道</text>
+<text x="164.3" y="373.0" font-size="12" fill="#1F2A48" text-anchor="middle">东北</text>
+<text x="235.2" y="373.0" font-size="12" fill="#1F2A48" text-anchor="middle">东京</text>
+<text x="306.1" y="373.0" font-size="12" fill="#1F2A48" text-anchor="middle">中部</text>
+<text x="377.0" y="373.0" font-size="12" fill="#1F2A48" text-anchor="middle">北陆</text>
+<text x="447.9" y="373.0" font-size="12" fill="#1F2A48" text-anchor="middle">关西</text>
+<text x="518.8" y="373.0" font-size="12" fill="#1F2A48" text-anchor="middle">中国地区</text>
+<text x="589.7" y="373.0" font-size="12" fill="#1F2A48" text-anchor="middle">四国</text>
+<text x="660.6" y="373.0" font-size="12" fill="#1F2A48" text-anchor="middle">九州</text>
+</svg></div><figcaption>出处：本公司根据电力供需调整力交易所（EPRX）的“调整力必要量”的表与交易结果（速报值）汇总。2026年11月3日〜30日，每个时段的平均。柱上的数字为“表 → 采购量”（相同时只写1个）。</figcaption></figure>
+<p>图1是环节1的例子。浅色柱（所需量的表）与深色柱（采购量）一样高的分区，是按表购买。东京・中部・东北・中国地区，采购量按签约抽水蓄能的部分变小。关西的签约抽水蓄能处于停运，几乎按表购买。</p>
+
+<figure class="c50fig" id="fig-a2" style="--fmin:600px"><figcaption class="c50top">图2　一次调频报价的构成。有小额“座位报价”多的分区，也有以大额报价为主的分区（2026年11月3日〜30日的平均）</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a2-t a2-d">
+<title id="a2-t">一次调频报价的构成。有小额“座位报价”多的分区，也有以大额报价为主的分区（2026年11月3日〜30日的平均）</title>
+<desc id="a2-d">北海道 进入座位的小额报价（1笔约2MW） 6MW（每时段3笔）・非座位报价（1笔为13〜40MW） 119MW（每时段3笔） / 东北 进入座位的小额报价（1笔约2MW） 46MW（每时段24笔）・非座位报价（1笔为13〜40MW） 53MW（每时段4笔） / 东京 进入座位的小额报价（1笔约2MW） 136MW（每时段70笔）・非座位报价（1笔为13〜40MW） 347MW（每时段17笔） / 中部 进入座位的小额报价（1笔约2MW） 121MW（每时段62笔）・非座位报价（1笔为13〜40MW） 180MW（每时段11笔） / 北陆 进入座位的小额报价（1笔约2MW） 4MW（每时段2笔）・非座位报价（1笔为13〜40MW） 7MW（每时段0.3笔） / 关西 进入座位的小额报价（1笔约2MW） 50MW（每时段26笔）・非座位报价（1笔为13〜40MW） 81MW（每时段3笔） / 中国地区 进入座位的小额报价（1笔约2MW） 48MW（每时段25笔）・非座位报价（1笔为13〜40MW） 84MW（每时段4笔） / 四国 进入座位的小额报价（1笔约2MW） 4MW（每时段2笔）・非座位报价（1笔为13〜40MW） 172MW（每时段6笔） / 九州 进入座位的小额报价（1笔约2MW） 79MW（每时段40笔）・非座位报价（1笔为13〜40MW） 106MW（每时段3笔）</desc>
+<line x1="58.0" y1="348.0" x2="696.0" y2="348.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="352.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="294.5" x2="696.0" y2="294.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="299.0" font-size="12.5" fill="#666666" text-anchor="end">100</text>
+<line x1="58.0" y1="241.1" x2="696.0" y2="241.1" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="245.6" font-size="12.5" fill="#666666" text-anchor="end">200</text>
+<line x1="58.0" y1="187.6" x2="696.0" y2="187.6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="192.1" font-size="12.5" fill="#666666" text-anchor="end">300</text>
+<line x1="58.0" y1="134.2" x2="696.0" y2="134.2" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="138.7" font-size="12.5" fill="#666666" text-anchor="end">400</text>
+<line x1="58.0" y1="80.7" x2="696.0" y2="80.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="85.2" font-size="12.5" fill="#666666" text-anchor="end">500</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">报价的量（MW）</text>
+<rect x="58.0" y="34.0" width="12" height="12" fill="#C49A3C" rx="2"/>
+<text x="75.0" y="44.0" font-size="12" fill="#1F2A48" text-anchor="start">进入座位的小额报价（1笔约2MW）</text>
+<rect x="310.8" y="34.0" width="12" height="12" fill="#1F2A48" rx="2"/>
+<text x="327.8" y="44.0" font-size="12" fill="#1F2A48" text-anchor="start">非座位报价（1笔为13〜40MW）</text>
+<rect x="75.4" y="344.7" width="36.0" height="3.3" fill="#C49A3C"><title>北海道・进入座位的小额报价（1笔约2MW）: 6MW</title></rect>
+<path d="M75.4,343.2 V285.3 Q75.4,281.3 79.4,281.3 H107.4 Q111.4,281.3 111.4,285.3 V343.2 Z" fill="#1F2A48"><title>北海道・非座位报价（1笔为13〜40MW）: 119MW</title></path>
+<text x="93.4" y="274.3" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">125</text>
+<rect x="146.3" y="323.6" width="36.0" height="24.4" fill="#C49A3C"><title>东北・进入座位的小额报价（1笔约2MW）: 46MW</title></rect>
+<path d="M146.3,322.1 V299.2 Q146.3,295.2 150.3,295.2 H178.3 Q182.3,295.2 182.3,299.2 V322.1 Z" fill="#1F2A48"><title>东北・非座位报价（1笔为13〜40MW）: 53MW</title></path>
+<text x="164.3" y="288.2" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">99</text>
+<rect x="217.2" y="275.4" width="36.0" height="72.6" fill="#C49A3C"><title>东京・进入座位的小额报价（1笔约2MW）: 136MW</title></rect>
+<path d="M217.2,273.9 V94.1 Q217.2,90.1 221.2,90.1 H249.2 Q253.2,90.1 253.2,94.1 V273.9 Z" fill="#1F2A48"><title>东京・非座位报价（1笔为13〜40MW）: 347MW</title></path>
+<text x="235.2" y="83.1" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">482</text>
+<rect x="288.1" y="283.3" width="36.0" height="64.7" fill="#C49A3C"><title>中部・进入座位的小额报价（1笔约2MW）: 121MW</title></rect>
+<path d="M288.1,281.8 V191.2 Q288.1,187.2 292.1,187.2 H320.1 Q324.1,187.2 324.1,191.2 V281.8 Z" fill="#1F2A48"><title>中部・非座位报价（1笔为13〜40MW）: 180MW</title></path>
+<text x="306.1" y="180.2" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">301</text>
+<rect x="359.0" y="346.1" width="36.0" height="1.9" fill="#C49A3C"><title>北陆・进入座位的小额报价（1笔约2MW）: 4MW</title></rect>
+<path d="M359.0,344.6 V343.5 Q359.0,342.3 360.1,342.3 H393.9 Q395.0,342.3 395.0,343.5 V344.6 Z" fill="#1F2A48"><title>北陆・非座位报价（1笔为13〜40MW）: 7MW</title></path>
+<text x="377.0" y="335.3" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">11</text>
+<rect x="429.9" y="321.1" width="36.0" height="26.9" fill="#C49A3C"><title>关西・进入座位的小额报价（1笔约2MW）: 50MW</title></rect>
+<path d="M429.9,319.6 V282.0 Q429.9,278.0 433.9,278.0 H461.9 Q465.9,278.0 465.9,282.0 V319.6 Z" fill="#1F2A48"><title>关西・非座位报价（1笔为13〜40MW）: 81MW</title></path>
+<text x="447.9" y="271.0" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">131</text>
+<rect x="500.8" y="322.3" width="36.0" height="25.7" fill="#C49A3C"><title>中国地区・进入座位的小额报价（1笔约2MW）: 48MW</title></rect>
+<path d="M500.8,320.8 V281.2 Q500.8,277.2 504.8,277.2 H532.8 Q536.8,277.2 536.8,281.2 V320.8 Z" fill="#1F2A48"><title>中国地区・非座位报价（1笔为13〜40MW）: 84MW</title></path>
+<text x="518.8" y="270.2" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">133</text>
+<rect x="571.7" y="346.0" width="36.0" height="2.0" fill="#C49A3C"><title>四国・进入座位的小额报价（1笔约2MW）: 4MW</title></rect>
+<path d="M571.7,344.5 V258.2 Q571.7,254.2 575.7,254.2 H603.7 Q607.7,254.2 607.7,258.2 V344.5 Z" fill="#1F2A48"><title>四国・非座位报价（1笔为13〜40MW）: 172MW</title></path>
+<text x="589.7" y="247.2" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">176</text>
+<rect x="642.6" y="305.6" width="36.0" height="42.4" fill="#C49A3C"><title>九州・进入座位的小额报价（1笔约2MW）: 79MW</title></rect>
+<path d="M642.6,304.1 V252.8 Q642.6,248.8 646.6,248.8 H674.6 Q678.6,248.8 678.6,252.8 V304.1 Z" fill="#1F2A48"><title>九州・非座位报价（1笔为13〜40MW）: 106MW</title></path>
+<text x="660.6" y="241.8" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">186</text>
+<text x="93.4" y="367.0" font-size="12" fill="#1F2A48" text-anchor="middle">北海道</text>
+<text x="93.4" y="383.0" font-size="11" fill="#666666" text-anchor="middle">3＋3笔</text>
+<text x="164.3" y="367.0" font-size="12" fill="#1F2A48" text-anchor="middle">东北</text>
+<text x="164.3" y="383.0" font-size="11" fill="#666666" text-anchor="middle">24＋4笔</text>
+<text x="235.2" y="367.0" font-size="12" fill="#1F2A48" text-anchor="middle">东京</text>
+<text x="235.2" y="383.0" font-size="11" fill="#666666" text-anchor="middle">70＋17笔</text>
+<text x="306.1" y="367.0" font-size="12" fill="#1F2A48" text-anchor="middle">中部</text>
+<text x="306.1" y="383.0" font-size="11" fill="#666666" text-anchor="middle">62＋11笔</text>
+<text x="377.0" y="367.0" font-size="12" fill="#1F2A48" text-anchor="middle">北陆</text>
+<text x="377.0" y="383.0" font-size="11" fill="#666666" text-anchor="middle">2＋0.3笔</text>
+<text x="447.9" y="367.0" font-size="12" fill="#1F2A48" text-anchor="middle">关西</text>
+<text x="447.9" y="383.0" font-size="11" fill="#666666" text-anchor="middle">26＋3笔</text>
+<text x="518.8" y="367.0" font-size="12" fill="#1F2A48" text-anchor="middle">中国地区</text>
+<text x="518.8" y="383.0" font-size="11" fill="#666666" text-anchor="middle">25＋4笔</text>
+<text x="589.7" y="367.0" font-size="12" fill="#1F2A48" text-anchor="middle">四国</text>
+<text x="589.7" y="383.0" font-size="11" fill="#666666" text-anchor="middle">2＋6笔</text>
+<text x="660.6" y="367.0" font-size="12" fill="#1F2A48" text-anchor="middle">九州</text>
+<text x="660.6" y="383.0" font-size="11" fill="#666666" text-anchor="middle">40＋3笔</text>
+</svg></div><figcaption>出处：本公司根据电力供需调整力交易所（EPRX）的交易结果（速报值）汇总。2026年11月3日〜30日，每个时段的平均。座位（一次调频的离线类别）包含在一次调频之内。分区名称下方为每个时段的笔数（座位报价＋非座位报价）。在全国，在座位中标的报价全部是储能。各分区电源的种类没有公布。</figcaption></figure>
+<p>图2是环节2的例子。东京与中部，进入座位的小额报价每个时段出现60〜70笔。北海道与四国，小额报价只有2〜3笔左右，大部分是非座位的大额报价（据推测是大型发电机的报价）。北陆两种都很少，合计每个时段约2笔。各分区电源的种类没有公布。</p>
+
+<figure class="c50fig" id="fig-a3" style="--fmin:600px"><figcaption class="c50top">图3　一次调频的跨分区买卖。北陆・关西・东北是买方，四国・中部是卖方（2026年11月3日〜30日）</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 418" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a3-t a3-d">
+<title id="a3-t">一次调频的跨分区买卖。北陆・关西・东北是买方，四国・中部是卖方（2026年11月3日〜30日）</title>
+<desc id="a3-d">北海道 输配电企业买下的量中，其他分区的报价 0%・中标报价中，被其他分区输配电企业买下的部分 0% / 东北 输配电企业买下的量中，其他分区的报价 44%・中标报价中，被其他分区输配电企业买下的部分 0% / 东京 输配电企业买下的量中，其他分区的报价 0%・中标报价中，被其他分区输配电企业买下的部分 15% / 中部 输配电企业买下的量中，其他分区的报价 0%・中标报价中，被其他分区输配电企业买下的部分 34% / 北陆 输配电企业买下的量中，其他分区的报价 78%・中标报价中，被其他分区输配电企业买下的部分 6% / 关西 输配电企业买下的量中，其他分区的报价 48%・中标报价中，被其他分区输配电企业买下的部分 2% / 中国地区 输配电企业买下的量中，其他分区的报价 32%・中标报价中，被其他分区输配电企业买下的部分 19% / 四国 输配电企业买下的量中，其他分区的报价 0%・中标报价中，被其他分区输配电企业买下的部分 64% / 九州 输配电企业买下的量中，其他分区的报价 17%・中标报价中，被其他分区输配电企业买下的部分 8%</desc>
+<line x1="58.0" y1="372.0" x2="696.0" y2="372.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="376.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="301.0" x2="696.0" y2="301.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="305.5" font-size="12.5" fill="#666666" text-anchor="end">25</text>
+<line x1="58.0" y1="230.0" x2="696.0" y2="230.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="234.5" font-size="12.5" fill="#666666" text-anchor="end">50</text>
+<line x1="58.0" y1="159.0" x2="696.0" y2="159.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="163.5" font-size="12.5" fill="#666666" text-anchor="end">75</text>
+<line x1="58.0" y1="88.0" x2="696.0" y2="88.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="92.5" font-size="12.5" fill="#666666" text-anchor="end">100</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">比例（%）</text>
+<rect x="58.0" y="34.0" width="12" height="12" fill="#1F2A48" rx="2"/>
+<text x="75.0" y="44.0" font-size="12" fill="#1F2A48" text-anchor="start">输配电企业买下的量中，其他分区的报价</text>
+<rect x="323.2" y="34.0" width="12" height="12" fill="#C49A3C" rx="2"/>
+<text x="340.2" y="44.0" font-size="12" fill="#1F2A48" text-anchor="start">中标报价中，被其他分区输配电企业买下的部分</text>
+<path d="M67.9,372.0 V371.1 Q67.9,370.3 68.8,370.3 H91.1 Q91.9,370.3 91.9,371.1 V372.0 Z" fill="#1F2A48"><title>北海道・输配电企业买下的量中，其他分区的报价: 0%</title></path>
+<path d="M94.9,372.0 V371.1 Q94.9,370.3 95.8,370.3 H118.1 Q118.9,370.3 118.9,371.1 V372.0 Z" fill="#C49A3C"><title>北海道・中标报价中，被其他分区输配电企业买下的部分: 0%</title></path>
+<path d="M138.8,372.0 V251.2 Q138.8,247.2 142.8,247.2 H158.8 Q162.8,247.2 162.8,251.2 V372.0 Z" fill="#1F2A48"><title>东北・输配电企业买下的量中，其他分区的报价: 44%</title></path>
+<text x="150.8" y="241.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">44%</text>
+<path d="M165.8,372.0 V371.1 Q165.8,370.3 166.7,370.3 H189.0 Q189.8,370.3 189.8,371.1 V372.0 Z" fill="#C49A3C"><title>东北・中标报价中，被其他分区输配电企业买下的部分: 0%</title></path>
+<path d="M209.7,372.0 V371.1 Q209.7,370.3 210.6,370.3 H232.9 Q233.7,370.3 233.7,371.1 V372.0 Z" fill="#1F2A48"><title>东京・输配电企业买下的量中，其他分区的报价: 0%</title></path>
+<path d="M236.7,372.0 V332.0 Q236.7,328.0 240.7,328.0 H256.7 Q260.7,328.0 260.7,332.0 V372.0 Z" fill="#C49A3C"><title>东京・中标报价中，被其他分区输配电企业买下的部分: 15%</title></path>
+<text x="248.7" y="322.0" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">15%</text>
+<path d="M280.6,372.0 V371.1 Q280.6,370.3 281.5,370.3 H303.8 Q304.6,370.3 304.6,371.1 V372.0 Z" fill="#1F2A48"><title>中部・输配电企业买下的量中，其他分区的报价: 0%</title></path>
+<path d="M307.6,372.0 V279.6 Q307.6,275.6 311.6,275.6 H327.6 Q331.6,275.6 331.6,279.6 V372.0 Z" fill="#C49A3C"><title>中部・中标报价中，被其他分区输配电企业买下的部分: 34%</title></path>
+<text x="319.6" y="269.6" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">34%</text>
+<path d="M351.5,372.0 V154.8 Q351.5,150.8 355.5,150.8 H371.5 Q375.5,150.8 375.5,154.8 V372.0 Z" fill="#1F2A48"><title>北陆・输配电企业买下的量中，其他分区的报价: 78%</title></path>
+<text x="363.5" y="144.8" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">78%</text>
+<path d="M378.5,372.0 V359.0 Q378.5,355.0 382.5,355.0 H398.5 Q402.5,355.0 402.5,359.0 V372.0 Z" fill="#C49A3C"><title>北陆・中标报价中，被其他分区输配电企业买下的部分: 6%</title></path>
+<path d="M422.4,372.0 V239.5 Q422.4,235.5 426.4,235.5 H442.4 Q446.4,235.5 446.4,239.5 V372.0 Z" fill="#1F2A48"><title>关西・输配电企业买下的量中，其他分区的报价: 48%</title></path>
+<text x="434.4" y="229.5" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">48%</text>
+<path d="M449.4,372.0 V368.7 Q449.4,365.5 452.7,365.5 H470.1 Q473.4,365.5 473.4,368.7 V372.0 Z" fill="#C49A3C"><title>关西・中标报价中，被其他分区输配电企业买下的部分: 2%</title></path>
+<path d="M493.3,372.0 V285.2 Q493.3,281.2 497.3,281.2 H513.3 Q517.3,281.2 517.3,285.2 V372.0 Z" fill="#1F2A48"><title>中国地区・输配电企业买下的量中，其他分区的报价: 32%</title></path>
+<text x="505.3" y="275.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">32%</text>
+<path d="M520.3,372.0 V322.6 Q520.3,318.6 524.3,318.6 H540.3 Q544.3,318.6 544.3,322.6 V372.0 Z" fill="#C49A3C"><title>中国地区・中标报价中，被其他分区输配电企业买下的部分: 19%</title></path>
+<text x="532.3" y="312.6" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">19%</text>
+<path d="M564.2,372.0 V371.1 Q564.2,370.3 565.0,370.3 H587.3 Q588.2,370.3 588.2,371.1 V372.0 Z" fill="#1F2A48"><title>四国・输配电企业买下的量中，其他分区的报价: 0%</title></path>
+<path d="M591.2,372.0 V193.7 Q591.2,189.7 595.2,189.7 H611.2 Q615.2,189.7 615.2,193.7 V372.0 Z" fill="#C49A3C"><title>四国・中标报价中，被其他分区输配电企业买下的部分: 64%</title></path>
+<text x="603.2" y="183.7" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">64%</text>
+<path d="M635.1,372.0 V327.2 Q635.1,323.2 639.1,323.2 H655.1 Q659.1,323.2 659.1,327.2 V372.0 Z" fill="#1F2A48"><title>九州・输配电企业买下的量中，其他分区的报价: 17%</title></path>
+<text x="647.1" y="317.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">17%</text>
+<path d="M662.1,372.0 V352.2 Q662.1,348.2 666.1,348.2 H682.1 Q686.1,348.2 686.1,352.2 V372.0 Z" fill="#C49A3C"><title>九州・中标报价中，被其他分区输配电企业买下的部分: 8%</title></path>
+<text x="93.4" y="391.0" font-size="12" fill="#1F2A48" text-anchor="middle">北海道</text>
+<text x="164.3" y="391.0" font-size="12" fill="#1F2A48" text-anchor="middle">东北</text>
+<text x="235.2" y="391.0" font-size="12" fill="#1F2A48" text-anchor="middle">东京</text>
+<text x="306.1" y="391.0" font-size="12" fill="#1F2A48" text-anchor="middle">中部</text>
+<text x="377.0" y="391.0" font-size="12" fill="#1F2A48" text-anchor="middle">北陆</text>
+<text x="447.9" y="391.0" font-size="12" fill="#1F2A48" text-anchor="middle">关西</text>
+<text x="518.8" y="391.0" font-size="12" fill="#1F2A48" text-anchor="middle">中国地区</text>
+<text x="589.7" y="391.0" font-size="12" fill="#1F2A48" text-anchor="middle">四国</text>
+<text x="660.6" y="391.0" font-size="12" fill="#1F2A48" text-anchor="middle">九州</text>
+</svg></div><figcaption>出处：本公司根据电力供需调整力交易所（EPRX）的交易结果（速报值）汇总。2026年11月3日〜30日。北海道在一次调频上属于不能与其他分区买卖的范围，所以两项都是0。</figcaption></figure>
+<p>图3是环节3的例子。输配电企业买下的一次调频中，其他分区报价所占的比例，北陆为78%、关西为48%、东北为44%。相反，四国中标报价的64%、中部的34%，被其他分区的输配电企业买走。</p>
+
+<p class="c54note">倍率（卖方报价 ÷ 采购量），是这3个环节的结果。2026年11月3日〜30日的一次调频与座位，是倍率越小的分区价格越高的排列。但是，从2026年3月14日起整体来看，以及在其他产品上，并非如此。只看倍率，读不出价格的排列。</p>
+
+<h2 id="areas">9个分区的原因，逐一来看</h2>
+<p>从北海道到九州，按固定顺序排列。每个分区，按采购量的原因、卖方报价的原因、价格的原因的顺序。原因的确定程度，用以下3种标签表示。标签针对的是该段落的内容。</p>
+<p class="k6legend">
+<span class="k6v v-hit">确定</span> 用规则原文，或用数据直接核实<br>
+<span class="k6v v-half">很可能</span> 有数据支持，但没能排除其他解释（文中写作“据推测”）<br>
+<span class="k6v v-no">不清楚</span> 能作为决定性依据的数据没有公布
+</p>
+
+<ul class="k6list k7areas">
+<li id="a-hokkaido">
+<p class="k6h"><b>北海道</b><span class="k7tag">由几笔大额报价决定</span></p>
+<p><span class="k6lb">采购量</span><span class="k6v v-hit">确定</span> 需求小（301万kW・9个分区中第7），一次调频的表为51MW。没有签约抽水蓄能，按表购买。三次备用①的表为273MW，相对需求的大小在9个分区中最大。北海道的风电装机为需求的46%，是9个分区中最多的分区。</p>
+<p><span class="k6lb">卖方报价</span><span class="k6v v-half">很可能</span> 一次调频的报价，大部分是非座位的大额报价（每个时段约3笔・1笔约40MW）。据推测是大型发电机的报价。进入座位的小额报价约6MW，达不到座位数（18MW）。报价从秋天起减少（三次备用①的报价，9月388MW・10月288MW・11月215MW）。据推测，是因为天气变冷、需求增加，运行中火电的余裕（可提高出力的幅度）变小。休息日报价增加（一次调频，工作日109MW・休息日153MW）。</p>
+<p><span class="k6lb">价格</span><span class="k6v v-hit">确定</span> 一次调频与座位，北海道单独构成1个范围。二次调频①只在分区内购买。因此，这3种产品的北海道价格，就是北海道报价的定价本身。二次调频②・三次备用①・复合产品，虽然也能买本州的报价，但受联络线（北本联络线）额度的封顶（额度为0或用完的时段，占9成）。</p>
+</li>
+<li id="a-tohoku">
+<p class="k6h"><b>东北</b><span class="k7tag">报价定价偏高（原因不清楚）</span></p>
+<p><span class="k6lb">采购量</span><span class="k6v v-hit">确定</span> 需求中等（822万kW・第5），一次调频的表为136MW。有签约抽水蓄能（230MW），从表中扣除这部分（扣除的时段与产品每天都变。一次调频平均29MW）。一次调频的采购量，平均为107MW。风电多（装机为需求的29%・9个分区中第2），三次备用①与复合产品的表，相对需求偏大。三次备用②的采购量几乎为0（<a class="c54a" href="#tert2">见下文</a>）。</p>
+<p><span class="k6lb">卖方报价</span><span class="k6v v-half">很可能</span> 一次调频的报价，进入座位的小额报价（每个时段24笔・46MW）与非座位报价（约4笔・53MW）大致各占一半。进入座位的报价，从3月的2.3MW，增加到11月的45.5MW。二次调频①是每个时段约2笔的大额报价（合计66MW），达不到采购量（164MW）。据推测，大额报价是大型发电机的报价。</p>
+<p><span class="k6lb">价格</span><span class="k6v v-no">不清楚</span> 位于东北的电源的报价，定价偏高（一次调频为4.33日元）。输配电企业买下的一次调频中，44%是东京电源的低价报价，买方的平均为2.94日元。从东京流向东北方向的联络线额度，几乎不会受限。相反，从东北流向东京的方向，额度为0的时段约占6成，东北的报价难以流出。东北的报价为什么定价偏高，由于各笔报价的内容没有公布，目前不清楚。已知的只到这一步：白天（10〜16时）与休息日价格高，与其他多数分区的形态相反。</p>
+</li>
+<li id="a-tokyo">
+<p class="k6h"><b>东京</b><span class="k7tag">签约抽水蓄能，与增加的座位报价</span></p>
+<p><span class="k6lb">采购量</span><span class="k6v v-hit">确定</span> 需求最大（2,976万kW），一次调频的表为389MW。从表中扣除签约抽水蓄能（最大120万kW）的部分。在该抽水蓄能计划停运期间（11月2日〜18日），扣除较小；11月19日恢复后，一次调频的采购量从约289MW减少到约173MW。图1的242MW，是把前后两段平均后的11月3日〜30日的平均。</p>
+<p><span class="k6lb">卖方报价</span><span class="k6v v-hit">确定</span> 一次调频的报价，进入座位的小额报价每个时段70笔・136MW，非座位报价17笔・347MW（1笔约20MW）。进入座位的报价，按每个时段的平均，从3月的55MW・29笔，增加到11月的136MW・70笔，达到座位数（89MW）的1.5倍（在全国，在座位中标的报价全部是储能）。</p>
+<p><span class="k6lb">价格</span><span class="k6v v-hit">确定</span> 仅靠低价报价就足以满足采购量，定价高的报价不会中标。座位的价格，从9月的8.57日元降到11月的1.13日元。一次调频的价格，也从9月的4.06日元降到11月的1.91日元，这次下降（−2.15日元）中，−1.50日元是座位降价的部分。</p>
+<p><span class="k6lb">降价的原因</span><span class="k6v v-half">很可能</span> 据推测，是座位的报价之间互相竞争，压低了定价（未中标报价的定价没有公布）。</p>
+</li>
+<li id="a-chubu">
+<p class="k6h"><b>中部</b><span class="k7tag">报价多，也能卖给其他分区</span></p>
+<p><span class="k6lb">采购量</span><span class="k6v v-hit">确定</span> 需求大（1,432万kW・第3），一次调频的表为253MW。签约抽水蓄能（610MW）只在能借用的日子扣除，所以采购量每天都变（一次调频的扣除，按日为0・62・121・183MW）。</p>
+<p><span class="k6lb">卖方报价</span><span class="k6v v-half">很可能</span> 一次调频的报价，进入座位的小额报价每个时段62笔・121MW，非座位报价11笔・180MW（1笔约17MW）。二次调频①・二次调频②・三次备用①，大额报价与小额报价混在一起。三次备用②白天的报价，在抽水蓄能白天抽水的日子较多（10〜11月中，抽水的37天平均为457MW；不抽水的21天平均为226MW）。</p>
+<p><span class="k6lb">价格</span><span class="k6v v-half">很可能</span> 采购量由低价报价填满，价格没有涨到上限价格附近。剩余的报价由其他分区的输配电企业买下（一次调频中标报价的34%，三次备用①为64%）。据推测，去向是关西・北陆・九州等（这是根据联络线确保量的推定）。</p>
+</li>
+<li id="a-hokuriku">
+<p class="k6h"><b>北陆</b><span class="k7tag">有能提供的设备，报价却只有其5%左右</span></p>
+<p><span class="k6lb">采购量</span><span class="k6v v-hit">确定</span> 需求小（291万kW・第8），一次调频的表为67MW。没有签约抽水蓄能，按表购买。</p>
+<p><span class="k6lb">卖方报价</span><span class="k6v v-half">很可能</span> 并不是没有能提供的发电机。位于北陆的大型发电机，有火电11台457万kW，以及水电（含抽水蓄能）8台112万kW（10万kW以上・发电信息公开系统的登记）。按广域机构（电力广域运营推进机构）的计划，可用于一次调频的设备有247MW，但11月进入市场的报价只有其5%左右（图4。到这里是确定的）。一次调频的报价，进入座位的小额报价每个时段约2笔（约4MW），非座位的大额报价约每3个时段1笔。据推测，不出报价的原因是以下3点叠加。</p>
+<ul>
+<li>运行中的火电转向批发市场。参与二次调频①的北陆大额报价（1笔约50MW），在批发电价8〜12日元的时段中，出现在其中的7成。在20日元以上的时段中，为3成（2026年3月14日〜11月27日）。批发电价高的11月，只在4分之1的时段出现。</li>
+<li>储能极少（座位的报价1笔约2MW，北陆储能的出力最大也只有8MW）。</li>
+<li>抽水蓄能的长野1号机组因检修停运（9月6日〜12月6日）。煤电的七尾大田2号机组（70万kW）也停运到2027年春季前后。</li>
+</ul>
+<p>不过，停运发电机的量与报价的量之间，几乎看不到逐日的关系。哪些发电机在提交报价，没有公布。</p>
+<figure class="c50fig" id="fig-a4" style="--fmin:600px"><figcaption class="c50top">图4　能提供的设备中，作为报价进入市场的比例。北陆约为5%（一次调频・2026年11月）</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a4-t a4-d">
+<title id="a4-t">能提供的设备中，作为报价进入市场的比例。北陆约为5%（一次调频・2026年11月）</title>
+<desc id="a4-d">北海道 18.5%（设备 686MW・报价 127MW） / 东北 15.2%（设备 649MW・报价 99MW） / 东京 16.3%（设备 2946MW・报价 480MW） / 中部 20.1%（设备 1476MW・报价 296MW） / 北陆 4.6%（设备 247MW・报价 11MW） / 关西 12.0%（设备 1087MW・报价 130MW） / 中国地区 17.6%（设备 768MW・报价 136MW） / 四国 41.7%（设备 423MW・报价 176MW） / 九州 29.2%（设备 638MW・报价 186MW）</desc>
+<line x1="58.0" y1="334.0" x2="696.0" y2="334.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="338.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="276.0" x2="696.0" y2="276.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="280.5" font-size="12.5" fill="#666666" text-anchor="end">10</text>
+<line x1="58.0" y1="218.0" x2="696.0" y2="218.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="222.5" font-size="12.5" fill="#666666" text-anchor="end">20</text>
+<line x1="58.0" y1="160.0" x2="696.0" y2="160.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="164.5" font-size="12.5" fill="#666666" text-anchor="end">30</text>
+<line x1="58.0" y1="102.0" x2="696.0" y2="102.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="106.5" font-size="12.5" fill="#666666" text-anchor="end">40</text>
+<line x1="58.0" y1="44.0" x2="696.0" y2="44.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="48.5" font-size="12.5" fill="#666666" text-anchor="end">50</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">比例（%）</text>
+<path d="M76.4,334.0 V230.7 Q76.4,226.7 80.4,226.7 H106.4 Q110.4,226.7 110.4,230.7 V334.0 Z" fill="#B9C3DA"><title>北海道: 18.5%（设备 686MW・报价 127MW）</title></path>
+<text x="93.4" y="219.7" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">18.5%</text>
+<path d="M147.3,334.0 V249.8 Q147.3,245.8 151.3,245.8 H177.3 Q181.3,245.8 181.3,249.8 V334.0 Z" fill="#B9C3DA"><title>东北: 15.2%（设备 649MW・报价 99MW）</title></path>
+<text x="164.3" y="238.8" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">15.2%</text>
+<path d="M218.2,334.0 V243.5 Q218.2,239.5 222.2,239.5 H248.2 Q252.2,239.5 252.2,243.5 V334.0 Z" fill="#B9C3DA"><title>东京: 16.3%（设备 2946MW・报价 480MW）</title></path>
+<text x="235.2" y="232.5" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">16.3%</text>
+<path d="M289.1,334.0 V221.4 Q289.1,217.4 293.1,217.4 H319.1 Q323.1,217.4 323.1,221.4 V334.0 Z" fill="#B9C3DA"><title>中部: 20.1%（设备 1476MW・报价 296MW）</title></path>
+<text x="306.1" y="210.4" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">20.1%</text>
+<path d="M360.0,334.0 V311.3 Q360.0,307.3 364.0,307.3 H390.0 Q394.0,307.3 394.0,311.3 V334.0 Z" fill="#1F2A48"><title>北陆: 4.6%（设备 247MW・报价 11MW）</title></path>
+<text x="377.0" y="300.3" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">4.6%</text>
+<path d="M430.9,334.0 V268.4 Q430.9,264.4 434.9,264.4 H460.9 Q464.9,264.4 464.9,268.4 V334.0 Z" fill="#B9C3DA"><title>关西: 12.0%（设备 1087MW・报价 130MW）</title></path>
+<text x="447.9" y="257.4" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">12.0%</text>
+<path d="M501.8,334.0 V235.9 Q501.8,231.9 505.8,231.9 H531.8 Q535.8,231.9 535.8,235.9 V334.0 Z" fill="#B9C3DA"><title>中国地区: 17.6%（设备 768MW・报价 136MW）</title></path>
+<text x="518.8" y="224.9" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">17.6%</text>
+<path d="M572.7,334.0 V96.1 Q572.7,92.1 576.7,92.1 H602.7 Q606.7,92.1 606.7,96.1 V334.0 Z" fill="#B9C3DA"><title>四国: 41.7%（设备 423MW・报价 176MW）</title></path>
+<text x="589.7" y="85.1" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">41.7%</text>
+<path d="M643.6,334.0 V168.6 Q643.6,164.6 647.6,164.6 H673.6 Q677.6,164.6 677.6,168.6 V334.0 Z" fill="#B9C3DA"><title>九州: 29.2%（设备 638MW・报价 186MW）</title></path>
+<text x="660.6" y="157.6" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">29.2%</text>
+<text x="93.4" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">北海道</text>
+<text x="164.3" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">东北</text>
+<text x="235.2" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">东京</text>
+<text x="306.1" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">中部</text>
+<text x="377.0" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">北陆</text>
+<text x="447.9" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">关西</text>
+<text x="518.8" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">中国地区</text>
+<text x="589.7" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">四国</text>
+<text x="660.6" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">九州</text>
+</svg></div><figcaption>出处：本公司根据电力广域运营推进机构“关于确保调整力的计划”（2026年度）的调整力设备量，以及电力供需调整力交易所（EPRX）的交易结果（速报值）汇总。报价为2026年11月每个时段的平均。</figcaption></figure>
+<p>图4中，四国为42%，九州为29%。北陆的5%左右，是9个分区中最低的值。</p>
+<p><span class="k6lb">价格</span><span class="k6v v-hit">确定</span> 北陆贵的原因，是北陆电源的报价每个时段只有1〜2笔中标，其定价直接成了价格（11月24〜30日的一次调频，多数时段为7〜9.9日元）。北陆输配电企业买下的一次调频中，78%是用其他分区的低价报价买的，买方的平均为3.05日元（据推测主要是中部的报价。这是根据联络线确保量的推定）。从其他分区购买的额度受限的时段只有3%，并不是“因为额度小所以贵”。</p>
+<p>并不总是贵。从2026年3月14日起整体来看，北陆的一次调频在9个分区中排第8。11月12日前后，发生了2件事。座位报价的定价上升到8〜10日元（11月上半月为3〜5日元。13日起一直是8〜10日元）。北陆大额报价的定价也上升了（二次调频①的价格，从10月25日〜11月11日平均3.25日元，到12日〜30日为6.70日元。同一时期的中部・关西・中国地区・四国，没有发生）。非座位报价的量，从10月底起，随批发电价上涨一起减少（11月1〜12日平均11.6MW，13〜30日为5.0MW）。北陆中标的一次调频报价中，定价高的座位报价所占部分，从23%增加到34%。</p>
+<p><span class="k6lb">11月上涨的原因</span><span class="k6v v-half">很可能</span> 座位价格的上涨，在西部的分区依次发生（关西11月8日、北陆12日、中国地区18日、四国20日）。在此之前，西部范围（中部到九州）一次调频的采购量，从11月1日的638MW增加到5日的950MW（因为中部与关西的签约抽水蓄能扣除变小）。据推测，采购量增加后，座位有空余的分区，座位报价的定价上升了。座位已满的中部与九州，没有上涨。只在北陆发生的大额报价定价上升，原因不清楚（改变定价的原因没有公布。与发电机停运或恢复的日期也对不上）。</p>
+<p><span class="k6lb">三次备用②</span><span class="k6v v-hit">确定</span> 三次备用②方面，北陆输配电企业的采购量几乎为0，北陆的报价由其他分区的输配电企业买下。报价中标的时段很少，所以价格大幅波动（11月3日〜30日为5.57日元，24日〜30日为0.86日元）。</p>
+</li>
+<li id="a-kansai">
+<p class="k6h"><b>关西</b><span class="k7tag">签约抽水蓄能停运，按表购买</span></p>
+<p><span class="k6lb">采购量</span><span class="k6v v-hit">确定</span> 需求大（1,560万kW・第2），一次调频的表为267MW。签约抽水蓄能（470MW）按计划停运（11月4日前后〜2027年1月下旬），从11月5日起扣除为0。由于按表购买，采购量增加（二次调频①从11月3日的48.6MW，到5日起为228.6MW）。</p>
+<p><span class="k6lb">卖方报价</span><span class="k6v v-half">很可能</span> 一次调频的报价，进入座位的小额报价每个时段26笔・50MW，非座位报价约3笔・81MW（1笔约27MW）。二次调频①没有报价的时段占68%。这并不是因为没有能提供的发电机。关西的火电在11月也平均有640万kW在运行，同样是关西的电源，向复合产品提交了398MW、向三次备用①提交了293MW的报价。二次调频①是按照输配电企业的信号细致调整出力的产品。据推测，带有这种功能提交的报价很少（各发电机的登记没有公布）。每运行100万kW火电对应的二次调频①报价为6MW，远少于中部（99MW）・九州（43MW）・中国地区（26MW）。</p>
+<p><span class="k6lb">价格</span><span class="k6v v-half">很可能</span> 一次调频方面，关西报价的定价偏高，输配电企业买下的量中，48%是其他分区的低价报价（买方的平均为3.17日元。据推测主要是中部的报价，四国的报价也约占3成。这是根据联络线确保量的推定）。座位的价格为7.18日元，在9个分区中最高。座位的报价（50MW）达不到座位数（91MW）。二次调频①・二次调频②・三次备用①，中标报价的定价低，在9个分区中处于便宜的一侧（三次备用①为0.72日元，最便宜）。</p>
+<p><span class="k6lb">三次备用②的报价</span><span class="k6v v-no">不清楚</span> 三次备用②的报价，从6月的161MW，减少到9月56MW・10月50MW・11月6MW。在抽水蓄能停运310万kW的6月也有161MW，所以用发电机停运解释不通。由于报价很少，价格每天大幅波动（11月3日〜30日的平均为11.19日元，24日〜30日为0.98日元）。</p>
+</li>
+<li id="a-chugoku">
+<p class="k6h"><b>中国地区</b><span class="k7tag">抽水蓄能的扣除恢复，也买四国的低价报价</span></p>
+<p><span class="k6lb">采购量</span><span class="k6v v-hit">确定</span> 需求中等（635万kW・第6），一次调频的表为148MW。从签约抽水蓄能（150MW）重新启用的11月10日起，扣除恢复（一次调频40MW，三次备用①150MW）。9〜10月抽水蓄能停运，扣除为0。</p>
+<p><span class="k6lb">卖方报价</span><span class="k6v v-half">很可能</span> 一次调频的报价，进入座位的小额报价每个时段25笔・48MW，非座位报价约4笔・84MW（1笔约22MW）。座位的报价达不到座位数（74MW）。非座位报价，以及三次备用①・复合产品的报价，呈批发电价高的日子较少的形态（这是从10月25日起37天看到的形态）。据推测，是因为发电机转向卖电。</p>
+<p><span class="k6lb">价格</span><span class="k6v v-half">很可能</span> 中国地区的输配电企业，买下的一次调频中32%，是用其他分区的报价买的（据推测主要是四国的低价报价。这是根据联络线确保量的推定）。这是一个待命价格与批发电价同向变动的分区（在上限价格相同的期间，用工作日之间与前一天的差来看，一次调频・二次调频①・二次调频②・三次备用①・复合产品这5种都同向）。</p>
+</li>
+<li id="a-shikoku">
+<p class="k6h"><b>四国</b><span class="k7tag">定价低的大额报价多，也卖给其他分区</span></p>
+<p><span class="k6lb">采购量</span><span class="k6v v-hit">确定</span> 需求在9个分区中最小（281万kW），一次调频的表为43MW。没有签约抽水蓄能，按表购买。</p>
+<p><span class="k6lb">卖方报价</span><span class="k6v v-half">很可能</span> 一次调频的报价，大部分是非座位的大额报价（每个时段约6笔・1笔约30MW・合计172MW）。进入座位的小额报价约2笔。据推测是大型发电机的报价。四国的大型电源，以煤电7台395万kW为主（各分区电源的种类没有公布，所以这是根据报价形态的推定）。发电机一停运报价就减少的形态，在9个分区中最明显。橘湾火电2号机组（105万kW）停运的10月5〜15日，一次调频的报价为92MW（此前7天为177MW）。</p>
+<p><span class="k6lb">买方</span><span class="k6v v-half">很可能</span> 四国中标的一次调频报价，64%由其他分区的输配电企业买下。出口只有与中国地区之间的联络线（到这里是确定的）。在这条联络线的额度为0或被用完的时段，四国的一次调频报价只有约4成中标（其他时段为9成以上）。据推测，再往后的买方主要是中国地区・关西・九州的输配电企业（这是根据联络线确保量的推定。哪个分区买了多少，没有公布）。</p>
+<p><span class="k6lb">价格</span><span class="k6v v-half">很可能</span> 四国中标的一次调频报价中最低的定价，11月多数时段为0.29日元，是接近0的定价。据推测，是让其待命期间、因不能卖电而错失的收益很小的电源的报价。四国是一个持续向其他分区送电的分区（11月3〜27日平均168万kW），与发电机余裕大这一点方向一致。变便宜是从6月开始的。6月1日，一次调频的报价从71MW增加到178MW，此后一直维持在0.8〜1.2日元的水平。这一天发生了什么变化，没有公布。二次调频①到复合产品便宜的原因，没有核实过的数字，仍为“不清楚”。</p>
+</li>
+<li id="a-kyushu">
+<p class="k6h"><b>九州</b><span class="k7tag">傍晚价格高（九州独有的原因不清楚）</span></p>
+<p><span class="k6lb">采购量</span><span class="k6v v-hit">确定</span> 需求中等（985万kW・第4），一次调频的表为172MW。没有签约抽水蓄能，把表中的量全部在市场上购买。是太阳能在9个分区中最多的分区（装机为需求的131%）。</p>
+<p><span class="k6lb">卖方报价</span><span class="k6v v-hit">确定</span> 一次调频的报价，进入座位的小额报价每个时段40笔・79MW，非座位报价约3笔・106MW（1笔约37MW）。座位的报价，从3月的14.6MW，增加到9月的83.6MW、11月的78.3MW，超过了座位数（62MW）。二次调频①是每个时段约3笔的大额报价。大型发电机一停运，报价就减少（松浦火电1号机组 100万kW 停运的7月3〜15日，二次调频①的报价从311MW减少到196MW）。</p>
+<p><span class="k6lb">贵的产品与时间</span><span class="k6v v-hit">确定</span> 并不是“哪种产品都贵”。11月3日〜30日，二次调频①・二次调频②・三次备用①在9个分区中最贵，一次调频与复合产品排第2。座位排第8、处于便宜的一侧，三次备用②排第5。贵的是傍晚到夜间。二次调频①，16〜20时为9.39日元，10〜16时为4.69日元。二次调频①是只在分区内购买的产品，连定价接近上限价格（10日元）的报价都会中标。</p>
+<figure class="c50fig" id="fig-a5" style="--fmin:600px"><figcaption class="c50top">图5　九州二次调频①的价格，傍晚（16〜20时）最高（2026年11月3日〜30日）</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a5-t a5-d">
+<title id="a5-t">九州二次调频①的价格，傍晚（16〜20时）最高（2026年11月3日〜30日）</title>
+<desc id="a5-d">0〜6时 7.19 / 6〜10时 6.66 / 10〜16时 4.69 / 16〜20时 9.39 / 20〜24时 8.62</desc>
+<line x1="58.0" y1="334.0" x2="696.0" y2="334.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="338.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="281.3" x2="696.0" y2="281.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="285.8" font-size="12.5" fill="#666666" text-anchor="end">2</text>
+<line x1="58.0" y1="228.5" x2="696.0" y2="228.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="233.0" font-size="12.5" fill="#666666" text-anchor="end">4</text>
+<line x1="58.0" y1="175.8" x2="696.0" y2="175.8" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="180.3" font-size="12.5" fill="#666666" text-anchor="end">6</text>
+<line x1="58.0" y1="123.1" x2="696.0" y2="123.1" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="127.6" font-size="12.5" fill="#666666" text-anchor="end">8</text>
+<line x1="58.0" y1="70.4" x2="696.0" y2="70.4" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="74.9" font-size="12.5" fill="#666666" text-anchor="end">10</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">日元/kW・30分钟</text>
+<line x1="58.0" y1="70.4" x2="696.0" y2="70.4" stroke="#B03A2E" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="692.0" y="64.4" font-size="12" fill="#B03A2E" text-anchor="end">上限价格 10日元</text>
+<path d="M93.8,334.0 V148.4 Q93.8,144.4 97.8,144.4 H145.8 Q149.8,144.4 149.8,148.4 V334.0 Z" fill="#B9C3DA"><title>0〜6时: 7.19</title></path>
+<text x="121.8" y="137.4" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">7.19</text>
+<text x="121.8" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">0〜6时</text>
+<path d="M221.4,334.0 V162.4 Q221.4,158.4 225.4,158.4 H273.4 Q277.4,158.4 277.4,162.4 V334.0 Z" fill="#B9C3DA"><title>6〜10时: 6.66</title></path>
+<text x="249.4" y="151.4" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">6.66</text>
+<text x="249.4" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">6〜10时</text>
+<path d="M349.0,334.0 V214.4 Q349.0,210.4 353.0,210.4 H401.0 Q405.0,210.4 405.0,214.4 V334.0 Z" fill="#B9C3DA"><title>10〜16时: 4.69</title></path>
+<text x="377.0" y="203.4" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">4.69</text>
+<text x="377.0" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">10〜16时</text>
+<path d="M476.6,334.0 V90.4 Q476.6,86.4 480.6,86.4 H528.6 Q532.6,86.4 532.6,90.4 V334.0 Z" fill="#1F2A48"><title>16〜20时: 9.39</title></path>
+<text x="504.6" y="105.4" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="700">9.39</text>
+<text x="504.6" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">16〜20时</text>
+<path d="M604.2,334.0 V110.7 Q604.2,106.7 608.2,106.7 H656.2 Q660.2,106.7 660.2,110.7 V334.0 Z" fill="#B9C3DA"><title>20〜24时: 8.62</title></path>
+<text x="632.2" y="99.7" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">8.62</text>
+<text x="632.2" y="353.0" font-size="12" fill="#1F2A48" text-anchor="middle">20〜24时</text>
+</svg></div><figcaption>出处：本公司根据电力供需调整力交易所（EPRX）的交易结果（速报值）汇总。是位于九州的电源的报价中标价格，按时间段的平均。</figcaption></figure>
+<p><span class="k6lb">傍晚贵的原因</span><span class="k6v v-half">很可能</span> 据推测，这是因为傍晚批发电价也高（11月3〜27日的16〜20时，平均34日元/kWh），发电机转向卖电。9月上限价格从15日元降到10日元之后，九州的二次调频①仍是8月4.6日元・10月6.5日元・11月6.8日元，持续上升。傍晚（16〜20时）的时段中，中标报价全部在9.95日元以上的时段，从9月的1成，增加到10月与11月的约5成。据推测，从10月起，水电・抽水蓄能的报价以高定价加入（这是根据全国数字的解读。在国家的资料中，全国水电报价的价格，也从9月的1.75日元升到10月的3.21日元）。</p>
+<p><span class="k6lb">九州独有的原因</span><span class="k6v v-no">不清楚</span> 傍晚的批发电价，中国地区与关西也大致相同。<strong>为什么只有九州的报价接近上限价格，目前不清楚</strong>（因为各笔报价的内容没有公布）。</p>
+<p><span class="k6lb">其他产品</span><span class="k6v v-hit">确定</span> 三次备用①与复合产品，输配电企业买下的量中约4成，是用其他分区的低价报价买的（买方的平均为3.5〜3.9日元，九州电源的报价为4.9〜5.8日元）。联络线额度为0或用完的时段约占1成，仅靠额度解释不了。座位方面，座位的报价增加到3月的5倍多，从低价报价开始中标，所以处于便宜的一侧。</p>
+</li>
+</ul>
+
+<!-- scix-guide: 立場別の導線と用語集（2026-11-30） -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0 0 8px">想看现在在售的项目，请打开<a target="_top" href="https://dealroom.scix.co.jp/en" style="color:#1F2A48;font-weight:600" data-cta="mid" data-cta-target="market">蓄电所市场</a>（浏览无需注册，画面为英文）。项目名称、所在县市、规模、电力手续阶段与照片都可查看；价格与资料在免费注册后可见。购买的步骤见<a target="_top" href="/zh-column-transfer" style="color:#1F2A48;font-weight:600">如何购买项目</a>。</p>
+  <p style="margin:0;font-size:13px;color:#555555">本文术语：<a target="_top" href="/zh-glossary#term-辅助服务市场需給調整市場" style="color:#1F2A48">辅助服务市场</a> ・ <a target="_top" href="/zh-glossary#term-一次调整力" style="color:#1F2A48">一次调频</a> ・ <a target="_top" href="/zh-glossary#term-复合商品" style="color:#1F2A48">复合产品</a> ・ <a target="_top" href="/zh-glossary#term-JEPX日本批发电力交易所" style="color:#1F2A48">JEPX</a> ／ <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
+  <p style="margin:8px 0 0;font-size:13px;color:#555555">市场数字： <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">市场数据（英文页面）</a>・<a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600">市场笔记（英文页面）</a></p>
+</aside>
+
+<h2 id="tert2">三次备用②，为什么走势不同</h2>
+<p>三次备用②的排列，与其他产品不同。东北与北陆，输配电企业的采购量几乎为0。北海道和中部，有价格跳涨的日子。原因是采购量的规则不同。</p>
+<p>三次备用②，是应对前一天太阳能与风电的预测可能偏差多少的产品。按预测大小的档位，有2张表（应对日常偏差的表，与应对大偏差的表）。购买的是“日常的表”与“大偏差的表乘以削减系数后的量”中较小的一方。后天的电力余裕（广域备用率）低于10%的时段，换成把所需量估得较小的另一张表。因此，采购量不是由需求的大小，而是由太阳能・风电的量、当天的预测以及削减系数决定。</p>
+<ul class="k6none">
+<li><b>东北，因削减系数，采购量几乎为0 <span class="k6v v-hit">确定</span></b>表本身并不是0（应对日常偏差的表，白天9〜15时・各预测档位的平均为146MW）。11月，乘在应对大偏差的表上的削减系数，白天（9〜15时）平均为0.003，极小（10月为0.267），采购量几乎为0。削减系数是由前一个月低价报价的量决定的系数（决定方法的资料原文，本公司尚未核实到）。</li>
+<li><b>北陆，表本身就小 <span class="k6v v-hit">确定</span></b>太阳能装机在9个分区中最少，是三次备用②的表较小的分区（白天9〜15时・各预测档位的平均6.5MW）。再乘以削减系数（11月白天9〜15时平均0.161），从5月起，采购量一直在0.2〜2.3MW。</li>
+<li><b>九州，只在白天购买 <span class="k6v v-hit">确定</span></b>九州三次备用②的采购量，10〜16时为199MW，16〜20时为0.4MW。由于在傍晚价格高的时间不购买，三次备用②不像其他产品那么贵。</li>
+</ul>
+<p class="c54note">采购量几乎为0的分区（东北・北陆）的三次备用②价格，并不是该分区输配电企业买下的价格，而是该分区的报价被其他分区的输配电企业买下的价格。全国中标的三次备用②报价，火电占73%，水电・抽水蓄能占25%。</p>
+
+<h2 id="spikes">价格跳涨的日子的例子（三次备用②・2026年11月）</h2>
+<p>三次备用②的采购量随当天的预测大幅变化，卖方报价也随天气变化。所以会出现价格跳涨的日子。下面列出11月的3个例子，附上原因与确定程度。价格是当天1天的平均。</p>
+<ul class="k6list">
+<li class="v-half" id="s1">
+<p class="k6h"><b>北海道　11月24日（39.84日元）・27日（35.24日元）</b><span class="k6v v-half">很可能</span></p>
+<p class="k6flow"><span>报价为平时工作日的5〜6成</span><i>→</i><span>达不到采购量的时段</span><i>→</i><span>连40〜50多日元的报价都中标</span></p>
+<p>在有报价中标的49个时段中，有29个时段报价达不到采购量。在仅有的几笔报价中，连40多日元〜50多日元（最高52.93日元）的报价都中标了。北海道的报价，24日为每个时段平均28MW，27日为25MW，是11月工作日平均（47MW）的5〜6成（到这里是确定的）。</p>
+<p>据推测，报价少的背景是发电机的出力下降与停运叠加在一起。燃油火电的知内1号・2号机组与苫小牧共同火电3号机组，因燃料制约降低了出力（3台同时降低出力，是从11月14日夜间到29日）。抽水蓄能的京极1号机组，也从3月3日到12月18日因检查停运。再叠加上当天抽水蓄能的停运（24日是新冠2号机组，27日是新冠1号・2号机组与京极2号机组）。</p>
+<p>不过，仅凭这些解释不通。星期日的29日，在燃料制约持续的情况下也只有1.29日元。30日即使有同样的抽水蓄能停运，也只有1.96日元。哪一个是决定性因素，无法断言。夜间，从本州购买的额度几乎为0，只由北海道的几笔报价决定（这一点是确定的）。</p>
+</li>
+<li class="v-half" id="s2">
+<p class="k6h"><b>中部　11月28日（41.44日元）</b><span class="k6v v-half">很可能</span></p>
+<p class="k6flow"><span>白天的报价，从约1,000MW降到约60MW</span><i>→</i><span>达不到采购量</span><i>→</i><span>35〜80日元的报价中标</span></p>
+<p>11〜15时的报价，从前一天同一时间每个时段平均约1,000MW，减少到约60MW。剩下的只有小额报价，达不到采购量（82〜261MW），35〜80日元的报价全部中标。从其他分区购买的联络线额度也是0（到这里是确定的）。</p>
+<p>报价减少的原因，最吻合的是天气。28日的名古屋下雨，日照为2.6小时。据推测，在下雨或阴天、太阳能电力不富余的日子，抽水蓄能白天不抽水，停止抽水而提交的报价就不出现。11月白天报价少的2日・9日・10日・15日，日照也是0〜2.3小时，抽水蓄能白天没有抽水。用发电机停运解释不通。28日抽水蓄能的实际运行本身尚未公布，所以还没能核实。</p>
+<p class="c54note">同为中部的11月24日（10.16日元），并不是中部输配电企业买下的价格。这一天，中部输配电企业没有购买三次备用②，这是中部电源的7MW以10日元多的价格被北海道输配电企业买下的价格（确定）。</p>
+</li>
+<li class="v-hit" id="s3">
+<p class="k6h"><b>东京　11月29日（4.18日元）</b><span class="k6v v-hit">确定</span></p>
+<p class="k6flow"><span>白天的采购量，达到最大1,321MW</span><i>→</i><span>报价不足的时段</span><i>→</i><span>连最高97日元的报价都中标</span></p>
+<p>9〜15时的采购量，跳涨到最大1,321MW（前一天最大287MW）。报价的量与前一天相比变化不大。出现了达不到采购量的时段，在这些时段，连最高97日元的报价都中标了。1天的平均为4.18日元（11月24日〜30日的其他日子为0.39〜1.33日元）。</p>
+<p>这个采购量，与三次备用②的表中太阳能预测为“80〜90%”档位的值相同。据推测，前一天的预测处于该档位（这一解读属于“很可能”）。</p>
+</li>
+</ul>
+
+<h2 id="unknown">尚不清楚的事，与决定性的数据</h2>
+<p>把用公开数据没能核实的事，与能作为决定性依据的数据一起列出。数据公布后，我们会重新核实。</p>
+<ul class="k6none">
+<li><b>为什么只有九州的报价，在傍晚以接近上限价格的定价出现</b>傍晚的批发电价，中国地区与关西也大致相同。决定性的依据，是卖方的成本，以及各分区电源的种类（两者都没有公布）。</li>
+<li><b>四国在6月1日发生了什么变化</b>一次调频的报价，一夜之间从71MW增加到178MW。表・联络线的额度・发电机的恢复・上限价格，都没有变化。决定性的依据，是报价提交者登记的变化（没有公布）。</li>
+<li><b>东北报价定价偏高的原因</b>白天与休息日价格高，与其他多数分区的形态相反。决定性的依据，是各笔报价的内容（没有公布）。</li>
+<li><b>关西三次备用②报价减少的原因</b>从6月的161MW，变成11月的6MW。决定性的依据，是各发电机的报价与抽水蓄能的运行（各发电机的报价没有公布）。</li>
+<li><b>北陆能提供的电源不提交报价，各原因的分量</b>与批发的争夺・储能的稀少・停运，哪个是主因，还没能区分。决定性的依据，是各发电机的报价（没有公布）。</li>
+<li><b>北海道11月24日・27日，以及中部11月28日，发电机与抽水蓄能的实际运行</b>当天的供需实际数据尚未公布。公布后，我们会重新取得数据核实。</li>
+</ul>
+
+<h2 id="where">在市场报告中，在哪里能看到</h2>
+<p>本页写的是不易变化的“机制”一侧。现在的数字与今天的原因，刊登在市场报告中。</p>
+<ul>
+<li><b>9个分区并列的现在的价格</b> → 每天早上的页面“市场笔记：每日展望”的「<a class="c54a" target="_top" href="/en/research/flash#grid">Nine areas side by side</a>」（英文）图（按产品・从北海道到九州的同一顺序）</li>
+<li><b>今天各分区的原因</b> → 同一页面的「<a class="c54a" target="_top" href="/en/research/flash#why">Why high, why low</a>」（英文）（最近7天・9个分区 × 7种产品）。“变成这样，就会这样变动”的标签也在这里（抽水蓄能一停运，该分区的采购量就增加，等）</li>
+<li><b>电厂的停运・天气・广域备用率</b> → 同一页面的「<a class="c54a" target="_top" href="/en/research/flash#drivers">inputs to the outlook</a>」（英文）</li>
+<li><b>按月的汇总与本月的展望</b> → 月报「<a class="c54a" target="_top" href="/en/research">蓄电所市场笔记</a>」（英文）（每月1日。从2026年12月号起，还有“本月会怎样”一节）</li>
+</ul>
+<p class="c54go"><b>在本系列的其他页面</b> → 采购量的规则与座位见「<a class="c54a" target="_top" href="/zh-column-balancing-stats-quantity#area">采购量与座位</a>」，报价定价的参考与上限价格见「<a class="c54a" target="_top" href="/zh-column-balancing-stats-bids">报价与价格</a>」，核电停运与天气传到的路径见「<a class="c54a" target="_top" href="/zh-column-balancing-stats-connections">意想不到的关联</a>」，都有详细说明。</p>
+<p>各分区现在在售的储能电站，可以在<a class="c54a" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="body" data-cta-target="market">蓄电所市场（Chikudensho Market）</a>（英文）查看（无需注册即可浏览一览，可按北海道到九州的分区查看）。</p>
+
+<h2 id="sources">出处</h2>
+<ul class="source-list">
+<li>电力供需调整力交易所（EPRX）交易结果（交易结果的速报值，以及按电源类别的速报值。交割 2026年3月14日〜11月30日），由本公司汇总 <a href="https://www.eprx.or.jp/information/results.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/results.php</a></li>
+<li>电力供需调整力交易所（EPRX）「调整力必要量」（調整力必要量。所需量的表。含三次备用②的表与削减系数。2026年10月29日的版本等） <a href="https://www.eprx.or.jp/information/requirements_table.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/requirements_table.php</a></li>
+<li>电力供需调整力交易所（EPRX）的联络线确保量（截至2026年11月28日），以及交易规程 第32条（各产品跨分区交易的范围）</li>
+<li>电力广域运营推进机构（OCCTO） 辅助服务市场研讨小委员会（需給調整市場検討小委員会） 第57次 资料2・第58次 资料4（所需量的表的规则・三次备用②采购量的规则）、第62次 资料4 <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf</a></li>
+<li>电力广域运营推进机构（OCCTO）「关于确保调整力的计划」（2026年度・各分区调整力的设备量）、2026年度 供给计划（太阳能・风电的装机量。2026年3月31日时点）</li>
+<li>电力广域运营推进机构（OCCTO）「广域备用率」（后天的计划） <a href="https://web-kohyo.occto.or.jp/kks-web-public/" target="_blank" rel="noopener">https://web-kohyo.occto.or.jp/kks-web-public/</a></li>
+<li>发电信息公开系统（HJKS）的登记，以及停运・出力下降的信息（10万kW以上的发电机。截至2026年11月27日） <a href="https://hjks.jepx.or.jp/" target="_blank" rel="noopener">https://hjks.jepx.or.jp/</a></li>
+<li>各一般输配电企业的通知（伴随抽水蓄能随意合同的采购量〔募集量〕的调整），以及分区供需实际数据（需求・火电・抽水蓄能・储能的出力），由本公司汇总</li>
+<li>日本电力交易所（JEPX）现货市场的交易结果（批发电价。截至2026年11月27日） <a href="https://www.jepx.jp/electricpower/market-data/spot/" target="_blank" rel="noopener">https://www.jepx.jp/electricpower/market-data/spot/</a></li>
+<li>资源能源厅 电力稳定供应工作组 第8次 资料6（2026年11月24日・全国水电报价的价格） <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li>
+<li>日本气象厅「过去的气象数据」（名古屋的降水量与日照时间）</li>
+</ul>
+<p class="c54note">各分区电源的种类，以及各笔报价的内容，没有公布。根据报价形态（笔数与1笔的大小）解读的地方，写作“据推测”。大型发电机为发电信息公开系统的登记（10万kW以上）。</p>
+<!-- scix-faq:begin -->
+<section class="scix-faq" data-scix-faq id="faq">
+<h2>常见问题</h2>
+<div class="faq-item"><h3 class="faq-q">辅助服务市场的价格，为什么因分区（area）而异？</h3><p class="faq-a">差异产生于3个环节。第1是采购量，由分区需求的大小、太阳能与风电的量，以及输配电企业以合同锁定的抽水蓄能的扣除决定。第2是卖方报价，由位于该分区的电源（大型发电机・抽水蓄能・储能）、与批发市场的争夺，以及发电机的停运决定。第3是价格的决定方式，有只由分区内报价决定的产品（二次调频①），也有能在联络线额度之内购买其他分区低价报价的产品。市场报告中的分区价格，是位于该分区的电源的报价中标的价格，并不是该分区的输配电企业支付的价格。</p></div>
+<div class="faq-item"><h3 class="faq-q">北陆的价格为什么高？</h3><p class="faq-a">以2026年11月3日〜30日为例，从位于北陆的电源进入市场的报价，每个时段只有2笔左右，其定价直接成了北陆的价格。并不是没有能提供的发电机。按广域机构的计划，北陆一次调频的设备有247MW，但11月作为报价出现的只有其5%左右。据推测，不出报价的原因是运行中的火电转向批发市场、储能极少、抽水蓄能与煤电的停运叠加。北陆的输配电企业，买下的量中约8成是用其他分区的低价报价买的（11月3日〜30日）。另外，从2026年3月14日起整体来看，北陆的一次调频在9个分区中排第8，处于便宜的一侧。</p></div>
+<div class="faq-item"><h3 class="faq-q">四国的价格为什么低？</h3><p class="faq-a">四国的一次调频报价，以1笔约30MW的大额报价为主，是定价低的报价（中标报价中最低的定价，2026年11月多数时段为0.29日元）。据推测，是让其待命期间、因不能卖电而错失的收益很小的电源的报价。四国输配电企业的采购量小，所以中标报价约6成经由与中国地区之间的联络线，被其他分区的输配电企业买走（11月3日〜30日）。变便宜是从2026年6月开始的，6月1日发生了什么变化，没有公布。</p></div>
+</section>
+<!-- scix-faq:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">本主题的全貌：<a target="_top" href="/zh-guide-balancing-market" style="color:#1F2A48;font-weight:700">EPRX与日本辅助服务市场指南 →</a></p>
+<!-- scix-cluster:end -->
+<div class="author-box">
+  <div class="ab-label">本文监修</div>
+  <div><span class="ab-name"><a href="/zh-company" target="_top" rel="author">中岛晋也</a></span>（Science X Inc. 代表董事、工学博士）</div>
+  <p style="margin:6px 0 0">从事日本电网侧储能电站的开发、买卖与技术尽职调查。本文基于实际项目的组建与评估经验撰写并监修。</p>
+</div>
+<!-- scix-series-foot:begin -->
+<nav class="c50series c50series-foot" style="margin-top:32px" aria-label="COLUMN 54"><span class="lb">本系列共7篇</span><a target="_top" href="/zh-column-balancing-stats">COLUMN 54 导读</a><a target="_top" href="/zh-column-balancing-stats-quantity">54-2 采购量与座位</a><a target="_top" href="/zh-column-balancing-stats-bids">54-3 报价与价格</a><a target="_top" href="/zh-column-balancing-stats-daily">54-4 每日走势</a><a target="_top" href="/zh-column-balancing-stats-abroad">54-5 海外的先行研究</a><a target="_top" href="/zh-column-balancing-stats-connections">54-6 意想不到的关联</a><span class="cur">54-7 各分区价格的原因</span></nav>
+<!-- scix-series-foot:end -->
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝蓄电所市场（英文页面），副＝咨询表单（/zh-contact） -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans SC','Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">读懂数字之后，再看现在在售的项目</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">项目名称、所在县市、规模、电力手续阶段与照片，无需注册即可查看。只刊登已取得接入系统研究答复的项目。</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://dealroom.scix.co.jp/en" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">在蓄电所市场查看项目（英文页面） →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">将打开蓄电所市场的项目一览（画面为英文）。无需注册即可查看；价格与资料在免费注册后可见。</p>
+  </div>
+
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <a target="_top" href="https://www.scix.co.jp/zh-contact" style="color:#1F2A48;font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px solid #C49A3C;padding-bottom:2px">委托评估您持有的储能电站·权利 →</a>
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:10px 0 0">将打开咨询表单。如有接入系统研究答复书，请附上副本。</p>
+  </div>
+</div>
+
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">下一步</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">蓄电所市场的在售项目（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">无需注册即可查看 →</span></a><a target="_top" href="/zh-contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">想出售项目，请联系我们<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">由本公司收购，或为您引荐买家 →</span></a><a target="_top" href="/en/research/data" data-cta="end" data-cta-target="site-en/report/data" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">市场数据（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">JEPX 与容量市场价格 →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained (zh-CN) -->
+<style>
+  .scix-footer *{margin:0;padding:0;box-sizing:border-box}
+  .scix-footer{background-color:#1F2A48;color:rgba(255,255,255,0.85);font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:300;font-size:12.5px;line-height:1.9;padding:44px 28px 32px;width:100%}
+  .scix-footer-inner{display:flex;flex-direction:column;align-items:center;gap:28px}
+  .scix-footer-logo img{height:48px;width:auto;display:block;opacity:0.95}
+  .scix-footer-info{text-align:center}
+  .scix-footer-copyright{font-size:11px;letter-spacing:0.04em;color:rgba(255,255,255,0.55);margin-top:20px}
+  .scix-footer-company{font-size:12.5px;line-height:2;color:rgba(255,255,255,0.8)}
+  .scix-footer-company .company-name{font-weight:500;font-size:13.5px;color:rgba(255,255,255,0.92);margin-bottom:2px}
+  .scix-footer-company .representative{margin-top:4px;color:rgba(255,255,255,0.6);font-size:12px}
+  .scix-footer-company a{color:rgba(255,255,255,0.8);text-decoration:none;transition:color 0.2s ease}
+  .scix-footer-company a:hover{color:#C49A3C}
+  .scix-footer-divider{width:60px;border:none;border-top:1px solid rgba(255,255,255,0.12);margin:0 auto}
+</style>
+<div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">相关文章</div>
+  <a target="_top" href="/zh-column-balancing-stats" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">日本辅助服务市场的价格为什么会变动 — 海外的模式不能原样套用：7个要点 →</a>
+  <a target="_top" href="/zh-column-balancing-stats-quantity" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">辅助服务市场的采购量与“座位” — 募集量由规则决定，座位数按分区决定 →</a>
+  <a target="_top" href="/zh-column-balancing-stats-bids" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">辅助服务市场的报价与价格 — 卖方有2种，上限价格19.51→15→10日元 →</a>
+  <a target="_top" href="/zh-column-balancing-stats-daily" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">辅助服务市场的每日走势与市场报告的读法 — 前一天・星期・天气・日程 →</a>
+  <a target="_top" href="/zh-column-balancing-stats-abroad" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">用日本的辅助服务市场验证海外先行研究 — 11个模式中原样成立的为0 →</a>
+  <a target="_top" href="/zh-column-balancing-stats-connections" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">辅助服务市场里意想不到的关联 — 1台核电机组停运、阴天、节假日的夜晚，如何传到采购量与价格 →</a>
+</div>
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+    <a href="https://www.scix.co.jp/zh" class="scix-footer-logo" aria-label="ScienceX 首页">
+      <img width="300" height="118" src="/img/logo-white.png" alt="ScienceX Science X Inc." loading="lazy" />
+    </a>
+    <hr class="scix-footer-divider" />
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.（赛恩斯艾克斯）</div>
+        日本〒103-0016 东京都中央区日本桥小网町8-2<br>
+        BIZMARKS日本桥茅场町<br>
+        TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表董事 中岛晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>
+        <a href="/zh-knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">洞见</a>
+        <a href="/zh-qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">问答</a>
+        <a href="/zh-glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">术语表</a>
+        <a href="/zh-company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">公司介绍</a>
+        <a href="/zh-contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">联系我们</a>
+        <a href="/zh-privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">隐私政策</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

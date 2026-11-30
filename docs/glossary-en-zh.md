@@ -112,6 +112,21 @@
 | 表（必要量の表） | the required-volume table（毎朝の頁の字は requirement table） | — | 所需量的表 |
 | 発電情報公開システム（HJKS） | JEPX power generation information system (HJKS) | 毎朝の頁の出典の書き方 | 发电信息公开系统（HJKS） |
 | 天気の種類: 快晴／晴れ時々曇り／曇り時々晴れ／曇り後雨 | Clear／Mostly sunny／Mostly cloudy／Cloudy, then rain | — | 大晴天（快晴）／晴间阴／阴间晴／阴转雨 |
+| 管区（送配電の会社ごとの区域。エリアと同じ物。COLUMN 54-7） | area | — | 分区 |
+| 管区ごとの値段の訳／3つの段（買う量・売りの札・値段の決まり方） | why prices differ by area／three stages（the volume sought, the bids, how the price is set） | — | 各分区价格的原因／3个环节 |
+| 確かさ（54-7）: 確か／おそらく／分からない | Confirmed／Likely／Unknown（「とみられます」＝appears to・it appears that。言い切らない） | — | 确定／很可能／不清楚（「とみられます」＝据推测） |
+| 送配電（一般送配電事業者。待機の買い手） | grid company（初出に general transmission and distribution company） | — | 输配电企业 |
+| 値付け（札に値段を付ける事） | pricing（how bids are priced） | — | 定价 |
+| 契約の揚水（送配電が、市場を通さずに契約で押さえている揚水） | pumped storage under contract | — | 签约抽水蓄能 |
+| 差し引き（表から、契約の揚水の分を引く事） | subtraction | — | 扣除 |
+| 表どおりに買う（表の量を全部、市場で買う） | buys as the table says | — | 按表购买 |
+| 席に出る札／席でない札（一次の札のうち、席に出ない札） | seat bids／non-seat bids | — | 进入座位的报价／非座位报价 |
+| 小口の札／大きな札 | small bids／large bids | — | 小额报价／大额报价 |
+| 削減係数（三次②の買う量を決める時に、表に掛ける係数） | reduction factor | 取引所の表の列の名前（ReductionFactor） | 削减系数 |
+| 北本（北海道と本州の連系線） | Hokkaido–Honshu link | 公的な英語名は未確認 | 北本联络线 |
+| 管区の値段＝その管区に在る電源の札が通った値段（送配電が払った値段ではない） | the price at which bids from power sources in that area were accepted（not the price paid by that area's grid company） | — | 位于该分区的电源的报价中标的价格（并不是该分区的输配电企业支付的价格） |
+| 買う側の平均（送配電が買った札の平均） | buying-side average | — | 买方一侧的平均 |
+| 跳ねた日（値段が跳ねた日） | spike days | — | 价格跳涨的日子 |
 
 ## 中国語で使わない語（日本語の漢字の流用・誤訳）
 

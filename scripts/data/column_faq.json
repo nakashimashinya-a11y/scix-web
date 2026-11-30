@@ -69,6 +69,20 @@
    "q": "海外の型が、日本で当たらなかったのは、なぜですか？"
   }
  ],
+ "column-balancing-stats-areas.html": [
+  {
+   "a": "3つの段で違いが生まれます。1つ目は買う量で、管区の需要の大きさ、太陽光と風力の量、送配電が契約で押さえている揚水の差し引きで決まります。2つ目は売りの札で、その管区に在る電源（大きな発電機・揚水・蓄電池）と、卸の市場との取り合い、発電機の停止で決まります。3つ目は値段の決まり方で、管区の中の札だけで決まる商品（二次調整力①）と、連系線の枠の中でほかの管区の安い札も買える商品があります。市場レポートに出る管区の値段は、その管区に在る電源の札が通った値段で、その管区の送配電が払った値段ではありません。",
+   "q": "需給調整市場の値段は、なぜ管区（エリア）で違うのですか？"
+  },
+  {
+   "a": "2026年11月3日〜30日の例では、北陸に在る電源から市場に出た札が、1コマに2本ほどしか無く、その値付けがそのまま北陸の値段になったためです。出せる発電機が無いのではありません。広域機関の計画では、北陸の一次調整力の設備は247MW在りますが、11月に札として出たのは、その5%ほどでした。出ない訳は、動いている火力が卸の市場に回る事、蓄電池がごく少ない事、揚水と石炭火力の停止が重なっている事、とみられます。北陸の送配電は、買った量の約8割を、ほかの管区の安い札で買っていました（11月3日〜30日）。なお、2026年3月14日からの通しでは、北陸の一次調整力は9管区で8番目と、安い側でした。",
+   "q": "北陸の値段は、なぜ高いのですか？"
+  },
+  {
+   "a": "四国の一次調整力の札は、1本が約30MWの大きな札が中心で、値付けが低い札です（通った札のいちばん安い値付けは、2026年11月は多くのコマで0.29円）。待機させても、その間に電気を売れずに逃すもうけが小さい電源の札とみられます。四国の送配電が買う量は小さいので、通った札の6割ほどは、中国との連系線を通って、ほかの管区の送配電に買われました（11月3日〜30日）。安くなったのは2026年6月からで、6月1日に何が替わったのかは、公表されていません。",
+   "q": "四国の値段は、なぜ安いのですか？"
+  }
+ ],
  "column-balancing-stats-bids.html": [
   {
    "a": "上限価格は、三次②を除く5つの商品に付いています。一次・二次①・複合は、19.51円から15円（2026年3月14日）、10円（2026年9月1日）へ下がりました。二次②・三次①は7.21円のままで、三次②に上限価格はありません。単位は 円/kW・30分 です。2026年11月24日の国の報告は、需給調整市場の在り方について「引き続き検討」としています。",
@@ -567,6 +581,20 @@
    "q": "Why did the overseas patterns not hold in Japan?"
   }
  ],
+ "en/column-balancing-stats-areas.html": [
+  {
+   "a": "The differences arise at 3 stages. The first is the volume sought, set by the size of the area's demand, the amount of solar and wind, and the subtraction for pumped storage that the grid company holds under contract. The second is the bids, set by the power sources in that area (large generators, pumped storage, batteries), competition with the wholesale market, and generator outages. The third is how the price is set: there are products set only by bids within the area (Secondary Reserve 1), and products that can also buy cheap bids from other areas within the interconnector capacity. An area's price in the market reports is the price at which bids from power sources in that area were accepted, not the price paid by that area's grid company.",
+   "q": "Why do prices in Japan's balancing market differ by area?"
+  },
+  {
+   "a": "In the example of 3–30 November 2026, it is because only about 2 bids per slot came onto the market from power sources in Hokuriku, and their pricing became Hokuriku's price as it was. It is not that there are no generators that could offer. In OCCTO's plan, Hokuriku has 247 MW of Primary Reserve capability, but what came out as bids in November was about 5% of that. The reasons they do not come out appear to be that running thermal plants turn to the wholesale market, that there are very few batteries, and that outages of pumped storage and coal-fired plants overlap. Hokuriku's grid company bought about 80% of the volume it bought with cheap bids from other areas (3–30 November). Note that over the whole period from 14 March 2026, Hokuriku's Primary Reserve was 8th of the 9 areas, on the cheap side.",
+   "q": "Why is the price in Hokuriku high?"
+  },
+  {
+   "a": "Shikoku's Primary Reserve bids are mainly large bids of about 30 MW each, and are low-priced (the cheapest pricing of accepted bids was ¥0.29 in many slots in November 2026). They appear to be bids from power sources whose lost earnings from not being able to sell electricity while on standby are small. The volume Shikoku's grid company buys is small, so about 60% of the accepted bids went through the interconnector with Chugoku and were bought by grid companies in other areas (3–30 November). It became cheap from June 2026, and what changed on 1 June has not been published.",
+   "q": "Why is the price in Shikoku low?"
+  }
+ ],
  "en/column-balancing-stats-bids.html": [
   {
    "a": "Five products, all except Tertiary Reserve 2, have a price cap. For Primary Reserve, Secondary Reserve 1 and the combined product it came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September 2026). Secondary Reserve 2 and Tertiary Reserve 1 stay at ¥7.21, and Tertiary Reserve 2 has no price cap. The unit is ¥ per kW per 30 minutes. The government's report of 24 November 2026 says the shape of the balancing market will be “examined further”.",
@@ -1032,6 +1060,20 @@
   {
    "a": "按本公司的解读（推测），是因为有3个前提不同。日本对中标的报价，各自按自己的价格支付。大型火电・抽水蓄能的报价，有“在批发市场本可赚到的利润＋0.33日元＋手续费”的参考值。买方是输配电企业，在市场之外也有确保的途径。未命中的模式有3个，其中德国“用剩余需求解释价格”的模式，在日本单独只能解释 0.4〜7%。只在上限价格相同的期间内比较，在上限为15日元的期间，有4个模式中起作用的力的方向与海外相同，但转化为价格的大小并不吻合。",
    "q": "海外的模式在日本没有命中，是为什么？"
+  }
+ ],
+ "zh-column-balancing-stats-areas.html": [
+  {
+   "a": "差异产生于3个环节。第1是采购量，由分区需求的大小、太阳能与风电的量，以及输配电企业以合同锁定的抽水蓄能的扣除决定。第2是卖方报价，由位于该分区的电源（大型发电机・抽水蓄能・储能）、与批发市场的争夺，以及发电机的停运决定。第3是价格的决定方式，有只由分区内报价决定的产品（二次调频①），也有能在联络线额度之内购买其他分区低价报价的产品。市场报告中的分区价格，是位于该分区的电源的报价中标的价格，并不是该分区的输配电企业支付的价格。",
+   "q": "辅助服务市场的价格，为什么因分区（area）而异？"
+  },
+  {
+   "a": "以2026年11月3日〜30日为例，从位于北陆的电源进入市场的报价，每个时段只有2笔左右，其定价直接成了北陆的价格。并不是没有能提供的发电机。按广域机构的计划，北陆一次调频的设备有247MW，但11月作为报价出现的只有其5%左右。据推测，不出报价的原因是运行中的火电转向批发市场、储能极少、抽水蓄能与煤电的停运叠加。北陆的输配电企业，买下的量中约8成是用其他分区的低价报价买的（11月3日〜30日）。另外，从2026年3月14日起整体来看，北陆的一次调频在9个分区中排第8，处于便宜的一侧。",
+   "q": "北陆的价格为什么高？"
+  },
+  {
+   "a": "四国的一次调频报价，以1笔约30MW的大额报价为主，是定价低的报价（中标报价中最低的定价，2026年11月多数时段为0.29日元）。据推测，是让其待命期间、因不能卖电而错失的收益很小的电源的报价。四国输配电企业的采购量小，所以中标报价约6成经由与中国地区之间的联络线，被其他分区的输配电企业买走（11月3日〜30日）。变便宜是从2026年6月开始的，6月1日发生了什么变化，没有公布。",
+   "q": "四国的价格为什么低？"
   }
  ],
  "zh-column-balancing-stats-bids.html": [
