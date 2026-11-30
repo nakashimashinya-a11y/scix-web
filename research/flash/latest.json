@@ -1,7 +1,7 @@
 {
- "made_on": "2026-11-30",
- "jepx_day": "2026-11-30",
- "eprx_day": "2026-11-30",
+ "made_on": "2026-12-01",
+ "jepx_day": "2026-12-01",
+ "eprx_day": "2026-12-01",
  "url": "/research/flash",
  "title": "蓄電所の市場ノート 見通し",
  "week": {
@@ -12,33 +12,33 @@
  },
  "month": {
   "eprx": {
-   "from": "2026-11-01",
-   "to": "2026-11-30",
-   "days": 30
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "days": 1
   },
   "jepx": {
-   "from": "2026-11-01",
-   "to": "2026-11-30",
-   "days": 30
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "days": 1
   }
  },
  "moves": [
-  "需給調整市場（EPRX）では、11月1日〜30日の一次調整力（オフライン枠の分を含む全体）の応札倍率は134.1%、平均落札価格は2.90円/kW・30分でした（速報値）。前月（2026年10月・全日）は145.9%、3.22円でした。",
-  "三次調整力②の平均落札価格は3.79円/kW・30分でした（前月は2.22円）。",
-  "卸電気（JEPX）では、11月1日〜30日のシステムプライス（全国）の平均は28.88円/kWh、4時間の値差（日ごとの差の平均）は東京で17.83円、九州で25.38円でした（前月（2026年10月・全日）は22.51円、17.14円、19.30円）。"
+  "需給調整市場（EPRX）では、12月1日の一次調整力（オフライン枠の分を含む全体）の応札倍率は161.0%、平均落札価格は3.02円/kW・30分でした（速報値）。前月（2026年11月・全日）は134.1%、2.90円でした。",
+  "三次調整力②の平均落札価格は3.74円/kW・30分でした（前月は3.79円）。",
+  "卸電気（JEPX）では、12月1日のシステムプライス（全国）の平均は25.39円/kWh、4時間の値差は東京で21.76円、九州で27.44円でした（前月（2026年11月・全日）は28.88円、17.83円、25.38円）。"
  ],
  "figures": 11,
  "en": {
   "url": "/en/research/flash",
   "title": "Battery Storage Market Notes: Daily Outlook",
   "moves": [
-   "In the EPRX balancing market, primary reserve (the whole product, including the offline category) had a bid ratio of 134.1% and an average winning price of 2.90 yen/kW per 30 min for Nov 1–30 (preliminary). Last month (October 2026, all days): 145.9% and 3.22 yen.",
-   "Tertiary reserve 2 had an average winning price of 3.79 yen/kW per 30 min (last month: 2.22 yen).",
-   "On JEPX, the system price averaged 28.88 yen/kWh for Nov 1–30; the 4-hour spread (average of daily spreads) was 17.83 yen in Tokyo and 25.38 yen in Kyushu (last month, October 2026, all days: 22.51, 17.14 and 19.30 yen)."
+   "In the EPRX balancing market, primary reserve (the whole product, including the offline category) had a bid ratio of 161.0% and an average winning price of 3.02 yen/kW per 30 min for Dec 1 (preliminary). Last month (November 2026, all days): 134.1% and 2.90 yen.",
+   "Tertiary reserve 2 had an average winning price of 3.74 yen/kW per 30 min (last month: 3.79 yen).",
+   "On JEPX, the system price averaged 25.39 yen/kWh for Dec 1; the 4-hour spread was 21.76 yen in Tokyo and 27.44 yen in Kyushu (last month, November 2026, all days: 28.88, 17.83 and 25.38 yen)."
   ]
  },
  "outlook": {
-  "made_on": "2026-11-30",
+  "made_on": "2026-12-01",
   "url": "/research/flash#outlook",
   "en_url": "/en/research/flash#outlook"
  }
