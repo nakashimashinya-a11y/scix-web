@@ -2191,8 +2191,10 @@ COLS = {
                 "How to read the outlook", "How to read the reasons on each card, the charts, and how often the outlook held."),
     "abroad": ("column-balancing-stats-abroad", "eleven", "海外の研究を、日本に当てると", "海外の11の型を、日本のデータに当てて確かめた結果。",
                "Overseas research, tested on Japan", "Eleven patterns from overseas research, tested against Japan's data."),
-    "top": ("column-balancing-stats", "", "需給調整市場の値段は、なぜ動くのか", "値段・買う量・札を数え直した、7つの要点（連載の入口）。",
-            "Why balancing market prices move", "Seven points on prices, volume sought and bids, recounted from the data (series index)."),
+    "links": ("column-balancing-stats-connections", "", "「えっ」と思う結びつき", "原子力1基の停止、曇り空、休みの夜が、買う量と値段に届いた道。",
+              "Surprising connections", "How a nuclear unit going offline, a cloudy sky and a holiday night reached the volume sought and the price."),
+    "top": ("column-balancing-stats", "", "需給調整市場の値段は、なぜ動くのか", "値段・買う量・札を数え直し、海外の先行研究とも比べた、7つの要点（連載の入口）。",
+            "Why balancing market prices move", "Seven points on prices, volume sought and bids, recounted from the data and compared with overseas research (series index)."),
     "quantity": ("column-balancing-stats-quantity", "", "買う量と「席」", "募集量はルールで決まり、席の数はエリアごとに決まります。",
                  "Volume sought and “seats”", "Rules set the volume, and each area has a set number of seats."),
     "guide": ("guide-balancing-market", "", "需給調整市場のガイド", "5つの商品と、エリアごとの結果の読み方、上限価格を1頁で。",
@@ -3158,7 +3160,7 @@ def sec_schedule(d, lang, L, data):
                 esc(((md_ja(day) + "　") if J else (md_en(day) + " ")) if day else ""), esc(n["url"]), esc(n.get("title_ja") if J else (n.get("title_en") or n.get("title"))),
                 '<span class="s">%s</span>' % esc(summ) if summ else ""))
         q.append('<h3>%s</h3><ul class="fl-nw">%s</ul>' % (esc("新しい発表・論文（直近14日）" if J else "New announcements and papers (last 14 days)"), "".join(li)))
-    q.append(colcards(lang, ["sched"]))
+    q.append(colcards(lang, ["sched", "links"]))
     return "\n".join(x for x in q if x)
 
 
@@ -3232,12 +3234,12 @@ def sec_accuracy(d, lang, L, hm):
 
 
 def sec_columns(lang, latest_issue):
-    """読み解くコラム（#columns）: 連載「需給調整市場を統計で読む」の5本・ガイド・卸電気の側のコラムへの大きい札と、月号・メールの登録。"""
+    """読み解くコラム（#columns）: 連載「需給調整市場を統計で読む」の6本・ガイド・卸電気の側のコラムへの大きい札と、月号・メールの登録。"""
     J = lang == "ja"
     p = ['<p>%s</p>' % esc("この頁の数字は、毎朝の「いま」だけです。値段がなぜそう動くのかは、コラムで読めます。" if J else
                            "This page shows only each morning's snapshot. The columns explain why prices move the way they do.")]
     p.append("<h3>%s</h3>" % esc("連載「需給調整市場を統計で読む」" if J else "Series: reading the balancing market through statistics"))
-    p.append(colcards(lang, ["top", "quantity", "bids", "daily", "abroad"], head=False, big=True))
+    p.append(colcards(lang, ["top", "quantity", "bids", "daily", "abroad", "links"], head=False, big=True))
     p.append("<h3>%s</h3>" % esc("あわせて読む" if J else "Also read"))
     p.append(colcards(lang, ["guide", "regional"], head=False, big=True))
     p.append("<h3>%s</h3>" % esc("月号（毎月1日）" if J else "Monthly issue (1st of each month)"))

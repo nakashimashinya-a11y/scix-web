@@ -73,7 +73,7 @@
 | 揚水 | pumped hydro | — | 抽水蓄能 |
 | 火力 | thermal | — | 火电 |
 | 売り手（需給調整市場で札を入れる側） | bidders | — | 卖方 |
-| 広域予備率 | cross-regional reserve margin | — | 广域备用率 |
+| 広域予備率 | cross-regional reserve margin（毎朝の頁の図の名前を名指しする所だけ、その頁の字の wide-area reserve margin） | — | 广域备用率 |
 | 速報・月報（当社の市場レポート） | Daily Flash・monthly report (Battery Storage Market Notes) | このサイトの呼び方（`/en/research`） | 速报・月报（蓄电所市场笔记） |
 | 速報の節「見通し・材料・当たり具合」 | Outlook・Inputs・How accurate | 速報の頁の節の名前 | 展望・影响因素・命中情况 |
 | 需給調整市場検討小委員会 | Balancing Market Subcommittee | 公的な英語名は未確認 | 辅助服务市场研讨小委员会 |
@@ -96,6 +96,22 @@
 | 概数（図から読んだおよその値） | approximate value (read from a chart) | — | 概数（从图中读取的大致数值） |
 | 過去の試し（速報の見通しの幅の決め方） | past tests | 速報の頁の言い方 | 过去的检验 |
 | 速報の節「これからの予定と、見通しの材料」 | Upcoming schedule and inputs to the outlook | 速報の頁の節の名前 | 今后的日程与展望的材料 |
+| 遠い物（待機の市場の外にある物。COLUMN 54-6） | distant things（初出に things outside the market） | — | 远处的事物 |
+| 「えっ」と思う結びつき／結びつき① | surprising connections／Connection ① | — | 意想不到的关联／关联① |
+| 判定（54-6）: 決まりで届く／届いた／半分／届かない／推定を含む | By rule／Reached／Partly／Not detected（no effect とは訳さない＝偶然と見分けられない、の意味）／Includes an estimate | — | 按规则传到／传到了／一半／未传到（「没有影响」とは訳さない）／含推定 |
+| 買えた割合（買えた量 ÷ 買う量。「通った割合」とは別の物） | share bought（volume bought ÷ volume sought） | — | 买到的比例 |
+| 売りの量／売り手の出せる量 | volume of bids／the volume bidders can offer | — | 报价量／卖方能提供的量 |
+| 電気の余裕が小さいコマ（広域予備率が10%未満） | slots where the power supply margin is small | — | 电力余裕小的时段 |
+| 見分けられる最小の大きさ／偶然と見分けられない | the smallest effect that could be told apart／cannot be told apart from chance | — | 能够分辨的最小幅度／无法与偶然区分开 |
+| ばらつき1つ分（1標準偏差） | per one standard deviation | — | 每1个标准差 |
+| 発電所の出入り | plant outages and returns | — | 电厂的停运与恢复 |
+| 空模様 | the sky | — | 天空状况 |
+| 休みの日／休みの夜 | days off（初出に weekends and public holidays）／holiday nights | — | 休息日／节假日的夜晚 |
+| 関係ないはずの物（月の満ち欠け・六曜・乱数・金の値段） | things that should have no link | — | 本应无关的东西 |
+| 卸の写し | a copy of wholesale | — | 批发电价的翻版 |
+| 表（必要量の表） | the required-volume table（毎朝の頁の字は requirement table） | — | 所需量的表 |
+| 発電情報公開システム（HJKS） | JEPX power generation information system (HJKS) | 毎朝の頁の出典の書き方 | 发电信息公开系统（HJKS） |
+| 天気の種類: 快晴／晴れ時々曇り／曇り時々晴れ／曇り後雨 | Clear／Mostly sunny／Mostly cloudy／Cloudy, then rain | — | 大晴天（快晴）／晴间阴／阴间晴／阴转雨 |
 
 ## 中国語で使わない語（日本語の漢字の流用・誤訳）
 

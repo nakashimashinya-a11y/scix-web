@@ -49,6 +49,11 @@
   "一次・二次①・複合の上限価格は19.51円から15円（2026年3月14日）、10円（9月1日）へ下がり、席の蓄電池の値段は4月の12.25円から10月の2.69円になりました。",
   "席の値段は、範囲の一次の札が買う量より少ない間は上限価格の8割前後のままで、西は6月、東は10月に、札が買う量を超えた後に下がりました。"
  ],
+ "column-balancing-stats-connections.html": [
+  "遠い物が待機の市場に届いた道は、3本でした。買う量には買う側の決まりを通る道、値段には卸の値段を通る道、売りの量には売り手の出せる量を通る道です（2024年4月〜2026年11月27日の公表データ）。",
+  "柏崎刈羽6号機が止まった翌日、東北と東京の一次の買う量は、合わせて144MW減りました（1回の例）。電気の余裕が小さいコマでは、三次②の買う量が約6割減りました（2026年3月14日〜8月で−61%）。どちらも、決まりのとおりです。",
+  "風・株・為替・選挙・万博・五輪は、偶然と見分けられませんでした。蓄電池の札に届いた遠い物は、見つかっていません（2026年4〜8月）。「届かない」は、効きが無いという意味ではありません。"
+ ],
  "column-balancing-stats-daily.html": [
   "蓄電池の札は前の日を引きずり、値段の水準は前の日の近くに来やすい物でした。上がるか下がるかは、ほとんど読めません。",
   "土日・祝日は卸の値段と火力・揚水の札が下がり、蓄電池の札は曜日でほとんど変わりません。天気が届いたのは、三次②の買う量と、火力・揚水の札です。",
@@ -384,6 +389,11 @@
   "The price cap for Primary Reserve, Secondary Reserve 1 and the combined product came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September), and the battery price in the seats went from ¥12.25 in April to ¥2.69 in October.",
   "While Primary bids in the region were below the volume sought, the seat price stayed at around 80% of the price cap; it fell after bids came to exceed the volume sought, in the West in June and in the East in October."
  ],
+ "en/column-balancing-stats-connections.html": [
+  "Distant things (things outside the market) reached the standby market by 3 paths: for the volume sought, through the buying-side rules; for the price, through the wholesale price; for the volume of bids, through the volume bidders can offer (published data, April 2024 to 27 November 2026).",
+  "The day after Kashiwazaki-Kariwa Unit 6 went offline, the Primary Reserve volume sought in Tohoku and Tokyo fell by 144 MW in total (a single case). In slots where the power supply margin is small, the volume sought for Tertiary Reserve 2 fell by about 60% (−61% from 14 March to August 2026). Both are as the rules say.",
+  "Wind, stocks, exchange rates, elections, the Expo and the Olympics could not be told apart from chance. No distant thing has been found to reach battery bids (April–August 2026). “Not detected” does not mean there is no effect."
+ ],
  "en/column-balancing-stats-daily.html": [
   "Battery bids carried over from the previous day, and the price level tended to land near the previous day's. Whether it would rise or fall could hardly be read.",
   "On weekends and public holidays, wholesale prices and thermal and pumped-hydro bids fall, while battery bids hardly change by weekday. The weather reached the volume sought for Tertiary Reserve 2 and thermal and pumped-hydro bids.",
@@ -668,6 +678,11 @@
   "卖方有2种。大型火电的报价参考为“在批发市场本可赚到的利润＋0.33日元＋手续费”。一次调频的火电报价一直在1.9〜3.3日元。",
   "一次调频・二次调频①・复合产品的上限价格从19.51日元降到15日元（2026年3月14日）、10日元（9月1日），座位中储能的价格从4月的12.25日元变为10月的2.69日元。",
   "在采购范围内的一次调频报价少于采购量期间，座位的价格一直在上限价格的8成左右；西在6月、东在10月报价超过采购量之后才下降。"
+ ],
+ "zh-column-balancing-stats-connections.html": [
+  "远处的事物传到待命市场的路径，有3条。传到采购量的，是经由买方规则的路径；传到价格的，是经由批发电价的路径；传到报价量的，是经由卖方能提供的量的路径（2024年4月〜2026年11月27日的公开数据）。",
+  "柏崎刈羽6号机组停运的第二天，东北与东京的一次调频采购量合计减少了144MW（只有1次的例子）。在电力余裕小的时段，三次备用②的采购量减少了约6成（2026年3月14日〜8月为−61%）。两者都与规则相符。",
+  "风・股市・汇率・选举・世博会・奥运会，无法与偶然区分开。传到储能报价的远处的事物，还没有找到（2026年4〜8月）。“未传到”并不是说没有作用。"
  ],
  "zh-column-balancing-stats-daily.html": [
   "储能的报价会延续前一天，价格水平容易落在前一天附近。涨还是跌，几乎无法预判。",

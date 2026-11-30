@@ -394,7 +394,7 @@ def column_tests(d):
                 x = with_simple(d)
                 h = b.render(x, lang, "2026-11-24", "2026-11", figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES)))[0]
                 check_page(h, lang, x, ORDER_S)
-                assert sec(h, "columns").count('class="fl-col"') == 7, "連載5本＋あわせて読む2本"
+                assert sec(h, "columns").count('class="fl-col"') == 8, "連載6本＋あわせて読む2本"
                 for sid in ("outlook", "national", "jepx", "schedule", "accuracy"):
                     assert 'class="fl-col"' in sec(h, sid), sid
                 hrefs = re.findall(r'<a class="fl-col" href="([^"]+)"', h)

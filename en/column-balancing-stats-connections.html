@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* Figures that do not fit the 712px text column widen beyond it rather than shrinking the type;
+   only when the screen is narrower than that do they scroll sideways inside. */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+.ja-tag{display:inline-block;margin-left:.35em;padding:0 .4em;font-size:.66em;font-weight:700;letter-spacing:.07em;color:#A07916;background:rgba(196,154,60,.15);border-radius:2px;vertical-align:.14em;text-decoration:none}
+
+/* COLUMN 54（需給調整市場を統計で読む）だけの小さな足し */
+.article-body a.c54a{color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C}
+.c54go{font-size:.88em;background:var(--light-bg);border-left:3px solid var(--accent);padding:10px 16px;margin:0 0 26px;line-height:1.95;border-radius:0 6px 6px 0}
+.c54go b{color:var(--navy);font-weight:700}
+.c54words{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+.c54words dt{font-weight:700;color:var(--navy);white-space:nowrap}
+.c54words dd{margin:0}
+@media(max-width:600px){.c54words{grid-template-columns:1fr;gap:0}.c54words dd{margin:0 0 8px}}
+.c54note{font-size:.86em;color:var(--text-light);line-height:1.85}
+figure.c50fig figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+details.c54fold{margin:0 0 26px;border:1px solid var(--border);border-radius:6px;background:var(--white);padding:0 16px}
+details.c54fold>summary{cursor:pointer;padding:12px 0;font-size:.9em;font-weight:600;color:var(--navy)}
+details.c54fold[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
+details.c54fold ul{font-size:.92em}
+details.c54fold .table-wrap{margin:0 0 12px}
+figure.c50fig .c50top{margin-top:0}
+
+/* COLUMN 54-6（「えっ」と思う結びつき）だけの足し。表は使わず、札（箇条）と図で見せる */
+.k6v{display:inline-block;font-size:.8em;font-weight:700;line-height:1.5;padding:1px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.k6v.v-rule{background:#E9EEF8;color:#27407F;border-color:#BFCBE6}
+.k6v.v-hit{background:#E8F3EC;color:#1A7A4C;border-color:#BFDCCB}
+.k6v.v-half{background:#FBF3E0;color:#8A6A1E;border-color:#E9D6A6}
+.k6v.v-no{background:#F0F0EE;color:#555555;border-color:#D9D9D6}
+.k6v.v-est{background:#FFFFFF;color:#555555;border:1px dashed #9A9A9A}
+.k6legend{font-size:.86em;color:var(--text-light);line-height:2.1;margin:0 0 14px}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 20px}
+ol.k6path,ul.k6list,ul.k6none{list-style:none;padding:0;margin:22px 0 14px}
+ol.k6path>li,ul.k6list>li{border:1px solid var(--border);border-left:5px solid #C9C9C6;border-radius:0 6px 6px 0;background:var(--white);padding:13px 18px 9px;margin:0 0 12px}
+ol.k6path>li.v-rule,ul.k6list>li.v-rule{border-left-color:#3B5BA9}
+ol.k6path>li.v-hit,ul.k6list>li.v-hit{border-left-color:#2E8B62}
+ol.k6path>li.v-half,ul.k6list>li.v-half{border-left-color:#C49A3C}
+ul.k6list>li.v-no{border-left-color:#9A9A9A}
+ol.k6path p,ul.k6list p{margin:0 0 7px;font-size:.92em;line-height:1.85}
+ol.k6path p.k6h,ul.k6list p.k6h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:1em;line-height:1.6;margin:0 0 8px;color:var(--navy)}
+ul.k6list .k6n{display:inline-block;font-size:.78em;font-weight:700;color:var(--white);background:var(--navy);border-radius:999px;min-width:1.75em;text-align:center;line-height:1.75}
+ol.k6path p.k6flow,ul.k6list p.k6flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:.84em;line-height:1.5;margin:0 0 10px}
+p.k6flow span{background:var(--light-bg);border:1px solid var(--border);border-radius:4px;padding:2px 8px;color:var(--navy);font-weight:600}
+p.k6flow i{font-style:normal;color:#C49A3C;font-weight:700}
+ul.k6list .k6lb{display:inline-block;font-size:.8em;font-weight:700;color:var(--navy);background:var(--light-bg);border:1px solid var(--border);border-radius:3px;padding:0 7px;margin-right:8px;line-height:1.65;white-space:nowrap}
+ul.k6list p.k6go{font-size:.84em;color:var(--text-light);margin:4px 0 8px}
+ul.k6list p.k6go b{color:var(--navy)}
+ul.k6list figure.c50fig{margin:14px 0 10px}
+ul.k6none>li{border-left:3px solid #C9C9C6;padding:2px 0 2px 14px;margin:0 0 12px;font-size:.92em;line-height:1.85}
+ul.k6none>li>b{display:block;color:var(--navy)}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+</style>
+<title>Surprising Links in Japan's Balancing Market: Nuclear Outage, Clouds, Holidays | ScienceX</title>
+<meta name="description" content="How prices and the volume sought in Japan&#x27;s balancing market were linked to things that seem unrelated (a nuclear outage, cloudy skies, holiday nights, heat, fuel prices), checked with published data (April 2024 to 27 November 2026). They reached the market by 3 paths. With a map of 9 families of inputs and what was not detected.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/en/column-balancing-stats-connections">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-balancing-stats-connections">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-balancing-stats-connections">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-balancing-stats-connections">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-balancing-stats-connections">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Surprising Links in Japan&#x27;s Balancing Market: Nuclear Outage, Clouds, Holidays | ScienceX">
+<meta property="og:description" content="The day after one nuclear unit went offline, the volume sought fell; a product is bought most on cloudy days. We checked, with published data, how Japan&#x27;s balancing market was connected to things that seem unrelated. They reached it by 3 paths. What was not detected is on the map too.">
+<meta property="og:url" content="https://www.scix.co.jp/en/column-balancing-stats-connections">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Surprising Links in Japan&#x27;s Balancing Market: Nuclear Outage, Clouds, Holidays | ScienceX">
+<meta name="twitter:description" content="The day after one nuclear unit went offline, the volume sought fell; a product is bought most on cloudy days. We checked, with published data, how Japan&#x27;s balancing market was connected to things that seem unrelated. They reached it by 3 paths. What was not detected is on the map too.">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-11-30">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Surprising Links in Japan's Balancing Market: Nuclear Outage, Clouds, Holidays | ScienceX",
+  "description": "How prices and the volume sought in Japan's balancing market were linked to things that seem unrelated (a nuclear outage, cloudy skies, holiday nights, heat, fuel prices), checked with published data (April 2024 to 27 November 2026). They reached the market by 3 paths. With a map of 9 families of inputs and what was not detected.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "Shinya Nakashima",
+    "url": "https://www.scix.co.jp/en/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://www.scix.co.jp/en/column-balancing-stats-connections",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 54",
+    "url": "https://www.scix.co.jp/en/column-balancing-stats"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.scix.co.jp/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Knowledge",
+      "item": "https://www.scix.co.jp/en/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EPRX and Japan's Balancing Market: A Guide",
+      "item": "https://www.scix.co.jp/en/guide-balancing-market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Surprising connections in Japan's balancing market — how a nuclear outage, clouds and holiday nights reached the volume sought and the price",
+      "item": "https://www.scix.co.jp/en/column-balancing-stats-connections"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge" style="color:#555555;text-decoration:none">Knowledge</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge#cat-market" style="color:#555555;text-decoration:none">Revenue &amp; Markets</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/en/guide-balancing-market" style="color:#555555;text-decoration:none">EPRX and Japan's Balancing Market: A Guide</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">Surprising connections in Japan's balancing market — how a nuclear outage, clouds and holiday nights reached the volume sought and the price</span></nav>
+<div class="article-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 54-6</span>
+      <span class="header-tag">Market Analysis</span>
+      <time class="header-date" datetime="2026-11-30">2026.11.30</time>
+    </div>
+    <h1>Surprising connections in Japan's balancing market<br>— how a nuclear outage, clouds and holiday nights reached the volume sought and the price</h1>
+    <p class="header-desc">The day after one nuclear unit goes offline, the volume of standby sought falls. A product is bought most on cloudy days. Things that seem unrelated were connected to Japan's balancing market through the rules and the wholesale price. We set out, with published data, the paths by which they reached it and what was not detected.</p>
+  </div>
+</div>
+<div class="article-body">
+<!-- scix-summary:begin -->
+<div class="sum3" data-scix-summary><div class="s3-t">In three lines</div><ol><li>Distant things (things outside the market) reached the standby market by 3 paths: for the volume sought, through the buying-side rules; for the price, through the wholesale price; for the volume of bids, through the volume bidders can offer (published data, April 2024 to 27 November 2026).</li><li>The day after Kashiwazaki-Kariwa Unit 6 went offline, the Primary Reserve volume sought in Tohoku and Tokyo fell by 144 MW in total (a single case). In slots where the power supply margin is small, the volume sought for Tertiary Reserve 2 fell by about 60% (−61% from 14 March to August 2026). Both are as the rules say.</li><li>Wind, stocks, exchange rates, elections, the Expo and the Olympics could not be told apart from chance. No distant thing has been found to reach battery bids (April–August 2026). “Not detected” does not mean there is no effect.</li></ol></div>
+<!-- scix-summary:end -->
+<a target="_top" href="/en/knowledge" class="back-link">← Back to Knowledge</a>
+<nav class="c50series" aria-label="COLUMN 54"><span class="lb">A six-part series</span><a target="_top" href="/en/column-balancing-stats">COLUMN 54 Entry</a><a target="_top" href="/en/column-balancing-stats-quantity">54-2 Volume and seats</a><a target="_top" href="/en/column-balancing-stats-bids">54-3 Bids and prices</a><a target="_top" href="/en/column-balancing-stats-daily">54-4 Day to day</a><a target="_top" href="/en/column-balancing-stats-abroad">54-5 Prior overseas research</a><span class="cur">54-6 Surprising connections</span></nav>
+<p>If you own a battery storage station, the price of standby and the volume sought can seem to move because of events in unexpected places. The day after one nuclear unit in Niigata Prefecture went offline, the volume of standby sought fell in Tohoku and Tokyo. There is a product that is bought most on cloudy days. There is also a rule under which the quieter the holiday nights were in a month of the previous year, the more the grid companies prepare in the same month of the following year.</p>
+<p>“Standby” means waiting in a state where you can deliver electricity at any moment, before actually delivering it. The grid companies buy it in advance, and it is one source of income for battery owners. This page is about how the price of that standby and the volume sought were connected to things that seem, at first sight, to have nothing to do with them.</p>
+<p>We sorted such things into 9 families: from weather, the calendar, events, plant outages and returns, fuel and stocks, to things that should have no link (the phases of the moon, the rokuyo calendar of lucky and unlucky days, random numbers and the price of gold). We tested them one by one against the “price”, the “volume sought” and the “share bought” of the standby products, and looked at what reached them and what did not.</p>
+<p>To give the result first: <strong>they reached the market by 3 paths, and each path ran through the buying-side rules, the wholesale price, or the volume bidders can offer</strong>. <strong>No distant thing has been found to reach battery bids</strong> (this could be checked only for April–August 2026).</p>
+<p class="c54note">The figures are ScienceX's tally of figures published by the exchange (EPRX) and others (April 2024 to 27 November 2026; October 2026 is preliminary, and November runs to the 27th). Prices are in ¥/kW per 30 min. This explains the past; it does not show future prices or volumes sought.</p>
+
+<div class="data-box">
+<p style="margin:0 0 8px"><strong>The conclusions of this page, first, in three lines</strong></p>
+<ol style="margin:0;padding-left:1.4em">
+<li>Distant things reached the standby market by 3 paths. For the volume sought, a path through “the buying-side rules”; for the price, a path through “the wholesale price”; for the volume of bids, a path through “the volume bidders can offer”.</li>
+<li>The clearest was the path through the rules. One nuclear unit going offline, pumped-hydro contracts, the sky, and a small power supply margin (the cross-regional reserve margin) moved the volume sought as the rules say.</li>
+<li>No distant thing has been found to reach battery bids. Wind, stocks and exchange rates, and also the days of elections, the Expo and the Olympics, could not be told apart from chance. “Not detected” does not mean there is no effect. We have added the smallest effect that could be told apart.</li>
+</ol>
+</div>
+
+<div class="data-box">
+<p style="margin:0 0 8px"><strong>Words used on this page</strong></p>
+<dl class="c54words">
+<dt>Distant things</dt><dd>Seen from the price of standby and the volume sought, things outside the market: weather, the calendar, events, plant outages, fuel, stocks and so on.</dd>
+<dt>Slot</dt><dd>The 30-minute unit in which standby is bought and sold. 1 day has 48 slots.</dd>
+<dt>The table</dt><dd>The table of how much standby is required, by month and by time of day (the required-volume table). The exchange (EPRX) publishes it.</dd>
+<dt>Volume sought</dt><dd>The volume of standby the grid companies have decided to buy in advance in the market (the procurement volume). It is what remains after subtracting what is secured outside the market from the volume in the table.</dd>
+<dt>Bid</dt><dd>An offer of a volume and a price that a bidder submits (formally, a tender). Being bought is called being “accepted”.</dd>
+<dt>Share bought</dt><dd>Of the volume sought, the share that was actually bought (volume bought ÷ volume sought).</dd>
+<dt style="white-space:normal;max-width:13em">Slots where the power supply margin is small</dt><dd>Slots where the power supply margin for the day after next (the cross-regional reserve margin) is expected to be below 10%.</dd>
+<dt>Seats</dt><dd>Within the standby product “Primary Reserve”, the category where most batteries bid (the offline category of Primary Reserve).</dd>
+<dt>Wholesale</dt><dd>The market of the exchange (JEPX) where electricity itself is bought and sold.</dd>
+</dl>
+<p class="c54note" style="margin:12px 0 0">Primary Reserve, Secondary Reserve 1, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2 and the combined product are the names of the standby products (they differ in how fast they start to respond). More detail is in the entry page's “<a class="c54a" target="_top" href="/en/column-balancing-stats#words">First, the words we use</a>”.</p>
+</div>
+
+<!-- scix-mid-cta:begin -->
+<aside class="scix-midcta" data-scix-midcta data-side="buy"><p>Projects that hold a grid connection study response are for sale on Chikudensho Market. Project name, prefecture and city, scale, grid procedure stage and photos can be viewed without registration; prices and documents follow free registration.</p><a class="scix-midcta-btn" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="mid" data-cta-target="market">See projects on Chikudensho Market →</a></aside>
+<!-- scix-mid-cta:end -->
+<h2 id="paths">Distant things reached the market by 3 paths</h2>
+<p>Distant things do not reach the standby market directly. They reached it through one of the following 3. Read the strips below from left to right: “distant thing → what comes in between → where it reached”.</p>
+<ol class="k6path">
+<li class="v-rule">
+<p class="k6h"><b>Path 1: through the buying-side rules</b><span class="k6v v-rule">By rule</span></p>
+<p class="k6flow"><span>Plant outages and returns, the previous year's holiday nights, the sky (cloud and rain)</span><i>→</i><span>The table, and the volume subtracted from it</span><i>→</i><span>Volume sought</span></p>
+<p>The volume sought is set by taking the table, which is built from published rules (formulas and conditions), and subtracting what is secured outside the market. So only the things that are in those rules moved the volume sought, on the days written in the papers and by the sizes written there. Slots where the power supply margin is small, and the days of pumped-hydro contracts, also moved the volume sought by the same path.</p>
+</li>
+<li class="v-hit">
+<p class="k6h"><b>Path 2: through the wholesale price</b><span class="k6v v-hit">Reached</span></p>
+<p class="k6flow"><span>Heat, days off, the sky</span><i>→</i><span>Electricity use and solar output</span><i>→</i><span>Wholesale price</span><i>→</i><span>Prices of thermal and pumped-hydro bids</span></p>
+<p>The guide for the price of thermal and pumped-hydro bids is “the profit they could have made in wholesale + ¥0.33 + fees” (the government's guideline). When the wholesale price moves, the bids move too. The standby price is a copy of the wholesale price; it was not the weather itself that set the price. What it reached were the products mainly sold by thermal and pumped hydro (Secondary Reserve 1, Secondary Reserve 2, Tertiary Reserve 1, the combined product and Tertiary Reserve 2), and Primary Reserve on days off (weekends and public holidays). Heat reached the Primary Reserve price only as far as the verdict “Partly”.</p>
+</li>
+<li class="v-half">
+<p class="k6h"><b>Path 3: through the volume bidders can offer</b><span class="k6v v-half">Partly</span></p>
+<p class="k6flow"><span>Days off, slots where the power supply margin is very small</span><i>→</i><span>The volume bidders can offer</span><i>→</i><span>Volume of bids, share bought</span></p>
+<p>On days off, the volume of bids for Secondary Reserve 1 fell by 94–336 MW (fiscal 2025 to November 2026). For 2026, this can be read as the amount by which running thermal plants decrease (this is an estimate; fiscal 2025 cannot be explained by this path). In slots where the power supply margin is very small (a cross-regional reserve margin below 5%), the volume of bids for Tertiary Reserve 1 was 17–59% lower. Whether this reached as far as the price has not been separated out.</p>
+</li>
+</ol>
+<p class="c54note">The verdict words are as follows. The 9 connections and the maps below use the same colours.</p>
+<p class="k6legend">
+<span class="k6v v-rule">By rule</span> The papers give a formula or condition, and the dates and sizes in the data also matched<br>
+<span class="k6v v-hit">Reached</span> It appeared in the same direction in 2 or more periods, and went beyond the range of chance<br>
+<span class="k6v v-half">Partly</span> In only 1 period, or it cannot be separated from another explanation<br>
+<span class="k6v v-no">Not detected</span> It cannot be told apart from chance. Or, reading the rules, it is something that should not move (Connection ⑨ is an example)<br>
+<span class="k6v v-est">Includes an estimate</span> The reading of the path in between includes our estimate
+</p>
+
+<h2 id="cards">9 surprising connections</h2>
+<p>All prices are in ¥/kW per 30 min. For each connection, we wrote, in this order, the size of the move (“What, and how much”), the path in between, and what we found. The strip under each number shows the order of the path.</p>
+
+<ul class="k6list">
+<li class="v-rule" id="c1">
+<p class="k6h"><span class="k6n">1</span><b>The smaller the power supply margin, the less Tertiary Reserve 2 was bought</b><span class="k6v v-rule">By rule</span></p>
+<p class="k6flow"><span>Slots where the power supply margin is small</span><i>→</i><span>The Tertiary Reserve 2 table switches</span><i>→</i><span>Volume sought for Tertiary Reserve 2</span></p>
+<p><span class="k6lb">What, and how much</span>In slots where the power supply margin is small (a cross-regional reserve margin below 10%), the volume sought for Tertiary Reserve 2 fell by about 60% (−61% from 14 March to August 2026, and −56% in September–November). In fiscal 2025, before this rule began, it was −6%, within the range of chance.</p>
+<p><span class="k6lb">Path</span>In slots where the margin is small, the “required volume” of Secondary Reserve 2, Tertiary Reserve 1 and the combined product rises to 3 widths of the fluctuation (3σ in statistical terms). But the cover against ordinary fluctuations is bought in the market only up to one width of the fluctuation (1σ), and the extra is secured outside the market (from the spare capacity of plants the grid companies can call on). The volume bought in the market for these 3 products did not increase. For Tertiary Reserve 2, in those slots, the table switches to a version from which the combined product's 3σ has been subtracted.</p>
+<p><span class="k6lb">What we found</span>When the margin is small, the standby bought in the market does not necessarily increase. For Tertiary Reserve 2, it fell instead.</p>
+<p class="k6go"><b>More detail</b> → <a class="c54a" target="_top" href="/en/column-balancing-stats-quantity#need">Volume and seats: “How the volume sought is decided”</a>　<b>In our market reports</b> → the chart “<a class="c54a" target="_top" href="/en/research/flash#drivers">Slots with a wide-area reserve margin below 10%</a>” in the Daily Outlook</p>
+</li>
+
+<li class="v-rule" id="c2">
+<p class="k6h"><span class="k6n">2</span><b>Tertiary Reserve 2 was bought most on cloudy days</b><span class="k6v v-rule">By rule</span><span class="k6v v-est">Includes an estimate</span></p>
+<p class="k6flow"><span>The sky</span><i>→</i><span>Size of the previous day's solar forecast</span><i>→</i><span>The Tertiary Reserve 2 table</span><i>→</i><span>Volume sought for Tertiary Reserve 2</span></p>
+<p><span class="k6lb">What, and how much</span>The midday volume sought for Tertiary Reserve 2, compared with sunny days, was about 40% higher on cloudy days (+40% to +44%) and about 10% lower on rainy days (−11% to −15%) (July 2024 to August 2026). On clear days it was also on the low side (this is distinct in fiscal 2024 and fiscal 2025). On days when rainfall nationwide exceeded 20 mm, the volume sought for Tertiary Reserve 2, relative to Tertiary Reserve 1, was about 30–40% lower.</p>
+<p><span class="k6lb">Path</span>Tertiary Reserve 2 is standby against solar and other generation missing the previous day's forecast. Its table is set by the size of past forecast misses for each level of the previous day's forecast solar output. A cloudy day falls in a middling output band, and it can be read that the misses in that band are large (an estimate).</p>
+<p><span class="k6lb">What we found</span>It is not the simple shape of “the sunnier, the more is bought”. It is a “hump” shape, with the most on cloudy days. In September–November 2026, this hump does not appear.</p>
+<figure class="c50fig" id="fig-k1" style="--fmin:600px"><figcaption class="c50top">Figure 1 The midday volume sought for Tertiary Reserve 2 had a “hump” shape, highest on cloudy days (difference from sunny days)</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="k1-t k1-d">
+<title id="k1-t">The midday volume sought for Tertiary Reserve 2 had a “hump” shape, highest on cloudy days (difference from sunny days)</title>
+<desc id="k1-d">Clear: Fiscal 2024 (from July) −31%, Fiscal 2025 −29%, 14 Mar – Aug 2026 −12%, Sep–Nov 2026 (hump not seen) −2% / Mostly sunny: Fiscal 2024 (from July) +13%, Fiscal 2025 +12%, 14 Mar – Aug 2026 +17%, Sep–Nov 2026 (hump not seen) +16% / Mostly cloudy: Fiscal 2024 (from July) +31%, Fiscal 2025 +35%, 14 Mar – Aug 2026 +41%, Sep–Nov 2026 (hump not seen) +25% / Cloudy: Fiscal 2024 (from July) +40%, Fiscal 2025 +42%, 14 Mar – Aug 2026 +44%, Sep–Nov 2026 (hump not seen) +22% / Cloudy, then rain: Fiscal 2024 (from July) +23%, Fiscal 2025 +26%, 14 Mar – Aug 2026 +31%, Sep–Nov 2026 (hump not seen) −15% / Rain: Fiscal 2024 (from July) −11%, Fiscal 2025 −11%, 14 Mar – Aug 2026 −15%, Sep–Nov 2026 (hump not seen) −49%</desc>
+<line x1="58.0" y1="370.0" x2="696.0" y2="370.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="374.5" font-size="12.5" fill="#666666" text-anchor="end">−60</text>
+<line x1="58.0" y1="324.3" x2="696.0" y2="324.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="328.8" font-size="12.5" fill="#666666" text-anchor="end">−40</text>
+<line x1="58.0" y1="278.7" x2="696.0" y2="278.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="283.2" font-size="12.5" fill="#666666" text-anchor="end">−20</text>
+<line x1="58.0" y1="233.0" x2="696.0" y2="233.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="237.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="187.3" x2="696.0" y2="187.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="191.8" font-size="12.5" fill="#666666" text-anchor="end">+20</text>
+<line x1="58.0" y1="141.7" x2="696.0" y2="141.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="146.2" font-size="12.5" fill="#666666" text-anchor="end">+40</text>
+<line x1="58.0" y1="96.0" x2="696.0" y2="96.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="100.5" font-size="12.5" fill="#666666" text-anchor="end">+60</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">Difference from sunny days (%)</text>
+<text x="64.0" y="227.0" font-size="11.5" fill="#666666" text-anchor="start">Sunny days = 0</text>
+<rect x="58.0" y="36.0" width="12" height="12" fill="#8FB3E3" rx="2"/>
+<text x="75.0" y="46.0" font-size="12" fill="#1F2A48" text-anchor="start">Fiscal 2024 (from July)</text>
+<rect x="249.8" y="36.0" width="12" height="12" fill="#4F82C9" rx="2"/>
+<text x="266.8" y="46.0" font-size="12" fill="#1F2A48" text-anchor="start">Fiscal 2025</text>
+<rect x="362.4" y="36.0" width="12" height="12" fill="#1F4E96" rx="2"/>
+<text x="379.4" y="46.0" font-size="12" fill="#1F2A48" text-anchor="start">14 Mar – Aug 2026</text>
+<rect x="58.0" y="56.0" width="12" height="12" fill="#CFCFCB" rx="2"/>
+<text x="75.0" y="66.0" font-size="12" fill="#1F2A48" text-anchor="start">Sep–Nov 2026 (hump not seen)</text>
+<path d="M76.2,233.0 V299.8 Q76.2,303.8 80.2,303.8 H88.2 Q92.2,303.8 92.2,299.8 V233.0 Z" fill="#8FB3E3"><title>Clear・Fiscal 2024 (from July): −31%</title></path>
+<path d="M94.2,233.0 V295.2 Q94.2,299.2 98.2,299.2 H106.2 Q110.2,299.2 110.2,295.2 V233.0 Z" fill="#4F82C9"><title>Clear・Fiscal 2025: −29%</title></path>
+<path d="M112.2,233.0 V256.4 Q112.2,260.4 116.2,260.4 H124.2 Q128.2,260.4 128.2,256.4 V233.0 Z" fill="#1F4E96"><title>Clear・14 Mar – Aug 2026: −12%</title></path>
+<path d="M130.2,233.0 V235.3 Q130.2,237.6 132.4,237.6 H143.9 Q146.2,237.6 146.2,235.3 V233.0 Z" fill="#CFCFCB"><title>Clear・Sep–Nov 2026 (hump not seen): −2%</title></path>
+<text x="111.2" y="390.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">Clear</text>
+<path d="M182.5,233.0 V207.3 Q182.5,203.3 186.5,203.3 H194.5 Q198.5,203.3 198.5,207.3 V233.0 Z" fill="#8FB3E3"><title>Mostly sunny・Fiscal 2024 (from July): +13%</title></path>
+<path d="M200.5,233.0 V209.6 Q200.5,205.6 204.5,205.6 H212.5 Q216.5,205.6 216.5,209.6 V233.0 Z" fill="#4F82C9"><title>Mostly sunny・Fiscal 2025: +12%</title></path>
+<path d="M218.5,233.0 V198.2 Q218.5,194.2 222.5,194.2 H230.5 Q234.5,194.2 234.5,198.2 V233.0 Z" fill="#1F4E96"><title>Mostly sunny・14 Mar – Aug 2026: +17%</title></path>
+<path d="M236.5,233.0 V200.5 Q236.5,196.5 240.5,196.5 H248.5 Q252.5,196.5 252.5,200.5 V233.0 Z" fill="#CFCFCB"><title>Mostly sunny・Sep–Nov 2026 (hump not seen): +16%</title></path>
+<text x="217.5" y="390.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">Mostly sunny</text>
+<path d="M288.8,233.0 V166.2 Q288.8,162.2 292.8,162.2 H300.8 Q304.8,162.2 304.8,166.2 V233.0 Z" fill="#8FB3E3"><title>Mostly cloudy・Fiscal 2024 (from July): +31%</title></path>
+<path d="M306.8,233.0 V157.1 Q306.8,153.1 310.8,153.1 H318.8 Q322.8,153.1 322.8,157.1 V233.0 Z" fill="#4F82C9"><title>Mostly cloudy・Fiscal 2025: +35%</title></path>
+<path d="M324.8,233.0 V143.4 Q324.8,139.4 328.8,139.4 H336.8 Q340.8,139.4 340.8,143.4 V233.0 Z" fill="#1F4E96"><title>Mostly cloudy・14 Mar – Aug 2026: +41%</title></path>
+<path d="M342.8,233.0 V179.9 Q342.8,175.9 346.8,175.9 H354.8 Q358.8,175.9 358.8,179.9 V233.0 Z" fill="#CFCFCB"><title>Mostly cloudy・Sep–Nov 2026 (hump not seen): +25%</title></path>
+<text x="323.8" y="390.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">Mostly cloudy</text>
+<path d="M395.2,233.0 V145.7 Q395.2,141.7 399.2,141.7 H407.2 Q411.2,141.7 411.2,145.7 V233.0 Z" fill="#8FB3E3"><title>Cloudy・Fiscal 2024 (from July): +40%</title></path>
+<path d="M413.2,233.0 V141.1 Q413.2,137.1 417.2,137.1 H425.2 Q429.2,137.1 429.2,141.1 V233.0 Z" fill="#4F82C9"><title>Cloudy・Fiscal 2025: +42%</title></path>
+<path d="M431.2,233.0 V136.5 Q431.2,132.5 435.2,132.5 H443.2 Q447.2,132.5 447.2,136.5 V233.0 Z" fill="#1F4E96"><title>Cloudy・14 Mar – Aug 2026: +44%</title></path>
+<path d="M449.2,233.0 V186.8 Q449.2,182.8 453.2,182.8 H461.2 Q465.2,182.8 465.2,186.8 V233.0 Z" fill="#CFCFCB"><title>Cloudy・Sep–Nov 2026 (hump not seen): +22%</title></path>
+<text x="430.2" y="390.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">Cloudy</text>
+<path d="M501.5,233.0 V184.5 Q501.5,180.5 505.5,180.5 H513.5 Q517.5,180.5 517.5,184.5 V233.0 Z" fill="#8FB3E3"><title>Cloudy, then rain・Fiscal 2024 (from July): +23%</title></path>
+<path d="M519.5,233.0 V177.6 Q519.5,173.6 523.5,173.6 H531.5 Q535.5,173.6 535.5,177.6 V233.0 Z" fill="#4F82C9"><title>Cloudy, then rain・Fiscal 2025: +26%</title></path>
+<path d="M537.5,233.0 V166.2 Q537.5,162.2 541.5,162.2 H549.5 Q553.5,162.2 553.5,166.2 V233.0 Z" fill="#1F4E96"><title>Cloudy, then rain・14 Mar – Aug 2026: +31%</title></path>
+<path d="M555.5,233.0 V263.2 Q555.5,267.2 559.5,267.2 H567.5 Q571.5,267.2 571.5,263.2 V233.0 Z" fill="#CFCFCB"><title>Cloudy, then rain・Sep–Nov 2026 (hump not seen): −15%</title></path>
+<text x="536.5" y="390.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">Cloudy, then rain</text>
+<path d="M607.8,233.0 V254.1 Q607.8,258.1 611.8,258.1 H619.8 Q623.8,258.1 623.8,254.1 V233.0 Z" fill="#8FB3E3"><title>Rain・Fiscal 2024 (from July): −11%</title></path>
+<path d="M625.8,233.0 V254.1 Q625.8,258.1 629.8,258.1 H637.8 Q641.8,258.1 641.8,254.1 V233.0 Z" fill="#4F82C9"><title>Rain・Fiscal 2025: −11%</title></path>
+<path d="M643.8,233.0 V263.2 Q643.8,267.2 647.8,267.2 H655.8 Q659.8,267.2 659.8,263.2 V233.0 Z" fill="#1F4E96"><title>Rain・14 Mar – Aug 2026: −15%</title></path>
+<path d="M661.8,233.0 V340.9 Q661.8,344.9 665.8,344.9 H673.8 Q677.8,344.9 677.8,340.9 V233.0 Z" fill="#CFCFCB"><title>Rain・Sep–Nov 2026 (hump not seen): −49%</title></path>
+<text x="642.8" y="390.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">Rain</text>
+<text x="421.2" y="124.5" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">+40 to +44%</text>
+<text x="633.8" y="225.0" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">−11 to −15%</text>
+</svg></div><figcaption>Source: ScienceX's tally of trading results from the Electric Power Reserve Exchange (EPRX) (the volume sought for Tertiary Reserve 2) and the Japan Meteorological Agency's weather summaries (9 representative sites, the actual weather that day). Midday values per area, averaged over the 9 areas. Fiscal 2025 runs to 13 March 2026. The difference on clear days is distinct in fiscal 2024 and fiscal 2025.</figcaption></figure>
+<p class="c54note">The types of weather were counted from the actual weather that day at the representative sites. They are not the previous day's forecast.</p>
+<p class="k6go"><b>More detail</b> → <a class="c54a" target="_top" href="/en/column-balancing-stats-daily#weather">Day to day: “Weather and temperature”</a>　<b>In our market reports</b> → the grid “<a class="c54a" target="_top" href="/en/research/flash#drivers">Weather and temperature (9 areas, next 7 days)</a>” in the Daily Outlook</p>
+</li>
+
+<li class="v-rule" id="c3">
+<p class="k6h"><span class="k6n">3</span><b>After one nuclear unit stopped, Tohoku and Tokyo sought less Primary Reserve</b><span class="k6v v-rule">By rule</span></p>
+<p class="k6flow"><span>Outage of Kashiwazaki-Kariwa Unit 6</span><i>→</i><span>Cover for the largest generator</span><i>→</i><span>Primary Reserve volume sought in Tohoku and Tokyo</span></p>
+<p><span class="k6lb">What, and how much</span>On 14 March 2026, Unit 6 of the Kashiwazaki-Kariwa Nuclear Power Station (1,356 MW) went offline. The next day, the Primary Reserve volume sought in Tohoku and Tokyo fell by 144 MW in total (Tohoku −32 MW, Tokyo −112 MW). This was 2–3 days earlier than the switch of the published version of the table, and when the generator came back, the volume came back by the same amount. It is a single event.</p>
+<p><span class="k6lb">Path</span>The Primary Reserve volume sought includes cover for “the largest generator suddenly tripping”. While that largest unit is offline, what has to be covered becomes smaller, so the volume sought falls.</p>
+<p><span class="k6lb">What we found</span>The grid companies cut the volume sought from the next day, without waiting for a new version of the published table. The number of seats, where most batteries bid, does not include this cover, so it stayed at 161.7 MW and did not move.</p>
+<p class="k6go"><b>In our market reports</b> → the chart “<a class="c54a" target="_top" href="/en/research/flash#drivers">Power plant outages (thermal, pumped hydro, nuclear)</a>” in the Daily Outlook</p>
+</li>
+
+<li class="v-rule" id="c4">
+<p class="k6h"><span class="k6n">4</span><b>Quieter holiday nights one year, a larger table for eastern Japan the next</b><span class="k6v v-rule">By rule</span></p>
+<p class="k6flow"><span>The smallest demand in the same month of the previous fiscal year</span><i>→</i><span>The formula for eastern Japan's Primary Reserve table</span><i>→</i><span>Eastern Japan's Primary Reserve table for the next fiscal year</span></p>
+<p><span class="k6lb">What, and how much</span>In the Primary Reserve table for the 3 areas of eastern Japan (Hokkaido, Tohoku and Tokyo), the part that covers a large generator tripping has, since October 2026, been calculated from the “smallest demand” (the minimum of electricity use) in the same month of the previous fiscal year. The minimums of the 6 months of the previous fiscal year (October 2025 to March 2026) all fell on the night of a weekend or public holiday (including the early hours of Monday), or at midday on New Year's Day. Compared with setting it by the minimum on the night of an ordinary weekday, the tables for October 2026 to March 2027 come out 6.8–34.5 MW larger every month. This is a calculation on the formula of the tables already published. It is not a forecast of the volume sought.</p>
+<p><span class="k6lb">Path</span>Why is it set by the smallest demand? When a large generator trips and the frequency drops, demand also falls a little on its own. The larger the demand, the larger that fall. So the most cover is prepared when demand is at its smallest.</p>
+<p><span class="k6lb">What we found</span>The quieter the holiday nights in a month, the more is prepared in the same month of the next year.</p>
+<p class="k6go"><b>More detail</b> → <a class="c54a" target="_top" href="/en/column-balancing-stats-quantity#need">Volume and seats: “How the volume sought is decided”</a>　<b>In our market reports</b> → the days the required-volume table (the “requirement table” there) switches, in “<a class="c54a" target="_top" href="/en/research/flash#schedule">Scheduled items (next 3 months)</a>” in the Daily Outlook</p>
+</li>
+
+<li class="v-rule" id="c5">
+<p class="k6h"><span class="k6n">5</span><b>On the days pumped-hydro contracts changed, the volume sought moved in a step</b><span class="k6v v-rule">By rule</span></p>
+<p class="k6flow"><span>Negotiated contracts with pumped hydro (start, end, outage)</span><i>→</i><span>Volume subtracted from the table</span><i>→</i><span>Volume sought</span></p>
+<p><span class="k6lb">What, and how much</span>On the days when contracts with pumped-hydro plants (plants that store electricity by moving water between an upper and a lower reservoir) changed, the volume sought moved like a step. In Tokyo, on 26 May 2026, the volume sought for Tertiary Reserve 1 fell by 824.4 MW. In Kansai, on 2 November, the volume sought for Tertiary Reserve 1 rose by 220.1 MW (a single case, in which the outage of contracted pumped hydro had appeared in a paper from Kansai's grid company; it does not match, day by day, the volumes in the published plant outages).</p>
+<p><span class="k6lb">Path</span>The grid companies sometimes sign standby contracts with pumped-hydro plants without going through the market (negotiated contracts). That volume no longer needs to be bought in the market, so it is subtracted from the volume sought. The volume subtracted changes on the day a contract starts, the day it ends, and the days the contracted pumped hydro stops.</p>
+<p><span class="k6lb">What we found</span>On the days the volume secured outside the market changed, the volume bought in the market changed on the same day.</p>
+<p class="k6go"><b>More detail</b> → <a class="c54a" target="_top" href="/en/column-balancing-stats-quantity#need">Volume and seats: “How the volume sought is decided”</a>　<b>In our market reports</b> → “<a class="c54a" target="_top" href="/en/research/flash#schedule">Scheduled items (next 3 months)</a>” in the Daily Outlook</p>
+</li>
+
+<li class="v-hit" id="c6">
+<p class="k6h"><span class="k6n">6</span><b>Heat was carried into thermal and pumped-hydro bids, but not into battery bids</b><span class="k6v v-hit">Reached (Secondary Reserve 1)</span><span class="k6v v-half">Partly (Primary Reserve bids)</span></p>
+<p class="k6flow"><span>Hot days</span><i>→</i><span>Electricity use, wholesale price</span><i>→</i><span>Thermal and pumped-hydro bids</span></p>
+<p><span class="k6lb">What, and how much</span>For each 1°C increase in the measure of heat that calls for cooling (cooling degree days), the evening price of Secondary Reserve 1 was ¥0.63 higher (14 March to August 2026). On days with more sites than usual recording tropical nights (by one standard deviation), Primary Reserve bids were ¥0.215 higher for thermal, ¥0.787 higher for pumped hydro and ¥0.012 higher for batteries (April–August 2026).</p>
+<p><span class="k6lb">Path</span>On hot days, more electricity was used, the wholesale price rose, and thermal and pumped-hydro bids rose. Once the part due to the wholesale price and electricity use is removed, the effect of heat disappears (it is a copy of wholesale).</p>
+<p><span class="k6lb">What we found</span>Heat was carried into thermal and pumped-hydro bids through the wholesale price, and not into battery bids. However, in April–June 2026, battery bids were stuck at the price cap (the highest price for standby) in many slots, so it is also possible that they could not be raised even if bidders wanted to. From September, the effect of heat cannot be told apart from chance, for battery bids or for thermal bids.</p>
+<p class="k6go"><b>More detail</b> → <a class="c54a" target="_top" href="/en/column-balancing-stats-daily#weather">Day to day: “Weather and temperature”</a></p>
+</li>
+
+<li class="v-hit" id="c7">
+<p class="k6h"><span class="k6n">7</span><b>On days off, standby too was accepted at lower prices</b><span class="k6v v-hit">Reached</span></p>
+<p class="k6flow"><span>Days off</span><i>→</i><span>Electricity use, thermal and wholesale fall together</span><i>→</i><span>Price</span></p>
+<p><span class="k6lb">What, and how much</span>On days off, prices were lower than on weekdays: by ¥0.155–0.521 in Primary Reserve, by ¥0.420–0.437 in Secondary Reserve 1, and by ¥0.35–2.04 in Tertiary Reserve 2 (30–60% lower; it moves with how it is counted). The size varies by period (for Primary Reserve, only 14 March to August 2026 was ¥0.065 lower, within the range of chance).</p>
+<p><span class="k6lb">Path</span>On days off, electricity use, thermal output and the wholesale price fall together. We have not settled on a single path among them.</p>
+<p><span class="k6lb">What we found</span>On days when electricity use, thermal output and wholesale fall together, standby too was accepted at lower prices. It was not detected in the seat price.</p>
+<p class="k6go"><b>More detail</b> → <a class="c54a" target="_top" href="/en/column-balancing-stats-daily#calendar">Day to day: “Weekdays and holidays”</a>　<b>In our market reports</b> → the strip “<a class="c54a" target="_top" href="/en/research/flash#drivers">Calendar (next 14 days)</a>” in the Daily Outlook</p>
+</li>
+
+<li class="v-hit" id="c8">
+<p class="k6h"><span class="k6n">8</span><b>Under the same sky, Tohoku and Kyushu went in opposite directions</b><span class="k6v v-hit">Reached</span><span class="k6v v-est">Includes an estimate</span></p>
+<p class="k6flow"><span>Sunny days, cloudy days</span><i>→</i><span>Solar output and wholesale prices in Tohoku and Kyushu</span><i>→</i><span>Standby prices in Tohoku and Kyushu</span></p>
+<p><span class="k6lb">What, and how much</span>In Kyushu, the sunnier the day, the cheaper it was (for Tertiary Reserve 1, ¥0.040–0.272 lower for each 1 MJ/m² more solar radiation). In Tohoku, the cloudier or rainier the day, the cheaper it was (¥0.138–0.486 lower when humidity was 10% higher). Under the same sky, the directions are opposite.</p>
+<p><span class="k6lb">Path</span>The path in between has not been narrowed down to 1. Kyushu can be read as the side where, when it is sunny, midday solar pushes the wholesale price down (an estimate).</p>
+<p><span class="k6lb">What we found</span>Even with the same weather, the direction of the effect can be opposite from area to area. However, these are 2 cases picked out afterwards, from tests of every combination across the 9 areas. Please treat them as a notch less certain.</p>
+<p class="k6go"><b>More detail</b> → <a class="c54a" target="_top" href="/en/column-balancing-stats-quantity#area">Volume and seats: “Why prices differ by area, and the interconnectors”</a>　<b>In our market reports</b> → “<a class="c54a" target="_top" href="/en/research/flash#why">Why high, why low</a>” in the Daily Outlook</p>
+</li>
+
+<li class="v-no" id="c9">
+<p class="k6h"><span class="k6n">9</span><b>Even when wholesale rose about threefold, the standby price stayed flat</b><span class="k6v v-no">Not detected (as the rules say)</span><span class="k6v v-est">Includes an estimate</span></p>
+<p class="k6flow"><span>In the same period as high fuel prices, the wholesale price rose about threefold</span><i>→</i><span>The standby price did not move</span></p>
+<p><span class="k6lb">What, and how much</span>The wholesale price rose about threefold, from ¥9.4/kWh in April 2024 to ¥29.2/kWh in November 2026. Over the same time, the Tertiary Reserve 1 price stayed flat, from ¥2.53 to ¥2.46.</p>
+<p><span class="k6lb">Path</span>The guide for thermal bids is the “gap” between the wholesale price and the fuel cost. If the rise in wholesale is due to high fuel prices, the gap does not widen, so it is as the logic says that bids do not move (an estimate; the monthly values of the gap have not been worked out yet). That fuel pushed wholesale up cannot be confirmed with the number of months in this period. Nor can the reason the standby price did not move be separated from the rule changes of the same period (the switch to day-ahead trading, the revision of the guide for bid prices, and the lowering of the price cap).</p>
+<p><span class="k6lb">What we found</span>While the wholesale price rose about threefold, the standby price did not move. This fits the rule that, if the gap between wholesale and the fuel cost does not widen, the guide for bids does not move.</p>
+<figure class="c50fig" id="fig-k2" style="--fmin:600px"><figcaption class="c50top">Figure 2 The wholesale price rose about threefold, while the standby price (Tertiary Reserve 1) stayed flat (April 2024 = 100)</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="k2-t k2-d">
+<title id="k2-t">The wholesale price rose about threefold, while the standby price (Tertiary Reserve 1) stayed flat (April 2024 = 100)</title>
+<desc id="k2-d">Wholesale price: 9.44→29.18 (100→309) / Tertiary Reserve 1 price: 2.53→2.46 (100→97)</desc>
+<line x1="58.0" y1="354.0" x2="514.0" y2="354.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="358.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="262.8" x2="514.0" y2="262.8" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="267.3" font-size="12.5" fill="#666666" text-anchor="end">100</text>
+<line x1="58.0" y1="171.6" x2="514.0" y2="171.6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="176.1" font-size="12.5" fill="#666666" text-anchor="end">200</text>
+<line x1="58.0" y1="80.5" x2="514.0" y2="80.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="85.0" font-size="12.5" fill="#666666" text-anchor="end">300</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">April 2024 = 100</text>
+<text x="65.1" y="372.0" font-size="11" fill="#1F2A48" text-anchor="middle">Apr 2024</text>
+<text x="150.6" y="372.0" font-size="11" fill="#1F2A48" text-anchor="middle">Oct 2024</text>
+<text x="236.1" y="372.0" font-size="11" fill="#1F2A48" text-anchor="middle">Apr 2025</text>
+<text x="321.6" y="372.0" font-size="11" fill="#1F2A48" text-anchor="middle">Oct 2025</text>
+<text x="407.1" y="372.0" font-size="11" fill="#1F2A48" text-anchor="middle">Apr 2026</text>
+<text x="492.6" y="372.0" font-size="11" fill="#1F2A48" text-anchor="middle">Oct 2026</text>
+<path d="M65.1,262.8 L79.4,261.1 L93.6,248.5 L107.9,217.3 L122.1,214.1 L136.4,219.2 L150.6,231.5 L164.9,234.0 L179.1,235.6 L193.4,233.9 L207.6,219.4 L221.9,244.8 L236.1,259.2 L250.4,267.8 L264.6,249.0 L278.9,230.9 L293.1,238.3 L307.4,241.8 L321.6,241.3 L335.9,252.1 L350.1,251.8 L364.4,245.1 L378.6,253.1 L392.9,236.9 L407.1,211.3 L421.4,218.2 L435.6,208.2 L449.9,181.0 L464.1,169.1 L478.4,169.3 L492.6,136.6 L506.9,72.2" stroke="#C49A3C" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="65.1" cy="262.8" r="4.5" fill="#C49A3C" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="506.9" cy="72.2" r="4.5" fill="#C49A3C" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M65.1,262.8 L79.4,265.0 L93.6,258.9 L107.9,260.3 L122.1,235.4 L136.4,242.6 L150.6,237.2 L164.9,252.0 L179.1,265.3 L193.4,266.8 L207.6,268.6 L221.9,262.8 L236.1,272.9 L250.4,258.1 L264.6,262.5 L278.9,230.0 L293.1,253.1 L307.4,258.1 L321.6,267.9 L335.9,270.0 L350.1,266.8 L364.4,278.3 L378.6,282.3 L392.9,279.0 L407.1,263.2 L421.4,265.0 L435.6,279.0 L449.9,272.9 L464.1,261.0 L478.4,272.6 L492.6,259.2 L506.9,265.3" stroke="#3B5BA9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="65.1" cy="262.8" r="4.5" fill="#3B5BA9" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="506.9" cy="265.3" r="4.5" fill="#3B5BA9" stroke="#FFFFFF" stroke-width="2"/>
+<text x="526.0" y="68.2" font-size="12.5" fill="#333333" text-anchor="start" font-weight="700">Wholesale price</text>
+<text x="526.0" y="84.2" font-size="12" fill="#333333" text-anchor="start">¥9.4 → ¥29.2/kWh</text>
+<text x="526.0" y="100.2" font-size="12" fill="#666666" text-anchor="start">Nov 2026 = 309</text>
+<text x="526.0" y="261.3" font-size="12.5" fill="#333333" text-anchor="start" font-weight="700">Tertiary Reserve 1 price</text>
+<text x="526.0" y="277.3" font-size="12" fill="#333333" text-anchor="start">¥2.53 → ¥2.46/kW per 30 min</text>
+<text x="526.0" y="293.3" font-size="12" fill="#666666" text-anchor="start">Nov 2026 = 97</text>
+<line x1="64.0" y1="52.0" x2="82.0" y2="52.0" stroke="#C49A3C" stroke-width="3" stroke-linecap="round"/>
+<text x="88.0" y="56.0" font-size="12" fill="#1F2A48" text-anchor="start">Wholesale price</text>
+<line x1="209.0" y1="52.0" x2="227.0" y2="52.0" stroke="#3B5BA9" stroke-width="3" stroke-linecap="round"/>
+<text x="233.0" y="56.0" font-size="12" fill="#1F2A48" text-anchor="start">Tertiary Reserve 1 price</text>
+</svg></div><figcaption>Source: ScienceX's tally of spot market results from the Japan Electric Power Exchange (JEPX) and trading results from the Electric Power Reserve Exchange (EPRX). Both are monthly averages, with April 2024 set at 100. Tertiary Reserve 1 for October 2026 is preliminary, and November runs to the 27th.</figcaption></figure>
+<p class="k6go"><b>More detail</b> → <a class="c54a" target="_top" href="/en/column-balancing-stats-bids#bidders">Bids and prices: “Two kinds of bidders”</a></p>
+</li>
+</ul>
+
+<!-- scix-guide: 立場別の導線と用語集（2026-11-30） -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0 0 8px">To see the projects on sale now, open <a target="_top" href="https://dealroom.scix.co.jp/en" style="color:#1F2A48;font-weight:600">Chikudensho Market</a>, our marketplace for grid-scale BESS projects (browsing needs no registration). It shows the project name, prefecture and city, size, grid procedure stage and photos; prices and documents are available after free registration. How a purchase runs, step by step, is in <a target="_top" href="/en/column-transfer" style="color:#1F2A48;font-weight:600">buying a project</a>.</p>
+  <p style="margin:0;font-size:13px;color:#555555">Terms used here: <a target="_top" href="/en/glossary#term-balancing-market" style="color:#1F2A48">Balancing Market</a> · <a target="_top" href="/en/glossary#term-primary-reserve" style="color:#1F2A48">Primary Reserve</a> · <a target="_top" href="/en/glossary#term-composite-product" style="color:#1F2A48">Composite product</a> · <a target="_top" href="/en/glossary#term-jepx" style="color:#1F2A48">JEPX</a> / <a target="_top" href="/en/glossary" style="color:#1F2A48">glossary</a></p>
+  <p style="margin:8px 0 0;font-size:13px;color:#555555">Market numbers: <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">Battery Storage Market Data</a> · <a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600">Battery Storage Market Notes</a></p>
+</aside>
+
+<h2 id="map">A map of what reached and what was not detected</h2>
+<p>There are 3 maps. The rows are the 9 families of distant things. The columns are the 6 products and the seats, 7 in all. The colour and the mark in each cell show how it reached. We tested the 9 families against the “price”, the “volume sought” and the “share bought” of the 7 columns, so there are 189 cells in all. Something reached in 43 cells (By rule 7, Reached 15, Partly 21), and nothing was detected in 146 cells.</p>
+<p class="c54note">For Tertiary Reserve 1 and the combined product, the same bids appear in both. Counted as one, there are 162 cells: something reached in 37 (By rule 6, Reached 12, Partly 19), and nothing was detected in 125.</p>
+
+<h3>Price</h3>
+<figure class="c50fig" id="fig-m1" style="--fmin:600px"><figcaption class="c50top">Figure 3 The price map. “Reached” lined up in the products mainly sold by thermal and pumped hydro</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="m1-t m1-d">
+<title id="m1-t">The price map. “Reached” lined up in the products mainly sold by thermal and pumped hydro</title>
+<desc id="m1-d">By rule 0, Reached 15, Partly 6, Not detected 42 / ① Temperature, humidity: Primary Partly, Second. 1 Reached, Second. 2 Reached, Tert. 1 Reached, Combined Reached, Tert. 2 Partly / ② Sunshine, cloud, rain: Second. 1 Reached, Second. 2 Reached, Tert. 1 Reached, Combined Reached, Tert. 2 Reached / ③ Wind: Not detected / ④ Calendar, days off: Primary Reached, Second. 1 Reached, Second. 2 Reached, Tert. 1 Reached, Combined Reached, Tert. 2 Reached / ⑤ Events (typhoons, quakes etc.): Tert. 2 Partly / ⑥ Plant outages and returns: Primary Partly, Seats Partly, Second. 2 Partly / ⑦ Fuel, exchange rates: Not detected / ⑧ Stocks, interest rates: Not detected / ⑨ Things that should have no link: Not detected</desc>
+<text x="24.0" y="26.0" font-size="13.5" fill="#1F2A48" text-anchor="start" font-weight="700">By rule 0, Reached 15, Partly 6, Not detected 42</text>
+<text x="24.0" y="62.0" font-size="11.5" fill="#666666" text-anchor="start">Family of distant things</text>
+<text x="254.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Primary</text>
+<text x="322.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Seats</text>
+<text x="390.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Second. 1</text>
+<text x="458.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Second. 2</text>
+<text x="526.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Tert. 1</text>
+<text x="594.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Combined</text>
+<text x="662.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Tert. 2</text>
+<line x1="24.0" y1="74.0" x2="696.0" y2="74.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="94.0" font-size="11.5" fill="#1F2A48" text-anchor="start">① Temperature, humidity</text>
+<g><title>① Temperature, humidity × Primary: Partly</title><rect x="224.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="254.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>① Temperature, humidity × Seats: Not detected</title><rect x="292.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① Temperature, humidity × Second. 1: Reached</title><rect x="360.0" y="78.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="390.0" y="94.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>① Temperature, humidity × Second. 2: Reached</title><rect x="428.0" y="78.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="458.0" y="94.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>① Temperature, humidity × Tert. 1: Reached</title><rect x="496.0" y="78.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="526.0" y="94.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>① Temperature, humidity × Combined: Reached</title><rect x="564.0" y="78.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="594.0" y="94.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>① Temperature, humidity × Tert. 2: Partly</title><rect x="632.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="662.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<line x1="24.0" y1="104.0" x2="696.0" y2="104.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="124.0" font-size="11.5" fill="#1F2A48" text-anchor="start">② Sunshine, cloud, rain</text>
+<g><title>② Sunshine, cloud, rain × Primary: Not detected</title><rect x="224.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Seats: Not detected</title><rect x="292.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Second. 1: Reached</title><rect x="360.0" y="108.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="390.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>② Sunshine, cloud, rain × Second. 2: Reached</title><rect x="428.0" y="108.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="458.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>② Sunshine, cloud, rain × Tert. 1: Reached</title><rect x="496.0" y="108.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="526.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>② Sunshine, cloud, rain × Combined: Reached</title><rect x="564.0" y="108.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="594.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>② Sunshine, cloud, rain × Tert. 2: Reached</title><rect x="632.0" y="108.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="662.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<line x1="24.0" y1="134.0" x2="696.0" y2="134.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="154.0" font-size="11.5" fill="#1F2A48" text-anchor="start">③ Wind</text>
+<g><title>③ Wind × Primary: Not detected</title><rect x="224.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Seats: Not detected</title><rect x="292.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Second. 1: Not detected</title><rect x="360.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Second. 2: Not detected</title><rect x="428.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Tert. 1: Not detected</title><rect x="496.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Combined: Not detected</title><rect x="564.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Tert. 2: Not detected</title><rect x="632.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="164.0" x2="696.0" y2="164.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="184.0" font-size="11.5" fill="#1F2A48" text-anchor="start">④ Calendar, days off</text>
+<g><title>④ Calendar, days off × Primary: Reached</title><rect x="224.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="254.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>④ Calendar, days off × Seats: Not detected</title><rect x="292.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ Calendar, days off × Second. 1: Reached</title><rect x="360.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="390.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>④ Calendar, days off × Second. 2: Reached</title><rect x="428.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="458.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>④ Calendar, days off × Tert. 1: Reached</title><rect x="496.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="526.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>④ Calendar, days off × Combined: Reached</title><rect x="564.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="594.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<g><title>④ Calendar, days off × Tert. 2: Reached</title><rect x="632.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="662.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
+<line x1="24.0" y1="194.0" x2="696.0" y2="194.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="214.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑤ Events (typhoons, quakes etc.)</text>
+<g><title>⑤ Events (typhoons, quakes etc.) × Primary: Not detected</title><rect x="224.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Seats: Not detected</title><rect x="292.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Second. 1: Not detected</title><rect x="360.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Second. 2: Not detected</title><rect x="428.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Tert. 1: Not detected</title><rect x="496.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Combined: Not detected</title><rect x="564.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Tert. 2: Partly</title><rect x="632.0" y="198.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="662.0" y="214.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<line x1="24.0" y1="224.0" x2="696.0" y2="224.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="244.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑥ Plant outages and returns</text>
+<g><title>⑥ Plant outages and returns × Primary: Partly</title><rect x="224.0" y="228.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="254.0" y="244.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>⑥ Plant outages and returns × Seats: Partly</title><rect x="292.0" y="228.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="322.0" y="244.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>⑥ Plant outages and returns × Second. 1: Not detected</title><rect x="360.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ Plant outages and returns × Second. 2: Partly</title><rect x="428.0" y="228.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="458.0" y="244.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>⑥ Plant outages and returns × Tert. 1: Not detected</title><rect x="496.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ Plant outages and returns × Combined: Not detected</title><rect x="564.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ Plant outages and returns × Tert. 2: Not detected</title><rect x="632.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="254.0" x2="696.0" y2="254.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="274.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑦ Fuel, exchange rates</text>
+<g><title>⑦ Fuel, exchange rates × Primary: Not detected</title><rect x="224.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Seats: Not detected</title><rect x="292.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Second. 1: Not detected</title><rect x="360.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Second. 2: Not detected</title><rect x="428.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Tert. 1: Not detected</title><rect x="496.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Combined: Not detected</title><rect x="564.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Tert. 2: Not detected</title><rect x="632.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="284.0" x2="696.0" y2="284.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="304.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑧ Stocks, interest rates</text>
+<g><title>⑧ Stocks, interest rates × Primary: Not detected</title><rect x="224.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Seats: Not detected</title><rect x="292.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Second. 1: Not detected</title><rect x="360.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Second. 2: Not detected</title><rect x="428.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Tert. 1: Not detected</title><rect x="496.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Combined: Not detected</title><rect x="564.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Tert. 2: Not detected</title><rect x="632.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="314.0" x2="696.0" y2="314.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="334.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑨ Things that should have no link</text>
+<g><title>⑨ Things that should have no link × Primary: Not detected</title><rect x="224.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Seats: Not detected</title><rect x="292.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Second. 1: Not detected</title><rect x="360.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Second. 2: Not detected</title><rect x="428.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Tert. 1: Not detected</title><rect x="496.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Combined: Not detected</title><rect x="564.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Tert. 2: Not detected</title><rect x="632.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="344.0" x2="696.0" y2="344.0" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="24.0" y="359.0" width="22" height="18" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/>
+<text x="35.0" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">R</text>
+<text x="52.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">By rule</text>
+<rect x="120.2" y="359.0" width="22" height="18" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/>
+<text x="131.2" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text>
+<text x="148.2" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">Reached</text>
+<rect x="216.4" y="359.0" width="22" height="18" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/>
+<text x="227.4" y="372.0" font-size="11.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text>
+<text x="244.4" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">Partly</text>
+<rect x="306.0" y="359.0" width="22" height="18" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/>
+<text x="317.0" y="372.0" font-size="11.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text>
+<text x="334.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">Not detected</text>
+<text x="24.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="start">Tert. 1 and Combined carry the same bids (one fact across two columns). Primary is the whole product, seats included.</text>
+</svg></div><figcaption>Source: ScienceX tally of published values such as trading results from the Electric Power Reserve Exchange (EPRX) (1 April 2024 to 27 November 2026). The verdict words are explained in “Distant things reached the market by 3 paths” in the text.</figcaption></figure>
+<p>All 15 “Reached” cells are in the price map. They line up in 3 rows, temperature and humidity (①), the sky (②) and days off (④), in the columns of the products mainly sold by thermal and pumped hydro. The seats column had only 1 “Partly” (a single case, after contracted pumped hydro stopped in Kansai). The rows for wind (③), fuel and exchange rates (⑦), stocks and interest rates (⑧) and things that should have no link (⑨) are all “Not detected”.</p>
+
+<h3>Volume sought</h3>
+<figure class="c50fig" id="fig-m2" style="--fmin:600px"><figcaption class="c50top">Figure 4 The volume-sought map. “By rule” lined up in the row for plant outages and returns</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="m2-t m2-d">
+<title id="m2-t">The volume-sought map. “By rule” lined up in the row for plant outages and returns</title>
+<desc id="m2-d">By rule 7, Reached 0, Partly 4, Not detected 52 / ① Temperature, humidity: Tert. 1 Partly, Combined Partly, Tert. 2 Partly / ② Sunshine, cloud, rain: Tert. 2 By rule / ③ Wind: Not detected / ④ Calendar, days off: Primary By rule / ⑤ Events (typhoons, quakes etc.): Tert. 2 Partly / ⑥ Plant outages and returns: Primary By rule, Second. 1 By rule, Second. 2 By rule, Tert. 1 By rule, Combined By rule / ⑦ Fuel, exchange rates: Not detected / ⑧ Stocks, interest rates: Not detected / ⑨ Things that should have no link: Not detected</desc>
+<text x="24.0" y="26.0" font-size="13.5" fill="#1F2A48" text-anchor="start" font-weight="700">By rule 7, Reached 0, Partly 4, Not detected 52</text>
+<text x="24.0" y="62.0" font-size="11.5" fill="#666666" text-anchor="start">Family of distant things</text>
+<text x="254.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Primary</text>
+<text x="322.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Seats</text>
+<text x="390.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Second. 1</text>
+<text x="458.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Second. 2</text>
+<text x="526.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Tert. 1</text>
+<text x="594.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Combined</text>
+<text x="662.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Tert. 2</text>
+<line x1="24.0" y1="74.0" x2="696.0" y2="74.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="94.0" font-size="11.5" fill="#1F2A48" text-anchor="start">① Temperature, humidity</text>
+<g><title>① Temperature, humidity × Primary: Not detected</title><rect x="224.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① Temperature, humidity × Seats: Not detected</title><rect x="292.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① Temperature, humidity × Second. 1: Not detected</title><rect x="360.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① Temperature, humidity × Second. 2: Not detected</title><rect x="428.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① Temperature, humidity × Tert. 1: Partly</title><rect x="496.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="526.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>① Temperature, humidity × Combined: Partly</title><rect x="564.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="594.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>① Temperature, humidity × Tert. 2: Partly</title><rect x="632.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="662.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<line x1="24.0" y1="104.0" x2="696.0" y2="104.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="124.0" font-size="11.5" fill="#1F2A48" text-anchor="start">② Sunshine, cloud, rain</text>
+<g><title>② Sunshine, cloud, rain × Primary: Not detected</title><rect x="224.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Seats: Not detected</title><rect x="292.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Second. 1: Not detected</title><rect x="360.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Second. 2: Not detected</title><rect x="428.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Tert. 1: Not detected</title><rect x="496.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Combined: Not detected</title><rect x="564.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Tert. 2: By rule</title><rect x="632.0" y="108.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="662.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">R</text></g>
+<line x1="24.0" y1="134.0" x2="696.0" y2="134.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="154.0" font-size="11.5" fill="#1F2A48" text-anchor="start">③ Wind</text>
+<g><title>③ Wind × Primary: Not detected</title><rect x="224.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Seats: Not detected</title><rect x="292.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Second. 1: Not detected</title><rect x="360.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Second. 2: Not detected</title><rect x="428.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Tert. 1: Not detected</title><rect x="496.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Combined: Not detected</title><rect x="564.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Tert. 2: Not detected</title><rect x="632.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="164.0" x2="696.0" y2="164.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="184.0" font-size="11.5" fill="#1F2A48" text-anchor="start">④ Calendar, days off</text>
+<g><title>④ Calendar, days off × Primary: By rule</title><rect x="224.0" y="168.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="254.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">R</text></g>
+<g><title>④ Calendar, days off × Seats: Not detected</title><rect x="292.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ Calendar, days off × Second. 1: Not detected</title><rect x="360.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ Calendar, days off × Second. 2: Not detected</title><rect x="428.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ Calendar, days off × Tert. 1: Not detected</title><rect x="496.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ Calendar, days off × Combined: Not detected</title><rect x="564.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ Calendar, days off × Tert. 2: Not detected</title><rect x="632.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="194.0" x2="696.0" y2="194.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="214.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑤ Events (typhoons, quakes etc.)</text>
+<g><title>⑤ Events (typhoons, quakes etc.) × Primary: Not detected</title><rect x="224.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Seats: Not detected</title><rect x="292.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Second. 1: Not detected</title><rect x="360.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Second. 2: Not detected</title><rect x="428.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Tert. 1: Not detected</title><rect x="496.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Combined: Not detected</title><rect x="564.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Tert. 2: Partly</title><rect x="632.0" y="198.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="662.0" y="214.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<line x1="24.0" y1="224.0" x2="696.0" y2="224.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="244.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑥ Plant outages and returns</text>
+<g><title>⑥ Plant outages and returns × Primary: By rule</title><rect x="224.0" y="228.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="254.0" y="244.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">R</text></g>
+<g><title>⑥ Plant outages and returns × Seats: Not detected</title><rect x="292.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ Plant outages and returns × Second. 1: By rule</title><rect x="360.0" y="228.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="390.0" y="244.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">R</text></g>
+<g><title>⑥ Plant outages and returns × Second. 2: By rule</title><rect x="428.0" y="228.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="458.0" y="244.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">R</text></g>
+<g><title>⑥ Plant outages and returns × Tert. 1: By rule</title><rect x="496.0" y="228.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="526.0" y="244.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">R</text></g>
+<g><title>⑥ Plant outages and returns × Combined: By rule</title><rect x="564.0" y="228.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="594.0" y="244.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">R</text></g>
+<g><title>⑥ Plant outages and returns × Tert. 2: Not detected</title><rect x="632.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="254.0" x2="696.0" y2="254.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="274.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑦ Fuel, exchange rates</text>
+<g><title>⑦ Fuel, exchange rates × Primary: Not detected</title><rect x="224.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Seats: Not detected</title><rect x="292.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Second. 1: Not detected</title><rect x="360.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Second. 2: Not detected</title><rect x="428.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Tert. 1: Not detected</title><rect x="496.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Combined: Not detected</title><rect x="564.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Tert. 2: Not detected</title><rect x="632.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="284.0" x2="696.0" y2="284.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="304.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑧ Stocks, interest rates</text>
+<g><title>⑧ Stocks, interest rates × Primary: Not detected</title><rect x="224.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Seats: Not detected</title><rect x="292.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Second. 1: Not detected</title><rect x="360.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Second. 2: Not detected</title><rect x="428.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Tert. 1: Not detected</title><rect x="496.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Combined: Not detected</title><rect x="564.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Tert. 2: Not detected</title><rect x="632.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="314.0" x2="696.0" y2="314.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="334.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑨ Things that should have no link</text>
+<g><title>⑨ Things that should have no link × Primary: Not detected</title><rect x="224.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Seats: Not detected</title><rect x="292.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Second. 1: Not detected</title><rect x="360.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Second. 2: Not detected</title><rect x="428.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Tert. 1: Not detected</title><rect x="496.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Combined: Not detected</title><rect x="564.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Tert. 2: Not detected</title><rect x="632.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="344.0" x2="696.0" y2="344.0" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="24.0" y="359.0" width="22" height="18" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/>
+<text x="35.0" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">R</text>
+<text x="52.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">By rule</text>
+<rect x="120.2" y="359.0" width="22" height="18" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/>
+<text x="131.2" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text>
+<text x="148.2" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">Reached</text>
+<rect x="216.4" y="359.0" width="22" height="18" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/>
+<text x="227.4" y="372.0" font-size="11.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text>
+<text x="244.4" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">Partly</text>
+<rect x="306.0" y="359.0" width="22" height="18" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/>
+<text x="317.0" y="372.0" font-size="11.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text>
+<text x="334.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">Not detected</text>
+<text x="24.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="start">Tert. 1 and Combined carry the same bids (one fact across two columns). Primary is the whole product, seats included.</text>
+</svg></div><figcaption>Source: ScienceX tally of published values such as trading results from the Electric Power Reserve Exchange (EPRX) (1 April 2024 to 27 November 2026). The verdict words are explained in “Distant things reached the market by 3 paths” in the text.</figcaption></figure>
+<p>All 7 “By rule” cells are in the volume-sought map. There are 5 in the row for plant outages and returns (⑥; this includes changes in pumped-hydro contracts), and one each at the sky (②) × Tertiary Reserve 2 and the calendar (④) × Primary Reserve. Slots where the power supply margin is small (Connection ①) are not placed in any of the 9 families, so they are outside the maps.</p>
+
+<h3>Share bought</h3>
+<figure class="c50fig" id="fig-m3" style="--fmin:600px"><figcaption class="c50top">Figure 5 The share-bought map. Nothing reached clearly; it went only as far as “Partly”</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="m3-t m3-d">
+<title id="m3-t">The share-bought map. Nothing reached clearly; it went only as far as “Partly”</title>
+<desc id="m3-d">By rule 0, Reached 0, Partly 11, Not detected 52 / ① Temperature, humidity: Second. 1 Partly, Second. 2 Partly, Tert. 1 Partly, Combined Partly / ② Sunshine, cloud, rain: Not detected / ③ Wind: Not detected / ④ Calendar, days off: Primary Partly, Seats Partly, Second. 1 Partly, Second. 2 Partly, Tert. 2 Partly / ⑤ Events (typhoons, quakes etc.): Not detected / ⑥ Plant outages and returns: Second. 1 Partly, Second. 2 Partly / ⑦ Fuel, exchange rates: Not detected / ⑧ Stocks, interest rates: Not detected / ⑨ Things that should have no link: Not detected</desc>
+<text x="24.0" y="26.0" font-size="13.5" fill="#1F2A48" text-anchor="start" font-weight="700">By rule 0, Reached 0, Partly 11, Not detected 52</text>
+<text x="24.0" y="62.0" font-size="11.5" fill="#666666" text-anchor="start">Family of distant things</text>
+<text x="254.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Primary</text>
+<text x="322.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Seats</text>
+<text x="390.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Second. 1</text>
+<text x="458.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Second. 2</text>
+<text x="526.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Tert. 1</text>
+<text x="594.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Combined</text>
+<text x="662.0" y="62.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">Tert. 2</text>
+<line x1="24.0" y1="74.0" x2="696.0" y2="74.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="94.0" font-size="11.5" fill="#1F2A48" text-anchor="start">① Temperature, humidity</text>
+<g><title>① Temperature, humidity × Primary: Not detected</title><rect x="224.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① Temperature, humidity × Seats: Not detected</title><rect x="292.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① Temperature, humidity × Second. 1: Partly</title><rect x="360.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="390.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>① Temperature, humidity × Second. 2: Partly</title><rect x="428.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="458.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>① Temperature, humidity × Tert. 1: Partly</title><rect x="496.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="526.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>① Temperature, humidity × Combined: Partly</title><rect x="564.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="594.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>① Temperature, humidity × Tert. 2: Not detected</title><rect x="632.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="104.0" x2="696.0" y2="104.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="124.0" font-size="11.5" fill="#1F2A48" text-anchor="start">② Sunshine, cloud, rain</text>
+<g><title>② Sunshine, cloud, rain × Primary: Not detected</title><rect x="224.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Seats: Not detected</title><rect x="292.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Second. 1: Not detected</title><rect x="360.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Second. 2: Not detected</title><rect x="428.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Tert. 1: Not detected</title><rect x="496.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Combined: Not detected</title><rect x="564.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② Sunshine, cloud, rain × Tert. 2: Not detected</title><rect x="632.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="134.0" x2="696.0" y2="134.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="154.0" font-size="11.5" fill="#1F2A48" text-anchor="start">③ Wind</text>
+<g><title>③ Wind × Primary: Not detected</title><rect x="224.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Seats: Not detected</title><rect x="292.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Second. 1: Not detected</title><rect x="360.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Second. 2: Not detected</title><rect x="428.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Tert. 1: Not detected</title><rect x="496.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Combined: Not detected</title><rect x="564.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ Wind × Tert. 2: Not detected</title><rect x="632.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="164.0" x2="696.0" y2="164.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="184.0" font-size="11.5" fill="#1F2A48" text-anchor="start">④ Calendar, days off</text>
+<g><title>④ Calendar, days off × Primary: Partly</title><rect x="224.0" y="168.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="254.0" y="184.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>④ Calendar, days off × Seats: Partly</title><rect x="292.0" y="168.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="322.0" y="184.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>④ Calendar, days off × Second. 1: Partly</title><rect x="360.0" y="168.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="390.0" y="184.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>④ Calendar, days off × Second. 2: Partly</title><rect x="428.0" y="168.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="458.0" y="184.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>④ Calendar, days off × Tert. 1: Not detected</title><rect x="496.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ Calendar, days off × Combined: Not detected</title><rect x="564.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ Calendar, days off × Tert. 2: Partly</title><rect x="632.0" y="168.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="662.0" y="184.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<line x1="24.0" y1="194.0" x2="696.0" y2="194.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="214.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑤ Events (typhoons, quakes etc.)</text>
+<g><title>⑤ Events (typhoons, quakes etc.) × Primary: Not detected</title><rect x="224.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Seats: Not detected</title><rect x="292.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Second. 1: Not detected</title><rect x="360.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Second. 2: Not detected</title><rect x="428.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Tert. 1: Not detected</title><rect x="496.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Combined: Not detected</title><rect x="564.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ Events (typhoons, quakes etc.) × Tert. 2: Not detected</title><rect x="632.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="224.0" x2="696.0" y2="224.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="244.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑥ Plant outages and returns</text>
+<g><title>⑥ Plant outages and returns × Primary: Not detected</title><rect x="224.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ Plant outages and returns × Seats: Not detected</title><rect x="292.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ Plant outages and returns × Second. 1: Partly</title><rect x="360.0" y="228.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="390.0" y="244.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>⑥ Plant outages and returns × Second. 2: Partly</title><rect x="428.0" y="228.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="458.0" y="244.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text></g>
+<g><title>⑥ Plant outages and returns × Tert. 1: Not detected</title><rect x="496.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ Plant outages and returns × Combined: Not detected</title><rect x="564.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ Plant outages and returns × Tert. 2: Not detected</title><rect x="632.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="254.0" x2="696.0" y2="254.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="274.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑦ Fuel, exchange rates</text>
+<g><title>⑦ Fuel, exchange rates × Primary: Not detected</title><rect x="224.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Seats: Not detected</title><rect x="292.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Second. 1: Not detected</title><rect x="360.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Second. 2: Not detected</title><rect x="428.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Tert. 1: Not detected</title><rect x="496.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Combined: Not detected</title><rect x="564.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ Fuel, exchange rates × Tert. 2: Not detected</title><rect x="632.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="284.0" x2="696.0" y2="284.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="304.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑧ Stocks, interest rates</text>
+<g><title>⑧ Stocks, interest rates × Primary: Not detected</title><rect x="224.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Seats: Not detected</title><rect x="292.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Second. 1: Not detected</title><rect x="360.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Second. 2: Not detected</title><rect x="428.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Tert. 1: Not detected</title><rect x="496.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Combined: Not detected</title><rect x="564.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ Stocks, interest rates × Tert. 2: Not detected</title><rect x="632.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="314.0" x2="696.0" y2="314.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="334.0" font-size="11.5" fill="#1F2A48" text-anchor="start">⑨ Things that should have no link</text>
+<g><title>⑨ Things that should have no link × Primary: Not detected</title><rect x="224.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Seats: Not detected</title><rect x="292.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Second. 1: Not detected</title><rect x="360.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Second. 2: Not detected</title><rect x="428.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Tert. 1: Not detected</title><rect x="496.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Combined: Not detected</title><rect x="564.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ Things that should have no link × Tert. 2: Not detected</title><rect x="632.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="344.0" x2="696.0" y2="344.0" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="24.0" y="359.0" width="22" height="18" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/>
+<text x="35.0" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">R</text>
+<text x="52.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">By rule</text>
+<rect x="120.2" y="359.0" width="22" height="18" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/>
+<text x="131.2" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text>
+<text x="148.2" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">Reached</text>
+<rect x="216.4" y="359.0" width="22" height="18" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/>
+<text x="227.4" y="372.0" font-size="11.5" fill="#6B4E00" text-anchor="middle" font-weight="700">△</text>
+<text x="244.4" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">Partly</text>
+<rect x="306.0" y="359.0" width="22" height="18" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/>
+<text x="317.0" y="372.0" font-size="11.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text>
+<text x="334.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">Not detected</text>
+<text x="24.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="start">Tert. 1 and Combined carry the same bids (one fact across two columns). Primary is the whole product, seats included.</text>
+</svg></div><figcaption>Source: ScienceX tally of published values such as trading results from the Electric Power Reserve Exchange (EPRX) (1 April 2024 to 27 November 2026). The verdict words are explained in “Distant things reached the market by 3 paths” in the text.</figcaption></figure>
+<p>The share-bought map has neither “By rule” nor “Reached”. It has 11 “Partly” cells. They mainly consist of 2 things: the fall in the volume of bids on days off, and the increase in slots not fully bought among slots where the power supply margin is small. The 2nd shrinks to about half once the part due to the wholesale price and electricity use in the same slots is removed. We read it as having appeared together with them.</p>
+
+<h2 id="none">What was not detected, and the smallest effect that could be told apart</h2>
+<p><strong>“Not detected” does not mean there is no effect.</strong> Take wind: if Secondary Reserve prices had moved by more than ¥0.09 on windy days, it should have been found. It was not found. A smaller effect, even if it exists, cannot be told apart from chance in the figures for this period. Below, we list “the smallest effect that could be told apart” for each thing. The values are a guide, not exact boundaries.</p>
+<ul class="k6none">
+<li><b>Wind (wind speed)</b>In the prices of Secondary Reserve 1 and Secondary Reserve 2, ¥0.083–0.094 (per one standard deviation of wind).</li>
+<li><b>Typhoons, earthquakes, unplanned plant outages, and instructions issued when supply and demand are tight</b>In Secondary Reserve prices, ¥0.063–0.079.</li>
+<li><b>Stocks, interest rates and the fear index (Nikkei Stock Average, VIX, government bond yields)</b>In Secondary Reserve prices, ¥0.076–0.079 (per one standard deviation).</li>
+<li><b>Day-to-day changes in exchange rates and crude oil</b>In Secondary Reserve prices, ¥0.071–0.083 (per one standard deviation).</li>
+<li><b>National elections (27 October 2024, 20 July 2025 and 8 February 2026)</b>Each is a single day, so the smallest effect that could be told apart becomes large. Against the average, a difference smaller than 22.6–25.7% in demand, or 30.8–41.5% in the Secondary Reserve 1 price, cannot be seen.</li>
+<li><b>The Osaka-Kansai Expo (Kansai, fiscal 2025, 184 days)</b>12.9% in demand, and 46.2% in the Secondary Reserve 1 price. The value becomes large because the Expo period almost overlaps the shape of the year and the months.</li>
+<li><b>The Olympics (Paris and Milan; 17 days each)</b>9.9% and 14.4% in demand, and 13.6–17.5% in standby prices.</li>
+<li><b>Obon, and the year-end and New Year holidays</b>There are only 4–6 days, and the value is 20–43% in standby prices. Demand and wholesale prices fell by 20–40%, and standby prices also went the same way, at −6% to −22%, but the days were few and it was within the range of chance.</li>
+<li><b>Things that should have no link (random numbers, the phases of the moon, the rokuyo calendar, the price of gold)</b>We put them into the same formula as the real inputs and tested them. In the tests on Primary Reserve, the share that went beyond the line for a size that chance alone can produce was 1.2% for the things that should have no link, and 13.9% for the real distant things. The things that should have no link hardly went beyond it at all. This is a check that the way of testing is not picking up too much chance.</li>
+</ul>
+<p class="c54note">“One standard deviation” is a statistical term for the usual size of the scatter. The World Athletics Championships, the football World Cup, 3-day weekends and Golden Week are not given a size, for reasons such as having few days.</p>
+
+<h2 id="report">Where to see this in our market reports</h2>
+<p>How the distant things look now is set out in charts in “Upcoming schedule and inputs to the outlook” on our morning page, the <a class="c54a" target="_top" href="/en/research/flash">Daily Outlook</a>.</p>
+<ul>
+<li><strong>Power plant outages (thermal, pumped hydro, nuclear)</strong>: large power plants that will stop from now on. Corresponds to Connections ③ and ⑤.</li>
+<li><strong>Weather and temperature (9 areas, next 7 days)</strong>: corresponds to Connections ②, ⑥ and ⑧.</li>
+<li><strong>Calendar (next 14 days)</strong>: the sequence of weekdays, weekends and public holidays. Corresponds to Connection ⑦.</li>
+<li><strong>Slots with a wide-area reserve margin below 10%</strong>: slots where the power supply margin is small. Corresponds to Connection ①.</li>
+<li><strong>Scheduled items (next 3 months)</strong>: the days the required-volume table switches, and so on. Corresponds to Connections ④ and ⑤.</li>
+</ul>
+<p class="c54go"><b>In our market reports</b> → The charts of the inputs are under “<a class="c54a" target="_top" href="/en/research/flash#drivers">inputs to the outlook</a>” in the Daily Outlook, and the turning points with fixed dates are under “<a class="c54a" target="_top" href="/en/research/flash#schedule">Upcoming schedule</a>”. Why prices differ by grid area (area) is in “<a class="c54a" target="_top" href="/en/research/flash#why">Why high, why low</a>”.</p>
+<p>How much prices and the volume sought moved when an input moved differed greatly from thing to thing. The 9 connections on this page are the record of that past.</p>
+
+<h2 id="unknown">What is not yet known</h2>
+<ul>
+<li><strong>What can be said about battery bids covers only April–August 2026.</strong> From September, the effect of the weather cannot be told apart from chance, for battery bids or for thermal bids.</li>
+<li><strong>For some, the path in between cannot be settled as a single one.</strong> These are days off, and the sky in Tohoku and Kyushu.</li>
+<li><strong>Some are events that happened only once.</strong> These are the outage of Kashiwazaki-Kariwa Unit 6 and the pumped-hydro outage in Kansai. Whether things would move by the same size if the same happened again is not known.</li>
+<li><strong>September–November 2026 is a short period, about 3 months (88 days).</strong> October is preliminary, and November runs to the 27th. We treat things that appeared only in this period as less certain.</li>
+</ul>
+<p class="c54note">Things that moved together do not show cause. A cause can be claimed only for the “By rule” items, where the papers give a formula or condition and the dates and sizes matched.</p>
+
+<h2 id="sources">Sources</h2>
+<ul class="source-list">
+<li>Electric Power Reserve Exchange (EPRX) trading results (preliminary and final trading results, and preliminary values by resource type; delivery 1 April 2024 to 27 November 2026; October 2026 is preliminary, and November runs to the 27th), tallied by ScienceX <a href="https://www.eprx.or.jp/information/results.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/results.php</a></li>
+<li>Electric Power Reserve Exchange (EPRX), “Required balancing capacity” (the required-volume tables, including the table for Tertiary Reserve 2; the version published on 16 September 2026, and others) <a href="https://www.eprx.or.jp/information/requirements_table.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/requirements_table.php</a></li>
+<li>Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO), Balancing Market Subcommittee, 60th meeting, Material 3, p.73 (the cover against ordinary fluctuations is bought in the market only up to 1σ; anything beyond that comes from spare capacity) <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf</a></li>
+<li>Same subcommittee, 62nd meeting, Material 4, p.31 and p.32 (31 July 2026; review of the Primary Reserve formula for eastern Japan: set by the minimum demand in the same month of the previous fiscal year) <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf</a></li>
+<li>Ministry of Economy, Trade and Industry, “Balancing Market Guideline”, revised 13 March 2026 (the guide for bid prices) <a href="https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf" target="_blank" rel="noopener">https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf</a></li>
+<li>Japan Electric Power Exchange (JEPX), spot market results (wholesale prices) <a href="https://www.jepx.jp/electricpower/market-data/spot/" target="_blank" rel="noopener">https://www.jepx.jp/electricpower/market-data/spot/</a></li>
+<li>JEPX power generation information system (HJKS), “Power plant outages” (the outage of Unit 6 of the Kashiwazaki-Kariwa Nuclear Power Station on 14 March 2026, and others) <a href="https://hjks.jepx.or.jp/" target="_blank" rel="noopener">https://hjks.jepx.or.jp/</a></li>
+<li>Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO), “cross-regional reserve margin” (the plan for the day after next) <a href="https://web-kohyo.occto.or.jp/kks-web-public/" target="_blank" rel="noopener">https://web-kohyo.occto.or.jp/kks-web-public/</a></li>
+<li>Notice from Kansai's grid company (29 September 2026; chart of the procurement volume under the pumped-hydro negotiated contract), and notice from Tokyo's grid company (22 May 2026; review of the procurement volume under the pumped-hydro negotiated contract)</li>
+<li>Agency for Natural Resources and Energy (ANRE), Stable Power Supply Working Group, 8th meeting, Material 6 (24 November 2026; the date of Tokyo's review of 26 May 2026) <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li>
+<li>Japan Meteorological Agency, “Past weather data” (9 representative sites, one per area; temperature, humidity, solar radiation, wind and weather summaries), processed by ScienceX</li>
+<li>Area supply-demand results of each general transmission and distribution company (demand and solar output), tallied by ScienceX</li>
+<li>Yardsticks for the things not detected: published values of the Nikkei Stock Average (Nikkei Inc.), the dollar-yen rate (Bank of Japan), government bond yields (Japan's Ministry of Finance and the US Department of the Treasury), the VIX (CBOE), crude oil prices (US Energy Information Administration) and the over-the-counter retail price of gold (Tanaka Kikinzoku Kogyo), and the Cabinet Office's “National holidays”, tallied by ScienceX</li>
+</ul>
+<p class="c54note">How this relates to the other pages in the series: the rules on the volume sought are covered in detail in “<a class="c54a" target="_top" href="/en/column-balancing-stats-quantity">Volume and seats</a>”, the guide for bid prices in “<a class="c54a" target="_top" href="/en/column-balancing-stats-bids">Bids and prices</a>”, and weekdays, the weather and how to read each day in “<a class="c54a" target="_top" href="/en/column-balancing-stats-daily">Day to day</a>”. This page re-arranges them from the side of the “distant things” that link them.</p>
+<!-- scix-faq:begin -->
+<section class="scix-faq" data-scix-faq id="faq">
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3 class="faq-q">Does the volume sought in Japan's balancing market change when a nuclear power plant goes offline?</h3><p class="faq-a">In the single case of March 2026, it did. The day after Unit 6 of the Kashiwazaki-Kariwa Nuclear Power Station (1,356 MW) went offline on 14 March, the Primary Reserve volume sought in Tohoku and Tokyo fell by 144 MW in total (Tohoku −32 MW, Tokyo −112 MW). This is because the Primary Reserve volume sought includes cover for the largest generator suddenly tripping, and while that 1 unit is offline, what has to be covered becomes smaller. The number of seats where most batteries bid (the offline category of Primary Reserve) stayed at 161.7 MW and did not move.</p></div>
+<div class="faq-item"><h3 class="faq-q">Is the weather related to prices and the volume sought in Japan's balancing market?</h3><p class="faq-a">There were 2 paths: 1 through the rules and 1 through the wholesale price. Through the rules, the midday volume sought for Tertiary Reserve 2, compared with sunny days, was about 40% higher on cloudy days (+40% to +44%) and about 10% lower on rainy days (−11% to −15%) (July 2024 to August 2026). Through the wholesale price, on hot days the wholesale price rose, and thermal and pumped-hydro bids rose. No sign of the weather reaching battery bids has been found (this could be checked only for April–August 2026).</p></div>
+<div class="faq-item"><h3 class="faq-q">Are stock prices, exchange rates, elections or big events related to prices in Japan's balancing market?</h3><p class="faq-a">In the figures for this period, they could not be told apart from chance. For day-to-day changes in stocks, interest rates, exchange rates and crude oil, an effect smaller than ¥0.071–0.083 in Secondary Reserve prices (per one standard deviation) cannot be told apart. A national election is a single day, so the yardstick is coarse, and a difference smaller than 30.8–41.5% in the Secondary Reserve 1 price cannot be seen. “Not detected” does not mean there is no effect; it means that an effect smaller than this size cannot be told apart.</p></div>
+</section>
+<!-- scix-faq:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">The big picture on this topic: <a target="_top" href="/en/guide-balancing-market" style="color:#1F2A48;font-weight:700">EPRX and Japan's Balancing Market: A Guide →</a></p>
+<!-- scix-cluster:end -->
+<div class="author-box">
+  <div class="ab-label">Supervised by</div>
+  <div><span class="ab-name"><a href="/en/company" target="_top" rel="author">Shinya Nakashima, Ph.D. (Eng.)</a></span> — Representative Director, Science X Inc.</div>
+  <p style="margin:6px 0 0">Works on the development, sale and technical due diligence of grid-scale battery storage plants in Japan. This column is written and supervised on the basis of that hands-on transaction and due-diligence practice. This English edition is a translation of the Japanese original; where the wording of the guideline matters, the Japanese primary sources govern.</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝蓄電所マーケット、副＝市場レポートの速報（それぞれ行き先の中身を明記） -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">Once you can read the numbers, look at the projects on sale now</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">Chikudensho Market, our marketplace for grid-scale BESS projects, shows the project name, prefecture and city, size, grid procedure stage and photos without registration. We list only projects that already have a connection study response.</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://dealroom.scix.co.jp/en" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">See projects on Chikudensho Market →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">Opens the project list on Chikudensho Market (English screens). Browsing needs no registration; prices and documents are available after free registration.</p>
+  </div>
+
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px solid #C49A3C;padding-bottom:2px">For the daily numbers, go to the Daily Outlook of our market reports →</a>
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:10px 0 0">Day-by-day figures for the balancing market and wholesale electricity, from the 1st of the month, updated every morning. The monthly summary is in Battery Storage Market Notes (the monthly report).</p>
+  </div>
+</div>
+
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">Where to go next</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Projects for sale on Chikudensho Market<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">No registration to browse →</span></a><a target="_top" href="/en/contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Selling a project? Contact us<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">We buy it or introduce a buyer →</span></a><a target="_top" href="/en/research/data" data-cta="end" data-cta-target="site-en/report/data" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Battery Storage Market Data<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">JEPX and capacity prices →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained for Wix HTML embed -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+<div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans JP',sans-serif">
+  <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">Related reading</div>
+  <a target="_top" href="/en/column-balancing-stats" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Why Japan's Balancing Market Prices Move: Overseas Models Don't Transfer As-Is →</a>
+  <a target="_top" href="/en/column-balancing-stats-quantity" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Japan's Balancing Market: Volume Sought and Seats by Area →</a>
+  <a target="_top" href="/en/column-balancing-stats-bids" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Bids in Japan's Balancing Market: Cap ¥19.51→¥15→¥10 →</a>
+  <a target="_top" href="/en/column-balancing-stats-daily" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Balancing Market Day to Day: How to Read Our Reports →</a>
+  <a target="_top" href="/en/column-balancing-stats-abroad" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Prior Overseas Research vs Japan's Balancing Market: 0 of 11 Held →</a>
+</div>
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/en" class="scix-footer-logo" aria-label="ScienceX Home">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX — Science X Inc."
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.</div>
+        8-2 Nihonbashi Koamicho, Chuo-ku, Tokyo 103-0016, Japan<br>
+        BIZMARKS Nihonbashi Kayabacho<br>
+        TEL: <a href="tel:+81366913484">+81-3-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
+        <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
+        <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
+        <a href="/en/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Glossary</a>
+        <a href="/en/market-entry-guide" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Entry Guide</a>
+        <a href="/en/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Company</a>
+        <a href="/en/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Contact</a>
+        <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>

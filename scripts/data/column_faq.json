@@ -83,6 +83,20 @@
    "q": "席の値段は、なぜ西が先に下がったのですか？"
   }
  ],
+ "column-balancing-stats-connections.html": [
+  {
+   "a": "2026年3月の1回の例では、変わりました。柏崎刈羽原子力発電所の6号機（1,356MW）が3月14日に止まった翌日、東北と東京の一次の買う量は、合わせて144MW減りました（東北 −32MW、東京 −112MW）。一次の買う量には、いちばん大きな発電機が急に止まった時への備えが入っていて、その1台が止まっている間は、備える相手が小さくなるためです。蓄電池の多くが入る席（一次調整力のオフライン枠）の数は、161.7MWのまま動きませんでした。",
+   "q": "原子力発電所が止まると、需給調整市場の買う量は変わりますか？"
+  },
+  {
+   "a": "道は2本ありました。1本は決まりを通る道で、三次②の昼の買う量は、晴れの日に比べて、曇りの日は約4割多く（+40〜+44%）、雨の日は1割ほど少なく（−11〜−15%）なりました（2024年7月〜2026年8月）。もう1本は卸の値段を通る道で、暑い日は卸の値段が上がり、火力・揚水の札が上がりました。蓄電池の札に天気が届いた形は、見つかっていません（確かめられたのは2026年4〜8月です）。",
+   "q": "天気は、需給調整市場の値段や買う量に関係しますか？"
+  },
+  {
+   "a": "この期間の数字では、偶然と見分けられませんでした。株・金利・為替・原油の日々の変化は、二次の値段で 0.071〜0.083円（ばらつき1つ分あたり）より小さい効きは、見分けられません。国政選挙は1日だけなので物差しが粗く、二次①の値段で 30.8〜41.5% より小さい差は見えません。「届かない」は、効きが無いという意味ではなく、この大きさより小さい効きは見分けられない、という意味です。",
+   "q": "株価や為替、選挙や大きな行事は、需給調整市場の値段に関係しますか？"
+  }
+ ],
  "column-balancing-stats-daily.html": [
   {
    "a": "上がるか下がるかは、ほとんど読めません。値段の水準は前の日の近くに来やすい物でしたが、「前の日と同じ」と置く予想がよく当たったのは、ルールの変更で段があった時期（2026年9月18日〜11月27日）で、段の無い7〜8月は当たりませんでした。大きく動いたのは、買う量や上限価格のルールが変わった日です。",
@@ -567,6 +581,20 @@
    "q": "Why did the seat price fall first in the West?"
   }
  ],
+ "en/column-balancing-stats-connections.html": [
+  {
+   "a": "In the single case of March 2026, it did. The day after Unit 6 of the Kashiwazaki-Kariwa Nuclear Power Station (1,356 MW) went offline on 14 March, the Primary Reserve volume sought in Tohoku and Tokyo fell by 144 MW in total (Tohoku −32 MW, Tokyo −112 MW). This is because the Primary Reserve volume sought includes cover for the largest generator suddenly tripping, and while that 1 unit is offline, what has to be covered becomes smaller. The number of seats where most batteries bid (the offline category of Primary Reserve) stayed at 161.7 MW and did not move.",
+   "q": "Does the volume sought in Japan's balancing market change when a nuclear power plant goes offline?"
+  },
+  {
+   "a": "There were 2 paths: 1 through the rules and 1 through the wholesale price. Through the rules, the midday volume sought for Tertiary Reserve 2, compared with sunny days, was about 40% higher on cloudy days (+40% to +44%) and about 10% lower on rainy days (−11% to −15%) (July 2024 to August 2026). Through the wholesale price, on hot days the wholesale price rose, and thermal and pumped-hydro bids rose. No sign of the weather reaching battery bids has been found (this could be checked only for April–August 2026).",
+   "q": "Is the weather related to prices and the volume sought in Japan's balancing market?"
+  },
+  {
+   "a": "In the figures for this period, they could not be told apart from chance. For day-to-day changes in stocks, interest rates, exchange rates and crude oil, an effect smaller than ¥0.071–0.083 in Secondary Reserve prices (per one standard deviation) cannot be told apart. A national election is a single day, so the yardstick is coarse, and a difference smaller than 30.8–41.5% in the Secondary Reserve 1 price cannot be seen. “Not detected” does not mean there is no effect; it means that an effect smaller than this size cannot be told apart.",
+   "q": "Are stock prices, exchange rates, elections or big events related to prices in Japan's balancing market?"
+  }
+ ],
  "en/column-balancing-stats-daily.html": [
   {
    "a": "Whether it will rise or fall can hardly be read. The price level tended to land near the previous day's, but a forecast of “the same as the previous day” did well only in a period with steps from rule changes (18 September to 27 November 2026), and did not do well in July and August, when there were no steps. The big moves came on days when the rules on the volume sought or the price cap changed.",
@@ -1018,6 +1046,20 @@
   {
    "a": "西（中部〜九州）在2026年6月一次调频的报价增加，超过了采购量（报价÷采购量从0.91升到1.28）。东（东北・东京）是在10月1日采购量减少后超过的（从0.86升到1.45）。超过之前，座位的价格一直在上限价格的8成左右；超过之后，先出现不中标的报价，接着价格下降。",
    "q": "座位的价格，为什么西先下降？"
+  }
+ ],
+ "zh-column-balancing-stats-connections.html": [
+  {
+   "a": "在2026年3月的1次例子中，变化了。柏崎刈羽核电站的6号机组（1,356MW）于3月14日停运，第二天，东北与东京的一次调频采购量合计减少了144MW（东北 −32MW，东京 −112MW）。这是因为一次调频的采购量中，包含应对最大一台发电机突然停机的备量，在这1台停运期间，要防备的对象变小。多数储能进入的座位（一次调频的离线类别）数，保持161.7MW没有变动。",
+   "q": "核电站停运后，辅助服务市场的采购量会变化吗？"
+  },
+  {
+   "a": "路径有2条。1条是经由规则的路径：三次备用②白天的采购量，与晴天相比，阴天约多4成（+40〜+44%），雨天约少1成（−11〜−15%）（2024年7月〜2026年8月）。另1条是经由批发电价的路径：炎热的日子，批发电价上涨，火电・抽水蓄能的报价上升。天气传到储能报价的形态，还没有找到（能够核实的是2026年4〜8月）。",
+   "q": "天气与辅助服务市场的价格和采购量有关系吗？"
+  },
+  {
+   "a": "用这段期间的数字，无法与偶然区分开。股市・利率・汇率・原油的每日变化，在二次调频的价格上，小于 0.071〜0.083日元（每1个标准差）的作用，无法分辨。国政选举只有1天，尺度较粗，二次调频①的价格上小于 30.8〜41.5% 的差看不出来。“未传到”并不是说没有作用，而是说比这个幅度更小的作用无法分辨。",
+   "q": "股价与汇率、选举与大型活动，与辅助服务市场的价格有关系吗？"
   }
  ],
  "zh-column-balancing-stats-daily.html": [
