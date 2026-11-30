@@ -81,6 +81,9 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --ab
            commit -q -m "chore(report): 月報を /research に反映（scripts/build_reports.py による自動発行）" \
       && git push -q origin main && log "OK 月報を /research に公開した" \
       || log "NG 月報の commit/push に失敗（commit が手元に残っていれば次回の冒頭で出し直す）"
+  elif [ "$RC" != "0" ]; then
+    # 例外で落ちた時（rc 1 など）も黙らない（2026-12-01: 号の一覧の変数の衝突で落ちたのに、記録に1行も残らなかった）
+    log "NG 月報を焼けなかった（build_reports.py rc=$RC・/tmp/ai.scix.projects-json.err を見る）。/research は前の版のまま"
   fi
 fi
 
