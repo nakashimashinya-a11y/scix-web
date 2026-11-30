@@ -127,6 +127,11 @@
 | 管区の値段＝その管区に在る電源の札が通った値段（送配電が払った値段ではない） | the price at which bids from power sources in that area were accepted（not the price paid by that area's grid company） | — | 位于该分区的电源的报价中标的价格（并不是该分区的输配电企业支付的价格） |
 | 買う側の平均（送配電が買った札の平均） | buying-side average | — | 买方一侧的平均 |
 | 跳ねた日（値段が跳ねた日） | spike days | — | 价格跳涨的日子 |
+| 持ち主にとっては（入口の頁の、要点ごとの読み方の手引き。助言にしない） | For owners | — | 对业主而言 |
+| 出来事（買う量や売りの札を動かす、日付の在る事。揚水の停止・表の替わり・天気・休みの日など） | events | — | 事件 |
+| 式で説明できた割合（同じ月の中の日々の上がり下がりのうち。動きの大きさで数える。当たった回数ではない） | the share … that the formula could explain | — | 公式能够解释的比例 |
+| 当たり2（どちらも、日本の決まりと資料から立てた予想） | 2 held (both were predictions made from Japan's rules and documents) | 54-5 の「日本側の予想」と同じ物（54-5:「当たり」の2つは、日本の決まりと資料から立てた予想の当たり） | 命中2（都是根据日本的规则与资料提出的预测） |
+| 全面的に書き直しました（頁の頭の注） | This page was fully rewritten on … | — | 本页已于…全面改写 |
 
 ## 中国語で使わない語（日本語の漢字の流用・誤訳）
 
