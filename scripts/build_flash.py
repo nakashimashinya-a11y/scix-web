@@ -2222,6 +2222,8 @@ COLS = {
                "Overseas research, tested on Japan", "Eleven patterns from overseas research, tested against Japan's data."),
     "links": ("column-balancing-stats-connections", "", "「えっ」と思う結びつき", "原子力1基の停止、曇り空、休みの夜が、買う量と値段に届いた道。",
               "Surprising connections", "How a nuclear unit going offline, a cloudy sky and a holiday night reached the volume sought and the price."),
+    "areas": ("column-balancing-stats-areas", "", "管区ごとの値段の訳", "北陸が高く、四国が安い訳を、買う量・売りの札・値付けの3つの段で。9つの管区を1つずつ。",
+              "Why prices differ by area, one by one", "Why Hokuriku runs high and Shikoku low, in three steps: volume sought, bids and pricing. All nine areas."),
     "top": ("column-balancing-stats", "", "需給調整市場の値段は、なぜ動くのか", "値段・買う量・札を数え直し、海外の先行研究とも比べた、7つの要点（連載の入口）。",
             "Why balancing market prices move", "Seven points on prices, volume sought and bids, recounted from the data and compared with overseas research (series index)."),
     "quantity": ("column-balancing-stats-quantity", "", "買う量と「席」", "募集量はルールで決まり、席の数はエリアごとに決まります。",
@@ -3253,7 +3255,7 @@ def why_block(d, lang, bars=True):
                                           "The bars in the panels above (last 7 days, average) average the daily average winning prices with equal weight per day. That differs from the method here "
                                           "(weighted by awarded volume; the monthly prices quoted in the notes use it), so the figures can differ even for the same 7 days. ")),
         base, WHY_CSV, esc("数字の CSV" if J else "CSV")))
-    p.append(colcards(lang, ["area"], head=("管区で値段が違う訳を、コラムで" if J else "Why prices differ by area, in the column")))
+    p.append(colcards(lang, ["areas", "area"], head=("管区で値段が違う訳を、コラムで" if J else "Why prices differ by area, in the column")))
     sn = dig(W, "events", "source_note", lang)        # 出来事の理由の出どころの一覧（束に在る時だけ。文は束の側＝事実の表が持つ）
     if isinstance(sn, str) and sn.strip():
         p.append('<p class="md-note">%s</p>' % esc(sn.strip()))
@@ -3740,12 +3742,12 @@ def sec_accuracy(d, lang, L, hm):
 
 
 def sec_columns(lang, latest_issue):
-    """読み解くコラム（#columns）: 連載「需給調整市場を統計で読む」の6本・ガイド・卸電気の側のコラムへの大きい札と、月号・メールの登録。"""
+    """読み解くコラム（#columns）: 連載「需給調整市場を統計で読む」の7本・ガイド・卸電気の側のコラムへの大きい札と、月号・メールの登録。"""
     J = lang == "ja"
     p = ['<p>%s</p>' % esc("この頁の数字は、毎朝の「いま」だけです。値段がなぜそう動くのかは、コラムで読めます。" if J else
                            "This page shows only each morning's snapshot. The columns explain why prices move the way they do.")]
     p.append("<h3>%s</h3>" % esc("連載「需給調整市場を統計で読む」" if J else "Series: reading the balancing market through statistics"))
-    p.append(colcards(lang, ["top", "quantity", "bids", "daily", "abroad", "links"], head=False, big=True))
+    p.append(colcards(lang, ["top", "quantity", "bids", "daily", "abroad", "links", "areas"], head=False, big=True))
     p.append("<h3>%s</h3>" % esc("あわせて読む" if J else "Also read"))
     p.append(colcards(lang, ["guide", "regional"], head=False, big=True))
     p.append("<h3>%s</h3>" % esc("月号（毎月1日）" if J else "Monthly issue (1st of each month)"))

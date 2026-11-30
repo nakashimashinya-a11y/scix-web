@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* Figures that do not fit the 712px text column widen beyond it rather than shrinking the type;
+   only when the screen is narrower than that do they scroll sideways inside. */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+.ja-tag{display:inline-block;margin-left:.35em;padding:0 .4em;font-size:.66em;font-weight:700;letter-spacing:.07em;color:#A07916;background:rgba(196,154,60,.15);border-radius:2px;vertical-align:.14em;text-decoration:none}
+
+/* COLUMN 54（需給調整市場を統計で読む）だけの小さな足し */
+.article-body a.c54a{color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C}
+.c54go{font-size:.88em;background:var(--light-bg);border-left:3px solid var(--accent);padding:10px 16px;margin:0 0 26px;line-height:1.95;border-radius:0 6px 6px 0}
+.c54go b{color:var(--navy);font-weight:700}
+.c54words{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+.c54words dt{font-weight:700;color:var(--navy);white-space:nowrap}
+.c54words dd{margin:0}
+@media(max-width:600px){.c54words{grid-template-columns:1fr;gap:0}.c54words dd{margin:0 0 8px}}
+.c54note{font-size:.86em;color:var(--text-light);line-height:1.85}
+figure.c50fig figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+details.c54fold{margin:0 0 26px;border:1px solid var(--border);border-radius:6px;background:var(--white);padding:0 16px}
+details.c54fold>summary{cursor:pointer;padding:12px 0;font-size:.9em;font-weight:600;color:var(--navy)}
+details.c54fold[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
+details.c54fold ul{font-size:.92em}
+details.c54fold .table-wrap{margin:0 0 12px}
+figure.c50fig .c50top{margin-top:0}
+
+/* COLUMN 54-6（「えっ」と思う結びつき）だけの足し。表は使わず、札（箇条）と図で見せる */
+.k6v{display:inline-block;font-size:.8em;font-weight:700;line-height:1.5;padding:1px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.k6v.v-rule{background:#E9EEF8;color:#27407F;border-color:#BFCBE6}
+.k6v.v-hit{background:#E8F3EC;color:#1A7A4C;border-color:#BFDCCB}
+.k6v.v-half{background:#FBF3E0;color:#8A6A1E;border-color:#E9D6A6}
+.k6v.v-no{background:#F0F0EE;color:#555555;border-color:#D9D9D6}
+.k6v.v-est{background:#FFFFFF;color:#555555;border:1px dashed #9A9A9A}
+.k6legend{font-size:.86em;color:var(--text-light);line-height:2.1;margin:0 0 14px}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 20px}
+ol.k6path,ul.k6list,ul.k6none{list-style:none;padding:0;margin:22px 0 14px}
+ol.k6path>li,ul.k6list>li{border:1px solid var(--border);border-left:5px solid #C9C9C6;border-radius:0 6px 6px 0;background:var(--white);padding:13px 18px 9px;margin:0 0 12px}
+ol.k6path>li.v-rule,ul.k6list>li.v-rule{border-left-color:#3B5BA9}
+ol.k6path>li.v-hit,ul.k6list>li.v-hit{border-left-color:#2E8B62}
+ol.k6path>li.v-half,ul.k6list>li.v-half{border-left-color:#C49A3C}
+ul.k6list>li.v-no{border-left-color:#9A9A9A}
+ol.k6path p,ul.k6list p{margin:0 0 7px;font-size:.92em;line-height:1.85}
+ol.k6path p.k6h,ul.k6list p.k6h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:1em;line-height:1.6;margin:0 0 8px;color:var(--navy)}
+ul.k6list .k6n{display:inline-block;font-size:.78em;font-weight:700;color:var(--white);background:var(--navy);border-radius:999px;min-width:1.75em;text-align:center;line-height:1.75}
+ol.k6path p.k6flow,ul.k6list p.k6flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:.84em;line-height:1.5;margin:0 0 10px}
+p.k6flow span{background:var(--light-bg);border:1px solid var(--border);border-radius:4px;padding:2px 8px;color:var(--navy);font-weight:600}
+p.k6flow i{font-style:normal;color:#C49A3C;font-weight:700}
+ul.k6list .k6lb{display:inline-block;font-size:.8em;font-weight:700;color:var(--navy);background:var(--light-bg);border:1px solid var(--border);border-radius:3px;padding:0 7px;margin-right:8px;line-height:1.65;white-space:nowrap}
+ul.k6list p.k6go{font-size:.84em;color:var(--text-light);margin:4px 0 8px}
+ul.k6list p.k6go b{color:var(--navy)}
+ul.k6list figure.c50fig{margin:14px 0 10px}
+ul.k6none>li{border-left:3px solid #C9C9C6;padding:2px 0 2px 14px;margin:0 0 12px;font-size:.92em;line-height:1.85}
+ul.k6none>li>b{display:block;color:var(--navy)}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+
+/* COLUMN 54-7（管区ごとの値段の訳）だけの足し。札の形と色の札は 54-6 と同じ（確か＝緑・おそらく＝金・分からない＝灰） */
+ul.k7areas>li{border-left-color:#1F2A48;scroll-margin-top:80px}
+ul.k7areas p.k6h b{font-size:1.12em}
+.k7tag{font-size:.84em;color:var(--text-light);font-weight:600}
+ul.k7areas .k6lb{margin-right:6px}
+ul.k7areas .k6v{margin-right:8px}
+ul.k7areas>li>ul{margin:0 0 8px;padding-left:1.3em;font-size:.92em;line-height:1.85}
+ul.k7areas>li>ul>li{margin:0 0 4px}
+ul.k6none>li>b .k6v{margin-left:6px;vertical-align:1px}
+ol.k6path>li{border-left-color:#1F2A48}
+</style>
+<title>Why Japan's Balancing Market Prices Differ by Area: Hokuriku High, Shikoku Low | ScienceX</title>
+<meta name="description" content="Even for the same product, prices in Japan&#x27;s balancing market differ by area. For Primary Reserve on 3–30 November 2026, Hokuriku was the highest and Shikoku the lowest. We split the reasons into 3 stages (volume sought, bids, pricing) and checked all 9 areas, Hokkaido to Kyushu, with published data. Where something is unknown, we say so.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/en/column-balancing-stats-areas">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-balancing-stats-areas">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-balancing-stats-areas">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-balancing-stats-areas">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-balancing-stats-areas">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why Japan&#x27;s Balancing Market Prices Differ by Area: Hokuriku High, Shikoku Low | ScienceX">
+<meta property="og:description" content="Why is Hokuriku high? Why is Shikoku low? We checked, with published data and for all 9 areas, why prices in Japan&#x27;s balancing market differ by area, across 3 stages: the volume sought, the bids and pricing.">
+<meta property="og:url" content="https://www.scix.co.jp/en/column-balancing-stats-areas">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Japan&#x27;s Balancing Market Prices Differ by Area: Hokuriku High, Shikoku Low | ScienceX">
+<meta name="twitter:description" content="Why is Hokuriku high? Why is Shikoku low? We checked, with published data and for all 9 areas, why prices in Japan&#x27;s balancing market differ by area, across 3 stages: the volume sought, the bids and pricing.">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-11-30">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why Japan's Balancing Market Prices Differ by Area: Hokuriku High, Shikoku Low | ScienceX",
+  "description": "Even for the same product, prices in Japan's balancing market differ by area. For Primary Reserve on 3–30 November 2026, Hokuriku was the highest and Shikoku the lowest. We split the reasons into 3 stages (volume sought, bids, pricing) and checked all 9 areas, Hokkaido to Kyushu, with published data. Where something is unknown, we say so.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "Shinya Nakashima",
+    "url": "https://www.scix.co.jp/en/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://www.scix.co.jp/en/column-balancing-stats-areas",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 54",
+    "url": "https://www.scix.co.jp/en/column-balancing-stats"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.scix.co.jp/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Knowledge",
+      "item": "https://www.scix.co.jp/en/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EPRX and Japan's Balancing Market: A Guide",
+      "item": "https://www.scix.co.jp/en/guide-balancing-market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Why Japan's balancing market prices differ by area — Hokuriku high, Shikoku low: the volume sought, the bids and how they are priced",
+      "item": "https://www.scix.co.jp/en/column-balancing-stats-areas"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge" style="color:#555555;text-decoration:none">Knowledge</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge#cat-market" style="color:#555555;text-decoration:none">Revenue &amp; Markets</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/en/guide-balancing-market" style="color:#555555;text-decoration:none">EPRX and Japan's Balancing Market: A Guide</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">Why Japan's balancing market prices differ by area — Hokuriku high, Shikoku low: the volume sought, the bids and how they are priced</span></nav>
+<div class="article-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 54-7</span>
+      <span class="header-tag">Market Analysis</span>
+      <time class="header-date" datetime="2026-11-30">2026.11.30</time>
+    </div>
+    <h1>Why Japan's balancing market<br>prices differ by area<br>— Hokuriku high, Shikoku low:<br>the volume sought, the bids<br>and how they are priced</h1>
+    <p class="header-desc">Why is Hokuriku high? Why is Shikoku low? Even for the same product, prices differ by area. We split the reasons into 3 stages (the volume sought, the bids and pricing) and checked them, from Hokkaido to Kyushu, one by one with published data.</p>
+  </div>
+</div>
+<div class="article-body">
+<!-- scix-summary:begin -->
+<div class="sum3" data-scix-summary><div class="s3-t">In three lines</div><ol><li>Price differences between areas arise at 3 stages: the volume sought (the requirement table, minus pumped storage under contract), the bids (the power sources in that area, competition with the wholesale market, and outages), and the price (the product rules and interconnector capacity).</li><li>An area's price in the market reports is the price at which bids from power sources in that area were accepted. For Primary Reserve in Hokuriku on 3–30 November 2026, there were about 2 bids per slot, and their prices came through as they were. In Shikoku, about 60% of the accepted bids were bought by grid companies in other areas.</li><li>The order changes from month to month. Over the whole period from 14 March 2026, Hokuriku's Primary Reserve was on the cheap side. Why only Kyushu's bids are close to the price cap, why Tohoku's bids are priced on the high side, and other points are still unknown.</li></ol></div>
+<!-- scix-summary:end -->
+<a target="_top" href="/en/knowledge" class="back-link">← Back to Knowledge</a>
+<nav class="c50series" aria-label="COLUMN 54"><span class="lb">A seven-part series</span><a target="_top" href="/en/column-balancing-stats">COLUMN 54 Entry</a><a target="_top" href="/en/column-balancing-stats-quantity">54-2 Volume and seats</a><a target="_top" href="/en/column-balancing-stats-bids">54-3 Bids and prices</a><a target="_top" href="/en/column-balancing-stats-daily">54-4 Day to day</a><a target="_top" href="/en/column-balancing-stats-abroad">54-5 Prior overseas research</a><a target="_top" href="/en/column-balancing-stats-connections">54-6 Surprising connections</a><span class="cur">54-7 Why prices differ by area</span></nav>
+<p>“Standby” means waiting, before supplying electricity, in a state where it can be supplied at any moment. The grid companies buy it in advance, and it is one source of revenue for battery owners. The balancing market is where that standby is bought and sold.</p>
+<p>In this market, the same product has different prices in different areas. For Primary Reserve (one of the standby products) on 3–30 November 2026, Hokuriku was the highest (¥4.96) and Shikoku the lowest (¥0.91). That is a gap of more than 5 times.</p>
+<p>An area's price here means <strong>the price at which bids from power sources in that area were accepted</strong>. It is not the price paid by that area's grid company (the average of the bids bought by Hokuriku's grid company was ¥3.05).</p>
+<p>Looking at how many times larger the bids are than the volume sought (the bid ratio) gives a rough idea of high and low. But the bid ratio is a result. What we want to know is why the volume sought is that size, and why the bids come in that volume and at those prices. ScienceX checked the 9 areas from Hokkaido to Kyushu, one by one, with published data.</p>
+<p>To give the result first, <strong>the price differences arose at 3 stages: the volume sought, the bids, and how the price is set</strong>. <strong>The order changes from month to month, but in every area the differences arise through these 3 stages</strong>. Where we could not confirm something, we say it is unknown.</p>
+<p class="c54note">The figures are ScienceX's tally of figures published by the exchange (EPRX) and others. Unless stated otherwise, the example figures are averages for 3–30 November 2026 (preliminary). Figures labelled just “November” are averages for 1–30 November. Area demand is the average for April–September 2026, and solar and wind capacity is as of the end of March 2026. Prices are in ¥/kW per 30 min (the price of holding 1 kW ready to supply at any moment for 30 minutes). This is a different unit from the wholesale price (¥/kWh). 10,000 kW is 10 MW. This explains the past; it does not show future prices or volumes sought. Current figures are on the daily page “<a class="c54a" target="_top" href="/en/research/flash#why">Daily Outlook</a>”.</p>
+
+<div class="data-box">
+<p style="margin:0 0 8px"><strong>This page's conclusions, in 3 lines</strong></p>
+<ol style="margin:0;padding-left:1.4em">
+<li>Price differences between areas arise at 3 stages: the volume sought (the requirement table, minus pumped storage under contract), the bids (the power sources in that area, competition with the wholesale market, and outages), and the price (the product rules and interconnector capacity).</li>
+<li>An area's price in the market reports is the price at which bids from power sources in that area were accepted. For Primary Reserve in Hokuriku on 3–30 November 2026, there were about 2 bids per slot, and their prices came through as they were. In Shikoku, about 60% of the accepted bids were bought by grid companies in other areas.</li>
+<li>The order changes from month to month. Over the whole period from 14 March 2026, Hokuriku's Primary Reserve was on the cheap side. Why only Kyushu's bids are close to the price cap, why Tohoku's bids are priced on the high side, and other points are still unknown.</li>
+</ol>
+</div>
+
+<div class="data-box">
+<p style="margin:0 0 8px"><strong>Words used on this page</strong></p>
+<dl class="c54words">
+<dt>Area</dt><dd>The region of each grid company. There are 9: Hokkaido, Tohoku, Tokyo, Chubu, Hokuriku, Kansai, Chugoku, Shikoku and Kyushu (Okinawa is outside this market).</dd>
+<dt>Grid company</dt><dd>The company that owns an area's transmission and distribution lines and keeps electricity in balance (general transmission and distribution company). It is the buyer of standby.</dd>
+<dt>Slot</dt><dd>The 30-minute unit in which standby is bought and sold. A day has 48 slots.</dd>
+<dt>Requirement table</dt><dd>The table showing how much standby is needed, by month and time band (the required-volume table). Published by the exchange (EPRX). The “size of the table” means the volume needed.</dd>
+<dt>Volume sought</dt><dd>The volume of standby the grid companies decide to buy in advance on the market (the procurement volume). It is what remains after subtracting, from the table's volume, the part secured outside the market.</dd>
+<dt>Pumped storage under contract</dt><dd>Pumped-storage plants that the grid companies hold under contract without going through the market. On days they can be run, that amount is subtracted from the table.</dd>
+<dt>Bid</dt><dd>An offer of volume and price entered by a bidder. Setting the price is “pricing”, and being bought is being “accepted”.</dd>
+<dt>Seats</dt><dd>The category within the standby product “Primary” (Primary Reserve) where most batteries bid (the offline category of Primary Reserve). Seat bids are part of Primary bids.</dd>
+<dt>Price cap</dt><dd>The upper limit on the price that can be put on a bid. For Primary, Secondary 1 and Combined, it has been ¥10 since September 2026.</dd>
+<dt>Wholesale</dt><dd>The exchange (JEPX) market where electricity itself is bought and sold.</dd>
+<dt>Interconnector</dt><dd>A transmission line linking one area with another. The amount usable for standby trading (capacity) is set for each slot.</dd>
+<dt>Reduction factor</dt><dd>A factor (0 to 1), set by area and by month, that is multiplied by the table when deciding the volume sought for Tertiary Reserve 2.</dd>
+</dl>
+<p class="c54note" style="margin:12px 0 0">Primary, Secondary 1, Secondary 2, Tertiary 1, Tertiary 2 and Combined (combined product) are the names of the standby products (they differ in how fast they start to respond). For details, see “<a class="c54a" target="_top" href="/en/column-balancing-stats#words">First, let us align the words</a>” on the series' first page.</p>
+</div>
+
+<!-- scix-mid-cta:begin -->
+<aside class="scix-midcta" data-scix-midcta data-side="buy"><p>Projects that hold a grid connection study response are for sale on Chikudensho Market. Project name, prefecture and city, scale, grid procedure stage and photos can be viewed without registration; prices and documents follow free registration.</p><a class="scix-midcta-btn" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="mid" data-cta-target="market">See projects on Chikudensho Market →</a></aside>
+<!-- scix-mid-cta:end -->
+<h2 id="steps">Price differences arise at 3 stages</h2>
+<p>An area's price is set by passing through the following 3 stages in order. Read each band below from left to right as “what decides → what is decided”.</p>
+<ol class="k6path">
+<li>
+<p class="k6h"><b>Stage 1　The volume sought is set by the table and the subtraction</b></p>
+<p class="k6flow"><span>Size of the area's demand; amount of solar and wind</span><i>→</i><span>Requirement table</span><i>→</i><span>Subtraction for pumped storage under contract</span><i>→</i><span>Volume sought</span></p>
+<p>The size of the table follows almost the same order as the size of the area's demand. What sets the table differs by product. Primary and Secondary 1 cover the largest generator suddenly tripping and everyday fluctuations. Secondary 2, Tertiary 1 and Combined also include cover for errors in demand and renewable forecasts, so they tend to be larger relative to demand in areas with more solar and wind (a tendency seen in the rankings of the 9 areas). Tertiary 2 is a product that covers only errors in solar and wind forecasts, and has separate rules (<a class="c54a" href="#tert2">section below</a>).</p>
+<p>Next, the amount of pumped storage that the grid company holds under contract is subtracted from the table. Tohoku, Tokyo, Chubu, Kansai and Chugoku subtract it; Hokkaido, Hokuriku, Shikoku and Kyushu buy the whole table volume on the market. In the areas that subtract, the volume sought changes in steps on the days pumped storage stops or returns.</p>
+</li>
+<li>
+<p class="k6h"><b>Stage 2　The bids are set by the power sources in the area</b></p>
+<p class="k6flow"><span>Power sources present (large generators, pumped storage, batteries)</span><i>→</i><span>Competition with wholesale, outages, weather</span><i>→</i><span>Volume and pricing of bids</span></p>
+<p>Only power sources in that area can bid. Primary bids are a mix of 2 kinds: small seat bids (about 2 MW each) and large non-seat bids (bids outside the seats; 13–40 MW each). Nationwide, bids accepted in seats are all batteries. Of the Primary bids accepted nationwide, including seats, 58% were thermal, 34% batteries and 8% hydro and pumped storage. Secondary 1 is 87% thermal.</p>
+<p>A generator chooses whether to sell electricity itself on the wholesale market or to offer standby. When the wholesale price is high, it turns to selling electricity, and standby bids fall. When a generator stops, the bids from it fall too. Pumped-storage bids also change with whether it pumps at midday (the weather).</p>
+</li>
+<li>
+<p class="k6h"><b>Stage 3　The price is set by the product rules and the interconnector capacity</b></p>
+<p class="k6flow"><span>Pricing of the area's bids</span><i>→</i><span>Can bids from other areas also be bought? (product rules, interconnector capacity)</span><i>→</i><span>The area's price</span></p>
+<p>Bids are accepted in order from the cheapest. Which area's bids can be bought differs by product. Secondary 1 is bought only within the area. Primary and seats can buy bids from other areas only within 3 zones: “Hokkaido”, “Tohoku–Tokyo” and “Chubu to Kyushu”. Secondary 2, Tertiary 1, Tertiary 2 and Combined can buy bids from other areas within the interconnector capacity.</p>
+<p>Interconnector capacity has a direction. Between Kansai and Shikoku, the capacity usable for standby trading was 0 in every slot. In the direction from Tohoku to Tokyo, capacity is 0 in about 60% of slots. Between Hokkaido and Honshu (Hokkaido–Honshu link), the capacity for products other than Tertiary 2 is small, about 50 MW on average, and in the direction of buying from Honshu into Hokkaido it was used up in 70% of slots.</p>
+</li>
+</ol>
+<p class="c54go"><b>How to read the price</b>　The price for each area in the market reports is <b>the price at which bids from power sources in that area were accepted</b>. In areas that buy many cheap bids from other areas, the price the grid company pays is lower than this (for Primary in Hokuriku, the power sources' bids were ¥4.96, while the average of the bids bought by the grid company was ¥3.05).</p>
+
+<figure class="c50fig" id="fig-a1" style="--fmin:600px"><figcaption class="c50top">Figure 1 Primary: the “requirement table” and the “volume sought on the market”. The gap is the subtraction for pumped storage under contract and the like (average, 3–30 November 2026)</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a1-t a1-d">
+<title id="a1-t">Primary: the “requirement table” and the “volume sought on the market”. The gap is the subtraction for pumped storage under contract and the like (average, 3–30 November 2026)</title>
+<desc id="a1-d">Hokkaido 51→51MW / Tohoku 136→107MW / Tokyo 389→242MW / Chubu 253→177MW / Hokuriku 67→67MW / Kansai 267→261MW / Chugoku 148→118MW / Shikoku 43→43MW / Kyushu 172→172MW</desc>
+<line x1="58.0" y1="354.0" x2="696.0" y2="354.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="358.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="286.4" x2="696.0" y2="286.4" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="290.9" font-size="12.5" fill="#666666" text-anchor="end">100</text>
+<line x1="58.0" y1="218.8" x2="696.0" y2="218.8" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="223.3" font-size="12.5" fill="#666666" text-anchor="end">200</text>
+<line x1="58.0" y1="151.1" x2="696.0" y2="151.1" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="155.6" font-size="12.5" fill="#666666" text-anchor="end">300</text>
+<line x1="58.0" y1="83.5" x2="696.0" y2="83.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="88.0" font-size="12.5" fill="#666666" text-anchor="end">400</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">MW</text>
+<rect x="58.0" y="34.0" width="12" height="12" fill="#B9C3DA" rx="2"/>
+<text x="75.0" y="44.0" font-size="12" fill="#1F2A48" text-anchor="start">Size of the table</text>
+<rect x="212.2" y="34.0" width="12" height="12" fill="#1F2A48" rx="2"/>
+<text x="229.2" y="44.0" font-size="12" fill="#1F2A48" text-anchor="start">Volume sought on the market</text>
+<path d="M67.9,354.0 V323.5 Q67.9,319.5 71.9,319.5 H87.9 Q91.9,319.5 91.9,323.5 V354.0 Z" fill="#B9C3DA"><title>Hokkaido・Size of the table: 51MW</title></path>
+<path d="M94.9,354.0 V323.5 Q94.9,319.5 98.9,319.5 H114.9 Q118.9,319.5 118.9,323.5 V354.0 Z" fill="#1F2A48"><title>Hokkaido・Volume sought on the market: 51MW</title></path>
+<text x="93.4" y="312.5" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">51</text>
+<path d="M138.8,354.0 V266.2 Q138.8,262.2 142.8,262.2 H158.8 Q162.8,262.2 162.8,266.2 V354.0 Z" fill="#B9C3DA"><title>Tohoku・Size of the table: 136MW</title></path>
+<path d="M165.8,354.0 V285.9 Q165.8,281.9 169.8,281.9 H185.8 Q189.8,281.9 189.8,285.9 V354.0 Z" fill="#1F2A48"><title>Tohoku・Volume sought on the market: 107MW</title></path>
+<text x="164.3" y="255.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">136→107</text>
+<path d="M209.7,354.0 V95.0 Q209.7,91.0 213.7,91.0 H229.7 Q233.7,91.0 233.7,95.0 V354.0 Z" fill="#B9C3DA"><title>Tokyo・Size of the table: 389MW</title></path>
+<path d="M236.7,354.0 V194.6 Q236.7,190.6 240.7,190.6 H256.7 Q260.7,190.6 260.7,194.6 V354.0 Z" fill="#1F2A48"><title>Tokyo・Volume sought on the market: 242MW</title></path>
+<text x="235.2" y="84.0" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">389→242</text>
+<path d="M280.6,354.0 V186.8 Q280.6,182.8 284.6,182.8 H300.6 Q304.6,182.8 304.6,186.8 V354.0 Z" fill="#B9C3DA"><title>Chubu・Size of the table: 253MW</title></path>
+<path d="M307.6,354.0 V238.3 Q307.6,234.3 311.6,234.3 H327.6 Q331.6,234.3 331.6,238.3 V354.0 Z" fill="#1F2A48"><title>Chubu・Volume sought on the market: 177MW</title></path>
+<text x="306.1" y="175.8" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">253→177</text>
+<path d="M351.5,354.0 V313.0 Q351.5,309.0 355.5,309.0 H371.5 Q375.5,309.0 375.5,313.0 V354.0 Z" fill="#B9C3DA"><title>Hokuriku・Size of the table: 67MW</title></path>
+<path d="M378.5,354.0 V313.0 Q378.5,309.0 382.5,309.0 H398.5 Q402.5,309.0 402.5,313.0 V354.0 Z" fill="#1F2A48"><title>Hokuriku・Volume sought on the market: 67MW</title></path>
+<text x="377.0" y="302.0" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">67</text>
+<path d="M422.4,354.0 V177.3 Q422.4,173.3 426.4,173.3 H442.4 Q446.4,173.3 446.4,177.3 V354.0 Z" fill="#B9C3DA"><title>Kansai・Size of the table: 267MW</title></path>
+<path d="M449.4,354.0 V181.6 Q449.4,177.6 453.4,177.6 H469.4 Q473.4,177.6 473.4,181.6 V354.0 Z" fill="#1F2A48"><title>Kansai・Volume sought on the market: 261MW</title></path>
+<text x="447.9" y="166.3" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">267→261</text>
+<path d="M493.3,354.0 V257.9 Q493.3,253.9 497.3,253.9 H513.3 Q517.3,253.9 517.3,257.9 V354.0 Z" fill="#B9C3DA"><title>Chugoku・Size of the table: 148MW</title></path>
+<path d="M520.3,354.0 V278.2 Q520.3,274.2 524.3,274.2 H540.3 Q544.3,274.2 544.3,278.2 V354.0 Z" fill="#1F2A48"><title>Chugoku・Volume sought on the market: 118MW</title></path>
+<text x="518.8" y="246.9" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">148→118</text>
+<path d="M564.2,354.0 V328.9 Q564.2,324.9 568.2,324.9 H584.2 Q588.2,324.9 588.2,328.9 V354.0 Z" fill="#B9C3DA"><title>Shikoku・Size of the table: 43MW</title></path>
+<path d="M591.2,354.0 V328.9 Q591.2,324.9 595.2,324.9 H611.2 Q615.2,324.9 615.2,328.9 V354.0 Z" fill="#1F2A48"><title>Shikoku・Volume sought on the market: 43MW</title></path>
+<text x="589.7" y="317.9" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">43</text>
+<path d="M635.1,354.0 V241.5 Q635.1,237.5 639.1,237.5 H655.1 Q659.1,237.5 659.1,241.5 V354.0 Z" fill="#B9C3DA"><title>Kyushu・Size of the table: 172MW</title></path>
+<path d="M662.1,354.0 V241.5 Q662.1,237.5 666.1,237.5 H682.1 Q686.1,237.5 686.1,241.5 V354.0 Z" fill="#1F2A48"><title>Kyushu・Volume sought on the market: 172MW</title></path>
+<text x="660.6" y="230.5" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">172</text>
+<text x="93.4" y="373.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Hokkaido</text>
+<text x="164.3" y="373.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Tohoku</text>
+<text x="235.2" y="373.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Tokyo</text>
+<text x="306.1" y="373.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Chubu</text>
+<text x="377.0" y="373.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Hokuriku</text>
+<text x="447.9" y="373.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Kansai</text>
+<text x="518.8" y="373.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Chugoku</text>
+<text x="589.7" y="373.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Shikoku</text>
+<text x="660.6" y="373.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Kyushu</text>
+</svg></div><figcaption>Source: ScienceX's tally of the Electric Power Reserve Exchange (EPRX) “Required balancing capacity” table and trading results (preliminary). Per-slot average for 3–30 November 2026. The figures above the bars are “table → volume sought” (one figure when they are the same).</figcaption></figure>
+<p>Figure 1 is an example of Stage 1. Areas where the pale bar (table) and the dark bar (volume sought) are the same height buy as the table says. In Tokyo, Chubu, Tohoku and Chugoku, the volume sought is smaller by the amount of pumped storage under contract. In Kansai, the pumped storage under contract was stopped, and it bought almost as the table says.</p>
+
+<figure class="c50fig" id="fig-a2" style="--fmin:600px"><figcaption class="c50top">Figure 2 What Primary bids are made of. Some areas have many small seat bids; others mainly large bids (average, 3–30 November 2026)</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a2-t a2-d">
+<title id="a2-t">What Primary bids are made of. Some areas have many small seat bids; others mainly large bids (average, 3–30 November 2026)</title>
+<desc id="a2-d">Hokkaido Small seat bids (about 2 MW each) 6MW（3 bids per slot）・Non-seat bids (13–40 MW each) 119MW（3 bids per slot） / Tohoku Small seat bids (about 2 MW each) 46MW（24 bids per slot）・Non-seat bids (13–40 MW each) 53MW（4 bids per slot） / Tokyo Small seat bids (about 2 MW each) 136MW（70 bids per slot）・Non-seat bids (13–40 MW each) 347MW（17 bids per slot） / Chubu Small seat bids (about 2 MW each) 121MW（62 bids per slot）・Non-seat bids (13–40 MW each) 180MW（11 bids per slot） / Hokuriku Small seat bids (about 2 MW each) 4MW（2 bids per slot）・Non-seat bids (13–40 MW each) 7MW（0.3 bids per slot） / Kansai Small seat bids (about 2 MW each) 50MW（26 bids per slot）・Non-seat bids (13–40 MW each) 81MW（3 bids per slot） / Chugoku Small seat bids (about 2 MW each) 48MW（25 bids per slot）・Non-seat bids (13–40 MW each) 84MW（4 bids per slot） / Shikoku Small seat bids (about 2 MW each) 4MW（2 bids per slot）・Non-seat bids (13–40 MW each) 172MW（6 bids per slot） / Kyushu Small seat bids (about 2 MW each) 79MW（40 bids per slot）・Non-seat bids (13–40 MW each) 106MW（3 bids per slot）</desc>
+<line x1="58.0" y1="348.0" x2="696.0" y2="348.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="352.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="294.5" x2="696.0" y2="294.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="299.0" font-size="12.5" fill="#666666" text-anchor="end">100</text>
+<line x1="58.0" y1="241.1" x2="696.0" y2="241.1" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="245.6" font-size="12.5" fill="#666666" text-anchor="end">200</text>
+<line x1="58.0" y1="187.6" x2="696.0" y2="187.6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="192.1" font-size="12.5" fill="#666666" text-anchor="end">300</text>
+<line x1="58.0" y1="134.2" x2="696.0" y2="134.2" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="138.7" font-size="12.5" fill="#666666" text-anchor="end">400</text>
+<line x1="58.0" y1="80.7" x2="696.0" y2="80.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="85.2" font-size="12.5" fill="#666666" text-anchor="end">500</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">Bid volume (MW)</text>
+<rect x="58.0" y="34.0" width="12" height="12" fill="#C49A3C" rx="2"/>
+<text x="75.0" y="44.0" font-size="12" fill="#1F2A48" text-anchor="start">Small seat bids (about 2 MW each)</text>
+<rect x="317.8" y="34.0" width="12" height="12" fill="#1F2A48" rx="2"/>
+<text x="334.8" y="44.0" font-size="12" fill="#1F2A48" text-anchor="start">Non-seat bids (13–40 MW each)</text>
+<rect x="75.4" y="344.7" width="36.0" height="3.3" fill="#C49A3C"><title>Hokkaido・Small seat bids (about 2 MW each): 6MW</title></rect>
+<path d="M75.4,343.2 V285.3 Q75.4,281.3 79.4,281.3 H107.4 Q111.4,281.3 111.4,285.3 V343.2 Z" fill="#1F2A48"><title>Hokkaido・Non-seat bids (13–40 MW each): 119MW</title></path>
+<text x="93.4" y="274.3" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">125</text>
+<rect x="146.3" y="323.6" width="36.0" height="24.4" fill="#C49A3C"><title>Tohoku・Small seat bids (about 2 MW each): 46MW</title></rect>
+<path d="M146.3,322.1 V299.2 Q146.3,295.2 150.3,295.2 H178.3 Q182.3,295.2 182.3,299.2 V322.1 Z" fill="#1F2A48"><title>Tohoku・Non-seat bids (13–40 MW each): 53MW</title></path>
+<text x="164.3" y="288.2" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">99</text>
+<rect x="217.2" y="275.4" width="36.0" height="72.6" fill="#C49A3C"><title>Tokyo・Small seat bids (about 2 MW each): 136MW</title></rect>
+<path d="M217.2,273.9 V94.1 Q217.2,90.1 221.2,90.1 H249.2 Q253.2,90.1 253.2,94.1 V273.9 Z" fill="#1F2A48"><title>Tokyo・Non-seat bids (13–40 MW each): 347MW</title></path>
+<text x="235.2" y="83.1" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">482</text>
+<rect x="288.1" y="283.3" width="36.0" height="64.7" fill="#C49A3C"><title>Chubu・Small seat bids (about 2 MW each): 121MW</title></rect>
+<path d="M288.1,281.8 V191.2 Q288.1,187.2 292.1,187.2 H320.1 Q324.1,187.2 324.1,191.2 V281.8 Z" fill="#1F2A48"><title>Chubu・Non-seat bids (13–40 MW each): 180MW</title></path>
+<text x="306.1" y="180.2" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">301</text>
+<rect x="359.0" y="346.1" width="36.0" height="1.9" fill="#C49A3C"><title>Hokuriku・Small seat bids (about 2 MW each): 4MW</title></rect>
+<path d="M359.0,344.6 V343.5 Q359.0,342.3 360.1,342.3 H393.9 Q395.0,342.3 395.0,343.5 V344.6 Z" fill="#1F2A48"><title>Hokuriku・Non-seat bids (13–40 MW each): 7MW</title></path>
+<text x="377.0" y="335.3" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">11</text>
+<rect x="429.9" y="321.1" width="36.0" height="26.9" fill="#C49A3C"><title>Kansai・Small seat bids (about 2 MW each): 50MW</title></rect>
+<path d="M429.9,319.6 V282.0 Q429.9,278.0 433.9,278.0 H461.9 Q465.9,278.0 465.9,282.0 V319.6 Z" fill="#1F2A48"><title>Kansai・Non-seat bids (13–40 MW each): 81MW</title></path>
+<text x="447.9" y="271.0" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">131</text>
+<rect x="500.8" y="322.3" width="36.0" height="25.7" fill="#C49A3C"><title>Chugoku・Small seat bids (about 2 MW each): 48MW</title></rect>
+<path d="M500.8,320.8 V281.2 Q500.8,277.2 504.8,277.2 H532.8 Q536.8,277.2 536.8,281.2 V320.8 Z" fill="#1F2A48"><title>Chugoku・Non-seat bids (13–40 MW each): 84MW</title></path>
+<text x="518.8" y="270.2" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">133</text>
+<rect x="571.7" y="346.0" width="36.0" height="2.0" fill="#C49A3C"><title>Shikoku・Small seat bids (about 2 MW each): 4MW</title></rect>
+<path d="M571.7,344.5 V258.2 Q571.7,254.2 575.7,254.2 H603.7 Q607.7,254.2 607.7,258.2 V344.5 Z" fill="#1F2A48"><title>Shikoku・Non-seat bids (13–40 MW each): 172MW</title></path>
+<text x="589.7" y="247.2" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">176</text>
+<rect x="642.6" y="305.6" width="36.0" height="42.4" fill="#C49A3C"><title>Kyushu・Small seat bids (about 2 MW each): 79MW</title></rect>
+<path d="M642.6,304.1 V252.8 Q642.6,248.8 646.6,248.8 H674.6 Q678.6,248.8 678.6,252.8 V304.1 Z" fill="#1F2A48"><title>Kyushu・Non-seat bids (13–40 MW each): 106MW</title></path>
+<text x="660.6" y="241.8" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">186</text>
+<text x="93.4" y="367.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Hokkaido</text>
+<text x="93.4" y="383.0" font-size="10" fill="#666666" text-anchor="middle">3 + 3</text>
+<text x="164.3" y="367.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Tohoku</text>
+<text x="164.3" y="383.0" font-size="10" fill="#666666" text-anchor="middle">24 + 4</text>
+<text x="235.2" y="367.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Tokyo</text>
+<text x="235.2" y="383.0" font-size="10" fill="#666666" text-anchor="middle">70 + 17</text>
+<text x="306.1" y="367.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Chubu</text>
+<text x="306.1" y="383.0" font-size="10" fill="#666666" text-anchor="middle">62 + 11</text>
+<text x="377.0" y="367.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Hokuriku</text>
+<text x="377.0" y="383.0" font-size="10" fill="#666666" text-anchor="middle">2 + 0.3</text>
+<text x="447.9" y="367.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Kansai</text>
+<text x="447.9" y="383.0" font-size="10" fill="#666666" text-anchor="middle">26 + 3</text>
+<text x="518.8" y="367.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Chugoku</text>
+<text x="518.8" y="383.0" font-size="10" fill="#666666" text-anchor="middle">25 + 4</text>
+<text x="589.7" y="367.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Shikoku</text>
+<text x="589.7" y="383.0" font-size="10" fill="#666666" text-anchor="middle">2 + 6</text>
+<text x="660.6" y="367.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Kyushu</text>
+<text x="660.6" y="383.0" font-size="10" fill="#666666" text-anchor="middle">40 + 3</text>
+</svg></div><figcaption>Source: ScienceX's tally of trading results from the Electric Power Reserve Exchange (EPRX) (preliminary). Per-slot average for 3–30 November 2026. Seats (the offline category of Primary Reserve) are part of Primary. Below each area name is the number of bids per slot (seat bids + non-seat bids). Nationwide, bids accepted in seats are all batteries. The type of power source by area is not published.</figcaption></figure>
+<p>Figure 2 is an example of Stage 2. In Tokyo and Chubu, 60–70 small seat bids come in per slot. In Hokkaido and Shikoku, there are only about 2–3 small bids, and most are large non-seat bids (these appear to be bids from large generators). In Hokuriku, both are scarce, about 2 bids per slot in total. The type of power source by area is not published.</p>
+
+<figure class="c50fig" id="fig-a3" style="--fmin:600px"><figcaption class="c50top">Figure 3 Primary bought and sold across areas. Hokuriku, Kansai and Tohoku were on the buying side; Shikoku and Chubu on the selling side (3–30 November 2026)</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 418" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a3-t a3-d">
+<title id="a3-t">Primary bought and sold across areas. Hokuriku, Kansai and Tohoku were on the buying side; Shikoku and Chubu on the selling side (3–30 November 2026)</title>
+<desc id="a3-d">Hokkaido Of the volume the grid company bought, bids from other areas 0%・Of the accepted bids, the part bought by grid companies in other areas 0% / Tohoku Of the volume the grid company bought, bids from other areas 44%・Of the accepted bids, the part bought by grid companies in other areas 0% / Tokyo Of the volume the grid company bought, bids from other areas 0%・Of the accepted bids, the part bought by grid companies in other areas 15% / Chubu Of the volume the grid company bought, bids from other areas 0%・Of the accepted bids, the part bought by grid companies in other areas 34% / Hokuriku Of the volume the grid company bought, bids from other areas 78%・Of the accepted bids, the part bought by grid companies in other areas 6% / Kansai Of the volume the grid company bought, bids from other areas 48%・Of the accepted bids, the part bought by grid companies in other areas 2% / Chugoku Of the volume the grid company bought, bids from other areas 32%・Of the accepted bids, the part bought by grid companies in other areas 19% / Shikoku Of the volume the grid company bought, bids from other areas 0%・Of the accepted bids, the part bought by grid companies in other areas 64% / Kyushu Of the volume the grid company bought, bids from other areas 17%・Of the accepted bids, the part bought by grid companies in other areas 8%</desc>
+<line x1="58.0" y1="372.0" x2="696.0" y2="372.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="376.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="301.0" x2="696.0" y2="301.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="305.5" font-size="12.5" fill="#666666" text-anchor="end">25</text>
+<line x1="58.0" y1="230.0" x2="696.0" y2="230.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="234.5" font-size="12.5" fill="#666666" text-anchor="end">50</text>
+<line x1="58.0" y1="159.0" x2="696.0" y2="159.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="163.5" font-size="12.5" fill="#666666" text-anchor="end">75</text>
+<line x1="58.0" y1="88.0" x2="696.0" y2="88.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="92.5" font-size="12.5" fill="#666666" text-anchor="end">100</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">Share (%)</text>
+<rect x="58.0" y="34.0" width="12" height="12" fill="#1F2A48" rx="2"/>
+<text x="75.0" y="44.0" font-size="12" fill="#1F2A48" text-anchor="start">Of the volume the grid company bought, bids from other areas</text>
+<rect x="58.0" y="53.0" width="12" height="12" fill="#C49A3C" rx="2"/>
+<text x="75.0" y="63.0" font-size="12" fill="#1F2A48" text-anchor="start">Of the accepted bids, the part bought by grid companies in other areas</text>
+<path d="M67.9,372.0 V371.1 Q67.9,370.3 68.8,370.3 H91.1 Q91.9,370.3 91.9,371.1 V372.0 Z" fill="#1F2A48"><title>Hokkaido・Of the volume the grid company bought, bids from other areas: 0%</title></path>
+<path d="M94.9,372.0 V371.1 Q94.9,370.3 95.8,370.3 H118.1 Q118.9,370.3 118.9,371.1 V372.0 Z" fill="#C49A3C"><title>Hokkaido・Of the accepted bids, the part bought by grid companies in other areas: 0%</title></path>
+<path d="M138.8,372.0 V251.2 Q138.8,247.2 142.8,247.2 H158.8 Q162.8,247.2 162.8,251.2 V372.0 Z" fill="#1F2A48"><title>Tohoku・Of the volume the grid company bought, bids from other areas: 44%</title></path>
+<text x="150.8" y="241.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">44%</text>
+<path d="M165.8,372.0 V371.1 Q165.8,370.3 166.7,370.3 H189.0 Q189.8,370.3 189.8,371.1 V372.0 Z" fill="#C49A3C"><title>Tohoku・Of the accepted bids, the part bought by grid companies in other areas: 0%</title></path>
+<path d="M209.7,372.0 V371.1 Q209.7,370.3 210.6,370.3 H232.9 Q233.7,370.3 233.7,371.1 V372.0 Z" fill="#1F2A48"><title>Tokyo・Of the volume the grid company bought, bids from other areas: 0%</title></path>
+<path d="M236.7,372.0 V332.0 Q236.7,328.0 240.7,328.0 H256.7 Q260.7,328.0 260.7,332.0 V372.0 Z" fill="#C49A3C"><title>Tokyo・Of the accepted bids, the part bought by grid companies in other areas: 15%</title></path>
+<text x="248.7" y="322.0" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">15%</text>
+<path d="M280.6,372.0 V371.1 Q280.6,370.3 281.5,370.3 H303.8 Q304.6,370.3 304.6,371.1 V372.0 Z" fill="#1F2A48"><title>Chubu・Of the volume the grid company bought, bids from other areas: 0%</title></path>
+<path d="M307.6,372.0 V279.6 Q307.6,275.6 311.6,275.6 H327.6 Q331.6,275.6 331.6,279.6 V372.0 Z" fill="#C49A3C"><title>Chubu・Of the accepted bids, the part bought by grid companies in other areas: 34%</title></path>
+<text x="319.6" y="269.6" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">34%</text>
+<path d="M351.5,372.0 V154.8 Q351.5,150.8 355.5,150.8 H371.5 Q375.5,150.8 375.5,154.8 V372.0 Z" fill="#1F2A48"><title>Hokuriku・Of the volume the grid company bought, bids from other areas: 78%</title></path>
+<text x="363.5" y="144.8" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">78%</text>
+<path d="M378.5,372.0 V359.0 Q378.5,355.0 382.5,355.0 H398.5 Q402.5,355.0 402.5,359.0 V372.0 Z" fill="#C49A3C"><title>Hokuriku・Of the accepted bids, the part bought by grid companies in other areas: 6%</title></path>
+<path d="M422.4,372.0 V239.5 Q422.4,235.5 426.4,235.5 H442.4 Q446.4,235.5 446.4,239.5 V372.0 Z" fill="#1F2A48"><title>Kansai・Of the volume the grid company bought, bids from other areas: 48%</title></path>
+<text x="434.4" y="229.5" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">48%</text>
+<path d="M449.4,372.0 V368.7 Q449.4,365.5 452.7,365.5 H470.1 Q473.4,365.5 473.4,368.7 V372.0 Z" fill="#C49A3C"><title>Kansai・Of the accepted bids, the part bought by grid companies in other areas: 2%</title></path>
+<path d="M493.3,372.0 V285.2 Q493.3,281.2 497.3,281.2 H513.3 Q517.3,281.2 517.3,285.2 V372.0 Z" fill="#1F2A48"><title>Chugoku・Of the volume the grid company bought, bids from other areas: 32%</title></path>
+<text x="505.3" y="275.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">32%</text>
+<path d="M520.3,372.0 V322.6 Q520.3,318.6 524.3,318.6 H540.3 Q544.3,318.6 544.3,322.6 V372.0 Z" fill="#C49A3C"><title>Chugoku・Of the accepted bids, the part bought by grid companies in other areas: 19%</title></path>
+<text x="532.3" y="312.6" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">19%</text>
+<path d="M564.2,372.0 V371.1 Q564.2,370.3 565.0,370.3 H587.3 Q588.2,370.3 588.2,371.1 V372.0 Z" fill="#1F2A48"><title>Shikoku・Of the volume the grid company bought, bids from other areas: 0%</title></path>
+<path d="M591.2,372.0 V193.7 Q591.2,189.7 595.2,189.7 H611.2 Q615.2,189.7 615.2,193.7 V372.0 Z" fill="#C49A3C"><title>Shikoku・Of the accepted bids, the part bought by grid companies in other areas: 64%</title></path>
+<text x="603.2" y="183.7" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">64%</text>
+<path d="M635.1,372.0 V327.2 Q635.1,323.2 639.1,323.2 H655.1 Q659.1,323.2 659.1,327.2 V372.0 Z" fill="#1F2A48"><title>Kyushu・Of the volume the grid company bought, bids from other areas: 17%</title></path>
+<text x="647.1" y="317.2" font-size="12" fill="#333333" text-anchor="middle" font-weight="700">17%</text>
+<path d="M662.1,372.0 V352.2 Q662.1,348.2 666.1,348.2 H682.1 Q686.1,348.2 686.1,352.2 V372.0 Z" fill="#C49A3C"><title>Kyushu・Of the accepted bids, the part bought by grid companies in other areas: 8%</title></path>
+<text x="93.4" y="391.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Hokkaido</text>
+<text x="164.3" y="391.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Tohoku</text>
+<text x="235.2" y="391.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Tokyo</text>
+<text x="306.1" y="391.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Chubu</text>
+<text x="377.0" y="391.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Hokuriku</text>
+<text x="447.9" y="391.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Kansai</text>
+<text x="518.8" y="391.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Chugoku</text>
+<text x="589.7" y="391.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Shikoku</text>
+<text x="660.6" y="391.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Kyushu</text>
+</svg></div><figcaption>Source: ScienceX's tally of trading results from the Electric Power Reserve Exchange (EPRX) (preliminary). 3–30 November 2026. Hokkaido is a zone that cannot trade Primary with other areas, so both are 0.</figcaption></figure>
+<p>Figure 3 is an example of Stage 3. Of the Primary bought by the grid companies, bids from other areas were 78% in Hokuriku, 48% in Kansai and 44% in Tohoku. Conversely, 64% of Shikoku's and 34% of Chubu's accepted bids were bought by grid companies in other areas.</p>
+
+<p class="c54note">The bid ratio (bids ÷ volume sought) is a result of these 3 stages. For Primary and seats on 3–30 November 2026, the smaller an area's bid ratio, the higher its price. But over the whole period from 14 March 2026, and in other products, this is not the case. The bid ratio alone cannot tell you the price order.</p>
+
+<h2 id="areas">The reasons for the 9 areas, one by one</h2>
+<p>They are listed in the fixed order from Hokkaido to Kyushu. For each area, the reasons are given in the order of the volume sought, the bids, and the price. How certain each reason is is shown by the following 3 labels. Each label applies to the content of its paragraph.</p>
+<p class="k6legend">
+<span class="k6v v-hit">Confirmed</span> Checked directly in the original rules or the data<br>
+<span class="k6v v-half">Likely</span> Supported by the data, but other explanations have not been ruled out (written as “appears to”)<br>
+<span class="k6v v-no">Unknown</span> The decisive data are not published
+</p>
+
+<ul class="k6list k7areas">
+<li id="a-hokkaido">
+<p class="k6h"><b>Hokkaido</b><span class="k7tag">Set by a few large bids</span></p>
+<p><span class="k6lb">Volume sought</span><span class="k6v v-hit">Confirmed</span> Demand is small (3,010 MW, 7th of the 9 areas), and the Primary table is 51 MW. There is no pumped storage under contract, so it buys as the table says. The Tertiary 1 table is 273 MW, the largest of the 9 areas relative to demand. Hokkaido is the area with the most wind of the 9 areas, with wind capacity equal to 46% of demand.</p>
+<p><span class="k6lb">Bids</span><span class="k6v v-half">Likely</span> Primary bids are almost all large non-seat bids (about 3 per slot, about 40 MW each). These appear to be bids from large generators. Small seat bids are about 6 MW, short of the number of seats (18 MW). Bids have been falling since autumn (Tertiary 1 bids: 388 MW in September, 288 MW in October, 215 MW in November). This appears to be because colder weather raised demand and the headroom of running thermal plants (the margin by which output can be raised) shrank. Bids rise on days off (Primary: 109 MW on weekdays, 153 MW on days off).</p>
+<p><span class="k6lb">Price</span><span class="k6v v-hit">Confirmed</span> For Primary and seats, Hokkaido alone is 1 zone. Secondary 1 is bought only within the area. So Hokkaido's price for these 3 products is the pricing of Hokkaido's bids itself. Secondary 2, Tertiary 1 and Combined can also buy Honshu bids, but they hit the ceiling of the interconnector (Hokkaido–Honshu link) capacity (slots where capacity is 0 or used up were 90%).</p>
+</li>
+<li id="a-tohoku">
+<p class="k6h"><b>Tohoku</b><span class="k7tag">Bids priced on the high side (reason unknown)</span></p>
+<p><span class="k6lb">Volume sought</span><span class="k6v v-hit">Confirmed</span> Demand is mid-sized (8,220 MW, 5th), and the Primary table is 136 MW. There is pumped storage under contract (230 MW), and that amount is subtracted from the table (the slots and products subtracted change by day; 29 MW on average for Primary). The average Primary volume sought was 107 MW. There is a lot of wind (capacity equal to 29% of demand, 2nd of the 9 areas), and the Tertiary 1 and Combined tables are large relative to demand. For Tertiary 2, the volume sought is almost 0 (<a class="c54a" href="#tert2">section below</a>).</p>
+<p><span class="k6lb">Bids</span><span class="k6v v-half">Likely</span> Primary bids are roughly half small seat bids (24 per slot, 46 MW) and half non-seat bids (about 4, 53 MW). Seat bids rose from 2.3 MW in March to 45.5 MW in November. Secondary 1 has about 2 large bids per slot (66 MW in total), short of the volume sought (164 MW). The large bids appear to be bids from large generators.</p>
+<p><span class="k6lb">Price</span><span class="k6v v-no">Unknown</span> Bids from power sources in Tohoku are priced on the high side (Primary is ¥4.33). Of the Primary bought by the grid company, 44% was cheap bids from Tokyo's power sources, and the buying-side average was ¥2.94. Interconnector capacity in the direction from Tokyo to Tohoku is hardly ever stopped. Conversely, in the direction from Tohoku to Tokyo, capacity is 0 in about 60% of slots, so Tohoku's bids find it hard to get out. Why Tohoku's bids are priced on the high side is unknown, because the contents of individual bids are not published. What is known goes only as far as the pattern of being high at midday (10:00–16:00) and on days off, the opposite of many other areas.</p>
+</li>
+<li id="a-tokyo">
+<p class="k6h"><b>Tokyo</b><span class="k7tag">Pumped storage under contract, and growing seat bids</span></p>
+<p><span class="k6lb">Volume sought</span><span class="k6v v-hit">Confirmed</span> Demand is the largest (29,760 MW), and the Primary table is 389 MW. The amount of pumped storage under contract (up to 1,200 MW) is subtracted from the table. During that plant's planned outage (2–18 November), the subtraction was small; when the plant returned on 19 November, the Primary volume sought fell from about 289 MW to about 173 MW. The 242 MW in Figure 1 is the average for 3–30 November, smoothing over the first and second halves.</p>
+<p><span class="k6lb">Bids</span><span class="k6v v-hit">Confirmed</span> Primary bids are 70 small seat bids per slot (136 MW) and 17 non-seat bids (347 MW, about 20 MW each). Seat bids rose, on a per-slot average, from 55 MW and 29 bids in March to 136 MW and 70 bids in November, 1.5 times the number of seats (89 MW) (nationwide, bids accepted in seats are all batteries).</p>
+<p><span class="k6lb">Price</span><span class="k6v v-hit">Confirmed</span> Cheap bids alone fill the volume sought, and highly priced bids are not accepted. The price of seats fell from ¥8.57 in September to ¥1.13 in November. The Primary price also fell from ¥4.06 in September to ¥1.91 in November, and of this fall (−¥2.15), −¥1.50 was due to the fall in seats.</p>
+<p><span class="k6lb">Why it fell</span><span class="k6v v-half">Likely</span> It appears that seat bids competing with each other lowered the pricing (the pricing of bids that were not accepted is not published).</p>
+</li>
+<li id="a-chubu">
+<p class="k6h"><b>Chubu</b><span class="k7tag">Many bids, which also sell to other areas</span></p>
+<p><span class="k6lb">Volume sought</span><span class="k6v v-hit">Confirmed</span> Demand is large (14,320 MW, 3rd), and the Primary table is 253 MW. Pumped storage under contract (610 MW) is subtracted only on days it is available, so the volume sought changes by day (the Primary subtraction is 0, 62, 121 or 183 MW depending on the day).</p>
+<p><span class="k6lb">Bids</span><span class="k6v v-half">Likely</span> Primary bids are 62 small seat bids per slot (121 MW) and 11 non-seat bids (180 MW, about 17 MW each). Secondary 1, Secondary 2 and Tertiary 1 mix large bids and small ones. Midday Tertiary 2 bids tended to be large on days when pumped storage pumps at midday (457 MW on average over the 37 days in October–November when it pumped; 226 MW on average over the 21 days when it did not).</p>
+<p><span class="k6lb">Price</span><span class="k6v v-half">Likely</span> Cheap bids fill the volume sought, and the price has not risen to near the price cap. Leftover bids are bought by grid companies in other areas (34% of accepted Primary bids, 64% for Tertiary 1). Where they go appears to be Kansai, Hokuriku, Kyushu and others (an estimate from the amounts of interconnector capacity reserved).</p>
+</li>
+<li id="a-hokuriku">
+<p class="k6h"><b>Hokuriku</b><span class="k7tag">The capability is there, but bids are only about 5% of it</span></p>
+<p><span class="k6lb">Volume sought</span><span class="k6v v-hit">Confirmed</span> Demand is small (2,910 MW, 8th), and the Primary table is 67 MW. There is no pumped storage under contract, so it buys as the table says.</p>
+<p><span class="k6lb">Bids</span><span class="k6v v-half">Likely</span> It is not that there are no generators that could offer. The large generators in Hokuriku are 11 thermal units with 4,570 MW and 8 hydro units (including pumped storage) with 1,120 MW (100 MW or more; registered in HJKS). In the plan of OCCTO (the Organization for Cross-regional Coordination of Transmission Operators), there are 247 MW of capability that can provide Primary, but the bids that came onto the market in November were about 5% of that (Figure 4; up to here is Confirmed). Primary bids are about 2 small seat bids per slot (about 4 MW), and about 1 large non-seat bid every 3 slots. The reasons they do not come out appear to be 3 overlapping factors.</p>
+<ul>
+<li>Running thermal plants turn to the wholesale market. Large Hokuriku bids offered in Secondary 1 (about 50 MW each) were present in 70% of slots where the wholesale price was ¥8–12. In slots where it was ¥20 or more, 30% (14 March to 27 November 2026). In November, when the wholesale price was high, they appeared in only a quarter of slots.</li>
+<li>There are very few batteries (seat bids are about 2 MW each, and Hokuriku's battery output is at most 8 MW).</li>
+<li>Pumped-storage Nagano Unit 1 is stopped for inspection (6 September to 6 December). Coal-fired Nanao-Ota Unit 2 (700 MW) is also stopped until around spring 2027.</li>
+</ul>
+<p>However, there is almost no day-to-day relationship between the amount of generation stopped and the amount of bids. Which generators are bidding is not published.</p>
+<figure class="c50fig" id="fig-a4" style="--fmin:600px"><figcaption class="c50top">Figure 4 Share of capability that came onto the market as bids. Hokuriku was about 5% (Primary, November 2026)</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a4-t a4-d">
+<title id="a4-t">Share of capability that came onto the market as bids. Hokuriku was about 5% (Primary, November 2026)</title>
+<desc id="a4-d">Hokkaido 18.5%（capability 686 MW, bids 127 MW） / Tohoku 15.2%（capability 649 MW, bids 99 MW） / Tokyo 16.3%（capability 2946 MW, bids 480 MW） / Chubu 20.1%（capability 1476 MW, bids 296 MW） / Hokuriku 4.6%（capability 247 MW, bids 11 MW） / Kansai 12.0%（capability 1087 MW, bids 130 MW） / Chugoku 17.6%（capability 768 MW, bids 136 MW） / Shikoku 41.7%（capability 423 MW, bids 176 MW） / Kyushu 29.2%（capability 638 MW, bids 186 MW）</desc>
+<line x1="58.0" y1="334.0" x2="696.0" y2="334.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="338.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="276.0" x2="696.0" y2="276.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="280.5" font-size="12.5" fill="#666666" text-anchor="end">10</text>
+<line x1="58.0" y1="218.0" x2="696.0" y2="218.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="222.5" font-size="12.5" fill="#666666" text-anchor="end">20</text>
+<line x1="58.0" y1="160.0" x2="696.0" y2="160.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="164.5" font-size="12.5" fill="#666666" text-anchor="end">30</text>
+<line x1="58.0" y1="102.0" x2="696.0" y2="102.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="106.5" font-size="12.5" fill="#666666" text-anchor="end">40</text>
+<line x1="58.0" y1="44.0" x2="696.0" y2="44.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="48.5" font-size="12.5" fill="#666666" text-anchor="end">50</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">Share (%)</text>
+<path d="M76.4,334.0 V230.7 Q76.4,226.7 80.4,226.7 H106.4 Q110.4,226.7 110.4,230.7 V334.0 Z" fill="#B9C3DA"><title>Hokkaido: 18.5%（capability 686 MW, bids 127 MW）</title></path>
+<text x="93.4" y="219.7" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">18.5%</text>
+<path d="M147.3,334.0 V249.8 Q147.3,245.8 151.3,245.8 H177.3 Q181.3,245.8 181.3,249.8 V334.0 Z" fill="#B9C3DA"><title>Tohoku: 15.2%（capability 649 MW, bids 99 MW）</title></path>
+<text x="164.3" y="238.8" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">15.2%</text>
+<path d="M218.2,334.0 V243.5 Q218.2,239.5 222.2,239.5 H248.2 Q252.2,239.5 252.2,243.5 V334.0 Z" fill="#B9C3DA"><title>Tokyo: 16.3%（capability 2946 MW, bids 480 MW）</title></path>
+<text x="235.2" y="232.5" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">16.3%</text>
+<path d="M289.1,334.0 V221.4 Q289.1,217.4 293.1,217.4 H319.1 Q323.1,217.4 323.1,221.4 V334.0 Z" fill="#B9C3DA"><title>Chubu: 20.1%（capability 1476 MW, bids 296 MW）</title></path>
+<text x="306.1" y="210.4" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">20.1%</text>
+<path d="M360.0,334.0 V311.3 Q360.0,307.3 364.0,307.3 H390.0 Q394.0,307.3 394.0,311.3 V334.0 Z" fill="#1F2A48"><title>Hokuriku: 4.6%（capability 247 MW, bids 11 MW）</title></path>
+<text x="377.0" y="300.3" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">4.6%</text>
+<path d="M430.9,334.0 V268.4 Q430.9,264.4 434.9,264.4 H460.9 Q464.9,264.4 464.9,268.4 V334.0 Z" fill="#B9C3DA"><title>Kansai: 12.0%（capability 1087 MW, bids 130 MW）</title></path>
+<text x="447.9" y="257.4" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">12.0%</text>
+<path d="M501.8,334.0 V235.9 Q501.8,231.9 505.8,231.9 H531.8 Q535.8,231.9 535.8,235.9 V334.0 Z" fill="#B9C3DA"><title>Chugoku: 17.6%（capability 768 MW, bids 136 MW）</title></path>
+<text x="518.8" y="224.9" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">17.6%</text>
+<path d="M572.7,334.0 V96.1 Q572.7,92.1 576.7,92.1 H602.7 Q606.7,92.1 606.7,96.1 V334.0 Z" fill="#B9C3DA"><title>Shikoku: 41.7%（capability 423 MW, bids 176 MW）</title></path>
+<text x="589.7" y="85.1" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">41.7%</text>
+<path d="M643.6,334.0 V168.6 Q643.6,164.6 647.6,164.6 H673.6 Q677.6,164.6 677.6,168.6 V334.0 Z" fill="#B9C3DA"><title>Kyushu: 29.2%（capability 638 MW, bids 186 MW）</title></path>
+<text x="660.6" y="157.6" font-size="12.5" fill="#333333" text-anchor="middle" font-weight="700">29.2%</text>
+<text x="93.4" y="353.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Hokkaido</text>
+<text x="164.3" y="353.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Tohoku</text>
+<text x="235.2" y="353.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Tokyo</text>
+<text x="306.1" y="353.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Chubu</text>
+<text x="377.0" y="353.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Hokuriku</text>
+<text x="447.9" y="353.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Kansai</text>
+<text x="518.8" y="353.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Chugoku</text>
+<text x="589.7" y="353.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Shikoku</text>
+<text x="660.6" y="353.0" font-size="10.5" fill="#1F2A48" text-anchor="middle">Kyushu</text>
+</svg></div><figcaption>Source: ScienceX's tally of balancing capability in the Organization for Cross-regional Coordination of Transmission Operators (OCCTO) “Plan for securing balancing capacity” (FY2026) and trading results from the Electric Power Reserve Exchange (EPRX) (preliminary). Bids are the per-slot average for November 2026.</figcaption></figure>
+<p>In Figure 4, Shikoku was 42% and Kyushu 29%. Hokuriku's roughly 5% is the lowest of the 9 areas.</p>
+<p><span class="k6lb">Price</span><span class="k6v v-hit">Confirmed</span> Hokuriku is high because only 1–2 bids from Hokuriku's power sources are accepted per slot, and their pricing becomes the price as it is (Primary on 24–30 November was ¥7–9.9 in many slots). Hokuriku's grid company bought 78% of the Primary it bought with cheap bids from other areas, and the buying-side average was ¥3.05 (these appear to be mainly Chubu bids; an estimate from the amounts of interconnector capacity reserved). Slots where the capacity to buy from other areas is stopped are only 3%, so it is not “high because the capacity is small”.</p>
+<p>It is not always high. Over the whole period from 14 March 2026, Hokuriku's Primary was 8th of the 9 areas. Around 12 November, 2 things happened. The pricing of seat bids rose to ¥8–10 (¥3–5 in the first half of November; ¥8–10 has continued since the 13th). The pricing of Hokuriku's large bids also rose (the Secondary 1 price went from an average of ¥3.25 on 25 October–11 November to ¥6.70 on 12–30 November; this did not happen in Chubu, Kansai, Chugoku or Shikoku over the same period). The volume of non-seat bids has been falling since late October, together with the rise in the wholesale price (an average of 11.6 MW on 1–12 November, 5.0 MW on 13–30 November). Of Hokuriku's accepted Primary bids, the share of highly priced seat bids rose from 23% to 34%.</p>
+<p><span class="k6lb">Why it rose in November</span><span class="k6v v-half">Likely</span> The rise in seat prices happened in turn across the western areas (Kansai on 8 November, Hokuriku on the 12th, Chugoku on the 18th, Shikoku on the 20th). Before that, the Primary volume sought in the western zone (Chubu to Kyushu) rose from 638 MW on 1 November to 950 MW on the 5th (because the subtraction for pumped storage under contract became smaller in Chubu and Kansai). It appears that the larger volume sought pushed up the pricing of seat bids in areas with unfilled seats. In Chubu and Kyushu, where seats are filled, it did not rise. Why the pricing of large bids rose only in Hokuriku is unknown (the reasons for changing the pricing are not published, and it does not match the dates of generator outages or returns).</p>
+<p><span class="k6lb">Tertiary 2</span><span class="k6v v-hit">Confirmed</span> For Tertiary 2, the volume sought by Hokuriku's grid company is almost 0, and Hokuriku's bids are bought by grid companies in other areas. Because only a few slots have accepted bids, the price swings widely (¥5.57 for 3–30 November, ¥0.86 for 24–30 November).</p>
+</li>
+<li id="a-kansai">
+<p class="k6h"><b>Kansai</b><span class="k7tag">Pumped storage under contract stopped, so it buys as the table says</span></p>
+<p><span class="k6lb">Volume sought</span><span class="k6v v-hit">Confirmed</span> Demand is large (15,600 MW, 2nd), and the Primary table is 267 MW. Pumped storage under contract (470 MW) is stopped on schedule (from around 4 November to late January 2027), and from 5 November the subtraction became 0. Because it buys as the table says, the volume sought has risen (Secondary 1 from 48.6 MW on 3 November to 228.6 MW from the 5th).</p>
+<p><span class="k6lb">Bids</span><span class="k6v v-half">Likely</span> Primary bids are 26 small seat bids per slot (50 MW) and about 3 non-seat bids (81 MW, about 27 MW each). For Secondary 1, slots with no bids make up 68%. This is not because there are no generators that could offer. Kansai's thermal plants were running at an average of 6,400 MW in November too, and the same Kansai power sources bid 398 MW in Combined and 293 MW in Tertiary 1. Secondary 1 is a product that moves output finely in line with the grid company's signal. It appears that few bids are offered with that function fitted (registration by generator is not published). Secondary 1 bids per 1,000 MW of running thermal are 6 MW, far fewer than in Chubu (99 MW), Kyushu (43 MW) and Chugoku (26 MW).</p>
+<p><span class="k6lb">Price</span><span class="k6v v-half">Likely</span> For Primary, Kansai's bids are priced on the high side, and 48% of the volume bought by the grid company was cheap bids from other areas (the buying-side average was ¥3.17; these appear to be mainly Chubu bids, with Shikoku bids also about 30%; an estimate from the amounts of interconnector capacity reserved). The price of seats was ¥7.18, the highest of the 9 areas. Seat bids (50 MW) fall short of the number of seats (91 MW). For Secondary 1, Secondary 2 and Tertiary 1, the pricing of accepted bids is low, on the cheap side of the 9 areas (Tertiary 1 is ¥0.72, the cheapest).</p>
+<p><span class="k6lb">Tertiary 2 bids</span><span class="k6v v-no">Unknown</span> Tertiary 2 bids fell from 161 MW in June to 56 MW in September, 50 MW in October and 6 MW in November. Even in June, when 3,100 MW of pumped storage was stopped, there were 161 MW, so generator outages do not explain it. Because bids are so few, the price swings widely by day (the average for 3–30 November was ¥11.19; for 24–30 November, ¥0.98).</p>
+</li>
+<li id="a-chugoku">
+<p class="k6h"><b>Chugoku</b><span class="k7tag">The pumped-storage subtraction returned, and it also buys Shikoku's cheap bids</span></p>
+<p><span class="k6lb">Volume sought</span><span class="k6v v-hit">Confirmed</span> Demand is mid-sized (6,350 MW, 6th), and the Primary table is 148 MW. From 10 November, when pumped storage under contract (150 MW) resumed, the subtraction returned (40 MW for Primary, 150 MW for Tertiary 1). In September–October, the pumped storage was stopped and the subtraction was 0.</p>
+<p><span class="k6lb">Bids</span><span class="k6v v-half">Likely</span> Primary bids are 25 small seat bids per slot (48 MW) and about 4 non-seat bids (84 MW, about 22 MW each). Seat bids fall short of the number of seats (74 MW). Non-seat bids, and Tertiary 1 and Combined bids, tended to be fewer on days when the wholesale price was high (a pattern seen over the 37 days from 25 October). This appears to be because generators turn to selling electricity.</p>
+<p><span class="k6lb">Price</span><span class="k6v v-half">Likely</span> Chugoku's grid company bought 32% of the Primary it bought with bids from other areas (these appear to be mainly cheap Shikoku bids; an estimate from the amounts of interconnector capacity reserved). It is an area where the standby price moves in the same direction as the wholesale price (looking at day-on-day differences between weekdays in a period with the same price cap, all 5 of Primary, Secondary 1, Secondary 2, Tertiary 1 and Combined move in the same direction).</p>
+</li>
+<li id="a-shikoku">
+<p class="k6h"><b>Shikoku</b><span class="k7tag">Many large, low-priced bids, which also sell to other areas</span></p>
+<p><span class="k6lb">Volume sought</span><span class="k6v v-hit">Confirmed</span> Demand is the smallest of the 9 areas (2,810 MW), and the Primary table is 43 MW. There is no pumped storage under contract, so it buys as the table says.</p>
+<p><span class="k6lb">Bids</span><span class="k6v v-half">Likely</span> Primary bids are almost all large non-seat bids (about 6 per slot, about 30 MW each, 172 MW in total). Small seat bids are about 2. These appear to be bids from large generators. Shikoku's large power sources are mainly 7 coal-fired units with 3,950 MW (the type of power source by area is not published, so this is an estimate from the shape of the bids). The pattern of bids falling when a generator stops shows most clearly of the 9 areas. On 5–15 October, when Tachibana-wan thermal Unit 2 (1,050 MW) was stopped, Primary bids were 92 MW (177 MW in the 7 days before).</p>
+<p><span class="k6lb">Buyers</span><span class="k6v v-half">Likely</span> Of Shikoku's accepted Primary bids, 64% were bought by grid companies in other areas. The only exit is the interconnector with Chugoku (up to here is Confirmed). In slots where this capacity is 0 or used up, only about 40% of Shikoku's Primary bids are accepted (over 90% in other slots). The buyers beyond that appear to be mainly the grid companies in Chugoku, Kansai and Kyushu (an estimate from the amounts of interconnector capacity reserved; which area bought how much is not published).</p>
+<p><span class="k6lb">Price</span><span class="k6v v-half">Likely</span> The cheapest pricing of Shikoku's accepted Primary bids was ¥0.29 in many slots in November, close to 0. They appear to be bids from power sources whose lost earnings from not being able to sell electricity while on standby are small. Shikoku is an area that always sends electricity out to other areas (an average of 1,680 MW on 3–27 November), which fits with its generators having a large margin. It became cheap from June. On 1 June, Primary bids rose from 71 MW to 178 MW, and since then the level of ¥0.8–1.2 has continued. What changed on this day has not been published. For the reasons why Secondary 1 through Combined are cheap, there are no checked figures, and they remain “Unknown”.</p>
+</li>
+<li id="a-kyushu">
+<p class="k6h"><b>Kyushu</b><span class="k7tag">High in the evening (the reason specific to Kyushu is unknown)</span></p>
+<p><span class="k6lb">Volume sought</span><span class="k6v v-hit">Confirmed</span> Demand is mid-sized (9,850 MW, 4th), and the Primary table is 172 MW. There is no pumped storage under contract, and it buys the whole table volume on the market. It is the area with the most solar of the 9 areas (capacity equal to 131% of demand).</p>
+<p><span class="k6lb">Bids</span><span class="k6v v-hit">Confirmed</span> Primary bids are 40 small seat bids per slot (79 MW) and about 3 non-seat bids (106 MW, about 37 MW each). Seat bids rose from 14.6 MW in March to 83.6 MW in September and 78.3 MW in November, exceeding the number of seats (62 MW). Secondary 1 has about 3 large bids per slot. When a large generator stops, bids fall (on 3–15 July, when Matsuura thermal Unit 1 (1,000 MW) was stopped, Secondary 1 bids fell from 311 MW to 196 MW).</p>
+<p><span class="k6lb">Which products and hours are high</span><span class="k6v v-hit">Confirmed</span> It is not “high in every product”. On 3–30 November, Secondary 1, Secondary 2 and Tertiary 1 were the highest of the 9 areas, and Primary and Combined 2nd. Seats were 8th, on the cheap side, and Tertiary 2 was 5th. It is high from evening into night. Secondary 1 was ¥9.39 at 16:00–20:00 and ¥4.69 at 10:00–16:00. Secondary 1 is a product bought only within the area, and bids priced close to the price cap (¥10) are accepted.</p>
+<figure class="c50fig" id="fig-a5" style="--fmin:600px"><figcaption class="c50top">Figure 5 Kyushu's Secondary 1 price was highest in the evening (16:00–20:00) (3–30 November 2026)</figcaption><p class="c50hint">← Scroll sideways →</p><div class="c50scroll"><svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a5-t a5-d">
+<title id="a5-t">Kyushu's Secondary 1 price was highest in the evening (16:00–20:00) (3–30 November 2026)</title>
+<desc id="a5-d">0:00–6:00 7.19 / 6:00–10:00 6.66 / 10:00–16:00 4.69 / 16:00–20:00 9.39 / 20:00–24:00 8.62</desc>
+<line x1="58.0" y1="334.0" x2="696.0" y2="334.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="338.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="281.3" x2="696.0" y2="281.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="285.8" font-size="12.5" fill="#666666" text-anchor="end">2</text>
+<line x1="58.0" y1="228.5" x2="696.0" y2="228.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="233.0" font-size="12.5" fill="#666666" text-anchor="end">4</text>
+<line x1="58.0" y1="175.8" x2="696.0" y2="175.8" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="180.3" font-size="12.5" fill="#666666" text-anchor="end">6</text>
+<line x1="58.0" y1="123.1" x2="696.0" y2="123.1" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="127.6" font-size="12.5" fill="#666666" text-anchor="end">8</text>
+<line x1="58.0" y1="70.4" x2="696.0" y2="70.4" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="74.9" font-size="12.5" fill="#666666" text-anchor="end">10</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">¥/kW per 30 min</text>
+<line x1="58.0" y1="70.4" x2="696.0" y2="70.4" stroke="#B03A2E" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="692.0" y="64.4" font-size="12" fill="#B03A2E" text-anchor="end">Price cap ¥10</text>
+<path d="M93.8,334.0 V148.4 Q93.8,144.4 97.8,144.4 H145.8 Q149.8,144.4 149.8,148.4 V334.0 Z" fill="#B9C3DA"><title>0:00–6:00: 7.19</title></path>
+<text x="121.8" y="137.4" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">7.19</text>
+<text x="121.8" y="353.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">0:00–6:00</text>
+<path d="M221.4,334.0 V162.4 Q221.4,158.4 225.4,158.4 H273.4 Q277.4,158.4 277.4,162.4 V334.0 Z" fill="#B9C3DA"><title>6:00–10:00: 6.66</title></path>
+<text x="249.4" y="151.4" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">6.66</text>
+<text x="249.4" y="353.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">6:00–10:00</text>
+<path d="M349.0,334.0 V214.4 Q349.0,210.4 353.0,210.4 H401.0 Q405.0,210.4 405.0,214.4 V334.0 Z" fill="#B9C3DA"><title>10:00–16:00: 4.69</title></path>
+<text x="377.0" y="203.4" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">4.69</text>
+<text x="377.0" y="353.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">10:00–16:00</text>
+<path d="M476.6,334.0 V90.4 Q476.6,86.4 480.6,86.4 H528.6 Q532.6,86.4 532.6,90.4 V334.0 Z" fill="#1F2A48"><title>16:00–20:00: 9.39</title></path>
+<text x="504.6" y="105.4" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="700">9.39</text>
+<text x="504.6" y="353.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">16:00–20:00</text>
+<path d="M604.2,334.0 V110.7 Q604.2,106.7 608.2,106.7 H656.2 Q660.2,106.7 660.2,110.7 V334.0 Z" fill="#B9C3DA"><title>20:00–24:00: 8.62</title></path>
+<text x="632.2" y="99.7" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">8.62</text>
+<text x="632.2" y="353.0" font-size="11.5" fill="#1F2A48" text-anchor="middle">20:00–24:00</text>
+</svg></div><figcaption>Source: ScienceX's tally of trading results from the Electric Power Reserve Exchange (EPRX) (preliminary). Average by time band of the price at which bids from power sources in Kyushu were accepted.</figcaption></figure>
+<p><span class="k6lb">Why it is high in the evening</span><span class="k6v v-half">Likely</span> This appears to be because the wholesale price is also high in the evening (16:00–20:00 on 3–27 November averaged ¥34/kWh), and generators turn to selling electricity. Even after the price cap was lowered from ¥15 to ¥10 in September, Kyushu's Secondary 1 rose: ¥4.6 in August, ¥6.5 in October, ¥6.8 in November. Of evening (16:00–20:00) slots, those in which every accepted bid was ¥9.95 or more rose from 10% in September to about 50% in October and November. It appears that hydro and pumped-storage bids joined at high prices from October (a reading from national figures; in government materials too, the national price of hydro bids rose from ¥1.75 in September to ¥3.21 in October).</p>
+<p><span class="k6lb">Why only Kyushu</span><span class="k6v v-no">Unknown</span> The evening wholesale price is almost the same in Chugoku and Kansai too. <strong>Why only Kyushu's bids are close to the price cap is unknown</strong> (because the contents of individual bids are not published).</p>
+<p><span class="k6lb">Other products</span><span class="k6v v-hit">Confirmed</span> For Tertiary 1 and Combined, about 40% of the volume bought by the grid company was bought with cheap bids from other areas (buying-side average ¥3.5–3.9; bids from Kyushu's power sources ¥4.9–5.8). Slots where interconnector capacity is 0 or used up are about 10%, so capacity alone cannot explain it. Seats are on the cheap side, because seat bids grew to more than 5 times their March level and bids are accepted from the cheapest.</p>
+</li>
+</ul>
+
+<!-- scix-guide: 立場別の導線と用語集（2026-11-30） -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0 0 8px">To see the projects on sale now, open <a target="_top" href="https://dealroom.scix.co.jp/en" style="color:#1F2A48;font-weight:600">Chikudensho Market</a>, our marketplace for grid-scale BESS projects (browsing needs no registration). It shows the project name, prefecture and city, size, grid procedure stage and photos; prices and documents are available after free registration. How a purchase runs, step by step, is in <a target="_top" href="/en/column-transfer" style="color:#1F2A48;font-weight:600">buying a project</a>.</p>
+  <p style="margin:0;font-size:13px;color:#555555">Terms used here: <a target="_top" href="/en/glossary#term-balancing-market" style="color:#1F2A48">Balancing Market</a> · <a target="_top" href="/en/glossary#term-primary-reserve" style="color:#1F2A48">Primary Reserve</a> · <a target="_top" href="/en/glossary#term-composite-product" style="color:#1F2A48">Composite product</a> · <a target="_top" href="/en/glossary#term-jepx" style="color:#1F2A48">JEPX</a> / <a target="_top" href="/en/glossary" style="color:#1F2A48">glossary</a></p>
+  <p style="margin:8px 0 0;font-size:13px;color:#555555">Market numbers: <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">Battery Storage Market Data</a> · <a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600">Battery Storage Market Notes</a></p>
+</aside>
+
+<h2 id="tert2">Why Tertiary 2 moves differently</h2>
+<p>The order for Tertiary 2 differs from the other products. In Tohoku and Hokuriku, the grid companies' volume sought is almost 0. Hokkaido and Chubu have days when the price spikes. The reason is that the rules for the volume sought are different.</p>
+<p>Tertiary 2 is a product that covers how far the previous day's solar and wind forecast could miss. For each band of forecast size, there are 2 tables (a table covering ordinary misses and a table covering large misses). What is bought is the smaller of “the ordinary table” and “the large table multiplied by the reduction factor”. In slots where the power supply margin for the day after next (the cross-regional reserve margin) is below 10%, a separate table that estimates the volume needed as smaller is used. So the volume sought is set not by the size of demand, but by the amount of solar and wind, that day's forecast, and the reduction factor.</p>
+<ul class="k6none">
+<li><b>In Tohoku, the reduction factor makes the volume sought almost 0 <span class="k6v v-hit">Confirmed</span></b>The table itself is not 0 (the table covering ordinary misses averages 146 MW across midday, 9:00–15:00, and the forecast bands). In November, the reduction factor applied to the table covering large misses was very small, 0.003 on the midday (9:00–15:00) average (0.267 in October), and the volume sought became almost 0. The reduction factor is a factor set from the volume of cheap bids in the previous month (ScienceX has not been able to check the original document on how it is set).</li>
+<li><b>In Hokuriku, the table itself is small <span class="k6v v-hit">Confirmed</span></b>It has the least solar capacity of the 9 areas, and its Tertiary 2 table is small (6.5 MW on the average across midday, 9:00–15:00, and the forecast bands). The reduction factor (0.161 on the midday, 9:00–15:00, average in November) is applied to it, and since May the volume sought has stayed at 0.2–2.3 MW.</li>
+<li><b>Kyushu buys only at midday <span class="k6v v-hit">Confirmed</span></b>Kyushu's Tertiary 2 volume sought was 199 MW at 10:00–16:00 and 0.4 MW at 16:00–20:00. Because it does not buy in the high-priced evening hours, Tertiary 2 does not get as high as the other products.</li>
+</ul>
+<p class="c54note">In areas where the volume sought is almost 0 (Tohoku, Hokuriku), the Tertiary 2 price is not the price paid by that area's grid company. It is the price of that area's bids bought by grid companies in other areas. Of the Tertiary 2 bids accepted nationwide, 73% were thermal and 25% hydro and pumped storage.</p>
+
+<h2 id="spikes">Examples of spike days (Tertiary 2, November 2026)</h2>
+<p>For Tertiary 2, the volume sought changes widely with that day's forecast, and the bids also change with the weather. So days occur when the price spikes. Here are 3 examples from November, with the reasons and how certain they are. Prices are the daily average for that day.</p>
+<ul class="k6list">
+<li class="v-half" id="s1">
+<p class="k6h"><b>Hokkaido　24 November (¥39.84) and 27 November (¥35.24)</b><span class="k6v v-half">Likely</span></p>
+<p class="k6flow"><span>Bids at 50–60% of a usual weekday</span><i>→</i><span>Slots falling short of the volume sought</span><i>→</i><span>Bids in the ¥40s–50s accepted</span></p>
+<p>Of the 49 slots with accepted bids, in 29 the bids fell short of the volume sought. Of the few bids there were, those in the ¥40s–50s (highest ¥52.93) were accepted. Hokkaido's bids averaged 28 MW per slot on the 24th and 25 MW on the 27th, 50–60% of the November weekday average (47 MW) (up to here is Confirmed).</p>
+<p>The background to the low bids appears to be overlapping reduced output and outages at generators. Oil-fired Shiriuchi Units 1 and 2 and Tomakomai Kyodo thermal Unit 3 had lowered output because of fuel constraints (all 3 were lowered together from the night of 14 November to the 29th). Pumped-storage Kyogoku Unit 1 has also been stopped for inspection from 3 March to 18 December. On top of that came pumped-storage outages on the day (Niikappu Unit 2 on the 24th; Niikappu Units 1 and 2 and Kyogoku Unit 2 on the 27th).</p>
+<p>However, this alone does not explain it. On Sunday the 29th, the price was ¥1.29 even as the fuel constraints continued. On the 30th, it was ¥1.96 despite the same pumped-storage outages. Which factor was decisive cannot be stated definitively. At night, the capacity to buy from Honshu is almost 0, and the price is set by only the few bids in Hokkaido (this part is Confirmed).</p>
+</li>
+<li class="v-half" id="s2">
+<p class="k6h"><b>Chubu　28 November (¥41.44)</b><span class="k6v v-half">Likely</span></p>
+<p class="k6flow"><span>Midday bids from about 1,000 MW to about 60 MW</span><i>→</i><span>Short of the volume sought</span><i>→</i><span>Bids of ¥35–80 accepted</span></p>
+<p>Bids at 11:00–15:00 fell from a per-slot average of about 1,000 MW at the same hours the day before to about 60 MW. Only small bids remained, falling short of the volume sought (82–261 MW), and all the bids of ¥35–80 were accepted. Interconnector capacity to buy from other areas was also 0 (up to here is Confirmed).</p>
+<p>The best-fitting reason for the fall in bids is the weather. On the 28th, Nagoya had rain and 2.6 hours of sunshine. It appears that on days of rain or cloud, when solar power is not in surplus, pumped storage does not pump at midday, so no bids from stopping pumping come out. On the other November days with few midday bids (the 2nd, 9th, 10th and 15th), sunshine was 0–2.3 hours and pumped storage did not pump at midday. Generator outages do not explain it. The actual pumped-storage operation on the 28th has not yet been published, so it has not been confirmed.</p>
+<p class="c54note">Chubu's price on 24 November (¥10.16) is not the price paid by Chubu's grid company. On that day, Chubu's grid company did not buy Tertiary 2; it is the price at which 7 MW from Chubu's power sources was accepted by Hokkaido's grid company in the ¥10 range (Confirmed).</p>
+</li>
+<li class="v-hit" id="s3">
+<p class="k6h"><b>Tokyo　29 November (¥4.18)</b><span class="k6v v-hit">Confirmed</span></p>
+<p class="k6flow"><span>Midday volume sought up to 1,321 MW</span><i>→</i><span>Slots where bids fall short</span><i>→</i><span>Bids up to ¥97 accepted</span></p>
+<p>The volume sought at 9:00–15:00 jumped to a maximum of 1,321 MW (maximum 287 MW the day before). The volume of bids did not change much from the day before. Slots that fell short of the volume sought appeared, and in those slots bids up to ¥97 at most were accepted. The daily average was ¥4.18 (the other days of 24–30 November were ¥0.39–1.33).</p>
+<p>This volume sought is the same as the value in the Tertiary 2 table for the band where the solar forecast is “80–90%”. It appears the previous day's forecast was in that band (this reading is “Likely”).</p>
+</li>
+</ul>
+
+<h2 id="unknown">What is still unknown, and the data that would settle it</h2>
+<p>Here are the things we could not confirm with published data, together with the data that would settle them. If the data are published, we will check again.</p>
+<ul class="k6none">
+<li><b>Why only Kyushu's bids come in close to the price cap in the evening</b>The evening wholesale price is almost the same in Chugoku and Kansai. The deciding data are bidders' costs and the type of power source by area (neither is published).</li>
+<li><b>What changed in Shikoku on 1 June</b>Primary bids rose overnight from 71 MW to 178 MW. The table, interconnector capacity, generator returns and the price cap did not change. The deciding data are changes in the registration of bidders (not published).</li>
+<li><b>Why Tohoku's bids are priced on the high side</b>It is the pattern of being high at midday and on days off, the opposite of many other areas. The deciding data are the contents of individual bids (not published).</li>
+<li><b>Why Kansai's Tertiary 2 bids fell</b>They went from 161 MW in June to 6 MW in November. The deciding data are bids by generator and pumped-storage operation (bids by generator are not published).</li>
+<li><b>The weight of each reason why power sources in Hokuriku that could bid do not</b>Which of competition with wholesale, the scarcity of batteries and outages is the main one has not been separated. The deciding data are bids by generator (not published).</li>
+<li><b>The actual operation of generators and pumped storage in Hokkaido on 24 and 27 November and in Chubu on 28 November</b>Supply and demand results for those days have not yet been published. Once they are, we will fetch them again and check.</li>
+</ul>
+
+<h2 id="where">Where to see this in the market reports</h2>
+<p>This page has covered the “mechanism” side, which changes little. Current figures and today's reasons are in the market reports.</p>
+<ul>
+<li><b>Current prices for the 9 areas side by side</b> → the “<a class="c54a" target="_top" href="/en/research/flash#grid">Areas side by side</a>” chart on the daily page “Daily Outlook” (by product, in the same order from Hokkaido to Kyushu)</li>
+<li><b>Today's reasons by area</b> → “<a class="c54a" target="_top" href="/en/research/flash#why">Why high, why low</a>” on the same page (last 7 days, 9 areas × 7 products). The “if this happens, it moves like this” labels are also there (when pumped storage stops, that area's volume sought rises, and so on)</li>
+<li><b>Power plant outages, weather and the wide-area reserve margin</b> → “<a class="c54a" target="_top" href="/en/research/flash#drivers">inputs to the outlook</a>” on the same page</li>
+<li><b>The monthly summary and this month's outlook</b> → the monthly “<a class="c54a" target="_top" href="/en/research">Battery Storage Market Notes</a>” (on the 1st of every month; from the December 2026 issue, it also has a section on “how this month will go”)</li>
+</ul>
+<p class="c54go"><b>Elsewhere in the series</b> → The rules for the volume sought and seats are covered in detail in “<a class="c54a" target="_top" href="/en/column-balancing-stats-quantity#area">The volume sought and seats</a>”, guides to bid pricing and the price cap in “<a class="c54a" target="_top" href="/en/column-balancing-stats-bids">Bids and prices</a>”, and the paths by which nuclear outages and the weather reached the market in “<a class="c54a" target="_top" href="/en/column-balancing-stats-connections">Surprising connections</a>”.</p>
+<p>Projects currently for sale in each area can be browsed on <a class="c54a" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="body" data-cta-target="market">Chikudensho Market</a>, our marketplace for grid-scale BESS projects (the list is open without registration).</p>
+
+<h2 id="sources">Sources</h2>
+<ul class="source-list">
+<li>Electric Power Reserve Exchange (EPRX) trading results (preliminary trading results and preliminary results by power source type; delivery 14 March to 30 November 2026), tallied by ScienceX <a href="https://www.eprx.or.jp/information/results.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/results.php</a></li>
+<li>Electric Power Reserve Exchange (EPRX) “Required balancing capacity” (the requirement table, including the Tertiary 2 table and reduction factors; the version of 29 October 2026 and others) <a href="https://www.eprx.or.jp/information/requirements_table.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/requirements_table.php</a></li>
+<li>Electric Power Reserve Exchange (EPRX) amounts of interconnector capacity reserved (to 28 November 2026), and Trading Rules Article 32 (the scope of cross-area trading for each product)</li>
+<li>Organization for Cross-regional Coordination of Transmission Operators (OCCTO), Balancing Market Study Subcommittee, the 57th meeting Material 2 and the 58th meeting Material 4 (rules for the table and for the Tertiary 2 volume sought), and the 62nd meeting Material 4 <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf</a></li>
+<li>Organization for Cross-regional Coordination of Transmission Operators (OCCTO) “Plan for securing balancing capacity” (FY2026; balancing capability by area), and the FY2026 Supply Plan (solar and wind capacity, as of 31 March 2026)</li>
+<li>Organization for Cross-regional Coordination of Transmission Operators (OCCTO) “Cross-regional reserve margin” (plan for the day after next) <a href="https://web-kohyo.occto.or.jp/kks-web-public/" target="_blank" rel="noopener">https://web-kohyo.occto.or.jp/kks-web-public/</a></li>
+<li>JEPX power generation information system (HJKS) registrations and information on outages and output reductions (generators of 100 MW or more; to 27 November 2026) <a href="https://hjks.jepx.or.jp/" target="_blank" rel="noopener">https://hjks.jepx.or.jp/</a></li>
+<li>Notices from the general transmission and distribution companies (revisions to the volume sought following negotiated contracts for pumped storage), and area supply and demand results (output of demand, thermal, pumped storage and batteries), tallied by ScienceX</li>
+<li>Japan Electric Power Exchange (JEPX) spot market results (the wholesale price; to 27 November 2026) <a href="https://www.jepx.jp/electricpower/market-data/spot/" target="_blank" rel="noopener">https://www.jepx.jp/electricpower/market-data/spot/</a></li>
+<li>Agency for Natural Resources and Energy, Stable Power Supply Working Group, the 8th meeting Material 6 (24 November 2026; the national price of hydro bids) <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li>
+<li>Japan Meteorological Agency “Past weather data” (precipitation and sunshine hours in Nagoya)</li>
+</ul>
+<p class="c54note">The type of power source by area and the contents of individual bids are not published. Where we read from the shape of the bids (the number of bids and the size of each), we wrote “appears to”. Large generators are those registered in HJKS (100 MW or more).</p>
+<!-- scix-faq:begin -->
+<section class="scix-faq" data-scix-faq id="faq">
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3 class="faq-q">Why do prices in Japan's balancing market differ by area?</h3><p class="faq-a">The differences arise at 3 stages. The first is the volume sought, set by the size of the area's demand, the amount of solar and wind, and the subtraction for pumped storage that the grid company holds under contract. The second is the bids, set by the power sources in that area (large generators, pumped storage, batteries), competition with the wholesale market, and generator outages. The third is how the price is set: there are products set only by bids within the area (Secondary Reserve 1), and products that can also buy cheap bids from other areas within the interconnector capacity. An area's price in the market reports is the price at which bids from power sources in that area were accepted, not the price paid by that area's grid company.</p></div>
+<div class="faq-item"><h3 class="faq-q">Why is the price in Hokuriku high?</h3><p class="faq-a">In the example of 3–30 November 2026, it is because only about 2 bids per slot came onto the market from power sources in Hokuriku, and their pricing became Hokuriku's price as it was. It is not that there are no generators that could offer. In OCCTO's plan, Hokuriku has 247 MW of Primary Reserve capability, but what came out as bids in November was about 5% of that. The reasons they do not come out appear to be that running thermal plants turn to the wholesale market, that there are very few batteries, and that outages of pumped storage and coal-fired plants overlap. Hokuriku's grid company bought about 80% of the volume it bought with cheap bids from other areas (3–30 November). Note that over the whole period from 14 March 2026, Hokuriku's Primary Reserve was 8th of the 9 areas, on the cheap side.</p></div>
+<div class="faq-item"><h3 class="faq-q">Why is the price in Shikoku low?</h3><p class="faq-a">Shikoku's Primary Reserve bids are mainly large bids of about 30 MW each, and are low-priced (the cheapest pricing of accepted bids was ¥0.29 in many slots in November 2026). They appear to be bids from power sources whose lost earnings from not being able to sell electricity while on standby are small. The volume Shikoku's grid company buys is small, so about 60% of the accepted bids went through the interconnector with Chugoku and were bought by grid companies in other areas (3–30 November). It became cheap from June 2026, and what changed on 1 June has not been published.</p></div>
+</section>
+<!-- scix-faq:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">The big picture on this topic: <a target="_top" href="/en/guide-balancing-market" style="color:#1F2A48;font-weight:700">EPRX and Japan's Balancing Market: A Guide →</a></p>
+<!-- scix-cluster:end -->
+<div class="author-box">
+  <div class="ab-label">Supervised by</div>
+  <div><span class="ab-name"><a href="/en/company" target="_top" rel="author">Shinya Nakashima, Ph.D. (Eng.)</a></span> — Representative Director, Science X Inc.</div>
+  <p style="margin:6px 0 0">Works on the development, sale and technical due diligence of grid-scale battery storage plants in Japan. This column is written and supervised on the basis of that hands-on transaction and due-diligence practice. This English edition is a translation of the Japanese original; where the wording of the guideline matters, the Japanese primary sources govern.</p>
+</div>
+<!-- scix-series-foot:begin -->
+<nav class="c50series c50series-foot" style="margin-top:32px" aria-label="COLUMN 54"><span class="lb">A seven-part series</span><a target="_top" href="/en/column-balancing-stats">COLUMN 54 Entry</a><a target="_top" href="/en/column-balancing-stats-quantity">54-2 Volume and seats</a><a target="_top" href="/en/column-balancing-stats-bids">54-3 Bids and prices</a><a target="_top" href="/en/column-balancing-stats-daily">54-4 Day to day</a><a target="_top" href="/en/column-balancing-stats-abroad">54-5 Prior overseas research</a><a target="_top" href="/en/column-balancing-stats-connections">54-6 Surprising connections</a><span class="cur">54-7 Why prices differ by area</span></nav>
+<!-- scix-series-foot:end -->
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝蓄電所マーケット、副＝市場レポートの速報（それぞれ行き先の中身を明記） -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">Once you can read the numbers, look at the projects on sale now</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">Chikudensho Market, our marketplace for grid-scale BESS projects, shows the project name, prefecture and city, size, grid procedure stage and photos without registration. We list only projects that already have a connection study response.</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://dealroom.scix.co.jp/en" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">See projects on Chikudensho Market →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">Opens the project list on Chikudensho Market (English screens). Browsing needs no registration; prices and documents are available after free registration.</p>
+  </div>
+
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px solid #C49A3C;padding-bottom:2px">For the daily numbers, go to the Daily Outlook of our market reports →</a>
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:10px 0 0">Day-by-day figures for the balancing market and wholesale electricity, from the 1st of the month, updated every morning. The monthly summary is in Battery Storage Market Notes (the monthly report).</p>
+  </div>
+</div>
+
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">Where to go next</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Projects for sale on Chikudensho Market<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">No registration to browse →</span></a><a target="_top" href="/en/contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Selling a project? Contact us<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">We buy it or introduce a buyer →</span></a><a target="_top" href="/en/research/data" data-cta="end" data-cta-target="site-en/report/data" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Battery Storage Market Data<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">JEPX and capacity prices →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained for Wix HTML embed -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+<div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans JP',sans-serif">
+  <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">Related reading</div>
+  <a target="_top" href="/en/column-balancing-stats" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Why Japan's Balancing Market Prices Move: Overseas Models Don't Transfer As-Is →</a>
+  <a target="_top" href="/en/column-balancing-stats-quantity" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Japan's Balancing Market: Volume Sought and Seats by Area →</a>
+  <a target="_top" href="/en/column-balancing-stats-bids" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Bids in Japan's Balancing Market: Cap ¥19.51→¥15→¥10 →</a>
+  <a target="_top" href="/en/column-balancing-stats-daily" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Balancing Market Day to Day: How to Read Our Reports →</a>
+  <a target="_top" href="/en/column-balancing-stats-abroad" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Prior Overseas Research vs Japan's Balancing Market: 0 of 11 Held →</a>
+  <a target="_top" href="/en/column-balancing-stats-connections" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Surprising Links in Japan's Balancing Market: Nuclear Outage, Clouds, Holidays →</a>
+</div>
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/en" class="scix-footer-logo" aria-label="ScienceX Home">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX — Science X Inc."
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.</div>
+        8-2 Nihonbashi Koamicho, Chuo-ku, Tokyo 103-0016, Japan<br>
+        BIZMARKS Nihonbashi Kayabacho<br>
+        TEL: <a href="tel:+81366913484">+81-3-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
+        <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
+        <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
+        <a href="/en/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Glossary</a>
+        <a href="/en/market-entry-guide" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Entry Guide</a>
+        <a href="/en/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Company</a>
+        <a href="/en/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Contact</a>
+        <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>

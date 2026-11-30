@@ -44,6 +44,11 @@
   "判定は、当たり2（どちらも日本側の予想）・半分5・当たらない3・試せない1。上限価格が同じ期間の中だけで比べると、上限が15円だった期間には、4つの型で、働く力の向きは海外と同じでした。大きさは合いません。",
   "日本は、通った札に自分の値段で払い、大手の札の値段に目安があり、買い手は送配電で、市場の外にも手当ての道があります。海外の例を、そのまま日本に当てはめる事はできません。"
  ],
+ "column-balancing-stats-areas.html": [
+  "管区の値段の違いは、3つの段で生まれます。買う量（表と、契約の揚水の差し引き）、売りの札（その管区に在る電源と、卸の市場との取り合い・停止）、値段（商品の決まりと連系線の枠）です。",
+  "市場レポートに出る管区の値段は、その管区に在る電源の札が通った値段です。2026年11月3日〜30日の北陸の一次は、札が1コマ2本ほどで、その値付けがそのまま出ました。四国は、通った札の6割ほどが、ほかの管区の送配電に買われました。",
+  "並びは、月で替わります。北陸の一次は、2026年3月14日からの通しでは安い側でした。九州の札だけが上限価格に近い訳、東北の札の値付けが高めな訳などは、まだ分かっていません。"
+ ],
  "column-balancing-stats-bids.html": [
   "売り手は2種類で、大手の火力の札の目安は「卸で売れたはずの儲け＋0.33円＋手数料」。一次の火力の札は1.9〜3.3円のままでした。",
   "一次・二次①・複合の上限価格は19.51円から15円（2026年3月14日）、10円（9月1日）へ下がり、席の蓄電池の値段は4月の12.25円から10月の2.69円になりました。",
@@ -384,6 +389,11 @@
   "The verdicts: 2 held (both Japan-side predictions), 5 partly, 3 did not hold, 1 could not be tested. Comparing only within periods with the same price cap, in the period when the cap was ¥15, in four patterns the direction of the forces at work was the same as abroad. The size does not match.",
   "Japan pays each accepted bid at its own price, large bidders' bid prices have a guide, and the buyers are the grid companies, who also have ways to secure standby outside the market. Overseas examples cannot be applied to Japan as they are."
  ],
+ "en/column-balancing-stats-areas.html": [
+  "Price differences between areas arise at 3 stages: the volume sought (the requirement table, minus pumped storage under contract), the bids (the power sources in that area, competition with the wholesale market, and outages), and the price (the product rules and interconnector capacity).",
+  "An area's price in the market reports is the price at which bids from power sources in that area were accepted. For Primary Reserve in Hokuriku on 3–30 November 2026, there were about 2 bids per slot, and their prices came through as they were. In Shikoku, about 60% of the accepted bids were bought by grid companies in other areas.",
+  "The order changes from month to month. Over the whole period from 14 March 2026, Hokuriku's Primary Reserve was on the cheap side. Why only Kyushu's bids are close to the price cap, why Tohoku's bids are priced on the high side, and other points are still unknown."
+ ],
  "en/column-balancing-stats-bids.html": [
   "There are two kinds of bidders. For large thermal plants, the guide price of a bid is “the profit it could have made selling wholesale + ¥0.33 + fees”, and thermal bids for Primary Reserve stayed at ¥1.9–3.3.",
   "The price cap for Primary Reserve, Secondary Reserve 1 and the combined product came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September), and the battery price in the seats went from ¥12.25 in April to ¥2.69 in October.",
@@ -673,6 +683,11 @@
   "把海外研究与公开资料中已知的11个模式，拿来与日本的公开数据（2024年4月〜2026年11月27日）对照。海外的模式原样在日本成立的例子，一个也没有。",
   "判定为命中2（都是日本侧的预测）・部分命中5・未命中3・无法检验1。只在上限价格相同的期间内比较，在上限为15日元的期间，有4个模式中起作用的力的方向与海外相同。大小并不吻合。",
   "日本对中标的报价按各自的价格支付，大型卖方的报价有参考值，买方是输配电企业，在市场之外也有确保的途径。不能把海外的例子原样套用到日本。"
+ ],
+ "zh-column-balancing-stats-areas.html": [
+  "分区价格的差异，产生于3个环节。采购量（所需量的表，以及签约抽水蓄能的扣除）、卖方报价（该分区内的电源，以及与批发市场的争夺・停运）、价格（产品的规则与联络线的额度）。",
+  "市场报告中的分区价格，是位于该分区的电源的报价中标的价格。2026年11月3日〜30日北陆的一次调频，每个时段的报价只有2笔左右，其定价直接成了价格。四国中标的报价，约6成被其他分区的输配电企业买走。",
+  "排列随月份而变。北陆的一次调频，从2026年3月14日起整体来看处于便宜的一侧。只有九州的报价接近上限价格的原因、东北的报价定价偏高的原因等，目前还不清楚。"
  ],
  "zh-column-balancing-stats-bids.html": [
   "卖方有2种。大型火电的报价参考为“在批发市场本可赚到的利润＋0.33日元＋手续费”。一次调频的火电报价一直在1.9〜3.3日元。",
