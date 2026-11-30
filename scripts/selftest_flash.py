@@ -876,7 +876,7 @@ def area_why_tests(d):
             blk = o[o.index('class="fl-wc" data-code="1-0"'):]
             blk = blk[:blk.index("</ol>")]
             names = re.findall(r'<li class="fl-wr[^"]*" data-area="([a-z]+)"', blk)
-            assert names == ["hokuriku", "kansai", "hokkaido", "kyushu", "chugoku", "tohoku", "chubu", "tokyo", "shikoku"], names   # 値段の高い順
+            assert names == ["hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu"], names   # 決まった順（北海道→九州・値段で並べ替えない）
             assert '<div class="fl-wc" data-code="3-2" hidden>' in o, "ほかの商品は隠して置き、選び口で替える"
             txt = htmllib.unescape(re.sub(r"<[^>]+>", " ", o))
             if J:
@@ -963,7 +963,7 @@ def area_why_cap_tests(d):
                 assert k in txt, k
             assert "取引の枠ごとに" not in blk and "札が16MWだった" in blk         # 30分と分かる日は30分・北陸は比べの月が無いので日の文は残す
             assert "8月は4.15円" in blk
-            assert kinds.get("chubu") == "高い札は通らない" and kinds.get("chugoku") == "高い札は通らない", kinds
+            assert kinds.get("chubu") == "上限近くは通らない" and kinds.get("chugoku") == "上限近くは通らない", kinds
             assert kinds.get("hokuriku") == "札がごく少ない" and kinds.get("tokyo") == "安い札から通る", kinds    # ほかの型の札は今のまま
             assert kinds.get("kyushu", "") == "" and kinds.get("hokkaido", "") == "", kinds                     # 間（5%超〜30%未満）は札なし
             # 文の順: 型の文 → 上限の文 → 3か月前の比べ
@@ -976,7 +976,7 @@ def area_why_cap_tests(d):
                       "Bids near the price cap almost never cleared (1% of slots).", "about 2 bids per 30-minute slot", "Even within one area, the average shifts",
                       "tertiary reserve 2 has no cap."):
                 assert k in txt, k
-            assert "High bids don" in blk
+            assert "Near-cap bids don" in blk
         b32 = o[o.index('class="fl-wc" data-code="3-2"'):]
         assert "上限" not in b32[:b32.index("</ol>")] and "price cap" not in b32[:b32.index("</ol>")], "上限の無い商品に上限の文"
     c = b.why_csv(y, "ja").decode("utf-8")
@@ -993,11 +993,11 @@ def area_why_cap_tests(d):
     W2["by_code"]["1-0"]["九州"]["w7"]["cap_hit"] = 0.37
     assert b.why_today(W2, "九州", "ja") == "九州は、直近7日に上限（10円）の近くの札がコマの37%で通りました。", b.why_today(W2, "九州", "ja")
     assert b.why_cap_level(0.048) == "lo" and b.why_cap_level(0.054) == "lo" and b.why_cap_level(0.06) == "" and b.why_cap_level(0.295) == "hi"
-    # 札がごく少ない管区は、上限の文と3か月前の比べが両方ある日は「札が◯MWだった日」の文を省く（幅400で5行を超えないように）
+    # 札がごく少ない管区の「札が◯MWだった日」の文は、上限の文と3か月前の比べが両方ある日も残す（その管区の説明の芯。行が5行を超えてよい）
     W5 = copy.deepcopy(W)
     W5["by_code"]["1-0"]["北陸"]["ago"] = {"month": "2026-08", "price": 3.59, "ratio": 0.26}
     t5 = b.why_text(W5, "1-0", "北陸", "ja")
-    assert "札が16MWだった" not in t5 and t5.endswith("上限（10円）の近くの札が、コマの60%で通っています。8月は3.59円（札は買う量の0.26倍）でした。"), t5
+    assert "札が16MWだった" in t5 and t5.index("札が16MWだった") < t5.index("上限（10円）") and t5.endswith("上限（10円）の近くの札が、コマの60%で通っています。8月は3.59円（札は買う量の0.26倍）でした。"), t5
     # 上限の欄が無い束（第1版の形）では上限の文も札も出さない
     W3 = make_why("2026-11-24")
     assert "上限" not in b.why_text(W3, "1-0", "九州", "ja") and b.why_cap(W3, "1-0", "九州") is None

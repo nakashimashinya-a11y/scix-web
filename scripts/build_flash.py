@@ -2522,8 +2522,8 @@ WHY_CSV = "balancing-area-why.csv"
 WHY_AGO_DIFF = 0.30          # 3か月前の月の平均と、値段がこれ以上（割合）違う時だけ、比べの文を足す
 WHY_DAY_BID = 2.0            # 7日の中で札の量が平均の何倍（か何分の1）違う日を「札が◯MWだった日」に出すか
 WHY_BAR_MAX = 5.0            # 右の棒の目盛り（0〜5倍）
-WHY_CAP_HI = 30              # 上限の近くの札が通ったコマの割合（%・四捨五入した値）がこれ以上＝「上限（◯円）の近くの札が、コマの◯%で通っています」・事実だけの行の札「高い札も通る」
-WHY_CAP_LO = 5               # これ以下＝「ほとんど通っていません」・事実だけの行の札「高い札は通らない」（間は割合だけ・札なし）
+WHY_CAP_HI = 30              # 上限の近くの札が通ったコマの割合（%・四捨五入した値）がこれ以上＝「上限（◯円）の近くの札が、コマの◯%で通っています」・事実だけの行の札「上限近くも通る」
+WHY_CAP_LO = 5               # これ以下＝「ほとんど通っていません」・事実だけの行の札「上限近くは通らない」（間は割合だけ・札なし）
 WCSS = """
 .fl-why{margin:8px 0 20px;max-width:1000px}
 .fl-why .fl-wpc{margin:6px 0 10px}
@@ -2556,8 +2556,8 @@ WCSS = """
 WHY_KIND_JA = {"tiny": "札がごく少ない", "pick": "安い札から通る", "cheap": "札が多く、ほぼ通る", "short": "札が足りない", "plain": "", "noreq": "買う量ほぼ0", "none": "落札なし"}
 WHY_KIND_EN = {"tiny": "Very few bids", "pick": "Cheapest bids clear", "cheap": "Many bids, nearly all clear", "short": "Bids fall short", "plain": "",
                "noreq": "Almost no own volume", "none": "No awards"}
-WHY_CAPK_JA = {"hi": "高い札も通る", "lo": "高い札は通らない"}          # 事実だけ（plain）の行にだけ付ける札
-WHY_CAPK_EN = {"hi": "High bids clear too", "lo": "High bids don't clear"}
+WHY_CAPK_JA = {"hi": "上限近くも通る", "lo": "上限近くは通らない"}          # 事実だけ（plain）の行にだけ付ける札
+WHY_CAPK_EN = {"hi": "Near-cap bids clear too", "lo": "Near-cap bids don't clear"}
 
 
 def _wcapv(v):
@@ -2716,8 +2716,6 @@ def why_text(W, c, a, lang):
             ("Sell bids total only %s (%s of the volume sought%s). %s%% of the bids offered were accepted, so the average is set by the prices on those few bids." % (_wmw(bid, lang), pct, nbt, _wpct(aw)))
         dd = [y for y in (w.get("day_hi"), w.get("day_lo")) if isinstance(y, dict) and num_ok(y.get("bid")) and num_ok(y.get("price")) and is_day(y.get("date"))]
         dd = [y for y in dd if bid > 0 and y["bid"] > 0 and max(y["bid"] / bid, bid / y["bid"]) >= WHY_DAY_BID]
-        if dd and why_cap(W, c, a) and why_ago_ok(x):   # 行が長くなりすぎる（幅400で5行を超える）ので、上限の文と3か月前の比べが両方ある日は省く
-            dd = []
         if dd:
             y = max(dd, key=lambda y: max(y["bid"] / bid, bid / y["bid"]))
             t += ("札が%sだった%sは%s円でした。" % (_wmw(y["bid"], lang), md_ja(y["date"]), f(y["price"]))) if J else \
@@ -2787,13 +2785,13 @@ def why_today(W, a, lang):
 
 
 def why_rows_html(W, c, lang, sel="all"):
-    """1つの商品の、9管区を値段の高い順に並べた横棒の組（左＝値段、右＝売りの札÷買う量〔濃い＝通った分〕）と訳の文。"""
+    """1つの商品の、9管区を決まった順（北海道→九州。値段で並べ替えない＝2026-11-30 中島「管区の並びが値段で変わると嫌だ。北海道が最初で最後が九州の並びで固定して。全部」）に
+    並べた横棒の組（左＝値段、右＝売りの札÷買う量〔濃い＝通った分〕）と訳の文。"""
     J = lang == "ja"
     by = W["by_code"].get(c) or {}
     xs = [(a, _wx(W, c, a)) for a in AREA_SLUG if _wx(W, c, a)]
     if not xs:
         return ""
-    xs.sort(key=lambda t: -(t[1]["w7"]["price"] if num_ok(t[1]["w7"].get("price")) else -1))
     pmax = max([t[1]["w7"]["price"] for t in xs if num_ok(t[1]["w7"].get("price"))] or [0])
     li = []
     for a, x in xs:
