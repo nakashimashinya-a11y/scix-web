@@ -1,7 +1,7 @@
 {
   "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 だけを持ち、本文は持たない。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない。",
   "published": "2026-11-24",
-  "modified": "2026-11-27",
+  "modified": "2026-11-30",
   "releases": [
     {
       "id": "2026-11-24-valuepress-385013",
@@ -66,6 +66,14 @@
       "url": "https://www.value-press.com/pressrelease/385043",
       "title": "蓄電所マーケット、系統用蓄電池の売り案件の一覧を11月22日から登録なしで公開（日英）　11月23日に土地の属性の絞り込みを追加、11月24日時点で281件",
       "page": "https://dealroom.scix.co.jp/"
+    },
+    {
+      "id": "2026-11-30-prtimes-000000008-000195288",
+      "date": "2026-11-30",
+      "outlet": "prtimes",
+      "url": "https://prtimes.jp/main/html/rd/p/000000008.000195288.html",
+      "title": "蓄電所を「買う条件」を登録なしで公開　「蓄電所マーケット」の買主のリクエストを誰でも読めるようにし、提案のボタンを追加",
+      "page": "https://dealroom.scix.co.jp/needs"
     }
   ]
 }
