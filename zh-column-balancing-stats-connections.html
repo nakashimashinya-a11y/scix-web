@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 百度/中文搜索引擎向け -->
+<meta name="applicable-device" content="pc,mobile">
+<meta name="renderer" content="webkit">
+<meta http-equiv="Cache-Control" content="no-transform">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>
+<style>
+
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans SC','Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+
+/* COLUMN 54（需給調整市場を統計で読む）だけの小さな足し */
+.article-body a.c54a{color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C}
+.c54go{font-size:.88em;background:var(--light-bg);border-left:3px solid var(--accent);padding:10px 16px;margin:0 0 26px;line-height:1.95;border-radius:0 6px 6px 0}
+.c54go b{color:var(--navy);font-weight:700}
+.c54words{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+.c54words dt{font-weight:700;color:var(--navy);white-space:nowrap}
+.c54words dd{margin:0}
+@media(max-width:600px){.c54words{grid-template-columns:1fr;gap:0}.c54words dd{margin:0 0 8px}}
+.c54note{font-size:.86em;color:var(--text-light);line-height:1.85}
+figure.c50fig figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+details.c54fold{margin:0 0 26px;border:1px solid var(--border);border-radius:6px;background:var(--white);padding:0 16px}
+details.c54fold>summary{cursor:pointer;padding:12px 0;font-size:.9em;font-weight:600;color:var(--navy)}
+details.c54fold[open]>summary{border-bottom:1px solid var(--border);margin-bottom:14px}
+details.c54fold ul{font-size:.92em}
+details.c54fold .table-wrap{margin:0 0 12px}
+figure.c50fig .c50top{margin-top:0}
+
+/* COLUMN 54-6（「えっ」と思う結びつき）だけの足し。表は使わず、札（箇条）と図で見せる */
+.k6v{display:inline-block;font-size:.8em;font-weight:700;line-height:1.5;padding:1px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.k6v.v-rule{background:#E9EEF8;color:#27407F;border-color:#BFCBE6}
+.k6v.v-hit{background:#E8F3EC;color:#1A7A4C;border-color:#BFDCCB}
+.k6v.v-half{background:#FBF3E0;color:#8A6A1E;border-color:#E9D6A6}
+.k6v.v-no{background:#F0F0EE;color:#555555;border-color:#D9D9D6}
+.k6v.v-est{background:#FFFFFF;color:#555555;border:1px dashed #9A9A9A}
+.k6legend{font-size:.86em;color:var(--text-light);line-height:2.1;margin:0 0 14px}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 20px}
+ol.k6path,ul.k6list,ul.k6none{list-style:none;padding:0;margin:22px 0 14px}
+ol.k6path>li,ul.k6list>li{border:1px solid var(--border);border-left:5px solid #C9C9C6;border-radius:0 6px 6px 0;background:var(--white);padding:13px 18px 9px;margin:0 0 12px}
+ol.k6path>li.v-rule,ul.k6list>li.v-rule{border-left-color:#3B5BA9}
+ol.k6path>li.v-hit,ul.k6list>li.v-hit{border-left-color:#2E8B62}
+ol.k6path>li.v-half,ul.k6list>li.v-half{border-left-color:#C49A3C}
+ul.k6list>li.v-no{border-left-color:#9A9A9A}
+ol.k6path p,ul.k6list p{margin:0 0 7px;font-size:.92em;line-height:1.85}
+ol.k6path p.k6h,ul.k6list p.k6h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:1em;line-height:1.6;margin:0 0 8px;color:var(--navy)}
+ul.k6list .k6n{display:inline-block;font-size:.78em;font-weight:700;color:var(--white);background:var(--navy);border-radius:999px;min-width:1.75em;text-align:center;line-height:1.75}
+ol.k6path p.k6flow,ul.k6list p.k6flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:.84em;line-height:1.5;margin:0 0 10px}
+p.k6flow span{background:var(--light-bg);border:1px solid var(--border);border-radius:4px;padding:2px 8px;color:var(--navy);font-weight:600}
+p.k6flow i{font-style:normal;color:#C49A3C;font-weight:700}
+ul.k6list .k6lb{display:inline-block;font-size:.8em;font-weight:700;color:var(--navy);background:var(--light-bg);border:1px solid var(--border);border-radius:3px;padding:0 7px;margin-right:8px;line-height:1.65;white-space:nowrap}
+ul.k6list p.k6go{font-size:.84em;color:var(--text-light);margin:4px 0 8px}
+ul.k6list p.k6go b{color:var(--navy)}
+ul.k6list figure.c50fig{margin:14px 0 10px}
+ul.k6none>li{border-left:3px solid #C9C9C6;padding:2px 0 2px 14px;margin:0 0 12px;font-size:.92em;line-height:1.85}
+ul.k6none>li>b{display:block;color:var(--navy)}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+</style>
+<title>辅助服务市场里意想不到的关联 — 1台核电机组停运、阴天、节假日的夜晚，如何传到采购量与价格｜ScienceX</title>
+<meta name="description" content="用公开数据（2024年4月〜2026年11月27日），核实了辅助服务市场的价格与采购量，同乍看毫无关系的事物（1台核电机组停运・阴天・节假日的夜晚・炎热・燃料涨价）之间的联系。传到的路径有3条。另附对照了天气・日历・活动・股市等9个类别的地图，以及没有传到的事物能够分辨的幅度。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/zh-column-balancing-stats-connections">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-balancing-stats-connections">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-balancing-stats-connections">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-balancing-stats-connections">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-balancing-stats-connections">
+<meta property="og:type" content="article">
+<meta property="og:title" content="辅助服务市场里意想不到的关联 — 1台核电机组停运、阴天、节假日的夜晚，如何传到采购量与价格｜ScienceX">
+<meta property="og:description" content="1台核电机组停运的第二天，采购量减少；阴天买得最多。用公开数据，核实了辅助服务市场与乍看毫无关系的事物之间的联系。传到的路径有3条。没有传到的事物，也用地图列出。">
+<meta property="og:url" content="https://www.scix.co.jp/zh-column-balancing-stats-connections">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="辅助服务市场里意想不到的关联 — 1台核电机组停运、阴天、节假日的夜晚，如何传到采购量与价格｜ScienceX">
+<meta name="twitter:description" content="1台核电机组停运的第二天，采购量减少；阴天买得最多。用公开数据，核实了辅助服务市场与乍看毫无关系的事物之间的联系。传到的路径有3条。没有传到的事物，也用地图列出。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-11-30">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "辅助服务市场里意想不到的关联 — 1台核电机组停运、阴天、节假日的夜晚，如何传到采购量与价格｜ScienceX",
+  "description": "用公开数据（2024年4月〜2026年11月27日），核实了辅助服务市场的价格与采购量，同乍看毫无关系的事物（1台核电机组停运・阴天・节假日的夜晚・炎热・燃料涨价）之间的联系。传到的路径有3条。另附对照了天气・日历・活动・股市等9个类别的地图，以及没有传到的事物能够分辨的幅度。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "中岛晋也",
+    "url": "https://www.scix.co.jp/zh-company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://www.scix.co.jp/zh-column-balancing-stats-connections",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 54",
+    "url": "https://www.scix.co.jp/zh-column-balancing-stats"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://www.scix.co.jp/zh"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "洞见",
+      "item": "https://www.scix.co.jp/zh-knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EPRX与日本辅助服务市场指南",
+      "item": "https://www.scix.co.jp/zh-guide-balancing-market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "辅助服务市场里意想不到的关联 — 1台核电机组停运、阴天、节假日的夜晚， 如何传到采购量与价格",
+      "item": "https://www.scix.co.jp/zh-column-balancing-stats-connections"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge#kn-cat-market" style="color:#555555;text-decoration:none">收益·市场</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-balancing-market" style="color:#555555;text-decoration:none">EPRX与日本辅助服务市场指南</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">辅助服务市场里意想不到的关联 — 1台核电机组停运、阴天、节假日的夜晚， 如何传到采购量与价格</span></nav>
+<div class="article-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 54-6</span>
+      <span class="header-tag">市场分析</span>
+      <time class="header-date" datetime="2026-11-30">2026.11.30</time>
+    </div>
+    <h1>辅助服务市场里意想不到的关联<br>— 1台核电机组停运、阴天、<br>节假日的夜晚，<br>如何传到采购量与价格</h1>
+    <p class="header-desc">1台核电机组停运的第二天，待命的采购量减少。阴天买得最多。乍看毫无关系的事物，经由规则与批发电价，与辅助服务市场联系在一起。用公开数据，列出传到的路径，以及没有传到的事物。</p>
+  </div>
+</div>
+<div class="article-body">
+<!-- scix-summary:begin -->
+<div class="sum3" data-scix-summary><div class="s3-t">三句话说清</div><ol><li>远处的事物传到待命市场的路径，有3条。传到采购量的，是经由买方规则的路径；传到价格的，是经由批发电价的路径；传到报价量的，是经由卖方能提供的量的路径（2024年4月〜2026年11月27日的公开数据）。</li><li>柏崎刈羽6号机组停运的第二天，东北与东京的一次调频采购量合计减少了144MW（只有1次的例子）。在电力余裕小的时段，三次备用②的采购量减少了约6成（2026年3月14日〜8月为−61%）。两者都与规则相符。</li><li>风・股市・汇率・选举・世博会・奥运会，无法与偶然区分开。传到储能报价的远处的事物，还没有找到（2026年4〜8月）。“未传到”并不是说没有作用。</li></ol></div>
+<!-- scix-summary:end -->
+<a target="_top" href="/zh-knowledge" class="back-link">← 返回洞见一览</a>
+<nav class="c50series" aria-label="COLUMN 54"><span class="lb">本系列共6篇</span><a target="_top" href="/zh-column-balancing-stats">COLUMN 54 导读</a><a target="_top" href="/zh-column-balancing-stats-quantity">54-2 采购量与座位</a><a target="_top" href="/zh-column-balancing-stats-bids">54-3 报价与价格</a><a target="_top" href="/zh-column-balancing-stats-daily">54-4 每日走势</a><a target="_top" href="/zh-column-balancing-stats-abroad">54-5 海外的先行研究</a><span class="cur">54-6 意想不到的关联</span></nav>
+<p>持有储能电站后，有时会看到待命的价格与采购量，因为意想不到的地方发生的事而变动。新潟县有1台核电机组停运的第二天，东北与东京的待命采购量减少了。有一种产品，在阴天买得最多。还有一条规则：上一年节假日的夜晚越安静的月份，第二年的同一个月，输配电企业准备得越多。</p>
+<p>“待命”是指在实际放电之前，以“随时能放”的状态等着。由输配电企业事先购买，是储能电站持有者的收入之一。本页讲的，是这种待命的价格与采购量，同乍看毫无关系的事物，是怎样联系在一起的。</p>
+<p>本公司把天气・日历・活动・电厂的停运与恢复・燃料・股市，一直到本应无关的东西（月相・六曜（日本历注）・随机数・黄金价格），分成了9个类别。再把它们逐一拿来，与待命产品的“价格”“采购量”“买到的比例”对照，查清哪些传到了，哪些没有传到。</p>
+<p>先说结果：<strong>传到的路径有3条，每一条都经由买方的规则、批发电价，或卖方能提供的量</strong>。<strong>传到储能报价的远处的事物，还没有找到</strong>（能够核实的，是2026年4〜8月）。</p>
+<p class="c54note">数字由本公司汇总交易所（EPRX）的公开数值等得出（2024年4月〜2026年11月27日。2026年10月为速报值，11月截至27日）。价格的单位为 日元/kW・30分钟。这是对过去的说明，并不表示今后的价格与采购量。</p>
+
+<div class="data-box">
+<p style="margin:0 0 8px"><strong>先用3行说本页的结论</strong></p>
+<ol style="margin:0;padding-left:1.4em">
+<li>远处的事物传到待命市场的路径，有3条。传到采购量的，是经由“买方的规则”的路径；传到价格的，是经由“批发电价”的路径；传到报价量的，是经由“卖方能提供的量”的路径。</li>
+<li>传到得最清楚的，是经由规则的路径。1台核电机组的停运、抽水蓄能（揚水）的合同、天空状况、电力余裕（广域备用率，広域予備率）之小，都按规则使采购量发生了变动。</li>
+<li>传到储能报价的远处的事物，还没有找到。除了风・股市・汇率，选举・世博会・奥运会的日子，也无法与偶然区分开。“未传到”并不是说没有作用。我们附上了能够分辨的最小幅度。</li>
+</ol>
+</div>
+
+<div class="data-box">
+<p style="margin:0 0 8px"><strong>本页使用的用语</strong></p>
+<dl class="c54words">
+<dt>远处的事物</dt><dd>从待命的价格与采购量来看，位于市场之外的事物。如天气、日历、活动、电厂的停运、燃料、股市等。</dd>
+<dt>时段</dt><dd>买卖待命时，每30分钟的一个区间。1天有48个时段（改为按30分钟交易，是从2026年3月14日开始。此前是按每3小时交易）。</dd>
+<dt>表</dt><dd>按月、按时间段写明需要多少待命的表（所需量的表）。由交易所（EPRX）公布。</dd>
+<dt>采购量</dt><dd>输配电企业决定事先在市场上购买的待命的量（正式名称为募集量）。是从表的量中，减去在市场之外确保的部分后剩下的量。</dd>
+<dt>报价</dt><dd>卖方提交的、含数量与价格的申报（投标，応札）。被买下称为“中标”。</dd>
+<dt>买到的比例</dt><dd>采购量中，实际买到的量所占的比例（买到的量 ÷ 采购量）。</dd>
+<dt>电力余裕小的时段</dt><dd>预计后天的电力余裕（广域备用率）低于10%的时段。</dd>
+<dt>座位</dt><dd>待命产品“一次调频”（一次調整力，FCR）中，多数储能进入的额度（一次调频的离线类别，一次調整力のオフライン枠）。</dd>
+<dt>批发市场</dt><dd>买卖电力本身的交易所（JEPX）的市场。</dd>
+</dl>
+<p class="c54note" style="margin:12px 0 0">一次调频・二次调频①・二次调频②・三次备用①・三次备用②・复合产品，是待命产品的名称（启动速度不同）。详见导读页的「<a class="c54a" target="_top" href="/zh-column-balancing-stats#words">先统一用语</a>」。</p>
+</div>
+
+<!-- scix-mid-cta:begin -->
+<aside class="scix-midcta" data-scix-midcta data-side="buy"><p>已取得接入系统研究答复的项目，在蓄电所市场销售。项目名称、所在县市、规模、电力手续阶段与照片，无需注册即可查看；价格与资料在免费注册后查看。</p><a class="scix-midcta-btn" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="mid" data-cta-target="market">在蓄电所市场查看在售项目（英文页面） →</a></aside>
+<!-- scix-mid-cta:end -->
+<h2 id="paths">远处的事物传到的路径，有3条</h2>
+<p>远处的事物，不会直接传到待命市场。它们是经由以下3条中的某一条传到的。下面的带，从左到右读作“远处的事物 → 中间的环节 → 传到的地方”。</p>
+<ol class="k6path">
+<li class="v-rule">
+<p class="k6h"><b>路径1　经由买方规则的路径</b><span class="k6v v-rule">按规则传到</span></p>
+<p class="k6flow"><span>电厂的停运与恢复・上一年节假日的夜晚・天空状况（阴与雨）</span><i>→</i><span>表，以及从表中扣除的量</span><i>→</i><span>采购量</span></p>
+<p>采购量，是从按公开的规则（公式与条件）做成的表中，减去在市场之外确保的部分后决定的。所以，写进这些规则的事物，按规则使采购量发生了变动。像柏崎刈羽6号机组的停运那样，连大小都与公开的表的数值吻合的例子也有（抽水蓄能合同的量，资料中没有写明）。电力余裕小的时段，以及抽水蓄能合同更替的日子，也经由同一条路径使采购量发生了变动。</p>
+</li>
+<li class="v-hit">
+<p class="k6h"><b>路径2　经由批发电价的路径</b><span class="k6v v-hit">传到了</span></p>
+<p class="k6flow"><span>炎热・休息日・天空状况</span><i>→</i><span>用电量与太阳能</span><i>→</i><span>批发电价</span><i>→</i><span>火电・抽水蓄能的报价价格</span></p>
+<p>火电・抽水蓄能报价价格的参考值，是“在批发市场本可赚到的利润 ＋ 0.33日元 ＋ 手续费”（日本政府的指南）。批发电价一动，报价也跟着动。待命的价格是批发电价的翻版，并不是天气本身决定了价格。传到的，是火电・抽水蓄能主要出售的产品（二次调频①・二次调频②・三次备用①・复合产品・三次备用②），以及休息日的一次调频。炎热传到一次调频的价格，只到“一半”的判定为止。</p>
+</li>
+<li class="v-half">
+<p class="k6h"><b>路径3　经由卖方能提供的量的路径</b><span class="k6v v-half">一半</span></p>
+<p class="k6flow"><span>休息日・电力余裕非常小的时段</span><i>→</i><span>卖方能提供的量</span><i>→</i><span>报价量・买到的比例</span></p>
+<p>休息日，二次调频①的报价量减少了 94〜336MW（2025年度〜2026年11月）。2026年的减少，可以读作运行中的火电减少的部分（这是推定。2025年度的减少，无法用火电出力来解释）。在电力余裕非常小的时段（广域备用率低于5%），三次备用①的报价量少了 17〜59%。是否一直传到了价格，还没能分清。</p>
+</li>
+</ol>
+<p class="c54note">判定的用语如下。下面的9个关联与地图，使用相同的颜色。</p>
+<p class="k6legend">
+<span class="k6v v-rule">按规则传到</span> 资料中有公式或条件，数据也吻合<br>
+<span class="k6v v-hit">传到了</span> 在2个以上的时期出现相同的方向，并超出了偶然的范围<br>
+<span class="k6v v-half">一半</span> 只在1个时期出现，或者无法与其他解释分开<br>
+<span class="k6v v-no">未传到</span> 无法与偶然区分开。或者，按规则来读，本来就不该变动的事物（关联⑨就是一例）<br>
+<span class="k6v v-est">含推定</span> 对中间路径的解读中，含有本公司的推定
+</p>
+
+<h2 id="cards">9个意想不到的关联</h2>
+<p>价格的单位，都是 日元/kW・30分钟。每个关联，按变动的大小（什么，多少）、中间的路径、弄清楚的事的顺序来写。编号下面的带，表示路径的顺序。</p>
+
+<ul class="k6list">
+<li class="v-rule" id="c1">
+<p class="k6h"><span class="k6n">1</span><b>电力余裕越小的时候，三次备用②买得越少</b><span class="k6v v-rule">按规则传到</span></p>
+<p class="k6flow"><span>电力余裕小的时段</span><i>→</i><span>三次备用②的表更换</span><i>→</i><span>三次备用②的采购量</span></p>
+<p><span class="k6lb">什么，多少</span>在电力余裕小的时段（广域备用率低于10%），三次备用②的采购量减少了约6成（2026年3月14日〜8月为 −61%，9〜11月为 −56%）。这条规则开始之前的2025年度为 −6%，在偶然的范围之内。</p>
+<p><span class="k6lb">路径</span>在余裕小的时段，二次调频②・三次备用①・复合产品的“所需量”，会增加到3个波动幅度（用统计的说法为3σ）。不过，规则规定，应对日常波动的部分，在市场里只买到1个波动幅度（1σ），增加的部分在市场之外（输配电企业可调用的电厂余力）确保。这3个产品的市场采购量，没有增加。三次备用②的表，在这些时段，会换成扣除了复合产品3σ部分的版本。</p>
+<p><span class="k6lb">弄清楚的事</span>余裕小的时候，在市场上买的待命未必增加。三次备用②反而减少了。</p>
+<p class="k6go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-quantity#need">采购量与座位「采购量是怎样决定的」</a>　<b>在市场报告中</b> → 每日展望的「<a class="c54a" target="_top" href="/en/research/flash#drivers">Slots with a wide-area reserve margin below 10%</a>」（英文）图</p>
+</li>
+
+<li class="v-rule" id="c2">
+<p class="k6h"><span class="k6n">2</span><b>三次备用②在阴天买得最多</b><span class="k6v v-rule">按规则传到</span><span class="k6v v-est">含推定</span></p>
+<p class="k6flow"><span>天空状况</span><i>→</i><span>前一天太阳能预测的大小</span><i>→</i><span>三次备用②的表</span><i>→</i><span>三次备用②的采购量</span></p>
+<p><span class="k6lb">什么，多少</span>三次备用②白天的采购量，与晴天相比，阴天约多4成（+40〜+44%），雨天约少1成（−11〜−15%）（2024年7月〜2026年8月）。大晴天（快晴）也偏少（表现明显的，是2024年度与2025年度）。全国降雨量超过 20mm 的日子，三次备用②的采购量与三次备用①之比，约低3〜4成。</p>
+<p><span class="k6lb">路径</span>三次备用②，是为太阳能等发电偏离前一天预测时做准备的待命。表按前一天太阳能预测出力的大小分档，由过去偏差的大小决定。阴天对应出力中等的一档，可以读作这一档的偏差较大（推定）。</p>
+<p><span class="k6lb">弄清楚的事</span>并不是“越晴买得越多”这种简单的形态，而是阴天最多的“山”形。2026年9〜11月，看不到这座山。</p>
+<figure class="c50fig" id="fig-k1" style="--fmin:600px"><figcaption class="c50top">图1　三次备用②白天的采购量，呈阴天最多的“山”形（与晴天之差）</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="k1-t k1-d">
+<title id="k1-t">三次备用②白天的采购量，呈阴天最多的“山”形（与晴天之差）</title>
+<desc id="k1-d">大晴天: 2024年度（7月起） −31%, 2025年度 −29%, 2026年3月14日〜8月 −12%, 2026年9〜11月（看不到山形） −2% / 晴间阴: 2024年度（7月起） +13%, 2025年度 +12%, 2026年3月14日〜8月 +17%, 2026年9〜11月（看不到山形） +16% / 阴间晴: 2024年度（7月起） +31%, 2025年度 +35%, 2026年3月14日〜8月 +41%, 2026年9〜11月（看不到山形） +25% / 阴天: 2024年度（7月起） +40%, 2025年度 +42%, 2026年3月14日〜8月 +44%, 2026年9〜11月（看不到山形） +22% / 阴转雨: 2024年度（7月起） +23%, 2025年度 +26%, 2026年3月14日〜8月 +31%, 2026年9〜11月（看不到山形） −15% / 雨天: 2024年度（7月起） −11%, 2025年度 −11%, 2026年3月14日〜8月 −15%, 2026年9〜11月（看不到山形） −49%</desc>
+<line x1="58.0" y1="370.0" x2="696.0" y2="370.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="374.5" font-size="12.5" fill="#666666" text-anchor="end">−60</text>
+<line x1="58.0" y1="324.3" x2="696.0" y2="324.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="328.8" font-size="12.5" fill="#666666" text-anchor="end">−40</text>
+<line x1="58.0" y1="278.7" x2="696.0" y2="278.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="283.2" font-size="12.5" fill="#666666" text-anchor="end">−20</text>
+<line x1="58.0" y1="233.0" x2="696.0" y2="233.0" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="237.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="187.3" x2="696.0" y2="187.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="191.8" font-size="12.5" fill="#666666" text-anchor="end">+20</text>
+<line x1="58.0" y1="141.7" x2="696.0" y2="141.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="146.2" font-size="12.5" fill="#666666" text-anchor="end">+40</text>
+<line x1="58.0" y1="96.0" x2="696.0" y2="96.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="100.5" font-size="12.5" fill="#666666" text-anchor="end">+60</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">与晴天之差（%）</text>
+<text x="64.0" y="227.0" font-size="11.5" fill="#666666" text-anchor="start">晴天＝0</text>
+<rect x="58.0" y="36.0" width="12" height="12" fill="#8FB3E3" rx="2"/>
+<text x="75.0" y="46.0" font-size="12" fill="#1F2A48" text-anchor="start">2024年度（7月起）</text>
+<rect x="234.4" y="36.0" width="12" height="12" fill="#4F82C9" rx="2"/>
+<text x="251.4" y="46.0" font-size="12" fill="#1F2A48" text-anchor="start">2025年度</text>
+<rect x="348.8" y="36.0" width="12" height="12" fill="#1F4E96" rx="2"/>
+<text x="365.8" y="46.0" font-size="12" fill="#1F2A48" text-anchor="start">2026年3月14日〜8月</text>
+<rect x="58.0" y="56.0" width="12" height="12" fill="#CFCFCB" rx="2"/>
+<text x="75.0" y="66.0" font-size="12" fill="#1F2A48" text-anchor="start">2026年9〜11月（看不到山形）</text>
+<path d="M76.2,233.0 V299.8 Q76.2,303.8 80.2,303.8 H88.2 Q92.2,303.8 92.2,299.8 V233.0 Z" fill="#8FB3E3"><title>大晴天・2024年度（7月起）: −31%</title></path>
+<path d="M94.2,233.0 V295.2 Q94.2,299.2 98.2,299.2 H106.2 Q110.2,299.2 110.2,295.2 V233.0 Z" fill="#4F82C9"><title>大晴天・2025年度: −29%</title></path>
+<path d="M112.2,233.0 V256.4 Q112.2,260.4 116.2,260.4 H124.2 Q128.2,260.4 128.2,256.4 V233.0 Z" fill="#1F4E96"><title>大晴天・2026年3月14日〜8月: −12%</title></path>
+<path d="M130.2,233.0 V235.3 Q130.2,237.6 132.4,237.6 H143.9 Q146.2,237.6 146.2,235.3 V233.0 Z" fill="#CFCFCB"><title>大晴天・2026年9〜11月（看不到山形）: −2%</title></path>
+<text x="111.2" y="390.0" font-size="12" fill="#1F2A48" text-anchor="middle">大晴天</text>
+<path d="M182.5,233.0 V207.3 Q182.5,203.3 186.5,203.3 H194.5 Q198.5,203.3 198.5,207.3 V233.0 Z" fill="#8FB3E3"><title>晴间阴・2024年度（7月起）: +13%</title></path>
+<path d="M200.5,233.0 V209.6 Q200.5,205.6 204.5,205.6 H212.5 Q216.5,205.6 216.5,209.6 V233.0 Z" fill="#4F82C9"><title>晴间阴・2025年度: +12%</title></path>
+<path d="M218.5,233.0 V198.2 Q218.5,194.2 222.5,194.2 H230.5 Q234.5,194.2 234.5,198.2 V233.0 Z" fill="#1F4E96"><title>晴间阴・2026年3月14日〜8月: +17%</title></path>
+<path d="M236.5,233.0 V200.5 Q236.5,196.5 240.5,196.5 H248.5 Q252.5,196.5 252.5,200.5 V233.0 Z" fill="#CFCFCB"><title>晴间阴・2026年9〜11月（看不到山形）: +16%</title></path>
+<text x="217.5" y="390.0" font-size="12" fill="#1F2A48" text-anchor="middle">晴间阴</text>
+<path d="M288.8,233.0 V166.2 Q288.8,162.2 292.8,162.2 H300.8 Q304.8,162.2 304.8,166.2 V233.0 Z" fill="#8FB3E3"><title>阴间晴・2024年度（7月起）: +31%</title></path>
+<path d="M306.8,233.0 V157.1 Q306.8,153.1 310.8,153.1 H318.8 Q322.8,153.1 322.8,157.1 V233.0 Z" fill="#4F82C9"><title>阴间晴・2025年度: +35%</title></path>
+<path d="M324.8,233.0 V143.4 Q324.8,139.4 328.8,139.4 H336.8 Q340.8,139.4 340.8,143.4 V233.0 Z" fill="#1F4E96"><title>阴间晴・2026年3月14日〜8月: +41%</title></path>
+<path d="M342.8,233.0 V179.9 Q342.8,175.9 346.8,175.9 H354.8 Q358.8,175.9 358.8,179.9 V233.0 Z" fill="#CFCFCB"><title>阴间晴・2026年9〜11月（看不到山形）: +25%</title></path>
+<text x="323.8" y="390.0" font-size="12" fill="#1F2A48" text-anchor="middle">阴间晴</text>
+<path d="M395.2,233.0 V145.7 Q395.2,141.7 399.2,141.7 H407.2 Q411.2,141.7 411.2,145.7 V233.0 Z" fill="#8FB3E3"><title>阴天・2024年度（7月起）: +40%</title></path>
+<path d="M413.2,233.0 V141.1 Q413.2,137.1 417.2,137.1 H425.2 Q429.2,137.1 429.2,141.1 V233.0 Z" fill="#4F82C9"><title>阴天・2025年度: +42%</title></path>
+<path d="M431.2,233.0 V136.5 Q431.2,132.5 435.2,132.5 H443.2 Q447.2,132.5 447.2,136.5 V233.0 Z" fill="#1F4E96"><title>阴天・2026年3月14日〜8月: +44%</title></path>
+<path d="M449.2,233.0 V186.8 Q449.2,182.8 453.2,182.8 H461.2 Q465.2,182.8 465.2,186.8 V233.0 Z" fill="#CFCFCB"><title>阴天・2026年9〜11月（看不到山形）: +22%</title></path>
+<text x="430.2" y="390.0" font-size="12" fill="#1F2A48" text-anchor="middle">阴天</text>
+<path d="M501.5,233.0 V184.5 Q501.5,180.5 505.5,180.5 H513.5 Q517.5,180.5 517.5,184.5 V233.0 Z" fill="#8FB3E3"><title>阴转雨・2024年度（7月起）: +23%</title></path>
+<path d="M519.5,233.0 V177.6 Q519.5,173.6 523.5,173.6 H531.5 Q535.5,173.6 535.5,177.6 V233.0 Z" fill="#4F82C9"><title>阴转雨・2025年度: +26%</title></path>
+<path d="M537.5,233.0 V166.2 Q537.5,162.2 541.5,162.2 H549.5 Q553.5,162.2 553.5,166.2 V233.0 Z" fill="#1F4E96"><title>阴转雨・2026年3月14日〜8月: +31%</title></path>
+<path d="M555.5,233.0 V263.2 Q555.5,267.2 559.5,267.2 H567.5 Q571.5,267.2 571.5,263.2 V233.0 Z" fill="#CFCFCB"><title>阴转雨・2026年9〜11月（看不到山形）: −15%</title></path>
+<text x="536.5" y="390.0" font-size="12" fill="#1F2A48" text-anchor="middle">阴转雨</text>
+<path d="M607.8,233.0 V254.1 Q607.8,258.1 611.8,258.1 H619.8 Q623.8,258.1 623.8,254.1 V233.0 Z" fill="#8FB3E3"><title>雨天・2024年度（7月起）: −11%</title></path>
+<path d="M625.8,233.0 V254.1 Q625.8,258.1 629.8,258.1 H637.8 Q641.8,258.1 641.8,254.1 V233.0 Z" fill="#4F82C9"><title>雨天・2025年度: −11%</title></path>
+<path d="M643.8,233.0 V263.2 Q643.8,267.2 647.8,267.2 H655.8 Q659.8,267.2 659.8,263.2 V233.0 Z" fill="#1F4E96"><title>雨天・2026年3月14日〜8月: −15%</title></path>
+<path d="M661.8,233.0 V340.9 Q661.8,344.9 665.8,344.9 H673.8 Q677.8,344.9 677.8,340.9 V233.0 Z" fill="#CFCFCB"><title>雨天・2026年9〜11月（看不到山形）: −49%</title></path>
+<text x="642.8" y="390.0" font-size="12" fill="#1F2A48" text-anchor="middle">雨天</text>
+<text x="421.2" y="124.5" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">+40〜+44%</text>
+<text x="633.8" y="225.0" font-size="13" fill="#333333" text-anchor="middle" font-weight="700">−11〜−15%</text>
+</svg></div><figcaption>出处：本公司根据电力供需调整力交易所（EPRX）的交易结果（三次备用②的采购量），以及日本气象厅的天气概况（代表性的9个地点・当天的实际情况）汇总。为9个分区平均后每个分区的白天数值。2025年度截至2026年3月13日。大晴天的差表现明显的，是2024年度与2025年度。</figcaption></figure>
+<p class="c54note">天气的种类，按当天代表地点的天气（实际情况）统计。不是前一天的预报。</p>
+<p class="k6go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-daily#weather">每日走势「天气・气温」</a>　<b>在市场报告中</b> → 每日展望的「<a class="c54a" target="_top" href="/en/research/flash#drivers">Weather and temperature (9 areas, next 7 days)</a>」（英文）格子</p>
+</li>
+
+<li class="v-rule" id="c3">
+<p class="k6h"><span class="k6n">3</span><b>1台核电机组停运的第二天，东北与东京的一次调频采购量减少了</b><span class="k6v v-rule">按规则传到</span></p>
+<p class="k6flow"><span>柏崎刈羽6号机组的停运</span><i>→</i><span>应对最大一台发电机的备量</span><i>→</i><span>东北与东京的一次调频采购量</span></p>
+<p><span class="k6lb">什么，多少</span>2026年3月14日，柏崎刈羽核电站的6号机组（1,356MW）停运了。第二天，东北与东京的一次调频采购量合计减少了 144MW（东北 −32MW，东京 −112MW）。这比公开的表换版早2〜3天；发电机恢复运行时，采购量也恢复了同样的量。这是只发生过1次的事。</p>
+<p><span class="k6lb">路径</span>一次调频的采购量中，包含应对“最大一台发电机突然停机”的备量。这台最大的机组停运期间，要防备的对象变小，所以采购量减少。</p>
+<p><span class="k6lb">弄清楚的事</span>输配电企业没有等公开的表换版，从第二天起就减少了采购量。多数储能进入的座位数，不包含这部分备量，所以保持 161.7MW 没有变动。</p>
+<p class="k6go"><b>在市场报告中</b> → 每日展望的「<a class="c54a" target="_top" href="/en/research/flash#drivers">Power plant outages (thermal, pumped hydro, nuclear)</a>」（英文）图</p>
+</li>
+
+<li class="v-rule" id="c4">
+<p class="k6h"><span class="k6n">4</span><b>上一年节假日的夜晚越安静的月份，第二年东日本的一次调频的表越大</b><span class="k6v v-rule">按规则传到</span></p>
+<p class="k6flow"><span>上一年度同月的最小需求</span><i>→</i><span>东日本的一次调频的表的公式</span><i>→</i><span>下一年度东日本的一次调频的表</span></p>
+<p><span class="k6lb">什么，多少</span>东日本的3个分区（北海道・东北・东京）的一次调频的表中，应对大型发电机停机的部分，自2026年10月起，改为根据上一年度同月的“最小需求”（用电量的最小值）来计算。上一年度6个月（2025年10月〜2026年3月）的最小值，全部出现在周末・节假日的夜晚（包括周一凌晨），或元旦的白天。与按普通工作日夜晚的最小值来定的情形相比，2026年10月〜2027年3月的表，每月大 6.8〜34.5MW。这是对已公布的表，按公式所做的计算。不是对采购量的预测。</p>
+<p><span class="k6lb">路径</span>为什么按最小需求来定？大型发电机停机、频率下降时，需求也会自然地减少一点。减少的量，需求越大就越大。所以，在需求最小的时候，准备得最多。</p>
+<p><span class="k6lb">弄清楚的事</span>节假日的夜晚越安静的月份，第二年的同一个月就准备得越多。</p>
+<p class="k6go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-quantity#need">采购量与座位「采购量是怎样决定的」</a>　<b>在市场报告中</b> → 每日展望的「<a class="c54a" target="_top" href="/en/research/flash#schedule">Scheduled items (next 3 months)</a>」（英文）中，所需量的表更换的日子</p>
+</li>
+
+<li class="v-rule" id="c5">
+<p class="k6h"><span class="k6n">5</span><b>抽水蓄能合同更替的日子，市场采购量像台阶一样变动</b><span class="k6v v-rule">按规则传到</span></p>
+<p class="k6flow"><span>抽水蓄能的随意合同（开始・结束・停运）</span><i>→</i><span>从表中扣除的量</span><i>→</i><span>采购量</span></p>
+<p><span class="k6lb">什么，多少</span>与抽水蓄能电站（让水在上下两个水池间往返来储存电力的电站）的合同更替的日子，采购量像台阶一样变动。在东京，2026年5月26日，三次备用①的采购量减少了 824.4MW。在关西，11月2日，三次备用①的采购量增加了 220.1MW（这是只有1次的例子：签约的抽水蓄能的停运，出现在关西输配电企业的资料中。与电厂停运公告中的量，按日并不吻合）。</p>
+<p><span class="k6lb">路径</span>输配电企业有时不经过市场，与抽水蓄能电站签订待命合同（随意合同，随意契約）。这部分不必在市场里买，所以从采购量中扣除。在合同开始的日子、结束的日子，以及签约的抽水蓄能停运的日子，扣除的量会改变。</p>
+<p><span class="k6lb">弄清楚的事</span>在市场之外确保的量改变的日子，市场采购量也在同一天改变了。</p>
+<p class="k6go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-quantity#need">采购量与座位「采购量是怎样决定的」</a>　<b>在市场报告中</b> → 每日展望的「<a class="c54a" target="_top" href="/en/research/flash#schedule">Scheduled items (next 3 months)</a>」（英文）</p>
+</li>
+
+<li class="v-hit" id="c6">
+<p class="k6h"><span class="k6n">6</span><b>炎热反映到了火电・抽水蓄能的报价上，没有反映到储能的报价上</b><span class="k6v v-hit">传到了（二次调频①）</span><span class="k6v v-half">一半（一次调频的报价）</span></p>
+<p class="k6flow"><span>炎热的日子</span><i>→</i><span>用电量・批发电价</span><i>→</i><span>火电・抽水蓄能的报价</span></p>
+<p><span class="k6lb">什么，多少</span>表示需要制冷的炎热程度的指标（制冷度日）每增加1℃，二次调频①傍晚的价格为 +0.63日元（2026年3月14日〜8月）。热带夜的地点比平常多的日子（多出1个标准差），一次调频的报价为：火电 +0.215日元，抽水蓄能 +0.787日元，储能 +0.012日元（2026年4〜8月）。</p>
+<p><span class="k6lb">路径</span>炎热的日子，用电量增加，批发电价上涨，火电・抽水蓄能的报价上升。扣除批发电价与用电量的部分后，炎热的作用就消失了（是批发市场的翻版）。</p>
+<p><span class="k6lb">弄清楚的事</span>炎热经由批发电价，反映到了火电・抽水蓄能的报价上，没有反映到储能的报价上。不过，2026年4〜6月储能的报价，有很多时段顶在上限价格（待命价格的最高值）上，也有可能是想涨也涨不了。9月起，无论是储能的报价还是火电的报价，炎热的作用都无法与偶然区分开。</p>
+<p class="k6go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-daily#weather">每日走势「天气・气温」</a></p>
+</li>
+
+<li class="v-hit" id="c7">
+<p class="k6h"><span class="k6n">7</span><b>休息日，待命也以低价中标</b><span class="k6v v-hit">传到了</span></p>
+<p class="k6flow"><span>休息日</span><i>→</i><span>用电量・火电・批发电价一起下降</span><i>→</i><span>价格</span></p>
+<p><span class="k6lb">什么，多少</span>休息日的价格比工作日低。一次调频 −0.155〜−0.521日元，二次调频① −0.420〜−0.437日元，三次备用② −0.35〜−2.04日元（−30〜−60%。因计算方法而异）。不同时期，幅度不同（一次调频只有2026年3月14日〜8月为 −0.065日元，在偶然的范围之内）。</p>
+<p><span class="k6lb">路径</span>休息日，用电量、火电的出力、批发电价一起下降。哪一个才是路径，我们没有认定为某一个。</p>
+<p><span class="k6lb">弄清楚的事</span>在用电量・火电・批发电价一起下降的日子，待命也以低价中标。没有传到座位的价格。</p>
+<p class="k6go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-daily#calendar">每日走势「星期・节假日」</a>　<b>在市场报告中</b> → 每日展望的「<a class="c54a" target="_top" href="/en/research/flash#drivers">Calendar (next 14 days)</a>」（英文）带</p>
+</li>
+
+<li class="v-hit" id="c8">
+<p class="k6h"><span class="k6n">8</span><b>同样的天空，东北与九州的方向却相反</b><span class="k6v v-hit">传到了</span><span class="k6v v-est">含推定</span></p>
+<p class="k6flow"><span>晴天・阴天</span><i>→</i><span>东北与九州的太阳能・批发电价</span><i>→</i><span>东北・九州的待命价格</span></p>
+<p><span class="k6lb">什么，多少</span>九州，越是晴天越便宜（三次备用①，太阳辐射量每增加 1MJ/㎡ 为 −0.040〜−0.272日元）。东北，越是阴天・雨天越便宜（湿度每高10%为 −0.138〜−0.486日元）。同样的天空，方向相反。</p>
+<p><span class="k6lb">路径</span>中间的路径，没有确定为1条。九州可以读作：天一晴，白天的太阳能就使批发电价下降的一方（推定）。</p>
+<p><span class="k6lb">弄清楚的事</span>同样的天气，在不同分区起作用的方向可能相反。不过，这是试过9个分区的全部组合之后，事后挑出的2个。确定程度，请看低一档。</p>
+<p class="k6go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-quantity#area">采购量与座位「各分区价格不同的原因，与联络线」</a>　<b>在市场报告中</b> → 每日展望的「<a class="c54a" target="_top" href="/en/research/flash#why">Why high, why low</a>」（英文）</p>
+</li>
+
+<li class="v-no" id="c9">
+<p class="k6h"><span class="k6n">9</span><b>批发电价涨到约3倍，三次备用①的价格仍然持平</b><span class="k6v v-no">未传到（与规则相符）</span><span class="k6v v-est">含推定</span></p>
+<p class="k6flow"><span>与燃料涨价同一时期，批发电价涨到约3倍</span><i>→</i><span>三次备用①的价格持平</span></p>
+<p><span class="k6lb">什么，多少</span>批发电价从2024年4月的 9.4日元/kWh，到2026年11月的 29.2日元/kWh，涨到约3倍。比较同样的2个月，三次备用①的价格为 2.53日元 → 2.46日元，基本持平。即使在燃料进一步涨价的2026年2月到11月，批发电价涨到约2.8倍，待命的价格（二次调频①・三次备用①・复合产品）也在 0.9〜1.4倍的范围内。</p>
+<p><span class="k6lb">路径</span>火电报价的参考值，是批发电价与燃料成本之“差”。如果批发电价的上涨是燃料涨价所致，差就不会扩大，所以报价不动是合乎道理的（推定。差的各月数值，还没有算出）。至于是不是燃料推高了批发电价，以这一期间的月数还无法证实。待命的价格没有像批发电价那样变动的原因，也无法与同一时期的规则变更（改为日前交易・报价价格参考值的修订・上限价格的下调）分开。</p>
+<p><span class="k6lb">弄清楚的事</span>批发电价涨到约3倍，待命的价格却没有像批发电价那样变动。这与“批发电价与燃料成本之差不扩大，报价的参考值就不动”这一规则相符。</p>
+<figure class="c50fig" id="fig-k2" style="--fmin:600px"><figcaption class="c50top">图2　批发电价涨到约3倍，三次备用①的价格在2026年11月与2024年4月大致相同（2024年4月＝100）</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="k2-t k2-d">
+<title id="k2-t">批发电价涨到约3倍，三次备用①的价格在2026年11月与2024年4月大致相同（2024年4月＝100）</title>
+<desc id="k2-d">批发电价: 9.44→29.18 (100→309) / 三次备用①的价格: 2.53→2.46 (100→97)</desc>
+<line x1="58.0" y1="354.0" x2="514.0" y2="354.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="358.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="58.0" y1="262.8" x2="514.0" y2="262.8" stroke="#9A9A9A" stroke-width="1.2"/>
+<text x="50.0" y="267.3" font-size="12.5" fill="#666666" text-anchor="end">100</text>
+<line x1="58.0" y1="171.6" x2="514.0" y2="171.6" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="176.1" font-size="12.5" fill="#666666" text-anchor="end">200</text>
+<line x1="58.0" y1="80.5" x2="514.0" y2="80.5" stroke="#E6E6E6" stroke-width="1"/>
+<text x="50.0" y="85.0" font-size="12.5" fill="#666666" text-anchor="end">300</text>
+<text x="12.0" y="20.0" font-size="12.5" fill="#666666" text-anchor="start">2024年4月＝100</text>
+<text x="65.1" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">24年4月</text>
+<text x="150.6" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">24年10月</text>
+<text x="236.1" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">25年4月</text>
+<text x="321.6" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">25年10月</text>
+<text x="407.1" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">26年4月</text>
+<text x="492.6" y="372.0" font-size="12" fill="#1F2A48" text-anchor="middle">26年10月</text>
+<path d="M65.1,262.8 L79.4,261.1 L93.6,248.5 L107.9,217.3 L122.1,214.1 L136.4,219.2 L150.6,231.5 L164.9,234.0 L179.1,235.6 L193.4,233.9 L207.6,219.4 L221.9,244.8 L236.1,259.2 L250.4,267.8 L264.6,249.0 L278.9,230.9 L293.1,238.3 L307.4,241.8 L321.6,241.3 L335.9,252.1 L350.1,251.8 L364.4,245.1 L378.6,253.1 L392.9,236.9 L407.1,211.3 L421.4,218.2 L435.6,208.2 L449.9,181.0 L464.1,169.1 L478.4,169.3 L492.6,136.6 L506.9,72.2" stroke="#C49A3C" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="65.1" cy="262.8" r="4.5" fill="#C49A3C" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="506.9" cy="72.2" r="4.5" fill="#C49A3C" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M65.1,262.8 L79.4,265.0 L93.6,258.9 L107.9,260.3 L122.1,235.4 L136.4,242.6 L150.6,237.2 L164.9,252.0 L179.1,265.3 L193.4,266.8 L207.6,268.6 L221.9,262.8 L236.1,272.9 L250.4,258.1 L264.6,262.5 L278.9,230.0 L293.1,253.1 L307.4,258.1 L321.6,267.9 L335.9,270.0 L350.1,266.8 L364.4,278.3 L378.6,282.3 L392.9,279.0 L407.1,263.2 L421.4,265.0 L435.6,279.0 L449.9,272.9 L464.1,261.0 L478.4,272.6 L492.6,259.2 L506.9,265.3" stroke="#3B5BA9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="65.1" cy="262.8" r="4.5" fill="#3B5BA9" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="506.9" cy="265.3" r="4.5" fill="#3B5BA9" stroke="#FFFFFF" stroke-width="2"/>
+<text x="526.0" y="68.2" font-size="12.5" fill="#333333" text-anchor="start" font-weight="700">批发电价</text>
+<text x="526.0" y="84.2" font-size="12" fill="#333333" text-anchor="start">9.4 → 29.2日元/kWh</text>
+<text x="526.0" y="100.2" font-size="12" fill="#666666" text-anchor="start">2026年11月为 309</text>
+<text x="526.0" y="261.3" font-size="12.5" fill="#333333" text-anchor="start" font-weight="700">三次备用①的价格</text>
+<text x="526.0" y="277.3" font-size="12" fill="#333333" text-anchor="start">2.53 → 2.46日元/kW・30分钟</text>
+<text x="526.0" y="293.3" font-size="12" fill="#666666" text-anchor="start">2026年11月为 97</text>
+<line x1="64.0" y1="52.0" x2="82.0" y2="52.0" stroke="#C49A3C" stroke-width="3" stroke-linecap="round"/>
+<text x="88.0" y="56.0" font-size="12" fill="#1F2A48" text-anchor="start">批发电价</text>
+<line x1="159.6" y1="52.0" x2="177.6" y2="52.0" stroke="#3B5BA9" stroke-width="3" stroke-linecap="round"/>
+<text x="183.6" y="56.0" font-size="12" fill="#1F2A48" text-anchor="start">三次备用①的价格</text>
+</svg></div><figcaption>出处：本公司根据日本电力交易所（JEPX）现货市场的交易结果，以及电力供需调整力交易所（EPRX）的交易结果汇总。两者都是月平均，以2024年4月为100。2026年10月的三次备用①为速报值，11月截至27日。</figcaption></figure>
+<p class="k6go"><b>详细内容</b> → <a class="c54a" target="_top" href="/zh-column-balancing-stats-bids#bidders">报价与价格「卖方有2种」</a></p>
+</li>
+</ul>
+
+<!-- scix-guide: 立場別の導線と用語集（2026-11-30） -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0 0 8px">想看现在在售的项目，请打开<a target="_top" href="https://dealroom.scix.co.jp/en" style="color:#1F2A48;font-weight:600" data-cta="mid" data-cta-target="market">蓄电所市场</a>（浏览无需注册，画面为英文）。项目名称、所在县市、规模、电力手续阶段与照片都可查看；价格与资料在免费注册后可见。购买的步骤见<a target="_top" href="/zh-column-transfer" style="color:#1F2A48;font-weight:600">如何购买项目</a>。</p>
+  <p style="margin:0;font-size:13px;color:#555555">本文术语：<a target="_top" href="/zh-glossary#term-辅助服务市场需給調整市場" style="color:#1F2A48">辅助服务市场</a> ・ <a target="_top" href="/zh-glossary#term-一次调整力" style="color:#1F2A48">一次调频</a> ・ <a target="_top" href="/zh-glossary#term-复合商品" style="color:#1F2A48">复合产品</a> ・ <a target="_top" href="/zh-glossary#term-JEPX日本批发电力交易所" style="color:#1F2A48">JEPX</a> ／ <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
+  <p style="margin:8px 0 0;font-size:13px;color:#555555">市场数字： <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">市场数据（英文页面）</a>・<a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600">市场笔记（英文页面）</a></p>
+</aside>
+
+<h2 id="map">传到的事物与没有传到的事物的地图</h2>
+<p>地图有3张。行，是远处事物的9个类别。列，是6个产品加上座位，共7列。格子的颜色与字，表示传到的方式。把9个类别，与7列各自的“价格”“采购量”“买到的比例”对照，所以一共是189格。有所传到的有43格（按规则传到 7・传到了 15・一半 21），没有传到的有146格。</p>
+<p class="c54note">三次备用①与复合产品，同一份报价会出现在两边。合并计算则为162格，有所传到的有37格（按规则传到 6・传到了 12・一半 19），没有传到的有125格。</p>
+
+<h3>价格</h3>
+<figure class="c50fig" id="fig-m1" style="--fmin:600px"><figcaption class="c50top">图3　价格的地图。“传到了”排在火电・抽水蓄能主要出售的产品，以及休息日的一次调频上</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="m1-t m1-d">
+<title id="m1-t">价格的地图。“传到了”排在火电・抽水蓄能主要出售的产品，以及休息日的一次调频上</title>
+<desc id="m1-d">按规则传到 0・传到了 15・一半 6・未传到 42 / ① 气温・湿度: 一次调频 一半, 二次调频① 传到了, 二次调频② 传到了, 三次备用① 传到了, 复合产品 传到了, 三次备用② 一半 / ② 太阳辐射・云・雨: 二次调频① 传到了, 二次调频② 传到了, 三次备用① 传到了, 复合产品 传到了, 三次备用② 传到了 / ③ 风: 未传到 / ④ 日历・休息日: 一次调频 传到了, 二次调频① 传到了, 二次调频② 传到了, 三次备用① 传到了, 复合产品 传到了, 三次备用② 传到了 / ⑤ 事件（台风・地震等）: 三次备用② 一半 / ⑥ 电厂的停运与恢复: 一次调频 一半, 座位 一半, 二次调频② 一半 / ⑦ 燃料・汇率: 未传到 / ⑧ 股市・利率: 未传到 / ⑨ 本应无关的东西: 未传到</desc>
+<text x="24.0" y="26.0" font-size="13.5" fill="#1F2A48" text-anchor="start" font-weight="700">按规则传到 0・传到了 15・一半 6・未传到 42</text>
+<text x="24.0" y="62.0" font-size="11.5" fill="#666666" text-anchor="start">远处事物的类别</text>
+<text x="254.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">一次调频</text>
+<text x="322.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">座位</text>
+<text x="390.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">二次调频①</text>
+<text x="458.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">二次调频②</text>
+<text x="526.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">三次备用①</text>
+<text x="594.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">复合产品</text>
+<text x="662.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">三次备用②</text>
+<line x1="24.0" y1="74.0" x2="696.0" y2="74.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="94.0" font-size="12.5" fill="#1F2A48" text-anchor="start">① 气温・湿度</text>
+<g><title>① 气温・湿度 × 一次调频: 一半</title><rect x="224.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="254.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>① 气温・湿度 × 座位: 未传到</title><rect x="292.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① 气温・湿度 × 二次调频①: 传到了</title><rect x="360.0" y="78.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="390.0" y="94.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>① 气温・湿度 × 二次调频②: 传到了</title><rect x="428.0" y="78.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="458.0" y="94.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>① 气温・湿度 × 三次备用①: 传到了</title><rect x="496.0" y="78.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="526.0" y="94.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>① 气温・湿度 × 复合产品: 传到了</title><rect x="564.0" y="78.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="594.0" y="94.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>① 气温・湿度 × 三次备用②: 一半</title><rect x="632.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="662.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<line x1="24.0" y1="104.0" x2="696.0" y2="104.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="124.0" font-size="12.5" fill="#1F2A48" text-anchor="start">② 太阳辐射・云・雨</text>
+<g><title>② 太阳辐射・云・雨 × 一次调频: 未传到</title><rect x="224.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 座位: 未传到</title><rect x="292.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 二次调频①: 传到了</title><rect x="360.0" y="108.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="390.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>② 太阳辐射・云・雨 × 二次调频②: 传到了</title><rect x="428.0" y="108.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="458.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>② 太阳辐射・云・雨 × 三次备用①: 传到了</title><rect x="496.0" y="108.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="526.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>② 太阳辐射・云・雨 × 复合产品: 传到了</title><rect x="564.0" y="108.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="594.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>② 太阳辐射・云・雨 × 三次备用②: 传到了</title><rect x="632.0" y="108.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="662.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<line x1="24.0" y1="134.0" x2="696.0" y2="134.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="154.0" font-size="12.5" fill="#1F2A48" text-anchor="start">③ 风</text>
+<g><title>③ 风 × 一次调频: 未传到</title><rect x="224.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 座位: 未传到</title><rect x="292.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 二次调频①: 未传到</title><rect x="360.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 二次调频②: 未传到</title><rect x="428.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 三次备用①: 未传到</title><rect x="496.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 复合产品: 未传到</title><rect x="564.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 三次备用②: 未传到</title><rect x="632.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="164.0" x2="696.0" y2="164.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="184.0" font-size="12.5" fill="#1F2A48" text-anchor="start">④ 日历・休息日</text>
+<g><title>④ 日历・休息日 × 一次调频: 传到了</title><rect x="224.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="254.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>④ 日历・休息日 × 座位: 未传到</title><rect x="292.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ 日历・休息日 × 二次调频①: 传到了</title><rect x="360.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="390.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>④ 日历・休息日 × 二次调频②: 传到了</title><rect x="428.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="458.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>④ 日历・休息日 × 三次备用①: 传到了</title><rect x="496.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="526.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>④ 日历・休息日 × 复合产品: 传到了</title><rect x="564.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="594.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<g><title>④ 日历・休息日 × 三次备用②: 传到了</title><rect x="632.0" y="168.0" width="60.0" height="22" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/><text x="662.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text></g>
+<line x1="24.0" y1="194.0" x2="696.0" y2="194.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="214.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑤ 事件（台风・地震等）</text>
+<g><title>⑤ 事件（台风・地震等） × 一次调频: 未传到</title><rect x="224.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 座位: 未传到</title><rect x="292.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 二次调频①: 未传到</title><rect x="360.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 二次调频②: 未传到</title><rect x="428.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 三次备用①: 未传到</title><rect x="496.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 复合产品: 未传到</title><rect x="564.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 三次备用②: 一半</title><rect x="632.0" y="198.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="662.0" y="214.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<line x1="24.0" y1="224.0" x2="696.0" y2="224.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="244.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑥ 电厂的停运与恢复</text>
+<g><title>⑥ 电厂的停运与恢复 × 一次调频: 一半</title><rect x="224.0" y="228.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="254.0" y="244.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 座位: 一半</title><rect x="292.0" y="228.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="322.0" y="244.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 二次调频①: 未传到</title><rect x="360.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 二次调频②: 一半</title><rect x="428.0" y="228.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="458.0" y="244.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 三次备用①: 未传到</title><rect x="496.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 复合产品: 未传到</title><rect x="564.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 三次备用②: 未传到</title><rect x="632.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="254.0" x2="696.0" y2="254.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="274.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑦ 燃料・汇率</text>
+<g><title>⑦ 燃料・汇率 × 一次调频: 未传到</title><rect x="224.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 座位: 未传到</title><rect x="292.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 二次调频①: 未传到</title><rect x="360.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 二次调频②: 未传到</title><rect x="428.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 三次备用①: 未传到</title><rect x="496.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 复合产品: 未传到</title><rect x="564.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 三次备用②: 未传到</title><rect x="632.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="284.0" x2="696.0" y2="284.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="304.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑧ 股市・利率</text>
+<g><title>⑧ 股市・利率 × 一次调频: 未传到</title><rect x="224.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 座位: 未传到</title><rect x="292.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 二次调频①: 未传到</title><rect x="360.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 二次调频②: 未传到</title><rect x="428.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 三次备用①: 未传到</title><rect x="496.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 复合产品: 未传到</title><rect x="564.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 三次备用②: 未传到</title><rect x="632.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="314.0" x2="696.0" y2="314.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="334.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑨ 本应无关的东西</text>
+<g><title>⑨ 本应无关的东西 × 一次调频: 未传到</title><rect x="224.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 座位: 未传到</title><rect x="292.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 二次调频①: 未传到</title><rect x="360.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 二次调频②: 未传到</title><rect x="428.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 三次备用①: 未传到</title><rect x="496.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 复合产品: 未传到</title><rect x="564.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 三次备用②: 未传到</title><rect x="632.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="344.0" x2="696.0" y2="344.0" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="24.0" y="359.0" width="22" height="18" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/>
+<text x="35.0" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">规</text>
+<text x="52.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">按规则传到</text>
+<rect x="136.0" y="359.0" width="22" height="18" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/>
+<text x="147.0" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text>
+<text x="164.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">传到了</text>
+<rect x="223.2" y="359.0" width="22" height="18" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/>
+<text x="234.2" y="372.0" font-size="11.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text>
+<text x="251.2" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">一半</text>
+<rect x="298.0" y="359.0" width="22" height="18" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/>
+<text x="309.0" y="372.0" font-size="11.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text>
+<text x="326.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">未传到</text>
+<text x="24.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="start">三次备用①与复合产品，同一份报价会出现在两边（两列是同一个事实）。一次调频是含座位部分的整体。</text>
+</svg></div><figcaption>出处：本公司汇总。电力供需调整力交易所（EPRX）的交易结果等公开数值（2024年4月1日〜2026年11月27日）。判定的用语，见正文的「远处的事物传到的路径，有3条」。</figcaption></figure>
+<p>“传到了”的15格，全部在价格的地图上。它们排在气温・湿度（①）、天空状况（②）、休息日（④）这3行中，火电・抽水蓄能主要出售的产品与一次调频的列上。座位一列，只有1个“一半”（是关西签约的抽水蓄能停运之后的那1次）。风（③）、燃料・汇率（⑦）、股市・利率（⑧）、本应无关的东西（⑨）这几行，全部是“未传到”。</p>
+
+<h3>采购量</h3>
+<figure class="c50fig" id="fig-m2" style="--fmin:600px"><figcaption class="c50top">图4　采购量的地图。“按规则传到”排在电厂的停运与恢复一行</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="m2-t m2-d">
+<title id="m2-t">采购量的地图。“按规则传到”排在电厂的停运与恢复一行</title>
+<desc id="m2-d">按规则传到 7・传到了 0・一半 4・未传到 52 / ① 气温・湿度: 三次备用① 一半, 复合产品 一半, 三次备用② 一半 / ② 太阳辐射・云・雨: 三次备用② 按规则传到 / ③ 风: 未传到 / ④ 日历・休息日: 一次调频 按规则传到 / ⑤ 事件（台风・地震等）: 三次备用② 一半 / ⑥ 电厂的停运与恢复: 一次调频 按规则传到, 二次调频① 按规则传到, 二次调频② 按规则传到, 三次备用① 按规则传到, 复合产品 按规则传到 / ⑦ 燃料・汇率: 未传到 / ⑧ 股市・利率: 未传到 / ⑨ 本应无关的东西: 未传到</desc>
+<text x="24.0" y="26.0" font-size="13.5" fill="#1F2A48" text-anchor="start" font-weight="700">按规则传到 7・传到了 0・一半 4・未传到 52</text>
+<text x="24.0" y="62.0" font-size="11.5" fill="#666666" text-anchor="start">远处事物的类别</text>
+<text x="254.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">一次调频</text>
+<text x="322.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">座位</text>
+<text x="390.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">二次调频①</text>
+<text x="458.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">二次调频②</text>
+<text x="526.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">三次备用①</text>
+<text x="594.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">复合产品</text>
+<text x="662.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">三次备用②</text>
+<line x1="24.0" y1="74.0" x2="696.0" y2="74.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="94.0" font-size="12.5" fill="#1F2A48" text-anchor="start">① 气温・湿度</text>
+<g><title>① 气温・湿度 × 一次调频: 未传到</title><rect x="224.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① 气温・湿度 × 座位: 未传到</title><rect x="292.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① 气温・湿度 × 二次调频①: 未传到</title><rect x="360.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① 气温・湿度 × 二次调频②: 未传到</title><rect x="428.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① 气温・湿度 × 三次备用①: 一半</title><rect x="496.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="526.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>① 气温・湿度 × 复合产品: 一半</title><rect x="564.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="594.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>① 气温・湿度 × 三次备用②: 一半</title><rect x="632.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="662.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<line x1="24.0" y1="104.0" x2="696.0" y2="104.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="124.0" font-size="12.5" fill="#1F2A48" text-anchor="start">② 太阳辐射・云・雨</text>
+<g><title>② 太阳辐射・云・雨 × 一次调频: 未传到</title><rect x="224.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 座位: 未传到</title><rect x="292.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 二次调频①: 未传到</title><rect x="360.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 二次调频②: 未传到</title><rect x="428.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 三次备用①: 未传到</title><rect x="496.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 复合产品: 未传到</title><rect x="564.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 三次备用②: 按规则传到</title><rect x="632.0" y="108.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="662.0" y="124.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">规</text></g>
+<line x1="24.0" y1="134.0" x2="696.0" y2="134.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="154.0" font-size="12.5" fill="#1F2A48" text-anchor="start">③ 风</text>
+<g><title>③ 风 × 一次调频: 未传到</title><rect x="224.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 座位: 未传到</title><rect x="292.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 二次调频①: 未传到</title><rect x="360.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 二次调频②: 未传到</title><rect x="428.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 三次备用①: 未传到</title><rect x="496.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 复合产品: 未传到</title><rect x="564.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 三次备用②: 未传到</title><rect x="632.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="164.0" x2="696.0" y2="164.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="184.0" font-size="12.5" fill="#1F2A48" text-anchor="start">④ 日历・休息日</text>
+<g><title>④ 日历・休息日 × 一次调频: 按规则传到</title><rect x="224.0" y="168.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="254.0" y="184.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">规</text></g>
+<g><title>④ 日历・休息日 × 座位: 未传到</title><rect x="292.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ 日历・休息日 × 二次调频①: 未传到</title><rect x="360.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ 日历・休息日 × 二次调频②: 未传到</title><rect x="428.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ 日历・休息日 × 三次备用①: 未传到</title><rect x="496.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ 日历・休息日 × 复合产品: 未传到</title><rect x="564.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ 日历・休息日 × 三次备用②: 未传到</title><rect x="632.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="194.0" x2="696.0" y2="194.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="214.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑤ 事件（台风・地震等）</text>
+<g><title>⑤ 事件（台风・地震等） × 一次调频: 未传到</title><rect x="224.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 座位: 未传到</title><rect x="292.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 二次调频①: 未传到</title><rect x="360.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 二次调频②: 未传到</title><rect x="428.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 三次备用①: 未传到</title><rect x="496.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 复合产品: 未传到</title><rect x="564.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 三次备用②: 一半</title><rect x="632.0" y="198.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="662.0" y="214.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<line x1="24.0" y1="224.0" x2="696.0" y2="224.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="244.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑥ 电厂的停运与恢复</text>
+<g><title>⑥ 电厂的停运与恢复 × 一次调频: 按规则传到</title><rect x="224.0" y="228.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="254.0" y="244.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">规</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 座位: 未传到</title><rect x="292.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 二次调频①: 按规则传到</title><rect x="360.0" y="228.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="390.0" y="244.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">规</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 二次调频②: 按规则传到</title><rect x="428.0" y="228.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="458.0" y="244.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">规</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 三次备用①: 按规则传到</title><rect x="496.0" y="228.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="526.0" y="244.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">规</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 复合产品: 按规则传到</title><rect x="564.0" y="228.0" width="60.0" height="22" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/><text x="594.0" y="244.0" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">规</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 三次备用②: 未传到</title><rect x="632.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="254.0" x2="696.0" y2="254.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="274.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑦ 燃料・汇率</text>
+<g><title>⑦ 燃料・汇率 × 一次调频: 未传到</title><rect x="224.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 座位: 未传到</title><rect x="292.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 二次调频①: 未传到</title><rect x="360.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 二次调频②: 未传到</title><rect x="428.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 三次备用①: 未传到</title><rect x="496.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 复合产品: 未传到</title><rect x="564.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 三次备用②: 未传到</title><rect x="632.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="284.0" x2="696.0" y2="284.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="304.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑧ 股市・利率</text>
+<g><title>⑧ 股市・利率 × 一次调频: 未传到</title><rect x="224.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 座位: 未传到</title><rect x="292.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 二次调频①: 未传到</title><rect x="360.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 二次调频②: 未传到</title><rect x="428.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 三次备用①: 未传到</title><rect x="496.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 复合产品: 未传到</title><rect x="564.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 三次备用②: 未传到</title><rect x="632.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="314.0" x2="696.0" y2="314.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="334.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑨ 本应无关的东西</text>
+<g><title>⑨ 本应无关的东西 × 一次调频: 未传到</title><rect x="224.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 座位: 未传到</title><rect x="292.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 二次调频①: 未传到</title><rect x="360.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 二次调频②: 未传到</title><rect x="428.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 三次备用①: 未传到</title><rect x="496.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 复合产品: 未传到</title><rect x="564.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 三次备用②: 未传到</title><rect x="632.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="344.0" x2="696.0" y2="344.0" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="24.0" y="359.0" width="22" height="18" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/>
+<text x="35.0" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">规</text>
+<text x="52.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">按规则传到</text>
+<rect x="136.0" y="359.0" width="22" height="18" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/>
+<text x="147.0" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text>
+<text x="164.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">传到了</text>
+<rect x="223.2" y="359.0" width="22" height="18" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/>
+<text x="234.2" y="372.0" font-size="11.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text>
+<text x="251.2" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">一半</text>
+<rect x="298.0" y="359.0" width="22" height="18" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/>
+<text x="309.0" y="372.0" font-size="11.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text>
+<text x="326.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">未传到</text>
+<text x="24.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="start">三次备用①与复合产品，同一份报价会出现在两边（两列是同一个事实）。一次调频是含座位部分的整体。</text>
+</svg></div><figcaption>出处：本公司汇总。电力供需调整力交易所（EPRX）的交易结果等公开数值（2024年4月1日〜2026年11月27日）。判定的用语，见正文的「远处的事物传到的路径，有3条」。</figcaption></figure>
+<p>“按规则传到”的7格，全部在采购量的地图上。电厂的停运与恢复（⑥，含抽水蓄能合同的更替）一行有5个，天空状况（②）× 三次备用②、日历（④）× 一次调频，各1个。在电力余裕小的时段更换三次备用②的表这条规则（关联①），没有归入9个类别中的任何一类，所以在地图之外（同样的时段里，未买足的时段增加的部分，归入了气温・湿度（①）一行）。</p>
+
+<h3>买到的比例</h3>
+<figure class="c50fig" id="fig-m3" style="--fmin:600px"><figcaption class="c50top">图5　买到的比例的地图。没有明确传到的事物，最多只到“一半”</figcaption><p class="c50hint">← 可左右滑动 →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="m3-t m3-d">
+<title id="m3-t">买到的比例的地图。没有明确传到的事物，最多只到“一半”</title>
+<desc id="m3-d">按规则传到 0・传到了 0・一半 11・未传到 52 / ① 气温・湿度: 二次调频① 一半, 二次调频② 一半, 三次备用① 一半, 复合产品 一半 / ② 太阳辐射・云・雨: 未传到 / ③ 风: 未传到 / ④ 日历・休息日: 一次调频 一半, 座位 一半, 二次调频① 一半, 二次调频② 一半, 三次备用② 一半 / ⑤ 事件（台风・地震等）: 未传到 / ⑥ 电厂的停运与恢复: 二次调频① 一半, 二次调频② 一半 / ⑦ 燃料・汇率: 未传到 / ⑧ 股市・利率: 未传到 / ⑨ 本应无关的东西: 未传到</desc>
+<text x="24.0" y="26.0" font-size="13.5" fill="#1F2A48" text-anchor="start" font-weight="700">按规则传到 0・传到了 0・一半 11・未传到 52</text>
+<text x="24.0" y="62.0" font-size="11.5" fill="#666666" text-anchor="start">远处事物的类别</text>
+<text x="254.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">一次调频</text>
+<text x="322.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">座位</text>
+<text x="390.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">二次调频①</text>
+<text x="458.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">二次调频②</text>
+<text x="526.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">三次备用①</text>
+<text x="594.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">复合产品</text>
+<text x="662.0" y="62.0" font-size="12.5" fill="#1F2A48" text-anchor="middle" font-weight="700">三次备用②</text>
+<line x1="24.0" y1="74.0" x2="696.0" y2="74.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="94.0" font-size="12.5" fill="#1F2A48" text-anchor="start">① 气温・湿度</text>
+<g><title>① 气温・湿度 × 一次调频: 未传到</title><rect x="224.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① 气温・湿度 × 座位: 未传到</title><rect x="292.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>① 气温・湿度 × 二次调频①: 一半</title><rect x="360.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="390.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>① 气温・湿度 × 二次调频②: 一半</title><rect x="428.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="458.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>① 气温・湿度 × 三次备用①: 一半</title><rect x="496.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="526.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>① 气温・湿度 × 复合产品: 一半</title><rect x="564.0" y="78.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="594.0" y="94.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>① 气温・湿度 × 三次备用②: 未传到</title><rect x="632.0" y="78.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="94.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="104.0" x2="696.0" y2="104.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="124.0" font-size="12.5" fill="#1F2A48" text-anchor="start">② 太阳辐射・云・雨</text>
+<g><title>② 太阳辐射・云・雨 × 一次调频: 未传到</title><rect x="224.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 座位: 未传到</title><rect x="292.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 二次调频①: 未传到</title><rect x="360.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 二次调频②: 未传到</title><rect x="428.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 三次备用①: 未传到</title><rect x="496.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 复合产品: 未传到</title><rect x="564.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>② 太阳辐射・云・雨 × 三次备用②: 未传到</title><rect x="632.0" y="108.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="124.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="134.0" x2="696.0" y2="134.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="154.0" font-size="12.5" fill="#1F2A48" text-anchor="start">③ 风</text>
+<g><title>③ 风 × 一次调频: 未传到</title><rect x="224.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 座位: 未传到</title><rect x="292.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 二次调频①: 未传到</title><rect x="360.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 二次调频②: 未传到</title><rect x="428.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 三次备用①: 未传到</title><rect x="496.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 复合产品: 未传到</title><rect x="564.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>③ 风 × 三次备用②: 未传到</title><rect x="632.0" y="138.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="154.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="164.0" x2="696.0" y2="164.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="184.0" font-size="12.5" fill="#1F2A48" text-anchor="start">④ 日历・休息日</text>
+<g><title>④ 日历・休息日 × 一次调频: 一半</title><rect x="224.0" y="168.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="254.0" y="184.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>④ 日历・休息日 × 座位: 一半</title><rect x="292.0" y="168.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="322.0" y="184.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>④ 日历・休息日 × 二次调频①: 一半</title><rect x="360.0" y="168.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="390.0" y="184.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>④ 日历・休息日 × 二次调频②: 一半</title><rect x="428.0" y="168.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="458.0" y="184.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>④ 日历・休息日 × 三次备用①: 未传到</title><rect x="496.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ 日历・休息日 × 复合产品: 未传到</title><rect x="564.0" y="168.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="184.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>④ 日历・休息日 × 三次备用②: 一半</title><rect x="632.0" y="168.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="662.0" y="184.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<line x1="24.0" y1="194.0" x2="696.0" y2="194.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="214.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑤ 事件（台风・地震等）</text>
+<g><title>⑤ 事件（台风・地震等） × 一次调频: 未传到</title><rect x="224.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 座位: 未传到</title><rect x="292.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 二次调频①: 未传到</title><rect x="360.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 二次调频②: 未传到</title><rect x="428.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 三次备用①: 未传到</title><rect x="496.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 复合产品: 未传到</title><rect x="564.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑤ 事件（台风・地震等） × 三次备用②: 未传到</title><rect x="632.0" y="198.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="214.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="224.0" x2="696.0" y2="224.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="244.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑥ 电厂的停运与恢复</text>
+<g><title>⑥ 电厂的停运与恢复 × 一次调频: 未传到</title><rect x="224.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 座位: 未传到</title><rect x="292.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 二次调频①: 一半</title><rect x="360.0" y="228.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="390.0" y="244.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 二次调频②: 一半</title><rect x="428.0" y="228.0" width="60.0" height="22" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/><text x="458.0" y="244.0" font-size="12.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 三次备用①: 未传到</title><rect x="496.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 复合产品: 未传到</title><rect x="564.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑥ 电厂的停运与恢复 × 三次备用②: 未传到</title><rect x="632.0" y="228.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="244.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="254.0" x2="696.0" y2="254.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="274.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑦ 燃料・汇率</text>
+<g><title>⑦ 燃料・汇率 × 一次调频: 未传到</title><rect x="224.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 座位: 未传到</title><rect x="292.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 二次调频①: 未传到</title><rect x="360.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 二次调频②: 未传到</title><rect x="428.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 三次备用①: 未传到</title><rect x="496.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 复合产品: 未传到</title><rect x="564.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑦ 燃料・汇率 × 三次备用②: 未传到</title><rect x="632.0" y="258.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="274.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="284.0" x2="696.0" y2="284.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="304.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑧ 股市・利率</text>
+<g><title>⑧ 股市・利率 × 一次调频: 未传到</title><rect x="224.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 座位: 未传到</title><rect x="292.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 二次调频①: 未传到</title><rect x="360.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 二次调频②: 未传到</title><rect x="428.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 三次备用①: 未传到</title><rect x="496.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 复合产品: 未传到</title><rect x="564.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑧ 股市・利率 × 三次备用②: 未传到</title><rect x="632.0" y="288.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="304.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="314.0" x2="696.0" y2="314.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="26.0" y="334.0" font-size="12.5" fill="#1F2A48" text-anchor="start">⑨ 本应无关的东西</text>
+<g><title>⑨ 本应无关的东西 × 一次调频: 未传到</title><rect x="224.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="254.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 座位: 未传到</title><rect x="292.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="322.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 二次调频①: 未传到</title><rect x="360.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="390.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 二次调频②: 未传到</title><rect x="428.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="458.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 三次备用①: 未传到</title><rect x="496.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="526.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 复合产品: 未传到</title><rect x="564.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="594.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<g><title>⑨ 本应无关的东西 × 三次备用②: 未传到</title><rect x="632.0" y="318.0" width="60.0" height="22" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/><text x="662.0" y="334.0" font-size="12.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text></g>
+<line x1="24.0" y1="344.0" x2="696.0" y2="344.0" stroke="#E6E6E6" stroke-width="1"/>
+<rect x="24.0" y="359.0" width="22" height="18" fill="#3B5BA9" stroke="#3B5BA9" stroke-width="1" rx="4"/>
+<text x="35.0" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">规</text>
+<text x="52.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">按规则传到</text>
+<rect x="136.0" y="359.0" width="22" height="18" fill="#2E8B62" stroke="#2E8B62" stroke-width="1" rx="4"/>
+<text x="147.0" y="372.0" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">到</text>
+<text x="164.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">传到了</text>
+<rect x="223.2" y="359.0" width="22" height="18" fill="#F6E9C4" stroke="#C49A3C" stroke-width="1" rx="4"/>
+<text x="234.2" y="372.0" font-size="11.5" fill="#6B4E00" text-anchor="middle" font-weight="700">半</text>
+<text x="251.2" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">一半</text>
+<rect x="298.0" y="359.0" width="22" height="18" fill="#F6F6F4" stroke="#ECECE9" stroke-width="1" rx="4"/>
+<text x="309.0" y="372.0" font-size="11.5" fill="#A8A8A4" text-anchor="middle" font-weight="700">×</text>
+<text x="326.0" y="372.0" font-size="12" fill="#1F2A48" text-anchor="start">未传到</text>
+<text x="24.0" y="392.0" font-size="11.5" fill="#666666" text-anchor="start">三次备用①与复合产品，同一份报价会出现在两边（两列是同一个事实）。一次调频是含座位部分的整体。</text>
+</svg></div><figcaption>出处：本公司汇总。电力供需调整力交易所（EPRX）的交易结果等公开数值（2024年4月1日〜2026年11月27日）。判定的用语，见正文的「远处的事物传到的路径，有3条」。</figcaption></figure>
+<p>买到的比例的地图上，既没有“按规则传到”，也没有“传到了”。“一半”有11格。主要内容有2项。一是休息日报价量减少的部分。二是在电力余裕小的时段，未买足的时段增加的部分。第2项，扣除同一时段的批发电价与用电量的部分后，减少到约一半。我们的解读是：它们是一起出现的。</p>
+
+<h2 id="none">没有传到的事物，与能够分辨的最小幅度</h2>
+<p><strong>“未传到”并不是说没有作用。</strong>比如风，如果在风比平时强的日子（强出1个标准差），二次调频的价格变动超过约0.09日元，本应能被发现。结果没有发现。比这更小的作用，即使存在，用这段期间的数字，也无法与偶然区分开。下面列出各种事物“能够分辨的最小幅度”。数值不是严格的界线，而是参考值。</p>
+<ul class="k6none">
+<li><b>风（风速）</b>二次调频①・二次调频②的价格，0.083〜0.094日元（风速每1个标准差）。</li>
+<li><b>台风・地震・电厂的计划外停运・供需紧张时的指令</b>二次调频的价格，0.063〜0.079日元。</li>
+<li><b>股市・利率・恐慌指数（日经平均指数・VIX・国债收益率）</b>二次调频的价格，0.076〜0.079日元（每1个标准差）。</li>
+<li><b>汇率・原油的每日变化</b>二次调频的价格，0.071〜0.083日元（每1个标准差）。</li>
+<li><b>国政选举（2024年10月27日・2025年7月20日・2026年2月8日）</b>只有1天，所以能够分辨的最小幅度会变大。相对于平均值，需求上小于 22.6〜25.7%、二次调频①的价格上小于 30.8〜41.5% 的差，看不出来。</li>
+<li><b>大阪・关西世博会（关西・2025年度・184天）</b>需求为 12.9%，二次调频①的价格为 46.2%。会期与年和月的规律几乎重叠，所以变大。</li>
+<li><b>奥运会（巴黎・米兰。各17天）</b>需求为 9.9%・14.4%，待命的价格为 13.6〜17.5%。</li>
+<li><b>盂兰盆节・年末年初</b>只有4〜6天，待命的价格为 20〜43%。需求与批发电价下降2〜4成，待命的价格也为 −6〜−22%，方向相同，但天数少，在偶然的范围之内。</li>
+<li><b>本应无关的东西（随机数・月相・六曜・黄金价格）</b>把它们放进与真正的材料相同的公式里，做了检验。超过“偶然也会出现的大小”这条线的比例，在一次调频的检验中，本应无关的东西为 1.2%，真正的远处的事物为 13.9%。本应无关的东西，几乎没有超过。这是为了确认，检验的方法没有把偶然过多地拾进来。</li>
+</ul>
+<p class="c54note">“1个标准差”是统计的说法，指平常离散程度的大小。世界田径锦标赛、足球世界杯、3连休、长假，因天数少等原因，没有算出幅度。</p>
+
+<h2 id="report">在市场报告中，可以在哪里看到</h2>
+<p>远处的事物现在的情况，在每天早上的页面「<a class="c54a" target="_top" href="/en/research/flash">市场笔记：每日展望</a>」（英文）的「Upcoming schedule and inputs to the outlook」（英文）一节中，用图列出。</p>
+<ul>
+<li><strong>Power plant outages (thermal, pumped hydro, nuclear)</strong>（英文）：今后将停运的大型电厂。对应关联③和⑤。</li>
+<li><strong>Weather and temperature (9 areas, next 7 days)</strong>（英文）：对应关联②・⑥・⑧。</li>
+<li><strong>Calendar (next 14 days)</strong>（英文）：工作日・周六日・节假日的排列。对应关联⑦。</li>
+<li><strong>Slots with a wide-area reserve margin below 10%</strong>（英文）：电力余裕小的时段。对应关联①。</li>
+<li><strong>Scheduled items (next 3 months)</strong>（英文）：所需量的表更换的日子等。对应关联④和⑤。</li>
+</ul>
+<p class="c54go"><b>在市场报告中</b> → 材料的图，在每日展望的「<a class="c54a" target="_top" href="/en/research/flash#drivers">inputs to the outlook</a>」（英文）；日期已定的转折点，在「<a class="c54a" target="_top" href="/en/research/flash#schedule">Upcoming schedule</a>」（英文）。各分区（area）价格的原因，在「<a class="c54a" target="_top" href="/en/research/flash#why">Why high, why low</a>」（英文）。</p>
+<p>材料变动时，价格与采购量变动了多少，因事物不同而差别很大。本页的9个关联，就是这方面的过去的记录。</p>
+
+<h2 id="unknown">尚不清楚的事</h2>
+<ul>
+<li><strong>关于储能的报价，能说的只有2026年4〜8月。</strong> 9月起，无论是储能的报价还是火电的报价，天气的作用都无法与偶然区分开。</li>
+<li><strong>有些事物，中间的路径无法确定为某一条。</strong> 即休息日，以及东北・九州的天空状况。</li>
+<li><strong>有些事只发生过1次。</strong> 即柏崎刈羽6号机组的停运，以及关西抽水蓄能的停运。同样的事再次发生时，是否会以同样的大小变动，并不清楚。</li>
+<li><strong>2026年9〜11月，是约3个月（88天）的短期间。</strong> 10月为速报值，11月截至27日。只在这一时期出现的现象，我们把确定程度看得较低。</li>
+</ul>
+<p class="c54note">一起变动，并不表示存在因果关系。能称为原因的，只有资料中有公式或条件、数据也吻合的“按规则传到”的事物。</p>
+
+<h2 id="sources">出处</h2>
+<ul class="source-list">
+<li>电力供需调整力交易所（EPRX）交易结果（交易结果的速报值・确报值，按电源类型的速报值。交割 2024年4月1日〜2026年11月27日。2026年10月为速报值，11月截至27日），由本公司汇总 <a href="https://www.eprx.or.jp/information/results.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/results.php</a></li>
+<li>电力供需调整力交易所（EPRX）「调整力必要量」（調整力必要量。所需量的表。含三次备用②的表。2026年9月16日 公布的版本等） <a href="https://www.eprx.or.jp/information/requirements_table.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/requirements_table.php</a></li>
+<li>电力广域运营推进机构（OCCTO） 辅助服务市场研讨小委员会（需給調整市場検討小委員会） 第60次 资料3 p.73（应对日常波动的部分，在市场里只买到1σ・超出的部分靠余力） <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/60/jukyu_shijyo_60_03.pdf</a></li>
+<li>同 第62次 资料4 p.31・p.32（2026年7月31日・东日本一次调频公式的重新审定。按上一年度同月的最小需求来定） <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/62/jukyu_shijyo_62_04.pdf</a></li>
+<li>经济产业省《辅助服务市场指南》（需給調整市場ガイドライン）2026年3月13日修订（报价价格的参考值） <a href="https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf" target="_blank" rel="noopener">https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf</a></li>
+<li>日本电力交易所（JEPX）现货市场的交易结果（批发电价） <a href="https://www.jepx.jp/electricpower/market-data/spot/" target="_blank" rel="noopener">https://www.jepx.jp/electricpower/market-data/spot/</a></li>
+<li>发电信息公开系统（発電情報公開システム，HJKS）「电厂停运」（柏崎刈羽核电站 6号机组的停运・2026年3月14日等） <a href="https://hjks.jepx.or.jp/" target="_blank" rel="noopener">https://hjks.jepx.or.jp/</a></li>
+<li>电力广域运营推进机构（OCCTO）「广域备用率」（后天的计划） <a href="https://web-kohyo.occto.or.jp/kks-web-public/" target="_blank" rel="noopener">https://web-kohyo.occto.or.jp/kks-web-public/</a></li>
+<li>关西输配电企业的通知（2026年9月29日・伴随抽水蓄能随意合同的募集量变化图）、东京输配电企业的通知（2026年5月22日・伴随抽水蓄能随意合同的募集量调整）</li>
+<li>资源能源厅 电力稳定供应工作组（電力安定供給ワーキンググループ） 第8次 资料6（2026年11月24日・东京2026年5月26日调整的日期） <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li>
+<li>日本气象厅「过去的气象数据」（過去の気象データ）（代表性的9个地点・1个分区1个地点。气温・湿度・太阳辐射・风・天气概况），由本公司加工制作</li>
+<li>一般输配电企业（一般送配電事業者）各公司的分区供需实际数据（需求・太阳能出力），由本公司汇总</li>
+<li>没有传到的事物的尺度：日经平均指数（日本经济新闻社）、美元兑日元汇率（日本银行）、国债收益率（日本财务省・美国财政部）、VIX（CBOE）、原油价格（美国能源信息署）、黄金的门店零售价格（田中贵金属工业）的公开数值，以及内阁府「关于国民的节日」（国民の祝日について），由本公司汇总</li>
+</ul>
+<p class="c54note">与本系列其他页面的关系：采购量的规则见「<a class="c54a" target="_top" href="/zh-column-balancing-stats-quantity">采购量与座位</a>」，报价价格的参考值见「<a class="c54a" target="_top" href="/zh-column-balancing-stats-bids">报价与价格</a>」，星期・天气与每天的读法见「<a class="c54a" target="_top" href="/zh-column-balancing-stats-daily">每日走势</a>」，都有详细说明。本页则是从连接其间的“远处的事物”一侧，重新排列而成。</p>
+<!-- scix-faq:begin -->
+<section class="scix-faq" data-scix-faq id="faq">
+<h2>常见问题</h2>
+<div class="faq-item"><h3 class="faq-q">核电站停运后，辅助服务市场的采购量会变化吗？</h3><p class="faq-a">在2026年3月的1次例子中，变化了。柏崎刈羽核电站的6号机组（1,356MW）于3月14日停运，第二天，东北与东京的一次调频采购量合计减少了144MW（东北 −32MW，东京 −112MW）。这是因为一次调频的采购量中，包含应对最大一台发电机突然停机的备量，在这1台停运期间，要防备的对象变小。多数储能进入的座位（一次调频的离线类别）数，保持161.7MW没有变动。</p></div>
+<div class="faq-item"><h3 class="faq-q">天气与辅助服务市场的价格和采购量有关系吗？</h3><p class="faq-a">路径有2条。1条是经由规则的路径：三次备用②白天的采购量，与晴天相比，阴天约多4成（+40〜+44%），雨天约少1成（−11〜−15%）（2024年7月〜2026年8月）。另1条是经由批发电价的路径：炎热的日子，批发电价上涨，火电・抽水蓄能的报价上升。天气传到储能报价的形态，还没有找到（能够核实的是2026年4〜8月）。</p></div>
+<div class="faq-item"><h3 class="faq-q">股价与汇率、选举与大型活动，与辅助服务市场的价格有关系吗？</h3><p class="faq-a">用这段期间的数字，无法与偶然区分开。股市・利率・汇率・原油的每日变化，在二次调频的价格上，小于 0.071〜0.083日元（每1个标准差）的作用，无法分辨。国政选举只有1天，尺度较粗，二次调频①的价格上小于 30.8〜41.5% 的差看不出来。“未传到”并不是说没有作用，而是说比这个幅度更小的作用无法分辨。</p></div>
+</section>
+<!-- scix-faq:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">本主题的全貌：<a target="_top" href="/zh-guide-balancing-market" style="color:#1F2A48;font-weight:700">EPRX与日本辅助服务市场指南 →</a></p>
+<!-- scix-cluster:end -->
+<div class="author-box">
+  <div class="ab-label">本文监修</div>
+  <div><span class="ab-name"><a href="/zh-company" target="_top" rel="author">中岛晋也</a></span>（Science X Inc. 代表董事、工学博士）</div>
+  <p style="margin:6px 0 0">从事日本电网侧储能电站的开发、买卖与技术尽职调查。本文基于实际项目的组建与评估经验撰写并监修。</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝蓄电所市场（英文页面），副＝咨询表单（/zh-contact） -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans SC','Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">读懂数字之后，再看现在在售的项目</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">项目名称、所在县市、规模、电力手续阶段与照片，无需注册即可查看。只刊登已取得接入系统研究答复的项目。</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://dealroom.scix.co.jp/en" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">在蓄电所市场查看项目（英文页面） →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">将打开蓄电所市场的项目一览（画面为英文）。无需注册即可查看；价格与资料在免费注册后可见。</p>
+  </div>
+
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <a target="_top" href="https://www.scix.co.jp/zh-contact" style="color:#1F2A48;font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px solid #C49A3C;padding-bottom:2px">委托评估您持有的储能电站·权利 →</a>
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:10px 0 0">将打开咨询表单。如有接入系统研究答复书，请附上副本。</p>
+  </div>
+</div>
+
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">下一步</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">蓄电所市场的在售项目（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">无需注册即可查看 →</span></a><a target="_top" href="/zh-contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">想出售项目，请联系我们<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">由本公司收购，或为您引荐买家 →</span></a><a target="_top" href="/en/research/data" data-cta="end" data-cta-target="site-en/report/data" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">市场数据（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">JEPX 与容量市场价格 →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained (zh-CN) -->
+<style>
+  .scix-footer *{margin:0;padding:0;box-sizing:border-box}
+  .scix-footer{background-color:#1F2A48;color:rgba(255,255,255,0.85);font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:300;font-size:12.5px;line-height:1.9;padding:44px 28px 32px;width:100%}
+  .scix-footer-inner{display:flex;flex-direction:column;align-items:center;gap:28px}
+  .scix-footer-logo img{height:48px;width:auto;display:block;opacity:0.95}
+  .scix-footer-info{text-align:center}
+  .scix-footer-copyright{font-size:11px;letter-spacing:0.04em;color:rgba(255,255,255,0.55);margin-top:20px}
+  .scix-footer-company{font-size:12.5px;line-height:2;color:rgba(255,255,255,0.8)}
+  .scix-footer-company .company-name{font-weight:500;font-size:13.5px;color:rgba(255,255,255,0.92);margin-bottom:2px}
+  .scix-footer-company .representative{margin-top:4px;color:rgba(255,255,255,0.6);font-size:12px}
+  .scix-footer-company a{color:rgba(255,255,255,0.8);text-decoration:none;transition:color 0.2s ease}
+  .scix-footer-company a:hover{color:#C49A3C}
+  .scix-footer-divider{width:60px;border:none;border-top:1px solid rgba(255,255,255,0.12);margin:0 auto}
+</style>
+<div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">相关文章</div>
+  <a target="_top" href="/zh-column-balancing-stats" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">日本辅助服务市场的价格为什么会变动 — 海外的模式不能原样套用：7个要点 →</a>
+  <a target="_top" href="/zh-column-balancing-stats-quantity" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">辅助服务市场的采购量与“座位” — 募集量由规则决定，座位数按分区决定 →</a>
+  <a target="_top" href="/zh-column-balancing-stats-bids" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">辅助服务市场的报价与价格 — 卖方有2种，上限价格19.51→15→10日元 →</a>
+  <a target="_top" href="/zh-column-balancing-stats-daily" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">辅助服务市场的每日走势与市场报告的读法 — 前一天・星期・天气・日程 →</a>
+  <a target="_top" href="/zh-column-balancing-stats-abroad" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">用日本的辅助服务市场验证海外先行研究 — 11个模式中原样成立的为0 →</a>
+</div>
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+    <a href="https://www.scix.co.jp/zh" class="scix-footer-logo" aria-label="ScienceX 首页">
+      <img width="300" height="118" src="/img/logo-white.png" alt="ScienceX Science X Inc." loading="lazy" />
+    </a>
+    <hr class="scix-footer-divider" />
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.（赛恩斯艾克斯）</div>
+        日本〒103-0016 东京都中央区日本桥小网町8-2<br>
+        BIZMARKS日本桥茅场町<br>
+        TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表董事 中岛晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>
+        <a href="/zh-knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">洞见</a>
+        <a href="/zh-qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">问答</a>
+        <a href="/zh-glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">术语表</a>
+        <a href="/zh-company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">公司介绍</a>
+        <a href="/zh-contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">联系我们</a>
+        <a href="/zh-privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">隐私政策</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

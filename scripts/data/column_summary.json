@@ -49,6 +49,11 @@
   "一次・二次①・複合の上限価格は19.51円から15円（2026年3月14日）、10円（9月1日）へ下がり、席の蓄電池の値段は4月の12.25円から10月の2.69円になりました。",
   "席の値段は、範囲の一次の札が買う量より少ない間は上限価格の8割前後のままで、西は6月、東は10月に、札が買う量を超えた後に下がりました。"
  ],
+ "column-balancing-stats-connections.html": [
+  "遠い物が待機の市場に届いた道は、3本でした。買う量には買う側の決まりを通る道、値段には卸の値段を通る道、売りの量には売り手の出せる量を通る道です（2024年4月〜2026年11月27日の公表データ）。",
+  "柏崎刈羽6号機が止まった翌日、東北と東京の一次の買う量は、合わせて144MW減りました（1回の例）。電気の余裕が小さいコマでは、三次②の買う量が約6割減りました（2026年3月14日〜8月で−61%）。どちらも、決まりのとおりです。",
+  "風・株・為替・選挙・万博・五輪は、偶然と見分けられませんでした。蓄電池の札に届いた遠い物は、見つかっていません（2026年4〜8月）。「届かない」は、効きが無いという意味ではありません。"
+ ],
  "column-balancing-stats-daily.html": [
   "蓄電池の札は前の日を引きずり、値段の水準は前の日の近くに来やすい物でした。上がるか下がるかは、ほとんど読めません。",
   "土日・祝日は卸の値段と火力・揚水の札が下がり、蓄電池の札は曜日でほとんど変わりません。天気が届いたのは、三次②の買う量と、火力・揚水の札です。",
@@ -62,7 +67,7 @@
  "column-balancing-stats.html": [
   "受け取りは「通った札の値段 × 通った割合」で、席の全国の平均は2026年2月の18.14円×94%から、10月の2.69円×65%になりました。",
   "買う量は値段と関係なくルールで決まり、一次（席の分を含む全体）は2024年4月の3,354MWから2026年10月の1,096MWへ、ルールを変えた日に階段のように減りました。",
-  "売り手は火力・揚水と蓄電池の2種類で、日々の上がり下がりはほとんど読めません。大きな変わり目は、始まる4日〜約2か月前に、公開の資料に出ていました。"
+  "売り手は火力・揚水と蓄電池の2種類で、日々の上がり下がりはほとんど読めません。海外の研究と公表資料の11の型を日本の公表データに当てても、そのまま成り立った型はありませんでした。"
  ],
  "column-bess-insurance.html": [
   "太陽光の「動産総合＋休損」はそのままでは使えず、系統用蓄電池（蓄電所）の保険は財物・機械・BI・PL・サイバー・盗難の6つで組み直します。",
@@ -384,6 +389,11 @@
   "The price cap for Primary Reserve, Secondary Reserve 1 and the combined product came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September), and the battery price in the seats went from ¥12.25 in April to ¥2.69 in October.",
   "While Primary bids in the region were below the volume sought, the seat price stayed at around 80% of the price cap; it fell after bids came to exceed the volume sought, in the West in June and in the East in October."
  ],
+ "en/column-balancing-stats-connections.html": [
+  "Distant things (things outside the market) reached the standby market by 3 paths: for the volume sought, through the buying-side rules; for the price, through the wholesale price; for the volume of bids, through the volume bidders can offer (published data, April 2024 to 27 November 2026).",
+  "The day after Kashiwazaki-Kariwa Unit 6 went offline, the Primary Reserve volume sought in Tohoku and Tokyo fell by 144 MW in total (a single case). In slots where the power supply margin is small, the volume sought for Tertiary Reserve 2 fell by about 60% (−61% from 14 March to August 2026). Both are as the rules say.",
+  "Wind, stocks, exchange rates, elections, the Expo and the Olympics could not be told apart from chance. No distant thing has been found to reach battery bids (April–August 2026). “Not detected” does not mean there is no effect."
+ ],
  "en/column-balancing-stats-daily.html": [
   "Battery bids carried over from the previous day, and the price level tended to land near the previous day's. Whether it would rise or fall could hardly be read.",
   "On weekends and public holidays, wholesale prices and thermal and pumped-hydro bids fall, while battery bids hardly change by weekday. The weather reached the volume sought for Tertiary Reserve 2 and thermal and pumped-hydro bids.",
@@ -397,7 +407,7 @@
  "en/column-balancing-stats.html": [
   "Income is “the price of accepted bids × the share accepted”; for the seats, the nationwide average went from ¥18.14 × 94% in February 2026 to ¥2.69 × 65% in October.",
   "The volume sought is set by rules, regardless of price; for Primary Reserve (total including seats) it fell from 3,354 MW in April 2024 to 1,096 MW in October 2026, like a staircase, on the days the rules changed.",
-  "There are two kinds of bidders, thermal and pumped hydro, and batteries, and day-to-day rises and falls can hardly be read. The big turning points appeared in public papers 4 days to about 2 months before they took effect."
+  "There are two kinds of bidders, thermal and pumped hydro, and batteries, and day-to-day rises and falls can hardly be read. When 11 patterns from overseas research and published papers were tested against Japan's published data, none held as it is."
  ],
  "en/column-bess-insurance.html": [
   "Solar's \"movables + business interruption\" package does not carry over: movables comprehensive policies explicitly exclude generation facilities of 500kW or more.",
@@ -669,6 +679,11 @@
   "一次调频・二次调频①・复合产品的上限价格从19.51日元降到15日元（2026年3月14日）、10日元（9月1日），座位中储能的价格从4月的12.25日元变为10月的2.69日元。",
   "在采购范围内的一次调频报价少于采购量期间，座位的价格一直在上限价格的8成左右；西在6月、东在10月报价超过采购量之后才下降。"
  ],
+ "zh-column-balancing-stats-connections.html": [
+  "远处的事物传到待命市场的路径，有3条。传到采购量的，是经由买方规则的路径；传到价格的，是经由批发电价的路径；传到报价量的，是经由卖方能提供的量的路径（2024年4月〜2026年11月27日的公开数据）。",
+  "柏崎刈羽6号机组停运的第二天，东北与东京的一次调频采购量合计减少了144MW（只有1次的例子）。在电力余裕小的时段，三次备用②的采购量减少了约6成（2026年3月14日〜8月为−61%）。两者都与规则相符。",
+  "风・股市・汇率・选举・世博会・奥运会，无法与偶然区分开。传到储能报价的远处的事物，还没有找到（2026年4〜8月）。“未传到”并不是说没有作用。"
+ ],
  "zh-column-balancing-stats-daily.html": [
   "储能的报价会延续前一天，价格水平容易落在前一天附近。涨还是跌，几乎无法预判。",
   "周六日・节假日，批发电价与火电・抽水蓄能的报价下降，储能的报价几乎不随星期变化。天气影响到的，是三次备用②的采购量，以及火电・抽水蓄能的报价。",
@@ -682,7 +697,7 @@
  "zh-column-balancing-stats.html": [
   "收入＝“中标价格 × 中标比例”。座位的全国平均，从2026年2月的18.14日元×94%，变为10月的2.69日元×65%。",
   "采购量与价格无关，由规则决定。一次调频（含座位部分的整体）从2024年4月的3,354MW减到2026年10月的1,096MW，在改变规则的那天像台阶一样减少。",
-  "卖方有火电・抽水蓄能与储能2种，每天的涨跌几乎无法预判。大的转折点，在开始前4天〜约2个月就出现在公开资料里。"
+  "卖方有火电・抽水蓄能与储能2种，每天的涨跌几乎无法预判。把海外研究与公开资料中的11个模式拿来与日本的公开数据对照，没有一个模式原样成立。"
  ],
  "zh-column-bess-insurance.html": [
   "光伏的\"动产综合＋营业中断\"无法直接套用于储能电站：动产综合保险在各家条款中明文将出力500kW以上的发电站列为对象之外。",
