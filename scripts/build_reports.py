@@ -553,7 +553,7 @@ def move_partial(doc, lang="ja"):
 
 # 「これから」の節（月報の今月の見通し・先月の見通しの振り返り・新しい発表と論文＝bin/market_outlook_report.py・2026-11-29）だけ、本文の URL をリンクにする。
 # ほかの節の URL は今までどおり文字のまま（前に出した号の頁を変えない）。英語の見出しは bin/monthly_report.py の EN_OUTLOOK のとおり。
-OUTLOOK_SEC_RE = re.compile(r"の見通し｜需給調整市場$|^\d{4}年\d{1,2}月の見通しの振り返り$|^新しい発表・論文（|^Outlook for this month|^Looking back at the .*outlook|^New publications and papers|^必要量の表の月ごとの値｜需給調整市場$|^Outlook for the next three months|^Outlook by area|^Monthly values in the requirement tables|見通し｜需給調整市場（管区ごと）$|に決まっている事｜需給調整市場$|^Outlook for the next one to two weeks|^Already set for this month|^これからの見通しは、毎朝の頁で$|^For the outlook, see the daily page$")   # 2026-11-29 夜: これから1〜2週間（管区ごと）と今月決まっている事の節も
+OUTLOOK_SEC_RE = re.compile(r"の見通し｜需給調整市場$|^\d{4}年\d{1,2}月の見通しの振り返り$|^新しい発表・論文（|^Outlook for this month|^Looking back at the .*outlook|^New publications and papers|^必要量の表の月ごとの値｜需給調整市場$|^Outlook for the next three months|^Outlook by area|^Monthly values in the requirement tables|見通し｜需給調整市場（管区ごと）$|に決まっている事｜需給調整市場$|^Outlook for the next one to two weeks|^Already set for this month|^これからの見通しは、毎朝の頁で$|^For the outlook, see the daily page$|管区ごとに値段が違った訳｜需給調整市場$|^Why prices differed by grid area ")   # 2026-11-29 夜: これから1〜2週間（管区ごと）と今月決まっている事の節も
 URL_IN_TEXT = re.compile(r"https?://[A-Za-z0-9._~:/?#\[\]@!$&;=%+,*'-]+")
 
 
