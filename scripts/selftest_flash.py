@@ -380,7 +380,56 @@ def main():
     cmp_same_tests()
     area_why_events_tests(d)
     area_why_v2_tests(d)
+    area_reasons_tests(d)
     print("ok")
+
+
+def area_reasons_tests(d):
+    """管区ごとの訳（束の eprx.why.area_reasons と、管区の欄の story。作業域の bin/market_area_reasons.py が旗の後ろで足す）の受け口。
+    2026-11-30 中島「北陸、四国含め全国ですべてちゃんと理由を書いて」。欄の無い束（続き2まで）では、頁は1字も変わらない。欄が在れば:
+    段の頭の文が「3つの問いの順」に替わる・商品ごとに「この商品の決まり」の開く箱・きょうの要点の「管区の違い」と見通しの札の「いまの訳」に story の文・出どころの注。"""
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    y = with_simple(d)
+    W = make_why_cap(y["eprx"]["latest_day"])
+    W.setdefault("events", {})["v2"] = True
+    for a in W["by_code"]["1-0"]:
+        W["by_code"]["1-0"][a]["reasons"] = [{"type": "area", "sub": "need", "side": "req", "row": True, "ja": a + "の買う量の訳の全文。", "short_ja": "買う量の訳。", "en": "Need in full.", "short_en": "Need."},
+                                              {"type": "area", "sub": "price", "side": "price", "row": True, "lead": True, "cls": "outcome", "ja": a + "の値段の訳の全文。", "short_ja": a + "の値段の訳。",
+                                               "en": "Price in full.", "short_en": "Price."}]
+    y["eprx"]["why"] = W
+    v2 = {lang: b.render(y, lang, "2026-11-24", "2026-11", allf)[0] for lang in ("ja", "en")}
+    y2 = copy.deepcopy(y)
+    W2 = y2["eprx"]["why"]
+    W2["area_reasons"] = {"made_for": y["eprx"]["latest_day"], "source_note": {"ja": "管区ごとの訳の出どころの文。", "en": "Sources for the area notes sentence."},
+                          "product": {"1-0": {"ja": "一次の決まりの文<b>。", "en": "Primary rules sentence<b>."}}}
+    for a in W2["by_code"]["1-0"]:
+        W2["by_code"]["1-0"][a]["story"] = {"today_ja": a + "では、札の訳。" + a + "の値段の訳。", "today_en": "In " + b.AREA_EN[a] + ": bid reason. Price reason."}
+    v3 = {lang: b.render(y2, lang, "2026-11-24", "2026-11", allf)[0] for lang in ("ja", "en")}
+    for lang in ("ja", "en"):
+        h2, h3 = v2[lang], v3[lang]
+        J = lang == "ja"
+        assert ("①なぜ買う量がその大きさか" if J else "(1) why the volume sought is the size it is") not in h2, lang          # 欄の無い束: 今までの頭の文のまま
+        assert ("この商品の決まり" if J else "Rules for this product") not in h2, lang
+        assert ("①なぜ買う量がその大きさか" if J else "(1) why the volume sought is the size it is") in sec(h3, "outlook"), lang
+        assert ("買う量（送配電が市場で買う量）を動かした出来事と" if J else "split into events that moved the volume sought") not in h3, lang     # 頭の文は入れ替え（2つは出ない）
+        assert h3.count("この商品の決まり（買う量の決め方・通っている電源・ほかの管区から買えるか）" if J else "Rules for this product (how the volume is set, which resources clear, buying across areas)") == 1, lang
+        assert ("一次の決まりの文&lt;b&gt;。" if J else "Primary rules sentence&lt;b&gt;.") in h3 and "<b>。" not in h3, lang                      # 束の字はそのまま信じない
+        assert ("管区ごとの訳の出どころの文。" if J else "Sources for the area notes sentence.") in h3, lang
+        ts = [(a + "では、札の訳。" + a + "の値段の訳。") if J else ("In " + b.AREA_EN[a] + ": bid reason. Price reason.") for a in W2["by_code"]["1-0"]]
+        assert any(t in sec(h3, "today") for t in ts), lang                                                                                   # きょうの要点の「管区の違い」（いちばん高い・安い管区の文）
+        assert not any(t in h2 for t in ts), lang
+        assert ("いまの訳" if J else "Why now") in h3 and ("いまの訳" if J else "Why now") not in h2, lang                                    # 見通しの札
+        assert "<table" not in h3, lang
+    y4 = copy.deepcopy(y2)                                                                                                                      # 続き2の印が無い束では、欄が在っても出さない（頁の作りが合わない）
+    y4["eprx"]["why"]["events"].pop("v2")
+    h4 = b.render(y4, "ja", "2026-11-24", "2026-11", allf)[0]
+    assert "この商品の決まり" not in h4 and "①なぜ買う量がその大きさか" not in h4
+    y5 = copy.deepcopy(y2)                                                                                                                      # 欄の形が変でも落ちない
+    y5["eprx"]["why"]["area_reasons"] = {"product": "x", "source_note": None}
+    for a in y5["eprx"]["why"]["by_code"]["1-0"]:
+        y5["eprx"]["why"]["by_code"]["1-0"][a]["story"] = "x"
+    b.render(y5, "ja", "2026-11-24", "2026-11", allf)
+    b.render(y5, "en", "2026-11-24", "2026-11", allf)
 
 
 def cmp_same_tests():

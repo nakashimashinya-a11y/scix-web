@@ -1521,6 +1521,9 @@ def why_card(d, L, lang, c, a, S):
             ins.append(("水準", "%s%sが続くと見ています。" % (bn, "（%s円）" % _r(bv) if bv is not None else "")))
         else:
             ins.append(("Level", "We expect %s%s to continue." % (bn, " (%s yen)" % _r(bv) if bv is not None else "")))
+    stx = why_story(why_of(d), c, a, lang) if a != NAT else ""      # いまの水準の訳（管区ごとの訳が束に在る日だけ。直近7日の、売りの札の訳と値段の訳）
+    if stx:
+        ins.append(("いまの訳" if J else "Why now", stx))
     # 決め方: 採った足し引き
     labs = {x.get("key"): x for x in (m.get("adj_labels") or []) if isinstance(x, dict)}
     for k in (m.get("adj") or []):
@@ -2905,6 +2908,9 @@ def why_today(W, a, lang):
     """きょうの要点の「管区の違い」に足す1文（一次調整力・最新の1日の数字・型は直近7日）。決められない管区は ""。"""
     J = lang == "ja"
     x = _wx(W, "1-0", a)
+    st = why_story(W, "1-0", a, lang)                # 管区ごとの訳（束に在る日だけ）: 売りの札の訳と値段の訳をつないだ文
+    if st:
+        return st
     ev = why_events(x, lang)["lead"]                 # 出来事の理由が束に在れば、そのいちばんの訳（直近7日）
     if ev:
         return ev
@@ -2951,6 +2957,20 @@ WHY_SIDE_EN = {"req": "Volume sought", "bid": "Sell bids", "price": "Price", "re
 WHY_UNKNOWN_JA = "この7日の訳は、まだ分かっていません。"
 WHY_UNKNOWN_EN = "The reason for these 7 days is not yet understood."
 WHY_RULE_PAGE = "column-balancing-stats-connections"   # 「こうなると、こう動く」の札の行き先（ナレッジ「えっ」と思う結びつき・印 #c1〜）
+
+
+def why_story(W, c, a, lang):
+    """管区ごとの訳（束の eprx.why.by_code.<商品>.<管区>.story。作業域の bin/market_area_reasons.py が旗の後ろで足す）の、きょうの要点・見通しの札に出す文。
+    束に無ければ ""（頁は今までどおり）。2026-11-30 中島「北陸、四国含め全国ですべてちゃんと理由を書いて」。"""
+    x = _wx(W, c, a) if W else None
+    st = x.get("story") if isinstance(x, dict) else None
+    t = st.get("today_" + lang) if isinstance(st, dict) else None
+    return t.strip() if isinstance(t, str) else ""
+
+
+def why_areas(W):
+    """束に、管区ごとの訳（買う量の訳・売りの札の訳・値段の訳）が在るか（欄 eprx.why.area_reasons）。"""
+    return bool(W) and isinstance(W.get("area_reasons"), dict) and why_v2(W)
 
 
 def why_v2(W):
@@ -3182,7 +3202,16 @@ def why_block(d, lang, bars=True):
     if (b.get("caps") or {}) and any(why_cap(W, c, a) for c in codes for a in AREA_SLUG):     # 上限の近くの札の割合を出せる日だけ
         intro += "同じ管区でも、高い札（上限の近く）がどれだけ通っているかで平均が変わります。" if J else \
                  " Even within one area, the average shifts with how often high bids (near the price cap) are accepted."
-    if v2:                                           # 理由が先: 頭の説明は2文だけ。しくみの長い説明は後ろの開く箱に
+    if v2 and why_areas(W):                          # 管区ごとの訳が在る日: 3つの問いの順に書いてある事を、頭で言う
+        p.append("<p>%s</p>" % esc("同じ商品でも、管区で値段が違います。管区ごとに、①なぜ買う量がその大きさか ②なぜ売りの札がその量と値付けか ③だからなぜその値段か、の順に書きます（倍率などの数字は結果なので、後ろに小さく添えます）。"
+                                   "分かっていない所は、分かっている所までと、決め手になるデータを書いています。" if J else
+                                   "The same product can carry very different prices by area. For each area the notes run in this order: (1) why the volume sought is the size it is, (2) why sell bids are the size and price they are, "
+                                   "and (3) why the price follows; ratios and other figures are results, so they follow in small type. Where something is not known, we say how far the data go and what would settle it."))
+        p.append(why_rules_html(W, lang))
+        if not bars:
+            p.append('<p class="fl-sub">%s</p>' % esc("値段と「売りの札 ÷ 買う量」の棒（結果）は、すぐ上の図にあります。下は、管区ごとの訳です（商品を選ぶと替わります）。" if J else
+                                                      "Prices and the sell bids ÷ volume sought bars (the results) are in the panels just above. Below are the reasons for each area (choose a product to switch)."))
+    elif v2:                                         # 理由が先: 頭の説明は2文だけ。しくみの長い説明は後ろの開く箱に
         p.append("<p>%s</p>" % esc("同じ商品でも、管区で値段が違います。その訳を、買う量（送配電が市場で買う量）を動かした出来事と、売りの札を動かした出来事に分けて書きます（倍率などの数字は結果なので、後ろに小さく添えます）。" if J else
                                    "The same product can carry very different prices by area. The notes below give the reasons, split into events that moved the volume sought "
                                    "(what the grid operator buys in the market) and events that moved sell bids; ratios and other figures are results, so they follow in small type."))
@@ -3201,7 +3230,10 @@ def why_block(d, lang, bars=True):
     p.append('<div class="fl-pc fl-wpc" role="group" aria-label="%s">%s</div>' % (esc("商品" if J else "Product"), "".join(
         '<button type="button" data-code="%s" aria-pressed="%s">%s</button>' % (c, "true" if c == first else "false", esc(SHORTP_JA[c] if J else SHORTP_EN[c])) for c in codes)))
     for c in codes:
-        p.append('<div class="fl-wc" data-code="%s"%s><p class="fl-sub"><b>%s</b></p>%s</div>' % (c, "" if c == first else " hidden", esc(PROD_JA.get(c, c) if J else PROD_EN.get(c, c)), rows[c]))
+        pr = dig(W, "area_reasons", "product", c, lang) if why_areas(W) else None       # この商品の決まり（買う量の決め方・通っている電源の種類・ほかの管区から買えるか）
+        prh = ('<details class="fl-wd"><summary>%s</summary><p>%s</p></details>' % (
+            esc("この商品の決まり（買う量の決め方・通っている電源・ほかの管区から買えるか）" if J else "Rules for this product (how the volume is set, which resources clear, buying across areas)"), esc(pr.strip()))) if (isinstance(pr, str) and pr.strip()) else ""
+        p.append('<div class="fl-wc" data-code="%s"%s><p class="fl-sub"><b>%s</b></p>%s%s</div>' % (c, "" if c == first else " hidden", esc(PROD_JA.get(c, c) if J else PROD_EN.get(c, c)), prh, rows[c]))
     p.append("</div>")
     p.append('<p class="fl-sub">%s</p>' % esc("行を押すと、その管区が選ばれます（上の図と下の図の印も替わります）。" if J else "Tap a row to choose that area (the marks in the charts above and below switch too)."))
     if v2:
@@ -3225,6 +3257,9 @@ def why_block(d, lang, bars=True):
     sn = dig(W, "events", "source_note", lang)        # 出来事の理由の出どころの一覧（束に在る時だけ。文は束の側＝事実の表が持つ）
     if isinstance(sn, str) and sn.strip():
         p.append('<p class="md-note">%s</p>' % esc(sn.strip()))
+    sa = dig(W, "area_reasons", "source_note", lang) if why_areas(W) else None      # 管区ごとの訳の出どころ（束に在る時だけ）
+    if isinstance(sa, str) and sa.strip():
+        p.append('<p class="md-note">%s</p>' % esc(sa.strip()))
     return "\n".join(p)
 
 
