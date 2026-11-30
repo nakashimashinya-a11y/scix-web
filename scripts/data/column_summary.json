@@ -70,9 +70,9 @@
   "2026年11月に西の買う量が増えた時、席が空いていた関西は6.80円に戻り、いっぱいだった中部は1.87円のままでした。"
  ],
  "column-balancing-stats.html": [
-  "受け取りは「通った札の値段 × 通った割合」で、席の全国の平均は2026年2月の18.14円×94%から、10月の2.69円×65%になりました。",
-  "買う量は値段と関係なくルールで決まり、一次（席の分を含む全体）は2024年4月の3,354MWから2026年10月の1,096MWへ、ルールを変えた日に階段のように減りました。",
-  "売り手は火力・揚水と蓄電池の2種類で、日々の上がり下がりはほとんど読めません。海外の研究と公表資料の11の型を日本の公表データに当てても、そのまま成り立った型はありませんでした。"
+  "蓄電所の受け取りは「通った札の値段 × 通った割合」です。値段は、売り手が自分で付けた札の値段で、倍率（売りの札 ÷ 買う量）は結果です。",
+  "買う量は、決まりと出来事（揚水の契約と停止・必要量の表・天気・電気の余裕）で動き、売りの札は、その管区の発電所が待機に出せるか・出すかで動きます。管区の値段の差は、この2つと、送配電がほかの管区の安い札を買えるかで生まれます。",
+  "大きく動くのは、前もって公開される決まりの日です。日々の上がり下がりは当てにくいので、見通しは、過去の試しで当たっている幅だけを出しています。"
  ],
  "column-bess-insurance.html": [
   "太陽光の「動産総合＋休損」はそのままでは使えず、系統用蓄電池（蓄電所）の保険は財物・機械・BI・PL・サイバー・盗難の6つで組み直します。",
@@ -415,9 +415,9 @@
   "When the volume sought in the West rose in November 2026, Kansai, where seats were open, went back up to ¥6.80, while Chubu, where they were full, stayed at ¥1.87."
  ],
  "en/column-balancing-stats.html": [
-  "Income is “the price of accepted bids × the share accepted”; for the seats, the nationwide average went from ¥18.14 × 94% in February 2026 to ¥2.69 × 65% in October.",
-  "The volume sought is set by rules, regardless of price; for Primary Reserve (total including seats) it fell from 3,354 MW in April 2024 to 1,096 MW in October 2026, like a staircase, on the days the rules changed.",
-  "There are two kinds of bidders, thermal and pumped hydro, and batteries, and day-to-day rises and falls can hardly be read. When 11 patterns from overseas research and published papers were tested against Japan's published data, none held as it is."
+  "A storage station's income is “the price of accepted bids × the share accepted”. The price is the price each seller put on its own bid, and the bid ratio (bids ÷ volume sought) is a result.",
+  "The volume sought moves with rules and events (pumped hydro contracts and stoppages, the required-volume table, the weather, the power supply margin), and the bids move with whether the area's power plants can offer standby, and whether they do. Prices differ by area because of these two, and because of whether the grid company can buy cheap bids from other areas.",
+  "The big moves come on the days of rule changes, which are published in advance. Day-to-day rises and falls are hard to predict, so the outlook shows only ranges that have been right in past tests."
  ],
  "en/column-bess-insurance.html": [
   "Solar's \"movables + business interruption\" package does not carry over: movables comprehensive policies explicitly exclude generation facilities of 500kW or more.",
@@ -710,9 +710,9 @@
   "2026年11月西的采购量增加时，座位有空的关西回升到6.80日元，座位已满的中部仍为1.87日元。"
  ],
  "zh-column-balancing-stats.html": [
-  "收入＝“中标价格 × 中标比例”。座位的全国平均，从2026年2月的18.14日元×94%，变为10月的2.69日元×65%。",
-  "采购量与价格无关，由规则决定。一次调频（含座位部分的整体）从2024年4月的3,354MW减到2026年10月的1,096MW，在改变规则的那天像台阶一样减少。",
-  "卖方有火电・抽水蓄能与储能2种，每天的涨跌几乎无法预判。把海外研究与公开资料中的11个模式拿来与日本的公开数据对照，没有一个模式原样成立。"
+  "储能电站的收入，是“中标报价的价格 × 中标比例”。价格是卖方自己给报价定的价格；倍率（卖方报价 ÷ 采购量）是结果。",
+  "采购量随规则与事件（抽水蓄能的合同与停运・所需量的表・天气・电力余裕）而动；卖方报价随该分区的发电厂能否拿出来做待命、是否拿出来而动。分区之间的价格差，产生于这两点，以及输配电企业能否买到其他分区的低价报价。",
+  "大幅变动，发生在会事先公开的规则改变的日子。每天的涨跌难以预判，所以展望只给出在过去检验中命中的幅度。"
  ],
  "zh-column-bess-insurance.html": [
   "光伏的\"动产综合＋营业中断\"无法直接套用于储能电站：动产综合保险在各家条款中明文将出力500kW以上的发电站列为对象之外。",
