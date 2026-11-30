@@ -362,6 +362,7 @@ def main():
         assert got == {} and "j5" in why, why
     column_tests(d)
     simple_tests(d)
+    area_why_tests(d)
     print("ok")
 
 
@@ -830,6 +831,100 @@ def robust_tests(d):
     y["outlook"]["context"].pop("outages")              # 停止の図が無い日は、年表に全部出す
     P = page_data(b.render(y, "ja", "2026-11-24", "2026-11", allf)[0])
     assert [o for o in P["sched"]["all"]["out"] if o["s"] == u["start"] and o["mw"] == u["mw"]], "停止の図が無い日は年表に出す"
+
+
+def make_why(latest):
+    """bin/market_flash.py の eprx.why と同じ形の合成（一次調整力は親が数えた 2026-11-24〜30 の見本の数字・ほかの商品は少しだけ）。"""
+    d0 = (datetime.date.fromisoformat(latest) - datetime.timedelta(days=6)).isoformat()
+    #       管区: (値段, 札, 買う量, 札÷買う量, 通った割合, 型)
+    S = {"北海道": (4.37, 101.9, 51.0, 2.0, 0.844, "plain"), "東北": (3.81, 99.2, 105.1, 0.94, 0.599, "plain"), "東京": (1.38, 515.0, 181.3, 2.84, 0.51, "pick"),
+         "中部": (2.66, 297.4, 140.6, 2.12, 0.762, "plain"), "北陸": (6.15, 6.7, 66.5, 0.1, 0.858, "tiny"), "関西": (4.59, 149.0, 267.2, 0.56, 0.845, "short"),
+         "中国": (4.24, 99.2, 108.0, 0.92, 0.772, "plain"), "四国": (1.03, 175.4, 43.0, 4.08, 0.929, "cheap"), "九州": (4.29, 204.2, 172.3, 1.19, 0.794, "plain")}
+    one = {}
+    for a, (p, bid, req, r, aw, k) in S.items():
+        w7 = {"price": p, "bid": bid, "req": req, "won": round(bid * aw, 1), "ratio": r, "award": aw, "days": 7,
+              "day_hi": {"date": latest, "price": p + 1, "bid": bid}, "day_lo": {"date": d0, "price": p - 0.5, "bid": bid * (2.4 if a == "北陸" else 1.0)}}
+        if a == "四国":
+            w7["band"] = {"p10": 0.74, "p90": 1.41}
+        one[a] = {"w7": w7, "latest": {"date": latest, "price": p + 1, "bid": bid / 2.5 if a == "北陸" else bid, "req": req, "won": bid * aw,
+                                       "ratio": r / 2.5 if a == "北陸" else r, "award": 0.75 if a == "北陸" else aw},
+                  "ago": {"month": "2026-08", "price": 4.15, "ratio": 0.93} if a == "東京" else None, "kind": k}
+        if k in ("tiny", "pick"):
+            one[a]["n_bid"] = 1.7 if a == "北陸" else 90.9
+    other = {"東京": {"w7": {"price": 0.5, "bid": 3.0, "req": 0.2, "won": 1.0, "ratio": None, "award": 0.33, "days": 7}, "latest": None, "ago": None, "kind": "noreq"},
+             "北陸": {"w7": {"price": None, "bid": 2.0, "req": 30.0, "won": 0.0, "ratio": 0.07, "award": 0.0, "days": 5}, "latest": None, "ago": None, "kind": "none"}}
+    return {"basis": {"from": d0, "to": latest, "days": 7, "latest": latest, "band": "slots_7d"}, "by_code": {"1-0": one, "3-2": other}}
+
+
+def area_why_tests(d):
+    """管区ごとの値段の訳（#why・2026-11-30 中島「なんで北陸高いの？なんで東京安いの？そういこと知りたい」）。"""
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    for simple in (False, True):
+        y = with_simple(d) if simple else copy.deepcopy(d)
+        y["eprx"]["why"] = make_why(y["eprx"]["latest_day"])
+        f_ = allf if simple else figs()
+        for lang in ("ja", "en"):
+            J = lang == "ja"
+            h, _, _, core = b.render(y, lang, "2026-11-24", "2026-11", f_)
+            check_page(h, lang, y, ORDER_S if simple else ORDER)
+            assert not b.safety([core]) and not b.safety([core], b.brp.FORBIDDEN_EN), (b.safety([core]), b.safety([core], b.brp.FORBIDDEN_EN))
+            o = sec(h, "outlook")
+            assert o.count('<h3 id="why">') == 1 and h.count('id="why"') == 1
+            if simple:                                   # 色のます目のすぐ下・9管区の小さな図の前
+                assert o.index('id="grid"') < o.index('id="why"') < o.index('class="fl-sm"'), "段の置き場"
+            blk = o[o.index('class="fl-wc" data-code="1-0"'):]
+            blk = blk[:blk.index("</ol>")]
+            names = re.findall(r'<li class="fl-wr[^"]*" data-area="([a-z]+)"', blk)
+            assert names == ["hokuriku", "kansai", "hokkaido", "kyushu", "chugoku", "tohoku", "chubu", "tokyo", "shikoku"], names   # 値段の高い順
+            assert '<div class="fl-wc" data-code="3-2" hidden>' in o, "ほかの商品は隠して置き、選び口で替える"
+            txt = htmllib.unescape(re.sub(r"<[^>]+>", " ", o))
+            if J:
+                for k in ("売りの札が7MW（買う量の10%・取引の枠ごとに札2本ほど）しかありません。出した札の86%が通り、平均は少ない札の値付けで決まります。",
+                          "札が16MWだった", "売りの札が買う量の2.8倍（取引の枠ごとに札91本ほど）あります。安い札から通り、通ったのは札の51%です。8月は4.15円（札は買う量の0.93倍）でした。",
+                          "売りの札は買う量の4.1倍あり、93%が通っています。通った札は、多くのコマで0.74〜1.41円の安い値付けです。",
+                          "売りの札は買う量の0.56倍で、届いていません。出した札の84%が通り、値段には売り手の値付けがそのまま表れやすくなります。",
+                          "売りの札は買う量の2.0倍、通ったのは84%です。", "この管区の買う量はほぼ0です。", "この7日、この管区の電源の落札はありません。",
+                          "複合商品の札が入ります", "連系線の枠の中で"):
+                    assert k in txt, k
+                for bad in ("だから高い", "高く売れる", "蓄電池が", "火力が", "上がる見込み", "下がる見込み"):
+                    assert bad not in txt, bad
+            else:
+                for k in ("Sell bids total only 7 MW (10% of the volume sought; about 2 bids per time block).", "The cheapest bids are accepted first; 51% of the bids were accepted.",
+                          "In most slots, accepted bids were priced at 0.74–1.41 yen, a low level.", "This area's own volume sought is almost zero.", "include composite-product bids"):
+                    assert k in txt, k
+            # 東京の比べの月（値段が3割以上違う）は出し、四国（比べの月が無い）は出さない
+            assert ("8月は" in txt) if J else ("In August" in txt)
+            # 要点の「管区の違い」の行: 最新の1日のいちばん高い管区と安い管区の訳と、段への結び
+            t = sec(h, "today")
+            if simple:
+                assert 'href="#why"' in t
+            # 数え方の注と CSV
+            assert 'href="%s/balancing-area-why.csv"' % (b.PATH if J else b.PATH_EN) in o
+            assert b.colcards(lang, ["area"], head=False) == "" or o.count('href="%scolumn-balancing-stats-quantity#area"' % ("/" if J else "/en/")) == 1, "訳の札は1回だけ"
+            if simple:                                   # 選んだ管区の札に「値段の訳（直近7日）」
+                assert o.count('class="fl-cw"') >= 9, o.count('class="fl-cw"')
+        c = b.why_csv(y, "ja").decode("utf-8")
+        assert c.startswith("\ufeff商品,管区,") and "一次調整力,北陸,%s" % make_why(y["eprx"]["latest_day"])["basis"]["from"] in c and c.count("\r\n") == 1 + 9 + 2 + 1, c.count("\r\n")
+    # 古い束（最新の日がずれた）・形の崩れた束・無い束は段ごと出さない（落ちない）
+    for bad in ("old", "broken", "none", "empty"):
+        y = copy.deepcopy(d)
+        if bad == "old":
+            y["eprx"]["why"] = make_why("2026-11-20")
+        elif bad == "broken":
+            y["eprx"]["why"] = {"basis": None, "by_code": []}
+        elif bad == "empty":
+            y["eprx"]["why"] = {"basis": {"from": "2026-11-17", "latest": y["eprx"]["latest_day"]}, "by_code": {"1-0": {}}}
+        for lang in ("ja", "en"):
+            h = b.render(y, lang, "2026-11-24", "2026-11", figs())[0]
+            check_page(h, lang, y)
+            assert 'id="why"' not in h and 'class="fl-wr' not in h and 'href="#why"' not in h, bad
+        c = b.why_csv(y, "en").decode("utf-8")
+        assert c.count("\r\n") == 2 and c.startswith("\ufeffproduct,area,"), bad
+    # 文の型: 一次調整力の見本の管区ごとに、要点の1文
+    W = make_why("2026-11-24")
+    assert b.why_today(W, "北陸", "ja") == "この日、北陸は、売りの札が買う量の4%（3MW）しかなく、平均はその少ない札のうち通った分（75%）の値付けです。", b.why_today(W, "北陸", "ja")
+    assert b.why_today(W, "四国", "ja") == "四国は、売りの札が買う量の4.1倍あり、その93%が通りました（札の多くが安い値付け）。", b.why_today(W, "四国", "ja")
+    assert b.why_today(W, "北海道", "ja") == "" and b.why_text(W, "1-0", "沖縄", "ja") == ""
 
 
 if __name__ == "__main__":

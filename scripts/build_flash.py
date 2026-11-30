@@ -947,6 +947,10 @@ AREA_JS = r"""
     var lx=L;P.series.forEach(function(s){el('circle',{cx:lx+5,cy:H-12,r:4.5,fill:s.c},svg);tx(svg,lx+13,H-8,s.n,{fs:10.5});lx+=Math.max(90,s.n.length*(JA?11:6.2)+30);});
     host.appendChild(svg);
   }
+  // なぜ高い・なぜ安い（#why）: 商品の切り替え（ます目・小さな図と同じ選び口）と、選んだ管区の行の印
+  function whyShow(c){if(!document.querySelector('.fl-wc[data-code="'+c+'"]'))return;all('.fl-wc',function(e){e.hidden=e.getAttribute('data-code')!==c;});
+    all('.fl-wpc button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-code')===c?'true':'false');});}
+  function whyArea(){all('.fl-wr',function(e){if(e.getAttribute('data-area')===cur.area)e.classList.add('on');else e.classList.remove('on');});}
   var drawn={};
   function draw(slug){if(drawn[slug])return;drawn[slug]=1;
     var S=(D.sched||{})[slug];if(S){var h1=document.querySelector('.fl-tlc[data-area="'+slug+'"]');if(h1)timeline(h1,S);var h2=document.querySelector('.fl-nbc[data-area="'+slug+'"]');if(h2)needbars(h2,S.need);}}
@@ -958,12 +962,12 @@ AREA_JS = r"""
     try{all('.fl-hl svg [data-area]',function(e){e.style.opacity=(slug==='all'||e.getAttribute('data-area')===slug)?'':'0.3';});
       all('.fl-ao',function(e){e.hidden=e.getAttribute('data-area')!==slug;});
       all('.fl-an',function(e){e.textContent=D.full[slug];});}catch(e){}
-    draw(slug);heat();small();range1();jsm();
+    draw(slug);heat();small();range1();jsm();try{whyArea();}catch(e){}
     if(quiet){try{localStorage.setItem(KEY,slug);}catch(e){}
       try{var u=new URL(location.href);if(slug==='all')u.searchParams.delete('area');else u.searchParams.set('area',slug);history.replaceState(null,'',u.toString());}catch(e){}}
   }
   function setCode(c,keep){
-    if(!D.hm||!D.hm[c])return;cur.code=c;all('.fl-pc button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-code')===c?'true':'false');});
+    if(!D.hm||!D.hm[c])return;cur.code=c;try{whyShow(c);}catch(e){}all('.fl-pc button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-code')===c?'true':'false');});
     all('.fl-cn',function(e){e.textContent=D.names[c];});heat();small();range1();if(keep){try{localStorage.setItem(KEYC,c);}catch(e){}}
   }
   function leg(){if(D.hmLeg)all('.fl-hn',function(e){e.textContent=D.hmLeg[cur.mode]||'';});}
@@ -977,6 +981,10 @@ AREA_JS = r"""
     var hh=document.querySelector('.fl-heat');if(hh){hh.addEventListener('click',heatPick);hh.addEventListener('keydown',heatPick);var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(heat,200);});}
     leg();}
   all('.fl-sm',function(hs){hs.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('.fl-smp');if(!t)return;var y=window.scrollY;setArea(t.getAttribute('data-area'),true);window.scrollTo(0,y);});});
+  all('.fl-wpc button',function(b){b.addEventListener('click',function(){var y=window.scrollY,c=b.getAttribute('data-code');if(D.hm&&D.hm[c])setCode(c,true);else whyShow(c);window.scrollTo(0,y);});});
+  all('.fl-wl',function(w){function pick(ev){var t=ev.target.closest&&ev.target.closest('.fl-wr');if(!t)return;if(ev.type==='keydown'){if(ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();}
+    var y=window.scrollY;setArea(t.getAttribute('data-area'),true);window.scrollTo(0,y);}w.addEventListener('click',pick);w.addEventListener('keydown',pick);});
+  if(cur.code)whyShow(cur.code);
   var q=null;try{q=new URLSearchParams(location.search).get('area');}catch(e){}
   var s=q;if(!s){try{s=localStorage.getItem(KEY);}catch(e){}}
   setArea(s||'all');
@@ -1119,6 +1127,9 @@ def simple_block(d, L, lang, a):
             print("注: 札の理由を作れなかった（%s %s）: %s" % (a, c, str(ex)[:120]))
             why, ks = "", set()
         kinds |= ks
+        wt = why_text(why_of(d), c, a, lang) if (a != NAT and why_of(d)) else ""
+        if wt:
+            why += '<div class="fl-cw"><b>%s</b>%s</div>' % (esc("値段の訳（直近7日）: " if J else "Why this price (last 7 days): "), esc(wt))
         cards.append('<div class="fl-card"><div class="n">%s</div><div class="q">%s</div>%s%s</div>' % (esc(pn(c)), esc(PROD_HINT[c][0 if J else 1]), "".join(rows), why))
     if cards:
         out.append('<div class="fl-cards">%s</div>' % "".join(cards))
@@ -2212,14 +2223,14 @@ NCSS = """
 #today h2.fl-h2s{font-size:1.05rem!important;color:var(--navy);margin:24px 0 6px!important;padding:0 0 0 10px!important;border:0!important;border-left:4px solid #C49A3C!important;background:none!important;line-height:1.5!important}
 #today h2.fl-h2s:before,#today h2.fl-h2s:after{display:none!important}
 /* 並べる図・札は、冒頭の札と同じ幅（1024px）まで使う。文と1枚の図は、サイトの決まりどおり 860px（theme.css） */
-html:has(.rp-fig) section.md .rp-body > :is(.fl-sm,.fl-colh,.fl-natp,.fl-cols,.fl-nat,.fl-ad,.fl-meth,.fl-pc,.fl-pm,.fl-pick,.fl-alg){max-width:none!important}
+html:has(.rp-fig) section.md .rp-body > :is(.fl-sm,.fl-colh,.fl-natp,.fl-cols,.fl-nat,.fl-ad,.fl-meth,.fl-pc,.fl-pm,.fl-pick,.fl-alg,.fl-why){max-width:none!important}
 #today .rp-three{max-width:980px;font-size:.94rem}
-.fl-pm,.fl-pc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
-.fl-pm button,.fl-pc button{font:inherit;font-size:.88rem;font-weight:700;padding:7px 12px;border-radius:10px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer}
+.fl-pm,.fl-pc,.fl-wpc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.fl-pm button,.fl-pc button,.fl-wpc button{font:inherit;font-size:.88rem;font-weight:700;padding:7px 12px;border-radius:10px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer}
 .fl-pm button small{font-weight:500;color:var(--text-3);margin-left:3px}
-.fl-pm button[aria-pressed="true"],.fl-pc button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fl-pm button[aria-pressed="true"],.fl-pc button[aria-pressed="true"],.fl-wpc button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .fl-pm button[aria-pressed="true"] small{color:#D6DCEA}
-.fl-pc button{border-radius:999px;font-size:.84rem;padding:6px 11px}
+.fl-pc button,.fl-wpc button{border-radius:999px;font-size:.84rem;padding:6px 11px}
 .fl-heat{margin:4px 0 4px;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 .fl-heat svg{display:block;width:100%;min-width:640px;max-width:900px;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
 .fl-heat.fl-hn2{display:flex;overflow:hidden;border:1px solid var(--border);border-radius:10px;background:#fff}
@@ -2472,8 +2483,14 @@ def today_block(d, lang, L, hm, moves, m_h):
             per = per_ja(e["mtd"]) if J else per_en(e["mtd"])
             t = ("管区を並べると、%sの一次調整力の平均落札価格は、いちばん高い%sが%s円、いちばん安い%sが%s円でした。" % (per, hi[0], f(hi[1]), lo[0], f(lo[1]))) if J else \
                 "Across areas, the average winning price for primary reserve for %s was highest in %s (%s yen) and lowest in %s (%s yen)." % (per, AREA_EN[hi[0]], f(hi[1]), AREA_EN[lo[0]], f(lo[1]))
+    W = why_of(d)
+    if t and W and hi and lo and hi[0] in AREA_SLUG and lo[0] in AREA_SLUG and hi[0] != lo[0]:
+        add = [x for x in (why_today(W, hi[0], lang), why_today(W, lo[0], lang)) if x]
+        if add:
+            t += ("" if J else " ") + ("" if J else " ").join(add)
     if t:
-        li.append('<li><span class="k">%s</span>%s%s</li>' % (esc("管区の違い" if J else "By area"), esc(t), go("outlook", "管区を並べた図へ" if J else "Areas side by side")))
+        li.append('<li><span class="k">%s</span>%s%s%s</li>' % (esc("管区の違い" if J else "By area"), esc(t), go("why", "高い・安いの訳へ" if J else "Why high or low") if W else "",
+                                                             go("outlook", "管区を並べた図へ" if J else "Areas side by side")))
     # 3 あすとこれから1週間の見通し（選んだ管区の文に替わる）と理由
     if L:
         v = ['<span class="fl-nat">%s</span>' % esc(lead_text(d, L, lang, NAT)[0])]
@@ -2496,6 +2513,282 @@ def today_block(d, lang, L, hm, moves, m_h):
          'Daily charts from the 1st are under <a href="#national">National trend</a> and <a href="#jepx">Wholesale electricity</a>. Bid ratio = bids ÷ requirement. '
          '4-hour spread = average of the day\'s 4 most expensive hours minus its 4 cheapest (neither is a revenue figure).'))
     return out + "\n" + colcards(lang, ["top"], head=("数字の「なぜ」は、コラムで" if J else "The why behind the numbers is in the columns"))
+
+
+# ------------------------------------------------------------------ 管区ごとの値段の訳（eprx.why・#why）
+# 2026-11-30 中島「なんで北陸高いの？なんで東京安いの？そういこと知りたい」: 色のます目のすぐ下に、管区ごとの
+# 「売りの札 ÷ 買う量」「通った割合」「値段」を並べた図と、決まった型の短い文（束の型 kind ごと・因果は言い切らず、しくみと事実だけ）。
+WHY_CSV = "balancing-area-why.csv"
+WHY_AGO_DIFF = 0.30          # 3か月前の月の平均と、値段がこれ以上（割合）違う時だけ、比べの文を足す
+WHY_DAY_BID = 2.0            # 7日の中で札の量が平均の何倍（か何分の1）違う日を「札が◯MWだった日」に出すか
+WHY_BAR_MAX = 5.0            # 右の棒の目盛り（0〜5倍）
+WCSS = """
+.fl-why{margin:8px 0 20px;max-width:1000px}
+.fl-why .fl-wpc{margin:6px 0 10px}
+.fl-wl{margin:0;padding:0;list-style:none}
+.fl-wh{display:grid;grid-template-columns:4.6em 1fr 1.3fr;gap:2px 10px;font-size:.74rem;color:var(--text-2);padding:0 6px 4px;line-height:1.35}
+.fl-wr{display:grid;grid-template-columns:4.6em 1fr 1.3fr;gap:3px 10px;align-items:center;padding:8px 6px 9px;border-top:1px solid #EEF0F4;cursor:pointer;border-left:3px solid transparent}
+.fl-en .fl-wh,.fl-en .fl-wr{grid-template-columns:5.6em 1fr 1.3fr}
+.fl-wr:hover{background:#FAFBFD}
+.fl-wr.on{background:#F3F6FD;border-left-color:#C49A3C}
+.fl-wr .a{font-weight:800;color:var(--navy);font-size:.92rem;white-space:nowrap}
+.fl-wb{display:grid;grid-template-columns:1fr 4em;align-items:center;gap:6px;min-width:0}
+.fl-en .fl-wb{grid-template-columns:1fr 4.6em}
+.fl-wb .z{position:relative;height:14px;display:flex;min-width:0}
+.fl-wb i{display:block;height:100%;border-radius:3px;flex:none}
+.fl-wb b{font-size:.8rem;color:var(--navy);white-space:nowrap;font-weight:700}
+.fl-wb b.g{color:var(--text-2);font-weight:500;grid-column:1/-1}
+.fl-wp i{background:#1B2A4A}
+.fl-wq .z{background:#F4F5F8;border-radius:3px}
+.fl-wq .z::after{content:"";position:absolute;left:20%;top:-3px;bottom:-3px;width:2px;background:#222B3A}
+.fl-wq i.y{background:#C49A3C;border-radius:3px 0 0 3px}
+.fl-wq i.n{background:rgba(196,154,60,.32);border-radius:0 3px 3px 0}
+.fl-wq i.y:last-child{border-radius:3px}
+.fl-wr .t{grid-column:1/-1;font-size:.84rem;line-height:1.65;color:var(--text);margin:0}
+.fl-wr .t .g{color:var(--text-2)}
+.fl-wk{display:inline-block;font-size:.7rem;font-weight:800;color:#8A6420;background:#FBF4E4;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.fl-cw{margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:.8rem;line-height:1.6;color:var(--text-2)}
+.fl-cw b{color:var(--navy)}
+@media (max-width:600px){.fl-wh,.fl-wr,.fl-en .fl-wh,.fl-en .fl-wr{grid-template-columns:1fr 1fr;gap:4px 12px}.fl-wh span:first-child{display:none}.fl-wr .a{grid-column:1/-1}.fl-wb b{font-size:.76rem}}
+"""
+WHY_KIND_JA = {"tiny": "札がごく少ない", "pick": "安い札から通る", "cheap": "札が多く、ほぼ通る", "short": "札が足りない", "plain": "", "noreq": "買う量ほぼ0", "none": "落札なし"}
+WHY_KIND_EN = {"tiny": "Very few bids", "pick": "Cheapest bids clear", "cheap": "Many bids, nearly all clear", "short": "Bids fall short", "plain": "",
+               "noreq": "Almost no own volume", "none": "No awards"}
+
+
+def why_of(d):
+    """使ってよい eprx.why か None（形がそろい、最新の日が需給調整市場の実績の最新の日と同じ）。"""
+    e = d.get("eprx") or {}
+    W = e.get("why")
+    if not isinstance(W, dict) or not isinstance(W.get("by_code"), dict) or not isinstance(W.get("basis"), dict):
+        return None
+    if W["basis"].get("latest") != e.get("latest_day") or not is_day(W["basis"].get("from")):
+        return None
+    return W if any(isinstance(v, dict) and v for v in W["by_code"].values()) else None
+
+
+def _wx(W, c, a):
+    x = ((W or {}).get("by_code") or {}).get(c) or {}
+    x = x.get(a)
+    return x if isinstance(x, dict) and isinstance(x.get("w7"), dict) else None
+
+
+def _wr(r, lang):
+    """倍の数（1倍以上は小数1桁・1倍未満は2桁）。"""
+    return ("%.1f" % r) if r >= 1 else ("%.2f" % r)
+
+
+def _wpct(v):
+    """割合（0〜1）→ 「◯」%（整数）。"""
+    return "%d" % round(v * 100)
+
+
+def _wmw(v, lang):
+    if v < 0.5:
+        return "1MW未満" if lang == "ja" else "under 1 MW"
+    return ("%dMW" % round(v)) if lang == "ja" else "%d MW" % round(v)
+
+
+def why_cheapish(W, c, a):
+    """その管区の直近7日の値段が、9管区の値段の真ん中以下か（「安い値付け」と言ってよいか）。"""
+    ps = sorted(x["w7"]["price"] for x in ((W["by_code"].get(c) or {}).values()) if isinstance(x, dict) and num_ok((x.get("w7") or {}).get("price")))
+    me = _wx(W, c, a)
+    if not ps or not me or not num_ok(me["w7"].get("price")):
+        return False
+    return me["w7"]["price"] <= ps[(len(ps) - 1) // 2]
+
+
+def why_text(W, c, a, lang):
+    """管区の訳の文（直近7日・型ごと）。作れない時は ""。"""
+    J = lang == "ja"
+    x = _wx(W, c, a)
+    if not x:
+        return ""
+    w, k = x["w7"], x.get("kind")
+    r, aw, bid = w.get("ratio"), w.get("award"), w.get("bid")
+    nb = x.get("n_bid")
+    nbt = ""
+    if num_ok(nb) and nb >= 1:
+        nbt = ("・取引の枠ごとに札%d本ほど" % round(nb)) if J else "; about %d bids per time block" % round(nb)
+    t = ""
+    if k == "none":
+        t = "この7日、この管区の電源の落札はありません。" if J else "No awards to power sources in this area in the last 7 days."
+    elif k == "noreq":
+        t = "この管区の買う量はほぼ0です。落札は、ほかの管区の送配電が買った分です。" if J else \
+            "This area's own volume sought is almost zero. Awards here are volumes bought by grid operators in other areas."
+    elif not (num_ok(r) and num_ok(aw)):
+        return ""
+    elif k == "tiny":
+        pct = ("1%未満" if r < 0.005 else _wpct(r) + "%") if J else ("under 1%" if r < 0.005 else _wpct(r) + "%")
+        t = ("売りの札が%s（買う量の%s%s）しかありません。出した札の%s%%が通り、平均は少ない札の値付けで決まります。" % (_wmw(bid, lang), pct, nbt, _wpct(aw))) if J else \
+            ("Sell bids total only %s (%s of the volume sought%s). %s%% of the bids offered were accepted, so the average is set by the prices on those few bids." % (_wmw(bid, lang), pct, nbt, _wpct(aw)))
+        dd = [y for y in (w.get("day_hi"), w.get("day_lo")) if isinstance(y, dict) and num_ok(y.get("bid")) and num_ok(y.get("price")) and is_day(y.get("date"))]
+        dd = [y for y in dd if bid > 0 and y["bid"] > 0 and max(y["bid"] / bid, bid / y["bid"]) >= WHY_DAY_BID]
+        if dd:
+            y = max(dd, key=lambda y: max(y["bid"] / bid, bid / y["bid"]))
+            t += ("札が%sだった%sは%s円でした。" % (_wmw(y["bid"], lang), md_ja(y["date"]), f(y["price"]))) if J else \
+                 " On %s, with %s of bids, it was %s yen." % (md_en(y["date"]), _wmw(y["bid"], lang), f(y["price"]))
+    elif k == "pick":
+        t = ("売りの札が買う量の%s倍%sあります。安い札から通り、通ったのは札の%s%%です。" % (_wr(r, lang), ("（%s）" % nbt[1:]) if nbt else "", _wpct(aw))) if J else \
+            ("Sell bids are %s times the volume sought%s. The cheapest bids are accepted first; %s%% of the bids were accepted." % (_wr(r, lang), (" (%s)" % nbt[2:]) if nbt else "", _wpct(aw)))
+    elif k == "cheap":
+        t = ("売りの札は買う量の%s倍あり、%s%%が通っています。" % (_wr(r, lang), _wpct(aw))) if J else \
+            "Sell bids are %s times the volume sought, and %s%% are accepted." % (_wr(r, lang), _wpct(aw))
+        b = w.get("band") if isinstance(w.get("band"), dict) else {}
+        if num_ok(b.get("p10")) and num_ok(b.get("p90")):
+            low = why_cheapish(W, c, a)
+            t += ("通った札は、多くのコマで%s〜%s円の%s値付けです。" % (f(b["p10"]), f(b["p90"]), "安い" if low else "")) if J else \
+                 " In most slots, accepted bids were priced at %s–%s yen%s." % (f(b["p10"]), f(b["p90"]), ", a low level" if low else "")
+    elif k == "short":
+        t = ("売りの札は買う量の%s倍で、届いていません。出した札の%s%%が通り、値段には売り手の値付けがそのまま表れやすくなります。" % (_wr(r, lang), _wpct(aw))) if J else \
+            ("Sell bids are %s times the volume sought, short of it. %s%% of the bids offered were accepted, so the price tends to reflect the bidders' own prices." % (_wr(r, lang), _wpct(aw)))
+    else:
+        t = ("売りの札は買う量の%s倍、通ったのは%s%%です。" % (_wr(r, lang), _wpct(aw))) if J else \
+            "Sell bids are %s times the volume sought; %s%% were accepted." % (_wr(r, lang), _wpct(aw))
+    ag = x.get("ago") if isinstance(x.get("ago"), dict) else None
+    if ag and num_ok(ag.get("price")) and ag["price"] > 0 and num_ok(w.get("price")) and abs(w["price"] / ag["price"] - 1) >= WHY_AGO_DIFF and re.match(r"^\d{4}-\d\d$", ag.get("month") or ""):
+        m = int(ag["month"][5:7])
+        rr = ag.get("ratio")
+        t += ("%d月は%s円%sでした。" % (m, f(ag["price"]), ("（札は買う量の%s倍）" % _wr(rr, lang)) if num_ok(rr) else "")) if J else \
+             " In %s it was %s yen%s." % (MONTHS_EN[m - 1], f(ag["price"]), (" (bids %s times the volume sought)" % _wr(rr, lang)) if num_ok(rr) else "")
+    return t
+
+
+def why_today(W, a, lang):
+    """きょうの要点の「管区の違い」に足す1文（一次調整力・最新の1日の数字・型は直近7日）。決められない管区は ""。"""
+    J = lang == "ja"
+    x = _wx(W, "1-0", a)
+    if not x or not isinstance(x.get("latest"), dict):
+        return ""
+    la, k = x["latest"], x.get("kind")
+    r, aw, bid = la.get("ratio"), la.get("award"), la.get("bid")
+    if not (num_ok(r) and num_ok(aw) and num_ok(bid)):
+        return ""
+    an = a if J else AREA_EN[a]
+    if k == "tiny":
+        pct = ("1%未満" if r < 0.005 else _wpct(r) + "%") if J else ("under 1%" if r < 0.005 else _wpct(r) + "%")
+        if J:
+            return "この日、%sは、売りの札が買う量の%s（%s）しかなく、%s" % (an, pct, _wmw(bid, lang), "出した札がほぼそのまま通った値段です。" if aw >= 0.8 else "平均はその少ない札のうち通った分（%s%%）の値付けです。" % _wpct(aw))
+        return "In %s, sell bids were only %s of the volume sought (%s), %s" % (an, pct, _wmw(bid, lang), "and almost all of them cleared at their own prices." if aw >= 0.8 else
+                                                                                "so the average reflects the prices of the few bids that cleared (%s%% of those offered)." % _wpct(aw))
+    if k == "pick":
+        return ("%sは、売りの札が買う量の%s倍あり、安い札から通って、通ったのは札の%s%%です。" % (an, _wr(r, lang), _wpct(aw))) if J else \
+               "In %s, sell bids were %s times the volume sought; the cheapest cleared first and %s%% were accepted." % (an, _wr(r, lang), _wpct(aw))
+    if k == "cheap":
+        low = why_cheapish(W, "1-0", a)
+        return ("%sは、売りの札が買う量の%s倍あり、その%s%%が通りました%s。" % (an, _wr(r, lang), _wpct(aw), "（札の多くが安い値付け）" if low else "")) if J else \
+               "In %s, sell bids were %s times the volume sought and %s%% were accepted%s." % (an, _wr(r, lang), _wpct(aw), "; most of the bids were priced low" if low else "")
+    if k == "short":
+        return ("%sは、売りの札が買う量の%s倍で届かず、出した札の%s%%が通った値段です。" % (an, _wr(r, lang), _wpct(aw))) if J else \
+               "In %s, sell bids were %s times the volume sought, short of it; the price is that of the %s%% of bids accepted." % (an, _wr(r, lang), _wpct(aw))
+    return ""
+
+
+def why_rows_html(W, c, lang, sel="all"):
+    """1つの商品の、9管区を値段の高い順に並べた横棒の組（左＝値段、右＝売りの札÷買う量〔濃い＝通った分〕）と訳の文。"""
+    J = lang == "ja"
+    by = W["by_code"].get(c) or {}
+    xs = [(a, _wx(W, c, a)) for a in AREA_SLUG if _wx(W, c, a)]
+    if not xs:
+        return ""
+    xs.sort(key=lambda t: -(t[1]["w7"]["price"] if num_ok(t[1]["w7"].get("price")) else -1))
+    pmax = max([t[1]["w7"]["price"] for t in xs if num_ok(t[1]["w7"].get("price"))] or [0])
+    li = []
+    for a, x in xs:
+        w = x["w7"]
+        p, r, aw = w.get("price"), w.get("ratio"), w.get("award")
+        if num_ok(p) and pmax > 0:
+            pb = '<span class="z"><i style="width:%.1f%%"></i></span><b>%s</b>' % (max(1.5, 100.0 * p / pmax), esc(("%s円" % f(p)) if J else "%s yen" % f(p)))
+        else:
+            pb = '<b class="g">%s</b>' % esc("落札なし" if J else "no awards")
+        if num_ok(r):
+            tot = 100.0 * min(r, WHY_BAR_MAX) / WHY_BAR_MAX
+            yes = tot * (aw if num_ok(aw) else 0)
+            over = r > WHY_BAR_MAX
+            qb = '<span class="z">%s%s</span>' % (('<i class="y" style="width:%.1f%%"></i>' % max(0.8, yes)) if yes > 0 else "", ('<i class="n" style="width:%.1f%%"></i>' % (tot - yes)) if tot - yes > 0.4 else "")
+            qb += '<b>%s%s</b>' % (esc(("%s倍" % _wr(r, lang)) if J else "%s×" % _wr(r, lang)), esc(" →" if over else ""))
+            tip = ("売りの札は買う量の%s倍・通ったのは札の%s%%" % (_wr(r, lang), _wpct(aw) if num_ok(aw) else "—")) if J else "Sell bids %s× the volume sought; %s%% accepted" % (_wr(r, lang), _wpct(aw) if num_ok(aw) else "—")
+        else:
+            qb, tip = '<b class="g">%s</b>' % esc("買う量ほぼ0" if J else "almost no own volume"), ""
+        kn_ = (WHY_KIND_JA if J else WHY_KIND_EN).get(x.get("kind")) or ""
+        t = why_text(W, c, a, lang)
+        slug = AREA_SLUG[a]
+        li.append('<li class="fl-wr%s" data-area="%s" role="button" tabindex="0"%s><span class="a">%s</span><span class="fl-wb fl-wp">%s</span><span class="fl-wb fl-wq">%s</span>%s</li>' % (
+            " on" if sel == slug else "", slug, (' title="%s"' % esc(tip)) if tip else "", esc(a if J else AREA_EN[a]), pb, qb,
+            ('<p class="t">%s%s</p>' % (('<span class="fl-wk">%s</span>' % esc(kn_)) if kn_ else "", esc(t))) if t else ""))
+    head = '<div class="fl-wh" aria-hidden="true"><span></span><span>%s</span><span>%s</span></div>' % (
+        esc("値段（円/kW・30分）" if J else "Price (yen/kW per 30 min)"),
+        esc("売りの札 ÷ 買う量（濃い＝通った分・縦の線＝1倍・0〜5倍）" if J else "Sell bids ÷ volume sought (dark = accepted; line = 1×; 0–5×)"))
+    return '%s<ol class="fl-wl" aria-label="%s">%s</ol>' % (head, esc(("%s・管区ごとの値段と、売りの札÷買う量" % (PROD_JA.get(c, c))) if J else "%s: price and sell bids ÷ volume sought by area" % PROD_EN.get(c, c)), "".join(li))
+
+
+def why_block(d, lang):
+    """「なぜ高い・なぜ安い｜売りの札と買う量（直近7日）」の段（#why）。束に eprx.why が無い・古い日は ""。"""
+    W = why_of(d)
+    if not W:
+        return ""
+    J = lang == "ja"
+    b = W["basis"]
+    codes = [c for c in SIMPLE_ORDER if W["by_code"].get(c)]
+    if not codes:
+        return ""
+    per = ("%s〜%s（%d日）" % (md_ja(b["from"]), md_ja(b["to"]), b.get("days") or 0)) if J else "%s–%s (%d days)" % (md_en(b["from"]), md_en(b["to"]), b.get("days") or 0)
+    p = ['<h3 id="why">%s <small>%s</small></h3>' % (esc("なぜ高い・なぜ安い｜売りの札と買う量（直近7日）" if J else "Why high, why low | sell bids and volume sought (last 7 days)"), esc(per))]
+    p.append("<p>%s</p>" % esc(
+        "同じ商品でも、管区で値段が違います。売りの札は、電源を持つ人が「この量をこの値段で」と出す申し込み、買う量は、その管区の送配電会社が買う量です。ここの値段は、その管区に電源がある札のうち、通った札の平均です。"
+        "札が買う量に届かない管区では、出した札がほぼそのまま通るので、値段は売り手の値付けしだいです。札が買う量より多く、一部しか通らない管区では、安い札から先に通ります。" if J else
+        "The same product can carry very different prices by area. A sell bid is an offer from a power source owner of a volume at a price; the volume sought is what the area's grid operator buys. "
+        "The price here is the average of the accepted bids from power sources in that area. "
+        "Where bids fall short of the volume sought, almost every bid offered is accepted, so the price depends on how bidders priced them. "
+        "Where bids exceed the volume sought and only some are accepted, the cheapest are accepted first."))
+    p.append('<div class="fl-why%s">' % ("" if J else " fl-en"))
+    p.append('<div class="fl-pc fl-wpc" role="group" aria-label="%s">%s</div>' % (esc("商品" if J else "Product"), "".join(
+        '<button type="button" data-code="%s" aria-pressed="%s">%s</button>' % (c, "true" if c == "1-0" else "false", esc(SHORTP_JA[c] if J else SHORTP_EN[c])) for c in codes)))
+    for c in codes:
+        p.append('<div class="fl-wc" data-code="%s"%s><p class="fl-sub"><b>%s</b></p>%s</div>' % (c, "" if c == "1-0" else " hidden", esc(PROD_JA.get(c, c) if J else PROD_EN.get(c, c)), why_rows_html(W, c, lang)))
+    p.append("</div>")
+    p.append('<p class="fl-sub">%s</p>' % esc("行を押すと、その管区が選ばれます（上のます目と下の図も替わります）。" if J else "Tap a row to choose that area (the grid above and the charts below switch too)."))
+    base = PATH if J else PATH_EN
+    p.append('<p class="md-note">%s <a href="%s/%s" download>%s</a></p>' % (esc(
+        "数え方: 売りの札＝その管区に電源がある札の応札量（1コマあたりの平均）／買う量＝その管区の送配電の募集量／通った割合＝落札量÷応札量／値段＝通った札の平均（落札量で重み）／"
+        "幅＝落札のあったコマの平均落札価格の10%点〜90%点。一次調整力・二次調整力①・二次調整力②・三次調整力①の札と落札には、複合商品の札が入ります（だから通った分が買う量を超えることがあります）。"
+        "需給調整市場は管区をまたいで買うので、札が足りない管区の不足分は、連系線の枠の中で、ほかの管区の札から入ることがあります。"
+        "出典: 需給調整市場の取引結果（速報値）から サイエンスエックス株式会社が集計。" if J else
+        "How it is counted: sell bids = bid volume from power sources in the area (average per slot); volume sought = the procurement volume of the area's grid operator; "
+        "share accepted = awarded ÷ bid volume; price = average of accepted bids (weighted by awarded volume); range = 10th–90th percentile of slot average winning prices. "
+        "Bids and awards for primary reserve, secondary reserve 1 and 2 and tertiary reserve 1 include composite-product bids (so the accepted amount can exceed the volume sought). "
+        "The balancing market buys across areas, so a shortfall in one area can be met by bids from other areas, within interconnection limits. "
+        "Source: balancing market trading results (preliminary), aggregated by Science X Inc."), base, WHY_CSV, esc("数字の CSV" if J else "CSV")))
+    p.append(colcards(lang, ["area"], head=("管区で値段が違う訳を、コラムで" if J else "Why prices differ by area, in the column")))
+    return "\n".join(p)
+
+
+def why_csv(d, lang):
+    """管区ごとの値段の訳の数字（7商品×9管区・直近7日と最新の1日）。無い日は見出しと注だけ。"""
+    J = lang == "ja"
+    head = (["商品", "管区", "期間の始め", "期間の終わり", "日数", "平均落札価格（円/kW・30分）", "応札量（MW・1コマ平均）", "募集量（MW・1コマ平均）", "落札量（MW・1コマ平均）",
+             "応札量÷募集量（倍）", "落札量÷応札量", "コマの平均落札価格の10%点", "90%点", "1コマの応札件数", "最新の日", "最新の日の平均落札価格", "最新の日の応札量÷募集量", "型"] if J else
+            ["product", "area", "from", "to", "days", "avg_price_yen_per_kw_30min", "bid_mw_per_slot", "procurement_mw_per_slot", "awarded_mw_per_slot",
+             "bid_to_procurement", "awarded_to_bid", "slot_avg_price_p10", "slot_avg_price_p90", "bids_per_slot", "latest_day", "latest_avg_price", "latest_bid_to_procurement", "kind"])
+    out = [",".join(head)]
+    W = why_of(d)
+    if W:
+        b = W["basis"]
+        for c in SIMPLE_ORDER:
+            for a in AREA_SLUG:
+                x = _wx(W, c, a)
+                if not x:
+                    continue
+                w, la = x["w7"], x.get("latest") or {}
+                bd = w.get("band") if isinstance(w.get("band"), dict) else {}
+                g = lambda v, nd=2: (f(v, nd) if num_ok(v) else "").replace(",", "").replace("—", "")  # noqa: E731
+                out.append(",".join([PROD_JA.get(c, c) if J else PROD_EN.get(c, c), a if J else AREA_EN[a], b["from"], b["to"], str(w.get("days") or ""),
+                                     g(w.get("price")), g(w.get("bid"), 1), g(w.get("req"), 1), g(w.get("won"), 1), g(w.get("ratio")), g(w.get("award"), 3),
+                                     g(bd.get("p10")), g(bd.get("p90")), g(x.get("n_bid"), 1), la.get("date") or "", g(la.get("price")), g(la.get("ratio")), x.get("kind") or ""]))
+    src = ("出典: 需給調整市場の取引結果（速報値）から サイエンスエックス株式会社が集計（%s%s#why）。複合商品の札を含む商品があります" % (BASE, PATH)) if J else \
+          ("Source: balancing market trading results (preliminary), aggregated by Science X Inc. (%s%s#why). Some products include composite-product bids" % (BASE, PATH_EN))
+    out.append('"%s"' % src)
+    return ("﻿" + "\r\n".join(out) + "\r\n").encode("utf-8")
 
 
 def area_buttons(lang):
@@ -2572,6 +2865,7 @@ def sec_outlook(d, lang, L, F, data):
             esc("幅も見る（選んだ商品・点＝見通し、縦の線＝幅）" if J else "See the ranges too (chosen product; dot = outlook, vertical line = range)"),
             alg([("#8A94A8", "管区の見通しと幅" if J else "Area outlook and range"), ("#1B2A4A", "選んだ管区" if J else "Chosen area"), ("#B0832C", "全国（点線も）" if J else "Japan (also the dotted line)"),
                  ("", "点や線の無い管区は、見通しを出していない所" if J else "no dot = no outlook shown for that area")])))
+        p.append(why_block(d, lang))
         p.append('<h3>%s <small>%s</small></h3>' % (esc("管区ごとの推移と見通し" if J else "Trend and outlook by area"),
                                                     ('（<span class="fl-cn">%s</span>・9管区・縦の目盛りは9枚とも同じ）' if J else '(<span class="fl-cn">%s</span>; 9 areas, all panels share one vertical scale)') % esc(PROD_JA["1-0"] if J else PROD_EN["1-0"])))
         p.append('<div class="fl-pc" role="group" aria-label="%s">%s</div>' % (esc("商品" if J else "Product"), "".join(
@@ -2594,8 +2888,13 @@ def sec_outlook(d, lang, L, F, data):
             p.append('<details class="fl-ad" data-area="%s"><summary>%s</summary>%s</details>' % (slug, esc(("%sの見通し" % a) if J else "%s outlook" % AREA_EN[a]), simple_block(d, L, lang, a)))
     else:
         p.append('<p>%s</p>' % esc("需給調整市場の実績を、管区（電源のあるエリア）ごとに並べました。" if J else "Balancing market results, set out by grid area (area where the power source is)."))
+        p.append(why_block(d, lang))
     # 管区の違いのもと
     p.append("<h3>%s</h3>" % esc("管区の違いのもと（今月ここまで: 札の通りやすさ・席・コマごとの値段の幅）" if J else "What lies behind the differences (month so far: clearing rates, seats, slot price ranges)"))
+    if why_of(d):
+        p.append('<p class="fl-sub">%s<a href="#why">%s</a>%s</p>' % (esc("管区ごとの「なぜ高い・なぜ安い」は、" if J else "For why each area is high or low, see "),
+                                                                    esc("売りの札と買う量の段" if J else "sell bids and volume sought"), esc("に。ここは、今月ここまでの札の通りやすさ・席・コマごとの値段の幅です。" if J else
+                                                                                                                           " above. This part shows clearing rates, seats and slot price ranges for the month so far.")))
     x = F["e6"]
     p.append('<p>%s</p>\n%s' % (esc(x["lead"]), x["img"]))
     if L:
@@ -2611,7 +2910,7 @@ def sec_outlook(d, lang, L, F, data):
     p.append(sn_ or '<p class="md-note">%s</p>' % esc(x["src"]))
     if L:
         p.append('<p class="md-note">%s</p>' % esc(DISCLAIM if J else DISCLAIM_EN))
-    p.append(colcards(lang, ["area", "bids"]))
+    p.append(colcards(lang, ["bids"] if why_of(d) else ["area", "bids"]))   # 「エリアで値段が違う訳」の札は、訳の段の終わりに出す（同じ札を2回出さない）
     return "\n".join(x for x in p if x)
 
 
@@ -3106,7 +3405,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
     else:
         h = brp.page_head_en(title, desc, PATH_EN, js, PATH)
     core = body.split(footer)[0]                    # 下の帯（会社の住所）を除いた中身＝禁止の語を見る相手
-    return h.replace("</style>", CSS + SCSS + WSCSS + NCSS + "</style>", 1) + body, moves, week_of(d), core
+    return h.replace("</style>", CSS + SCSS + WSCSS + NCSS + WCSS + "</style>", 1) + body, moves, week_of(d), core
 
 
 def csv_daily(d, lang):
@@ -3226,6 +3525,9 @@ def main():
             rel = "%sresearch/flash/%s" % ("" if lang == "ja" else "en/", name)
             if simple_of(dd) or os.path.isfile(os.path.join(ROOT, rel)):
                 files[rel] = simple_csv(dd, lang, which)
+        rel = "%sresearch/flash/%s" % ("" if lang == "ja" else "en/", WHY_CSV)                 # 管区ごとの値段の訳の数字（無い日は見出しと注だけ）
+        if why_of(dd) or os.path.isfile(os.path.join(ROOT, rel)):
+            files[rel] = why_csv(dd, lang)
         rel = "%sresearch/flash/%s" % ("" if lang == "ja" else "en/", OUTAGE_CSV)             # 発電所の停止の一覧（図に出した号機に印・無い日は出典と注だけ）
         if simple_of(dd) or os.path.isfile(os.path.join(ROOT, rel)):
             files[rel] = outage_csv(dd, lang)
