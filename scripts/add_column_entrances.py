@@ -129,12 +129,12 @@ def block(name, ps):
 INTL = {
     "en": dict(pre="en/column-", font="'Noto Sans JP',sans-serif", h="Where to go next",
                doors={"market": ("https://dealroom.scix.co.jp/en", "Projects for sale on Chikudensho Market", "No registration to browse", "market"),
-                      "sell": ("/en/contact", "Selling a project? Contact us", "We buy it or introduce a buyer", "contact"),
+                      "sell": ("/en/contact", "Selling a project? Contact us", "We introduce a buyer", "contact"),
                       "know": ("/en/knowledge", "Knowledge — regulation, technology and business", "All columns", "site-en/knowledge"),
                       "data": ("/en/research/data", "Battery Storage Market Data", "JEPX and capacity prices", "site-en/report/data")}),
     "zh": dict(pre="zh-column-", font="'Noto Sans SC','Noto Sans JP',sans-serif", h="下一步",
                doors={"market": ("https://dealroom.scix.co.jp/en", "蓄电所市场的在售项目（英文页面）", "无需注册即可查看", "market"),
-                      "sell": ("/zh-contact", "想出售项目，请联系我们", "由本公司收购，或为您引荐买家", "contact"),
+                      "sell": ("/zh-contact", "想出售项目，请联系我们", "为您引荐买家", "contact"),
                       "know": ("/zh-knowledge", "洞见：日本电网级储能的制度、收益、市场结构", "全部文章", "site-zh-knowledge"),
                       "data": ("/en/research/data", "市场数据（英文页面）", "JEPX 与容量市场价格", "site-en/report/data")}),
 }
