@@ -45,7 +45,21 @@ rows = [{"key": "2026-10", "issued": "2026-11-01"}]
 out = B.sitemap_add(sm, rows, rows)
 ok('hreflang="en" href="https://www.scix.co.jp/en/research/2026-10"' in out and out.count("<loc>https://www.scix.co.jp/research</loc>") == 1, "sitemap en")
 ok(B.sitemap_add(sm, rows) .count('hreflang="en"') == 0, "sitemap without en keeps ja only")
-fa = B.en_fig_by_number({9: "p9", 12: "p12", 16: "p16", 18: "p18", 1: "p1"})   # 2026-11-05〜 図1＝f9（3つの稼ぎ口）・図2＝f1・図4＝f12（値差）・図7＝f18（管区ごとの約定率）・図8＝f16（一次の席の取り合い）
-ok(fa.get(1) == "p9" and fa.get(2) == "p1" and fa.get(4) == "p12" and fa.get(7) == "p18" and fa.get(8) == "p16" and 3 not in fa, fa)
+# 図の番号→ファイルの並びは号ごと（<md>_figs.json）か FIG_FILE で、並べ替えのたびに番号が動く（2026-11-05・11-29）。
+# 期待の番号を書き込まず、今の並び（FIG_ACTIVE）から確かめる（2026-12-02 不具合点検: 古い番号の期待のまま main で落ちていた）。
+files = {9: "p9", 12: "p12", 16: "p16", 18: "p18", 1: "p1"}
+B.set_fig_map({})
+fa = B.en_fig_by_number(files)
+ok(fa.get(1) == "p9" and sorted(fa.values()) == sorted(files.values())
+   and all(B.FIG_ACTIVE[n] == "f%d" % int(p[1:]) for n, p in fa.items()), fa)   # 図1＝f9（3つの稼ぎ口）・渡した5枚が全部どれかの番号に載る
+import json, tempfile
+with tempfile.TemporaryDirectory() as td:
+    md = os.path.join(td, "x.md")
+    open(md, "w").close()
+    json.dump({"1": "f12", "2": "f9"}, open(os.path.join(td, "x_figs.json"), "w"))
+    B.set_fig_map({"md": md})
+    ok(B.en_fig_by_number(files) == {1: "p12", 2: "p9"}, "figs.json の号は号の並び")
+    B.set_fig_map({})
+ok(B.FIG_ACTIVE == B.FIG_FILE, "figs.json の無い号は FIG_FILE")
 print("\n".join("NG " + str(f) for f in fails) if fails else "OK report_en")
 sys.exit(1 if fails else 0)
