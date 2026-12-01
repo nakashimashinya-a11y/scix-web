@@ -116,6 +116,8 @@ async function page({ w = 1440, h = 900, mobile = false, cards = 'normal' } = {}
       await sleep(400);
       // 帯は画面に近づいたら読む＝下まで送ってから待つ
       await this.eval(`(() => { const f = document.querySelector('footer'); window.scrollTo(0, f ? f.getBoundingClientRect().top + scrollY - innerHeight : document.body.scrollHeight); })()`);
+      // 頁はなめらかに送る（scroll-behavior: smooth）。長い頁（月号）は着くまでに 1.2 秒を超えるので、送りが止まるのを待ってから数える（2026-12-01）
+      for (let i = 0, last = -1, same = 0; i < 40 && same < 2; i++) { await sleep(200); const y = await this.eval('Math.round(scrollY)'); same = y === last ? same + 1 : 0; last = y; }
       await sleep(1200);
     },
     async eval(expr) { const r = await S('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.text + ' ' + (r.exceptionDetails.exception?.description || '')); return r.result.value; },

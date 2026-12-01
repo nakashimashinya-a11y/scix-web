@@ -379,8 +379,13 @@
     return box;
   }
 
-  // カードの口は頁で1回だけ読む（帯が2つでも同じ答えを使う）。読めない・遅い・0枚 → null
+  // カードの口は頁で1回だけ読む（帯が2つでも同じ答えを使う）。読めない・遅い・0枚 → null（待っている仮の枠は、近づいていない物も全部消す＝何も残さない）
   var asked = null;
+  var watchers = [];   // 待っている帯（仮の枠と、見張りを止める関数）
+  function dropAll() {
+    var ws = watchers; watchers = [];
+    for (var i = 0; i < ws.length; i++) { try { ws[i].stop(); if (ws[i].slot.parentNode) ws[i].slot.parentNode.removeChild(ws[i].slot); } catch (e) { /* ignore */ } }
+  }
   function ask() {
     if (asked) return asked;
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
@@ -390,8 +395,8 @@
     if (ctl) opts.signal = ctl.signal;
     asked = fetch(MARKET + (KIND === 'needs' ? '/api/open/needs?lang=ja' : '/api/open/cards?limit=' + ASK + '&lang=' + LANG), opts)
       .then(function (r) { clearTimeout(timer); return r.ok ? r.json() : null; })
-      .then(function (j) { return late ? null : (KIND === 'needs' ? pickNeeds(j) : pick(j)); })
-      .catch(function () { clearTimeout(timer); return null; /* 読めなければ何も出さない */ });
+      .then(function (j) { var list = late ? null : (KIND === 'needs' ? pickNeeds(j) : pick(j)); if (!list) dropAll(); return list; })
+      .catch(function () { clearTimeout(timer); dropAll(); return null; /* 読めなければ何も出さない */ });
     return asked;
   }
 
@@ -426,7 +431,8 @@
       var top = slot.getBoundingClientRect().top, vh = window.innerHeight || 800;
       return top <= vh + 600 && (!mid || top >= -vh);
     }
-    function stop() { window.removeEventListener('scroll', onMove); window.removeEventListener('resize', onMove); }
+    function stop() { clearTimeout(idle); window.removeEventListener('scroll', onMove); window.removeEventListener('resize', onMove); }
+    watchers.push({ slot: slot, stop: stop });
     function go() {
       if (busy || !slot.parentNode || !near()) return;
       busy = true;
