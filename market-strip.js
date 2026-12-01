@@ -395,36 +395,52 @@
     return asked;
   }
 
-  function load(slot, wrap, where, hasMid) {
-    ask().then(function (list) {
-        var cards = list ? (KIND === 'needs' ? list : sliceFor(list, where, hasMid)) : null;
-        if (!cards || !cards.length || !slot.parentNode) { if (slot.parentNode) slot.parentNode.removeChild(slot); return; }
-        cssOnce();
-        var box = build(cards, wrap, where);
-        // 差す所が画面より上にあり、ブラウザが位置を保たない（overflow-anchor の無い）ときだけ、伸びた分を送って読んでいる所を動かさない
-        var above = slot.getBoundingClientRect().top < 0;
-        slot.parentNode.replaceChild(box, slot);
-        var nx = wrap === 'sec' ? box.nextElementSibling : null;   // 段として差した帯の下の間: 次が下の帯なら広め・次が段でない箱（英語のナレッジの入口の問い合わせの箱）なら少し
-        if (nx) box.classList.add(nx.tagName === 'FOOTER' ? 'mks-end' : (nx.tagName !== 'SECTION' ? 'mks-gap' : 'mks-sec'));
-        var anchorOk = !!(window.CSS && window.CSS.supports && window.CSS.supports('overflow-anchor', 'auto'));
-        if (above && !anchorOk) window.scrollBy(0, box.getBoundingClientRect().height);
-        document.documentElement.setAttribute(where === 'strip-mid' ? 'data-mks-mid' : 'data-mks', String(cards.length));
-      })
-      .catch(function () { if (slot.parentNode) slot.parentNode.removeChild(slot); /* 差せなければ何も出さない */ });
+  // 口の答え（list）で、仮の枠を帯に差し替える。読めない・0枚 → 仮の枠を消して何も出さない
+  function fill(slot, wrap, where, hasMid, list) {
+    try {
+      var cards = list ? (KIND === 'needs' ? list : sliceFor(list, where, hasMid)) : null;
+      if (!cards || !cards.length || !slot.parentNode) { if (slot.parentNode) slot.parentNode.removeChild(slot); return; }
+      cssOnce();
+      var box = build(cards, wrap, where);
+      // 差す所が画面より上にあり、ブラウザが位置を保たない（overflow-anchor の無い）ときだけ、伸びた分を送って読んでいる所を動かさない
+      var above = slot.getBoundingClientRect().top < 0;
+      slot.parentNode.replaceChild(box, slot);
+      var nx = wrap === 'sec' ? box.nextElementSibling : null;   // 段として差した帯の下の間: 次が下の帯なら広め・次が段でない箱（英語のナレッジの入口の問い合わせの箱）なら少し
+      if (nx) box.classList.add(nx.tagName === 'FOOTER' ? 'mks-end' : (nx.tagName !== 'SECTION' ? 'mks-gap' : 'mks-sec'));
+      var anchorOk = !!(window.CSS && window.CSS.supports && window.CSS.supports('overflow-anchor', 'auto'));
+      if (above && !anchorOk) window.scrollBy(0, box.getBoundingClientRect().height);
+      document.documentElement.setAttribute(where === 'strip-mid' ? 'data-mks-mid' : 'data-mks', String(cards.length));
+    } catch (e) { if (slot.parentNode) slot.parentNode.removeChild(slot); /* 差せなければ何も出さない */ }
   }
 
-  // 帯1つ分: 仮の枠を置き、枠が画面の下 600px より上に来たら（通り過ぎた・下へ飛んだも含む）口の答えで差す。送りのたびに1回だけ位置を見る（rAF で間引く）
+  // 帯1つ分: 仮の枠を置き、枠が画面に近づいたら口の答えで差す。送りのたびに1回だけ位置を見る（rAF で間引く）
+  //   底の帯: 枠が画面の下 600px より上に来たら（通り過ぎた・下へ飛んだも含む）すぐ差す（今までどおり。下には下の帯しか無いので、読んでいる所は動かない）
+  //   早い位置の帯: 枠の近く（画面の1枚上〜下 600px）で送りが止まった時だけ差す。目次や頁の中のリンクで下へ飛ぶ途中に通り過ぎただけの時は差さない
+  //     （なめらかに送っている最中に上で頁が伸びると、着く所がその分ずれるため）。近づいた時点で口だけ先に読んでおく
   function watch(s, where, hasMid) {
     var slot = document.createElement('div');
     slot.className = 'mks-slot'; slot.setAttribute('aria-hidden', 'true'); slot.style.height = '1px';
     s.before.parentNode.insertBefore(slot, s.before);
-    var done = false, ticking = false;
+    var mid = where === 'strip-mid', busy = false, ticking = false, idle = 0;
+    function near() {
+      var top = slot.getBoundingClientRect().top, vh = window.innerHeight || 800;
+      return top <= vh + 600 && (!mid || top >= -vh);
+    }
+    function stop() { window.removeEventListener('scroll', onMove); window.removeEventListener('resize', onMove); }
+    function go() {
+      if (busy || !slot.parentNode || !near()) return;
+      busy = true;
+      ask().then(function (list) {
+        if (mid && !near()) { busy = false; return; }   // 口の答えを待つ間に離れた → 差さずに、また近づくのを待つ
+        stop(); fill(slot, s.wrap, where, hasMid, list);
+      });
+    }
     function check() {
       ticking = false;
-      if (done || slot.getBoundingClientRect().top > (window.innerHeight || 800) + 600) return;
-      done = true;
-      window.removeEventListener('scroll', onMove); window.removeEventListener('resize', onMove);
-      load(slot, s.wrap, where, hasMid);
+      if (busy || !slot.parentNode || !near()) return;
+      if (!mid) { go(); return; }
+      ask();
+      clearTimeout(idle); idle = setTimeout(go, 160);
     }
     function onMove() { if (!ticking) { ticking = true; (window.requestAnimationFrame || setTimeout)(check); } }
     window.addEventListener('scroll', onMove, { passive: true }); window.addEventListener('resize', onMove, { passive: true });

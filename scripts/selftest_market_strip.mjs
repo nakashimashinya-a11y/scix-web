@@ -170,7 +170,7 @@ for (const url of YES) {
   ok(at + '価格の字が無い・入れ物は data-placement=strip', !s.price && s.placement === 'strip', JSON.stringify(s));
   ok(at + '写真のある物を先に・限定は使わない', REAL || JSON.stringify(s.ids) === JSON.stringify(['TS-4', 'TS-5', 'TS-6', 'TS-7']), JSON.stringify(s.ids));
   ok(at + '案件の帯（買主のリクエストの帯ではない）', s.kind === 'deals' && s.ncards === 0, JSON.stringify(s));
-  ok(at + '早い位置の2つ目の帯は、市場ノートの毎朝の頁と月号にだけ1つ', s.mid === (/^\/research\/(flash|\d{4}-\d{2})$/.test(url) ? 1 : 0), String(s.mid));
+  ok(at + '下へ飛んだ時は、早い位置の2つ目の帯を差さない（途中で頁が伸びて、着く所がずれないように）', s.mid === 0, String(s.mid));
   if (url === '/company') ok(at + '「3つの入口」の段のすぐ後・代表メッセージの段の前', s.prev === 'entrances' && s.next === 'message', `${s.prev} / ${s.next}`);
   if (url === '/market-data') {
     const pos = await p.eval(`(() => { const w = document.querySelector('.mks-wrap'), a = w.previousElementSibling, b = w.nextElementSibling; return { prevHero: !!a && a.matches('section.hero'), nextMd: !!b && b.matches('section.md'), firstMd: document.querySelector('section.md') === w, h2: (b && b.querySelector('h2') || {}).textContent || '', top: Math.round(w.getBoundingClientRect().top + scrollY), h: document.documentElement.scrollHeight }; })()`);
@@ -213,7 +213,7 @@ for (const url of YES_EN) {
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
   ok(at + '英語の帯が1つ・カード4枚・英語の見出し・英語の一覧へのリンク', s.n === 1 && s.kind === 'deals' && s.cards === 4 && s.head === 'Battery storage projects on sale now' && s.moreEn && s.moreText === 'See all projects →', JSON.stringify(s));
   ok(at + 'カードの口は ?lang=en だけを読む', JSON.stringify(p.asked) === JSON.stringify(['en']), JSON.stringify(p.asked));
-  ok(at + '早い位置の2つ目の帯は、市場ノートの毎朝の頁と月号にだけ1つ（口は1回だけ読む）', s.mid === (/^\/en\/research\/(flash|\d{4}-\d{2})$/.test(url) ? 1 : 0), String(s.mid));
+  ok(at + '下へ飛んだ時は、早い位置の2つ目の帯を差さない', s.mid === 0, String(s.mid));
   ok(at + '帯の中に日本語の字が無い（見出し・カード・絵の説明）', REAL_EN ? true : !s.ja, s.text.slice(0, 300));
   ok(at + '価格の字が無い・入れ物は data-placement=strip', !s.price && !/JPY|¥|price/i.test(s.text) && s.placement === 'strip', s.text.slice(0, 300));
   ok(at + '英語の名前が返らない物・限定の物は使わない（口の並びの頭から）', REAL_EN || JSON.stringify(s.ids) === JSON.stringify(['TE-3', 'TE-4', 'TE-5', 'TE-6']), JSON.stringify(s.ids));
@@ -255,6 +255,26 @@ for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals
   const p = await page(); await p.go(BASE + '/fund'); await p.go(BASE + '/thanks'); const s = await p.eval(STATE);
   ok('[/fund → /thanks] 帯を出さない・部品も読まない', s.n === 0 && !s.loaded && s.slot === 0, JSON.stringify(s));
   await p.close();
+}
+
+// ---- 1e. 早い位置の2つ目の帯（2026-12-01・市場ノートの毎朝の頁と月号・日英）: その所で送りが止まると出る・置き場の印は strip-mid・口は1回だけ読む ----
+{
+  const latest = fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1)[0];
+  for (const [url, prev] of [['/research/flash', 'outlook'], ['/en/research/flash', 'outlook'], ['/research/' + latest, ''], ['/en/research/' + latest, '']]) {
+    for (const mobile of [false, true]) {
+      const p = await page(mobile ? { w: 375, h: 812, mobile: true } : {}); await p.go(BASE + url); const at = `[${url}${mobile ? ' 375px' : ''}] `;
+      await p.eval(`(() => { const sl = [...document.querySelectorAll('.mks-slot')][0]; if (sl) window.scrollTo({ top: sl.getBoundingClientRect().top + scrollY - 300, behavior: 'instant' }); })()`);
+      await sleep(1500);
+      const m = await p.eval(`(() => { const b = document.querySelector('.mks.mks-m'), w = b && b.closest('.mks-wrap'); return { n: document.querySelectorAll('.mks.mks-m').length, end: document.querySelectorAll('.mks:not(.mks-m)').length, slot: document.querySelectorAll('.mks-slot').length,
+        placement: b ? b.getAttribute('data-placement') : '', links: b ? [...b.querySelectorAll('a')].every((a) => a.getAttribute('data-placement') === 'strip-mid') : false, cards: b ? b.querySelectorAll('article.sc').length : 0,
+        prev: w && w.previousElementSibling ? w.previousElementSibling.id || '' : '', prevH2: w && w.previousElementSibling && w.previousElementSibling.querySelector('h2') ? w.previousElementSibling.querySelector('h2').textContent : '', nextSec: !!(w && w.nextElementSibling && w.nextElementSibling.matches('section.md')),
+        price: b ? /[0-9]\\s*(億|万)?円|税抜|税込|JPY|¥/.test(b.textContent) : true, scrollW: document.documentElement.scrollWidth, W: innerWidth }; })()`);
+      ok(at + '早い位置の帯が1つ・カード4枚・置き場の印は strip-mid（帯の中のリンクも）・価格の字が無い', m.n === 1 && m.cards === 4 && m.placement === 'strip-mid' && m.links && !m.price, JSON.stringify(m));
+      ok(at + '差す所: ' + (prev ? '「管区を並べて見る」の節（#outlook）のすぐ後' : '「今月の動き3つ」の節のすぐ後') + '・次も節', (prev ? m.prev === prev : /今月の動き|Three trends/.test(m.prevH2)) && m.nextSec, JSON.stringify(m));
+      ok(at + '底の帯も今までどおり1つ・仮の枠が残らない・カードの口は1回だけ読む・頁が横に広がらない', m.end === 1 && m.slot === 0 && p.asked.length === 1 && m.scrollW <= m.W, JSON.stringify(m) + JSON.stringify(p.asked));
+      await p.close();
+    }
+  }
 }
 
 // ---- 2. 半分の分け方: header.js の stripWanted と式が全部のコラムで合う ----
