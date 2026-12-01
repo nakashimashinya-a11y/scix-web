@@ -188,7 +188,7 @@ def check_page(html, lang, d, order=None):
     for gone in ('id="moves"', 'id="eprx"', 'id="daily"', 'id="e1"', 'id="j1"', 'id="kpi"'):
         assert gone not in html, gone
     chips = hero.split('class="fl-chips"')[1].split("</ul>")[0]
-    assert chips.index("EPRX" if not J else "需給調整市場") < chips.index("JEPX" if not J else "卸電気"), "データの時点は需給調整市場が先"
+    assert chips.index("EPRX" if not J else "需給調整市場") < chips.index("JEPX" if not J else "卸電力市場"), "データの時点は需給調整市場が先"
     assert html.count('data-scix-newsletter') == (1 if J else 0) and ('data-scix-newsletter' in sec(html, "columns") if J else True), "メールの登録は日本語の #columns に1つ"
     assert 'id="outlook"' in html
     P = page_data(html)
@@ -278,9 +278,9 @@ def main():
         assert bad not in ja, bad
     for bad in ("(online)", "(offline)", "Online is on the left", "online and offline"):
         assert bad not in visible_text(en), bad          # 台本の数字（JSON の短い名前 sn＝"Primary (offline)"）は見ない＝報告に書いた
-    assert "一次調整力（オフライン枠の分を含む全体）の応札倍率は" in ja and b.PRIMARY_NOTE["ja"] in ja and "一次調整力（オフライン枠）" in ja
-    assert "including the offline category" in en and "Primary reserve (offline category)" in en
-    assert "応札倍率が100%以上の日は、23日のうち" in ja and "11月1日〜24日（24日分）のうち" in ja
+    assert "一次調整力（蓄電池向けの枠の分を含む全体）の応札倍率は" in ja and b.PRIMARY_NOTE["ja"] in ja and b.PROD_JA["1-1"] in ja
+    assert "including the battery category" in en and "“battery category” is part of that total" in en
+    assert "申し込みが買う量の100%以上だった日は、23日のうち" in ja and "11月1日〜24日（24日分）のうち" in ja
     # 題・説明・h1（新しい版は切り替えの日 HEAD_V2_FROM から・日本語だけ。見通しの段がある日は見通し入りの題）
     def head_is(h, key):
         t, ds = TITLES[key]
@@ -314,7 +314,7 @@ def main():
     # 月の初め: 見出しと導入が2つの市場の月を分けて言う／1日分では「◯日のうち」と言わない／前月の値が欠けたら前月の句を出さない
     dd = make(e_month="2026-11", e_days=30, j_month="2026-12", j_days=1)
     t, mv = b.render(dd, "ja", "2026-12-01", "", figs())[:2]
-    assert "今月の動き3つ（需給調整市場は2026年11月・卸電気は2026年12月）" in t and "（1日分）のうち" not in t, "月の初め"
+    assert "今月の動き3つ（需給調整市場は2026年11月・卸電力市場は2026年12月）" in t and "（1日分）のうち" not in t, "月の初め"
     assert "11月1日〜30日" in mv[0] and "12月1日の" in mv[2], "今月の動きの文が市場ごとの期間を言う（導入の「月の変わり目のため」の1文は新しい並びで外れた）"
     check_moves(t, mv)
     dd = make()
@@ -408,22 +408,22 @@ def area_reasons_tests(d):
     for lang in ("ja", "en"):
         h2, h3 = v2[lang], v3[lang]
         J = lang == "ja"
-        assert ("①なぜ買う量がその大きさか" if J else "(1) why the volume sought is the size it is") not in h2, lang          # 欄の無い束: 今までの頭の文のまま
-        assert ("この商品の決まり" if J else "Rules for this product") not in h2, lang
-        assert ("①なぜ買う量がその大きさか" if J else "(1) why the volume sought is the size it is") in sec(h3, "outlook"), lang
-        assert ("買う量（送配電が市場で買う量）を動かした出来事と" if J else "split into events that moved the volume sought") not in h3, lang     # 頭の文は入れ替え（2つは出ない）
-        assert h3.count("この商品の決まり（買う量の決め方・通っている電源・ほかの管区から買えるか）" if J else "Rules for this product (how the volume is set, which resources clear, buying across areas)") == 1, lang
+        assert ("①なぜ送配電会社が買う量が、その大きさか" if J else "(1) why the volume sought is the size it is") not in h2, lang          # 欄の無い束: 今までの頭の文のまま
+        assert ("この待機の種類の決まり" if J else "Rules for this type of standby") not in h2, lang
+        assert ("①なぜ送配電会社が買う量が、その大きさか" if J else "(1) why the volume sought is the size it is") in sec(h3, "outlook"), lang
+        assert ("送配電会社が買う量を動かした出来事と" if J else "split into events that moved the volume sought") not in h3, lang     # 頭の文は入れ替え（2つは出ない）
+        assert h3.count("この待機の種類の決まり：買う量の決め方・買われている発電所や蓄電池・ほかの管区から買えるか" if J else "Rules for this type of standby: how the volume is set, which power plants and batteries are bought, buying across areas") == 1, lang
         assert ("一次の決まりの文&lt;b&gt;。" if J else "Primary rules sentence&lt;b&gt;.") in h3 and "<b>。" not in h3, lang                      # 束の字はそのまま信じない
         assert ("管区ごとの訳の出どころの文。" if J else "Sources for the area notes sentence.") in h3, lang
         ts = [(a + "では、札の訳。" + a + "の値段の訳。") if J else ("In " + b.AREA_EN[a] + ": bid reason. Price reason.") for a in W2["by_code"]["1-0"]]
         assert any(t in sec(h3, "today") for t in ts), lang                                                                                   # きょうの要点の「管区の違い」（いちばん高い・安い管区の文）
         assert not any(t in h2 for t in ts), lang
-        assert ("いまの訳" if J else "Why now") in h3 and ("いまの訳" if J else "Why now") not in h2, lang                                    # 見通しの札
+        assert ("いまの理由" if J else "Why now") in h3 and ("いまの理由" if J else "Why now") not in h2, lang                                    # 見通しの札
         assert "<table" not in h3, lang
     y4 = copy.deepcopy(y2)                                                                                                                      # 続き2の印が無い束では、欄が在っても出さない（頁の作りが合わない）
     y4["eprx"]["why"]["events"].pop("v2")
     h4 = b.render(y4, "ja", "2026-11-24", "2026-11", allf)[0]
-    assert "この商品の決まり" not in h4 and "①なぜ買う量がその大きさか" not in h4
+    assert "この待機の種類の決まり" not in h4 and "①なぜ送配電会社が買う量が、その大きさか" not in h4
     y5 = copy.deepcopy(y2)                                                                                                                      # 欄の形が変でも落ちない
     y5["eprx"]["why"]["area_reasons"] = {"product": "x", "source_note": None}
     for a in y5["eprx"]["why"]["by_code"]["1-0"]:
@@ -599,10 +599,11 @@ def simple_tests(d):
         cards = "".join(re.findall(r'(?s)<div class="fl-cards">.*?</details>', o)) + o.split('<div class="fl-nat">')[1].split("<details")[0]
         assert "Next week" not in visible_text(cards).replace("next week", ""), "札の英語は Next 7 days（来週と読めないように）"
         sk = o[o.index('<details class="fl-ad" data-area="shikoku"'):].split("</details>")[0]
-        assert sk.count('<div class="fl-card">') == 6 and ("見通しを出していない商品" if J else "Products without an outlook") in sk, "出さない商品は札を出さず1行だけ"
+        assert sk.count('<div class="fl-card">') == 6 and ("見通しを出していない待機の種類" if J else "Types of standby without an outlook") in sk, "出さない商品は札を出さず1行だけ"
         assert ('<div class="n">%s</div>' % b.esc(b.PROD_JA["1-1"] if J else b.PROD_EN["1-1"])) not in sk, "出さない商品の札は無い"
         assert 'href="https://dealroom.scix.co.jp/catalog/area/tokyo"' in tk if J else 'href="https://dealroom.scix.co.jp/en"' in tk, "管区の売り案件への結び"
-        assert ("1kWの力を30分" if J else "keeping 1 kW available for 30 minutes") in o and o.count("円/kW・30分" if J else "yen/kW per 30 min") <= 4, "単位の説明は1回"
+        assert html.count("1kW の設備を30分待機させた時に受け取る額" if J else "1 kW of equipment earns for 30 minutes on standby") == 1 and o.count("円（1kW・30分あたり）" if J else "yen per kW, per 30 minutes") <= 4, "単位の説明は1回"
+        assert html.count('<section id="words">') == 1 and html.index('<section id="words">') < html.index('id="today"'), "このページの言葉は、ページの頭のすぐ下に1回（2026-12-01）"
         # きょうの要点: 全国の文と9管区の文（選んだ管区に替わる）・これから7日
         assert td.count('<span class="fl-nat">') == 1 and len(re.findall(r'<span class="fl-ao" data-area="([a-z]+)" hidden>', td)) == 9
         assert htmllib.unescape(td.split('<span class="fl-nat">')[1].split("</span>")[0]) == b.lead_text(x, L, lang, b.NAT)[0]
@@ -649,7 +650,7 @@ def simple_tests(d):
         assert ac.count('class="fl-ten"') == 1 and ac.count("<circle") >= 10, "10回のうち8回の絵"
         assert "売主" not in sc and sc.count('fl-tlc') == 10 and 'fl-nbc' in sc, "決まっている事は年表と棒の図（表にしない）"
         assert set(P["sched"]) == set(["all"] + list(b.AREA_SLUG.values())) and P["sched"]["all"]["need"]["rows"], "決まっている事の図の数字"
-        seat = 'aria-label="%s' % b.esc("一次調整力（オフライン枠）の席" if J else "Primary reserve (offline category) seats")
+        seat = 'aria-label="%s' % b.esc("一次調整力の、蓄電池向けの枠" if J else "Primary reserve, battery category")
         assert seat in o and seat not in sc, "席の図は #outlook の中（管区の違いのもと）"
     # 3) CSV は出している物だけ
     lc = b.simple_csv(x, "ja", "long").decode("utf-8").split("\r\n")
@@ -661,7 +662,7 @@ def simple_tests(d):
     assert len(lc) == 2 + want + 1, (len(lc), want)
     assert ",日," not in "\n".join(lc) and ",あす," in "\n".join(lc), "CSV の日ごとの行は「あす」だけ"
     assert "3か月先" not in "\n".join(lc) and "翌月" not in "\n".join(lc)
-    assert not any(r.startswith("四国,一次調整力（オフライン枠）,") for r in lc), "出さない商品×管区は CSV にも出さない"
+    assert not any(r.startswith("四国,蓄電池向けの枠,") for r in lc), "出さない商品×管区は CSV にも出さない"
     assert not any(r.startswith("東京,一次調整力,1週先") for r in lc) and not any(r.startswith("東京,三次調整力①,あす") for r in lc)
     ac = b.simple_csv(x, "en", "acc").decode("utf-8").count("\r\n")
     assert ac == 2 + 10 * 7 - 1, ac                                                # 出さない1つ（四国のオフライン枠）を除く
@@ -678,9 +679,9 @@ def simple_tests(d):
         assert all(v["t"] is None and v["w"] is None for v in P["hm"]["1-1"].values()) and all(P["areas"][s]["1-1"]["t"] is None and P["areas"][s]["1-1"]["w"] == [] for s in P["areas"])
         assert "t" not in P["nat"]["1-1"] and "w" not in P["nat"]["1-1"]
         assert ('<div class="n">%s</div>' % b.esc(b.PROD_JA["1-1"] if J else b.PROD_EN["1-1"])) not in sec(h, "outlook")
-        assert (b.PROD_JA["1-1"] + "は、あす") not in sec(h, "today") if J else "primary reserve (offline category) is expected" not in sec(h, "today").lower()
+        assert (b.PROD_JA["1-1"] + "は、あす") not in sec(h, "today") if J else "battery category is expected" not in sec(h, "today").lower()
     lc = b.simple_csv(y, "ja", "long").decode("utf-8")
-    assert ",一次調整力（オフライン枠）," not in lc and "一次調整力（オフライン枠）" not in b.simple_csv(y, "ja", "outlook").decode("utf-8")
+    assert ",蓄電池向けの枠," not in lc and "蓄電池向けの枠" not in b.simple_csv(y, "ja", "outlook").decode("utf-8")
     material_tests(d)
     robust_tests(d)
 
@@ -701,41 +702,41 @@ def why_tests(x, lang, html, o, J_):
     assert nat.count('class="fl-why"') == 7 and "fl-leadw" not in o and "fl-spark" not in o, "札ごとに理由（ひとことはきょうの要点に）"
     c10 = card_of(nat, pn("1-0"))
     assert ("直近7日の平均（2.00円）が続くと見ています。" if J else "We expect the average of the last 7 days (2.00 yen) to continue.") in c10, "いまの水準（全国は見通しの計算が出す値）"
-    assert ("あすは50回のうち約8割、1週間は重ならない20回分で約8割が幅の中" if J else "about 8 in 10 of 50 tomorrow outlooks and about 8 in 10 over 20 non-overlapping 7-day periods") in c10, "幅の理由（件数と割合は入力のまま）"
-    assert ("12月1日に必要量の表が替わります（全国のこの商品は −25MW）。" if J else "The requirement table switches on Dec 1 (Japan, this product: −25 MW).") in c10, "出している期間に入る表の月替わり"
+    assert ("あすの見通しは、50回の試しのうち約8割が幅の中に入りました。1週間の見通しは、重ならない20回分の試しのうち約8割が幅の中に入りました。" if J else "For tomorrow’s outlook, about 8 in 10 of 50 past tests fell inside the range. For the one-week outlook, about 8 in 10 of 20 non-overlapping 7-day periods fell inside the range.") in c10, "幅の理由（件数と割合は入力のまま）"
+    assert ("12月1日に必要量が替わります。全国のこの待機の種類の変わり幅は −25MW です。" if J else "The required volume changes on Dec 1. For this type of standby in Japan, the change is −25 MW.") in c10, "出している期間に入る表の月替わり"
     assert c10.index("fl-why") < c10.index('class="w"') and ("式には入れていません" if J else "not in the formula") in c10, "式に入っている物と入れていない予定を分ける"
     c32 = card_of(nat, pn("3-2"))
-    assert ("土日・祝日は平日より約1.0円低く見ています（三次調整力②は、休日に売りの札が厚くなって安くなる動きが続いています）。" if J else
-            "Weekends and holidays are set about 1.0 yen lower than weekdays (for tertiary reserve 2, sell offers have kept getting thicker and prices lower on holidays).") in c32, "休日の足し引き（日ごとの見通しの数字から）"
-    assert ("11月27日に、必要量の表が新しい版に替わります（11月22日公表）。" if J else "On Nov 27 the requirement table switches to a new version (published Nov 22).") in c32, "三次②の表の新しい版"
+    assert ("土日・祝日は平日より約1.0円低く見ています。三次調整力②は、休日に売り手の申し込みが多くなって安くなる動きが続いています。" if J else
+            "Weekends and holidays are set about 1.0 yen lower than weekdays. For tertiary reserve 2, more has kept being offered on holidays, so prices have kept falling.") in c32, "休日の足し引き（日ごとの見通しの数字から）"
+    assert ("11月27日に、必要量が新しい版に替わります（11月22日公表）。" if J else "On Nov 27 the required volume switches to a new version (published Nov 22).") in c32, "三次②の表の新しい版"
     assert ("休日" if J else "Holidays") not in card_of(nat, pn("2-1")), "足し引きの無い商品に足し引きの理由を書かない"
     ks, tk, sk = area("kansai"), area("tokyo"), area("shikoku")
-    assert ("（この管区のこの商品は +12MW）" if J else "(this area, this product: +12 MW)") in card_of(ks, pn("1-0")), "管区の表の差"
+    assert ("この管区のこの待機の種類の変わり幅は +12MW です。" if J else "For this type of standby in this area, the change is +12 MW.") in card_of(ks, pn("1-0")), "管区の表の差"
     t10 = card_of(tk, pn("1-0"))
     assert ("直近7日の平均（1.50円）が続くと見ています。" if J else "the average of the last 7 days (1.50 yen)") in t10, "管区の水準＝足し引きの無い商品は「あす」の値と同じ"
     assert 'class="w"' not in t10, "あすだけ出す札は、あすより先の表の月替わりを書かない"
     a32 = card_of(ks, pn("3-2"))
     assert ("直近7日の平均が続くと見ています。" if J else "We expect the average of the last 7 days to continue.") in a32, "足し引きのある商品の管区は、水準の数字を言わない（入力に無い）"
     assert ("土日・祝日の分を足し引きしています。" if J else "Weekends and holidays are adjusted for.") in a32
-    assert ("この管区のオフライン枠は、今月50%のコマで席がいっぱいでした。" if J else "the offline category's seats were full in 50% of slots this month.") in card_of(ks, pn("1-1")), "席"
-    assert ("席" if J else "Seats") not in card_of(nat, pn("1-1")).split('class="fl-why"')[1].replace("席がいっぱい", ""), "全国の札には席の行を出さない"
+    assert ("この管区の蓄電池向けの枠は、今月、30分ごとの区切りの50%で埋まっていました。" if J else "In this area, the battery category was full in 50% of 30-minute periods this month.") in card_of(ks, pn("1-1")), "席"
+    assert ("この管区の蓄電池向けの枠は" if J else "In this area, the battery category was full") not in card_of(nat, pn("1-1")).split('class="fl-why"')[1], "全国の札には蓄電池向けの枠の行を出さない"
     wn = htmllib.unescape(ks.split('class="fl-wn"')[1].split("</div>")[0])
-    assert ("ある揚水発電所 1号機で揚水 300MW の停止の計画（11月25日〜12月24日）" if J else "a 300 MW unit in this area (Nov 25–Dec 24)") in wn, "その管区の揚水の停止（同じ号機の続きの登録は1つに）"
-    assert ("中部と関西で確かめた動き" if J else "seen in Chubu and Kansai") in wn and ("蓄電池の値段" not in wn), "揚水は買う量までを書く（蓄電池の値段に届くとは書かない）"
-    assert ("席がいっぱいの管区では、同じ管区の札どうしの取り合いになります。" if J else "bids in the same area compete with each other") in wn
-    assert ("お知らせの日にそのまま入ります" if J else "take effect exactly on the announced date") in wn
+    assert ("ある揚水発電所 1号機（300MW）が、11月25日〜12月24日に止まる計画です" if J else "a 300 MW unit in this area (Nov 25–Dec 24)") in wn, "その管区の揚水の停止（同じ号機の続きの登録は1つに）"
+    assert ("中部と関西で確かめた動き" if J else "We saw this in Chubu and Kansai") in wn and ("蓄電池の値段" not in wn), "揚水は買う量までを書く（蓄電池の値段に届くとは書かない）"
+    assert ("枠が埋まった管区では、同じ管区の申し込みどうしで、枠を取り合います。" if J else "offers in the same area compete for it") in wn
+    assert ("お知らせの日にそのまま入ります" if J else "changes exactly on the announced date") in wn
     nwn = htmllib.unescape(nat.split('class="fl-wn"')[1].split("</div>")[0])
-    assert ("全国で1基・合わせて300MWあります" if J else "1 units, 300 MW in total across Japan") in nwn, "全国は数と合計（期間の外の停止は数えない）"
+    assert ("全国で1基、合わせて300MWあります" if J else "1 units, 300 MW in total across Japan") in nwn, "全国は数と合計（期間の外の停止は数えない）"
     assert "揚水" not in tk.split('class="fl-wn"')[1].split("</div>")[0] if J else "pumped" not in tk.split('class="fl-wn"')[1].split("</div>")[0], "揚水の停止の無い管区には書かない"
     assert sk.count('class="fl-why"') == 6, "出していない商品の理由は書かない"
-    assert ("上がるか下がるかは過去のデータではほとんど読めないので" if J else "whether they will rise or fall can hardly be predicted from past data") in htmllib.unescape(td), "考え方の正本（T12）の言い方（きょうの要点の理由）"
+    assert ("上がるか下がるかは、過去のデータではほとんど読めません" if J else "Whether they will rise or fall can hardly be predicted from past data") in htmllib.unescape(td), "考え方の正本（T12）の言い方（きょうの要点の理由）"
     assert ("上がるか下がるかは過去のデータではほとんど読めません" if J else "whether they will rise or fall can hardly be predicted from past data") in htmllib.unescape(ac), "決め方の段も同じ言い方"
     for s_ in (o, td, ac):
         assert ("過去のデータでは読めない" not in s_) and ("does not tell whether" not in s_)
     # 出していない商品の訳（出す印の中身で分ける）: 比が読めない＝どちらかと書く
-    assert ("四国で見通しを出していない商品: 一次調整力（オフライン枠）（過去の試しで幅が当たらなかったか、幅が広すぎて役に立たないため）" if J else
-            "Products without an outlook for Shikoku: Primary reserve (offline category) (range did not hold in past tests or is too wide to be useful).") in htmllib.unescape(sk)
-    vt = htmllib.unescape(visible_text(o + td + ac + sc)).replace("whether they will rise or fall", "")   # 「上がるか下がるかは読めない」は言い切りでない
+    assert ("四国で見通しを出していない待機の種類: 蓄電池向けの枠（過去の試しで幅が当たらなかったか、幅が広すぎて役に立たないため）" if J else
+            "Types of standby without an outlook for Shikoku: Battery category (range did not hold in past tests or is too wide to be useful).") in htmllib.unescape(sk)
+    vt = htmllib.unescape(visible_text(o + td + ac + sc)).replace("whether they will rise or fall", "").replace("Whether they will rise or fall", "")   # 「上がるか下がるかは読めない」は言い切りでない
     for bad in ("上がる見込み", "下がる見込み", "値上がり", "値下がり", "精度が高い", "海外の理論", "おすすめ", "will rise", "will fall", "highly accurate", "we recommend"):
         assert bad not in vt, bad                                                  # 先の値段の言い切り・助言・精度の自慢を書かない
     assert "かっこの幅は" not in vt and "The range in brackets is" not in htmllib.unescape(visible_text(o + ac))
@@ -760,12 +761,12 @@ def material_tests(d):
         J = lang == "ja"
         sc = sched(pages[lang])
         assert sc.count('class="fl-svg"') == 6 and "<table" not in sc, sc.count('class="fl-svg"')        # 停止の横棒・停止の量・揚水のエリア・天気・暦・予備率（席は #outlook へ）
-        for t in (("発電所の停止（火力・揚水・原子力）", "天気と気温（9エリア・向こう7日）", "暦（今日から14日）", "広域予備率が10%を切るコマの数（11月25日・翌々日の計画）",
+        for t in (("発電所の停止（火力・揚水発電所・原子力）", "天気と気温（9管区・向こう7日）", "暦（今日から14日）", "電気の余裕（広域予備率）が10%を切る30分の区切りの数（11月25日・翌々日の計画）",
                    "決まっている予定（これから3か月）") if J else
                   ("Power plant outages (thermal, pumped hydro, nuclear)", "Weather and temperature (9 areas, next 7 days)", "Calendar (next 14 days)",
-                   "Slots with a wide-area reserve margin below 10% (Nov 25, two-day-ahead plan)", "Scheduled items (next 3 months)")):
+                   "30-minute periods with spare electricity supply (wide-area reserve margin) below 10% (Nov 25, two-day-ahead plan)", "Scheduled items (next 3 months)")):
             assert "<h3>%s</h3>" % b.esc(t) in sc, t
-        st = "一次調整力（オフライン枠）の席（今月・エリアごと）" if J else "Primary reserve (offline category) seats (this month, by area)"
+        st = "一次調整力のうち、蓄電池向けの枠の大きさ（今月・管区ごと）" if J else "Size of the battery category within primary reserve (this month, by area)"
         assert b.esc(st) in sec(pages[lang], "outlook") and b.esc(st) not in sc, "席の図の見出しは #outlook"
         assert sc.index('id="drivers"') < sc.index("fl-tlc") < sc.index('class="fl-svg"'), "節の住所 #drivers を残す・年表が先"
         assert ("%s/%s" % (b.PATH if J else b.PATH_EN, b.OUTAGE_CSV)) in sc and sc.count('class="fl-ao"') == 9 and sc.count('class="fl-at"') == 3, "CSV・管区ごとの1行・材料の時点（停止・天気・予備率）"
@@ -773,7 +774,7 @@ def material_tests(d):
         if J:
             assert g.count("関西・ある揚水発電所 1号機・300MW") == 1 and "東京・ある火力発電所 2号機・500MW" in g and "東京・ある火力発電所 3号機・700MW（出力低下）" in g and "別の揚水発電所" not in sc
             assert "大きい発電所の停止の計画" not in sc, "停止の図がある日は、年表の下に同じ停止を字で並べない"
-            assert "揚水が止まると、市場で買う量が増える事があります" in sc and "約6割小さく" in sc and "休日は平日より安くなる動き" in sc
+            assert "その揚水発電所が止まると、引けなくなり、市場で買う量が増えることがあります" in sc and "約6割小さく" in sc and "休日は平日より安くなる動き" in sc
         else:
             assert "Kansai · pumped hydro · Unit 1 · 300 MW" in g and "Tokyo · thermal · Unit 3 · 700 MW (derated)" in g
             assert not re.search(r"[぀-ヿ一-鿿]", visible_text(sc).replace("℃", "")), "英語の頁の材料の段に日本語（発電所の名前など）を出さない"
@@ -833,9 +834,9 @@ def material_tests(d):
     finally:
         b.svg_seat = keep
     check_page(h, "ja", x, ORDER_S)
-    assert "オフライン枠）の席（今月" not in h and sched(h).count('class="fl-svg"') == 6, "席の図が作れない日は、席の図だけ抜く"
+    assert "一次調整力のうち、蓄電池向けの枠の大きさ（今月" not in h and sched(h).count('class="fl-svg"') == 6, "席の図が作れない日は、席の図だけ抜く"
     # 実際に出した見通しの成績の1文（親の指図）: 行の数 track.n が 14 以上・あすの見通しを比べた受渡日が 14 日以上になってから。数えるのは、いま出している商品だけ
-    for tr, want in (({"n": 98, "h1": {"days": 14, "by_code": {"1-0": [14, 12], "1-1": [14, 10]}}}, "実際に出した見通しの成績: 14日分・幅に入った割合 79%（全国の「あす」の見通し・いま出している商品の28件のうち22件）"),
+    for tr, want in (({"n": 98, "h1": {"days": 14, "by_code": {"1-0": [14, 12], "1-1": [14, 10]}}}, "実際に出した見通しの成績: 14日分で、幅に入った割合は 79%です。数えたのは、全国の「あす」の見通しのうち、いま出している待機の種類の分です。28件のうち、幅に入ったのは22件です"),
                      ({"n": 13, "h1": {"days": 14, "by_code": {"1-0": [14, 12]}}}, None), ({"n": 98, "h1": {"days": 13, "by_code": {"1-0": [13, 12]}}}, None),
                      ({"n": 98, "h1": {"days": 14, "by_code": {}}}, None), ({"n": 0}, None)):
         y = with_simple(d)
@@ -845,8 +846,8 @@ def material_tests(d):
         assert (want in ac and ac.index('class="fl-ten"') < ac.index('id="track"')) if want else 'id="track"' not in h, tr
     y = with_simple(d, show=dict(with_simple(d)["outlook"]["long"]["show"], **{"1-1": {a: {"tomorrow": False, "weeks": 0} for a in ["全国"] + list(b.AREAS9)}}))
     y["outlook"]["track"] = {"n": 98, "h1": {"days": 14, "by_code": {"1-0": [14, 12], "1-1": [14, 10]}}}
-    assert "14日分・幅に入った割合 86%" in b.render(y, "ja", "2026-11-24", "2026-11", allf)[0], "頁に出していない商品は成績に数えない"
-    assert "Results of the outlooks actually published: 14 days, 86% inside the range" in b.render(y, "en", "2026-11-24", "2026-11", allf)[0]
+    assert "14日分で、幅に入った割合は 86%です" in b.render(y, "ja", "2026-11-24", "2026-11", allf)[0], "頁に出していない商品は成績に数えない"
+    assert "Results of the outlooks actually published: 14 days, and 86% of actual values fell inside the range" in b.render(y, "en", "2026-11-24", "2026-11", allf)[0]
     # 見通しを出していない商品の訳: 今日の幅の比（long.show）で分ける。あすも週も広すぎる＝広すぎる／どちらも広すぎない＝当たらなかった／違う＝どちらか
     sh0 = with_simple(d)["outlook"]["long"]["show"]
     off = lambda **kw: dict({"tomorrow": False, "weeks": 0, "n_tomorrow": 160, "cover_tomorrow": 0.8, "n_indep_w1": 23, "cover_w1": 0.8}, **kw)  # noqa: E731
@@ -854,14 +855,14 @@ def material_tests(d):
                       "1-1": dict(sh0["1-1"], 東京=off(cover_tomorrow=0.66, ratio_lo=0.84, ratio_hi=1.16, ratio_w=[[0.76, 1.45]])),   # 広すぎないのに出ない＝当たらなかった
                       "2-1": dict(sh0["2-1"], 東京=off(ratio_lo=0.5, ratio_hi=1.9, ratio_w=[[0.3, 3.4]]))})           # あすは当たらず・週は広すぎる
     y = with_simple(d, show=sh)
-    for lang, want in (("ja", "東京で見通しを出していない商品: 一次調整力（オフライン枠）（過去の試しで幅が当たらなかったため）、三次調整力②（幅が広すぎて役に立たないため）、"
+    for lang, want in (("ja", "東京で見通しを出していない待機の種類: 蓄電池向けの枠（過去の試しで幅が当たらなかったため）、三次調整力②（幅が広すぎて役に立たないため）、"
                               "二次調整力①（過去の試しで幅が当たらなかったか、幅が広すぎて役に立たないため）"),
-                       ("en", "Products without an outlook for Tokyo: Primary reserve (offline category) (range did not hold in past tests); Tertiary reserve 2 (range too wide to be useful); "
+                       ("en", "Types of standby without an outlook for Tokyo: Battery category (range did not hold in past tests); Tertiary reserve 2 (range too wide to be useful); "
                               "Secondary reserve 1 (range did not hold in past tests or is too wide to be useful).")):
         h = htmllib.unescape(b.render(y, lang, "2026-11-24", "2026-11", allf)[0])
         assert want in h, lang
     y["outlook"]["long"]["show_rule"] = "あす＝…今日の幅が見通しの値の1/10〜10倍の中／週＝…"                       # 幅の線が替わったら、束の決まり（show_rule）の数で読む
-    assert "東京で見通しを出していない商品: 一次調整力（オフライン枠）・二次調整力①・三次調整力②（過去の試しで幅が当たらなかったため）" in htmllib.unescape(b.render(y, "ja", "2026-11-24", "2026-11", allf)[0])
+    assert "東京で見通しを出していない待機の種類: 蓄電池向けの枠・二次調整力①・三次調整力②（過去の試しで幅が当たらなかったため）" in htmllib.unescape(b.render(y, "ja", "2026-11-24", "2026-11", allf)[0])
     # 言い方: 表を前提にした古い言い方を本文に残さない（題と説明＝<head> は変えていない）
     base = b.render(d, "ja", "2026-11-24", "2026-11", figs())[0]
     for h in (pages["ja"], base):
@@ -896,7 +897,7 @@ def robust_tests(d):
             h = b.render(y, lang, "2026-11-24", "2026-11", allf)[0]
             P = check_page(h, lang, y, ORDER_S)
             if name == "context.seat":
-                assert 'aria-label="%s' % b.esc("一次調整力（オフライン枠）の席" if lang == "ja" else "Primary reserve (offline category) seats") not in h, name
+                assert 'aria-label="%s' % b.esc("一次調整力の、蓄電池向けの枠" if lang == "ja" else "Primary reserve, battery category") not in h, name
             if name == "past":
                 assert not any("p" in v for a in P["areas"].values() for v in a.values()), "台帳が無ければ予実を重ねない"
             if name == "area_hist":
@@ -962,9 +963,9 @@ def area_why_tests(d):
                 assert "fl-wb" not in o and 'class="fl-wh"' not in o and o.count('<ol class="fl-wl fl-wt"') == 2, "訳の段は文だけ"
                 assert Pw["qmax"] == b.WHY_BAR_MAX and Pw["wq"]["1-0"]["hokuriku"] == {"r": 0.1, "a": 0.858, "s": "0.10", "l": "0.10倍" if J else "0.10×", "p": "86"}, Pw["wq"]["1-0"]["hokuriku"]
                 assert list(Pw["wq"]["1-0"]) == list(b.AREA_SLUG.values()) and Pw["wq"]["3-2"] == {"tokyo": {"z": 1}, "hokuriku": {"r": 0.07, "a": 0.0, "s": "0.07", "l": "0.07倍" if J else "0.07×", "p": "0"}}, Pw["wq"]["3-2"]
-                assert ("▲＝5倍を超える" if J else "▲ = above 5×") in o and ("—＝買う量がほぼ0" if J else "— = the area's operator seeks almost no volume") in htmllib.unescape(o), "下の段の印の読み方は凡例に"
+                assert ("▲＝5倍を超える" if J else "▲ = above 5×") in o and ("—＝買う量がほぼ0" if J else "— = the grid company in that area seeks almost no volume") in htmllib.unescape(o), "下の段の印の読み方は凡例に"
                 # 上の図の棒（日ごとの平均の7日平均）と、ここの数え方（落札量で重み）は違う、と注に1文（同じ「直近7日」で数字が違って見える訳）
-                assert ("上の図の棒（直近7日の平均）は、日ごとの平均落札価格を" if J else "The bars in the panels above (last 7 days, average)") in o, "数え方の違いの注"
+                assert ("上の図の棒（直近7日の平均）は、日ごとの値段（平均）を" if J else "The bars in the panels above (last 7 days, average)") in o, "数え方の違いの注"
                 ma = re.search(r'<a href="#accuracy">([^<]+)</a>', o)            # 図の下の文から「見通しの決め方」への結びの字は、その節の見出しと同じ
                 if ma:
                     h2a = re.search(r"<h2[^>]*>(.*?)</h2>", sec(h, "accuracy"), re.S)
@@ -979,21 +980,21 @@ def area_why_tests(d):
             assert '<div class="fl-wc" data-code="3-2" hidden>' in o, "ほかの商品は隠して置き、選び口で替える"
             txt = htmllib.unescape(re.sub(r"<[^>]+>", " ", o))
             if J:
-                for k in ("売りの札が7MW（買う量の10%・取引の枠ごとに札2本ほど）しかありません。出した札の86%が通り、平均は少ない札の値付けで決まります。",
-                          "札が16MWだった", "売りの札が買う量の2.8倍（取引の枠ごとに札91本ほど）あります。安い札から通り、通ったのは札の51%です。8月は4.15円（札は買う量の0.93倍）でした。",
-                          "売りの札は買う量の4.1倍あり、93%が通っています。通った札は、多くのコマで0.74〜1.41円の安い値付けです。",
-                          "売りの札は買う量の0.56倍で、届いていません。出した札の84%が通り、値段には売り手の値付けがそのまま表れやすくなります。",
-                          "売りの札は買う量の2.0倍、通ったのは84%です。", "この管区の買う量はほぼ0です。", "この7日、この管区の電源の落札はありません。",
-                          "複合商品の札が入ります", "連系線の枠の中で"):
+                for k in ("売り手の申し込みが7MW（買う量の10%・取引の時間ごとに申し込み2件ほど）しかありません。申し込んだうち86%が買われ、値段は、その少ない申し込みの値段で決まります。",
+                          "申し込みが16MWだった", "売り手の申し込みが、買う量の2.8倍（取引の時間ごとに申し込み91件ほど）あります。安い申し込みから買われ、申し込んだうち51%が買われました。8月の値段は4.15円（申し込みは買う量の0.93倍）でした。",
+                          "売り手の申し込みは、買う量の4.1倍あります。そのうち93%が買われています。買われた申し込みは、30分ごとの区切りの多くで、0.74〜1.41円の安い値段です。",
+                          "売り手の申し込みは、買う量の0.56倍で、買う量より少ない状態です。申し込んだうち84%が買われ、値段には、売り手が付けた値段がそのまま表れやすくなります。",
+                          "売り手の申し込みは、買う量の2.0倍です。申し込んだうち、買われたのは84%です。", "この管区の買う量はほぼ0です。", "この7日、この管区にある発電所や蓄電池の申し込みは、買われていません。",
+                          "複合商品の申し込みが入ります", "連系線）の空きの範囲で"):
                     assert k in txt, k
                 for bad in ("だから高い", "高く売れる", "蓄電池が", "火力が", "上がる見込み", "下がる見込み"):
                     assert bad not in txt, bad
             else:
-                for k in ("Sell bids total only 7 MW (10% of the volume sought; about 2 bids per time block).", "The cheapest clear first; 51% of bids were accepted.",
-                          "In most slots, accepted bids were priced at 0.74–1.41 yen, a low level.", "This area's own volume sought is almost zero.", "include composite-product bids"):
+                for k in ("Offers total only 7 MW (10% of the volume sought; about 2 offers per time block).", "The cheapest are bought first; 51% of the offers were bought.",
+                          "In most 30-minute periods, the offers that were bought were priced at 0.74–1.41 yen, a low level.", "The volume sought in this area is almost zero.", "include offers for the composite product"):
                     assert k in txt, k
             # 東京の比べの月（値段が3割以上違う）は出し、四国（比べの月が無い）は出さない
-            assert ("8月は" in txt) if J else ("In August" in txt)
+            assert ("8月の値段は" in txt) if J else ("In August" in txt)
             # 要点の「管区の違い」の行: 最新の1日のいちばん高い管区と安い管区の訳と、段への結び
             t = sec(h, "today")
             if simple:
@@ -1022,8 +1023,8 @@ def area_why_tests(d):
         assert c.count("\r\n") == 2 and c.startswith("\ufeffproduct,area,"), bad
     # 文の型: 一次調整力の見本の管区ごとに、要点の1文
     W = make_why("2026-11-24")
-    assert b.why_today(W, "北陸", "ja") == "この日、北陸は、売りの札が買う量の4%（3MW）しかなく、平均はその少ない札のうち通った分（75%）の値付けです。", b.why_today(W, "北陸", "ja")
-    assert b.why_today(W, "四国", "ja") == "四国は、売りの札が買う量の4.1倍あり、その93%が通りました（札の多くが安い値付け）。", b.why_today(W, "四国", "ja")
+    assert b.why_today(W, "北陸", "ja") == "この日、北陸は、売り手の申し込みが、買う量の4%（3MW）しかありませんでした。値段は、買われた分（申し込んだうちの75%）の平均です。", b.why_today(W, "北陸", "ja")
+    assert b.why_today(W, "四国", "ja") == "四国は、売り手の申し込みが買う量の4.1倍あり、そのうち93%が買われました（多くの申し込みが安い値段）。", b.why_today(W, "四国", "ja")
     assert b.why_today(W, "北海道", "ja") == "" and b.why_text(W, "1-0", "沖縄", "ja") == ""
 
 
@@ -1054,28 +1055,28 @@ def area_why_cap_tests(d):
         blk = blk[:blk.index("</ol>")]
         kinds = dict(re.findall(r'data-area="([a-z]+)".*?(?:<span class="fl-wk">([^<]*)</span>|<p class="t">(?!<span))', blk))
         if J:
-            for k in ("上限（10円）の近くの札が、コマの60%で通っています。", "上限の近くの札が通ったコマは24%です。", "上限の近くの札は、ほとんど通っていません（コマの1%）。",
-                      "上限の近くの札は、ほとんど通っていません（コマの1%未満）。", "30分のコマごとに札2本ほど", "30分のコマごとに札91本ほど",
-                      "同じ管区でも、高い札（上限の近く）がどれだけ通っているかで平均が変わります。",
-                      "上限の近くの札が通ったコマ＝その管区の最高落札価格が上限の99%以上だったコマの割合（落札のあったコマのうち）。",
-                      "上限は一次調整力・一次調整力（オフライン枠）・複合商品・二次調整力①が10円で、三次調整力②には上限がありません。"):
+            for k in ("値段の上限（10円）の近くの申し込みが、30分ごとの区切りの60%で買われています。", "値段の上限の近くの申し込みが買われたのは、30分ごとの区切りの24%です。", "値段の上限の近くの申し込みは、ほとんど買われていません（30分ごとの区切りの1%）。",
+                      "値段の上限の近くの申し込みは、ほとんど買われていません（30分ごとの区切りの1%未満）。", "30分ごとに申し込み2件ほど", "30分ごとに申し込み91件ほど",
+                      "同じ管区でも、値段の上限の近くの高い申し込みが、どれだけ買われているかで、平均が変わります。",
+                      "値段の上限の近くの申し込みが買われた割合とは、次の数え方です。買われた申し込みがあった30分ごとの区切りのうち、その管区でいちばん高く買われた値段が、値段の上限の99%以上だった区切りの割合です。",
+                      "値段の上限は一次調整力・蓄電池向けの枠・複合商品・二次調整力①が10円で、三次調整力②には値段の上限がありません。"):
                 assert k in txt, k
-            assert "取引の枠ごとに" not in blk and "札が16MWだった" in blk         # 30分と分かる日は30分・北陸は比べの月が無いので日の文は残す
-            assert "8月は4.15円" in blk
-            assert kinds.get("chubu") == "上限近くは通らない" and kinds.get("chugoku") == "上限近くは通らない", kinds
-            assert kinds.get("hokuriku") == "札がごく少ない" and kinds.get("tokyo") == "安い札から通る", kinds    # ほかの型の札は今のまま
+            assert "取引の時間ごとに" not in blk and "申し込みが16MWだった" in blk         # 30分と分かる日は30分・北陸は比べの月が無いので日の文は残す
+            assert "8月の値段は4.15円" in blk
+            assert kinds.get("chubu") == "上限近くは買われない" and kinds.get("chugoku") == "上限近くは買われない", kinds
+            assert kinds.get("hokuriku") == "申し込みがごく少ない" and kinds.get("tokyo") == "安い申し込みから買われる", kinds    # ほかの型の札は今のまま
             assert kinds.get("kyushu", "") == "" and kinds.get("hokkaido", "") == "", kinds                     # 間（5%超〜30%未満）は札なし
             # 文の順: 型の文 → 上限の文 → 3か月前の比べ
             tk = re.search(r'data-area="tokyo".*?<p class="t">(.*?)</p>', blk).group(1)
-            assert tk.index("上限の近く") < tk.index("8月は"), tk
+            assert tk.index("上限の近く") < tk.index("8月の値段は"), tk
             for bad in ("だから高い", "高く売れる", "蓄電池が", "火力が", "高い札が通るから"):
                 assert bad not in txt, bad
         else:
-            for k in ("Bids near the price cap (10 yen) cleared in 60% of slots.", "Bids near the price cap cleared in 24% of slots.",
-                      "Bids near the price cap almost never cleared (1% of slots).", "about 2 bids per 30-minute slot", "Even within one area, the average shifts",
+            for k in ("Offers near the price cap (10 yen) were bought in 60% of 30-minute periods.", "Offers near the price cap were bought in 24% of 30-minute periods.",
+                      "Offers near the price cap were almost never bought (1% of 30-minute periods).", "about 2 offers per 30-minute period", "Even within one area, the average shifts",
                       "tertiary reserve 2 has no cap."):
                 assert k in txt, k
-            assert "Near-cap bids don" in blk
+            assert "Near-cap offers are not bought" in blk
         b32 = o[o.index('class="fl-wc" data-code="3-2"'):]
         assert "上限" not in b32[:b32.index("</ol>")] and "price cap" not in b32[:b32.index("</ol>")], "上限の無い商品に上限の文"
     c = b.why_csv(y, "ja").decode("utf-8")
@@ -1086,17 +1087,17 @@ def area_why_cap_tests(d):
     assert ce.endswith(",kind,price_cap,share_of_slots_near_cap,slots_with_awards"), ce
     # 要点の1文: 事実だけの型の管区は、決め手になる時（30%以上か5%以下）だけ
     W = y["eprx"]["why"]
-    assert b.why_today(W, "中部", "ja") == "中部は、直近7日に上限の近くの札がほとんど通っていません（コマの1%）。", b.why_today(W, "中部", "ja")
+    assert b.why_today(W, "中部", "ja") == "中部は、直近7日に、値段の上限の近くの申し込みがほとんど買われていません（30分ごとの区切りの1%）。", b.why_today(W, "中部", "ja")
     assert b.why_today(W, "九州", "ja") == "", b.why_today(W, "九州", "ja")
     W2 = copy.deepcopy(W)
     W2["by_code"]["1-0"]["九州"]["w7"]["cap_hit"] = 0.37
-    assert b.why_today(W2, "九州", "ja") == "九州は、直近7日に上限（10円）の近くの札がコマの37%で通りました。", b.why_today(W2, "九州", "ja")
+    assert b.why_today(W2, "九州", "ja") == "九州は、直近7日に、値段の上限（10円）の近くの申し込みが、30分ごとの区切りの37%で買われました。", b.why_today(W2, "九州", "ja")
     assert b.why_cap_level(0.048) == "lo" and b.why_cap_level(0.054) == "lo" and b.why_cap_level(0.06) == "" and b.why_cap_level(0.295) == "hi"
     # 札がごく少ない管区の「札が◯MWだった日」の文は、上限の文と3か月前の比べが両方ある日も残す（その管区の説明の芯。行が5行を超えてよい）
     W5 = copy.deepcopy(W)
     W5["by_code"]["1-0"]["北陸"]["ago"] = {"month": "2026-08", "price": 3.59, "ratio": 0.26}
     t5 = b.why_text(W5, "1-0", "北陸", "ja")
-    assert "札が16MWだった" in t5 and t5.index("札が16MWだった") < t5.index("上限（10円）") and t5.endswith("上限（10円）の近くの札が、コマの60%で通っています。8月は3.59円（札は買う量の0.26倍）でした。"), t5
+    assert "申し込みが16MWだった" in t5 and t5.index("申し込みが16MWだった") < t5.index("上限（10円）") and t5.endswith("値段の上限（10円）の近くの申し込みが、30分ごとの区切りの60%で買われています。8月の値段は3.59円（申し込みは買う量の0.26倍）でした。"), t5
     # 上限の欄が無い束（第1版の形）では上限の文も札も出さない
     W3 = make_why("2026-11-24")
     assert "上限" not in b.why_text(W3, "1-0", "九州", "ja") and b.why_cap(W3, "1-0", "九州") is None
@@ -1129,25 +1130,25 @@ def area_why_events_tests(d):
     R["九州"]["reasons"] = [{"type": "outcome", "ja": "", "en": None}, 3]                                  # 文の無い理由は捨てる
     # 選んだ管区のくわしい札（full=True）: 全部の理由と、数字だけの文
     tj = b.why_text(W1, "1-0", "関西", "ja", full=True)
-    assert tj.startswith("関西は、送配電が契約で押さえている揚水（47万kW）が止まる計画で") and tj.endswith("数字で見ると、売りの札は買う量の0.56倍、通ったのは84%です。"), tj
-    assert tj.count("上限") == 1 and "届いていません" not in tj and "表れやすく" not in tj, tj                  # 後ろに残すのは数字だけ（型の説明と、上限の近くの札の事は、出来事の文で言ったら繰り返さない）
+    assert tj.startswith("関西は、送配電が契約で押さえている揚水（47万kW）が止まる計画で") and tj.endswith("数字で見ると、売り手の申し込みは、買う量の0.56倍です。申し込んだうち、買われたのは84%です。"), tj
+    assert tj.count("上限") == 1 and "買う量より少ない状態" not in tj and "表れやすく" not in tj, tj                  # 後ろに残すのは数字だけ（型の説明と、上限の近くの札の事は、出来事の文で言ったら繰り返さない）
     te = b.why_text(W1, "1-0", "関西", "en", full=True)
-    assert te.startswith("In Kansai, the pumped storage") and te.endswith(" In numbers: sell bids are 0.56 times the volume sought and 84% were accepted.") and te.count("price cap") == 1, te
+    assert te.startswith("In Kansai, the pumped storage") and te.endswith(" In numbers: offers are 0.56 times the volume sought. Of the offers made, 84% were bought.") and te.count("price cap") == 1, te
     tk = b.why_text(W1, "1-0", "東京", "ja", full=True)
-    assert tk.startswith("東京は、契約の揚水の分を") and tk.count("8月") == 1 and "数字で見ると、売りの札は買う量の2.8倍、通ったのは51%です。" in tk, tk      # 3か月前の月の比べは、決まりの替わりの文で言ったら繰り返さない
+    assert tk.startswith("東京は、契約の揚水の分を") and tk.count("8月") == 1 and "数字で見ると、売り手の申し込みは、買う量の2.8倍です。申し込んだうち、買われたのは51%です。" in tk, tk      # 3か月前の月の比べは、決まりの替わりの文で言ったら繰り返さない
     # 9管区を並べる段（既定）: いちばんの訳の1文と数字だけ。その1文が言っていない事（上限の近くの札・3か月前の月）は、数字の側に残る
     ts = b.why_text(W1, "1-0", "関西", "ja")
-    assert ts == R["関西"]["reasons"][0]["ja"] + "数字で見ると、売りの札は買う量の0.56倍、通ったのは84%です。上限（10円）の近くの札が、コマの35%で通っています。", ts
+    assert ts == R["関西"]["reasons"][0]["ja"] + "数字で見ると、売り手の申し込みは、買う量の0.56倍です。申し込んだうち、買われたのは84%です。値段の上限（10円）の近くの申し込みが、30分ごとの区切りの35%で買われています。", ts
     assert "関西から出た売りの札" not in ts and len(ts) < len(tj), ts
     tks = b.why_text(W1, "1-0", "東京", "ja")
-    assert tks == "東京は、契約の揚水の分を、買う量から差し引いています。数字で見ると、売りの札は買う量の2.8倍、通ったのは51%です。上限の近くの札は、ほとんど通っていません（コマの1%未満）。8月は4.15円（札は買う量の0.93倍）でした。", tks
+    assert tks == "東京は、契約の揚水の分を、買う量から差し引いています。数字で見ると、売り手の申し込みは、買う量の2.8倍です。申し込んだうち、買われたのは51%です。値段の上限の近くの申し込みは、ほとんど買われていません（30分ごとの区切りの1%未満）。8月の値段は4.15円（申し込みは買う量の0.93倍）でした。", tks
     # 数字だけの文: 札がごく少ない管区は MW と割合・「札が◯MWだった日」は残す。札が多くほぼ通る管区は通った札の値付けの幅。買う量がほぼ0・落札なしは空
     W6 = copy.deepcopy(W)
-    assert b.why_numbers(W6, "1-0", "北陸", "ja") == "売りの札は7MW（買う量の10%）、通ったのは86%です。札が16MWだった11月18日は5.65円でした。上限（10円）の近くの札が、コマの60%で通っています。", b.why_numbers(W6, "1-0", "北陸", "ja")
-    assert b.why_numbers(W6, "1-0", "北陸", "ja", cap=False) == "売りの札は7MW（買う量の10%）、通ったのは86%です。札が16MWだった11月18日は5.65円でした。"
-    assert "通った札は、多くのコマで0.74〜1.41円の値付けです。" in b.why_numbers(W6, "1-0", "四国", "ja"), b.why_numbers(W6, "1-0", "四国", "ja")
+    assert b.why_numbers(W6, "1-0", "北陸", "ja") == "売り手の申し込みは7MWです（買う量の10%）。申し込んだうち、買われたのは86%です。申し込みが16MWだった11月18日は、値段が5.65円でした。値段の上限（10円）の近くの申し込みが、30分ごとの区切りの60%で買われています。", b.why_numbers(W6, "1-0", "北陸", "ja")
+    assert b.why_numbers(W6, "1-0", "北陸", "ja", cap=False) == "売り手の申し込みは7MWです（買う量の10%）。申し込んだうち、買われたのは86%です。申し込みが16MWだった11月18日は、値段が5.65円でした。"
+    assert "買われた申し込みは、30分ごとの区切りの多くで、0.74〜1.41円の値段です。" in b.why_numbers(W6, "1-0", "四国", "ja"), b.why_numbers(W6, "1-0", "四国", "ja")
     assert b.why_numbers(W6, "3-2", "東京", "ja") == "" and b.why_numbers(W6, "3-2", "北陸", "ja") == "" and b.why_numbers(W6, "1-0", "沖縄", "ja") == ""
-    assert "8月は4.15円" in old[("東京", "ja")]
+    assert "8月の値段は4.15円" in old[("東京", "ja")]
     for a in ("北陸", "九州", "北海道"):
         assert b.why_text(W1, "1-0", a, "ja") == old[(a, "ja")] and b.why_text(W1, "1-0", a, "en") == old[(a, "en")], a
     # きょうの要点の1文: 出来事か取引の結果の「いちばんの訳」だけ。いつもの形の説明（struct）は使わず、今までの文
@@ -1248,9 +1249,9 @@ def area_why_v2_tests(d):
     v1 = {lang: b.render(y, lang, "2026-11-24", "2026-11", allf)[0] for lang in ("ja", "en")}
     for lang in ("ja", "en"):                                                                                   # 印なし: 今の題と札の言葉のまま・新しい作りは出ない
         h = v1[lang]
-        assert ("なぜ高い・なぜ安い｜売りの札と買う量（直近7日）" if lang == "ja" else "Why high, why low | sell bids and volume sought (last 7 days)") in h, lang
+        assert ("なぜ高い・なぜ安い｜申し込みと買う量（直近7日）" if lang == "ja" else "Why high, why low | offers and volume sought (last 7 days)") in h, lang
         assert not any(k in h for k in ('class="fl-wu"', "fl-wnum", 'class="fl-wd"', "fl-cws", "fl-wus", "揚水が計画停止中", "Contracted pumped storage out")), lang
-    assert "安い札から通る" in sec(v1["ja"], "outlook") or "札が足りない" in sec(v1["ja"], "outlook")
+    assert "安い申し込みから買われる" in sec(v1["ja"], "outlook") or "申し込みが足りない" in sec(v1["ja"], "outlook")
     y2 = copy.deepcopy(y)
     W2 = y2["eprx"]["why"]
     W2.setdefault("events", {})["v2"] = True
@@ -1267,20 +1268,20 @@ def area_why_v2_tests(d):
         J = lang == "ja"
         h, o = v2[lang], sec(v2[lang], "outlook")
         check_page(h, lang, y2, ORDER_S)
-        assert ("なぜ高い・なぜ安い｜管区ごとの訳（直近7日）" if J else "Why high, why low | reasons by area (last 7 days)") in o and o.count('<h3 id="why">') == 1, lang
+        assert ("なぜ高い・なぜ安い｜管区ごとの理由（直近7日）" if J else "Why high, why low | reasons by area (last 7 days)") in o and o.count('<h3 id="why">') == 1, lang
         assert o.count('<details class="fl-wu">') == 2 and "欄が欠けた札" not in o and "<script>" not in o.split('id="why"')[1], lang       # 欠けた札は出さない・行き先の印は字を確かめる
         assert '<span class="fl-wun z">' in o and ("こうなると、こう動く" if J else "When this happens, this moves") in o and "<table" not in o.split('id="why"')[1].split("<h3")[0], lang
         assert o.count('class="fl-wd"') == 1 and o.index("fl-wus") < o.index('fl-wpc') < o.index('class="fl-wd"') < o.index('class="md-note"', o.index('class="fl-wd"')), lang
-        assert ("揚水が計画停止中" if J else "Contracted pumped storage out") in o and ("安い札から通る" if J else "Cheapest bids clear") not in o.split('id="why"')[1].split("<h3")[0], lang
+        assert ("揚水が計画停止中" if J else "Contracted pumped storage out") in o and ("安い申し込みから買われる" if J else "Cheapest offers are bought") not in o.split('id="why"')[1].split("<h3")[0], lang
         assert ("関西は、契約の揚水が止まっています。" if J else "In Kansai, contracted pumped storage is out.") in o and "fl-wnum" in o, lang
-        assert ("この7日の訳は、まだ分かっていません。" if J else "The reason for these 7 days is not yet understood.") in o, lang
-        assert ("「売りの札 ÷ 買う量」は結果です。" if J else "Sell bids ÷ volume sought is a result.") in o and o.index("は結果です" if J else "is a result") < o.index('id="why"'), lang
-        assert ("買う量の側" if J else "Volume sought") in h and ("売りの札の側" if J else "Sell bids</span>") in h and ("取引の結果（数字）" if J else "Auction outcome (figures)") in h, lang
+        assert ("この7日の理由は、まだ分かっていません。" if J else "The reason for these 7 days is not yet understood.") in o, lang
+        assert ("「申し込み ÷ 買う量」は結果です。" if J else "Offers ÷ volume sought is a result.") in o and o.index("は結果です" if J else "is a result") < o.index('id="why"'), lang
+        assert ('<span class="h">送配電会社が買う量</span>' if J else '<span class="h">Volume sought</span>') in h and ('<span class="h">売り手の申し込み</span>' if J else '<span class="h">Offers</span>') in h and ("取引の結果（数字）" if J else "Auction outcome (figures)") in h, lang
     # 行の作り: 訳が先・数字は小さく後ろ。理由の無い管区は「まだ分かっていません」と数字
     hd, nm = b.why_v2_row(W2, "1-0", "関西", "ja")
-    assert hd == "関西は、契約の揚水が止まっています。" and nm == "数字: 売りの札は買う量の0.56倍・通ったのは84%", (hd, nm)          # 行の数字は、倍と通った割合だけの短い1行
-    assert b.why_v2_row(W2, "1-0", "関西", "en")[1] == "Figures: sell bids 0.56× the volume sought; 84% accepted", b.why_v2_row(W2, "1-0", "関西", "en")
-    assert b.why_v2_row(W2, "1-0", "北陸", "ja")[1] == "数字: 売りの札は7MW（買う量の10%）・通ったのは86%", b.why_v2_row(W2, "1-0", "北陸", "ja")   # 札がごく少ない管区
+    assert hd == "関西は、契約の揚水が止まっています。" and nm == "数字: 申し込みは買う量の0.56倍。申し込んだうち、買われたのは84%", (hd, nm)          # 行の数字は、倍と通った割合だけの短い1行
+    assert b.why_v2_row(W2, "1-0", "関西", "en")[1] == "Figures: offers are 0.56× the volume sought. Of the offers, 84% were bought", b.why_v2_row(W2, "1-0", "関西", "en")
+    assert b.why_v2_row(W2, "1-0", "北陸", "ja")[1] == "数字: 申し込みは7MW（買う量の10%）。申し込んだうち、買われたのは86%", b.why_v2_row(W2, "1-0", "北陸", "ja")   # 札がごく少ない管区
     W2b = copy.deepcopy(W2)                                                                                   # row は束の側で最大2つ・2つ目の頭の言葉も束の側＝頁はそのままつなぐ（日本語は空きなし・英語は空き1つ）
     W2b["by_code"]["1-0"]["関西"]["reasons"][1].update(row=True, short_ja="売りの札の側では、火力の1基が止まりました。", short_en="Sell-bid side: a thermal unit went offline.")
     assert b.why_v2_row(W2b, "1-0", "関西", "ja")[0] == "関西は、契約の揚水が止まっています。売りの札の側では、火力の1基が止まりました。"
@@ -1288,15 +1289,15 @@ def area_why_v2_tests(d):
     W2c = copy.deepcopy(W2)                                                                                   # 新しい type の名前（few・noreq・noevent）にも依らない
     W2c["by_code"]["1-0"]["九州"]["reasons"] = [{"type": "noevent", "side": "price", "row": True, "cls": "outcome", "lead": True, "ja": "出来事は見当たりません。", "en": "No event found."}]
     hd, nm = b.why_v2_row(W2c, "1-0", "九州", "ja")
-    assert hd == "出来事は見当たりません。" and nm.startswith("数字: 売りの札は買う量の"), (hd, nm)
+    assert hd == "出来事は見当たりません。" and nm.startswith("数字: 申し込みは買う量の"), (hd, nm)
     assert "上限" not in "".join(b.why_v2_row(W2, "1-0", a, "ja")[1] for a in b.AREA_SLUG) and "8月" not in "".join(b.why_v2_row(W2, "1-0", a, "ja")[1] for a in b.AREA_SLUG)
     hd, nm = b.why_v2_row(W2, "1-0", "九州", "ja")
-    assert hd == "この7日の訳は、まだ分かっていません。" and nm.startswith("数字: 売りの札は"), (hd, nm)
+    assert hd == "この7日の理由は、まだ分かっていません。" and nm.startswith("数字: 申し込みは"), (hd, nm)
     hd, nm = b.why_v2_row(W2, "1-0", "東京", "ja")                                                             # row の無い管区は、いちばんの訳の短い1文
     assert hd == "東京は、契約の揚水の分を、買う量から差し引いています。" and nm, (hd, nm)
     assert b.why_v2_row(W2, "3-2", "東京", "ja")[1] == ""                                                       # 買う量ほぼ0・落札なしの管区は数字を付けない
     fh = b.why_v2_full_html(W2, "1-0", "関西", "ja")
-    assert fh.index("買う量の側") < fh.index("売りの札の側") < fh.index("値段の側") < fh.index("取引の結果（数字）") and "曇りの日が続きました。" in fh.split("値段の側")[1], fh
+    assert fh.index('<span class="h">送配電会社が買う量</span>') < fh.index('<span class="h">売り手の申し込み</span>') < fh.index('<span class="h">値段</span>') < fh.index("取引の結果（数字）") and "曇りの日が続きました。" in fh.split('<span class="h">値段</span>')[1], fh
     assert fh.count("上限") == 1, fh                                                                            # 理由で言った上限の事は、数字で繰り返さない
     # rules の欄が欠けても落ちない
     for bad in (None, [], {"items": None}, {"items": [{}]}, {"items": [{"title": "字", "arrow": 3, "move": [], "now": {}}]}, "こわれた"):
@@ -1306,7 +1307,7 @@ def area_why_v2_tests(d):
         y3 = copy.deepcopy(y2)
         y3["eprx"]["why"] = W3
         h3 = b.render(y3, "ja", "2026-11-24", "2026-11", allf)[0]
-        assert 'class="fl-wu"' not in h3 and "管区ごとの訳（直近7日）" in h3, bad
+        assert 'class="fl-wu"' not in h3 and "管区ごとの理由（直近7日）" in h3, bad
     y5 = copy.deepcopy(d)                                                                                      # 上に「9管区を並べる」図の無い日（棒の形）も、訳が先・数字は小さく後ろ
     y5["eprx"]["why"] = copy.deepcopy(W2)
     y5["eprx"]["why"]["basis"]["latest"] = y5["eprx"]["latest_day"]
