@@ -1739,7 +1739,7 @@
     // 目印が見つからなければ何も出さない（頁はそのまま）。目印が今の頁に在る事は scripts/selftest_market_areas.mjs が見る。
     //   毎朝の頁 /research/flash（日・英）: ①9管区を並べる最初の図（#outlook の中の #grid）のすぐ下に9管区の行
     //                                      ②「なぜ高い・なぜ安い」の管区ごとの行（#outlook .fl-why の li.fl-wr[data-area]）の終わりに、その管区の1本
-    //   月号 /research/<YYYY-MM>（日・英）: ①「管区ごとに値段が違った訳」の節の頭の段のすぐ後に9管区の行、管区ごとの段（【北海道】… の段と続く箇条。9管区が決まった順でそろう時だけ）の終わりに1本ずつ
+    //   月号 /research/<YYYY-MM>（日・英）: ①「管区ごとに値段が違った理由」（前の形は「…違った訳」）の節の頭の段のすぐ後に9管区の行、管区ごとの段（【北海道】… の段と続く箇条。9管区が決まった順でそろう時だけ）の終わりに1本ずつ
     //                                      ②「今月、どうなるか」の節の終わりに9管区の行（節の見出しの形は scripts/build_reports.py の OUTLOOK_SEC_RE と同じ字）
     // 管区の並びはどこでも 北海道→九州 の決まった順（値段や件数で並べ替えない＝2026-11-30 中島「管区の並びが値段で変わると嫌だ」）。
     // 件数・価格・案件の名前は書かない（公開の倉に数字を置かない＝O16-19）。ただの案内で、値段の高い低いには触れない。
@@ -1747,7 +1747,7 @@
     // 印: 行は data-placement="area-row"・管区ごとの1本は "area-why"（market_click の placement と cta_click の placement。出所の印は頁の印＝STRIP_MARK）。
     var AREA_LIST = [['hokkaido', '北海道', 'Hokkaido'], ['tohoku', '東北', 'Tohoku'], ['tokyo', '東京', 'Tokyo'], ['chubu', '中部', 'Chubu'], ['hokuriku', '北陸', 'Hokuriku'],
       ['kansai', '関西', 'Kansai'], ['chugoku', '中国', 'Chugoku'], ['shikoku', '四国', 'Shikoku'], ['kyushu', '九州', 'Kyushu']];
-    var AREA_WHY_RX = isEn ? /^Why prices differed by grid area/i : /管区ごとに値段が違った訳/;
+    var AREA_WHY_RX = isEn ? /^Why prices differed by grid area/i : /管区ごとに値段が違った(?:訳|理由)/;   // 2026-12-01 の午後、12月号の頁の見出しが「…違った理由」に替わった（「…違った訳」の形の頁も受ける）
     var AREA_OUT_RX = isEn ? /^Outlook for this month/i : /^今月、どうなるか/;
     var AREA_HEAD_RX = isEn ? /^(Hokkaido|Tohoku|Tokyo|Chubu|Hokuriku|Kansai|Chugoku|Shikoku|Kyushu):\s/ : /^【(北海道|東北|東京|中部|北陸|関西|中国|四国|九州)】/;
     function areaIndex(v) {
