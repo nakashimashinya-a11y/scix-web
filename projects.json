@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-02",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
   "projectCount": 271,
@@ -181,15 +181,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
+      "cod": "2030年度",
+      "codYm": "2031-01",
+      "leadMonths": 44,
+      "leadBasis": "unspecified",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-01",
-      "updatedAt": "2026-12-01"
+      "updatedAt": "2026-12-02"
     },
     {
       "id": "SHV-644",
@@ -1933,14 +1933,14 @@
       "mw": 2.0,
       "mwh": 8.0,
       "cod": "2029年度",
-      "codYm": "2029-06",
+      "codYm": "2029-10",
       "leadMonths": 29,
       "leadBasis": "unspecified",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-05",
-      "updatedAt": "2026-11-10"
+      "updatedAt": "2026-12-02"
     },
     {
       "id": "HV-505",
