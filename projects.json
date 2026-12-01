@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-01",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 272,
+  "projectCount": 270,
   "projects": [
     {
       "id": "HV-656",
@@ -1873,40 +1873,6 @@
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-05",
       "updatedAt": "2026-11-21"
-    },
-    {
-      "id": "HV-513",
-      "area": "中部",
-      "pref": "岐阜県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": "2029年度",
-      "codYm": "2029-04",
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-11-05",
-      "updatedAt": null
-    },
-    {
-      "id": "HV-512",
-      "area": "中部",
-      "pref": "静岡県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": "2028年度",
-      "codYm": "2028-06",
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-11-05",
-      "updatedAt": null
     },
     {
       "id": "HV-511",
