@@ -577,112 +577,112 @@
  ],
  "en/column-balancing-stats-abroad.html": [
   {
-   "a": "No. We tested 11 patterns found in overseas research and published papers against Japan's published data (April 2024 to 27 November 2026), and none held as it is. The approach behind the outlook was built from the rules of Japan's market and from Japanese published data. The value is calculated from each area's current level and the calendar, and the range is where the actual value fell about 8 times in 10 in past tests. What missed its range, or has too wide a range, is not shown.",
+   "a": "No. We checked 11 rules of thumb from overseas research against Japan's published data (April 2024 to 27 November 2026). None held as they are. The approach behind the outlook was built from the rules of Japan's market and from Japanese published data. The value is calculated from the area's current price level and the calendar. The range is where the actual value fell about 8 times in 10 when the same method was tested in the past. Cases whose range missed, or whose range is too wide, are not shown.",
    "q": "Is the outlook in your market reports built with formulas from overseas research?"
   },
   {
-   "a": "Taiwan's fast standby (調頻備轉) went to 0 in January–February 2024, when private bids exceeded the volume sought of 500 MW, and the 0 has lasted 1,037 days to 27 November 2026. The UK's DC-L fell from £11.3 to £1.37/MW·h over the seven months from October 2022 to May 2023 (this overlaps the easing of high fuel prices). For Germany's Primary Reserve standby (FCR), the annual average for 2023–2025 has come back to the 2017 level, at €13–16/MW·h (approximate values read from a chart in a report). It cannot be said that the same will happen in Japan.",
+   "a": "Taiwan's fast standby (調頻備轉) went to a price of 0 in January–February 2024, when private offers exceeded the volume bought of 500 MW. The 0 has lasted 1,037 days, to 27 November 2026. The UK's fast standby (DC-L) fell from £11.3 to £1.37/MW·h over the seven months from October 2022 to May 2023. This overlaps the time when fuel prices fell. For Germany's fastest standby (FCR), the annual average for 2023–2025 has come back to the 2017 level, at €13–16/MW·h (approximate values read from a chart in a report). It cannot be said that the same will happen in Japan.",
    "q": "Abroad, what happened to standby prices after batteries increased?"
   },
   {
-   "a": "In our reading (an estimate), because three assumptions differ. Japan pays each accepted bid at its own price. Bids by large thermal and pumped-hydro plants have a guide: “the profit they could have made in wholesale + ¥0.33 + fees”. The buyers are the grid companies, who also have ways to secure standby outside the market. Three patterns did not hold; among them, Germany's pattern of “explaining prices by residual demand” explained only 0.4–7% on its own in Japan. Comparing only within periods with the same price cap, in the period when the cap was ¥15, the direction of the forces at work was the same as abroad in four patterns, but the size by which they turn into prices did not match.",
-   "q": "Why did the overseas patterns not hold in Japan?"
+   "a": "In our reading (an estimate), it is because three assumptions differ. Japan pays each offer that is bought the price its provider set. Offers from large thermal plants and pumped-storage plants have a price guide: “the profit they could have made by selling electricity + ¥0.33 + fees”. The buyers, the grid companies, can also secure standby outside the market. Three rules of thumb did not hold. Among them, Germany's rule of thumb that “residual demand explains prices” explained only 0.4–7% in Japan, using residual demand alone. Comparing only within periods with the same price cap, in the period when the cap was ¥15, four rules of thumb showed the same direction of price movement as abroad. But the size of the price movement did not match.",
+   "q": "Why did the overseas rules of thumb not hold in Japan?"
   }
  ],
  "en/column-balancing-stats-areas.html": [
   {
-   "a": "The differences arise at 3 stages. The first is the volume sought, set by the size of the area's demand, the amount of solar and wind, and the subtraction for pumped storage that the grid company holds under contract. The second is the bids, set by the power sources in that area (large generators, pumped storage, batteries), competition with the wholesale market, and generator outages. The third is how the price is set: there are products set only by bids within the area (Secondary Reserve 1), and products that can also buy cheap bids from other areas within the interconnector capacity. An area's price in the market reports is the price at which bids from power sources in that area were accepted, not the price paid by that area's grid company.",
-   "q": "Why do prices in Japan's balancing market differ by area?"
+   "q": "Why do prices in Japan's balancing market differ by area?",
+   "a": "There are 3 reasons. The first is the volume the grid company buys. It is set by the electricity used in the area, the amount of solar and wind, and the pumped-storage plants the grid company holds under contract. The second is the offers from providers. They depend on the power plants and batteries in that area, whether plants turn to selling electricity, and generator stops. The third is which areas' offers can be bought. For some standby, the grid company can buy only offers from its own area (Secondary Reserve 1). For other standby, it can also buy cheap offers from other areas, if the power lines between areas have spare room. Note that the area price in our market reports is the price at which that area's offers were bought. It is not the price paid by that area's grid company."
   },
   {
-   "a": "In the example of 3–30 November 2026, it is because only about 2 bids per slot came onto the market from power sources in Hokuriku, and their pricing became Hokuriku's price as it was. It is not that there are no generators that could offer. In OCCTO's plan, Hokuriku has 247 MW of Primary Reserve capability, but what came out as bids in November was about 5% of that. The reasons they do not come out appear to be that running thermal plants turn to the wholesale market, that there are very few batteries, and that outages of pumped storage and coal-fired plants overlap. Hokuriku's grid company bought about 80% of the volume it bought with cheap bids from other areas (3–30 November). Note that over the whole period from 14 March 2026, Hokuriku's Primary Reserve was 8th of the 9 areas, on the cheap side.",
-   "q": "Why is the price in Hokuriku high?"
+   "q": "Why is the price in Hokuriku high?",
+   "a": "In the example of 3–30 November 2026, Hokuriku had only about 2 offers from providers per 30-minute period. The prices those providers set became Hokuriku's price as they were. It is not that there are no generators that could provide standby. In OCCTO's plan, Hokuriku has 247 MW of equipment that can provide Primary Reserve. But only about 5% of that came out as offers in November. There appear to be 3 reasons why offers are few. Running thermal plants turn to selling electricity. There are very few batteries. And stops at pumped-storage and coal-fired plants overlap. Hokuriku's grid company bought about 80% of its volume with cheap offers from other areas (3–30 November). Note that over the whole period from 14 March 2026, Hokuriku's Primary Reserve ranked 8th of the 9 areas, from the highest. It was on the cheap side."
   },
   {
-   "a": "Shikoku's Primary Reserve bids are mainly large bids of about 30 MW each, and are low-priced (the cheapest pricing of accepted bids was ¥0.29 in many slots in November 2026). They appear to be bids from power sources whose lost earnings from not being able to sell electricity while on standby are small. The volume Shikoku's grid company buys is small, so about 60% of the accepted bids went through the interconnector with Chugoku and were bought by grid companies in other areas (3–30 November). It became cheap from June 2026, and what changed on 1 June has not been published.",
-   "q": "Why is the price in Shikoku low?"
+   "q": "Why is the price in Shikoku low?",
+   "a": "Shikoku's Primary Reserve offers are mainly large offers of about 30 MW each. The prices its providers set are low. Of the offers that were bought, the cheapest price was ¥0.29 most of the time in November 2026. They appear to be offers from plants that lose little income even if they cannot sell electricity while on standby. The volume Shikoku's grid company buys is small. So about 60% of the offers that were bought went through the power line to Chugoku and were bought by grid companies in other areas (3–30 November). Prices became cheap from June 2026. What changed on 1 June has not been published."
   }
  ],
  "en/column-balancing-stats-bids.html": [
   {
-   "a": "Five products, all except Tertiary Reserve 2, have a price cap. For Primary Reserve, Secondary Reserve 1 and the combined product it came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September 2026). Secondary Reserve 2 and Tertiary Reserve 1 stay at ¥7.21, and Tertiary Reserve 2 has no price cap. The unit is ¥ per kW per 30 minutes. The government's report of 24 November 2026 says the shape of the balancing market will be “examined further”.",
+   "a": "The price cap is the rule that no price above it is paid. Five types of standby, all except Tertiary Reserve 2, have one. The cap for Primary Reserve, Secondary Reserve 1 and the combined product went from ¥19.51 to ¥15 on 14 March 2026. On 1 September 2026, it went to ¥10. Secondary Reserve 2 and Tertiary Reserve 1 stay at ¥7.21. Tertiary Reserve 2 has no cap. The price is the amount for keeping 1 kW of equipment on standby for 30 minutes. The government's report of 24 November 2026 says the shape of the balancing market will be “examined further”.",
    "q": "What is the price cap in Japan's balancing market?"
   },
   {
-   "a": "For large thermal and pumped-hydro plants, the guide price of a bid is “the profit it could have made selling wholesale (the opportunity cost) + ¥0.33 + fees”. It is set by the gap between the wholesale price and the fuel cost, not by the wholesale price itself. When fuel goes up, wholesale prices and costs go up together. From April to November 2026, wholesale prices rose from ¥14.8 to ¥29.2/kWh, yet thermal bids for Primary Reserve stayed at ¥2.15–3.10.",
-   "q": "Why do thermal bids stay at ¥2–3 even when wholesale prices rise?"
+   "a": "Because offers from large thermal and pumped-storage plants have a guide price. The guide is “the profit it could have made by selling electricity (the opportunity cost) + ¥0.33 + fees”. The profit is the gap between the electricity price in the wholesale power market (where electricity itself is traded) and the cost of fuel and so on. It is not the electricity price itself. When fuel goes up, the electricity price and the costs go up together. So the gap does not change much. From April to November 2026, the electricity price rose from ¥14.8 to ¥29.2 per kWh. Even so, the price of thermal offers bought in the fastest standby (Primary Reserve) stayed at ¥2.15–3.10.",
+   "q": "Why does the price of thermal offers stay at ¥2–3, even when the electricity price in the wholesale power market rises?"
   },
   {
-   "a": "In the West (Chubu to Kyushu), Primary Reserve bids increased in June 2026 and came to exceed the volume sought (bids ÷ volume sought went from 0.91 to 1.28). In the East (Tohoku and Tokyo), the volume sought was cut on 1 October and bids came to exceed it (from 0.86 to 1.45). Until then the seat price stayed at around 80% of the price cap; afterwards, bids first began to go unaccepted, and then the price fell.",
-   "q": "Why did the seat price fall first in the West?"
+   "a": "The battery category is the part of the fastest standby (Primary Reserve) where most batteries make their offers. In the West (Chubu to Kyushu), offers for Primary Reserve increased in June 2026 and came to exceed the volume bought. Taking the volume bought as 1, offers went from 0.91 to 1.28. In the East (Tohoku and Tokyo), the volume bought was cut on 1 October, and offers came to exceed it. Taking the volume bought as 1, offers went from 0.86 to 1.45. Until offers went over, the price in the battery category stayed at around 80% of the price cap. After they went over, some offers first went unbought. Then the price fell.",
+   "q": "Why did the price in the battery category (the offline category of Primary Reserve) fall first in the West?"
   }
  ],
  "en/column-balancing-stats-connections.html": [
   {
-   "a": "In the single case of March 2026, it did. The day after Unit 6 of the Kashiwazaki-Kariwa Nuclear Power Station (1,356 MW) went offline on 14 March, the Primary Reserve volume sought in Tohoku and Tokyo fell by 144 MW in total (Tohoku −32 MW, Tokyo −112 MW). This is because the Primary Reserve volume sought includes cover for the largest generator suddenly tripping, and while that 1 unit is offline, what has to be covered becomes smaller. The number of seats where most batteries bid (the offline category of Primary Reserve) stayed at 161.7 MW and did not move.",
-   "q": "Does the volume sought in Japan's balancing market change when a nuclear power plant goes offline?"
+   "a": "In the single case of March 2026, it did. Unit 6 of the Kashiwazaki-Kariwa Nuclear Power Station (1,356 MW) stopped on 14 March. The next day, the volume bought of Primary Reserve in Tohoku and Tokyo fell by 144 MW in total (Tohoku −32 MW, Tokyo −112 MW). The volume bought of Primary Reserve includes cover for the largest generator suddenly stopping. While that unit is stopped, there is less to cover. The size of the battery category (the offline category of Primary Reserve) stayed at 161.7 MW and did not move.",
+   "q": "Does the volume the grid companies buy in Japan's balancing market change when a nuclear power plant stops?"
   },
   {
-   "a": "There were 2 paths: 1 through the rules and 1 through the wholesale price. Through the rules, the midday volume sought for Tertiary Reserve 2, compared with sunny days, was about 40% higher on cloudy days (+40% to +44%) and about 10% lower on rainy days (−11% to −15%) (July 2024 to August 2026). Through the wholesale price, on hot days the wholesale price rose, and thermal and pumped-hydro bids rose. No sign of the weather reaching battery bids has been found (this could be checked only for April–August 2026).",
-   "q": "Is the weather related to prices and the volume sought in Japan's balancing market?"
+   "a": "There were 2 ways. One runs through the grid companies' rules. The midday volume bought of Tertiary Reserve 2, compared with sunny days, was about 40% higher on cloudy days (+40% to +44%). On rainy days, it was about 10% lower (−11% to −15%). The period is July 2024 to August 2026. The other runs through the electricity price. On hot days, the electricity price rose, and the offer prices of thermal and pumped-storage plants rose. No sign of the weather affecting battery offers has been found. This could be checked only for April–August 2026.",
+   "q": "Is the weather related to prices and the volume bought in Japan's balancing market?"
   },
   {
-   "a": "In the figures for this period, they could not be told apart from chance. For day-to-day changes in stocks, interest rates, exchange rates and crude oil, an effect smaller than ¥0.071–0.083 in Secondary Reserve prices (per one standard deviation) cannot be told apart. A national election is a single day, so the yardstick is coarse, and a difference smaller than 30.8–41.5% in the Secondary Reserve 1 price cannot be seen. “Not detected” does not mean there is no effect; it means that an effect smaller than this size cannot be told apart.",
+   "a": "In the figures for this period, they could not be told apart from chance. For day-to-day changes in stock prices, interest rates, exchange rates and crude oil, an effect smaller than ¥0.071–0.083 in Secondary Reserve prices cannot be told apart. This is the size when each number moves by one typical swing. One typical swing is the usual size of the ordinary day-to-day scatter. A national election lasts only 1 day, so the yardstick is coarse. In the Secondary Reserve 1 price, a difference smaller than 30.8–41.5% cannot be seen. “Effect not shown” does not mean there is no effect. It means that an effect smaller than this size cannot be told apart.",
    "q": "Are stock prices, exchange rates, elections or big events related to prices in Japan's balancing market?"
   }
  ],
  "en/column-balancing-stats-daily.html": [
   {
-   "a": "Whether it will rise or fall can hardly be read. The price level tended to land near the previous day's, but a forecast of “the same as the previous day” did well only in a period with steps from rule changes (18 September to 27 November 2026), and did not do well in July and August, when there were no steps. The big moves came on days when the rules on the volume sought or the price cap changed.",
-   "q": "Can you forecast tomorrow's price in Japan's balancing market?"
+   "q": "Can you forecast tomorrow's price in Japan's balancing market?",
+   "a": "Whether it will rise or fall can hardly be read. We found that the price level tends to land near the previous day's. But a forecast of “tomorrow's price will be the same as today's” did well from 18 September to 27 November 2026. In that period, the rules changed, and there were days when the price moved a lot at once. In July and August, when there were no such days, it did not do well. The big moves came on days when the rules on the volume bought or the price cap changed."
   },
   {
-   "a": "It depends on the product. For Tertiary Reserve 2, the volume sought changes with the sky, and the most was bought on days when solar output was middling. Heat reaches thermal and pumped-hydro bids through wholesale prices. No sign of the weather reaching battery bids was found in April–August 2026. Of the day-to-day rises and falls within the same month, the share the weather explained through wholesale prices and demand was 5–8%.",
-   "q": "Does the weather affect prices in Japan's balancing market?"
+   "q": "Does the weather affect prices in Japan's balancing market?",
+   "a": "It depends on the type of standby. For Tertiary Reserve 2, the volume bought changes with the sky. The most was bought on days when solar output was middling. On hot days, the price of thermal and pumped-storage plants' offers rises, through the electricity price (the price on the wholesale power market). No sign of the weather affecting the price of battery offers was found in April–August 2026. Of the day-to-day rises and falls in price within the same month, the weather explained 5–8%."
   },
   {
-   "a": "In past cases they appeared in public papers 4 days to about 2 months (69 days) before they took effect. The ¥10 price cap (1 September 2026) was proposed 49 days before; the review of Primary Reserve's formula for eastern Japan (1 October) was decided 62 days before; and the increase in Kansai's volume sought (from 4 November) was announced in a chart 36 days before. They appear in OCCTO's subcommittee, the government's working groups, the monitoring commission's expert meetings, the exchange's notices and the grid companies' notices.",
-   "q": "How far in advance are changes to the volume sought or the price cap known?"
+   "q": "How far in advance are changes to the volume bought or the price cap known?",
+   "a": "In past cases, they appeared in public papers 4 days to about 2 months (69 days) before they began. The ¥10 price cap (from 1 September 2026) was proposed 49 days before. The review of how the Primary Reserve required volume is set in eastern Japan (from 1 October) was decided 62 days before. The increase in Kansai's volume bought (from 4 November) was announced in a chart 36 days before. They appear in five places: OCCTO's subcommittee, the government's working groups, the expert meetings of the Electricity and Gas Market Surveillance Commission, the exchange's notices, and the grid companies' notices."
   }
  ],
  "en/column-balancing-stats-quantity.html": [
   {
-   "a": "The volume bought in the market is “the required-volume table − what is secured outside the market”. The required volume is set by a formula for covering fluctuations in electricity, and the exchange publishes it, half a year at a time, as the “Required balancing capacity”. From that, what is secured outside the market, such as negotiated contracts with pumped-hydro plants, is subtracted. From 14 March 2026, for every product except Tertiary Reserve 2, the cover against ordinary fluctuations is bought in the market up to one width of the fluctuation (1σ), and anything beyond that is secured outside the market (for Primary Reserve, the cover for the largest generator tripping is still bought in the market). Price does not enter this formula.",
-   "q": "How is the volume sought (procurement volume) in Japan's balancing market decided?"
+   "a": "The volume bought in the market is “required volume − what is secured outside the market”. The required volume is set by a formula for covering swings in electricity. The exchange publishes it as the “Required balancing capacity”, half a year at a time. From that, what is secured outside the market is subtracted. One example is pumped-storage plants that the grid company has under contract. From 14 March 2026, of the cover for ordinary swings, the market buys only up to “the volume for common swings”. This applies to every type of standby except Tertiary Reserve 2. Anything beyond that is secured outside the market. For Primary Reserve, the cover for the largest generator stopping is still bought in the market. Price is not part of this formula.",
+   "q": "How is the volume the grid companies buy (the procurement volume) in Japan's balancing market decided?"
   },
   {
-   "a": "No. Even in slots where the margin is small (a cross-regional reserve margin below 10% for the day after next), the volume bought in the market does not increase. The rule is that the extra is secured from the spare capacity of plants not offered in the market. Tertiary Reserve 2 goes the other way: in those slots its table switches, and the volume sought fell by about 60% (−61% from 14 March to August 2026).",
+   "a": "No. Even in 30-minute periods when the power supply margin is small, the volume bought in the market does not increase. The power supply margin is how much spare generating capacity there is, compared with the amount of electricity used. Here, it means 30-minute periods where OCCTO's forecast for the day after next (the cross-regional reserve margin) is below 10%. The rule is that the extra is secured from the spare capacity of plants not offered in the market. Tertiary Reserve 2 goes the other way. In those periods its required volume switches, and the volume bought fell by about 60% (−61% from 14 March to August 2026).",
    "q": "On days when the power supply margin is small, does the market buy more?"
   },
   {
-   "a": "In November 2026 (to the 27th), the share of slots with seats full was 96% in Chubu, 81% in Tokyo, 56% in Kyushu and 10% in Tohoku, and 0% in Kansai, Chugoku, Hokuriku, Shikoku and Hokkaido. It counts the 30-minute slots in which awards to seat resources located in the area reached the number of seats minus 1 MW or more (ScienceX tally of trading results from the Electric Power Reserve Exchange).",
-   "q": "In which areas is the offline category of Primary Reserve (the seats) full?"
+   "a": "In November 2026 (to the 27th), the category was full 96% of the time in Chubu and 81% in Tokyo. It was full 56% of the time in Kyushu and 10% in Tohoku. In Kansai, Chugoku, Hokuriku, Shikoku and Hokkaido, it was 0%. We counted the 30-minute periods in which the volume actually bought in the category, from batteries and other resources in the area, reached the category size minus 1 MW, or more. This is ScienceX's tally of trading results from the Electric Power Reserve Exchange.",
+   "q": "In which areas is the battery category (the offline category of Primary Reserve) full?"
   }
  ],
  "en/column-balancing-stats.html": [
   {
-   "a": "The prices of the bids that sellers submit. Each accepted bid is paid at the price it named (a bid priced above the price cap is paid at the cap). The buyers, the grid companies, set only the volume and do not set a price. That volume is set by rules such as the required-volume table and pumped hydro under contract, and the volume of bids moves with whether the power plants in an area can offer standby and whether they do. Income is “the price of accepted bids × the share accepted”.",
-   "q": "What sets prices in Japan's balancing market?"
+   "q": "What sets prices in Japan's balancing market?",
+   "a": "The prices that providers put on their offers. The balancing market is where grid companies buy the “standby” of power plants and batteries. The grid company buys the cheapest offers first. Each offer that is bought is paid the price its provider put on it, as it is. However, a price above the price cap is changed to the cap when it is paid. The buyer, the grid company, decides only the volume it buys. It does not set a price. The volume it buys is set by the required volume and by rules such as the pumped-storage plants it holds under contract. The volume of offers moves with whether the power plants in that area can turn to standby, and whether they do. What a storage station receives is “the price of offers that were bought × the share of the offered volume that was bought”."
   },
   {
-   "a": "The price of an area in the market reports is the price at which bids from power sources in that area were accepted, and the order changes from month to month. For Primary Reserve in November 2026 (3–30 November), Hokuriku was the highest and Shikoku the lowest. In Hokuriku, only one or two bids per slot were accepted, and their pricing became the price as it was. Shikoku has many large bids priced low, and the surplus bids are bought by grid companies in other areas. In Tokyo, seat bids increased to 1.5 times the number of seats (nationwide, all accepted seat bids are batteries), and pricing appears to have fallen as the bids competed. Over the whole period from 14 March 2026, Hokuriku's Primary Reserve was the second cheapest. The reasons for the nine areas are in “Why prices differ by area”.",
-   "q": "Why is Hokuriku high, and Shikoku and Tokyo low?"
+   "q": "Why is Hokuriku high, and Shikoku and Tokyo low?",
+   "a": "The area price in our market reports is the price that the area's providers received. Which areas are high and which are low changes from month to month. For Primary Reserve in November 2026 (3rd to 30th), Hokuriku was the highest and Shikoku the lowest. Primary Reserve is the fastest standby. In Hokuriku, only 1–2 offers were bought in each 30-minute period, and their prices became Hokuriku's price as they were. In Shikoku, there were many large offers with low prices, and the leftover offers are bought by grid companies in other areas. In Tokyo, offers to the battery category increased to 1.5 times the size of the category. The offers competed with each other, and the prices put on them appear to have fallen. Nationwide, all of the offers bought in the battery category are batteries. Over the whole period from 14 March 2026, Hokuriku's Primary Reserve was the second cheapest. The reasons for the 9 areas are in “Why prices differ by area”."
   },
   {
-   "a": "Because it is decided by taking the required-volume table and subtracting what is secured outside the market (such as pumped hydro under contract). It changes in steps on the days pumped hydro under contract stops or returns, and when the table changes. Tertiary Reserve 2 also moves with the previous day's solar forecast (more on cloudy days) and with the power supply margin (in slots where the cross-regional reserve margin for the day after next is below 10%, about 60% less). The grid companies do not buy more because the price is low.",
-   "q": "Why does the volume sought change from day to day?"
+   "q": "Why does the volume the grid company buys (the procurement volume) change from day to day?",
+   "a": "Because it is set by taking the required volume and subtracting what is secured outside the market. The required volume is the volume the grid company decides in advance that it needs: “this much standby is needed”. One thing secured outside the market is the pumped-storage plants held under contract. On the days these pumped-storage plants stop or return, and on the days the required volume changes, the volume the grid company buys also changes at once. For Tertiary Reserve 2, the volume it buys moves with 2 more things. One is the solar forecast issued the day before. The volume is larger on cloudy days. The other is the power supply margin (the cross-regional reserve margin). In hours when the margin for the day after next is expected to fall below 10%, the volume is about 60% smaller. The grid company does not buy more because prices are cheap."
   },
   {
-   "a": "It fell around the same time as three things. ① The price cap for Primary Reserve came down from ¥19.51 to ¥15 and then ¥10. ② In the West (Chubu to Kyushu), Primary Reserve bids increased in June 2026. ③ In the East (Tohoku and Tokyo), the volume sought fell in October. After ② and ③, the price appears to have begun to fall. How much each contributed cannot be separated. The nationwide average for the seats went from ¥18.14 × 94% in February 2026 to ¥2.69 × 65% in October.",
-   "q": "Why did the price of the battery seats (the offline category of Primary Reserve) fall in 2026?"
+   "q": "Why did the price of the battery category (the offline category of Primary Reserve) fall in 2026?",
+   "a": "It fell around the same time as 3 things. ① The price cap for Primary Reserve came down twice: first from ¥19.51 to ¥15, then to ¥10. ② In the West (Chubu to Kyushu), Primary Reserve offers increased in June 2026. ③ In the East (Tohoku and Tokyo), the volume the grid companies buy fell in October. The price appears to have started falling after ② and ③. How much each contributed cannot be separated. The nationwide average for the battery category in February 2026 was a price of ¥18.14, with a share bought of 94%. In October, it was a price of ¥2.69, with a share bought of 65%."
   },
   {
-   "a": "This page explains what happened in the past and how the mechanism works, and does not give future prices. Daily prices tended to land near the previous day's, but whether they would rise or fall could hardly be read. What can be known in advance are the days when the rules on the volume sought or the price cap change. The Daily Outlook and the monthly report give a value and a range for the outlook, with reasons, only for the part where the range has been right in past tests.",
-   "q": "Can you tell future prices in Japan's balancing market?"
+   "q": "Can you tell future prices in Japan's balancing market?",
+   "a": "This page explains what happened in the past and how the mechanism works. It does not give future prices. Daily prices tended to stay close to the previous day's price. But whether they would rise or fall could hardly be read. What can be known in advance is the days when the rules on the volume the grid company buys, or on the price cap, change. The Daily Outlook and the monthly report give outlook values and ranges, together with the reasons. They show only the ranges that held when tested on the past."
   },
   {
-   "a": "Not as it is. We tested 11 patterns found in overseas research and published papers against Japan's published data (April 2024 to 27 November 2026). None held as it was; the verdicts were: 2 held (both were predictions made from Japan's rules and documents), 5 partly, 3 did not hold, and 1 could not be tested. Japan pays each accepted bid at its own price, large bidders' bid prices follow a guideline, and the buyers are the grid companies, who also have ways to secure standby outside the market. That is why this series recounts from the rules of Japan's market and from Japan's published data.",
-   "q": "Does what overseas research found also apply to Japan's balancing market?"
+   "q": "Does what overseas research found also apply to Japan's balancing market?",
+   "a": "Not as it is. Overseas research and published documents contain rules of thumb of the form “when this happens, that follows”. We tested 11 of them against Japan's published data (April 2024 to 27 November 2026). None of them held as it was. 2 held, and both were predictions made from Japan's rules and documents. 5 held only partly. 3 did not hold, and 1 could not be tested. Japan's market differs from those abroad in several ways. Each offer that is bought is paid the price its provider put on it, as it is. There is a guide for the prices of large providers. The buyer is the grid company. The grid company can also secure standby outside the market. For these reasons, this series recounts from Japan's rules and published data."
   }
  ],
  "en/column-bess-insurance.html": [
@@ -1066,111 +1066,111 @@
  ],
  "zh-column-balancing-stats-abroad.html": [
   {
-   "a": "不是。我们把海外研究与公开资料中已知的11个模式，拿来与日本的公开数据（2024年4月〜2026年11月27日）对照、验证，没有一个模式原样成立。展望的思路，来自日本市场的规则与日本国内的公开数据。数值根据该分区目前的水平与日历计算，区间是在过去的检验中，10次中约8次实际值落入的范围。区间没有命中的，以及区间过宽的，不公布。",
+   "a": "不是。我们把海外研究中所说的11条经验规律，用日本的公开数据（2024年4月〜2026年11月27日）逐一验证，没有一条原样适用。展望的思路，来自日本市场的规则与日本国内的公开数据。数值根据该分区目前的价格水平与日历计算。区间是在过去用同样方法检验时，10次中约8次实际值落入的范围。区间没有命中的，以及区间过宽的，不公布。",
    "q": "市场报告的展望，是用海外研究的公式做的吗？"
   },
   {
-   "a": "台湾的快速待命（調頻備轉），在民间报价超过采购量 500MW 的2024年1〜2月变成了0，0的状态到2026年11月27日已持续1,037天。英国的 DC-L，在2022年10月到2023年5月的7个月里，从 11.3 → 1.37英镑/MW・小时下降（与燃料价格回落的时期重叠）。德国的一次调频待命（FCR），2023〜2025年的年均价格为 13〜16欧元/MW・小时（从报告的图中读取的大致数值），回到了2017年的水平。不能说日本也会发生同样的事。",
+   "a": "台湾的快速待命（調頻備轉），在民间报价超过购买量 500MW 的2024年1〜2月，价格变成了0。0的状态到2026年11月27日已持续1,037天。英国的快速待命（DC-L），在2022年10月到2023年5月的7个月里，从 11.3 → 1.37英镑/MW・小时下降，这与燃料价格回落的时期重叠。德国最快的待命（FCR），2023〜2025年的年均价格为 13〜16欧元/MW・小时，回到了2017年的水平（从报告的图中读取的大致数值）。不能说日本也会发生同样的事。",
    "q": "在海外，储能增加后，待命的价格怎样了？"
   },
   {
-   "a": "按本公司的解读（推测），是因为有3个前提不同。日本对中标的报价，各自按自己的价格支付。大型火电・抽水蓄能的报价，有“在批发市场本可赚到的利润＋0.33日元＋手续费”的参考值。买方是输配电企业，在市场之外也有确保的途径。未命中的模式有3个，其中德国“用剩余需求解释价格”的模式，在日本单独只能解释 0.4〜7%。只在上限价格相同的期间内比较，在上限为15日元的期间，有4个模式中起作用的力的方向与海外相同，但转化为价格的大小并不吻合。",
-   "q": "海外的模式在日本没有命中，是为什么？"
+   "a": "按本公司的解读（推测），是因为有3个前提不同。日本对被买入的报价，按各卖方所报的价格支付。大型火电厂与抽水蓄能电站的报价，有“如果出售电力本可获得的利润＋0.33日元＋手续费”这一价格参考值。买方输配电企业，在市场之外也能确保待命。未命中的经验规律有3条。其中，德国“用剩余需求解释价格”的经验规律，在日本只用剩余需求，只能解释 0.4〜7%。只在价格上限相同的期间内比较，在上限为15日元的期间，有4条经验规律中价格变动的方向与海外相同。但是，价格变动的幅度并不吻合。",
+   "q": "海外的经验规律在日本没有命中，是为什么？"
   }
  ],
  "zh-column-balancing-stats-areas.html": [
   {
-   "a": "差异产生于3个环节。第1是采购量，由分区需求的大小、太阳能与风电的量，以及输配电企业以合同锁定的抽水蓄能的扣除决定。第2是卖方报价，由位于该分区的电源（大型发电机・抽水蓄能・储能）、与批发市场的争夺，以及发电机的停运决定。第3是价格的决定方式，有只由分区内报价决定的产品（二次调频①），也有能在联络线额度之内购买其他分区低价报价的产品。市场报告中的分区价格，是位于该分区的电源的报价中标的价格，并不是该分区的输配电企业支付的价格。",
-   "q": "辅助服务市场的价格，为什么因分区（area）而异？"
+   "a": "原因有3个。第1个，是输配电企业的购买量。由分区的用电量、太阳能与风力的量、输配电企业通过合同确保的抽水蓄能电站决定。第2个，是卖方的报价。由位于该分区的发电厂与储能、是否转去卖电、发电机停运决定。第3个，是能买到哪些分区的报价。有的待命只能买本分区的报价（二次调频①）。也有的待命，只要连接各分区的输电线有余量，就能买入其他分区的低价报价。另外，本公司市场报告中的分区价格，是该分区卖方的报价被买入的价格。并不是该分区的输配电企业支付的价格。",
+   "q": "辅助服务市场的价格，为什么因分区（area）而不同？"
   },
   {
-   "a": "以2026年11月3日〜30日为例，从位于北陆的电源进入市场的报价，每个时段只有2笔左右，其定价直接成了北陆的价格。并不是没有能提供的发电机。按广域机构的计划，北陆一次调频的设备有247MW，但11月作为报价出现的只有其5%左右。据推测，不出报价的原因是运行中的火电转向批发市场、储能极少、抽水蓄能与煤电的停运叠加。北陆的输配电企业，买下的量中约8成是用其他分区的低价报价买的（11月3日〜30日）。另外，从2026年3月14日起整体来看，北陆的一次调频在9个分区中排第8，处于便宜的一侧。",
+   "a": "在2026年11月3日〜30日的例子中，北陆卖方的报价每30分钟只有2笔左右。那位卖方定的价格，就直接成了北陆的价格。并不是没有能拿出来做待命的发电机。根据电力广域运营推进机构的计划，北陆能拿出来做一次调频的设备有247MW。但是，11月作为报价出现的，只有其5%左右。据推测，报价少的原因有3个：正在运转的火电厂转去卖电、储能极少、抽水蓄能电站与燃煤电厂的停运叠在一起。北陆的输配电企业，买入的量中约8成，是其他分区的低价报价（11月3日〜30日）。另外，从2026年3月14日起的整个期间来看，北陆的一次调频，按从高到低的顺序在9个分区中排第8。处于便宜的一侧。",
    "q": "北陆的价格为什么高？"
   },
   {
-   "a": "四国的一次调频报价，以1笔约30MW的大额报价为主，是定价低的报价（中标报价中最低的定价，2026年11月多数时段为0.29日元）。据推测，是让其待命期间、因不能卖电而错失的收益很小的电源的报价。四国输配电企业的采购量小，所以中标报价约6成经由与中国地区之间的联络线，被其他分区的输配电企业买走（11月3日〜30日）。变便宜是从2026年6月开始的，6月1日发生了什么变化，没有公布。",
+   "a": "四国的一次调频报价，以1笔约30MW的大额报价为主。卖方定的价格也很低。被买入的报价中，最便宜的价格在2026年11月的多数时间是0.29日元。据推测，是来自即使待命期间不能卖电、错过的收益也很小的发电厂的报价。四国输配电企业的购买量很小。因此，被买入的报价中约6成，经由连接中国地区的输电线，被其他分区的输配电企业买入（11月3日〜30日）。价格变便宜，是从2026年6月开始的。6月1日发生了什么变化，没有公布。",
    "q": "四国的价格为什么低？"
   }
  ],
  "zh-column-balancing-stats-bids.html": [
   {
-   "a": "上限价格设在除三次备用②外的5种产品上。一次调频・二次调频①・复合产品，从19.51日元降到15日元（2026年3月14日）、10日元（2026年9月1日）。二次调频②・三次备用①仍为7.21日元，三次备用②没有上限价格。单位是 日元/kW・30分钟。2026年11月24日的政府报告，对辅助服务市场的应有形态写的是“继续研讨”（原文：引き続き検討）。",
-   "q": "辅助服务市场的上限价格是多少？"
+   "a": "价格上限，是“不会支付高于这个价格的金额”的规则。在待命的种类中，除三次备用②以外的5种都设有上限。一次调频・二次调频①・复合产品的上限，2026年3月14日从19.51日元降到15日元。2026年9月1日，降到10日元。二次调频②・三次备用①仍为7.21日元。三次备用②没有上限。价格是让1kW的设备待命30分钟的金额。2026年11月24日的国家报告，对辅助服务市场的应有形态，写的是“继续研讨”（原文：引き続き検討）。",
+   "q": "辅助服务市场的价格上限（上限价格）是多少？"
   },
   {
-   "a": "大型火电・抽水蓄能的报价参考为“在批发市场本可赚到的利润（机会成本）＋0.33日元＋手续费”，它不是由批发电价本身，而是由批发电价与燃料成本之差决定的。燃料上涨时，批发电价与成本一起上涨。2026年4月到11月批发电价从14.8日元涨到29.2日元/kWh，一次调频的火电报价仍在2.15〜3.10日元。",
-   "q": "批发电价上涨，为什么火电的报价仍在2〜3日元？"
+   "a": "因为大型发电企业的火电・抽水蓄能电站的报价，有一个价格的参考。参考值是“卖电本可赚到的利润（机会成本）＋0.33日元＋手续费”。利润，是批发电力市场（买卖电力本身的市场）的电价与燃料等成本之差，而不是电价本身。燃料上涨时，电价和成本会一起上涨。所以，差额变化不大。2026年4月到11月，电价按每1kWh计，从14.8日元涨到29.2日元。即便如此，在最快的待命（一次调频）中被买入的火电报价的价格，仍在2.15〜3.10日元。",
+   "q": "为什么即使批发电力市场的电价上涨，火电报价的价格仍在2〜3日元？"
   },
   {
-   "a": "西（中部〜九州）在2026年6月一次调频的报价增加，超过了采购量（报价÷采购量从0.91升到1.28）。东（东北・东京）是在10月1日采购量减少后超过的（从0.86升到1.45）。超过之前，座位的价格一直在上限价格的8成左右；超过之后，先出现不中标的报价，接着价格下降。",
-   "q": "座位的价格，为什么西先下降？"
+   "a": "面向蓄电池的类别，是最快的待命（一次调频）中，储能大多会报价的类别。西（中部至九州）在2026年6月，一次调频的报价增加，超过了购买量。把购买量当作1，报价从0.91变为1.28。东（东北・东京）在10月1日购买量减少，报价超过了购买量。把购买量当作1，报价从0.86变为1.45。超过之前，面向蓄电池的类别的价格，一直在价格上限的8成左右。超过之后，先出现了没被买入的报价。接着，价格下降。",
+   "q": "面向蓄电池的类别（一次调频的离线类别）的价格，为什么西先下降？"
   }
  ],
  "zh-column-balancing-stats-connections.html": [
   {
-   "a": "在2026年3月的1次例子中，变化了。柏崎刈羽核电站的6号机组（1,356MW）于3月14日停运，第二天，东北与东京的一次调频采购量合计减少了144MW（东北 −32MW，东京 −112MW）。这是因为一次调频的采购量中，包含应对最大一台发电机突然停机的备量，在这1台停运期间，要防备的对象变小。多数储能进入的座位（一次调频的离线类别）数，保持161.7MW没有变动。",
-   "q": "核电站停运后，辅助服务市场的采购量会变化吗？"
+   "q": "核电站停运后，输配电企业在辅助服务市场的购买量会变化吗？",
+   "a": "在2026年3月的1次例子中，变化了。柏崎刈羽核电站的6号机组（1,356MW），于3月14日停运。第二天，东北与东京一次调频的购买量，合计减少了144MW（东北 −32MW，东京 −112MW）。一次调频的购买量中，含有为最大的一台发电机突然停机时做的准备。这是因为在那一台停运期间，要防备的对象变小。面向蓄电池的类别（一次调频的离线类别）的大小，保持161.7MW没有变动。"
   },
   {
-   "a": "路径有2条。1条是经由规则的路径：三次备用②白天的采购量，与晴天相比，阴天约多4成（+40〜+44%），雨天约少1成（−11〜−15%）（2024年7月〜2026年8月）。另1条是经由批发电价的路径：炎热的日子，批发电价上涨，火电・抽水蓄能的报价上升。天气传到储能报价的形态，还没有找到（能够核实的是2026年4〜8月）。",
-   "q": "天气与辅助服务市场的价格和采购量有关系吗？"
+   "q": "天气与辅助服务市场的价格和购买量有关系吗？",
+   "a": "关联的路径有2条。1条经由输配电企业的规则。三次备用②白天的购买量，与晴天相比，阴天多约4成（+40〜+44%），雨天少约1成（−11〜−15%）。期间为2024年7月〜2026年8月。另1条经由电价。炎热的日子，电价上涨，火电站・抽水蓄能电站报价的价格上升。天气传到储能报价的形态，还没有找到。能够核实的，是2026年4〜8月。"
   },
   {
-   "a": "用这段期间的数字，无法与偶然区分开。股市・利率・汇率・原油的每日变化，在二次调频的价格上，小于 0.071〜0.083日元（每1个标准差）的作用，无法分辨。国政选举只有1天，尺度较粗，二次调频①的价格上小于 30.8〜41.5% 的差看不出来。“未传到”并不是说没有作用，而是说比这个幅度更小的作用无法分辨。",
-   "q": "股价与汇率、选举与大型活动，与辅助服务市场的价格有关系吗？"
+   "q": "股价和汇率、选举和大型活动，与辅助服务市场的价格有关系吗？",
+   "a": "用这段期间的数字，无法与偶然区分开。股价・利率・汇率・原油的每日变化，在二次调频的价格上，小于0.071〜0.083日元的影响无法分辨。这是各个数字变动1个标准差时的大小。1个标准差，是平常每天分散程度的一般大小。国政选举只有1天，所以比较的尺度较粗。在二次调频①的价格上，小于30.8〜41.5%的差看不出来。“未传到”，并不是说没有影响，而是说比这个幅度更小的影响无法分辨。"
   }
  ],
  "zh-column-balancing-stats-daily.html": [
   {
-   "a": "涨还是跌，几乎读不出来。价格水平容易落在前一天附近，但“与前一天相同”这一预测准确的，是因规则变更出现台阶的时期（2026年9月18日〜11月27日），没有台阶的7〜8月并不准。大幅变动的，是采购量与上限价格规则改变的日子。",
-   "q": "能预测辅助服务市场第二天的价格吗？"
+   "q": "辅助服务市场的价格，能预测明天吗？",
+   "a": "会涨还是会跌，几乎读不出来。我们发现，价格的高低容易落在前一天附近。但是，“明天也与今天价格相同”这样的预测比较准的，是2026年9月18日〜11月27日。这段时期，有规则改变、价格一下子大幅变动的日子。没有这种日子的7〜8月，就不准。大幅变动的，是购买量或价格上限的规则改变的日子。"
   },
   {
-   "a": "影响方式因产品而不同。三次备用②的采购量随天空状况变化，在太阳能出力中等的日子采购最多。炎热经由批发电价，影响火电・抽水蓄能的报价。天气影响储能报价的形态，在2026年4〜8月没有找到。同一个月内每天的涨跌中，天气通过批发电价与需求猜中的部分为5〜8%。",
-   "q": "天气会影响辅助服务市场的价格吗？"
+   "q": "天气会影响辅助服务市场的价格吗？",
+   "a": "影响方式因待命的种类而不同。三次备用②的购买量随天空状况变化，在太阳能出力中等的日子买得最多。炎热的日子，经由电价（批发电力市场的价格），火电・抽水蓄能电站报价的价格上升。天气影响储能报价价格的形态，在2026年4〜8月没有找到。同一个月内每天价格的涨跌中，能用天气说明的为 5〜8%。"
   },
   {
-   "a": "过去的例子中，都在开始前4天〜约2个月（69天）就出现在公开资料里。上限价格10日元（2026年9月1日）在49天前提出方案，东日本一次调频公式的重新审定（10月1日）在62天前决定，关西采购量的增加（11月4日起）在36天前用图预告。出现的地方有：广域机构的小委员会、政府的工作部会、监视等委员会的专门会议、交易所的通知、输配电企业的通知。",
-   "q": "采购量与上限价格的变更，能提前多久知道？"
+   "q": "购买量和价格上限的变更，能提前多久知道？",
+   "a": "过去的例子中，在开始前4天〜约2个月（69天），就出现在公开资料里。价格上限10日元（自2026年9月1日起），在49天前提出了方案。东日本一次调频必要量决定方法的修订（自10月1日起），在62天前决定。关西购买量的增加（自11月4日起），在36天前用图预告。出现的地方有5个：广域机构的小委员会、政府的工作部会、电力・燃气交易监视等委员会的专门会议、交易所的通知、输配电企业的通知。"
   }
  ],
  "zh-column-balancing-stats-quantity.html": [
   {
-   "a": "市场采购量＝“所需量的表 − 在市场之外确保的部分”。所需量由应对电力波动的公式决定，交易所以“调整力必要量”为名，每次公布半年的量。再从中扣除抽水蓄能随意合同等在市场之外确保的部分。2026年3月14日起，除三次备用②外的所有产品，应对日常波动的部分在市场里只买到1个波动幅度（1σ），超出的部分在市场之外确保（一次调频中，应对最大一台发电机停机的备量，现在仍在市场里买）。价格不在这个公式里。",
-   "q": "辅助服务市场的采购量（募集量）是怎样决定的？"
+   "a": "市场上的购买量，是“必要量 − 在市场之外确保的部分”。必要量由应对电力波动的公式决定。交易所以“调整力必要量”为名，每次公布半年的量。再从中扣除在市场之外确保的部分，例如输配电企业通过合同确保的抽水蓄能电站的部分。2026年3月14日起，为应对日常波动而在市场上购买的量，只到“应对平常偏差的量”为止。除三次备用②以外，所有待命的种类都一样。超出的部分，在市场之外确保。一次调频中，应对最大一台发电机停机的备量，现在仍在市场上买。价格不在这个公式里。",
+   "q": "在辅助服务市场，输配电企业的购买量（募集量）是怎样决定的？"
   },
   {
-   "a": "不会。即使是电力余裕小的时段（后天的广域备用率低于10%），市场采购量也不会增加。按规则，增加的部分靠未进入市场的电厂余力来确保。三次备用②则相反，在这样的时段表会换掉，采购量减少约6成（2026年3月14日〜8月为 −61%）。",
-   "q": "电力余裕小的日子，市场会多买吗？"
+   "a": "不会。即使是电力余裕小的30分钟，市场上的购买量也不会增加。电力余裕，是相对于用电量，发电还有多少余力。这里指电力广域运营推进机构公布的后天的预测（广域备用率）低于10%的30分钟。按规则，增加的部分靠没有进入市场的电厂余力来确保。三次备用②则相反。在这样的30分钟，必要量会换成较小的值，购买量减少了约6成（2026年3月14日〜8月为 −61%）。",
+   "q": "电力余裕小的日子，市场上会多买吗？"
   },
   {
-   "a": "2026年11月（截至27日）座位已满的时段比例，中部96%・东京81%・九州56%・东北10%，关西・中国地区・北陆・四国・北海道为0%。这是统计位于该分区的座位电源中标量达到“座位数 − 1MW”以上的30分钟所得的值（本公司汇总电力供需调整力交易所的交易结果）。",
-   "q": "一次调频离线类别（座位）在哪些分区被填满？"
+   "a": "2026年11月（截至27日），该类别已满的时间比例，中部为96%，东京为81%。九州为56%，东北为10%。关西・中国地区・北陆・四国・北海道为0%。统计的是：位于该分区的储能等在该类别中被买入的量，达到类别大小减去1MW以上的30分钟。由本公司汇总电力供需调整力交易所的交易结果得出。",
+   "q": "面向蓄电池的类别（一次调频的离线类别），在哪些分区已满？"
   }
  ],
  "zh-column-balancing-stats.html": [
   {
-   "a": "由卖方提交的报价的价格决定。中标的报价，各自按自己报出的价格结算（报价高于上限时，支付时改为上限价格）。买方的输配电企业只决定量，不定价格。这个量由所需量的表与签约抽水蓄能等规则决定，报价的量则随分区内的发电厂能否拿出来做待命、是否拿出来而变动。收入是“中标报价的价格 × 中标比例”。",
+   "a": "由卖方在报价时定的价格决定。辅助服务市场，是输配电企业购买发电厂和储能的“待命”的场所。输配电企业从低价的报价开始依次购买。被买入的报价，按卖方定的价格原样支付。不过，高于价格上限的价格，在支付时会改为上限的价格。买方的输配电企业只决定购买量，不定价格。购买量由必要量，以及以合同确保的抽水蓄能电站等规则决定。报价的量，随位于该分区的发电厂能否转去待命、是否转去待命而变动。储能电站收到的金额是“被买入的报价的价格 × 报价中被买入的比例”。",
    "q": "辅助服务市场的价格，由什么决定？"
   },
   {
-   "a": "市场报告中的分区价格，是位于该分区的电源的报价中标的价格，排列随月份而变。2026年11月（3日〜30日）的一次调频，排列是北陆最高、四国最低。北陆1个时段只有1〜2笔报价中标，其定价直接成了价格。四国定价低的大额报价较多，剩余的报价被其他分区的输配电企业买走。东京进入座位的报价增加，达到座位数的1.5倍（在全国，在座位中标的报价全部是储能），看来报价之间的定价下降了。从2026年3月14日起整体来看，北陆的一次调频是从低往高数的第2位。9个分区的原因，写在“各分区价格的原因”里。",
+   "a": "市场报告中的分区价格，是该分区的卖方收到的价格。价格高的分区与低的分区的排列，随月份而变。2026年11月（3日〜30日）的一次调频，排列是北陆最高、四国最低。一次调频是最快的待命。北陆每30分钟只有1〜2笔报价被买入，其价格直接成为北陆的价格。四国定价低的大额报价较多，剩余的报价被其他分区的输配电企业买入。东京面向蓄电池的类别的报价增加，达到类别大小的1.5倍。据推测，报价之间相互竞争，所定的价格就降低了。从全国来看，在面向蓄电池的类别中被买入的报价，全部是储能。从2026年3月14日起的整个期间来看，北陆的一次调频是从低往高数的第2位。9个分区的原因，写在“各分区价格的原因”里。",
    "q": "为什么北陆价格高，而四国和东京价格低？"
   },
   {
-   "a": "因为采购量，是从所需量的表中，减去在市场之外确保的部分（签约抽水蓄能等）后决定的。签约抽水蓄能停运・恢复的日子，以及表更替的日子，采购量也会阶梯式变化。三次备用②还会因前一天的太阳能预测（阴天较多）与电力余裕（后天的广域备用率低于10%的时段，约少6成）而变动。并不存在“便宜就多买”这回事。",
-   "q": "采购量（募集量）为什么每天不同？"
+   "a": "因为购买量，是从必要量中减去在市场之外确保的部分后决定的。必要量，是输配电企业事先决定的“需要这么多待命”的量。在市场之外确保的部分之一，是以合同确保的抽水蓄能电站。这些抽水蓄能电站停运・恢复的日子，以及必要量变更的日子，购买量也会一下子变化。三次备用②的购买量，还会因另外2件事而变动。一是前一天发布的太阳能发电预测，阴天会变多。二是电力余裕（广域备用率），预计后天的余裕低于10%的时段，约少6成。并不存在“价格便宜就多买”这回事。",
+   "q": "输配电企业的购买量（募集量）为什么每天不同？"
   },
   {
-   "a": "是与3件事同一时期下降的。①一次调频的上限价格，从19.51日元降到15日元，再降到10日元。②西（中部〜九州）在2026年6月一次调频的报价增加。③东（东北・东京）在10月采购量减少。看来是在②与③之后，价格才开始下降。哪个起了多大作用，分不清楚。座位的全国平均，从2026年2月的18.14日元×94%，变为10月的2.69日元×65%。",
-   "q": "储能的座位（一次调频离线类别）的价格，为什么在2026年下降了？"
+   "a": "是与3件事在同一时期下降的。①一次调频的价格上限下调了2次：先从19.51日元降到15日元，再降到10日元。②西部（中部到九州）在2026年6月，一次调频的报价增加了。③东部（东北・东京）在10月，输配电企业的购买量减少了。据推测，是在②与③之后，价格开始下降。哪一项起了多大作用，分不清楚。面向蓄电池的类别的全国平均，2026年2月价格为18.14日元，被买入的比例为94%；10月价格为2.69日元，被买入的比例为65%。",
+   "q": "面向蓄电池的类别（一次调频的离线类别）的价格，为什么在2026年下降了？"
   },
   {
-   "a": "本页是对过去已发生之事及其机制的说明，没有写今后的价格。每天的价格容易落在前一天附近，但涨还是跌，几乎读不出来。能事先知道的，是采购量与上限价格的规则改变的日子。每天早上的页面与月报中，只刊登幅度在过去检验中命中的范围内的展望值与幅度，并附上理由。",
+   "a": "本页是对过去已发生之事及其机制的说明，没有写今后的价格。每天的价格，有容易接近前一天价格的倾向，但涨还是跌，几乎读不出来。能事先知道的，是购买量和价格上限的规则改变的日子。每天早上的页面与月报中，刊登了展望的数值与幅度，并附上原因。刊登的只是过去检验中幅度命中的范围。",
    "q": "辅助服务市场今后的价格，能预知吗？"
   },
   {
-   "a": "不能原样成立。我们把海外研究与公开资料中弄清的11个模式，拿到日本的公开数据（2024年4月〜2026年11月27日）上核实，没有一个模式原样成立，判定为：命中2（都是根据日本的规则与资料提出的预测）・部分命中5・未命中3・无法检验1。日本的做法是，中标的报价按自己的价格结算，大型发电厂的报价价格有参考规则，买方是输配电企业，市场之外也有筹措的途径。因此本系列从日本的规则与公开数据出发重新清点。",
+   "a": "不能原样成立。海外的研究与公开资料里，写有“出现这种情况，就会这样”的经验规律。本公司用日本的公开数据（2024年4月〜2026年11月27日），核实了其中11条。原样成立的，一条也没有。命中的有2条，都是根据日本的规则与资料提出的预测。部分命中的有5条。未命中的有3条，无法检验的有1条。日本的市场，有与海外不同的地方：被买入的报价，按卖方定的价格原样支付；大型卖方的价格有参考标准；买方是输配电企业；输配电企业在市场之外也能确保待命。因此，本系列从日本的规则与公开数据出发，重新清点。",
    "q": "海外研究中已经弄清的事，在日本的辅助服务市场也成立吗？"
   }
  ],

@@ -67,7 +67,7 @@
  "column-balancing-stats-quantity.html": [
   "送配電会社が市場で買う量は、「必要量 − 市場の外で確保するぶん」で決まります。値段は、この式に入っていません。市場の外で確保するぶんの例は、送配電会社が契約で確保している揚水発電所です。2026年3月14日から、ふだんのゆれへの備えで市場で買うのは、「ふだんの外れに備える量」までになりました。三次調整力②を除く、全ての待機の種類で同じです。",
   "蓄電池向けの枠は、いちばん速い待機（一次調整力）のうち、蓄電池の多くが申し込む枠です。枠の大きさは、管区ごとに決まっています。2026年11月に、枠が埋まっていた時間の割合は、東京が81%、中部が96%でした。関西と中国は、0%でした。",
-  "2026年11月、西（中部から九州）で、送配電会社が買う量が増えました。この時、枠が空いていた関西では、枠の値段（1kW・30分あたり）が6.80円に戻りました。枠が埋まっていた中部は、1.87円のままでした。"
+  "2026年11月、西（中部から九州）で、送配電会社が買う量が増えました。この時、枠が空いていた関西では、枠の値段（1kW・30分あたり）が6.80円に戻りました。枠が埋まっていた中部は、1.87円で、上がりませんでした。"
  ],
  "column-balancing-stats.html": [
   "需給調整市場は、発電所や蓄電池の「待機」を、送配電会社が買う場です。待機は、頼まれたらすぐ出力を変えられる状態で、待っていることです。蓄電所が受け取る額は「買われた申し込みの値段 × 申し込んだうち買われた割合」で決まります。値段は、売り手が自分で付けた値段そのままです。「申し込みが、買う量の何倍あるか」という数字は、値段を決める理由ではありません。後から付いてくる結果です。",
@@ -385,39 +385,39 @@
   "In Kyushu the price fell to ¥4.9 in August with the cap still at ¥15, and in areas where bidding has grown the price has begun to be set by bids rather than by the cap."
  ],
  "en/column-balancing-stats-abroad.html": [
-  "We tested 11 patterns found in overseas research and published papers against Japan's published data (April 2024 to 27 November 2026). There was no case in which an overseas pattern held in Japan as it is.",
-  "The verdicts: 2 held (both Japan-side predictions), 5 partly, 3 did not hold, 1 could not be tested. Comparing only within periods with the same price cap, in the period when the cap was ¥15, in four patterns the direction of the forces at work was the same as abroad. The size does not match.",
-  "Japan pays each accepted bid at its own price, large bidders' bid prices have a guide, and the buyers are the grid companies, who also have ways to secure standby outside the market. Overseas examples cannot be applied to Japan as they are."
+  "Overseas research and published documents describe rules of thumb of the form “when this happens, that follows”. We checked 11 of them against Japan's published data (April 2024 to 27 November 2026). None of them held as they are.",
+  "Of the 11, two held. Neither was something the overseas research said; both were predictions made from Japan's rules and documents. Five partly held, three did not hold, and one could not be tested. The price cap was lowered twice in this period. Comparing only within the period when the cap was ¥15, four rules of thumb showed the same direction of price movement as abroad (up or down). But the size of the movement did not match.",
+  "Japan's market differs from those abroad. Each offer that is bought is paid the price its provider set, as it is. A government guideline gives a guide for the prices that large providers set. The buyers, the grid companies, can also secure standby through contracts outside the market. So overseas examples cannot be applied to Japan as they are (our reading)."
  ],
  "en/column-balancing-stats-areas.html": [
-  "Price differences between areas arise at 3 stages: the volume sought (the requirement table, minus pumped storage under contract), the bids (the power sources in that area, competition with the wholesale market, and outages), and the price (the product rules and interconnector capacity).",
-  "An area's price in the market reports is the price at which bids from power sources in that area were accepted. For Primary Reserve in Hokuriku on 3–30 November 2026, there were about 2 bids per slot, and their prices came through as they were. In Shikoku, about 60% of the accepted bids were bought by grid companies in other areas.",
-  "The order changes from month to month. Over the whole period from 14 March 2026, Hokuriku's Primary Reserve was on the cheap side. Why only Kyushu's bids are close to the price cap, why Tohoku's bids are priced on the high side, and other points are still unknown."
+  "Prices in the balancing market differ by area for 3 reasons. The first is the volume the grid company buys. The second is the offers from providers: how much they offer, and at what price. The third is whether cheap offers from other areas can also be bought.",
+  "The area price in our market reports shows the price at which offers from that area were bought. We look at the fastest type of standby (Primary Reserve) on 3–30 November 2026. Hokuriku had the highest price. It had only about 2 offers per 30-minute period, so the prices its providers set came through as they were. Shikoku had the lowest price. About 60% of its offers that were bought were bought by grid companies in other areas.",
+  "Which area is high changes from month to month. Hokuriku's Primary Reserve was high in November. But over the whole period from 14 March 2026, it was on the cheap side. Why only Kyushu's offers come close to the price cap is still not known. The same goes for why providers in Tohoku set prices on the high side, and for a few other points."
  ],
  "en/column-balancing-stats-bids.html": [
-  "There are two kinds of bidders. For large thermal plants, the guide price of a bid is “the profit it could have made selling wholesale + ¥0.33 + fees”, and thermal bids for Primary Reserve stayed at ¥1.9–3.3.",
-  "The price cap for Primary Reserve, Secondary Reserve 1 and the combined product came down from ¥19.51 to ¥15 (14 March 2026) and ¥10 (1 September), and the battery price in the seats went from ¥12.25 in April to ¥2.69 in October.",
-  "While Primary bids in the region were below the volume sought, the seat price stayed at around 80% of the price cap; it fell after bids came to exceed the volume sought, in the West in June and in the East in October."
+  "The balancing market is where the grid companies buy “standby” from power plants and batteries. Standby means waiting, ready to change output as soon as asked. Providers make an offer: “we will stand by for this much, at this price”. There are two kinds of providers: large thermal and pumped-storage plants, and batteries. Offers from large thermal plants have a guide price: “the profit it could have made by selling electricity + ¥0.33 + fees”. In the fastest standby (Primary Reserve), the price of thermal offers that were bought stayed at ¥1.9–3.3 from October 2025 to November 2026.",
+  "The price cap is the rule that no price above it is paid. It is set for each type of standby. For three types, Primary Reserve, Secondary Reserve 1 and the combined product, the cap came down twice. On 14 March 2026, it went from ¥19.51 to ¥15. On 1 September, it went to ¥10. Most batteries make their offers in the “battery category”, a part of Primary Reserve. The price of batteries bought in this category was ¥12.25 in April. In October, it was ¥2.69.",
+  "While offers for Primary Reserve were less than the volume bought, the price in the battery category stayed at around 80% of the price cap. It fell after offers came to exceed the volume bought. This happened in the West (Chubu to Kyushu) in June 2026, and in the East (Tohoku and Tokyo) in October."
  ],
  "en/column-balancing-stats-connections.html": [
-  "Distant things (things outside the market) reached the standby market by 3 paths: for the volume sought, through the buying-side rules; for the price, through the wholesale price; for the volume of bids, through the volume bidders can offer (published data, April 2024 to 27 November 2026).",
-  "The day after Kashiwazaki-Kariwa Unit 6 went offline, the Primary Reserve volume sought in Tohoku and Tokyo fell by 144 MW in total (a single case). In slots where the power supply margin is small, the volume sought for Tertiary Reserve 2 fell by about 60% (−61% from 14 March to August 2026). Both are as the rules say.",
-  "Wind, stocks, exchange rates, elections, the Expo and the Olympics could not be told apart from chance. No distant thing has been found to reach battery bids (April–August 2026). “Not detected” does not mean there is no effect."
+  "Distant events outside the market had an effect on the balancing market in 3 ways. The first runs through the rules that set how much the grid companies buy. The second runs through the electricity price and affects the price of standby. The third runs through the volume providers can offer (published data, April 2024 to 27 November 2026).",
+  "Unit 6 of the Kashiwazaki-Kariwa Nuclear Power Station stopped. The next day, in Tohoku and Tokyo, the volume bought of the fastest standby (Primary Reserve) fell by 144 MW in total (a single case). In periods when spare electricity supply (spare generating capacity) is small, the volume bought of Tertiary Reserve 2 fell by about 60% (−61% from 14 March to August 2026). Both are as the grid companies' rules say.",
+  "Wind, stocks, exchange rates, elections, the Expo and the Olympics could not be told apart from chance. No distant event has been found to affect battery offers (checked only for April–August 2026). “Effect not shown” does not mean there is no effect."
  ],
  "en/column-balancing-stats-daily.html": [
-  "Battery bids carried over from the previous day, and the price level tended to land near the previous day's. Whether it would rise or fall could hardly be read.",
-  "On weekends and public holidays, wholesale prices and thermal and pumped-hydro bids fall, while battery bids hardly change by weekday. The weather reached the volume sought for Tertiary Reserve 2 and thermal and pumped-hydro bids.",
-  "The big steps appeared in public papers 4 days to about 2 months before they took effect; read the outlook in our market reports as a range, built on the most recent level."
+  "The price of battery offers carried over from the previous day. We found that the price level tends to land near the previous day's. But whether it will rise or fall can hardly be read.",
+  "On Saturdays, Sundays and public holidays, the price on the wholesale power market (where electricity itself is bought and sold) fell, and so did the price of thermal and pumped-storage plants' offers. The price of battery offers hardly changes by weekday. The weather affected the volume bought for Tertiary Reserve 2 and the price of thermal and pumped-storage plants' offers.",
+  "Rule changes that move prices a lot at once appeared in public papers 4 days to about 2 months before they began. The outlook in our market reports is built on the current price level. Read it as a range, not a point."
  ],
  "en/column-balancing-stats-quantity.html": [
-  "The volume sought is “the required-volume table − what is secured outside the market”; from 14 March 2026, for every product except Tertiary Reserve 2, the cover against ordinary fluctuations is bought in the market only up to one width of the fluctuation (1σ).",
-  "The number of seats (the offline category of Primary Reserve) is set area by area; in November 2026 seats were full in 81% of slots in Tokyo and 96% in Chubu, and 0% in Kansai and Chugoku.",
-  "When the volume sought in the West rose in November 2026, Kansai, where seats were open, went back up to ¥6.80, while Chubu, where they were full, stayed at ¥1.87."
+  "The volume the grid company buys in the market is set by “required volume − what is secured outside the market”. Price is not part of this formula. One example of what is secured outside the market is pumped-storage plants that the grid company has under contract. From 14 March 2026, of the cover for ordinary swings, the market buys only up to “the volume for common swings”. This applies to every type of standby except Tertiary Reserve 2.",
+  "The battery category is the part of the fastest standby (Primary Reserve) where most batteries make their offers. Its size is set area by area. In November 2026, the category was full 81% of the time in Tokyo and 96% in Chubu. In Kansai and Chugoku, it was 0%.",
+  "In November 2026, the volume the grid company buys rose in the West (Chubu to Kyushu). In Kansai, where the category had room, the category price went back up to ¥6.80 (per kW per 30 minutes). In Chubu, where the category was full, it was ¥1.87 and did not go up."
  ],
  "en/column-balancing-stats.html": [
-  "A storage station's income is “the price of accepted bids × the share accepted”. The price is the price each seller put on its own bid, and the bid ratio (bids ÷ volume sought) is a result.",
-  "The volume sought moves with rules and events (pumped hydro contracts and stoppages, the required-volume table, the weather, the power supply margin), and the bids move with whether the area's power plants can offer standby, and whether they do. Prices differ by area because of these two, and because of whether the grid company can buy cheap bids from other areas.",
-  "The big moves come on the days of rule changes, which are published in advance. Day-to-day rises and falls are hard to predict, so the outlook shows only ranges that have been right in past tests. When 11 patterns from overseas research and published papers were tested against Japan's published data, none held as it is."
+  "The balancing market is where grid companies buy the “standby” of power plants and batteries. Standby means waiting, ready to change output as soon as asked. What a storage station receives is set by “the price of offers that were bought × the share of the offered volume that was bought”. The price is exactly the price each provider set itself. The figure for how many times more offers there are than the volume the grid company buys is not a reason that sets the price. It is a result that comes afterwards.",
+  "The volume the grid company buys moves with rules and events, not with price. For example, when a plant the grid company holds by contract outside the market (a pumped-storage plant) stops, the grid company buys that much more in the market. Changes to the required volume, the weather and the power supply margin also move it. Providers' offers move with whether the power plants in that region can turn to standby, and whether they do. Prices differ by region (area), because the volume the grid company buys and the offers differ by area. Whether the grid company can buy cheap offers from other areas also matters.",
+  "Prices make big moves on the days rules change. Those days are made public in advance. Day-to-day rises and falls are hard to predict. So our outlook shows only the ranges that held when we tested them on the past. We tested 11 rules of thumb from overseas research against Japan's published data. None of them applied as they were."
  ],
  "en/column-bess-insurance.html": [
   "Solar's \"movables + business interruption\" package does not carry over: movables comprehensive policies explicitly exclude generation facilities of 500kW or more.",
@@ -680,39 +680,39 @@
   "九州在上限仍为15日元的情况下8月降到4.9日元，从投标增加的分区开始，价格已不再由上限、而是由投标来决定。"
  ],
  "zh-column-balancing-stats-abroad.html": [
-  "把海外研究与公开资料中已知的11个模式，拿来与日本的公开数据（2024年4月〜2026年11月27日）对照。海外的模式原样在日本成立的例子，一个也没有。",
-  "判定为命中2（都是日本侧的预测）・部分命中5・未命中3・无法检验1。只在上限价格相同的期间内比较，在上限为15日元的期间，有4个模式中起作用的力的方向与海外相同。大小并不吻合。",
-  "日本对中标的报价按各自的价格支付，大型卖方的报价有参考值，买方是输配电企业，在市场之外也有确保的途径。不能把海外的例子原样套用到日本。"
+  "海外的研究与公开资料中，写有“出现这种情况，就会这样”的经验规律。本公司选出其中11条，用日本的公开数据（2024年4月〜2026年11月27日）逐一验证。没有一条经验规律原样适用。",
+  "11条中，命中的有2条。这2条都不是海外研究所说的内容，而是根据日本的规则与资料提出的预测。部分命中的有5条，未命中的有3条，无法检验的有1条。价格上限在这一期间下调了2次。只在上限为15日元的期间内比较，有4条经验规律中，价格变动的方向（上涨还是下降）与海外相同。但是，变动的幅度并不吻合。",
+  "日本的市场有与海外不同的地方。被买入的报价，按卖方所报的价格原样支付。大型卖方的报价价格，在国家的指南中有参考值。买方输配电企业，也可以通过市场之外的合同确保待命。因此，不能把海外的例子原样套用到日本（本公司的解读）。"
  ],
  "zh-column-balancing-stats-areas.html": [
-  "分区价格的差异，产生于3个环节。采购量（所需量的表，以及签约抽水蓄能的扣除）、卖方报价（该分区内的电源，以及与批发市场的争夺・停运）、价格（产品的规则与联络线的额度）。",
-  "市场报告中的分区价格，是位于该分区的电源的报价中标的价格。2026年11月3日〜30日北陆的一次调频，每个时段的报价只有2笔左右，其定价直接成了价格。四国中标的报价，约6成被其他分区的输配电企业买走。",
-  "排列随月份而变。北陆的一次调频，从2026年3月14日起整体来看处于便宜的一侧。只有九州的报价接近上限价格的原因、东北的报价定价偏高的原因等，目前还不清楚。"
+  "辅助服务市场的价格因分区而不同，原因有3个。第1个，是输配电企业的购买量。第2个，是卖方报价（投标）的量与价格。第3个，是能否也买入其他分区的低价报价。",
+  "本公司市场报告中的分区价格，表示该分区卖方的报价以多少钱被买入。这里看2026年11月3日〜30日最快的待命（一次调频）。价格最高的北陆，每30分钟只有2笔左右的报价，卖方定的价格直接成了价格。价格最低的四国，被买入的报价中约6成，是由其他分区的输配电企业买入的。",
+  "哪个分区价格高，随月份而变。11月价格高的北陆一次调频，从2026年3月14日起的整个期间来看，也处于便宜的一侧。只有九州的报价接近价格上限的原因，目前还不清楚。东北卖方的价格偏高的原因等，也一样。"
  ],
  "zh-column-balancing-stats-bids.html": [
-  "卖方有2种。大型火电的报价参考为“在批发市场本可赚到的利润＋0.33日元＋手续费”。一次调频的火电报价一直在1.9〜3.3日元。",
-  "一次调频・二次调频①・复合产品的上限价格从19.51日元降到15日元（2026年3月14日）、10日元（9月1日），座位中储能的价格从4月的12.25日元变为10月的2.69日元。",
-  "在采购范围内的一次调频报价少于采购量期间，座位的价格一直在上限价格的8成左右；西在6月、东在10月报价超过采购量之后才下降。"
+  "辅助服务市场，是输配电企业购买发电厂和储能的“待命”的场所。待命，是指处于一接到指令就能马上改变出力的状态，并在等待。卖方提交“以这个价格，待命这么多”的报价。卖方有2种：大型发电企业的火电・抽水蓄能电站，以及储能。大型发电企业的火电的报价，有一个价格的参考：“卖电本可赚到的利润＋0.33日元＋手续费”。在最快的待命（一次调频）中被买入的火电报价的价格，从2025年10月到2026年11月，一直在1.9〜3.3日元。",
+  "价格上限，是“不会支付高于这个价格的金额”的规则，按待命的种类分别规定。一次调频・二次调频①・复合产品这3个种类的上限，下调了2次。2026年3月14日，从19.51日元降到15日元。9月1日，降到10日元。储能大多向一次调频中的“面向蓄电池的类别”报价。在这个类别中被买入的储能的价格，4月为12.25日元。10月，变为2.69日元。",
+  "在一次调频的报价少于购买量期间，面向蓄电池的类别的价格，一直在价格上限的8成左右。价格下降，是在报价超过购买量之后。西（中部至九州）在2026年6月超过，东（东北・东京）在10月超过。"
  ],
  "zh-column-balancing-stats-connections.html": [
-  "远处的事物传到待命市场的路径，有3条。传到采购量的，是经由买方规则的路径；传到价格的，是经由批发电价的路径；传到报价量的，是经由卖方能提供的量的路径（2024年4月〜2026年11月27日的公开数据）。",
-  "柏崎刈羽6号机组停运的第二天，东北与东京的一次调频采购量合计减少了144MW（只有1次的例子）。在电力余裕小的时段，三次备用②的采购量减少了约6成（2026年3月14日〜8月为−61%）。两者都与规则相符。",
-  "风・股市・汇率・选举・世博会・奥运会，无法与偶然区分开。传到储能报价的远处的事物，还没有找到（2026年4〜8月）。“未传到”并不是说没有作用。"
+  "市场之外远处的事物传到辅助服务市场的路径，有3条。第1条，经由决定输配电企业购买量的规则。第2条，经由电价，传到待命的价格。第3条，经由卖方能提供的量（2024年4月〜2026年11月27日的公开数据）。",
+  "柏崎刈羽核电站6号机组停运了。第二天，东北与东京最快的待命（一次调频）的购买量，合计减少了144MW（只有1次的例子）。在电力余裕（发电的余力）小的时间，三次备用②的购买量减少了约6成（2026年3月14日〜8月为−61%）。两者都与输配电企业的规则相符。",
+  "风・股市・汇率・选举・世博会・奥运会，无法与偶然区分开。传到储能报价的远处的事物，还没有找到（能够核实的，是2026年4〜8月）。“未传到”，并不是说没有影响。"
  ],
  "zh-column-balancing-stats-daily.html": [
-  "储能的报价会延续前一天，价格水平容易落在前一天附近。涨还是跌，几乎无法预判。",
-  "周六日・节假日，批发电价与火电・抽水蓄能的报价下降，储能的报价几乎不随星期变化。天气影响到的，是三次备用②的采购量，以及火电・抽水蓄能的报价。",
-  "大的台阶，在开始前4天〜约2个月就出现在公开资料里。市场报告的展望，以最近的水平为基础，按区间来读。"
+  "储能报价的价格，带着前一天的影响。价格的高低，容易落在前一天附近。但是，会涨还是会跌，几乎读不出来。",
+  "周六、周日和节假日，批发电力市场（买卖电力本身的市场）的价格，以及火电・抽水蓄能电站报价的价格下降了。储能报价的价格，几乎不随星期变化。天气影响到的，是三次备用②的购买量，以及火电・抽水蓄能电站报价的价格。",
+  "让价格一下子大幅变动的规则变化，在开始前4天〜约2个月，就出现在公开资料里。市场报告的展望，以现在的价格高低为基础。不要按一个点来读，而要按区间来读。"
  ],
  "zh-column-balancing-stats-quantity.html": [
-  "采购量由“所需量的表 − 在市场之外确保的部分”决定。2026年3月14日起，除三次备用②外的所有产品，应对日常波动的部分在市场里只买到1个波动幅度（1σ）。",
-  "座位（一次调频离线类别）数按分区决定。2026年11月座位已满的时段，东京81%・中部96%，关西・中国地区为0%。",
-  "2026年11月西的采购量增加时，座位有空的关西回升到6.80日元，座位已满的中部仍为1.87日元。"
+  "输配电企业在市场上的购买量，由“必要量 − 在市场之外确保的部分”决定。价格不在这个公式里。在市场之外确保的部分，例如输配电企业通过合同确保的抽水蓄能电站。2026年3月14日起，为应对日常波动而在市场上购买的量，只到“应对平常偏差的量”为止。除三次备用②以外，所有待命的种类都一样。",
+  "面向蓄电池的类别，是最快的待命（一次调频）中，许多储能报价的类别。该类别的大小，按分区决定。2026年11月，该类别已满的时间比例，东京为81%，中部为96%。关西和中国地区为0%。",
+  "2026年11月，西（中部至九州）的输配电企业的购买量增加了。这时，该类别有空余的关西，该类别的价格（每1kW・每30分钟）回升到6.80日元。该类别已满的中部，为1.87日元，没有上涨。"
  ],
  "zh-column-balancing-stats.html": [
-  "储能电站的收入，是“中标报价的价格 × 中标比例”。价格是卖方自己给报价定的价格；倍率（卖方报价 ÷ 采购量）是结果。",
-  "采购量随规则与事件（抽水蓄能的合同与停运・所需量的表・天气・电力余裕）而动；卖方报价随该分区的发电厂能否拿出来做待命、是否拿出来而动。分区之间的价格差，产生于这两点，以及输配电企业能否买到其他分区的低价报价。",
-  "大幅变动，发生在会事先公开的规则改变的日子。每天的涨跌难以预判，所以展望只给出在过去检验中命中的幅度。把海外研究与公开资料中的11个模式拿来与日本的公开数据对照，没有一个模式原样成立。"
+  "辅助服务市场，是输配电企业购买发电厂和储能的“待命”的场所。待命，是指保持在一接到要求就能立刻改变出力的状态，等候着。储能电站收到的金额，由“被买入的报价的价格 × 报价中被买入的比例”决定。价格就是卖方自己定的价格。“报价是购买量的几倍”这个数字，不是决定价格的原因，而是事后才出现的结果。",
+  "输配电企业的购买量，不由价格决定，而随规则与事件而变动。例如，输配电企业在市场之外签约的发电厂（抽水蓄能电站）一停运，在市场上的购买量就会相应增加。必要量的调整、天气、电力余裕，也会让它变动。卖方的报价，随该地区的发电厂能否转去待命、是否转去待命而变动。价格因地区（分区）而不同，因为各分区的购买量与报价不同。输配电企业能否买到其他分区的低价报价，也有影响。",
+  "价格大幅变动，发生在规则改变的日子。这些日子会事先公开。每天的涨跌，很难猜中。所以展望只给出在过去检验中幅度命中的范围。我们用日本的公开数据，核实了海外研究中提到的11条经验规律。原样成立的，一条也没有。"
  ],
  "zh-column-bess-insurance.html": [
   "光伏的\"动产综合＋营业中断\"无法直接套用于储能电站：动产综合保险在各家条款中明文将出力500kW以上的发电站列为对象之外。",
