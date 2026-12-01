@@ -132,8 +132,8 @@ async function page({ w = 1440, h = 900, mobile = false, cards = 'normal' } = {}
 let pass = 0; const fails = [];
 const ok = (name, cond, extra = '') => { if (cond) pass++; else { fails.push(name + ' ' + extra); console.log('FAIL', name, extra); } };
 const STATE = `(() => {
-  const s = document.querySelectorAll('.mks'), b = s[0];
-  const o = { n: s.length, cards: b ? b.querySelectorAll('article.sc').length : 0, ids: b ? [...b.querySelectorAll('article.sc')].map((a) => a.getAttribute('data-id')) : [],
+  const s = document.querySelectorAll('.mks:not(.mks-m)'), b = s[0];   // 底の帯（早い位置の2つ目の帯 .mks-m＝strip-mid は mid で数える・2026-12-01）
+  const o = { n: s.length, mid: document.querySelectorAll('.mks.mks-m[data-placement="strip-mid"]').length, cards: b ? b.querySelectorAll('article.sc').length : 0, ids: b ? [...b.querySelectorAll('article.sc')].map((a) => a.getAttribute('data-id')) : [],
     head: b ? (b.querySelector('.mks-h') || {}).textContent : '', more: b ? !!b.querySelector('.mks-more a[href="https://dealroom.scix.co.jp/"]') : false,
     loaded: !!document.querySelector('script[src="/market-strip.js"]'), slot: document.querySelectorAll('.mks-slot').length,
     price: b ? /[0-9]\\s*(億|万)?円|税抜|税込|指値/.test(b.textContent) : false, placement: b ? b.getAttribute('data-placement') : '',
@@ -170,6 +170,7 @@ for (const url of YES) {
   ok(at + '価格の字が無い・入れ物は data-placement=strip', !s.price && s.placement === 'strip', JSON.stringify(s));
   ok(at + '写真のある物を先に・限定は使わない', REAL || JSON.stringify(s.ids) === JSON.stringify(['TS-4', 'TS-5', 'TS-6', 'TS-7']), JSON.stringify(s.ids));
   ok(at + '案件の帯（買主のリクエストの帯ではない）', s.kind === 'deals' && s.ncards === 0, JSON.stringify(s));
+  ok(at + '早い位置の2つ目の帯は、市場ノートの毎朝の頁と月号にだけ1つ', s.mid === (/^\/research\/(flash|\d{4}-\d{2})$/.test(url) ? 1 : 0), String(s.mid));
   if (url === '/company') ok(at + '「3つの入口」の段のすぐ後・代表メッセージの段の前', s.prev === 'entrances' && s.next === 'message', `${s.prev} / ${s.next}`);
   if (url === '/market-data') {
     const pos = await p.eval(`(() => { const w = document.querySelector('.mks-wrap'), a = w.previousElementSibling, b = w.nextElementSibling; return { prevHero: !!a && a.matches('section.hero'), nextMd: !!b && b.matches('section.md'), firstMd: document.querySelector('section.md') === w, h2: (b && b.querySelector('h2') || {}).textContent || '', top: Math.round(w.getBoundingClientRect().top + scrollY), h: document.documentElement.scrollHeight }; })()`);
@@ -212,6 +213,7 @@ for (const url of YES_EN) {
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
   ok(at + '英語の帯が1つ・カード4枚・英語の見出し・英語の一覧へのリンク', s.n === 1 && s.kind === 'deals' && s.cards === 4 && s.head === 'Battery storage projects on sale now' && s.moreEn && s.moreText === 'See all projects →', JSON.stringify(s));
   ok(at + 'カードの口は ?lang=en だけを読む', JSON.stringify(p.asked) === JSON.stringify(['en']), JSON.stringify(p.asked));
+  ok(at + '早い位置の2つ目の帯は、市場ノートの毎朝の頁と月号にだけ1つ（口は1回だけ読む）', s.mid === (/^\/en\/research\/(flash|\d{4}-\d{2})$/.test(url) ? 1 : 0), String(s.mid));
   ok(at + '帯の中に日本語の字が無い（見出し・カード・絵の説明）', REAL_EN ? true : !s.ja, s.text.slice(0, 300));
   ok(at + '価格の字が無い・入れ物は data-placement=strip', !s.price && !/JPY|¥|price/i.test(s.text) && s.placement === 'strip', s.text.slice(0, 300));
   ok(at + '英語の名前が返らない物・限定の物は使わない（口の並びの頭から）', REAL_EN || JSON.stringify(s.ids) === JSON.stringify(['TE-3', 'TE-4', 'TE-5', 'TE-6']), JSON.stringify(s.ids));
