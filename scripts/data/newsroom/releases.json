@@ -1,7 +1,7 @@
 {
   "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 だけを持ち、本文は持たない。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない。",
   "published": "2026-11-24",
-  "modified": "2026-11-30",
+  "modified": "2026-12-01",
   "releases": [
     {
       "id": "2026-11-24-valuepress-385013",
@@ -90,6 +90,22 @@
       "url": "https://www.value-press.com/pressrelease/385534",
       "title": "蓄電所（系統用蓄電池）の売り案件はいつ動き出すのか　国の審議会が電力網につなぐ決まりを議論する中、予定の決まった117件のうち58件は2027年度に運転開始",
       "page": "/market-data"
+    },
+    {
+      "id": "2026-12-01-prtimes-000000022-000195288",
+      "date": "2026-12-01",
+      "outlet": "prtimes",
+      "url": "https://prtimes.jp/main/html/rd/p/000000022.000195288.html",
+      "title": "蓄電所（系統用蓄電池）の市場ノート12月号を公開　11月に管区ごとに値段が違った訳と、12月に見込まれる7つの出来事を、公表データでまとめました",
+      "page": "/research/2026-12"
+    },
+    {
+      "id": "2026-12-01-valuepress-385648",
+      "date": "2026-12-01",
+      "outlet": "valuepress",
+      "url": "https://www.value-press.com/pressrelease/385648",
+      "title": "蓄電所（系統用蓄電池）の市場ノート 2026年12月号を公開　需給調整市場・卸電気・容量市場の2026年11月の数字",
+      "page": "/research/2026-12"
     }
   ]
 }
