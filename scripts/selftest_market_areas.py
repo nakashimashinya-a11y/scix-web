@@ -63,11 +63,11 @@ latest = months[-1]
 for lang, rel in (("ja", "research/%s/index.html" % latest), ("en", "en/research/%s/index.html" % latest)):
     h = read(rel); secs = sections(h); at = "[%s] " % rel
     titles = [text(re.search(r'<h2 class="md-h">(.*?)</h2>', b, flags=re.S).group(1)) if re.search(r'<h2 class="md-h">', b) else "" for _i, b in secs]
-    why_rx = re.compile(r"^Why prices differed by grid area", re.I) if lang == "en" else re.compile(r"管区ごとに値段が違った訳")
+    why_rx = re.compile(r"^Why prices differed by grid area", re.I) if lang == "en" else re.compile(r"管区ごとに値段が違った(?:訳|理由)")
     out_rx = re.compile(r"^Outlook for this month", re.I) if lang == "en" else re.compile(r"^今月、どうなるか")
     mov_rx = re.compile(r"今月の動き|(?:Three|3) (?:trends|things|moves|movements)", re.I)
     wi = [i for i, t in enumerate(titles) if why_rx.search(t)]; oi = [i for i, t in enumerate(titles) if out_rx.search(t)]; mi = [i for i, t in enumerate(titles) if mov_rx.search(t)]
-    ok(at + "「管区ごとに値段が違った訳」の節が1つ", len(wi) == 1, str(titles))
+    ok(at + "「管区ごとに値段が違った理由」（前の形は「…訳」）の節が1つ", len(wi) == 1, str(titles))
     ok(at + "「今月、どうなるか」の節が1つ", len(oi) == 1, str(titles))
     ok(at + "「今月の動き3つ」の節が1つで、すぐ後も節", len(mi) == 1 and mi[0] + 1 < len(secs), str(titles))
     if len(wi) == 1:
@@ -82,7 +82,7 @@ for lang, rel in (("ja", "research/%s/index.html" % latest), ("en", "en/research
 hj = read("header.js"); ms = read("market-strip.js")
 order = re.search(r"var AREA_LIST = \[(.*?)\];", hj, flags=re.S)
 ok("header.js: 管区の並びが 北海道→九州 の決まった順", bool(order) and re.findall(r"\['([a-z]+)', '([^']+)', '([A-Za-z]+)'\]", order.group(1)) == list(zip(SLUGS, JA, EN)))
-for word in ("'area-row'", "'area-why'", "'strip-mid'", "getElementById('outlook')", "getElementById('grid')", ".fl-why .fl-wl > li.fl-wr[data-area]", "管区ごとに値段が違った訳", "^今月、どうなるか",
+for word in ("'area-row'", "'area-why'", "'strip-mid'", "getElementById('outlook')", "getElementById('grid')", ".fl-why .fl-wl > li.fl-wr[data-area]", "管区ごとに値段が違った(?:訳|理由)", "^今月、どうなるか",
              "Why prices differed by grid area", "Outlook for this month", "/catalog/pref/hokkaido", "/catalog/area/", "data-nosnippet"):
     ok("header.js に %s" % word, word in hj)
 for word in ("strip-mid", "getElementById('outlook')", "今月の動き|(?:Three|3) (?:trends|things|moves|movements)", "data-mks-mid"):
