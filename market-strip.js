@@ -42,6 +42,15 @@
        カードの行き先は英語のトップのカードと同じ /deal?id=…&lang=en。出所の印は英語の頁の印（末尾 -en）。
      ・送信後の頁 /thanks: 案件の帯（売却の相談の送信後は買主のリクエストの帯）。下の帯の前に差す。新しい計測は足さない。
      ・中国語の頁には出さない（カードの口に中国語が無い・英語の帯を中国語の頁に出さない）。買主のリクエストの口は英語を返さないので、英語の頁に買主のリクエストの帯は出さない。
+
+   2026-12-01 市場ノートの頁に、早い位置の2つ目の帯（底の帯は残す）:
+     GA4（日本・2026-11-24〜30）で、毎朝の頁は表示280 → マーケットへ19回、月号と一覧は394 → 8回。帯は頁の底（高さ4万〜7万pxの終わり）にしか無く、そこまで読み進む人が少ない。
+     ・毎朝の頁 /research/flash（日・英）… 「管区を並べて見る」の節（#outlook）のすぐ後（次の節＝全国の流れの前）
+     ・月号 /research/<YYYY-MM>（日・英）… 「今月の動き3つ」の節のすぐ後（次の節＝この号のデータの時点の前。見出しの形は scripts/build_reports.py の MOVES_RE と同じ）
+     目印（#outlook・見出し）が無ければ、2つ目は出さない（底の帯は今のまま）。
+     カードの口は1回だけ読む（2つの帯で同じ答えを使う）。早い位置の帯は並びの頭から4枚、底の帯は、写真のある物が8枚以上あればその次の4枚（足りなければ同じ4枚）。
+     印: 早い位置の帯は data-placement="strip-mid"（GA4 の market_click の placement で底の帯 strip と見分ける。出所の印は同じ頁の印）。
+     見た目: 早い位置の帯は、PC で2列になる幅では1段（2枚）だけ見せる（本文の途中に1画面を越える帯を置かない）。スマホは横に送る4枚のまま。
    ====================================================== */
 (function () {
   'use strict';
@@ -141,7 +150,7 @@
     var alt = real ? (c.img === 'cover' ? L.photo : L.aerial) : '';
     return '<img class="' + (real ? 'ph' : 'art') + '" src="' + esc(src) + '" width="640" height="360" alt="' + esc(alt) + '" loading="lazy" decoding="async" data-art="' + esc(ART[vk]) + '">';
   }
-  function cardHtml(c) {
+  function cardHtml(c, where) {
     var vk = voltKey(c.voltage), vname = voltJa(c.voltage);
     var vtag = vk ? '<span class="vtag ' + vk + '">' + esc(L.volt[vname] || vname) + '</span>' : '';
     var saleT = L.sale[c.saleType] || (LANG === 'ja' ? c.saleType : '');
@@ -151,7 +160,7 @@
     var href = MARKET + '/deal?id=' + encodeURIComponent(c.id) + (LANG === 'en' ? '&lang=en' : '');   // 行き先はトップのカード（site-cards.js）と同じ
     var seen = Number(c.viewersTotal) >= 3 ? '<div class="sc-ft"><span class="seen" title="' + esc(L.seenT) + '">' + esc(L.seen(c.viewersTotal)) + '</span></div>' : '';
     return '<article class="sc" data-id="' + esc(c.id) + '"><div class="sc-img" data-v="' + esc(vk) + '">' + imgHtml(c) + (tl ? '<div class="sc-tl">' + tl + '</div>' : '') + '</div>' +
-      '<div class="sc-body"><div class="sc-name" role="heading" aria-level="3" title="' + esc(name) + '"><a class="sc-lk" target="_top" href="' + esc(href) + '" data-placement="strip">' + esc(name) + '</a></div>' +
+      '<div class="sc-body"><div class="sc-name" role="heading" aria-level="3" title="' + esc(name) + '"><a class="sc-lk" target="_top" href="' + esc(href) + '" data-placement="' + where + '">' + esc(name) + '</a></div>' +
       '<div class="sc-loc">' + esc(place(c) || '—') + '</div><div class="sc-tags">' + vtag + sale + '</div>' +
       specHtml(c) + gsHtml(c) + seen + '</div></article>';
   }
@@ -166,8 +175,14 @@
       if (LANG === 'en' && JA_RX.test(String(c.name))) continue;   // 英語の名前が返らない物は、英語の帯に使わない
       (hasPhoto(c) ? withPh : noPh).push(c);
     }
-    var out = withPh.concat(noPh).slice(0, SHOW);
+    var out = withPh.concat(noPh);
+    out.ph = withPh.length;   // 写真のある物の数（底の帯を次の4枚にしてよいかを見る）
     return out.length ? out : null;
+  }
+  // 帯ごとの4枚: 早い位置の帯（strip-mid）は頭から。底の帯は、同じ頁に早い位置の帯があり、写真のある物が8枚以上の時だけ次の4枚（それ以外は今までどおり頭から）
+  function sliceFor(list, where, hasMid) {
+    if (where === 'strip' && hasMid && list.ph >= SHOW * 2) return list.slice(SHOW, SHOW * 2);
+    return list.slice(0, SHOW);
   }
 
   // ---- 買主のリクエストの帯（kind=needs） ----
@@ -215,6 +230,8 @@
     '.mks-h{margin:0 0 12px;font-size:1.15rem;font-weight:900;line-height:1.4;color:var(--m-ink,#1F2A48);letter-spacing:.01em}' +
     '.mks .mks-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}' +
     '@container mks (min-width:1000px){.mks .mks-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mks .sc-spec{grid-template-columns:repeat(2,minmax(0,1fr))}.mks .sc-spec>div:last-child:nth-child(odd){grid-column:1/-1}}' +
+    // 早い位置の帯（.mks-m）: 帯が2列になる幅（PC で本文の幅が 1000px 未満）では1段＝2枚だけ見せる（2×2 だと縦が約1,050px＝1画面を越え、本文の途中としては重い。スマホの横送りと、4列になる広い幅は4枚のまま）
+    '@media (min-width:641px){@container mks (max-width:999.98px){.mks.mks-m .mks-grid>.sc:nth-child(n+3){display:none}}}' +
     '.mks a{border:0!important;box-shadow:none!important;background:none!important}' +
     '.mks .sc-img img{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important}' +
     '.mks .sc-spec small{display:block;font-size:10.5px;font-weight:700;color:#7A8496!important}' +
@@ -311,8 +328,30 @@
     return t && t.parentNode ? { before: t, wrap: 'md' } : null;
   }
 
-  function build(cards, wrap) {
+  // 早い位置の2つ目の帯を差す所（市場ノートの毎朝の頁と月号だけ・案件の帯だけ）。目印が無ければ null＝出さない
+  var MOVES_RX = /今月の動き|(?:Three|3) (?:trends|things|moves|movements)/i;   // scripts/build_reports.py の MOVES_RE と同じ
+  function spotMid() {
+    if (KIND !== 'deals') return null;
+    var el = null;
+    if (path === '/research/flash') {
+      var o = document.getElementById('outlook');
+      el = o && o.tagName === 'SECTION' ? o.nextElementSibling : null;
+    } else if (/^\/research\/\d{4}-\d{2}$/.test(path)) {
+      var hs = document.querySelectorAll('section.md h2.md-h');
+      for (var i = 0; i < hs.length && !el; i++) {
+        if (!MOVES_RX.test(hs[i].textContent || '')) continue;
+        var sc = hs[i].closest('section');
+        el = sc ? sc.nextElementSibling : null;
+        break;
+      }
+    }
+    if (!el || el.tagName !== 'SECTION' || !el.parentNode || el.closest('header, footer, nav')) return null;
+    return { before: el, wrap: 'md' };
+  }
+
+  function build(cards, wrap, where) {
     var html = '', inner;
+    where = where === 'strip-mid' ? 'strip-mid' : 'strip';
     if (KIND === 'needs') {
       for (var k = 0; k < cards.length; k++) html += needHtml(cards[k]);
       inner = '<section class="mks mkn" data-placement="strip" data-nosnippet aria-label="' + esc(N.head) + '">' +
@@ -320,11 +359,11 @@
         '<div class="mkn-grid">' + html + '</div>' +
         '<p class="mks-more"><a target="_top" href="' + MARKET + '/needs" data-placement="strip">' + esc(N.more) + '</a></p></section>';
     } else {
-      for (var i = 0; i < cards.length; i++) html += cardHtml(cards[i]);
-      inner = '<section class="mks" data-placement="strip" data-nosnippet aria-label="' + esc(L.head) + '">' +
+      for (var i = 0; i < cards.length; i++) html += cardHtml(cards[i], where);
+      inner = '<section class="mks' + (where === 'strip-mid' ? ' mks-m' : '') + '" data-placement="' + where + '" data-nosnippet aria-label="' + esc(L.head) + '">' +
         '<div class="mks-h" role="heading" aria-level="2">' + esc(L.head) + '</div>' +
         '<div class="sc-grid mks-grid">' + html + '</div>' +
-        '<p class="mks-more"><a target="_top" href="' + MARKET + (LANG === 'en' ? '/en' : '/') + '" data-placement="strip">' + esc(L.more) + '</a></p></section>';
+        '<p class="mks-more"><a target="_top" href="' + MARKET + (LANG === 'en' ? '/en' : '/') + '" data-placement="' + where + '">' + esc(L.more) + '</a></p></section>';
     }
     var box = document.createElement(wrap === 'md' || wrap === 'sec' ? 'section' : 'div');
     if (wrap === 'md') { box.className = 'md mks-wrap'; inner = '<div class="container rp-body">' + inner + '</div>'; }
@@ -343,49 +382,86 @@
     return box;
   }
 
-  function load(slot, wrap) {
+  // カードの口は頁で1回だけ読む（帯が2つでも同じ答えを使う）。読めない・遅い・0枚 → null（待っている仮の枠は、近づいていない物も全部消す＝何も残さない）
+  var asked = null;
+  var watchers = [];   // 待っている帯（仮の枠と、見張りを止める関数）
+  function dropAll() {
+    var ws = watchers; watchers = [];
+    for (var i = 0; i < ws.length; i++) { try { ws[i].stop(); if (ws[i].slot.parentNode) ws[i].slot.parentNode.removeChild(ws[i].slot); } catch (e) { /* ignore */ } }
+  }
+  function ask() {
+    if (asked) return asked;
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
     var late = false;
     var timer = setTimeout(function () { late = true; if (ctl) ctl.abort(); }, TIMEOUT_MS);
     var opts = { mode: 'cors', credentials: 'omit', headers: { Accept: 'application/json' } };
     if (ctl) opts.signal = ctl.signal;
-    fetch(MARKET + (KIND === 'needs' ? '/api/open/needs?lang=ja' : '/api/open/cards?limit=' + ASK + '&lang=' + LANG), opts)
+    asked = fetch(MARKET + (KIND === 'needs' ? '/api/open/needs?lang=ja' : '/api/open/cards?limit=' + ASK + '&lang=' + LANG), opts)
       .then(function (r) { clearTimeout(timer); return r.ok ? r.json() : null; })
-      .then(function (j) {
-        var cards = late ? null : (KIND === 'needs' ? pickNeeds(j) : pick(j));
-        if (!cards || !slot.parentNode) { if (slot.parentNode) slot.parentNode.removeChild(slot); return; }
-        cssOnce();
-        var box = build(cards, wrap);
-        // 差す所が画面より上にあり、ブラウザが位置を保たない（overflow-anchor の無い）ときだけ、伸びた分を送って読んでいる所を動かさない
-        var above = slot.getBoundingClientRect().top < 0;
-        slot.parentNode.replaceChild(box, slot);
-        var nx = wrap === 'sec' ? box.nextElementSibling : null;   // 段として差した帯の下の間: 次が下の帯なら広め・次が段でない箱（英語のナレッジの入口の問い合わせの箱）なら少し
-        if (nx) box.classList.add(nx.tagName === 'FOOTER' ? 'mks-end' : (nx.tagName !== 'SECTION' ? 'mks-gap' : 'mks-sec'));
-        var anchorOk = !!(window.CSS && window.CSS.supports && window.CSS.supports('overflow-anchor', 'auto'));
-        if (above && !anchorOk) window.scrollBy(0, box.getBoundingClientRect().height);
-        document.documentElement.setAttribute('data-mks', String(cards.length));
-      })
-      .catch(function () { clearTimeout(timer); if (slot.parentNode) slot.parentNode.removeChild(slot); /* 読めなければ何も出さない */ });
+      .then(function (j) { var list = late ? null : (KIND === 'needs' ? pickNeeds(j) : pick(j)); if (!list) dropAll(); return list; })
+      .catch(function () { clearTimeout(timer); dropAll(); return null; /* 読めなければ何も出さない */ });
+    return asked;
   }
 
-  function start() {
-    var s = spot();
-    if (!s) return;
+  // 口の答え（list）で、仮の枠を帯に差し替える。読めない・0枚 → 仮の枠を消して何も出さない
+  function fill(slot, wrap, where, hasMid, list) {
+    try {
+      var cards = list ? (KIND === 'needs' ? list : sliceFor(list, where, hasMid)) : null;
+      if (!cards || !cards.length || !slot.parentNode) { if (slot.parentNode) slot.parentNode.removeChild(slot); return; }
+      cssOnce();
+      var box = build(cards, wrap, where);
+      // 差す所が画面より上にあり、ブラウザが位置を保たない（overflow-anchor の無い）ときだけ、伸びた分を送って読んでいる所を動かさない
+      var above = slot.getBoundingClientRect().top < 0;
+      slot.parentNode.replaceChild(box, slot);
+      var nx = wrap === 'sec' ? box.nextElementSibling : null;   // 段として差した帯の下の間: 次が下の帯なら広め・次が段でない箱（英語のナレッジの入口の問い合わせの箱）なら少し
+      if (nx) box.classList.add(nx.tagName === 'FOOTER' ? 'mks-end' : (nx.tagName !== 'SECTION' ? 'mks-gap' : 'mks-sec'));
+      var anchorOk = !!(window.CSS && window.CSS.supports && window.CSS.supports('overflow-anchor', 'auto'));
+      if (above && !anchorOk) window.scrollBy(0, box.getBoundingClientRect().height);
+      document.documentElement.setAttribute(where === 'strip-mid' ? 'data-mks-mid' : 'data-mks', String(cards.length));
+    } catch (e) { if (slot.parentNode) slot.parentNode.removeChild(slot); /* 差せなければ何も出さない */ }
+  }
+
+  // 帯1つ分: 仮の枠を置き、枠が画面に近づいたら口の答えで差す。送りのたびに1回だけ位置を見る（rAF で間引く）
+  //   底の帯: 枠が画面の下 600px より上に来たら（通り過ぎた・下へ飛んだも含む）すぐ差す（今までどおり。下には下の帯しか無いので、読んでいる所は動かない）
+  //   早い位置の帯: 枠の近く（画面の1枚上〜下 600px）で送りが止まった時だけ差す。目次や頁の中のリンクで下へ飛ぶ途中に通り過ぎただけの時は差さない
+  //     （なめらかに送っている最中に上で頁が伸びると、着く所がその分ずれるため）。近づいた時点で口だけ先に読んでおく
+  function watch(s, where, hasMid) {
     var slot = document.createElement('div');
     slot.className = 'mks-slot'; slot.setAttribute('aria-hidden', 'true'); slot.style.height = '1px';
     s.before.parentNode.insertBefore(slot, s.before);
-    // 帯の場所が画面の下 600px より上に来たら（通り過ぎた・下へ飛んだも含む）読む。送りのたびに1回だけ位置を見る（rAF で間引く）
-    var done = false, ticking = false;
+    var mid = where === 'strip-mid', busy = false, ticking = false, idle = 0;
+    function near() {
+      var top = slot.getBoundingClientRect().top, vh = window.innerHeight || 800;
+      return top <= vh + 600 && (!mid || top >= -vh);
+    }
+    function stop() { clearTimeout(idle); window.removeEventListener('scroll', onMove); window.removeEventListener('resize', onMove); }
+    watchers.push({ slot: slot, stop: stop });
+    function go() {
+      if (busy || !slot.parentNode || !near()) return;
+      busy = true;
+      ask().then(function (list) {
+        if (mid && !near()) { busy = false; return; }   // 口の答えを待つ間に離れた → 差さずに、また近づくのを待つ
+        stop(); fill(slot, s.wrap, where, hasMid, list);
+      });
+    }
     function check() {
       ticking = false;
-      if (done || slot.getBoundingClientRect().top > (window.innerHeight || 800) + 600) return;
-      done = true;
-      window.removeEventListener('scroll', onMove); window.removeEventListener('resize', onMove);
-      load(slot, s.wrap);
+      if (busy || !slot.parentNode || !near()) return;
+      if (!mid) { go(); return; }
+      ask();
+      clearTimeout(idle); idle = setTimeout(go, 160);
     }
     function onMove() { if (!ticking) { ticking = true; (window.requestAnimationFrame || setTimeout)(check); } }
     window.addEventListener('scroll', onMove, { passive: true }); window.addEventListener('resize', onMove, { passive: true });
     check();
+  }
+
+  function start() {
+    var s = spot(), m = null;
+    try { m = spotMid(); } catch (e) { m = null; }
+    if (m && s && m.before === s.before) m = null;   // 2つが同じ所に並ぶ時は、底の帯だけ
+    if (m) watch(m, 'strip-mid', true);
+    if (s) watch(s, 'strip', !!m);
   }
 
   try { start(); } catch (e) { /* 帯が無くても頁はそのまま */ }
