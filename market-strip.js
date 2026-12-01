@@ -50,6 +50,7 @@
      目印（#outlook・見出し）が無ければ、2つ目は出さない（底の帯は今のまま）。
      カードの口は1回だけ読む（2つの帯で同じ答えを使う）。早い位置の帯は並びの頭から4枚、底の帯は、写真のある物が8枚以上あればその次の4枚（足りなければ同じ4枚）。
      印: 早い位置の帯は data-placement="strip-mid"（GA4 の market_click の placement で底の帯 strip と見分ける。出所の印は同じ頁の印）。
+     見た目: 早い位置の帯は、PC で2列になる幅では1段（2枚）だけ見せる（本文の途中に1画面を越える帯を置かない）。スマホは横に送る4枚のまま。
    ====================================================== */
 (function () {
   'use strict';
@@ -229,6 +230,8 @@
     '.mks-h{margin:0 0 12px;font-size:1.15rem;font-weight:900;line-height:1.4;color:var(--m-ink,#1F2A48);letter-spacing:.01em}' +
     '.mks .mks-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}' +
     '@container mks (min-width:1000px){.mks .mks-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mks .sc-spec{grid-template-columns:repeat(2,minmax(0,1fr))}.mks .sc-spec>div:last-child:nth-child(odd){grid-column:1/-1}}' +
+    // 早い位置の帯（.mks-m）: 帯が2列になる幅（PC で本文の幅が 1000px 未満）では1段＝2枚だけ見せる（2×2 だと縦が約1,050px＝1画面を越え、本文の途中としては重い。スマホの横送りと、4列になる広い幅は4枚のまま）
+    '@media (min-width:641px){@container mks (max-width:999.98px){.mks.mks-m .mks-grid>.sc:nth-child(n+3){display:none}}}' +
     '.mks a{border:0!important;box-shadow:none!important;background:none!important}' +
     '.mks .sc-img img{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important}' +
     '.mks .sc-spec small{display:block;font-size:10.5px;font-weight:700;color:#7A8496!important}' +
