@@ -265,20 +265,22 @@ def month_moves(d, lang):
     many = j["mtd"]["days"] > 1
     out = []
     if lang == "ja":
-        s = "需給調整市場（EPRX）では、%sの一次調整力（蓄電池向けの枠の分を含む全体）の応札倍率は%sでした。応札倍率は、送配電会社が買う量に対する、売り手の申し込みの量の割合です。値段（平均）は%s円でした（速報値）。" % (
-            per_ja(e["mtd"]), f(er["1-0"]["ratio"], 1, "%"), f(er["1-0"]["price"]))
+        # やさしい言葉（O16-71・やさしい言葉の決まり.md の「応札倍率◯% → 買う量100に対して、申し込みが◯」・% は付けない。月報の今月の動きと同じ言い方）。
+        # bin/press_release.py の速報の本は、この1本目から期間と「申し込みが◯」を読む（FLASH_TITLE_RX は前の型も読む）。
+        s = "需給調整市場（EPRX）では、%sの一次調整力（蓄電池向けの枠の分を含む全体）は、送配電会社が買う量100に対して、申し込みが%sでした。値段（平均）は%s円でした（速報値）。" % (
+            per_ja(e["mtd"]), f(er["1-0"]["ratio"], 1, ""), f(er["1-0"]["price"]))
         if p10 and epm:
-            s += "前月（%s・全日）は、応札倍率が%s、値段（平均）が%s円でした。" % (mon_ja(epm), f(pr["1-0"]["ratio"], 1, "%"), f(pr["1-0"]["price"]))
+            s += "前月（%s・全日）は、買う量100に対して申し込みが%s、値段（平均）が%s円でした。" % (mon_ja(epm), f(pr["1-0"]["ratio"], 1, ""), f(pr["1-0"]["price"]))
         out.append(s)
         out.append("三次調整力②の値段（平均）は%s円でした" % f(er["3-2"]["price"]) + ("（前月は%s円）。" % f(pr["3-2"]["price"]) if p32 else "。"))
         s = "電気そのものを売り買いする卸電力市場（JEPX）では、%sの全国の値段（システムプライス）の平均は%s円/kWhでした。4時間の値差%sは、東京で%s円、九州で%s円でした" % (
             per_ja(j["mtd"]), f(ja["システム"]["avg"]), "（日ごとの差の平均）" if many else "", f(ja["東京"]["s4"]), f(ja["九州"]["s4"]))
         out.append(s + ("。前月（%s・全日）は、全国の値段が%s円でした。東京の値差は%s円、九州の値差は%s円でした。" % (mon_ja(jpm), f(pa["システム"]["avg"]), f(pa["東京"]["s4"]), f(pa["九州"]["s4"])) if pok and jpm else "。"))
     else:
-        s = "In the EPRX balancing market, primary reserve (the whole of it, including the battery category) had a bid ratio of %s and an average price of %s yen for %s (preliminary). The bid ratio is the volume of offers as a share of the volume the grid company sought to buy." % (
-            f(er["1-0"]["ratio"], 1, "%"), f(er["1-0"]["price"]), per_en(e["mtd"]))
+        s = "In the EPRX balancing market, for %s, primary reserve (the whole of it, including the battery category) drew offers of %s for every 100 the grid operator buys, at an average price of %s yen (preliminary)." % (
+            per_en(e["mtd"]), f(er["1-0"]["ratio"], 1, ""), f(er["1-0"]["price"]))
         if p10 and epm:
-            s += " Last month (%s, all days): a bid ratio of %s and an average price of %s yen." % (mon_en(epm), f(pr["1-0"]["ratio"], 1, "%"), f(pr["1-0"]["price"]))
+            s += " Last month (%s, all days): offers of %s for every 100 bought, at an average price of %s yen." % (mon_en(epm), f(pr["1-0"]["ratio"], 1, ""), f(pr["1-0"]["price"]))
         out.append(s)
         out.append("Tertiary reserve 2 had an average price of %s yen" % f(er["3-2"]["price"]) + (" (last month: %s yen)." % f(pr["3-2"]["price"]) if p32 else "."))
         s = "On JEPX, the wholesale electricity market (where electricity itself is bought and sold), the national price (system price) averaged %s yen/kWh for %s. The 4-hour spread%s was %s yen in Tokyo and %s yen in Kyushu" % (

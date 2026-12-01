@@ -278,7 +278,8 @@ def main():
         assert bad not in ja, bad
     for bad in ("(online)", "(offline)", "Online is on the left", "online and offline"):
         assert bad not in visible_text(en), bad          # 台本の数字（JSON の短い名前 sn＝"Primary (offline)"）は見ない＝報告に書いた
-    assert "一次調整力（蓄電池向けの枠の分を含む全体）の応札倍率は" in ja and b.PRIMARY_NOTE["ja"] in ja and b.PROD_JA["1-1"] in ja
+    assert "一次調整力（蓄電池向けの枠の分を含む全体）は、送配電会社が買う量100に対して、申し込みが" in ja and b.PRIMARY_NOTE["ja"] in ja and b.PROD_JA["1-1"] in ja
+    assert "応札倍率は" not in ja and "bid ratio of" not in en          # 今月の動きもやさしい言葉（2026-12-02 不具合点検）
     assert "including the battery category" in en and "“battery category” is part of that total" in en
     assert "申し込みが買う量の100%以上だった日は、23日のうち" in ja and "11月1日〜24日（24日分）のうち" in ja
     # 題・説明・h1（新しい版は切り替えの日 HEAD_V2_FROM から・日本語だけ。見通しの段がある日は見通し入りの題）
