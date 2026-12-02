@@ -679,6 +679,12 @@ a.scix-midcta-btn:hover{transform:translateY(-1px);box-shadow:0 10px 18px rgba(2
 .scix-role a{display:block;color:var(--m-ink);font-weight:700;font-size:.93em;line-height:1.7;padding:6px 0;text-decoration:none}
 .scix-role a:hover{text-decoration:underline}
 .ab-name a{color:inherit!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* コラムの読み始めと本文の終わりの、話に合う売り案件の頁への1行の入口（2026-12-02・scripts/add_column_market_entry.py が差す）。
+   案件の側の緑（O16-70）の淡い地に、文と太字のリンク。頁の <style> の「.article-body p」より強く（余白と字の大きさを頁ごとに変えない） */
+.article-body p.scix-entry,.column-container p.scix-entry,p.scix-entry{background:var(--m-green-soft);border-left:5px solid #10B981;border-radius:0 12px 12px 0;padding:11px 18px;margin:0 0 24px;font-size:.95em;line-height:1.8;color:var(--m-body);overflow-wrap:anywhere}
+.article-body p.scix-entry[data-scix-entry="end"],.column-container p.scix-entry[data-scix-entry="end"],p.scix-entry[data-scix-entry="end"]{margin:32px 0 28px}
+p.scix-entry a{color:var(--m-green)!important;font-weight:800;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;border-bottom:0!important}
+p.scix-entry a:hover{color:#0B6142!important}
 
 /* ---------- 17. 両サイトの見た目の点検の直し（2026-11-23） ----------
    頁の HTML は変えず、ここだけで直す。 */

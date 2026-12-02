@@ -18,7 +18,10 @@
 //  ・2026-11-25（3）: 英語の頁（ナレッジ・市場ノート・英語のコラム全部・会社案内・Q&A・FAQ・用語集・柱の頁・海外の買い手向けの読み物・送信後）に英語の案件の帯
 //    （見出しとリンクは英語・カードの口は ?lang=en・行き先は /deal?id=…&lang=en と /en・印は末尾 -en・帯の中に日本語の字が出ない・英語の名前が返らない物は使わない）。
 //    英語のトップ・報道と方針と広告の着地・英語の土地の記事・中国語の頁には出さない。/en/market-data は日本語と同じく冒頭の段のすぐ後。
-//    送信後の頁 /thanks は案件の帯、?intent=seller は買主のリクエストの帯、?type=land と /fund の送信後には出さない。日本語のコラムの半分の分け方は変わらない
+//    送信後の頁 /thanks は案件の帯、?intent=seller は買主のリクエストの帯、?type=land と /fund の送信後には出さない。
+//  ・2026-12-02: コラム（日・英・中）には帯を出さない（日本語のコラムの半分で比べて差が無かった）。代わりにコラムの HTML に焼いた
+//    売り案件への1行の入口（scripts/add_column_market_entry.py）を、6. で確かめる: 読み始めと本文の終わりに1つずつ・行き先は表のとおり・
+//    押すと ?src=<頁の印>&pos=top|end のまま（7a が替えない）・GA4 の market_click は placement=col-top|col-end・src_mark は頁の印・携帯の幅で横に広がらない
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -154,15 +157,16 @@ const STATE = `(() => {
 // ---- 1. 出す頁・出さない頁 ----
 const colSlugs = fs.readdirSync(ROOT).filter((f) => /^column-[a-z0-9-]+\.html$/.test(f)).map((f) => f.slice('column-'.length, -5)).sort();
 const LAND = new Set(['land-buyback', 'land-lease', 'land-value', 'land-zoning']);
-const want = (slug) => !LAND.has(slug) && [...slug].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 2 === 0;
-const onCol = colSlugs.filter(want), offCol = colSlugs.filter((s) => !LAND.has(s) && !want(s));
+// 2026-12-02 まで半分のコラムに出していた分け方（文字コードの和が偶数）。今はどちらの側にも出さない（2. で全部を見る）
+const evenSum = (slug) => [...slug].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 2 === 0;
+const wasOn = colSlugs.filter((x) => !LAND.has(x) && evenSum(x)), wasOff = colSlugs.filter((x) => !LAND.has(x) && !evenSum(x));
 const guides = fs.readdirSync(ROOT).filter((f) => /^guide-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5)).sort();
 const MORE = ['/company', '/transfer', '/investors', '/for/major', '/for/sme', '/qa', '/faq', '/glossary', '/market-data', ...guides];   // 2026-11-25（2）（2b）で足した、案件の帯の頁
-const YES = ['/research', '/research/flash', '/research/data', '/knowledge', ...fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1).map((d) => '/research/' + d), '/column-' + onCol[0], '/column-' + onCol[onCol.length - 1], ...MORE];
+const YES = ['/research', '/research/flash', '/research/data', '/knowledge', ...fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1).map((d) => '/research/' + d), ...MORE];
 const zhCol = fs.readdirSync(ROOT).filter((f) => /^zh-column-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5)).sort();
-const NO = ['/', '/en', '/zh', '/contact', '/sell-form', '/column-' + offCol[0], '/column-land-value', '/column-land-buyback',
+const NO = ['/', '/en', '/zh', '/contact', '/sell-form', '/column-' + wasOff[0], '/column-' + wasOn[0], '/column-' + wasOn[wasOn.length - 1], '/column-land-value', '/column-land-buyback',
   '/grid-storage', '/fund', '/partners', '/press', '/newsroom', '/privacy', '/lp/sell', '/lp/buy', '/thanks?type=land',
-  '/en/contact', '/en/press', '/en/newsroom', '/en/privacy', '/en/lp/buy', '/en/lp/sell', '/en/column-land-value',
+  '/en/contact', '/en/press', '/en/newsroom', '/en/privacy', '/en/lp/buy', '/en/lp/sell', '/en/column-land-value', '/en/column-' + wasOn[0], '/en/column-' + wasOff[0],
   '/zh-company', '/zh-knowledge', '/zh-qa', '/zh-faq', '/zh-thanks', '/zh-contact', '/zh-market-data', zhCol[0], zhCol[zhCol.length - 1]]
   .filter((u) => u && (u.length < 4 || fs.existsSync(path.join(ROOT, u.slice(1).split('?')[0] + '.html')) || fs.existsSync(path.join(ROOT, u.slice(1).split('?')[0], 'index.html'))));
 for (const url of YES) {
@@ -199,7 +203,7 @@ for (const url of YES) {
 for (const url of NO) {
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE);
   ok(`[${url}] 帯を出さない・部品も読まない`, s.n === 0 && !s.loaded && s.slot === 0, JSON.stringify(s));
-  if (url === '/column-land-value' || url === '/column-' + offCol[0]) await p.shot('pc' + url.replace(/\//g, '_'));
+  if (url === '/column-land-value' || url === '/column-' + wasOn[0]) await p.shot('pc' + url.replace(/\//g, '_'));
   await p.close();
 }
 
@@ -207,10 +211,8 @@ for (const url of NO) {
 const enCols = fs.readdirSync(path.join(ROOT, 'en')).filter((f) => /^column-[a-z0-9-]+\.html$/.test(f)).map((f) => f.slice('column-'.length, -5)).sort();
 const enColOn = enCols.filter((x) => !LAND.has(x));
 const enGuides = fs.readdirSync(path.join(ROOT, 'en')).filter((f) => /^guide-[a-z0-9-]+\.html$/.test(f)).map((f) => '/en/' + f.slice(0, -5)).sort();
-// 日本語で出さない側のコラムの英語版にも出る（英語は全部）: 出さない側の slug で英語版がある物を1本入れる
-const enOfOff = offCol.find((x) => enColOn.includes(x));
 const YES_EN = ['/en/knowledge', '/en/research', '/en/research/flash', '/en/research/data', ...fs.readdirSync(path.join(ROOT, 'en', 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1).map((d) => '/en/research/' + d),
-  '/en/column-' + enColOn[0], '/en/column-' + enColOn[enColOn.length - 1], ...(enOfOff ? ['/en/column-' + enOfOff] : []), '/en/company', '/en/qa', '/en/faq', '/en/glossary', '/en/market-data', ...enGuides, '/en/market-entry-guide', '/en/primer', '/en/thanks'];
+  '/en/company', '/en/qa', '/en/faq', '/en/glossary', '/en/market-data', ...enGuides, '/en/market-entry-guide', '/en/primer', '/en/thanks'];
 for (const url of YES_EN) {
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
   ok(at + '英語の帯が1つ・カード4枚・英語の見出し・英語の一覧へのリンク', s.n === 1 && s.kind === 'deals' && s.cards === 4 && s.head === 'Battery storage projects on sale now' && s.moreEn && s.moreText === 'See all projects →', JSON.stringify(s));
@@ -238,7 +240,7 @@ for (const url of YES_EN) {
 {
   const p = await page(); await p.go(BASE + '/en/knowledge');
   const got = await p.eval(`(${JSON.stringify(enCols)}).filter((x) => window.SCIX_STRIP_KIND_EN('/column-' + x) === 'deals')`);
-  ok('英語のコラムは、土地の持ち主向けを除いて全部に出す', JSON.stringify(got) === JSON.stringify(enColOn) && enColOn.length > 0, `${got.length}/${enColOn.length}/${enCols.length}`);
+  ok('英語のコラムには出さない（2026-12-02）', got.length === 0 && enColOn.length > 0, `${got.length}/${enColOn.length}/${enCols.length}`);
   const other = await p.eval(`['/', '/contact', '/press', '/newsroom', '/privacy', '/lp/buy', '/lp/sell', '/sourcing', '/transfer'].filter((x) => window.SCIX_STRIP_KIND_EN(x) !== '')`);
   ok('英語で出さない頁（トップ・フォーム・報道・方針・広告の着地）', other.length === 0, JSON.stringify(other));
   await p.close();
@@ -281,12 +283,11 @@ for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals
   }
 }
 
-// ---- 2. 半分の分け方: header.js の stripWanted と式が全部のコラムで合う ----
+// ---- 2. 日本語のコラム: 全部に出さない（2026-12-02・前は半分） ----
 {
   const p = await page(); await p.go(BASE + '/knowledge');
   const got = await p.eval(`(${JSON.stringify(colSlugs)}).filter((s) => window.SCIX_STRIP_WANTED('/column-' + s))`);
-  ok('半分の分け方が式と合う（全部のコラム）', JSON.stringify(got) === JSON.stringify(onCol), `${got.length}/${onCol.length}`);
-  ok('出す側と出さない側がおおよそ半分ずつ', onCol.length > 0 && offCol.length > 0 && Math.abs(onCol.length - offCol.length) <= Math.ceil(colSlugs.length * 0.2), `${onCol.length}/${offCol.length}`);
+  ok('日本語のコラムには、どれにも帯を出さない', got.length === 0 && colSlugs.length > 0, `${got.length}/${colSlugs.length}`);
   await p.close();
 }
 
@@ -298,10 +299,10 @@ for (const cards of ['fail', 'empty']) for (const url of ['/research/flash', '/c
 }
 
 // ---- 4. 印と GA4 ----
-for (const [url, mark] of [['/column-' + onCol[0], 'col-' + onCol[0]], ['/research/flash', 'site-research-flash'], ['/knowledge', 'knowledge'],
+for (const [url, mark] of [['/research/flash', 'site-research-flash'], ['/knowledge', 'knowledge'],
   ['/company', 'site-company'], ['/market-data', 'site-market-data'], ['/en/market-data', 'site-market-data-en'], ['/sourcing', 'site-sourcing'], ['/for/major', 'site-for-major'], [guides[0], 'site-' + guides[0].slice(1)], ['/qa', 'site-qa'],
   ['/thanks', 'site-thanks'], ['/thanks?intent=seller', 'site-thanks'], ['/en/thanks', 'site-thanks-en'], ['/en/company', 'site-company-en'], ['/en/knowledge', 'knowledge-en'], ['/en/research/flash', 'site-research-flash-en'],
-  ['/en/column-' + enColOn[0], 'col-' + enColOn[0] + '-en'], [enGuides[0], 'site-' + enGuides[0].slice('/en/'.length) + '-en'], ['/en/market-entry-guide', 'site-market-entry-guide-en']]) {
+  [enGuides[0], 'site-' + enGuides[0].slice('/en/'.length) + '-en'], ['/en/market-entry-guide', 'site-market-entry-guide-en']]) {
   const p = await page(); await p.go(BASE + url);
   const r = await p.eval(`(() => {
     window.__ev = []; window.gtag = function (a, b, c) { if (b === 'market_click') window.__ev.push(c); };
@@ -323,12 +324,85 @@ for (const [url, mark] of [['/column-' + onCol[0], 'col-' + onCol[0]], ['/resear
 }
 
 // ---- 5. 携帯の幅 ----
-for (const url of ['/column-' + onCol[0], '/research/flash', '/knowledge', '/company', '/market-data', '/en/market-data', '/sourcing', '/qa', '/for/major', guides[0], '/faq',
-  '/thanks', '/thanks?intent=seller', '/en/thanks', '/en/company', '/en/knowledge', '/en/column-' + enColOn[0], '/en/market-entry-guide', '/en/primer', '/en/qa']) {
+for (const url of ['/research/flash', '/knowledge', '/company', '/market-data', '/en/market-data', '/sourcing', '/qa', '/for/major', guides[0], '/faq',
+  '/thanks', '/thanks?intent=seller', '/en/thanks', '/en/company', '/en/knowledge', '/en/market-entry-guide', '/en/primer', '/en/qa']) {
   const p = await page({ w: 375, h: 812, mobile: true }); await p.go(BASE + url); const s = await p.eval(STATE);
   ok(`[${url} 375px] 帯が出る・頁が横に広がらない`, s.n === 1 && (url === '/sourcing' || url === '/thanks?intent=seller' ? s.ncards === 3 : s.cards === 4) && s.scrollW <= s.W, JSON.stringify(s));
   await p.shot('sp' + url.replace(/[\/?=]/g, '_'));
   await p.close();
+}
+
+// ---- 6. コラムの売り案件への1行の入口（2026-12-02・scripts/add_column_market_entry.py が HTML に焼く） ----
+{
+  const tsv = fs.readFileSync(path.join(ROOT, 'scripts', 'data', 'column_market_entry.tsv'), 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t'));
+  const DEST = new Map(tsv.map(([c, d]) => [c.slice('/column-'.length), d]));
+  const SITE_MARK_RX = /^(top|top-card|knowledge|report(-\d{4}-\d{2}|-flash)?|(col|site)-[a-z0-9][a-z0-9-]{0,40})(-en|-zh)?$/;   // dealroom の functions/_lib/open_visits.ts と同じ
+  const pick = (d) => [...DEST].find(([slug, x]) => x === d && !LAND.has(slug))?.[0];
+  const slugs = [...new Set([pick('/catalog/type/completed'), pick('/catalog/type/rights'), pick('/'), pick('/needs'), pick('/catalog/area/kyushu'), 'study-reply', wasOn[0], wasOff[0]].filter(Boolean))];
+  const cases = [];
+  for (const slug of slugs) {
+    cases.push(['/column-' + slug, 'ja', slug]);
+    if (fs.existsSync(path.join(ROOT, 'en', 'column-' + slug + '.html'))) cases.push(['/en/column-' + slug, 'en', slug]);
+    if (fs.existsSync(path.join(ROOT, 'zh-column-' + slug + '.html'))) cases.push(['/zh-column-' + slug, 'zh', slug]);
+  }
+  for (const [url, lang, slug] of cases) {
+    const mark = 'col-' + slug + (lang === 'ja' ? '' : '-' + lang), d = DEST.get(slug);
+    const want = 'https://dealroom.scix.co.jp' + (lang === 'ja' ? d : (d === '/' ? '/en' : '/en' + d));
+    for (const mobile of [false, true]) {
+      const p = await page(mobile ? { w: 375, h: 812, mobile: true } : {}); await p.go(BASE + url); const at = `[${url}${mobile ? ' 375px' : ''}] `;
+      const r = await p.eval(`(() => {
+        const e = [...document.querySelectorAll('p.scix-entry')], top = e.find((x) => x.getAttribute('data-placement') === 'col-top'), end = e.find((x) => x.getAttribute('data-placement') === 'col-end');
+        const h1 = document.querySelector('h1'), ab = document.querySelector('.author-box');
+        const body = (document.querySelector('.article-body') || document.querySelector('.column-container') || document.body);
+        const h2s = [...body.querySelectorAll('h2')].filter((h) => !h.closest('[data-scix-faq], .scix-faq') && !/よくある質問|FAQ|Frequently|常见问题|出典|出处|出どころ|Sources|参考|Primary sources|Reference tables/.test(h.textContent));
+        const firstH2 = h2s[0], lastH2 = h2s[h2s.length - 1];
+        const a = (x) => x && x.querySelector('a');
+        const y = (x) => x ? Math.round(x.getBoundingClientRect().top + scrollY) : -1;
+        return { n: e.length, top: !!top, end: !!end, hrefTop: a(top) ? a(top).getAttribute('href') : '', hrefEnd: a(end) ? a(end).getAttribute('href') : '',
+          topBeforeH2: !!(top && firstH2 && (top.compareDocumentPosition(firstH2) & 4)), topAfterH1: !!(top && h1 && (h1.compareDocumentPosition(top) & 4)),
+          endAfterBody: !!(end && lastH2 && (lastH2.compareDocumentPosition(end) & 4)), endBeforeAuthor: !!(end && ab && (end.compareDocumentPosition(ab) & 4)),
+          yTop: y(top), H: innerHeight, strip: document.querySelectorAll('.mks').length, loaded: !!document.querySelector('script[src="/market-strip.js"]'),
+          price: /[0-9]\\s*(億|万)?円|税抜|税込|JPY|¥/.test(e.map((x) => x.textContent).join('')), scrollW: document.documentElement.scrollWidth, W: innerWidth,
+          ja: /[\\u3040-\\u30ff]/.test(e.map((x) => x.textContent).join('')) };
+      })()`);
+      ok(at + '入口が読み始めと本文の終わりに1つずつ', r.n === 2 && r.top && r.end, JSON.stringify(r));
+      ok(at + '読み始め: h1 の後・本文の最初の見出しの前', r.topAfterH1 && r.topBeforeH2, JSON.stringify(r));
+      ok(at + '本文の終わり: 最後の本文の見出しの後・監修の欄の前', r.endAfterBody && r.endBeforeAuthor, JSON.stringify(r));
+      const q = (h) => { try { const u = new URL(h); return { base: u.origin + u.pathname.replace(/\/$/, (u.pathname === '/' ? '/' : '')), src: u.searchParams.get('src'), pos: u.searchParams.get('pos') }; } catch { return {}; } };
+      const qt = q(r.hrefTop), qe = q(r.hrefEnd);
+      ok(at + '行き先は表のとおり（英語・中国語の頁は英語の一覧）・印は ?src=' + mark + '&pos=top|end（マーケットが読める形）',
+        qt.base === want && qe.base === want && qt.src === mark && qe.src === mark && qt.pos === 'top' && qe.pos === 'end' && mark.length <= 48 && SITE_MARK_RX.test(mark), JSON.stringify([qt, qe, want]));
+      ok(at + 'コラムに写真の帯を出さない・部品も読まない', r.strip === 0 && !r.loaded, JSON.stringify(r));
+      ok(at + '価格の字が無い' + (lang === 'ja' ? '' : '・日本語のかなが無い'), !r.price && (lang === 'ja' || !r.ja), JSON.stringify(r));
+      ok(at + '頁が横に広がらない', r.scrollW <= r.W, JSON.stringify(r));
+      if (!mobile) {
+        const g = await p.eval(`(() => {
+          window.__ev = []; window.__cta = []; window.gtag = function (a, b, c) { if (b === 'market_click') window.__ev.push(c); if (b === 'cta_click') window.__cta.push(c); };
+          document.addEventListener('click', (e) => e.preventDefault());
+          const out = [];
+          for (const a of [document.querySelector('p.scix-entry[data-placement="col-top"] a'), document.querySelector('p.scix-entry[data-placement="col-end"] a')]) {
+            a.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+            out.push(new URL(a.href).searchParams.get('src') + '&' + new URL(a.href).searchParams.get('pos'));
+          }
+          return { src: out, ev: window.__ev.map((e) => e.placement + ':' + e.src_mark), cta: window.__cta.map((e) => e.placement + ':' + e.target + ':' + e.src_mark) };
+        })()`);
+        ok(at + '押しても印は替わらない（?src=' + mark + '&pos=…）', JSON.stringify(g.src) === JSON.stringify([mark + '&top', mark + '&end']), JSON.stringify(g));
+        ok(at + 'GA4 market_click は placement=col-top・col-end、src_mark=' + mark, JSON.stringify(g.ev) === JSON.stringify(['col-top:' + mark, 'col-end:' + mark]), JSON.stringify(g));
+        ok(at + 'GA4 cta_click も1回ずつ（placement=col-top・col-end・target=market）', JSON.stringify(g.cta) === JSON.stringify(['col-top:market:' + mark, 'col-end:market:' + mark]), JSON.stringify(g));
+      }
+      if (SHOTS) {
+        // 写し: 最初の画面（頁の頭から）と、本文の終わりの入口のまわり
+        await p.eval('window.scrollTo({ top: 0, behavior: "instant" })'); await sleep(600);
+        const r1 = await p.S('Page.captureScreenshot', { format: 'png' }); fs.mkdirSync(SHOTS, { recursive: true });
+        fs.writeFileSync(path.join(SHOTS, 'entry_' + (mobile ? 'sp' : 'pc') + url.replace(/\//g, '_') + '_1st.png'), Buffer.from(r1.data, 'base64'));
+        const c = await p.eval(`(() => { const s = document.querySelector('p.scix-entry[data-placement="col-end"]'); const r = s.getBoundingClientRect(); return { x: 0, y: Math.max(0, r.top + scrollY - 350), width: innerWidth, height: r.height + 700, scale: 1 }; })()`);
+        const r2 = await p.S('Page.captureScreenshot', { format: 'png', clip: c, captureBeyondViewport: true });
+        fs.writeFileSync(path.join(SHOTS, 'entry_' + (mobile ? 'sp' : 'pc') + url.replace(/\//g, '_') + '_end.png'), Buffer.from(r2.data, 'base64'));
+      }
+      if (!mobile) console.log(`  ${url} 読み始めの入口の位置 y=${r.yTop}px（画面の高さ ${r.H}px）`);
+      await p.close();
+    }
+  }
 }
 
 try { ws.close(); } catch { /* 閉じ済み */ }
