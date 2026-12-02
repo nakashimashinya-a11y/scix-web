@@ -1388,7 +1388,8 @@
   //      コラム col-<slug>／市場ノート report・report-<YYYY-MM>／ナレッジの一覧 knowledge／トップ top／ほかは site-<頁>。英語は末尾に -en、中国語は -zh。
   //      頁を読み込んだ時点では href を変えない（検索エンジンが読むリンクは今のまま）。
   //  7b. GA4: マーケットへのリンクが押されたら market_click を1回（from_path・src_mark・placement＝header/card/hero/body/end/footer・link_path。
-  //      画面が差し込む置き場は strip・strip-mid（案件の帯＝7g）と area-row・area-why（市場ノートの管区の入口＝7h））。
+  //      画面が差し込む置き場は strip・strip-mid（案件の帯＝7g）と area-row・area-why（市場ノートの管区の入口＝7h）。
+  //      コラムの頁の HTML に焼いた売り案件への1行の入口は col-top・col-end（scripts/add_column_market_entry.py・2026-12-02）。
   //      前からの dr2_promo_click・dr2_register_click（各頁の onclick）は内訳として残し、legacy_event・legacy_target に写す＝マーケットへの送客は market_click だけで数える（足さない）。
   //  7c. 社内の閲覧の印: 一度 ?internal=1 を開いた端末は、GA4 の利用者の印 internal_user=1 を付ける（?internal=0 で外す・localStorage）。
   //      GA4 のデータフィルタが読む traffic_type=internal は、各頁の head の GA の区画（scripts/build_ga_tag.py・同じ鍵 scix_internal）が config に付ける
@@ -1432,8 +1433,10 @@
     }
     var STRIP_MARK = stripMark();
     // 画面が差し込む置き場（data-placement）: strip＝頁の終わりの案件の帯／strip-mid＝市場ノートの早い位置の2つ目の帯（7g）／
-    // area-row＝管区の入口の行／area-why＝管区ごとの訳の終わりの1本（7h・2026-12-01）。どれも出所の印は STRIP_MARK、GA4 の placement はこの値。
-    var OWN_PLACEMENT = { 'strip': 1, 'strip-mid': 1, 'area-row': 1, 'area-why': 1 };
+    // area-row＝管区の入口の行／area-why＝管区ごとの訳の終わりの1本（7h・2026-12-01）／
+    // col-top・col-end＝コラムの読み始めと本文の終わりの、話に合う売り案件の頁への1行の入口（HTML に焼いてある・scripts/add_column_market_entry.py・2026-12-02。
+    // リンクには焼いた時に ?src=<頁の印>&pos=top|end が付いている＝7a は替えない）。どれも出所の印は STRIP_MARK、GA4 の placement はこの値。
+    var OWN_PLACEMENT = { 'strip': 1, 'strip-mid': 1, 'area-row': 1, 'area-why': 1, 'col-top': 1, 'col-end': 1 };
     function ownPlacement(a) {
       var h = a && a.closest ? a.closest('[data-placement]') : null, v = h ? h.getAttribute('data-placement') : '';
       return OWN_PLACEMENT[v] === 1 ? v : '';
@@ -1477,7 +1480,7 @@
     // ---- 7b. GA4 market_click（1回の押下に1回） ----
     function placementOf(a) {
       var own = ownPlacement(a);
-      if (own) return own;                                          // 案件の帯（7g: strip・strip-mid）と管区の入口（7h: area-row・area-why）
+      if (own) return own;                                          // 案件の帯（7g: strip・strip-mid）・管区の入口（7h: area-row・area-why）・コラムの1行の入口（col-top・col-end）
       if (a.closest('[data-placement="card"]')) return 'card';
       if (a.closest('.scix-header')) return 'header';
       if (a.closest('footer, .scix-footer')) return 'footer';
@@ -1872,6 +1875,9 @@
     //   ・送信後の頁 /thanks: 案件の帯。売却の相談の送信後（?intent=seller）は買主のリクエストの帯。ファンドの申込の送信後（直前の頁が /fund）と、古い ?type=land には出さない。
     //     /en/thanks は英語の案件の帯。/zh-thanks には出さない。送信後の頁に新しい計測の札やイベントは足していない（帯のリンクは、ほかの頁と同じ market_click だけ）。
     var STRIP_DEAL_PAGES_EN = ['/company', '/qa', '/faq', '/glossary', '/market-data', '/market-entry-guide', '/primer', '/thanks'];
+    // 2026-12-02: コラム（日・英）からは帯を外した。日本語のコラムの半分で比べた結果、帯のある側 594→10（1.7%）・無い側 664→14（2.1%）で差が無かった。
+    //   代わりに、コラムの読み始めと本文の終わりに、話に合う売り案件の頁への1行の入口を HTML に焼く（scripts/add_column_market_entry.py・placement col-top・col-end）。
+    //   毎朝の頁の管区の入口（7h）は 94→10（10.6%）。中国語のコラムには前から出していない。
     function thanksKind() {                                                       // 送信後の頁（日本語）: 用件と直前の頁で決める
       var q = null;
       try { q = new URLSearchParams(window.location.search); } catch (err) { q = null; }
@@ -1884,8 +1890,7 @@
     function stripKindEn(p) {                                                     // 英語の頁（p＝/en を外した道）。'' か 'deals'
       if (/^\/research(?:\/(?:flash|data|\d{4}-\d{2}))?$/.test(p) || p === '/knowledge') return 'deals';
       if (STRIP_DEAL_PAGES_EN.indexOf(p) !== -1 || /^\/guide-[a-z0-9-]+$/.test(p)) return 'deals';
-      var m = /^\/column-([a-z0-9-]+)$/.exec(p);
-      return m && !/^land-(?:buyback|lease|value|zoning)$/.test(m[1]) ? 'deals' : '';
+      return '';                                                                  // 英語のコラムには出さない（2026-12-02・上の説明）
     }
     function stripKind(p) {                                                       // '' ＝出さない・'deals' ＝案件の帯・'needs' ＝買主のリクエストの帯
       if (p === '/sourcing') return 'needs';
@@ -1893,12 +1898,7 @@
       if (/^\/research(?:\/(?:flash|data|\d{4}-\d{2}))?$/.test(p)) return 'deals';   // 市場ノート（入口・速報・月号・市場データ）は常に
       if (p === '/knowledge') return 'deals';                                    // ナレッジの入口も常に
       if (STRIP_DEAL_PAGES.indexOf(p) !== -1 || /^\/guide-[a-z0-9-]+$/.test(p)) return 'deals';
-      var m = /^\/column-([a-z0-9-]+)$/.exec(p);
-      if (!m) return '';
-      if (/^land-(?:buyback|lease|value|zoning)$/.test(m[1])) return '';         // 土地の持ち主向けの4本には出さない（O16-5）
-      var s = 0;                                                                  // 日本語のコラムは半分だけ（効き目を比べる）:
-      for (var i = 0; i < m[1].length; i++) s += m[1].charCodeAt(i);              // slug の文字コードの和が偶数の頁に出す
-      return s % 2 === 0 ? 'deals' : '';
+      return '';                                                                  // 日本語のコラムには出さない（2026-12-02・半分で比べて差が無かった＝上の説明）
     }
     function stripWanted(p) { return stripKind(p) !== ''; }
     window.SCIX_STRIP_WANTED = stripWanted;   // 確かめ用（試験が読む・ほかからは使わない）

@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""コラムの読み始めと本文の終わりに、その話に合う蓄電所ブリッジの売り案件の頁への「1行の文＋リンク」を差す（2026-12-02）。
+
+なぜ: コラムからマーケットへ進む人は約2%で、読み終わりの写真つきの案件の帯（market-strip.js）は、出す側と出さない側で差が無かった
+（帯あり 594→10・帯なし 664→14）。毎朝の頁（/research/flash）で、読んだ管区の売り案件への1行の入口（header.js の 7h）は 94→10 だった。
+読んでいる話に合う絞った一覧へ、文字の1行で運ぶ形をコラムにも入れる（帯はコラムから外した＝header.js の 7g）。
+
+  行き先と文の表: scripts/data/column_market_entry.tsv（列 column・dest・top・end。日本語のコラム1本に1行）
+    column … コラムの住所（/column-<slug>）
+    dest   … マーケットの頁（/・/needs・/catalog/area|voltage|type/<…>。英語と中国語の頁は同じ道の /en の下＝英語の一覧）
+    top    … 読み始め（本文の最初の区画の前）の1文
+    end    … 本文の終わり（最後の本文の段のすぐ後＝関連の記事・出典・よくある質問・近い話題・全体像・監修の欄の前）の1文
+  英語・中国語のコラムは、日本語の行の行き先を使い、文は行き先ごとの決まった文（下の EN・ZH）。
+  土地の持ち主向けの4本（column_blocks.LAND）には入れない（O16-5）。JA_ONLY_COLUMNS の頁は日本語だけなので、日本語の1本だけ。
+
+  リンクの印: ?src=<頁の印>&pos=top|end
+    頁の印は header.js の pageMark・stripMark と同じ形（col-<slug>・英語は -en・中国語は -zh）。マーケットの来訪の表
+    （dealroom の functions/_lib/open_visits.ts の SITE_MARK_RX・48字まで）が読める形でない時は落とす（試験で止める）。
+    pos はマーケットの来訪の表には残らない（表は src だけ）。上と下の見分けは GA4 の market_click の placement（col-top・col-end）で見る。
+  GA4: 入れ物に data-placement="col-top|col-end"（header.js の 7a・7b の OWN_PLACEMENT）、リンクに data-cta（7f の cta_click）。
+  件数・価格・案件の名前は書かない（O16-19・O07-60）。行き先の電圧・エリア・渡し方の案件が projects.json に1件も無い時は
+  （マーケットの入口の頁は件数0だと404）、その回はマーケットのトップへ落とす。
+
+本文と h1 は触らない。<!-- scix-entry-top:begin/end -->・<!-- scix-entry-end:begin/end --> の目印で囲み、何度回しても同じ結果になる。
+
+    python3 scripts/add_column_market_entry.py          # 書き換える
+    python3 scripts/add_column_market_entry.py --check  # 書き換えずに、ずれているかだけ見る（ずれていれば 1）
+
+2026-12-02 中島「全部今日」「ようは売上UPのしごとしろ」。
+"""
+import csv
+import json
+import os
+import re
+import sys
+
+import column_blocks as cb
+
+MARKET = "https://dealroom.scix.co.jp"
+TABLE = os.path.join(cb.DATA, "column_market_entry.tsv")
+# マーケットの来訪の表が読める頁の印（dealroom の functions/_lib/open_visits.ts の SITE_MARK_RX と同じ・48字まで）
+SITE_MARK_RX = re.compile(r"^(top|top-card|knowledge|report(-\d{4}-\d{2}|-flash)?|(col|site)-[a-z0-9][a-z0-9-]{0,40})(-en|-zh)?$")
+# 行き先（日本語の道）→ projects.json で数える欄と値（None＝数えない頁）
+DEST = {
+    "/": None,
+    "/needs": None,
+    "/catalog/type/completed": ("scheme", ("完成渡し",)),
+    "/catalog/type/rights": ("scheme", ("権利渡し", "権利譲渡")),
+    "/catalog/voltage/extra-high-voltage": ("voltage", ("特別高圧",)),
+    "/catalog/voltage/high-voltage": ("voltage", ("高圧",)),
+    "/catalog/voltage/low-voltage": ("voltage", ("低圧",)),
+    "/catalog/area/tohoku": ("area", ("東北",)),
+    "/catalog/area/tokyo": ("area", ("東京",)),
+    "/catalog/area/chubu": ("area", ("中部",)),
+    "/catalog/area/hokuriku": ("area", ("北陸",)),
+    "/catalog/area/kansai": ("area", ("関西",)),
+    "/catalog/area/chugoku": ("area", ("中国",)),
+    "/catalog/area/shikoku": ("area", ("四国",)),
+    "/catalog/area/kyushu": ("area", ("九州",)),
+    "/catalog/pref/hokkaido": ("area", ("北海道",)),   # 北海道はエリア＝県なので県の頁が正規の住所
+}
+# リンクの字（行き先ごと）
+LINK = {
+    "ja": {"/": "売り案件", "/needs": "買主のリクエスト", "/catalog/type/completed": "完成渡しの売り案件", "/catalog/type/rights": "権利渡しの売り案件",
+           "/catalog/voltage/extra-high-voltage": "特別高圧の売り案件", "/catalog/voltage/high-voltage": "高圧の売り案件",
+           "/catalog/voltage/low-voltage": "低圧の売り案件", "/catalog/pref/hokkaido": "北海道の売り案件"},
+    "en": {"/": "projects for sale", "/needs": "buyer requests", "/catalog/type/completed": "completed (turnkey) projects for sale",
+           "/catalog/type/rights": "rights-transfer projects for sale", "/catalog/voltage/extra-high-voltage": "extra-high-voltage projects for sale",
+           "/catalog/voltage/high-voltage": "high-voltage projects for sale", "/catalog/voltage/low-voltage": "low-voltage projects for sale",
+           "/catalog/pref/hokkaido": "projects for sale in Hokkaido"},
+    "zh": {"/": "在售项目", "/needs": "买方的求购需求", "/catalog/type/completed": "竣工交付的在售项目", "/catalog/type/rights": "权利转让的在售项目",
+           "/catalog/voltage/extra-high-voltage": "特别高压的在售项目", "/catalog/voltage/high-voltage": "高压的在售项目",
+           "/catalog/voltage/low-voltage": "低压的在售项目", "/catalog/pref/hokkaido": "北海道的在售项目"},
+}
+AREA_NAME = {"tohoku": ("東北", "Tohoku", "东北"), "tokyo": ("東京", "Tokyo (TEPCO)", "东京"), "chubu": ("中部", "Chubu", "中部"),
+             "hokuriku": ("北陸", "Hokuriku", "北陆"), "kansai": ("関西", "Kansai", "关西"), "chugoku": ("中国", "Chugoku", "中国"),
+             "shikoku": ("四国", "Shikoku", "四国"), "kyushu": ("九州", "Kyushu", "九州")}
+for _slug, (_ja, _en, _zh) in AREA_NAME.items():
+    LINK["ja"]["/catalog/area/" + _slug] = _ja + "エリアの売り案件"
+    LINK["en"]["/catalog/area/" + _slug] = "projects for sale in the " + _en + " area"
+    LINK["zh"]["/catalog/area/" + _slug] = _zh + "区域的在售项目"
+LINK_FMT = {"ja": "蓄電所ブリッジで%sを見る（登録なし）→", "en": "See %s on Chikudensho Bridge (no sign-up) →",
+            "zh": "在蓄电所桥查看%s（英文页面，无需注册）→"}
+# 英語・中国語の文（行き先が買主のリクエストか、それ以外か）
+EN = {"buy": ("The kind of project this article discusses is on sale on Chikudensho Bridge.",
+              "To see how this applies to real projects, browse the ones on sale now."),
+      "sell": ("If you hold a project, you can first see what buyers are looking for.",
+               "Now that you know the steps, see what buyers are looking for.")}
+ZH = {"buy": ("本文讨论的这类项目，正在蓄电所桥上出售。",
+              "读完本文后，可以对照现在在售的项目来看。"),
+      "sell": ("如果您持有项目，可以先看看买方正在寻找什么样的项目。",
+               "了解手续后，可以查看买方的求购需求。")}
+PRICE_RX = re.compile(r"\d\s*(?:億|万)?円|税抜|税込|JPY|¥|USD|\$")
+PLACEMENT = {"top": "col-top", "end": "col-end"}
+
+
+def load_table():
+    rows = {}
+    with open(TABLE, encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            col = (r.get("column") or "").strip()
+            m = re.match(r"^/column-([a-z0-9-]+)$", col)
+            if not m:
+                raise SystemExit("表の住所の形が違う: %r" % col)
+            dest = (r.get("dest") or "").strip()
+            if dest not in DEST:
+                raise SystemExit("表の行き先が決まった頁でない: %s %r" % (col, dest))
+            for k in ("top", "end"):
+                t = (r.get(k) or "").strip()
+                if not t or PRICE_RX.search(t) or "\t" in t or "<" in t:
+                    raise SystemExit("表の文が空か、価格の字・タグがある: %s %s %r" % (col, k, t))
+            if m.group(1) in rows:
+                raise SystemExit("表に同じコラムが2行: %s" % col)
+            rows[m.group(1)] = {"dest": dest, "top": r["top"].strip(), "end": r["end"].strip()}
+    return rows
+
+
+def _projects():
+    try:
+        with open(os.path.join(cb.ROOT, "projects.json"), encoding="utf-8") as fh:
+            return json.load(fh)["projects"]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def live_dest(dest, ps):
+    """件数0の入口の頁（マーケットでは404）を指さない: projects.json に1件も無ければマーケットのトップへ。"""
+    rule = DEST[dest]
+    if rule is None:
+        return dest
+    key, vals = rule
+    return dest if any(p.get(key) in vals for p in ps) else "/"
+
+
+def clean_mark(v):
+    return re.sub(r"^-+|-+$", "", re.sub(r"-{2,}", "-", re.sub(r"[^A-Za-z0-9_-]+", "-", v)))
+
+
+def page_mark(slug, lang):
+    """header.js の pageMark → stripMark と同じ形（コラムの印 col-<slug>・英語 -en・中国語 -zh）。"""
+    sfx = {"ja": "", "en": "-en", "zh": "-zh"}[lang]
+    m = clean_mark("col-" + slug) or "site"
+    m = m[:64 - len(sfx)].rstrip("-") + sfx
+    if len(m) <= 48 and SITE_MARK_RX.match(m):
+        return m
+    m = clean_mark("site-column-" + slug).lower()[:46].rstrip("-") + sfx
+    return m if SITE_MARK_RX.match(m) else "site-page" + sfx
+
+
+def href(lang, dest, slug, pos):
+    """日本語の頁は日本語の一覧・英語と中国語の頁は英語の一覧（/en の下の同じ道）。"""
+    path = dest if lang == "ja" else ("/en" if dest == "/" else "/en" + dest)
+    return "%s%s?src=%s&amp;pos=%s" % (MARKET, path, page_mark(slug, lang), pos)
+
+
+def text_of(lang, row, pos):
+    i = 0 if pos == "top" else 1
+    if lang == "ja":
+        return row[pos]
+    side = "sell" if row["dest"] == "/needs" else "buy"
+    return (EN if lang == "en" else ZH)[side][i]
+
+
+def block(lang, slug, row, dest, pos):
+    name = "entry-" + pos
+    pl = PLACEMENT[pos]
+    link = LINK_FMT[lang] % LINK[lang][dest]
+    inner = ('<p class="scix-entry" data-scix-entry="%s" data-placement="%s" data-nosnippet>%s '
+             '<a target="_top" href="%s" data-cta="%s" data-cta-target="market">%s</a></p>'
+             % (pos, pl, cb.esc(text_of(lang, row, pos)), href(lang, dest, slug, pos), pl, cb.esc(link)))
+    return cb.wrap(name, inner)
+
+
+# 本文の後ろに続く、本文でない段（関連の記事・出典・立場別の導線・よくある質問・出典の見出し）。最後の本文の段のすぐ後に差すため、この頭の前に置く
+TAIL_RX = re.compile(r'<div class="(?:related|related-box|sources?)\b[^"]*"|<!-- scix-guide:')
+TAIL_H2 = re.compile(r"<h2[^>]*>[^<]*(?:よくある質問|FAQ|Frequently [Aa]sked|常见问题|出典|出处|出どころ|Sources|参考にした一次資料|参考的一手资料|"
+                     r"Primary sources|参考表|Reference tables)[^<]*</h2>")
+
+
+def end_pos(s):
+    """本文の終わり＝最後の本文の段のすぐ後。
+    監修の欄（author-box）の前に、本文でない段（関連の記事・出典・立場別の導線・よくある質問）が続いていれば、その一番前の段の頭。
+    無ければ、監修の欄の前の並び（よくある質問・近い話題・全体像の区画）の頭（column_blocks.place が決める）。
+    ほかの生成器の区画の中には差さない。後ろに本文の h2（出典・よくある質問の見出しでない物）がある段（途中の段）は使わない。"""
+    end = cb.end_anchor(s)
+    if end is None:
+        return None
+    blocks = [(m.start(), m.end()) for m in cb.BLOCK_RE.finditer(s)]
+    h1 = cb.h1_end(s)
+    cands = sorted([m.start() for m in TAIL_RX.finditer(s, h1, end)] + [m.start() for m in TAIL_H2.finditer(s, h1, end)])
+    for p in cands:
+        if any(a <= p < b for a, b in blocks):
+            continue
+        rest = TAIL_H2.sub("", cb.BLOCK_RE.sub("", s[p:end]))
+        if re.search(r"<h2\b", rest):
+            continue
+        return p
+    return end
+
+
+TABLE_ROWS = None
+PROJECTS = None
+
+
+def apply(r, s):
+    global TABLE_ROWS, PROJECTS
+    if TABLE_ROWS is None:
+        TABLE_ROWS, PROJECTS = load_table(), _projects()
+    s = cb.strip(cb.strip(s, "entry-top"), "entry-end")
+    slug, lang = cb.slug_of(r), cb.lang_of(r)
+    if slug in cb.LAND:
+        return s
+    row = TABLE_ROWS.get(slug)
+    if row is None:
+        if lang == "ja":
+            print("表に行が無い:", r)
+        return s
+    dest = live_dest(row["dest"], PROJECTS)
+    top = cb.top_anchor(s)
+    if top is None:
+        print("読み始めの置き場が見つからない:", r)
+        return s
+    s = cb.place(s, "entry-top", block(lang, slug, row, dest, "top"), top)
+    end = end_pos(s)
+    if end is None:
+        print("本文の終わりの置き場が見つからない:", r)
+        return s
+    return cb.place(s, "entry-end", block(lang, slug, row, dest, "end"), end)
+
+
+def summary():
+    """表の行き先ごとの本数（言葉ごと・入れた頁だけ）。"""
+    rows, ps = load_table(), _projects()
+    out = {}
+    for p in cb.column_files():
+        r = cb.rel(p)
+        slug, lang = cb.slug_of(r), cb.lang_of(r)
+        if slug in cb.LAND or slug not in rows:
+            continue
+        d = live_dest(rows[slug]["dest"], ps)
+        out.setdefault(lang, {}).setdefault(d, 0)
+        out[lang][d] += 1
+    return out
+
+
+if __name__ == "__main__":
+    if "--summary" in sys.argv:
+        for lang, m in summary().items():
+            print(lang, sum(m.values()), json.dumps(dict(sorted(m.items(), key=lambda x: -x[1])), ensure_ascii=False))
+        sys.exit(0)
+    sys.exit(cb.run_all(apply, "--check" in sys.argv))

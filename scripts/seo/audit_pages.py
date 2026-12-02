@@ -220,7 +220,7 @@ def projects_counts():
 
 AREA_SLUG = {"hokkaido": "北海道", "tohoku": "東北", "tokyo": "東京", "chubu": "中部", "hokuriku": "北陸", "kansai": "関西",
              "chugoku": "中国", "shikoku": "四国", "kyushu": "九州"}
-VOLT_SLUG = {"extra-high-voltage": "特別高圧", "high-voltage": "高圧"}
+VOLT_SLUG = {"extra-high-voltage": "特別高圧", "high-voltage": "高圧", "low-voltage": "低圧"}   # 低圧の入口はマーケットの /catalog/voltage/low-voltage（2026-12-02 コラムの1行の入口から）
 
 
 def pages():

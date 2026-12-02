@@ -8,8 +8,9 @@
    出す頁（header.js の 7g の stripWanted だけが決め、当たる頁でだけ load の後にこの部品を読む）:
      ・市場ノート /research・/research/flash・/research/<YYYY-MM>・/research/data … 常に
      ・ナレッジの入口 /knowledge … 常に
-     ・日本語のコラム /column-<slug> … 半分だけ（効き目を比べる）。土地の持ち主向けの4本（land-buyback・land-lease・land-value・land-zoning）は出さない
-       分け方の式（Python で同じに再現できる）: sum(ord(ch) for ch in slug) % 2 == 0 の頁に出す（slug＝/column- の後ろ・.html なし）
+     ・コラム（日・英・中）… 出さない（2026-12-02 まで日本語のコラムの半分に出して比べた＝式 sum(ord(ch) for ch in slug) % 2 == 0。
+       帯のある側 594→10（1.7%）・無い側 664→14（2.1%）で差が無かったので外し、話に合う売り案件の頁への1行の入口を HTML に焼いた
+       ＝scripts/add_column_market_entry.py。下の「コラムは本文の終わり」の差す所の決め方（spot）は、使わなくなったが残してある）
      ・英語・中国語・トップ・/market-data・入力のフォームの頁には出さない
    出す所: コラムは本文の終わり（関連の記事・よくある質問・近い話題・全体像・監修の欄のうち、h1 より後で一番先に来る物の前）。
            市場ノートは本文の終わり（引用のしかたの段か、下の案内の段の前・無ければ下の帯の前）。ナレッジは書き手の欄の段の前。
@@ -34,7 +35,7 @@
      プレスリリースの1本目のリンクの着き先で、着いた人は頁の頭を見るので、終わりでなく上に出す（会社案内と同じ考え方）。
 
    2026-11-25（3）英語の頁と、送信後の頁（header.js が window.SCIX_STRIP.lang='en'・kind を渡す）:
-     ・英語の頁: /en/knowledge・/en/research とその下・英語のコラム全部（土地の持ち主向けを除く）・/en/company・/en/qa・/en/faq・/en/glossary・/en/guide-<slug>・
+     ・英語の頁: /en/knowledge・/en/research とその下・/en/company・/en/qa・/en/faq・/en/glossary・/en/guide-<slug>・（英語のコラムは 2026-12-02 から出さない）
        /en/market-data・/en/market-entry-guide・/en/primer・/en/thanks に、英語の案件の帯。差す所は日本語の頁と同じ決め方（/en を外した道で見る）。
        元: カードの口 ?lang=en（英語の名前 name と場所 placeEn が返る）。英語で返らない欄は出さない（場所が無ければ空・名前に日本語の字が残る物は使わない・
        渡し方と電力の手続きの段は、決まった言葉の表に当たる物だけ英語で出す）。言葉はトップの英語のカード（/site-cards.js の T.en）と同じ、
