@@ -4,10 +4,10 @@ lang: en
 title: Japan BESS Market Overview: Revenue, Grid, Projects | ScienceX
 h1: Japan's grid-scale battery (BESS) market on one page — and where each question is answered
 h1_sub: Revenue, grid connection, ways to buy, market data and projects for sale
-description: Japan's grid-scale battery (BESS) market on one page: the three revenue markets, grid connection steps, ways to acquire a project, FEFTA questions, monthly data and projects for sale.
+description: Japan’s grid-scale battery (BESS) market on one page: three revenue markets, grid connection, ways to buy, market data and projects for sale.
 columns: en/column-revenue, en/column-balancing-market, en/column-eprx, en/column-capacity-market, en/column-lda, en/column-merchant, en/column-development, en/column-grid, en/column-grid-rules, en/column-nonfirm, en/column-buyer-structures, en/column-transfer, en/column-buyer-check, en/column-foreign-investor, en/column-jcstar
 published: 2026-11-23
-modified: 2026-11-23
+modified: 2026-12-16
 ---
 
 ## @lead
