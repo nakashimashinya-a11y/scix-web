@@ -13,7 +13,7 @@
   img        alt が無い
   sitemap    index の頁が sitemap に無い・sitemap の住所にファイルが無い・noindex の頁が sitemap にある
   トップ3頁  最初の節が class の先頭 hero の節で、案件のカード（id="top-cards"・<!--S:cards-->の焼いた行）から始まる・価格を書いていない・
-             /site-cards.js を読む・最初の節に会社案内とお問い合わせのリンクがある（2026-11-22 トップ＝蓄電所マーケットのカードの一覧）
+             /site-cards.js を読む・最初の節に会社案内とお問い合わせのリンクがある（2026-11-22 トップ＝蓄電所ブリッジのカードの一覧）
 表示幅は全角2・半角1で数える（検索結果の切れ目のおおよそ）。
 
   2026-11-22 に足した物（中島「Seo 対策も徹底してやって」）:
@@ -23,7 +23,7 @@
   robots     index の頁に max-image-preview:large が無い
   sitemap    hreflang が頁の中と違う（x-default を含む）・lastmod が頁の dateModified と違う
   llms.txt   sitemap の頁の題を全部載せていない
-  入口リンク コラムの末尾の蓄電所マーケットの入口が絞り込みの検索（?area=・?voltage=）・件数0の入口を指している
+  入口リンク コラムの末尾の蓄電所ブリッジの入口が絞り込みの検索（?area=・?voltage=）・件数0の入口を指している
   市場データ 表に caption・th scope・time が無い・「いちばん新しい行の1文」の数字が表に無い・月報の img に width・height が無い
   対の頁     英語・中国語のコラムに「あわせて読む」・用語集へのリンクが無い（日本語の対にあるものだけ）
   GA の区画  全 html（404・thanks も）の gtag の区画が scripts/build_ga_tag.py の形でない・無い・2個ある（2026-11-22 指示4＝計測のノイズ）

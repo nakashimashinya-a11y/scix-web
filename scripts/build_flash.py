@@ -5,7 +5,7 @@
 頁の並び（2026-11-30 中島「予測と速報が２重になっていて、同じデータが２かいでてるよね。…毎日見るユーザーの立場から見直して。あと、コラムへを見てを強くしないとここだけではデータ不足だよね」
 「みんな電力管区べつにみたいよりも、電力管区を並べて違いを見たいよね。全体的に作り直して」）: 毎日変わる数字が先・変わりにくい材料が後・実績と見通しは同じ図・同じ数字は1回・管区は並べて見せる。
   頭（名前・1行の説明・データの時点の札・目次）→ きょうの要点（#today・中に「今月の動き3つ」＝bin/press_release.py がこの見出しの下の3文を読む）→
-  管区を並べて見る｜需給調整市場（#outlook＝蓄電所マーケットのエリアの頁が ?area=<slug>#outlook で結ぶ。商品ごとに9管区を並べる図〔印 #grid・押さなくても全部の商品〕・なぜ高い・なぜ安い〔#why〕・管区ごとの小さな図・選んだ管区の札・管区の違いのもと）→
+  管区を並べて見る｜需給調整市場（#outlook＝蓄電所ブリッジのエリアの頁が ?area=<slug>#outlook で結ぶ。商品ごとに9管区を並べる図〔印 #grid・押さなくても全部の商品〕・なぜ高い・なぜ安い〔#why〕・管区ごとの小さな図・選んだ管区の札・管区の違いのもと）→
   全国の流れ（#national）→ 卸電気（#jepx・先にエリアを並べる）→ これからの予定と、見通しの材料（#schedule・#drivers）→ 見通しの決め方と確かさ（#accuracy）→
   読み解くコラム（#columns・各段の終わりにもコラムへの札）→ データの時点と出典（#asof）。見通しの無い日は #schedule と #accuracy が無い（実績だけ）。頁に <table> は置かない。
   図は、頁の中の台本（AREA_JS）が頁の中の JSON（fl-area-data）から描く物と、作ってある SVG の絵（e4・e5・e6・j1・j2・j4 の6枚。ほかの5枚は頁に出さないが、住所は残す）。
@@ -554,12 +554,12 @@ def jsonld(d, lang, title, desc, modified, outlook=False):
 
 
 def market_links(areas, live):
-    """話題に合う蓄電所マーケットの入口（日本語・静的な入口の頁だけ）。①需給調整市場の表の下＝需給調整市場に参加済みの蓄電所／②卸電気の表の下＝エリアごとの売り案件。
+    """話題に合う蓄電所ブリッジの入口（日本語・静的な入口の頁だけ）。①需給調整市場の表の下＝需給調整市場に参加済みの蓄電所／②卸電気の表の下＝エリアごとの売り案件。
     areas＝[(エリア名, 入口の道)]（公開一覧 projects.json で1件以上あるエリアだけ）・live＝運転中の案件の数（0なら①は出さない）。数・価格は書かない。"""
     at = ' target="_top" data-cta="body" data-cta-target="market"'
-    e = ('<p class="md-note">需給調整市場に参加している蓄電所の売り案件は、蓄電所マーケットの <a href="%s/catalog/stage/market"%s>「需給調整参加済み」の一覧</a> で'
+    e = ('<p class="md-note">需給調整市場に参加している蓄電所の売り案件は、蓄電所ブリッジの <a href="%s/catalog/stage/market"%s>「需給調整参加済み」の一覧</a> で'
          '登録なしで見られます（価格と資料は無料の登録のあと）。</p>' % (MARKET, at)) if live else ""
-    j = ('<p class="md-note">管区ごとの売り案件（蓄電所マーケット・登録なしで一覧）: %s</p>' % " ／ ".join(
+    j = ('<p class="md-note">管区ごとの売り案件（蓄電所ブリッジ・登録なしで一覧）: %s</p>' % " ／ ".join(
         '<a href="%s/%s"%s>%s</a>' % (MARKET, path, at, esc(name)) for name, path in areas)) if areas else ""
     return e, j
 
@@ -709,7 +709,7 @@ PROD_HINT = {"1-0": ("電気の乱れに10秒以内で応える力", "responds t
              "3-1": ("15分以内に応える力", "responds within 15 minutes"),
              "3-2": ("60分以内に応える力（太陽光などの読み違いを埋める）", "responds within 60 minutes, covering solar and other forecast errors")}
 SCSS = """
-#outlook,#schedule,#accuracy,#drivers{scroll-margin-top:96px}   /* 印（#outlook など）に着いた時に、上の帯が見出しを隠さない（蓄電所マーケットのエリアのページから ?area=<slug>#outlook で来る） */
+#outlook,#schedule,#accuracy,#drivers{scroll-margin-top:96px}   /* 印（#outlook など）に着いた時に、上の帯が見出しを隠さない（蓄電所ブリッジのエリアのページから ?area=<slug>#outlook で来る） */
 #outlook h3,#schedule h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px}
 .fl-pick{display:none;flex-wrap:wrap;gap:6px}
 .fl-js .fl-pick{display:flex}
@@ -1217,16 +1217,16 @@ def market_counts(root=None):
 
 
 def market_link(a, lang):
-    """管区の売り案件への結び（蓄電所マーケット・登録なしで一覧）。住所は market-data の頁の管区の入口と同じ形。件数は公開一覧から取れる時だけ。価格・案件名は書かない。"""
+    """管区の売り案件への結び（蓄電所ブリッジ・登録なしで一覧）。住所は market-data の頁の管区の入口と同じ形。件数は公開一覧から取れる時だけ。価格・案件名は書かない。"""
     J = lang == "ja"
     by, tot = market_counts()
     n = tot if a == NAT else by.get(a)
     if J:
         url = MARKET + "/" if a == NAT else "%s/catalog/area/%s" % (MARKET, AREA_SLUG[a])
-        txt = ("売りに出ている蓄電所を見る" if a == NAT else "%s管区で売りに出ている蓄電所を見る" % a) + "（%s蓄電所マーケット・登録なしで一覧）" % ("%d件・" % n if n else "")
+        txt = ("売りに出ている蓄電所を見る" if a == NAT else "%s管区で売りに出ている蓄電所を見る" % a) + "（%s蓄電所ブリッジ・登録なしで一覧）" % ("%d件・" % n if n else "")
     else:
         url = MARKET + "/en"
-        txt = ("See battery storage projects for sale" if a == NAT else "See battery storage projects for sale in %s" % AREA_EN[a]) + " (%sChikudensho Market, no sign-up)" % ("%d listed, " % n if n else "")
+        txt = ("See battery storage projects for sale" if a == NAT else "See battery storage projects for sale in %s" % AREA_EN[a]) + " (%sChikudensho Bridge, no sign-up)" % ("%d listed, " % n if n else "")
     return '<p class="fl-mkl"><a href="%s" target="_top" data-cta="body" data-cta-target="market">%s</a></p>' % (esc(url), esc(txt))
 
 
@@ -3979,7 +3979,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
         more = ('<ul class="rp-list" style="margin-top:14px">'
                 '<li><a class="t" href="/research">蓄電所の市場ノート（月号・毎月1日）</a><p>前月の全日の数字を、需給調整市場・卸電力市場・容量市場の順に図でまとめた号。PDF あり。</p></li>'
                 '<li><a class="t" href="/research/data">市場データ（号をまたいだ推移・CSV）</a><p>卸電力市場の管区ごとの月ごとの推移と、容量市場のエリアプライス（管区ごとの価格）。</p></li>'
-                '<li><a class="t" href="/market-data">系統用蓄電池の売り案件 市場データ</a><p>当社の蓄電所マーケットに載る売り案件の、管内別・電圧別などの集計（毎朝更新）。</p></li>'
+                '<li><a class="t" href="/market-data">系統用蓄電池の売り案件 市場データ</a><p>当社の蓄電所ブリッジに載る売り案件の、管内別・電圧別などの集計（毎朝更新）。</p></li>'
                 '</ul><p class="md-note" style="margin-top:12px">図や数値は、出典を明記すればそのままお使いいただけます（<a href="/press">引用・転載ガイド</a>）。</p>')
         footer = bmd.FOOTER
     else:
@@ -4021,7 +4021,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
                 '</ul><p class="md-note" style="margin-top:12px">Charts and figures may be reused with the source stated (<a href="/en/press">citation guide</a>).</p>')
         footer = bmd.EN_FOOTER
     mk = ('<div class="fl-mk"><p>%s</p><a class="btn-primary" href="%s" data-cta="body" data-cta-target="market">%s</a></div>' % (
-        ("いま売りに出ている蓄電所の案件は、蓄電所マーケットで登録なしで一覧できます（価格と資料は無料の登録のあと）。", "https://dealroom.scix.co.jp/", "蓄電所マーケットで案件を見る") if J else
+        ("いま売りに出ている蓄電所の案件は、蓄電所ブリッジで登録なしで一覧できます（価格と資料は無料の登録のあと）。", "https://dealroom.scix.co.jp/", "蓄電所ブリッジで案件を見る") if J else
         ("Battery storage projects for sale in Japan are listed on our marketplace; browse without signing up (prices and documents after free registration).", "https://dealroom.scix.co.jp/en", "See projects for sale")))
     mk_e, mk_j = market_links(areas, live) if v2 else ("", "")
     F = fig_sections(d, lang, figs, ver)

@@ -212,7 +212,7 @@ cp "$TMP" projects.json && rm -f "$TMP"
 # トップに焼き込んである件数・MW・都道府県数も一緒に更新する（JSでは描かない）
 python3 scripts/inject_stats.py || fail "件数の焼き込みに失敗"
 # 市場データと管内別の一覧も同じ projects.json から焼き直す（2026-10-29）。英語の市場データ・集計の CSV・
-# 買主のリクエストの選択肢ごとの数（蓄電所マーケットの公開の口を読む。読めなければ前の控えのまま）も同じ回に（2026-11-22）
+# 買主のリクエストの選択肢ごとの数（蓄電所ブリッジの公開の口を読む。読めなければ前の控えのまま）も同じ回に（2026-11-22）
 python3 scripts/build_market_data.py --fetch-needs || fail "市場データの焼き直しに失敗"
 MD_FILES="market-data.html en/market-data.html zh-market-data.html files/market-data"
 python3 scripts/build_feed.py || fail "フィードの生成に失敗"

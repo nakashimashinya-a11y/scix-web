@@ -50,7 +50,7 @@
 | 低圧 | low voltage (LV) | 同上 | 低压 |
 | 名義変更（申込者の地位を買主へ移す） | transfer of applicant status (assignment of contractual status) | — | 申请人地位转让（名義変更） |
 | 権利渡し／完成渡し | sale of development rights / sale on completion | — | 权利转让／竣工后转让 |
-| 蓄電所マーケット | Chikudensho Market（初出は our marketplace for grid-scale BESS projects を添える） | 当社のサービス名 | 蓄电所市场（Chikudensho Market） |
+| 蓄電所ブリッジ | Chikudensho Bridge（初出は our marketplace for grid-scale BESS projects を添える）。2026-12-02 から。前は Chikudensho Market（同じ名前の他社の売買の場があるため替えた・住所 dealroom.scix.co.jp は同じ） | 当社のサービス名 | 蓄电所桥（Chikudensho Bridge）。前は 蓄电所市场（Chikudensho Market）。月報の名前「蓄电所市场笔记」はサービス名でないので替えない |
 | 管区・エリア「中国」 | Chugoku | — | 中国地区（日本本州西部） |
 | 1兆8,506億円 | ¥1.8506 trillion（表示どおり。丸めない） | — | 1.8506万亿日元 |
 | 待機（調整力＝ΔkW を控えておくこと） | 2026-12-01 から日本語は「待機」（調整力の言い換え）。英語は standby（頁の初出に1文で説明。正式名 balancing capacity（ΔkW）は「言葉との対応」の段に） | — | 中国語は 待命（頁の初出に1文で説明） |

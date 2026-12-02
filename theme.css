@@ -1,7 +1,7 @@
 /* ======================================================
-   ScienceX — 全ページ共通の見た目（2026-11-15〜 蓄電所マーケットと同じ見た目）
+   ScienceX — 全ページ共通の見た目（2026-11-15〜 蓄電所ブリッジと同じ見た目）
 
-   2026-11-15: 本体のサイトを蓄電所マーケットの見た目に合わせて再デザインした。
+   2026-11-15: 本体のサイトを蓄電所ブリッジの見た目に合わせて再デザインした。
    背景は、マーケットの入口が地味で目立たない・白黒の四角ばかりで暗い、という見直し（イラストを使い、色と丸みを足す）。
 
    マーケット（dealroom.scix.co.jp の public/pf.css）と同じにする:
@@ -306,7 +306,7 @@ body > header:not(.scix-header) :is(.brand,.nav-links a:not(.nav-cta)){color:var
 .risk-card[style*="background:var(--navy)"] [style*="color:rgba(255,255,255"]{color:var(--m-muted)!important}
 .risk-card[style*="background:var(--navy)"] :is(strong,h3,h4){color:var(--m-ink)!important}
 
-/* ---------- 13. 案件一覧の蓄電所マーケットの案内（/projects） ---------- */
+/* ---------- 13. 案件一覧の蓄電所ブリッジの案内（/projects） ---------- */
 .dr2-promo{padding:56px 0;background:linear-gradient(118deg,#9EEBC8 0%,#DDF8EA 52%,#FFF3B8 100%);border-radius:var(--m-r-lg);margin:24px 14px}
 .dr2-promo .section-subtitle{max-width:760px;margin:0 0 28px!important}
 .dr2-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -474,7 +474,7 @@ section:not(:is(.hero,.cta,.f-hero,.kh,.contact-hero,.legal-hero,.article-header
 .rp-list .d{font-family:var(--m-num);font-weight:700;color:var(--m-green)!important}
 
 /* 下の帯（2026-11-23）: 白地・上の縁に紺の2pxの線（上の帯の下の線の鏡）・字は紺。マーケットの下の帯と同じ形。
-   header.js が DOM の準備の後に中身を組み替える（footer.scix-footer.scix-ft・1段目 ロゴ／蓄電所マーケットのまとまり／ログイン・無料で登録、2段目 入口ごとの列、3段目 会社の行と言葉の切り替え、4段目 著作権）。
+   header.js が DOM の準備の後に中身を組み替える（footer.scix-footer.scix-ft・1段目 ロゴ／蓄電所ブリッジのまとまり／ログイン・無料で登録、2段目 入口ごとの列、3段目 会社の行と言葉の切り替え、4段目 著作権）。
    ここは JavaScript が動かない時と組み替える前の一瞬の形（同じ白い帯・左寄せ・文字のロゴは紺の画像のロゴに置き換える）。紺一色の帯に戻さない。 */
 .scix-footer{background:#fff!important;background-image:none!important;margin-top:56px!important;padding:0!important;border:0!important;border-top:2px solid #1F2A48!important;border-radius:0!important;box-shadow:none!important;color:#24304A!important;font-weight:400!important;text-align:left!important}
 .scix-footer::before{display:none!important}
@@ -562,7 +562,7 @@ section :is(p,li,dd,td) a:not([class]):not([style*="color"]){color:var(--m-blue)
 @media (max-width: 640px) { .mk-doors.mk-2 { grid-template-columns: 1fr !important; } }
 
 /* ======================================================
-   トップ（日英中）の最初の節＝蓄電所マーケットの案件のカード（2026-11-22）
+   トップ（日英中）の最初の節＝蓄電所ブリッジの案件のカード（2026-11-22）
    見出しの箱・絵の扉は置かず、1行の見出しと電圧の3つのボタンのすぐ下を案件のカードにする。
    カードの中身は、最初は projects.json から焼いた匿名の行（scripts/inject_stats.py）で、読めたときだけ /site-cards.js が写真つきに差し替える。
    同じ形（枠・行の高さ）なので、差し替えても跳ねない。価格の欄は無い。

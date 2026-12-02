@@ -455,11 +455,11 @@ def apply_knowledge(path: str, src: str, lang: str) -> str:
 
 CTA_TEXT = {
     "en": ("Looking at projects for sale?",
-           "Chikudensho Market lists them without registration — project name, prefecture and city, size, voltage, sale type, procedural stage and photos. Prices and documents follow free registration.",
-           "See projects on Chikudensho Market →", "Contact us", "/en/contact"),
+           "Chikudensho Bridge lists them without registration — project name, prefecture and city, size, voltage, sale type, procedural stage and photos. Prices and documents follow free registration.",
+           "See projects on Chikudensho Bridge →", "Contact us", "/en/contact"),
     "zh": ("在找在售的项目吗？",
-           "在蓄电所市场无需注册即可查看项目名称、所在县市、规模、电压、交易方式、手续阶段与照片；价格与资料在免费注册后可见。",
-           "在蓄电所市场查看项目 →", "联系我们", "/zh-contact"),
+           "在蓄电所桥无需注册即可查看项目名称、所在县市、规模、电压、交易方式、手续阶段与照片；价格与资料在免费注册后可见。",
+           "在蓄电所桥查看项目 →", "联系我们", "/zh-contact"),
 }
 BTN = "display:inline-block;padding:12px 22px;margin:8px 10px 0 0;font-size:.95rem;text-decoration:none"
 
@@ -482,10 +482,10 @@ def end_btn(lang: str) -> str:
 
 def contact_market(lang: str) -> str:
     if lang == "en":
-        h, p, b = ("Before you write", "The projects themselves are listed on Chikudensho Market, with no registration needed to browse. If you have a question, please use the form below.",
-                   "See projects on Chikudensho Market →")
+        h, p, b = ("Before you write", "The projects themselves are listed on Chikudensho Bridge, with no registration needed to browse. If you have a question, please use the form below.",
+                   "See projects on Chikudensho Bridge →")
     else:
-        h, p, b = ("联系之前", "在售的项目本身已刊登在蓄电所市场，浏览无需注册。如有疑问，请使用下方的表单。", "在蓄电所市场查看项目 →")
+        h, p, b = ("联系之前", "在售的项目本身已刊登在蓄电所桥，浏览无需注册。如有疑问，请使用下方的表单。", "在蓄电所桥查看项目 →")
     return (f'\n<aside class="scix-hub-cta" data-cta="contact-market" style="box-sizing:border-box;width:calc(100% - 32px);max-width:760px;margin:28px auto 8px;padding:20px 24px;'
             f'background:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(31,42,72,.08);border-left:6px solid #F97316">'
             f'<p style="margin:0 0 4px;font-weight:800;color:#1F2A48">{html.escape(h)}</p>'
