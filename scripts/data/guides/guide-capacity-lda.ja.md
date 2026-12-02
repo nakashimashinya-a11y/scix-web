@@ -6,7 +6,7 @@ h1: 容量市場・LDA・トーリング・フルマーチャント — 蓄電�
 description: 蓄電池の長い収入をどう組むかの全体ガイドです。容量市場メインオークションの約定価格の推移、長期脱炭素電源オークション（LDA）の20年の固定収入と落札率、トーリングとフルマーチャントの意味まで、当社のコラム5本の要点を並べて各コラムへ案内します。
 columns: column-capacity-market, column-lda, column-auction, column-merchant, column-long-term-contract
 published: 2026-11-22
-modified: 2026-11-23
+modified: 2026-12-15
 ---
 
 ## @tldr
