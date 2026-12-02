@@ -1,13 +1,13 @@
 ---
 slug: guide-balancing-market
 lang: ja
-title: EPRX（電力需給調整力取引所）と需給調整市場のガイド｜商品・取引実績・上限価格・飽和｜サイエンスエックス
+title: 需給調整市場の全体ガイド｜商品・数字・上限・飽和のコラム21本を順に案内｜サイエンスエックス
 h1: EPRXと需給調整市場のガイド
 h1_sub: 商品・取引実績・上限価格・飽和を、1ページで
-description: EPRX（電力需給調整力取引所）が運営する需給調整市場を1ページで。5つの商品、9エリアの取引実績、2026年の前日取引化と上限10円、もう一枚の天井「一定額」、蓄電池は飽和したのかまで、コラム21本の要点を案内します。
+description: 需給調整市場について当社が書いたコラム21本の全体ガイドです。5つの商品と運営する取引所、9エリアの数字、2026年の前日取引化と上限10円、もう一枚の天井「一定額」、蓄電池は飽和したのかまで、要点を知りたい順に並べて各コラムへ案内します。
 columns: column-balancing-market, column-eprx, column-area-data, column-day-ahead, column-price-cap, column-bidding-ceiling-market, column-bidding-ceiling, column-bidding-ceiling-law, column-bidding-ceiling-calc, column-bidding-ceiling-monitoring, column-balancing-saturation, column-balancing-saturation-volume, column-balancing-saturation-supply, column-balancing-saturation-floor, column-aggregator-fee, column-aggregators, column-aggregators-roster, column-aggregators-volume, column-aggregators-pricing, column-aggregators-switching, column-aggregators-overseas
 published: 2026-11-22
-modified: 2026-11-29
+modified: 2026-12-02
 ---
 
 ## @lead
@@ -22,8 +22,8 @@ modified: 2026-11-29
 
 ## @top
 
-いま売りに出ている蓄電所は、蓄電所マーケットで登録なしで見られます。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せています。価格と資料は無料登録のあとです。
-→ [蓄電所マーケットで案件を見る](https://dealroom.scix.co.jp/)
+いま売りに出ている蓄電所は、蓄電所ブリッジで登録なしで見られます。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せています。価格と資料は無料登録のあとです。
+→ [蓄電所ブリッジで案件を見る](https://dealroom.scix.co.jp/)
 
 ## 需給調整市場とEPRXとは
 
@@ -107,7 +107,7 @@ more: くわしくは: [EPRXとは（参加までの流れ）](/column-eprx)／[
 
 ## @next
 
-- 買いたい方：[蓄電所マーケットの案件一覧](https://dealroom.scix.co.jp/)へ（登録なしで見られます）。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せていて、価格と資料は無料登録のあとです。載せているのは接続検討の回答が出た案件だけです。
+- 買いたい方：[蓄電所ブリッジの案件一覧](https://dealroom.scix.co.jp/)へ（登録なしで見られます）。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せていて、価格と資料は無料登録のあとです。載せているのは接続検討の回答が出た案件だけです。
 - 売りたい方（接続検討の回答が出た案件をお持ちの方）：当社が買い取るか、買い手におつなぎします。→ [売却のご相談](/sell-form)
 - 市場の数字を見る：[売り案件の市場データ（毎朝更新）](/market-data)
 - 収入の全体から読む：[蓄電池の3つの収益源](/column-revenue)／[系統用蓄電所の管区別収益](/column-regional-revenue)／[容量市場メインオークションと蓄電池](/column-capacity-market)

@@ -681,7 +681,7 @@
       <div class="form-card">
         <h2>お問い合わせフォーム</h2>
         <p class="form-lead">以下のフォームにご記入ください。内容を確認の上、担当よりご連絡いたします。</p>
-        <p class="form-lead" style="margin-top:-6px;">連系時期・検討の順・蓄電所マーケットの登録・価格などは、先に<a href="/faq" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none;">よくあるご質問</a>でお答えしています。</p>
+        <p class="form-lead" style="margin-top:-6px;">連系時期・検討の順・蓄電所ブリッジの登録・価格などは、先に<a href="/faq" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none;">よくあるご質問</a>でお答えしています。</p>
 
         <form id="contactForm" action="/api/contact" method="POST">
           <!-- Inquiry Type -->
@@ -700,7 +700,7 @@
           <!-- 案件IDバナー（/projects から ?pid= 付きで来訪したとき表示） -->
           <div id="pidBanner" style="display:none;margin-bottom:24px;padding:14px 18px;border:1px solid var(--gold);border-left:3px solid var(--gold);border-radius:8px;background:var(--gold-pale);font-size:13px;color:var(--navy);line-height:1.7;">
             ご関心の案件: <strong id="pidLabel"></strong><br>
-            <span style="color:var(--text-secondary);font-size:12px;">この案件IDを添えてお送りします。価格と資料は、蓄電所マーケットの無料登録のあとにご覧いただけます。</span>
+            <span style="color:var(--text-secondary);font-size:12px;">この案件IDを添えてお送りします。価格と資料は、蓄電所ブリッジの無料登録のあとにご覧いただけます。</span>
           </div>
 
           <!-- Name & Company -->
@@ -741,7 +741,7 @@
 
           <!-- 買い手のときだけ出す条件（すべて任意・required は付けない） -->
           <div id="buyerNewFields" style="display:none;">
-            <p style="margin:0 0 16px;padding:12px 16px;background:#F5F5F3;border-left:4px solid #C49A3C;border-radius:4px;font-size:0.9rem;line-height:1.8;color:#1F2A48">今売りに出ている案件は、<a target="_top" href="https://dealroom.scix.co.jp/" data-cta="contact" data-cta-target="market" style="color:#1F2A48;font-weight:600">蓄電所マーケット</a>で登録なしで見られます（案件名・県と市区町村・規模・電力の手続きの段・写真まで。価格と資料は無料の登録のあと）。条件を出しておきたい方は、<a target="_top" href="https://dealroom.scix.co.jp/register?next=%2Fneed-edit" rel="nofollow" style="color:#1F2A48;font-weight:600">ほしい蓄電所をリクエスト</a>できます。このフォームからのご相談も承ります。</p>
+            <p style="margin:0 0 16px;padding:12px 16px;background:#F5F5F3;border-left:4px solid #C49A3C;border-radius:4px;font-size:0.9rem;line-height:1.8;color:#1F2A48">今売りに出ている案件は、<a target="_top" href="https://dealroom.scix.co.jp/" data-cta="contact" data-cta-target="market" style="color:#1F2A48;font-weight:600">蓄電所ブリッジ</a>で登録なしで見られます（案件名・県と市区町村・規模・電力の手続きの段・写真まで。価格と資料は無料の登録のあと）。条件を出しておきたい方は、<a target="_top" href="https://dealroom.scix.co.jp/register?next=%2Fneed-edit" rel="nofollow" style="color:#1F2A48;font-weight:600">ほしい蓄電所をリクエスト</a>できます。このフォームからのご相談も承ります。</p>
             <div class="form-row">
               <div class="form-group">
                 <label>電圧</label>
@@ -1294,7 +1294,7 @@ function showMailFallback(form, data) {
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
-        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
+        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所ブリッジ</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
         <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>

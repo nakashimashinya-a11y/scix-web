@@ -4,7 +4,7 @@
 
 見ること:
   1. 決まり（ネット無し）: 小さい区分を「その他」にまとめるか・控えに案件の番号や名前が入らないか・まとめた区分の名前を注に書かないか。
-  2. 控え files/market-data/open-cards-summary.json の数が、蓄電所マーケットの公開のカードの口から今数え直した数と合うか（--live のとき）。
+  2. 控え files/market-data/open-cards-summary.json の数が、蓄電所ブリッジの公開のカードの口から今数え直した数と合うか（--live のとき）。
   3. 頁（market-data.html・en/market-data.html）の新しい段に、控えと projects.json から作った段がそのまま入っているか。
   4. projects.json から作った段（管内×規模・取得の形×規模・管内×運転開始）に使う項目（管内・電圧・出力・取得の形）が、
      同じ番号の公開のカードと合うか（--live のとき）。

@@ -4,10 +4,10 @@ lang: en
 title: Japan BESS Market Overview: Revenue, Grid, Projects | ScienceX
 h1: Japan's grid-scale battery (BESS) market on one page — and where each question is answered
 h1_sub: Revenue, grid connection, ways to buy, market data and projects for sale
-description: Japan's grid-scale battery (BESS) market on one page: the three revenue markets, grid connection steps, ways to acquire a project, FEFTA questions, monthly data and projects for sale.
+description: Japan’s grid-scale battery (BESS) market on one page: three revenue markets, grid connection, ways to buy, market data and projects for sale.
 columns: en/column-revenue, en/column-balancing-market, en/column-eprx, en/column-capacity-market, en/column-lda, en/column-merchant, en/column-development, en/column-grid, en/column-grid-rules, en/column-nonfirm, en/column-buyer-structures, en/column-transfer, en/column-buyer-check, en/column-foreign-investor, en/column-jcstar
 published: 2026-11-23
-modified: 2026-11-23
+modified: 2026-12-02
 ---
 
 ## @lead
@@ -18,11 +18,11 @@ A starting point for anyone looking at Japan's grid-scale battery storage (BESS)
 
 - A grid-scale battery in Japan earns from three markets — the balancing market (EPRX), wholesale power (JEPX) and the capacity market (OCCTO) — on merchant revenue, not a feed-in tariff.
 - Grid access is the bottleneck. As of the end of June 2026, 1.28 GW of grid-scale batteries were connected, against about 211 GW of connection studies and about 41 GW of contract applications received (ANRE).
-- On Chikudensho Market, projects that already hold a connection study response are sold as a completed-build handover or as a transfer of rights; the ones we list can be viewed without registration.
+- On Chikudensho Bridge, projects that already hold a connection study response are sold as a completed-build handover or as a transfer of rights; the ones we list can be viewed without registration.
 
 ## @top
 
-Grid-scale battery projects in Japan that hold a connection study response are for sale on Chikudensho Market, open to view without registration. Prices and documents follow a free registration.
+Grid-scale battery projects in Japan that hold a connection study response are for sale on Chikudensho Bridge, open to view without registration. Prices and documents follow a free registration.
 
 ## The market in 30 seconds
 
@@ -115,15 +115,15 @@ more: The full guide: [](/en/guide-buy-sell) · Columns: [](/en/column-buyer-str
 - **[Market data for the Notes](/en/research/data)** — the series behind the Notes, as CSV.
 - **[Market research](/en/research)** — the entry page for both.
 
-## Projects for sale on Chikudensho Market
+## Projects for sale on Chikudensho Bridge
 
-Chikudensho Market is our marketplace for grid-scale battery projects in Japan, with English screens. Without registering you can see each listed project's prefecture, size, voltage, sale type, procedural stage and expected start of operation. Prices and documents are available after a free registration, in which the confidentiality undertaking is agreed on screen.
+Chikudensho Bridge is our marketplace for grid-scale battery projects in Japan, with English screens. Without registering you can see each listed project's prefecture, size, voltage, sale type, procedural stage and expected start of operation. Prices and documents are available after a free registration, in which the confidentiality undertaking is agreed on screen.
 
-→ [See projects for sale on Chikudensho Market](https://dealroom.scix.co.jp/en)
+→ [See projects for sale on Chikudensho Bridge](https://dealroom.scix.co.jp/en)
 
 ## @next
 
-- **If you are buying** — the projects we list are on Chikudensho Market, open to view without registration; prices and documents follow a free registration. → [Chikudensho Market](https://dealroom.scix.co.jp/en)
+- **If you are buying** — the projects we list are on Chikudensho Bridge, open to view without registration; prices and documents follow a free registration. → [Chikudensho Bridge](https://dealroom.scix.co.jp/en)
 - **If you are selling** — if you hold a project with a connection study response, we either buy it ourselves or introduce you to a buyer. → [Contact us](/en/contact)
 - **To read further** — [](/en/market-entry-guide) · [](/en/knowledge) · [](/en/qa)
 
@@ -134,7 +134,7 @@ No. A grid-scale battery earns from the balancing market, wholesale power and th
 more: Read more: [](/en/column-revenue)
 
 ### How large is the market?
-ANRE's figures for the end of June 2026: 1.28 GW of grid-scale batteries connected, about 211 GW of connection studies and about 41 GW of contract applications received. Not every connection study leads to a grid connection (ANRE). Projects that already hold a connection study response are for sale on Chikudensho Market.
+ANRE's figures for the end of June 2026: 1.28 GW of grid-scale batteries connected, about 211 GW of connection studies and about 41 GW of contract applications received. Not every connection study leads to a grid connection (ANRE). Projects that already hold a connection study response are for sale on Chikudensho Bridge.
 more: Read more: [](/en/column-grid-rules)
 
 ### Can a foreign company buy a project in Japan?
@@ -150,4 +150,4 @@ At least 2 years, typically 3 to 5, from site screening to interconnection, in o
 more: Read more: [](/en/column-development)
 
 ### Where are prices shown?
-Not on this site. Prices and documents for each listed project are on Chikudensho Market after a free registration.
+Not on this site. Prices and documents for each listed project are on Chikudensho Bridge after a free registration.

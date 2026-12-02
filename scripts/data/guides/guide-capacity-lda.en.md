@@ -154,8 +154,8 @@ Sources that win the LDA do not take part in the main auction. If unsuccessful i
 ## @next
 
 ### If you are buying
-Grid-scale BESS projects in Japan that hold a connection study response are for sale on Chikudensho Market. Project name, prefecture and city, size, voltage, how the project is bought, the stage of the procedures, the expected start of operation and photos can be viewed without registration; prices and documents are available after free registration.
-→ [See projects on Chikudensho Market](https://dealroom.scix.co.jp/en)
+Grid-scale BESS projects in Japan that hold a connection study response are for sale on Chikudensho Bridge. Project name, prefecture and city, size, voltage, how the project is bought, the stage of the procedures, the expected start of operation and photos can be viewed without registration; prices and documents are available after free registration.
+→ [See projects on Chikudensho Bridge](https://dealroom.scix.co.jp/en)
 
 ### If you are selling
 If you hold a project with a connection study response, we either buy the project ourselves or introduce you to a buyer. Projects awarded in the LDA are not covered.

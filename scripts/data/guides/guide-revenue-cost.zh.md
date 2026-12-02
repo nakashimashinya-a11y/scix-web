@@ -1,12 +1,12 @@
 ---
 slug: guide-revenue-cost
 lang: zh
-title: 日本电网侧储能的收益与价格｜三大收益来源·分区·建设成本·20年现金流｜ScienceX
+title: 日本电网侧储能的收益与价格｜三大收益来源·分区·建设成本｜ScienceX
 h1: 日本电网侧储能的收益与价格 — 三大收益来源、所在分区、建设成本与20年现金流
 description: 一页读懂日本电网侧储能的收益与价格：JEPX套利、辅助服务市场、容量市场的收益叠加（revenue stacking），各分区的年营收，每1kWh的建设成本，规模差异，以及IRR与DSCR的看法。
 columns: zh-column-revenue, zh-column-regional-revenue, zh-column-construction-cost, zh-column-biz, zh-column-cashflow
 published: 2026-11-22
-modified: 2026-11-23
+modified: 2026-12-02
 ---
 
 ## @tldr
@@ -88,7 +88,7 @@ more: 相关：[天花板，下调5日元 ── 辅助服务市场上限价格�
 
 ## @next
 
-- **想买项目的一方**：在售项目可在蓄电所市场免登记浏览；价格与资料在免费登记后可见。蓄电所市场的画面只有日文和英文，中文读者请用英文画面。→ [蓄电所市场的在售项目（英文页面）](https://dealroom.scix.co.jp/en)
+- **想买项目的一方**：在售项目可在蓄电所桥免登记浏览；价格与资料在免费登记后可见。蓄电所桥的画面只有日文和英文，中文读者请用英文画面。→ [蓄电所桥的在售项目（英文页面）](https://dealroom.scix.co.jp/en)
 - **想卖项目的一方**：如持有已取得接入研究答复的项目，本公司收购，或为您对接买方。→ [联系我们](/zh-contact)・[免费申请出售估价（日文页面）](/sell-form)
 - **从入门读起**：[日本电网级储能 — 面向海外投资者的入门指南](/zh-primer)・[术语表](/zh-glossary)
 
