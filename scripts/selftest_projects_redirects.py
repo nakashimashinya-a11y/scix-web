@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""やめた案件一覧の頁（/projects・/projects-<管内>・/en/projects）が、vercel.json の転送で蓄電所マーケットへ届くことを
+"""やめた案件一覧の頁（/projects・/projects-<管内>・/en/projects）が、vercel.json の転送で蓄電所ブリッジへ届くことを
 手元で確かめる試験（2026-11-25・中島「この画面は古いからもういらないよね」）。外へは出ない。
 
     python3 scripts/selftest_projects_redirects.py      # 全部通れば 0、1つでも落ちれば 1

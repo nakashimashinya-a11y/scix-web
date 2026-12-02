@@ -914,7 +914,7 @@ body {
     "容量市場",
     "再生可能エネルギー"
   ],
-  "description": "系統用蓄電池（BESS・蓄電所）の案件の売買を行う会社。案件を売りたい方からは当社が買い取るか買い手へつなぎ、買いたい方には接続検討の回答が出た案件を、蓄電所マーケットで登録なしで案件名・県と市区町村・規模・電力の手続きの段・写真まで公開しています。土地だけの買取・賃借はしていません。",
+  "description": "系統用蓄電池（BESS・蓄電所）の案件の売買を行う会社。案件を売りたい方からは当社が買い取るか買い手へつなぎ、買いたい方には接続検討の回答が出た案件を、蓄電所ブリッジで登録なしで案件名・県と市区町村・規模・電力の手続きの段・写真まで公開しています。土地だけの買取・賃借はしていません。",
   "@id": "https://www.scix.co.jp/#organization",
   "legalName": "サイエンスエックス株式会社",
   "identifier": {
@@ -1018,7 +1018,7 @@ body {
       "name": "サイエンスエックスは、何をしている会社ですか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "系統用蓄電池（蓄電所）の案件の売買を行う会社です。案件を売りたい方からは、当社が買い取るか、買い手におつなぎします。案件を買いたい方には、接続検討の回答が出た案件を販売しています。案件名・県と市区町村・規模・電力の手続きの段・写真までは、蓄電所マーケットで登録なしで見られます。建設は請け負わず、特定のメーカー・EPCと資本関係はありません。"
+        "text": "系統用蓄電池（蓄電所）の案件の売買を行う会社です。案件を売りたい方からは、当社が買い取るか、買い手におつなぎします。案件を買いたい方には、接続検討の回答が出た案件を販売しています。案件名・県と市区町村・規模・電力の手続きの段・写真までは、蓄電所ブリッジで登録なしで見られます。建設は請け負わず、特定のメーカー・EPCと資本関係はありません。"
       }
     },
     {
@@ -1058,7 +1058,7 @@ body {
       "name": "案件を買うのに、先に秘密保持契約が要りますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "要りません。案件名・県と市区町村・電圧・渡し方・規模・運転開始の見込み・電力の手続きの段・写真・見た人の数までは、蓄電所マーケットで登録なしで見られます。価格・資料・質疑は、無料登録（登録画面で秘密保持の誓約に同意・書面の署名は要りません）のあとに見られます。"
+        "text": "要りません。案件名・県と市区町村・電圧・渡し方・規模・運転開始の見込み・電力の手続きの段・写真・見た人の数までは、蓄電所ブリッジで登録なしで見られます。価格・資料・質疑は、無料登録（登録画面で秘密保持の誓約に同意・書面の署名は要りません）のあとに見られます。"
       }
     },
     {
@@ -1074,7 +1074,7 @@ body {
       "name": "売主名や案件の場所は、買い手に知られますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "売主名は、面談の日時が決まるまで買い手に出しません。蓄電所マーケットでは、案件名・県と市区町村・規模・写真までを登録なしでお見せし、くわしい所在地と地図・価格・資料（名前・口座などを消した版）は無料登録（秘密保持の誓約）のあとに、社名は面談の日時が決まってからお互いにお知らせします。"
+        "text": "売主名は、面談の日時が決まるまで買い手に出しません。蓄電所ブリッジでは、案件名・県と市区町村・規模・写真までを登録なしでお見せし、くわしい所在地と地図・価格・資料（名前・口座などを消した版）は無料登録（秘密保持の誓約）のあとに、社名は面談の日時が決まってからお互いにお知らせします。"
       }
     }
   ]
@@ -1088,14 +1088,14 @@ body {
 <body>
 <script src="/header.js"></script>
 
-<!-- ===== 冒頭（2026-11-22: 蓄電所マーケットの案件のカードの一覧から始める。説明の箱・絵の扉・信頼の帯は挟まない。
+<!-- ===== 冒頭（2026-11-22: 蓄電所ブリッジの案件のカードの一覧から始める。説明の箱・絵の扉・信頼の帯は挟まない。
      class の先頭は hero のまま＝週次の検査（scripts/seo/guard_diff.py）の冒頭の検出が読む。
      カードの行は scripts/inject_stats.py が projects.json（公開項目だけ）から毎朝焼く。画面（/site-cards.js）がマーケットのカードを読めたときだけ差し替える） ===== -->
 <section class="hero x-top hero-market" id="market">
   <div class="container">
     <div class="hm-head">
       <h1>販売中の系統用蓄電池案件</h1>
-      <p class="hm-line"><b>蓄電所マーケット</b>　<span class="nw"><!--S:count-->270<!--/S:count--> 件・<!--S:date-->2026-12-02<!--/S:date--> 更新</span>　<span class="hm-pr">価格と資料は無料の登録のあとに見られます</span></p>
+      <p class="hm-line"><b>蓄電所ブリッジ</b>　<span class="nw"><!--S:count-->270<!--/S:count--> 件・<!--S:date-->2026-12-02<!--/S:date--> 更新</span>　<span class="hm-pr">価格と資料は無料の登録のあとに見られます</span></p>
       <p class="hm-op">運営 サイエンスエックス株式会社｜<a class="hm-lk" target="_top" href="/company">会社案内</a>｜<a class="hm-lk" target="_top" href="/contact">お問い合わせ</a></p>
     </div>
     <div class="hm-volts" role="group" aria-label="電圧で絞る">
@@ -1184,7 +1184,7 @@ body {
   </div>
 </section>
 
-<!-- ===== 4つの入口（2026-11-01 入口と着地の組み替え。着地はどれも蓄電所マーケットの登録＝2026-11-15 から） ===== -->
+<!-- ===== 4つの入口（2026-11-01 入口と着地の組み替え。着地はどれも蓄電所ブリッジの登録＝2026-11-15 から） ===== -->
 <section class="deal" id="entrances">
   <div class="container">
     <div class="deal-header">
@@ -1240,14 +1240,14 @@ body {
     <div class="strengths-grid">
       <div class="strength-card">
         <div class="strength-num">01</div>
-        <h4>蓄電所マーケットで選ぶか、リクエストする</h4>
+        <h4>蓄電所ブリッジで選ぶか、リクエストする</h4>
         <p>案件名・県と市区町村・規模・電力の手続きの段・写真までは、登録なしで見られます。ほしい蓄電所の条件をリクエストすることもできます。</p>
-        <p style="margin-top:8px"><a target="_top" href="https://dealroom.scix.co.jp/" data-cta="flow" data-cta-target="market" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)">蓄電所マーケットの一覧を見る（登録なし）→</a></p>
+        <p style="margin-top:8px"><a target="_top" href="https://dealroom.scix.co.jp/" data-cta="flow" data-cta-target="market" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)">蓄電所ブリッジの一覧を見る（登録なし）→</a></p>
       </div>
       <div class="strength-card">
         <div class="strength-num">02</div>
         <h4>無料登録（秘密保持の誓約）のあと、価格と資料を見る</h4>
-        <p>接続検討回答書・登記・工事費負担金の証憑・JC-STARの登録番号・契約書のひな形。蓄電所マーケットでまとめてご覧いただけます。</p>
+        <p>接続検討回答書・登記・工事費負担金の証憑・JC-STARの登録番号・契約書のひな形。蓄電所ブリッジでまとめてご覧いただけます。</p>
       </div>
       <div class="strength-card">
         <div class="strength-num">03</div>
@@ -1288,7 +1288,7 @@ body {
       <div class="sellflow-card"><div class="sellflow-num">01</div><h4>5行で、売却査定を申し込む</h4><p>所在の県と電力管内、出力、お売りになる形、電力会社の回答の段階、工事費負担金の状況。接続検討回答書があれば添付できます。</p></div>
       <div class="sellflow-card"><div class="sellflow-num">02</div><h4>秘密保持契約を結び、書類を一括で</h4><p>当社のひな形でも、御社のひな形でも構いません。社名は、買い手との面談の日時が決まるまで出しません。</p></div>
       <div class="sellflow-card"><div class="sellflow-num">03</div><h4>工学博士が書類を確かめる</h4><p>回答書、契約申込みの状態と負担金、用地の権原、区域と許認可、設備計画。値に響くところを洗い出します。</p></div>
-      <div class="sellflow-card"><div class="sellflow-num">04</div><h4>当社が買うか、買い手につなぐか</h4><p>当社が買う場合は条件をお示しします。つなぐ場合は掲載の可否を確認したうえで、名前・口座などを消した版を作り、蓄電所マーケットで買い手にお見せします。</p></div>
+      <div class="sellflow-card"><div class="sellflow-num">04</div><h4>当社が買うか、買い手につなぐか</h4><p>当社が買う場合は条件をお示しします。つなぐ場合は掲載の可否を確認したうえで、名前・口座などを消した版を作り、蓄電所ブリッジで買い手にお見せします。</p></div>
       <div class="sellflow-card"><div class="sellflow-num">05</div><h4>買い手との面談と、基本合意</h4><p>買い手の候補が希望すれば、オンライン（Zoom・当社が同席）で直接お話しいただく場を早めに組みます。金額と条件を書面にします。</p></div>
       <div class="sellflow-card"><div class="sellflow-num">06</div><h4>契約、名義変更、残金</h4><p>本回答で条件が変わったときの扱いを契約書に書いてから、手付を受けます。名義変更の申請と完了で支払いを分けるのが通例です。</p></div>
     </div>
@@ -1344,7 +1344,7 @@ body {
     <div class="strengths-header">
       <div class="section-label">価格</div>
       <h2 class="section-title">価格を決める3つの要素</h2>
-      <p class="section-subtitle">案件ごとの価格は、<a target="_top" href="https://dealroom.scix.co.jp/register" rel="nofollow" data-cta="pricing" data-cta-target="register" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)">蓄電所マーケットで無料の登録のあとに見られます →</a></p>
+      <p class="section-subtitle">案件ごとの価格は、<a target="_top" href="https://dealroom.scix.co.jp/register" rel="nofollow" data-cta="pricing" data-cta-target="register" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)">蓄電所ブリッジで無料の登録のあとに見られます →</a></p>
     </div>
     <div class="strengths-grid">
       <div class="strength-card">
@@ -1439,14 +1439,14 @@ body {
       <h2 class="section-title">よくいただくご質問</h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item"><h3>サイエンスエックスは、何をしている会社ですか。</h3><p>系統用蓄電池（蓄電所）の案件の売買を行う会社です。案件を売りたい方からは、当社が買い取るか、買い手におつなぎします。案件を買いたい方には、接続検討の回答が出た案件を販売しています。案件名・県と市区町村・規模・電力の手続きの段・写真までは、蓄電所マーケットで登録なしで見られます。建設は請け負わず、特定のメーカー・EPCと資本関係はありません。</p></div>
+      <div class="faq-item"><h3>サイエンスエックスは、何をしている会社ですか。</h3><p>系統用蓄電池（蓄電所）の案件の売買を行う会社です。案件を売りたい方からは、当社が買い取るか、買い手におつなぎします。案件を買いたい方には、接続検討の回答が出た案件を販売しています。案件名・県と市区町村・規模・電力の手続きの段・写真までは、蓄電所ブリッジで登録なしで見られます。建設は請け負わず、特定のメーカー・EPCと資本関係はありません。</p></div>
       <div class="faq-item"><h3>系統用蓄電池の案件を売りたいときは、何から始めればいいですか。</h3><p>売却査定のフォームから、所在の県と電力管内、出力、お売りになる形（権利譲渡・完成渡し・稼働中）、電力会社の回答の段階、工事費負担金の状況をお送りください。5行で足ります。接続検討回答書があれば添付できます。査定は無料で、返信は代表の中島がします。</p></div>
       <div class="faq-item"><h3>当社が案件を買い取ることはありますか。</h3><p>あります。出口は、当社が買い取るか、買い手におつなぎするかの2つです。当社が買い取る形では手数料はなく、買取の値段が条件です。どちらになるかの見立ては最初の返事で、決めるのは書類を見てからです。</p></div>
       <div class="faq-item"><h3>どの段階の案件なら扱ってもらえますか。</h3><p>接続検討の回答が出た案件からです。連系承諾済みの権利、完成渡しの案件、稼働している蓄電所も扱います。事前相談の段階では買い手が付きません。長期脱炭素電源オークション（LDA）で落札した案件は、途中で売る商流がないため扱いません。</p></div>
       <div class="faq-item"><h3>土地だけでも、買い取ってもらえますか。</h3><p>土地だけの買取・お借り受けは、承っていません。電力会社の接続検討の回答が出て、案件になっていればお預かりします。</p></div>
-      <div class="faq-item"><h3>案件を買うのに、先に秘密保持契約が要りますか。</h3><p>要りません。案件名・県と市区町村・電圧・渡し方・規模・運転開始の見込み・電力の手続きの段・写真・見た人の数までは、蓄電所マーケットで登録なしで見られます。価格・資料・質疑は、無料登録（登録画面で秘密保持の誓約に同意・書面の署名は要りません）のあとに見られます。</p></div>
+      <div class="faq-item"><h3>案件を買うのに、先に秘密保持契約が要りますか。</h3><p>要りません。案件名・県と市区町村・電圧・渡し方・規模・運転開始の見込み・電力の手続きの段・写真・見た人の数までは、蓄電所ブリッジで登録なしで見られます。価格・資料・質疑は、無料登録（登録画面で秘密保持の誓約に同意・書面の署名は要りません）のあとに見られます。</p></div>
       <div class="faq-item"><h3>手数料はかかりますか。</h3><p>報酬は、成約したときだけの成功報酬です。料率は案件の建て付けごとに決まり、初回のご案内で明示します。検討の途中で費用をいただくことはありません。当社が買い取る形では、手数料はありません。</p></div>
-      <div class="faq-item"><h3>売主名や案件の場所は、買い手に知られますか。</h3><p>売主名は、面談の日時が決まるまで買い手に出しません。蓄電所マーケットでは、案件名・県と市区町村・規模・写真までを登録なしでお見せし、くわしい所在地と地図・価格・資料（名前・口座などを消した版）は無料登録（秘密保持の誓約）のあとに、社名は面談の日時が決まってからお互いにお知らせします。</p></div>
+      <div class="faq-item"><h3>売主名や案件の場所は、買い手に知られますか。</h3><p>売主名は、面談の日時が決まるまで買い手に出しません。蓄電所ブリッジでは、案件名・県と市区町村・規模・写真までを登録なしでお見せし、くわしい所在地と地図・価格・資料（名前・口座などを消した版）は無料登録（秘密保持の誓約）のあとに、社名は面談の日時が決まってからお互いにお知らせします。</p></div>
     </div>
   </div>
 </section>
@@ -1455,7 +1455,7 @@ body {
 <section class="cta" id="contact">
   <div class="container">
     <h2>お問い合わせ</h2>
-    <p>売りたい方は、案件の段階と規模を5行で。買いたい方は、蓄電所マーケットで案件を見るか、ほしい蓄電所をリクエストしてください。<br>価格と資料は、無料登録（秘密保持の誓約）のあとに見られます。返信は代表の中島がします。</p>
+    <p>売りたい方は、案件の段階と規模を5行で。買いたい方は、蓄電所ブリッジで案件を見るか、ほしい蓄電所をリクエストしてください。<br>価格と資料は、無料登録（秘密保持の誓約）のあとに見られます。返信は代表の中島がします。</p>
     <div class="cta-actions">
       <a target="_top" href="/contact" class="btn-primary">お問い合わせ →</a>
       <a target="_top" href="/sell-form" class="btn-primary">無料で売却査定を申し込む →</a>
@@ -1585,7 +1585,7 @@ body {
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
-        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
+        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所ブリッジ</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
         <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>

@@ -14,7 +14,7 @@
   en/market-data.html         英語の市場データ（日本語の /market-data と同じ集計・hreflang で相互に結ぶ・2026-11-22 新設）
   zh-market-data.html         中国語（簡体字）の市場データ（同じ集計・hreflang で3言語を相互に結ぶ・用語は docs/glossary-en-zh.md・CSV は英語版を指す・2026-11-23 新設）
   files/market-data/*.csv     集計の CSV（日英・UTF-8 BOM 付き・CRLF）: 集計・週ごとの推移・買主のリクエストの条件
-  files/market-data/buyer-requests.json  買主のリクエスト（蓄電所マーケットの公開の口 /api/open/needs）の選択肢ごとの数の控え。
+  files/market-data/buyer-requests.json  買主のリクエスト（蓄電所ブリッジの公開の口 /api/open/needs）の選択肢ごとの数の控え。
                               --fetch-needs のときだけ口を読み、数が変わったときだけ書き直す（件数と選択肢ごとの数だけ。
                               番号・載った日・買主の属性は持たない）。口が読めなければ前の控えのまま。
 
@@ -63,7 +63,7 @@ AREAS = [
     ("北陸", "hokuriku", "北陸電力送配電"),
     ("四国", "shikoku", "四国電力送配電"),
 ]
-OUTPUTS = ["market-data.html", "en/market-data.html", "zh-market-data.html"]   # 2026-11-25 管内別の一覧 projects-<slug>.html と en/projects.html はやめた（蓄電所マーケットへ 308・vercel.json）
+OUTPUTS = ["market-data.html", "en/market-data.html", "zh-market-data.html"]   # 2026-11-25 管内別の一覧 projects-<slug>.html と en/projects.html はやめた（蓄電所ブリッジへ 308・vercel.json）
 
 # 2026-11-22 足した集計・CSV・買主のリクエスト
 MIN_GROUP = 5    # 新しい集計の区分（電圧・取得の形の行・月数の行・CSV の管内と都道府県）は、件数がこれ未満なら「その他」にまとめる
@@ -431,7 +431,7 @@ FOOTER = """<footer class="scix-footer">
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
-        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
+        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所ブリッジ</a>
         <a href="/market-data" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">売り案件の市場データ</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
         <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
@@ -513,15 +513,15 @@ ORG = {"@type": "Organization", "@id": BASE + "/#organization", "name": "Science
 EN_ORG = {"@type": "Organization", "@id": BASE + "/#organization", "name": "ScienceX", "legalName": "Science X Inc.", "url": BASE + "/en"}
 
 CTA = """<section class="cta"><div class="container">
-  <h2>案件そのものは、蓄電所マーケットでご覧いただけます</h2>
-  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、最初の連絡は5行で足ります。</p>
-  <a class="btn-primary" href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケットで案件を見る →</a>
+  <h2>案件そのものは、蓄電所ブリッジでご覧いただけます</h2>
+  <p>今ある案件は、登録なしで蓄電所ブリッジで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、最初の連絡は5行で足ります。</p>
+  <a class="btn-primary" href="https://dealroom.scix.co.jp/" target="_top">蓄電所ブリッジで案件を見る →</a>
   <a class="btn-secondary" href="/sell-form">案件・権利の売却査定（無料）</a>
 </div></section>
 """
 
 NOTE_SCOPE = ("ここで数えているのは、当社に持ち込まれ、一覧への掲載を了承いただいた系統用蓄電池（蓄電所）の売り案件です。"
-              "日本の市場全体の統計ではなく、当社の観測です。地番・売主は載せていません（価格と資料は、蓄電所マーケットで無料登録のあとに見られます）。"
+              "日本の市場全体の統計ではなく、当社の観測です。地番・売主は載せていません（価格と資料は、蓄電所ブリッジで無料登録のあとに見られます）。"
               "数字は毎朝、案件一覧と同じデータから自動で集計し直しています。")
 
 
@@ -1074,26 +1074,26 @@ def section_needs(nd, lang):
         return f"""<section class="md" id="buyer-requests"><div class="container">
   <div class="section-label">买方的需求</div>
   <h2 class="md-h">买方目前的需求条件（{n}条）</h2>
-  <p class="md-lead">蓄电所市场上，买方发布的<a href="{NEEDS_PAGE_EN}" target="_top">买方需求</a>（买方自行发布的想买项目的条件，英文页面）目前有{n}条，下面按选项统计各条件的数量。可用来大致判断您想出售的项目是否符合买方的条件。</p>
+  <p class="md-lead">蓄电所桥上，买方发布的<a href="{NEEDS_PAGE_EN}" target="_top">买方需求</a>（买方自行发布的想买项目的条件，英文页面）目前有{n}条，下面按选项统计各条件的数量。可用来大致判断您想出售的项目是否符合买方的条件。</p>
   <div class="md-grid">{"".join(blocks)}</div>
-  <p class="md-note">由于仅有{n}条，不列出随时间的变化（走势）；也不公布买方公司的属性与发布日期。希望的区域可多选，因此按累计数统计，占比为占{n}条需求的比例。选择次数不足{NEEDS_MIN}次的选项合并为“其他选项”，未填写条件的需求计入“未指定”。每天早上根据蓄电所市场的公开一览重新统计（条数最后变动的日期：<time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
+  <p class="md-note">由于仅有{n}条，不列出随时间的变化（走势）；也不公布买方公司的属性与发布日期。希望的区域可多选，因此按累计数统计，占比为占{n}条需求的比例。选择次数不足{NEEDS_MIN}次的选项合并为“其他选项”，未填写条件的需求计入“未指定”。每天早上根据蓄电所桥的公开一览重新统计（条数最后变动的日期：<time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
 </div></section>
 """
     if J:
         return f"""<section class="md" id="buyer-requests"><div class="container">
   <div class="section-label">買主のリクエスト</div>
   <h2 class="md-h">いま載っている買主のリクエストの条件（{n}件）</h2>
-  <p class="md-lead">蓄電所マーケットの<a href="{NEEDS_PAGE}" target="_top">買主のリクエスト</a>（買いたい案件の条件を、買主が載せたもの）に、いま載っている{n}件の条件を、選択肢ごとに数えました。売りたい案件が条件に合うかの見当付けにお使いください。</p>
+  <p class="md-lead">蓄電所ブリッジの<a href="{NEEDS_PAGE}" target="_top">買主のリクエスト</a>（買いたい案件の条件を、買主が載せたもの）に、いま載っている{n}件の条件を、選択肢ごとに数えました。売りたい案件が条件に合うかの見当付けにお使いください。</p>
   <div class="md-grid">{"".join(blocks)}</div>
-  <p class="md-note">{n}件と少ないため、増え方（推移）は出していません。買主の会社の属性と、載った日も出していません。求めるエリアは1件で複数を選べるので延べの数で、割合は{n}件に対する割合です。{NEEDS_MIN}件未満の選択肢は「その他の選択肢」にまとめ、条件を書いていないリクエストは「指定なし」にしました。毎朝、蓄電所マーケットの公開の一覧から数え直しています（件数が最後に変わった日: <time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
+  <p class="md-note">{n}件と少ないため、増え方（推移）は出していません。買主の会社の属性と、載った日も出していません。求めるエリアは1件で複数を選べるので延べの数で、割合は{n}件に対する割合です。{NEEDS_MIN}件未満の選択肢は「その他の選択肢」にまとめ、条件を書いていないリクエストは「指定なし」にしました。毎朝、蓄電所ブリッジの公開の一覧から数え直しています（件数が最後に変わった日: <time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
 </div></section>
 """
     return f"""<section class="md" id="buyer-requests"><div class="container">
   <div class="section-label">Buyer requests</div>
   <h2 class="md-h">What buyers are asking for now ({n} requests)</h2>
-  <p class="md-lead">The conditions in the {n} <a href="{NEEDS_PAGE_EN}" target="_top">buyer requests</a> now listed on Chikudensho Market (conditions that buyers post for projects they want to buy), counted by option.</p>
+  <p class="md-lead">The conditions in the {n} <a href="{NEEDS_PAGE_EN}" target="_top">buyer requests</a> now listed on Chikudensho Bridge (conditions that buyers post for projects they want to buy), counted by option.</p>
   <div class="md-grid">{"".join(blocks)}</div>
-  <p class="md-note">With only {n} requests, no trend over time is shown, and neither the buyers&rsquo; company profiles nor the dates posted are published. A request may name several grid areas, so area counts can add up to more than {n}; shares are of the {n} requests. Options chosen fewer than {NEEDS_MIN} times are combined as &ldquo;Other options&rdquo;; requests that leave a field blank are &ldquo;Not specified&rdquo;. Recounted every morning from the public list on Chikudensho Market (counts last changed: <time datetime="{_esc(asof)}">{_esc(asof)}</time>).</p>
+  <p class="md-note">With only {n} requests, no trend over time is shown, and neither the buyers&rsquo; company profiles nor the dates posted are published. A request may name several grid areas, so area counts can add up to more than {n}; shares are of the {n} requests. Options chosen fewer than {NEEDS_MIN} times are combined as &ldquo;Other options&rdquo;; requests that leave a field blank are &ldquo;Not specified&rdquo;. Recounted every morning from the public list on Chikudensho Bridge (counts last changed: <time datetime="{_esc(asof)}">{_esc(asof)}</time>).</p>
 </div></section>
 """
 
@@ -1183,8 +1183,8 @@ def needs_dataset(nd, lang, page_url):
     P = lambda n: {"@type": "PropertyValue", "name": n, "unitText": "件" if J else ("条" if lang == "zh" else "requests")}  # noqa: E731
     if lang == "zh":
         return {"@context": "https://schema.org", "@type": "Dataset", "@id": page_url + "#buyer-requests-dataset",
-                "name": "蓄电所市场的买方需求条件（各选项的数量）",
-                "description": (f"买方在蓄电所市场上发布的、想购买的电网侧储能（蓄电所）项目的条件，对目前的{nd['n']}条需求按选项统计的结果："
+                "name": "蓄电所桥的买方需求条件（各选项的数量）",
+                "description": (f"买方在蓄电所桥上发布的、想购买的电网侧储能（蓄电所）项目的条件，对目前的{nd['n']}条需求按选项统计的结果："
                                 "购买方式、电压、希望的区域、希望的投运时间、电力手续阶段。不含买方属性、发布日期与走势。"),
                 "url": page_url + "#buyer-requests", "inLanguage": "zh-CN", "creator": ZH_ORG, "publisher": ZH_ORG, "isAccessibleForFree": True,
                 "isBasedOn": NEEDS_PAGE_EN, "spatialCoverage": {"@type": "Place", "name": "日本"},
@@ -1192,10 +1192,10 @@ def needs_dataset(nd, lang, page_url):
                 "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": BASE + c["needs"],
                                   "name": "买方需求条件（CSV）"}]}
     return {"@context": "https://schema.org", "@type": "Dataset", "@id": page_url + "#buyer-requests-dataset",
-            "name": "蓄電所マーケットの買主のリクエストの条件（選択肢ごとの数）" if J else "Buyer request conditions on Chikudensho Market (counts per option)",
-            "description": (f"蓄電所マーケットに買主が載せた、買いたい系統用蓄電池（蓄電所）の案件の条件を、いま載っている{nd['n']}件について選択肢ごとに数えたもの。"
+            "name": "蓄電所ブリッジの買主のリクエストの条件（選択肢ごとの数）" if J else "Buyer request conditions on Chikudensho Bridge (counts per option)",
+            "description": (f"蓄電所ブリッジに買主が載せた、買いたい系統用蓄電池（蓄電所）の案件の条件を、いま載っている{nd['n']}件について選択肢ごとに数えたもの。"
                             "買い方・電圧・求めるエリア・運転開始の希望・電力の手続き。買主の属性・載った日・推移は含まない。" if J else
-                            f"Conditions that buyers have posted on Chikudensho Market for grid-scale battery storage projects they want to buy, counted by option for the {nd['n']} requests now listed: "
+                            f"Conditions that buyers have posted on Chikudensho Bridge for grid-scale battery storage projects they want to buy, counted by option for the {nd['n']} requests now listed: "
                             "purchase structure, voltage, grid areas, wanted operation date and grid-process stage. No buyer profiles, posting dates or trends."),
             "url": page_url + "#buyer-requests", "inLanguage": lang, "creator": ORG if J else EN_ORG, "publisher": ORG if J else EN_ORG, "isAccessibleForFree": True,
             "isBasedOn": NEEDS_PAGE if J else NEEDS_PAGE_EN, "spatialCoverage": {"@type": "Place", "name": "日本" if J else "Japan"},
@@ -1212,7 +1212,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
     path = "/market-data"
     title = f"系統用蓄電池の売り案件 市場データ｜管内別の件数・規模・連系の見込み（{s['n']}件・毎朝更新）｜サイエンスエックス"
     desc = (f"当社が扱う系統用蓄電池（蓄電所）の売り案件{s['n']}件・合計{s['mw']:,}MWを、管内別・都道府県別・電圧別・取得の形・"
-            f"連系の見込み・回答書の工期で集計。接続検討の回答が出た案件だけ。毎朝更新。価格と資料は蓄電所マーケットで（無料登録）。")
+            f"連系の見込み・回答書の工期で集計。接続検討の回答が出た案件だけ。毎朝更新。価格と資料は蓄電所ブリッジで（無料登録）。")
     area_pairs = [(f"{a}（{nm}）", s["area"].get(a, 0)) for a, _, nm in AREAS if s["area"].get(a)]
     other_areas = [(a, n) for a, n in s["area"].items() if a not in {x[0] for x in AREAS}]
     area_pairs += [(a, n) for a, n in other_areas]
@@ -1241,7 +1241,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
             "dateModified": generated, "temporalCoverage": f"2026-06/{generated[:7]}",
             "spatialCoverage": {"@type": "Place", "name": "日本（9電力管内）"},
             "keywords": ["系統用蓄電池", "蓄電所", "売り案件", "市場データ", "連系の見込み", "工事費負担金", "権利譲渡", "完成渡し"],
-            "measurementTechnique": "当社が蓄電所マーケットに載せた売り案件の公開項目（projects.json）を、毎朝数え直した集計",
+            "measurementTechnique": "当社が蓄電所ブリッジに載せた売り案件の公開項目（projects.json）を、毎朝数え直した集計",
             "variableMeasured": variables_ja(),
             "creditText": f"出典: サイエンスエックス株式会社『系統用蓄電池の売り案件 市場データ』{BASE}{path}",
             "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": BASE + CSV["summary"], "name": "集計（CSV）"}]
@@ -1334,7 +1334,7 @@ def render_area(ps_all, area, slug, operator, today, generated):
     if area in ("東京", "中部", "九州", "関西", "中国", "東北", "北海道", "北陸", "四国"):
         title = f"{operator}管内の系統用蓄電池 売り案件 {n}件｜連系の見込み・取得の形｜サイエンスエックス"
     desc = (f"{operator}管内（{area}エリア）で当社が扱う系統用蓄電池（蓄電所）の売り案件{n}件・合計{s['mw']:,}MW。"
-            f"都道府県・電圧・規模・連系の見込み・進み具合・取得の形まで登録なしで公開。価格と資料は蓄電所マーケットで（無料登録）。接続検討の回答が出た案件だけ。毎朝更新。")
+            f"都道府県・電圧・規模・連系の見込み・進み具合・取得の形まで登録なしで公開。価格と資料は蓄電所ブリッジで（無料登録）。接続検討の回答が出た案件だけ。毎朝更新。")
     robots = "index,follow,max-image-preview:large" if n >= MIN_INDEX else "noindex,follow"
     pref_pairs = s["pref"].most_common()
     half_pairs = sorted(s["half"].items())
@@ -1357,7 +1357,7 @@ def render_area(ps_all, area, slug, operator, today, generated):
 <section class="hero"><div class="container">
   <div class="section-label">登録不要・毎朝更新</div>
   <h1>{_esc(operator)}管内の系統用蓄電池 売り案件 {n}件</h1>
-  <p>{_esc(area)}エリア（{_esc(operator)}管内）で当社が扱う、接続検討の回答が出た系統用蓄電池（蓄電所）の案件です。所在県・電圧・規模・連系の見込み・進み具合・取得の形までは登録なしでご覧いただけます。蓄電所マーケットの一覧では、案件名・市区町村・写真まで登録なしで見られます。価格と資料は無料登録のあとです。地番・売主は本ページでは載せていません。{_esc(generated)} 時点です。</p>
+  <p>{_esc(area)}エリア（{_esc(operator)}管内）で当社が扱う、接続検討の回答が出た系統用蓄電池（蓄電所）の案件です。所在県・電圧・規模・連系の見込み・進み具合・取得の形までは登録なしでご覧いただけます。蓄電所ブリッジの一覧では、案件名・市区町村・写真まで登録なしで見られます。価格と資料は無料登録のあとです。地番・売主は本ページでは載せていません。{_esc(generated)} 時点です。</p>
   <div class="kpi">
     <div><b>{n}件</b><span>販売中の案件</span></div>
     <div><b>{s['mw']:,}MW</b><span>合計出力（{s['mwh']:,}MWh）</span></div>
@@ -1383,7 +1383,7 @@ def render_area(ps_all, area, slug, operator, today, generated):
 <section class="md"><div class="container">
   <div class="section-label">案件</div>
   <h2 class="md-h">{_esc(operator)}管内の案件一覧（{n}件・{_esc(generated)} 更新）</h2>
-  <p class="md-lead">連系が早い順です。案件番号を押すと、蓄電所マーケットのその案件の頁（登録なしで見られる公開の項目）が開きます。価格と資料は、<a href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケット</a>で無料登録のあとに見られます。</p>
+  <p class="md-lead">連系が早い順です。案件番号を押すと、蓄電所ブリッジのその案件の頁（登録なしで見られる公開の項目）が開きます。価格と資料は、<a href="https://dealroom.scix.co.jp/" target="_top">蓄電所ブリッジ</a>で無料登録のあとに見られます。</p>
   {list_html}
   <p class="md-note" style="margin-top:16px">ほかの管内: {others}</p>
 </div></section>
@@ -1485,7 +1485,7 @@ EN_FOOTER = """<footer class="scix-footer">
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
-        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Bridge</a>
         <a href="/en/market-data" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Data</a>
         <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
         <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
@@ -1540,8 +1540,8 @@ def render_en_projects(ps, today, generated, weekly=()):
     reg = "https://dealroom.scix.co.jp/en/register"
 
     def band():
-        return ('<tr class="pj-band"><td colspan="10"><span>Project pages open without registration; the Chikudensho Market list also shows each project&rsquo;s name, city and photos. Prices, exact sites and documents follow free registration.</span>'
-                f'<a class="pj-band-btn" href="{reg}" rel="nofollow" onclick="window.gtag&&gtag(\'event\',\'dr2_promo_click\',{{target:\'band_en\'}})">Register on Chikudensho Market &rarr;</a></td></tr>')
+        return ('<tr class="pj-band"><td colspan="10"><span>Project pages open without registration; the Chikudensho Bridge list also shows each project&rsquo;s name, city and photos. Prices, exact sites and documents follow free registration.</span>'
+                f'<a class="pj-band-btn" href="{reg}" rel="nofollow" onclick="window.gtag&&gtag(\'event\',\'dr2_promo_click\',{{target:\'band_en\'}})">Register on Chikudensho Bridge &rarr;</a></td></tr>')
 
     rows = []
     for i, p in enumerate(ps, 1):
@@ -1594,10 +1594,10 @@ def render_en_projects(ps, today, generated, weekly=()):
                  .replace(f"<style>{CSS}</style>", f"<style>{CSS}{EN_CSS}</style>"))
     body = f"""<section class="hero pj-hero"><div class="container">
   <h1>{n} grid-scale BESS projects for sale in Japan <span style="font-size:.7em;font-weight:500;color:var(--text-2)">(high voltage {volt.get('高圧', 0)} · extra-high voltage {volt.get('特別高圧', 0)})</span></h1>
-  <p class="sub">Click a project ID to open its page on Chikudensho Market (no registration). The market list also shows project names, cities and photos; prices and documents follow free registration.</p>
+  <p class="sub">Click a project ID to open its page on Chikudensho Bridge (no registration). The market list also shows project names, cities and photos; prices and documents follow free registration.</p>
   <div class="hero-btns">
     <a class="hb hb-list" href="#list">View the list</a>
-    <a class="hb hb-dr" href="https://dealroom.scix.co.jp/en/register" rel="nofollow" onclick="window.gtag&&gtag('event','dr2_promo_click',{{target:'hero_en'}})">Register on Chikudensho Market</a>
+    <a class="hb hb-dr" href="https://dealroom.scix.co.jp/en/register" rel="nofollow" onclick="window.gtag&&gtag('event','dr2_promo_click',{{target:'hero_en'}})">Register on Chikudensho Bridge</a>
   </div>
 </div></section>
 
@@ -1619,15 +1619,15 @@ def render_en_projects(ps, today, generated, weekly=()):
 </div></section>
 
 <section class="md" id="dealroom"><div class="container">
-  <div class="section-label">Chikudensho Market</div>
-  <h2 class="md-h">Detailed materials are on Chikudensho Market, after free registration</h2>
+  <div class="section-label">Chikudensho Bridge</div>
+  <h2 class="md-h">Detailed materials are on Chikudensho Bridge, after free registration</h2>
   <div class="pj-dr">
-    <p class="md-lead" style="margin-bottom:6px">This list shows the prefecture only. Chikudensho Market shows the project name, prefecture and city, voltage, sale type, scale, expected start of operation, grid procedure stage, photos and how many people have viewed it, without registration. Prices, site details, technical documents and the Q&amp;A for each project follow free registration (English screens available).</p>
+    <p class="md-lead" style="margin-bottom:6px">This list shows the prefecture only. Chikudensho Bridge shows the project name, prefecture and city, voltage, sale type, scale, expected start of operation, grid procedure stage, photos and how many people have viewed it, without registration. Prices, site details, technical documents and the Q&amp;A for each project follow free registration (English screens available).</p>
     <ol>
-      <li>Register on Chikudensho Market (free of charge) and agree to the confidentiality undertaking on the registration page &mdash; no signed or sealed paper is needed.</li>
+      <li>Register on Chikudensho Bridge (free of charge) and agree to the confidentiality undertaking on the registration page &mdash; no signed or sealed paper is needed.</li>
       <li>After registering, you can open the prices and documents for each project.</li>
     </ol>
-    <a class="btn-primary" href="https://dealroom.scix.co.jp/en/register" rel="nofollow" onclick="window.gtag&&gtag('event','dr2_promo_click',{{target:'register_en'}})">Register on Chikudensho Market &rarr;</a>
+    <a class="btn-primary" href="https://dealroom.scix.co.jp/en/register" rel="nofollow" onclick="window.gtag&&gtag('event','dr2_promo_click',{{target:'register_en'}})">Register on Chikudensho Bridge &rarr;</a>
     <a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/en/contact?intent=dealroom" onclick="window.gtag&&gtag('event','dr2_promo_click',{{target:'apply_en'}})">Or apply through our contact form</a>
     <p class="md-note" style="margin-top:12px">If you prefer paper, the undertaking is also available as a PDF: <a href="/files/scix-nda-pledge-en.pdf">English</a> / <a href="/files/scix-nda-pledge.pdf">Japanese</a>.</p>
   </div>
@@ -1647,7 +1647,7 @@ def render_en_projects(ps, today, generated, weekly=()):
   <h2>Looking for something specific?</h2>
   <p>Tell us the area, voltage class, size and timing you are looking for, and we will tell you which listed projects fit. Questions about the confidentiality undertaking, structure or process are welcome.</p>
   <a class="btn-primary" href="/en/contact">Contact ScienceX &rarr;</a>
-  <a class="btn-secondary" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="hub-end" style="display:inline-block;padding:12px 22px;margin:8px 10px 0 8px;font-size:.95rem;text-decoration:none">See projects on Chikudensho Market &rarr;</a>
+  <a class="btn-secondary" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="hub-end" style="display:inline-block;padding:12px 22px;margin:8px 10px 0 8px;font-size:.95rem;text-decoration:none">See projects on Chikudensho Bridge &rarr;</a>
 </div></section>
 <script>
 (function(){{
@@ -1686,9 +1686,9 @@ def render_en_projects(ps, today, generated, weekly=()):
 EN_BASIS = {"payment": "From payment of the grid construction cost", "apply": "From the connection application",
             "contract": "From the contract", "unspecified": "Start point not stated (as written in the answer)"}
 EN_CTA_MD = """<section class="cta"><div class="container">
-  <h2>See the projects themselves on Chikudensho Market</h2>
-  <p>Current listings can be browsed on Chikudensho Market without registering. Prices and documents are shown after free registration, where you agree to a confidentiality undertaking on the registration screen (no signed paper is needed).</p>
-  <a class="btn-primary" href="https://dealroom.scix.co.jp/en" target="_top">Browse projects on Chikudensho Market &rarr;</a>
+  <h2>See the projects themselves on Chikudensho Bridge</h2>
+  <p>Current listings can be browsed on Chikudensho Bridge without registering. Prices and documents are shown after free registration, where you agree to a confidentiality undertaking on the registration screen (no signed paper is needed).</p>
+  <a class="btn-primary" href="https://dealroom.scix.co.jp/en" target="_top">Browse projects on Chikudensho Bridge &rarr;</a>
   <a class="btn-secondary" href="/en/contact">Contact ScienceX</a>
 </div></section>
 """
@@ -1700,7 +1700,7 @@ def en_dataset(path, name, desc, generated, distribution, variables):
             "dateModified": generated, "temporalCoverage": f"2026-06/{generated[:7]}",
             "spatialCoverage": {"@type": "Place", "name": "Japan (9 grid areas)"},
             "keywords": ["Japan", "grid-scale battery storage", "BESS", "projects for sale", "market data", "grid connection", "COD"],
-            "measurementTechnique": "Counts of the public fields of the projects ScienceX lists on Chikudensho Market (projects.json), recounted every morning",
+            "measurementTechnique": "Counts of the public fields of the projects ScienceX lists on Chikudensho Bridge (projects.json), recounted every morning",
             "variableMeasured": variables,
             "creditText": f"Source: Science X Inc., \u201c{name}\u201d, {BASE}{path}",
             "distribution": distribution, "mainEntityOfPage": BASE + path}
@@ -1769,7 +1769,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
     <div><b>{s['volt'].get('特別高圧', 0)}</b><span>extra-high voltage (roughly 10 MW and above)</span></div>
     <div><b>{s['new14']}</b><span>new in the last {NEW_DAYS} days</span></div>
   </div>
-  <p class="md-note" style="margin-top:14px">These are the battery storage projects for sale that have been brought to ScienceX and cleared for listing, all with a grid connection study answer from the utility. They are ScienceX&rsquo;s own listings, not statistics for the whole Japanese market. Sites and sellers are not published (prices and documents are on Chikudensho Market after free registration). The figures are recounted every morning from the same data as the project list.</p>
+  <p class="md-note" style="margin-top:14px">These are the battery storage projects for sale that have been brought to ScienceX and cleared for listing, all with a grid connection study answer from the utility. They are ScienceX&rsquo;s own listings, not statistics for the whole Japanese market. Sites and sellers are not published (prices and documents are on Chikudensho Bridge after free registration). The figures are recounted every morning from the same data as the project list.</p>
 </div></section>
 
 <section class="md"><div class="container">
@@ -1820,7 +1820,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
 </div></section>
 {more.sections(ps, today, cs, nd, "en")}{section_needs(nd, "en")}
 {section_download("en", generated, len(weekly) >= 2, bool(nd and nd.get("n")), name, BASE + path,
-                  '<p>The full project list in English is on <a href="https://dealroom.scix.co.jp/en" target="_top">Chikudensho Market</a>; market prices (JEPX, capacity market) are on <a href="/en/research/data">Battery Storage Market Data</a>.</p>')}
+                  '<p>The full project list in English is on <a href="https://dealroom.scix.co.jp/en" target="_top">Chikudensho Bridge</a>; market prices (JEPX, capacity market) are on <a href="/en/research/data">Battery Storage Market Data</a>.</p>')}
 {EN_CTA_MD}{EN_FOOTER}
 </body>
 </html>
@@ -1920,9 +1920,9 @@ def weekly_section_zh(rows, generated):
 
 
 ZH_CTA_MD = """<section class="cta"><div class="container">
-  <h2>项目本身，请在蓄电所市场查看</h2>
-  <p>现有项目无需注册即可在蓄电所市场（Chikudensho Market）浏览。价格与资料在免费注册后查看，在注册界面同意保密承诺即可（无需签署纸质文件）。蓄电所市场的页面为英文。</p>
-  <a class="btn-primary" href="https://dealroom.scix.co.jp/en" target="_top">在蓄电所市场查看项目 &rarr;</a>
+  <h2>项目本身，请在蓄电所桥查看</h2>
+  <p>现有项目无需注册即可在蓄电所桥（Chikudensho Bridge）浏览。价格与资料在免费注册后查看，在注册界面同意保密承诺即可（无需签署纸质文件）。蓄电所桥的页面为英文。</p>
+  <a class="btn-primary" href="https://dealroom.scix.co.jp/en" target="_top">在蓄电所桥查看项目 &rarr;</a>
   <a class="btn-secondary" href="/zh-contact">联系 ScienceX</a>
 </div></section>
 """
@@ -1944,7 +1944,7 @@ ZH_FOOTER = """<footer class="scix-footer">
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>
-        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄电所市场</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄电所桥</a>
         <a href="/zh-market-data" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市场数据</a>
         <a href="/zh-knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">洞见</a>
         <a href="/zh-qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">问答</a>
@@ -2002,7 +2002,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
             "dateModified": generated, "temporalCoverage": f"2026-06/{generated[:7]}",
             "spatialCoverage": {"@type": "Place", "name": "日本（9个电力分区）"},
             "keywords": ["日本", "电网侧储能", "蓄电池", "在售项目", "市场数据", "并网", "投运"],
-            "measurementTechnique": "对 ScienceX 在蓄电所市场挂牌的项目的公开字段（projects.json）每天早上重新统计",
+            "measurementTechnique": "对 ScienceX 在蓄电所桥挂牌的项目的公开字段（projects.json）每天早上重新统计",
             "variableMeasured": variables_zh(),
             "creditText": f"出处：Science X Inc.《{name}》，{BASE}{path}",
             "distribution": dist, "mainEntityOfPage": BASE + path}),
@@ -2033,7 +2033,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
     <div><b>{s['volt'].get('特別高圧', 0)}个</b><span>特别高压（大致10MW以上）</span></div>
     <div><b>{s['new14']}个</b><span>最近{NEW_DAYS}日新增</span></div>
   </div>
-  <p class="md-note" style="margin-top:14px">这里统计的是已提交给 ScienceX、并同意挂牌的电网侧储能（蓄电所）在售项目，均已取得电力公司的接入系统研究答复（接続検討の回答）。这是 ScienceX 自身挂牌的项目，并非日本全市场的统计。不公布项目所在地与卖方（价格与资料请在免费注册后于蓄电所市场查看）。数字每天早上依据与项目一览相同的数据重新统计。</p>
+  <p class="md-note" style="margin-top:14px">这里统计的是已提交给 ScienceX、并同意挂牌的电网侧储能（蓄电所）在售项目，均已取得电力公司的接入系统研究答复（接続検討の回答）。这是 ScienceX 自身挂牌的项目，并非日本全市场的统计。不公布项目所在地与卖方（价格与资料请在免费注册后于蓄电所桥查看）。数字每天早上依据与项目一览相同的数据重新统计。</p>
 </div></section>
 
 <section class="md"><div class="container">
@@ -2084,7 +2084,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
 </div></section>
 {section_needs(nd, "zh")}
 {section_download("zh", generated, len(weekly) >= 2, bool(nd and nd.get("n")), name, BASE + path,
-                  '<p>项目一览请见<a href="https://dealroom.scix.co.jp/en" target="_top">蓄电所市场（英文页面）</a>；市场价格（JEPX、容量市场）请见<a href="/en/research/data">Battery Storage Market Data（英文页面）</a>。</p>')}
+                  '<p>项目一览请见<a href="https://dealroom.scix.co.jp/en" target="_top">蓄电所桥（英文页面）</a>；市场价格（JEPX、容量市场）请见<a href="/en/research/data">Battery Storage Market Data（英文页面）</a>。</p>')}
 {ZH_CTA_MD}{ZH_FOOTER}
 </body>
 </html>
@@ -2157,7 +2157,7 @@ def main():
     cs = more.fetch_cards(today) if "--fetch-needs" in sys.argv else more.load_cards()   # 公開のカードの区分ごとの数（同じ毎朝の同期で読む）
     pages = {"market-data.html": render_market(ps, today, generated, weekly, nd, cs)}
     # 2026-11-25 管内別の一覧（projects-<slug>.html）と英語の一覧（en/projects.html）は焼かない（中島「この画面は古いからもういらないよね」・
-    # 蓄電所マーケットの写真つきの一覧へ 308＝vercel.json）。render_area・render_en_projects は戻すときのために残す。
+    # 蓄電所ブリッジの写真つきの一覧へ 308＝vercel.json）。render_area・render_en_projects は戻すときのために残す。
     pages["en/market-data.html"] = render_en_market(ps, today, generated, weekly, nd, cs)
     pages["zh-market-data.html"] = render_zh_market(ps, today, generated, weekly, nd)
     rows = summary_rows(ps, stats(ps, today), extra_stats(ps), generated, today)

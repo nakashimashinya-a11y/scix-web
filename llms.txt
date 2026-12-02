@@ -4,13 +4,13 @@
 >
 > Science X Inc. (ScienceX), Tokyo, buys and sells grid-scale battery storage projects in Japan. A Ph.D. engineer checks the documents before we sell.
 
-このファイルは、サイトにある頁の題と説明の一覧です（各頁の title と description をそのまま載せています）。蓄電所マーケットの2行は dealroom.scix.co.jp の頁の title と description、CSV の行は各頁のダウンロードのリンクの字をそのまま載せています。
+このファイルは、サイトにある頁の題と説明の一覧です（各頁の title と description をそのまま載せています）。蓄電所ブリッジの2行は dealroom.scix.co.jp の頁の title と description、CSV の行は各頁のダウンロードのリンクの字をそのまま載せています。
 
 ## 売り案件の市場データ（Market data: BESS projects for sale in Japan）
 
 ### 日本語
 
-- [系統用蓄電池の売り案件 市場データ｜管内別の件数・規模・連系の見込み（270件・毎朝更新）｜サイエンスエックス](https://www.scix.co.jp/market-data): 当社が扱う系統用蓄電池（蓄電所）の売り案件270件・合計2,270MWを、管内別・都道府県別・電圧別・取得の形・連系の見込み・回答書の工期で集計。接続検討の回答が出た案件だけ。毎朝更新。価格と資料は蓄電所マーケットで（無料登録）。
+- [系統用蓄電池の売り案件 市場データ｜管内別の件数・規模・連系の見込み（270件・毎朝更新）｜サイエンスエックス](https://www.scix.co.jp/market-data): 当社が扱う系統用蓄電池（蓄電所）の売り案件270件・合計2,270MWを、管内別・都道府県別・電圧別・取得の形・連系の見込み・回答書の工期で集計。接続検討の回答が出た案件だけ。毎朝更新。価格と資料は蓄電所ブリッジで（無料登録）。
 - [集計（CSV）](https://www.scix.co.jp/files/market-data/market-data-summary.csv)
 - [週ごとの推移（CSV）](https://www.scix.co.jp/files/market-data/market-data-weekly.csv)
 - [買主のリクエストの条件（CSV）](https://www.scix.co.jp/files/market-data/buyer-requests-summary.csv)
@@ -97,29 +97,29 @@
 - [Download CSV (area prices)](https://www.scix.co.jp/en/research/data/capacity-main-auction.csv)
 - [Download CSV (contracted capacity)](https://www.scix.co.jp/en/research/data/long-term-decarbonization-auction.csv)
 
-## 蓄電所マーケット・登録なしで見られる案件の一覧（Chikudensho Market: project list without registration, prices after registration）
+## 蓄電所ブリッジ・登録なしで見られる案件の一覧（Chikudensho Bridge: project list without registration, prices after registration）
 
 ### 日本語
 
-- [系統用蓄電池（蓄電所）の売り案件一覧｜買う・売る｜蓄電所マーケット](https://dealroom.scix.co.jp/): いま売りに出ている系統用蓄電池（蓄電所）の売り案件を、写真つきの一覧で。高圧・特別高圧、完成渡し・権利渡し、エリア・電圧・電力の手続きの段から探せます。蓄電所マーケットは、買いたい会社と売りたい会社をつなぐ売買の場です。登録は無料、社名は面談の日時が決まるまで出ません。運営 サイエンスエックス株式会社。
+- [系統用蓄電池（蓄電所）の売り案件一覧｜買う・売る｜蓄電所ブリッジ](https://dealroom.scix.co.jp/): いま売りに出ている系統用蓄電池（蓄電所）の売り案件を、写真つきの一覧で。高圧・特別高圧、完成渡し・権利渡し、エリア・電圧・電力の手続きの段から探せます。蓄電所ブリッジは、買いたい会社と売りたい会社をつなぐ売買の場です。登録は無料、社名は面談の日時が決まるまで出ません。運営 サイエンスエックス株式会社。
 
 ### English
 
-- [BESS projects for sale in Japan | Chikudensho Market](https://dealroom.scix.co.jp/en): Grid-scale battery storage (BESS) projects for sale in Japan: completed plants and land-and-grid-rights deals. Buy and sell; prices after free registration.
+- [BESS projects for sale in Japan | Chikudensho Bridge](https://dealroom.scix.co.jp/en): Grid-scale battery storage (BESS) projects for sale in Japan: completed plants and land-and-grid-rights deals. Buy and sell; prices after free registration.
 
 ## 柱の頁（Guides and main pages）
 
 ### 日本語
 
 - [系統用蓄電池の案件売買｜売りたい方・買いたい方へ｜サイエンスエックス](https://www.scix.co.jp/): 販売中の系統用蓄電池（蓄電所）の案件を、案件名・市区町村・規模・連系の見込み・写真まで登録なしで一覧にしています（価格と資料は無料の登録の後）。売りたい方からは当社が買い取るか、買い手におつなぎします。査定は無料、報酬は成約したときだけです。
-- [大手事業者・電力・商社の方へ｜特別高圧と高圧の蓄電所案件｜サイエンスエックス](https://www.scix.co.jp/for/major): 特別高圧と高圧の系統用蓄電池案件を、接続検討の回答書と登記簿をそろえた棚で。稟議に使える紹介書を即日。価格は税抜で明示。蓄電所マーケットで。
-- [事業会社の方へ｜高圧の蓄電所を1件から｜サイエンスエックス](https://www.scix.co.jp/for/sme): 高圧の系統用蓄電池を1件から。接続検討の回答書つき、価格は税抜で明示。蓄電所マーケットで、ご自身で案件をご覧いただけます（価格と資料は無料登録のあと）。
-- [よくあるご質問｜案件を買う・紹介する方へ｜サイエンスエックス](https://www.scix.co.jp/faq): 蓄電所の案件の買い手・案件をご紹介いただく方から多い質問に、仕組みと制度の説明としてお答えします。連系時期、検討の順、蓄電所マーケットの登録、価格、権利渡しと完成渡し、負担金・保証金、民家・農地・市街化調整区域。
+- [大手事業者・電力・商社の方へ｜特別高圧と高圧の蓄電所案件｜サイエンスエックス](https://www.scix.co.jp/for/major): 特別高圧と高圧の系統用蓄電池案件を、接続検討の回答書と登記簿をそろえた棚で。稟議に使える紹介書を即日。価格は税抜で明示。蓄電所ブリッジで。
+- [事業会社の方へ｜高圧の蓄電所を1件から｜サイエンスエックス](https://www.scix.co.jp/for/sme): 高圧の系統用蓄電池を1件から。接続検討の回答書つき、価格は税抜で明示。蓄電所ブリッジで、ご自身で案件をご覧いただけます（価格と資料は無料登録のあと）。
+- [よくあるご質問｜案件を買う・紹介する方へ｜サイエンスエックス](https://www.scix.co.jp/faq): 蓄電所の案件の買い手・案件をご紹介いただく方から多い質問に、仕組みと制度の説明としてお答えします。連系時期、検討の順、蓄電所ブリッジの登録、価格、権利渡しと完成渡し、負担金・保証金、民家・農地・市街化調整区域。
 - [系統用蓄電池とは｜仕組み・3つの市場・収益・費用・制度・売買の全体像｜サイエンスエックス](https://www.scix.co.jp/grid-storage): 系統用蓄電池（蓄電所）とは何か。電気を貯めて待機し、周波数を保つ調整力を売る設備の仕組みから、需給調整・容量・卸電力の3つの市場、収益の決まり方、建設費、制度・税、案件の売買まで、一次資料と、案件の売買を行う当社の実務で全体像を整理。各論は解説記事と用語集へ。
 - [系統用蓄電池ファンド（GK-TK）｜法人投資家の方へ｜サイエンスエックス](https://www.scix.co.jp/fund): 系統用蓄電池ファンド（GK-TK）の案内。系統接続枠を確保した連系済み・連系見込みの高圧蓄電所を法人でまとめて保有し、需給調整・容量・卸電力の三本柱で収益を得る仕組み、体制図、留意点を整理。当社は案件の売買を行う会社で、ファンドは案内と取次ぎです。
 - [系統用蓄電池への投資｜法人が1棟で持つ・ファンドで持つ｜サイエンスエックス](https://www.scix.co.jp/investors): 系統用蓄電池に法人が投資するときの入口です。1棟を自社で持つ・ファンドで持つ・権利を買って建てる、3つのかたちの違い、収入が市場で決まる意味、投資判断の前に確かめる書類、出口の考え方、案件の売買を行う当社の立ち位置を、決算期の事業会社にも読めるように整理しています。
-- [系統用蓄電池・蓄電所の案件を買う｜権利譲渡・完成渡し・特別高圧｜サイエンスエックス](https://www.scix.co.jp/transfer): 接続検討の回答が出た系統用蓄電池の案件を、権利譲渡または完成渡しで購入できます。高圧2MWから特別高圧まで全国の売り案件を蓄電所マーケットで登録なしで確認し、買い方3つ・契約までの順番・止まりやすい点を先に読めます。案件は当社が販売し、手数料は初回に明示します。
-- [案件・投資家をご紹介いただける方へ｜サイエンスエックス株式会社](https://www.scix.co.jp/partners): 系統用蓄電池の案件をお持ちの方、買い手・投資家をご存じの方、当社と組めるサービスをお持ちの方へ。成功報酬、紹介の前に書面、同じ案件で二重に取らない、契約は直接結ぶという4つのお約束と、お断りしている紹介を先に示します。蓄電所マーケットの提携用URLも発行します。
+- [系統用蓄電池・蓄電所の案件を買う｜権利譲渡・完成渡し・特別高圧｜サイエンスエックス](https://www.scix.co.jp/transfer): 接続検討の回答が出た系統用蓄電池の案件を、権利譲渡または完成渡しで購入できます。高圧2MWから特別高圧まで全国の売り案件を蓄電所ブリッジで登録なしで確認し、買い方3つ・契約までの順番・止まりやすい点を先に読めます。案件は当社が販売し、手数料は初回に明示します。
+- [案件・投資家をご紹介いただける方へ｜サイエンスエックス株式会社](https://www.scix.co.jp/partners): 系統用蓄電池の案件をお持ちの方、買い手・投資家をご存じの方、当社と組めるサービスをお持ちの方へ。成功報酬、紹介の前に書面、同じ案件で二重に取らない、契約は直接結ぶという4つのお約束と、お断りしている紹介を先に示します。蓄電所ブリッジの提携用URLも発行します。
 - [系統用蓄電池・蓄電所の案件を売りたい方へ｜売買・買取・仲介｜サイエンスエックス](https://www.scix.co.jp/sourcing): 系統用蓄電池（蓄電所）の案件・権利・稼働中の蓄電所の買取と売却査定、売買の仲介。接続検討の回答が出た案件を、当社が買い取るか、全国の買い手へつなぎます。査定は無料で、最初の連絡は5行で足ります。報酬は成約したときだけ。土地だけの買取はしていません。
 - [系統用蓄電池の案件・権利の売却査定（無料）｜サイエンスエックス](https://www.scix.co.jp/sell-form): 系統用蓄電池の案件・権利・稼働中の蓄電所の無料売却査定です。接続検討の回答書をお持ちの開発・EPC事業者、権利保有者の方から受け付けています。当社が買い取るか、買い手につなぐかを最初の返事でお伝えします。回答書を添付いただければ、規模・負担金・連系時期の聞き取りを省けます。土地だけの査定は承っていません。
 - [系統用蓄電池のナレッジ｜制度・市場・税制・用地・売買の解説 全72記事｜サイエンスエックス](https://www.scix.co.jp/knowledge): 系統用蓄電池の制度・市場・税制・用地・売買を、出典付きで解説する全72記事。需給調整市場・容量市場の収益、即時償却、JC-STAR、用地の買取相場、買い方と技術チェックまで。案件の売買を行う当社が、買う前・売る前・投資する前の判断材料として書いています。
@@ -135,7 +135,7 @@
 
 ### English
 
-- [FAQ for Foreign Investors | Registration and Access | ScienceX](https://www.scix.co.jp/en/faq): Foreign investors' FAQ: registering for Chikudensho Market, the confidentiality undertaking, access review, bundles, prices and foreign-investment rules.
+- [FAQ for Foreign Investors | Registration and Access | ScienceX](https://www.scix.co.jp/en/faq): Foreign investors' FAQ: registering for Chikudensho Bridge, the confidentiality undertaking, access review, bundles, prices and foreign-investment rules.
 - [Japan Battery Energy Storage: Grid-Scale BESS | ScienceX](https://www.scix.co.jp/en): Japan's grid-scale battery (BESS) market is hard for foreign capital to enter. We buy and sell grid-scale battery storage projects in Japan, led by an engineer (PhD).
 - [Knowledge — Grid Battery Regulation, Technology & Business | ScienceX](https://www.scix.co.jp/en/knowledge): Japan grid-scale battery storage explained from primary sources (METI, OCCTO): LDA, capacity and balancing markets, grid, tax, O&M, subsidies.
 - [Grid-Scale Battery Storage in Japan — A Beginner's Q&A | ScienceX](https://www.scix.co.jp/en/qa): A beginner's Q&A on grid-scale battery storage in Japan: how it earns, what it costs, what it returns, the risks, who runs it, and where to start.
@@ -155,7 +155,7 @@
 
 - [日本电网侧储能项目的买卖｜想卖的一方·想买的一方｜ScienceX](https://www.scix.co.jp/zh): 日本电网侧储能（蓄电所）的在售项目，其项目名称、所在县市、规模、并网预期时间与照片在列表中无需登记即可查看（价格与资料在免费登记后可见）。想出售的一方，由本公司收购或为您介绍买方。估价免费，报酬只在成交时收取。
 - [洞见｜日本电网级储能的制度、收益、市场结构｜ScienceX](https://www.scix.co.jp/zh-knowledge): 依一手数据解读日本电网级储能（BESS）的制度、收益、并网、合同、税制与JC-STAR。按土地·用地、收益·市场、税制·制度·监管、买卖实务、技术·安全·运维五类整理，关键问题附上出处，供进入日本市场的投资人自行判断。
-- [常见问题｜购买与介绍项目的各位｜ScienceX](https://www.scix.co.jp/zh-faq): 针对买方及介绍项目的各位常问的问题，以机制与制度的说明作答。涵盖并网时间、考察的顺序、蓄电所市场的注册、价格、权利转让与完工交付、并网工程费分摊与保证金、土地与周边、介绍码、介绍费。
+- [常见问题｜购买与介绍项目的各位｜ScienceX](https://www.scix.co.jp/zh-faq): 针对买方及介绍项目的各位常问的问题，以机制与制度的说明作答。涵盖并网时间、考察的顺序、蓄电所桥的注册、价格、权利转让与完工交付、并网工程费分摊与保证金、土地与周边、介绍码、介绍费。
 - [日本电网侧储能是什么？入门问答 ── 原理、成本、收益、风险 | ScienceX](https://www.scix.co.jp/zh-qa): 面向初次了解日本电网侧储能的入门问答24问。原理与光伏的区别、5〜6亿日元建设费的构成、年度收支与回收年限、每年的开销、火灾与噪声风险、由谁运营由谁维修、补贴与税务、20年后的拆除，以及该从哪一步开始——不使用专业术语。
 - [日本电网侧储能术语表｜辅助服务市场、接入系统研究、买卖的67个术语｜ScienceX](https://www.scix.co.jp/zh-glossary): 面向正在看项目、卖项目或买项目的人，用1〜3句话定义日本电网侧储能（储能电站）相关的67个术语，并链接到详细的解说文章。涵盖辅助服务市场、EPRX、一次调频、容量租赁合同、接入系统研究答复书、并网工程费分摊、JC-STAR、即时全额折旧、权利转让、竣工后转让等。
 - [公司介绍｜从事日本电网侧储能项目买卖的公司｜ScienceX](https://www.scix.co.jp/zh-company): Science X Inc.（サイエンスエックス株式会社，东京）的公司介绍。本公司从事日本电网侧储能项目的买卖，出售前由工学博士核对资料。与特定厂商·EPC均无资本关系。刊载代表致辞、代表简历与位于东京·日本桥的公司概要。

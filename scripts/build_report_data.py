@@ -941,9 +941,9 @@ def render_data(br, data, months, lang, has_en):
 
 
 EN_CTA = """<section class="cta"><div class="container">
-  <h2>Want to see the projects behind these numbers? Visit Chikudensho Market</h2>
-  <p>On Chikudensho Market, our marketplace for battery storage sites, you can browse current listings without registering. Prices and documents are available after free registration, where you agree to a confidentiality undertaking on the registration screen (no signed paper is needed).</p>
-  <a class="btn-primary" href="https://dealroom.scix.co.jp/en" target="_top">Browse projects on Chikudensho Market &rarr;</a>
+  <h2>Want to see the projects behind these numbers? Visit Chikudensho Bridge</h2>
+  <p>On Chikudensho Bridge, our marketplace for battery storage sites, you can browse current listings without registering. Prices and documents are available after free registration, where you agree to a confidentiality undertaking on the registration screen (no signed paper is needed).</p>
+  <a class="btn-primary" href="https://dealroom.scix.co.jp/en" target="_top">Browse projects on Chikudensho Bridge &rarr;</a>
 </div></section>
 """
 
@@ -971,7 +971,7 @@ def area_quotes(months, docs, area):
 
 
 def market_area_href(area, slug, n):
-    """蓄電所マーケットの、そのエリアの静的な入口 /catalog/area/<slug>（絞り込みの検索 ?area= でなく。件数0なら入口は404なのでトップ /）。"""
+    """蓄電所ブリッジの、そのエリアの静的な入口 /catalog/area/<slug>（絞り込みの検索 ?area= でなく。件数0なら入口は404なのでトップ /）。"""
     return "https://dealroom.scix.co.jp/" + (f"catalog/area/{slug}" if n else "")
 
 
@@ -994,7 +994,7 @@ def projects_block(br, area, slug):
     volt = s["volt"].most_common()
     return f"""<section class="md" id="projects"><div class="container rp-body">
   <h2 class="md-h">このエリアでいま公開している案件 {n}件</h2>
-  <p>{esc(area)}エリア（{esc(dict((a, o) for a, _, o in br.bmd.AREAS).get(area, ""))}管内）で当社が扱う、接続検討の回答が出た系統用蓄電池（蓄電所）の案件です。所在県・電圧・規模・連系の見込み・進み具合・取得の形までは登録なしでご覧いただけます。価格と資料は蓄電所マーケットで、無料登録のあとに見られます。</p>
+  <p>{esc(area)}エリア（{esc(dict((a, o) for a, _, o in br.bmd.AREAS).get(area, ""))}管内）で当社が扱う、接続検討の回答が出た系統用蓄電池（蓄電所）の案件です。所在県・電圧・規模・連系の見込み・進み具合・取得の形までは登録なしでご覧いただけます。価格と資料は蓄電所ブリッジで、無料登録のあとに見られます。</p>
   <div class="rd-kpi">
     <div><b>{n}<small>件</small></b><span>販売中の案件</span></div>
     <div><b>{s['mw']:,}<small>MW</small></b><span>出力が分かる{n_mw}件の合計（容量が分かる{n_mwh}件で{s['mwh']:,}MWh）</span></div>
@@ -1004,7 +1004,7 @@ def projects_block(br, area, slug):
   <div class="rd-two"><div class="rd-card"><h3>都道府県</h3>{svg_hbar([(a, c, f"{c}件") for a, c in pref], w=420, label_w=90, fs=17, color=C_GREEN, aria=f"{area}エリアの案件の都道府県別の件数")}</div>
   <div class="rd-card"><h3>取得の形</h3>{svg_hbar([(a or "確認中", c, f"{c}件") for a, c in sch], w=420, label_w=90, fs=17, color=C_GREEN, aria=f"{area}エリアの案件の取得の形別の件数")}</div>
   <div class="rd-card"><h3>電圧</h3>{svg_hbar([(a or "確認中", c, f"{c}件") for a, c in volt], w=420, label_w=90, fs=17, color=C_GREEN, aria=f"{area}エリアの案件の電圧別の件数")}</div></div>
-  <div class="rd-links"><a href="{market_area_href(area, slug, n)}" target="_top">蓄電所マーケットで{esc(area)}エリアの案件を見る →</a></div>
+  <div class="rd-links"><a href="{market_area_href(area, slug, n)}" target="_top">蓄電所ブリッジで{esc(area)}エリアの案件を見る →</a></div>
 </div></section>"""
 
 
