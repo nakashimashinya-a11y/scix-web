@@ -6,7 +6,7 @@ h1: 系統用蓄電池の騒音・トラブルと立地のリスク — 災害�
 description: 蓄電所の用地と契約を決める前に確かめる点の全体ガイドです。騒音、浸水などの災害、市街化調整区域と消防の許可、止まったときに誰が直すか、保険の掛け方まで、当社のコラム7本の要点を知りたい順に並べて各コラムへ案内します。
 columns: column-four-labels, column-noise, column-hazard-eal, column-land-zoning, column-om, column-bess-insurance, column-buyer-check
 published: 2026-11-22
-modified: 2026-12-09
+modified: 2026-12-02
 ---
 
 ## @tldr
