@@ -1,12 +1,12 @@
 ---
 slug: guide-revenue-cost
 lang: ja
-title: 系統用蓄電池の収益と価格｜3つの収益源・管区・建設費・20年の収支｜サイエンスエックス
+title: 系統用蓄電池の収益と価格の全体ガイド｜収益源・管区・建設費・20年の収支｜サイエンスエックス
 h1: 系統用蓄電池の収益と価格 — 3つの収益源・置く管区・建設費・20年の収支
-description: 系統用蓄電池の収益と価格を1頁で。JEPXのアービトラージ・需給調整市場・容量市場を重ねるレベニュースタッキング、管区ごとの年商、1kWhあたりの建設費、規模の違い、IRR・DSCRの読み方まで当社のコラム5本から案内します。
+description: 系統用蓄電池の収益と価格の全体ガイドです。JEPXのアービトラージ・需給調整市場・容量市場を重ねるレベニュースタッキング、管区ごとの年商、1kWhあたりの建設費と規模の違い、IRR・DSCRの読み方まで、当社のコラム5本の要点を並べて各コラムへ案内します。
 columns: column-revenue, column-regional-revenue, column-construction-cost, column-biz, column-cashflow
 published: 2026-11-22
-modified: 2026-11-23
+modified: 2026-12-15
 ---
 
 ## @tldr
