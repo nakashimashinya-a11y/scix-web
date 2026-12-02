@@ -1,5 +1,5 @@
 {
- "version": "2026-11-23",
+ "version": "2026-12-02",
  "decide_on": "2026-12-20",
  "note": "言葉の束ごとに、受ける頁（main）・出てよい頁（sub）・決め待ちの頁（pending）を決めた表の機械版。人が読む版は docs/keyword-page-map.md。住所は www: と dealroom: の接頭辞で書き、末尾の * は前方一致。語・住所だけを置く（案件の ID・価格・DR2 の文は書かない＝O16-19）。",
  "match_order": "bundles の並びの順に最初に当たった束へ入れる（1つの語は1つの束）",
@@ -1078,6 +1078,1042 @@
     "dealroom:/needs"
    ],
    "note": "売買・仲介の語は、今 /sourcing に集まっている。買う人には /sourcing から一覧（/projects）へ渡す"
+  },
+  {
+   "id": "info-jcstar",
+   "group": "調べる",
+   "label": "JC-STAR（制度・★1〜★4・対象製品・取得製品・義務化）",
+   "who": "調べる（蓄電池・パワコンの JC-STAR）",
+   "script": "any",
+   "any": [
+    [
+     "jcstar"
+    ],
+    [
+     "jc-star"
+    ],
+    [
+     "jc star"
+    ],
+    [
+     "jcスター"
+    ],
+    [
+     "jc スター"
+    ],
+    [
+     "ジェイシースター"
+    ],
+    [
+     "蓄電",
+     "認証"
+    ],
+    [
+     "蓄電",
+     "義務化"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-jcstar"
+   ],
+   "sub": [
+    "www:/column-jcstar-2027",
+    "www:/column-jcstar-2027-list",
+    "www:/column-jcstar-2027-nationality",
+    "www:/column-jcstar-2027-existing",
+    "www:/en/column-jcstar",
+    "www:/zh-column-jcstar",
+    "www:/en/column-jcstar-2027",
+    "www:/zh-column-jcstar-2027"
+   ],
+   "pending": [],
+   "note": "2026-10-30 に /column-jcstar-levels を /column-jcstar へ 301 した（旧住所に数える）。取得製品の一覧の語（jcstar 一覧）は副の /column-jcstar-2027-list、メーカーの名前つきの語は副の /column-jcstar-2027 にも出てよい"
+  },
+  {
+   "id": "info-balancing-cap",
+   "group": "調べる",
+   "label": "需給調整市場の上限価格・ガイドラインの一定額（入札の上限）",
+   "who": "調べる（上限価格の引き下げ）",
+   "script": "cjk",
+   "any": [
+    [
+     "上限"
+    ],
+    [
+     "天井"
+    ],
+    [
+     "ガイドライン"
+    ],
+    [
+     "一定額"
+    ]
+   ],
+   "need": [
+    "需給調整",
+    "調整力",
+    "eprx",
+    "天井"
+   ],
+   "exclude": [
+    "容量",
+    "長期脱炭素",
+    "lda"
+   ],
+   "main": [
+    "www:/column-price-cap"
+   ],
+   "sub": [
+    "www:/column-bidding-ceiling",
+    "www:/column-bidding-ceiling-law",
+    "www:/column-bidding-ceiling-calc",
+    "www:/column-bidding-ceiling-market",
+    "www:/column-bidding-ceiling-monitoring",
+    "www:/guide-balancing-market",
+    "www:/en/guide-balancing-market",
+    "www:/zh-guide-balancing-market"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-balancing-results",
+   "group": "調べる",
+   "label": "需給調整市場の取引実績・約定価格・単価・推移",
+   "who": "調べる（市場の数字）",
+   "script": "any",
+   "any": [
+    [
+     "需給調整",
+     "実績"
+    ],
+    [
+     "需給調整",
+     "約定"
+    ],
+    [
+     "需給調整",
+     "価格"
+    ],
+    [
+     "需給調整",
+     "単価"
+    ],
+    [
+     "需給調整",
+     "推移"
+    ],
+    [
+     "需給調整",
+     "結果"
+    ],
+    [
+     "需給調整",
+     "値段"
+    ],
+    [
+     "eprx",
+     "実績"
+    ],
+    [
+     "eprx",
+     "約定"
+    ],
+    [
+     "eprx",
+     "価格"
+    ],
+    [
+     "eprx",
+     "単価"
+    ],
+    [
+     "調整力",
+     "価格"
+    ],
+    [
+     "調整力",
+     "単価"
+    ],
+    [
+     "属地"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-area-data"
+   ],
+   "sub": [
+    "www:/research/flash",
+    "www:/research",
+    "www:/research/*",
+    "www:/en/column-area-data",
+    "www:/zh-column-area-data",
+    "www:/guide-balancing-market",
+    "www:/en/guide-balancing-market",
+    "www:/zh-guide-balancing-market"
+   ],
+   "pending": [],
+   "note": "/column-eprx が「需給調整市場 取引実績」に出ている（割れ）。数字の語は /column-area-data と市場ノート（/research/flash）が受け、/column-eprx は取引所そのものの語で受ける"
+  },
+  {
+   "id": "info-eprx",
+   "group": "調べる",
+   "label": "EPRX（電力需給調整力取引所）とは",
+   "who": "調べる（取引所そのもの）",
+   "script": "any",
+   "any": [
+    [
+     "eprx"
+    ],
+    [
+     "電力需給調整力取引所"
+    ],
+    [
+     "需給調整",
+     "取引所"
+    ],
+    [
+     "需給調整力取引所"
+    ],
+    [
+     "ｐｒｘ"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-eprx"
+   ],
+   "sub": [
+    "www:/guide-balancing-market",
+    "www:/en/guide-balancing-market",
+    "www:/zh-guide-balancing-market",
+    "www:/en/column-eprx",
+    "www:/zh-column-eprx"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-balancing-volume",
+   "group": "調べる",
+   "label": "需給調整市場の募集量・応札・飽和",
+   "who": "調べる（足りているか・余っているか）",
+   "script": "any",
+   "any": [
+    [
+     "募集量"
+    ],
+    [
+     "応札"
+    ],
+    [
+     "飽和"
+    ],
+    [
+     "不足率"
+    ],
+    [
+     "1σ"
+    ],
+    [
+     "必要量"
+    ]
+   ],
+   "need": [],
+   "exclude": [
+    "容量市場"
+   ],
+   "main": [
+    "www:/column-balancing-saturation-volume"
+   ],
+   "sub": [
+    "www:/column-balancing-saturation",
+    "www:/column-balancing-saturation-supply",
+    "www:/column-balancing-saturation-floor",
+    "www:/column-balancing-stats",
+    "www:/column-balancing-stats-quantity",
+    "www:/column-balancing-stats-bids",
+    "www:/en/column-balancing-saturation-volume",
+    "www:/zh-column-balancing-saturation-volume",
+    "www:/guide-balancing-market",
+    "www:/en/guide-balancing-market",
+    "www:/zh-guide-balancing-market"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-day-ahead",
+   "group": "調べる",
+   "label": "需給調整市場の前日取引化（週間商品の廃止）",
+   "who": "調べる（2026年の制度の変わり目）",
+   "script": "cjk",
+   "any": [
+    [
+     "前日取引"
+    ],
+    [
+     "前日市場"
+    ],
+    [
+     "週間商品"
+    ],
+    [
+     "前日"
+    ]
+   ],
+   "need": [
+    "需給調整",
+    "調整力",
+    "eprx",
+    "前日取引",
+    "週間商品"
+   ],
+   "exclude": [],
+   "main": [
+    "www:/column-day-ahead"
+   ],
+   "sub": [
+    "www:/column-balancing-market",
+    "www:/guide-balancing-market",
+    "www:/en/guide-balancing-market",
+    "www:/zh-guide-balancing-market",
+    "www:/en/column-day-ahead",
+    "www:/zh-column-day-ahead"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-jepx",
+   "group": "調べる",
+   "label": "JEPX（卸電力の市場・エリアプライス）",
+   "who": "調べる（卸電気の値段）",
+   "script": "any",
+   "any": [
+    [
+     "jepx"
+    ],
+    [
+     "卸電力"
+    ],
+    [
+     "卸電気"
+    ],
+    [
+     "スポット市場"
+    ],
+    [
+     "時間前市場"
+    ],
+    [
+     "エリアプライス"
+    ],
+    [
+     "日本卸電力取引所"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/research/flash"
+   ],
+   "sub": [
+    "www:/research",
+    "www:/research/*",
+    "www:/column-revenue",
+    "www:/column-eprx",
+    "www:/guide-revenue-cost"
+   ],
+   "pending": [],
+   "note": "語として見える表示は少ない。値段の語は市場ノートの毎朝の頁（/research/flash）が受ける。「jepx eprx」は info-eprx に入る"
+  },
+  {
+   "id": "info-balancing-market",
+   "group": "調べる",
+   "label": "需給調整市場とは（商品・複合商品・一次〜三次調整力）",
+   "who": "調べる（市場の仕組み）",
+   "script": "any",
+   "any": [
+    [
+     "需給調整"
+    ],
+    [
+     "調整力"
+    ],
+    [
+     "複合商品"
+    ],
+    [
+     "一次オフライン"
+    ],
+    [
+     "応動"
+    ],
+    [
+     "δkw"
+    ],
+    [
+     "神経調節"
+    ]
+   ],
+   "need": [],
+   "exclude": [
+    "容量市場"
+   ],
+   "main": [
+    "www:/column-balancing-market"
+   ],
+   "sub": [
+    "www:/guide-balancing-market",
+    "www:/en/guide-balancing-market",
+    "www:/zh-guide-balancing-market",
+    "www:/grid-storage",
+    "www:/glossary",
+    "www:/en/column-balancing-market",
+    "www:/zh-column-balancing-market"
+   ],
+   "pending": [],
+   "note": "「神経調節市場」は需給調整市場の機械の訳（英語の balancing market の訳し戻し）。頭の語「需給調整市場」は順位が低く（10位台）、/column-eprx・/column-area-data にも割れている"
+  },
+  {
+   "id": "info-capacity",
+   "group": "調べる",
+   "label": "容量市場（メインオークション・約定価格の推移）",
+   "who": "調べる（容量市場）",
+   "script": "cjk",
+   "any": [
+    [
+     "容量市場"
+    ],
+    [
+     "メインオークション"
+    ],
+    [
+     "容量拠出金"
+    ],
+    [
+     "容量確保契約"
+    ]
+   ],
+   "need": [],
+   "exclude": [
+    "長期脱炭素"
+   ],
+   "main": [
+    "www:/column-capacity-market"
+   ],
+   "sub": [
+    "www:/column-auction",
+    "www:/guide-capacity-lda",
+    "www:/grid-storage",
+    "www:/en/column-capacity-market",
+    "www:/zh-column-capacity-market"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-lda",
+   "group": "調べる",
+   "label": "長期脱炭素電源オークション（LDA）",
+   "who": "調べる（20年の固定収入）",
+   "script": "any",
+   "any": [
+    [
+     "lda"
+    ],
+    [
+     "ltda"
+    ],
+    [
+     "長期脱炭素"
+    ],
+    [
+     "脱炭素電源"
+    ],
+    [
+     "脱炭素オークション"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-lda"
+   ],
+   "sub": [
+    "www:/column-auction",
+    "www:/guide-capacity-lda",
+    "www:/en/column-lda",
+    "www:/zh-column-lda"
+   ],
+   "pending": [],
+   "note": "落札案件の売却・名義変更の語は束にしない（O16-13）"
+  },
+  {
+   "id": "info-tolling",
+   "group": "調べる",
+   "label": "トーリング契約とは",
+   "who": "調べる（長期の契約で持つ）",
+   "script": "any",
+   "any": [
+    [
+     "トーリング"
+    ],
+    [
+     "トゥリング"
+    ],
+    [
+     "tolling"
+    ],
+    [
+     "オフテイク"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-long-term-contract"
+   ],
+   "sub": [
+    "www:/guide-capacity-lda",
+    "www:/en/column-long-term-contract",
+    "www:/zh-column-long-term-contract"
+   ],
+   "pending": [],
+   "note": "入口の頁 /guide-capacity-lda は副。入口の頁の題に「トーリング契約とは」があり、2026-11-23 の公開の後に /column-long-term-contract のクリックが減った＝12f の「正の表示」の割合で見る"
+  },
+  {
+   "id": "info-merchant",
+   "group": "調べる",
+   "label": "マーチャント・フルマーチャント",
+   "who": "調べる（市場だけで稼ぐ形）",
+   "script": "any",
+   "any": [
+    [
+     "マーチャント"
+    ],
+    [
+     "merchant"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-merchant"
+   ],
+   "sub": [
+    "www:/glossary",
+    "www:/guide-capacity-lda",
+    "www:/en/column-merchant",
+    "www:/zh-column-merchant"
+   ],
+   "pending": [],
+   "note": "「マーチャントとは」「merchant 意味」は辞書の意味（商人・加盟店）を探す語で、検索結果の上位は辞書の頁（2026-12-02 に見た）。1〜2位でもクリックが無いのは意図の違い＝題を寄せない"
+  },
+  {
+   "id": "info-noise",
+   "group": "調べる",
+   "label": "蓄電所の騒音・トラブル",
+   "who": "調べる（近所の心配）",
+   "script": "cjk",
+   "any": [
+    [
+     "騒音"
+    ],
+    [
+     "うるさい"
+    ],
+    [
+     "トラブル"
+    ],
+    [
+     "防音"
+    ],
+    [
+     "蓄電",
+     "音"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-noise"
+   ],
+   "sub": [
+    "www:/guide-siting-risk"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-low-voltage",
+   "group": "調べる",
+   "label": "低圧の蓄電池（低圧蓄電所）",
+   "who": "調べる（50kW未満）",
+   "script": "cjk",
+   "any": [
+    [
+     "低圧"
+    ]
+   ],
+   "need": [
+    "蓄電"
+   ],
+   "exclude": [],
+   "main": [
+    "www:/column-low-voltage"
+   ],
+   "sub": [],
+   "pending": []
+  },
+  {
+   "id": "info-tax",
+   "group": "調べる",
+   "label": "税と補助金（減価償却・即時償却・投資促進税制・補助金）",
+   "who": "調べる（税と補助金）",
+   "script": "cjk",
+   "any": [
+    [
+     "償却"
+    ],
+    [
+     "節税"
+    ],
+    [
+     "税制"
+    ],
+    [
+     "耐用年数"
+    ],
+    [
+     "法人税"
+    ],
+    [
+     "税務"
+    ],
+    [
+     "補助金"
+    ],
+    [
+     "補助率"
+    ],
+    [
+     "助成"
+    ]
+   ],
+   "need": [
+    "蓄電",
+    "償却",
+    "税制"
+   ],
+   "exclude": [],
+   "main": [
+    "www:/column-tax"
+   ],
+   "sub": [
+    "www:/column-investment-tax",
+    "www:/column-investment-tax-law",
+    "www:/column-investment-tax-practice",
+    "www:/column-investment-tax-schedule",
+    "www:/column-subsidies"
+   ],
+   "pending": [],
+   "note": "柱の頁は /column-investment-tax（副）。補助金の語は副の /column-subsidies"
+  },
+  {
+   "id": "info-zoning",
+   "group": "調べる",
+   "label": "土地と法の規制（用途地域・市街化調整区域・農地・電気事業法）",
+   "who": "調べる（置ける土地か）",
+   "script": "cjk",
+   "any": [
+    [
+     "市街化"
+    ],
+    [
+     "調整区域"
+    ],
+    [
+     "用途地域"
+    ],
+    [
+     "農地"
+    ],
+    [
+     "開発許可"
+    ],
+    [
+     "開発行為"
+    ],
+    [
+     "地目"
+    ],
+    [
+     "電気事業法"
+    ],
+    [
+     "規制"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-land-zoning"
+   ],
+   "sub": [
+    "www:/column-four-labels",
+    "www:/guide-siting-risk"
+   ],
+   "pending": [],
+   "note": "用地・土地の買取の語（蓄電池用地 市街化調整区域 など）は先に `land` の束に入る。電気事業法・規制の語は副の /column-four-labels"
+  },
+  {
+   "id": "info-grid",
+   "group": "調べる",
+   "label": "系統連系の費用・工事費負担金",
+   "who": "調べる（つなぐ費用）",
+   "script": "cjk",
+   "any": [
+    [
+     "連系",
+     "費"
+    ],
+    [
+     "負担金"
+    ],
+    [
+     "連系",
+     "工事"
+    ],
+    [
+     "連系",
+     "コスト"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-grid"
+   ],
+   "sub": [
+    "www:/column-grid-rules",
+    "www:/column-construction-cost",
+    "www:/column-study-reply"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-study",
+   "group": "調べる",
+   "label": "接続検討・要否確認・回答書・ノンファーム",
+   "who": "調べる（電力会社の手続き）",
+   "script": "cjk",
+   "any": [
+    [
+     "接続検討"
+    ],
+    [
+     "要否"
+    ],
+    [
+     "回答書"
+    ],
+    [
+     "系統アクセス"
+    ],
+    [
+     "契約申込"
+    ],
+    [
+     "ノンファーム"
+    ],
+    [
+     "出力制御"
+    ],
+    [
+     "出力抑制"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-equipment"
+   ],
+   "sub": [
+    "www:/column-study-reply",
+    "www:/column-study-reply-2",
+    "www:/column-study-reply-3",
+    "www:/column-study-reply-4",
+    "www:/column-grid-rules",
+    "www:/column-nonfirm"
+   ],
+   "pending": [],
+   "note": "要否確認の語は /column-equipment に集まっている。柱の頁は /column-study-reply（副）。ノンファームの語は副の /column-nonfirm"
+  },
+  {
+   "id": "info-construction-cost",
+   "group": "調べる",
+   "label": "蓄電池の価格・建設費・費用",
+   "who": "調べる（いくらで建つか）",
+   "script": "cjk",
+   "any": [
+    [
+     "建設費"
+    ],
+    [
+     "建設コスト"
+    ],
+    [
+     "システム価格"
+    ],
+    [
+     "価格"
+    ],
+    [
+     "費用"
+    ],
+    [
+     "コスト"
+    ]
+   ],
+   "need": [
+    "蓄電"
+   ],
+   "exclude": [
+    "連系",
+    "負担金",
+    "容量",
+    "需給",
+    "保険",
+    "土地",
+    "用地",
+    "買取"
+   ],
+   "main": [
+    "www:/column-construction-cost"
+   ],
+   "sub": [
+    "www:/guide-revenue-cost",
+    "www:/column-biz",
+    "www:/column-project-price"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-revenue",
+   "group": "調べる",
+   "label": "蓄電池の収益（3つの収益源・レベニュースタッキング）",
+   "who": "調べる（いくら稼ぐか）",
+   "script": "cjk",
+   "any": [
+    [
+     "収益"
+    ],
+    [
+     "収入"
+    ],
+    [
+     "儲"
+    ],
+    [
+     "レベニュー"
+    ],
+    [
+     "アービトラージ"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-revenue"
+   ],
+   "sub": [
+    "www:/guide-revenue-cost",
+    "www:/column-regional-revenue",
+    "www:/column-cashflow",
+    "www:/column-biz",
+    "www:/grid-storage"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-development",
+   "group": "調べる",
+   "label": "蓄電所の開発の順番・置き換え",
+   "who": "調べる（開発の進め方）",
+   "script": "cjk",
+   "any": [
+    [
+     "開発"
+    ],
+    [
+     "置き換え"
+    ],
+    [
+     "交換"
+    ],
+    [
+     "改造"
+    ],
+    [
+     "リプレース"
+    ],
+    [
+     "アップグレード"
+    ]
+   ],
+   "need": [
+    "蓄電"
+   ],
+   "exclude": [],
+   "main": [
+    "www:/column-development"
+   ],
+   "sub": [
+    "www:/column-om",
+    "www:/column-equipment"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-insurance",
+   "group": "調べる",
+   "label": "蓄電所の保険・O&M",
+   "who": "調べる（持ってからの備え）",
+   "script": "cjk",
+   "any": [
+    [
+     "保険"
+    ],
+    [
+     "o&m"
+    ],
+    [
+     "保守"
+    ],
+    [
+     "メンテナンス"
+    ]
+   ],
+   "need": [
+    "蓄電"
+   ],
+   "exclude": [],
+   "main": [
+    "www:/column-bess-insurance"
+   ],
+   "sub": [
+    "www:/column-om",
+    "www:/guide-siting-risk"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-aggregator",
+   "group": "調べる",
+   "label": "アグリゲーター（手数料・選び方）",
+   "who": "調べる（運用の委託）",
+   "script": "cjk",
+   "any": [
+    [
+     "アグリゲーター"
+    ],
+    [
+     "アグリゲータ"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-aggregator-fee"
+   ],
+   "sub": [
+    "www:/column-aggregators",
+    "www:/column-aggregators-pricing",
+    "www:/column-aggregators-switching",
+    "www:/column-aggregators-roster",
+    "www:/column-aggregators-volume",
+    "www:/column-aggregators-overseas"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-contracts",
+   "group": "調べる",
+   "label": "電力の契約（揚水特措・託送・発電量調整供給）",
+   "who": "調べる（結ぶ契約）",
+   "script": "cjk",
+   "any": [
+    [
+     "特措"
+    ],
+    [
+     "特別措置"
+    ],
+    [
+     "託送"
+    ],
+    [
+     "発電量調整供給"
+    ],
+    [
+     "接続供給"
+    ],
+    [
+     "発電側課金"
+    ]
+   ],
+   "need": [],
+   "exclude": [],
+   "main": [
+    "www:/column-contracts"
+   ],
+   "sub": [
+    "www:/column-contract-flow"
+   ],
+   "pending": []
+  },
+  {
+   "id": "info-basics",
+   "group": "調べる",
+   "label": "系統用蓄電池とは（仕組み・メリットとデメリット・市場規模）",
+   "who": "調べる（はじめて）",
+   "script": "cjk",
+   "any": [
+    [
+     "仕組み"
+    ],
+    [
+     "デメリット"
+    ],
+    [
+     "メリット"
+    ],
+    [
+     "市場規模"
+    ],
+    [
+     "とは"
+    ],
+    [
+     "わかりやすく"
+    ]
+   ],
+   "need": [
+    "系統用",
+    "蓄電所"
+   ],
+   "exclude": [],
+   "main": [
+    "www:/grid-storage"
+   ],
+   "sub": [
+    "www:/qa",
+    "www:/knowledge",
+    "www:/column-somosomo*",
+    "www:/column-biz"
+   ],
+   "pending": []
   }
  ]
 }

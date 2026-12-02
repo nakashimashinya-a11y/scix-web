@@ -78,7 +78,7 @@ def test_classify() -> None:
         ("蓄電池 投資", "invest"),
         ("蓄電池 投資 利回り", None),
         ("九州 系統用蓄電池 案件", "area-kyushu"),
-        ("東京都 系統用蓄電池 補助金", None),
+        ("東京都 系統用蓄電池 補助金", "info-tax"),   # 2026-12-02 調べる語の束を足した（前は None）
         ("特別高圧 蓄電所 売却", "volt-ehv"),
         ("高圧 系統用蓄電池 案件", "volt-hv"),
         ("系統用蓄電池 権利 売買", "buy-types"),
@@ -88,8 +88,24 @@ def test_classify() -> None:
         ("japan bess for sale", "en-list"),
         ("how to sell a bess project", "en-howto"),
         ("japan battery storage market", "en-market"),
-        ("jcスター 取得製品", None),
-        ("需給調整市場 価格", None),
+        # 調べる語の束（2026-12-02 に足した。買う・売る・投資の束の後ろに並べる＝前からの語の振り分けは変わらない）
+        ("jcスター 取得製品", "info-jcstar"),
+        ("需給調整市場 価格", "info-balancing-results"),
+        ("eprx", "info-eprx"),
+        ("eprx 取引実績", "info-balancing-results"),
+        ("需給調整市場 上限価格", "info-balancing-cap"),
+        ("容量市場 上限価格", "info-capacity"),
+        ("需給調整市場 前日取引化", "info-day-ahead"),
+        ("需給調整市場 複合商品", "info-balancing-market"),
+        ("トーリング契約とは", "info-tolling"),
+        ("ldaとは", "info-lda"),
+        ("マーチャントとは", "info-merchant"),
+        ("系統用蓄電池 騒音", "info-noise"),
+        ("系統用蓄電池 即時償却", "info-tax"),
+        ("系統用蓄電池 市街化調整区域", "info-zoning"),
+        ("蓄電池用地 市街化調整区域", "land"),
+        ("要否確認とは", "info-study"),
+        ("系統用蓄電池 土地価格", None),
     ]
     for q, want in cases:
         b = ms.bundle_of(q, k["bundles"])
