@@ -88,7 +88,7 @@ more: Related: [Balancing Market Price Cap Falls to ¥10 — What Disappears](/e
 
 ## @next
 
-- **To buy a project**: projects for sale are listed on Chikudensho Bridge, open to view without registration; prices and documents follow a free registration. → [Chikudensho Bridge](https://dealroom.scix.co.jp/en)
+- **To buy a project**: projects for sale are listed on Chikudensho Market, open to view without registration; prices and documents follow a free registration. → [Chikudensho Market](https://dealroom.scix.co.jp/en)
 - **To sell a project**: if you hold a project with a connection study response, we buy it ourselves or connect you with a buyer. → [Contact us](/en/contact) ・ [Free sale valuation (Japanese page)](/sell-form)
 - **Start from the basics**: [Japan Grid-Scale Storage — A Primer for Overseas Investors](/en/primer) ・ [Glossary](/en/glossary)
 

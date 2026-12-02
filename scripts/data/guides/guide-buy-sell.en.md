@@ -65,7 +65,7 @@ more: Read more → [What Does It Cost to Buy a Battery Storage Plant in Japan?]
 
 ## The sequence — from listing to transfer of applicant status
 
-1. The project is listed on Chikudensho Bridge — project name, prefecture and city, size, grid procedure stage and photos, viewable without registering.
+1. The project is listed on Chikudensho Market — project name, prefecture and city, size, grid procedure stage and photos, viewable without registering.
 2. Free registration — the confidentiality undertaking is agreed on screen; prices and documents become visible.
 3. Full disclosure of the due diligence package — connection study response, registry, cost contribution receipts, system configuration, JC-STAR, draft agreement.
 4. Letter of intent with price and terms — the first point at which you stand ahead of other buyers.
@@ -115,8 +115,8 @@ more: Read more → [You Have a Connection Study Response — 3 Options](/en/col
 
 ## @next
 
-**If you are buying** — battery storage projects for sale are listed on Chikudensho Bridge (English screens). For each project you can see the project name, prefecture and city, size, expected connection timing, grid procedure stage and photos without registering; prices and documents are available after free registration.
-→ [See projects for sale on Chikudensho Bridge](https://dealroom.scix.co.jp/en)
+**If you are buying** — battery storage projects for sale are listed on Chikudensho Market (English screens). For each project you can see the project name, prefecture and city, size, expected connection timing, grid procedure stage and photos without registering; prices and documents are available after free registration.
+→ [See projects for sale on Chikudensho Market](https://dealroom.scix.co.jp/en)
 
 **If you are selling** — send us five things: the location (prefecture and service area), the output, how you want to sell, the stage of the connection study response and the status of the cost contribution. Our first reply tells you whether we are likely to buy it ourselves or would introduce you to a buyer, and which documents are missing. There are no fees until a deal closes.
 → [Contact us](/en/contact)
@@ -127,7 +127,7 @@ more: Read more → [You Have a Connection Study Response — 3 Options](/en/col
 What is often called "grid rights" is what our columns call development rights, and it is not a legally defined term. In practice it means the TSO's connection study response — the core — bundled with the land use rights and the survey and permit deliverables. The response sets the conditions "at that location, with that capacity", so the land and the response only hold value as a set.
 
 ### How much does a battery storage plant cost to buy in Japan?
-For a high-voltage 2 MW-class plant (total including land and the cost contribution, excluding tax), the medians of the asking prices we saw from January to September 2026 were ¥120 million for rights, ¥670 million on completed handover and ¥750 million once connected — our observation, not a published statistic. Prices for individual projects are shown on Chikudensho Bridge after free registration.
+For a high-voltage 2 MW-class plant (total including land and the cost contribution, excluding tax), the medians of the asking prices we saw from January to September 2026 were ¥120 million for rights, ¥670 million on completed handover and ¥750 million once connected — our observation, not a published statistic. Prices for individual projects are shown on Chikudensho Market after free registration.
 
 ### If I buy an operating plant, do its market contracts and qualifications come with it?
 It depends on whether the contracting entity changes. Buy the SPC and its qualifications and contracts stay in place. Buy the assets alone and the buyer has to obtain balancing-market qualification again; the capacity market is the main exception, where the position can pass with OCCTO's prior consent.

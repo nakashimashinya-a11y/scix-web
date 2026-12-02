@@ -22,8 +22,8 @@ The balancing market is one of the main sources of income for a battery in Japan
 
 ## @top
 
-Grid-scale battery projects in Japan that hold a connection study response are for sale on Chikudensho Bridge, open to view without registration.
-→ [See projects on Chikudensho Bridge](https://dealroom.scix.co.jp/en)
+Grid-scale battery projects in Japan that hold a connection study response are for sale on Chikudensho Market, open to view without registration.
+→ [See projects on Chikudensho Market](https://dealroom.scix.co.jp/en)
 
 ## What the balancing market and EPRX are
 
@@ -107,7 +107,7 @@ more: Read more: [What is EPRX (steps to participate)](/en/column-eprx) / [Aggre
 
 ## @next
 
-- Buying: projects that hold a connection study response are for sale on [Chikudensho Bridge](https://dealroom.scix.co.jp/en), open to view without registration. Project-specific information not covered in our articles is available after free registration.
+- Buying: projects that hold a connection study response are for sale on [Chikudensho Market](https://dealroom.scix.co.jp/en), open to view without registration. Project-specific information not covered in our articles is available after free registration.
 - Selling a project that holds a connection study response: we either buy the project ourselves or introduce you to a buyer. → [Contact us](/en/contact)
 - Read the revenue side: [The 3 revenue sources of batteries](/en/column-revenue) / [Revenue by area](/en/column-regional-revenue) / [The capacity market main auction](/en/column-capacity-market)
 - Terms: [Glossary](/en/glossary) / all columns: [Knowledge](/en/knowledge)

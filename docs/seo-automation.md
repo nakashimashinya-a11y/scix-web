@@ -151,7 +151,7 @@ GA4 のトークンが無いときは GA4 だけ飛ばして動く。取得は `
 | `scripts/add_column_entrances.py` | 日本語のコラム末尾の入口の区画（マーケットの静的な入口・市場の数字への静的リンク）を作り直す | `python3 scripts/add_column_entrances.py [--check]`（projects.json の件数が変わって件数0の入口ができたら回す） |
 | `scripts/add_column_related.py` | 英語・中国語のコラムに、日本語の対と同じ「あわせて読む」・用語集・市場の数字のリンクを作る | `python3 scripts/add_column_related.py [--check]` |
 | `scripts/add_column_series_foot.py` | 連載のコラム（頭に「この連載は◯本です」の札 `c50series` が在る頁）の、著者の箱のすぐ後ろに、同じ札をもう1つ置く（読み終えた人が、頭まで戻らずにほかの頁へ行ける）。頭の札から作り直すので、連載の本数が変わったら走らせ直す。`--check` でずれを見る |
-| `scripts/build_llms_txt.py` | `/llms.txt`（sitemap の頁の題と説明の一覧）を作る。並びは 会社は何か → 売り案件の市場データ（＋CSV）→ 月の市場ノート（＋CSV）→ 蓄電所ブリッジ・登録なしの一覧 → 柱の頁 → コラム → その他（2026-11-23）。題と説明は頁のまま・マーケットの2行は dealroom の頁の字を写した物（変わったら生成器の `MARKET` を写し直す）。title・description を変えたら回す | `python3 scripts/build_llms_txt.py [--check]` |
+| `scripts/build_llms_txt.py` | `/llms.txt`（sitemap の頁の題と説明の一覧）を作る。並びは 会社は何か → 売り案件の市場データ（＋CSV）→ 月の市場ノート（＋CSV）→ 蓄電所マーケット・登録なしの一覧 → 柱の頁 → コラム → その他（2026-11-23）。題と説明は頁のまま・マーケットの2行は dealroom の頁の字を写した物（変わったら生成器の `MARKET` を写し直す）。title・description を変えたら回す | `python3 scripts/build_llms_txt.py [--check]` |
 | `scripts/seo/indexnow_ping.py` | sitemap の lastmod が指定の日より新しい住所を IndexNow へ1回の POST で知らせる（push ごとの Action＝`ping_indexnow.py` の取りこぼしを拾い直す用）。鍵は `.indexnow-key`（根の `<鍵>.txt`）。同じ住所を1日に2度・同じ lastmod で2度は送らない（控え Drive `scix-web解析/indexnow/sent.jsonl`。その1つ上の `scix-web解析/` が見えない端末では送らずに止める）。lastmod が今日より先の住所は本数を出す。本番に出た後に回す | `python3 scripts/seo/indexnow_ping.py [--since YYYY-MM-DD] [--extra /llms.txt]`（一覧だけ）→ `--apply`（送る）。自己検査 `python3 scripts/seo/selftest_indexnow.py`（送らない） |
 | `docs/ai-answer-check.md` | AI の答え（ChatGPT・Perplexity・Google・Copilot・Gemini・Claude）に当社が出るかを測る問い16個（日8・英8）と週1回の測り方。控えは Drive `scix-web解析/ai-answers/`（公開リポジトリに数を書かない） | 手で訊く（台本は無い） |
 | `scripts/seo/market_side.py` | 週のブリーフの「12. マーケット側の検索」（ホスト別・dealroom の頁の種類別・語の定点25語・URL 検査の定点20本・**12f 言葉の束ごとの表示・順位・割れ**＝受ける頁の表 `docs/keyword-page-map.md`（機械版 `scripts/seo/keyword_page_map.json`）に照らす）。URL 検査は週に1回、台帳 `inspect_market/` に溜める（案件の頁は projects.json から実行時に選ぶ＝案件の住所をコードに書かない。301 で移る古い入口 /catalog・/wanted は入れず、移った先の /・/needs を見る） | `collect_daily.py` が自動（`--inspect` で今日取る） |
@@ -173,7 +173,7 @@ sitemap の lastmod は頁の JSON-LD `dateModified` と同じ値にし、前の
 
 | 仕組み | 中身 | 見る所 |
 |---|---|---|
-| 出所の印 | 蓄電所ブリッジ（dealroom.scix.co.jp）へのリンクを押す（触る）直前に `src=<頁の印>` を足す（すでに src があれば替えない・`lang=en` などは残す）。印はコラム `col-<slug>`・市場ノート `report`／`report-<YYYY-MM>`・ナレッジの一覧 `knowledge`・トップ `top`・ほか `site-<頁>`。英語は末尾 `-en`、中国語は `-zh`。形はマーケットの `public/src-mark.js`・`functions/_lib/signup_src.ts` と同じ（英数と `_-`・64字まで・最初の印を上書きしない） | マーケットの登録の `dealroom2_users.signup_src` |
+| 出所の印 | 蓄電所マーケット（dealroom.scix.co.jp）へのリンクを押す（触る）直前に `src=<頁の印>` を足す（すでに src があれば替えない・`lang=en` などは残す）。印はコラム `col-<slug>`・市場ノート `report`／`report-<YYYY-MM>`・ナレッジの一覧 `knowledge`・トップ `top`・ほか `site-<頁>`。英語は末尾 `-en`、中国語は `-zh`。形はマーケットの `public/src-mark.js`・`functions/_lib/signup_src.ts` と同じ（英数と `_-`・64字まで・最初の印を上書きしない） | マーケットの登録の `dealroom2_users.signup_src` |
 | 送客の数 | GA4 `market_click`（from_path・src_mark・placement＝header/card/hero/body/end/footer（card＝トップの案件カード）・link_path・legacy_event・legacy_target）。前からの各頁の `dr2_promo_click`・`dr2_register_click` は内訳として残し legacy_* に写す＝**マーケットへの送客は market_click だけで数える（足さない）** | GA4 のイベント |
 | 問い合わせの出所 | `/api/contact` へ送るフォームに隠し欄 `_entry_page`（最初に着いた頁）・`_entry_ref`（その前のサイトのホスト名だけ）・`_prev_page`（直前の頁）・`_src`・`_utm`（sessionStorage・最初の印を優先）。頁の住所は path だけ。受け口 `web-contact.ts` は「_」で始まる欄を断らずに本文から外す＝受け口に記録の行を足すまでは残らない。/fund のフォームは送る中身を手で組むので付かない | 受け口を直したあとの通知メール・記録 |
 | 社内の閲覧 | 一度 `https://www.scix.co.jp/?internal=1` を開いた端末は GA4 の利用者の印 `internal_user=1`（`?internal=0` で外す・localStorage）。gtag.js が header.js より先に読まれた頁では、その頁の最初の page_view に印が乗らないことがある。2026-11-22 から、各頁の head の GA の区画（`scripts/build_ga_tag.py`）が同じ鍵を読み、印のある端末だけ config に `traffic_type: internal` を付ける（最初の page_view から乗る） | GA4 のデータフィルタ「内部トラフィック」（有効にすると外れる）・`collect_daily.py --exclude-internal` |
@@ -190,7 +190,7 @@ GA4 の管理画面（カスタム定義）で登録が要る物（代表）: �
 
 ## トップの案件カードと上の帯の並び（2026-11-22）
 
-トップ3頁（`/`・`/en`・`/zh`）の最初の節は、蓄電所ブリッジの案件のカードの一覧（`<section class="hero x-top hero-market" id="market">`。class の先頭は hero のまま＝`guard_diff.py` の「ヒーローより上は変えない」の範囲が、カードの節の終わりまでになる）。
+トップ3頁（`/`・`/en`・`/zh`）の最初の節は、蓄電所マーケットの案件のカードの一覧（`<section class="hero x-top hero-market" id="market">`。class の先頭は hero のまま＝`guard_diff.py` の「ヒーローより上は変えない」の範囲が、カードの節の終わりまでになる）。
 
 - **焼いた行（土台）**: `scripts/inject_stats.py` が毎朝 `projects.json`（公開項目だけ）から、`<!--S:cards-->` の中に匿名の行12件（新着順・県・電圧・規模・渡し方・連系の見込み）を言葉ごと（日・英・中）に焼く。案件名・市区町村・写真・価格はこのリポジトリに置かない（O16-19）。行のリンクはマーケットの案件ごとの公開の頁（`/catalog/<id>`・英語と中国語は `/en/catalog/<id>`）。
 - **画面の差し替え**: `/site-cards.js`（コードだけ）が `https://dealroom.scix.co.jp/api/open/cards?limit=12&lang=<ja|en>` を読み（3秒で打ち切り・Cookie なし）、読めたときだけ同じ場所を写真つきのカードに差し替える。読めない（マーケット停止・CORS が閉じている・遅い・形が違う）ときは何もしない＝焼いた行のまま。中国語の頁は英語のカードを中国語の字の枠で出す。カードのリンクの出所の印は `src=top-card`（英語 `-en`・中国語 `-zh`）・GA4 の `market_click` の placement は `card`（`header.js` の 7a・7b）。
@@ -198,7 +198,7 @@ GA4 の管理画面（カスタム定義）で登録が要る物（代表）: �
 - **戻し方**: マージの commit を `git revert`（`chore(seo-log):` は revert しない）。マーケット側の口だけを止めたいときは、マーケットの CORS を外せばよい（トップは焼いた行で残る）。
 - **出す順番（マーケットが先・この順を変えない）**: （①②は 2026-11-22 に済んだ＝マーケットの口と入口は本番に出ていて、手元で本番の口につないで確かめた。残りは③以降）①マーケットの口と入口（枝 open-list）を本番へ出す → ②本番を curl で確かめる（`/api/open/cards?limit=12` が200で JSON・scix.co.jp の2つの Origin だけに `Access-Control-Allow-Origin`・`/needs` と `/en/needs` がログイン画面を挟まず売りたいの入口に着く・ログイン前の `/deal?id=` が登録の画面へ・`/?voltage=high-voltage` の絞りが一覧で効く）→ ③この PR をマージ（確かめる前に出すと、口が閉じている間は写真が無く、英語の Sell・中国語の 出售 がログイン画面に着く）→ ④マージの直後に Drive の変更台帳へ記帳する: `python3 scripts/seo/record_changes.py --source structure --manifest <トップの変更の控え changes.json> --brief ~/マイドライブ/9_システム/scix-web解析/weekly/<日付>/brief.json --commit <マージの SHA>`（class は top-order と nav・check_days は 14 と 28。記帳するまで、第1日曜の構成レビューと週次がトップ3頁を触れる）→ ⑤`docs/seo-change-log.md` の確認日を、公開日から数えた14日後・28日後に書き直す → ⑥画面で /en と /zh の Sell・出售・「買主のリクエストを見る」の行き先を確かめる → ⑦sitemap の更新日・IndexNow（`python3 scripts/ping_indexnow.py / /en /zh`）・GSC の URL 検査（3つ）。
 
-上の帯（`header.js` の `var nav`）は蓄電所ブリッジの帯（`public/platform-nav.js`）と同じ並び・同じ札の言葉。2つのリポジトリで片方を直したらもう片方も手で写す（実行時に相手のサイトから定義を読む形は、片方が落ちると帯が欠けるので採らない）。
+上の帯（`header.js` の `var nav`）は蓄電所マーケットの帯（`public/platform-nav.js`）と同じ並び・同じ札の言葉。2つのリポジトリで片方を直したらもう片方も手で写す（実行時に相手のサイトから定義を読む形は、片方が落ちると帯が欠けるので採らない）。
 
 | 札 | scix.co.jp（日本語） | マーケット |
 |---|---|---|

@@ -83,8 +83,7 @@ def test_classify() -> None:
         ("高圧 系統用蓄電池 案件", "volt-hv"),
         ("系統用蓄電池 権利 売買", "buy-types"),
         ("蓄電所 価格 相場", "price-howto"),
-        ("蓄電所ブリッジ", "market-name"),
-        ("蓄電所マーケット", "market-name"),   # 2026-12-02 までの名前で調べる人も同じ束
+        ("蓄電所マーケット", "market-name"),
         ("サイエンスエックス株式会社", "brand"),
         ("japan bess for sale", "en-list"),
         ("how to sell a bess project", "en-howto"),

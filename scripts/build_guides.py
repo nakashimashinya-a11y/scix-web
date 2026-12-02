@@ -54,9 +54,9 @@ L = {
         family="'Noto Sans JP',sans-serif", home=("ホーム", "/"), kn=("ナレッジ", "/knowledge"),
         back="← ナレッジ一覧に戻る", tag="ガイド", date_label="作成", tldr="3行で言うと", toc="この頁の目次",
         faq="よくある質問", cols="このテーマのコラム（{n}本）", next="次にすること", logo_alt="ScienceX",
-        top=("いま売りに出ている案件は、蓄電所ブリッジで登録なしで見られます。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せています。"
+        top=("いま売りに出ている案件は、蓄電所マーケットで登録なしで見られます。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せています。"
              "価格と資料は無料登録のあとです。"),
-        top_btn=("蓄電所ブリッジで案件を見る →", "https://dealroom.scix.co.jp/"),
+        top_btn=("蓄電所マーケットで案件を見る →", "https://dealroom.scix.co.jp/"),
         top_sub=("接続検討の回答が出た案件をお持ちの方は、当社が買い取るか、買い手におつなぎします。",
                  [("案件・権利の売却査定（無料）", "/sell-form"), ("お問い合わせ", "/contact")], "・"),
         contact=("ご質問・個別のご相談は", "お問い合わせ", "/contact", "から。"),
@@ -67,9 +67,9 @@ L = {
         family="'Noto Sans JP',sans-serif", home=("Home", "/en"), kn=("Knowledge", "/en/knowledge"),
         back="← Back to Knowledge", tag="Guide", date_label="Published", tldr="In three lines", toc="On this page",
         faq="Frequently asked questions", cols="Columns in this guide ({n})", next="What to do next", logo_alt="ScienceX",
-        top=("If you are buying, grid-scale BESS projects in Japan that hold a connection study response are for sale on Chikudensho Bridge, "
+        top=("If you are buying, grid-scale BESS projects in Japan that hold a connection study response are for sale on Chikudensho Market, "
              "open to view without registration. If you are selling, we either buy the project ourselves or introduce you to a buyer."),
-        top_btn=("See projects on Chikudensho Bridge →", "https://dealroom.scix.co.jp/en"),
+        top_btn=("See projects on Chikudensho Market →", "https://dealroom.scix.co.jp/en"),
         top_sub=("Questions are welcome through the contact form.", [("Contact us", "/en/contact")], " · "),
         contact=("Questions are welcome through the", "contact form", "/en/contact", "."),
         cols_note="Each column gives the data window and sources for its figures.",
@@ -79,9 +79,9 @@ L = {
         family="'Noto Sans SC','Noto Sans JP',sans-serif", home=("首页", "/zh"), kn=("洞见", "/zh-knowledge"),
         back="← 返回洞见一览", tag="指南", date_label="发布", tldr="三句话说清", toc="本页目录",
         faq="常见问题", cols="本主题的专栏（{n}篇）", next="下一步", logo_alt="ScienceX",
-        top=("项目名称、所在县市、规模、电压、购买方式、手续阶段、预计投运时间与照片，无需登记即可在蓄电所桥（Chikudensho Bridge）查看；"
-             "所列仅限已取得接入系统研究答复的项目。蓄电所桥的画面只有日文和英文，中文读者请用英文画面。"),
-        top_btn=("在蓄电所桥（Chikudensho Bridge）查看案件 →", "https://dealroom.scix.co.jp/en"),
+        top=("项目名称、所在县市、规模、电压、购买方式、手续阶段、预计投运时间与照片，无需登记即可在蓄电所市场（Chikudensho Market）查看；"
+             "所列仅限已取得接入系统研究答复的项目。蓄电所市场的画面只有日文和英文，中文读者请用英文画面。"),
+        top_btn=("在蓄电所市场（Chikudensho Market）查看案件 →", "https://dealroom.scix.co.jp/en"),
         top_sub=("持有已取得接入系统研究答复的项目，可由本公司收购，或为您介绍买方。", [("联系我们", "/zh-contact")], "・"),
         contact=("如有疑问，欢迎通过", "联系我们", "/zh-contact", "咨询。"),
         cols_note="各专栏写明了数字的统计区间与出处。",
@@ -585,7 +585,7 @@ def check_page(rel: str, page: str, links: list, d: dict) -> list:
     for place in ("top", "end"):
         tg = re.findall(rf'data-cta="{place}"(?: data-cta-target="([a-z_]+)")?', page)
         if "market" not in tg:
-            errs.append(f"{rel}: {place} の導線に蓄電所ブリッジが無い")
+            errs.append(f"{rel}: {place} の導線に蓄電所マーケットが無い")
         if "contact" not in tg and "sell_form" not in tg:
             errs.append(f"{rel}: {place} の導線に問い合わせが無い")
     if not d["sections"] or not any(k == "@tldr" for k, _ in d["sections"]):

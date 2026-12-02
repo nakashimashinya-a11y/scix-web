@@ -19,7 +19,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TARGETS = ["index.html", "en/index.html", "zh.html", "company.html", "en/company.html", "zh-company.html"]   # 2026-11-25 projects.html はやめた（蓄電所ブリッジへ 308）
+TARGETS = ["index.html", "en/index.html", "zh.html", "company.html", "en/company.html", "zh-company.html"]   # 2026-11-25 projects.html はやめた（蓄電所マーケットへ 308）
 # トップ3頁の言葉（<!--S:cards-->・<!--S:count-->・<!--S:date--> の言葉）。projects.html は日本語。
 # 会社案内（company.html・en/company.html・zh-company.html）は冒頭の札の <!--S:count-->・<!--S:prefs--> だけを焼く
 TARGET_LANG = {"index.html": "ja", "en/index.html": "en", "zh.html": "zh", "company.html": "ja", "en/company.html": "en", "zh-company.html": "zh"}
@@ -83,7 +83,7 @@ DR2_REGISTER = "https://dealroom.scix.co.jp/register"
 DR2_CATALOG = "https://dealroom.scix.co.jp/catalog"   # 案件ごとの公開の頁は {DR2_CATALOG}/<id>（マーケットの sitemap に載る・売れたら 410）。
 # 行のリンクは公開の頁へ（2026-11-21 中島「SEO対策…やって公開」）。前は一覧の #p-<id> へ nofollow で飛ばしていた＝検索エンジンが案件の頁を辿れなかった。
 # 出所の印 ?src= は header.js（7a）が押す直前に足す（静的な href は印なし＝検索エンジンが読む住所を1つにする）。
-BAND_EVERY = 10   # 一覧の何行ごとに蓄電所ブリッジの帯を挟むか。projects.html の JS（BAND_EVERY）と同じ値にする
+BAND_EVERY = 10   # 一覧の何行ごとに蓄電所マーケットの帯を挟むか。projects.html の JS（BAND_EVERY）と同じ値にする
 
 
 def cod_bucket(p, today_ym):
@@ -113,7 +113,7 @@ def _select(sid, label, options):
 
 
 def band_row(cols):
-    return (f'<tr class="pj-band"><td colspan="{cols}"><span>蓄電所ブリッジの一覧では、案件名・市区町村・写真まで登録なしで見られます。価格と資料は無料の登録のあとです（登録画面で秘密保持の誓約に同意）</span>'
+    return (f'<tr class="pj-band"><td colspan="{cols}"><span>蓄電所マーケットの一覧では、案件名・市区町村・写真まで登録なしで見られます。価格と資料は無料の登録のあとです（登録画面で秘密保持の誓約に同意）</span>'
             f'<a target="_top" rel="nofollow" href="{DR2_REGISTER}" class="pj-band-btn" '
             f"onclick=\"window.gtag&&gtag('event','dr2_promo_click',{{target:'band'}})\">無料登録して価格と資料を見る →</a></td></tr>")
 
@@ -122,7 +122,7 @@ def render_list(ps, generated_at):
     """/projects の一覧（絞り込み・表）。静的に焼くので、JS を実行しない読み手（検索エンジンの一次クロール・
     AI検索）も全件の中身を読める。JS は絞り込みと並べ替えだけを受け持つ（行の見た目は変えない）。
     載せるのは projects.json の公開項目だけ（価格・住所・売主は元から無い）。
-    並びの既定は「連系が早い順・確認中は最後」。案件番号と右端の列の1つ目は蓄電所ブリッジのその案件の公開の頁（登録なし・電圧・規模・渡し方・電力の手続きの段）へ、
+    並びの既定は「連系が早い順・確認中は最後」。案件番号と右端の列の1つ目は蓄電所マーケットのその案件の公開の頁（登録なし・電圧・規模・渡し方・電力の手続きの段）へ、
     右端の列の2つ目は無料の登録へ（2026-11-23 中島「出し惜しみするな。全部出して売上UPだ」＝検索で来た人を登録の壁より先に案件の頁へ）。"""
     import datetime
     today = datetime.date.today()
@@ -194,7 +194,7 @@ def render_new_line(ps):
 
 
 # ---------------------------------------------------------------- トップの匿名の案件カード（<!--S:cards-->）
-# トップ（日英中）の最初の節に、projects.json（公開項目だけ）から焼いた匿名の行を12件置く。画面（/site-cards.js）が蓄電所ブリッジの
+# トップ（日英中）の最初の節に、projects.json（公開項目だけ）から焼いた匿名の行を12件置く。画面（/site-cards.js）が蓄電所マーケットの
 # ログイン前のカードを読めたときだけ、同じ場所を写真つきのカードに差し替える。読めない（マーケット停止・巡回・遅い）ときは、この行が残る
 # ＝上の半分が空かず、検索に見える本文（売り案件の行）も残る。案件名・市区町村・写真・価格は projects.json に無いので、ここにも出ない。
 # 行のリンクはマーケットの案件ごとの公開の頁（日本語 /catalog/<id>・英語と中国語は /en/catalog/<id>）。出所の印は header.js が押す直前に足す。

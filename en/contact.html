@@ -367,7 +367,7 @@
 </section>
 
 <!-- scix-g:cta-contact:begin -->
-<aside class="scix-hub-cta" data-cta="contact-market" style="box-sizing:border-box;width:calc(100% - 32px);max-width:760px;margin:28px auto 8px;padding:20px 24px;background:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(31,42,72,.08);border-left:6px solid #F97316"><p style="margin:0 0 4px;font-weight:800;color:#1F2A48">Before you write</p><p style="margin:0;color:#4A5468;font-size:.92rem;line-height:1.8">The projects themselves are listed on Chikudensho Bridge, with no registration needed to browse. If you have a question, please use the form below.</p><a class="btn-primary" target="_top" href="https://dealroom.scix.co.jp/en" style="display:inline-block;padding:12px 22px;margin:8px 10px 0 0;font-size:.95rem;text-decoration:none">See projects on Chikudensho Bridge →</a></aside>
+<aside class="scix-hub-cta" data-cta="contact-market" style="box-sizing:border-box;width:calc(100% - 32px);max-width:760px;margin:28px auto 8px;padding:20px 24px;background:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(31,42,72,.08);border-left:6px solid #F97316"><p style="margin:0 0 4px;font-weight:800;color:#1F2A48">Before you write</p><p style="margin:0;color:#4A5468;font-size:.92rem;line-height:1.8">The projects themselves are listed on Chikudensho Market, with no registration needed to browse. If you have a question, please use the form below.</p><a class="btn-primary" target="_top" href="https://dealroom.scix.co.jp/en" style="display:inline-block;padding:12px 22px;margin:8px 10px 0 0;font-size:.95rem;text-decoration:none">See projects on Chikudensho Market →</a></aside>
 
 <!-- scix-g:cta-contact:end --><!-- ===== MAIN CONTENT ===== -->
 <section class="contact-main">
@@ -384,7 +384,7 @@
           <div class="inquiry-types">
             <label>Inquiry Type<span class="required">*</span></label>
             <span class="chip active" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Investor (real-asset investment)" checked>Investor</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Chikudensho Bridge access request" data-intent="dealroom">Chikudensho Bridge access</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Chikudensho Market access request" data-intent="dealroom">Chikudensho Market access</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Partnership / collaboration">Partnership</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Other">Other</span>
           </div>
@@ -462,7 +462,7 @@
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span><strong style="color:var(--navy);">Detailed materials and financial simulations</strong> are available on Chikudensho Bridge after free registration</span>
+              <span><strong style="color:var(--navy);">Detailed materials and financial simulations</strong> are available on Chikudensho Market after free registration</span>
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -524,7 +524,7 @@
       var inp = document.querySelector('.chip input[data-intent="dealroom"]');
       if (inp) toggleChip(inp.closest('.chip'));
       var msg = document.querySelector('textarea[name="message"]');
-      if (msg && !msg.value) msg.value = 'I would like to register for Chikudensho Bridge.';
+      if (msg && !msg.value) msg.value = 'I would like to register for Chikudensho Market.';
     }
   } catch (e) {}
 })();
@@ -596,7 +596,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
         try {
           var _il = document.querySelector('input[name="inquiry"]:checked');
           var _v = (_il && _il.value) || '';
-          var _intent = /DealRoom|Chikudensho Bridge/i.test(_v) ? 'dealroom' : /投資家|投资|Investor/i.test(_v) ? 'investor' :
+          var _intent = /DealRoom|Chikudensho Market/i.test(_v) ? 'dealroom' : /投資家|投资|Investor/i.test(_v) ? 'investor' :
              /Buyer|案件取得|買い手/i.test(_v) ? 'buyer' :
              /Seller|売却|査定/i.test(_v) ? 'seller' :
              /Land|用地/i.test(_v) ? 'land' : 'other';
@@ -651,7 +651,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
-        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Bridge</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
         <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
         <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
         <a href="/en/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Glossary</a>

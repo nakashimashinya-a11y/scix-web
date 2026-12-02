@@ -4,7 +4,7 @@
 
 頁の中身: 配信済みのプレスリリースの一覧（新しい順・配信の日・配信先・題＝配信先の頁へのリンク・関係する自社の頁）、
 会社概要と代表の略歴（/company の字のまま）、使える素材（ロゴ・写真・図表の使い方＝/press・公開の CSV）、
-取材・問い合わせの窓口（/press と同じ）、蓄電所ブリッジの案内。
+取材・問い合わせの窓口（/press と同じ）、蓄電所マーケットの案内。
 リリースの本文は載せない（本文は配信先の頁で読む）。データに持つのは 題・配信の日・配信先・配信後の住所・関係する自社の頁 だけ。
 載せるのは配信が済んだ本だけ（予約中・承認待ちの本を載せると、配信の前に題が出る＝解禁前の公開になる）。
 書かない物: 価格・手数料・利回り・実績（成約件数・取扱高・取引先名）・先行買取・個別の案件名（O16-7・O16-19）。
@@ -19,7 +19,7 @@
   - --date は配信の日（省くと今日・日本時間）。今日より先の日は受け付けない。
   - add は配信先の住所を1回だけ読み、200 で、題がその頁に在るときだけ足す（まだ配信されていない本は 200 にならない）。
     読めない所で足すときだけ --no-fetch（配信済みを自分の目で確かめてから）。
-  - --page は関係する自社の頁（/research/2026-11・/column-x）か蓄電所ブリッジ（https://dealroom.scix.co.jp/…）。英語の頁は頁の hreflang から引く。
+  - --page は関係する自社の頁（/research/2026-11・/column-x）か蓄電所マーケット（https://dealroom.scix.co.jp/…）。英語の頁は頁の hreflang から引く。
   - 足した後は git の枝で PR を出す（main へ直接 push しない）。作業域の台帳（~/.openclaw）はリポジトリから読まない。
 
     python3 scripts/build_newsroom.py            # 頁2本と sitemap の2行（lastmod）を書く
@@ -46,7 +46,7 @@ PARTS = os.path.join(ROOT, "scripts", "data", "guides", "_parts")   # 下の帯�
 SITEMAP = os.path.join(ROOT, "sitemap.xml")
 BASE = "https://www.scix.co.jp"
 MARKET_HOSTS = ("https://dealroom.scix.co.jp",)
-MARKET_EN = {"https://dealroom.scix.co.jp/": "https://dealroom.scix.co.jp/en"}   # 蓄電所ブリッジの入口の英語
+MARKET_EN = {"https://dealroom.scix.co.jp/": "https://dealroom.scix.co.jp/en"}   # 蓄電所マーケットの入口の英語
 # 配信先: 名前・配信後の住所の頭
 OUTLETS = {"valuepress": ("ValuePress!", re.compile(r"https://www\.value-press\.com/pressrelease/\d+")),
            "prtimes": ("PR TIMES", re.compile(r"https://prtimes\.jp/main/html/rd/p/\d+\.\d+\.html"))}
@@ -71,7 +71,7 @@ L = {
         h1="報道資料室", label="記者・編集者の方へ",
         lead="サイエンスエックスのプレスリリース、会社概要、図表とデータの使い方、取材の窓口を、この頁にまとめました。",
         toc=[("releases", "プレスリリース"), ("company", "会社概要"), ("profile", "代表の略歴"), ("assets", "使える素材"),
-             ("contact", "取材・問い合わせの窓口"), ("market", "蓄電所ブリッジ")],
+             ("contact", "取材・問い合わせの窓口"), ("market", "蓄電所マーケット")],
         rel_h="プレスリリース", rel_lead="配信したものを、新しいものから並べています。本文は配信先（ValuePress!・PR TIMES）の頁でお読みください。",
         read="{}で読む ↗", related="関係する頁を見る →", ja_only="", list_name="サイエンスエックスのプレスリリース",
         none="まだありません。",
@@ -118,9 +118,9 @@ L = {
         ct_who="サイエンスエックス株式会社　代表取締役 中島 晋也（工学博士）",
         ct_line='MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a> ／ TEL: <a href="tel:0366913484">03-6691-3484</a>',
         ct_form=("お問い合わせフォームから送る →", "/contact?intent=proposal"),
-        mk_h="蓄電所ブリッジ",
-        mk_text="売り案件そのものは、蓄電所ブリッジで登録なしで一覧できます（価格と資料は無料の登録のあと）。",
-        mk_btn=("蓄電所ブリッジで案件を見る", "https://dealroom.scix.co.jp/"),
+        mk_h="蓄電所マーケット",
+        mk_text="売り案件そのものは、蓄電所マーケットで登録なしで一覧できます（価格と資料は無料の登録のあと）。",
+        mk_btn=("蓄電所マーケットで案件を見る", "https://dealroom.scix.co.jp/"),
         updated="最終更新",
     ),
     "en": dict(
@@ -131,7 +131,7 @@ L = {
         h1="Newsroom", label="For journalists and editors",
         lead="Press releases from ScienceX, company facts, how to use our charts and data, and the contact for interviews, all on one page.",
         toc=[("releases", "Press releases"), ("company", "Company facts"), ("profile", "Founder profile"), ("assets", "Media assets"),
-             ("contact", "Media contact"), ("market", "Chikudensho Bridge")],
+             ("contact", "Media contact"), ("market", "Chikudensho Market")],
         rel_h="Press releases", rel_lead="Releases we have distributed, newest first. Our press releases are in Japanese; the full text is on the distribution service's page (ValuePress! or PR TIMES).",
         read="Read on {} (Japanese) ↗", related="Related page →", ja_only="In Japanese",
         none="None yet.",
@@ -180,9 +180,9 @@ L = {
         ct_who="Science X Inc.　Shinya Nakashima, Ph.D. (Eng.), Representative Director",
         ct_line='MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a> / TEL: <a href="tel:+81366913484">+81 3 6691 3484</a>',
         ct_form=("Send us a message →", "/en/contact"),
-        mk_h="Chikudensho Bridge",
-        mk_text="The projects themselves are listed at Chikudensho Bridge, without registration (prices and documents after free registration).",
-        mk_btn=("Browse projects at Chikudensho Bridge", "https://dealroom.scix.co.jp/en"),
+        mk_h="Chikudensho Market",
+        mk_text="The projects themselves are listed at Chikudensho Market, without registration (prices and documents after free registration).",
+        mk_btn=("Browse projects at Chikudensho Market", "https://dealroom.scix.co.jp/en"),
         updated="Last updated",
     ),
 }
@@ -303,7 +303,7 @@ def problems(d: dict, today: str | None = None) -> list:
             if not page_file(page):
                 out.append(f"{rid}: 頁のファイルが無い: {page}")
         elif not page.startswith(MARKET_HOSTS):
-            out.append(f"{rid}: page は自社の頁（/…）か蓄電所ブリッジだけ: {page}")
+            out.append(f"{rid}: page は自社の頁（/…）か蓄電所マーケットだけ: {page}")
     return out
 
 
@@ -325,7 +325,7 @@ def abs_url(page: str) -> str:
 
 
 def page_for(page: str, lg: str) -> str:
-    """関係する頁の、その言葉の住所（英語は頁の hreflang・蓄電所ブリッジの入口は /en。無ければ日本語のまま）。"""
+    """関係する頁の、その言葉の住所（英語は頁の hreflang・蓄電所マーケットの入口は /en。無ければ日本語のまま）。"""
     if lg == "ja":
         return page
     if is_local(page):
@@ -616,7 +616,7 @@ def main() -> int:
     p.add_argument("--outlet", required=True, choices=sorted(OUTLETS))
     p.add_argument("--url", required=True, help="配信後の住所")
     p.add_argument("--title", required=True, help="配信した題（配信先の頁の字のまま）")
-    p.add_argument("--page", required=True, help="関係する自社の頁（/research/2026-12）か蓄電所ブリッジの頁")
+    p.add_argument("--page", required=True, help="関係する自社の頁（/research/2026-12）か蓄電所マーケットの頁")
     p.add_argument("--date", help="配信の日 YYYY-MM-DD（省くと今日・日本時間）")
     p.add_argument("--no-fetch", action="store_true", help="配信先を読まずに足す（配信済みを目で確かめたときだけ）")
     a = ap.parse_args()

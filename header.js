@@ -3,19 +3,19 @@
      ScienceX — Shared Navigation Header (JP + EN + 简中)
      Single source of truth for all pages.
 
-     2026-11-23: 上の帯を「ロゴ固定＋蓄電所ブリッジのまとまり」に組み替えた（中島「サブメニューを押さないと展開しないのが動きが嫌だ」「サイエンスエックスのロゴは左上固定で変えずに…」「買いたい売りたいが他のメニューとならびすぎ…会社の主体は蓄電所マーケット」）。
-       ・左上は ScienceX のロゴ（/img/logo-navy.png・高さ38px）で固定。蓄電所ブリッジ側の帯も同じ画像・同じ位置・同じ大きさにする（行き先は会社サイトのトップ・英語は /en）。
-       ・ロゴのすぐ右に、角丸の1つの枠（.scix-mg）で「蓄電所ブリッジ」のまとまり: 印と名前（マーケットのトップへ）→ 買いたい → 売りたい。ほかの札より一段強い。
+     2026-11-23: 上の帯を「ロゴ固定＋蓄電所マーケットのまとまり」に組み替えた（中島「サブメニューを押さないと展開しないのが動きが嫌だ」「サイエンスエックスのロゴは左上固定で変えずに…」「買いたい売りたいが他のメニューとならびすぎ…会社の主体は蓄電所マーケット」）。
+       ・左上は ScienceX のロゴ（/img/logo-navy.png・高さ38px）で固定。蓄電所マーケット側の帯も同じ画像・同じ位置・同じ大きさにする（行き先は会社サイトのトップ・英語は /en）。
+       ・ロゴのすぐ右に、角丸の1つの枠（.scix-mg）で「蓄電所マーケット」のまとまり: 印と名前（マーケットのトップへ）→ 買いたい → 売りたい。ほかの札より一段強い。
        ・細い区切りのあと、ナレッジ・市場リサーチ・会社案内・お問い合わせを一段軽く（普通の太さ・地色なし・絵なし）。
        ・引き出しのある札（買いたい・売りたい・ナレッジ・市場リサーチ）は、札そのものが頁へのリンク。マウス（hover あり・広い帯）は合わせると開き押すと頁へ、
          指と畳んだメニューは1回目の押下で開き（頁は移らない）2回目で頁へ、キーボードは Enter＝頁へ・↓＝開いて最初のリンクへ・Esc＝閉じる（3b）。割りボタン（▾ だけが開く形）は廃止。
        ・市場リサーチの札は速報の頁 /research/flash（英語・中国語は /en/research/flash）へ（2026-11-29 中島「全部速報に変えて」＝メニューと入口の案内の行き先を月号の入口から速報に）。月号の一覧 /research（英語 /en/research）は引き出しの中の札と、月号を名指しした案内に残る。2026-11-25 から /research は月号の一覧を兼ね、速報・月号・市場データも /research の下（旧 /report は vercel.json で 308）。中国語は入口の頁を作らず、札（市场研究＝英語の市場ノート）は英語の速報へ。
-       ・幅: 1600 以上は一回り大きく／1440 以上は外の札の余白を広げ／1359 以下はログインを人の印だけに／1199 以下は名前を枠の上の縁の見出し（12px）に／1100 以下は畳んだメニュー（一番上にまとまり）。蓄電所ブリッジの帯（public/platform-nav.js・dr2.css）へ同じ値で写す。
+       ・幅: 1600 以上は一回り大きく／1440 以上は外の札の余白を広げ／1359 以下はログインを人の印だけに／1199 以下は名前を枠の上の縁の見出し（12px）に／1100 以下は畳んだメニュー（一番上にまとまり）。蓄電所マーケットの帯（public/platform-nav.js・dr2.css）へ同じ値で写す。
 
-     2026-11-22: 上の帯を蓄電所ブリッジと同じ並びにした（買いたい・売りたい・ナレッジ・市場リサーチ・会社案内・お問い合わせ＋右端にログイン・無料で登録）。
+     2026-11-22: 上の帯を蓄電所マーケットと同じ並びにした（買いたい・売りたい・ナレッジ・市場リサーチ・会社案内・お問い合わせ＋右端にログイン・無料で登録）。
        「買いたい」「売りたい」は札を押すとマーケットの画面へ直接行き（間の画面を挟まない）、横の ▾ だけが引き出しを開く（割りボタン）。
        「市場リサーチ」の引き出しに市場ノート・市場データを置いた（「買う」の引き出しにあった売り案件の市場データはここへ移した＝行き先は1か所に1回）。
-       蓄電所ブリッジの帯（dealroom の public/platform-nav.js）と同じ並び・同じ札の言葉。2つのリポジトリの並びは手で写す（docs/seo-change-log.md の行き先の表）。
+       蓄電所マーケットの帯（dealroom の public/platform-nav.js）と同じ並び・同じ札の言葉。2つのリポジトリの並びは手で写す（docs/seo-change-log.md の行き先の表）。
        トップの案件カード（/site-cards.js）の出所の印は src=top-card（英語 -en・中国語 -zh）、placement=card。
 
      2026-11-06: 言語の切り替えが目立たなかったので、言語の切り替えをナビの外に出し、国旗
@@ -77,7 +77,7 @@
   var isCol = loc.indexOf('/column-') === 0;
 
   // ページの側（色と絵）を <html data-side> に付ける。theme.css が帯の色・札の色・冒頭の絵を側ごとに替える
-  // （2026-11-15: 蓄電所ブリッジと同じ配色にそろえた。買う＝青・売る＝橙・読む＝紫）
+  // （2026-11-15: 蓄電所マーケットと同じ配色にそろえた。買う＝青・売る＝橙・読む＝紫）
   var side = loc === '/' ? 'home'
     : /^\/(transfer|projects|investors|market-data|fund|grid-storage|for\/)/.test(loc) ? 'buy'
     : /^\/(sourcing|sell-form|partners)/.test(loc) ? 'sell'
@@ -137,7 +137,7 @@
     'body{padding-top:64px!important}',
 
     '/* === Header bar === */',
-    '/* 2026-11-15: 蓄電所ブリッジと同じ、温かい白・丸み・側ごとの色にそろえた。ロゴは名刺と同じ紺のまま */',
+    '/* 2026-11-15: 蓄電所マーケットと同じ、温かい白・丸み・側ごとの色にそろえた。ロゴは名刺と同じ紺のまま */',
     '.scix-header{',
     '  position:fixed;top:0;left:0;right:0;height:64px;',
     '  background:#fff;',
@@ -162,7 +162,7 @@
     '}',
 
     '/* === Desktop nav === */',
-    '/* 2026-11-23: 左から ロゴ → 蓄電所ブリッジのまとまり（名前・買いたい・売りたい）→ 細い区切り → 読み物と会社の札。まとまりは角の丸い1つの枠で、中の札は一段強く、外の札は一段軽い。蓄電所ブリッジの帯（dr2.css）にも同じ形・同じ値で写す */',
+    '/* 2026-11-23: 左から ロゴ → 蓄電所マーケットのまとまり（名前・買いたい・売りたい）→ 細い区切り → 読み物と会社の札。まとまりは角の丸い1つの枠で、中の札は一段強く、外の札は一段軽い。蓄電所マーケットの帯（dr2.css）にも同じ形・同じ値で写す */',
     '.scix-header-nav{--pc:#1F2A48;--fs:14.5px;--px:9px;display:flex;align-items:stretch;align-self:stretch;gap:0;margin-left:12px;margin-right:auto;min-width:0}',
     '.scix-header-nav > a,.scix-header-nav > .scix-nav-dd > .scix-nav-main{display:inline-flex;align-items:center;gap:6px;height:100%;padding:0 var(--px);color:#1F2A48;font-size:var(--fs);font-weight:500;line-height:1.3;text-decoration:none;white-space:nowrap;background:none;border:0;border-radius:0;cursor:pointer;font-family:inherit;transition:color .15s,background .15s,box-shadow .15s}',
     '.scix-ic{width:19px;height:19px;flex:0 0 auto;display:block;color:var(--pc)}',
@@ -174,7 +174,7 @@
     '.scix-header-nav > a:hover,.scix-header-nav > .scix-nav-dd > .scix-nav-main:hover,.scix-header-nav > .scix-nav-dd.open > .scix-nav-main{background:#F3F5FA;box-shadow:inset 0 -4px 0 var(--pc)}',
     '.scix-header-nav > a.active,.scix-header-nav > .scix-nav-dd > .scix-nav-main.active{color:var(--pc);font-weight:700;background:none;box-shadow:inset 0 -4px 0 var(--pc)}',
     '.scix-nav-sep{align-self:center;flex:0 0 auto;width:1px;height:28px;margin:0 6px 0 8px;background:#D5DCEA}',
-    '/* 蓄電所ブリッジのまとまり: 淡い地色と細い枠の1つの角丸の枠。中は 名前（マーケットのトップへ）→ 買いたい → 売りたい */',
+    '/* 蓄電所マーケットのまとまり: 淡い地色と細い枠の1つの角丸の枠。中は 名前（マーケットのトップへ）→ 買いたい → 売りたい */',
     '.scix-mg{display:flex;align-items:center;align-self:center;gap:2px;flex:0 0 auto;position:relative;height:48px;padding:0 5px;background:#F3F6FD;border:1.5px solid #D2DCF2;border-radius:16px}',
     '.scix-mg-name{display:inline-flex;align-items:center;gap:7px;position:relative;height:100%;padding:0 11px 0 6px;color:#1F2A48;font-size:14px;font-weight:800;letter-spacing:.01em;line-height:1.2;text-decoration:none;white-space:nowrap}',
     '.scix-mg-name::after{content:"";position:absolute;right:0;top:50%;width:1px;height:24px;margin-top:-12px;background:#D2DCF2}',
@@ -292,7 +292,7 @@
     '  .scix-header-open .scix-header-nav{transform:translateX(0);box-shadow:-4px 0 24px rgba(0,0,0,.15)}',   // 影は開いた時だけ（閉じた引き出しの影が画面の右の縁ににじんでいた）
     '  .scix-ic{display:block!important;width:21px;height:21px}',
     '  .scix-nav-sep{display:none}',
-    '  /* 畳んだメニューの中: 一番上に「蓄電所ブリッジ」の見出しつきのまとまり（買いたい・売りたい）→ ログイン・無料で登録 → 読み物と会社の札 */',
+    '  /* 畳んだメニューの中: 一番上に「蓄電所マーケット」の見出しつきのまとまり（買いたい・売りたい）→ ログイン・無料で登録 → 読み物と会社の札 */',
     '  .scix-mg{display:block;align-self:stretch;height:auto;padding:10px 10px 8px;margin:0 0 14px;border-radius:20px}',
     '  .scix-mg-name{position:static;display:flex;height:auto;gap:8px;padding:2px 6px 10px;background:none;font-size:.9rem;font-weight:800;color:#1F2A48}',
     '  .scix-mg-name::after{display:none}',
@@ -341,7 +341,7 @@
     'footer.scix-ft .scix-ft-in{max-width:none;margin:0;padding:34px 24px 22px}',   // 上の帯（.scix-header-inner）と同じ: 画面いっぱい・左右 24px（ロゴの左端と右端の部品が上下でそろう）
     'footer.scix-ft a{transition:color .15s,background .15s,border-color .15s,box-shadow .15s}',
     'footer.scix-ft a:focus-visible{outline:2px solid #F97316;outline-offset:2px}',
-    '/* 1段目: ロゴ ／ 蓄電所ブリッジのまとまり ／ ログイン・無料で登録 */',
+    '/* 1段目: ロゴ ／ 蓄電所マーケットのまとまり ／ ログイン・無料で登録 */',
     // 並べ方は上の帯と同じ: まとまりはロゴのすぐ右・ログインの組は margin-left:auto で右端（両端はそろう。space-between だとまとまりが真ん中に浮き、折り返すとばらばらになる）
     'footer.scix-ft .scix-ft-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px 24px}',
     'footer.scix-ft .scix-ft-logo{display:flex;align-items:center;flex:0 0 auto;margin:0;padding:0;text-decoration:none}',
@@ -462,7 +462,7 @@
   }
 
   // 2026-11-23 ログインの持ち越し（中島「サイエンスのTOPに行くとログアウトする仕様はおかしい。ログインしたままにして。」・中身は下の 2b）:
-  // 蓄電所ブリッジにログイン中の人は、上の帯・畳んだメニュー・下の帯の「ログイン」「無料で登録」を、人の印（頭文字）と名前・ログアウトに替える。
+  // 蓄電所マーケットにログイン中の人は、上の帯・畳んだメニュー・下の帯の「ログイン」「無料で登録」を、人の印（頭文字）と名前・ログアウトに替える。
   // 印（localStorage）がある間（data-mkt-signed="guess"）は「ログイン」「無料で登録」を見えなくし（幅は保つ）、答えで決め直す。登録を促す一行（.hm-pr）と一覧の帯（tr.pj-band）はログイン中は出さない。
   css += '\nhtml[data-mkt-signed="guess"] .scix-auth>a,html[data-mkt-signed="guess"] .scix-auth-m>a,html[data-mkt-signed="guess"] .scix-ft-auth>a{visibility:hidden}' +
     'html[data-mkt-signed] .hm-pr,html[data-mkt-signed] tr.pj-band{display:none!important}' +
@@ -551,20 +551,20 @@
   // 2026-11-15 メニュー全体の見直し（重複をなくし、全体の整合をとった）:
   // 行き先は1か所に1回だけ。マーケット（案件を見る・リクエスト・自分で売る）は右端の橙のボタン1つにまとめ、
   // 買う・売るの中は当社の窓口（流れ・査定・ファンド・紹介）だけにする。市場ノートは上の段だけ（ナレッジの中に重ねない）。
-  // 地域別の案件一覧（/projects・/projects-<管内>・/en/projects）は 2026-11-25 にやめ、蓄電所ブリッジの写真つきの一覧へ 308（vercel.json）。
-  // 2026-11-22: 上の帯は蓄電所ブリッジ（platform-nav.js）と同じ並び: 買いたい・売りたい・ナレッジ・市場リサーチ・会社案内・お問い合わせ＋右端のログイン・無料で登録。
+  // 地域別の案件一覧（/projects・/projects-<管内>・/en/projects）は 2026-11-25 にやめ、蓄電所マーケットの写真つきの一覧へ 308（vercel.json）。
+  // 2026-11-22: 上の帯は蓄電所マーケット（platform-nav.js）と同じ並び: 買いたい・売りたい・ナレッジ・市場リサーチ・会社案内・お問い合わせ＋右端のログイン・無料で登録。
   // 「買いたい」「売りたい」はマーケットへ直接（日本語の売りたいは買主のリクエストの一覧 /needs・英語と中国語は /en/needs）。中国語の画面はマーケットに無いので英語の画面へ。
   // 札の言葉と行き先は、2つのリポジトリで同じ表を手で写す（片方の実行時にもう片方を読む形は、落ちたとき帯が欠けるので採らない）。
   var MKT = 'https://dealroom.scix.co.jp';
   var EN_TAG = '<span class="scix-en-tag">英文</span>';
   // 2026-11-23 中島「左上がサイエンスエックスのロゴのときと蓄電所マーケットのロゴの時がある。…サイエンスエックスのロゴは左上固定で変えずに、蓄電所マーケットのロゴは位置が違うんじゃないの？」
-  //   「この買いたい売りたいってなんか他のメニューとならびすぎだよね。ここって蓄電所ブリッジだよね。ただ、わけないほうがいいか。会社の主体は蓄電所ブリッジなんだから」
-  // 左上は両サイトとも ScienceX のロゴで固定。ロゴのすぐ右に「蓄電所ブリッジ」のまとまり（印と名前 → 買いたい → 売りたい・1つの角丸の枠）を置き、枠の外に、ナレッジ・市場リサーチ・会社案内・お問い合わせを一段軽く並べる（帯は1本のまま）。
-  // 印は蓄電所ブリッジの帯の左上にある物と同じ絵（scix-dealroom2 の functions/_lib/open_render.ts の MARK_SVG）。名前はマーケットのトップへのリンク。
+  //   「この買いたい売りたいってなんか他のメニューとならびすぎだよね。ここって蓄電所マーケットだよね。ただ、わけないほうがいいか。会社の主体は蓄電所マーケットなんだから」
+  // 左上は両サイトとも ScienceX のロゴで固定。ロゴのすぐ右に「蓄電所マーケット」のまとまり（印と名前 → 買いたい → 売りたい・1つの角丸の枠）を置き、枠の外に、ナレッジ・市場リサーチ・会社案内・お問い合わせを一段軽く並べる（帯は1本のまま）。
+  // 印は蓄電所マーケットの帯の左上にある物と同じ絵（scix-dealroom2 の functions/_lib/open_render.ts の MARK_SVG）。名前はマーケットのトップへのリンク。
   var MG_MARK = '<svg class="scix-mg-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="11" fill="#1E3A8A"/><rect x="8.5" y="13" width="19.5" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="28" y="17.4" width="3.2" height="5.2" rx="1.2" fill="#fff"/><path d="M12.4 20.6h3.1l1.7-3.3 2.6 6.4 1.7-3.1h2.9" fill="none" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var MG = isZh ? { name: '蓄电所桥', href: MKT + '/en', title: '前往蓄电所桥（英文页）' }
-         : isEn ? { name: 'Chikudensho Bridge', href: MKT + '/en', title: 'Go to Chikudensho Bridge' }
-         : { name: '蓄電所ブリッジ', href: MKT + '/', title: '蓄電所ブリッジのトップへ' };
+  var MG = isZh ? { name: '蓄电所市场', href: MKT + '/en', title: '前往蓄电所市场（英文页）' }
+         : isEn ? { name: 'Chikudensho Market', href: MKT + '/en', title: 'Go to Chikudensho Market' }
+         : { name: '蓄電所マーケット', href: MKT + '/', title: '蓄電所マーケットのトップへ' };
   function mgroup(inner) {
     return '<div class="scix-mg" role="group" aria-label="' + MG.name + '">' +
       '<a class="scix-mg-name" href="' + MG.href + '" data-k="market" title="' + MG.title + '">' + MG_MARK + '<span>' + MG.name + '</span></a>' +
@@ -648,13 +648,13 @@
   // （scix-dealroom2 の functions/_lib/site_session.ts・/api/site/session＝名前と頭文字だけ・/api/site/prices＝トップのカードの価格）。
   // ・頁の HTML はログインの有無で同じ。出し分けはここ（と site-cards.js）だけ。答えが無い・失敗したらログインなしの形のまま。
   // ・印は localStorage の scix.mkt.signed（この住所の物・マーケットの dr2.signed とは別）。印があれば最初から「ログイン」「無料で登録」を見えなくし（data-mkt-signed="guess"）、答えで決め直す。
-  // ・名前は textContent だけで入れる（innerHTML に入れない）。人の印はリンクにしない（マーケットの帯の印と同じ・マーケットへの入口は左の「蓄電所ブリッジ」のまとまり＝行き先を帯の中で重ねない）＝GA4 の nav_click に名前は乗らない。
+  // ・名前は textContent だけで入れる（innerHTML に入れない）。人の印はリンクにしない（マーケットの帯の印と同じ・マーケットへの入口は左の「蓄電所マーケット」のまとまり＝行き先を帯の中で重ねない）＝GA4 の nav_click に名前は乗らない。
   // ・www と apex 以外（invest.scix.co.jp・プレビューの住所）はマーケットが許していないので聞かない（手元の試しの localhost・127.0.0.1 だけ聞く＝許されず失敗→ログインなしの形）。
   var MKT_IN_KEY = 'scix.mkt.signed';
   var MKT_CARRY = /^(?:www\.scix\.co\.jp|scix\.co\.jp|localhost|127\.0\.0\.1)$/.test(location.hostname) && typeof fetch === 'function' && typeof Promise === 'function';
-  var AUTH_IN = isZh ? { out: '退出登录', you: '已登录蓄电所桥' }
-              : isEn ? { out: 'Log out', you: 'Signed in to Chikudensho Bridge' }
-              : { out: 'ログアウト', you: '蓄電所ブリッジにログイン中' };
+  var AUTH_IN = isZh ? { out: '退出登录', you: '已登录蓄电所市场' }
+              : isEn ? { out: 'Log out', you: 'Signed in to Chikudensho Market' }
+              : { out: 'ログアウト', you: '蓄電所マーケットにログイン中' };
   var MKT_ME = null;   // ログイン中と分かった時の { initial, name }
   function mktSetIn(on) { try { if (on) localStorage.setItem(MKT_IN_KEY, '1'); else localStorage.removeItem(MKT_IN_KEY); } catch (e) { /* 印を持てなくても動く */ } }
   function mktUnguess() { if (document.documentElement.getAttribute('data-mkt-signed') === 'guess') document.documentElement.removeAttribute('data-mkt-signed'); }
@@ -689,14 +689,14 @@
   // 頁の中の「無料登録」の誘い（マーケットの /register・/en/register へのリンク）の字を、ログイン中の言い方に替える（行き先はそのまま＝マーケットが next か入口へ送る）
   var MKT_CTA_RULES = [
     [/（[^（）]*無料登録[^（）]*）/g, ''],
-    [/無料登録して価格と資料を見る/g, '蓄電所ブリッジで価格と資料を見る'],
-    [/蓄電所(?:ブリッジ|マーケット)に無料登録(?:する)?/g, '蓄電所ブリッジを開く'],   // 前の名前（2026-12-02 まで蓄電所マーケット）の字が残る頁にも効かせる
-    [/無料で登録/g, '蓄電所ブリッジへ'],
+    [/無料登録して価格と資料を見る/g, '蓄電所マーケットで価格と資料を見る'],
+    [/蓄電所マーケットに無料登録(?:する)?/g, '蓄電所マーケットを開く'],
+    [/無料で登録/g, '蓄電所マーケットへ'],
     [/\s*\(free registration\)/gi, ''],
     [/Register free to see prices and documents?/g, 'See prices and documents'],
-    [/Register (?:on|for) Chikudensho (?:Bridge|Market)/g, 'Open Chikudensho Bridge'],
-    [/Sign up free/g, 'Go to Chikudensho Bridge'],
-    [/免费注册蓄电所(?:桥|市场)/g, '打开蓄电所桥']
+    [/Register (?:on|for) Chikudensho Market/g, 'Open Chikudensho Market'],
+    [/Sign up free/g, 'Go to Chikudensho Market'],
+    [/免费注册蓄电所市场/g, '打开蓄电所市场']
   ];
   function mktCtaText() {
     if (!MKT_ME || !document.body) return;
@@ -853,7 +853,7 @@
     '<div class="scix-header-inner">',
     '  <a href="' + logoHref + '" class="scix-header-logo"><img src="/img/logo-navy.png" alt="ScienceX" width="91" height="36" decoding="async"></a>',
     '  <nav class="scix-header-nav" id="scix-header-nav" aria-label="' + navLabel + '">',
-         nav[0],   // 蓄電所ブリッジのまとまり（畳んだメニューでは一番上）
+         nav[0],   // 蓄電所マーケットのまとまり（畳んだメニューでは一番上）
          authHtml('scix-auth-m'),   // 畳んだメニューだけ（広い帯では右端の .scix-auth）
          nav.slice(1).join('\n'),
     '  </nav>',
@@ -1044,7 +1044,7 @@
           }
         } catch (err) { /* 箱を出せなくても頁はそのまま */ }
         try {
-          // 号の頁は「蓄電所ブリッジで案件を見る」の帯（section.cta）の上、一覧の頁はフッターの上
+          // 号の頁は「蓄電所マーケットで案件を見る」の帯（section.cta）の上、一覧の頁はフッターの上
           var at = document.querySelector('section.cta') || document.querySelector('footer.scix-footer');
           if (!at) return;
           var rbox = document.createElement('div');
@@ -1363,8 +1363,8 @@
     if (opensOnly(a, e)) return;   // 指・畳んだメニューの1回目（引き出しを開くだけ）は nav_open で数え、nav_click には数えない
     var group;
     if (a.classList.contains('scix-header-logo')) group = 'logo';
-    else if (a.classList.contains('scix-mg-name')) group = 'market';   // まとまりの名前（蓄電所ブリッジのトップへ・2026-11-23）
-    else if (a.classList.contains('scix-cta') || a.classList.contains('scix-mk') || a.classList.contains('scix-login')) group = 'cta';   // 蓄電所ブリッジのボタン（無料で登録・ログイン）も cta に数える（2026-11-15）
+    else if (a.classList.contains('scix-mg-name')) group = 'market';   // まとまりの名前（蓄電所マーケットのトップへ・2026-11-23）
+    else if (a.classList.contains('scix-cta') || a.classList.contains('scix-mk') || a.classList.contains('scix-login')) group = 'cta';   // 蓄電所マーケットのボタン（無料で登録・ログイン）も cta に数える（2026-11-15）
     else if (a.classList.contains('scix-top-buy') || a.classList.contains('scix-top-sell')) group = a.getAttribute('data-k') || 'top';   // 英語・中国語の買う・売る（引き出しなし）
     else if (a.closest('.scix-lang')) group = 'lang';
     else if (a.closest('.scix-nav-dd')) group = a.closest('.scix-nav-dd').getAttribute('data-group') || 'group';
@@ -1381,7 +1381,7 @@
   }, true);
 
   // --------------- 7. 測る仕組み（2026-11-21） ---------------
-  // 読まれた後が数えられていなかった（サイトから蓄電所ブリッジへのリンクに出所の印が0・問い合わせにどの頁から来たかが残らない）。
+  // 読まれた後が数えられていなかった（サイトから蓄電所マーケットへのリンクに出所の印が0・問い合わせにどの頁から来たかが残らない）。
   // 全頁が読むこのファイルで足す。どれも try の中＝失敗しても今の表示とナビは変わらない。
   //  7a. 出所の印: dealroom.scix.co.jp へのリンクを押す（触る）直前に ?src=<頁の印> を足す（すでに src があれば替えない・lang などは残す）。
   //      印の形はマーケット側の public/src-mark.js・functions/_lib/signup_src.ts と同じ＝英数と _- だけ・64字まで。
@@ -1737,7 +1737,7 @@
     // ---- 7h. 市場ノートの頁に、管区の入口の行（2026-12-01） ----
     // GA4（日本・2026-11-24〜30）: 毎朝の頁は表示280 → マーケットへ19回（うち管区の入口は3回）、月号と一覧は394 → 8回。
     // 管区の入口は、毎朝の頁ではずっと下の卸電気の節にしか無く、英語の頁と月号には1本も無かった。
-    // 読まれる所（管区ごとの値段の訳）のすぐ近くに、読んだ管区の売り案件の一覧（蓄電所ブリッジのエリアの入口・登録なしで見られる）への文字のリンクを差す。
+    // 読まれる所（管区ごとの値段の訳）のすぐ近くに、読んだ管区の売り案件の一覧（蓄電所マーケットのエリアの入口・登録なしで見られる）への文字のリンクを差す。
     // 頁の HTML は焼かない（毎朝の頁は scripts/build_flash.py が毎朝、月号は scripts/build_reports.py が毎月焼き直す＝そちらには触らない）。
     // 目印が見つからなければ何も出さない（頁はそのまま）。目印が今の頁に在る事は scripts/selftest_market_areas.mjs が見る。
     //   毎朝の頁 /research/flash（日・英）: ①9管区を並べる最初の図（#outlook の中の #grid）のすぐ下に9管区の行
@@ -1769,8 +1769,8 @@
     function areaRow() {                                                          // 9管区の行（卸電気の節の行と同じ形＝p.md-note）
       var p = document.createElement('p');
       p.className = 'md-note scix-ar'; p.setAttribute('data-placement', 'area-row'); p.setAttribute('data-nosnippet', '');
-      p.appendChild(document.createTextNode(isEn ? 'See battery storage projects for sale by area (Chikudensho Bridge, no sign-up needed to browse): '
-        : '管区ごとに、売りに出ている蓄電所を見る（蓄電所ブリッジ・登録なしで一覧）: '));
+      p.appendChild(document.createTextNode(isEn ? 'See battery storage projects for sale by area (Chikudensho Market, no sign-up needed to browse): '
+        : '管区ごとに、売りに出ている蓄電所を見る（蓄電所マーケット・登録なしで一覧）: '));
       for (var i = 0; i < AREA_LIST.length; i++) {
         if (i) p.appendChild(document.createTextNode(isEn ? ' / ' : ' ／ '));
         p.appendChild(areaLink(i, AREA_LIST[i][isEn ? 2 : 1], 'area-row'));
@@ -1918,7 +1918,7 @@
   // 中島「フッターがデザインがあってないどうだ？」（/column-aggregators-switching の画面の写しつき）。
   // 前の下の帯は濃い紺の一枚の帯・太字のリンクの羅列・上の帯と違う書体の文字のロゴで、今日作り替えた上の帯と合っていなかった。
   // 各頁の HTML にある <footer class="scix-footer"> を、DOM の準備ができたら組み替える（要素そのものは残し、class に scix-ft を足す・2回組まない）:
-  //   1段目 ロゴ（上の帯と同じ画像・同じ行き先）／蓄電所ブリッジのまとまり（印と名前・買いたい・売りたい・引き出しなし）／ログイン・無料で登録
+  //   1段目 ロゴ（上の帯と同じ画像・同じ行き先）／蓄電所マーケットのまとまり（印と名前・買いたい・売りたい・引き出しなし）／ログイン・無料で登録
   //   2段目 入口ごとの列（買いたい・売りたい・ナレッジ・市場リサーチ・会社）
   //   3段目 会社の行（頁の .scix-footer-company の言葉そのまま）と言葉の切り替え ／ 4段目 著作権の行（頁の .scix-footer-copyright そのまま）
   // 列の言葉は、上の帯の札・引き出しの言葉か、前の下の帯にある言葉だけ（O16-27）。前の下の帯にあった行き先で列に無い物は、その頁の言葉のまま近い列の末尾に足す（減らさない）。

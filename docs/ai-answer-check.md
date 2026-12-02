@@ -1,6 +1,6 @@
 # AI の答えに当社が出るかを測る（問い16個・週1回）
 
-2026-11-23 新設。ChatGPT・Perplexity・Google の AI の答え・Copilot・Gemini・Claude に、買い手・売り手・調べる人が訊きそうな問いをそのまま訊き、答えに scix.co.jp と蓄電所ブリッジ（dealroom.scix.co.jp）が出るか・どの頁が引かれるかを週1回控える。
+2026-11-23 新設。ChatGPT・Perplexity・Google の AI の答え・Copilot・Gemini・Claude に、買い手・売り手・調べる人が訊きそうな問いをそのまま訊き、答えに scix.co.jp と蓄電所マーケット（dealroom.scix.co.jp）が出るか・どの頁が引かれるかを週1回控える。
 
 - **この紙は頁を変えない。** 決めるのは「何を・どこに・どう訊いて・何を控えるか」だけ。測った結果を見て頁を直すのは別の回（同じ頁を14日以内に2度変えない＝`CLAUDE.md` の O16-37）。
 - **測った数と答えの写しは、この公開リポジトリに書かない。** 控えは Drive `9_システム/scix-web解析/ai-answers/` に置く（下の「控える物」）。
@@ -64,7 +64,7 @@
 | 欄 | 中身 |
 |---|---|
 | `date`・`ai`・`q` | 訊いた日・訊いた先・問いの番号（J1〜E8） |
-| `named` | 答えの本文に ScienceX／サイエンスエックス／蓄電所ブリッジ／Chikudensho Bridge の名前が出たか（true/false。2026-12-02 までの名前 蓄電所マーケット／Chikudensho Market で出ても true） |
+| `named` | 答えの本文に ScienceX／サイエンスエックス／蓄電所マーケット／Chikudensho Market の名前が出たか（true/false） |
 | `cited` | 答えの出典に出た当社の住所（www・dealroom の両方。無ければ空） |
 | `cited_rank` | 当社の住所が出典の何番目か（無ければ null） |
 | `target_hit` | 「出てほしい頁」が出典に出たか |

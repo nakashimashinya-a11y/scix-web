@@ -5,7 +5,7 @@
 もう入っていれば作り直す（何度走らせても同じ）。
 
 英語・中国語のコラム（en/column-*.html・zh-column-*.html）にも、言葉ごとの文と行き先で同じ区画を足す（2026-11-22 中島「これ全部やって。
-売上UPのために徹底的に進めて。すべて漏らさずやって。」＝Gemini の助言の指示2・5）。行き先は 蓄電所ブリッジ（https://dealroom.scix.co.jp/en）・
+売上UPのために徹底的に進めて。すべて漏らさずやって。」＝Gemini の助言の指示2・5）。行き先は 蓄電所マーケット（https://dealroom.scix.co.jp/en）・
 問い合わせ（/en/contact・/zh-contact）・ナレッジ。頁の末尾に前から導線（cta-section・cta-block・scix-column-cta）がある頁は入口の札だけにし、
 無い頁（英語30・中国語27）は先頭の札を主ボタンの色にする（同じ行き先のボタンを2つ並べない）。押されたかは header.js の a[data-cta] の委任（cta_click・placement=end）で数える。
 土地の持ち主向けの頁（column-land-value の英語・中国語）には、売る・買う入口のほかを足さない（O16-5＝土地を呼ぶ札を作らない）。
@@ -21,7 +21,7 @@ import sys
 
 REG = "https://dealroom.scix.co.jp/register"
 MARKET = "https://dealroom.scix.co.jp/"
-# 買う話のコラムの末尾に、蓄電所ブリッジの今ある案件（登録なし）を電圧・エリアで絞った入口を1行（2026-11-21 中島「SEO対策…やって公開、実行」）。
+# 買う話のコラムの末尾に、蓄電所マーケットの今ある案件（登録なし）を電圧・エリアで絞った入口を1行（2026-11-21 中島「SEO対策…やって公開、実行」）。
 # 行き先は絞り込みの検索（?voltage=・?area=）でなく、マーケットの静的な入口の頁 /catalog/voltage/<…>・/catalog/area/<…>（正規の住所が自分・
 # 件数0の入口は404になるので、projects.json に1件も無い電圧・エリアはマーケットのトップ / へ落とす＝2026-11-22 中島「Seo 対策も徹底してやって」）。
 # 売る話のコラムには出さない（主ボタンは /sell-form＝O16-43）。
@@ -46,7 +46,7 @@ DOORS = {
     # 売る話のコラム（2026-11-15 売り手の目で歩いた点検＝売る話の末尾が買う入口だけで、どれが自分向けか迷う）
     "sell": ("/sell-form", "無料で売却査定を依頼する", "5行で届きます"),
     "sourcing": ("/sourcing", "売るまでの流れと、用意するもの", "案件・権利を売る"),
-    "msell": ("https://dealroom.scix.co.jp/needs", "蓄電所ブリッジで自分で売る", "売りたい方へ"),
+    "msell": ("https://dealroom.scix.co.jp/needs", "蓄電所マーケットで自分で売る", "売りたい方へ"),
 }
 # 話題 → 入口3つ（上から順に近い）。どれにも当たらなければ既定。
 RULES = [
@@ -99,7 +99,7 @@ def doors_for(name):
 
 def block(name, ps):
     seller = doors_for(name)[0] == "sell"
-    btn_href, btn_text, btn_ev = ("/sell-form", "無料で売却査定を依頼する →", "column_end_sell") if seller else (REG, "蓄電所ブリッジに無料登録 →", "column_end")
+    btn_href, btn_text, btn_ev = ("/sell-form", "無料で売却査定を依頼する →", "column_end_sell") if seller else (REG, "蓄電所マーケットに無料登録 →", "column_end")
     cards = "".join(
         '<a target="_top" href="%s" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;'
         'text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">%s'
@@ -128,12 +128,12 @@ def block(name, ps):
 # ---- 英語・中国語（2026-11-22） ----
 INTL = {
     "en": dict(pre="en/column-", font="'Noto Sans JP',sans-serif", h="Where to go next",
-               doors={"market": ("https://dealroom.scix.co.jp/en", "Projects for sale on Chikudensho Bridge", "No registration to browse", "market"),
+               doors={"market": ("https://dealroom.scix.co.jp/en", "Projects for sale on Chikudensho Market", "No registration to browse", "market"),
                       "sell": ("/en/contact", "Selling a project? Contact us", "We buy it or introduce a buyer", "contact"),
                       "know": ("/en/knowledge", "Knowledge — regulation, technology and business", "All columns", "site-en/knowledge"),
                       "data": ("/en/research/data", "Battery Storage Market Data", "JEPX and capacity prices", "site-en/report/data")}),
     "zh": dict(pre="zh-column-", font="'Noto Sans SC','Noto Sans JP',sans-serif", h="下一步",
-               doors={"market": ("https://dealroom.scix.co.jp/en", "蓄电所桥的在售项目（英文页面）", "无需注册即可查看", "market"),
+               doors={"market": ("https://dealroom.scix.co.jp/en", "蓄电所市场的在售项目（英文页面）", "无需注册即可查看", "market"),
                       "sell": ("/zh-contact", "想出售项目，请联系我们", "由本公司收购，或为您引荐买家", "contact"),
                       "know": ("/zh-knowledge", "洞见：日本电网级储能的制度、收益、市场结构", "全部文章", "site-zh-knowledge"),
                       "data": ("/en/research/data", "市场数据（英文页面）", "JEPX 与容量市场价格", "site-en/report/data")}),

@@ -143,7 +143,7 @@ def drop_one_funnel_link(s):
 
 def reroute_one_funnel_link(s):
     """収益ページへのリンクの行き先を 1 本だけ付け替える（/contact → /sell-form。本数は変わらない）。
-    /projects は 2026-11-25 から蓄電所ブリッジへの 308（vercel.json）で、サイトの外の行き先として数えるので付け替え先にしない。"""
+    /projects は 2026-11-25 から蓄電所マーケットへの 308（vercel.json）で、サイトの外の行き先として数えるので付け替え先にしない。"""
     assert 'href="/contact"' in s, "/contact へのリンクが無い（selftest を直す）"
     return s.replace('href="/contact"', 'href="/sell-form"', 1)
 

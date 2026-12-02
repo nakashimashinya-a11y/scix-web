@@ -75,8 +75,8 @@ more: Read more → [The Technical Checks Before You Buy a Grid-Scale Battery St
 
 ## @next
 
-- **If you are buying** — projects that hold a connection study response are for sale on Chikudensho Bridge, open to view without registration: project name, prefecture and city, scale, voltage, how to buy, procedural stage, expected start of operation and photos. For each project we write up and hand over the distance to occupied buildings and the expected noise at the site boundary.
-  → [See projects on Chikudensho Bridge](https://dealroom.scix.co.jp/en)
+- **If you are buying** — projects that hold a connection study response are for sale on Chikudensho Market, open to view without registration: project name, prefecture and city, scale, voltage, how to buy, procedural stage, expected start of operation and photos. For each project we write up and hand over the distance to occupied buildings and the expected noise at the site boundary.
+  → [See projects on Chikudensho Market](https://dealroom.scix.co.jp/en)
 - **If you are selling** — we either buy the project ourselves or introduce you to a buyer. We take projects that hold a connection study response, rights with interconnection approval, and operating storage plants. We do not buy or lease land alone.
   → [Request a free sale assessment](/en/contact)
 
