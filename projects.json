@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-02",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 271,
+  "projectCount": 270,
   "projects": [
     {
       "id": "HV-659",
@@ -3606,23 +3606,6 @@
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-09-05",
-      "updatedAt": null
-    },
-    {
-      "id": "HV-313",
-      "area": "東京",
-      "pref": "栃木県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.2,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 14,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "負担金確定",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-07-20",
       "updatedAt": null
     },
     {
