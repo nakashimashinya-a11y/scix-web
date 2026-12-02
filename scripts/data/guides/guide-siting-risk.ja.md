@@ -1,12 +1,12 @@
 ---
 slug: guide-siting-risk
 lang: ja
-title: 系統用蓄電池の騒音・トラブルと立地リスク｜災害・調整区域・O&M・保険｜サイエンスエックス
+title: 系統用蓄電池の立地リスクの全体ガイド｜騒音・災害・調整区域・保守・保険｜サイエンスエックス
 h1: 系統用蓄電池の騒音・トラブルと立地のリスク — 災害・法規・保守・保険まで1頁で
-description: 系統用蓄電池・蓄電所の騒音トラブル、浸水などの災害、市街化調整区域と消防の許可、止まったときに誰が直すか、保険の掛け方。用地と契約を決める前に確かめる点を、当社のコラムから1頁にまとめました。
+description: 蓄電所の用地と契約を決める前に確かめる点の全体ガイドです。騒音、浸水などの災害、市街化調整区域と消防の許可、止まったときに誰が直すか、保険の掛け方まで、当社のコラム7本の要点を知りたい順に並べて各コラムへ案内します。
 columns: column-four-labels, column-noise, column-hazard-eal, column-land-zoning, column-om, column-bess-insurance, column-buyer-check
 published: 2026-11-22
-modified: 2026-11-23
+modified: 2026-12-09
 ---
 
 ## @tldr
