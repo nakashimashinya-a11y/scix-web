@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""コラムの読み始めと本文の終わりに、その話に合う蓄電所ブリッジの売り案件の頁への「1行の文＋リンク」を差す（2026-12-02）。
+"""コラムの読み始めと本文の終わりに、その話に合う蓄電所マーケットの売り案件の頁への「1行の文＋リンク」を差す（2026-12-02）。
 
 なぜ: コラムからマーケットへ進む人は約2%で、読み終わりの写真つきの案件の帯（market-strip.js）は、出す側と出さない側で差が無かった
 （帯あり 594→10・帯なし 664→14）。毎朝の頁（/research/flash）で、読んだ管区の売り案件への1行の入口（header.js の 7h）は 94→10 だった。
@@ -79,14 +79,14 @@ for _slug, (_ja, _en, _zh) in AREA_NAME.items():
     LINK["ja"]["/catalog/area/" + _slug] = _ja + "エリアの売り案件"
     LINK["en"]["/catalog/area/" + _slug] = "projects for sale in the " + _en + " area"
     LINK["zh"]["/catalog/area/" + _slug] = _zh + "区域的在售项目"
-LINK_FMT = {"ja": "蓄電所ブリッジで%sを見る（登録なし）→", "en": "See %s on Chikudensho Bridge (no sign-up) →",
-            "zh": "在蓄电所桥查看%s（英文页面，无需注册）→"}
+LINK_FMT = {"ja": "蓄電所マーケットで%sを見る（登録なし）→", "en": "See %s on Chikudensho Market (no sign-up) →",
+            "zh": "在蓄电所市场查看%s（英文页面，无需注册）→"}
 # 英語・中国語の文（行き先が買主のリクエストか、それ以外か）
-EN = {"buy": ("The kind of project this article discusses is on sale on Chikudensho Bridge.",
+EN = {"buy": ("The kind of project this article discusses is on sale on Chikudensho Market.",
               "To see how this applies to real projects, browse the ones on sale now."),
       "sell": ("If you hold a project, you can first see what buyers are looking for.",
                "Now that you know the steps, see what buyers are looking for.")}
-ZH = {"buy": ("本文讨论的这类项目，正在蓄电所桥上出售。",
+ZH = {"buy": ("本文讨论的这类项目，正在蓄电所市场上出售。",
               "读完本文后，可以对照现在在售的项目来看。"),
       "sell": ("如果您持有项目，可以先看看买方正在寻找什么样的项目。",
                "了解手续后，可以查看买方的求购需求。")}

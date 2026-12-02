@@ -24,7 +24,7 @@
 
 | 束（機械版の id） | 言葉の例 | 正 | 副（出てよい頁） | 90日の実際（束の表示・クリック・順位／出ている頁） | 割れと直す向き |
 |---|---|---|---|---|---|
-| 売り案件の一覧・物件（`buy-list`） | 系統用蓄電池 案件／売り案件／物件／販売中／一覧／買いたい | dealroom:/ | www:/column-buyer-structures | 40・1・37.0／/projects 17・/ 6・/fund 4・/knowledge 4（www /projects の時の数） | 2026-11-25 に www /projects をやめてマーケットの / へ 308（`vercel.json`）。マーケットの入口の題を「系統用蓄電池（蓄電所）の売り案件一覧｜買う・売る｜蓄電所ブリッジ」に（DR2 の枝 seo-20261125）。決め待ちは dealroom:/catalog/*・dealroom:/needs |
+| 売り案件の一覧・物件（`buy-list`） | 系統用蓄電池 案件／売り案件／物件／販売中／一覧／買いたい | dealroom:/ | www:/column-buyer-structures | 40・1・37.0／/projects 17・/ 6・/fund 4・/knowledge 4（www /projects の時の数） | 2026-11-25 に www /projects をやめてマーケットの / へ 308（`vercel.json`）。マーケットの入口の題を「系統用蓄電池（蓄電所）の売り案件一覧｜買う・売る｜蓄電所マーケット」に（DR2 の枝 seo-20261125）。決め待ちは dealroom:/catalog/*・dealroom:/needs |
 | <管区>の売り案件（`area-tokyo` ほか9） | 東京・中部・関西・九州・東北・中国・北海道・北陸・四国 ＋ 案件／売り案件 | dealroom:/catalog/area/<管区> | なし | 東京 15・中部 5・関西 10・九州 1（www /projects-<管区> の時の数） | 2026-11-25 に www /projects-<管区> 9本をやめてマーケットの /catalog/area/<管区> へ 308。マーケットのエリアの頁の説明に「〇〇電力…管内」を足す（DR2 の枝 seo-20261125）。英語の頁は決め待ち |
 | 特別高圧の売り案件（`volt-ehv`） | 特別高圧／特高 ＋ 案件／売却／買い | dealroom:/catalog/voltage/extra-high-voltage | www:/transfer | 0（語として見えていない） | www に特別高圧だけの頁は無いので、マーケットの電圧の頁を受け口にする。dealroom の索引が進んでから表示を見る |
 | 高圧の売り案件（`volt-hv`） | 高圧 ＋ 案件／売却／買い | dealroom:/catalog/voltage/high-voltage | www:/transfer | 0 | 同上 |
@@ -51,7 +51,7 @@
 | 束 | 言葉の例 | 正 | 副 | 90日の実際 | 割れと直す向き |
 |---|---|---|---|---|---|
 | 社名（`brand`） | サイエンスエックス／ScienceX | www:/ | www:/company・www:/en・www:/en/company・www:/zh・www:/zh-company | 2,358・394・7.2／/ 532・/company 517・/partners 257・/grid-storage 244 | 社名に別の語が付いた検索が /partners・/grid-storage などに出る。社名の語はトップが受ける（トップの題は凍結中・中島さんの決め） |
-| 蓄電所ブリッジ（`market-name`） | 蓄電所ブリッジ／蓄電所マーケット（2026-12-02 までの名前）／蓄電所市場 | dealroom:/ | dealroom:/how・dealroom:/needs・dealroom:/en | 0 | www の / は社名の頁なので、この語では出さない。マーケットの索引が進んでから表示を見る。2026-12-02 に名前を替えた（前の名前で調べる人も同じ束） |
+| 蓄電所マーケット（`market-name`） | 蓄電所マーケット／蓄電所市場 | dealroom:/ | dealroom:/how・dealroom:/needs・dealroom:/en | 0 | www の / は社名の頁なので、この語では出さない。マーケットの索引が進んでから表示を見る |
 
 ### 調べる（情報の語）
 

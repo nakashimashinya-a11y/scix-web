@@ -28,7 +28,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.scix.co.jp"
-MARKET = "https://dealroom.scix.co.jp"   # 2026-11-25 案件の新着の行き先は蓄電所ブリッジの案件の公開の頁（/catalog/<番号>）。会社サイトの /projects はやめた（308）
+MARKET = "https://dealroom.scix.co.jp"   # 2026-11-25 案件の新着の行き先は蓄電所マーケットの案件の公開の頁（/catalog/<番号>）。会社サイトの /projects はやめた（308）
 JST = datetime.timezone(datetime.timedelta(hours=9))
 COLUMN_LIMIT = 30
 PROJECT_DAYS = 60

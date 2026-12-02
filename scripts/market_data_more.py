@@ -6,7 +6,7 @@
   公開してよい項目だけで増やす。
 
 足す段（どれも件数の集計だけ。価格・単価・負担金の額・案件名・市区町村・番号は持たない＝O16-19・O07-60）:
-  grid-stage       蓄電所ブリッジの公開のカードに出ている「電力の手続きの段」ごとの件数
+  grid-stage       蓄電所マーケットの公開のカードに出ている「電力の手続きの段」ごとの件数
   land             公開のカードの土地の区分（市街化の区分・地形・建物までの距離・地目の中心）ごとの件数
   views            公開のカードの「見た人の数」を、取得の形・電圧・管内ごとに（件数・中央値・平均）
   area-size        規模の区分を、管内ごと・取得の形ごとに（projects.json）
@@ -14,7 +14,7 @@
   grid-months-area 回答書の連系までの月数を、管内ごとに（projects.json。月数の元・数え方は今ある「回答書の工期」の段と同じ。2026-11-25 追加）
   needs-supply     買主のリクエストが求めるエリア（延べ）と、そのエリアの販売中の件数（projects.json と買主のリクエストの控え）
 
-カードの元: 蓄電所ブリッジの公開の口 /api/open/cards（ログインなしで読める口）。--fetch-needs のとき（毎朝の同期）に読んで、
+カードの元: 蓄電所マーケットの公開の口 /api/open/cards（ログインなしで読める口）。--fetch-needs のとき（毎朝の同期）に読んで、
   区分ごとの数だけの控え files/market-data/open-cards-summary.json を書く（カードの番号・名前・市区町村は持たない）。
   口が読めなければ前の控えのまま。控えが無ければ、カードの段は出さない。
 区分の件数が MIN_GROUP 未満なら「その他」にまとめる（個別の案件が割れないように）。
@@ -247,16 +247,16 @@ def section_grid_stage(cs, J):
         return f"""<section class="md" id="grid-stage"><div class="container">
   <div class="section-label">電力の手続きの段</div>
   <h2 class="md-h">案件のカードに出ている電力の手続きの段（{n}件）</h2>
-  <p class="md-lead"><a href="{MARKET}" target="_top">蓄電所ブリッジ</a>の案件のカード（登録なしで見られる）には、いま分かっている電力の手続きの段を1つ出しています。その段ごとに{n}件を数えました。段は、進んだ順（需給調整市場に参加済み → 完工 → 負担金の支払い → 本回答 → MS番号 → 保証金 → 発電調整の申込 → 接続検討の回答）に並べています。</p>
+  <p class="md-lead"><a href="{MARKET}" target="_top">蓄電所マーケット</a>の案件のカード（登録なしで見られる）には、いま分かっている電力の手続きの段を1つ出しています。その段ごとに{n}件を数えました。段は、進んだ順（需給調整市場に参加済み → 完工 → 負担金の支払い → 本回答 → MS番号 → 保証金 → 発電調整の申込 → 接続検討の回答）に並べています。</p>
   <div class="md-grid"><div>{B.bar_rows(pairs, n)}</div></div>
-  <p class="md-note">上の「進み具合」（接続検討回答済・負担金確定・連系済の3区分）とは数え方が違い、カードの段をそのまま数えています。件数が{MIN_GROUP}件未満の段は「その他」にまとめ、段を出していないカードは「{NONE_STAGE}」にしました。毎朝、蓄電所ブリッジの公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
+  <p class="md-note">上の「進み具合」（接続検討回答済・負担金確定・連系済の3区分）とは数え方が違い、カードの段をそのまま数えています。件数が{MIN_GROUP}件未満の段は「その他」にまとめ、段を出していないカードは「{NONE_STAGE}」にしました。毎朝、蓄電所マーケットの公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
 """
     pe = [(en(k), v) for k, v in pairs]
     return f"""<section class="md" id="grid-stage"><div class="container">
   <div class="section-label">Grid-process stage</div>
   <h2 class="md-h">Grid-process stage shown on the project cards ({n} projects)</h2>
-  <p class="md-lead">Each project card on <a href="{MARKET}en" target="_top">Chikudensho Bridge</a> (visible without registering) shows the grid-process stage reached so far. The {n} cards are counted by that stage, from the furthest along.</p>
+  <p class="md-lead">Each project card on <a href="{MARKET}en" target="_top">Chikudensho Market</a> (visible without registering) shows the grid-process stage reached so far. The {n} cards are counted by that stage, from the furthest along.</p>
   <div class="md-grid"><div>{B.bar_rows(pe, n, lang="en")}</div></div>
   <p class="md-note">This counts the stage on the cards and differs from the three-way &ldquo;Status&rdquo; above. Stages with fewer than {MIN_GROUP} projects are combined as &ldquo;Other&rdquo;. Recounted every morning from the public cards (as of <time datetime="{asof}">{asof}</time>).</p>
 </div></section>
@@ -279,7 +279,7 @@ def section_land(cs, J):
         return f"""<section class="md" id="land"><div class="container">
   <div class="section-label">土地の区分</div>
   <h2 class="md-h">土地の区分ごとの件数（{n}件）</h2>
-  <p class="md-lead">蓄電所ブリッジの案件の頁と一覧の絞り込みに使っている土地の区分（市街化の区分・地形・いちばん近い建物までの距離・地目の中心）ごとに、{n}件を数えました。区分は決まった言葉だけで、数値と根拠は出していません。</p>
+  <p class="md-lead">蓄電所マーケットの案件の頁と一覧の絞り込みに使っている土地の区分（市街化の区分・地形・いちばん近い建物までの距離・地目の中心）ごとに、{n}件を数えました。区分は決まった言葉だけで、数値と根拠は出していません。</p>
   <div class="md-grid">{"".join(blocks)}</div>
   <p class="md-note">「{NONE_LAND}」は、その区分をまだ出していない案件です。区分は当社が公表の地図などから判定したおおよその物で、現地の確認に代わるものではありません。件数が{MIN_GROUP}件未満の区分は「その他」にまとめました。割合は{n}件に対する割合です。毎朝、公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
@@ -287,7 +287,7 @@ def section_land(cs, J):
     return f"""<section class="md" id="land"><div class="container">
   <div class="section-label">Land</div>
   <h2 class="md-h">Projects by land classification ({n} projects)</h2>
-  <p class="md-lead">The {n} projects counted by the land classes used on Chikudensho Bridge (zoning, terrain, distance to the nearest building, main land category). Only fixed class names are shown, without figures or sources.</p>
+  <p class="md-lead">The {n} projects counted by the land classes used on Chikudensho Market (zoning, terrain, distance to the nearest building, main land category). Only fixed class names are shown, without figures or sources.</p>
   <div class="md-grid">{"".join(blocks)}</div>
   <p class="md-note">&ldquo;Not assessed&rdquo; means the class is not shown yet. Classes are our approximate reading of public maps and do not replace a site check. Classes with fewer than {MIN_GROUP} projects are combined as &ldquo;Other&rdquo;. Shares are of the {n} projects. As of <time datetime="{asof}">{asof}</time>.</p>
 </div></section>
@@ -328,7 +328,7 @@ def section_views(cs, J):
         return f"""<section class="md" id="views"><div class="container">
   <div class="section-label">よく見られている案件</div>
   <h2 class="md-h">見た人の数で見る、関心の集まり方</h2>
-  <p class="md-lead">蓄電所ブリッジの案件のカードには「見た人の数」を出しています。その数を、取得の形・電圧・管内ごとに、カード1件あたりの中央値と平均で並べました。{va['n']}件のカード全体では、中央値が{_fmt(va['median'])}人です。</p>
+  <p class="md-lead">蓄電所マーケットの案件のカードには「見た人の数」を出しています。その数を、取得の形・電圧・管内ごとに、カード1件あたりの中央値と平均で並べました。{va['n']}件のカード全体では、中央値が{_fmt(va['median'])}人です。</p>
   <div class="md-grid">{"".join(tables)}</div>
   <p class="md-note">見た人の数は、カードに出している数をそのまま使っています（案件の頁を見た人の数で、売れ行きを表すものではありません）。載った日が新しいカードほど数が少なくなります。{note_small}毎朝、公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
@@ -337,7 +337,7 @@ def section_views(cs, J):
     return f"""<section class="md" id="views"><div class="container">
   <div class="section-label">Where interest goes</div>
   <h2 class="md-h">Interest by viewers per card</h2>
-  <p class="md-lead">Each project card on Chikudensho Bridge shows how many people have viewed it. Here are the median and mean viewers per card by structure, voltage and grid area. Across all {va['n']} cards the median is {_fmt(va['median'])}.</p>
+  <p class="md-lead">Each project card on Chikudensho Market shows how many people have viewed it. Here are the median and mean viewers per card by structure, voltage and grid area. Across all {va['n']} cards the median is {_fmt(va['median'])}.</p>
   <div class="md-grid">{"".join(tables)}</div>
   <p class="md-note">Viewer counts are taken as shown on the cards; they measure page views, not sales. Newer cards have fewer views.{note_small} As of <time datetime="{asof}">{asof}</time>.</p>
 </div></section>

@@ -79,16 +79,10 @@
   {
    "id": "market-name",
    "group": "社名・名前",
-   "label": "蓄電所ブリッジ（サービスの名前・2026-12-02 までの名前 蓄電所マーケットも）",
-   "who": "サービスを名前で探す",
+   "label": "蓄電所マーケット（サービスの名前）",
+   "who": "マーケットを探す",
    "script": "any",
    "any": [
-    [
-     "蓄電所ブリッジ"
-    ],
-    [
-     "蓄電所 ブリッジ"
-    ],
     [
      "蓄電所マーケット"
     ],
@@ -113,7 +107,7 @@
     "dealroom:/en"
    ],
    "pending": [],
-   "note": "www の / は社名の頁なので、この語では出さない。2026-12-02 に名前を蓄電所マーケットから蓄電所ブリッジに替えた（前の名前で調べる人も同じ束に数える）"
+   "note": "www の / は社名の頁なので、この語では出さない"
   },
   {
    "id": "zh-list",
@@ -254,7 +248,7 @@
    "pending": [
     "dealroom:/en/*"
    ],
-   "note": "2026-11-25 www の /en/projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /en/projects と dealroom /en の同じ言葉は 12/20 に表示の数で決める"
+   "note": "2026-11-25 www の /en/projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /en/projects と dealroom /en の同じ言葉は 12/20 に表示の数で決める"
   },
   {
    "id": "en-market",
@@ -333,7 +327,7 @@
     "dealroom:/",
     "dealroom:/en/catalog/voltage/*"
    ],
-   "note": "2026-11-25 www の /projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www に特別高圧だけの頁は無い。マーケットの電圧の頁を受け口にする"
+   "note": "2026-11-25 www の /projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www に特別高圧だけの頁は無い。マーケットの電圧の頁を受け口にする"
   },
   {
    "id": "volt-hv",
@@ -371,7 +365,7 @@
     "dealroom:/",
     "dealroom:/en/catalog/voltage/*"
    ],
-   "note": "2026-11-25 www の /projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: "
+   "note": "2026-11-25 www の /projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: "
   },
   {
    "id": "area-tokyo",
@@ -409,7 +403,7 @@
    "pending": [
     "dealroom:/en/catalog/area/tokyo"
    ],
-   "note": "2026-11-25 www の /projects-tokyo・/projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-tokyo と dealroom /catalog/area/tokyo は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
+   "note": "2026-11-25 www の /projects-tokyo・/projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-tokyo と dealroom /catalog/area/tokyo は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
   },
   {
    "id": "area-chubu",
@@ -447,7 +441,7 @@
    "pending": [
     "dealroom:/en/catalog/area/chubu"
    ],
-   "note": "2026-11-25 www の /projects-chubu・/projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-chubu と dealroom /catalog/area/chubu は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
+   "note": "2026-11-25 www の /projects-chubu・/projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-chubu と dealroom /catalog/area/chubu は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
   },
   {
    "id": "area-kansai",
@@ -485,7 +479,7 @@
    "pending": [
     "dealroom:/en/catalog/area/kansai"
    ],
-   "note": "2026-11-25 www の /projects-kansai・/projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-kansai と dealroom /catalog/area/kansai は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
+   "note": "2026-11-25 www の /projects-kansai・/projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-kansai と dealroom /catalog/area/kansai は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
   },
   {
    "id": "area-kyushu",
@@ -523,7 +517,7 @@
    "pending": [
     "dealroom:/en/catalog/area/kyushu"
    ],
-   "note": "2026-11-25 www の /projects-kyushu・/projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-kyushu と dealroom /catalog/area/kyushu は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
+   "note": "2026-11-25 www の /projects-kyushu・/projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-kyushu と dealroom /catalog/area/kyushu は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
   },
   {
    "id": "area-tohoku",
@@ -561,7 +555,7 @@
    "pending": [
     "dealroom:/en/catalog/area/tohoku"
    ],
-   "note": "2026-11-25 www の /projects-tohoku・/projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-tohoku と dealroom /catalog/area/tohoku は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
+   "note": "2026-11-25 www の /projects-tohoku・/projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-tohoku と dealroom /catalog/area/tohoku は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
   },
   {
    "id": "area-chugoku",
@@ -605,7 +599,7 @@
    "pending": [
     "dealroom:/en/catalog/area/chugoku"
    ],
-   "note": "2026-11-25 www の /projects-chugoku・/projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-chugoku と dealroom /catalog/area/chugoku は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
+   "note": "2026-11-25 www の /projects-chugoku・/projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www /projects-chugoku と dealroom /catalog/area/chugoku は同じ件数で題が違う。どちらを正にするかは 2026-12-20 に表示の数で決める（今は割れに数えない）"
   },
   {
    "id": "area-hokkaido",
@@ -640,7 +634,7 @@
    "pending": [
     "dealroom:/en/catalog/area/hokkaido"
    ],
-   "note": "2026-11-25 www の /projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www の /projects-hokkaido は件数が少なく noindex。マーケットの管区の頁を受け口にする"
+   "note": "2026-11-25 www の /projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www の /projects-hokkaido は件数が少なく noindex。マーケットの管区の頁を受け口にする"
   },
   {
    "id": "area-hokuriku",
@@ -675,7 +669,7 @@
    "pending": [
     "dealroom:/en/catalog/area/hokuriku"
    ],
-   "note": "2026-11-25 www の /projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www の /projects-hokuriku は件数が少なく noindex。マーケットの管区の頁を受け口にする"
+   "note": "2026-11-25 www の /projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www の /projects-hokuriku は件数が少なく noindex。マーケットの管区の頁を受け口にする"
   },
   {
    "id": "area-shikoku",
@@ -710,7 +704,7 @@
    "pending": [
     "dealroom:/en/catalog/area/shikoku"
    ],
-   "note": "2026-11-25 www の /projects はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www の /projects-shikoku は件数が少なく noindex。マーケットの管区の頁を受け口にする"
+   "note": "2026-11-25 www の /projects はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: www の /projects-shikoku は件数が少なく noindex。マーケットの管区の頁を受け口にする"
   },
   {
    "id": "sell-form",
@@ -1027,7 +1021,7 @@
     "dealroom:/catalog/*",
     "dealroom:/needs"
    ],
-   "note": "2026-11-25 www の /projects・/projects-* はやめて蓄電所ブリッジへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: トップ（www の /）は同じカードを出すが、受ける頁は /projects にする。dealroom の / と www の /projects の重なりは 2026-12-20 に決める"
+   "note": "2026-11-25 www の /projects・/projects-* はやめて蓄電所マーケットへ 308（中島「この画面は古いからもういらないよね」）。受ける頁はマーケット。前の注: トップ（www の /）は同じカードを出すが、受ける頁は /projects にする。dealroom の / と www の /projects の重なりは 2026-12-20 に決める"
   },
   {
    "id": "sell-project",

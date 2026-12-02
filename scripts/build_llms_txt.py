@@ -8,7 +8,7 @@
   会社は何か（トップの説明・英語の会社案内の説明）
   → 売り案件の市場データ（/market-data・/en/market-data・/zh-market-data と、その頁の CSV）
   → 市場ノート（/research＝入口と月号の一覧 → 速報 /research/flash → 各号〔新しい号から〕→ /research/data と、その頁の CSV → エリア別）
-  → 蓄電所ブリッジ（登録なしで価格を除く一覧＝マーケットのトップ・管内別の入口。会社サイトの /projects は 2026-11-25 にやめた）
+  → 蓄電所マーケット（登録なしで価格を除く一覧＝マーケットのトップ・管内別の入口。会社サイトの /projects は 2026-11-25 にやめた）
   → 柱の頁（トップ・全体像・ガイド・買う／売るの入口・ナレッジの入口・会社案内）
   → コラム → その他（問い合わせ・個人情報の方針）
 各区画の中は 日本語 → English → 中文 の順、言葉の中は sitemap の順（市場ノートの区画だけは issue_key() の順）。
@@ -29,15 +29,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.scix.co.jp"
 OUT = os.path.join(ROOT, "llms.txt")
 
-# 蓄電所ブリッジ（別のリポジトリ・別の住所）の頁の title と description。2026-11-23 に本番の頁で字を確かめて写した（日本語は 2026-11-27 に写し直した）。
-# 2026-12-02 に名前だけ蓄電所ブリッジに替えた（題の他の字は前のまま）。蓄電所ブリッジ側の題と説明の替えが本番に出たら、本番の頁の字で写し直す。
+# 蓄電所マーケット（別のリポジトリ・別の住所）の頁の title と description。2026-11-23 に本番の頁で字を確かめて写した（日本語は 2026-11-27 に写し直した）。
 MARKET = {
     "ja": ("https://dealroom.scix.co.jp/",
-           "系統用蓄電池（蓄電所）の売り案件一覧｜買う・売る｜蓄電所ブリッジ",
+           "系統用蓄電池（蓄電所）の売り案件一覧｜買う・売る｜蓄電所マーケット",
            "いま売りに出ている系統用蓄電池（蓄電所）の売り案件を、写真つきの一覧で。高圧・特別高圧、完成渡し・権利渡し、エリア・電圧・電力の手続きの段から探せます。"
-           "蓄電所ブリッジは、買いたい会社と売りたい会社をつなぐ売買の場です。登録は無料、社名は面談の日時が決まるまで出ません。運営 サイエンスエックス株式会社。"),
+           "蓄電所マーケットは、買いたい会社と売りたい会社をつなぐ売買の場です。登録は無料、社名は面談の日時が決まるまで出ません。運営 サイエンスエックス株式会社。"),
     "en": ("https://dealroom.scix.co.jp/en",
-           "BESS projects for sale in Japan | Chikudensho Bridge",
+           "BESS projects for sale in Japan | Chikudensho Market",
            "Grid-scale battery storage (BESS) projects for sale in Japan: completed plants and land-and-grid-rights deals. "
            "Buy and sell; prices after free registration."),
 }
@@ -46,7 +45,7 @@ MARKET = {
 SECTIONS = [
     ("data", "売り案件の市場データ（Market data: BESS projects for sale in Japan）"),
     ("notes", "月の市場ノートと市場データ（Monthly market notes）"),
-    ("market", "蓄電所ブリッジ・登録なしで見られる案件の一覧（Chikudensho Bridge: project list without registration, prices after registration）"),
+    ("market", "蓄電所マーケット・登録なしで見られる案件の一覧（Chikudensho Market: project list without registration, prices after registration）"),
     ("pillar", "柱の頁（Guides and main pages）"),
     ("column", "コラム（Columns）"),
     ("other", "その他（Optional）"),
@@ -150,7 +149,7 @@ def build():
     _, en_co_d = head_of(os.path.join(ROOT, "en", "company.html"))
     out = ["# ScienceX（サイエンスエックス株式会社）", "", "> " + top_d, ">", "> " + en_co_d, "",
            "このファイルは、サイトにある頁の題と説明の一覧です（各頁の title と description をそのまま載せています）。"
-           "蓄電所ブリッジの2行は dealroom.scix.co.jp の頁の title と description、CSV の行は各頁のダウンロードのリンクの字をそのまま載せています。",
+           "蓄電所マーケットの2行は dealroom.scix.co.jp の頁の title と description、CSV の行は各頁のダウンロードのリンクの字をそのまま載せています。",
            ""]
     for key, name in SECTIONS:
         out.append("## " + name)
