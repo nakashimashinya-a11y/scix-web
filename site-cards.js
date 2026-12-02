@@ -24,6 +24,10 @@
   var ui = htmlLang.indexOf('zh') === 0 ? 'zh' : (htmlLang.indexOf('en') === 0 ? 'en' : 'ja');
   var dataLang = ui === 'ja' ? 'ja' : 'en';   // マーケットは日本語と英語だけ。中国語の頁は英語のカードを、中国語の字の枠で出す
   var LIMIT = 12;
+  // 写真をすぐ読むのは、最初の画面に入る枚数だけ（スマホは1列で2枚・広い画面は6枚）。残りは画面に近づいてから読む。
+  // 12枚を一度に読むと、遅い回線では帯域を取り合って、どの写真も遅れる（2026-12-02 の実測＝スマホ・低速4G 相当で、トップの LCP が写真の読み込みで約22秒）。
+  var EAGER = (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) ? 2 : 6;
+  var LAZY_OK = 'IntersectionObserver' in window;
   var TIMEOUT_MS = 3000;
   var PRICE_TIMEOUT_MS = 6000;
 
@@ -138,8 +142,12 @@
     var real = !c.locked && (c.img === 'cover' || c.img === 'sat');
     var src = real ? MARKET + '/api/open/photo?id=' + encodeURIComponent(c.id) : ART[vk];
     var alt = real ? (c.img === 'cover' ? L.photo : L.aerial) : '';
+    if (real && i >= EAGER && LAZY_OK) {   // 最初の画面の外の写真は、近づいてから読む（下の lazyPhotos）。それまでは電圧ごとの絵
+      return '<img class="art" src="' + esc(ART[vk]) + '" width="640" height="360" alt="" decoding="async" data-art="' + esc(ART[vk]) +
+        '" data-ph="' + esc(src) + '" data-alt="' + esc(alt) + '">';
+    }
     return '<img class="' + (real ? 'ph' : 'art') + '" src="' + esc(src) + '" width="640" height="360" alt="' + esc(alt) + '"' +
-      (i < 4 ? '' : ' loading="lazy"') + ' decoding="async" data-art="' + esc(ART[vk]) + '">';
+      (i === 0 && real ? ' fetchpriority="high"' : '') + (i < EAGER ? '' : ' loading="lazy"') + ' decoding="async" data-art="' + esc(ART[vk]) + '">';
   }
   function cardHtml(c, i) {
     var vk = voltKey(c.voltage), vname = voltJa(c.voltage);
@@ -170,7 +178,25 @@
     for (var i = 0; i < cards.length; i++) html += cardHtml(cards[i], i);
     box.innerHTML = html;
     box.setAttribute('data-drawn', '1');
+    lazyPhotos();
     paintPrices();   // ログイン中（か、その印がある間）は価格の段（か仮置き）を付け直す
+  }
+
+  function lazyPhotos() {
+    var imgs = box.querySelectorAll('img[data-ph]');
+    if (!imgs.length) return;
+    var io = new IntersectionObserver(function (ents) {
+      for (var k = 0; k < ents.length; k++) {
+        if (!ents[k].isIntersecting) continue;
+        var t = ents[k].target;
+        io.unobserve(t);
+        t.classList.remove('art'); t.classList.add('ph');
+        t.setAttribute('alt', t.getAttribute('data-alt') || '');
+        t.src = t.getAttribute('data-ph');
+        t.removeAttribute('data-ph');
+      }
+    }, { rootMargin: '200px 0px' });
+    for (var i = 0; i < imgs.length; i++) io.observe(imgs[i]);
   }
 
   // 写真が読めない（404・限定・巡回の拒否など）ときは、壊れた絵にせず電圧ごとの絵に替える
