@@ -755,7 +755,13 @@ AREA_JS = r"""
   var box=document.getElementById('fl-area-data'); if(!box) return;
   var D; try{D=JSON.parse(box.textContent);}catch(e){return;}
   document.documentElement.classList.add('fl-js');
-  var KEY='scix-flash-area', KEYC='scix-flash-code', NS='http://www.w3.org/2000/svg', JA=D.lang==='ja';
+  var NS='http://www.w3.org/2000/svg', JA=D.lang==='ja';
+  // 見せる管区と待機の種類は、頁の住所（?area=・?code=）だけで決め、ブラウザには覚えさせない。記事・メールのリンクから来た人が、
+  // 前に押した別の種類の図を見て取り違えないように（2026-12-03 中島「誤解しないように」）。押した物は住所に書く＝読み直し・戻る・住所の共有では同じ図が出る
+  try{localStorage.removeItem('scix-flash-area');localStorage.removeItem('scix-flash-code');}catch(e){}
+  function qp(n){try{return new URLSearchParams(location.search).get(n);}catch(e){return null;}}
+  function setq(n,v,def){try{var u=new URL(location.href);if(v===def)u.searchParams.delete(n);else u.searchParams.set(n,v);history.replaceState(null,'',u.toString());}catch(e){}}
+  var DEFC=D.hm?(D.hm['1-0']?'1-0':D.codes.filter(function(c){return D.hm[c];})[0]):null;
   var cur={area:'all',code:null};
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a){e.setAttribute(k,a[k]);}if(p)p.appendChild(e);return e;}
   function tx(p,x,y,s,o){var t=el('text',{x:x,y:y,'font-size':(o&&o.fs)||11,fill:(o&&o.fill)||'#222B3A','text-anchor':(o&&o.a)||'start','font-weight':(o&&o.fw)||400},p);t.textContent=s;return t;}
@@ -984,16 +990,15 @@ AREA_JS = r"""
       all('.fl-ao',function(e){e.hidden=e.getAttribute('data-area')!==slug;});
       all('.fl-an',function(e){e.textContent=D.full[slug];});}catch(e){}
     draw(slug);cmpSel();small();jsm();try{whyArea();}catch(e){}
-    if(quiet){try{localStorage.setItem(KEY,slug);}catch(e){}
-      try{var u=new URL(location.href);if(slug==='all')u.searchParams.delete('area');else u.searchParams.set('area',slug);history.replaceState(null,'',u.toString());}catch(e){}}
+    if(quiet)setq('area',slug,'all');
   }
   function setCode(c,keep){
     if(!D.hm||!D.hm[c])return;cur.code=c;try{whyShow(c);}catch(e){}all('.fl-pc button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-code')===c?'true':'false');});
-    all('.fl-cn',function(e){e.textContent=D.names[c];});cmpSel();small();if(keep){try{localStorage.setItem(KEYC,c);}catch(e){}}
+    all('.fl-cn',function(e){e.textContent=D.names[c];});cmpSel();small();if(keep)setq('code',c,DEFC);
   }
   (D.act||[]).forEach(function(P){var h=document.querySelector('.fl-act[data-k="'+P.k+'"]');if(!h)return;try{dots(h,P);}catch(e){}});
   try{var hn=document.querySelector('.fl-natp');if(hn&&D.nat)D.codes.forEach(function(c){if(D.nat[c])natp(hn,c,D.nat[c]);});}catch(e){}
-  if(D.hm){var c0=null;try{c0=localStorage.getItem(KEYC);}catch(e){}cur.code=(c0&&D.hm[c0])?c0:(D.hm['1-0']?'1-0':D.codes.filter(function(c){return D.hm[c];})[0]);
+  if(D.hm){var c0=qp('code');cur.code=(c0&&D.hm[c0])?c0:DEFC;
     all('.fl-pc button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-code')===cur.code?'true':'false');b.addEventListener('click',function(){keepAt(b,function(){setCode(b.getAttribute('data-code'),true);});});});
     all('.fl-cn',function(e){e.textContent=D.names[cur.code];});
     var hh=document.querySelector('.fl-cmp');if(hh){try{cmp();}catch(e){}hh.addEventListener('click',cmpPick);hh.addEventListener('keydown',cmpPick);
@@ -1003,9 +1008,7 @@ AREA_JS = r"""
   all('.fl-wl',function(w){function pick(ev){var t=ev.target.closest&&ev.target.closest('.fl-wr');if(!t)return;if(ev.type==='keydown'){if(ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();}
     keepAt(t,function(){setArea(t.getAttribute('data-area'),true);});}w.addEventListener('click',pick);w.addEventListener('keydown',pick);});
   if(cur.code)whyShow(cur.code);
-  var q=null;try{q=new URLSearchParams(location.search).get('area');}catch(e){}
-  var s=q;if(!s){try{s=localStorage.getItem(KEY);}catch(e){}}
-  setArea(s||'all');
+  setArea(qp('area')||'all');
   all('.fl-pick button',function(b){b.addEventListener('click',function(){keepAt(b,function(){setArea(b.getAttribute('data-area'),true);});});});
 })();
 """
@@ -2241,6 +2244,7 @@ NCSS = """
 #outlook .rp-fig,#national .rp-fig,#jepx .rp-fig{max-width:860px}
 .rp-body h3{font-size:1.08rem;color:var(--navy);margin:28px 0 8px;padding-left:10px;border-left:4px solid #C49A3C;line-height:1.5}
 .rp-body h3 small{font-weight:600;color:var(--text-2);font-size:.86rem}
+.rp-body h3 .fl-cnh{color:#1B2A4A;background:#EEF1F7;border-radius:6px;padding:1px 8px;margin-left:2px}
 .hero .fl-one{font-size:1rem;line-height:1.8;margin:8px 0 10px;max-width:860px}
 .fl-chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0;padding:0;list-style:none}
 .fl-chips li{font-size:.84rem;line-height:1.5;padding:5px 11px;border-radius:999px;background:#fff;border:1.5px solid #138A62;color:var(--navy);font-weight:700}
@@ -3497,8 +3501,10 @@ def sec_outlook(d, lang, L, F, data):
             base, LONG_CSV, esc("見通し（全国と管区ごと・あすと週）" if J else "outlook (national and by area, tomorrow and weeks)"),
             (' ・ <a href="%s/%s" download>%s</a>' % (base, WHY_CSV, esc("売り手の申し込みと買う量（管区ごと・直近7日）" if J else "offers and volume sought (by area, last 7 days)"))) if wq else ""))
         p.append(why_block(d, lang, bars=not wq))
-        p.append('<h3>%s <small>%s</small></h3>' % (esc("管区ごとの推移と見通し" if J else "Trend and outlook by area"),
-                                                    ('（<span class="fl-cn">%s</span>・9管区・縦の目盛りは9枚とも同じ）' if J else '(<span class="fl-cn">%s</span>; 9 areas, all panels share one vertical scale)') % esc(PROD_JA["1-0"] if J else PROD_EN["1-0"])))
+        # どの種類の図かを見出しの本体に出す（小さな注の中だけだと、記事の種類と取り違える＝2026-12-03 中島「誤解しないように」）
+        p.append('<h3>%s<span class="fl-cn fl-cnh">%s</span> <small>%s</small></h3>' % (esc("管区ごとの推移と見通し：" if J else "Trend and outlook by area: "),
+                                                    esc(PROD_JA["1-0"] if J else PROD_EN["1-0"]),
+                                                    esc("（9管区・縦の目盛りは9枚とも同じ・すぐ下のボタンで種類を替えられます）" if J else "(9 areas; all panels share one vertical scale; switch the type with the buttons just below)")))
         p.append('<div class="fl-pc" role="group" aria-label="%s">%s</div>' % (esc("待機の種類" if J else "Type of standby"), "".join(
             '<button type="button" data-code="%s" aria-pressed="%s">%s</button>' % (c, "true" if c == "1-0" else "false", esc(SHORTP_JA[c] if J else SHORTP_EN[c])) for c in SIMPLE_ORDER if c in hm)))
         pl = ""
