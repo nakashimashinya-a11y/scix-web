@@ -1,9 +1,43 @@
 {
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-04",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 273,
+  "projectCount": 275,
   "projects": [
+    {
+      "id": "HV-670",
+      "area": "中国",
+      "pref": "岡山県",
+      "voltage": "低圧",
+      "mw": null,
+      "mwh": null,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-12-04",
+      "updatedAt": null
+    },
+    {
+      "id": "HV-669",
+      "area": "中国",
+      "pref": "岡山県",
+      "voltage": "低圧",
+      "mw": null,
+      "mwh": null,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-12-04",
+      "updatedAt": null
+    },
     {
       "id": "SHV-668",
       "area": "東京",
@@ -3055,14 +3089,14 @@
       "mw": 2.0,
       "mwh": 8.4,
       "cod": "2027年度",
-      "codYm": "2027-05",
+      "codYm": "2027-07",
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-10-17",
-      "updatedAt": "2026-10-20"
+      "updatedAt": "2026-12-04"
     },
     {
       "id": "HV-387",
