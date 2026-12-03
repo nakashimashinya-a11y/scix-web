@@ -640,7 +640,11 @@ def simple_tests(d):
         for c, v in P["nat"].items():
             tom, nw = b._sh(L, c, b.NAT)
             assert ("t" in v) == tom and ("w" in v) == (nw > 0), c
-        assert "localStorage" in html and "URLSearchParams" in html and "replaceState" in html
+        # 見せる管区と種類は頁の住所だけで決める（ブラウザに覚えさせない＝記事のリンクから来た人が前に押した別の図を見ない・2026-12-03 中島「誤解しないように」）
+        assert "URLSearchParams" in html and "replaceState" in html and "qp('code')" in html and "qp('area')" in html, "住所の ?area= と ?code= で決める"
+        assert not re.search(r"localStorage\.(setItem|getItem)\(", b.AREA_JS) and "sessionStorage" not in b.AREA_JS, "管区と種類をブラウザに覚えさせない"
+        assert "setq('code',c,DEFC)" in html and "setq('area',slug,'all')" in html, "押した物は住所に書く"
+        assert 'class="fl-cn fl-cnh"' in html, "見出しの本体に種類の名前"
         assert o.index('id="grid"') < o.index('class="fl-sm"') < o.index('id="area-pick"'), "並べる図 → 管区ごとの推移 → 選んだ管区"
         assert [k for k in P["slugs"]] == list(b.AREA_SLUG.values()) == ["hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu"], "管区は決まった順（北海道→九州）"
         assert "sort(" not in html[html.index("function cmp()"):html.index("function cmpSel()")], "並べる図は、値段で並べ替えない"
