@@ -5,6 +5,23 @@
   "projectCount": 271,
   "projects": [
     {
+      "id": "HV-665",
+      "area": "関西",
+      "pref": "和歌山県",
+      "voltage": "高圧",
+      "mw": 1.99,
+      "mwh": 8.0,
+      "cod": "2027年度",
+      "codYm": "2027-12",
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "完成渡し",
+      "firstSeen": "2026-12-03",
+      "updatedAt": null
+    },
+    {
       "id": "HV-662",
       "area": "九州",
       "pref": "宮崎県",
@@ -649,23 +666,6 @@
       "scheme": "完成渡し",
       "firstSeen": "2026-11-20",
       "updatedAt": "2026-12-03"
-    },
-    {
-      "id": "HV-617",
-      "area": "九州",
-      "pref": "熊本県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": null,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 7,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-11-20",
-      "updatedAt": "2026-11-27"
     },
     {
       "id": "HV-612",
