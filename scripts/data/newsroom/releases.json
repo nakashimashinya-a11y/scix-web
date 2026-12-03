@@ -1,7 +1,7 @@
 {
   "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 だけを持ち、本文は持たない。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない。",
   "published": "2026-11-24",
-  "modified": "2026-12-02",
+  "modified": "2026-12-03",
   "releases": [
     {
       "id": "2026-11-24-valuepress-385013",
@@ -122,6 +122,22 @@
       "url": "https://prtimes.jp/main/html/rd/p/000000014.000195288.html",
       "title": "系統用蓄電池の売り案件を電力の手続きの段で集計　いまの段が「負担金 支払済」のカードが85件、「本回答あり」が44件（2026年11月25日時点）",
       "page": "/market-data"
+    },
+    {
+      "id": "2026-12-03-prtimes-000000005-000195288",
+      "date": "2026-12-03",
+      "outlet": "prtimes",
+      "url": "https://prtimes.jp/main/html/rd/p/000000005.000195288.html",
+      "title": "太陽光・蓄電池まわりのJC-STAR適合ラベル189件を当社が集計　IPA一覧の395件はすべて★1、2027年5月に10件が満了",
+      "page": "/column-jcstar-2027-list"
+    },
+    {
+      "id": "2026-12-03-valuepress-385001",
+      "date": "2026-12-03",
+      "outlet": "valuepress",
+      "url": "https://www.value-press.com/pressrelease/385001",
+      "title": "系統用蓄電池の接続検討回答書で最初に見る6か所を見取り図で示すコラム連載を公開",
+      "page": "/column-study-reply"
     }
   ]
 }
