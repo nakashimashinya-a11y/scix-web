@@ -40,9 +40,9 @@ TITLES = {  # 題・説明・h1（render の中の文字列と同じ＝変えた
     ("en", "old"): ("Daily Outlook: Japan EPRX and JEPX figures | ScienceX",
                     "Japan's latest EPRX balancing and JEPX wholesale figures, re-fetched every morning: daily charts from the 1st of the month in the same format as the "
                     "monthly issue, plus tables for the month so far, the latest day and last month."),
-    ("en", "v2o"): ("Japan Balancing Market Outlook by Area and Daily EPRX/JEPX Figures | ScienceX",
-                    "Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and the next 1–4 weeks (only where past ranges held), plus daily EPRX "
-                    "and JEPX figures re-fetched every morning. Sources and CSV included."),
+    ("en", "v2o"): ("Japan Balancing Market Outlook by Area, Daily EPRX/JEPX | ScienceX",
+                    "Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and 1–4 weeks ahead, plus daily EPRX "
+                    "and JEPX figures. Sources and CSV."),
 }
 H1 = {"ja": "<h1>蓄電所の市場ノート 見通し</h1>", "en": "<h1>Battery Storage Market Notes: Daily Outlook</h1>"}
 SVG = b'<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="100pt" height="50pt" viewBox="0 0 100 50"></svg>\n'

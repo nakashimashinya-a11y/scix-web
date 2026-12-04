@@ -1726,8 +1726,8 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
     n = s["n"]
     n_mw = sum(1 for p in ps if _num(p.get("mw")))
     title = "Japan BESS Projects for Sale: Market Data | ScienceX"
-    desc = (f"{n} grid-scale battery storage projects for sale in Japan, about {s['mw']:,} MW, counted by grid area, prefecture, voltage, "
-            "structure, size and months to grid connection. CSV. No prices. Updated daily.")
+    desc = (f"{n} grid-scale battery storage projects for sale in Japan, about {s['mw']:,} MW, by grid area, prefecture, voltage, "
+            "size and time to connect. CSV, daily.")
     name = "Grid-scale battery storage projects for sale in Japan: market data"
     dist = ([{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": BASE + CSV_EN["summary"], "name": "Summary tables (CSV)"}]
             + ([{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": BASE + CSV_EN["weekly"], "name": "Weekly figures (CSV)"}] if len(weekly) >= 2 else [])

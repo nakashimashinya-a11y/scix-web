@@ -21,7 +21,7 @@
 
 ### English
 
-- [Japan BESS Projects for Sale: Market Data | ScienceX](https://www.scix.co.jp/en/market-data): 252 grid-scale battery storage projects for sale in Japan, about 2,341 MW, counted by grid area, prefecture, voltage, structure, size and months to grid connection. CSV. No prices. Updated daily.
+- [Japan BESS Projects for Sale: Market Data | ScienceX](https://www.scix.co.jp/en/market-data): 252 grid-scale battery storage projects for sale in Japan, about 2,341 MW, by grid area, prefecture, voltage, size and time to connect. CSV, daily.
 - [Summary tables (CSV)](https://www.scix.co.jp/files/market-data/market-data-summary-en.csv)
 - [Weekly figures (CSV)](https://www.scix.co.jp/files/market-data/market-data-weekly-en.csv)
 - [Buyer request conditions (CSV)](https://www.scix.co.jp/files/market-data/buyer-requests-summary-en.csv)
@@ -69,8 +69,8 @@
 
 ### English
 
-- [Market Research | Daily Outlook and Monthly Market Notes | ScienceX](https://www.scix.co.jp/en/research): Market research on Japan's grid-scale battery storage, in two products: a Daily Outlook with the EPRX outlook by area and the latest JEPX and EPRX figures, and monthly Market Notes on the previous month, out on the 1st. Sources cited.
-- [Japan Balancing Market Outlook by Area and Daily EPRX/JEPX Figures | ScienceX](https://www.scix.co.jp/en/research/flash): Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and the next 1–4 weeks (only where past ranges held), plus daily EPRX and JEPX figures re-fetched every morning. Sources and CSV included.
+- [Market Research | Daily Outlook and Monthly Market Notes | ScienceX](https://www.scix.co.jp/en/research): Japan battery storage market research: a Daily Outlook of EPRX prices by area with the latest EPRX and JEPX figures, and monthly Market Notes.
+- [Japan Balancing Market Outlook by Area, Daily EPRX/JEPX | ScienceX](https://www.scix.co.jp/en/research/flash): Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and 1–4 weeks ahead, plus daily EPRX and JEPX figures. Sources and CSV.
 - [outlook (national and by area, tomorrow and weeks)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long.csv)
 - [offers and volume sought (by area, last 7 days)](https://www.scix.co.jp/en/research/flash/balancing-area-why.csv)
 - [CSV (daily averages and 4-hour spreads)](https://www.scix.co.jp/en/research/flash/jepx-daily.csv)
@@ -97,7 +97,7 @@
 - [Download CSV (month × area, all measures)](https://www.scix.co.jp/en/research/data/jepx-spot-monthly.csv)
 - [Download CSV (area prices)](https://www.scix.co.jp/en/research/data/capacity-main-auction.csv)
 - [Download CSV (contracted capacity)](https://www.scix.co.jp/en/research/data/long-term-decarbonization-auction.csv)
-- [Put ScienceX Market Notes Charts on Your Site | Free, Updated Every Morning](https://www.scix.co.jp/en/research/embed): Embed ScienceX's Daily Outlook charts (Japan's balancing market by area, and JEPX wholesale electricity) on your own site or blog for free. They update automatically every morning from published data. Code and live samples included.
+- [Put ScienceX Market Charts on Your Site | Free, Updated Every Morning](https://www.scix.co.jp/en/research/embed): Embed ScienceX's Daily Outlook charts (Japan's balancing market by area and JEPX wholesale prices) on your site for free. Updated each morning.
 
 ## 蓄電所マーケット・登録なしで見られる案件の一覧（Chikudensho Market: project list without registration, prices after registration）
 
@@ -151,7 +151,7 @@
 - [Japan BESS Market Overview: Revenue, Grid, Projects | ScienceX](https://www.scix.co.jp/en/guide-japan-bess-market): Japan’s grid-scale battery (BESS) market on one page: three revenue markets, grid connection, ways to buy, market data and projects for sale.
 - [Battery Revenue Stacking and Cost in Japan | ScienceX](https://www.scix.co.jp/en/guide-revenue-cost): Battery revenue stacking in Japan: JEPX, balancing and capacity markets, revenue by area, cost per kWh, IRR and DSCR.
 - [Battery Storage Noise and Siting Risk in Japan | ScienceX](https://www.scix.co.jp/en/guide-siting-risk): Battery storage in Japan: night-time noise, flood risk (EAL), DC-side O&M gaps, insurance and site checks before buying.
-- [Newsroom | Press Releases, Company Facts, Media Contact | ScienceX](https://www.scix.co.jp/en/newsroom): ScienceX newsroom: press releases (including the monthly Battery Storage Market Notes), company facts and the founder's profile, logos, photos, charts and data (CSV), and the contact for interviews and media inquiries.
+- [Newsroom | Press Releases, Company Facts, Media Contact | ScienceX](https://www.scix.co.jp/en/newsroom): ScienceX newsroom: press releases, company facts, the founder's profile, logos, photos, charts and data (CSV), and the contact for interviews and media.
 
 ### 中文
 
@@ -311,7 +311,7 @@
 - [JC-STAR Certified List: 189 Batteries, PCS, BMS, EMS | ScienceX](https://www.scix.co.jp/en/column-jcstar-2027-list): 189 battery, PCS, BMS and EMS products from IPA's JC-STAR list (12 Nov 2026) with registration numbers, expiry dates and maker country.
 - [JC-STAR ★1 for Existing Solar Plants and Added Batteries | ScienceX](https://www.scix.co.jp/en/column-jcstar-2027-existing): How JC-STAR ★1 applies to existing plants: no retroactivity, only added devices, replacement needs ★1. The gate is the contract application date.
 - [JC-STAR Mutual Recognition Is Not a Loophole | ScienceX](https://www.scix.co.jp/en/column-jcstar-2027-nationality): EU, US and Japan compared: Europe and the US draw cyber rules by nationality, Japan by label. Why mutual recognition is not a loophole.
-- [Japan’s 187 Aggregators: Public Data Can’t Say Which Is Best | ScienceX](https://www.scix.co.jp/en/column-aggregators): Japan has 187 filed aggregators; 115 are trading members of the balancing market; nine of about 76 we checked publish a volume. Japan has no league table.
+- [Japan’s 187 Aggregators: Public Data Can’t Say Who Is Best | ScienceX](https://www.scix.co.jp/en/column-aggregators): Japan has 187 filed aggregators; 115 are trading members of the balancing market; nine of about 76 we checked publish a volume. Japan has no league table.
 - [Japan’s Battery Aggregator Filing: No Test of Skill | ScienceX](https://www.scix.co.jp/en/column-aggregators-roster): Filing as a battery aggregator in Japan involves no test of skill. Of 187 filed, 62 started within a year and 115 can bid; of 126 qualified, 56 have bid.
 - [Battery Aggregators’ “MW”: Forecast or Operating? | ScienceX](https://www.scix.co.jp/en/column-aggregators-volume): Nine of about 76 aggregators publish a volume. E-Flow’s “over 1.5 GW” is expected by 2030; Digital Grid’s 250 MW is in operation. Five questions.
 - [Japan’s Balancing Market Cap Halved in a Year | ScienceX](https://www.scix.co.jp/en/column-aggregators-pricing): Japan’s balancing market takes the cheapest bids first. The cap fell from ¥19.51 to ¥10 in a year; seven to nine in ten bids above ¥14 came from batteries.

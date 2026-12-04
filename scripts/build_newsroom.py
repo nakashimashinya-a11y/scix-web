@@ -126,8 +126,8 @@ L = {
     "en": dict(
         html_lang="en", hreflang="en", og_locale="en_US", og_img="/img/ogp-m-en.png", home=("Home", "/en"),
         title="Newsroom | Press Releases, Company Facts, Media Contact | ScienceX",
-        desc=("ScienceX newsroom: press releases (including the monthly Battery Storage Market Notes), company facts and the founder's "
-              "profile, logos, photos, charts and data (CSV), and the contact for interviews and media inquiries."),
+        desc=("ScienceX newsroom: press releases, company facts, the founder's profile, logos, photos, charts and data (CSV), "
+              "and the contact for interviews and media."),
         h1="Newsroom", label="For journalists and editors",
         lead="Press releases from ScienceX, company facts, how to use our charts and data, and the contact for interviews, all on one page.",
         toc=[("releases", "Press releases"), ("company", "Company facts"), ("profile", "Founder profile"), ("assets", "Media assets"),
