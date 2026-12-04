@@ -45,8 +45,6 @@ main.e{max-width:720px;margin:0 auto;padding:12px 12px 14px}
   var D; try{D=JSON.parse(box.textContent);}catch(e){return;}
   document.documentElement.classList.add('fl-js');
   var NS='http://www.w3.org/2000/svg', JA=D.lang==='ja';
-  // 見せる管区と待機の種類は、頁の住所（?area=・?code=）だけで決め、ブラウザには覚えさせない。記事・メールのリンクから来た人が、
-  // 前に押した別の種類の図を見て取り違えないように（2026-12-03 中島「誤解しないように」）。押した物は住所に書く＝読み直し・戻る・住所の共有では同じ図が出る
   try{localStorage.removeItem('scix-flash-area');localStorage.removeItem('scix-flash-code');}catch(e){}
   function qp(n){try{return new URLSearchParams(location.search).get(n);}catch(e){return null;}}
   function setq(n,v,def){try{var u=new URL(location.href);if(v===def)u.searchParams.delete(n);else u.searchParams.set(n,v);history.replaceState(null,'',u.toString());}catch(e){}}
@@ -65,14 +63,13 @@ main.e{max-width:720px;margin:0 auto;padding:12px 12px 14px}
   function grid(svg,L,R,T,B,W,H,top,st,fmt,fs){for(var g=0;g<=top+1e-9;g+=st){var y=T+(H-T-B)*(1-g/top);el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'#E6E8EC','stroke-width':0.7},svg);tx(svg,L-5,y+4,fmt?fmt(g):(Math.round(g*100)/100).toString(),{fs:fs||11,a:'end'});}}
   function tip(e,s){e.setAttribute('data-tip',s);var t=el('title',{},e);t.textContent=s;return e;}
   function all(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
-  // 小さな札（マウスを置いた時・押した時）
   var tipEl=document.createElement('div');tipEl.className='fl-tip';tipEl.hidden=true;document.body.appendChild(tipEl);
   function showTip(ev){var t=ev.target.closest&&ev.target.closest('[data-tip]');if(!t){tipEl.hidden=true;return;}var tt=t.querySelector('title');tipEl.textContent=t.getAttribute('data-tip')||(tt?tt.textContent:'');tipEl.hidden=false;
-    var x=(ev.clientX||0)+12,y=(ev.clientY||0)+12,hh=tipEl.offsetHeight;if(y+hh>window.innerHeight-8)y=Math.max(4,(ev.clientY||0)-12-hh);   // 下にはみ出す時は、押した所の上に出す
+    var x=(ev.clientX||0)+12,y=(ev.clientY||0)+12,hh=tipEl.offsetHeight;if(y+hh>window.innerHeight-8)y=Math.max(4,(ev.clientY||0)-12-hh);
     tipEl.style.left=Math.max(4,Math.min(x,window.innerWidth-tipEl.offsetWidth-8))+'px';tipEl.style.top=y+'px';}
   document.addEventListener('mouseover',showTip);document.addEventListener('click',showTip);window.addEventListener('scroll',function(){if(Date.now()-(showTip.keep||0)<600)return;tipEl.hidden=true;},{passive:true});
   function nice2(mx){var st=[0.1,0.2,0.25,0.5,1,2,2.5,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000].filter(function(s){return mx/s<=7;})[0]||10000;return [Math.ceil(mx/st-1e-9)*st,st];}
-  function cmpTip(c,k){var x=(D.hm[c]||{})[k]||{},w=((D.wq||{})[c]||{})[k],L=D.cmpL||{},b=[];   // 札の字は1項目1行（.fl-tip は改行をそのまま出す）
+  function cmpTip(c,k){var x=(D.hm[c]||{})[k]||{},w=((D.wq||{})[c]||{})[k],L=D.cmpL||{},b=[];
     if(x.a7!=null)b.push(L.a7+' '+yen(x.a7));if(x.y!=null)b.push(L.y+' '+yen(x.y));
     if(x.t)b.push(L.t+' '+yen(x.t[0])+rng(x.t));if(x.w)b.push(L.w+' '+yen(x.w[0])+rng(x.w));if(!x.t&&!x.w)b.push(L.none);
     if(w&&w.l)b.push(L.q+' '+w.l+(w.p?(JA?'（申し込みのうち、買われたのは'+w.p+'%）':' ('+w.p+'% of offers bought)'):''));else if(w&&w.z)b.push(L.z);
@@ -85,7 +82,6 @@ main.e{max-width:720px;margin:0 auto;padding:12px 12px 14px}
       var vals=[],nat=D.hm[c].all||{},anyO=false,anyT=false;D.slugs.forEach(function(k){var x=D.hm[c][k]||{};if(x.a7!=null)vals.push(x.a7);if(x.y!=null)vals.push(x.y);if(x.t){vals.push(x.t[0],x.t[2]);anyO=anyT=true;}if(x.w){vals.push(x.w[0],x.w[2]);anyO=true;}});
       if(nat.a7!=null)vals.push(nat.a7);
       var svg=svgBox(W,H,D.names[c]+(JA?'・9管区の実際と見通し':': actual and outlook in 9 areas'));p.appendChild(svg);
-      // 頭: 左に商品の名前、右に全国（点線の見本と、直近7日の平均）。名前が長い時は字を小さくして入れる
       var nw=0;if(nat.a7!=null){var nl=tx(svg,W-R,20,(JA?'全国 ':'Japan ')+yen(nat.a7),{fs:10.5,a:'end',fw:700,fill:'#3D4658'});try{nw=nl.getComputedTextLength();}catch(e){nw=80;}
         el('line',{x1:W-R-nw-22,x2:W-R-nw-5,y1:16.5,y2:16.5,stroke:'#222B3A','stroke-dasharray':'4 3','stroke-width':1.2},svg);nw+=30;}
       var tt=tx(svg,8,20,D.names[c],{fs:14,fw:800,fill:'#1B2A4A'}),room=W-R-8-nw;try{var tl=tt.getComputedTextLength();if(tl>room){if(14*room/tl>=11)tt.setAttribute('font-size',(14*room/tl).toFixed(1));else{tt.textContent=D.sn[c];tt.setAttribute('font-size',12.5);}}}catch(e){}
@@ -98,7 +94,6 @@ main.e{max-width:720px;margin:0 auto;padding:12px 12px 14px}
       if(Q){el('line',{x1:Lm,x2:W-R,y1:yb,y2:yb,stroke:'#C9CDD3','stroke-width':0.8},svg);tx(svg,Lm,y0+52,CL.qh,{fs:10.5,fw:600,fill:'#555E6E'});}
       D.slugs.forEach(function(k,i){var x=D.hm[c][k]||{},cx=Lm+cw*(i+0.5),g=el('g',{'class':'fl-ca'+(k===cur.area?' on':''),'data-area':k,'data-code':c,tabindex:0,role:'button'},svg);
         el('rect',{x:cx-cw/2+1,y:T-4,width:cw-2,height:H-T+2,rx:4,fill:'#1B2A4A','fill-opacity':0,'class':'fl-cah'},g);
-        // 左から、過ぎた7日（棒と、最新の1日の横線）→ あす（小さい点と細い線）→ これから1週間（点と帯）
         var bw=Math.min(18,cw*0.30),bx=cx-cw*0.44,ot=cx+cw*0.06,ow=cx+cw*0.30,hb=nar?3.5:4.5,hc=nar?2.5:3;
         if(x.a7!=null)el('rect',{x:bx,y:Y(x.a7),width:bw,height:Math.max(0.8,y0-Y(x.a7)),fill:'#8FA0C2',rx:1.5,'class':'fl-cb'},g);
         if(x.y!=null){if(x.a7!=null&&x.y>x.a7)el('line',{x1:bx+bw/2,x2:bx+bw/2,y1:Y(x.a7),y2:Y(x.y),stroke:'#1B2A4A','stroke-width':1.1,'class':'fl-cyc'},g);
@@ -132,6 +127,7 @@ main.e{max-width:720px;margin:0 auto;padding:12px 12px 14px}
     parent.postMessage({scixEmbed:1,name:"areas-composite",height:h},'*');}catch(e){}}
   window.addEventListener('load',post);window.addEventListener('resize',post);
   try{if(window.ResizeObserver)new ResizeObserver(post).observe(document.querySelector('main'));}catch(e){}
+
 })();</script>
 </body>
 </html>

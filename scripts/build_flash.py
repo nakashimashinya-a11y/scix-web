@@ -4235,6 +4235,32 @@ def embed_rel(lang, name):
     return embed_url(lang, name, False).lstrip("/") + ".html"
 
 
+def strip_js_comments(js):
+    """台本から `//` の注釈（行ごと・行末の）を落とす。文字列の中の `//`（http:// など）は残す。埋め込みの頁は他のサイトに貼る物なので、頁の台本にある経緯の注釈を写さない。"""
+    out = []
+    for line in js.split("\n"):
+        q, i, cut = None, 0, None
+        while i < len(line):
+            ch = line[i]
+            if q:
+                if ch == "\\":
+                    i += 1
+                elif ch == q:
+                    q = None
+            elif ch in "'\"":
+                q = ch
+            elif ch == "/" and line.startswith("//", i):
+                cut = i
+                break
+            i += 1
+        if cut is not None:
+            line = line[:cut].rstrip()
+            if not line:
+                continue
+        out.append(line)
+    return "\n".join(out)
+
+
 def embed_area_js(name):
     """頁の台本（AREA_JS）から、図の頭の部品・札・「9管区を並べる」の描き方だけを切り出し、1枚の図を描く台本にする（切り出せなければ例外＝焼かない）。"""
     js = AREA_JS.strip()
@@ -4244,7 +4270,7 @@ def embed_area_js(name):
     tail = ("  var host=document.querySelector('.fl-cmp');\n"
             "  if(host&&D.hm){try{cmp();}catch(e){}\n"
             "    var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(host.clientWidth!==cmp.w){try{cmp();}catch(e){}}},200);});}\n")
-    return js[:i_tip] + js[i_tip:i_keep] + js[i_n2:i_sel] + tail + (EMBED_HEIGHT_JS % json.dumps(name)) + "})();"
+    return strip_js_comments(js[:i_tip] + js[i_tip:i_keep] + js[i_n2:i_sel] + tail) + (EMBED_HEIGHT_JS % json.dumps(name)) + "\n})();"
 
 
 def embed_page(lang, name, title, lead, inner, note, src_line, script=""):
