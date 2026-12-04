@@ -1943,20 +1943,21 @@
       { k: 'buy', h: '购买', items: [['/zh-market-data', '市场数据']] },
       { k: 'knowledge', h: '洞见', items: [['/zh-knowledge', '洞见'], ['/zh-qa', '问答'], ['/zh-faq', '常见问题'], ['/zh-glossary', '术语表']] },
       { k: 'research', h: '市场研究', items: [['/en/research/flash', '市场研究' + TAG]] },
-      { k: 'co', h: '公司', items: [['/zh-company', '公司介绍'], ['/zh-contact', '联系我们'], ['@privacy', '隐私政策']] }
+      { k: 'co', h: '公司', items: [['/zh-company', '公司介绍'], ['/zh-contact', '联系我们'], [MKT + '/en/partners', '蓄电池相关企业与团体'], ['@privacy', '隐私政策']] }
     ] : isEn ? [
       { k: 'buy', h: 'Buy', items: [['/en/market-data', 'Japan BESS Projects for Sale: Market Data']] },
       { k: 'knowledge', h: 'Knowledge', items: [['/en/knowledge', 'Knowledge'], ['/en/qa', 'Q&amp;A'], ['/en/glossary', 'Glossary'], ['/en/market-entry-guide', 'Market Entry Guide']] },
       // 2026-11-23: 市場リサーチは速報と月号の2本だけ（上の帯と同じ）。/en/market-data は行き先の title の言葉で「Buy」の列へ（O16-27）
       { k: 'research', h: 'Market Research', items: [['/en/research/flash', 'Market Notes: Daily Outlook'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)']] },
-      { k: 'co', h: 'Company', items: [['/en/company', 'Company'], ['/en/contact', 'Contact'], ['@privacy', 'Privacy Policy']] }
+      { k: 'co', h: 'Company', items: [['/en/company', 'Company'], ['/en/contact', 'Contact'], [MKT + '/en/partners', 'Battery storage companies'], ['@privacy', 'Privacy Policy']] }
     ] : [
       // 2026-11-23（O16-72）: 列ごとに4つまで。上の帯から外した行き先の受け皿。売りたいの列の先頭は「蓄電所を出す（無料）」
       { k: 'buy', h: '買いたい', items: [['/transfer', '買うまでの流れ・買い方3つ'], ['/fund', 'ファンドで持つ'], ['/investors', '系統用蓄電池への投資'], ['/market-data', '系統用蓄電池の売り案件 市場データ']] },
       { k: 'sell', h: '売りたい', items: [[MKT + '/start/sell', '蓄電所を出す（無料）'], ['/sell-form', '当社に無料で売却査定'], ['/sourcing', '売るまでの流れ'], ['/partners', '案件・投資家を紹介する']] },
       { k: 'knowledge', h: 'ナレッジ', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/qa', '入門Q&amp;A'], ['/grid-storage', '蓄電池事業のしくみ'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
       { k: 'research', h: '市場リサーチ', items: [['/research/flash', '市場ノート 見通し（毎朝更新）'], ['/research', '市場ノート 月号（毎月1日）'], ['/research/data', '蓄電所の市場データ']] },
-      { k: 'co', h: '会社', items: [['/company', '会社案内'], ['/contact', 'お問い合わせ'], ['@privacy', 'プライバシーポリシー']] }
+      // 2026-12-05 中島「せめてここには出さないと」: マーケットの「蓄電池関連の会社・団体」（相互リンクの相手を分野ごとに載せた頁）への入口を会社の列に
+      { k: 'co', h: '会社', items: [['/company', '会社案内'], ['/contact', 'お問い合わせ'], [MKT + '/partners', '蓄電池関連の会社・団体'], ['@privacy', 'プライバシーポリシー']] }
     ];
     var PRIVACY_DEFAULT = isZh ? '/zh-privacy' : (isEn ? '/en/privacy' : '/privacy');
     // 前の下の帯にあって列に無い行き先を足す列（無ければ会社の列）
