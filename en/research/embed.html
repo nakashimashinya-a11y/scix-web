@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Put ScienceX Market Notes Charts on Your Site | Free, Updated Every Morning</title>
+<meta name="description" content="Embed ScienceX's Daily Outlook charts (Japan's balancing market by area, and JEPX wholesale electricity) on your own site or blog for free. They update automatically every morning from published data. Code and live samples included.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/en/research/embed">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/research/embed">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/research/embed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Put ScienceX Market Notes Charts on Your Site | Free, Updated Every Morning">
+<meta property="og:description" content="Embed ScienceX's Daily Outlook charts (Japan's balancing market by area, and JEPX wholesale electricity) on your own site or blog for free. They update automatically every morning from published data. Code and live samples included.">
+<meta property="og:url" content="https://www.scix.co.jp/en/research/embed">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Put ScienceX Market Notes Charts on Your Site | Free, Updated Every Morning">
+<meta name="twitter:description" content="Embed ScienceX's Daily Outlook charts (Japan's balancing market by area, and JEPX wholesale electricity) on your own site or blog for free. They update automatically every morning from published data. Code and live samples included.">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--gold:#C49A3C;--green:#1A7A4C;--white:#fff;--off-white:#F5F5F3;--text:#1F2A48;--text-2:#555555;--text-3:#8C8C8C;--border:#E6E6E6;--sans:'Noto Sans JP',sans-serif;--serif:'Noto Sans JP',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--white);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.section-label{font-size:.7rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.hero{padding:64px 0 40px;background:linear-gradient(160deg,var(--white) 0%,var(--off-white) 60%,#EEEEEC 100%)}
+.hero h1{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:700;color:var(--navy);line-height:1.5;margin-bottom:16px}
+.hero p{font-size:.95rem;color:var(--text-2);max-width:760px}
+.badge{display:inline-block;margin-bottom:16px;padding:5px 14px;background:rgba(26,122,76,.1);color:var(--green);font-size:.72rem;font-weight:600;letter-spacing:1px;border-radius:4px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:28px 0 0}
+.kpi div{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:16px 18px}
+.kpi b{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--navy);line-height:1.3}
+.kpi span{font-size:.78rem;color:var(--text-2)}
+section.md{padding:40px 0;border-top:1px solid var(--border)}
+h2.md-h{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--navy);margin-bottom:10px}
+.md-lead{font-size:.92rem;color:var(--text-2);margin-bottom:18px;max-width:760px}
+.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:9.5em 1fr 8.5em;align-items:center;gap:10px;font-size:.88rem;padding:4px 0}
+.md-bar-l{color:var(--text)}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
+.md-bar-v{color:var(--text-2);text-align:right}.md-bar-v small{color:var(--text-3);font-size:.8em;margin-left:2px}
+.md-note{font-size:.84rem;color:var(--text-3);margin-top:8px}
+.md-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px}
+table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}.md-t th,.md-t td{border-bottom:1px solid var(--border);padding:7px 10px;text-align:left}.md-t th{color:var(--text-2);font-weight:500;background:var(--off-white)}.md-t td.n{text-align:right;font-variant-numeric:tabular-nums}.md-scroll .md-t th,.md-scroll .md-t td.n{white-space:nowrap}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:900px}
+.areas a{display:block;border:1px solid var(--border);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--text);background:var(--white)}
+.areas a:hover{border-color:var(--gold)}.areas b{display:block;color:var(--navy);font-size:1rem}.areas span{font-size:.82rem;color:var(--text-2)}
+.pj-static{list-style:none;padding:0;margin:0;border-top:1px solid var(--border);max-width:900px}
+.pj-static li{padding:9px 0;border-bottom:1px solid var(--border);font-size:.88rem;line-height:1.7}.pj-static li a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
+.cite{margin-top:28px;background:var(--off-white);border:1px solid var(--border);border-radius:8px;padding:16px 20px;font-size:.86rem;line-height:1.9;max-width:760px}
+.cite .cite-h{font-size:.8em;font-weight:700;color:var(--gold);letter-spacing:.08em;margin-bottom:6px}
+.cta{padding:56px 0;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-light) 100%);text-align:center;color:#fff}
+.cta h2{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin-bottom:10px}.cta p{color:rgba(255,255,255,.8);font-size:.92rem;margin-bottom:22px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:var(--gold);color:var(--navy);font-size:.9rem;font-weight:600;text-decoration:none;border-radius:4px;margin:4px}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:transparent;color:#fff;font-size:.88rem;font-weight:600;text-decoration:none;border-radius:4px;border:1px solid rgba(255,255,255,.45);margin:4px}
+.scix-footer{background-color:#1F2A48;color:rgba(255,255,255,0.85);font-family:'Noto Sans JP',sans-serif;font-weight:300;font-size:12.5px;line-height:1.9;padding:44px 28px 32px;width:100%}
+.scix-footer-inner{display:flex;flex-direction:column;align-items:center;gap:28px}.scix-footer-logo img{height:48px;width:auto;display:block;opacity:.95}
+.scix-footer-info{text-align:center}.scix-footer-copyright{font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.55);margin-top:20px}
+.scix-footer-company{font-size:12.5px;line-height:2;color:rgba(255,255,255,.8)}.scix-footer-company .company-name{font-weight:500;font-size:13.5px;color:rgba(255,255,255,.92);margin-bottom:2px}
+.scix-footer-company .representative{margin-top:4px;color:rgba(255,255,255,.6);font-size:12px}.scix-footer-company a{color:rgba(255,255,255,.8);text-decoration:none}.scix-footer-company a:hover{color:#C49A3C}
+.scix-footer-divider{width:60px;border:none;border-top:1px solid rgba(196,154,60,.5)}
+.md-svg{width:100%;height:auto;display:block;max-width:760px}.md-legend{display:flex;gap:16px;font-size:.8rem;color:var(--text-2);margin:4px 0 0}.md-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.md-scroll{overflow-x:auto;margin-top:18px}
+.md-t tbody th{background:none;color:var(--text);font-weight:500}.md-t caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--text-3);padding:0 0 6px}
+.cite p{margin:4px 0}.cite .cite-line{margin:8px 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:6px;overflow-wrap:anywhere}.cite .cite-meta{font-size:.8rem;color:var(--text-3);overflow-wrap:anywhere}
+.md-dl{list-style:none;padding:0;margin:0 0 6px;max-width:760px}.md-dl li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}.md-dl a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}.md-dl small{display:block;color:var(--text-3);font-size:.8rem}
+@media(max-width:640px){.md-bar{grid-template-columns:7em 1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
+
+.rp-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--border);max-width:900px}
+.rp-list li{padding:18px 0;border-bottom:1px solid var(--border)}
+.rp-list a.t{font-size:1.1rem;font-weight:700;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
+.rp-list .d{font-size:.84rem;color:var(--text-3);margin:4px 0}
+.rp-list p{font-size:.92rem;line-height:1.85;color:var(--text-2);margin:6px 0 0}
+.rp-fig{margin:18px 0 6px;max-width:860px}.rp-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:6px;background:#fff}
+.rp-fig figcaption{font-size:.84rem;color:var(--text-2);margin-top:6px}
+.rp-body{max-width:860px}.rp-body p{line-height:1.95;margin:10px 0}.rp-body ul{padding-left:1.3em;line-height:1.9;margin:10px 0}
+.rp-body li{margin:4px 0}
+.rp-three{border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:8px;padding:6px 20px 10px;background:var(--off-white);max-width:860px}
+.rp-three li{margin:10px 0;line-height:1.9}
+.rp-btns{margin-top:18px}.rp-btns a{margin:4px 10px 4px 0}
+.rp-page{max-width:860px;display:flex;flex-direction:column;gap:14px}
+.rp-table{overflow-x:auto;margin:14px 0 6px;max-width:860px}
+.rp-table table{border-collapse:collapse;width:max-content;min-width:100%;font-size:.84rem;line-height:1.5}
+.rp-table th{background:var(--navy);color:#fff;font-weight:700;text-align:left;padding:7px 9px;vertical-align:bottom;min-width:5.5em;max-width:13em}
+.rp-table td{border-bottom:1px solid var(--border);padding:6px 9px;color:var(--text-2);white-space:nowrap}
+.rp-table td.rp-n{text-align:right;font-variant-numeric:tabular-nums}
+.rp-table tbody tr:nth-child(even){background:var(--off-white)}
+.rp-nav{margin-top:14px;font-size:.86rem}.rp-nav a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}.rp-nav-sep{margin:0 10px;color:var(--text-3)}
+
+.rp-body p,.rp-body li{overflow-wrap:anywhere}
+.fl-pair{font-size:1.02rem;line-height:1.8;color:var(--navy);margin:6px 0 4px}.fl-pair b{color:#0F7A52}
+.fl-mk{max-width:1100px;margin:28px 0 0;padding:20px 24px;background:#F3F6FD;border:1.5px solid #D2DCF2;border-radius:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.fl-mk p{flex:1 1 320px;margin:0}
+
+#outlook,#schedule,#accuracy,#drivers{scroll-margin-top:96px}   /* 印（#outlook など）に着いた時に、上の帯が見出しを隠さない（蓄電所マーケットのエリアのページから ?area=<slug>#outlook で来る） */
+#outlook h3,#schedule h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px}
+.fl-pick{display:none;flex-wrap:wrap;gap:6px}
+.fl-js .fl-pick{display:flex}
+.fl-pick button{font:inherit;font-size:.9rem;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer}
+.fl-pick button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fl-lead{font-size:clamp(1.02rem,2.4vw,1.15rem);line-height:1.8;color:var(--navy);font-weight:600;margin:6px 0 12px}
+.fl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0}
+.fl-card{background:#fff;border:1px solid var(--border);border-top:4px solid #C49A3C;border-radius:12px;padding:10px 12px}
+.fl-card .n{font-size:.86rem;font-weight:800;color:var(--navy);margin-bottom:4px}
+.fl-card .r{font-size:.84rem;color:var(--text-2);line-height:1.6}
+.fl-card .r b{font-size:1.12rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.fl-card .q{font-size:.78rem;color:var(--text-3);margin-top:2px}
+.fl-card svg{display:block;width:100%;height:auto;margin-top:6px}
+.fl-mkl{margin:6px 0 4px;font-size:.92rem;font-weight:700}
+.fl-wide{margin:8px 0;overflow-x:auto}
+.fl-wide svg{display:block;width:100%;min-width:520px;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+.fl-act svg{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+.fl-sl{margin:6px 0 10px;padding-left:0;list-style:none;font-size:.9rem;line-height:1.7}
+.fl-sl b{display:inline-block;min-width:1.4em;color:var(--navy)}
+.fl-ten{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;font-size:.92rem;color:var(--navy);font-weight:700}
+.fl-ten svg{width:224px;height:22px}
+.fl-trk{margin:2px 0 10px;font-size:.92rem;color:var(--navy)}
+.fl-tip{position:fixed;z-index:50;max-width:min(330px,calc(100vw - 16px));padding:6px 9px;border-radius:8px;background:#1B2A4A;color:#fff;font-size:.8rem;line-height:1.5;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:pre-line}
+.fl-tl{list-style:none;margin:6px 0;padding:0;border-left:3px solid #D2DCF2}
+.fl-tl li{position:relative;margin:0 0 8px;padding:2px 0 2px 16px;line-height:1.6}
+.fl-tl li:before{content:"";position:absolute;left:-7px;top:9px;width:11px;height:11px;border-radius:6px;background:#C49A3C}
+.fl-tl li.m{font-weight:800;color:var(--navy);padding-left:12px}
+.fl-tl li.m:before{background:var(--navy);top:8px}
+.fl-tl .d{display:inline-block;min-width:5.2em;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.fl-tl .t{font-size:.92rem}
+.fl-tl .w{display:block;font-size:.82rem;color:var(--text-2)}
+.fl-ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0 6px}
+.fl-ach svg{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+.fl-alg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--text-2);margin:4px 0}
+.fl-alg i{display:inline-block;width:16px;height:9px;margin-right:4px;vertical-align:middle;border-radius:2px}
+.fl-ad{margin:10px 0;border:1px solid var(--border);border-radius:10px;padding:6px 12px;background:#fff}
+.fl-ad>summary{cursor:pointer;font-weight:800;color:var(--navy);padding:6px 0}
+.fl-js .fl-ad{border:0;padding:0;background:none}
+.fl-js .fl-ad>summary{display:none}
+
+#today,#outlook,#national,#jepx,#schedule,#accuracy,#drivers,#columns,#asof{scroll-margin-top:96px}
+#outlook .rp-body,#national .rp-body,#jepx .rp-body,#schedule .rp-body,#columns .rp-body{max-width:1120px}
+#outlook .rp-fig,#national .rp-fig,#jepx .rp-fig{max-width:860px}
+.rp-body h3{font-size:1.08rem;color:var(--navy);margin:28px 0 8px;padding-left:10px;border-left:4px solid #C49A3C;line-height:1.5}
+.rp-body h3 small{font-weight:600;color:var(--text-2);font-size:.86rem}
+.rp-body h3 .fl-cnh{color:#1B2A4A;background:#EEF1F7;border-radius:6px;padding:1px 8px;margin-left:2px}
+.hero .fl-one{font-size:1rem;line-height:1.8;margin:8px 0 10px;max-width:860px}
+.fl-chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0;padding:0;list-style:none}
+.fl-chips li{font-size:.84rem;line-height:1.5;padding:5px 11px;border-radius:999px;background:#fff;border:1.5px solid #138A62;color:var(--navy);font-weight:700}
+.fl-chips li small{font-weight:500;color:var(--text-2)}
+.fl-toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.hero .fl-toc a.fl-t,.hero .fl-toc a.fl-t:visited{display:inline-block;font-size:.86rem;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--navy);color:#fff!important;text-decoration:none!important;border:0!important}
+.hero .fl-toc a.fl-t:hover{background:#2C4A7C}
+.hero .fl-toc a.fl-t b{font-weight:800;color:#F3D48A!important;margin-right:5px}
+.fl-today{list-style:none;margin:6px 0 4px;padding:0;max-width:980px}
+.rp-body .fl-today{padding-left:0}
+.fl-today li{position:relative;margin:0 0 10px;padding:12px 14px 12px 16px;background:#fff;border:1px solid var(--border);border-left:5px solid #138A62;border-radius:12px;line-height:1.8}
+.fl-today .k{display:inline-block;font-size:.76rem;font-weight:800;color:#fff;background:#138A62;border-radius:5px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.fl-today .go{display:inline-block;margin-left:6px;font-size:.84rem;font-weight:700;white-space:nowrap}
+.fl-today .w{display:block;font-size:.86rem;color:var(--text-2);line-height:1.7;margin-top:2px}
+#today h2.fl-h2s{font-size:1.05rem!important;color:var(--navy);margin:24px 0 6px!important;padding:0 0 0 10px!important;border:0!important;border-left:4px solid #C49A3C!important;background:none!important;line-height:1.5!important}
+#today h2.fl-h2s:before,#today h2.fl-h2s:after{display:none!important}
+/* 並べる図・札は、冒頭の札と同じ幅（1024px）まで使う。文と1枚の図は、サイトの決まりどおり 860px（theme.css） */
+html:has(.rp-fig) section.md .rp-body > :is(.fl-sm,.fl-colh,.fl-natp,.fl-cols,.fl-nat,.fl-ad,.fl-meth,.fl-pc,.fl-cmp,.fl-pick,.fl-alg,.fl-why){max-width:none!important}
+#today .rp-three{max-width:980px;font-size:.94rem}
+.fl-pc,.fl-wpc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.fl-pc button,.fl-wpc button{font:inherit;font-size:.84rem;font-weight:700;padding:6px 11px;border-radius:999px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer}
+.fl-pc button[aria-pressed="true"],.fl-wpc button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+/* 9管区を並べる図（1枚＝1商品）: 幅の広い画面は2列・狭い画面は1列。押さなくても全部の商品が見える */
+.fl-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+@media(max-width:760px){.fl-cmp{grid-template-columns:minmax(0,1fr)}}
+.fl-cp{background:#fff;border:1.5px solid var(--border);border-radius:10px;min-width:0;overflow:hidden}
+.fl-cp.on{border-color:#8FA0C2}
+.fl-cp svg{display:block;width:100%;height:auto}
+.fl-ca{cursor:pointer}.fl-ca:focus{outline:none}
+.fl-ca:hover .fl-cah{fill-opacity:.04}.fl-ca.on .fl-cah{fill-opacity:.09}
+.fl-ca:focus-visible .fl-cah{stroke:#C49A3C;stroke-width:2}
+.fl-alg.fl-cl{font-size:.82rem;gap:5px 16px;margin:6px 0 8px}
+.fl-alg svg{display:inline-block;width:16px;height:14px;margin-right:4px;vertical-align:middle}
+.fl-cl .nb{white-space:nowrap}
+.fl-abbr{margin:-2px 0 8px}
+.fl-sm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0}
+@media(max-width:980px){.fl-sm{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.fl-sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fl-smp{display:block;padding:0;margin:0;border:1.5px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;min-width:0;overflow:hidden}
+.fl-smp svg{display:block;width:100%;height:auto}
+.fl-smp[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+.fl-natp{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.fl-sub{font-size:.92rem;color:var(--text-2);margin:2px 0 8px;line-height:1.75}
+.fl-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:18px 0 6px;max-width:1120px}
+a.fl-col{display:flex;flex-direction:column;gap:5px;padding:16px 18px 14px;border-radius:16px;border:2px solid #7C5CC4;border-left-width:8px;background:#fff;text-decoration:none!important;color:var(--navy);box-shadow:0 3px 12px rgba(60,40,110,.10);transition:box-shadow .15s,transform .15s}
+a.fl-col:hover{box-shadow:0 8px 22px rgba(60,40,110,.22);transform:translateY(-2px)}
+a.fl-col .k{font-size:.74rem;font-weight:800;color:#6B4BA3;letter-spacing:.03em}
+a.fl-col b{font-size:1.08rem;line-height:1.5;color:var(--navy)}
+a.fl-col .d{font-size:.88rem;line-height:1.65;color:var(--text-2)}
+a.fl-col .g{align-self:flex-start;margin-top:auto;padding:6px 14px;border-radius:999px;background:#6B4BA3;color:#fff;font-size:.86rem;font-weight:800}
+a.fl-col:hover .g{background:#553A8C}
+.fl-colh{font-size:1rem;font-weight:800;color:#553A8C;margin:28px 0 -8px}
+a.fl-smn{display:flex;flex-direction:column;gap:6px;justify-content:center;padding:10px 12px;border:1.5px dashed #A9B0BD;border-radius:10px;background:#F7F8FA;text-decoration:none!important;color:var(--text-2);font-size:.84rem;line-height:1.6;min-width:0}
+a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-weight:800;color:var(--navy)}
+.fl-cols.big a.fl-col{padding:18px 18px 14px}.fl-cols.big a.fl-col b{font-size:1.1rem}
+.fl-how{margin:8px 0;padding-left:1.2em}.fl-how li{margin:0 0 6px;line-height:1.8}
+.fl-meth{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 14px;font-size:.9rem}
+.rp-body .fl-meth{padding-left:0}
+.fl-meth li{margin:0;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;line-height:1.6}
+.fl-meth b{color:var(--navy)}
+.fl-end{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+#words{scroll-margin-top:96px;padding:0 0 8px}
+.fl-words{max-width:1120px;border:1.5px solid var(--border);border-radius:12px;background:#fff;padding:16px 18px 10px}
+.fl-words h2{font-size:1.1rem;color:var(--navy);margin:0 0 4px}
+.fl-words .fl-wlead{font-size:.92rem;line-height:1.7;margin:0 0 10px;color:var(--text-2)}
+.fl-words dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 18px;margin:0}
+.fl-words dl div{min-width:0}
+.fl-words dt{font-weight:700;color:var(--navy);font-size:.95rem;margin:0}
+.fl-words dd{margin:2px 0 0;font-size:.9rem;line-height:1.7;overflow-wrap:anywhere}
+.fl-words .fl-wmore{font-size:.9rem;margin:10px 0 0}
+
+.em-gain{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0 0;padding:0;max-width:1024px}
+.em-gain li{background:#fff;border:1px solid var(--border);border-top:4px solid #138A62;border-radius:12px;padding:12px 14px;line-height:1.7}
+.em-gain b{display:block;color:var(--navy);margin-bottom:2px}
+.em-ask{max-width:1024px;margin:14px 0 0;padding:12px 16px;background:#FFF7E6;border:1.5px solid #E7C98A;border-radius:12px;line-height:1.8}
+.em-steps{max-width:860px;line-height:1.9;padding-left:1.4em}
+.em-fig{margin:30px 0 0;padding-top:4px;border-top:1px solid var(--border);max-width:1024px}
+.em-fig h3{margin-top:18px!important}
+.em-prev{max-width:720px;border:1px dashed #C9CDD3;border-radius:10px;padding:6px;background:#fff}
+.em-prev iframe{display:block;width:100%;border:0}
+.em-code{max-width:720px}
+.em-code pre{background:#0F1A33;color:#E8EEFB;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.8rem;line-height:1.7;margin:8px 0 0;white-space:pre-wrap;word-break:break-all}
+.em-code button{font:inherit;font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;margin-top:6px}
+.em-code button:hover{background:var(--navy);color:#fff}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://www.scix.co.jp/en/research/embed#webpage",
+ "url": "https://www.scix.co.jp/en/research/embed",
+ "name": "Put ScienceX Market Notes Charts on Your Site | Free, Updated Every Morning",
+ "description": "Embed ScienceX's Daily Outlook charts (Japan's balancing market by area, and JEPX wholesale electricity) on your own site or blog for free. They update automatically every morning from published data. Code and live samples included.",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://www.scix.co.jp/#organization",
+  "name": "ScienceX",
+  "legalName": "Science X Inc.",
+  "url": "https://www.scix.co.jp/en",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://www.scix.co.jp/img/logo-navy.png"
+  }
+ },
+ "datePublished": "2026-12-04",
+ "dateModified": "2026-12-04",
+ "isPartOf": {
+  "@type": "WebPage",
+  "url": "https://www.scix.co.jp/en/research/flash"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://www.scix.co.jp/en"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Market Notes",
+   "item": "https://www.scix.co.jp/en/research"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Daily Outlook",
+   "item": "https://www.scix.co.jp/en/research/flash"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Put the charts on your site",
+   "item": "https://www.scix.co.jp/en/research/embed"
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1100px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/research" style="color:#555555;text-decoration:none">Market Notes</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/research/flash" style="color:#555555;text-decoration:none">Daily Outlook</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">Put the charts on your site</span></nav>
+<section class="hero"><div class="container">
+  <div class="section-label">Free, and updated automatically every morning</div>
+  <h1>Put our market charts on your own site</h1>
+  <p class="fl-one">Put charts of Japan&#x27;s balancing market by area and the JEPX wholesale electricity market on your own site, blog or intranet page with one line of code. No sign-up and no application. The charts rebuild themselves every morning from published data, so there is nothing to maintain after you paste them.</p>
+  <ul class="fl-toc" aria-label="Sections on this page"><li><a class="fl-t" href="#s1"><b>1</b>What you get</a></li><li><a class="fl-t" href="#s2"><b>2</b>How to add a chart (3 steps)</a></li><li><a class="fl-t" href="#s3"><b>3</b>Charts you can embed (live samples and code)</a></li><li><a class="fl-t" href="#s4"><b>4</b>Fit the height automatically (optional)</a></li><li><a class="fl-t" href="#s5"><b>5</b>Terms of use</a></li></ul>
+</div></section>
+<section class="md" id="s1"><div class="container rp-body">
+<div class="section-label">01</div>
+<h2 class="md-h">What you get</h2>
+<ul class="em-gain"><li><b>Free</b>No sign-up and no application. Just paste the code.</li><li><b>Updated automatically every morning</b>We re-fetch published data every morning and rebuild the charts. You do not need to update anything.</li><li><b>Fits the width</b>From a phone to a wide screen, the chart fills the width of the place where you paste it.</li><li><b>Sources and dates on every chart</b>Under each chart: where the data comes from (EPRX and JEPX) and the date it runs up to.</li></ul>
+<p class="em-ask">We ask for one thing only: please leave the link under each chart, “Source: ScienceX, Battery Storage Market Notes: Daily Outlook”, in place.</p>
+</div></section>
+<section class="md" id="s2"><div class="container rp-body">
+<div class="section-label">02</div>
+<h2 class="md-h">How to add a chart (3 steps)</h2>
+<ol class="em-steps"><li>Pick a chart from the list below. The samples behave exactly as they will on your site (hover or tap an area to see its figures).</li><li>Press “Copy code” under the chart to copy the embed code (an iframe).</li><li>Paste it into the HTML of your page. In WordPress, use a “Custom HTML” block; other services have an “embed HTML” field.</li></ol>
+<p class="md-note">If your service does not allow iframes, the chart cannot be embedded; please link to the Daily Outlook page instead. <a href="/en/research/flash">See the Daily Outlook page the charts come from</a></p>
+</div></section>
+<section class="md" id="s3"><div class="container rp-body">
+<div class="section-label">03</div>
+<h2 class="md-h">Charts you can embed (live samples and code)</h2>
+<div class="em-fig" id="areas-primary"><h3>Balancing market | Primary reserve | Nine areas side by side</h3><p>Primary reserve: responds to grid swings within 10 seconds. Bar = last 7 days, average; line = latest day; dot and band = outlook and range for tomorrow and the next 7 days.</p><div class="em-prev"><iframe src="/en/embed/flash/areas-primary" title="Balancing market | Primary reserve | Nine areas side by side" width="100%" height="880" loading="lazy" style="height:880px"></iframe></div><div class="em-code"><pre id="code-areas-primary"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/areas-primary&quot; title=&quot;Balancing market | Primary reserve | Nine areas side by side (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;880&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-primary" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="areas-battery"><h3>Balancing market | Battery category | Nine areas side by side</h3><p>Battery category: the battery category: the part of primary reserve offered without a dedicated line. Bar = last 7 days, average; line = latest day; dot and band = outlook and range for tomorrow and the next 7 days.</p><div class="em-prev"><iframe src="/en/embed/flash/areas-battery" title="Balancing market | Battery category | Nine areas side by side" width="100%" height="880" loading="lazy" style="height:880px"></iframe></div><div class="em-code"><pre id="code-areas-battery"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/areas-battery&quot; title=&quot;Balancing market | Battery category | Nine areas side by side (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;880&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-battery" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="areas-composite"><h3>Balancing market | Composite product | Nine areas side by side</h3><p>Composite product: one offer covering primary to tertiary reserve 1. Bar = last 7 days, average; line = latest day; dot and band = outlook and range for tomorrow and the next 7 days.</p><div class="em-prev"><iframe src="/en/embed/flash/areas-composite" title="Balancing market | Composite product | Nine areas side by side" width="100%" height="880" loading="lazy" style="height:880px"></iframe></div><div class="em-code"><pre id="code-areas-composite"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/areas-composite&quot; title=&quot;Balancing market | Composite product | Nine areas side by side (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;880&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-composite" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="areas-secondary-1"><h3>Balancing market | Secondary reserve 1 | Nine areas side by side</h3><p>Secondary reserve 1: responds within 5 minutes, following frequency. Bar = last 7 days, average; line = latest day; dot and band = outlook and range for tomorrow and the next 7 days.</p><div class="em-prev"><iframe src="/en/embed/flash/areas-secondary-1" title="Balancing market | Secondary reserve 1 | Nine areas side by side" width="100%" height="880" loading="lazy" style="height:880px"></iframe></div><div class="em-code"><pre id="code-areas-secondary-1"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/areas-secondary-1&quot; title=&quot;Balancing market | Secondary reserve 1 | Nine areas side by side (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;880&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-secondary-1" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="areas-secondary-2"><h3>Balancing market | Secondary reserve 2 | Nine areas side by side</h3><p>Secondary reserve 2: responds within 5 minutes, following dispatch. Bar = last 7 days, average; line = latest day; dot and band = outlook and range for tomorrow and the next 7 days.</p><div class="em-prev"><iframe src="/en/embed/flash/areas-secondary-2" title="Balancing market | Secondary reserve 2 | Nine areas side by side" width="100%" height="880" loading="lazy" style="height:880px"></iframe></div><div class="em-code"><pre id="code-areas-secondary-2"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/areas-secondary-2&quot; title=&quot;Balancing market | Secondary reserve 2 | Nine areas side by side (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;880&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-secondary-2" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="areas-tertiary-1"><h3>Balancing market | Tertiary reserve 1 | Nine areas side by side</h3><p>Tertiary reserve 1: responds within 15 minutes. Bar = last 7 days, average; line = latest day; dot and band = outlook and range for tomorrow and the next 7 days.</p><div class="em-prev"><iframe src="/en/embed/flash/areas-tertiary-1" title="Balancing market | Tertiary reserve 1 | Nine areas side by side" width="100%" height="880" loading="lazy" style="height:880px"></iframe></div><div class="em-code"><pre id="code-areas-tertiary-1"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/areas-tertiary-1&quot; title=&quot;Balancing market | Tertiary reserve 1 | Nine areas side by side (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;880&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-tertiary-1" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="areas-tertiary-2"><h3>Balancing market | Tertiary reserve 2 | Nine areas side by side</h3><p>Tertiary reserve 2: responds within 60 minutes, covering solar and other forecast errors. Bar = last 7 days, average; line = latest day; dot and band = outlook and range for tomorrow and the next 7 days.</p><div class="em-prev"><iframe src="/en/embed/flash/areas-tertiary-2" title="Balancing market | Tertiary reserve 2 | Nine areas side by side" width="100%" height="880" loading="lazy" style="height:880px"></iframe></div><div class="em-code"><pre id="code-areas-tertiary-2"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/areas-tertiary-2&quot; title=&quot;Balancing market | Tertiary reserve 2 | Nine areas side by side (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;880&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-areas-tertiary-2" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="balancing-hours"><h3>Balancing market | Which hours of the day are expensive (month so far)</h3><p>Average balancing market prices by hour of day, for the month so far.</p><div class="em-prev"><iframe src="/en/embed/flash/balancing-hours" title="Balancing market | Which hours of the day are expensive (month so far)" width="100%" height="580" loading="lazy" style="height:580px"></iframe></div><div class="em-code"><pre id="code-balancing-hours"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/balancing-hours&quot; title=&quot;Balancing market | Which hours of the day are expensive (month so far) (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;580&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-balancing-hours" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="balancing-area-range"><h3>Balancing market | Price ranges by area (month so far)</h3><p>Price ranges and averages by area, for each type of standby, for the month so far.</p><div class="em-prev"><iframe src="/en/embed/flash/balancing-area-range" title="Balancing market | Price ranges by area (month so far)" width="100%" height="1010" loading="lazy" style="height:1010px"></iframe></div><div class="em-code"><pre id="code-balancing-area-range"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/balancing-area-range&quot; title=&quot;Balancing market | Price ranges by area (month so far) (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;1010&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-balancing-area-range" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="balancing-area-bought"><h3>Balancing market | Areas and times where offers are bought more easily (month so far)</h3><p>The share of offers that were bought, by area and time of day, for the month so far.</p><div class="em-prev"><iframe src="/en/embed/flash/balancing-area-bought" title="Balancing market | Areas and times where offers are bought more easily (month so far)" width="100%" height="790" loading="lazy" style="height:790px"></iframe></div><div class="em-code"><pre id="code-balancing-area-bought"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/balancing-area-bought&quot; title=&quot;Balancing market | Areas and times where offers are bought more easily (month so far) (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;790&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-balancing-area-bought" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="jepx-daily-average"><h3>Wholesale electricity (JEPX) | Average price, every day from the 1st</h3><p>Daily average JEPX prices: Japan as a whole, and Hokkaido, Tokyo, Kansai and Kyushu.</p><div class="em-prev"><iframe src="/en/embed/flash/jepx-daily-average" title="Wholesale electricity (JEPX) | Average price, every day from the 1st" width="100%" height="560" loading="lazy" style="height:560px"></iframe></div><div class="em-code"><pre id="code-jepx-daily-average"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/jepx-daily-average&quot; title=&quot;Wholesale electricity (JEPX) | Average price, every day from the 1st (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;560&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-jepx-daily-average" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="jepx-daily-spread"><h3>Wholesale electricity (JEPX) | There is a price gap every day</h3><p>The daily 4-hour spread: the day&#x27;s 4 most expensive hours minus its 4 cheapest.</p><div class="em-prev"><iframe src="/en/embed/flash/jepx-daily-spread" title="Wholesale electricity (JEPX) | There is a price gap every day" width="100%" height="570" loading="lazy" style="height:570px"></iframe></div><div class="em-code"><pre id="code-jepx-daily-spread"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/jepx-daily-spread&quot; title=&quot;Wholesale electricity (JEPX) | There is a price gap every day (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;570&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-jepx-daily-spread" data-ok="Copied">Copy code</button></div></div>
+<div class="em-fig" id="jepx-day-curve"><h3>Wholesale electricity (JEPX) | How the price moves through the day</h3><p>How JEPX prices move through the day (average by time of day, for the month so far).</p><div class="em-prev"><iframe src="/en/embed/flash/jepx-day-curve" title="Wholesale electricity (JEPX) | How the price moves through the day" width="100%" height="540" loading="lazy" style="height:540px"></iframe></div><div class="em-code"><pre id="code-jepx-day-curve"><code>&lt;iframe src=&quot;https://www.scix.co.jp/en/embed/flash/jepx-day-curve&quot; title=&quot;Wholesale electricity (JEPX) | How the price moves through the day (ScienceX Market Notes: Daily Outlook)&quot; width=&quot;100%&quot; height=&quot;540&quot; style=&quot;border:0;max-width:720px&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre><button type="button" data-copy="code-jepx-day-curve" data-ok="Copied">Copy code</button></div></div>
+</div></section>
+<section class="md" id="s4"><div class="container rp-body">
+<div class="section-label">04</div>
+<h2 class="md-h">Fit the height automatically (optional)</h2>
+<p>The height in the code is set so that nothing is cut off even on the narrowest screens. To make it fit exactly, add this short snippet once to your page. It receives the height that the chart page sends and sets the iframe&#x27;s height (it changes nothing else).</p>
+<div class="em-code"><pre id="code-resize"><code>&lt;script&gt;
+window.addEventListener(&#x27;message&#x27;, function (e) {
+  var d = e.data;
+  if (!d || d.scixEmbed !== 1) return;
+  var h = Number(d.height);
+  if (!(h &gt; 0 &amp;&amp; h &lt; 5000)) return;
+  var f = document.getElementsByTagName(&#x27;iframe&#x27;);
+  for (var i = 0; i &lt; f.length; i++) {
+    if (f[i].contentWindow === e.source) f[i].style.height = Math.ceil(h) + &#x27;px&#x27;;
+  }
+});
+&lt;/script&gt;</code></pre><button type="button" data-copy="code-resize" data-ok="Copied">Copy code</button></div>
+</div></section>
+<section class="md" id="s5"><div class="container rp-body">
+<div class="section-label">05</div>
+<h2 class="md-h">Terms of use</h2>
+<ul><li>Please use the charts as they are, and keep the source link.</li><li>The figures are ScienceX&#x27;s aggregation of data published by EPRX (balancing market) and JEPX (wholesale electricity). Balancing market figures are preliminary and can change after the month ends.</li><li>The outlook shows only ranges that held in past tests. It is reference information, not a promise about the future, and not advice for investment or trading.</li><li>If the layout breaks or a chart does not appear on your page, please contact us. We would also be glad to hear that you have put a chart on your site.</li></ul>
+<p class="md-note"><a href="/en/contact">Contact</a></p>
+</div></section>
+<section class="md"><div class="container rp-body"><div class="fl-mk"><p>Battery storage projects for sale in Japan are listed on our marketplace; browse without signing up (prices and documents after free registration).</p><a class="btn-primary" href="https://dealroom.scix.co.jp/en" data-cta="body" data-cta-target="market">See projects for sale</a></div></div></section>
+<script>window.addEventListener('message',function(e){var d=e.data;if(!d||d.scixEmbed!==1)return;var h=Number(d.height);if(!(h>0&&h<5000))return;var f=document.getElementsByTagName('iframe');for(var i=0;i<f.length;i++){if(f[i].contentWindow===e.source){f[i].style.height=Math.ceil(h)+'px';}}});</script>
+<script>(function(){var bs=document.querySelectorAll('[data-copy]');Array.prototype.forEach.call(bs,function(b){b.addEventListener('click',function(){
+  var el=document.getElementById(b.getAttribute('data-copy'));if(!el)return;var t=el.textContent,ok=b.getAttribute('data-ok'),was=b.textContent;
+  function done(){b.textContent=ok;setTimeout(function(){b.textContent=was;},2000);}
+  function sel(){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');done();}catch(x){}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,sel);}else{sel();}});});})();</script>
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+    <a href="https://www.scix.co.jp/en" class="scix-footer-logo" aria-label="ScienceX Home">
+      <img width="300" height="118" src="/img/logo-white.png" alt="ScienceX — Science X Inc." loading="lazy" />
+    </a>
+    <hr class="scix-footer-divider" />
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.</div>
+        8-2 Nihonbashi Koamicho, Chuo-ku, Tokyo 103-0016<br>
+        BIZMARKS Nihonbashi Kayabacho<br>
+        TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
+        <a href="/en/market-data" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Data</a>
+        <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
+        <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
+        <a href="/en/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Glossary</a>
+        <a href="/en/market-entry-guide" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Entry Guide</a>
+        <a href="/en/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Company</a>
+        <a href="/en/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Contact</a>
+        <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
+      </div>
+      <div class="scix-footer-copyright">&copy; 2025–2026 Science X Inc. All Rights Reserved.</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

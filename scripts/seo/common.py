@@ -297,7 +297,7 @@ def url_to_file(url: str) -> pathlib.Path | None:
 
 
 def file_to_url(rel: str) -> str | None:
-    if not rel.endswith(".html") or rel == "404.html":
+    if not rel.endswith(".html") or rel == "404.html" or rel.startswith(("embed/", "en/embed/")):   # 他のサイトに貼る図の頁（noindex）
         return None
     slug = rel[:-5]
     if slug == "index":

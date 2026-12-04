@@ -27,7 +27,7 @@ ENDPOINT = "https://api.indexnow.org/indexnow"
 
 
 def file_to_url(path: str) -> str | None:
-    if not path.endswith(".html") or path == "404.html":
+    if not path.endswith(".html") or path == "404.html" or path.startswith(("embed/", "en/embed/")):   # 他のサイトに貼る図の頁（noindex）は送らない
         return None
     slug = path[:-5]
     if slug == "index":

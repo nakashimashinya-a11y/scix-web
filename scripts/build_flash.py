@@ -3364,12 +3364,41 @@ def cmp_same_note(d, lang, hm):
             'What the outlook adds is the range (where actual values fell in past tests).') % esc(names)
 
 
-def cmp_legend(lang, labs, ratio, has_t=True, has_w=True):
-    """「9管区を並べる」図の印の読み方（図の上に1回）。labs＝{y・a7・t・w: (名前, 期間の字)}。期間の字は途中で折らない。"""
+def cmp_labs(d, lang, L):
+    """「9管区を並べる」図の印の名前と期間の字（頁の図の凡例・札と、埋め込みの図が同じ字を使う）。返り: (labs, L4)。"""
+    J = lang == "ja"
+    day, today = d["eprx"]["latest_day"], outlook_of(d)["made_on"]
+    d7 = (datetime.date.fromisoformat(day) - datetime.timedelta(days=6)).isoformat()
+    tom = (datetime.date.fromisoformat(today) + datetime.timedelta(days=1)).isoformat()
+    w1 = (L.get("weeks") or [{}])[0]
+    sm = (lambda x: smd(x, lang, today))
+    labs = {"y": (("最新の1日" if J else "Latest day"), sm(day)), "a7": (("直近7日の平均" if J else "Last 7 days, average"), "%s%s%s" % (sm(d7), "〜" if J else "–", sm(day))),
+            "t": (("あすの見通し" if J else "Tomorrow's outlook"), sm(tom)),
+            "w": (("これから1週間の見通し" if J else "Outlook, next 7 days"), ("%s%s%s" % (sm(w1["from"]), "〜" if J else "–", sm(w1["to"]))) if (is_day(w1.get("from")) and is_day(w1.get("to"))) else "")}
+    L4 = {m: ("%s（%s）" % labs[m] if J else "%s (%s)" % labs[m]) if labs[m][1] else labs[m][0] for m in ("y", "a7", "t", "w")}
+    return labs, L4
+
+
+def cmp_texts(lang, L4):
+    """「9管区を並べる」図の札の字（頁の中の台本が、管区にマウスを置いた時・押した時の札と図の中の字に使う。埋め込みの図も同じ）。"""
+    J = lang == "ja"
+    return {"y": L4["y"], "a7": L4["a7"], "t": L4["t"], "w": L4["w"],
+            "none": "見通しは出していません" if J else "no outlook shown", "q": "申し込み÷買う量" if J else "offers ÷ volume sought",
+            "z": "この管区の買う量はほぼ0" if J else "this area's grid company seeks almost no volume",
+            "qh": "売り手の申し込み ÷ 買う量（直近7日）" if J else "Offers ÷ volume sought (last 7 days)",
+            "r7": "7日" if J else "7d", "rt": "あす" if J else "D+1",
+            "nop": "この待機の種類は、管区の見通しを出していません" if J else "No area outlook is shown for this type of standby"}
+
+
+def cmp_legend(lang, labs, ratio, has_t=True, has_w=True, compact=False):
+    """「9管区を並べる」図の印の読み方（図の上に1回）。labs＝{y・a7・t・w: (名前, 期間の字)}。期間の字は途中で折らない。
+    compact＝埋め込みの図用（期間の字と、印の無い文だけの項目を省く。幅の狭い所で縦に伸びすぎないように）。"""
     J = lang == "ja"
     sv = lambda inner: '<svg viewBox="0 0 16 14" aria-hidden="true">%s</svg>' % inner  # noqa: E731
 
     def per(m, pre=""):
+        if compact:
+            return ""
         t = (pre + labs[m][1]) if labs[m][1] else pre.rstrip("・; ")
         return ('<span class="nb">%s</span>' % esc(("（%s）" if J else " (%s)") % t)) if t else ""
     it = [(sv('<rect x="4" y="3" width="8" height="11" rx="1.5" fill="#8FA0C2"/>'), esc("棒＝直近7日の平均" if J else "Bar = last 7 days, average") + per("a7", "実際・" if J else "actual; ")),
@@ -3383,10 +3412,11 @@ def cmp_legend(lang, labs, ratio, has_t=True, has_w=True):
         it.append((sv('<rect x="3.5" y="1" width="9" height="12" rx="2" fill="#C49A3C" fill-opacity=".4"/><circle cx="8" cy="7" r="3.6" fill="#C49A3C" stroke="#fff" stroke-width=".8"/>'),
                    esc("点と帯＝これから1週間の見通しと幅" if J else "Dot and band = outlook and range, next 7 days") + per("w")))
     it.append((sv('<line x1="0" x2="16" y1="7" y2="7" stroke="#222B3A" stroke-width="1.4" stroke-dasharray="4 3"/>'), esc("点線＝全国（直近7日の平均）" if J else "Dotted line = Japan as a whole (last 7 days, average)")))
-    it.append(("", esc(("棒の下の数字＝上は直近7日の平均、下はあすの見通し" if has_t else "棒の下の数字＝直近7日の平均") if J else
-                       ("Figures under each area: 7d = last 7 days, average; D+1 = tomorrow's outlook" if has_t else "Figures under each area = last 7 days, average"))))
-    if has_t or has_w:
-        it.append(("", esc("見通しの印のない管区＝見通しを出していない所" if J else "No outlook mark = no outlook shown for that area")))
+    if not compact:
+        it.append(("", esc(("棒の下の数字＝上は直近7日の平均、下はあすの見通し" if has_t else "棒の下の数字＝直近7日の平均") if J else
+                           ("Figures under each area: 7d = last 7 days, average; D+1 = tomorrow's outlook" if has_t else "Figures under each area = last 7 days, average"))))
+        if has_t or has_w:
+            it.append(("", esc("見通しの印のない管区＝見通しを出していない所" if J else "No outlook mark = no outlook shown for that area")))
     if ratio:
         it.append((sv('<rect x="4" y="2" width="8" height="12" fill="#C49A3C" fill-opacity=".32"/><rect x="4" y="7" width="8" height="7" fill="#C49A3C"/>'),
                    esc(("下の段＝申し込み ÷ 買う量（濃い＝買われた分・点線＝1倍・▲＝%g倍を超える・—＝買う量がほぼ0）" % WHY_BAR_MAX) if J else
@@ -3439,24 +3469,12 @@ def sec_outlook(d, lang, L, F, data):
         day, today = e["latest_day"], o["made_on"]
         hm, areas = hm_data(d, L)
         data["hm"], data["areas"] = hm, areas
-        d7 = (datetime.date.fromisoformat(day) - datetime.timedelta(days=6)).isoformat()
-        tom = (datetime.date.fromisoformat(today) + datetime.timedelta(days=1)).isoformat()
-        w1 = (L.get("weeks") or [{}])[0]
-        sm = (lambda x: smd(x, lang, today))
-        labs = {"y": (("最新の1日" if J else "Latest day"), sm(day)), "a7": (("直近7日の平均" if J else "Last 7 days, average"), "%s%s%s" % (sm(d7), "〜" if J else "–", sm(day))),
-                "t": (("あすの見通し" if J else "Tomorrow's outlook"), sm(tom)),
-                "w": (("これから1週間の見通し" if J else "Outlook, next 7 days"), ("%s%s%s" % (sm(w1["from"]), "〜" if J else "–", sm(w1["to"]))) if (is_day(w1.get("from")) and is_day(w1.get("to"))) else "")}
-        L4 = {m: ("%s（%s）" % labs[m] if J else "%s (%s)" % labs[m]) if labs[m][1] else labs[m][0] for m in ("y", "a7", "t", "w")}
+        labs, L4 = cmp_labs(d, lang, L)
         wq = cmp_why(d, lang)
         if wq:
             data["wq"], data["qmax"] = wq, WHY_BAR_MAX
         # 図の札の字（頁の中の台本が、管区にマウスを置いた時・押した時の札に使う）
-        data["cmpL"] = {"y": L4["y"], "a7": L4["a7"], "t": L4["t"], "w": L4["w"],
-                        "none": "見通しは出していません" if J else "no outlook shown", "q": "申し込み÷買う量" if J else "offers ÷ volume sought",
-                        "z": "この管区の買う量はほぼ0" if J else "this area's grid company seeks almost no volume",
-                        "qh": "売り手の申し込み ÷ 買う量（直近7日）" if J else "Offers ÷ volume sought (last 7 days)",
-                        "r7": "7日" if J else "7d", "rt": "あす" if J else "D+1",
-                        "nop": "この待機の種類は、管区の見通しを出していません" if J else "No area outlook is shown for this type of standby"}
+        data["cmpL"] = cmp_texts(lang, L4)
         data["tx"] = {"nat": ("灰色の細い線が全国です。全国の待機の種類ごとの図（値段・見通し・申し込み ÷ 買う量）は「全国の流れ」に。" if J else
                               "The thin grey line is Japan as a whole. Charts for Japan by type of standby (price, outlook, offers ÷ volume sought) are under “National trend”."),
                       "natgo": "全国の流れへ →" if J else "National trend →"}
@@ -3938,6 +3956,17 @@ def words_block(lang):
         rows, note, more)
 
 
+def area_data_base(lang, today):
+    """図を描く台本に渡す数字のうち、管区と待機の種類の名前（頁の台本も、埋め込みの図も同じ物を使う）。キーの並びは頁の JSON のまま。"""
+    J = lang == "ja"
+    return {"lang": lang, "today": today, "codes": SIMPLE_ORDER,
+            "names": {c: (PROD_JA.get(c, c) if J else PROD_EN[c]) for c in SIMPLE_ORDER}, "sn": dict(SHORTP_JA if J else SHORTP_EN),
+            "slugs": list(AREA_SLUG.values()),
+            "full": dict(zip(["all"] + list(AREA_SLUG.values()), [area_name(a, lang) for a in [NAT] + list(AREA_SLUG)])),
+            "short": dict(zip(["all"] + list(AREA_SLUG.values()), ["全国", "北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州"] if J else
+                              ["JP", "HKD", "THK", "TKY", "CBU", "HKR", "KNS", "CGK", "SKK", "KYS"]))}
+
+
 def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True):
     J = lang == "ja"
     v2 = J and (modified or "") >= HEAD_V2_FROM          # 新しい版は日本語の頁だけ・切り替えの日から
@@ -4032,12 +4061,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
     mk_e, mk_j = market_links(areas, live) if v2 else ("", "")
     F = fig_sections(d, lang, figs, ver)
     # 図を描く台本に渡す数字（見通しの無い日も、実績の図は台本が描く）
-    data = {"lang": lang, "today": (ol or {}).get("made_on") or d.get("_made_on") or d["made_on"], "codes": SIMPLE_ORDER,
-            "names": {c: (PROD_JA.get(c, c) if J else PROD_EN[c]) for c in SIMPLE_ORDER}, "sn": dict(SHORTP_JA if J else SHORTP_EN),
-            "slugs": list(AREA_SLUG.values()),
-            "full": dict(zip(["all"] + list(AREA_SLUG.values()), [area_name(a, lang) for a in [NAT] + list(AREA_SLUG)])),
-            "short": dict(zip(["all"] + list(AREA_SLUG.values()), ["全国", "北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州"] if J else
-                              ["JP", "HKD", "THK", "TKY", "CBU", "HKR", "KNS", "CGK", "SKK", "KYS"]))}
+    data = area_data_base(lang, (ol or {}).get("made_on") or d.get("_made_on") or d["made_on"])
 
     def build(L):
         """頁の段（新しい並び）。L＝見通しの段を出す日の long（無い日は None＝実績だけ）。返り: ([(印, 見出し, 目次の短い名前, 中身)], 台本の数字)。"""
@@ -4120,14 +4144,21 @@ def flash_json(d, moves_ja, moves_en, w, outlook=False):
 
 
 def sitemap_rows(text, modified):
-    def ent(path, other, lang, pr):
-        lm = lastmod_of(text, path, modified)
+    def ent(path, other, lang, pr, day=None):
+        lm = lastmod_of(text, path, day or modified)
         me = '<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (lang, BASE, path)
         ot = '<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % ("en" if lang == "ja" else "ja", BASE, other)
         return "  <url><loc>%s%s</loc>%s%s<priority>%s</priority><lastmod>%s</lastmod></url>\n" % (BASE, path, me if lang == "ja" else me, ot, pr, lm)
     add = ""
     for path, other, lang, pr in ((PATH, PATH_EN, "ja", "0.7"), (PATH_EN, PATH, "en", "0.6")):
         new = ent(path, other, lang, pr)
+        pat = re.compile(r"  <url><loc>" + re.escape(BASE + path) + r"</loc>.*?</url>\n")
+        if pat.search(text):
+            text = pat.sub(lambda _m: new, text, count=1)
+        else:
+            add += new
+    for path, other, lang, pr in ((HOW, HOW_EN, "ja", "0.5"), (HOW_EN, HOW, "en", "0.4")):      # 貼り方の頁（lastmod は頁の文を変えた日＝HOW_DAY。毎朝は進めない）
+        new = ent(path, other, lang, pr, HOW_DAY)
         pat = re.compile(r"  <url><loc>" + re.escape(BASE + path) + r"</loc>.*?</url>\n")
         if pat.search(text):
             text = pat.sub(lambda _m: new, text, count=1)
@@ -4144,6 +4175,320 @@ def safety(texts, rules=None):
             if m:
                 hits.append("%s「%s」" % (why, m.group(0)[:30]))
     return hits
+
+
+# ------------------------------------------------------------------ 図の埋め込み（2026-12-04）
+# 他の会社・媒体・ブログが、自分のサイトに iframe で貼れる小さな頁。相手の得＝毎朝自動で新しくなる図を、無料で載せられる。
+# 当社の得＝貼られるたびに出どころのリンク（被リンク）と、見通しの頁への来訪。
+#   図ごとの頁: /embed/flash/<名前>（日本語）・/en/embed/flash/<名前>（英語）。検索には出さない（noindex）・ヘッダとフッタなし・幅に合わせて伸び縮み。
+#   貼り方の頁: /research/embed・/en/research/embed（検索に出す）。毎朝の焼き直し（main）が、頁と同じ回に全部作り直す＝古い図が残らない。
+#   iframe を許すのは /embed/ と /en/embed/ の下だけ（vercel.json。ほかの頁は今のまま SAMEORIGIN）。
+#   頁の中の台本（AREA_JS）の「9管区を並べる」の部分と同じ物を切り出して使う（図の描き方を2つに分けない）。
+EMBED_PATH = "/embed/flash"
+EMBED_PATH_EN = "/en/embed/flash"
+HOW, HOW_EN = "/research/embed", "/en/research/embed"
+HOW_DAY = "2026-12-04"         # 貼り方の頁を作った日＝sitemap の lastmod（頁の文を変えたら、この日付も直す）
+# 名前 → 待機の種類。住所に使う名前は、貼った後に変えない（貼られた先の図が消えるため）
+EMBED_AREAS = [("areas-primary", "1-0"), ("areas-battery", "1-1"), ("areas-composite", "4-0"), ("areas-secondary-1", "2-1"),
+               ("areas-secondary-2", "2-2"), ("areas-tertiary-1", "3-1"), ("areas-tertiary-2", "3-2")]
+# 名前 → 作ってある図（頁の e4・e5・e6・j1・j2・j4）。頁と同じ SVG を使う
+EMBED_STATIC = [("balancing-hours", "e4"), ("balancing-area-range", "e5"), ("balancing-area-bought", "e6"),
+                ("jepx-daily-average", "j1"), ("jepx-daily-spread", "j2"), ("jepx-day-curve", "j4")]
+EMBED_AREA_H = {"ja": 750, "en": 880}   # 9管区の図の、貼るコードの高さ（px・貼る場所の幅が500px以上なら切れない値＝ヘッドレス Chrome の実測。狭い画面は、高さを自動で合わせる台本で）
+EMBED_CSS = """
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,system-ui,-apple-system,"Segoe UI",sans-serif;color:#222B3A;line-height:1.6;-webkit-text-size-adjust:100%}
+main.e{max-width:720px;margin:0 auto;padding:12px 12px 14px}
+.e-h{font-size:1rem;margin:0 0 2px;color:#1B2A4A;line-height:1.5}
+.e-d{font-size:.8rem;margin:0 0 6px;color:#4A5568;line-height:1.6}
+.e-n{font-size:.74rem;color:#5A6577;margin:8px 0 0;line-height:1.7}
+.e-c{font-size:.8rem;margin:10px 0 0;padding-top:8px;border-top:1px solid #E3E8F2;line-height:1.7}
+.e-c a{color:#1B4DB1;font-weight:700}
+.e-c .e-how{font-weight:400;margin-left:10px;white-space:nowrap}
+.e-fig img{display:block;width:100%;height:auto;border:1px solid #E3E8F2;border-radius:8px;background:#fff}
+.fl-cmp{display:block;margin:6px 0 0}
+.fl-cp{background:#fff;border:1.5px solid #E3E8F2;border-radius:10px;min-width:0;overflow:hidden}
+.fl-cp svg{display:block;width:100%;height:auto}
+.fl-ca{cursor:default}.fl-ca:focus{outline:none}
+.fl-ca:hover .fl-cah{fill-opacity:.04}
+.fl-ca:focus-visible .fl-cah{stroke:#C49A3C;stroke-width:2}
+.fl-alg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:#4A5568;margin:4px 0 6px}
+.fl-alg svg{display:inline-block;width:16px;height:14px;margin-right:4px;vertical-align:middle}
+.fl-cl .nb{white-space:nowrap}
+.fl-abbr{font-size:.74rem;color:#5A6577;margin:0 0 6px}
+.fl-tip{position:fixed;z-index:50;max-width:min(330px,calc(100vw - 16px));padding:6px 9px;border-radius:8px;background:#1B2A4A;color:#fff;font-size:.8rem;line-height:1.5;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:pre-line}
+"""
+EMBED_HEIGHT_JS = """
+  function post(){try{var m=document.querySelector('main');var h=Math.ceil(m.getBoundingClientRect().bottom+(window.pageYOffset||0));
+    parent.postMessage({scixEmbed:1,name:%s,height:h},'*');}catch(e){}}
+  window.addEventListener('load',post);window.addEventListener('resize',post);
+  try{if(window.ResizeObserver)new ResizeObserver(post).observe(document.querySelector('main'));}catch(e){}
+"""
+
+
+def embed_url(lang, name, full=True):
+    return (BASE if full else "") + (EMBED_PATH if lang == "ja" else EMBED_PATH_EN) + "/" + name
+
+
+def embed_rel(lang, name):
+    return embed_url(lang, name, False).lstrip("/") + ".html"
+
+
+def embed_area_js(name):
+    """頁の台本（AREA_JS）から、図の頭の部品・札・「9管区を並べる」の描き方だけを切り出し、1枚の図を描く台本にする（切り出せなければ例外＝焼かない）。"""
+    js = AREA_JS.strip()
+    i_tip, i_keep = js.index("  // 小さな札"), js.index("  // 押した物が、押した後も")
+    i_n2, i_sel = js.index("  function nice2("), js.index("  function cmpSel(")
+    assert 0 < i_tip < i_keep < i_n2 < i_sel and js.startswith("(function(){") and js.endswith("})();")
+    tail = ("  var host=document.querySelector('.fl-cmp');\n"
+            "  if(host&&D.hm){try{cmp();}catch(e){}\n"
+            "    var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(host.clientWidth!==cmp.w){try{cmp();}catch(e){}}},200);});}\n")
+    return js[:i_tip] + js[i_tip:i_keep] + js[i_n2:i_sel] + tail + (EMBED_HEIGHT_JS % json.dumps(name)) + "})();"
+
+
+def embed_page(lang, name, title, lead, inner, note, src_line, script=""):
+    """埋め込みの頁1枚（ヘッダ・フッタなし）。出どころのリンクは普通のリンク（nofollow なし・新しい窓）。noindex。"""
+    J = lang == "ja"
+    path = HOW if J else HOW_EN
+    utm = "utm_source=embed&amp;utm_medium=iframe&amp;utm_content=%s" % name
+    link = '<a href="%s%s?%s" target="_blank">%s</a>' % (BASE, PATH if J else PATH_EN, utm, esc("出典: サイエンスエックス 市場ノート 見通し" if J else "Source: ScienceX, Battery Storage Market Notes: Daily Outlook"))
+    how = '<a class="e-how" href="%s%s?%s" target="_blank">%s</a>' % (BASE, path, utm, esc("この図を自分のサイトに貼る" if J else "Put this chart on your site"))
+    return ('<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+            '<title>%s</title>\n<meta name="robots" content="noindex,follow">\n<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">\n<style>%s</style>\n</head>\n'
+            '<body>\n<main class="e">\n<h1 class="e-h">%s</h1>\n<p class="e-d">%s</p>\n%s\n<p class="e-n">%s</p>\n<p class="e-c">%s<span>%s</span>%s</p>\n</main>\n%s</body>\n</html>\n') % (
+        lang, esc(title + (" | ScienceX" if not J else "｜サイエンスエックス")), EMBED_CSS, esc(title), lead, inner, esc(note), link, esc(src_line), how, script)
+
+
+EMBED_FIG_DESC = {   # 作ってある図の1行の説明（日付や数字を入れない＝貼り方の頁を毎日変えない）
+    "balancing-hours": ("需給調整市場の値段を、1日の時刻ごとに平均した図です（今月ここまで）。", "Average balancing market prices by hour of day, for the month so far."),
+    "balancing-area-range": ("待機の種類ごとに、管区ごとの値段の幅と平均を並べた図です（今月ここまで）。", "Price ranges and averages by area, for each type of standby, for the month so far."),
+    "balancing-area-bought": ("出した申し込みのうち、買われた割合を、管区と時刻で見る図です（今月ここまで）。", "The share of offers that were bought, by area and time of day, for the month so far."),
+    "jepx-daily-average": ("卸電力市場（JEPX）の日ごとの平均の値段です。全国と、北海道・東京・関西・九州。", "Daily average JEPX prices: Japan as a whole, and Hokkaido, Tokyo, Kansai and Kyushu."),
+    "jepx-daily-spread": ("1日のうち高い4時間と安い4時間の値段の差（4時間の値差）を、日ごとに並べた図です。", "The daily 4-hour spread: the day's 4 most expensive hours minus its 4 cheapest."),
+    "jepx-day-curve": ("卸電力市場の値段が、1日のなかでどう動くかを見る図です（今月ここまでの、時刻ごとの平均）。", "How JEPX prices move through the day (average by time of day, for the month so far)."),
+}
+
+
+def embed_texts(lang, d, F):
+    """図ごとの題と1行の説明。返り: [(名前, 種類 area|fig, 題, 説明, 待機の種類か図の名前)]。"""
+    J = lang == "ja"
+    out = []
+    for name, c in EMBED_AREAS:
+        pn = PROD_JA[c] if J else PROD_EN[c]
+        hint = PROD_HINT[c][0 if J else 1]
+        if J:
+            out.append((name, "area", "需給調整市場｜%s｜9つの管区を並べた図" % pn, "%s。棒は直近7日の平均、横線は最新の1日、点と帯はあすとこれから1週間の見通しと幅です。" % hint, c))
+        else:
+            out.append((name, "area", "Balancing market | %s | Nine areas side by side" % pn,
+                        "%s: %s. Bar = last 7 days, average; line = latest day; dot and band = outlook and range for tomorrow and the next 7 days." % (pn, hint), c))
+    for name, fig in EMBED_STATIC:
+        mk = ("需給調整市場" if fig[0] == "e" else "卸電力市場（JEPX）") if J else ("Balancing market" if fig[0] == "e" else "Wholesale electricity (JEPX)")
+        out.append((name, "fig", ("%s｜%s" if J else "%s | %s") % (mk, F[fig]["ttl"]), EMBED_FIG_DESC[name][0 if J else 1], fig))
+    return out
+
+
+def embed_height(kind, ref, figs, lang):
+    """貼るコードの高さ（px）。作ってある図は、図の縦横の比から（幅696px＝頁の最大幅720pxの中身のときの高さ＋題と出典の分）。"""
+    if kind == "area":
+        return EMBED_AREA_H[lang]
+    m = re.search(rb'viewBox="0 0 ([\d.]+) ([\d.]+)"', figs[(lang, ref)][:800])
+    return int(math.ceil((696 * float(m.group(2)) / float(m.group(1)) + 190) / 10.0) * 10) if m else 520
+
+
+def embed_pages(d, figs):
+    """全部の埋め込みの頁（日本語・英語）。返り: {相対パス: bytes}。見通しの無い日の図は、「きょうは出せない」と書いた頁にする（貼られた先を 404 にしない）。"""
+    ver = d["jepx"]["latest_day"].replace("-", "") + d["eprx"]["latest_day"][8:]
+    o = outlook_of(d)
+    L = simple_of(d) if o else None
+    hm = areas = None
+    if L:
+        hm, areas = hm_data(d, L)
+    gday, gtime = hm_of((o or {}).get("generated_at"))
+    files = {}
+    for lang in ("ja", "en"):
+        J = lang == "ja"
+        F = fig_sections(d, lang, figs, ver)
+        base = PATH if J else PATH_EN
+        e, j = d["eprx"], d["jepx"]
+        wq = cmp_why(d, lang) if L else None
+        for name, kind, title, desc, ref in embed_texts(lang, d, F):
+            if kind == "area":
+                c = ref
+                src_line = ("（電力需給調整力取引所（EPRX）公表の取引結果〔速報値〕を、当社が集計）" if J else " (EPRX trading results, preliminary, aggregated by ScienceX)")
+                note = (("縦の目盛りは0から始め、途中で切っていません。単位は円（1kW・30分あたり）。幅＝過去の試しで10回のうち約8回、実際の値が入った範囲です。見通しを出していないのは、過去の試しで幅が当たらなかったか、幅が広すぎる所です。管区は、北海道から九州の同じ順です。" +
+                         ("下の段の棒は、売り手の申し込み ÷ 買う量です（点線＝1倍・目盛りは0〜%g倍）。" % WHY_BAR_MAX if (wq or {}).get(c) else "")) if J else
+                        ("Each vertical scale starts at zero and is not broken. Unit: yen per 1 kW per 30 minutes. Range = where the actual value fell about 8 times in 10 in past tests. No outlook is shown where its range did not hold in past tests, or is too wide. Areas run in the same order, Hokkaido to Kyushu." +
+                         (" The lower bars are offers ÷ volume sought (dotted line = 1×; scale 0 to %g×)." % WHY_BAR_MAX if (wq or {}).get(c) else "")))
+                asof = ("データ: 需給調整市場は%sの分まで（速報値）。見通しは%s %sの計算。毎朝、自動で新しくなります。" % (dw(e["latest_day"], lang), md_ja(gday), gtime) if (L and gday) else
+                        "データ: 需給調整市場は%sの分まで（速報値）。毎朝、自動で新しくなります。" % dw(e["latest_day"], lang)) if J else \
+                       ("Data: balancing market up to %s (preliminary). Outlook calculated %s, %s. Updated automatically every morning." % (dw(e["latest_day"], lang), md_en(gday), gtime) if (L and gday) else
+                        "Data: balancing market up to %s (preliminary). Updated automatically every morning." % dw(e["latest_day"], lang))
+                if L and hm and c in hm:
+                    labs, L4 = cmp_labs(d, lang, L)
+                    row = hm[c]
+                    has = {m: any((row[k] or {}).get(m) for k in row if k != "all") for m in ("t", "w")}
+                    data = dict(area_data_base(lang, o["made_on"]), codes=[c], hm={c: row}, qmax=WHY_BAR_MAX, cmpL=cmp_texts(lang, L4))
+                    if wq and c in wq:
+                        data["wq"] = {c: wq[c]}
+                    inner = ('<div class="fl-cmp"></div>' + cmp_legend(lang, labs, bool(data.get("wq")), has["t"], has["w"], compact=True) +
+                             '<noscript><p class="e-n">%s</p></noscript>' % esc("この図は、ページの中のプログラム（JavaScript）が描きます。" if J else "This chart is drawn by a small program in the page (JavaScript)."))
+                    script = '<script type="application/json" id="fl-area-data">%s</script>\n<script>%s</script>\n' % (
+                        json.dumps(_finite(data), ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/"), embed_area_js(name))
+                else:
+                    inner = '<p class="e-n" style="font-size:.9rem">%s</p>' % esc(
+                        "きょうは、この待機の種類の管区ごとの見通しを出していません（過去の試しで幅が当たらなかった、または、きょうの見通しがまだ出ていない日です）。最新の図は、下の「出典」のリンク先にあります。" if J else
+                        "No area-by-area outlook is shown today for this type of standby (its range did not hold in past tests, or today's outlook is not out yet). The latest charts are on the page linked under “Source”.")
+                    script = ""
+                    note = ""
+                files[embed_rel(lang, name)] = embed_page(lang, name, title, esc(PROD_HINT[c][0 if J else 1][:1].upper() + PROD_HINT[c][0 if J else 1][1:] + ("。" if J else ".")) + "<br>" + esc(asof), inner, note, src_line, script).encode("utf-8")
+            else:
+                x = F[ref]
+                src_line = (" （電力需給調整力取引所（EPRX）公表の取引結果〔速報値〕を、当社が集計）" if J else " (EPRX trading results, preliminary, aggregated by ScienceX)") if ref[0] == "e" else \
+                           (" （日本卸電力取引所（JEPX）公表の取引結果を、当社が集計）" if J else " (JEPX trading results, aggregated by ScienceX)")
+                asof = ("データ: %s %sの分まで。毎朝、自動で新しくなります。" % (("需給調整市場" if ref[0] == "e" else "卸電力市場"), dw((e if ref[0] == "e" else j)["latest_day"], lang)) if J else
+                        "Data: %s up to %s. Updated automatically every morning." % (("balancing market" if ref[0] == "e" else "wholesale electricity market"), dw((e if ref[0] == "e" else j)["latest_day"], lang)))
+                img = '<div class="e-fig"><img src="%s/%s.svg?v=%s"%s alt="%s"></div>' % (base, ref, ver, svg_dims(figs[(lang, ref)]), esc(x["cap"]))
+                files[embed_rel(lang, name)] = embed_page(lang, name, title, esc(desc) + "<br>" + esc(asof), img, "", src_line,
+                                                          "<script>(function(){%s})();</script>\n" % (EMBED_HEIGHT_JS % json.dumps(name))).encode("utf-8")
+    return files
+
+
+HOW_CSS = """
+.em-gain{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0 0;padding:0;max-width:1024px}
+.em-gain li{background:#fff;border:1px solid var(--border);border-top:4px solid #138A62;border-radius:12px;padding:12px 14px;line-height:1.7}
+.em-gain b{display:block;color:var(--navy);margin-bottom:2px}
+.em-ask{max-width:1024px;margin:14px 0 0;padding:12px 16px;background:#FFF7E6;border:1.5px solid #E7C98A;border-radius:12px;line-height:1.8}
+.em-steps{max-width:860px;line-height:1.9;padding-left:1.4em}
+.em-fig{margin:30px 0 0;padding-top:4px;border-top:1px solid var(--border);max-width:1024px}
+.em-fig h3{margin-top:18px!important}
+.em-prev{max-width:720px;border:1px dashed #C9CDD3;border-radius:10px;padding:6px;background:#fff}
+.em-prev iframe{display:block;width:100%;border:0}
+.em-code{max-width:720px}
+.em-code pre{background:#0F1A33;color:#E8EEFB;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.8rem;line-height:1.7;margin:8px 0 0;white-space:pre-wrap;word-break:break-all}
+.em-code button{font:inherit;font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;margin-top:6px}
+.em-code button:hover{background:var(--navy);color:#fff}
+"""
+# 貼る側の頁に置く、高さを自動で合わせる台本（図の頁が送る {scixEmbed:1, height} だけを受け取り、送った iframe の高さだけを変える）
+HOW_RESIZE = ("<script>window.addEventListener('message',function(e){var d=e.data;if(!d||d.scixEmbed!==1)return;var h=Number(d.height);if(!(h>0&&h<5000))return;"
+              "var f=document.getElementsByTagName('iframe');for(var i=0;i<f.length;i++){if(f[i].contentWindow===e.source){f[i].style.height=Math.ceil(h)+'px';}}});</script>")
+HOW_COPY = """<script>(function(){var bs=document.querySelectorAll('[data-copy]');Array.prototype.forEach.call(bs,function(b){b.addEventListener('click',function(){
+  var el=document.getElementById(b.getAttribute('data-copy'));if(!el)return;var t=el.textContent,ok=b.getAttribute('data-ok'),was=b.textContent;
+  function done(){b.textContent=ok;setTimeout(function(){b.textContent=was;},2000);}
+  function sel(){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');done();}catch(x){}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,sel);}else{sel();}});});})();</script>"""
+
+
+def embed_iframe_code(lang, name, title, h):
+    return '<iframe src="%s" title="%s" width="100%%" height="%d" style="border:0;max-width:720px" loading="lazy"></iframe>' % (
+        embed_url(lang, name), title + ("（サイエンスエックス 市場ノート 見通し）" if lang == "ja" else " (ScienceX Market Notes: Daily Outlook)"), h)
+
+
+def embed_howto(d, figs, lang):
+    """貼り方の頁（検索に出す・日本語と英語）。相手の得を先に書き、図ごとに見本（生の埋め込み頁）と貼るコードを置く。"""
+    J = lang == "ja"
+    ver = d["jepx"]["latest_day"].replace("-", "") + d["eprx"]["latest_day"][8:]
+    F = fig_sections(d, lang, figs, ver)
+    path, other = (HOW, HOW_EN) if J else (HOW_EN, HOW)
+    if J:
+        title = "市場ノートの図を自分のサイトに貼る｜無料・毎朝自動更新｜サイエンスエックス"
+        desc = ("サイエンスエックスの市場ノート「見通し」の図（需給調整市場の管区ごとの図・卸電力市場 JEPX の図）を、無料で自分のサイト・ブログ・社内の頁に貼れます。"
+                "毎朝、公表データから自動で新しくなります。貼るコードと見本つき。")
+        name, label, h1 = "図を自分のサイトに貼る", "無料・毎朝自動で新しくなる", "市場ノートの図を、自分のサイトに貼れます"
+        one = ("需給調整市場の管区ごとの図と、卸電力市場（JEPX）の図を、コードを1行貼るだけで、自分のサイト・ブログ・社内の頁に載せられます。登録も申し込みも要りません。"
+               "図は毎朝、公表データから自動で新しくなるので、貼ったあとの更新の手間はありません。")
+        crumbs = bmd.nav_crumbs([("ホーム", "/"), ("市場ノート", "/research"), ("見通し", PATH), (name, path)])
+        heads = ["貼ると、こうなります", "貼り方（3ステップ）", "貼れる図の一覧（見本とコード）", "高さを自動で合わせる（任意）", "ご利用にあたって"]
+        gains = [("無料です", "登録も申し込みも要りません。コードを貼るだけです。"),
+                 ("毎朝、自動で新しくなります", "公表データを毎朝取り直して図を作り直します。貼ったあとの更新作業は要りません。"),
+                 ("幅に合わせて伸び縮みします", "スマートフォンから大きな画面まで、貼った場所の幅に合わせて表示します。"),
+                 ("数字の出どころと日付つきです", "図の下に、データの出どころ（電力需給調整力取引所・日本卸電力取引所）と、データが何日の分までかを載せています。")]
+        ask = "お願いは1つだけです。図の下の「出典: サイエンスエックス 市場ノート 見通し」のリンクを、消さずに残してください。"
+        steps = ["下の一覧から、載せたい図を選びます。見本は、そのままの動きです（管区に触れると数字が出ます）。",
+                 "図の下の「コードをコピー」を押して、貼るコード（iframe）をコピーします。",
+                 "自分のサイトの頁の HTML に貼ります。WordPress なら「カスタム HTML」のブロックに、ほかのサービスでも「HTML を埋め込む」欄に貼れます。"]
+        step_note = "iframe を使えないサービスには、貼れません。その場合は、図の元の頁へのリンクを載せてください。"
+        autoh = ("貼るコードの高さは、最も狭い画面でも切れない値にしてあります。ぴったり合わせたい場合は、貼る頁に次の短いコードを1回だけ足してください。"
+                 "図の頁が送ってくる高さを受け取って、iframe の高さを合わせます（高さ以外は何も変えません）。")
+        terms = ["図の中身は、変えずにお使いください。出典のリンクは消さないでください。",
+                 "数字は、電力需給調整力取引所（EPRX）と日本卸電力取引所（JEPX）が公表したデータを、サイエンスエックスが集計した物です。需給調整市場の数字は速報値で、月が終わると変わることがあります。",
+                 "見通しは、過去の試しで幅が当たっている物だけを出す参考の値で、将来を約束する物ではありません。投資や取引の判断は、ご自身でお願いします。",
+                 "貼った先の頁のレイアウトが崩れる、図が出ないなどの場合は、お問い合わせください。貼ったことを教えていただけると、とても助かります。"]
+        ctrl = ("コードをコピー", "コピーしました")
+        contact = ("お問い合わせ", "/contact")
+        seeflash = "図の元の頁（見通し）を見る"
+        mkp = ("いま売りに出ている蓄電所の案件は、蓄電所マーケットで登録なしで一覧できます（価格と資料は無料の登録のあと）。", "https://dealroom.scix.co.jp/", "蓄電所マーケットで案件を見る")
+        footer = bmd.FOOTER
+        sect_lab = "図の埋め込み"
+    else:
+        title = "Put ScienceX Market Notes Charts on Your Site | Free, Updated Every Morning"
+        desc = ("Embed ScienceX's Daily Outlook charts (Japan's balancing market by area, and JEPX wholesale electricity) on your own site or blog for free. "
+                "They update automatically every morning from published data. Code and live samples included.")
+        name, label, h1 = "Put the charts on your site", "Free, and updated automatically every morning", "Put our market charts on your own site"
+        one = ("Put charts of Japan's balancing market by area and the JEPX wholesale electricity market on your own site, blog or intranet page with one line of code. "
+               "No sign-up and no application. The charts rebuild themselves every morning from published data, so there is nothing to maintain after you paste them.")
+        crumbs = bmd.nav_crumbs([("Home", "/en"), ("Market Notes", "/en/research"), ("Daily Outlook", PATH_EN), (name, path)])
+        heads = ["What you get", "How to add a chart (3 steps)", "Charts you can embed (live samples and code)", "Fit the height automatically (optional)", "Terms of use"]
+        gains = [("Free", "No sign-up and no application. Just paste the code."),
+                 ("Updated automatically every morning", "We re-fetch published data every morning and rebuild the charts. You do not need to update anything."),
+                 ("Fits the width", "From a phone to a wide screen, the chart fills the width of the place where you paste it."),
+                 ("Sources and dates on every chart", "Under each chart: where the data comes from (EPRX and JEPX) and the date it runs up to.")]
+        ask = "We ask for one thing only: please leave the link under each chart, “Source: ScienceX, Battery Storage Market Notes: Daily Outlook”, in place."
+        steps = ["Pick a chart from the list below. The samples behave exactly as they will on your site (hover or tap an area to see its figures).",
+                 "Press “Copy code” under the chart to copy the embed code (an iframe).",
+                 "Paste it into the HTML of your page. In WordPress, use a “Custom HTML” block; other services have an “embed HTML” field."]
+        step_note = "If your service does not allow iframes, the chart cannot be embedded; please link to the Daily Outlook page instead."
+        autoh = ("The height in the code is set so that nothing is cut off even on the narrowest screens. To make it fit exactly, add this short snippet once to your page. "
+                 "It receives the height that the chart page sends and sets the iframe's height (it changes nothing else).")
+        terms = ["Please use the charts as they are, and keep the source link.",
+                 "The figures are ScienceX's aggregation of data published by EPRX (balancing market) and JEPX (wholesale electricity). Balancing market figures are preliminary and can change after the month ends.",
+                 "The outlook shows only ranges that held in past tests. It is reference information, not a promise about the future, and not advice for investment or trading.",
+                 "If the layout breaks or a chart does not appear on your page, please contact us. We would also be glad to hear that you have put a chart on your site."]
+        ctrl = ("Copy code", "Copied")
+        contact = ("Contact", "/en/contact")
+        seeflash = "See the Daily Outlook page the charts come from"
+        mkp = ("Battery storage projects for sale in Japan are listed on our marketplace; browse without signing up (prices and documents after free registration).", "https://dealroom.scix.co.jp/en", "See projects for sale")
+        footer = bmd.EN_FOOTER
+        sect_lab = "Embedding charts"
+    # 図ごとの札（見本＋コード）
+    cards = []
+    for nm, kind, ttl, dsc, ref in embed_texts(lang, d, F):
+        h = embed_height(kind, ref, figs, lang)
+        code = embed_iframe_code(lang, nm, ttl, h)
+        cards.append(('<div class="em-fig" id="%s"><h3>%s</h3><p>%s</p><div class="em-prev"><iframe src="%s" title="%s" width="100%%" height="%d" loading="lazy" style="height:%dpx"></iframe></div>'
+                      '<div class="em-code"><pre id="code-%s"><code>%s</code></pre><button type="button" data-copy="code-%s" data-ok="%s">%s</button></div></div>') % (
+            nm, esc(ttl), esc(dsc), embed_url(lang, nm, False), esc(ttl), h, h, nm, esc(code), nm, esc(ctrl[1]), esc(ctrl[0])))
+    snippet = ("<script>\nwindow.addEventListener('message', function (e) {\n  var d = e.data;\n  if (!d || d.scixEmbed !== 1) return;\n  var h = Number(d.height);\n  if (!(h > 0 && h < 5000)) return;\n"
+               "  var f = document.getElementsByTagName('iframe');\n  for (var i = 0; i < f.length; i++) {\n    if (f[i].contentWindow === e.source) f[i].style.height = Math.ceil(h) + 'px';\n  }\n});\n</script>")
+    bodies = [
+        '<ul class="em-gain">%s</ul>\n<p class="em-ask">%s</p>' % ("".join("<li><b>%s</b>%s</li>" % (esc(a), esc(b)) for a, b in gains), esc(ask)),
+        '<ol class="em-steps">%s</ol>\n<p class="md-note">%s <a href="%s">%s</a></p>' % ("".join("<li>%s</li>" % esc(s) for s in steps), esc(step_note),
+                                                                                    PATH if J else PATH_EN, esc(seeflash)),
+        "\n".join(cards),
+        '<p>%s</p>\n<div class="em-code"><pre id="code-resize"><code>%s</code></pre><button type="button" data-copy="code-resize" data-ok="%s">%s</button></div>' % (esc(autoh), esc(snippet), esc(ctrl[1]), esc(ctrl[0])),
+        '<ul>%s</ul>\n<p class="md-note"><a href="%s">%s</a></p>' % ("".join("<li>%s</li>" % esc(t) for t in terms), contact[1], esc(contact[0])),
+    ]
+    toc = "".join('<li><a class="fl-t" href="#s%d"><b>%d</b>%s</a></li>' % (i, i, esc(h)) for i, h in enumerate(heads, 1))
+    hero = ('<section class="hero"><div class="container">\n  <div class="section-label">%s</div>\n  <h1>%s</h1>\n  <p class="fl-one">%s</p>\n  <ul class="fl-toc" aria-label="%s">%s</ul>\n</div></section>') % (
+        esc(label), esc(h1), esc(one), esc("このページの段" if J else "Sections on this page"), toc)
+    sections = "\n".join('<section class="md" id="s%d"><div class="container rp-body">\n<div class="section-label">%02d</div>\n<h2 class="md-h">%s</h2>\n%s\n</div></section>' % (
+        i, i, esc(h), b) for i, (h, b) in enumerate(zip(heads, bodies), 1))
+    mk = '<div class="fl-mk"><p>%s</p><a class="btn-primary" href="%s" data-cta="body" data-cta-target="market">%s</a></div>' % (esc(mkp[0]), mkp[1], esc(mkp[2]))
+    body = "%s\n%s\n%s\n<section class=\"md\"><div class=\"container rp-body\">%s</div></section>\n%s\n%s\n%s\n</body>\n</html>\n" % (crumbs, hero, sections, mk, HOW_RESIZE, HOW_COPY, footer)
+    cr = bmd.crumbs([("ホーム", BASE + "/"), ("市場ノート", BASE + "/research"), ("見通し", BASE + PATH), (name, BASE + path)] if J else
+                    [("Home", BASE + "/en"), ("Market Notes", BASE + "/en/research"), ("Daily Outlook", BASE + PATH_EN), (name, BASE + path)])
+    org, pub = (bmd.ORG, brp.PUBLISHER) if J else (brp.EN_ORG, brp.EN_PUBLISHER)
+    page = {"@context": "https://schema.org", "@type": "WebPage", "@id": BASE + path + "#webpage", "url": BASE + path, "name": title, "description": desc,
+            "inLanguage": lang, "publisher": pub, "datePublished": HOW_DAY, "dateModified": HOW_DAY,
+            "isPartOf": {"@type": "WebPage", "url": BASE + (PATH if J else PATH_EN)}}
+    js = "\n".join(bmd.ld(x) for x in (page, cr))
+    if J:
+        h = brp.page_head(title, desc, path, js, other)
+    else:
+        h = brp.page_head_en(title, desc, path, js, other)
+    h = h.replace("</style>", CSS + SCSS + NCSS + HOW_CSS + "</style>", 1)
+    core = body.split(footer)[0]
+    return h + body, core
 
 
 def main():
@@ -4216,6 +4561,20 @@ def main():
         rel = "%sresearch/flash/%s" % ("" if lang == "ja" else "en/", OUTAGE_CSV)             # 発電所の停止の一覧（図に出した号機に印・無い日は出典と注だけ）
         if simple_of(dd) or os.path.isfile(os.path.join(ROOT, rel)):
             files[rel] = outage_csv(dd, lang)
+    try:                                              # 図の埋め込みの頁と貼り方の頁（速報の頁そのものは、ここで失敗しても止めない）
+        emb, cores = embed_pages(dd, figs), {}
+        for lang in ("ja", "en"):
+            how, how_core = embed_howto(dd, figs, lang)
+            emb["%sresearch/embed.html" % ("" if lang == "ja" else "en/")] = how.encode("utf-8")
+            cores["%sresearch/embed.html" % ("" if lang == "ja" else "en/")] = how_core        # 下の帯（会社の住所）は検査の相手にしない
+        bad = [(rel, safety([cores.get(rel) or b.decode("utf-8")], brp.FORBIDDEN if not rel.startswith("en/") else brp.FORBIDDEN_EN)) for rel, b in sorted(emb.items())]
+        bad = [(rel, h) for rel, h in bad if h]
+        if bad:
+            print("NG 埋め込みの頁に公開してはいけない語がある。埋め込みは書かない: " + "／".join("%s %s" % (rel, "・".join(h)) for rel, h in bad))
+        else:
+            files.update(emb)
+    except Exception as ex:  # noqa: BLE001
+        print("NG 埋め込みの頁を作れなかった（前の版のまま・速報の頁は書く）: %s" % str(ex)[:200])
     sm2 = sitemap_rows(sm, modified)
     if sm2 != sm:
         files["sitemap.xml"] = sm2.encode("utf-8")

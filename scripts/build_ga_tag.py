@@ -38,7 +38,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GA_ID = "G-SNNK8MP9N9"
 PROD_HOST = "www.scix.co.jp"
-SKIP_DIRS = {".git", "node_modules"}
+SKIP_DIRS = {".git", "node_modules", "embed"}   # embed＝他のサイトに貼る図の頁（/embed/・/en/embed/）。計測のタグを入れない（貼られた先の読者から送らない）
 
 BLOCK = (
     "<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->\n"
