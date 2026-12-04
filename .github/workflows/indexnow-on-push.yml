@@ -28,7 +28,7 @@ jobs:
           if [ -z "${BEFORE:-}" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             echo "比較元が無い（手動起動または新規ブランチ）。sitemap は送らない。"; exit 0
           fi
-          CHANGED=$(git diff --name-only "$BEFORE" "$AFTER" -- '*.html' | grep -v '^404.html$' || true)
+          CHANGED=$(git diff --name-only "$BEFORE" "$AFTER" -- '*.html' | grep -v '^404.html$' | grep -v -E '^(en/)?embed/' || true)
           if [ -z "$CHANGED" ]; then echo "HTML の変更なし"; exit 0; fi
           echo "$CHANGED"
           # Vercel の本番反映を待つ（静的サイトなので通常1〜2分）。最大10分。

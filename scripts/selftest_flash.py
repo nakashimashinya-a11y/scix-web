@@ -376,6 +376,7 @@ def main():
         assert got == {} and "j5" in why, why
     column_tests(d)
     simple_tests(d)
+    embed_tests(d)
     area_why_tests(d)
     area_why_cap_tests(d)
     cmp_same_tests()
@@ -556,6 +557,53 @@ def visible_text(h):
     h = re.sub(r"<script.*?</script>", " ", h, flags=re.S)
     h = re.sub(r"<style.*?</style>", " ", h, flags=re.S)
     return re.sub(r"<[^>]+>", " ", h)
+
+
+def embed_tests(d):
+    """図の埋め込み（2026-12-04）: 他のサイトに貼る図の頁（日英13枚ずつ）と貼り方の頁。noindex・ヘッダ／計測なし・出どころの普通のリンク・1枚の図だけの数字・
+    見通しの無い日も頁は在る（貼られた先を 404 にしない）・貼り方の頁に全部の図の貼るコード・iframe を許すのは /embed/ の下だけ。"""
+    names = [n for n, _ in b.EMBED_AREAS] + [n for n, _ in b.EMBED_STATIC]
+    x = with_simple(d)
+    for day, dd in (("見通しのある日", x), ("見通しの無い日", d)):
+        emb = b.embed_pages(dd, figs())
+        assert len(emb) == 2 * len(names) and all(b.embed_rel(l, n) in emb for l in ("ja", "en") for n in names), (day, sorted(emb)[:3])
+        for rel, raw in emb.items():
+            h = raw.decode("utf-8")
+            lang = "en" if rel.startswith("en/") else "ja"
+            assert '<meta name="robots" content="noindex,follow">' in h and ('<html lang="%s">' % lang) in h, rel
+            assert "header.js" not in h and "googletagmanager" not in h and "nofollow" not in h and "rel=" not in re.sub(r"<link[^>]*>", "", h), rel
+            link = b.BASE + (b.PATH if lang == "ja" else b.PATH_EN) + "?utm_source=embed"
+            m = re.search(r'<a href="%s[^"]*" target="_blank">(出典: サイエンスエックス 市場ノート 見通し|Source: ScienceX, Battery Storage Market Notes: Daily Outlook)</a>' % re.escape(link), h)
+            assert m, (rel, "出どころのリンクが無い")
+            assert b.BASE + (b.HOW if lang == "ja" else b.HOW_EN) in h, rel
+            assert not b.safety([h], b.brp.FORBIDDEN if lang == "ja" else b.brp.FORBIDDEN_EN), (rel, b.safety([h]))
+            assert "<table" not in h, rel
+            if "areas-" in rel:
+                if dd is x:
+                    js = json.loads(htmllib.unescape(re.search(r'id="fl-area-data">(.*?)</script>', h, re.S).group(1)).replace("<\\/", "</"))
+                    c = dict(b.EMBED_AREAS)[rel.split("/")[-1][:-5]]
+                    assert js["codes"] == [c] and list(js["hm"]) == [c] and set(js.get("wq") or [c]) <= {c}, (rel, js["codes"], list(js["hm"]))
+                    assert js["slugs"] == ["hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu"], rel   # 管区の並びは固定
+                    assert "function cmp(" in h and "function setArea" not in h and "scixEmbed" in h and 'class="fl-cmp"' in h, rel
+                else:
+                    assert "fl-area-data" not in h and "<script" not in h, rel
+            else:
+                assert ("%s/%s.svg" % (b.PATH if lang == "ja" else b.PATH_EN, dict(b.EMBED_STATIC)[rel.split("/")[-1][:-5]])) in h, rel
+        for lang in ("ja", "en"):
+            how, core = b.embed_howto(dd, figs(), lang)
+            assert 'content="index,follow' in how and not b.safety([core], b.brp.FORBIDDEN if lang == "ja" else b.brp.FORBIDDEN_EN), lang
+            for n in names:
+                assert 'id="%s"' % n in how and htmllib.escape(b.embed_url(lang, n), quote=True) in how and 'src="%s"' % b.embed_url(lang, n, False) in how, (lang, n)
+            assert how.count("<iframe") >= len(names) and "nofollow" not in how and "scixEmbed" in how, lang
+    # 貼り方の頁は日付や数字で毎日変わらない（見通しのある日とない日で同じ）
+    assert b.embed_howto(x, figs(), "ja")[0] == b.embed_howto(d, figs(), "ja")[0]
+    # iframe を許すのは /embed/・/en/embed/ の下だけ
+    vc = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "vercel.json"), encoding="utf-8"))
+    hd = {r["source"]: {h["key"]: h["value"] for h in r["headers"]} for r in vc["headers"] if any(h["key"] in ("X-Frame-Options", "Content-Security-Policy") for h in r["headers"])}
+    allsrc = [s for s, v in hd.items() if "X-Frame-Options" in v]
+    emb_src = [s for s, v in hd.items() if "frame-ancestors" in v.get("Content-Security-Policy", "")]
+    assert len(allsrc) == 1 and "embed/" in allsrc[0] and "(?!" in allsrc[0] and hd[allsrc[0]]["X-Frame-Options"] == "SAMEORIGIN", hd
+    assert len(emb_src) == 1 and "X-Frame-Options" not in hd[emb_src[0]] and hd[emb_src[0]]["Content-Security-Policy"] == "frame-ancestors *", hd
 
 
 def simple_tests(d):

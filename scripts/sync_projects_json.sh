@@ -89,14 +89,16 @@ fi
 
 # 市場ノートの速報（/research/flash・毎日更新・2026-11-23 中島「毎日最新データを落として速報」）。数字は作業域の bin/market_flash.py が
 # 同じ朝に公表データを取り直して state/market_flash/latest.json に書く（旗 state/market_flash_daily_enabled の後ろ）。ここは焼いて出すだけ。
+# 同じ回に、他のサイトに貼る図の頁（/embed/flash/・/en/embed/flash/）と貼り方の頁（/research/embed）も焼き直して出す（2026-12-04）。
 # 入力が無い・前の版より古い・公開してはいけない語がある＝build_flash.py が何も書かずに rc 2（頁は前の日の版のまま＝日付も前のまま）。止まっても案件の同期は続ける。
 if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] \
-   && git diff --quiet -- sitemap.xml research/flash en/research/flash && git diff --cached --quiet && [ -z "$(git ls-files -o --exclude-standard research/flash en/research/flash)" ]; then
+   && git diff --quiet -- sitemap.xml research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed && git diff --cached --quiet \
+   && [ -z "$(git ls-files -o --exclude-standard research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed)" ]; then
   python3 scripts/build_flash.py; RC=$?
   if [ "$RC" != "0" ]; then
     log "NG 速報を焼けなかった（rc=$RC）。/research/flash は前の版のまま"
-  elif ! git diff --quiet -- sitemap.xml research/flash en/research/flash || [ -n "$(git ls-files -o --exclude-standard research/flash en/research/flash)" ]; then
-    git add research/flash en/research/flash sitemap.xml \
+  elif ! git diff --quiet -- sitemap.xml research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed || [ -n "$(git ls-files -o --exclude-standard research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed)" ]; then
+    git add research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed sitemap.xml \
       && git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" \
            commit -q -m "chore(report): 市場ノートの速報を更新（scripts/build_flash.py による自動発行）" \
       && git push -q origin main && log "OK 速報を /research/flash に公開した" \
