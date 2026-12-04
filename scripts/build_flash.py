@@ -4022,9 +4022,9 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
         desc = ("Japan's latest EPRX balancing and JEPX wholesale figures, re-fetched every morning: daily charts from the 1st of the month in the same format as the "
                 "monthly issue, plus tables for the month so far, the latest day and last month.")
         if sv and (modified or "") >= HEAD_V2_FROM:
-            title = "Japan Balancing Market Outlook by Area and Daily EPRX/JEPX Figures | ScienceX"
-            desc = ("Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and the next 1–4 weeks (only where past ranges held), plus daily EPRX "
-                    "and JEPX figures re-fetched every morning. Sources and CSV included.")
+            title = "Japan Balancing Market Outlook by Area, Daily EPRX/JEPX | ScienceX"
+            desc = ("Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and 1–4 weeks ahead, plus daily EPRX "
+                    "and JEPX figures. Sources and CSV.")
         crumbs = bmd.nav_crumbs([("Home", "/en"), ("Market Notes", "/en/research"), ("Daily Outlook", PATH_EN)])
         label, name = "Updated every morning (outlook)", NAME_EN
         one = ("The latest figures for Japan's balancing market (by area) and wholesale electricity market, with the outlook for tomorrow and the next 7 days, rebuilt from published data every morning. The balancing market is where grid companies buy “standby” from power plants and batteries; the wholesale electricity market is where electricity itself is bought and sold." if sv else
@@ -4447,9 +4447,9 @@ def embed_howto(d, figs, lang):
         footer = bmd.FOOTER
         sect_lab = "図の埋め込み"
     else:
-        title = "Put ScienceX Market Notes Charts on Your Site | Free, Updated Every Morning"
-        desc = ("Embed ScienceX's Daily Outlook charts (Japan's balancing market by area, and JEPX wholesale electricity) on your own site or blog for free. "
-                "They update automatically every morning from published data. Code and live samples included.")
+        title = "Put ScienceX Market Charts on Your Site | Free, Updated Every Morning"
+        desc = ("Embed ScienceX's Daily Outlook charts (Japan's balancing market by area and JEPX wholesale prices) on your site for free. "
+                "Updated each morning.")
         name, label, h1 = "Put the charts on your site", "Free, and updated automatically every morning", "Put our market charts on your own site"
         one = ("Put charts of Japan's balancing market by area and the JEPX wholesale electricity market on your own site, blog or intranet page with one line of code. "
                "No sign-up and no application. The charts rebuild themselves every morning from published data, so there is nothing to maintain after you paste them.")
