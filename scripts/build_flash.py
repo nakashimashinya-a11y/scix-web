@@ -3650,7 +3650,7 @@ def sec_jepx(d, lang, F, data, j_note, csvl, mk_j):
     return "\n".join(x for x in p if x)
 
 
-# ---- 足りない時の電気の値段（不足インバランス）と、融通の指示（作業域の bin/market_flash.py の旗 market_flash_six_enabled の後ろ。入力に鍵が無ければ頁は前と同じ）
+# ---- 足りない時の電気の値段（不足インバランス）と、融通の指示（データ側の設定で入る段。入力に鍵が無ければ頁は前と同じ）
 IMB_BINS = [(30, "#EEF1F6", INK, "〜30", "under 30"), (50, "#C9D6EA", INK, "30〜50", "30–50"), (80, "#8FA9CF", INK, "50〜80", "50–80"),
             (150, "#3A6EA5", "#FFFFFF", "80〜150", "80–150"), (1e9, "#C49A3C", "#FFFFFF", "150以上", "150 or more")]   # (上の境・色・字の色・日本語・英語)  円/kWh
 IC_REASON_EN = {"供給力不足": "shortage of supply capacity", "電源トラブル": "power plant trouble", "風力発電の出力減少": "lower wind output", "太陽光発電の出力減少": "lower solar output",
@@ -3723,6 +3723,31 @@ def svg_imbalance(im, lang):
     return svg_wrap(W, H, "不足インバランス料金の、日ごとの最高値（管区ごと）" if J else "Shortfall imbalance price: daily high by area", out)
 
 
+def _n100_groups(sm):
+    """100円/kWh以上になった日の数を、管区ごとに（多い順・同じ日数の管区は決まった順でまとめる）。0の管区は出さない。"""
+    by = {}
+    for a in AREAS9:
+        v = sm.get(a)
+        n = v.get("days_ge_100", 0) if isinstance(v, dict) else 0
+        if isinstance(n, (int, float)) and n > 0:
+            by.setdefault(int(n), []).append(a)
+    return sorted(by.items(), key=lambda kv: -kv[0])
+
+
+def _n100_ja(sm):
+    g = _n100_groups(sm)
+    if not g:
+        return "ありませんでした"
+    return "、".join(("%s %d日" % ("・".join(a), n)) if len(a) == 1 else ("%s 各%d日" % ("・".join(a), n)) for n, a in g)
+
+
+def _n100_en(sm):
+    g = _n100_groups(sm)
+    if not g:
+        return "none"
+    return "; ".join(("%s %d day%s" % (", ".join(AREA_EN[x] for x in a), n, "" if n == 1 else "s")) + ("" if len(a) == 1 else " each") for n, a in g)
+
+
 def imbalance_block(d, lang):
     """節の1つ: 足りない時の電気の値段（不足インバランス）。取れなかった日は、その旨の1文だけ（頁は止めない）。入力に鍵が無ければ ""（頁は前と同じ）。"""
     J = lang == "ja"
@@ -3745,11 +3770,10 @@ def imbalance_block(d, lang):
     if top[0] is not None:
         a, at = top[1], top[2]
         ad, tm = (at.split(" ") + [""])[:2]
-        n100 = sum(v.get("days_ge_100", 0) for v in sm.values() if isinstance(v, dict))
-        t.append("<p>%s</p>" % esc(("%sから%sまでの中で、いちばん高かったのは%sの%s円/kWh（%s %sからの30分）です。日ごとの最高値が100円/kWh以上になった日は、全管区の合計で%d日分です。" %
-                                   (md_ja(days[0]), md_ja(days[-1]), a, _r(top[0], 1), md_ja(ad), tm, n100)) if J else
-                                  ("From %s to %s, the highest price was %s yen/kWh in %s (the 30 minutes from %s on %s). Days when the daily high reached 100 yen/kWh or more total %d across all areas." %
-                                   (md_en(days[0]), md_en(days[-1]), _r(top[0], 1), AREA_EN[a], tm, md_en(ad), n100))))
+        t.append("<p>%s</p>" % esc(("%sから%sまでの中で、いちばん高かったのは%sの%s円/kWh（%s %sからの30分）です。日ごとの最高値が100円/kWh以上になった日は、%sです。" %
+                                   (md_ja(days[0]), md_ja(days[-1]), a, _r(top[0], 1), md_ja(ad), tm, _n100_ja(sm))) if J else
+                                  ("From %s to %s, the highest price was %s yen/kWh in %s (the 30 minutes from %s on %s). Days when the daily high reached 100 yen/kWh or more: %s." %
+                                   (md_en(days[0]), md_en(days[-1]), _r(top[0], 1), AREA_EN[a], tm, md_en(ad), _n100_en(sm)))))
     leg = alg([(b[1], ("%s円" % b[3]) if J else "%s yen" % b[4]) for b in IMB_BINS])
     pub = im.get("published_at")
     note = ""
@@ -3888,7 +3912,7 @@ def sec_schedule(d, lang, L, data):
         q += materials(d, L, lang, seat=False)[0]
     except Exception as ex:  # noqa: BLE001
         print("注: 見通しの材料の段を作れなかった＝年表だけで焼く: %s" % str(ex)[:150])
-    for blk in (imbalance_block, interchange_block):    # 足りない時の電気の値段・融通の指示（入力に鍵がある日だけ＝作業域の旗の後ろ。1つ作れなくても、ほかと頁は出る）
+    for blk in (imbalance_block, interchange_block):    # 足りない時の電気の値段・融通の指示（入力に鍵がある日だけ＝データ側の設定で入る段。1つ作れなくても、ほかと頁は出る）
         try:
             h = blk(d, lang)
             if h and clean_ok(h):
