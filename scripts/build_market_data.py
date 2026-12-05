@@ -113,7 +113,8 @@ def stats(ps, today):
         "status": Counter(p.get("status") or "確認中" for p in ps),
         "live": sum(1 for p in ps if p.get("live")),
         "ym_known": len(ym), "half": half,
-        "lead": lead, "lead_median": (lead[len(lead) // 2] if lead else None), "bands": bands,
+        # 中央値は表（管内ごと・取得の形別・電圧別）と同じ決め方＝_med（偶数個なら真ん中2つの平均）。頁に出すときは _g を通す（16.5・16 の形）
+        "lead": lead, "lead_median": (_med(lead) if lead else None), "bands": bands,
         "basis": Counter(p.get("leadBasis") or "unspecified" for p in ps if isinstance(p.get("leadMonths"), (int, float))),
         "undecided": sum(1 for p in ps if not p.get("live") and not (p.get("codYm") and p["codYm"] >= today_ym)),
         "lead_only": sum(1 for p in ps if not p.get("live") and not (p.get("codYm") and p["codYm"] >= today_ym)
@@ -1299,7 +1300,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
   <p class="md-lead">運転開始の予定が決まっている案件は年度の上期・下期で、決まっていない案件は接続検討回答書に書かれた「連系までにかかる月数」で数えました。予定が決まっているのは{s['ym_known']}件、予定は決まっていないが月数が分かるのは{s['lead_only']}件、時期を確認中が{s['undecided'] - len([1 for p in ps if not p.get('live') and not (p.get('codYm') and p['codYm'] >= today.strftime('%Y-%m')) and isinstance(p.get('leadMonths'), (int, float))])}件です。回答書に月数が書かれているのは、予定の決まっている件も合わせて{len(s['lead'])}件で、「回答書の工期」の図はこの{len(s['lead'])}件を数えています。月数は回答書の記載のままで、起点（工事費負担金の入金からなど）が書かれているのは{len(s['lead']) - s['basis'].get('unspecified', 0)}件です。</p>
   <div class="md-grid">
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">運転開始の予定（年度・半期）</h3>{bar_rows(half_pairs, s['ym_known'])}</div>
-    <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">回答書の工期（連系までの月数）{f'　中央値 {s["lead_median"]}か月' if s['lead_median'] else ''}</h3>{bar_rows(band_pairs, len(s['lead']))}
+    <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">回答書の工期（連系までの月数）{f'　中央値 {_g(s["lead_median"])}か月' if s['lead_median'] else ''}</h3>{bar_rows(band_pairs, len(s['lead']))}
       <h3 style="font-size:.95rem;color:var(--navy);margin:14px 0 6px">月数の起点</h3>{bar_rows(basis_pairs, len(s['lead']))}</div>
   </div>
 </div></section>
@@ -1373,7 +1374,7 @@ def render_area(ps_all, area, slug, operator, today, generated):
   <div class="md-grid">
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">都道府県</h3>{bar_rows(pref_pairs, n)}</div>
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">運転開始の予定（年度・半期）</h3>{bar_rows(half_pairs, s['ym_known'])}
-      <h3 style="font-size:.95rem;color:var(--navy);margin:14px 0 6px">回答書の工期（連系までの月数）{f'　中央値 {s["lead_median"]}か月' if s['lead_median'] else ''}</h3>{bar_rows(band_pairs, len(s['lead']))}</div>
+      <h3 style="font-size:.95rem;color:var(--navy);margin:14px 0 6px">回答書の工期（連系までの月数）{f'　中央値 {_g(s["lead_median"])}か月' if s['lead_median'] else ''}</h3>{bar_rows(band_pairs, len(s['lead']))}</div>
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">進み具合</h3>{bar_rows(s['status'].most_common(), n)}
       <h3 style="font-size:.95rem;color:var(--navy);margin:14px 0 6px">取得の形</h3>{bar_rows(s['scheme'].most_common(), n)}</div>
   </div>
@@ -1806,7 +1807,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
   <p class="md-lead">Projects with a planned operation date are counted by Japanese fiscal half-year (the fiscal year starts in April); the others by the months to connection stated in the grid connection study answer. {s['ym_known']} projects have a planned date, {s['lead_only']} have no planned date but a stated number of months, and {undated} are under review. In all, {len(s['lead'])} projects (including some with a planned date) have a stated number of months; the &ldquo;Months to connection&rdquo; chart counts these {len(s['lead'])}.</p>
   <div class="md-grid">
     <div>{H3}Planned operation (fiscal half-year)</h3>{bar_rows(half_pairs, s['ym_known'], lang="en")}</div>
-    <div>{H3}Months to connection in the answer{f" &middot; median {s['lead_median']} months" if s['lead_median'] else ""}</h3>{bar_rows(band_pairs, len(s['lead']), lang="en")}
+    <div>{H3}Months to connection in the answer{f" &middot; median {_g(s['lead_median'])} months" if s['lead_median'] else ""}</h3>{bar_rows(band_pairs, len(s['lead']), lang="en")}
       {H3B}Start point of the months</h3>{bar_rows(basis_pairs, len(s['lead']), lang="en")}</div>
   </div>
 </div></section>
@@ -2020,7 +2021,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
     scheme_pairs = [(_zh_label("scheme", k), v) for k, v in s["scheme"].most_common()]
     status_pairs = [(_zh_label("status", k), v) for k, v in s["status"].most_common()]
     undated = s["undecided"] - sum(1 for p in ps if not p.get("live") and not (p.get("codYm") and p["codYm"] >= today.strftime("%Y-%m")) and _num(p.get("leadMonths")))
-    median = f"　中位数 {s['lead_median']}个月" if s["lead_median"] else ""
+    median = f"　中位数 {_g(s['lead_median'])}个月" if s["lead_median"] else ""
     body = f"""{nav_crumbs([("首页", "/zh"), ("市场数据", path)])}
 <section class="hero"><div class="container">
   <div class="section-label">每天更新 · ScienceX 挂牌项目</div>

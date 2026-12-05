@@ -48,6 +48,43 @@ def rules():
     ok("四国" not in html, "まとめた区分の名前が頁に出ている")
 
 
+def median_rules():
+    """連系までの月数の全体の中央値（「回答書の工期」の見出し）が、管内ごとの表の計の行と同じ決め方・同じ字の形か。
+    作り物の月数だけで見る（0個・1個・奇数個・偶数個）。偶数個は真ん中2つの平均（上の真ん中の値を取らない）。"""
+    import re
+    import build_market_data as B
+    day = datetime.date(2026, 11, 25)
+
+    def mk(ms):
+        return ([{"area": "九州", "voltage": "高圧", "mw": 2.0, "scheme": "権利譲渡", "leadMonths": m} for m in ms]
+                or [{"area": "九州", "voltage": "高圧", "mw": 2.0, "scheme": "権利譲渡"}])
+    cases = (([], None, None),                          # 0個: 中央値なし（見出しに中央値を出さない）
+             ([7], 7, "7"),                             # 1個: その値
+             ([30, 3, 9], 9, "9"),                      # 奇数個: 真ん中の値（並びは問わない）
+             ([3, 9, 12, 30], 10.5, "10.5"),            # 偶数個: 真ん中2つの平均
+             ([6, 8, 10, 12, 20, 30], 11, "11"),        # 偶数個で平均が整数: 「11.0」と出さない
+             ([6, 8, 10, 13, 20, 30], 11.5, "11.5"),    # 偶数個: 上の真ん中（13）を取らない
+             ([5, 6, 8, 10, 13, 20, 30], 10, "10"))
+    heads = (("ja", B.render_market, r"回答書の工期（連系までの月数）([^<]*)</h3>", "\u3000中央値 %sか月", "%sか月"),
+             ("en", B.render_en_market, r"Months to connection in the answer([^<]*)</h3>", " &middot; median %s months", "%s months"),
+             ("zh", B.render_zh_market, r"答复书所载并网所需月数([^<]*)</h3>", "\u3000中位数 %s个月", None))
+    for ms, want, shown in cases:
+        ps = mk(ms)
+        s = B.stats(ps, day)
+        ok(s["lead_median"] == want and len(s["lead"]) == len(ms), f"月数{len(ms)}個の中央値が {s['lead_median']}（{want} のはず）")
+        tbl = M.project_stats(ps, day)["area_months"]["all_med"]
+        if len(ms) >= M.MIN_GROUP:
+            ok(tbl == s["lead_median"], f"月数{len(ms)}個: 見出しの中央値 {s['lead_median']} が表の計 {tbl} と合わない")
+        for lang, render, pat, head_fmt, cell_fmt in heads:
+            html = render(ps, day, "2026-11-25")
+            m = re.search(pat, html)
+            ok(bool(m) and m.group(1) == ("" if shown is None else head_fmt % shown),
+               f"{lang}・月数{len(ms)}個: 見出しの中央値の字が「{m.group(1) if m else '見出しなし'}」（{shown} のはず）")
+            if cell_fmt and len(ms) >= M.MIN_GROUP:      # 表（管内ごと）の計の行の中央値のマスと同じ字か
+                ok(f'<td class="n">{len(ms)}{"件" if lang == "ja" else ""}</td><td class="n">{cell_fmt % shown}</td></tr>' in html,
+                   f"{lang}・月数{len(ms)}個: 表の計の行の中央値が {shown} でない")
+
+
 SCHEME = {"権利渡し": "権利譲渡", "完成渡し": "完成渡し"}
 
 
@@ -82,6 +119,7 @@ def _t(cx):
 def main():
     live = "--live" in sys.argv
     rules()
+    median_rules()
     cs = M.load_cards()
     ok(cs is not None, f"控え {M.CARDS_JSON} が無い")
     with open(os.path.join(ROOT, "projects.json"), encoding="utf-8") as f:
@@ -105,6 +143,7 @@ def main():
     gs = B.stats(ps, today)
     mc = M.project_stats(ps, today)["area_months"]
     ok(sum(mc["rtot"].values()) == len(gs["lead"]), "管内ごとの月数の計が、全体の段の件数と合わない")
+    ok(mc["all_med"] is None or mc["all_med"] == gs["lead_median"], "管内ごとの月数の表の計の中央値が、全体の段（回答書の工期）の見出しの中央値と合わない")
     for band, n in gs["bands"].items():
         ok(sum(mc["t"].get((r, band), 0) for r in mc["rows"]) == n, f"管内ごとの月数の「{band}」の計が、全体の段と合わない")
     ok(all(mc["med"][r] is None for r in mc["rows"] if mc["rtot"][r] < M.MIN_GROUP), "5件未満の行に中央値が出ている")
