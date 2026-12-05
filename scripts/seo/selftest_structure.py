@@ -252,9 +252,9 @@ def nav_swap(s):
     """上の帯の「ナレッジ」の引き出し（日本語）の中で /qa と /glossary の順を入れ替える（ナビ定義＝GROUP_PAGES 〜 var nav = […]; の変更）。
     下の帯の列（COLS）はナビ定義の外なので、ここで触らない（触ると「ナビ以外の変更」として止まるのが正しい）。"""
     a = "      ['/qa',        '入門Q&amp;A（24問）'],\n"
-    b = "      ['/glossary',  '用語集']\n"
+    b = "      ['/glossary',  '用語集'],\n"   # 2026-12-06 から後ろに蓄電池関連の会社・団体の1本が続く（両方とも行末は「,」）
     assert a + b in s, "header.js のナビ定義が想定と違う（selftest を直す）"
-    return s.replace(a + b, b.rstrip("\n") + ",\n" + a.rstrip(",\n") + "\n", 1)
+    return s.replace(a + b, b + a, 1)
 
 
 def main() -> int:
