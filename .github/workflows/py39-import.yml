@@ -51,3 +51,5 @@ jobs:
         run: python3 scripts/build_projects_json.py --selftest
       - name: 市場データに足した集計の段（小さい区分のまとめ・控えと頁の一致。ネットは使わない）
         run: python3 scripts/selftest_market_more.py
+      - name: 報道資料室のプレスリリース1本ごとの頁（取り出し・載せない物の検査・構造化データ・頁と sitemap の一致。ネットは使わない）
+        run: python3 scripts/selftest_newsroom.py
