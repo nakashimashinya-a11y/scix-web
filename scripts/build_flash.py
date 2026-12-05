@@ -3650,6 +3650,226 @@ def sec_jepx(d, lang, F, data, j_note, csvl, mk_j):
     return "\n".join(x for x in p if x)
 
 
+# ---- 足りない時の電気の値段（不足インバランス）と、融通の指示（データ側の設定で入る段。入力に鍵が無ければ頁は前と同じ）
+IMB_BINS = [(30, "#EEF1F6", INK, "〜30", "under 30"), (50, "#C9D6EA", INK, "30〜50", "30–50"), (80, "#8FA9CF", INK, "50〜80", "50–80"),
+            (150, "#3A6EA5", "#FFFFFF", "80〜150", "80–150"), (1e9, "#C49A3C", "#FFFFFF", "150以上", "150 or more")]   # (上の境・色・字の色・日本語・英語)  円/kWh
+IC_REASON_EN = {"供給力不足": "shortage of supply capacity", "電源トラブル": "power plant trouble", "風力発電の出力減少": "lower wind output", "太陽光発電の出力減少": "lower solar output",
+                "需要増加": "higher demand"}
+
+
+def imb_bin(v):
+    for b in IMB_BINS:
+        if v < b[0]:
+            return b
+    return IMB_BINS[-1]
+
+
+def ic_reason(r, lang):
+    """要因は広域機関の公表の言葉のまま。英語の頁には、よく出る言い回しだけ英語を添える（訳せない物は日本語のまま）。"""
+    r = r if isinstance(r, str) else ""
+    if lang == "ja" or not r:
+        return r or "（記載なし）"
+    if r in IC_REASON_EN:
+        return IC_REASON_EN[r]
+    if r.startswith("天候状況変化に伴う"):
+        parts = re.split(r"、|および", r[len("天候状況変化に伴う"):])
+        got = [IC_REASON_EN.get(x) or IC_REASON_EN.get(x + "の出力減少") for x in parts if x]
+        if got and all(got):
+            return "weather change: " + " and ".join(got)
+    return r + " (as published, in Japanese)"
+
+
+def month_days(ym):
+    y, m = int(ym[:4]), int(ym[5:])
+    return (datetime.date(y + (m == 12), m % 12 + 1, 1) - datetime.date(y, m, 1)).days
+
+
+def svg_imbalance(im, lang):
+    """管区ごと・日ごとの、不足インバランス料金の最高値（円/kWh）。横＝当月の1日〜月末（固定）・縦＝北海道〜九州の決まった順・色の濃さ＝値段。"""
+    J = lang == "ja"
+    ym = im["ym"]
+    dim = month_days(ym)
+    W, L, R, T, RH, B = 470, 40, 4, 8, 16, 26
+    cw = (W - L - R) / float(dim)
+    H = T + RH * len(AREAS9) + B
+    got = {}
+    for a in AREAS9:
+        for x in (im.get("daily_max") or {}).get(a) or []:
+            if is_day(x.get("date")) and num_ok(x.get("max")) and x["date"][:7] == ym:
+                got[(a, int(x["date"][8:]))] = x
+    if not got:
+        return ""
+    out = []
+    for i, a in enumerate(AREAS9):
+        y = T + RH * i
+        gp = ['<g data-area="%s">' % AREA_SLUG[a], st(L - 4, y + RH * 0.5 + 3.3, SHORT_JA[a] if J else SHORT_EN[a], 9, INK, "end"),
+              '<g stroke="#fff" stroke-width="0.8" font-size="6.4" fill="%s" text-anchor="middle" pointer-events="none">' % INK]    # 枠線と字の決まりは行の組に1回（頁を軽く）
+        for dd in range(1, dim + 1):
+            x0 = L + cw * (dd - 1)
+            g = got.get((a, dd))
+            if not g:
+                gp.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#F7F8FA" stroke="none"/>' % (x0, y, cw, RH))
+                continue
+            b = imb_bin(g["max"])
+            iso = "%s-%02d" % (ym, dd)
+            tip = ("%s %s %s円（%s）" % (a, smd(iso, lang), _r(g["max"], 2), g.get("slot_time") or "—")) if J else "%s %s: %s yen (%s)" % (SHORT_EN[a], smd(iso, lang), _r(g["max"], 2), g.get("slot_time") or "—")
+            gp.append(tipped('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" stroke="#fff" pointer-events="all"' % (x0, y, cw, RH, b[1]), tip))
+            gp.append('<text x="%.1f" y="%.1f"%s stroke="none">%d</text>' % (x0 + cw / 2, y + RH * 0.5 + 2.3, ' fill="%s"' % b[2] if b[2] != INK else "", round(g["max"])))
+        out.append("".join(gp) + "</g></g>")
+    base = T + RH * len(AREAS9)
+    for t in [1, 5, 10, 15, 20, 25] + ([dim] if dim >= 28 else []):
+        out.append(st(L + cw * (t - 0.5), base + 11, ("%d日" % t) if J else "%d" % t, 8.2, INK, "middle"))
+    out.append(st(L + (W - L - R) / 2.0, base + 22, ("%d年%d月の日" % (int(ym[:4]), int(ym[5:]))) if J else "Day of %s %s" % (MONTHS_EN[int(ym[5:]) - 1], ym[:4]), 8, MUTE, "middle"))
+    return svg_wrap(W, H, "不足インバランス料金の、日ごとの最高値（管区ごと）" if J else "Shortfall imbalance price: daily high by area", out)
+
+
+def _n100_groups(sm):
+    """100円/kWh以上になった日の数を、管区ごとに（多い順・同じ日数の管区は決まった順でまとめる）。0の管区は出さない。"""
+    by = {}
+    for a in AREAS9:
+        v = sm.get(a)
+        n = v.get("days_ge_100", 0) if isinstance(v, dict) else 0
+        if isinstance(n, (int, float)) and n > 0:
+            by.setdefault(int(n), []).append(a)
+    return sorted(by.items(), key=lambda kv: -kv[0])
+
+
+def _n100_ja(sm):
+    g = _n100_groups(sm)
+    if not g:
+        return "ありませんでした"
+    return "、".join(("%s %d日" % ("・".join(a), n)) if len(a) == 1 else ("%s 各%d日" % ("・".join(a), n)) for n, a in g)
+
+
+def _n100_en(sm):
+    g = _n100_groups(sm)
+    if not g:
+        return "none"
+    return "; ".join(("%s %d day%s" % (", ".join(AREA_EN[x] for x in a), n, "" if n == 1 else "s")) + ("" if len(a) == 1 else " each") for n, a in g)
+
+
+def imbalance_block(d, lang):
+    """節の1つ: 足りない時の電気の値段（不足インバランス）。取れなかった日は、その旨の1文だけ（頁は止めない）。入力に鍵が無ければ ""（頁は前と同じ）。"""
+    J = lang == "ja"
+    im = d.get("imbalance")
+    if not isinstance(im, dict):
+        return ""
+    title = "足りない時の電気の値段（不足インバランス料金・今月1日からの日ごとの最高値）" if J else "Price when electricity falls short (shortfall imbalance price): daily high since the 1st"
+    if not (im.get("ok") and is_day(str(im.get("days", [""])[-1] if im.get("days") else ""))):
+        return "<h3>%s</h3><p class=\"md-note\">%s</p>" % (esc(title), esc("きょうは取れませんでした。取れた日に、この段を出します。" if J else "Could not be fetched today. This section appears again on the next day it is fetched."))
+    fig = svg_imbalance(im, lang)
+    if not fig:
+        return "<h3>%s</h3><p class=\"md-note\">%s</p>" % (esc(title), esc("きょうは取れませんでした。取れた日に、この段を出します。" if J else "Could not be fetched today. This section appears again on the next day it is fetched."))
+    sm = im.get("summary") or {}
+    top = max([(v["month_max"], a, v["month_max_at"]) for a, v in sm.items() if isinstance(v, dict) and num_ok(v.get("month_max"))] or [(None, None, None)])
+    days = im["days"]
+    t = ["<p>%s</p>" % esc(("インバランス料金は、事前に届けた電気の量と、実際の量がずれた分を、送配電会社が精算する時の値段です。電気が足りなかった側が払う値段が「不足インバランス料金」で、管区ごとに30分ごとに決まります。"
+                           "図は、その日の30分ごとの値段のうち、いちばん高かった値（円/kWh）です。" if J else
+                           "Imbalance prices are what the grid company charges to settle the gap between the amount of electricity a company reported in advance and the amount actually used or supplied. The price paid by the side that fell short is the shortfall imbalance price, set for each area every 30 minutes. "
+                           "Each cell is the highest of the day's 30-minute prices (yen/kWh)."))]
+    if top[0] is not None:
+        a, at = top[1], top[2]
+        ad, tm = (at.split(" ") + [""])[:2]
+        t.append("<p>%s</p>" % esc(("%sから%sまでの中で、いちばん高かったのは%sの%s円/kWh（%s %sからの30分）です。日ごとの最高値が100円/kWh以上になった日は、%sです。" %
+                                   (md_ja(days[0]), md_ja(days[-1]), a, _r(top[0], 1), md_ja(ad), tm, _n100_ja(sm))) if J else
+                                  ("From %s to %s, the highest price was %s yen/kWh in %s (the 30 minutes from %s on %s). Days when the daily high reached 100 yen/kWh or more: %s." %
+                                   (md_en(days[0]), md_en(days[-1]), _r(top[0], 1), AREA_EN[a], tm, md_en(ad), _n100_en(sm)))))
+    leg = alg([(b[1], ("%s円" % b[3]) if J else "%s yen" % b[4]) for b in IMB_BINS])
+    pub = im.get("published_at")
+    note = ""
+    if isinstance(pub, str) and re.match(r"^\d{4}-\d{2}-\d{2}", pub):
+        note = at_note("インバランス料金情報公表ウェブサイト", "Imbalance price publication site", pub.replace(" ", "T"), lang)
+    srcn = '<p class="md-note">%s<a href="%s" rel="noopener">%s</a>%s</p>' % (
+        "出典: " if J else "Source: ", esc(im.get("source_url") or "https://www.imbalanceprices-cs.jp/"),
+        esc("インバランス料金情報公表ウェブサイト（一般送配電事業者）" if J else "Imbalance price information site (general transmission and distribution operators)"),
+        "。当社集計。きょうの分は外しています。" if J else ". Aggregated by ScienceX. Today's partial day is left out.")
+    return '<h3>%s</h3><div class="fl-mg fl-hl">%s%s</div>%s%s%s' % (esc(title), fig, leg, "".join(t), note, srcn)
+
+
+def svg_interchange(ic, lang):
+    """融通の指示の記録: 横＝当月の1日〜月末・縦＝受けた管区（北海道〜九州の決まった順）・円の大きさ＝その日その管区で最大の量・金色＝「供給力不足」。"""
+    J = lang == "ja"
+    ym = ic["ym"]
+    dim = month_days(ym)
+    W, L, R, T, RH, B = 470, 40, 6, 8, 18, 26
+    cw = (W - L - R) / float(dim)
+    H = T + RH * len(AREAS9) + B
+    cells = {}
+    for e in ic.get("events") or []:
+        if e.get("to_area") in AREA_SLUG and is_day(e.get("date")) and e["date"][:7] == ym and num_ok(e.get("max_kw")):
+            c = cells.setdefault((e["to_area"], int(e["date"][8:])), {"n": 0, "kw": 0, "short": False})
+            c["n"] += 1
+            c["kw"] = max(c["kw"], e["max_kw"])
+            c["short"] = c["short"] or e.get("reason") == "供給力不足"
+    if not cells:
+        return ""
+    out = []
+    for i, a in enumerate(AREAS9):
+        y = T + RH * i
+        out.append('<g data-area="%s"><line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#E6E8EC" stroke-width="0.7"/>%s' % (
+            AREA_SLUG[a], L, W - R, y + RH / 2.0, y + RH / 2.0, st(L - 4, y + RH * 0.5 + 3.3, SHORT_JA[a] if J else SHORT_EN[a], 9, INK, "end")))
+        for dd in range(1, dim + 1):
+            c = cells.get((a, dd))
+            if not c:
+                continue
+            iso = "%s-%02d" % (ym, dd)
+            r = min(8.0, 3.0 + math.sqrt(c["kw"] / 10000.0) * 1.7)
+            tip = ("%s %s 融通の指示 %d件・最大 %sMW" % (a, smd(iso, lang), c["n"], "%g" % round(c["kw"] / 1000.0, 1))) if J else "%s, %s: %d instruction(s), up to %s MW" % (AREA_EN[a], smd(iso, lang), c["n"], "%g" % round(c["kw"] / 1000.0, 1))
+            out.append(tipped('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" fill-opacity="0.85" stroke="#fff" stroke-width="1"' % (L + cw * (dd - 0.5), y + RH / 2.0, r, "#C49A3C" if c["short"] else "#1B2A4A"), tip))
+        out.append("</g>")
+    base = T + RH * len(AREAS9)
+    for t in [1, 5, 10, 15, 20, 25] + ([dim] if dim >= 28 else []):
+        out.append(st(L + cw * (t - 0.5), base + 11, ("%d日" % t) if J else "%d" % t, 8.2, INK, "middle"))
+    out.append(st(L + (W - L - R) / 2.0, base + 22, ("%d年%d月の日（受けた管区の行に、指示のあった日を丸で示す）" % (int(ym[:4]), int(ym[5:]))) if J else
+                  "Day of %s %s (a circle marks a day with an instruction to the area in that row)" % (MONTHS_EN[int(ym[5:]) - 1], ym[:4]), 8, MUTE, "middle"))
+    return svg_wrap(W, H, "融通の指示のあった日（受けた管区ごと）" if J else "Days with interchange instructions, by receiving area", out)
+
+
+def interchange_block(d, lang):
+    """節の1つ: 電気が足りなくなりかけた時（融通の指示）。取れなかった日は、その旨の1文だけ。入力に鍵が無ければ ""。"""
+    J = lang == "ja"
+    ic = d.get("interchange")
+    if not isinstance(ic, dict):
+        return ""
+    title = "電気が足りなくなりかけた時（融通の指示・今月1日から）" if J else "When electricity ran close to short (interchange instructions since the 1st)"
+    if not ic.get("ok"):
+        return "<h3>%s</h3><p class=\"md-note\">%s</p>" % (esc(title), esc("きょうは取れませんでした。取れた日に、この段を出します。" if J else "Could not be fetched today. This section appears again on the next day it is fetched."))
+    ev = [e for e in ic.get("events") or [] if is_day(e.get("date")) and e.get("to_area") in AREA_SLUG and num_ok(e.get("max_kw"))]
+    t = ["<p>%s</p>" % esc("融通の指示は、電気が足りなくなりそうな管区へ、ほかの管区から電気を送るよう、電力広域的運営推進機関が送配電会社に出す指示です。要因は、広域機関が公表した言葉のままです。" if J else
+                           "An interchange instruction is issued by the Organization for Cross-regional Coordination of Transmission Operators (OCCTO) to the grid companies: send electricity from other areas to an area that is about to run short. Causes are as OCCTO published them.")]
+    fig = ""
+    if not ev:
+        t.append("<p>%s</p>" % esc("今月は、きのうまでに、融通の指示の記録はありません。" if J else "No interchange instruction has been recorded this month through yesterday."))
+    else:
+        fig = svg_interchange(ic, lang)
+        shown = ev[-12:]
+        li = []
+        for e in shown:
+            fr = ("・" if J else ", ").join((x if J else AREA_EN.get(x, x)) for x in (e.get("from_area") or [])) or ("（記載なし）" if J else "n/a")
+            span = "%s〜%s" % (e.get("start") or "", e.get("end") or "") if J else "%s–%s" % (e.get("start") or "", e.get("end") or "")
+            mw_ = ("%g" % round(e["max_kw"] / 1000.0, 1))
+            if J:
+                li.append("<li>%s %s　%sが、%sから受けた（最大%sMW）。要因: %s</li>" % (esc(md_ja(e["date"])), esc(span), esc(e["to_area"]), esc(fr), esc(mw_), esc(ic_reason(e.get("reason"), lang))))
+            else:
+                li.append("<li>%s %s: %s received from %s (up to %s MW). Cause: %s</li>" % (esc(md_en(e["date"])), esc(span), esc(AREA_EN[e["to_area"]]), esc(fr), esc(mw_), esc(ic_reason(e.get("reason"), lang))))
+        by = {}
+        for e in ev:
+            by[e.get("reason") or "（記載なし）"] = by.get(e.get("reason") or "（記載なし）", 0) + 1
+        t.append("<p>%s</p>" % esc(("今月は、きのうまでに%d件（%d日）です。" % (len(ev), len({e["date"] for e in ev}))) if J else "So far this month, through yesterday: %d instruction(s) on %d day(s)." % (len(ev), len({e["date"] for e in ev}))))
+        t.append('<ul class="fl-nw">%s</ul>' % "".join(li))
+        if len(ev) > len(shown):
+            t.append("<p class=\"md-note\">%s</p>" % esc(("新しい%d件だけ並べています。全部は図にあります。" % len(shown)) if J else "Only the latest %d are listed; the chart shows all." % len(shown)))
+    ft = ic.get("fetched_at")
+    note = at_note("広域機関のお知らせ情報", "OCCTO notices", ft, lang) if isinstance(ft, str) else ""
+    srcn = '<p class="md-note">%s<a href="%s" rel="noopener">%s</a>%s</p>' % (
+        "出典: " if J else "Source: ", esc(ic.get("source_url") or "https://www.occto.or.jp/institution/shiji/index.html"),
+        esc("電力広域的運営推進機関（系統情報サービスのお知らせ情報）" if J else "OCCTO (grid information service notices)"), "。当社集計。" if J else ". Aggregated by ScienceX.")
+    if fig:
+        leg = alg([("#C49A3C", "要因が「供給力不足」" if J else "Cause: shortage of supply capacity"), ("#1B2A4A", "ほかの要因" if J else "Other causes"), ("", "円が大きいほど量が多い" if J else "Larger circle = larger volume")])
+        return '<h3>%s</h3><div class="fl-mg fl-hl">%s%s</div>%s%s%s' % (esc(title), fig, leg, "".join(x for x in t if x), note, srcn)
+    return "<h3>%s</h3>%s%s%s" % (esc(title), "".join(t), note, srcn)
+
+
 def sec_schedule(d, lang, L, data):
     """これからの予定と、見通しの材料（#schedule・中に #drivers）: 年表・必要量の表の替わり・発電所の停止・天気と気温・暦・広域予備率・新しい発表と論文。"""
     J = lang == "ja"
@@ -3692,6 +3912,13 @@ def sec_schedule(d, lang, L, data):
         q += materials(d, L, lang, seat=False)[0]
     except Exception as ex:  # noqa: BLE001
         print("注: 見通しの材料の段を作れなかった＝年表だけで焼く: %s" % str(ex)[:150])
+    for blk in (imbalance_block, interchange_block):    # 足りない時の電気の値段・融通の指示（入力に鍵がある日だけ＝データ側の設定で入る段。1つ作れなくても、ほかと頁は出る）
+        try:
+            h = blk(d, lang)
+            if h and clean_ok(h):
+                q.append(h)
+        except Exception as ex:  # noqa: BLE001
+            print("注: %s を作れなかった＝その段だけ抜く: %s" % (blk.__name__, str(ex)[:150]))
     news = [n for n in (o.get("news") or []) if isinstance(n, dict) and n.get("url") and clean_ok(n.get("title_ja"), n.get("title"), n.get("url"), n.get("summary_ja"), n.get("summary_en"))]
     news = [n for n in news if (n.get("title_ja") if J else (n.get("title_en") or n.get("title")))][:4]
     if news:                                            # 新しい発表・論文（直近14日・題と1〜2文の要点・箇条＝表にしない）

@@ -1375,5 +1375,49 @@ def area_why_v2_tests(d):
         assert not b.why_v2(W4), v
 
 
+def six_check():
+    """足りない時の電気の値段（imbalance）と融通の指示（interchange）の段（作業域の旗 market_flash_six_enabled の後ろ＝入力に鍵が無ければ頁は前と同じ）。"""
+    xo = with_simple(make())
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    base = {lang: b.render(xo, lang, "2026-11-24", "2026-11", allf)[0] for lang in ("ja", "en")}
+    assert "不足インバランス" not in base["ja"] and "shortfall imbalance" not in base["en"] and "融通の指示" not in base["ja"], "鍵が無ければ頁は前と同じ"
+    days = ["2026-11-%02d" % i for i in range(1, 25)]
+    dm = {a: [{"date": x, "max": 30.0 + (i % 7) * 10 + (200.0 if (a == "関西" and i == 23) else 0), "slot_time": "15:00"} for i, x in enumerate(days)] for a in b.AREAS9}
+    sm = {a: {"days": 24, "daily_max_mean": 50.0, "month_max": 230.0 if a == "関西" else 90.0, "month_max_at": "2026-11-24 15:00", "days_ge_100": 1, "slots_ge_150": 0} for a in b.AREAS9}
+    ev = [{"date": "2026-11-20", "start": "16:00", "end": "19:30", "end_date": "2026-11-20", "to_area": "東北", "from_area": ["東京"], "max_kw": 400000, "reason": "供給力不足", "issued_at": "2026-11-20T15:00"},
+          {"date": "2026-11-23", "start": "16:30", "end": "18:30", "end_date": "2026-11-23", "to_area": "北海道", "from_area": ["東北", "東京"], "max_kw": 33200, "reason": "天候状況変化に伴う需要増加および風力発電の出力減少", "issued_at": "2026-11-23T15:00"}]
+    x = copy.deepcopy(xo)
+    x["imbalance"] = {"ok": True, "ym": "2026-11", "days": days, "daily_max": dm, "summary": sm, "published_at": "2026-11-25 06:00", "source_url": "https://www.imbalanceprices-cs.jp/"}
+    x["interchange"] = {"ok": True, "ym": "2026-11", "events": ev, "fetched_at": "2026-11-25T07:00:00+09:00", "source_url": "https://www.occto.or.jp/institution/shiji/index.html"}
+    for lang in ("ja", "en"):
+        h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
+        sc = h.split('id="schedule"')[1]
+        assert ("不足インバランス料金" if lang == "ja" else "shortfall imbalance price") in sc and ("融通の指示" if lang == "ja" else "interchange instructions") in sc, lang
+        assert 'data-area="hokkaido"' in sc and "230" in sc, lang
+        assert ("400MW" in sc and "33.2MW" in sc) if lang == "ja" else ("400 MW" in sc and "33.2 MW" in sc), lang                 # 量と最高値は入力のまま（丸めない）
+        assert ("東北が、東京から受けた" if lang == "ja" else "Tohoku received from Tokyo") in sc
+        if lang == "en":
+            assert "weather change: higher demand and lower wind output" in sc and "Hokkaido received from Tohoku, Tokyo" in sc
+        assert not b.safety([h.split("<footer")[0].split("</head>")[1]])
+    # 取れなかった日は、その旨だけ（頁は止めない）
+    x["imbalance"] = {"ok": False, "ym": "2026-11", "why": "URLError: x"}
+    x["interchange"] = {"ok": False, "ym": "2026-11", "why": "ValueError: y"}
+    for lang in ("ja", "en"):
+        h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
+        assert h.count("きょうは取れませんでした" if lang == "ja" else "Could not be fetched today") == 2 and "URLError" not in h, lang
+    # 融通の指示が1件も無い月は、図なしで1文
+    x["imbalance"] = {"ok": True, "ym": "2026-11", "days": days, "daily_max": dm, "summary": sm}
+    x["interchange"] = {"ok": True, "ym": "2026-11", "events": []}
+    h = b.render(x, "ja", "2026-11-24", "2026-11", allf)[0]
+    assert "融通の指示の記録はありません" in h
+    # 形のこわれた入力でも落ちない
+    for bad in ({"ok": True, "ym": "2026-11", "days": days, "daily_max": None}, {"ok": True}, "x", 3):
+        x["imbalance"] = bad
+        x["interchange"] = bad
+        b.render(x, "ja", "2026-11-24", "2026-11", allf)
+        b.render(x, "en", "2026-11-24", "2026-11", allf)
+
+
 if __name__ == "__main__":
     main()
+    six_check()
