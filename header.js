@@ -579,7 +579,8 @@
     SEP,
     ddNav('knowledge', '洞见', '/zh-knowledge', [
       ['/zh-knowledge', '洞见', '', '/knowledge'],
-      ['/zh-qa',        '问答', '', '/qa']
+      ['/zh-qa',        '问答', '', '/qa'],
+      [MKT + '/en/partners', '储能相关企业与机构' + EN_TAG]
     ], 'book'),
     '<a href="/en/research/flash" data-page="/research">' + ic('chart') + '<span>市场研究</span>' + EN_TAG + '</a>',
     '<a href="/zh-company" data-page="/company">' + ic('co') + '<span>公司介绍</span></a>',
@@ -593,7 +594,8 @@
     ddNav('knowledge', 'Knowledge', '/en/knowledge', [
       ['/en/knowledge',          'Knowledge',   '', '/knowledge'],
       ['/en/qa',                 'Q&amp;A',     '', '/qa'],
-      ['/en/market-entry-guide', 'Entry Guide', '', '/market-entry-guide']
+      ['/en/market-entry-guide', 'Entry Guide', '', '/market-entry-guide'],
+      [MKT + '/en/partners',     'Battery storage companies']
     ], 'book'),
     ddNav('research', 'Market Research', '/en/research/flash', [
       ['/en/research/flash', 'Market Notes: Daily Outlook', '', '/research/flash'],
@@ -613,10 +615,12 @@
     ),
     SEP,
     // 2026-11-23: ナレッジの引き出しは3つ（分野の5つは記事の頁のタブにある・そもそも／しくみは下の帯へ）
+    // 2026-12-06 中島「役立つサイトを掲載したら…上のメニューにだしてもいいよね」→「この形で作る」: 4つ目に蓄電所マーケットの「蓄電池関連の会社・団体」（上段の札は足さない＝O16-27）
     ddNav('knowledge', 'ナレッジ', '/knowledge', [
       ['/knowledge', 'すべての記事（毎週更新）', 'scix-dd-all'],
       ['/qa',        '入門Q&amp;A（24問）'],
-      ['/glossary',  '用語集']
+      ['/glossary',  '用語集'],
+      [MKT + '/partners', '蓄電池関連の会社・団体']
     ], 'book'),
     // 市場リサーチ: 札そのものは速報の頁 /research/flash へ（2026-11-29・それまでは月号の入口 /research）。引き出しの中の札は、行き先の h1 と同じ言葉（O16-27）。
     // 2026-11-23 中島「メニュー多いのは良くない。シンプルに。速報で毎日の最新データ。毎月１日の前月最新データがいい。」＝引き出しは速報と月号の2つだけ。
