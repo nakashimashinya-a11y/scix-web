@@ -695,11 +695,24 @@ def movers_tests(d):
                   dict(make_movers(x), outlook=dict(x["outlook"], area={"3-2": {"九州": {"next_dir": nd}}}))):
             h3 = b.render(z, lang, "2026-11-24", "2026-11", allf)[0]
             t3 = sec(h3, "today")
-            want = ("九州の三次調整力②は、%sは休みの日のあとの平日に戻るので、高くなりやすい見通しです（3月14日から、休みの日から平日に替わった日の37回のうち36回、上がりました）。" % b.dw("2026-11-24", lang)) if J else \
-                "Tertiary reserve 2 in Kyushu is likely to be higher on %s, as it returns to a weekday after non-working days (since Mar 14, it rose on 36 of 37 days going from a non-working day to a weekday)." % b.dw("2026-11-24", lang)
-            assert htmllib.unescape(t3.split('<span class="fl-nat">')[1].split("</span>")[0]) == want, htmllib.unescape(t3.split('<span class="fl-nat">')[1].split("</span>")[0])
+            want_nat = ("%sは、休みの日のあとの平日に戻ります。次の所は、前の日より高くなりやすい見通しです（4月1日から、休みの日から平日に替わった日に上がった回数）: 九州の三次調整力②（37回のうち36回）。" % b.dw("2026-11-24", lang)) if J else \
+                "On %s, it returns to a weekday after non-working days. These are likely to be higher than the day before (since Apr 1, how often they rose on days going from a non-working day to a weekday): Tertiary reserve 2 in Kyushu (36 of 37)." % b.dw("2026-11-24", lang)
+            want = ("九州の三次調整力②は、%sは休みの日のあとの平日に戻るので、高くなりやすい見通しです（4月1日から、休みの日から平日に替わった日の37回のうち36回、上がりました）。" % b.dw("2026-11-24", lang)) if J else \
+                "Tertiary reserve 2 in Kyushu is likely to be higher on %s, as it returns to a weekday after non-working days (since Apr 1, it rose on 36 of 37 days going from a non-working day to a weekday)." % b.dw("2026-11-24", lang)
+            assert htmllib.unescape(t3.split('<span class="fl-nat">')[1].split("</span>")[0]) == want_nat, htmllib.unescape(t3.split('<span class="fl-nat">')[1].split("</span>")[0])
             assert want in htmllib.unescape(t3.split('<span class="fl-ao" data-area="kyushu" hidden>')[1].split("</span>")[0])
+            ahd = htmllib.unescape(t3.split('<ul class="fl-ahs">')[1].split("</ul>")[0])
+            assert ("あすの行。" if J else "Tomorrow row.") in ahd and ("37回のうち36回、上がりました" if J else "Rose 36 times") not in ahd, "見通しの段で名指しする日は、1週間の段では日付だけ（同じ話を2回しない）"
             assert htmllib.unescape(t3.split('<span class="fl-ao" data-area="tokyo" hidden>')[1].split("</span>")[0]) == b.lead_text(z, z["outlook"]["long"], lang, "東京")[0]
+        # 平日と休みの日を分けた見通し（いまの水準と4月からの真ん中の値が同じ向きに2倍以上ちがう所だけ・幅つき）
+        days = [{"date": "2026-11-24", "off": False, "mid": 4.1, "lo80": 0.44, "hi80": 39.23}, {"date": "2026-11-28", "off": True, "mid": 0.39, "lo80": 0.03, "hi80": 4.3}]
+        same = {"adopted": True, "weekday": 4.1, "off": 0.39, "fy": {"from": "2026-04-01", "weekday_med": 3.5, "off_med": 0.38}}
+        rev = dict(same, fy={"from": "2026-04-01", "weekday_med": 0.3, "off_med": 3.0})
+        h4 = htmllib.unescape(sec(b.render(make_movers(x, outlook_area={"3-2": {"九州": {"daytype": same, "days": days}}}), lang, "2026-11-24", "2026-11", allf)[0], "today"))
+        assert ("九州の三次調整力②は、%sなど平日が4.10円前後（0.44〜39.2円）、%sなど休みの日が0.39円前後（0.03〜4.30円）" % (b.dw("2026-11-24", lang), b.dw("2026-11-28", lang)) if J else
+                "Tertiary reserve 2 in Kyushu: around 4.10 yen on weekdays such as %s (0.44–39.2 yen) and around 0.39 yen on non-working days such as %s (0.03–4.30 yen)" % (b.dw("2026-11-24", lang), b.dw("2026-11-28", lang))) in h4, h4
+        h5 = htmllib.unescape(sec(b.render(make_movers(x, outlook_area={"3-2": {"九州": {"daytype": rev, "days": days}}}), lang, "2026-11-24", "2026-11", allf)[0], "today"))
+        assert ("平日と休みの日で値段が大きく違う所" if J else "Where weekday and non-working-day prices differ") not in h5, "いまの水準と4月からの向きが逆の所は頭に出さない"
 
 
 def simple_tests(d):

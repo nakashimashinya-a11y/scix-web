@@ -2624,10 +2624,84 @@ def news_dir_text(c, a, nd, lang):
     if not kd:
         return nd.get("why_ja" if J else "why_en") or ""
     if J:
-        return "%sの%sは、%sは%sので、%sなりやすい見通しです（3月14日から、%sの%d回のうち%d回、%s）。" % (
-            a, PROD_JA[c], dw(nd["date"], lang), kd[0], "高く" if up else "安く", kd[1], int(nd["n"]), k, "上がりました" if up else "下がりました")
-    return "%s in %s is likely to be %s on %s, as %s (since Mar 14, it %s on %d of %d %s)." % (
-        PROD_EN[c] if c != "1-0" else "Primary reserve", AREA_EN[a], "higher" if up else "lower", dw(nd["date"], lang), kd[2], "rose" if up else "fell", k, int(nd["n"]), kd[3])
+        return "%sの%sは、%sは%sので、%sなりやすい見通しです（%sから、%sの%d回のうち%d回、%s）。" % (
+            a, PROD_JA[c], dw(nd["date"], lang), kd[0], "高く" if up else "安く", nd_from(nd, lang), kd[1], int(nd["n"]), k, "上がりました" if up else "下がりました")
+    return "%s in %s is likely to be %s on %s, as %s (since %s, it %s on %d of %d %s)." % (
+        PROD_EN[c] if c != "1-0" else "Primary reserve", AREA_EN[a], "higher" if up else "lower", dw(nd["date"], lang), kd[2], nd_from(nd, lang), "rose" if up else "fell", k, int(nd["n"]), kd[3])
+
+
+def nd_from(nd, lang):
+    """数え始めの日（見通しの道具が数えた日＝next_dir.from）。無ければ今年度の初め。"""
+    fr = nd.get("from") if is_day(nd.get("from")) else "2026-04-01"
+    return md_ja(fr) if lang == "ja" else md_en(fr)
+
+
+def news_dirs_text(dirs, lang):
+    """向きが言える所を、向きと並びごとに1文にまとめる（同じ形の文をくり返さない）。
+    「12月7日（月）は、休みの日のあとの平日に戻ります。次の所は、前の日より高くなりやすい見通しです（4月1日から、休みの日から平日に替わった日に上がった回数）: 中国の一次調整力（37回のうち33回）・…」"""
+    J = lang == "ja"
+    groups = {}
+    for c, a, nd in dirs:
+        groups.setdefault((nd["date"], nd.get("kind"), nd["dir"]), []).append((c, a, nd))
+    out = []
+    for (day, kind, dr), xs in sorted(groups.items()):
+        kd = NEWS_DIR_KIND.get(kind)
+        if not kd:
+            out.extend(x[2].get("why_ja" if J else "why_en") or "" for x in xs[:2])
+            continue
+        up = dr == "up"
+        fr = nd_from(xs[0][2], lang)
+        show, more = xs[:4], len(xs) - 4
+        if J:
+            items = "・".join("%sの%s（%d回のうち%d回）" % (a, PROD_JA[c], int(nd["n"]), int(round(nd["hit"] * nd["n"]))) for c, a, nd in show)
+            out.append("%sは、%s。次の所は、前の日より%sなりやすい見通しです（%sから、%sに%s回数）: %s%s。" % (
+                dw(day, lang), kd[0].replace("戻る", "戻ります").replace("入る", "入ります"), "高く" if up else "安く", fr, kd[1], "上がった" if up else "下がった",
+                items, ("、ほか%d" % more) if more > 0 else ""))
+        else:
+            items = "; ".join("%s in %s (%d of %d)" % (PROD_EN[c], AREA_EN[a], int(round(nd["hit"] * nd["n"])), int(nd["n"])) for c, a, nd in show)
+            out.append("On %s, %s. These are likely to be %s than the day before (since %s, how often they %s on %s): %s%s." % (
+                dw(day, lang), kd[2], "higher" if up else "lower", fr, "rose" if up else "fell", kd[3], items, ("; and %d more" % more) if more > 0 else ""))
+    return ("" if J else " ").join(x for x in out if x)
+
+
+def yen_g(x):
+    """幅の数の桁: 10円未満は小数2桁・100円未満は1桁・それ以上は整数。"""
+    return f(x, 2 if x < 10 else 1 if x < 100 else 0)
+
+
+def news_daytype_text(d, mv, lang):
+    """平日と休みの日を分けて見通している所（見通しの道具が、過去に試して分けた方が外れが小さかった所）のうち、
+    いまの水準でも4月からの真ん中の値でも同じ向きに2倍以上ちがう所を、差の大きい順に2つまで。値段は幅（10回のうち8回ほど入った幅）つきで言う。"""
+    J = lang == "ja"
+    src = (mv or {}).get("outlook_area") or {}
+    xs = []
+    for c in OCODES:
+        for a in AREA_SLUG:
+            X = dig(src, c, a) or {}
+            dt_, days = X.get("daytype"), X.get("days") or []
+            if not (isinstance(dt_, dict) and dt_.get("adopted")):
+                continue
+            w, o, fy = dt_.get("weekday"), dt_.get("off"), dt_.get("fy") or {}
+            fw, fo = fy.get("weekday_med"), fy.get("off_med")
+            if not all(num_ok(v) and v > 0 for v in (w, o, fw, fo)) or (w > o) != (fw > fo):
+                continue
+            r, fr = max(w / o, o / w), max(fw / fo, fo / fw)
+            dw_ = next((z for z in days if not z.get("off") and num_ok(z.get("lo80")) and num_ok(z.get("hi80"))), None)
+            do_ = next((z for z in days if z.get("off") and num_ok(z.get("lo80")) and num_ok(z.get("hi80"))), None)
+            if r >= 2 and fr >= 2 and dw_ and do_:
+                xs.append((r, c, a, dw_, do_))
+    xs.sort(key=lambda x: (-x[0], AREA_SLUG_I[x[2]], OCODES.index(x[1])))
+    if not xs:
+        return ""
+    if J:
+        one = lambda c, a, w, o: "%sの%sは、%sなど平日が%s円前後（%s〜%s円）、%sなど休みの日が%s円前後（%s〜%s円）" % (  # noqa: E731
+            a, PROD_JA[c], dw(w["date"], lang), yen_g(w["mid"]), yen_g(w["lo80"]), yen_g(w["hi80"]), dw(o["date"], lang), yen_g(o["mid"]), yen_g(o["lo80"]), yen_g(o["hi80"]))
+        return ("平日と休みの日で値段が大きく違う所は、見通しも分けています。過去に試して、分けた方が外れが小さかった所です。%s。かっこの中は、10回のうち8回ほど実際の値段が入った幅です。" %
+                "。".join(one(c, a, w, o) for _, c, a, w, o in xs[:2]))
+    one = lambda c, a, w, o: "%s in %s: around %s yen on weekdays such as %s (%s–%s yen) and around %s yen on non-working days such as %s (%s–%s yen)" % (  # noqa: E731
+        PROD_EN[c], AREA_EN[a], yen_g(w["mid"]), dw(w["date"], lang), yen_g(w["lo80"]), yen_g(w["hi80"]), yen_g(o["mid"]), dw(o["date"], lang), yen_g(o["lo80"]), yen_g(o["hi80"]))
+    return ("Where weekday and non-working-day prices differ a lot, the outlook is split too, as splitting gave smaller errors in past tests. %s. The brackets show the range actual prices fell in about 8 times out of 10." %
+            ". ".join(one(c, a, w, o) for _, c, a, w, o in xs[:2]))
 
 
 def news_block(d, lang, L, hm, mv):
@@ -2670,7 +2744,10 @@ def news_block(d, lang, L, hm, mv):
     li.append('<li class="fl-news"><span class="k">%s</span>%s</li>' % (esc("大きく動いた所" if J else "Big moves"), body))
     # 2 これから1週間で変わる事
     ah = mv["ahead"]
-    its = "".join(news_ahead(it, lang) for it in ah["items"] if isinstance(it, dict))
+    dirs = news_dirs(d, mv)
+    dir_days = {(nd["date"], nd.get("kind")) for _, _, nd in dirs}   # 見通しの段で、管区と待機を名指しして言う日（ここでは日付だけにして、同じ話を2回しない）
+    its = "".join(news_ahead(dict(it, effect_ja=None, effect_en=None, effect_cert=None) if (it.get("date"), {"weekday": "off_to_weekday", "off": "weekday_to_off"}.get(it.get("kind"))) in dir_days else it, lang)
+                  for it in ah["items"] if isinstance(it, dict))
     if its:
         b2 = '<ul class="fl-ahs">%s</ul>' % its
         nt = ah.get("note_ja" if J else "note_en") or ""
@@ -2681,11 +2758,13 @@ def news_block(d, lang, L, hm, mv):
     li.append('<li class="fl-news"><span class="k">%s</span>%s%s</li>' % (esc("これから1週間で変わる事" if J else "What changes in the next 7 days"), b2,
                                                                        go("schedule", "予定と材料へ" if J else "Schedule and inputs") if L else ""))
     # 3 見通し: 日による上がり下がりが言える所だけ。無ければ全国の水準と幅
-    dirs = news_dirs(d, mv)
     if L or dirs:
         rest = ("ほかの管区と待機は、日による上がり下がりを過去のデータでは読めないので、いまの水準と幅を図に出しています。" if J else
                 "For other areas and products, past data cannot tell whether the next day will be higher or lower, so the charts show the current level and range.")
-        nat_t = sep.join(news_dir_text(c, a, nd, lang) for c, a, nd in dirs[:3]) if dirs else (lead_text(d, L, lang, NAT)[0] if L else "")
+        nat_t = news_dirs_text(dirs, lang) if dirs else (lead_text(d, L, lang, NAT)[0] if L else "")
+        dtt = news_daytype_text(d, mv, lang)
+        if dtt:
+            nat_t = (nat_t + sep + dtt) if nat_t else dtt
         v = ['<span class="fl-nat">%s</span>' % esc(nat_t)]
         for a, slug in AREA_SLUG.items():
             mine = [news_dir_text(c, a2, nd, lang) for c, a2, nd in dirs if a2 == a][:2]
