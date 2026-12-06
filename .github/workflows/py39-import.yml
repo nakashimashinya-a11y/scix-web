@@ -51,3 +51,5 @@ jobs:
         run: python3 scripts/build_projects_json.py --selftest
       - name: 市場データに足した集計の段（小さい区分のまとめ・控えと頁の一致。ネットは使わない）
         run: python3 scripts/selftest_market_more.py
+      - name: 毎月の定点「蓄電所マーケット調べ」（数え方・控えに番号や名前が無いこと・控えと頁の一致。ネットは使わない）
+        run: python3 scripts/selftest_survey.py
