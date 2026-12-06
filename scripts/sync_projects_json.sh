@@ -40,6 +40,25 @@ release_lock() { rmdir "$LOCK" 2>/dev/null; }
 trap release_lock EXIT
 [ -x "$WR" ] || fail "wrangler ラッパーが無い: $WR"
 
+# 本体の作業ツリーが main 以外の枝のままだと、下の月報・市場ノートの頁の焼きを黙って飛ばす（2026-12-06 07:51 に合併済みの枝へ
+# 切り替わったまま、08:10・09:10 の回が /research/flash を焼かなかった＝中島「毎日同じことしか書いてない」）。
+# 手元に変更が無く、その枝が変えたファイルが今の origin/main と同じ（＝マージ済み・squash でも）なら main に戻して続ける。
+# そうでなければ NG を残し、行動ログにも1行書く（黙って止めない＝共通ルール O17-48）。
+CUR_BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '?')"
+if [ "$DRY_RUN" != "1" ] && [ "$CUR_BRANCH" != "main" ]; then
+  git fetch -q origin main 2>/dev/null || true
+  BASE="$(git merge-base HEAD origin/main 2>/dev/null || true)"
+  CHANGED="$( [ -n "$BASE" ] && git diff --name-only "$BASE" HEAD 2>/dev/null || true)"
+  if [ -n "$BASE" ] && git diff --quiet && git diff --cached --quiet \
+     && { [ -z "$CHANGED" ] || git diff --quiet HEAD origin/main -- $CHANGED; }; then
+    git checkout -q main && log "本体の作業ツリーが枝 $CUR_BRANCH のままだった（その枝の中身は main に入り済み）。main に戻した。"
+  else
+    MSG="会社サイトの本体の作業ツリー（~/projects/scix-web）が枝 $CUR_BRANCH のまま（手元に変更があるか、まだ main に入っていない）。main に戻るまで、月報と市場ノートの頁を焼かない。"
+    log "NG $MSG"
+    "$HOME/.openclaw/bin/python3" "$HOME/.openclaw/workspace/bin/action_log.py" append --job projects-json --text "$MSG" >/dev/null 2>&1 || true
+  fi
+fi
+
 # 手元の main を本番（origin/main）に合わせてから始める。週次自動更新や PR のマージで origin が先へ進んでいると、
 # 手元で commit しても push が non-fast-forward で弾かれる。未 push の commit が手元に残っている場合は載せ直す。
 # どうしても合わせられないときは黙って進めない: 比較相手が古い手元の projects.json になり、
