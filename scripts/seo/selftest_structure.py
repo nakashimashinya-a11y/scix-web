@@ -143,7 +143,8 @@ def drop_one_funnel_link(s):
 
 def reroute_one_funnel_link(s):
     """収益ページへのリンクの行き先を 1 本だけ付け替える（/contact → /sell-form。本数は変わらない）。
-    /projects は 2026-11-25 から蓄電所マーケットへの 308（vercel.json）で、サイトの外の行き先として数えるので付け替え先にしない。"""
+    /projects は 2026-11-25 から蓄電所マーケットへの 308（vercel.json）で、マーケットの住所への直のリンクと同じ1つの行き先（MARKET）に
+    数える（その付け替えは下の「蓄電所マーケット」の試験で見る）。"""
     assert 'href="/contact"' in s, "/contact へのリンクが無い（selftest を直す）"
     return s.replace('href="/contact"', 'href="/sell-form"', 1)
 
@@ -322,6 +323,24 @@ def main() -> int:
         edit(repo, "knowledge.html", lambda s: s.replace('</body>', '<p><a href="/investors?ref=hub#top">投資家の方へ</a></p>\n</body>', 1))
         c.guard("導線を 1 本足す（?query・#hash つきでも数える）", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, True,
                 "収益ページとフォームへの導線", ref="selftest-quiet")
+        # 買い手の入口は蓄電所マーケットの一覧（O16-6）。/projects はマーケットへ 308＝マーケットの住所への直のリンクと同じ行き先に数える
+        # （2026-12-06 まで、どちらも自サイトの外として 0 本に数えていた＝/contact をマーケットへ付け替えると「導線が減った」で止まり、
+        # マーケットへのリンクを消しても止まらなかった）
+        edit(repo, "knowledge.html", lambda s: s.replace('href="/contact"', 'href="https://dealroom.scix.co.jp/?src=site-knowledge"', 1))
+        c.guard("/contact を蓄電所マーケットの住所へ付け替える（本数は同じ）は通す", {"changes": [dict(hub(), **{"class": "funnel-block"})]},
+                True, "経路: 自動公開", ref="selftest-quiet")
+        edit(repo, "knowledge.html", lambda s: s.replace('href="https://dealroom.scix.co.jp/"', 'href="/projects"', 1))
+        c.guard("マーケットの住所を /projects（マーケットへ 308）に付け替えても通す", {"changes": [dict(hub(), **{"class": "funnel-block"})]},
+                True, "経路: 自動公開", ref="selftest-quiet")
+        edit(repo, "knowledge.html", lambda s: s.replace('href="/contact"', 'href="/projects"', 1))
+        c.guard("/contact を /projects（マーケットへ 308）に付け替えても通す", {"changes": [dict(hub(), **{"class": "funnel-block"})]},
+                True, "経路: 自動公開", ref="selftest-quiet")
+        edit(repo, "knowledge.html", lambda s: re.sub(r'<a\b[^>]*href="https://dealroom\.scix\.co\.jp/"[^>]*>.*?</a>', "", s, count=1, flags=re.S))
+        c.guard("蓄電所マーケットへのリンクを 1 本消した", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, False,
+                ("導線が減っている", "蓄電所マーケット"), ref="selftest-quiet")
+        edit(repo, "knowledge.html", lambda s: s.replace('href="https://dealroom.scix.co.jp/"', 'href="https://example.com/"', 1))
+        c.guard("マーケットへのリンクを、よそのサイトに付け替えた（＝1 本減った）", {"changes": [dict(hub(), **{"class": "funnel-block"})]},
+                False, "導線が減っている", ref="selftest-quiet")
         edit(repo, "knowledge.html", swap_cat_blocks)
         c.guard("hypothesis（仮説）が無い", {"changes": [hub(hypothesis="")]}, False, "hypothesis が無い")
 
