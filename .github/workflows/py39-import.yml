@@ -53,3 +53,5 @@ jobs:
         run: python3 scripts/selftest_market_more.py
       - name: 読む順のガイド（生成器の中身の自己検査。書いてある頁が古いのは知らせるだけ・ネットは使わない）
         run: python3 scripts/selftest_reading_guides.py
+      - name: 報道資料室のプレスリリース1本ごとの頁（取り出し・載せない物の検査・構造化データ・頁と sitemap の一致。ネットは使わない）
+        run: python3 scripts/selftest_newsroom.py

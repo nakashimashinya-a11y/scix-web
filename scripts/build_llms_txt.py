@@ -10,6 +10,7 @@
   → 市場ノート（/research＝入口と月号の一覧 → 速報 /research/flash → 各号〔新しい号から〕→ /research/data と、その頁の CSV → エリア別）
   → 蓄電所マーケット（登録なしで価格を除く一覧＝マーケットのトップ・管内別の入口。会社サイトの /projects は 2026-11-25 にやめた）
   → 柱の頁（トップ・全体像・ガイド・買う／売るの入口・ナレッジの入口・会社案内）
+  → プレスリリース（1本ごとの頁 /newsroom/<slug>・新しい本から。2026-12-06）
   → コラム → その他（問い合わせ・個人情報の方針）
 各区画の中は 日本語 → English → 中文 の順、言葉の中は sitemap の順（市場ノートの区画だけは issue_key() の順）。
 CSV の行の字は、その頁のダウンロードのリンクの字をそのまま使う。
@@ -47,6 +48,7 @@ SECTIONS = [
     ("notes", "月の市場ノートと市場データ（Monthly market notes）"),
     ("market", "蓄電所マーケット・登録なしで見られる案件の一覧（Chikudensho Market: project list without registration, prices after registration）"),
     ("pillar", "柱の頁（Guides and main pages）"),
+    ("press", "プレスリリース（Press releases）"),
     ("column", "コラム（Columns）"),
     ("other", "その他（Optional）"),
 ]
@@ -101,6 +103,8 @@ def section_of(url):
         return "notes"
     if bare == "/projects" or bare.startswith("/projects-"):
         return "market"
+    if bare.startswith("/newsroom/"):                 # プレスリリース1本ごとの頁（scripts/build_newsroom.py。一覧の頁 /newsroom は柱の頁のまま）
+        return "press"
     if bare.startswith("/column-"):
         return "column"
     if bare in ("/contact", "/privacy", "/thanks"):
@@ -160,6 +164,8 @@ def build():
                 continue
             if key == "notes":
                 items = sorted(items, key=lambda it: issue_key(it[0]))
+            if key == "press":                        # 住所の頭が配信の日なので、新しい本を先に
+                items = sorted(items, key=lambda it: it[0], reverse=True)
             out.append(f"### {lname}")
             out.append("")
             for _, rows in items:
