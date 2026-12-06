@@ -669,6 +669,12 @@ def movers_tests(d):
         assert ("東京の二次調整力①：" if J else "Tokyo, secondary reserve 1:") in vt and ("0.87円 → 2.12円（上がりました）" if J else "0.87 → 2.12 yen (up)") in vt
         assert ("同じ日に、一次調整力・複合商品も上がりました。" if J else "Primary reserve and composite product also went up the same day.") in vt
         assert ("出来事はまだ分かっていません" if J else "Cause not yet identified") in vt and vt.count("出来事はまだ分かっていません" if J else "Cause not yet identified") == 2, "分からない行は札だけ（＋読み方の中で1回）"
+        y2 = copy.deepcopy(y)                                              # 毎日の回が「分かった所まで」を書いた行（kind = partial）: 札はそのまま・確かさの札は付けずに文を出す
+        y2["eprx"]["movers"]["moves"][1]["reasons"] = [{"kind": "partial", "cert": "unknown", "ja": "分かった所までの文です。", "en": "Known so far."}]
+        td2 = sec(b.render(y2, lang, "2026-11-24", "2026-11", allf)[0], "today")
+        vt2 = htmllib.unescape(visible_text(td2))
+        assert ("分かった所までの文です。" if J else "Known so far.") in vt2 and ("分かった所までの文です。" if J else "Known so far.") not in vt, "分かった所までの文が出る"
+        assert vt2.count("出来事はまだ分かっていません" if J else "Cause not yet identified") == 2 and td2.count('<span class="fl-cert">') == td.count('<span class="fl-cert">'), "分かった所までの行は、分からないの札のまま"
         assert "沖縄" not in vt and "Okinawa" not in vt and "売主" not in html and "Sellers" not in vt and "地番" not in html
         assert '<details class="fl-nd">' in td, "値段が動くしくみの説明は、たたんで1回"
         assert ("全国の平均: 一次調整力" if J else "National averages: primary reserve") in vt and 'href="#national"' in td
