@@ -15,6 +15,9 @@ IndexNow（scripts/ping_indexnow.py）は複製の中で何もしないスクリ
      （register_auto_commits.py）が同じ形で記帳する・2 回走っても重複しない・記帳済みのコミットは足さない
   4. openclaw.json の CLAUDE_CONFIG_DIR を、古い版の置き場（cliBackends.claude-cli.env）でも 2026.10〜 の置き場（env.vars）でも
      読む・どちらにも無ければ公開せずに止まる（2026-10-18 の週次は古い置き場しか見ずに止まった）
+  5. 口座の置き場と鍵（2026-12-06〜）: 起こし係（~/.openclaw/workspace/bin/cc_job_run.py）から起きた回は、割り振り係の選んだ置き場
+     （SCIX_ALLOC_CONFIG_DIR）と起こし係が入れた鍵をそのまま使い、openclaw.json は読まない。直に回した回は前のとおり OC の置き場で、
+     外から来た鍵は消す。~/.claude を渡されたら Claude を起こさずに止まる
 """
 from __future__ import annotations  # launchd の python3 は 3.9
 import datetime
@@ -38,6 +41,8 @@ CLAUDE_STUB = r'''
 import json, os, pathlib, re, sys
 sys.path.insert(0, os.environ["STUB_HERE"])
 import selftest_structure as ss
+with open(os.environ["STUB_TMP"] + "/claude_env.log", "a", encoding="utf-8") as f:   # 起こされた置き場と鍵の有無（値は書かない）＝5.
+    f.write("cfg=%s token=%s\n" % (os.environ.get("CLAUDE_CONFIG_DIR", ""), "set" if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") else "unset"))
 prompt = sys.argv[sys.argv.index("-p") + 1]
 out = pathlib.Path(re.search(r"マニフェストの出力先: (\S+)", prompt).group(1))
 scenario = os.environ["STUB_SCENARIO"]
@@ -277,6 +282,37 @@ def main() -> int:
         out = (r.stdout + r.stderr).strip()
         check("置き場が読めない回: 止まる（rc≠0）・「CLAUDE_CONFIG_DIR が決まらない」と出す・origin の main は進まない",
               r.returncode != 0 and "CLAUDE_CONFIG_DIR が決まらない" in out and git(origin, "rev-parse", "refs/heads/main") == o_before,
+              out.splitlines()[-1] if out else "")
+
+        # ---- 5. 口座の置き場と鍵（2026-12-06〜・共通ルール O14-10・O14-17）
+        envlog = tmp / "claude_env.log"
+
+        def env_seen():
+            t = envlog.read_text(encoding="utf-8") if envlog.exists() else ""
+            envlog.write_text("", encoding="utf-8")
+            return t.strip().splitlines()
+        env_seen()
+        # 5a. 直に回した回（起こし係を通らない）: 前のとおり openclaw.json の置き場で、外から来た鍵は消す
+        write_oc_json("new")
+        r, tg = weekly_run("weekly", "weekly", CLAUDE_CODE_OAUTH_TOKEN="selftest-not-a-real-key")
+        s5 = env_seen()
+        check("直に回した回: openclaw.json の置き場で Claude を起こし、外から来た鍵は消す",
+              r.returncode == 0 and s5 == [f"cfg={home / 'ccdir'} token=unset"], s5 or (r.stdout + r.stderr).strip()[-160:])
+        # 5b. 起こし係から起きた回: 割り振り係の置き場と起こし係が入れた鍵をそのまま使う（openclaw.json が読めなくても走る）
+        write_oc_json("none")
+        (home / "allocdir").mkdir()
+        r, tg = weekly_run("weekly", "weekly", SCIX_ALLOC_CONFIG_DIR=str(home / "allocdir"), SCIX_ALLOC_EMAIL="alloc@example.invalid",
+                           CLAUDE_CODE_OAUTH_TOKEN="selftest-not-a-real-key")
+        s5 = env_seen()
+        check("起こし係から起きた回: 割り振り係の置き場で Claude を起こし、起こし係が入れた鍵を消さない（openclaw.json は読まない）",
+              r.returncode == 0 and s5 == [f"cfg={home / 'allocdir'} token=set"], s5 or (r.stdout + r.stderr).strip()[-160:])
+        # 5c. 起こし係が ~/.claude を渡した回: Claude を起こさずに止まる・origin の main は進まない
+        (home / ".claude").mkdir(exist_ok=True)
+        o_before = git(origin, "rev-parse", "refs/heads/main")
+        r, tg = weekly_run("weekly", "weekly", SCIX_ALLOC_CONFIG_DIR=str(home / ".claude"), CLAUDE_CODE_OAUTH_TOKEN="selftest-not-a-real-key")
+        out = (r.stdout + r.stderr).strip()
+        check("起こし係が ~/.claude を渡した回: 止まる（rc≠0）・Claude を起こさない・origin の main は進まない",
+              r.returncode != 0 and "中島さんの枠" in out and not env_seen() and git(origin, "rev-parse", "refs/heads/main") == o_before,
               out.splitlines()[-1] if out else "")
 
         bad = [x for x in results if not x[0]]
