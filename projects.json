@@ -2,12 +2,12 @@
   "generatedAt": "2026-12-06",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 253,
+  "projectCount": 254,
   "projects": [
     {
-      "id": "HV-672",
-      "area": "東北",
-      "pref": "福島県",
+      "id": "HV-673",
+      "area": "中国",
+      "pref": "岡山県",
       "voltage": "高圧",
       "mw": null,
       "mwh": null,
@@ -20,6 +20,23 @@
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-06",
       "updatedAt": null
+    },
+    {
+      "id": "HV-672",
+      "area": "東北",
+      "pref": "福島県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": null,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-12-06",
+      "updatedAt": "2026-12-06"
     },
     {
       "id": "HV-671",
@@ -130,15 +147,15 @@
       "voltage": "高圧",
       "mw": 1.99,
       "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 15,
-      "leadBasis": "unspecified",
+      "cod": "2027年度",
+      "codYm": "2027-12",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-03",
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     {
       "id": "HV-662",
