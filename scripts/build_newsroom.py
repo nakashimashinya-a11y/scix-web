@@ -2,10 +2,16 @@
 # -*- coding: utf-8 -*-
 """報道資料室（/newsroom・/en/newsroom）を、配信済みのプレスリリースの一覧 scripts/data/newsroom/releases.json から作る。
 
-頁の中身: 配信済みのプレスリリースの一覧（新しい順・配信の日・配信先・題＝配信先の頁へのリンク・関係する自社の頁）、
+一覧の頁（/newsroom・/en/newsroom）の中身: 配信済みのプレスリリースの一覧（新しい順・配信の日・配信先・題・配信先の頁へのリンク・関係する自社の頁）、
 会社概要と代表の略歴（/company の字のまま）、使える素材（ロゴ・写真・図表の使い方＝/press・公開の CSV）、
 取材・問い合わせの窓口（/press と同じ）、蓄電所マーケットの案内。
-リリースの本文は載せない（本文は配信先の頁で読む）。データに持つのは 題・配信の日・配信先・配信後の住所・関係する自社の頁 だけ。
+1本ごとの頁（/newsroom/<slug>・英語の本は /en/newsroom/<slug>）: 配信した本の全文（字のまま）・出典の書き方・関係する頁とデータ（CSV）・
+配信先の頁・話題に合う蓄電所マーケットの入口（?src=newsroom）・報道の窓口。構造化データは NewsArticle。住所は配信の日・配信先・番号から決まり、動かない
+（例 /newsroom/2026-12-04-prtimes-23）。記者・解説の書き手が、配信先でなく当社の頁を出典に張れるようにする（2026-12-06）。
+  - 本文は scripts/data/newsroom/body/<id>.json に持つ（add が配信先の公開の頁を1回読んで取り出す。部品は scripts/newsroom_pages.py）。
+  - 本文に載せない物（価格・単価・手数料・負担金の額・利回り・相場・関係者の名前と連絡先・住所・地番・座標・案件の番号と名前・
+    取引の実績・先行買取 など）が1つでも当たった本は、頁にしない（一覧の行だけ・題のリンクは今までどおり配信先へ）。
+  - 図は配信先の画像を使わない。本文が指す自社の頁の図がある本だけ --image で決める（無ければ図なし）。
 載せるのは配信が済んだ本だけ（予約中・承認待ちの本を載せると、配信の前に題が出る＝解禁前の公開になる）。
 書かない物: 価格・手数料・利回り・実績（成約件数・取扱高・取引先名）・先行買取・個別の案件名（O16-7・O16-19）。
 
@@ -18,12 +24,24 @@
         --title "…" --page https://dealroom.scix.co.jp/
   - --date は配信の日（省くと今日・日本時間）。今日より先の日は受け付けない。
   - add は配信先の住所を1回だけ読み、200 で、題がその頁に在るときだけ足す（まだ配信されていない本は 200 にならない）。
-    読めない所で足すときだけ --no-fetch（配信済みを自分の目で確かめてから）。
+    同じ読みから本文を取り出し、載せない物の検査を通れば1本の頁も作る（通らなければ訳を出して、一覧の行だけ足す）。
+    読めない所で足すときだけ --no-fetch（配信済みを自分の目で確かめてから。本文は取らない＝頁は後から body で作る）。
+    この Mac から配信先につながらないときは、ブラウザで保存した配信先の頁を --html で渡す。
+  - --image /research/2026-12/f4.png は本文が指す自社の頁の図（リポジトリに在る画像だけ）。--market は話題に合う蓄電所マーケットの入口。
+  - 英語で配信した本は --lang en（頁は /en/newsroom/<slug>）。同じ発表の日本語の本があれば --alt <その id> で対にする。
   - --page は関係する自社の頁（/research/2026-11・/column-x）か蓄電所マーケット（https://dealroom.scix.co.jp/…）。英語の頁は頁の hreflang から引く。
   - 足した後は git の枝で PR を出す（main へ直接 push しない）。作業域の台帳（~/.openclaw）はリポジトリから読まない。
 
-    python3 scripts/build_newsroom.py            # 頁2本と sitemap の2行（lastmod）を書く
-    python3 scripts/build_newsroom.py --check    # 書かずに、頁・sitemap がデータとずれていないか・決まりに触れていないかを見る（あれば 1）
+■ もう一覧に在る本の頁を、後から作る・作り直す
+    python3 scripts/build_newsroom.py body --missing              # 本文をまだ持っていない本を、配信先から1回ずつ読んで作る
+    python3 scripts/build_newsroom.py body --id <id> --html a.html  # 1本だけ（保存した配信先の頁から）
+    python3 scripts/build_newsroom.py body --missing --html-dir DIR # DIR/<id>.html を読む
+  - 載せない物に当たった本は頁にせず、訳を出す。人が読んで頁にしないと決めた本は、releases.json のその本に "nopage": "訳" を書く。
+    人が読んで載せない物ではないと確かめた言い回しだけ、
+    body/<id>.json の "allow": [{"text": "本文の中の字", "why": "訳"}] に書いて通す（PR で人の目を通る）。
+
+    python3 scripts/build_newsroom.py            # 一覧の頁2本・1本ごとの頁・sitemap の行（lastmod）を書く
+    python3 scripts/build_newsroom.py --check    # 書かずに、頁・構造化データ・sitemap がデータとずれていないか・載せない物が無いかを見る（あれば 1）
 
 2026-11-23 中島「無意味なページよりも、受注・売上になるページをどんどん出して」（ValuePress!・PR TIMES の配信が続くので、記者が来る頁を1か所に）。
 """
@@ -40,8 +58,15 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
+import newsroom_pages as NP  # noqa: E402  1本ごとの頁（取り出し・載せない物の検査・頁）
 
 DATA = os.path.join(ROOT, "scripts", "data", "newsroom", "releases.json")
+BODY_DIR = os.path.join(ROOT, "scripts", "data", "newsroom", "body")   # 1本ごとの本文（<id>.json）
+PAGE_DIRS = ("newsroom", "en/newsroom")                                # 1本ごとの頁の置き場（この台本だけが書く）
+REC_KEYS = {"id", "date", "outlet", "url", "title", "page", "lang", "alt", "nopage"}   # nopage＝1本の頁にしない訳（一覧の行だけ）
+BODY_KEYS = {"id", "source", "published", "posted", "modified", "title", "subtitle", "blocks", "image", "market", "allow"}
+IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".svg")
+MAX_CSV = 6                                                            # 1本の頁に並べる CSV の本数
 PARTS = os.path.join(ROOT, "scripts", "data", "guides", "_parts")   # 下の帯は柱の頁と同じ部品
 SITEMAP = os.path.join(ROOT, "sitemap.xml")
 BASE = "https://www.scix.co.jp"
@@ -72,8 +97,8 @@ L = {
         lead="サイエンスエックスのプレスリリース、会社概要、図表とデータの使い方、取材の窓口を、この頁にまとめました。",
         toc=[("releases", "プレスリリース"), ("company", "会社概要"), ("profile", "代表の略歴"), ("assets", "使える素材"),
              ("contact", "取材・問い合わせの窓口"), ("market", "蓄電所マーケット")],
-        rel_h="プレスリリース", rel_lead="配信したものを、新しいものから並べています。本文は配信先（ValuePress!・PR TIMES）の頁でお読みください。",
-        read="{}で読む ↗", related="関係する頁を見る →", ja_only="", list_name="サイエンスエックスのプレスリリース",
+        rel_h="プレスリリース", rel_lead="配信したものを、新しいものから並べています。題を押すと、全文の頁が開きます（配信先の ValuePress!・PR TIMES の頁へのリンクも残しています）。",
+        read="{}で読む ↗", related="関係する頁を見る →", ja_only="", en_only="英語", list_name="サイエンスエックスのプレスリリース",
         none="まだありません。",
         co_h="会社概要", co_more=("会社案内を見る →", "/company"),
         co_rows=[
@@ -132,8 +157,8 @@ L = {
         lead="Press releases from ScienceX, company facts, how to use our charts and data, and the contact for interviews, all on one page.",
         toc=[("releases", "Press releases"), ("company", "Company facts"), ("profile", "Founder profile"), ("assets", "Media assets"),
              ("contact", "Media contact"), ("market", "Chikudensho Market")],
-        rel_h="Press releases", rel_lead="Releases we have distributed, newest first. Our press releases are in Japanese; the full text is on the distribution service's page (ValuePress! or PR TIMES).",
-        read="Read on {} (Japanese) ↗", related="Related page →", ja_only="In Japanese",
+        rel_h="Press releases", rel_lead="Releases we have distributed, newest first. Our press releases are in Japanese; each title opens the full text on this site, and the link to the distribution service's page (ValuePress! or PR TIMES) stays in each row.",
+        read="Read on {} (Japanese) ↗", read_en="Read on {} ↗", related="Related page →", ja_only="In Japanese", en_only="",
         none="None yet.",
         list_name="Press releases from ScienceX",
         co_h="Company facts", co_more=("See the company page →", "/en/company"),
@@ -263,6 +288,75 @@ def squash(s: str) -> str:
     return re.sub(r"\s+", "", html.unescape(re.sub(r"<[^>]+>", " ", s)))
 
 
+def lang_of(r: dict) -> str:
+    return "en" if r.get("lang") == "en" else "ja"
+
+
+def body_path(rid: str) -> str:
+    return os.path.join(BODY_DIR, rid + ".json")
+
+
+def load_body(rid: str) -> dict | None:
+    """1本の本文（無ければ None＝その本は一覧の行だけ）。"""
+    p = body_path(rid)
+    return json.load(open(p, encoding="utf-8")) if os.path.isfile(p) else None
+
+
+def save_body(b: dict) -> None:
+    os.makedirs(BODY_DIR, exist_ok=True)
+    with open(body_path(b["id"]), "w", encoding="utf-8") as f:
+        json.dump(b, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def has_page(r: dict) -> bool:
+    return os.path.isfile(body_path(r["id"]))
+
+
+def png_size(path: str):
+    """PNG の幅と高さ（PNG でなければ None）。"""
+    import struct
+    with open(path, "rb") as f:
+        h = f.read(24)
+    if len(h) < 24 or h[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return struct.unpack(">II", h[16:24])
+
+
+def image_of(src: str, page: str = "") -> dict:
+    """本文が指す自社の頁の図（リポジトリに在る画像）を、頁に出す形にする。使えなければ SystemExit。"""
+    if not (is_local(src) and src.lower().endswith(IMG_EXT) and os.path.isfile(os.path.join(ROOT, src.lstrip("/")))):
+        raise SystemExit(f"--image はリポジトリに在る自社の画像（/…{'・'.join(IMG_EXT)}）だけ: {src}")
+    size = png_size(os.path.join(ROOT, src.lstrip("/")))
+    if not size:
+        raise SystemExit(f"--image は PNG だけ（幅と高さを読む）: {src}")
+    out = {"src": src, "w": size[0], "h": size[1]}
+    if page:
+        out["page"] = page
+    return out
+
+
+_REDIRECTS = None
+
+
+def local_ok(href: str) -> bool:
+    """本文の中の自社の住所（/…）が、頁かファイルか vercel.json の転送に当たるか。"""
+    global _REDIRECTS
+    path = href.split("#")[0].split("?")[0]
+    if page_file(path) or os.path.isfile(os.path.join(ROOT, path.lstrip("/"))):
+        return True
+    if _REDIRECTS is None:
+        try:
+            _REDIRECTS = [r.get("source", "") for r in json.load(open(os.path.join(ROOT, "vercel.json"), encoding="utf-8")).get("redirects", [])]
+        except (OSError, ValueError):
+            _REDIRECTS = []
+    for src in _REDIRECTS:
+        head = re.split(r"[:(*]", src)[0]
+        if src == path or (head != src and head not in ("", "/") and path.startswith(head)):
+            return True
+    return False
+
+
 # ---------------------------------------------------------------- 点検
 
 def problems(d: dict, today: str | None = None) -> list:
@@ -271,8 +365,10 @@ def problems(d: dict, today: str | None = None) -> list:
     ids, urls = set(), set()
     for r in d.get("releases", []):
         rid = r.get("id", "")
-        if set(r) - {"id", "date", "outlet", "url", "title", "page"}:
-            out.append(f"{rid}: 持たない欄がある: {sorted(set(r) - {'id', 'date', 'outlet', 'url', 'title', 'page'})}")
+        if set(r) - REC_KEYS:
+            out.append(f"{rid}: 持たない欄がある: {sorted(set(r) - REC_KEYS)}")
+        if r.get("lang", "ja") not in ("ja", "en"):
+            out.append(f"{rid}: lang は ja か en")
         if not re.fullmatch(r"\d{4}-\d\d-\d\d-[a-z0-9-]+", rid):
             out.append(f"id の形が違う: {rid!r}")
         if rid in ids:
@@ -304,6 +400,102 @@ def problems(d: dict, today: str | None = None) -> list:
                 out.append(f"{rid}: 頁のファイルが無い: {page}")
         elif not page.startswith(MARKET_HOSTS):
             out.append(f"{rid}: page は自社の頁（/…）か蓄電所マーケットだけ: {page}")
+    by_id = {r.get("id"): r for r in d.get("releases", [])}
+    slugs = {}
+    for r in d.get("releases", []):
+        if r.get("outlet") in OUTLETS and OUTLETS[r["outlet"]][1].fullmatch(r.get("url", "")) and re.fullmatch(r"\d{4}-\d\d-\d\d", r.get("date", "")):
+            path = NP.page_path(r)
+            if path in slugs:
+                out.append(f"{r['id']}: 頁の住所が {slugs[path]} と重なる: {path}")
+            slugs[path] = r["id"]
+        alt = r.get("alt")
+        if alt is not None:
+            o = by_id.get(alt)
+            if not o or lang_of(o) == lang_of(r) or o.get("alt") != r.get("id"):
+                out.append(f"{r.get('id')}: alt は、別の言葉の本の id を互いに指す（{alt}）")
+    out += body_file_problems(d)
+    return out
+
+
+def body_problems_for(b: dict, r: dict) -> list:
+    """本文1本の点検: 一覧の本と合うか・載せない物が無いか・リンクと図が自社の物か。"""
+    out = []
+    if set(b) - BODY_KEYS:
+        out.append(f"持たない欄がある: {sorted(set(b) - BODY_KEYS)}")
+    if b.get("id") != r.get("id") or b.get("source") != r.get("url"):
+        out.append("id・source が一覧の本と合わない")
+    if squash(b.get("title", "")) != squash(r.get("title", "")):
+        out.append("題が一覧の題と合わない（配信先の頁の字のまま）")
+    if not any(x.get("t") == "p" for x in b.get("blocks", [])):
+        out.append("本文の段が無い")
+    for x in b.get("blocks", []):
+        if x.get("t") not in ("p", "h", "fig") or (x["t"] != "fig" and not x.get("runs")):
+            out.append(f"段の形が違う: {str(x)[:40]}")
+            return out
+    pub = b.get("published", "")
+    if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+09:00", pub):
+        out.append("published は日本時間の ISO の形（2026-12-04T14:00:02+09:00）")
+    elif pub[:10] != r.get("date"):
+        out.append(f"published の日が、一覧の配信の日 {r.get('date')} と違う")
+    for k in ("posted", "modified"):
+        v = b.get(k)
+        if (k == "posted" or v is not None) and not re.fullmatch(r"\d{4}-\d\d-\d\d", v or ""):
+            out.append(f"{k} は YYYY-MM-DD")
+    if re.fullmatch(r"\d{4}-\d\d-\d\d", b.get("posted") or "") and b["posted"] < (r.get("date") or ""):
+        out.append("posted が配信の日より前")
+    for why in NP.body_problems(b):
+        out.append(f"載せない物: {why}")
+    for x in b.get("blocks", []):
+        for run in x.get("runs", []) if x.get("t") != "fig" else []:
+            if isinstance(run, str):
+                continue
+            href = run.get("href", "")
+            if is_local(href):
+                if not local_ok(href):
+                    out.append(f"本文のリンクの先が無い: {href}")
+            elif not href.startswith(("https://", "http://")):
+                out.append(f"リンクの形が違う: {href[:60]}")
+            elif any(h in href for h in ("value-press.com/bin/", "//prtimes.jp/", "prcdn.freetls")):
+                out.append(f"配信先の数え口・配信先の中のリンクが残っている: {href[:80]}")
+            elif href.startswith(MARKET_HOSTS):
+                if "src=" + NP.MARKET_SRC not in href or "utm_" in href:
+                    out.append(f"蓄電所マーケット行きのリンクは ?src={NP.MARKET_SRC} だけを付ける: {href[:80]}")
+            elif re.search(r"[?&]utm_[a-z]+=", href):
+                out.append(f"リンクに計測の印が残っている: {href[:80]}")
+    img = b.get("image")
+    if img is not None:
+        f = os.path.join(ROOT, str(img.get("src", "")).lstrip("/"))
+        if not (is_local(str(img.get("src", ""))) and os.path.isfile(f) and png_size(f) == (img.get("w"), img.get("h"))):
+            out.append("image はリポジトリに在る自社の PNG と、その幅・高さ")
+        if img.get("page") and not (is_local(img["page"]) and page_file(img["page"])):
+            out.append("image.page は自社の頁")
+    if b.get("market") is not None and not str(b["market"]).startswith(MARKET_HOSTS[0] + "/"):
+        out.append("market は蓄電所マーケットの住所")
+    return out
+
+
+def body_file_problems(d: dict) -> list:
+    """1本ごとの本文（body/<id>.json）の全部を点検する。"""
+    out = []
+    by_id = {r.get("id"): r for r in d.get("releases", [])}
+    names = sorted(os.listdir(BODY_DIR)) if os.path.isdir(BODY_DIR) else []
+    for fn in names:
+        if not fn.endswith(".json"):
+            out.append(f"body/{fn}: 本文は <id>.json だけ")
+            continue
+        try:
+            b = json.load(open(os.path.join(BODY_DIR, fn), encoding="utf-8"))
+        except ValueError as ex:
+            out.append(f"body/{fn}: JSON が読めない: {ex}")
+            continue
+        r = by_id.get(fn[:-5])
+        if not r:
+            out.append(f"body/{fn}: 一覧（releases.json）に無い本")
+            continue
+        if r.get("nopage"):
+            out.append(f"body/{fn}: 頁にしないと決めた本（nopage）に本文がある")
+            continue
+        out += [f"body/{fn}: {why}" for why in body_problems_for(b, r)]
     return out
 
 
@@ -349,7 +541,9 @@ def render(d: dict, lg: str) -> str:
            "alternateName": ["サイエンスエックス", "サイエンスエックス株式会社", "Science X Inc.", "Science X"],
            "url": BASE + "/", "logo": {"@type": "ImageObject", "url": BASE + "/img/logo-navy.png"},
            "sameAs": [YT_CHANNEL, LI_COMPANY]}
-    items = [{"@type": "ListItem", "position": n, "url": r["url"], "name": r["title"]} for n, r in enumerate(rows, 1)]
+    own = {r["id"]: (NP.page_path(r) if has_page(r) else "") for r in rows}   # 1本ごとの頁がある本は、題のリンクを自社の頁へ
+    items = [{"@type": "ListItem", "position": n, "url": (BASE + own[r["id"]]) if own[r["id"]] else r["url"], "name": r["title"]}
+             for n, r in enumerate(rows, 1)]
     ld_page = {
         "@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#webpage", "url": url,
         "name": c["title"], "description": c["desc"], "inLanguage": c["hreflang"],
@@ -370,12 +564,16 @@ def render(d: dict, lg: str) -> str:
         oname = OUTLETS[r["outlet"]][0]
         rel = page_for(r["page"], lg)
         rel_ext = "" if is_local(rel) else ' rel="noopener"'
-        lang_tag = f'<span class="nr-lang">{e(c["ja_only"])}</span>' if c["ja_only"] else ""
+        rl = lang_of(r)
+        tag = c["ja_only"] if rl == "ja" else c["en_only"]
+        lang_tag = f'<span class="nr-lang">{e(tag)}</span>' if tag else ""
+        t_href, t_rel = (own[r["id"]], "") if own[r["id"]] else (r["url"], ' rel="noopener"')
+        read = c["read"] if rl == "ja" else c.get("read_en", c["read"])
         lis.append(
             f'  <li id="{e(r["id"])}">\n'
             f'    <div class="nr-meta"><time datetime="{r["date"]}">{e(disp_date(r["date"], lg))}</time><span class="nr-kind">{e(oname)}</span>{lang_tag}</div>\n'
-            f'    <a class="nr-t" href="{e(r["url"])}" rel="noopener" lang="ja">{e(r["title"])}</a>\n'
-            f'    <p class="nr-links"><a href="{e(r["url"])}" rel="noopener">{e(c["read"].format(oname))}</a>'
+            f'    <a class="nr-t" href="{e(t_href)}"{t_rel} lang="{rl}">{e(r["title"])}</a>\n'
+            f'    <p class="nr-links"><a href="{e(r["url"])}" rel="noopener">{e(read.format(oname))}</a>'
             f'<a href="{e(rel)}"{rel_ext}>{e(c["related"])}</a></p>\n'
             f"  </li>")
     rel_html = "\n".join(lis) if lis else f'  <li>{e(c["none"])}</li>'
@@ -519,11 +717,154 @@ def sitemap_text(sm: str, modified: str) -> str:
     return sm
 
 
+def page_lastmod(b: dict) -> str:
+    """sitemap の lastmod＝頁の dateModified の日（本文を直していなければ配信の日。後から頁にした日では新しく見せない）。"""
+    return max((b.get("published") or "")[:10], b.get("modified") or "")
+
+
+def sitemap_pages(sm: str, d: dict) -> str:
+    """1本ごとの頁の行を、一覧の頁の行のすぐ後に置き直す（頁の無い本の行は消える。並びはデータの順＝足した順）。"""
+    sm = re.sub(r"  <url><loc>%s(?:/en)?/newsroom/[^<]+</loc>.*?</url>\n" % re.escape(BASE), "", sm)
+    by_id = {r["id"]: r for r in d.get("releases", [])}
+    lines = []
+    for r in d.get("releases", []):
+        b = load_body(r["id"])
+        if not b:
+            continue
+        lg, url = lang_of(r), BASE + NP.page_path(r)
+        alt = by_id.get(r.get("alt") or "")
+        alt_link = (f'<xhtml:link rel="alternate" hreflang="{lang_of(alt)}" href="{BASE}{NP.page_path(alt)}"/>'
+                    if alt and has_page(alt) else "")
+        lines.append(f'  <url><loc>{url}</loc><xhtml:link rel="alternate" hreflang="{lg}" href="{url}"/>{alt_link}'
+                     f"<priority>0.5</priority><lastmod>{page_lastmod(b)}</lastmod></url>\n")
+    if not lines:
+        return sm
+    m = re.search(r"  <url><loc>%s</loc>.*?</url>\n" % re.escape(BASE + PATHS["en"]), sm)
+    at = m.end() if m else sm.index("</urlset>")
+    return sm[:at] + "".join(lines) + sm[at:]
+
+
 # ---------------------------------------------------------------- 書く・見る
+
+def page_title_of(page: str) -> str:
+    """自社の頁の題（<title> の、区切りの前まで）。"""
+    f = page_file(page)
+    m = re.search(r"<title>(.*?)</title>", open(f, encoding="utf-8").read(), re.S) if f else None
+    t = html.unescape(m.group(1)).strip() if m else ""
+    return re.split(r"\s*[｜|]\s*", t)[0] if t else page
+
+
+def page_csvs(page: str) -> list:
+    """自社の頁の中の CSV のダウンロードのリンク（住所・字）を、出てくる順に MAX_CSV 本まで。"""
+    f = page_file(page)
+    if not f:
+        return []
+    out = []
+    for href, text in re.findall(r'<a [^>]*href="([^"]+\.csv)"[^>]*>(.*?)</a>', open(f, encoding="utf-8").read(), re.S):
+        label = html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+        label = re.sub(r"\s*[（(]\s*CSV\s*[）)]\s*$", "", label)
+        if href.startswith(BASE):
+            href = href[len(BASE):]
+        if label and is_local(href) and href not in [h for h, _ in out] and os.path.isfile(os.path.join(ROOT, href.lstrip("/"))):
+            out.append((href, label))
+    return out[:MAX_CSV]
+
+
+def page_ctx(d: dict, r: dict, b: dict) -> dict:
+    """1本ごとの頁に渡す部品（言葉・見た目・関係する頁とデータ・図・対の言葉の頁）。"""
+    lg = lang_of(r)
+    c = L[lg]
+    rel = page_for(r["page"], lg)
+    if is_local(rel):
+        related = (rel, page_title_of(rel), page_csvs(rel))
+    else:
+        related = (NP.clean_url(rel), c["mk_h"], [])        # 蓄電所マーケットの頁（?src=newsroom を付ける）
+    alt = next((o for o in d.get("releases", []) if o.get("id") == r.get("alt")), None)
+    return {"L": c, "css": CSS, "ga": ga_tag.TAGS, "font": FONT,
+            "footer": open(os.path.join(PARTS, f"footer.{lg}.part"), encoding="utf-8").read().rstrip("\n"),
+            "org_id": ORG_ID, "outlet_name": OUTLETS[r["outlet"]][0], "date": disp_date, "related": related,
+            "image": b.get("image"), "alt_path": NP.page_path(alt) if alt and has_page(alt) else ""}
+
+
+def page_problems(text: str, r: dict, b: dict) -> list:
+    """作った1本の頁の点検: canonical・構造化データ（NewsArticle）・配信先の画像を使っていないか・蓄電所マーケット行きの印。"""
+    out = []
+    url = BASE + NP.page_path(r)
+    if f'<link rel="canonical" href="{url}">' not in text:
+        out.append("canonical が自分の住所でない")
+    lds = []
+    for m in re.finditer(r'<script type="application/ld\+json">\n(.*?)\n</script>', text, re.S):
+        try:
+            lds.append(json.loads(m.group(1)))
+        except ValueError:
+            out.append("構造化データが JSON として読めない")
+    art = next((o for o in lds if o.get("@type") == "NewsArticle"), None)
+    if not art:
+        return out + ["構造化データに NewsArticle が無い"]
+    if art.get("headline") != r["title"]:
+        out.append("NewsArticle の headline が題と違う")
+    if (art.get("mainEntityOfPage") or {}).get("@id") != url:
+        out.append("NewsArticle の mainEntityOfPage が自分の住所でない")
+    pub, mod = art.get("datePublished", ""), art.get("dateModified", "")
+    if pub != b.get("published") or not mod or mod < pub:
+        out.append("NewsArticle の datePublished・dateModified が本文の日時と合わない")
+    for k in ("author", "publisher"):
+        o = art.get(k) or {}
+        if o.get("@type") != "Organization" or o.get("@id") != ORG_ID or o.get("name") != NP.PG[lang_of(r)]["org"]:
+            out.append(f"NewsArticle の {k} が当社（Organization）でない")
+    img = art.get("image")
+    if (img is not None) != (b.get("image") is not None) or (img and not all(str(i).startswith(BASE + "/") for i in img)):
+        out.append("NewsArticle の image は、自社の図を決めた本だけ")
+    if not any(o.get("@type") == "BreadcrumbList" for o in lds):
+        out.append("構造化データに BreadcrumbList が無い")
+    for m in re.finditer(r'<img [^>]*src="([^"]+)"', text):
+        if not m.group(1).startswith("/"):
+            out.append(f"自社の物でない画像: {m.group(1)[:60]}")
+    main = text.split("<!-- ScienceX Footer", 1)[0]           # 下の帯（全頁で同じ部品）の中のリンクは見ない
+    for m in re.finditer(r'href="(%s[^"]*)"' % re.escape(MARKET_HOSTS[0]), main):
+        if "src=" + NP.MARKET_SRC not in m.group(1):
+            out.append(f"蓄電所マーケット行きのリンクに ?src={NP.MARKET_SRC} が無い: {html.unescape(m.group(1))[:70]}")
+    if e_url(r["url"]) not in text:
+        out.append("配信先の頁へのリンクが無い")
+    return out
+
+
+def e_url(u: str) -> str:
+    return html.escape(u, quote=True)
+
+
+def page_targets(d: dict):
+    """(1本ごとの頁 {ファイル: 中身}, 頁の点検の訳の並び)。"""
+    out, bad = {}, []
+    for r in d.get("releases", []):
+        b = load_body(r["id"])
+        if not b:
+            continue
+        text = NP.render_page(r, b, page_ctx(d, r, b))
+        bad += [f"{NP.page_path(r)}: {why}" for why in page_problems(text, r, b)]
+        out[os.path.join(ROOT, NP.page_file_rel(r))] = text
+    return out, bad
+
 
 def targets(d: dict) -> dict:
     out = {os.path.join(ROOT, FILES[lg]): render(d, lg) for lg in ("ja", "en")}
-    out[SITEMAP] = sitemap_text(open(SITEMAP, encoding="utf-8").read(), d["modified"])
+    pages, bad = page_targets(d)
+    if bad:
+        raise SystemExit("\n".join("頁が決まりに触れる: " + b for b in bad))
+    out.update(pages)
+    out[SITEMAP] = sitemap_pages(sitemap_text(open(SITEMAP, encoding="utf-8").read(), d["modified"]), d)
+    return out
+
+
+def stale_pages(want: dict) -> list:
+    """置き場に在るのに、データに無い1本ごとの頁（本文を外した本・住所が変わった本の残り）。"""
+    out = []
+    for rel in PAGE_DIRS:
+        dd = os.path.join(ROOT, rel)
+        for fn in sorted(os.listdir(dd)) if os.path.isdir(dd) else []:
+            f = os.path.join(dd, fn)
+            if fn.endswith(".html") and f not in want:
+                out.append(f)
     return out
 
 
@@ -535,7 +876,8 @@ def build(check: bool) -> int:
     if bad:
         return 1
     drift = 0
-    for path, text in targets(d).items():
+    want = targets(d)
+    for path, text in want.items():
         cur = open(path, encoding="utf-8").read() if os.path.isfile(path) else None
         if cur == text:
             continue
@@ -543,9 +885,17 @@ def build(check: bool) -> int:
             print("ずれ:", os.path.relpath(path, ROOT))
             drift += 1
         else:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)
             print("書いた:", os.path.relpath(path, ROOT))
+    for path in stale_pages(want):
+        if check:
+            print("ずれ（データに無い頁）:", os.path.relpath(path, ROOT))
+            drift += 1
+        else:
+            os.remove(path)
+            print("消した（データに無い頁）:", os.path.relpath(path, ROOT))
     if check:
         return 1 if drift else 0
     return 0
@@ -564,8 +914,14 @@ def en_of(page: str) -> str:
     return p if page_file(p) else ""
 
 
-def fetch_ok(url: str, title: str) -> str:
-    """配信先の住所を1回だけ読み、200 で題が頁に在れば ""、違えば訳を返す（User-Agent に社名・連絡先は付けない）。"""
+def read_outlet(url: str, html_file: str = ""):
+    """配信先の頁を1回だけ読む（User-Agent に社名・連絡先は付けない）。(訳, 頁の中身)。読めたら訳は ""。
+    html_file があれば、保存してある配信先の頁をそこから読む（配信先につながらない所で使う）。"""
+    if html_file:
+        try:
+            return "", open(html_file, encoding="utf-8", errors="replace").read()
+        except OSError as ex:
+            return f"読めない: {ex}", ""
     import urllib.error
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -573,14 +929,44 @@ def fetch_ok(url: str, title: str) -> str:
         with urllib.request.urlopen(req, timeout=20) as res:
             code, body = res.status, res.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as ex:
-        return f"HTTP {ex.code}（まだ配信されていないか、住所が違う）"
+        return f"HTTP {ex.code}（まだ配信されていないか、住所が違う）", ""
     except Exception as ex:   # noqa: BLE001
-        return f"読めない: {ex}"
+        return f"読めない: {ex}", ""
     if code != 200:
-        return f"HTTP {code}"
+        return f"HTTP {code}", ""
+    return "", body
+
+
+def fetch_ok(url: str, title: str, html_file: str = ""):
+    """配信先の住所を1回だけ読み、200 で題が頁に在れば ("", 頁の中身)、違えば (訳, "")。"""
+    why, body = read_outlet(url, html_file)
+    if why:
+        return why, ""
     if squash(title) not in squash(body):
-        return "題が配信先の頁に無い（配信先の頁の字のまま渡す）"
-    return ""
+        return "題が配信先の頁に無い（配信先の頁の字のまま渡す）", ""
+    return "", body
+
+
+def make_body(r: dict, page_text: str, old: dict | None = None, image: dict | None = None, market: str = ""):
+    """配信先の頁の中身から、1本の本文を作って点検する。(本文, 訳の並び)。訳があれば頁にしない。
+    old（前に作った本文）があれば、当サイトに載せた日・人が決めた図と入口と allow を引き継ぐ。"""
+    ex = NP.extract(r["outlet"], page_text)
+    if not ex["blocks"]:
+        return None, ["配信先の頁に、本文の入れ物が見つからない（配信先の頁の作りが変わった）"]
+    old = old or {}
+    b = {"id": r["id"], "source": r["url"], "published": ex["published"] or f"{r['date']}T00:00:00+09:00",
+         "posted": old.get("posted") or today_jst(), "title": r["title"], "subtitle": ex["subtitle"], "blocks": ex["blocks"]}
+    if old and (old.get("blocks") != b["blocks"] or old.get("subtitle") != b["subtitle"]):
+        b["modified"] = today_jst()
+    elif old.get("modified"):
+        b["modified"] = old["modified"]
+    for k, v in (("image", image or old.get("image")), ("market", market or old.get("market")), ("allow", old.get("allow"))):
+        if v:
+            b[k] = v
+    bad = []
+    if squash(ex["title"]) and squash(ex["title"]) != squash(r["title"]):
+        bad.append("配信先の頁の題が、一覧の題と違う")
+    return b, bad + body_problems_for(b, r)
 
 
 def cmd_add(a) -> int:
@@ -589,39 +975,121 @@ def cmd_add(a) -> int:
     num = re.sub(r"\D+", "-", a.url.split("/")[-1].replace(".html", "")).strip("-")
     rec = {"id": f"{date}-{a.outlet}-{num}", "date": date, "outlet": a.outlet, "url": a.url,
            "title": a.title.strip(), "page": a.page}
+    if a.lang == "en":
+        rec["lang"] = "en"
     if any(r["url"] == a.url for r in d["releases"]):
         raise SystemExit(f"もう載っている: {a.url}")
+    if a.alt:
+        other = next((r for r in d["releases"] if r["id"] == a.alt), None)
+        if not other or other.get("alt") or lang_of(other) == lang_of(rec):
+            raise SystemExit(f"--alt は、別の言葉で配信した同じ発表の本の id（まだ対の無い本）: {a.alt}")
+        rec["alt"], other["alt"] = other["id"], rec["id"]
+    image = image_of(a.image, a.page if is_local(a.page) else "") if a.image else None
+    if a.market and not a.market.startswith(MARKET_HOSTS[0] + "/"):
+        raise SystemExit("--market は蓄電所マーケットの住所")
     d["releases"].append(rec)
     bad = problems(d)
     if bad:
         for b in bad:
             print("決まりに触れる:", b)
         return 1
-    if not a.no_fetch:
-        why = fetch_ok(a.url, rec["title"])
+    page_text = ""
+    if not a.no_fetch or a.html:
+        why, page_text = fetch_ok(a.url, rec["title"], a.html or "")
         if why:
             print("足さない:", why)
             return 1
     d["modified"] = today_jst()
     save(d)
     print("足した:", rec["id"], "／", rec["title"])
+    if page_text:
+        body, why = make_body(rec, page_text, image=image, market=a.market or "")
+        if why:
+            print("1本の頁は作らない（一覧の行だけ）:", " ／ ".join(why))
+        else:
+            save_body(body)
+            print("1本の頁:", NP.page_path(rec))
+    else:
+        print("1本の頁は作っていない（配信先を読んでいない）。後から: build_newsroom.py body --id", rec["id"])
     return build(check=False)
+
+
+def cmd_body(a) -> int:
+    """もう一覧に在る本の本文を、配信先の頁から取り出して1本の頁にする（後から埋める・作り直す）。"""
+    d = load()
+    by_id = {r["id"]: r for r in d["releases"]}
+    if a.id:
+        if a.id not in by_id:
+            raise SystemExit(f"一覧に無い id: {a.id}")
+        todo = [by_id[a.id]]
+    elif a.missing:
+        todo = [r for r in d["releases"] if not has_page(r) and not r.get("nopage")]
+    else:
+        raise SystemExit("--id <id> か --missing")
+    made, skipped, failed = 0, 0, 0
+    for r in todo:
+        if r.get("nopage"):
+            print(f"頁にしない本（{r['nopage']}）: {r['id']}")
+            skipped += 1
+            continue
+        src = a.html or (os.path.join(a.html_dir, r["id"] + ".html") if a.html_dir else "")
+        why, page_text = fetch_ok(r["url"], r["title"], src)
+        if why:
+            print(f"読めない: {r['id']}: {why}")
+            failed += 1
+            continue
+        image = image_of(a.image, r["page"] if is_local(r["page"]) else "") if a.image else None
+        body, bad = make_body(r, page_text, old=load_body(r["id"]), image=image, market=a.market or "")
+        if bad:
+            print(f"頁にしない: {r['id']}: " + " ／ ".join(bad))
+            skipped += 1
+            continue
+        if body != load_body(r["id"]):
+            save_body(body)
+            made += 1
+            print("1本の頁:", NP.page_path(r), "／", r["title"][:40])
+        if a.sleep and r is not todo[-1] and not src:
+            import time
+            time.sleep(a.sleep)
+    print(f"作った・直した {made} 本／頁にしない {skipped} 本／読めない {failed} 本")
+    if made:
+        d["modified"] = today_jst()
+        save(d)
+    rc = build(check=False)
+    return rc or (1 if failed else 0)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
     sub = ap.add_subparsers(dest="cmd")
-    p = sub.add_parser("add", help="配信済みになった本を1行足す")
+    p = sub.add_parser("add", help="配信済みになった本を1行足し、1本の頁を作る")
     p.add_argument("--outlet", required=True, choices=sorted(OUTLETS))
     p.add_argument("--url", required=True, help="配信後の住所")
     p.add_argument("--title", required=True, help="配信した題（配信先の頁の字のまま）")
     p.add_argument("--page", required=True, help="関係する自社の頁（/research/2026-12）か蓄電所マーケットの頁")
     p.add_argument("--date", help="配信の日 YYYY-MM-DD（省くと今日・日本時間）")
-    p.add_argument("--no-fetch", action="store_true", help="配信先を読まずに足す（配信済みを目で確かめたときだけ）")
+    p.add_argument("--no-fetch", action="store_true", help="配信先を読まずに足す（配信済みを目で確かめたときだけ。1本の頁は作らない）")
+    p.add_argument("--html", help="保存してある配信先の頁（配信先につながらない所で、読む代わりに渡す）")
+    p.add_argument("--lang", choices=["ja", "en"], default="ja", help="配信した本の言葉（en の頁は /en/newsroom/<slug>）")
+    p.add_argument("--alt", help="同じ発表を別の言葉で配信した本の id（互いを対にする）")
+    p.add_argument("--image", help="本文が指す自社の頁の図（リポジトリに在る PNG。例 /research/2026-12/f4.png）")
+    p.add_argument("--market", help="話題に合う蓄電所マーケットの入口（例 https://dealroom.scix.co.jp/catalog/area/chugoku）")
+    p = sub.add_parser("body", help="もう一覧に在る本の1本の頁を、配信先の頁から作る・作り直す")
+    p.add_argument("--id", help="1本だけ")
+    p.add_argument("--missing", action="store_true", help="本文をまだ持っていない本の全部")
+    p.add_argument("--html", help="保存してある配信先の頁（--id と使う）")
+    p.add_argument("--html-dir", help="保存してある配信先の頁の置き場（<id>.html）")
+    p.add_argument("--image", help="本文が指す自社の頁の図（--id と使う）")
+    p.add_argument("--market", help="話題に合う蓄電所マーケットの入口（--id と使う）")
+    p.add_argument("--sleep", type=float, default=2.0, help="配信先を続けて読むときの間（秒）")
     a = ap.parse_args()
     if a.cmd == "add":
         return cmd_add(a)
+    if a.cmd == "body":
+        if (a.html or a.image or a.market) and not a.id:
+            raise SystemExit("--html・--image・--market は --id と使う")
+        return cmd_body(a)
     return build(check=a.check)
 
 
