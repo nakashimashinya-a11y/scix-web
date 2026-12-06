@@ -99,7 +99,14 @@
     '/column-study-reply',
     '/column-study-reply-2',
     '/column-study-reply-3',
-    '/column-study-reply-4'
+    '/column-study-reply-4',
+    '/column-cubicle-transformer',
+    '/column-cubicle-transformer-cubicle',
+    '/column-cubicle-transformer-transformer',
+    '/column-cubicle-transformer-siting',
+    '/column-cubicle-transformer-law',
+    '/column-cubicle-transformer-supply',
+    '/column-cubicle-transformer-future'
   ];
   // Columns with an English page but no Chinese page yet: the 简中 link goes to the Chinese knowledge hub.
   var NO_ZH_COLUMNS = [];
