@@ -688,7 +688,33 @@ def movers_tests(d):
         assert ("%sの値段（速報値）" % b.dw(day, lang) if J else "Prices for %s (preliminary)" % b.dw(day, lang)) in htmllib.unescape(sec(b.render(y3, lang, "2026-11-24", "2026-11", allf)[0], "today"))
         # あすの分まで在る日の見出し
         h2 = b.render(make_movers(x, is_tomorrow=True), lang, "2026-11-24", "2026-11", allf)[0]
-        assert ("あす%sの値段が決まりました（速報値）" % b.dw(day, lang) if J else "Prices for tomorrow, %s, are set (preliminary)" % b.dw(day, lang)) in htmllib.unescape(sec(h2, "today"))
+        assert ("%sの値段が決まりました（前の日の午後に公表・速報値）" % b.dw(day, lang) if J else "Prices for %s are set (published the afternoon before, preliminary)" % b.dw(day, lang)) in htmllib.unescape(sec(h2, "today"))
+        assert ("あす%s" % b.dw(day, lang)) not in htmllib.unescape(sec(h2, "today")), "頁は次の日の朝も読まれる＝「あす」と書かず日付で"
+        # 更新の日時（2026-12-07 中島「何月ナン日のナン時更新とちゃんと分かるようにして」）: 頭に「◯月◯日（◯）◯:◯◯ 更新」と値段を取った日時
+        pmx = dict(make_movers(x, is_tomorrow=True), generated_at="2026-11-24T14:52:10+09:00",
+                   fetch={"mode": "pm", "eprx_at": "2026-11-24T14:45:20+09:00", "jepx_at": "2026-11-24T14:47:01+09:00"})
+        hp = b.render(pmx, lang, "2026-11-24", "2026-11", allf)[0]
+        hero = htmllib.unescape(hp.split('<section class="hero">')[1].split("</section>")[0])
+        assert ('<time datetime="2026-11-24T14:52+09:00">%s%s14:52%s</time>' % (b.dw("2026-11-24", lang), "" if J else ", ", "" if J else " JST")) in hero, "頭に更新の日時"
+        assert ("毎日15時すぎに、次の日の決まった値段を足します" if J else "Every day after 15:00 JST we add the next day's settled prices") in hero
+        assert ("値段の取得</small> 11月24日 14:45" if J else "Prices fetched</small> Nov 24 14:45 JST") in hero, "札に値段を取った日時"
+        assert ("毎日更新（見通し）" if J else "Updated daily (outlook)") in hero and ("毎朝" not in hero if J else "every morning" not in hero)
+        # 午後の版で見通しが「作った日の次の次の日」から始まる日: 札と図は「あす」と書かず日付（頁は次の日の朝も読まれる）
+        pm2 = copy.deepcopy(pmx)
+        for c, v in (pm2["outlook"].get("daily") or {}).items():
+            for r in v.get("fcst") or []:
+                r["date"] = (datetime.date.fromisoformat(r["date"]) + datetime.timedelta(days=1)).isoformat()
+        first = pm2["outlook"]["daily"]["1-0"]["fcst"][0]["date"]
+        hp2 = b.render(pm2, lang, "2026-11-24", "2026-11", allf)[0]
+        dj = json.loads(hp2.split('id="fl-area-data">')[1].split("</script>")[0])
+        assert dj["tw"] == b.dw(first, lang) and dj["twc"] == b.dw(first, lang), "図の札の日の呼び方が日付"
+        vt2 = htmllib.unescape(sec(hp2, "today"))
+        assert (b.dw(first, lang) + " ") in vt2 if J else ("on " + b.dw(first, lang)) in vt2, "要点の見通しの文が日付"
+        assert ("あす " not in vt2) if J else ("tomorrow (" not in vt2), "午後の版の要点に「あす」の見通しを書かない"
+        amx = dict(make_movers(x), generated_at="2026-11-24T06:31:00+09:00")          # 朝の版（取得の記録なし）: 更新の日時は出し、札は今までの「◯月◯日の朝」
+        ha = htmllib.unescape(b.render(amx, lang, "2026-11-24", "2026-11", allf)[0].split('<section class="hero">')[1].split("</section>")[0])
+        assert (("%s6:31" if J else "%s, 6:31") % b.dw("2026-11-24", lang)) in ha and ("毎朝7時ごろに" if J else "Rebuilt every morning around 7:00 JST") in ha
+        assert ("公表データの取り直し</small> 11月24日の朝" if J else "Data re-fetched</small> on the morning of Nov 24") in ha
         # 見通しの式（仕事 A）が日による上がり下がりを言える所: その文だけ（全国の行と、その管区の行）
         nd = {"date": "2026-11-24", "kind": "off_to_weekday", "dir": "up", "hit": 36 / 37, "n": 37, "why_ja": "あ", "why_en": "a"}
         for z in (make_movers(x, outlook_area={"3-2": {"九州": {"next_dir": nd}}}),
