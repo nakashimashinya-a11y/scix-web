@@ -2667,12 +2667,14 @@ def news_move(m, lang):
     side = (m.get("side") or {}).get("ja" if J else "en") or ""
     rs = [r for r in (m.get("reasons") or []) if isinstance(r, dict) and r.get("cert") in CERT_JA]
     unknown = not rs or rs[0]["cert"] == "unknown"
-    why = "" if unknown else (rs[0].get("ja" if J else "en") or "")
+    part = unknown and bool(rs) and rs[0].get("kind") == "partial"      # 出来事は分かっていないが、毎日の回が「分かった所まで」を書いた行（束の reasons[].kind = partial）
+    why = (rs[0].get("ja" if J else "en") or "") if (part or not unknown) else ""
     if not _clean(lang, name, price, side, why, t):
         return None
     chip = ('<span class="fl-cert u">%s</span>' % esc("出来事はまだ分かっていません" if J else "Cause not yet identified")) if unknown else ""   # 分からない時は、値段の行の札だけ（同じ文を毎回くり返さない）
     h = '<li><span class="n">%s</span><span class="p %s">%s</span>%s%s<span class="t">%s</span>%s</li>' % (
         esc(name), "up" if up else "dn", esc(price), chip, ('<span class="s">%s</span>' % esc(t)) if t else "", esc(side),
+        ('<span class="s">%s</span>' % esc(why)) if (why and part) else
         ('<span class="s"><span class="fl-cert">%s</span>%s</span>' % (esc(CERT_JA[rs[0]["cert"]] if J else CERT_EN[rs[0]["cert"]]), esc(why))) if why else "")
     return h, unknown
 
