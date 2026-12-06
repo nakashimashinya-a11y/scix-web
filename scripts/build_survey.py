@@ -14,7 +14,7 @@
   1. 買主のリクエスト1件ごとに、書いてある条件を1つずつ足して、合う売り案件の数（エリア → 電圧 → 渡し方 → 手続きの段 → 運転開始の期限）。
      リクエスト全体の中央値・最小・最大・真ん中の半分（四分位）と、全条件で合う数の区切りごとのリクエストの数。
   2. 管区ごとに、工事費負担金が支払済以上と分かる案件・それより前の段の案件・段の表示のない案件の数。
-  3. 高圧の完成渡し（「両方」を含む）で、負担金支払済以上かつ運転開始の見込みが時点の月の12か月先まで（運転中を含む）の数を、管区ごとに。
+  3. 高圧の完成渡し（「両方」は含めない＝蓄電所マーケットの「高圧・完成渡し」の入口の頁と同じ数え方）で、負担金支払済以上かつ運転開始の見込みが時点の月の12か月先まで（運転中を含む）の数を、管区ごとに。
   決め: 運転開始の見込みが空の案件は期限の条件に合わない扱い・「両方」の案件はどちらの渡し方にも合う扱い・必須と「あれば」は区別しない・
         段の表示のない案件は段の条件に合わない扱い・件数が MIN_AREA 未満の管区は「そのほかの管区」にまとめる（まとめた管区の名前は書かない）。
 
@@ -193,7 +193,7 @@ def count(cards, needs, as_of, generated_at=""):
     def hv_cell(xs):
         return {"n": len(xs), "paid": sum(1 for c in xs if _level(c) >= PAID_LEVEL), "soon": sum(1 for c in xs if _by(c, lim)),
                 "both": sum(1 for c in xs if _level(c) >= PAID_LEVEL and _by(c, lim))}
-    hv = [c for c in cards if c.get("voltage") == "高圧" and c.get("saleType") in ("完成渡し", "両方")]
+    hv = [c for c in cards if c.get("voltage") == "高圧" and c.get("saleType") == "完成渡し"]   # 「両方」は入れない＝マーケットの入口の頁の件数と同じ
     both = [c for c in hv if _level(c) >= PAID_LEVEL and _by(c, lim)]
     return {
         "issue": as_of[:7], "asOf": as_of, "sourceGeneratedAt": generated_at,
@@ -579,7 +579,7 @@ def overview(d, lang):
     <li>運転開始の期限の条件（たとえば「2028年3月まで」）は、売り案件の運転開始の見込みの月がその月まで（その月を含みます）の時と、運転中の時に、合うと数えました。見込みが日付まである時は、月で比べています。見込みのない売り案件は、合わない扱いです。</li>
     <li>渡し方が「両方」（完成渡しでも権利渡しでもよい）の売り案件は、どちらの渡し方の条件にも合う扱いです。渡し方の表示のない売り案件は、渡し方の条件に合わない扱いです。</li>
     <li>図3: 「支払済と分かる」は、電力の手続きの段が「工事負担金 支払済」「完工済み」「需給調整参加済み」のどれかの売り案件です。</li>
-    <li>図4: 高圧の完成渡し（渡し方が「両方」のものを含む）のうち、上の「支払済と分かる」に当たり、かつ運転開始の見込みが{ja_ym(lim)}まで（時点の月の12か月先まで）か運転中の売り案件です。このうち運転中は{hv['bothRunning']}件、見込みの月が時点より前のままのものは{hv['bothPastDue']}件です。</li>
+    <li>図4: 高圧の完成渡し（渡し方が「両方」のものは含めません。蓄電所マーケットの「高圧・完成渡し」の頁と同じ数え方です）のうち、上の「支払済と分かる」に当たり、かつ運転開始の見込みが{ja_ym(lim)}まで（時点の月の12か月先まで）か運転中の売り案件です。このうち運転中は{hv['bothRunning']}件、見込みの月が時点より前のままのものは{hv['bothPastDue']}件です。</li>
     <li>中央値は、リクエストを合う売り案件の少ない順に並べた時の、真ん中の値です（偶数の時は真ん中の2つの平均）。</li>
   </ul></dd>
   <dt>読む時の注意</dt><dd><ul>
@@ -606,7 +606,7 @@ def overview(d, lang):
     <li>A deadline condition (for example “by March 2028”) is met when the listing's planned month of start is on or before that month (the month itself counts), or the plant is already operating. Where the plan gives a day, we compare by month. A listing with no planned start does not match.</li>
     <li>A listing offered as “either” (completed-build handover or transfer of rights) matches both deal types. A listing with no deal type shown does not match a deal-type condition.</li>
     <li>Figure 3: “shown as paid” means the listing's stage is grid connection cost paid, construction completed, or in the balancing market.</li>
-    <li>Figure 4: high-voltage completed-build listings (including “either”) that are “shown as paid” and whose planned start is by {en_ym(lim)} (12 months after the month of the survey) or that are operating. Of these, {hv['bothRunning']} are operating and {hv['bothPastDue']} still show a planned month earlier than the survey month.</li>
+    <li>Figure 4: high-voltage completed-build listings (excluding “either”, the same count as the market’s high-voltage completed-build page) that are “shown as paid” and whose planned start is by {en_ym(lim)} (12 months after the month of the survey) or that are operating. Of these, {hv['bothRunning']} are operating and {hv['bothPastDue']} still show a planned month earlier than the survey month.</li>
     <li>The median is the middle value when the requests are ordered by the number of matching listings (the mean of the two middle values when the count is even).</li>
   </ul></dd>
   <dt>Notes for readers</dt><dd><ul>
