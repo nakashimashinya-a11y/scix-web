@@ -383,6 +383,7 @@ def main():
     area_why_events_tests(d)
     area_why_v2_tests(d)
     area_reasons_tests(d)
+    movers_tests(d)
     print("ok")
 
 
@@ -604,6 +605,101 @@ def embed_tests(d):
     emb_src = [s for s, v in hd.items() if "frame-ancestors" in v.get("Content-Security-Policy", "")]
     assert len(allsrc) == 1 and "embed/" in allsrc[0] and "(?!" in allsrc[0] and hd[allsrc[0]]["X-Frame-Options"] == "SAMEORIGIN", hd
     assert len(emb_src) == 1 and "X-Frame-Options" not in hd[emb_src[0]] and hd[emb_src[0]]["Content-Security-Policy"] == "frame-ancestors *", hd
+
+
+def make_movers(x, is_tomorrow=False, outlook_area=None):
+    """合成の「大きく動いた所」（bin/market_movers.py の eprx.movers と同じ形）。管区の無い行と、公開してはいけない語の入った行を1つずつ混ぜる（頁はその行だけ落とす）。"""
+    day = x["eprx"]["day"]["date"]
+    pd = (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat()
+    nx = lambda k: (datetime.date.fromisoformat(day) + datetime.timedelta(days=k)).isoformat()  # noqa: E731
+    mv = {"ok": True, "v": 1, "made_on": day, "day": day, "prev_day": pd, "is_tomorrow": is_tomorrow,
+          "rule": {"min_price": 1.0, "min_abs": 0.5, "min_rate": 0.3, "min_won": 5.0, "max": 5, "hit": 0.7, "hit_n": 15, "since": "2026-03-14"},
+          "moves": [
+              {"area": "東京", "dir": "up", "lead": "2-1", "prev": {"price": 0.87, "req": 87.0, "bid": 400.0}, "cur": {"price": 2.12, "req": 237.0, "bid": 330.0},
+               "also": [{"code": "1-0", "prev": 1.0, "cur": 1.5}, {"code": "4-0", "prev": 1.0, "cur": 1.6}],
+               "side": {"kind": "both", "ja": "送配電会社が買う量は、87MWから237MWに増えました。", "en": "The volume the grid company bought went from 87 MW to 237 MW."},
+               "reasons": [{"kind": "pumped", "cert": "sure", "ja": "東京の送配電会社は、揚水発電所を契約で確保しています。", "en": "The Tokyo grid company has pumped storage under contract."}]},
+              {"area": "九州", "dir": "down", "lead": "3-2", "prev": {"price": 3.84, "req": 211.0, "bid": 478.0}, "cur": {"price": 1.21, "req": 211.0, "bid": 603.0}, "also": [],
+               "side": {"kind": "bid", "ja": "売り手の申し込みは、478MWから603MWに増えました。", "en": "Offers went from 478 MW to 603 MW."},
+               "reasons": [{"kind": "unknown", "cert": "unknown", "ja": "そうなった出来事は、まだ分かっていません。", "en": "Not yet known."}]},
+              {"area": "沖縄", "dir": "up", "lead": "1-0", "prev": {"price": 1.0, "req": 1.0, "bid": 1.0}, "cur": {"price": 2.0, "req": 1.0, "bid": 1.0}, "also": [],
+               "side": {"kind": "price", "ja": "沖縄の行。", "en": "Okinawa row."}, "reasons": []},
+              {"area": "北陸", "dir": "up", "lead": "1-0", "prev": {"price": 1.9, "req": 66.0, "bid": 52.0}, "cur": {"price": 2.49, "req": 66.0, "bid": 18.0}, "also": [],
+               "side": {"kind": "bid", "ja": "売主の申し込みが減りました。", "en": "Sellers offered less."}, "reasons": []}],
+          "ahead": {"from": nx(1), "to": nx(7), "items": [
+              {"date": nx(1), "date_end": None, "kind": "weekday", "area": None, "cert": "sure", "ja": "あすの行。", "en": "Tomorrow row.",
+               "effect_cert": "probably", "effect_ja": "これまで、37回のうち36回、上がりました。", "effect_en": "Rose 36 times out of 37."},
+              {"date": nx(3), "date_end": None, "kind": "outage", "area": "東北", "cert": "sure", "ja": "東北の停止の行。", "en": "Tohoku outage row."},
+              {"date": nx(4), "date_end": None, "kind": "event", "area": None, "cert": "sure", "ja": "地番 12-3 の行。", "en": "Lot row."}],
+              "note_ja": "発電所の停止と揚水発電所の計画は、変わることがあります。", "note_en": "Plans for plant outages and pumped storage can change."},
+          "sources": {"ja": "取引所", "en": "EPRX"}}
+    if outlook_area:
+        mv["outlook_area"] = outlook_area
+    y = copy.deepcopy(x)
+    y["eprx"]["movers"] = mv
+    return y
+
+
+def movers_tests(d):
+    """きょうの要点の頭（2026-12-06 中島「毎日同じことしか書いてない。…ちゃんと仕事して」）: 大きく動いた所・これから1週間で変わる事・見通し（日による上がり下がりが言える所だけ）・管区の違い。
+    eprx.movers が無い・ok でない・受渡日が違う日は、今までの頭のまま（1文字も変わらない）。「今月の動き3つ」は報道発表の道具が読める形のまま。"""
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    x = with_simple(d)
+    base = {lang: b.render(x, lang, "2026-11-24", "2026-11", allf)[0] for lang in ("ja", "en")}
+    for bad in ({"ok": False, "v": 1, "why": "x"}, dict(make_movers(x)["eprx"]["movers"], day="2026-11-01"), dict(make_movers(x)["eprx"]["movers"], moves=None)):
+        y = copy.deepcopy(x)
+        y["eprx"]["movers"] = bad
+        for lang in ("ja", "en"):
+            assert b.render(y, lang, "2026-11-24", "2026-11", allf)[0] == base[lang], "使えない movers の日は今の頁のまま"
+    day = x["eprx"]["day"]["date"]
+    for lang in ("ja", "en"):
+        J = lang == "ja"
+        y = make_movers(x)
+        html, moves, _, core = b.render(y, lang, "2026-11-24", "2026-11", allf)
+        check_page(html, lang, y, ORDER_S)
+        no_none(html, "movers")
+        if J:
+            check_moves(html, moves)
+            assert moves == b.render(x, lang, "2026-11-24", "2026-11", allf)[1], "今月の動き3つの文は前と同じ"
+        assert not b.safety([core]) and not b.safety([core], b.brp.FORBIDDEN_EN if not J else None), "公開してはいけない語の行は落とす（頁は止めない）"
+        td = sec(html, "today")
+        vt = htmllib.unescape(visible_text(td))
+        assert ("きょう%sの値段（速報値）" % b.dw(day, lang) if J else "Today's prices, %s (preliminary)" % b.dw(day, lang)) in vt
+        assert td.count('<ol class="fl-mvs">') == 1 and len(re.findall(r"(?s)<ol class=\"fl-mvs\">(.*?)</ol>", td)[0].split("<li>")) - 1 == 2, "管区の無い行・語の当たる行は出さない"
+        assert ("東京の二次調整力①：" if J else "Tokyo, secondary reserve 1:") in vt and ("0.87円 → 2.12円（上がりました）" if J else "0.87 → 2.12 yen (up)") in vt
+        assert ("同じ日に、一次調整力・複合商品も上がりました。" if J else "Primary reserve and composite product also went up the same day.") in vt
+        assert ("出来事はまだ分かっていません" if J else "Cause not yet identified") in vt and vt.count("出来事はまだ分かっていません" if J else "Cause not yet identified") == 2, "分からない行は札だけ（＋読み方の中で1回）"
+        assert "沖縄" not in vt and "Okinawa" not in vt and "売主" not in html and "Sellers" not in vt and "地番" not in html
+        assert '<details class="fl-nd">' in td, "値段が動くしくみの説明は、たたんで1回"
+        assert ("全国の平均: 一次調整力" if J else "National averages: primary reserve") in vt and 'href="#national"' in td
+        assert ("これから1週間で変わる事" if J else "What changes in the next 7 days") in vt and td.count('<ul class="fl-ahs">') == 1
+        assert ("あすの行。" if J else "Tomorrow row.") in vt and ("おそらく、です" if J else "Probably") in vt and ("東北の停止の行。" if J else "Tohoku outage row.") in vt
+        assert vt.count("変わることがあります" if J else "can change") == 1, "計画の注は1回"
+        assert ("上がるか下がるかは、過去のデータではほとんど読めません" if J else "can hardly be predicted from past data") not in vt, "毎日同じ段落は出さない"
+        assert ("ほかの管区と待機は、日による上がり下がりを過去のデータでは読めないので、いまの水準と幅を図に出しています。" if J else
+                "For other areas and products, past data cannot tell whether the next day will be higher or lower") in vt
+        assert td.count('<span class="fl-nat">') == 1 and len(re.findall(r'<span class="fl-ao" data-area="([a-z]+)" hidden>', td)) == 9
+        assert htmllib.unescape(td.split('<span class="fl-nat">')[1].split("</span>")[0]) == b.lead_text(y, y["outlook"]["long"], lang, b.NAT)[0], "日による上がり下がりが無い日は、全国の水準と幅"
+        assert ("これから7日" if J else "Next 7 days") not in vt and "#schedule" in td and "#outlook" in td
+        assert ("管区を並べると" if J else "Across areas") in vt
+        assert ".fl-mvs" in html and ".fl-mvs" not in base[lang], "新しい頭の飾りは、新しい頭の日だけ"
+        y3 = make_movers(x)
+        y3["eprx"]["movers"]["made_on"] = "2026-11-30"                               # 束を作った日より前の受渡日（古い日）は、日付だけの見出し
+        assert ("%sの値段（速報値）" % b.dw(day, lang) if J else "Prices for %s (preliminary)" % b.dw(day, lang)) in htmllib.unescape(sec(b.render(y3, lang, "2026-11-24", "2026-11", allf)[0], "today"))
+        # あすの分まで在る日の見出し
+        h2 = b.render(make_movers(x, is_tomorrow=True), lang, "2026-11-24", "2026-11", allf)[0]
+        assert ("あす%sの値段が決まりました（速報値）" % b.dw(day, lang) if J else "Prices for tomorrow, %s, are set (preliminary)" % b.dw(day, lang)) in htmllib.unescape(sec(h2, "today"))
+        # 見通しの式（仕事 A）が日による上がり下がりを言える所: その文だけ（全国の行と、その管区の行）
+        nd = {"date": "2026-11-24", "kind": "off_to_weekday", "dir": "up", "hit": 36 / 37, "n": 37, "why_ja": "あ", "why_en": "a"}
+        for z in (make_movers(x, outlook_area={"3-2": {"九州": {"next_dir": nd}}}),
+                  dict(make_movers(x), outlook=dict(x["outlook"], area={"3-2": {"九州": {"next_dir": nd}}}))):
+            h3 = b.render(z, lang, "2026-11-24", "2026-11", allf)[0]
+            t3 = sec(h3, "today")
+            want = ("九州の三次調整力②は、%sは休みの日のあとの平日に戻るので、高くなりやすい見通しです（3月14日から、休みの日から平日に替わった日の37回のうち36回、上がりました）。" % b.dw("2026-11-24", lang)) if J else \
+                "Tertiary reserve 2 in Kyushu is likely to be higher on %s, as it returns to a weekday after non-working days (since Mar 14, it rose on 36 of 37 days going from a non-working day to a weekday)." % b.dw("2026-11-24", lang)
+            assert htmllib.unescape(t3.split('<span class="fl-nat">')[1].split("</span>")[0]) == want, htmllib.unescape(t3.split('<span class="fl-nat">')[1].split("</span>")[0])
+            assert want in htmllib.unescape(t3.split('<span class="fl-ao" data-area="kyushu" hidden>')[1].split("</span>")[0])
+            assert htmllib.unescape(t3.split('<span class="fl-ao" data-area="tokyo" hidden>')[1].split("</span>")[0]) == b.lead_text(z, z["outlook"]["long"], lang, "東京")[0]
 
 
 def simple_tests(d):
