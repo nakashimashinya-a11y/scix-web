@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- scripts/build_reading_guides.py が scripts/data/reading_guides.json と各コラムの頁の字から作る頁（手で直さない） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-date{font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+h2{font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:28px 0 10px;line-height:1.5}
+p{margin-bottom:20px}
+ul,ol{margin:0 0 20px 1.4em}
+li{margin-bottom:8px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.95em;line-height:2}
+.highlight-box .box-label{font-weight:700;color:var(--navy);margin-bottom:6px}
+.highlight-box ul{margin-bottom:0}
+.source{font-size:.78em;color:var(--text-light);margin:-8px 0 20px}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.comparison-table{width:100%;border-collapse:collapse;font-size:.88em}
+.comparison-table th{background:var(--navy);color:#fff;padding:12px 16px;text-align:left;font-weight:500;font-size:.88em}
+.comparison-table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.guide-more{font-size:.9em;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:10px 16px}
+.guide-more a,.guide-go a,.article-body p a,.article-body li a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent)}
+.guide-go{font-weight:600}
+.guide-toc{margin:28px 0;padding:16px 22px;border:1px solid var(--border);border-radius:6px;font-size:.92em}
+.guide-toc .box-label{font-weight:700;margin-bottom:6px}
+.guide-toc ol{margin:0 0 0 1.4em}
+.guide-toc li{margin-bottom:2px}
+.guide-toc a{color:var(--navy);text-decoration:none}
+.guide-cta-top{margin:28px 0;padding:18px 22px;background:#F7F7F7;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;font-size:.95em;line-height:1.85}
+.guide-cta-top p{margin-bottom:12px}
+.guide-cta-top .sub{margin:12px 0 0;font-size:.92em;color:#555555}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 28px;border-radius:4px;font-weight:700;font-size:.92em;text-decoration:none}
+.guide-cols ul{list-style:none;margin:0;padding:0}
+.guide-cols li{border-bottom:1px solid var(--border);margin:0;padding:10px 0}
+.guide-cols li a{color:var(--navy);font-weight:600;text-decoration:none}
+.guide-cols .note{font-size:.85em;color:var(--text-light)}
+.faq-item{border-bottom:1px solid var(--border);padding:20px 0}
+.faq-item:last-child{border-bottom:none}
+.faq-q{font-weight:700;color:var(--navy);margin-bottom:10px}
+.faq-q::before{content:'Q. ';color:var(--accent)}
+.faq-a{font-size:.95em;color:var(--text)}
+.faq-a p:last-child{margin-bottom:0}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:40px 28px;border-radius:8px;margin-top:48px}
+.cta-section h2{color:#fff;border-bottom:0;margin:0 0 16px;padding:0}
+.cta-section p,.cta-section li{color:rgba(255,255,255,.8)}
+@media(max-width:768px){.article-body{padding:32px 16px 60px}h2{font-size:1.2em}.comparison-table{font-size:.8em}.comparison-table th,.comparison-table td{padding:8px 10px}}
+.rg-note{font-size:.88em;color:var(--text-light);margin:0 0 24px}
+.rg-list{list-style:none;margin:0 0 8px;padding:0;counter-reset:none}
+.rg-list>li{position:relative;margin:0;padding:18px 0 18px 46px;border-bottom:1px solid var(--border)}
+.rg-list>li:last-child{border-bottom:none}
+.rg-no{position:absolute;left:0;top:18px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:14px;line-height:34px;text-align:center}
+.rg-title{font-weight:700;font-size:1.02em;line-height:1.6;margin:0 0 6px}
+.rg-title a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--accent)}
+.rg-quote{margin:0 0 8px;padding:0 0 0 12px;border-left:3px solid var(--border);font-size:.92em;line-height:1.85;color:#333}
+.rg-meta{font-size:.8em;color:var(--text-light);margin:0;line-height:1.7;word-break:break-all}
+.rg-meta time{white-space:nowrap}
+.rg-prev{font-size:.8em;color:var(--text-light);margin:8px 0 0;line-height:1.7}
+.rg-prev a{color:var(--text-light);text-decoration:underline}
+.rg-links{margin:36px 0 0;padding:16px 22px;border:1px solid var(--border);border-radius:6px;font-size:.92em}
+.rg-links .box-label{font-weight:700;margin-bottom:6px}
+.rg-links ul{list-style:none;margin:0;padding:0}
+.rg-links li{margin:0 0 4px}
+.rg-links a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent)}
+.cta-section a{color:#fff;font-weight:700}
+</style>
+<title>Why Japan needs grid-scale batteries | Reading guide | ScienceX</title>
+<meta name="description" content="What is grid-scale battery storage, and why does Japan need it? 24 ScienceX columns in reading order: The entry page of the series; Why the grid ran without batteries in the past; Why thermal, nuclear and pumped storage are not enough; and more.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/en/guide-reading-basics">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/guide-reading-basics">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/guide-reading-basics">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/guide-reading-basics">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Why Japan needs grid-scale batteries | Reading guide | ScienceX">
+<meta property="og:description" content="What is grid-scale battery storage, and why does Japan need it? 24 ScienceX columns in reading order: The entry page of the series; Why the grid ran without batteries in the past; Why thermal, nuclear and pumped storage are not enough; and more.">
+<meta property="og:url" content="https://www.scix.co.jp/en/guide-reading-basics">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Japan needs grid-scale batteries | Reading guide | ScienceX">
+<meta name="twitter:description" content="What is grid-scale battery storage, and why does Japan need it? 24 ScienceX columns in reading order: The entry page of the series; Why the grid ran without batteries in the past; Why thermal, nuclear and pumped storage are not enough; and more.">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://www.scix.co.jp/en/guide-reading-basics#webpage",
+  "url": "https://www.scix.co.jp/en/guide-reading-basics",
+  "name": "Why Japan needs grid-scale batteries | Reading guide | ScienceX",
+  "description": "What is grid-scale battery storage, and why does Japan need it? 24 ScienceX columns in reading order: The entry page of the series; Why the grid ran without batteries in the past; Why thermal, nuclear and pumped storage are not enough; and more.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://www.scix.co.jp/#website",
+    "url": "https://www.scix.co.jp/",
+    "name": "ScienceX"
+  },
+  "author": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "alternateName": [
+      "サイエンスエックス",
+      "サイエンスエックス株式会社",
+      "Science X Inc.",
+      "Science X"
+    ],
+    "url": "https://www.scix.co.jp/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "publisher": {
+    "@id": "https://www.scix.co.jp/#organization"
+  },
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m-en.png",
+    "width": 1200,
+    "height": 630
+  },
+  "breadcrumb": {
+    "@id": "https://www.scix.co.jp/en/guide-reading-basics#breadcrumb"
+  },
+  "mainEntity": {
+    "@id": "https://www.scix.co.jp/en/guide-reading-basics#itemlist"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://www.scix.co.jp/en/guide-reading-basics#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.scix.co.jp/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Knowledge",
+      "item": "https://www.scix.co.jp/en/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What is grid-scale battery storage, and why does Japan need it?",
+      "item": "https://www.scix.co.jp/en/guide-reading-basics"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "https://www.scix.co.jp/en/guide-reading-basics#itemlist",
+  "name": "Reading order (24 columns)",
+  "itemListOrder": "https://schema.org/ItemListOrderAscending",
+  "numberOfItems": 24,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "url": "https://www.scix.co.jp/en/column-somosomo",
+      "name": "Why Japan Needs Battery Storage — From First Principles"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "url": "https://www.scix.co.jp/en/column-somosomo-2",
+      "name": "Keeping Frequency Steady: Did Grids Run Without Batteries?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "url": "https://www.scix.co.jp/en/column-somosomo-3",
+      "name": "Voltage Support and the Iberian Blackout: What Disappears?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "url": "https://www.scix.co.jp/en/column-somosomo-4",
+      "name": "Primary Reserve and Frequency: Why “Ten Seconds”?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "url": "https://www.scix.co.jp/en/column-somosomo-5",
+      "name": "Balancing Power Needed and Renewables: Does More Mean More?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "url": "https://www.scix.co.jp/en/column-somosomo-6",
+      "name": "Thermal Balancing Power (Governor-Free): Can Thermal Do It?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "url": "https://www.scix.co.jp/en/column-somosomo-7",
+      "name": "Nuclear and Solar Curtailment: Do We Still Need Batteries?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "url": "https://www.scix.co.jp/en/column-somosomo-8",
+      "name": "Pumped-Storage Hydro and Batteries: Would More Be Enough?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "url": "https://www.scix.co.jp/en/column-somosomo-9",
+      "name": "Balancing Power Outside the Market: Who Supplies the Rest?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "url": "https://www.scix.co.jp/en/column-somosomo-10",
+      "name": "Data Centres and Capacity Shortage: Why Batteries?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "url": "https://www.scix.co.jp/en/column-somosomo-11",
+      "name": "Solar Outlook and Curtailment: What Happens to Solar Now?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "url": "https://www.scix.co.jp/en/column-somosomo-12",
+      "name": "Thermal, Nuclear and Demand to FY2040: What Happens Next?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "url": "https://www.scix.co.jp/en/column-somosomo-13",
+      "name": "Battery Connection Applications: How Much Is Coming?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "url": "https://www.scix.co.jp/en/column-somosomo-14",
+      "name": "Balancing Price Cap and Policy: Does Japan Want Batteries?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "url": "https://www.scix.co.jp/en/column-somosomo-15",
+      "name": "Batteries as Infrastructure: Fixed Income, Overseas Capital"
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "url": "https://www.scix.co.jp/en/column-somosomo-16",
+      "name": "Balancing Prices and Arbitrage: Will Earnings Thin Out?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "url": "https://www.scix.co.jp/en/column-somosomo-17",
+      "name": "Balancing Markets Abroad vs Japan: Copy the Playbook?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "url": "https://www.scix.co.jp/en/column-somosomo-18",
+      "name": "Grid-Scale Battery Storage Needed by FY2040: How Much?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "url": "https://www.scix.co.jp/en/column-somosomo-19",
+      "name": "Battery Siting and Grid Constraints: Is Every Site Equal?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "url": "https://www.scix.co.jp/en/column-somosomo-20",
+      "name": "Work Out Battery Economics: What You Pay, What Comes Back"
+    },
+    {
+      "@type": "ListItem",
+      "position": 21,
+      "url": "https://www.scix.co.jp/en/column-biz",
+      "name": "30MW+ vs 2MW — Battery Business Models by Scale"
+    },
+    {
+      "@type": "ListItem",
+      "position": 22,
+      "url": "https://www.scix.co.jp/en/column-low-voltage",
+      "name": "Low-Voltage Battery Storage (Under 50 kW) Is Not Easy"
+    },
+    {
+      "@type": "ListItem",
+      "position": 23,
+      "url": "https://www.scix.co.jp/en/column-revenue",
+      "name": "Battery Revenue Stacking: 3 Revenue Sources — Japan’s BESS"
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "url": "https://www.scix.co.jp/en/column-development",
+      "name": "Battery Storage Development — 5 Phases to Grid Connection"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge" style="color:#555555;text-decoration:none">Knowledge</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">What is grid-scale battery storage, and why does Japan need it?</span></nav>
+<div class="article-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-tag">Reading guide</span>
+      <time class="header-date" datetime="2026-12-06">Published 2026.12.06</time>
+    </div>
+    <h1>What is grid-scale battery storage, and why does Japan need it?</h1>
+    <p class="header-desc">24 ScienceX columns, in reading order.</p>
+  </div>
+</div>
+<div class="article-body" data-scix-reading-guide="guide-reading-basics">
+<a target="_top" href="/en/knowledge" class="back-link">← Back to Knowledge</a>
+
+<p class="rg-note">The text under each column is that column&#x27;s own summary, quoted unchanged. Dates are each column&#x27;s publication and last-update dates.</p>
+
+<nav class="guide-toc" aria-label="On this page">
+<div class="box-label">On this page</div>
+<ol>
+<li><a href="#r1">The entry page of the series</a></li>
+<li><a href="#r2">Why the grid ran without batteries in the past</a></li>
+<li><a href="#r3">Why thermal, nuclear and pumped storage are not enough</a></li>
+<li><a href="#r4">Where demand and the generation mix are heading</a></li>
+<li><a href="#r5">The money, and what the state really wants</a></li>
+<li><a href="#r6">Working out the economics yourself</a></li>
+<li><a href="#r7">Size and voltage class: extra-high, high and low voltage</a></li>
+<li><a href="#r8">Revenue sources and the development process</a></li>
+</ol>
+</nav>
+
+<h2 id="r1">1. The entry page of the series</h2>
+<ol class="rg-list" start="1">
+<li id="c1">
+  <span class="rg-no" aria-hidden="true">1</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo">Why Japan Needs Battery Storage — From First Principles</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo">Electricity cannot be stored. Japan used to get its balancing for free, as a by-product of spinning machines — and that by-product is disappearing.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo</p>
+</li>
+</ol>
+<h2 id="r2">2. Why the grid ran without batteries in the past</h2>
+<ol class="rg-list" start="2">
+<li id="c2">
+  <span class="rg-no" aria-hidden="true">2</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-2">Keeping Frequency Steady: Did Grids Run Without Batteries?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-2">It did. Thermal, hydro and nuclear plants generated by spinning large machines, and the work of holding frequency and voltage came with them for free.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-2</p>
+</li>
+<li id="c3">
+  <span class="rg-no" aria-hidden="true">3</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-3">Voltage Support and the Iberian Blackout: What Disappears?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-3">On 28 April 2025 Spain and Portugal went dark. ENTSO-E&#x27;s final report (20 March 2026) pointed not to a lack of momentum but to a lack of voltage support.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-3</p>
+</li>
+<li id="c4">
+  <span class="rg-no" aria-hidden="true">4</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-4">Primary Reserve and Frequency: Why “Ten Seconds”?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-4">When a large power station stops, frequency falls within seconds. Fewer spinning machines mean a faster fall, so what fills the hole must move fast too.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-4</p>
+</li>
+<li id="c5">
+  <span class="rg-no" aria-hidden="true">5</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-5">Balancing Power Needed and Renewables: Does More Mean More?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-5">Half right. Required balancing volume has two storeys — cover for daily wobble and for a big power station tripping — and renewables only grow the first.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-5</p>
+</li>
+</ol>
+<h2 id="r3">3. Why thermal, nuclear and pumped storage are not enough</h2>
+<ol class="rg-list" start="6">
+<li id="c6">
+  <span class="rg-no" aria-hidden="true">6</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-6">Thermal Balancing Power (Governor-Free): Can Thermal Do It?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-6">It already does. Thermal units sense frequency drift and adjust output automatically (governor-free); they remain the main providers of balancing power.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-6</p>
+</li>
+<li id="c7">
+  <span class="rg-no" aria-hidden="true">7</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-7">Nuclear and Solar Curtailment: Do We Still Need Batteries?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-7">The opposite. The order in which output is curtailed when electricity is in surplus is set by the state, and nuclear comes last.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-7</p>
+</li>
+<li id="c8">
+  <span class="rg-no" aria-hidden="true">8</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-8">Pumped-Storage Hydro and Batteries: Would More Be Enough?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-8">Japan already has 42 pumped-storage sites totalling about 27 GW — second in the world. A new site takes roughly a decade and two dams, upper and lower.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-8</p>
+</li>
+<li id="c9">
+  <span class="rg-no" aria-hidden="true">9</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-9">Balancing Power Outside the Market: Who Supplies the Rest?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-9">From outside the market. The network companies fill what the market cannot supply with thermal headroom and with bilateral contracts for pumped storage.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-9</p>
+</li>
+</ol>
+<h2 id="r4">4. Where demand and the generation mix are heading</h2>
+<ol class="rg-list" start="10">
+<li id="c10">
+  <span class="rg-no" aria-hidden="true">10</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-10">Data Centres and Capacity Shortage: Why Batteries?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-10">Data centres consume seats, not balancing power. They draw at a near-constant rate around the clock, so dependable generation runs short when it matters.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-10</p>
+</li>
+<li id="c11">
+  <span class="rg-no" aria-hidden="true">11</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-11">Solar Outlook and Curtailment: What Happens to Solar Now?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-11">It still grows. The 7th Strategic Energy Plan sees solar at 23–29% of all electricity in FY2040, or 2.5–3.6× its FY2023 level.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-11</p>
+</li>
+<li id="c12">
+  <span class="rg-no" aria-hidden="true">12</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-12">Thermal, Nuclear and Demand to FY2040: What Happens Next?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-12">Down, back, up. FY2024: 67.5% thermal, 9.4% nuclear, 991.1 TWh. FY2040: 30–40% thermal, around 20% nuclear, 40–50% renewables, 1.1–1.2 trillion kWh.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-12</p>
+</li>
+<li id="c13">
+  <span class="rg-no" aria-hidden="true">13</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-13">Battery Connection Applications: How Much Is Coming?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-13">Applications to connect total 172 GW; contract applications in process, 30 GW. Connected: 640 MW (end-December 2025), or 0.4% of what entered the funnel.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-13</p>
+</li>
+</ol>
+<h2 id="r5">5. The money, and what the state really wants</h2>
+<ol class="rg-list" start="14">
+<li id="c14">
+  <span class="rg-no" aria-hidden="true">14</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-14">Balancing Price Cap and Policy: Does Japan Want Batteries?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-14">Yes, but not at a high price. It cut the balancing price ceiling first, from ¥19.51 to ¥15 to ¥10, with the next step if competition fails to improve.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-14</p>
+</li>
+<li id="c15">
+  <span class="rg-no" aria-hidden="true">15</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-15">Batteries as Infrastructure: Fixed Income, Overseas Capital</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-15">Fixed revenue paired with price-linked revenue. Italy buys battery capacity on 15-year fixed terms; Japan has utility tolling contracts and project bonds.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-15</p>
+</li>
+<li id="c16">
+  <span class="rg-no" aria-hidden="true">16</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-16">Balancing Prices and Arbitrage: Will Earnings Thin Out?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-16">What falls is the unit price of balancing power. Abroad, the earnings mix moved from balancing to arbitrage and seats while battery volume kept growing.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-16</p>
+</li>
+<li id="c17">
+  <span class="rg-no" aria-hidden="true">17</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-17">Balancing Markets Abroad vs Japan: Copy the Playbook?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-17">Same need, different route to earnings. In South Australia, Britain and Texas, balancing prices moved only once batteries hit a few percent of peak demand.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-17</p>
+</li>
+<li id="c18">
+  <span class="rg-no" aria-hidden="true">18</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-18">Grid-Scale Battery Storage Needed by FY2040: How Much?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-18">Neither the 7th Plan&#x27;s supply-demand outlook nor the GX 2040 Vision states a required volume of battery storage.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-18</p>
+</li>
+<li id="c19">
+  <span class="rg-no" aria-hidden="true">19</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-19">Battery Siting and Grid Constraints: Is Every Site Equal?</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-19">Within one area, frequency is one value and power moves instantly; as Tokyo draws on Niigata, frequency restoration does not care where a battery sits.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-19</p>
+</li>
+</ol>
+<h2 id="r6">6. Working out the economics yourself</h2>
+<ol class="rg-list" start="20">
+<li id="c20">
+  <span class="rg-no" aria-hidden="true">20</span>
+  <p class="rg-title"><a target="_top" href="/en/column-somosomo-20">Work Out Battery Economics: What You Pay, What Comes Back</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-somosomo-20">It differs by project, so here is a calculator. Every dial is a published figure: balancing price (¥3–10), clearing rate, seat fee, spread, build cost.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-09-13">2026-09-13</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-somosomo-20</p>
+</li>
+</ol>
+<h2 id="r7">7. Size and voltage class: extra-high, high and low voltage</h2>
+<ol class="rg-list" start="21">
+<li id="c21">
+  <span class="rg-no" aria-hidden="true">21</span>
+  <p class="rg-title"><a target="_top" href="/en/column-biz">30MW+ vs 2MW — Battery Business Models by Scale</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-biz">Grid-scale battery business models by scale: 50MW vs 2MW. Compare construction costs, LDA-type vs full merchant revenue, IRR, and financing in Japan.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-04-10">2026-04-10</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-biz</p>
+</li>
+<li id="c22">
+  <span class="rg-no" aria-hidden="true">22</span>
+  <p class="rg-title"><a target="_top" href="/en/column-low-voltage">Low-Voltage Battery Storage (Under 50 kW) Is Not Easy</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-low-voltage">A sub-50 kW low-voltage storage station is not a small version of low-voltage solar: it needs a safety regulations filing and a chief electrical engineer.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-08-23">2026-08-23</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-low-voltage</p>
+</li>
+</ol>
+<h2 id="r8">8. Revenue sources and the development process</h2>
+<ol class="rg-list" start="23">
+<li id="c23">
+  <span class="rg-no" aria-hidden="true">23</span>
+  <p class="rg-title"><a target="_top" href="/en/column-revenue">Battery Revenue Stacking: 3 Revenue Sources — Japan’s BESS</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-revenue">Japan energy storage market: how batteries earn by stacking JEPX arbitrage, the balancing market and capacity market.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-04-10">2026-04-10</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-revenue</p>
+</li>
+<li id="c24">
+  <span class="rg-no" aria-hidden="true">24</span>
+  <p class="rg-title"><a target="_top" href="/en/column-development">Battery Storage Development — 5 Phases to Grid Connection</a></p>
+  <blockquote class="rg-quote" cite="https://www.scix.co.jp/en/column-development">Grid-scale BESS development in Japan in 5 phases: 2 years at fastest, 3–5 typically; how it differs from solar; and buying developed projects.</blockquote>
+  <p class="rg-meta">Published <time datetime="2026-04-10">2026-04-10</time>・Updated <time datetime="2026-12-02">2026-12-02</time>・https://www.scix.co.jp/en/column-development</p>
+</li>
+</ol>
+
+<section id="cols" class="rg-more">
+<nav class="rg-links" aria-label="Related guides">
+<div class="box-label">Related guides</div>
+<ul>
+<li><a target="_top" href="/en/qa">Grid-Scale Battery Storage in Japan — A Beginner&#x27;s Q&amp;A</a></li>
+</ul>
+</nav>
+
+<nav class="rg-links" aria-label="Other reading guides">
+<div class="box-label">Other reading guides</div>
+<ul>
+<li><a target="_top" href="/en/guide-reading-buyers">Buying a battery storage plant in Japan: what should I read first?</a></li>
+<li><a target="_top" href="/en/guide-reading-risk-check">What should I check before buying a battery storage plant in Japan?</a></li>
+<li><a target="_top" href="/en/guide-reading-balancing">How do batteries earn in Japan&#x27;s balancing market, and why do prices move?</a></li>
+</ul>
+</nav>
+</section>
+
+<div class="cta-section" data-scix-guide-cta="end">
+<h2>What to do next</h2>
+<p>To see how this applies to real projects, browse the ones on sale now. <a target="_top" href="https://dealroom.scix.co.jp/en?src=site-guide-reading-basics-en" data-cta="end" data-cta-target="market">See projects for sale on Chikudensho Market (no sign-up) →</a></p>
+<p>Questions are welcome through the <a target="_top" href="/en/contact" data-cta="end" data-cta-target="contact">contact form</a>.</p>
+</div>
+
+</div>
+
+<!-- ScienceX Footer — self-contained -->
+<style>
+  .scix-footer * { margin: 0; padding: 0; box-sizing: border-box; }
+  .scix-footer { background-color: #1F2A48; color: rgba(255,255,255, 0.85); font-family: 'Noto Sans JP', sans-serif; font-weight: 300; font-size: 12.5px; line-height: 1.9; padding: 44px 28px 32px; width: 100%; }
+  .scix-footer-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .scix-footer-logo img { height: 48px; width: auto; display: block; opacity: 0.95; }
+  .scix-footer-info { text-align: center; }
+  .scix-footer-copyright { font-size: 11px; letter-spacing: 0.04em; color: rgba(255,255,255, 0.55); margin-top: 20px; }
+  .scix-footer-company { font-size: 12.5px; line-height: 2; color: rgba(255,255,255, 0.8); }
+  .scix-footer-company .company-name { font-weight: 500; font-size: 13.5px; color: rgba(255,255,255, 0.92); margin-bottom: 2px; }
+  .scix-footer-company .representative { margin-top: 4px; color: rgba(255,255,255, 0.6); font-size: 12px; }
+  .scix-footer-company a { color: rgba(255,255,255, 0.8); text-decoration: none; transition: color 0.2s ease; }
+  .scix-footer-company a:hover { color: #C49A3C; }
+  .scix-footer-divider { width: 60px; border: none; border-top: 1px solid rgba(255,255,255, 0.12); margin: 0 auto; }
+</style>
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/en" class="scix-footer-logo" aria-label="ScienceX Home">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX - Science X Inc."
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.</div>
+        8-2 Nihonbashi Koamicho, Chuo-ku, Tokyo 103-0016, Japan<br>
+        BIZMARKS Nihonbashi Kayabacho<br>
+        TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
+        <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
+        <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
+        <a href="/en/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Glossary</a>
+        <a href="/en/market-entry-guide" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Entry Guide</a>
+        <a href="/en/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Company</a>
+        <a href="/en/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Contact</a>
+        <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
