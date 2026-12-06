@@ -75,8 +75,9 @@ def rules():
     ok(sa[S.OTHER]["n"] == 3 and "四国" not in txt and "九州" not in txt, "まとめた管区の名前か数が控えに残っている")
     hv = d["hvCompleted"]
     ok(hv["codLimit"] == "2027-12", f"運転開始が近いの線が違う: {hv['codLimit']}")
-    ok(hv["all"] == {"n": 10, "paid": 8, "soon": 8, "both": 6}, f"高圧の完成渡しの数が違う: {hv['all']}")
-    ok(hv["bothRunning"] == 1 and hv["bothPastDue"] == 1, "運転中・見込みが過去の数が違う")
+    ok(hv["all"] == {"n": 9, "paid": 7, "soon": 7, "both": 5}, f"高圧の完成渡しの数が違う（「両方」は入れない）: {hv['all']}")
+    ok(hv.get("excludesBoth") is True, "新しく数える号は「両方」を外した印 excludesBoth を持つ")
+    ok(hv["bothRunning"] == 1 and hv["bothPastDue"] == 0, "運転中・見込みが過去の数が違う（見込みが過去の「両方」の1件は入らない）")
     for a in (sa["東京"], d["stageByArea"]["all"]):
         ok(a["paid"] + a["before"] + a["none"] == a["n"], "段の3つを足しても母数にならない")
     ok(S.ym_add("2026-12", 12) == "2027-12" and S.ym_add("2027-01", 12) == "2028-01" and S.ym_add("2026-11", 2) == "2027-01", "月の足し算が違う")
