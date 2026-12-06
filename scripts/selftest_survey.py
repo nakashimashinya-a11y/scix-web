@@ -76,6 +76,7 @@ def rules():
     hv = d["hvCompleted"]
     ok(hv["codLimit"] == "2027-12", f"運転開始が近いの線が違う: {hv['codLimit']}")
     ok(hv["all"] == {"n": 9, "paid": 7, "soon": 7, "both": 5}, f"高圧の完成渡しの数が違う（「両方」は入れない）: {hv['all']}")
+    ok(hv.get("excludesBoth") is True, "新しく数える号は「両方」を外した印 excludesBoth を持つ")
     ok(hv["bothRunning"] == 1 and hv["bothPastDue"] == 0, "運転中・見込みが過去の数が違う（見込みが過去の「両方」の1件は入らない）")
     for a in (sa["東京"], d["stageByArea"]["all"]):
         ok(a["paid"] + a["before"] + a["none"] == a["n"], "段の3つを足しても母数にならない")
