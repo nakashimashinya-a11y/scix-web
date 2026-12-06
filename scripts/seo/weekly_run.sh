@@ -1,5 +1,5 @@
 #!/bin/bash
-# weekly_run.sh — scix.co.jp の週次自動更新（launchd ai.scix.web-weekly・日曜 06:00）
+# weekly_run.sh — scix.co.jp の週次自動更新（launchd ai.scix.web-weekly・日曜 06:00。起こし係 ~/.openclaw/workspace/bin/cc_job_run.py --job web-weekly が起こす）
 #
 # 2026-09-19 新設（検査を通れば承認なしで自動公開する）。
 # 流れ: 台帳を最新に → ブリーフ生成 → main の作業ツリーで Claude が判断・編集 → 機械の検査（guard_diff.py）
@@ -13,8 +13,9 @@
 # Claude に渡す道具は allowedTools で絞る（読む・編集する・リポジトリ内の python3/grep を叩く）。
 # git の commit/push/branch と Web 取得・サブエージェントは渡さない。公開はこのシェルだけが行う。
 #
-# 手で回す:      bash scripts/seo/weekly_run.sh
-# 公開せず確認:  DRY_RUN=1 bash scripts/seo/weekly_run.sh   （作業ツリー ~/projects/.scix-web-weekly を残す）
+# 手で回す:      python3 ~/.openclaw/workspace/bin/cc_job_run.py --job web-weekly --force   （口座は割り振り係が選ぶ＝ふだんと同じ）
+#                bash scripts/seo/weekly_run.sh   （起こし係を通さず直に。口座は前のとおり OC の置き場＝下の pick_claude_dir）
+# 公開せず確認:  DRY_RUN=1 python3 ~/.openclaw/workspace/bin/cc_job_run.py --job web-weekly --force   （作業ツリー ~/projects/.scix-web-weekly を残す）
 # 差し戻し:      git revert <auto(seo) のコミット>  → push（IndexNow は Action が送る）
 #
 # コラムは書かない（2026-09-20: コラムは代表が書く）: 週次も構成レビューも新しいページを作らない
@@ -35,8 +36,8 @@
 #   「提案（未公開）」として ledger/proposals.jsonl、マージ後の記帳は毎朝の register_structure_merges.py。
 #   週次は子プロセスで今までどおり走り、終了コードもそのまま返す＝構成レビューが失敗しても週次の結果は壊れない。
 #   頻度が月1回の理由: Google の反映に 1〜2 週・効果測定に 2〜4 週・同じページを 14 日以内に 2 度変えない。
-#   手で回す:  MODE=structure bash scripts/seo/weekly_run.sh        （日付に関係なく1回。今月のタグか枝が origin にあれば何もしない）
-#   確認だけ:  MODE=structure DRY_RUN=1 bash scripts/seo/weekly_run.sh  （push も記帳も PR もしない。作業ツリー ~/projects/.scix-web-structure と proposal.diff を残す）
+#   手で回す:  MODE=structure python3 ~/.openclaw/workspace/bin/cc_job_run.py --job web-weekly --force   （日付に関係なく1回。今月のタグか枝が origin にあれば何もしない）
+#   確認だけ:  MODE=structure DRY_RUN=1 python3 ~/.openclaw/workspace/bin/cc_job_run.py --job web-weekly --force  （push も記帳も PR もしない。作業ツリー ~/projects/.scix-web-structure と proposal.diff を残す）
 #   止める:    NO_STRUCTURE=1（第1日曜でも続けて走らせない）
 #   戻す:      git revert <auto(structure) のコミット> → push
 # 変数の直後に全角文字が続くときは ${VAR} と書く: /bin/bash 3.2 は UTF-8 のロケール（手で回す Terminal）だと「$VAR）」の
@@ -135,6 +136,23 @@ for path in (("agents", "defaults", "cliBackends", "claude-cli", "env", "CLAUDE_
         break
 PY
 }
+# 口座の置き場を決めて CC_DIR に入れる（週次と構成レビューで共用）。
+#   ふだん（2026-12-06〜）: launchd の起こし係 ~/.openclaw/workspace/bin/cc_job_run.py --job web-weekly が、割り振り係（bin/claude_alloc.py）の
+#   選んだ口座の置き場を SCIX_ALLOC_CONFIG_DIR に、その口座の1年の鍵を CLAUDE_CODE_OAUTH_TOKEN に入れて起こす（鍵が無い口座は消してある＝
+#   その置き場のログイン）。どの口座でも同じに動く（共通ルール O14-10・O14-17。前は OC の置き場に固定で、その口座の週の枠が尽きると止まった）。
+#   起こし係を通らずに直に回したときだけ、前のとおり OC の置き場（openclaw.json）で走る。どちらでも ~/.claude は使わない。
+pick_claude_dir() {
+  if [ -n "${SCIX_ALLOC_CONFIG_DIR:-}" ]; then
+    CC_DIR="${SCIX_ALLOC_CONFIG_DIR%/}"
+    [ -d "$CC_DIR" ] || fail "割り振り係の選んだ置き場が無い（${CC_DIR}）"
+    log "口座: ${SCIX_ALLOC_EMAIL:-不明}（${CC_DIR}・割り振り係が選んだ）"
+  else
+    CC_DIR="$(oc_claude_config_dir)"
+    [ -n "$CC_DIR" ] && [ -d "$CC_DIR" ] || fail "CLAUDE_CONFIG_DIR が決まらない（openclaw.json の cliBackends.claude-cli.env にも env.vars にも無いか、その置き場が無い）"
+    log "口座: 起こし係を通っていない（直に回した）＝OC の置き場 ${CC_DIR} で走る（ふだんは cc_job_run.py --job web-weekly から）"
+  fi
+  [ "$(cd "$CC_DIR" && pwd -P)" != "$(cd "$HOME/.claude" && pwd -P)" ] || fail "CLAUDE_CONFIG_DIR が中島さんの枠（~/.claude）を指している（共通ルール O14-10）"
+}
 mj() { python3 -c "import json,sys; j=json.load(open(sys.argv[1])); exec(sys.argv[2])" "$RUN_DIR/changes.json" "$1"; }
 # 今週書くコラムの主題（マニフェスト column_ideas の先頭）（2026-09-20: 毎週日曜の6amに出す）
 idea_line() {
@@ -165,7 +183,8 @@ PY
 #    道具は明示した分だけ。許可の無い道具は -p モードでは黙って拒否される＝止まる側に倒れる。
 run_claude() {  # $1=ユーザープロンプト  $2=システムプロンプトのファイル（作業ツリーの中）
   export CLAUDE_CONFIG_DIR="$CC_DIR"
-  unset CLAUDE_CODE_OAUTH_TOKEN
+  # 鍵: 起こし係から起きた回は、起こし係が選んだ口座の1年の鍵をもう入れてある（無ければ消してある）。直に回したときは前のとおり消す
+  [ -n "${SCIX_ALLOC_CONFIG_DIR:-}" ] || unset CLAUDE_CODE_OAUTH_TOKEN
   log "Claude 開始 model=$MODEL effort=$EFFORT turns<=$MAX_TURNS timeout=${TIMEOUT_SEC}s"
   ( cd "$WT" && perl -e 'alarm shift; exec @ARGV' "$TIMEOUT_SEC" \
       claude -p "$1" --model "$MODEL" --effort "$EFFORT" \
@@ -259,9 +278,7 @@ run_structure() {
   mkdir "$LOCK" 2>/dev/null || { log "前回の実行が残っている（${LOCK}）。構成レビューは見送る。"; exit 1; }
   mkdir -p "$RUN_DIR"
   cd "$REPO" || fail "リポジトリが無い: $REPO"
-  CC_DIR="$(oc_claude_config_dir)"
-  [ -n "$CC_DIR" ] && [ -d "$CC_DIR" ] || fail "CLAUDE_CONFIG_DIR が決まらない（openclaw.json の cliBackends.claude-cli.env にも env.vars にも無いか、その置き場が無い）"
-  [ "$(cd "$CC_DIR" && pwd -P)" != "$(cd "$HOME/.claude" && pwd -P)" ] || fail "CLAUDE_CONFIG_DIR が中島さんの枠（~/.claude）を指している（共通ルール O14-10）"
+  pick_claude_dir
 
   # 1. ブリーフ（通常の節＋構成レビュー用の S1〜S8）。週次の直後なら台帳は取り直さない
   if [ "${SCIX_WEB_AFTER_WEEKLY:-0}" != "1" ] && [ "${NO_COLLECT:-0}" != "1" ]; then
@@ -450,9 +467,7 @@ if [ "$MODE" = "structure" ]; then run_structure; exit 0; fi
 mkdir "$LOCK" 2>/dev/null || { log "前回の実行が残っている（${LOCK}）。止める。"; exit 1; }
 mkdir -p "$RUN_DIR"
 cd "$REPO" || fail "リポジトリが無い: $REPO"
-CC_DIR="$(oc_claude_config_dir)"
-[ -n "$CC_DIR" ] && [ -d "$CC_DIR" ] || fail "CLAUDE_CONFIG_DIR が決まらない（openclaw.json の cliBackends.claude-cli.env にも env.vars にも無いか、その置き場が無い）"
-[ "$(cd "$CC_DIR" && pwd -P)" != "$(cd "$HOME/.claude" && pwd -P)" ] || fail "CLAUDE_CONFIG_DIR が中島さんの枠（~/.claude）を指している（共通ルール O14-10）"
+pick_claude_dir
 
 # 1. 台帳を最新にしてブリーフ（NO_COLLECT=1 は試験用＝API を叩かず、いまの台帳のまま）
 [ "${NO_COLLECT:-0}" = "1" ] || python3 scripts/seo/collect_daily.py --days 10 --no-health >>"$RUN_DIR/collect.log" 2>&1 || log "収集に一部失敗（続行）"
