@@ -1,7 +1,7 @@
 {
   "_note": "読む順のガイド（scripts/build_reading_guides.py が読む）。ここに書くのは 問い（h1）・題に使う短い名前（title）・並びの見出し・コラムの並び・行き先 だけ。コラムの説明の文は書かない（題・紹介文・日付は生成器が各コラムの頁から引く＝O16-1）。同じ話題に新旧があるときは新しい方を並べ、古い方を prev に置く。",
   "published": "2026-12-06",
-  "modified": "2026-12-06",
+  "modified": "2026-12-08",
   "guides": [
     {
       "slug": "guide-reading-buyers",
@@ -54,6 +54,7 @@
           "場所：騒音・災害・市街化調整区域",
           "系統：工事費負担金と出力制御",
           "機器と運用：JC-STAR・保守・保険・アグリゲーター",
+          "設備：キュービクルと変圧器",
           "収入：上限価格と飽和",
           "低圧の案件"
         ]
@@ -66,6 +67,7 @@
           "The site: noise and natural hazards",
           "The grid: connection cost and curtailment",
           "Equipment and operation: JC-STAR, O&M, insurance, aggregators",
+          "Equipment: cubicles and transformers",
           "Revenue: the price cap and saturation",
           "Low-voltage projects"
         ]
@@ -75,6 +77,7 @@
         ["column-noise", "column-hazard-eal", "column-land-zoning"],
         ["column-grid", "column-nonfirm"],
         ["column-jcstar-2027", "column-om", "column-bess-insurance", "column-aggregators-roster", "column-aggregators-volume", "column-aggregators-switching"],
+        ["column-cubicle-transformer", "column-cubicle-transformer-cubicle", "column-cubicle-transformer-transformer", "column-cubicle-transformer-siting", "column-cubicle-transformer-law", "column-cubicle-transformer-supply", "column-cubicle-transformer-future"],
         ["column-price-cap", "column-balancing-saturation", "column-somosomo-16"],
         ["column-low-voltage"]
       ]
