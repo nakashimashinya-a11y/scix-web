@@ -829,6 +829,19 @@ def data_month_ja(key):
     return f"{k[:4]}年{int(k[5:])}月"
 
 
+# 一覧の「◯月の数字」と号の中身がずれる号の訳（2026年10月号だけ: 11月5日に作った号で、需給調整市場は9月・卸電力市場と当社の記録は10月の数字。
+# 2026-12-08 の点検で、一覧の「2026年10月の数字」が中身の9月とずれていると指摘）。ほかの号は 号の名前＝数字の月（〜10月号）か 前の月（11月号〜）で食い違わない。
+DATA_MIXED = {"2026-10": ("需給調整市場は2026年9月・卸電力市場は2026年10月", "balancing market data: September 2026; wholesale electricity market data: October 2026")}
+
+
+def data_label_ja(key):
+    return (DATA_MIXED[key][0] + "の数字") if key in DATA_MIXED else (data_month_ja(key) + "の数字")
+
+
+def data_label_en(key):
+    return DATA_MIXED[key][1] if key in DATA_MIXED else (data_month_en(key) + " data")
+
+
 def data_month_en(key):
     k = data_month(key)
     return f"{MONTHS_EN[int(k[5:]) - 1]} {k[:4]}"
@@ -910,7 +923,7 @@ def render_index_en(rows):
     e = ENTRY["en"]
     li = "".join(
         f'<li><a class="t" href="/en/research/{r["key"]}">{esc(r["title_h"])}</a>'
-        f'<div class="d">Published {en_date(r["issued"])} &middot; {esc(data_month_en(r["key"]))} data &middot; PDF available</div><p>{esc(r["lead"])}</p></li>' for r in rows)
+        f'<div class="d">Published {en_date(r["issued"])} &middot; {esc(data_label_en(r["key"]))} &middot; PDF available</div><p>{esc(r["lead"])}</p></li>' for r in rows)
     body = f"""{bmd.nav_crumbs([("Home", "/en"), ("Market Research", path)])}
 {entry_body("en")}
 </div></section>
@@ -932,7 +945,7 @@ def render_index(rows, has_en=False):
     e = ENTRY["ja"]
     li = "".join(
         f'<li><a class="t" href="/research/{r["key"]}">{esc(r["title_h"])}</a>'
-        f'<div class="d">発行 {jp_date(r["issued"])}・{esc(data_month_ja(r["key"]))}の数字・PDF あり</div><p>{esc(r["lead"])}</p></li>' for r in rows)
+        f'<div class="d">発行 {jp_date(r["issued"])}・{esc(data_label_ja(r["key"]))}・PDF あり</div><p>{esc(r["lead"])}</p></li>' for r in rows)
     body = f"""{bmd.nav_crumbs([("ホーム", "/"), ("市場リサーチ", path)])}
 {entry_body("ja")}
 </div></section>

@@ -45,12 +45,16 @@ SPREAD_KEYS = ["s2", "s4b", "d10"]
 EPRX_HEAD = ["商品", "募集量（MW）", "応札量（MW）", "落札量（MW）", "応札倍率（応札÷募集）", "約定率（落札÷応札）", "平均落札価格（円/kW・30分）", "蓄電池の割合"]
 EPRX_KEYS = ["req", "bid", "won", "ratio", "rate", "price", "batt"]
 
+# 2026-12-08: 号の表の見出しをやさしい言葉に替えた（エリア→管区・コマ→30分・約定率→買われた割合・落札価格→買われた値段）。前の号の見出しも同じに読む。
+HEAD_ALIAS = {"管区": "エリア", "30円以上の30分": "30円以上のコマ", "0.01円の30分": "0.01円のコマ", "買われた割合（落札÷応札）": "約定率（落札÷応札）",
+              "買われた値段の平均（円/kW・30分）": "平均落札価格（円/kW・30分）"}
+
 # 列名（見出しと列名は自分で付けてよい）
 LBL = {
     "ja": {"avg": "月平均", "yoy": "前年同月", "day": "日中（8〜16時）", "eve": "夕方（16〜20時）", "s4": "4時間の値差", "s2": "2時間の値差",
-           "max": "最高", "n30": "30円以上のコマ", "n001": "0.01円のコマ", "d10": "4時間の値差が10円以上の日",
-           "req": "募集量（MW）", "bid": "応札量（MW）", "won": "落札量（MW）", "ratio": "応札倍率", "rate": "約定率",
-           "price": "平均落札価格（円/kW・30分）", "batt": "蓄電池の割合"},
+           "max": "最高", "n30": "30円以上の30分", "n001": "0.01円の30分", "d10": "4時間の値差が10円以上の日",
+           "req": "募集量（MW）", "bid": "応札量（MW）", "won": "落札量（MW）", "ratio": "応札倍率", "rate": "買われた割合",
+           "price": "買われた値段の平均（円/kW・30分）", "batt": "蓄電池の割合"},
     "en": {"avg": "Monthly average", "yoy": "Same month last year", "day": "Daytime (8:00–16:00)", "eve": "Evening (16:00–20:00)",
            "s4": "4-hour spread", "s2": "2-hour spread", "max": "Highest", "n30": "Slots at 30 yen or more", "n001": "Slots at 0.01 yen",
            "d10": "Days with a 4-hour spread of 10 yen or more", "req": "Procured (MW)", "bid": "Bid (MW)", "won": "Awarded (MW)",
@@ -169,6 +173,7 @@ def read_issue(doc, lang="ja"):
     for sec, cap, rows, src in _tables(doc, pre):
         head = rows[0]
         if lang == "ja":
+            head = [HEAD_ALIAS.get(h, h) for h in head]
             is_jepx, is_spread = head[:2] == JEPX_HEAD[:2], head[:2] == SPREAD_HEAD[:2]
             is_eprx, is_cap, is_lda = head[:2] == EPRX_HEAD[:2], head[0] == "実需給年度", head[0] == "応札年度"
             if is_jepx and head != JEPX_HEAD or is_spread and head != SPREAD_HEAD or is_eprx and head != EPRX_HEAD:
@@ -550,7 +555,7 @@ def jepx_section(data, lang, base, latest_doc, csv_href, area_order, area_names)
                 x1, x0 = num(v(last, a, k)), num(v(prev, a, k))
                 dr.append(f"{x1 - x0:+.2f}" if x1 is not None and x0 is not None else "—")
         return table(head, rows, dks, dr, caption=cap)
-    full_head = [("エリア" if lang == "ja" else "Area")] + [LB[k] for k in JEPX_KEYS + ["s2", "d10"]]
+    full_head = [("管区" if lang == "ja" else "Area")] + [LB[k] for k in JEPX_KEYS + ["s2", "d10"]]
     full_rows = [[esc(area_names[a])] + [esc(v(last, a, k) or "—") for k in JEPX_KEYS + ["s2", "d10"]] for a in area_order]
     full_dk = [[""] + [f"jepx|{last}|{a if lang == 'ja' else AREAS_JA[area_order.index(a)]}|{k}" if v(last, a, k) else "" for k in JEPX_KEYS + ["s2", "d10"]] for a in area_order]
     rec_last = J[last]
@@ -768,7 +773,7 @@ def jepx_csv(data, lang, area_order, area_names, base):
     J = data["jepx"]
     ks = JEPX_KEYS + ["s2", "d10"]
     LB = LBL[lang]
-    head = (["月", "エリア"] if lang == "ja" else ["month", "area"]) + [LB[k] for k in ks] + (["載った号", "出典"] if lang == "ja" else ["issue", "source"])
+    head = (["月", "管区"] if lang == "ja" else ["month", "area"]) + [LB[k] for k in ks] + (["載った号", "出典"] if lang == "ja" else ["issue", "source"])
     src = re.sub(r"^(出典:|Source:)\s*", "", data["latest"]["iss"]["src"].get("jepx", ""))
     out = [head]
     for ym in sorted(J):
@@ -785,7 +790,7 @@ def cap_csv(data, lang, area_names):
     iss = data["latest"]["iss"]
     capu, _ = occto_urls(data["latest"]["doc"], lang)
     head = iss["cap"]["head"]
-    out = [["実需給年度", "エリア", "エリアプライス（円/kW・年）", "出典"] if lang == "ja" else ["delivery_fiscal_year", "area", "area_price_yen_per_kw_year", "source"]]
+    out = [["実需給年度", "管区", "エリアプライス（円/kW・年）", "出典"] if lang == "ja" else ["delivery_fiscal_year", "area", "area_price_yen_per_kw_year", "source"]]
     for r in iss["cap"]["rows"]:
         y = re.sub(r"\D", "", r[0])
         for a, val in zip(head[1:], r[1:]):
@@ -820,8 +825,8 @@ def variables_measured(lang, cap=True, lda=True):
     LB = LBL[lang]
     u = "円/kWh" if lang == "ja" else "yen/kWh"
     out = [{"@type": "PropertyValue", "name": LB[k], "unitText": u} for k in ("avg", "yoy", "day", "eve", "s4", "s2", "max")]
-    out += [{"@type": "PropertyValue", "name": LB["n30"], "unitText": "コマ" if lang == "ja" else "slots"},
-            {"@type": "PropertyValue", "name": LB["n001"], "unitText": "コマ" if lang == "ja" else "slots"},
+    out += [{"@type": "PropertyValue", "name": LB["n30"], "unitText": "30分の区切り" if lang == "ja" else "slots"},
+            {"@type": "PropertyValue", "name": LB["n001"], "unitText": "30分の区切り" if lang == "ja" else "slots"},
             {"@type": "PropertyValue", "name": LB["d10"], "unitText": "日" if lang == "ja" else "days"}]
     if cap:
         out.append({"@type": "PropertyValue", "name": "容量市場メインオークションのエリアプライス" if lang == "ja" else "Capacity market main auction area price",
