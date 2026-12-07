@@ -36,7 +36,7 @@
 ### 日本語
 
 - [市場リサーチ｜市場ノート 見通しと月号｜サイエンスエックス](https://www.scix.co.jp/research): 蓄電所（系統用蓄電池）の市場を数字で見るための入口。需給調整市場の管区ごとの見通しと、卸電力市場・需給調整市場の最新の数字を毎朝出す「市場ノート 見通し」と、前の月の数字を毎月1日にまとめる月号の2本。出典つき、CSV と PDF あり。
-- [需給調整市場の見通しと価格推移（管区ごと・落札価格・応札倍率）｜JEPXエリア価格も毎日更新｜サイエンスエックス](https://www.scix.co.jp/research/flash): 需給調整市場（EPRX）の商品ごと・管区ごとの、あすとこれから1〜4週間の落札価格の見通し（過去の試しで幅が当たっている物だけ）と、取引実績（速報値）の7商品の平均落札価格・応札倍率、卸電気（JEPX）のエリア価格と4時間の値差を、公表データから毎朝更新。出典つき、CSV あり。
+- [需給調整市場の見通しと価格推移（管区ごと・落札価格・応札倍率）｜JEPXエリア価格も毎日更新｜サイエンスエックス](https://www.scix.co.jp/research/flash): 需給調整市場（EPRX）の商品ごと・管区ごとの、あすとこれから1〜4週間の落札価格の見通し（過去の試しで幅が当たっている物だけ）と、取引実績（速報値）の7商品の平均落札価格・応札倍率、卸電気（JEPX）のエリア価格と4時間の値差を、公表データから毎日更新（値段は15時すぎ）。出典つき、CSV あり。
 - [見通し（全国と管区ごと・あすと週）](https://www.scix.co.jp/research/flash/balancing-outlook-long.csv)
 - [売り手の申し込みと買う量（管区ごと・直近7日）](https://www.scix.co.jp/research/flash/balancing-area-why.csv)
 - [CSV（日ごとの平均と4時間の値差）](https://www.scix.co.jp/research/flash/jepx-daily.csv)
@@ -65,7 +65,7 @@
 - [CSV をダウンロード（約定容量）](https://www.scix.co.jp/research/data/long-term-decarbonization-auction.csv)
 - [東京エリアの市場データ｜卸電気の月平均・値差と容量市場の約定価格（月ごと）｜サイエンスエックス](https://www.scix.co.jp/research/area/tokyo): 東京エリアの卸電気（JEPX）の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年11月の月ごとに表と図で。2026年11月の月平均は31.94円/kWh、4時間の値差は17.83円/kWh。容量市場のエリアプライスと、このエリアの公開案件の件数も。
 - [九州エリアの市場データ｜卸電気の月平均・値差と容量市場の約定価格（月ごと）｜サイエンスエックス](https://www.scix.co.jp/research/area/kyushu): 九州エリアの卸電気（JEPX）の月平均・日中・夕方・4時間と2時間の値差を2026年4月〜2026年11月の月ごとに表と図で。2026年11月の月平均は23.28円/kWh、4時間の値差は25.38円/kWh。容量市場のエリアプライスと、このエリアの公開案件の件数も。
-- [市場ノートの図を自分のサイトに貼る｜無料・毎朝自動更新｜サイエンスエックス](https://www.scix.co.jp/research/embed): サイエンスエックスの市場ノート「見通し」の図（需給調整市場の管区ごとの図・卸電力市場 JEPX の図）を、無料で自分のサイト・ブログ・社内の頁に貼れます。毎朝、公表データから自動で新しくなります。貼るコードと見本つき。
+- [市場ノートの図を自分のサイトに貼る｜無料・毎日自動更新｜サイエンスエックス](https://www.scix.co.jp/research/embed): サイエンスエックスの市場ノート「見通し」の図（需給調整市場の管区ごとの図・卸電力市場 JEPX の図）を、無料で自分のサイト・ブログ・社内の頁に貼れます。毎日、公表データから自動で新しくなります（値段は15時すぎ）。貼るコードと見本つき。
 - [蓄電所マーケット調べ｜売り案件と買主の条件を毎月数える定点](https://www.scix.co.jp/research/survey): 蓄電所マーケットに載っている系統用蓄電池（蓄電所）の売り案件と買主のリクエストを、月に1回、時点を決めて数える定点の調べです。買主の条件に合う売り案件の数などを、図と CSV で出します。運営 サイエンスエックス。
 - [蓄電所マーケット調べ 2026年12月号｜買主の条件に合う案件は中央値8.5件](https://www.scix.co.jp/research/survey/2026-12): 2026年12月6日時点の定点。系統用蓄電池（蓄電所）の売り案件253件のうち、買主のリクエスト1件の条件を全部満たすのは中央値で8.5件。東京の管区で工事費負担金を支払済と分かる案件は23%。運営 サイエンスエックス。図と CSV つき。
 - [この号の数（CSV）](https://www.scix.co.jp/files/market-data/survey-2026-12.csv)
@@ -100,7 +100,7 @@
 - [Download CSV (month × area, all measures)](https://www.scix.co.jp/en/research/data/jepx-spot-monthly.csv)
 - [Download CSV (area prices)](https://www.scix.co.jp/en/research/data/capacity-main-auction.csv)
 - [Download CSV (contracted capacity)](https://www.scix.co.jp/en/research/data/long-term-decarbonization-auction.csv)
-- [Put ScienceX Market Charts on Your Site | Free, Updated Every Morning](https://www.scix.co.jp/en/research/embed): Embed ScienceX's Daily Outlook charts (Japan's balancing market by area and JEPX wholesale prices) on your site for free. Updated each morning.
+- [Put ScienceX Market Charts on Your Site | Free, Updated Every Morning](https://www.scix.co.jp/en/research/embed): Embed ScienceX's Daily Outlook charts (Japan's balancing market by area and JEPX wholesale prices) on your site for free. Updated every day (prices after 15:00 JST).
 - [Chikudensho Market Survey: Monthly Japan BESS Count | ScienceX](https://www.scix.co.jp/en/research/survey): A monthly fixed-date count of battery storage projects for sale and buyer requests on Chikudensho Market in Japan. Charts and CSV.
 - [Chikudensho Market Survey, Dec 2026: Japan BESS Listings | ScienceX](https://www.scix.co.jp/en/research/survey/2026-12): As of 6 December 2026: of 253 battery storage projects for sale in Japan, a median of 8.5 meet all conditions of one buyer request. Charts and CSV.
 - [Figures in this issue (CSV)](https://www.scix.co.jp/files/market-data/survey-2026-12-en.csv)

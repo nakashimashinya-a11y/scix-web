@@ -626,7 +626,7 @@
     // 2026-11-23 中島「メニュー多いのは良くない。シンプルに。速報で毎日の最新データ。毎月１日の前月最新データがいい。」＝引き出しは速報と月号の2つだけ。
     // 号をまたいだ推移（/research/data）は速報・月号の頁の中から、売り案件の市場データ（/market-data）は「買いたい」の引き出しへ。
     ddNav('research', '市場リサーチ', '/research/flash', [
-      ['/research/flash', '市場ノート 見通し（毎朝更新）'],
+      ['/research/flash', '市場ノート 見通し（毎日更新）'],
       ['/research',       '市場ノート 月号（毎月1日）']
     ], 'chart'),
     '<a href="/company"  data-page="/company">' + ic('co') + '<span>会社案内</span></a>',
@@ -1959,7 +1959,7 @@
       { k: 'buy', h: '買いたい', items: [['/transfer', '買うまでの流れ・買い方3つ'], ['/fund', 'ファンドで持つ'], ['/investors', '系統用蓄電池への投資'], ['/market-data', '系統用蓄電池の売り案件 市場データ']] },
       { k: 'sell', h: '売りたい', items: [[MKT + '/start/sell', '蓄電所を出す（無料）'], ['/sell-form', '当社に無料で売却査定'], ['/sourcing', '売るまでの流れ'], ['/partners', '案件・投資家を紹介する']] },
       { k: 'knowledge', h: 'ナレッジ', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/qa', '入門Q&amp;A'], ['/grid-storage', '蓄電池事業のしくみ'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
-      { k: 'research', h: '市場リサーチ', items: [['/research/flash', '市場ノート 見通し（毎朝更新）'], ['/research', '市場ノート 月号（毎月1日）'], ['/research/data', '蓄電所の市場データ']] },
+      { k: 'research', h: '市場リサーチ', items: [['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）'], ['/research/data', '蓄電所の市場データ']] },
       // 2026-12-05 中島「せめてここには出さないと」: マーケットの「蓄電池関連の会社・団体」（相互リンクの相手を分野ごとに載せた頁）への入口を会社の列に
       { k: 'co', h: '会社', items: [['/company', '会社案内'], ['/contact', 'お問い合わせ'], [MKT + '/partners', '蓄電池関連の会社・団体'], ['@privacy', 'プライバシーポリシー']] }
     ];

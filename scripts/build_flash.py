@@ -4969,6 +4969,45 @@ def embed_height(kind, ref, figs, lang):
     return int(math.ceil((696 * float(m.group(2)) / float(m.group(1)) + 190) / 10.0) * 10) if m else 520
 
 
+# 午後の版（値段は毎日15時すぎ・天気や発電所の停止は朝7時ごろ）の時だけ、頁と貼り方の頁に残る「毎朝」の字を替える（題・説明・注）。
+# 2026-12-08 中島「これ更新ってごごにしたよね？」「直して PR で出す」。発電所の停止の届け出を朝に控えている話（データの集め方）は替えない。
+PM_REPLACE = [
+    ("需給調整市場・卸電気を毎朝更新", "需給調整市場・卸電気を毎日更新"),
+    ("公表データを毎朝取り直して", "公表データを毎日取り直して"),
+    ("公表データから毎朝更新。", "公表データから毎日更新（値段は15時すぎ）。"),
+    ("から毎朝出しています。", "から毎日出しています。"),
+    ("毎朝の「いま」だけです", "毎日の「いま」だけです"),
+    ("＝毎朝の数字と見通し", "＝毎日の数字と見通し"),
+    ("無料・毎朝自動更新", "無料・毎日自動更新"),
+    ("無料・毎朝自動で新しくなる", "無料・毎日自動で新しくなる"),
+    ("毎朝、公表データから自動で新しくなります。", "毎日、公表データから自動で新しくなります（値段は15時すぎ）。"),
+    ("図は毎朝、公表データから自動で新しくなるので", "図は毎日、公表データから自動で新しくなるので"),
+    ("毎朝、自動で新しくなります", "毎日、自動で新しくなります"),
+    ("公表データを毎朝取り", "公表データを毎日取り"),
+    ("re-fetched every morning", "re-fetched every day"),
+    ("has been published every morning since", "has been published every day since"),
+    ("each morning's snapshot", "each day's snapshot"),
+    ("each morning&#x27;s snapshot", "each day&#x27;s snapshot"),
+    ("each morning's figures and outlook", "each day's figures and outlook"),
+    ("each morning&#x27;s figures and outlook", "each day&#x27;s figures and outlook"),
+    ("Updated each morning.", "Updated every day (prices after 15:00 JST)."),
+    ("updated automatically every morning", "updated automatically every day"),
+    ("Updated automatically every morning", "Updated automatically every day"),
+    ("The charts rebuild themselves every morning from published data", "The charts rebuild themselves every day from published data"),
+    ("We re-fetch published data every morning and rebuild the charts", "We re-fetch published data every day and rebuild the charts"),
+]
+
+
+def pm_page(d, rel, data):
+    """午後の版の時だけ、HTML の「毎朝」の字を PM_REPLACE で替える（ほかの版・ほかのファイルはそのまま）。"""
+    if fetch_mode(d) != "pm" or not rel.endswith(".html"):
+        return data
+    t = data.decode("utf-8")
+    for a, b in PM_REPLACE:
+        t = t.replace(a, b)
+    return t.encode("utf-8")
+
+
 def pm_words(d, t):
     """午後の版（値段は毎日15時すぎ）の時だけ、「毎朝、自動で新しくなります」を「毎日」にする。"""
     if fetch_mode(d) != "pm":
@@ -5262,6 +5301,7 @@ def main():
         files["sitemap.xml"] = sm2.encode("utf-8")
     changed = []
     for rel, data in sorted(files.items()):
+        data = pm_page(dd, rel, data)
         p = os.path.join(ROOT, rel)
         old = open(p, "rb").read() if os.path.isfile(p) else None
         if old != data:
