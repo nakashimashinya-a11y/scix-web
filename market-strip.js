@@ -47,6 +47,8 @@
    2026-12-01 市場ノートの頁に、早い位置の2つ目の帯（底の帯は残す）:
      GA4（日本・2026-11-24〜30）で、毎朝の頁は表示280 → マーケットへ19回、月号と一覧は394 → 8回。帯は頁の底（高さ4万〜7万pxの終わり）にしか無く、そこまで読み進む人が少ない。
      ・毎朝の頁 /research/flash（日・英）… 「管区を並べて見る」の節（#outlook）のすぐ後（次の節＝全国の流れの前）
+       → 2026-12-08〜 #outlook は「くわしく」（details#more）の中に畳まれた（2026-12-08 中島「ほとんどは簡単にみて…」）。畳まれている間は枠に大きさが無い＝差さない
+         （下の near）。開いた時に大きさの変化で見直して差す。畳んだままの人には、底の帯が「くわしく」のボタンのすぐ下に来る。
      ・月号 /research/<YYYY-MM>（日・英）… 「今月の動き3つ」の節のすぐ後（次の節＝この号のデータの時点の前。見出しの形は scripts/build_reports.py の MOVES_RE と同じ）
      目印（#outlook・見出し）が無ければ、2つ目は出さない（底の帯は今のまま）。
      カードの口は1回だけ読む（2つの帯で同じ答えを使う）。早い位置の帯は並びの頭から4枚、底の帯は、写真のある物が8枚以上あればその次の4枚（足りなければ同じ4枚）。
@@ -432,6 +434,7 @@
     s.before.parentNode.insertBefore(slot, s.before);
     var mid = where === 'strip-mid', busy = false, ticking = false, idle = 0;
     function near() {
+      if (!slot.getClientRects().length) return false;   // 畳んだ中（閉じた details など）にある間は差さない（2026-12-08）
       var top = slot.getBoundingClientRect().top, vh = window.innerHeight || 800;
       return top <= vh + 600 && (!mid || top >= -vh);
     }
