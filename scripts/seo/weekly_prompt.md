@@ -23,7 +23,7 @@
 1. ユーザープロンプトで指定されたブリーフ `brief.md`（GSC・GA4・健診・変更台帳・今週触らないページ・新規ページの立ち上がり）
 2. `docs/seo-change-log.md` の先頭 30 行（直近の変更と確認日）
    - 直す前に直近の変更台帳を見て、同じ変更を繰り返さない `O16-31`
-3. 規約の正本（絶対パス。**必ず読む**）:
+3. 背景のメモ（絶対パス。**必ず読む**。2026-09〜10 の物で、色〔金〕と CTA の行き先〔/projects〕は古い＝このリポジトリの CLAUDE.md の O16 と共通ルールと食い違えば規則が正）:
    - `~/.claude/projects/-Users-dr-shinyanakashima-projects-scix-web/memory/scix-web-seo-conventions.md`（JSON-LD・meta・CTA の規約）
    - `~/.claude/projects/-Users-dr-shinyanakashima-projects-scix-web/memory/scix-web-column-publishing.md`（コラム公開の手順と落とし穴）
    - `~/.claude/projects/-Users-dr-shinyanakashima-projects-scix-web/memory/scix-web-column-voice-feedback.md`（文体。AI 紋切り調は差し戻し）
@@ -102,7 +102,7 @@
 ```json
 {
   "week": "2026-09-22",
-  "summary_lines": ["/transfer の title を「系統用蓄電池の案件を買う」に（表示 240・CTR 0.8%・9 位）", "制度コラム 3 本に /projects への本文内リンク", "効果は 10-06 / 10-20 の CTR とリードで見る"],
+  "summary_lines": ["/transfer の title を「系統用蓄電池の案件を買う」に（表示 240・CTR 0.8%・9 位）", "制度コラム 3 本に蓄電所マーケットの一覧への本文内リンク", "効果は 10-06 / 10-20 の CTR とリードで見る"],
   "no_change_reason": null,
   "column_ideas": [
     {"title": "系統用蓄電池の案件を買う前に見る5つの書類", "why": "「系統用蓄電池 案件」42表示・クリック0が /land に着地し、買い手向けの受け皿が無い", "for": "buyer", "queries": ["系統用蓄電池 案件", "蓄電所 買いたい"], "langs": "3"}
@@ -127,4 +127,4 @@
 
 `private_note`（任意）は公開されない根拠の置き場（問い合わせの件数など。Drive の台帳にだけ残る）。`class` は title / description / body / internal-link / cta / rollback / hub / faq / structured-data のどれか（`new-column` は無い＝新しいページは作らない）。`files` は変更したファイル（sitemap は書かなくてよい。ハブにカードを足したときはハブも書く＝sitemap の lastmod はここに書いたファイルだけ更新される）。`pages` は効果測定に使う URL パス（`/` で始まる。**全部の変更に必須**＝無いと検査で止まる）。`rollback_of` は class=rollback のときだけ必須（戻す元の commit。無いと検査で止まる）。
 
-`column_ideas` は中島さんが書くコラムの主題の提案（先頭の 1 件が日曜朝の Telegram に載る）。`title` は仮題（検索語の言い回しを含む）、`why` は数字つきの 1 文、`for` は buyer / investor / seller / land、`queries` は狙う検索語、`langs` は `ja` か `3`（買い手・投資家向けは `3`）。
+`column_ideas` は中島さんが書くコラムの主題の提案（先頭の 1 件が日曜朝の Telegram に載る）。`title` は仮題（検索語の言い回しを含む）、`why` は数字つきの 1 文、`for` は buyer / investor / seller（土地の持ち主むけは出さない＝O16-5）、`queries` は狙う検索語、`langs` は `ja` か `3`（買い手・投資家向けは `3`）。

@@ -1,7 +1,7 @@
 {
-  "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 だけを持ち、本文は持たない。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない。",
+  "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 を持つ（英語で配信した本は lang: en・同じ発表の別の言葉の本は alt・1本の頁にしない本は nopage に訳）。本文は body/<id>.json に持ち、1本ごとの頁（/newsroom/<slug>）になる（配信先の公開の頁から取り出した、配信した本の字のまま）。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない（本文に入っていた本は頁にしない）。",
   "published": "2026-11-24",
-  "modified": "2026-12-04",
+  "modified": "2026-12-07",
   "releases": [
     {
       "id": "2026-11-24-valuepress-385013",
@@ -9,7 +9,8 @@
       "outlet": "valuepress",
       "url": "https://www.value-press.com/pressrelease/385013",
       "title": "「蓄電所の市場ノート」を毎朝更新の速報と月号の2本に　速報は今月1日からの毎日の動きを図11枚で、月号は2026年11月号を公開",
-      "page": "/research/2026-11"
+      "page": "/research/2026-11",
+      "nopage": "配信の後に当社が改めた呼び名が、配信先の本に前のまま残っている"
     },
     {
       "id": "2026-11-24-prtimes-000000001-000195288",
@@ -169,6 +170,31 @@
       "outlet": "prtimes",
       "url": "https://prtimes.jp/main/html/rd/p/000000023.000195288.html",
       "title": "揚水発電が止まると、蓄電所（系統用蓄電池）が「待機」を売る市場の買う量が増えます　中国地方は12月1日、1種類で12MWが66MWに増えました",
+      "page": "/research/flash"
+    },
+    {
+      "id": "2026-12-07-prtimes-000000027-000195288",
+      "date": "2026-12-07",
+      "outlet": "prtimes",
+      "url": "https://prtimes.jp/main/html/rd/p/000000027.000195288.html",
+      "title": "蓄電所（系統用蓄電池）の買い手が求めるのは東京と権利渡し、売り物は完成渡しが多数　蓄電所マーケットのリクエスト18件と売り案件275件（12月4日時点）を集計",
+      "page": "https://dealroom.scix.co.jp/needs"
+    },
+    {
+      "id": "2026-12-07-valuepress-385048",
+      "date": "2026-12-07",
+      "outlet": "valuepress",
+      "url": "https://www.value-press.com/pressrelease/385048",
+      "title": "蓄電所を「買う条件」を登録なしで公開　「蓄電所マーケット」の買主のリクエストを誰でも読めるようにし、提案のボタンを追加",
+      "page": "https://dealroom.scix.co.jp/needs",
+      "nopage": "配信の前に当社が改めた登録の説明が、配信先の本に前のまま残っている"
+    },
+    {
+      "id": "2026-12-07-prtimes-000000026-000195288",
+      "date": "2026-12-07",
+      "outlet": "prtimes",
+      "url": "https://prtimes.jp/main/html/rd/p/000000026.000195288.html",
+      "title": "蓄電所（系統用蓄電池）が待機を売る市場の値段の見通しを、北海道から九州まで9つの管区ごとに理由つきで毎朝公開　管区を横に並べて比べられます",
       "page": "/research/flash"
     }
   ]

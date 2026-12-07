@@ -874,6 +874,18 @@ def entry_body(lang):
         k = next(n for n, l in enumerate(lines) if key in l)
         lines.insert(k + 1, note)
         b = "\n".join(lines)
+    # 毎月の定点「蓄電所マーケット調べ」（scripts/build_survey.py が焼く・焼いた頁がある時だけ）は、市場データの行の段の終わりに1行で足す（2026-12-06）
+    sv = "research/survey/index.html" if lang == "ja" else "en/research/survey/index.html"
+    if os.path.isfile(os.path.join(ROOT, sv)):
+        note = ('  <p class="md-note">蓄電所マーケットの売り案件と買主のリクエストを、月に1回、時点を決めて数える定点は <a href="/research/survey">蓄電所マーケット調べ</a> に。</p>'
+                if lang == "ja" else
+                '  <p class="md-note">A monthly fixed-date count of the listings and buyer requests on Chikudensho Market: <a href="/en/research/survey">Chikudensho Market Survey</a>.</p>')
+        key = '<div class="rs-mk">'
+        lines = b.split("\n")
+        k = next((n for n, l in enumerate(lines) if key in l), None)
+        if k is not None:
+            lines.insert(k, note)
+            b = "\n".join(lines)
     return b
 
 

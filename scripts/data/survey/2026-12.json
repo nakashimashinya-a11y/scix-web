@@ -1,0 +1,206 @@
+{
+ "asOf": "2026-12-06",
+ "funnel": {
+  "buckets": {
+   "10to49": 4,
+   "5to9": 6,
+   "ge50": 4,
+   "lt5": 4
+  },
+  "lt10": 10,
+  "steps": [
+   {
+    "key": "all",
+    "max": 253,
+    "median": 253,
+    "min": 253,
+    "q1": 253,
+    "q3": 253
+   },
+   {
+    "key": "grid_area",
+    "max": 253,
+    "median": 207,
+    "min": 65,
+    "q1": 141,
+    "q3": 252.25
+   },
+   {
+    "key": "voltage",
+    "max": 248,
+    "median": 184,
+    "min": 61,
+    "q1": 131,
+    "q3": 199
+   },
+   {
+    "key": "sale_type",
+    "max": 248,
+    "median": 45.5,
+    "min": 11,
+    "q1": 36.25,
+    "q3": 135
+   },
+   {
+    "key": "grid_stage",
+    "max": 248,
+    "median": 24.5,
+    "min": 1,
+    "q1": 13,
+    "q3": 59.25
+   },
+   {
+    "key": "cod",
+    "max": 248,
+    "median": 8.5,
+    "min": 1,
+    "q1": 5.25,
+    "q3": 40.25
+   }
+  ],
+  "zero": 0
+ },
+ "hvCompleted": {
+  "all": {
+   "both": 60,
+   "n": 164,
+   "paid": 77,
+   "soon": 109
+  },
+  "bothPastDue": 6,
+  "bothRunning": 10,
+  "codLimit": "2027-12",
+  "rows": [
+   {
+    "area": "東北",
+    "both": 12,
+    "n": 18,
+    "paid": 13,
+    "soon": 14
+   },
+   {
+    "area": "東京",
+    "both": 8,
+    "n": 51,
+    "paid": 14,
+    "soon": 29
+   },
+   {
+    "area": "中部",
+    "both": 15,
+    "n": 40,
+    "paid": 20,
+    "soon": 26
+   },
+   {
+    "area": "関西",
+    "both": 4,
+    "n": 11,
+    "paid": 5,
+    "soon": 7
+   },
+   {
+    "area": "中国",
+    "both": 7,
+    "n": 10,
+    "paid": 7,
+    "soon": 10
+   },
+   {
+    "area": "九州",
+    "both": 14,
+    "n": 29,
+    "paid": 18,
+    "soon": 20
+   },
+   {
+    "area": "そのほかの管区",
+    "both": 0,
+    "n": 5,
+    "paid": 0,
+    "soon": 3
+   }
+  ]
+ },
+ "issue": "2026-12",
+ "listings": {
+  "n": 253,
+  "running": 10,
+  "withCod": 158,
+  "withStage": 211
+ },
+ "requests": {
+  "n": 18,
+  "set": {
+   "cod": 16,
+   "grid_area": 14,
+   "grid_stage": 12,
+   "sale_type": 16,
+   "voltage": 16
+  }
+ },
+ "source": {
+  "cards": "https://dealroom.scix.co.jp/api/open/cards",
+  "needs": "https://dealroom.scix.co.jp/api/open/needs"
+ },
+ "sourceGeneratedAt": "2026-12-05T23:45:10.998Z",
+ "stageByArea": {
+  "all": {
+   "before": 118,
+   "n": 253,
+   "none": 42,
+   "paid": 93
+  },
+  "rows": [
+   {
+    "area": "東北",
+    "before": 7,
+    "n": 24,
+    "none": 4,
+    "paid": 13
+   },
+   {
+    "area": "東京",
+    "before": 38,
+    "n": 65,
+    "none": 12,
+    "paid": 15
+   },
+   {
+    "area": "中部",
+    "before": 21,
+    "n": 55,
+    "none": 11,
+    "paid": 23
+   },
+   {
+    "area": "関西",
+    "before": 12,
+    "n": 20,
+    "none": 3,
+    "paid": 5
+   },
+   {
+    "area": "中国",
+    "before": 3,
+    "n": 19,
+    "none": 8,
+    "paid": 8
+   },
+   {
+    "area": "九州",
+    "before": 35,
+    "n": 64,
+    "none": 1,
+    "paid": 28
+   },
+   {
+    "area": "そのほかの管区",
+    "before": 2,
+    "n": 6,
+    "none": 3,
+    "paid": 1
+   }
+  ]
+ }
+}

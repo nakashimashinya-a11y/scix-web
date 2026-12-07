@@ -1,0 +1,239 @@
+{
+  "_note": "読む順のガイド（scripts/build_reading_guides.py が読む）。ここに書くのは 問い（h1）・題に使う短い名前（title）・並びの見出し・コラムの並び・行き先 だけ。コラムの説明の文は書かない（題・紹介文・日付は生成器が各コラムの頁から引く＝O16-1）。同じ話題に新旧があるときは新しい方を並べ、古い方を prev に置く。",
+  "published": "2026-12-06",
+  "modified": "2026-12-06",
+  "guides": [
+    {
+      "slug": "guide-reading-buyers",
+      "market": "/",
+      "pillar": [
+        "/guide-buy-sell",
+        "/guide-revenue-cost"
+      ],
+      "ja": {
+        "h1": "系統用蓄電池（蓄電所）を買うとき、何から読めばよいですか",
+        "title": "系統用蓄電池を買う人が読む順",
+        "sections": [
+          "買い方と規模",
+          "いくらで買えるか",
+          "収入と収支",
+          "売買の進め方",
+          "買った後の運用"
+        ]
+      },
+      "en": {
+        "h1": "Buying a battery storage plant in Japan: what should I read first?",
+        "title": "Buying a battery storage plant in Japan",
+        "sections": [
+          "Ways to buy, and size",
+          "What it costs",
+          "Revenue and cash flow",
+          "How a purchase proceeds",
+          "Operating the plant after purchase"
+        ]
+      },
+      "sections": [
+        ["column-buyer-structures", "column-biz"],
+        ["column-project-price", "column-pricing", "column-construction-cost"],
+        ["column-revenue", "column-regional-revenue", "column-cashflow", "column-somosomo-20", "column-long-term-contract", "column-merchant"],
+        ["column-trading", "column-transfer", "column-buyer-check", "column-contract-flow", "column-financing", "column-foreign-investor"],
+        ["column-om", "column-aggregators", "column-aggregator-fee", "column-bess-insurance"]
+      ]
+    },
+    {
+      "slug": "guide-reading-risk-check",
+      "market": "/",
+      "pillar": [
+        "/guide-siting-risk"
+      ],
+      "ja": {
+        "h1": "系統用蓄電池を買う前に、どんなリスクを確かめればよいですか",
+        "title": "系統用蓄電池の投資リスクを確かめる順",
+        "sections": [
+          "確かめる項目の全体",
+          "場所：騒音・災害・市街化調整区域",
+          "系統：工事費負担金と出力制御",
+          "機器と運用：JC-STAR・保守・保険・アグリゲーター",
+          "収入：上限価格と飽和",
+          "低圧の案件"
+        ]
+      },
+      "en": {
+        "h1": "What should I check before buying a battery storage plant in Japan?",
+        "title": "Checks before buying a BESS in Japan",
+        "sections": [
+          "The full checklist",
+          "The site: noise and natural hazards",
+          "The grid: connection cost and curtailment",
+          "Equipment and operation: JC-STAR, O&M, insurance, aggregators",
+          "Revenue: the price cap and saturation",
+          "Low-voltage projects"
+        ]
+      },
+      "sections": [
+        ["column-buyer-check", "column-four-labels"],
+        ["column-noise", "column-hazard-eal", "column-land-zoning"],
+        ["column-grid", "column-nonfirm"],
+        ["column-jcstar-2027", "column-om", "column-bess-insurance", "column-aggregators-roster", "column-aggregators-volume", "column-aggregators-switching"],
+        ["column-price-cap", "column-balancing-saturation", "column-somosomo-16"],
+        ["column-low-voltage"]
+      ]
+    },
+    {
+      "slug": "guide-reading-sellers",
+      "market": "/needs",
+      "sell_form": true,
+      "pillar": [
+        "/guide-buy-sell"
+      ],
+      "ja": {
+        "h1": "接続検討の回答が出た案件を売るとき、何から読めばよいですか",
+        "title": "蓄電池の案件・権利を売る人が読む順",
+        "sections": [
+          "接続検討回答書の読み方",
+          "進めるか、売るか",
+          "値段と売買の手続き",
+          "回答の後の決まり：機器の変更・新ルール・負担金・契約",
+          "開発の順番と用地の条件"
+        ]
+      },
+      "sections": [
+        ["column-study-reply", "column-study-reply-2", "column-study-reply-3", "column-study-reply-4"],
+        ["column-options"],
+        ["column-pricing", "column-transfer", "column-trading"],
+        ["column-equipment", "column-grid-rules", "column-grid", "column-contracts", "column-contract-flow"],
+        ["column-development", "column-land-value", "column-land-zoning", "column-land-buyback", "column-land-lease"]
+      ]
+    },
+    {
+      "slug": "guide-reading-balancing",
+      "market": "/catalog/type/completed",
+      "pillar": [
+        "/guide-balancing-market"
+      ],
+      "ja": {
+        "h1": "需給調整市場で蓄電池はどう稼ぎ、値段はなぜ動くのですか",
+        "title": "需給調整市場と蓄電池の収益を読む順",
+        "sections": [
+          "しくみ：商品・取引所・前日取引",
+          "取引の実績",
+          "値段が動く訳",
+          "上限価格と「一定額」",
+          "飽和したのか",
+          "運用を任せるアグリゲーター"
+        ]
+      },
+      "en": {
+        "h1": "How do batteries earn in Japan's balancing market, and why do prices move?",
+        "title": "Japan's balancing market for batteries",
+        "sections": [
+          "How it works: products, the exchange, day-ahead trading",
+          "Trading results",
+          "Why prices move",
+          "The price cap and the fixed-cost adder",
+          "Is the market saturated?",
+          "Aggregators who operate the plant"
+        ]
+      },
+      "sections": [
+        ["column-balancing-market", "column-eprx", "column-day-ahead"],
+        ["column-area-data", "column-regional-revenue"],
+        ["column-balancing-stats", "column-balancing-stats-quantity", "column-balancing-stats-bids", "column-balancing-stats-daily", "column-balancing-stats-areas", "column-balancing-stats-connections", "column-balancing-stats-abroad"],
+        ["column-price-cap", "column-bidding-ceiling-market", "column-bidding-ceiling", "column-bidding-ceiling-law", "column-bidding-ceiling-calc", "column-bidding-ceiling-monitoring"],
+        ["column-balancing-saturation", "column-balancing-saturation-volume", "column-balancing-saturation-supply", "column-balancing-saturation-floor"],
+        ["column-aggregators", "column-aggregators-roster", "column-aggregators-volume", "column-aggregators-pricing", "column-aggregators-switching", "column-aggregators-overseas", "column-aggregator-fee"]
+      ]
+    },
+    {
+      "slug": "guide-reading-tax-rules",
+      "market": "/catalog/type/completed",
+      "pillar": [
+        "/guide-capacity-lda"
+      ],
+      "ja": {
+        "h1": "系統用蓄電池の税と制度は、何から読めばよいですか",
+        "title": "系統用蓄電池の税と制度を読む順",
+        "sections": [
+          "規制・税・立地の全体像",
+          "即時償却（大胆な投資促進税制）",
+          "補助金",
+          "機器の決まり：JC-STAR",
+          "系統の決まり：接続検討・契約・ノンファーム",
+          "長い収入の制度：容量市場・LDA",
+          "外国資本の関門"
+        ]
+      },
+      "sections": [
+        ["column-four-labels"],
+        [
+          {
+            "col": "column-investment-tax",
+            "prev": ["column-tax"]
+          },
+          "column-investment-tax-law",
+          "column-investment-tax-schedule",
+          "column-investment-tax-practice"
+        ],
+        ["column-subsidies"],
+        [
+          {
+            "col": "column-jcstar-2027",
+            "prev": ["column-jcstar"]
+          },
+          "column-jcstar-2027-list",
+          "column-jcstar-2027-existing",
+          "column-jcstar-2027-nationality"
+        ],
+        ["column-grid-rules", "column-contracts", "column-nonfirm"],
+        ["column-capacity-market", "column-lda", "column-auction"],
+        ["column-foreign-investor"]
+      ]
+    },
+    {
+      "slug": "guide-reading-basics",
+      "market": "/",
+      "pillar": [
+        "/grid-storage",
+        "/qa"
+      ],
+      "ja": {
+        "h1": "系統用蓄電池（蓄電所）とは何で、なぜ日本に要るのですか",
+        "title": "系統用蓄電池とは・なぜ要るかを読む順",
+        "sections": [
+          "連載「蓄電池の、そもそも」の入口",
+          "昔はなぜ蓄電池なしで回っていたのか",
+          "火力・原発・揚水では、なぜ足りないのか",
+          "これから電気の需要と電源はどうなるのか",
+          "お金と、国の本音",
+          "採算を自分で計算する",
+          "規模と電圧の違い：特別高圧・高圧・低圧",
+          "収益源と開発の工程"
+        ]
+      },
+      "en": {
+        "h1": "What is grid-scale battery storage, and why does Japan need it?",
+        "title": "Why Japan needs grid-scale batteries",
+        "sections": [
+          "The entry page of the series",
+          "Why the grid ran without batteries in the past",
+          "Why thermal, nuclear and pumped storage are not enough",
+          "Where demand and the generation mix are heading",
+          "The money, and what the state really wants",
+          "Working out the economics yourself",
+          "Size and voltage class: extra-high, high and low voltage",
+          "Revenue sources and the development process"
+        ]
+      },
+      "sections": [
+        ["column-somosomo"],
+        ["column-somosomo-2", "column-somosomo-3", "column-somosomo-4", "column-somosomo-5"],
+        ["column-somosomo-6", "column-somosomo-7", "column-somosomo-8", "column-somosomo-9"],
+        ["column-somosomo-10", "column-somosomo-11", "column-somosomo-12", "column-somosomo-13"],
+        ["column-somosomo-14", "column-somosomo-15", "column-somosomo-16", "column-somosomo-17", "column-somosomo-18", "column-somosomo-19"],
+        ["column-somosomo-20"],
+        ["column-biz", "column-low-voltage"],
+        ["column-revenue", "column-development"]
+      ]
+    }
+  ]
+}

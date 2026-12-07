@@ -2,33 +2,33 @@
 area,type,plant_name_ja,unit_ja,output_mw,kind,outage_start,planned_return,shown_in_chart
 Kyushu,thermal,松浦発電所,2号機,1000,planned outage,2026-09-12,2026-12-18,yes
 Chubu,thermal,碧南火力発電所,碧南5号,1000,planned outage,2026-11-21,2026-12-08,yes
-Chubu,thermal,川越火力発電所,川越1号,700,planned outage,2026-12-05,2026-12-06,yes
-Chubu,thermal,川越火力発電所,川越1号,700,planned outage,2026-12-12,2026-12-13,yes
-Chubu,thermal,川越火力発電所,川越1号,700,planned outage,2026-12-19,2026-12-20,yes
 Tokyo,thermal,姉崎火力発電所,姉崎新1号,646.9,planned outage,2026-12-03,2026-12-14,yes
 Tokyo,thermal,真岡発電所,2号機,624.1,planned outage,2026-12-05,2026-12-13,yes
 Tohoku,thermal,勿来発電所,勿来9号機(東北系),600,planned outage,2026-09-02,2026-12-19,yes
+Tohoku,thermal,東北電力東新潟火力発電所1号機,1号機,600,planned outage,2026-11-27,2026-12-21,
 Tohoku,thermal,東北電力東新潟火力発電所2号機,2号機,600,planned outage,2026-09-17,2026-12-16,yes
 Tohoku,thermal,東北電力上越火力発電所1号機,1号機,599,planned outage,2026-12-01,2026-12-09,
-Tokyo,thermal,富津火力発電所,富津4-1号,507,planned outage,2026-12-04,2026-12-07,
-Tokyo,thermal,富津火力発電所,富津4-2号,507,planned outage,2026-12-04,2026-12-06,
 Kansai,thermal,姫路第二発電所,2号機,486.5,planned outage,2026-11-28,2026-12-09,
 Kansai,thermal,姫路第二発電所,3号機,486.5,planned outage,2026-09-01,2026-12-15,
 Hokuriku,thermal,北陸電力 富山新港火力発電所,2号機,477,derating,2026-12-05,2026-12-09,
 Hokuriku,thermal,北陸電力 富山新港火力発電所,2号機,477,derating,2026-12-10,2026-12-11,
-Tokyo,thermal,日本製鉄(株) 鹿島発電所,NS鹿島,475,planned outage,2026-12-06,2026-12-09,
 Tokyo,thermal,南横浜火力発電所,南横浜3号,450,planned outage,2026-09-21,2026-12-20,
 Tokyo,thermal,扇島パワー,3,407.1,planned outage,2026-12-04,2026-12-10,
 Tokyo,thermal,扇島パワー,3,407.1,planned outage,2026-12-12,2026-12-14,
-Tokyo,thermal,品川火力発電所,品川1-1号,380,planned outage,2026-12-05,2026-12-07,
+Tokyo,thermal,品川火力発電所,品川1-2号,380,planned outage,2026-09-22,2026-12-21,
 Kyushu,thermal,電源開発松浦火力発電所,2号機,354,derating,2026-12-01,2026-12-13,
 Tohoku,thermal,酒田共同火力発電所,2号機,350,planned outage,2026-09-05,2026-12-13,
 Kyushu,thermal,電源開発松浦火力発電所,1号機,350,derating,2026-12-01,2026-12-13,
+Kyushu,thermal,日本製鉄(株) 大分製鐵発電所 第9号発電設備,大分製鐵9号,330,planned outage,2026-12-07,,
+Chugoku,pumped hydro,南原発電所,1号機,310,planned outage,2026-12-07,2026-12-11,yes
+Tokyo,thermal,東日本共同発電株式会社君津共同発電所,5号機,300,planned outage,2026-12-07,2026-12-11,
+Tokyo,thermal,鹿島共同発電所,5号機,300,planned outage,2026-12-07,2026-12-09,
 Tohoku,thermal,東北電力東新潟火力発電所4号系列,4-1号機GTB,298.8,planned outage,2026-11-27,2026-12-09,
 Tohoku,thermal,東北電力東新潟火力発電所4号系列,4-1号機GTB,298.8,planned outage,2026-12-10,2026-12-11,
 Tohoku,thermal,東北電力東新潟火力発電所4号系列,4-2号機GTB,298.8,planned outage,2026-11-27,2026-12-09,
 Tohoku,thermal,東北電力東新潟火力発電所4号系列,4-1号機ST,280.3,planned outage,2026-11-27,2026-12-09,
 Kansai,thermal,泉北天然ガス第一発電所,4号機,277.5,planned outage,2026-05-07,2026-12-14,
+Hokkaido,thermal,苫小牧発電所,単独,250,planned outage,2026-07-09,2026-12-21,
 Chubu,thermal,新名古屋火力発電所,新名古屋7-3号,243,planned outage,2026-10-24,2026-12-09,
 Tokyo,thermal,川崎発電所,1号機,212.6,planned outage,2026-09-29,2026-12-15,
 Kansai,pumped hydro,奥吉野発電所,4号機,201,planned outage,2026-10-08,2026-12-22,yes
@@ -39,13 +39,12 @@ Kansai,pumped hydro,奥吉野発電所,6号機,201,planned outage,2026-10-08,202
 Kansai,pumped hydro,奥吉野発電所,6号機,201,planned outage,2026-12-08,2026-12-11,
 Kansai,pumped hydro,奥吉野発電所,6号機,201,planned outage,2026-12-17,2026-12-22,
 Hokkaido,pumped hydro,京極発電所,1号機,200,planned outage,2026-03-03,2026-12-18,
-Chugoku,pumped hydro,南原発電所,1号機,310,planned outage,2026-12-07,2026-12-11,yes
-Tokyo,thermal,東日本共同発電株式会社君津共同発電所,5号機,300,planned outage,2026-12-07,2026-12-11,
-Tokyo,thermal,鹿島共同発電所,5号機,300,planned outage,2026-12-07,2026-12-09,
 Hokuriku,other,北陸電力 有峰第一発電所,単独,265,planned outage,2026-12-08,2026-12-11,
 Kansai,pumped hydro,喜撰山発電所,1号機,233,planned outage,2026-12-09,2027-01-20,yes
 Kansai,pumped hydro,喜撰山発電所,2号機,233,planned outage,2026-12-09,2027-01-20,yes
 Tokyo,thermal,東扇島火力発電所,東扇島2号,1000,planned outage,2026-12-10,2026-12-17,yes
+Chubu,thermal,川越火力発電所,川越1号,700,planned outage,2026-12-12,2026-12-13,yes
+Chubu,thermal,川越火力発電所,川越1号,700,planned outage,2026-12-19,2026-12-20,yes
 Chubu,thermal,新名古屋火力発電所,新名古屋8-3号,400,planned outage,2026-12-12,2026-12-13,
 Tokyo,thermal,品川火力発電所,品川1-3号,380,planned outage,2026-12-12,2026-12-14,
 Tokyo,thermal,富津火力発電所,富津3-1号,380,planned outage,2026-12-12,,

@@ -661,6 +661,12 @@ section :is(p,li,dd,td) a:not([class]):not([style*="color"]){color:var(--m-blue)
 .scix-update p{margin:0 0 6px}
 .scix-update .su-src,.scix-update .su-more{font-size:.86em;color:var(--m-muted)}
 .scix-update a{color:var(--m-blue);text-decoration:underline;text-underline-offset:3px;word-break:break-word}
+/* 同じ話題の新しい頁への案内（2026-12-07・scripts/add_column_newer.py が要点・追記の下に差す）。読む側の紫（O16-70）の淡い地 */
+.scix-newer{background:var(--m-purple-soft);border-left:6px solid #7C5CD6;border-radius:var(--m-r);padding:13px 20px 9px;margin:0 0 28px;font-size:.93em;line-height:1.75;color:var(--m-body)}
+.scix-newer .sn-t{font-size:.86em;font-weight:800;color:var(--m-purple);margin-bottom:2px}
+.scix-newer a.sn-a{display:block;color:var(--m-ink)!important;font-weight:700;padding:5px 0;text-decoration:none!important;border-bottom:0!important;overflow-wrap:anywhere}
+.scix-newer a.sn-a:hover{text-decoration:underline!important;text-underline-offset:3px}
+.scix-newer .sn-n{font-weight:500;font-size:.86em;color:var(--m-muted);white-space:nowrap}
 .scix-midcta{background:#fff;border-radius:var(--m-r);box-shadow:var(--m-shadow);border-top:5px solid var(--acc);padding:16px 20px 18px;margin:28px 0;font-size:.95em;line-height:1.85;color:var(--m-body)}
 .scix-midcta[data-side="sell"]{border-top-color:#F97316}
 .scix-midcta p{margin:0 0 12px}

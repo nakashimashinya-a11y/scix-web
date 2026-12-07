@@ -81,8 +81,9 @@
   - マニフェストの各変更に pages・hypothesis（仮説）・kpi（何が増えれば成功か）・measure（いつ何で測るか）が要る。
     rationale には根拠の数字が要る。class は hub-order / top-order / cta-route / funnel-block / nav
   - **収益ページ・フォームへの導線を減らさない**: 変更したファイルごとに、href が FUNNEL_TARGETS（/contact・/projects・
-    /transfer・/investors・/fund・/sourcing・/sell-form と EN/ZH のフォーム）を指す <a> の本数が、変更前より
-    減っていたら止める（行き先の付け替えは可）。人の目が入らない分、「流れを良くする変更が導線を消す」事故を機械で止める
+    /transfer・/investors・/fund・/sourcing・/sell-form と EN/ZH のフォーム）か蓄電所マーケット（MARKET_HOSTS の頁と、
+    vercel.json でマーケットへ 308 する /projects・/projects-<管内>・/en/projects＝1つの行き先 MARKET に数える）を指す <a> の本数が、変更前より
+    減っていたら止める（行き先の付け替えは可＝/projects → https://dealroom.scix.co.jp/ は同じ行き先）。人の目が入らない分、「流れを良くする変更が導線を消す」事故を機械で止める
   - マニフェストの changes が 0 件なのに差分がある（焼き直しだけが残っている）なら止める＝中身のない公開をしない
   - 最後に公開の経路を 1 行で出す（「経路: 自動公開」か「経路: PR」）。header.js の変更か class=nav のエントリが
     1 つでもあれば、その回は全体が PR（一部だけ公開、をしない＝検査済みの単位を崩さない）。シェルはこの行と自分の目の両方で決める
@@ -137,6 +138,11 @@ HERO_TOPS = {"index.html", "en/index.html", "zh.html"}
 # 収益ページとフォームへの導線（構成レビューでは、変更したファイルごとにこの本数を減らさない）
 FUNNEL_TARGETS = {"/contact", "/projects", "/transfer", "/investors", "/fund", "/sourcing", "/sell-form",
                   "/en/contact", "/zh-contact"}
+# 買い手の入口は蓄電所マーケットの一覧（CLAUDE.md の O16-6）。会社サイトの /projects は 2026-11-25 からマーケットへ 308（vercel.json）で、
+# site_path がリダイレクトをたどると自サイトの外の URL になり、マーケットの住所への直のリンクは自サイトの外＝どちらも 0 本に数えていた。
+# マーケットの頁を指すリンク（直のリンクと、リダイレクトの先がマーケットのリンク）は 1 つの行き先 MARKET に数える
+MARKET_HOSTS = {"dealroom.scix.co.jp"}
+MARKET = "蓄電所マーケット(dealroom.scix.co.jp)"
 # コミットの件名と本文・変更日台帳（docs/seo-change-log.md）・PR の題と本文は公開リポジトリに載る（revert しても履歴に残る）。
 # 問い合わせ（generate_lead）の件数・用件別は Drive の台帳側だけ＝公開される欄に書かせない。週次・構成レビューの両方で見る。
 # 「語の直後に数字」だけでは、ブリーフ自身の言い回し（「問い合わせ（generate_lead）は 28 日で 3 件」「着地リード 前→後 は 2→0」）
@@ -615,16 +621,40 @@ def site_path(href: str, page_url: str = BASE + "/", routes=None):
     return _clean_path(red.get(p, p))
 
 
+def _is_market(url) -> bool:
+    """絶対 URL が蓄電所マーケット（MARKET_HOSTS）の頁か。"""
+    try:
+        u = urllib.parse.urlsplit(url or "")
+    except ValueError:
+        return False
+    return u.scheme in ("http", "https") and (u.hostname or "").lower() in MARKET_HOSTS
+
+
+def funnel_target(href: str, page_url: str = BASE + "/", routes=None):
+    """href の導線の行き先（FUNNEL_TARGETS のパスか MARKET）。どちらでもなければ None。マーケットの頁への直のリンクと、
+    vercel.json のリダイレクトの先がマーケットのリンク（/projects など）は同じ MARKET に数える＝付け替えで本数が減らない。"""
+    try:
+        full = urllib.parse.urljoin(page_url, (href or "").strip())
+    except ValueError:
+        return None
+    if _is_market(full):
+        return MARKET
+    p = site_path(href, page_url, routes)
+    if p and _is_market(p):
+        return MARKET
+    return p if p in FUNNEL_TARGETS else None
+
+
 def funnel_links(text: str, page_url: str = BASE + "/", routes=None) -> collections.Counter:
-    """収益ページ・フォーム（FUNNEL_TARGETS）を指す <a href> の本数（行き先別）。自サイトの書き方（絶対 URL の www の有無・//・相対・
-    ?query・#hash・.html・末尾の /・リダイレクト）は site_path でそろえてから数える。page_url は相対リンクの基準（そのページの URL）。
-    コメントアウトした <a> は数えない（＝消したのと同じ扱い）。"""
+    """収益ページ・フォーム（FUNNEL_TARGETS）と蓄電所マーケット（MARKET）を指す <a href> の本数（行き先別）。自サイトの書き方（絶対
+    URL の www の有無・//・相対・?query・#hash・.html・末尾の /・リダイレクト）は site_path でそろえてから数える。page_url は相対リンクの
+    基準（そのページの URL）。コメントアウトした <a> は数えない（＝消したのと同じ扱い）。"""
     pg = Page(); pg.feed(text)
     c = collections.Counter()
     for href in pg.links:
-        p = site_path(href, page_url, routes)
-        if p in FUNNEL_TARGETS:
-            c[p] += 1
+        t = funnel_target(href, page_url, routes)
+        if t:
+            c[t] += 1
     return c
 
 
