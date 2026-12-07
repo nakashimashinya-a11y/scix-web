@@ -1,7 +1,7 @@
 {
   "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 を持つ（英語で配信した本は lang: en・同じ発表の別の言葉の本は alt・1本の頁にしない本は nopage に訳）。本文は body/<id>.json に持ち、1本ごとの頁（/newsroom/<slug>）になる（配信先の公開の頁から取り出した、配信した本の字のまま）。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない（本文に入っていた本は頁にしない）。",
   "published": "2026-11-24",
-  "modified": "2026-12-06",
+  "modified": "2026-12-07",
   "releases": [
     {
       "id": "2026-11-24-valuepress-385013",
@@ -171,6 +171,14 @@
       "url": "https://prtimes.jp/main/html/rd/p/000000023.000195288.html",
       "title": "揚水発電が止まると、蓄電所（系統用蓄電池）が「待機」を売る市場の買う量が増えます　中国地方は12月1日、1種類で12MWが66MWに増えました",
       "page": "/research/flash"
+    },
+    {
+      "id": "2026-12-07-prtimes-000000027-000195288",
+      "date": "2026-12-07",
+      "outlet": "prtimes",
+      "url": "https://prtimes.jp/main/html/rd/p/000000027.000195288.html",
+      "title": "蓄電所（系統用蓄電池）の買い手が求めるのは東京と権利渡し、売り物は完成渡しが多数　蓄電所マーケットのリクエスト18件と売り案件275件（12月4日時点）を集計",
+      "page": "https://dealroom.scix.co.jp/needs"
     }
   ]
 }
