@@ -144,6 +144,41 @@
   "たとえば揚水特措（蓄電池特措）を使うと、託送契約電力を最大出力ベースの1,999kWから100kW近辺まで絞れます。託送料金は、年1,000万円規模で変わります。",
   "放電時の発電側課金は、蓄電池ではkW部分（基本料金）だけが課され、kWh部分は免除されます。開発権の譲渡前には、契約の状態を11項目で確かめます。"
  ],
+ "column-cubicle-transformer-cubicle.html": [
+  "キュービクルは、電力会社から電気を受け取り、事故の時にすぐ切り離す箱です。切り離せないと、近所まで停電させる「波及事故」になります。",
+  "中身は、遮断器・継電器・計器用変成器・避雷器などの部品の集まりです。蓄電所では、逆向きの電気と、止まったはずの線へ電気を送り続ける「単独運転」を見張る保護が加わります。",
+  "電力会社の要件に「受電盤は JIS 品で」という決まりはありません。JIS 品か IEC 品かは、取引用メーター・保護・保安の実務を確かめて決めます。"
+ ],
+ "column-cubicle-transformer-future.html": [
+  "変わる物は4つです。工場で組む一体型、国際規格（IEC）に近づく国内の規格、止めずに見る監視、損失の小さい鉄心と燃えにくい油です。",
+  "まだ先の物は、半導体で電圧を変える変圧器（SST）です。国の研究所は、国内外とも使われた例が少ないと書いています。",
+  "変わらない物は、鉄と銅の重さです。一体型は大きく重い1個を運び込む形なので、道と置き場はむしろ大事になります。"
+ ],
+ "column-cubicle-transformer-law.html": [
+  "蓄電所にかかる決まりは、土地を選ぶ時・工事の前・使い始める前・持ってから・替える時で、顔ぶれが変わります。この本の表で、いつ、何を、どこへ出すかを一望できます。",
+  "落とし穴は2つです。騒音を規制する地域に、モーターの出力が 7.5kW 以上の送風機を置くと、ふだんは届出の要らない大きさでも工事計画の届出が要ります。変圧器によく使う鉱油は危険物で、使っていない変圧器の油は、危険物の決まりに入ります。",
+  "持ってからは、外に頼む点検の頻度が国の告示で決まっています。日本電機工業会の替え時の目安は、変圧器と遮断器が20年、保護継電器が15年です。"
+ ],
+ "column-cubicle-transformer-siting.html": [
+  "省エネの基準が厳しくなり、大きく重くなる変圧器もあります。2,000kVA の油入の2つの型は、どちらも1台で5トンを超えます。",
+  "入るかどうかは、道の幅と曲がり角・橋や水路・頭の上の電線・クレーンを据える地面で決まります。土地を買う前に、運ぶ業者と現地を歩きます。",
+  "置き場は、水・雪・塩・地震・音と、建物からの距離・点検の広さで決めます。20年後に変圧器を入れ替える道も、残しておきます。"
+ ],
+ "column-cubicle-transformer-supply.html": [
+  "米国では、大きな変圧器の納期が 30〜36か月に延びました（2023年の調べ）。変圧器を作る業種の物価は、7年9か月で約1.94倍です。大きな変圧器の値段も、2025年には 2019年より 50〜70% 高くなりました。",
+  "日本のキュービクルの納期は、販売会社の 2026年3月の記事で、標準の物が約3か月です。蓄電池向けなどの特殊な物は、6〜10か月かかります。2026年4月の省エネの基準の切り替えで、変圧器には大きく重くなる機種もあります。中の部品も、素材の値上がりなどで高くなっています。",
+  "買える先は、国内のブランドに加えて、ベトナムや中国の会社の物を国内で売る会社も出てきました。海外製は、規格・周波数・接地・保守の窓口を先に確かめます。"
+ ],
+ "column-cubicle-transformer-transformer.html": [
+  "変圧器は、電気を流していない時も電気を失います。この「待機中の損失」は、同じ 2,000kVA でも、メーカーの型で4倍違います。",
+  "ここで比べた2つの型では、待機中の損失が小さい方が、電気を流している時の損失は大きい。どちらが得かは、1日に何時間、どれだけの電気を通すかで決まります。",
+  "寿命を大きく左右するのは、巻線を包む紙です。損失・容量の余裕・入れた瞬間の電流の3つを、施工会社に聞いてください。"
+ ],
+ "column-cubicle-transformer.html": [
+  "蓄電池・PCS・EMS の外側に、系統とつなぐ「もう半分」があります。区切りの開閉器、受電盤（キュービクル）、変圧器、低圧盤です。",
+  "電力会社の線とつなぐ条件も、安全も、工期も、この半分で決まります。待機中の損失、点検で止める時間、入れ替えの手間もここで決まり、20年の収益が動きます。",
+  "7本で、役目・しくみ・置き方・法律・手配・これからを書きます。どの本も、施工会社にそのまま聞ける問いで終わります。"
+ ],
  "column-day-ahead.html": [
   "需給調整市場の前日取引化とは、2026年3月13日の取引分から、一次〜三次①が「週間商品」から「前日取引」へ移った制度変更です。",
   "前日14時に翌日分を入札し、取引単位は3時間ブロックから30分コマになりました。JEPXのスポット市場の1日48コマと、同じ時間粒度で並びます。",
@@ -489,6 +524,41 @@
   "For example, applying the pumped-storage special measure (the \"battery special measure\") can compress wheeling contract demand from 1,999 kW to the ~100 kW range, worth roughly ¥10M a year in wheeling charges.",
   "On discharge, a battery pays the kW part of the generation-side charge, but the kWh part is exempt. Before a development-right transfer, the contract state is checked against an 11-item list."
  ],
+ "en/column-cubicle-transformer-cubicle.html": [
+  "The cubicle is the box that receives electricity from the grid company (the general transmission and distribution utility) and disconnects at once when a fault occurs. If it cannot disconnect, the result is a “ripple-out outage”: an outage that spreads to neighbors.",
+  "Inside is a collection of parts: circuit breakers, protective relays, instrument transformers, surge arresters and more. In a battery storage plant, protection is added to watch for electricity flowing the reverse way, and for “islanding”, in which the plant keeps sending electricity into a line that should have stopped.",
+  "The grid companies' requirements contain no rule saying “the receiving switchgear must be a JIS product”. Whether to use a JIS (Japanese Industrial Standards) product or an IEC (international standard) product is decided after checking the practical side of the billing meter, protection and safety maintenance."
+ ],
+ "en/column-cubicle-transformer-future.html": [
+  "Four things will change: factory-built all-in-one units, domestic standards moving closer to the international standards (IEC), monitoring without shutting down, and low-loss iron cores and hard-to-burn oils.",
+  "Still further off is the transformer that changes voltage with semiconductors (SST). A national research institute writes that there are few examples of its use, in Japan or abroad.",
+  "What won't change is the weight of steel and copper. An all-in-one unit means bringing in one big, heavy piece, so the road and the site become, if anything, more important."
+ ],
+ "en/column-cubicle-transformer-law.html": [
+  "The set of rules that applies to a battery storage plant changes with the stage: when you choose the land, before construction, before you start operating, while you own it, and when you replace equipment. The table in this part shows at a glance when to file what, and where.",
+  "There are two pitfalls. If you place a fan with a motor output of 7.5 kW or more in an area where noise is regulated, a construction plan notification is needed even for a plant of a size that usually needs none. The mineral oil often used in transformers is a hazardous material, and the oil in a transformer that is not in use falls under the hazardous-material rules.",
+  "Once you own the plant, how often the outsourced inspections are done is set by a national government notice. The replacement guides of the Japan Electrical Manufacturers' Association are 20 years for transformers and circuit breakers, and 15 years for protective relays."
+ ],
+ "en/column-cubicle-transformer-siting.html": [
+  "The energy-saving standard has become stricter, and some transformers have become larger and heavier. The two oil-immersed models of 2,000 kVA here both weigh more than 5 tons per unit.",
+  "Whether it gets in depends on the road width and corners, bridges and waterways, overhead wires, and the ground where the crane will stand. Before buying the land, walk the site with the haulage contractor.",
+  "Siting is decided by water, snow, salt, earthquakes and noise, together with the distance from buildings and the space for inspections. Also keep a route for replacing the transformer 20 years later."
+ ],
+ "en/column-cubicle-transformer-supply.html": [
+  "In the U.S., lead times for large transformers have grown to 30–36 months (a 2023 survey). Producer prices in the industry that makes transformers rose about 1.94-fold in 7 years and 9 months. Large transformer prices in 2025 were also 50–70% higher than in 2019.",
+  "For cubicles (packaged high-voltage receiving equipment) in Japan, a sales company's article from March 2026 puts the lead time for standard ones at about 3 months. Special ones, such as those for batteries, take 6–10 months. With the switch to the new energy-efficiency standard in April 2026, some transformer models have become bigger and heavier. The parts inside are also costing more, due to factors such as rising material prices.",
+  "As for where to buy, besides domestic brands, there are now companies selling products from Vietnamese and Chinese makers in Japan. With overseas-made equipment, check standards, frequency, grounding and the maintenance contact first."
+ ],
+ "en/column-cubicle-transformer-transformer.html": [
+  "A transformer loses electricity even when no electricity is flowing through it. This “standby loss” differs four-fold between makers' models, even at the same 2,000 kVA.",
+  "Of the two models compared here, the one with the smaller standby loss has the larger loss while electricity is flowing. Which is better depends on how many hours a day, and how much electricity, you pass through it.",
+  "What largely decides the lifespan is the paper wrapped around the windings. Ask your contractor about three things: losses, capacity margin, and the current at the moment of switching on."
+ ],
+ "en/column-cubicle-transformer.html": [
+  "Outside the batteries, the PCS and the EMS, there is an “other half” that connects to the grid: the demarcation switch, the receiving switchgear (the cubicle, or packaged high-voltage receiving equipment), the transformer and the low-voltage switchboard.",
+  "The conditions for connecting to the grid company's lines, safety and the construction schedule are all decided in this half. Standby losses, the time the plant is stopped for inspections and the work of replacing equipment are decided here too, and they move 20 years of earnings.",
+  "Across seven parts, we cover roles, how things work, placement, laws, procurement and what comes next. Every part ends with questions you can put to your contractor as they are."
+ ],
  "en/column-day-ahead.html": [
   "The shift to day-ahead trading is the rule change under which Primary through Tertiary Reserve 1 moved from weekly products to day-ahead trading from transactions on March 13, 2026.",
   "The next day is now bid at 14:00 the day before, in 30-minute slots instead of 3-hour blocks, so the balancing market sits beside JEPX's 48 daily slots at the same time granularity.",
@@ -783,6 +853,41 @@
   "电网级储能电站靠输电、发调、零售、BG、市场参与5层合同运转，5层的组建方式不同，20年累计可差出2亿日元级别。",
   "例如适用抽蓄特措（储能特措）后，输电合同功率可由最大出力基准的1,999kW收窄至100kW附近，输电费一年相差逾1,000万日元。",
   "放电时的发电侧计费，储能只缴kW部分（基本费），kWh部分免除。开发权转让前，以11项清单确认合同状态。"
+ ],
+ "zh-column-cubicle-transformer-cubicle.html": [
+  "受电柜是从电网公司接收电力、并在事故时立即切离的箱子。切离不了，就会变成让附近也停电的“波及事故”。",
+  "里面是断路器・继电器・仪用互感器・避雷器等部件的集合。在储能电站，还要加上保护功能，监视反向流动的电，以及向本应停电的线路继续送电的“单独运行”。",
+  "电网公司的要求里，并没有“受电柜必须是 JIS 产品”这条规定。用 JIS 产品还是 IEC 产品，要先确认交易用电表・保护・保安的实务再决定。"
+ ],
+ "zh-column-cubicle-transformer-future.html": [
+  "会变的有4项：在工厂组装的一体型、向国际标准（IEC）靠拢的国内标准、不停电的监视、损耗小的铁芯与难燃的油。",
+  "还在远处的，是用半导体变换电压的变压器（SST）。国家的研究所写道，国内外的使用实例都很少。",
+  "不变的，是钢铁与铜的重量。一体型是把1个又大又重的整体运进场的形式，所以道路与安放位置反而更加重要。"
+ ],
+ "zh-column-cubicle-transformer-law.html": [
+  "储能电站适用的规定，在选地时・施工前・投入使用前・持有之后・更换时，各有不同。用本篇的表，可以一览何时、向哪里、提交什么。",
+  "陷阱有2个。在噪声受规制的地区设置电机输出 7.5kW 以上的送风机，即使是平时无需申报的规模，也需要提交工程计划申报。变压器常用的矿物油是危险物，未在使用的变压器的油，要受危险物规定约束。",
+  "持有之后，委托外部进行的检查的频度，由国家的告示规定。日本电机工业会给出的更换时间参考是：变压器与断路器20年，保护继电器15年。"
+ ],
+ "zh-column-cubicle-transformer-siting.html": [
+  "节能基准变严，有的变压器变得又大又重。2,000kVA 油浸式的2个机型，都是1台就超过5吨。",
+  "能否运进去，取决于道路的宽度与转角・桥梁和水渠・头顶的电线・架设起重机的地面。买地之前，要和运输业者一起实地走一遍。",
+  "安放位置，要根据水・雪・盐・地震・声音，以及与建筑物的距离・检查所需的空间来决定。20年后更换变压器的通道，也要留好。"
+ ],
+ "zh-column-cubicle-transformer-supply.html": [
+  "在美国，大型变压器的交货期延长到 30〜36个月（2023年的调查）。变压器制造业的价格水平，7年9个月间约为原来的1.94倍。大型变压器的价格，2025年也比2019年高出 50〜70%。",
+  "日本的受电柜（箱式高压受电设备，日本称 Cubicle）的交货期，按销售公司 2026年3月的文章，标准品约3个月。面向蓄电池等的特殊品，需要 6〜10个月。随着2026年4月节能基准的切换，有些变压器机型变得更大更重。内部的零部件，也因原材料涨价等原因变贵了。",
+  "采购渠道方面，除国内品牌外，也出现了在国内销售越南或中国企业产品的公司。海外产品要事先确认标准・频率・接地・维护窗口。"
+ ],
+ "zh-column-cubicle-transformer-transformer.html": [
+  "变压器在没有电流通过时也会损失电。这种“待机时的损耗”，即使同为 2,000kVA，不同厂商的机型也相差4倍。",
+  "在这里比较的2个机型中，待机损耗小的那一个，通电时的损耗反而大。哪个更划算，取决于1天里通多少小时、多大的电。",
+  "大大左右寿命的，是包裹绕组的纸。请向施工单位问清损耗・容量的余量・合闸瞬间的电流这3点。"
+ ],
+ "zh-column-cubicle-transformer.html": [
+  "在蓄电池・PCS・EMS 的外侧，还有与电网相连的“另一半”。那就是分界开关、受电柜（箱式高压受电设备，日本称 Cubicle）、变压器、低压配电盘。",
+  "与电网公司线路连接的条件、安全、工期，都由这一半决定。待机时的损耗、检查时停机的时间、更换的工作量，也由这里决定，并左右20年的收益。",
+  "本系列用7篇，依次写作用・构造・安放方式・法律・采购・未来。每一篇都以可以直接拿去问施工单位的问题收尾。"
  ],
  "zh-column-day-ahead.html": [
   "辅助服务市场的日前交易化，是指自2026年3月13日的交易起，一次～三次①由“周度商品”转为“日前交易”的制度变更。",

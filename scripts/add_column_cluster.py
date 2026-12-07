@@ -60,7 +60,9 @@ CLUSTERS = {
     "C7": ({"ja": "/column-jcstar", "en": "/en/column-jcstar", "zh": "/zh-column-jcstar"},
            "jcstar jcstar-2027 jcstar-2027-list jcstar-2027-existing jcstar-2027-nationality"),
     "C8": ({"ja": "/guide-siting-risk", "en": "/en/guide-siting-risk", "zh": "/zh-guide-siting-risk"},
-           "noise hazard-eal land-zoning four-labels om bess-insurance"),
+           "noise hazard-eal land-zoning four-labels om bess-insurance "
+           "cubicle-transformer cubicle-transformer-cubicle cubicle-transformer-transformer cubicle-transformer-siting "
+           "cubicle-transformer-law cubicle-transformer-supply cubicle-transformer-future"),
     "C9": ({"ja": "/grid-storage", "en": "/en/primer", "zh": "/zh-primer"},
            " ".join(["somosomo"] + [f"somosomo-{i}" for i in range(2, 21)])),
 }
