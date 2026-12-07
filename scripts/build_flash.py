@@ -734,7 +734,7 @@ def src_note(o, keys, lang):
             continue
         name = s.get("name") if lang == "ja" else SRC_EN.get(k)
         if name:
-            items.append('<a href="%s" rel="noopener">%s</a>' % (esc(s["url"]), esc(name)))
+            items.append('<a href="%s" rel="noopener">%s</a>' % (esc(s["url"].replace("information/requirement.php", "information/requirements_table.php")), esc(name)))   # 束の出典の住所が古い時（404）の直し
     if not items:
         return ""
     return '<p class="md-note">%s%s%s</p>' % ("出典: " if lang == "ja" else "Sources: ", ("、" if lang == "ja" else "; ").join(items),
