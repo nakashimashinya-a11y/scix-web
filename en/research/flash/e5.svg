@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="595.892078pt" height="694.898272pt" viewBox="0 0 595.892078 694.898272" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="595.907109pt" height="694.898272pt" viewBox="0 0 595.907109 694.898272" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -21,8 +21,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 694.898272 
-L 595.892078 694.898272 
-L 595.892078 0 
+L 595.907109 694.898272 
+L 595.907109 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
@@ -6680,7 +6680,7 @@ L 41.696797 54.33
 " style="fill: none; stroke: #b8bdc6; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
    <g id="text_233">
-    <!-- Thin line: lowest to highest winning bid in the period -->
+    <!-- Thin line: lowest to highest winning bid in the month -->
     <g transform="translate(47.616797 56.92) scale(0.074 -0.074)">
      <defs>
       <path id="HiraginoSans-W4-1b" d="M 1165 3520 
@@ -6777,23 +6777,22 @@ z
      <use xlink:href="#HiraginoSans-W4-49" transform="translate(2171.671875 0)"/>
      <use xlink:href="#HiraginoSans-W4-46" transform="translate(2234.96875 0)"/>
      <use xlink:href="#HiraginoSans-W4-1" transform="translate(2295.171875 0)"/>
-     <use xlink:href="#HiraginoSans-W4-51" transform="translate(2328.46875 0)"/>
-     <use xlink:href="#HiraginoSans-W4-46" transform="translate(2394.875 0)"/>
-     <use xlink:href="#HiraginoSans-W4-53" transform="translate(2455.078125 0)"/>
-     <use xlink:href="#HiraginoSans-W4-4a" transform="translate(2499.78125 0)"/>
-     <use xlink:href="#HiraginoSans-W4-50" transform="translate(2524.578125 0)"/>
-     <use xlink:href="#HiraginoSans-W4-45" transform="translate(2588.375 0)"/>
+     <use xlink:href="#HiraginoSans-W4-4e" transform="translate(2328.46875 0)"/>
+     <use xlink:href="#HiraginoSans-W4-50" transform="translate(2423.875 0)"/>
+     <use xlink:href="#HiraginoSans-W4-4f" transform="translate(2487.671875 0)"/>
+     <use xlink:href="#HiraginoSans-W4-55" transform="translate(2551.078125 0)"/>
+     <use xlink:href="#HiraginoSans-W4-49" transform="translate(2591.578125 0)"/>
     </g>
    </g>
    <g id="line2d_125">
-    <path d="M 252.942516 54.33 
-L 258.862516 54.33 
-L 264.782516 54.33 
+    <path d="M 252.957547 54.33 
+L 258.877547 54.33 
+L 264.797547 54.33 
 " style="fill: none; stroke: #7d8ba6; stroke-width: 6; stroke-linecap: square"/>
    </g>
    <g id="text_234">
     <!-- Thick band: 8 in 10 slots fall here -->
-    <g transform="translate(270.702516 56.92) scale(0.074 -0.074)">
+    <g transform="translate(270.717547 56.92) scale(0.074 -0.074)">
      <use xlink:href="#HiraginoSans-W4-35"/>
      <use xlink:href="#HiraginoSans-W4-49" transform="translate(66.40625 0)"/>
      <use xlink:href="#HiraginoSans-W4-4a" transform="translate(129.703125 0)"/>
@@ -6832,9 +6831,9 @@ L 264.782516 54.33
     </g>
    </g>
    <g id="line2d_126">
-    <path d="M 405.039109 54.33 
-L 410.959109 54.33 
-L 416.879109 54.33 
+    <path d="M 405.054141 54.33 
+L 410.974141 54.33 
+L 416.894141 54.33 
 " style="fill: none; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: square"/>
     <defs>
      <path id="md1818ac273" d="M 0 3.25 
@@ -6850,12 +6849,12 @@ z
 " style="stroke: #1b2a4a"/>
     </defs>
     <g>
-     <use xlink:href="#md1818ac273" x="410.959109" y="54.33" style="fill: #c49a3c; stroke: #1b2a4a"/>
+     <use xlink:href="#md1818ac273" x="410.974141" y="54.33" style="fill: #c49a3c; stroke: #1b2a4a"/>
     </g>
    </g>
    <g id="text_235">
     <!-- Dot: average (weighted by winning volume) -->
-    <g transform="translate(422.799109 56.92) scale(0.074 -0.074)">
+    <g transform="translate(422.814141 56.92) scale(0.074 -0.074)">
      <defs>
       <path id="HiraginoSans-W4-25" d="M 531 768 
 C 531 429 518 237 480 -13 
