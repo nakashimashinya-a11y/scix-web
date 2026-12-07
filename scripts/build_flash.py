@@ -5014,11 +5014,11 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
         if v2 and sv:   # 見通しの段がある日は、題と説明にも「見通し」（切り替えの日は今の新しい版と同じ＝同じ頁を14日以内に2度変えない）
             title = "需給調整市場の見通しと価格推移（管区ごと・落札価格・応札倍率）｜JEPXエリア価格も毎日更新｜サイエンスエックス"
             desc = ("需給調整市場（EPRX）の商品ごと・管区ごとの、あすとこれから1〜4週間の落札価格の見通し（過去の試しで幅が当たっている物だけ）と、取引実績（速報値）の7商品の平均落札価格・応札倍率、"
-                    "卸電気（JEPX）のエリア価格と4時間の値差を、公表データから毎朝更新。出典つき、CSV あり。")
+                    "卸電気（JEPX）のエリア価格と4時間の値差を、公表データから毎日更新。出典つき、CSV あり。")
         crumbs = bmd.nav_crumbs([("ホーム", "/"), ("市場ノート", "/research"), ("見通し", PATH)])
         label, name = ("毎日更新（見通し）" if pmode else "毎朝更新（見通し）"), NAME
-        one = ("需給調整市場（管区ごと）と卸電力市場の最新の数字と、あす・これから1週間の見通しを、公表データから毎朝作り直して出します。需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。卸電力市場は、電気そのものを売り買いする市場です。" if sv else
-               "需給調整市場と卸電力市場の最新の数字を、公表データから毎朝作り直して出します。需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。卸電力市場は、電気そのものを売り買いする市場です。")
+        one = ("需給調整市場（管区ごと）と卸電力市場の最新の数字と、あす・これから1週間の見通しを、公表データから毎日作り直して出します。需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。卸電力市場は、電気そのものを売り買いする市場です。" if sv else
+               "需給調整市場と卸電力市場の最新の数字を、公表データから毎日作り直して出します。需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。卸電力市場は、電気そのものを売り買いする市場です。")
         chips = ["需給調整市場 %sの分まで<small>（速報値）</small>" % esc(dw(e["latest_day"], lang)), "卸電力市場 %sの分まで" % esc(dw(j["latest_day"], lang))]
         if sv and gday:
             chips.append("見通し %s %s 計算" % (esc(md_ja(gday)), esc(gtime)))
@@ -5127,7 +5127,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
     if parts is None:
         parts, pdata, ez_html = build(None)
         if J:
-            one = "需給調整市場と卸電力市場の最新の数字を、公表データから毎朝作り直して出します。需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。卸電力市場は、電気そのものを売り買いする市場です。"
+            one = "需給調整市場と卸電力市場の最新の数字を、公表データから毎日作り直して出します。需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。卸電力市場は、電気そのものを売り買いする市場です。"
         else:
             one = "The latest figures for Japan's balancing market and wholesale electricity market, rebuilt from published data every morning. The balancing market is where grid companies buy “standby” from power plants and batteries; the wholesale electricity market is where electricity itself is bought and sold."
         chips = [c for c in chips if not (c.startswith("見通し ") or c.startswith("Outlook calculated"))]

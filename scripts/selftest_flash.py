@@ -36,7 +36,7 @@ TITLES = {  # 題・説明・h1（render の中の文字列と同じ＝変えた
                    "公表データを毎朝取り直して図と表で出します。今月1日からの毎日の推移を、今月ここまで・最新の1日・前月（全日）と比べます。出典つき、CSV あり。"),
     ("ja", "v2o"): ("需給調整市場の見通しと価格推移（管区ごと・落札価格・応札倍率）｜JEPXエリア価格も毎日更新｜サイエンスエックス",
                     "需給調整市場（EPRX）の商品ごと・管区ごとの、あすとこれから1〜4週間の落札価格の見通し（過去の試しで幅が当たっている物だけ）と、取引実績（速報値）の7商品の平均落札価格・応札倍率、"
-                    "卸電気（JEPX）のエリア価格と4時間の値差を、公表データから毎朝更新。出典つき、CSV あり。"),
+                    "卸電気（JEPX）のエリア価格と4時間の値差を、公表データから毎日更新。出典つき、CSV あり。"),
     ("en", "old"): ("Daily Outlook: Japan EPRX and JEPX figures | ScienceX",
                     "Japan's latest EPRX balancing and JEPX wholesale figures, re-fetched every morning: daily charts from the 1st of the month in the same format as the "
                     "monthly issue, plus tables for the month so far, the latest day and last month."),
