@@ -47,6 +47,7 @@
    2026-12-01 市場ノートの頁に、早い位置の2つ目の帯（底の帯は残す）:
      GA4（日本・2026-11-24〜30）で、毎朝の頁は表示280 → マーケットへ19回、月号と一覧は394 → 8回。帯は頁の底（高さ4万〜7万pxの終わり）にしか無く、そこまで読み進む人が少ない。
      ・毎朝の頁 /research/flash（日・英）… 「管区を並べて見る」の節（#outlook）のすぐ後（次の節＝全国の流れの前）
+       → 2026-12-08〜 頭の「ひと目で」（#easy）のすぐ後・「くわしく」（details#more）の前（#outlook は畳んだ中に移った。2026-12-08 中島「ほとんどは簡単にみて…」）
      ・月号 /research/<YYYY-MM>（日・英）… 「今月の動き3つ」の節のすぐ後（次の節＝この号のデータの時点の前。見出しの形は scripts/build_reports.py の MOVES_RE と同じ）
      目印（#outlook・見出し）が無ければ、2つ目は出さない（底の帯は今のまま）。
      カードの口は1回だけ読む（2つの帯で同じ答えを使う）。早い位置の帯は並びの頭から4枚、底の帯は、写真のある物が8枚以上あればその次の4枚（足りなければ同じ4枚）。
@@ -335,8 +336,10 @@
     if (KIND !== 'deals') return null;
     var el = null;
     if (path === '/research/flash') {
-      var o = document.getElementById('outlook');
-      el = o && o.tagName === 'SECTION' ? o.nextElementSibling : null;
+      // 2026-12-08〜: 頭の「ひと目で」（#easy）のすぐ後＝「くわしく」（details#more）の前。#outlook は畳んだ中にあるので、#easy の無い頁だけ今までどおり
+      var ez = document.getElementById('easy'), o = document.getElementById('outlook');
+      if (ez && ez.tagName === 'SECTION') el = ez.nextElementSibling;
+      else el = o && o.tagName === 'SECTION' ? o.nextElementSibling : null;
     } else if (/^\/research\/\d{4}-\d{2}$/.test(path)) {
       var hs = document.querySelectorAll('section.md h2.md-h');
       for (var i = 0; i < hs.length && !el; i++) {
@@ -346,7 +349,7 @@
         break;
       }
     }
-    if (!el || el.tagName !== 'SECTION' || !el.parentNode || el.closest('header, footer, nav')) return null;
+    if (!el || !(el.tagName === 'SECTION' || el.tagName === 'DETAILS') || !el.parentNode || el.closest('header, footer, nav')) return null;
     return { before: el, wrap: 'md' };
   }
 

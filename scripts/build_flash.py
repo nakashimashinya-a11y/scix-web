@@ -1096,6 +1096,7 @@ AREA_JS = r"""
   if(cur.code)whyShow(cur.code);
   setArea(qp('area')||'all');
   all('.fl-pick button',function(b){b.addEventListener('click',function(){keepAt(b,function(){setArea(b.getAttribute('data-area'),true);});});});
+  window.flSetArea=function(s){setArea(s,true);};window.flSetCode=function(c){if(D.hm&&D.hm[c])setCode(c,true);};
 })();
 """
 
@@ -4445,8 +4446,9 @@ def _finite(x):
 
 def page_script(data):
     """頁の中の台本（図を描く）と、図の元の数字（JSON）。"""
-    return '<script type="application/json" id="fl-area-data">%s</script><script>%s</script>' % (
-        json.dumps(_finite(data), ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/"), AREA_JS.strip())
+    return '<script type="application/json" id="fl-area-data">%s</script><script>%s</script>%s' % (
+        json.dumps(_finite(data), ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("</", "<\\/"), AREA_JS.strip(),
+        ("<script>%s</script>" % EZ_JS.strip()) if isinstance(data, dict) and data.get("ez") else "")
 
 
 def act_data(d, lang):
@@ -4601,6 +4603,395 @@ def area_data_base(lang, today):
                               ["JP", "HKD", "THK", "TKY", "CBU", "HKR", "KNS", "CGK", "SKK", "KYS"]))}
 
 
+
+# ------------------------------------------------------------------ ひと目で見る段（#easy）と「くわしく」（#more）
+# 2026-12-08 中島「マニアックな部分。簡単に見る部分が混ざっていて全部マニアックになっている。ほとんどは簡単にみて明日、１週間、先月の結果と数日先の予測、
+# 管区の違いを見たい。あとはマニアックな人。どう整理する？」→ 案（ひと目で／くわしく）に「この形で作る」。
+# 頁の頭には、選んだ管区の数字4つ（決まった最新の値段・次の日の見通し・これから1週間・先月→今月ここまで）と、9管区を並べた図1枚
+# （先月→直近7日→最新の1日→次の日→1週間）、前の日から大きく動いた所と、これから1週間の予定（3つまで）だけを置く。今までの段は全部「くわしく」（<details id="more">）に畳み、
+# 何も消さない（2026-11-29 中島「取ってある材料を頁から落とさない」）。数字は入力のまま（新しく作る数は無い）。言葉は Drive 9_システム/市場の理論/やさしい言葉の決まり.md。
+EZ_AHEAD_KINDS = ("off", "outage", "weather_month", "weather", "pumped", "reserve", "weekday")     # 1週間の予定に出す種類の順（入札・登録の受付のような細かい予定は「くわしく」だけ）
+EZ_SRC_JA = re.compile(r"（[^（）]*(?:お知らせ|発表|システム|見通し|予報|機関|公開|届け出)[^（）]*）")
+EZ_SRC_EN = re.compile(r"\s*\([^()]*(?:notice|issued|forecast|filing|OCCTO|JMA|HJKS|outlook|announcement)[^()]*\)", re.I)
+EZ_LEAD_JA = re.compile(r"^\d+月\d+日（.）(?:〜\d+月\d+日（.）)?(?:は、|、)")
+EZ_LEAD_EN = re.compile(r"^On [A-Z][a-z]{2} \d+ \([A-Z][a-z]{2}\), ")
+
+
+def _ez(v, nd=2):
+    return round(v, nd) if num_ok(v) else None
+
+
+def _ez3(p):
+    return [_ez(x) for x in p] if isinstance(p, list) and len(p) == 3 and all(num_ok(x) for x in p) else None
+
+
+def ez_short_date(it, lang):
+    """予定の日付の札（12月12日（土）〜13日（日）／Dec 12 (Sat)–13 (Sun)）。"""
+    a, b = it.get("date"), it.get("date_end")
+    if not is_day(a):
+        return ""
+    s = dw(a, lang)
+    if is_day(b) and b != a:
+        db = datetime.date.fromisoformat(b)
+        tail = ("%d日（%s）" % (db.day, WD_JA[db.weekday()])) if lang == "ja" else "%d (%s)" % (db.day, WD_EN[db.weekday()])
+        if b[:7] != a[:7]:
+            tail = dw(b, lang)
+        s += ("〜" if lang == "ja" else "–") + tail
+    return s
+
+
+def ez_ahead(d, lang, n=3):
+    """これから1週間の予定（3つまで・種類ごとに1つ・日付の順）: [(日付の札, 文, 向きの一言)]。入力は eprx.movers.ahead（くわしくの「これから1週間で変わる事」と同じ物）。"""
+    J = lang == "ja"
+    items = [it for it in (dig(movers_of(d), "ahead", "items") or []) if isinstance(it, dict)]
+    pick = []
+    for k in EZ_AHEAD_KINDS:
+        for it in items:
+            t = it.get("ja" if J else "en") or ""
+            if it.get("kind") == k and t and _clean(lang, t, it.get("effect_ja" if J else "effect_en") or ""):
+                pick.append(it)
+                break
+        if len(pick) >= n:
+            break
+    pick.sort(key=lambda it: it.get("date") or "")
+    out = []
+    for it in pick:
+        t = it.get("ja" if J else "en") or ""
+        t = (EZ_SRC_JA if J else EZ_SRC_EN).sub("", t)
+        t = _first_sentence(t, lang)
+        t2 = (EZ_LEAD_JA if J else EZ_LEAD_EN).sub("", t)
+        if t2 != t and not J:
+            t2 = t2[:1].upper() + t2[1:]
+        ef = it.get("effect_ja" if J else "effect_en") or ""
+        dirw = ""
+        if ef and it.get("effect_cert") in ("sure", "probably"):
+            if J:
+                dirw = "値段は下がりやすい（これまでの例）" if "下がり" in ef else ("値段は上がりやすい（これまでの例）" if "上がり" in ef else "")
+            else:
+                low = ef.lower()
+                dirw = "Prices have tended to fall (past cases)" if (" fell" in low or " fall" in low or "lower" in low) else (
+                    "Prices have tended to rise (past cases)" if (" rose" in low or " rise" in low or "higher" in low) else "")
+        out.append((ez_short_date(it, lang), t2, dirw))
+    return out
+
+
+def ez_moves(d, n=3):
+    """前の日から大きく動いた所（3つまで）: ([(管区, 商品, 前の日の値段, その日の値段, 向き)], その日, 前の日, 全部の数)。入力は eprx.movers.moves。"""
+    m = movers_of(d)
+    if not m:
+        return [], None, None, 0
+    out = []
+    for x in m.get("moves") or []:
+        a, c, p, q = x.get("area"), x.get("lead"), dig(x, "prev", "price"), dig(x, "cur", "price")
+        if a in AREA_SLUG and c in SIMPLE_ORDER and num_ok(p) and num_ok(q):
+            out.append((a, c, p, q, "up" if q > p else "dn"))
+    return out[:n], m.get("day"), m.get("prev_day"), len(out)
+
+
+def ez_data(d, L, lang, hm):
+    """ひと目で見る段の数字（頁の台本が、管区・待機の種類・市場を替えた時に描き直す）。
+    e[商品][範囲] = [先月の平均, 今月ここまで, 直近7日の平均, 最新の1日, 次の日の見通し[値,下,上], 1週間の見通し[値,下,上]]（無い物は null）
+    j[範囲] = [先月の平均, 今月ここまで, 直近7日の平均, 最新の1日, 最新の1日の4時間の値差]（卸電力・円/kWh）"""
+    J = lang == "ja"
+    e, jx = d["eprx"], d["jepx"]
+    pba = e.get("prev_by_area") or {}
+    mba = dig(e, "detail", "by_area") or {}
+    prow = {r.get("code"): r.get("price") for r in (dig(e, "prev", "rows") or []) if isinstance(r, dict)}
+    mrow = {r.get("code"): r.get("price") for r in (dig(e, "mtd", "rows") or []) if isinstance(r, dict)}
+    drow = {r.get("code"): r.get("price") for r in (dig(e, "day", "rows") or []) if isinstance(r, dict)}
+    dl = [x for x in (e.get("daily") or []) if isinstance(x, dict)]
+    E = {}
+    for c in SIMPLE_ORDER:
+        row = {}
+        for a in [NAT] + list(AREA_SLUG):
+            slug = "all" if a == NAT else AREA_SLUG[a]
+            h = ((hm or {}).get(c) or {}).get(slug) or {}
+            pm = prow.get(c) if a == NAT else (pba.get(c) or {}).get(a)
+            mt = mrow.get(c) if a == NAT else ((mba.get(c) or {}).get(a) or {}).get("avg_price")
+            y, a7 = h.get("y"), h.get("a7")
+            if a == NAT and y is None:
+                y = drow.get(c)
+            if a == NAT and a7 is None:
+                vs = [dig(x, "rows", c, "price") for x in dl[-7:]]
+                vs = [v for v in vs if num_ok(v)]
+                a7 = sum(vs) / len(vs) if vs else None
+            row[slug] = [_ez(pm), _ez(mt), _ez(a7), _ez(y), _ez3(h.get("t")), _ez3(h.get("w"))]
+        if any(any(v is not None for v in r[:4]) for r in row.values()):
+            E[c] = row
+    jl = jx.get("latest_day") or ""
+    last7 = [x for x in (jx.get("daily") or []) if isinstance(x, dict) and (x.get("date") or "") <= jl][-7:]
+    JP = {}
+    for a in ["システム"] + list(AREA_SLUG):
+        slug = "all" if a == "システム" else AREA_SLUG[a]
+        vs = [dig(x, "areas", a, "avg") for x in last7]
+        vs = [v for v in vs if num_ok(v)]
+        JP[slug] = [_ez(dig(jx, "prev", "areas", a, "avg")), _ez(dig(jx, "mtd", "areas", a, "avg")), _ez(sum(vs) / len(vs)) if vs else None,
+                    _ez(dig(jx, "day", "areas", a, "avg")), _ez(dig(jx, "day", "areas", a, "s4"))]
+    first = _TW.get("first")
+    wk = (L or {}).get("weeks") or []
+    w1 = wk[0] if wk and isinstance(wk[0], dict) and is_day(wk[0].get("from")) and is_day(wk[0].get("to")) else None
+    pmon = dig(e, "prev", "month") or ""
+    jpm = dig(jx, "prev", "month") or ""
+    nof = not any((r or [None] * 6)[4] or (r or [None] * 6)[5] for A in E.values() for r in A.values())   # 見通しを1つも出していない日（「当たらなかった所」と言わない）
+    t = {
+        "eday": dw(e["latest_day"], lang) if is_day(e.get("latest_day")) else "",
+        "tday": dw(first, lang) if (is_day(first) and not nof) else "",   # 見通しを出していない日は日付を付けない（「次の日の見通し」）
+        "nof": nof,
+        "wk": (("%s〜%s" % (md_ja(w1["from"]), md_ja(w1["to"]))) if J else "%s–%s" % (md_en(w1["from"]), md_en(w1["to"]))) if w1 else "",
+        "pmon": (mon_ja(pmon) if J else mon_en(pmon)) if pmon else "",
+        "jday": dw(jx["latest_day"], lang) if is_day(jx.get("latest_day")) else "",
+        "jpmon": (mon_ja(jpm) if J else mon_en(jpm)) if jpm else "",
+        "hint": {c: PROD_HINT[c][0 if J else 1] for c in SIMPLE_ORDER if c in PROD_HINT},
+    }
+    return {"e": E, "j": JP, "t": t, "short": {c: (SHORTP_JA if J else SHORTP_EN)[c] for c in SIMPLE_ORDER}}
+
+
+def ez_tile(k, v, s, kind="a", badge=""):
+    return '<div class="fl-ez-tile %s"><div class="k">%s%s</div><div class="v">%s</div><div class="s">%s</div></div>' % (
+        kind, esc(k), ('<span class="b">%s</span>' % esc(badge)) if badge else "", v, esc(s))
+
+
+def ez_tiles_html(ez, lang, slug="all", code="1-0"):
+    """頁を焼いた時の数字4つ（全国・一次調整力）。台本が動く時は、選んだ管区と種類で描き直す（同じ文の型）。"""
+    J = lang == "ja"
+    r = dig(ez, "e", code, slug)
+    T = ez["t"]
+    if not r:
+        return ""
+    yen = (lambda v: "%s<small>円</small>" % format(v, ".2f")) if J else (lambda v: "%s<small> yen</small>" % format(v, ".2f"))
+    rng = (lambda p: "幅 %s〜%s円" % (format(p[1], ".2f"), format(p[2], ".2f"))) if J else (lambda p: "range %s–%s yen" % (format(p[1], ".2f"), format(p[2], ".2f")))
+    pm, mt, a7, y, tt, ww = r
+    nw = (("きょうは見通しを作れていません" if J else "No outlook today") if T.get("nof") else
+          ("過去に試して、幅が当たらなかった所です" if J else "Past tests did not hold for this one"))
+    out = []
+    out.append(ez_tile(("%sの値段" % T["eday"]) if J else "Price on %s" % T["eday"], yen(y) if y is not None else "—",
+                       (("直近7日の平均 %s円" % format(a7, ".2f")) if J else "Last 7 days, average: %s yen" % format(a7, ".2f")) if a7 is not None else "",
+                       "a", "決まった値段" if J else "settled"))
+    out.append(ez_tile((("%sの見通し" % T["tday"]) if J else "Outlook for %s" % T["tday"]) if T["tday"] else ("次の日の見通し" if J else "Next-day outlook"), yen(tt[0]) if tt else ("出していません" if J else "Not shown"),
+                       rng(tt) if tt else nw, "f", "見通し" if J else "outlook"))
+    out.append(ez_tile((("これから1週間（%s）" % T["wk"]) if J else "Next 7 days (%s)" % T["wk"]) if T["wk"] else ("これから1週間" if J else "Next 7 days"), (yen(ww[0]) + ("前後" if J else "")) if ww else ("出していません" if J else "Not shown"),
+                       rng(ww) if ww else nw, "f", "見通し" if J else "outlook"))
+    if pm is not None and mt is not None:
+        v = ("%s → %s<small>円</small>" % (format(pm, ".2f"), format(mt, ".2f"))) if J else "%s → %s<small> yen</small>" % (format(pm, ".2f"), format(mt, ".2f"))
+        ch = (mt - pm) / pm if pm else 0
+        s = ("上がっています" if ch > 0.05 else "下がっています" if ch < -0.05 else "ほぼ同じです") if J else ("up" if ch > 0.05 else "down" if ch < -0.05 else "about the same")
+    else:
+        v, s = "—", ""
+    out.append(ez_tile(("先月（%s）→ 今月ここまで" % T["pmon"]) if J else "Last month (%s) → this month so far" % T["pmon"], v, s, "a"))
+    return "".join(out)
+
+
+def sec_easy(d, lang, L, latest_issue, data, hm, mk):
+    """ひと目で見る段（#easy）の中身。data に ez（台本が描く数字）を足す。"""
+    J = lang == "ja"
+    ez = ez_data(d, L, lang, hm)
+    data["ez"] = ez
+    codes = [c for c in SIMPLE_ORDER if c in ez["e"]]
+    p = []
+    p.append('<div class="fl-ez-ctl">')
+    p.append('<div class="fl-ez-row fl-ez-mk" role="group" aria-label="%s"><button type="button" data-mk="e" aria-pressed="true">%s</button><button type="button" data-mk="j" aria-pressed="false">%s</button></div>' % (
+        esc("市場" if J else "Market"), esc("需給調整市場" if J else "Balancing market"), esc("卸電力市場" if J else "Wholesale market")))
+    p.append('<div class="fl-ez-row fl-ez-code" role="group" aria-label="%s">%s</div>' % (
+        esc("待機の種類" if J else "Type of standby"),
+        "".join('<button type="button" data-code="%s" aria-pressed="%s">%s</button>' % (c, "true" if c == "1-0" else "false", esc(ez["short"][c])) for c in codes)))
+    p.append('<p class="fl-ez-hint" id="ez-hint">%s</p>' % esc(
+        ("需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。値段は、1kW の設備を30分待機させた時の額です（円）。いま選んでいる種類: 一次調整力＝%s。" % PROD_HINT["1-0"][0]) if J else
+        "In the balancing market, grid companies buy “standby” from power plants and batteries. Price = what 1 kW of standby earns for 30 minutes (yen). Selected: primary reserve = %s." % PROD_HINT["1-0"][1]))
+    p.append('<div class="fl-ez-row fl-ez-area" role="group" aria-label="%s">%s</div>' % (
+        esc("管区" if J else "Area"),
+        '<button type="button" data-area="all" aria-pressed="true">%s</button>' % esc("全国" if J else "Japan") +
+        "".join('<button type="button" data-area="%s" aria-pressed="false">%s</button>' % (s, esc(a if J else AREA_EN[a])) for a, s in AREA_SLUG.items())))
+    p.append('</div>')
+    p.append('<p class="fl-ez-sel" id="ez-sel">%s</p>' % esc("全国・一次調整力" if J else "Japan · Primary reserve"))
+    p.append('<div class="fl-ez-tiles" id="ez-tiles">%s</div>' % ez_tiles_html(ez, lang))
+    p.append('<h3>%s</h3>' % esc("9つの管区を並べる" if J else "Nine areas side by side"))
+    p.append('<p class="fl-ez-diff" id="ez-diff"></p>')
+    p.append('<div class="fl-ez-chart" id="ez-chart"><p class="md-note">%s</p></div>' % esc(
+        "この図は、ページの中のプログラム（JavaScript）が描きます。" if J else "This chart is drawn by a script on the page."))
+    p.append('<div class="fl-ez-lg" id="ez-lg"></div>')
+    mv, mday, mprev, mn = ez_moves(d)
+    if mv:
+        p.append('<h3>%s</h3>' % esc(("%sの値段で、前の日から大きく動いた所" % dw(mday, lang)) if J else "Biggest moves on %s from the day before" % dw(mday, lang)))
+        lis = []
+        for a, c, pv, cv, dr in mv:
+            if J:
+                lis.append('<li><b>%sの%s</b> <span class="%s">%s円 → %s円（%s）</span></li>' % (
+                    esc(a), esc(SHORTP_JA[c]), dr, format(pv, ".2f"), format(cv, ".2f"), "上がりました" if dr == "up" else "下がりました"))
+            else:
+                lis.append('<li><b>%s, %s</b> <span class="%s">%s → %s yen (%s)</span></li>' % (
+                    esc(AREA_EN[a]), esc(SHORTP_EN[c]), dr, format(pv, ".2f"), format(cv, ".2f"), "up" if dr == "up" else "down"))
+        rest = mn - len(mv)
+        if J:
+            mt_ = ("動いた訳と、ほかの%dつは「くわしく」に →" % rest) if rest > 0 else "動いた訳は「くわしく」に →"
+        else:
+            mt_ = ("Why they moved, and %d more, under “More detail” →" % rest) if rest > 0 else "Why they moved, under “More detail” →"
+        more = '<li class="m"><a href="#today">%s</a></li>' % esc(mt_)
+        p.append('<ul class="fl-ez-mv">%s%s</ul>' % ("".join(lis), more))
+    ah = ez_ahead(d, lang)
+    if ah:
+        p.append('<h3>%s</h3>' % esc("これから1週間の予定" if J else "Coming up this week"))
+        p.append('<ul class="fl-ez-ah">%s<li class="m"><a href="#schedule">%s</a></li></ul>' % (
+            "".join('<li><span class="d">%s</span><span class="t">%s</span>%s</li>' % (esc(dd), esc(t), ('<span class="e">%s</span>' % esc(w)) if w else "") for dd, t, w in ah),
+            esc("ほかの予定と、発電所の停止・天気・暦は「くわしく」に →" if J else "More dates, plant outages, weather and calendar under “More detail” →")))
+    links = []
+    if latest_issue:
+        links.append('<a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="%s/research/%s">%s</a>' % (
+            "" if J else "/en", latest_issue, esc(("先月のまとめを読む（月号・%s号）" % mon_ja(latest_issue)) if J else "Last month in full (monthly issue, %s)" % mon_en(latest_issue))))
+    links.append('<a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="#columns">%s</a>' % esc("値段が動く訳を読む（コラム）" if J else "Why prices move (columns)"))
+    p.append('<p class="fl-ez-go">%s</p>' % "".join(links))
+    p.append(mk)
+    return "\n".join(p)
+
+
+EZ_CSS = """
+#easy,#more,#today,#outlook,#national,#jepx,#columns,#asof{scroll-margin-top:96px}
+.fl-easy .md-h{margin-bottom:6px}
+.fl-ez-ctl{display:flex;flex-direction:column;gap:8px;margin:6px 0 8px}
+.fl-ez-row{display:none;flex-wrap:wrap;gap:6px}
+.fl-js .fl-ez-row{display:flex}
+.fl-ez-row button{font:inherit;font-size:.88rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer;line-height:1.3}
+.fl-ez-row button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fl-ez-mk button{font-size:.95rem;padding:8px 16px}
+.fl-ez-hint{font-size:.85rem;color:var(--text-2);margin:0;line-height:1.6}
+.fl-ez-sel{font-size:1.05rem;font-weight:800;color:var(--navy);margin:10px 0 2px}
+.fl-ez-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+@media (max-width:760px){.fl-ez-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fl-ez-tile{background:#fff;border:1px solid var(--border);border-top:4px solid var(--navy);border-radius:12px;padding:10px 12px}
+.fl-ez-tile.f{border-top-color:#C49A3C}
+.fl-ez-tile .k{font-size:.8rem;font-weight:700;color:var(--text-2);line-height:1.45}
+.fl-ez-tile .b{display:inline-block;font-size:.68rem;font-weight:800;border-radius:4px;padding:0 5px;margin-left:5px;vertical-align:1px;background:#EEF0F4;color:#3B4556}
+.fl-ez-tile.f .b{background:#FBF4E4;color:#8A6420}
+.fl-ez-tile .v{font-size:clamp(1.25rem,3.6vw,1.6rem);font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.3;margin-top:3px}
+.fl-ez-tile .v small{font-size:.78rem;font-weight:700}
+.fl-ez-tile .s{font-size:.78rem;color:var(--text-2);line-height:1.5;margin-top:2px}
+.fl-ez-diff{font-size:.95rem;font-weight:700;color:var(--navy);margin:2px 0 6px;line-height:1.7}
+.fl-ez-chart svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.fl-ez-chart [data-area]{cursor:pointer}
+.fl-ez-lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.78rem;color:var(--text-2);margin:6px 0 2px;line-height:1.6}
+.fl-ez-lg i{display:inline-block;vertical-align:middle;margin-right:5px}
+.fl-ez-mv,.fl-ez-ah{list-style:none;margin:4px 0 8px;padding:0}
+.fl-ez-mv li,.fl-ez-ah li{margin:0;padding:7px 0;border-top:1px solid #EEF0F4;font-size:.92rem;line-height:1.65;background:none}
+.fl-ez-mv li:first-child,.fl-ez-ah li:first-child{border-top:0}
+.fl-ez-mv b{color:var(--navy)}
+.fl-ez-mv .up{color:#B4232C;font-weight:800}
+.fl-ez-mv .dn{color:#1F5FA8;font-weight:800}
+.fl-ez-ah .d{display:inline-block;min-width:9.5em;font-weight:800;color:var(--navy)}
+.fl-ez-ah .e{display:block;font-size:.84rem;color:var(--text-2)}
+.fl-ez-mv li.m,.fl-ez-ah li.m{font-size:.86rem;font-weight:700}
+.fl-ez-go{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.fl-more{margin:0}
+.fl-more>summary{list-style:none;cursor:pointer;padding:6px 0 22px}
+.fl-more>summary::-webkit-details-marker{display:none}
+.fl-more>summary .fl-mb{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid var(--navy);border-radius:12px;padding:14px 18px;background:#fff;color:var(--navy)}
+.fl-more>summary .fl-mb b{font-size:1.05rem}
+.fl-more>summary .fl-mb span{font-size:.84rem;color:var(--text-2);font-weight:600}
+.fl-more>summary .fl-mb i{font-style:normal;font-size:1.2rem;transition:transform .2s}
+.fl-more[open]>summary .fl-mb i{transform:rotate(180deg)}
+.fl-more>summary:hover .fl-mb{background:#F4F6FA}
+.fl-more-top{padding-top:4px}
+@media (max-width:600px){.fl-ez-ah .d{display:block;min-width:0}.fl-more>summary .fl-mb span{display:none}}
+"""
+
+EZ_JS = r"""
+(function(){
+  var box=document.getElementById('fl-area-data');if(!box)return;var D;try{D=JSON.parse(box.textContent);}catch(e){return;}
+  var Z=D.ez;if(!Z)return;document.documentElement.classList.add('fl-js');
+  var JA=D.lang==='ja',NS='http://www.w3.org/2000/svg',T=Z.t;
+  function qp(n){try{return new URLSearchParams(location.search).get(n);}catch(e){return null;}}
+  function setq(n,v,def){try{var u=new URL(location.href);if(v===def)u.searchParams.delete(n);else u.searchParams.set(n,v);history.replaceState(null,'',u.toString());}catch(e){}}
+  function all(s,fn){Array.prototype.forEach.call(document.querySelectorAll(s),fn);}
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function tx(p,x,y,s,o){o=o||{};var t=el('text',{x:x,y:y,'font-size':o.fs||11,fill:o.fill||'#222B3A','text-anchor':o.a||'middle','font-weight':o.fw||400},p);t.textContent=s;return t;}
+  function f2(v){return (Math.round(v*100)/100).toFixed(2);}
+  function nn(v){return typeof v==='number'&&isFinite(v);}
+  var codes=D.codes.filter(function(c){return Z.e[c];});
+  var cur={mk:qp('mk')==='j'?'j':'e',code:(qp('code')&&Z.e[qp('code')])?qp('code'):(Z.e['1-0']?'1-0':codes[0]),area:(qp('area')&&(qp('area')==='all'||D.slugs.indexOf(qp('area'))>=0))?qp('area'):'all'};
+  var UNIT=function(){return cur.mk==='e'?(JA?'円':' yen'):(JA?'円/kWh':' yen/kWh');};
+  function name(s){return D.full[s];}
+  function row(s){return cur.mk==='e'?((Z.e[cur.code]||{})[s]||null):(Z.j[s]||null);}
+  // 点の並び: 需給調整市場＝先月・直近7日・最新の1日・次の日・1週間／卸電力市場＝先月・今月ここまで・直近7日・最新の1日
+  function pts(r){if(!r)return [];return cur.mk==='e'?[{v:r[0],k:'a'},{v:r[2],k:'a'},{v:r[3],k:'a'},{v:r[4]?r[4][0]:null,b:r[4],k:'f'},{v:r[5]?r[5][0]:null,b:r[5],k:'f'}]
+    :[{v:r[0],k:'a'},{v:r[1],k:'a'},{v:r[2],k:'a'},{v:r[3],k:'a'}];}
+  var XL=function(){return cur.mk==='e'?(JA?['先月の平均','直近7日の平均','最新の1日','次の日の見通し','1週間の見通し']:['last month','last 7 days','latest day','next-day outlook','7-day outlook']):(JA?['先月の平均','今月ここまで','直近7日の平均','最新の1日']:['last month','this month so far','last 7 days','latest day']);};
+  function tile(k,v,s,kind,badge){return '<div class="fl-ez-tile '+kind+'"><div class="k">'+k+(badge?'<span class="b">'+badge+'</span>':'')+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>';}
+  function yen(v){return nn(v)?(f2(v)+'<small>'+UNIT()+'</small>'):'—';}
+  function rng(p){return JA?('幅 '+f2(p[1])+'〜'+f2(p[2])+'円'):('range '+f2(p[1])+'–'+f2(p[2])+' yen');}
+  function trend(a,b){if(!nn(a)||!nn(b)||!a)return '';var c=(b-a)/a;return JA?(c>0.05?'上がっています':c<-0.05?'下がっています':'ほぼ同じです'):(c>0.05?'up':c<-0.05?'down':'about the same');}
+  function tiles(){var r=row(cur.area),h='';var NS_=JA?'出していません':'Not shown',NW=T.nof?(JA?'きょうは見通しを作れていません':'No outlook today'):(JA?'過去に試して、幅が当たらなかった所です':'Past tests did not hold for this one');
+    if(cur.mk==='e'){if(!r){h='';}else{
+      h+=tile(JA?(T.eday+'の値段'):('Price on '+T.eday),yen(r[3]),nn(r[2])?(JA?('直近7日の平均 '+f2(r[2])+'円'):('Last 7 days, average: '+f2(r[2])+' yen')):'','a',JA?'決まった値段':'settled');
+      h+=tile(T.tday?(JA?(T.tday+'の見通し'):('Outlook for '+T.tday)):(JA?'次の日の見通し':'Next-day outlook'),r[4]?yen(r[4][0]):NS_,r[4]?rng(r[4]):NW,'f',JA?'見通し':'outlook');
+      h+=tile(T.wk?(JA?('これから1週間（'+T.wk+'）'):('Next 7 days ('+T.wk+')')):(JA?'これから1週間':'Next 7 days'),r[5]?(yen(r[5][0])+(JA?'前後':'')):NS_,r[5]?rng(r[5]):NW,'f',JA?'見通し':'outlook');
+      h+=tile(JA?('先月（'+T.pmon+'）→ 今月ここまで'):('Last month ('+T.pmon+') → this month so far'),(nn(r[0])&&nn(r[1]))?(f2(r[0])+' → '+f2(r[1])+'<small>'+UNIT()+'</small>'):'—',trend(r[0],r[1]),'a');}}
+    else if(r){
+      h+=tile(JA?(T.jday+'の値段（1日の平均）'):('Price on '+T.jday+' (daily average)'),yen(r[3]),nn(r[2])?(JA?('直近7日の平均 '+f2(r[2])+'円/kWh'):('Last 7 days, average: '+f2(r[2])+' yen/kWh')):'','a',JA?'決まった値段':'settled');
+      h+=tile(JA?(T.jday+'の4時間の値差'):('4-hour spread on '+T.jday),yen(r[4]),JA?'高い4時間と安い4時間の平均の差。収益を示すものではありません':'Average of the 4 dearest hours minus the 4 cheapest. Not a revenue figure','a');
+      h+=tile(JA?'今月ここまでの平均':'This month so far, average',yen(r[1]),'','a');
+      h+=tile(JA?('先月（'+T.jpmon+'）→ 今月ここまで'):('Last month ('+T.jpmon+') → this month so far'),(nn(r[0])&&nn(r[1]))?(f2(r[0])+' → '+f2(r[1])+'<small>'+UNIT()+'</small>'):'—',trend(r[0],r[1]),'a');}
+    document.getElementById('ez-tiles').innerHTML=h;
+    var sel=document.getElementById('ez-sel');if(sel)sel.textContent=name(cur.area)+(JA?'・':' · ')+(cur.mk==='e'?Z.short[cur.code]:(JA?'卸電力市場':'Wholesale market'));
+    var hn=document.getElementById('ez-hint');if(hn)hn.textContent=cur.mk==='e'?(JA?('需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。値段は、1kW の設備を30分待機させた時の額です（円）。いま選んでいる種類: '+Z.short[cur.code]+'＝'+(T.hint[cur.code]||'')+'。')
+        :('In the balancing market, grid companies buy “standby” from power plants and batteries. Price = what 1 kW of standby earns for 30 minutes (yen). Selected: '+Z.short[cur.code]+' = '+(T.hint[cur.code]||'')+'.'))
+      :(JA?'卸電力市場は、電気そのものを売り買いする市場です。値段は 1kWh あたり（円）。4時間の値差は、蓄電池が安い時にためて高い時に出す時の、値段の差の目安です。':'The wholesale market is where electricity itself is traded. Price per kWh (yen). The 4-hour spread is a rough guide to the price gap a battery could work between cheap and dear hours.');}
+  function diff(){var k=cur.mk==='e'?2:2,best=null,low=null;D.slugs.forEach(function(s){var r=row(s);if(!r||!nn(r[k]))return;if(!best||r[k]>row(best)[k])best=s;if(!low||r[k]<row(low)[k])low=s;});
+    var p=document.getElementById('ez-diff');if(!p)return;if(!best||!low||best===low){p.textContent='';return;}
+    p.textContent=JA?('直近7日の平均で、いちばん高いのは'+name(best)+'（'+f2(row(best)[k])+UNIT()+'）、いちばん安いのは'+name(low)+'（'+f2(row(low)[k])+UNIT()+'）です。管区を押すと、上の数字がその管区に替わります。')
+      :('Over the last 7 days, the highest average is '+name(best)+' ('+f2(row(best)[k])+UNIT()+') and the lowest is '+name(low)+' ('+f2(row(low)[k])+UNIT()+'). Tap an area to see its figures above.');}
+  function nice(v){if(!(v>0))return 1;var e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e;}
+  function chart(){var host=document.getElementById('ez-chart');if(!host)return;host.innerHTML='';
+    var W=Math.max(300,Math.min(1100,Math.round(host.clientWidth||640))),cols=W<640?3:9,rows=Math.ceil(9/cols),LM=34,RM=8,gap=cols===3?10:6,pw=(W-LM-RM)/cols,ph=cols===3?120:170,RH=ph+28,H=rows*RH+6;
+    var mx=0;D.slugs.concat(['all']).forEach(function(s){pts(row(s)).forEach(function(q){if(nn(q.v)&&q.v>mx)mx=q.v;});});var top=nice(mx*1.15);
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':(JA?'9つの管区の値段（先月から見通しまで）':'Prices in the nine areas, from last month to the outlook')},host);
+    var nat=row('all'),natv=nat?(cur.mk==='e'?nat[2]:nat[2]):null,xl=XL();
+    D.slugs.forEach(function(s,i){var cx=i%cols,ry=Math.floor(i/cols),x0=LM+cx*pw,y0=ry*RH+12,yb=y0+ph,on=(s===cur.area);
+      function Y(v){return yb-Math.min(v,top)/top*(ph-8);}
+      var g=el('g',{'data-area':s,tabindex:'0',role:'button','aria-label':name(s)},svg);
+      el('rect',{x:x0+1,y:y0-10,width:pw-2,height:RH-4,rx:8,fill:on?'#EEF3FB':'#fff'},g);
+      if(cx===0){[0,top/2,top].forEach(function(v){tx(svg,LM-5,Y(v)+4,(top<10?f2(v).replace(/\.?0+$/,''):Math.round(v)+''),{a:'end',fs:10,fill:'#6B7280'});});}
+      [0,top/2,top].forEach(function(v){el('line',{x1:x0+gap/2,x2:x0+pw-gap/2,y1:Y(v),y2:Y(v),stroke:'#EEF0F4','stroke-width':1},g);});
+      if(nn(natv))el('line',{x1:x0+gap/2,x2:x0+pw-gap/2,y1:Y(natv),y2:Y(natv),stroke:'#8A93A3','stroke-width':1,'stroke-dasharray':'3 3'},g);
+      var P=pts(row(s)),n=xl.length,dx=(pw-gap-16)/(n-1),xs=P.map(function(_,k){return x0+gap/2+8+k*dx;});
+      var col=on?'#1B2A4A':'#5E6B82',fc='#C49A3C';
+      P.forEach(function(q,k){if(q.b){var lo=Math.max(0,q.b[1]),hi=q.b[2];el('rect',{x:xs[k]-4,y:Y(hi),width:8,height:Math.max(2,Y(lo)-Y(hi)),rx:3,fill:on?'rgba(196,154,60,.35)':'rgba(196,154,60,.22)'},g);if(hi>top)tx(g,xs[k],Y(top)-2,'▲',{fs:8,fill:fc});}});
+      var a=[],f=[];P.forEach(function(q,k){if(!nn(q.v))return;(q.k==='a'?a:f).push([xs[k],Y(q.v)]);});
+      if(a.length>1)el('polyline',{points:a.map(function(p){return p.join(',');}).join(' '),fill:'none',stroke:col,'stroke-width':on?2.5:1.8},g);
+      if(a.length&&f.length)el('polyline',{points:[a[a.length-1]].concat(f).map(function(p){return p.join(',');}).join(' '),fill:'none',stroke:fc,'stroke-width':on?2.5:1.8,'stroke-dasharray':'4 3'},g);
+      P.forEach(function(q,k){if(!nn(q.v))return;if(q.k==='a')el('circle',{cx:xs[k],cy:Y(q.v),r:on?4.5:3.5,fill:col},g);else el('rect',{x:xs[k]-4,y:Y(q.v)-4,width:8,height:8,transform:'rotate(45 '+xs[k]+' '+Y(q.v)+')',fill:fc},g);});
+      var li=cur.mk==='e'?2:3,placed=[];
+      function put(k,o){var q=P[k];if(!q||!nn(q.v))return;var s=f2(q.v),w=s.length*o.fs*0.6,x=xs[k],ys=[Y(q.v)-8,Y(q.v)+15];
+        for(var i=0;i<ys.length;i++){var y=ys[i];if(y>yb-2)continue;var hit=placed.some(function(p){return Math.abs(p[0]-x)<(p[2]+w)/2+2&&Math.abs(p[1]-y)<o.fs+1;});if(!hit){placed.push([x,y,w]);tx(g,x,y,s,o);return;}}}
+      put(li,{fs:on?11:10,fw:on?700:400,fill:on?'#1B2A4A':'#4B5563'});
+      if(on)[li+1,li-1,li+2,li-2,li+3,li-3].forEach(function(k){if(k>=0&&k<P.length)put(k,{fs:10,fill:P[k].k==='f'?'#8A6420':'#1B2A4A'});});
+      tx(g,x0+pw/2,yb+15,name(s),{fs:12,fw:on?800:600,fill:on?'#1B2A4A':'#374151'});
+      });
+    var lg=document.getElementById('ez-lg');if(lg)lg.innerHTML='<span>'+(JA?'管区ごとの点は、左から ':'Dots in each area, left to right: ')+xl.join(JA?'・':', ')+'</span>'+(cur.mk==='e'?
+      (JA?'<span><i style="width:9px;height:9px;border-radius:5px;background:#1B2A4A"></i>実際（先月の平均・直近7日の平均・最新の1日）</span><span><i style="width:8px;height:8px;background:#C49A3C;transform:rotate(45deg)"></i>見通し（次の日・これから1週間）と、10回のうち8回ほど入った幅</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>全国（直近7日の平均）</span><span>単位: 円（1kW・30分あたり）・▲は幅が図の上を超える所</span>'
+        :'<span><i style="width:9px;height:9px;border-radius:5px;background:#1B2A4A"></i>Actual (last month, last 7 days, latest day)</span><span><i style="width:8px;height:8px;background:#C49A3C;transform:rotate(45deg)"></i>Outlook (next day, next 7 days) with the range actual prices fell in about 8 times in 10</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>Japan (last 7 days, average)</span><span>Unit: yen per 1 kW per 30 min; ▲ = range runs above the chart</span>')
+      :(JA?'<span><i style="width:9px;height:9px;border-radius:5px;background:#1B2A4A"></i>実際（先月の平均・今月ここまで・直近7日の平均・最新の1日）</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>全国（システムプライス・直近7日の平均）</span><span>単位: 円/kWh</span>'
+        :'<span><i style="width:9px;height:9px;border-radius:5px;background:#1B2A4A"></i>Actual (last month, this month so far, last 7 days, latest day)</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>Japan (system price, last 7 days)</span><span>Unit: yen/kWh</span>'));
+    chart.w=host.clientWidth;}
+  function press(){all('.fl-ez-mk button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mk')===cur.mk?'true':'false');});
+    all('.fl-ez-code button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-code')===cur.code?'true':'false');});
+    all('.fl-ez-area button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-area')===cur.area?'true':'false');});
+    var cr=document.querySelector('.fl-ez-code');if(cr)cr.style.display=cur.mk==='e'?'':'none';}
+  function redraw(){press();try{tiles();}catch(e){}try{diff();}catch(e){}try{chart();}catch(e){}}
+  function pickArea(s){cur.area=s;setq('area',s,'all');try{if(window.flSetArea)window.flSetArea(s);}catch(e){}redraw();}
+  all('.fl-ez-mk button',function(b){b.addEventListener('click',function(){cur.mk=b.getAttribute('data-mk');setq('mk',cur.mk,'e');redraw();});});
+  all('.fl-ez-code button',function(b){b.addEventListener('click',function(){cur.code=b.getAttribute('data-code');setq('code',cur.code,'1-0');try{if(window.flSetCode)window.flSetCode(cur.code);}catch(e){}redraw();});});
+  all('.fl-ez-area button',function(b){b.addEventListener('click',function(){pickArea(b.getAttribute('data-area'));});});
+  var host=document.getElementById('ez-chart');if(host){function hit(ev){var g=ev.target.closest&&ev.target.closest('[data-area]');if(!g)return;if(ev.type==='keydown'){if(ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();}var s=g.getAttribute('data-area');pickArea(s===cur.area?'all':s);}
+    host.addEventListener('click',hit);host.addEventListener('keydown',hit);var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(host.clientWidth!==chart.w)chart();},200);});}
+  redraw();
+  // くわしく（#more）: 印（#outlook など）で来た時・目次を押した時は開いてからその段へ。開いた時は、畳まれていた間に描いた図の幅を描き直させる
+  var more=document.getElementById('more');
+  function openTo(h){if(!more||!h||h==='#')return;var t=null;try{t=document.querySelector(h);}catch(e){}if(!t||!more.contains(t))return;if(!more.open)more.open=true;setTimeout(function(){t.scrollIntoView();},30);}
+  if(more){more.addEventListener('toggle',function(){if(more.open){try{window.dispatchEvent(new Event('resize'));}catch(e){}}});
+    if(location.hash)openTo(location.hash);window.addEventListener('hashchange',function(){openTo(location.hash);});
+    document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');var t=null;try{t=document.querySelector(h);}catch(e){}if(t&&more.contains(t)&&!more.open){ev.preventDefault();history.pushState(null,'',h);openTo(h);}});}
+})();
+"""
+
+
 def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True):
     J = lang == "ja"
     v2 = J and (modified or "") >= HEAD_V2_FROM          # 新しい版は日本語の頁だけ・切り替えの日から
@@ -4709,6 +5100,12 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
         """頁の段（新しい並び）。L＝見通しの段を出す日の long（無い日は None＝実績だけ）。返り: ([(印, 見出し, 目次の短い名前, 中身)], 台本の数字)。"""
         dat = dict(data)
         o_html = sec_outlook(d, lang, L, F, dat)
+        try:                                            # ひと目で見る段（#easy）。作れなければ段だけ抜く（くわしくの段は今まで通り）
+            ez_html = sec_easy(d, lang, L, latest_issue, dat, dat.get("hm"), mk)
+        except Exception as ex:  # noqa: BLE001
+            print("注: ひと目で見る段を作れなかった＝くわしくの段だけで焼く: %s" % str(ex)[:150])
+            ez_html = ""
+            dat.pop("ez", None)
         parts = [("today", today_block(d, lang, L, dat.get("hm"), moves, m_h)), ("outlook", o_html),
                  ("national", sec_national(d, lang, L, F, dat, e_note, mk_e)), ("jepx", sec_jepx(d, lang, F, dat, j_note, csvl, mk_j))]
         if L:
@@ -4718,17 +5115,17 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
         parts.append(("asof", "<ul>%s</ul>\n<ul>%s</ul>\n%s\n%s" % ("".join("<li>%s</li>" % esc("：".join(r) if J else ": ".join(r)) for r in asof_rows(d, lang)),
                                                                    "".join("<li>%s</li>" % esc(n) for n in notes), more, mk)))
         dat["act"] = act_data(d, lang)
-        return parts, dat
+        return parts, dat, ez_html
 
     parts = None
     if sv:                                              # 見通しの段のある頁。作れなければ実績だけの頁
         try:
-            parts, pdata = build(sv)
+            parts, pdata, ez_html = build(sv)
         except Exception as ex:  # noqa: BLE001
             print("注: 見通しの段を作れなかった＝実績だけのページで焼く: %s" % str(ex)[:150])
             parts, sv = None, None
     if parts is None:
-        parts, pdata = build(None)
+        parts, pdata, ez_html = build(None)
         if J:
             one = "需給調整市場と卸電力市場の最新の数字を、公表データから毎朝作り直して出します。需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。卸電力市場は、電気そのものを売り買いする市場です。"
         else:
@@ -4740,14 +5137,43 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
             one = one.replace("最新の数字と、あす・これから1週間の見通しを", "最新の数字（15時すぎからは、次の日の決まった値段まで）と、これから1週間の見通しを").replace(
                 "market, with the outlook for tomorrow and the next 7 days,", "market (after 15:00 JST, up to the next day's settled prices), with the outlook for the next 7 days,")
     toc = "".join('<li><a class="fl-t" href="#%s"><b>%d</b>%s</a></li>' % (sid, i, esc(heads[sid][1])) for i, (sid, _h) in enumerate(parts, 1))
-    hero = ('<section class="hero"><div class="container">\n  <div class="section-label">%s</div>\n  <h1>%s</h1>\n%s  <p class="fl-one">%s</p>\n'
-            '  <ul class="fl-chips" id="asof-top">%s</ul>\n  <ul class="fl-toc" aria-label="%s">%s</ul>\n</div></section>') % (
-        esc(label), esc(name), upd_html(d, lang), esc(one), "".join("<li>%s</li>" % c for c in chips), esc("このページの段" if J else "Sections on this page"), toc)
+    chips_html = '  <ul class="fl-chips" id="asof-top">%s</ul>\n  <ul class="fl-toc" aria-label="%s">%s</ul>\n' % (
+        "".join("<li>%s</li>" % c for c in chips), esc("このページの段" if J else "Sections on this page"), toc)
+    if ez_html:     # ひと目で見る段がある頁: 頭は名前・更新の日時・1文だけ。時点の札と段の目次は「くわしく」の頭へ（2026-12-08 中島「簡単に見る部分が混ざっていて全部マニアックになっている」）
+        hero = ('<section class="hero"><div class="container">\n  <div class="section-label">%s</div>\n  <h1>%s</h1>\n%s  <p class="fl-one">%s</p>\n</div></section>') % (
+            esc(label), esc(name), upd_html(d, lang), esc(one))
+    else:
+        hero = ('<section class="hero"><div class="container">\n  <div class="section-label">%s</div>\n  <h1>%s</h1>\n%s  <p class="fl-one">%s</p>\n%s</div></section>') % (
+            esc(label), esc(name), upd_html(d, lang), esc(one), chips_html)
     sections = "\n".join('<section class="md" id="%s"><div class="container rp-body">\n<div class="section-label">%02d</div>\n<h2 class="md-h">%s</h2>\n%s\n</div></section>' % (
         sid, i, esc(heads[sid][0]), inner) for i, (sid, inner) in enumerate(parts, 1))
     sections += "\n" + page_script(pdata)              # 図を描く小さな台本（数字は入力のまま）
     words = words_block(lang)
-    body = f"""{crumbs}
+    if ez_html:
+        script = page_script(pdata)
+        sections = sections.replace("\n" + script, "")
+        easy = '<section class="md fl-easy" id="easy"><div class="container rp-body">\n<h2 class="md-h">%s</h2>\n%s\n</div></section>' % (
+            esc("ひと目で見る｜あす・1週間・先月・管区の違い" if J else "At a glance | next day, next 7 days, last month, areas"), ez_html)
+        more_btn = ('<summary><div class="container"><div class="fl-mb"><div><b>%s</b><br><span>%s</span></div><i aria-hidden="true">▼</i></div></div></summary>' % (
+            esc("くわしく見る" if J else "More detail"),
+            esc("値段が動いた訳・管区ごとの理由と決まり・全国の流れ・卸電力の時間帯・発電所の停止や天気などの材料・見通しの確かさ・言葉の説明・CSV" if J else
+                "Why prices moved, area reasons and rules, national trend, wholesale by hour, plant outages and weather, how well the outlook holds, word list, CSV")))
+        body = f"""{crumbs}
+{hero}
+{easy}
+<details class="fl-more" id="more">{more_btn}
+<div class="fl-more-top"><div class="container">
+{chips_html}</div></div>
+{words}
+{sections}
+</details>
+{script}
+{footer}
+</body>
+</html>
+"""
+    else:
+        body = f"""{crumbs}
 {hero}
 {words}
 {sections}
@@ -4761,7 +5187,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
     else:
         h = brp.page_head_en(title, desc, PATH_EN, js, PATH)
     core = body.split(footer)[0]                    # 下の帯（会社の住所）を除いた中身＝禁止の語を見る相手
-    return h.replace("</style>", CSS + SCSS + WSCSS + NCSS + WCSS + (WHY_CSS_V2 if why_v2(why_of(d)) else "") + (NEWS_CSS if movers_of(d) else "") + "</style>", 1) + body, moves, week_of(d), core
+    return h.replace("</style>", CSS + SCSS + WSCSS + NCSS + WCSS + (WHY_CSS_V2 if why_v2(why_of(d)) else "") + (NEWS_CSS if movers_of(d) else "") + (EZ_CSS if ez_html else "") + "</style>", 1) + body, moves, week_of(d), core
 
 
 def csv_daily(d, lang):

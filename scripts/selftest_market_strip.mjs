@@ -264,19 +264,19 @@ for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals
 // ---- 1e. 早い位置の2つ目の帯（2026-12-01・市場ノートの毎朝の頁と月号・日英）: その所で送りが止まると出る・置き場の印は strip-mid・口は1回だけ読む ----
 {
   const latest = fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1)[0];
-  for (const [url, prev] of [['/research/flash', 'outlook'], ['/en/research/flash', 'outlook'], ['/research/' + latest, ''], ['/en/research/' + latest, '']]) {
+  for (const [url, prev] of [['/research/flash', 'easy'], ['/en/research/flash', 'easy'], ['/research/' + latest, ''], ['/en/research/' + latest, '']]) {
     for (const mobile of [false, true]) {
       const p = await page(mobile ? { w: 375, h: 812, mobile: true } : {}); await p.go(BASE + url); const at = `[${url}${mobile ? ' 375px' : ''}] `;
       await p.eval(`(() => { const sl = [...document.querySelectorAll('.mks-slot')][0]; if (sl) window.scrollTo({ top: sl.getBoundingClientRect().top + scrollY - 300, behavior: 'instant' }); })()`);
       await sleep(1500);
       const m = await p.eval(`(() => { const b = document.querySelector('.mks.mks-m'), w = b && b.closest('.mks-wrap'); return { n: document.querySelectorAll('.mks.mks-m').length, end: document.querySelectorAll('.mks:not(.mks-m)').length, slot: document.querySelectorAll('.mks-slot').length,
         placement: b ? b.getAttribute('data-placement') : '', links: b ? [...b.querySelectorAll('a')].every((a) => a.getAttribute('data-placement') === 'strip-mid') : false, cards: b ? b.querySelectorAll('article.sc').length : 0,
-        prev: w && w.previousElementSibling ? w.previousElementSibling.id || '' : '', prevH2: w && w.previousElementSibling && w.previousElementSibling.querySelector('h2') ? w.previousElementSibling.querySelector('h2').textContent : '', nextSec: !!(w && w.nextElementSibling && w.nextElementSibling.matches('section.md')),
+        prev: w && w.previousElementSibling ? w.previousElementSibling.id || '' : '', prevH2: w && w.previousElementSibling && w.previousElementSibling.querySelector('h2') ? w.previousElementSibling.querySelector('h2').textContent : '', nextSec: !!(w && w.nextElementSibling && w.nextElementSibling.matches('section.md, details.fl-more')),
         vis: b ? [...b.querySelectorAll('article.sc')].filter((x) => x.getBoundingClientRect().width > 0).length : 0, cw: b ? Math.round(b.getBoundingClientRect().width) : 0, bh: b ? Math.round(b.getBoundingClientRect().height) : 0,
         price: b ? /[0-9]\\s*(億|万)?円|税抜|税込|JPY|¥/.test(b.textContent) : true, scrollW: document.documentElement.scrollWidth, W: innerWidth }; })()`);
       ok(at + '早い位置の帯が1つ・カード4枚・置き場の印は strip-mid（帯の中のリンクも）・価格の字が無い', m.n === 1 && m.cards === 4 && m.placement === 'strip-mid' && m.links && !m.price, JSON.stringify(m));
       ok(at + '見えるカード: スマホは4枚（横に送る）・PC で2列になる幅は1段の2枚だけ（縦が1画面を越えない）', mobile ? m.vis === 4 : (m.cw >= 1000 ? m.vis === 4 : m.vis === 2 && m.bh < 700), JSON.stringify(m));
-      ok(at + '差す所: ' + (prev ? '「管区を並べて見る」の節（#outlook）のすぐ後' : '「今月の動き3つ」の節のすぐ後') + '・次も節', (prev ? m.prev === prev : /今月の動き|Three trends/.test(m.prevH2)) && m.nextSec, JSON.stringify(m));
+      ok(at + '差す所: ' + (prev ? '頭の「ひと目で」（#easy）のすぐ後・次は「くわしく」（2026-12-08〜）' : '「今月の動き3つ」の節のすぐ後') + '・次も節', (prev ? m.prev === prev : /今月の動き|Three trends/.test(m.prevH2)) && m.nextSec, JSON.stringify(m));
       ok(at + '底の帯も今までどおり1つ・仮の枠が残らない・カードの口は1回だけ読む・頁が横に広がらない', m.end === 1 && m.slot === 0 && p.asked.length === 1 && m.scrollW <= m.W, JSON.stringify(m) + JSON.stringify(p.asked));
       await p.close();
     }

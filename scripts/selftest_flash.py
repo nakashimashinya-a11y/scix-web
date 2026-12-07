@@ -163,6 +163,14 @@ def no_none(h, why=""):
     assert "None" not in bd and "nan" not in bd.lower().replace("finance", ""), why
 
 
+def head_of(html):
+    """頭（hero）と、「くわしく」の頭（時点の札・目次）。2026-12-08 から時点の札は「くわしく」の中。"""
+    h = html.split('<section class="hero">')[1].split("</section>")[0]
+    if '<details class="fl-more" id="more">' in html:
+        h += html.split('<details class="fl-more" id="more">')[1].split('<section class="md" id="')[0]
+    return h
+
+
 def check_page(html, lang, d, order=None):
     """どの日の頁にも言える事: 節の順・番号の札・目次・h1・表が0・頁に出す図・データの時点の並び・台本の数字の欄。"""
     order = order or ORDER
@@ -172,7 +180,16 @@ def check_page(html, lang, d, order=None):
     labels = re.findall(r'<section class="md" id="[^"]+"><div class="container rp-body">\s*<div class="section-label">(\d\d)</div>', html)
     assert labels == ["%02d" % i for i in range(1, len(order) + 1)], labels
     hero = html.split('<section class="hero">')[1].split("</div></section>")[0]
-    assert html.count('<section class="hero">') == 1 and 'class="fl-one"' in hero and '<ul class="fl-chips"' in hero, "頭の1行の説明と時点の札"
+    assert html.count('<section class="hero">') == 1 and 'class="fl-one"' in hero, "頭の1行の説明"
+    # 頭は「ひと目で」（あす・1週間・先月・管区の違い）、時点の札・目次・節は「くわしく」の中
+    # （2026-12-08 中島「ほとんどは簡単にみて明日、１週間、先月の結果と数日先の予測、管区の違いを見たい。あとはマニアックな人」）
+    assert html.count('id="easy"') == 1 and html.count('<details class="fl-more" id="more">') == 1, "ひと目でと、くわしくの畳み"
+    assert html.index('<section class="hero">') < html.index('id="easy"') < html.index('id="more"') < html.index('<section class="md" id="'), "頭→ひと目で→くわしく（節はその中）"
+    for k in ('id="ez-tiles"', 'id="ez-chart"', 'id="ez-diff"'):
+        assert html.count(k) == 1, k
+    top = html.split('<details class="fl-more" id="more">')[1].split('<section class="md" id="')[0]
+    assert '<ul class="fl-chips"' in top, "時点の札は、くわしくの頭"
+    hero = hero + top
     toc = re.findall(r'<a class="fl-t" href="#([^"]+)"><b>(\d+)</b>', hero)
     assert [t for t, _ in toc] == order and [int(n) for _, n in toc] == list(range(1, len(order) + 1)), toc
     assert html.count("<h1") == 1 and H1[lang] in hero, "h1 は頭に1つ"
@@ -194,6 +211,8 @@ def check_page(html, lang, d, order=None):
     P = page_data(html)
     for k in ("lang", "today", "codes", "names", "sn", "slugs", "full", "short", "nat", "act"):
         assert k in P, k
+    ez = P.get("ez") or {}
+    assert set(ez) >= {"e", "j", "t", "short"} and len(ez["j"]) == 10 and "None" not in html.split('id="easy"')[1].split('id="more"')[0], "ひと目での数字（全国＋9管区）"
     assert P["lang"] == lang and [a["k"] for a in P["act"]] == ["eprx-price", "eprx-ratio", "jepx-avg", "jepx-s4"], [a.get("k") for a in P["act"]]
     for k in ("eprx-price", "eprx-ratio", "jepx-avg", "jepx-s4"):
         assert html.count('data-k="%s"' % k) == 1, k
@@ -700,7 +719,7 @@ def movers_tests(d):
         pmx = dict(make_movers(x, is_tomorrow=True), generated_at="2026-11-24T14:52:10+09:00",
                    fetch={"mode": "pm", "eprx_at": "2026-11-24T14:45:20+09:00", "jepx_at": "2026-11-24T14:47:01+09:00"})
         hp = b.render(pmx, lang, "2026-11-24", "2026-11", allf)[0]
-        hero = htmllib.unescape(hp.split('<section class="hero">')[1].split("</section>")[0])
+        hero = htmllib.unescape(head_of(hp))
         assert ('<time datetime="2026-11-24T14:52+09:00">%s%s14:52%s</time>' % (b.dw("2026-11-24", lang), "" if J else ", ", "" if J else " JST")) in hero, "頭に更新の日時"
         assert ("毎日15時すぎに、次の日の決まった値段を足します" if J else "Every day after 15:00 JST we add the next day's settled prices") in hero
         assert ("値段の取得</small> 11月24日 14:45" if J else "Prices fetched</small> Nov 24 14:45 JST") in hero, "札に値段を取った日時"
@@ -718,7 +737,7 @@ def movers_tests(d):
         assert (b.dw(first, lang) + " ") in vt2 if J else ("on " + b.dw(first, lang)) in vt2, "要点の見通しの文が日付"
         assert ("あす " not in vt2) if J else ("tomorrow (" not in vt2), "午後の版の要点に「あす」の見通しを書かない"
         amx = dict(make_movers(x), generated_at="2026-11-24T06:31:00+09:00")          # 朝の版（取得の記録なし）: 更新の日時は出し、札は今までの「◯月◯日の朝」
-        ha = htmllib.unescape(b.render(amx, lang, "2026-11-24", "2026-11", allf)[0].split('<section class="hero">')[1].split("</section>")[0])
+        ha = htmllib.unescape(head_of(b.render(amx, lang, "2026-11-24", "2026-11", allf)[0]))
         assert (("%s6:31" if J else "%s, 6:31") % b.dw("2026-11-24", lang)) in ha and ("毎朝7時ごろに" if J else "Rebuilt every morning around 7:00 JST") in ha
         assert ("公表データの取り直し</small> 11月24日の朝" if J else "Data re-fetched</small> on the morning of Nov 24") in ha
         # 見通しの式（仕事 A）が日による上がり下がりを言える所: その文だけ（全国の行と、その管区の行）
