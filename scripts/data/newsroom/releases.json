@@ -1,7 +1,7 @@
 {
   "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 を持つ（英語で配信した本は lang: en・同じ発表の別の言葉の本は alt・1本の頁にしない本は nopage に訳）。本文は body/<id>.json に持ち、1本ごとの頁（/newsroom/<slug>）になる（配信先の公開の頁から取り出した、配信した本の字のまま）。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない（本文に入っていた本は頁にしない）。",
   "published": "2026-11-24",
-  "modified": "2026-12-07",
+  "modified": "2026-12-08",
   "releases": [
     {
       "id": "2026-11-24-valuepress-385013",
@@ -196,6 +196,15 @@
       "url": "https://prtimes.jp/main/html/rd/p/000000026.000195288.html",
       "title": "蓄電所（系統用蓄電池）が待機を売る市場の値段の見通しを、北海道から九州まで9つの管区ごとに理由つきで毎朝公開　管区を横に並べて比べられます",
       "page": "/research/flash"
+    },
+    {
+      "id": "2026-12-08-prtimes-000000033-000195288",
+      "date": "2026-12-08",
+      "outlet": "prtimes",
+      "url": "https://prtimes.jp/main/html/rd/p/000000033.000195288.html",
+      "title": "蓄電所（系統用蓄電池）の売り案件253件・合計2,341MWを英語で公開｜Japan BESS listings open in English",
+      "page": "https://dealroom.scix.co.jp/",
+      "lang": "en"
     }
   ]
 }
