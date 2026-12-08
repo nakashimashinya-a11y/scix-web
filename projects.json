@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-09",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 257,
+  "projectCount": 260,
   "projects": [
     {
       "id": "HV-689",
@@ -252,12 +252,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 35,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-03",
-      "updatedAt": null
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "SHV-667",
@@ -269,12 +269,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 19,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-03",
-      "updatedAt": null
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "SHV-666",
@@ -286,12 +286,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 29,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-03",
-      "updatedAt": null
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "HV-665",
@@ -320,12 +320,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 2,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-03",
-      "updatedAt": null
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "HV-661",
@@ -427,6 +427,57 @@
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-01",
+      "updatedAt": null
+    },
+    {
+      "id": "HV-647",
+      "area": "東京",
+      "pref": "栃木県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": 8.4,
+      "cod": "2027年度",
+      "codYm": "2027-06",
+      "leadMonths": 4,
+      "leadBasis": "unspecified",
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "完成渡し",
+      "firstSeen": "2026-12-09",
+      "updatedAt": null
+    },
+    {
+      "id": "HV-646",
+      "area": "東京",
+      "pref": "埼玉県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": 8.4,
+      "cod": "2027年度",
+      "codYm": "2027-06",
+      "leadMonths": 4,
+      "leadBasis": "unspecified",
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "完成渡し",
+      "firstSeen": "2026-12-09",
+      "updatedAt": null
+    },
+    {
+      "id": "HV-645",
+      "area": "東京",
+      "pref": "埼玉県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": 8.4,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": 6,
+      "leadBasis": "unspecified",
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "完成渡し",
+      "firstSeen": "2026-12-09",
       "updatedAt": null
     },
     {
@@ -915,12 +966,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 38,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-20",
-      "updatedAt": null
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "SHV-607",
@@ -1578,12 +1629,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 68,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-16",
-      "updatedAt": null
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "HV-554",
@@ -1662,13 +1713,13 @@
       "mwh": null,
       "cod": null,
       "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
+      "leadMonths": 66,
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": null,
       "firstSeen": "2026-11-12",
-      "updatedAt": null
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "HV-547",
@@ -2068,15 +2119,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": null,
-      "cod": null,
-      "codYm": null,
+      "cod": "2027年度",
+      "codYm": "2028-03",
       "leadMonths": 12,
       "leadBasis": "unspecified",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-05",
-      "updatedAt": "2026-11-21"
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "HV-515",
@@ -2104,13 +2155,13 @@
       "mwh": 8.0,
       "cod": null,
       "codYm": null,
-      "leadMonths": 3,
-      "leadBasis": "unspecified",
+      "leadMonths": 9,
+      "leadBasis": "apply",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-05",
-      "updatedAt": null
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "HV-504",
@@ -2632,12 +2683,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 24,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-10-28",
-      "updatedAt": null
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "HV-441",
