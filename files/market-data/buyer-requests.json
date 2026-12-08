@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-03",
+ "asOf": "2026-12-08",
  "fields": {
   "cod": {
    "set": 16,
@@ -40,13 +40,13 @@
    }
   },
   "voltage": {
-   "set": 16,
+   "set": 15,
    "values": {
-    "その他の選択肢": 2,
+    "その他の選択肢": 1,
     "高圧": 14
    }
   }
  },
- "n": 18,
+ "n": 17,
  "source": "https://dealroom.scix.co.jp/needs"
 }
