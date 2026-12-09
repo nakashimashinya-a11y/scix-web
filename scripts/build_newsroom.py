@@ -22,6 +22,7 @@
     python3 scripts/build_newsroom.py add --outlet prtimes \
         --url https://prtimes.jp/main/html/rd/p/00000000N.000195288.html \
         --title "…" --page https://dealroom.scix.co.jp/
+  - PR TIMES の住所は prtimes.jp と prtimes.com のどちらでも受ける（2026-12-17 17:00 に prtimes.com へ移る。配信先の頁に出ている住所のまま渡す）。
   - --date は配信の日（省くと今日・日本時間）。今日より先の日は受け付けない。
   - add は配信先の住所を1回だけ読み、200 で、題がその頁に在るときだけ足す（まだ配信されていない本は 200 にならない）。
     同じ読みから本文を取り出し、載せない物の検査を通れば1本の頁も作る（通らなければ訳を出して、一覧の行だけ足す）。
@@ -74,7 +75,20 @@ MARKET_HOSTS = ("https://dealroom.scix.co.jp",)
 MARKET_EN = {"https://dealroom.scix.co.jp/": "https://dealroom.scix.co.jp/en"}   # 蓄電所マーケットの入口の英語
 # 配信先: 名前・配信後の住所の頭
 OUTLETS = {"valuepress": ("ValuePress!", re.compile(r"https://www\.value-press\.com/pressrelease/\d+")),
-           "prtimes": ("PR TIMES", re.compile(r"https://prtimes\.jp/main/html/rd/p/\d+\.\d+\.html"))}
+           "prtimes": ("PR TIMES", re.compile(r"https://prtimes\.(?:jp|com)/main/html/rd/p/\d+\.\d+\.html"))}
+# PR TIMES は 2026-12-17 17:00 に prtimes.jp → prtimes.com へ移る（公式の知らせ。古い住所は新しい住所へ恒久の転送）。
+# 受けるホストはこの2つの完全一致だけ。同じ本を2つのホストの住所で二重に載せないよう、重なりは url_key（ホストをそろえた住所）で見る。
+OUTLET_HOST_ALIASES = {"https://prtimes.com/": "https://prtimes.jp/"}
+
+
+def url_key(url: str) -> str:
+    """配信後の住所の重なりを見る時の鍵（配信先がホストを移しても、同じ本は同じ鍵）。"""
+    for new, old in OUTLET_HOST_ALIASES.items():
+        if url.startswith(new):
+            return old + url[len(new):]
+    return url
+
+
 ORG_ID = BASE + "/#organization"
 LI_COMPANY = "https://www.linkedin.com/company/sciencex-jp/"   # 会社の LinkedIn の頁（Organization の sameAs）
 YT_CHANNEL = "https://www.youtube.com/channel/UCH9WUVm8V2zsMc8s9WS2OYg"   # 会社の YouTube チャンネル（解説動画。Organization の sameAs と窓口の一行）
@@ -384,9 +398,9 @@ def problems(d: dict, today: str | None = None) -> list:
             out.append(f"{rid}: outlet は {sorted(OUTLETS)} のどれか")
         elif not OUTLETS[outlet][1].fullmatch(url):
             out.append(f"{rid}: url が {OUTLETS[outlet][0]} の配信後の住所の形でない: {url}")
-        if url in urls:
+        if url_key(url) in urls:
             out.append(f"{rid}: url が重なる: {url}")
-        urls.add(url)
+        urls.add(url_key(url))
         title, page = r.get("title", ""), r.get("page", "")
         if not title:
             out.append(f"{rid}: title が要る")
@@ -455,7 +469,7 @@ def body_problems_for(b: dict, r: dict) -> list:
                     out.append(f"本文のリンクの先が無い: {href}")
             elif not href.startswith(("https://", "http://")):
                 out.append(f"リンクの形が違う: {href[:60]}")
-            elif any(h in href for h in ("value-press.com/bin/", "//prtimes.jp/", "prcdn.freetls")):
+            elif any(h in href for h in ("value-press.com/bin/", "//prtimes.jp/", "//prtimes.com/", "prcdn.freetls")):
                 out.append(f"配信先の数え口・配信先の中のリンクが残っている: {href[:80]}")
             elif href.startswith(MARKET_HOSTS):
                 if "src=" + NP.MARKET_SRC not in href or "utm_" in href:
@@ -977,7 +991,7 @@ def cmd_add(a) -> int:
            "title": a.title.strip(), "page": a.page}
     if a.lang == "en":
         rec["lang"] = "en"
-    if any(r["url"] == a.url for r in d["releases"]):
+    if any(url_key(r["url"]) == url_key(a.url) for r in d["releases"]):
         raise SystemExit(f"もう載っている: {a.url}")
     if a.alt:
         other = next((r for r in d["releases"] if r["id"] == a.alt), None)

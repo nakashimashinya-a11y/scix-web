@@ -216,6 +216,28 @@ def t_page():
     ok(any("題" in w for w in why), "配信先の題と一覧の題が違えば止める")
 
 
+def t_hosts():
+    """PR TIMES のホストの移行（2026-12-17 17:00 に prtimes.jp → prtimes.com）: 2つのホストだけ受け、同じ本を2つの住所で二重に載せない。"""
+    rx = B.OUTLETS["prtimes"][1]
+    tail = "/main/html/rd/p/000000023.000195288.html"
+    ok(rx.fullmatch("https://prtimes.jp" + tail) and rx.fullmatch("https://prtimes.com" + tail), "PR TIMES の住所は2つのホストで受ける")
+    for h in ("https://www.prtimes.com", "https://prtimes.co", "https://prtimes.com.example.jp", "http://prtimes.com", "https://prtimes.jp.example.com",
+              "https://xprtimes.com", "https://prtimes.net"):
+        ok(not rx.fullmatch(h + tail), f"似た住所は受けない: {h}")
+    ok(B.url_key("https://prtimes.com" + tail) == B.url_key("https://prtimes.jp" + tail) == "https://prtimes.jp" + tail, "住所の鍵はホストをそろえる")
+    ok(B.url_key("https://www.value-press.com/pressrelease/385013") == "https://www.value-press.com/pressrelease/385013", "ほかの配信先の住所の鍵はそのまま")
+    a = rec()
+    b = rec(id="2026-12-18-prtimes-000000023-000195288", date="2026-12-18", url="https://prtimes.com" + tail)
+    hit = B.problems({"releases": [a, b]}, today="2026-12-31")
+    ok(any("url が重なる" in x for x in hit), f"同じ本を2つのホストの住所で載せたら止める {hit}")
+    c = rec(id="2026-12-18-prtimes-000000040-000195288", date="2026-12-18", url="https://prtimes.com/main/html/rd/p/000000040.000195288.html")
+    hit = B.problems({"releases": [a, c]}, today="2026-12-31")
+    ok(not any("url" in x for x in hit), f"新しいホストの別の本は通る {hit}")
+    body = {"title": "題", "subtitle": "", "blocks": [{"t": "p", "runs": [{"href": "https://prtimes.com/main/html/searchrlp/company_id/195288", "text": "配信先"}]}]}
+    hit = B.body_problems_for(dict(body, id=c["id"]), c)
+    ok(any("配信先" in x for x in hit), f"本文に残った新しいホストの中のリンクも止める {hit}")
+
+
 def t_real():
     d = B.load()
     probs = B.problems(d)
@@ -255,6 +277,7 @@ def main():
     t_extract()
     t_rules()
     t_page()
+    t_hosts()
     n = t_real()
     for b in bad:
         print("NG:", b)
