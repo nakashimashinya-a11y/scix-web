@@ -11,7 +11,7 @@ Hokkaido,Primary reserve,178,0.815,,
 Hokkaido,Battery category,178,0.881,25,0.803
 Hokkaido,Secondary reserve 1,178,0.839,,
 Hokkaido,Secondary reserve 2,178,0.792,,
-Hokkaido,Tertiary reserve 1,178,0.762,25,0.726
+Hokkaido,Tertiary reserve 1,178,0.762,,
 Hokkaido,Composite product,178,0.780,,
 Tohoku,Primary reserve,178,0.720,25,0.713
 Tohoku,Secondary reserve 1,177,0.850,25,0.828
@@ -30,27 +30,21 @@ Chubu,Secondary reserve 1,178,0.815,25,0.841
 Chubu,Secondary reserve 2,178,0.827,25,0.854
 Chubu,Tertiary reserve 1,178,0.804,25,0.879
 Chubu,Composite product,178,0.887,25,0.822
-Hokuriku,Primary reserve,,,25,0.860
 Hokuriku,Battery category,175,0.855,25,0.819
-Hokuriku,Secondary reserve 1,152,0.796,24,0.794
-Hokuriku,Secondary reserve 2,159,0.765,25,0.758
-Hokuriku,Tertiary reserve 1,,,25,0.752
-Hokuriku,Composite product,178,0.833,25,0.739
 Kansai,Primary reserve,178,0.875,25,0.790
 Kansai,Battery category,178,0.869,25,0.815
-Kansai,Secondary reserve 1,,,25,0.783
-Kansai,Tertiary reserve 1,177,0.826,25,0.771
+Kansai,Tertiary reserve 1,177,0.826,,
 Kansai,Composite product,178,0.780,,
 Chugoku,Primary reserve,178,0.887,25,0.815
-Chugoku,Battery category,178,0.863,25,0.739
+Chugoku,Battery category,178,0.863,,
 Chugoku,Secondary reserve 1,176,0.880,25,0.828
 Chugoku,Secondary reserve 2,178,0.899,25,0.764
 Chugoku,Tertiary reserve 1,177,0.904,25,0.777
 Chugoku,Composite product,178,0.887,25,0.720
 Shikoku,Primary reserve,178,0.827,25,0.783
 Shikoku,Secondary reserve 1,178,0.786,25,0.752
-Shikoku,Secondary reserve 2,178,0.756,25,0.771
-Shikoku,Tertiary reserve 1,178,0.827,25,0.752
+Shikoku,Secondary reserve 2,178,0.756,,
+Shikoku,Tertiary reserve 1,178,0.827,,
 Shikoku,Composite product,178,0.792,,
 Kyushu,Primary reserve,178,0.845,25,0.834
 Kyushu,Battery category,178,0.875,25,0.764
