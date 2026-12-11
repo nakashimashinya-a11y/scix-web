@@ -713,13 +713,13 @@ def sh(*args):
 
 
 # 週次のシェルが検査の前に回す焼き直し（scripts/gen_knowledge_jsonld.py --write）が書くファイルと、そのファイルで書く所。
-# ld＝ナレッジのハブの ItemList（<!-- scix-knowledge-jsonld --> の JSON-LD 2 つ）・s＝<!--S:kcount／kdate／knew--> の中身・
+# ld＝ナレッジのハブの ItemList（<!-- scix-knowledge-jsonld --> の JSON-LD 2 つ）・s＝<!--S:kcount／kdate／knew／kall--> の中身・
 # new＝カードの NEW バッジ（.is-new と <span class="new">）・count＝<head> の「全N記事」
-BAKE_PARTS = {"knowledge.html": {"ld", "s", "new", "count"}, "en/knowledge.html": {"ld"}, "zh-knowledge.html": {"ld"},
+BAKE_PARTS = {"knowledge.html": {"ld", "s", "new", "count"}, "en/knowledge.html": {"ld", "s"}, "zh-knowledge.html": {"ld", "s"},
               "index.html": {"s"}}
 _BAKE_LD_RE = re.compile(r"<!-- scix-knowledge-jsonld -->.*?</script>\s*<script type=\"application/ld\+json\">.*?</script>", re.S)
-_BAKE_S_RE = re.compile(r"<!--S:(kcount|kdate|knew)-->.*?<!--/S:\1-->", re.S)
-BAKE_WHAT = "焼き直しの所（ハブの ItemList・<!--S:kcount／kdate／knew-->・NEW バッジ・全N記事）"
+_BAKE_S_RE = re.compile(r"<!--S:(kcount|kdate|knew|kall)-->.*?<!--/S:\1-->", re.S)   # kall＝新しい順の一覧（2026-12-11・日英中）
+BAKE_WHAT = "焼き直しの所（ハブの ItemList・<!--S:kcount／kdate／knew／kall-->・NEW バッジ・全N記事）"
 
 
 def _bake_norm_lines(text: str, path: str) -> list:
