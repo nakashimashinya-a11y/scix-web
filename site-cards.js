@@ -137,10 +137,13 @@
     else if (c.confirmedMd) txt = L.confirmed(c.confirmedMd);
     return txt ? '<div class="sc-fresh"><span class="fk" aria-hidden="true">✓</span>' + esc(txt) + '</div>' : '';
   }
+  /* 完成写真の版の印（マーケットの口 /api/open/cards の pv・表紙を替えると印が替わり、ブラウザの控えに残った前の写真を出さない・2026-12-12）。
+     航空写真には印が無い。形の合う印だけ足す */
+  function photoVer(c) { return c.img === 'cover' && typeof c.pv === 'string' && /^[0-9a-z]{1,8}$/.test(c.pv) ? '&v=' + c.pv : ''; }
   function imgHtml(c, i) {
     var vk = voltKey(c.voltage) || 'hv';
     var real = !c.locked && (c.img === 'cover' || c.img === 'sat');
-    var src = real ? MARKET + '/api/open/photo?id=' + encodeURIComponent(c.id) : ART[vk];
+    var src = real ? MARKET + '/api/open/photo?id=' + encodeURIComponent(c.id) + photoVer(c) : ART[vk];
     var alt = real ? (c.img === 'cover' ? L.photo : L.aerial) : '';
     if (real && i >= EAGER && LAZY_OK) {   // 最初の画面の外の写真は、近づいてから読む（下の lazyPhotos）。それまでは電圧ごとの絵
       return '<img class="art" src="' + esc(ART[vk]) + '" width="640" height="360" alt="" decoding="async" data-art="' + esc(ART[vk]) +

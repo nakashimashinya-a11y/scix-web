@@ -147,9 +147,12 @@
     if (third) cells.push(third);
     return cells.length ? '<div class="sc-spec" style="--n:' + cells.length + '">' + cells.join('') + '</div>' : '';
   }
+  /* 完成写真の版の印（マーケットの口 /api/open/cards の pv・表紙を替えると印が替わり、ブラウザの控えに残った前の写真を出さない・2026-12-12）。
+     航空写真には印が無い。形の合う印だけ足す */
+  function photoVer(c) { return c.img === 'cover' && typeof c.pv === 'string' && /^[0-9a-z]{1,8}$/.test(c.pv) ? '&v=' + c.pv : ''; }
   function imgHtml(c) {
     var vk = voltKey(c.voltage) || 'hv', real = hasPhoto(c);
-    var src = real ? MARKET + '/api/open/photo?id=' + encodeURIComponent(c.id) : ART[vk];
+    var src = real ? MARKET + '/api/open/photo?id=' + encodeURIComponent(c.id) + photoVer(c) : ART[vk];
     var alt = real ? (c.img === 'cover' ? L.photo : L.aerial) : '';
     return '<img class="' + (real ? 'ph' : 'art') + '" src="' + esc(src) + '" width="640" height="360" alt="' + esc(alt) + '" loading="lazy" decoding="async" data-art="' + esc(ART[vk]) + '">';
   }
