@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-12",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 273,
+  "projectCount": 272,
   "projects": [
     {
       "id": "HV-703",
@@ -83,23 +83,6 @@
       "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "権利譲渡",
-      "firstSeen": "2026-12-12",
-      "updatedAt": null
-    },
-    {
-      "id": "HV-698",
-      "area": "東京",
-      "pref": "茨城県",
-      "voltage": "高圧",
-      "mw": 1.99,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 36,
-      "leadBasis": "unspecified",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
@@ -662,10 +645,10 @@
       "leadMonths": 4,
       "leadBasis": "unspecified",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-09",
-      "updatedAt": "2026-12-10"
+      "updatedAt": "2026-12-12"
     },
     {
       "id": "HV-646",
@@ -764,10 +747,10 @@
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-28",
-      "updatedAt": null
+      "updatedAt": "2026-12-12"
     },
     {
       "id": "HV-640",
@@ -815,10 +798,10 @@
       "leadMonths": 18,
       "leadBasis": "unspecified",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-26",
-      "updatedAt": null
+      "updatedAt": "2026-12-12"
     },
     {
       "id": "HV-637",
@@ -3955,15 +3938,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.3,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 10,
-      "leadBasis": "unspecified",
+      "cod": "2027年度",
+      "codYm": "2027-06",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-07-20",
-      "updatedAt": "2026-10-25"
+      "updatedAt": "2026-12-12"
     },
     {
       "id": "HV-267",
