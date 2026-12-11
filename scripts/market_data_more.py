@@ -7,7 +7,8 @@
 
 足す段（どれも件数の集計だけ。価格・単価・負担金の額・案件名・市区町村・番号は持たない＝O16-19・O07-60）:
   grid-stage       蓄電所マーケットの公開のカードに出ている「電力の手続きの段」ごとの件数
-  land             公開のカードの土地の区分（市街化の区分・地形・建物までの距離・地目の中心）ごとの件数
+  land             公開のカードの土地の区分（市街化の区分・地形・地目の中心）ごとの件数。
+                   2026-12-11 建物までの距離の組は外した（蓄電所マーケットが一覧と案件の頁から外した区分に合わせる。控えにも残さない）
   views            公開のカードの「見た人の数」を、取得の形・電圧・管内ごとに（件数・中央値・平均）
   area-size        規模の区分を、管内ごと・取得の形ごとに（projects.json）
   area-cod         運転開始の予定（年度）を、管内ごとに（projects.json）
@@ -42,13 +43,11 @@ STAGE_ORDER = ["需給調整参加済み", "完工済み", "負担金 支払済"
                "接続検討 回答あり", "受付番号あり"]
 LAND_FIELDS = [("zoning", "市街化の区分", "Zoning", ["区域外", "調整区域", "要確認"]),
                ("relief", "地形（高低差）", "Terrain", ["ほぼ平ら", "ゆるい", "高低差あり", "高低差が大きい"]),
-               ("bldg", "いちばん近い建物までの距離", "Distance to the nearest building", ["30m未満", "30〜100m", "100〜300m", "300m以上"]),
                ("chimoku", "地目の中心", "Main land category", ["山林が中心", "農地（田・畑）が中心", "宅地が中心", "雑種地が中心", "原野が中心", "雑種地ほか"])]
 VIEW_KEYS = [("saleType", "取得の形", "Structure"), ("voltage", "電圧", "Voltage"), ("area", "管内", "Grid area")]
 SIZE_BINS = ["2MW未満", "2〜10MW未満", "10〜30MW未満", "30MW以上"]
 EN = {"区域外": "Outside urbanization-control areas", "調整区域": "Urbanization-control area", "要確認": "To be checked",
       "ほぼ平ら": "Almost flat", "ゆるい": "Gentle slope", "高低差あり": "Some height difference", "高低差が大きい": "Large height difference",
-      "30m未満": "Under 30 m", "30〜100m": "30–100 m", "100〜300m": "100–300 m", "300m以上": "300 m or more",
       "山林が中心": "Mainly forest", "農地（田・畑）が中心": "Mainly farmland", "宅地が中心": "Mainly residential land",
       "雑種地が中心": "Mainly miscellaneous land", "原野が中心": "Mainly wild land", "雑種地ほか": "Miscellaneous and other",
       NONE_LAND: "Not assessed", NONE_STAGE: "No stage shown", OTHER: "Other",
@@ -110,10 +109,18 @@ def read_cards(url=CARDS_API):
     return cards
 
 
+def only_shown_land(cs):
+    """控えの土地の区分を、頁に出す組（LAND_FIELDS）だけにする（外した組の数を、公開の控えに残さない。口が読めない回でも同じ）。"""
+    if isinstance(cs, dict) and isinstance(cs.get("land"), dict):
+        keep = {k for k, _, _, _ in LAND_FIELDS}
+        cs["land"] = {k: v for k, v in cs["land"].items() if k in keep}
+    return cs
+
+
 def load_cards():
     try:
         with open(os.path.join(ROOT, CARDS_JSON), encoding="utf-8") as f:
-            return json.load(f)
+            return only_shown_land(json.load(f))
     except (OSError, ValueError):
         return None
 
@@ -279,7 +286,7 @@ def section_land(cs, J):
         return f"""<section class="md" id="land"><div class="container">
   <div class="section-label">土地の区分</div>
   <h2 class="md-h">土地の区分ごとの件数（{n}件）</h2>
-  <p class="md-lead">蓄電所マーケットの案件の頁と一覧の絞り込みに使っている土地の区分（市街化の区分・地形・いちばん近い建物までの距離・地目の中心）ごとに、{n}件を数えました。区分は決まった言葉だけで、数値と根拠は出していません。</p>
+  <p class="md-lead">蓄電所マーケットの案件の頁に出している土地の区分（市街化の区分・地形・地目の中心）ごとに、{n}件を数えました。市街化の区分と地形は、案件の一覧の「こだわり」にある絞り込み（「調整区域でない」「ほぼ平ら・ゆるい」）にも使っています。区分は決まった言葉だけで、数値と根拠は出していません。</p>
   <div class="md-grid">{"".join(blocks)}</div>
   <p class="md-note">「{NONE_LAND}」は、その区分をまだ出していない案件です。区分は当社が公表の地図などから判定したおおよその物で、現地の確認に代わるものではありません。件数が{MIN_GROUP}件未満の区分は「その他」にまとめました。割合は{n}件に対する割合です。毎朝、公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
@@ -287,7 +294,7 @@ def section_land(cs, J):
     return f"""<section class="md" id="land"><div class="container">
   <div class="section-label">Land</div>
   <h2 class="md-h">Projects by land classification ({n} projects)</h2>
-  <p class="md-lead">The {n} projects counted by the land classes used on Chikudensho Market (zoning, terrain, distance to the nearest building, main land category). Only fixed class names are shown, without figures or sources.</p>
+  <p class="md-lead">The {n} projects counted by the land classes shown on the project pages of Chikudensho Market (zoning, terrain, main land category). Zoning and terrain are also used for the list filters &ldquo;Not in control area&rdquo; and &ldquo;Flat or gentle&rdquo; under &ldquo;More filters&rdquo;. Only fixed class names are shown, without figures or sources.</p>
   <div class="md-grid">{"".join(blocks)}</div>
   <p class="md-note">&ldquo;Not assessed&rdquo; means the class is not shown yet. Classes are our approximate reading of public maps and do not replace a site check. Classes with fewer than {MIN_GROUP} projects are combined as &ldquo;Other&rdquo;. Shares are of the {n} projects. As of <time datetime="{asof}">{asof}</time>.</p>
 </div></section>

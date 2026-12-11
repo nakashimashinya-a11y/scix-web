@@ -3,7 +3,8 @@
 """市場データの頁に足した集計の段（scripts/market_data_more.py）の検査（2026-11-25 新設）。
 
 見ること:
-  1. 決まり（ネット無し）: 小さい区分を「その他」にまとめるか・控えに案件の番号や名前が入らないか・まとめた区分の名前を注に書かないか。
+  1. 決まり（ネット無し）: 小さい区分を「その他」にまとめるか・控えに案件の番号や名前が入らないか・まとめた区分の名前を注に書かないか・
+     外した土地の組（建物までの距離）が控えと頁に出ないか。
   2. 控え files/market-data/open-cards-summary.json の数が、蓄電所マーケットの公開のカードの口から今数え直した数と合うか（--live のとき）。
   3. 頁（market-data.html・en/market-data.html）の新しい段に、控えと projects.json から作った段がそのまま入っているか。
   4. projects.json から作った段（管内×規模・取得の形×規模・管内×運転開始）に使う項目（管内・電圧・出力・取得の形）が、
@@ -34,13 +35,20 @@ def rules():
     cards = ([{"id": "HV-1", "name": "X蓄電所", "muni": "Y町", "area": "四国", "voltage": "高圧", "saleType": "完成渡し", "viewersTotal": 3,
                "gs": {"now": "完工済み"}, "land": {"zoning": "区域外"}}]
              + [{"id": f"HV-{i}", "name": "Z", "area": "九州", "voltage": "高圧", "saleType": "権利渡し", "viewersTotal": i,
-                 "gs": {"now": "負担金 支払済"}, "land": {"zoning": "調整区域"}} for i in range(2, 8)])
+                 "gs": {"now": "負担金 支払済"}, "land": {"zoning": "調整区域", "bldg": "30m未満"}} for i in range(2, 8)])
     s = M.cards_summary(cards)
     txt = M.cards_text(s)
     ok("HV-" not in txt and "蓄電所" not in txt and "Y町" not in txt, "控えに案件の番号・名前・市区町村が入っている")
     ok("四国" not in s["views"]["area"] and s["views"]["area"].get(M.OTHER, {}).get("n") == 1, "見た人の数の小さい管内が「その他」にまとまらない")
     ok(s["stage"].get("完工済み") is None and s["stage"].get(M.OTHER) == 1, "小さい段が「その他」にまとまらない")
     ok(s["land"]["zoning"].get("区域外") is None, "小さい土地の区分が「その他」にまとまらない")
+    # 建物までの距離の組は、口のカードに値があっても数えない・控えに残さない・頁に出さない（2026-12-11・蓄電所マーケットが一覧と案件の頁から外した区分）
+    ok("bldg" not in [k for k, _, _, _ in M.LAND_FIELDS] and "bldg" not in s["land"] and "30m未満" not in txt, "建物までの距離の組が控えに入っている")
+    old = M.only_shown_land({"n": 7, "land": {"zoning": {"調整区域": 6}, "bldg": {"30m未満": 6}}})
+    ok(set(old["land"]) == {"zoning"}, "前の控えに残った、頁に出さない土地の組が落ちない")
+    for J in (True, False):
+        html = M.section_land({**s, "asOf": "2026-12-11"}, J)
+        ok(bool(html) and "建物" not in html and "building" not in html.lower(), "土地の区分の段に建物までの距離が出ている")
     ps = [{"area": "九州", "mw": 2.0, "scheme": "権利譲渡", "codYm": "2027-05"} for _ in range(6)] + [{"area": "四国", "mw": 40, "scheme": "完成渡し", "codYm": "2027-05"}]
     pst = M.project_stats(ps, datetime.date(2026, 11, 25))
     ok(pst["area_size"]["rows"] == ["九州", M.OTHER], "管内×規模の小さい行が「その他」にまとまらない")
@@ -122,6 +130,12 @@ def main():
     median_rules()
     cs = M.load_cards()
     ok(cs is not None, f"控え {M.CARDS_JSON} が無い")
+    try:   # 置いてある控えそのもの（load_cards は読むときに落とすので、ファイルを直に見る）
+        with open(os.path.join(ROOT, M.CARDS_JSON), encoding="utf-8") as f:
+            raw_land = set(json.load(f).get("land") or {})
+    except (OSError, ValueError, AttributeError):
+        raw_land = set()
+    ok(raw_land <= {k for k, _, _, _ in M.LAND_FIELDS}, f"控え {M.CARDS_JSON} に、頁に出さない土地の組が残っている（build_market_data.py を回し直す）")
     with open(os.path.join(ROOT, "projects.json"), encoding="utf-8") as f:
         pj = json.load(f)
     ps = pj.get("projects", [])
