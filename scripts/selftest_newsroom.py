@@ -341,8 +341,8 @@ def t_media():
        "メディア: 元の発表へのリンク（1本の頁・頁の無い発表は一覧の行）")
     ok('<span class="nr-lang">英語の記事</span>' in sec(ja) and sec(ja).count('class="nr-lang"') == 1 and "記事を読む ↗" in sec(ja), "メディア: 日本語の頁の添え書き")
     ok(sec(e2).count('<span class="nr-lang">Japanese article</span>') == 2 and "Read the article ↗" in sec(e2) and row["outlet"] in sec(e2), "メディア: 英語の頁は媒体の名前と題が原文のまま・添え書きだけ英語")
-    ok('<a href="/newsroom/2026-12-04-prtimes-23">The ScienceX release behind this article (Japanese) →</a>' in sec(e2)
-       and '<a href="/en/newsroom/2026-12-06-prtimes-31">The ScienceX release behind this article →</a>' in sec(e2)
+    ok('<a href="/newsroom/2026-12-04-prtimes-23">Our release behind this article (Japanese) →</a>' in sec(e2)
+       and '<a href="/en/newsroom/2026-12-06-prtimes-31">Our release behind this article →</a>' in sec(e2)
        and f'<a href="/en/newsroom#{nop["id"]}">' in sec(e2), "メディア: 英語の頁の、元の発表へのリンク")
 
     # 本物（リポジトリの今の行と頁）

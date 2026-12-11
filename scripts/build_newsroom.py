@@ -194,8 +194,8 @@ L = {
         read="Read on {} (Japanese) ↗", read_en="Read on {} ↗", related="Related page →", ja_only="In Japanese", en_only="",
         none="None yet.",
         med_h="In the media", med_lead="Articles that media outlets wrote from our releases. Each title opens the article on the outlet's site.",
-        med_read="Read the article ↗", med_src="The ScienceX release behind this article (Japanese) →",
-        med_src_en="The ScienceX release behind this article →", med_lang={"ja": "Japanese article", "en": ""},
+        med_read="Read the article ↗", med_src="Our release behind this article (Japanese) →",
+        med_src_en="Our release behind this article →", med_lang={"ja": "Japanese article", "en": ""},
         list_name="Press releases from ScienceX",
         co_h="Company facts", co_more=("See the company page →", "/en/company"),
         co_rows=[
