@@ -593,13 +593,10 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
 <body>
 <script src="/header.js"></script>
 
-<div class="kh">
+<div class="kh kh-slim">
   <div class="wrapper">
-    <div class="eyebrow">ナレッジ</div>
     <h1>系統用蓄電池のナレッジ</h1>
     <p class="kh-tagline">制度・市場・税制・用地・売買の実務を、公表資料と案件の書類から読む。</p>
-    <p class="kh-lead">これは営業資料ではありません。買う前・売る前・投資する前に、ご自身で判断するための材料です。経済産業省・資源エネルギー庁・OCCTO・EPRXの公表資料に出典を付け、案件の書類を毎日読んでいる技術者が書いています。設備メーカー・EPC・アグリゲーターのいずれとも資本関係を持ちません。</p>
-    <p class="kh-lead" style="margin-top:6px">記事の数値・図表・表の引用は <a target="_top" href="/press">引用・転載ガイド</a>（出典の書き方・図の PNG・表の CSV）へ。</p>
     <div class="kh-meta">全<!--S:kcount-->73<!--/S:kcount-->記事 ｜ 毎週1本更新 ｜ 最終更新 <!--S:kdate-->2026.12.08<!--/S:kdate--> ｜ 書き手 <a target="_top" href="/company">中島 晋也（工学博士）</a></div>
     <form class="kh-search" role="search" action="/knowledge" method="get" onsubmit="return false;">
       <input type="search" name="q" id="kq" placeholder="記事を探す（例: 即時償却、需給調整市場、用地、JC-STAR）" aria-label="記事を検索" autocomplete="off">
@@ -610,16 +607,39 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
 
 <div class="section">
   <div class="wrapper">
-    <nav class="toc" aria-label="テーマ別">
-      <a href="/qa" target="_top" class="toc-start">はじめての方：入門Q&amp;A →</a>
-      <a href="/glossary" target="_top" class="toc-start">用語集：需給調整市場・接続検討・売買の言葉を1〜3文で →</a>
-      <a href="#cat-basics">そもそも・入門（連載20記事）</a>
-      <a href="#cat-market">収益・市場（18記事）</a>
-      <a href="#cat-deal">売買の実務（13記事）</a>
-      <a href="#cat-rules">税制・制度・規制（8記事）</a>
-      <a href="#cat-land">土地・用地（6記事）</a>
-      <a href="#cat-tech">技術・安全・運用（6記事）</a>
+    <nav class="toc kh-bar" aria-label="テーマ別">
+      <a href="/qa" target="_top" class="toc-start" title="はじめての方：入門Q&amp;A">入門Q&amp;A</a>
+      <a href="/glossary" target="_top" class="toc-start" title="用語集：需給調整市場・接続検討・売買の言葉を1〜3文で">用語集</a>
+      <a href="#cat-basics">そもそも・入門<span class="c">20</span></a>
+      <a href="#cat-market">収益・市場<span class="c">18</span></a>
+      <a href="#cat-deal">売買の実務<span class="c">14</span></a>
+      <a href="#cat-rules">税制・制度・規制<span class="c">8</span></a>
+      <a href="#cat-land">土地・用地<span class="c">6</span></a>
+      <a href="#cat-tech">技術・安全・運用<span class="c">7</span></a>
     </nav>
+
+    <!-- 新着は公開日順（コラムを足したら差し替える）。よく読まれているは GSC 90日クリック順（四半期ごとに見直す） -->
+    <div class="kh-fresh">
+      <div>
+        <h2>新着</h2>
+        <ol class="kh-list"><!--S:knew-->
+          <li><a target="_top" href="/column-cubicle-transformer"><span class="n">55</span>蓄電所オーナーが知らない「もう半分の蓄電所」 — 電気は系統から電池まで、どこを通るのか<span class="d">2026.12.08</span></a></li>
+          <li><a target="_top" href="/column-balancing-stats"><span class="n">54</span>需給調整市場の値段は、なぜ動くのか — 統計で分かった7つの要点 （海外の先行研究とも比べました）<span class="d">2026.11.29</span></a></li>
+          <li><a target="_top" href="/column-aggregators"><span class="n">53</span>アグリゲーターは187社。 「どこが一番か」は、公表資料では分からない<span class="d">2026.11.24</span></a></li>
+          <li><a target="_top" href="/column-jcstar-2027"><span class="n">52</span>JC-STARのラベルを持っているのは誰か — 395件すべて★1、中国の大手16社はゼロ<span class="d">2026.11.15</span></a></li>
+        <!--/S:knew--></ol>
+      </div>
+      <div>
+        <h2>よく読まれている</h2>
+        <ol class="kh-list">
+          <li><a target="_top" href="/column-balancing-market"><span class="n">01</span>需給調整市場の5商品を理解する</a></li>
+          <li><a target="_top" href="/column-noise"><span class="n">02</span>蓄電所の騒音リスク — 見落としがちな「夜間基準」</a></li>
+          <li><a target="_top" href="/column-tax"><span class="n">03</span>即時償却は「取れる」ものではなく「通す」もの</a></li>
+          <li><a target="_top" href="/column-area-data"><span class="n">04</span>需給調整市場のエリア別約定実績</a></li>
+          <li><a target="_top" href="/column-jcstar"><span class="n">05</span>JC-STAR★1の起点は「連系日」ではない</a></li>
+        </ol>
+      </div>
+    </div>
 
     <!-- 立場別の入口: トップ・ナビからの #for-buyers / #for-sellers / #for-investors の受け -->
     <section class="kh-paths" id="for-you" aria-labelledby="kh-paths-h">
@@ -664,31 +684,6 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
         </div>
       </div>
     </section>
-
-    <div data-scix-newsletter="knowledge-top" style="margin:0 auto 56px"></div>
-
-    <!-- 新着は公開日順（コラムを足したら差し替える）。よく読まれているは GSC 90日クリック順（四半期ごとに見直す） -->
-    <div class="kh-fresh">
-      <div>
-        <h2>新着</h2>
-        <ol class="kh-list"><!--S:knew-->
-          <li><a target="_top" href="/column-cubicle-transformer"><span class="n">55</span>蓄電所オーナーが知らない「もう半分の蓄電所」 — 電気は系統から電池まで、どこを通るのか<span class="d">2026.12.08</span></a></li>
-          <li><a target="_top" href="/column-balancing-stats"><span class="n">54</span>需給調整市場の値段は、なぜ動くのか — 統計で分かった7つの要点 （海外の先行研究とも比べました）<span class="d">2026.11.29</span></a></li>
-          <li><a target="_top" href="/column-aggregators"><span class="n">53</span>アグリゲーターは187社。 「どこが一番か」は、公表資料では分からない<span class="d">2026.11.24</span></a></li>
-          <li><a target="_top" href="/column-jcstar-2027"><span class="n">52</span>JC-STARのラベルを持っているのは誰か — 395件すべて★1、中国の大手16社はゼロ<span class="d">2026.11.15</span></a></li>
-        <!--/S:knew--></ol>
-      </div>
-      <div>
-        <h2>よく読まれている</h2>
-        <ol class="kh-list">
-          <li><a target="_top" href="/column-balancing-market"><span class="n">01</span>需給調整市場の5商品を理解する</a></li>
-          <li><a target="_top" href="/column-noise"><span class="n">02</span>蓄電所の騒音リスク — 見落としがちな「夜間基準」</a></li>
-          <li><a target="_top" href="/column-tax"><span class="n">03</span>即時償却は「取れる」ものではなく「通す」もの</a></li>
-          <li><a target="_top" href="/column-area-data"><span class="n">04</span>需給調整市場のエリア別約定実績</a></li>
-          <li><a target="_top" href="/column-jcstar"><span class="n">05</span>JC-STAR★1の起点は「連系日」ではない</a></li>
-        </ol>
-      </div>
-    </div>
 
     <div class="kh-none" id="kh-none">該当する記事がありません。別の言葉でお試しください（例: 償却、需給調整、用地、契約、保険）。</div>
 
@@ -1251,6 +1246,10 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
 
 <div class="wrapper" style="padding-bottom:56px">
   <div data-scix-newsletter="knowledge-bottom" style="margin:0 auto 28px"></div>
+  <div class="kh-about">
+    <p>これは営業資料ではありません。買う前・売る前・投資する前に、ご自身で判断するための材料です。経済産業省・資源エネルギー庁・OCCTO・EPRXの公表資料に出典を付け、案件の書類を毎日読んでいる技術者が書いています。設備メーカー・EPC・アグリゲーターのいずれとも資本関係を持ちません。</p>
+    <p>記事の数値・図表・表の引用は <a target="_top" href="/press">引用・転載ガイド</a>（出典の書き方・図の PNG・表の CSV）へ。</p>
+  </div>
   <div class="kh-author">
     <img src="/img/nakashima.png" alt="中島 晋也（工学博士）" width="64" height="64" loading="lazy">
     <div>
@@ -1415,6 +1414,7 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
     var v=norm(q.value); shown=0;
     cards.forEach(function(c,i){var hit=!v||keys[i].indexOf(v)!==-1;c.classList.toggle('is-hidden',!hit);if(hit)shown++;});
     blocks.forEach(function(b){b.classList.toggle('is-empty',!!v&&!b.querySelector('.ac:not(.is-hidden)'));});
+    document.documentElement.classList.toggle('kh-q',!!v);
     cnt.textContent=v?(shown+'件'):'';
     none.classList.toggle('show',!!v&&shown===0);
     // GA4: one event per search, after the visitor stops typing, with the final term and count.

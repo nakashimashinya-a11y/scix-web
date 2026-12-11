@@ -2196,6 +2196,42 @@
     window.addEventListener('resize', onResize);
   })(); } catch (err) { /* 測れなくても表はそのまま */ }
 
+  // ナレッジのハブ（日英中）: 上に留めたテーマの帯（.kh-bar）で、いま読んでいるテーマの札に印 .on を付け、帯の中で見える所へ送る
+  try { (function () {
+    function start() {
+      var bar = document.querySelector('.kh-bar');
+      if (!bar) return;
+      var links = [].slice.call(bar.querySelectorAll('a[href^="#"]'));
+      var pairs = links.map(function (a) { return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) }; }).filter(function (p) { return p.el; });
+      if (!pairs.length) return;
+      var cur = null, queued = false;
+      function pick() {
+        queued = false;
+        bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 66);
+        var line = 150, best = null;
+        for (var i = 0; i < pairs.length; i++) { if (pairs[i].el.offsetParent !== null && pairs[i].el.getBoundingClientRect().top <= line) best = pairs[i]; }
+        if (best === cur) return;
+        if (cur) cur.a.classList.remove('on');
+        cur = best;
+        if (cur) {
+          cur.a.classList.add('on');
+          var l = cur.a.offsetLeft - bar.offsetLeft, r = l + cur.a.offsetWidth;
+          if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = Math.max(0, l - 24);
+        }
+      }
+      window.addEventListener('scroll', function () { if (queued) return; queued = true; (window.requestAnimationFrame || setTimeout)(pick); }, { passive: true });
+      function edges() {
+        var over = bar.scrollWidth - bar.clientWidth > 2;
+        bar.classList.toggle('more-l', over && bar.scrollLeft > 2);
+        bar.classList.toggle('more-r', over && bar.scrollLeft < bar.scrollWidth - bar.clientWidth - 2);
+      }
+      bar.addEventListener('scroll', edges, { passive: true });
+      window.addEventListener('resize', edges);
+      pick(); edges();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })(); } catch (err) { /* 印が付かなくても帯は使える */ }
+
   // --------------- 6. 面談の予約について ---------------
   // 2026-09-05 撤去。Googleカレンダーの「予約スケジュール」は Google Meet のリンクを発行するため、
   // 「こちらが主催する会議は必ず Zoom」（2026-08-23 決定）に反する。

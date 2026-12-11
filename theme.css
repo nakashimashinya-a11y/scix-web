@@ -741,3 +741,51 @@ table.scix-tscroll{display:block!important;max-width:100%!important;overflow-x:a
 /* トップ（日英中）の白い札（市場ノート・はじめての方へ）: 769〜1135px で画面の左右の端まで出ていた。冒頭の札と同じ幅（1024px・左右 28px あける）にそろえる */
 @media (min-width:769px){:is(.rp-home,.hello) > .container{box-sizing:border-box!important;max-width:1024px!important;width:calc(100% - 56px)!important;margin-left:auto!important;margin-right:auto!important}}
 @media (max-width:768px){.rp-home > .container{margin-left:14px!important;margin-right:14px!important;width:auto!important}}
+
+/* ---------- 18. ナレッジのハブ（日英中・2026-12-11）: 頭を薄くし、テーマの帯を上の帯の下に留める ----------
+   ノートパソコン（1280×800）で記事の1本目が約3画面下にあった。頭は 題・1行・件数・検索 だけにし（説明の段落は頁の下の .kh-about へ）、
+   テーマの札（.kh-bar）は送っても上に残す。 */
+.kh.kh-slim{padding-top:26px!important;padding-bottom:24px!important}
+.kh.kh-slim h1{font-size:clamp(24px,2.5vw,32px)!important;margin-bottom:6px!important}
+.kh.kh-slim .kh-tagline{font-size:15px!important;line-height:1.6!important;margin:0 0 8px!important;font-weight:600}
+.kh.kh-slim .kh-meta{margin-bottom:12px!important}
+.kh.kh-slim .kh-search input{padding-top:10px;padding-bottom:10px}
+@media (min-width:1100px){
+  .kh.kh-slim:not(.x-top){padding-right:clamp(220px,20vw,260px)!important}
+  .kh.kh-slim:not(.x-top)::before{width:clamp(150px,14vw,190px)!important}
+}
+@media (max-width:1099px){
+  .kh.kh-slim:not(.x-top){padding-top:22px!important}
+  .kh.kh-slim:not(.x-top)::before{display:none!important}
+}
+/* テーマの帯: 1行・上に留める・はみ出す分は横に送る */
+.toc.kh-bar{position:sticky;top:64px;z-index:40;display:flex!important;flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto;scrollbar-width:none;
+  margin:18px 0 26px!important;padding:9px 8px!important;border-top-width:4px!important;box-shadow:0 6px 18px rgba(31,42,72,.12)!important}
+.toc.kh-bar::-webkit-scrollbar{display:none}
+.toc.kh-bar.stuck{border-top-left-radius:0!important;border-top-right-radius:0!important}
+.toc.kh-bar a{flex:0 0 auto;white-space:nowrap;padding:6px 10px!important;font-size:13px!important;line-height:1.4}
+.toc.kh-bar a{display:inline-block;background:#F6F7FB;border:1px solid var(--m-line);border-radius:999px;font-weight:700;color:var(--m-navy);text-decoration:none}
+.toc.kh-bar a:hover{border-color:var(--acc);color:var(--acc-2)}
+.toc.kh-bar a.toc-start{background:var(--m-navy)!important;border-color:var(--m-navy)!important;color:#fff!important}
+.toc.kh-bar a .c{font-family:var(--m-num);font-size:11.5px;font-weight:700;opacity:.7;margin-left:4px}
+/* 帯がはみ出すとき（スマホ・英語）は、続きがある側の端をぼかす（印は header.js が付ける） */
+.toc.kh-bar.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+.toc.kh-bar.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}
+.toc.kh-bar.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+.toc.kh-bar a.on{background:var(--acc-soft)!important;border-color:var(--acc)!important;color:var(--acc-2)!important}
+/* 中国語の頁: 頭のすぐ下の本文の箱の上の余白を詰める */
+.kh.kh-slim + :is(.column-container,.section){padding-top:0!important}
+/* 帯の下に隠れないように、飛んだ先は帯の分だけ下げて止める */
+.kh-bar ~ :is(.cat-block,.kn-group),.kh-bar ~ .kh-paths .kh-path,.kh-bar ~ .kh-paths{scroll-margin-top:136px!important}
+/* 検索中は 新着・立場別 を隠して、当たった記事を帯のすぐ下に出す */
+html.kh-q :is(.kh-fresh,.kh-paths){display:none!important}
+/* 頭から下ろした説明（書き手の札の前） */
+.kh-about{font-size:14px;line-height:1.9;color:var(--m-muted);margin:0 0 18px}
+.kh-about p + p{margin-top:6px}
+.kh-about a{color:var(--acc-2);font-weight:700}
+@media (max-width:768px){
+  .toc.kh-bar{margin:14px -6px 20px!important;border-radius:14px!important}
+  .kh.kh-slim h1{font-size:22px!important}
+  .kh.kh-slim .kh-tagline{font-size:14px!important}
+  .kh.kh-slim .kh-meta{font-size:12px!important;margin-bottom:10px!important}
+}
