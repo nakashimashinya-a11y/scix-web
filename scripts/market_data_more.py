@@ -39,8 +39,14 @@ OTHER = "その他"
 NONE_LAND = "判定なし"
 NONE_STAGE = "段の表示なし"
 
-STAGE_ORDER = ["需給調整参加済み", "完工済み", "負担金 支払済", "本回答あり", "MS番号あり", "保証金 支払済", "発電調整 申込済",
-               "接続検討 回答あり", "受付番号あり"]
+# 段の名前（公開のカードの「いまの段」の字）と英語の名前。並びは手続きの進んだ順（先頭がいちばん進んだ段）。
+# 着工済み＝工事負担金まで済んで着工した案件。受付番号あり＝MS番号ありと同じ段の、別の呼び名。
+# 英語は、蓄電所マーケットの英語の頁の公開のカードに出ている字と同じにする（カードの段をそのまま数える段なので、読み手がカードと見比べられるように）。
+# マーケットが段の名前を足した・替えた時はここに足す（足すまで、英語の頁ではその段を「Other」に入れて日本語のまま出さない。検査は selftest_market_more.py）。
+STAGE_EN = {"需給調整参加済み": "In the balancing market", "完工済み": "Construction completed", "着工済み": "Construction started",
+            "工事負担金 支払済": "Contribution paid", "本回答あり": "Final reply received", "MS番号あり": "MS number issued",
+            "受付番号あり": "Receipt No. issued", "保証金 支払済": "Deposit paid", "発電調整 申込済": "Applied", "接続検討 回答あり": "Study answered"}
+STAGE_ORDER = list(STAGE_EN)
 LAND_FIELDS = [("zoning", "市街化の区分", "Zoning", ["区域外", "調整区域", "要確認"]),
                ("relief", "地形（高低差）", "Terrain", ["ほぼ平ら", "ゆるい", "高低差あり", "高低差が大きい"]),
                ("chimoku", "地目の中心", "Main land category", ["山林が中心", "農地（田・畑）が中心", "宅地が中心", "雑種地が中心", "原野が中心", "雑種地ほか"])]
@@ -50,10 +56,7 @@ EN = {"区域外": "Outside urbanization-control areas", "調整区域": "Urbani
       "ほぼ平ら": "Almost flat", "ゆるい": "Gentle slope", "高低差あり": "Some height difference", "高低差が大きい": "Large height difference",
       "山林が中心": "Mainly forest", "農地（田・畑）が中心": "Mainly farmland", "宅地が中心": "Mainly residential land",
       "雑種地が中心": "Mainly miscellaneous land", "原野が中心": "Mainly wild land", "雑種地ほか": "Miscellaneous and other",
-      NONE_LAND: "Not assessed", NONE_STAGE: "No stage shown", OTHER: "Other",
-      "需給調整参加済み": "In the balancing market", "完工済み": "Construction completed", "負担金 支払済": "Grid cost paid",
-      "本回答あり": "Final grid answer received", "MS番号あり": "MS number issued", "保証金 支払済": "Deposit paid",
-      "発電調整 申込済": "Generation-adjustment applied", "接続検討 回答あり": "Connection study answered", "受付番号あり": "Application number issued",
+      NONE_LAND: "Not assessed", NONE_STAGE: "No stage shown", OTHER: "Other", **STAGE_EN,
       "完成渡し": "Completed-build handover", "権利渡し": "Transfer of rights", "権利譲渡": "Transfer of rights", "両方": "Either",
       "高圧": "High voltage", "特別高圧": "Extra-high voltage", "低圧": "Low voltage", "確認中": "Under review",
       "東京": "Tokyo", "中部": "Chubu", "九州": "Kyushu", "関西": "Kansai", "中国": "Chugoku", "東北": "Tohoku", "北海道": "Hokkaido",
@@ -243,29 +246,41 @@ def _small_note(*cxs, J=True):
     return f" Rows with fewer than {MIN_GROUP} projects are combined as &ldquo;Other&rdquo;."
 
 
+def unnamed_stages(cs):
+    """控えにある段のうち、STAGE_EN に無い物（蓄電所マーケットが段の名前を足した・替えた時に出る）。"""
+    return sorted(k for k in ((cs or {}).get("stage") or {}) if k not in STAGE_EN and k not in (OTHER, NONE_STAGE))
+
+
 def section_grid_stage(cs, J):
     if not cs or not cs.get("n"):
         return ""
     B = _B()
     n = cs["n"]
-    pairs = merged_pairs(Counter(cs["stage"]), STAGE_ORDER)
     asof = B._esc(cs.get("asOf", ""))
     if J:
+        pairs = merged_pairs(Counter(cs["stage"]), STAGE_ORDER)
         return f"""<section class="md" id="grid-stage"><div class="container">
   <div class="section-label">電力の手続きの段</div>
   <h2 class="md-h">案件のカードに出ている電力の手続きの段（{n}件）</h2>
-  <p class="md-lead"><a href="{MARKET}" target="_top">蓄電所マーケット</a>の案件のカード（登録なしで見られる）には、いま分かっている電力の手続きの段を1つ出しています。その段ごとに{n}件を数えました。段は、進んだ順（需給調整市場に参加済み → 完工 → 負担金の支払い → 本回答 → MS番号 → 保証金 → 発電調整の申込 → 接続検討の回答）に並べています。</p>
+  <p class="md-lead"><a href="{MARKET}" target="_top">蓄電所マーケット</a>の案件のカード（登録なしで見られる）には、いま分かっている電力の手続きの段を1つ出しています。その段ごとに{n}件を数えました。段は、進んだ順（需給調整市場に参加済み → 完工 → 着工 → 負担金の支払い → 本回答 → MS番号 → 保証金 → 発電調整の申込 → 接続検討の回答）に並べています。</p>
   <div class="md-grid"><div>{B.bar_rows(pairs, n)}</div></div>
   <p class="md-note">上の「進み具合」（接続検討回答済・負担金確定・連系済の3区分）とは数え方が違い、カードの段をそのまま数えています。件数が{MIN_GROUP}件未満の段は「その他」にまとめ、段を出していないカードは「{NONE_STAGE}」にしました。毎朝、蓄電所マーケットの公開のカードから数え直しています（<time datetime="{asof}">{asof}</time> 時点）。</p>
 </div></section>
 """
-    pe = [(en(k), v) for k, v in pairs]
+    # 英語の名前がまだ無い段は「Other」に入れる（日本語のまま出さない）。入れた時は注に1文足し、生成の記録にも出す
+    stage, new = Counter(cs["stage"]), unnamed_stages(cs)
+    for k in new:
+        stage[OTHER] += stage.pop(k)
+    if new:
+        print("注意: 英語の名前の無い段を英語の頁で「Other」に入れた（market_data_more.py の STAGE_EN に足す）: " + "・".join(new), file=sys.stderr)
+    pe = [(en(k), v) for k, v in merged_pairs(stage, STAGE_ORDER)]
+    also = " &ldquo;Other&rdquo; also includes any stage newly added on the cards and not yet named here." if new else ""
     return f"""<section class="md" id="grid-stage"><div class="container">
   <div class="section-label">Grid-process stage</div>
   <h2 class="md-h">Grid-process stage shown on the project cards ({n} projects)</h2>
   <p class="md-lead">Each project card on <a href="{MARKET}en" target="_top">Chikudensho Market</a> (visible without registering) shows the grid-process stage reached so far. The {n} cards are counted by that stage, from the furthest along.</p>
   <div class="md-grid"><div>{B.bar_rows(pe, n, lang="en")}</div></div>
-  <p class="md-note">This counts the stage on the cards and differs from the three-way &ldquo;Status&rdquo; above. Stages with fewer than {MIN_GROUP} projects are combined as &ldquo;Other&rdquo;. Recounted every morning from the public cards (as of <time datetime="{asof}">{asof}</time>).</p>
+  <p class="md-note">This counts the stage on the cards and differs from the three-way &ldquo;Status&rdquo; above. Stages with fewer than {MIN_GROUP} projects are combined as &ldquo;Other&rdquo;.{also} Recounted every morning from the public cards (as of <time datetime="{asof}">{asof}</time>).</p>
 </div></section>
 """
 

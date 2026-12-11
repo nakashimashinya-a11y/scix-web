@@ -5,6 +5,9 @@
 見ること:
   1. 決まり（ネット無し）: 小さい区分を「その他」にまとめるか・控えに案件の番号や名前が入らないか・まとめた区分の名前を注に書かないか・
      外した土地の組（建物までの距離）が控えと頁に出ないか。
+  1b. 電力の手続きの段の名前（ネット無し）: 段の名前の全部に英語の名前があるか（並びの表・控えの段。--live のときは公開のカードの段も）・
+     段が手続きの進んだ順に並ぶか・英語の名前の無い段が来ても、英語の頁に日本語の字を出さず数も落とさないか・
+     英語の頁に足した段の全部に日本語の字が残っていないか。
   2. 控え files/market-data/open-cards-summary.json の数が、蓄電所マーケットの公開のカードの口から今数え直した数と合うか（--live のとき）。
   3. 頁（market-data.html・en/market-data.html）の新しい段に、控えと projects.json から作った段がそのまま入っているか。
   4. projects.json から作った段（管内×規模・取得の形×規模・管内×運転開始）に使う項目（管内・電圧・出力・取得の形）が、
@@ -13,9 +16,12 @@
 """
 from __future__ import annotations
 
+import contextlib
 import datetime
+import io
 import json
 import os
+import re
 import sys
 from collections import Counter
 
@@ -35,7 +41,7 @@ def rules():
     cards = ([{"id": "HV-1", "name": "X蓄電所", "muni": "Y町", "area": "四国", "voltage": "高圧", "saleType": "完成渡し", "viewersTotal": 3,
                "gs": {"now": "完工済み"}, "land": {"zoning": "区域外"}}]
              + [{"id": f"HV-{i}", "name": "Z", "area": "九州", "voltage": "高圧", "saleType": "権利渡し", "viewersTotal": i,
-                 "gs": {"now": "負担金 支払済"}, "land": {"zoning": "調整区域", "bldg": "30m未満"}} for i in range(2, 8)])
+                 "gs": {"now": "工事負担金 支払済"}, "land": {"zoning": "調整区域", "bldg": "30m未満"}} for i in range(2, 8)])
     s = M.cards_summary(cards)
     txt = M.cards_text(s)
     ok("HV-" not in txt and "蓄電所" not in txt and "Y町" not in txt, "控えに案件の番号・名前・市区町村が入っている")
@@ -54,6 +60,46 @@ def rules():
     ok(pst["area_size"]["rows"] == ["九州", M.OTHER], "管内×規模の小さい行が「その他」にまとまらない")
     html = M.section_size_cross(pst, True)
     ok("四国" not in html, "まとめた区分の名前が頁に出ている")
+
+
+JA_CHARS = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")   # かな・漢字（英語の頁の段に残っていれば、英語の名前の無い区分がある）
+
+
+def _bars(html):
+    """段の横棒の [(札, 件数)]（頁に出る順）。"""
+    return [(a, int(b)) for a, b in re.findall(r'<span class="md-bar-l">([^<]*)</span>.*?<span class="md-bar-v">(\d+)', html, re.S)]
+
+
+def stage_rules():
+    """電力の手続きの段の名前（2026-12-11）。段の名前の全部に英語の名前があるか・段が手続きの進んだ順に並ぶか・
+    英語の名前の無い段が来ても、英語の頁は日本語の字を出さずに「Other」に入れて数を落とさず、注と生成の記録に出すか
+    （日本語の頁はその名前のまま出す）。名前の無い段は作り物（「試しの段」）で見る。"""
+    ok(bool(M.STAGE_ORDER) and len(set(M.STAGE_ORDER)) == len(M.STAGE_ORDER) and set(M.STAGE_ORDER) == set(M.STAGE_EN),
+       "段の並びの表と、段の英語の名前の表が合わない")
+    for k in list(M.STAGE_ORDER) + [M.OTHER, M.NONE_STAGE]:
+        e = M.en(k)
+        ok(bool(e.strip()) and e != k and not JA_CHARS.search(e), f"段「{k}」に英語の名前が無い")
+    known = {k: 6 + i for i, k in enumerate(M.STAGE_ORDER)}           # どの段も MIN_GROUP 以上（まとめられない）
+    cs = {"n": sum(known.values()) + 2 + 9, "asOf": "2026-12-11", "stage": {**known, M.OTHER: 2, M.NONE_STAGE: 9}}
+    ok(not M.unnamed_stages(cs), "英語の名前のある段を、名前の無い段に数えている")
+    en_html, ja_html = M.section_grid_stage(cs, False), M.section_grid_stage(cs, True)
+    ok(not JA_CHARS.search(en_html), "英語の頁の段に日本語の字が出ている")
+    ok([a for a, _ in _bars(en_html)] == [M.en(k) for k in M.STAGE_ORDER] + [M.en(M.OTHER), M.en(M.NONE_STAGE)],
+       "英語の頁の段が、手続きの進んだ順（その後に Other・段の表示なし）に並んでいない")
+    ok([a for a, _ in _bars(ja_html)] == list(M.STAGE_ORDER) + [M.OTHER, M.NONE_STAGE], "日本語の頁の段が、手続きの進んだ順に並んでいない")
+    ok(sum(v for _, v in _bars(en_html)) == cs["n"] == sum(v for _, v in _bars(ja_html)), "段の件数の合計がカードの件数と合わない")
+    ok("newly added" not in en_html, "名前の無い段が無いのに、英語の頁の注に断りが出ている")
+    new = {**cs, "n": cs["n"] + 40, "stage": {**cs["stage"], "試しの段": 40}}
+    ok(M.unnamed_stages(new) == ["試しの段"], "英語の名前の無い段を見つけられない")
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        en_html = M.section_grid_stage(new, False)
+    ok(not JA_CHARS.search(en_html), "英語の名前の無い段が、英語の頁に日本語の字のまま出ている")
+    bars = _bars(en_html)
+    ok(dict(bars).get(M.en(M.OTHER)) == 2 + 40 and sum(v for _, v in bars) == new["n"] and "newly added" in en_html,
+       "英語の名前の無い段の件数が「Other」に入っていない（件数が落ちている）か、注に断りが無い")
+    ok("試しの段" in err.getvalue(), "英語の名前の無い段を、生成の記録（stderr）に出していない")
+    ok(dict(_bars(M.section_grid_stage(new, True))).get("試しの段") == 40, "日本語の頁に、新しい段がその名前のまま出ていない")
 
 
 def median_rules():
@@ -127,9 +173,11 @@ def _t(cx):
 def main():
     live = "--live" in sys.argv
     rules()
+    stage_rules()
     median_rules()
     cs = M.load_cards()
     ok(cs is not None, f"控え {M.CARDS_JSON} が無い")
+    ok(not M.unnamed_stages(cs), f"控え {M.CARDS_JSON} に、英語の名前の無い段がある（market_data_more.py の STAGE_EN に足す）: " + "・".join(M.unnamed_stages(cs)))
     try:   # 置いてある控えそのもの（load_cards は読むときに落とすので、ファイルを直に見る）
         with open(os.path.join(ROOT, M.CARDS_JSON), encoding="utf-8") as f:
             raw_land = set(json.load(f).get("land") or {})
@@ -152,6 +200,9 @@ def main():
                 page = f.read()
             for part in (M.section_grid_stage(cs, lang == "ja"), M.section_land(cs, lang == "ja"), M.section_views(cs, lang == "ja")):
                 ok(part and part in page, f"{name}: カードの段が控えのとおりに入っていない（build_market_data.py を回し直す）")
+        # 英語の頁に足した段の全部（いまの控えと projects.json から作った物）に、日本語の字が残っていないか＝英語の名前の無い区分が無いか
+        left = sorted(set(re.findall(JA_CHARS.pattern + "+", M.sections(ps, today, cs, nd, "en"))))
+        ok(not left, "en/market-data.html: 足した段に日本語の字が残っている（market_data_more.py の EN・STAGE_EN に英語の名前を足す）: " + "・".join(left[:8]))
     # 管内ごとの連系までの月数の表の「計」が、今ある全体の段（回答書の工期）の数と合うか
     import build_market_data as B
     gs = B.stats(ps, today)
@@ -172,6 +223,8 @@ def main():
         for k in ("n", "stage", "land", "views", "viewsAll"):
             ok(cs and cs.get(k) == now[k], f"控えの {k} が公開のカードから数え直した数と合わない（--fetch-needs で焼き直す）")
         ok(len(cards) == len(ps), f"件数が合わない（projects.json {len(ps)}・カード {len(cards)}）")
+        new = sorted({(c.get("gs") or {}).get("now") or "" for c in cards} - set(M.STAGE_ORDER) - {""})
+        ok(not new, "公開のカードに、英語の名前の無い段がある（market_data_more.py の STAGE_EN に足す）: " + "・".join(new))
         miss = compare_ids(ps, cards)
         ok(not miss, "projects.json の項目が公開のカードと合わない: " + "・".join(f"{k} {v}件" for k, v in miss.items()))
     for m in bad:

@@ -45,21 +45,21 @@
     "label": "騒音のほか、災害・調整区域・保守・保険まで、立地のリスクを1頁にまとめました",
     "links": [
       {"href": "/guide-siting-risk", "text": "系統用蓄電池の立地リスクの全体ガイド — 騒音・災害・調整区域・保守・保険", "note": "2026年11月22日"},
-      {"href": "https://dealroom.scix.co.jp/?src=col-noise&pos=newer", "text": "蓄電所マーケットの売り案件は「建物まで100m以上」（事業用地の外周からいちばん近い建物までを地図で測った値）で絞り込めます", "note": "登録なし"}
+      {"href": "https://dealroom.scix.co.jp/?src=col-noise&pos=newer", "text": "蓄電所マーケットの売り案件は「こだわり」の「民家まで30m以上」（計画地の境界から30m以内に民家が無いと当社が確かめた参考の区分）で絞り込めます", "note": "登録なし"}
     ]
   },
   "en/column-noise.html": {
     "label": "Beyond noise — flood and other hazards, O&M and insurance — siting risk on one page:",
     "links": [
       {"href": "/en/guide-siting-risk", "text": "Noise, Hazard and Siting Risk for Grid-Scale Battery Storage in Japan", "note": "22 Nov 2026"},
-      {"href": "https://dealroom.scix.co.jp/en?src=col-noise-en&pos=newer", "text": "On Chikudensho Market, you can filter projects for sale by “Building 100 m+” (distance from the site boundary to the nearest building, measured on the map)", "note": "no sign-up"}
+      {"href": "https://dealroom.scix.co.jp/en?src=col-noise-en&pos=newer", "text": "On Chikudensho Market, you can filter projects for sale by “No houses within 30 m” under “More filters” (no homes within 30 m of the site boundary; a reference classification checked by us)", "note": "no sign-up"}
     ]
   },
   "zh-column-noise.html": {
     "label": "除噪声外，灾害、运维、保险等选址风险，已整理在一页",
     "links": [
       {"href": "/zh-guide-siting-risk", "text": "电网侧储能电站的噪声与选址风险 —— 灾害·运维·保险，一页看全", "note": "2026年11月22日"},
-      {"href": "https://dealroom.scix.co.jp/en?src=col-noise-zh&pos=newer", "text": "在蓄电所市场（英文页面）上，可以用“Building 100 m+”（从用地外缘到最近建筑物、在地图上量得的距离为100米以上）筛选在售项目", "note": "无需注册"}
+      {"href": "https://dealroom.scix.co.jp/en?src=col-noise-zh&pos=newer", "text": "在蓄电所市场（英文页面）上，可以用“More filters”中的“No houses within 30 m”（场地边界30米以内没有住宅；本公司核查的参考性分类）筛选在售项目", "note": "无需注册"}
     ]
   }
 }
