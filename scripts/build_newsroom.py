@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """報道資料室（/newsroom・/en/newsroom）を、配信済みのプレスリリースの一覧 scripts/data/newsroom/releases.json から作る。
 
-一覧の頁（/newsroom・/en/newsroom）の中身: 配信済みのプレスリリースの一覧（新しい順・配信の日・配信先・題・配信先の頁へのリンク・関係する自社の頁）、
+一覧の頁（/newsroom・/en/newsroom）の中身: メディアでの紹介（当社の発表をもとに媒体が書いた記事の 題・媒体の名前・日付・リンクだけ。行がある時だけ出す）、
+配信済みのプレスリリースの一覧（新しい順・配信の日・配信先・題・配信先の頁へのリンク・関係する自社の頁）、
 会社概要と代表の略歴（/company の字のまま）、使える素材（ロゴ・写真・図表の使い方＝/press・公開の CSV）、
 取材・問い合わせの窓口（/press と同じ）、蓄電所マーケットの案内。
 1本ごとの頁（/newsroom/<slug>・英語の本は /en/newsroom/<slug>）: 配信した本の全文（字のまま）・出典の書き方・関係する頁とデータ（CSV）・
@@ -41,6 +42,16 @@
     人が読んで載せない物ではないと確かめた言い回しだけ、
     body/<id>.json の "allow": [{"text": "本文の中の字", "why": "訳"}] に書いて通す（PR で人の目を通る）。
 
+■ 「メディアでの紹介」に記事を1行足す（当社の発表をもとに、媒体の記者・編集部が書いた記事）
+    python3 scripts/build_newsroom.py media-add --outlet "媒体の名前" --date 2026-12-10 \
+        --url https://…（記事の住所） --title "記事の題（記事の頁の字のまま）" --release <元になった当社の発表の id>
+  - 行は scripts/data/newsroom/media.json に持つ。頁に出すのは 題・媒体の名前・日付・記事へのリンク・元になった当社の発表へのリンク だけ
+    （記事の本文は写さない・要約しない）。行が1つも無ければ、段そのものを出さない。
+  - media-add は記事の住所を1回だけ読み、200 で、題と当社の名前がその頁に在り、元の発表の文がそのまま載った頁（転載）でないときだけ足す。
+    読めない頁は、保存した頁を --html で渡すか、自分の目で確かめてから --no-fetch。英語の記事は --lang en。
+  - 自社の頁と配信先（PR TIMES・ValuePress!）の頁は記事として受けない。題と媒体の名前は、プレスリリースの本文と同じ「載せない物」の検査を通す
+    （人が読んで載せない物ではないと確かめた言い回しだけ、その行の "allow": [{"text": …, "why": …}] に書いて通す）。
+
     python3 scripts/build_newsroom.py            # 一覧の頁2本・1本ごとの頁・sitemap の行（lastmod）を書く
     python3 scripts/build_newsroom.py --check    # 書かずに、頁・構造化データ・sitemap がデータとずれていないか・載せない物が無いかを見る（あれば 1）
 
@@ -55,6 +66,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -66,6 +78,11 @@ BODY_DIR = os.path.join(ROOT, "scripts", "data", "newsroom", "body")   # 1本ご
 PAGE_DIRS = ("newsroom", "en/newsroom")                                # 1本ごとの頁の置き場（この台本だけが書く）
 REC_KEYS = {"id", "date", "outlet", "url", "title", "page", "lang", "alt", "nopage"}   # nopage＝1本の頁にしない訳（一覧の行だけ）
 BODY_KEYS = {"id", "source", "published", "posted", "modified", "title", "subtitle", "blocks", "image", "market", "allow"}
+MEDIA = os.path.join(ROOT, "scripts", "data", "newsroom", "media.json")   # メディアでの紹介（当社の発表をもとに媒体が書いた記事の行）
+MEDIA_KEYS = {"id", "date", "outlet", "title", "url", "release", "lang", "allow"}   # release＝元になった当社の発表の id・allow は本文と同じ形
+MEDIA_OWN = ("サイエンスエックス", "ScienceX", "蓄電所マーケット")       # 記事の頁に在るはずの当社の名前（空白を詰めて見る）
+MEDIA_NOT = ("scix.co.jp", "prtimes.jp", "prtimes.com", "value-press.com")   # 記事として受けないホスト（自社・配信先＝発表そのものの頁）
+MEDIA_REPRINT = 0.3                                                    # 元の発表の文がこの割合以上そのまま載っている頁は、転載と見る
 IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".svg")
 MAX_CSV = 6                                                            # 1本の頁に並べる CSV の本数
 PARTS = os.path.join(ROOT, "scripts", "data", "guides", "_parts")   # 下の帯は柱の頁と同じ部品
@@ -114,6 +131,8 @@ L = {
         rel_h="プレスリリース", rel_lead="配信したものを、新しいものから並べています。題を押すと、全文の頁が開きます（配信先の ValuePress!・PR TIMES の頁へのリンクも残しています）。",
         read="{}で読む ↗", related="関係する頁を見る →", ja_only="", en_only="英語", list_name="サイエンスエックスのプレスリリース",
         none="まだありません。",
+        med_h="メディアでの紹介", med_lead="当社の発表をもとに、媒体が書いた記事です。題を押すと、媒体の頁が開きます。",
+        med_read="記事を読む ↗", med_src="元になった当社の発表を見る →", med_lang={"ja": "", "en": "英語の記事"},
         co_h="会社概要", co_more=("会社案内を見る →", "/company"),
         co_rows=[
             ("商号", "サイエンスエックス株式会社（Science X Inc.）"),
@@ -174,6 +193,9 @@ L = {
         rel_h="Press releases", rel_lead="Releases we have distributed, newest first. Our press releases are in Japanese; each title opens the full text on this site, and the link to the distribution service's page (ValuePress! or PR TIMES) stays in each row.",
         read="Read on {} (Japanese) ↗", read_en="Read on {} ↗", related="Related page →", ja_only="In Japanese", en_only="",
         none="None yet.",
+        med_h="In the media", med_lead="Articles that media outlets wrote from our releases. Each title opens the article on the outlet's site.",
+        med_read="Read the article ↗", med_src="The ScienceX release behind this article (Japanese) →",
+        med_src_en="The ScienceX release behind this article →", med_lang={"ja": "Japanese article", "en": ""},
         list_name="Press releases from ScienceX",
         co_h="Company facts", co_more=("See the company page →", "/en/company"),
         co_rows=[
@@ -278,6 +300,19 @@ def load() -> dict:
 def save(d: dict) -> None:
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def load_media() -> dict:
+    """メディアでの紹介の行（ファイルが無ければ空）。"""
+    if not os.path.isfile(MEDIA):
+        return {"items": []}
+    return json.load(open(MEDIA, encoding="utf-8"))
+
+
+def save_media(m: dict) -> None:
+    with open(MEDIA, "w", encoding="utf-8") as f:
+        json.dump(m, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
 
@@ -513,6 +548,94 @@ def body_file_problems(d: dict) -> list:
     return out
 
 
+# ---------------------------------------------------------------- 点検（メディアでの紹介）
+
+def media_text_problems(x: dict) -> list:
+    """記事の行に出す字（題・媒体の名前）に、載せない物が入っていないか。プレスリリースの題と同じ語＋本文と同じ検査（allow も本文と同じ形）。"""
+    body = {"title": x.get("title", ""), "subtitle": x.get("outlet", ""), "blocks": []}
+    if x.get("allow"):
+        body["allow"] = x["allow"]
+    out = [f"載せない物: {why}" for why in NP.body_problems(body)]
+    text = body["title"] + "\n" + body["subtitle"]
+    for a in x.get("allow") or []:
+        text = text.replace(a.get("text") or "\0", " ")
+    m = NG.search(text)
+    if m:
+        out.append(f"書かない語「{m.group(0)}」")
+    return out
+
+
+def media_problems(m: dict, d: dict, today: str | None = None) -> list:
+    """メディアでの紹介の行の点検: 形・日付・記事の住所（外の媒体の頁だけ）・元になった当社の発表・載せない物。"""
+    today = today or today_jst()
+    out = []
+    by_id = {r.get("id"): r for r in d.get("releases", [])}
+    ids, urls = set(), set()
+    for x in m.get("items", []):
+        mid = x.get("id", "")
+        if set(x) - MEDIA_KEYS:
+            out.append(f"media {mid}: 持たない欄がある: {sorted(set(x) - MEDIA_KEYS)}")
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d-[a-z0-9-]+", mid):
+            out.append(f"media: id の形が違う: {mid!r}")
+        if mid in ids:
+            out.append(f"media: id が重なる: {mid}")
+        ids.add(mid)
+        if x.get("lang", "ja") not in ("ja", "en"):
+            out.append(f"media {mid}: lang は ja か en")
+        date = x.get("date", "")
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", date):
+            out.append(f"media {mid}: date の形が違う")
+        elif date > today:
+            out.append(f"media {mid}: 記事の日 {date} が今日より先")
+        url = x.get("url", "")
+        host = urllib.parse.urlsplit(url).netloc.lower()
+        if not url.startswith("https://") or not host or re.search(r"[\s\"'<>]", url):
+            out.append(f"media {mid}: url は https の住所: {url[:80]}")
+        elif any(host == h or host.endswith("." + h) for h in MEDIA_NOT):
+            out.append(f"media {mid}: url は外の媒体の記事だけ（自社の頁・配信先の頁は載せない）: {url[:80]}")
+        if url in urls:
+            out.append(f"media {mid}: url が重なる: {url[:80]}")
+        urls.add(url)
+        for k in ("outlet", "title"):
+            if not str(x.get(k) or "").strip():
+                out.append(f"media {mid}: {k} が要る")
+        rel = by_id.get(x.get("release"))
+        if not rel:
+            out.append(f"media {mid}: release は、一覧（releases.json）に在る当社の発表の id: {x.get('release')!r}")
+        elif re.fullmatch(r"\d{4}-\d\d-\d\d", date) and date < rel.get("date", ""):
+            out.append(f"media {mid}: 記事の日が、元になった発表の配信の日 {rel.get('date')} より前")
+        out += [f"media {mid}: {why}" for why in media_text_problems(x)]
+    return out
+
+
+def reprint_share(page_text: str, body: dict | None) -> float:
+    """記事の頁に、元になった発表の文がそのまま載っている割合（転載＝配信先の提携先に同じ文が載っただけの頁を見分ける）。
+    発表の本文を持っていない・文が少ない時は 0（見分けられない）。"""
+    if not body:
+        return 0.0
+    raw = "\n".join(NP.block_text(b) for b in body.get("blocks", []))
+    sents = [t for t in (squash(x) for x in re.split(r"。|\.\s|\n", raw)) if len(t) >= 20]
+    if len(sents) < 3:
+        return 0.0
+    page = squash(page_text)
+    return sum(1 for t in sents if t in page) / len(sents)
+
+
+def article_ok(url: str, title: str, body: dict | None, html_file: str = "") -> str:
+    """記事の頁を1回だけ読み、載せてよいかを見る（だめなら訳・よければ ""）: 200・題が頁に在る・当社の名前が頁に在る・元の発表の転載でない。"""
+    why, page = read_outlet(url, html_file)
+    if why:
+        return why
+    flat = squash(page)
+    if squash(title) not in flat:
+        return "題が記事の頁に無い（記事の頁の字のまま渡す。UTF-8 でない頁は、保存し直した頁を --html で）"
+    if not any(squash(n) in flat for n in MEDIA_OWN):
+        return "記事の頁に当社の名前が無い（載せるのは、当社の発表をもとにした記事だけ）"
+    if reprint_share(page, body) >= MEDIA_REPRINT:
+        return "元になった発表の文が、そのまま載っている頁（転載は載せない）"
+    return ""
+
+
 # ---------------------------------------------------------------- 頁を作る
 
 def jsonld(o) -> str:
@@ -546,11 +669,49 @@ def entries(d: dict) -> list:
     return [r for _i, r in rows]
 
 
-def render(d: dict, lg: str) -> str:
+def media_entries(m: dict) -> list:
+    """メディアでの紹介の並び（新しい日付から。同じ日はデータの後ろの物から）。"""
+    rows = list(enumerate(m.get("items", [])))
+    rows.sort(key=lambda t: (t[1]["date"], t[0]), reverse=True)
+    return [x for _i, x in rows]
+
+
+def media_html(m: dict, d: dict, lg: str) -> str:
+    """「メディアでの紹介」の段（行が無ければ ""）。出すのは 題・媒体の名前・日付・記事へのリンク・元になった当社の発表へのリンク だけ
+    （記事の本文は持たない）。題と媒体の名前は記事の言葉のまま、見出しと添え書きだけその頁の言葉。"""
+    rows = media_entries(m)
+    if not rows:
+        return ""
+    c = L[lg]
+    e = lambda s: html.escape(s, quote=True)  # noqa: E731
+    by_id = {r["id"]: r for r in d.get("releases", [])}
+    lis = []
+    for x in rows:
+        xl = "en" if x.get("lang") == "en" else "ja"
+        tag = c["med_lang"][xl]
+        lang_tag = f'<span class="nr-lang">{e(tag)}</span>' if tag else ""
+        rel = by_id[x["release"]]
+        src = NP.page_path(rel) if has_page(rel) else f'{PATHS[lg]}#{rel["id"]}'   # 1本の頁の無い発表は、一覧のその行へ
+        src_text = c["med_src"] if lang_of(rel) == "ja" else c.get("med_src_en", c["med_src"])
+        lis.append(
+            f'  <li id="media-{e(x["id"])}">\n'
+            f'    <div class="nr-meta"><time datetime="{x["date"]}">{e(disp_date(x["date"], lg))}</time><span class="nr-kind">{e(x["outlet"])}</span>{lang_tag}</div>\n'
+            f'    <a class="nr-t" href="{e(x["url"])}" rel="noopener" lang="{xl}">{e(x["title"])}</a>\n'
+            f'    <p class="nr-links"><a href="{e(x["url"])}" rel="noopener">{e(c["med_read"])}</a>'
+            f'<a href="{e(src)}">{e(src_text)}</a></p>\n'
+            f"  </li>")
+    return (f'<section class="md" id="media"><div class="container md-body">\n'
+            f'<h2 class="md-h">{e(c["med_h"])}</h2>\n'
+            f'<p class="md-lead">{e(c["med_lead"])}</p>\n'
+            f'<ul class="nr-list">\n' + "\n".join(lis) + "\n</ul>\n</div></section>\n")
+
+
+def render(d: dict, lg: str, media: dict | None = None) -> str:
     c = L[lg]
     e = lambda s: html.escape(s, quote=True)  # noqa: E731
     url = BASE + PATHS[lg]
     rows = entries(d)
+    med = media_html(load_media() if media is None else media, d, lg)
     org = {"@type": "Organization", "@id": ORG_ID, "name": "ScienceX",
            "alternateName": ["サイエンスエックス", "サイエンスエックス株式会社", "Science X Inc.", "Science X"],
            "url": BASE + "/", "logo": {"@type": "ImageObject", "url": BASE + "/img/logo-navy.png"},
@@ -600,7 +761,7 @@ def render(d: dict, lg: str) -> str:
         data_html += f'<li><a href="{page}">{e(name)}</a><ul class="nr-sub">' + "".join(
             f'<li><a href="{p}" download>{e(t)}（CSV）</a></li>' if lg == "ja" else f'<li><a href="{p}" download>{e(t)} (CSV)</a></li>'
             for p, t in csvs) + "</ul></li>\n"
-    toc = "".join(f'<li><a href="#{a}">{e(t)}</a></li>' for a, t in c["toc"])
+    toc = "".join(f'<li><a href="#{a}">{e(t)}</a></li>' for a, t in ([("media", c["med_h"])] if med else []) + c["toc"])
     cts = "".join(f"<li>{t}</li>" for t in c["ct_items"])
     footer = open(os.path.join(PARTS, f"footer.{lg}.part"), encoding="utf-8").read().rstrip("\n")
     alts = (f'<link rel="alternate" hreflang="ja" href="{BASE}{PATHS["ja"]}">\n'
@@ -656,7 +817,7 @@ def render(d: dict, lg: str) -> str:
   <p>{e(c['lead'])}</p>
   <ul class="nr-toc">{toc}</ul>
 </div></section>
-<section class="md" id="releases"><div class="container md-body">
+{med}<section class="md" id="releases"><div class="container md-body">
 <h2 class="md-h">{e(c['rel_h'])}</h2>
 <p class="md-lead">{e(c['rel_lead'])}</p>
 <ul class="nr-list">
@@ -884,7 +1045,7 @@ def stale_pages(want: dict) -> list:
 
 def build(check: bool) -> int:
     d = load()
-    bad = problems(d)
+    bad = problems(d) + media_problems(load_media(), d)
     for b in bad:
         print("決まりに触れる:", b)
     if bad:
@@ -1002,7 +1163,7 @@ def cmd_add(a) -> int:
     if a.market and not a.market.startswith(MARKET_HOSTS[0] + "/"):
         raise SystemExit("--market は蓄電所マーケットの住所")
     d["releases"].append(rec)
-    bad = problems(d)
+    bad = problems(d) + media_problems(load_media(), d)
     if bad:
         for b in bad:
             print("決まりに触れる:", b)
@@ -1073,6 +1234,49 @@ def cmd_body(a) -> int:
     return rc or (1 if failed else 0)
 
 
+def media_id(date: str, url: str, taken=()) -> str:
+    """記事の行の id（記事の日・媒体のホストの名前・住所の末尾から。例 2026-12-10-nikkeibp-06276）。重なれば -2・-3… を付ける。"""
+    u = urllib.parse.urlsplit(url)
+    labels = [x for x in u.netloc.lower().split(".") if x not in ("www", "co", "ne", "or", "ac", "go", "com", "net", "org", "jp", "info", "biz")]
+    name = re.sub(r"[^a-z0-9]+", "-", labels[-1] if labels else "").strip("-") or "media"
+    m = re.search(r"[a-z0-9]{1,12}", u.path.rstrip("/").split("/")[-1].lower().replace(".html", ""))
+    base = f"{date}-{name}" + (f"-{m.group(0)}" if m else "")
+    out, n = base, 1
+    while out in taken:
+        n += 1
+        out = f"{base}-{n}"
+    return out
+
+
+def cmd_media_add(a) -> int:
+    """「メディアでの紹介」に記事を1行足す（記事の頁を1回読んで、題・当社の名前・転載でないことを確かめてから）。"""
+    d, m = load(), load_media()
+    m.setdefault("items", [])
+    url = a.url.strip()
+    if any(x.get("url") == url for x in m["items"]):
+        raise SystemExit(f"もう載っている: {url}")
+    rec = {"id": media_id(a.date, url, {x.get("id") for x in m["items"]}), "date": a.date, "outlet": a.outlet.strip(),
+           "title": a.title.strip(), "url": url, "release": a.release}
+    if a.lang == "en":
+        rec["lang"] = "en"
+    m["items"].append(rec)
+    bad = media_problems(m, d)
+    if bad:
+        for b in bad:
+            print("決まりに触れる:", b)
+        return 1
+    if not a.no_fetch or a.html:
+        why = article_ok(url, rec["title"], load_body(a.release), a.html or "")
+        if why:
+            print("足さない:", why)
+            return 1
+    save_media(m)
+    d["modified"] = today_jst()
+    save(d)
+    print("足した（メディアでの紹介）:", rec["id"], "／", rec["outlet"], "／", rec["title"])
+    return build(check=False)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
@@ -1097,9 +1301,20 @@ def main() -> int:
     p.add_argument("--image", help="本文が指す自社の頁の図（--id と使う）")
     p.add_argument("--market", help="話題に合う蓄電所マーケットの入口（--id と使う）")
     p.add_argument("--sleep", type=float, default=2.0, help="配信先を続けて読むときの間（秒）")
+    p = sub.add_parser("media-add", help="「メディアでの紹介」に、当社の発表をもとに媒体が書いた記事を1行足す")
+    p.add_argument("--outlet", required=True, help="媒体の名前（頁に出す字。記事の頁に出ている媒体の名前のまま）")
+    p.add_argument("--url", required=True, help="記事の住所（https）")
+    p.add_argument("--title", required=True, help="記事の題（記事の頁の字のまま）")
+    p.add_argument("--date", required=True, help="記事の日 YYYY-MM-DD")
+    p.add_argument("--release", required=True, help="元になった当社の発表の id（releases.json の id）")
+    p.add_argument("--lang", choices=["ja", "en"], default="ja", help="記事の言葉")
+    p.add_argument("--no-fetch", action="store_true", help="記事の頁を読まずに足す（当社の発表をもとにした記事で、転載でないと目で確かめたときだけ）")
+    p.add_argument("--html", help="保存してある記事の頁（読む代わりに渡す）")
     a = ap.parse_args()
     if a.cmd == "add":
         return cmd_add(a)
+    if a.cmd == "media-add":
+        return cmd_media_add(a)
     if a.cmd == "body":
         if (a.html or a.image or a.market) and not a.id:
             raise SystemExit("--html・--image・--market は --id と使う")
