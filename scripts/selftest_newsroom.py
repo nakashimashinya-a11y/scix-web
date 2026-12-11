@@ -11,6 +11,8 @@
      mainEntityOfPage・image は図を決めた本だけ）・出典の書き方・配信先の頁・蓄電所マーケットの入口（?src=newsroom）が入るか。
   4. 本物（リポジトリの今の中身）: 決まりに触れていないか・頁と sitemap がデータとずれていないか・本文を持つ本は頁と sitemap の行と一覧からのリンクがあり、
      頁にしない本は一覧の題が配信先へ向くか・頁に配信先の画像や計測の印が残っていないか。
+  5. メディアでの紹介（2026-12-11）: 行の点検（形・記事の住所は外の媒体だけ・元になった発表・題と媒体の名前に載せない物が無い）・
+     転載の見分け・記事の頁の確かめ・段の字（行の数・記事へのリンクと元の発表へのリンク・行が無ければ段を出さない）。本物の行と頁も同じに見る。
 使い方: python3 scripts/selftest_newsroom.py   （合わなければ 1）
 """
 from __future__ import annotations
@@ -240,12 +242,142 @@ def t_hosts():
     ok(any("配信先" in x for x in hit), f"本文に残った新しいホストの中のリンクも止める {hit}")
 
 
+def t_media():
+    """「メディアでの紹介」の段（当社の発表をもとに媒体が書いた記事の行。scripts/data/newsroom/media.json）。"""
+    import html as H
+    import tempfile
+    T = "2026-12-31"
+    a = rec()                                                             # 1本の頁がある発表（下で has_page を差し替える）
+    nop = rec(id="2026-12-05-valuepress-385099", date="2026-12-05", outlet="valuepress", url="https://www.value-press.com/pressrelease/385099", title="頁の無い発表")
+    en = rec(id="2026-12-06-prtimes-000000031-000195288", date="2026-12-06", url="https://prtimes.jp/main/html/rd/p/000000031.000195288.html",
+             title="An English release", lang="en")
+    d = {"published": "2026-11-24", "modified": "2026-12-11", "releases": [a, nop, en]}
+    row = {"id": "2026-12-10-mihon-0001", "date": "2026-12-10", "outlet": "見本ビジネス plus（見本BP）", "title": "試しの記事の題、東京81％・中部96％",
+           "url": "https://news.mihon.example.jp/atcl/0001/", "release": a["id"]}
+
+    # 行の点検
+    ok(B.media_problems({"items": [row]}, d, today=T) == [], f"メディア: 通るはずの行が止まった {B.media_problems({'items': [row]}, d, today=T)}")
+    ok(B.media_problems({"items": []}, d, today=T) == [] and B.media_problems({}, d, today=T) == [], "メディア: 行が無くてもよい")
+    stop = {
+        "id の形": dict(row, id="Mihon_1"), "今日より先の日": dict(row, date="2027-01-01"), "元の発表より前の日": dict(row, date="2026-12-03"),
+        "http の住所": dict(row, url="http://news.mihon.example.jp/a"), "住所でない字": dict(row, url="https://news.mihon.example.jp/a b"),
+        "自社の頁": dict(row, url="https://www.scix.co.jp/newsroom/2026-12-04-prtimes-23"),
+        "蓄電所マーケットの頁": dict(row, url="https://dealroom.scix.co.jp/"),
+        "配信先の頁（PR TIMES）": dict(row, url="https://prtimes.jp/main/html/rd/p/000000023.000195288.html"),
+        "配信先の頁（PR TIMES の新しいホスト）": dict(row, url="https://prtimes.com/main/html/rd/p/000000023.000195288.html"),
+        "配信先の頁（ValuePress!）": dict(row, url="https://www.value-press.com/pressrelease/385012"),
+        "一覧に無い発表": dict(row, release="2026-12-04-prtimes-000000099-000195288"), "元の発表が無い": {k: v for k, v in row.items() if k != "release"},
+        "題が無い": dict(row, title=" "), "媒体の名前が無い": dict(row, outlet=""), "持たない欄（記事の要約）": dict(row, summary="記事の要約"),
+        "言葉": dict(row, lang="zh"),
+        "題に手数料": dict(row, title="蓄電所の売買、手数料は3%"), "題に額": dict(row, title="蓄電所、1件あたり3億円で売買"),
+        "題に会社の名前": dict(row, title="株式会社見本が蓄電所を売却"), "題に人の名前": dict(row, title="見本さんに聞く蓄電所の買い方"),
+        "題に案件の番号": dict(row, title="HV-000 が販売中"), "題に市区町村": dict(row, title="見本県見本市の蓄電所が売りに"),
+        "題に比べの語": dict(row, title="日本最大の蓄電所の売買サイト"), "題に実績": dict(row, title="蓄電所の成約が12件に"),
+    }
+    for name, x in stop.items():
+        ok(B.media_problems({"items": [x]}, d, today=T), f"メディア: 止まるはずの行が通った（{name}）")
+    ok(any("url が重なる" in w for w in B.media_problems({"items": [row, dict(row, id="2026-12-10-mihon-0002")]}, d, today=T)), "メディア: 同じ記事は1回だけ")
+    ok(any("id が重なる" in w for w in B.media_problems({"items": [row, dict(row, url=row["url"] + "?p=2")]}, d, today=T)), "メディア: id は重ならない")
+    x = dict(row, title="蓄電所の「相場」の頁を公開")
+    ok(B.media_problems({"items": [x]}, d, today=T), "メディア: allow が無ければ止まる")
+    x["allow"] = [{"text": "「相場」の頁", "why": "機能の呼び名（数字は無い）"}]
+    ok(B.media_problems({"items": [x]}, d, today=T) == [], f"メディア: 人が確かめた言い回しは通る {B.media_problems({'items': [x]}, d, today=T)}")
+    x["allow"] = [{"text": "「相場」の頁"}]
+    ok(B.media_problems({"items": [x]}, d, today=T), "メディア: allow には訳が要る")
+
+    # 行の id
+    ok(B.media_id("2026-12-10", "https://project.mihon.co.jp/ms/atcl/19/news/00001/06276/") == "2026-12-10-mihon-06276", "メディア: id（ホストの名前と住所の末尾）")
+    ok(B.media_id("2026-12-01", "https://www.mihon-business.jp/news/77219301-ddc2-4ba5", {"2026-12-01-mihon-business-77219301"}) == "2026-12-01-mihon-business-77219301-2",
+       "メディア: id が重なれば番号を足す")
+
+    # 転載の見分けと、記事の頁の確かめ（保存した頁を渡す＝ネットには出ない）
+    body = {"blocks": [{"t": "p", "runs": ["これは発表の一つ目の文で、二十字を超える長さがあります。これは発表の二つ目の文で、同じく二十字を超えています。"]},
+                       {"t": "h", "runs": ["【見出し】"]},
+                       {"t": "p", "runs": ["三つ目の文も、発表の字のまま二十字を超える長さで書いてあります。", {"href": "/x", "text": "短い字"}]}]}
+    head = f"<html><body><h1>{row['title']}</h1>"
+    reprint = head + ("<p>サイエンスエックス株式会社は発表しました。これは発表の一つ目の文で、二十字を超える長さがあります。これは発表の二つ目の文で、<br>"
+                      "同じく二十字を超えています。</p><p>三つ目の文も、発表の字のまま二十字を超える長さで書いてあります。</p></body></html>")
+    article = head + "<p>サイエンスエックス（東京都中央区）は、数字を公表した。記者が自分の言葉で書いた文で、発表の文とは違う。</p></body></html>"
+    ok(B.reprint_share(reprint, body) >= B.MEDIA_REPRINT and B.reprint_share(article, body) == 0, "メディア: 発表の文がそのまま載った頁は転載と見る")
+    ok(B.reprint_share(reprint, None) == 0 and B.reprint_share(reprint, {"blocks": [{"t": "p", "runs": ["短い。"]}]}) == 0, "メディア: 発表の本文が無い・短い時は見分けない")
+    with tempfile.TemporaryDirectory() as td:
+        def put(name, text):
+            f = os.path.join(td, name)
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            return f
+        ok(B.article_ok(row["url"], row["title"], body, put("a.html", article)) == "", "メディア: 題と当社の名前が在る記事は通る")
+        ok("題" in B.article_ok(row["url"], "頁に無い題", body, put("a.html", article)), "メディア: 題が頁に無ければ足さない")
+        ok("当社の名前" in B.article_ok(row["url"], row["title"], body, put("b.html", head + "<p>当社の名前が出てこない記事。</p></body></html>")),
+           "メディア: 当社の名前が頁に無ければ足さない")
+        ok("転載" in B.article_ok(row["url"], row["title"], body, put("c.html", reprint)), "メディア: 転載は足さない")
+        ok(B.article_ok(row["url"], row["title"], body, os.path.join(td, "none.html")) != "", "メディア: 読めない頁は足さない")
+
+    # 段の字（作り物の行）
+    rows = [row,
+            dict(row, id="2026-12-06-mihon-0002", date="2026-12-06", url="https://news.mihon.example.jp/atcl/0002/", title='頁の無い発表の記事 A&B <試し> "引用"', release=nop["id"]),
+            dict(row, id="2026-12-12-mihon-0003", date="2026-12-12", url="https://en.mihon.example.com/news/0003", title="An article in English", release=en["id"], lang="en")]
+    ok(B.media_problems({"items": rows}, d, today=T) == [], f"メディア: 作り物の3行 {B.media_problems({'items': rows}, d, today=T)}")
+    keep = B.has_page
+    B.has_page = lambda r: r["id"] in (a["id"], en["id"])
+    try:
+        ja, e2 = B.render(d, "ja", media={"items": rows}), B.render(d, "en", media={"items": rows})
+        none = B.render(d, "ja", media={"items": []})
+    finally:
+        B.has_page = keep
+    sec = lambda t: t.split('<section class="md" id="media">', 1)[1].split("</section>", 1)[0]   # noqa: E731
+    ok('id="media"' not in none and "#media" not in none and "メディアでの紹介" not in none, "メディア: 行が無ければ段も目次の札も出さない")
+    for text, h2, chip in ((ja, "メディアでの紹介", "メディアでの紹介"), (e2, "In the media", "In the media")):
+        ok(text.count('<section class="md" id="media">') == 1 and text.index('id="media"') < text.index('id="releases"'), "メディア: 段は1つ・プレスリリースの一覧の前")
+        ok(f'<h2 class="md-h">{h2}</h2>' in sec(text) and f'<li><a href="#media">{chip}</a></li><li><a href="#releases">' in text, "メディア: 見出しと目次の札")
+        ok(sec(text).count('<li id="media-') == 3 and len(re.findall(r'href="', sec(text))) == 9, "メディア: 行の数・リンクは行ごとに3つ（題・記事・元の発表）")
+        ids = re.findall(r'<li id="media-([^"]+)"', sec(text))
+        ok(ids == ["2026-12-12-mihon-0003", "2026-12-10-mihon-0001", "2026-12-06-mihon-0002"], f"メディア: 新しい日付から {ids}")
+        ok(f'<a class="nr-t" href="{row["url"]}" rel="noopener" lang="ja">{row["title"]}</a>' in sec(text), "メディア: 題は記事の題のまま・記事へのリンクは外へ（rel=noopener）")
+        ok(len(re.findall(r'href="https://[^"]+" rel="noopener"', sec(text))) == 6 and 'target="' not in sec(text), "メディア: 外へのリンクの作法（rel=noopener）")
+        ok('頁の無い発表の記事 A&amp;B &lt;試し&gt; &quot;引用&quot;</a>' in sec(text) and "<試し>" not in text, "メディア: 題の字はそのまま出さずに escape する")
+        ok('"numberOfItems": 3' in text and "mihon.example" not in text.split("</head>", 1)[0], "メディア: 構造化データ（発表の一覧）は変えない")
+    ok('<a href="/newsroom/2026-12-04-prtimes-23">元になった当社の発表を見る →</a>' in sec(ja) and f'<a href="/newsroom#{nop["id"]}">元になった当社の発表を見る →</a>' in sec(ja),
+       "メディア: 元の発表へのリンク（1本の頁・頁の無い発表は一覧の行）")
+    ok('<span class="nr-lang">英語の記事</span>' in sec(ja) and sec(ja).count('class="nr-lang"') == 1 and "記事を読む ↗" in sec(ja), "メディア: 日本語の頁の添え書き")
+    ok(sec(e2).count('<span class="nr-lang">Japanese article</span>') == 2 and "Read the article ↗" in sec(e2) and row["outlet"] in sec(e2), "メディア: 英語の頁は媒体の名前と題が原文のまま・添え書きだけ英語")
+    ok('<a href="/newsroom/2026-12-04-prtimes-23">Our release behind this article (Japanese) →</a>' in sec(e2)
+       and '<a href="/en/newsroom/2026-12-06-prtimes-31">Our release behind this article →</a>' in sec(e2)
+       and f'<a href="/en/newsroom#{nop["id"]}">' in sec(e2), "メディア: 英語の頁の、元の発表へのリンク")
+
+    # 本物（リポジトリの今の行と頁）
+    d, m = B.load(), B.load_media()
+    items = m.get("items", [])
+    probs = B.media_problems(m, d)
+    ok(probs == [], f"本物のメディアの行: 決まりに触れる {probs[:3]}")
+    by_id = {r["id"]: r for r in d["releases"]}
+    for lg in ("ja", "en"):
+        text = open(os.path.join(ROOT, B.FILES[lg]), encoding="utf-8").read()
+        ok(text.count('<li id="media-') == len(items) and text.count('<section class="md" id="media">') == (1 if items else 0), f"本物のメディアの段（{lg}）: 行の数がデータと違う")
+        if not items or probs:
+            continue
+        part = sec(text)
+        ok(len(re.findall(r'href="', part)) == 3 * len(items), f"本物のメディアの段（{lg}）: リンクは行ごとに3つだけ")
+        for x in items:
+            u = H.escape(x["url"], quote=True)
+            ok(f'<a class="nr-t" href="{u}" rel="noopener" lang="{x.get("lang", "ja")}">{H.escape(x["title"], quote=True)}</a>' in part, f"本物のメディアの段（{lg}）: 題と記事へのリンク {x['id']}")
+            rel = by_id[x["release"]]
+            src = NP.page_path(rel) if B.has_page(rel) else f"{B.PATHS[lg]}#{rel['id']}"
+            ok(f'<a href="{src}">' in part, f"本物のメディアの段（{lg}）: 元の発表へのリンク {x['id']}")
+        seen = H.unescape(re.sub(r"<[^>]+>", " ", part))
+        for al in [al for x in items for al in x.get("allow", [])]:
+            seen = seen.replace(al["text"], " ")
+        hit = NP.body_problems({"title": seen, "subtitle": "", "blocks": []}) + ([B.NG.search(seen).group(0)] if B.NG.search(seen) else [])
+        ok(hit == [], f"本物のメディアの段（{lg}）: 載せない物 {hit}")
+    return len(items)
+
+
 def t_real():
     d = B.load()
-    probs = B.problems(d)
+    probs = B.problems(d) + B.media_problems(B.load_media(), d)
     ok(probs == [], f"本物: 決まりに触れる {probs[:3]}")
     if probs:
-        return
+        return 0
     want = B.targets(d)
     for path, text in want.items():
         cur = open(path, encoding="utf-8").read() if os.path.isfile(path) else None
@@ -280,10 +412,11 @@ def main():
     t_rules()
     t_page()
     t_hosts()
+    nm = t_media()
     n = t_real()
     for b in bad:
         print("NG:", b)
-    print(f"selftest_newsroom: {'NG ' + str(len(bad)) + ' 件' if bad else 'OK'}（本物の頁 {n} 本）")
+    print(f"selftest_newsroom: {'NG ' + str(len(bad)) + ' 件' if bad else 'OK'}（本物の頁 {n} 本・メディアでの紹介 {nm} 行）")
     return 1 if bad else 0
 
 

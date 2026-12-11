@@ -1,0 +1,21 @@
+{
+  "_about": "報道資料室（/newsroom・/en/newsroom）の「メディアでの紹介」に並べる、当社の発表をもとに媒体の記者・編集部が書いた記事。scripts/build_newsroom.py が頁に描く（手で頁を直さない）。1本ごとに 記事の日・媒体の名前・記事の題（記事の頁の字のまま）・記事の住所・元になった当社の発表の id（releases.json の id）を持つ（英語の記事は lang: en）。記事の本文は持たない（写さない・要約しない）。足すのは build_newsroom.py media-add（記事の頁を1回読み、題と当社の名前が頁に在り、発表の転載でないことを確かめてから足す）。配信先（PR TIMES・ValuePress!）とその提携先に発表の文がそのまま載っただけの頁（転載）は入れない。",
+  "items": [
+    {
+      "id": "2026-12-01-kankyo-business-77219301",
+      "date": "2026-12-01",
+      "outlet": "環境ビジネスオンライン",
+      "title": "蓄電所、九州は平均13MW規模・関東は平均2.5MW　民間売買サイト公表",
+      "url": "https://www.kankyo-business.jp/news/77219301-ddc2-4ba5-9000-1ed3aef9558e",
+      "release": "2026-11-27-prtimes-000000003-000195288"
+    },
+    {
+      "id": "2026-12-10-nikkeibp-06276",
+      "date": "2026-12-10",
+      "outlet": "メガソーラービジネス plus（日経BP）",
+      "title": "需給調整市場の蓄電池枠、東京81％・中部96％が埋まる",
+      "url": "https://project.nikkeibp.co.jp/ms/atcl/19/news/00001/06276/",
+      "release": "2026-12-08-prtimes-000000025-000195288"
+    }
+  ]
+}
