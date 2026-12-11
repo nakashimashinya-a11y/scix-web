@@ -1,7 +1,7 @@
 {
   "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 を持つ（英語で配信した本は lang: en・同じ発表の別の言葉の本は alt・1本の頁にしない本は nopage に訳）。本文は body/<id>.json に持ち、1本ごとの頁（/newsroom/<slug>）になる（配信先の公開の頁から取り出した、配信した本の字のまま）。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない（本文に入っていた本は頁にしない）。",
   "published": "2026-11-24",
-  "modified": "2026-12-09",
+  "modified": "2026-12-11",
   "releases": [
     {
       "id": "2026-11-24-valuepress-385013",
@@ -253,6 +253,30 @@
       "url": "https://www.value-press.com/pressrelease/386068",
       "title": "蓄電所（系統用蓄電池）の市場ノート 見通しで、値段が大きく動いた所に理由を付け始めました　冬の電力需給にかかわる発電所の停止や電気の余裕も並べています",
       "page": "/research/flash"
+    },
+    {
+      "id": "2026-12-10-prtimes-000000036-000195288",
+      "date": "2026-12-10",
+      "outlet": "prtimes",
+      "url": "https://prtimes.jp/main/html/rd/p/000000036.000195288.html",
+      "title": "「蓄電所マーケット」に登録した方向けの道具を追加　全件のExcel出力・「相場」の頁・表示の切り替え",
+      "page": "https://dealroom.scix.co.jp/how"
+    },
+    {
+      "id": "2026-12-10-valuepress-386378",
+      "date": "2026-12-10",
+      "outlet": "valuepress",
+      "url": "https://www.value-press.com/pressrelease/386378",
+      "title": "系統用蓄電池（蓄電所）を買う人・売る人は何から読めばよいか　コラムを問いごとに読む順で並べた「読む順のガイド」を公開",
+      "page": "/guide-reading-buyers"
+    },
+    {
+      "id": "2026-12-10-prtimes-000000034-000195288",
+      "date": "2026-12-10",
+      "outlet": "prtimes",
+      "url": "https://prtimes.jp/main/html/rd/p/000000034.000195288.html",
+      "title": "蓄電所（系統用蓄電池）の受電盤と変圧器の新しい連載を公開　「権利渡し」の案件を買った人が自分で手配する設備、「その道を、5トンの変圧器は通れるか」など7本",
+      "page": "/column-cubicle-transformer"
     }
   ]
 }
