@@ -759,7 +759,7 @@ table.scix-tscroll{display:block!important;max-width:100%!important;overflow-x:a
   .kh.kh-slim:not(.x-top)::before{display:none!important}
 }
 /* テーマの帯: 1行・上に留める・はみ出す分は横に送る */
-.toc.kh-bar{position:sticky;top:64px;z-index:40;display:flex!important;flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto;scrollbar-width:none;
+.toc.kh-bar{position:sticky;top:64px;z-index:40;display:flex!important;flex-wrap:nowrap!important;gap:3px!important;overflow-x:auto;scrollbar-width:none;
   margin:18px 0 26px!important;padding:9px 8px!important;border-top-width:4px!important;box-shadow:0 6px 18px rgba(31,42,72,.12)!important}
 .toc.kh-bar::-webkit-scrollbar{display:none}
 .toc.kh-bar.stuck{border-top-left-radius:0!important;border-top-right-radius:0!important}
@@ -778,7 +778,7 @@ table.scix-tscroll{display:block!important;max-width:100%!important;overflow-x:a
 /* 帯の下に隠れないように、飛んだ先は帯の分だけ下げて止める */
 .kh-bar ~ :is(.cat-block,.kn-group),.kh-bar ~ .kh-paths .kh-path,.kh-bar ~ .kh-paths{scroll-margin-top:136px!important}
 /* 検索中は 新着・立場別 を隠して、当たった記事を帯のすぐ下に出す */
-html.kh-q :is(.kh-fresh,.kh-paths){display:none!important}
+html.kh-q :is(.kh-fresh,.kh-latest,.kh-paths){display:none!important}
 /* 頭から下ろした説明（書き手の札の前） */
 .kh-about{font-size:14px;line-height:1.9;color:var(--m-muted);margin:0 0 18px}
 .kh-about p + p{margin-top:6px}
@@ -788,4 +788,53 @@ html.kh-q :is(.kh-fresh,.kh-paths){display:none!important}
   .kh.kh-slim h1{font-size:22px!important}
   .kh.kh-slim .kh-tagline{font-size:14px!important}
   .kh.kh-slim .kh-meta{font-size:12px!important;margin-bottom:10px!important}
+}
+
+/* ---------- 19. ナレッジのハブの「新着」（2026-12-11）: いちばん新しい1本を大きな札、次の3本を小さな札、その前を新しい順の行で。
+   中身は scripts/gen_knowledge_jsonld.py が日英中に焼く（<!--S:knew--> <!--S:kall-->） */
+.kh-latest{margin:0 0 44px;scroll-margin-top:136px}
+.kh-latest .kl-h{font-size:20px;font-weight:900;color:var(--m-navy);margin:0 0 12px;line-height:1.4;letter-spacing:.02em}
+.kh-latest .kl-h3{font-family:var(--m-num);font-size:12.5px;font-weight:900;letter-spacing:.04em;color:var(--acc-2);margin:0 0 6px}
+.kl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:stretch;margin:0 0 26px}
+.kl a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--m-navy);background:#fff;border:1px solid var(--m-line);border-radius:16px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.kl a:hover{border-color:var(--acc);box-shadow:0 8px 22px rgba(31,42,72,.10);transform:translateY(-1px)}
+.kl-main{padding:22px 24px 20px;border-top:5px solid var(--acc)!important}
+.kl-main .kl-title{font-size:clamp(19px,1.75vw,23px);font-weight:900;line-height:1.5}
+.kl-main .kl-desc{font-size:14px;line-height:1.85;color:var(--m-muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.kl-main .kl-go{margin-top:auto;padding-top:4px;font-weight:900;font-size:14px;color:var(--acc-2)}
+.kl-subs{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+.kl-sub{padding:12px 16px;justify-content:center}
+.kl-sub .kl-title{font-size:14.5px;font-weight:800;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;line-height:1.5;color:var(--m-muted)}
+.kl-num{font-family:var(--m-num);font-weight:900;color:var(--acc-2)}
+.kl-cat{background:var(--acc-soft);color:var(--acc-2);border-radius:999px;padding:1px 9px;font-weight:700}
+.kl-meta time{font-family:var(--m-num)}
+.kl-main .kl-meta::before{content:"NEW";font-family:var(--m-num);font-size:11px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--acc);border-radius:6px;padding:1px 7px}
+.kl-col + .kl-col{margin-top:26px}
+.kh-pop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));column-gap:36px;border-top:1px solid var(--m-line)}
+.kh-pop li,.kh-pop li:last-child{border-top:0;border-bottom:1px solid var(--m-line)}
+.kh-rows{list-style:none;margin:0;padding:0}
+.kh-rows li{border-top:1px solid var(--m-line)}
+.kh-rows li:last-child{border-bottom:1px solid var(--m-line)}
+.kh-rows a{display:flex;align-items:baseline;gap:10px;padding:10px 2px;text-decoration:none;color:var(--m-navy);font-size:14px;line-height:1.6}
+.kh-rows a:hover .t{color:var(--acc-2)}
+.kh-rows time{flex:0 0 86px;font-family:var(--m-num);font-size:12.5px;color:var(--m-muted)}
+.kh-rows .n{flex:0 0 2em;font-family:var(--m-num);font-weight:900;font-size:12.5px;color:var(--acc-2)}
+.kh-rows .t{flex:1 1 auto;min-width:0;font-weight:600}
+.kh-rows .c{flex:0 0 auto;font-size:11.5px;color:var(--m-muted);white-space:nowrap}
+.kh-all li:nth-child(-n+4){display:none}
+.kh-all:not(.open) li:nth-child(n+11){display:none}
+.kh-all-more{display:block;width:100%;margin:10px 0 0;padding:10px 14px;font:inherit;font-size:13.5px;font-weight:800;color:var(--acc-2);background:#F6F7FB;border:1px solid var(--m-line);border-radius:999px;cursor:pointer}
+.kh-all-more:hover{border-color:var(--acc)}
+.toc.kh-bar a.toc-latest{background:#fff!important;border-color:var(--acc)!important;color:var(--acc-2)!important}
+.toc.kh-bar a.toc-latest::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:1px}
+.toc.kh-bar a.toc-latest.on{background:var(--acc-soft)!important}
+@media (max-width:768px){
+  .kl{grid-template-columns:1fr;gap:10px}
+  .kl-subs{grid-template-rows:none}
+  .kl-main{padding:18px 18px 16px}
+  .kl-main .kl-desc{-webkit-line-clamp:3}
+  .kh-rows time{flex-basis:78px;font-size:12px}
+  .kh-rows .n,.kh-rows .c{display:none}
+  .kh-pop .n{display:inline}
 }

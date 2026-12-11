@@ -16,6 +16,11 @@ stamped from the same cards, so a new column needs one edit (its card):
   * <!--S:kdate-->2026.09.13<!--/S:kdate-->  … 最新の datePublished
   * <!--S:knew-->…<!--/S:knew-->  … 新着リスト（ハブ4本・トップ3枚）を datePublished 順に描画
   * カードの NEW バッジ（.is-new + <span class="new">）= 公開から NEW_DAYS 日以内だけ
+
+2026-12-11: 日英中の3つのハブに同じ形で焼く（最新がすぐ読めるように）:
+  * <!--S:knew-->…<!--/S:knew-->  … ハブの「新着」＝いちばん新しい1本を大きな札（題・説明・テーマ・日付）、次の3本を小さな札
+  * <!--S:kall-->…<!--/S:kall-->  … 「すべての記事」を新しい順に並べた一覧（並べ方の切り替えで出す。日付はカードにも header.js が付ける）
+  日付は各記事の datePublished。並びは (日付, 番号) の新しい順。日付の無い記事は一覧の末尾。
 """
 import datetime
 import html
@@ -120,7 +125,7 @@ def build(path: Path, cfg: dict) -> tuple[str, int]:
 
 
 NEW_DAYS = 45
-S_MARK = re.compile(r"(<!--S:(kcount|kdate|knew)-->)(.*?)(<!--/S:\2-->)", re.S)
+S_MARK = re.compile(r"(<!--S:(kcount|kdate|knew|kall)-->)(.*?)(<!--/S:\2-->)", re.S)
 
 
 def date_published(slug: str) -> str:
@@ -152,8 +157,115 @@ def ja_cards(src: str) -> list:
     return out
 
 
+# ハブごとのカードの読み方（テーマの区画・カード・番号・題・説明）と、描くときの言葉
+HUB_CARDS = {
+    "knowledge.html": {
+        "block": r'<div class="cat-block" id="(cat-[a-z]+)">',
+        "cat_title": r'class="cat-title">(.*?)<span',
+        "card": r'<a[^>]*href="(/column-[^"]+)"[^>]*class="ac[^"]*"[^>]*>(.*?)</a>',
+        "num": r'class="an">COLUMN ([\d-]+)</span>',
+        "title": r"<h3[^>]*>(.*?)</h3>",
+        "desc": r'class="ad">(.*?)</p>',
+        "end": ['<div class="wrapper" style="padding-bottom'],
+        "go": "読む →", "date": lambda d: d.replace("-", "."),
+    },
+    "en/knowledge.html": {
+        "block": r'<div class="cat-block" id="(cat-[a-z]+)">',
+        "cat_title": r'class="cat-title">(.*?)<span',
+        "card": r'<a[^>]*href="(/en/column-[^"]+)"[^>]*class="ac[^"]*"[^>]*>(.*?)</a>',
+        "num": r'class="an">COLUMN ([\d-]+)</span>',
+        "title": r"<h3[^>]*>(.*?)</h3>",
+        "desc": r'class="ad">(.*?)</p>',
+        "end": ['<div class="kh-about">', '<div class="cs">'],
+        "go": "Read →",
+        "date": lambda d: datetime.date.fromisoformat(d).strftime("%b %-d, %Y"),
+    },
+    "zh-knowledge.html": {
+        "block": r'<div class="kn-group" id="(kn-cat-[a-z]+)">',
+        "cat_title": r'class="kn-group-title">(.*?)<span',
+        "card": r'<a class="kn-card" href="(/zh-column-[^"]+)">(.*?)</a>',
+        "num": r'class="kn-tag">COLUMN ([\d-]+)',
+        "title": r'<div class="kn-title"[^>]*>(.*?)</div>',
+        "desc": r'<div class="kn-desc"[^>]*>(.*?)</div>',
+        "end": ['<div class="kh-about">', '<div class="kn-note">'],
+        "go": "阅读 →", "date": lambda d: d.replace("-", "."),
+    },
+}
+
+
+def hub_cards(name: str, src: str) -> list:
+    """そのハブのテーマの区画にあるカード（題・説明・テーマ・番号・日付）。区画の外のカード（英語の入門ガイドなど）は数えない。"""
+    cfg = HUB_CARDS[name]
+    starts = [(m.start(), m.group(1)) for m in re.finditer(cfg["block"], src)]
+    out = []
+    for i, (pos, cat_id) in enumerate(starts):
+        if i + 1 < len(starts):
+            end = starts[i + 1][0]
+        else:
+            ends = [src.find(e, pos) for e in cfg["end"]]
+            ends = [e for e in ends if e > 0]
+            end = min(ends) if ends else len(src)
+        block = src[pos:end]
+        # テーマの名前は上の帯の札の短い名前（無ければ見出し）
+        chip = re.search(r'<a href="#%s"[^>]*>(.*?)<span class="c">' % re.escape(cat_id), src, re.S)
+        cat_title = clean(chip.group(1) if chip else re.search(cfg["cat_title"], block, re.S).group(1))
+        for m in re.finditer(cfg["card"], block, re.S):
+            href, body = m.groups()
+            num = re.search(cfg["num"], body)
+            desc = re.search(cfg["desc"], body, re.S)
+            out.append({
+                "href": href, "cat": cat_id, "cat_title": cat_title,
+                "num": num.group(1) if num else "",
+                "title": clean(re.search(cfg["title"], body, re.S).group(1)),
+                "desc": clean(desc.group(1)) if desc else "",
+                "date": date_published(href),
+            })
+    return out
+
+
+def by_date(cards: list) -> list:
+    """新しい順（日付・番号）。日付の無い記事は末尾に、ハブの並びのまま。"""
+    def key(c):
+        n = re.match(r"\d+", c["num"] or "")
+        return (c["date"], int(n.group(0)) if n else 0)
+    dated = sorted((c for c in cards if c["date"]), key=key, reverse=True)
+    return dated + [c for c in cards if not c["date"]]
+
+
+def latest_html(name: str, cards: list) -> str:
+    """「新着」: いちばん新しい1本を大きな札、次の3本を小さな札。"""
+    cfg = HUB_CARDS[name]
+    dated = [c for c in by_date(cards) if c["date"]][:4]
+    if not dated:
+        return ""
+    def meta(c):
+        num = f'<span class="kl-num">COLUMN {esc(c["num"])}</span>' if c["num"] else ""
+        return (f'<span class="kl-meta">{num}<span class="kl-cat">{esc(c["cat_title"])}</span>'
+                f'<time datetime="{c["date"]}">{esc(cfg["date"](c["date"]))}</time></span>')
+    top = dated[0]
+    rows = ['          <a target="_top" href="%s" class="kl-main">%s<span class="kl-title">%s</span><span class="kl-desc">%s</span><span class="kl-go">%s</span></a>'
+            % (top["href"], meta(top), esc(top["title"]), esc(top["desc"]), esc(cfg["go"]))]
+    rows.append('          <div class="kl-subs">')
+    for c in dated[1:]:
+        rows.append('            <a target="_top" href="%s" class="kl-sub">%s<span class="kl-title">%s</span></a>'
+                    % (c["href"], meta(c), esc(c["title"])))
+    rows.append('          </div>')
+    return "\n" + "\n".join(rows) + "\n        "
+
+
+def all_html(name: str, cards: list) -> str:
+    """「すべての記事」を新しい順に（日付・番号・題・テーマ）。"""
+    cfg = HUB_CARDS[name]
+    rows = []
+    for c in by_date(cards):
+        d = f'<time datetime="{c["date"]}">{esc(cfg["date"](c["date"]))}</time>' if c["date"] else '<time></time>'
+        rows.append('          <li><a class="kr" target="_top" href="%s" data-date="%s">%s<span class="n">%s</span><span class="t">%s</span><span class="c">%s</span></a></li>'
+                    % (c["href"], c["date"], d, esc(c["num"]), esc(c["title"]), esc(c["cat_title"])))
+    return "\n" + "\n".join(rows) + "\n        "
+
+
 def stamp(src: str, values: dict) -> str:
-    return S_MARK.sub(lambda m: m.group(1) + values[m.group(2)] + m.group(4), src)
+    return S_MARK.sub(lambda m: m.group(1) + values[m.group(2)] + m.group(4) if m.group(2) in values else m.group(0), src)
 
 
 def esc(t: str) -> str:
@@ -188,12 +300,9 @@ def freshness(hub_src: str, index_path: Path, write: bool) -> str:
     hub = re.sub(r"全\d+記事", f"全{count}記事", hub[:head_end]) + hub[head_end:]
 
     ymd = latest.replace("-", ".")
-    hub_new = "\n".join(
-        '          <li><a target="_top" href="%s"><span class="n">%s</span>%s<span class="d">%s</span></a></li>'
-        % (c["href"], esc(c["num"]), esc(c["title"]), c["date"].replace("-", "."))
-        for c in dated[:4]
-    )
-    hub = stamp(hub, {"kcount": str(count), "kdate": ymd, "knew": "\n" + hub_new + "\n        "})
+    hub_cards_ = hub_cards("knowledge.html", hub)
+    hub = stamp(hub, {"kcount": str(count), "kdate": ymd,
+                      "knew": latest_html("knowledge.html", hub_cards_), "kall": all_html("knowledge.html", hub_cards_)})
 
     idx_new = "\n".join(
         '          <a target="_top" href="%s" class="k-card">\n'
@@ -219,8 +328,12 @@ def main() -> int:
         src = path.read_text(encoding="utf-8")
         if name == "knowledge.html":
             src = freshness(src, Path("index.html"), write)
-            if write:
-                path.write_text(src, encoding="utf-8")
+        else:
+            cards = hub_cards(name, src)
+            src = stamp(src, {"knew": latest_html(name, cards), "kall": all_html(name, cards)})
+            print(f"{name}: 新着 {[c['num'] for c in by_date(cards)[:4]]}・一覧 {len(cards)} 本")
+        if write:
+            path.write_text(src, encoding="utf-8")
         block, n = build(path, cfg)
         if MARKER in src:
             src = re.sub(

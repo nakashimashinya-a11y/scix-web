@@ -2232,6 +2232,23 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   })(); } catch (err) { /* 印が付かなくても帯は使える */ }
 
+  // ナレッジのハブ（日英中）の「新着」: 新しい順の行は最初の6本だけ出し、ボタンで全部を開く（並べ方は覚えさせない）
+  try { (function () {
+    function start() {
+      [].forEach.call(document.querySelectorAll('.kh-all-more'), function (btn) {
+        var list = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!list) return;
+        btn.addEventListener('click', function () {
+          var open = list.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          btn.textContent = open ? btn.getAttribute('data-close') : btn.getAttribute('data-open');
+          if (!open) { var t = list.getBoundingClientRect().top; if (t < 0) window.scrollBy(0, t - 150); }
+        });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })(); } catch (err) { /* 開けなくても最初の行は読める */ }
+
   // --------------- 6. 面談の予約について ---------------
   // 2026-09-05 撤去。Googleカレンダーの「予約スケジュール」は Google Meet のリンクを発行するため、
   // 「こちらが主催する会議は必ず Zoom」（2026-08-23 決定）に反する。
