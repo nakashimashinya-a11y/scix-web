@@ -81,7 +81,7 @@ def lead_stats(projects):
 
 
 def cod_stats(projects, as_of):
-    """運転開始の見込みの月が時点の月より後の案件を、年度の半期ごと・渡し方ごとに。終わりの小さい半期は「…年度以降」にまとめる。"""
+    """運転開始の見込みの月が時点の月か、それより後の案件（運転中を除く）を、年度の半期ごと・渡し方ごとに。終わりの小さい半期は「…年度以降」にまとめる。"""
     now = as_of[:7]
     fut = [p for p in projects if re.match(r"^\d{4}-\d{2}$", str(p.get("codYm") or "")) and p["codYm"] >= now and not p.get("live")]
     halves = sorted({bmd.fiscal_half(p["codYm"]) for p in fut}, key=lambda h: (int(h[:4]), 0 if "上期" in h else 1))
@@ -386,9 +386,9 @@ def fig_cod(d, lang):
         seg = "".join(f'<i style="flex:{v} 0 0;background:{c}"></i>' for v, c in ((r["done"], C_G), (r["right"], C_B), (r["other"], C_X)) if v > 0)
         rows.append(_row(lab, "", f'<span class="sva-abs"><span class="sv-stack" style="width:{bs._w(r["n"], mx)}">{seg}</span></span>', r["n"], "件" if J else "", tip))
     c = d["cod"]
-    label = (f'運転開始の見込みの時期ごとの売り案件の数。見込みの月が時点より後の{c["n"]}件。' if J else f'Listings by planned start of operation: the {c["n"]} with a planned month after the survey date.')
-    cap = (f'年度は4月から翌年3月まで、上期は4〜9月、下期は10〜3月です。売り案件{c["base"]}件のうち、運転開始の見込みの月が時点より後のもの{c["n"]}件を数えました。もう電線につながっている案件は{c["live"]}件です。' if J else
-           f'The fiscal year runs April to March (H1 = Apr–Sep, H2 = Oct–Mar). Of {c["base"]} listings, the {c["n"]} with a planned month after the survey date are counted; {c["live"]} are already connected to the grid.')
+    label = (f'運転開始の見込みの時期ごとの売り案件の数。見込みの月が{bs.ja_ym(d["asOf"][:7])}か、それより後の{c["n"]}件。' if J else f'Listings by planned start of operation: the {c["n"]} with a planned month in {bs.en_ym(d["asOf"][:7])} or later.')
+    cap = (f'年度は4月から翌年3月まで、上期は4〜9月、下期は10〜3月です。売り案件{c["base"]}件のうち、運転開始の見込みの月が{bs.ja_ym(d["asOf"][:7])}か、それより後のもの{c["n"]}件を数えました。もう電線につながっている案件は{c["live"]}件です。' if J else
+           f'The fiscal year runs April to March (H1 = Apr–Sep, H2 = Oct–Mar). Of {c["base"]} listings, the {c["n"]} with a planned month in {bs.en_ym(d["asOf"][:7])} or later are counted; {c["live"]} are already connected to the grid.')
     lg = _legend([(C_G, "完成渡し" if J else "Completed-build handover"), (C_B, "権利渡し" if J else "Transfer of rights"), (C_X, "確認中" if J else "To be confirmed")])
     return _fig(label, lg + "".join(rows), cap)
 
@@ -655,7 +655,7 @@ def overview(d, lang):
   <dt>数え方</dt><dd><ul>
     <li>図1・図3・図6・図7: 蓄電所マーケットの公開の一覧の売り案件 {nl}件を数えました。数え方は、<a href="/research/survey">毎月の号</a>と同じです。</li>
     <li>図2: 週の終わりに一覧に載っていた件数です（<a href="/market-data">売り案件の市場データ</a>の「週ごとの推移」と同じ数字）。</li>
-    <li>図4・図5: 当社サイトの公開の一覧の {L['base']}件のうち、運転開始の見込みの月が時点より後の {c['n']}件（図4）と、回答書に連系までの月数が書かれている {L['n']}件（図5）を数えました。月数の起点は、回答書の記載のままです。</li>
+    <li>図4・図5: 当社サイトの公開の一覧の {L['base']}件のうち、運転開始の見込みの月が{bs.ja_ym(d['asOf'][:7])}か、それより後の {c['n']}件（図4）と、回答書に連系までの月数が書かれている {L['n']}件（図5）を数えました。月数の起点は、回答書の記載のままです。</li>
     <li>図5の中央値は、案件を月数の短い順に並べた時の、真ん中の値です。帯は、真ん中の半分の案件が入る幅です。</li>
     <li>図6: リクエストが書いた条件ごとに、その条件を書いたリクエストの数と、条件に合う売り案件の数を並べました。管区はいくつも選べるので、割合の合計は100%を超えます。</li>
     <li>図8・図9: 電力需給調整力取引所（EPRX）が公表した取引結果（速報値）を、当社が集計した数字です。蓄電所の市場ノートの月報と、毎朝のページに載せた数字だけを使っています。</li>
@@ -680,7 +680,7 @@ def overview(d, lang):
   <dt>How we counted</dt><dd><ul>
     <li>Figures 1, 3, 6 and 7: the {nl} listings on the marketplace's public list, counted the same way as in the <a href="/en/research/survey">monthly issues</a>.</li>
     <li>Figure 2: listings shown at the end of each week (the same figures as “weekly trend” on <a href="/en/market-data">market data</a>).</li>
-    <li>Figures 4 and 5: of the {L['base']} projects on our website's public list, the {c['n']} with a planned month of start after the survey date (Figure 4) and the {L['n']} whose reply states the months to grid connection (Figure 5). The starting point of the period is as written in each reply.</li>
+    <li>Figures 4 and 5: of the {L['base']} projects on our website's public list, the {c['n']} with a planned month of start in {bs.en_ym(d['asOf'][:7])} or later (Figure 4) and the {L['n']} whose reply states the months to grid connection (Figure 5). The starting point of the period is as written in each reply.</li>
     <li>The median in Figure 5 is the middle value when listings are ordered by months; the band covers the middle half of listings.</li>
     <li>Figure 6: for each condition, the number of requests stating it and the number of listings meeting it. A request may name several grid areas, so shares add up to more than 100%.</li>
     <li>Figures 8 and 9: trading results (preliminary) published by the Electric Power Reserve eXchange (EPRX), aggregated by ScienceX. Only figures already published in Battery Storage Market Notes are used.</li>
@@ -763,7 +763,7 @@ def render_annual(d, lang):
                  f"工事費負担金は、蓄電所を電線につなぐ工事のために、送配電会社へ払うお金です。全国では{sa['all']['n']}件のうち{sa['all']['paid']}件（{bs.pct(sa['all']['paid'], sa['all']['n'])}%）が、支払済と分かる案件でした。",
                  bs.fig_stage(sv, "ja")),
             _sec("cod", "図4　運転開始の見込みの時期",
-                 f"運転開始の見込みの月が時点より後の売り案件は{c['n']}件です。半年ごとに並べました。",
+                 f"運転開始の見込みの月が{bs.ja_ym(d['asOf'][:7])}か、それより後の売り案件は{c['n']}件です。半年ごとに並べました。",
                  fig_cod(d, "ja")),
             _sec("lead", "図5　連系までの月数は、管区・電圧・渡し方でどれだけ違うか",
                  f"送配電会社の回答書に書かれた連系までの月数の中央値は、管区ごとに、{lead_list}でした。"
@@ -843,7 +843,7 @@ def render_annual(d, lang):
                  f"The grid connection cost is what a project pays the grid operator for the works that connect the plant to the grid. Across all areas, {sa['all']['paid']} of {sa['all']['n']} listings ({bs.pct(sa['all']['paid'], sa['all']['n'])}%) are shown as paid.",
                  bs.fig_stage(sv, "en")),
             _sec("cod", "Figure 4. Planned start of operation",
-                 f"{c['n']} listings have a planned month of start after the survey date. They are shown by half-year.",
+                 f"{c['n']} listings have a planned month of start in {bs.en_ym(d['asOf'][:7])} or later. They are shown by half-year.",
                  fig_cod(d, "en")),
             _sec("lead", "Figure 5. Months to grid connection by grid area, voltage class and deal type",
                  f"The median months to grid connection written in grid operators' replies, by area: {lead_list}."
