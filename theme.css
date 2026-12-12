@@ -1062,3 +1062,119 @@ button.fit-more:focus-visible{outline:3px solid #F97316;outline-offset:2px;borde
 
 /* 10. 英語のトップのカードは札の字が長く、4枚だと札と帯が2〜3行に割れるので3枚のまま */
 @media (min-width:1200px){html[lang="en"] .sc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+
+/* ---------- 21. 頭の次の区画の見出しまで1画面目に入れる／スマホの頭／読みにくい字（2026-12-13 その2）----------
+   20 で頭は画面に入るようになった。ここでは、頭のすぐ下の区画（最初の見出しが出る所）まで1画面目に入れる。
+   背の低い画面（見える高さ 1079px まで）で、頭と最初の見出しの間の余白（区画の上の余白・見出しの上の余白）を詰める。字・並び・行き先は変えない。 */
+@media (min-width:769px) and (max-height:1079px){
+  :is(.hero:not(.x-top),.contact-hero,.legal-hero,.f-hero,.pr-hero) + section:is(.strengths,.ways,.section,.md,.company,.mks-wrap,.contact-main),
+  :is(.hero:not(.x-top),.f-hero) + .solicit + .section{padding-top:30px!important}
+  :is(.hero:not(.x-top),.f-hero) + .solicit{margin-top:0!important}
+  .contact-hero + aside{margin-top:16px!important}
+  .contact-hero + aside + .contact-main{padding-top:30px!important}
+}
+@media (min-width:769px) and (max-height:799px){
+  :is(.hero:not(.x-top),.contact-hero,.legal-hero,.f-hero,.pr-hero) + section:is(.strengths,.ways,.section,.md,.company,.mks-wrap,.contact-main),
+  :is(.hero:not(.x-top),.f-hero) + .solicit + .section{padding-top:16px!important}
+  .contact-hero + aside{margin-top:10px!important}
+  .contact-hero + aside + .contact-main{padding-top:16px!important}
+  .f-hero + .solicit{padding-top:0!important;padding-bottom:0!important}
+}
+
+/* 4. 頭の右の図の見出し（需要 vs 実装）が地の色に対して淡かった（#9BA1B6）ので、字の濃さを 4.5:1 以上に */
+.hero .gap-t,.hero .readout .rl{color:#3C4565!important}
+
+/* 2. 頭の次の区画の見出し（背の低い画面）: 区画の上の余白に続いて、見出しの字と段の間を詰める。メール登録の帯が間に入る頁（市場ノートの号）も同じ */
+@media (min-width:769px) and (max-height:1079px){
+  .hero + .scix-nl + section.md{padding-top:24px!important}
+  :is(.hero:not(.x-top),.f-hero) + .solicit + .section .eyebrow{margin-bottom:12px!important}
+  :is(.hero:not(.x-top),.f-hero) + .solicit + .section h2.head{font-size:clamp(28px,5.2vh,38px)!important;line-height:1.25!important}
+}
+@media (min-width:769px) and (max-height:799px){
+  .hero + .scix-nl + section.md{padding-top:14px!important}
+  .hero + .scix-nl{margin-top:10px!important}
+  .scix-nl.scix-nl-slim{padding-top:8px!important;padding-bottom:8px!important;margin-top:8px!important;gap:2px 20px!important}
+  .scix-nl-slim .scix-nl-st span{line-height:1.45!important}
+  .scix-nl-slim input{padding-top:7px!important;padding-bottom:7px!important}
+  .scix-nl-slim button{padding-top:7px!important;padding-bottom:7px!important}
+  :is(.hero:not(.x-top),.f-hero) + .solicit + .section .eyebrow{margin-bottom:6px!important}
+  :is(.hero:not(.x-top),.f-hero) + .solicit + .section h2.head{font-size:clamp(22px,3.6vh,26px)!important;line-height:1.25!important}
+  :is(.hero:not(.x-top),.f-hero) + .solicit{font-size:12.5px!important;line-height:1.5!important}
+  :is(.hero:not(.x-top),.f-hero) + .solicit > *{padding-top:4px!important;padding-bottom:4px!important}
+  :is(.hero:not(.x-top),.contact-hero,.legal-hero,.f-hero,.pr-hero) + section:is(.strengths,.ways,.section,.md,.company,.mks-wrap) .section-title{font-size:clamp(21px,3.3vh,25px)!important;margin:2px 0 4px!important;line-height:1.3!important}
+  :is(.hero:not(.x-top),.contact-hero,.legal-hero,.f-hero,.pr-hero) + section:is(.strengths,.ways,.section,.md,.company,.mks-wrap) .section-label{line-height:1.3!important}
+  :is(.hero,.hero + .scix-nl) + section.md .md-h{margin-top:0!important}
+}
+
+/* 3. それでも次の区画の見出しが入らない時の、もう一回り詰めた形（header.js の 9 が .fit-compact を付ける・字は隠さない）:
+   頭の上下の余白・見出しと説明の字・ボタンと数の札の高さをもう一段小さく（色・丸み・絵は今のまま） */
+@media (min-width:769px){
+  .fit-compact:is(.hero,.contact-hero,.legal-hero,.f-hero,.article-header):not(.x-top){padding-top:14px!important;padding-bottom:12px!important}
+  .fit-compact:is(.hero,.contact-hero,.legal-hero,.f-hero):not(.x-top) h1{font-size:clamp(22px,min(2.3vw,3.2vh),28px)!important;margin-bottom:5px!important}
+  .fit-compact.article-header h1{font-size:clamp(22px,min(2.4vw,3.2vh),28px)!important;margin-bottom:5px!important}
+  .fit-compact:is(.hero,.contact-hero,.legal-hero,.f-hero,.article-header):not(.x-top) :is(.hero-label,.section-label,.badge,.label,.eyebrow,.header-meta){margin-bottom:5px!important}
+  .fit-compact:is(.hero,.contact-hero,.legal-hero,.f-hero,.article-header):not(.x-top) :is(.hero-desc,.hero-sub,.hero-subtitle,.header-desc,p.lead){font-size:14px!important;line-height:1.6!important;margin-bottom:6px!important}
+  .fit-compact:is(.hero,.contact-hero,.f-hero,.article-header):not(.x-top) :is(.btn-primary,.btn-secondary,.btn-ghost,.btn,.rp-btn){padding-top:7px!important;padding-bottom:7px!important;font-size:14px!important}
+  .fit-compact .hero-actions,.fit-compact .hero-cta,.fit-compact .rp-btns{gap:8px 10px!important;margin-top:8px!important}
+  .fit-compact .hero-stats{gap:6px!important;margin-top:8px!important}
+  .fit-compact .hero-stats .stat-item{padding:6px 12px 7px!important;border-top-width:3px!important}
+  .fit-compact .hero-stats .stat-number{font-size:1.05rem!important}
+  .fit-compact .hero-stats .stat-label{font-size:.74rem!important;margin-top:1px!important;line-height:1.35!important}
+  .fit-compact .kpi{margin-top:8px!important;gap:6px!important}
+  .fit-compact .kpi div{padding:6px 12px 7px!important}
+  .fit-compact .kpi b{font-size:1.05rem!important}
+  .fit-compact .hero-facts{margin-bottom:6px!important}
+  .fit-compact .md-note{margin-top:6px!important}
+  .fit-compact :is(.header-meta,.meta){margin-bottom:6px!important}
+  .fit-compact:is(.hero,.contact-hero,.legal-hero,.f-hero,.article-header):not(.x-top) :is(p:not([class]),p[class=""]){font-size:14px!important;line-height:1.6!important;margin-bottom:6px!important}
+  .fit-compact .rp-nav{margin-top:4px!important}
+  .fit-compact.hero:has(> .hero-inner){padding:14px 28px 12px!important}
+  .fit-compact.hero > .hero-inner .hero-cta{margin-top:8px!important}
+  .fit-compact.hero > .hero-inner .hero-sub{font-size:14px!important;line-height:1.6!important}
+  .fit-compact.hero > .hero-inner .eyebrow{margin-bottom:6px!important}
+  .fit-compact.hero > .hero-inner .gap-t{margin-bottom:8px!important}
+  .fit-compact.hero > .hero-inner .barrow{margin-bottom:8px!important}
+  .fit-compact.hero .readout{margin-top:8px!important}
+  .fit-compact.hero .readout .ri{padding:6px 10px 2px!important}
+  .fit-compact.hero > .hero-inner .barrow .bl .k{font-size:12.5px!important}
+  .fit-compact.hero > .hero-inner .barrow .bl .v{font-size:13.5px!important}
+}
+
+/* 5. 投資家の頁の頭の上の「ファンドのご案内」の帯: 広い幅の低い画面は1行に収める（20 の続き） */
+@media (min-width:1100px) and (max-height:799px){
+  a[href="/fund"][style*="gradient(90deg,#1F2A48"] > div{max-width:1260px!important;flex-wrap:nowrap!important}
+  a[href="/fund"][style*="gradient(90deg,#1F2A48"] > div > span:nth-child(2){font-size:.86rem!important;line-height:1.4!important}
+}
+
+/* 6. スマホの頭（390×760・375×560）: ボタンは横に並べ（1本ずつ全幅にしない）、数の札は2列の小さな札に、図の段は詰める。字は変えない */
+@media (max-width:768px){
+  :is(.hero,.contact-hero,.f-hero,.legal-hero):not(.x-top) :is(.hero-actions,.hero-cta,.rp-btns,.lp-go){display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:12px!important;margin-bottom:0!important;align-items:stretch!important}
+  :is(.hero,.contact-hero,.f-hero,.legal-hero):not(.x-top) :is(.hero-actions,.hero-cta,.rp-btns,.lp-go) > :is(a,button,.btn,.btn-primary,.btn-secondary,.btn-ghost,.btn-gold){width:auto!important;flex:0 1 auto!important;min-height:0!important;padding:9px 14px!important;font-size:13.5px!important;line-height:1.35!important;text-align:center;justify-content:center;margin:0!important}
+  .hero-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin-top:10px!important}
+  .hero-stats .stat-item{padding:6px 10px 7px!important;border-top-width:3px!important;border-radius:12px!important}
+  .hero-stats .stat-number{font-size:1.1rem!important;line-height:1.25!important}
+  .hero-stats .stat-label{font-size:.7rem!important;line-height:1.35!important;margin-top:1px!important}
+  .hero .kpi{margin-top:10px!important;gap:6px!important}
+  .hero .kpi div{padding:6px 10px 7px!important}
+  .hero .kpi b{font-size:1.05rem!important;line-height:1.3!important}
+  .hero .kpi span{font-size:.72rem!important;line-height:1.35!important;margin-top:0!important}
+  .hero .kpi div{border-top-width:3px!important}
+  .hero .hero-facts{margin-bottom:8px!important}
+  .hero > .hero-inner .hero-cta{margin-top:12px!important}
+  .hero .gap{margin-top:14px!important;padding-top:12px!important}
+  .hero > .hero-inner .gap-t{margin-bottom:8px!important}
+  .hero > .hero-inner .barrow{margin-bottom:8px!important}
+  .hero > .hero-inner .barrow .bl{margin-bottom:5px!important}
+  .hero > .hero-inner .barrow .bl .k{font-size:12px!important}
+  .hero > .hero-inner .barrow .bl .v{font-size:13px!important}
+  .hero > .hero-inner .gap-note{margin-top:8px!important;font-size:13.5px!important;line-height:1.55!important}
+  .hero .readout{margin-top:12px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 8px!important}
+  .hero .readout .ri{min-width:0!important;padding:6px 6px 6px!important}
+  .hero .readout .ri .rl{font-size:11.5px!important;line-height:1.4!important;margin-top:1px!important}
+  .hero-card-note{padding-top:6px!important;font-size:.74rem!important;line-height:1.5!important}
+  :is(.hero,.contact-hero,.f-hero,.legal-hero):not(.x-top){padding-bottom:18px!important}
+  :is(.hero,.contact-hero,.f-hero,.legal-hero):not(.x-top) :is(.hero-desc,.hero-sub,.hero-subtitle,p.lead){margin-bottom:6px!important}
+  a[href="/fund"][style*="gradient(90deg,#1F2A48"] > div{padding:8px 14px!important;gap:4px 10px!important}
+  a[href="/fund"][style*="gradient(90deg,#1F2A48"] > div > span:nth-child(2){font-size:.78rem!important;line-height:1.4!important}
+  a[href="/fund"][style*="gradient(90deg,#1F2A48"] > div > span:last-child{padding:5px 12px!important;font-size:.78rem!important}
+}

@@ -1953,7 +1953,7 @@
       { k: 'buy', h: '购买', items: [['/zh-market-data', '市场数据']] },
       { k: 'knowledge', h: '洞见', items: [['/zh-knowledge', '洞见'], ['/zh-qa', '问答'], ['/zh-faq', '常见问题'], ['/zh-glossary', '术语表']] },
       { k: 'research', h: '市场研究', items: [['/en/research/flash', '市场研究' + TAG]] },
-      { k: 'co', h: '公司', items: [['/zh-company', '公司介绍'], ['/zh-contact', '联系我们'], [MKT + '/en/partners', '蓄电池相关企业与团体'], ['@privacy', '隐私政策']] }
+      { k: 'co', h: '公司', items: [['/zh-company', '公司介绍'], ['/zh-contact', '联系我们'], [MKT + '/en/partners', '储能相关企业与机构' + TAG], ['@privacy', '隐私政策']] }
     ] : isEn ? [
       { k: 'buy', h: 'Buy', items: [['/en/market-data', 'Japan BESS Projects for Sale: Market Data']] },
       { k: 'knowledge', h: 'Knowledge', items: [['/en/knowledge', 'Knowledge'], ['/en/qa', 'Q&amp;A'], ['/en/glossary', 'Glossary'], ['/en/market-entry-guide', 'Market Entry Guide']] },
@@ -2273,12 +2273,33 @@
       ps = [].filter.call(hero.querySelectorAll('p'), function (p) {
         if (p.closest(SKIP) || p.classList.contains('fit-more-p')) return false;
         var n = textLen(p);
+        if (p.classList.contains('md-note') && n < 80) return false;   // 発行日・頁数などの短い一行は切らない
         return n >= 30 && linkLen(p) < n * 0.5;   // 案内のリンクだけの行（売却査定へ → など）は切らない
       });
       return ps.length > 0;
     }
     function mobile() { return window.innerWidth <= 768; }
+    // 頭の次の区画（高さ100px以上の最初の塊。注意書き・メール登録の帯は飛ばす）と、そこで最初に目に入る所
+    function nextBlock() {
+      var n = hero.nextElementSibling;
+      while (n) {
+        if (!n.matches('.solicit,.scix-nl,script,style,link,noscript') && n.getBoundingClientRect().height >= 100) return n;
+        n = n.nextElementSibling;
+      }
+      return null;
+    }
+    function shown(e) { var b = e.getBoundingClientRect(); return b.height > 0 && b.width > 0; }
+    // 次の区画の最初の見出しの下の端が画面の下の端より上か。見出しが無い塊（図・一覧・本文）は、中身の上の端が画面の 85% より上か
+    function nextOver(vh, y) {
+      var b = nextBlock();
+      if (!b) return 0;
+      var bt = b.getBoundingClientRect().top + y, h = [].filter.call(b.querySelectorAll('h1,h2,h3,h4,.section-title,.md-h,[role=heading]'), shown)[0];
+      if (h && h.getBoundingClientRect().top + y - bt <= 220) return h.getBoundingClientRect().bottom + y - (vh - 8);   // 8px の余裕
+      var c = [].filter.call(b.querySelectorAll('p,li,a,img,table,figure,svg,canvas'), function (e) { return e.getBoundingClientRect().height > 10; })[0];
+      return (c ? c.getBoundingClientRect().top + y : bt) - vh * 0.85;
+    }
     // 入っているか: 記事は本文の始まりが画面の 8 割（スマホは 8.5 割）より上、ほかは頭の下の端が画面の下の端より上
+    // （パソコンの背の低い画面では、さらに次の区画の最初の見出しまで画面に入るか）。戻り値は、はみ出している px（0 以下なら入っている）
     function over() {
       var vh = window.innerHeight, y = window.pageYOffset || 0;
       if (hero.classList.contains('article-header')) {
@@ -2291,30 +2312,42 @@
       var lim = (!mobile() && vh >= 800 && vh < 1080) ? vh * 0.75 : vh;
       return hero.getBoundingClientRect().bottom + y - lim;
     }
+    // 頭の下の端だけを見た、はみ出し（説明の段を最低2行まで切ってよい）と、次の区画の見出しまで見た、はみ出し
+    function over2() {
+      if (mobile() || window.innerHeight >= 1080 || hero.classList.contains('article-header')) return 0;
+      return nextOver(window.innerHeight, window.pageYOffset || 0);
+    }
     function lineH(p) { var cs = getComputedStyle(p), lh = parseFloat(cs.lineHeight); return isNaN(lh) ? parseFloat(cs.fontSize) * 1.8 : lh; }
     function unfold() {
-      hero.classList.remove('fit-fold', 'fit-tight');
+      hero.classList.remove('fit-fold', 'fit-tight', 'fit-compact');
       ps.forEach(function (p) { p.classList.remove('fit-c', 'fit-x'); p.style.webkitLineClamp = ''; p.style.lineClamp = ''; });
     }
+    function total() { return Math.max(over(), over2()); }
     function fold() {
       if (opened || !hero) return;
       unfold();
-      if (over() <= 0) return;
+      if (total() <= 0) return;
       // 1段目: 字は隠さず、並べ方を詰める（theme.css の .fit-tight＝絵を出さず字の幅を広げる・数の札を右に2列など）。スマホの幅は使わない
-      if (!mobile()) { hero.classList.add('fit-tight'); if (over() <= 0) return; }
+      if (!mobile()) {
+        hero.classList.add('fit-tight'); if (total() <= 0) return;
+        // 2段目: 字は隠さず、余白・字の大きさ・ボタンの高さをもう一回り詰める（theme.css の .fit-compact）
+        hero.classList.add('fit-compact'); if (total() <= 0) return;
+      }
       if (!ps.length) return;
-      // 2段目: 説明の段を頭の数行で切る
-      var o = over();
+      // 3段目: 説明の段を頭の数行で切る（頭の下の端まで入れるためでも、次の区画の見出しまで入れるためでも、最低2行まで）
+      var o1 = over(), o2 = over2();
       var first = ps[0], lh = lineH(first), lines = Math.round(first.getBoundingClientRect().height / lh);
       var n, rest = 0; ps.slice(1).forEach(function (p) { rest += p.getBoundingClientRect().height + lh * 0.5; });
       if (mobile()) {
-        if (o <= 0 || (lines <= 4 && !rest)) return;   // スマホは、頭が画面に入らず説明が長い時だけ頭の3行に
+        if (o1 <= 0 || (lines <= 4 && !rest)) return;   // スマホは、頭が画面に入らず説明が長い時だけ頭の3行に
         n = Math.min(3, lines);
       } else {
-        if (o <= 0) return;
-        var need = o + 40 - rest;                    // 40 は「続きを読む」の行の分
-        n = need > 0 ? lines - Math.ceil(need / lh) : lines;
-        n = Math.max(2, Math.min(n, lines));
+        var nFor = function (ov, floor) {
+          var need = ov + 40 - rest;                    // 40 は「続きを読む」の行の分
+          var k = need > 0 ? lines - Math.ceil(need / lh) : lines;
+          return Math.max(floor, Math.min(k, lines));
+        };
+        n = Math.min(o1 > 0 ? nFor(o1, 2) : lines, o2 > 0 ? nFor(o2, 2) : lines);
         if (n >= lines && !rest) return;             // 切っても縮まない
       }
       if (!wrap) {
@@ -2329,6 +2362,8 @@
       first.classList.add('fit-c'); first.style.webkitLineClamp = String(n); first.style.lineClamp = String(n);
       ps.slice(1).forEach(function (p) { p.classList.add('fit-x'); });
       hero.classList.add('fit-fold');
+      // 頭の下の端は元から入っていて、次の区画の見出しのためだけに切ったのに届かなかった時は、字を隠さず元に戻す
+      if (!mobile() && o1 <= 0 && over2() > 0) { hero.classList.remove('fit-fold'); first.classList.remove('fit-c'); first.style.webkitLineClamp = ''; first.style.lineClamp = ''; ps.slice(1).forEach(function (p) { p.classList.remove('fit-x'); }); }
     }
     function run() { try { fold(); } catch (err) { if (hero) unfold(); } }
     function start() {
@@ -2336,7 +2371,7 @@
       if (!hero) return;
       run();
       window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(run, 150); });
-      window.addEventListener('load', function () { run(); setTimeout(run, 700); });   // 字の形（ウェブフォント）が入ったあとにもう一度
+      window.addEventListener('load', function () { run(); setTimeout(run, 700); setTimeout(run, 1800); });   // 字の形（ウェブフォント）が入ったあとにもう一度
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
