@@ -1,9 +1,43 @@
 {
-  "generatedAt": "2026-12-12",
+  "generatedAt": "2026-12-13",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 272,
+  "projectCount": 275,
   "projects": [
+    {
+      "id": "HV-705",
+      "area": "東京",
+      "pref": "埼玉県",
+      "voltage": "高圧",
+      "mw": 1.99,
+      "mwh": 8.5,
+      "cod": "2027年度",
+      "codYm": "2027-10",
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "完成渡し",
+      "firstSeen": "2026-12-13",
+      "updatedAt": null
+    },
+    {
+      "id": "HV-704",
+      "area": "東京",
+      "pref": "栃木県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": 8.4,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "完成渡し",
+      "firstSeen": "2026-12-13",
+      "updatedAt": null
+    },
     {
       "id": "HV-703",
       "area": "九州",
@@ -87,6 +121,23 @@
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-12",
+      "updatedAt": null
+    },
+    {
+      "id": "HV-698",
+      "area": "東京",
+      "pref": "茨城県",
+      "voltage": "高圧",
+      "mw": 1.99,
+      "mwh": 8.0,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": 36,
+      "leadBasis": "unspecified",
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-12-13",
       "updatedAt": null
     },
     {
@@ -1443,11 +1494,11 @@
       "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": true,
-      "status": "連系済",
+      "live": false,
+      "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-19",
-      "updatedAt": "2026-11-19"
+      "updatedAt": "2026-12-13"
     },
     {
       "id": "HV-585",
