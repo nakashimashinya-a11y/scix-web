@@ -235,7 +235,33 @@
     "req": 13
    }
   ],
-  "saleSet": 16
+  "saleSet": 16,
+  "stage": [
+   {
+    "k": "保証金支払済",
+    "list": 199,
+    "req": 3
+   },
+   {
+    "k": "本回答あり",
+    "list": 156,
+    "req": 4
+   },
+   {
+    "k": "工事負担金支払済",
+    "list": 105,
+    "req": 4
+   }
+  ],
+  "stageSet": 12,
+  "voltSet": 16,
+  "voltage": [
+   {
+    "k": "高圧",
+    "list": 219,
+    "req": 16
+   }
+  ]
  },
  "issue": "2026-annual",
  "kind": "annual",

@@ -190,6 +190,10 @@ def annual_rules():
     ok(g["area"] == [{"area": "東京", "req": 6, "list": 12}, {"area": S.OTHER, "req": 3, "list": 12}], f"年のまとめ: 管区のずれが違う: {g['area']}")
     ok({r["k"]: (r["req"], r["list"]) for r in g["sale"]} == {"完成渡し": (3, 11), "権利渡し": (6, 14)}, f"年のまとめ: 渡し方のずれが違う（「両方」はどちらにも合う）: {g['sale']}")
     ok(g["cod"] == [{"limit": "2028-03", "req": 3, "list": 8}], f"年のまとめ: 期限のずれが違う: {g['cod']}")
+    ok(g["voltage"] == [] and g["voltSet"] == 1 and g["stage"] == [] and g["stageSet"] == 0, f"年のまとめ: リクエストの少ない電圧・段が出ている: {g['voltage']} {g['stage']}")
+    g2 = A.gap_stats(cards, [need(voltage="高圧・特別高圧", grid_stage="本回答あり（またはその先）")] * 3 + [need(voltage="高圧", grid_stage="工事負担金支払済")] * 2)
+    ok(g2["voltage"] == [{"k": "高圧", "req": 5, "list": 13}, {"k": "特別高圧", "req": 3, "list": 11}], f"年のまとめ: 電圧のずれが違う: {g2['voltage']}")
+    ok(g2["stage"] == [{"k": "本回答あり", "req": 3, "list": 9}] and g2["stageSet"] == 5, f"年のまとめ: 手続きの段のずれが違う（少ない選択肢は出さない・段の表示なしは合わない）: {g2['stage']}")
     ok([w["week"] for w in d["weekly"]] == ["2026-09-21", "2026-09-28"], "年のまとめ: 途中の週が外れていない")
     ba = d["frame"]["byArea"]
     ok(ba["month"] == "2026-11" and [r["area"] for r in ba["rows"]] == S.AREA_ORDER and ba["rows"][2] == {"area": "東京", "frame": 1.13, "primary": 1.91}, "年のまとめ: 管区ごとの値段の並びか値が違う")
@@ -219,7 +223,7 @@ def annual_saved():
         L = d["lead"]
         ok(all(r["n"] >= A.MIN_LEAD and r["q1"] <= r["median"] <= r["q3"] for r in L["byArea"] + L["byVoltage"] + L["byScheme"]), f"{i}: 月数の区分が小さいか、中央値が幅の外")
         ok(sum(r["n"] for r in d["cod"]["rows"]) == d["cod"]["n"] and all(r["done"] + r["right"] + r["other"] == r["n"] for r in d["cod"]["rows"]), f"{i}: 運転開始の半期を足しても母数にならない")
-        ok(all(r["req"] >= A.MIN_SHOW for r in d["gap"]["area"] + d["gap"]["sale"] + d["gap"]["cod"]), f"{i}: リクエストの少ない選択肢が出ている")
+        ok(all(r["req"] >= A.MIN_SHOW for r in d["gap"]["area"] + d["gap"]["sale"] + d["gap"]["voltage"] + d["gap"]["stage"] + d["gap"]["cod"]), f"{i}: リクエストの少ない選択肢が出ている")
         ms = d["frame"]["monthly"]
         ok(ms and all(m["month"][:4] == str(d["year"]) and abs(m["bid"] * 100 / m["need"] - m["per100"]) < 0.6 for m in ms) and [m["month"] for m in ms] == sorted(m["month"] for m in ms),
            f"{i}: 蓄電池向けの枠の月ごとの数のつじつまが合わない")

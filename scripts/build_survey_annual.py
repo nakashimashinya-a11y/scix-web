@@ -102,7 +102,7 @@ def cod_stats(projects, as_of):
 
 
 def gap_stats(cards, needs):
-    """買主のリクエストが書いた条件と、いまある売り案件のずれ（管区・渡し方・運転開始の期限）。"""
+    """買主のリクエストが書いた条件と、いまある売り案件のずれ（管区・渡し方・電圧・電力の手続きの段・運転開始の期限）。"""
     n, nreq = len(cards), len(needs)
 
     def sets(key):
@@ -122,8 +122,18 @@ def gap_stats(cards, needs):
         if v:
             lims[bs.need_cod_limit(v)] = lims.get(bs.need_cod_limit(v), 0) + 1
     cod = [{"limit": k, "req": v, "list": sum(1 for c in cards if bs._by(c, k))} for k, v in sorted(lims.items()) if v >= MIN_SHOW]
-    return {"listings": n, "requests": nreq, "areaSet": len(ar), "saleSet": len(st), "codSet": sum(lims.values()),
-            "area": area, "sale": [r for r in sale if r["req"] >= MIN_SHOW], "cod": cod,
+    vt = sets("voltage")
+    volt = [{"k": k, "req": sum(1 for s in vt if k in s), "list": sum(1 for c in cards if c.get("voltage") == k)} for k in ("高圧", "特別高圧")]
+    stg = {}
+    for x in needs:
+        v = bs._row(x, "grid_stage")
+        if v:
+            bs.need_stage_level(v)                       # 知らない言葉なら止まる
+            b = re.sub(r"（またはその先）$", "", v)
+            stg[b] = stg.get(b, 0) + 1
+    stage = [{"k": k, "req": stg[k], "list": sum(1 for c in cards if bs._level(c) >= bs.NEED_STAGE[k])} for k in bs.NEED_STAGE if stg.get(k, 0) >= MIN_SHOW]
+    return {"listings": n, "requests": nreq, "areaSet": len(ar), "saleSet": len(st), "codSet": sum(lims.values()), "voltSet": len(vt), "stageSet": sum(stg.values()),
+            "area": area, "sale": [r for r in sale if r["req"] >= MIN_SHOW], "voltage": [r for r in volt if r["req"] >= MIN_SHOW], "stage": stage, "cod": cod,
             "codKnown": sum(1 for c in cards if bs._cod_ym(c) is not None)}
 
 
@@ -275,6 +285,10 @@ CSS = """
 .sva-when time{font-weight:800;color:#1F2A48}.sva-when small{display:block;color:#555;font-size:.86em}
 @media(max-width:640px){.sva-ax{grid-template-columns:8.4em 1fr 4.4em;gap:8px;font-size:.82rem}.sva-when li{grid-template-columns:1fr;gap:2px}}
 """
+STAGE_JA = {"接続検討結果あり": "接続検討の回答から先", "保証金支払済": "保証金 支払済から先", "本回答あり": "本回答から先", "工事負担金支払済": "工事費負担金 支払済から先",
+            "完工済み": "完工済みから先", "需給調整参加済み": "需給調整市場に参加済み"}
+STAGE_EN = {"接続検討結果あり": "Connection study answered or beyond", "保証金支払済": "Deposit paid or beyond", "本回答あり": "Final grid answer or beyond",
+            "工事負担金支払済": "Grid connection cost paid or beyond", "完工済み": "Construction completed or beyond", "需給調整参加済み": "In the balancing market"}
 SCHEME_EN = {"完成渡し": "Completed-build handover", "権利渡し": "Transfer of rights"}
 VOLT_EN = {"高圧": "High voltage", "特別高圧": "Extra-high voltage"}
 
@@ -424,6 +438,14 @@ def fig_gap(d, lang):
         out.append(f'<p class="sva-g">{"渡し方" if J else "Deal type"}</p>')
         for r in g["sale"]:
             out.append(pair(r["k"] if J else SCHEME_EN[r["k"]], r["req"], g["saleSet"], r["list"], g["listings"]))
+    if g.get("voltage"):
+        out.append(f'<p class="sva-g">{"電圧" if J else "Voltage class"}</p>')
+        for r in g["voltage"]:
+            out.append(pair(r["k"] if J else VOLT_EN[r["k"]], r["req"], g["voltSet"], r["list"], g["listings"]))
+    if g.get("stage"):
+        out.append(f'<p class="sva-g">{"電力の手続きの段" if J else "Grid-procedure stage"}</p>')
+        for r in g["stage"]:
+            out.append(pair((STAGE_JA if J else STAGE_EN)[r["k"]], r["req"], g["stageSet"], r["list"], g["listings"]))
     if g["cod"]:
         out.append(f'<p class="sva-g">{"運転開始の期限" if J else "Start-of-operation deadline"}</p>')
         for r in g["cod"]:
@@ -436,11 +458,13 @@ def fig_gap(d, lang):
     if sale_t:
         label += (f'権利渡しは、リクエスト{g["saleSet"]}件のうち{sale_t["req"]}件、売り案件{g["listings"]}件のうち{sale_t["list"]}件。' if J else
                   f' Transfer of rights: {sale_t["req"]} of {g["saleSet"]} requests; {sale_t["list"]} of {g["listings"]} listings.')
-    cap = ((f'青は、その条件を書いたリクエストの割合です（管区は{g["areaSet"]}件、渡し方は{g["saleSet"]}件、運転開始の期限は{g["codSet"]}件のリクエストが条件を書いています）。'
+    cap = ((f'青は、その条件を書いたリクエストの割合です（管区は{g["areaSet"]}件、渡し方は{g["saleSet"]}件、電圧は{g.get("voltSet", 0)}件、電力の手続きの段は{g.get("stageSet", 0)}件、運転開始の期限は{g["codSet"]}件のリクエストが条件を書いています）。'
             f'緑は、売り案件{g["listings"]}件のうち、その条件に合う割合です。渡し方が「両方」の売り案件は、どちらにも合う扱いです。'
+            f'電力の手続きの段は、送配電会社との接続の手続きがどこまで進んだかです。段がそこまで進んでいると分かる売り案件を数え、段の表示のない売り案件は合わない扱いです。'
             f'運転開始の期限は、見込みがその月まで（運転中を含む）の売り案件を数え、見込みのない売り案件は合わない扱いです。リクエストが{MIN_SHOW}件未満の選択肢は出していません。') if J else
-           (f'Blue: share of requests stating the condition ({g["areaSet"]} requests state a grid area, {g["saleSet"]} a deal type, {g["codSet"]} a deadline). '
+           (f'Blue: share of requests stating the condition ({g["areaSet"]} requests state a grid area, {g["saleSet"]} a deal type, {g.get("voltSet", 0)} a voltage class, {g.get("stageSet", 0)} a grid-procedure stage, {g["codSet"]} a deadline). '
             f'Green: share of the {g["listings"]} listings that meet it. A listing offered as “either” matches both deal types. '
+            f'The grid-procedure stage is how far the connection procedure with the grid operator has progressed; listings shown to have reached the stage are counted, and listings with no stage shown do not match. '
             f'For a deadline, listings planned to start by that month (or already operating) are counted; listings with no plan do not match. Options stated by fewer than {MIN_SHOW} requests are not shown.'))
     return _fig(label, lg + '<div class="sva-p">' + "".join(out) + "</div>", cap)
 
@@ -548,6 +572,8 @@ def annual_csv(d, lang):
     g = d["gap"]
     for grp, rs, key, base, nm in ((("管区", "grid area"), g["area"], "area", g["areaSet"], lambda k: an(k, lang)),
                                    (("渡し方", "deal type"), g["sale"], "k", g["saleSet"], lambda k: k if J else SCHEME_EN[k]),
+                                   (("電圧", "voltage class"), g.get("voltage") or [], "k", g.get("voltSet", 0), lambda k: k if J else VOLT_EN[k]),
+                                   (("電力の手続きの段", "grid-procedure stage"), g.get("stage") or [], "k", g.get("stageSet", 0), lambda k: (STAGE_JA if J else STAGE_EN)[k]),
                                    (("運転開始の期限", "deadline"), g["cod"], "limit", g["codSet"], lambda k: (bs.ja_ym(k) + "まで") if J else ("by " + bs.en_ym(k)))):
         for r in rs:
             add(f6, f"{grp[0 if J else 1]}: {nm(r[key])}", "条件を書いたリクエスト" if J else "requests stating it", r["req"], "件" if J else "requests", base)
