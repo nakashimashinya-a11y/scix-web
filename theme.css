@@ -759,7 +759,7 @@ table.scix-tscroll{display:block!important;max-width:100%!important;overflow-x:a
   .kh.kh-slim:not(.x-top)::before{display:none!important}
 }
 /* テーマの帯: 1行・上に留める・はみ出す分は横に送る */
-.toc.kh-bar{position:sticky;top:64px;z-index:40;display:flex!important;flex-wrap:nowrap!important;gap:3px!important;overflow-x:auto;scrollbar-width:none;
+.toc.kh-bar{position:sticky;top:52px;z-index:40;display:flex!important;flex-wrap:nowrap!important;gap:3px!important;overflow-x:auto;scrollbar-width:none;
   margin:18px 0 26px!important;padding:9px 8px!important;border-top-width:4px!important;box-shadow:0 6px 18px rgba(31,42,72,.12)!important}
 .toc.kh-bar::-webkit-scrollbar{display:none}
 .toc.kh-bar.stuck{border-top-left-radius:0!important;border-top-right-radius:0!important}
@@ -838,3 +838,227 @@ html.kh-q :is(.kh-fresh,.kh-latest,.kh-paths){display:none!important}
   .kh-rows .n,.kh-rows .c{display:none}
   .kh-pop .n{display:inline}
 }
+
+/* ---------- 20. 画面の高さに合わせる（2026-12-13）----------
+   見に来る人のパソコンの約半分は、ブラウザの中の見える高さが 580〜760px（1280×800・1536×864・1280×720 など）。
+   上の帯は 52px（header.js・蓄電所マーケットと同じ）。頭（冒頭の札）は、背の低い画面ほど 余白・見出し・絵・数の札を小さくし、
+   1画面目に頭の下の端（ボタンと数の札まで）が入るようにする。字・並び・行き先は変えない（色・丸み・絵は今のまま）。
+   それでも字の量で入らない時だけ、header.js の 9 が説明の段を頭の数行で切って「続きを読む」で開く。
+   段: 低＝見える高さ 799px まで（ノート）／中＝800〜1079px（1920×1080 など）／それより高い画面とスマホの幅は前の形を基にする。 */
+
+/* 0. 説明の段を切った時の形（header.js の 9 が印を付ける） */
+.fit-more-p{display:none;margin:0 0 6px!important;padding:0!important}
+.fit-fold .fit-more-p{display:block}
+.fit-fold .fit-c{display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important;margin-bottom:2px!important}
+.fit-fold .fit-x{display:none!important}
+button.fit-more{appearance:none;-webkit-appearance:none;border:0;background:none;box-shadow:none;padding:4px 0;margin:0;min-height:32px;font:inherit;font-size:14px;font-weight:800;line-height:1.5;color:var(--acc-2);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+button.fit-more:focus-visible{outline:3px solid #F97316;outline-offset:2px;border-radius:6px}
+
+/* 1. 頭の上の間（パンくず・札の上の余白）と見出しの大きさ: 見える高さに比例させる（高い画面では前と同じ大きさで止まる） */
+@media (min-width:769px) and (max-height:1079px){
+  nav[data-scix-breadcrumb]{padding-top:10px!important}
+  :is(.hero,.article-header,.contact-hero,.legal-hero,.kh,.f-hero){margin-top:16px!important}
+}
+@media (min-width:769px) and (max-height:799px){
+  nav[data-scix-breadcrumb]{padding-top:6px!important;line-height:1.45!important}
+  :is(.hero,.article-header,.contact-hero,.legal-hero,.kh,.f-hero){margin-top:10px!important}
+}
+@media (min-width:769px){
+  :is(.hero,.contact-hero,.legal-hero,.f-hero):not(.x-top) h1{font-size:clamp(26px,min(3.4vw,5vh),44px)!important}
+  .article-header h1{font-size:clamp(24px,min(3.8vw,4.6vh),40px)!important}
+  :is(.column-container > h1,.column-container header h1,.container > .column-meta ~ h1){font-size:clamp(24px,min(3.8vw,4.6vh),38px)!important}
+}
+
+/* 2. 冒頭の札の中の余白と右の絵（広い帯＝1100px 以上）: 中の段は絵を小さくして字の幅を広げる、低の段はもう一回り小さく */
+@media (min-width:1100px) and (max-height:1079px){
+  :is(.hero,.article-header,.contact-hero,.legal-hero,.f-hero):not(.x-top){padding-top:34px!important;padding-bottom:30px!important;padding-right:270px!important}
+  :is(.hero,.article-header,.contact-hero,.legal-hero,.f-hero):not(.x-top)::before{right:30px!important;width:210px!important;height:min(76%,180px)!important}
+  .hero:has(.hero-card):not(.x-top)::before{top:30px!important;transform:none!important}
+  .hero:has(.hero-card):not(.x-top) .hero-visual{margin-right:calc(44px - 270px)!important}
+}
+@media (min-width:1100px) and (max-height:799px){
+  :is(.hero,.article-header,.contact-hero,.legal-hero,.f-hero):not(.x-top){padding-top:22px!important;padding-bottom:20px!important;padding-right:214px!important}
+  :is(.hero,.article-header,.contact-hero,.legal-hero,.f-hero):not(.x-top)::before{right:24px!important;width:166px!important;height:min(70%,136px)!important}
+  .hero:has(.hero-card):not(.x-top)::before{top:20px!important}
+  .hero:has(.hero-card):not(.x-top) .hero-visual{margin-right:calc(44px - 214px)!important}
+}
+
+/* 3. 札の中の字の間（中・低の段）: 説明の行間・段の間・ボタンの大きさ・数の札 */
+@media (min-width:769px) and (max-height:1079px){
+  :is(.hero,.contact-hero,.legal-hero,.f-hero,.article-header):not(.x-top) :is(.hero-desc,.hero-sub,.hero-subtitle,.header-desc,p.lead){line-height:1.8!important}
+  :is(.hero,.contact-hero,.legal-hero,.f-hero):not(.x-top) h1{margin-bottom:12px!important}
+  .article-header h1{margin-bottom:10px!important}
+  .article-header .header-meta{margin-bottom:12px!important}
+  :is(.hero,.contact-hero,.legal-hero,.f-hero):not(.x-top) :is(.hero-label,.section-label,.badge,.label,.eyebrow){margin-bottom:10px!important}
+  .hero:has(.hero-card) .container{gap:16px!important}
+  .hero .hero-facts{margin-bottom:16px!important}
+  .hero .hero-desc{margin-bottom:12px!important}
+  .hero-stats{gap:10px!important}
+  .hero-stats .stat-item{padding:10px 14px 12px!important;border-top-width:5px!important}
+  .hero-stats .stat-number{font-size:clamp(1.2rem,2.7vh,1.7rem)!important}
+  :is(.hero,.contact-hero,.legal-hero,.f-hero,.article-header):not(.x-top) :is(.hero-desc,.hero-sub,.hero-subtitle,.header-desc,p.lead){font-size:min(1em,15.5px)!important}
+  :is(.hero,.contact-hero,.f-hero):not(.x-top) :is(.btn-primary,.btn-secondary,.btn-ghost,.btn){padding-top:12px!important;padding-bottom:12px!important}
+  .hero .hero-actions{gap:10px 14px!important}
+  .hero-stats .stat-label{margin-top:4px!important;line-height:1.45!important}
+  .hero-card-note{padding-top:10px!important;line-height:1.7!important}
+  .hero .kpi{margin-top:16px!important;gap:10px!important}
+  .hero .kpi div{padding:10px 14px 11px!important;line-height:1.45!important}
+  .hero .kpi b{font-size:clamp(1.15rem,2.8vh,1.6rem)!important}
+  .hero .kpi span{display:block;line-height:1.45!important}
+  .hero .md-note{margin-top:10px!important}
+}
+@media (min-width:769px) and (max-height:799px){
+  :is(.hero,.contact-hero,.legal-hero,.f-hero,.article-header):not(.x-top) :is(.hero-desc,.hero-sub,.hero-subtitle,.header-desc,p.lead){font-size:min(1em,15px)!important;line-height:1.7!important}
+  :is(.hero,.contact-hero,.legal-hero,.f-hero):not(.x-top) h1{margin-bottom:8px!important}
+  .article-header h1{margin-bottom:8px!important}
+  .article-header .header-meta{margin-bottom:8px!important}
+  :is(.hero,.contact-hero,.legal-hero,.f-hero):not(.x-top) :is(.hero-label,.section-label,.badge,.label,.eyebrow){margin-bottom:8px!important}
+  .hero:has(.hero-card) .container{gap:10px!important}
+  .hero .hero-facts{margin-bottom:10px!important}
+  .hero .hero-desc{margin-bottom:8px!important}
+  :is(.hero,.contact-hero,.f-hero):not(.x-top) :is(.btn-primary,.btn-secondary,.btn-ghost,.btn){padding-top:10px!important;padding-bottom:10px!important}
+  .hero-stats{gap:8px!important}
+  .hero-stats .stat-item{padding:8px 12px 9px!important;border-top-width:4px!important}
+  .hero-stats .stat-label{font-size:.78rem!important}
+  .hero-card-note{padding-top:6px!important;font-size:.78rem!important;line-height:1.6!important}
+  .f-toc,.g-toc,.nr-toc{margin-top:10px!important}
+}
+
+/* 4. 頭の中に図と数の帯まで入った頁（ファンド・系統用蓄電池とは）: 中・低の段は、字を左・図を右に並べ、絵は出さず、数の帯は1列に詰める */
+@media (min-width:1100px) and (max-height:1079px){
+  .hero:has(> .hero-inner):not(.x-top){padding:28px 36px 22px!important}
+  .hero:has(> .hero-inner):not(.x-top)::before{display:none!important}
+  .hero > .hero-inner:first-child{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:34px;row-gap:0;align-items:start;max-width:none!important;padding:0!important}
+  .hero > .hero-inner:first-child > *{grid-column:1;justify-self:start}
+  .hero > .hero-inner:first-child > .gap{grid-column:2;grid-row:1 / span 20;margin-top:6px!important;padding-top:0!important;border-top:0!important}
+  .hero > .hero-inner + .hero-inner{max-width:none!important;padding:0!important}
+  .hero > .hero-inner .eyebrow{margin-bottom:12px!important}
+  .hero > .hero-inner .hero-sub{font-size:min(1em,15.5px)!important;line-height:1.75!important}
+  .hero > .hero-inner .hero-cta{margin-top:16px!important;gap:10px!important}
+  .hero > .hero-inner .gap-t{margin-bottom:14px!important}
+  .hero > .hero-inner .barrow{margin-bottom:12px!important}
+  .hero > .hero-inner .gap-note{margin-top:10px!important}
+  .hero .readout{margin-top:18px!important;flex-wrap:nowrap!important}
+  .hero .readout .ri{min-width:0!important;padding:10px 12px 4px!important}
+}
+@media (min-width:1100px) and (max-height:799px){
+  .hero:has(> .hero-inner):not(.x-top){padding:20px 32px 16px!important}
+  .hero > .hero-inner .hero-cta{margin-top:12px!important}
+  .hero > .hero-inner .hero-cta .btn{padding-top:10px!important;padding-bottom:10px!important}
+  .hero .readout{margin-top:12px!important}
+}
+
+/* 5. 769〜1099px の背の低い画面とスマホ: 絵は札の右上の角に小さく置き、字を札の上から始める（前は絵の分 150px 下げていた） */
+@media (max-width:768px),(min-width:769px) and (max-width:1099px) and (max-height:1079px){
+  :is(.hero,.article-header,.contact-hero,.legal-hero,.f-hero):not(.x-top){padding-top:20px!important}
+  :is(.hero,.article-header,.contact-hero,.legal-hero,.f-hero):not(.x-top)::before{right:14px!important;top:12px!important;left:auto!important;transform:none!important;width:96px!important;height:62px!important}
+  :is(.hero,.contact-hero,.legal-hero,.f-hero):not(.x-top) :is(.hero-label,.section-label,.badge,.label,.eyebrow){margin-right:104px!important}
+  .article-header .header-meta{margin-right:104px!important}
+  .hero:has(> .hero-inner):not(.x-top){padding-top:20px!important}
+}
+@media (min-width:769px) and (max-width:1099px) and (max-height:1079px){
+  :is(.hero,.article-header,.contact-hero,.legal-hero,.f-hero):not(.x-top){padding-top:26px!important;padding-bottom:24px!important}
+  :is(.hero,.article-header,.contact-hero,.legal-hero,.f-hero):not(.x-top)::before{right:22px!important;top:16px!important;width:120px!important;height:78px!important}
+}
+@media (max-width:768px){
+  .article-header{padding-bottom:22px!important}
+  :is(.hero,.contact-hero,.legal-hero,.f-hero):not(.x-top) h1{font-size:clamp(24px,7vw,28px)!important;margin-bottom:10px!important}
+  .article-header h1{font-size:clamp(22px,6.4vw,26px)!important;margin-bottom:10px!important}
+  .article-header .header-meta{margin-bottom:10px!important}
+  :is(.hero,.contact-hero,.legal-hero,.f-hero):not(.x-top) :is(.hero-label,.section-label,.badge,.label,.eyebrow){margin-bottom:10px!important}
+  :is(.hero,.contact-hero,.legal-hero,.f-hero,.article-header):not(.x-top) :is(.hero-desc,.hero-sub,.hero-subtitle,.header-desc,p.lead){line-height:1.75!important}
+  .hero:has(.hero-card) .container{gap:16px!important}
+  .hero-stats{gap:8px!important}
+  .hero-stats .stat-item{padding:9px 12px 10px!important;border-top-width:4px!important}
+  .hero-stats .stat-number{font-size:1.45rem!important}
+  .hero-stats .stat-label{font-size:.76rem!important;margin-top:4px!important;line-height:1.45!important}
+  .hero > .hero-inner .eyebrow{margin-bottom:12px!important}
+  .hero > .hero-inner .hero-cta{margin-top:18px!important}
+  .hero .gap{margin-top:26px!important;padding-top:20px!important}
+  .hero .readout{margin-top:22px!important}
+  .hero .readout .ri{min-width:46%!important;padding:10px 10px 12px!important}
+  nav[data-scix-breadcrumb]{padding-top:8px!important}
+}
+@media (max-width:768px) and (max-height:620px){
+  :is(.hero,.article-header,.contact-hero,.legal-hero,.kh,.f-hero){margin-top:8px!important}
+  :is(.hero,.contact-hero,.legal-hero,.f-hero):not(.x-top) h1{font-size:clamp(22px,6.4vw,26px)!important}
+}
+
+/* 6. 報道資料の1本の頁の頭（scripts/newsroom_pages.py の .pr-hero）: 低の段は上の余白を詰める */
+@media (min-width:769px) and (max-height:799px){.pr-hero{padding-top:26px!important;padding-bottom:20px!important}}
+
+/* 7. トップ（日英中）の案件のカード: マーケットの一覧のカードの形（写真 12:5・県と市を名前の上の1行・出力／容量／運転を1本の帯）。
+   幅 1200px 以上は1段4枚。カードに出す項目は前と同じ（価格は出さない）。焼いた匿名の行と写真つきの行は同じ形のまま */
+.sc-img{aspect-ratio:12/5}
+.sc-body{gap:6px;padding:10px 14px 12px}
+.sc-loc{order:-1;margin-top:0;font-size:12.5px}
+@media (min-width:641px){
+  .sc-spec{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 12px;padding:5px 10px;border-radius:10px;background:#F5F7FB}
+  .sc-spec>div{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;min-width:0;padding:0;background:none;line-height:1.4}
+  .hero-market .sc-spec small{display:inline}
+  .sc-spec b{display:inline;font-size:13.5px}
+  .sc-spec .sc-cm{display:inline;margin-top:0;font-size:11px}
+}
+@media (min-width:1200px){.sc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+/* 案件名は切らずに折り返して全部出す（マーケットの一覧のカードと同じ）。名前の行数がカードごとに違っても、
+   札より下の段（価格・数の帯・手続きの棒・見た人）は同じ段のカードで下の端にそろえる */
+.sc-name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important;word-break:normal;overflow-wrap:anywhere}
+.sc-body > .sc-tags + *{margin-top:auto}
+/* 背の低いノートの画面（見える高さ 799px まで）: 名前が2〜3行に折れても1段目が下の端まで入るよう、名前の字と段の間を少し詰める。
+   英語は1段3枚で写真が大きいので、写真を少し横長に */
+@media (min-width:769px) and (max-height:799px){
+  .sc-name{font-size:15px!important;line-height:1.3!important}
+  .sc-body{gap:4px}
+  html[lang="en"] .sc-img{aspect-ratio:12/4}
+}
+@media (min-width:769px) and (max-height:1079px){
+  .hero.x-top.hero-market{padding-top:20px!important;padding-bottom:24px!important}
+  .hm-volts{margin:12px 0!important}
+  .hm-volt{padding:9px 14px!important;font-size:1rem!important}
+}
+@media (min-width:769px) and (max-height:799px){
+  .hero.x-top.hero-market{padding-top:16px!important;padding-bottom:20px!important}
+  .hm-volts{margin:10px 0!important;gap:8px!important}
+  .hm-volt{padding:7px 14px!important;border-top-width:4px!important}
+  .hero-market .hm-op{margin-top:0!important}
+  .hm-more{margin-top:12px!important}
+}
+@media (max-width:640px){
+  .sc-loc{order:0;margin-top:-4px}
+  .hm-volts{margin:10px 0!important}
+  .hm-volt{padding:9px 8px!important}
+}
+@media (max-width:768px){.hero.x-top.hero-market{padding-top:16px!important}}
+
+/* 8. それでも頭が1画面目に入らない時の詰めた並べ方（header.js の 9 が .fit-tight を付ける・字は隠さない）:
+   絵を出さずに字の幅を広げる／数の札は右に2列（会社案内・売る・買う・投資家・提携）／図の頁は字の列を広く */
+@media (min-width:769px){
+  .fit-tight:is(.hero,.article-header,.contact-hero,.legal-hero,.f-hero):not(.x-top)::before{display:none!important}
+  .fit-tight:is(.hero,.contact-hero,.legal-hero,.f-hero,.article-header):not(.x-top) :is(.hero-label,.section-label,.badge,.label,.eyebrow,.header-meta){margin-right:0!important}
+}
+@media (min-width:769px) and (max-width:1099px){
+  .fit-tight:is(.hero,.article-header,.contact-hero,.legal-hero,.f-hero):not(.x-top){padding-top:22px!important}
+}
+@media (min-width:1100px){
+  .fit-tight:is(.hero,.article-header,.contact-hero,.legal-hero,.f-hero):not(.x-top){padding-right:40px!important}
+  .fit-tight.article-header .header-inner{max-width:none!important}
+  .hero.fit-tight:has(.hero-card) .container{grid-template-columns:minmax(0,1fr) minmax(0,310px)!important;gap:10px 26px!important;align-items:center!important}
+  .fit-tight:is(.hero,.contact-hero,.legal-hero,.f-hero):not(.x-top) h1{font-size:clamp(24px,min(2.6vw,3.3vh),32px)!important}
+  .fit-tight.article-header h1{font-size:clamp(23px,min(2.8vw,3.6vh),34px)!important}
+  .hero.fit-tight:has(.hero-card) .hero-visual{margin-right:0!important}
+  .hero.fit-tight:has(.hero-card) .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .hero.fit-tight > .hero-inner:first-child{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+  .hero.fit-tight h1 .g{font-size:.8em}
+  .hero.fit-tight .readout .rl{font-size:11.5px!important;margin-top:2px!important}
+  .hero.fit-tight .kpi{gap:8px!important}
+  .hero.fit-tight:has(.hero-card) .hero-stats .stat-number{font-size:clamp(1.1rem,2.3vh,1.4rem)!important}
+}
+
+/* 9. 投資家の頁の頭の上の「ファンドのご案内」の帯: 低の段は1行に */
+@media (min-width:769px) and (max-height:799px){
+  a[href="/fund"][style*="gradient(90deg,#1F2A48"] > div{padding:6px 20px!important;gap:12px!important}
+  a[href="/fund"][style*="gradient(90deg,#1F2A48"] > div > span:last-child{padding:5px 14px!important}
+}
+
+/* 10. 英語のトップのカードは札の字が長く、4枚だと札と帯が2〜3行に割れるので3枚のまま */
+@media (min-width:1200px){html[lang="en"] .sc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
