@@ -1048,15 +1048,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 12,
-      "leadBasis": "unspecified",
+      "cod": "2027年度",
+      "codYm": "2027-10",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-20",
-      "updatedAt": null
+      "updatedAt": "2026-12-12"
     },
     {
       "id": "HV-620",
@@ -3671,10 +3671,10 @@
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
-      "status": "負担金確定",
+      "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-09-05",
-      "updatedAt": "2026-09-30"
+      "updatedAt": "2026-12-12"
     },
     {
       "id": "HV-328",
