@@ -2,7 +2,7 @@
 //   node scripts/selftest_header.mjs            # 全部
 //   CHROME_BIN=/path/to/chrome node …            # Chrome の場所を指す（無ければ試験は飛ばす）
 // 見ること:
-//  ・幅 320〜1920 × 日本語・英語・中国語: 帯の高さ 64px・頁が横に広がらない・札が折れない・広い帯（1101〜）は ロゴ → まとまり → 外の札 → ログイン → 言葉の切り替え の順で重ならず右にはみ出さない・畳んだメニュー（〜1100）は ロゴ → 言葉の切り替え → burger が1段
+//  ・幅 320〜1920 × 日本語・英語・中国語: 帯の高さ 52px・頁が横に広がらない・札が折れない・広い帯（1101〜）は ロゴ → まとまり → 外の札 → ログイン → 言葉の切り替え の順で重ならず右にはみ出さない・畳んだメニュー（〜1100）は ロゴ → 言葉の切り替え → burger が1段
 //  ・左上のロゴは3つの言葉とも同じ画像（/img/logo-navy.png）・まとまりの名前は蓄電所マーケットのトップへ
 //  ・引き出しのある札（日本語: 買いたい・売りたい・ナレッジ・市場リサーチ／英語: ナレッジ・市場リサーチ）の動き:
 //      マウス＝合わせると開く・下ろす途中で閉じない・押すと頁へ（preventDefault されない）・離れると閉じる（押して固定されない）・別の札に合わせると前の札は閉じる・外を押すと閉じる
@@ -107,7 +107,7 @@ const WIDTHS = (process.env.WIDTHS || '320,375,420,768,1024,1100,1101,1150,1199,
 for (const [lg, url, logoHref] of PAGES) for (const w of WIDTHS) {
   const p = await page({ w, h: 700, mobile: w < 500 }); await p.go(BASE + url);
   const m = await p.eval(MEASURE); const at = `[${lg} ${w}px] `;
-  ok(at + '帯の高さ 64px', m.hdrH === 64, String(m.hdrH));
+  ok(at + '帯の高さ 52px', m.hdrH === 52, String(m.hdrH));
   ok(at + '頁が横に広がらない', m.scrollW <= m.W, `${m.scrollW}>${m.W}`);
   ok(at + '並び・はみ出し・折れ', m.bad.length === 0, m.bad.join(' / '));
   ok(at + 'ロゴは ScienceX の紺の版で固定・行き先は会社サイトのトップ', m.logoSrc === '/img/logo-navy.png' && m.logoHref === logoHref, `${m.logoSrc} ${m.logoHref}`);
@@ -251,7 +251,7 @@ for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
 
 // ---- 5. ログインの持ち越し（2026-11-23 中島「サイエンスのTOPに行くとログアウトする仕様はおかしい。ログインしたままにして。」） ----
 // マーケットにログイン中（作り物の答え）なら: 上の帯・畳んだメニュー・下の帯が人の印＋ログアウトになり「ログイン」「無料で登録」が無い・人の印はリンクでない・名前は字のまま（HTML にしない）・
-// 帯の寸法は今のまま（高さ 64px・重ならない・横に広がらない）・トップのカードに価格の段・「登録のあとに見られます」を出さない・頁の「無料登録」の誘いの字を替える。
+// 帯の寸法は今のまま（高さ 52px・重ならない・横に広がらない）・トップのカードに価格の段・「登録のあとに見られます」を出さない・頁の「無料登録」の誘いの字を替える。
 // ログインしていない答えなら今のまま。印（localStorage）だけ残っている人は、答えでログインなしの形に戻る。
 {
   const SIGNED = `(() => {
@@ -271,7 +271,7 @@ for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
     const s = await p.eval(SIGNED), m = await p.eval(MEASURE); const at = `[ログイン中 ${lg} ${url} ${w}px] `;
     ok(at + '3か所がログイン中の形・「ログイン」「無料で登録」が無い', s.attr === '1' && s.inN === 3 && s.logins === 0, JSON.stringify(s));
     ok(at + '人の印はリンクでない・名前と頭文字は字のまま', s.meLinks === 0 && s.name === '試験 花子' && s.av === '試' && s.nameHtml === '試験 花子', JSON.stringify(s));
-    ok(at + '帯の高さ 64px・頁が横に広がらない・並び', m.hdrH === 64 && m.scrollW <= m.W && m.bad.length === 0, `${m.hdrH} ${m.scrollW}/${m.W} ${m.bad.join(' / ')}`);
+    ok(at + '帯の高さ 52px・頁が横に広がらない・並び', m.hdrH === 52 && m.scrollW <= m.W && m.bad.length === 0, `${m.hdrH} ${m.scrollW}/${m.W} ${m.bad.join(' / ')}`);
     ok(at + '頁の「無料登録」の誘いの字が残らない', s.regText === 0, String(s.regText));
     if (top) ok(at + 'トップのカードに価格の段・仮置きが残らない・「登録のあと」を出さない', s.prices > 0 && s.waits === 0 && !s.hmPr, JSON.stringify(s));
     await p.close();

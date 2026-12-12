@@ -134,12 +134,12 @@
     '.scix-header,.scix-header *,.scix-header *::before,.scix-header *::after{margin:0;padding:0;box-sizing:border-box}',
 
     '/* === Body offset for fixed header === */',
-    'body{padding-top:64px!important}',
+    'body{padding-top:52px!important}',
 
     '/* === Header bar === */',
     '/* 2026-11-15: 蓄電所マーケットと同じ、温かい白・丸み・側ごとの色にそろえた。ロゴは名刺と同じ紺のまま */',
     '.scix-header{',
-    '  position:fixed;top:0;left:0;right:0;height:64px;',
+    '  position:fixed;top:0;left:0;right:0;height:52px;',   // ノートの画面（見える高さ 580〜760px）に合わせて 64px→52px。蓄電所マーケットの上の帯と同じ高さ
     '  background:#fff;',
     '  z-index:9999;',
     '  border-bottom:2px solid #1F2A48;',
@@ -207,6 +207,12 @@
     '@media(min-width:1101px) and (max-width:1279px){.scix-header-nav{--fs:13.5px;--px:6px;margin-left:8px}.scix-nav-sep{margin:0 4px 0 6px}.scix-header.is-ja .scix-mg .scix-nav-main{font-size:15.5px;gap:6px;padding:0 8px 0 7px}.scix-header.is-ja .scix-mg .scix-ic{width:20px;height:20px}}',
     '/* 全言語とも 1200px から名前を枠の中に置き、1101〜1199 だけ枠の上の縁の見出し（12px・帯の中に収める）にする */',
     '@media(min-width:1101px) and (max-width:1199px){.scix-header .scix-mg-name{position:absolute;left:13px;top:-7px;height:auto;gap:5px;padding:0 6px;background:#fff;font-size:12px;font-weight:800;color:#3A4663}.scix-header .scix-mg-name::after{display:none}.scix-header .scix-mg-mark{width:15px;height:15px}.scix-header .scix-mg .scix-nav-main{font-size:15.5px;gap:6px;padding:0 8px 0 7px}.scix-header .scix-mg .scix-ic{width:20px;height:20px}}',
+    '/* 高さ 52px の帯に合わせたまとまりの大きさ（蓄電所マーケットの dr2.css の「ノートの画面に合わせた上の帯」と同じ値）。ロゴの大きさと位置は変えない */',
+    '@media(min-width:1101px){.scix-mg{height:40px;padding:0 4px;border-radius:13px}.scix-mg > .scix-nav-dd{height:32px}.scix-mg .scix-nav-main{height:32px;padding:0 8px 0 7px;font-size:14.5px;border-radius:10px}.scix-mg-name{padding:0 10px 0 5px;font-size:13.5px}.scix-mg-mark{width:22px;height:22px}.scix-mg .scix-ic{width:18px;height:18px}.scix-mg .scix-nav-dd-menu{top:calc(100% + 10px)}.scix-nav-sep{height:22px}}',
+    '@media(min-width:1360px){.scix-auth a.scix-login{padding:6px 12px 6px 10px}.scix-auth a.scix-mk{padding:8px 16px;font-size:14px}}',
+    '@media(min-width:1101px) and (max-width:1359px){.scix-auth a.scix-login{padding:7px 9px}.scix-auth a.scix-mk{padding:8px 14px}}',
+    '@media(min-width:1440px){.scix-mg .scix-nav-main{font-size:15px}.scix-mg .scix-ic{width:19px;height:19px}}',
+    '@media(min-width:1101px) and (max-width:1199px){.scix-header .scix-mg-name{top:-6px}}',
     '.scix-header-nav a:focus-visible,.scix-nav-dd-toggle:focus-visible,.scix-mg-name:focus-visible{outline:2px solid #F97316;outline-offset:2px}',
 
     '/* === Dropdown groups (買いたい / 売りたい / ナレッジ / 市場リサーチ) === */',
@@ -2207,7 +2213,7 @@
       var cur = null, queued = false;
       function pick() {
         queued = false;
-        bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 66);
+        bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 54);   // 帯は上の帯（52px）の下に留まる
         var line = 150, best = null;
         for (var i = 0; i < pairs.length; i++) { if (pairs[i].el.offsetParent !== null && pairs[i].el.getBoundingClientRect().top <= line) best = pairs[i]; }
         if (best === cur) return;
@@ -2248,6 +2254,93 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   })(); } catch (err) { /* 開けなくても最初の行は読める */ }
+
+  // --------------- 9. 頭の説明を、画面に入らない時だけ頭の数行で切る（2026-12-13） ---------------
+  // 頭（冒頭の札）の大きさは theme.css の「20. 画面の高さに合わせる」で画面の高さに合わせて小さくしてある。それでも字の量で
+  // 1画面目に頭が入らない時だけ、説明の段を頭の数行で切り、「続きを読む」で全部開く（蓄電所マーケットの入口の頁と同じ形）。
+  // 字は1字も変えない（HTML には全文がそのまま残る＝検索と読み上げは全文を読む）。JavaScript が動かない時は全部見える。
+  // 入る画面では何もしない。一度開いたら、画面の大きさを変えても畳み直さない。
+  try { (function () {
+    var HERO = '.hero:not(.x-top),.contact-hero,.legal-hero,.f-hero,.article-header';
+    var SKIP = '.hero-actions,.hero-cta,.hero-card,.hero-visual,.gap,.readout,.kpi,.lp-go,.rp-btns,.fl-upd,.fl-toc,.hero-facts,.header-meta,nav,ul,ol,table,form,button';
+    var LABEL = isEn ? 'Read more' : (isZh ? '展开全文' : '続きを読む');
+    var hero, ps = [], wrap, opened = false, timer = 0;
+    function textLen(e) { return (e.textContent || '').replace(/\s+/g, '').length; }
+    function linkLen(e) { var n = 0; [].forEach.call(e.querySelectorAll('a'), function (a) { n += textLen(a); }); return n; }
+    function pick() {
+      hero = document.querySelector(HERO);
+      if (!hero) return false;
+      ps = [].filter.call(hero.querySelectorAll('p'), function (p) {
+        if (p.closest(SKIP) || p.classList.contains('fit-more-p')) return false;
+        var n = textLen(p);
+        return n >= 30 && linkLen(p) < n * 0.5;   // 案内のリンクだけの行（売却査定へ → など）は切らない
+      });
+      return ps.length > 0;
+    }
+    function mobile() { return window.innerWidth <= 768; }
+    // 入っているか: 記事は本文の始まりが画面の 8 割（スマホは 8.5 割）より上、ほかは頭の下の端が画面の下の端より上
+    function over() {
+      var vh = window.innerHeight, y = window.pageYOffset || 0;
+      if (hero.classList.contains('article-header')) {
+        var b = document.querySelector('.article-body') || hero.nextElementSibling, f = b && b.firstElementChild;
+        while (f && !f.getBoundingClientRect().height) f = f.nextElementSibling;   // 本文の最初の段（余白の下の字の頭）
+        var t = (f || b) ? (f || b).getBoundingClientRect().top + y : hero.getBoundingClientRect().bottom + y;
+        return t - vh * (mobile() ? 0.85 : 0.8);
+      }
+      // 見える高さが 800〜1079px（1920×1080 など）の画面は、次の区画の見出しが1画面目に見えるよう頭を画面の 4 分の 3 までに
+      var lim = (!mobile() && vh >= 800 && vh < 1080) ? vh * 0.75 : vh;
+      return hero.getBoundingClientRect().bottom + y - lim;
+    }
+    function lineH(p) { var cs = getComputedStyle(p), lh = parseFloat(cs.lineHeight); return isNaN(lh) ? parseFloat(cs.fontSize) * 1.8 : lh; }
+    function unfold() {
+      hero.classList.remove('fit-fold', 'fit-tight');
+      ps.forEach(function (p) { p.classList.remove('fit-c', 'fit-x'); p.style.webkitLineClamp = ''; p.style.lineClamp = ''; });
+    }
+    function fold() {
+      if (opened || !hero) return;
+      unfold();
+      if (over() <= 0) return;
+      // 1段目: 字は隠さず、並べ方を詰める（theme.css の .fit-tight＝絵を出さず字の幅を広げる・数の札を右に2列など）。スマホの幅は使わない
+      if (!mobile()) { hero.classList.add('fit-tight'); if (over() <= 0) return; }
+      if (!ps.length) return;
+      // 2段目: 説明の段を頭の数行で切る
+      var o = over();
+      var first = ps[0], lh = lineH(first), lines = Math.round(first.getBoundingClientRect().height / lh);
+      var n, rest = 0; ps.slice(1).forEach(function (p) { rest += p.getBoundingClientRect().height + lh * 0.5; });
+      if (mobile()) {
+        if (o <= 0 || (lines <= 4 && !rest)) return;   // スマホは、頭が画面に入らず説明が長い時だけ頭の3行に
+        n = Math.min(3, lines);
+      } else {
+        if (o <= 0) return;
+        var need = o + 40 - rest;                    // 40 は「続きを読む」の行の分
+        n = need > 0 ? lines - Math.ceil(need / lh) : lines;
+        n = Math.max(2, Math.min(n, lines));
+        if (n >= lines && !rest) return;             // 切っても縮まない
+      }
+      if (!wrap) {
+        wrap = document.createElement('p');
+        wrap.className = 'fit-more-p';
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'fit-more'; b.textContent = LABEL; b.setAttribute('aria-expanded', 'false');
+        b.addEventListener('click', function () { opened = true; hero.classList.remove('fit-fold'); ps.forEach(function (p) { p.classList.remove('fit-c', 'fit-x'); p.style.webkitLineClamp = ''; p.style.lineClamp = ''; }); b.setAttribute('aria-expanded', 'true'); });
+        wrap.appendChild(b);
+      }
+      if (wrap.previousElementSibling !== first) first.parentNode.insertBefore(wrap, first.nextSibling);
+      first.classList.add('fit-c'); first.style.webkitLineClamp = String(n); first.style.lineClamp = String(n);
+      ps.slice(1).forEach(function (p) { p.classList.add('fit-x'); });
+      hero.classList.add('fit-fold');
+    }
+    function run() { try { fold(); } catch (err) { if (hero) unfold(); } }
+    function start() {
+      pick();
+      if (!hero) return;
+      run();
+      window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(run, 150); });
+      window.addEventListener('load', function () { run(); setTimeout(run, 700); });   // 字の形（ウェブフォント）が入ったあとにもう一度
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })(); } catch (err) { /* 切れなくても頭は全部見える */ }
 
   // --------------- 6. 面談の予約について ---------------
   // 2026-09-05 撤去。Googleカレンダーの「予約スケジュール」は Google Meet のリンクを発行するため、
