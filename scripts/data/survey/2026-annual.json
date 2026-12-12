@@ -1,0 +1,695 @@
+{
+ "asOf": "2026-12-12",
+ "cod": {
+  "base": 272,
+  "live": 5,
+  "n": 116,
+  "rows": [
+   {
+    "done": 22,
+    "half": "2026年度下期",
+    "n": 23,
+    "other": 0,
+    "right": 1
+   },
+   {
+    "done": 31,
+    "half": "2027年度上期",
+    "n": 38,
+    "other": 0,
+    "right": 7
+   },
+   {
+    "done": 21,
+    "half": "2027年度下期",
+    "n": 25,
+    "other": 1,
+    "right": 3
+   },
+   {
+    "done": 14,
+    "half": "2028年度上期",
+    "n": 17,
+    "other": 0,
+    "right": 3
+   },
+   {
+    "done": 3,
+    "half": "2028年度下期",
+    "n": 6,
+    "other": 0,
+    "right": 3
+   },
+   {
+    "done": 2,
+    "half": "2029年度以降",
+    "n": 7,
+    "other": 0,
+    "right": 5
+   }
+  ]
+ },
+ "frame": {
+  "byArea": {
+   "madeOn": "2026-12-12",
+   "month": "2026-11",
+   "rows": [
+    {
+     "area": "北海道",
+     "frame": 5.48,
+     "primary": 4.07
+    },
+    {
+     "area": "東北",
+     "frame": 3.3,
+     "primary": 4.39
+    },
+    {
+     "area": "東京",
+     "frame": 1.13,
+     "primary": 1.91
+    },
+    {
+     "area": "中部",
+     "frame": 1.91,
+     "primary": 2.5
+    },
+    {
+     "area": "北陸",
+     "frame": 6.64,
+     "primary": 4.59
+    },
+    {
+     "area": "関西",
+     "frame": 6.84,
+     "primary": 4.17
+    },
+    {
+     "area": "中国",
+     "frame": 4.86,
+     "primary": 2.94
+    },
+    {
+     "area": "四国",
+     "frame": 4.39,
+     "primary": 0.9
+    },
+    {
+     "area": "九州",
+     "frame": 1.88,
+     "primary": 4.79
+    }
+   ]
+  },
+  "monthly": [
+   {
+    "bid": 154.8,
+    "issue": "2026-04",
+    "month": "2026-04",
+    "need": 500.6,
+    "per100": 30.9,
+    "yen": 12.29
+   },
+   {
+    "bid": 201.1,
+    "issue": "2026-05",
+    "month": "2026-05",
+    "need": 498.2,
+    "per100": 40.4,
+    "yen": 12.53
+   },
+   {
+    "bid": 256.1,
+    "issue": "2026-06",
+    "month": "2026-06",
+    "need": 497.1,
+    "per100": 51.5,
+    "yen": 11.71
+   },
+   {
+    "bid": 322.7,
+    "issue": "2026-07",
+    "month": "2026-07",
+    "need": 495.7,
+    "per100": 65.1,
+    "yen": 10.25
+   },
+   {
+    "bid": 365.0,
+    "issue": "2026-08",
+    "month": "2026-08",
+    "need": 497.4,
+    "per100": 73.4,
+    "yen": 9.63
+   },
+   {
+    "bid": 418.4,
+    "issue": "2026-10",
+    "month": "2026-09",
+    "need": 497.8,
+    "per100": 84.0,
+    "yen": 5.79
+   },
+   {
+    "bid": 463.5,
+    "issue": "2026-11",
+    "month": "2026-10",
+    "need": 501.5,
+    "per100": 92.4,
+    "yen": 2.69
+   },
+   {
+    "bid": 490.9,
+    "issue": "2026-12",
+    "month": "2026-11",
+    "need": 500.1,
+    "per100": 98.2,
+    "yen": 2.8
+   }
+  ]
+ },
+ "gap": {
+  "area": [
+   {
+    "area": "東北",
+    "list": 27,
+    "req": 10
+   },
+   {
+    "area": "東京",
+    "list": 73,
+    "req": 14
+   },
+   {
+    "area": "中部",
+    "list": 58,
+    "req": 11
+   },
+   {
+    "area": "関西",
+    "list": 23,
+    "req": 10
+   },
+   {
+    "area": "中国",
+    "list": 15,
+    "req": 5
+   },
+   {
+    "area": "九州",
+    "list": 69,
+    "req": 5
+   },
+   {
+    "area": "そのほかの管区",
+    "list": 7,
+    "req": 3
+   }
+  ],
+  "areaSet": 14,
+  "cod": [
+   {
+    "limit": "2027-09",
+    "list": 116,
+    "req": 3
+   },
+   {
+    "limit": "2028-03",
+    "list": 147,
+    "req": 7
+   }
+  ],
+  "codKnown": 183,
+  "codSet": 16,
+  "listings": 272,
+  "requests": 18,
+  "sale": [
+   {
+    "k": "完成渡し",
+    "list": 186,
+    "req": 6
+   },
+   {
+    "k": "権利渡し",
+    "list": 87,
+    "req": 13
+   }
+  ],
+  "saleSet": 16
+ },
+ "issue": "2026-annual",
+ "kind": "annual",
+ "lead": {
+  "all": {
+   "median": 18,
+   "n": 129,
+   "q1": 8,
+   "q3": 27
+  },
+  "base": 272,
+  "byArea": [
+   {
+    "k": "東北",
+    "median": 42,
+    "n": 9,
+    "q1": 18,
+    "q3": 48
+   },
+   {
+    "k": "東京",
+    "median": 7,
+    "n": 39,
+    "q1": 4,
+    "q3": 11.5
+   },
+   {
+    "k": "中部",
+    "median": 18,
+    "n": 23,
+    "q1": 12.5,
+    "q3": 23
+   },
+   {
+    "k": "関西",
+    "median": 18,
+    "n": 13,
+    "q1": 12,
+    "q3": 24
+   },
+   {
+    "k": "九州",
+    "median": 27.5,
+    "n": 38,
+    "q1": 12.5,
+    "q3": 31
+   }
+  ],
+  "byScheme": [
+   {
+    "k": "完成渡し",
+    "median": 9.5,
+    "n": 64,
+    "q1": 6,
+    "q3": 15
+   },
+   {
+    "k": "権利渡し",
+    "median": 26,
+    "n": 64,
+    "q1": 18,
+    "q3": 35
+   }
+  ],
+  "byVoltage": [
+   {
+    "k": "高圧",
+    "median": 12,
+    "n": 91,
+    "q1": 6,
+    "q3": 18
+   },
+   {
+    "k": "特別高圧",
+    "median": 31,
+    "n": 38,
+    "q1": 28,
+    "q3": 40.5
+   }
+  ],
+  "n": 129
+ },
+ "mix": {
+  "all": {
+   "ehv": 50,
+   "hvDone": 176,
+   "hvRight": 39,
+   "n": 272,
+   "other": 7
+  },
+  "rows": [
+   {
+    "area": "東北",
+    "ehv": 5,
+    "hvDone": 20,
+    "hvRight": 1,
+    "n": 27,
+    "other": 1
+   },
+   {
+    "area": "東京",
+    "ehv": 4,
+    "hvDone": 57,
+    "hvRight": 11,
+    "n": 73,
+    "other": 1
+   },
+   {
+    "area": "中部",
+    "ehv": 7,
+    "hvDone": 41,
+    "hvRight": 9,
+    "n": 58,
+    "other": 1
+   },
+   {
+    "area": "関西",
+    "ehv": 3,
+    "hvDone": 10,
+    "hvRight": 8,
+    "n": 23,
+    "other": 2
+   },
+   {
+    "area": "中国",
+    "ehv": 3,
+    "hvDone": 10,
+    "hvRight": 1,
+    "n": 15,
+    "other": 1
+   },
+   {
+    "area": "九州",
+    "ehv": 28,
+    "hvDone": 32,
+    "hvRight": 8,
+    "n": 69,
+    "other": 1
+   },
+   {
+    "area": "そのほかの管区",
+    "ehv": 0,
+    "hvDone": 6,
+    "hvRight": 1,
+    "n": 7,
+    "other": 0
+   }
+  ]
+ },
+ "schedule": [
+  {
+   "d": "2027-01-01",
+   "k": "need",
+   "t": "全国の必要量が2027年1月の値に替わる",
+   "u": "https://www.eprx.or.jp/information/requirements_table.php",
+   "w": "一次調整力 −8MW、二次調整力① +4MW、二次調整力② −22MW、三次調整力① +89MW、複合商品 +69MW"
+  },
+  {
+   "d": "2027-01-19",
+   "k": "auction",
+   "t": "長期脱炭素電源オークション（応札年度2026）の応札受付",
+   "u": "https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf",
+   "w": ""
+  },
+  {
+   "d": "2027-02-01",
+   "k": "need",
+   "t": "全国の必要量が2027年2月の値に替わる",
+   "u": "https://www.eprx.or.jp/information/requirements_table.php",
+   "w": "一次調整力 +14MW、二次調整力① +4MW、二次調整力② −25MW、三次調整力① +23MW、複合商品 −26MW"
+  },
+  {
+   "d": "2027-03-01",
+   "k": "need",
+   "t": "全国の必要量が2027年3月の値に替わる",
+   "u": "https://www.eprx.or.jp/information/requirements_table.php",
+   "w": "一次調整力 +22MW、二次調整力① +1MW、二次調整力② −24MW、三次調整力① −249MW、複合商品 −281MW"
+  }
+ ],
+ "sourceGeneratedAt": "2026-12-12T06:51:06.373Z",
+ "survey": {
+  "asOf": "2026-12-12",
+  "funnel": {
+   "buckets": {
+    "10to49": 6,
+    "5to9": 6,
+    "ge50": 5,
+    "lt5": 1
+   },
+   "lt10": 7,
+   "steps": [
+    {
+     "key": "all",
+     "max": 272,
+     "median": 272,
+     "min": 272,
+     "q1": 272,
+     "q3": 272
+    },
+    {
+     "key": "grid_area",
+     "max": 272,
+     "median": 224.5,
+     "min": 73,
+     "q1": 155,
+     "q3": 271
+    },
+    {
+     "key": "voltage",
+     "max": 269,
+     "median": 199.5,
+     "min": 68,
+     "q1": 143.5,
+     "q3": 219
+    },
+    {
+     "key": "sale_type",
+     "max": 269,
+     "median": 46.5,
+     "min": 12,
+     "q1": 40.25,
+     "q3": 149
+    },
+    {
+     "key": "grid_stage",
+     "max": 269,
+     "median": 30.5,
+     "min": 2,
+     "q1": 15.75,
+     "q3": 66.75
+    },
+    {
+     "key": "cod",
+     "max": 269,
+     "median": 12,
+     "min": 2,
+     "q1": 7,
+     "q3": 48
+    }
+   ],
+   "zero": 0
+  },
+  "hvCompleted": {
+   "all": {
+    "both": 72,
+    "n": 176,
+    "paid": 87,
+    "soon": 126
+   },
+   "bothPastDue": 5,
+   "bothRunning": 11,
+   "codLimit": "2027-12",
+   "excludesBoth": true,
+   "rows": [
+    {
+     "area": "東北",
+     "both": 15,
+     "n": 20,
+     "paid": 16,
+     "soon": 17
+    },
+    {
+     "area": "東京",
+     "both": 11,
+     "n": 57,
+     "paid": 17,
+     "soon": 34
+    },
+    {
+     "area": "中部",
+     "both": 16,
+     "n": 41,
+     "paid": 19,
+     "soon": 28
+    },
+    {
+     "area": "関西",
+     "both": 5,
+     "n": 10,
+     "paid": 6,
+     "soon": 8
+    },
+    {
+     "area": "中国",
+     "both": 7,
+     "n": 10,
+     "paid": 7,
+     "soon": 10
+    },
+    {
+     "area": "九州",
+     "both": 14,
+     "n": 32,
+     "paid": 18,
+     "soon": 24
+    },
+    {
+     "area": "そのほかの管区",
+     "both": 4,
+     "n": 6,
+     "paid": 4,
+     "soon": 5
+    }
+   ]
+  },
+  "issue": "2026-12",
+  "listings": {
+   "n": 272,
+   "running": 11,
+   "withCod": 183,
+   "withStage": 236
+  },
+  "requests": {
+   "n": 18,
+   "set": {
+    "cod": 16,
+    "grid_area": 14,
+    "grid_stage": 12,
+    "sale_type": 16,
+    "voltage": 16
+   }
+  },
+  "source": {
+   "cards": "https://dealroom.scix.co.jp/api/open/cards",
+   "needs": "https://dealroom.scix.co.jp/api/open/needs"
+  },
+  "sourceGeneratedAt": "2026-12-12T06:51:06.373Z",
+  "stageByArea": {
+   "all": {
+    "before": 131,
+    "n": 272,
+    "none": 36,
+    "paid": 105
+   },
+   "rows": [
+    {
+     "area": "東北",
+     "before": 7,
+     "n": 27,
+     "none": 3,
+     "paid": 17
+    },
+    {
+     "area": "東京",
+     "before": 44,
+     "n": 73,
+     "none": 11,
+     "paid": 18
+    },
+    {
+     "area": "中部",
+     "before": 23,
+     "n": 58,
+     "none": 11,
+     "paid": 24
+    },
+    {
+     "area": "関西",
+     "before": 14,
+     "n": 23,
+     "none": 3,
+     "paid": 6
+    },
+    {
+     "area": "中国",
+     "before": 3,
+     "n": 15,
+     "none": 4,
+     "paid": 8
+    },
+    {
+     "area": "九州",
+     "before": 39,
+     "n": 69,
+     "none": 3,
+     "paid": 27
+    },
+    {
+     "area": "そのほかの管区",
+     "before": 1,
+     "n": 7,
+     "none": 1,
+     "paid": 5
+    }
+   ]
+  }
+ },
+ "weekly": [
+  {
+   "ehv": 15,
+   "hv": 109,
+   "n": 124,
+   "week": "2026-09-21"
+  },
+  {
+   "ehv": 16,
+   "hv": 113,
+   "n": 129,
+   "week": "2026-09-28"
+  },
+  {
+   "ehv": 17,
+   "hv": 117,
+   "n": 134,
+   "week": "2026-10-05"
+  },
+  {
+   "ehv": 18,
+   "hv": 115,
+   "n": 133,
+   "week": "2026-10-12"
+  },
+  {
+   "ehv": 17,
+   "hv": 133,
+   "n": 153,
+   "week": "2026-10-19"
+  },
+  {
+   "ehv": 24,
+   "hv": 150,
+   "n": 177,
+   "week": "2026-10-26"
+  },
+  {
+   "ehv": 20,
+   "hv": 206,
+   "n": 229,
+   "week": "2026-11-02"
+  },
+  {
+   "ehv": 21,
+   "hv": 219,
+   "n": 243,
+   "week": "2026-11-09"
+  },
+  {
+   "ehv": 46,
+   "hv": 230,
+   "n": 279,
+   "week": "2026-11-16"
+  },
+  {
+   "ehv": 47,
+   "hv": 211,
+   "n": 261,
+   "week": "2026-11-23"
+  },
+  {
+   "ehv": 49,
+   "hv": 199,
+   "n": 253,
+   "week": "2026-11-30"
+  }
+ ],
+ "year": 2026
+}

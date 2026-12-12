@@ -8,6 +8,7 @@
 元: 蓄電所マーケットの、登録なしで読める公開の口（/market-data のカードの段と同じ元）
   /api/open/cards   販売中の案件のカード（使う欄: 管区 area・電圧 voltage・渡し方 saleType・電力の手続きの段 gs.level・運転開始の見込み op）
   /api/open/needs   買主のリクエスト（使う欄: rows の grid_area・voltage・sale_type・grid_stage・cod の値）
+  年のまとめ（/research/survey/<YYYY>-annual）は build_survey_annual.py が同じ部品で作り、控え <YYYY>-annual.json があればここの焼き直しに一緒に乗る。
   価格・案件名・番号・市区町村・写真・見た人の数・買主の属性は読んでも数えに使わず、控えにも頁にも書かない（O16-19・O07-60）。
 
 数えるもの（count()）:
@@ -771,8 +772,8 @@ def render_issue(d, lang):
     return page_head(lang, tx["title"], tx["desc"], path, alt, jsonld) + body
 
 
-def render_index(issues, lang):
-    """号の一覧 /research/survey（英語 /en/research/survey）。新しい号が上。"""
+def render_index(issues, lang, annuals=()):
+    """号の一覧 /research/survey（英語 /en/research/survey）。新しい号が上。年のまとめ（build_survey_annual.py）は、時点の新しい順に同じ並びへ入れる。"""
     J = lang == "ja"
     path, alt = ("/research/survey", "/en/research/survey") if J else ("/en/research/survey", "/research/survey")
     org = bmd.ORG if J else bmd.EN_ORG
@@ -785,20 +786,26 @@ def render_index(issues, lang):
         title = "Chikudensho Market Survey: Monthly Japan BESS Count | ScienceX"
         desc = ("A monthly fixed-date count of battery storage projects for sale and buyer requests on Chikudensho Market in Japan. Charts and CSV.")
         crumb = [("Home", "/en"), ("Market Research", "/en/research"), ("Chikudensho Market Survey", path)]
-    li = []
+    li, names = [], []
     for d in issues:
         tx = texts(d, lang)
         p = path + "/" + d["issue"]
+        names.append((d["asOf"], d["issue"], (f'蓄電所マーケット調べ {ja_ym(d["issue"])}号' if J else f'Chikudensho Market Survey, {en_ym(d["issue"])}')))
         li.append(f'<li><a class="t" href="{p}">' + (f'蓄電所マーケット調べ {ja_ym(d["issue"])}号' if J else f'Chikudensho Market Survey, {en_ym(d["issue"])}') + '</a>'
                   f'<div class="d">' + (f'{ja_day(d["asOf"])}時点・売り案件{d["listings"]["n"]}件・買主のリクエスト{d["requests"]["n"]}件・CSV あり' if J else
                                         f'As of {en_day(d["asOf"])} &middot; {d["listings"]["n"]} listings &middot; {d["requests"]["n"]} buyer requests &middot; CSV') + '</div>'
                   f'<p>{_esc(tx["sub"])}</p></li>')
+    if annuals:
+        import build_survey_annual as bsa   # 年のまとめの行（遅く読む: 互いに読み合うため）
+        both = [(d["asOf"], 0, x) for d, x in zip(issues, li)] + [(a["asOf"], 1, bsa.index_li(a, lang)) for a in annuals]
+        li = [x for _, _, x in sorted(both, key=lambda t: (t[0], t[1]), reverse=True)]
+        names += [(a["asOf"], a["issue"], bsa.name_of(a, lang)) for a in annuals]
+        names.sort(key=lambda t: t[0], reverse=True)
     jsonld = "\n".join([
         bmd.ld({"@context": "https://schema.org", "@type": "CollectionPage", "@id": BASE + path + "#webpage", "url": BASE + path, "name": title,
                 "description": desc, "inLanguage": lang, "publisher": org,
                 "mainEntity": {"@type": "ItemList", "itemListElement": [
-                    {"@type": "ListItem", "position": i + 1, "url": f'{BASE}{path}/{d["issue"]}',
-                     "name": (f'蓄電所マーケット調べ {ja_ym(d["issue"])}号' if J else f'Chikudensho Market Survey, {en_ym(d["issue"])}')} for i, d in enumerate(issues)]}}),
+                    {"@type": "ListItem", "position": i + 1, "url": f'{BASE}{path}/{iss}', "name": nm} for i, (_, iss, nm) in enumerate(names)]}}),
         bmd.ld(bmd.crumbs([(n, BASE + u) for n, u in crumb])),
     ])
     if J:
@@ -836,19 +843,19 @@ def render_index(issues, lang):
 
 
 # ---------------------------------------------------------------- sitemap
-def sync_sitemap(text, issues):
-    """調べの頁の行（一覧と各号・日英）を、互いの hreflang つきで置く。無い行は終わりに足す。lastmod は今の値を残す（新しい行は号の時点）。"""
+def sync_sitemap(text, issues, annuals=()):
+    """調べの頁の行（一覧と各号・日英）を、互いの hreflang つきで置く。無い行は終わりに足す。lastmod は今の値を残す（新しい行は号の時点。号の時点のほうが新しければ、そちらに進める）。"""
     def line(path, alt, lang, prio, lastmod):
         u, a = BASE + path, BASE + alt
         other = "en" if lang == "ja" else "ja"
         m = re.search(r"<url><loc>" + re.escape(u) + r"</loc>.*?<lastmod>([0-9-]{10})</lastmod>", text)
         return u, (f'  <url><loc>{u}</loc><xhtml:link rel="alternate" hreflang="{lang}" href="{u}"/><xhtml:link rel="alternate" hreflang="{other}" href="{a}"/>'
-                   f'<priority>{prio}</priority><lastmod>{m.group(1) if m else lastmod}</lastmod></url>\n')
+                   f'<priority>{prio}</priority><lastmod>{max(m.group(1), lastmod) if m else lastmod}</lastmod></url>\n')
     if not issues:
         return text
-    newest = issues[0]["asOf"]
+    newest = max(d["asOf"] for d in list(issues) + list(annuals))   # 一覧の行は、いちばん新しい号・年のまとめの時点（lastmod は後ろへ戻さない）
     want = [line("/research/survey", "/en/research/survey", "ja", "0.7", newest), line("/en/research/survey", "/research/survey", "en", "0.6", newest)]
-    for d in issues:
+    for d in list(issues) + list(annuals):
         want.append(line("/research/survey/" + d["issue"], "/en/research/survey/" + d["issue"], "ja", "0.7", d["asOf"]))
         want.append(line("/en/research/survey/" + d["issue"], "/research/survey/" + d["issue"], "en", "0.6", d["asOf"]))
     for u, ln in want:
@@ -861,8 +868,17 @@ def sync_sitemap(text, issues):
 
 
 # ---------------------------------------------------------------- 焼く
-def outputs(issues):
+def load_annuals():
+    import build_survey_annual as bsa
+    return bsa.load_annuals()
+
+
+def outputs(issues, annuals=None):
+    annuals = load_annuals() if annuals is None else annuals
     pages = {}
+    if annuals:
+        import build_survey_annual as bsa
+        pages.update(bsa.outputs(annuals))
     for d in issues:
         i = d["issue"]
         pages[f"research/survey/{i}/index.html"] = render_issue(d, "ja")
@@ -870,10 +886,10 @@ def outputs(issues):
         pages[csv_path(i, "ja").lstrip("/")] = issue_csv(d, "ja")
         pages[csv_path(i, "en").lstrip("/")] = issue_csv(d, "en")
     if issues:
-        pages["research/survey/index.html"] = render_index(issues, "ja")
-        pages["en/research/survey/index.html"] = render_index(issues, "en")
+        pages["research/survey/index.html"] = render_index(issues, "ja", annuals)
+        pages["en/research/survey/index.html"] = render_index(issues, "en", annuals)
         with open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8") as fh:
-            pages["sitemap.xml"] = sync_sitemap(fh.read(), issues)
+            pages["sitemap.xml"] = sync_sitemap(fh.read(), issues, annuals)
     return pages
 
 
@@ -906,6 +922,11 @@ def main():
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(issue_text(d))
         print(f"[ok] {issue} 号の控えを書いた: 売り案件 {d['listings']['n']}件・リクエスト {d['requests']['n']}件・時点 {as_of}")
+    return main_bake(check)
+
+
+def main_bake(check=False):
+    """控え（毎月の号・年のまとめ）から、頁・CSV・一覧・sitemap を焼く。check なら書かずに、ずれだけ見る。"""
     issues = load_issues()
     changed = []
     for name, text in outputs(issues).items():

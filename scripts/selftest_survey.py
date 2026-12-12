@@ -7,6 +7,8 @@
      期限の月の比べ・小さい管区のまとめ・中央値と区切り・知らない言葉で止まること。
   2. 控え（scripts/data/survey/<号>.json）に、案件の番号・名前・市区町村・価格の欄が入っていないこと、数のつじつま（足して母数になる）。
   3. 頁と CSV が控えから焼いた物と同じこと（--check と同じ）と、頁に結論の数が出ていること、頁に出してはいけない字が無いこと。
+  5. 年のまとめ（scripts/build_survey_annual.py・控え <YYYY>-annual.json）: 数え方（小さい区分を出さない・終わりの小さい半期をまとめる・管区の決まった順）、
+     控えに番号・名前・価格の欄が無いこと、数のつじつま、頁に出してはいけない字が無いこと、【調査の概要】・CSV・出所の印・sitemap。
   4. --live の時だけ: 公開の口から今数え直した数が、いちばん新しい号の控えと合うか（号を出した日にだけ意味がある。日がたてば合わなくて当たり前）。
 使い方: python3 scripts/selftest_survey.py [--live]   （合わなければ 1）
 """
@@ -20,6 +22,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_survey as S  # noqa: E402
+import build_survey_annual as A  # noqa: E402
 
 bad = []
 
@@ -153,6 +156,99 @@ def saved():
             ok(sm.count(f"<loc>{S.BASE}{u}</loc>") == 1, f"sitemap に {u} が1行でない")
 
 
+# ---------------------------------------------------------------- 年のまとめ
+def annual_rules():
+    cards = ([card("東京", "高圧", "完成渡し", 5, {"cod": "2027-03"})] * 8 + [card("東京", "高圧", "権利渡し", 2)] * 3 + [card("東京", "特別高圧", "両方", 4, {"cod": "2028-06"})]
+             + [card("九州", "特別高圧", "権利渡し", 0)] * 10 + [card("四国", "高圧", "完成渡し", -1)] * 2)
+    needs = [need(grid_area="東京・関西", sale_type="権利渡し", cod="2028年3月まで")] * 3 + [need(grid_area="東京", sale_type="完成渡し・権利渡し")] * 3 + [need(voltage="高圧")]
+    projects = ([{"id": "ZZ-0001", "area": "東京", "pref": "Y県", "voltage": "高圧", "scheme": "完成渡し", "leadMonths": m, "codYm": "2027-06", "live": False} for m in (4, 6, 8, 10, 30)]
+                + [{"id": "ZZ-0002", "area": "九州", "voltage": "特別高圧", "scheme": "権利譲渡", "leadMonths": m, "codYm": "2028-11", "live": False} for m in (24, 28, 30, 36, 40, 44)]
+                + [{"id": "ZZ-0003", "area": "四国", "voltage": "高圧", "scheme": "完成渡し", "leadMonths": 12, "codYm": "2029-05", "live": False}] * 2
+                + [{"id": "ZZ-0004", "area": "中部", "voltage": "高圧", "scheme": "完成渡し", "leadMonths": None, "codYm": "2030-01", "live": False}]
+                + [{"id": "ZZ-0005", "area": "中部", "voltage": "高圧", "scheme": "完成渡し", "codYm": "2026-01", "live": True}])
+    weekly = "﻿週,途中の週,件数,合計出力（MW）,高圧,特別高圧\r\n2026-09-21,,10,,8,2\r\n2026-09-28,,12,,9,3\r\n2026-10-05,途中,13,,9,4\r\n"
+    monthly = [{"month": "2026-04", "need": 500.0, "bid": 150.0, "per100": 30.0, "yen": 12.0, "issue": "2026-04"},
+               {"month": "2026-11", "need": 500.0, "bid": 490.0, "per100": 98.0, "yen": 2.8, "issue": "2026-12"}]
+    fd = {"today": "2026-12-12", "ez": {"t": {"pmon": "2026年11月"}, "e": {"1-1": {"tokyo": [1.13], "kansai": [6.84]}, "1-0": {"tokyo": [1.91]}}},
+          "sched": {"all": {"items": [{"d": "2026-12-29", "k": "holiday", "t": "年末年始", "u": ""}, {"d": "2027-01-01", "k": "need", "t": "必要量が替わる", "w": "", "u": "https://example.org/a"},
+                                      {"d": "2027-01-11", "k": "holiday", "t": "成人の日", "u": ""}]}}}
+    d = A.collect(2026, "2026-12-12", cards, needs, projects, weekly, monthly, fd, "2026-12-11T23:45:10.998Z")
+    txt = S.issue_text(d)
+    ok(not re.search(r"ZZ-000\d|X蓄電所|Y町|Y県|Z社", txt), "年のまとめ: 控えに案件の番号・名前・市区町村が入っている")
+    mix = {r["area"]: r for r in d["mix"]["rows"]}
+    ok(list(mix) == ["東京", "九州", S.OTHER], f"年のまとめ: 管区が決まった順でないか、小さい管区がまとまっていない: {list(mix)}")
+    ok(mix["東京"] == {"area": "東京", "n": 12, "hvDone": 8, "hvRight": 3, "ehv": 1, "other": 0}, f"年のまとめ: 東京の内訳が違う: {mix['東京']}")
+    ok(all(r["hvDone"] + r["hvRight"] + r["ehv"] + r["other"] == r["n"] for r in d["mix"]["rows"] + [d["mix"]["all"]]), "年のまとめ: 内訳を足しても母数にならない")
+    L = d["lead"]
+    ok([r["k"] for r in L["byArea"]] == ["東京", "九州"] and L["n"] == 13, f"年のまとめ: 月数の区分（{A.MIN_LEAD}件未満は出さない・管区の順）が違う: {L['byArea']}")
+    ok(L["byArea"][0]["median"] == 8 and L["byArea"][1]["median"] == 33, f"年のまとめ: 月数の中央値が違う: {L['byArea']}")
+    ok([r["k"] for r in L["byScheme"]] == ["完成渡し", "権利渡し"], "年のまとめ: 渡し方の言葉（権利譲渡 → 権利渡し）が違う")
+    cod = d["cod"]
+    ok([r["half"] for r in cod["rows"]] == ["2027年度上期", "2028年度下期", "2029年度以降"] and cod["rows"][-1]["n"] == 3 and cod["n"] == 14 and cod["live"] == 1,
+       f"年のまとめ: 運転開始の半期（終わりの小さい半期をまとめる）が違う: {cod}")
+    g = d["gap"]
+    ok(g["area"] == [{"area": "東京", "req": 6, "list": 12}, {"area": S.OTHER, "req": 3, "list": 12}], f"年のまとめ: 管区のずれが違う: {g['area']}")
+    ok({r["k"]: (r["req"], r["list"]) for r in g["sale"]} == {"完成渡し": (3, 11), "権利渡し": (6, 14)}, f"年のまとめ: 渡し方のずれが違う（「両方」はどちらにも合う）: {g['sale']}")
+    ok(g["cod"] == [{"limit": "2028-03", "req": 3, "list": 8}], f"年のまとめ: 期限のずれが違う: {g['cod']}")
+    ok([w["week"] for w in d["weekly"]] == ["2026-09-21", "2026-09-28"], "年のまとめ: 途中の週が外れていない")
+    ba = d["frame"]["byArea"]
+    ok(ba["month"] == "2026-11" and [r["area"] for r in ba["rows"]] == S.AREA_ORDER and ba["rows"][2] == {"area": "東京", "frame": 1.13, "primary": 1.91}, "年のまとめ: 管区ごとの値段の並びか値が違う")
+    ok([x["d"] for x in d["schedule"]] == ["2027-01-01"], f"年のまとめ: 予定（次の年の制度の日付だけ・祝日は外す）が違う: {d['schedule']}")
+    for lang in ("ja", "en"):
+        html = A.render_annual(d, lang)
+        ok(not re.search(r"ZZ-000\d|X蓄電所|Y町|Y県", html), f"年のまとめ: 頁に案件の番号・名前・市区町村が出ている（{lang}）")
+        ok(re.search(r"\?src=site-survey-2026-annual(-en)?\"", html) is not None, f"年のまとめ: マーケットへの入口に出所の印が無い（{lang}）")
+        ok(not FORBID_PAGE.search(re.sub(r"<script\b.*?</script>|<style\b.*?</style>", "", html, flags=re.S).split('<section class="cta"')[0]), f"年のまとめ: 作り物の頁に出してはいけない字（{lang}）")
+    ok(not FORBID_PAGE.search(A.annual_csv(d, "ja")), "年のまとめ: 作り物の CSV に出してはいけない字")
+
+
+def annual_saved():
+    for d in A.load_annuals():
+        i = d["issue"]
+        raw = open(A.annual_path(d["year"]), encoding="utf-8").read()
+        ok(raw == S.issue_text(d), f"{i}: 控えの字の並びが決まった形でない")
+        ok(not FORBID_KEYS.search(raw) and not re.search(r"HV-\d|SHV-\d|UR-\d|GT-\d", raw), f"{i}: 控えに、持たないと決めた欄か番号がある")
+        ok(d["asOf"][:4] == str(d["year"]) and i == f"{d['year']}-annual", f"{i}: 年と時点が合わない")
+        nl = d["survey"]["listings"]["n"]
+        ok(sum(r["n"] for r in d["mix"]["rows"]) == nl == d["mix"]["all"]["n"] == d["gap"]["listings"], f"{i}: 管区ごとの件数を足しても売り案件の数にならない")
+        ok(all(r["hvDone"] + r["hvRight"] + r["ehv"] + r["other"] == r["n"] for r in d["mix"]["rows"] + [d["mix"]["all"]]), f"{i}: 内訳を足しても母数にならない")
+        ok(all(r["n"] >= S.MIN_AREA or r["area"] == S.OTHER for r in d["mix"]["rows"]), f"{i}: 件数の少ない管区がまとまっていない")
+        for key, rows in (("area", d["mix"]["rows"]), ("k", d["lead"]["byArea"]), ("area", d["gap"]["area"]), ("area", d["frame"]["byArea"]["rows"] if d["frame"]["byArea"] else [])):
+            names = [r[key] for r in rows if r[key] != S.OTHER]
+            ok(names == [a for a in S.AREA_ORDER if a in names], f"{i}: 管区が北海道から九州の決まった順でない: {names}")
+        L = d["lead"]
+        ok(all(r["n"] >= A.MIN_LEAD and r["q1"] <= r["median"] <= r["q3"] for r in L["byArea"] + L["byVoltage"] + L["byScheme"]), f"{i}: 月数の区分が小さいか、中央値が幅の外")
+        ok(sum(r["n"] for r in d["cod"]["rows"]) == d["cod"]["n"] and all(r["done"] + r["right"] + r["other"] == r["n"] for r in d["cod"]["rows"]), f"{i}: 運転開始の半期を足しても母数にならない")
+        ok(all(r["req"] >= A.MIN_SHOW for r in d["gap"]["area"] + d["gap"]["sale"] + d["gap"]["cod"]), f"{i}: リクエストの少ない選択肢が出ている")
+        ms = d["frame"]["monthly"]
+        ok(ms and all(m["month"][:4] == str(d["year"]) and abs(m["bid"] * 100 / m["need"] - m["per100"]) < 0.6 for m in ms) and [m["month"] for m in ms] == sorted(m["month"] for m in ms),
+           f"{i}: 蓄電池向けの枠の月ごとの数のつじつまが合わない")
+        ok(all(x["d"][:4] == str(d["year"] + 1) and x["u"].startswith("https://") for x in d["schedule"]), f"{i}: 予定に、次の年でない日付か、出どころの無い行がある")
+        for lang, pre in (("ja", ""), ("en", "en/")):
+            p = os.path.join(ROOT, f"{pre}research/survey/{i}/index.html")
+            ok(os.path.isfile(p), f"{i}: 頁が無い（{lang}）")
+            if not os.path.isfile(p):
+                continue
+            html = open(p, encoding="utf-8").read()
+            body = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", "", html[html.find("<body"):], flags=re.S)
+            body = body[: body.find('<section class="cta"')]
+            for v in (str(nl), S.n_(L["byArea"][0]["median"]), f'{ms[0]["yen"]:.2f}', f'{ms[-1]["per100"]:.1f}'):
+                ok(v in body, f"{i}: 頁に結論の数 {v} が出ていない（{lang}）")
+            ok(not FORBID_PAGE.search(body), f"{i}: 頁に出してはいけない字がある（{lang}）: {FORBID_PAGE.search(body).group(0) if FORBID_PAGE.search(body) else ''}")
+            ok(not re.search(r"<table\b", body), f"{i}: 頁に表がある（図で見せる決まり・{lang}）")
+            ok(body.count('<figure class="sv-fig"') >= 7, f"{i}: 図が足りない（{lang}）")
+            ok(("【調査の概要】" if lang == "ja" else "About this survey") in body, f"{i}: 調査の概要が無い（{lang}）")
+            ok(A.csv_path(d, lang) in html and '"@type": "Dataset"' in html, f"{i}: CSV への結びか Dataset の構造化データが無い（{lang}）")
+            ok(len(re.findall(r'dealroom\.scix\.co\.jp[^"]*\?src=' + re.escape(S.src_mark(i, lang)) + '"', html)) >= 4, f"{i}: マーケットへの入口（頭と終わり）の出所の印が足りない（{lang}）")
+            if lang == "ja":
+                ok(body.count("蓄電所マーケット（ベスマ）") == 1, f"{i}: 「蓄電所マーケット（ベスマ）」は最初の1回だけ")
+        for lang in ("ja", "en"):
+            ok(not FORBID_PAGE.search(open(os.path.join(ROOT, A.csv_path(d, lang).lstrip("/")), encoding="utf-8-sig").read()), f"{i}: CSV に出してはいけない字がある（{lang}）")
+        sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+        for u in (f"/research/survey/{i}", f"/en/research/survey/{i}"):
+            ok(sm.count(f"<loc>{S.BASE}{u}</loc>") == 1, f"sitemap に {u} が1行でない")
+
+
 def live():
     issues = S.load_issues()
     if not issues:
@@ -166,6 +262,8 @@ def live():
 def main():
     rules()
     saved()
+    annual_rules()
+    annual_saved()
     if "--live" in sys.argv:
         live()
     if bad:
