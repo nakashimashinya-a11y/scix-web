@@ -80,19 +80,14 @@
   "同じ月に複合商品も使っていれば、東京E は実績の約2倍、九州D は実績の約1.4倍になっていました。夏の東北A・中部C は、複合商品を足しても変わりませんでした。"
  ],
  "column-bess-earnings-areas.html": [
-  "一次調整力・複合商品・卸電力市場に出し、容量市場で落札した場合（一次＋複合＋卸＋容量）の、売上と手元に残る額です（当社の計算・2026年11月・税抜）。",
-  "売上は、九州で月1,488万円（年約1億7,900万円）、北陸で月1,377万円（年約1億6,500万円）、関西で月1,369万円でした。",
-  "料金と止まる日の分を引いて、手元に残るのは、九州で月1,339万円、北陸で月1,232万円、関西で月1,210万円です。"
+  "全部の市場（一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場）に出し、容量市場で落札した場合の、売上と手元に残る額です（当社の計算・2026年11月・税抜）。",
+  "売上は、北海道で月1,672万円（年約2億100万円）、九州で月1,531万円（年約1億8,400万円）、関西で月1,319万円でした。",
+  "料金と止まる日の分を引いて、手元に残るのは、北海道で月1,493万円、九州で月1,372万円、関西で月1,161万円です。"
  ],
  "column-bess-earnings-bid-price.html": [
   "待機の値段は、売りたい量と、送配電会社が買う量の比べ合いで決まります。売りたい蓄電池が少ないほど、値段は高くなります。",
   "北海道・東北・北陸・関西・中国・四国は、売りたい量がまだ買う量に届かず、2026年11月の値段は1kW・30分あたり3.3〜6.8円でした。",
-  "東京・中部・九州は、売りたい量が買う量を超え、1.1〜1.9円でした。この3つの管区では、複合商品やほかの市場で稼ぎます（56-3・56-4）。"
- ],
- "column-bess-earnings-composite.html": [
-  "一次＋卸＋容量 だけで動かしている蓄電所は、今も多くあります。次の一手は、複合商品を足すことです。",
-  "複合商品は、いくつかの待機をまとめて売る商品です。2MW の蓄電所も、専用の通信線なしで出せます。",
-  "2026年11月は、複合商品を足すと、売上が九州で月753万円、東北で月546万円、東京で月256万円、中部で月221万円増えました（当社の計算）。"
+  "東京・中部・九州は、売りたい量が買う量を超え、1.1〜1.9円でした。この3つの管区では、複合商品やほかの商品で稼ぎます（56-3）。"
  ],
  "column-bess-earnings-markets.html": [
   "蓄電池が稼ぐ場は、電気そのものを売り買いする卸電力市場、すぐ動ける状態で待つこと（待機）を売る需給調整市場、何年も先のいざという時の力を売る容量市場の3つです。",
@@ -106,8 +101,8 @@
  ],
  "column-bess-earnings-sources.html": [
   "2MW の蓄電所が専用の通信線なしで出せる市場は、待機を売る一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品と、電気を売り買いする卸電力市場です。",
-  "全部に出すと、売上は、北海道で月1,672万円、九州で月1,531万円、東北で月1,298万円になりました（2026年11月・当社の計算・容量市場を含む）。",
-  "一番の稼ぎ口は、関西・北陸・中国が一次調整力、北海道・中部が三次調整力②、東北・九州が二次調整力②、東京が三次調整力①、四国が卸電力市場でした。"
+  "一番の稼ぎ口は、北陸・関西・中国が一次調整力、北海道・中部が三次調整力②、東北・九州が二次調整力②、東京が三次調整力①、四国が卸電力市場でした（2026年11月・当社の計算）。",
+  "複合商品は、東北で売上の28%、九州で32%になりました。充電している時間に売った待機（ネガポジ）は、どの管区でも市場の稼ぎの5〜17%でした。"
  ],
  "column-bess-insurance.html": [
   "太陽光の「動産総合＋休損」は、そのままでは使えません。系統用蓄電池（蓄電所）の保険は、財物・機械・BI・PL・サイバー・盗難の6つで組み直します。",
@@ -495,19 +490,14 @@
   "If the plant had also used composite products in the same month, Tokyo E would have been at about 2 times its actual result and Kyushu D at about 1.4 times. In summer in Tohoku A and Chubu C, adding composite products changed nothing."
  ],
  "en/column-bess-earnings-areas.html": [
-  "This is the revenue and what you keep when the plant is offered to Primary Reserve, composite products and the wholesale power market, and wins in the capacity market (Primary + composite + wholesale + capacity; our calculation, November 2026, excluding tax).",
-  "Revenue is ¥14.88 million per month in Kyushu (about ¥179 million a year), ¥13.77 million in Hokuriku (about ¥165 million a year) and ¥13.69 million in Kansai.",
-  "After subtracting charges and stopped days, what you keep is ¥13.39 million per month in Kyushu, ¥12.32 million in Hokuriku and ¥12.10 million in Kansai."
+  "This is the revenue and what you keep when the plant is offered to all markets (Primary Reserve, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2, composite products and the wholesale power market) and wins in the capacity market (our calculation, November 2026, excluding tax).",
+  "Revenue is ¥16.72 million per month in Hokkaido (about ¥201 million a year), ¥15.31 million in Kyushu (about ¥184 million a year) and ¥13.19 million in Kansai.",
+  "After subtracting charges and stopped days, what you keep is ¥14.93 million per month in Hokkaido, ¥13.72 million in Kyushu and ¥11.61 million in Kansai."
  ],
  "en/column-bess-earnings-bid-price.html": [
   "The standby price is set by the volume offered against the volume the grid operator procures. The fewer batteries that want to sell, the higher the price.",
   "In Hokkaido, Tohoku, Hokuriku, Kansai, Chugoku and Shikoku, the volume offered is still below the volume procured, and the price in November 2026 was ¥3.3–6.8 per kW per 30 minutes.",
-  "In Tokyo, Chubu and Kyushu, the volume offered is above the volume procured, and the price was ¥1.1–1.9. In these 3 areas, you earn through composite products and other markets (56-3 and 56-4)."
- ],
- "en/column-bess-earnings-composite.html": [
-  "Many plants today run on Primary + wholesale + capacity. The step to take is to add composite products.",
-  "A composite product sells several kinds of standby together. A 2MW plant can offer it without a dedicated communication line too.",
-  "In November 2026, adding composite products raised revenue by ¥7.53 million per month in Kyushu, ¥5.46 million in Tohoku, ¥2.56 million in Tokyo and ¥2.21 million in Chubu (our calculation). In Kansai, it was almost unchanged."
+  "In Tokyo, Chubu and Kyushu, the volume offered is above the volume procured, and the price was ¥1.1–1.9. In these 3 areas, you earn through composite products and other products (56-3)."
  ],
  "en/column-bess-earnings-markets.html": [
   "A battery earns in 3 places: the wholesale power market, which buys and sells electricity itself; the balancing market, which sells standby, being ready to act at once; and the capacity market, which sells the capability for a time of need many years ahead.",
@@ -521,8 +511,8 @@
  ],
  "en/column-bess-earnings-sources.html": [
   "The markets a 2MW plant can offer to without a dedicated communication line are Primary Reserve, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2 and composite products, which sell standby, and the wholesale power market, which buys and sells electricity.",
-  "Offered to all of them, revenue was ¥16.72 million per month in Hokkaido, ¥15.31 million in Kyushu and ¥12.98 million in Tohoku (November 2026, our calculation, capacity market included).",
-  "The main source of earnings was Primary Reserve in Kansai, Hokuriku and Chugoku; Tertiary Reserve 2 in Hokkaido and Chubu; Secondary Reserve 2 in Tohoku and Kyushu; Tertiary Reserve 1 in Tokyo; and the wholesale power market in Shikoku."
+  "The main source of earnings was Primary Reserve in Hokuriku, Kansai and Chugoku; Tertiary Reserve 2 in Hokkaido and Chubu; Secondary Reserve 2 in Tohoku and Kyushu; Tertiary Reserve 1 in Tokyo; and the wholesale power market in Shikoku (November 2026, our calculation).",
+  "Composite products were 28% of revenue in Tohoku and 32% in Kyushu. Standby sold during the hours of charging (nega-posi) was 5% to 17% of market earnings in every area."
  ],
  "en/column-bess-insurance.html": [
   "Solar's \"movables + business interruption\" package does not carry over: movables comprehensive policies explicitly exclude generation facilities of 500kW or more.",
@@ -860,19 +850,14 @@
   "如果同一个月也使用复合商品，东京E 约为实绩的2倍，九州D 约为实绩的1.4倍。夏季的东北A・中部C，加上复合商品也没有变化。"
  ],
  "zh-column-bess-earnings-areas.html": [
-  "出售给一次调频・复合商品和批发电力市场，并在容量市场中标的情形（一次＋复合＋批发＋容量）下的销售额，和手里留下的金额（本公司的计算・2026年11月・不含税）。",
-  "销售额，九州每月1,488万日元（1年约1亿7,900万日元），北陆每月1,377万日元（1年约1亿6,500万日元），关西每月1,369万日元。",
-  "扣除费用和停机的日子之后，手里留下的金额，九州每月1,339万日元，北陆每月1,232万日元，关西每月1,210万日元。"
+  "出售给全部市场（一次调频・二次调频②・三次调频①・三次调频②・复合商品・批发电力市场），并在容量市场中标的情形下的销售额，和手里留下的金额（本公司的计算・2026年11月・不含税）。",
+  "销售额，北海道每月1,672万日元（1年约2亿100万日元），九州每月1,531万日元（1年约1亿8,400万日元），关西每月1,319万日元。",
+  "扣除费用和停机的日子之后，手里留下的金额，北海道每月1,493万日元，九州每月1,372万日元，关西每月1,161万日元。"
  ],
  "zh-column-bess-earnings-bid-price.html": [
   "待命的价格，由想卖的量，和输配电公司的采购量来比出高低。想卖的储能电池越少，价格越高。",
   "北海道・东北・北陆・关西・中国・四国，想卖的量还没达到采购量，2026年11月的价格是每1kW・30分钟3.3〜6.8日元。",
-  "东京・中部・九州，想卖的量超过了采购量，是1.1〜1.9日元。这3个分区，靠复合商品和其他市场来赚（56-3・56-4）。"
- ],
- "zh-column-bess-earnings-composite.html": [
-  "按一次＋批发＋容量运营的储能电站，现在还有很多。下一步要做的，是加上复合商品。",
-  "复合商品，是把几种待命打包出售的商品。2MW 的储能电站，也不需要专用通信线路就能出售。",
-  "2026年11月，同时使用复合商品，销售额在九州每月增加753万日元，在东北每月增加546万日元，在东京每月增加256万日元，在中部每月增加221万日元（本公司的计算）。关西几乎没有变化。"
+  "东京・中部・九州，想卖的量超过了采购量，是1.1〜1.9日元。这3个分区，靠复合商品和其他商品来赚（56-3）。"
  ],
  "zh-column-bess-earnings-markets.html": [
   "储能电池赚钱的场所有3个：买卖电力本身的批发电力市场、出售随时能动作的状态（待命）的辅助服务市场、出售很多年之后关键时刻能力的容量市场。",
@@ -886,8 +871,8 @@
  ],
  "zh-column-bess-earnings-sources.html": [
   "2MW 的储能电站不需要专用通信线路就能出售的市场，有出售待命的一次调频・二次调频②・三次调频①・三次调频②・复合商品，和买卖电力的批发电力市场。",
-  "出售给全部市场的话，销售额北海道每月1,672万日元，九州每月1,531万日元，东北每月1,298万日元（2026年11月・本公司的计算・包含容量市场）。",
-  "最主要的收入来源：关西・北陆・中国是一次调频，北海道・中部是三次调频②，东北・九州是二次调频②，东京是三次调频①，四国是批发电力市场。"
+  "最主要的收入来源：北陆・关西・中国是一次调频，北海道・中部是三次调频②，东北・九州是二次调频②，东京是三次调频①，四国是批发电力市场（2026年11月・本公司的计算）。",
+  "复合商品，在东北占销售额的28%，在九州占32%。充电的时间里出售的待命（负正交易），在所有分区都占市场收益的5〜17%。"
  ],
  "zh-column-bess-insurance.html": [
   "光伏的\"动产综合＋营业中断\"无法直接套用于储能电站：动产综合保险在各家条款中明文将出力500kW以上的发电站列为对象之外。",

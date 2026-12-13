@@ -8,9 +8,9 @@
 <atom:link href="https://www.scix.co.jp/feed.xml" rel="self" type="application/rss+xml"/>
 <lastBuildDate>Sun, 13 Dec 2026 09:00:00 +0900</lastBuildDate>
 <item>
-<title>全部の市場に出すと</title>
+<title>どの商品で稼ぐか</title>
 <link>https://www.scix.co.jp/column-bess-earnings-sources</link>
-<description>全部の市場に出すと、売上は北海道で月1,672万円、九州で月1,531万円。一番の稼ぎ口は管区で違う。2MW の蓄電所が専用の通信線なしで出せる市場は、待機を売る一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品と、電気を売り買いする卸電力市場です。</description>
+<description>全部の市場に出すと、一番の稼ぎ口は管区で違います。北海道・中部は三次調整力②、東北・九州は二次調整力②と複合商品、北陸・関西は一次調整力です。2MW の蓄電所が専用の通信線なしで出せる市場は、待機を売る一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品と、電気を売り買いする卸電力市場です。</description>
 <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-bess-earnings-sources</guid>
 </item>
@@ -29,13 +29,6 @@
 <guid isPermaLink="true">https://www.scix.co.jp/column-bess-earnings-markets</guid>
 </item>
 <item>
-<title>複合商品を足すと</title>
-<link>https://www.scix.co.jp/column-bess-earnings-composite</link>
-<description>一次＋卸＋容量 に複合商品を足すと、売上は九州で月753万円、東北で月546万円増えました。一次＋卸＋容量 だけで動かしている蓄電所は、今も多くあります。次の一手は、複合商品を足すことです。</description>
-<pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-bess-earnings-composite</guid>
-</item>
-<item>
 <title>これからも稼げるか</title>
 <link>https://www.scix.co.jp/column-bess-earnings-bid-price</link>
 <description>9つの管区のうち6つは、まだ売りたい蓄電池が買う量に届いていない。そこでは待機の値段が高い。待機の値段は、売りたい量と、送配電会社が買う量の比べ合いで決まります。売りたい蓄電池が少ないほど、値段は高くなります。</description>
@@ -45,7 +38,7 @@
 <item>
 <title>あなたの管区の売上と、手元に残る額</title>
 <link>https://www.scix.co.jp/column-bess-earnings-areas</link>
-<description>2MW の蓄電所1基の売上は、一次＋複合＋卸＋容量 で、2026年11月、九州で月1,488万円、北陸で月1,377万円でした。手元に残るのは、九州で月1,339万円です。一次調整力・複合商品・卸電力市場に出し、容量市場で落札した場合（一次＋複合＋卸＋容量）の、売上と手元に残る額です（当社の計算・2026年11月・税抜）。</description>
+<description>2MW の蓄電所1基を全部の市場に出すと、2026年11月の売上は、北海道で月1,672万円、九州で月1,531万円でした。手元に残るのは、北海道で月1,493万円、九州で月1,372万円です。全部の市場（一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場）に出し、容量市場で落札した場合の、売上と手元に残る額です（当社の計算・2026年11月・税抜）。</description>
 <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-bess-earnings-areas</guid>
 </item>
@@ -57,9 +50,9 @@
 <guid isPermaLink="true">https://www.scix.co.jp/column-bess-earnings-actuals</guid>
 </item>
 <item>
-<title>2MW の蓄電所は、あなたの管区でいくら売り上げ、手元にいくら残るか — 一次＋卸＋容量・複合商品を足した場合・全部の市場と、アグリゲーターの実績との比べ、これからを、2026年11月の公表データで</title>
+<title>2MW の蓄電所は、あなたの管区でいくら売り上げ、手元にいくら残るか — 全部の市場に出した売上と手元に残る額、どの商品で稼ぐか、アグリゲーターの実績との比べ、これからを、2026年11月の公表データで</title>
 <link>https://www.scix.co.jp/column-bess-earnings</link>
-<description>2MW・8MWh の蓄電所を持っている方、これから買う方へ。一次＋卸＋容量: 一次調整力と卸電力市場に出し、容量市場で落札する出し方です。今の多くの蓄電所は、この出し方です。</description>
+<description>2MW・8MWh の蓄電所を持っている方、これから買う方へ。全部の市場に出した時の売上は、北海道1,672万円・東北1,298万円・東京586万円・中部949万円・北陸1,138万円・関西1,319万円・中国940万円・四国773万円・九州1,531万円でした（1か月・税抜・当社の計算・容量市場を含む）。</description>
 <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-bess-earnings</guid>
 </item>
@@ -216,6 +209,13 @@
 <description>IPAのJC-STAR取得製品リスト（2026年11月12日更新）から、蓄電池システム・PCS・BMS・EMS・計測制御・遠隔監視の189件を、登録番号・取得日・満了日・本社国つきで一覧に。系統用65件、住宅用61件、その他63件。2027年5月に満了する10件と、延長の手続きの現状も。</description>
 <pubDate>Sun, 15 Nov 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-jcstar-2027-list</guid>
+</item>
+<item>
+<title>既設の太陽光に蓄電池を足すとき、JC-STAR★1はどこまで要るか — 起点は契約申込みの受付日</title>
+<link>https://www.scix.co.jp/column-jcstar-2027-existing</link>
+<description>JC-STAR★1要件の既設設備への当たり方を、系統連系技術要件ガイドラインの改定案（2026年10月）と資源エネルギー庁のFAQで整理。さかのぼって適用しない。既設太陽光への蓄電池併設は増設する側の機器だけ。FIP転・卒FITは設備を変えなければ不要。交換は原則★1、過度な負担なら計画書で猶予。起点は契約申込みの受付日（特高・高圧2027年4月1日、低圧10月1日）。</description>
+<pubDate>Sun, 15 Nov 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-jcstar-2027-existing</guid>
 </item>
 </channel>
 </rss>
