@@ -50,7 +50,10 @@ CLUSTERS = {
     "C2": ({"ja": "/guide-capacity-lda", "en": "/en/guide-capacity-lda", "zh": "/zh-guide-capacity-lda"},
            "capacity-market lda auction long-term-contract merchant"),
     "C3": ({"ja": "/guide-revenue-cost", "en": "/en/guide-revenue-cost", "zh": "/zh-guide-revenue-cost"},
-           "revenue regional-revenue cashflow construction-cost biz"),
+           "revenue regional-revenue cashflow construction-cost biz "
+           "bess-earnings bess-earnings-areas bess-earnings-skill bess-earnings-sources bess-earnings-all-markets "
+           "bess-earnings-negapoji bess-earnings-bid-price bess-earnings-tertiary2 bess-earnings-actuals bess-earnings-net "
+           "bess-earnings-months bess-earnings-markets"),
     "C4": ({"ja": "/guide-buy-sell", "en": "/en/guide-buy-sell", "zh": "/zh-guide-buy-sell"},
            "buyer-structures trading project-price pricing transfer options buyer-check financing foreign-investor"),
     "C5": ({"ja": "/column-study-reply"},
