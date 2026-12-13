@@ -10,7 +10,7 @@ Article・FAQPage・HowTo は付けない（FAQPage は 2026-05-07 に Google �
 
 文のデータの書き方（scripts/data/guides/<slug>.<lang>.md）:
     ---
-    slug / lang / title / h1 / h1_sub（任意）/ description / columns（まとまりのコラム。カンマ区切り）/ published / modified
+    slug / lang / title / h1 / h1_sub（任意）/ description / columns（まとまりのコラム。カンマ区切り）/ published / modified / show_modified（yes のとき「更新 日付」を作成日の横に出す・任意）
     ---
     ## @lead   頁の冒頭の1段（無ければ description を出す）
     ## @tldr   3行で言うと（「- 」の行）
@@ -52,7 +52,7 @@ L = {
     "ja": dict(
         html_lang="ja", in_lang="ja", hreflang="ja", og_locale="ja_JP", og_img="/img/ogp-m.png", font=FONT_JA,
         family="'Noto Sans JP',sans-serif", home=("ホーム", "/"), kn=("ナレッジ", "/knowledge"),
-        back="← ナレッジ一覧に戻る", tag="ガイド", date_label="作成", tldr="3行で言うと", toc="この頁の目次",
+        back="← ナレッジ一覧に戻る", tag="ガイド", date_label="作成", upd_label="更新", tldr="3行で言うと", toc="この頁の目次",
         faq="よくある質問", cols="このテーマのコラム（{n}本）", next="次にすること", logo_alt="ScienceX",
         top=("いま売りに出ている案件は、蓄電所マーケットで登録なしで見られます。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せています。"
              "価格と資料は無料登録のあとです。"),
@@ -65,7 +65,7 @@ L = {
     "en": dict(
         html_lang="en", in_lang="en", hreflang="en", og_locale="en_US", og_img="/img/ogp-m-en.png", font=FONT_JA,
         family="'Noto Sans JP',sans-serif", home=("Home", "/en"), kn=("Knowledge", "/en/knowledge"),
-        back="← Back to Knowledge", tag="Guide", date_label="Published", tldr="In three lines", toc="On this page",
+        back="← Back to Knowledge", tag="Guide", date_label="Published", upd_label="Updated", tldr="In three lines", toc="On this page",
         faq="Frequently asked questions", cols="Columns in this guide ({n})", next="What to do next", logo_alt="ScienceX",
         top=("If you are buying, grid-scale BESS projects in Japan that hold a connection study response are for sale on Chikudensho Market, "
              "open to view without registration. If you are selling, we either buy the project ourselves or introduce you to a buyer."),
@@ -77,7 +77,7 @@ L = {
     "zh": dict(
         html_lang="zh-CN", in_lang="zh-CN", hreflang="zh-CN", og_locale="zh_CN", og_img="/img/ogp-m-zh.png", font=FONT_ZH,
         family="'Noto Sans SC','Noto Sans JP',sans-serif", home=("首页", "/zh"), kn=("洞见", "/zh-knowledge"),
-        back="← 返回洞见一览", tag="指南", date_label="发布", tldr="三句话说清", toc="本页目录",
+        back="← 返回洞见一览", tag="指南", date_label="发布", upd_label="更新", tldr="三句话说清", toc="本页目录",
         faq="常见问题", cols="本主题的专栏（{n}篇）", next="下一步", logo_alt="ScienceX",
         top=("项目名称、所在县市、规模、电压、购买方式、手续阶段、预计投运时间与照片，无需登记即可在蓄电所市场（Chikudensho Market）查看；"
              "所列仅限已取得接入系统研究答复的项目。蓄电所市场的画面只有日文和英文，中文读者请用英文画面。"),
@@ -468,6 +468,9 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
              f'<span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">{e(h1)}</span></nav>')
     footer = open(os.path.join(DATA, "_parts", f"footer.{lg}.part"), encoding="utf-8").read().rstrip("\n")
     date_disp = d["published"].replace("-", ".")
+    upd_html = ""
+    if d.get("show_modified", "").lower() in ("yes", "true", "1") and d["modified"] != d["published"]:  # 更新日を日付の横に出す（頁ごとの印）
+        upd_html = f'\n      <time class="header-date" datetime="{d["modified"]}">{e(c["upd_label"])} {d["modified"].replace("-", ".")}</time>'
     page = f"""<!DOCTYPE html>
 <html lang="{c['html_lang']}">
 <head>
@@ -512,7 +515,7 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
   <div class="header-inner">
     <div class="header-meta">
       <span class="header-tag">{e(c['tag'])}</span>
-      <time class="header-date" datetime="{d['published']}">{e(c['date_label'])} {date_disp}</time>
+      <time class="header-date" datetime="{d['published']}">{e(c['date_label'])} {date_disp}</time>{upd_html}
     </div>
     <h1>{h1_html}</h1>
     <p class="header-desc">{e(head_desc)}</p>
