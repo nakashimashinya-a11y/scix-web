@@ -877,10 +877,10 @@ ENTRY = {'ja': {'title': '市場リサーチ｜市場ノート 見通しと月�
 
 EARNINGS_CARD_JA = ('<li><a class="rs-card" href="/research/earnings"><b><span class="nb">管区ごとの、</span><span class="nb">蓄電所の毎月の売上</span> '
                     '<span class="nb">（毎月更新）</span></b><span>2MW・8MWh の蓄電所1基が、9つの管区で毎月いくら売り上げるか（当社の計算・料金を引く前）。'
-                    '一次調整力・複合商品・卸電力市場・容量市場を選ぶと、色つきの棒が伸び縮みします。</span><em>売上を比べる &rarr;</em></a></li>')
+                    '一次調整力・複合商品・二次・三次調整力・卸電力市場・容量市場を選ぶと、色つきの棒が伸び縮みします。</span><em>売上を比べる &rarr;</em></a></li>')
 EARNINGS_CARD_EN = ('<li><a class="rs-card" href="/en/research/earnings"><b><span class="nb">Monthly revenue</span> <span class="nb">by grid area</span> '
                     '<span class="nb">(updated monthly)</span></b><span>What one 2MW / 8MWh battery storage plant earns each month in each of the nine grid areas '
-                    '(our calculation, before charges). Tick primary reserve, composite product, wholesale power and capacity market to grow or shrink the bars.</span>'
+                    '(our calculation, before charges). Tick primary reserve, composite product, secondary and tertiary reserve, wholesale power and capacity market to grow or shrink the bars.</span>'
                     '<em>Compare revenue &rarr;</em></a></li>')
 
 

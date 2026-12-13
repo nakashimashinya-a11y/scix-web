@@ -69,7 +69,7 @@
 - [蓄電所マーケット調べ｜売り案件と買主の条件を毎月数える定点](https://www.scix.co.jp/research/survey): 蓄電所マーケットに載っている系統用蓄電池（蓄電所）の売り案件と買主のリクエストを、月に1回、時点を決めて数える定点の調べです。買主の条件に合う売り案件の数などを、図と CSV で出します。運営 サイエンスエックス。
 - [蓄電所マーケット調べ 2026年12月号｜買主の条件に合う案件は中央値8.5件](https://www.scix.co.jp/research/survey/2026-12): 2026年12月6日時点の定点。系統用蓄電池（蓄電所）の売り案件253件のうち、買主のリクエスト1件の条件を全部満たすのは中央値で8.5件。東京の管区で工事費負担金を支払済と分かる案件は23%。運営 サイエンスエックス。図と CSV つき。
 - [この号の数（CSV）](https://www.scix.co.jp/files/market-data/survey-2026-12.csv)
-- [管区ごとの、蓄電所の毎月の売上｜市場リサーチ｜サイエンスエックス](https://www.scix.co.jp/research/earnings): 2MW・8MWh の蓄電所1基が、9つの管区で毎月いくら売り上げるかを当社が計算しました（料金を引く前）。一次調整力・複合商品・卸電力市場・容量市場を選ぶと、色つきの棒が伸び縮みします。EPRX・JEPX・OCCTO の公表データから毎月更新。
+- [管区ごとの、蓄電所の毎月の売上｜市場リサーチ｜サイエンスエックス](https://www.scix.co.jp/research/earnings): 2MW・8MWh の蓄電所1基が、9つの管区で毎月いくら売り上げるかを当社が計算しました（全部の市場に出した場合・料金を引く前）。一次調整力・複合商品・二次・三次調整力・卸電力市場・容量市場を選ぶと、色つきの棒が伸び縮みします。EPRX・JEPX・OCCTO の公表データから毎月更新。
 
 ### English
 
@@ -105,7 +105,7 @@
 - [Chikudensho Market Survey: Monthly Japan BESS Count | ScienceX](https://www.scix.co.jp/en/research/survey): A monthly fixed-date count of battery storage projects for sale and buyer requests on Chikudensho Market in Japan. Charts and CSV.
 - [Chikudensho Market Survey, Dec 2026: Japan BESS Listings | ScienceX](https://www.scix.co.jp/en/research/survey/2026-12): As of 6 December 2026: of 253 battery storage projects for sale in Japan, a median of 8.5 meet all conditions of one buyer request. Charts and CSV.
 - [Figures in this issue (CSV)](https://www.scix.co.jp/files/market-data/survey-2026-12-en.csv)
-- [Monthly Revenue of a Battery Storage Plant by Grid Area in Japan | ScienceX](https://www.scix.co.jp/en/research/earnings): What one 2MW / 8MWh battery storage plant earns each month in each of Japan's nine grid areas (our calculation, before charges). Tick primary reserve, composite product, wholesale power and capacity market to grow or shrink the coloured bars. Updated monthly from EPRX, JEPX and OCCTO data.
+- [Monthly Revenue of a Battery Storage Plant by Grid Area in Japan | ScienceX](https://www.scix.co.jp/en/research/earnings): What one 2MW / 8MWh battery storage plant earns each month in each of Japan's nine grid areas (our calculation, selling into every market, before charges). Tick primary reserve, composite product, secondary and tertiary reserve, wholesale power and capacity market to grow or shrink the coloured bars. Updated monthly from EPRX, JEPX and OCCTO data.
 
 ## 蓄電所マーケット・登録なしで見られる案件の一覧（Chikudensho Market: project list without registration, prices after registration）
 

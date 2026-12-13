@@ -3,8 +3,8 @@
 """「管区ごとの、蓄電所の毎月の売上」（scripts/build_earnings.py）の検査（2026-12-13 新設・ネットは使わない）。
 
 見ること:
-  1. data.json の形: 管区は決まった順の9つ・月は続いている・組み合わせは7つ（"000" は持たない）・値は数・容量市場は数か null。
-     一次を外した組は一次の分が0、複合を外した組は複合の分が0、卸だけの組は需給調整の分が0。
+  1. data.json の形: 管区は決まった順の9つ・月は続いている・組み合わせは15（一次・複合・二次三次・卸の on/off・"0000" は持たない）・値は数・容量市場は管区ごとに決まった数でどの月も同じ（COLUMN 56 の CAPV）。
+     外した色の分は0、卸だけの組は需給調整の分が0。全部 on と COLUMN 56 の 2026年11月の売上（容量を足した額）が9管区で合う。
   2. 頁が data.json から焼いた物と同じこと（--check と同じ）・日英の hreflang と canonical・sitemap の2行・/research の入口の札。
   3. 頁に出さない物: 表（<table>）・決めた言葉で使わない語・案件や売主をにおわせる語・外の JS。
 使い方: python3 scripts/selftest_earnings.py   （合わなければ 1）
@@ -34,8 +34,15 @@ def read(p):
 
 
 # 1. data.json
+CAPV = [134, 146, 113, 141, 142, 138, 145, 147, 138]      # COLUMN 56 の容量市場（万円/月・北海道〜九州）
+CAPV = dict(zip(E.AREA_ORDER, CAPV))
+REV_1111 = dict(zip(E.AREA_ORDER, [1672, 1298, 586, 949, 1138, 1319, 940, 773, 1531]))   # COLUMN 56 の 2026年11月の売上（全部の市場＋容量・料金を引く前）
 d = E.load()
 ok([a["ja"] for a in d["areas"]] == E.AREA_ORDER, "管区の並び")
+ok(len(E.COMBOS) == 15 and sorted(d["data"][d["months"][0]][0]["c"]) == sorted(E.COMBOS), "組み合わせが15通りでない")
+if "2026-11" in d["data"]:
+    for a, r in zip(E.AREA_ORDER, d["data"]["2026-11"]):
+        ok(round(sum(r["c"]["1111"]) + r["cap"]) == REV_1111[a], f"2026-11 {a}: 全部 on の売上 {sum(r['c']['1111']) + r['cap']:.1f} が COLUMN 56 の {REV_1111[a]} と違う")
 ms = d["months"]
 for a, b in zip(ms, ms[1:]):
     y, m = int(a[:4]), int(a[5:])
@@ -43,10 +50,10 @@ for a, b in zip(ms, ms[1:]):
     ok(b == nxt, f"月が飛んでいる: {a} → {b}")
 for ym, rows in d["data"].items():
     for i, r in enumerate(rows):
-        ok(r["cap"] is None or isinstance(r["cap"], (int, float)), f"{ym} {i} 容量市場の値")
+        ok(isinstance(r["cap"], (int, float)) and r["cap"] == CAPV[E.AREA_ORDER[i]], f"{ym} {i} 容量市場の値が COLUMN 56 の CAPV と違う")
         for k, v in r["c"].items():
-            ok(all(isinstance(x, (int, float)) for x in v), f"{ym} {i} {k} 数でない")
-            for j in range(3):
+            ok(len(v) == 4 and all(isinstance(x, (int, float)) for x in v), f"{ym} {i} {k} 数でない")
+            for j in range(4):
                 if k[j] == "0":
                     ok(v[j] == 0, f"{ym} {i} {k}: 外した色 {j} に値 {v[j]}")
             ok(min(v) > -1.0, f"{ym} {i} {k}: 目に見えるマイナス {v}")
@@ -78,4 +85,4 @@ if bad:
     for b in bad[:40]:
         print("  -", b)
     sys.exit(1)
-print(f"OK 管区ごとの毎月の売上（{ms[0]}〜{ms[-1]}・{len(ms)}か月×9管区×7つの組）")
+print(f"OK 管区ごとの毎月の売上（{ms[0]}〜{ms[-1]}・{len(ms)}か月×9管区×15の組）")

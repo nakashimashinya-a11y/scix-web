@@ -7,8 +7,9 @@
 
 数の元: research/earnings/data.json（公表データ〔EPRX・JEPX・OCCTO〕だけから作った、管区×月×出す市場の組み合わせの売上・万円/月）。
   作るのは ~/.openclaw/workspace/bin/area_earnings_combos.py（このリポジトリの外・道具 area_benchmark.py の「平均的」と同じ決め方）。
-  data.json の形: {"months": [YYYY-MM…], "areas": [{"ja","en"}×9], "data": {YYYY-MM: [{"cap": 万円|null, "c": {"PCW": [一次, 複合, 卸]}}×9]}}
-  PCW は 一次調整力・複合商品・卸電力市場 の on(1)/off(0)（"000" は持たない）。
+  data.json の形: {"months": [YYYY-MM…], "areas": [{"ja","en"}×9], "data": {YYYY-MM: [{"cap": 万円, "c": {"PCSW": [一次, 複合, 二次三次, 卸]}}×9]}}
+  PCSW は 一次調整力・複合商品・二次三次調整力（二次②・三次①・三次②）・卸電力市場 の on(1)/off(0)（"0000" は持たない・15通り）。
+  cap（容量市場）はどの月も同じ額（COLUMN 56 と同じ・2027年度向け追加オークションの約定価格で落札した場合）。
 置く物（全文を書き直す・手で直さない）:
   research/earnings/index.html・en/research/earnings/index.html（数は頁に埋め込む・JS は頁の中だけ・外の部品を読まない）
   sitemap.xml の2行（日英の hreflang つき・無ければ足す・lastmod は data.json の新しい月が変わった日）
@@ -35,9 +36,10 @@ BASE = bmd.BASE
 DATA = os.path.join(ROOT, "research", "earnings", "data.json")
 PATH = {"ja": "/research/earnings", "en": "/en/research/earnings"}
 AREA_ORDER = ["北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州"]   # 決まった順（値で並べ替えない）
-COMBOS = ["100", "010", "001", "110", "101", "011", "111"]
-# 色（dataviz の validate_palette.js で検査: 青と緑は色の弱い型でも見分けられる・灰は「灰に見える」のが狙いで、薄い灰は斜線で見分ける）
-C_P, C_C, C_W, C_K, C_K2 = "#2F7FD6", "#0F9D6A", "#4B5563", "#8C95A3", "#C3C9D2"
+COMBOS = ["%d%d%d%d" % (p, c, s, w) for p in (1, 0) for c in (1, 0) for s in (1, 0) for w in (1, 0)][:-1]   # 一次・複合・二次三次・卸 の on/off（"0000" は持たない）
+# 色は COLUMN 56 の円グラフと同じ（一次 #257de0・複合 #00b894・二次三次 #f47230〔二次②の色〕・卸 #4a4a4a・容量 #e3e3e3 に #8A8A8A の斜線）。
+# dataviz の validate_palette.js で検査: 青・緑・橙は色の弱い型でも見分けられる（差 12.6 以上）・灰の卸は「灰に見える」のが狙い・容量は斜線で見分ける。
+C_P, C_C, C_S, C_W, C_K, C_K2 = "#257de0", "#00b894", "#f47230", "#4a4a4a", "#e3e3e3", "#8A8A8A"
 SOURCES = [
     ("https://www.eprx.or.jp/information/results.php", "電力需給調整力取引所（EPRX）取引結果", "EPRX (balancing market) results"),
     ("https://www.jepx.jp/electricpower/market-data/spot/", "日本卸電力取引所（JEPX）スポット市場 取引結果", "JEPX day-ahead spot results"),
@@ -48,13 +50,13 @@ COLUMN = {"ja": "/column-bess-earnings", "en": "/en/column-bess-earnings"}
 T = {
     "ja": {
         "title": "管区ごとの、蓄電所の毎月の売上｜市場リサーチ｜サイエンスエックス",
-        "desc": ("2MW・8MWh の蓄電所1基が、9つの管区で毎月いくら売り上げるかを当社が計算しました（料金を引く前）。"
-                 "一次調整力・複合商品・卸電力市場・容量市場を選ぶと、色つきの棒が伸び縮みします。EPRX・JEPX・OCCTO の公表データから毎月更新。"),
+        "desc": ("2MW・8MWh の蓄電所1基が、9つの管区で毎月いくら売り上げるかを当社が計算しました（全部の市場に出した場合・料金を引く前）。"
+                 "一次調整力・複合商品・二次・三次調整力・卸電力市場・容量市場を選ぶと、色つきの棒が伸び縮みします。EPRX・JEPX・OCCTO の公表データから毎月更新。"),
         "h1": "管区ごとの、蓄電所の毎月の売上",
         "label": "数字で見る",
-        "lead": ("2MW・8MWh の蓄電所1基が、毎月いくら売り上げるかを、管区ごとに当社が計算しました（料金を引く前・税抜）。"
-                 "出す市場にチェックを入れたり外したりすると、棒が伸び縮みします。"),
-        "checks": ["一次調整力", "複合商品", "卸電力市場", "容量市場"],
+        "lead": ("2MW・8MWh の蓄電所1基が、毎月いくら売り上げるかを、管区ごとに当社が計算しました（全部の市場に出した場合・料金を引く前・税抜）。"
+                 "出す市場のチェックを外したり入れたりすると、棒が伸び縮みします。"),
+        "checks": ["一次調整力", "複合商品", "二次・三次調整力", "卸電力市場", "容量市場"],
         "checks_h": "出す市場",
         "view_month": "月を選んで、9管区を比べる",
         "view_area": "管区を選んで、月ごとに見る",
@@ -65,16 +67,16 @@ T = {
         "notes": [
             "当社の計算です。毎日、前の日までに分かっている値段で札を出したとして数えています。需給調整市場の札の値段は、前の7日の同じ時間帯の平均落札価格です。"
             "卸電力市場で充電し放電する時間は、前の日の値段で決めます（1日に電池1杯分まで）。",
-            "一次調整力・複合商品の分は、待機の代金です。待機中に指示が来なかった場合の額で、指示で電気を出し入れした分の代金は入れていません。",
-            "卸電力市場で充電しながら、同じ時間に一次調整力などの待機にも出す形（ネガポジ）を入れています。",
-            "一次調整力は、専用線が無くても出せる一次調整力のオフライン枠です。複合商品は、一次調整力・二次調整力②・三次調整力①をまとめて出す商品で、"
-            "出すにはアグリゲーターの簡易指令の仕組みが要ります。",
+            "最初の表示は、全部の市場（一次調整力・複合商品・二次・三次調整力・卸電力市場）に出し、容量市場でも落札できた場合です。COLUMN 56 の「全部の市場」と同じ数です。チェックを外すと、その市場に出さなかった場合の額に変わります。市場を増やすと、かえって額が減る月や管区があります（前の日までに分かる値段だけで札を決める計算のため）。",
+            "一次調整力・複合商品・二次・三次調整力の分は、待機の代金です。待機を売るだけで、電気を出さなかった場合の額で、指示で電気を出し入れした分の代金は入れていません。待機中に電気を出すと、その分は少なくなります。",
+            "卸電力市場で充電しながら、同じ時間に待機にも出す形（ネガポジ）を入れています。",
+            "一次調整力は、専用線が無くても出せる一次調整力のオフライン枠です。複合商品は、一次調整力・二次調整力②・三次調整力①をまとめて出す商品です。"
+            "二次・三次調整力は、二次調整力②・三次調整力①・三次調整力②を、それぞれ別に出した分の合計です。どれも、アグリゲーターの簡易指令の仕組みが要ります。",
             "卸電力市場を外した時は、毎日すべての時間を需給調整市場の待機に出したとして数えています。卸電力市場だけの時は、需給調整市場に出さず、"
             "毎日1回、安い時間に充電して高い時間に放電したとして数えています。",
             "電池を動かしておくために毎日卸電力市場から買う電気（1kW あたり1日 0.386kWh・その月の卸電力市場の平均の値段）は、"
-            "一次調整力か複合商品を選んだ時に、選んだ色のうち、その月にいちばん大きい色から引いています。卸電力市場だけの時は引いていません。",
-            "容量市場は、その月が入る年度の約定価格（管区の値・円/kW・年）を12で割って 2,000kW を掛けた名目の額です（落札できた場合・調整係数を掛ける前）。"
-            "2026年3月までの月は、容量市場の分を載せていません。",
+            "一次調整力か複合商品を選んだ時に、選んだ色のうち、その月にいちばん大きい色から引いています。二次・三次調整力と卸電力市場だけの時は引いていません。",
+            "容量市場は、2027年度向けの追加オークションの約定価格（管区ごとの値）で落札できた場合の額です。電池の期待容量（2,000kW・4時間の調整係数）で数え、どの月も同じ額です（COLUMN 56 と同じ数です）。",
             "送電の料金・再エネ賦課金・取引所の手数料・止まる日（点検や故障）と、アグリゲーターへの手数料は引いていません。税抜です。",
             "毎月、前の月の公表データがそろったあとに、新しい月を足します。",
         ],
@@ -84,20 +86,19 @@ T = {
         "more_end": " で詳しく書いています。",
         "cite": "数字と図は、出典（サイエンスエックス「管区ごとの、蓄電所の毎月の売上」）を書けばそのままお使いいただけます（<a href=\"/press\">引用・転載ガイド</a>）。",
         "noscript": "この頁の棒の図は JavaScript で描いています。",
-        "cap_none": "この月は容量市場の分を載せていません",
         "total": "合計",
         "hint": "棒に指を置くか押すと、内訳が出ます。",
         "minus": "マイナス",
     },
     "en": {
         "title": "Monthly Revenue of a Battery Storage Plant by Grid Area in Japan | ScienceX",
-        "desc": ("What one 2MW / 8MWh battery storage plant earns each month in each of Japan's nine grid areas (our calculation, before charges). "
-                 "Tick primary reserve, composite product, wholesale power and capacity market to grow or shrink the coloured bars. Updated monthly from EPRX, JEPX and OCCTO data."),
+        "desc": ("What one 2MW / 8MWh battery storage plant earns each month in each of Japan's nine grid areas (our calculation, selling into every market, before charges). "
+                 "Tick primary reserve, composite product, secondary and tertiary reserve, wholesale power and capacity market to grow or shrink the coloured bars. Updated monthly from EPRX, JEPX and OCCTO data."),
         "h1": "Monthly revenue of a battery storage plant, by grid area",
         "label": "In figures",
-        "lead": ("Our calculation of what one 2MW / 8MWh battery storage plant earns each month in each grid area (before charges, excluding tax). "
-                 "Tick or untick the markets it sells into and the bars grow or shrink."),
-        "checks": ["Primary Reserve", "Composite product", "Wholesale power market", "Capacity market"],
+        "lead": ("Our calculation of what one 2MW / 8MWh battery storage plant earns each month in each grid area, selling into every market (before charges, excluding tax). "
+                 "Untick or tick the markets it sells into and the bars shrink or grow."),
+        "checks": ["Primary Reserve", "Composite product", "Secondary & tertiary reserve", "Wholesale power market", "Capacity market"],
         "checks_h": "Markets",
         "view_month": "Pick a month, compare the 9 areas",
         "view_area": "Pick an area, see it month by month",
@@ -108,15 +109,18 @@ T = {
         "notes": [
             "This is our calculation. Each day we assume bids are placed using only prices known by the day before. The bid price in the balancing market is the "
             "average clearing price of the same time block over the previous 7 days. The hours to charge and discharge in the wholesale market are set from the previous day's prices (up to one full battery a day).",
-            "Primary Reserve and Composite product revenue is the payment for standing by. It assumes no dispatch instruction arrives; payment for energy delivered on instruction is not included.",
-            "We include charging in the wholesale market while standing by for primary reserve and other products at the same time (“nega-posi”).",
-            "Primary Reserve is the offline slot of primary reserve, which needs no dedicated line. The Composite product bundles primary reserve, secondary reserve 2 and tertiary reserve 1, "
-            "and needs an aggregator's simplified dispatch system.",
+            "The first view is the plant selling into every market (primary reserve, composite product, secondary and tertiary reserve, wholesale power) and also winning in the capacity market. "
+            "It is the same figure as “every market” in COLUMN 56. Unticking a market shows what the plant earns without it. Adding a market can lower the amount in some months and areas (the calculation sets bids using only prices known by the day before).",
+            "Primary Reserve, Composite product and Secondary & tertiary reserve revenue is the payment for standing by. It assumes the plant only stands by and delivers no energy; "
+            "payment for energy delivered on instruction is not included. Delivering energy while standing by would reduce these amounts.",
+            "We include charging in the wholesale market while standing by in the balancing market at the same time (“nega-posi”).",
+            "Primary Reserve is the offline slot of primary reserve, which needs no dedicated line. The Composite product bundles primary reserve, secondary reserve 2 and tertiary reserve 1. "
+            "Secondary & tertiary reserve is the total of secondary reserve 2, tertiary reserve 1 and tertiary reserve 2, each sold separately. All of them need an aggregator's simplified dispatch system.",
             "With the wholesale market unticked, every hour of every day goes to standing by in the balancing market. With only the wholesale market ticked, the battery charges once in cheap hours and discharges in dear hours each day, with no balancing market.",
             "The electricity bought every day from the wholesale market to keep the battery running (0.386 kWh per kW per day, at that month's average wholesale price) "
-            "is deducted, when Primary Reserve or Composite product is ticked, from whichever ticked colour is largest that month. It is not deducted when only the wholesale market is ticked.",
-            "Capacity market is the nominal amount: the auction price for the fiscal year the month falls in (area price, yen/kW-year) divided by 12, times 2,000 kW "
-            "(if the plant won the auction; before the adjustment factor). Months up to March 2026 show no capacity market amount.",
+            "is deducted, when Primary Reserve or Composite product is ticked, from whichever ticked colour is largest that month. It is not deducted when only Secondary & tertiary reserve and wholesale power are ticked.",
+            "Capacity market is the amount if the plant wins at the clearing price of the supplementary auction for fiscal 2027 (area price). It is counted on the battery's expected capacity (2,000 kW × the 4-hour adjustment factor) "
+            "and is the same every month (the same figure as COLUMN 56).",
             "Network charges, the renewable energy surcharge, exchange fees, days out of service (inspection or faults) and aggregator fees are not deducted. Excluding tax.",
             "A new month is added each month once the previous month's published data are complete.",
         ],
@@ -126,7 +130,6 @@ T = {
         "more_end": ".",
         "cite": "Figures may be used as they are with the source credited (ScienceX, “Monthly revenue of a battery storage plant, by grid area”; <a href=\"/en/press\">citation guide</a>).",
         "noscript": "The bar chart on this page is drawn with JavaScript.",
-        "cap_none": "No capacity market amount for this month",
         "total": "Total",
         "hint": "Hover over or tap a bar for the breakdown.",
         "minus": "minus",
@@ -158,7 +161,7 @@ html[lang="en"] .er-wrap{--tw:6.6em}
 .er-nav select{height:40px;padding:0 10px;border:1.5px solid #D2DCF2;border-radius:10px;background:#fff;font:inherit;font-size:.95rem;font-weight:700;color:#1F2A48}
 .er-areas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .er-area{padding:7px 12px;border:1.5px solid #D2DCF2;border-radius:999px;background:#fff;font:inherit;font-size:.86rem;font-weight:700;color:#1F2A48;cursor:pointer}
-.er-area[aria-pressed="true"]{background:#2F7FD6;border-color:#2F7FD6;color:#fff}
+.er-area[aria-pressed="true"]{background:#257de0;border-color:#257de0;color:#fff}
 .er-card{background:#fff;border:1px solid #E3E8F2;border-radius:18px;box-shadow:0 8px 22px rgba(31,42,72,.06);padding:18px 18px 12px;position:relative}
 .er-cap{font-size:.95rem;font-weight:700;color:#1F2A48;margin:0 0 2px}
 .er-sub{font-size:.8rem;color:var(--text-3);margin:0 0 8px}
@@ -174,9 +177,9 @@ html[lang="en"] .er-wrap{--tw:6.6em}
 .er-grid{position:absolute;top:-3px;bottom:-3px;width:1px;background:#EEF1F6;transition:left .4s ease}
 .er-zero{position:absolute;top:-5px;bottom:-5px;width:1.5px;background:#9AA6BF;transition:left .4s ease}
 .er-seg{position:absolute;top:0;height:100%;transition:left .4s ease,width .4s ease;border-right:1px solid #fff}
-.er-seg.s0{background:#2F7FD6}.er-seg.s1{background:#0F9D6A}.er-seg.s2{background:#4B5563}
-.er-seg.s3,.er-chk .sw.s3{background:repeating-linear-gradient(135deg,#8C95A3 0 3px,#C3C9D2 3px 6px)}
-.er-chk .sw.s0{background:#2F7FD6}.er-chk .sw.s1{background:#0F9D6A}.er-chk .sw.s2{background:#4B5563}
+.er-seg.s0{background:#257de0}.er-seg.s1{background:#00b894}.er-seg.s2{background:#f47230}.er-seg.s3{background:#4a4a4a}
+.er-seg.s4,.er-chk .sw.s4{background:repeating-linear-gradient(135deg,#e3e3e3 0 3px,#8A8A8A 3px 4.2px)}
+.er-chk .sw.s0{background:#257de0}.er-chk .sw.s1{background:#00b894}.er-chk .sw.s2{background:#f47230}.er-chk .sw.s3{background:#4a4a4a}
 .er-tot{font-size:.86rem;font-weight:700;color:#1F2A48;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .er-tip{position:absolute;z-index:5;pointer-events:none;background:#fff;border:1px solid #D2DCF2;border-radius:12px;box-shadow:0 12px 28px rgba(31,42,72,.16);padding:10px 14px;font-size:.82rem;line-height:1.7;min-width:200px;opacity:0;transition:opacity .12s}
 .er-tip.show{opacity:1}
@@ -203,9 +206,10 @@ JS = r"""
 var D=JSON.parse(document.getElementById('er-data').textContent);
 var L=JSON.parse(document.getElementById('er-text').textContent);
 var EN=document.documentElement.lang==='en';
-var COL=['#2F7FD6','#0F9D6A','#4B5563','#8C95A3'];
-var COMBOS=['100','010','001','110','101','011','111'];
-var on=[true,false,true,true];
+var COL=['#257de0','#00b894','#f47230','#4a4a4a','repeating-linear-gradient(135deg,#e3e3e3 0 3px,#8A8A8A 3px 4.2px)'];
+var COMBOS=D.combos;
+var NK=5;
+var on=[true,true,true,true,true];
 var view='month', mi=D.months.length-1, ai=0;
 var root=document.getElementById('er');
 var rowsEl=root.querySelector('.er-rows'), ticksEl=root.querySelector('.er-ticks'), tip=root.querySelector('.er-tip');
@@ -216,9 +220,9 @@ function ymLabel(ym,short){var y=+ym.slice(0,4),m=+ym.slice(5,7);
   return (short?String(y).slice(2):y)+'年'+m+'月';}
 function fmt(v){ if(EN){return (v<0?'−':'')+'¥'+(Math.abs(v)/100).toFixed(1)+'m';}
   var r=Math.round(Math.abs(v));return (v<0?'−':'')+r.toLocaleString('ja-JP')+'万円';}
-function vals(ym,a){var d=D.data[ym][a];var k=(on[0]?'1':'0')+(on[1]?'1':'0')+(on[2]?'1':'0');
-  var s=(k==='000')?[0,0,0]:d.c[k];var cap=(on[3]&&d.cap!=null)?d.cap:0;return [s[0],s[1],s[2],cap];}
-function allVals(ym,a){var d=D.data[ym][a],out=[];COMBOS.forEach(function(k){var s=d.c[k];out.push([s[0],s[1],s[2],d.cap||0]);});return out;}
+function vals(ym,a){var d=D.data[ym][a];var k=(on[0]?'1':'0')+(on[1]?'1':'0')+(on[2]?'1':'0')+(on[3]?'1':'0');
+  var s=(k==='0000')?[0,0,0,0]:d.c[k];var cap=on[4]?d.cap:0;return [s[0],s[1],s[2],s[3],cap];}
+function allVals(ym,a){var d=D.data[ym][a],out=[];COMBOS.forEach(function(k){var s=d.c[k];out.push([s[0],s[1],s[2],s[3],d.cap]);});return out;}
 function items(){ if(view==='month'){return D.areas.map(function(x,i){return {ym:D.months[mi],a:i,label:EN?x.en:x.ja};});}
   return D.months.map(function(ym){return {ym:ym,a:ai,label:ymLabel(ym,true)};});}
 var dom=null;
@@ -240,7 +244,7 @@ function build(){rowsEl.textContent='';rowNodes=[];var list=items();var grids=dr
     var lab=document.createElement('span');lab.className='er-lab';lab.textContent=it.label;
     var tr=document.createElement('span');tr.className='er-track';
     grids.forEach(function(g){var gl=document.createElement('i');gl.className='er-grid';gl.style.left=g+'%';tr.appendChild(gl);});
-    var segs=[];for(var k=0;k<4;k++){var sg=document.createElement('i');sg.className='er-seg s'+k;sg.style.left=pct(0)+'%';sg.style.width='0%';tr.appendChild(sg);segs.push(sg);}
+    var segs=[];for(var k=0;k<NK;k++){var sg=document.createElement('i');sg.className='er-seg s'+k;sg.style.left=pct(0)+'%';sg.style.width='0%';tr.appendChild(sg);segs.push(sg);}
     var z=document.createElement('i');z.className='er-zero';tr.appendChild(z);
     var tot=document.createElement('span');tot.className='er-tot';
     li.appendChild(lab);li.appendChild(tr);li.appendChild(tot);rowsEl.appendChild(li);
@@ -251,28 +255,27 @@ function build(){rowsEl.textContent='';rowNodes=[];var list=items();var grids=dr
   requestAnimationFrame(update);}
 function update(){var list=items();
   rowNodes.forEach(function(r,i){r.it=list[i];var v=vals(r.it.ym,r.it.a);var pos=0,neg=0,z=pct(0);
-    for(var k=0;k<4;k++){var x=(dom.lo===0&&v[k]<0)?0:v[k],sg=r.segs[k];
+    for(var k=0;k<NK;k++){var x=(dom.lo===0&&v[k]<0)?0:v[k],sg=r.segs[k];
       if(x>=0){sg.style.left=pct(pos)+'%';sg.style.width=(pct(pos+x)-pct(pos))+'%';pos+=x;}
       else{sg.style.left=pct(neg+x)+'%';sg.style.width=(pct(neg)-pct(neg+x))+'%';neg+=x;}}
     r.zero.style.left=z+'%';
-    var t=v[0]+v[1]+v[2]+v[3];r.tot.textContent=(EN?'':'月')+fmt(t)+(EN?'/mo':'');
+    var t=v[0]+v[1]+v[2]+v[3]+v[4];r.tot.textContent=(EN?'':'月')+fmt(t)+(EN?'/mo':'');
     r.li.setAttribute('aria-label',describe(r.it,v,t));});
   capEl.textContent=view==='month'?(EN?ymLabel(D.months[mi])+': the 9 grid areas':ymLabel(D.months[mi])+'・9つの管区'):(EN?D.areas[ai].en+', month by month':D.areas[ai].ja+'・月ごと');
   subEl.textContent=L.unit_note;
   if(sel){sel.value=String(mi);}if(prevB){prevB.disabled=mi<=0;nextB.disabled=mi>=D.months.length-1;}
   if(tipIdx!=null)showTip(tipIdx);}
 function describe(it,v,t){var who=view==='month'?(EN?D.areas[it.a].en:D.areas[it.a].ja):ymLabel(it.ym);var parts=[];
-  for(var k=0;k<4;k++){if(on[k])parts.push(L.checks[k]+' '+fmt(v[k]));}
+  for(var k=0;k<NK;k++){if(on[k])parts.push(L.checks[k]+' '+fmt(v[k]));}
   return who+' '+L.total+' '+fmt(t)+(parts.length?'（'.replace('（',EN?' (':'（')+parts.join(EN?', ':'・')+(EN?')':'）'):'');}
 var tipIdx=null;
 function showTip(idx){tipIdx=idx;var r=rowNodes[idx];if(!r)return;rowNodes.forEach(function(x,j){x.li.classList.toggle('on',j===idx);});
   var v=vals(r.it.ym,r.it.a),d=D.data[r.it.ym][r.it.a];tip.textContent='';
   var h=document.createElement('div');h.className='h';h.textContent=(view==='month'?(EN?D.areas[r.it.a].en:D.areas[r.it.a].ja)+'  '+ymLabel(r.it.ym):(EN?D.areas[r.it.a].en:D.areas[r.it.a].ja)+'  '+ymLabel(r.it.ym));tip.appendChild(h);
-  for(var k=0;k<4;k++){var row=document.createElement('div');row.className='r'+(on[k]?'':' off');var i=document.createElement('i');i.style.background=COL[k];var s=document.createElement('span');s.textContent=L.checks[k];var b=document.createElement('b');
-    if(k===3&&d.cap==null){b.textContent='—';s.textContent=L.checks[k]+'（'+L.cap_none+'）';if(EN)s.textContent=L.checks[k]+' ('+L.cap_none+')';}
-    else b.textContent=on[k]?fmt(v[k]):'—';
+  for(var k=0;k<NK;k++){var row=document.createElement('div');row.className='r'+(on[k]?'':' off');var i=document.createElement('i');i.style.background=COL[k];var s=document.createElement('span');s.textContent=L.checks[k];var b=document.createElement('b');
+    b.textContent=on[k]?fmt(v[k]):'—';
     row.appendChild(i);row.appendChild(s);row.appendChild(b);tip.appendChild(row);}
-  var tt=document.createElement('div');tt.className='t';var ts=document.createElement('span');ts.textContent=L.total;var tb=document.createElement('b');tb.textContent=(EN?'':'月')+fmt(v[0]+v[1]+v[2]+v[3])+(EN?'/mo':'');tt.appendChild(ts);tt.appendChild(tb);tip.appendChild(tt);
+  var tt=document.createElement('div');tt.className='t';var ts=document.createElement('span');ts.textContent=L.total;var tb=document.createElement('b');tb.textContent=(EN?'':'月')+fmt(v[0]+v[1]+v[2]+v[3]+v[4])+(EN?'/mo':'');tt.appendChild(ts);tt.appendChild(tb);tip.appendChild(tt);
   var card=root.querySelector('.er-card').getBoundingClientRect(),rr=r.li.getBoundingClientRect();
   var top=rr.bottom-card.top+6;if(top+tip.offsetHeight>card.height&&rr.top-card.top-tip.offsetHeight-6>0)top=rr.top-card.top-tip.offsetHeight-6;
   var left=Math.min(Math.max(8,(rr.width-tip.offsetWidth)/2+ (rr.left-card.left)),card.width-tip.offsetWidth-8);
@@ -305,7 +308,8 @@ def load():
         assert len(rows) == 9
         for r in rows:
             assert sorted(r["c"]) == sorted(COMBOS), ym
-            assert all(len(v) == 3 for v in r["c"].values())
+            assert all(len(v) == 4 for v in r["c"].values())
+            assert isinstance(r["cap"], (int, float)), ym
     return d
 
 
@@ -389,16 +393,16 @@ def render(d, lang):
     t = T[lang]
     m0, m1 = d["months"][0], d["months"][-1]
     rng = f"{ym_ja(m0)}〜{ym_ja(m1)}" if J else f"{ym_en(m0)} to {ym_en(m1)}"
-    text = {"checks": t["checks"], "total": t["total"], "cap_none": t["cap_none"],
+    text = {"checks": t["checks"], "total": t["total"],
             "unit_note": (f"万円/月・2MW・8MWh の蓄電所1基・料金を引く前・税抜（{rng}）" if J else
                           f"¥ million per month, one 2MW / 8MWh plant, before charges, excluding tax ({rng})")}
     checks = "".join(
-        f'<label class="er-chk"><input type="checkbox"{" checked" if k in (0, 2, 3) else ""} aria-label="{_esc(t["checks"][k])}">'
-        f'<span class="tick" aria-hidden="true"></span><span class="sw s{k}" aria-hidden="true"></span>{_esc(t["checks"][k])}</label>' for k in range(4))
+        f'<label class="er-chk"><input type="checkbox" checked aria-label="{_esc(t["checks"][k])}">'
+        f'<span class="tick" aria-hidden="true"></span><span class="sw s{k}" aria-hidden="true"></span>{_esc(t["checks"][k])}</label>' for k in range(5))
     notes = "".join(f"<li>{_esc(n)}</li>" for n in t["notes"])
     srcs = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{_esc(a if J else b)}</a></li>' for u, a, b in SOURCES)
     other = PATH["en" if J else "ja"]
-    data_js = json.dumps({"months": d["months"], "areas": d["areas"], "data": d["data"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data_js = json.dumps({"months": d["months"], "areas": d["areas"], "combos": COMBOS, "data": d["data"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     text_js = json.dumps(text, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     body = f"""{bmd.nav_crumbs(t["crumb"])}
 <section class="hero"><div class="container">
