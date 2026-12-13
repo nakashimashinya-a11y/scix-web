@@ -422,7 +422,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <ul class="c56list">
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings">入口　2MW 的储能电站，在你的分区能卖多少钱、手里能留下多少钱</a></li>
 <li class="cur"><b class="c56cur">56-1　在你的分区，销售额和手里留下的金额</b></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-2　与聚合商的实绩对比</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-2　用平均收益检验聚合商的实绩</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-sources">56-3　靠哪种商品赚钱</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-bid-price">56-4　以后还能赚吗</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-skill">56-5　本公司的计算方法</a></li>
@@ -433,7 +433,19 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <!-- scix-mid-cta:begin -->
 <aside class="scix-midcta" data-scix-midcta data-side="buy"><p>已取得接入系统研究答复的项目，在蓄电所市场销售。项目名称、所在县市、规模、电力手续阶段与照片，无需注册即可查看；价格与资料在免费注册后查看。</p><a class="scix-midcta-btn" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="mid" data-cta-target="market">在蓄电所市场查看在售项目（英文页面） →</a></aside>
 <!-- scix-mid-cta:end -->
-<h2 id="s1">移动月份，和其他月份比一比</h2>
+<h2 id="s1">图1的看法</h2>
+<ul><li>每个分区，大的数字是销售额，下面小的数字是手里留下的金额（1个月・不含税）。</li><li>颜色越深的分区，销售额越多。最深的是北海道（每月1,672万日元），最浅的是东京（每月586万日元）。</li><li>两个数字里，都包含了在容量市场中标时的部分（每月113万〜147万日元）。</li></ul>
+<!-- scix-related-block:begin -->
+<!-- scix-guide: glossary -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
+</aside>
+<!-- scix-related-block:end -->
+<h2 id="s2">销售额的构成: 以九州为例</h2>
+<p>九州2026年11月的销售额1,531万日元，由下面这些构成（1个月・四舍五入）。</p>
+<ul><li>二次调频②的待命: 约521万日元</li><li>复合商品的待命: 约511万日元</li><li>批发电力市场（便宜的时间充电、贵的时间卖出的差额）: 约281万日元</li><li>三次调频①的待命: 约118万日元</li><li>一次调频的待命: 约12万日元</li><li>三次调频②的待命: 约5万日元</li><li>容量市场: 138万日元</li></ul>
+<p>以上加起来约1,585万日元。从中扣除为了让电池待命而每天买电的电费约54万日元，销售额就是1,531万日元。每种商品占几成，可以在 <a class="c56x" target="_top" href="/zh-column-bess-earnings-sources">56-3</a> 的图3里，把9个分区并排来看。</p>
+<h2 id="s3">移动月份，和其他月份比一比</h2>
 <figure class="c56fig c56big" id="f56-months">
 <figcaption class="c56cap"><span class="c56fn">图6</span>　<b>按月的销售额，以及该月普通的一天</b>　全部市场＋容量・按分区・2MW・8MWh 的储能电站1座・本公司的计算・扣除费用之前・单位 万日元</figcaption>
 <style>/*<![CDATA[*/#f56-months{position:relative}
@@ -694,24 +706,27 @@ cur=target();go(false,false);
 <p>可以选择要看的月份，和要比较的月份。条形是所选月份的销售额，标记是比较月份的销售额，旁边的数字是差额。可以从2025年4月到2026年11月的20个月里选择。</p>
 <ul><li>1年前的2025年11月，销售额北海道每月2,113万日元，东北每月5,640万日元，中部每月5,700万日元。2026年11月，北海道每月少了441万日元，其他8个分区每月少了3,127万〜4,751万日元。</li><li>这1年里，待命的价格上限在2026年下调了2次，待命也改为在前一天按每30分钟购买（见<a class="c56x" target="_top" href="/zh-column-bess-earnings-markets">附录</a>）。</li><li>与上个月2026年10月相比，2026年11月在北海道・中部・北陆・关西・中国・四国这6个分区增加了，关西每月增加了628万日元。</li></ul>
 <p>图的下方，把所选月份“普通的一天”，按9个分区排列。是那个月里，1天的收益最接近中间的那一天。48个30分钟时段的颜色，表示那个时段在做什么（卖了哪种待命，还是在充电、放电）。带斜线的时段，是一边充电一边出售待命的时段。到2026年3月为止，待命的报价是每3小时一次，所以颜色是以3小时为一块。</p>
-<!-- scix-related-block:begin -->
-<!-- scix-guide: glossary -->
-<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
-  <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
-</aside>
-<!-- scix-related-block:end -->
-<h2 id="s2">扣除的项目</h2>
-<ul><li><strong>输电费用</strong>: 付给输配电公司的费用。包括每月固定发生的基本费用和发电侧收费，以及充电的电量中变成损耗的那部分的费用。</li><li><strong>可再生能源附加费</strong>: 只对充电的电量中变成损耗的那部分收取。</li><li><strong>交易所手续费</strong>: 辅助服务市场和批发电力市场的买卖手续费。</li><li><strong>停机的日子</strong>: 设定1个月里只有94%的日子能运转。这个值，是根据正在运转的储能电站的每日记录定下来的。</li></ul>
-<p>扣除的金额，因分区而异，每月116万〜179万日元。聚合商的手续费，每家公司的定法不同，所以没有扣除。</p>
-<h2 id="s3">加上的项目: 容量市场</h2>
+<h2 id="s4">图6的看法: 以九州为例</h2>
+<ul><li>要看的月份选2026年11月、比较的月份选2026年10月，九州的条形是1,531万日元，标记是1,578万日元，差额是减少47万日元。</li><li>比较的月份改为1年前的2025年11月，标记是5,480万日元，差额是减少3,949万日元。</li><li>一个月一个月往回看，九州的销售额2026年9月是1,045万日元，10月是1,578万日元，11月是1,531万日元。并没有一直下降。</li></ul>
+<h2 id="s5">读“普通的一天”的色带: 以关西为例</h2>
+<p>2026年11月关西的“普通的一天”是11月23日，那一天的收益约40.3万日元（扣除让电池待命的电费之后・扣除费用之前）。从左往右读色带，是这样的。</p>
+<ul><li><strong>0点〜9点半</strong>: 在出售一次调频的待命。其中被买入的是8点和9点的时段，每个时段约1.7万〜1.8万日元。其他时段是0日元。</li><li><strong>9点半〜13点半</strong>: 用中午便宜的电一边充电，一边出售待命（带斜线的时段）。只有13点的时段，不是一次调频，而是三次调频②的待命。</li><li><strong>13点半〜17点</strong>: 又是一次调频的待命。被买入的时段，每个时段约1.7万〜1.8万日元。</li><li><strong>17点〜18点半，和19点半〜22点</strong>: 把储存的电在批发电力市场卖出。每个时段约3.7万〜3.8万日元。</li><li><strong>18点半〜19点半，和22点〜24点</strong>: 一次调频的待命。</li></ul>
+<p>这一天的收益，是一次调频的待命约17.4万日元、一边充电一边出售的待命约12.6万日元、批发电力市场买卖的差额约12.3万日元，再减去让电池待命的电费约2.1万日元。</p>
+<h2 id="s6">扣除的项目</h2>
+<ul><li><strong>输电费用</strong>: 为使用电网，付给输配电公司的费用。在每月固定发生的基本费用和发电侧收费（九州每月约35万日元）之上，再加上对充电的电量中变成损耗的部分、和为让电池待命而买的电收取的部分。九州合计每月约46万日元。</li><li><strong>可再生能源附加费</strong>: 买电时要付的附加费（2026年度每1kWh 4.18日元・含税）。对储能电池，只对充电的电量中变成损耗的部分、和为让电池待命而买的电收取。九州每月约18万日元。</li><li><strong>交易所手续费</strong>: 在辅助服务市场和批发电力市场，每次买卖都要付的手续费。把手续费算进去后重新决定运行方式所产生的差额，也放在这里。九州每月约10万日元。</li><li><strong>停机的日子</strong>: 因检修或故障停机的日子，赚不到钱。设定1个月里只有94%的日子能运转（30天的月份，约停2天）。这个值，是根据正在运转的储能电站的每日记录定下来的。九州每月约85万日元，是扣除项目里最大的一项。</li></ul>
+<p>九州合计每月扣除约159万日元，手里留下每月1,372万日元。扣除的金额，因分区而异，每月116万〜179万日元。这些都没有从容量市场的收入里扣除。聚合商的手续费，每家公司的定法不同，所以没有扣除。</p>
+<h2 id="s7">加上的项目: 容量市场</h2>
 <p>这是出售很多年之后“关键时刻能放出电力的能力”的市场。按2027年度的追加拍卖的价格（每1kW・每年10,361日元）中标的情形，把金额按月平分后加上。每月113万〜147万日元。中标后，有保持在规定时间能放电状态的约定。</p>
-<h2 id="s4">出售给了什么</h2>
+<h2 id="s8">出售给了什么</h2>
 <ul><li><strong>一次调频</strong>: 10秒以内就能动作的待命。是2MW 的储能电站不需要专用通信线路就能出售的、储能电池专用名额。</li><li><strong>二次调频②・三次调频①・三次调频②</strong>: 比一次调频，允许花更多时间才动作的待命。2MW 的储能电站，也不需要专用通信线路就能出售（见<a class="c56x" target="_top" href="/zh-column-bess-earnings-markets">附录</a>）。</li><li><strong>复合商品</strong>: 把几种待命打包出售的商品。2MW 的储能电站，也不需要专用通信线路就能出售（<a class="c56x" target="_top" href="/zh-column-bess-earnings-sources">56-3</a>）。</li><li><strong>批发电力市场</strong>: 电价便宜的时间充电，电价高的时间卖出。</li><li><strong>充电时也卖待命</strong>: 充电的时间里，也出售待命（负正交易・<a class="c56x" target="_top" href="/zh-column-bess-earnings-sources">56-3</a>）。</li></ul>
 <p>全部都是只出售待命，没有实际放电的情形下的数字。待命期间接到指令而放电的话，电池里的电会相应减少，收益也会变少。</p>
-<h2 id="s5">分区之间出现差距的原因</h2>
-<p>因为待命的价格，各个分区不一样。待命按分区购买，想卖的储能电池还少的分区，价格越高（<a class="c56x" target="_top" href="/zh-column-bess-earnings-bid-price">56-4</a>）。哪种商品赚得最多，也因分区而不同（<a class="c56x" target="_top" href="/zh-column-bess-earnings-sources">56-3</a>）。</p>
-<h2 id="s6">业主要确认的事</h2>
-<ul><li>把聚合商寄来的月度报告，按 <a class="c56x" target="_top" href="/zh-column-bess-earnings-actuals">56-2</a> 的方法，和本公司的计算比一比。</li><li>确认聚合商的手续费，是按销售额整体收取，还是按手里留下的金额收取。</li><li>问一问，有没有参加容量市场的投标，打算参加哪个年度的投标。</li><li>请问聚合商，出售给了哪些商品（<a class="c56x" target="_top" href="/zh-column-bess-earnings-sources">56-3</a>）。</li></ul>
+<h2 id="s9">分区之间出现差距的原因</h2>
+<p>待命按分区购买，价格也按分区形成（<a class="c56x" target="_top" href="/zh-column-bess-earnings-bid-price">56-4</a>）。哪种商品赚得最多，也因分区而不同（<a class="c56x" target="_top" href="/zh-column-bess-earnings-sources">56-3</a>）。</p>
+<p>把2026年11月待命的价格（被买入价格的平均・每1kW・30分钟），按分区排列如下。</p>
+<ul><li><strong>北海道</strong>: 三次调频② 9.1日元，一次调频 5.5日元。</li><li><strong>东北</strong>: 二次调频② 5.4日元，复合商品 5.0日元。</li><li><strong>东京</strong>: 用到的5种待命，都是1.1〜2.2日元。</li><li><strong>中部</strong>: 三次调频② 7.1日元。其他4种是1.9〜2.0日元。</li><li><strong>北陆</strong>: 一次调频 6.7日元。</li><li><strong>关西</strong>: 一次调频 6.8日元。三次调频②是11.8日元，但它每30分钟的采购量约21MW，是个小商品。</li><li><strong>中国</strong>: 一次调频 4.9日元。其他4种是1.9〜2.4日元。</li><li><strong>四国</strong>: 一次调频 4.4日元。其他4种是0.4〜0.8日元。</li><li><strong>九州</strong>: 二次调频② 6.2日元，三次调频① 5.8日元，复合商品 4.9日元。一次调频是1.9日元。</li></ul>
+<p>销售额多的北海道・九州・关西，有超过5日元的待命；销售额最少的东京，没有超过2.2日元的待命。</p>
+<h2 id="s10">业主要确认的事</h2>
+<ul><li>把聚合商寄来的月度报告，按 <a class="c56x" target="_top" href="/zh-column-bess-earnings-actuals">56-2</a> 的方法，和平均收益（本公司的计算）比一比，加以检验。</li><li>确认月度报告里，输电费用・可再生能源附加费・交易所手续费，各自包含了多少。</li><li>确认聚合商的手续费，是按销售额整体收取，还是按手里留下的金额收取。</li><li>问一问，有没有参加容量市场的投标，打算参加哪个年度的投标。</li><li>请问聚合商，出售给了哪些商品（<a class="c56x" target="_top" href="/zh-column-bess-earnings-sources">56-3</a>）。</li></ul>
 <h2 id="numbers">数字的计算方法</h2>
 <ul class="c56notes"><li>数字是输出2MW・容量8MWh 的储能电池1座，1个月的金额（不含税）。“销售额”，是全部市场（一次调频・二次调频②・三次调频①・三次调频②・复合商品・批发电力市场）的收益，加上在容量市场中标的金额之后的合计（扣除费用之前）。“手里留下的金额”，是从销售额中扣除输电费用・可再生能源附加费・交易所手续费・停机的日子之后的金额。聚合商的手续费没有扣除。56-1 的按月对比，每个月都加上了同样的容量市场金额。<a class="c56x" target="_top" href="/zh-column-bess-earnings-sources">56-3</a> 的构成比例，是含容量市场的销售额的比例。设定充电电量的85%，能在放电时取回。1天放电，最多放1整个电池的量。</li><li><a class="c56x" target="_top" href="/zh-column-bess-earnings-actuals">56-2</a> 的“一次＋批发”，是只出售给一次调频和批发电力市场的情形，“一次＋复合＋批发”，是再加上复合商品的情形，都是本公司的计算，是扣除费用之前、不含容量市场的金额。</li><li>辅助服务市场的价格，是电力供需调整力交易所的交易结果（速报值）；电价是日本批发电力交易所现货市场的价格，由本公司汇总。</li><li>一次调频，按储能电池专用名额（正式名称为“离线名额”）计算。出售待命的时间里，以电池里留有30分钟的电量为前提（这是本公司计算的前提，并非市场的规定）。</li><li>夏季和冬季工作日、用电量最大时间的前后，按不充电的方式计算（为了避开用于容量市场费用分摊的时间）。</li><li>前7天没有被买入报价的时间，视为没有报价。</li><li>为让电池待着所需的电量（1天约770kWh），设定按批发电力市场的价格购买，从所有数字中都扣除了。</li><li>容量市场的金额，是用2027年度的追加拍卖的价格（每1kW・每年10,361日元），乘以4小时量的储能电池的调整系数，再按月平分得到的。</li></ul>
 <h2 id="sources">出处</h2>
@@ -731,7 +746,7 @@ cur=target();go(false,false);
 <ul class="c56list">
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings">入口　2MW 的储能电站，在你的分区能卖多少钱、手里能留下多少钱</a></li>
 <li class="cur"><b class="c56cur">56-1　在你的分区，销售额和手里留下的金额</b></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-2　与聚合商的实绩对比</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-2　用平均收益检验聚合商的实绩</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-sources">56-3　靠哪种商品赚钱</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-bid-price">56-4　以后还能赚吗</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-skill">56-5　本公司的计算方法</a></li>
