@@ -33,6 +33,10 @@ FILTERS = [("voltage", "特別高圧", "extra-high-voltage"), ("voltage", "高�
 # /fund へは足さない（O16-67）。
 DATA_RE = re.compile(r"balancing|eprx|day-ahead|price-cap|bidding-ceiling|capacity|auction|^lda$|merchant|trading|long-term|revenue|area-data")
 AREA_RE = re.compile(r"regional-revenue|area-data")
+# 税制・償却のコラムには、決算月までに運転開始する案件へ行ける入口を1行（マーケットの運転開始の見込み別の静的な入口 /catalog/cod/by-2028-03＝2028年3月までに運転中か運転開始・連系の見込みの案件。
+# 決算が3月以外の読み手にはマーケットの一覧の「こだわり」の「運転開始の見込み」を案内する。案件の数・税の効果は書かない）。
+TAX_RE = re.compile(r"^(investment-)?tax(-.+)?$")
+COD_PATH = "catalog/cod/by-2028-03"
 REPORT = ("/research/flash", "蓄電所の市場ノート")   # 2026-11-29 中島「全部速報に変えて」＝入口の案内は速報へ（月号の一覧を名指しする所は /research のまま）
 REPORT_DATA = ("/research/data", "蓄電所の市場データ")
 REPORT_AREAS = [("/research/area/tokyo", "東京エリアの市場データ"), ("/research/area/kyushu", "九州エリアの市場データ")]
@@ -90,6 +94,15 @@ def data_line(name):
             + "</p>\n")
 
 
+def cod_line(name):
+    """税制・償却のコラムの、決算月までに運転開始する案件への入口の1行（無ければ空）。"""
+    if not TAX_RE.search(name):
+        return ""
+    return ('  <p style="margin:10px 0 0;font-size:13px;line-height:2.1;color:#555555">決算月までに運転開始する案件を探す（登録なし）：'
+            '<a target="_top" href="' + MARKET + COD_PATH + '" data-cta="end" data-cta-target="market" style="color:#1F2A48;font-weight:700">2028年3月までに運転開始の見込みの案件</a>'
+            '（もう運転している案件も含みます。ほかの月は、一覧の「こだわり」の「運転開始の見込み」で絞れます）</p>\n')
+
+
 def doors_for(name):
     for pat, keys in RULES:
         if re.search(pat, name):
@@ -117,6 +130,7 @@ def block(name, ps):
                        % (filter_href(k, v, slug, ps), v + ("" if k == "voltage" else "エリア"))
                        for k, v, slug in FILTERS)
            + "</p>\n")
+        + cod_line(name)
         + data_line(name)
         + '  <p style="margin:18px 0 0;text-align:center"><a target="_top" href="' + btn_href + '" '
         "onclick=\"window.gtag&&gtag('event','" + ("cta_click" if seller else "dr2_register_click") + "',{target:'" + btn_ev + "'})\" "
@@ -127,16 +141,20 @@ def block(name, ps):
 
 # ---- 英語・中国語（2026-11-22） ----
 INTL = {
-    "en": dict(pre="en/column-", font="'Noto Sans JP',sans-serif", h="Where to go next",
+    "en": dict(pre="en/column-", font="'Noto Sans JP',sans-serif", h="Where to go next", colon=": ",
                doors={"market": ("https://dealroom.scix.co.jp/en", "Projects for sale on Chikudensho Market", "No registration to browse", "market"),
                       "sell": ("/en/contact", "Selling a project? Contact us", "We buy it or introduce a buyer", "contact"),
                       "know": ("/en/knowledge", "Knowledge — regulation, technology and business", "All columns", "site-en/knowledge"),
-                      "data": ("/en/research/data", "Battery Storage Market Data", "JEPX and capacity prices", "site-en/report/data")}),
-    "zh": dict(pre="zh-column-", font="'Noto Sans SC','Noto Sans JP',sans-serif", h="下一步",
+                      "data": ("/en/research/data", "Battery Storage Market Data", "JEPX and capacity prices", "site-en/report/data")},
+               cod=("Projects that start operation by a fiscal year-end (no registration)", "Start by March 2028", "https://dealroom.scix.co.jp/en/" + "catalog/cod/by-2028-03",
+                    " (includes projects already operating; other months can be set with “Expected start of operation” in the list filters)")),
+    "zh": dict(pre="zh-column-", font="'Noto Sans SC','Noto Sans JP',sans-serif", h="下一步", colon="：",
                doors={"market": ("https://dealroom.scix.co.jp/en", "蓄电所市场的在售项目（英文页面）", "无需注册即可查看", "market"),
                       "sell": ("/zh-contact", "想出售项目，请联系我们", "由本公司收购，或为您引荐买家", "contact"),
                       "know": ("/zh-knowledge", "洞见：日本电网级储能的制度、收益、市场结构", "全部文章", "site-zh-knowledge"),
-                      "data": ("/en/research/data", "市场数据（英文页面）", "JEPX 与容量市场价格", "site-en/report/data")}),
+                      "data": ("/en/research/data", "市场数据（英文页面）", "JEPX 与容量市场价格", "site-en/report/data")},
+               cod=("在决算月之前投运的项目（英文页面，无需注册）", "2028年3月前投运或预计投运", "https://dealroom.scix.co.jp/en/" + "catalog/cod/by-2028-03",
+                    "（含已在运行的项目；其他月份可在列表筛选的“预计投运时间”中设置）")),
 }
 END_CTA_RE = re.compile(r'class="(?:cta-section|cta-block|cta)[ "]|scix-column-cta')
 
@@ -148,6 +166,15 @@ def has_end_cta(s):
     f = re.search(r"<!-- ScienceX Footer|<style>\s*\.scix-footer|<footer", tail)
     tail = tail[: f.start()] if f else tail
     return bool(re.search(r'href="[^"]*(?:dealroom\.scix\.co\.jp|contact|sell-form)[^"]*"', tail))
+
+
+def cod_line_intl(L, name):
+    """税制・償却のコラム（英語・中国語）の、決算月までに運転開始する案件への入口の1行（無ければ空）。"""
+    if not TAX_RE.search(name):
+        return ""
+    lead, label, href, tail = L["cod"]
+    return ('  <p style="margin:14px 0 0;font-size:13px;line-height:2.1;color:#555555">' + lead + L["colon"] +
+            '<a target="_top" href="' + href + '" data-cta="end" data-cta-target="market" style="color:#1F2A48;font-weight:700">' + label + '</a>' + tail + '</p>\n')
 
 
 def block_intl(lang, name, end_cta):
@@ -173,6 +200,7 @@ def block_intl(lang, name, end_cta):
         '<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:%s">\n' % L["font"]
         + '  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">%s</h3>\n' % L["h"]
         + '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">' + cards + "</div>\n"
+        + cod_line_intl(L, name)
         + "</div>\n" + END + "\n"
     )
 
