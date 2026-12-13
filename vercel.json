@@ -105,6 +105,21 @@
   ],
   "redirects": [
     {
+      "source": "/column-bess-earnings-composite",
+      "destination": "/column-bess-earnings-sources",
+      "permanent": true
+    },
+    {
+      "source": "/en/column-bess-earnings-composite",
+      "destination": "/en/column-bess-earnings-sources",
+      "permanent": true
+    },
+    {
+      "source": "/zh-column-bess-earnings-composite",
+      "destination": "/zh-column-bess-earnings-sources",
+      "permanent": true
+    },
+    {
       "source": "/column-bess-earnings-net",
       "destination": "/column-bess-earnings-areas",
       "permanent": true
