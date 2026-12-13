@@ -387,8 +387,9 @@ def fig_cod(d, lang):
         rows.append(_row(lab, "", f'<span class="sva-abs"><span class="sv-stack" style="width:{bs._w(r["n"], mx)}">{seg}</span></span>', r["n"], "件" if J else "", tip))
     c = d["cod"]
     label = (f'運転開始の見込みの時期ごとの売り案件の数。見込みの月が{bs.ja_ym(d["asOf"][:7])}か、それより後の{c["n"]}件。' if J else f'Listings by planned start of operation: the {c["n"]} with a planned month in {bs.en_ym(d["asOf"][:7])} or later.')
-    cap = (f'年度は4月から翌年3月まで、上期は4〜9月、下期は10〜3月です。売り案件{c["base"]}件のうち、運転開始の見込みの月が{bs.ja_ym(d["asOf"][:7])}か、それより後のもの{c["n"]}件を数えました。もう電線につながっている案件は{c["live"]}件です。' if J else
-           f'The fiscal year runs April to March (H1 = Apr–Sep, H2 = Oct–Mar). Of {c["base"]} listings, the {c["n"]} with a planned month in {bs.en_ym(d["asOf"][:7])} or later are counted; {c["live"]} are already connected to the grid.')
+    run = d["survey"]["listings"]["running"]   # 運転中の数は、マーケットの公開の一覧の表示（当社サイトの一覧の live は決まり文句だけを拾うので少なく出る）
+    cap = (f'年度は4月から翌年3月まで、上期は4〜9月、下期は10〜3月です。売り案件{c["base"]}件のうち、運転開始の見込みの月が{bs.ja_ym(d["asOf"][:7])}か、それより後のもの{c["n"]}件を数えました。蓄電所マーケットの一覧で「運転中」と出ている案件は{run}件です。' if J else
+           f'The fiscal year runs April to March (H1 = Apr–Sep, H2 = Oct–Mar). Of {c["base"]} listings, the {c["n"]} with a planned month in {bs.en_ym(d["asOf"][:7])} or later are counted. {run} listings are shown as operating on the marketplace list.')
     lg = _legend([(C_G, "完成渡し" if J else "Completed-build handover"), (C_B, "権利渡し" if J else "Transfer of rights"), (C_X, "確認中" if J else "To be confirmed")])
     return _fig(label, lg + "".join(rows), cap)
 
