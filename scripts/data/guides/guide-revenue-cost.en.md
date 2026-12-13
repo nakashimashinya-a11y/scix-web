@@ -87,7 +87,7 @@ more: Read more: [20-Year Cash Flow Structure for Battery Business — Understan
 - The price of standby is set by the amount batteries offer against the amount the grid operators buy. In November 2026, in Hokkaido, Tohoku, Hokuriku, Kansai, Chugoku and Shikoku the batteries on offer still fell short of the amount to buy; in Tokyo, Chubu and Kyushu they exceeded it. As more batteries start operating, prices can fall even in areas where they are high today. Not relying on Primary Reserve alone — combining the composite product, other products and the capacity market — is the shape that keeps earning (56-4).
 - The capacity market comes with obligations. Failure to meet the capacity-securing requirements carries an economic penalty; the floor is not "revenue you receive" but "revenue in exchange for obligations".
 
-more: Read more: [Can it keep earning? (56-4)](/en/column-bess-earnings) ・ [3 Revenue Sources for Battery Storage (Pocket 2, balancing market)](/en/column-revenue)
+more: Read more: [Can it keep earning? (56-4)](/en/column-bess-earnings-bid-price) ・ [3 Revenue Sources for Battery Storage (Pocket 2, balancing market)](/en/column-revenue)
 more: Related: [Balancing Market Price Cap Falls to ¥10 — What Disappears](/en/column-price-cap)
 
 ## @next
