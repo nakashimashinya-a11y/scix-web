@@ -23,6 +23,13 @@ source は functions/api/projects.ts と同じ:
   連系予定は operationStartDate（運転開始予定日）、月数は leadMonthsFromPayment（工事費負担金の入金後）・
   leadMonthsFromApply（接続契約申込みの受付後）・constructionMonths（起点の明示なし）にある。
 
+連系済み（live・進み具合の「連系済」）の決め方（2026-12-13 改修）:
+  蓄電所マーケットの「電力の手続きの段」（DR2 の functions/_lib/grid_stage.ts の gridStage）で、段が
+  完工（竣工して連系した）か需給調整市場（参加済み）まで進んだ案件＝マーケットのカードが「運転中」と出す案件と同じにする。
+  材料も条件も同じ: 上書き欄 completionDate・marketJoinDate（日付か「済」）と、operationStartDate の決まった言葉。
+  前は「DR2 に専用の列が無い」として運転開始予定欄の決まり文句だけを見ていたので、あとから足された専用の欄を読まず、
+  同じ頁の中でマーケットのカードから数えた段の件数と食い違っていた。
+
 使い方:
   python3 scripts/build_projects_json.py            # 既定パスで生成し ./projects.json を上書き
   SCIX_DEALROOM2_DIR=/path python3 scripts/build_projects_json.py --out projects.json
@@ -107,7 +114,9 @@ PREF_TO_AREA = {
 
 # projects.ts と同じ overlay 対象（公開出力に関係するものだけ）
 OVERLAY_STR = ["status", "voltage", "gridOperator", "area", "connectionDate", "saleType",
-               "depositStatus", "operationStartDate", "dealroom2Visible", "constructionCostStatus"]
+               "depositStatus", "operationStartDate", "dealroom2Visible", "constructionCostStatus",
+               # 連系済み（live）を決める材料。DR2 では上書き欄にだけある（D1 の案件の表に列は無い）。**公開はしない**（読むだけ）
+               "completionDate", "marketJoinDate"]
 OVERLAY_NUM = ["mw", "capacity", "maxPower",
                "constructionMonths", "leadMonthsFromPayment", "leadMonthsFromApply"]
 
@@ -199,11 +208,13 @@ _YM_PATTERNS = [
     re.compile(r"^(\d{4})/(\d{1,2})(?:/\d{1,2})?\s*(?:以降|頃|ごろ)?$"),
     re.compile(r"^(\d{4})年\s*(\d{1,2})月(?:\s*\d{1,2}日)?\s*(?:以降|頃|ごろ|予定|（予定）|\(予定\))?$"),
 ]
-# 連系済みは、欄の全体が決まり文句のときだけ（部分一致だと「太陽光は稼働中」のような文で蓄電池まで稼働中になる）
-_LIVE_PATTERNS = [
-    re.compile(r"^(?:運転開始済み?|運開済み?|稼働中|連系済み?)$"),
-    re.compile(r"^需給調整市場.{0,12}参加.{0,6}稼働実績あり$"),
-]
+# 連系済み（live）の読み。蓄電所マーケットの段の決め方（DR2 の functions/_lib/grid_stage.ts）の「完工」「需給調整市場」と
+# 一字ずつ同じにする（dayOf・doneMark・RUNNING_HINT・MARKET_HINT）。**ここだけを広げたり狭めたりしない**:
+# 片方だけ変えると、会社サイトの「連系済」の件数とマーケットのカードの「運転中」の件数がまた食い違う。変えるときは DR2 の側と同じ回に。
+_GS_DAY = re.compile(r"(20[0-9]{2})[-/年.]\s*([0-9]{1,2})(?:[-/月.]\s*([0-9]{1,2}))?")   # 欄のどこかに日付（年月まででも）
+_GS_DONE_MARK = re.compile(r"済|あり")                                                      # 日付が分からず「済」とだけ書いた欄
+_GS_RUNNING_HINT = re.compile(r"運転開始済|稼働中|稼働実績|連系済")                          # 運転開始予定欄に日付の代わりに書いてある言葉
+_GS_MARKET_HINT = re.compile(r"需給調整市場[^。予]{0,12}(?:参加|参入)(?![^。]{0,3}予定)")    # 同（「参入予定」は読まない）
 _CONTRACT_MONTHS = re.compile(
     r"^(?:ご?契約後|契約締結後)\s*(?:約)?\s*(\d{1,2})\s*(?:か|ヶ|ケ|カ|ヵ|箇)月\s*(?:程度|以内|前後|ほど)?$")
 _LOOSE_YM = re.compile(r"(20\d{2})\s*[-/年]\s*(\d{1,2})")
@@ -260,12 +271,28 @@ def grid_cost_paid(p):
     return "unknown"
 
 
+def _gs_str(v):
+    """DR2 の str() と同じ: 無ければ空、あれば前後の空白を落とした文字列。"""
+    return "" if v is None else str(v).strip()
+
+
+def grid_done(p):
+    """(完工の記録がある, 需給調整市場に参加した記録がある)。DR2 の gridStage の own.complete・own.market と同じ条件:
+      完工         = completionDate に日付か「済」がある／operationStartDate に「運転開始済」「稼働中」「稼働実績」「連系済」とある
+      需給調整市場 = marketJoinDate に日付か「済」がある／operationStartDate に「需給調整市場…参加（参入）」とある（「…予定」は除く）
+    予定は別の欄（運転開始予定＝operationStartDate の日付・参入の予定＝marketPlanDate）に入る決まりなので、ここでは日付の前後を見ない（DR2 も見ない）。
+    「完成渡し」は売り方で、完工ではない（scheme からは読まない）。"""
+    op = _gs_str(p.get("operationStartDate"))
+    comp, join = _gs_str(p.get("completionDate")), _gs_str(p.get("marketJoinDate"))
+    complete = bool(_GS_DAY.search(comp) or _GS_DONE_MARK.search(comp) or _GS_RUNNING_HINT.search(op))
+    market = bool(_GS_DAY.search(join) or _GS_DONE_MARK.search(join) or _GS_MARKET_HINT.search(op))
+    return complete, market
+
+
 def is_live(p):
-    """連系済み・稼働中。DR2 に専用の列が無いので、販売ステータスの明示か、運転開始予定欄の全体が決まり文句のときだけ。"""
-    if str(p.get("status") or "").strip() in ("連系済", "稼働中", "運転中"):
-        return True
-    v = str(p.get("operationStartDate") or "").strip()
-    return any(pat.match(v) for pat in _LIVE_PATTERNS)
+    """連系済み・稼働中＝蓄電所マーケットの段が「完工」か「需給調整市場」まで進んだ案件（カードが「運転中」と出す案件と同じ）。
+    需給調整市場に参加していれば完工も済み（段の並びで前が済む）。販売ステータスからは読まない（公開するのは「販売中」だけ）。"""
+    return any(grid_done(p))
 
 
 def lead_info(p):
@@ -337,9 +364,9 @@ def cod_info(p, today):
 def derive_status(p, today):
     """過剰主張を避けた進捗ラベル。
     連系予定日が過去でも「実際に連系済み」とは限らない（計画日が後ろ倒しの可能性）ため、
-    『連系済』は明示の status override がある場合のみ表示し、原則は負担金/接続検討の2段階に留める。"""
-    st = str(p.get("status") or "").strip()
-    if st in ("連系済", "稼働中", "運転中"):
+    『連系済』は完工・需給調整市場の参加の記録がある案件だけ（is_live＝蓄電所マーケットの段と同じ決め方）にし、
+    それ以外は負担金/接続検討の2段階に留める。"""
+    if is_live(p):
         return "連系済"
     dep = str(p.get("depositStatus") or "").strip()
     if dep in ("支払済", "入金済"):
@@ -388,9 +415,7 @@ def to_public(p, today):
     ym, months, basis, live = cod_info(p, today)
     rec["codYm"] = ym
     rec["cod"] = _fy_str(parse_ym_strict(ym)) if ym else None
-    rec["leadMonths"], rec["leadBasis"], rec["live"] = months, basis, live
-    if live:
-        rec["status"] = "連系済"
+    rec["leadMonths"], rec["leadBasis"], rec["live"] = months, basis, live   # live の案件の status は derive_status が「連系済」にしている
     return {k: rec.get(k) for k in PUBLIC_KEYS}
 
 
@@ -482,11 +507,26 @@ def selftest():
         (c({"constructionMonths": "null"}), (None, None, None, False)),
         # 過去の予定は出さない
         (c({"operationStartDate": "2025-12", "constructionMonths": 9}), (None, 9, "unspecified", False)),
-        # 連系済みは欄の全体が決まり文句のときだけ
+        # 連系済みは、蓄電所マーケットの段の「完工」「需給調整市場」と同じ読み（運転開始予定欄の決まった言葉）。
+        # 前の版は欄の全体が決まり文句の時だけだったが、マーケットは欄の中の言葉で読むので、それに合わせた（件数を食い違わせない）
         (c({"operationStartDate": "運転開始済み"}), (None, None, None, True)),
         (c({"operationStartDate": "需給調整市場に参加・稼働実績あり", "constructionMonths": 9}), (None, None, None, True)),
-        (c({"operationStartDate": "併設の太陽光は稼働中。蓄電池は2027-08予定", "constructionMonths": 9}),
-         (None, 9, "unspecified", False)),
+        (c({"operationStartDate": "需給調整市場へ参入済み"}), (None, None, None, True)),
+        # 「参入予定」「参加の予定」は連系済みにしない
+        (c({"operationStartDate": "需給調整市場に参入予定", "constructionMonths": 9}), (None, 9, "unspecified", False)),
+        (c({"operationStartDate": "需給調整市場に参加の予定", "constructionMonths": 9}), (None, 9, "unspecified", False)),
+        # 専用の欄（完工の日・需給調整市場の参加の日）。日付か「済」。運転開始予定欄に昔の予定が残っていても連系済み
+        (c({"completionDate": "2026-05-20"}), (None, None, None, True)),
+        (c({"completionDate": "2026-05", "operationStartDate": "2026-04", "leadMonthsFromPayment": 8}), (None, None, None, True)),
+        (c({"completionDate": "済"}), (None, None, None, True)),
+        (c({"marketJoinDate": "2026-08-01"}), (None, None, None, True)),
+        (c({"marketJoinDate": "済", "operationStartDate": "2027-10"}), (None, None, None, True)),
+        # 欄が空・読めない字だけなら連系済みにしない（予定は運転開始予定欄で読む）
+        (c({"completionDate": "", "marketJoinDate": None, "operationStartDate": "2027-10", "leadMonthsFromPayment": 8}),
+         ("2027-10", 8, "payment", False)),
+        (c({"completionDate": "未定", "operationStartDate": "2027-10"}), ("2027-10", None, None, False)),
+        # 売り方が完成渡しでも、完工の記録が無ければ連系済みにしない
+        (c({"saleType": "完成渡し", "operationStartDate": "2027-10"}), ("2027-10", None, None, False)),
     ]
     bad = 0
     for src, want in cases:
@@ -502,7 +542,24 @@ def selftest():
     if list(rec) != PUBLIC_KEYS or "99" in dump or "見本町" in dump or rec["pref"] is not None:
         bad += 1
         print(f"NG 公開項目に想定外の値: {rec}", file=sys.stderr)
-    n = len(cases) + 1
+    # 進み具合（status）と live は同じ決め方: 完工か需給調整市場の記録がある案件だけ「連系済」。販売ステータスからは読まない
+    st_cases = [
+        ({"completionDate": "2026-05-20"}, ("連系済", True)),
+        ({"marketJoinDate": "済", "depositStatus": "支払済"}, ("連系済", True)),
+        ({"depositStatus": "支払済"}, ("負担金確定", False)),
+        ({"status": "販売中", "operationStartDate": "2027-10"}, ("接続検討回答済", False)),
+    ]
+    for src, want in st_cases:
+        r = to_public(dict({"id": "HV-0", "voltage": "高圧"}, **src), t)
+        if (r["status"], r["live"]) != want:
+            bad += 1
+            print(f"NG {src} → {(r['status'], r['live'])}（期待 {want}）", file=sys.stderr)
+    # 連系済みを決める材料の欄が、D1 の上書き欄から読む一覧に入っていること（抜けると黙って連系済みが減る）。公開の欄には入れない
+    for f in ("completionDate", "marketJoinDate", "operationStartDate"):
+        if f not in OVERLAY_STR or f in PUBLIC_KEYS:
+            bad += 1
+            print(f"NG 上書き欄の一覧: {f}", file=sys.stderr)
+    n = len(cases) + 1 + len(st_cases) + 3
     print(f"selftest: {n - bad}/{n} OK", file=sys.stderr)
     return 1 if bad else 0
 
