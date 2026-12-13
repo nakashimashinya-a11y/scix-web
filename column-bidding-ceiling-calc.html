@@ -252,7 +252,7 @@ blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--t
 
 </style>
 <title>一定額を公表値で置く — 2MW/8MWhは1年目1.4円、2年目0.96円、18年目0.33円｜サイエンスエックス</title>
-<meta name="description" content="需給調整市場ガイドラインの一定額を、公表値だけで2MW/8MWhの蓄電所について試算。東京で1年目1.411円、2年目0.959円、18年目0.33円。入れた費目と出典、20年の推移、9エリアの比較、建設費・応札できる割合・調整係数の感度、年の途中で0.33円に落ちる仕組みを図で解説。">
+<meta name="description" content="需給調整市場ガイドラインの一定額を、公表値だけで2MW/8MWhの蓄電所について試算。東京で1年目1.411円、2年目0.959円、18年目0.33円。9エリアの比較、感度、年の途中で0.33円に落ちる仕組み、9〜12月の実績で数えた1年の待機の収入と、試算の2つの型を図で解説。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/column-bidding-ceiling-calc">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-bidding-ceiling-calc">
@@ -276,7 +276,7 @@ blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--t
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "一定額を公表値で置く — 2MW/8MWhは1年目1.4円、2年目0.96円、18年目0.33円｜サイエンスエックス",
-  "description": "需給調整市場ガイドラインの一定額を、公表値だけで2MW/8MWhの蓄電所について試算。東京で1年目1.411円、2年目0.959円、18年目0.33円。入れた費目と出典、20年の推移、9エリアの比較、建設費・応札できる割合・調整係数の感度、年の途中で0.33円に落ちる仕組みを図で解説。",
+  "description": "需給調整市場ガイドラインの一定額を、公表値だけで2MW/8MWhの蓄電所について試算。東京で1年目1.411円、2年目0.959円、18年目0.33円。9エリアの比較、感度、年の途中で0.33円に落ちる仕組み、9〜12月の実績で数えた1年の待機の収入と、試算の2つの型を図で解説。",
   "author": {
     "@type": "Person",
     "@id": "https://www.scix.co.jp/company#shinya-nakashima",
@@ -299,7 +299,7 @@ blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--t
     "height": 630
   },
   "datePublished": "2026-10-04",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-13",
   "inLanguage": "ja",
   "mainEntityOfPage": "https://www.scix.co.jp/column-bidding-ceiling-calc",
   "isPartOf": {
@@ -354,7 +354,7 @@ blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--t
       <time class="header-date" datetime="2026-10-04">2026.10.04</time>
     </div>
     <h1>一定額を公表値で置く<br>— 2MW/8MWhは1年目1.4円、2年目0.96円、18年目0.33円</h1>
-    <p class="header-desc">需給調整市場ガイドラインの「一定額」に、建設費・修繕費・発電側課金・固定資産税・容量市場の調整係数など、公表されている数字だけを入れました。東京の2MW/8MWhで置くと、運開1年目1.411円、2年目0.959円、18年目0.33円です。いちばん大きく下がるのは、容量市場の見なし収入を引き始める年です。9エリアの違い、建設費や応札できる割合を変えたときの動き、年の途中で0.33円に落ちる話まで、図で見ます。</p>
+    <p class="header-desc">需給調整市場ガイドラインの「一定額」に、建設費・修繕費・発電側課金・固定資産税・容量市場の調整係数など、公表されている数字だけを入れました。東京の2MW/8MWhで置くと、運開1年目1.411円、2年目0.959円、18年目0.33円です。いちばん大きく下がるのは、容量市場の見なし収入を引き始める年です。9エリアの違い、建設費や応札できる割合を変えたときの動き、年の途中で0.33円に落ちる話、9月〜12月の実際の値段から数えた1年の待機の収入の概算（東京で約8,700万円）まで、図で見ます。</p>
   </div>
 </div>
 <div class="article-body">
@@ -369,6 +369,7 @@ blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--t
 <p>条文の式に、公表されている数字だけを入れてみます。対象は、高圧の2MW/8MWhの蓄電所です。アグリゲーター経由で、一次オフラインに出す前提です。問いは一つです。「公表値だけで置くと、一定額は何円になるか」。式と言葉の意味は、<a target="_top" href="/column-bidding-ceiling-law">50-2 条文編</a>にあります。</p>
 <p>先に一つ、断っておきます。一定額は、商品ごとではなく蓄電所ごとに決まる数字です。固定費も、容量市場の控除も、札を入れられる量も、その蓄電所の性質で決まります。だから、同じ蓄電所が一次オフラインに出しても、三次調整力②に出しても、天井は同じです。以下は、一次オフラインに出す前提で書きます。ただ、数字は商品を変えても変わりません。</p>
 <p>先に答えを書きます。東京エリアで置くと、一定額は運開1年目1.411円、2年目0.959円、10年目0.809円、17年目0.711円です。18年目に減価償却が終わると、取り戻してよい額がマイナスになります。そこで、A種の0.33円に落ちます。単位はすべて円/ΔkW・30分（1kWを30分空けておく約束1つあたり）です。</p>
+<p>2026年12月13日に、9月〜12月13日の実際の値段から数えた「2MWで1年に、待機の収入はいくらくらいか」（7節）と、収入の試算の2つの型（8節）を足しました。</p>
 <figure class="c50fig" style="--fmin:600px"><figcaption class="c50top">図1　2MW/8MWh・東京エリアの一定額、20年の推移（公表値で置いた試算）</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="c50c1-t c50c1-d">
 <title id="c50c1-t">2MW/8MWh・東京の一定額の20年の推移</title>
 <desc id="c50c1-d">運開1年目1.411円、2年目0.959円、10年目0.809円、17年目0.711円、18年目以降はA種0.33円。参考として、容量市場の見なし収入を引かない場合は2年目1.637円、18年目0.419円。</desc>
@@ -488,7 +489,7 @@ blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--t
 <aside data-scix-readnext style="margin:32px 0;padding:14px 20px 10px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif">
   <div style="font-size:12px;font-weight:700;color:#555555;letter-spacing:.08em;margin-bottom:2px">あわせて読む</div>
   <a target="_top" href="/column-bidding-ceiling" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">もう一枚の天井 ── 需給調整市場ガイドラインの「一定額」を、2MW/8MWhの公表値で数える →</a>
-  <a target="_top" href="/column-bidding-ceiling-law" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">条文で読む「一定額」 ── 需給調整市場ガイドラインⅢ.2の式と、入れる費目・引く収益 →</a>
+  <a target="_top" href="/column-bidding-ceiling-law" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">需給調整市場ガイドラインを条文で読む ── 一定額の式（Ⅲ.2）と、入れる費目・引く収益 →</a>
   <a target="_top" href="/column-regional-revenue" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">系統用蓄電所の管区別収益 →</a>
 </aside>
 
@@ -690,7 +691,7 @@ blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--t
 <p>B種の一定額は、その年の固定費を回収するまでの額です。回収した後は、年の途中でもA種の0.33円に落ちます。いつ回収したことになるかは、ΔkW収入のどこまでを回収に数えるかで決まります。条文には、書かれていません（未確定）。</p>
 <figure class="c50fig" style="--fmin:600px"><figcaption class="c50top">図6　年の途中で0.33円に落ちる（東京・2年目の例）</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="c50t6-t c50t6-d">
 <title id="c50t6-t">年の途中で0.33円に落ちる</title>
-<desc id="c50t6-d">その年の固定費を回収し終えると、残りの期間の一定額は0.33円になる。回収にΔkW収入をどこまで数えるかで時期が変わり、収入を丸ごと数えると東京の2年目は約37日で埋まる計算。一定額の部分だけなら年度末。</desc>
+<desc id="c50t6-d">その年の固定費を回収し終えると、残りの期間の一定額は0.33円になる。回収にΔkW収入をどこまで数えるかで時期が変わり、収入を丸ごと数えると東京の2年目は、9月の平均8.57円なら約37日、9月〜12月13日を通した平均4.13円なら約76日で埋まる計算。12月前半の0.58円なら1年では埋まらない。一定額の部分だけなら年度末。</desc>
 <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F5F5F5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#B9C2CE" stroke-width="3"/></pattern></defs>
 <text x="14.0" y="24.0" font-size="12.5" fill="#666666">4月</text>
 <text x="700.0" y="24.0" font-size="12.5" fill="#666666" text-anchor="end">翌3月</text>
@@ -702,12 +703,115 @@ blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--t
 <rect x="14.0" y="152.0" width="686.0" height="26.0" fill="#C49A3C" rx="4"/>
 <text x="360.0" y="170.0" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700">年度の終わりまでB種の額のまま</text>
 <text x="14.0" y="214.0" font-size="12" fill="#666666">どちらの読み方かは条文に書かれていない（未確定）。確かめる先は電力・ガス取引監視等委員会事務局。</text>
-</svg></div><figcaption>東京の2年目の上限額は3,024万5,391円。9月の東京の一次オフラインの平均8.57円で2MWが毎コマ落札されると1コマ1万7,140円、約1,765コマ＝37日ほどで埋まる計算。当社試算。</figcaption></figure>
-<p>一定額の部分だけを数えるなら、回収は年度の終わりにやっと終わります。ΔkW収入を丸ごと数えるなら、話は大きく変わります。東京の2年目の上限額は、3,024万5,391円です。9月の東京の一次オフラインの平均8.57円で、2MWが毎コマ落札されたとします。1コマの収入は1万7,140円で、約1,765コマ、37日ほどで埋まります。その読み方なら、1年の大半は、0.33円の天井の下で札を入れることになります。だから、どちらの数え方で行くかを先に決め、算定書に書いておきます。入口の7項目の5番です。</p>
+</svg></div><figcaption>東京の2年目の上限額は3,024万5,391円。9月の東京の一次オフラインの平均8.57円で2MWが毎コマ落札されると1コマ1万7,140円、約1,765コマ＝37日ほどで埋まる計算。9月〜12月13日を通した平均4.13円なら約76日、12月1〜13日の平均0.58円なら1年中毎コマ落札されても埋まらない（年2,032万円）。当社試算。</figcaption></figure>
+<p>一定額の部分だけを数えるなら、回収は年度の終わりにやっと終わります。ΔkW収入を丸ごと数えるなら、話は大きく変わります。東京の2年目の上限額は、3,024万5,391円です。9月の東京の一次オフラインの平均8.57円で、2MWが毎コマ落札されたとします。1コマの収入は1万7,140円で、約1,765コマ、37日ほどで埋まります。その読み方なら、1年の大半は、0.33円の天井の下で札を入れることになります。ただ、値段は月で大きく変わります。9月〜12月13日を通した東京の平均4.13円なら、約76日です。12月1〜13日の東京の平均は0.58円で、この値段なら1年中すべての30分で買われても2,032万円にとどまり、上限額に届きません。だから、どちらの数え方で行くかを先に決め、算定書に書いておきます。入口の7項目の5番です。</p>
 
-<h2>7. 持っている人と、買う人にとって</h2>
+<h2>7. 2MWで1年に、待機の収入はいくらくらいか</h2>
+<p>ここまでは、天井（申し込んでよい値段の上限）の話でした。ここからは、実際の値段で数えると1年にどれだけ受け取れそうか、を見ます。待機の収入とは、頼まれたらすぐ放電できるように電池を空けて待っている事に対して、送配電会社（東京なら東京電力パワーグリッド）が払うお金です。数えるのは、この需給調整市場の収入だけです。卸電力市場と容量市場の収入は入れていません。事業全体の収支も作りません。</p>
+<p>式は、次の掛け算です。</p>
+<p><strong>2,000kW × 48コマ × 365日 × 90% × 申し込んだうち買われた割合 × 平均の値段</strong></p>
+<ul>
+<li><strong>2,000kW</strong>：蓄電所の出力（2MW）。その全部を待機に出せる、と置きました。</li>
+<li><strong>48コマ×365日</strong>：1日を30分ずつに分けた48の区切りを、1年分。</li>
+<li><strong>90%</strong>：申し込める割合。点検や故障で出せない時間を1割と置きました（一定額の計算で「札を入れられる量」に置いた90%と同じです）。<strong>仮置きの値です。</strong></li>
+<li><strong>申し込んだうち買われた割合</strong>：その管区で、申し込まれた量のうち実際に買われた量の割合。一次オフラインの取引結果から集計しました。自分の申し込みも、管区の平均と同じ割合で買われると置いています。<strong>これも仮置きです。</strong>安く申し込めば割合は上がり、高く申し込めば下がります。</li>
+<li><strong>平均の値段</strong>：買われた申し込みの値段の平均（買われた量で重みを付けた平均）。一次オフラインは、自分が申し込んだ値段をそのまま受け取る決まりです。だから、管区の平均の値段で買われた、と置いたことになります。</li>
+</ul>
+<p>東京で数えると、こうなります。9月〜12月13日を通した東京の値は、買われた割合67.0%、平均の値段4.13円でした。</p>
+<p><strong>2,000×48×365×90%＝3,153万6,000。これに67.0%と4.13円を掛けて、約8,726万円</strong>です。</p>
+<figure class="c50fig" style="--fmin:640px"><figcaption class="c50top">図7　2MW/8MWhが一次オフラインで1年に受け取る待機の収入の概算（管区ごと）</figcaption><p class="c50hint">← 横にスクロールできます →</p><div class="c50scroll"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="c50c7-t c50c7-d">
+<title id="c50c7-t">2MWの1年の待機の収入の概算（管区ごと）</title>
+<desc id="c50c7-d">2MW・8MWhの蓄電所が一次オフラインに申し込んだ場合の1年の待機の収入の概算。9月〜12月13日を通した値で数えると、北海道約1億479万円、東北約1億1,390万円、東京約8,726万円、中部約4,350万円、北陸約1億405万円、関西約1億1,146万円、中国約5,798万円、四国約3,584万円、九州約3,759万円。月ごとの値で数えた幅は、東北で約2,086万円〜2億8,611万円、東京で約1,061万円〜2億2,918万円。</desc>
+<line x1="110.0" y1="44.0" x2="110.0" y2="352.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="110.0" y="370.0" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="206.7" y1="44.0" x2="206.7" y2="352.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="206.7" y="370.0" font-size="12" fill="#666666" text-anchor="middle">5,000万</text>
+<line x1="303.3" y1="44.0" x2="303.3" y2="352.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="303.3" y="370.0" font-size="12" fill="#666666" text-anchor="middle">1億</text>
+<line x1="400.0" y1="44.0" x2="400.0" y2="352.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="400.0" y="370.0" font-size="12" fill="#666666" text-anchor="middle">1.5億</text>
+<line x1="496.7" y1="44.0" x2="496.7" y2="352.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="496.7" y="370.0" font-size="12" fill="#666666" text-anchor="middle">2億</text>
+<line x1="593.3" y1="44.0" x2="593.3" y2="352.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="593.3" y="370.0" font-size="12" fill="#666666" text-anchor="middle">2.5億</text>
+<line x1="690.0" y1="44.0" x2="690.0" y2="352.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="690.0" y="370.0" font-size="12" fill="#666666" text-anchor="middle">3億</text>
+<text x="12.0" y="16.0" font-size="12" fill="#666666">円／年（2MW・一次オフライン・待機の収入の概算）</text>
+<circle cx="18.0" cy="31.0" r="5.5" fill="#1F2A48"/>
+<text x="28.0" y="35.0" font-size="11.5" fill="#1F2A48">点＝9月〜12月13日を通した値で数えた概算</text>
+<line x1="330" y1="31.0" x2="352" y2="31.0" stroke="#9AA5B8" stroke-width="3"/>
+<text x="358.0" y="35.0" font-size="11.5" fill="#1F2A48">線＝月ごとの値で数えた幅（いちばん低い月〜いちばん高い月）</text>
+<text x="100.0" y="70.5" font-size="12.5" fill="#1F2A48" text-anchor="end">北海道</text>
+<line x1="174.8" y1="66.0" x2="490.0" y2="66.0" stroke="#9AA5B8" stroke-width="3"/>
+<circle cx="312.6" cy="66.0" r="6.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="312.6" y="56.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">1億479万</text>
+<text x="100.0" y="103.5" font-size="12.5" fill="#1F2A48" text-anchor="end">東北</text>
+<line x1="150.3" y1="99.0" x2="663.1" y2="99.0" stroke="#9AA5B8" stroke-width="3"/>
+<circle cx="330.2" cy="99.0" r="6.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="330.2" y="89.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">1億1,390万</text>
+<text x="100.0" y="136.5" font-size="12.5" fill="#1F2A48" text-anchor="end">東京</text>
+<line x1="130.5" y1="132.0" x2="553.1" y2="132.0" stroke="#9AA5B8" stroke-width="3"/>
+<circle cx="278.7" cy="132.0" r="6.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="278.7" y="122.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">8,726万</text>
+<text x="100.0" y="169.5" font-size="12.5" fill="#1F2A48" text-anchor="end">中部</text>
+<line x1="185.3" y1="165.0" x2="212.4" y2="165.0" stroke="#9AA5B8" stroke-width="3"/>
+<circle cx="194.1" cy="165.0" r="6.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="194.1" y="155.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">4,350万</text>
+<text x="100.0" y="202.5" font-size="12.5" fill="#1F2A48" text-anchor="end">北陸</text>
+<line x1="238.4" y1="198.0" x2="434.8" y2="198.0" stroke="#9AA5B8" stroke-width="3"/>
+<circle cx="311.2" cy="198.0" r="6.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="311.2" y="188.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">1億405万</text>
+<text x="100.0" y="235.5" font-size="12.5" fill="#1F2A48" text-anchor="end">関西</text>
+<line x1="219.1" y1="231.0" x2="450.3" y2="231.0" stroke="#9AA5B8" stroke-width="3"/>
+<circle cx="325.5" cy="231.0" r="6.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="325.5" y="221.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">1億1,146万</text>
+<text x="100.0" y="268.5" font-size="12.5" fill="#1F2A48" text-anchor="end">中国</text>
+<line x1="181.6" y1="264.0" x2="284.8" y2="264.0" stroke="#9AA5B8" stroke-width="3"/>
+<circle cx="222.1" cy="264.0" r="6.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="222.1" y="254.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">5,798万</text>
+<text x="100.0" y="301.5" font-size="12.5" fill="#1F2A48" text-anchor="end">四国</text>
+<line x1="147.0" y1="297.0" x2="233.4" y2="297.0" stroke="#9AA5B8" stroke-width="3"/>
+<circle cx="179.3" cy="297.0" r="6.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="179.3" y="287.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">3,584万</text>
+<text x="100.0" y="334.5" font-size="12.5" fill="#1F2A48" text-anchor="end">九州</text>
+<line x1="163.1" y1="330.0" x2="209.2" y2="330.0" stroke="#9AA5B8" stroke-width="3"/>
+<circle cx="182.7" cy="330.0" r="6.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="182.7" y="320.0" font-size="11.5" fill="#1F2A48" text-anchor="middle" font-weight="700">3,759万</text>
+</svg></div><figcaption>式は 2,000kW×48コマ×365日×90%×申し込んだうち買われた割合×平均の値段。値段と割合はEPRXの一次オフラインの取引結果から当社集計（9月・10月は確報、11月は速報、12月は1〜13日の速報）。アグリゲーターへの支払い・取引所の売買手数料・卸電力・容量市場は入れていない。当社試算。</figcaption></figure>
+<p>点は、9月〜12月13日を通した値で数えた1年の概算です。北海道・東北・北陸・関西が1億円前後、東京が9,000万円弱、中部・中国・四国・九州は3,500万〜6,000万円ほどです。いちばん低い四国は、申し込んだうち買われた割合が4割に満たないためです。</p>
+<p>線は、月ごとの値で数えた幅です。幅はとても広く出ます。東京は、9月の値なら約2億2,918万円、12月1〜13日の値なら約1,061万円で、20倍以上違います。東北も、9月の値なら約2億8,611万円、12月1〜13日の値なら約2,086万円です。上限10円の後の4か月で、値段の高い管区が入れ替わったからです（<a target="_top" href="/column-bidding-ceiling-market">50-4 市場編</a>）。<strong>4か月の値だけで1年を数えているので、この概算は確かな見込みではありません。</strong>春や夏の値段は、まだ上限10円の後の実績がありません。</p>
+<p>この概算に入れていない物があります。</p>
+<ul>
+<li><strong>アグリゲーターへの支払い</strong>：蓄電所を束ねて市場に出す会社への手数料。契約ごとに違い、公表値が無いので入れていません。</li>
+<li><strong>取引所の売買手数料</strong>：2026年度は、買われた量1kW・30分あたり0.06円（税抜）です。東京の概算で数えると、年に約127万円です。概算からは引いていません。</li>
+<li><strong>上限の天井</strong>：管区の平均の値段で申し込めるとは限りません。申し込める値段の上限は、条文の式（逸失利益＋一定額）で決まります。式で説明できる高さが平均より低ければ、受け取れる額もその分だけ下がります。</li>
+<li><strong>卸電力・容量市場の収入</strong>：入れていません。</li>
+</ul>
+<p>卸電力と容量市場は、この概算と次の関係があります。一定額の式は、固定費から「他市場の収益」を引きます。容量市場は、2年目から見なし収入（東京で年2,138万2,065円）を引いています（1節）。卸電力は、0と置きました。48コマの9割を需給調整市場に出すと置いた以上、その時間は卸電力市場で放電できないからです（5節）。この2つを、図7の金額に足すことはしません。足すと事業全体の収支になり、このページで扱う範囲を超えます。卸電力は、同じ時間を2つの市場に数える恐れもあります。</p>
+<p>図7の金額は、6節の上限額（東京の2年目で3,024万5,391円）を大きく超えます。待機の収入を全部、固定費の取り戻しに数えると、1年のうちに上限額に届きます。届いた後は、申し込める値段の天井が0.33円に下がります。その後は、図7の値段で申し込めません。だから、図7は「天井を考えない場合の上側の目安」として読んでください。</p>
+
+<h2>8. 収入の試算には、2つの型がある</h2>
+<p>蓄電所の収入の試算は、作る人によって数字が大きく違います。多くは、次の2つの型のどちらかで作られています。</p>
+<ul>
+<li><strong>積み上げの型</strong>：ガイドラインの式どおりに、固定費や逸失利益を積み上げて「申し込める値段の上限」を出し、その値段で申し込む、と置く型です。2節〜6節の一定額は、この型の材料です。</li>
+<li><strong>実績の型</strong>：取引所が公表した実際の値段と、申し込んだうち買われた割合を掛ける型です。7節の図7は、この型です。</li>
+</ul>
+<p>実績の型のほうが、高く出やすくなります。理由は3つです。</p>
+<ol>
+<li>実際の平均の値段には、上限10円の近くで申し込んで買われた分が入っています。積み上げの型は、自分の蓄電所の式で説明できる高さまでしか置きません。</li>
+<li>実績の型は、管区の平均の割合で買われると置きます。自分の申し込みが平均より高ければ、割合は下がります。</li>
+<li>実績の型は、ふつう値段の高かった月の数字を使いがちです。上限10円の直後の9月の値で数えると、東京も東北も、12月の値で数えた時の10倍以上になります（図7の線）。</li>
+</ol>
+<p>だから、2つの試算を並べて比べる時は、<strong>まず型をそろえます。</strong>型の違う試算の差を、アグリゲーターや運用会社の「腕の差」と読み違えやすいからです。比べる時は、次の3つを先に確かめてください。</p>
+<ul>
+<li>値段は、式から積み上げたものか、取引所の実績か。実績なら、どの月の値か。</li>
+<li>申し込んだうち買われた割合を、いくつと置いたか。</li>
+<li>天井（一定額）に届いた後の扱いを、入れているか。</li>
+</ul>
+
+<h2>9. 持っている人と、買う人にとって</h2>
 <p>公表値で置いた一定額は、1年目でも1円台、2年目からは1円を切ります。上限の10円とは、桁が違います。このページの数字は、天井の下側の目安です。人件費・アグリゲーター費用など、空欄の費目を明細で特定できれば、その分だけ上がります。<strong>費目を特定できるかどうかが、そのまま値付けの余地になります。</strong></p>
-<p>買い手が収支を組むときは、ΔkWの単価を上限の10円で置かないでください。自分の管区の実際の価格（<a target="_top" href="/column-bidding-ceiling-market">50-4 市場編</a>）と、条文の式で説明できる高さの、低いほうで置くのが安全です。減価償却の置き方で、一定額は変わります。即時償却を使う場合の扱いは、未確定です。制度は<a target="_top" href="/column-investment-tax">COLUMN 45</a>にまとめています。</p>
+<p>買い手が収支を組むときは、ΔkWの単価を上限の10円で置かないでください。自分の管区の実際の価格（<a target="_top" href="/column-bidding-ceiling-market">50-4 市場編</a>）と、条文の式で説明できる高さの、低いほうで置くのが安全です。実際の価格を使う時も、9月だけでなく、値段の下がった月の数字も並べてください（7節）。減価償却の置き方で、一定額は変わります。即時償却を使う場合の扱いは、未確定です。制度は<a target="_top" href="/column-investment-tax">COLUMN 45</a>にまとめています。</p>
 <p>計算はすべて公開しているスクリプトで再現できます（scix-web リポジトリ scripts/column50/ceiling_calc.py。入力は同じ場所の inputs.json）。</p>
 
 <!-- scix-entry-end:begin -->
@@ -715,6 +819,7 @@ blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--t
 <!-- scix-entry-end:end -->
 <h2 id="sources">出典</h2>
 <ul class="source-list">
+<li>EPRX 取引実績（一次オフラインの取引結果 速報値・確報値） <a href="https://www.eprx.or.jp/information/results.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/results.php</a>（2026年9月29日〜12月12日に取得。受渡2026年9月1日〜12月13日。9月・10月は確報値、11月・12月は速報値。集計は2026年12月13日）</li>
 <li>経済産業省「需給調整市場ガイドライン」2026年3月13日改定 p.6〜7 <a href="https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf" target="_blank" rel="noopener">https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf</a></li>
 <li>電力広域的運営推進機関「2029年度向け 容量市場メインオークション用調整係数」（2025年7月31日） <a href="https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/files/2029_chouseikeisu.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/files/2029_chouseikeisu.pdf</a></li>
 <li>同 様式2「期待容量等算定諸元一覧（対象実需給年度：2029年度）」安定電源（純揚水・蓄電池） <a href="https://www.occto.or.jp/assets/market-board/market/youryou-system/youryousystem_sankatouroku/files/2029_youshiki2_yousui.xlsx" target="_blank" rel="noopener">https://www.occto.or.jp/assets/market-board/market/youryou-system/youryousystem_sankatouroku/files/2029_youshiki2_yousui.xlsx</a>、補足説明（2025年7月） <a href="https://www.occto.or.jp/assets/market-board/market/youryou-system/youryousystem_sankatouroku/files/2029_sanko_youshiki2.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/market-board/market/youryou-system/youryousystem_sankatouroku/files/2029_sanko_youshiki2.pdf</a></li>
@@ -889,6 +994,15 @@ blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--t
         <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
         <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
+        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
+        <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
+        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
+        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
+        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
+        <!-- scix-ft-dest:end -->
         <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
       </div>
       <div class="scix-footer-copyright">
