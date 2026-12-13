@@ -7,6 +7,7 @@
 
   行き先と文の表: scripts/data/column_newer.json（{頁のファイル: {label, links:[{href, text, note?}]}}）
     label … 枠の札の1行
+    text  … （あれば）札の下に置く1段の文。古い数字の期間と、行き先の頁にあるいまの数を書く所（2026-12-13・COLUMN 35 に足した）
     links … 行き先（会社サイトの頁か、蓄電所マーケット）・札の字（行き先の題に合わせた物）・日付などの注
   書くのは、行き先の頁の題と、行き先の頁にもう書いてある事だけ（O16-8）。本文（中島さんの文）と h1 は触らない（O16-1）。
   同じ話題の新しい頁へのリンクが頭にもうある頁（例: column-jcstar → column-jcstar-2027）は表に入れない（重ねない）。
@@ -47,6 +48,7 @@ def link_html(x):
 def block(u):
     inner = (f'<aside class="scix-newer" data-scix-newer data-placement="col-newer" data-nosnippet>'
              f'<div class="sn-t">{cb.esc(u["label"])}</div>'
+             + (f'<p class="sn-p">{cb.esc(u["text"])}</p>' if u.get("text") else "")
              + "".join(link_html(x) for x in u["links"]) + "</aside>")
     return cb.wrap("newer", inner)
 
