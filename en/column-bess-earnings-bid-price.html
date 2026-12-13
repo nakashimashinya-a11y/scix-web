@@ -297,6 +297,7 @@ figure.c56fig .c56cap .c56fn{font-weight:800;color:var(--m-navy,#1F2A48)}
 figure.c56fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
 figure.c56fig>img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
 figure.c56fig .c56n{display:none}
+@media(min-width:801px){figure.c56fig.c56big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
 figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 .c56svg text{font-family:'Noto Sans JP','Hiragino Sans',sans-serif}
 @media(max-width:600px){.table-wrap .comparison-table{min-width:0;font-size:.74em}.table-wrap .comparison-table th,.table-wrap .comparison-table td{padding:7px 5px}.table-wrap .comparison-table td:first-child{white-space:normal}}
@@ -417,17 +418,17 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <nav class="c50series" data-c56 aria-label="COLUMN 56">
 <p class="lb">This series has an overview, six parts and an appendix. The overview shows every figure at a glance.</p>
 <ul class="c56list">
-<li><a class="c56s" target="_top" href="/en/column-bess-earnings">Overview　How much does a 2MW battery storage plant leave you in your area?</a></li>
-<li><a class="c56s" target="_top" href="/en/column-bess-earnings-areas">56-1　How much you keep in your area</a></li>
+<li><a class="c56s" target="_top" href="/en/column-bess-earnings">Overview　How much does a 2MW battery storage plant earn, and how much does it leave you, in your area?</a></li>
+<li><a class="c56s" target="_top" href="/en/column-bess-earnings-areas">56-1　Revenue in your area, and what you keep</a></li>
 <li><a class="c56s" target="_top" href="/en/column-bess-earnings-actuals">56-2　Comparing with aggregator results</a></li>
-<li><a class="c56s" target="_top" href="/en/column-bess-earnings-composite">56-3　Earn next: use composite products too</a></li>
-<li><a class="c56s" target="_top" href="/en/column-bess-earnings-sources">56-4　Beyond that: offer to all markets</a></li>
+<li><a class="c56s" target="_top" href="/en/column-bess-earnings-composite">56-3　Adding composite products</a></li>
+<li><a class="c56s" target="_top" href="/en/column-bess-earnings-sources">56-4　Offering to all markets</a></li>
 <li class="cur"><b class="c56cur">56-5　Will it keep earning?</b></li>
 <li><a class="c56s" target="_top" href="/en/column-bess-earnings-skill">56-6　How our calculation works</a></li>
 <li><a class="c56s" target="_top" href="/en/column-bess-earnings-markets">Appendix　The 3 markets where a battery earns</a></li>
 </ul>
 </nav>
-<figure class="c56fig" id="f56-supply">
+<figure class="c56fig c56big" id="f56-supply">
 <figcaption class="c56cap"><span class="c56fn">Figure 5</span>　<b>Where fewer batteries are offered so far, the standby price is higher</b>　<span style="display:inline-block">Primary Reserve, offline slot for batteries, November 2026</span></figcaption>
 <style>/*<![CDATA[*/
 #f56-supply .c56lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#4A5568;margin:2px 2px 8px;line-height:1.5}
@@ -462,7 +463,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <h2 id="s4">What owners should check</h2>
 <ul><li>Check whether "volume offered ÷ volume procured" in your area is above 1 time. If it is, check with your aggregator whether the plant also offers to composite products and other markets.</li></ul>
 <h2 id="numbers">How the numbers are handled</h2>
-<ul class="c56notes"><li>The numbers are one month's amounts for one battery with 2MW output and 8MWh capacity (excluding tax). "What you keep" is after subtracting transmission charges, the renewable energy surcharge, exchange fees and stopped days, and adding the capacity market when the plant wins. We did not subtract the aggregator's fee. The comparison in <a class="c56x" target="_top" href="/en/column-bess-earnings-actuals">56-2</a> and the percentages in the market breakdown in <a class="c56x" target="_top" href="/en/column-bess-earnings-sources">56-4</a> are before charges and do not include the capacity market. We assumed 85% of the charged electricity is recovered on discharge. A day discharges at most one full battery.</li><li>Balancing market prices are ScienceX's tally of the trading results (preliminary figures) of the Electric Power Reserve Exchange. Electricity prices are ScienceX's tally of the spot market prices of the Japan Electric Power Exchange.</li><li>Primary Reserve is counted in the battery slot (formally the "offline slot"). While standby is being sold, we assume 30 minutes' worth of electricity stays in the battery (an assumption of our counting, not a market rule).</li><li>On weekdays in summer and winter, around the hours when electricity use is highest, we counted the battery as not charging (to avoid the hours used to allocate capacity market costs).</li><li>In hours with no offer bought in the previous 7 days, we assumed no offer was made.</li><li>The electricity to keep the battery waiting (about 770kWh per day) is assumed to be bought at the wholesale power market price, and subtracted from every number.</li><li>The capacity market amount is the price of the additional auction for fiscal 2027 (¥10,361 per kW per year) multiplied by the adjustment factor of a 4-hour battery and divided across the months.</li></ul>
+<ul class="c56notes"><li>The numbers are one month's amounts for one battery with 2MW output and 8MWh capacity (excluding tax). "Revenue" is the total of market earnings and the amount when the plant wins in the capacity market (before charges). "What you keep" is revenue after subtracting transmission charges, the renewable energy surcharge, exchange fees and stopped days. We did not subtract the aggregator's fee. The comparison in <a class="c56x" target="_top" href="/en/column-bess-earnings-actuals">56-2</a> is before charges and does not include the capacity market. The percentages in the breakdown in <a class="c56x" target="_top" href="/en/column-bess-earnings-sources">56-4</a> are shares of revenue, including the capacity market. We assumed 85% of the charged electricity is recovered on discharge. A day discharges at most one full battery.</li><li>Balancing market prices are ScienceX's tally of the trading results (preliminary figures) of the Electric Power Reserve Exchange. Electricity prices are ScienceX's tally of the spot market prices of the Japan Electric Power Exchange.</li><li>Primary Reserve is counted in the battery slot (formally the "offline slot"). While standby is being sold, we assume 30 minutes' worth of electricity stays in the battery (an assumption of our counting, not a market rule).</li><li>On weekdays in summer and winter, around the hours when electricity use is highest, we counted the battery as not charging (to avoid the hours used to allocate capacity market costs).</li><li>In hours with no offer bought in the previous 7 days, we assumed no offer was made.</li><li>The electricity to keep the battery waiting (about 770kWh per day) is assumed to be bought at the wholesale power market price, and subtracted from every number.</li><li>The capacity market amount is the price of the additional auction for fiscal 2027 (¥10,361 per kW per year) multiplied by the adjustment factor of a 4-hour battery and divided across the months.</li></ul>
 <h2 id="sources">Sources</h2>
 <ul class="source-list"><li>Electric Power Reserve Exchange (EPRX) (電力需給調整力取引所), "Trading Results" (preliminary figures), April 2025 to November 2026</li><li>Japan Electric Power Exchange (JEPX) (日本卸電力取引所), "Spot Market Trading Results", April 2025 to November 2026</li><li>Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO) (電力広域的運営推進機関), "Capacity Market Additional Auction (Target Delivery Year: Fiscal 2027) Contract Results", 6 August 2026</li><li>Each grid operator (各送配電会社), "Transmission Service Terms" fee tables (revised 1 November 2026)</li><li>Agency for Natural Resources and Energy (資源エネルギー庁), "Unit Price of the Renewable Energy Power Promotion Surcharge", fiscal 2026</li><li>Electricity and Gas Market Surveillance Commission (電力・ガス取引監視等委員会), "Balancing Market Guidelines"</li><li>Electricity and Gas Market Surveillance Commission (電力・ガス取引監視等委員会), Institutional Study Working Group, "23rd Interim Summary" (volume reduction factor for Tertiary Reserve 2)</li><li>Electricity and Gas Market Surveillance Commission (電力・ガス取引監視等委員会), Systems Design and Monitoring Expert Meeting, 23rd (28 August 2026) Material 3, 24th (29 September 2026) Material 4, 25th (30 October 2026) Material 4, 26th (30 November 2026) Materials 5 and 6 (including quotations of materials of the Agency for Natural Resources and Energy's Distributed Energy Promotion Strategy Working Group and of OCCTO in Materials 4 to 6)</li><li>Electric Power Reserve Exchange (電力需給調整力取引所), "Price Caps", "Trading Rules", "Product Requirements", "Usage Rates of Tertiary Reserve 2"; Organization for Cross-regional Coordination of Transmission Operators, Japan (電力広域的運営推進機関), materials of the "Balancing Market Study Subcommittee"</li></ul>
 <!-- c56-body:end -->
@@ -478,11 +479,11 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <nav class="c50series c50series-foot" style="margin-top:32px" data-c56 aria-label="COLUMN 56">
 <p class="lb">This series has an overview, six parts and an appendix. The overview shows every figure at a glance.</p>
 <ul class="c56list">
-<li><a class="c56s" target="_top" href="/en/column-bess-earnings">Overview　How much does a 2MW battery storage plant leave you in your area?</a></li>
-<li><a class="c56s" target="_top" href="/en/column-bess-earnings-areas">56-1　How much you keep in your area</a></li>
+<li><a class="c56s" target="_top" href="/en/column-bess-earnings">Overview　How much does a 2MW battery storage plant earn, and how much does it leave you, in your area?</a></li>
+<li><a class="c56s" target="_top" href="/en/column-bess-earnings-areas">56-1　Revenue in your area, and what you keep</a></li>
 <li><a class="c56s" target="_top" href="/en/column-bess-earnings-actuals">56-2　Comparing with aggregator results</a></li>
-<li><a class="c56s" target="_top" href="/en/column-bess-earnings-composite">56-3　Earn next: use composite products too</a></li>
-<li><a class="c56s" target="_top" href="/en/column-bess-earnings-sources">56-4　Beyond that: offer to all markets</a></li>
+<li><a class="c56s" target="_top" href="/en/column-bess-earnings-composite">56-3　Adding composite products</a></li>
+<li><a class="c56s" target="_top" href="/en/column-bess-earnings-sources">56-4　Offering to all markets</a></li>
 <li class="cur"><b class="c56cur">56-5　Will it keep earning?</b></li>
 <li><a class="c56s" target="_top" href="/en/column-bess-earnings-skill">56-6　How our calculation works</a></li>
 <li><a class="c56s" target="_top" href="/en/column-bess-earnings-markets">Appendix　The 3 markets where a battery earns</a></li>
