@@ -105,6 +105,21 @@
   ],
   "redirects": [
     {
+      "source": "/column-bess-earnings-bid-price",
+      "destination": "/column-bess-earnings-areas",
+      "permanent": true
+    },
+    {
+      "source": "/en/column-bess-earnings-bid-price",
+      "destination": "/en/column-bess-earnings-areas",
+      "permanent": true
+    },
+    {
+      "source": "/zh-column-bess-earnings-bid-price",
+      "destination": "/zh-column-bess-earnings-areas",
+      "permanent": true
+    },
+    {
       "source": "/column-bess-earnings-composite",
       "destination": "/column-bess-earnings-sources",
       "permanent": true
@@ -181,17 +196,17 @@
     },
     {
       "source": "/column-bess-earnings-months",
-      "destination": "/column-bess-earnings-bid-price",
+      "destination": "/column-bess-earnings-areas",
       "permanent": true
     },
     {
       "source": "/en/column-bess-earnings-months",
-      "destination": "/en/column-bess-earnings-bid-price",
+      "destination": "/en/column-bess-earnings-areas",
       "permanent": true
     },
     {
       "source": "/zh-column-bess-earnings-months",
-      "destination": "/zh-column-bess-earnings-bid-price",
+      "destination": "/zh-column-bess-earnings-areas",
       "permanent": true
     },
     {

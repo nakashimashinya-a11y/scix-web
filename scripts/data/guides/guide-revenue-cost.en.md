@@ -84,10 +84,10 @@ more: Read more: [20-Year Cash Flow Structure for Battery Business — Understan
 
 - From deliveries on 14 March 2026, the balancing-market cap for primary, secondary-① and the composite product was cut from ¥19.51 to ¥15.00 (secondary-② and tertiary-① stay at ¥7.21; tertiary-② remains uncapped). From the same deliveries, procurement for primary and secondary-① was cut from a 3σ to a 1σ equivalent (about 13% down).
 - From delivery on 1 September 2026, the cap for primary, secondary 1 and the combined product has fallen to 10.00 yen/ΔkW per 30 minutes.
-- The price of standby is set by the amount batteries offer against the amount the grid operators buy. In November 2026, in Hokkaido, Tohoku, Hokuriku, Kansai, Chugoku and Shikoku the batteries on offer still fell short of the amount to buy; in Tokyo, Chubu and Kyushu they exceeded it. As more batteries start operating, prices can fall even in areas where they are high today. Not relying on Primary Reserve alone — combining the composite product, other products and the capacity market — is the shape that keeps earning (56-4).
+- The price of standby is set by the amount batteries offer against the amount the grid operators buy. In November 2026, in Hokkaido, Tohoku, Hokuriku, Kansai, Chugoku and Shikoku the batteries on offer still fell short of the amount to buy; in Tokyo, Chubu and Kyushu they exceeded it. As more batteries start operating, prices can fall even in areas where they are high today. Not relying on Primary Reserve alone — combining the composite product, other products and the capacity market — is the shape that keeps earning (56-5).
 - The capacity market comes with obligations. Failure to meet the capacity-securing requirements carries an economic penalty; the floor is not "revenue you receive" but "revenue in exchange for obligations".
 
-more: Read more: [Will it keep earning? (56-5)](/en/column-bess-earnings-bid-price) ・ [3 Revenue Sources for Battery Storage (Pocket 2, balancing market)](/en/column-revenue)
+more: Read more: [3 Revenue Sources for Battery Storage (Pocket 2, balancing market)](/en/column-revenue)
 more: Related: [Balancing Market Price Cap Falls to ¥10 — What Disappears](/en/column-price-cap)
 
 ## @next
