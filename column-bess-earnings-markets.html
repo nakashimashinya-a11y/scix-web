@@ -291,6 +291,7 @@ ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
 figure.c56fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px}
 figure.c56fig .c56cap{font-size:.8em;color:var(--text-light);line-height:1.7;margin:0 0 10px}
 figure.c56fig .c56cap a{color:var(--m-navy,#1F2A48);font-weight:700}
+figure.c56fig .c56cap .c56fn{font-weight:800;color:var(--m-navy,#1F2A48)}
 figure.c56fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
 figure.c56fig>img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
 figure.c56fig .c56n{display:none}
@@ -304,6 +305,9 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/column-bess-earnings-markets">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-bess-earnings-markets">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-bess-earnings-markets">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-bess-earnings-markets">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-bess-earnings-markets">
 <meta property="og:type" content="article">
 <meta property="og:title" content="蓄電池が稼ぐ3つの市場のしくみ｜サイエンスエックス">
 <meta property="og:description" content="電気を売り買いする市場、待機を売る市場、何年も先の力を売る市場。蓄電池が稼ぐ場は、電気そのものを売り買いする卸電力市場、すぐ動ける状態で待つこと（待機）を売る需給調整市場、何年も先のいざという時の力を売る容量市場の3つです。">
@@ -404,7 +408,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 </div>
 <div class="article-body">
 <!-- scix-summary:begin -->
-<div class="sum3" data-scix-summary><div class="s3-t">3行で言うと</div><ol><li>蓄電池が稼ぐ場は、電気そのものを売り買いする卸電力市場、すぐ動ける状態で待つこと（待機）を売る需給調整市場、何年も先のいざという時の力を売る容量市場の3つです。</li><li>あすの分は、前の日の午前10時までに卸電力市場に申し込み、その後、11時半から14時の間に需給調整市場に申し込みます。</li><li>待機の値段には上限があり、2026年に2回下がりました。三次調整力②だけは、上限がありません。</li></ol></div>
+<div class="sum3" data-scix-summary><div class="s3-t">3行で言うと</div><ol><li>蓄電池が稼ぐ場は、電気そのものを売り買いする卸電力市場、すぐ動ける状態で待つこと（待機）を売る需給調整市場、何年も先のいざという時の力を売る容量市場の3つです。</li><li>あすの分は、前の日の午前10時までに卸電力市場に申し込み、その後、11時半から14時の間に需給調整市場に申し込みます。</li><li>待機の値段には上限があり、2026年に2回下がりました。三次調整力②には、この上限がありません。</li></ol></div>
 <!-- scix-summary:end -->
 <a target="_top" href="/knowledge" class="back-link">← ナレッジ一覧に戻る</a>
 <!-- c56-body:begin -->
@@ -433,17 +437,17 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <ul><li>待機を売りたい蓄電池は、30分ごとに「この値段で、これだけ待機します」と申し込みます。量は1MW から申し込めるので、2MW の蓄電池も1基で出られます。</li><li>値段は、1kW を30分待機させて受け取る額です。10円なら、2MW の蓄電池が30分待機して2万円です。</li><li>送配電会社は、管区ごと・30分ごとに買う量を決め、おおむね安い申し込みから順に、その量まで買います。買われた申し込みには、申し込んだ値段が払われます。売りたい量と買う量で値段が決まる様子は、<a class="c56x" target="_top" href="/column-bess-earnings-bid-price">56-4</a> に書きました。</li><li>待機の間に呼ばれて電気を出した分は、待機の額とは別に、電気の代金として精算されます。</li></ul>
 <p>待機には、動くまでの速さで種類があります。速い順に、一次調整力、二次調整力①と②、三次調整力①、三次調整力②です。いくつかをまとめて売る複合商品もあります。一次調整力には、専用の通信線なしで出られる蓄電池向けの枠があります。<a class="c56x" target="_top" href="/column-bess-earnings-areas">56-1</a> の「一次調整力だけ」は、この枠と卸電力市場に出した場合です。</p>
 <h2 id="s3">申し込む順番と、ネガポジ</h2>
-<p>卸電力市場の結果が出た後に、需給調整市場に申し込みます。この順番は2026年3月14日からで、それまで多くの待機は前の週にまとめて申し込んでいました。同じ時間に、同じ電気を二重には売れません。蓄電池を動かす会社は、毎日30分ごとに、電気を売るか、待機を売るかを決めています。</p>
+<p>卸電力市場の結果が出た後に、需給調整市場に申し込みます。この順番は2026年3月14日からで、それまで多くの待機は前の週にまとめて申し込んでいました。取引の区切りも、この日から30分ごとになりました。2027年度には、残っていた二次調整力①も前の日に全国で買う形になり、全部の待機がそろいます。同じ時間に、同じ電気を二重には売れません。蓄電池を動かす会社は、毎日30分ごとに、電気を売るか、待機を売るかを決めています。</p>
 <p>例外は充電中です。充電を止めれば、電気を出したのと同じ効き目になるので、充電しながら待機を売れます。これがネガポジです（<a class="c56x" target="_top" href="/column-bess-earnings-sources">56-2</a>）。</p>
 <h2 id="s4">値段の上限</h2>
 <p>一次調整力・二次調整力①・複合商品の値段の上限は、1kW・30分あたり19.51円でした。2026年3月14日に15円、9月1日に10円へ下がりました。二次調整力②と三次調整力①は7.21円のままです。ただし今の一次調整力の値段は、上限よりずっと低いところにあります。値段を大きく下げたのは、売りたい蓄電池が増えたことです（<a class="c56x" target="_top" href="/column-bess-earnings-bid-price">56-4</a>）。</p>
-<p>三次調整力②は、太陽光などの前の日の予報の外れに備える待機で、上限がありません。ときどき、とても高い値段で買われます（<a class="c56x" target="_top" href="/column-bess-earnings-tertiary2">56-5</a>）。</p>
+<p>三次調整力②は、太陽光などの前の日の予報の外れに備える待機で、この上限がありません。ときどき、とても高い値段で買われます（<a class="c56x" target="_top" href="/column-bess-earnings-tertiary2">56-5</a>）。</p>
 <h2 id="s5">容量市場: 何年も先の力を売る</h2>
 <p>何年も先の「いざという時に電気を出せる力」を、前もって売り買いする市場です。電力広域的運営推進機関が運営しています。落札すると、その年の間、毎月決まった額を受け取れます。卸電力市場や需給調整市場の稼ぎとは別に入ります。その代わり、出せる力を保つ約束があり、入札の時期も決まっています。2MW の蓄電池でいくらになるかは、<a class="c56x" target="_top" href="/column-bess-earnings-net">56-8</a> に書きました。</p>
 <h2 id="numbers">数字の扱い</h2>
 <ul class="c56notes"><li>数字は、出力2MW・容量8MWh の蓄電池1基の、1か月の稼ぎです（税抜・送電の料金などを引く前。<a class="c56x" target="_top" href="/column-bess-earnings-net">56-8</a> の「残る額」だけ引いた後）。充電した電気の85%を、放電で取り戻せるとしました。1日に放電するのは、電池1杯分までです。</li><li>需給調整市場の値段は、電力需給調整力取引所の取引結果（速報値）、電気の値段は、日本卸電力取引所のスポット市場の値段を、当社が集計しました。</li><li>一次調整力は、蓄電池向けの枠（正式には「オフライン枠」）で数えました。待機を売っている時間は、30分ぶんの電気を電池に残しておく前提です（当社の数え方の前提で、市場の決まりではありません）。</li><li>夏と冬の平日の、電気を使う量が一番多い時間の前後には、充電しない形で数えました（容量市場の費用の割り振りに使われる時間を避けるため）。</li><li>前の7日に買われた申し込みがない時間は、申し込まなかったとしました。</li><li>電池を待たせておくための電気（1日に約770kWh）は、卸電力市場の値段で買ったとして、すべての数字から引きました。</li><li>容量市場の額は、2027年度向けの追加の入札の値段（1kW・1年あたり10,361円）に、4時間ぶんの蓄電池の調整係数を掛けて、月に割った物です。</li></ul>
 <h2 id="sources">出典</h2>
-<ul class="source-list"><li>電力需給調整力取引所（EPRX）「取引結果」（速報値）2025年4月〜2026年11月</li><li>日本卸電力取引所（JEPX）「スポット市場 取引結果」2025年4月〜2026年11月</li><li>気象庁「過去の気象データ」（気温・日射・日照・降水・2026年11月）</li><li>各送配電会社「エリア需給実績」（太陽光の発電量・2026年11月）</li><li>電力広域的運営推進機関「容量市場 追加オークション（対象実需給年度：2027年度）約定結果」2026年8月6日</li><li>各送配電会社「託送供給等約款」料金表（2026年11月1日改定）</li><li>資源エネルギー庁「再生可能エネルギー発電促進賦課金単価」2026年度</li><li>電力・ガス取引監視等委員会「需給調整市場ガイドライン」</li><li>電力・ガス取引監視等委員会 制度検討作業部会「第二十三次中間とりまとめ」（三次調整力②の募集量削減係数）</li><li>電力需給調整力取引所「上限価格」「取引規程」「商品要件」「三次調整力②の使用率等」、電力広域的運営推進機関「需給調整市場検討小委員会」資料</li></ul>
+<ul class="source-list"><li>電力需給調整力取引所（EPRX）「取引結果」（速報値）2025年4月〜2026年11月</li><li>日本卸電力取引所（JEPX）「スポット市場 取引結果」2025年4月〜2026年11月</li><li>気象庁「過去の気象データ」（気温・日射・日照・降水・2026年11月）</li><li>各送配電会社「エリア需給実績」（太陽光の発電量・2026年11月）</li><li>電力広域的運営推進機関「容量市場 追加オークション（対象実需給年度：2027年度）約定結果」2026年8月6日</li><li>各送配電会社「託送供給等約款」料金表（2026年11月1日改定）</li><li>資源エネルギー庁「再生可能エネルギー発電促進賦課金単価」2026年度</li><li>電力・ガス取引監視等委員会「需給調整市場ガイドライン」</li><li>電力・ガス取引監視等委員会 制度検討作業部会「第二十三次中間とりまとめ」（三次調整力②の募集量削減係数）</li><li>電力・ガス取引監視等委員会 制度設計・監視専門会合 第23回（2026年8月28日）資料3・第24回（2026年9月29日）資料4・第25回（2026年10月30日）資料4・第26回（2026年11月30日）資料5・資料6（資料4〜6の中の、資源エネルギー庁 分散型エネルギー推進戦略ワーキンググループと電力広域的運営推進機関の資料の引用を含む）</li><li>電力需給調整力取引所「上限価格」「取引規程」「商品要件」「三次調整力②の使用率等」、電力広域的運営推進機関「需給調整市場検討小委員会」資料</li></ul>
 <!-- c56-body:end -->
 <!-- scix-cluster:begin -->
 <p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">このテーマの全体像: <a target="_top" href="/guide-revenue-cost" style="color:#1F2A48;font-weight:700">系統用蓄電池の収益と価格の全体ガイド →</a></p>

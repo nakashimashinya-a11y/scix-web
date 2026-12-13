@@ -291,6 +291,7 @@ ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
 figure.c56fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px}
 figure.c56fig .c56cap{font-size:.8em;color:var(--text-light);line-height:1.7;margin:0 0 10px}
 figure.c56fig .c56cap a{color:var(--m-navy,#1F2A48);font-weight:700}
+figure.c56fig .c56cap .c56fn{font-weight:800;color:var(--m-navy,#1F2A48)}
 figure.c56fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
 figure.c56fig>img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
 figure.c56fig .c56n{display:none}
@@ -304,6 +305,9 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/column-bess-earnings-bid-price">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-bess-earnings-bid-price">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-bess-earnings-bid-price">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-bess-earnings-bid-price">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-bess-earnings-bid-price">
 <meta property="og:type" content="article">
 <meta property="og:title" content="待機の値段は、どう決まり、なぜ下がったか｜サイエンスエックス">
 <meta property="og:description" content="売りたい蓄電池が、買う量に追いついた。1年で6分の1になった訳も、管区で6倍違う訳も、これです。待機の値段は、売りたい量と、送配電会社が買う量の比べ合いで決まります。売りたい量が買う量を超えると、安い申し込みから順に買われ、値段が下がります。">
@@ -424,7 +428,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 </ul>
 </nav>
 <figure class="c56fig" id="f56-cause">
-<figcaption class="c56cap">図3　売りたい量が買う量に追いつくと、待機の値段が下がる（一次調整力・9管区×20か月）</figcaption>
+<figcaption class="c56cap"><span class="c56fn">図4</span>　売りたい量が買う量に追いつくと、待機の値段が下がる（一次調整力・9管区×20か月）</figcaption>
 <style>/*<![CDATA[*/
 #f56-cause [hidden]{display:none!important}
 #f56-cause .ct{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
@@ -472,18 +476,21 @@ for(var k=0;k<B.length;k++){B[k].addEventListener('click',function(){pick(+this.
 <p>2025年4月、一次調整力の蓄電池向けの枠に、売りたいと申し込まれた量は、1つの管区・30分あたり平均で約1MW でした。買う量（約125MW）に比べて、とても少なかったのです。申し込めば、ほぼ必ず買われ、値段は上限（19.51円）に近いところで付きました。2025年11月も、売りたい量は、多い東京でも買う量の1割ほどで、値段は平均18円前後でした。</p>
 <h2 id="s3">2026年: 売りたい量が、買う量に追いついた</h2>
 <p>その後、系統につながる蓄電池が次々に動き始め、売りたい量は毎月増えました。2026年1月に約9MW、6月に約29MW、11月には約55MW です。この枠で買われた待機の94%から100%が、蓄電池でした。</p>
-<p>一方、買う量は、2026年3月14日に、約125MW から約55MW へ、半分以下になりました。国の会議で、送配電会社が市場で買う量を減らすことが決まったためです。</p>
+<p>一方、この枠で買う量は、取引が前の日に移った2026年3月14日に、約125MW から約55MW へ、半分以下になりました。</p>
 <p>その結果、2026年11月には、売りたい量が、買う量とほぼ同じになりました。管区で見ると、次のとおりです。</p>
 <ul><li><strong>売りたい量が、買う量を超えた</strong>: 東京（1.5倍）・中部（1.6倍）・九州（1.3倍）。値段は1円から2円でした（1kW・30分あたり）。</li><li><strong>ほぼ同じ</strong>: 東北（0.95倍）。値段は3円でした。</li><li><strong>まだ少ない</strong>: 北陸（0.1倍）・北海道（0.3倍）・四国（0.4倍）・関西（0.6倍）・中国（0.6倍）。値段は4円から7円でした。</li></ul>
 <p>管区で稼ぎが6倍違う訳は、ここにあります。</p>
+<p>なお、この頁の値段と量は、一次調整力のうち蓄電池向けの枠だけの数です。国の会議の資料にある、一次調整力全体の平均の値段（1kW・30分あたり2〜5円ほど）や「足りている管区」とは、数える範囲が違います。</p>
 <h2 id="s4">上限の引き下げは、主な訳ではない</h2>
 <p>値段の上限も、2026年3月14日に15円、9月1日に10円へ下がりました。ただ、上限が下がった分で説明できるのは、18円から10円までの下がり方です。2026年11月の値段は1円から7円で、上限よりずっと低いところにあります。値段を大きく下げたのは、売りたい蓄電池が増えたことです。</p>
 <h2 id="s5">これから</h2>
-<p>蓄電池は、これからも動き始めます。今は値段の高い関西・北陸などでも、売りたい量が増えれば、値段は下がると当社は見ています。一次調整力だけで稼ぐ形は、厳しくなります。ほかの待機（<a class="c56x" target="_top" href="/column-bess-earnings-sources">56-2</a>・<a class="c56x" target="_top" href="/column-bess-earnings-tertiary2">56-5</a>・<a class="c56x" target="_top" href="/column-bess-earnings-composite">56-6</a>）、電気の売り買い、容量市場（<a class="c56x" target="_top" href="/column-bess-earnings-net">56-8</a>）をどう組み合わせるかが、稼ぎを左右します。</p>
+<p>蓄電池は、これからも動き始めます。国の資料では、補助金や長期の入札で選ばれた蓄電池だけで約510万kWが動き始める見込みで、送電線につなぐ契約を結んだ蓄電池は約4,100万kWあります。国も、ほぼ需給調整市場だけで稼ぐこれまでの形に、影響が出るかもしれないとしています。今は値段の高い関西・北陸などでも、売りたい量が増えれば、値段は下がると当社は見ています。</p>
+<p>買う量も、まだ減るかもしれません。北海道・東北・東京では2026年10月1日から、一次調整力で買う量の決め方が見直されました。発電所の余った力を差し引いて市場で買う量を減らすしくみ（2026年3月13日まで使っていた物）を、また始めるかどうかも、国で検討されています。まだ決まっていません。</p>
+<p>国の試算では、卸電力市場で1日4時間、1kWh あたり5〜10円の差で売り買いする稼ぎは、待機を30分1〜2円で1日20回ほど売る稼ぎと、おおむね同じです。東京・中部・九州の待機の値段は、この水準まで下がりました。一次調整力だけで稼ぐ形は、厳しくなります。ほかの待機（<a class="c56x" target="_top" href="/column-bess-earnings-sources">56-2</a>・<a class="c56x" target="_top" href="/column-bess-earnings-tertiary2">56-5</a>・<a class="c56x" target="_top" href="/column-bess-earnings-composite">56-6</a>）、電気の売り買い、容量市場（<a class="c56x" target="_top" href="/column-bess-earnings-net">56-8</a>）をどう組み合わせるかが、稼ぎを左右します。</p>
 <h2 id="numbers">数字の扱い</h2>
 <ul class="c56notes"><li>数字は、出力2MW・容量8MWh の蓄電池1基の、1か月の稼ぎです（税抜・送電の料金などを引く前。<a class="c56x" target="_top" href="/column-bess-earnings-net">56-8</a> の「残る額」だけ引いた後）。充電した電気の85%を、放電で取り戻せるとしました。1日に放電するのは、電池1杯分までです。</li><li>需給調整市場の値段は、電力需給調整力取引所の取引結果（速報値）、電気の値段は、日本卸電力取引所のスポット市場の値段を、当社が集計しました。</li><li>一次調整力は、蓄電池向けの枠（正式には「オフライン枠」）で数えました。待機を売っている時間は、30分ぶんの電気を電池に残しておく前提です（当社の数え方の前提で、市場の決まりではありません）。</li><li>夏と冬の平日の、電気を使う量が一番多い時間の前後には、充電しない形で数えました（容量市場の費用の割り振りに使われる時間を避けるため）。</li><li>前の7日に買われた申し込みがない時間は、申し込まなかったとしました。</li><li>電池を待たせておくための電気（1日に約770kWh）は、卸電力市場の値段で買ったとして、すべての数字から引きました。</li><li>容量市場の額は、2027年度向けの追加の入札の値段（1kW・1年あたり10,361円）に、4時間ぶんの蓄電池の調整係数を掛けて、月に割った物です。</li></ul>
 <h2 id="sources">出典</h2>
-<ul class="source-list"><li>電力需給調整力取引所（EPRX）「取引結果」（速報値）2025年4月〜2026年11月</li><li>日本卸電力取引所（JEPX）「スポット市場 取引結果」2025年4月〜2026年11月</li><li>気象庁「過去の気象データ」（気温・日射・日照・降水・2026年11月）</li><li>各送配電会社「エリア需給実績」（太陽光の発電量・2026年11月）</li><li>電力広域的運営推進機関「容量市場 追加オークション（対象実需給年度：2027年度）約定結果」2026年8月6日</li><li>各送配電会社「託送供給等約款」料金表（2026年11月1日改定）</li><li>資源エネルギー庁「再生可能エネルギー発電促進賦課金単価」2026年度</li><li>電力・ガス取引監視等委員会「需給調整市場ガイドライン」</li><li>電力・ガス取引監視等委員会 制度検討作業部会「第二十三次中間とりまとめ」（三次調整力②の募集量削減係数）</li><li>電力需給調整力取引所「上限価格」「取引規程」「商品要件」「三次調整力②の使用率等」、電力広域的運営推進機関「需給調整市場検討小委員会」資料</li></ul>
+<ul class="source-list"><li>電力需給調整力取引所（EPRX）「取引結果」（速報値）2025年4月〜2026年11月</li><li>日本卸電力取引所（JEPX）「スポット市場 取引結果」2025年4月〜2026年11月</li><li>気象庁「過去の気象データ」（気温・日射・日照・降水・2026年11月）</li><li>各送配電会社「エリア需給実績」（太陽光の発電量・2026年11月）</li><li>電力広域的運営推進機関「容量市場 追加オークション（対象実需給年度：2027年度）約定結果」2026年8月6日</li><li>各送配電会社「託送供給等約款」料金表（2026年11月1日改定）</li><li>資源エネルギー庁「再生可能エネルギー発電促進賦課金単価」2026年度</li><li>電力・ガス取引監視等委員会「需給調整市場ガイドライン」</li><li>電力・ガス取引監視等委員会 制度検討作業部会「第二十三次中間とりまとめ」（三次調整力②の募集量削減係数）</li><li>電力・ガス取引監視等委員会 制度設計・監視専門会合 第23回（2026年8月28日）資料3・第24回（2026年9月29日）資料4・第25回（2026年10月30日）資料4・第26回（2026年11月30日）資料5・資料6（資料4〜6の中の、資源エネルギー庁 分散型エネルギー推進戦略ワーキンググループと電力広域的運営推進機関の資料の引用を含む）</li><li>電力需給調整力取引所「上限価格」「取引規程」「商品要件」「三次調整力②の使用率等」、電力広域的運営推進機関「需給調整市場検討小委員会」資料</li></ul>
 <!-- c56-body:end -->
 <!-- scix-cluster:begin -->
 <p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">このテーマの全体像: <a target="_top" href="/guide-revenue-cost" style="color:#1F2A48;font-weight:700">系統用蓄電池の収益と価格の全体ガイド →</a></p>
