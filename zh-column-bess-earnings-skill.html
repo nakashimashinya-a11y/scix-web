@@ -413,7 +413,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 </div>
 <div class="article-body">
 <!-- scix-summary:begin -->
-<div class="sum3" data-scix-summary><div class="s3-t">三句话说清</div><ol><li>本公司的计算，只用前一天为止就已知的数字，把1天按30分钟分成48个时段，决定每个时段做什么。</li><li>为了无论谁来算，都得到同样的答案，把步骤定好了。它与聚合商的实绩大致吻合（56-2）。</li><li>像节假日的次日这样，前一天和当天用电方式不同的日子，把预测的偏差修正后，收益还会增长。</li></ol></div>
+<div class="sum3" data-scix-summary><div class="s3-t">三句话说清</div><ol><li>本公司的计算，只用前一天为止就已知的数字，把1天按30分钟分成48个时段，决定每个时段做什么。</li><li>为了无论谁来算，都得到同样的答案，把步骤定好了。因为只用前一天为止已知的价格来决定，得出的是按平均的方式运行时的收益，可以作为检验聚合商实绩的尺子（56-2）。</li><li>像节假日的次日这样，前一天和当天用电方式不同的日子，把预测的偏差修正后，收益还会增长。</li></ol></div>
 <!-- scix-summary:end -->
 <a target="_top" href="/zh-knowledge" class="back-link">← 返回洞见一览</a>
 <!-- c56-body:begin -->
@@ -422,7 +422,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <ul class="c56list">
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings">入口　2MW 的储能电站，在你的分区能卖多少钱、手里能留下多少钱</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-areas">56-1　在你的分区，销售额和手里留下的金额</a></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-2　与聚合商的实绩对比</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-2　用平均收益检验聚合商的实绩</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-sources">56-3　靠哪种商品赚钱</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-bid-price">56-4　以后还能赚吗</a></li>
 <li class="cur"><b class="c56cur">56-5　本公司的计算方法</b></li>
@@ -529,7 +529,18 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
   <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
 </aside>
 <!-- scix-related-block:end -->
-<h2 id="s2">还能再增长的地方</h2>
+<h2 id="s2">1天的例子: 关西的2026年11月23日</h2>
+<p>用这些步骤，来跟着看 <a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的图6里“普通的一天”——关西的11月23日。</p>
+<ul><li><strong>前一天（11月22日）已知的数字</strong>: 11月16日〜22日这7天里，每30分钟被买入的待命价格，和11月22日批发电力市场的价格。明天批发电力市场的价格，预期和11月22日相同。</li><li><strong>前一天决定的事</strong>: 9点半〜13点半充电，17点〜18点半和19点半〜22点放电。其他时间出售一次调频的待命，只有13点的时段换成三次调频②。“买卖电力，其余的时间卖待命的一天”的预期，比“整天卖待命的一天”多，所以选了买卖电力的形式。</li><li><strong>当天（11月23日）发生的事</strong>: 8点的时段，一次调频的待命被买入，收到16,771日元（每1kW 约8.4日元）。8点半的时段是0日元（没被买入，或者没有报价的时段）。17点的时段，在批发电力市场卖电得到37,247日元。</li><li><strong>把1天加起来</strong>: 一次调频的待命约17.4万日元，一边充电一边出售的待命约12.6万日元，批发电力市场买卖的差额约12.3万日元，让电池待命的电费约2.1万日元的负数，合计约40.3万日元（扣除费用之前）。</li></ul>
+<p>同一个11月九州的“普通的一天”（11月2日），选了“整天卖待命的一天”，既没有充电也没有放电。0点〜8点半左右和20点半〜24点出售二次调频②，8点半〜20点半左右主要出售复合商品的待命，那一天的收益约45.4万日元。</p>
+<h2 id="s3">图5的 A 和 B</h2>
+<p>图5的数学公式，分成2部分。</p>
+<ul><li><strong>A（前一天决定次日报价的公式）</strong>: 只用前一天截止时间之前已知的数字，决定每30分钟的待命种类、报价的价格、充电和放电的时间、1天的形式。</li><li><strong>B（事后按当天成交的价格来计算的公式）</strong>: 按当天成交的价格，计算 A 决定的报价有没有被买入，以及收到多少钱。</li></ul>
+<p><a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的销售额，是假设每天按 A 报价，再用 B 计算出来的金额。A 的预期落空的话，B 算出的金额就会变小。只要替换预期的做法（A 的第1部分），其他公式都可以原样使用。</p>
+<h2 id="s4">这个计算里没有包含的事</h2>
+<ul><li><strong>待命期间接到指令、实际放电时的结算</strong>: 与待命的金额分开，作为电费另行结算（见<a class="c56x" target="_top" href="/zh-column-bess-earnings-markets">附录</a>）。本公司的数字，是只出售待命、没有放电的情形。</li><li><strong>储能电池的劣化</strong>: 反复充电和放电，电池会一点点损耗。这部分没有扣除。</li><li><strong>聚合商的手续费</strong>: 每家公司的定法不同，所以没有扣除。</li><li><strong>税・保险・土地费用</strong>: 没有扣除。</li></ul>
+<p>输电费用・可再生能源附加费・交易所手续费・停机的日子，是在这个计算之后，在 <a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的“手里留下的金额”里扣除的。</p>
+<h2 id="s5">还能再增长的地方</h2>
 <p>步骤是看前一天的电价，来决定充电和放电的时间。节假日的次日，前一天和当天的用电方式不同，所以会出现偏差。不只看前一天的电价，也用上上周的同一个星期几・去年的同一天・是不是休息日来预测，在本公司试算的2026年11月，一次调频和批发电力市场的收益，9个分区合计增长了7%。</p>
 <h2 id="numbers">数字的计算方法</h2>
 <ul class="c56notes"><li>数字是输出2MW・容量8MWh 的储能电池1座，1个月的金额（不含税）。“销售额”，是全部市场（一次调频・二次调频②・三次调频①・三次调频②・复合商品・批发电力市场）的收益，加上在容量市场中标的金额之后的合计（扣除费用之前）。“手里留下的金额”，是从销售额中扣除输电费用・可再生能源附加费・交易所手续费・停机的日子之后的金额。聚合商的手续费没有扣除。<a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的按月对比，每个月都加上了同样的容量市场金额。<a class="c56x" target="_top" href="/zh-column-bess-earnings-sources">56-3</a> 的构成比例，是含容量市场的销售额的比例。设定充电电量的85%，能在放电时取回。1天放电，最多放1整个电池的量。</li><li><a class="c56x" target="_top" href="/zh-column-bess-earnings-actuals">56-2</a> 的“一次＋批发”，是只出售给一次调频和批发电力市场的情形，“一次＋复合＋批发”，是再加上复合商品的情形，都是本公司的计算，是扣除费用之前、不含容量市场的金额。</li><li>辅助服务市场的价格，是电力供需调整力交易所的交易结果（速报值）；电价是日本批发电力交易所现货市场的价格，由本公司汇总。</li><li>一次调频，按储能电池专用名额（正式名称为“离线名额”）计算。出售待命的时间里，以电池里留有30分钟的电量为前提（这是本公司计算的前提，并非市场的规定）。</li><li>夏季和冬季工作日、用电量最大时间的前后，按不充电的方式计算（为了避开用于容量市场费用分摊的时间）。</li><li>前7天没有被买入报价的时间，视为没有报价。</li><li>为让电池待着所需的电量（1天约770kWh），设定按批发电力市场的价格购买，从所有数字中都扣除了。</li><li>容量市场的金额，是用2027年度的追加拍卖的价格（每1kW・每年10,361日元），乘以4小时量的储能电池的调整系数，再按月平分得到的。</li></ul>
@@ -550,7 +561,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <ul class="c56list">
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings">入口　2MW 的储能电站，在你的分区能卖多少钱、手里能留下多少钱</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-areas">56-1　在你的分区，销售额和手里留下的金额</a></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-2　与聚合商的实绩对比</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-2　用平均收益检验聚合商的实绩</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-sources">56-3　靠哪种商品赚钱</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-bid-price">56-4　以后还能赚吗</a></li>
 <li class="cur"><b class="c56cur">56-5　本公司的计算方法</b></li>

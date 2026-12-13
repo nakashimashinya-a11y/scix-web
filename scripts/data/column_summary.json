@@ -75,9 +75,9 @@
   "値段が大きく動くのは、決まりが変わる日です。その日は、前もって公開されます。日々の上がり下がりは、当てにくい物です。だから見通しは、過去に試して、幅が当たっていた範囲だけを出しています。海外の研究で言われている11の経験則を、日本の公表データで確かめました。そのまま当てはまった物は、ありませんでした。"
  ],
  "column-bess-earnings-actuals.html": [
-  "アグリゲーター（蓄電池を市場で動かす会社）の運用の実績を、同じ月・同じ管区の当社の計算と比べました。実績は、当社が受け取った資料から取りました。",
-  "止まらずに動いた月は、実績が当社の「一次＋卸」の計算の0.8〜1.1倍でした。当社の計算は、実際の稼ぎとほぼ合っています。",
-  "同じ月に複合商品も使っていれば、東京E は実績の約2倍、九州D は実績の約1.4倍になっていました。夏の東北A・中部C は、複合商品を足しても変わりませんでした。"
+  "当社の計算は、前の日までに分かる値段だけで申し込みを決める、平均的な動かし方をした時の稼ぎです。この物差しで、アグリゲーター（蓄電池を市場で動かす会社）の実績を、同じ月・同じ管区で確かめました。実績は、当社が受け取った資料から取りました。",
+  "止まらずに動いた月は、実績が平均的な稼ぎ（一次＋卸）の0.8〜1.1倍でした。平均を下回る月は、止まった日や動かし方などの訳を確かめる所、上回る月は、平均より上手に動かせた月です。",
+  "同じ月に複合商品も使っていれば、東京E は実績の約2倍、九州D は実績の約1.3倍になっていました。夏の東北A・中部C は、複合商品を足しても変わりませんでした。"
  ],
  "column-bess-earnings-areas.html": [
   "全部の市場（一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場）に出し、容量市場で落札した場合の、売上と手元に残る額です（当社の計算・2026年11月・税抜）。",
@@ -85,9 +85,9 @@
   "料金と止まる日の分を引いて、手元に残るのは、北海道で月1,493万円、九州で月1,372万円、関西で月1,161万円です。"
  ],
  "column-bess-earnings-bid-price.html": [
-  "待機の値段は、売りたい量と、送配電会社が買う量の比べ合いで決まります。売りたい蓄電池が少ないほど、値段は高くなります。",
-  "北海道・東北・北陸・関西・中国・四国は、売りたい量がまだ買う量に届かず、2026年11月の値段は1kW・30分あたり3.3〜6.8円でした。",
-  "東京・中部・九州は、売りたい量が買う量を超え、1.1〜1.9円でした。この3つの管区では、複合商品やほかの商品で稼ぎます（56-3）。"
+  "送配電会社は、管区ごと・30分ごとに買う量を決め、おおむね安い申し込みから順に、その量まで買います。売りたい量が買う量に届かない管区では、高い申し込みも買われます。",
+  "北海道・東北・北陸・関西・中国・四国は、売りたい量がまだ買う量に届かず（足りない量は約2〜41MW＝2MW の蓄電所1〜21基ぶん）、2026年11月の値段は1kW・30分あたり3.3〜6.8円でした。",
+  "東京・中部・九州は、売りたい量が買う量を約16〜47MW 超え、1.1〜1.9円でした。この3つの管区では、複合商品やほかの商品で稼ぎます（56-3）。"
  ],
  "column-bess-earnings-markets.html": [
   "蓄電池が稼ぐ場は、電気そのものを売り買いする卸電力市場、すぐ動ける状態で待つこと（待機）を売る需給調整市場、何年も先のいざという時の力を売る容量市場の3つです。",
@@ -96,7 +96,7 @@
  ],
  "column-bess-earnings-skill.html": [
   "当社の計算は、前の日までに分かっている数字だけで、1日を30分ずつ48コマに分け、それぞれのコマで何をするかを決めます。",
-  "だれが数えても同じ答えになるように、手順を決めてあります。アグリゲーターの実績とほぼ合います（56-2）。",
+  "だれが数えても同じ答えになるように、手順を決めてあります。前の日までに分かる値段だけで決めるので、平均的な動かし方をした時の稼ぎになり、アグリゲーターの実績を確かめる物差しに使えます（56-2）。",
   "祝日の次の日のように、前の日と当日の電気の使われ方が違う日の外れを直すと、さらに伸びます。"
  ],
  "column-bess-earnings-sources.html": [
@@ -485,9 +485,9 @@
   "Prices make big moves on the days rules change. Those days are made public in advance. Day-to-day rises and falls are hard to predict. So our outlook shows only the ranges that held when we tested them on the past. We tested 11 rules of thumb from overseas research against Japan's published data. None of them applied as they were."
  ],
  "en/column-bess-earnings-actuals.html": [
-  "We compared the results of aggregators (companies that run batteries in the markets) with our calculation for the same month and the same area. We took the results from documents we received.",
-  "In months with no stops, results were 0.8–1.1 times our \"Primary + wholesale\" calculation. Our calculation almost matches real earnings.",
-  "If the plant had also used composite products in the same month, Tokyo E would have been at about 2 times its actual result and Kyushu D at about 1.4 times. In summer in Tohoku A and Chubu C, adding composite products changed nothing."
+  "Our calculation is what a plant earns when it is run in an average way, deciding offers using only prices known by the day before. With this yardstick, we checked the results of aggregators (companies that run batteries in the markets) for the same month and the same area. We took the results from documents we received.",
+  "In months with no stops, results were 0.8–1.1 times average earnings (\"Primary + wholesale\"). A month below average is a point to check the reason, such as stopped days or how the plant was run; a month above average is a month when the plant was run better than average.",
+  "If the plant had also used composite products in the same month, Tokyo E would have been at about 2 times its actual result and Kyushu D at about 1.3 times. In summer in Tohoku A and Chubu C, adding composite products changed nothing."
  ],
  "en/column-bess-earnings-areas.html": [
   "This is the revenue and what you keep when the plant is offered to all markets (Primary Reserve, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2, composite products and the wholesale power market) and wins in the capacity market (our calculation, November 2026, excluding tax).",
@@ -495,9 +495,9 @@
   "After subtracting charges and stopped days, what you keep is ¥14.93 million per month in Hokkaido, ¥13.72 million in Kyushu and ¥11.61 million in Kansai."
  ],
  "en/column-bess-earnings-bid-price.html": [
-  "The standby price is set by the volume offered against the volume the grid operator procures. The fewer batteries that want to sell, the higher the price.",
-  "In Hokkaido, Tohoku, Hokuriku, Kansai, Chugoku and Shikoku, the volume offered is still below the volume procured, and the price in November 2026 was ¥3.3–6.8 per kW per 30 minutes.",
-  "In Tokyo, Chubu and Kyushu, the volume offered is above the volume procured, and the price was ¥1.1–1.9. In these 3 areas, you earn through composite products and other products (56-3)."
+  "The grid operator decides the volume to buy for each area and each 30 minutes, and buys roughly from the cheapest offer up to that volume. In an area where the volume offered is below the volume procured, high offers are also bought.",
+  "In Hokkaido, Tohoku, Hokuriku, Kansai, Chugoku and Shikoku, the volume offered is still below the volume procured (short by about 2–41MW, or 1–21 plants of 2MW), and the price in November 2026 was ¥3.3–6.8 per kW per 30 minutes.",
+  "In Tokyo, Chubu and Kyushu, the volume offered is about 16–47MW above the volume procured, and the price was ¥1.1–1.9. In these 3 areas, you earn through composite products and other products (56-3)."
  ],
  "en/column-bess-earnings-markets.html": [
   "A battery earns in 3 places: the wholesale power market, which buys and sells electricity itself; the balancing market, which sells standby, being ready to act at once; and the capacity market, which sells the capability for a time of need many years ahead.",
@@ -506,7 +506,7 @@
  ],
  "en/column-bess-earnings-skill.html": [
   "Our calculation uses only numbers known by the day before. It splits a day into 48 slots of 30 minutes, and decides what to do in each slot.",
-  "We set the steps so that anyone who counts gets the same answer. It almost matches aggregator results (56-2).",
+  "We set the steps so that anyone who counts gets the same answer. It decides using only prices known by the day before, so it gives what a plant earns when run in an average way, and can be used as a yardstick to check aggregator results (56-2).",
   "Fixing the misses on days when electricity use differs from the day before, such as the day after a holiday, raises earnings further."
  ],
  "en/column-bess-earnings-sources.html": [
@@ -845,9 +845,9 @@
   "价格大幅变动，发生在规则改变的日子。这些日子会事先公开。每天的涨跌，很难猜中。所以展望只给出在过去检验中幅度命中的范围。我们用日本的公开数据，核实了海外研究中提到的11条经验规律。原样成立的，一条也没有。"
  ],
  "zh-column-bess-earnings-actuals.html": [
-  "把聚合商（在市场上运营电池的公司）的运营实绩，和同一个月・同一个分区的本公司的计算做了对比。实绩，取自本公司收到的资料。",
-  "没有停机、正常运转的月份，实绩是本公司“一次＋批发”计算的0.8〜1.1倍。本公司的计算，和实际的收益大致吻合。",
-  "如果同一个月也使用复合商品，东京E 约为实绩的2倍，九州D 约为实绩的1.4倍。夏季的东北A・中部C，加上复合商品也没有变化。"
+  "本公司的计算，是只用前一天为止已知的价格来决定报价、按平均的方式运行时的收益。用这把尺子，在同一个月・同一个分区，检验了聚合商（在市场上运营电池的公司）的实绩。实绩，取自本公司收到的资料。",
+  "没有停机、正常运转的月份，实绩是平均收益（一次＋批发）的0.8〜1.1倍。低于平均的月份，是要确认停机的日子、运行方式等原因的地方；高于平均的月份，是运行得比平均更好的月份。",
+  "如果同一个月也使用复合商品，东京E 约为实绩的2倍，九州D 约为实绩的1.3倍。夏季的东北A・中部C，加上复合商品也没有变化。"
  ],
  "zh-column-bess-earnings-areas.html": [
   "出售给全部市场（一次调频・二次调频②・三次调频①・三次调频②・复合商品・批发电力市场），并在容量市场中标的情形下的销售额，和手里留下的金额（本公司的计算・2026年11月・不含税）。",
@@ -855,9 +855,9 @@
   "扣除费用和停机的日子之后，手里留下的金额，北海道每月1,493万日元，九州每月1,372万日元，关西每月1,161万日元。"
  ],
  "zh-column-bess-earnings-bid-price.html": [
-  "待命的价格，由想卖的量，和输配电公司的采购量来比出高低。想卖的储能电池越少，价格越高。",
-  "北海道・东北・北陆・关西・中国・四国，想卖的量还没达到采购量，2026年11月的价格是每1kW・30分钟3.3〜6.8日元。",
-  "东京・中部・九州，想卖的量超过了采购量，是1.1〜1.9日元。这3个分区，靠复合商品和其他商品来赚（56-3）。"
+  "输配电公司按分区・每30分钟决定采购量，大致从便宜的报价开始依次买，买到这个量为止。在想卖的量还没达到采购量的分区，高价的报价也能被买入。",
+  "北海道・东北・北陆・关西・中国・四国，想卖的量还没达到采购量（不足的量约2〜41MW＝2MW 的储能电站1〜21座），2026年11月的价格是每1kW・30分钟3.3〜6.8日元。",
+  "东京・中部・九州，想卖的量超过采购量约16〜47MW，是1.1〜1.9日元。这3个分区，靠复合商品和其他商品来赚（56-3）。"
  ],
  "zh-column-bess-earnings-markets.html": [
   "储能电池赚钱的场所有3个：买卖电力本身的批发电力市场、出售随时能动作的状态（待命）的辅助服务市场、出售很多年之后关键时刻能力的容量市场。",
@@ -866,7 +866,7 @@
  ],
  "zh-column-bess-earnings-skill.html": [
   "本公司的计算，只用前一天为止就已知的数字，把1天按30分钟分成48个时段，决定每个时段做什么。",
-  "为了无论谁来算，都得到同样的答案，把步骤定好了。它与聚合商的实绩大致吻合（56-2）。",
+  "为了无论谁来算，都得到同样的答案，把步骤定好了。因为只用前一天为止已知的价格来决定，得出的是按平均的方式运行时的收益，可以作为检验聚合商实绩的尺子（56-2）。",
   "像节假日的次日这样，前一天和当天用电方式不同的日子，把预测的偏差修正后，收益还会增长。"
  ],
  "zh-column-bess-earnings-sources.html": [
