@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""「管区ごとの、蓄電所の毎月の売上」（scripts/build_earnings.py）の検査（2026-12-13 新設・ネットは使わない）。
+
+見ること:
+  1. data.json の形: 管区は決まった順の9つ・月は続いている・組み合わせは15（一次・複合・二次三次・卸の on/off・"0000" は持たない）・値は数・容量市場は管区ごとに決まった数でどの月も同じ（COLUMN 56 の CAPV）。
+     外した色の分は0、卸だけの組は需給調整の分が0。全部 on と COLUMN 56 の 2026年11月の売上（容量を足した額）が9管区で合う。
+  2. 頁が data.json から焼いた物と同じこと（--check と同じ）・日英の hreflang と canonical・sitemap の2行・/research の入口の札。
+  3. 頁に出さない物: 表（<table>）・決めた言葉で使わない語・案件や売主をにおわせる語・外の JS。
+使い方: python3 scripts/selftest_earnings.py   （合わなければ 1）
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import build_earnings as E  # noqa: E402
+
+bad = []
+
+
+def ok(cond, msg):
+    if not cond:
+        bad.append(msg)
+
+
+def read(p):
+    with open(os.path.join(ROOT, p), encoding="utf-8") as fh:
+        return fh.read()
+
+
+# 1. data.json
+CAPV = [134, 146, 113, 141, 142, 138, 145, 147, 138]      # COLUMN 56 の容量市場（万円/月・北海道〜九州）
+CAPV = dict(zip(E.AREA_ORDER, CAPV))
+REV_1111 = dict(zip(E.AREA_ORDER, [1672, 1298, 586, 949, 1138, 1319, 940, 773, 1531]))   # COLUMN 56 の 2026年11月の売上（全部の市場＋容量・料金を引く前）
+d = E.load()
+ok([a["ja"] for a in d["areas"]] == E.AREA_ORDER, "管区の並び")
+ok(len(E.COMBOS) == 15 and sorted(d["data"][d["months"][0]][0]["c"]) == sorted(E.COMBOS), "組み合わせが15通りでない")
+if "2026-11" in d["data"]:
+    for a, r in zip(E.AREA_ORDER, d["data"]["2026-11"]):
+        ok(round(sum(r["c"]["1111"]) + r["cap"]) == REV_1111[a], f"2026-11 {a}: 全部 on の売上 {sum(r['c']['1111']) + r['cap']:.1f} が COLUMN 56 の {REV_1111[a]} と違う")
+ms = d["months"]
+for a, b in zip(ms, ms[1:]):
+    y, m = int(a[:4]), int(a[5:])
+    nxt = f"{y + (m == 12)}-{(m % 12) + 1:02d}"
+    ok(b == nxt, f"月が飛んでいる: {a} → {b}")
+for ym, rows in d["data"].items():
+    for i, r in enumerate(rows):
+        ok(isinstance(r["cap"], (int, float)) and r["cap"] == CAPV[E.AREA_ORDER[i]], f"{ym} {i} 容量市場の値が COLUMN 56 の CAPV と違う")
+        for k, v in r["c"].items():
+            ok(len(v) == 4 and all(isinstance(x, (int, float)) for x in v), f"{ym} {i} {k} 数でない")
+            for j in range(4):
+                if k[j] == "0":
+                    ok(v[j] == 0, f"{ym} {i} {k}: 外した色 {j} に値 {v[j]}")
+            ok(min(v) > -1.0, f"{ym} {i} {k}: 目に見えるマイナス {v}")
+
+# 2. 頁と sitemap
+for name, text in E.outputs(d).items():
+    ok(read(name) == text, f"{name} が data.json から焼いた物と違う（python3 scripts/build_earnings.py を流す）")
+ja, en = read("research/earnings/index.html"), read("en/research/earnings/index.html")
+for page, lang, other in ((ja, "ja", "en"), (en, "en", "ja")):
+    ok(f'<html lang="{lang}">' in page, f"{lang}: html lang")
+    ok(f'<link rel="canonical" href="{E.BASE}{E.PATH[lang]}">' in page, f"{lang}: canonical")
+    ok(f'hreflang="{other}" href="{E.BASE}{E.PATH[other]}"' in page, f"{lang}: hreflang の相手")
+    ok("<table" not in page, f"{lang}: 表を使っている")
+    ok(not re.search(r'<script[^>]+src="(?!/header\.js|https://www\.googletagmanager\.com/gtag/js)', page), f"{lang}: 外の JS を読んでいる（全頁共通の header.js と Google タグのほか）")
+    ok('id="er-data"' in page and "application/ld+json" in page, f"{lang}: 埋め込みの数か構造化データが無い")
+    ok("dealroom.scix.co.jp" in page, f"{lang}: 蓄電所マーケットへの案内が無い")
+    ok(E.COLUMN[lang] in page, f"{lang}: COLUMN 56 への案内が無い")
+body_ja = ja.split('<footer class="scix-footer">')[0]   # 全頁共通の下の帯の字は見ない
+for w in ("呼ばれる", "呼ばれない", "決まった手順", "実際の蓄電池", "最高値", "つまり", "売主", "仕入", "成約", "地番"):
+    ok(w not in body_ja, f"ja: 使わない語「{w}」")
+sm = read("sitemap.xml")
+for lang in ("ja", "en"):
+    ok(f"<loc>{E.BASE}{E.PATH[lang]}</loc>" in sm, f"sitemap に {E.PATH[lang]} が無い")
+ok('href="/research/earnings"' in read("research/index.html"), "/research の入口に札が無い（python3 scripts/build_reports.py）")
+ok('href="/en/research/earnings"' in read("en/research/index.html"), "/en/research の入口に札が無い（python3 scripts/build_reports.py）")
+
+if bad:
+    print("NG", len(bad))
+    for b in bad[:40]:
+        print("  -", b)
+    sys.exit(1)
+print(f"OK 管区ごとの毎月の売上（{ms[0]}〜{ms[-1]}・{len(ms)}か月×9管区×15の組）")

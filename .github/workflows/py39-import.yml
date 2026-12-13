@@ -57,3 +57,5 @@ jobs:
         run: python3 scripts/selftest_newsroom.py
       - name: 毎月の定点「蓄電所マーケット調べ」（数え方・控えに番号や名前が無いこと・控えと頁の一致。ネットは使わない）
         run: python3 scripts/selftest_survey.py
+      - name: 管区ごとの、蓄電所の毎月の売上（data.json の形・頁と sitemap の一致・表や使わない語が無いこと。ネットは使わない）
+        run: python3 scripts/selftest_earnings.py
