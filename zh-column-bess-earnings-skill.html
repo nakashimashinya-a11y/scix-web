@@ -418,7 +418,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <a target="_top" href="/zh-knowledge" class="back-link">← 返回洞见一览</a>
 <!-- c56-body:begin -->
 <nav class="c50series" data-c56 aria-label="COLUMN 56">
-<p class="lb">本系列由入口、5章和附录组成。全部图表都在入口页。</p>
+<p class="lb">本系列由入口、5章和附录组成。2026年11月的全貌图在入口页，可移动月份比较的图在各章。</p>
 <ul class="c56list">
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings">入口　2MW 的储能电站，在你的分区能卖多少钱、手里能留下多少钱</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-areas">56-1　在你的分区，销售额和手里留下的金额</a></li>
@@ -430,7 +430,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 </ul>
 </nav>
 <figure class="c56fig c56big" id="f56-math">
-<figcaption class="c56cap"><span class="c56fn">图5</span>　<b>前一天决定次日报价的公式</b></figcaption>
+<figcaption class="c56cap"><span class="c56fn">图9</span>　<b>前一天决定次日报价的公式</b></figcaption>
 <style>/*<![CDATA[*/
 #f56-math .qm{background:#fff;border:1px solid var(--border,#E3E8F2);border-radius:8px;padding:16px 18px 10px;color:#1F2A48;font-family:'Noto Sans SC','Noto Sans JP','PingFang SC',sans-serif}
 #f56-math .qm math{font-family:'STIX Two Math','Cambria Math','Latin Modern Math',math;font-size:1.06em;color:#0B1530}
@@ -522,19 +522,19 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <!-- scix-mid-cta:end -->
 <h2 id="s1">步骤</h2>
 <ol><li><strong>待命的预期</strong>: 每30分钟，把前7天“按同样的报价会入账的金额”取平均，作为明天的预期。</li><li><strong>报价的价格</strong>: 取前7天里，同一个30分钟被买入的价格的平均。如果当天被买入的最高价格，不低于自己报价的价格，就视为被买入。收到的金额，是自己报价的价格（该分区被买入的量不足1座时，只按被买入的量）。</li><li><strong>待命的种类</strong>: 出售给复合商品和其他商品时，每30分钟，在一次调频以外找出预期最高的待命。只有当它的预期比一次调频的预期高出2成以上时，才换成它。否则仍用一次调频。</li><li><strong>买卖电力</strong>: 看前一天的电价，在便宜的4个小时充电，在之后价格高的4个小时卖出。把“买卖电力，其余的时间卖待命的一天”和“整天卖待命的一天”，按预期来比，选多的那一种。</li><li><strong>充电时也卖待命</strong>: 充电的时间里，也出售待命。</li><li><strong>计算收益</strong>: 按当天实际成交的价格，计算收益。让电池待命所需的电费，要扣除。</li></ol>
-<p>每30分钟做了什么，可以在 <a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的图6下方的“普通的一天”里，按9个分区并排来看。</p>
+<p>每30分钟做了什么，可以在 <a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的图5下方的“普通的一天”里，按9个分区并排来看。</p>
 <!-- scix-related-block:begin -->
 <!-- scix-guide: glossary -->
 <aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
   <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
 </aside>
 <!-- scix-related-block:end -->
-<h2 id="s2">1天的例子: 关西的2026年11月23日</h2>
-<p>用这些步骤，来跟着看 <a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的图6里“普通的一天”——关西的11月23日。</p>
-<ul><li><strong>前一天（11月22日）已知的数字</strong>: 11月16日〜22日这7天里，每30分钟被买入的待命价格，和11月22日批发电力市场的价格。明天批发电力市场的价格，预期和11月22日相同。</li><li><strong>前一天决定的事</strong>: 9点半〜13点半充电，17点〜18点半和19点半〜22点放电。其他时间出售一次调频的待命，只有13点的时段换成三次调频②。“买卖电力，其余的时间卖待命的一天”的预期，比“整天卖待命的一天”多，所以选了买卖电力的形式。</li><li><strong>当天（11月23日）发生的事</strong>: 8点的时段，一次调频的待命被买入，收到16,771日元（每1kW 约8.4日元）。8点半的时段是0日元（没被买入，或者没有报价的时段）。17点的时段，在批发电力市场卖电得到37,247日元。</li><li><strong>把1天加起来</strong>: 一次调频的待命约17.4万日元，一边充电一边出售的待命约12.6万日元，批发电力市场买卖的差额约12.3万日元，让电池待命的电费约2.1万日元的负数，合计约40.3万日元（扣除费用之前）。</li></ul>
-<p>同一个11月九州的“普通的一天”（11月2日），选了“整天卖待命的一天”，既没有充电也没有放电。0点〜8点半左右和20点半〜24点出售二次调频②，8点半〜20点半左右主要出售复合商品的待命，那一天的收益约45.4万日元。</p>
-<h2 id="s3">图5的 A 和 B</h2>
-<p>图5的数学公式，分成2部分。</p>
+<h2 id="s2">1天的例子: 关西2026年11月的普通的一天</h2>
+<p>用这些步骤，来跟着看 <a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的图5里，关西2026年11月的“普通的一天”。</p>
+<ul><li><strong>前一天已知的数字</strong>: 到前一天为止的7天里，每30分钟被买入的待命价格，和前一天批发电力市场的价格。明天批发电力市场的价格，预期和前一天相同。</li><li><strong>前一天决定的事</strong>: 9点半〜13点半充电，17点〜18点半和19点半〜22点放电。其他时间出售一次调频的待命，只有13点的时段换成三次调频②。“买卖电力，其余的时间卖待命的一天”的预期，比“整天卖待命的一天”多，所以选了买卖电力的形式。</li><li><strong>当天发生的事</strong>: 8点的时段，一次调频的待命被买入，收到16,771日元（每1kW 约8.4日元）。8点半的时段是0日元（没被买入，或者没有报价的时段）。17点的时段，在批发电力市场卖电得到37,247日元。</li><li><strong>把1天加起来</strong>: 一次调频的待命约17.4万日元，一边充电一边出售的待命约12.6万日元，批发电力市场买卖的差额约12.3万日元，让电池待命的电费约2.1万日元的负数，合计约40.3万日元（扣除费用之前）。</li></ul>
+<p>同一个11月九州的“普通的一天”，选了“整天卖待命的一天”，既没有充电也没有放电。0点〜8点半左右和20点半〜24点出售二次调频②，8点半〜20点半左右主要出售复合商品的待命，那一天的收益约45.4万日元。</p>
+<h2 id="s3">图9的 A 和 B</h2>
+<p>图9的数学公式，分成2部分。</p>
 <ul><li><strong>A（前一天决定次日报价的公式）</strong>: 只用前一天截止时间之前已知的数字，决定每30分钟的待命种类、报价的价格、充电和放电的时间、1天的形式。</li><li><strong>B（事后按当天成交的价格来计算的公式）</strong>: 按当天成交的价格，计算 A 决定的报价有没有被买入，以及收到多少钱。</li></ul>
 <p><a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的销售额，是假设每天按 A 报价，再用 B 计算出来的金额。A 的预期落空的话，B 算出的金额就会变小。只要替换预期的做法（A 的第1部分），其他公式都可以原样使用。</p>
 <h2 id="s4">这个计算里没有包含的事</h2>
@@ -557,7 +557,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 </div>
 <!-- scix-series-foot:begin -->
 <nav class="c50series c50series-foot" style="margin-top:32px" data-c56 aria-label="COLUMN 56">
-<p class="lb">本系列由入口、5章和附录组成。全部图表都在入口页。</p>
+<p class="lb">本系列由入口、5章和附录组成。2026年11月的全貌图在入口页，可移动月份比较的图在各章。</p>
 <ul class="c56list">
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings">入口　2MW 的储能电站，在你的分区能卖多少钱、手里能留下多少钱</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-areas">56-1　在你的分区，销售额和手里留下的金额</a></li>

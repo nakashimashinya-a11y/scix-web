@@ -416,7 +416,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <a target="_top" href="/en/knowledge" class="back-link">← Back to Knowledge</a>
 <!-- c56-body:begin -->
 <nav class="c50series" data-c56 aria-label="COLUMN 56">
-<p class="lb">This series has an overview, five parts and an appendix. The overview shows every figure at a glance.</p>
+<p class="lb">This series has an overview, five parts and an appendix. The overview shows November 2026 at a glance; each part has a chart for comparing months.</p>
 <ul class="c56list">
 <li><a class="c56s" target="_top" href="/en/column-bess-earnings">Overview　How much does a 2MW battery storage plant earn, and how much does it leave you, in your area?</a></li>
 <li><a class="c56s" target="_top" href="/en/column-bess-earnings-areas">56-1　Revenue in your area, and what you keep</a></li>
@@ -428,7 +428,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 </ul>
 </nav>
 <figure class="c56fig c56big" id="f56-math">
-<figcaption class="c56cap"><span class="c56fn">Figure 5</span>　<b>Formulas for deciding tomorrow's bids the day before</b></figcaption>
+<figcaption class="c56cap"><span class="c56fn">Figure 9</span>　<b>Formulas for deciding tomorrow's bids the day before</b></figcaption>
 <style>/*<![CDATA[*/
 #f56-math .qm{background:#fff;border:1px solid var(--border,#E3E8F2);border-radius:8px;padding:16px 18px 10px;color:#1F2A48;font-family:'Noto Sans JP','Hiragino Sans',sans-serif}
 #f56-math .qm math{font-family:'STIX Two Math','Cambria Math','Latin Modern Math',math;font-size:1.06em;color:#0B1530}
@@ -520,19 +520,19 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <!-- scix-mid-cta:end -->
 <h2 id="s1">Steps</h2>
 <ol><li><strong>Expected standby earnings</strong>: for each 30 minutes, we average what the same offer would have earned over the previous 7 days, and use it as tomorrow's expectation.</li><li><strong>Offer price</strong>: the average price bought in the same 30 minutes over the previous 7 days. If the highest price bought that day is at or above our offer price, we count it as bought. What we receive is our offer price (only for the amount bought, if the area bought less than one battery's worth).</li><li><strong>Kind of standby</strong>: when offering to composite products and other products, every 30 minutes we find the standby, other than Primary Reserve, with the highest expectation. We switch to it only when its expectation is at least 20% higher than that of Primary Reserve. Otherwise we stay with Primary Reserve.</li><li><strong>Buying and selling electricity</strong>: looking at the previous day's electricity prices, we charge in the cheapest 4 hours and sell in the next most expensive 4 hours. We compare "a day of buying and selling, with standby in the remaining hours" against "a day of standby all day" by expectation, and choose the larger.</li><li><strong>Selling standby while charging</strong>: we also sell standby during the hours of charging.</li><li><strong>Counting</strong>: we count earnings at the prices that actually applied that day. We subtract the electricity cost of keeping the battery waiting.</li></ol>
-<p>What the plant did in each 30 minutes can be seen in the "typical day" below Figure 6 in <a class="c56x" target="_top" href="/en/column-bess-earnings-areas">56-1</a>, with the 9 areas side by side.</p>
+<p>What the plant did in each 30 minutes can be seen in the "typical day" below Figure 5 in <a class="c56x" target="_top" href="/en/column-bess-earnings-areas">56-1</a>, with the 9 areas side by side.</p>
 <!-- scix-related-block:begin -->
 <!-- scix-guide: glossary -->
 <aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
   <p style="margin:0;font-size:13px;color:#555555">Terms used here: <a target="_top" href="/en/glossary" style="color:#1F2A48">glossary</a></p>
 </aside>
 <!-- scix-related-block:end -->
-<h2 id="s2">One day as an example: Kansai, 23 November 2026</h2>
-<p>Let us follow these steps for Kansai on 23 November, the "typical day" under Figure 6 in <a class="c56x" target="_top" href="/en/column-bess-earnings-areas">56-1</a>.</p>
-<ul><li><strong>Numbers known the day before (22 November)</strong>: the standby prices bought every 30 minutes over the 7 days from 16 to 22 November, and the wholesale power market prices for 22 November. Tomorrow's wholesale prices are expected to be the same as those for 22 November.</li><li><strong>What was decided the day before</strong>: charge from 9:30 to 13:30 and discharge from 17:00 to 18:30 and from 19:30 to 22:00. In the other hours, sell standby for Primary Reserve, switching to Tertiary Reserve 2 only for the 13:00 slot. The expectation for "a day of buying and selling, with standby in the remaining hours" was larger than for "a day of standby all day", so the buying-and-selling day was chosen.</li><li><strong>What happened on the day (23 November)</strong>: in the 8:00 slot, standby for Primary Reserve was bought and the plant received ¥16,771 (about ¥8.4 per kW). The 8:30 slot earned ¥0 (a slot that was not bought, or in which no offer was made). In the 17:00 slot, the plant sold electricity in the wholesale power market for ¥37,247.</li><li><strong>Adding up the day</strong>: about ¥174,000 from standby for Primary Reserve, about ¥126,000 from standby sold while charging, about ¥123,000 from the gap between buying and selling in the wholesale power market, and minus about ¥21,000 for the electricity that keeps the battery waiting: about ¥403,000 (before charges).</li></ul>
-<p>On Kyushu's "typical day" in the same November (2 November), the plant chose "a day of standby all day" and neither charged nor discharged. It sold standby for Secondary Reserve 2 from 0:00 to about 8:30 and from 20:30 to 24:00, and mainly for composite products from about 8:30 to 20:30, earning about ¥454,000 that day.</p>
-<h2 id="s3">A and B in Figure 5</h2>
-<p>The formulas in Figure 5 come in two parts.</p>
+<h2 id="s2">One day as an example: Kansai's typical day in November 2026</h2>
+<p>Let us follow these steps for Kansai's "typical day" in November 2026, under Figure 5 in <a class="c56x" target="_top" href="/en/column-bess-earnings-areas">56-1</a>.</p>
+<ul><li><strong>Numbers known the day before</strong>: the standby prices bought every 30 minutes over the previous 7 days, and the wholesale power market prices for the day before. Tomorrow's wholesale prices are expected to be the same as the day before.</li><li><strong>What was decided the day before</strong>: charge from 9:30 to 13:30 and discharge from 17:00 to 18:30 and from 19:30 to 22:00. In the other hours, sell standby for Primary Reserve, switching to Tertiary Reserve 2 only for the 13:00 slot. The expectation for "a day of buying and selling, with standby in the remaining hours" was larger than for "a day of standby all day", so the buying-and-selling day was chosen.</li><li><strong>What happened on the day</strong>: in the 8:00 slot, standby for Primary Reserve was bought and the plant received ¥16,771 (about ¥8.4 per kW). The 8:30 slot earned ¥0 (a slot that was not bought, or in which no offer was made). In the 17:00 slot, the plant sold electricity in the wholesale power market for ¥37,247.</li><li><strong>Adding up the day</strong>: about ¥174,000 from standby for Primary Reserve, about ¥126,000 from standby sold while charging, about ¥123,000 from the gap between buying and selling in the wholesale power market, and minus about ¥21,000 for the electricity that keeps the battery waiting: about ¥403,000 (before charges).</li></ul>
+<p>On Kyushu's "typical day" in the same November, the plant chose "a day of standby all day" and neither charged nor discharged. It sold standby for Secondary Reserve 2 from 0:00 to about 8:30 and from 20:30 to 24:00, and mainly for composite products from about 8:30 to 20:30, earning about ¥454,000 that day.</p>
+<h2 id="s3">A and B in Figure 9</h2>
+<p>The formulas in Figure 9 come in two parts.</p>
 <ul><li><strong>A (formulas that decide tomorrow's offers the day before)</strong>: using only numbers known by the previous day's deadline, they decide the kind of standby, the offer price, the hours of charging and discharging, and the shape of the day, for each 30 minutes.</li><li><strong>B (formulas that count afterwards, at the prices set that day)</strong>: they count whether the offers decided in A were bought, and how much was received, at the prices set that day.</li></ul>
 <p>Revenue in <a class="c56x" target="_top" href="/en/column-bess-earnings-areas">56-1</a> is what B counts, assuming the plant made the offers from A every day. When A's expectations miss, the amount counted by B gets smaller. Replacing only the way expectations are made (A, part 1) leaves the other formulas usable as they are.</p>
 <h2 id="s4">What this calculation leaves out</h2>
@@ -555,7 +555,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 </div>
 <!-- scix-series-foot:begin -->
 <nav class="c50series c50series-foot" style="margin-top:32px" data-c56 aria-label="COLUMN 56">
-<p class="lb">This series has an overview, five parts and an appendix. The overview shows every figure at a glance.</p>
+<p class="lb">This series has an overview, five parts and an appendix. The overview shows November 2026 at a glance; each part has a chart for comparing months.</p>
 <ul class="c56list">
 <li><a class="c56s" target="_top" href="/en/column-bess-earnings">Overview　How much does a 2MW battery storage plant earn, and how much does it leave you, in your area?</a></li>
 <li><a class="c56s" target="_top" href="/en/column-bess-earnings-areas">56-1　Revenue in your area, and what you keep</a></li>
