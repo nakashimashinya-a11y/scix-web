@@ -1104,6 +1104,12 @@ button.fit-more:focus-visible{outline:3px solid #F97316;outline-offset:2px;borde
   :is(.hero:not(.x-top),.contact-hero,.legal-hero,.f-hero,.pr-hero) + section:is(.strengths,.ways,.section,.md,.company,.mks-wrap) .section-title{font-size:clamp(21px,3.3vh,25px)!important;margin:2px 0 4px!important;line-height:1.3!important}
   :is(.hero:not(.x-top),.contact-hero,.legal-hero,.f-hero,.pr-hero) + section:is(.strengths,.ways,.section,.md,.company,.mks-wrap) .section-label{line-height:1.3!important}
   :is(.hero,.hero + .scix-nl) + section.md .md-h{margin-top:0!important}
+  /* 月報（市場ノートの号）の頭: 長い前書きを頭の幅いっぱいに広げ、「前の号」の行をボタンの横に寄せ、メール登録の帯の説明の字を詰める
+     （パソコンの背の低い画面＝見える高さ 800px 未満だけ。号の HTML は触らず、.rp-btns のある頭だけに当てる＝静的な構造なので JS が箱を足した後にずれない） */
+  .hero:has(.rp-btns) .container > p:not([class]){max-width:none!important}
+  .hero:has(.rp-btns) .rp-btns{display:inline-flex!important;vertical-align:middle}
+  .hero:has(.rp-btns) .rp-nav{display:inline-block!important;margin:4px 0 0 16px!important;vertical-align:middle}
+  .scix-nl-slim .scix-nl-note{font-size:.72rem!important;line-height:1.4!important;margin-top:0!important}
 }
 
 /* 3. それでも次の区画の見出しが入らない時の、もう一回り詰めた形（header.js の 9 が .fit-compact を付ける・字は隠さない）:

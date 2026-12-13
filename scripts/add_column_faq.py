@@ -4,8 +4,9 @@
 データは scripts/data/column_faq.json（{頁: [{q, a, link?}]}）。答えは本文の言い方と数字だけで作った物（O16-8）。
   - 頁に「よくある質問」の節が前からあれば、その節の最後の問いの後ろに足す（前からある問いの形＝faq-item・h3・highlight-box に合わせる）。
   - 無ければ、著者の箱の直前に新しい節を置く。
-  - FAQPage の構造化データは新しく足さない（Google が 2026-05-07 に検索結果での表示を終えた）。前から FAQPage がある頁だけ、
-    足した問いを同じ文で FAQPage にも入れ、画面と構造化データを同じに保つ。
+  - FAQPage の構造化データは、頁ごとに空の FAQPage（mainEntity が空）を手で1つ置いた頁にだけ入れる。置いてあるのは、前からあった頁と、
+    2026-12-13 に足した column-area-data（日英中）・column-balancing-market（日）。置いた頁では、足した問いを同じ文で FAQPage にも入れ、
+    画面と構造化データを同じに保つ（無い頁へは自動で足さない）。
 本文と h1 は触らない。<!-- scix-faq:begin/end --> の目印で囲み、何度回しても同じ結果になる。
 
     python3 scripts/add_column_faq.py          # 書き換える

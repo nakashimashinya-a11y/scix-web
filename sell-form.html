@@ -981,7 +981,7 @@
   // 送信先サーバー(FormSubmit)障害時でも相談を取りこぼさない退避導線
   function showMailFallback(form, data) {
     var TO = 's@scix.co.jp';
-    var labels = { persona:'種別', name:'お名前', company:'会社名', email:'メール', phone:'電話', case_count:'案件件数', message_seller:'ご要望・補足', address:'対象地の住所', gmap_url:'Google Maps URL', pole_number:'電柱番号', chimoku:'地目', area:'面積', youto:'用途地域', message_land:'ご要望・補足', uploaded_files:'アップロード書類' };
+    var labels = { persona:'種別', name:'お名前', company:'会社名', email:'メール', phone:'電話', case_count:'案件件数', sale_form:'お売りになる形', grid_stage:'電力会社の回答の段階', deposit_status:'工事費負担金', seller_role:'お立場', other_broker:'他社への並行相談', message_seller:'ご要望・補足', uploaded_files:'アップロード書類' };
     var lines = [];
     Object.keys(data).forEach(function (k) {
       if (k.charAt(0) === '_') return;
@@ -1073,6 +1073,15 @@
         <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
         <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
+        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
+        <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
+        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
+        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
+        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
+        <!-- scix-ft-dest:end -->
         <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
       </div>
       <div class="scix-footer-copyright">
