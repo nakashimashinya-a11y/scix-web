@@ -125,6 +125,33 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --ab
   fi
 fi
 
+# 管区ごとの、蓄電所の毎月の売上（/research/earnings・2026-12-13 中島「各管区で毎月の平均的な売上を確認・比較できるところを作って」）。
+# 作業域の area_benchmark.py が毎朝 08:20 に前の月の控え（state/area_benchmark/<月>.json）を作る。ここでは、控えがあって頁の data.json に
+# まだ無い月だけを area_earnings_combos.py で作って足し（道具の控えと一致しない月は足さない＝rc 1）、頁と入口の札・llms.txt を焼き直して出す。
+# 旗 state/area_earnings_publish_enabled がある時だけ動く（旗を置くのは親・中島さんの決め）。止まっても案件の同期は続ける。
+ER_FLAG="$HOME/.openclaw/workspace/state/area_earnings_publish_enabled"
+ER_TOOL="$HOME/.openclaw/workspace/bin/area_earnings_combos.py"
+ER_PATHS="research/earnings en/research/earnings research/index.html en/research/index.html sitemap.xml llms.txt"
+if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ -f "$ER_FLAG" ] && [ -f "$ER_TOOL" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] \
+   && git diff --quiet -- $ER_PATHS && git diff --cached --quiet && [ -z "$(git ls-files -o --exclude-standard research/earnings en/research/earnings)" ]; then
+  "$HOME/.openclaw/bin/python3" "$ER_TOOL" --missing --out research/earnings/data.json >>/tmp/ai.scix.projects-json.out 2>&1; RC=$?
+  if [ "$RC" != "0" ]; then
+    git checkout -q -- research/earnings/data.json 2>/dev/null
+    log "NG 管区ごとの毎月の売上の新しい月を作れなかった（area_earnings_combos.py rc=$RC・/tmp/ai.scix.projects-json.out）。/research/earnings は前の版のまま"
+  elif ! git diff --quiet -- research/earnings/data.json; then
+    if python3 scripts/build_earnings.py && python3 scripts/build_reports.py && python3 scripts/build_llms_txt.py && python3 scripts/selftest_earnings.py; then
+      git add $ER_PATHS \
+        && git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" \
+             commit -q -m "chore(report): 管区ごとの、蓄電所の毎月の売上に新しい月を足す（scripts/build_earnings.py による自動発行）" \
+        && git push -q origin main && log "OK 管区ごとの毎月の売上に新しい月を足して公開した" \
+        || log "NG 管区ごとの毎月の売上の commit/push に失敗（commit が手元に残っていれば次回の冒頭で出し直す）"
+    else
+      git checkout -q -- $ER_PATHS 2>/dev/null
+      log "NG 管区ごとの毎月の売上を焼けなかったか検査に落ちた。前の版のまま（手で python3 scripts/selftest_earnings.py を見る）"
+    fi
+  fi
+fi
+
 # 生成。D1が引けなければ build 側が非ゼロで止まる（部分的な一覧を書かない）。
 # トークン更新の直後に1回だけ失敗することがある（2026-09-05 実測）ので、間を置いて3回まで試す。
 GEN_OK=0
