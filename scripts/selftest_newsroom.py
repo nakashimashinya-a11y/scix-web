@@ -13,6 +13,9 @@
      頁にしない本は一覧の題が配信先へ向くか・頁に配信先の画像や計測の印が残っていないか。
   5. メディアでの紹介（2026-12-11）: 行の点検（形・記事の住所は外の媒体だけ・元になった発表・題と媒体の名前に載せない物が無い）・
      転載の見分け・記事の頁の確かめ・段の字（行の数・記事へのリンクと元の発表へのリンク・行が無ければ段を出さない）。本物の行と頁も同じに見る。
+  6. 同じ発表を2つの配信先で出した本（2026-12-13）: 1本ごとの頁どうしで題（title）が重ならないか（点検が止めるか・本物の頁の <title> に重なりが無いか）。
+     add は、題がもう在る行と同じ本を足す時に、後から足す方を一覧の行だけ（nopage）にするか。題が重ならない本・先の本が頁にしない本の時は今までどおりか。
+     頁をやめた住所の転送（vercel.json の /newsroom/…）は、恒久で、行き先に頁があり、出どころに頁も sitemap の行も残っていないか。
 使い方: python3 scripts/selftest_newsroom.py   （合わなければ 1）
 """
 from __future__ import annotations
@@ -242,6 +245,67 @@ def t_hosts():
     ok(any("配信先" in x for x in hit), f"本文に残った新しいホストの中のリンクも止める {hit}")
 
 
+def t_same():
+    """同じ発表を2つの配信先で出した本: 頁どうしの題の重なりを点検が止める・add は後から足す方を一覧の行だけにする（ファイルは書かない）。"""
+    import argparse
+    import contextlib
+    import copy
+    import io
+    a = rec()
+    b = rec(id="2026-12-04-valuepress-999001", outlet="valuepress", url="https://www.value-press.com/pressrelease/999001", title="試しの題 数字は12件")
+    every = lambda r: True  # noqa: E731
+    hit = B.same_title_pages({"releases": [a, b]}, has=every)
+    ok(len(hit) == 1 and b["id"] in hit[0] and a["id"] in hit[0], f"頁どうしで題が重なれば止める（空白の違いは見ない） {hit}")
+    ok(B.same_title_pages({"releases": [a, dict(b, nopage="訳")]}, has=every) == [], "片方が頁にしない本なら通る")
+    ok(B.same_title_pages({"releases": [a, b]}, has=lambda r: r is a) == [], "片方に本文が無ければ通る")
+    ok(B.same_title_pages({"releases": [a, dict(b, title="別の題")]}, has=every) == [], "題が違えば通る")
+    ok(B.same_title_row({"releases": [a]}, b) is a and B.same_title_row({"releases": [dict(a, nopage="訳")]}, b) is None
+       and B.same_title_row({"releases": [a]}, dict(b, title="別の題")) is None and B.same_title_row({"releases": [a, b]}, b) is a,
+       "題が同じで頁になる本だけを、同じ発表の本と見る（自分自身は見ない）")
+
+    # add の動き（本物の一覧の写しに足す。読み書き・配信先の読み・焼き直しは差し替えて、何も書かない）
+    real = B.load()
+    paged = next((r for r in real["releases"] if B.has_page(r) and not r.get("nopage")), None)
+    skipped = next((r for r in real["releases"] if r.get("nopage")), None)
+    if not paged:
+        return ok(False, "本物: 1本ごとの頁のある本が無い（add の試しができない）")
+    fake = {"valuepress": "https://prtimes.jp/main/html/rd/p/000009999.000195288.html", "prtimes": "https://www.value-press.com/pressrelease/999999999"}
+    other = {"valuepress": "prtimes", "prtimes": "valuepress"}
+
+    def run(title, base):
+        saved, made, bodies = [], [], []
+        keep = {k: getattr(B, k) for k in ("load", "save", "fetch_ok", "make_body", "save_body", "build")}
+        B.load = lambda: copy.deepcopy(real)
+        B.save = saved.append
+        B.fetch_ok = lambda url, title, html_file="": ("", "<html></html>")
+        B.make_body = lambda r, text, **kw: (made.append(r["id"]) or {"id": r["id"]}, [])
+        B.save_body = bodies.append
+        B.build = lambda check: 0
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                rc = B.cmd_add(argparse.Namespace(outlet=other[base["outlet"]], url=fake[base["outlet"]], title=title, page=base["page"],
+                                                  date=base["date"], lang=B.lang_of(base), alt=None, image=None, market=None, no_fetch=False, html=None))
+        except SystemExit as ex:
+            rc = f"止まった: {ex}"
+        finally:
+            for k, v in keep.items():
+                setattr(B, k, v)
+        return rc, (saved[-1]["releases"][-1] if saved else {}), made, bodies, out.getvalue()
+
+    rc, new, made, bodies, out = run(paged["title"], paged)
+    ok(rc == 0 and paged["id"] in new.get("nopage", "") and not made and not bodies,
+       f"add: 題がもう在る行と同じ本は、一覧の行だけ（nopage）で足す rc={rc} nopage={new.get('nopage')!r} made={made}")
+    ok("一覧の行だけ" in out and paged["id"] in out, f"add: 一覧の行だけにした事を1行出す {out!r}")
+    rc, new, made, bodies, out = run("試しの題　ほかの本と重ならない", paged)
+    ok(rc == 0 and "nopage" not in new and made == [new.get("id")] and len(bodies) == 1 and "1本の頁: " in out and "同じ題" not in out,
+       f"add: 題が重ならない本は今までどおり頁を作る rc={rc} new={new} made={made} out={out!r}")
+    if skipped:
+        rc, new, made, bodies, out = run(skipped["title"], skipped)
+        ok(rc == 0 and "nopage" not in new and made == [new.get("id")],
+           f"add: 先の本が頁にしない本（nopage）なら、後から足す本は今までどおり rc={rc} new={new}")
+
+
 def t_media():
     """「メディアでの紹介」の段（当社の発表をもとに媒体が書いた記事の行。scripts/data/newsroom/media.json）。"""
     import html as H
@@ -404,6 +468,24 @@ def t_real():
         ok(f'<a class="nr-t" href="{path}" lang="{B.lang_of(r)}">' in ja, f"本物: 一覧の題が {path} へ向いていない")
         ok(f'href="{r["url"]}" rel="noopener">' in ja, f"本物: 一覧に配信先へのリンクが残っていない {r['id']}")
     ok(n > 0, "本物: 1本ごとの頁が1本も無い")
+    # 1本ごとの頁どうしで <title> が重ならない（同じ発表を2つの配信先で出した本は、頁を1本だけにする）
+    titles = {}
+    for r in d["releases"]:
+        f = os.path.join(ROOT, NP.page_file_rel(r))
+        m = re.search(r"<title>(.*?)</title>", open(f, encoding="utf-8").read(), re.S) if B.has_page(r) and os.path.isfile(f) else None
+        if m:
+            titles.setdefault(B.squash(m.group(1)), []).append(NP.page_path(r))
+    dup = [v for v in titles.values() if len(v) > 1]
+    ok(dup == [], f"本物: 1本ごとの頁の title が重なる {dup[:3]}（後から足した方に nopage の訳を書いて body を外す）")
+    # 頁をやめた住所の転送（vercel.json）: 恒久・行き先に頁がある・出どころに頁も sitemap の行も残っていない
+    paths = {NP.page_path(r) for r in d["releases"] if B.has_page(r)}
+    for rd in json.load(open(os.path.join(ROOT, "vercel.json"), encoding="utf-8")).get("redirects", []):
+        src, dst = rd.get("source", ""), rd.get("destination", "")
+        if not src.startswith(("/newsroom/", "/en/newsroom/")):
+            continue
+        ok(rd.get("permanent") is True and dst in paths, f"本物: 転送 {src} の行き先 {dst} は、1本ごとの頁（恒久の転送）")
+        ok(src not in paths and not os.path.isfile(os.path.join(ROOT, src.lstrip("/") + ".html")) and f"<loc>{B.BASE}{src}</loc>" not in sm,
+           f"本物: 転送の出どころ {src} に頁・sitemap の行が残っている（転送が頁を隠す）")
     return n
 
 
@@ -412,6 +494,7 @@ def main():
     t_rules()
     t_page()
     t_hosts()
+    t_same()
     nm = t_media()
     n = t_real()
     for b in bad:

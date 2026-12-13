@@ -31,6 +31,9 @@
     この Mac から配信先につながらないときは、ブラウザで保存した配信先の頁を --html で渡す。
   - --image /research/2026-12/f4.png は本文が指す自社の頁の図（リポジトリに在る画像だけ）。--market は話題に合う蓄電所マーケットの入口。
   - 英語で配信した本は --lang en（頁は /en/newsroom/<slug>）。同じ発表の日本語の本があれば --alt <その id> で対にする。
+  - 同じ発表を2つの配信先で出した本（題がもう在る行と同じ・配信先が違う）は、後から足す方を自動で「一覧の行だけ」にする
+    （nopage に訳を書き、その事を1行出す。同じ題・同じ本文の頁を2本にしない＝検索に同じ頁を2本出さない。2026-12-13）。
+    先に足した本が頁にしない本（nopage）の時は、今までどおり（後から足す本の頁を作る）。
   - --page は関係する自社の頁（/research/2026-11・/column-x）か蓄電所マーケット（https://dealroom.scix.co.jp/…）。英語の頁は頁の hreflang から引く。
   - 足した後は git の枝で PR を出す（main へ直接 push しない）。作業域の台帳（~/.openclaw）はリポジトリから読まない。
 
@@ -362,6 +365,34 @@ def has_page(r: dict) -> bool:
     return os.path.isfile(body_path(r["id"]))
 
 
+SAME_TITLE = "同じ題の本がもう在る（{}）。同じ発表を2つの配信先で出した本の頁は、先に足した1本だけにする"
+
+
+def same_title_row(d: dict, rec: dict) -> dict | None:
+    """もう在る行のうち、題が rec と同じで、頁になる（頁にしないと決めていない）本。無ければ None。
+    同じ発表を ValuePress! と PR TIMES の両方で出した時に、後から足す方を一覧の行だけにするために見る。"""
+    key = squash(rec.get("title", ""))
+    for r in d.get("releases", []):
+        if r is not rec and r.get("id") != rec.get("id") and not r.get("nopage") and key and squash(r.get("title", "")) == key:
+            return r
+    return None
+
+
+def same_title_pages(d: dict, has=None) -> list:
+    """1本ごとの頁どうしで、題が重なる組の訳（同じ題・同じ説明の頁を2本置かない）。has は「その本に頁があるか」（省くと本文の有無）。"""
+    has = has or has_page
+    out, seen = [], {}
+    for r in d.get("releases", []):
+        if not r.get("id") or r.get("nopage") or not has(r):
+            continue
+        key = squash(r.get("title", ""))
+        if key in seen:
+            out.append(f"{r['id']}: 1本の頁の題が {seen[key]} と重なる（同じ発表を2つの配信先で出した本は、片方に nopage の訳を書いて body を外す）")
+        else:
+            seen[key] = r["id"]
+    return out
+
+
 def png_size(path: str):
     """PNG の幅と高さ（PNG でなければ None）。"""
     import struct
@@ -463,6 +494,7 @@ def problems(d: dict, today: str | None = None) -> list:
             if not o or lang_of(o) == lang_of(r) or o.get("alt") != r.get("id"):
                 out.append(f"{r.get('id')}: alt は、別の言葉の本の id を互いに指す（{alt}）")
     out += body_file_problems(d)
+    out += same_title_pages(d)
     return out
 
 
@@ -1159,6 +1191,9 @@ def cmd_add(a) -> int:
         if not other or other.get("alt") or lang_of(other) == lang_of(rec):
             raise SystemExit(f"--alt は、別の言葉で配信した同じ発表の本の id（まだ対の無い本）: {a.alt}")
         rec["alt"], other["alt"] = other["id"], rec["id"]
+    twin = same_title_row(d, rec)
+    if twin:
+        rec["nopage"] = SAME_TITLE.format(twin["id"])
     image = image_of(a.image, a.page if is_local(a.page) else "") if a.image else None
     if a.market and not a.market.startswith(MARKET_HOSTS[0] + "/"):
         raise SystemExit("--market は蓄電所マーケットの住所")
@@ -1177,7 +1212,9 @@ def cmd_add(a) -> int:
     d["modified"] = today_jst()
     save(d)
     print("足した:", rec["id"], "／", rec["title"])
-    if page_text:
+    if rec.get("nopage"):
+        print("1本の頁は作らない（一覧の行だけ）:", rec["nopage"])
+    elif page_text:
         body, why = make_body(rec, page_text, image=image, market=a.market or "")
         if why:
             print("1本の頁は作らない（一覧の行だけ）:", " ／ ".join(why))
