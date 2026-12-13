@@ -254,11 +254,36 @@ blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);
 blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
 
 /* COLUMN 56（2MW の蓄電池は、市場でいくら稼げるのか）だけの足し。図はインラインの SVG（描き手の figs/）か、作成中の仮の枠 */
+/* 12/13 中島「最初が分厚すぎてノートPCの人は本命のデータにたどり着かないよね」: 頭は小さく、言いたい事の見出しと本命の図を最初の画面に */
+/* サイト共通の theme.css は頭の札（色の板・丸・絵・スマホの上の余白 140〜150px）を !important で付けるので、ここも !important で消す（この CSS は COLUMN 56 の頁にだけ入る） */
+body .article-header.c56head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c56head::after,body .article-header.c56head::before{display:none!important;content:none!important}
+body .article-header.c56head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c56head .header-meta{justify-content:flex-start!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c56head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c56head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c56head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body .article-header.c56head h1 br{display:none}
+h3.c56msg{font-size:1.18em;line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:30px 0 10px;padding:0;border:0}
+h3.c56msg::before,h3.c56msg::after{display:none}
+.c56top h3.c56msgtop{margin:0 0 8px;font-size:clamp(17px,1.9vw,21px)}
+details.c56more{margin:30px 0 8px;border:1px solid var(--border);border-radius:10px;background:var(--light-bg)}
+details.c56more>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;color:var(--m-navy,#1F2A48)}
+details.c56more>summary::-webkit-details-marker{display:none}
+details.c56more>summary::before{content:'＋';display:inline-block;width:1.4em;color:var(--m-orange,#C2560A);font-weight:800}
+details.c56more[open]>summary::before{content:'－'}
+details.c56more .c56morein{padding:0 16px 8px;background:#fff;border-top:1px solid var(--border);border-radius:0 0 10px 10px}
+/* 開いた時は、広く出す図が枠をはみ出すので、枠は見出しの行だけに付ける */
+details.c56more[open]{border:0;background:none}
+details.c56more[open]>summary{border:1px solid var(--border);border-radius:10px;background:var(--light-bg)}
+details.c56more[open] .c56morein{background:none;border-top:0;padding:0 0 8px}
+a.back-link.c56back{display:inline-flex;margin:18px 0 0}
 figure.c56wip .c56wipbox{display:flex;align-items:center;justify-content:center;min-height:200px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
 .article-header .header-meta{flex-wrap:wrap}
 .article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
 .article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
-.c56top{max-width:760px;margin:0 auto;padding:36px 24px 0}
+.c56top{max-width:760px;margin:0 auto;padding:12px 24px 0}
 .c56top figure.c56fig{margin:0}
 .c56top+.article-body{padding-top:24px}
 .c56band{margin:8px 0 24px}
@@ -283,6 +308,10 @@ ul.c56words{list-style:none;margin:0 0 28px;padding:14px 18px;background:var(--l
 ul.c56words li{margin:0;padding:7px 0;border-top:1px solid var(--border);font-size:.94em;line-height:1.8}
 ul.c56words li:first-child{border-top:0}
 ol.c56idx,ul.c56idx{padding-left:1.4em;margin:0 0 18px}
+ul.c56idx li{padding:10px 0;border-top:1px solid var(--border);line-height:1.8}
+ul.c56idx li:first-child{border-top:0}
+span.c56who{display:inline-block;font-size:.74em;font-weight:700;color:var(--m-green,#0F7A52);background:var(--m-green-soft,#E3F6EC);border-radius:4px;padding:0 6px;margin:0 2px;vertical-align:.1em}
+p.c56next{margin:28px 0 8px;padding:12px 16px;background:var(--light-bg);border:1px solid var(--border);border-radius:10px;font-weight:600}
 ol.c56idx li,ul.c56idx li{margin:0 0 6px}
 ol.c56idx a,ul.c56idx a{color:var(--m-navy,#1F2A48);font-weight:700;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
 ol.c56idx a:hover,ul.c56idx a:hover{color:var(--m-orange,#C2560A)}
@@ -303,10 +332,10 @@ figure.c56fig .c56n{display:none}
 figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 .c56svg text{font-family:'Noto Sans SC','Noto Sans JP',sans-serif}
 @media(max-width:600px){.table-wrap .comparison-table{min-width:0;font-size:.74em}.table-wrap .comparison-table th,.table-wrap .comparison-table td{padding:7px 5px}.table-wrap .comparison-table td:first-child{white-space:normal}}
-@media(max-width:600px){figure.c56fig .c56w{display:none}figure.c56fig .c56n{display:block}figure.c56fig{padding:10px}.c56top{padding:24px 16px 0}}
+@media(max-width:600px){figure.c56fig .c56w{display:none}figure.c56fig .c56n{display:block}figure.c56fig{padding:10px}.c56top{padding:8px 16px 0}body .article-header.c56head{padding:4px 16px 0!important}details.c56more .c56morein{padding:0 6px 6px}body .article-header.c56head h1{font-size:18px!important;line-height:1.4!important}.c56top h3.c56msgtop{font-size:16px;margin:0 0 6px}}
 </style>
-<title>本公司的计算方法｜ScienceX</title>
-<meta name="description" content="只用前一天为止就已知的数字，每30分钟决定一次：充电・放电・待命。全部用数学公式写了出来。本公司的计算，只用前一天为止就已知的数字，把1天按30分钟分成48个时段，决定每个时段做什么。">
+<title>本公司的计算方法 ── 数学公式｜ScienceX</title>
+<meta name="description" content="只用前一天已知的公布数据来决定，按当天的价格计算，再扣除费用，求出到手金额和年数的公式。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/zh-column-bess-earnings-skill">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-bess-earnings-skill">
@@ -314,23 +343,23 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-bess-earnings-skill">
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-bess-earnings-skill">
 <meta property="og:type" content="article">
-<meta property="og:title" content="本公司的计算方法｜ScienceX">
-<meta property="og:description" content="只用前一天为止就已知的数字，每30分钟决定一次：充电・放电・待命。全部用数学公式写了出来。本公司的计算，只用前一天为止就已知的数字，把1天按30分钟分成48个时段，决定每个时段做什么。">
+<meta property="og:title" content="本公司的计算方法 ── 数学公式｜ScienceX">
+<meta property="og:description" content="只用前一天已知的公布数据来决定，按当天的价格计算，再扣除费用，求出到手金额和年数的公式。">
 <meta property="og:url" content="https://www.scix.co.jp/zh-column-bess-earnings-skill">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="本公司的计算方法｜ScienceX">
-<meta name="twitter:description" content="只用前一天为止就已知的数字，每30分钟决定一次：充电・放电・待命。全部用数学公式写了出来。本公司的计算，只用前一天为止就已知的数字，把1天按30分钟分成48个时段，决定每个时段做什么。">
+<meta name="twitter:title" content="本公司的计算方法 ── 数学公式｜ScienceX">
+<meta name="twitter:description" content="只用前一天已知的公布数据来决定，按当天的价格计算，再扣除费用，求出到手金额和年数的公式。">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="article:published_time" content="2026-12-13">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "本公司的计算方法｜ScienceX",
-  "description": "只用前一天为止就已知的数字，每30分钟决定一次：充电・放电・待命。全部用数学公式写了出来。本公司的计算，只用前一天为止就已知的数字，把1天按30分钟分成48个时段，决定每个时段做什么。",
+  "headline": "本公司的计算方法 ── 数学公式｜ScienceX",
+  "description": "只用前一天已知的公布数据来决定，按当天的价格计算，再扣除费用，求出到手金额和年数的公式。",
   "author": {
     "@type": "Person",
     "@id": "https://www.scix.co.jp/company#shinya-nakashima",
@@ -389,7 +418,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "本公司的计算方法",
+      "name": "本公司的计算方法 ── 数学公式",
       "item": "https://www.scix.co.jp/zh-column-bess-earnings-skill"
     }
   ]
@@ -399,41 +428,25 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 </head>
 <body>
 <script src="/header.js"></script>
-<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge#kn-cat-market" style="color:#555555;text-decoration:none">收益·市场</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-revenue-cost" style="color:#555555;text-decoration:none">日本电网侧储能的收益与价格</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">本公司的计算方法</span></nav>
-<div class="article-header">
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge#kn-cat-market" style="color:#555555;text-decoration:none">收益·市场</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-revenue-cost" style="color:#555555;text-decoration:none">日本电网侧储能的收益与价格</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">本公司的计算方法 ── 数学公式</span></nav>
+<div class="article-header c56head">
   <div class="header-inner">
     <div class="header-meta">
-      <span class="header-num">COLUMN 56-5</span>
+      <span class="header-num">COLUMN 56-6</span>
       <span class="header-tag">储能电站的收益</span>
       <time class="header-date" datetime="2026-12-13">2026.12.13</time>
     </div>
-    <h1>本公司的计算方法</h1>
-    <p class="header-desc">只用前一天为止就已知的数字，每30分钟决定一次：充电・放电・待命。全部用数学公式写了出来</p>
+    <h1>本公司的计算方法 ── 数学公式</h1>
   </div>
 </div>
-<div class="article-body">
-<!-- scix-summary:begin -->
-<div class="sum3" data-scix-summary><div class="s3-t">三句话说清</div><ol><li>本公司的计算，只用前一天为止就已知的数字，把1天按30分钟分成48个时段，决定每个时段做什么。</li><li>为了无论谁来算，都得到同样的答案，把步骤定好了。因为只用前一天为止已知的价格来决定，得出的是按平均的方式运行时的收益，可以作为检验聚合商实绩的尺子（56-2）。</li><li>像节假日的次日这样，前一天和当天用电方式不同的日子，把预测的偏差修正后，收益还会增长。</li></ol></div>
-<!-- scix-summary:end -->
-<a target="_top" href="/zh-knowledge" class="back-link">← 返回洞见一览</a>
-<!-- c56-body:begin -->
-<nav class="c50series" data-c56 aria-label="COLUMN 56">
-<p class="lb">本系列由入口、5章和附录组成。2026年11月的全貌图在入口页，可移动月份比较的图在各章。</p>
-<ul class="c56list">
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings">入口　2MW 的储能电站，在你的分区能卖多少钱、手里能留下多少钱</a></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-areas">56-1　在你的分区，销售额和手里留下的金额</a></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-2　用平均收益检验聚合商的实绩</a></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-sources">56-3　靠哪种商品赚钱</a></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-bid-price">56-4　以后还能赚吗</a></li>
-<li class="cur"><b class="c56cur">56-5　本公司的计算方法</b></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-markets">附录　储能电池赚钱的3个市场是怎样运作的</a></li>
-</ul>
-</nav>
+<div class="c56top">
+<h3 class="c56msg c56msgtop">四组公式：前一天决定、按当天价格计算、扣除费用、求出年数</h3>
 <figure class="c56fig c56big" id="f56-math">
-<figcaption class="c56cap"><span class="c56fn">图9</span>　<b>前一天决定次日报价的公式</b></figcaption>
+<figcaption class="c56cap"><span class="c56fn">图19</span>　<b>用公式写出本公司的计算 ── 次日报价・销售额・到手金额・收回成本的年数</b></figcaption>
 <style>/*<![CDATA[*/
 #f56-math .qm{background:#fff;border:1px solid var(--border,#E3E8F2);border-radius:8px;padding:16px 18px 10px;color:#1F2A48;font-family:'Noto Sans SC','Noto Sans JP','PingFang SC',sans-serif}
 #f56-math .qm math{font-family:'STIX Two Math','Cambria Math','Latin Modern Math',math;font-size:1.06em;color:#0B1530}
+#f56-math .head{font-size:13.5px;line-height:1.8;color:#1F2A48;font-weight:700;margin:0 0 8px;padding:8px 12px;background:#FFF7EC;border-left:4px solid #C2560A;border-radius:6px}
 #f56-math .lead{font-size:13px;line-height:1.8;color:#4A5568;margin:0 0 12px}
 #f56-math .part{margin:24px 0 4px;padding:8px 12px;border-radius:10px;background:#EAF1FF;color:#1F2A48;font-weight:800;font-size:15px}
 #f56-math .plead{font-size:13px;line-height:1.8;color:#1F2A48;margin:6px 0 4px}
@@ -452,10 +465,31 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 #f56-math .mw.ml math.l2{margin-left:2.2em}
 #f56-math .no{flex:none;font-size:12.5px;color:#4A5568;font-variant-numeric:tabular-nums;font-family:'Inter Tight','Noto Sans JP',sans-serif}
 #f56-math .say{font-size:12.5px;line-height:1.75;color:#4A5568;margin:2px 0 6px;padding-left:10px;border-left:3px solid #EAF1FF}
-@media(max-width:600px){#f56-math .qm{padding:12px 10px 8px}#f56-math .sy{grid-template-columns:1fr;gap:0 0}#f56-math .sy .v{margin:0 0 6px}#f56-math .qm math{font-size:1em}}
+#f56-math .sm{margin:0 0 14px;padding:10px 14px 6px;border:1px solid #C9D6EE;border-radius:10px;background:#F6F9FF}
+#f56-math .sm .smt{font-size:14px;font-weight:800;color:#1F2A48;margin:0 0 2px}
+#f56-math .sm .smt small{font-weight:600;color:#4A5568;font-size:12.5px;margin-left:8px}
+#f56-math .sm .sg{margin:6px 0 0;font-size:13px;font-weight:800;color:#C2560A}
+#f56-math .sm .sr{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:4px 16px;align-items:center;margin:0 0 2px}
+#f56-math .sm .sr.st{grid-template-columns:minmax(0,1fr)}
+#f56-math .sm .sr .eq{margin:0;min-width:0}
+#f56-math .sm .sr .sx{font-size:12.5px;line-height:1.65;color:#4A5568;padding-left:10px;border-left:3px solid #EAF1FF}
+@media(max-width:600px){#f56-math .qm{padding:12px 10px 8px}#f56-math .sy{grid-template-columns:1fr;gap:0 0}#f56-math .sy .v{margin:0 0 6px}#f56-math .qm math{font-size:1em}#f56-math .sm .sr{grid-template-columns:minmax(0,1fr)}}
 /*]]>*/</style>
 <div class="qm">
-<p class="lead">按工具的做法，写出了前一天决定次日报价的公式（A），以及用这些报价计算专栏数字（56-1）的公式（B）。每个分区的式子形式相同，省略分区的记号 a。金额按每 1kW 的日元计算，2MW 的储能电池1台乘以 2,000。这是扣除输电费用等之前的数字。</p>
+<p class="head">公式比较难，跳过也不影响阅读其他章节。为了 EPC 和技术方面的读者，我们按工具的做法写出了本公司的全部计算。</p>
+<div class="sm"><p class="smt">四个公式的概要<small>记号的含义见下面的表。</small></p>
+<p class="sg">A. 次日报价的决定方法（前一天）</p>
+<div class="sr"><div class="eq"><div class="mw ml"><div class="grp"><math display="block" class="l1"><mrow><mrow><msub><mi>β</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mrow><mi>min</mi><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>|</mo><msub><mi>𝒥</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>|</mo></mrow></mrow></mfrac><munder><mo>∑</mo><mrow><mrow><mi>k</mi><mo>∈</mo><msub><mi>𝒥</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></mrow></munder><mrow><mi>min</mi><mo>(</mo><msub><mi>π</mi><mrow><mi>p</mi><mo>,</mo><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>Π</mi><mrow><mi>p</mi><mo>,</mo><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow></mrow></msub><mo>)</mo></mrow><mo>,</mo><mspace width="0.4em"/><msub><mi>Π</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>)</mo></mrow></mrow></mrow></math><math display="block" class="l1"><mrow><mrow><msub><mi>𝒥</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mrow><mo>{</mo><mi>k</mi><mo>∈</mo><mrow><mo>{</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>7</mn><mo>}</mo></mrow><mo>:</mo><mspace width="0.4em"/><msub><mi>W</mi><mrow><mi>p</mi><mo>,</mo><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow><mo>,</mo><mi>t</mi></mrow></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.4em"/><msub><mi>π</mi><mrow><mi>p</mi><mo>,</mo><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow><mo>,</mo><mi>t</mi></mrow></msub><mo>&gt;</mo><mn>0</mn><mo>}</mo></mrow></mrow></mrow></math></div></div><span class="no">(3)</span></div><p class="sx">报价价格：前7天被买入价格的平均（不超过价格上限）</p></div>
+<div class="sr"><div class="eq"><div class="mw"><math display="block"><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">˜</mo></mover><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><munder><mi>arg max</mi><mrow><mrow><mi>p</mi><mo>∈</mo><mi>𝒫</mi><mo>∖</mo><mrow><mo>{</mo><msub><mi>p</mi><mn>1</mn></msub><mo>}</mo></mrow><mo>,</mo><mspace width="0.4em"/><msub><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>∈</mo><mi mathvariant="normal">ℝ</mi></mrow></mrow></munder><mspace width="0.4em"/><msub><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></math></div><span class="no">(4)</span></div><p class="sx">待命种类：每30分钟，在一次调频以外选预估最高的</p></div>
+<div class="sr st"><div class="eq"><div class="mw"><math display="block"><mrow><msub><msup><mi>p</mi><mo>∗</mo></msup><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true">{</mo><mtable columnspacing="0.2em" rowspacing="0.4em"><mtr><mtd columnalign="left"><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">˜</mo></mover><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></mtd><mtd columnalign="left"><mrow><mo rspace="0.6em">,</mo><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">˜</mo></mover><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>≠</mo><mi mathvariant="normal">∅</mi><mspace width="0.4em"/><mo>∧</mo><mspace width="0.4em"/><mrow><mo>(</mo><msub><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mrow><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></mrow></msub><mo>∉</mo><mi mathvariant="normal">ℝ</mi><mspace width="0.4em"/><mo>∨</mo><mspace width="0.4em"/><mrow><mo>(</mo><msub><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mrow><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">˜</mo></mover><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></mrow></msub><mo>≥</mo><mn>1.2</mn><mspace width="0.4em"/><msub><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mrow><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></mrow></msub><mspace width="0.4em"/><mo>∧</mo><mspace width="0.4em"/><msub><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mrow><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">˜</mo></mover><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></mrow></msub><mo>&gt;</mo><mn>0</mn><mo>)</mo></mrow><mo>)</mo></mrow></mrow></mrow></mtd></mtr><mtr><mtd columnalign="left"><mrow><msub><mi>p</mi><mn>1</mn></msub></mrow></mtd><mtd columnalign="left"><mrow><mo rspace="0.6em">,</mo><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">˜</mo></mover><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">∅</mi><mspace width="0.4em"/><mo>∨</mo><mspace width="0.4em"/><mrow><mo>(</mo><msub><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mrow><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></mrow></msub><mo>∈</mo><mi mathvariant="normal">ℝ</mi><mspace width="0.4em"/><mo>∧</mo><mspace width="0.4em"/><mrow><mo>(</mo><msub><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mrow><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">˜</mo></mover><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></mrow></msub><mo>&lt;</mo><mn>1.2</mn><mspace width="0.4em"/><msub><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mrow><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></mrow></msub><mspace width="0.4em"/><mo>∨</mo><mspace width="0.4em"/><msub><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mrow><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">˜</mo></mover><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></mrow></msub><mo>≤</mo><mn>0</mn><mo>)</mo></mrow><mo>)</mo></mrow></mrow></mrow></mtd></mtr></mtable></mrow></mrow></math></div><span class="no">(5)</span></div><p class="sx">只有它的预估达到一次调频的1.2倍以上且大于0时，才换成它</p></div>
+<p class="sg">B. 一天的收益（事后，用实际价格）</p>
+<div class="sr"><div class="eq"><div class="mw ml"><div class="grp"><math display="block" class="l1"><mrow><mrow><msub><mi>G</mi><mi>d</mi></msub><mo>=</mo><msub><mi>φ</mi><mi>d</mi></msub><mrow><mo>[</mo><mn>0.5</mn><mrow><mo>(</mo><mi>η</mi><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∈</mo><msub><mi>D</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><msub><mi>λ</mi><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∈</mo><msub><mi>C</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><msub><mi>λ</mi><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>)</mo></mrow><mo>+</mo><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∉</mo><msub><mi>C</mi><mrow><mi>d</mi></mrow></msub><mo>∪</mo><msub><mi>D</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><msub><mi>r</mi><mrow><msub><msup><mi>p</mi><mo>∗</mo></msup><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><mi>ν</mi><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∈</mo><msub><mi>C</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><msub><mi>r</mi><mrow><msub><msup><mi>p</mi><mo>∗</mo></msup><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>]</mo></mrow></mrow></mrow></math><math display="block" class="l2"><mrow><mrow><mo>+</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>φ</mi><mi>d</mi></msub><mo>)</mo></mrow><munderover><mo>∑</mo><mrow><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></mrow><mrow><mn>47</mn></mrow></munderover><msub><mi>r</mi><mrow><msub><msup><mi>p</mi><mo>∗</mo></msup><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></mrow></math></div></div><span class="no">(13)</span></div><p class="sx">批发差价收益加上待命收到的金额，按实际价格计算（充电期间也叠加出售待命）</p></div>
+<p class="sg">C. 到手金额（扣除费用后）</p>
+<div class="sr"><div class="eq"><div class="mw ml"><div class="grp"><math display="block" class="l1"><mrow><mrow><msup><mi>M</mi><mo>′</mo></msup><mo>=</mo><mi>α</mi><munderover><mo>∑</mo><mrow><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow></mrow><mrow><mi>N</mi></mrow></munderover><msubsup><mi>G</mi><mrow><mi>d</mi></mrow><mo>′</mo></msubsup><mo>−</mo><mi>F</mi><mo>−</mo><mn>0.386</mn><mo>·</mo><mi>N</mi><mo>·</mo><mrow><mo>(</mo><mover accent="true"><mi>λ</mi><mo stretchy="false">‾</mo></mover><mo>+</mo><msub><mi>f</mi><mi mathvariant="normal">J</mi></msub><mo>+</mo><mfrac><mrow><mrow><mi>e</mi><mo>+</mo><mi>y</mi></mrow></mrow><mrow><mi>τ</mi></mrow></mfrac><mo>)</mo></mrow></mrow></mrow></math></div></div><span class="no">(20)</span></div><p class="sx">一个月的收益乘以运行率，再扣除每月固定费用和买入的电力</p></div>
+<p class="sg">D. 收回成本的年数</p>
+<div class="sr"><div class="eq"><div class="mw"><math display="block"><mrow><msup><mi>T</mi><mi>j</mi></msup><mo>=</mo><mrow><mo stretchy="true">{</mo><mtable columnspacing="0.2em" rowspacing="0.4em"><mtr><mtd columnalign="left"><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>I</mi></mrow><mrow><msup><mi>Z</mi><mi>j</mi></msup></mrow></mfrac></mstyle></mrow></mtd><mtd columnalign="left"><mrow><mo rspace="0.6em">,</mo><mrow><msup><mi>Z</mi><mi>j</mi></msup><mo>&gt;</mo><mn>0</mn></mrow></mrow></mtd></mtr><mtr><mtd columnalign="left"><mrow><mi mathvariant="normal">∞</mi></mrow></mtd><mtd columnalign="left"><mrow><mo rspace="0.6em">,</mo><mrow><msup><mi>Z</mi><mi>j</mi></msup><mo>≤</mo><mn>0</mn></mrow></mrow></mtd></mtr></mtable></mrow><mo>,</mo><mspace width="0.8em"/><mi>j</mi><mo>∈</mo><mrow><mo>{</mo><mo>−</mo><mo>,</mo><mn>0</mn><mo>,</mo><mo>+</mo><mo>}</mo></mrow></mrow></math></div><span class="no">(25)</span></div><p class="sx">用购买价格除以每年留下的金额</p></div>
+</div>
+<p class="lead">这里是前一天决定次日报价的公式（A）、用这些报价计算专栏数字（56-1）的公式（B）、扣除费用后计算到手金额的公式（C）、以及收回成本年数的公式（D）。每个分区的式子形式相同，省略分区的记号 a。金额按每 1kW 的日元（不含税）计算，2MW 的储能电站1座乘以 2,000。A・B 是扣除输电费用等之前的数字。</p>
 <h4>记号</h4>
 <div class="sy">
 <span class="k"><math><mrow><mi>t</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>47</mn><mo>}</mo></mrow></mrow></math></span><span class="v">30分钟的时段（每天48个）。从2026年3月14日起，待命也是每30分钟报价，所以用时段 t 来写</span>
@@ -475,6 +509,19 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <span class="k"><math><mrow><mi>ν</mi><mo>=</mo><mn>1</mn></mrow></math></span><span class="v">充电期间也出售待命（Nega-Posi）。本公司的数字取 ν=1</span>
 <span class="k"><math><mrow><mrow><mi>𝟙</mi><mrow><mo>[</mo><mo>⋅</mo><mo>]</mo></mrow></mrow></mrow></math></span><span class="v">满足括号内的条件为1，不满足为0</span>
 <span class="k"><math><mn>0.5</mn></math></span><span class="v">以1kW 运行30分钟的电量（kWh）</span>
+<span class="k"><math><mrow><mi>ℓ</mi><mo>=</mo><mn>0.15</mn></mrow></math></span><span class="v">损失率（充电和放电中损失的比例＝1−η）。按储能电池的特例，托送费和附加费只对这一比例的部分收取</span>
+<span class="k"><math><mrow><mi>τ</mi><mo>=</mo><mn>1.1</mn></mrow></math></span><span class="v">扣除消费税用的数（费率表的值含税）</span>
+<span class="k"><math><mrow><mi>e</mi><mo>,</mo><mspace width="0.4em"/><mi>h</mi><mo>,</mo><mspace width="0.4em"/><mi>γ</mi><mo>,</mo><mspace width="0.4em"/><mi>y</mi></mrow></math></span><span class="v">托送电量费（日元/kWh）・托送基本费（日元/kW・月）・发电侧收费（日元/kW・月）・可再生能源附加费（日元/kWh）。各分区、各月费率表的值（含税）</span>
+<span class="k"><math><mrow><msub><mi>f</mi><mi mathvariant="normal">J</mi></msub><mo>=</mo><mn>0.03</mn><mo>,</mo><mspace width="0.4em"/><msub><mi>f</mi><mi mathvariant="normal">E</mi></msub><mo>=</mo><mn>0.06</mn></mrow></math></span><span class="v">JEPX 交易手续费（日元/kWh・买入量和卖出量都收）・EPRX 交易手续费（日元/kW・30分钟・2026年度）</span>
+<span class="k"><math><mi>κ</mi></math></span><span class="v">每充电1kWh 加在批发价格上的金额（日元/kWh）</span>
+<span class="k"><math><mrow><mi>α</mi><mo>=</mo><mn>0.94</mn></mrow></math></span><span class="v">运行率（2座运行中的储能电站，累计206天中有194天运行）</span>
+<span class="k"><math><mi>F</mi></math></span><span class="v">每月固定费用（每 1kW・日元/kW・月）</span>
+<span class="k"><math><mrow><msup><mi>r</mi><mo>′</mo></msup><mo>,</mo><mspace width="0.4em"/><msup><mi>G</mi><mo>′</mo></msup><mo>,</mo><mspace width="0.4em"/><msup><mi>M</mi><mo>′</mo></msup></mrow></math></span><span class="v">带 ′ 的记号，是加入费用和手续费后重新计算的</span>
+<span class="k"><math><mrow><mi>P</mi><mo>,</mo><mspace width="0.4em"/><mi>χ</mi><mo>,</mo><mspace width="0.4em"/><mi>Q</mi></mrow></math></span><span class="v">容量市场的成交价格（日元/kW・年）・调整系数（预期容量÷2,000kW）・每 1kW 的月金额</span>
+<span class="k"><math><mrow><msub><mi>X</mi><mrow><mi>m</mi></mrow></msub><mo>,</mo><mspace width="0.4em"/><msub><mi>Y</mi><mrow><mi>m</mi></mrow></msub></mrow></math></span><span class="v">第 m 月的销售额（扣除费用前）和到手金额（都是 2MW・万日元/月・含容量市场）</span>
+<span class="k"><math><msub><mi>Δ</mi><mi>y</mi></msub></math></span><span class="v">附加费对全部充电量收取时多出的金额（下行的参考・日元/kW・月）</span>
+<span class="k"><math><mrow><mi>ρ</mi><mo>,</mo><mspace width="0.4em"/><mi>I</mi></mrow></math></span><span class="v">费用比例（相对销售额）和购买价格（万日元）</span>
+<span class="k"><math><mrow><mi>ℳ</mi><mo>,</mo><mspace width="0.4em"/><msup><mi>Z</mi><mi>j</mi></msup><mo>,</mo><mspace width="0.4em"/><msup><mi>T</mi><mi>j</mi></msup></mrow></math></span><span class="v">所采用月份的组合・每年留下的金额（万日元）・收回成本的年数。j 为 −＝低值・0＝普通・＋＝高值</span>
 </div>
 <div class="part">A. 前一天，决定次日的报价</div>
 <p class="plead">次日的报价，只用前一天截止时间之前已知的数值来决定。要决定的是：每30分钟的待命种类 p*（(5)）、报价价格 β（(3)）、在批发市场充电的时段 C 和放电的时段 D（(7)）、以及一天的安排 φ（(8)）。预估采用最简单的做法（前7天的平均、以及前一天的批发价格）。只要替换预估的部分，其他公式可以照样使用。</p>
@@ -514,39 +561,83 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <div class="eq"><div class="mw ml"><div class="grp"><math display="block" class="l1"><mrow><mrow><msub><mi>G</mi><mi>d</mi></msub><mo>=</mo><msub><mi>φ</mi><mi>d</mi></msub><mrow><mo>[</mo><mn>0.5</mn><mrow><mo>(</mo><mi>η</mi><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∈</mo><msub><mi>D</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><msub><mi>λ</mi><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∈</mo><msub><mi>C</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><msub><mi>λ</mi><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>)</mo></mrow><mo>+</mo><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∉</mo><msub><mi>C</mi><mrow><mi>d</mi></mrow></msub><mo>∪</mo><msub><mi>D</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><msub><mi>r</mi><mrow><msub><msup><mi>p</mi><mo>∗</mo></msup><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><mi>ν</mi><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∈</mo><msub><mi>C</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><msub><mi>r</mi><mrow><msub><msup><mi>p</mi><mo>∗</mo></msup><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>]</mo></mrow></mrow></mrow></math><math display="block" class="l2"><mrow><mrow><mo>+</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>φ</mi><mi>d</mi></msub><mo>)</mo></mrow><munderover><mo>∑</mo><mrow><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></mrow><mrow><mn>47</mn></mrow></munderover><msub><mi>r</mi><mrow><msub><msup><mi>p</mi><mo>∗</mo></msup><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></mrow></math></div></div><span class="no">(13)</span></div>
 <p class="say">当天的收益按实际价格计算。在充电的时段，也叠加出售所选的待命（ν=1）。放电的时段不叠加。</p>
 <h4>8. 每月的收益</h4>
-<div class="eq"><div class="mw"><math display="block"><mrow><mi>M</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow></mrow><mrow><mi>N</mi></mrow></munderover><msub><mi>G</mi><mi>d</mi></msub><mo>−</mo><mn>0.386</mn><mo>·</mo><mi>N</mi><mo>·</mo><mover accent="true"><mi>λ</mi><mo stretchy="false">¯</mo></mover><mo>,</mo><mspace width="0.8em"/><mover accent="true"><mi>λ</mi><mo stretchy="false">¯</mo></mover><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mn>48</mn><mi>N</mi></mrow></mrow></mfrac><munder><mo>∑</mo><mrow><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></mrow></munder><msub><mi>λ</mi><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></math></div><span class="no">(14)</span></div>
+<div class="eq"><div class="mw"><math display="block"><mrow><mi>M</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow></mrow><mrow><mi>N</mi></mrow></munderover><msub><mi>G</mi><mi>d</mi></msub><mo>−</mo><mn>0.386</mn><mo>·</mo><mi>N</mi><mo>·</mo><mover accent="true"><mi>λ</mi><mo stretchy="false">‾</mo></mover><mo>,</mo><mspace width="0.8em"/><mover accent="true"><mi>λ</mi><mo stretchy="false">‾</mo></mover><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mn>48</mn><mi>N</mi></mrow></mrow></mfrac><munder><mo>∑</mo><mrow><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></mrow></munder><msub><mi>λ</mi><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></math></div><span class="no">(14)</span></div>
 <p class="say">把一个月的日子加起来，每天减去 0.386kWh/kW 的电力（取自以一次调频运行的储能电站的实绩），作为电池内部损耗和冷却装置等的用电，按该分区当月批发平均价格买入计算。使用批发市场的日子也同样减去。</p>
+<div class="part">C. 扣除费用，计算到手金额</div>
+<p class="plead">从 B 的数字中扣除输电费用（托送费）・可再生能源附加费・交易所手续费・停运天数的部分・每月固定费用，再加上容量市场的金额，计算到手金额。加入费用后预估的金额也会变化，所以先按 A 的方法重新决定报价，再计算。</p>
+<h4>9. 费用和手续费的单价</h4>
+<div class="eq"><div class="mw"><math display="block"><mrow><mi>κ</mi><mo>=</mo><mfrac><mrow><mrow><mi>ℓ</mi><mrow><mo>(</mo><mi>e</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow></mrow></mrow><mrow><mi>τ</mi></mrow></mfrac><mo>+</mo><msub><mi>f</mi><mi mathvariant="normal">J</mi></msub><mo>,</mo><mspace width="0.8em"/><mi>ℓ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>η</mi><mo>=</mo><mn>0.15</mn></mrow></math></div><span class="no">(15)</span></div>
+<p class="say">每充电1kWh，把托送电量费 e 和可再生能源附加费 y 中在充放电时损失的部分（损失率 ℓ・储能电池的特例），以及 JEPX 的买入手续费 f<sub>J</sub>，加在批发价格上。用 τ＝1.1 扣除消费税。2026年11月的九州，κ＝0.950日元/kWh。</p>
+<div class="eq"><div class="mw"><math display="block"><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mrow><mi>ℓ</mi><mi>h</mi><mo>+</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>ℓ</mi><mo>)</mo></mrow><mi>γ</mi></mrow></mrow><mrow><mi>τ</mi></mrow></mfrac></mrow></math></div><span class="no">(16)</span></div>
+<p class="say">托送基本费 h 对合同 2,000kW 中损失率的部分（300kW）收取，发电侧收费 γ 对送出的 1,700kW 收取。再除以1座的 2,000kW，得到每 1kW 的月金额（2026年11月的九州为 177日元/kW）。</p>
+<h4>10. 加入费用重新计算</h4>
+<div class="eq"><div class="mw ml"><div class="grp"><math display="block" class="l1"><mrow><mrow><msubsup><mi>r</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow><mo>′</mo></msubsup><mo>=</mo><mrow><mi>𝟙</mi><mrow><mo>[</mo><msub><mi>𝒥</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>≠</mo><mi mathvariant="normal">∅</mi><mspace width="0.4em"/><mo>∧</mo><mspace width="0.4em"/><msub><mi>W</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>&gt;</mo><mn>0</mn><mspace width="0.4em"/><mo>∧</mo><mspace width="0.4em"/><mrow><mo>(</mo><msub><mi>S</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn><mspace width="0.4em"/><mo>∨</mo><mspace width="0.4em"/><mrow><mi>max</mi><mo>(</mo><msub><mover accent="true"><mi>π</mi><mo stretchy="false">ˆ</mo></mover><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>π</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>)</mo></mrow><mo>≥</mo><msub><mi>β</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>)</mo></mrow><mo>]</mo></mrow></mrow></mrow></mrow></math><math display="block" class="l2"><mrow><mrow><mo>·</mo><mrow><mi>max</mi><mo>(</mo><msub><mi>β</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>f</mi><mi mathvariant="normal">E</mi></msub><mo>,</mo><mn>0</mn><mo>)</mo></mrow><mo>·</mo><msub><mi>q</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mspace width="0.8em"/><msub><mi>B</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow></mrow></math><math display="block" class="l2"><mrow><mrow><msubsup><mi>r</mi><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow><mo>′</mo></msubsup><mo>=</mo><mrow><mi>max</mi><mo>(</mo><mrow><mi>min</mi><mo>(</mo><mfrac><mrow><mrow><mrow><munder><mo>∑</mo><mrow><mrow><mi>a′</mi><mo>∈</mo><mi>g</mi></mrow></mrow></munder></mrow><msub><mi>π</mi><mrow><mi>a′</mi></mrow></msub><msub><mi>W</mi><mrow><mi>a′</mi></mrow></msub></mrow></mrow><mrow><mrow><mrow><munder><mo>∑</mo><mrow><mrow><mi>a′</mi><mo>∈</mo><mi>g</mi></mrow></mrow></munder></mrow><msub><mi>W</mi><mrow><mi>a′</mi></mrow></msub></mrow></mrow></mfrac><mo>,</mo><msub><mi>Π</mi><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>d</mi></mrow></msub><mo>)</mo></mrow><mo>−</mo><msub><mi>f</mi><mi mathvariant="normal">E</mi></msub><mo>,</mo><mn>0</mn><mo>)</mo></mrow><mo>,</mo><mspace width="0.8em"/><msub><mi>B</mi><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.4em"/><msub><mi>R</mi><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>≥</mo><mi>U</mi><mo>,</mo><mspace width="0.4em"/><msup><mi>W</mi><mi>g</mi></msup><mo>≥</mo><msup><mi>B</mi><mi>g</mi></msup><mo>,</mo><mspace width="0.4em"/><msup><mi>W</mi><mi>g</mi></msup><mo>&gt;</mo><mn>0</mn></mrow></mrow></math></div></div><span class="no">(17)</span></div>
+<p class="say">从待命收到的金额中扣除 EPRX 的手续费 f<sub>E</sub>（不低于0）。报价价格和是否被买入的判定，与 (3)(9)(11)(12) 相同。</p>
+<div class="eq"><div class="mw ml"><div class="grp"><math display="block" class="l1"><mrow><mrow><msubsup><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow><mo>′</mo></msubsup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>|</mo><msub><mi>𝒦</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>|</mo></mrow></mrow></mfrac><munder><mo>∑</mo><mrow><mrow><mi>k</mi><mo>∈</mo><msub><mi>𝒦</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub></mrow></mrow></munder><msubsup><mi>r</mi><mrow><mi>p</mi><mo>,</mo><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow><mo>,</mo><mi>t</mi></mrow><mo>′</mo></msubsup></mrow></mrow></math><math display="block" class="l1"><mrow><mrow><msubsup><mover accent="true"><mi>V</mi><mo stretchy="false">ˆ</mo></mover><mrow><mi>d</mi></mrow><mo>′</mo></msubsup><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mn>0.5</mn><mrow><mo>(</mo><mi>η</mi><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∈</mo><msub><mi>D</mi><mrow><mi>d</mi></mrow></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow></mrow></munder><mrow><mo>(</mo><msub><mover accent="true"><mi>λ</mi><mo stretchy="false">ˆ</mo></mover><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>f</mi><mi mathvariant="normal">J</mi></msub><mo>)</mo></mrow><mo>−</mo><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∈</mo><msub><mi>C</mi><mrow><mi>d</mi></mrow></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow></mrow></munder><mrow><mo>(</mo><msub><mover accent="true"><mi>λ</mi><mo stretchy="false">ˆ</mo></mover><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><mi>κ</mi><mo>)</mo></mrow><mo>)</mo></mrow></mrow></mrow></math></div></div><span class="no">(18)</span></div>
+<p class="say">预估也用扣除手续费后的金额 <math><msup><mi>r</mi><mo>′</mo></msup></math>，按与 (1) 相同的方法计算。批发差价收益的预估，在充电时加上 κ，在卖出价格中扣除 f<sub>J</sub>。充电和放电的时段 C・D 以及分界时刻 s* 与 (6)(7) 相同（8个时段都加减同样的金额，排列不变）。待命种类 <math><msup><mi>p</mi><mrow><mo>∗</mo><mo>′</mo></mrow></msup></math> 和一天的安排 <math><msup><mi>φ</mi><mo>′</mo></msup></math>，把 (4)(5)(8) 中的 <math><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover></math>・<math><mover accent="true"><mi>V</mi><mo stretchy="false">ˆ</mo></mover></math> 换成 <math><msup><mover accent="true"><mi>r</mi><mo stretchy="false">ˆ</mo></mover><mo>′</mo></msup></math>・<math><msup><mover accent="true"><mi>V</mi><mo stretchy="false">ˆ</mo></mover><mo>′</mo></msup></math> 重新选择。</p>
+<div class="eq"><div class="mw ml"><div class="grp"><math display="block" class="l1"><mrow><mrow><msubsup><mi>G</mi><mrow><mi>d</mi></mrow><mo>′</mo></msubsup><mo>=</mo><msubsup><mi>φ</mi><mrow><mi>d</mi></mrow><mo>′</mo></msubsup><mrow><mo>[</mo><mn>0.5</mn><mrow><mo>(</mo><mi>η</mi><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∈</mo><msub><mi>D</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><mrow><mo>(</mo><msub><mi>λ</mi><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>f</mi><mi mathvariant="normal">J</mi></msub><mo>)</mo></mrow><mo>−</mo><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∈</mo><msub><mi>C</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><mrow><mo>(</mo><msub><mi>λ</mi><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><mi>κ</mi><mo>)</mo></mrow><mo>)</mo></mrow><mo>+</mo><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∉</mo><msub><mi>C</mi><mrow><mi>d</mi></mrow></msub><mo>∪</mo><msub><mi>D</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><msubsup><mi>r</mi><mrow><msub><msup><mi>p</mi><mrow><mo>∗</mo><mo>′</mo></mrow></msup><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow><mo>′</mo></msubsup><mo>+</mo><mi>ν</mi><munder><mo>∑</mo><mrow><mrow><mi>t</mi><mo>∈</mo><msub><mi>C</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></munder><msubsup><mi>r</mi><mrow><msub><msup><mi>p</mi><mrow><mo>∗</mo><mo>′</mo></mrow></msup><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow><mo>′</mo></msubsup><mo>]</mo></mrow></mrow></mrow></math><math display="block" class="l2"><mrow><mrow><mo>+</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msubsup><mi>φ</mi><mrow><mi>d</mi></mrow><mo>′</mo></msubsup><mo>)</mo></mrow><munderover><mo>∑</mo><mrow><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></mrow><mrow><mn>47</mn></mrow></munderover><msubsup><mi>r</mi><mrow><msub><msup><mi>p</mi><mrow><mo>∗</mo><mo>′</mo></mrow></msup><mrow><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow><mo>′</mo></msubsup></mrow></mrow></math></div></div><span class="no">(19)</span></div>
+<p class="say">当天的收益，在实际价格上加入费用和手续费来计算。形式与 (13) 相同。一边充电一边出售待命的时段（ν=1），也要支付充电费用 κ。</p>
+<h4>11. 每月的到手金额</h4>
+<div class="eq"><div class="mw ml"><div class="grp"><math display="block" class="l1"><mrow><mrow><msup><mi>M</mi><mo>′</mo></msup><mo>=</mo><mi>α</mi><munderover><mo>∑</mo><mrow><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow></mrow><mrow><mi>N</mi></mrow></munderover><msubsup><mi>G</mi><mrow><mi>d</mi></mrow><mo>′</mo></msubsup><mo>−</mo><mi>F</mi><mo>−</mo><mn>0.386</mn><mo>·</mo><mi>N</mi><mo>·</mo><mrow><mo>(</mo><mover accent="true"><mi>λ</mi><mo stretchy="false">‾</mo></mover><mo>+</mo><msub><mi>f</mi><mi mathvariant="normal">J</mi></msub><mo>+</mo><mfrac><mrow><mrow><mi>e</mi><mo>+</mo><mi>y</mi></mrow></mrow><mrow><mi>τ</mi></mrow></mfrac><mo>)</mo></mrow></mrow></mrow></math></div></div><span class="no">(20)</span></div>
+<p class="say">把一个月的日子加起来，为停运天数乘以运行率 α，再扣除每月固定费用 F，以及为运行一次调频而买入的电力（与 (14) 相同，每天 0.386kWh/kW）。买入的电力按全量收取 JEPX 手续费・托送电量费・可再生能源附加费（买来的电在电池内部损耗，不会回来，所以不乘损失率）。</p>
+<div class="eq"><div class="mw"><math display="block"><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><mrow><mi>P</mi><mo>·</mo><mi>χ</mi></mrow></mrow><mrow><mn>12</mn></mrow></mfrac><mo>,</mo><mspace width="0.8em"/><mi>P</mi><mo>=</mo><mn>10,361</mn></mrow></math></div><span class="no">(21)</span></div>
+<p class="say">容量市场的金额，是2027年度追加拍卖的成交价格 P，乘以4小时储能电站的调整系数 χ（预期容量÷2,000kW・九州为 1,599kW÷2,000kW），再除以12得到的月金额。这是中标时的金额，每月相同。</p>
+<div class="eq"><div class="mw ml"><div class="grp"><math display="block" class="l1"><mrow><mrow><msub><mi>Y</mi><mrow><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mrow><mrow><mn>2,000</mn><mrow><mo>(</mo><msup><mi>M</mi><mo>′</mo></msup><mo>+</mo><mi>Q</mi><mo>)</mo></mrow></mrow></mrow><mrow><msup><mn>10</mn><mn>4</mn></msup></mrow></mfrac></mrow></mrow></math><math display="block" class="l1"><mrow><mrow><msub><mi>X</mi><mrow><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mrow><mrow><mn>2,000</mn><mrow><mo>(</mo><mi>M</mi><mo>+</mo><mi>Q</mi><mo>)</mo></mrow></mrow></mrow><mrow><msup><mn>10</mn><mn>4</mn></msup></mrow></mfrac></mrow></mrow></math></div></div><span class="no">(22)</span></div>
+<p class="say">把每 1kW 的金额乘以 2,000 得到2MW 的1座，换算成万日元。Y 是到手金额，X 是销售额（扣除费用前）。专栏的数字，把市场部分和容量市场部分分别四舍五入到万日元后相加。2026年11月的九州，X＝1,531万日元・Y＝1,372万日元。</p>
+<div class="eq"><div class="mw"><math display="block"><mrow><msub><mi>Δ</mi><mi>y</mi></msub><mo>=</mo><mi>α</mi><mo>·</mo><mn>0.5</mn><mo>·</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>ℓ</mi><mo>)</mo></mrow><mo>·</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mi>τ</mi></mrow></mfrac><mo>·</mo><munderover><mo>∑</mo><mrow><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow></mrow><mrow><mi>N</mi></mrow></munderover><msubsup><mi>φ</mi><mrow><mi>d</mi></mrow><mo>′</mo></msubsup><mrow><mo>|</mo><msub><mi>C</mi><mrow><mi>d</mi></mrow></msub><mo>|</mo></mrow></mrow></math></div><span class="no">(23)</span></div>
+<p class="say">这是附加费对全部充电量收取时多出的金额。不从到手金额中扣除，而作为下行的参考另行列出（2026年11月的九州，每 1kW 每月 230.8日元，2MW 约46万日元）。</p>
+<div class="part">D. 收回成本的年数</div>
+<p class="plead">把 C 的到手金额和 B 的销售额，用所采用月份的数值换算成一年，再用购买价格去除。</p>
+<h4>12. 收回成本的年数</h4>
+<div class="eq"><div class="mw ml"><div class="grp"><math display="block" class="l1"><mrow><mrow><msup><mi>Z</mi><mo>−</mo></msup><mo>=</mo><mn>12</mn><msub><mi>Y</mi><mrow><msup><mi>m</mi><mo>−</mo></msup></mrow></msub><mo>−</mo><mn>12</mn><mi>ρ</mi><msub><mi>X</mi><mrow><msup><mi>m</mi><mo>−</mo></msup></mrow></msub><mo>,</mo><mspace width="0.8em"/><msup><mi>m</mi><mo>−</mo></msup><mo>=</mo><munder><mi>arg min</mi><mrow><mrow><mi>m</mi><mo>∈</mo><mi>ℳ</mi></mrow></mrow></munder><mspace width="0.4em"/><msub><mi>Y</mi><mrow><mi>m</mi></mrow></msub></mrow></mrow></math><math display="block" class="l1"><mrow><mrow><msup><mi>Z</mi><mn>0</mn></msup><mo>=</mo><mn>12</mn><mover accent="true"><mi>Y</mi><mo stretchy="false">‾</mo></mover><mo>−</mo><mn>12</mn><mi>ρ</mi><mover accent="true"><mi>X</mi><mo stretchy="false">‾</mo></mover><mo>,</mo><mspace width="0.8em"/><mover accent="true"><mi>Y</mi><mo stretchy="false">‾</mo></mover><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>|</mo><mi>ℳ</mi><mo>|</mo></mrow></mrow></mfrac><munder><mo>∑</mo><mrow><mrow><mi>m</mi><mo>∈</mo><mi>ℳ</mi></mrow></mrow></munder><msub><mi>Y</mi><mrow><mi>m</mi></mrow></msub><mo>,</mo><mspace width="0.4em"/><mover accent="true"><mi>X</mi><mo stretchy="false">‾</mo></mover><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mo>|</mo><mi>ℳ</mi><mo>|</mo></mrow></mrow></mfrac><munder><mo>∑</mo><mrow><mrow><mi>m</mi><mo>∈</mo><mi>ℳ</mi></mrow></mrow></munder><msub><mi>X</mi><mrow><mi>m</mi></mrow></msub></mrow></mrow></math><math display="block" class="l1"><mrow><mrow><msup><mi>Z</mi><mo>+</mo></msup><mo>=</mo><mn>12</mn><msub><mi>Y</mi><mrow><msup><mi>m</mi><mo>+</mo></msup></mrow></msub><mo>−</mo><mn>12</mn><mi>ρ</mi><msub><mi>X</mi><mrow><msup><mi>m</mi><mo>+</mo></msup></mrow></msub><mo>,</mo><mspace width="0.8em"/><msup><mi>m</mi><mo>+</mo></msup><mo>=</mo><munder><mi>arg max</mi><mrow><mrow><mi>m</mi><mo>∈</mo><mi>ℳ</mi></mrow></mrow></munder><mspace width="0.4em"/><msub><mi>Y</mi><mrow><mi>m</mi></mrow></msub></mrow></mrow></math></div></div><span class="no">(24)</span></div>
+<p class="say">在所采用月份的组合 ℳ（从最近3个月・仅2026年11月・2026年4〜11月中选择）中，把到手金额最少的月份持续一年作为低值，平均持续一年作为普通，最多的月份持续一年作为高值，计算每年留下的金额。费用比例 ρ 中，按占销售额的比例填入聚合商的手续费・维护・保险等。</p>
+<div class="eq"><div class="mw"><math display="block"><mrow><msup><mi>T</mi><mi>j</mi></msup><mo>=</mo><mrow><mo stretchy="true">{</mo><mtable columnspacing="0.2em" rowspacing="0.4em"><mtr><mtd columnalign="left"><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>I</mi></mrow><mrow><msup><mi>Z</mi><mi>j</mi></msup></mrow></mfrac></mstyle></mrow></mtd><mtd columnalign="left"><mrow><mo rspace="0.6em">,</mo><mrow><msup><mi>Z</mi><mi>j</mi></msup><mo>&gt;</mo><mn>0</mn></mrow></mrow></mtd></mtr><mtr><mtd columnalign="left"><mrow><mi mathvariant="normal">∞</mi></mrow></mtd><mtd columnalign="left"><mrow><mo rspace="0.6em">,</mo><mrow><msup><mi>Z</mi><mi>j</mi></msup><mo>≤</mo><mn>0</mn></mrow></mrow></mtd></mtr></mtable></mrow><mo>,</mo><mspace width="0.8em"/><mi>j</mi><mo>∈</mo><mrow><mo>{</mo><mo>−</mo><mo>,</mo><mn>0</mn><mo>,</mo><mo>+</mo><mo>}</mo></mrow></mrow></math></div><span class="no">(25)</span></div>
+<p class="say">用购买价格 I（万日元）除以每年留下的金额。每年留下的金额为0以下时，收不回成本。不包括借款利息・税・折旧・电池劣化・土地费用。九州按 4亿日元・费用10%・最近3个月计算，普通为 3.0年（高值 2.6年〜低值 4.0年）。</p>
 </div></figure>
+</div>
+<div class="article-body">
+<!-- c56-body:begin -->
 <!-- scix-mid-cta:begin -->
 <aside class="scix-midcta" data-scix-midcta data-side="buy"><p>已取得接入系统研究答复的项目，在蓄电所市场销售。项目名称、所在县市、规模、电力手续阶段与照片，无需注册即可查看；价格与资料在免费注册后查看。</p><a class="scix-midcta-btn" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="mid" data-cta-target="market">在蓄电所市场查看在售项目（英文页面） →</a></aside>
 <!-- scix-mid-cta:end -->
-<h2 id="s1">步骤</h2>
-<ol><li><strong>待命的预期</strong>: 每30分钟，把前7天“按同样的报价会入账的金额”取平均，作为明天的预期。</li><li><strong>报价的价格</strong>: 取前7天里，同一个30分钟被买入的价格的平均。如果当天被买入的最高价格，不低于自己报价的价格，就视为被买入。收到的金额，是自己报价的价格（该分区被买入的量不足1座时，只按被买入的量）。</li><li><strong>待命的种类</strong>: 出售给复合商品和其他商品时，每30分钟，在一次调频以外找出预期最高的待命。只有当它的预期比一次调频的预期高出2成以上时，才换成它。否则仍用一次调频。</li><li><strong>买卖电力</strong>: 看前一天的电价，在便宜的4个小时充电，在之后价格高的4个小时卖出。把“买卖电力，其余的时间卖待命的一天”和“整天卖待命的一天”，按预期来比，选多的那一种。</li><li><strong>充电时也卖待命</strong>: 充电的时间里，也出售待命。</li><li><strong>计算收益</strong>: 按当天实际成交的价格，计算收益。让电池待命所需的电费，要扣除。</li></ol>
-<p>每30分钟做了什么，可以在 <a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的图5下方的“普通的一天”里，按9个分区并排来看。</p>
+<h2 id="s1">使用的公布数据</h2>
+<ul><li><strong>待命的价格和被买入的量</strong>: 电力供需调整力交易所的交易结果（速报值）・2025年4月〜2026年11月。</li><li><strong>电价</strong>: 日本批发电力交易所现货市场的交易结果・2025年4月〜2026年11月。</li><li><strong>容量市场</strong>: 电力广域运营推进机关面向2027年度的追加拍卖的结果（每1kW・1年10,361日元）。</li><li><strong>费用</strong>: 各输配电公司的输电费用表（2026年11月1日修订）和资源能源厅的可再生能源附加费单价。2026年9・10月按修订前的费用计算。</li><li><strong>停机日</strong>: 根据正在运转的储能电站的每日记录，设定1个月中有94%的天数能运转（运行率94%）。</li></ul>
 <!-- scix-related-block:begin -->
 <!-- scix-guide: glossary -->
 <aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
   <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
 </aside>
 <!-- scix-related-block:end -->
-<h2 id="s2">1天的例子: 关西2026年11月的普通的一天</h2>
-<p>用这些步骤，来跟着看 <a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的图5里，关西2026年11月的“普通的一天”。</p>
-<ul><li><strong>前一天已知的数字</strong>: 到前一天为止的7天里，每30分钟被买入的待命价格，和前一天批发电力市场的价格。明天批发电力市场的价格，预期和前一天相同。</li><li><strong>前一天决定的事</strong>: 9点半〜13点半充电，17点〜18点半和19点半〜22点放电。其他时间出售一次调频的待命，只有13点的时段换成三次调频②。“买卖电力，其余的时间卖待命的一天”的预期，比“整天卖待命的一天”多，所以选了买卖电力的形式。</li><li><strong>当天发生的事</strong>: 8点的时段，一次调频的待命被买入，收到16,771日元（每1kW 约8.4日元）。8点半的时段是0日元（没被买入，或者没有报价的时段）。17点的时段，在批发电力市场卖电得到37,247日元。</li><li><strong>把1天加起来</strong>: 一次调频的待命约17.4万日元，一边充电一边出售的待命约12.6万日元，批发电力市场买卖的差额约12.3万日元，让电池待命的电费约2.1万日元的负数，合计约40.3万日元（扣除费用之前）。</li></ul>
-<p>同一个11月九州的“普通的一天”，选了“整天卖待命的一天”，既没有充电也没有放电。0点〜8点半左右和20点半〜24点出售二次调频②，8点半〜20点半左右主要出售复合商品的待命，那一天的收益约45.4万日元。</p>
-<h2 id="s3">图9的 A 和 B</h2>
-<p>图9的数学公式，分成2部分。</p>
-<ul><li><strong>A（前一天决定次日报价的公式）</strong>: 只用前一天截止时间之前已知的数字，决定每30分钟的待命种类、报价的价格、充电和放电的时间、1天的形式。</li><li><strong>B（事后按当天成交的价格来计算的公式）</strong>: 按当天成交的价格，计算 A 决定的报价有没有被买入，以及收到多少钱。</li></ul>
-<p><a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的销售额，是假设每天按 A 报价，再用 B 计算出来的金额。A 的预期落空的话，B 算出的金额就会变小。只要替换预期的做法（A 的第1部分），其他公式都可以原样使用。</p>
-<h2 id="s4">这个计算里没有包含的事</h2>
-<ul><li><strong>待命期间接到指令、实际放电时的结算</strong>: 与待命的金额分开，作为电费另行结算（见<a class="c56x" target="_top" href="/zh-column-bess-earnings-markets">附录</a>）。本公司的数字，是只出售待命、没有放电的情形。</li><li><strong>储能电池的劣化</strong>: 反复充电和放电，电池会一点点损耗。这部分没有扣除。</li><li><strong>聚合商的手续费</strong>: 每家公司的定法不同，所以没有扣除。</li><li><strong>税・保险・土地费用</strong>: 没有扣除。</li></ul>
-<p>输电费用・可再生能源附加费・交易所手续费・停机的日子，是在这个计算之后，在 <a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的“手里留下的金额”里扣除的。</p>
-<h2 id="s5">还能再增长的地方</h2>
-<p>步骤是看前一天的电价，来决定充电和放电的时间。节假日的次日，前一天和当天的用电方式不同，所以会出现偏差。不只看前一天的电价，也用上上周的同一个星期几・去年的同一天・是不是休息日来预测，在本公司试算的2026年11月，一次调频和批发电力市场的收益，9个分区合计增长了7%。</p>
+<h2 id="s2">扣除的部分</h2>
+<ul><li><strong>输电费用</strong>: 为使用电线而付给输配电公司的费用：每月的基本费用和发电侧费用，加上充电电量中损失部分、以及待命期间购买的电力所产生的部分。</li><li><strong>可再生能源附加费</strong>: 买电时额外支付的钱；对储能电池来说，只对充电电量中损失的部分和待命期间购买的电力收取。</li><li><strong>交易所手续费</strong>: 每次买卖时收取的手续费。</li><li><strong>停机日</strong>: 因检修或故障停机的日子的收益。</li></ul>
+<p>九州的2026年11月，合计每月扣除约159万日元，留在手里的是每月1,372万日元。</p>
+<h2 id="s3">没有包含的部分</h2>
+<p>聚合商的手续费・维护・保险・土地租金・税・借款利息・电池的劣化，以及待命期间接到指令放电时的结算，都没有包含。容量市场是在每个月都加上中标时同样的金额，如果没有中标，就会少这部分（每月113万〜147万日元）。</p>
+<h2 id="s4">按4小时＝8MWh 计算</h2>
+<p>数字按功率2MW・容量8MWh（4小时）的电池1座计算。设定放电时能取回充电电量的85%，1天最多放出1整块电池的电量。2小时的电池，买卖电力的部分容易变小，这部分的数字没有给出。</p>
+<h2 id="s5">示例数值的意义</h2>
+<ul><li><strong>4亿日元・费用为销售额的10%</strong>（<a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a>）: 示例的数值，不是本公司经手的储能电站的价格。费用比例里放入聚合商手续费・维护・保险等。</li><li><strong>最近3个月持续的情形</strong>（<a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a>）: 假设2026年9〜11月的到手金额持续的计算，不是对将来的承诺。</li><li><strong>平均收益</strong>（<a class="c56x" target="_top" href="/zh-column-bess-earnings-actuals">56-3</a>）: 只用前一天为止已知的价格决定运行方式、只参加一次调频和批发电力市场时本公司的计算，是检验聚合商实绩的尺子。</li><li><strong>聚合商的实绩</strong>（<a class="c56x" target="_top" href="/zh-column-bess-earnings-actuals">56-3</a>）: 为了不让人知道来源，在±5%的范围内做了偏移的数字。</li></ul>
+<p class="c56next">下一章，是<a class="c56x" target="_top" href="/zh-column-bess-earnings-markets">附录</a>。储能电池赚钱的3个市场，是怎样运作的呢？</p>
 <h2 id="numbers">数字的计算方法</h2>
-<ul class="c56notes"><li>数字是输出2MW・容量8MWh 的储能电池1座，1个月的金额（不含税）。“销售额”，是全部市场（一次调频・二次调频②・三次调频①・三次调频②・复合商品・批发电力市场）的收益，加上在容量市场中标的金额之后的合计（扣除费用之前）。“手里留下的金额”，是从销售额中扣除输电费用・可再生能源附加费・交易所手续费・停机的日子之后的金额。聚合商的手续费没有扣除。<a class="c56x" target="_top" href="/zh-column-bess-earnings-areas">56-1</a> 的按月对比，每个月都加上了同样的容量市场金额。<a class="c56x" target="_top" href="/zh-column-bess-earnings-sources">56-3</a> 的构成比例，是含容量市场的销售额的比例。设定充电电量的85%，能在放电时取回。1天放电，最多放1整个电池的量。</li><li><a class="c56x" target="_top" href="/zh-column-bess-earnings-actuals">56-2</a> 的“一次＋批发”，是只出售给一次调频和批发电力市场的情形，“一次＋复合＋批发”，是再加上复合商品的情形，都是本公司的计算，是扣除费用之前、不含容量市场的金额。</li><li>辅助服务市场的价格，是电力供需调整力交易所的交易结果（速报值）；电价是日本批发电力交易所现货市场的价格，由本公司汇总。</li><li>一次调频，按储能电池专用名额（正式名称为“离线名额”）计算。出售待命的时间里，以电池里留有30分钟的电量为前提（这是本公司计算的前提，并非市场的规定）。</li><li>夏季和冬季工作日、用电量最大时间的前后，按不充电的方式计算（为了避开用于容量市场费用分摊的时间）。</li><li>前7天没有被买入报价的时间，视为没有报价。</li><li>为让电池待着所需的电量（1天约770kWh），设定按批发电力市场的价格购买，从所有数字中都扣除了。</li><li>容量市场的金额，是用2027年度的追加拍卖的价格（每1kW・每年10,361日元），乘以4小时量的储能电池的调整系数，再按月平分得到的。</li></ul>
+<ul class="c56notes"><li>数字是功率2MW・容量8MWh（4小时）的储能电站1座1个月的金额，不含税，为本公司的计算。</li><li>“销售额”是全部市场的收益与在容量市场中标时金额的合计（扣除费用之前），“到手金额”是从销售额中扣除输电费用・可再生能源附加费・交易所手续费・停机日部分之后的金额。扣除的部分和没有包含的部分，集中写在 56-6。</li></ul>
 <h2 id="sources">出处</h2>
-<ul class="source-list"><li>電力需給調整力取引所（电力供需调整力交易所，EPRX）“交易结果”（速报值）2025年4月〜2026年11月</li><li>日本卸電力取引所（日本批发电力交易所，JEPX）“现货市场 交易结果”2025年4月〜2026年11月</li><li>電力広域的運営推進機関（电力广域运营推进机关）“容量市场 追加拍卖（对象实际供需年度：2027年度）约定结果”2026年8月6日</li><li>各送配電会社（各输配电公司）“托送供给等条款”费率表（2026年11月1日修订）</li><li>資源エネルギー庁（资源能源厅）“可再生能源发电促进附加费单价”2026年度</li><li>電力・ガス取引監視等委員会（电力・燃气交易监视等委员会）“辅助服务市场指南”</li><li>電力・ガス取引監視等委員会（电力・燃气交易监视等委员会）制度检讨工作组“第二十三次中期总结”（三次调频②的募集量削减系数）</li><li>電力・ガス取引監視等委員会（电力・燃气交易监视等委员会）制度设计・监视专家会议 第23次（2026年8月28日）资料3・第24次（2026年9月29日）资料4・第25次（2026年10月30日）资料4・第26次（2026年11月30日）资料5・资料6（包括资料4〜6中引用的资源能源厅 分散型能源推进战略工作组和电力广域运营推进机关的资料）</li><li>電力需給調整力取引所（电力供需调整力交易所）“上限价格”“交易规程”“商品要件”“三次调频②的使用率等”，電力広域的運営推進機関（电力广域运营推进机关）“辅助服务市场检讨小委员会”资料</li></ul>
+<ul class="source-list"><li>電力需給調整力取引所（EPRX，电力供需调整力交易所）“交易结果”（速报值）2025年4月〜2026年11月</li><li>日本卸電力取引所（JEPX，日本批发电力交易所）“现货市场 交易结果”2025年4月〜2026年11月</li><li>電力広域的運営推進機関（电力广域运营推进机关）“容量市场 追加拍卖（对象实际供需年度：2027年度）成交结果”2026年8月6日</li><li>各送配電会社（各输配电公司）“托送供给等条款”费用表（2026年11月1日修订）</li><li>資源エネルギー庁（资源能源厅）“可再生能源发电促进附加费单价”2026年度</li><li>電力・ガス取引監視等委員会（电力・燃气交易监视等委员会）“供需调整市场指南”</li><li>電力・ガス取引監視等委員会（电力・燃气交易监视等委员会）制度设计・监视专门会议 第23次（2026年8月28日）资料3・第24次（2026年9月29日）资料4・第25次（2026年10月30日）资料4・第26次（2026年11月30日）资料5・资料6（包括资料4〜6中引用的资源能源厅分散型能源推进战略工作组和电力广域运营推进机关的资料）</li><li>電力需給調整力取引所（电力供需调整力交易所）“上限价格”“交易规程”“商品要件”，電力広域的運営推進機関（电力广域运营推进机关）“供需调整市场研讨小委员会”资料</li></ul>
+<nav class="c50series" data-c56 aria-label="COLUMN 56">
+<p class="lb">本系列由入口、6章和附录组成。在各章末尾的“自己选择月份和数字查看”中，可以改变月份或价格进行比较。</p>
+<ul class="c56list">
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings">入口　2MW 的储能电站，在哪里、能赚多少</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-areas">56-1　销售额多少，手里留下多少</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-sources">56-2　在哪些市场赚钱</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-3　聚合商会带来差别吗</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-bid-price">56-4　以后还能赚吗</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-build">56-5　在哪里、建什么样的储能电站</a></li>
+<li class="cur"><b class="c56cur">56-6　本公司的计算方法 ── 数学公式</b></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-markets">附录　储能电池赚钱的3个市场是怎样运作的</a></li>
+</ul>
+</nav>
 <!-- c56-body:end -->
+<a target="_top" href="/zh-knowledge" class="back-link c56back">← 返回洞见一览</a>
+<script>(function(){document.querySelectorAll('details.c56more').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){window.dispatchEvent(new Event('resize'));}});});})();</script>
 <!-- scix-cluster:begin -->
 <p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">本主题的全貌：<a target="_top" href="/zh-guide-revenue-cost" style="color:#1F2A48;font-weight:700">日本电网侧储能的收益与价格 →</a></p>
 <!-- scix-cluster:end -->
@@ -557,14 +648,15 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 </div>
 <!-- scix-series-foot:begin -->
 <nav class="c50series c50series-foot" style="margin-top:32px" data-c56 aria-label="COLUMN 56">
-<p class="lb">本系列由入口、5章和附录组成。2026年11月的全貌图在入口页，可移动月份比较的图在各章。</p>
+<p class="lb">本系列由入口、6章和附录组成。在各章末尾的“自己选择月份和数字查看”中，可以改变月份或价格进行比较。</p>
 <ul class="c56list">
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings">入口　2MW 的储能电站，在你的分区能卖多少钱、手里能留下多少钱</a></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-areas">56-1　在你的分区，销售额和手里留下的金额</a></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-2　用平均收益检验聚合商的实绩</a></li>
-<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-sources">56-3　靠哪种商品赚钱</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings">入口　2MW 的储能电站，在哪里、能赚多少</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-areas">56-1　销售额多少，手里留下多少</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-sources">56-2　在哪些市场赚钱</a></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-actuals">56-3　聚合商会带来差别吗</a></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-bid-price">56-4　以后还能赚吗</a></li>
-<li class="cur"><b class="c56cur">56-5　本公司的计算方法</b></li>
+<li><a class="c56s" target="_top" href="/zh-column-bess-earnings-build">56-5　在哪里、建什么样的储能电站</a></li>
+<li class="cur"><b class="c56cur">56-6　本公司的计算方法 ── 数学公式</b></li>
 <li><a class="c56s" target="_top" href="/zh-column-bess-earnings-markets">附录　储能电池赚钱的3个市场是怎样运作的</a></li>
 </ul>
 </nav>
