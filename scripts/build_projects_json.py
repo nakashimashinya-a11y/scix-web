@@ -116,7 +116,9 @@ PREF_TO_AREA = {
 OVERLAY_STR = ["status", "voltage", "gridOperator", "area", "connectionDate", "saleType",
                "depositStatus", "operationStartDate", "dealroom2Visible", "constructionCostStatus",
                # 連系済み（live）を決める材料。DR2 では上書き欄にだけある（D1 の案件の表に列は無い）。**公開はしない**（読むだけ）
-               "completionDate", "marketJoinDate"]
+               "completionDate", "marketJoinDate",
+               # 受電の日（完工したが連系待ちの印・DR2 の grid_stage.ts の connectWait）。**公開はしない**（読むだけ）
+               "receivedDate"]
 OVERLAY_NUM = ["mw", "capacity", "maxPower",
                "constructionMonths", "leadMonthsFromPayment", "leadMonthsFromApply"]
 
@@ -289,10 +291,40 @@ def grid_done(p):
     return complete, market
 
 
-def is_live(p):
+def connect_wait(p, today=None):
+    """完工したが、まだ系統につないでいない（連系待ち）か。DR2 の functions/_lib/grid_stage.ts の connectWait と同じ読み
+    （売主側が「受電済み＝完工」と言う案件。マーケットのカードは「完工・受電済み／連系は◯年◯月の予定」で運転中と出さない）:
+      完工の記録があって、需給調整市場の参加の記録も「運転開始済・稼働中・稼働実績・連系済」の言葉も無く、
+      ① receivedDate（受電の日・日付か「済」）がある → 連系待ち
+      ② receivedDate が無くても、運転開始予定の欄の頭の年月が今月より後で、完工の月より後 → 連系待ち
+    返り: True／False（予定の月は cod_info が運転開始予定の欄から読む）"""
+    op = _gs_str(p.get("operationStartDate"))
+    comp, join = _gs_str(p.get("completionDate")), _gs_str(p.get("marketJoinDate"))
+    if not (_GS_DAY.search(comp) or _GS_DONE_MARK.search(comp)):
+        return False
+    if _GS_DAY.search(join) or _GS_DONE_MARK.search(join) or _GS_RUNNING_HINT.search(op) or _GS_MARKET_HINT.search(op):
+        return False
+    rv = _gs_str(p.get("receivedDate"))
+    if _GS_DAY.search(rv) or "済" in rv:
+        return True
+    m = re.match(r"^\D{0,4}(20\d{2})\s*[-/年.]\s*(\d{1,2})", op)
+    if not m:
+        return False
+    plan = (int(m.group(1)), int(m.group(2)))
+    today = today or datetime.date.today()
+    c = _GS_DAY.search(comp)
+    comp_ym = (int(c.group(1)), int(c.group(2))) if c else None
+    return plan > (today.year, today.month) and (comp_ym is None or plan > comp_ym)
+
+
+def is_live(p, today=None):
     """連系済み・稼働中＝蓄電所マーケットの段が「完工」か「需給調整市場」まで進んだ案件（カードが「運転中」と出す案件と同じ）。
-    需給調整市場に参加していれば完工も済み（段の並びで前が済む）。販売ステータスからは読まない（公開するのは「販売中」だけ）。"""
-    return any(grid_done(p))
+    需給調整市場に参加していれば完工も済み（段の並びで前が済む）。販売ステータスからは読まない（公開するのは「販売中」だけ）。
+    完工したが連系待ち（connect_wait）の案件は、マーケットのカードが「運転中」と出さないので、ここも連系済みにしない。"""
+    complete, market = grid_done(p)
+    if market:
+        return True
+    return complete and not connect_wait(p, today)
 
 
 def lead_info(p):
@@ -327,7 +359,7 @@ def cod_info(p, today):
       - 年月が月数よりずっと先（＋12か月超）なら月数は付けない（入金時期が先という意味で、並べると矛盾して見える）
       - 運転開始予定欄に読めない文章があり、その中の年月が「今月＋月数」よりずっと先なら、短い月数だけを出さない
     """
-    if is_live(p):
+    if is_live(p, today):
         return None, None, None, True
     raw = str(p.get("operationStartDate") or "").strip()
     if raw.lower() == "null":
@@ -366,7 +398,7 @@ def derive_status(p, today):
     連系予定日が過去でも「実際に連系済み」とは限らない（計画日が後ろ倒しの可能性）ため、
     『連系済』は完工・需給調整市場の参加の記録がある案件だけ（is_live＝蓄電所マーケットの段と同じ決め方）にし、
     それ以外は負担金/接続検討の2段階に留める。"""
-    if is_live(p):
+    if is_live(p, today):
         return "連系済"
     dep = str(p.get("depositStatus") or "").strip()
     if dep in ("支払済", "入金済"):
@@ -527,6 +559,14 @@ def selftest():
         (c({"completionDate": "未定", "operationStartDate": "2027-10"}), ("2027-10", None, None, False)),
         # 売り方が完成渡しでも、完工の記録が無ければ連系済みにしない
         (c({"saleType": "完成渡し", "operationStartDate": "2027-10"}), ("2027-10", None, None, False)),
+        # 完工したが連系待ち（受電の日がある・DR2 の connectWait と同じ）は連系済みにしない。連系の予定の月は運転開始予定の欄から（支払済なら月数は出さない）
+        (c({"completionDate": "2026-09-10", "receivedDate": "2026-09-10", "operationStartDate": "2027-01-31", "constructionCostStatus": "支払済"}), ("2027-01", None, None, False)),
+        (c({"completionDate": "2026-09-10", "receivedDate": "済", "operationStartDate": "2026-09-10"}), (None, None, None, False)),
+        # 受電の印が無くても、完工の月より後で今月より後の運転開始の予定がある＝連系待ち
+        (c({"completionDate": "2026-09", "operationStartDate": "2027-03", "constructionCostStatus": "支払済"}), ("2027-03", None, None, False)),
+        # 受電の日があっても、需給調整市場に参加・運転開始予定の欄に連系済みとあれば連系済み
+        (c({"completionDate": "2026-09-10", "receivedDate": "2026-09-10", "marketJoinDate": "済"}), (None, None, None, True)),
+        (c({"completionDate": "2026-09-10", "receivedDate": "2026-09-10", "operationStartDate": "2027年1月 連系済み"}), (None, None, None, True)),
     ]
     bad = 0
     for src, want in cases:
@@ -545,6 +585,7 @@ def selftest():
     # 進み具合（status）と live は同じ決め方: 完工か需給調整市場の記録がある案件だけ「連系済」。販売ステータスからは読まない
     st_cases = [
         ({"completionDate": "2026-05-20"}, ("連系済", True)),
+        ({"completionDate": "2026-09-10", "receivedDate": "2026-09-10", "depositStatus": "支払済", "operationStartDate": "2027-01"}, ("負担金確定", False)),
         ({"marketJoinDate": "済", "depositStatus": "支払済"}, ("連系済", True)),
         ({"depositStatus": "支払済"}, ("負担金確定", False)),
         ({"status": "販売中", "operationStartDate": "2027-10"}, ("接続検討回答済", False)),
@@ -555,11 +596,11 @@ def selftest():
             bad += 1
             print(f"NG {src} → {(r['status'], r['live'])}（期待 {want}）", file=sys.stderr)
     # 連系済みを決める材料の欄が、D1 の上書き欄から読む一覧に入っていること（抜けると黙って連系済みが減る）。公開の欄には入れない
-    for f in ("completionDate", "marketJoinDate", "operationStartDate"):
+    for f in ("completionDate", "marketJoinDate", "operationStartDate", "receivedDate"):
         if f not in OVERLAY_STR or f in PUBLIC_KEYS:
             bad += 1
             print(f"NG 上書き欄の一覧: {f}", file=sys.stderr)
-    n = len(cases) + 1 + len(st_cases) + 3
+    n = len(cases) + 1 + len(st_cases) + 4
     print(f"selftest: {n - bad}/{n} OK", file=sys.stderr)
     return 1 if bad else 0
 
