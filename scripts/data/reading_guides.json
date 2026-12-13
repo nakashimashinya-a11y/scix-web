@@ -143,7 +143,7 @@
       "sections": [
         ["column-balancing-market", "column-eprx", "column-day-ahead"],
         ["column-area-data", "column-regional-revenue"],
-        ["column-bess-earnings", "column-bess-earnings-areas", "column-bess-earnings-sources", "column-bess-earnings-actuals", "column-bess-earnings-bid-price", "column-bess-earnings-build", "column-bess-earnings-skill", "column-bess-earnings-markets"],
+        ["column-bess-earnings", "column-bess-earnings-areas", "column-bess-earnings-day", "column-bess-earnings-sources", "column-bess-earnings-actuals", "column-bess-earnings-bid-price", "column-bess-earnings-build", "column-bess-earnings-skill", "column-bess-earnings-markets"],
         ["column-balancing-stats", "column-balancing-stats-quantity", "column-balancing-stats-bids", "column-balancing-stats-daily", "column-balancing-stats-areas", "column-balancing-stats-connections", "column-balancing-stats-abroad"],
         ["column-price-cap", "column-bidding-ceiling-market", "column-bidding-ceiling", "column-bidding-ceiling-law", "column-bidding-ceiling-calc", "column-bidding-ceiling-monitoring"],
         ["column-balancing-saturation", "column-balancing-saturation-volume", "column-balancing-saturation-supply", "column-balancing-saturation-floor"],
