@@ -332,7 +332,31 @@
     '  .scix-dd-col+.scix-dd-col{border-left:none;padding-left:0;margin-top:2px}',
     '  .scix-dd-head{padding:10px 12px 2px 28px;font-size:.66rem}',
     '  .scix-header-burger{display:block}',
-    '}'
+    '}',
+    '/* 2026-12-13: パソコンの上の帯を 52px→44px にし、中の部品（ロゴ・蓄電所マーケットの枠・札・登録・言語）も一回り小さくする（ノートの画面で帯が大きすぎた） */',
+    '@media(min-width:' + (BP + 1) + 'px){',
+    '  body{padding-top:44px!important}',
+    '  .scix-header{height:44px}',
+    '  .scix-header .scix-header-logo img{height:30px}',
+    '  .scix-header .scix-header-nav{--fs:14px}',
+    '  .scix-header .scix-mg{height:34px;padding:0 3px;border-radius:11px}',
+    '  .scix-header .scix-mg > .scix-nav-dd{height:28px}',
+    '  .scix-header .scix-mg .scix-nav-main{height:28px;font-size:14px;gap:5px;padding:0 7px 0 6px;border-radius:9px}',
+    '  .scix-header .scix-mg-name{font-size:13px;gap:6px;padding:0 9px 0 5px}',
+    '  .scix-header .scix-mg-name::after{height:20px;margin-top:-10px}',
+    '  .scix-header .scix-mg-mark{width:19px;height:19px}',
+    '  .scix-header .scix-mg .scix-ic{width:16px;height:16px}',
+    '  .scix-header .scix-mg .scix-nav-dd-menu{top:calc(100% + 8px)}',
+    '  .scix-header .scix-nav-sep{height:20px}',
+    '  .scix-header .scix-auth{gap:8px}',
+    '  .scix-header .scix-auth a.scix-login{padding:4px 9px;font-size:13px}',
+    '  .scix-header .scix-auth a.scix-login svg{width:16px;height:16px}',
+    '  .scix-header .scix-auth a.scix-mk{padding:6px 14px;font-size:13.5px;box-shadow:0 3px 10px rgba(194,86,10,.28)}',
+    '  .scix-header .scix-lang{padding:2px;border-width:1.5px;gap:2px}',
+    '  .scix-header .scix-lang a{padding:3px 6px}',
+    '  .scix-header-inner .scix-lang .scix-flag{width:21px;height:14px}',
+    '}',
+    '@media(min-width:' + (BP + 1) + 'px) and (max-width:1199px){.scix-header .scix-mg{height:32px}.scix-header .scix-mg-name{top:-6px;font-size:12px}.scix-header .scix-mg-mark{width:14px;height:14px}}'
   ].join('\n');
 
   // --------------- 1b. 下の帯（footer.scix-footer を組み替えた形・2026-11-23） ---------------
@@ -2213,7 +2237,7 @@
       var cur = null, queued = false;
       function pick() {
         queued = false;
-        bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 54);   // 帯は上の帯（52px）の下に留まる
+        bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= ((document.getElementById('scix-header') || {}).offsetHeight || 52) + 2);   // 帯は上の帯（パソコン 44px・畳んだ形 52px）の下に留まる
         var line = 150, best = null;
         for (var i = 0; i < pairs.length; i++) { if (pairs[i].el.offsetParent !== null && pairs[i].el.getBoundingClientRect().top <= line) best = pairs[i]; }
         if (best === cur) return;
@@ -2261,7 +2285,8 @@
   // 字は1字も変えない（HTML には全文がそのまま残る＝検索と読み上げは全文を読む）。JavaScript が動かない時は全部見える。
   // 入る画面では何もしない。一度開いたら、画面の大きさを変えても畳み直さない。
   try { (function () {
-    var HERO = '.hero:not(.x-top),.contact-hero,.legal-hero,.f-hero,.article-header';
+    var HERO = '.hero:not(.x-top),.contact-hero,.legal-hero,.f-hero,.article-header,.pr-hero';
+    var headEnd = null;   // 頭の札の無い古い頁（コラムの初期の作り）の、頭の終わり（題の下の導入文、無ければ題）
     var SKIP = '.hero-actions,.hero-cta,.hero-card,.hero-visual,.gap,.readout,.kpi,.lp-go,.rp-btns,.fl-upd,.fl-toc,.hero-facts,.header-meta,nav,ul,ol,table,form,button';
     var LABEL = isEn ? 'Read more' : (isZh ? '展开全文' : '続きを読む');
     var hero, ps = [], wrap, opened = false, timer = 0;
@@ -2269,7 +2294,16 @@
     function linkLen(e) { var n = 0; [].forEach.call(e.querySelectorAll('a'), function (a) { n += textLen(a); }); return n; }
     function pick() {
       hero = document.querySelector(HERO);
-      if (!hero) return false;
+      if (!hero) {
+        // 頭の札の無い古い頁: 題（h1）の入った塊を頭とみなし、題と題のすぐ下の導入文までを詰める（.fit-head）
+        var h1 = document.querySelector('main h1, body > div h1, body > section h1, article h1');
+        if (!h1 || h1.closest('header.scix-header,footer')) return false;
+        hero = h1.parentElement; hero.classList.add('fit-head');
+        var nx = h1.nextElementSibling;
+        headEnd = (nx && nx.matches('.subtitle,.lead,p.lead,.header-desc,.desc')) ? nx : h1;
+        ps = headEnd !== h1 && textLen(headEnd) >= 30 ? [headEnd] : [];
+        return true;
+      }
       ps = [].filter.call(hero.querySelectorAll('p'), function (p) {
         if (p.closest(SKIP) || p.classList.contains('fit-more-p')) return false;
         var n = textLen(p);
@@ -2279,6 +2313,7 @@
       return ps.length > 0;
     }
     function mobile() { return window.innerWidth <= 768; }
+    function note() { return !mobile() && window.innerHeight < 1000; }   // ノート（見える高さ 1000 未満のパソコン）
     // 頭の次の区画（高さ100px以上の最初の塊。注意書き・メール登録の帯は飛ばす）と、そこで最初に目に入る所
     function nextBlock() {
       var n = hero.nextElementSibling;
@@ -2294,7 +2329,7 @@
       var b = nextBlock();
       if (!b) return 0;
       var bt = b.getBoundingClientRect().top + y, h = [].filter.call(b.querySelectorAll('h1,h2,h3,h4,.section-title,.md-h,[role=heading]'), shown)[0];
-      if (h && h.getBoundingClientRect().top + y - bt <= 220) return h.getBoundingClientRect().bottom + y - (vh - 8);   // 8px の余裕
+      if (h && h.getBoundingClientRect().top + y - bt <= 220) return h.getBoundingClientRect().bottom + y - (vh - 120);   // 見出しの下の中身の頭（120px）まで見える
       var c = [].filter.call(b.querySelectorAll('p,li,a,img,table,figure,svg,canvas'), function (e) { return e.getBoundingClientRect().height > 10; })[0];
       return (c ? c.getBoundingClientRect().top + y : bt) - vh * 0.85;
     }
@@ -2302,36 +2337,40 @@
     // （パソコンの背の低い画面では、さらに次の区画の最初の見出しまで画面に入るか）。戻り値は、はみ出している px（0 以下なら入っている）
     function over() {
       var vh = window.innerHeight, y = window.pageYOffset || 0;
+      if (note()) return (headEnd ? headEnd.getBoundingClientRect().bottom + 10 : hero.getBoundingClientRect().bottom) + y - vh / 3;   // 2026-12-13 中島「ノートではヘッダー部分は1/3まで」
       if (hero.classList.contains('article-header')) {
         var b = document.querySelector('.article-body') || hero.nextElementSibling, f = b && b.firstElementChild;
         while (f && !f.getBoundingClientRect().height) f = f.nextElementSibling;   // 本文の最初の段（余白の下の字の頭）
         var t = (f || b) ? (f || b).getBoundingClientRect().top + y : hero.getBoundingClientRect().bottom + y;
-        return t - vh * (mobile() ? 0.85 : 0.8);
+        return t - vh * (mobile() ? 0.85 : (vh < 1000 ? 0.6 : 0.8));   // 2026-12-13: ノート（見える高さ 1000 未満）は本文が画面の 6 割より上から始まる
       }
       // 見える高さが 800〜1079px（1920×1080 など）の画面は、次の区画の見出しが1画面目に見えるよう頭を画面の 4 分の 3 までに
-      var lim = (!mobile() && vh >= 800 && vh < 1080) ? vh * 0.75 : vh;
+      var lim = mobile() ? vh : (vh < 1000 ? vh * 0.55 : (vh < 1080 ? vh * 0.75 : vh));   // 2026-12-13: ノートは頭を画面の 55% までにし、下の中身を1画面目に見せる（蓄電所マーケットと同じ考え）
       return hero.getBoundingClientRect().bottom + y - lim;
     }
     // 頭の下の端だけを見た、はみ出し（説明の段を最低2行まで切ってよい）と、次の区画の見出しまで見た、はみ出し
     function over2() {
-      if (mobile() || window.innerHeight >= 1080 || hero.classList.contains('article-header')) return 0;
+      if (mobile() || note() || window.innerHeight >= 1080 || hero.classList.contains('article-header')) return 0;
       return nextOver(window.innerHeight, window.pageYOffset || 0);
     }
     function lineH(p) { var cs = getComputedStyle(p), lh = parseFloat(cs.lineHeight); return isNaN(lh) ? parseFloat(cs.fontSize) * 1.8 : lh; }
     function unfold() {
-      hero.classList.remove('fit-fold', 'fit-tight', 'fit-compact');
+      hero.classList.remove('fit-fold', 'fit-tight', 'fit-compact', 'fit-slim');
       ps.forEach(function (p) { p.classList.remove('fit-c', 'fit-x'); p.style.webkitLineClamp = ''; p.style.lineClamp = ''; });
     }
     function total() { return Math.max(over(), over2()); }
     function fold() {
       if (opened || !hero) return;
       unfold();
+      if (headEnd && !note()) return;   // 頭の札の無い古い頁は、ノートの画面だけ詰める
       if (total() <= 0) return;
       // 1段目: 字は隠さず、並べ方を詰める（theme.css の .fit-tight＝絵を出さず字の幅を広げる・数の札を右に2列など）。スマホの幅は使わない
       if (!mobile()) {
         hero.classList.add('fit-tight'); if (total() <= 0) return;
         // 2段目: 字は隠さず、余白・字の大きさ・ボタンの高さをもう一回り詰める（theme.css の .fit-compact）
         hero.classList.add('fit-compact'); if (total() <= 0) return;
+        // 3段目（ノートだけ）: 細い題の帯（theme.css の 21 の .fit-slim）
+        if (note()) { hero.classList.add('fit-slim'); if (total() <= 0) return; }
       }
       if (!ps.length) return;
       // 3段目: 説明の段を頭の数行で切る（頭の下の端まで入れるためでも、次の区画の見出しまで入れるためでも、最低2行まで）
@@ -2347,7 +2386,8 @@
           var k = need > 0 ? lines - Math.ceil(need / lh) : lines;
           return Math.max(floor, Math.min(k, lines));
         };
-        n = Math.min(o1 > 0 ? nFor(o1, 2) : lines, o2 > 0 ? nFor(o2, 2) : lines);
+        var fl = note() ? 1 : 2;   // ノートは1行まで切ってよい
+        n = Math.min(o1 > 0 ? nFor(o1, fl) : lines, o2 > 0 ? nFor(o2, fl) : lines);
         if (n >= lines && !rest) return;             // 切っても縮まない
       }
       if (!wrap) {
