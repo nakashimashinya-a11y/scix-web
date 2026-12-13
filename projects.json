@@ -504,15 +504,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.3,
-      "cod": "2026年度",
-      "codYm": "2027-01",
+      "cod": null,
+      "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": false,
-      "status": "負担金確定",
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-04",
-      "updatedAt": null
+      "updatedAt": "2026-12-13"
     },
     {
       "id": "SHV-668",
@@ -644,11 +644,11 @@
       "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": false,
-      "status": "負担金確定",
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-01",
-      "updatedAt": null
+      "updatedAt": "2026-12-13"
     },
     {
       "id": "HV-656",
@@ -831,11 +831,11 @@
       "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-28",
-      "updatedAt": null
+      "updatedAt": "2026-12-13"
     },
     {
       "id": "HV-638",
@@ -1290,11 +1290,11 @@
       "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-20",
-      "updatedAt": null
+      "updatedAt": "2026-12-13"
     },
     {
       "id": "HV-601",
@@ -1494,8 +1494,8 @@
       "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-19",
       "updatedAt": "2026-12-13"
@@ -3789,11 +3789,11 @@
       "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": false,
-      "status": "負担金確定",
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-09-05",
-      "updatedAt": "2026-10-04"
+      "updatedAt": "2026-12-13"
     },
     {
       "id": "HV-316",
@@ -3840,11 +3840,11 @@
       "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-09-05",
-      "updatedAt": null
+      "updatedAt": "2026-12-13"
     },
     {
       "id": "HV-312",

@@ -688,8 +688,7 @@
           <div class="inquiry-types">
             <label>ご用件<span class="required">*</span></label>
 <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="案件取得（買い手）" data-intent="buyer" required>買い手</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="売主（事業・土地の売却）" data-intent="seller">売主（事業・土地の売却）</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="土地の相談" data-intent="land">土地の相談</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="売主（案件・権利の売却）" data-intent="seller">売主（案件・権利の売却）</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="業者（EPC・施工・保守）" data-intent="vendor">業者（EPC・施工・保守）</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="媒体・取材" data-intent="media">媒体・取材</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="紹介（案件・投資家）" data-intent="partner">案件のご紹介</span>
@@ -1014,7 +1013,7 @@ function syncConditionalFields(intent) {
 
   if (intent) {
     // 旧い ?intent= は、いまの選択肢に寄せる（送る intent は元の値のまま）
-    var alias = { investor: 'other', proposal: 'vendor', owner: 'buyer', dealroom: 'buyer' };
+    var alias = { investor: 'other', proposal: 'vendor', owner: 'buyer', dealroom: 'buyer', land: 'other' };
     var key = intent.replace(/[^a-z]/g, '');
     var chipInput = document.querySelector('.chip input[data-intent="' + key + '"]') ||
       (alias[key] ? document.querySelector('.chip input[data-intent="' + alias[key] + '"]') : null);
@@ -1304,6 +1303,15 @@ function showMailFallback(form, data) {
         <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
         <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
+        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
+        <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
+        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
+        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
+        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
+        <!-- scix-ft-dest:end -->
         <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
       </div>
       <div class="scix-footer-copyright">

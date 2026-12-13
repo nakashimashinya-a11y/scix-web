@@ -225,7 +225,7 @@ p{margin-bottom:20px}
   },
   "inLanguage": "ja",
   "datePublished": "2026-04-10",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-13",
   "mainEntityOfPage": "https://www.scix.co.jp/column-area-data"
 }
 </script>
@@ -308,9 +308,41 @@ p{margin-bottom:20px}
   "name": "日本（9電力エリア）"
  },
  "datePublished": "2026-04-10",
- "dateModified": "2026-12-02",
+ "dateModified": "2026-12-13",
  "mainEntityOfPage": "https://www.scix.co.jp/column-area-data",
  "temporalCoverage": "2026-04/2026-06"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "需給調整市場の取引実績・約定結果はどこで見られますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "電力需給調整力取引所（EPRX）が、取引実績として公開しています。この記事は、そのうちTSO別（各エリアの送配電事業者が実際に調達した量）のデータを使っています。2026年4〜6月は速報値、2025年度は確報値です。エリアをまたぐ広域融通があるため、「電源属地別」と「TSO別」では数値が違います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "需給調整市場の単価（約定価格）はいくらですか？上限価格は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026年4〜6月の平均落札単価は、一次調整力のオフライン枠が約12円/ΔkW・30分、一次調整力全体が約5円（オフライン枠を除く分は約3円）でした。上限価格は2026年3月14日実需給分から19.51円が15円に下がり、2026年9月1日実需給分からは一次調整力（一次オフライン枠を含む）・二次調整力①・複合商品が10円になっています（二次調整力②・三次調整力①は7.21円のまま。EPRX「ΔkW上限価格について」2026年7月30日で確認）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "一次調整力のオフライン枠には、どの蓄電池が参加できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EPRX取引規程により、オフライン枠に参入できる蓄電池は、設備容量1MW以上10MW未満（電圧階級が特別高圧または高圧）か、1MW未満の蓄電池をアグリゲートする場合に限られます。10MW以上の蓄電池はオフライン枠に入れず、一次調整力に参加するにはオンライン接続が必須です。この区分は事業者が自由に選べるものではありません。"
+      }
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/theme.css">
@@ -1134,6 +1166,15 @@ window.addEventListener('load',function(){setTimeout(renderTieline,180);});
         <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
         <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
+        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
+        <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
+        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
+        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
+        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
+        <!-- scix-ft-dest:end -->
         <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
       </div>
       <div class="scix-footer-copyright">
