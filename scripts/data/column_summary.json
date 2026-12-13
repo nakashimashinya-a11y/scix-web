@@ -75,59 +75,49 @@
   "値段が大きく動くのは、決まりが変わる日です。その日は、前もって公開されます。日々の上がり下がりは、当てにくい物です。だから見通しは、過去に試して、幅が当たっていた範囲だけを出しています。海外の研究で言われている11の経験則を、日本の公表データで確かめました。そのまま当てはまった物は、ありませんでした。"
  ],
  "column-bess-earnings-actuals.html": [
-  "当社が受け取った資料にある、実際に動いている2MW 級の蓄電池（5か所・のべ11か月）の稼ぎを、同じ月・同じ管区の「決まった手順」の数字と比べました。",
-  "資料で止まった日が見当たらない月は、実際の稼ぎが、決まった手順の数字の0.77倍から1.08倍でした。",
-  "止まった日（稼ぎがほぼ0の日）が3日から5日あった月は0.57倍から0.89倍、動き始めて間もない月は0.54倍と0.68倍でした。"
- ],
- "column-bess-earnings-all-markets.html": [
-  "一次調整力と卸電力市場だけでなく、ゆっくりした待機（二次・三次・複合）にも出すと、決まった手順で、9つの管区の平均は月649万円から月996万円の間になりました。一次調整力と卸電力市場だけなら月714万円です。",
-  "幅があるのは、ゆっくりした待機は、呼ばれると実際に電気を出すからです。電気を出すと電池が減り、次の時間に売れる待機も減ります。",
-  "北海道・東北・東京・中部・九州では増えうる一方、北陸と関西では、ほかの待機に出しても増えませんでした。"
+  "実際に動いている2MW 級の蓄電池（5か所・2026年6〜11月・のべ11か月）の稼ぎを、同じ月・同じ管区の当社の計算で割りました。",
+  "止まった日の無い月は0.8〜1.1倍、止まった日のある月は0.6〜0.9倍、動き始めて間もない月は0.5〜0.7倍でした。",
+  "当社の計算は、止まらずに動いた月の実際の稼ぎに近い値でした。実際の稼ぎを大きく下げるのは、止まった日です。"
  ],
  "column-bess-earnings-areas.html": [
-  "2MW・8MWh の蓄電池1基を、2026年11月に、決まった手順で市場に出したとすると、稼ぎは9つの管区の平均で月714万円でした（送電の料金などを引く前）。",
-  "いちばん多い関西は月1,240万円、いちばん少ない東京は月201万円で、同じ蓄電池でも、置いた管区で6倍ほどの開きがありました。",
-  "送電の料金や手数料、止まる日を引くと、9つの管区の平均で月585万円が残ります。"
+  "2MW・8MWh の蓄電池1基を、一次調整力と電気の売り買いに出すと、2026年11月の稼ぎは、当社の計算で9つの管区の平均月714万円でした。一番多い関西は月1,240万円、一番少ない東京は月201万円です。",
+  "全部の市場に出しても、当社の計算では月649万〜996万円で、大きくは増えません。",
+  "同じ数え方で20か月さかのぼると、2025年の夏から2026年1月までは月4,000万円台でした。"
  ],
  "column-bess-earnings-bid-price.html": [
-  "需給調整市場では、買われた申し込みは、それぞれが申し込んだ値段で、お金を受け取ります。同じ待機でも、高く申し込んで買われた人は、多く受け取ります。",
-  "申し込みの値段を少し下げても、9つの管区の平均では、稼ぎはほとんど変わりませんでした（月714万円から726万円）。ただし、東京（+33%）と中部（+19%）では、下げた方が増えました。前の7日に一番高く買われた値段も候補に入れて選び直すと、月862万円に増えました（+21%）。",
-  "ただし、東北・東京・中部では、上げた日に買われなかった分、かえって少し減りました。高すぎる値段で申し込み続けると、国の委員会に、値段のつり上げではないかと調べられることもありえます。"
+  "待機の値段は、売りたい量と、送配電会社が買う量の比べ合いで決まります。売りたい量が買う量を超えると、安い申し込みから順に買われ、値段が下がります。",
+  "2025年11月、売りたい量は買う量の1割ほどで、値段は平均18円前後でした。その後、蓄電池が増え、買う量は半分以下になりました。2026年11月、東京・中部・九州では売りたい量が買う量を超え、値段は1〜2円になりました。",
+  "値段の上限も下がりましたが、今の値段は上限よりずっと低く、下がった主な訳は、売りたい蓄電池が増えたことです。"
+ ],
+ "column-bess-earnings-composite.html": [
+  "複合商品は、いくつかの種類の待機をまとめて売る商品です。ほぼ全部の時間で買われ、同じ時間でも申し込んだ値段どおりに払われるので、払われる値段の幅が広くなります。",
+  "複合商品だけに出した場合、前の7日の平均の値段で申し込むと月862万円、前の45日の同じ時間帯で一番多く入った値段で申し込むと月1,782万円でした（9つの管区の平均・2026年4〜11月）。",
+  "ただし伸びの多くは、2MW の申し込みも、その時間に買われた一番高い値段まで買われる、という前提によります。控えめに見ると伸びは1割〜4割で、値段の上限が10円になった9月からは、伸びが小さくなりました。"
  ],
  "column-bess-earnings-markets.html": [
-  "蓄電池が稼ぐ場は、電気そのものを売り買いする「卸電力市場」、すぐ動ける状態で待つことを売る「需給調整市場」、何年も先のいざという時の力を売る「容量市場」の3つです。",
-  "あすの分は、前の日の午前10時までに卸電力市場に申し込み、その結果が出た後、11時半から14時の間に需給調整市場に申し込みます。",
-  "需給調整市場の値段には上限があり、2026年に2回下がりました。ただし、太陽光などの予報の外れに備える「三次調整力②」だけは、上限がありません。"
- ],
- "column-bess-earnings-months.html": [
-  "同じ2MW の蓄電池を、同じ決まった手順で動かした稼ぎは、2025年の夏から2026年1月まで月4,000万円台でしたが、2026年10月には月607万円まで下がりました（9つの管区の平均）。",
-  "いちばん大きな理由は、蓄電池向けの枠への申し込みが、1年半で約1MW から約55MW へ増えて、枠の大きさに追いついたことです。申し込みが増えると、値段が下がりました。",
-  "値段の上限の引き下げと、枠の縮小も重なりました。今の稼ぎは、新しい蓄電池が少なかった頃の稼ぎとは、まったく違う水準です。"
- ],
- "column-bess-earnings-negapoji.html": [
-  "卸電力市場で電気を買って充電している時間にも、いちばん速い待機（一次調整力）を売ると、決まった手順で、9つの管区の平均は月647万円から月714万円に増えました（+10%）。",
-  "増え方は管区で違い、東京（+30%）と中部（+27%）で大きく、関西（+1%）と北陸（+2%）では小さくなりました。",
-  "決まりの上ではできますが、実際にできるかは、蓄電池を動かす会社の登録と、送配電会社の確かめしだいです。"
+  "蓄電池が稼ぐ場は、電気そのものを売り買いする卸電力市場、すぐ動ける状態で待つこと（待機）を売る需給調整市場、何年も先のいざという時の力を売る容量市場の3つです。",
+  "あすの分は、前の日の午前10時までに卸電力市場に申し込み、その後、11時半から14時の間に需給調整市場に申し込みます。",
+  "待機の値段には上限があり、2026年に2回下がりました。三次調整力②だけは、上限がありません。"
  ],
  "column-bess-earnings-net.html": [
-  "56-1 の稼ぎ（9つの管区の平均で月714万円）から、送電の料金、税金のように掛かる負担、取引所の手数料、点検や故障で止まる日を引くと、月585万円が残りました。",
-  "引かれる額は、9つの管区の平均で月129万円（2割ほど）です。",
-  "容量市場で落札すれば、この上に、月およそ110万〜150万円が別に入ります（2027年度向けの追加の入札の値段で数えた場合）。"
+  "56-1 の稼ぎ（一次調整力と電気の売り買い・9つの管区の平均で月714万円）から、送電の料金・再エネ賦課金（ロスの分）・取引所の手数料・止まる日を引くと、月585万円が残りました。引かれたのは月129万円で、2割ほどです。",
+  "残る額は、関西の月1,081万円から東京の月108万円まで開きました。稼ぎの少ない管区ほど、毎月決まって掛かる料金の重みが大きくなります。",
+  "容量市場で落札すれば、この上に月138万円ほど（管区で113万〜147万円）が別に入ります。ただし、落札すると守る約束があり、入札の時期も決まっています。"
  ],
  "column-bess-earnings-skill.html": [
-  "11月の値段を全部知っていたとして、後から見て一番よく動かせた場合、稼ぎは9つの管区の平均で月1,394万円でした。決まった手順で動かした場合（月714万円）の、およそ2倍です。",
-  "この2つの間が、蓄電池を動かす会社の腕で変わりうる幅です。実際の運用では、後から見た最高の額には届きません。",
-  "幅は、管区によって1.5倍から3倍ほどまで違いました。"
+  "2026年11月18日（水）、関西の蓄電池は1日中、待機だけを売りました。北海道・東北・中国・四国は、昼に充電しながら待機を売り、午後に電気を売りました。東京・中部・九州は夜中に、北陸は夜中と昼に充電しました。",
+  "当社の計算は、前の日までに分かる数字だけで、30分ごとの動き方を決めます。だれが数えても同じ答えになるように、手順を決めてあります。",
+  "祝日の次の日のように、前の日の値段が当日と違う日は、電気の売り買いで損をすることもあります。"
  ],
  "column-bess-earnings-sources.html": [
-  "待機には、反応の速さで何種類もあり、管区によって、お金が集まっている種類が違いました。",
-  "北陸・関西・中国では、いちばん速い待機（一次調整力）が稼ぎの6〜7割でした。北海道と中部では、太陽光と風の予測の外れに備える待機（三次調整力②）が、稼ぎの半分以上でした。",
-  "東北と九州では、いくつかの待機をまとめて売る申し込み（複合商品）が、いちばん大きくなりました。"
+  "全部の市場に出した場合の、当社の計算の内訳を管区ごとに見ると、一番大きな出どころは、関西・北陸・中国は一次調整力、北海道・中部は三次調整力②、東北・九州は二次調整力②と複合商品、四国は電気の売り買いでした。",
+  "充電しながら待機を売る分（ネガポジ）は、全部の市場で稼ぎの5%〜17%、一次調整力だけなら9%〜26%でした。",
+  "ネガポジをしないと、一次調整力だけの稼ぎは、9つの管区の平均で月714万円から647万円に下がります。"
  ],
  "column-bess-earnings-tertiary2.html": [
-  "三次調整力②は、値段の上限がなく、ときどきとても高い値段で買われます。2MW の蓄電池が三次調整力②だけに申し込んだ場合、申し込みの値段の決め方を替えるだけで、稼ぎは月156万円から月537万円へ、3倍ほどに増えました（2026年4月から11月・9つの管区の平均）。",
-  "高い値段が出やすいのは、平日、直前の数日にも高い値段が出ていた時、天気の予報が読みにくい日、太陽光の発電が少ない日でした。ただし、天気や太陽光の発電量を、申し込みの値段の決め方に足しても、稼ぎは増えませんでした。直前の数日の値段の動きに、天気の影響がおおむね映っているためと見られます。",
-  "ほかの待機と組み合わせると、三次調整力②の値段の決め方を替えて増える稼ぎは、月100万円ほど（6.5%）でした。ほかの待機の方が高い時間は、三次調整力②に回らないためです。"
+  "三次調整力②だけに出した場合、前の7日の平均の値段で申し込むと月156万円、前の45日で一番多く入った値段で申し込むと月537万円でした（9つの管区の平均・2026年4〜11月）。高い値段を割り引いて控えめに見ても、月273万〜456万円です。",
+  "天気・太陽光の発電・予報の当たりにくさ・休日を、申し込みの値段の決め方に足しても、稼ぎは増えませんでした。",
+  "ほかの待機と組み合わせると、伸びは月1,594万円から1,698万円（6.5%）にとどまります。高い値段の多くは、申し込みが1件だけ買われた時間や、売りたい量が買う量に届かない時間の物で、2MW の申し込みが同じように買われる保証はありません。"
  ],
  "column-bess-insurance.html": [
   "太陽光の「動産総合＋休損」は、そのままでは使えません。系統用蓄電池（蓄電所）の保険は、財物・機械・BI・PL・サイバー・盗難の6つで組み直します。",
@@ -514,11 +504,6 @@
   "In months where no stopped days could be found in the documents, actual earnings were 0.77 to 1.08 times the fixed-procedure figure.",
   "In months with 3 to 5 stopped days (days when earnings were almost 0), the ratio was 0.57 to 0.89 times, and in months shortly after operation began it was 0.54 and 0.68 times."
  ],
- "en/column-bess-earnings-all-markets.html": [
-  "When the battery offers not only Primary Reserve and the wholesale power market but also the slower kinds of standby (Secondary, Tertiary and composite), the average across the 9 areas under the fixed procedure came to between ¥6.49 million per month and ¥9.96 million per month. With Primary Reserve and the wholesale power market only, it is ¥7.14 million per month.",
-  "The range exists because the slower kinds of standby actually deliver electricity when called. When electricity is delivered, the battery runs down, and the standby that can be sold in the next period also decreases.",
-  "In Hokkaido, Tohoku, Tokyo, Chubu and Kyushu earnings can increase, while in Hokuriku and Kansai they did not increase even when other kinds of standby were offered."
- ],
  "en/column-bess-earnings-areas.html": [
   "If one 2MW / 8MWh battery had been offered to the market by a fixed procedure in November 2026, its earnings would have averaged ¥7.14 million per month across the 9 areas (before transmission charges and similar costs).",
   "Kansai was highest at ¥12.40 million per month and Tokyo lowest at ¥2.01 million per month, so the same battery differed by about 6 times depending on the area where it was placed.",
@@ -533,16 +518,6 @@
   "A battery earns in three places: the \"wholesale power market\", where electricity itself is bought and sold, the \"balancing market\", where being ready to move at once is sold, and the \"capacity market\", where the ability to deliver electricity when needed many years ahead is sold.",
   "For the next day, you make offers to the wholesale power market by 10:00 on the previous day, and after the results are out, you make offers to the balancing market between 11:30 and 14:00.",
   "The balancing market has price caps, which fell twice in 2026. Only \"Tertiary Reserve 2\", which prepares for misses in forecasts of solar and other generation, has no cap."
- ],
- "en/column-bess-earnings-months.html": [
-  "Earnings of the same 2MW battery run by the same fixed procedure stayed in the ¥40 million per month range from summer 2025 to January 2026, but fell to ¥6.07 million per month in October 2026 (average of the 9 areas).",
-  "The biggest reason is that offers to the battery slot grew in a year and a half from about 1MW to about 55MW, catching up with the size of the slot. As offers increased, prices fell.",
-  "A lowering of the price cap and a shrinking of the slot also overlapped. Today's earnings are at a completely different level from earnings in the days when there were few new batteries."
- ],
- "en/column-bess-earnings-negapoji.html": [
-  "When standby is also sold in the hours when the battery is buying electricity in the wholesale power market and charging, by selling the fastest standby (Primary Reserve), the average across the 9 areas under the fixed procedure rose from ¥6.47 million per month to ¥7.14 million per month (+10%).",
-  "The increase differed by area: it was large in Tokyo (+30%) and Chubu (+27%), and small in Kansai (+1%) and Hokuriku (+2%).",
-  "It is possible under the rules, but whether it can actually be done depends on the registration of the company that operates the battery and on checks by the grid company."
  ],
  "en/column-bess-earnings-net.html": [
   "From the earnings of 56-1 (¥7.14 million per month on average across the 9 areas), after subtracting transmission charges, burdens that are charged like taxes, exchange fees, and days when the battery stops for inspection or breakdown, ¥5.85 million per month remained.",
@@ -899,11 +874,6 @@
   "资料中没有看到停机日的月份，实际收益是固定规则数字的0.77倍到1.08倍。",
   "有3天到5天停机日（收益几乎为0的日子）的月份是0.57倍到0.89倍，刚开始运行不久的月份是0.54倍和0.68倍。"
  ],
- "zh-column-bess-earnings-all-markets.html": [
-  "不只是一次调频和批发电力市场，也出售给较慢的待命（二次・三次・复合），按固定规则，9个分区的平均介于每月649万日元到每月996万日元之间。只有一次调频和批发电力市场的话，是每月714万日元。",
-  "之所以有区间，是因为较慢的待命一旦被调用，就会实际放出电力。放电会让电池减少，下一个时间能出售的待命也会减少。",
-  "在北海道・东北・东京・中部・九州有可能增加，而在北陆和关西，即使出售给其他待命也没有增加。"
- ],
  "zh-column-bess-earnings-areas.html": [
   "把2MW・8MWh 的储能电池1台，在2026年11月按固定规则投放到市场，9个分区的平均收益为每月714万日元（扣除输配电费用等之前）。",
   "最多的关西是每月1,240万日元，最少的东京是每月201万日元，同样的储能电池，放在不同分区，相差6倍左右。",
@@ -918,16 +888,6 @@
   "储能电池赚钱的场所有3个：买卖电力本身的“批发电力市场”、出售“处于随时能动作的状态而等候”的“辅助服务市场”、出售很多年之后关键时刻能力的“容量市场”。",
   "第二天的量，要在前一天上午10点之前向批发电力市场报价，结果出来之后，在11点半到14点之间向辅助服务市场报价。",
   "辅助服务市场的价格有上限，2026年下调了2次。不过，只有为应对太阳能等预报偏差而准备的“三次备用②”没有上限。"
- ],
- "zh-column-bess-earnings-months.html": [
-  "同样的2MW 储能电池，用同样的固定规则运行的收益，从2025年夏天到2026年1月都是每月4,000万日元的水平，到2026年10月降到了每月607万日元（9个分区的平均）。",
-  "最大的原因是，向储能专用名额的报价，在1年半里从约1MW 增加到约55MW，追上了名额的大小。报价增加，价格就下降了。",
-  "价格上限的下调，与名额的缩小也叠加了。现在的收益，与新储能电池还很少的时候的收益，处于完全不同的水平。"
- ],
- "zh-column-bess-earnings-negapoji.html": [
-  "在批发电力市场买电充电的时间里，也出售最快的待命（一次调频），按固定规则，9个分区的平均从每月647万日元增加到每月714万日元（+10%）。",
-  "增加的幅度因分区而异，东京（+30%）和中部（+27%）较大，关西（+1%）和北陆（+2%）较小。",
-  "规则上是可以做的，但实际上能不能做，取决于运营储能电池的公司的登记，以及输配电企业的确认。"
  ],
  "zh-column-bess-earnings-net.html": [
   "从 56-1 的收益（9个分区的平均每月714万日元）中，扣除输配电费用、像税金一样产生的负担、交易所的手续费、因检修和故障停机的日子，剩下每月585万日元。",
