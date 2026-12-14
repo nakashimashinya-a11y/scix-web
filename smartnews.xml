@@ -127,12 +127,12 @@
 <media:status>active</media:status>
 </item>
 <item>
-<title>蓄電所の1日</title>
+<title>蓄電所の1日（月内の標準的なある日）</title>
 <link>https://www.scix.co.jp/column-bess-earnings-day</link>
 <guid>https://www.scix.co.jp/column-bess-earnings-day</guid>
 <description><![CDATA[ふつうの1日、蓄電所は30分ごとに、稼げると見込んだ市場へ替えています。]]></description>
 <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電所の1日" />
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電所の1日（月内の標準的なある日）" />
 <p>上の帯が30分ごとにしていた事、下の棒がその30分の稼ぎ、右がその月の売上です。◀ ▶ で月が替わります。</p>
 <p>動かし方は、前の日までに分かる値段だけで決めています。同じ月でも、管区で選ぶ市場がちがいます。</p>
 
@@ -199,15 +199,15 @@
 <media:status>active</media:status>
 </item>
 <item>
-<title>アグリゲーターで差が出るか</title>
+<title>平均的な予想売上金額とアグリゲーター実績値</title>
 <link>https://www.scix.co.jp/column-bess-earnings-actuals</link>
 <guid>https://www.scix.co.jp/column-bess-earnings-actuals</guid>
-<description><![CDATA[アグリゲーターの実績が、当社の平均的な計算に届いているかを確かめました。]]></description>
+<description><![CDATA[動いている5つの蓄電所のアグリゲーター実績値を、同じ管区・同じ月の、当社の平均的な予想売上金額と並べました。]]></description>
 <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="アグリゲーターで差が出るか" />
-<p>赤い棒は、アグリゲーターの毎月の報告の売上を 2MW に直した額です。青い棒（一次＋卸）と緑の棒（全部の市場）は、同じ管区・同じ月の当社の平均的な計算です。どの棒にも容量市場は入っていません。</p>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="平均的な予想売上金額とアグリゲーター実績値" />
+<p>赤い棒は、アグリゲーターの毎月の報告の売上を 2MW に直した額です。青い棒（一次＋卸）と緑の棒（全部の市場）は、同じ管区・同じ月の当社の平均的な予想売上金額です。どの棒にも容量市場は入っていません。</p>
 <p>東北と中部の6〜9月は青と緑がほぼ同じ高さで、全部の市場に出せる計算でも、一次の値段が高くほとんどの30分で一次を選んだためです（緑が少し低いのは、前の日の値段で決めるので、複合商品に替えた日にその日の一次より安くなる分があるためです）。10月から一次の値段が下がり、ほかの市場に替えた分だけ緑が上に離れます。</p>
-<p>ただ、止まった日がある月や、動き始めて間もない月もあるので、アグリゲーターの腕だけの差とは言えません。</p>
+<p>止まらずに動いた月（東北A の7・8月、中部C の6月）の実績値は、緑の8〜9割で、同等か少し低い高さです。止まった日がある月や、動き始めて間もない月は、その分低くなります。</p>
 <p>あなたの蓄電所の月の売上は、56-1 の図2 で、同じ管区の当社の計算と見比べられます。</p>
 
 <h2>数字の扱い</h2>
