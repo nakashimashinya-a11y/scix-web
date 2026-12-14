@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-14",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 278,
+  "projectCount": 277,
   "projects": [
     {
       "id": "SHV-714",
@@ -368,15 +368,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.1,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 12,
-      "leadBasis": "unspecified",
+      "cod": "2027年度",
+      "codYm": "2027-07",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-08",
-      "updatedAt": null
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "HV-686",
@@ -710,13 +710,13 @@
       "mwh": 199.6,
       "cod": null,
       "codYm": null,
-      "leadMonths": 50,
+      "leadMonths": 53,
       "leadBasis": "unspecified",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-03",
-      "updatedAt": null
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "HV-657",
@@ -2339,7 +2339,7 @@
       "pref": "福島県",
       "voltage": "高圧",
       "mw": 1.99,
-      "mwh": 10.0,
+      "mwh": 8.4,
       "cod": "2026年度",
       "codYm": "2027-01",
       "leadMonths": null,
@@ -2348,7 +2348,7 @@
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-06",
-      "updatedAt": "2026-12-10"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "HV-521",
@@ -4170,23 +4170,6 @@
       "updatedAt": null
     },
     {
-      "id": "HV-243",
-      "area": "関西",
-      "pref": "和歌山県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": "2027年度",
-      "codYm": "2027-12",
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-07-20",
-      "updatedAt": null
-    },
-    {
       "id": "HV-237",
       "area": "中部",
       "pref": "愛知県",
@@ -4314,13 +4297,13 @@
       "mwh": 8.0,
       "cod": null,
       "codYm": null,
-      "leadMonths": 3,
+      "leadMonths": 8,
       "leadBasis": "unspecified",
       "live": false,
       "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-06-12",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "HV-208",
