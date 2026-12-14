@@ -1,7 +1,7 @@
 {
   "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 を持つ（英語で配信した本は lang: en・同じ発表の別の言葉の本は alt・1本の頁にしない本は nopage に訳）。本文は body/<id>.json に持ち、1本ごとの頁（/newsroom/<slug>）になる（配信先の公開の頁から取り出した、配信した本の字のまま）。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない（本文に入っていた本は頁にしない）。",
   "published": "2026-11-24",
-  "modified": "2026-12-13",
+  "modified": "2026-12-14",
   "releases": [
     {
       "id": "2026-11-24-valuepress-385013",
@@ -302,6 +302,22 @@
       "url": "https://prtimes.jp/main/html/rd/p/000000037.000195288.html",
       "title": "蓄電所（系統用蓄電池）の売り案件を「運転開始の時期」から探せる入口を追加　2028年3月までに運転開始の見込みは134件　蓄電所マーケット",
       "page": "https://dealroom.scix.co.jp/catalog/cod/by-2028-03"
+    },
+    {
+      "id": "2026-12-14-prtimes-000000038-000195288",
+      "date": "2026-12-14",
+      "outlet": "prtimes",
+      "url": "https://prtimes.jp/main/html/rd/p/000000038.000195288.html",
+      "title": "蓄電所（系統用蓄電池）の設置ルールづくりが自治体で進む中、売り案件を土地の区分で集計　当社の判定で市街化調整区域の外が126件、中が57件でした",
+      "page": "/market-data"
+    },
+    {
+      "id": "2026-12-14-valuepress-386584",
+      "date": "2026-12-14",
+      "outlet": "valuepress",
+      "url": "https://www.value-press.com/pressrelease/386584",
+      "title": "蓄電所（系統用蓄電池）が待機を売る市場を、国はどう見張るか　待機を買う費用は2026年4〜8月に約914億円、2027年度は全ての事業者を後から監視する案",
+      "page": "/column-bidding-ceiling-monitoring"
     }
   ]
 }
