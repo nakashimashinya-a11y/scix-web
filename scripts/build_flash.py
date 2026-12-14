@@ -45,6 +45,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -55,6 +56,16 @@ import build_market_data as bmd  # noqa: E402
 BASE = bmd.BASE
 SRC = os.environ.get("SCIX_FLASH_JSON", os.path.join(os.path.expanduser("~"), ".openclaw", "workspace", "state", "market_flash", "latest.json"))
 FIG_SRC = os.path.join(os.path.dirname(SRC), "figs")     # <言葉>/<名前>.svg（数字と同じ回に bin/market_flash.py が描く）
+# COLUMN 56 の図1（管区ごとの1か月の売上の地図・2MW・8MWh の1基・全部の市場＋容量・当社の計算）を「ひと目で見る」の最後に出す
+# （2026-12-14 中島「このコラムの図１を　https://www.scix.co.jp/research/flash　に最新を出したほうがいいよね」）。
+# 地図の絵（静的な SVG・日英）と数は作業域の column56/台本/make_map_part.py が作る（毎朝、焼く前に作り直す＝出せるデータ.json の最後の月）。
+# 頁に出す前に、地図の月と9管区の額が 出せるデータ.json（COLUMN 56 の頁と同じ元）の最後の月と同じかを確かめ、違えば段を落とす。
+_WS = os.path.join(os.path.expanduser("~"), ".openclaw", "workspace")
+C56MAP_DIR = os.environ.get("SCIX_FLASH_C56MAP") or os.path.join(_WS, "state", "c56_map", "flash")
+C56_DATA = os.environ.get("SCIX_FLASH_C56DATA") or os.path.join(_WS, "column56", "読み手の問い", "出せるデータ.json")
+C56_MAKER = os.path.join(_WS, "column56", "台本", "make_map_part.py")
+C56_PY = os.path.join(os.path.expanduser("~"), ".openclaw", "bin", "python3")
+C56_PATH = {"ja": "/column-bess-earnings", "en": "/en/column-bess-earnings"}
 FIG_NAMES = ["e1", "e2", "e3", "e4", "e5", "e6", "j1", "j2", "j3", "j4", "j5"]   # 頁に出す順＝図1〜図11（需給調整市場が先）
 FOUR = ["北海道", "東京", "関西", "九州"]               # 図の線に出す4エリア（月号と同じ）
 SPREAD_BIG = 10.0                                       # 4時間の値差がこの円/kWh 以上の日を数える（月号と同じ）
@@ -4668,6 +4679,8 @@ def area_data_base(lang, today):
 # 頁の頭には、選んだ管区の数字4つ（決まった最新の値段・次の日の見通し・これから1週間・先月→今月ここまで）と、9管区を並べた図1枚
 # （先月→直近7日→最新の1日→次の日→1週間）、前の日から大きく動いた所と、これから1週間の予定（3つまで）だけを置く。今までの段は全部「くわしく」（<details id="more">）に畳み、
 # 何も消さない（2026-11-29 中島「取ってある材料を頁から落とさない」）。数字は入力のまま（新しく作る数は無い）。言葉は Drive 9_システム/市場の理論/やさしい言葉の決まり.md。
+# 最後に、管区ごとの1か月の売上の地図（COLUMN 56 の図1 と同じ絵・最新の月だけ・月に1回変わる物なので毎日変わる段の後。c56map_html・2026-12-14 中島
+# 「このコラムの図１を　https://www.scix.co.jp/research/flash　に最新を出したほうがいいよね」）。額は COLUMN 56 と同じ元（出せるデータ.json）で、合わなければ段を落とす。
 EZ_AHEAD_KINDS = ("off", "outage", "weather_month", "weather", "pumped", "reserve", "weekday")     # 1週間の予定に出す種類の順（入札・登録の受付のような細かい予定は「くわしく」だけ）
 EZ_SRC_JA = re.compile(r"（[^（）]*(?:お知らせ|発表|システム|見通し|予報|機関|公開|届け出)[^（）]*）")
 EZ_SRC_EN = re.compile(r"\s*\([^()]*(?:notice|issued|forecast|filing|OCCTO|JMA|HJKS|outlook|announcement)[^()]*\)", re.I)
@@ -4894,6 +4907,9 @@ def sec_easy(d, lang, L, latest_issue, data, hm, mk):
         p.append('<ul class="fl-ez-ah">%s<li class="m"><a href="#schedule">%s</a></li></ul>' % (
             "".join('<li>%s<span class="t">%s</span>%s</li>' % (('<span class="d">%s</span>' % esc(dd)) if dd else "", esc(t), ('<span class="e">%s</span>' % esc(w)) if w else "") for dd, t, w in ah),
             esc("ほかの予定と、発電所の停止・天気・暦は「くわしく」に →" if J else "More dates, plant outages, weather and calendar under “More detail” →")))
+    c56 = c56map_html(d, lang)                          # 管区ごとの1か月の売上の地図（COLUMN 56 の図1・月に1回変わる物なので、毎日変わる段の後）
+    if c56:
+        p.append(c56)
     links = []
     if latest_issue:
         links.append('<a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="%s/research/%s">%s</a>' % (
@@ -4902,6 +4918,108 @@ def sec_easy(d, lang, L, latest_issue, data, hm, mk):
     p.append('<p class="fl-ez-go">%s</p>' % "".join(links))
     p.append(mk)
     return "\n".join(p)
+
+
+_C56 = {}
+
+
+def c56map_refresh():
+    """毎朝、焼く前に地図を作り直す（作業域の column56/台本/make_map_part.py・出せるデータ.json の最後の月）。
+    試し（SCIX_FLASH_C56MAP を替えた時）と、作り手の無い所では作り直さない。作れなくても頁は止めない（下の c56map_read が月と額を確かめて、合わなければ段を落とす）。"""
+    _C56.clear()
+    if os.environ.get("SCIX_FLASH_C56MAP") or not (os.path.isfile(C56_MAKER) and os.path.isfile(C56_PY)):
+        return
+    try:
+        r = subprocess.run([C56_PY, C56_MAKER, "--out", C56MAP_DIR, "--lang", "ja,en"], capture_output=True, text=True, timeout=180)
+        if r.returncode != 0:
+            print("注: 管区ごとの売上の地図を作り直せなかった（rc=%s）: %s" % (r.returncode, (r.stderr or r.stdout).strip()[-200:]))
+    except Exception as ex:  # noqa: BLE001
+        print("注: 管区ごとの売上の地図を作り直せなかった: %s" % str(ex)[:200])
+
+
+def c56_money(v, lang):
+    return ("¥%.2fM" % (v / 100.0)) if lang == "en" else "{:,}万円".format(int(v))
+
+
+def c56map_read():
+    """地図（meta.json と日英の SVG）を読み、出せるデータ.json の最後の月と9管区の売上が同じかを確かめる。返り: (中身, 落とした訳)。"""
+    try:
+        meta = json.load(open(os.path.join(C56MAP_DIR, "meta.json"), encoding="utf-8"))
+        rd = json.load(open(C56_DATA, encoding="utf-8"))
+    except (OSError, ValueError) as ex:
+        return None, "地図か元の数が読めない（%s）" % str(ex)[:120]
+    try:
+        ym = rd["月"][-1]
+        want = {a: rd["1_売上_20か月"][ym][a] for a in AREAS[1:]}
+    except (KeyError, IndexError, TypeError):
+        return None, "出せるデータ.json の形が違う"
+    if meta.get("month") != ym:
+        return None, "地図の月 %s が、出せるデータ.json の最後の月 %s と違う" % (meta.get("month"), ym)
+    rev = meta.get("rev") or {}
+    if any(rev.get(a) != want[a] for a in want):
+        return None, "地図の額が、出せるデータ.json の %s の額と違う" % ym
+    svg = {}
+    for lang in ("ja", "en"):
+        for k in ("wide", "narrow"):
+            try:
+                t = open(os.path.join(C56MAP_DIR, lang, k + ".svg"), encoding="utf-8").read()
+            except OSError:
+                return None, "地図の絵（%s/%s.svg）が無い" % (lang, k)
+            if not t.startswith("<svg") or "<script" in t:
+                return None, "地図の絵（%s/%s.svg）の形が違う" % (lang, k)
+            miss = [a for a in want if htmlesc(c56_money(want[a], lang)) not in t]
+            if miss:
+                return None, "地図の絵（%s/%s.svg）に %s の額が無い" % (lang, k, "・".join(miss))
+            svg[(lang, k)] = t
+    return dict(meta, svg=svg, want=want), ""
+
+
+def htmlesc(t):
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def c56map_html(d, lang):
+    """「ひと目で見る」の最後の段: 管区ごとの1か月の売上の地図（COLUMN 56 の図1 と同じ絵・最新の月だけ）。地図が無い・月や額が合わない日は空（段を落とす）。"""
+    if "v" not in _C56:
+        _C56["v"] = c56map_read()
+        if not _C56["v"][0]:
+            print("注: 管区ごとの売上の地図の段を落とした: %s" % _C56["v"][1])
+    m = _C56["v"][0]
+    if not m:
+        return ""
+    J = lang == "ja"
+    ym = m["month"]
+    tx = (m.get("text") or {}).get(lang) or {}
+    made = str(d.get("_made_on") or d.get("made_on") or "")[:7]
+    prev = ""
+    if len(made) == 7:
+        y, mo = int(made[:4]), int(made[5:7])
+        prev = "%04d-%02d" % (y - (mo == 1), 12 if mo == 1 else mo - 1)
+    lab = (m.get("label") or {}).get(lang) or ym
+    if J:
+        h = ("先月（%s）、2MW の蓄電所1基は管区でいくら売り上げたか" % lab) if ym == prev else "%s、2MW の蓄電所1基は管区でいくら売り上げたか" % lab
+    else:
+        h = ("Last month (%s): revenue of one 2MW battery, by area" % lab) if ym == prev else "%s: revenue of one 2MW battery, by area" % lab
+    w = m["want"]
+    hi_, lo_ = max(w.values()), min(w.values())
+    tops = [a for a in w if w[a] == hi_]                                 # 同じ額の管区は全部並べる（2026-10 は東北と九州が同じ額）
+    bots = [a for a in w if w[a] == lo_]
+    nm = (lambda xs: "と".join(xs)) if J else (lambda xs: " and ".join(AREA_EN[a] for a in xs))
+    if J:
+        lead = ("2MW・8MWh の蓄電所1基が、1か月に売り上げる額を、公表データから当社が計算しました（料金を引く前・税抜）。"
+                "いちばん多いのは%s（%s）、いちばん少ないのは%s（%s）です。" % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
+        more = "くわしくは COLUMN 56「2MW の蓄電所は、どこで、いくら稼げるか」（20か月の動き・手元に残る額・市場ごとの内訳）→"
+    else:
+        lead = ("What one 2MW / 8MWh battery takes in over a month, calculated by ScienceX from published data (before charges, excluding tax). "
+                "Highest: %s (%s). Lowest: %s (%s)." % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
+        more = "More in COLUMN 56, “Where, and how much, can a 2MW battery storage plant earn?” (20 months, money left in hand, by market) →"
+    foot = "　".join(x for x in (tx.get("note"), tx.get("src")) if x)      # 「卸＝…」の言葉の行は、内訳の札の無いこの地図には要らない
+    return "\n".join([
+        '<h3 id="c56map">%s</h3>' % esc(h),
+        '<p class="fl-ez-hint">%s</p>' % esc(lead),
+        '<figure class="fl-c56"><div class="w">%s</div><div class="n">%s</div><figcaption>%s</figcaption></figure>' % (
+            m["svg"][(lang, "wide")], m["svg"][(lang, "narrow")], esc(foot)),
+        '<ul class="fl-ez-ah"><li class="m"><a href="%s">%s</a></li></ul>' % (C56_PATH[lang], esc(more))])
 
 
 EZ_CSS = """
@@ -4939,6 +5057,13 @@ EZ_CSS = """
 .fl-ez-ah .d{display:inline-block;min-width:9.5em;font-weight:800;color:var(--navy)}
 .fl-ez-ah .e{display:block;font-size:.84rem;color:var(--text-2)}
 .fl-ez-mv li.m,.fl-ez-ah li.m{font-size:.86rem;font-weight:700}
+.fl-c56{margin:6px 0 4px;background:#F5F8FC;border:1px solid var(--border);border-radius:12px;padding:10px}
+.fl-c56 svg{display:block;width:100%;height:auto;background:#fff;border-radius:8px}
+.fl-c56 svg text{font-family:'Noto Sans JP','Hiragino Sans',sans-serif}
+.fl-c56 .n{display:none}
+.fl-c56 .n svg{max-width:400px;margin:0 auto}
+.fl-c56 figcaption{font-size:.78rem;color:var(--text-2);line-height:1.65;margin:8px 2px 0}
+@media (max-width:600px){.fl-c56 .w{display:none}.fl-c56 .n{display:block}.fl-c56{padding:6px}}
 .fl-ez-go{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .fl-more{margin:0}
 .fl-more>summary{list-style:none;cursor:pointer;padding:6px 0 22px}
@@ -5727,6 +5852,7 @@ def main():
         latest_issue_en = ""
     else:
         latest_issue_en = latest_issue
+    c56map_refresh()                                  # 管区ごとの売上の地図（COLUMN 56 の図1）を、出せるデータ.json の最後の月で作り直す
     figs, ferr = load_figs(d)
     if not figs:
         print("NG " + ferr + "（何も書かない）")
