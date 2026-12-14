@@ -165,7 +165,7 @@ def no_none(h, why=""):
 
 def head_of(html):
     """頭（hero）と、「くわしく」の頭（時点の札・目次）。2026-12-08 から時点の札は「くわしく」の中。"""
-    h = html.split('<section class="hero">')[1].split("</section>")[0]
+    h = re.split(r'<section class="hero[^"]*"[^>]*>', html)[1].split("</section>")[0]
     if '<details class="fl-more" id="more">' in html:
         h += html.split('<details class="fl-more" id="more">')[1].split('<section class="md" id="')[0]
     return h
@@ -179,12 +179,14 @@ def check_page(html, lang, d, order=None):
     assert ids == order, ids
     labels = re.findall(r'<section class="md" id="[^"]+"><div class="container rp-body">\s*<div class="section-label">(\d\d)</div>', html)
     assert labels == ["%02d" % i for i in range(1, len(order) + 1)], labels
-    hero = html.split('<section class="hero">')[1].split("</div></section>")[0]
-    assert html.count('<section class="hero">') == 1 and 'class="fl-one"' in hero, "頭の1行の説明"
+    hero = re.split(r'<section class="hero[^"]*"[^>]*>', html)[1].split("</div></section>")[0]
+    # 2026-12-15 中島「ヘッダーが厚すぎでNotePCではいらない」: ひと目での段がある頁の頭は名前と更新の日時の1段だけ（1文の説明は置かない）
+    assert len(re.findall(r'<section class="hero', html)) == 1 and ('class="fl-one"' not in hero if 'id="easy"' in html else 'class="fl-one"' in hero), "頭の形"
+    assert 'id="easy"' not in html or '<section class="hero fl-hz" id="flhero">' in html, "ひと目での頁の頭は1段（fl-hz）"
     # 頭は「ひと目で」（あす・1週間・先月・管区の違い）、時点の札・目次・節は「くわしく」の中
     # （2026-12-08 中島「ほとんどは簡単にみて明日、１週間、先月の結果と数日先の予測、管区の違いを見たい。あとはマニアックな人」）
     assert html.count('id="easy"') == 1 and html.count('<details class="fl-more" id="more">') == 1, "ひと目でと、くわしくの畳み"
-    assert html.index('<section class="hero">') < html.index('id="easy"') < html.index('id="more"') < html.index('<section class="md" id="'), "頭→ひと目で→くわしく（節はその中）"
+    assert html.index('<section class="hero') < html.index('id="easy"') < html.index('id="more"') < html.index('<section class="md" id="'), "頭→ひと目で→くわしく（節はその中）"
     for k in ('id="ez-tiles"', 'id="ez-chart"', 'id="ez-diff"'):
         assert html.count(k) == 1, k
     top = html.split('<details class="fl-more" id="more">')[1].split('<section class="md" id="')[0]
@@ -479,6 +481,27 @@ def c56map_fixture(root, month="2026-10", reader_last=None, rev=None, drop=None,
                 '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" class="c56svg c56%ssvg">%s</svg>' % (k[0], t))
 
 
+def c56mini_fixture(root, mrev=None, nomini=None):
+    """小さな地図の合成: 大きな地図の合成に、月ごとの数（2025-04 と 2026-10）と mini.svg を足す。mrev＝meta の月ごとの額を差し替える（合わない日の試し）。"""
+    c56map_fixture(root)
+    meta = json.load(open(os.path.join(root, "meta.json"), encoding="utf-8"))
+    rd = json.load(open(os.path.join(root, "reader.json"), encoding="utf-8"))
+    months = []
+    for ym in rd["月"]:
+        rv = dict((mrev or {}).get(ym) or rd["1_売上_20か月"][ym])
+        months.append({"ym": ym, "rev": rv, "fill": {a: "#336699" for a in rv}, "lo": min(rv.values()), "hi": max(rv.values())})
+    lab = {"ja": {"2025-04": "2025年4月", "2026-10": "2026年10月"}, "en": {"2025-04": "Apr 2025", "2026-10": "Oct 2026"}}
+    meta["months"] = months
+    meta["months_text"] = {lg: [{"ym": m["ym"], "label": lab[lg][m["ym"]], "amt": [b.c56_money(rd["1_売上_20か月"][m["ym"]][a], lg) for a in C56_REV],
+                                 "lo": b.c56_money(m["lo"], lg), "hi": b.c56_money(m["hi"], lg)} for m in months] for lg in ("ja", "en")}
+    json.dump(meta, open(os.path.join(root, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    for lg in ("ja", "en"):
+        if nomini == lg:
+            continue
+        pg = "".join('<polygon class="pg" data-i="%d" points="0,0 1,1 0,1" fill="#336699"/>' % i for i in range(9))
+        open(os.path.join(root, lg, "mini.svg"), "w", encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" aria-label="x">%s</svg>' % pg)
+
+
 def c56map_use(root):
     b.C56MAP_DIR, b.C56_DATA = root, os.path.join(root, "reader.json")
     b._C56.clear()
@@ -508,11 +531,10 @@ def c56map_tests(d):
                 assert (("いちばん多いのは東北（1,578万円）、いちばん少ないのは四国（487万円）です。" if J else "Highest: Tohoku (¥15.78M). Lowest: Shikoku (¥4.87M).") in lead), lead
                 assert ('href="%s"' % b.C56_PATH[lang]) in ez, "COLUMN 56 へのリンク"
                 i = ez.index('<h3 id="c56map">')
-                ah = "これから1週間の予定" if J else "Coming up this week"
-                assert ah not in ez or ez.index(ah) < i, "地図は予定の後"
-                assert i < ez.index('class="fl-ez-go"'), "地図は予定の後・リンクの前（月に1回変わる物は後）"
+                # 2026-12-15 中島「日本地図の（先月）をTOPに」: 地図は「ひと目で」の頭（市場の切り替え・数字の札・図の前）
+                assert i < ez.index('class="fl-ez-ctl"'), "地図は「ひと目で」の頭"
                 for s_ in ("ez-chart", "ez-tiles"):
-                    assert ez.index('id="%s"' % s_) < i, s_
+                    assert i < ez.index('id="%s"' % s_), s_
                 assert not b.safety([ez], None if J else b.brp.FORBIDDEN_EN), "公開してはいけない語が無い"
             # 同じ額の管区は全部並べる（2026-10 の本当の数は 東北と九州が 1,578万円で同じ）
             c56map_fixture(t, rev=dict(C56_REV, 九州=1578), reader_rev=dict(C56_REV, 九州=1578))
@@ -527,6 +549,33 @@ def c56map_tests(d):
             c56map_use(t)
             h = b.render(x, "ja", "2026-11-24", "2026-11", allf)[0]
             assert '<h3 id="c56map">2026年9月、2MW の蓄電所1基は管区でいくら売り上げたか</h3>' in h
+        # 月を選べる小さな地図（2026-12-15 中島「ここにも月の切り替えボタン入れて」「この日本地図のは小さくするかな？」）
+        with tempfile.TemporaryDirectory() as t:
+            c56mini_fixture(t)
+            c56map_use(t)
+            for lang in ("ja", "en"):
+                J = lang == "ja"
+                h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
+                ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
+                assert ez.count('id="fl-c56m"') == 1 and 'class="fl-c56"' not in ez, "小さな地図が1つ（大きな地図は出さない）"
+                blk = ez.split('id="fl-c56m"')[1].split("</div>\n<details")[0]
+                assert blk.count("<option") == 2 and re.search(r'<option value="1" selected>%s' % re.escape("2026年10月（先月）" if J else "Oct 2026 (last month)"), blk), "最新の月（先月）を選んだ形"
+                assert blk.count('<li data-i=') == 9 and blk.count('class="pg"') >= 9
+                for a, v in C56_REV.items():
+                    assert htmllib.escape(b.c56_money(v, lang), quote=False) in blk, (lang, a)
+                lead = htmllib.unescape(blk.split('<p class="ld">')[1].split("</p>")[0])
+                assert lead == ("2026年10月（先月）は、いちばん多いのが東北（1,578万円）、いちばん少ないのが四国（487万円）でした。" if J else
+                                "Oct 2026 (last month): highest Tohoku (¥15.78M), lowest Shikoku (¥4.87M)."), lead
+                js = ez.split('id="fl-c56m"')[1].split("<script>")[1].split("</script>")[0]
+                assert '"m":[' in js and "2025年4月" in js if J else "Apr 2025" in js
+                assert ez.index('id="fl-c56m"') < ez.index('class="fl-ez-ctl"'), "小さな地図は「ひと目で」の頭"
+                assert not b.safety([ez], None if J else b.brp.FORBIDDEN_EN), "公開してはいけない語が無い"
+        for kw in (dict(mrev={"2025-04": dict(C56_REV, 東京=2)}), dict(nomini="en")):        # 月ごとの額が合わない・小さな絵が無い日は大きな地図に戻す
+            with tempfile.TemporaryDirectory() as t:
+                c56mini_fixture(t, **kw)
+                c56map_use(t)
+                h = b.render(x, "en", "2026-11-24", "2026-11", allf)[0]
+                assert 'id="fl-c56m"' not in h and 'class="fl-c56"' in h, ("小さな地図を使えない日は大きな地図", kw)
         bad = [dict(reader_last="2026-11"), dict(rev=dict(C56_REV, 東京=946)), dict(drop=("en", "narrow"))]
         for kw in bad:
             with tempfile.TemporaryDirectory() as t:
@@ -811,7 +860,7 @@ def movers_tests(d):
         hp = b.render(pmx, lang, "2026-11-24", "2026-11", allf)[0]
         hero = htmllib.unescape(head_of(hp))
         assert ('<time datetime="2026-11-24T14:52+09:00">%s%s14:52%s</time>' % (b.dw("2026-11-24", lang), "" if J else ", ", "" if J else " JST")) in hero, "頭に更新の日時"
-        assert ("毎日15時すぎに、次の日の決まった値段を足します" if J else "Every day after 15:00 JST we add the next day's settled prices") in hero
+        assert ("毎日15時すぎに次の日の値段を足し、朝7時ごろに見通しを作り直します。" if J else "Next-day prices added after 15:00 JST; outlook rebuilt around 7:00 JST.") in hero   # 頭は1段（2026-12-15）
         assert ("値段の取得</small> 11月24日 14:45" if J else "Prices fetched</small> Nov 24 14:45 JST") in hero, "札に値段を取った日時"
         assert ("毎日更新（見通し）" if J else "Updated daily (outlook)") in hero and ("毎朝" not in hero if J else "every morning" not in hero)
         # 午後の版で見通しが「作った日の次の次の日」から始まる日: 札と図は「あす」と書かず日付（頁は次の日の朝も読まれる）
