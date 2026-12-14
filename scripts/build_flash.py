@@ -5001,16 +5001,17 @@ def c56map_html(d, lang):
     else:
         h = ("Last month (%s): revenue of one 2MW battery, by area" % lab) if ym == prev else "%s: revenue of one 2MW battery, by area" % lab
     w = m["want"]
-    top = max(w, key=lambda a: w[a])
-    bot = min(w, key=lambda a: w[a])
-    nm = (lambda a: a) if J else (lambda a: AREA_EN[a])
+    hi_, lo_ = max(w.values()), min(w.values())
+    tops = [a for a in w if w[a] == hi_]                                 # 同じ額の管区は全部並べる（2026-10 は東北と九州が同じ額）
+    bots = [a for a in w if w[a] == lo_]
+    nm = (lambda xs: "と".join(xs)) if J else (lambda xs: " and ".join(AREA_EN[a] for a in xs))
     if J:
         lead = ("2MW・8MWh の蓄電所1基が、1か月に売り上げる額を、公表データから当社が計算しました（料金を引く前・税抜）。"
-                "いちばん多いのは%s（%s）、いちばん少ないのは%s（%s）です。" % (nm(top), c56_money(w[top], lang), nm(bot), c56_money(w[bot], lang)))
+                "いちばん多いのは%s（%s）、いちばん少ないのは%s（%s）です。" % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
         more = "くわしくは COLUMN 56「2MW の蓄電所は、どこで、いくら稼げるか」（20か月の動き・手元に残る額・市場ごとの内訳）→"
     else:
         lead = ("What one 2MW / 8MWh battery takes in over a month, calculated by ScienceX from published data (before charges, excluding tax). "
-                "Highest: %s (%s). Lowest: %s (%s)." % (nm(top), c56_money(w[top], lang), nm(bot), c56_money(w[bot], lang)))
+                "Highest: %s (%s). Lowest: %s (%s)." % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
         more = "More in COLUMN 56, “Where, and how much, can a 2MW battery storage plant earn?” (20 months, money left in hand, by market) →"
     foot = "　".join(x for x in (tx.get("note"), tx.get("src")) if x)      # 「卸＝…」の言葉の行は、内訳の札の無いこの地図には要らない
     return "\n".join([

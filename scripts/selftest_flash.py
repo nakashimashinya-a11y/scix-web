@@ -460,11 +460,11 @@ def area_reasons_tests(d):
 C56_REV = {"北海道": 1181, "東北": 1578, "東京": 945, "中部": 864, "北陸": 778, "関西": 691, "中国": 845, "四国": 487, "九州": 1577}   # 合成の額（最多と最少が1つに決まる）
 
 
-def c56map_fixture(root, month="2026-10", reader_last=None, rev=None, drop=None):
+def c56map_fixture(root, month="2026-10", reader_last=None, rev=None, drop=None, reader_rev=None):
     """合成の地図（meta.json と日英の SVG）と、合成の 出せるデータ.json（月の並びと 1_売上_20か月 だけ）。"""
     rev = dict(rev or C56_REV)
     last = reader_last or month
-    rd = {"月": ["2025-04", last], "1_売上_20か月": {"2025-04": {a: 1 for a in C56_REV}, last: dict(C56_REV)}}
+    rd = {"月": ["2025-04", last], "1_売上_20か月": {"2025-04": {a: 1 for a in C56_REV}, last: dict(reader_rev or C56_REV)}}
     json.dump(rd, open(os.path.join(root, "reader.json"), "w", encoding="utf-8"), ensure_ascii=False)
     meta = {"month": month, "label": {"ja": "%d年%d月" % (int(month[:4]), int(month[5:])), "en": "Oct 2026"}, "rev": rev,
             "text": {"ja": {"note": "注の字。", "words": "卸＝卸電力市場", "src": "出典: 合成"}, "en": {"note": "Note.", "words": "Words.", "src": "Source: test"}}}
@@ -514,6 +514,14 @@ def c56map_tests(d):
                 for s_ in ("ez-chart", "ez-tiles"):
                     assert ez.index('id="%s"' % s_) < i, s_
                 assert not b.safety([ez], None if J else b.brp.FORBIDDEN_EN), "公開してはいけない語が無い"
+            # 同じ額の管区は全部並べる（2026-10 の本当の数は 東北と九州が 1,578万円で同じ）
+            c56map_fixture(t, rev=dict(C56_REV, 九州=1578), reader_rev=dict(C56_REV, 九州=1578))
+            c56map_use(t)
+            for lang in ("ja", "en"):
+                h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
+                lead = htmllib.unescape(h.split('<h3 id="c56map">')[1].split("</p>")[0])
+                assert (("いちばん多いのは東北と九州（1,578万円）、いちばん少ないのは四国（487万円）です。" if lang == "ja"
+                         else "Highest: Tohoku and Kyushu (¥15.78M). Lowest: Shikoku (¥4.87M).") in lead), lead
             # 先月でない月（作るのが遅れた月）は月の名前で
             c56map_fixture(t, month="2026-09", reader_last="2026-09")
             c56map_use(t)
