@@ -136,11 +136,35 @@
     if (!label) return '<div class="sc-gs"><div class="bar"><i style="width:' + pct + '%"></i></div></div>';   // 英語の言葉が無い段は、棒だけ
     return '<div class="sc-gs"><div class="bar"><i style="width:' + pct + '%"></i></div><span class="now">' + esc(L.now) + ': <b>' + esc(label) + '</b></span></div>';
   }
+  /* 運転・運転開始の箱（3つめ）は、蓄電所マーケットのカードと同じ元＝口の codEst（{ kind, label, labelEn, sub, subEn }）から出す（2026-12-14・トップの /site-cards.js と同じ分け方）。
+     手続きの段（gs）だけで「運転中」と決めると、完工して連系を待っている案件（kind 'received'）まで運転中と出る。
+       market・running … 運転中（字と添えの字は前のまま）／received … 完工・受電済み（添え: 連系は◯年◯月の予定／連系の時期は確認中）／
+       building … 施工中・設備完成（添え: ◯年◯月 運転開始予定）／date・est … ◯年◯月（添え: 以降の予定・年内の予定・見込み。日付の字はマーケットのカードと同じ年と月）／
+       lead・apply（入金から約◯か月）と、この部品の知らない種類 … codEst からは出さない
+     見出しの分け方はマーケットのカードと同じ（運転中・完工＝運転／日付・施工中＝運転開始）。字の形が思った物でなければ、codEst からは出さない（英語の帯には、英語で返らない字を出さない）。
+     codEst から箱を作れなかった時は、口が運転開始の日付（op.cod）を返していれば前からの日付の箱（2027/9/30 の形）。段だけで「運転中」とは出さない。
+     codEst の無いカード（前の形の答え）は、specHtml の前からの道（段と op）のまま */
+  var EST_HEAD = { received: 'op', building: 'cod', date: 'cod', est: 'cod' };
+  function estWord(v, max) { v = typeof v === 'string' ? v.trim() : ''; return v.length <= max && !(LANG === 'en' && JA_RX.test(v)) ? v : ''; }
+  function estHtml(e, kind) {
+    var head = Object.prototype.hasOwnProperty.call(EST_HEAD, kind) ? EST_HEAD[kind] : '';
+    if (!head) return '';
+    var en = LANG === 'en', lab = estWord(en ? e.labelEn : e.label, 40), sub = estWord(en ? e.subEn : e.sub, 48);
+    if ((kind === 'date' || kind === 'est') && !(en ? /20\d{2}/ : /^20\d{2}年/).test(lab)) return '';
+    if (!lab) return '';
+    return '<div><small>' + esc(L[head]) + '</small><b>' + esc(lab) + '</b>' + (sub ? '<span class="sc-cm">' + esc(sub) + '</span>' : '') + '</div>';
+  }
   function specHtml(c) {
-    var k = stepKey(c), op = c.op || {}, running = k === 'market' || k === 'complete' || op.running;
+    var k = stepKey(c), op = c.op || {};
+    var e = c.codEst && typeof c.codEst === 'object' ? c.codEst : null, kind = e && typeof e.kind === 'string' ? e.kind : '';
+    var running = e ? (kind === 'market' || kind === 'running') : (k === 'market' || k === 'complete' || op.running);
     var third = '';
     if (running) third = '<div><small>' + esc(L.op) + '</small><b>' + esc(L.run) + '</b>' + (op.ym && ymText(op.ym) ? '<span class="sc-cm">' + esc(LANG === 'en' ? L.completed + ' ' + ymText(op.ym) : ymText(op.ym) + ' ' + L.completed) + '</span>' : '') + '</div>';
-    else if (op.cod) third = '<div><small>' + esc(L.cod) + '</small><b>' + esc(slash(op.cod)) + '</b></div>';
+    else {
+      if (e) third = estHtml(e, kind);
+      // codEst の無いカードと、codEst から箱を作れなかった時（入金から約◯か月・知らない種類・字の形が違う）: 口が運転開始の日付（op.cod）を返していれば、前からの日付の箱（出ていた日付を黙って消さない）
+      if (!third && op.cod) third = '<div><small>' + esc(L.cod) + '</small><b>' + esc(slash(op.cod)) + '</b></div>';
+    }
     var cells = [];
     if (c.mw) cells.push('<div><small>' + esc(L.out) + '</small><b>' + esc(c.mw) + '<i class="u"> MW</i></b></div>');
     if (c.capacityMwh) cells.push('<div><small>' + esc(L.cap) + '</small><b>' + esc(c.capacityMwh) + '<i class="u"> MWh</i></b></div>');

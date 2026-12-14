@@ -22,6 +22,9 @@
 //  ・2026-12-02: コラム（日・英・中）には帯を出さない（日本語のコラムの半分で比べて差が無かった）。代わりにコラムの HTML に焼いた
 //    売り案件への1行の入口（scripts/add_column_market_entry.py）を、6. で確かめる: 読み始めと本文の終わりに1つずつ・行き先は表のとおり・
 //    押すと ?src=<頁の印>&pos=top|end のまま（7a が替えない）・GA4 の market_click は placement=col-top|col-end・src_mark は頁の印・携帯の幅で横に広がらない
+//  ・2026-12-14: カードの運転・運転開始の箱（3つめ）は、口の codEst（マーケットのカードと同じ元）の種類どおりに出す（7.）。帯（/market-strip.js）とトップ（/site-cards.js・日英中）の両方:
+//    運転中と出すのは market・running だけ（完工して連系を待つ received は「完工・受電済み」）・日付は年と月・「以降」「年内」「見込み」は添えの字・
+//    入金から約◯か月（lead・apply）と知らない種類は codEst からは出さない（口が運転開始の日付 op.cod を返していれば、前からの日付の箱）・codEst の無い前の形の答えは前の字のまま
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -409,6 +412,72 @@ for (const url of ['/research/flash', '/knowledge', '/company', '/market-data', 
       await p.close();
     }
   }
+}
+
+// ---- 7. 運転・運転開始の箱（3つめ）は口の codEst から出す（2026-12-14・帯の /market-strip.js とトップの /site-cards.js で同じ分け方） ----
+//   作り物の codEst（種類ごと）で、箱の [見出し, 値, 添えの字] を言葉ごとに見る。null＝箱を出さない
+{
+  const est = (kind, label, labelEn, sub = '', subEn = '', ym = '') => ({ kind, label, labelEn, sub, subEn, ym });
+  const GS_DONE = { level: 1, steps: [{ key: 'study' }, { key: 'complete' }] }, GS_MKT = { level: 1, steps: [{ key: 'study' }, { key: 'market' }] };
+  const CASES = [
+    // 運転中と出すのは market・running だけ（字と添えの字は前のまま）
+    { o: { gs: GS_MKT, op: { running: true, ym: '2099-08' }, codEst: est('market', '運転中', 'Operating', '需給調整市場に参加中', 'In the balancing market', '2099-08') }, ja: ['運転', '運転中', '2099年8月 完工'], en: ['Operation', 'Operating', 'Completed Aug 2099'], zh: ['运行', '运行中', '2099年8月 竣工'] },
+    { o: { gs: GS_DONE, op: { running: true }, codEst: est('running', '運転中', 'Operating') }, ja: ['運転', '運転中', ''], en: ['Operation', 'Operating', ''], zh: ['运行', '运行中', ''] },
+    // received（完工して連系を待つ）: 段が完工でも「運転中」と出さない
+    { o: { gs: GS_DONE, op: { cod: '2099-01' }, codEst: est('received', '完工・受電済み', 'Built, powered up', '連系は2099年1月の予定', 'Grid connection planned Jan 2099', '2099-01') }, ja: ['運転', '完工・受電済み', '連系は2099年1月の予定'], en: ['Operation', 'Built, powered up', 'Grid connection planned Jan 2099'], zh: ['运行', '已竣工并受电', '预计2099年1月并网'] },
+    { o: { gs: GS_DONE, codEst: est('received', '完工・受電済み', 'Built, powered up', '連系の時期は確認中', 'Grid connection date being confirmed') }, ja: ['運転', '完工・受電済み', '連系の時期は確認中'], en: ['Operation', 'Built, powered up', 'Grid connection date being confirmed'], zh: ['运行', '已竣工并受电', '并网时间确认中'] },
+    // building（施工中・設備完成）
+    { o: { op: { cod: '2099-06' }, codEst: est('building', '施工中', 'Under construction', '2099年6月 運転開始予定', 'COD planned Jun 2099', '2099-06') }, ja: ['運転開始', '施工中', '2099年6月 運転開始予定'], en: ['COD', 'Under construction', 'COD planned Jun 2099'], zh: ['预计运行', '施工中', '预计2099年6月运行'] },
+    { o: { codEst: est('building', '設備完成', 'Built (awaiting grid connection)', '2099年6月以降 運転開始予定', 'COD planned Jun 2099 or later', '2099-06') }, ja: ['運転開始', '設備完成', '2099年6月以降 運転開始予定'], en: ['COD', 'Built (awaiting grid connection)', 'COD planned Jun 2099 or later'], zh: ['预计运行', '设备已建成', '预计2099年6月及以后运行'] },
+    // date: op.cod が在っても、字はマーケットのカードと同じ年と月（前の 2099/9/30 の形は codEst の無い時だけ）
+    { o: { op: { cod: '2099-09-30' }, codEst: est('date', '2099年9月', 'Sep 2099', '', '', '2099-09') }, ja: ['運転開始', '2099年9月', ''], en: ['COD', 'Sep 2099', ''], zh: ['预计运行', '2099年9月', ''] },
+    // date の「以降」「年内」: op.cod が空でも箱が出る（直す前は箱ごと出なかった）
+    { o: { codEst: est('date', '2099年3月', 'Mar 2099', '以降の予定', 'or later', '2099-03') }, ja: ['運転開始', '2099年3月', '以降の予定'], en: ['COD', 'Mar 2099', 'or later'], zh: ['预计运行', '2099年3月', '及以后'] },
+    { o: { codEst: est('date', '2098年度下期', 'FY2098 H2', '以降の予定', 'or later', '2098-10') }, ja: ['運転開始', '2098年度下期', '以降の予定'], en: ['COD', 'FY2098 H2', 'or later'], zh: ['预计运行', '2098年度下期', '及以后'] },
+    { o: { codEst: est('date', '2099年12月', 'Dec 2099', '年内の予定', 'Within the year', '2099-12') }, ja: ['運転開始', '2099年12月', '年内の予定'], en: ['COD', 'Dec 2099', 'Within the year'], zh: ['预计运行', '2099年12月', '年内'] },
+    // est（入金の月＋工期の見込み）
+    { o: { codEst: est('est', '2099年5月', 'May 2099', '見込み', 'Estimate', '2099-05') }, ja: ['運転開始', '2099年5月', '見込み'], en: ['COD', 'May 2099', 'Estimate'], zh: ['预计运行', '2099年5月', '估算'] },
+    // lead・apply（入金から約◯か月）は出さない
+    { o: { codEst: est('lead', '入金から約18 か月', '~18 months after grid-fee payment', '連系の見込み', 'Expected grid connection') }, ja: null, en: null, zh: null },
+    { o: { codEst: est('apply', '申込みから約24 か月', '~24 months after application', '連系の見込み', 'Expected grid connection') }, ja: null, en: null, zh: null },
+    // codEst の無い前の形の答え: 前の道のまま（日付は 2099/9/30 の形・段が完工なら運転中）
+    { o: { op: { cod: '2099-09-30' } }, ja: ['運転開始', '2099/9/30', ''], en: ['COD', '2099/9/30', ''], zh: ['预计运行', '2099/9/30', ''] },
+    { o: { gs: GS_DONE }, ja: ['運転', '運転中', ''], en: ['Operation', 'Operating', ''], zh: ['运行', '运行中', ''] },
+    { o: {}, ja: null, en: null, zh: null },
+    // 落ち先: codEst から箱を作れなかった時（知らない種類・日付の字の形が違う・入金から約◯か月）は、口が運転開始の日付（op.cod）を返していれば前からの日付の箱（出ていた日付を黙って消さない）。
+    //         段が完工でも「運転中」とは出さない。op.cod が無ければ箱なし。received は op.cod が在っても完工の字（落ち先に行かない＝上の3つめ）
+    { o: { gs: GS_DONE, op: { cod: '2099-01' }, codEst: est('testing', '試験の種類', 'Test kind') }, ja: ['運転開始', '2099/1', ''], en: ['COD', '2099/1', ''], zh: ['预计运行', '2099/1', ''] },
+    { o: { gs: GS_DONE, codEst: est('testing', '試験の種類', 'Test kind') }, ja: null, en: null, zh: null },
+    { o: { op: { cod: '2099-09-30' }, codEst: est('date', '未定', 'TBD') }, ja: ['運転開始', '2099/9/30', ''], en: ['COD', '2099/9/30', ''], zh: ['预计运行', '2099/9/30', ''] },
+    { o: { op: { cod: '2099-03-31' }, codEst: est('lead', '入金から約18 か月', '~18 months after grid-fee payment', '連系の見込み', 'Expected grid connection') }, ja: ['運転開始', '2099/3/31', ''], en: ['COD', '2099/3/31', ''], zh: ['预计运行', '2099/3/31', ''] },
+    // 守り: 長すぎる添えの字は添えない／字はそのまま（タグにしない）／中国語は表に無い添えの字を添えない・表に無い値なら箱を出さない／
+    //       英語は英語で返らない字を出さない／種類か字の欠けた codEst は出さない（段が完工でも運転中にしない）
+    { o: { codEst: est('date', '2099年7月', 'Jul 2099', '試験'.repeat(25), 'test '.repeat(10)) }, ja: ['運転開始', '2099年7月', ''], en: ['COD', 'Jul 2099', ''], zh: ['预计运行', '2099年7月', ''] },
+    { o: { gs: GS_DONE, codEst: est('received', '完工', 'Built', '試験の<i>添え</i>', 'Test <i>note</i>') }, ja: ['運転', '完工', '試験の<i>添え</i>'], en: ['Operation', 'Built', 'Test <i>note</i>'], zh: ['运行', '已竣工', ''] },
+    { o: { gs: GS_DONE, codEst: est('received', '試験の値', 'Test value') }, ja: ['運転', '試験の値', ''], en: ['Operation', 'Test value', ''], zh: null },
+    { o: { codEst: est('date', '2099年4月', '2099年4月') }, ja: ['運転開始', '2099年4月', ''], en: null, zh: ['预计运行', '2099年4月', ''] },
+    { o: { codEst: { kind: 'date' } }, ja: null, en: null, zh: null },
+    { o: { gs: GS_DONE, codEst: { label: '運転中', labelEn: 'Operating' } }, ja: null, en: null, zh: null }
+  ];
+  const sets = (size, tag) => { const names = []; for (let a = 0; a < CASES.length; a += size) { const n = tag + a; names.push(n);
+    CARDS[n] = { cards: CASES.slice(a, a + size).map((c, j) => fake(a + j, c.o)) }; CARDS_EN[n] = { cards: CASES.slice(a, a + size).map((c, j) => fakeEn(a + j, c.o)) }; NEEDS[n] = NEEDS.empty; } return names; };   // トップは買主のリクエストの口も読む＝0件で答える
+  const TOP = sets(12, 'codT'), STRIP = sets(4, 'codS');   // トップは12枚まで・帯は4枚まで＝組に分けて全部の場合を見る
+  const CELLS = (sel) => `(() => [...document.querySelectorAll('${sel} article.sc')].map((a) => { const d = a.querySelectorAll('.sc-spec > div'), x = d.length === 3 ? d[2] : null; const t = (q) => { const el = x.querySelector(q); return el ? el.textContent : ''; };
+    return { i: Number(a.getAttribute('data-id').split('-')[1]) - 1, n: d.length, cell: x ? [t('small'), t('b'), t('.sc-cm')] : null, tags: x ? x.querySelectorAll('small *, b *, .sc-cm *').length : 0 }; }))()`;
+  const seen = { ja: new Set(), en: new Set(), zh: new Set(), jaS: new Set(), enS: new Set() };
+  const check = async (url, lang, sel, set, mobile) => {
+    const p = await page(mobile ? { w: 375, h: 812, mobile: true, cards: set } : { cards: set }); await p.go(BASE + url);
+    const got = await p.eval(CELLS(sel)), at = `[${url} ${set}${mobile ? ' 375px' : ''}] `, key = lang.slice(0, 2);
+    const bad = got.filter((g) => { const want = CASES[g.i][key]; seen[lang].add(g.i); return JSON.stringify(g.cell) !== JSON.stringify(want) || g.n !== (want ? 3 : 2) || g.tags !== 0; });
+    ok(at + '運転・運転開始の箱が codEst の種類どおり（見出し・値・添えの字）', got.length > 0 && bad.length === 0, JSON.stringify(bad.map((g) => ({ i: g.i, got: g.cell, n: g.n, tags: g.tags }))));
+    const w = await p.eval(`({ scrollW: document.documentElement.scrollWidth, W: innerWidth, over: [...document.querySelectorAll('${sel} article.sc')].filter((a) => { const r = a.getBoundingClientRect(); return [...a.querySelectorAll('.sc-spec *')].some((x) => x.getBoundingClientRect().right > r.right + 0.5); }).length })`);
+    ok(at + '頁が横に広がらない・箱の字がカードからはみ出さない', w.scrollW <= w.W && w.over === 0, JSON.stringify(w));
+    await p.close();
+  };
+  for (const [url, lang] of [['/', 'ja'], ['/en', 'en'], ['/zh', 'zh']]) for (const set of TOP) for (const mobile of [false, true]) await check(url, lang, '#top-cards', set, mobile);
+  for (const [url, lang] of [['/knowledge', 'jaS'], ['/en/knowledge', 'enS']]) for (const set of STRIP) await check(url, lang, '.mks', set, false);
+  for (const [url, lang] of [['/knowledge', 'jaS'], ['/en/knowledge', 'enS']]) await check(url, lang, '.mks', STRIP[0], true);
+  for (const k of Object.keys(seen)) ok(`運転・運転開始の箱: ${k} で全部の場合（${CASES.length}）を見た`, seen[k].size === CASES.length, `${seen[k].size}/${CASES.length}`);
 }
 
 try { ws.close(); } catch { /* 閉じ済み */ }
