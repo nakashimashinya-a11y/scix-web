@@ -1,23 +1,23 @@
 {
- "asOf": "2026-12-13",
+ "asOf": "2026-12-14",
  "cod": {
-  "base": 275,
-  "live": 4,
-  "n": 117,
+  "base": 282,
+  "live": 8,
+  "n": 122,
   "rows": [
    {
-    "done": 22,
+    "done": 24,
     "half": "2026年度下期",
-    "n": 23,
+    "n": 25,
     "other": 0,
     "right": 1
    },
    {
     "done": 31,
     "half": "2027年度上期",
-    "n": 38,
+    "n": 39,
     "other": 0,
-    "right": 7
+    "right": 8
    },
    {
     "done": 22,
@@ -36,22 +36,22 @@
    {
     "done": 3,
     "half": "2028年度下期",
-    "n": 6,
+    "n": 7,
     "other": 0,
-    "right": 3
+    "right": 4
    },
    {
     "done": 2,
     "half": "2029年度以降",
-    "n": 7,
+    "n": 8,
     "other": 0,
-    "right": 5
+    "right": 6
    }
   ]
  },
  "frame": {
   "byArea": {
-   "madeOn": "2026-12-13",
+   "madeOn": "2026-12-14",
    "month": "2026-11",
    "rows": [
     {
@@ -177,12 +177,12 @@
    },
    {
     "area": "東京",
-    "list": 76,
+    "list": 75,
     "req": 14
    },
    {
     "area": "中部",
-    "list": 58,
+    "list": 59,
     "req": 11
    },
    {
@@ -192,17 +192,17 @@
    },
    {
     "area": "中国",
-    "list": 15,
+    "list": 17,
     "req": 5
    },
    {
     "area": "九州",
-    "list": 69,
+    "list": 73,
     "req": 5
    },
    {
     "area": "そのほかの管区",
-    "list": 7,
+    "list": 8,
     "req": 3
    }
   ],
@@ -219,19 +219,19 @@
     "req": 7
    }
   ],
-  "codKnown": 185,
+  "codKnown": 187,
   "codSet": 16,
-  "listings": 275,
+  "listings": 282,
   "requests": 18,
   "sale": [
    {
     "k": "完成渡し",
-    "list": 188,
+    "list": 187,
     "req": 6
    },
    {
     "k": "権利渡し",
-    "list": 88,
+    "list": 96,
     "req": 13
    }
   ],
@@ -239,17 +239,17 @@
   "stage": [
    {
     "k": "保証金支払済",
-    "list": 201,
+    "list": 206,
     "req": 3
    },
    {
     "k": "本回答あり",
-    "list": 158,
+    "list": 160,
     "req": 4
    },
    {
     "k": "工事負担金支払済",
-    "list": 107,
+    "list": 109,
     "req": 4
    }
   ],
@@ -258,7 +258,7 @@
   "voltage": [
    {
     "k": "高圧",
-    "list": 222,
+    "list": 223,
     "req": 16
    }
   ]
@@ -268,11 +268,11 @@
  "lead": {
   "all": {
    "median": 18,
-   "n": 130,
-   "q1": 8,
-   "q3": 27.75
+   "n": 135,
+   "q1": 9,
+   "q3": 28
   },
-  "base": 275,
+  "base": 282,
   "byArea": [
    {
     "k": "東北",
@@ -291,8 +291,8 @@
    {
     "k": "中部",
     "median": 18,
-    "n": 23,
-    "q1": 12.5,
+    "n": 22,
+    "q1": 15.75,
     "q3": 23
    },
    {
@@ -303,53 +303,60 @@
     "q3": 24
    },
    {
+    "k": "中国",
+    "median": 31,
+    "n": 5,
+    "q1": 25,
+    "q3": 36
+   },
+   {
     "k": "九州",
-    "median": 27.5,
-    "n": 38,
-    "q1": 12.5,
-    "q3": 31
+    "median": 28,
+    "n": 43,
+    "q1": 15,
+    "q3": 35
    }
   ],
   "byScheme": [
    {
     "k": "完成渡し",
-    "median": 9.5,
-    "n": 64,
+    "median": 9,
+    "n": 63,
     "q1": 6,
     "q3": 15
    },
    {
     "k": "権利渡し",
-    "median": 27,
-    "n": 65,
-    "q1": 18,
-    "q3": 35
+    "median": 28,
+    "n": 71,
+    "q1": 19.5,
+    "q3": 37
    }
   ],
   "byVoltage": [
    {
     "k": "高圧",
     "median": 12,
-    "n": 92,
+    "n": 91,
     "q1": 6,
     "q3": 18
    },
    {
     "k": "特別高圧",
-    "median": 31,
-    "n": 38,
+    "median": 32.5,
+    "n": 44,
     "q1": 28,
-    "q3": 40.5
+    "q3": 42
    }
   ],
-  "n": 130
+  "n": 135
  },
  "mix": {
   "all": {
-   "ehv": 50,
-   "hvDone": 178,
-   "hvRight": 40,
-   "n": 275,
+   "ehv": 56,
+   "hvDone": 177,
+   "hvRight": 42,
+   "n": 282,
    "other": 7
   },
   "rows": [
@@ -364,17 +371,17 @@
    {
     "area": "東京",
     "ehv": 4,
-    "hvDone": 59,
+    "hvDone": 58,
     "hvRight": 12,
-    "n": 76,
+    "n": 75,
     "other": 1
    },
    {
     "area": "中部",
     "ehv": 7,
-    "hvDone": 41,
+    "hvDone": 42,
     "hvRight": 9,
-    "n": 58,
+    "n": 59,
     "other": 1
    },
    {
@@ -388,25 +395,25 @@
    {
     "area": "中国",
     "ehv": 3,
-    "hvDone": 10,
-    "hvRight": 1,
-    "n": 15,
+    "hvDone": 11,
+    "hvRight": 2,
+    "n": 17,
     "other": 1
    },
    {
     "area": "九州",
-    "ehv": 28,
-    "hvDone": 32,
+    "ehv": 34,
+    "hvDone": 30,
     "hvRight": 8,
-    "n": 69,
+    "n": 73,
     "other": 1
    },
    {
     "area": "そのほかの管区",
     "ehv": 0,
     "hvDone": 6,
-    "hvRight": 1,
-    "n": 7,
+    "hvRight": 2,
+    "n": 8,
     "other": 0
    }
   ]
@@ -441,9 +448,9 @@
    "w": "一次調整力 +22MW、二次調整力① +1MW、二次調整力② −24MW、三次調整力① −249MW、複合商品 −281MW"
   }
  ],
- "sourceGeneratedAt": "2026-12-13T00:32:26.020Z",
+ "sourceGeneratedAt": "2026-12-14T06:48:28.037Z",
  "survey": {
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-14",
   "funnel": {
    "buckets": {
     "10to49": 6,
@@ -455,51 +462,51 @@
    "steps": [
     {
      "key": "all",
-     "max": 275,
-     "median": 275,
-     "min": 275,
-     "q1": 275,
-     "q3": 275
+     "max": 282,
+     "median": 282,
+     "min": 282,
+     "q1": 282,
+     "q3": 282
     },
     {
      "key": "grid_area",
-     "max": 275,
-     "median": 227.5,
-     "min": 76,
+     "max": 282,
+     "median": 230.5,
+     "min": 75,
      "q1": 158,
-     "q3": 274
+     "q3": 280.75
     },
     {
      "key": "voltage",
-     "max": 272,
+     "max": 279,
      "median": 202.5,
-     "min": 71,
+     "min": 70,
      "q1": 146.5,
-     "q3": 222
+     "q3": 223
     },
     {
      "key": "sale_type",
-     "max": 272,
-     "median": 47.5,
+     "max": 279,
+     "median": 49,
      "min": 13,
-     "q1": 41.25,
+     "q1": 41.5,
      "q3": 151.75
     },
     {
      "key": "grid_stage",
-     "max": 272,
-     "median": 31,
+     "max": 279,
+     "median": 32,
      "min": 2,
-     "q1": 15.75,
-     "q3": 69.5
+     "q1": 16.75,
+     "q3": 69
     },
     {
      "key": "cod",
-     "max": 272,
-     "median": 12,
+     "max": 279,
+     "median": 12.5,
      "min": 2,
-     "q1": 7,
-     "q3": 49.75
+     "q1": 6.25,
+     "q3": 50.25
     }
    ],
    "zero": 0
@@ -507,35 +514,35 @@
   "hvCompleted": {
    "all": {
     "both": 74,
-    "n": 178,
+    "n": 177,
     "paid": 89,
-    "soon": 128
+    "soon": 127
    },
    "bothPastDue": 6,
-   "bothRunning": 11,
+   "bothRunning": 8,
    "codLimit": "2027-12",
    "excludesBoth": true,
    "rows": [
     {
      "area": "東北",
-     "both": 15,
+     "both": 14,
      "n": 20,
      "paid": 16,
-     "soon": 17
+     "soon": 16
     },
     {
      "area": "東京",
-     "both": 13,
-     "n": 59,
-     "paid": 19,
-     "soon": 36
+     "both": 12,
+     "n": 58,
+     "paid": 18,
+     "soon": 35
     },
     {
      "area": "中部",
-     "both": 16,
-     "n": 41,
-     "paid": 19,
-     "soon": 28
+     "both": 17,
+     "n": 42,
+     "paid": 20,
+     "soon": 29
     },
     {
      "area": "関西",
@@ -546,17 +553,17 @@
     },
     {
      "area": "中国",
-     "both": 7,
-     "n": 10,
-     "paid": 7,
-     "soon": 10
+     "both": 8,
+     "n": 11,
+     "paid": 8,
+     "soon": 11
     },
     {
      "area": "九州",
      "both": 14,
-     "n": 32,
-     "paid": 18,
-     "soon": 24
+     "n": 30,
+     "paid": 17,
+     "soon": 23
     },
     {
      "area": "そのほかの管区",
@@ -569,10 +576,10 @@
   },
   "issue": "2026-12",
   "listings": {
-   "n": 275,
-   "running": 11,
-   "withCod": 185,
-   "withStage": 239
+   "n": 282,
+   "running": 8,
+   "withCod": 187,
+   "withStage": 244
   },
   "requests": {
    "n": 18,
@@ -588,13 +595,13 @@
    "cards": "https://dealroom.scix.co.jp/api/open/cards",
    "needs": "https://dealroom.scix.co.jp/api/open/needs"
   },
-  "sourceGeneratedAt": "2026-12-13T00:32:26.020Z",
+  "sourceGeneratedAt": "2026-12-14T06:48:28.037Z",
   "stageByArea": {
    "all": {
-    "before": 132,
-    "n": 275,
-    "none": 36,
-    "paid": 107
+    "before": 135,
+    "n": 282,
+    "none": 38,
+    "paid": 109
    },
    "rows": [
     {
@@ -607,16 +614,16 @@
     {
      "area": "東京",
      "before": 45,
-     "n": 76,
+     "n": 75,
      "none": 11,
-     "paid": 20
+     "paid": 19
     },
     {
      "area": "中部",
-     "before": 23,
-     "n": 58,
+     "before": 22,
+     "n": 59,
      "none": 11,
-     "paid": 24
+     "paid": 26
     },
     {
      "area": "関西",
@@ -627,35 +634,29 @@
     },
     {
      "area": "中国",
-     "before": 3,
-     "n": 15,
+     "before": 4,
+     "n": 17,
      "none": 4,
-     "paid": 8
+     "paid": 9
     },
     {
      "area": "九州",
-     "before": 39,
-     "n": 69,
-     "none": 3,
-     "paid": 27
+     "before": 42,
+     "n": 73,
+     "none": 5,
+     "paid": 26
     },
     {
      "area": "そのほかの管区",
      "before": 1,
-     "n": 7,
+     "n": 8,
      "none": 1,
-     "paid": 5
+     "paid": 6
     }
    ]
   }
  },
  "weekly": [
-  {
-   "ehv": 15,
-   "hv": 109,
-   "n": 124,
-   "week": "2026-09-21"
-  },
   {
    "ehv": 16,
    "hv": 113,
@@ -715,6 +716,12 @@
    "hv": 199,
    "n": 253,
    "week": "2026-11-30"
+  },
+  {
+   "ehv": 50,
+   "hv": 222,
+   "n": 275,
+   "week": "2026-12-07"
   }
  ],
  "year": 2026

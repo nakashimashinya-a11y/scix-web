@@ -611,12 +611,15 @@ def texts(d, lang):
     la = L["byArea"]
     lead_ja = "、".join(f'{r["k"]}{bs.n_(r["median"])}か月' for r in la)
     lead_en = ", ".join(f'{an(r["k"], "en")} {bs.n_(r["median"])}' for r in la)
+    lo, hi = min(la, key=lambda r: r["median"]), max(la, key=lambda r: r["median"])
+    # 説明文（description）には管区を全部並べず、いちばん短い管区と長い管区だけを書く（点検の線 全角125字の内に収める。全部の管区は頭の3行と図5に在る）
+    lead_span = lead_ja if len(la) < 3 else f'{lo["k"]}{bs.n_(lo["median"])}か月〜{hi["k"]}{bs.n_(hi["median"])}か月'
     sr = next((r for r in g["sale"] if r["k"] == "権利渡し"), None)
     f, l = (ms[0], ms[-1]) if ms else (None, None)
     if J:
         title = f"蓄電所マーケット調べ {d['year']}年のまとめ｜売り案件{nl}件を管区ごとに"
         sub = f"売りに出ている蓄電所の案件{nl}件を、管区・電圧・渡し方で数えました。連系までの月数は、管区で大きく違います"
-        desc = (f"{bs.ja_day(d['asOf'])}時点。系統用蓄電池（蓄電所）の売り案件{nl}件の、管区・電圧・渡し方ごとの数、連系までの月数の中央値（{lead_ja}）、"
+        desc = (f"{bs.ja_day(d['asOf'])}時点。系統用蓄電池（蓄電所）の売り案件{nl}件の、管区・電圧・渡し方ごとの数、連系までの月数の管区ごとの中央値（{lead_span}）、"
                 f"買主のリクエストとのずれ、需給調整市場の1年。図と CSV つき。運営 サイエンスエックス。")
         three = [f"送配電会社の回答書に書かれた<b>連系までの月数</b>の中央値は、管区ごとに、<b>{lead_ja}</b>でした（月数のある{L['n']}件）。"]
         if sr:

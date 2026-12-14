@@ -213,6 +213,8 @@ def annual_saved():
         ok(raw == S.issue_text(d), f"{i}: 控えの字の並びが決まった形でない")
         ok(not FORBID_KEYS.search(raw) and not re.search(r"HV-\d|SHV-\d|UR-\d|GT-\d", raw), f"{i}: 控えに、持たないと決めた欄か番号がある")
         ok(d["asOf"][:4] == str(d["year"]) and i == f"{d['year']}-annual", f"{i}: 年と時点が合わない")
+        dw = sum(2 if ord(ch) > 0x2E7F else 1 for ch in A.texts(d, "ja")["desc"])   # 点検（scripts/seo/audit_pages.py）の線: 全角125字＝幅250
+        ok(dw <= 250, f"{i}: 日本語の頁の説明文（description）が長い（幅 {dw}）")
         nl = d["survey"]["listings"]["n"]
         ok(sum(r["n"] for r in d["mix"]["rows"]) == nl == d["mix"]["all"]["n"] == d["gap"]["listings"], f"{i}: 管区ごとの件数を足しても売り案件の数にならない")
         ok(all(r["hvDone"] + r["hvRight"] + r["ehv"] + r["other"] == r["n"] for r in d["mix"]["rows"] + [d["mix"]["all"]]), f"{i}: 内訳を足しても母数にならない")
