@@ -278,6 +278,8 @@ def check_moves(html, moves):
 
 
 def main():
+    _c56 = tempfile.mkdtemp()                                          # 地図の段（COLUMN 56 の図1）: 本物の地図を読まない＝試験の頭は空の置き場（地図の試験は c56map_tests）
+    c56map_use(os.path.join(_c56, "none"))
     # 1) ふつうの月の途中
     d = make()
     for lang in ("ja", "en"):
@@ -393,6 +395,7 @@ def main():
         os.remove(os.path.join(t, "figs", "en", "j5.svg"))
         got, why = b.load_figs(d, os.path.join(t, "figs"))
         assert got == {} and "j5" in why, why
+    c56map_tests(d)
     column_tests(d)
     simple_tests(d)
     embed_tests(d)
@@ -452,6 +455,85 @@ def area_reasons_tests(d):
         y5["eprx"]["why"]["by_code"]["1-0"][a]["story"] = "x"
     b.render(y5, "ja", "2026-11-24", "2026-11", allf)
     b.render(y5, "en", "2026-11-24", "2026-11", allf)
+
+
+C56_REV = {"北海道": 1181, "東北": 1578, "東京": 945, "中部": 864, "北陸": 778, "関西": 691, "中国": 845, "四国": 487, "九州": 1577}   # 合成の額（最多と最少が1つに決まる）
+
+
+def c56map_fixture(root, month="2026-10", reader_last=None, rev=None, drop=None):
+    """合成の地図（meta.json と日英の SVG）と、合成の 出せるデータ.json（月の並びと 1_売上_20か月 だけ）。"""
+    rev = dict(rev or C56_REV)
+    last = reader_last or month
+    rd = {"月": ["2025-04", last], "1_売上_20か月": {"2025-04": {a: 1 for a in C56_REV}, last: dict(C56_REV)}}
+    json.dump(rd, open(os.path.join(root, "reader.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    meta = {"month": month, "label": {"ja": "%d年%d月" % (int(month[:4]), int(month[5:])), "en": "Oct 2026"}, "rev": rev,
+            "text": {"ja": {"note": "注の字。", "words": "卸＝卸電力市場", "src": "出典: 合成"}, "en": {"note": "Note.", "words": "Words.", "src": "Source: test"}}}
+    json.dump(meta, open(os.path.join(root, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    for lang in ("ja", "en"):
+        os.makedirs(os.path.join(root, lang), exist_ok=True)
+        for k in ("wide", "narrow"):
+            if drop == (lang, k):
+                continue
+            t = "".join("<text>%s</text>" % b.c56_money(v, lang) for v in rev.values())
+            open(os.path.join(root, lang, k + ".svg"), "w", encoding="utf-8").write(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" class="c56svg c56%ssvg">%s</svg>' % (k[0], t))
+
+
+def c56map_use(root):
+    b.C56MAP_DIR, b.C56_DATA = root, os.path.join(root, "reader.json")
+    b._C56.clear()
+
+
+def c56map_tests(d):
+    """管区ごとの1か月の売上の地図（COLUMN 56 の図1・2026-12-14 中島「このコラムの図１を…flash に最新を出したほうがいいよね」）:
+    「ひと目で見る」の最後（予定の後・リンクの前）に出る／額が 出せるデータ.json の最後の月と同じ／月や額が合わない・絵が無い日は段を落とす（頁は落ちない）。"""
+    keep = (b.C56MAP_DIR, b.C56_DATA)
+    try:
+        x = with_simple(d)
+        allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+        with tempfile.TemporaryDirectory() as t:
+            c56map_fixture(t)
+            c56map_use(t)
+            for lang in ("ja", "en"):
+                J = lang == "ja"
+                h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
+                ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
+                assert ez.count('<h3 id="c56map">') == 1 and h.count('class="fl-c56"') == 1, "地図の段が1つ"
+                assert ("先月（2026年10月）、2MW の蓄電所1基は管区でいくら売り上げたか" if J else "Last month (Oct 2026): revenue of one 2MW battery, by area") in ez
+                fig = ez.split('class="fl-c56"')[1].split("</figure>")[0]
+                assert fig.count("<svg") == 2 and 'class="w"' in fig and 'class="n"' in fig, "広い画面と狭い画面の絵"
+                for a, v in C56_REV.items():
+                    assert fig.count(htmllib.escape(b.c56_money(v, lang), quote=False)) == 2, (lang, a, v)     # 額は 出せるデータ.json の最後の月と同じ
+                lead = htmllib.unescape(ez.split('<h3 id="c56map">')[1].split("</p>")[0])
+                assert (("いちばん多いのは東北（1,578万円）、いちばん少ないのは四国（487万円）です。" if J else "Highest: Tohoku (¥15.78M). Lowest: Shikoku (¥4.87M).") in lead), lead
+                assert ('href="%s"' % b.C56_PATH[lang]) in ez, "COLUMN 56 へのリンク"
+                i = ez.index('<h3 id="c56map">')
+                ah = "これから1週間の予定" if J else "Coming up this week"
+                assert ah not in ez or ez.index(ah) < i, "地図は予定の後"
+                assert i < ez.index('class="fl-ez-go"'), "地図は予定の後・リンクの前（月に1回変わる物は後）"
+                for s_ in ("ez-chart", "ez-tiles"):
+                    assert ez.index('id="%s"' % s_) < i, s_
+                assert not b.safety([ez], None if J else b.brp.FORBIDDEN_EN), "公開してはいけない語が無い"
+            # 先月でない月（作るのが遅れた月）は月の名前で
+            c56map_fixture(t, month="2026-09", reader_last="2026-09")
+            c56map_use(t)
+            h = b.render(x, "ja", "2026-11-24", "2026-11", allf)[0]
+            assert '<h3 id="c56map">2026年9月、2MW の蓄電所1基は管区でいくら売り上げたか</h3>' in h
+        bad = [dict(reader_last="2026-11"), dict(rev=dict(C56_REV, 東京=946)), dict(drop=("en", "narrow"))]
+        for kw in bad:
+            with tempfile.TemporaryDirectory() as t:
+                c56map_fixture(t, **kw)
+                c56map_use(t)
+                for lang in ("ja", "en"):
+                    h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
+                    assert 'id="c56map"' not in h and 'class="fl-c56"' not in h and 'id="easy"' in h, ("合わない日は段を落とす", kw)
+        with tempfile.TemporaryDirectory() as t:
+            c56map_use(os.path.join(t, "none"))
+            h = b.render(x, "ja", "2026-11-24", "2026-11", allf)[0]
+            assert 'id="c56map"' not in h and 'id="easy"' in h, "地図が無くても頁は焼ける"
+    finally:
+        b.C56MAP_DIR, b.C56_DATA = keep
+        b._C56.clear()
 
 
 def cmp_same_tests():
