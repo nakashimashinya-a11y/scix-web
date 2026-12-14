@@ -130,15 +130,15 @@
       "voltage": "高圧",
       "mw": 1.99,
       "mwh": 8.1,
-      "cod": null,
-      "codYm": null,
+      "cod": "2026年度",
+      "codYm": "2027-01",
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
-      "status": "接続検討回答済",
-      "scheme": null,
+      "status": "負担金確定",
+      "scheme": "完成渡し",
       "firstSeen": "2026-12-14",
-      "updatedAt": null
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "HV-706",
@@ -147,15 +147,15 @@
       "voltage": "高圧",
       "mw": 1.99,
       "mwh": 8.1,
-      "cod": null,
-      "codYm": null,
+      "cod": "2026年度",
+      "codYm": "2026-12",
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
-      "status": "接続検討回答済",
-      "scheme": null,
+      "status": "負担金確定",
+      "scheme": "完成渡し",
       "firstSeen": "2026-12-14",
-      "updatedAt": null
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "HV-705",
@@ -2039,10 +2039,10 @@
       "leadMonths": 25,
       "leadBasis": "unspecified",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-14",
-      "updatedAt": null
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "HV-554",
@@ -3379,13 +3379,13 @@
       "mwh": 8.0,
       "cod": "2027年度",
       "codYm": "2027-07",
-      "leadMonths": 6,
-      "leadBasis": "unspecified",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-10-21",
-      "updatedAt": "2026-11-24"
+      "updatedAt": "2026-12-14"
     },
     {
       "id": "HV-393",
