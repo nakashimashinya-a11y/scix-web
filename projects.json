@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 295,
+  "projectCount": 294,
   "projects": [
     {
       "id": "SHV-733",
@@ -62,15 +62,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
+      "cod": "2027年度",
+      "codYm": "2027-05",
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-15",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-729",
@@ -195,23 +195,6 @@
       "id": "HV-722",
       "area": "関西",
       "pref": "和歌山県",
-      "voltage": "高圧",
-      "mw": null,
-      "mwh": null,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": null,
-      "firstSeen": "2026-12-15",
-      "updatedAt": null
-    },
-    {
-      "id": "HV-721",
-      "area": "関西",
-      "pref": "兵庫県",
       "voltage": "高圧",
       "mw": null,
       "mwh": null,
@@ -692,14 +675,14 @@
       "mw": 2.0,
       "mwh": 8.1,
       "cod": "2027年度",
-      "codYm": "2027-07",
+      "codYm": "2027-05",
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-08",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-686",
@@ -2680,15 +2663,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.0,
-      "cod": "2026年度",
-      "codYm": "2027-03",
+      "cod": "2027年度",
+      "codYm": "2027-04",
       "leadMonths": 3,
       "leadBasis": "unspecified",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-06",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "SHV-520",
