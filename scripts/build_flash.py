@@ -1642,13 +1642,13 @@ def why_card(d, L, lang, c, a, S):
     evs = why_events_ahead(d, c, a, S, lang)         # 束に出来事の理由が在れば、札の頭に出す
     need_said = any(r.get("type") == "need" for r in evs)
     # 決め方: いまの水準
-    bn = (BASE_JA.get(m.get("base")) or m.get("base_ja") or "いまの水準") if J else (BASE_EN.get(m.get("base")) or "the recent level")
+    bn = (BASE_JA.get(m.get("base")) or m.get("base_ja") or "いまの値段") if J else (BASE_EN.get(m.get("base")) or "the recent level")
     bv = base_value(d, L, c, a)
     if bn:
         if J:
-            ins.append(("水準", "%s%sが続くと見ています。" % (bn, "（%s円）" % _r(bv) if bv is not None else "")))
+            ins.append(("もとの値段", "%s%sくらいが、これからも続くと見ています。" % (bn, "（%s円）" % _r(bv) if bv is not None else "")))
         else:
-            ins.append(("Level", "We expect %s%s to continue." % (bn, " (%s yen)" % _r(bv) if bv is not None else "")))
+            ins.append(("Starting point", "We expect prices to stay around %s%s." % (bn, " (%s yen)" % _r(bv) if bv is not None else "")))
     stx = why_story(why_of(d), c, a, lang) if a != NAT else ""      # いまの水準の訳（管区ごとの訳が束に在る日だけ。直近7日の、売りの札の訳と値段の訳）
     if stx:
         ins.append(("いまの理由" if J else "Why now", stx))
@@ -1671,16 +1671,16 @@ def why_card(d, L, lang, c, a, S):
         elif k in ("res_p32", "res_p_multi"):
             rd = res_delta(d, L, c, a) if (S.get("tom") and (a == NAT or not (((L.get("area_adj") or {}).get(c) or {}).get(a)))) else None
             if J:
-                tx = ("電気の余裕（広域予備率）が10%を切る30分の区切りが多い日は、決まりで、送配電会社が買う量が小さくなります。そのぶんを入れています。" if k == "res_p32" else
-                      "電気の余裕（広域予備率）が10%を切る30分の区切りの多さと、ほかの待機の種類の値段の動きを見て、あすの分を足し引きしています。")
+                tx = ("電気の余裕が小さい日（広域予備率が10%を切る時間が多い日）は、決まりで、送配電会社が買う量が減ります。その分を、見通しに入れています。" if k == "res_p32" else
+                      "電気の余裕が小さい時間（広域予備率が10%を切る時間）がどれだけあるかと、ほかの待機の種類の値段の動きを見て、あすの値段を足し引きしています。")
                 if rd:
-                    tx += "あすは、水準の%s円から%s円へ、%s円%sく見ています。" % (_r(rd[0]), _r(rd[1]), _r(abs(rd[1] - rd[0])), "高" if rd[1] > rd[0] else "低")
+                    tx += "あすは、もとの値段の%s円より%s円%s、%s円と見ています。" % (_r(rd[0]), _r(abs(rd[1] - rd[0])), "高い" if rd[1] > rd[0] else "安い", _r(rd[1]))
                 ins.append(("電気の余裕", tx))
             else:
                 tx = ("On days with many 30-minute periods where the spare electricity supply (the wide-area reserve margin) is below 10%, the rules cut the volume the grid company buys. That effect is included." if k == "res_p32" else
                       "Tomorrow's value is adjusted using how many 30-minute periods have spare electricity supply (the wide-area reserve margin) below 10%, and how prices of other types of standby are moving.")
                 if rd:
-                    tx += " Tomorrow is set %s yen %s, from the level of %s yen to %s yen." % (_r(abs(rd[1] - rd[0])), "higher" if rd[1] > rd[0] else "lower", _r(rd[0]), _r(rd[1]))
+                    tx += " For tomorrow we expect %s yen, %s yen %s than the starting point of %s yen." % (_r(rd[1]), _r(abs(rd[1] - rd[0])), "higher" if rd[1] > rd[0] else "lower", _r(rd[0]))
                 ins.append(("Spare supply", tx))
         else:
             x = labs.get(k) or {}
@@ -1698,7 +1698,7 @@ def why_card(d, L, lang, c, a, S):
                 bits_a.append("休日")
             tx = ("この管区だけの足し引きも入れています（見ているのは、%s）。" % "・".join(bits_a)) if bits_a else "この管区だけの足し引きも入れています。"
             if rd:
-                tx += "あすは、水準の%s円から%s円へ、%s円%sく見ています。" % (_r(rd[0]), _r(rd[1]), _r(abs(rd[1] - rd[0])), "高" if rd[1] > rd[0] else "低")
+                tx += "あすは、もとの値段の%s円より%s円%s、%s円と見ています。" % (_r(rd[0]), _r(abs(rd[1] - rd[0])), "高い" if rd[1] > rd[0] else "安い", _r(rd[1]))
             tx += "過去の試しで外れが小さくなったものです。"
             ins.append(("足し引き", tx))
         else:
@@ -1709,7 +1709,7 @@ def why_card(d, L, lang, c, a, S):
                 bits_a.append("holidays")
             tx = ("An adjustment specific to this area is also included, based on %s." % " and ".join(bits_a)) if bits_a else "An adjustment specific to this area is also included."
             if rd:
-                tx += " Tomorrow is set %s yen %s, from the level of %s yen to %s yen." % (_r(abs(rd[1] - rd[0])), "higher" if rd[1] > rd[0] else "lower", _r(rd[0]), _r(rd[1]))
+                tx += " For tomorrow we expect %s yen, %s yen %s than the starting point of %s yen." % (_r(rd[1]), _r(abs(rd[1] - rd[0])), "higher" if rd[1] > rd[0] else "lower", _r(rd[0]))
             tx += " It reduced errors in past tests."
             ins.append(("Adj.", tx))
     # 決め方: 幅（過去の試しで、同じ長さの見通しの何割が幅の中に入ったか。週の割合は重なる起点を全部数えた値なので「◯回のうち」とは言わない）
@@ -1793,7 +1793,7 @@ def watch_notes(d, L, lang, a, S, kinds):
     per = (min(p[0] for p in pers), max(p[1] for p in pers))
     li = []
     if "table" in kinds:
-        li.append("必要量が替わる日: 必要量は、送配電会社が、これだけの待機が要ると決めた量です。送配電会社が買う量の変わり目は、お知らせの日にそのまま入ります。この前後は、見通しが外れやすくなります。見通しは、いまの水準が続くと置いた値だからです。" if J else
+        li.append("必要量が替わる日: 必要量は、送配電会社が、これだけの待機が要ると決めた量です。この日から、送配電会社が買う量も替わります。見通しは、いまの値段が続くと考えて出しています。だから、この日の前後は外れやすくなります。" if J else
                   "Required volume change: the required volume is what the grid company says it needs in standby. The volume the grid company buys changes exactly on the announced date. "
                   "Around that date the outlook is more likely to miss, because it assumes the current level continues.")
     pm = pumped_in(ctx, a, per)
@@ -2255,11 +2255,11 @@ def materials(d, L, lang, seat=True):
                                  "棒は停止の始まりから復旧の予定までです。色の薄い棒は、出力を下げて運転すること（出力低下）です。" % len(sh)) if J else
                                 ("Power plant outages overlapping the next 14 days. One bar is one unit, 200 MW or more. Up to %d bars are shown: the largest pumped hydro units and the largest thermal, nuclear and other units. "
                                  "Each bar runs from the start of the outage to the planned return. Lighter bars are units running at reduced output (deratings)." % len(sh))) if g1 else "",
-             "<p>%s</p>" % esc("送配電会社は、契約で確保している揚水発電所のぶんを、市場で買う量から引いています。その揚水発電所が止まると、引けなくなり、市場で買う量が増えることがあります。中部と関西で確かめた動きです。" if J else
-                               "The grid company secures some volume by contract from pumped hydro plants, outside the market, and deducts it from what it buys in the market. When those plants stop, it can no longer deduct that volume, so the volume bought in the market can rise. We saw this in Chubu and Kansai.")]
+             "<p>%s</p>" % esc("送配電会社は、必要な待機の一部を、市場で買わずに、契約している揚水発電所でまかなっています。その揚水発電所が止まると、まかなえなくなった分も市場で買うので、買う量が増えることがあります。中部と関西で確かめた動きです。" if J else
+                               "The grid company covers part of the standby it needs with pumped hydro plants it has under contract, instead of buying it in the market. When those plants stop, it has to buy that part in the market too, so the volume bought can rise. We saw this in Chubu and Kansai.")]
         if g2:
-            t.append("<p>%s</p>%s" % (esc("停止している発電設備の量（全国・MW）。色の薄い棒は、これからの予定です。上の横棒に出ない、この間ずっと止まっている号機も入った量です。" if J else
-                                           "Generating capacity on outage (Japan, MW). Lighter bars are scheduled days ahead. The total includes units that stay out for the whole period and so do not appear as bars."), g2))
+            t.append("<p>%s</p>%s" % (esc("停止している発電設備の量（全国・MW）。棒が低い日ほど、動ける発電所が多い日です。色の薄い棒は、これからの予定です。上の横棒に出ない、この間ずっと止まっている号機も入った量です。" if J else
+                                           "Generating capacity on outage (Japan, MW). The lower the bar, the more capacity is available that day. Lighter bars are scheduled days ahead. The total includes units that stay out for the whole period and so do not appear as bars."), g2))
         if g3:
             t.append('<p>%s</p><div class="fl-hl">%s</div>' % (esc("揚水発電所の停止の量（管区ごと・これから7日の平均・MW）。" if J else "Pumped hydro on outage by area (average of the next 7 days, MW)."), g3))
         t.append(at_note("HJKS の停止情報", "HJKS outage data", og.get("made_at"), lang))
@@ -2920,7 +2920,7 @@ def news_block(d, lang, L, hm, mv):
                                                                        go("schedule", "予定と材料へ" if J else "Schedule and inputs") if L else ""))
     # 3 見通し: 日による上がり下がりが言える所だけ。無ければ全国の水準と幅
     if L or dirs:
-        rest = ("ほかの管区と待機は、日による上がり下がりを過去のデータでは読めないので、いまの水準と幅を図に出しています。" if J else
+        rest = ("ほかの管区と待機は、日による上がり下がりを過去のデータでは読めません。そこで、いまの値段が続くとした見通しと幅を、図に出しています。" if J else
                 "For other areas and products, past data cannot tell whether the next day will be higher or lower, so the charts show the current level and range.")
         nat_t = news_dirs_text(dirs, lang) if dirs else (lead_text(d, L, lang, NAT)[0] if L else "")
         dtt = news_daytype_text(d, mv, lang)
@@ -3015,7 +3015,7 @@ def today_block(d, lang, L, hm, moves, m_h):
             v = ['<span class="fl-nat">%s</span>' % esc(lead_text(d, L, lang, NAT)[0])]
             for a, slug in AREA_SLUG.items():
                 v.append('<span class="fl-ao" data-area="%s" hidden>%s</span>' % (slug, esc(lead_text(d, L, lang, a)[0])))
-            why = ("理由: 値段は、決まりが変わらない間は、前の日の近くになりやすいものです。上がるか下がるかは、過去のデータではほとんど読めません。そこで、いまの水準が続くと見ています。かっこの中は幅で、過去の試しで10回のうち約8回、実際の値が入った範囲です。" if J else
+            why = ("理由: 値段は、決まりが変わらない間は、前の日の近くになりやすいものです。上がるか下がるかは、過去のデータではほとんど読めません。そこで、いまの値段が続くと見ています。かっこの中は幅で、過去の試しで10回のうち約8回、実際の値が入った範囲です。" if J else
                    "Why: while the rules stay unchanged, prices tend to stay near the previous day's level. Whether they will rise or fall can hardly be predicted from past data, so the outlook assumes the current level continues. "
                    "The range in brackets is where the actual value fell about 8 times in 10 in past tests.")
             tmr = _TW["first"] or (datetime.date.fromisoformat(outlook_of(d)["made_on"]) + datetime.timedelta(days=1)).isoformat()
@@ -3834,7 +3834,7 @@ def cmp_same_note(d, lang, hm):
         return ""
     if J:
         return ('%sは、棒の下の「7日」と「あす」がほぼ同じ数字です。見通しの真ん中の値を、直近7日の平均をもとに決めているためです'
-                '（水準の取り方と足し引きは、待機の種類ごとに違います。「<a href="#accuracy">見通しの決め方と確かさ</a>」に並べています）。見通しで加わるのは、幅（過去の試しで実際の値が入った範囲）です。') % esc("・".join(same))
+                '（何をもとに決めるかと、足し引きは、待機の種類ごとに違います。「<a href="#accuracy">見通しの決め方と確かさ</a>」に並べています）。見通しで加わるのは、幅（過去の試しで実際の値が入った範囲）です。') % esc("・".join(same))
     names = same[0] if len(same) == 1 else (", ".join(same[:-1]) + " and " + same[-1])
     return ('For %s, the 7d and D+1 figures under each area are almost the same. That is because the outlook\'s central value is set from the average of the last 7 days '
             '(how the level is taken, and any adjustments, differ by type of standby; see <a href="#accuracy">How the outlook is made, and how often it holds</a>). '
@@ -4418,7 +4418,7 @@ def sec_accuracy(d, lang, L, hm):
     base = PATH if J else PATH_EN
     pn = (lambda c: PROD_JA.get(c, c)) if J else (lambda c: PROD_EN[c])
     p = ['<ul class="fl-how">%s</ul>' % "".join("<li><b>%s</b>%s</li>" % (esc(k), esc(t)) for k, t in ((
-        ("水準: ", "値段は、決まりが変わらない間は前の日の近くに来やすく、上がるか下がるかは過去のデータではほとんど読めません。そこで見通しは、その管区のいまの水準が続くと置いた値にしています。"),
+        ("もとの値段: ", "値段は、決まりが変わらない間は前の日の近くに来やすく、上がるか下がるかは過去のデータではほとんど読めません。そこで見通しは、その管区のいまの値段が続くと考えて出しています。"),
         ("足し引き: ", "休日や、電気の余裕（広域予備率）のように、過去の試しで入れると外れが小さくなった物だけを足し引きしています。"),
         ("幅: ", "文ではかっこの中の数字、図では薄い色の帯と縦の線が幅です。過去の試しで10回のうち約8回、実際の値が入った範囲です。"),
         ("出す・出さない: ", "過去の試しで幅が当たっている物だけを出しています。幅が当たらなかった物と、幅が広すぎる物は出していません。")) if J else (
@@ -4454,7 +4454,7 @@ def sec_accuracy(d, lang, L, hm):
         if clean_ok(t):
             li.append("<li><b>%s</b><br>%s</li>" % (esc(pn(c)), esc(t)))
     if li:
-        p.append("<h3>%s</h3><ul class=\"fl-meth\">%s</ul>" % (esc("待機の種類ごとの取り方（いまの水準に使う値）" if J else "By type of standby (the value used as the current level)"), "".join(li)))
+        p.append("<h3>%s</h3><ul class=\"fl-meth\">%s</ul>" % (esc("待機の種類ごとの、もとの値段（「いまの値段」に使う値）" if J else "By type of standby (the value used as the current level)"), "".join(li)))
     p.append("<h3>%s</h3>" % esc("どれだけ当たっているか" if J else "How often it holds"))
     dots10 = "".join('<circle cx="%d" cy="11" r="8" fill="%s"/>' % (12 + 22 * i, "#C49A3C" if i < 8 else "#D6D9DF") for i in range(10))
     p.append('<div class="fl-ten"><svg viewBox="0 0 224 22" role="img" aria-label="%s">%s</svg><span>%s</span></div>' % (
@@ -4740,11 +4740,25 @@ def ez_ahead(d, lang, n=3):
         dirw = ""
         if ef and it.get("effect_cert") in ("sure", "probably"):
             if J:
-                dirw = "値段は下がりやすい（これまでの例）" if "下がり" in ef else ("値段は上がりやすい（これまでの例）" if "上がり" in ef else "")
+                if it.get("kind") == "outage":                     # 確かめてあるのは申し込みの量まで（値段の向きは、過去のデータではそろっていない＝bin/market_movers.outage_price_rate）
+                    dirw = {"up": "売り手の申し込みが増えやすい（値段の向きは読めません）", "down": "売り手の申し込みが減りやすい（値段の向きは読めません）"}.get(it.get("avail"), "")
+                    if dirw and it.get("price_known"):
+                        dirw = "申し込みが増えやすく、値段は下がりやすい（これまでの例）" if it["avail"] == "up" else "申し込みが減りやすく、値段は上がりやすい（これまでの例）"
+                elif it.get("kind") == "pumped":                   # 言えるのは市場で買う量まで
+                    dirw = "市場で買う量が増える見込み" if "増える見込み" in ef else ("市場で買う量が減る見込み" if "減る見込み" in ef else "")
+                else:
+                    dirw = "値段は下がりやすい（これまでの例）" if "下がり" in ef else ("値段は上がりやすい（これまでの例）" if "上がり" in ef else "")
             else:
                 low = ef.lower()
-                dirw = "Prices have tended to fall (past cases)" if (" fell" in low or " fall" in low or "lower" in low) else (
-                    "Prices have tended to rise (past cases)" if (" rose" in low or " rise" in low or "higher" in low) else "")
+                if it.get("kind") == "outage":
+                    dirw = {"up": "Offers tend to rise (price direction cannot be read)", "down": "Offers tend to fall (price direction cannot be read)"}.get(it.get("avail"), "")
+                    if dirw and it.get("price_known"):
+                        dirw = "Offers tend to rise and prices to fall (past cases)" if it["avail"] == "up" else "Offers tend to fall and prices to rise (past cases)"
+                elif it.get("kind") == "pumped":
+                    dirw = "More is expected to be bought in the market" if "expected to rise" in low else ("Less is expected to be bought in the market" if "expected to fall" in low else "")
+                else:
+                    dirw = "Prices have tended to fall (past cases)" if (" fell" in low or " fall" in low or "lower" in low) else (
+                        "Prices have tended to rise (past cases)" if (" rose" in low or " rise" in low or "higher" in low) else "")
         sd = ez_short_date(it, lang)
         if sd and is_day(it.get("date")) and dw(it["date"], lang) in t2:      # 文がもう日付で始まる・日付を含む時は、前に日付を付けない（二重にしない）
             sd = ""

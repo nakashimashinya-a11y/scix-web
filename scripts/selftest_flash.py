@@ -840,7 +840,7 @@ def movers_tests(d):
         assert ("あすの行。" if J else "Tomorrow row.") in vt and ("おそらく、です" if J else "Probably") in vt and ("東北の停止の行。" if J else "Tohoku outage row.") in vt
         assert vt.count("変わることがあります" if J else "can change") == 1, "計画の注は1回"
         assert ("上がるか下がるかは、過去のデータではほとんど読めません" if J else "can hardly be predicted from past data") not in vt, "毎日同じ段落は出さない"
-        assert ("ほかの管区と待機は、日による上がり下がりを過去のデータでは読めないので、いまの水準と幅を図に出しています。" if J else
+        assert ("ほかの管区と待機は、日による上がり下がりを過去のデータでは読めません。そこで、いまの値段が続くとした見通しと幅を、図に出しています。" if J else
                 "For other areas and products, past data cannot tell whether the next day will be higher or lower") in vt
         assert td.count('<span class="fl-nat">') == 1 and len(re.findall(r'<span class="fl-ao" data-area="([a-z]+)" hidden>', td)) == 9
         assert htmllib.unescape(td.split('<span class="fl-nat">')[1].split("</span>")[0]) == b.lead_text(y, y["outlook"]["long"], lang, b.NAT)[0], "日による上がり下がりが無い日は、全国の水準と幅"
@@ -1053,7 +1053,7 @@ def why_tests(x, lang, html, o, J_):
     td, ac, sc = sec(html, "today"), sec(html, "accuracy"), sec(html, "schedule")
     assert nat.count('class="fl-why"') == 7 and "fl-leadw" not in o and "fl-spark" not in o, "札ごとに理由（ひとことはきょうの要点に）"
     c10 = card_of(nat, pn("1-0"))
-    assert ("直近7日の平均（2.00円）が続くと見ています。" if J else "We expect the average of the last 7 days (2.00 yen) to continue.") in c10, "いまの水準（全国は見通しの計算が出す値）"
+    assert ("直近7日の平均（2.00円）くらいが、これからも続くと見ています。" if J else "We expect prices to stay around the average of the last 7 days (2.00 yen).") in c10, "いまの水準（全国は見通しの計算が出す値）"
     assert ("あすの見通しは、50回の試しのうち約8割が幅の中に入りました。1週間の見通しは、重ならない20回分の試しのうち約8割が幅の中に入りました。" if J else "For tomorrow’s outlook, about 8 in 10 of 50 past tests fell inside the range. For the one-week outlook, about 8 in 10 of 20 non-overlapping 7-day periods fell inside the range.") in c10, "幅の理由（件数と割合は入力のまま）"
     assert ("12月1日に必要量が替わります。全国のこの待機の種類の変わり幅は −25MW です。" if J else "The required volume changes on Dec 1. For this type of standby in Japan, the change is −25 MW.") in c10, "出している期間に入る表の月替わり"
     assert c10.index("fl-why") < c10.index('class="w"') and ("式には入れていません" if J else "not in the formula") in c10, "式に入っている物と入れていない予定を分ける"
@@ -1065,10 +1065,10 @@ def why_tests(x, lang, html, o, J_):
     ks, tk, sk = area("kansai"), area("tokyo"), area("shikoku")
     assert ("この管区のこの待機の種類の変わり幅は +12MW です。" if J else "For this type of standby in this area, the change is +12 MW.") in card_of(ks, pn("1-0")), "管区の表の差"
     t10 = card_of(tk, pn("1-0"))
-    assert ("直近7日の平均（1.50円）が続くと見ています。" if J else "the average of the last 7 days (1.50 yen)") in t10, "管区の水準＝足し引きの無い商品は「あす」の値と同じ"
+    assert ("直近7日の平均（1.50円）くらいが、これからも続くと見ています。" if J else "the average of the last 7 days (1.50 yen)") in t10, "管区の水準＝足し引きの無い商品は「あす」の値と同じ"
     assert 'class="w"' not in t10, "あすだけ出す札は、あすより先の表の月替わりを書かない"
     a32 = card_of(ks, pn("3-2"))
-    assert ("直近7日の平均が続くと見ています。" if J else "We expect the average of the last 7 days to continue.") in a32, "足し引きのある商品の管区は、水準の数字を言わない（入力に無い）"
+    assert ("直近7日の平均くらいが、これからも続くと見ています。" if J else "We expect prices to stay around the average of the last 7 days.") in a32, "足し引きのある商品の管区は、水準の数字を言わない（入力に無い）"
     assert ("土日・祝日の分を足し引きしています。" if J else "Weekends and holidays are adjusted for.") in a32
     assert ("この管区の蓄電池向けの枠は、今月、30分ごとの区切りの50%で埋まっていました。" if J else "In this area, the battery category was full in 50% of 30-minute periods this month.") in card_of(ks, pn("1-1")), "席"
     assert ("この管区の蓄電池向けの枠は" if J else "In this area, the battery category was full") not in card_of(nat, pn("1-1")).split('class="fl-why"')[1], "全国の札には蓄電池向けの枠の行を出さない"
@@ -1076,7 +1076,7 @@ def why_tests(x, lang, html, o, J_):
     assert ("ある揚水発電所 1号機（300MW）が、11月25日〜12月24日に止まる計画です" if J else "a 300 MW unit in this area (Nov 25–Dec 24)") in wn, "その管区の揚水の停止（同じ号機の続きの登録は1つに）"
     assert ("中部と関西で確かめた動き" if J else "We saw this in Chubu and Kansai") in wn and ("蓄電池の値段" not in wn), "揚水は買う量までを書く（蓄電池の値段に届くとは書かない）"
     assert ("枠が埋まった管区では、同じ管区の申し込みどうしで、枠を取り合います。" if J else "offers in the same area compete for it") in wn
-    assert ("お知らせの日にそのまま入ります" if J else "changes exactly on the announced date") in wn
+    assert ("この日から、送配電会社が買う量も替わります" if J else "changes exactly on the announced date") in wn
     nwn = htmllib.unescape(nat.split('class="fl-wn"')[1].split("</div>")[0])
     assert ("全国で1基、合わせて300MWあります" if J else "1 units, 300 MW in total across Japan") in nwn, "全国は数と合計（期間の外の停止は数えない）"
     assert "揚水" not in tk.split('class="fl-wn"')[1].split("</div>")[0] if J else "pumped" not in tk.split('class="fl-wn"')[1].split("</div>")[0], "揚水の停止の無い管区には書かない"
@@ -1126,7 +1126,7 @@ def material_tests(d):
         if J:
             assert g.count("関西・ある揚水発電所 1号機・300MW") == 1 and "東京・ある火力発電所 2号機・500MW" in g and "東京・ある火力発電所 3号機・700MW（出力低下）" in g and "別の揚水発電所" not in sc
             assert "大きい発電所の停止の計画" not in sc, "停止の図がある日は、年表の下に同じ停止を字で並べない"
-            assert "その揚水発電所が止まると、引けなくなり、市場で買う量が増えることがあります" in sc and "約6割小さく" in sc and "休日は平日より安くなる動き" in sc
+            assert "その揚水発電所が止まると、まかなえなくなった分も市場で買うので、買う量が増えることがあります" in sc and "約6割小さく" in sc and "休日は平日より安くなる動き" in sc
         else:
             assert "Kansai · pumped hydro · Unit 1 · 300 MW" in g and "Tokyo · thermal · Unit 3 · 700 MW (derated)" in g
             assert not re.search(r"[぀-ヿ一-鿿]", visible_text(sc).replace("℃", "")), "英語の頁の材料の段に日本語（発電所の名前など）を出さない"
