@@ -682,12 +682,14 @@ PERSON_ADD = {
         "knowsAbout": ["系統用蓄電池", "蓄電所の案件の技術確認（技術DD）", "計測と制御（PCS・EMS）", "化学分析（GC/MS）",
                        "環境・エネルギー工学", "バイオマス転換・半炭化処理"],
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "熊本県立大学", "alternateName": "Prefectural University of Kumamoto"},
+        "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "博士（工学）", "dateCreated": "2014-10-10", "url": "https://nias.repo.nii.ac.jp/records/755", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "長崎総合科学大学", "alternateName": "Nagasaki Institute of Applied Science"}},
     },
     "en/company.html": {
         "knowsAbout": ["Grid-scale battery storage", "Technical due diligence of battery storage projects",
                        "Measurement and control (PCS, EMS)", "Chemical analysis (GC/MS)",
                        "Environmental and energy engineering", "Biomass conversion and torrefaction"],
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "Prefectural University of Kumamoto", "alternateName": "熊本県立大学"},
+        "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Ph.D. in Engineering", "dateCreated": "2014-10-10", "url": "https://nias.repo.nii.ac.jp/records/755", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Nagasaki Institute of Applied Science", "alternateName": "長崎総合科学大学"}},
     },
 }
 
@@ -705,7 +707,8 @@ def apply_person(path: str, src: str) -> str:
     line_start = src.rfind("\n", 0, i) + 1
     indent = src[line_start:i]
     ins = (f'\n{indent}"knowsAbout": {json.dumps(add["knowsAbout"], ensure_ascii=False)},'
-           f'\n{indent}"alumniOf": {json.dumps(add["alumniOf"], ensure_ascii=False)},')
+           f'\n{indent}"alumniOf": {json.dumps(add["alumniOf"], ensure_ascii=False)},'
+           f'\n{indent}"hasCredential": {json.dumps(add["hasCredential"], ensure_ascii=False)},')
     j = i + len(anchor)
     return src[:j] + ins + src[j:]
 
