@@ -153,7 +153,7 @@ L = {
         pf_rows=[
             ("1988年", "進化製薬株式会社 入社（研究員／医薬品の品質管理・薬事申請・製剤研究）"),
             ("1991年", "西川計測株式会社 入社（横河電機／ヒューレット・パッカードの代理店として計測器・分析装置・プラント制御システムを扱う専門商社。化学分析システム・LIMSの開発、GC/MS分析ソリューションの設計に27年間従事）"),
-            ("2010年", "熊本県立大学大学院 環境共生学研究科 博士後期課程 入学（2013年 単位取得後退学）"),
+            ("2010年", "熊本県立大学大学院 環境共生学研究科 博士後期課程 入学（2013年 単位取得）"),
             ("2014年", "博士（工学）取得（長崎総合科学大学）"),
             ("2021年", "東京家政大学 講師（化学）就任（5年間）"),
             ("2021年", "サイエンスエックス株式会社 設立、代表取締役 就任（現任）。バイオガスシステムを国内3箇所に導入"),
@@ -219,7 +219,7 @@ L = {
         pf_rows=[
             ("1988", "Joined Shinka Pharmaceutical Co., Ltd. as a researcher (pharmaceutical quality control, regulatory submissions and formulation research)"),
             ("1991", "Joined Nishikawa Keisoku Co., Ltd., a specialist trading firm and distributor for Yokogawa Electric and Hewlett-Packard covering measuring instruments, analytical equipment and plant control systems; worked there for 27 years on developing chemical analysis systems and LIMS and designing GC/MS analysis solutions"),
-            ("2010", "Entered the doctoral program at the Graduate School of the Prefectural University of Kumamoto (completed the coursework and left in 2013)"),
+            ("2010", "Entered the doctoral program at the Graduate School of the Prefectural University of Kumamoto (completed the coursework in 2013)"),
             ("2014", "Awarded a Ph.D. in Engineering by the Nagasaki Institute of Applied Science"),
             ("2021", "Appointed Lecturer in Chemistry, Tokyo Kasei University (five years)"),
             ("2021", "Founded Science X Inc. and became its Representative Director (current). Biogas systems installed at three sites in Japan"),
