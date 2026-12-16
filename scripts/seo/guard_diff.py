@@ -4,6 +4,7 @@
 
     python3 scripts/seo/guard_diff.py --manifest <changes.json>     # 検査（0=通す／1=止める）
     python3 scripts/seo/guard_diff.py --manifest <changes.json> --profile structure   # 月1回の構成レビュー
+    python3 scripts/seo/guard_diff.py --manifest <changes.json> --profile daily       # 月〜土の毎日の小さい回（1日 2 件・3 頁まで）
 
 止める理由は全部表示する。通らなければ weekly_run.sh は何も公開しない（作業ツリーを捨てる）。
 検査の中身:
@@ -46,7 +47,9 @@
     https://scix.co.jp/fund・//www.scix.co.jp/fund・相対の fund.html／../fund・リダイレクト・invest.scix.co.jp（vercel.json の host の
     rewrites に出るホストは、どのパスも自サイト）も site_path でそろえて数える。vercel.json が読めなければ止める）
   - 14 日以内に変えたページは変えない。数え方はブリーフ 9 節と同じ build_brief.cooldown_pages(strict=True)
-    （REPO の HEAD までのコミット＋変更台帳＝いま検査している未コミットの差分は数えない）。見るのはマニフェストの files（編集した
+    （REPO の HEAD までのコミット＋変更台帳＝いま検査している未コミットの差分は数えない。コミットは、その頁だけの中身＝
+    common.page_own_content〔title・description・見出し・本文の見える文字・リンク・dateModified。下の帯・パンくず・全頁共通の
+    区画・同期の区画・CSS と script は除く〕が変わった時だけ数える。変更台帳の変更は中身を見ずに全部数える）。見るのはマニフェストの files（編集した
     ページ）。除くのは、元の commit の逆向きと確かめられた差し戻し（class=rollback。rollback_of が必須＝無ければ止める。
     足した行が元の commit で消えた行・消した行が元の commit で足した行であること。焼き直しの所をそろえるのは焼き直しが書くファイル
     （BAKE_PARTS）だけで、コラムなどは JSON-LD・<!--S:…-->・NEW バッジも比べる。そろえると差分が空なら確かめられない扱い。
@@ -62,6 +65,10 @@
     公開の案件一覧 projects.json 由来の ID がある）。週次・構成レビューの両方で見る。ただし before・after が公開されるのは構成レビューの
     PR 本文だけ＝週次の before・after には案件ID・金額・「一次情報」の検査を掛けない（件数の検査は掛ける）
   - トップ（index.html・en/index.html・zh.html）のヒーローより上は変えない（<body> の先頭〜class が hero で始まる <section> の終わり）
+
+--profile daily（月〜土の毎日の小さい回＝weekly_run.sh の MODE=daily。2026-12-16〜）: 週次と同じ検査に、量の上限
+  「マニフェスト 2 件まで・変える頁 3 つまで」を足す（頁は、ハブ・トップ以外の変えた HTML と、マニフェストの files に書いたハブ・トップ。
+  焼き直しだけのハブ・トップは数えない）。日曜の週次（8 件・12 頁）と構成レビューは今のまま。
 
 --profile structure（月1回の構成レビュー＝weekly_run.sh の MODE=structure。**検査を通れば承認なしで公開**。
 ナビ（header.js）を含む回だけは全体を PR に出す）で変わるところ:
@@ -119,6 +126,8 @@ MAX_EXISTING = 12
 MAX_NEW = 0                      # 新規ファイルは週次・構成レビューとも 0（サイトの決まり。コラムを書くのは代表）
 NO_NEW_PAGE = "新しいページは自動では作らない（コラムは中島さんが書く）"
 MAX_WEEKLY_ENTRIES = 8           # 週次のマニフェストは 8 件まで（サイトの決まり。既存ページ 12 本までは MAX_EXISTING）
+DAILY_MAX_ENTRIES = 2            # 月〜土の毎日の回（--profile daily）: 1 日 2 件まで（O16-36）
+DAILY_MAX_PAGES = 3              # 同じく、変える頁は 3 つまで（ハブ・トップは files に書いたときだけ数える）
 MAX_REPLACE_RATIO = 0.5          # 週次: 差し替えはこの比率「未満」（サイトの決まり＝本文の半分未満。ちょうど半分も止める）
 MAX_DELETE_RATIO = 0.25
 # 本文（<body> の見える文字。<style>・<script>・<!--S:…-->・コメントは除く）で測る量。行数で割ると、コラムは CSS と script が
@@ -1001,10 +1010,12 @@ def resolves(href: str, redirects: set, sitemap_paths: set) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
-    ap.add_argument("--profile", choices=("weekly", "structure"), default="weekly",
-                    help="structure＝月1回の構成レビュー（並べ替えの分だけ量を緩め、導線の本数を守り、ナビは90日ルールを照合して PR の経路へ）")
+    ap.add_argument("--profile", choices=("weekly", "daily", "structure"), default="weekly",
+                    help="structure＝月1回の構成レビュー（並べ替えの分だけ量を緩め、導線の本数を守り、ナビは90日ルールを照合して PR の経路へ）。"
+                         "daily＝月〜土の毎日の小さい回（週次と同じ検査で、量は 2 件・3 頁まで）")
     a = ap.parse_args()
     structure = a.profile == "structure"
+    daily = a.profile == "daily"
     problems = []
 
     status = [l for l in sh("git", "status", "--porcelain", "--untracked-files=all").splitlines() if l.strip()]
@@ -1046,6 +1057,8 @@ def main() -> int:
         problems.append(f"構成の変更は {STRUCT_MAX_ENTRIES} 件まで（{len(entries)} 件）")
     if not structure and len(entries) > MAX_WEEKLY_ENTRIES:
         problems.append(f"週次の変更は {MAX_WEEKLY_ENTRIES} 件まで（{len(entries)} 件・O16-36）")
+    if daily and len(entries) > DAILY_MAX_ENTRIES:
+        problems.append(f"毎日の回の変更は {DAILY_MAX_ENTRIES} 件まで（{len(entries)} 件・O16-36）")
     if structure:
         if not entries:
             # 差分はあるのに変更が 0 件＝焼き直し（NEW バッジ落ち・ItemList の順）だけが残っている。公開も PR もしない
@@ -1316,6 +1329,10 @@ def main() -> int:
                 problems.append(f"{path}: {FUND_LINK_WHY}（/fund を指すリンク {fund_b} → {fund_a} 本）")
     if n_existing > MAX_EXISTING:
         problems.append(f"既存ページの変更が多すぎる（{n_existing} > {MAX_EXISTING}）")
+    if daily:
+        n_pages = n_existing + len([f for f in changed if f in HUBS and f in listed])
+        if n_pages > DAILY_MAX_PAGES:
+            problems.append(f"毎日の回で変える頁が多すぎる（{n_pages} > {DAILY_MAX_PAGES}・O16-36。ハブ・トップは files に書いたものだけ数える）")
     # sitemap の整合
     if "sitemap.xml" in changed:
         try:
@@ -1339,7 +1356,7 @@ def main() -> int:
         # 公開の経路。シェル（weekly_run.sh）はこの行と、自分で見た header.js の差分の両方で決める（どちらかが PR なら PR）
         print("経路: PR（header.js の変更を含む＝ナビは全ページに効くので自動公開しない。この回は全体を PR に出す）"
               if pr_route(entries, changed) else "経路: 自動公開（ナビを含まない）")
-    print(f"OK{'（structure）' if structure else ''} 既存 {n_existing}・新規 {len(added)}・マニフェスト {len(entries)} 件"
+    print(f"OK{'（structure）' if structure else '（daily）' if daily else ''} 既存 {n_existing}・新規 {len(added)}・マニフェスト {len(entries)} 件"
           + (f"・収益ページとフォームへの導線 {funnel_before}→{funnel_after} 本" if structure else ""))
     return 0
 

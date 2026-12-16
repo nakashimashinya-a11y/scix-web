@@ -18,6 +18,8 @@ IndexNow（scripts/ping_indexnow.py）は複製の中で何もしないスクリ
   5. 口座の置き場と鍵（2026-12-06〜）: 起こし係（~/.openclaw/workspace/bin/cc_job_run.py）から起きた回は、割り振り係の選んだ置き場
      （SCIX_ALLOC_CONFIG_DIR）と起こし係が入れた鍵をそのまま使い、openclaw.json は読まない。直に回した回は前のとおり OC の置き場で、
      外から来た鍵は消す。~/.claude を渡されたら Claude を起こさずに止まる
+  6. 月〜土の毎日の小さい回（2026-12-16〜）: MODE を渡さなければ曜日で決まる（日曜は週次のまま）・検査は --profile daily・
+     タグ auto/daily-<日付>・Telegram に出さず行動ログに 1 行・同じ日の 2 回目は Claude を起こさずに何もしない
 """
 from __future__ import annotations  # launchd の python3 は 3.9
 import datetime
@@ -274,6 +276,46 @@ def main() -> int:
         rec2 = run(["python3", repo / "scripts" / "seo" / "register_auto_commits.py"], repo, env=env_py)
         check("拾い直し: 2 回走っても重複しない・記帳済みの auto(seo)／auto(structure) のコミットは足さない",
               rec2.returncode == 0 and len(ledger_rows()) == n_before + 1, (rec2.stdout + rec2.stderr).strip()[:160])
+
+        # ---- 3b. 月〜土の毎日の小さい回（2026-12-16〜）: MODE を渡さず曜日（SCIX_WEB_DOW）で決まる・検査は --profile daily・
+        #     タグ auto/daily-<日付>・Telegram に出さず行動ログに 1 行・同じ日の 2 回目は Claude を起こさずに何もしない
+        def daily_run(dow, **extra):
+            env = dict(base_env, STUB_SCENARIO="weekly", SCIX_WEB_DOW=dow, **extra)
+            env.pop("MODE", None)
+            for n in ("telegram.log", "actionlog.log"):
+                (tmp / n).write_text("", encoding="utf-8")
+            r = run(["/bin/bash", repo / "scripts" / "seo" / "weekly_run.sh"], repo, env=env)
+            return r, (tmp / "telegram.log").read_text(encoding="utf-8"), (tmp / "actionlog.log").read_text(encoding="utf-8")
+        envlog0 = tmp / "claude_env.log"
+        n_claude = lambda: len(envlog0.read_text(encoding="utf-8").splitlines()) if envlog0.exists() else 0  # noqa: E731
+        c0 = n_claude()
+        r, tg, al = daily_run("3")
+        log = main_log()
+        dtag = run(["git", "ls-remote", "--tags", "origin", f"refs/tags/auto/daily-{TODAY}"], repo).stdout.split()
+        glog = (ledger / "weekly" / str(TODAY) / "guard.log")
+        gtxt = glog.read_text(encoding="utf-8") if glog.exists() else ""
+        check("毎日の回（水曜）: MODE なしで毎日の回になり、公開は 2 コミット・タグ auto/daily-<日付> が中身のコミットを指す",
+              r.returncode == 0 and len(log) >= 2 and log[0][1].startswith("chore(seo-log): auto(seo)") and log[1][1].startswith("auto(seo): ")
+              and dtag[:1] == [log[1][0]] and n_claude() == c0 + 1,
+              (r.stdout + r.stderr).strip().splitlines()[-1] if (r.stdout + r.stderr).strip() else "")
+        check("毎日の回: 検査は --profile daily（OK（daily））", "OK（daily）" in gtxt, gtxt.strip()[-120:])
+        check("毎日の回: Telegram には何も出さず、行動ログに 1 行（公開済み・戻し方つき）",
+              tg.strip() == "" and "毎日の小さい回" in al and "公開済み" in al and f"git revert {log[1][0][:10]}" in al, (tg + al)[-200:])
+        o_before = git(origin, "rev-parse", "refs/heads/main")
+        brief_before = (ledger / "weekly" / str(TODAY) / "changes.json").read_text(encoding="utf-8")
+        r, tg, al = daily_run("3")
+        out = (r.stdout + r.stderr).strip()
+        check("毎日の回: 同じ日の 2 回目は Claude を起こさず何もしない（origin の main・その日のマニフェストはそのまま・Telegram なし）",
+              r.returncode == 0 and "公開済み" in out and n_claude() == c0 + 1 and git(origin, "rev-parse", "refs/heads/main") == o_before
+              and (ledger / "weekly" / str(TODAY) / "changes.json").read_text(encoding="utf-8") == brief_before and tg.strip() == "",
+              out.splitlines()[-1] if out else "")
+        r, tg, al = daily_run("7")
+        check("日曜（MODE なし）: 今までどおり週次（Telegram に週次の知らせ・検査は --profile weekly）",
+              r.returncode == 0 and "週次自動更新" in tg and "OK 既存" in (ledger / "weekly" / str(TODAY) / "guard.log").read_text(encoding="utf-8"),
+              (r.stdout + r.stderr).strip().splitlines()[-1] if (r.stdout + r.stderr).strip() else "")
+        bad_mode = run(["/bin/bash", repo / "scripts" / "seo" / "weekly_run.sh"], repo, env=dict(base_env, MODE="hourly"))
+        check("MODE は auto・weekly・daily・structure だけ（ほかは止まる）", bad_mode.returncode == 2 and "MODE は" in bad_mode.stderr,
+              bad_mode.stderr.strip()[:120])
 
         # ---- 4. openclaw.json のどちらの置き場にも CLAUDE_CONFIG_DIR が無い回 → 公開せずに止まる
         write_oc_json("none")
