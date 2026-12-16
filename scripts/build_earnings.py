@@ -66,19 +66,21 @@ T = {
         "notes_h": "数え方と出どころ",
         "notes": [
             "当社の計算です。毎日、前の日までに分かっている値段で札を出したとして数えています。需給調整市場の札の値段は、前の7日の同じ時間帯の平均落札価格です。"
-            "卸電力市場で充電し放電する時間は、前の日の値段で決めます（1日に電池1杯分まで）。",
+            "卸電力市場で充電し放電する時間は、前の日の値段で決めます（1日に1回まで）。",
+            "待機に出す間は、電池にいつも30分ぶん（1MWh）の電気を残します。待機の多くは、指示が来たら30分続けて電気を出せることが、売る時の決まりだからです。卸電力市場で充電し放電するのは、残りの3時間半ぶんです。",
             "最初の表示は、全部の市場（一次調整力・複合商品・二次・三次調整力・卸電力市場）に出し、容量市場でも落札できた場合です。COLUMN 56 の「全部の市場」と同じ数です。チェックを外すと、その市場に出さなかった場合の額に変わります。市場を増やすと、かえって額が減る月や管区があります（前の日までに分かる値段だけで札を決める計算のため）。",
             "一次調整力・複合商品・二次・三次調整力の分は、待機の代金です。待機を売るだけで、電気を出さなかった場合の額で、指示で電気を出し入れした分の代金は入れていません。待機中に電気を出すと、その分は少なくなります。",
             "卸電力市場で充電しながら、同じ時間に待機にも出す形（ネガポジ）を入れています。",
             "一次調整力は、専用線が無くても出せる一次調整力のオフライン枠です。複合商品は、一次調整力・二次調整力②・三次調整力①をまとめて出す商品です。"
             "二次・三次調整力は、二次調整力②・三次調整力①・三次調整力②を、それぞれ別に出した分の合計です。どれも、アグリゲーターの簡易指令の仕組みが要ります。",
             "卸電力市場を外した時は、毎日すべての時間を需給調整市場の待機に出したとして数えています。卸電力市場だけの時は、需給調整市場に出さず、"
-            "毎日1回、安い時間に充電して高い時間に放電したとして数えています。",
+            "毎日1回、安い時間に充電して高い時間に放電したとして数えています（待機を売らないので、4時間ぶんを使い切ります）。",
             "電池を動かしておくために毎日卸電力市場から買う電気（1kW あたり1日 0.386kWh・その月の卸電力市場の平均の値段）は、"
             "一次調整力か複合商品を選んだ時に、選んだ色のうち、その月にいちばん大きい色から引いています。二次・三次調整力と卸電力市場だけの時は引いていません。",
             "容量市場は、2027年度向けの追加オークションの約定価格（管区ごとの値）で落札できた場合の額です。電池の期待容量（2,000kW・4時間の調整係数）で数え、どの月も同じ額です（COLUMN 56 と同じ数です）。",
             "送電の料金・再エネ賦課金・取引所の手数料・止まる日（点検や故障）と、アグリゲーターへの手数料は引いていません。税抜です。",
             "毎月、前の月の公表データがそろったあとに、新しい月を足します。",
+            "2026年12月16日に、計算を直しました。それまでは、卸電力市場で電気を売り切った後の電池の残りを見ずに、待機を売れる形で数えていました。電池にいつも30分ぶんの電気を残す形に替え、2025年4月からの全部の月を数え直しました。",
         ],
         "src_h": "出どころ",
         "more": "どの管区でどう稼ぐか、手元にいくら残るかは、",
@@ -108,7 +110,8 @@ T = {
         "notes_h": "How we count, and sources",
         "notes": [
             "This is our calculation. Each day we assume bids are placed using only prices known by the day before. The bid price in the balancing market is the "
-            "average clearing price of the same time block over the previous 7 days. The hours to charge and discharge in the wholesale market are set from the previous day's prices (up to one full battery a day).",
+            "average clearing price of the same time block over the previous 7 days. The hours to charge and discharge in the wholesale market are set from the previous day's prices (at most once a day).",
+            "While standing by, the battery always keeps 30 minutes' worth of electricity (1MWh), because most kinds of standby must be able to keep delivering for 30 minutes once instructed. What it charges and discharges in the wholesale market is the remaining three and a half hours' worth.",
             "The first view is the plant selling into every market (primary reserve, composite product, secondary and tertiary reserve, wholesale power) and also winning in the capacity market. "
             "It is the same figure as “every market” in COLUMN 56. Unticking a market shows what the plant earns without it. Adding a market can lower the amount in some months and areas (the calculation sets bids using only prices known by the day before).",
             "Primary Reserve, Composite product and Secondary & tertiary reserve revenue is the payment for standing by. It assumes the plant only stands by and delivers no energy; "
@@ -116,13 +119,14 @@ T = {
             "We include charging in the wholesale market while standing by in the balancing market at the same time (“nega-posi”).",
             "Primary Reserve is the offline slot of primary reserve, which needs no dedicated line. The Composite product bundles primary reserve, secondary reserve 2 and tertiary reserve 1. "
             "Secondary & tertiary reserve is the total of secondary reserve 2, tertiary reserve 1 and tertiary reserve 2, each sold separately. All of them need an aggregator's simplified dispatch system.",
-            "With the wholesale market unticked, every hour of every day goes to standing by in the balancing market. With only the wholesale market ticked, the battery charges once in cheap hours and discharges in dear hours each day, with no balancing market.",
+            "With the wholesale market unticked, every hour of every day goes to standing by in the balancing market. With only the wholesale market ticked, the battery charges once in cheap hours and discharges in dear hours each day, with no balancing market (it uses the full 4 hours, as it sells no standby).",
             "The electricity bought every day from the wholesale market to keep the battery running (0.386 kWh per kW per day, at that month's average wholesale price) "
             "is deducted, when Primary Reserve or Composite product is ticked, from whichever ticked colour is largest that month. It is not deducted when only Secondary & tertiary reserve and wholesale power are ticked.",
             "Capacity market is the amount if the plant wins at the clearing price of the supplementary auction for fiscal 2027 (area price). It is counted on the battery's expected capacity (2,000 kW × the 4-hour adjustment factor) "
             "and is the same every month (the same figure as COLUMN 56).",
             "Network charges, the renewable energy surcharge, exchange fees, days out of service (inspection or faults) and aggregator fees are not deducted. Excluding tax.",
             "A new month is added each month once the previous month's published data are complete.",
+            "We corrected the calculation on 16 December 2026. Until then, we counted standby as sold without checking how much electricity was left after the battery had sold out in the wholesale market. We changed it so that the battery always keeps 30 minutes' worth of electricity, and recounted every month from April 2025.",
         ],
         "src_h": "Sources",
         "more": "How each area earns, and what is left after charges: ",

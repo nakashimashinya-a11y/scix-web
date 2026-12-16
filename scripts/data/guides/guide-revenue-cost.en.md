@@ -12,7 +12,7 @@ show_modified: yes
 
 ## @tldr
 
-- A grid battery in Japan earns by stacking three markets: the balancing market, JEPX (wholesale price spreads) and the capacity market. On ScienceX's calculation from published data for November 2026, one 2 MW / 8 MWh unit offered to all markets plus the capacity market earned ¥5.86 million (Tokyo) to ¥16.72 million (Hokkaido) in a month, before charges, depending on the area. That is far below November 2025.
+- A grid battery in Japan earns by stacking three markets: the balancing market, JEPX (wholesale price spreads) and the capacity market. On ScienceX's calculation from published data for November 2026, one 2 MW / 8 MWh unit offered to all markets plus the capacity market earned ¥5.88 million (Tokyo) to ¥16.73 million (Hokkaido) in a month, before charges, depending on the area. That is far below November 2025.
 - Read construction cost per kWh. The METI study group's FY2024 average for subsidised projects is 68,000 yen/kWh, and it includes neither land nor the grid connection contribution charge.
 - The price cap on standby in the balancing market was cut twice in 2026. Whatever the scale or strategy, the one common success factor is securing a site with low grid connection costs.
 
@@ -32,11 +32,11 @@ more: Read more: [3 Revenue Sources for Battery Storage — JEPX, Balancing Mark
 
 ScienceX calculated, from published data, what one 2 MW / 8 MWh battery storage plant earned in one month — November 2026 — when offered to all markets (Primary Reserve, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2, the composite product and the wholesale power market) plus the capacity market (COLUMN 56).
 
-- Revenue was ¥16.72 million in Hokkaido, ¥12.98 million in Tohoku, ¥5.86 million in Tokyo, ¥9.49 million in Chubu, ¥11.38 million in Hokuriku, ¥13.19 million in Kansai, ¥9.40 million in Chugoku, ¥7.73 million in Shikoku and ¥15.31 million in Kyushu (excluding tax, before charges). Multiplied by 12, that is roughly ¥70 million a year in Tokyo and ¥200 million in Hokkaido. The figure moves every month, so read the annual number as a rough guide only.
-- What you keep, after transmission charges, the renewable energy surcharge, exchange fees and stopped days, is ¥14.93 million in Hokkaido, ¥11.31 million in Tohoku, ¥4.70 million in Tokyo, ¥8.26 million in Chubu, ¥10.08 million in Hokuriku, ¥11.61 million in Kansai, ¥8.12 million in Chugoku, ¥6.50 million in Shikoku and ¥13.72 million in Kyushu. The aggregator's fee is not subtracted.
+- Revenue was ¥16.73 million in Hokkaido, ¥12.96 million in Tohoku, ¥5.88 million in Tokyo, ¥9.47 million in Chubu, ¥11.45 million in Hokuriku, ¥13.28 million in Kansai, ¥9.26 million in Chugoku, ¥7.63 million in Shikoku and ¥15.09 million in Kyushu (excluding tax, before charges). Multiplied by 12, that is roughly ¥70 million a year in Tokyo and ¥200 million in Hokkaido. The figure moves every month, so read the annual number as a rough guide only.
+- What you keep, after transmission charges, the renewable energy surcharge, exchange fees and stopped days, is ¥14.95 million in Hokkaido, ¥11.30 million in Tohoku, ¥4.75 million in Tokyo, ¥8.34 million in Chubu, ¥10.12 million in Hokuriku, ¥11.71 million in Kansai, ¥8.01 million in Chugoku, ¥6.43 million in Shikoku and ¥13.52 million in Kyushu. The aggregator's fee is not subtracted.
 - Of this, the capacity market part is ¥1.13–1.47 million per month.
 - One year earlier, in November 2025, counted the same way, revenue was ¥21.13 million in Hokkaido, ¥56.40 million in Tohoku, ¥48.45 million in Tokyo, ¥57.00 million in Chubu, ¥52.25 million in Hokuriku, ¥44.46 million in Kansai, ¥56.68 million in Chugoku, ¥52.35 million in Shikoku and ¥54.80 million in Kyushu. It has fallen sharply in every area over the year. In that time the price cap on standby was cut twice in 2026, and standby came to be bought the day before, in 30-minute slots.
-- The biggest source of revenue differs by area. In Kansai, 74% of revenue comes from Primary Reserve; in Hokkaido, 47% from Tertiary Reserve 2; in Tohoku and Kyushu, Secondary Reserve 2 and the composite product together make up about 60%.
+- The biggest source of revenue differs by area. In Kansai, 75% of revenue comes from Primary Reserve; in Hokkaido, 48% from Tertiary Reserve 2; in Tohoku and Kyushu, Secondary Reserve 2 and the composite product together make up 60–70%.
 - Capacity is credited not on nameplate kW but on expected capacity = installed capacity × derating coefficient. Even a 4-hour unit is credited at only about 56-90% depending on area and month; Tokyo at only about 70.8% on an annual average.
 
 COLUMN 56 gives revenue and the breakdown for each area; 56-1 lets you move between months and compare the areas.
@@ -99,7 +99,7 @@ more: Related: [Balancing Market Price Cap Falls to ¥10 — What Disappears](/e
 ## @faq
 
 ### How much does a grid battery earn in Japan?
-On ScienceX's calculation for November 2026, one 2 MW / 8 MWh unit offered to all markets and the capacity market earned ¥5.86 million (Tokyo) to ¥16.72 million (Hokkaido) in a month before charges, depending on the area. What you keep, after transmission charges, the renewable energy surcharge, exchange fees and stopped days, is ¥4.70 million (Tokyo) to ¥14.93 million (Hokkaido). Multiplied by 12, that is roughly ¥70 million to ¥200 million a year. A year earlier, in November 2025, the same count gave ¥21.13 million to ¥57.00 million. The aggregator's fee is not subtracted.
+On ScienceX's calculation for November 2026, one 2 MW / 8 MWh unit offered to all markets and the capacity market earned ¥5.88 million (Tokyo) to ¥16.73 million (Hokkaido) in a month before charges, depending on the area. What you keep, after transmission charges, the renewable energy surcharge, exchange fees and stopped days, is ¥4.75 million (Tokyo) to ¥14.95 million (Hokkaido). Multiplied by 12, that is roughly ¥70 million to ¥200 million a year. A year earlier, in November 2025, the same count gave ¥21.13 million to ¥57.00 million. The aggregator's fee is not subtracted.
 more: Read more: [](/en/column-bess-earnings)
 
 ### What is battery revenue stacking?
