@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-16",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 292,
+  "projectCount": 291,
   "projects": [
     {
       "id": "SHV-733",
@@ -1805,23 +1805,6 @@
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-19",
       "updatedAt": "2026-12-16"
-    },
-    {
-      "id": "SHV-588",
-      "area": "東北",
-      "pref": "福島県",
-      "voltage": "特別高圧",
-      "mw": 99.84,
-      "mwh": 391.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 48,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "負担金確定",
-      "scheme": "権利譲渡",
-      "firstSeen": "2026-11-19",
-      "updatedAt": "2026-11-25"
     },
     {
       "id": "HV-587",
