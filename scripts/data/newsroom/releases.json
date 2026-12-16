@@ -1,7 +1,7 @@
 {
   "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 を持つ（英語で配信した本は lang: en・同じ発表の別の言葉の本は alt・1本の頁にしない本は nopage に訳）。本文は body/<id>.json に持ち、1本ごとの頁（/newsroom/<slug>）になる（配信先の公開の頁から取り出した、配信した本の字のまま）。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない（本文に入っていた本は頁にしない）。",
   "published": "2026-11-24",
-  "modified": "2026-12-15",
+  "modified": "2026-12-16",
   "releases": [
     {
       "id": "2026-11-24-valuepress-385013",
@@ -351,6 +351,14 @@
       "url": "https://prtimes.jp/main/html/rd/p/000000043.000195288.html",
       "title": "蓄電所（系統用蓄電池）や発電所の「待機」を送配電会社が買った費用は、2026年4〜8月に約914億円で、前の年の同じ時期の約697億円から約3割増えていました",
       "page": "/column-bidding-ceiling-monitoring"
+    },
+    {
+      "id": "2026-12-16-prtimes-000000039-000195288",
+      "date": "2026-12-16",
+      "outlet": "prtimes",
+      "url": "https://prtimes.jp/main/html/rd/p/000000039.000195288.html",
+      "title": "電気の値段が日々動く中、蓄電所（系統用蓄電池）の「待機」の値段は電気が安い日に安いか 中国は41日のうち37日で当てはまり、東北は逆でした",
+      "page": "/research/flash"
     }
   ]
 }
