@@ -1,5 +1,10 @@
 #!/bin/bash
-# weekly_run.sh — scix.co.jp の週次自動更新（launchd ai.scix.web-weekly・日曜 06:00。起こし係 ~/.openclaw/workspace/bin/cc_job_run.py --job web-weekly が起こす）
+# weekly_run.sh — scix.co.jp の検索対策の自動更新（launchd ai.scix.web-weekly・毎朝 06:00。起こし係 ~/.openclaw/workspace/bin/cc_job_run.py --job web-weekly が起こす）
+#   日曜＝週次（8 件・12 頁・月の第1日曜は続けて構成の回）／月〜土＝毎日の小さい回（MODE=daily・1 日 2 件・3 頁まで・2026-12-16 中島
+#   「これは毎日SEOや最適化するように自動化して」）。MODE を渡さなければ曜日で決める（SCIX_WEB_DOW は試験用）。手で MODE=weekly／daily を渡せばその回。
+#   毎日の回は週次と同じ手順で、違うのは: 検査の量（guard_diff.py --profile daily）・頼み文の先頭の 1 行・タグ auto/daily-<日付>・
+#   Telegram に何も出さない（公開しても行動ログの applog に 1 行だけ）・同じ日に 2 回目は走らない（origin に今日のタグがあれば何もしない＝1 日の上限を守る）。
+#   置き場（weekly/<日付>）・鍵（LOCK）は週次と共用（日曜と平日で日付が重ならない。手で同じ日に両方を回すと置き場は後の回が上書きする）。
 #
 # 2026-09-19 新設（検査を通れば承認なしで自動公開する）。
 # 流れ: 台帳を最新に → ブリーフ生成 → main の作業ツリーで Claude が判断・編集 → 機械の検査（guard_diff.py）
@@ -46,8 +51,11 @@
 set -uo pipefail
 
 SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
-MODE="${MODE:-weekly}"                             # weekly＝通常の週次／structure＝月1回の構成レビュー。どちらも検査を通れば公開（ナビを含む回だけ PR）
-case "$MODE" in weekly|structure) ;; *) echo "MODE は weekly か structure（指定: ${MODE}）" >&2; exit 2 ;; esac
+MODE="${MODE:-auto}"                               # auto＝曜日で決める／weekly＝通常の週次／daily＝月〜土の小さい回／structure＝月1回の構成レビュー。どれも検査を通れば公開（ナビを含む構成の回だけ PR）
+case "$MODE" in auto|weekly|daily|structure) ;; *) echo "MODE は auto・weekly・daily・structure のどれか（指定: ${MODE}）" >&2; exit 2 ;; esac
+if [ "$MODE" = "auto" ]; then                      # 日曜（date +%u が 7）は週次、それ以外は毎日の小さい回
+  if [ "${SCIX_WEB_DOW:-$(date +%u)}" = "7" ]; then MODE=weekly; else MODE=daily; fi
+fi
 REPO="${SCIX_WEB_REPO:-$HOME/projects/scix-web}"
 LEDGER="${SCIX_WEB_LEDGER:-$HOME/マイドライブ/9_システム/scix-web解析}"
 STATE="${SCIX_WEB_STATE:-$HOME/.openclaw/workspace/state}"
@@ -60,6 +68,13 @@ TODAY="$(date +%F)"
 RUN_DIR="$LEDGER/weekly/$TODAY"
 WT="${SCIX_WEB_WT:-$HOME/projects/.scix-web-weekly}"
 LABEL="週次自動更新"
+GUARD_PROFILE="weekly"                             # 検査の量の上限（guard_diff.py --profile）
+TAG_PREFIX="auto/weekly"                           # 公開の目印のタグ auto/weekly-<日付>
+if [ "$MODE" = "daily" ]; then
+  LABEL="毎日の小さい回"
+  GUARD_PROFILE="daily"
+  TAG_PREFIX="auto/daily"
+fi
 if [ "$MODE" = "structure" ]; then                 # 同じ日の週次の成果物（brief.md・changes.json・DRY_RUN の作業ツリー）を上書きしない
   RUN_DIR="$LEDGER/weekly/$TODAY/structure"
   WT="${SCIX_WEB_WT_STRUCTURE:-$HOME/projects/.scix-web-structure}"
@@ -465,6 +480,12 @@ EOF3
 if [ "$MODE" = "structure" ]; then run_structure; exit 0; fi
 
 mkdir "$LOCK" 2>/dev/null || { log "前回の実行が残っている（${LOCK}）。止める。"; exit 1; }
+# 毎日の回は 1 日 1 回だけ公開する（1 日 2 件・3 頁の上限＝O16-36）。今日のタグが origin にあれば、台帳もブリーフも触らずに終える
+#   （先に置き場を作るとブリーフ・マニフェストを上書きして、公開した回の記録が消える）
+if [ "$MODE" = "daily" ] && [ "$DRY_RUN" != "1" ] && git -C "$REPO" ls-remote --exit-code --tags origin "refs/tags/${TAG_PREFIX}-${TODAY}" >/dev/null 2>&1; then
+  log "今日の${LABEL}は公開済み（タグ ${TAG_PREFIX}-${TODAY}）。1 日 2 件・3 頁の上限を守る＝2 回目は何もしない。"
+  rmdir "$LOCK" 2>/dev/null; exit 0
+fi
 mkdir -p "$RUN_DIR"
 cd "$REPO" || fail "リポジトリが無い: $REPO"
 pick_claude_dir
@@ -483,6 +504,9 @@ BASE_SHA="$(git -C "$WT" rev-parse HEAD)"
 
 # 3. Claude が判断して編集する（起動の条件は上の run_claude）
 PROMPT="今週（${TODAY}）の自動更新を実行してください。ブリーフ: $RUN_DIR/brief.md 。マニフェストの出力先: $RUN_DIR/changes.json 。作業ディレクトリ（リポジトリ）: $WT 。"
+if [ "$MODE" = "daily" ]; then
+  PROMPT="今日（${TODAY}）は月〜土の毎日の小さい回です（手順書の「毎日の回」の節: 2 件・3 頁まで、表示が多いのにクリックが少ない語を先に）。ブリーフ: $RUN_DIR/brief.md 。マニフェストの出力先: $RUN_DIR/changes.json 。作業ディレクトリ（リポジトリ）: $WT 。検査は python3 scripts/seo/guard_diff.py --manifest $RUN_DIR/changes.json --profile daily 。"
+fi
 run_claude "$PROMPT" "$WT/scripts/seo/weekly_prompt.md"
 
 # 4. マニフェストと変更の有無
@@ -491,14 +515,14 @@ cd "$WT" || fail "作業ツリーへ移動できない"
 git reset -q 2>/dev/null   # Claude が git add していても、こちらで add し直す
 if ! git status --porcelain --untracked-files=all | grep -q . ; then
   REASON="$(mj 'print(j.get("no_change_reason") or "理由の記載なし")' 2>/dev/null)"
-  log "今週は変更なし: $REASON / $(idea_line)"
-  applog "scix.co.jp 週次 ${TODAY}: 変更なし（${REASON}）"
+  log "今回（${LABEL}）は変更なし: $REASON / $(idea_line)"
+  applog "scix.co.jp ${LABEL} ${TODAY}: 変更なし（${REASON}）"
   cleanup; exit 0
 fi
 
 # 5. 焼き直し → 検査
 python3 scripts/gen_knowledge_jsonld.py --write >>"$RUN_DIR/collect.log" 2>&1 || fail "gen_knowledge_jsonld"
-SCIX_WEB_REPO="$WT" python3 scripts/seo/guard_diff.py --manifest "$RUN_DIR/changes.json" > "$RUN_DIR/guard.log" 2>&1 \
+SCIX_WEB_REPO="$WT" python3 scripts/seo/guard_diff.py --manifest "$RUN_DIR/changes.json" --profile "$GUARD_PROFILE" > "$RUN_DIR/guard.log" 2>&1 \
   || fail "検査で止めた: $(grep -- '^ -' "$RUN_DIR/guard.log" | head -5 | tr '\n' ' ')"
 # lastmod を進めるのはマニフェストに書かれたファイルだけ（NEW バッジ落ちなどの焼き直しで hub の日付を動かさない。新規ファイルは検査が止める）
 HTML_CHANGED="$(mj 'print("\n".join(f for c in j.get("changes",[]) for f in c.get("files",[])))' | grep -E '\.html$' | sort -u || true)"
@@ -519,13 +543,13 @@ auto(seo): $TITLE
 
 $BODY
 
-scripts/seo/weekly_run.sh による週次自動更新。ブリーフとマニフェスト: 9_システム/scix-web解析/weekly/$TODAY
+scripts/seo/weekly_run.sh による${LABEL}。ブリーフとマニフェスト: 9_システム/scix-web解析/weekly/$TODAY
 差し戻し: git revert <このコミット>（sitemap の lastmod と変更日台帳は次の chore(seo-log) に分けてある＝衝突しない）
 EOF2
 # 7. ②記帳のコミット（sitemap の lastmod・公開リポジトリの変更日台帳）→ 最新の origin/main へ載せ直し → push（Vercel が数分で公開）
 #    → タグ → 手元の main を早送り（衝突したら公開しない）→ 変更台帳（Drive）に記帳
 commit_log auto "auto(seo)"
-publish_main "auto/weekly-$TODAY"
+publish_main "${TAG_PREFIX}-${TODAY}"
 LEDGER_NOTE=""
 record_ledger auto || LEDGER_NOTE="
 ⚠️ 台帳の記帳に失敗＝まだ効果測定の対象になっていない（明朝の収集 register_auto_commits.py が拾い直す）"
@@ -551,7 +575,13 @@ fi
 [ "$DEPLOYED" = "1" ] && log "本番に反映を確認（${FIRST_HTML}）" || log "本番反映を10分待ったが確認できない（${FIRST_HTML:-変えた HTML なし}。Action 側の送信に任せる）"
 python3 scripts/ping_indexnow.py --changed-since "$BASE_SHA" >>"$RUN_DIR/collect.log" 2>&1 || log "IndexNow 送信失敗"
 
-# 9. 通知（3行＋コミット）
+# 9. 通知（3行＋コミット）。毎日の回は Telegram に出さず、行動ログに 1 行（戻し方つき）
+if [ "$MODE" = "daily" ]; then
+  applog "scix.co.jp ${LABEL} ${TODAY}（公開済み）: $(mj 'print(" / ".join(j.get("summary_lines",[])[:2]))' 2>/dev/null) 差し戻すなら git revert ${SHA:0:10}${LEDGER_NOTE:+（台帳の記帳は失敗＝明朝の収集が拾い直す）}"
+  log "OK ${LABEL} 完了${LEDGER_NOTE:+（⚠️ 台帳の記帳は失敗＝明朝の収集が拾い直す）} $SHA"
+  cleanup
+  exit 0
+fi
 LINES="$(mj 'print("\n".join("・"+l for l in j.get("summary_lines",[])[:3]))')"
 STALE="$(drop_line)"
 notify "🌐 scix.co.jp 週次自動更新 ${TODAY}（公開済み）

@@ -25,8 +25,8 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import (COMMERCIAL, HOST, LEDGER, REPO, bot_reason, d, daterange, file_to_url, jload, path_of,  # noqa: E402
-                    read_jsonl, safe_d, today)
+from common import (COMMERCIAL, HOST, LEDGER, REPO, bot_reason, d, daterange, file_to_url, jload,  # noqa: E402
+                    page_own_content, path_of, read_jsonl, safe_d, today)
 import newpages as npg  # noqa: E402
 
 LEAD = "keyEvents:generate_lead"
@@ -219,10 +219,78 @@ def title_fix_queries(q, min_impr=100, ratio=0.5):
     return rows, med
 
 
-def cooldown_pages(structure=False, strict=False):
-    """直近14日に人か自動が触ったページ（案件一覧の自動同期は除く）。今週は触らない。
+class _Blobs:
+    """git cat-file --batch を 1 本だけ起こして、blob の中身を順に読む（コミットとファイルごとに git show を起こすと遅い）。"""
 
-    strict=True（公開前の検査 guard_diff.py から呼ぶとき）: git log・git show が失敗したら例外を上げる（出力が空のまま
+    def __init__(self, cwd):
+        self.p = subprocess.Popen(["git", "cat-file", "--batch"], cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  stderr=subprocess.DEVNULL)
+
+    def read(self, oid: str) -> str:
+        self.p.stdin.write((oid + "\n").encode())
+        self.p.stdin.flush()
+        hdr = self.p.stdout.readline().split()
+        if len(hdr) != 3:
+            raise RuntimeError(f"git cat-file が {oid[:10]} を読めない（{b' '.join(hdr).decode(errors='replace')[:60]}）")
+        data = self.p.stdout.read(int(hdr[2]))
+        self.p.stdout.read(1)
+        return data.decode("utf-8", "replace")
+
+    def close(self):
+        try:
+            self.p.stdin.close()
+            self.p.wait(timeout=10)
+        except Exception:  # noqa: BLE001
+            self.p.kill()
+
+
+def _is_null_oid(oid) -> bool:
+    return not oid or set(oid) == {"0"}
+
+
+def _git_window(strict):
+    """直近 COOLDOWN_DAYS 日の履歴。[(sha, 日付, 件名, マージか, [(ファイル, 前の blob, 後の blob)])]。新しい順。
+    親が 1 つのコミットは --raw の blob の組（--no-renames＝改名は消した＋足したに数える）。マージは前と同じく git show の既定
+    （--cc＝どの親とも違うファイルだけ）のファイル名で、blob の組は持たない（前後を比べずに数える）。git は 4 回だけ起こす。"""
+    def run(*args):
+        r = subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if strict and r.returncode != 0:
+            raise RuntimeError(f"git {args[0]} が失敗した（rc={r.returncode}・{REPO}）: {r.stderr.strip()[:120]}")
+        return r.stdout if r.returncode == 0 else ""
+
+    def chunks(text):
+        for chunk in text.split("\x01")[1:]:
+            head, _, rest = chunk.partition("\n")
+            sha, date, subj = head.split("\t", 2)
+            yield sha, date, subj, rest
+
+    since = f"--since={COOLDOWN_DAYS}.days"
+    order = {sha: i for i, sha in enumerate(run("log", since, "--format=%H").split())}
+    commits = []
+    for sha, date, subj, rest in chunks(run("log", since, "--no-merges", "--no-renames", "--raw", "--no-abbrev",
+                                            "--format=%x01%H%x09%cs%x09%s")):
+        files = []
+        for line in rest.splitlines():
+            if line.startswith(":"):
+                meta, _, f = line.partition("\t")
+                parts = meta.split()
+                files.append((f, parts[2], parts[3]) if len(parts) >= 4 else (f, None, None))
+        commits.append((sha, date, subj, False, files))
+    for sha, date, subj, rest in chunks(run("log", since, "--merges", "--cc", "--name-only", "--format=%x01%H%x09%cs%x09%s")):
+        commits.append((sha, date, subj, True, [(f.strip(), None, None) for f in rest.splitlines() if f.strip()]))
+    commits.sort(key=lambda c: order.get(c[0], len(order)))
+    return commits
+
+
+def cooldown_pages(structure=False, strict=False):
+    """直近14日に、その頁だけの中身を人か自動が変えたページ（案件一覧の自動同期などの chore( は除く）。今週は触らない。
+
+    git の履歴は、コミットの前後で common.page_own_content（title・meta の description／robots・canonical・本文の見える文字と
+    リンクの行き先・画像。下の帯・パンくず・全頁共通の区画・同期の区画・CSS と script は除く）が変わった時だけ数える＝
+    下の帯に 1 行足しただけのコミットで全頁を凍結しない（2026-12-16）。前後を比べられない時（足した・消したファイル・マージ・
+    読めない blob）は変えた側に数える。変更台帳（ledger/changes.jsonl）の変更は、今までどおり中身を見ずに全部数える。
+
+    strict=True（公開前の検査 guard_diff.py から呼ぶとき）: git log・git cat-file が失敗したら例外を上げる（出力が空のまま
     「凍結ゼロ」で通さない）。ブリーフから呼ぶとき（strict=False）は今までどおり落とさずに続ける。
 
     structure=True（月1回の構成レビュー用）: ハブ・トップ（structure.HUB_TOP_FILES）の凍結は、**変更台帳の構成系の
@@ -234,29 +302,43 @@ def cooldown_pages(structure=False, strict=False):
     st = None
     if structure:
         import structure as st  # noqa: PLC0415
+    blobs, norm = None, {}
+
+    def own(oid):
+        if oid not in norm:
+            norm[oid] = page_own_content(blobs.read(oid))
+        return norm[oid]
     try:
-        r = subprocess.run(["git", "log", f"--since={COOLDOWN_DAYS}.days", "--format=%H%x09%cs%x09%s"],
-                           cwd=REPO, capture_output=True, text=True)
-        if strict and r.returncode != 0:
-            raise RuntimeError(f"git log が失敗した（rc={r.returncode}・{REPO}）: {r.stderr.strip()[:120]}")
-        for line in r.stdout.splitlines():
-            sha, date, subj = line.split("\t", 2)
+        for _sha, date, subj, merge, files in _git_window(strict):
             if subj.startswith("chore("):   # chore(projects)=毎朝の同期、chore(copy)=表現の一括直し。どちらも内容の変更ではない
                 continue
-            r2 = subprocess.run(["git", "show", "--name-only", "--format=", sha], cwd=REPO, capture_output=True, text=True)
-            if strict and r2.returncode != 0:
-                raise RuntimeError(f"git show {sha[:10]} が失敗した（rc={r2.returncode}）: {r2.stderr.strip()[:120]}")
-            files = r2.stdout.split()
-            for f in files:
+            for f, old, new in files:
                 u = file_to_url(f)
                 if not u:
                     continue
                 if st is not None and f in st.HUB_TOP_FILES:
                     continue  # 構成レビューでは、ハブ・トップを git の履歴で凍結しない（下の変更台帳だけで決める）
-                out.setdefault(path_of(u), (date, subj[:60]))
+                page = path_of(u)
+                if page in out:
+                    continue   # 新しい順に見ている＝もっと新しい変更で凍結済み
+                changed = True
+                if not merge and not _is_null_oid(old) and not _is_null_oid(new):
+                    if blobs is None:
+                        blobs = _Blobs(REPO)
+                    try:
+                        changed = own(old) != own(new)
+                    except Exception:  # noqa: BLE001
+                        if strict:
+                            raise
+                        changed = True   # 読めなければ変えた側
+                if changed:
+                    out[page] = (date, subj[:60])
     except Exception:  # noqa: BLE001
         if strict:
             raise
+    finally:
+        if blobs is not None:
+            blobs.close()
     for e in read_jsonl(LEDGER / "ledger" / "changes.jsonl"):
         day = safe_d(e.get("date"))
         if day and (today() - day).days <= COOLDOWN_DAYS:
@@ -726,6 +808,8 @@ def render(days=28, for_latest=False, structure=False):
                      + "・".join(f"{p}（表示 {i}／中央値 {m:g}）" for p, _, i, m in sorted(below)) + "\n")
         cd = cooldown_pages(structure=structure)
         L.append("## 9. 今週触らないページ（14日以内に変更済み・効果測定中）\n")
+        L.append("数え方: 直近14日のコミットのうち、その頁だけの中身（title・description・見出し・本文の見える文字・リンク・dateModified）を"
+                 "変えたものと、変更台帳の変更。下の帯・パンくず・全頁共通の区画・同期の区画・CSS と script だけの差は数えない。\n")
         L.append("・".join(f"{p}（{dt}）" for p, (dt, _) in sorted(cd.items())) or "なし")
         if structure:
             L.extend(hub_top_freeze_lines(cd))

@@ -575,6 +575,24 @@ def main() -> int:
         edit(repo, "column-auction.html", link)
         c.guard("週次: pages があれば通す", {"changes": [weekly_entry(["column-auction.html"], ["/column-auction"])]}, True, profile="weekly")
 
+        # ---- 毎日の回（--profile daily・2026-12-16）: 週次と同じ検査に、1 日 2 件・3 頁までを足す（O16-36）
+        four = ["column-auction.html", "en/column-auction.html", "zh-column-auction.html", "column-trading.html"]
+        def daily_edit(files):
+            for f in files:
+                edit(repo, f, link)
+        def de(files):
+            return weekly_entry(files, ["/" + f[:-5] for f in files])
+        daily_edit(four[:3])
+        c.guard("毎日の回: 2 件・3 頁は通す", {"changes": [de(four[:1]), de(four[1:3])]}, True, "OK（daily）", profile="daily")
+        daily_edit(four[:3])
+        c.guard("毎日の回: 3 件は止める（頁は 3 つでも）", {"changes": [de([f]) for f in four[:3]]}, False,
+                "毎日の回の変更は 2 件まで（3 件", profile="daily")
+        daily_edit(four)
+        c.guard("毎日の回: 2 件でも 4 頁は止める", {"changes": [de(four[:2]), de(four[2:])]}, False,
+                "毎日の回で変える頁が多すぎる（4 > 3", profile="daily")
+        daily_edit(four)
+        c.guard("週次: 同じ 4 頁・2 件は通す（日曜の上限は 8 件・12 頁のまま）", {"changes": [de(four[:2]), de(four[2:])]}, True, profile="weekly")
+
         # ---- 凍結: ハブ・トップ（サイトの決まり の例外はカードの追加だけ）・構成レビューの差し戻し直後のハブ
         def led_put(*rows):
             led.write_text("".join(json.dumps(dict({"source": "auto", "date": str(TODAY), "summary": "selftest"}, **r), ensure_ascii=False) + "\n"
@@ -963,9 +981,11 @@ def main() -> int:
         git(repo, "commit", "-qm", "feat(column): COLUMN 99 selftest を公開")
         touched = git(repo, "show", "--name-only", "--format=", "HEAD").split()
         cs, cw = cooldown(True), cooldown(False)
+        # 週次用: カードを足したハブ（/knowledge）は頁だけの中身が変わった＝凍結。トップ（/）は新着の焼き直し（<!--S:knew-->）だけ
+        # ＝自動生成の区画の差なので凍結しない（2026-12-16 から。common.page_own_content）
         ok = (g.returncode == 0 and "knowledge.html" in touched and "index.html" in touched
-              and "/" not in cs and "/knowledge" not in cs and "/column-selftest" in cs and "/" in cw and "/knowledge" in cw)
-        results.append((ok, "9 節: コラムを 1 本足しただけのコミットでは、構成レビュー用のブリーフはハブ・トップを凍結しない（週次用は従来どおり凍結）",
+              and "/" not in cs and "/knowledge" not in cs and "/column-selftest" in cs and "/" not in cw and "/knowledge" in cw)
+        results.append((ok, "9 節: コラムを 1 本足しただけのコミットでは、構成レビュー用のブリーフはハブ・トップを凍結しない（週次用はカードを足したハブだけ凍結・新着の焼き直しだけのトップは凍結しない）",
                         "凍結", f"structure={[p for p in cs if p in hubtop]} weekly={[p for p in cw if p in hubtop]}"))
         loose0 = cooldown(True, "st.unrecorded_layout_commits(14, cwd=b.REPO)")
         edit(repo, "knowledge.html", swap_cat_blocks)

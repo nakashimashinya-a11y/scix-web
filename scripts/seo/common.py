@@ -15,9 +15,11 @@ Google の認証は社内の管理画面と同じ `~/.config/scix-cockpit/` の�
 """
 from __future__ import annotations  # launchd の python3 は 3.9＝`X | None` の注釈を実行時に評価させない
 import datetime
+import html
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -314,3 +316,88 @@ def path_of(url: str) -> str:
     p = url[len(BASE):] if url.startswith(BASE) else url
     p = p.split("?")[0].split("#")[0]
     return p or "/"
+
+
+# ---------------------------------------------------------------- 頁だけの中身（14 日の凍結の数え方・O16-37）
+
+# 全頁にほぼ同じ形で入る区画（<!-- 名:begin --> … <!-- 名:end -->）。生成器が言葉・型ごとに同じ中身を配る＝その頁だけの中身ではない。
+# 2026-12-16 に 501 頁の実物で数えた（区画の数に対して中身の種類が少ない物だけ）: scix-ft-dest（下の帯の行き先・474 頁で 4 通り）・
+# scix-entrances（末尾の入口の札・322 頁で 27 通り）・scix-cluster（このテーマの全体像の 1 行・293 頁で 25 通り）・
+# scix-mid-cta（途中の導線・195 頁で 6 通り）・scix-g:cta-mid／cta-end（ハブの導線・2 通り）・scix-g:crumb（ハブのパンくず）。
+# 頁ごとに中身が違う区画（要点 scix-summary・よくある質問 scix-faq・追記 scix-update・マーケットへの 1 行 scix-entry-top／end・
+# あわせて読む scix-related-block・連載の札 scix-series-foot など）は、生成器が書いても読み手が読むその頁の文なので数える。
+# 迷う区画は足さない（凍結する側に倒す）。
+SHARED_REGIONS = ("scix-ft-dest", "scix-entrances", "scix-cluster", "scix-mid-cta", "scix-g:cta-mid", "scix-g:cta-end",
+                  "scix-g:crumb")
+_SHARED_REGION_RE = re.compile(r"<!--\s*(%s):begin\s*-->.*?<!--\s*\1:end\s*-->" % "|".join(re.escape(x) for x in SHARED_REGIONS), re.S)
+# 同期・焼き直しが書く区画: <!--S:…-->（scripts/inject_stats.py・ナレッジの件数と新着）と <!--R:…-->（scripts/build_reports.py の最新号）
+_GENERATED_RE = re.compile(r"<!--([A-Z]):([a-z]+)-->.*?<!--/\1:\2-->", re.S)
+_SITE_FOOTER_RE = re.compile(r"<footer\b[^>]*\bclass=\"scix-footer\"[^>]*>.*?</footer\s*>", re.S | re.I)   # 下の帯（全頁共通）
+_CRUMB_RE = re.compile(r"<nav\b[^>]*\bdata-scix-breadcrumb\b[^>]*>.*?</nav\s*>", re.S | re.I)          # パンくず（題とまとまりから作る）
+_UNSEEN_RE = re.compile(r"<(script|style|noscript|template)\b.*?</\1\s*>", re.S | re.I)
+_COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+_TITLE_RE = re.compile(r"<title\b[^>]*>(.*?)</title\s*>", re.S | re.I)
+_HEAD_TAG_RE = re.compile(r"<(meta|link)\b([^>]*)>", re.I)
+_ATTR_RE = re.compile(r"([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)")
+_ANY_TAG_RE = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>")
+_SRC_TAGS = {"img", "source", "iframe", "video", "audio", "object", "embed"}
+# 書いた人の「この頁を更新した」の印（JSON-LD の dateModified・meta の article:modified_time）。下の帯や計測タグの一括のコミットは
+# 上げず、中身を直したコミットは上げている（2026-12-16 に直近 90 日の 40 頁以上のコミットで確かめた）＝上げた版は変えた側に数える。
+_MODIFIED_RE = re.compile(r"\"dateModified\"\s*:\s*\"([^\"]*)\"|article:modified_time\"\s+content=\"([^\"]*)\"")
+
+
+def _attrs(s: str) -> dict:
+    return {k.lower(): html.unescape(v.strip("\"'")) for k, v in _ATTR_RE.findall(s or "")}
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def page_own_content(text: str) -> str:
+    """読み手と検索エンジンが見る、その頁だけの中身（O16-37 で「変えた」と数える物）。2 つの版でこれが同じなら、その差は共通の部品だけ。
+
+    数える: <head> の title・meta の description／robots／googlebot・canonical と、<body> の見える文字（h1〜h6 は見出しの印つき。
+    インラインの SVG の文字も）・リンクの行き先（a の href）・画像と埋め込みの src・alt／title／aria-label。
+    除く: 下の帯（footer.scix-footer）・パンくず（nav[data-scix-breadcrumb]）・全頁共通の区画（SHARED_REGIONS）・同期と焼き直しの区画
+    （<!--S:…-->・<!--R:…-->）・<script>・<style>・<noscript>・<template>・コメント・タグの形（class・style・幅と高さ）・空白の量。
+    上の帯・ナビ・更新メールの登録は header.js が実行時に描く＝HTML に無いので、ここには出てこない。
+    JSON-LD と <head> のほかの行（hreflang・og など）は数えない。ただし JSON-LD の dateModified（と meta の article:modified_time）は
+    数える＝書いた人が「この頁を更新した」と上げた版は、本文が同じでも変えた側（_MODIFIED_RE の注）。"""
+    b = text.find("<body")
+    head, body = (text[:b], text[b:]) if b >= 0 else ("", text)
+    out = []
+    m = _TITLE_RE.search(head)
+    out.append("title " + (_squash(html.unescape(m.group(1))) if m else ""))
+    for tag, rest in _HEAD_TAG_RE.findall(head):
+        a = _attrs(rest)
+        if tag.lower() == "meta" and (a.get("name") or "").lower() in ("description", "robots", "googlebot"):
+            out.append(f"meta {a['name'].lower()} " + _squash(a.get("content", "")))
+        elif tag.lower() == "link" and (a.get("rel") or "").lower() == "canonical":
+            out.append("canonical " + a.get("href", ""))
+    out.extend("modified " + (x or y) for x, y in _MODIFIED_RE.findall(text))
+    body = _UNSEEN_RE.sub(" ", body)
+    body = _GENERATED_RE.sub(" ", body)
+    body = _SHARED_REGION_RE.sub(" ", body)
+    body = _SITE_FOOTER_RE.sub(" ", body)
+    body = _CRUMB_RE.sub(" ", body)
+    body = _COMMENT_RE.sub(" ", body)
+
+    def tag(mt):
+        if mt.group(1):
+            return " "
+        name = mt.group(2).lower()
+        a = _attrs(mt.group(3)) if mt.group(3).strip() else {}
+        t = [f" [{name}] "] if name in ("h1", "h2", "h3", "h4", "h5", "h6") else []
+        if name == "a" and a.get("href"):
+            t.append(f" [href {a['href']}] ")
+        if name in _SRC_TAGS:
+            v = a.get("src") or a.get("srcset") or a.get("data")
+            if v:
+                t.append(f" [{name} {v}] ")
+        for k in ("alt", "title", "aria-label"):
+            if a.get(k):
+                t.append(f" [{k} {a[k]}] ")
+        return "".join(t) or " "
+    out.append("body " + _squash(html.unescape(_ANY_TAG_RE.sub(tag, body))))
+    return "\n".join(out)
