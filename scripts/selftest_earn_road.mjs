@@ -44,7 +44,14 @@ function build(en, dropArea) {
   if (en) cards.push({ id: 'TS-93', name: '英語の名前なし', area: '東京', img: 'cover', firstSeen: '2026-12-30' });   // 英語の帯には使わない（件数には入る）
   return { cards: dropArea ? cards.filter((c) => c.area !== dropArea) : cards };
 }
-const DATA = { normal: { ja: build(false), en: build(true) }, none: { ja: build(false, '四国'), en: build(true, '四国') }, empty: { ja: { cards: [] }, en: { cards: [] } } };
+// 話題の帯（page=topic）の作り物: 段と電圧を散らす。jcstar＝高圧・特別高圧で保証金から後ろ／balancing＝需給調整市場に参加済み
+const STEPS8 = ['study', 'apply', 'deposit', 'ms', 'approval', 'cost', 'complete', 'market'].map((key) => ({ key }));
+function topicCards(en) {
+  const c = (n, voltage, level, over = {}) => ({ id: 'TP-' + n, name: en ? 'Topic project ' + n : '話題の案件' + n, pref: '試験県', muni: '試験市', placeEn: 'Test City', area: '九州', voltage, saleType: '完成渡し', mw: 2, capacityMwh: 8,
+    img: 'cover', viewersTotal: 5, firstSeen: '2026-12-01', gs: level < 0 ? null : { level, steps: STEPS8 }, ...over });
+  return { cards: [c(1, '高圧', 0), c(2, '高圧', 1), c(3, '高圧', 2, { img: '' }), c(4, '特別高圧', 5), c(5, '低圧', 5), c(6, '高圧', 7), c(7, '高圧', -1), c(8, '高圧', 7, { sold: true }), c(9, '高圧', 4, { locked: true }), c(10, '高圧', 2), c(11, '高圧', 7)] };
+}
+const DATA = { topic: { ja: topicCards(false), en: topicCards(true) }, normal: { ja: build(false), en: build(true) }, none: { ja: build(false, '四国'), en: build(true, '四国') }, empty: { ja: { cards: [] }, en: { cards: [] } } };
 const N = (data, lang, ai) => data[lang].cards.filter((c) => !c.sold && /^[A-Za-z]{1,6}-\d{1,6}$/.test(c.id) && (ai < 0 || c.area === AREA_JA[ai])).length;
 
 // ---- 手元の配信（cleanUrls つき） ----
@@ -145,6 +152,44 @@ const chipsWant = (lang, data, on) => ALL[lang].map((nm, k) => nm + N(DATA[data]
 for (const url of ['/', '/en', '/zh', '/knowledge', '/research', '/column-bess-insurance', '/en/column-aggregators', '/zh-column-aggregators', '/research/' + fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1)[0]]) {
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE);
   ok(`[${url}] 帯を出さない・部品も読まない`, s.n === 0 && !s.loaded, JSON.stringify(s));
+  await p.close();
+}
+
+// ---- 1b. 話題の帯（コラムの頭の要約のすぐ下・日・英・中） ----
+const TOPICS = { 'column-jcstar': 'jcstar', 'column-jcstar-2027': 'jcstar', 'column-jcstar-2027-list': 'jcstar', 'column-jcstar-2027-existing': 'jcstar', 'column-jcstar-2027-nationality': 'jcstar', 'column-balancing-market': 'balancing' };
+const TSTATE = `(() => { const e = document.querySelector('section.ear'); const o = { n: document.querySelectorAll('section.ear').length, W: innerWidth, sw: document.documentElement.scrollWidth };
+  const top = document.querySelector('p.scix-entry[data-scix-entry="top"]'); o.topShown = top ? getComputedStyle(top).display !== 'none' : null;
+  if (!e) return o; const prev = e.previousElementSibling, sum = document.querySelector('.sum3'), r = e.getBoundingClientRect();
+  return Object.assign(o, { place: e.getAttribute('data-placement'), topic: e.getAttribute('data-topic'), after: prev === sum || (prev.matches('.scix-update') && prev.previousElementSibling === sum), l: Math.round(r.left), r: Math.round(r.right),
+    ids: [...e.querySelectorAll('article.sc')].map((a) => a.getAttribute('data-id')), head: e.querySelector('.ear-h').textContent, lead: e.querySelector('.ear-lead').textContent, chips: e.querySelectorAll('button').length,
+    go: e.querySelector('a.ear-go').textContent, href: e.querySelector('a.ear-go').getAttribute('href'), gos: e.querySelectorAll('a.ear-go').length, ja: /[\\u3040-\\u30ff]/.test(e.textContent), price: /[0-9]\\s*(億|万)?円|税抜|税込|JPY|¥/.test(e.textContent) }); })()`;
+for (const [slug, topic] of Object.entries(TOPICS)) for (const lang of ['ja', 'en', 'zh']) {
+  const url = { ja: '/', en: '/en/', zh: '/zh-' }[lang] + slug, mob = slug === 'column-jcstar' || topic === 'balancing';
+  for (const size of mob ? [{}, { w: 375, h: 812, mobile: true }] : [{}]) {
+    const p = await page({ cards: 'topic', ...size }); await p.go(BASE + url); const s = await p.eval(TSTATE); const at = `[話題 ${url} ${size.w || 1280}] `;
+    const want = topic === 'jcstar' ? ['TP-4', 'TP-6', 'TP-10'] : ['TP-6', 'TP-11'], n = topic === 'jcstar' ? 6 : 2;   // 限定（TP-9）は件数だけに入る・低圧・段の無い物・売却済みは入らない
+    ok(at + '帯が1つ・要約のすぐ下・印は topic-band・文字の案内は隠す', s.n === 1 && s.place === 'topic-band' && s.topic === topic && s.after && s.topShown === false, JSON.stringify(s));
+    ok(at + 'カードは話に合う段の物だけ（写真を先に）・件数', JSON.stringify(s.ids) === JSON.stringify(want) && s.head.includes(String(n)) && s.chips === 0, JSON.stringify([s.ids, s.head]));
+    const en = lang !== 'ja' ? '/en' : '';
+    ok(at + '主のボタンは1つ', s.gos === 1 && s.href === 'https://dealroom.scix.co.jp' + (topic === 'jcstar' ? en || '/' : en + '/catalog/stage/market'), JSON.stringify([s.go, s.href]));
+    ok(at + '価格の字が無い・横に広がらない', !s.price && s.sw <= s.W && s.l >= 0 && s.r <= s.W, JSON.stringify(s));
+    if (lang === 'en') ok(at + '日本語の字が無い', !s.ja, s.head + s.lead);
+    await p.close();
+  }
+}
+for (const cards of ['normal', 'fail']) {
+  const p = await page({ cards }); await p.go(BASE + '/column-jcstar'); await sleep(600); const s = await p.eval(TSTATE);
+  ok(`[話題 ${cards}] 合う案件が無い・口が読めない時は何も出さず、文字の案内が残る`, s.n === 0 && s.topShown === true, JSON.stringify(s));
+  await p.close();
+}
+{
+  const p = await page({ cards: 'topic' }); await p.go(BASE + '/column-jcstar');
+  const r = await p.eval(`(() => { window.__ev = []; window.gtag = function (a, b, c) { if (b === 'market_click') window.__ev.push(c); }; document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); });
+    for (const a of [document.querySelector('section.ear article a'), document.querySelector('section.ear a.ear-go'), document.querySelector('section.ear .ear-reg a')]) { a.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); }
+    return window.__ev.map((e) => e.placement + ':' + e.src_mark); })()`);
+  ok('[話題] GA4 market_click は placement=topic-band・印は頁の印', r.length === 3 && r.every((x) => x === 'topic-band:col-jcstar'), JSON.stringify(r));
+  const only = await p.eval(`(${JSON.stringify(fs.readdirSync(ROOT).filter((f) => /^column-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5)))}).filter((x) => window.SCIX_EARN_PAGE(x, false) === 'topic')`);
+  ok('[話題] 出すコラムは決めた6本だけ', JSON.stringify(only.sort()) === JSON.stringify(Object.keys(TOPICS).map((x) => '/' + x).sort()), JSON.stringify(only));
   await p.close();
 }
 
