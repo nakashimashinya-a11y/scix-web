@@ -31,12 +31,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 18,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-15",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-731",
@@ -124,23 +124,6 @@
       "updatedAt": null
     },
     {
-      "id": "HV-726",
-      "area": "関西",
-      "pref": "和歌山県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": null,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 12,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "権利譲渡",
-      "firstSeen": "2026-12-15",
-      "updatedAt": "2026-12-15"
-    },
-    {
       "id": "HV-725",
       "area": "関西",
       "pref": "和歌山県",
@@ -150,7 +133,7 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 12,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
@@ -371,12 +354,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 43,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-14",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "SHV-710",
@@ -388,12 +371,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 33,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-14",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "SHV-709",
@@ -405,12 +388,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 44,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-14",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "SHV-708",
@@ -422,12 +405,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 43,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-14",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-707",
@@ -507,12 +490,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 27,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-12",
-      "updatedAt": "2026-12-12"
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "SHV-699",
@@ -541,12 +524,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 36,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-13",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-696",
@@ -592,12 +575,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 18,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-10",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-693",
@@ -1042,6 +1025,23 @@
       "updatedAt": "2026-12-15"
     },
     {
+      "id": "HV-656",
+      "area": "関西",
+      "pref": "和歌山県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": 8.0,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": 12,
+      "leadBasis": "unspecified",
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-12-16",
+      "updatedAt": null
+    },
+    {
       "id": "HV-655",
       "area": "北陸",
       "pref": "富山県",
@@ -1221,12 +1221,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 18,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-26",
-      "updatedAt": "2026-12-12"
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-637",
@@ -1459,12 +1459,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 11,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-22",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-621",
@@ -1748,12 +1748,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 42,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-19",
-      "updatedAt": "2026-11-21"
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "SHV-591",
@@ -1782,12 +1782,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 24,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-19",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-589",
@@ -1799,12 +1799,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 24,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-19",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "SHV-588",
@@ -1901,12 +1901,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 10,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-18",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "SHV-582",
@@ -2598,12 +2598,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 22,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-08",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-527",
@@ -2751,12 +2751,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 12,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-05",
-      "updatedAt": "2026-11-21"
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-505",
@@ -3533,12 +3533,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 11,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-10-22",
-      "updatedAt": "2026-11-07"
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-404",
@@ -3618,12 +3618,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 6,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-10",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "SHV-389",
