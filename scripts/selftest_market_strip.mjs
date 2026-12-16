@@ -99,7 +99,7 @@ async function page({ w = 1440, h = 900, mobile = false, cards = 'normal' } = {}
     seen.push(u.pathname);
     if (u.pathname === '/api/open/cards' && cards !== 'fail') {
       const hd = [{ name: 'Access-Control-Allow-Origin', value: '*' }, { name: 'Content-Type', value: 'application/json' }];
-      const en = u.searchParams.get('lang') === 'en'; asked.push(u.searchParams.get('lang') || '');
+      const en = u.searchParams.get('lang') === 'en'; if (u.searchParams.get('limit')) asked.push(u.searchParams.get('lang') || '');   // 帯（/market-strip.js）の読み方だけ数える（稼ぎの管区の帯 /earn-road.js は ?limit を付けずに全件を読む）
       const body = en ? (REAL_EN && cards === 'normal' ? REAL_EN : JSON.stringify(CARDS_EN[cards])) : (REAL && cards === 'normal' ? REAL : JSON.stringify(CARDS[cards]));
       return S('Fetch.fulfillRequest', { requestId: id, responseCode: 200, responseHeaders: hd, body: Buffer.from(body).toString('base64') }).catch(() => {});
     }
@@ -165,7 +165,7 @@ const evenSum = (slug) => [...slug].reduce((a, ch) => a + ch.charCodeAt(0), 0) %
 const wasOn = colSlugs.filter((x) => !LAND.has(x) && evenSum(x)), wasOff = colSlugs.filter((x) => !LAND.has(x) && !evenSum(x));
 const guides = fs.readdirSync(ROOT).filter((f) => /^guide-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5)).sort();
 const MORE = ['/company', '/transfer', '/investors', '/for/major', '/for/sme', '/qa', '/faq', '/glossary', '/market-data', ...guides];   // 2026-11-25（2）（2b）で足した、案件の帯の頁
-const YES = ['/research', '/research/flash', '/research/data', '/knowledge', ...fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1).map((d) => '/research/' + d), ...MORE];
+const YES = ['/research', '/research/data', '/knowledge', ...fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1).map((d) => '/research/' + d), ...MORE];
 const zhCol = fs.readdirSync(ROOT).filter((f) => /^zh-column-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5)).sort();
 const NO = ['/', '/en', '/zh', '/contact', '/sell-form', '/column-' + wasOff[0], '/column-' + wasOn[0], '/column-' + wasOn[wasOn.length - 1], '/column-land-value', '/column-land-buyback',
   '/grid-storage', '/fund', '/partners', '/press', '/newsroom', '/privacy', '/lp/sell', '/lp/buy', '/thanks?type=land',
@@ -214,7 +214,7 @@ for (const url of NO) {
 const enCols = fs.readdirSync(path.join(ROOT, 'en')).filter((f) => /^column-[a-z0-9-]+\.html$/.test(f)).map((f) => f.slice('column-'.length, -5)).sort();
 const enColOn = enCols.filter((x) => !LAND.has(x));
 const enGuides = fs.readdirSync(path.join(ROOT, 'en')).filter((f) => /^guide-[a-z0-9-]+\.html$/.test(f)).map((f) => '/en/' + f.slice(0, -5)).sort();
-const YES_EN = ['/en/knowledge', '/en/research', '/en/research/flash', '/en/research/data', ...fs.readdirSync(path.join(ROOT, 'en', 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1).map((d) => '/en/research/' + d),
+const YES_EN = ['/en/knowledge', '/en/research', '/en/research/data', ...fs.readdirSync(path.join(ROOT, 'en', 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1).map((d) => '/en/research/' + d),
   '/en/company', '/en/qa', '/en/faq', '/en/glossary', '/en/market-data', ...enGuides, '/en/market-entry-guide', '/en/primer', '/en/thanks'];
 for (const url of YES_EN) {
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
@@ -286,10 +286,18 @@ for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals
       ok(at + '早い位置の帯が1つ・カード4枚・置き場の印は strip-mid（帯の中のリンクも）・価格の字が無い', m.n === 1 && m.cards === 4 && m.placement === 'strip-mid' && m.links && !m.price, JSON.stringify(m));
       ok(at + '見えるカード: スマホは4枚（横に送る）・PC で2列になる幅は1段の2枚だけ（縦が1画面を越えない）', mobile ? m.vis === 4 : (m.cw >= 1000 ? m.vis === 4 : m.vis === 2 && m.bh < 700), JSON.stringify(m));
       ok(at + '差す所: ' + (prev ? '「管区を並べて見る」の節（#outlook）のすぐ後（「くわしく」を開いた時）' : '「今月の動き3つ」の節のすぐ後') + '・次も節', (prev ? m.prev === prev : /今月の動き|Three trends/.test(m.prevH2)) && m.nextSec, JSON.stringify(m));
-      ok(at + '底の帯も今までどおり1つ・仮の枠が残らない・カードの口は1回だけ読む・頁が横に広がらない', m.end === 1 && m.slot === 0 && p.asked.length === 1 && m.scrollW <= m.W, JSON.stringify(m) + JSON.stringify(p.asked));
+      // 2026-12-16: 毎朝の頁は底の帯を出さない（「ひと目で」の終わりに稼ぎの管区の帯＝/earn-road.js・scripts/selftest_earn_road.mjs）。月号は今までどおり1つ
+      ok(at + (prev ? '底の帯は出さない' : '底の帯も今までどおり1つ') + '・仮の枠が残らない・カードの口は1回だけ読む（帯の部品が読む分）・頁が横に広がらない', m.end === (prev ? 0 : 1) && m.slot === 0 && p.asked.length === 1 && m.scrollW <= m.W, JSON.stringify(m) + JSON.stringify(p.asked));
       await p.close();
     }
   }
+}
+
+// ---- 1f. 毎朝の頁（日・英）: 底の帯は出さない（2026-12-16・「ひと目で」の終わりに稼ぎの管区の帯＝/earn-road.js。くわしい中身は scripts/selftest_earn_road.mjs） ----
+for (const url of ['/research/flash', '/en/research/flash']) {
+  const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
+  ok(at + '底の帯は出さない・帯の部品は読む（「くわしく」の中の早い位置の帯のため）・稼ぎの管区の帯の部品も読む', s.n === 0 && s.loaded && (await p.eval(`!!document.querySelector('script[src="/earn-road.js"]') && window.SCIX_STRIP.noEnd === true`)), JSON.stringify(s));
+  await p.close();
 }
 
 // ---- 2. 日本語のコラム: 全部に出さない（2026-12-02・前は半分） ----
@@ -301,16 +309,16 @@ for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals
 }
 
 // ---- 3. 口が読めない・0枚のとき ----
-for (const cards of ['fail', 'empty']) for (const url of ['/research/flash', '/company', '/market-data', '/sourcing', '/en/knowledge', '/en/company', '/en/market-data', '/thanks', '/thanks?intent=seller']) {
+for (const cards of ['fail', 'empty']) for (const url of ['/research/' + fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1)[0], '/company', '/market-data', '/sourcing', '/en/knowledge', '/en/company', '/en/market-data', '/thanks', '/thanks?intent=seller']) {
   const p = await page({ cards }); await p.go(BASE + url); const s = await p.eval(STATE);
   ok(`[${url} 口が ${cards}] 何も出さない（枠も見出しも・仮の枠も残さない）`, s.loaded && s.n === 0 && s.slot === 0 && !(await p.eval(`!!document.querySelector('.mks-wrap, .mks-h, html[data-mks]')`)), JSON.stringify(s));
   await p.close();
 }
 
 // ---- 4. 印と GA4 ----
-for (const [url, mark] of [['/research/flash', 'site-research-flash'], ['/knowledge', 'knowledge'],
+for (const [url, mark] of [['/research', 'site-research'], ['/knowledge', 'knowledge'],
   ['/company', 'site-company'], ['/market-data', 'site-market-data'], ['/en/market-data', 'site-market-data-en'], ['/sourcing', 'site-sourcing'], ['/for/major', 'site-for-major'], [guides[0], 'site-' + guides[0].slice(1)], ['/qa', 'site-qa'],
-  ['/thanks', 'site-thanks'], ['/thanks?intent=seller', 'site-thanks'], ['/en/thanks', 'site-thanks-en'], ['/en/company', 'site-company-en'], ['/en/knowledge', 'knowledge-en'], ['/en/research/flash', 'site-research-flash-en'],
+  ['/thanks', 'site-thanks'], ['/thanks?intent=seller', 'site-thanks'], ['/en/thanks', 'site-thanks-en'], ['/en/company', 'site-company-en'], ['/en/knowledge', 'knowledge-en'], ['/en/research', 'site-research-en'],
   [enGuides[0], 'site-' + enGuides[0].slice('/en/'.length) + '-en'], ['/en/market-entry-guide', 'site-market-entry-guide-en']]) {
   const p = await page(); await p.go(BASE + url);
   const r = await p.eval(`(() => {
@@ -333,7 +341,7 @@ for (const [url, mark] of [['/research/flash', 'site-research-flash'], ['/knowle
 }
 
 // ---- 5. 携帯の幅 ----
-for (const url of ['/research/flash', '/knowledge', '/company', '/market-data', '/en/market-data', '/sourcing', '/qa', '/for/major', guides[0], '/faq',
+for (const url of ['/research', '/knowledge', '/company', '/market-data', '/en/market-data', '/sourcing', '/qa', '/for/major', guides[0], '/faq',
   '/thanks', '/thanks?intent=seller', '/en/thanks', '/en/company', '/en/knowledge', '/en/market-entry-guide', '/en/primer', '/en/qa']) {
   const p = await page({ w: 375, h: 812, mobile: true }); await p.go(BASE + url); const s = await p.eval(STATE);
   ok(`[${url} 375px] 帯が出る・頁が横に広がらない`, s.n === 1 && (url === '/sourcing' || url === '/thanks?intent=seller' ? s.ncards === 3 : s.cards === 4) && s.scrollW <= s.W, JSON.stringify(s));

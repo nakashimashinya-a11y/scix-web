@@ -54,6 +54,9 @@
      カードの口は1回だけ読む（2つの帯で同じ答えを使う）。早い位置の帯は並びの頭から4枚、底の帯は、写真のある物が8枚以上あればその次の4枚（足りなければ同じ4枚）。
      印: 早い位置の帯は data-placement="strip-mid"（GA4 の market_click の placement で底の帯 strip と見分ける。出所の印は同じ頁の印）。
      見た目: 早い位置の帯は、PC で2列になる幅では1段（2枚）だけ見せる（本文の途中に1画面を越える帯を置かない）。スマホは横に送る4枚のまま。
+   2026-12-16 毎朝の頁 /research/flash（日・英）は、底の帯を出さない（header.js の 7i が window.SCIX_STRIP.noEnd を渡す）。
+     「ひと目で」の段の終わりに、稼ぎを読んだ人を管区ごとの売り案件へ渡す帯（/earn-road.js・placement=earn-area）を出したため。
+     「くわしく」を閉じている間は、底の帯がその帯のすぐ下に来て、同じ案件の帯が2つ並んで見えた。早い位置の帯（strip-mid・「くわしく」の中）は残す。
    ====================================================== */
 (function () {
   'use strict';
@@ -491,6 +494,9 @@
     var s = spot(), m = null;
     try { m = spotMid(); } catch (e) { m = null; }
     if (m && s && m.before === s.before) m = null;   // 2つが同じ所に並ぶ時は、底の帯だけ
+    // 2026-12-16: 毎朝の頁では底の帯を出さない（header.js の 7i が noEnd を渡す）。「ひと目で」の終わりに稼ぎの管区の帯（/earn-road.js）があり、
+    // 「くわしく」を閉じている間は底の帯がそのすぐ下に来て、同じ案件の帯が2つ並ぶため。早い位置の帯（「くわしく」の中）は残す
+    if (window.SCIX_STRIP && window.SCIX_STRIP.noEnd) s = null;
     if (m) watch(m, 'strip-mid', true);
     if (s) watch(s, 'strip', !!m);
   }

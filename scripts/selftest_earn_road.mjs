@@ -1,0 +1,285 @@
+// 稼ぎを読んだ人を、その管区の売り案件と登録へ渡す帯（/earn-road.js・header.js の 7i）を、本物の Chrome（ヘッドレス）で確かめる試験（2026-12-16）。
+// 外へは出ない（手元で配信して読むだけ・マーケットへの要求は Chrome の中で差し止めて作り物のカードで答える）。
+//   node scripts/selftest_earn_road.mjs
+//   CHROME_BIN=/path/to/chrome node …   # Chrome の場所を指す（無ければ試験は飛ばす）
+// 見ること:
+//  ・出す頁: COLUMN 56 の8頁（日・英・中）と毎朝の頁（日・英）だけ。ほかのコラム・トップ・市場ノートの入口と月号には出さない（部品も読まない）
+//  ・差す所: コラムは一番上の図（.c56top の最初の figure.c56fig）のすぐ後／毎朝の頁は「ひと目で」の段（#easy）の終わり。毎朝の頁の文字の案内（.fl-mk）は隠す
+//  ・中身: 見出し・管区の札10（全国＋9管区・決まった順・件数）・カード3枚（写真のある物を先に・限定と名前の無い物と売却済みは使わない）・主のボタン1つ・登録の一言とリンク
+//  ・最初の管区: 図2（-areas）は押されている管区・毎朝の頁は「ひと目で」の管区の札・ほかは全国（新しく売りに出た順）
+//  ・管区を替える: 帯の札・地図の管区（#f56-map の [data-i]）・図2の札・毎朝の頁の札で替わる。行き先はマーケットの管区の入口（北海道は都道府県の入口）
+//  ・件数の無い管区: 「いまありません」と近くの管区の札・主のボタンは全国の一覧
+//  ・口が読めない・0枚: 何も出さない（毎朝の頁の文字の案内はそのまま）
+//  ・印: 押すと ?src=<頁の印>・GA4 market_click は placement=earn-area・link_path で行き先が分かる
+//  ・英語の帯に日本語の字が無い・中国語の頁は英語の答え（?lang=en）を読む・価格の字が無い・ログイン中は登録の一言を出さない・携帯の幅で横に広がらない
+import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const chromeBin = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean).find((x) => fs.existsSync(x));
+if (!chromeBin) { console.log('SKIP: Chrome が見つからない（CHROME_BIN で指す）'); process.exit(0); }
+
+// ---- 作り物のカード（実在の案件ではない・番号も名前も試験用） ----
+const AREA_JA = ['北海道', '東北', '東京', '中部', '北陸', '関西', '中国', '四国', '九州'];
+const PLAN = [2, 3, 5, 4, 1, 3, 2, 1, 4];   // 管区ごとの件数（四国は 'none' の答えで0にする）
+function build(en, dropArea) {
+  const cards = []; let n = 0;
+  PLAN.forEach((k, ai) => {
+    for (let j = 0; j < k; j++) {
+      n++;
+      cards.push({ id: 'TS-' + n, name: en ? 'Test project ' + n : '試験の案件' + n, pref: '試験県', muni: '試験市', placeEn: 'Test City', area: AREA_JA[ai],
+        voltage: n % 3 ? '高圧' : '特別高圧', saleType: '完成渡し', mw: 2, capacityMwh: 8, img: j === 0 ? '' : 'cover', recommend: false, viewersTotal: 5,
+        firstSeen: '2026-12-' + String(1 + (n % 15)).padStart(2, '0'), gs: { level: 0, steps: [{ key: 'study' }, { key: 'apply' }] } });
+    }
+  });
+  // 使わない物（件数には入る物と入らない物）: 限定・名前なし（入る）・売却済み（入らない）・番号の形が違う（入らない）
+  cards.push({ id: 'TS-90', name: '限定', area: '九州', locked: true, img: 'cover', firstSeen: '2026-12-31' });
+  cards.push({ id: 'TS-91', name: '', area: '九州', img: 'cover', firstSeen: '2026-12-31' });
+  cards.push({ id: 'TS-92', name: '売却済み', area: '九州', sold: true, img: 'cover', firstSeen: '2026-12-31' });
+  cards.push({ id: 'bad id', name: '形が違う', area: '九州', img: 'cover', firstSeen: '2026-12-31' });
+  if (en) cards.push({ id: 'TS-93', name: '英語の名前なし', area: '東京', img: 'cover', firstSeen: '2026-12-30' });   // 英語の帯には使わない（件数には入る）
+  return { cards: dropArea ? cards.filter((c) => c.area !== dropArea) : cards };
+}
+const DATA = { normal: { ja: build(false), en: build(true) }, none: { ja: build(false, '四国'), en: build(true, '四国') }, empty: { ja: { cards: [] }, en: { cards: [] } } };
+const N = (data, lang, ai) => data[lang].cards.filter((c) => !c.sold && /^[A-Za-z]{1,6}-\d{1,6}$/.test(c.id) && (ai < 0 || c.area === AREA_JA[ai])).length;
+
+// ---- 手元の配信（cleanUrls つき） ----
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
+const server = http.createServer((req, res) => {
+  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  for (const c of [p, p + '.html', path.join(p, 'index.html')]) {
+    const f = path.join(ROOT, c);
+    if (f.startsWith(ROOT) && fs.existsSync(f) && fs.statSync(f).isFile()) { res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' }); return fs.createReadStream(f).pipe(res); }
+  }
+  res.writeHead(404); res.end('not found');
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const BASE = `http://127.0.0.1:${server.address().port}`;
+
+// ---- Chrome を DevTools の口で動かす ----
+const port = 9800 + Math.floor(Math.random() * 500);
+const udir = fs.mkdtempSync(path.join(os.tmpdir(), 'scix-earn-test-'));
+const chrome = spawn(chromeBin, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${udir}`, '--no-first-run', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+let wsUrl = '';
+for (let i = 0; i < 80 && !wsUrl; i++) { await sleep(250); try { wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl; } catch { /* まだ */ } }
+if (!wsUrl) { chrome.kill(); server.close(); console.error('Chrome の口が開かない'); process.exit(1); }
+const ws = new WebSocket(wsUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+let seq = 0; const waiting = new Map(); const onEvent = new Map();
+ws.onmessage = (ev) => { const m = JSON.parse(ev.data); if (m.id && waiting.has(m.id)) { const { res, rej } = waiting.get(m.id); waiting.delete(m.id); m.error ? rej(new Error(m.error.message)) : res(m.result); } else if (m.method && m.sessionId && onEvent.has(m.sessionId)) onEvent.get(m.sessionId)(m); };
+const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++seq; waiting.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params, sessionId })); setTimeout(() => { if (waiting.has(id)) { waiting.delete(id); rej(new Error('timeout ' + method)); } }, 30000); });
+
+// cards＝'normal'・'none'（四国が0件）・'empty'・'fail'（口が落ちている）。写真は落とす（電圧ごとの絵に替わる）
+async function page({ w = 1280, h = 900, mobile = false, cards = 'normal' } = {}) {
+  const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+  const S = (m, p) => send(m, p, sessionId);
+  const asked = [];
+  onEvent.set(sessionId, (m) => {
+    if (m.method !== 'Fetch.requestPaused') return;
+    const u = new URL(m.params.request.url), id = m.params.requestId;
+    if (u.pathname === '/api/open/cards' && cards !== 'fail') {
+      const lang = u.searchParams.get('lang') === 'en' ? 'en' : 'ja';
+      if (!u.searchParams.get('limit')) asked.push(lang);   // この帯の読み方（?limit なしの全件）だけ数える
+      const hd = [{ name: 'Access-Control-Allow-Origin', value: '*' }, { name: 'Content-Type', value: 'application/json' }];
+      return S('Fetch.fulfillRequest', { requestId: id, responseCode: 200, responseHeaders: hd, body: Buffer.from(JSON.stringify(DATA[cards][lang])).toString('base64') }).catch(() => {});
+    }
+    return S('Fetch.failRequest', { requestId: id, errorReason: 'BlockedByClient' }).catch(() => {});
+  });
+  await S('Fetch.enable', { patterns: [{ urlPattern: 'https://dealroom.scix.co.jp/*', requestStage: 'Request' }, { urlPattern: '*googletagmanager*', requestStage: 'Request' }, { urlPattern: '*licdn*', requestStage: 'Request' }] });
+  await S('Page.enable'); await S('Runtime.enable');
+  await S('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
+  return {
+    asked,
+    async go(url) {
+      await S('Page.navigate', { url });
+      for (let i = 0; i < 40; i++) { await sleep(250); try { if (await this.eval(`document.readyState === 'complete' && !!document.querySelector('header.scix-header')`)) break; } catch { /* まだ */ } }
+      for (let i = 0; i < 20; i++) { await sleep(200); if (await this.eval(`!!document.querySelector('section.ear') || (!!document.querySelector('script[src="/earn-road.js"]') && performance.now() > 4000)`)) break; }
+      await sleep(300);
+    },
+    async eval(expr) { const r = await S('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.text + ' ' + (r.exceptionDetails.exception?.description || '')); return r.result.value; },
+    async close() { onEvent.delete(sessionId); try { await send('Target.closeTarget', { targetId }); } catch { /* 閉じ済み */ } }
+  };
+}
+
+let pass = 0; const fails = [];
+const ok = (name, cond, extra = '') => { if (cond) pass++; else { fails.push(name + ' ' + extra); console.log('FAIL', name, extra); } };
+const STATE = `(() => {
+  const e = document.querySelector('section.ear');
+  const o = { n: document.querySelectorAll('section.ear').length, loaded: !!document.querySelector('script[src="/earn-road.js"]'), scrollW: document.documentElement.scrollWidth, W: innerWidth,
+    flmk: [...document.querySelectorAll('#easy .fl-mk')].map((x) => getComputedStyle(x).display) };
+  if (!e) return o;
+  const prev = e.previousElementSibling, next = e.nextElementSibling;
+  Object.assign(o, { area: e.getAttribute('data-area'), placement: e.getAttribute('data-placement'), head: e.querySelector('.ear-h').textContent,
+    chips: [...e.querySelectorAll(':scope > .ear-chips button.ear-c')].map((b) => b.textContent + (b.getAttribute('aria-pressed') === 'true' ? '*' : '')),
+    ids: [...e.querySelectorAll('article.sc')].map((a) => a.getAttribute('data-id')), hrefs: [...e.querySelectorAll('article.sc a')].map((a) => a.getAttribute('href')),
+    go: e.querySelectorAll('a.ear-go').length === 1 ? e.querySelector('a.ear-go').textContent : '', goHref: e.querySelector('a.ear-go') ? e.querySelector('a.ear-go').getAttribute('href') : '',
+    reg: e.querySelector('.ear-reg') ? e.querySelector('.ear-reg').textContent : '', regHref: e.querySelector('.ear-reg a') ? e.querySelector('.ear-reg a').getAttribute('href') : '',
+    regShown: e.querySelector('.ear-reg') ? getComputedStyle(e.querySelector('.ear-reg')).display !== 'none' : false,
+    none: e.querySelector('.ear-none') ? e.querySelector('.ear-none').textContent : '', near: [...e.querySelectorAll('.ear-none button.ear-c')].map((b) => b.textContent),
+    text: e.textContent, links: e.querySelectorAll('a').length,
+    ja: /[\\u3040-\\u30ff\\u3400-\\u9fff]/.test(e.textContent + [...e.querySelectorAll('[alt],[title],[aria-label]')].map((x) => (x.getAttribute('alt') || '') + (x.getAttribute('title') || '') + (x.getAttribute('aria-label') || '')).join('')),
+    price: /[0-9]\\s*(億|万)?円|税抜|税込|指値|JPY|¥|日元/.test(e.textContent),
+    prevFig: !!prev && prev.matches('figure.c56fig') && prev === document.querySelector('.c56top figure.c56fig'), inEasy: !!e.closest('#easy'),
+    nextIsMk: !!next && next.matches('.fl-mk'), lastInEasy: !!e.closest('#easy') && [...e.parentNode.children].filter((x) => x !== e && !x.matches('.fl-mk') && (e.compareDocumentPosition(x) & 4)).length === 0 });
+  return o;
+})()`;
+
+const colSlugs = fs.readdirSync(ROOT).filter((f) => /^column-bess-earnings(-[a-z]+)?\.html$/.test(f)).map((f) => f.slice(0, -5)).sort();
+const ALL_ZH = ['全国', '北海道', '东北', '东京', '中部', '北陆', '关西', '中国', '四国', '九州'];
+const ALL = { ja: ['全国', ...AREA_JA], en: ['All Japan', 'Hokkaido', 'Tohoku', 'Tokyo', 'Chubu', 'Hokuriku', 'Kansai', 'Chugoku', 'Shikoku', 'Kyushu'], zh: ALL_ZH };
+const chipsWant = (lang, data, on) => ALL[lang].map((nm, k) => nm + N(DATA[data], lang === 'ja' ? 'ja' : 'en', k - 1) + (k - 1 === on ? '*' : ''));
+
+// ---- 1. 出す頁の決め（header.js の 7i）と、出さない頁 ----
+{
+  const p = await page(); await p.go(BASE + '/knowledge');
+  const allCols = fs.readdirSync(ROOT).filter((f) => /^column-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5));
+  const got = await p.eval(`(${JSON.stringify(allCols)}).filter((s) => window.SCIX_EARN_PAGE(s, false) === 'col')`);
+  ok('出すコラムは COLUMN 56 の8頁だけ', JSON.stringify(got.sort()) === JSON.stringify(colSlugs.map((s) => '/' + s)) && colSlugs.length === 8, JSON.stringify(got));
+  ok('毎朝の頁は日・英だけ（中国語の毎朝の頁は無い）', await p.eval(`window.SCIX_EARN_PAGE('/research/flash', false) === 'flash' && window.SCIX_EARN_PAGE('/research/flash/index', false) === 'flash' && window.SCIX_EARN_PAGE('/research/flash', true) === '' && window.SCIX_EARN_PAGE('/research', false) === '' && window.SCIX_EARN_PAGE('/research/2026-12', false) === ''`));
+  await p.close();
+}
+for (const url of ['/', '/en', '/zh', '/knowledge', '/research', '/column-bess-insurance', '/en/column-aggregators', '/zh-column-aggregators', '/research/' + fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1)[0]]) {
+  const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE);
+  ok(`[${url}] 帯を出さない・部品も読まない`, s.n === 0 && !s.loaded, JSON.stringify(s));
+  await p.close();
+}
+
+// ---- 2. 出す頁: 差す所と中身（日・英・中のコラム8頁、日・英の毎朝の頁） ----
+const PAGES = [];
+for (const s of colSlugs) PAGES.push(['/' + s, 'ja', 'col', s], ['/en/' + s, 'en', 'col', s], ['/zh-' + s, 'zh', 'col', s]);
+PAGES.push(['/research/flash', 'ja', 'flash', ''], ['/en/research/flash', 'en', 'flash', '']);
+const GO_ALL = { ja: (n) => `全国の案件を見る（${n}件）→`, en: (n) => `See all ${n} projects →`, zh: (n) => `查看全部项目（${n}个）→` };
+const REG = { ja: 'https://dealroom.scix.co.jp/register', en: 'https://dealroom.scix.co.jp/en/register', zh: 'https://dealroom.scix.co.jp/en/register' };
+for (const [url, lang, kind, slug] of PAGES) {
+  const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
+  const dl = lang === 'ja' ? 'ja' : 'en';
+  const on = slug === 'column-bess-earnings-areas' ? 0 : -1;   // 図2 は北海道が押されている
+  ok(at + '帯が1つ・印は earn-area', s.n === 1 && s.placement === 'earn-area', JSON.stringify(s));
+  ok(at + (kind === 'col' ? '一番上の図のすぐ後' : '「ひと目で」の段の終わり・文字の案内は隠す'), kind === 'col' ? s.prevFig : (s.inEasy && s.lastInEasy && s.nextIsMk && JSON.stringify(s.flmk) === '["none"]'), JSON.stringify(s));
+  ok(at + '管区の札は全国＋9管区（決まった順・件数・選んだ札）', JSON.stringify(s.chips) === JSON.stringify(chipsWant(lang, 'normal', on)), JSON.stringify(s.chips));
+  ok(at + '口はこの帯の分を1回だけ・' + (dl === 'en' ? '英語の答え' : '日本語の答え'), JSON.stringify(p.asked) === JSON.stringify([dl]), JSON.stringify(p.asked));
+  if (on < 0) {
+    // 全国: 写真のある物を先に・新しく売りに出た順。限定・名前なし・売却済み・形の違う物・（英語は）英語の名前の無い物は使わない
+    const want = DATA.normal[dl].cards.map((c, i) => ({ c, i })).filter(({ c }) => !c.sold && !c.locked && c.name && /^TS-\d+$/.test(c.id) && !(lang === 'en' && /[\u3040-\u30ff\u3400-\u9fff]/.test(c.name)) && !(lang === 'zh' && /[\u3040-\u30ff]/.test(c.name)))
+      .sort((a, b) => ((a.c.img ? 0 : 1) - (b.c.img ? 0 : 1)) || (a.c.firstSeen < b.c.firstSeen ? 1 : a.c.firstSeen > b.c.firstSeen ? -1 : 0) || a.i - b.i).slice(0, 3).map(({ c }) => c.id);
+    ok(at + '全国の3枚（写真を先に・新しい順・使わない物は外す）', JSON.stringify(s.ids) === JSON.stringify(want), JSON.stringify(s.ids) + ' want ' + JSON.stringify(want));
+    ok(at + '主のボタン1つは全国の一覧へ', s.go === GO_ALL[lang](N(DATA.normal, dl, -1)) && s.goHref === 'https://dealroom.scix.co.jp' + (dl === 'en' ? '/en' : '/'), s.go + ' ' + s.goHref);
+  } else {
+    ok(at + '北海道の2枚・主のボタンは北海道（都道府県の入口）', s.area === 'hokkaido' && s.ids.length === 2 && s.goHref === 'https://dealroom.scix.co.jp' + (dl === 'en' ? '/en' : '') + '/catalog/pref/hokkaido' && s.go.indexOf(String(N(DATA.normal, dl, 0))) >= 0, JSON.stringify(s));
+  }
+  ok(at + 'カードの行き先は /deal?id=…' + (dl === 'en' ? '&lang=en' : ''), s.hrefs.length === s.ids.length && s.hrefs.every((h) => new RegExp('^https://dealroom\\.scix\\.co\\.jp/deal\\?id=TS-\\d+' + (dl === 'en' ? '&lang=en' : '') + '$').test(h)), JSON.stringify(s.hrefs));
+  ok(at + '登録の一言とリンク', s.regShown && s.regHref === REG[lang] && s.links === s.ids.length + 2, JSON.stringify([s.reg, s.regHref, s.links]));
+  ok(at + '価格の字が無い', !s.price, s.text.slice(0, 200));
+  if (lang === 'en') ok(at + '帯の中に日本語の字が無い', !s.ja, s.text.slice(0, 300));
+  if (lang === 'zh') ok(at + '中国語の言葉', /查看|免费注册/.test(s.text) && !/[ぁ-ん]/.test(s.text.replace(/試験の案件\d+|試験県|試験市/g, '')), s.text.slice(0, 300));
+  await p.close();
+}
+
+// ---- 3. 管区を替える ----
+const AREA_GO = { ja: (a, n) => `${a}の案件を見る（${n}件）→`, en: (a, n) => `See ${n} project${n === 1 ? '' : 's'} in ${a} →`, zh: (a, n) => `查看${a}区域的项目（${n}个）→` };
+const SLUG = ['hokkaido', 'tohoku', 'tokyo', 'chubu', 'hokuriku', 'kansai', 'chugoku', 'shikoku', 'kyushu'];
+async function after(p, js) { await p.eval(js); await sleep(250); return p.eval(STATE); }
+for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-earnings', 'en'], ['/zh-column-bess-earnings', 'zh']]) {
+  const dl = lang === 'ja' ? 'ja' : 'en';
+  const p = await page(); await p.go(BASE + url);
+  for (const ai of [8, 2, 4]) {   // 九州・東京・北陸（帯の札）
+    const s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="${ai}"]').click()`);
+    const n = N(DATA.normal, dl, ai), href = 'https://dealroom.scix.co.jp' + (dl === 'en' ? '/en' : '') + '/catalog/area/' + SLUG[ai];
+    ok(`[${url}] 帯の札で ${SLUG[ai]}: 見出し・カードはその管区・主のボタンは管区の入口`, s.area === SLUG[ai] && s.go === AREA_GO[lang](ALL[lang][ai + 1], n) && s.goHref === href &&
+      s.ids.length === Math.min(3, DATA.normal[dl].cards.filter((c) => c.area === AREA_JA[ai] && !c.locked && c.name && !c.sold && /^TS-/.test(c.id) && !(lang === 'en' && /[ぁ-ん一-龥]/.test(c.name)) && !(lang === 'zh' && /[ぁ-ヿ]/.test(c.name))).length) &&
+      s.ids.every((id) => DATA.normal[dl].cards.find((c) => c.id === id).area === AREA_JA[ai]) && s.head.indexOf(ALL[lang][ai + 1]) >= 0, JSON.stringify(s));
+  }
+  // 地図の管区を押す（広い地図の札の箱・多角形）
+  let s = await after(p, `document.querySelector('#f56-map svg.c56wsvg polygon.pg[data-i="5"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  ok(`[${url}] 地図の関西を押すと、帯も関西`, s.area === 'kansai' && s.chips[6].endsWith('*'), JSON.stringify(s.chips));
+  s = await after(p, `document.querySelector('#f56-map svg.c56wsvg g.lb[data-i="1"] rect').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  ok(`[${url}] 地図の東北の札を押すと、帯も東北`, s.area === 'tohoku', s.area);
+  s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="-1"]').click()`);
+  ok(`[${url}] 全国の札に戻せる`, s.area === 'all' && s.go === GO_ALL[lang](N(DATA.normal, dl, -1)), s.area + ' ' + s.go);
+  await p.close();
+}
+{
+  // 狭い幅の地図の行（名前と額の間の空いた所）を押す
+  const p = await page({ w: 390, h: 844, mobile: true }); await p.go(BASE + '/column-bess-earnings');
+  const s = await after(p, `(() => { const g = document.querySelector('#f56-map svg.c56nsvg g.nr[data-i="6"]'); g.scrollIntoView({ block: 'center' }); const r = g.getBoundingClientRect(); const x = r.left + r.width * 0.55, y = r.top + r.height / 2; const t = document.elementFromPoint(x, y); t.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x, clientY: y })); })()`);
+  ok('[/column-bess-earnings 390px] 狭い地図の中国の行を押すと、帯も中国', s.area === 'chugoku', s.area);
+  ok('[/column-bess-earnings 390px] 頁が横に広がらない', s.scrollW <= s.W, JSON.stringify([s.scrollW, s.W]));
+  await p.close();
+}
+{
+  const p = await page(); await p.go(BASE + '/column-bess-earnings-areas');
+  const s = await after(p, `document.querySelectorAll('#f56-year .mc button.ar')[3].click()`);
+  ok('[/column-bess-earnings-areas] 図2で中部を押すと、帯も中部', s.area === 'chubu', s.area);
+  await p.close();
+}
+for (const url of ['/research/flash', '/en/research/flash']) {
+  const p = await page(); await p.go(BASE + url);
+  let s = await after(p, `document.querySelector('#easy .fl-ez-area button[data-area="kyushu"]').click()`);
+  ok(`[${url}] 「ひと目で」の札で九州を押すと、帯も九州`, s.area === 'kyushu', s.area);
+  s = await after(p, `document.querySelector('#easy .fl-ez-area button[data-area="all"]').click()`);
+  ok(`[${url}] 全国の札に戻すと、帯も全国`, s.area === 'all', s.area);
+  await p.close();
+}
+
+// ---- 4. 件数の無い管区 ----
+for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-earnings', 'en'], ['/zh-column-bess-earnings', 'zh']]) {
+  const dl = lang === 'ja' ? 'ja' : 'en';
+  const p = await page({ cards: 'none' }); await p.go(BASE + url);
+  const s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="7"]').click()`);
+  ok(`[${url} 四国が0件] 「いまありません」・近くの管区（関西・中国）の札・主のボタンは全国の一覧・カードは無い`, s.area === 'shikoku' && s.ids.length === 0 && s.none.length > 0 &&
+    JSON.stringify(s.near) === JSON.stringify([ALL[lang][6] + N(DATA.none, dl, 5), ALL[lang][7] + N(DATA.none, dl, 6)]) && s.go === GO_ALL[lang](N(DATA.none, dl, -1)), JSON.stringify(s));
+  const s2 = await after(p, `document.querySelector('section.ear .ear-none button.ear-c').click()`);
+  ok(`[${url} 四国が0件] 近くの管区の札を押すと、その管区`, s2.area === 'kansai', s2.area);
+  await p.close();
+}
+
+// ---- 5. 口が読めない・0枚 ----
+for (const cards of ['fail', 'empty']) for (const url of ['/column-bess-earnings', '/en/column-bess-earnings-areas', '/zh-column-bess-earnings-day', '/research/flash']) {
+  const p = await page({ cards }); await p.go(BASE + url); await sleep(600); const s = await p.eval(STATE);
+  ok(`[${url} 口が ${cards}] 何も出さない（枠も残さない）・毎朝の頁の文字の案内はそのまま`, s.loaded && s.n === 0 && !(await p.eval(`!!document.querySelector('.ear, #ear-css, html[data-ear]')`)) && s.flmk.every((d) => d !== 'none'), JSON.stringify(s));
+  await p.close();
+}
+
+// ---- 6. 印と GA4 ----
+for (const [url, mark] of [['/column-bess-earnings', 'col-bess-earnings'], ['/en/column-bess-earnings-areas', 'col-bess-earnings-areas-en'], ['/zh-column-bess-earnings', 'col-bess-earnings-zh'],
+  ['/research/flash', 'site-research-flash'], ['/en/research/flash', 'site-research-flash-en']]) {
+  const p = await page(); await p.go(BASE + url);
+  const r = await p.eval(`(() => {
+    window.__ev = []; window.gtag = function (a, b, c) { if (b === 'market_click') window.__ev.push(c); };
+    document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); });
+    const out = [];
+    for (const a of [document.querySelector('section.ear article a'), document.querySelector('section.ear a.ear-go'), document.querySelector('section.ear .ear-reg a')]) {
+      a.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      out.push(new URL(a.href).searchParams.get('src'));
+    }
+    return { src: out, ev: window.__ev.map((e) => e.placement + ':' + e.src_mark), link: window.__ev.map((e) => e.link_path) };
+  })()`);
+  const SITE_MARK_RX = /^(top|top-card|knowledge|report(-\d{4}-\d{2})?|(col|site)-[a-z0-9][a-z0-9-]{0,40})(-en|-zh)?$/;   // dealroom の functions/_lib/open_visits.ts と同じ
+  ok(`[${url}] 押すと ?src=${mark}（マーケットが読める形）`, r.src.every((x) => x === mark && SITE_MARK_RX.test(x)), JSON.stringify(r));
+  ok(`[${url}] GA4 market_click は placement=earn-area・link_path でカード・一覧・登録が分かる`, r.ev.length === 3 && r.ev.every((x) => x === 'earn-area:' + mark) &&
+    r.link[0] === '/deal' && /^\/(en)?\/?$|^\/(en\/)?catalog\/(area|pref)\/[a-z]+$/.test(r.link[1]) && /^\/(en\/)?register$/.test(r.link[2]), JSON.stringify(r));
+  await p.close();
+}
+
+// ---- 7. ログイン中・携帯の幅 ----
+{
+  const p = await page(); await p.go(BASE + '/column-bess-earnings');
+  const shown = await p.eval(`(() => { document.documentElement.setAttribute('data-mkt-signed', '1'); return getComputedStyle(document.querySelector('section.ear .ear-reg')).display; })()`);
+  ok('[/column-bess-earnings ログイン中] 登録の一言を出さない', shown === 'none', shown);
+  await p.close();
+}
+for (const url of ['/column-bess-earnings', '/en/column-bess-earnings', '/zh-column-bess-earnings', '/column-bess-earnings-markets', '/research/flash', '/en/research/flash']) {
+  const p = await page({ w: 375, h: 812, mobile: true }); await p.go(BASE + url); const s = await p.eval(STATE);
+  const w = await p.eval(`(() => { const e = document.querySelector('section.ear'); const r = e.getBoundingClientRect(); return { l: Math.round(r.left), r: Math.round(r.right), grid: getComputedStyle(e.querySelector('.ear-grid')).display, go: Math.round(e.querySelector('a.ear-go').getBoundingClientRect().width) }; })()`);
+  ok(`[${url} 375px] 帯が出る・頁が横に広がらない・カードは横に送る・主のボタンは幅いっぱい`, s.n === 1 && s.ids.length === 3 && s.scrollW <= s.W && w.l >= 0 && w.r <= 375 && w.grid === 'flex' && w.go > 280, JSON.stringify(w));
+  await p.close();
+}
+
+try { ws.close(); } catch { /* 閉じ済み */ }
+chrome.kill(); server.close(); await sleep(300); try { fs.rmSync(udir, { recursive: true, force: true }); } catch { /* 一時の置き場 */ }
+console.log(`${pass}/${pass + fails.length} 通過`);
+process.exit(fails.length ? 1 : 0);
