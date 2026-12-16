@@ -180,7 +180,7 @@ li{margin-bottom:8px}
     "@id": "https://www.scix.co.jp/#organization"
   },
   "datePublished": "2026-11-22",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-16",
   "image": {
     "@type": "ImageObject",
     "url": "https://www.scix.co.jp/img/ogp-m-en.png",
@@ -264,7 +264,7 @@ li{margin-bottom:8px}
       "@type": "ListItem",
       "position": 6,
       "url": "https://www.scix.co.jp/en/column-bidding-ceiling-market",
-      "name": "Primary Offline Under the ¥10 Cap: September 2026 at ¥5.80"
+      "name": "Primary Offline After the ¥10 Cap: Prices, Sep–Dec 2026"
     },
     {
       "@type": "ListItem",
@@ -276,7 +276,7 @@ li{margin-bottom:8px}
       "@type": "ListItem",
       "position": 8,
       "url": "https://www.scix.co.jp/en/column-bidding-ceiling-law",
-      "name": "Japan’s Balancing Market Guideline III.2: Fixed-Cost Adder"
+      "name": "Japan’s Balancing Market Guideline 2026: Fixed-Cost Adder"
     },
     {
       "@type": "ListItem",
@@ -324,7 +324,7 @@ li{margin-bottom:8px}
       "@type": "ListItem",
       "position": 16,
       "url": "https://www.scix.co.jp/en/column-aggregators",
-      "name": "Japan’s 187 Aggregators: Public Data Can’t Say Which Is Best"
+      "name": "Japan’s 187 Aggregators: Public Data Can’t Say Who Is Best"
     },
     {
       "@type": "ListItem",
@@ -419,9 +419,10 @@ li{margin-bottom:8px}
 <p>The shortage rate is (solicited volume − awarded volume) / solicited volume. It does not mean blackout risk: TSOs secure what the market does not supply through bilateral contracts with thermal and pumped-hydro plants and similar means. Read together with Capacity Market prices (FY2028 clearing), Tohoku and Tokyo are the most advantaged on both fronts.</p>
 <p class="guide-more">Read more: <a href="/en/column-area-data" target="_top">Balancing market results by area — 9 areas × 5 products</a> (figures, CSVs and how to credit them: <a href="/en/press" target="_top">Citation &amp; Press Guide</a>)</p>
 <h2 id="g4">4. What changed in 2026 — day-ahead trading and the price cap</h2>
-<p>From transactions on March 13, 2026, Primary through Tertiary 1 moved from weekly products to day-ahead trading, in which the next day is bid at 14:00 the day before. The trading unit went from 3-hour blocks to 30-minute slots, and every product's duration was unified at 30 minutes. At the same time, the cap for Primary, Secondary 1 and the composite product fell from ¥19.51 to ¥15, and procurement volume for Primary and Secondary 1 went from 3σ to 1σ.</p>
+<p>From transactions on March 13, 2026, Primary through Tertiary 1 moved from weekly products to day-ahead trading, in which the next day is bid at 14:00 the day before. The trading unit went from 3-hour blocks to 30-minute slots, and the duration from Secondary 1 to Tertiary 2 was unified at 30 minutes (Primary is 5 minutes or more). At the same time, the cap for Primary, Secondary 1 and the composite product fell from ¥19.51 to ¥15, and procurement volume for Primary and Secondary 1 went from 3σ to 1σ.</p>
 <p>The cap then fell to ¥10.00 from delivery on September 1, 2026 (EPRX announcement, July 30, 2026). Secondary 2 and Tertiary 1 stay at ¥7.21; Tertiary 2 has never had a cap. The next step, ¥7.21, applies "if no improvement in competitive conditions is observed in the market."</p>
 <p>What matters in operation is the daily split with JEPX. Only volume bid into the JEPX spot market and left unsold can be offered into the balancing market, so every day an operator decides, for each of the next day's 48 slots, whether to sell on JEPX or stand by in the balancing market. A battery can also offer the charging it would pause as upward reserve (EPRX, guide for participating in the balancing market with pumped-storage or battery facilities, in Japanese: <a href="https://www.eprx.or.jp/outline/docs/yousuichikudenchi_guide_250401.pdf" target="_blank" rel="noopener">https://www.eprx.or.jp/outline/docs/yousuichikudenchi_guide_250401.pdf</a> ). But the slots it charges in change its state of charge and how much it can offer, so how it plans charging and offers across the 48 slots directly determines its revenue.</p>
+<p>For example, if you sell all the electricity on the wholesale market and the battery is empty, you cannot offer Secondary Reserve, Tertiary Reserve or composite products until it charges again. All of them require the battery to keep delivering for 30 minutes when called (EPRX, "Product Requirements and Trading Schedule", in Japanese). The battery slot of Primary Reserve has no duration rule, but a completely empty battery cannot respond to a call. If you always keep 30 minutes of electricity (1 MWh for 2 MW), you can still offer standby after discharging. <a href="/en/column-bess-earnings" target="_top">COLUMN 56</a> calculates revenue by area with those 30 minutes kept.</p>
 <p class="guide-more">Read more: <a href="/en/column-day-ahead" target="_top">The balancing market's shift to day-ahead trading</a> / <a href="/en/column-balancing-market" target="_top">The 5 products (FY2026 policy changes)</a> / <a href="/en/column-price-cap" target="_top">The ceiling drops by five yen</a></p>
 <h2 id="g5">5. What the ¥10 cap changed — the estimate, and September in practice</h2>
 <p>From EPRX's awarded-results CSVs (delivery 2026/3/14–8/18, 158 days), our central estimate is that the ¥10 cap removes −7.2% of ΔkW fees across the three capped products (Primary Reserve including the offline category, Secondary Reserve 1 and the composite product), about ¥23 billion a year (range −1.5 to −17%). The largest cut by product is −22% for the offline category, where batteries hold a 99% share; the largest area × product cell is Tohoku × the offline category at −32%. A bid above the cap can still clear, but it is clipped down to ¥10 at settlement.</p>
@@ -451,9 +452,9 @@ li{margin-bottom:8px}
 <li><a href="/en/column-area-data" target="_top">Balancing Market Prices and Results</a></li>
 <li><a href="/en/column-day-ahead" target="_top">Balancing Market Moves to Day-Ahead Trading (2026)</a></li>
 <li><a href="/en/column-price-cap" target="_top">Balancing Market Price Cap Falls to ¥10</a></li>
-<li><a href="/en/column-bidding-ceiling-market" target="_top">Primary Offline Under the ¥10 Cap: September 2026 at ¥5.80</a></li>
+<li><a href="/en/column-bidding-ceiling-market" target="_top">Primary Offline After the ¥10 Cap: Prices, Sep–Dec 2026</a></li>
 <li><a href="/en/column-bidding-ceiling" target="_top">Second Ceiling on Battery Bids in Japan&#x27;s Balancing Market</a></li>
-<li><a href="/en/column-bidding-ceiling-law" target="_top">Japan’s Balancing Market Guideline III.2: Fixed-Cost Adder</a></li>
+<li><a href="/en/column-bidding-ceiling-law" target="_top">Japan’s Balancing Market Guideline 2026: Fixed-Cost Adder</a></li>
 <li><a href="/en/column-bidding-ceiling-calc" target="_top">Estimating the Fixed-Cost Adder for a 2 MW / 8 MWh Battery</a></li>
 <li><a href="/en/column-bidding-ceiling-monitoring" target="_top">Who Watches ΔkW Prices in Japan&#x27;s Balancing Market, and How</a></li>
 <li><a href="/en/column-balancing-saturation" target="_top">Are Batteries Saturated? Their Seats Are Under 10%</a></li>
@@ -461,7 +462,7 @@ li{margin-bottom:8px}
 <li><a href="/en/column-balancing-saturation-supply" target="_top">When and Where Batteries Arrive: The Room Is Still Wide</a></li>
 <li><a href="/en/column-balancing-saturation-floor" target="_top">Where Is the Floor Below ¥7.21? The Battery Sets It</a></li>
 <li><a href="/en/column-aggregator-fee" target="_top">Aggregator Fees: Gross vs Net</a></li>
-<li><a href="/en/column-aggregators" target="_top">Japan’s 187 Aggregators: Public Data Can’t Say Which Is Best</a></li>
+<li><a href="/en/column-aggregators" target="_top">Japan’s 187 Aggregators: Public Data Can’t Say Who Is Best</a></li>
 <li><a href="/en/column-aggregators-roster" target="_top">Japan’s Battery Aggregator Filing: No Test of Skill</a></li>
 <li><a href="/en/column-aggregators-volume" target="_top">Battery Aggregators’ “MW”: Forecast or Operating?</a></li>
 <li><a href="/en/column-aggregators-pricing" target="_top">Japan’s Balancing Market Cap Halved in a Year</a></li>

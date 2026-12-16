@@ -7,7 +7,7 @@ h1_sub: 商品、成交结果、上限价格与饱和，一页读懂
 description: 一页读懂由EPRX（电力供需调整力交易所）运营的日本辅助服务市场：五项商品、9分区成交结果、上限10日元、另一层天花板“一定额”，以及储能是否饱和。
 columns: zh-column-balancing-market, zh-column-eprx, zh-column-area-data, zh-column-price-cap, zh-column-bidding-ceiling-market, zh-column-bidding-ceiling, zh-column-bidding-ceiling-law, zh-column-bidding-ceiling-calc, zh-column-bidding-ceiling-monitoring, zh-column-balancing-saturation, zh-column-balancing-saturation-volume, zh-column-balancing-saturation-supply, zh-column-balancing-saturation-floor, zh-column-aggregator-fee, zh-column-aggregators, zh-column-aggregators-roster, zh-column-aggregators-volume, zh-column-aggregators-pricing, zh-column-aggregators-switching, zh-column-aggregators-overseas
 published: 2026-11-22
-modified: 2026-11-29
+modified: 2026-12-16
 ---
 
 ## @lead
@@ -58,11 +58,13 @@ more: 详见：[辅助服务市场的分区成交结果 — 9电力×5商品](/z
 
 ## 2026年变了什么 — 前一日交易化与上限价格
 
-自2026年3月13日交易分起，一次〜三次①由“周度商品”改为前一日14时投标翌日分的“前一日交易”。交易单位由3小时区块细分为30分时段，全商品持续时间统一为30分。同时，一次、二次①、复合商品的上限价由19.51日元降至15日元，一次、二次①的招标量由3σ相当改为1σ相当。
+自2026年3月13日交易分起，一次〜三次①由“周度商品”改为前一日14时投标翌日分的“前一日交易”。交易单位由3小时区块细分为30分时段，二次①至三次②的持续时间统一为30分（一次为5分以上）。同时，一次、二次①、复合商品的上限价由19.51日元降至15日元，一次、二次①的招标量由3σ相当改为1σ相当。
 
 上限随后自2026年9月1日交割起降为10.00日元（EPRX 2026年7月30日公布）。二次②、三次①维持7.21日元，三次②本来就没有上限。下一档7.21日元，附有“若市场竞争状况未见改善”的条件。
 
 运营上要紧的，是与JEPX的逐日取舍。规则是“仅JEPX现货投标后的卖剩量”才能投标辅助服务市场，所以企业每天都要就翌日48个时段，逐一判断“在JEPX出售，还是在辅助服务市场待命”。储能暂停充电的部分，也可以作为上调能力投标（EPRX《利用抽水蓄能或储能设备参与辅助服务市场的处理指南》，日文：https://www.eprx.or.jp/outline/docs/yousuichikudenchi_guide_250401.pdf ）。不过，在哪些时段充电，会改变电池的余量和可投标的量，所以48个时段的充电与投标如何安排，直接左右收益。
+
+例如，在批发市场把电全部卖完、电池放空之后，到下一次充电为止，都不能投二次调频、三次备用和复合商品。因为规定收到指令后要能连续放电30分钟（EPRX《商品要件与交易日程》，日文）。一次调频中面向储能电池的名额没有持续时间的规定，但电池完全放空时也无法响应指令。电池里始终留着30分钟的电（2MW 为 1MWh），放电之后也能继续投标。始终留着30分钟电的销售额，[COLUMN 56](/zh-column-bess-earnings)按分区做了计算。
 
 more: 详见：[辅助服务市场的五项商品（2026年度的制度变更）](/zh-column-balancing-market)／[天花板，下调5日元](/zh-column-price-cap)
 

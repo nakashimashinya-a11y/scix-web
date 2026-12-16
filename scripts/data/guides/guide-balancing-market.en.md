@@ -7,7 +7,7 @@ h1_sub: Products, trading results, the price cap and saturation on one page
 description: EPRX and Japan's balancing market on one page: 5 products, area results, the ¥10 cap, the fixed-cost adder, saturation.
 columns: en/column-balancing-market, en/column-eprx, en/column-area-data, en/column-day-ahead, en/column-price-cap, en/column-bidding-ceiling-market, en/column-bidding-ceiling, en/column-bidding-ceiling-law, en/column-bidding-ceiling-calc, en/column-bidding-ceiling-monitoring, en/column-balancing-saturation, en/column-balancing-saturation-volume, en/column-balancing-saturation-supply, en/column-balancing-saturation-floor, en/column-aggregator-fee, en/column-aggregators, en/column-aggregators-roster, en/column-aggregators-volume, en/column-aggregators-pricing, en/column-aggregators-switching, en/column-aggregators-overseas
 published: 2026-11-22
-modified: 2026-11-29
+modified: 2026-12-16
 ---
 
 ## @lead
@@ -58,11 +58,13 @@ more: Read more: [Balancing market results by area — 9 areas × 5 products](/e
 
 ## What changed in 2026 — day-ahead trading and the price cap
 
-From transactions on March 13, 2026, Primary through Tertiary 1 moved from weekly products to day-ahead trading, in which the next day is bid at 14:00 the day before. The trading unit went from 3-hour blocks to 30-minute slots, and every product's duration was unified at 30 minutes. At the same time, the cap for Primary, Secondary 1 and the composite product fell from ¥19.51 to ¥15, and procurement volume for Primary and Secondary 1 went from 3σ to 1σ.
+From transactions on March 13, 2026, Primary through Tertiary 1 moved from weekly products to day-ahead trading, in which the next day is bid at 14:00 the day before. The trading unit went from 3-hour blocks to 30-minute slots, and the duration from Secondary 1 to Tertiary 2 was unified at 30 minutes (Primary is 5 minutes or more). At the same time, the cap for Primary, Secondary 1 and the composite product fell from ¥19.51 to ¥15, and procurement volume for Primary and Secondary 1 went from 3σ to 1σ.
 
 The cap then fell to ¥10.00 from delivery on September 1, 2026 (EPRX announcement, July 30, 2026). Secondary 2 and Tertiary 1 stay at ¥7.21; Tertiary 2 has never had a cap. The next step, ¥7.21, applies "if no improvement in competitive conditions is observed in the market."
 
 What matters in operation is the daily split with JEPX. Only volume bid into the JEPX spot market and left unsold can be offered into the balancing market, so every day an operator decides, for each of the next day's 48 slots, whether to sell on JEPX or stand by in the balancing market. A battery can also offer the charging it would pause as upward reserve (EPRX, guide for participating in the balancing market with pumped-storage or battery facilities, in Japanese: https://www.eprx.or.jp/outline/docs/yousuichikudenchi_guide_250401.pdf ). But the slots it charges in change its state of charge and how much it can offer, so how it plans charging and offers across the 48 slots directly determines its revenue.
+
+For example, if you sell all the electricity on the wholesale market and the battery is empty, you cannot offer Secondary Reserve, Tertiary Reserve or composite products until it charges again. All of them require the battery to keep delivering for 30 minutes when called (EPRX, "Product Requirements and Trading Schedule", in Japanese). The battery slot of Primary Reserve has no duration rule, but a completely empty battery cannot respond to a call. If you always keep 30 minutes of electricity (1 MWh for 2 MW), you can still offer standby after discharging. [COLUMN 56](/en/column-bess-earnings) calculates revenue by area with those 30 minutes kept.
 
 more: Read more: [The balancing market's shift to day-ahead trading](/en/column-day-ahead) / [The 5 products (FY2026 policy changes)](/en/column-balancing-market) / [The ceiling drops by five yen](/en/column-price-cap)
 
