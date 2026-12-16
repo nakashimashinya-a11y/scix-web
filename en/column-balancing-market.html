@@ -162,7 +162,7 @@ p{margin-bottom:20px}
   },
   "inLanguage": "en",
   "datePublished": "2026-04-10",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-16",
   "mainEntityOfPage": "https://www.scix.co.jp/en/column-balancing-market"
 }
 </script>
@@ -358,7 +358,7 @@ Offline category cap: Organization for Cross-regional Coordination of Transmissi
 <h2>FY2026 Policy Changes — Day-Ahead Trading and Price Cap Reduction</h2>
 <p>Starting with transactions from March 13, 2026, two major changes were implemented in the Balancing Market.</p>
 <h3>1. Day-Ahead Trading and 30-Min Slot Transition</h3>
-<p>Primary through Tertiary 1, which were previously bid as "weekly products" in bulk for one week, transitioned to "day-ahead trading" where bids are placed at 2 PM the day before for the next day. The trading unit was also subdivided from 3-hour blocks to 30-minute slots. Accordingly, the duration for all products was unified to 30 minutes (Tertiary 2 had already been changed to 30 minutes in advance from FY2025).</p>
+<p>Primary through Tertiary 1, which were previously bid as "weekly products" in bulk for one week, transitioned to "day-ahead trading" where bids are placed at 2 PM the day before for the next day. The trading unit was also subdivided from 3-hour blocks to 30-minute slots. Accordingly, the duration from Secondary 1 to Tertiary 2 was unified to 30 minutes (Primary is 5 minutes or more; Tertiary 2 had already been changed to 30 minutes in advance from FY2025).</p>
 <p>This means operators must now make daily decisions for each of the next day's 48 slots: "sell on JEPX (wholesale electricity market) or stand by for the Balancing Market." Since only unsold portions from JEPX spot market bids can be bid into the Balancing Market, the strategic allocation between the two markets has become more important.</p>
 <h3>2. Price Cap Reduction</h3>
 <table class="comparison-table">
@@ -378,6 +378,7 @@ Offline category cap: Organization for Cross-regional Coordination of Transmissi
 <h2>48 Time Slots and Bid Rate — Operating Strategy Determining Battery Revenue</h2>
 <p>JEPX trades in 48 slots of 30 minutes per day. The Balancing Market also transitioned to 30-minute slots from FY2026. For batteries, "how many of the 48 slots can be put into the market" directly affects revenue.</p>
 <p>Batteries can bid even in slots where they are charging: the charging they would pause can be offered as upward reserve (EPRX handling guide). In normal operations, they charge during low-price periods (late night, daytime solar surplus hours) and discharge during high-price periods. However, which slots are used for charging changes the battery's remaining charge and how much can be offered in each slot. Therefore, the same volume cannot be offered in all 48 slots, and where charging is placed changes the revenue opportunities.</p>
+<p>For example, if you sell all the electricity on the wholesale market and the battery is empty, you cannot offer Secondary Reserve, Tertiary Reserve or composite products until it charges again. All of them require the battery to keep delivering for 30 minutes when called (EPRX, "Product Requirements and Trading Schedule", in Japanese). The battery slot of Primary Reserve has no duration rule, but a completely empty battery cannot respond to a call. If you always keep 30 minutes of electricity (1 MWh for 2 MW), you can still offer standby after discharging. <a href="/en/column-bess-earnings">COLUMN 56</a> calculates revenue by area with those 30 minutes kept.</p>
 <p>The technical solution to this constraint lies in advanced operational algorithms provided by aggregators. Operations are becoming possible that optimize charging timing and allocate the maximum number of slots to both the Balancing Market and JEPX. The choice of aggregator is a factor that creates significant differences in annual revenue even for the same battery equipment.</p>
 <div class="source">Source: Electric Power Reserve Exchange (EPRX), "Guide for participating in the balancing market with pumped-storage or battery facilities" (Japanese: 揚水発電設備または蓄電池設備を用いて需給調整市場に参入する場合の取扱いガイド), 2nd Edition (April 1, 2025) <a href="https://www.eprx.or.jp/outline/docs/yousuichikudenchi_guide_250401.pdf" target="_blank">eprx.or.jp</a></div>
 <h2>Key Points for Battery Operators</h2>

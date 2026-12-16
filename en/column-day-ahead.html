@@ -171,7 +171,7 @@ p{margin-bottom:20px}
     "height": 630
   },
   "datePublished": "2026-06-18",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-16",
   "mainEntityOfPage": "https://www.scix.co.jp/en/column-day-ahead"
 }
 </script>
@@ -185,7 +185,7 @@ p{margin-bottom:20px}
       "name": "What is the balancing market's shift to day-ahead trading?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It refers to the change, from transactions on March 13, 2026, in which the \"weekly products\" for Primary through Tertiary Reserve 1, previously bid a week at a time, moved to \"day-ahead trading,\" in which the next day is bid at 14:00 the day before. The trading unit was also subdivided from 3-hour blocks into 30-minute slots, and the duration of every product was unified at 30 minutes."
+        "text": "It refers to the change, from transactions on March 13, 2026, in which the \"weekly products\" for Primary through Tertiary Reserve 1, previously bid a week at a time, moved to \"day-ahead trading,\" in which the next day is bid at 14:00 the day before. The trading unit was also subdivided from 3-hour blocks into 30-minute slots, and the duration from Secondary Reserve 1 to Tertiary Reserve 2 was unified at 30 minutes (Primary Reserve is 5 minutes or more)."
       }
     },
     {
@@ -288,12 +288,12 @@ p{margin-bottom:20px}
 <aside class="scix-midcta" data-scix-midcta data-side="buy"><p>Projects that hold a grid connection study response are for sale on Chikudensho Market. Project name, prefecture and city, scale, grid procedure stage and photos can be viewed without registration; prices and documents follow free registration.</p><a class="scix-midcta-btn" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="mid" data-cta-target="market">See projects on Chikudensho Market →</a></aside>
 <!-- scix-mid-cta:end -->
 <h2>What Day-Ahead Trading Is — The Rule Change of March 13, 2026</h2>
-<p>In the supply and demand balancing market (operated by EPRX), the trading method for Primary Reserve (FCR) through Tertiary Reserve 1 (RR) changed substantially from transactions on March 13, 2026. What had been bid a week at a time as "weekly products" moved to <strong>"day-ahead trading," in which the next day is bid at 14:00 the day before</strong>. At the same time, the trading unit was subdivided from 3-hour blocks into <strong>30-minute slots</strong>, and the duration of every product was unified at 30 minutes (Tertiary Reserve 2 (RR-FIT) had already changed to 30 minutes ahead of the others, from FY2025).</p>
+<p>In the supply and demand balancing market (operated by EPRX), the trading method for Primary Reserve (FCR) through Tertiary Reserve 1 (RR) changed substantially from transactions on March 13, 2026. What had been bid a week at a time as "weekly products" moved to <strong>"day-ahead trading," in which the next day is bid at 14:00 the day before</strong>. At the same time, the trading unit was subdivided from 3-hour blocks into <strong>30-minute slots</strong>, and the duration from Secondary Reserve 1 to Tertiary Reserve 2 was unified at 30 minutes (Primary Reserve is 5 minutes or more; Tertiary Reserve 2 (RR-FIT) had already changed to 30 minutes ahead of the others, from FY2025).</p>
 <p>This change is not a mere adjustment of administrative procedure. It is a switch from a system that locks in balancing capacity a week ahead to one that decides allocation day by day with the next day's supply and demand outlook factored in, and for battery operators it makes daily operating decisions matter much more. This column focuses on the shift to day-ahead trading itself. The overall product design — the five balancing market products and the offline category — is covered in detail in <a target="_top" href="/en/column-balancing-market" style="color:var(--accent);font-weight:600">The 5 Balancing Market Products</a>.</p>
 <div class="highlight-box">
   <strong>The 3 things that changed from transactions on March 13, 2026:</strong><br>
   • <strong>Trading timing</strong> … Weekly (a week's worth in advance, in one batch) → Day-ahead trading (the next day bid at 14:00 the day before)<br>
-  • <strong>Trading unit</strong> … 3-hour blocks → 30-minute slots (duration of every product unified at 30 minutes)<br>
+  • <strong>Trading unit</strong> … 3-hour blocks → 30-minute slots (duration unified at 30 minutes from Secondary Reserve 1 to Tertiary Reserve 2; Primary Reserve is 5 minutes or more)<br>
   • <strong>Price cap and procurement volume</strong> … Price cap for Primary, Secondary Reserve 1 (S-FRR) and the combined product lowered from ¥19.51 to ¥15; procurement volume for Primary and Secondary 1 reduced from 3σ to 1σ<br><br>
   The products covered are Primary, Secondary 1, Secondary Reserve 2 (FRR) and Tertiary 1, as well as the combined product. Tertiary 2 has already been traded separately as a day-ahead product.
 </div>
@@ -321,7 +321,7 @@ p{margin-bottom:20px}
   <tr><th>Item</th><th>Weekly products (to March 12, 2026)</th><th>Day-ahead trading (from March 13, 2026)</th></tr>
   <tr><td class="em">Bid timing</td><td>In one batch about a week before delivery</td><td>The next day, at 14:00 the day before</td></tr>
   <tr><td class="em">Trading unit</td><td>3-hour blocks</td><td>30-minute slots</td></tr>
-  <tr><td class="em">Duration</td><td>From 30 minutes or more to 3 hours, depending on the product</td><td>Unified at 30 minutes for all products</td></tr>
+  <tr><td class="em">Duration</td><td>From 30 minutes or more to 3 hours, depending on the product</td><td>Unified at 30 minutes from Secondary Reserve 1 to Tertiary Reserve 2 (Primary Reserve: 5 minutes or more)</td></tr>
   <tr><td class="em">Dividing capacity with JEPX</td><td>Fixed week by week; little flexibility</td><td>Can be decided daily, slot by slot</td></tr>
 </table>
 <p><small style="color:var(--text-light)">* When the scheme was created, the duration was "30 minutes or more" for Secondary 1 and 2 and "3 hours" for Tertiary 1 and 2. With day-ahead trading and 30-minute slots it was unified at "30 minutes" for all products (Tertiary 2 changed ahead of the others, from FY2025). The products covered are Primary, Secondary 1 and 2 and Tertiary 1, as well as the combined product. Tertiary 2 has already been traded separately as a day-ahead product.</small></p>
@@ -340,6 +340,7 @@ p{margin-bottom:20px}
   A battery can offer the charging it would pause even in slots where it is charging. But the slots it charges in change its state of charge and how much it can offer in each slot, so how it places charging and offers across the 48 slots directly determines its revenue.
 </div>
 <p>One point to watch is the physical constraint of the battery's state of charge. A battery can offer the charging it would pause as upward reserve even in slots where it is charging (EPRX handling guide). But as long as its basic operation is to charge in low-price hours (late at night, and in the daytime hours of solar surplus) and to discharge or stand by in high-price hours, the slots it charges in change its state of charge and how much it can offer in each slot, and it cannot offer the same volume in all 48 slots. On the wholesale market (JEPX), a battery is a buyer in the slots where it charges, so it cannot sell in them. In effect, day-ahead trading confronts operators every day with an optimization problem: how, and to which of JEPX and the balancing market, to allocate this limited stored energy.</p>
+<p>For example, if you sell all the electricity on the wholesale market and the battery is empty, you cannot offer Secondary Reserve, Tertiary Reserve or composite products until it charges again. All of them require the battery to keep delivering for 30 minutes when called (EPRX, "Product Requirements and Trading Schedule", in Japanese). The battery slot of Primary Reserve has no duration rule, but a completely empty battery cannot respond to a call. If you always keep 30 minutes of electricity (1 MWh for 2 MW), you can still offer standby after discharging. <a href="/en/column-bess-earnings">COLUMN 56</a> calculates revenue by area with those 30 minutes kept.</p>
 <div class="source">Source: Electric Power Reserve Exchange (EPRX), "Balancing Market Explanatory Materials" (Japanese: 需給調整市場かいせつ資料), 2nd Edition (March 13, 2026); EPRX, "Guide for participating in the balancing market with pumped-storage or battery facilities" (Japanese: 揚水発電設備または蓄電池設備を用いて需給調整市場に参入する場合の取扱いガイド), 2nd Edition (April 1, 2025) <a href="https://www.eprx.or.jp/outline/docs/yousuichikudenchi_guide_250401.pdf" target="_blank">eprx.or.jp</a></div>
 
 <h2>The Price Cap and Procurement Volume Were Cut at the Same Time</h2>
@@ -376,7 +377,7 @@ p{margin-bottom:20px}
 <h2>Frequently Asked Questions</h2>
 <div class="faq-item">
   <div class="faq-q">What is the balancing market's shift to day-ahead trading?</div>
-  <div class="faq-a">It refers to the change, from transactions on March 13, 2026, in which the "weekly products" for Primary through Tertiary Reserve 1, previously bid a week at a time, moved to "day-ahead trading," in which the next day is bid at 14:00 the day before. The trading unit was also subdivided from 3-hour blocks into 30-minute slots, and the duration of every product was unified at 30 minutes.</div>
+  <div class="faq-a">It refers to the change, from transactions on March 13, 2026, in which the "weekly products" for Primary through Tertiary Reserve 1, previously bid a week at a time, moved to "day-ahead trading," in which the next day is bid at 14:00 the day before. The trading unit was also subdivided from 3-hour blocks into 30-minute slots, and the duration from Secondary Reserve 1 to Tertiary Reserve 2 was unified at 30 minutes (Primary Reserve is 5 minutes or more).</div>
 </div>
 <div class="faq-item">
   <div class="faq-q">Why were weekly products abolished?</div>

@@ -5057,7 +5057,10 @@ def c56map_html(d, lang):
         lead = ("What one 2MW / 8MWh battery takes in over a month, calculated by ScienceX from published data (before charges, excluding tax). "
                 "Highest: %s (%s). Lowest: %s (%s)." % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
         more = "More in COLUMN 56, “Where, and how much, can a 2MW battery storage plant earn?” (20 months, money left in hand, by market) →"
-    foot = "　".join(x for x in (tx.get("note"), tx.get("src")) if x)      # 「卸＝…」の言葉の行は、内訳の札の無いこの地図には要らない
+    # 数え方の断り（2026-12-16 中島「30分残す形に直す」「市場レポートも更新して」）: 売り切った電池はほとんどの待機を売れない（継続時間30分の決まり）
+    keep = ("電池には、いつも30分ぶんの電気を残す数え方です（電気を売り切ると、次に充電するまで、ほとんどの種類の待機を売れないため）。" if J else
+            "The battery always keeps 30 minutes of electricity in this count, because once it is empty it cannot sell most kinds of standby until it charges again.")
+    foot = ("" if J else " ").join(x for x in (tx.get("note"), keep) if x) + (("　" + tx["src"]) if tx.get("src") else "")   # 「卸＝…」の言葉の行は、内訳の札の無いこの地図には要らない
     if m.get("mini"):
         return c56mini_html(m, lang, prev, foot)
     return "\n".join([
