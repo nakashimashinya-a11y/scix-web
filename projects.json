@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-16",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 294,
+  "projectCount": 292,
   "projects": [
     {
       "id": "SHV-733",
@@ -145,17 +145,17 @@
       "area": "関西",
       "pref": "和歌山県",
       "voltage": "高圧",
-      "mw": null,
+      "mw": 2.0,
       "mwh": null,
       "cod": null,
       "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
+      "leadMonths": 12,
+      "leadBasis": "unspecified",
       "live": false,
       "status": "接続検討回答済",
-      "scheme": null,
+      "scheme": "権利譲渡",
       "firstSeen": "2026-12-15",
-      "updatedAt": null
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "HV-724",
@@ -1040,23 +1040,6 @@
       "scheme": "完成渡し",
       "firstSeen": "2026-12-01",
       "updatedAt": "2026-12-15"
-    },
-    {
-      "id": "HV-656",
-      "area": "関西",
-      "pref": "和歌山県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 12,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "権利譲渡",
-      "firstSeen": "2026-12-01",
-      "updatedAt": null
     },
     {
       "id": "HV-655",
@@ -4661,23 +4644,6 @@
       "scheme": "完成渡し",
       "firstSeen": "2026-06-12",
       "updatedAt": "2026-10-27"
-    },
-    {
-      "id": "HV-201",
-      "area": "東京",
-      "pref": "群馬県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.1,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "負担金確定",
-      "scheme": "権利譲渡",
-      "firstSeen": "2026-06-12",
-      "updatedAt": "2026-12-12"
     },
     {
       "id": "HV-200",
