@@ -1471,8 +1471,8 @@
     // area-row＝管区の入口の行／area-why＝管区ごとの訳の終わりの1本（7h・2026-12-01）／
     // col-top・col-end＝コラムの読み始めと本文の終わりの、話に合う売り案件の頁への1行の入口（HTML に焼いてある・scripts/add_column_market_entry.py・2026-12-02。
     // リンクには焼いた時に ?src=<頁の印>&pos=top|end が付いている＝7a は替えない）。どれも出所の印は STRIP_MARK、GA4 の placement はこの値。
-    // earn-area＝稼ぎを読んだ所のすぐ下の、管区ごとの売り案件の帯（/earn-road.js・7i・2026-12-16）。
-    var OWN_PLACEMENT = { 'strip': 1, 'strip-mid': 1, 'area-row': 1, 'area-why': 1, 'col-top': 1, 'col-end': 1, 'earn-area': 1 };
+    // earn-area＝稼ぎを読んだ所のすぐ下の、管区ごとの売り案件の帯（/earn-road.js・7i・2026-12-16）。topic-band＝同じ部品の話題の帯（7i の TOPIC_COL・2026-12-17）。
+    var OWN_PLACEMENT = { 'strip': 1, 'strip-mid': 1, 'area-row': 1, 'area-why': 1, 'col-top': 1, 'col-end': 1, 'earn-area': 1, 'topic-band': 1 };
     function ownPlacement(a) {
       var h = a && a.closest ? a.closest('[data-placement]') : null, v = h ? h.getAttribute('data-placement') : '';
       return OWN_PLACEMENT[v] === 1 ? v : '';
@@ -1947,8 +1947,16 @@
     //     （「くわしく」を閉じている間は、底の帯がこの帯のすぐ下に来て、同じ案件の帯が2つ並ぶため。「くわしく」の中の strip-mid は残す）
     //   印: data-placement="earn-area"（7a の出所の印は頁の印＝STRIP_MARK・7b の market_click は placement=earn-area）
     var EARN_COL_RX = /^\/column-bess-earnings(?:-[a-z]+)?$/;
-    function earnPage(p, zh) {                                                    // p＝言葉の違いを外した道（loc）。'' ＝出さない・'col'・'flash'
+    //   ・話題の帯（2026-12-17）: よく読まれているのに、売り案件へ進む人がほとんどいないコラム（TOPIC_COL・日・英・中）。頭の要約のすぐ下に、
+    //     その話に合う段の売り案件を3枚（jcstar＝保証金まで支払済み・balancing＝需給調整市場に参加済み）。印は data-placement="topic-band"。
+    var TOPIC_COL = {
+      '/column-jcstar': 'jcstar', '/column-jcstar-2027': 'jcstar', '/column-jcstar-2027-list': 'jcstar', '/column-jcstar-2027-existing': 'jcstar', '/column-jcstar-2027-nationality': 'jcstar',
+      '/column-balancing-market': 'balancing'
+    };
+    function topicOf(p) { p = String(p || ''); return Object.prototype.hasOwnProperty.call(TOPIC_COL, p) ? TOPIC_COL[p] : ''; }
+    function earnPage(p, zh) {                                                    // p＝言葉の違いを外した道（loc）。'' ＝出さない・'col'・'flash'・'topic'
       p = String(p || '').replace(/\/index$/, '');
+      if (topicOf(p)) return 'topic';
       if (EARN_COL_RX.test(p)) return 'col';
       if (p === '/research/flash' && !zh) return 'flash';
       return '';
@@ -1956,7 +1964,7 @@
     window.SCIX_EARN_PAGE = earnPage;   // 確かめ用（試験が読む・ほかからは使わない）
     var earnNow = earnPage(loc, isZh);
     if (earnNow) {
-      window.SCIX_EARN = { lang: isEn ? 'en' : (isZh ? 'zh' : 'ja'), page: earnNow };
+      window.SCIX_EARN = { lang: isEn ? 'en' : (isZh ? 'zh' : 'ja'), page: earnNow, topic: topicOf(loc) };
       var loadEarn = function () {
         try { var se = document.createElement('script'); se.src = '/earn-road.js'; se.async = true; document.body.appendChild(se); } catch (err) { /* 帯が無くても頁はそのまま */ }
       };

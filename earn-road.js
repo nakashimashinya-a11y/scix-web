@@ -12,6 +12,9 @@
      ・毎朝の頁 /research/flash（日・英。中国語の毎朝の頁は無い）… 「ひと目で」の段（section#easy）の終わり。
        段の終わりにある文字の案内（.fl-mk・HTML に焼いてある）は、帯を差せた時だけ隠す（主のボタンを1つにする）。
        頁の底の案件の帯（/market-strip.js の strip）は、「くわしく」を閉じている間は帯のすぐ下に来て二重に見えるので、header.js がこの頁では出さない（strip-mid は残る）。
+     ・話題の帯（page=topic・2026-12-17）… よく読まれているのにマーケットへ進む人がほとんどいないコラムの、頭の「3行で言うと」（と追記）のすぐ下。
+       管区の札は出さず、読んだ話に合う段の売り案件だけを3枚（中身と合う案件の決め方は topicFit・言葉は T の topic）。合う案件が無ければ出さない。
+       印は data-placement="topic-band"。出した時は、頭の1行の文字の案内（p.scix-entry の top）を隠す。どの頁に出すかは header.js の TOPIC_COL だけが決める。
    中身: 見出し・管区を選ぶ札（全国＋9管区・決まった順・件数）・写真つきのカード3枚（PC は3列・スマホは横に送る）・
          主のボタン1つ「◯◯の案件を見る（N件）→」（マーケットの管区の入口／全国はマーケットの入口）・
          そのすぐ横に小さく「価格と資料は、無料の登録で見られます。」＋「無料で登録」（ログイン中の人には出さない＝html[data-mkt-signed]）。
@@ -40,9 +43,10 @@
   var CFG = window.SCIX_EARN || {};
   var UI = CFG.lang === 'en' || CFG.lang === 'zh' ? CFG.lang : 'ja';
   var DATA_LANG = UI === 'ja' ? 'ja' : 'en';   // マーケットは日本語と英語だけ。中国語の頁は英語の答えを、中国語の字の枠で出す（トップと同じ）
-  var PAGE = CFG.page === 'flash' ? 'flash' : 'col';
+  var PAGE = CFG.page === 'flash' ? 'flash' : CFG.page === 'topic' ? 'topic' : 'col';
+  var TOPIC = PAGE === 'topic' ? (CFG.topic === 'balancing' ? 'balancing' : 'jcstar') : '';   // 話題の帯（読んだ話に合う段の売り案件だけ・頭の説明）
   var SHOW = 3, TIMEOUT_MS = 5000;
-  var WHERE = 'earn-area';
+  var WHERE = PAGE === 'topic' ? 'topic-band' : 'earn-area';
 
   // 管区の決まった順（北海道→九州・値段や件数で並べ替えない＝2026-11-30 中島）。値は口の area（日本語の短い名前）
   var AREAS = [['hokkaido', '北海道'], ['tohoku', '東北'], ['tokyo', '東京'], ['chubu', '中部'], ['hokuriku', '北陸'],
@@ -72,7 +76,13 @@
       goAll: function (n) { return '全国の案件を見る（' + n + '件）→'; },
       reg: '価格と資料は、無料の登録で見られます。', regLink: '無料で登録',
       none: function (a) { return a + 'で売りに出ている案件は、いまありません。'; }, near: '近くの管区:',
-      status: function (a, n) { return a + '・' + n + '件'; }
+      status: function (a, n) { return a + '・' + n + '件'; },
+      topic: {
+        jcstar: { head: function (n) { return '保証金まで支払済みの蓄電所、いま' + n + '件が売りに出ています'; },
+          lead: '★1が要るかは、契約申込みを受け付けた日（書類がそろい、保証金の入金を確かめた日）で決まります。高圧・特別高圧の線は2027年4月1日です（改定案）。' },
+        balancing: { head: function (n) { return '需給調整市場に参加済みの蓄電所、いま' + n + '件が売りに出ています'; },
+          lead: 'この記事の市場で、もう動いている蓄電所です（売主側の資料による）。', go: function (n) { return '参加済みの案件を見る（' + n + '件）→'; } }
+      }
     },
     en: {
       pick: 'Our pick', neu: 'New', photo: 'Photo of the completed site', aerial: 'Aerial photo',
@@ -90,7 +100,13 @@
       goAll: function (n) { return 'See all ' + n + ' projects →'; },
       reg: 'Prices and documents are shown after free sign-up.', regLink: 'Sign up free',
       none: function (a) { return 'No projects are for sale in ' + a + ' right now.'; }, near: 'Nearby areas:',
-      status: function (a, n) { return a + ': ' + n + ' project' + (n === 1 ? '' : 's'); }
+      status: function (a, n) { return a + ': ' + n + ' project' + (n === 1 ? '' : 's'); },
+      topic: {
+        jcstar: { head: function (n) { return n + ' battery storage project' + (n === 1 ? '' : 's') + ' for sale with the grid deposit already paid'; },
+          lead: 'Whether ★1 is needed depends on the day the contract application is accepted (documents in order and the deposit confirmed). For high and extra-high voltage, the line is 1 April 2027 (draft revision).' },
+        balancing: { head: function (n) { return n + ' battery storage plant' + (n === 1 ? '' : 's') + ' already in the balancing market, for sale now'; },
+          lead: 'These plants already run in the market this article explains (according to the seller\u2019s documents).', go: function (n) { return 'See the plants in the market (' + n + ') →'; } }
+      }
     },
     zh: {
       pick: '推荐', neu: '新上架', photo: '竣工时的照片', aerial: '航拍照片',
@@ -108,7 +124,13 @@
       goAll: function (n) { return '查看全部项目（' + n + '个）→'; },
       reg: '免费注册后，即可查看价格和资料。', regLink: '免费注册',
       none: function (a) { return a + '区域目前没有在售项目。'; }, near: '邻近区域：',
-      status: function (a, n) { return a + '：' + n + '个'; }
+      status: function (a, n) { return a + '：' + n + '个'; },
+      topic: {
+        jcstar: { head: function (n) { return '保证金已支付的储能电站，现有' + n + '个在售'; },
+          lead: '是否需要★1，取决于合同申请的受理日（申请材料无误、保证金到账之日）。高压和特别高压以2027年4月1日为界（修订草案）。' },
+        balancing: { head: function (n) { return '已参与辅助服务市场的储能电站，现有' + n + '个在售'; },
+          lead: '这些电站已在本文介绍的市场中运行（依据卖方资料）。', go: function (n) { return '查看已参与市场的项目（' + n + '个）→'; } }
+      }
     }
   };
   var L = T[UI];
@@ -227,7 +249,7 @@
     if (!j || !Array.isArray(j.cards)) return null;
     var byArea = [], i, total = 0;
     for (i = 0; i < AREAS.length; i++) byArea.push({ n: 0, list: [] });
-    var all = [];
+    var all = [], topic = { n: 0, list: [] };
     for (i = 0; i < j.cards.length; i++) {
       var c = j.cards[i];
       if (!c || typeof c !== 'object' || c.sold || !ID_RX.test(String(c.id || ''))) continue;
@@ -235,15 +257,28 @@
       var ai = -1;
       for (var k = 0; k < AREAS.length; k++) if (AREAS[k][1] === c.area) { ai = k; break; }
       if (ai >= 0) byArea[ai].n++;
+      var fit = TOPIC && topicFit(c);
+      if (fit) topic.n++;
       if (c.locked || !c.name) continue;
       if (UI === 'en' && JA_RX.test(String(c.name))) continue;   // 英語の名前が返らない物は、英語の帯に使わない
       if (UI === 'zh' && KANA_RX.test(String(c.name))) continue;  // 中国語の帯は英語の答えの名前を使う。仮名の残る名前（英語の名前が返らない物）は使わない
       var row = { c: c, i: i };
       all.push(row);
       if (ai >= 0) byArea[ai].list.push(row);
+      if (fit) topic.list.push(row);
     }
-    if (!total || !all.length) return null;
-    return { total: total, all: all, byArea: byArea };
+    if (!total || !all.length || (TOPIC && !topic.list.length)) return null;   // 話題に合う案件が1件も無ければ、帯を出さない（頭の文字の案内が残る）
+    return { total: total, all: all, byArea: byArea, topic: topic };
+  }
+  // 話題に合う案件か。段は口の gs（電力の手続き）だけで決める
+  //   jcstar＝高圧・特別高圧で、保証金の支払いまで済んだ段から後ろ（契約申込みの受付は「書類がそろい、保証金の入金を確かめた時点」＝COLUMN 14 の本文）
+  //   balancing＝需給調整市場に参加済み（マーケットの入口 /catalog/stage/market と同じ分け方）
+  function topicFit(c) {
+    if (TOPIC === 'balancing') return stepKey(c) === 'market';
+    var vk = voltKey(c.voltage), g = c.gs;
+    if ((vk !== 'hv' && vk !== 'ehv') || !g || !g.steps || !(g.level >= 0)) return false;
+    for (var i = 0; i < g.steps.length; i++) if (g.steps[i] && g.steps[i].key === 'deposit') return g.level >= i;
+    return false;
   }
   // 写真のある物を先に。全国は新しく売りに出た順（firstSeen の新しい順・同じなら口の並び）、管区は口の並び（マーケットの一覧の既定の並び）のまま
   function top3(rows, newest) {
@@ -275,6 +310,9 @@
   var STYLE =
     '.ear{container:ear/inline-size;margin:22px 0 6px;padding:18px 18px 16px;background:#fff;border:1px solid #DDE3EC;border-radius:14px;box-sizing:border-box;font-family:"Noto Sans JP","Noto Sans SC","Hiragino Sans",sans-serif;color:var(--m-ink,#1F2A48)}' +
     '@media (min-width:801px){.c56top .ear{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}' +
+    '@media (min-width:801px){.ear.ear-t{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}' +
+    '.ear-t .ear-h{margin:0 0 6px}' +
+    '.ear-lead{margin:0 0 12px!important;font-size:14px;line-height:1.75;color:#4A5568}' +
     '.ear-h{margin:0 0 10px;font-size:1.15rem;font-weight:900;line-height:1.45;color:var(--m-ink,#1F2A48);letter-spacing:.01em}' +
     '.ear-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0}' +
     '.ear button.ear-c{min-height:36px;padding:4px 12px;border:1px solid #9FB3D6;border-radius:999px;background:#fff;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.3;font-family:inherit;cursor:pointer;white-space:nowrap}' +
@@ -323,6 +361,14 @@
 
   // ---- 差す所 ----
   function spot() {
+    if (PAGE === 'topic') {
+      // コラムの頭の「3行で言うと」（と、その次の追記）のすぐ下。上の1行の文字の案内（col-top）は、帯を差せた時だけ隠す（同じ案内を2つ並べない）
+      var sum = document.querySelector('.sum3');   // 頁の包み（.article-body など）は頁で違う＝要約の箱だけを見る
+      if (!sum) return null;
+      var last = sum, nx = sum.nextElementSibling;
+      if (nx && nx.matches('.scix-update')) last = nx;
+      return { parent: sum.parentNode, before: last.nextSibling, hide: document.querySelector('p.scix-entry[data-scix-entry="top"]') };
+    }
     if (PAGE === 'col') {
       var fig = document.querySelector('.c56top figure.c56fig');
       return fig && fig.parentNode ? { parent: fig.parentNode, before: fig.nextSibling } : null;
@@ -383,7 +429,19 @@
     var name = ai < 0 ? L.all : AREA_NAME[ai];
     return '<button type="button" class="ear-c" data-a="' + ai + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(name) + '<span>' + n + '</span></button>';
   }
+  function renderTopic(box, d) {
+    var tx = L.topic[TOPIC], cards = top3(d.topic.list, false), mid = '';
+    for (var k = 0; k < cards.length; k++) mid += cardHtml(cards[k]);
+    var go = tx.go ? '<a class="ear-go" target="_top" href="' + esc(MARKET + (DATA_LANG === 'en' ? '/en' : '') + '/catalog/stage/market') + '">' + esc(tx.go(d.topic.n)) + '</a>'
+      : '<a class="ear-go" target="_top" href="' + esc(hubHref(-1)) + '">' + esc(L.goAll(d.total)) + '</a>';
+    box.innerHTML = '<div class="ear-h" role="heading" aria-level="2">' + esc(tx.head(d.topic.n)) + '</div><p class="ear-lead">' + esc(tx.lead) + '</p>' +
+      '<div class="sc-grid ear-grid">' + mid + '</div>' +
+      '<div class="ear-ft">' + go + '<p class="ear-reg">' + esc(L.reg) + ' <a target="_top" href="' + esc(REG_HREF) + '">' + esc(L.regLink) + '</a></p></div>';
+    box.setAttribute('data-topic', TOPIC);
+    document.documentElement.setAttribute('data-ear', 'topic-' + TOPIC);   // 確かめ用（試験が読む）
+  }
   function render(box, d, ai) {
+    if (TOPIC) { renderTopic(box, d); return; }
     var n = ai < 0 ? d.total : d.byArea[ai].n;
     var rows = ai < 0 ? d.all : d.byArea[ai].list;
     var name = ai < 0 ? '' : AREA_NAME[ai];
@@ -432,10 +490,10 @@
       try {
         cssOnce();
         var box = document.createElement('section');
-        box.className = 'ear';
+        box.className = TOPIC ? 'ear ear-t' : 'ear';
         box.setAttribute('data-placement', WHERE);
         box.setAttribute('data-nosnippet', '');
-        var cur = initialArea();
+        var cur = TOPIC ? -1 : initialArea();
         render(box, d, cur);
         box.addEventListener('click', function (e) {
           var b = e.target && e.target.closest ? e.target.closest('button.ear-c') : null;
@@ -458,7 +516,7 @@
         if (s.hide) s.hide.style.display = 'none';   // 毎朝の頁の「ひと目で」の終わりの文字の案内は、帯を差せた時だけ隠す（主のボタンを1つに）
         var anchorOk = !!(window.CSS && window.CSS.supports && window.CSS.supports('overflow-anchor', 'auto'));
         if (above && !anchorOk) window.scrollBy(0, box.getBoundingClientRect().height);
-        follow(function (i) {
+        if (!TOPIC) follow(function (i) {
           if (i === cur) return;
           cur = i; render(box, d, cur);
         });
