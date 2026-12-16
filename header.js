@@ -1423,6 +1423,7 @@
   //      頁を読み込んだ時点では href を変えない（検索エンジンが読むリンクは今のまま）。
   //  7b. GA4: マーケットへのリンクが押されたら market_click を1回（from_path・src_mark・placement＝header/card/hero/body/end/footer・link_path。
   //      画面が差し込む置き場は strip・strip-mid（案件の帯＝7g）と area-row・area-why（市場ノートの管区の入口＝7h）。
+  //      COLUMN 56 の8頁と毎朝の頁の、稼ぎを読んだ所のすぐ下の管区ごとの売り案件の帯は earn-area（/earn-road.js＝7i・2026-12-16）。
   //      コラムの頁の HTML に焼いた売り案件への1行の入口は col-top・col-end（scripts/add_column_market_entry.py・2026-12-02）。
   //      前からの dr2_promo_click・dr2_register_click（各頁の onclick）は内訳として残し、legacy_event・legacy_target に写す＝マーケットへの送客は market_click だけで数える（足さない）。
   //  7c. 社内の閲覧の印: 一度 ?internal=1 を開いた端末は、GA4 の利用者の印 internal_user=1 を付ける（?internal=0 で外す・localStorage）。
@@ -1470,7 +1471,8 @@
     // area-row＝管区の入口の行／area-why＝管区ごとの訳の終わりの1本（7h・2026-12-01）／
     // col-top・col-end＝コラムの読み始めと本文の終わりの、話に合う売り案件の頁への1行の入口（HTML に焼いてある・scripts/add_column_market_entry.py・2026-12-02。
     // リンクには焼いた時に ?src=<頁の印>&pos=top|end が付いている＝7a は替えない）。どれも出所の印は STRIP_MARK、GA4 の placement はこの値。
-    var OWN_PLACEMENT = { 'strip': 1, 'strip-mid': 1, 'area-row': 1, 'area-why': 1, 'col-top': 1, 'col-end': 1 };
+    // earn-area＝稼ぎを読んだ所のすぐ下の、管区ごとの売り案件の帯（/earn-road.js・7i・2026-12-16）。
+    var OWN_PLACEMENT = { 'strip': 1, 'strip-mid': 1, 'area-row': 1, 'area-why': 1, 'col-top': 1, 'col-end': 1, 'earn-area': 1 };
     function ownPlacement(a) {
       var h = a && a.closest ? a.closest('[data-placement]') : null, v = h ? h.getAttribute('data-placement') : '';
       return OWN_PLACEMENT[v] === 1 ? v : '';
@@ -1514,7 +1516,7 @@
     // ---- 7b. GA4 market_click（1回の押下に1回） ----
     function placementOf(a) {
       var own = ownPlacement(a);
-      if (own) return own;                                          // 案件の帯（7g: strip・strip-mid）・管区の入口（7h: area-row・area-why）・コラムの1行の入口（col-top・col-end）
+      if (own) return own;                                          // 案件の帯（7g: strip・strip-mid）・管区の入口（7h: area-row・area-why）・コラムの1行の入口（col-top・col-end）・稼ぎの管区の帯（7i: earn-area）
       if (a.closest('[data-placement="card"]')) return 'card';
       if (a.closest('.scix-header')) return 'header';
       if (a.closest('footer, .scix-footer')) return 'footer';
@@ -1938,9 +1940,33 @@
     window.SCIX_STRIP_WANTED = stripWanted;   // 確かめ用（試験が読む・ほかからは使わない）
     window.SCIX_STRIP_KIND = stripKind;       // 同上
     window.SCIX_STRIP_KIND_EN = stripKindEn;  // 同上
+    // ---- 7i. 稼ぎを読んだ人を、その管区の売り案件と登録へ渡す帯（/earn-road.js・2026-12-16） ----
+    // 12/15 のメルマガ（COLUMN 56「2MW の蓄電所は、どこで、いくら稼げるか」）は、これまでのコラムの案内で一番多くの読者がサイトに来たのに、
+    // マーケットまで進んだ人は少なく、登録まで進んだ人はいなかった。案件への案内が頁のずっと下にしか無かった。稼ぎを読んだすぐ下に、その管区の写真つきの案件3枚・主のボタン1つ・登録の一言を出す（中身と差す所の決め方は earn-road.js の頭）。
+    //   ・COLUMN 56 の8頁（日・英・中）: 一番上の図のすぐ下
+    //   ・毎朝の頁 /research/flash（日・英。中国語の毎朝の頁は無い）: 「ひと目で」の段の終わり。この頁では、底の案件の帯（7g の strip）は出さない
+    //     （「くわしく」を閉じている間は、底の帯がこの帯のすぐ下に来て、同じ案件の帯が2つ並ぶため。「くわしく」の中の strip-mid は残す）
+    //   印: data-placement="earn-area"（7a の出所の印は頁の印＝STRIP_MARK・7b の market_click は placement=earn-area）
+    var EARN_COL_RX = /^\/column-bess-earnings(?:-[a-z]+)?$/;
+    function earnPage(p, zh) {                                                    // p＝言葉の違いを外した道（loc）。'' ＝出さない・'col'・'flash'
+      p = String(p || '').replace(/\/index$/, '');
+      if (EARN_COL_RX.test(p)) return 'col';
+      if (p === '/research/flash' && !zh) return 'flash';
+      return '';
+    }
+    window.SCIX_EARN_PAGE = earnPage;   // 確かめ用（試験が読む・ほかからは使わない）
+    var earnNow = earnPage(loc, isZh);
+    if (earnNow) {
+      window.SCIX_EARN = { lang: isEn ? 'en' : (isZh ? 'zh' : 'ja'), page: earnNow };
+      var loadEarn = function () {
+        try { var se = document.createElement('script'); se.src = '/earn-road.js'; se.async = true; document.body.appendChild(se); } catch (err) { /* 帯が無くても頁はそのまま */ }
+      };
+      if (document.readyState === 'complete') loadEarn(); else window.addEventListener('load', loadEarn);
+    }
+
     var stripNow = isJa ? stripKind(path.replace(/\/index$/, '')) : (isEn ? stripKindEn(loc.replace(/\/index$/, '') || '/') : '');   // 中国語の頁は出さない
     if (stripNow) {
-      window.SCIX_STRIP = { mark: STRIP_MARK, kind: stripNow, lang: isEn ? 'en' : 'ja' };
+      window.SCIX_STRIP = { mark: STRIP_MARK, kind: stripNow, lang: isEn ? 'en' : 'ja', noEnd: earnNow === 'flash' };   // noEnd＝底の帯を出さない（7i の帯がある毎朝の頁）
       var loadStrip = function () {
         try { var sc = document.createElement('script'); sc.src = '/market-strip.js'; sc.async = true; document.body.appendChild(sc); } catch (err) { /* 帯が無くても頁はそのまま */ }
       };
