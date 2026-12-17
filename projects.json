@@ -5,6 +5,23 @@
   "projectCount": 299,
   "projects": [
     {
+      "id": "HV-758",
+      "area": "四国",
+      "pref": "愛媛県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": 5.0,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-12-17",
+      "updatedAt": null
+    },
+    {
       "id": "HV-757",
       "area": "関西",
       "pref": "和歌山県",
@@ -2840,23 +2857,6 @@
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
-      "firstSeen": "2026-11-05",
-      "updatedAt": null
-    },
-    {
-      "id": "HV-519",
-      "area": "中部",
-      "pref": "三重県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
       "firstSeen": "2026-11-05",
       "updatedAt": null
     },
