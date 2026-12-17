@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-18",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 299,
+  "projectCount": 300,
   "projects": [
     {
       "id": "HV-761",
@@ -895,15 +895,15 @@
       "voltage": "高圧",
       "mw": 1.99,
       "mwh": 8.4,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 12,
-      "leadBasis": "unspecified",
+      "cod": "2027年度",
+      "codYm": "2027-06",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-10",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-690",
@@ -2062,6 +2062,23 @@
       "updatedAt": "2026-11-19"
     },
     {
+      "id": "HV-586",
+      "area": "東北",
+      "pref": "宮城県",
+      "voltage": "高圧",
+      "mw": 1.95,
+      "mwh": 8.1,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": true,
+      "status": "連系済",
+      "scheme": "完成渡し",
+      "firstSeen": "2026-12-18",
+      "updatedAt": null
+    },
+    {
       "id": "HV-585",
       "area": "東北",
       "pref": "新潟県",
@@ -2903,13 +2920,13 @@
       "mwh": 8.0,
       "cod": null,
       "codYm": null,
-      "leadMonths": 18,
-      "leadBasis": "unspecified",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-05",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-516",
@@ -3086,17 +3103,17 @@
       "area": "中部",
       "pref": "愛知県",
       "voltage": "高圧",
-      "mw": null,
+      "mw": 2.0,
       "mwh": null,
       "cod": "2028年度",
       "codYm": "2028-05",
-      "leadMonths": null,
-      "leadBasis": null,
+      "leadMonths": 12,
+      "leadBasis": "unspecified",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-05",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-475",
