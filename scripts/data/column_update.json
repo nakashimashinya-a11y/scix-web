@@ -48,15 +48,31 @@
   "text": "本文の充足率と約定単価は、2025年度（約定単価は上期）の数字です。2026年9月（速報値・全国。受渡日が29日までの分、オフライン枠は30日までの分）は、一次調整力（全体・オフライン枠の分を含む）の応札倍率（応札量÷募集量）が123.1%で、募集量を上回りました（6月に106.8%で100%を超えました）。平均落札価格は3.43円/ΔkW・30分でした。うちオフライン枠（一次調整力の内数）は応札倍率84.0%・平均5.79円、オフライン枠を除く分（29日までの分）は144.8%・2.84円です。二次調整力①は207.4%・2.49円、複合商品は196.3%・2.64円です。応札倍率は応札量÷募集量で、本文の充足率（落札量÷募集量）とは定義が違います。並べて比べないでください。一次調整力・二次調整力①・複合商品の上限価格は、2026年9月1日の実需給分から10.00円/ΔkW・30分です（二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なし。EPRXは「当面の間」の適用としています）。"
  },
  "column-balancing-saturation-supply.html": {
-  "label": "2026年11月時点の追記",
+  "label": "",
+  "asof": "2026-12",
   "sources": [
    {
     "date": "2026-11-29 閲覧",
     "name": "電力需給調整力取引所「取引結果」（商品区分「一次調整力」「一次オフライン」・2025年4月〜2026年8月）",
     "url": "https://www.eprx.or.jp/information/results.php"
+   },
+   {
+    "date": "2026-12-01 発行",
+    "name": "サイエンスエックス「蓄電所の市場ノート」2026年12月号 20「市場の数字」の需給調整市場の表（EPRX公表の取引結果・速報値を当社集計。募集量は30分コマあたりの平均）・06「管区ごとに値段が違った理由」・25「新しい発表・論文」",
+    "url": "https://www.scix.co.jp/research/2026-12#s20"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-12-17 閲覧",
+    "name": "電力需給調整力取引所「上限価格」の頁（掲載の資料は2026年7月30日更新の1本）",
+    "url": "https://www.eprx.or.jp/information/post.php"
    }
   ],
-  "text": "2026年11月29日の訂正：一次調整力（オフライン枠の分を含む全体）を「一次オンライン」と呼び、器の大きさでオフライン枠を重ねて足していました。一次・二次①・複合の器は約680万kWでなく約630万kW、全商品は約1,140万kWでなく約1,090万kW、オンラインの席での蓄電池の割合は約1割です。"
+  "text": "2026年11月29日の訂正：一次調整力（オフライン枠の分を含む全体）を「一次オンライン」と呼び、器の大きさでオフライン枠を重ねて足していました。一次・二次①・複合の器は約680万kWでなく約630万kW、全商品は約1,140万kWでなく約1,090万kW、オンラインの席での蓄電池の割合は約1割です。本文の数は2026年4〜8月です。2026年11月（1日〜30日・速報値・全国・当社の月報2026年12月号）では、蓄電池だけの枠（オフライン枠）の募集量500.1MWに対して、申し込みは490.9MW、落札は312.1MWでした（30分ごとの平均）。募集量のうち落札されなかった割合（本文の不足率と同じ考え方）は約38%で、8月の53%より埋まっています。管区で見ると、東京（枠89MWに申し込み136MW）・中部（78MWに121MW）・九州（62MWに78MW）は枠より多くの申し込みが出ています。関西（91MWに50MW）・中国（74MWに47MW）・北海道（18MWに6.2MW）・北陸・四国は、まだ足りていません。上限価格は、2026年12月17日に取引所（EPRX）の頁を見た時点でも、9月1日からの10.00円/ΔkW・30分（一次・二次①・複合）のままです。"
  },
  "column-balancing-saturation-volume.html": {
   "asof": "2026-12",
@@ -101,15 +117,31 @@
   "text": "2026年11月29日の訂正：この頁の表1・図3・本文で「一次オンライン」と呼んでいた数字は、取引所（EPRX）の商品区分「一次調整力」で、オフライン枠の分を含む全体でした。オフライン枠はその内数なので、「一次 合計」（3,203→1,995MW・0.62）は同じ量を二重に数えていました。正しくは、一次調整力の募集量の比は0.71（2,105→1,497MW）、うちオフライン枠0.45（1,099→498MW）、オフライン枠を除く分0.99（1,006→999MW）です。題・要点・表・図・よくある質問の数字を直しました。必要量の比0.55と複合商品の0.97は変わりません。本文の募集量は2026年4〜8月の平均です。2026年11月（1日〜30日・速報値・全国・30分コマあたりの平均）の募集量は、一次調整力（全体・オフライン枠の分を含む）1,223.5MW、うちオフライン枠500.1MW、二次調整力①1,151.1MW、二次調整力②1,094.7MW、三次調整力①3,063.8MW、三次調整力②313.4MW、複合商品3,821.7MWでした（当社の月報2026年12月号による）。本文の表1（4〜8月の平均）と並べると、オフライン枠は約500MWのまま、複合商品は3,700MWから3,821.7MW、一次調整力の全体は1,497MWから1,223.5MWです。同じ月報によると、東の3つの管区（北海道・東北・東京）では、2026年10月から、いちばん大きい発電機が止まった時に備える分（本文の「異常時分」）の計算の式が替わり、この備える分が小さくなりました。上限価格は、EPRXの2026年7月30日付の資料のとおり、一次調整力・二次調整力①・複合商品が9月1日実需給分から当面の間10.00円/ΔkW・30分です（二次調整力②・三次調整力①は7.21円、三次調整力②は上限なし）。EPRXは、一次調整力・二次調整力①・複合商品の上限価格が今後、関係する審議会等の結果を踏まえて変更される場合があると注記しています。2026年12月17日にEPRXの上限価格の頁を見た時点で、これより新しい上限価格の資料は出ていません。資源エネルギー庁の電力安定供給ワーキンググループ（第8回・2026年11月24日）の資料6では、3〜10月の複合商品と一次調整力の取引のようすが報告されました。当社の月報（2026年12月号）のまとめでは、9月に上限価格が下がった後も応札の量は大きく減らず、蓄電池の応札の平均の値段は3月の9.24円から10月の3.27円（1kW・30分あたり）に下がりました。中国エリアでは、揚水発電機を用いた随意契約の運用権貸与が、契約対象の揚水発電機の運転上の制約で中断していましたが、2026年11月10日から再開される見通しと、中国電力ネットワークが11月6日に公表しました。当社の月報（2026年12月号）の集計では、中国エリアで契約の揚水発電所でまかなえた量は、11月1日〜9日はなし、10日〜30日はふだんどおりでした。"
  },
  "column-balancing-saturation.html": {
-  "label": "2026年11月時点の追記",
+  "label": "",
+  "asof": "2026-12",
   "sources": [
    {
     "date": "2026-11-29 閲覧",
     "name": "電力需給調整力取引所「取引結果」（商品区分「一次調整力」「一次オフライン」・2025年4月〜2026年8月）",
     "url": "https://www.eprx.or.jp/information/results.php"
+   },
+   {
+    "date": "2026-12-01 発行",
+    "name": "サイエンスエックス「蓄電所の市場ノート」2026年12月号 20「市場の数字」の需給調整市場の表（EPRX公表の取引結果・速報値を当社集計。募集量は30分コマあたりの平均）・06「管区ごとに値段が違った理由」・25「新しい発表・論文」",
+    "url": "https://www.scix.co.jp/research/2026-12#s20"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-12-17 閲覧",
+    "name": "電力需給調整力取引所「上限価格」の頁（掲載の資料は2026年7月30日更新の1本）",
+    "url": "https://www.eprx.or.jp/information/post.php"
    }
   ],
-  "text": "2026年11月29日の訂正：「5つの数字」の1と2、図1で、取引所の商品区分「一次調整力」（オフライン枠の分を含む全体）を「一次オンライン」と呼び、オフライン枠と足していました。一次調整力の募集量の比は0.62でなく0.71（オフライン枠を除く分は0.99）、オンラインの席での蓄電池の割合は23%でなく約1割（一次調整力のオフライン枠を除く分・2026年4〜8月で10%）、一次・二次①・複合を合わせた器は680万kWでなく約630万kWです。数字を直しました。"
+  "text": "2026年11月29日の訂正：「5つの数字」の1と2、図1で、取引所の商品区分「一次調整力」（オフライン枠の分を含む全体）を「一次オンライン」と呼び、オフライン枠と足していました。一次調整力の募集量の比は0.62でなく0.71（オフライン枠を除く分は0.99）、オンラインの席での蓄電池の割合は23%でなく約1割（一次調整力のオフライン枠を除く分・2026年4〜8月で10%）、一次・二次①・複合を合わせた器は680万kWでなく約630万kWです。数字を直しました。本文の数は2026年4〜8月です。2026年11月（1日〜30日・速報値・全国・当社の月報2026年12月号）では、蓄電池だけの枠（オフライン枠）の募集量500.1MWに対して、申し込みは490.9MW、落札は312.1MWでした（30分ごとの平均）。募集量のうち落札されなかった割合（本文の不足率と同じ考え方）は約38%で、8月の53%より埋まっています。管区で見ると、東京（枠89MWに申し込み136MW）・中部（78MWに121MW）・九州（62MWに78MW）は枠より多くの申し込みが出ています。関西（91MWに50MW）・中国（74MWに47MW）・北海道（18MWに6.2MW）・北陸・四国は、まだ足りていません。2026年11月（速報値）の枠の値段（買われた申し込みの平均）は、全国で2.80円/kW・30分でした。申し込みが枠より多い東京は1.13円・中部は1.91円・九州は1.88円と安く、足りない関西は6.84円・北陸は6.65円・北海道は5.48円と高めでした。上限価格は、2026年12月17日に取引所（EPRX）の頁を見た時点でも、9月1日からの10.00円/ΔkW・30分（一次・二次①・複合）のままです。"
  },
  "column-bess-insurance.html": {
   "label": "",
@@ -610,15 +642,31 @@
   "text": "The fulfillment rates and unit prices in this article are FY2025 figures (unit prices: first half of FY2025). In September 2026 (preliminary values, national; deliveries through September 29, and through September 30 for the offline category), the bid ratio (bid volume / solicited volume) for Primary Reserve (whole product, including the offline category) was 123.1%, above the solicited volume (it went above 100% in June, at 106.8%), and the average awarded price was 3.43 yen/delta-kW per 30 min. Of this, the offline category (part of Primary Reserve) was 84.0% at an average of 5.79 yen, and Primary Reserve excluding the offline category (deliveries through September 29) was 144.8% at 2.84 yen. Secondary Reserve 1 was 207.4% at 2.49 yen, and the Composite product was 196.3% at 2.64 yen. The bid ratio is bids divided by solicited volume, so it is defined differently from the fulfillment rate in this article (awarded volume divided by solicited volume); please do not compare the two directly. From delivery on September 1, 2026, the price cap for Primary, Secondary 1 and the Composite product is 10.00 yen/delta-kW per 30 min (Secondary 2 and Tertiary 1 stay at 7.21 yen; Tertiary 2 has no cap). EPRX applies this cap for the time being."
  },
  "en/column-balancing-saturation-supply.html": {
-  "label": "Update as of November 2026",
+  "label": "",
+  "asof": "2026-12",
   "sources": [
    {
     "date": "viewed 2026-11-29",
     "name": "Electric Power Reserve eXchange (EPRX), \"Trading results\" (product categories \"Primary Reserve\" and \"Primary Offline\", April 2025–August 2026; Japanese title: 取引結果)",
     "url": "https://www.eprx.or.jp/information/results.php"
+   },
+   {
+    "date": "issued 2026-12-01",
+    "name": "ScienceX, Battery Storage Market Notes, December 2026 issue, section 20 'Market figures', balancing market table (our totals from EPRX preliminary trading results; procurement volume as the average per 30-minute slot), section 06 'Why prices differed by grid area' and section 25 'New publications and papers'",
+    "url": "https://www.scix.co.jp/en/research/2026-12#s20"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "EPRX, 需給調整市場のΔkW上限価格について (ΔkW price caps in the balancing market)",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "viewed 2026-12-17",
+    "name": "EPRX, price cap page (上限価格)",
+    "url": "https://www.eprx.or.jp/information/post.php"
    }
   ],
-  "text": "Correction, 29 November 2026: this page called Primary Reserve (the whole product, including the offline category) “primary online” and added the offline category on top of it when sizing the vessel. The vessel for primary, secondary ① and combined is about 630 × 10,000 kW, not about 680 × 10,000 kW; all products come to about 1,090 × 10,000 kW, not about 1,140 × 10,000 kW; and the battery share of the online seats is about 10%."
+  "text": "Correction, 29 November 2026: this page called Primary Reserve (the whole product, including the offline category) “primary online” and added the offline category on top of it when sizing the vessel. The vessel for primary, secondary ① and combined is about 630 × 10,000 kW, not about 680 × 10,000 kW; all products come to about 1,090 × 10,000 kW, not about 1,140 × 10,000 kW; and the battery share of the online seats is about 10%. The figures in the text are for April–August 2026. In November 2026 (1–30, preliminary, nationwide, from our December 2026 Market Notes), the battery-only slot (offline category) procured 500.1MW against 490.9MW of bids, and 312.1MW was awarded (averages per 30-minute slot). The share of the procurement volume left unawarded (the same idea as the shortfall rate in the text) was about 38%, so the slot has filled further from 53% in August. By grid area, Tokyo (89MW slot, 136MW of bids), Chubu (78MW, 121MW) and Kyushu (62MW, 78MW) drew more bids than the slot size, while Kansai (91MW, 50MW), Chugoku (74MW, 47MW), Hokkaido (18MW, 6.2MW), Hokuriku and Shikoku still fell short. The price cap was still 10.00 yen/ΔkW per 30 min (primary, secondary 1 and composite, from September 1) when we checked EPRX's page on December 17, 2026."
  },
  "en/column-balancing-saturation-volume.html": {
   "asof": "2026-12",
@@ -658,15 +706,31 @@
   "text": "Correction of 29 November 2026: In Table 1, Figure 3 and the body of this page, the figures we called \"primary online\" were the EPRX product category \"Primary Reserve\", which is the whole including the offline category. The offline category is part of it, so \"Primary, total\" (3,203 → 1,995 MW, 0.62) counted the same volume twice. The correct figures are: Primary Reserve procurement volume ratio 0.71 (2,105 → 1,497 MW), of which the offline category 0.45 (1,099 → 498 MW), and Primary Reserve excluding the offline category 0.99 (1,006 → 999 MW). We corrected the figures in the title, summary, table, figures and FAQ. The required-volume ratio of 0.55 and the combined product's 0.97 are unchanged. Procurement volumes in the body are April–August 2026 averages. In November 2026 (1st–30th, preliminary, nationwide, average per 30-minute slot), procurement volume was 1,223.5 MW for Primary Reserve (whole, including the offline category), of which 500.1 MW for the offline category, 1,151.1 MW for secondary ①, 1,094.7 MW for secondary ②, 3,063.8 MW for tertiary ①, 313.4 MW for tertiary ② and 3,821.7 MW for the combined product (from our December 2026 market note). Set beside Table 1 in the body (April–August averages), the offline category is still about 500 MW, the combined product went from 3,700 MW to 3,821.7 MW, and Primary Reserve as a whole from 1,497 MW to 1,223.5 MW. The same market note reports that in the three eastern areas (Hokkaido, Tohoku, Tokyo) the formula for the part that covers the loss of the largest generating unit (the contingency portion in the body) changed in October 2026, which made that part smaller. Under EPRX's document of 30 July 2026, the cap for primary, secondary ① and the combined product is ¥10.00/ΔkW·30min from the 1 September delivery day, for the time being (¥7.21 for secondary ② and tertiary ①; no cap for tertiary ②). EPRX notes that the cap for primary, secondary ① and the combined product may change following the results of related council deliberations. When we checked EPRX's price-cap page on 17 December 2026, no newer cap document had been posted. Document 6 of the 8th meeting of ANRE's Power Stable Supply Working Group (24 November 2026) reported on trading in the combined product and Primary Reserve from March to October. As summarized in our December 2026 market note, bid volume did not fall much after the cap was lowered in September, and the average price of battery bids fell from ¥9.24 in March to ¥3.27 in October (per kW per 30 minutes). In the Chugoku area, the lease of operating rights under the bilateral pumped storage contract had been suspended because of an operating restriction on the contracted pumped storage unit; Chugoku Electric Power Transmission & Distribution announced on 6 November that it expects the lease to resume on 10 November 2026. In our December 2026 market note, the volume covered by the contracted pumped storage plant in the Chugoku area was none on 1–9 November and as usual on 10–30 November."
  },
  "en/column-balancing-saturation.html": {
-  "label": "Update as of November 2026",
+  "label": "",
+  "asof": "2026-12",
   "sources": [
    {
     "date": "viewed 2026-11-29",
     "name": "Electric Power Reserve eXchange (EPRX), \"Trading results\" (product categories \"Primary Reserve\" and \"Primary Offline\", April 2025–August 2026; Japanese title: 取引結果)",
     "url": "https://www.eprx.or.jp/information/results.php"
+   },
+   {
+    "date": "issued 2026-12-01",
+    "name": "ScienceX, Battery Storage Market Notes, December 2026 issue, section 20 'Market figures', balancing market table (our totals from EPRX preliminary trading results; procurement volume as the average per 30-minute slot), section 06 'Why prices differed by grid area' and section 25 'New publications and papers'",
+    "url": "https://www.scix.co.jp/en/research/2026-12#s20"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "EPRX, 需給調整市場のΔkW上限価格について (ΔkW price caps in the balancing market)",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "viewed 2026-12-17",
+    "name": "EPRX, price cap page (上限価格)",
+    "url": "https://www.eprx.or.jp/information/post.php"
    }
   ],
-  "text": "Correction of 29 November 2026: In items 1 and 2 of the \"five numbers\" and in Figure 1, we called the EPRX product category \"Primary Reserve\" (the whole, including the offline category) \"primary online\" and added it to the offline category. The Primary Reserve procurement volume ratio is 0.71, not 0.62 (0.99 excluding the offline category); batteries' share in the online seats is about a tenth (10% of Primary Reserve excluding the offline category, April–August 2026), not 23%; and the vessel formed by primary, secondary ① and the combined product together is about 630 × 10,000 kW, not 680 × 10,000 kW. We corrected the numbers."
+  "text": "Correction of 29 November 2026: In items 1 and 2 of the \"five numbers\" and in Figure 1, we called the EPRX product category \"Primary Reserve\" (the whole, including the offline category) \"primary online\" and added it to the offline category. The Primary Reserve procurement volume ratio is 0.71, not 0.62 (0.99 excluding the offline category); batteries' share in the online seats is about a tenth (10% of Primary Reserve excluding the offline category, April–August 2026), not 23%; and the vessel formed by primary, secondary ① and the combined product together is about 630 × 10,000 kW, not 680 × 10,000 kW. We corrected the numbers. The figures in the text are for April–August 2026. In November 2026 (1–30, preliminary, nationwide, from our December 2026 Market Notes), the battery-only slot (offline category) procured 500.1MW against 490.9MW of bids, and 312.1MW was awarded (averages per 30-minute slot). The share of the procurement volume left unawarded (the same idea as the shortfall rate in the text) was about 38%, so the slot has filled further from 53% in August. By grid area, Tokyo (89MW slot, 136MW of bids), Chubu (78MW, 121MW) and Kyushu (62MW, 78MW) drew more bids than the slot size, while Kansai (91MW, 50MW), Chugoku (74MW, 47MW), Hokkaido (18MW, 6.2MW), Hokuriku and Shikoku still fell short. In November 2026 (preliminary), the slot's price (average of awarded bids) was 2.80 yen/kW per 30 min nationwide. Where bids exceeded the slot it was low — Tokyo 1.13 yen, Chubu 1.91 yen, Kyushu 1.88 yen — and where bids fell short it was higher — Kansai 6.84 yen, Hokuriku 6.65 yen, Hokkaido 5.48 yen. The price cap was still 10.00 yen/ΔkW per 30 min (primary, secondary 1 and composite, from September 1) when we checked EPRX's page on December 17, 2026."
  },
  "en/column-bess-insurance.html": {
   "label": "",
@@ -1145,15 +1209,31 @@
   "text": "本文的充足率与中标单价为 2025 年度数据（中标单价为上半年）。2026 年 9 月（速报值・全国；实际供需日截至 29 日，离线类别截至 30 日），一次调频（整体，含离线类别的部分）的应标倍率（应标量÷招标量）为 123.1%，超过招标量（6 月为 106.8%，超过 100%），平均中标价格为 3.43 日元/ΔkW·30分。其中离线类别（一次调频的内数）应标倍率 84.0%、平均 5.79 日元，离线类别以外的部分（截至 29 日）为 144.8%、2.84 日元。二次调频① 为 207.4%、2.49 日元，复合商品为 196.3%、2.64 日元。应标倍率是应标量÷招标量，与本文的充足率（中标量÷招标量）定义不同，请勿直接并列比较。一次、二次①、复合商品的上限价格，自 2026 年 9 月 1 日实际供需日起为 10.00 日元/ΔkW·30分（二次②、三次① 维持 7.21 日元，三次② 无上限；EPRX 的适用期间标注为“当面の間”（日文原文））。"
  },
  "zh-column-balancing-saturation-supply.html": {
-  "label": "2026年11月补记",
+  "label": "",
+  "asof": "2026-12",
   "sources": [
    {
     "date": "2026-11-29 查看",
     "name": "电力需给调整力交易所（EPRX）「取引結果」（商品区分「一次調整力」「一次オフライン」・2025年4月〜2026年8月）",
     "url": "https://www.eprx.or.jp/information/results.php"
+   },
+   {
+    "date": "2026-12-01 发行",
+    "name": "ScienceX《蓄電所の市場ノート》2026年12月号 20「市場の数字」需給調整市場表（EPRX公布的交易结果・速报值，本公司汇总；募集量为每30分钟时段的平均）・06「管区ごとに値段が違った理由」・25「新しい発表・論文」",
+    "url": "https://www.scix.co.jp/research/2026-12#s20"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "电力需给调整力交易所（EPRX）「需給調整市場のΔkW上限価格について」",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-12-17 查看",
+    "name": "EPRX「上限価格」页面",
+    "url": "https://www.eprx.or.jp/information/post.php"
    }
   ],
-  "text": "2026年11月29日的订正：把一次调频（包含离线类别部分在内的整体）称作“一次在线”，并在容器的大小中把离线类别重复相加了。一次、二次①与复合的容器不是约680万kW而是约630万kW，全部商品不是约1,140万kW而是约1,090万kW，在线座位上储能的占比约为一成。"
+  "text": "2026年11月29日的订正：把一次调频（包含离线类别部分在内的整体）称作“一次在线”，并在容器的大小中把离线类别重复相加了。一次、二次①与复合的容器不是约680万kW而是约630万kW，全部商品不是约1,140万kW而是约1,090万kW，在线座位上储能的占比约为一成。本文的数字为 2026 年 4〜8 月。2026 年 11 月（1〜30 日、速报值、全国，据本公司市场笔记 2026 年 12 月号），储能专用类别（离线类别）的募集量为 500.1MW，投标 490.9MW，中标 312.1MW（每 30 分钟的平均）。募集量中未中标的比例（与本文不足率相同的思路）约为 38%，比 8 月的 53% 进一步填满。分区来看，东京（类别 89MW、投标 136MW）、中部（78MW、121MW）、九州（62MW、78MW）的投标多于类别规模；关西（91MW、50MW）、中国（74MW、47MW）、北海道（18MW、6.2MW）、北陆、四国仍然不足。截至 2026 年 12 月 17 日查看交易所（EPRX）页面时，上限价格仍为 9 月 1 日起的 10.00 日元/ΔkW·30分（一次、二次①、复合）。"
  },
  "zh-column-balancing-saturation-volume.html": {
   "asof": "2026-12",
@@ -1193,15 +1273,31 @@
   "text": "2026年11月29日的订正：本页的表1、图3与正文中称作“一次在线”的数字，其实是交易所（EPRX）的商品类别“一次调频”，是包含离线类别部分在内的整体。离线类别是它的内数，因此“一次 合计”（3,203→1,995MW・0.62）把同一个量重复计算了两次。正确的是：一次调频的募集量之比为0.71（2,105→1,497MW），其中离线类别0.45（1,099→498MW），离线类别以外的部分0.99（1,006→999MW）。标题、要点、表、图与常见问题中的数字已改正。必要量之比0.55与复合商品的0.97不变。正文的募集量是2026年4〜8月的平均。2026年11月（1日〜30日・速报值・全国・每30分钟时段的平均）的募集量为：一次调频（整体，含离线类别的部分）1,223.5MW、其中离线类别500.1MW、二次①1,151.1MW、二次②1,094.7MW、三次①3,063.8MW、三次②313.4MW、复合商品3,821.7MW（出自本公司的日文月报2026年12月号）。与正文的表1（4〜8月的平均）对照，离线类别仍约为500MW，复合商品由3,700MW变为3,821.7MW，一次调频整体由1,497MW变为1,223.5MW。同一期月报写到，东部3个分区（北海道、东北、东京）自2026年10月起，为最大发电机组停机做准备的那一部分（正文的“异常时部分”）的计算公式有变，这一部分变小了。上限价格按EPRX 2026年7月30日的资料，一次、二次①与复合商品自9月1日实需给分起暂时为10.00日元/ΔkW·30分钟（二次②、三次①为7.21日元，三次②无上限）。EPRX注明，一次、二次①与复合商品的上限价格今后可能依据相关审议会等的结果变更。2026年12月17日查看EPRX的上限价格页面时，没有比这更新的上限价格资料。日本资源能源厅的电力稳定供给WG（第8次・2026年11月24日）的资料6，报告了3〜10月复合商品与一次调频的交易情况。据本公司月报（2026年12月号）的归纳，9月上限价格下调后，投标量没有大幅减少，蓄电池投标的平均价格由3月的9.24日元降至10月的3.27日元（每1kW・30分钟）。在中国分区，使用抽蓄机组的随意合同的运行权出借，曾因签约的抽蓄机组运行受限而中断；中国电力Network于11月6日公布，预计自2026年11月10日起恢复。据本公司月报（2026年12月号）的汇总，中国分区由签约的抽蓄电站承担的量，11月1日〜9日为无，10日〜30日与平时相同。"
  },
  "zh-column-balancing-saturation.html": {
-  "label": "2026年11月补记",
+  "label": "",
+  "asof": "2026-12",
   "sources": [
    {
     "date": "2026-11-29 查看",
     "name": "电力需给调整力交易所（EPRX）「取引結果」（商品区分「一次調整力」「一次オフライン」・2025年4月〜2026年8月）",
     "url": "https://www.eprx.or.jp/information/results.php"
+   },
+   {
+    "date": "2026-12-01 发行",
+    "name": "ScienceX《蓄電所の市場ノート》2026年12月号 20「市場の数字」需給調整市場表（EPRX公布的交易结果・速报值，本公司汇总；募集量为每30分钟时段的平均）・06「管区ごとに値段が違った理由」・25「新しい発表・論文」",
+    "url": "https://www.scix.co.jp/research/2026-12#s20"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "电力需给调整力交易所（EPRX）「需給調整市場のΔkW上限価格について」",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-12-17 查看",
+    "name": "EPRX「上限価格」页面",
+    "url": "https://www.eprx.or.jp/information/post.php"
    }
   ],
-  "text": "2026年11月29日的订正：在“5个数字”的1与2、以及图1中，把交易所的商品类别“一次调频”（包含离线类别部分在内的整体）称作“一次在线”，并与离线类别相加了。一次调频的募集量之比不是0.62而是0.71（离线类别以外的部分为0.99），在线座位上储能的占比不是23%而是约一成（一次调频中除离线类别以外的部分，2026年4〜8月为10%），一次、二次①与复合合起来的容器不是680万kW而是约630万kW。数字已改正。"
+  "text": "2026年11月29日的订正：在“5个数字”的1与2、以及图1中，把交易所的商品类别“一次调频”（包含离线类别部分在内的整体）称作“一次在线”，并与离线类别相加了。一次调频的募集量之比不是0.62而是0.71（离线类别以外的部分为0.99），在线座位上储能的占比不是23%而是约一成（一次调频中除离线类别以外的部分，2026年4〜8月为10%），一次、二次①与复合合起来的容器不是680万kW而是约630万kW。数字已改正。本文的数字为 2026 年 4〜8 月。2026 年 11 月（1〜30 日、速报值、全国，据本公司市场笔记 2026 年 12 月号），储能专用类别（离线类别）的募集量为 500.1MW，投标 490.9MW，中标 312.1MW（每 30 分钟的平均）。募集量中未中标的比例（与本文不足率相同的思路）约为 38%，比 8 月的 53% 进一步填满。分区来看，东京（类别 89MW、投标 136MW）、中部（78MW、121MW）、九州（62MW、78MW）的投标多于类别规模；关西（91MW、50MW）、中国（74MW、47MW）、北海道（18MW、6.2MW）、北陆、四国仍然不足。2026 年 11 月（速报值）的类别价格（中标申报的平均）全国为 2.80 日元/kW·30分。投标多于类别规模的东京 1.13 日元、中部 1.91 日元、九州 1.88 日元较低；投标不足的关西 6.84 日元、北陆 6.65 日元、北海道 5.48 日元偏高。截至 2026 年 12 月 17 日查看交易所（EPRX）页面时，上限价格仍为 9 月 1 日起的 10.00 日元/ΔkW·30分（一次、二次①、复合）。"
  },
  "zh-column-bess-insurance.html": {
   "label": "",
@@ -1767,5 +1863,842 @@
    }
   ],
   "text": "以下是本文「接入系统研究申请为 1 亿 7,200 万kW（2025 年 12 月底）」之后的情况。据日本资源能源厅 2026 年 10 月 6 日的资料（第13次次世代电力系统工作小组 资料2），截至 2026 年 6 月底，已受理的接入系统研究约 21,100 万kW，已受理的合同申请约 4,100 万kW，已并网 128 万kW（高压以上的统计）。国家文件中「需要量」的数字，仍如本文所述，为 2026 年 3 月的展望（2040 年度 280 万〜1,000 万kW）。"
+ },
+ "column-balancing-saturation-floor.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-12-01 発行",
+    "name": "サイエンスエックス「蓄電所の市場ノート」2026年12月号 20「市場の数字」の需給調整市場の表（EPRX公表の取引結果・速報値を当社集計。募集量は30分コマあたりの平均）・06「管区ごとに値段が違った理由」・25「新しい発表・論文」",
+    "url": "https://www.scix.co.jp/research/2026-12#s20"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-12-17 閲覧",
+    "name": "電力需給調整力取引所「上限価格」の頁（掲載の資料は2026年7月30日更新の1本）",
+    "url": "https://www.eprx.or.jp/information/post.php"
+   }
+  ],
+  "text": "本文の数は2026年4〜8月です。2026年11月（速報値）の枠の値段（買われた申し込みの平均）は、全国で2.80円/kW・30分でした。申し込みが枠より多い東京は1.13円・中部は1.91円・九州は1.88円と安く、足りない関西は6.84円・北陸は6.65円・北海道は5.48円と高めでした。上限価格は、2026年12月17日に取引所（EPRX）の頁を見た時点でも、9月1日からの10.00円/ΔkW・30分（一次・二次①・複合）のままです。"
+ },
+ "en/column-balancing-saturation-floor.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "issued 2026-12-01",
+    "name": "ScienceX, Battery Storage Market Notes, December 2026 issue, section 20 'Market figures', balancing market table (our totals from EPRX preliminary trading results; procurement volume as the average per 30-minute slot), section 06 'Why prices differed by grid area' and section 25 'New publications and papers'",
+    "url": "https://www.scix.co.jp/en/research/2026-12#s20"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "EPRX, 需給調整市場のΔkW上限価格について (ΔkW price caps in the balancing market)",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "viewed 2026-12-17",
+    "name": "EPRX, price cap page (上限価格)",
+    "url": "https://www.eprx.or.jp/information/post.php"
+   }
+  ],
+  "text": "The figures in the text are for April–August 2026. In November 2026 (preliminary), the slot's price (average of awarded bids) was 2.80 yen/kW per 30 min nationwide. Where bids exceeded the slot it was low — Tokyo 1.13 yen, Chubu 1.91 yen, Kyushu 1.88 yen — and where bids fell short it was higher — Kansai 6.84 yen, Hokuriku 6.65 yen, Hokkaido 5.48 yen. The price cap was still 10.00 yen/ΔkW per 30 min (primary, secondary 1 and composite, from September 1) when we checked EPRX's page on December 17, 2026."
+ },
+ "zh-column-balancing-saturation-floor.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-12-01 发行",
+    "name": "ScienceX《蓄電所の市場ノート》2026年12月号 20「市場の数字」需給調整市場表（EPRX公布的交易结果・速报值，本公司汇总；募集量为每30分钟时段的平均）・06「管区ごとに値段が違った理由」・25「新しい発表・論文」",
+    "url": "https://www.scix.co.jp/research/2026-12#s20"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "电力需给调整力交易所（EPRX）「需給調整市場のΔkW上限価格について」",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-12-17 查看",
+    "name": "EPRX「上限価格」页面",
+    "url": "https://www.eprx.or.jp/information/post.php"
+   }
+  ],
+  "text": "本文的数字为 2026 年 4〜8 月。2026 年 11 月（速报值）的类别价格（中标申报的平均）全国为 2.80 日元/kW·30分。投标多于类别规模的东京 1.13 日元、中部 1.91 日元、九州 1.88 日元较低；投标不足的关西 6.84 日元、北陆 6.65 日元、北海道 5.48 日元偏高。截至 2026 年 12 月 17 日查看交易所（EPRX）页面时，上限价格仍为 9 月 1 日起的 10.00 日元/ΔkW·30分（一次、二次①、复合）。"
+ },
+ "column-aggregators-pricing.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-12-10",
+    "name": "電力需給調整力取引所（EPRX）「2026年度上期の取引実績について」（2026年12月10日）",
+    "url": "https://www.eprx.or.jp/information/summary_2026.pdf"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」（2026年07月30日）",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-12-17 閲覧",
+    "name": "電力需給調整力取引所「上限価格」の頁（掲載の資料は2026年7月30日更新の1本）",
+    "url": "https://www.eprx.or.jp/information/post.php"
+   }
+  ],
+  "text": "本文の「蓄電池が売れた値段の月平均は8.82〜13.52円（2025年度・一次調整力）」の、そのあとです。EPRXが2026年12月10日に公表した2026年度上期（4〜9月）の取引のまとめでは、一次調整力で蓄電池が売れた値段の月平均は、4月9.02円、5月9.83円、6月9.52円、7月8.50円、8月8.08円、9月5.16円でした（円/ΔkW・30分）。EPRXは、9月から平均が下がったのは上限価格の見直しの影響だと書いています。上限は2026年9月1日から10円で、7月30日の公表のあと、12月17日に確かめた時点で更新はありません。この数字は一次調整力の全体で蓄電池が落札した分の平均で、本文の図6（一次調整力のオフライン枠）とは集計の範囲が違います。"
+ },
+ "en/column-aggregators-pricing.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-12-10",
+    "name": "EPRX, \"On the Trading Results for the First Half of FY2026\" (December 10, 2026; Japanese title: 2026年度上期の取引実績について)",
+    "url": "https://www.eprx.or.jp/information/summary_2026.pdf"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "EPRX, \"On the ΔkW Price Caps of the Balancing Market\" (July 30, 2026; Japanese title: 需給調整市場のΔkW上限価格について)",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "viewed 2026-12-17",
+    "name": "EPRX, \"Price caps\" page (the one document listed was updated on July 30, 2026; Japanese title: 上限価格)",
+    "url": "https://www.eprx.or.jp/information/post.php"
+   }
+  ],
+  "text": "This follows the main text's line, \"the monthly average price at which batteries sold was 8.82–13.52 yen (FY2025, primary reserve).\" In the FY2026 first-half trading results that EPRX published on December 10, 2026, the monthly average price at which batteries sold in primary reserve was 9.02 yen in April, 9.83 yen in May, 9.52 yen in June, 8.50 yen in July, 8.08 yen in August and 5.16 yen in September (yen/ΔkW per 30 min). EPRX writes that the drop in the average from September was due to the revision of the price cap. The cap has been 10 yen since September 1, 2026; when we checked on December 17, there had been no update since the July 30 announcement. These figures are the average for all battery awards in primary reserve, a wider scope than Figure 6 in the text (the offline category of primary reserve)."
+ },
+ "zh-column-aggregators-pricing.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-12-10",
+    "name": "电力供需调整力交易所（EPRX）「2026年度上期の取引実績について」（2026年12月10日）",
+    "url": "https://www.eprx.or.jp/information/summary_2026.pdf"
+   },
+   {
+    "date": "2026-07-30",
+    "name": "电力供需调整力交易所（EPRX）「需給調整市場のΔkW上限価格について」（2026年7月30日）",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-12-17 查阅",
+    "name": "电力供需调整力交易所（EPRX）「上限価格」页面（所载资料为 2026 年 7 月 30 日更新的 1 份）",
+    "url": "https://www.eprx.or.jp/information/post.php"
+   }
+  ],
+  "text": "这里接着正文中的一句：“电池的售出价格，月平均为 8.82〜13.52 日元（2025 年度・一次调频）”。电力供需调整力交易所（EPRX）于 2026 年 12 月 10 日公布的 2026 年度上半年交易结果显示，一次调频中电池的售出价格，月平均为：4 月 9.02 日元、5 月 9.83 日元、6 月 9.52 日元、7 月 8.50 日元、8 月 8.08 日元、9 月 5.16 日元（日元/ΔkW·30分）。EPRX 写道，9 月起平均价格下降，是上限价格调整的影响。上限自 2026 年 9 月 1 日起为 10 日元；我们在 12 月 17 日查看时，7 月 30 日公布之后没有更新。该数字是一次调频整体中储能中标部分的平均，与本文图6（一次调频的离线类别）的统计范围不同。"
+ },
+ "column-auction.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-01-20",
+    "name": "電力広域的運営推進機関「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10",
+    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
+   },
+   {
+    "date": "2026-05-13",
+    "name": "電力広域的運営推進機関「長期脱炭素電源オークション約定結果（応札年度：2025年度）」",
+    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
+   },
+   {
+    "date": "2026-10-09",
+    "name": "電力広域的運営推進機関「長期脱炭素電源オークション（応札年度：2026年度）」の参加登録・応札等のスケジュール",
+    "url": "https://www.occto.or.jp/news/013615.html"
+   }
+  ],
+  "text": "本文の約定価格の表は、第5回（2028年度分）までです。その後、第6回（2029年度分）の約定結果が2026年1月20日に公表されました。エリアプライスは、北海道14,972円/kW、東北・東京15,111円/kW、中部・北陸・関西・中国・四国12,388円/kW、九州15,112円/kWで、約定総額は経過措置を踏まえて2兆2,094億円でした。LDAの蓄電池の落札率（落札量÷応札量）は、本文の第1回約24%・第2回約20%のあと、第3回（2026年5月13日公表）で約46%でした。次の第7回（2030年度分）の約定結果は、当社が12月17日に調べた範囲では、まだ見つけていません。"
+ },
+ "en/column-auction.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-01-20",
+    "name": "OCCTO (Organization for Cross-regional Coordination of Transmission Operators, Japan), \"Capacity Market Main Auction Results (Delivery Year: FY2029)\", pp. 9–10 (January 20, 2026; Japanese title: 容量市場メインオークション約定結果（対象実需給年度：2029年度）)",
+    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
+   },
+   {
+    "date": "2026-05-13",
+    "name": "OCCTO, \"Long-Term Decarbonization Power Source Auction Results (Bid Year: FY2025)\" (May 13, 2026; Japanese title: 長期脱炭素電源オークション約定結果（応札年度：2025年度）)",
+    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
+   },
+   {
+    "date": "2026-10-09",
+    "name": "OCCTO, \"Long-Term Decarbonization Power Source Auction (Bid Year: FY2026): Schedule for Participant Registration, Bidding, etc.\" (October 9, 2026; Japanese title: 長期脱炭素電源オークション（応札年度：2026年度）の参加登録・応札等のスケジュール)",
+    "url": "https://www.occto.or.jp/news/013615.html"
+   }
+  ],
+  "text": "The contract-price table in the main text goes up to the 5th auction (FY2028 delivery). Since then, the results of the 6th auction (FY2029 delivery) were published on January 20, 2026. The area prices were 14,972 yen/kW in Hokkaido, 15,111 yen/kW in Tohoku and Tokyo, 12,388 yen/kW in Chubu, Hokuriku, Kansai, Chugoku and Shikoku, and 15,112 yen/kW in Kyushu, and the total contract value, taking the transitional measures into account, was 2,209.4 billion yen. In the LDA (long-term decarbonization power source auction), the battery winning rate (awarded ÷ bid capacity) rose from about 24% in the 1st round and about 20% in the 2nd round, as in the text, to about 46% in the 3rd round (published May 13, 2026). As far as we could find on December 17, results of the next, 7th auction (FY2030 delivery) had not yet been published."
+ },
+ "zh-column-auction.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-01-20",
+    "name": "电力广域的运营推进机关（OCCTO）「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10（2026年1月20日）",
+    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
+   },
+   {
+    "date": "2026-05-13",
+    "name": "电力广域的运营推进机关（OCCTO）「長期脱炭素電源オークション約定結果（応札年度：2025年度）」（2026年5月13日）",
+    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
+   },
+   {
+    "date": "2026-10-09",
+    "name": "电力广域的运营推进机关（OCCTO）「長期脱炭素電源オークション（応札年度：2026年度）」の参加登録・応札等のスケジュール（2026年10月9日）",
+    "url": "https://www.occto.or.jp/news/013615.html"
+   }
+  ],
+  "text": "正文中的中标价格表只到第 5 次（2028 年度分）。其后，第 6 次（2029 年度分）的中标结果已于 2026 年 1 月 20 日公布。分区价格为：北海道 14,972 日元/kW，东北、东京 15,111 日元/kW，中部、北陆、关西、中国、四国 12,388 日元/kW，九州 15,112 日元/kW；考虑过渡措施后，中标总额为 2 兆 2,094 亿日元。在 LDA（长期脱碳电源拍卖）中，电池的中标率（中标量÷投标量）在本文所述第 1 次约 24%、第 2 次约 20% 之后，第 3 次（2026 年 5 月 13 日公布）约为 46%。下一次的第 7 次（2030 年度分）中标结果，截至本公司 12 月 17 日查找的范围，尚未见到。"
+ },
+ "column-biz.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-07-30",
+    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」（2026年07月30日）",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-01-20",
+    "name": "電力広域的運営推進機関「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10",
+    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
+   },
+   {
+    "date": "2026-10-06",
+    "name": "資源エネルギー庁「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   },
+   {
+    "date": "2026-05-13",
+    "name": "電力広域的運営推進機関「長期脱炭素電源オークション約定結果（応札年度：2025年度）」",
+    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
+   }
+  ],
+  "text": "本文は、2026年3月の上限の引下げ（19.51円→15円）と、容量市場の第5回（2028年度分）のときの数字です。その後、一次調整力・二次調整力①・複合商品の上限は、2026年9月1日の実需給分から10.00円/ΔkW・30分になりました（二次調整力②・三次調整力①は7.21円のまま）。容量市場は2029年度分の約定結果が2026年1月20日に公表され、東北・東京のエリアプライスは15,111円/kWでした（本文の14,812円/kWは2028年度分です）。接続検討の受付は、2026年6月末で約21,100万kW（本文の143GWは2025年6月末）で、LDAの蓄電池の落札率は第3回（2026年5月13日公表）で約46%でした。"
+ },
+ "en/column-biz.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-07-30",
+    "name": "EPRX, \"On the ΔkW Price Caps of the Balancing Market\" (July 30, 2026; Japanese title: 需給調整市場のΔkW上限価格について)",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-01-20",
+    "name": "OCCTO, \"Capacity Market Main Auction Results (Delivery Year: FY2029)\", pp. 9–10 (January 20, 2026; Japanese title: 容量市場メインオークション約定結果（対象実需給年度：2029年度）)",
+    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
+   },
+   {
+    "date": "2026-10-06",
+    "name": "Agency for Natural Resources and Energy (METI), \"Measures for Prompt Grid Interconnection of Generation and Other Facilities, Including Grid-Scale Batteries\" (13th Next-Generation Power Grid WG, Document 2), p. 3 (October 6, 2026; Japanese title: 系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について)",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   },
+   {
+    "date": "2026-05-13",
+    "name": "OCCTO, \"Long-Term Decarbonization Power Source Auction Results (Bid Year: FY2025)\" (May 13, 2026; Japanese title: 長期脱炭素電源オークション約定結果（応札年度：2025年度）)",
+    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
+   }
+  ],
+  "text": "The main text uses the figures from the March 2026 cap cut (19.51 yen → 15 yen) and from the 5th capacity market auction (FY2028 delivery). Since then, the cap for primary reserve, secondary reserve 1 and the composite product has been 10.00 yen/ΔkW per 30 min for delivery from September 1, 2026 (secondary reserve 2 and tertiary reserve 1 stay at 7.21 yen). For the capacity market, the results for FY2029 delivery were published on January 20, 2026, and the Tohoku/Tokyo area price was 15,111 yen/kW (the 14,812 yen/kW in the main text is for FY2028). Applications for grid-connection studies stood at about 211GW at the end of June 2026 (the 143GW in the main text is as of the end of June 2025), and the LDA (long-term decarbonization power source auction) winning rate for batteries was about 46% in the 3rd round (published May 13, 2026)."
+ },
+ "zh-column-biz.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-07-30",
+    "name": "电力供需调整力交易所（EPRX）「需給調整市場のΔkW上限価格について」（2026年7月30日）",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-01-20",
+    "name": "电力广域的运营推进机关（OCCTO）「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10（2026年1月20日）",
+    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
+   },
+   {
+    "date": "2026-10-06",
+    "name": "资源能源厅「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3（2026年10月6日）",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   },
+   {
+    "date": "2026-05-13",
+    "name": "电力广域的运营推进机关（OCCTO）「長期脱炭素電源オークション約定結果（応札年度：2025年度）」（2026年5月13日）",
+    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
+   }
+  ],
+  "text": "正文使用的是 2026 年 3 月上限下调（19.51 日元→15 日元）以及容量市场第 5 次（2028 年度分）时的数字。其后，一次调频、二次调频①与复合产品的上限，自 2026 年 9 月 1 日的实际供需分起为 10.00 日元/ΔkW·30分（二次调频②、三次调频①仍为 7.21 日元）。容量市场方面，2029 年度分的中标结果已于 2026 年 1 月 20 日公布，东北、东京的分区价格为 15,111 日元/kW（正文中的 14,812 日元/kW 是 2028 年度分）。并网研究（接续检讨）的受理量，2026 年 6 月底约为 21,100 万 kW（约 211GW）（正文中的 143GW 是 2025 年 6 月底的数字）；LDA（长期脱碳电源拍卖）中，第 3 次（2026 年 5 月 13 日公布）电池的中标率约为 46%。"
+ },
+ "column-foreign-investor.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-07-30",
+    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」（2026年07月30日）",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-10-06",
+    "name": "資源エネルギー庁「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   },
+   {
+    "date": "2026-10-06 公示・2026-11-06 23:59 締切",
+    "name": "e-Gov パブリック・コメント 案件番号620340012「「電力品質確保に係る系統連系技術要件ガイドライン」改定案に対する意見公募」（資源エネルギー庁 電力・ガス事業部 電力基盤整備課）と、その「命令などの案」の PDF",
+    "url": "https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=620340012&Mode=0"
+   },
+   {
+    "date": "2026-11-27",
+    "name": "関西電力送配電「託送供給等約款の変更認可申請について（需要側の系統接続に係る規律の導入等）」（2026年11月27日）",
+    "url": "https://www.kansai-td.co.jp/corporate/press-release/2026/pdf/1127_1j_01.pdf"
+   }
+  ],
+  "text": "本文の「上限15円」は、その後、一次調整力・二次調整力①・複合商品について、2026年9月1日の実需給分から10.00円/ΔkW・30分になりました（二次調整力②・三次調整力①は7.21円のままです）。系統用蓄電池の接続検討の受付は、2026年6月末で約21,100万kW、契約申込みは約4,100万kW、連系済みは128万kWです（本文の数字は2025年12月末）。JC-STARについては、2026年10月6日に系統連系技術要件ガイドラインの改定案が意見公募にかけられ、11月27日には関西電力送配電が、JC-STAR★1以上の機器を使うことを託送供給等約款の供給条件に入れる変更の認可を申請しました（2027年4月1日の実施予定）。"
+ },
+ "en/column-foreign-investor.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-07-30",
+    "name": "EPRX, \"On the ΔkW Price Caps of the Balancing Market\" (July 30, 2026; Japanese title: 需給調整市場のΔkW上限価格について)",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-10-06",
+    "name": "Agency for Natural Resources and Energy (METI), \"Measures for Prompt Grid Interconnection of Generation and Other Facilities, Including Grid-Scale Batteries\" (13th Next-Generation Power Grid WG, Document 2), p. 3 (October 6, 2026; Japanese title: 系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について)",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   },
+   {
+    "date": "2026-10-06",
+    "name": "e-Gov Public Comment, Case No. 620340012, \"Public comment on the draft revision of the 'Guidelines on Technical Requirements for Grid Interconnection to Ensure Power Quality'\" (Agency for Natural Resources and Energy, Electricity and Gas Industry Department, Electric Power Infrastructure Development Division), and the PDF of the draft order (announced October 6, 2026; comments closed November 6, 2026, 23:59; Japanese title: 「電力品質確保に係る系統連系技術要件ガイドライン」改定案に対する意見公募)",
+    "url": "https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=620340012&Mode=0"
+   },
+   {
+    "date": "2026-11-27",
+    "name": "Kansai Transmission and Distribution, \"On the Application for Approval of Changes to the Wheeling Service Terms (Introduction of Rules on Demand-Side Grid Connection, etc.)\" (November 27, 2026; Japanese title: 託送供給等約款の変更認可申請について（需要側の系統接続に係る規律の導入等）)",
+    "url": "https://www.kansai-td.co.jp/corporate/press-release/2026/pdf/1127_1j_01.pdf"
+   }
+  ],
+  "text": "The \"15-yen cap\" in the main text has since become 10.00 yen/ΔkW per 30 min for primary reserve, secondary reserve 1 and the composite product, for delivery from September 1, 2026 (secondary reserve 2 and tertiary reserve 1 stay at 7.21 yen). For grid-scale batteries, applications for grid-connection studies stood at about 211GW at the end of June 2026, contract applications at about 41GW, and capacity already connected at 1.28GW (the figures in the main text are as of the end of December 2025). On JC-STAR, a draft revision of the grid-interconnection technical requirement guidelines was put out for public comment on October 6, 2026, and on November 27 Kansai Transmission and Distribution applied for approval of a change to its wheeling service terms that would make using JC-STAR ★1 or higher equipment a supply condition (planned to take effect on April 1, 2027)."
+ },
+ "zh-column-foreign-investor.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-07-30",
+    "name": "电力供需调整力交易所（EPRX）「需給調整市場のΔkW上限価格について」（2026年7月30日）",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-10-06",
+    "name": "资源能源厅「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3（2026年10月6日）",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   },
+   {
+    "date": "2026-10-06",
+    "name": "e-Gov 公众意见征集 案件编号 620340012「「電力品質確保に係る系統連系技術要件ガイドライン」改定案に対する意見公募」（资源能源厅 电力・燃气事业部 电力基础整备课）及其「命令等草案」PDF（2026 年 10 月 6 日公示，2026 年 11 月 6 日 23:59 截止）",
+    "url": "https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=620340012&Mode=0"
+   },
+   {
+    "date": "2026-11-27",
+    "name": "关西输配电「託送供給等約款の変更認可申請について（需要側の系統接続に係る規律の導入等）」（2026年11月27日）",
+    "url": "https://www.kansai-td.co.jp/corporate/press-release/2026/pdf/1127_1j_01.pdf"
+   }
+  ],
+  "text": "正文中的“上限 15 日元”，其后已变为：一次调频、二次调频①与复合产品自 2026 年 9 月 1 日的实际供需分起为 10.00 日元/ΔkW·30分（二次调频②、三次调频①仍为 7.21 日元）。系统用蓄电池的并网研究（接续检讨）受理量，2026 年 6 月底约为 21,100 万 kW（约 211GW），合同申请约为 4,100 万 kW（约 41GW），已并网的为 128 万 kW（1.28GW）（正文中的数字是 2025 年 12 月底的）。关于 JC-STAR：2026 年 10 月 6 日，系统并网技术要求指南的修订草案开始征求意见；11 月 27 日，关西输配电申请认可变更托送供给等条款，把使用 JC-STAR ★1 以上的设备列入供给条件（预定 2027 年 4 月 1 日实施）。"
+ },
+ "column-cashflow.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-07-30",
+    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」（2026年07月30日）",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-12-17 閲覧",
+    "name": "電力需給調整力取引所「上限価格」の頁（掲載の資料は2026年7月30日更新の1本）",
+    "url": "https://www.eprx.or.jp/information/post.php"
+   },
+   {
+    "date": "2026-01-20",
+    "name": "電力広域的運営推進機関「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10",
+    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
+   }
+  ],
+  "text": "本文の「15円」は、2026年9月1日の実需給分から10.00円/ΔkW・30分になりました（一次調整力・二次調整力①・複合商品。二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なしです）。EPRXは適用の終わりを「当面の間」としていて、12月17日に確かめた時点で、7月30日の公表のあとの更新はありません。容量市場は、2029年度分の約定結果（2026年1月20日公表）で、エリアプライスが北海道14,972円/kW、東北・東京15,111円/kW、中部・北陸・関西・中国・四国12,388円/kW、九州15,112円/kWでした。"
+ },
+ "en/column-cashflow.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-07-30",
+    "name": "EPRX, \"On the ΔkW Price Caps of the Balancing Market\" (July 30, 2026; Japanese title: 需給調整市場のΔkW上限価格について)",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "viewed 2026-12-17",
+    "name": "EPRX, \"Price caps\" page (the one document listed was updated on July 30, 2026; Japanese title: 上限価格)",
+    "url": "https://www.eprx.or.jp/information/post.php"
+   },
+   {
+    "date": "2026-01-20",
+    "name": "OCCTO, \"Capacity Market Main Auction Results (Delivery Year: FY2029)\", pp. 9–10 (January 20, 2026; Japanese title: 容量市場メインオークション約定結果（対象実需給年度：2029年度）)",
+    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
+   }
+  ],
+  "text": "The \"15 yen\" in the main text became 10.00 yen/ΔkW per 30 min for delivery from September 1, 2026 (for primary reserve, secondary reserve 1 and the composite product; secondary reserve 2 and tertiary reserve 1 stay at 7.21 yen, and tertiary reserve 2 has no cap). EPRX describes the end of the application period as \"for the time being,\" and when we checked on December 17, there had been no update since the July 30 announcement. In the capacity market, the results for FY2029 delivery (published January 20, 2026) gave area prices of 14,972 yen/kW in Hokkaido, 15,111 yen/kW in Tohoku and Tokyo, 12,388 yen/kW in Chubu, Hokuriku, Kansai, Chugoku and Shikoku, and 15,112 yen/kW in Kyushu."
+ },
+ "zh-column-cashflow.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-07-30",
+    "name": "电力供需调整力交易所（EPRX）「需給調整市場のΔkW上限価格について」（2026年7月30日）",
+    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "date": "2026-12-17 查阅",
+    "name": "电力供需调整力交易所（EPRX）「上限価格」页面（所载资料为 2026 年 7 月 30 日更新的 1 份）",
+    "url": "https://www.eprx.or.jp/information/post.php"
+   },
+   {
+    "date": "2026-01-20",
+    "name": "电力广域的运营推进机关（OCCTO）「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10（2026年1月20日）",
+    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
+   }
+  ],
+  "text": "正文中的“15 日元”，自 2026 年 9 月 1 日的实际供需分起变为 10.00 日元/ΔkW·30分（适用于一次调频、二次调频①与复合产品；二次调频②、三次调频①仍为 7.21 日元，三次调频②没有上限）。EPRX 对适用期限的结束写的是“暂时”，我们在 12 月 17 日查看时，7 月 30 日公布之后没有更新。容量市场方面，2029 年度分的中标结果（2026 年 1 月 20 日公布）中，分区价格为：北海道 14,972 日元/kW，东北、东京 15,111 日元/kW，中部、北陆、关西、中国、四国 12,388 日元/kW，九州 15,112 日元/kW。"
+ },
+ "column-aggregators-roster.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-12-10",
+    "name": "電力需給調整力取引所（EPRX）「2026年度上期の取引実績について」（2026年12月10日）",
+    "url": "https://www.eprx.or.jp/information/summary_2026.pdf"
+   }
+  ],
+  "text": "本文の「入札の資格を持つ126社、入札の実績がある56社」は、2026年3月末の数です。EPRXが2026年12月10日に公表した2026年度上期（4〜9月）の取引のまとめでは、2026年9月末で取引会員の資格は164資格（150社）、そのうち入札したことがあるのは65資格（61社）でした。半年で、資格のある会社は24社、入札した会社は5社増えています。資格のある会社のうち、入札した会社は4割ほどです。"
+ },
+ "en/column-aggregators-roster.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-12-10",
+    "name": "EPRX, \"On the Trading Results for the First Half of FY2026\" (December 10, 2026; Japanese title: 2026年度上期の取引実績について)",
+    "url": "https://www.eprx.or.jp/information/summary_2026.pdf"
+   }
+  ],
+  "text": "The main text's \"126 companies qualified to bid and 56 companies with bidding records\" are the numbers as of the end of March 2026. In the FY2026 first-half trading results that EPRX published on December 10, 2026, at the end of September 2026 there were 164 trading-member qualifications (150 companies), of which 65 qualifications (61 companies) had bidding records. In six months, the number of qualified companies rose by 24 and the number of companies that bid rose by 5. Of the qualified companies, about 40% have bid."
+ },
+ "zh-column-aggregators-roster.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-12-10",
+    "name": "电力供需调整力交易所（EPRX）「2026年度上期の取引実績について」（2026年12月10日）",
+    "url": "https://www.eprx.or.jp/information/summary_2026.pdf"
+   }
+  ],
+  "text": "正文中的“有投标资格的 126 家公司、有投标实绩的 56 家公司”，是 2026 年 3 月底的数字。电力供需调整力交易所（EPRX）于 2026 年 12 月 10 日公布的 2026 年度上半年交易结果显示，2026 年 9 月底交易会员资格为 164 个资格（150 家公司），其中有投标实绩的为 65 个资格（61 家公司）。半年间，有资格的公司增加了 24 家，投标的公司增加了 5 家。有资格的公司中，投过标的约占四成。"
+ },
+ "column-pricing.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-06",
+    "name": "資源エネルギー庁「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   }
+  ],
+  "text": "本文の「接続検討の申込量は143GW（2025年6月末）」は、2026年6月末には約21,100万kW（211GW）になりました（高圧以上の系統用蓄電池・資源エネルギー庁 第13回次世代電力系統WG 資料2）。同じ時点で、実際につながった系統用蓄電池は128万kWです。規制も本文のあとに進み、1つの事業者が出せる接続検討の申込件数に上限を置く対応が、2026年8月から始まっています。"
+ },
+ "en/column-pricing.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-06",
+    "name": "Agency for Natural Resources and Energy (METI), \"Measures for Prompt Grid Interconnection of Generation and Other Facilities, Including Grid-Scale Batteries\" (13th Next-Generation Power Grid WG, Document 2), p. 3 (October 6, 2026; Japanese title: 系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について)",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   }
+  ],
+  "text": "The main text's \"grid-connection study applications of 143GW (end of June 2025)\" had grown to about 211GW by the end of June 2026 (grid-scale batteries at high voltage or above; Agency for Natural Resources and Energy, 13th Next-Generation Power Grid WG, Document 2). At the same point, the grid-scale batteries actually connected came to 1.28GW. Regulation has also moved on since the main text: from August 2026, a cap on the number of grid-connection study applications a single operator may submit has been in effect."
+ },
+ "zh-column-pricing.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-06",
+    "name": "资源能源厅「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3（2026年10月6日）",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   }
+  ],
+  "text": "正文中的“并网研究（接续检讨）申请量为 143GW（2025 年 6 月底）”，到 2026 年 6 月底已增至约 21,100 万 kW（约 211GW）（高压以上的系统用蓄电池・资源能源厅 第 13 次下一代电力系统工作组 资料 2）。同一时点，实际并网的系统用蓄电池为 128 万 kW（1.28GW）。监管也在正文之后有所推进：对单个企业可提交的并网研究申请件数设置上限的措施，自 2026 年 8 月起实施。"
+ },
+ "column-options.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-06",
+    "name": "資源エネルギー庁「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   },
+   {
+    "date": "2026-05-13",
+    "name": "電力広域的運営推進機関「長期脱炭素電源オークション約定結果（応札年度：2025年度）」",
+    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
+   },
+   {
+    "date": "2026-10-09",
+    "name": "電力広域的運営推進機関「長期脱炭素電源オークション（応札年度：2026年度）」の参加登録・応札等のスケジュール",
+    "url": "https://www.occto.or.jp/news/013615.html"
+   }
+  ],
+  "text": "本文の「接続検討の申込は、2024年度に約95GW」は、2026年6月末には約21,100万kW（211GW）になりました（高圧以上の系統用蓄電池・資源エネルギー庁 第13回次世代電力系統WG 資料2）。本文の第2回LDA（競争倍率は約5倍＝落札率は約20%）のあと、第3回（2026年5月13日公表）では、蓄電池の落札率が約46%でした。第4回の応札の受付は、2027年1月19日〜26日です。"
+ },
+ "en/column-options.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-06",
+    "name": "Agency for Natural Resources and Energy (METI), \"Measures for Prompt Grid Interconnection of Generation and Other Facilities, Including Grid-Scale Batteries\" (13th Next-Generation Power Grid WG, Document 2), p. 3 (October 6, 2026; Japanese title: 系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について)",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   },
+   {
+    "date": "2026-05-13",
+    "name": "OCCTO, \"Long-Term Decarbonization Power Source Auction Results (Bid Year: FY2025)\" (May 13, 2026; Japanese title: 長期脱炭素電源オークション約定結果（応札年度：2025年度）)",
+    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
+   },
+   {
+    "date": "2026-10-09",
+    "name": "OCCTO, \"Long-Term Decarbonization Power Source Auction (Bid Year: FY2026): Schedule for Participant Registration, Bidding, etc.\" (October 9, 2026; Japanese title: 長期脱炭素電源オークション（応札年度：2026年度）の参加登録・応札等のスケジュール)",
+    "url": "https://www.occto.or.jp/news/013615.html"
+   }
+  ],
+  "text": "The main text's \"grid-connection study applications of about 95GW in FY2024\" had grown to about 211GW by the end of June 2026 (grid-scale batteries at high voltage or above; Agency for Natural Resources and Energy, 13th Next-Generation Power Grid WG, Document 2). After the 2nd LDA (long-term decarbonization power source auction) in the main text (a competition ratio of about 5 to 1, i.e. a winning rate of about 20%), the winning rate for batteries in the 3rd round (published May 13, 2026) was about 46%. Bids for the 4th round are accepted from January 19 to 26, 2027."
+ },
+ "zh-column-options.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-06",
+    "name": "资源能源厅「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3（2026年10月6日）",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   },
+   {
+    "date": "2026-05-13",
+    "name": "电力广域的运营推进机关（OCCTO）「長期脱炭素電源オークション約定結果（応札年度：2025年度）」（2026年5月13日）",
+    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
+   },
+   {
+    "date": "2026-10-09",
+    "name": "电力广域的运营推进机关（OCCTO）「長期脱炭素電源オークション（応札年度：2026年度）」の参加登録・応札等のスケジュール（2026年10月9日）",
+    "url": "https://www.occto.or.jp/news/013615.html"
+   }
+  ],
+  "text": "正文中的“并网研究（接续检讨）申请，2024 年度约达 95GW”，到 2026 年 6 月底已增至约 21,100 万 kW（约 211GW）（高压以上的系统用蓄电池・资源能源厅 第 13 次下一代电力系统工作组 资料 2）。在正文所说第 2 次 LDA（长期脱碳电源拍卖，竞争倍率约 5 倍＝中标率约 20%）之后，第 3 次（2026 年 5 月 13 日公布）电池的中标率约为 46%。第 4 次的投标受理时间为 2027 年 1 月 19 日〜26 日。"
+ },
+ "column-land-buyback.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-06",
+    "name": "資源エネルギー庁「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   }
+  ],
+  "text": "本文の「2025年6月末に約143GW」の接続検討の受付は、2026年6月末には約21,100万kW（211GW）になりました。実際につながった系統用蓄電池は、同じ時点で128万kWです（資源エネルギー庁 第13回次世代電力系統WG 資料2）。本文の規制強化のうち、1つの事業者が出せる接続検討の申込件数の上限は、2026年8月から始まっています。"
+ },
+ "column-somosomo.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-06",
+    "name": "資源エネルギー庁「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   }
+  ],
+  "text": "本文の「つながっている64万kW・契約申込み3,000万kW・接続検討1億7,200万kW」は、2025年12月末の数です。資源エネルギー庁の2026年10月6日の資料（第13回 次世代電力系統WG 資料2）では、2026年6月末で、つながっている系統用蓄電池が128万kW、接続検討の受付が約21,100万kW、契約申込みの受付が約4,100万kWです（高圧以上の集計）。半年で、つながっている量は約2倍になりました。"
+ },
+ "en/column-somosomo.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-06",
+    "name": "Agency for Natural Resources and Energy (METI), \"Measures toward rapid grid interconnection of power generation and other facilities, including grid-scale batteries\" (13th Next-Generation Power Grid Working Group, Document 2), p.3 (2026-10-06; Japanese title: 系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について)",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   }
+  ],
+  "text": "The main text says \"0.64 GW connected, 30 GW with grid-connection contracts applied for, and 172 GW under connection study\"; those are figures as of the end of December 2025. In the Agency for Natural Resources and Energy's materials of October 6, 2026 (13th Next-Generation Power Grid Working Group, Document 2), as of the end of June 2026, grid-scale batteries connected to the grid stand at 1.28 GW, connection-study applications received at about 211 GW, and contract applications received at about 41 GW (totals for high-voltage and above). In six months, the connected capacity roughly doubled."
+ },
+ "zh-column-somosomo.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-06",
+    "name": "资源能源厅「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（2026-10-06）（第 13 次 下一代电力系统工作组 资料 2）p.3",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
+   }
+  ],
+  "text": "正文中的“已并网 64 万kW・已提出合同申请 3,000 万kW・接入研究 1 亿 7,200 万kW”是 2025 年 12 月底的数字。资源能源厅 2026 年 10 月 6 日的资料（第 13 次 下一代电力系统工作组 资料 2）显示，截至 2026 年 6 月底，已并网的电网侧储能电池为 128 万kW，已受理的接入研究申请约为 21,100 万kW，已受理的合同申请约为 4,100 万kW（高压以上的汇总）。半年内，已并网的容量约增至 2 倍。"
+ },
+ "column-somosomo-7.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-11-26",
+    "name": "東京電力ホールディングス 柏崎刈羽原子力発電所「2026年11月度 定例所長会見」発電所長の挨拶（2026年11月26日）",
+    "url": "https://www.tepco.co.jp/niigata_hq/data/press_conference/kk-np/pdf/2026/20261126.pdf"
+   }
+  ],
+  "text": "2026年11月26日、東京電力の柏崎刈羽原子力発電所の所長は、7号機のテロ対策の施設（特定重大事故等対処施設）について、2029年8月としていた完了の目途を見直すと説明しました。施工会社から「1年以上の工程の見直しが必要」との見解を受けたためで、新しい工程は決まっていません。7号機の再稼働の時期も、示せる段階にないとしています。"
+ },
+ "en/column-somosomo-7.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-11-26",
+    "name": "Tokyo Electric Power Company Holdings, Kashiwazaki-Kariwa Nuclear Power Station, \"November 2026 regular station manager press conference\": station manager's opening remarks (2026-11-26; Japanese title: 「2026年11月度 定例所長会見」発電所長の挨拶)",
+    "url": "https://www.tepco.co.jp/niigata_hq/data/press_conference/kk-np/pdf/2026/20261126.pdf"
+   }
+  ],
+  "text": "On November 26, 2026, the station manager of Tokyo Electric Power Company's Kashiwazaki-Kariwa Nuclear Power Station explained that the target of August 2029 for completing Unit 7's counter-terrorism facility (the specified severe accident response facility) will be reviewed. The construction company has said the schedule needs to be revised by \"more than a year,\" and a new schedule has not been decided. The station also says it is not yet in a position to give a timing for Unit 7's restart."
+ },
+ "zh-column-somosomo-7.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-11-26",
+    "name": "东京电力控股公司 柏崎刈羽核电站「2026年11月度 定例所長会見」电站站长致辞（2026-11-26）",
+    "url": "https://www.tepco.co.jp/niigata_hq/data/press_conference/kk-np/pdf/2026/20261126.pdf"
+   }
+  ],
+  "text": "2026 年 11 月 26 日，东京电力柏崎刈羽核电站站长就 7 号机的反恐设施（特定重大事故等应对设施）表示，将重新审视原定 2029 年 8 月完工的目标。这是因为施工公司提出“工期需要调整 1 年以上”，新的工期尚未确定。7 号机重启的时间，目前也无法给出。"
+ },
+ "column-somosomo-8.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-22",
+    "name": "Snowy Hydro「Snowy 2.0 cost reassessment complete」（2026年10月22日）",
+    "url": "https://www.snowyhydro.com.au/news/snowy-2-0-cost-reassessment-complete/"
+   }
+  ],
+  "text": "豪州のSnowy Hydroは2026年10月22日、Snowy 2.0の費用の見直しが終わったと公表しました。完成までの目標費用はA$222億で、余裕を見た場合の想定はA$250億です。全体の運転開始の目標は、本文に書いた2023年8月の見直しの時の2028年12月から2029年末ごろになりました。2023年のA$120億からは、約1.9倍になっています。"
+ },
+ "en/column-somosomo-8.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-22",
+    "name": "Snowy Hydro, \"Snowy 2.0 cost reassessment complete\" (2026-10-22)",
+    "url": "https://www.snowyhydro.com.au/news/snowy-2-0-cost-reassessment-complete/"
+   }
+  ],
+  "text": "On October 22, 2026, Australia's Snowy Hydro announced that its review of the cost of Snowy 2.0 is complete. The target cost to completion is A$22.2 billion, and the estimate with a safety margin is A$25.0 billion. The target for full operation has moved from December 2028, set in the August 2023 reset described in the text, to around the end of 2029. Compared with A$12.0 billion in 2023, the cost is about 1.9 times higher."
+ },
+ "zh-column-somosomo-8.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-10-22",
+    "name": "Snowy Hydro「Snowy 2.0 cost reassessment complete」（2026-10-22）",
+    "url": "https://www.snowyhydro.com.au/news/snowy-2-0-cost-reassessment-complete/"
+   }
+  ],
+  "text": "澳大利亚的 Snowy Hydro 于 2026 年 10 月 22 日公布，Snowy 2.0 的费用重新核算已经完成。到完工为止的目标费用为 A$222 亿，留有余量时的估算为 A$250 亿。整体投运的目标，从本文所述 2023 年 8 月重新核算时的 2028 年 12 月推迟到 2029 年底前后。与 2023 年的 A$120 亿相比，约为 1.9 倍。"
+ },
+ "column-somosomo-15.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-11-24 入札",
+    "name": "Terna「Rendiconto degli esiti – Asta MACSE 2029」（2回目の入札の結果）",
+    "url": "https://download.terna.it/terna/Rendiconto_EsitiMacse2029_8df4a5ddc7bcead.pdf"
+   }
+  ],
+  "text": "イタリアの送電会社Ternaは、本文の初めての入札（2025年9月30日）に続いて、2026年11月24日に入札（2029年から動く分）を行い、16GWh（16,000MWh）の蓄電池の容量を落札させました。結果の表の管区ごとの平均を量で重み付けすると（当社の計算）、1年・1MWhあたり11,382ユーロで、本文の初めての入札の12,959ユーロより約12%低くなりました。結果は暫定です。"
+ },
+ "en/column-somosomo-15.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "auction 2026-11-24",
+    "name": "Terna, \"Rendiconto degli esiti – Asta MACSE 2029\" (results report of the second auction; Italian title: Rendiconto degli esiti – Asta MACSE 2029)",
+    "url": "https://download.terna.it/terna/Rendiconto_EsitiMacse2029_8df4a5ddc7bcead.pdf"
+   }
+  ],
+  "text": "Italy's grid operator Terna followed its first auction in the text (September 30, 2025) with another on November 24, 2026 (for capacity operating from 2029), awarding 16 GWh (16,000 MWh) of battery capacity. Weighting the zone averages in the results table by volume (our calculation) gives 11,382 euros per MWh per year, about 12% lower than the 12,959 euros of the first auction in the text. The results are provisional."
+ },
+ "zh-column-somosomo-15.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-11-24 招标",
+    "name": "Terna「Rendiconto degli esiti – Asta MACSE 2029」（第 2 次拍卖的结果）",
+    "url": "https://download.terna.it/terna/Rendiconto_EsitiMacse2029_8df4a5ddc7bcead.pdf"
+   }
+  ],
+  "text": "意大利输电公司 Terna 继本文所述的首次拍卖（2025 年 9 月 30 日）之后，于 2026 年 11 月 24 日再次举行拍卖（2029 年起运行的部分），储能电池容量 16 GWh（16,000 MWh）中标。将结果表中各分区的平均值按容量加权（本公司计算），为每年每 MWh 11,382 欧元，比本文首次拍卖的 12,959 欧元低约 12%。结果为暂定值。"
+ },
+ "column-jcstar-2027.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-12-08 更新",
+    "name": "情報処理推進機構（IPA）「適合ラベル取得製品リスト」（Excel・2026年12月8日版）",
+    "url": "https://www.ipa.go.jp/security/jc-star/list/jc-star-product-list/"
+   },
+   {
+    "date": "2026-12-17 閲覧",
+    "name": "情報処理推進機構（IPA）「★1と★2の延長申請手続き」",
+    "url": "https://www.ipa.go.jp/security/jc-star/shinsei/entyo-1-2/index.html"
+   }
+  ],
+  "text": "IPAの適合ラベル取得製品リストは2026年12月8日に更新され、402件になりました（本文の11月12日版は395件）。当社が数え直しても、すべて★1で、★2以上は0件です。Sungrow・Huawei・CATL・BYDなど中国の大手16社の名前は、12月8日版にもありません。ラベルの延長の手続きの決まりは、IPAの頁で「2026年に公表する予定」のままです。"
+ },
+ "en/column-jcstar-2027.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "updated 2026-12-08",
+    "name": "Information-technology Promotion Agency, Japan (IPA), \"JC-STAR Certified Product List\" (Excel, December 8, 2026 version) (2026-12-08; Japanese title: 適合ラベル取得製品リスト)",
+    "url": "https://www.ipa.go.jp/security/jc-star/list/jc-star-product-list/"
+   },
+   {
+    "date": "viewed 2026-12-17",
+    "name": "Information-technology Promotion Agency, Japan (IPA), \"Procedures for applying to extend ★1 and ★2\" (viewed 2026-12-17; Japanese title: ★1と★2の延長申請手続き)",
+    "url": "https://www.ipa.go.jp/security/jc-star/shinsei/entyo-1-2/index.html"
+   }
+  ],
+  "text": "IPA's list of products that have obtained the conformity label was updated on December 8, 2026, and now has 402 entries (395 in the November 12 version used in the text). When we count again ourselves, all of them are ★1, and there are 0 at ★2 or above. None of 16 major Chinese companies, including Sungrow, Huawei, CATL and BYD, appears in the December 8 version either. The rules for the label-extension procedure are still listed as \"to be announced in 2026\" on IPA's page."
+ },
+ "zh-column-jcstar-2027.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-12-08 更新",
+    "name": "信息处理推进机构（IPA）「適合ラベル取得製品リスト」（Excel・2026-12-08 版）",
+    "url": "https://www.ipa.go.jp/security/jc-star/list/jc-star-product-list/"
+   },
+   {
+    "date": "2026-12-17 查阅",
+    "name": "信息处理推进机构（IPA）「★1と★2の延長申請手続き」",
+    "url": "https://www.ipa.go.jp/security/jc-star/shinsei/entyo-1-2/index.html"
+   }
+  ],
+  "text": "IPA 的适合标签取得产品清单于 2026 年 12 月 8 日更新，共 402 件（本文所用 11 月 12 日版为 395 件）。本公司重新数过，全部都是★1，★2 以上为 0 件。Sungrow、Huawei、CATL、BYD 等中国 16 家大型企业的名字，在 12 月 8 日版中同样没有。标签延期手续的规则，在 IPA 的页面上仍写着“将于 2026 年公布”。"
+ },
+ "column-jcstar-2027-nationality.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-11-27",
+    "name": "関西電力送配電「託送供給等約款の変更認可申請について（需要側の系統接続に係る規律の導入等）」（2026年11月27日）",
+    "url": "https://www.kansai-td.co.jp/corporate/press-release/2026/pdf/1127_1j_01.pdf"
+   },
+   {
+    "date": "2026-11-27",
+    "name": "中部電力パワーグリッド「託送供給等約款の変更認可申請について」（2026年11月27日）",
+    "url": "https://powergrid.chuden.co.jp/news/press/1218719_3281.html"
+   },
+   {
+    "date": "2026-10-06 公示・2026-11-06 23:59 締切",
+    "name": "e-Gov パブリック・コメント 案件番号620340012「「電力品質確保に係る系統連系技術要件ガイドライン」改定案に対する意見公募」（資源エネルギー庁 電力・ガス事業部 電力基盤整備課）と、その「命令などの案」の PDF",
+    "url": "https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=620340012&Mode=0"
+   }
+  ],
+  "text": "2026年11月27日、関西電力送配電は託送供給等約款の変更認可を経済産業大臣に申請しました。申請には、系統連系技術要件ガイドラインの改定案にそって、IP通信の機能を持つ対象機器に、JC-STAR★1以上の認証を取った機器を使うことを供給条件に入れる内容が含まれ、実施は2027年4月1日の予定です。中部電力パワーグリッドも同じ日に約款の変更認可を申請し、発電設備などの電圧変動対策とサイバーセキュリティ対策を系統連系技術要件に反映したと公表しています。ガイドライン改定案の意見公募（11月6日締切）の結果は、12月17日の時点でまだ公示されていません。"
+ },
+ "en/column-jcstar-2027-nationality.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-11-27",
+    "name": "Kansai Transmission and Distribution, Inc., \"Application for approval of changes to the wheeling service terms (introduction of rules for connecting the demand side to the grid, etc.)\" (2026-11-27; Japanese title: 託送供給等約款の変更認可申請について（需要側の系統接続に係る規律の導入等）)",
+    "url": "https://www.kansai-td.co.jp/corporate/press-release/2026/pdf/1127_1j_01.pdf"
+   },
+   {
+    "date": "2026-11-27",
+    "name": "Chubu Electric Power Grid Co., Inc., \"Application for approval of changes to the wheeling service terms\" (2026-11-27; Japanese title: 託送供給等約款の変更認可申請について)",
+    "url": "https://powergrid.chuden.co.jp/news/press/1218719_3281.html"
+   },
+   {
+    "date": "published 2026-10-06; deadline 2026-11-06 23:59",
+    "name": "e-Gov Public Comment, case no. 620340012, \"Call for comments on the draft revision of the 'Grid-Connection Technical Requirements Guidelines for Ensuring Power Quality'\" (Agency for Natural Resources and Energy, Electricity and Gas Industry Department, Electric Power Infrastructure Development Division), and the PDF of its \"draft of the order\" (Japanese title: 「電力品質確保に係る系統連系技術要件ガイドライン」改定案に対する意見公募)",
+    "url": "https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=620340012&Mode=0"
+   }
+  ],
+  "text": "On November 27, 2026, Kansai Transmission and Distribution applied to the Minister of Economy, Trade and Industry for approval of changes to its wheeling service terms. In line with the draft revision of the grid-connection technical requirements guidelines, the application includes making it a condition of supply that covered devices with IP communication functions use equipment certified at JC-STAR ★1 or higher, with implementation planned for April 1, 2027. Chubu Electric Power Grid also applied for approval of changes to its terms on the same day, and announced that it has reflected voltage-fluctuation measures and cybersecurity measures for generation facilities in its grid-connection technical requirements. The result of the public comment period on the draft guideline revision (closed November 6) had still not been published as of December 17."
+ },
+ "zh-column-jcstar-2027-nationality.html": {
+  "label": "",
+  "asof": "2026-12",
+  "sources": [
+   {
+    "date": "2026-11-27",
+    "name": "关西电力输配电「託送供給等約款の変更認可申請について（需要側の系統接続に係る規律の導入等）」（2026-11-27）",
+    "url": "https://www.kansai-td.co.jp/corporate/press-release/2026/pdf/1127_1j_01.pdf"
+   },
+   {
+    "date": "2026-11-27",
+    "name": "中部电力 Power Grid「託送供給等約款の変更認可申請について」（2026-11-27）",
+    "url": "https://powergrid.chuden.co.jp/news/press/1218719_3281.html"
+   },
+   {
+    "date": "2026-10-06 公示・2026-11-06 23:59 截止",
+    "name": "e-Gov 公众意见征集 案件编号 620340012「「電力品質確保に係る系統連系技術要件ガイドライン」改定案に対する意見公募」（资源能源厅 电力・燃气事业部 电力基础整备课），及其“命令等草案”的 PDF",
+    "url": "https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=620340012&Mode=0"
+   }
+  ],
+  "text": "2026 年 11 月 27 日，关西电力输配电公司向经济产业大臣提交了输配电服务条款的变更认可申请。申请内容依据系统并网技术要求指南的修订草案，把“具有 IP 通信功能的对象设备须使用取得 JC-STAR★1 以上认证的产品”列入供电条件，预定于 2027 年 4 月 1 日实施。中部电力 Power Grid 公司同日也提交了条款变更认可申请，并公布已把发电设备等的电压波动对策与网络安全对策写入系统并网技术要求。指南修订草案的意见征集（11 月 6 日截止）的结果，截至 12 月 17 日尚未公布。"
  }
 }
