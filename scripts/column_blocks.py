@@ -7,8 +7,8 @@
   上（top）: 本文の頭＝<div class="article-body"> の直後。その箱が無い頁は h1 の後の最初の h2 の直前。
              並びは 要点（summary）→ 追記（update）→ 同じ話題の新しい頁（newer）。
   宣伝は頭と途中に置かない（2026-12-17・前の entry-top と mid-cta は外した。名前は、残っている区画を見分けるために ORDER に残す）。
-  末尾（end）: 著者の箱（<div class="author-box">）の直前。並びは 売り案件への1行の入口（entry-end）→ よくある質問（faq）→ 役割分け（role）→
-             まとまりの柱の頁（cluster）。
+  末尾（end）: 著者の箱（<div class="author-box">）の直前。並びは よくある質問（faq）→ 役割分け（role）→ まとまりの柱の頁（cluster）→
+             売り案件への1行の入口（entry-end）。宣伝なので、読み物の全部の後ろに置く（2026-12-17）。
 """
 import glob
 import html
@@ -18,9 +18,9 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "scripts", "data")
 LAND = {"land-buyback", "land-lease", "land-value", "land-zoning"}   # 土地の持ち主向けの4本（O16-5・導線を入れない）
-# entry-end＝売り案件への1行の入口（add_column_market_entry.py・2026-12-02）。末尾の並びの頭（よくある質問の前）
+# entry-end＝売り案件への1行の入口（add_column_market_entry.py・2026-12-02）。末尾の並びの一番後ろ＝監修の欄のすぐ前（2026-12-17 によくある質問の前から移した）
 # newer＝同じ話題の新しい頁への案内（add_column_newer.py・2026-12-07）。上の並びの追記の後
-ORDER = {"entry-top": -1, "summary": 0, "update": 1, "newer": 2, "mid-cta": 9, "entry-end": 19, "faq": 20, "role": 21, "cluster": 22}
+ORDER = {"entry-top": -1, "summary": 0, "update": 1, "newer": 2, "mid-cta": 9, "faq": 20, "role": 21, "cluster": 22, "entry-end": 23}
 BLOCK_RE = re.compile(r"<!-- scix-([a-z][a-z0-9-]*):begin -->.*?<!-- scix-\1:end -->\n?", re.S)
 
 
