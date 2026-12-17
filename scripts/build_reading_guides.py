@@ -286,7 +286,7 @@ def render(g: dict, lang: str, data: dict, projects: list) -> tuple[str, list, d
         body.append(f'<h2 id="{hid}">{i}. {e(head)}</h2>\n<ol class="rg-list" start="{no - len(rows) + 1}">\n' + "\n".join(lis) + "\n</ol>")
 
     # あわせて読む案内（柱の頁など・行き先の題そのまま）と、ほかの読む順のガイド。
-    # 2つを包む <section id="cols"> は、頁の終わりの案件の帯（/market-strip.js が /guide-* の頁で id="cols" の段の前に差す）の目印でもある
+    # 2つを包む <section id="cols">（頁の終わりの案件の帯は 2026-12-17 から「次にすること」の前＝[data-scix-guide-cta=end]）
     link_rows = []
     for p in g.get("pillar", []):
         lp = p if lang == "ja" else "/en" + p

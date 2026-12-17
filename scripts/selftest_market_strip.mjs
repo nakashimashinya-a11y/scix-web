@@ -6,8 +6,9 @@
 //   NEEDS_JSON=<file> …                                # 同じく、買主のリクエストの口の答え
 //   CARDS_EN_JSON=<file> …                             # 同じく、カードの口の英語（?lang=en）の答え
 // 見ること:
-//  ・出す頁（市場ノートの入口・速報・月号・市場データ・ナレッジ・半分のコラム）に、帯が1つ・カード4枚・「一覧を見る」が出る
-//  ・出さない頁（残りの半分のコラム・土地の持ち主向けの4本・英語・中国語・トップ・/market-data・お問い合わせ）には出ない（部品も読まない）
+//  ・出す頁（市場ノートの入口・月号・市場データ・ナレッジ）に、帯が1つ・カード4枚・「一覧を見る」が出る
+//  ・出さない頁（コラム・毎朝の頁・中国語・トップ・お問い合わせ）には出ない（部品も読まない）
+//  ・2026-12-17: カードは材料のそろった案件（口の ready が 1）だけ・帯は中身を読み終えた後ろの1つだけ（途中に差さない）
 //  ・半分の分け方: header.js の stripWanted が、式 sum(ord(ch) for ch in slug) % 2 == 0 と全部のコラムで合う
 //  ・写真のある物を先に・限定の物は使わない・口が読めない／0枚のときは何も出さない（枠も見出しも）
 //  ・帯のリンクを押すと ?src=<頁の印> が付き、GA4 の market_click は placement=strip（マーケットが読める印の形）
@@ -17,11 +18,11 @@
 //    /grid-storage・/fund・/partners・報道の頁・方針の頁・広告の着地の頁・中国語の頁には出さない
 //  ・2026-11-25（3）: 英語の頁（ナレッジ・市場ノート・英語のコラム全部・会社案内・Q&A・FAQ・用語集・柱の頁・海外の買い手向けの読み物・送信後）に英語の案件の帯
 //    （見出しとリンクは英語・カードの口は ?lang=en・行き先は /deal?id=…&lang=en と /en・印は末尾 -en・帯の中に日本語の字が出ない・英語の名前が返らない物は使わない）。
-//    英語のトップ・報道と方針と広告の着地・英語の土地の記事・中国語の頁には出さない。/en/market-data は日本語と同じく冒頭の段のすぐ後。
+//    英語のトップ・報道と方針と広告の着地・英語の土地の記事・中国語の頁には出さない。/en/market-data は日本語と同じく集計の段の後ろ。
 //    送信後の頁 /thanks は案件の帯、?intent=seller は買主のリクエストの帯、?type=land と /fund の送信後には出さない。
 //  ・2026-12-02: コラム（日・英・中）には帯を出さない（日本語のコラムの半分で比べて差が無かった）。代わりにコラムの HTML に焼いた
-//    売り案件への1行の入口（scripts/add_column_market_entry.py）を、6. で確かめる: 読み始めと本文の終わりに1つずつ・行き先は表のとおり・
-//    押すと ?src=<頁の印>&pos=top|end のまま（7a が替えない）・GA4 の market_click は placement=col-top|col-end・src_mark は頁の印・携帯の幅で横に広がらない
+//    売り案件への1行の入口（scripts/add_column_market_entry.py）を、6. で確かめる: 本文の終わりに1つだけ（2026-12-17 から題のすぐ下には置かない）・行き先は表のとおり・
+//    押すと ?src=<頁の印>&pos=end のまま（7a が替えない）・GA4 の market_click は placement=col-end・src_mark は頁の印・携帯の幅で横に広がらない
 //  ・2026-12-14: カードの運転・運転開始の箱（3つめ）は、口の codEst（マーケットのカードと同じ元）の種類どおりに出す（7.）。帯（/market-strip.js）とトップ（/site-cards.js・日英中）の両方:
 //    運転中と出すのは market・running だけ（完工して連系を待つ received は「完工・受電済み」）・日付は年と月・「以降」「年内」「見込み」は添えの字・
 //    入金から約◯か月（lead・apply）と知らない種類は codEst からは出さない（口が運転開始の日付 op.cod を返していれば、前からの日付の箱）・codEst の無い前の形の答えは前の字のまま
@@ -41,13 +42,13 @@ const REAL_NEEDS = process.env.NEEDS_JSON ? fs.readFileSync(process.env.NEEDS_JS
 const REAL_EN = process.env.CARDS_EN_JSON ? fs.readFileSync(process.env.CARDS_EN_JSON, 'utf8') : '';
 
 // ---- 作り物のカード（実在の案件ではない・番号も名前も試験用） ----
-const fake = (i, o = {}) => ({ id: 'TS-' + (i + 1), name: '試験の案件' + (i + 1), pref: '試験県', muni: '試験市', voltage: i % 3 ? '高圧' : '特別高圧', saleType: '完成渡し', mw: 2, capacityMwh: 8, img: 'cover', recommend: i === 0, viewersTotal: 5, gs: { level: 0, steps: [{ key: 'study' }, { key: 'apply' }] }, ...o });
+const fake = (i, o = {}) => ({ id: 'TS-' + (i + 1), ready: 1, name: '試験の案件' + (i + 1), pref: '試験県', muni: '試験市', voltage: i % 3 ? '高圧' : '特別高圧', saleType: '完成渡し', mw: 2, capacityMwh: 8, img: 'cover', recommend: i === 0, viewersTotal: 5, gs: { level: 0, steps: [{ key: 'study' }, { key: 'apply' }] }, ...o });
 const CARDS = {
-  normal: { cards: [fake(0, { img: '' }), fake(1, { img: '' }), fake(2, { locked: true }), fake(3), fake(4), fake(5, { img: 'sat' }), fake(6), fake(7)] },
+  normal: { cards: [fake(0, { img: '' }), fake(1, { img: '' }), fake(2, { locked: true }), fake(8, { ready: 0 }), fake(9, { ready: undefined }), fake(3), fake(4), fake(5, { img: 'sat' }), fake(6), fake(7)] },
   empty: { cards: [] }
 };
 // ---- 作り物の英語のカード（?lang=en の答えの形: 名前と placeEn は英語・電圧と渡し方は日本語の決まった値）。英語で返らない物も混ぜておく ----
-const fakeEn = (i, o = {}) => ({ id: 'TE-' + (i + 1), name: 'Test project ' + (i + 1), pref: '試験県', muni: '試験市', placeEn: 'Test City, Test Prefecture', voltage: i % 3 ? '高圧' : '特別高圧', saleType: '完成渡し', mw: 2, capacityMwh: 8, img: 'cover', recommend: i === 0, viewersTotal: 5, gs: { level: 0, now: '接続検討の回答', steps: [{ key: 'study' }, { key: 'apply' }] }, ...o });
+const fakeEn = (i, o = {}) => ({ id: 'TE-' + (i + 1), ready: 1, name: 'Test project ' + (i + 1), pref: '試験県', muni: '試験市', placeEn: 'Test City, Test Prefecture', voltage: i % 3 ? '高圧' : '特別高圧', saleType: '完成渡し', mw: 2, capacityMwh: 8, img: 'cover', recommend: i === 0, viewersTotal: 5, gs: { level: 0, now: '接続検討の回答', steps: [{ key: 'study' }, { key: 'apply' }] }, ...o });
 const CARDS_EN = {
   normal: { cards: [fakeEn(0, { name: '試験の案件（英語の名前なし）' }), fakeEn(1, { locked: true }), fakeEn(2, { placeEn: '' }), fakeEn(3, { saleType: '試験の渡し方', gs: { level: 0, now: '試験の段', steps: [{ key: 'unknown' }] } }), fakeEn(4, { op: { running: true, ym: '2026-09' } }), fakeEn(5, { placeEn: '試験県 試験市' }), fakeEn(6)] },
   empty: { cards: [] }
@@ -177,13 +178,13 @@ for (const url of YES) {
   ok(at + '帯が1つ・カード4枚・見出し・一覧へのリンク', s.n === 1 && s.cards === 4 && s.head === 'いま売りに出ている蓄電所' && s.more, JSON.stringify(s));
   ok(at + '本文の後・下の帯の前', s.afterH1 && s.beforeFooter, JSON.stringify(s));
   ok(at + '価格の字が無い・入れ物は data-placement=strip', !s.price && s.placement === 'strip', JSON.stringify(s));
-  ok(at + '写真のある物を先に・限定は使わない', REAL || JSON.stringify(s.ids) === JSON.stringify(['TS-4', 'TS-5', 'TS-6', 'TS-7']), JSON.stringify(s.ids));
+  ok(at + '材料のそろった案件（ready）だけ・限定は使わない', REAL || JSON.stringify(s.ids) === JSON.stringify(['TS-4', 'TS-5', 'TS-6', 'TS-7']), JSON.stringify(s.ids));
   ok(at + '案件の帯（買主のリクエストの帯ではない）', s.kind === 'deals' && s.ncards === 0, JSON.stringify(s));
-  ok(at + '下へ飛んだ時は、早い位置の2つ目の帯を差さない（途中で頁が伸びて、着く所がずれないように）', s.mid === 0, String(s.mid));
+  if (url === '/research') ok(at + '帯が出たら、文字の案内の箱は隠す', await p.eval(`getComputedStyle(document.querySelector('[data-mk-end]')).display === 'none'`));
   if (url === '/company') ok(at + '「3つの入口」の段のすぐ後・代表メッセージの段の前', s.prev === 'entrances' && s.next === 'message', `${s.prev} / ${s.next}`);
   if (url === '/market-data') {
-    const pos = await p.eval(`(() => { const w = document.querySelector('.mks-wrap'), a = w.previousElementSibling, b = w.nextElementSibling; return { prevHero: !!a && a.matches('section.hero'), nextMd: !!b && b.matches('section.md'), firstMd: document.querySelector('section.md') === w, h2: (b && b.querySelector('h2') || {}).textContent || '', top: Math.round(w.getBoundingClientRect().top + scrollY), h: document.documentElement.scrollHeight }; })()`);
-    ok(at + '冒頭の段のすぐ後・最初の集計の段の前（頁の上のほう）', pos.prevHero && pos.nextMd && pos.firstMd && pos.top < pos.h * 0.25, JSON.stringify(pos));
+    const pos = await p.eval(`(() => { const w = document.querySelector('.mks-wrap'), b = w.nextElementSibling, md = [...document.querySelectorAll('section.md')].filter((x) => x !== w); return { next: !!b && b.matches('section.cta'), after: md.length > 2 && md.every((x) => !!(x.compareDocumentPosition(w) & 4)) }; })()`);
+    ok(at + '集計の段を全部読み終えた後ろ・下の案内の段の前（2026-12-17）', pos.next && pos.after, JSON.stringify(pos));
   }
   if (url === '/transfer' || url === '/investors' || url === '/glossary') ok(at + '下の案内の段の前', /(^|\s)cta(\s|$)/.test(s.next) || s.next === 'contact', `${s.prev} / ${s.next}`);
   await p.shot('pc' + url.replace(/\//g, '_'));
@@ -220,7 +221,6 @@ for (const url of YES_EN) {
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
   ok(at + '英語の帯が1つ・カード4枚・英語の見出し・英語の一覧へのリンク', s.n === 1 && s.kind === 'deals' && s.cards === 4 && s.head === 'Battery storage projects on sale now' && s.moreEn && s.moreText === 'See all projects →', JSON.stringify(s));
   ok(at + 'カードの口は ?lang=en だけを読む', JSON.stringify(p.asked) === JSON.stringify(['en']), JSON.stringify(p.asked));
-  ok(at + '下へ飛んだ時は、早い位置の2つ目の帯を差さない', s.mid === 0, String(s.mid));
   ok(at + '帯の中に日本語の字が無い（見出し・カード・絵の説明）', REAL_EN ? true : !s.ja, s.text.slice(0, 300));
   ok(at + '価格の字が無い・入れ物は data-placement=strip', !s.price && !/JPY|¥|price/i.test(s.text) && s.placement === 'strip', s.text.slice(0, 300));
   ok(at + '英語の名前が返らない物・限定の物は使わない（口の並びの頭から）', REAL_EN || JSON.stringify(s.ids) === JSON.stringify(['TE-3', 'TE-4', 'TE-5', 'TE-6']), JSON.stringify(s.ids));
@@ -228,8 +228,8 @@ for (const url of YES_EN) {
   ok(at + '本文の後・下の帯の前', s.afterH1 && s.beforeFooter, JSON.stringify(s));
   if (url === '/en/company') ok(at + '3つの入口の段のすぐ後・代表メッセージの段の前', s.prev === 'entrances' && s.next === 'message', `${s.prev} / ${s.next}`);
   if (url === '/en/market-data') {
-    const pos = await p.eval(`(() => { const w = document.querySelector('.mks-wrap'), a = w.previousElementSibling, b = w.nextElementSibling; return { prevHero: !!a && a.matches('section.hero'), nextMd: !!b && b.matches('section.md'), top: Math.round(w.getBoundingClientRect().top + scrollY), h: document.documentElement.scrollHeight }; })()`);
-    ok(at + '冒頭の段のすぐ後・最初の集計の段の前（頁の上のほう）', pos.prevHero && pos.nextMd && pos.top < pos.h * 0.25, JSON.stringify(pos));
+    const pos = await p.eval(`(() => { const w = document.querySelector('.mks-wrap'), b = w.nextElementSibling, md = [...document.querySelectorAll('section.md')].filter((x) => x !== w); return { next: !!b && b.matches('section.cta'), after: md.length > 2 && md.every((x) => !!(x.compareDocumentPosition(w) & 4)) }; })()`);
+    ok(at + '集計の段を全部読み終えた後ろ・下の案内の段の前（2026-12-17）', pos.next && pos.after, JSON.stringify(pos));
   }
   if (url === '/en/knowledge') ok(at + '終わりの問い合わせの箱の前・頁の幅に収まる段として差す', await p.eval(`(() => { const w = document.querySelector('.mks-wrap'), b = document.querySelector('.mks'); const r = b.getBoundingClientRect(); return w.matches('section.mks-sec') && !!w.nextElementSibling && w.nextElementSibling.matches('div.cta') && r.left >= 16 && r.right <= innerWidth - 16 && r.width <= 1100; })()`), `${s.prev} / ${s.next}`);
   if (url === '/en/thanks') ok(at + '下の帯のすぐ前', /scix-footer/.test(s.next) && s.end, `${s.prev} / ${s.next} / ${s.end}`);
@@ -264,39 +264,27 @@ for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals
   await p.close();
 }
 
-// ---- 1e. 早い位置の2つ目の帯（2026-12-01・市場ノートの毎朝の頁と月号・日英）: その所で送りが止まると出る・置き場の印は strip-mid・口は1回だけ読む ----
+// ---- 1e. 途中に帯を差さない（2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）: 月号・入口を上から下まで少しずつ送っても、帯は中身の終わりの1つだけ ----
 {
   const latest = fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1)[0];
-  for (const [url, prev] of [['/research/flash', 'outlook'], ['/en/research/flash', 'outlook'], ['/research/' + latest, ''], ['/en/research/' + latest, '']]) {
+  for (const url of ['/research/' + latest, '/en/research/' + latest, '/research']) {
     for (const mobile of [false, true]) {
       const p = await page(mobile ? { w: 375, h: 812, mobile: true } : {}); await p.go(BASE + url); const at = `[${url}${mobile ? ' 375px' : ''}] `;
-      if (prev) {   // 2026-12-08〜 毎朝の頁の #outlook は「くわしく」の中＝閉じている間は差さない（数える）→ 開いてから送る
-        const shut = await p.eval(`(() => { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); return new Promise((r) => setTimeout(() => r({ mid: document.querySelectorAll('.mks.mks-m').length, open: !!(document.getElementById('more') || {}).open }), 600)); })()`);
-        ok(at + '「くわしく」を閉じている間は、早い位置の帯を差さない', shut.mid === 0 && !shut.open, JSON.stringify(shut));
-        await p.eval(`(() => { const d = document.getElementById('more'); if (d) d.open = true; window.dispatchEvent(new Event('resize')); })()`);
-        await sleep(300);
-      }
-      await p.eval(`(() => { const sl = [...document.querySelectorAll('.mks-slot')][0]; if (sl) window.scrollTo({ top: sl.getBoundingClientRect().top + scrollY - 300, behavior: 'instant' }); })()`);
-      await sleep(1500);
-      const m = await p.eval(`(() => { const b = document.querySelector('.mks.mks-m'), w = b && b.closest('.mks-wrap'); return { n: document.querySelectorAll('.mks.mks-m').length, end: document.querySelectorAll('.mks:not(.mks-m)').length, slot: document.querySelectorAll('.mks-slot').length,
-        placement: b ? b.getAttribute('data-placement') : '', links: b ? [...b.querySelectorAll('a')].every((a) => a.getAttribute('data-placement') === 'strip-mid') : false, cards: b ? b.querySelectorAll('article.sc').length : 0,
-        prev: w && w.previousElementSibling ? w.previousElementSibling.id || '' : '', prevH2: w && w.previousElementSibling && w.previousElementSibling.querySelector('h2') ? w.previousElementSibling.querySelector('h2').textContent : '', nextSec: !!(w && w.nextElementSibling && w.nextElementSibling.matches('section.md')),
-        vis: b ? [...b.querySelectorAll('article.sc')].filter((x) => x.getBoundingClientRect().width > 0).length : 0, cw: b ? Math.round(b.getBoundingClientRect().width) : 0, bh: b ? Math.round(b.getBoundingClientRect().height) : 0,
-        price: b ? /[0-9]\\s*(億|万)?円|税抜|税込|JPY|¥/.test(b.textContent) : true, scrollW: document.documentElement.scrollWidth, W: innerWidth }; })()`);
-      ok(at + '早い位置の帯が1つ・カード4枚・置き場の印は strip-mid（帯の中のリンクも）・価格の字が無い', m.n === 1 && m.cards === 4 && m.placement === 'strip-mid' && m.links && !m.price, JSON.stringify(m));
-      ok(at + '見えるカード: スマホは4枚（横に送る）・PC で2列になる幅は1段の2枚だけ（縦が1画面を越えない）', mobile ? m.vis === 4 : (m.cw >= 1000 ? m.vis === 4 : m.vis === 2 && m.bh < 700), JSON.stringify(m));
-      ok(at + '差す所: ' + (prev ? '「管区を並べて見る」の節（#outlook）のすぐ後（「くわしく」を開いた時）' : '「今月の動き3つ」の節のすぐ後') + '・次も節', (prev ? m.prev === prev : /今月の動き|Three trends/.test(m.prevH2)) && m.nextSec, JSON.stringify(m));
-      // 2026-12-16: 毎朝の頁は底の帯を出さない（「ひと目で」の終わりに稼ぎの管区の帯＝/earn-road.js・scripts/selftest_earn_road.mjs）。月号は今までどおり1つ
-      ok(at + (prev ? '底の帯は出さない' : '底の帯も今までどおり1つ') + '・仮の枠が残らない・カードの口は1回だけ読む（帯の部品が読む分）・頁が横に広がらない', m.end === (prev ? 0 : 1) && m.slot === 0 && p.asked.length === 1 && m.scrollW <= m.W, JSON.stringify(m) + JSON.stringify(p.asked));
+      const m = await p.eval(`(async () => { window.scrollTo({ top: 0, behavior: 'instant' }); for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 90)); }
+        const b = [...document.querySelectorAll('.mks')], w = b[0] && b[0].closest('.mks-wrap'), h2 = [...document.querySelectorAll('section.md h2')].filter((x) => !x.closest('.mks-wrap'));
+        const after = w ? h2.filter((x) => w.compareDocumentPosition(x) & 4).map((x) => x.textContent) : [];
+        return { n: b.length, mid: document.querySelectorAll('.mks-m, [data-placement="strip-mid"], [data-placement="area-why"]').length, slot: document.querySelectorAll('.mks-slot').length, after, scrollW: document.documentElement.scrollWidth, W: innerWidth }; })()`);
+      ok(at + '帯は1つ・途中の帯と管区の行が無い・仮の枠が残らない・横に広がらない', m.n === 1 && m.mid === 0 && m.slot === 0 && m.scrollW <= m.W, JSON.stringify(m));
+      ok(at + '帯の後ろに残る見出しは、引用のしかた・案内の段だけ', m.after.length <= 2, JSON.stringify(m.after));
       await p.close();
     }
   }
 }
 
-// ---- 1f. 毎朝の頁（日・英）: 底の帯は出さない（2026-12-16・「ひと目で」の終わりに稼ぎの管区の帯＝/earn-road.js。くわしい中身は scripts/selftest_earn_road.mjs） ----
+// ---- 1f. 毎朝の頁（日・英）: この帯は出さない（頁の中身の終わりに稼ぎの管区の帯＝/earn-road.js。くわしい中身は scripts/selftest_earn_road.mjs） ----
 for (const url of ['/research/flash', '/en/research/flash']) {
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
-  ok(at + '底の帯は出さない・帯の部品は読む（「くわしく」の中の早い位置の帯のため）・稼ぎの管区の帯の部品も読む', s.n === 0 && s.loaded && (await p.eval(`!!document.querySelector('script[src="/earn-road.js"]') && window.SCIX_STRIP.noEnd === true`)), JSON.stringify(s));
+  ok(at + '帯の部品は読まない・稼ぎの管区の帯の部品だけを読む', s.n === 0 && !s.loaded && (await p.eval(`!!document.querySelector('script[src="/earn-road.js"]')`)), JSON.stringify(s));
   await p.close();
 }
 
@@ -368,27 +356,26 @@ for (const url of ['/research', '/knowledge', '/company', '/market-data', '/en/m
     for (const mobile of [false, true]) {
       const p = await page(mobile ? { w: 375, h: 812, mobile: true } : {}); await p.go(BASE + url); const at = `[${url}${mobile ? ' 375px' : ''}] `;
       const r = await p.eval(`(() => {
-        const e = [...document.querySelectorAll('p.scix-entry')], top = e.find((x) => x.getAttribute('data-placement') === 'col-top'), end = e.find((x) => x.getAttribute('data-placement') === 'col-end');
+        const e = [...document.querySelectorAll('p.scix-entry')], end = e.find((x) => x.getAttribute('data-placement') === 'col-end');
         const h1 = document.querySelector('h1'), ab = document.querySelector('.author-box');
         const body = (document.querySelector('.article-body') || document.querySelector('.column-container') || document.body);
         const h2s = [...body.querySelectorAll('h2')].filter((h) => !h.closest('[data-scix-faq], .scix-faq') && !/よくある質問|FAQ|Frequently|常见问题|出典|出处|出どころ|Sources|参考|Primary sources|Reference tables/.test(h.textContent));
-        const firstH2 = h2s[0], lastH2 = h2s[h2s.length - 1];
+        const lastH2 = h2s[h2s.length - 1];
         const a = (x) => x && x.querySelector('a');
-        const y = (x) => x ? Math.round(x.getBoundingClientRect().top + scrollY) : -1;
-        return { n: e.length, top: !!top, end: !!end, hrefTop: a(top) ? a(top).getAttribute('href') : '', hrefEnd: a(end) ? a(end).getAttribute('href') : '',
-          topBeforeH2: !!(top && firstH2 && (top.compareDocumentPosition(firstH2) & 4)), topAfterH1: !!(top && h1 && (h1.compareDocumentPosition(top) & 4)),
+        return { n: e.length, end: !!end, hrefEnd: a(end) ? a(end).getAttribute('href') : '',
+          early: lastH2 ? [...document.querySelectorAll('a[href^="https://dealroom.scix.co.jp"]')].filter((x) => !x.closest('header, nav, .scix-header, .scix-ft, footer') && h1 && (h1.compareDocumentPosition(x) & 4) && (x.compareDocumentPosition(lastH2) & 4)).filter((x) => x.closest('p.scix-entry, .scix-midcta, aside, .cta-section')).length : 0,
           endAfterBody: !!(end && lastH2 && (lastH2.compareDocumentPosition(end) & 4)), endBeforeAuthor: !!(end && ab && (end.compareDocumentPosition(ab) & 4)),
-          yTop: y(top), H: innerHeight, strip: document.querySelectorAll('.mks').length, loaded: !!document.querySelector('script[src="/market-strip.js"]'),
+          strip: document.querySelectorAll('.mks').length, loaded: !!document.querySelector('script[src="/market-strip.js"]'),
           price: /[0-9]\\s*(億|万)?円|税抜|税込|JPY|¥/.test(e.map((x) => x.textContent).join('')), scrollW: document.documentElement.scrollWidth, W: innerWidth,
           ja: /[\\u3040-\\u30ff]/.test(e.map((x) => x.textContent).join('')) };
       })()`);
-      ok(at + '入口が読み始めと本文の終わりに1つずつ', r.n === 2 && r.top && r.end, JSON.stringify(r));
-      ok(at + '読み始め: h1 の後・本文の最初の見出しの前', r.topAfterH1 && r.topBeforeH2, JSON.stringify(r));
+      ok(at + '入口は本文の終わりの1つだけ（題のすぐ下には置かない・2026-12-17）', r.n === 1 && r.end, JSON.stringify(r));
+      ok(at + '本文の最後の見出しより前に、宣伝の箱・行が無い', r.early === 0, JSON.stringify(r));
       ok(at + '本文の終わり: 最後の本文の見出しの後・監修の欄の前', r.endAfterBody && r.endBeforeAuthor, JSON.stringify(r));
       const q = (h) => { try { const u = new URL(h); return { base: u.origin + u.pathname.replace(/\/$/, (u.pathname === '/' ? '/' : '')), src: u.searchParams.get('src'), pos: u.searchParams.get('pos') }; } catch { return {}; } };
-      const qt = q(r.hrefTop), qe = q(r.hrefEnd);
-      ok(at + '行き先は表のとおり（英語・中国語の頁は英語の一覧）・印は ?src=' + mark + '&pos=top|end（マーケットが読める形）',
-        qt.base === want && qe.base === want && qt.src === mark && qe.src === mark && qt.pos === 'top' && qe.pos === 'end' && mark.length <= 48 && SITE_MARK_RX.test(mark), JSON.stringify([qt, qe, want]));
+      const qe = q(r.hrefEnd);
+      ok(at + '行き先は表のとおり（英語・中国語の頁は英語の一覧）・印は ?src=' + mark + '&pos=end（マーケットが読める形）',
+        qe.base === want && qe.src === mark && qe.pos === 'end' && mark.length <= 48 && SITE_MARK_RX.test(mark), JSON.stringify([qe, want]));
       ok(at + 'コラムに写真の帯を出さない・部品も読まない', r.strip === 0 && !r.loaded, JSON.stringify(r));
       ok(at + '価格の字が無い' + (lang === 'ja' ? '' : '・日本語のかなが無い'), !r.price && (lang === 'ja' || !r.ja), JSON.stringify(r));
       ok(at + '頁が横に広がらない', r.scrollW <= r.W, JSON.stringify(r));
@@ -397,15 +384,15 @@ for (const url of ['/research', '/knowledge', '/company', '/market-data', '/en/m
           window.__ev = []; window.__cta = []; window.gtag = function (a, b, c) { if (b === 'market_click') window.__ev.push(c); if (b === 'cta_click') window.__cta.push(c); };
           document.addEventListener('click', (e) => e.preventDefault());
           const out = [];
-          for (const a of [document.querySelector('p.scix-entry[data-placement="col-top"] a'), document.querySelector('p.scix-entry[data-placement="col-end"] a')]) {
+          for (const a of [document.querySelector('p.scix-entry[data-placement="col-end"] a')]) {
             a.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
             out.push(new URL(a.href).searchParams.get('src') + '&' + new URL(a.href).searchParams.get('pos'));
           }
           return { src: out, ev: window.__ev.map((e) => e.placement + ':' + e.src_mark), cta: window.__cta.map((e) => e.placement + ':' + e.target + ':' + e.src_mark) };
         })()`);
-        ok(at + '押しても印は替わらない（?src=' + mark + '&pos=…）', JSON.stringify(g.src) === JSON.stringify([mark + '&top', mark + '&end']), JSON.stringify(g));
-        ok(at + 'GA4 market_click は placement=col-top・col-end、src_mark=' + mark, JSON.stringify(g.ev) === JSON.stringify(['col-top:' + mark, 'col-end:' + mark]), JSON.stringify(g));
-        ok(at + 'GA4 cta_click も1回ずつ（placement=col-top・col-end・target=market）', JSON.stringify(g.cta) === JSON.stringify(['col-top:market:' + mark, 'col-end:market:' + mark]), JSON.stringify(g));
+        ok(at + '押しても印は替わらない（?src=' + mark + '&pos=…）', JSON.stringify(g.src) === JSON.stringify([mark + '&end']), JSON.stringify(g));
+        ok(at + 'GA4 market_click は placement=col-end、src_mark=' + mark, JSON.stringify(g.ev) === JSON.stringify(['col-end:' + mark]), JSON.stringify(g));
+        ok(at + 'GA4 cta_click も1回ずつ（placement=col-end・target=market）', JSON.stringify(g.cta) === JSON.stringify(['col-end:market:' + mark]), JSON.stringify(g));
       }
       if (SHOTS) {
         // 写し: 最初の画面（頁の頭から）と、本文の終わりの入口のまわり
@@ -416,7 +403,6 @@ for (const url of ['/research', '/knowledge', '/company', '/market-data', '/en/m
         const r2 = await p.S('Page.captureScreenshot', { format: 'png', clip: c, captureBeyondViewport: true });
         fs.writeFileSync(path.join(SHOTS, 'entry_' + (mobile ? 'sp' : 'pc') + url.replace(/\//g, '_') + '_end.png'), Buffer.from(r2.data, 'base64'));
       }
-      if (!mobile) console.log(`  ${url} 読み始めの入口の位置 y=${r.yTop}px（画面の高さ ${r.H}px）`);
       await p.close();
     }
   }

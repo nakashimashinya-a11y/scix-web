@@ -494,18 +494,16 @@ def contact_market(lang: str) -> str:
 
 
 # (頁, 言葉, 途中の目印〔前に置く〕, 末尾の目印〔後に置く〕, 末尾の目印を探し始める所)
+# 2026-12-17: 途中の箱（cta-mid）は全部やめた＝途中の目印は None（中島「ナレッジの価値をなくしてまで広告しない」）。末尾のボタンだけ残す
 CTA_PAGES = [
-    ("en/knowledge.html", "en", '<div class="cat-block" id="cat-market">', 'href="/en/contact" class="cb">Contact Us →</a>', '<div class="cta">'),
-    ("zh-knowledge.html", "zh", '<!-- scix-g:anchor-market:begin -->', '<a class="cta-btn" href="/zh-contact">申请保密演示文稿 →</a>', None),
-    ("en/glossary.html", "en", '<section class="md" id="c-2">', None, None),
-    ("zh-glossary.html", "zh", '<section class="md" id="c-2">', None, None),
-    ("en/qa.html", "en", '<h2 class="sec" id="sec-after">', 'en/contact" class="cta-btn">Contact us →</a>', '<div class="cta-section">'),
-    ("zh-qa.html", "zh", '<h2 class="sec" id="sec-after">', 'zh-contact" class="cta-btn">联系我们 →</a>', '<div class="cta-section">'),
-    ("en/primer.html", "en", '<h2 id="rights">', 'class="cta-btn">Start a confidential conversation →</a>', '<div class="cta-box">'),
-    ("zh-primer.html", "zh", '<h2 id="rights">', 'class="cta-btn">开始保密沟通 →</a>', '<div class="cta-box">'),
+    ("en/knowledge.html", "en", None, 'href="/en/contact" class="cb">Contact Us →</a>', '<div class="cta">'),
+    ("zh-knowledge.html", "zh", None, '<a class="cta-btn" href="/zh-contact">申请保密演示文稿 →</a>', None),
+    ("en/qa.html", "en", None, 'en/contact" class="cta-btn">Contact us →</a>', '<div class="cta-section">'),
+    ("zh-qa.html", "zh", None, 'zh-contact" class="cta-btn">联系我们 →</a>', '<div class="cta-section">'),
+    ("en/primer.html", "en", None, 'class="cta-btn">Start a confidential conversation →</a>', '<div class="cta-box">'),
+    ("zh-primer.html", "zh", None, 'class="cta-btn">开始保密沟通 →</a>', '<div class="cta-box">'),
     ("en/company.html", "en", None, 'href="/en/contact" class="btn-primary">Contact us →</a>', '<section class="cta" id="contact">'),
-    ("en/faq.html", "en", '<section class="f-sec alt" id="terms">', None, None),
-    ("en/market-entry-guide.html", "en", '<h2>5. Grid-connection mechanics, in brief</h2>', 'href="/en/contact" class="cta-button">Contact us →</a>', '<div class="cta-box">'),
+    ("en/market-entry-guide.html", "en", None, 'href="/en/contact" class="cta-button">Contact us →</a>', '<div class="cta-box">'),
 ]
 # 今ある行き先がマーケットのリンクに、data-cta の印を付ける（無いときだけ・何度回しても同じ）
 ATTR_MARKS = [

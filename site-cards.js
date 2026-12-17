@@ -182,12 +182,13 @@
     var real = !c.locked && (c.img === 'cover' || c.img === 'sat');
     var src = real ? MARKET + '/api/open/photo?id=' + encodeURIComponent(c.id) + photoVer(c) : ART[vk];
     var alt = real ? (c.img === 'cover' ? L.photo : L.aerial) : '';
+    var kind = real ? ' data-k="' + esc(c.img) + '"' : '';   // sat＝航空写真（theme.css が、焼いてある出典の字を切らない位置にそろえる）
     if (real && i >= EAGER && LAZY_OK) {   // 最初の画面の外の写真は、近づいてから読む（下の lazyPhotos）。それまでは電圧ごとの絵
       return '<img class="art" src="' + esc(ART[vk]) + '" width="640" height="360" alt="" decoding="async" data-art="' + esc(ART[vk]) +
-        '" data-ph="' + esc(src) + '" data-alt="' + esc(alt) + '">';
+        '"' + kind + ' data-ph="' + esc(src) + '" data-alt="' + esc(alt) + '">';
     }
     return '<img class="' + (real ? 'ph' : 'art') + '" src="' + esc(src) + '" width="640" height="360" alt="' + esc(alt) + '"' +
-      (i === 0 && real ? ' fetchpriority="high"' : '') + (i < EAGER ? '' : ' loading="lazy"') + ' decoding="async" data-art="' + esc(ART[vk]) + '">';
+      (i === 0 && real ? ' fetchpriority="high"' : '') + (i < EAGER ? '' : ' loading="lazy"') + kind + ' decoding="async" data-art="' + esc(ART[vk]) + '">';
   }
   function cardHtml(c, i) {
     var vk = voltKey(c.voltage), vname = voltJa(c.voltage);
@@ -340,7 +341,8 @@
   }
 
   function loadCards() {
-    var url = MARKET + '/api/open/cards?limit=' + LIMIT + '&lang=' + dataLang;
+    // ready=1＝価格・時期・規模・電力の手続き・写真のそろった案件だけ（2026-12-17 中島「中途半端な材料が揃ってない…は広告として逆にベスマの価値を下げる」）
+    var url = MARKET + '/api/open/cards?ready=1&limit=' + LIMIT + '&lang=' + dataLang;
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, TIMEOUT_MS);
     var opts = { mode: 'cors', credentials: 'omit', headers: { Accept: 'application/json' } };

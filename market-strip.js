@@ -6,12 +6,12 @@
    文字のリンクだけの市場ノート・コラム・ナレッジの入口はほとんど押されなかった（中島「クリック数とかで戦略を変えていって」）。
 
    出す頁（header.js の 7g の stripWanted だけが決め、当たる頁でだけ load の後にこの部品を読む）:
-     ・市場ノート /research・/research/flash・/research/<YYYY-MM>・/research/data … 常に
+     ・市場ノート /research・/research/<YYYY-MM>・/research/data … 常に（毎朝の頁 /research/flash は /earn-road.js の帯だけ）
      ・ナレッジの入口 /knowledge … 常に
      ・コラム（日・英・中）… 出さない（2026-12-02 まで日本語のコラムの半分に出して比べた＝式 sum(ord(ch) for ch in slug) % 2 == 0。
        帯のある側 594→10（1.7%）・無い側 664→14（2.1%）で差が無かったので外し、話に合う売り案件の頁への1行の入口を HTML に焼いた
        ＝scripts/add_column_market_entry.py。下の「コラムは本文の終わり」の差す所の決め方（spot）は、使わなくなったが残してある）
-     ・英語・中国語・トップ・/market-data・入力のフォームの頁には出さない
+     ・中国語・トップ・入力のフォームの頁には出さない（英語の頁と /market-data は下の段）
    出す所: コラムは本文の終わり（関連の記事・よくある質問・近い話題・全体像・監修の欄のうち、h1 より後で一番先に来る物の前）。
            市場ノートは本文の終わり（引用のしかたの段か、下の案内の段の前・無ければ下の帯の前）。ナレッジは書き手の欄の段の前。
    中身: 見出し「いま売りに出ている蓄電所」・カード4枚（写真のある物を先に・口の並びの頭から）・「一覧を見る →」。
@@ -24,15 +24,14 @@
    2026-11-25（2）広げた（GA4・日本・直近7日: 表示が多いのにマーケットへ送れていない、帯の無い頁。コラムの半分の比べは変えない）:
      ・会社案内 /company … 「3つの入口」の段のすぐ後（代表メッセージの段の前）に案件の帯
      ・買い手向けの頁 /transfer・/investors・/for/major・/for/sme、読み物の残り /qa・/faq・/glossary … 終わり（下の案内の段の前・無ければ最後の段の前・無ければ下の帯の前）に案件の帯
-     ・柱の頁 /guide-<slug> … 本文の終わり（このテーマのコラムの段か、よくある質問の段の前）に案件の帯
+     ・柱の頁 /guide-<slug> … 本文の終わり（「次にすること」の前・2026-12-17 まではこのテーマのコラムの段の前）に案件の帯
      ・売りたい方の頁 /sourcing … 「売り方は2つ」の段のすぐ後に、買主のリクエストの帯（header.js が window.SCIX_STRIP.kind='needs' を渡す）
        中身: 見出し「いま買主が探している蓄電所」・札3枚（口の並びの頭から）・「買主のリクエストをすべて見る →」。
              札は 買主の属性（資本・上場の区分・業種）と、決まった選択肢の行（エリア・電圧・買い方・運転開始・電力の手続き）だけ。価格・社名・自由に書いた文は出さない（口も返さない）。
              「この買主に提案する →」はマーケットの /needs?need=<番号>（ログイン中の売主はそのまま提案の窓・ログイン前は一覧）。
        元: 蓄電所マーケットのログイン前の買主のリクエストの口 /api/open/needs（マーケットの /needs の頁がログイン前に読む口と同じ）。
      ・出さない頁: /grid-storage・/fund・入力のフォームの頁・/partners・報道の頁・方針の頁・広告の着地の頁・中国語・トップ
-   2026-11-25（2b）: 売り案件の市場データ /market-data … 冒頭の段（題と数字の札）のすぐ後に案件の帯。
-     プレスリリースの1本目のリンクの着き先で、着いた人は頁の頭を見るので、終わりでなく上に出す（会社案内と同じ考え方）。
+   2026-11-25（2b）: 売り案件の市場データ /market-data にも案件の帯（置き場は下の 2026-12-17）。
 
    2026-11-25（3）英語の頁と、送信後の頁（header.js が window.SCIX_STRIP.lang='en'・kind を渡す）:
      ・英語の頁: /en/knowledge・/en/research とその下・/en/company・/en/qa・/en/faq・/en/glossary・/en/guide-<slug>・（英語のコラムは 2026-12-02 から出さない）
@@ -44,19 +43,12 @@
      ・送信後の頁 /thanks: 案件の帯（売却の相談の送信後は買主のリクエストの帯）。下の帯の前に差す。新しい計測は足さない。
      ・中国語の頁には出さない（カードの口に中国語が無い・英語の帯を中国語の頁に出さない）。買主のリクエストの口は英語を返さないので、英語の頁に買主のリクエストの帯は出さない。
 
-   2026-12-01 市場ノートの頁に、早い位置の2つ目の帯（底の帯は残す）:
-     GA4（日本・2026-11-24〜30）で、毎朝の頁は表示280 → マーケットへ19回、月号と一覧は394 → 8回。帯は頁の底（高さ4万〜7万pxの終わり）にしか無く、そこまで読み進む人が少ない。
-     ・毎朝の頁 /research/flash（日・英）… 「管区を並べて見る」の節（#outlook）のすぐ後（次の節＝全国の流れの前）
-       → 2026-12-08〜 #outlook は「くわしく」（details#more）の中に畳まれた（2026-12-08 中島「ほとんどは簡単にみて…」）。畳まれている間は枠に大きさが無い＝差さない
-         （下の near）。開いた時に大きさの変化で見直して差す。畳んだままの人には、底の帯が「くわしく」のボタンのすぐ下に来る。
-     ・月号 /research/<YYYY-MM>（日・英）… 「今月の動き3つ」の節のすぐ後（次の節＝この号のデータの時点の前。見出しの形は scripts/build_reports.py の MOVES_RE と同じ）
-     目印（#outlook・見出し）が無ければ、2つ目は出さない（底の帯は今のまま）。
-     カードの口は1回だけ読む（2つの帯で同じ答えを使う）。早い位置の帯は並びの頭から4枚、底の帯は、写真のある物が8枚以上あればその次の4枚（足りなければ同じ4枚）。
-     印: 早い位置の帯は data-placement="strip-mid"（GA4 の market_click の placement で底の帯 strip と見分ける。出所の印は同じ頁の印）。
-     見た目: 早い位置の帯は、PC で2列になる幅では1段（2枚）だけ見せる（本文の途中に1画面を越える帯を置かない）。スマホは横に送る4枚のまま。
-   2026-12-16 毎朝の頁 /research/flash（日・英）は、底の帯を出さない（header.js の 7i が window.SCIX_STRIP.noEnd を渡す）。
-     「ひと目で」の段の終わりに、稼ぎを読んだ人を管区ごとの売り案件へ渡す帯（/earn-road.js・placement=earn-area）を出したため。
-     「くわしく」を閉じている間は、底の帯がその帯のすぐ下に来て、同じ案件の帯が2つ並んで見えた。早い位置の帯（strip-mid・「くわしく」の中）は残す。
+   2026-12-17 宣伝は読み終えた後ろにだけ（中島「ナレッジの価値をなくしてまで広告しない」「こうゆう中途半端な材料が揃ってない（つまり価格がない、連係時期不明とか）は
+   広告として逆にベスマの価値を下げる」）:
+     ・早い位置の2つ目の帯（placement=strip-mid・市場ノートの毎朝の頁と月号の途中）をやめた。帯は頁に1つ、中身の終わりだけ。
+     ・/market-data の帯も、冒頭の段のすぐ後から中身の終わり（下の案内の段の前）へ移した。
+     ・カードは、口の ?ready=1（価格・運転開始か連系の年月・出力と容量・電力の手続きの段・写真が全部ある案件）だけを読み、ready の印の無い物は使わない。
+     ・毎朝の頁 /research/flash には、この部品の帯を出さない（頁の終わりに管区ごとの帯 /earn-road.js がある。header.js の 7g）。
    ====================================================== */
 (function () {
   'use strict';
@@ -181,7 +173,7 @@
     var vk = voltKey(c.voltage) || 'hv', real = hasPhoto(c);
     var src = real ? MARKET + '/api/open/photo?id=' + encodeURIComponent(c.id) + photoVer(c) : ART[vk];
     var alt = real ? (c.img === 'cover' ? L.photo : L.aerial) : '';
-    return '<img class="' + (real ? 'ph' : 'art') + '" src="' + esc(src) + '" width="640" height="360" alt="' + esc(alt) + '" loading="lazy" decoding="async" data-art="' + esc(ART[vk]) + '">';
+    return '<img class="' + (real ? 'ph' : 'art') + '" src="' + esc(src) + '" width="640" height="360" alt="' + esc(alt) + '" loading="lazy" decoding="async"' + (real ? ' data-k="' + esc(c.img) + '"' : '') + ' data-art="' + esc(ART[vk]) + '">';
   }
   function cardHtml(c, where) {
     var vk = voltKey(c.voltage), vname = voltJa(c.voltage);
@@ -201,23 +193,15 @@
   // 口の並びの頭から。限定・名前の無い物は使わず、写真のある物を先に（同じ組の中は口の並びのまま）
   function pick(j) {
     if (!j || !Array.isArray(j.cards)) return null;
-    var withPh = [], noPh = [];
+    var out = [];
     for (var i = 0; i < j.cards.length; i++) {
       var c = j.cards[i];
-      if (!c || typeof c !== 'object' || c.locked || !ID_RX.test(String(c.id || '')) || !c.name) continue;
+      if (!c || typeof c !== 'object' || c.ready !== 1 || c.sold || c.locked || !ID_RX.test(String(c.id || '')) || !c.name) continue;
       if (LANG === 'en' && JA_RX.test(String(c.name))) continue;   // 英語の名前が返らない物は、英語の帯に使わない
-      (hasPhoto(c) ? withPh : noPh).push(c);
+      if (hasPhoto(c)) out.push(c);
     }
-    var out = withPh.concat(noPh);
-    out.ph = withPh.length;   // 写真のある物の数（底の帯を次の4枚にしてよいかを見る）
-    return out.length ? out : null;
+    return out.length ? out.slice(0, SHOW) : null;
   }
-  // 帯ごとの4枚: 早い位置の帯（strip-mid）は頭から。底の帯は、同じ頁に早い位置の帯があり、写真のある物が8枚以上の時だけ次の4枚（それ以外は今までどおり頭から）
-  function sliceFor(list, where, hasMid) {
-    if (where === 'strip' && hasMid && list.ph >= SHOW * 2) return list.slice(SHOW, SHOW * 2);
-    return list.slice(0, SHOW);
-  }
-
   // ---- 買主のリクエストの帯（kind=needs） ----
   // 言葉はマーケットの /needs の頁と同じ（「この買主に提案する」「相談できる」「会社の概要は確認中」）
   var N = { head: 'いま買主が探している蓄電所', more: '買主のリクエストをすべて見る →', go: 'この買主に提案する →', buyer: '買主', soft: '相談できる', unknown: '会社の概要は確認中' };
@@ -263,14 +247,13 @@
     '.mks-h{margin:0 0 12px;font-size:1.15rem;font-weight:900;line-height:1.4;color:var(--m-ink,#1F2A48);letter-spacing:.01em}' +
     '.mks .mks-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}' +
     '@container mks (min-width:1000px){.mks .mks-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mks .sc-spec{grid-template-columns:repeat(2,minmax(0,1fr))}.mks .sc-spec>div:last-child:nth-child(odd){grid-column:1/-1}}' +
-    // 早い位置の帯（.mks-m）: 帯が2列になる幅（PC で本文の幅が 1000px 未満）では1段＝2枚だけ見せる（2×2 だと縦が約1,050px＝1画面を越え、本文の途中としては重い。スマホの横送りと、4列になる広い幅は4枚のまま）
-    '@media (min-width:641px){@container mks (max-width:999.98px){.mks.mks-m .mks-grid>.sc:nth-child(n+3){display:none}}}' +
     '.mks a{border:0!important;box-shadow:none!important;background:none!important}' +
     '.mks .sc-img img{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important}' +
     '.mks .sc-spec small{display:block;font-size:10.5px;font-weight:700;color:#7A8496!important}' +
     '.mks .sc-name{margin:0!important;padding:0!important;border:0!important}' +
     '.mks .sc-name::before,.mks .sc-name::after{content:none!important}' +
     '.mks .mks-more{margin:14px 0 0!important;padding:0!important;text-align:right;font-size:.95rem;line-height:1.7}' +
+    '.mks .mks-area{margin:8px 0 0!important;padding:0!important;font-size:.92rem;line-height:2;overflow-wrap:anywhere}.mks .mks-area a{color:var(--m-ink,#1F2A48)!important;font-weight:700;white-space:nowrap}' +
     '.mks .mks-more a{color:var(--m-ink,#1F2A48)!important;font-weight:800;text-decoration:underline!important;text-decoration-color:#F59E0B!important;text-decoration-thickness:2px!important;text-underline-offset:3px}' +
     // 段として差す頁（会社案内・買い手向け・売りたい方の頁など）: 前後の段と同じ幅・同じ間
     ':where(.mks-in){max-width:1100px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px;box-sizing:border-box}' +
@@ -329,15 +312,6 @@
       var ge = first('div.related, div.related-box, h2#topics');
       return ge ? { before: ge, wrap: '' } : null;
     }
-    if (path === '/market-data') {   // 冒頭の段のすぐ後（最初の集計の段の前）。冒頭の段が無ければ、h1 より後の最初の集計の段の前
-      var mh = document.querySelector('section.hero'), mn = mh && mh.nextElementSibling;
-      if (!mn || !outside(mn) || mn.tagName !== 'SECTION') {
-        mn = null;
-        var ms = document.querySelectorAll('section.md');
-        for (var q = 0; q < ms.length && !mn; q++) if (after(ms[q]) && outside(ms[q])) mn = ms[q];
-      }
-      return mn && mn.parentNode ? { before: mn, wrap: 'md' } : null;
-    }
     // 2026-11-25（2）: 段として差す頁。目印の段が無ければ、下の案内の段 → 最後の段 → 下の帯 の前
     function sec(id) { var el = id && document.getElementById(id); el = el && (el.tagName === 'SECTION' ? el : el.closest('section')); return el && after(el) && outside(el) ? el : null; }
     function tail() {
@@ -349,42 +323,30 @@
       return t0 && t0.parentNode ? { before: t0, wrap: 'sec' } : null;
     }
     if (path.indexOf('/guide-') === 0) {
-      var gc = sec('cols') || sec('faq');
+      // 章・このテーマのコラム・よくある質問を読み終えた後ろ（「次にすること」の前・2026-12-17）。前の形の頁は、この段の前
+      var gc = document.querySelector('[data-scix-guide-cta="end"]') || sec('cols') || sec('faq');
       return gc ? { before: gc, wrap: '' } : null;
     }
     if (/^\/(?:transfer|investors|qa|faq|glossary|thanks|for\/[a-z0-9-]+)$/.test(path)) {
       var t1 = tail();
       return t1 && t1.parentNode ? { before: t1, wrap: 'sec' } : null;
     }
-    var cite = document.getElementById('cite'), citeSec = cite && cite.closest('section');
+    var cite = path === '/market-data' ? null : document.getElementById('cite'), citeSec = cite && cite.closest('section');
     var t = citeSec || document.querySelector('section.cta') || document.querySelector('footer.scix-footer');
     return t && t.parentNode ? { before: t, wrap: 'md' } : null;
   }
 
-  // 早い位置の2つ目の帯を差す所（市場ノートの毎朝の頁と月号だけ・案件の帯だけ）。目印が無ければ null＝出さない
-  var MOVES_RX = /今月の動き|(?:Three|3) (?:trends|things|moves|movements)/i;   // scripts/build_reports.py の MOVES_RE と同じ
-  function spotMid() {
-    if (KIND !== 'deals') return null;
-    var el = null;
-    if (path === '/research/flash') {
-      var o = document.getElementById('outlook');
-      el = o && o.tagName === 'SECTION' ? o.nextElementSibling : null;
-    } else if (/^\/research\/\d{4}-\d{2}$/.test(path)) {
-      var hs = document.querySelectorAll('section.md h2.md-h');
-      for (var i = 0; i < hs.length && !el; i++) {
-        if (!MOVES_RX.test(hs[i].textContent || '')) continue;
-        var sc = hs[i].closest('section');
-        el = sc ? sc.nextElementSibling : null;
-        break;
-      }
-    }
-    if (!el || el.tagName !== 'SECTION' || !el.parentNode || el.closest('header, footer, nav')) return null;
-    return { before: el, wrap: 'md' };
+  // 市場ノートの頁の帯だけ: 管区の入口の1行（北海道→九州の決まった順・北海道は都道府県の入口・件数は書かない）
+  var AREA_LIST = [['hokkaido', '北海道', 'Hokkaido'], ['tohoku', '東北', 'Tohoku'], ['tokyo', '東京', 'Tokyo'], ['chubu', '中部', 'Chubu'], ['hokuriku', '北陸', 'Hokuriku'],
+    ['kansai', '関西', 'Kansai'], ['chugoku', '中国', 'Chugoku'], ['shikoku', '四国', 'Shikoku'], ['kyushu', '九州', 'Kyushu']];
+  function areaRow() {
+    var en = LANG === 'en', out = [];
+    for (var i = 0; i < AREA_LIST.length; i++) out.push('<a target="_top" href="' + MARKET + (en ? '/en' : '') + (i ? '/catalog/area/' : '/catalog/pref/') + AREA_LIST[i][0] + '" data-placement="area-row">' + AREA_LIST[i][en ? 2 : 1] + '</a>');
+    return '<p class="mks-area" data-placement="area-row">' + (en ? 'By area: ' : '管区で見る: ') + out.join(en ? ' / ' : ' ／ ') + '</p>';
   }
 
-  function build(cards, wrap, where) {
-    var html = '', inner;
-    where = where === 'strip-mid' ? 'strip-mid' : 'strip';
+  function build(cards, wrap) {
+    var html = '', inner, where = 'strip';
     if (KIND === 'needs') {
       for (var k = 0; k < cards.length; k++) html += needHtml(cards[k]);
       inner = '<section class="mks mkn" data-placement="strip" data-nosnippet aria-label="' + esc(N.head) + '">' +
@@ -393,10 +355,10 @@
         '<p class="mks-more"><a target="_top" href="' + MARKET + '/needs" data-placement="strip">' + esc(N.more) + '</a></p></section>';
     } else {
       for (var i = 0; i < cards.length; i++) html += cardHtml(cards[i], where);
-      inner = '<section class="mks' + (where === 'strip-mid' ? ' mks-m' : '') + '" data-placement="' + where + '" data-nosnippet aria-label="' + esc(L.head) + '">' +
+      inner = '<section class="mks" data-placement="' + where + '" data-nosnippet aria-label="' + esc(L.head) + '">' +
         '<div class="mks-h" role="heading" aria-level="2">' + esc(L.head) + '</div>' +
         '<div class="sc-grid mks-grid">' + html + '</div>' +
-        '<p class="mks-more"><a target="_top" href="' + MARKET + (LANG === 'en' ? '/en' : '/') + '" data-placement="' + where + '">' + esc(L.more) + '</a></p></section>';
+        '<p class="mks-more"><a target="_top" href="' + MARKET + (LANG === 'en' ? '/en' : '/') + '" data-placement="' + where + '">' + esc(L.more) + '</a></p>' + (path.indexOf('/research') === 0 ? areaRow() : '') + '</section>';
     }
     var box = document.createElement(wrap === 'md' || wrap === 'sec' ? 'section' : 'div');
     if (wrap === 'md') { box.className = 'md mks-wrap'; inner = '<div class="container rp-body">' + inner + '</div>'; }
@@ -415,34 +377,25 @@
     return box;
   }
 
-  // カードの口は頁で1回だけ読む（帯が2つでも同じ答えを使う）。読めない・遅い・0枚 → null（待っている仮の枠は、近づいていない物も全部消す＝何も残さない）
-  var asked = null;
-  var watchers = [];   // 待っている帯（仮の枠と、見張りを止める関数）
-  function dropAll() {
-    var ws = watchers; watchers = [];
-    for (var i = 0; i < ws.length; i++) { try { ws[i].stop(); if (ws[i].slot.parentNode) ws[i].slot.parentNode.removeChild(ws[i].slot); } catch (e) { /* ignore */ } }
-  }
+  // カードの口は頁で1回だけ読む。読めない・遅い・0枚 → null（仮の枠を消して何も残さない）
   function ask() {
-    if (asked) return asked;
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
     var late = false;
     var timer = setTimeout(function () { late = true; if (ctl) ctl.abort(); }, TIMEOUT_MS);
     var opts = { mode: 'cors', credentials: 'omit', headers: { Accept: 'application/json' } };
     if (ctl) opts.signal = ctl.signal;
-    asked = fetch(MARKET + (KIND === 'needs' ? '/api/open/needs?lang=ja' : '/api/open/cards?limit=' + ASK + '&lang=' + LANG), opts)
+    return fetch(MARKET + (KIND === 'needs' ? '/api/open/needs?lang=ja' : '/api/open/cards?ready=1&limit=' + ASK + '&lang=' + LANG), opts)
       .then(function (r) { clearTimeout(timer); return r.ok ? r.json() : null; })
-      .then(function (j) { var list = late ? null : (KIND === 'needs' ? pickNeeds(j) : pick(j)); if (!list) dropAll(); return list; })
-      .catch(function () { clearTimeout(timer); dropAll(); return null; /* 読めなければ何も出さない */ });
-    return asked;
+      .then(function (j) { var list = late ? null : (KIND === 'needs' ? pickNeeds(j) : pick(j)); return list; })
+      .catch(function () { clearTimeout(timer); return null; /* 読めなければ何も出さない */ });
   }
 
   // 口の答え（list）で、仮の枠を帯に差し替える。読めない・0枚 → 仮の枠を消して何も出さない
-  function fill(slot, wrap, where, hasMid, list) {
+  function fill(slot, wrap, cards) {
     try {
-      var cards = list ? (KIND === 'needs' ? list : sliceFor(list, where, hasMid)) : null;
       if (!cards || !cards.length || !slot.parentNode) { if (slot.parentNode) slot.parentNode.removeChild(slot); return; }
       cssOnce();
-      var box = build(cards, wrap, where);
+      var box = build(cards, wrap);
       // 差す所が画面より上にあり、ブラウザが位置を保たない（overflow-anchor の無い）ときだけ、伸びた分を送って読んでいる所を動かさない
       var above = slot.getBoundingClientRect().top < 0;
       slot.parentNode.replaceChild(box, slot);
@@ -450,40 +403,28 @@
       if (nx) box.classList.add(nx.tagName === 'FOOTER' ? 'mks-end' : (nx.tagName !== 'SECTION' ? 'mks-gap' : 'mks-sec'));
       var anchorOk = !!(window.CSS && window.CSS.supports && window.CSS.supports('overflow-anchor', 'auto'));
       if (above && !anchorOk) window.scrollBy(0, box.getBoundingClientRect().height);
-      document.documentElement.setAttribute(where === 'strip-mid' ? 'data-mks-mid' : 'data-mks', String(cards.length));
+      document.documentElement.setAttribute('data-mks', String(cards.length));
+      var dup = document.querySelector('[data-mk-end]');   // 同じ所に焼いてある文字の案内（市場リサーチの入口）は、帯を差せた時だけ隠す
+      if (dup) dup.style.display = 'none';
     } catch (e) { if (slot.parentNode) slot.parentNode.removeChild(slot); /* 差せなければ何も出さない */ }
   }
 
-  // 帯1つ分: 仮の枠を置き、枠が画面に近づいたら口の答えで差す。送りのたびに1回だけ位置を見る（rAF で間引く）
-  //   底の帯: 枠が画面の下 600px より上に来たら（通り過ぎた・下へ飛んだも含む）すぐ差す（今までどおり。下には下の帯しか無いので、読んでいる所は動かない）
-  //   早い位置の帯: 枠の近く（画面の1枚上〜下 600px）で送りが止まった時だけ差す。目次や頁の中のリンクで下へ飛ぶ途中に通り過ぎただけの時は差さない
-  //     （なめらかに送っている最中に上で頁が伸びると、着く所がその分ずれるため）。近づいた時点で口だけ先に読んでおく
-  function watch(s, where, hasMid) {
+  // 仮の枠を置き、枠が画面の下 600px より上に来たら（通り過ぎた・下へ飛んだも含む）口を読んで差す。送りのたびに1回だけ位置を見る（rAF で間引く）
+  function watch(s) {
     var slot = document.createElement('div');
     slot.className = 'mks-slot'; slot.setAttribute('aria-hidden', 'true'); slot.style.height = '1px';
     s.before.parentNode.insertBefore(slot, s.before);
-    var mid = where === 'strip-mid', busy = false, ticking = false, idle = 0;
+    var busy = false, ticking = false;
     function near() {
       if (!slot.getClientRects().length) return false;   // 畳んだ中（閉じた details など）にある間は差さない（2026-12-08）
-      var top = slot.getBoundingClientRect().top, vh = window.innerHeight || 800;
-      return top <= vh + 600 && (!mid || top >= -vh);
+      return slot.getBoundingClientRect().top <= (window.innerHeight || 800) + 600;
     }
-    function stop() { clearTimeout(idle); window.removeEventListener('scroll', onMove); window.removeEventListener('resize', onMove); }
-    watchers.push({ slot: slot, stop: stop });
-    function go() {
-      if (busy || !slot.parentNode || !near()) return;
-      busy = true;
-      ask().then(function (list) {
-        if (mid && !near()) { busy = false; return; }   // 口の答えを待つ間に離れた → 差さずに、また近づくのを待つ
-        stop(); fill(slot, s.wrap, where, hasMid, list);
-      });
-    }
+    function stop() { window.removeEventListener('scroll', onMove); window.removeEventListener('resize', onMove); }
     function check() {
       ticking = false;
       if (busy || !slot.parentNode || !near()) return;
-      if (!mid) { go(); return; }
-      ask();
-      clearTimeout(idle); idle = setTimeout(go, 160);
+      busy = true;
+      ask().then(function (list) { stop(); fill(slot, s.wrap, list); });
     }
     function onMove() { if (!ticking) { ticking = true; (window.requestAnimationFrame || setTimeout)(check); } }
     window.addEventListener('scroll', onMove, { passive: true }); window.addEventListener('resize', onMove, { passive: true });
@@ -491,14 +432,8 @@
   }
 
   function start() {
-    var s = spot(), m = null;
-    try { m = spotMid(); } catch (e) { m = null; }
-    if (m && s && m.before === s.before) m = null;   // 2つが同じ所に並ぶ時は、底の帯だけ
-    // 2026-12-16: 毎朝の頁では底の帯を出さない（header.js の 7i が noEnd を渡す）。「ひと目で」の終わりに稼ぎの管区の帯（/earn-road.js）があり、
-    // 「くわしく」を閉じている間は底の帯がそのすぐ下に来て、同じ案件の帯が2つ並ぶため。早い位置の帯（「くわしく」の中）は残す
-    if (window.SCIX_STRIP && window.SCIX_STRIP.noEnd) s = null;
-    if (m) watch(m, 'strip-mid', true);
-    if (s) watch(s, 'strip', !!m);
+    var s = spot();
+    if (s) watch(s);
   }
 
   try { start(); } catch (e) { /* 帯が無くても頁はそのまま */ }

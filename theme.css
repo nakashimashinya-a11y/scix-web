@@ -589,6 +589,7 @@ section :is(p,li,dd,td) a:not([class]):not([style*="color"]){color:var(--m-blue)
 .sc-img[data-v=hv]{background:#E3F6EC}.sc-img[data-v=ehv]{background:#EFE9FF}.sc-img[data-v=lv]{background:#FFF1E3}
 .sc-img img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sc-img img.ph{object-fit:cover}
+.sc-img img.ph[data-k=sat]{object-position:center bottom}   /* 航空写真は右下に出典の字が焼いてある＝枠で切らない（2026-12-17） */
 .sc-img img.art{object-fit:contain;padding:8px 0}
 .sc-tl{position:absolute;left:0;top:12px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .sc-rec{padding:4px 12px 4px 10px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,#C9971F,#E9BD46);color:#3A2A00;font-size:12.5px;font-weight:900;box-shadow:0 2px 8px rgba(120,80,0,.3)}
@@ -668,11 +669,6 @@ section :is(p,li,dd,td) a:not([class]):not([style*="color"]){color:var(--m-blue)
 .scix-newer a.sn-a{display:block;color:var(--m-ink)!important;font-weight:700;padding:5px 0;text-decoration:none!important;border-bottom:0!important;overflow-wrap:anywhere}
 .scix-newer a.sn-a:hover{text-decoration:underline!important;text-underline-offset:3px}
 .scix-newer .sn-n{font-weight:500;font-size:.86em;color:var(--m-muted);white-space:nowrap}
-.scix-midcta{background:#fff;border-radius:var(--m-r);box-shadow:var(--m-shadow);border-top:5px solid var(--acc);padding:16px 20px 18px;margin:28px 0;font-size:.95em;line-height:1.85;color:var(--m-body)}
-.scix-midcta[data-side="sell"]{border-top-color:#F97316}
-.scix-midcta p{margin:0 0 12px}
-a.scix-midcta-btn{display:inline-block;background:var(--m-go);color:#fff!important;font-weight:800;font-size:.95em;padding:11px 22px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 14px rgba(234,88,12,.25)}
-a.scix-midcta-btn:hover{transform:translateY(-1px);box-shadow:0 10px 18px rgba(234,88,12,.3)}
 .scix-faq{margin:44px 0 8px}
 .scix-faq .faq-item{border-bottom:1px solid var(--m-line);padding:18px 0}
 .scix-faq .faq-item:last-child{border-bottom:0}
@@ -711,7 +707,6 @@ p.scix-entry a:hover{color:#0B6142!important}
 .links a.secondary:hover{background:var(--acc-soft)!important;color:var(--acc-2)!important;border-color:var(--acc-2)!important}
 .links a.primary{padding:12px 24px}
 /* 主のボタンの白い字の対比（4.5:1 以上）: 橙は :root の --m-go で一段濃くした。重ねた時は明るくせず少し暗く。新着の札も同じ橙 */
-a.scix-midcta-btn:hover{filter:brightness(.94)}
 .tag-new,.update-badge{background:#C2560A!important}
 /* 連載の目次（.c47series・頁の <style> は角 3px の四角い札と紺の塗り）: 白い丸い札と、丸い小さな札 */
 .c47series{background:#fff!important;border:0!important;border-left:6px solid var(--acc)!important;border-radius:var(--m-r)!important;box-shadow:var(--m-shadow)!important;padding:14px 18px!important;gap:8px!important}

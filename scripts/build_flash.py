@@ -564,33 +564,6 @@ def jsonld(d, lang, title, desc, modified, outlook=False):
     return "\n".join(bmd.ld(x) for x in (page, ds, cr))
 
 
-def market_links(areas, live):
-    """話題に合う蓄電所マーケットの入口（日本語・静的な入口の頁だけ）。①需給調整市場の表の下＝需給調整市場に参加済みの蓄電所／②卸電気の表の下＝エリアごとの売り案件。
-    areas＝[(エリア名, 入口の道)]（公開一覧 projects.json で1件以上あるエリアだけ）・live＝運転中の案件の数（0なら①は出さない）。数・価格は書かない。"""
-    at = ' target="_top" data-cta="body" data-cta-target="market"'
-    e = ('<p class="md-note">需給調整市場に参加している蓄電所の売り案件は、蓄電所マーケットの <a href="%s/catalog/stage/market"%s>「需給調整参加済み」の一覧</a> で'
-         '登録なしで見られます（価格と資料は無料の登録のあと）。</p>' % (MARKET, at)) if live else ""
-    j = ('<p class="md-note">管区ごとの売り案件（蓄電所マーケット・登録なしで一覧）: %s</p>' % " ／ ".join(
-        '<a href="%s/%s"%s>%s</a>' % (MARKET, path, at, esc(name)) for name, path in areas)) if areas else ""
-    return e, j
-
-
-def market_inputs(root=ROOT):
-    """公開一覧 projects.json（公開の項目だけ）から、売り案件のあるエリアの入口と、運転中の案件の数。読めなければ空（入口の行を出さない）。"""
-    try:
-        ps = json.load(open(os.path.join(root, "projects.json"), encoding="utf-8")).get("projects", [])
-    except (OSError, ValueError):
-        return [], 0
-    have = set(x.get("area") for x in ps)
-    canon = {"hokkaido": "catalog/pref/hokkaido"}          # 北海道はエリア＝都道府県（マーケットの正規の住所・add_column_entrances.py と同じ）
-    order = {a: i for i, a in enumerate(AREAS)}
-    areas = sorted(((a, canon.get(slug, "catalog/area/" + slug)) for a, slug, _t in bmd.AREAS if a in have), key=lambda x: order.get(x[0], 99))
-    return areas, sum(1 for x in ps if x.get("live"))
-
-
-# ------------------------------------------------------------------ 見通し（2026-11-29 中島「過去の関連するデータをもとに将来の予測データも含めて提供したら、今後の１，２，３次①②の予測に役立つんじゃないかな。
-#   今後決まっているScheduleや天気・休日・気温・雨とか全部総動員して。」「データの使用許可は関係なく全部使って公開していい。ただし、引用元は記載して。」）
-# 入力は latest.json の outlook（bin/market_flash.py が旗の後ろで入れる・無ければ今の頁のまま）。文は決まった型で、数字は入力のまま（LLM を使わない）。
 OFIG_NAMES = ["o1", "o2", "o3", "o4"]          # 見通しの図（あれば・節A〜C の中で 図1〜 を先に数える）
 OUTLOOK_CSV = "balancing-outlook.csv"
 OFIG_MINW = {"o1": 640, "o2": 640, "o3": 560, "o4": 560, "l1": 720, "l2": 640}   # 狭い画面で図を縮める下限の幅（px）
@@ -823,7 +796,6 @@ SCSS = """
 .fl-card .r b{font-size:1.12rem;color:var(--navy);font-variant-numeric:tabular-nums}
 .fl-card .q{font-size:.78rem;color:var(--text-3);margin-top:2px}
 .fl-card svg{display:block;width:100%;height:auto;margin-top:6px}
-.fl-mkl{margin:6px 0 4px;font-size:.92rem;font-weight:700}
 .fl-wide{margin:8px 0;overflow-x:auto}
 .fl-wide svg{display:block;width:100%;min-width:520px;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
 .fl-act svg{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
@@ -1261,7 +1233,6 @@ def simple_block(d, L, lang, a):
             out.append(watch_notes(d, L, lang, a, {c: S[c] for c in shown}, kinds))
         except Exception as ex:  # noqa: BLE001
             print("注: 気をつける予定を作れなかった（%s）: %s" % (a, str(ex)[:120]))
-    out.append(market_link(a, lang))
     if hidden:                                           # 出していない訳は、出す印の中身で分ける（幅が当たらなかった／当たっていても広すぎる）
         grp = {}
         for c in hidden:
@@ -1306,32 +1277,6 @@ def track_line(d, L, lang):
     return '<p class="fl-trk" id="track"><b>%s</b></p>' % esc(
         ("実際に出した見通しの成績: %d日分で、幅に入った割合は %d%%です。数えたのは、全国の「あす」の見通しのうち、いま出している待機の種類の分です。%d件のうち、幅に入ったのは%d件です" % (days, round(k * 100.0 / n), n, k)) if J else
         "Results of the outlooks actually published: %d days, and %d%% of actual values fell inside the range. Counted: the national “tomorrow” outlooks for the types of standby shown now. Inside the range: %d of %d" % (days, round(k * 100.0 / n), k, n))
-
-
-def market_counts(root=None):
-    """公開一覧 projects.json（公開の項目だけ・market-data の頁と同じ物）の管区ごとの件数と合計。読めなければ ({}, None)。"""
-    try:
-        ps = json.load(open(os.path.join(root or ROOT, "projects.json"), encoding="utf-8")).get("projects", [])
-    except (OSError, ValueError):
-        return {}, None
-    by = {}
-    for x in ps:
-        by[x.get("area")] = by.get(x.get("area"), 0) + 1
-    return by, len(ps)
-
-
-def market_link(a, lang):
-    """管区の売り案件への結び（蓄電所マーケット・登録なしで一覧）。住所は market-data の頁の管区の入口と同じ形。件数は公開一覧から取れる時だけ。価格・案件名は書かない。"""
-    J = lang == "ja"
-    by, tot = market_counts()
-    n = tot if a == NAT else by.get(a)
-    if J:
-        url = MARKET + "/" if a == NAT else "%s/catalog/area/%s" % (MARKET, AREA_SLUG[a])
-        txt = ("売りに出ている蓄電所を見る" if a == NAT else "%s管区で売りに出ている蓄電所を見る" % a) + "（%s蓄電所マーケット・登録なしで一覧）" % ("%d件・" % n if n else "")
-    else:
-        url = MARKET + "/en"
-        txt = ("See battery storage projects for sale" if a == NAT else "See battery storage projects for sale in %s" % AREA_EN[a]) + " (%sChikudensho Market, no sign-up)" % ("%d listed, " % n if n else "")
-    return '<p class="fl-mkl"><a href="%s" target="_top" data-cta="body" data-cta-target="market">%s</a></p>' % (esc(url), esc(txt))
 
 
 def sched_data(d, L, lang, a):
@@ -4046,7 +3991,7 @@ def sec_outlook(d, lang, L, F, data):
     return "\n".join(x for x in p if x)
 
 
-def sec_national(d, lang, L, F, data, e_note, mk_e):
+def sec_national(d, lang, L, F, data, e_note):
     """全国の流れ（今月1日から）（#national）: 商品ごとの値段の線＋右へ見通しの幅（あす・週）＋応札倍率の棒を1枚に／1日のどの時間が高いか／今月ここまでと前月（商品ごとの点）。"""
     J = lang == "ja"
     e = d["eprx"]
@@ -4078,13 +4023,11 @@ def sec_national(d, lang, L, F, data, e_note, mk_e):
     p.append(figblock(F, "e4"))
     p.append("<h3>%s</h3>" % esc("今月ここまでと前月（待機の種類ごと）" if J else "Month so far and last month (by type of standby)"))
     p.append('<div class="fl-wide fl-act" data-k="eprx-price"></div><div class="fl-wide fl-act" data-k="eprx-ratio"></div>')
-    if mk_e:
-        p.append(mk_e)
     p.append(colcards(lang, ["daily", "top"]))
     return "\n".join(x for x in p if x)
 
 
-def sec_jepx(d, lang, F, data, j_note, csvl, mk_j):
+def sec_jepx(d, lang, F, data, j_note, csvl):
     """卸電気（JEPX）（#jepx）: 先にエリアを並べる（最新の1日・今月ここまで・前月の平均の値段と4時間の値差）→ 全国と9エリアの毎日の動き（小さな図）→ 1日の中の動き。"""
     J = lang == "ja"
     j = d["jepx"]
@@ -4121,8 +4064,6 @@ def sec_jepx(d, lang, F, data, j_note, csvl, mk_j):
     p.append('<p class="fl-sub">%s</p>\n%s' % (esc(("月の初めは、前の月の終わりの日も線に入れています（細い縦の線が今月1日）。" if jm0 else "") + "図を押すと、その管区が選ばれます。線の上にマウスを置くか押すと、その日の数字が出ます。" if J else
                                                      ("Early in the month, the lines also include the last days of the previous month (the thin vertical line marks the 1st). " if jm0 else "") + "Tap a panel to choose that area. Hover or tap a line to see each day's figure."), csvl))
     p.append(figblock(F, "j4"))
-    if mk_j:
-        p.append(mk_j)
     p.append(colcards(lang, ["regional"]))
     return "\n".join(x for x in p if x)
 
@@ -4872,7 +4813,7 @@ def ez_tiles_html(ez, lang, slug="all", code="1-0"):
     return "".join(out)
 
 
-def sec_easy(d, lang, L, latest_issue, data, hm, mk):
+def sec_easy(d, lang, L, latest_issue, data, hm):
     """ひと目で見る段（#easy）の中身。data に ez（台本が描く数字）を足す。"""
     J = lang == "ja"
     ez = ez_data(d, L, lang, hm)
@@ -4933,7 +4874,6 @@ def sec_easy(d, lang, L, latest_issue, data, hm, mk):
             "" if J else "/en", latest_issue, esc(("先月のまとめを読む（月号・%s号）" % mon_ja(latest_issue)) if J else "Last month in full (monthly issue, %s)" % mon_en(latest_issue))))
     links.append('<a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="#columns">%s</a>' % esc("値段が動く訳を読む（コラム）" if J else "Why prices move (columns)"))
     p.append('<p class="fl-ez-go">%s</p>' % "".join(links))
-    p.append(mk)
     return "\n".join(p)
 
 
@@ -5327,7 +5267,7 @@ EZ_JS = r"""
 """
 
 
-def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True):
+def render(d, lang, modified, latest_issue, figs, outlook=True):
     J = lang == "ja"
     v2 = J and (modified or "") >= HEAD_V2_FROM          # 新しい版は日本語の頁だけ・切り替えの日から
     j, e = d["jepx"], d["eprx"]
@@ -5421,10 +5361,10 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
                 '<li><a class="t" href="/en/market-data">Japan BESS Projects for Sale: Market Data</a><p>Counts of projects listed on our marketplace by area and voltage (updated daily).</p></li>'
                 '</ul><p class="md-note" style="margin-top:12px">Charts and figures may be reused with the source stated (<a href="/en/press">citation guide</a>).</p>')
         footer = bmd.EN_FOOTER
-    mk = ('<div class="fl-mk"><p>%s</p><a class="btn-primary" href="%s" data-cta="body" data-cta-target="market">%s</a></div>' % (
+    # 宣伝はこの1つだけ・頁の中身が全部終わった後ろ（2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）。写真つきの帯（/earn-road.js）が差された時は、台本がこの段を隠す
+    mk = ('<section class="md fl-end"><div class="container rp-body"><div class="fl-mk"><p>%s</p><a class="btn-primary" href="%s" data-cta="body" data-cta-target="market">%s</a></div></div></section>' % (
         ("いま売りに出ている蓄電所の案件は、蓄電所マーケットで登録なしで一覧できます（価格と資料は無料の登録のあと）。", "https://dealroom.scix.co.jp/", "蓄電所マーケットで案件を見る") if J else
         ("Battery storage projects for sale in Japan are listed on our marketplace; browse without signing up (prices and documents after free registration).", "https://dealroom.scix.co.jp/en", "See projects for sale")))
-    mk_e, mk_j = market_links(areas, live) if v2 else ("", "")
     F = fig_sections(d, lang, figs, ver)
     # 図を描く台本に渡す数字（見通しの無い日も、実績の図は台本が描く）
     data = area_data_base(lang, (ol or {}).get("made_on") or d.get("_made_on") or d["made_on"])
@@ -5436,19 +5376,19 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
         dat = dict(data)
         o_html = sec_outlook(d, lang, L, F, dat)
         try:                                            # ひと目で見る段（#easy）。作れなければ段だけ抜く（くわしくの段は今まで通り）
-            ez_html = sec_easy(d, lang, L, latest_issue, dat, dat.get("hm"), mk)
+            ez_html = sec_easy(d, lang, L, latest_issue, dat, dat.get("hm"))
         except Exception as ex:  # noqa: BLE001
             print("注: ひと目で見る段を作れなかった＝くわしくの段だけで焼く: %s" % str(ex)[:150])
             ez_html = ""
             dat.pop("ez", None)
         parts = [("today", today_block(d, lang, L, dat.get("hm"), moves, m_h)), ("outlook", o_html),
-                 ("national", sec_national(d, lang, L, F, dat, e_note, mk_e)), ("jepx", sec_jepx(d, lang, F, dat, j_note, csvl, mk_j))]
+                 ("national", sec_national(d, lang, L, F, dat, e_note)), ("jepx", sec_jepx(d, lang, F, dat, j_note, csvl))]
         if L:
             parts.append(("schedule", sec_schedule(d, lang, L, dat)))
             parts.append(("accuracy", sec_accuracy(d, lang, L, dat["hm"])))
         parts.append(("columns", sec_columns(lang, latest_issue)))
-        parts.append(("asof", "<ul>%s</ul>\n<ul>%s</ul>\n%s\n%s" % ("".join("<li>%s</li>" % esc("：".join(r) if J else ": ".join(r)) for r in asof_rows(d, lang)),
-                                                                   "".join("<li>%s</li>" % esc(n) for n in notes), more, mk)))
+        parts.append(("asof", "<ul>%s</ul>\n<ul>%s</ul>\n%s" % ("".join("<li>%s</li>" % esc("：".join(r) if J else ": ".join(r)) for r in asof_rows(d, lang)),
+                                                                   "".join("<li>%s</li>" % esc(n) for n in notes), more)))
         dat["act"] = act_data(d, lang)
         return parts, dat, ez_html
 
@@ -5503,6 +5443,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
 {words}
 {sections}
 </details>
+{mk}
 {script}
 {footer}
 </body>
@@ -5513,6 +5454,7 @@ def render(d, lang, modified, latest_issue, figs, areas=(), live=0, outlook=True
 {hero}
 {words}
 {sections}
+{mk}
 {footer}
 </body>
 </html>
@@ -6008,13 +5950,12 @@ def main():
         print("NG " + ferr + "（何も書かない）")
         return 2
     dd = dict(d, made_on=modified, _made_on=d["made_on"])
-    areas, live = market_inputs()
-    ja, mv_ja, w, core_ja = render(dd, "ja", modified, latest_issue, figs, areas, live)
+    ja, mv_ja, w, core_ja = render(dd, "ja", modified, latest_issue, figs)
     en, mv_en, _, core_en = render(dd, "en", modified, latest_issue_en, figs)
     base_json = json.dumps({k: v for k, v in d.items() if k != "outlook"}, ensure_ascii=False)   # 見通しの節は頁に出す物だけを下の core で見る
     hits = safety([core_ja, base_json]) + safety([core_en], brp.FORBIDDEN_EN)
     if hits and simple_of(dd):                       # 見通しの節に当たったら、見通しなしの頁で焼き直す（速報そのものは止めない）
-        ja2, _, _, cj2 = render(dd, "ja", modified, latest_issue, figs, areas, live, outlook=False)
+        ja2, _, _, cj2 = render(dd, "ja", modified, latest_issue, figs, outlook=False)
         en2, _, _, ce2 = render(dd, "en", modified, latest_issue_en, figs, outlook=False)
         hits2 = safety([cj2, base_json]) + safety([ce2], brp.FORBIDDEN_EN)
         if not hits2:

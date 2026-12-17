@@ -324,11 +324,15 @@ def path_of(url: str) -> str:
 # 2026-12-16 に 501 頁の実物で数えた（区画の数に対して中身の種類が少ない物だけ）: scix-ft-dest（下の帯の行き先・474 頁で 4 通り）・
 # scix-entrances（末尾の入口の札・322 頁で 27 通り）・scix-cluster（このテーマの全体像の 1 行・293 頁で 25 通り）・
 # scix-mid-cta（途中の導線・195 頁で 6 通り）・scix-g:cta-mid／cta-end（ハブの導線・2 通り）・scix-g:crumb（ハブのパンくず）。
-# 頁ごとに中身が違う区画（要点 scix-summary・よくある質問 scix-faq・追記 scix-update・マーケットへの 1 行 scix-entry-top／end・
+# 頁ごとに中身が違う区画（要点 scix-summary・よくある質問 scix-faq・追記 scix-update・マーケットへの 1 行 scix-entry-end・
 # あわせて読む scix-related-block・連載の札 scix-series-foot など）は、生成器が書いても読み手が読むその頁の文なので数える。
 # 迷う区画は足さない（凍結する側に倒す）。
 SHARED_REGIONS = ("scix-ft-dest", "scix-entrances", "scix-cluster", "scix-mid-cta", "scix-g:cta-mid", "scix-g:cta-end",
-                  "scix-g:crumb")
+                  "scix-g:crumb", "scix-entry-top")
+# 2026-12-17 に読み物の全部（日英中）から一度に外した宣伝の箱（中島「ナレッジの価値をなくしてまで広告しない」）。外した回を「頁を変えた」と数えない:
+# 題のすぐ下の1行（scix-entry-top・上の SHARED_REGIONS）・1つ目の節の後の立場別の箱（用語集への行だけ残した）・柱の頁の冒頭の箱・英語のコラムの途中のマーケットへの行
+_AD_BOX_RE = re.compile(r"<aside\b[^>]*\b(?:data-scix-guide|data-scix-guide-cta=\"top\")(?=[\s>])[^>]*>.*?</aside\s*>"
+                        r"|<a\b[^>]*href=\"https://dealroom\.scix\.co\.jp/en\"[^>]*>Japan Grid-Scale BESS Projects for Sale[^<]*</a>", re.S | re.I)
 _SHARED_REGION_RE = re.compile(r"<!--\s*(%s):begin\s*-->.*?<!--\s*\1:end\s*-->" % "|".join(re.escape(x) for x in SHARED_REGIONS), re.S)
 # 同期・焼き直しが書く区画: <!--S:…-->（scripts/inject_stats.py・ナレッジの件数と新着）と <!--R:…-->（scripts/build_reports.py の最新号）
 _GENERATED_RE = re.compile(r"<!--([A-Z]):([a-z]+)-->.*?<!--/\1:\2-->", re.S)
@@ -379,6 +383,7 @@ def page_own_content(text: str) -> str:
     body = _UNSEEN_RE.sub(" ", body)
     body = _GENERATED_RE.sub(" ", body)
     body = _SHARED_REGION_RE.sub(" ", body)
+    body = _AD_BOX_RE.sub(" ", body)
     body = _SITE_FOOTER_RE.sub(" ", body)
     body = _CRUMB_RE.sub(" ", body)
     body = _COMMENT_RE.sub(" ", body)
