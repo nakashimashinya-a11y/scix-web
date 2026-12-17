@@ -2,8 +2,42 @@
   "generatedAt": "2026-12-18",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 300,
+  "projectCount": 303,
   "projects": [
+    {
+      "id": "HV-763",
+      "area": "中部",
+      "pref": "岐阜県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": null,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": 16,
+      "leadBasis": "unspecified",
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-12-18",
+      "updatedAt": null
+    },
+    {
+      "id": "HV-762",
+      "area": "中部",
+      "pref": "長野県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": null,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-12-18",
+      "updatedAt": null
+    },
     {
       "id": "HV-761",
       "area": "中部",
@@ -18,6 +52,23 @@
       "live": true,
       "status": "連系済",
       "scheme": "完成渡し",
+      "firstSeen": "2026-12-18",
+      "updatedAt": null
+    },
+    {
+      "id": "HV-759",
+      "area": "中部",
+      "pref": "岐阜県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": 8.0,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
       "firstSeen": "2026-12-18",
       "updatedAt": null
     },
@@ -560,10 +611,10 @@
       "leadMonths": 14,
       "leadBasis": "unspecified",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-15",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-715",
@@ -985,10 +1036,10 @@
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-08",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-683",
@@ -2039,10 +2090,10 @@
       "leadMonths": 24,
       "leadBasis": "payment",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-19",
-      "updatedAt": "2026-12-16"
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-587",
@@ -2651,10 +2702,10 @@
       "leadMonths": 12,
       "leadBasis": "unspecified",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-11",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-538",
@@ -2872,10 +2923,10 @@
       "leadMonths": 3,
       "leadBasis": "unspecified",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-06",
-      "updatedAt": "2026-12-16"
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "SHV-520",
@@ -2957,10 +3008,10 @@
       "leadMonths": 12,
       "leadBasis": "payment",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-05",
-      "updatedAt": "2026-12-16"
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-505",
@@ -3790,10 +3841,10 @@
       "leadMonths": 6,
       "leadBasis": "payment",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-10",
-      "updatedAt": "2026-12-16"
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "SHV-389",
@@ -3926,10 +3977,10 @@
       "leadMonths": 4,
       "leadBasis": "unspecified",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-10-07",
-      "updatedAt": "2026-10-24"
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-377",
@@ -4011,10 +4062,10 @@
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-09-30",
-      "updatedAt": "2026-11-05"
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-365",
