@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-12-17",
+  "generatedAt": "2026-12-18",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
   "projectCount": 299,
   "projects": [
+    {
+      "id": "HV-761",
+      "area": "中部",
+      "pref": "長野県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": 8.1,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": true,
+      "status": "連系済",
+      "scheme": "完成渡し",
+      "firstSeen": "2026-12-18",
+      "updatedAt": null
+    },
     {
       "id": "HV-758",
       "area": "四国",
@@ -13,13 +30,13 @@
       "mwh": 5.0,
       "cod": null,
       "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
+      "leadMonths": 8,
+      "leadBasis": "unspecified",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-17",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-757",
@@ -436,15 +453,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.3,
-      "cod": "2027年度",
-      "codYm": "2028-01",
-      "leadMonths": 8,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": 28,
       "leadBasis": "unspecified",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-15",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-727",
@@ -455,13 +472,13 @@
       "mwh": 8.3,
       "cod": "2027年度",
       "codYm": "2027-12",
-      "leadMonths": 12,
-      "leadBasis": "unspecified",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-15",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-725",
@@ -3226,13 +3243,13 @@
       "mwh": 8.3,
       "cod": "2027年度",
       "codYm": "2027-09",
-      "leadMonths": 3,
-      "leadBasis": "unspecified",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-10-30",
-      "updatedAt": "2026-10-31"
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-459",
@@ -3638,23 +3655,6 @@
       "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-10-22",
-      "updatedAt": "2026-10-27"
-    },
-    {
-      "id": "HV-407",
-      "area": "東京",
-      "pref": "群馬県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.4,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 7,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-10-22",
       "updatedAt": "2026-10-27"
