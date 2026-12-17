@@ -12,7 +12,7 @@
     column … コラムの住所（/column-<slug>）
     dest   … マーケットの頁（/・/needs・/catalog/area|voltage|type/<…>。英語と中国語の頁は同じ道の /en の下＝英語の一覧）
     top    … 読み始めの1文（2026-12-17 から使わない。表の列は残す）
-    end    … 本文の終わり（最後の本文の段のすぐ後＝関連の記事・出典・よくある質問・近い話題・全体像・監修の欄の前）の1文
+    end    … 監修の欄のすぐ前（関連の記事・出典・よくある質問・近い話題・全体像の、全部の後ろ）の1文
   英語・中国語のコラムは、日本語の行の行き先を使い、文は行き先ごとの決まった文（下の EN・ZH）。
   土地の持ち主向けの4本（column_blocks.LAND）には入れない（O16-5）。JA_ONLY_COLUMNS の頁は日本語だけなので、日本語の1本だけ。
 
@@ -174,31 +174,10 @@ def block(lang, slug, row, dest, pos):
     return cb.wrap(name, inner)
 
 
-# 本文の後ろに続く、本文でない段（関連の記事・出典・立場別の導線・よくある質問・出典の見出し）。最後の本文の段のすぐ後に差すため、この頭の前に置く
-TAIL_RX = re.compile(r'<div class="(?:related|related-box|sources?)\b[^"]*"|<!-- scix-guide:')
-TAIL_H2 = re.compile(r"<h2[^>]*>[^<]*(?:よくある質問|FAQ|Frequently [Aa]sked|常见问题|出典|出处|出どころ|Sources|参考にした一次資料|参考的一手资料|"
-                     r"Primary sources|参考表|Reference tables)[^<]*</h2>")
-
-
 def end_pos(s):
-    """本文の終わり＝最後の本文の段のすぐ後。
-    監修の欄（author-box）の前に、本文でない段（関連の記事・出典・立場別の導線・よくある質問）が続いていれば、その一番前の段の頭。
-    無ければ、監修の欄の前の並び（よくある質問・近い話題・全体像の区画）の頭（column_blocks.place が決める）。
-    ほかの生成器の区画の中には差さない。後ろに本文の h2（出典・よくある質問の見出しでない物）がある段（途中の段）は使わない。"""
-    end = cb.end_anchor(s)
-    if end is None:
-        return None
-    blocks = [(m.start(), m.end()) for m in cb.BLOCK_RE.finditer(s)]
-    h1 = cb.h1_end(s)
-    cands = sorted([m.start() for m in TAIL_RX.finditer(s, h1, end)] + [m.start() for m in TAIL_H2.finditer(s, h1, end)])
-    for p in cands:
-        if any(a <= p < b for a, b in blocks):
-            continue
-        rest = TAIL_H2.sub("", cb.BLOCK_RE.sub("", s[p:end]))
-        if re.search(r"<h2\b", rest):
-            continue
-        return p
-    return end
+    """差す所＝監修の欄（author-box）のすぐ前。よくある質問・出典・関連の記事・全体像の区画の、全部の後ろ（column_blocks.ORDER の一番後ろ）。
+    2026-12-17 までは「最後の本文の段のすぐ後＝よくある質問と出典の前」だった（中島「ナレッジの価値をなくしてまで広告しない」で、読み終えた後ろへ）。"""
+    return cb.end_anchor(s)
 
 
 TABLE_ROWS = None

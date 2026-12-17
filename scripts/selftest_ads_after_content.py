@@ -45,6 +45,10 @@ for m in MARKS:
 hit = [p for p in pages if any("dealroom.scix.co.jp" in g or "/sell-form" in g for g in re.findall(r"<aside data-scix-guide\b.*?</aside>", read(p), flags=re.S))]
 ok("「この記事の用語」の箱に宣伝が無い", not hit, str(hit[:5]))
 
+# コラムの終わりの1行は、監修の欄のすぐ前（よくある質問・出典・関連の記事の後ろ）
+hit = [p for p in pages if "scix-entry-end:end -->" in read(p) and not re.match(r'\s*<div class="author-box"', read(p).split("scix-entry-end:end -->", 1)[1])]
+ok("コラムの終わりの1行は、監修の欄のすぐ前", not hit, str(hit[:5]))
+
 for rel in ("research/flash/index.html", "en/research/flash/index.html"):
     h = read(rel)
     body = h[h.index('<section class="hero'):h.index("<footer")]
