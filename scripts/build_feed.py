@@ -39,6 +39,18 @@ def esc(s):
     return html.escape(str(s), quote=False)
 
 
+def market_src(url, src):
+    """蓄電所マーケットへのリンクに出所の印（?src=<印>）を足す。フィードの読み手は前のサイト無しで着くので、
+    印が無いと来た道が分からない（2026-12-17）。もう ? の在る住所は & でつなぎ、# は後ろに残す。
+    もう src= か utm_ の在る住所と、マーケットの外の住所（会社サイト・ほかのサイト）は変えない。"""
+    if not (url == MARKET or url.startswith((MARKET + "/", MARKET + "?", MARKET + "#"))):
+        return url
+    head, sharp, frag = url.partition("#")
+    if re.search(r"[?&](?:src|utm_[a-z_]+)=", head):
+        return url
+    return head + ("&" if "?" in head else "?") + "src=" + src + sharp + frag
+
+
 def rfc822(d: datetime.date) -> str:
     dt = datetime.datetime(d.year, d.month, d.day, 9, 0, tzinfo=JST)
     return email.utils.format_datetime(dt)
@@ -117,7 +129,9 @@ def project_items(today):
                          cod if p.get("live") else "連系の見込み " + cod]
                         + ([] if p.get("live") else [p.get("status") or "—"])
                         + [p.get("scheme") or "取得の形 確認中"])
-        items.append({"title": title, "link": f"{MARKET}/catalog/{pid}", "desc": desc, "date": d})
+        # 2026-12-17 link にだけ出所の印を足す。guid は印なしのまま（変えると、読む側で全件が新着に戻る）
+        url = f"{MARKET}/catalog/{pid}"
+        items.append({"title": title, "link": market_src(url, "site-projects-feed"), "guid": url, "desc": desc, "date": d})
     return items
 
 
@@ -169,6 +183,8 @@ class _SNSanitizer(HTMLParser):
                 v = a[k]
                 if k in ("href", "src"):
                     v = self._abs(v)
+                if k == "href":
+                    v = market_src(v, "site-smartnews")   # 2026-12-17 本文の中のマーケットへのリンクに出所の印
                 keep.append(f'{k}="{html.escape(v, quote=True)}"')
         if tag == "img" and not a.get("src"):
             return
@@ -286,7 +302,7 @@ def render(title, link, desc, self_url, items):
                 f'<link>{esc(i["link"])}</link>',
                 f'<description>{esc(i["desc"])}</description>',
                 f'<pubDate>{rfc822(i["date"])}</pubDate>',
-                f'<guid isPermaLink="true">{esc(i["link"])}</guid>',
+                f'<guid isPermaLink="true">{esc(i.get("guid") or i["link"])}</guid>',
                 '</item>']
     out += ['</channel>', '</rss>', '']
     return "\n".join(out)
@@ -299,7 +315,7 @@ def main():
         "feed.xml": render("サイエンスエックス ナレッジ（系統用蓄電池）", f"{BASE}/knowledge",
                            "系統用蓄電池の制度・市場・税制・用地・売買の解説コラムの新着。",
                            f"{BASE}/feed.xml", column_items()),
-        "projects-feed.xml": render("サイエンスエックス 販売中の系統用蓄電池案件（新着）", f"{MARKET}/",
+        "projects-feed.xml": render("サイエンスエックス 販売中の系統用蓄電池案件（新着）", market_src(f"{MARKET}/", "site-projects-feed"),
                                     "サイエンスエックスが販売中の系統用蓄電池案件の新着。公開できる項目のみ。",
                                     f"{BASE}/projects-feed.xml", project_items(today)),
         "smartnews.xml": render_smartnews(smartnews_items()),
