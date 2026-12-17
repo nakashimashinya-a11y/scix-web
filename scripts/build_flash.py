@@ -66,6 +66,10 @@ C56_DATA = os.environ.get("SCIX_FLASH_C56DATA") or os.path.join(_WS, "column56",
 C56_MAKER = os.path.join(_WS, "column56", "台本", "make_map_part.py")
 C56_PY = os.path.join(os.path.expanduser("~"), ".openclaw", "bin", "python3")
 C56_PATH = {"ja": "/column-bess-earnings", "en": "/en/column-bess-earnings"}
+C56_DAY_PATH = {"ja": "/column-bess-earnings-day", "en": "/en/column-bess-earnings-day"}
+# 日ごとの売上（2026-12-18 中島「先月いくら売り上げたかだけじゃなく、昨日の売上を出して」）: 作業域の bin/market_day_earnings.py が毎朝
+# state/market_day/earn/<月>.json に昨日の分まで足す。地図の作り手（make_map_part.py）が meta.json の days に写し、ここで元の数と1つずつ照らす。
+C56_DAY_EARN = os.environ.get("SCIX_FLASH_C56DAY") or os.path.join(_WS, "state", "market_day", "earn")
 FIG_NAMES = ["e1", "e2", "e3", "e4", "e5", "e6", "j1", "j2", "j3", "j4", "j5"]   # 頁に出す順＝図1〜図11（需給調整市場が先）
 FOUR = ["北海道", "東京", "関西", "九州"]               # 図の線に出す4エリア（月号と同じ）
 SPREAD_BIG = 10.0                                       # 4時間の値差がこの円/kWh 以上の日を数える（月号と同じ）
@@ -4955,7 +4959,44 @@ def c56map_read():
     if not ok_m:
         print("注: 管区ごとの売上の小さな地図（月を選べる形）を使えない＝前の大きな地図で出す")
         mini = {}
-    return dict(meta, svg=svg, want=want, mini=mini), ""
+    days_ok = bool(mini) and c56days_ok(meta)
+    return dict(meta, svg=svg, want=want, mini=mini, days_ok=days_ok), ""
+
+
+def c56days_ok(meta):
+    """meta.json の日ごとの売上が、元（state/market_day/earn/<月>.json）の数と1つずつ同じか・日が続いているか・字の数が合うか。
+    合わなければ「1日」の段を出さない（1か月の地図だけ・前の形）。"""
+    days = meta.get("days") or []
+    dt_ = meta.get("days_text") or {}
+    if not days:
+        return False
+    src = {}
+    try:
+        for x in days:
+            ym = x["d"][:7]
+            if ym not in src:
+                src[ym] = json.load(open(os.path.join(C56_DAY_EARN, ym + ".json"), encoding="utf-8"))
+            for a in AREAS[1:]:
+                r = src[ym]["areas"][a].get(x["d"])
+                if r is None or r["sales"] != x["rev"][a]:
+                    print("注: 日ごとの売上が元と違う（%s %s）＝「1日」の段を出さない" % (x["d"], a))
+                    return False
+    except (OSError, ValueError, KeyError, TypeError) as ex:
+        print("注: 日ごとの売上の元が読めない（%s）＝「1日」の段を出さない" % str(ex)[:120])
+        return False
+    ds = [x["d"] for x in days]
+    if ds != sorted(ds) or len(set(ds)) != len(ds):
+        print("注: 日ごとの売上の日の並びがおかしい＝「1日」の段を出さない")
+        return False
+    for lang in ("ja", "en"):
+        rows = dt_.get(lang) or []
+        if [r.get("d") for r in rows] != ds or any(len(r.get("amt") or []) != 9 for r in rows):
+            print("注: 日ごとの売上の字（%s）が数と合わない＝「1日」の段を出さない" % lang)
+            return False
+    last = datetime.date.fromisoformat(ds[-1])
+    if (datetime.date.today() - last).days > 3:
+        print("注: 日ごとの売上の最後の日が %s（3日より古い）。毎朝の market_day_earnings.py を見る" % ds[-1])
+    return True
 
 
 def htmlesc(t):
@@ -5024,9 +5065,29 @@ def c56mini_lead(row, months_ja_en, lang, prev):
     return "%s: highest %s (%s), lowest %s (%s)." % (lab, " and ".join(AREA_EN[a] for a in tops), c56_money(hi_, lang), " and ".join(AREA_EN[a] for a in bots), c56_money(lo_, lang))
 
 
+def c56day_lead(row, lang, yest):
+    """日ごとの1文（いちばん多い・少ない管区。同じ額は全部）。"""
+    J = lang == "ja"
+    rev = row["rev"]
+    hi_, lo_ = max(rev.values()), min(rev.values())
+    tops = [a for a in AREAS[1:] if rev[a] == hi_]
+    bots = [a for a in AREAS[1:] if rev[a] == lo_]
+    i_hi, i_lo = AREAS[1:].index(tops[0]), AREAS[1:].index(bots[0])
+    amt = row["_amt"]
+    if row["d"] == yest:
+        lab = ("昨日（%s）" % row["_label"].replace("（", "・").replace("）", "")) if J else ("Yesterday (%s)" % row["_label"])
+    else:
+        lab = row["_label"]
+    if J:
+        return "%sは、いちばん多いのが%s（%s）、いちばん少ないのが%s（%s）でした。" % (lab, "と".join(tops), amt[i_hi], "と".join(bots), amt[i_lo])
+    return "%s: highest %s (%s), lowest %s (%s)." % (lab, " and ".join(AREA_EN[a] for a in tops), amt[i_hi], " and ".join(AREA_EN[a] for a in bots), amt[i_lo])
+
+
 def c56mini_html(m, lang, prev, foot):
     """頁の頭の小さな地図（2026-12-15 中島「日本地図の（先月）をTOPにここにも月の切り替えボタン入れて」「この日本地図のは小さくするかな？」）。
-    左に小さな地図（色だけ）、右に9管区の額、上に ◀ 月 ▶。JS が無い時は最新の月だけ（ボタンは出さない）。数は make_map_part.py の meta.json（出せるデータ.json と同じかを c56map_read が確かめた物）。"""
+    左に小さな地図（色だけ）、右に9管区の額、上に ◀ 月 ▶。JS が無い時は最新の月だけ（ボタンは出さない）。数は make_map_part.py の meta.json（出せるデータ.json と同じかを c56map_read が確かめた物）。
+    2026-12-18 中島「先月いくら売り上げたかだけじゃなく、昨日の売上を出して」: 「1日｜1か月」の切り替えを足し、初めは「1日」の昨日（日ごとの売上＝
+    bin/market_day_earnings.py・c56days_ok が元と照らした物）。1日は ◀ 日 ▶ で前の月の1日まで戻れる。日ごとの数が使えない日は前の形（1か月だけ）。"""
     J = lang == "ja"
     months = m["months"]
     texts = m["months_text"][lang]
@@ -5035,42 +5096,81 @@ def c56mini_html(m, lang, prev, foot):
     for k, (row, tt) in enumerate(zip(months, texts)):
         rows.append({"l": tt["label"] + ((("（先月）" if J else " (last month)")) if row["ym"] == prev else ""),
                      "a": tt["amt"], "f": [row["fill"][a] for a in AREAS[1:]], "lo": tt["lo"], "hi": tt["hi"], "h": c56mini_lead(row, tt, lang, prev)})
-    cur = rows[last]
+    yest = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
+    drows = []
+    if m.get("days_ok"):
+        for row, tt in zip(m["days"], m["days_text"][lang]):
+            r2 = dict(row, _amt=tt["amt"], _label=tt["label"])
+            drows.append({"d": row["d"], "l": tt["label"] + ((("・昨日" if J else " · yesterday")) if row["d"] == yest else ""),
+                          "a": tt["amt"], "f": [row["fill"][a] for a in AREAS[1:]], "lo": tt["lo"], "hi": tt["hi"], "h": c56day_lead(r2, lang, yest)})
+    mode = "d" if drows else "m"
+    cur = drows[-1] if drows else rows[last]
     svg = m["mini"][lang]
-    svg = re.sub(r'aria-label="[^"]*"', 'aria-label="%s"' % esc("管区ごとの1か月の売上を、色の濃さで示した日本地図（額は横の一覧）" if J else
-                                                                   "Map of Japan shaded by each area's monthly revenue (amounts in the list beside it)"), svg, count=1)
-    opts = "".join('<option value="%d"%s>%s</option>' % (k, " selected" if k == last else "", esc(r["l"])) for k, r in enumerate(rows))
+    svg = re.sub(r'aria-label="[^"]*"', 'aria-label="%s"' % esc("管区ごとの売上を、色の濃さで示した日本地図（額は横の一覧）" if J else
+                                                                   "Map of Japan shaded by each area's revenue (amounts in the list beside it)"), svg, count=1)
+    opts_m = "".join('<option value="%d"%s>%s</option>' % (k, " selected" if k == last else "", esc(r["l"])) for k, r in enumerate(rows))
+    opts_d = "".join('<option value="%d"%s>%s</option>' % (k, " selected" if k == len(drows) - 1 else "", esc(r["l"])) for k, r in enumerate(drows))
     names = [(a if J else AREA_EN[a]) for a in AREAS[1:]]
     lis = "".join('<li data-i="%d"><i style="background:%s"></i><b>%s</b><span>%s</span></li>' % (i, cur["f"][i], esc(names[i]), esc(cur["a"][i])) for i in range(9))
-    h = "2MW の蓄電所1基は、管区で1か月にいくら売り上げたか" if J else "How much one 2MW battery takes in per month, by area"
-    sub = ("全部の市場＋容量・2MW・8MWh の蓄電所1基・当社の計算・料金を引く前・税抜" if J else
-           "All markets + capacity · one 2MW / 8MWh battery · our calculation · before charges, excl. tax")
-    more = ("くわしくは COLUMN 56「2MW の蓄電所は、どこで、いくら稼げるか」→" if J else
-            "More in COLUMN 56, “Where, and how much, can a 2MW battery storage plant earn?” →")
-    data = json.dumps({"m": rows}, ensure_ascii=False, separators=(",", ":"))
+    if drows:
+        h = "2MW の蓄電所1基は、管区でいくら売り上げたか（1日・1か月）" if J else "How much one 2MW battery takes in, by area (per day and per month)"
+    else:
+        h = "2MW の蓄電所1基は、管区で1か月にいくら売り上げたか" if J else "How much one 2MW battery takes in per month, by area"
+    sub_m = ("全部の市場＋容量・2MW・8MWh の蓄電所1基・当社の計算・料金を引く前・税抜" if J else
+             "All markets + capacity · one 2MW / 8MWh battery · our calculation · before charges, excl. tax")
+    sub_d = ("全部の市場＋容量（月の額を日割り）・2MW・8MWh の蓄電所1基・当社の計算・料金を引く前・税抜・毎朝、前の日の分を足します" if J else
+             "All markets + capacity (monthly amount split by day) · one 2MW / 8MWh battery · our calculation · before charges, excl. tax · the previous day is added every morning")
+    more_m = ("くわしくは COLUMN 56「2MW の蓄電所は、どこで、いくら稼げるか」→" if J else
+              "More in COLUMN 56, “Where, and how much, can a 2MW battery storage plant earn?” →")
+    more_d = ("この日の天気・太陽光と、30分ごとにしていた事は COLUMN 56-2「蓄電所の1日」→" if J else
+              "That day's weather, solar output and what the battery did every 30 minutes: COLUMN 56-2, “A day at a battery storage plant” →")
+    data = json.dumps({"m": rows, "d": drows, "sm": sub_m, "sd": sub_d}, ensure_ascii=False, separators=(",", ":"))
     assert "</" not in data
-    js = ("(function(){var R=document.getElementById('fl-c56m');if(!R||!R.querySelector)return;var D=%s,i=D.m.length-1,"
-          "sel=R.querySelector('select'),pv=R.querySelector('button[data-d=\"-1\"]'),nx=R.querySelector('button[data-d=\"1\"]');if(!sel||!pv||!nx)return;"
-          "function draw(){var m=D.m[i],k,j,ps=R.querySelectorAll('svg .pg'),li=R.querySelectorAll('li[data-i]');"
+    js = ("(function(){var R=document.getElementById('fl-c56m');if(!R||!R.querySelector)return;var D=%s,mo='%s',im=D.m.length-1,id=D.d.length-1,"
+          "G={m:R.querySelector('.g[data-g=\"m\"]'),d:R.querySelector('.g[data-g=\"d\"]')},T=R.querySelectorAll('.tb button'),"
+          "gm=R.querySelector('.go .gm'),gd=R.querySelector('.go .gd'),dh=gd?gd.getAttribute('href'):'';if(!G.m)return;"
+          "function draw(){var L=mo==='d'?D.d:D.m,i=mo==='d'?id:im,m=L[i],g=G[mo],k,j,ps=R.querySelectorAll('svg .pg'),li=R.querySelectorAll('li[data-i]');"
           "for(k=0;k!==ps.length;k++){ps[k].setAttribute('fill',m.f[+ps[k].getAttribute('data-i')]);}"
           "for(k=0;k!==li.length;k++){j=+li[k].getAttribute('data-i');li[k].querySelector('i').style.background=m.f[j];li[k].querySelector('span').textContent=m.a[j];}"
-          "R.querySelector('.ld').textContent=m.h;R.querySelector('.lo').textContent=m.lo;R.querySelector('.hi').textContent=m.hi;"
-          "sel.value=String(i);pv.disabled=i===0;nx.disabled=i===D.m.length-1;}"
-          "sel.addEventListener('change',function(){i=+sel.value;draw();});"
-          "pv.addEventListener('click',function(){if(i>0){i--;draw();}});nx.addEventListener('click',function(){if(i<D.m.length-1){i++;draw();}});"
-          "R.className+=' on';draw();})();") % data
+          "R.querySelector('.ld').textContent=m.h;R.querySelector('.lo').textContent=m.lo;R.querySelector('.hi').textContent=m.hi;R.querySelector('.sb').textContent=mo==='d'?D.sd:D.sm;"
+          "for(k=0;k!==T.length;k++){T[k].setAttribute('aria-selected',T[k].getAttribute('data-t')===mo?'true':'false');}"
+          "G.m.hidden=mo!=='m';if(G.d)G.d.hidden=mo!=='d';if(gm)gm.hidden=mo!=='m';if(gd){gd.hidden=mo!=='d';if(mo==='d')gd.setAttribute('href',dh.split('?')[0]+'?d='+m.d+'#f56-day');}"
+          "g.querySelector('select').value=String(i);g.querySelector('button[data-d=\"-1\"]').disabled=i===0;g.querySelector('button[data-d=\"1\"]').disabled=i===L.length-1;}"
+          "function wire(k){var g=G[k];if(!g)return;var sel=g.querySelector('select');"
+          "sel.addEventListener('change',function(){if(k==='d'){id=+sel.value;}else{im=+sel.value;}draw();});"
+          "g.querySelector('button[data-d=\"-1\"]').addEventListener('click',function(){if(k==='d'){if(id>0)id--;}else{if(im>0)im--;}draw();});"
+          "g.querySelector('button[data-d=\"1\"]').addEventListener('click',function(){var n=(k==='d'?D.d:D.m).length-1;if(k==='d'){if(id<n)id++;}else{if(im<n)im++;}draw();});}"
+          "wire('m');wire('d');for(var t=0;t!==T.length;t++){T[t].addEventListener('click',function(){mo=this.getAttribute('data-t');draw();});}"
+          "R.className+=' on';draw();})();") % (data, mode)
+    nav = lambda key, opts, lab, pv, nx: ('<span class="g" data-g="%s"%s><button type="button" data-d="-1" aria-label="%s">◀</button><select aria-label="%s">%s</select>'
+                                          '<button type="button" data-d="1" aria-label="%s">▶</button></span>') % (
+        key, "" if key == mode else " hidden", esc(pv), esc(lab), opts, esc(nx))
+    ctrl = []
+    if drows:
+        ctrl.append('<span class="tb" role="group" aria-label="%s"><button type="button" data-t="d" aria-selected="%s">%s</button><button type="button" data-t="m" aria-selected="%s">%s</button></span>' % (
+            esc("1日か1か月か" if J else "Per day or per month"), "true" if mode == "d" else "false", esc("1日" if J else "Per day"),
+            "true" if mode == "m" else "false", esc("1か月" if J else "Per month")))
+        ctrl.append(nav("d", opts_d, "日" if J else "Day", "前の日" if J else "Previous day", "次の日" if J else "Next day"))
+    ctrl.append(nav("m", opts_m, "月" if J else "Month", "前の月" if J else "Previous month", "次の月" if J else "Next month"))
+    ctrl.append('<span class="sb">%s</span>' % esc(sub_d if mode == "d" else sub_m))
+    go = '<a class="gm" href="%s"%s>%s</a>' % (C56_PATH[lang], " hidden" if mode == "d" else "", esc(more_m))
+    if drows:
+        go += '<a class="gd" href="%s?d=%s#f56-day">%s</a>' % (C56_DAY_PATH[lang], drows[-1]["d"], esc(more_d))
+    day_note = ""
+    if drows:
+        day_note = (" 1日の売上＝その日の30分ごとの稼ぎの合計から、一次調整力で動かすための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。" if J else
+                    " Revenue per day = the 48 half-hour earnings of that day, minus the power bought to run Primary Reserve, plus the monthly capacity-market amount divided by the days in the month. Adding up all the days of a month gives the monthly revenue.")
     return "\n".join([
         '<h3 id="c56map">%s</h3>' % esc(h),
         '<div class="fl-c56m" id="fl-c56m">',
-        '<div class="mc" role="group" aria-label="%s"><button type="button" data-d="-1" aria-label="%s">◀</button><select aria-label="%s">%s</select><button type="button" data-d="1" aria-label="%s">▶</button><span class="sb">%s</span></div>' % (
-            esc("月" if J else "Month"), esc("前の月" if J else "Previous month"), esc("月" if J else "Month"), opts, esc("次の月" if J else "Next month"), esc(sub)),
+        '<div class="mc" role="group" aria-label="%s">%s</div>' % (esc("選ぶ" if J else "Choose"), "".join(ctrl)),
         '<div class="mp">%s</div>' % svg,
         '<div class="sd"><p class="ml">%s</p><ul>%s</ul><p class="lg">%s <span class="bar" aria-hidden="true"></span> <span class="lo">%s</span>〜<span class="hi">%s</span></p></div>' % (
             esc(cur["l"]), lis, esc("色が濃いほど売上が多い" if J else "Darker = more revenue"), esc(cur["lo"]), esc(cur["hi"])),
         '<p class="ld">%s</p>' % esc(cur["h"]),
-        '<p class="go"><a href="%s">%s</a></p>' % (C56_PATH[lang], esc(more)),
+        '<p class="go">%s</p>' % go,
         '</div>',
-        '<details class="fl-c56d"><summary>%s</summary><p>%s</p></details>' % (esc("数の出し方と出典" if J else "How the numbers are made, and sources"), esc(foot)),
+        '<details class="fl-c56d"><summary>%s</summary><p>%s</p></details>' % (esc("数の出し方と出典" if J else "How the numbers are made, and sources"), esc((foot + day_note).strip())),
         '<script>//<![CDATA[\n%s\n//]]></script>' % js])
 
 
@@ -5132,6 +5232,13 @@ EZ_CSS = """
 .fl-c56m .mc select{min-height:36px;border:1px solid #9FB3D6;border-radius:8px;background:#fff;color:#1F2A48;font-weight:700;padding:0 8px;cursor:pointer}
 .fl-c56m .mc button:focus-visible,.fl-c56m .mc select:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56m .mc .sb{font-size:.78rem;color:var(--text-2);line-height:1.5}
+.fl-c56m .mc .g{display:inline-flex;gap:6px;align-items:center}
+.fl-c56m .mc .g[hidden],.fl-c56m .go a[hidden]{display:none}
+.fl-c56m .mc .tb{display:inline-flex;border:1px solid #9FB3D6;border-radius:9px;overflow:hidden;background:#fff}
+.fl-c56m .mc .tb button{min-width:64px;border:0;border-radius:0;color:#1F2A48;background:#fff}
+.fl-c56m .mc .tb button+button{border-left:1px solid #9FB3D6}
+.fl-c56m .mc .tb button[aria-selected="true"]{background:#1D4ED8;color:#fff}
+.fl-c56m .mc .sb{flex-basis:100%}
 .fl-c56m .mp{grid-area:mp}
 .fl-c56m .sd{grid-area:sd}
 .fl-c56m .mp svg{display:block;width:100%;height:auto}
@@ -5429,7 +5536,7 @@ def render(d, lang, modified, latest_issue, figs, outlook=True):
         script = page_script(pdata)
         sections = sections.replace("\n" + script, "")
         easy = '<section class="md fl-easy" id="easy"><div class="container rp-body">\n<h2 class="md-h">%s</h2>\n%s\n</div></section>' % (
-            esc("ひと目で見る｜あす・1週間・先月・管区の違い" if J else "At a glance | next day, next 7 days, last month, areas"), ez_html)
+            esc("ひと目で見る｜あす・1週間・昨日と先月・管区の違い" if J else "At a glance | next day, next 7 days, yesterday and last month, areas"), ez_html)
         more_btn = ('<summary><div class="container"><div class="fl-mb"><div><b>%s</b><br><span>%s</span></div><i aria-hidden="true">▼</i></div></div></summary>' % (
             esc("くわしく見る" if J else "More detail"),
             esc("値段が動いた訳・管区ごとの理由と決まり・全国の流れ・卸電力の時間帯・発電所の停止や天気などの材料・見通しの確かさ・言葉の説明・CSV" if J else

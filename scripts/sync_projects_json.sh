@@ -125,6 +125,26 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --ab
   fi
 fi
 
+# 管区ごとの、蓄電所の日ごとの売上と、その日の天気・太陽光（/research/bess-day/・COLUMN 56-2 の図3 と /research/flash の地図の「1日」が読む）。
+# 2026-12-17 中島「先月いくら売り上げたかだけじゃなく、昨日の売上を出して」「全部の日にちを出す。…その日の天気・気温・太陽光の発電量・曜日とかだす。
+# これって先月じゃなくて昨日まで出せるよね毎日。」。数は作業域の launchd ai.scix.market-day（bin/market_day_context.py・market_day_earnings.py）が
+# 毎朝と昼すぎに state/market_day/ に昨日の分まで作る。ここは JSON に書き出して出すだけ（月の売上の数と合わない月があれば書き出しが止まる＝前の版のまま）。
+BD_TOOL="$HOME/.openclaw/workspace/bin/market_day_export.py"
+if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ -f "$BD_TOOL" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] \
+   && git diff --quiet -- research/bess-day && git diff --cached --quiet && [ -z "$(git ls-files -o --exclude-standard research/bess-day)" ]; then
+  "$HOME/.openclaw/bin/python3" "$BD_TOOL" --out research/bess-day >>/tmp/ai.scix.projects-json.out 2>&1; RC=$?
+  if [ "$RC" != "0" ]; then
+    git checkout -q -- research/bess-day 2>/dev/null
+    log "NG 日ごとの売上の JSON を書き出せなかった（market_day_export.py rc=$RC・/tmp/ai.scix.projects-json.out）。/research/bess-day は前の版のまま"
+  elif ! git diff --quiet -- research/bess-day || [ -n "$(git ls-files -o --exclude-standard research/bess-day)" ]; then
+    git add research/bess-day \
+      && git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" \
+           commit -q -m "chore(report): 管区ごとの日ごとの売上を更新（market_day_export.py による自動発行）" \
+      && git push -q origin main && log "OK 日ごとの売上を /research/bess-day に公開した" \
+      || log "NG 日ごとの売上の commit/push に失敗（commit が手元に残っていれば次回の冒頭で出し直す）"
+  fi
+fi
+
 # 管区ごとの、蓄電所の毎月の売上（/research/earnings・2026-12-13 中島「各管区で毎月の平均的な売上を確認・比較できるところを作って」）。
 # 作業域の area_benchmark.py が毎朝 08:20 に前の月の控え（state/area_benchmark/<月>.json）を作る。ここでは、控えがあって頁の data.json に
 # まだ無い月だけを area_earnings_combos.py で作って足し（道具の控えと一致しない月は足さない＝rc 1）、頁と入口の札・llms.txt を焼き直して出す。
