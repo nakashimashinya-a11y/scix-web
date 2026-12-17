@@ -1,111 +1,37 @@
 #!/usr/bin/env python3
-"""コラムの途中（h1 の後の最初の h2 の直前）に、読む人の立場に合わせた導線を1つ差す。
+"""読み物（コラムと柱の頁）の題のすぐ下と途中から、宣伝を外す（2026-12-17）。入れる台本ではなく、外したままに保つ台本。
 
-  買い手が読む記事・どちらでもない記事 → 蓄電所マーケットの案件の一覧（日本語 https://dealroom.scix.co.jp/ ・英語と中国語は /en）
-  売り手が読む記事 → 日本語は /sell-form（無料の売却査定）・英語は /en/contact・中国語は /zh-contact
-  土地の持ち主向けの4本（column-land-buyback・-lease・-value・-zoning と、その英語・中国語）には入れない（O16-5）。
+決まり: 2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」「この宣伝の位置を下げて、グラフ選択（ほかグラフ）が上」。
+  売り案件・売却査定への案内は、中身を読み終えた後ろ（本文の終わりの1行＝add_column_market_entry.py の end・監修の欄の後ろの箱）にだけ置く。
+  前は、最初の h2 の直前に大きな箱とボタン（2026-11-22〜12-17・scix-mid-cta）と、1つ目の節の後に立場別の案内の文があった。
 
-日本語の頁で、1つ目の節の後に前からある「立場別の導線」（<aside data-scix-guide>）がマーケットか売却査定へのリンクを持っていれば、
-文を重ねずにそれを途中の導線として生かし、そのリンクに計測の印（data-cta="mid"）だけを付ける。持っていない頁には区画を差す。
-押されたかは header.js の a[data-cta] の委任（cta_click・placement=mid）で数える（onclick は書かない）。
-本文と h1 は触らない。<!-- scix-mid-cta:begin/end --> の目印で囲み、何度回しても同じ結果になる。
+外す物:
+  1. <!-- scix-mid-cta:begin/end --> の区画（コラム・日英中）
+  2. <aside data-scix-guide>（1つ目の節の後の箱）の中の、売り案件・売却査定・自社の案内の頁へ送る段。「この記事の用語」の行と市場の数字への行は残す。残る段が無ければ箱ごと外す
+本文と h1 は触らない。何度回しても同じ結果になる。新しいコラムを足した回にも回す（前の頁を写して作ると、途中の箱が混ざるため）。
 
-    python3 scripts/add_column_mid_cta.py          # 書き換える
-    python3 scripts/add_column_mid_cta.py --check  # 書き換えずに、ずれているかだけ見る（ずれていれば 1）
-
-2026-11-22 中島「これ全部やって。売上UPのために徹底的に進めて。すべて漏らさずやって。」（Gemini の助言の指示2・5）。
-登録なしで見られる範囲は蓄電所マーケットの /how と同じに書く（2026-11-23 中島「出し惜しみするな。全部出して売上UPだ」）。
+    python3 scripts/add_column_mid_cta.py          # 外す
+    python3 scripts/add_column_mid_cta.py --check  # 残っていれば 1（書き換えない）
 """
 import re
 import sys
 
 import column_blocks as cb
 
-# 売り手が読む記事（add_column_entrances.py の「売る話」と同じ線引き＝主ボタンは /sell-form・O16-43）
-SELLER_RE = re.compile(r"transfer|^pricing$|study-reply|development")
-MARKET = {"ja": "https://dealroom.scix.co.jp/", "en": "https://dealroom.scix.co.jp/en", "zh": "https://dealroom.scix.co.jp/en"}
-SELL = {"ja": ("/sell-form", "sell_form"), "en": ("/en/contact", "contact"), "zh": ("/zh-contact", "contact")}
-TEXT = {
-    ("ja", "buy"): ("接続検討の回答が出た案件を、蓄電所マーケットで販売しています。案件名・県と市区町村・規模・電力の手続きの段・写真まで、登録なしで見られます。価格と資料は無料の登録のあとです。",
-                    "蓄電所マーケットで案件を見る →"),
-    ("ja", "sell"): ("接続検討の回答が出た案件をお持ちで、手放すか迷っているなら、無料の売却査定へ。当社が買い取るか、買い手におつなぎします。",
-                     "無料で売却査定を依頼する →"),
-    ("en", "buy"): ("Projects that hold a grid connection study response are for sale on Chikudensho Market. Project name, prefecture and city, "
-                    "scale, grid procedure stage and photos can be viewed without registration; prices and documents follow free registration.",
-                    "See projects on Chikudensho Market →"),
-    ("en", "sell"): ("If you hold a project with a connection study response and are thinking of selling, we either buy it ourselves "
-                     "or introduce you to a buyer.",
-                     "Request a free sale assessment →"),
-    ("zh", "buy"): ("已取得接入系统研究答复的项目，在蓄电所市场销售。项目名称、所在县市、规模、电力手续阶段与照片，无需注册即可查看；价格与资料在免费注册后查看。",
-                    "在蓄电所市场查看在售项目（英文页面） →"),
-    ("zh", "sell"): ("持有已取得接入系统研究答复的项目、正在考虑出售的，由本公司收购，或为您引荐买家。",
-                     "申请免费出售评估 →"),
-}
-GUIDE_RE = re.compile(r"<!-- scix-guide: 立場別.*?</aside>", re.S)
-
-
-def side(slug):
-    return "sell" if SELLER_RE.search(slug) else "buy"
-
-
-def guide_cta(s):
-    """日本語の頁の前からある立場別の導線の区画（マーケットか売却査定へのリンクを持つ物）。"""
-    # マーケットを名指しするリンク（字が「蓄電所マーケット」）か売却査定へのリンクがある時だけ（2026-11-25: /projects をやめてリンクの行き先だけ
-    # マーケットに替えた3本〔字は「販売中の案件一覧」〕は、文の中のリンクで目に付きにくいので区画を差す＝前の形に戻す）
-    m = GUIDE_RE.search(s)
-    if m and re.search(r'<a\b[^>]*href="https://dealroom\.scix\.co\.jp/[^"]*"[^>]*>蓄電所マーケット</a>|href="/sell-form"', m.group(0)):
-        return m
-    return None
-
-
-def unmark_guide(s):
-    """区画を差す頁では、立場別の導線のリンクから途中の導線の印を外す（押された数を二重に数えない）。"""
-    m = GUIDE_RE.search(s)
-    if not m:
-        return s
-    g = m.group(0).replace(' data-cta="mid" data-cta-target="market"', '').replace(' data-cta="mid" data-cta-target="sell_form"', '')
-    return s[:m.start()] + g + s[m.end():]
-
-
-def mark_guide(s):
-    m = guide_cta(s)
-    if not m:
-        return s
-
-    def tag(a):
-        t = a.group(0)
-        if "data-cta=" in t:
-            return t
-        href = re.search(r'href="([^"]+)"', t).group(1)
-        target = "market" if "dealroom.scix.co.jp" in href else "sell_form"
-        return t[:-1] + f' data-cta="mid" data-cta-target="{target}">'
-
-    g = re.sub(r'<a\b[^>]*href="(?:https://dealroom\.scix\.co\.jp/[^"]*|/sell-form)"[^>]*>', tag, m.group(0))
-    return s[:m.start()] + g + s[m.end():]
-
-
-def block(lang, sd):
-    text, btn = TEXT[(lang, sd)]
-    href, target = (MARKET[lang], "market") if sd == "buy" else SELL[lang]
-    return cb.wrap("mid-cta", f'<aside class="scix-midcta" data-scix-midcta data-side="{sd}"><p>{cb.esc(text)}</p>'
-                   f'<a class="scix-midcta-btn" target="_top" href="{href}" data-cta="mid" data-cta-target="{target}">{cb.esc(btn)}</a></aside>')
+GUIDE_RE = re.compile(r"(?:<!-- scix-guide: [^>]*-->\n?)?<aside data-scix-guide\b[^>]*>.*?</aside>\n?", re.S)
+P_RE = re.compile(r"[ \t]*<p\b[^>]*>.*?</p>\n?", re.S)
+# 宣伝の段＝マーケット・売却査定・自社の案内の頁（買う・投資・売る）へ送る段
+AD_RE = re.compile(r'href="(?:https://dealroom\.scix\.co\.jp[^"]*|/sell-form[^"]*|/transfer|/investors|/sourcing|/fund)"')
 
 
 def apply(r, s):
     s = cb.strip(s, "mid-cta")
-    slug = cb.slug_of(r)
-    if slug in cb.LAND:
-        return s
-    lang = cb.lang_of(r)
-    if lang == "ja" and guide_cta(s):
-        return mark_guide(s)
-    if lang == "ja":
-        s = unmark_guide(s)
-    pos = cb.first_h2(s)
-    if pos is None:
-        print("置き場が見つからない:", r)
-        return s
-    return cb.place(s, "mid-cta", block(lang, side(slug)), pos)
+
+    def guide(m):
+        g = P_RE.sub(lambda p: "" if AD_RE.search(p.group(0)) else p.group(0), m.group(0))
+        return g if P_RE.search(g) else ""
+
+    return GUIDE_RE.sub(guide, s)
 
 
 if __name__ == "__main__":

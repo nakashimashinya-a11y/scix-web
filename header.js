@@ -1422,9 +1422,9 @@
   //      コラム col-<slug>／市場ノート report・report-<YYYY-MM>／ナレッジの一覧 knowledge／トップ top／ほかは site-<頁>。英語は末尾に -en、中国語は -zh。
   //      頁を読み込んだ時点では href を変えない（検索エンジンが読むリンクは今のまま）。
   //  7b. GA4: マーケットへのリンクが押されたら market_click を1回（from_path・src_mark・placement＝header/card/hero/body/end/footer・link_path。
-  //      画面が差し込む置き場は strip・strip-mid（案件の帯＝7g）と area-row・area-why（市場ノートの管区の入口＝7h）。
-  //      COLUMN 56 の8頁と毎朝の頁の、稼ぎを読んだ所のすぐ下の管区ごとの売り案件の帯は earn-area（/earn-road.js＝7i・2026-12-16）。
-  //      コラムの頁の HTML に焼いた売り案件への1行の入口は col-top・col-end（scripts/add_column_market_entry.py・2026-12-02）。
+  //      画面が差し込む置き場は strip（案件の帯＝7g）と area-row（その帯の中の管区の1行）。
+  //      COLUMN 56 の8頁と毎朝の頁の、中身を読み終えた所の管区ごとの売り案件の帯は earn-area（/earn-road.js＝7i・2026-12-16）。
+  //      コラムの頁の HTML に焼いた売り案件への1行の入口は col-end（scripts/add_column_market_entry.py・2026-12-02）。
   //      前からの dr2_promo_click・dr2_register_click（各頁の onclick）は内訳として残し、legacy_event・legacy_target に写す＝マーケットへの送客は market_click だけで数える（足さない）。
   //  7c. 社内の閲覧の印: 一度 ?internal=1 を開いた端末は、GA4 の利用者の印 internal_user=1 を付ける（?internal=0 で外す・localStorage）。
   //      GA4 のデータフィルタが読む traffic_type=internal は、各頁の head の GA の区画（scripts/build_ga_tag.py・同じ鍵 scix_internal）が config に付ける
@@ -1467,12 +1467,11 @@
       return SITE_MARK_OK.test(m) ? m : 'site-page' + langSfx;
     }
     var STRIP_MARK = stripMark();
-    // 画面が差し込む置き場（data-placement）: strip＝頁の終わりの案件の帯／strip-mid＝市場ノートの早い位置の2つ目の帯（7g）／
-    // area-row＝管区の入口の行／area-why＝管区ごとの訳の終わりの1本（7h・2026-12-01）／
-    // col-top・col-end＝コラムの読み始めと本文の終わりの、話に合う売り案件の頁への1行の入口（HTML に焼いてある・scripts/add_column_market_entry.py・2026-12-02。
-    // リンクには焼いた時に ?src=<頁の印>&pos=top|end が付いている＝7a は替えない）。どれも出所の印は STRIP_MARK、GA4 の placement はこの値。
-    // earn-area＝稼ぎを読んだ所のすぐ下の、管区ごとの売り案件の帯（/earn-road.js・7i・2026-12-16）。topic-band＝同じ部品の話題の帯（7i の TOPIC_COL・2026-12-17）。
-    var OWN_PLACEMENT = { 'strip': 1, 'strip-mid': 1, 'area-row': 1, 'area-why': 1, 'col-top': 1, 'col-end': 1, 'earn-area': 1, 'topic-band': 1 };
+    // 画面が差し込む置き場（data-placement）: strip＝頁の終わりの案件の帯（7g）／area-row＝その帯の中の管区の入口の行／
+    // col-end＝コラムの本文の終わりの、話に合う売り案件の頁への1行の入口（HTML に焼いてある・scripts/add_column_market_entry.py・2026-12-02。
+    // リンクには焼いた時に ?src=<頁の印>&pos=end が付いている＝7a は替えない）。どれも出所の印は STRIP_MARK、GA4 の placement はこの値。
+    // earn-area＝稼ぎの頁を読み終えた所の、管区ごとの売り案件の帯（/earn-road.js・7i・2026-12-16）。topic-band＝同じ部品の話題の帯（7i の TOPIC_COL・2026-12-17）。
+    var OWN_PLACEMENT = { 'strip': 1, 'area-row': 1, 'col-end': 1, 'earn-area': 1, 'topic-band': 1 };
     function ownPlacement(a) {
       var h = a && a.closest ? a.closest('[data-placement]') : null, v = h ? h.getAttribute('data-placement') : '';
       return OWN_PLACEMENT[v] === 1 ? v : '';
@@ -1516,7 +1515,7 @@
     // ---- 7b. GA4 market_click（1回の押下に1回） ----
     function placementOf(a) {
       var own = ownPlacement(a);
-      if (own) return own;                                          // 案件の帯（7g: strip・strip-mid）・管区の入口（7h: area-row・area-why）・コラムの1行の入口（col-top・col-end）・稼ぎの管区の帯（7i: earn-area）
+      if (own) return own;                                          // 案件の帯（7g: strip・area-row）・コラムの1行の入口（col-end）・稼ぎの管区の帯（7i: earn-area）
       if (a.closest('[data-placement="card"]')) return 'card';
       if (a.closest('.scix-header')) return 'header';
       if (a.closest('footer, .scix-footer')) return 'footer';
@@ -1770,140 +1769,28 @@
     function onReady() { domReady = true; fillForms(); tryCard(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady); else onReady();
 
-    // ---- 7h. 市場ノートの頁に、管区の入口の行（2026-12-01） ----
-    // GA4（日本・2026-11-24〜30）: 毎朝の頁は表示280 → マーケットへ19回（うち管区の入口は3回）、月号と一覧は394 → 8回。
-    // 管区の入口は、毎朝の頁ではずっと下の卸電気の節にしか無く、英語の頁と月号には1本も無かった。
-    // 読まれる所（管区ごとの値段の訳）のすぐ近くに、読んだ管区の売り案件の一覧（蓄電所マーケットのエリアの入口・登録なしで見られる）への文字のリンクを差す。
-    // 頁の HTML は焼かない（毎朝の頁は scripts/build_flash.py が毎朝、月号は scripts/build_reports.py が毎月焼き直す＝そちらには触らない）。
-    // 目印が見つからなければ何も出さない（頁はそのまま）。目印が今の頁に在る事は scripts/selftest_market_areas.mjs が見る。
-    //   毎朝の頁 /research/flash（日・英）: ①9管区を並べる最初の図（#outlook の中の #grid）のすぐ下に9管区の行
-    //                                      ②「なぜ高い・なぜ安い」の管区ごとの行（#outlook .fl-why の li.fl-wr[data-area]）の終わりに、その管区の1本
-    //   月号 /research/<YYYY-MM>（日・英）: ①「管区ごとに値段が違った理由」（前の形は「…違った訳」）の節の頭の段のすぐ後に9管区の行、管区ごとの段（【北海道】… の段と続く箇条。9管区が決まった順でそろう時だけ）の終わりに1本ずつ
-    //                                      ②「今月、どうなるか」の節の終わりに9管区の行（節の見出しの形は scripts/build_reports.py の OUTLOOK_SEC_RE と同じ字）
-    // 管区の並びはどこでも 北海道→九州 の決まった順（値段や件数で並べ替えない＝2026-11-30 中島「管区の並びが値段で変わると嫌だ」）。
-    // 件数・価格・案件の名前は書かない（公開の倉に数字を置かない＝O16-19）。ただの案内で、値段の高い低いには触れない。
-    // 行き先は毎朝の頁の卸電気の節の9本と同じ（北海道はエリア＝都道府県の入口）。英語は /en/catalog/…（2026-12-01 に本番で 200 を確かめた）。中国語の頁には出さない。
-    // 印: 行は data-placement="area-row"・管区ごとの1本は "area-why"（market_click の placement と cta_click の placement。出所の印は頁の印＝STRIP_MARK）。
-    var AREA_LIST = [['hokkaido', '北海道', 'Hokkaido'], ['tohoku', '東北', 'Tohoku'], ['tokyo', '東京', 'Tokyo'], ['chubu', '中部', 'Chubu'], ['hokuriku', '北陸', 'Hokuriku'],
-      ['kansai', '関西', 'Kansai'], ['chugoku', '中国', 'Chugoku'], ['shikoku', '四国', 'Shikoku'], ['kyushu', '九州', 'Kyushu']];
-    var AREA_WHY_RX = isEn ? /^Why prices differed by grid area/i : /管区ごとに値段が違った(?:訳|理由)/;   // 2026-12-01 の午後、12月号の頁の見出しが「…違った理由」に替わった（「…違った訳」の形の頁も受ける）
-    var AREA_OUT_RX = isEn ? /^Outlook for this month/i : /^今月、どうなるか/;
-    var AREA_HEAD_RX = isEn ? /^(Hokkaido|Tohoku|Tokyo|Chubu|Hokuriku|Kansai|Chugoku|Shikoku|Kyushu):\s/ : /^【(北海道|東北|東京|中部|北陸|関西|中国|四国|九州)】/;
-    function areaIndex(v) {
-      for (var i = 0; i < AREA_LIST.length; i++) if (AREA_LIST[i][0] === v || AREA_LIST[i][1] === v || AREA_LIST[i][2] === v) return i;
-      return -1;
-    }
-    function areaLink(i, text, where) {
-      var a = document.createElement('a'), slug = AREA_LIST[i][0];
-      a.href = 'https://' + MARKET_HOST + (isEn ? '/en' : '') + (slug === 'hokkaido' ? '/catalog/pref/hokkaido' : '/catalog/area/' + slug);
-      a.setAttribute('target', '_top');
-      a.setAttribute('data-placement', where); a.setAttribute('data-cta', where); a.setAttribute('data-cta-target', 'market');
-      a.setAttribute('data-area', slug);
-      a.textContent = text;
-      return a;
-    }
-    function areaRow() {                                                          // 9管区の行（卸電気の節の行と同じ形＝p.md-note）
-      var p = document.createElement('p');
-      p.className = 'md-note scix-ar'; p.setAttribute('data-placement', 'area-row'); p.setAttribute('data-nosnippet', '');
-      p.appendChild(document.createTextNode(isEn ? 'See battery storage projects for sale by area (Chikudensho Market, no sign-up needed to browse): '
-        : '管区ごとに、売りに出ている蓄電所を見る（蓄電所マーケット・登録なしで一覧）: '));
-      for (var i = 0; i < AREA_LIST.length; i++) {
-        if (i) p.appendChild(document.createTextNode(isEn ? ' / ' : ' ／ '));
-        p.appendChild(areaLink(i, AREA_LIST[i][isEn ? 2 : 1], 'area-row'));
-      }
-      return p;
-    }
-    function areaOneText(i) { return isEn ? 'See projects for sale in ' + AREA_LIST[i][2] + ' →' : AREA_LIST[i][1] + 'で売りに出ている蓄電所を見る →'; }
-    function areaCss() {
-      if (document.getElementById('scix-ar-css')) return;
-      var st = document.createElement('style'); st.id = 'scix-ar-css';
-      st.textContent = '.scix-ar{line-height:2;overflow-wrap:anywhere}.scix-ar a{font-weight:700;white-space:nowrap}' +
-        '.scix-ar.scix-ar-1{margin:2px 0 18px}' +
-        '.fl-wr .t .scix-ar-w{display:block;margin-top:3px;font-size:.78rem;line-height:1.6;cursor:auto}.scix-ar-w a{font-weight:700}';
-      document.head.appendChild(st);
-    }
-    // 差した分だけ、読んでいる所が下へ動かないようにする（差す所が画面より上にあり、ブラウザが位置を保たない時だけ）
-    function areaPut(el, parent, before) {
-      var ref = before || null, above = false;
-      try { above = (ref && ref.nodeType === 1 ? ref.getBoundingClientRect().top : parent.getBoundingClientRect().bottom) < 0; } catch (err) { above = false; }
-      parent.insertBefore(el, ref);
-      var anchorOk = !!(window.CSS && window.CSS.supports && window.CSS.supports('overflow-anchor', 'auto'));
-      if (above && !anchorOk) { try { window.scrollBy(0, el.getBoundingClientRect().height); } catch (err) { /* ignore */ } }
-    }
-    function areasPlace() {
-      var isFlash = loc === '/research/flash', isIssue = /^\/research\/\d{4}-\d{2}$/.test(loc);
-      if (!(isJa || isEn) || !(isFlash || isIssue) || document.querySelector('.scix-ar')) return;
-      var n = 0, i, k;
-      if (isFlash) {
-        var out = document.getElementById('outlook'), grid = document.getElementById('grid');
-        if (out && grid && out.contains(grid) && grid.parentNode) { areaCss(); areaPut(areaRow(), grid.parentNode, grid.nextSibling); n++; }
-        var rows = out ? out.querySelectorAll('.fl-why .fl-wl > li.fl-wr[data-area]') : [];
-        for (i = 0; i < rows.length; i++) {
-          k = areaIndex(rows[i].getAttribute('data-area'));
-          var host = rows[i].querySelector('p.t');
-          if (k < 0 || !host || host.querySelector('.scix-ar-w')) continue;
-          areaCss();
-          var w = document.createElement('span');
-          w.className = 'scix-ar-w'; w.setAttribute('data-placement', 'area-why'); w.setAttribute('data-nosnippet', '');
-          var la = areaLink(k, areaOneText(k), 'area-why');
-          // 行そのものが「管区を選ぶ」ボタン（頁の台本が ol.fl-wl で click と Enter を拾う）。リンクの押下とキーは行へ伝えない＝リンクは頁を移るだけ
-          la.addEventListener('click', function (e) { e.stopPropagation(); });
-          la.addEventListener('keydown', function (e) { e.stopPropagation(); });
-          w.appendChild(la); host.appendChild(w); n++;
-        }
-      } else {
-        var hs = document.querySelectorAll('section.md h2.md-h');
-        for (i = 0; i < hs.length; i++) {
-          var h2 = hs[i], body = h2.parentNode, title = (h2.textContent || '').replace(/^\s+|\s+$/g, '');
-          if (!body || !body.closest || body.closest('header, footer, nav')) continue;
-          if (AREA_WHY_RX.test(title)) {
-            var lead = h2.nextElementSibling;
-            if (lead && lead.tagName === 'P') { areaCss(); areaPut(areaRow(), body, lead.nextSibling); n++; }
-            // 管区ごとの段: 「【北海道】…」の段と、すぐ後の箇条。9管区が決まった順で1回ずつそろう時だけ、箇条の終わりに1本ずつ
-            var heads = [], ok = true, kids = body.children;
-            for (k = 0; k < kids.length; k++) {
-              var m = kids[k].tagName === 'P' ? AREA_HEAD_RX.exec((kids[k].textContent || '').replace(/^\s+/, '')) : null;
-              if (m) heads.push({ p: kids[k], idx: areaIndex(m[1]) });
-            }
-            if (heads.length !== AREA_LIST.length) ok = false;
-            for (k = 0; ok && k < heads.length; k++) {
-              var ul = heads[k].p.nextElementSibling;
-              if (heads[k].idx !== k || !ul || ul.tagName !== 'UL') ok = false;
-            }
-            for (k = 0; ok && k < heads.length; k++) {
-              var one = document.createElement('p');
-              one.className = 'md-note scix-ar scix-ar-1'; one.setAttribute('data-placement', 'area-why'); one.setAttribute('data-nosnippet', '');
-              one.appendChild(areaLink(k, areaOneText(k), 'area-why'));
-              areaPut(one, body, heads[k].p.nextElementSibling.nextSibling); n++;
-            }
-          } else if (AREA_OUT_RX.test(title)) {
-            areaCss(); areaPut(areaRow(), body, null); n++;
-          }
-        }
-      }
-      if (n) document.documentElement.setAttribute('data-scix-areas', String(n));   // 確かめ用（試験が読む）
-    }
-    try {
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { try { areasPlace(); } catch (err) { /* 行を出せなくても頁はそのまま */ } });
-      else areasPlace();
-    } catch (err) { /* 行を出せなくても頁はそのまま */ }
+    // ---- 7h. （やめた）市場ノートの途中に差していた、管区ごとの売り案件への行とリンク（2026-12-01〜12-17） ----
+    // 読み物の途中には宣伝を入れない（2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）。管区の入口は、頁の終わりの帯の中の1行（/market-strip.js・placement=area-row）と、
+    // 毎朝の頁の終わりの管区ごとの帯（7i・placement=earn-area）にある。
 
     // ---- 7g. 読み物の頁の終わりの、写真つきの案件の帯（/market-strip.js・2026-11-25） ----
     // GA4（日本からの来訪・2026-11-22〜25）で、写真つきの案件のカードのあるトップは押される率が高く、文字のリンクだけの読み物の頁はほとんど押されなかった
     // （中島「クリック数とかで戦略を変えていって」）。読み物の頁の終わりに、トップと同じ写真つきのカードを4枚だけ出す。
     // 出す頁かどうかはこの stripWanted だけで決める（式は market-strip.js の頭の説明にも書く）。出す頁のときだけ、load の後に /market-strip.js を読む。
     // 帯のリンクの GA4 market_click は placement=strip・出所の印は頁の印（STRIP_MARK＝7a の上）。
-    // 2026-12-01: 市場ノートの毎朝の頁と月号（日・英）には、早い位置にも2つ目の帯（placement=strip-mid）。差す所は market-strip.js の spotMid が決める（カードの口は1回だけ読む）。
+    // 2026-12-17: 帯は中身を読み終えた後ろに1つだけ（早い位置の2つ目の帯 strip-mid と、/market-data の冒頭の帯をやめた・中島「ナレッジの価値をなくしてまで広告しない」）。
+    //   カードは、価格・時期・規模・電力の手続き・写真のそろった案件だけ（口の ?ready=1・中島「中途半端な材料が揃ってない…は広告として逆にベスマの価値を下げる」）。
+    //   毎朝の頁 /research/flash には出さない（頁の終わりに 7i の帯がある＝同じ案件の帯を2つ並べない）。
     // 2026-11-25（2）: GA4（日本・直近7日）で、表示が多いのにマーケットへ送れていない帯の無い頁へ広げた（コラムの半分の比べは変えない）。
     //   ・会社案内 /company（表示はトップの次・読み終わりまで送る人が6割）… 「3つの入口」のすぐ後に案件の帯
     //   ・買い手向けの頁 /transfer・/investors・/for/major・/for/sme と、読み物の残り /qa・/faq・/glossary・柱の頁 /guide-<slug> … 終わりに案件の帯
     //   ・売りたい方の頁 /sourcing … 「売り方は2つ」のすぐ後に、買主のリクエストの帯（kind=needs・マーケットのログイン前の口 /api/open/needs の決まった選択肢の行だけ）
     //   出さない頁: /grid-storage（案件の一覧を置かない＝O16-16）・/fund（O16-14）・入力のフォームの頁と送信後の頁・/market-data・/partners・報道の頁・方針の頁・広告の着地の頁・英語・中国語・トップ。
-    //   2026-11-25（2b）: 売り案件の市場データ /market-data にも案件の帯（冒頭の段のすぐ後）。プレスリリースの1本目のリンクの着き先で、着いた人は頁の頭を見る。
+    //   2026-11-25（2b）: 売り案件の市場データ /market-data にも案件の帯（置き場は 2026-12-17 から中身の終わり）。
     //   （上の「出さない頁」の /market-data はこの行で改めた。）
     var STRIP_DEAL_PAGES = ['/company', '/transfer', '/investors', '/for/major', '/for/sme', '/qa', '/faq', '/glossary', '/market-data'];
     // 2026-11-25（3）: 英語の頁と、送信後の頁にも出す。
-    //   ・英語の頁（stripKindEn）: 日本語で帯を出した頁に当たる英語の頁（/en/knowledge・/en/research とその下・英語のコラム全部・/en/company・/en/qa・/en/faq・/en/glossary・/en/market-data〔冒頭の段のすぐ後〕・
+    //   ・英語の頁（stripKindEn）: 日本語で帯を出した頁に当たる英語の頁（/en/knowledge・/en/research とその下・英語のコラム全部・/en/company・/en/qa・/en/faq・/en/glossary・/en/market-data・
     //     柱の頁 /en/guide-<slug>）と、海外の買い手向けの読み物 /en/market-entry-guide・/en/primer に、英語の案件の帯（カードの口 ?lang=en が英語の名前と場所を返す）。
     //     英語のコラムは全部に出す（半分の比べは日本語のコラムだけ）。土地の持ち主向けの記事には出さない。英語のトップ /en（もうカードがある）・報道の頁・方針の頁・
     //     広告の着地の頁（頁の中の台本が utm を足す作りで、主ボタンと副のリンクの数を決めてある）・入力のフォームの頁には出さない。
@@ -1912,8 +1799,7 @@
     //     /en/thanks は英語の案件の帯。/zh-thanks には出さない。送信後の頁に新しい計測の札やイベントは足していない（帯のリンクは、ほかの頁と同じ market_click だけ）。
     var STRIP_DEAL_PAGES_EN = ['/company', '/qa', '/faq', '/glossary', '/market-data', '/market-entry-guide', '/primer', '/thanks'];
     // 2026-12-02: コラム（日・英）からは帯を外した。日本語のコラムの半分で比べた結果、帯のある側 594→10（1.7%）・無い側 664→14（2.1%）で差が無かった。
-    //   代わりに、コラムの読み始めと本文の終わりに、話に合う売り案件の頁への1行の入口を HTML に焼く（scripts/add_column_market_entry.py・placement col-top・col-end）。
-    //   毎朝の頁の管区の入口（7h）は 94→10（10.6%）。中国語のコラムには前から出していない。
+    //   代わりに、コラムの本文の終わりに、話に合う売り案件の頁への1行の入口を HTML に焼く（scripts/add_column_market_entry.py・placement col-end。読み始めの1行は 2026-12-17 にやめた）。
     function thanksKind() {                                                       // 送信後の頁（日本語）: 用件と直前の頁で決める
       var q = null;
       try { q = new URLSearchParams(window.location.search); } catch (err) { q = null; }
@@ -1924,14 +1810,14 @@
       return q && String(q.get('intent') || '').toLowerCase() === 'seller' ? 'needs' : 'deals';
     }
     function stripKindEn(p) {                                                     // 英語の頁（p＝/en を外した道）。'' か 'deals'
-      if (/^\/research(?:\/(?:flash|data|\d{4}-\d{2}))?$/.test(p) || p === '/knowledge') return 'deals';
+      if (/^\/research(?:\/(?:data|\d{4}-\d{2}))?$/.test(p) || p === '/knowledge') return 'deals';
       if (STRIP_DEAL_PAGES_EN.indexOf(p) !== -1 || /^\/guide-[a-z0-9-]+$/.test(p)) return 'deals';
       return '';                                                                  // 英語のコラムには出さない（2026-12-02・上の説明）
     }
     function stripKind(p) {                                                       // '' ＝出さない・'deals' ＝案件の帯・'needs' ＝買主のリクエストの帯
       if (p === '/sourcing') return 'needs';
       if (p === '/thanks') return thanksKind();
-      if (/^\/research(?:\/(?:flash|data|\d{4}-\d{2}))?$/.test(p)) return 'deals';   // 市場ノート（入口・速報・月号・市場データ）は常に
+      if (/^\/research(?:\/(?:data|\d{4}-\d{2}))?$/.test(p)) return 'deals';   // 市場ノート（入口・月号・市場データ）。毎朝の頁は 7i の帯だけ
       if (p === '/knowledge') return 'deals';                                    // ナレッジの入口も常に
       if (STRIP_DEAL_PAGES.indexOf(p) !== -1 || /^\/guide-[a-z0-9-]+$/.test(p)) return 'deals';
       return '';                                                                  // 日本語のコラムには出さない（2026-12-02・半分で比べて差が無かった＝上の説明）
@@ -1941,13 +1827,13 @@
     window.SCIX_STRIP_KIND = stripKind;       // 同上
     window.SCIX_STRIP_KIND_EN = stripKindEn;  // 同上
     // ---- 7i. 稼ぎを読んだ人を、その管区の売り案件と登録へ渡す帯（/earn-road.js・2026-12-16） ----
-    // 稼ぎの頁では、案件への案内が頁のずっと下にしか無かった。稼ぎを読んだすぐ下に、その管区の写真つきの案件3枚・主のボタン1つ・登録の一言を出す（中身と差す所の決め方は earn-road.js の頭）。
-    //   ・COLUMN 56 の8頁（日・英・中）: 一番上の図のすぐ下
-    //   ・毎朝の頁 /research/flash（日・英。中国語の毎朝の頁は無い）: 「ひと目で」の段の終わり。この頁では、底の案件の帯（7g の strip）は出さない
-    //     （「くわしく」を閉じている間は、底の帯がこの帯のすぐ下に来て、同じ案件の帯が2つ並ぶため。「くわしく」の中の strip-mid は残す）
+    // 稼ぎの頁を読み終えた所に、その管区の写真つきの案件3枚・主のボタン1つ・登録の一言を出す（中身と差す所の決め方は earn-road.js の頭）。
+    // 2026-12-17: 置き場を、図のすぐ下・要約のすぐ下から、中身を全部読み終えた後ろへ下げた（中島「この宣伝の位置を下げて、グラフ選択（ほかグラフ）が上」）。
+    //   ・COLUMN 56 の8頁（日・英・中）: 本文の箱の後ろ
+    //   ・毎朝の頁 /research/flash（日・英。中国語の毎朝の頁は無い）: 「くわしく見る」の後ろ
     //   印: data-placement="earn-area"（7a の出所の印は頁の印＝STRIP_MARK・7b の market_click は placement=earn-area）
     var EARN_COL_RX = /^\/column-bess-earnings(?:-[a-z]+)?$/;
-    //   ・話題の帯（2026-12-17）: よく読まれているのに、売り案件へ進む人がほとんどいないコラム（TOPIC_COL・日・英・中）。頭の要約のすぐ下に、
+    //   ・話題の帯（2026-12-17）: よく読まれているのに、売り案件へ進む人がほとんどいないコラム（TOPIC_COL・日・英・中）。本文の箱の後ろに、
     //     その話に合う段の売り案件を3枚（jcstar＝保証金まで支払済み・balancing＝需給調整市場に参加済み）。印は data-placement="topic-band"。
     var TOPIC_COL = {
       '/column-jcstar': 'jcstar', '/column-jcstar-2027': 'jcstar', '/column-jcstar-2027-list': 'jcstar', '/column-jcstar-2027-existing': 'jcstar', '/column-jcstar-2027-nationality': 'jcstar',
@@ -1973,7 +1859,7 @@
 
     var stripNow = isJa ? stripKind(path.replace(/\/index$/, '')) : (isEn ? stripKindEn(loc.replace(/\/index$/, '') || '/') : '');   // 中国語の頁は出さない
     if (stripNow) {
-      window.SCIX_STRIP = { mark: STRIP_MARK, kind: stripNow, lang: isEn ? 'en' : 'ja', noEnd: earnNow === 'flash' };   // noEnd＝底の帯を出さない（7i の帯がある毎朝の頁）
+      window.SCIX_STRIP = { mark: STRIP_MARK, kind: stripNow, lang: isEn ? 'en' : 'ja' };
       var loadStrip = function () {
         try { var sc = document.createElement('script'); sc.src = '/market-strip.js'; sc.async = true; document.body.appendChild(sc); } catch (err) { /* 帯が無くても頁はそのまま */ }
       };

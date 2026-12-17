@@ -311,21 +311,20 @@ def main():
         tt = re.search(r"<title>(.*?)</title>", h).group(1)
         dm = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
         assert htmllib.unescape(tt) == t and htmllib.unescape(dm) == ds and h.count("<h1") == 1 and H1[key[0]] in h, (key, tt, dm[:40])
-    ar = [("東京", "catalog/area/tokyo"), ("九州", "catalog/area/kyushu")]
     head_is(ja, ("ja", "old"))
     head_is(en, ("en", "old"))
     assert "catalog/stage/market" not in ja and "catalog/area/" not in ja
-    head_is(b.render(d, "ja", "2026-11-28", "2026-11", figs(), ar, 5)[0], ("ja", "old"))     # 切り替えの日の前
-    v2 = b.render(d, "ja", b.HEAD_V2_FROM, "2026-11", figs(), ar, 5)[0]
+    head_is(b.render(d, "ja", "2026-11-28", "2026-11", figs())[0], ("ja", "old"))     # 切り替えの日の前
+    v2 = b.render(d, "ja", b.HEAD_V2_FROM, "2026-11", figs())[0]
     check_page(v2, "ja", d)
     head_is(v2, ("ja", "v2"))
     assert "速報</b>" not in v2 and "（速報）" not in v2
-    assert v2.count(b.MARKET + "/catalog/stage/market") == 1 and v2.count(b.MARKET + "/catalog/area/") == 2
-    assert v2.index('id="national"') < v2.index("catalog/stage/market") < v2.index('id="jepx"') < v2.index("catalog/area/tokyo") < v2.index('id="columns"'), \
-        "入口は需給調整市場の全国の流れの中と卸電気の中"
-    v2n = b.render(d, "ja", b.HEAD_V2_FROM, "2026-11", figs(), [], 0)[0]
-    assert "catalog/stage/market" not in v2n and "catalog/area/" not in v2n, "案件が無ければ入口の行を出さない"
-    en2 = b.render(d, "en", b.HEAD_V2_FROM, "2026-11", figs(), ar, 5)[0]
+    # 宣伝は1つだけ・頁の中身が全部終わった後ろ（2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）
+    for h in (ja, en, v2):
+        body = h[h.index('<section class="hero'):h.index("<footer")] if "<footer" in h else h[h.index('<section class="hero'):]
+        assert len(re.findall(r'<a [^>]*href="%s' % re.escape(b.MARKET), body)) == 1 and h.count('class="md fl-end"') == 1, ("マーケットへの案内は終わりの1つだけ", re.findall(r'<a [^>]*href="%s[^>]*>' % re.escape(b.MARKET), body))
+        assert h.rindex('<section class="md" id="') < h.index('class="md fl-end"') < h.index("<footer"), "終わりの段の後ろ"
+    en2 = b.render(d, "en", b.HEAD_V2_FROM, "2026-11", figs())[0]
     head_is(en2, ("en", "old"))                                          # 英語は見通しの段が無い日は今のまま
     assert "Daily Flash" not in en2 and "catalog/stage" not in en2
     xo = with_simple(d)
@@ -949,7 +948,7 @@ def simple_tests(d):
         sk = o[o.index('<details class="fl-ad" data-area="shikoku"'):].split("</details>")[0]
         assert sk.count('<div class="fl-card">') == 6 and ("見通しを出していない待機の種類" if J else "Types of standby without an outlook") in sk, "出さない商品は札を出さず1行だけ"
         assert ('<div class="n">%s</div>' % b.esc(b.PROD_JA["1-1"] if J else b.PROD_EN["1-1"])) not in sk, "出さない商品の札は無い"
-        assert 'href="https://dealroom.scix.co.jp/catalog/area/tokyo"' in tk if J else 'href="https://dealroom.scix.co.jp/en"' in tk, "管区の売り案件への結び"
+        assert "dealroom.scix.co.jp" not in o, "見通しの段（管区ごと）に宣伝を入れない（2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）"
         assert html.count("1kW の設備を30分待機させた時に受け取る額" if J else "1 kW of equipment earns for 30 minutes on standby") == 1 and o.count("円（1kW・30分あたり）" if J else "yen per kW, per 30 minutes") <= 4, "単位の説明は1回"
         assert html.count('<section id="words">') == 1 and html.index('<section id="words">') < html.index('id="today"'), "このページの言葉は、ページの頭のすぐ下に1回（2026-12-01）"
         # きょうの要点: 全国の文と9管区の文（選んだ管区に替わる）・これから7日

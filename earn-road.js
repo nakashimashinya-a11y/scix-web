@@ -3,18 +3,22 @@
    コードだけ。案件のデータは持たない（O16-19）。HTML には何も焼かない＝帯は画面が描くだけ（O07-60）。
    COLUMN 56 の頁は毎月、台本（scripts/build_earnings.py）で作り直されるので、頁の HTML には書かない。
 
-   なぜ: 稼ぎの頁では、案件への案内が頁のずっと下の1行とフッターだけで、
-         「この管区はいくら稼げる」と読んだすぐ横に「この管区でいま売っている案件」が無かった。
-         登録して得する事は1つに絞る＝無料の登録で価格と資料が見える。
+   なぜ: 稼ぎの頁を読み終えた人に、その管区でいま売っている案件を見せる。登録して得する事は1つに絞る＝無料の登録で価格と資料が見える。
+
+   置き場と出す案件の決まり（2026-12-17 中島「こうゆう中途半端な材料が揃ってない（つまり価格がない、連係時期不明とか）は広告として逆にベスマの価値を下げる。
+   あとこの宣伝の位置を下げて、グラフ選択（ほかグラフ）が上」「ナレッジの価値をなくしてまで広告しない」）:
+     ・帯は、読み物の中身（図・ほかの頁の図・本文・数字の扱い・出典）を読み終えた後ろにだけ置く。頭と途中には置かない。
+     ・カードに出すのは、口の ready が 1 の案件だけ＝価格・運転開始か連系の年月・出力と容量・電力の手続きの段・写真が全部ある案件
+       （決めるのはマーケットの側 functions/_lib/open_cards.ts の adReady。口が ready を返さなければ何も出さない）。件数の字は、一覧に並ぶ全部の数のまま。
 
    出す頁（header.js の 7i だけが決め、当たる頁でだけ load の後にこの部品を読む）:
-     ・COLUMN 56 の8頁（/column-bess-earnings と /column-bess-earnings-<名>・英語 /en/…・中国語 /zh-…）… 一番上の図（.c56top の最初の figure.c56fig）のすぐ下
-     ・毎朝の頁 /research/flash（日・英。中国語の毎朝の頁は無い）… 「ひと目で」の段（section#easy）の終わり。
-       段の終わりにある文字の案内（.fl-mk・HTML に焼いてある）は、帯を差せた時だけ隠す（主のボタンを1つにする）。
-       頁の底の案件の帯（/market-strip.js の strip）は、「くわしく」を閉じている間は帯のすぐ下に来て二重に見えるので、header.js がこの頁では出さない（strip-mid は残る）。
-     ・話題の帯（page=topic・2026-12-17）… よく読まれているのにマーケットへ進む人がほとんどいないコラムの、頭の「3行で言うと」（と追記）のすぐ下。
+     ・COLUMN 56 の8頁（/column-bess-earnings と /column-bess-earnings-<名>・英語 /en/…・中国語 /zh-…）… 本文の箱（.article-body）が全部終わった後ろ。
+       そこにある終わりの案内の箱（「いま売りに出ている…」・HTML に焼いてある）は、帯を差せた時だけ隠す（同じ案内を2つ並べない。帯を差せない時は箱が残る）。
+     ・毎朝の頁 /research/flash（日・英。中国語の毎朝の頁は無い）… 「くわしく見る」（details#more）の後ろ＝頁の中身の終わり。
+       そこにある文字の案内（.fl-mk・HTML に焼いてある）は、帯を差せた時だけ隠す。この頁には /market-strip.js の帯を出さない（同じ案件の帯が2つ並ぶため）。
+     ・話題の帯（page=topic・2026-12-17）… よく読まれているのにマーケットへ進む人がほとんどいないコラム。置き場は COLUMN 56 と同じ（本文の箱の後ろ）。
        管区の札は出さず、読んだ話に合う段の売り案件だけを3枚（中身と合う案件の決め方は topicFit・言葉は T の topic）。合う案件が無ければ出さない。
-       印は data-placement="topic-band"。出した時は、頭の1行の文字の案内（p.scix-entry の top）を隠す。どの頁に出すかは header.js の TOPIC_COL だけが決める。
+       印は data-placement="topic-band"。どの頁に出すかは header.js の TOPIC_COL だけが決める。
    中身: 見出し・管区を選ぶ札（全国＋9管区・決まった順・件数）・写真つきのカード3枚（PC は3列・スマホは横に送る）・
          主のボタン1つ「◯◯の案件を見る（N件）→」（マーケットの管区の入口／全国はマーケットの入口）・
          そのすぐ横に小さく「価格と資料は、無料の登録で見られます。」＋「無料で登録」（ログイン中の人には出さない＝html[data-mkt-signed]）。
@@ -25,6 +29,7 @@
        読んだ直後に出すと話が食い違う。どの管区の読者にも当てはまる新着にして、管区は札で選んでもらう）。
      ・頁の図で管区を選び直すと（地図の管区を押す・図2の札・毎朝の頁の札）、帯も替わる。帯の札で選んでも図は替えない。
    件数の無い管区: 「◯◯で売りに出ている案件は、いまありません。」と、近くの管区の札（件数のある物だけ）を出し、主のボタンは全国の一覧へ。
+   件数はあるが、材料のそろった案件が無い管区: カードを出さず「◯◯の案件（N件）は、蓄電所マーケットの一覧で見られます。」と近くの管区の札・主のボタンは管区の入口。
      （「出たら知らせる」とは書かない＝マーケットに管区ごとの知らせの仕組みは無い。週1回の新着のお知らせは、見た案件に近い新着を先に並べるだけ）
    元: 蓄電所マーケットのログイン前のカードの口 /api/open/cards（site-cards.js と同じ口・件数を数えるので全件を1回だけ読む）。5秒で打ち切り。
        読めない・0枚・形が違う → 何も出さない（枠も見出しも出さない）。中国語の頁は英語の答え（マーケットに中国語は無い・トップと同じ）。
@@ -71,11 +76,11 @@
       headAll: '全国で、新しく売りに出た蓄電所',
       headArea: function (a) { return a + 'で、いま売りに出ている蓄電所'; },
       group: '管区を選ぶ', all: '全国',
-      hintMap: '地図の管区を押しても選べます',
       goArea: function (a, n) { return a + 'の案件を見る（' + n + '件）→'; },
       goAll: function (n) { return '全国の案件を見る（' + n + '件）→'; },
       reg: '価格と資料は、無料の登録で見られます。', regLink: '無料で登録',
-      none: function (a) { return a + 'で売りに出ている案件は、いまありません。'; }, near: '近くの管区:',
+      none: function (a) { return a + 'で売りに出ている案件は、いまありません。'; },
+      list: function (a, n) { return a + 'の案件（' + n + '件）は、蓄電所マーケットの一覧で見られます。'; }, near: '近くの管区:',
       status: function (a, n) { return a + '・' + n + '件'; },
       topic: {
         jcstar: { head: function (n) { return '保証金まで支払済みの蓄電所、いま' + n + '件が売りに出ています'; },
@@ -95,11 +100,11 @@
       headAll: 'Newly listed battery storage projects in Japan',
       headArea: function (a) { return 'Battery storage projects for sale in ' + a; },
       group: 'Choose an area', all: 'All Japan',
-      hintMap: 'You can also tap an area on the map',
       goArea: function (a, n) { return 'See ' + n + ' project' + (n === 1 ? '' : 's') + ' in ' + a + ' →'; },
       goAll: function (n) { return 'See all ' + n + ' projects →'; },
       reg: 'Prices and documents are shown after free sign-up.', regLink: 'Sign up free',
-      none: function (a) { return 'No projects are for sale in ' + a + ' right now.'; }, near: 'Nearby areas:',
+      none: function (a) { return 'No projects are for sale in ' + a + ' right now.'; },
+      list: function (a, n) { return (n === 1 ? 'The project in ' + a + ' is' : 'The ' + n + ' projects in ' + a + ' are') + ' listed on Chikudensho Market.'; }, near: 'Nearby areas:',
       status: function (a, n) { return a + ': ' + n + ' project' + (n === 1 ? '' : 's'); },
       topic: {
         jcstar: { head: function (n) { return n + ' battery storage project' + (n === 1 ? '' : 's') + ' for sale with the grid deposit already paid'; },
@@ -119,11 +124,11 @@
       headAll: '日本全国新上架的储能电站',
       headArea: function (a) { return a + '区域正在出售的储能电站'; },
       group: '选择区域', all: '全国',
-      hintMap: '也可以点击地图上的区域',
       goArea: function (a, n) { return '查看' + a + '区域的项目（' + n + '个）→'; },
       goAll: function (n) { return '查看全部项目（' + n + '个）→'; },
       reg: '免费注册后，即可查看价格和资料。', regLink: '免费注册',
-      none: function (a) { return a + '区域目前没有在售项目。'; }, near: '邻近区域：',
+      none: function (a) { return a + '区域目前没有在售项目。'; },
+      list: function (a, n) { return a + '区域的' + n + '个项目，可在蓄电所市场的列表中查看。'; }, near: '邻近区域：',
       status: function (a, n) { return a + '：' + n + '个'; },
       topic: {
         jcstar: { head: function (n) { return '保证金已支付的储能电站，现有' + n + '个在售'; },
@@ -226,7 +231,7 @@
     var vk = voltKey(c.voltage) || 'hv', real = hasPhoto(c);
     var src = real ? MARKET + '/api/open/photo?id=' + encodeURIComponent(c.id) + photoVer(c) : ART[vk];
     var alt = real ? (c.img === 'cover' ? L.photo : L.aerial) : '';
-    return '<img class="' + (real ? 'ph' : 'art') + '" src="' + esc(src) + '" width="640" height="360" alt="' + esc(alt) + '" loading="lazy" decoding="async" data-art="' + esc(ART[vk]) + '">';
+    return '<img class="' + (real ? 'ph' : 'art') + '" src="' + esc(src) + '" width="640" height="360" alt="' + esc(alt) + '" loading="lazy" decoding="async"' + (real ? ' data-k="' + esc(c.img) + '"' : '') + ' data-art="' + esc(ART[vk]) + '">';
   }
   function cardHtml(c) {
     var vk = voltKey(c.voltage), vname = voltJa(c.voltage);
@@ -244,7 +249,7 @@
   }
 
   // ---- 口の答え → 管区ごとの件数と、出せるカード ----
-  // 件数 n は、マーケットの管区の入口の頁と同じ数（口の cards のうち、その管区の物の全部）。帯に出すのは、名前があって限定でない物だけ
+  // 件数 n は、マーケットの管区の入口の頁と同じ数（口の cards のうち、その管区の物の全部）。帯に出すのは、材料のそろった物（ready）で、名前があって限定でない物だけ
   function digest(j) {
     if (!j || !Array.isArray(j.cards)) return null;
     var byArea = [], i, total = 0;
@@ -259,7 +264,7 @@
       if (ai >= 0) byArea[ai].n++;
       var fit = TOPIC && topicFit(c);
       if (fit) topic.n++;
-      if (c.locked || !c.name) continue;
+      if (c.ready !== 1 || c.locked || !c.name) continue;
       if (UI === 'en' && JA_RX.test(String(c.name))) continue;   // 英語の名前が返らない物は、英語の帯に使わない
       if (UI === 'zh' && KANA_RX.test(String(c.name))) continue;  // 中国語の帯は英語の答えの名前を使う。仮名の残る名前（英語の名前が返らない物）は使わない
       var row = { c: c, i: i };
@@ -308,9 +313,8 @@
 
   // ---- 見た目（theme.css の .sc の上に、帯の形だけ足す。色の意味はコラムの図と同じ＝選んだ札は図の札と同じ青） ----
   var STYLE =
-    '.ear{container:ear/inline-size;margin:22px 0 6px;padding:18px 18px 16px;background:#fff;border:1px solid #DDE3EC;border-radius:14px;box-sizing:border-box;font-family:"Noto Sans JP","Noto Sans SC","Hiragino Sans",sans-serif;color:var(--m-ink,#1F2A48)}' +
-    '@media (min-width:801px){.c56top .ear{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}' +
-    '@media (min-width:801px){.ear.ear-t{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}' +
+    '.ear{container:ear/inline-size;margin:40px auto 8px;padding:18px 18px 16px;background:#fff;border:1px solid #DDE3EC;border-radius:14px;box-sizing:border-box;font-family:"Noto Sans JP","Noto Sans SC","Hiragino Sans",sans-serif;color:var(--m-ink,#1F2A48)}' +
+    '.ear{width:min(1040px,calc(100% - 32px))}' +
     '.ear-t .ear-h{margin:0 0 6px}' +
     '.ear-lead{margin:0 0 12px!important;font-size:14px;line-height:1.75;color:#4A5568}' +
     '.ear-h{margin:0 0 10px;font-size:1.15rem;font-weight:900;line-height:1.45;color:var(--m-ink,#1F2A48);letter-spacing:.01em}' +
@@ -320,7 +324,6 @@
     '.ear button.ear-c[aria-pressed="true"]{background:#2563EB;border-color:#2563EB;color:#fff}' +
     '.ear button.ear-c[aria-pressed="true"] span{color:#DCE7FD}' +
     '.ear button.ear-c:focus-visible{outline:3px solid #C2560A;outline-offset:2px}' +
-    '.ear-hint{margin:0 0 10px!important;font-size:12.5px;line-height:1.6;color:#5B6676}' +
     '.ear-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 0}' +
     '@container ear (max-width:700px){.ear .sc-spec{grid-template-columns:repeat(2,minmax(0,1fr))}.ear .sc-spec>div:last-child:nth-child(odd){grid-column:1/-1}}' +
     '.ear a{box-shadow:none!important;background:none!important}' +
@@ -340,8 +343,6 @@
     '.ear-reg a{color:var(--m-ink,#1F2A48)!important;font-weight:800;text-decoration:underline!important;text-decoration-color:#F59E0B!important;text-decoration-thickness:2px!important;text-underline-offset:3px;border:0!important;white-space:nowrap}' +
     'html[data-mkt-signed] .ear-reg{display:none}' +   // ログイン中の人には「無料の登録で」を出さない
     '.ear-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
-    '#f56-map.ear-map .pg,#f56-map.ear-map g.lb,#f56-map.ear-map g.nr{cursor:pointer}' +
-    '.md .ear{margin:28px 0 8px}' +
     '@media (max-width:640px){' +
       '.ear{padding:14px 12px 14px;border-radius:12px}' +
       '.ear-h{font-size:1.05rem}' +
@@ -360,24 +361,24 @@
   }
 
   // ---- 差す所 ----
+  // 読み物の中身が終わった所だけ（見つからなければ出さない＝中身の途中には差さない）
   function spot() {
-    if (PAGE === 'topic') {
-      // コラムの頭の「3行で言うと」（と、その次の追記）のすぐ下。上の1行の文字の案内（col-top）は、帯を差せた時だけ隠す（同じ案内を2つ並べない）
-      var sum = document.querySelector('.sum3');   // 頁の包み（.article-body など）は頁で違う＝要約の箱だけを見る
-      if (!sum) return null;
-      var last = sum, nx = sum.nextElementSibling;
-      if (nx && nx.matches('.scix-update')) last = nx;
-      return { parent: sum.parentNode, before: last.nextSibling, hide: document.querySelector('p.scix-entry[data-scix-entry="top"]') };
+    if (PAGE === 'flash') {
+      var more = document.getElementById('more'), end = more && more.nextElementSibling;
+      if (!more || more.tagName !== 'DETAILS') return null;
+      return { parent: more.parentNode, before: more.nextSibling, hide: end && end.matches('section.fl-end') ? end : null };
     }
-    if (PAGE === 'col') {
-      var fig = document.querySelector('.c56top figure.c56fig');
-      return fig && fig.parentNode ? { parent: fig.parentNode, before: fig.nextSibling } : null;
+    var au = document.querySelectorAll('div.author-box'), box = au.length ? au[au.length - 1] : null;   // 監修の欄＝本文の箱の最後
+    var art = box && box.closest('.article-body');
+    if (!box) return null;
+    if (!art) art = box;   // 本文の箱の無い頁（中国語の1本）は、監修の欄のすぐ後ろ
+    // 本文の箱のすぐ後ろの、終わりの案内の箱（HTML の目印 scix-column-cta の付いた物だけ。「この話題に近い入口」の箱は隠さない）
+    var cta = null, mark = false;
+    for (var n = art.nextSibling; n; n = n.nextSibling) {
+      if (n.nodeType === 8 && /scix-column-cta/.test(n.nodeValue)) mark = true;
+      if (n.nodeType === 1) { if (mark && n.tagName === 'DIV' && n.querySelector('a[href^="' + MARKET + '"]')) cta = n; break; }
     }
-    var easy = document.getElementById('easy');
-    if (!easy || easy.tagName !== 'SECTION') return null;
-    var body = easy.querySelector('.rp-body') || easy.querySelector('.container') || easy;
-    var mk = body.querySelector(':scope > .fl-mk');
-    return { parent: body, before: mk || null, hide: mk || null };
+    return { parent: art.parentNode, before: art.nextSibling, hide: cta };
   }
 
   // ---- 頁の図で選ばれている管区（無ければ -1＝全国） ----
@@ -396,7 +397,6 @@
     if (PAGE === 'col') {
       var map = document.getElementById('f56-map');
       if (map) {
-        map.classList.add('ear-map');
         map.addEventListener('click', function (e) {
           var t = e.target, g = t && t.closest ? t.closest('svg [data-i]') : null;
           // 狭い幅の地図の行（g.nr）は、名前と額の間の空いた所を押すと行に当たらない＝押した高さの行を拾う
@@ -454,16 +454,15 @@
       mid = '<div class="sc-grid ear-grid">' + mid + '</div>';
       go = '<a class="ear-go" target="_top" href="' + esc(hubHref(n > 0 ? ai : -1)) + '">' + esc(n > 0 && ai >= 0 ? L.goArea(name, n) : L.goAll(d.total)) + '</a>';
     } else {
-      // 件数の無い管区（か、名前の返らない物だけの管区）: 行き止まりにせず、近くの管区の札と全国の一覧へ
+      // 件数の無い管区・材料のそろった案件の無い管区: 行き止まりにせず、近くの管区の札と一覧へ
       var near = '';
       var nb = NEAR[ai] || [];
       for (var q = 0; q < nb.length; q++) if (d.byArea[nb[q]].list.length) near += chipHtml(nb[q], d.byArea[nb[q]].n, false);
-      mid = '<div class="ear-none"><b>' + esc(L.none(name)) + '</b>' + (near ? '<div>' + esc(L.near) + '</div><div class="ear-chips">' + near + '</div>' : '') + '</div>';
-      go = '<a class="ear-go" target="_top" href="' + esc(hubHref(-1)) + '">' + esc(L.goAll(d.total)) + '</a>';
+      mid = '<div class="ear-none"><b>' + esc(n > 0 ? L.list(name, n) : L.none(name)) + '</b>' + (near ? '<div>' + esc(L.near) + '</div><div class="ear-chips">' + near + '</div>' : '') + '</div>';
+      go = '<a class="ear-go" target="_top" href="' + esc(hubHref(n > 0 ? ai : -1)) + '">' + esc(n > 0 ? L.goArea(name, n) : L.goAll(d.total)) + '</a>';
     }
-    var hint = PAGE === 'col' && document.getElementById('f56-map') ? '<p class="ear-hint">' + esc(L.hintMap) + '</p>' : '';
     box.innerHTML = '<div class="ear-h" role="heading" aria-level="2">' + esc(ai < 0 ? L.headAll : L.headArea(name)) + '</div>' +
-      '<div class="ear-chips" role="group" aria-label="' + esc(L.group) + '">' + chips + '</div>' + hint + mid +
+      '<div class="ear-chips" role="group" aria-label="' + esc(L.group) + '">' + chips + '</div>' + mid +
       '<div class="ear-ft">' + go + '<p class="ear-reg">' + esc(L.reg) + ' <a target="_top" href="' + esc(REG_HREF) + '">' + esc(L.regLink) + '</a></p></div>' +
       '<p class="ear-sr" role="status" aria-live="polite">' + esc(L.status(ai < 0 ? L.all : name, n)) + '</p>';
     box.setAttribute('data-area', ai < 0 ? 'all' : AREAS[ai][0]);
@@ -513,7 +512,7 @@
         var above = false;
         try { above = (ref ? ref.getBoundingClientRect().top : s.parent.getBoundingClientRect().bottom) < 0; } catch (err) { above = false; }
         s.parent.insertBefore(box, s.before || null);
-        if (s.hide) s.hide.style.display = 'none';   // 毎朝の頁の「ひと目で」の終わりの文字の案内は、帯を差せた時だけ隠す（主のボタンを1つに）
+        if (s.hide) s.hide.style.display = 'none';   // 同じ所に焼いてある終わりの案内は、帯を差せた時だけ隠す（主のボタンを1つに）
         var anchorOk = !!(window.CSS && window.CSS.supports && window.CSS.supports('overflow-anchor', 'auto'));
         if (above && !anchorOk) window.scrollBy(0, box.getBoundingClientRect().height);
         if (!TOPIC) follow(function (i) {

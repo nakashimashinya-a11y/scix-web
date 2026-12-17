@@ -20,10 +20,6 @@ A starting point for anyone looking at Japan's grid-scale battery storage (BESS)
 - Grid access is the bottleneck. As of the end of June 2026, 1.28 GW of grid-scale batteries were connected, against about 211 GW of connection studies and about 41 GW of contract applications received (ANRE).
 - On Chikudensho Market, projects that already hold a connection study response are sold as a completed-build handover or as a transfer of rights; the ones we list can be viewed without registration.
 
-## @top
-
-Grid-scale battery projects in Japan that hold a connection study response are for sale on Chikudensho Market, open to view without registration. Prices and documents follow a free registration.
-
 ## The market in 30 seconds
 
 - **Three revenue sources.** The balancing market (EPRX) buys the capacity to correct surpluses and shortfalls; wholesale power (JEPX) pays the spread between cheap and expensive hours; the capacity market (OCCTO) pays for being available in a future year. Our monthly Market Notes are laid out in this order.

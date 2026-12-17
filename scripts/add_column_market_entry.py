@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""コラムの読み始めと本文の終わりに、その話に合う蓄電所マーケットの売り案件の頁への「1行の文＋リンク」を差す（2026-12-02）。
+"""コラムの本文の終わりに、その話に合う蓄電所マーケットの売り案件の頁への「1行の文＋リンク」を差す（2026-12-02）。
+
+2026-12-17 から、読み始め（題のすぐ下）の1行はやめた＝本文の終わりだけ（中島「ナレッジの価値をなくしてまで広告しない」）。
+前の頁に残っている読み始めの区画（scix-entry-top）は、回すたびに消す。
 
 なぜ: コラムからマーケットへ進む人は約2%で、読み終わりの写真つきの案件の帯（market-strip.js）は、出す側と出さない側で差が無かった
 （帯あり 594→10・帯なし 664→14）。毎朝の頁（/research/flash）で、読んだ管区の売り案件への1行の入口（header.js の 7h）は 94→10 だった。
@@ -8,20 +11,20 @@
   行き先と文の表: scripts/data/column_market_entry.tsv（列 column・dest・top・end。日本語のコラム1本に1行）
     column … コラムの住所（/column-<slug>）
     dest   … マーケットの頁（/・/needs・/catalog/area|voltage|type/<…>。英語と中国語の頁は同じ道の /en の下＝英語の一覧）
-    top    … 読み始め（本文の最初の区画の前）の1文
+    top    … 読み始めの1文（2026-12-17 から使わない。表の列は残す）
     end    … 本文の終わり（最後の本文の段のすぐ後＝関連の記事・出典・よくある質問・近い話題・全体像・監修の欄の前）の1文
   英語・中国語のコラムは、日本語の行の行き先を使い、文は行き先ごとの決まった文（下の EN・ZH）。
   土地の持ち主向けの4本（column_blocks.LAND）には入れない（O16-5）。JA_ONLY_COLUMNS の頁は日本語だけなので、日本語の1本だけ。
 
-  リンクの印: ?src=<頁の印>&pos=top|end
+  リンクの印: ?src=<頁の印>&pos=end
     頁の印は header.js の pageMark・stripMark と同じ形（col-<slug>・英語は -en・中国語は -zh）。マーケットの来訪の表
     （dealroom の functions/_lib/open_visits.ts の SITE_MARK_RX・48字まで）が読める形でない時は落とす（試験で止める）。
-    pos はマーケットの来訪の表には残らない（表は src だけ）。上と下の見分けは GA4 の market_click の placement（col-top・col-end）で見る。
-  GA4: 入れ物に data-placement="col-top|col-end"（header.js の 7a・7b の OWN_PLACEMENT）、リンクに data-cta（7f の cta_click）。
+    pos はマーケットの来訪の表には残らない（表は src だけ）。GA4 の market_click の placement は col-end。
+  GA4: 入れ物に data-placement="col-end"（header.js の 7a・7b の OWN_PLACEMENT）、リンクに data-cta（7f の cta_click）。
   件数・価格・案件の名前は書かない（O16-19・O07-60）。行き先の電圧・エリア・渡し方の案件が projects.json に1件も無い時は
   （マーケットの入口の頁は件数0だと404）、その回はマーケットのトップへ落とす。
 
-本文と h1 は触らない。<!-- scix-entry-top:begin/end -->・<!-- scix-entry-end:begin/end --> の目印で囲み、何度回しても同じ結果になる。
+本文と h1 は触らない。<!-- scix-entry-end:begin/end --> の目印で囲み、何度回しても同じ結果になる。
 
     python3 scripts/add_column_market_entry.py          # 書き換える
     python3 scripts/add_column_market_entry.py --check  # 書き換えずに、ずれているかだけ見る（ずれていれば 1）
@@ -216,11 +219,6 @@ def apply(r, s):
             print("表に行が無い:", r)
         return s
     dest = live_dest(row["dest"], PROJECTS)
-    top = cb.top_anchor(s)
-    if top is None:
-        print("読み始めの置き場が見つからない:", r)
-        return s
-    s = cb.place(s, "entry-top", block(lang, slug, row, dest, "top"), top)
     end = end_pos(s)
     if end is None:
         print("本文の終わりの置き場が見つからない:", r)

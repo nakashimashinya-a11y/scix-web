@@ -916,6 +916,14 @@ def entry_body(lang):
     return b
 
 
+def entry_split(lang):
+    """入口の頭を (案内の箱を除いた頭, 蓄電所マーケットへの案内の箱) に分ける。箱は月号の一覧の後ろ＝頁の終わりに置く
+    （2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）。写真つきの帯（/market-strip.js）が差された時は、台本がこの箱を隠す（data-mk-end）。"""
+    lines = entry_body(lang).split("\n")
+    mk = [l for l in lines if '<div class="rs-mk">' in l]
+    return "\n".join(l for l in lines if l not in mk), "\n".join(mk).replace('<div class="rs-mk">', '<div class="rs-mk" data-mk-end style="margin-top:28px">')
+
+
 def entry_jsonld(lang, rows):
     J = lang == "ja"
     path = "/research" if J else "/en/research"
@@ -937,16 +945,18 @@ def render_index_en(rows):
     """入口の頁 /en/research（頭は ENTRY["en"]・その下に月号の一覧の段 #monthly）。"""
     path = "/en/research"
     e = ENTRY["en"]
+    head, mk = entry_split("en")
     li = "".join(
         f'<li><a class="t" href="/en/research/{r["key"]}">{esc(r["title_h"])}</a>'
         f'<div class="d">Published {en_date(r["issued"])} &middot; {esc(data_label_en(r["key"]))} &middot; PDF available</div><p>{esc(r["lead"])}</p></li>' for r in rows)
     body = f"""{bmd.nav_crumbs([("Home", "/en"), ("Market Research", path)])}
-{entry_body("en")}
+{head}
 </div></section>
 <section class="md" id="monthly"><div class="container rp-body">
   <h2 class="md-h">Monthly issues</h2>
   <ul class="rp-list">{li}</ul>
   {backnumber_note(rows, "en")}
+{mk}
 </div></section>
 {bmd.EN_FOOTER}
 </body>
@@ -959,16 +969,18 @@ def render_index(rows, has_en=False):
     """入口の頁 /research（頭は ENTRY["ja"]・その下に月号の一覧の段 #monthly・新しい号が上）。"""
     path = "/research"
     e = ENTRY["ja"]
+    head, mk = entry_split("ja")
     li = "".join(
         f'<li><a class="t" href="/research/{r["key"]}">{esc(r["title_h"])}</a>'
         f'<div class="d">発行 {jp_date(r["issued"])}・{esc(data_label_ja(r["key"]))}・PDF あり</div><p>{esc(r["lead"])}</p></li>' for r in rows)
     body = f"""{bmd.nav_crumbs([("ホーム", "/"), ("市場リサーチ", path)])}
-{entry_body("ja")}
+{head}
 </div></section>
 <section class="md" id="monthly"><div class="container rp-body">
   <h2 class="md-h">月号の一覧</h2>
   <ul class="rp-list">{li}</ul>
   {backnumber_note(rows, "ja")}
+{mk}
 </div></section>
 {bmd.FOOTER}
 </body>

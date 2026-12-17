@@ -20,11 +20,6 @@ The balancing market is one of the main sources of income for a battery in Japan
 - From transactions on March 13, 2026, trading moved to day-ahead, 30-minute slots, and the cap for Primary, Secondary 1 and the composite product fell from ¥19.51 to ¥15; from delivery on September 1, 2026 it is ¥10.00 (per ΔkW·30 min).
 - In September, the first month under the ¥10 cap, the offline category (part of Primary Reserve) averaged ¥5.80 nationally (final figures). Only Tohoku (¥9.51) and Tokyo (¥8.57) stayed just under the cap, and in August the batteries-only frame was still half open (shortfall rate 53%).
 
-## @top
-
-Grid-scale battery projects in Japan that hold a connection study response are for sale on Chikudensho Market, open to view without registration.
-→ [See projects on Chikudensho Market](https://dealroom.scix.co.jp/en)
-
 ## What the balancing market and EPRX are
 
 The balancing market trades balancing capacity, not electrical energy itself. The buyers are the general transmission and distribution companies (TSOs); the sellers are generation companies and battery operators. Sellers are paid for "standing by ready to operate at any time, at a specified output, during specified time periods." Because batteries can change their output in milliseconds, they have a structural advantage in this market.

@@ -29,7 +29,7 @@
   対の頁     英語・中国語のコラムに「あわせて読む」・用語集へのリンクが無い（日本語の対にあるものだけ）
   GA の区画  全 html（404・thanks も）の gtag の区画が scripts/build_ga_tag.py の形でない・無い・2個ある（2026-11-22 指示4＝計測のノイズ）
   コラムの区画（2026-11-22 中島「これ全部やって。…すべて漏らさずやって。」＝Gemini の助言の指示2・3・指令5）:
-             途中の導線（最初の h2 の前の scix-mid-cta か、日本語の立場別の導線の data-cta="mid"）が無い（土地の持ち主向けの4本は除く）・
+             題のすぐ下・途中に宣伝が残っている（scix-entry-top・scix-mid-cta・1つ目の節の後の箱のマーケットへの段＝2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）・
              末尾の導線（著者の箱より後ろのマーケット・問い合わせ・売却査定へのリンク）が無い・
              scripts/data の要点・よくある質問のデータがある頁に、その区画が無い・
              Article の author が /company の Person（@id）の参照でない・著者の欄の氏名に会社案内へのリンクが無い
@@ -64,7 +64,6 @@ SKIP_DIRS = {".git", "node_modules", "files", "docs", "scripts", ".github", "img
 SKIP_FILES = {"404.html", "thanks.html", "en/thanks.html", "zh-thanks.html"}
 ADVISORY = {"title 長すぎ", "description 長すぎ", "description 短すぎ", "コラムに要点の枠（3行で言うと）が無い", "コラムの画面に「よくある質問」が無い"}
 PERSON_ID = "https://www.scix.co.jp/company#shinya-nakashima"
-LAND_SLUGS = {"land-buyback", "land-lease", "land-value", "land-zoning"}
 FAQ_H2 = re.compile(r"<h2[^>]*>[^<]*(?:よくある質問|FAQ|Frequently [Aa]sked|常见问题)[^<]*</h2>")
 
 
@@ -87,8 +86,8 @@ def column_block_issues(rel, raw):
         out.append(("要点のデータがある頁に要点の枠が無い（add_column_summary.py）", ""))
     if rel in _data("column_faq.json") and "<!-- scix-faq:begin -->" not in raw:
         out.append(("よくある質問のデータがある頁に問いが無い（add_column_faq.py）", ""))
-    if slug not in LAND_SLUGS and 'data-cta="mid"' not in raw:
-        out.append(("コラムに途中の導線が無い（add_column_mid_cta.py）", ""))
+    if 'data-cta="mid"' in raw or "scix-midcta" in raw or "scix-entry-top:begin" in raw:
+        out.append(("コラムの題のすぐ下か途中に宣伝が残っている（add_column_mid_cta.py・add_column_market_entry.py）", ""))
     i = raw.find('class="author-box"')
     tail = raw[i:] if i >= 0 else ""
     f = re.search(r"<!-- ScienceX Footer|<style>\s*\.scix-footer|<footer", tail)
