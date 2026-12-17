@@ -6,9 +6,15 @@
   - 置く所は、ヘッダー（<script src="/header.js"></script>）のすぐ後ろ＝パンくずの上。画面を下へ送ってもヘッダーの下に貼り付いて残る
     （COLUMN 56 の nav.c56strip と同じ形・同じ大きさ。見た目は theme.css の nav.sxtabs）。
   - タブは、その言葉に在る頁だけで作る（英語・中国語に1頁しか無い連載には置かない）。いまの頁は塗りつぶしの札。
-  - 前からあった頁の頭の連載の札（<nav class="c47series"> と <nav class="c50series">）は、タブと同じ役目なので外す
-    （著者の箱の後ろの札 c50series-foot は、読み終えた人が次の頁へ行く口なので残す）。
-  - 印のコメント <!-- scix-series-tabs:begin/end --> で囲み、何度走らせても同じ物になる。連載の頁が増えたら、下の SERIES に1行足して走らせ直す。
+  - 前からあった頁の頭の連載の札（<nav class="c47series"> と <nav class="c50series">）は、タブと同じ役目なので外す。
+
+2026-12-18 中島（著者の箱の後ろの札 c50series-foot を見て）「これもおんなじようにして。全部見直して。これなんか他のページにどうやっていくか埋もれてぜんぜんわからないよね」
+
+  - 頁の終わりにも、同じ絵と色の札（nav.sxfoot）を置く。置く所は本文を読み終えた所＝「よくある質問」「出典」など
+    締めの見出しの前（無ければ scix-cluster か著者の箱の前）。大きな「次に読む」の札（次の頁の題つき・最後の頁は入口へ戻る）と、
+    全部の頁の札を並べる。連載の全部（9本）に置き、前の著者の箱の後ろの札 c50series-foot は外す（台本 add_column_series_foot.py は廃止）。
+  - 印のコメント <!-- scix-series-tabs:begin/end --> と <!-- scix-series-foot:begin/end --> で囲み、何度走らせても同じ物になる。
+    連載の頁が増えたら、下の SERIES に1行足して走らせ直す。
   - COLUMN 56（column-bess-earnings*）は、毎月の台本が自分のタブ（c56strip）を作るので、ここでは触らない。
 
     python3 scripts/add_column_series_tabs.py          # 書き換える
@@ -25,6 +31,19 @@ END = "<!-- scix-series-tabs:end -->"
 ANCHOR = '<script src="/header.js"></script>'
 BLOCK_RE = re.compile(r"\n?" + re.escape(BEGIN) + r".*?" + re.escape(END), re.S)
 OLD_TOP_RE = re.compile(r'\n?<nav class="(?:c47series|c50series)"[^>]*>.*?</nav>', re.S)
+FBEGIN = "<!-- scix-series-foot:begin -->"
+FEND = "<!-- scix-series-foot:end -->"
+FBLOCK_RE = re.compile(r"\n?" + re.escape(FBEGIN) + r".*?" + re.escape(FEND) + r"\n?", re.S)
+OLD_FOOT_RE = re.compile(r'\n?<nav class="c50series c50series-foot"[^>]*>.*?</nav>', re.S)
+
+# 本文の後ろに来る「締め」の見出し。頁の終わりの札は、最後に続くこれらの見出しの頭（＝本文を読み終えた所）に置く。
+CLOSE_H2 = {
+    "ja": {"よくある質問", "出典", "出どころ", "参考にした一次資料と、関連する記事", "あわせて読む", "参考表"},
+    "en": {"Frequently asked questions", "Sources", "Primary sources and related articles", "Related reading", "Reference tables"},
+    "zh": {"常见问题", "出处", "参考的一手资料与相关文章", "延伸阅读", "参考表"},
+}
+# 締めの見出しの後ろにあっても本文に数えない見出し（宣伝の箱など）
+TAIL_H2 = {"Investing in Japan's grid-scale storage?"}
 
 # 色は COLUMN 56 のタブと同じ8色を順に使う（c: 線と塗り・cd: 濃い字・cl: 薄い地）
 COLORS = [
@@ -214,31 +233,170 @@ def build_nav(lang, name, pages, here):
             f'<button type="button" class="sxgo" data-d="r" aria-label="{next_lb}" tabindex="-1">›</button></nav>')
 
 
-def apply(html, nav):
-    """返す物: 直した HTML（タブを入れ直し、頭の古い連載の札を外す）。ヘッダーが1つに決まらない頁は元のまま。"""
+CJK = r"\u3000-\u30ff\u3400-\u9fff\uff00-\uffef"
+
+
+def h1_title(html):
+    """返す物: 頁の大見出しの字。「—」で始まる行（副題）から後ろは外す。<br> の折り返しは、句読点の後ろは詰め、
+    日本語・中国語の字の境はほかは全角の空白、英語は半角の空白でつなぐ。"""
+    m = re.search(r"<h1\b[^>]*>(.*?)</h1>", html, re.S)
+    if not m:
+        return ""
+    keep = []
+    for x in re.split(r"<br\s*/?>", m.group(1)):
+        t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", x))).strip()
+        t = re.sub(r"(?<=[" + CJK + r"])\s+(?=[" + CJK + r"])", "", t)
+        if t.startswith(("—", "─", "―", "–", "-")):
+            break
+        if t:
+            keep.append(t)
+    out = keep[0] if keep else ""
+    for t in keep[1:]:
+        if out[-1] in "。、，！？：；":
+            out += t
+        elif re.match(r"[" + CJK + r"]", out[-1]) or re.match(r"[" + CJK + r"]", t[0]):
+            out += "　" + t
+        else:
+            out += " " + t
+    return out
+
+
+def num_label(name, idx):
+    """返す物: 頁の番号の札（入口は「COLUMN 54」、ほかは「54-3」）。idx は連載の表の中の位置（0 から）。"""
+    n = name.split()[-1]
+    return name if idx == 0 else f"{n}-{idx + 1}"
+
+
+FOOT_WORDS = {
+    "ja": dict(lb="この連載は{n}本です。いま読んだのは{k}本目です。", nx="次に読む", back="連載の入口へ戻る", here="いまの頁"),
+    "en": dict(lb="This series has {n} parts. You have just read part {k}.", nx="Read next", back="Back to the overview", here="You are here"),
+    "zh": dict(lb="本系列共{n}篇，您刚读完第{k}篇。", nx="接着读", back="返回本系列导读", here="当前页"),
+}
+
+
+def build_foot(lang, name, rows, pages, here, titles):
+    """頁の終わりの札。rows: 連載の表の全部の行（番号はこの並び）。pages: その言葉に在る頁の行。titles: 頁の名前→大見出し。"""
+    _, href, label = LANGS[lang]
+    w = FOOT_WORDS[lang]
+    order = [r[0] for r in rows]
+    slugs = [r[0] for r in pages]
+    k = slugs.index(here)
+    nxt = pages[k + 1] if k + 1 < len(pages) else pages[0]
+    last = k + 1 >= len(pages)
+
+    def style(slug):
+        c, cd, cl = COLORS[order.index(slug) % len(COLORS)]
+        return f"--c:{c};--cd:{cd};--cl:{cl}"
+
+    ni = order.index(nxt[0])
+    head = (f'<p class="sxf-lb"><b>{_html.escape(name)}</b>'
+            f'{_html.escape(w["lb"].format(n=len(pages), k=k + 1))}</p>')
+    nx = (f'<a class="sxf-next" target="_top" href="{href(nxt[0])}" style="{style(nxt[0])}">'
+          f'<span class="sxb">{icon(nxt[1]).replace(chr(34) + "18" + chr(34), chr(34) + "24" + chr(34))}</span>'
+          f'<span class="sxf-tx"><span class="sxf-k">'
+          + (_html.escape(w["back"]) if last else f'{_html.escape(w["nx"])}　{_html.escape(num_label(name, ni))} {_html.escape(nxt[COL[lang]])}')
+          + '</span>'
+          f'<span class="sxf-t">{_html.escape(titles.get(nxt[0], ""))}</span></span>'
+          f'<span class="sxf-ar" aria-hidden="true">→</span></a>')
+    lis = []
+    for r in pages:
+        slug, ic = r[0], r[1]
+        cur = slug == here
+        tag = f'<span class="sxf-here">{_html.escape(w["here"])}</span>' if cur else ""
+        lis.append(f'<li><a class="sxf-a" target="_top" href="{href(slug)}" style="{style(slug)}"'
+                   f'{" aria-current=" + chr(34) + "page" + chr(34) if cur else ""}>'
+                   f'<span class="sxb">{icon(ic)}</span><span class="sxf-tx">'
+                   f'<span class="sxf-n">{_html.escape(num_label(name, order.index(slug)))} {_html.escape(r[COL[lang]])}{tag}</span>'
+                   f'<span class="sxf-h">{_html.escape(titles.get(slug, ""))}</span></span></a></li>')
+    return (f'<nav class="sxfoot" id="rensai" aria-label="{_html.escape(label(name))}">'
+            f'{head}{nx}<ul>{"".join(lis)}</ul></nav>')
+
+
+def _h2s(html):
+    out = []
+    for m in re.finditer(r"<h2\b[^>]*>(.*?)</h2>", html, re.S):
+        t = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip()
+        out.append((m.start(), t))
+    return out
+
+
+def foot_pos(html, lang):
+    """返す物: 頁の終わりの札を置く位置（本文を読み終えた所）。決まらなければ None。
+    最後に続く締めの見出し（出典・よくある質問など。宣伝の箱の見出しも含める）の頭と、本文の最後の見出しより後ろにある
+    関連記事・参考資料・クラスタの札・著者の箱のうち、いちばん前。"""
+    hs = _h2s(html)
+    k = None
+    for i in range(len(hs) - 1, -1, -1):
+        t = hs[i][1]
+        if t in TAIL_H2 or any(t.startswith(c) for c in CLOSE_H2[lang]):
+            k = i
+        else:
+            break
+    cands = []
+    if k is not None:
+        pos = hs[k][0]
+        while True:  # 見出しを包む箱の頭へ下がる
+            m = re.search(r"<(?:section|div)\b[^>]*>\s*$", html[:pos])
+            if not m:
+                break
+            pos = m.start()
+        cands.append(pos)
+    last_body = hs[k - 1][0] if k else (hs[-1][0] if hs and k is None else 0)
+    for mark in ('<div class="related"', '<div class="refs"', '<p class="scix-cluster"', '<div class="author-box"'):
+        i = html.find(mark, last_body)
+        if i >= 0:
+            cands.append(i)
+    if not cands:
+        return None
+    pos = min(cands)
+    while True:  # ほかの台本の印（<!-- 何々:begin -->）の中に入らないよう、印の前へ下がる
+        m = re.search(r"<!--[^>]*?:begin\s*-->\s*$", html[:pos])
+        if not m:
+            break
+        pos = m.start()
+    return pos
+
+
+def apply(html, nav, foot, lang):
+    """返す物: 直した HTML（頭のタブと頁の終わりの札を入れ直し、古い連載の札と「この連載の読み方」の段を外す）。
+    ヘッダーが1つに決まらない頁は元のまま。終わりの札の置き場が決まらない頁は、頭のタブだけ入れる。"""
     base = BLOCK_RE.sub("", html)
     if base.count(ANCHOR) != 1:
         return html
+    base = FBLOCK_RE.sub("\n", base)
     base = OLD_TOP_RE.sub("", base)
+    base = OLD_FOOT_RE.sub("", base)
+    m = re.search(r'<h2 id="rensai"[^>]*>', base)
+    if m:  # 「この連載の読み方」の段（見出しから次の見出しの前まで）は、終わりの札と同じ役目なので外す
+        j = base.find("<h2", m.end())
+        if j > 0:
+            base = base[:m.start()] + base[j:]
+    if foot:
+        pos = foot_pos(base, lang)
+        if pos is not None:
+            base = base[:pos].rstrip() + "\n\n" + FBEGIN + "\n" + foot + "\n" + FEND + "\n\n" + base[pos:].lstrip()
     i = base.index(ANCHOR) + len(ANCHOR)
     block = "\n" + BEGIN + "\n" + nav + SCRIPT + "\n" + END
     return base[:i] + block + base[i:]
 
 
 def plan():
-    """返す物: [(ファイル, 直した HTML, 元の HTML)]"""
+    """返す物: [(ファイル, 直した HTML, 元の HTML, 言葉)]"""
     out = []
     for name, rows in SERIES:
         for lang, (fname, _, _) in LANGS.items():
             here = [r for r in rows if os.path.exists(os.path.join(ROOT, fname(r[0])))]
             if len(here) < 2:
                 continue
+            olds = {}
             for r in here:
-                path = os.path.join(ROOT, fname(r[0]))
-                with open(path, encoding="utf-8") as fh:
-                    old = fh.read()
-                new = apply(old, build_nav(lang, name, here, r[0]))
-                out.append((fname(r[0]), new, old))
+                with open(os.path.join(ROOT, fname(r[0])), encoding="utf-8") as fh:
+                    olds[r[0]] = fh.read()
+            titles = {s: h1_title(h) for s, h in olds.items()}
+            for r in here:
+                old = olds[r[0]]
+                new = apply(old, build_nav(lang, name, here, r[0]), build_foot(lang, name, rows, here, r[0], titles), lang)
+                out.append((fname(r[0]), new, old, lang))
     return out
 
 
@@ -246,10 +404,13 @@ def main():
     check = "--check" in sys.argv[1:]
     changed = []
     skipped = []
-    for rel, new, old in plan():
+    nofoot = []
+    for rel, new, old, _ in plan():
         if BEGIN not in new:
             skipped.append(rel)
             continue
+        if FBEGIN not in new:
+            nofoot.append(rel)
         if new != old:
             changed.append(rel)
             if not check:
@@ -257,6 +418,8 @@ def main():
                     fh.write(new)
     for rel in skipped:
         print("ヘッダーが1つに決まらず触らなかった:", rel)
+    for rel in nofoot:
+        print("終わりの札の置き場が決まらなかった:", rel)
     print(("ずれている頁" if check else "直した頁") + f": {len(changed)}")
     for rel in changed:
         print("  ", rel)
