@@ -12,6 +12,7 @@
   OGP        og:title・og:description・og:image が無い・og:image の画像がリポジトリに無い
   img        alt が無い
   sitemap    index の頁が sitemap に無い・sitemap の住所にファイルが無い・noindex の頁が sitemap にある
+             （vercel.json の redirects の元と同じ住所の頁は、本番では転送されて出ない＝sitemap に無いのが正しい。在れば止める）
   トップ3頁  最初の節が class の先頭 hero の節で、案件のカード（id="top-cards"・<!--S:cards-->の焼いた行）から始まる・価格を書いていない・
              /site-cards.js を読む・最初の節に会社案内とお問い合わせのリンクがある（2026-11-22 トップ＝蓄電所マーケットのカードの一覧）
 表示幅は全角2・半角1で数える（検索結果の切れ目のおおよそ）。
@@ -239,6 +240,21 @@ CARDS_RX = re.compile(r"<!--S:cards-->(.*?)<!--/S:cards-->", re.S)
 PRICE_RX = re.compile(r"[¥￥]|円|万円|JPY|yen|日元|\d\s*%")
 
 
+def redirected_urls():
+    """vercel.json の redirects の元（:path や * の無い、決まった住所だけ）を本番の住所で返す。
+    ここに在る住所の頁は、ファイルが残っていても本番では転送されて出ない（2026-12-17 /for/major・/for/sme）。"""
+    try:
+        v = json.load(open(os.path.join(ROOT, "vercel.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    out = set()
+    for r in v.get("redirects") or []:
+        src = str(r.get("source") or "")
+        if src.startswith("/") and not re.search(r"[:*(]", src) and not r.get("has") and not r.get("missing"):
+            out.add(BASE + src.rstrip("/") if src != "/" else BASE + "/")
+    return out
+
+
 def top_issues(rel: str, src: str):
     """トップ（日英中）の並び。最初の節＝案件のカード。実績・価格・手数料の率を焼いた行に書かない（O16-7・O16-8・O16-19）。"""
     out = []
@@ -275,6 +291,7 @@ def main():
     strict = "--strict" in sys.argv
     sm_text = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     sm_locs = set(re.findall(r"<loc>([^<]+)</loc>", sm_text))
+    moved = redirected_urls()
     info = {}
     for rel in sorted(pages()):
         h = Head()
@@ -404,6 +421,10 @@ def main():
             for k, d in column_block_issues(rel, raw):
                 issues[k].append((rel, d))
         in_sm = me in sm_locs or me.rstrip("/") in sm_locs
+        if me in moved:   # 本番では転送されて出ない頁＝sitemap に無いのが正しい
+            if in_sm:
+                issues["転送の元の頁が sitemap にある"].append((rel, me))
+            continue
         if noindex and in_sm:
             issues["noindex なのに sitemap にある"].append((rel, ""))
         if not noindex and not in_sm:

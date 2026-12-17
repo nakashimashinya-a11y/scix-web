@@ -245,6 +245,16 @@
       "permanent": true
     },
     {
+      "source": "/for/major",
+      "destination": "https://dealroom.scix.co.jp/?src=site-for-major",
+      "permanent": true
+    },
+    {
+      "source": "/for/sme",
+      "destination": "https://dealroom.scix.co.jp/catalog/voltage/high-voltage?src=site-for-sme",
+      "permanent": true
+    },
+    {
       "source": "/projects-hokkaido",
       "destination": "https://dealroom.scix.co.jp/catalog/area/hokkaido?src=site-projects-hokkaido",
       "permanent": true
