@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-18",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 303,
+  "projectCount": 302,
   "projects": [
     {
       "id": "HV-763",
@@ -10,7 +10,7 @@
       "pref": "岐阜県",
       "voltage": "高圧",
       "mw": 2.0,
-      "mwh": null,
+      "mwh": 8.0,
       "cod": null,
       "codYm": null,
       "leadMonths": 16,
@@ -19,7 +19,7 @@
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-18",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-762",
@@ -27,7 +27,7 @@
       "pref": "長野県",
       "voltage": "高圧",
       "mw": 2.0,
-      "mwh": null,
+      "mwh": 8.0,
       "cod": null,
       "codYm": null,
       "leadMonths": null,
@@ -36,7 +36,7 @@
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-18",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-761",
@@ -4338,23 +4338,6 @@
       "scheme": "完成渡し",
       "firstSeen": "2026-09-05",
       "updatedAt": "2026-10-29"
-    },
-    {
-      "id": "HV-325",
-      "area": "九州",
-      "pref": "大分県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.4,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-11-02",
-      "updatedAt": null
     },
     {
       "id": "HV-324",
