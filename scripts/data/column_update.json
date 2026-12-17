@@ -59,6 +59,7 @@
   "text": "2026年11月29日の訂正：一次調整力（オフライン枠の分を含む全体）を「一次オンライン」と呼び、器の大きさでオフライン枠を重ねて足していました。一次・二次①・複合の器は約680万kWでなく約630万kW、全商品は約1,140万kWでなく約1,090万kW、オンラインの席での蓄電池の割合は約1割です。"
  },
  "column-balancing-saturation-volume.html": {
+  "asof": "2026-12",
   "label": "2026年11月時点の追記",
   "sources": [
    {
@@ -67,9 +68,9 @@
     "url": "https://www.eprx.or.jp/information/results.php"
    },
    {
-    "date": "2026-11-01 発行",
-    "name": "サイエンスエックス「蓄電所の市場ノート」2026年10月号 17「市場の数字」の需給調整市場の表（EPRX公表の取引結果・速報値を当社集計。募集量は送配電会社別の値・30分コマあたりの平均）",
-    "url": "https://www.scix.co.jp/research/2026-10#s17"
+    "date": "2026-12-01 発行",
+    "name": "サイエンスエックス「蓄電所の市場ノート」2026年12月号 20「市場の数字」の需給調整市場の表（EPRX公表の取引結果・速報値を当社集計。募集量は30分コマあたりの平均）・06「管区ごとに値段が違った理由」・25「新しい発表・論文」",
+    "url": "https://www.scix.co.jp/research/2026-12#s20"
    },
    {
     "date": "2026-07-30",
@@ -77,9 +78,14 @@
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
    },
    {
-    "date": "2026-11-22 閲覧",
+    "date": "2026-12-17 閲覧",
     "name": "電力需給調整力取引所「上限価格」の頁（掲載の資料は2026年7月30日更新の1本）",
     "url": "https://www.eprx.or.jp/information/post.php"
+   },
+   {
+    "date": "2026-11-24",
+    "name": "資源エネルギー庁 電力安定供給ワーキンググループ（第8回）資料6「需給調整市場について」（当社の月報2026年12月号 25 に載せた出どころ）",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/008.html"
    },
    {
     "date": "2026-11-06",
@@ -92,7 +98,7 @@
     "url": "https://www.eprx.or.jp/j_information/docs/news_202611061700.pdf"
    }
   ],
-  "text": "2026年11月29日の訂正：この頁の表1・図3・本文で「一次オンライン」と呼んでいた数字は、取引所（EPRX）の商品区分「一次調整力」で、オフライン枠の分を含む全体でした。オフライン枠はその内数なので、「一次 合計」（3,203→1,995MW・0.62）は同じ量を二重に数えていました。正しくは、一次調整力の募集量の比は0.71（2,105→1,497MW）、うちオフライン枠0.45（1,099→498MW）、オフライン枠を除く分0.99（1,006→999MW）です。題・要点・表・図・よくある質問の数字を直しました。必要量の比0.55と複合商品の0.97は変わりません。本文の募集量は2026年4〜8月の平均です。2026年9月（1日〜29日・速報値・全国・30分コマあたりの平均。オフライン枠は30日まで）の募集量は、一次調整力（全体・オフライン枠の分を含む）1,388.7MW、うちオフライン枠497.8MW、二次調整力①962.6MW、二次調整力②983.1MW、三次調整力①2,498.5MW、三次調整力②376.3MW、複合商品3,383.8MWでした（当社の月報による）。上限価格は、EPRXの2026年7月30日付の資料のとおり、一次調整力・二次調整力①・複合商品が9月1日実需給分から当面の間10.00円/ΔkW・30分です（二次調整力②・三次調整力①は7.21円、三次調整力②は上限なし）。EPRXは、一次調整力・二次調整力①・複合商品の上限価格が今後、関係する審議会等の結果を踏まえて変更される場合があると注記しています。2026年11月22日にEPRXの上限価格の頁を見た時点で、これより新しい上限価格の資料は出ていません。中国エリアでは、揚水発電機を用いた随意契約の運用権貸与が、契約対象の揚水発電機の運転上の制約で中断していましたが、2026年11月10日から再開される見通しと、中国電力ネットワークが11月6日に公表しました。"
+  "text": "2026年11月29日の訂正：この頁の表1・図3・本文で「一次オンライン」と呼んでいた数字は、取引所（EPRX）の商品区分「一次調整力」で、オフライン枠の分を含む全体でした。オフライン枠はその内数なので、「一次 合計」（3,203→1,995MW・0.62）は同じ量を二重に数えていました。正しくは、一次調整力の募集量の比は0.71（2,105→1,497MW）、うちオフライン枠0.45（1,099→498MW）、オフライン枠を除く分0.99（1,006→999MW）です。題・要点・表・図・よくある質問の数字を直しました。必要量の比0.55と複合商品の0.97は変わりません。本文の募集量は2026年4〜8月の平均です。2026年11月（1日〜30日・速報値・全国・30分コマあたりの平均）の募集量は、一次調整力（全体・オフライン枠の分を含む）1,223.5MW、うちオフライン枠500.1MW、二次調整力①1,151.1MW、二次調整力②1,094.7MW、三次調整力①3,063.8MW、三次調整力②313.4MW、複合商品3,821.7MWでした（当社の月報2026年12月号による）。本文の表1（4〜8月の平均）と並べると、オフライン枠は約500MWのまま、複合商品は3,700MWから3,821.7MW、一次調整力の全体は1,497MWから1,223.5MWです。同じ月報によると、東の3つの管区（北海道・東北・東京）では、2026年10月から、いちばん大きい発電機が止まった時に備える分（本文の「異常時分」）の計算の式が替わり、この備える分が小さくなりました。上限価格は、EPRXの2026年7月30日付の資料のとおり、一次調整力・二次調整力①・複合商品が9月1日実需給分から当面の間10.00円/ΔkW・30分です（二次調整力②・三次調整力①は7.21円、三次調整力②は上限なし）。EPRXは、一次調整力・二次調整力①・複合商品の上限価格が今後、関係する審議会等の結果を踏まえて変更される場合があると注記しています。2026年12月17日にEPRXの上限価格の頁を見た時点で、これより新しい上限価格の資料は出ていません。資源エネルギー庁の電力安定供給ワーキンググループ（第8回・2026年11月24日）の資料6では、3〜10月の複合商品と一次調整力の取引のようすが報告されました。当社の月報（2026年12月号）のまとめでは、9月に上限価格が下がった後も応札の量は大きく減らず、蓄電池の応札の平均の値段は3月の9.24円から10月の3.27円（1kW・30分あたり）に下がりました。中国エリアでは、揚水発電機を用いた随意契約の運用権貸与が、契約対象の揚水発電機の運転上の制約で中断していましたが、2026年11月10日から再開される見通しと、中国電力ネットワークが11月6日に公表しました。当社の月報（2026年12月号）の集計では、中国エリアで契約の揚水発電所でまかなえた量は、11月1日〜9日はなし、10日〜30日はふだんどおりでした。"
  },
  "column-balancing-saturation.html": {
   "label": "2026年11月時点の追記",
@@ -592,6 +598,7 @@
   "text": "Correction, 29 November 2026: this page called Primary Reserve (the whole product, including the offline category) “primary online” and added the offline category on top of it when sizing the vessel. The vessel for primary, secondary ① and combined is about 630 × 10,000 kW, not about 680 × 10,000 kW; all products come to about 1,090 × 10,000 kW, not about 1,140 × 10,000 kW; and the battery share of the online seats is about 10%."
  },
  "en/column-balancing-saturation-volume.html": {
+  "asof": "2026-12",
   "label": "Update as of November 2026",
   "sources": [
    {
@@ -600,9 +607,9 @@
     "url": "https://www.eprx.or.jp/information/results.php"
    },
    {
-    "date": "issued 2026-11-01",
-    "name": "ScienceX, Battery Storage Market Notes, October 2026 issue, section 17 'Market numbers', balancing market table (our totals from EPRX preliminary trading results; procured volume by TSO, average per 30-minute slot)",
-    "url": "https://www.scix.co.jp/en/research/2026-10#s17"
+    "date": "issued 2026-12-01",
+    "name": "ScienceX, Battery Storage Market Notes, December 2026 issue, section 20 'Market figures', balancing market table (our totals from EPRX preliminary trading results; procurement volume as the average per 30-minute slot), section 06 'Why prices differed by grid area' and section 25 'New publications and papers'",
+    "url": "https://www.scix.co.jp/en/research/2026-12#s20"
    },
    {
     "date": "2026-07-30",
@@ -610,9 +617,14 @@
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
    },
    {
-    "date": "viewed 2026-11-22",
+    "date": "viewed 2026-12-17",
     "name": "EPRX, price cap page (上限価格)",
     "url": "https://www.eprx.or.jp/information/post.php"
+   },
+   {
+    "date": "2026-11-24",
+    "name": "ANRE, Power Stable Supply Working Group, 8th meeting, Document 6, \"On the balancing market\" (需給調整市場について; the source listed in section 25 of our December 2026 market note; Japanese page)",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/008.html"
    },
    {
     "date": "2026-11-06",
@@ -620,7 +632,7 @@
     "url": "https://www.energia.co.jp/nw/information/news/16765.html"
    }
   ],
-  "text": "Correction of 29 November 2026: In Table 1, Figure 3 and the body of this page, the figures we called \"primary online\" were the EPRX product category \"Primary Reserve\", which is the whole including the offline category. The offline category is part of it, so \"Primary, total\" (3,203 → 1,995 MW, 0.62) counted the same volume twice. The correct figures are: Primary Reserve procurement volume ratio 0.71 (2,105 → 1,497 MW), of which the offline category 0.45 (1,099 → 498 MW), and Primary Reserve excluding the offline category 0.99 (1,006 → 999 MW). We corrected the figures in the title, summary, table, figures and FAQ. The required-volume ratio of 0.55 and the combined product's 0.97 are unchanged. Procurement volumes in the body are April–August 2026 averages. In September 2026 (1st–29th, preliminary, nationwide, average per 30-minute slot; the offline category through the 30th), procurement volume was 1,388.7 MW for Primary Reserve (whole, including the offline category), of which 497.8 MW for the offline category, 962.6 MW for secondary ①, 983.1 MW for secondary ②, 2,498.5 MW for tertiary ①, 376.3 MW for tertiary ② and 3,383.8 MW for the combined product (from our October 2026 market note). Under EPRX's document of 30 July 2026, the cap for primary, secondary ① and the combined product is ¥10.00/ΔkW·30min from the 1 September delivery day, for the time being (¥7.21 for secondary ② and tertiary ①; no cap for tertiary ②). EPRX notes that the cap for primary, secondary ① and the combined product may change following the results of related council deliberations. When we checked EPRX's price-cap page on 22 November 2026, no newer cap document had been posted. In the Chugoku area, the lease of operating rights under the bilateral pumped storage contract had been suspended because of an operating restriction on the contracted pumped storage unit; Chugoku Electric Power Transmission & Distribution announced on 6 November that it expects the lease to resume on 10 November 2026."
+  "text": "Correction of 29 November 2026: In Table 1, Figure 3 and the body of this page, the figures we called \"primary online\" were the EPRX product category \"Primary Reserve\", which is the whole including the offline category. The offline category is part of it, so \"Primary, total\" (3,203 → 1,995 MW, 0.62) counted the same volume twice. The correct figures are: Primary Reserve procurement volume ratio 0.71 (2,105 → 1,497 MW), of which the offline category 0.45 (1,099 → 498 MW), and Primary Reserve excluding the offline category 0.99 (1,006 → 999 MW). We corrected the figures in the title, summary, table, figures and FAQ. The required-volume ratio of 0.55 and the combined product's 0.97 are unchanged. Procurement volumes in the body are April–August 2026 averages. In November 2026 (1st–30th, preliminary, nationwide, average per 30-minute slot), procurement volume was 1,223.5 MW for Primary Reserve (whole, including the offline category), of which 500.1 MW for the offline category, 1,151.1 MW for secondary ①, 1,094.7 MW for secondary ②, 3,063.8 MW for tertiary ①, 313.4 MW for tertiary ② and 3,821.7 MW for the combined product (from our December 2026 market note). Set beside Table 1 in the body (April–August averages), the offline category is still about 500 MW, the combined product went from 3,700 MW to 3,821.7 MW, and Primary Reserve as a whole from 1,497 MW to 1,223.5 MW. The same market note reports that in the three eastern areas (Hokkaido, Tohoku, Tokyo) the formula for the part that covers the loss of the largest generating unit (the contingency portion in the body) changed in October 2026, which made that part smaller. Under EPRX's document of 30 July 2026, the cap for primary, secondary ① and the combined product is ¥10.00/ΔkW·30min from the 1 September delivery day, for the time being (¥7.21 for secondary ② and tertiary ①; no cap for tertiary ②). EPRX notes that the cap for primary, secondary ① and the combined product may change following the results of related council deliberations. When we checked EPRX's price-cap page on 17 December 2026, no newer cap document had been posted. Document 6 of the 8th meeting of ANRE's Power Stable Supply Working Group (24 November 2026) reported on trading in the combined product and Primary Reserve from March to October. As summarized in our December 2026 market note, bid volume did not fall much after the cap was lowered in September, and the average price of battery bids fell from ¥9.24 in March to ¥3.27 in October (per kW per 30 minutes). In the Chugoku area, the lease of operating rights under the bilateral pumped storage contract had been suspended because of an operating restriction on the contracted pumped storage unit; Chugoku Electric Power Transmission & Distribution announced on 6 November that it expects the lease to resume on 10 November 2026. In our December 2026 market note, the volume covered by the contracted pumped storage plant in the Chugoku area was none on 1–9 November and as usual on 10–30 November."
  },
  "en/column-balancing-saturation.html": {
   "label": "Update as of November 2026",
@@ -1098,6 +1110,7 @@
   "text": "2026年11月29日的订正：把一次调频（包含离线类别部分在内的整体）称作“一次在线”，并在容器的大小中把离线类别重复相加了。一次、二次①与复合的容器不是约680万kW而是约630万kW，全部商品不是约1,140万kW而是约1,090万kW，在线座位上储能的占比约为一成。"
  },
  "zh-column-balancing-saturation-volume.html": {
+  "asof": "2026-12",
   "label": "2026年11月时点的补记",
   "sources": [
    {
@@ -1106,9 +1119,9 @@
     "url": "https://www.eprx.or.jp/information/results.php"
    },
    {
-    "date": "2026-11-01 发行",
-    "name": "ScienceX《蓄電所の市場ノート》2026年10月号 17「市場の数字」需給調整市場表（EPRX公布的交易结果・速报值，本公司汇总；募集量为各输配电企业的值、每30分钟时段的平均）",
-    "url": "https://www.scix.co.jp/research/2026-10#s17"
+    "date": "2026-12-01 发行",
+    "name": "ScienceX《蓄電所の市場ノート》2026年12月号 20「市場の数字」需給調整市場表（EPRX公布的交易结果・速报值，本公司汇总；募集量为每30分钟时段的平均）・06「管区ごとに値段が違った理由」・25「新しい発表・論文」",
+    "url": "https://www.scix.co.jp/research/2026-12#s20"
    },
    {
     "date": "2026-07-30",
@@ -1116,9 +1129,14 @@
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
    },
    {
-    "date": "2026-11-22 查看",
+    "date": "2026-12-17 查看",
     "name": "EPRX「上限価格」页面",
     "url": "https://www.eprx.or.jp/information/post.php"
+   },
+   {
+    "date": "2026-11-24",
+    "name": "资源能源厅 电力稳定供给WG 第8次会议 资料6《关于辅助服务市场》（需給調整市場について；本公司月报2026年12月号 25 所列的出处，日文页面）",
+    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/008.html"
    },
    {
     "date": "2026-11-06",
@@ -1126,7 +1144,7 @@
     "url": "https://www.energia.co.jp/nw/information/news/16765.html"
    }
   ],
-  "text": "2026年11月29日的订正：本页的表1、图3与正文中称作“一次在线”的数字，其实是交易所（EPRX）的商品类别“一次调频”，是包含离线类别部分在内的整体。离线类别是它的内数，因此“一次 合计”（3,203→1,995MW・0.62）把同一个量重复计算了两次。正确的是：一次调频的募集量之比为0.71（2,105→1,497MW），其中离线类别0.45（1,099→498MW），离线类别以外的部分0.99（1,006→999MW）。标题、要点、表、图与常见问题中的数字已改正。必要量之比0.55与复合商品的0.97不变。正文的募集量是2026年4〜8月的平均。2026年9月（1日〜29日・速报值・全国・每30分钟时段的平均；离线类别至30日）的募集量为：一次调频（整体，含离线类别的部分）1,388.7MW、其中离线类别497.8MW、二次①962.6MW、二次②983.1MW、三次①2,498.5MW、三次②376.3MW、复合商品3,383.8MW（出自本公司的日文月报）。上限价格按EPRX 2026年7月30日的资料，一次、二次①与复合商品自9月1日实需给分起暂时为10.00日元/ΔkW·30分钟（二次②、三次①为7.21日元，三次②无上限）。EPRX注明，一次、二次①与复合商品的上限价格今后可能依据相关审议会等的结果变更。2026年11月22日查看EPRX的上限价格页面时，没有比这更新的上限价格资料。在中国分区，使用抽蓄机组的随意合同的运行权出借，曾因签约的抽蓄机组运行受限而中断；中国电力Network于11月6日公布，预计自2026年11月10日起恢复。"
+  "text": "2026年11月29日的订正：本页的表1、图3与正文中称作“一次在线”的数字，其实是交易所（EPRX）的商品类别“一次调频”，是包含离线类别部分在内的整体。离线类别是它的内数，因此“一次 合计”（3,203→1,995MW・0.62）把同一个量重复计算了两次。正确的是：一次调频的募集量之比为0.71（2,105→1,497MW），其中离线类别0.45（1,099→498MW），离线类别以外的部分0.99（1,006→999MW）。标题、要点、表、图与常见问题中的数字已改正。必要量之比0.55与复合商品的0.97不变。正文的募集量是2026年4〜8月的平均。2026年11月（1日〜30日・速报值・全国・每30分钟时段的平均）的募集量为：一次调频（整体，含离线类别的部分）1,223.5MW、其中离线类别500.1MW、二次①1,151.1MW、二次②1,094.7MW、三次①3,063.8MW、三次②313.4MW、复合商品3,821.7MW（出自本公司的日文月报2026年12月号）。与正文的表1（4〜8月的平均）对照，离线类别仍约为500MW，复合商品由3,700MW变为3,821.7MW，一次调频整体由1,497MW变为1,223.5MW。同一期月报写到，东部3个分区（北海道、东北、东京）自2026年10月起，为最大发电机组停机做准备的那一部分（正文的“异常时部分”）的计算公式有变，这一部分变小了。上限价格按EPRX 2026年7月30日的资料，一次、二次①与复合商品自9月1日实需给分起暂时为10.00日元/ΔkW·30分钟（二次②、三次①为7.21日元，三次②无上限）。EPRX注明，一次、二次①与复合商品的上限价格今后可能依据相关审议会等的结果变更。2026年12月17日查看EPRX的上限价格页面时，没有比这更新的上限价格资料。日本资源能源厅的电力稳定供给WG（第8次・2026年11月24日）的资料6，报告了3〜10月复合商品与一次调频的交易情况。据本公司月报（2026年12月号）的归纳，9月上限价格下调后，投标量没有大幅减少，蓄电池投标的平均价格由3月的9.24日元降至10月的3.27日元（每1kW・30分钟）。在中国分区，使用抽蓄机组的随意合同的运行权出借，曾因签约的抽蓄机组运行受限而中断；中国电力Network于11月6日公布，预计自2026年11月10日起恢复。据本公司月报（2026年12月号）的汇总，中国分区由签约的抽蓄电站承担的量，11月1日〜9日为无，10日〜30日与平时相同。"
  },
  "zh-column-balancing-saturation.html": {
   "label": "2026年11月补记",

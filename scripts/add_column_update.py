@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """コラムの本文の頭（要点の枠の下）に、日付つきの「追記」の枠を差す。本文の古くなった数字の、その後の公表値を書く所。
 
-データは scripts/data/column_update.json（{頁: {label, text, sources:[{name,url,date}], more?:{href,text}}}）。
+データは scripts/data/column_update.json（{頁: {label, text, sources:[{name,url,date}], more?:{href,text}, asof?:"YYYY-MM"}}）。
 英語の頁の出典の名前は scripts/data/column_update_src_en.json で英訳の題を添えた形に替える（原題は残す）。
 書くのは公表資料（官公庁・OCCTO・EPRX・JEPX・電力会社）を原本で確かめた事と、当社の月報の数字だけ（O16-8）。
 本文と h1 は触らない。<!-- scix-update:begin/end --> の目印で囲み、何度回しても同じ結果になる。
@@ -17,6 +17,8 @@ import sys
 import column_blocks as cb
 
 LABEL = {"ja": "2026年11月時点の追記", "en": "Update as of November 2026", "zh": "2026年11月补记"}
+# 追記を後の月の事実に書き直した頁は、データに "asof": "YYYY-MM" を置くと、札の月がその月になる（無ければ上の LABEL のまま）。
+EN_MONTH = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 SRC = {"ja": "出典：", "en": "Sources: ", "zh": "出处："}
 SEP = {"ja": "／", "en": "; ", "zh": "／"}
 MORE = {"ja": "続きの記事：", "en": "Follow-up: ", "zh": "后续文章："}
@@ -38,8 +40,19 @@ def src_html(lang, x):
     return a
 
 
+def label_of(lang, u):
+    """札の字。言葉ごとにそろえる（データの label は使わない）。"asof" が在る頁だけ、その月の札にする。"""
+    m = re.fullmatch(r"(\d{4})-(0[1-9]|1[0-2])", u.get("asof") or "")
+    if not m:
+        if u.get("asof"):
+            raise SystemExit(f'asof は "YYYY-MM" の形で: {u["asof"]}')
+        return LABEL[lang]
+    y, mo = m.group(1), int(m.group(2))
+    return {"ja": f"{y}年{mo}月時点の追記", "en": f"Update as of {EN_MONTH[mo - 1]} {y}", "zh": f"{y}年{mo}月补记"}[lang]
+
+
 def block(lang, u):
-    label = LABEL[lang]   # 言葉ごとに札の字をそろえる（データの label は使わない）
+    label = label_of(lang, u)
     srcs = SEP[lang].join(src_html(lang, x) for x in u.get("sources", []))
     inner = (f'<aside class="scix-update" data-scix-update><div class="su-t">{cb.esc(label)}</div>'
              f'<p>{cb.esc(u["text"])}</p>')
