@@ -60,6 +60,42 @@ def rules():
     ok(pst["area_size"]["rows"] == ["九州", M.OTHER], "管内×規模の小さい行が「その他」にまとまらない")
     html = M.section_size_cross(pst, True)
     ok("四国" not in html, "まとめた区分の名前が頁に出ている")
+    order_rules()
+
+
+def order_rules():
+    """入力の並びを入れ替えても、同じ表になるか（2026-12-18）。件数が同じ区分（同点）の並びが入力の並びで決まると、頁を焼いた時
+    （公開のカードの口の並び）と、控えの JSON から読み直した時（鍵の字の順）で行が逆になり、下の 3. の検査が赤になる（中部と九州が同じ73件の時に起きた）。"""
+    def card(area, i, volt="高圧", sale="完成渡し"):
+        return {"id": f"HV-{i}", "area": area, "voltage": volt, "saleType": sale, "viewersTotal": 8, "gs": {"now": "完工済み" if area == "九州" else "着工済み"},
+                "land": {"zoning": "区域外" if area == "九州" else "調整区域", "relief": "ゆるい", "chimoku": "山林が中心"}}
+    # 同点を3組: 管内（九州6・中部6・東北6）・電圧（高圧9・特別高圧9）・取得の形（完成渡し9・権利渡し9）
+    a = ([card("九州", i, "特別高圧", "権利渡し") for i in range(6)] + [card("中部", 10 + i) for i in range(6)]
+         + [card("東北", 20 + i, "特別高圧" if i < 3 else "高圧", "権利渡し" if i < 3 else "完成渡し") for i in range(6)])
+    forms = {"口の並び": M.cards_summary(a), "逆の並び": M.cards_summary(a[::-1]), "混ぜた並び": M.cards_summary(a[1::2] + a[0::2])}
+    forms["控えから読み直し"] = json.loads(M.cards_text(forms["口の並び"]))
+    base = {k: {**v, "asOf": "2026-12-18"} for k, v in forms.items()}
+    first = base["口の並び"]
+    ok([r[0] for r in M._view_rows(first, "area")[0]] == ["東北", "中部", "九州"], "見た人の数の表: 件数が同じ管内が、決まった順（北海道→九州）に並ばない")
+    ok([r[0] for r in M._view_rows(first, "voltage")[0]] == ["高圧", "特別高圧"] and [r[0] for r in M._view_rows(first, "saleType")[0]] == ["完成渡し", "権利渡し"],
+       "見た人の数の表: 件数が同じ電圧・取得の形が、決まった順に並ばない")
+    for name, cs in base.items():
+        for J in (True, False):
+            for fn in (M.section_views, M.section_grid_stage, M.section_land):
+                ok(fn(cs, J) == fn(first, J), f"入力の並び（{name}）で {fn.__name__} の表が変わる＝同点の並びが決まっていない")
+    # 並びの表に無い区分どうしの同点（段・土地）も、入力の並びで変わらない
+    c1, c2 = Counter({"い": 6, "あ": 6, "う": 7}), Counter({"あ": 6, "う": 7, "い": 6})
+    ok(M.merged_pairs(c1, []) == M.merged_pairs(c2, []) == [("う", 7), ("あ", 6), ("い", 6)], "merged_pairs: 件数が同じ区分の並びが入力の並びで変わる")
+    # projects.json からの表（管内×規模）と、リクエストの表も同じ
+    ps = [{"area": ar, "mw": 2.0, "scheme": "権利譲渡", "codYm": "2027-05", "voltage": "高圧"} for ar in ("九州", "中部", "東京") for _ in range(6)]
+    today = datetime.date(2026, 12, 18)
+    r1, r2 = M.project_stats(ps, today), M.project_stats(ps[::-1], today)
+    ok(r1["area_size"]["rows"] == r2["area_size"]["rows"] == ["東京", "中部", "九州"] and r1["area_cod"]["rows"] == r2["area_cod"]["rows"],
+       "管内×規模・管内×運転開始: 件数が同じ管内の行が、入力の並びで変わる")
+    nd1 = {"n": 9, "fields": {"grid_area": {"values": {"九州": 3, "中部": 3, "東京": 3}}}}
+    nd2 = {"n": 9, "fields": {"grid_area": {"values": {"東京": 3, "中部": 3, "九州": 3}}}}
+    ok([r[0] for r in M.needs_supply_rows(ps, nd1)] == [r[0] for r in M.needs_supply_rows(ps, nd2)] == ["東京", "中部", "九州"],
+       "リクエストと売り物の表: 件数が同じ管内の行が、入力の並びで変わる")
 
 
 JA_CHARS = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")   # かな・漢字（英語の頁の段に残っていれば、英語の名前の無い区分がある）

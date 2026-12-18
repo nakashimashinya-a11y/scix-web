@@ -146,10 +146,28 @@ def cards_text(cs):
 
 
 # ---------------------------------------------------------------- 集計（まとめ方）
+# 件数が同じ区分の並びを、入力の並びに任せない（2026-12-18）。頁を焼く時の入力（公開のカードの口の並び）と、控えの JSON から読み直した時の並び
+# （鍵の字の順）が違うので、同点だと頁と控えで行が逆になり、検査（selftest_market_more.py の 3.）が赤になった（中部と九州が同じ73件の時）。
+# 同点の時の2つ目の鍵: 管内は決まった順（北海道→九州）・電圧・取得の形も決まった順・「その他」「確認中」は後ろ・表に無い名前は字の順。
+TIE_ORDER = ["北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州",
+             "高圧", "特別高圧", "低圧", "完成渡し", "権利渡し", "権利譲渡", "両方"]
+TIE_LAST = [OTHER, "確認中", NONE_LAND, NONE_STAGE]
+
+
+def tie_key(v):
+    """件数が同じ時の並びの鍵（入力の並びに左右されない）。"""
+    v = str(v)
+    if v in TIE_ORDER:
+        return (0, TIE_ORDER.index(v), v)
+    if v in TIE_LAST:
+        return (2, TIE_LAST.index(v), v)
+    return (1, 0, v)
+
+
 def merged_pairs(counter, order):
     """[(区分, 件数)]。order の順・order に無い区分は件数の多い順・MIN_GROUP 未満は「その他」へ。判定なし類は最後。"""
     tail = [k for k in (NONE_LAND, NONE_STAGE, "確認中") if k in counter]
-    keys = [k for k in order if k in counter] + sorted((k for k in counter if k not in order and k not in tail), key=lambda k: -counter[k])
+    keys = [k for k in order if k in counter] + sorted((k for k in counter if k not in order and k not in tail), key=lambda k: (-counter[k], tie_key(k)))
     out, other = [], 0
     for k in keys:
         if counter[k] >= MIN_GROUP:
@@ -177,7 +195,7 @@ def _fy(ym):
 def cross(ps, rowkey, colkey, col_order):
     """行×列の件数の表。件数が MIN_GROUP 未満の行は「その他」の行にまとめる。"""
     rows = Counter(rowkey(p) for p in ps)
-    keep = [r for r, n in rows.most_common() if n >= MIN_GROUP]
+    keep = sorted((r for r in rows if rows[r] >= MIN_GROUP), key=lambda r: (-rows[r], tie_key(r)))   # 件数の多い順・同点は決まった順
     small = [r for r in rows if r not in keep]
     rk = (lambda p: rowkey(p) if rowkey(p) in keep else OTHER)
     t = Counter((rk(p), colkey(p)) for p in ps)
@@ -318,8 +336,8 @@ def section_land(cs, J):
 
 def _view_rows(cs, k):
     g = cs["views"].get(k) or {}
-    keep = sorted((v for v in g if g[v]["n"] >= MIN_GROUP), key=lambda v: -g[v]["n"])
-    small = [v for v in g if v not in keep]
+    keep = sorted((v for v in g if g[v]["n"] >= MIN_GROUP), key=lambda v: (-g[v]["n"], tie_key(v)))   # 件数の多い順・同点は決まった順
+    small = sorted((v for v in g if v not in keep), key=tie_key)
     rows = [(v, g[v]["n"], g[v]["median"], round(g[v]["sum"] / g[v]["n"], 1)) for v in keep]
     return rows, small
 
@@ -473,7 +491,7 @@ def needs_supply_rows(ps, nd):
         return []
     want = (nd.get("fields", {}).get("grid_area") or {}).get("values") or {}
     rows = []
-    for a, w in sorted(want.items(), key=lambda t: -t[1]):
+    for a, w in sorted(want.items(), key=lambda t: (-t[1], tie_key(t[0]))):
         if a in ("その他の選択肢", "指定なし"):
             continue
         aps = [p for p in ps if p.get("area") == a]
