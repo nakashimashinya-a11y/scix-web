@@ -6,6 +6,8 @@ knowledge hubs, reading the article list out of each hub's own cards.
     python3 scripts/gen_knowledge_jsonld.py --write  # apply
 
 Re-run after adding a column so the ItemList stays in sync with the page.
+新しい記事を足したら、先に scripts/kn_thumbs.py（記事の図から札の絵を作る）を回してから、これを回す。
+図の無い記事は scripts/data/kn_keys.json に、記事の本文にある大事な数を足す（2026-12-18）。
 Titles are taken verbatim from the cards; nothing is invented here.
 
 2026-09-17 (PR#86): the JA hub and the top page also get their freshness
@@ -232,6 +234,69 @@ def by_date(cards: list) -> list:
     return dated + [c for c in cards if not c["date"]]
 
 
+# ---- 記事の絵（2026-12-18 字だけの一覧を、記事の中身が絵で分かる形に）
+# 図のある記事は、その記事の本命の図を小さくした絵（scripts/kn_thumbs.py が img/kn/<言葉>/ に作る）。
+# 図の無い記事は、テーマの色の地に、記事の本文にある大事な数を大きく出す札（scripts/data/kn_keys.json）。
+PIC_LANG = {"knowledge.html": "ja", "en/knowledge.html": "en", "zh-knowledge.html": "zh"}
+KEYS_PATH = Path("scripts/data/kn_keys.json")
+_KEYS = None
+
+
+def _keys() -> dict:
+    global _KEYS
+    if _KEYS is None:
+        _KEYS = json.loads(KEYS_PATH.read_text(encoding="utf-8")) if KEYS_PATH.exists() else {}
+    return _KEYS
+
+
+def _page_text(href: str) -> str:
+    p = Path(href.lstrip("/") + ".html")
+    if not p.exists():
+        return ""
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", "", p.read_text(encoding="utf-8"), flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
+
+
+def pic_html(name: str, c: dict) -> str:
+    lang = PIC_LANG[name]
+    slug = c["href"].rstrip("/").split("/")[-1]
+    slug = slug[3:] if slug.startswith("zh-") else slug
+    cat = re.sub(r"^(kn-)?cat-", "", c.get("cat", "")) or "basics"
+    img = Path("img/kn") / lang / f"{slug}.webp"
+    if img.exists():
+        return ('<!--kpic--><span class="kpic" data-cat="%s"><img src="/%s" alt="" loading="lazy" decoding="async" '
+                'width="960" height="600"></span><!--/kpic-->' % (cat, img.as_posix()))
+    key = _keys().get(slug, {}).get(lang)
+    if key and key[0].lower() in _page_text(c["href"]).lower():
+        return ('<!--kpic--><span class="kpic kpic-k" data-cat="%s" aria-hidden="true"><span class="kpic-ic"></span>'
+                '<b>%s</b><i>%s</i></span><!--/kpic-->' % (cat, esc(key[0]), esc(key[1])))
+    if key:
+        print(f"  ひと目の字が本文に無いので出さない: {lang} {slug} {key[0]}")
+    else:
+        print(f"  絵が無い: {lang} {slug}（図があれば scripts/kn_thumbs.py を回す・図が無ければ scripts/data/kn_keys.json に本文の数を足す）")
+    return ('<!--kpic--><span class="kpic kpic-k" data-cat="%s" aria-hidden="true"><span class="kpic-ic"></span>'
+            '<b>%s</b></span><!--/kpic-->' % (cat, esc(c["cat_title"])))
+
+
+KPIC_RE = re.compile(r"<!--kpic-->.*?<!--/kpic-->", re.S)
+
+
+def stamp_pics(name: str, src: str) -> str:
+    """テーマの区画の札（日英 .ac・中 .kn-card）の頭に絵を入れる（入れ直しても同じ形）。"""
+    cfg = HUB_CARDS[name]
+    by_href = {c["href"]: c for c in hub_cards(name, src)}
+
+    def one(m):
+        whole, href = m.group(0), m.group(1)
+        c = by_href.get(href)
+        if not c:
+            return whole
+        head_end = whole.find(">") + 1
+        body = KPIC_RE.sub("", whole[head_end:])
+        return whole[:head_end] + pic_html(name, c) + body
+    return re.sub(cfg["card"], one, src, flags=re.S)
+
+
 def latest_html(name: str, cards: list) -> str:
     """「新着」: いちばん新しい1本を大きな札、次の3本を小さな札。"""
     cfg = HUB_CARDS[name]
@@ -243,12 +308,12 @@ def latest_html(name: str, cards: list) -> str:
         return (f'<span class="kl-meta">{num}<span class="kl-cat">{esc(c["cat_title"])}</span>'
                 f'<time datetime="{c["date"]}">{esc(cfg["date"](c["date"]))}</time></span>')
     top = dated[0]
-    rows = ['          <a target="_top" href="%s" class="kl-main">%s<span class="kl-title">%s</span><span class="kl-desc">%s</span><span class="kl-go">%s</span></a>'
-            % (top["href"], meta(top), esc(top["title"]), esc(top["desc"]), esc(cfg["go"]))]
+    rows = ['          <a target="_top" href="%s" class="kl-main">%s%s<span class="kl-title">%s</span><span class="kl-desc">%s</span><span class="kl-go">%s</span></a>'
+            % (top["href"], pic_html(name, top), meta(top), esc(top["title"]), esc(top["desc"]), esc(cfg["go"]))]
     rows.append('          <div class="kl-subs">')
     for c in dated[1:]:
-        rows.append('            <a target="_top" href="%s" class="kl-sub">%s<span class="kl-title">%s</span></a>'
-                    % (c["href"], meta(c), esc(c["title"])))
+        rows.append('            <a target="_top" href="%s" class="kl-sub">%s<span class="kl-txt">%s<span class="kl-title">%s</span></span></a>'
+                    % (c["href"], pic_html(name, c), meta(c), esc(c["title"])))
     rows.append('          </div>')
     return "\n" + "\n".join(rows) + "\n        "
 
@@ -259,8 +324,8 @@ def all_html(name: str, cards: list) -> str:
     rows = []
     for c in by_date(cards):
         d = f'<time datetime="{c["date"]}">{esc(cfg["date"](c["date"]))}</time>' if c["date"] else '<time></time>'
-        rows.append('          <li><a class="kr" target="_top" href="%s" data-date="%s">%s<span class="n">%s</span><span class="t">%s</span><span class="c">%s</span></a></li>'
-                    % (c["href"], c["date"], d, esc(c["num"]), esc(c["title"]), esc(c["cat_title"])))
+        rows.append('          <li><a class="kr" target="_top" href="%s" data-date="%s">%s%s<span class="n">%s</span><span class="t">%s</span><span class="c">%s</span><span class="kd">%s</span></a></li>'
+                    % (c["href"], c["date"], pic_html(name, c), d, esc(c["num"]), esc(c["title"]), esc(c["cat_title"]), esc(c["desc"])))
     return "\n" + "\n".join(rows) + "\n        "
 
 
@@ -328,9 +393,11 @@ def main() -> int:
         src = path.read_text(encoding="utf-8")
         if name == "knowledge.html":
             src = freshness(src, Path("index.html"), write)
+            src = stamp_pics(name, src)
         else:
             cards = hub_cards(name, src)
             src = stamp(src, {"knew": latest_html(name, cards), "kall": all_html(name, cards)})
+            src = stamp_pics(name, src)
             print(f"{name}: 新着 {[c['num'] for c in by_date(cards)[:4]]}・一覧 {len(cards)} 本")
         if write:
             path.write_text(src, encoding="utf-8")
