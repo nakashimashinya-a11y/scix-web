@@ -5,6 +5,23 @@
   "projectCount": 285,
   "projects": [
     {
+      "id": "HV-764",
+      "area": "九州",
+      "pref": "佐賀県",
+      "voltage": "高圧",
+      "mw": 1.99,
+      "mwh": 7.5,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": 9,
+      "leadBasis": "unspecified",
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "完成渡し",
+      "firstSeen": "2026-12-18",
+      "updatedAt": null
+    },
+    {
       "id": "HV-763",
       "area": "中部",
       "pref": "岐阜県",
@@ -33,7 +50,7 @@
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-18",
       "updatedAt": "2026-12-18"
@@ -617,23 +634,6 @@
       "updatedAt": "2026-12-18"
     },
     {
-      "id": "HV-715",
-      "area": "東京",
-      "pref": "千葉県",
-      "voltage": "高圧",
-      "mw": null,
-      "mwh": null,
-      "cod": "2027年度",
-      "codYm": "2027-08",
-      "leadMonths": 6,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-12-15",
-      "updatedAt": "2026-12-15"
-    },
-    {
       "id": "SHV-714",
       "area": "九州",
       "pref": "福岡県",
@@ -911,7 +911,7 @@
       "pref": "福島県",
       "voltage": "高圧",
       "mw": 2.0,
-      "mwh": null,
+      "mwh": 8.0,
       "cod": null,
       "codYm": null,
       "leadMonths": 14,
@@ -920,7 +920,7 @@
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-10",
-      "updatedAt": "2026-12-10"
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-692",
