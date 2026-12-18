@@ -98,7 +98,7 @@ more: The full guide: [](/en/guide-siting-risk)
 On our listings a project is sold in one of two forms:
 
 - **Transfer of rights (development rights)** — the land rights and the grid position (connection study response, contract application, cost contribution). The buyer builds the plant.
-- **Completed-build handover** — the plant is built by the seller side and handed over with the equipment and the land or land-use rights.
+- **Completed-build handover** — the plant is built by the seller and handed over with the equipment and the land or land-use rights.
 
 Beyond the two, our columns also cover buying the SPC that owns the plant, and buying an operating plant with a trading record. Which form fits depends on what the buyer can build and what risk it can carry; the stage of the project (study response, connection approved, operating) moves the price more than the grid area does.
 
@@ -138,7 +138,7 @@ Foreign capital does buy projects, but there are gates before the purchase: movi
 more: Read more: [](/en/column-foreign-investor)
 
 ### What is the difference between a transfer of rights and a completed-build handover?
-In a transfer of rights you buy the land rights and the grid position and build the plant yourself. In a completed-build handover the plant is built on the seller side and handed over with the equipment. The gap between the two is mostly construction cost.
+In a transfer of rights you buy the land rights and the grid position and build the plant yourself. In a completed-build handover the plant is built by the seller and handed over with the equipment. The gap between the two is mostly construction cost.
 more: Read more: [](/en/guide-buy-sell)
 
 ### How long does it take to develop a grid-scale battery in Japan?
