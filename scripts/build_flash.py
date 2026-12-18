@@ -66,7 +66,6 @@ C56_DATA = os.environ.get("SCIX_FLASH_C56DATA") or os.path.join(_WS, "column56",
 C56_MAKER = os.path.join(_WS, "column56", "台本", "make_map_part.py")
 C56_PY = os.path.join(os.path.expanduser("~"), ".openclaw", "bin", "python3")
 C56_PATH = {"ja": "/column-bess-earnings", "en": "/en/column-bess-earnings"}
-C56_DAY_PATH = {"ja": "/column-bess-earnings-day", "en": "/en/column-bess-earnings-day"}
 # 日ごとの売上（2026-12-18 中島「先月いくら売り上げたかだけじゃなく、昨日の売上を出して」）: 作業域の bin/market_day_earnings.py が毎朝
 # state/market_day/earn/<月>.json に昨日の分まで足す。地図の作り手（make_map_part.py）が meta.json の days に写し、ここで元の数と1つずつ照らす。
 C56_DAY_EARN = os.environ.get("SCIX_FLASH_C56DAY") or os.path.join(_WS, "state", "market_day", "earn")
@@ -5122,19 +5121,17 @@ def c56mini_html(m, lang, prev, foot):
              "All markets + capacity (monthly amount split by day) · one 2MW / 8MWh battery · our calculation · before charges, excl. tax · the previous day is added every morning")
     more_m = ("くわしくは COLUMN 56「2MW の蓄電所は、どこで、いくら稼げるか」→" if J else
               "More in COLUMN 56, “Where, and how much, can a 2MW battery storage plant earn?” →")
-    more_d = ("この日の天気・太陽光と、30分ごとにしていた事は COLUMN 56-2「蓄電所の1日」→" if J else
-              "That day's weather, solar output and what the battery did every 30 minutes: COLUMN 56-2, “A day at a battery storage plant” →")
     data = json.dumps({"m": rows, "d": drows, "sm": sub_m, "sd": sub_d}, ensure_ascii=False, separators=(",", ":"))
     assert "</" not in data
     js = ("(function(){var R=document.getElementById('fl-c56m');if(!R||!R.querySelector)return;var D=%s,mo='%s',im=D.m.length-1,id=D.d.length-1,"
-          "G={m:R.querySelector('.g[data-g=\"m\"]'),d:R.querySelector('.g[data-g=\"d\"]')},T=R.querySelectorAll('.tb button'),"
-          "gm=R.querySelector('.go .gm'),gd=R.querySelector('.go .gd'),dh=gd?gd.getAttribute('href'):'';if(!G.m)return;"
+          "G={m:R.querySelector('.g[data-g=\"m\"]'),d:R.querySelector('.g[data-g=\"d\"]')},T=R.querySelectorAll('.tb button');"
+          "if(!G.m)return;"
           "function draw(){var L=mo==='d'?D.d:D.m,i=mo==='d'?id:im,m=L[i],g=G[mo],k,j,ps=R.querySelectorAll('svg .pg'),li=R.querySelectorAll('li[data-i]');"
           "for(k=0;k!==ps.length;k++){ps[k].setAttribute('fill',m.f[+ps[k].getAttribute('data-i')]);}"
           "for(k=0;k!==li.length;k++){j=+li[k].getAttribute('data-i');li[k].querySelector('i').style.background=m.f[j];li[k].querySelector('span').textContent=m.a[j];}"
           "R.querySelector('.ld').textContent=m.h;R.querySelector('.lo').textContent=m.lo;R.querySelector('.hi').textContent=m.hi;R.querySelector('.sb').textContent=mo==='d'?D.sd:D.sm;"
           "for(k=0;k!==T.length;k++){T[k].setAttribute('aria-selected',T[k].getAttribute('data-t')===mo?'true':'false');}"
-          "G.m.hidden=mo!=='m';if(G.d)G.d.hidden=mo!=='d';if(gm)gm.hidden=mo!=='m';if(gd){gd.hidden=mo!=='d';if(mo==='d')gd.setAttribute('href',dh.split('?')[0]+'?d='+m.d+'#f56-day');}"
+          "G.m.hidden=mo!=='m';if(G.d)G.d.hidden=mo!=='d';"
           "g.querySelector('select').value=String(i);g.querySelector('button[data-d=\"-1\"]').disabled=i===0;g.querySelector('button[data-d=\"1\"]').disabled=i===L.length-1;}"
           "function wire(k){var g=G[k];if(!g)return;var sel=g.querySelector('select');"
           "sel.addEventListener('change',function(){if(k==='d'){id=+sel.value;}else{im=+sel.value;}draw();});"
@@ -5153,9 +5150,7 @@ def c56mini_html(m, lang, prev, foot):
         ctrl.append(nav("d", opts_d, "日" if J else "Day", "前の日" if J else "Previous day", "次の日" if J else "Next day"))
     ctrl.append(nav("m", opts_m, "月" if J else "Month", "前の月" if J else "Previous month", "次の月" if J else "Next month"))
     ctrl.append('<span class="sb">%s</span>' % esc(sub_d if mode == "d" else sub_m))
-    go = '<a class="gm" href="%s"%s>%s</a>' % (C56_PATH[lang], " hidden" if mode == "d" else "", esc(more_m))
-    if drows:
-        go += '<a class="gd" href="%s?d=%s#f56-day">%s</a>' % (C56_DAY_PATH[lang], drows[-1]["d"], esc(more_d))
+    go = '<a class="gm" href="%s">%s</a>' % (C56_PATH[lang], esc(more_m))   # 1日を選んでも1か月を選んでも、行き先は COLUMN 56 の1つだけ
     day_note = ""
     if drows:
         day_note = (" 1日の売上＝その日の30分ごとの稼ぎの合計から、一次調整力で動かすための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。" if J else
