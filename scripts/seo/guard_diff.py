@@ -724,11 +724,18 @@ def sh(*args):
 # 週次のシェルが検査の前に回す焼き直し（scripts/gen_knowledge_jsonld.py --write）が書くファイルと、そのファイルで書く所。
 # ld＝ナレッジのハブの ItemList（<!-- scix-knowledge-jsonld --> の JSON-LD 2 つ）・s＝<!--S:kcount／kdate／knew／kall--> の中身・
 # new＝カードの NEW バッジ（.is-new と <span class="new">）・count＝<head> の「全N記事」
-BAKE_PARTS = {"knowledge.html": {"ld", "s", "new", "count"}, "en/knowledge.html": {"ld", "s"}, "zh-knowledge.html": {"ld", "s"},
+BAKE_PARTS = {"knowledge.html": {"ld", "s", "new", "count", "kpic"}, "en/knowledge.html": {"ld", "s", "kpic"},
+              "zh-knowledge.html": {"ld", "s", "kpic"},
               "index.html": {"s"}}
 _BAKE_LD_RE = re.compile(r"<!-- scix-knowledge-jsonld -->.*?</script>\s*<script type=\"application/ld\+json\">.*?</script>", re.S)
 _BAKE_S_RE = re.compile(r"<!--S:(kcount|kdate|knew|kall)-->.*?<!--/S:\1-->", re.S)   # kall＝新しい順の一覧（2026-12-11・日英中）
-BAKE_WHAT = "焼き直しの所（ハブの ItemList・<!--S:kcount／kdate／knew／kall-->・NEW バッジ・全N記事）"
+# kpic＝ハブの札の絵（2026-12-18 #544・gen_knowledge_jsonld.py の kpic() が札ごとに書く）。道具が書く3つの形（記事の図・大事な数・テーマの名前）
+# だけを焼き直しとみなす＝印の間にリンクや文を入れた物はそろえない（普通の書き換えとして凍結に当てる）。
+_BAKE_KPIC_RE = re.compile(
+    r'<!--kpic--><span class="kpic(?:" data-cat="[a-z0-9-]*"><img src="/img/kn/(?:ja|en|zh)/[a-z0-9-]+\.webp" alt="" loading="lazy" '
+    r'decoding="async" width="960" height="600">| kpic-k" data-cat="[a-z0-9-]*" aria-hidden="true"><span class="kpic-ic"></span>'
+    r'<b>[^<>]*</b>(?:<i>[^<>]*</i>)?)</span><!--/kpic-->')
+BAKE_WHAT = "焼き直しの所（ハブの ItemList・<!--S:kcount／kdate／knew／kall-->・NEW バッジ・全N記事・札の絵 <!--kpic-->）"
 
 
 def _bake_norm_lines(text: str, path: str) -> list:
@@ -741,6 +748,8 @@ def _bake_norm_lines(text: str, path: str) -> list:
         t = _BAKE_LD_RE.sub("<!-- scix-knowledge-jsonld -->", t)
     if "s" in parts:
         t = _BAKE_S_RE.sub(lambda m: f"<!--S:{m.group(1)}--><!--/S:{m.group(1)}-->", t)
+    if "kpic" in parts:
+        t = _BAKE_KPIC_RE.sub("", t)
     if "new" in parts:
         t = t.replace('<span class="new">NEW</span>', "").replace(" is-new", "")
     if "count" in parts:
