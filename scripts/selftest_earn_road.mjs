@@ -183,7 +183,15 @@ for (const [slug, topic] of Object.entries(TOPICS)) for (const lang of ['ja', 'e
     ok(at + '帯が1つ・本文の箱の後ろ・印は topic-band・すぐ後ろの同じ案内の箱は隠す・近い入口の箱は残る・題のすぐ下に案内が無い', s.n === 1 && s.place === 'topic-band' && s.topic === topic && s.after && s.ctaShown !== true && s.ent !== false && !s.top, JSON.stringify(s));
     ok(at + 'カードは話に合う段の物だけ（写真を先に）・件数', JSON.stringify(s.ids) === JSON.stringify(want) && s.head.includes(String(n)) && s.chips === 0, JSON.stringify([s.ids, s.head]));
     const en = lang !== 'ja' ? '/en' : '';
-    ok(at + '主のボタンは1つ', s.gos === 1 && s.href === 'https://dealroom.scix.co.jp' + (topic === 'jcstar' ? en || '/' : en + '/catalog/stage/market'), JSON.stringify([s.go, s.href]));
+    // 主のボタンは、見出しの N件の一覧へ（2026-12-18: jcstar は全国の一覧 → 一覧を「保証金 支払済から後ろ」で絞った住所 ?stage=deposit・言葉は見出しと同じ件数）。balancing は前のまま
+    const TGO = { jcstar: { ja: `保証金まで支払済みの案件を見る（${n}件）→`, en: `See the ${n} projects with the deposit paid →`, zh: `查看保证金已支付的项目（${n}个）→` },
+      balancing: { ja: `参加済みの案件を見る（${n}件）→`, en: `See the plants in the market (${n}) →`, zh: `查看已参与市场的项目（${n}个）→` } };
+    ok(at + '主のボタンは1つ・行き先は見出しの件数の一覧', s.gos === 1 && s.href === 'https://dealroom.scix.co.jp' + (topic === 'jcstar' ? (en || '/') + '?stage=deposit' : en + '/catalog/stage/market'), JSON.stringify([s.go, s.href]));
+    ok(at + '主のボタンの言葉は見出しと同じ件数', s.go === TGO[topic][lang] && s.head.includes(String(n)), JSON.stringify([s.go, s.head]));
+    if (size.w) {
+      const b = await p.eval(`(() => { const a = document.querySelector('section.ear a.ear-go'), lh = parseFloat(getComputedStyle(a).lineHeight), cs = getComputedStyle(a); return { lines: Math.round((a.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / lh), parts: [...a.querySelectorAll('.ear-hp')].map((x) => x.getClientRects().length) }; })()`);
+      ok(at + '携帯の幅のボタンは2行まで（塊の途中で折れない）', b.lines <= 2 && b.parts.every((k) => k === 1), JSON.stringify(b));
+    }
     ok(at + '価格の字が無い・横に広がらない', !s.price && s.sw <= s.W && s.l >= 0 && s.r <= s.W, JSON.stringify(s));
     if (lang === 'en') ok(at + '日本語の字が無い', !s.ja, s.head + s.lead);
     await p.close();
@@ -200,6 +208,8 @@ for (const cards of ['empty', 'fail']) {
     for (const a of [document.querySelector('section.ear article a'), document.querySelector('section.ear a.ear-go'), document.querySelector('section.ear .ear-reg a')]) { a.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); }
     return window.__ev.map((e) => e.placement + ':' + e.src_mark); })()`);
   ok('[話題] GA4 market_click は placement=topic-band・印は頁の印', r.length === 3 && r.every((x) => x === 'topic-band:col-jcstar'), JSON.stringify(r));
+  const g = await p.eval(`({ href: document.querySelector('section.ear a.ear-go').href, link: window.__ev.map((e) => e.link_path) })`);
+  ok('[話題 jcstar] 押すと、絞り込みの印を残したまま出所の印が付く（?stage=deposit&src=…）・link_path は今の決まりのまま', g.href === 'https://dealroom.scix.co.jp/?stage=deposit&src=col-jcstar' && JSON.stringify(g.link) === JSON.stringify(['/deal', '/', '/register']), JSON.stringify(g));
   const only = await p.eval(`(${JSON.stringify(fs.readdirSync(ROOT).filter((f) => /^column-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5)))}).filter((x) => window.SCIX_EARN_PAGE(x, false) === 'topic')`);
   ok('[話題] 出すコラムは決めた6本だけ', JSON.stringify(only.sort()) === JSON.stringify(Object.keys(TOPICS).map((x) => '/' + x).sort()), JSON.stringify(only));
   await p.close();

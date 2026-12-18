@@ -18,6 +18,7 @@
        そこにある文字の案内（.fl-mk・HTML に焼いてある）は、帯を差せた時だけ隠す。この頁には /market-strip.js の帯を出さない（同じ案件の帯が2つ並ぶため）。
      ・話題の帯（page=topic・2026-12-17）… よく読まれているのにマーケットへ進む人がほとんどいないコラム。置き場は COLUMN 56 と同じ（本文の箱の後ろ）。
        管区の札は出さず、読んだ話に合う段の売り案件だけを3枚（中身と合う案件の決め方は topicFit・言葉は T の topic）。合う案件が無ければ出さない。
+       主のボタンは、見出しの N件の一覧へ（jcstar＝マーケットの一覧の ?stage=deposit〔2026-12-18〕・balancing＝/catalog/stage/market）。言葉の件数は見出しと同じ数。
        印は data-placement="topic-band"。どの頁に出すかは header.js の TOPIC_COL だけが決める。
    中身: 見出し・管区を選ぶ札（全国＋9管区・決まった順・件数）・写真つきのカード3枚（PC は3列・スマホは横に送る）・
          主のボタン1つ「◯◯の案件を見る（N件）→」（マーケットの管区の入口／全国はマーケットの入口）・
@@ -90,7 +91,8 @@
       status: function (a, n) { return a + '・' + n + '件'; },
       topic: {
         jcstar: { head: function (n) { return '保証金まで支払済みの蓄電所、いま' + n + '件が売りに出ています'; },
-          lead: '★1が要るかは、契約申込みを受け付けた日（書類がそろい、保証金の入金を確かめた日）で決まります。高圧・特別高圧の線は2027年4月1日です（改定案）。' },
+          lead: '★1が要るかは、契約申込みを受け付けた日（書類がそろい、保証金の入金を確かめた日）で決まります。高圧・特別高圧の線は2027年4月1日です（改定案）。',
+          go: function (n) { return ['保証金まで支払済みの', '案件を見る（' + n + '件）→']; } },
         balancing: { head: function (n) { return '需給調整市場に参加済みの蓄電所、いま' + n + '件が売りに出ています'; },
           lead: 'この記事の市場で、もう動いている蓄電所です（売主側の資料による）。', go: function (n) { return '参加済みの案件を見る（' + n + '件）→'; } }
       }
@@ -114,7 +116,8 @@
       status: function (a, n) { return a + ': ' + n + ' project' + (n === 1 ? '' : 's'); },
       topic: {
         jcstar: { head: function (n) { return n + ' battery storage project' + (n === 1 ? '' : 's') + ' for sale with the grid deposit already paid'; },
-          lead: 'Whether ★1 is needed depends on the day the contract application is accepted (documents in order and the deposit confirmed). For high and extra-high voltage, the line is 1 April 2027 (draft revision).' },
+          lead: 'Whether ★1 is needed depends on the day the contract application is accepted (documents in order and the deposit confirmed). For high and extra-high voltage, the line is 1 April 2027 (draft revision).',
+          go: function (n) { return ['See the ' + n + ' project' + (n === 1 ? '' : 's') + ' with the deposit paid →']; } },
         balancing: { head: function (n) { return n + ' battery storage plant' + (n === 1 ? '' : 's') + ' already in the balancing market, for sale now'; },
           lead: 'These plants already run in the market this article explains (according to the seller\u2019s documents).', go: function (n) { return 'See the plants in the market (' + n + ') →'; } }
       }
@@ -138,7 +141,8 @@
       status: function (a, n) { return a + '：' + n + '个'; },
       topic: {
         jcstar: { head: function (n) { return '保证金已支付的储能电站，现有' + n + '个在售'; },
-          lead: '是否需要★1，取决于合同申请的受理日（申请材料无误、保证金到账之日）。高压和特别高压以2027年4月1日为界（修订草案）。' },
+          lead: '是否需要★1，取决于合同申请的受理日（申请材料无误、保证金到账之日）。高压和特别高压以2027年4月1日为界（修订草案）。',
+          go: function (n) { return ['查看保证金已支付的', '项目（' + n + '个）→']; } },
         balancing: { head: function (n) { return '已参与辅助服务市场的储能电站，现有' + n + '个在售'; },
           lead: '这些电站已在本文介绍的市场中运行（依据卖方资料）。', go: function (n) { return '查看已参与市场的项目（' + n + '个）→'; } }
       }
@@ -483,8 +487,14 @@
   function renderTopic(box, d) {
     var tx = L.topic[TOPIC], cards = top3(d.topic.list, false), mid = '';
     for (var k = 0; k < cards.length; k++) mid += cardHtml(cards[k]);
-    var go = tx.go ? '<a class="ear-go" target="_top" href="' + esc(MARKET + (DATA_LANG === 'en' ? '/en' : '') + '/catalog/stage/market') + '">' + esc(tx.go(d.topic.n)) + '</a>'
-      : '<a class="ear-go" target="_top" href="' + esc(hubHref(-1)) + '">' + esc(L.goAll(d.total)) + '</a>';
+    // 主のボタンは、見出しの N件の一覧へ（言葉の件数は見出しと同じ数 d.topic.n をそのまま使う）。
+    //   balancing＝マーケットの「需給調整市場に参加済み」の入口／jcstar＝マーケットの一覧を「保証金 支払済から後ろ」で絞った住所（?stage=deposit・2026-12-18。前は全国の一覧）
+    var enp = DATA_LANG === 'en' ? '/en' : '';
+    var href = TOPIC === 'balancing' ? MARKET + enp + '/catalog/stage/market' : MARKET + (enp || '/') + '?stage=deposit';
+    var word = tx.go(d.topic.n), wordHtml = '';
+    if (typeof word === 'string') wordHtml = esc(word);
+    else for (var w = 0; w < word.length; w++) wordHtml += word.length > 1 ? '<span class="ear-hp">' + esc(word[w]) + '</span>' : esc(word[w]);   // 2つの塊は、狭い幅では塊の間で折れる
+    var go = '<a class="ear-go" target="_top" href="' + esc(href) + '">' + wordHtml + '</a>';
     box.innerHTML = '<div class="ear-h" role="heading" aria-level="2">' + esc(tx.head(d.topic.n)) + '</div><p class="ear-lead">' + esc(tx.lead) + '</p>' +
       '<div class="sc-grid ear-grid">' + mid + '</div>' +
       '<div class="ear-ft">' + go + '<p class="ear-reg">' + esc(L.reg) + ' <a target="_top" href="' + esc(REG_HREF) + '">' + esc(L.regLink) + '</a></p></div>';
