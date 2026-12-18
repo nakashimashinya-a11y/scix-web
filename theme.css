@@ -835,6 +835,73 @@ html.kh-q :is(.kh-fresh,.kh-latest,.kh-paths){display:none!important}
   .kh-pop .n{display:inline}
 }
 
+
+/* ---------- 21. ナレッジのハブの記事の絵（2026-12-18 字だけの一覧を、記事の中身が絵で分かる形に）
+   図のある記事は、その記事の本命の図を小さくした絵（scripts/kn_thumbs.py → img/kn/<言葉>/）。
+   図の無い記事は、テーマの色の地に、記事の本文にある大事な数を大きく出す札（scripts/data/kn_keys.json）。
+   絵は gen_knowledge_jsonld.py が日英中の 新着・新しい順の一覧・テーマの区画の札 に焼く（<!--kpic-->）。 */
+.kpic{display:block;position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--m-line);flex:0 0 auto}
+.kpic img{display:block;width:100%;height:100%;object-fit:cover}
+.kpic-k{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12% 9% 10%;color:var(--kc,#1D4ED8);background:linear-gradient(135deg,var(--ks,#EAF1FF) 0%,#fff 92%)}
+.kpic-k b{font-family:var(--m-num);font-size:clamp(22px,2.6vw,34px);font-weight:900;line-height:1.1;letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere}
+.kpic-k i{font-style:normal;font-size:12.5px;font-weight:700;line-height:1.5;color:#24304A}
+.kpic-ic{display:block;width:clamp(20px,13%,40px);aspect-ratio:1;margin:0 0 4px;background:currentColor;opacity:.9;-webkit-mask:var(--ki) center/contain no-repeat;mask:var(--ki) center/contain no-repeat}
+.kpic[data-cat="basics"]{--kc:#0F7A52;--ks:#E3F6EC;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='7' width='17' height='10' rx='2'/%3E%3Cpath d='M21.5 10.5v3'/%3E%3Cpath d='M11.5 8.8 9 12.2h4l-2.5 3.4'/%3E%3C/svg%3E")}
+.kpic[data-cat="market"]{--kc:#1D4ED8;--ks:#EAF1FF;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='M6.5 15.5l4-4.5 3 3 6-7'/%3E%3Cpath d='M15.5 7h4v4'/%3E%3C/svg%3E")}
+.kpic[data-cat="deal"]{--kc:#C2560A;--ks:#FFF1E3;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5h14l-3.5-3.5'/%3E%3Cpath d='M20.5 15.5h-14l3.5 3.5'/%3E%3C/svg%3E")}
+.kpic[data-cat="rules"]{--kc:#5B32B5;--ks:#F2EDFF;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='M14.5 3v4.5H19'/%3E%3Ccircle cx='12.5' cy='14.5' r='2.6'/%3E%3Cpath d='M11 17l-.8 3 2.3-1 2.3 1-.8-3'/%3E%3C/svg%3E")}
+.kpic[data-cat="land"]{--kc:#0E7490;--ks:#E0F3F7;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z'/%3E%3Ccircle cx='12' cy='10.5' r='2.2'/%3E%3Cpath d='M3 21.5h18'/%3E%3C/svg%3E")}
+.kpic[data-cat="tech"]{--kc:#24304A;--ks:#EEF1F6;--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='2.5' width='14' height='19' rx='1.6'/%3E%3Cpath d='M8.5 6.5h7M8.5 9.5h7M8.5 12.5h7'/%3E%3Ccircle cx='12' cy='17' r='1.3'/%3E%3C/svg%3E")}
+/* 新着: 大きな札は絵を上に・小さな札は絵を左に */
+.kl-main .kpic{margin:0 0 6px}
+.kl-main .kpic-k b{font-size:clamp(30px,3.4vw,46px)}
+.kl-main .kpic-k i{font-size:14px}
+.kl-sub{display:grid!important;grid-template-columns:132px minmax(0,1fr);align-items:center;column-gap:14px;padding:10px 14px 10px 10px!important}
+.kl-sub .kl-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.kl-sub .kpic{border-radius:9px}
+.kl-sub .kpic-k{padding:8% 8%}
+.kl-sub .kpic-k b{font-size:19px}
+.kl-sub .kpic-k i,.kh-all .kpic-k i,.kl-sub .kpic-ic{display:none}
+/* 新しい順の一覧: 字の行から、絵つきの札に */
+.kh-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;border:0}
+.kh-all li,.kh-all li:last-child{border:0}
+.kh-all a.kr{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"pic pic" "time n" "t t" "kd kd";align-items:baseline;gap:6px 8px;height:100%;padding:10px 10px 14px;background:#fff;border:1px solid var(--m-line);border-radius:14px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.kh-all a.kr:hover{border-color:var(--acc);box-shadow:0 8px 22px rgba(31,42,72,.10);transform:translateY(-1px)}
+.kh-all .kpic{grid-area:pic;margin:0 0 4px;border-radius:10px}
+.kh-all .kpic-k b{font-size:30px}
+.kh-all time{grid-area:time;flex:none;padding-left:4px}
+.kh-all .n{grid-area:n;flex:none;text-align:right;padding-right:4px}
+.kh-all .n::before{content:"COLUMN ";font-weight:700}
+.kh-all .t{grid-area:t;padding:0 4px;font-weight:800;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kh-all .c{display:none}
+.kh-all .kd{grid-area:kd;padding:0 4px;font-size:12.5px;line-height:1.7;color:var(--m-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kh-rows:not(.kh-all) .kd,.kh-rows:not(.kh-all) .kpic{display:none}
+/* テーマの区画の札: 絵を上に（札の幅が狭いので、横に並べると字が細くなる） */
+.ac>.kpic{margin:-8px -10px 16px}
+.ac>.kpic-k b{font-size:40px}
+.ac>.kpic-k i{font-size:14px}
+.ac:has(>.kpic) .aa{top:auto!important;bottom:16px!important;transform:none!important}
+.kn-card:has(>.kpic){display:grid!important;grid-template-columns:220px minmax(0,1fr);column-gap:20px;align-content:start}
+.kn-card>.kpic{grid-row:1 / span 6;align-self:start}
+.kn-card>.kpic-k b{font-size:28px}
+.kn-card>.kpic-k i{font-size:12px}
+@media (max-width:768px){
+  .kl-sub{grid-template-columns:104px minmax(0,1fr)}
+  .kl-sub .kpic-k b{font-size:16px}
+  .kh-all{grid-template-columns:1fr;gap:10px}
+  .kh-all a.kr{grid-template-columns:112px auto 1fr;grid-template-areas:"pic time n" "pic t t" "pic kd kd";padding:8px;align-items:start}
+  .kh-all .kpic{margin:0}
+  .kh-all .kpic-k b{font-size:17px}
+  .kh-all .kd{display:none}
+  .ac>.kpic{float:right;width:112px;margin:0 0 8px 12px}
+  .kn-card:has(>.kpic){grid-template-columns:104px minmax(0,1fr);column-gap:12px}
+  .ac>.kpic-k b,.kn-card>.kpic-k b{font-size:16px}
+  .ac>.kpic-k i,.kn-card>.kpic-k i{display:none}
+  .ac>.kpic-k .kpic-ic,.kn-card>.kpic-k .kpic-ic,.kh-all .kpic-ic{display:none}
+  .kpic-k{padding:8%}
+  .ac>.kpic-k b,.kn-card>.kpic-k b,.kh-all .kpic-k b,.kl-sub .kpic-k b{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+
 /* ---------- 20. 画面の高さに合わせる（2026-12-13）----------
    見に来る人のパソコンの約半分は、ブラウザの中の見える高さが 580〜760px（1280×800・1536×864・1280×720 など）。
    上の帯は 52px（header.js・蓄電所マーケットと同じ）。頭（冒頭の札）は、背の低い画面ほど 余白・見出し・絵・数の札を小さくし、

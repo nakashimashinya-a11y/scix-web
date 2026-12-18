@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""ナレッジのハブ（日・英・中）の記事の札に付ける絵を、各記事の本命の図から作る。
+
+    <venv の python（playwright あり）> scripts/kn_thumbs.py            # 無い・図が変わった物だけ作る
+    <venv の python（playwright あり）> scripts/kn_thumbs.py --force    # 全部作り直す
+    <venv の python（playwright あり）> scripts/kn_thumbs.py --only column-noise
+
+- 記事の一覧は gen_knowledge_jsonld.hub_cards（ハブの札）から取る＝ハブに札を足せば絵の対象にもなる。
+- 絵は記事の最初の図（<figure> の中の図。無ければ本文のいちばん大きな図の svg）を、題・注・操作の部品を隠して撮り、
+  白地の 16:10（960×600）に収めて img/kn/<ja|en|zh>/<記事の名前>.webp に置く。
+- 図の無い記事は絵を作らない（ハブは gen_knowledge_jsonld が、テーマの絵と「ひと目」の札で埋める）。
+- 図の中身が変わった時だけ撮り直す（img/kn/manifest.json に図の HTML の印を持つ）。
+- 撮るのは手元の作業木（自分で起こす http.server）。本番の頁は読まない。
+2026-12-18 字だけの一覧を、記事の中身が絵で分かる形にした。
+"""
+import argparse
+import base64
+import hashlib
+import http.server
+import json
+import socket
+import sys
+import threading
+from functools import partial
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from gen_knowledge_jsonld import HUB_CARDS, hub_cards  # noqa: E402
+
+OUT = ROOT / "img" / "kn"
+MANIFEST = OUT / "manifest.json"
+W, H, PAD = 960, 600, 18
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# 記事ごとに撮る図を決める時だけ（選び方の既定で別の図になる記事）。隠す部品も隠さない
+OVERRIDE = {"column-bess-earnings": "#f56-map"}
+LANG = {"knowledge.html": "ja", "en/knowledge.html": "en", "zh-knowledge.html": "zh"}
+
+# 図を選ぶ・隠す・撮る形にする（ページの中で動かす）
+PICK_JS = r"""
+(over) => {
+  const main = document.querySelector('main') || document.body;
+  const big = el => { const r = el.getBoundingClientRect(); return r.width >= 240 && r.height >= 120; };
+  const isIcon = el => /(^|\s)(sxic|c56ic|ic|icon)(\s|$)/.test(el.getAttribute('class') || '');
+  let pick = over ? document.querySelector(over) : null;
+  if (!pick) for (const f of main.querySelectorAll('figure')) {
+    if ([...f.querySelectorAll('svg,img,canvas')].some(v => !isIcon(v) && big(v))) { pick = f; break; }
+  }
+  if (!pick) {
+    let best = null, area = 0;
+    for (const v of main.querySelectorAll('svg')) {
+      if (isIcon(v) || v.closest('header,nav,footer,.site-header,.site-footer')) continue;
+      const r = v.getBoundingClientRect();
+      if (r.width >= 300 && r.height >= 150 && r.width * r.height > area) { best = v; area = r.width * r.height; }
+    }
+    pick = best;
+  }
+  if (!pick) return null;
+  // 図の中のいちばん大きな絵が図の大半なら、その絵だけを撮る（白い余白と題を外して寄る）
+  if (!over && pick.tagName.toLowerCase() === 'figure') {
+    const fr = pick.getBoundingClientRect(); let v = null, va = 0;
+    for (const e of pick.querySelectorAll('svg,img,canvas')) {
+      if (isIcon(e)) continue; const r = e.getBoundingClientRect();
+      if (r.width * r.height > va) { v = e; va = r.width * r.height; }
+    }
+    if (v && va >= 0.35 * fr.width * fr.height) pick = v;
+  }
+  pick.setAttribute('data-kn-pick', '1');
+  const hide = 'figcaption,p,select,button,input,label,form,small,.src,.note,[class*="note"],[class*="cap"],[class*="hint"],[class*="scroll"]';
+  if (pick.tagName.toLowerCase() === 'figure' && !over) {   // 図ごと撮る時は、題・注・操作の部品を隠す
+    for (const el of pick.querySelectorAll(hide)) {
+      if (el.querySelector('svg,img,canvas')) continue;   // 図そのものを包む物は隠さない
+      el.style.setProperty('display', 'none', 'important');
+    }
+    pick.style.setProperty('margin', '0', 'important');
+  }
+  return pick.outerHTML.length + ':' + pick.outerHTML.slice(0, 20000);
+}
+"""
+
+FIT_HTML = """<!doctype html><html><body style="margin:0;background:#fff">
+<canvas id="c" width="%d" height="%d"></canvas>
+<script>
+window.fit = async (src, pad) => {
+  const im = new Image(); im.src = src; await im.decode();
+  const c = document.getElementById('c'), x = c.getContext('2d');
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height);
+  x.imageSmoothingQuality = 'high';
+  if (im.width / im.height < 1.0) {   // 縦に長い図は、幅いっぱいにして上から切る
+    const s = (c.width - 2 * pad) / im.width, sh = (c.height - pad) / s;
+    x.drawImage(im, 0, 0, im.width, Math.min(sh, im.height), pad, pad, c.width - 2 * pad, Math.min(sh, im.height) * s);
+  } else {
+    const s = Math.min((c.width - 2 * pad) / im.width, (c.height - 2 * pad) / im.height);
+    const w = im.width * s, h = im.height * s;
+    x.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h);
+  }
+  return c.toDataURL('image/webp', 0.82);
+};
+</script></body></html>""" % (W, H)
+
+
+def free_port() -> int:
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    p = s.getsockname()[1]
+    s.close()
+    return p
+
+
+def page_path(href: str) -> str:
+    return (href.lstrip("/") + ".html")
+
+
+def out_path(lang: str, href: str) -> Path:
+    name = href.rstrip("/").split("/")[-1]
+    if name.startswith("zh-"):
+        name = name[3:]
+    return OUT / lang / f"{name}.webp"
+
+
+def targets(only: set) -> list:
+    out = []
+    for hub, lang in LANG.items():
+        src = (ROOT / hub).read_text(encoding="utf-8")
+        for c in hub_cards(hub, src):
+            href = c["href"]
+            if only and href.rstrip("/").split("/")[-1].removeprefix("zh-") not in only:
+                continue
+            if (ROOT / page_path(href)).exists():
+                out.append((lang, href))
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--only", action="append", default=[])
+    a = ap.parse_args()
+    from playwright.sync_api import sync_playwright
+
+    manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+    port = free_port()
+    handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    handler.log_message = lambda *x, **k: None
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    made = kept = none = 0
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch(executable_path=CHROME, headless=True)
+            pg = b.new_page(viewport={"width": 900, "height": 1400}, device_scale_factor=2)
+            fit = b.new_page()
+            fit.set_content(FIT_HTML)
+            for lang, href in targets(set(a.only)):
+                key = f"{lang}:{href}"
+                pg.goto(f"http://127.0.0.1:{port}/{page_path(href)}", wait_until="networkidle")
+                pg.wait_for_timeout(600)
+                name = href.rstrip("/").split("/")[-1].removeprefix("zh-")
+                sig = pg.evaluate(PICK_JS, OVERRIDE.get(name))
+                dst = out_path(lang, href)
+                if not sig:
+                    manifest[key] = None
+                    if dst.exists():
+                        dst.unlink()
+                    none += 1
+                    continue
+                h = hashlib.sha256(sig.encode()).hexdigest()[:16]
+                if not a.force and manifest.get(key) == h and dst.exists():
+                    kept += 1
+                    continue
+                el = pg.query_selector('[data-kn-pick="1"]')
+                el.scroll_into_view_if_needed()
+                pg.wait_for_timeout(300)
+                png = el.screenshot()
+                url = fit.evaluate("([s,p]) => window.fit(s,p)",
+                                   ["data:image/png;base64," + base64.b64encode(png).decode(), PAD])
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(base64.b64decode(url.split(",", 1)[1]))
+                manifest[key] = h
+                made += 1
+                print(f"作った {dst.relative_to(ROOT)}  {dst.stat().st_size // 1024}KB")
+            b.close()
+    finally:
+        srv.shutdown()
+    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    MANIFEST.write_text(json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=1) + "\n")
+    print(f"作った {made}・そのまま {kept}・図なし {none}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
