@@ -173,10 +173,25 @@ def uncarded_column(repo, hub, card_re, pattern):
     return cols[0]
 
 
-def selftest_card(href=None, ad="selftest"):
-    return ('      <a target="_top" href="%s" class="ac">\n        <div class="am"><span class="an">COLUMN</span>'
+# 札の絵（gen_knowledge_jsonld.py の kpic() が書く形）: 記事の図・大事な数
+KPIC_IMG = ('<!--kpic--><span class="kpic" data-cat="market"><img src="/img/kn/ja/selftest.webp" alt="" loading="lazy" decoding="async" '
+            'width="960" height="600"></span><!--/kpic-->')
+KPIC_KEY = ('<!--kpic--><span class="kpic kpic-k" data-cat="market" aria-hidden="true"><span class="kpic-ic"></span>'
+            '<b>99%</b><i>selftest</i></span><!--/kpic-->')
+
+
+def swap_kpic(s, pic):
+    """新しい順の一覧（<!--S:kall-->）の外にある最初の札の絵を差し替える。"""
+    spans = [m.span() for m in re.finditer(r"<!--S:(\w+)-->.*?<!--/S:\1-->", s, re.S)]
+    m = next(m for m in re.finditer(r"<!--kpic-->.*?<!--/kpic-->", s, re.S) if not any(a <= m.start() < b for a, b in spans) and m.group(0) != pic
+             and "selftest" not in m.group(0))
+    return s[:m.start()] + pic + s[m.end():]
+
+
+def selftest_card(href=None, ad="selftest", pic=""):
+    return ('      <a target="_top" href="%s" class="ac">%s\n        <div class="am"><span class="an">COLUMN</span>'
             '<span class="at">selftest</span></div>\n        <h3>selftest: 登録漏れのカード</h3>\n'
-            '        <p class="ad">%s</p>\n        <div class="aa">→</div>\n      </a>\n') % (href or CARD_COL, ad)
+            '        <p class="ad">%s</p>\n        <div class="aa">→</div>\n      </a>\n') % (href or CARD_COL, pic, ad)
 
 
 def add_card_for_existing(s, card=None):
@@ -619,6 +634,20 @@ def main() -> int:
         edit(repo, "knowledge.html", add_card_for_existing)
         c.guard("週次: 凍結中のハブでも、カードの追加（class=hub）は O16-38 の例外として通す",
                 {"changes": [weekly_entry(["knowledge.html"], ["/column-auction"], "hub")]}, True, profile="weekly")
+        #   札の絵（<!--kpic-->…<!--/kpic-->・2026-12-18 #544）は gen_knowledge_jsonld.py --write が書く＝焼き直し。絵の付いたカードの
+        #   追加も、既にあるカードの絵の差し替えも凍結に当てない。印の間に道具の書かない物（リンク・文）を入れたら当てる
+        edit(repo, "knowledge.html", lambda s: swap_kpic(add_card_for_existing(s, selftest_card(pic=KPIC_IMG)), KPIC_KEY))
+        c.guard("週次: 凍結中のハブでも、絵の付いたカードの追加と既存の札の絵の焼き直しは通す",
+                {"changes": [weekly_entry(["knowledge.html"], ["/column-auction"], "hub")]}, True, profile="weekly")
+        edit(repo, "zh-knowledge.html", lambda s: swap_kpic(add_zh_card(s), KPIC_IMG))
+        c.guard("週次: 凍結中の中文ハブでも、カードの追加と既存の札の絵の焼き直しは通す",
+                {"changes": [weekly_entry(["zh-knowledge.html"], [ZH_CARD_COL], "hub")]}, True, profile="weekly")
+        for what, pic in (("リンク", '<!--kpic--><a href="/projects">販売中の案件</a><!--/kpic-->'),
+                          ("道具の書かない文", KPIC_KEY.replace("</span><!--/kpic-->", "<em>販売中</em></span><!--/kpic-->")),
+                          ("よその画像", KPIC_IMG.replace("/img/kn/ja/", "https://example.com/"))):
+            edit(repo, "knowledge.html", lambda s, pic=pic: swap_kpic(s, pic))
+            c.guard("週次: 凍結中のハブの札の絵の印の間に%sを入れたら凍結で止める" % what,
+                    {"changes": [weekly_entry(["knowledge.html"], ["/knowledge"], "hub")]}, False, "カードの追加だけ", profile="weekly")
         edit(repo, "knowledge.html", add_card_for_existing)
         c.guard("週次: 凍結中のハブへの内部リンク（class=internal-link）は凍結で止める",
                 {"changes": [weekly_entry(["knowledge.html"], ["/column-auction"], "internal-link")]}, False,
