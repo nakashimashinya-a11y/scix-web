@@ -8,8 +8,11 @@
 //    毎朝の頁は「くわしく見る」（#more）の後ろ。すぐ後ろにある同じ案内の箱（scix-column-cta・section.fl-end）は隠す。「この話題に近い入口」の箱は残る
 //  ・カードは材料のそろった案件（口の ready が 1）だけ。件数の字は全部の数。そろった案件の無い管区は、カードを出さず一覧へのボタンだけ
 //  ・中身: 見出し・管区の札10（全国＋9管区・決まった順・件数）・カード3枚（写真のある物を先に・限定と名前の無い物と売却済みは使わない）・主のボタン1つ・登録の一言とリンク
-//  ・最初の管区: 図2（-areas）は押されている管区・毎朝の頁は「ひと目で」の管区の札・ほかは全国（新しく売りに出た順）
-//  ・管区を替える: 帯の札・地図の管区（#f56-map の [data-i]）・図2の札・毎朝の頁の札で替わる。行き先はマーケットの管区の入口（北海道は都道府県の入口）
+//  ・最初の管区（2026-12-18）: 住所の印 ?area=（COLUMN 56 の頁）→ 頁の図に出ている管区（図2〔-areas〕・図〔-day〕・毎朝の頁の「ひと目で」の札）→
+//    COLUMN 56 のほかの頁で、この訪問の間に選んだ管区（sessionStorage・毎朝の頁は持ち越さない）→ 全国（新しく売りに出た順）
+//  ・見出し（2026-12-18）: 「◯◯で、いま売りに出ている蓄電所（N件）」＝N は札・主のボタンと同じ数。0件の管区は件数を書かない。携帯の幅では塊の間で折れる
+//  ・管区を替える: 帯の札・地図の管区（#f56-map の [data-i]）・図2の札・-day の図の札・毎朝の頁の札と図の枠・「くわしく見る」の中の札で替わる。
+//    図の描き直し（月・市場を替える）では、帯の札で選んだ管区を戻さない。行き先はマーケットの管区の入口（北海道は都道府県の入口）
 //  ・件数の無い管区: 「いまありません」と近くの管区の札・主のボタンは全国の一覧
 //  ・口が読めない・0枚: 何も出さない（毎朝の頁の文字の案内はそのまま）
 //  ・印: 押すと ?src=<頁の印>・GA4 market_click は placement=earn-area・link_path で行き先が分かる
@@ -206,12 +209,14 @@ for (const cards of ['empty', 'fail']) {
 const PAGES = [];
 for (const s of colSlugs) PAGES.push(['/' + s, 'ja', 'col', s], ['/en/' + s, 'en', 'col', s], ['/zh-' + s, 'zh', 'col', s]);
 PAGES.push(['/research/flash', 'ja', 'flash', ''], ['/en/research/flash', 'en', 'flash', '']);
+const HEAD = { ja: (a, n) => `${a}で、いま売りに出ている蓄電所（${n}件）`, en: (a, n) => `Battery storage projects for sale in ${a} (${n})`, zh: (a, n) => `${a}区域正在出售的储能电站（${n}个）` };
+const HEAD_ALL = { ja: '全国で、新しく売りに出た蓄電所', en: 'Newly listed battery storage projects in Japan', zh: '日本全国新上架的储能电站' };
 const GO_ALL = { ja: (n) => `全国の案件を見る（${n}件）→`, en: (n) => `See all ${n} projects →`, zh: (n) => `查看全部项目（${n}个）→` };
 const REG = { ja: 'https://dealroom.scix.co.jp/register', en: 'https://dealroom.scix.co.jp/en/register', zh: 'https://dealroom.scix.co.jp/en/register' };
 for (const [url, lang, kind, slug] of PAGES) {
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
   const dl = lang === 'ja' ? 'ja' : 'en';
-  const on = slug === 'column-bess-earnings-areas' ? 0 : -1;   // 図2 は北海道が押されている
+  const on = slug === 'column-bess-earnings-areas' || slug === 'column-bess-earnings-day' ? 0 : -1;   // 図2（-areas）と図（-day）は北海道が押されている
   ok(at + '帯が1つ・印は earn-area', s.n === 1 && s.placement === 'earn-area', JSON.stringify(s));
   ok(at + (kind === 'col' ? '本文の箱の後ろ（ほかの頁の図より下）・すぐ後ろの同じ案内の箱は隠す・近い入口の箱は残る' : '「くわしく見る」の後ろ・文字の案内は隠す'), kind === 'col' ? (s.afterArt && s.thumbsFirst && s.nextHidden && s.entrances === true) : (s.prevMore && s.nextHidden && JSON.stringify(s.flmk) === '["none"]'), JSON.stringify(s));
   ok(at + '管区の札は全国＋9管区（決まった順・件数・選んだ札）', JSON.stringify(s.chips) === JSON.stringify(chipsWant(lang, 'normal', on)), JSON.stringify(s.chips));
@@ -221,8 +226,10 @@ for (const [url, lang, kind, slug] of PAGES) {
     const want = DATA.normal[dl].cards.map((c, i) => ({ c, i })).filter(({ c }) => c.ready === 1 && !c.sold && !c.locked && c.name && /^TS-\d+$/.test(c.id) && !(lang === 'en' && /[\u3040-\u30ff\u3400-\u9fff]/.test(c.name)) && !(lang === 'zh' && /[\u3040-\u30ff]/.test(c.name)))
       .sort((a, b) => ((a.c.img ? 0 : 1) - (b.c.img ? 0 : 1)) || (a.c.firstSeen < b.c.firstSeen ? 1 : a.c.firstSeen > b.c.firstSeen ? -1 : 0) || a.i - b.i).slice(0, 3).map(({ c }) => c.id);
     ok(at + '全国の3枚（写真を先に・新しい順・使わない物は外す）', JSON.stringify(s.ids) === JSON.stringify(want), JSON.stringify(s.ids) + ' want ' + JSON.stringify(want));
+    ok(at + '全国の見出しは今のまま（件数を書かない）', s.head === HEAD_ALL[lang], s.head);
     ok(at + '主のボタン1つは全国の一覧へ', s.go === GO_ALL[lang](N(DATA.normal, dl, -1)) && s.goHref === 'https://dealroom.scix.co.jp' + (dl === 'en' ? '/en' : '/'), s.go + ' ' + s.goHref);
   } else {
+    ok(at + '見出しは北海道と件数', s.head === HEAD[lang](ALL[lang][1], N(DATA.normal, dl, 0)), s.head);
     ok(at + '北海道の2枚・主のボタンは北海道（都道府県の入口）', s.area === 'hokkaido' && s.ids.length === 2 && s.goHref === 'https://dealroom.scix.co.jp' + (dl === 'en' ? '/en' : '') + '/catalog/pref/hokkaido' && s.go.indexOf(String(N(DATA.normal, dl, 0))) >= 0, JSON.stringify(s));
   }
   ok(at + 'カードの行き先は /deal?id=…' + (dl === 'en' ? '&lang=en' : ''), s.hrefs.length === s.ids.length && s.hrefs.every((h) => new RegExp('^https://dealroom\\.scix\\.co\\.jp/deal\\?id=TS-\\d+' + (dl === 'en' ? '&lang=en' : '') + '$').test(h)), JSON.stringify(s.hrefs));
@@ -245,7 +252,7 @@ for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-ea
     const n = N(DATA.normal, dl, ai), href = 'https://dealroom.scix.co.jp' + (dl === 'en' ? '/en' : '') + '/catalog/area/' + SLUG[ai];
     ok(`[${url}] 帯の札で ${SLUG[ai]}: 見出し・カードはその管区・主のボタンは管区の入口`, s.area === SLUG[ai] && s.go === AREA_GO[lang](ALL[lang][ai + 1], n) && s.goHref === href &&
       s.ids.length === Math.min(3, DATA.normal[dl].cards.filter((c) => c.ready === 1 && c.area === AREA_JA[ai] && !c.locked && c.name && !c.sold && /^TS-/.test(c.id) && !(lang === 'en' && /[ぁ-ん一-龥]/.test(c.name)) && !(lang === 'zh' && /[ぁ-ヿ]/.test(c.name))).length) &&
-      s.ids.every((id) => DATA.normal[dl].cards.find((c) => c.id === id).area === AREA_JA[ai]) && s.head.indexOf(ALL[lang][ai + 1]) >= 0, JSON.stringify(s));
+      s.ids.every((id) => DATA.normal[dl].cards.find((c) => c.id === id).area === AREA_JA[ai]) && s.head === HEAD[lang](ALL[lang][ai + 1], n), JSON.stringify(s));
   }
   // 地図の管区を押す（広い地図の札の箱・多角形）
   let s = await after(p, `document.querySelector('#f56-map svg.c56wsvg polygon.pg[data-i="5"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
@@ -279,6 +286,107 @@ for (const url of ['/research/flash', '/en/research/flash']) {
   await p.close();
 }
 
+// ---- 3b. 図（-day＝蓄電所の1日）の管区について行く（2026-12-18）----
+// 図は月のデータを読んでから替わる＝帯は「押されている札」の替わりを見る。図の描き直し（月を替える）では、帯の札で選んだ管区を戻さない
+const DAY_A = `(() => { const R = document.getElementById('f56-day'), s = R && R.__f56 ? R.__f56.state() : null; return s && !s.busy && R.getAttribute('data-ready') === '1' ? s.a : -1; })()`;
+async function dayIs(p, a) { for (let i = 0; i < 40; i++) { if ((await p.eval(DAY_A)) === a) break; await sleep(150); } await sleep(250); return p.eval(STATE); }
+for (const [url, lang] of [['/column-bess-earnings-day', 'ja'], ['/en/column-bess-earnings-day', 'en'], ['/zh-column-bess-earnings-day', 'zh']]) {
+  const dl = lang === 'ja' ? 'ja' : 'en';
+  const p = await page(); await p.go(BASE + url);
+  let s = await dayIs(p, 0);
+  ok(`[${url}] 最初は図に出ている北海道（見出しに件数）`, s.area === 'hokkaido' && s.head === HEAD[lang](ALL[lang][1], N(DATA.normal, dl, 0)) && /catalog\/pref\/hokkaido$/.test(s.goHref), JSON.stringify([s.area, s.head, s.goHref]));
+  await p.eval(`document.querySelector('#f56-day .abs button.ab[data-i="5"]').click()`);
+  s = await dayIs(p, 5);
+  ok(`[${url}] 図の札で関西を押すと、帯も関西`, s.area === 'kansai' && s.head === HEAD[lang](ALL[lang][6], N(DATA.normal, dl, 5)) && /catalog\/area\/kansai$/.test(s.goHref) && s.go === AREA_GO[lang](ALL[lang][6], N(DATA.normal, dl, 5)), JSON.stringify([s.area, s.head, s.go, s.goHref]));
+  s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="8"]').click()`);
+  ok(`[${url}] 帯の札で九州（図は関西のまま）`, s.area === 'kyushu' && (await p.eval(DAY_A)) === 5, s.area);
+  await p.eval(`document.querySelector('#f56-day .bp').click()`);   // 前の月へ（図が描き直され、押されている札は関西のまま書き直される）
+  for (let i = 0; i < 40; i++) { await sleep(150); if ((await p.eval(DAY_A)) === 5) break; }
+  await sleep(300); s = await p.eval(STATE);
+  ok(`[${url}] 図の月を替えても、帯の札で選んだ九州のまま`, s.area === 'kyushu', s.area);
+  await p.eval(`(() => { try { localStorage.removeItem('scix-f56-day-area'); sessionStorage.removeItem('scix-earn-area'); } catch (e) {} })()`);   // 図が覚えた管区を、ほかの試験に残さない
+  await p.close();
+}
+{
+  // 住所の ?a=（図の印）で九州を開く＝図が遅れて替わっても、帯は九州
+  const p = await page(); await p.go(BASE + '/column-bess-earnings-day?a=kyushu');
+  const s = await dayIs(p, 8);
+  ok('[/column-bess-earnings-day?a=kyushu] 図が九州で開けば、帯も九州', s.area === 'kyushu', s.area);
+  await p.close();
+}
+
+// ---- 3c. 毎朝の頁: 「ひと目で」の図の枠・「くわしく見る」の中の札でも替わる。住所の印 ?area= で開けば最初からその管区（2026-12-18）----
+for (const [url, lang] of [['/research/flash', 'ja'], ['/en/research/flash', 'en']]) {
+  const dl = lang === 'ja' ? 'ja' : 'en';
+  const p = await page(); await p.go(BASE + url);
+  let s = await after(p, `document.querySelector('#ez-chart [data-area="tokyo"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  ok(`[${url}] 「ひと目で」の図の東京の枠を押すと、帯も東京（見出しに件数）`, s.area === 'tokyo' && s.head === HEAD[lang](ALL[lang][3], N(DATA.normal, dl, 2)) && /catalog\/area\/tokyo$/.test(s.goHref), JSON.stringify([s.area, s.head, s.goHref]));
+  s = await after(p, `document.querySelector('#ez-chart [data-area="tokyo"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  ok(`[${url}] 同じ枠をもう1度押すと全国に戻り、帯も全国`, s.area === 'all' && s.head === HEAD_ALL[lang], s.area);
+  s = await after(p, `document.querySelector('.fl-pick button[data-area="chubu"]').click()`);
+  ok(`[${url}] 「くわしく見る」の中の札で中部を押すと、帯も中部`, s.area === 'chubu', s.area);
+  s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="8"]').click()`);
+  s = await after(p, `document.querySelector('#easy .fl-ez-mk button[data-mk="j"]').click()`);   // 市場を替える（図が描き直され、札は同じ物が押されたまま書き直される）
+  ok(`[${url}] 図の市場を替えても、帯の札で選んだ九州のまま`, s.area === 'kyushu', s.area);
+  await p.go(BASE + url + '?area=kansai'); s = await p.eval(STATE);
+  ok(`[${url}?area=kansai] 住所の印で開くと、最初から関西`, s.area === 'kansai' && s.head === HEAD[lang](ALL[lang][6], N(DATA.normal, dl, 5)), JSON.stringify([s.area, s.head]));
+  await p.close();
+}
+
+// ---- 3d. COLUMN 56 の頁の間で、選んだ管区を持ち越す（この訪問の間だけ・毎朝の頁は持ち越さない・図に管区が出ている頁は図の管区）（2026-12-18）----
+for (const [pre, lang] of [['/', 'ja'], ['/en/', 'en'], ['/zh-', 'zh']]) {
+  const dl = lang === 'ja' ? 'ja' : 'en';
+  const p = await page(); await p.go(BASE + pre + 'column-bess-earnings');
+  let s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="8"]').click()`);
+  await p.go(BASE + pre + 'column-bess-earnings-sources'); s = await p.eval(STATE);
+  ok(`[${pre}column-bess-earnings → -sources] 帯の札で選んだ九州が、次の頁で最初から出る`, s.area === 'kyushu' && s.head === HEAD[lang](ALL[lang][9], N(DATA.normal, dl, 8)) && s.chips[9].endsWith('*') && /catalog\/area\/kyushu$/.test(s.goHref), JSON.stringify([s.area, s.head, s.goHref]));
+  await p.go(BASE + pre + 'column-bess-earnings-areas'); s = await p.eval(STATE);
+  ok(`[→ ${pre}column-bess-earnings-areas] 図に管区が出ている頁は、図の管区（北海道）`, s.area === 'hokkaido', s.area);
+  s = await after(p, `document.querySelectorAll('#f56-year .mc button.ar')[3].click()`);   // 図2で中部
+  await p.go(BASE + pre + 'column-bess-earnings-skill'); s = await p.eval(STATE);
+  ok(`[→ ${pre}column-bess-earnings-skill] 図2で選んだ中部が、次の頁で最初から出る`, s.area === 'chubu', s.area);
+  if (lang !== 'zh') {
+    await p.go(BASE + (lang === 'en' ? '/en' : '') + '/research/flash'); s = await p.eval(STATE);
+    ok(`[→ ${lang} 毎朝の頁] 毎朝の頁には持ち越さない（全国）`, s.area === 'all', s.area);
+  }
+  await p.go(BASE + pre + 'column-bess-earnings-build');
+  s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="-1"]').click()`);   // 全国に戻す
+  await p.go(BASE + pre + 'column-bess-earnings-actuals'); s = await p.eval(STATE);
+  ok(`[→ ${pre}column-bess-earnings-actuals] 全国に戻した後は、次の頁も全国`, s.area === 'all' && s.head === HEAD_ALL[lang], s.area);
+  await p.close();
+}
+{
+  // 地図で選んだ管区も持ち越す。別のタブ（別の訪問）には持ち越さない
+  const p = await page(); await p.go(BASE + '/column-bess-earnings');
+  await after(p, `document.querySelector('#f56-map svg.c56wsvg polygon.pg[data-i="5"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  await p.go(BASE + '/column-bess-earnings-markets'); const s = await p.eval(STATE);
+  ok('[/column-bess-earnings の地図で関西 → -markets] 次の頁で最初から関西', s.area === 'kansai', s.area);
+  const q = await page(); await q.go(BASE + '/column-bess-earnings-markets'); const s2 = await q.eval(STATE);
+  ok('[別のタブ] 持ち越さない（全国）', s2.area === 'all', s2.area);
+  await p.close(); await q.close();
+}
+
+// ---- 3e. 住所の印 ?area=<管区>（COLUMN 56 の頁）（2026-12-18）----
+for (const [url, want] of [['/column-bess-earnings?area=tokyo', 'tokyo'], ['/en/column-bess-earnings-skill?area=kansai', 'kansai'], ['/zh-column-bess-earnings-sources?x=1&area=kyushu', 'kyushu'],
+  ['/column-bess-earnings-areas?area=kyushu', 'kyushu'], ['/column-bess-earnings?area=osaka', 'all'], ['/column-bess-earnings?area=', 'all'], ['/column-bess-earnings?subarea=tokyo', 'all']]) {
+  const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE);
+  ok(`[${url}] 最初の管区は ${want}`, s.area === want, s.area);
+  if (want === 'tokyo') { await p.go(BASE + '/column-bess-earnings-build'); const s2 = await p.eval(STATE); ok('[?area=tokyo → -build] 印で来た管区も、次の頁へ持ち越す', s2.area === 'tokyo', s2.area); }
+  await p.close();
+}
+
+// ---- 3f. 携帯の幅の見出し: 塊の間で折れる（言葉の途中で折れない）・2行まで（2026-12-18）----
+for (const [url, lang] of [['/column-bess-earnings-areas', 'ja'], ['/zh-column-bess-earnings-areas', 'zh'], ['/en/column-bess-earnings-areas', 'en']]) {
+  const p = await page({ w: 375, h: 812, mobile: true }); await p.go(BASE + url);
+  await after(p, `document.querySelector('section.ear button.ear-c[data-a="3"]').click()`);   // 中部（件数は1桁でも2桁でも同じ形）
+  const r = await p.eval(`(() => { const h = document.querySelector('section.ear .ear-h'), lh = parseFloat(getComputedStyle(h).lineHeight); return { lines: Math.round(h.getBoundingClientRect().height / lh), parts: [...h.querySelectorAll('.ear-hp')].map((x) => x.getClientRects().length), n: h.querySelectorAll('.ear-hn').length, sw: document.documentElement.scrollWidth, W: innerWidth }; })()`);
+  ok(`[${url} 375px] 見出しは2行まで・件数の字が1つ・頁が横に広がらない` + (lang === 'en' ? '（英語は1つの塊・空白で折れる）' : '・2つの塊は1行ずつ'), r.lines <= 2 && r.n === 1 && r.sw <= r.W && (lang === 'en' ? r.parts.length === 1 : r.parts.length === 2 && r.parts.every((k) => k === 1)), JSON.stringify(r));
+  const hk = await after(p, `document.querySelector('section.ear button.ear-c[data-a="0"]').click()`);   // いちばん長い名前（北海道・Hokkaido）
+  const r2 = await p.eval(`(() => { const h = document.querySelector('section.ear .ear-h'); return Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)); })()`);
+  ok(`[${url} 375px] いちばん長い名前の管区でも、見出しは2行まで`, hk.area === 'hokkaido' && r2 <= 2, String(r2));
+  await p.close();
+}
+
 // ---- 4. 件数の無い管区 ----
 for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-earnings', 'en'], ['/zh-column-bess-earnings', 'zh']]) {
   const dl = lang === 'ja' ? 'ja' : 'en';
@@ -286,6 +394,7 @@ for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-ea
   const s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="7"]').click()`);
   ok(`[${url} 四国が0件] 「いまありません」・近くの管区（関西・中国）の札・主のボタンは全国の一覧・カードは無い`, s.area === 'shikoku' && s.ids.length === 0 && s.none.length > 0 &&
     JSON.stringify(s.near) === JSON.stringify([ALL[lang][6] + N(DATA.none, dl, 5), ALL[lang][7] + N(DATA.none, dl, 6)]) && s.go === GO_ALL[lang](N(DATA.none, dl, -1)), JSON.stringify(s));
+  ok(`[${url} 四国が0件] 見出しに件数を書かない（「0件」と書かない）`, s.head.indexOf(ALL[lang][8]) >= 0 && !/\d/.test(s.head), s.head);
   const s2 = await after(p, `document.querySelector('section.ear .ear-none button.ear-c').click()`);
   ok(`[${url} 四国が0件] 近くの管区の札を押すと、その管区`, s2.area === 'kansai', s2.area);
   await p.close();

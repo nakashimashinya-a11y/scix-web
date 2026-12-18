@@ -23,11 +23,17 @@
          主のボタン1つ「◯◯の案件を見る（N件）→」（マーケットの管区の入口／全国はマーケットの入口）・
          そのすぐ横に小さく「価格と資料は、無料の登録で見られます。」＋「無料で登録」（ログイン中の人には出さない＝html[data-mkt-signed]）。
          カードの形・欄・言葉はトップ（/site-cards.js・theme.css の .sc）と同じ。価格は出さない（公開のカードの口は価格を返さない）。
-   最初に選ぶ管区:
-     ・頁の図で管区が選ばれていれば、その管区（図2〔-areas〕の管区の札・毎朝の頁の「ひと目で」の管区の札）。
-     ・選ばれていなければ「全国」＝写真のある物を先に、新しく売りに出た順の3枚（件数の一番多い管区は、地図で一番少ない額の管区と重なる事があり、
-       読んだ直後に出すと話が食い違う。どの管区の読者にも当てはまる新着にして、管区は札で選んでもらう）。
-     ・頁の図で管区を選び直すと（地図の管区を押す・図2の札・毎朝の頁の札）、帯も替わる。帯の札で選んでも図は替えない。
+   最初に選ぶ管区（上から順・2026-12-18 に 1・3 と、2 の -day を足した＝終わりの帯に着いた人に、読んだ管区の売り案件が最初から出ているように）:
+     1. 住所の印 ?area=<管区>（COLUMN 56 の頁。hokkaido〜kyushu。毎朝の頁は図が同じ印を読むので 2 で届く）。
+     2. 頁の図に出ている管区（図2〔-areas〕の管区の札・図〔-day＝蓄電所の1日〕の管区の札・毎朝の頁の「ひと目で」の管区の札）。
+     3. COLUMN 56 のほかの頁で、読み手がこの訪問の間に自分で選んだ管区（地図・図の札・帯の札・1 の印。sessionStorage の scix-earn-area＝タブを閉じれば消える）。
+        毎朝の頁は持ち越さない（頁の住所だけで決める＝2026-12-03 中島「誤解しないように」）。
+     4. どれも無ければ「全国」＝写真のある物を先に、新しく売りに出た順の3枚（件数の一番多い管区は、地図で一番少ない額の管区と重なる事があり、
+        読んだ直後に出すと話が食い違う。どの管区の読者にも当てはまる新着にして、管区は札で選んでもらう。稼ぎの多い管区を先に出す事もしない＝
+        収益で案件をすすめる言い方になる。IP などから地域を当てる事もしない）。
+     ・頁の図で管区を選び直すと、帯も替わる（地図の管区を押す・図2の札・-day の図の札・毎朝の頁の「ひと目で」の札と図の枠・「くわしく見る」の中の管区の札と図）。
+       帯の札で選んでも図は替えない。
+     ・見出しは「◯◯で、いま売りに出ている蓄電所（N件）」（N は札・主のボタンと同じ＝一覧に並ぶ全部の数。事実の言い方だけ・先の値段や収益はすすめない）。
    件数の無い管区: 「◯◯で売りに出ている案件は、いまありません。」と、近くの管区の札（件数のある物だけ）を出し、主のボタンは全国の一覧へ。
    件数はあるが、材料のそろった案件が無い管区: カードを出さず「◯◯の案件（N件）は、蓄電所マーケットの一覧で見られます。」と近くの管区の札・主のボタンは管区の入口。
      （「出たら知らせる」とは書かない＝マーケットに管区ごとの知らせの仕組みは無い。週1回の新着のお知らせは、見た案件に近い新着を先に並べるだけ）
@@ -74,7 +80,7 @@
       steps: { study: '接続検討 回答あり', apply: '発電調整 申込済', deposit: '保証金 支払済', ms: 'MS番号あり', approval: '本回答あり', cost: '負担金 支払済', complete: '完工済み', market: '需給調整参加済み' },
       ym: function (y, m) { return y + '年' + m + '月'; },
       headAll: '全国で、新しく売りに出た蓄電所',
-      headArea: function (a) { return a + 'で、いま売りに出ている蓄電所'; },
+      headArea: function (a) { return [a + 'で、', 'いま売りに出ている蓄電所']; }, headN: function (n) { return '（' + n + '件）'; },
       group: '管区を選ぶ', all: '全国',
       goArea: function (a, n) { return a + 'の案件を見る（' + n + '件）→'; },
       goAll: function (n) { return '全国の案件を見る（' + n + '件）→'; },
@@ -98,7 +104,7 @@
       steps: { study: 'Connection study answered', apply: 'Generation-adjustment application filed', deposit: 'Deposit paid', ms: 'Application number issued', approval: 'Formal reply received', cost: 'Construction cost paid', complete: 'Completed', market: 'In the balancing market' },
       ym: function (y, m) { return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y; },
       headAll: 'Newly listed battery storage projects in Japan',
-      headArea: function (a) { return 'Battery storage projects for sale in ' + a; },
+      headArea: function (a) { return ['Battery storage projects for sale in ' + a]; }, headN: function (n) { return ' (' + n + ')'; },
       group: 'Choose an area', all: 'All Japan',
       goArea: function (a, n) { return 'See ' + n + ' project' + (n === 1 ? '' : 's') + ' in ' + a + ' →'; },
       goAll: function (n) { return 'See all ' + n + ' projects →'; },
@@ -122,7 +128,7 @@
       steps: { study: '已取得接入系统研究答复', apply: '已提交发电调整申请', deposit: '保证金已支付', ms: '已取得受理编号', approval: '已取得正式答复', cost: '并网工程费分摊已支付', complete: '已竣工', market: '已参与调整力市场' },
       ym: function (y, m) { return y + '年' + m + '月'; },
       headAll: '日本全国新上架的储能电站',
-      headArea: function (a) { return a + '区域正在出售的储能电站'; },
+      headArea: function (a) { return [a + '区域', '正在出售的储能电站']; }, headN: function (n) { return '（' + n + '个）'; },
       group: '选择区域', all: '全国',
       goArea: function (a, n) { return '查看' + a + '区域的项目（' + n + '个）→'; },
       goAll: function (n) { return '查看全部项目（' + n + '个）→'; },
@@ -318,6 +324,8 @@
     '.ear-t .ear-h{margin:0 0 6px}' +
     '.ear-lead{margin:0 0 12px!important;font-size:14px;line-height:1.75;color:#4A5568}' +
     '.ear-h{margin:0 0 10px;font-size:1.15rem;font-weight:900;line-height:1.45;color:var(--m-ink,#1F2A48);letter-spacing:.01em}' +
+    '.ear-hp{display:inline-block}' +   // 見出しの塊（狭い幅では塊の間で折れる＝言葉の途中で折れない）
+    '.ear-hn{font-size:.86em;font-weight:700;color:#5B6676;white-space:nowrap}' +   // 件数の字（札の件数と同じ色）
     '.ear-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0}' +
     '.ear button.ear-c{min-height:36px;padding:4px 12px;border:1px solid #9FB3D6;border-radius:999px;background:#fff;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.3;font-family:inherit;cursor:pointer;white-space:nowrap}' +
     '.ear button.ear-c span{margin-left:5px;font-weight:600;color:#5B6676}' +
@@ -381,18 +389,51 @@
     return { parent: art.parentNode, before: art.nextSibling, hide: cta };
   }
 
-  // ---- 頁の図で選ばれている管区（無ければ -1＝全国） ----
+  // ---- 最初に選ぶ管区（無ければ -1＝全国）: 住所の印 → 頁の図に出ている管区 → この訪問で前に選んだ管区 → 全国 ----
   function areaOfSlug(v) { for (var i = 0; i < AREAS.length; i++) if (AREAS[i][0] === v) return i; return -1; }
-  function initialArea() {
+  function pressedOf(list) { for (var i = 0; i < list.length; i++) if (list[i].getAttribute('aria-pressed') === 'true') return i; return -1; }
+  // 頁の図に出ている管区。図2（-areas）の管区の札・図（-day＝蓄電所の1日）の管区の札・毎朝の頁の「ひと目で」の管区の札（どれも決まった順に9つ）
+  function figureArea() {
     if (PAGE === 'col') {
-      var ar = document.querySelectorAll('#f56-year .mc button.ar');   // 図2（-areas）の管区の札（決まった順に9つ）
-      if (ar.length === AREAS.length) for (var i = 0; i < ar.length; i++) if (ar[i].getAttribute('aria-pressed') === 'true') return i;
-      return -1;
+      var ar = document.querySelectorAll('#f56-year .mc button.ar'), ab = document.querySelectorAll('#f56-day .abs button.ab');
+      return ar.length === AREAS.length ? pressedOf(ar) : ab.length === AREAS.length ? pressedOf(ab) : -1;
     }
     var on = document.querySelector('#easy .fl-ez-area button[aria-pressed="true"]');
     return on ? areaOfSlug(on.getAttribute('data-area')) : -1;
   }
-  // 頁の図で管区を選び直したら、帯も替える（図の台本は替えない・押下を横で聞くだけ）
+  // COLUMN 56 の頁の間で、読み手が自分で選んだ管区（地図・図の札・帯の札・印つきのリンク）を持ち越す。この訪問の間だけ（sessionStorage＝タブを閉じれば消える・端末には残さない）。
+  // 毎朝の頁は持ち越さない（頁の住所 ?area= だけで決める＝2026-12-03 中島「誤解しないように」。図がもう住所を読んでいる）
+  var KEEP = 'scix-earn-area';
+  function recall() { try { return areaOfSlug(window.sessionStorage.getItem(KEEP)); } catch (e) { return -1; } }
+  function remember(ai) {
+    if (PAGE !== 'col') return;
+    try { if (ai >= 0) window.sessionStorage.setItem(KEEP, AREAS[ai][0]); else window.sessionStorage.removeItem(KEEP); } catch (e) { /* 覚えられなくても帯はそのまま */ }
+  }
+  function initialArea() {
+    var a = -1;
+    if (PAGE === 'col') {   // 住所の印 ?area=<管区>（毎朝の頁の ?area= と同じ書き方。毎朝の頁は図が読むので、下の figureArea で届く）
+      var m = String(window.location.search || '').match(/[?&]area=([a-z]{4,8})(?:&|$)/);
+      a = m ? areaOfSlug(m[1]) : -1;
+      if (a >= 0) remember(a);   // 印つきのリンクで来た管区も、次の頁へ持ち越す
+    }
+    if (a < 0) a = figureArea();
+    if (a < 0 && PAGE === 'col') a = recall();
+    return a;
+  }
+  // 札の群れの「押されている札」が替わった時に呼ぶ（押下ではなく、図が実際に替わった事を見る＝図の中のどの押し方でも・遅れて替わっても届く）。
+  // 同じ札を押されたままに書き直しただけ（月を替えた時など）は呼ばない＝帯の札で選んだ管区を、図の描き直しで戻さない
+  function watch(group, fn) {
+    if (!group || typeof window.MutationObserver !== 'function') return;
+    try {
+      new window.MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) {
+          var t = ms[i].target;
+          if (t && t.tagName === 'BUTTON' && ms[i].oldValue !== 'true' && t.getAttribute('aria-pressed') === 'true') fn(t);
+        }
+      }).observe(group, { attributes: true, attributeFilter: ['aria-pressed'], attributeOldValue: true, subtree: true });
+    } catch (e) { /* 見られなくても帯はそのまま */ }
+  }
+  // 頁の図で管区を選び直したら、帯も替える（図の台本は替えない・横で聞くだけ）。set(管区, 読み手が自分で選んだか)
   function follow(set) {
     if (PAGE === 'col') {
       var map = document.getElementById('f56-map');
@@ -413,15 +454,25 @@
       if (ar.length === AREAS.length) {
         for (var k = 0; k < ar.length; k++) (function (i) { ar[i].addEventListener('click', function () { set(i, true); }); })(k);
       }
+      // 図（-day）の管区の札: 図は月のデータを読み終えてから替わる（?a=・前に選んだ管区で開いた時も、帯より後に替わる事がある）＝押されている札の替わりを見る
+      var abs = document.querySelector('#f56-day .abs');
+      if (abs && abs.querySelectorAll('button.ab').length === AREAS.length) {
+        var picked = false;   // 読み手が札を押した後の替わりだけ、持ち越す管区として覚える
+        abs.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('button.ab')) picked = true; });
+        watch(abs, function (b) { var i = parseInt(b.getAttribute('data-i'), 10); if (i >= 0 && i < AREAS.length) set(i, picked); });
+      }
       return;
     }
+    var pick = function (b) { var v = b.getAttribute('data-area'); if (v === 'all' || areaOfSlug(v) >= 0) set(v === 'all' ? -1 : areaOfSlug(v), true); };
     var grp = document.querySelector('#easy .fl-ez-area');
     if (grp) grp.addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('button[data-area]') : null;
-      if (!b) return;
-      var v = b.getAttribute('data-area');
-      set(v === 'all' ? -1 : areaOfSlug(v), true);
+      if (b) pick(b);
     });
+    // 「ひと目で」の図の枠を押した時・「くわしく見る」の中の管区の札や図で選んだ時も、帯が替わる（どれも札の群れの押されている札が替わる）
+    watch(grp, pick);
+    var more = document.querySelectorAll('.fl-pick');
+    for (var w = 0; w < more.length; w++) watch(more[w], pick);
   }
 
   // ---- 帯 ----
@@ -461,7 +512,11 @@
       mid = '<div class="ear-none"><b>' + esc(n > 0 ? L.list(name, n) : L.none(name)) + '</b>' + (near ? '<div>' + esc(L.near) + '</div><div class="ear-chips">' + near + '</div>' : '') + '</div>';
       go = '<a class="ear-go" target="_top" href="' + esc(hubHref(n > 0 ? ai : -1)) + '">' + esc(n > 0 ? L.goArea(name, n) : L.goAll(d.total)) + '</a>';
     }
-    box.innerHTML = '<div class="ear-h" role="heading" aria-level="2">' + esc(ai < 0 ? L.headAll : L.headArea(name)) + '</div>' +
+    // 見出し: 「◯◯で、いま売りに出ている蓄電所（N件）」。N は札・主のボタンと同じ数（一覧に並ぶ全部の数）。0件の管区は件数を書かない（下の文が言う）
+    //   日本語・中国語は2つの塊（狭い幅では塊の間で折れる）、英語は1つの塊（空白で折れる）。件数の字は前の言葉から離れない
+    var hp = ai < 0 ? [] : L.headArea(name), head = ai < 0 ? esc(L.headAll) : '';
+    for (var h = 0; h < hp.length; h++) head += '<span class="ear-hp">' + esc(hp[h]) + (h === hp.length - 1 && n > 0 ? '<span class="ear-hn">' + esc(L.headN(n)) + '</span>' : '') + '</span>';
+    box.innerHTML = '<div class="ear-h" role="heading" aria-level="2">' + head + '</div>' +
       '<div class="ear-chips" role="group" aria-label="' + esc(L.group) + '">' + chips + '</div>' + mid +
       '<div class="ear-ft">' + go + '<p class="ear-reg">' + esc(L.reg) + ' <a target="_top" href="' + esc(REG_HREF) + '">' + esc(L.regLink) + '</a></p></div>' +
       '<p class="ear-sr" role="status" aria-live="polite">' + esc(L.status(ai < 0 ? L.all : name, n)) + '</p>';
@@ -498,7 +553,7 @@
           var b = e.target && e.target.closest ? e.target.closest('button.ear-c') : null;
           if (!b || !box.contains(b)) return;
           var v = parseInt(b.getAttribute('data-a'), 10);
-          if (v !== cur && v >= -1 && v < AREAS.length) { cur = v; render(box, d, cur); var nb = box.querySelector('button.ear-c[aria-pressed="true"]'); if (nb) nb.focus(); }
+          if (v !== cur && v >= -1 && v < AREAS.length) { cur = v; remember(v); render(box, d, cur); var nb = box.querySelector('button.ear-c[aria-pressed="true"]'); if (nb) nb.focus(); }
         });
         // 写真が読めない（404・限定・巡回の拒否など）ときは、壊れた絵にせず電圧ごとの絵に替える（site-cards.js と同じ）
         box.addEventListener('error', function (e) {
@@ -515,7 +570,8 @@
         if (s.hide) s.hide.style.display = 'none';   // 同じ所に焼いてある終わりの案内は、帯を差せた時だけ隠す（主のボタンを1つに）
         var anchorOk = !!(window.CSS && window.CSS.supports && window.CSS.supports('overflow-anchor', 'auto'));
         if (above && !anchorOk) window.scrollBy(0, box.getBoundingClientRect().height);
-        if (!TOPIC) follow(function (i) {
+        if (!TOPIC) follow(function (i, chosen) {
+          if (chosen) remember(i);
           if (i === cur) return;
           cur = i; render(box, d, cur);
         });
