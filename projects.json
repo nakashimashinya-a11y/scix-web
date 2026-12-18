@@ -2,8 +2,25 @@
   "generatedAt": "2026-12-18",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 285,
+  "projectCount": 286,
   "projects": [
+    {
+      "id": "HV-765",
+      "area": "関西",
+      "pref": "兵庫県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": 7.5,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": 6,
+      "leadBasis": "unspecified",
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-12-18",
+      "updatedAt": null
+    },
     {
       "id": "HV-764",
       "area": "九州",
@@ -13,13 +30,13 @@
       "mwh": 7.5,
       "cod": null,
       "codYm": null,
-      "leadMonths": 9,
+      "leadMonths": 11,
       "leadBasis": "unspecified",
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-18",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-763",
@@ -79,15 +96,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
+      "cod": "2028年度",
+      "codYm": "2028-06",
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-18",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-758",
@@ -350,7 +367,7 @@
       "pref": "佐賀県",
       "voltage": "高圧",
       "mw": 1.98,
-      "mwh": 7.9,
+      "mwh": 8.1,
       "cod": null,
       "codYm": null,
       "leadMonths": 3,
@@ -359,7 +376,7 @@
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-17",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-737",
@@ -367,7 +384,7 @@
       "pref": "宮城県",
       "voltage": "高圧",
       "mw": 1.96,
-      "mwh": 7.8,
+      "mwh": 8.1,
       "cod": null,
       "codYm": null,
       "leadMonths": 6,
@@ -376,7 +393,7 @@
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-17",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-736",
@@ -384,7 +401,7 @@
       "pref": "愛知県",
       "voltage": "高圧",
       "mw": 1.95,
-      "mwh": 7.8,
+      "mwh": 8.1,
       "cod": null,
       "codYm": null,
       "leadMonths": 3,
@@ -393,7 +410,7 @@
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-17",
-      "updatedAt": null
+      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-735",
