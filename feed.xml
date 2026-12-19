@@ -8,6 +8,20 @@
 <atom:link href="https://www.scix.co.jp/feed.xml" rel="self" type="application/rss+xml"/>
 <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0900</lastBuildDate>
 <item>
+<title>蓄電所と自治体・近所への説明 ― 説明する範囲は、市によって100m〜300m</title>
+<link>https://www.scix.co.jp/column-noise-local</link>
+<description>蓄電所を建てる前に、近くの人へ説明する決まりが、2025年の暮れから市ごとにできています。説明の範囲と、市の決まりの重さを見ます。</description>
+<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-noise-local</guid>
+</item>
+<item>
+<title>蓄電所の騒音は何mで下がるか ― 夜45dBまでの距離と、壁の効き目</title>
+<link>https://www.scix.co.jp/column-noise-distance</link>
+<description>音は、離れるほど小さくなります。何m離せば夜の基準に届くかを、仕様書の数から数えます。</description>
+<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-noise-distance</guid>
+</item>
+<item>
 <title>即時償却のしくみ ― 減るのでなく、払う時期が変わる</title>
 <link>https://www.scix.co.jp/column-bess-tax-basics-timing</link>
 <description>即時償却は、設備の値段を、使い始めた年に全部経費にできる決まりです。年5億円の利益がある会社が、5億円の蓄電所を買い、その年に使い始める例で見ます。</description>
@@ -202,20 +216,6 @@
 <description>需給調整市場は、発電所や蓄電池の「待機」を、送配電会社が買う場です。待機の値段は、売り手が申し込む時に付けた額で決まります。売り手は、火力・揚水の発電所と、蓄電池の2種類です。火力の申し込みの値段は、2〜3円前後のままでした。蓄電池向けの枠の値段は、値段の上限（上限価格）が19.51→15→10円と下がる中で、階段のように下がりました。2026年10月は2.69円でした。西は6月、東は10月に、申し込みが買う量を超えた後の流れを読みます。</description>
 <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats-bids</guid>
-</item>
-<item>
-<title>海外の先行研究を日本の需給調整市場に当てると — 11の経験則のうち、そのまま当てはまった物は0</title>
-<link>https://www.scix.co.jp/column-balancing-stats-abroad</link>
-<description>海外の研究で言われている11の経験則（「こうなると、こうなる」という決まった動き）を、日本の需給調整市場の公表データ（2024年4月〜2026年11月27日）で確かめました。そのまま当てはまった物はありません。当たり2（どちらも日本の決まりから立てた予想）・半分だけ当たり5・当たらない3・試せない1。値段の上限が同じ期間の中での比べ直しと、台湾・英国・ドイツの例も、出どころ付きで。</description>
-<pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats-abroad</guid>
-</item>
-<item>
-<title>需給調整市場の値段は、なぜ動くのか — 統計で分かった7つの要点（海外の先行研究とも比べました）</title>
-<link>https://www.scix.co.jp/column-balancing-stats</link>
-<description>需給調整市場は、発電所や蓄電池の「待機」を、送配電会社が買う場です。値段は、売り手が申し込みに付けた値段で決まります。買う量と申し込みは、揚水発電所の契約と停止、天気、休みの日、決まりの変更で動きます。取引所（EPRX）の公表データを2024年4月〜2026年11月まで集計し直し、9つの管区で値段が違う理由と、海外の研究で言われている11の経験則との比べまで、7つの要点にまとめました。</description>
-<pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats</guid>
 </item>
 </channel>
 </rss>
