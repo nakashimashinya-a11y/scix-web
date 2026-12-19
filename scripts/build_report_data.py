@@ -33,7 +33,7 @@ AREA_EN = {"北海道": "Hokkaido", "東北": "Tohoku", "東京": "Tokyo", "中�
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 MON_EN_S = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-JEPX_URL = "https://www.jepx.jp/electricpower/market-data/spot/"
+JEPX_URL = "https://www.jepx.jp/"
 EPRX_URL = "https://www.eprx.or.jp/information/results.php"
 CATALOG = "https://dealroom.scix.co.jp/"
 

@@ -42,7 +42,7 @@ COMBOS = ["%d%d%d%d" % (p, c, s, w) for p in (1, 0) for c in (1, 0) for s in (1,
 C_P, C_C, C_S, C_W, C_K, C_K2 = "#257de0", "#00b894", "#f47230", "#4a4a4a", "#e3e3e3", "#8A8A8A"
 SOURCES = [
     ("https://www.eprx.or.jp/information/results.php", "電力需給調整力取引所（EPRX）取引結果", "EPRX (balancing market) results"),
-    ("https://www.jepx.jp/electricpower/market-data/spot/", "日本卸電力取引所（JEPX）スポット市場 取引結果", "JEPX day-ahead spot results"),
+    ("https://www.jepx.jp/", "日本卸電力取引所（JEPX）スポット市場 取引結果", "JEPX day-ahead spot results"),
     ("https://www.occto.or.jp/market-board/market/", "電力広域的運営推進機関（OCCTO）容量市場 メインオークション約定結果", "OCCTO capacity market main auction results"),
 ]
 COLUMN = {"ja": "/column-bess-earnings", "en": "/en/column-bess-earnings"}

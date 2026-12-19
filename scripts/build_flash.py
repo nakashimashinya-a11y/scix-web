@@ -94,7 +94,7 @@ PRIMARY_NOTE = {"ja": "「一次調整力」は、蓄電池向けの枠の分も
                 "en": "“Primary reserve” is the whole of primary reserve, including the battery category. The “battery category” is part of that total, so adding the two counts it twice."}
 WD_JA = "月火水木金土日"
 MONTHS_EN = brp.MONTHS_EN
-JEPX_URL = "https://www.jepx.jp/electricpower/market-data/spot/"
+JEPX_URL = "https://www.jepx.jp/"
 EPRX_URL = "https://www.eprx.or.jp/information/results.php"
 
 CSS = """
