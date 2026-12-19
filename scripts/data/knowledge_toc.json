@@ -185,14 +185,14 @@
       "slug": "bess-tax-basics",
       "theme": "tax",
       "t": {
-        "ja": "蓄電所の税金のしくみ",
-        "en": "How taxes work for a storage plant",
-        "zh": "储能电站的税金原理"
+        "ja": "即時償却と、蓄電所の税金の全部",
+        "en": "Immediate write-off and every tax",
+        "zh": "即时全额折旧与储能电站的全部税金"
       },
       "lead": {
-        "ja": "買う年・持つ20年・売る年に、どの税がいつかかるかを、1基の例で並べます。",
-        "en": "Which taxes apply in the year you buy, the 20 years you hold and the year you sell, using one plant.",
-        "zh": "以一座电站为例，列出买入之年、持有20年、卖出之年各要交哪些税。"
+        "ja": "即時償却で軽くなる買う年の税から、持つ20年、売る年の税まで、1基の例で全部並べます。",
+        "en": "From the write-off in the year you buy to the taxes over 20 years and at sale, using one plant.",
+        "zh": "以一座电站为例，从让买入之年的税变轻的即时全额折旧，到持有20年、卖出之年的税，全部列出。"
       }
     }
   ],
@@ -1651,9 +1651,9 @@
           "main": true,
           "num": "57",
           "t": {
-            "ja": "税金のしくみ（買う年・持つ20年・売る年）",
-            "en": "How taxes work: buy, hold 20 years, sell",
-            "zh": "税金原理：买入、持有20年、卖出"
+            "ja": "即時償却と税金の全部（買う・持つ・売る）",
+            "en": "Immediate write-off and every tax",
+            "zh": "即时全额折旧与全部税金"
           }
         },
         {
