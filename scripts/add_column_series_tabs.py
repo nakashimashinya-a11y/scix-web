@@ -103,11 +103,16 @@ ICONS = {
 # 連載の表。頁ごとに (頁の名前〔column- の後ろ〕, 絵, 日本語, 英語, 中国語)。並びがタブの並び。
 # 字は COLUMN 56 のタブと同じく、2〜5字ほどの短い呼び名（全部の題は頁の頭にある）。
 SERIES = [
-    ("COLUMN 45", [
-        ("investment-tax", "home", "入口", "Overview", "导读"),
-        ("investment-tax-law", "law", "条文", "Rules", "条文"),
-        ("investment-tax-schedule", "calendar", "手続", "Steps", "手续"),
-        ("investment-tax-practice", "brief", "実務", "Practice", "实务"),
+    ("COLUMN 22", [
+        ("tax", "home", "全体", "Overview", "总览"),
+        ("investment-tax", "check", "入口", "Entry", "入口"),
+        ("investment-tax-law", "law", "条文", "The law", "条文"),
+        ("investment-tax-schedule", "calendar", "手続き", "Steps", "手续"),
+        ("investment-tax-practice", "clock", "耐用年数", "17 years", "耐用年数"),
+        ("tax-lease", "switch", "持ち方", "Holding", "持有方式"),
+        ("subsidies", "gov", "補助金", "Subsidies", "补贴"),
+        ("tax-obligations", "timer", "受けた後", "After", "补贴之后"),
+        ("four-labels", "tag", "4つの札", "4 labels", "四张标签"),
     ]),
     ("COLUMN 47", [
         ("balancing-saturation", "home", "入口", "Overview", "导读"),
@@ -293,8 +298,9 @@ SUB_FROM = {"COLUMN 57": 1}
 
 # 番号の札が「n-k」の並びにならない連載（古い頁を組み直した組）は、頁の並びのとおりの札を書く
 NUM_AS = {
-    "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "COLUMN 29", "COLUMN 16", "15-3"],
     "COLUMN 14": ["COLUMN 14", "14-2", "14-3", "COLUMN 52", "COLUMN 52-2", "COLUMN 52-3", "COLUMN 52-4"],
+    "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "COLUMN 29", "COLUMN 16", "15-3"],
+    "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "22-2", "COLUMN 20", "22-3", "COLUMN 31"],
 }
 
 

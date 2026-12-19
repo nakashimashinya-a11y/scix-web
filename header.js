@@ -91,9 +91,6 @@
   // Columns that exist in Japanese only. Switching language from these must
   // fall back to the knowledge hub instead of a URL that does not exist.
   var JA_ONLY_COLUMNS = [
-    '/column-investment-tax-law',
-    '/column-investment-tax-practice',
-    '/column-investment-tax-schedule',
     '/column-land-buyback',
     '/column-land-lease',
     '/column-land-zoning',

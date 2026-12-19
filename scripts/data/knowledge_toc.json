@@ -433,9 +433,9 @@
           "main": true,
           "num": "31",
           "t": {
-            "ja": "決まり・税・土地を、1枚の地図で",
-            "en": "Rules, tax and siting on one map",
-            "zh": "监管、税务、选址的一张地图"
+            "ja": "4つの法律が貼る札（規制・税・立地）",
+            "en": "Four laws, four labels",
+            "zh": "4部法律，4张标签"
           }
         }
       ]
@@ -1637,9 +1637,18 @@
           "main": true,
           "num": "22",
           "t": {
-            "ja": "即時償却を通すための、5つの関門",
-            "en": "Five gates to the immediate write-off",
-            "zh": "即时折旧的五道关卡"
+            "ja": "一括償却できるか（即時償却のしくみ）",
+            "en": "Can batteries be written off in one year?",
+            "zh": "蓄电池能一次性折旧吗"
+          }
+        },
+        {
+          "slug": "tax-lease",
+          "of": "tax",
+          "t": {
+            "ja": "貸す・任せる・リースで、使えるかが変わる",
+            "en": "Lease out, entrust, or lease in?",
+            "zh": "出租、委托还是租赁"
           }
         },
         {
@@ -1647,30 +1656,36 @@
           "main": true,
           "num": "45",
           "t": {
-            "ja": "即時償却の受付が始まった（最初の1頁）",
-            "en": "Immediate write-off: applications are open",
-            "zh": "即时折旧开始受理"
+            "ja": "大胆な投資促進税制を、使えるか",
+            "en": "Can your company use the Bold Investment incentive?",
+            "zh": "自己公司能用大胆投资促进税制吗"
           }
         },
         {
           "slug": "investment-tax-law",
           "of": "investment-tax",
           "t": {
-            "ja": "条文で読む、対象になる根拠"
+            "ja": "対象になる根拠（業種で外す条文が無い）",
+            "en": "Why storage plants qualify",
+            "zh": "储能电站成为对象的依据"
           }
         },
         {
           "slug": "investment-tax-practice",
           "of": "investment-tax",
           "t": {
-            "ja": "使うときの、11の実務の点"
+            "ja": "耐用年数は17年（6年でも8年でもない訳）",
+            "en": "Useful life: 17 years, not 6 or 8",
+            "zh": "耐用年数是17年，不是6年也不是8年"
           }
         },
         {
           "slug": "investment-tax-schedule",
           "of": "investment-tax",
           "t": {
-            "ja": "手続きの順番と、逆算の予定"
+            "ja": "手続きの6つの段（決議から申告まで）",
+            "en": "Six steps from decision to tax return",
+            "zh": "从决议到申报的6个阶段"
           }
         },
         {
@@ -1678,9 +1693,18 @@
           "main": true,
           "num": "20",
           "t": {
-            "ja": "補助金は、使うべきか",
-            "en": "Should you use subsidies?",
-            "zh": "该不该用补贴"
+            "ja": "補助金の今の回（補助率と上限）",
+            "en": "Subsidies: current rounds, rates and caps",
+            "zh": "补贴的本期：补贴率与上限"
+          }
+        },
+        {
+          "slug": "tax-obligations",
+          "of": "subsidies",
+          "t": {
+            "ja": "補助金をもらった後の17年",
+            "en": "The 17 years after a subsidy",
+            "zh": "拿到补贴后的17年"
           }
         },
         {

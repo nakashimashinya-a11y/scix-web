@@ -12,7 +12,7 @@
 土地の持ち主向けのコラム（land-buyback・land-lease・land-value）には足さない（O16-5）。
 
 まとまり9個は、2026-11-22 のコラムの棚卸し（U4_clusters.csv）のとおり。柱の頁は新しい5本（scripts/build_guides.py）と、
-今ある4本（/column-jcstar・/grid-storage〔英語は /en/primer・中国語は /zh-primer〕・/column-study-reply・/column-investment-tax）。
+今ある4本（/column-jcstar・/grid-storage〔英語は /en/primer・中国語は /zh-primer〕・/column-study-reply・/column-tax）。
 
     python3 scripts/add_column_cluster.py            # 書き換える
     python3 scripts/add_column_cluster.py --check    # 書き換えずに、ずれているかだけ見る（ずれていれば 1）
@@ -57,8 +57,8 @@ CLUSTERS = {
            "buyer-structures trading project-price pricing transfer options buyer-check financing foreign-investor"),
     "C5": ({"ja": "/column-study-reply"},
            "study-reply study-reply-2 study-reply-3 study-reply-4 grid grid-rules equipment nonfirm contract-flow contracts low-voltage development"),
-    "C6": ({"ja": "/column-investment-tax", "en": "/en/column-investment-tax", "zh": "/zh-column-investment-tax"},
-           "tax investment-tax investment-tax-law investment-tax-practice investment-tax-schedule subsidies "
+    "C6": ({"ja": "/column-tax", "en": "/en/column-tax", "zh": "/zh-column-tax"},
+           "tax investment-tax investment-tax-law investment-tax-practice investment-tax-schedule subsidies tax-lease tax-obligations "
            "bess-tax-basics bess-tax-basics-timing bess-tax-basics-threshold bess-tax-basics-entity bess-tax-basics-holding bess-tax-basics-choice bess-tax-basics-markets bess-tax-basics-subsidy"),
     "C7": ({"ja": "/column-jcstar", "en": "/en/column-jcstar", "zh": "/zh-column-jcstar"},
            "jcstar jcstar-2027 jcstar-2027-list jcstar-2027-existing jcstar-2027-nationality jcstar-devices jcstar-auction"),
