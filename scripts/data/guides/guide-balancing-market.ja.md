@@ -1,18 +1,18 @@
 ---
 slug: guide-balancing-market
 lang: ja
-title: 需給調整市場の全体ガイド｜商品・数字・上限・飽和のコラム21本を順に案内｜サイエンスエックス
+title: 需給調整市場の全体ガイド｜商品・数字・上限・飽和のコラム23本を順に案内｜サイエンスエックス
 h1: EPRXと需給調整市場のガイド
 h1_sub: 商品・取引実績・上限価格・飽和を、1ページで
-description: 需給調整市場について当社が書いたコラム21本の全体ガイドです。5つの商品と運営する取引所、9エリアの数字、2026年の前日取引化と上限10円、もう一枚の天井「一定額」、蓄電池は飽和したのかまで、要点を知りたい順に並べて各コラムへ案内します。
-columns: column-balancing-market, column-eprx, column-area-data, column-day-ahead, column-price-cap, column-bidding-ceiling-market, column-bidding-ceiling, column-bidding-ceiling-law, column-bidding-ceiling-calc, column-bidding-ceiling-monitoring, column-balancing-saturation, column-balancing-saturation-volume, column-balancing-saturation-supply, column-balancing-saturation-floor, column-aggregator-fee, column-aggregators, column-aggregators-roster, column-aggregators-volume, column-aggregators-pricing, column-aggregators-switching, column-aggregators-overseas
+description: 需給調整市場について当社が書いたコラム23本の全体ガイドです。5つの商品と運営する取引所、9エリアの数字、2026年の前日取引化と上限10円、もう一枚の天井「一定額」、蓄電池は飽和したのかまで、要点を知りたい順に並べて各コラムへ案内します。
+columns: column-balancing-market, column-balancing-market-primary, column-balancing-market-future, column-eprx, column-area-data, column-day-ahead, column-price-cap, column-bidding-ceiling-market, column-bidding-ceiling, column-bidding-ceiling-law, column-bidding-ceiling-calc, column-bidding-ceiling-monitoring, column-balancing-saturation, column-balancing-saturation-volume, column-balancing-saturation-supply, column-balancing-saturation-floor, column-aggregator-fee, column-aggregators, column-aggregators-roster, column-aggregators-volume, column-aggregators-pricing, column-aggregators-switching, column-aggregators-overseas
 published: 2026-11-22
-modified: 2026-12-16
+modified: 2026-12-19
 ---
 
 ## @lead
 
-需給調整市場は、蓄電池の収入の柱のひとつです。このページは、当社がこの市場について書いてきたコラム21本の要点を、知りたい順に並べた案内です。数字は各コラムの集計の窓（いつの、どのデータか）のまま書いています。根拠と出典は、それぞれのコラムにあります。
+需給調整市場は、蓄電池の収入の柱のひとつです。このページは、当社がこの市場について書いてきたコラム23本の要点を、知りたい順に並べた案内です。数字は各コラムの集計の窓（いつの、どのデータか）のまま書いています。根拠と出典は、それぞれのコラムにあります。
 
 ## @tldr
 
@@ -26,7 +26,7 @@ modified: 2026-12-16
 
 運営するのはEPRX（一般社団法人 電力需給調整力取引所）です。2024年4月に全商品の取引が始まったのに合わせて、この市場の運営を担っています。JEPX（日本卸電力取引所）とは別の法人・別の市場です。蓄電池が向き合う市場は3つあり、JEPXは電力量（kWh）、EPRXは調整力（ΔkW＝待機）、容量市場（OCCTO運営）は将来の供給力（kW）を扱います。蓄電池の事業性は、この3市場をどう組み合わせるかで決まります。
 
-more: くわしくは: [需給調整市場とは — 5商品・複合約定・オンライン接続の全体像](/column-balancing-market)／[EPRX（電力需給調整力取引所）とは](/column-eprx)／[蓄電池の3つの収益源](/column-revenue)
+more: くわしくは: [需給調整市場とは ― 5つの待機と、複合商品のしくみ](/column-balancing-market)／[EPRX（電力需給調整力取引所）とは](/column-eprx)／[蓄電池の3つの収益源](/column-revenue)
 
 ## 5つの商品と、蓄電池が得意な一次調整力
 
@@ -36,20 +36,20 @@ more: くわしくは: [需給調整市場とは — 5商品・複合約定・�
 
 2025年度上期の月別レンジで、一次調整力（全体・オフライン枠の分を含む）の約定単価は蓄電池が9.6〜13.5円、火力が2.1〜3.4円（円/ΔkW・30分）。オフライン枠を除く分の蓄電池は、2025年10月〜2026年3月で約7円（全体は約11円）でした。応動の速さの差が、そのまま単価の差になっています。
 
-more: くわしくは: [需給調整市場の5商品 — オフライン枠・複合商品の違い](/column-balancing-market)
+more: くわしくは: [需給調整市場とは](/column-balancing-market)／[一次調整力とは ― オンラインとオフライン](/column-balancing-market-primary)
 
-## 取引実績の読み方 — 9エリア×5商品
+## 取引実績の読み方 — 9つの管区の値段
 
-EPRXは取引実績を公表していて、どの商品が・どのエリアで・いくらで約定したかを確かめられます（EPRX「取引実績」 https://www.eprx.or.jp/information/results.php ）。当社は、前日取引化のあと初めて揃った完全四半期、2026年4〜6月（速報値）を主軸に、9エリア×5商品で整理しています。
+EPRXは取引実績を公表していて、どの商品が・どの管区で・いくらで買われたかを確かめられます（EPRX「取引実績」 https://www.eprx.or.jp/information/results.php ）。管区は、送配電会社ごとの受け持ちの地域で、全国に9つあります。当社が数えた2026年11月の平均の値段（速報値・円/kW・30分）は、次のとおりです。
 
-- 一次調整力（全体・オフライン枠の分を含む）：全国の不足率は28.3%（旧制度の2025年度は59.2%）。東北60.9%・東京46.2%は高く、中国3.7%・九州4.9%はほぼ充足、四国・北海道は供給過剰です。
-- オフライン枠（一次調整力の内数）：全国の不足率は67.9%（2025年度は96.6%）。落札量の98.9%が蓄電池で、平均落札単価は約12円/ΔkW・30分です。
-- 二次①：関西86.8%・東北53.0%・北陸50.2%が大きく不足し、北海道・中部・中国・九州は供給過剰です。
-- 二次②・三次①・三次②：ほぼ充足しています。
+- 一次調整力：全国の平均は2.90円。九州4.43円・北海道4.07円が高く、四国は1.13円でした。
+- オフライン枠（一次調整力のうち、専用線を引かない枠）：全国2.80円。関西5.96円・北海道5.48円が高く、東京は1.19円でした。
+- 複合商品：全国2.47円。九州3.57円・東北3.27円が高く、四国は0.91円でした。
+- 二次調整力①：九州の6.82円が、9つの管区・4つの商品で一番高い値でした。
 
-不足率は「（募集量 − 落札量）÷ 募集量」で、停電のリスクを表す数字ではありません。市場で調達できなかった調整力は、送配電事業者が火力・揚水との随意契約などで確保しています。容量市場の単価（2028年度実需給分）と合わせて見ると、需給調整・容量の両面で有利なのは東北・東京です。
+一次・複合の上限は10円で、どの管区も、上限よりずっと下で決まっています。申し込みは、11月の全国で、一次調整力が買う量の134%、複合商品が153%、オフライン枠が98%でした。
 
-more: くわしくは: [需給調整市場の取引実績 — 9エリア×5商品の約定価格](/column-area-data)（図表とCSV、出典の書き方は[引用・転載ガイド](/press)）
+more: くわしくは: [需給調整市場の取引実績 ― 9つの管区の値段](/column-area-data)（出典の書き方は[引用・転載ガイド](/press)）
 
 ## 2026年に変わったこと — 前日取引化と上限価格
 
@@ -61,7 +61,7 @@ more: くわしくは: [需給調整市場の取引実績 — 9エリア×5商�
 
 たとえば、卸で電気を売り切って電池が空になると、次に充電するまで、二次調整力・三次調整力・複合商品には出せません。どれも、指示が来たら30分続けて電気を出せることが決まりだからです（EPRX「商品要件と取引スケジュール」）。一次調整力の蓄電池向けの枠には続ける時間の決まりがありませんが、全くの空では指示に応えられません。電池にいつも30分ぶんの電気（2MW なら 1MWh）を残しておけば、放電した後も出せます。30分ぶんを残した形の売上は、[COLUMN 56](/column-bess-earnings)で管区ごとに計算しています。
 
-more: くわしくは: [需給調整市場の前日取引化とは](/column-day-ahead)／[需給調整市場の5商品（2026年度の制度変更）](/column-balancing-market)／[天井が、5円下がる（上限10円化）](/column-price-cap)
+more: くわしくは: [需給調整市場の前日取引化とは](/column-day-ahead)／[これからどう変わるか ― 2027年度に決まっている事](/column-balancing-market-future)／[天井が、5円下がる（上限10円化）](/column-price-cap)
 
 ## 上限10円で何が変わったか — 推計と、9月の実際
 
@@ -116,7 +116,7 @@ more: くわしくは: [EPRXとは（参加までの流れ）](/column-eprx)／[
 一般社団法人 電力需給調整力取引所のことで、需給調整市場を運営しています。2024年4月に需給調整市場の全商品の取引が始まったのに合わせて、この市場の運営を担っています。JEPX（日本卸電力取引所）は電力量（kWh）を売買する卸電力市場、EPRXは「出力を上下できる状態で待機する調整力（ΔkW）」を取引する市場で、法人としても市場としても別物です。
 
 ### 需給調整市場の取引実績はどこで見られますか？
-EPRXが公式サイトで取引実績を公表しています（https://www.eprx.or.jp/information/results.php ）。どの商品が・どのエリアで・いくらで約定したかを確かめられます。当社は2026年4〜6月（速報値）を主軸に、9エリア×5商品の不足率と単価に整理しています（[需給調整市場の取引実績](/column-area-data)）。
+EPRXが公式サイトで取引実績を公表しています（https://www.eprx.or.jp/information/results.php ）。どの商品が・どのエリアで・いくらで約定したかを確かめられます。当社は、2026年11月と12月の9つの管区の値段を数えて載せています（[需給調整市場の取引実績](/column-area-data)）。
 
 ### 需給調整市場の商品にはどんなものがありますか？
 一次調整力・二次調整力①・二次調整力②・三次調整力①・三次調整力②の5つです。一次〜三次①は「複合商品」として1つの入札でまとめて応札でき、三次②だけが独立した市場です。応動の速い一次調整力・二次調整力①が蓄電池に最も有利です。

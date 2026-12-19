@@ -5,14 +5,14 @@ title: EPRX与日本辅助服务市场指南｜商品、成交结果、上限价
 h1: EPRX与日本辅助服务市场指南
 h1_sub: 商品、成交结果、上限价格与饱和，一页读懂
 description: 一页读懂由EPRX（电力供需调整力交易所）运营的日本辅助服务市场：五项商品、9分区成交结果、上限10日元、另一层天花板“一定额”，以及储能是否饱和。
-columns: zh-column-balancing-market, zh-column-eprx, zh-column-area-data, zh-column-price-cap, zh-column-bidding-ceiling-market, zh-column-bidding-ceiling, zh-column-bidding-ceiling-law, zh-column-bidding-ceiling-calc, zh-column-bidding-ceiling-monitoring, zh-column-balancing-saturation, zh-column-balancing-saturation-volume, zh-column-balancing-saturation-supply, zh-column-balancing-saturation-floor, zh-column-aggregator-fee, zh-column-aggregators, zh-column-aggregators-roster, zh-column-aggregators-volume, zh-column-aggregators-pricing, zh-column-aggregators-switching, zh-column-aggregators-overseas
+columns: zh-column-balancing-market, zh-column-balancing-market-primary, zh-column-balancing-market-future, zh-column-eprx, zh-column-area-data, zh-column-price-cap, zh-column-bidding-ceiling-market, zh-column-bidding-ceiling, zh-column-bidding-ceiling-law, zh-column-bidding-ceiling-calc, zh-column-bidding-ceiling-monitoring, zh-column-balancing-saturation, zh-column-balancing-saturation-volume, zh-column-balancing-saturation-supply, zh-column-balancing-saturation-floor, zh-column-aggregator-fee, zh-column-aggregators, zh-column-aggregators-roster, zh-column-aggregators-volume, zh-column-aggregators-pricing, zh-column-aggregators-switching, zh-column-aggregators-overseas
 published: 2026-11-22
-modified: 2026-12-16
+modified: 2026-12-19
 ---
 
 ## @lead
 
-辅助服务（供需调整）市场，是日本储能收入的支柱之一。本页把本公司关于这个市场的20篇中文专栏的要点，按读者想知道的顺序排好。数字保持各篇的统计窗口（什么时候、哪份数据）。依据与出处，见各篇专栏。
+辅助服务（供需调整）市场，是日本储能收入的支柱之一。本页把本公司关于这个市场的22篇中文专栏的要点，按读者想知道的顺序排好。数字保持各篇的统计窗口（什么时候、哪份数据）。依据与出处，见各篇专栏。
 
 ## @tldr
 
@@ -26,7 +26,7 @@ modified: 2026-12-16
 
 运营这个市场的是EPRX，正式名称为一般社团法人 电力供需调整力交易所，配合2024年4月辅助服务市场全部商品开始交易而承担运营。EPRX与JEPX（日本批发电力交易所）是彼此独立的另一法人、另一市场。储能面对三个市场：JEPX买卖电量（kWh），EPRX交易调整力（ΔkW＝待命），容量市场（OCCTO运营）确保未来的供给力（kW）。储能的事业性，取决于如何组合这三个市场。
 
-more: 详见：[辅助服务市场的五项商品](/zh-column-balancing-market)／[EPRX（电力供需调整力交易所）是什么](/zh-column-eprx)／[储能的三大收益来源](/zh-column-revenue)
+more: 详见：[辅助服务市场是什么 ― 5种待命，以及复合商品的机制](/zh-column-balancing-market)／[EPRX（电力供需调整力交易所）是什么](/zh-column-eprx)／[储能的三大收益来源](/zh-column-revenue)
 
 ## 五项商品，与储能最擅长的一次调频
 
@@ -36,20 +36,20 @@ more: 详见：[辅助服务市场的五项商品](/zh-column-balancing-market)�
 
 2025年度上半年，一次调频（整体，含离线类别的部分）的中标单价储能为9.6〜13.5日元，火力为2.1〜3.4日元（日元/ΔkW·30分）。除离线类别以外的部分的储能，在2025年10月〜2026年3月约为7日元（整体约11日元）。反应速度之差，直接成为单价之差。
 
-more: 详见：[辅助服务市场的五项商品 — 离线类别与复合商品](/zh-column-balancing-market)
+more: 详见：[辅助服务市场是什么](/zh-column-balancing-market)／[一次调频是什么 ― 在线与离线](/zh-column-balancing-market-primary)
 
-## 怎么读成交结果 — 9分区×5商品
+## 怎么读成交结果 — 9个分区的价格
 
-EPRX公开交易数据，可确认哪项商品、在哪一分区、以多少价格中标（EPRX 交易结果：https://www.eprx.or.jp/information/results.php ）。本公司以前一日交易化之后首个完整季度，2026年4〜6月（速报值）为主轴，按9分区×5商品整理。
+EPRX公开交易数据，可确认哪项商品、在哪一分区、以多少价格成交（EPRX 交易结果：https://www.eprx.or.jp/information/results.php ）。分区是各输配电公司负责的地域，全国共9个。以下是本公司统计的2026年11月平均价格（速报值，日元/kW·30分）。
 
-- 一次调频（整体，含离线类别的部分）：全国不足率28.3%（旧制度2025年度为59.2%）。东北60.9%、东京46.2%仍高；中国3.7%、九州4.9%几近充足；四国、北海道为供给过剩。
-- 离线类别（一次调频的内数）：全国不足率67.9%（2025年度为96.6%）。储能占中标量的98.9%，平均中标单价约12日元/ΔkW·30分。
-- 二次①：关西86.8%、东北53.0%、北陆50.2%大幅不足；北海道、中部、中国、九州为供给过剩。
-- 二次②、三次①、三次②：几近充足。
+- 一次调频：全国平均2.90日元。九州4.43日元、北海道4.07日元较高，四国为1.13日元。
+- 离线类别（一次调频中不拉专线的类别）：全国2.80日元。关西5.96日元、北海道5.48日元较高，东京为1.19日元。
+- 复合商品：全国2.47日元。九州3.57日元、东北3.27日元较高，四国为0.91日元。
+- 二次调频①：九州的6.82日元，是9个分区、4种商品中最高的。
 
-不足率以“（招标量 − 中标量）÷ 招标量”计算，并不等于停电风险。市场上没采购到的调整力，输配电企业通过与火电、抽水蓄能电站的协议合同等方式确保。结合容量市场单价（FY2028成交）来看，辅助服务与容量两面最有利的是东北、东京。
+一次调频和复合商品的上限是10日元，各分区的价格都远低于上限。11月全国的申报，一次调频为购买量的134%，复合商品为153%，离线类别为98%。
 
-more: 详见：[辅助服务市场的分区成交结果 — 9电力×5商品](/zh-column-area-data)
+more: 详见：[辅助服务市场的交易实绩 ― 9个分区的价格](/zh-column-area-data)
 
 ## 2026年变了什么 — 前一日交易化与上限价格
 
@@ -61,7 +61,7 @@ more: 详见：[辅助服务市场的分区成交结果 — 9电力×5商品](/z
 
 例如，在批发市场把电全部卖完、电池放空之后，到下一次充电为止，都不能投二次调频、三次备用和复合商品。因为规定收到指令后要能连续放电30分钟（EPRX《商品要件与交易日程》，日文）。一次调频中面向储能电池的名额没有持续时间的规定，但电池完全放空时也无法响应指令。电池里始终留着30分钟的电（2MW 为 1MWh），放电之后也能继续投标。始终留着30分钟电的销售额，[COLUMN 56](/zh-column-bess-earnings)按分区做了计算。
 
-more: 详见：[辅助服务市场的五项商品（2026年度的制度变更）](/zh-column-balancing-market)／[天花板，下调5日元](/zh-column-price-cap)
+more: 详见：[今后怎样变化 ― 2027年度已确定的事](/zh-column-balancing-market-future)／[天花板，下调5日元](/zh-column-price-cap)
 
 ## 上限10日元改变了什么 — 估算与9月的实际
 
@@ -115,7 +115,7 @@ more: 详见：[EPRX是什么（参与流程）](/zh-column-eprx)／[聚合商�
 EPRX即一般社团法人 电力供需调整力交易所，运营日本的辅助服务（供需调整）市场，配合2024年4月全部商品开始交易而承担运营。JEPX买卖电量（kWh），EPRX交易调整力（ΔkW＝待命），两者是彼此独立的法人与市场。
 
 ### 辅助服务市场的成交结果在哪里看？
-EPRX在官网公开交易数据（https://www.eprx.or.jp/information/results.php ），可确认哪项商品、在哪一分区、以多少价格中标。本公司以2026年4〜6月（速报值）为主轴，按9分区×5商品整理了不足率与单价：[辅助服务市场的分区成交结果](/zh-column-area-data)。
+EPRX在官网公开交易数据（https://www.eprx.or.jp/information/results.php ），可确认哪项商品、在哪一分区、以多少价格中标。本公司统计并刊登了2026年11月与12月9个分区的价格：[辅助服务市场的交易实绩](/zh-column-area-data)。
 
 ### 辅助服务市场有哪些商品？
 一次调频、二次调频①、二次调频②、三次备用①、三次备用②，共5项。一次〜三次①可作为“复合商品”一次投标同时报名，三次②在独立市场交易。反应快的一次调频、二次调频①对储能最为有利。
