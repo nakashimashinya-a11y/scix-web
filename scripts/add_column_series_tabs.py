@@ -108,7 +108,7 @@ SERIES = [
         ("investment-tax", "check", "入口", "Entry", "入口"),
         ("investment-tax-law", "law", "条文", "The law", "条文"),
         ("investment-tax-schedule", "calendar", "手続き", "Steps", "手续"),
-        ("investment-tax-practice", "clock", "耐用年数", "17 years", "耐用年数"),
+        ("investment-tax-practice", "clock", "実務", "Practice", "实务"),
         ("tax-lease", "switch", "持ち方", "Holding", "持有方式"),
         ("subsidies", "gov", "補助金", "Subsidies", "补贴"),
         ("tax-obligations", "timer", "受けた後", "After", "补贴之后"),
