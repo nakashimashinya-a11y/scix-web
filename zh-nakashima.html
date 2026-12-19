@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- scripts/build_person.py が作る頁（手で直さない。経歴は会社案内、媒体の記事は scripts/data/newsroom/media.json から） -->
+<title>中岛晋也（工学博士）｜辅助服务市场与储能电站买卖｜ScienceX</title>
+<meta name="description" content="Science X Inc. 代表董事、工学博士中岛晋也的介绍页。他用公开的数字解读日本辅助服务市场的价格与储能电站的买卖。可讲的主题、持续发布的数据、媒体报道、经历，以及采访与演讲的联系方式。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/zh-nakashima">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/nakashima">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/nakashima">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-nakashima">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/nakashima">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="中岛晋也（工学博士）｜辅助服务市场与储能电站买卖｜ScienceX">
+<meta property="og:description" content="Science X Inc. 代表董事、工学博士中岛晋也的介绍页。他用公开的数字解读日本辅助服务市场的价格与储能电站的买卖。可讲的主题、持续发布的数据、媒体报道、经历，以及采访与演讲的联系方式。">
+<meta property="og:url" content="https://www.scix.co.jp/zh-nakashima">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:image" content="https://www.scix.co.jp/img/nakashima.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="中岛晋也（工学博士）｜辅助服务市场与储能电站买卖｜ScienceX">
+<meta name="twitter:description" content="Science X Inc. 代表董事、工学博士中岛晋也的介绍页。他用公开的数字解读日本辅助服务市场的价格与储能电站的买卖。可讲的主题、持续发布的数据、媒体报道、经历，以及采访与演讲的联系方式。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/nakashima.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--gold:#C49A3C;--green:#1A7A4C;--white:#fff;--off-white:#F5F5F3;--text:#1F2A48;--text-2:#555555;--text-3:#8C8C8C;--border:#E6E6E6;--sans:'Noto Sans JP',sans-serif;--serif:'Noto Sans JP',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--white);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.section-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--gold);margin-bottom:12px}
+.hero{padding:64px 0 40px;background:linear-gradient(160deg,var(--white) 0%,var(--off-white) 60%,#EEEEEC 100%)}
+.hero h1{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:700;color:var(--navy);line-height:1.5;margin-bottom:16px}
+.hero p{font-size:.95rem;color:var(--text-2);max-width:760px}
+.nr-toc{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin:22px 0 0;padding:0;max-width:760px}
+.nr-toc a{display:inline-block;padding:6px 14px;border:1px solid var(--border);border-radius:999px;background:#fff;font-size:.84rem;color:var(--navy);text-decoration:none}
+.nr-toc a:hover{border-color:var(--gold)}
+section.md{padding:40px 0;border-top:1px solid var(--border);scroll-margin-top:72px}
+h2.md-h{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--navy);margin-bottom:10px}
+h3.md-s{font-size:1rem;font-weight:700;color:var(--navy);margin:22px 0 8px}
+.md-lead{font-size:.92rem;color:var(--text-2);margin-bottom:18px;max-width:760px}
+.md-more{margin-top:14px;font-size:.9rem}.md-more a,.md-body a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
+.md-body{max-width:860px}
+.nr-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--border);max-width:860px}
+.nr-list>li{padding:20px 0;border-bottom:1px solid var(--border)}
+.nr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.84rem;color:var(--text-3)}
+.nr-kind{display:inline-block;padding:2px 10px;border-radius:999px;background:#EEF2FA;color:#1E3A8A;font-size:.76rem;font-weight:700}
+.nr-lang{font-size:.76rem;color:var(--text-3)}
+a.nr-t{display:inline-block;margin-top:6px;font-size:1.1rem;font-weight:700;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold);line-height:1.6}
+.nr-links{margin-top:10px;font-size:.88rem;display:flex;flex-wrap:wrap;gap:6px 22px}.nr-links a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
+table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
+.nr-t th,.nr-t td{border-bottom:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.8}
+.nr-t th{color:var(--text-2);font-weight:500;background:var(--off-white);width:9em;white-space:nowrap}
+.nr-t td a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
+.nr-pf-name{font-weight:700;color:var(--navy);margin-bottom:8px}
+.nr-dl{list-style:none;padding:0;margin:0 0 6px;max-width:860px}.nr-dl li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}
+.nr-dl a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}
+.nr-sub{list-style:none;padding:0 0 0 1.1em;margin:6px 0 0}.nr-sub li{padding:3px 0;border:0;font-size:.86rem}.nr-sub a{font-weight:500}
+.nr-ct{max-width:860px;background:var(--off-white);border:1px solid var(--border);border-radius:8px;padding:16px 20px;font-size:.92rem}
+.nr-ct ul{padding-left:1.3em;margin:6px 0 12px}.nr-ct li{margin:4px 0}.nr-ct a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
+.rs-mk{max-width:1100px;margin:0;padding:20px 24px;background:#F3F6FD;border:1.5px solid #D2DCF2;border-radius:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.rs-mk p{flex:1 1 320px;font-size:.92rem;line-height:1.85;color:#24304A;margin:0}
+.rs-mk a.rs-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;background:#D4610A;color:#fff;font-weight:900;font-size:.95rem;border:0;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px rgba(212,97,10,.30);white-space:nowrap}
+.rs-mk a.rs-btn:hover{background:#EF7A1A;color:#fff}
+.nr-upd{font-size:.82rem;color:var(--text-3);margin-top:22px}
+@media(max-width:640px){.hero{padding:48px 0 32px}.nr-t th{width:auto;white-space:normal}.nr-t th,.nr-t td{display:block;border-bottom:0;padding:6px 10px}.nr-t tr{display:block;border-bottom:1px solid var(--border)}.rs-mk{padding:18px}.rs-mk a.rs-btn{width:100%;white-space:normal;text-align:center;line-height:1.5;padding:13px 16px}}
+
+.np-hero .np-top{display:flex;gap:20px;align-items:center;margin-bottom:10px}
+.np-hero .np-photo{flex:0 0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#fff;box-shadow:0 6px 18px rgba(31,42,72,.16);border:3px solid #fff}
+.np-hero h1{margin:4px 0 2px!important;font-size:clamp(1.7rem,3.6vw,2.5rem)!important}
+.np-hero .np-yomi{font-size:.9rem;margin:0}
+.np-hero .np-lead{font-size:1rem;line-height:1.8;max-width:640px;margin:0}
+.np-hero .np-org{font-size:.86rem;margin:2px 0 0}
+.np-hero .np-org a{margin-left:10px}
+.np-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;max-width:1040px}
+.np-cards li{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px rgba(31,42,72,.06);display:flex;flex-direction:column}
+.np-cards .np-n{font-family:'Inter Tight',sans-serif;font-weight:800;color:#7C3AED;font-size:.86rem}
+.np-cards h3{font-size:1.02rem;font-weight:800;color:var(--navy);margin:2px 0 6px;line-height:1.55}
+.np-cards p{font-size:.88rem;color:var(--text-2);line-height:1.8;margin:0 0 10px;flex:1}
+.np-cards a{align-self:flex-start;color:var(--navy);font-weight:700;font-size:.9rem;text-decoration:none;border-bottom:2px solid #F59E0B}
+.np-cards.np-num li{border-top:5px solid #2563EB}
+.np-works{padding-left:1.3em;margin:6px 0 0;max-width:860px;font-size:.9rem;line-height:1.9}
+.np-works li{margin:4px 0}.np-works a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold);margin-left:6px}
+@media(max-width:1099px){.hero.np-hero::before{display:none!important}}
+@media(max-width:640px){.np-hero .np-top{gap:14px;margin-bottom:6px;align-items:flex-start}.np-hero .np-photo{width:68px;height:68px}.np-hero .section-label{display:none!important}.np-hero h1{font-size:1.5rem!important;margin:0!important}.np-hero .np-yomi{font-size:.78rem;line-height:1.5}.np-hero .np-lead{font-size:.9rem;line-height:1.65}.np-hero .np-org{font-size:.76rem;line-height:1.5}.np-cards{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ProfilePage",
+ "@id": "https://www.scix.co.jp/zh-nakashima#webpage",
+ "url": "https://www.scix.co.jp/zh-nakashima",
+ "name": "中岛晋也（工学博士）｜辅助服务市场与储能电站买卖｜ScienceX",
+ "description": "Science X Inc. 代表董事、工学博士中岛晋也的介绍页。他用公开的数字解读日本辅助服务市场的价格与储能电站的买卖。可讲的主题、持续发布的数据、媒体报道、经历，以及采访与演讲的联系方式。",
+ "inLanguage": "zh-CN",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19",
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://www.scix.co.jp/#website",
+  "url": "https://www.scix.co.jp/",
+  "name": "ScienceX"
+ },
+ "breadcrumb": {
+  "@id": "https://www.scix.co.jp/zh-nakashima#breadcrumb"
+ },
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+  "name": "中島 晋也",
+  "alternateName": "Shinya Nakashima",
+  "jobTitle": "代表取締役",
+  "honorificSuffix": "Ph.D. (Eng.)",
+  "knowsAbout": [
+   "系統用蓄電池",
+   "蓄電所の案件の技術確認（技術DD）",
+   "計測と制御（PCS・EMS）",
+   "化学分析（GC/MS）",
+   "環境・エネルギー工学",
+   "バイオマス転換・半炭化処理",
+   "日本辅助服务市场",
+   "储能电站买卖",
+   "储能电站选址"
+  ],
+  "alumniOf": {
+   "@type": "CollegeOrUniversity",
+   "name": "熊本県立大学",
+   "alternateName": "Prefectural University of Kumamoto"
+  },
+  "hasCredential": {
+   "@type": "EducationalOccupationalCredential",
+   "credentialCategory": "degree",
+   "name": "博士（工学）",
+   "dateCreated": "2014-10-10",
+   "url": "https://nias.repo.nii.ac.jp/records/755",
+   "recognizedBy": {
+    "@type": "CollegeOrUniversity",
+    "name": "長崎総合科学大学",
+    "alternateName": "Nagasaki Institute of Applied Science"
+   }
+  },
+  "sameAs": [
+   "https://www.linkedin.com/in/dr-shinya-nakashima",
+   "https://doi.org/10.5702/massspectrometry.A0043",
+   "https://www.jstage.jst.go.jp/article/massspectrometry/5/1/5_A0043/_article",
+   "https://patents.google.com/patent/JP2021020169A/en",
+   "https://www.youtube.com/channel/UCH9WUVm8V2zsMc8s9WS2OYg"
+  ],
+  "url": "https://www.scix.co.jp/zh-nakashima",
+  "image": "https://www.scix.co.jp/img/nakashima.png",
+  "worksFor": {
+   "@id": "https://www.scix.co.jp/#organization"
+  },
+  "description": "用公开的数字解读日本辅助服务市场价格与储能电站买卖的工学博士。"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "@id": "https://www.scix.co.jp/zh-nakashima#breadcrumb",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "首页",
+   "item": "https://www.scix.co.jp/zh"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "中岛晋也",
+   "item": "https://www.scix.co.jp/zh-nakashima"
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1100px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">中岛晋也</span></nav>
+<section class="hero np-hero"><div class="container">
+  <div class="np-top">
+    <img class="np-photo" src="/img/nakashima.png" width="372" height="509" alt="中岛晋也">
+    <div>
+      <div class="section-label">代表董事・工学博士</div>
+      <h1>中岛晋也</h1>
+      <p class="np-yomi">中島 晋也（なかしま しんや）／ Shinya Nakashima</p>
+      <p class="np-org">Science X Inc. 代表董事<a href="https://www.linkedin.com/in/dr-shinya-nakashima" rel="noopener">LinkedIn ↗</a></p>
+    </div>
+  </div>
+  <p class="np-lead">用公开的数字解读日本辅助服务市场价格与储能电站买卖的工学博士。</p>
+</div></section>
+<section class="md" id="talks"><div class="container">
+<h2 class="md-h">可讲的主题</h2>
+<p class="md-lead">可用于采访、演讲与投稿的主题。每个主题都有可以详细阅读的页面。</p>
+<ul class="np-cards">
+<li><span class="np-n">01</span><h3>日本辅助服务市场的价格为何会变动</h3><p>电力的用量与发电量必须时刻一致，否则就会停电。为了能立即修正偏差，输配电公司向发电厂和储能购买“待机”，这个场所就是辅助服务市场。他用公开数据说明其价格涨跌的原因。</p><a href="/zh-column-balancing-stats">阅读 →</a></li>
+<li><span class="np-n">02</span><h3>各地区储能电站的营收差多少</h3><p>同样规模的储能电站，放在北海道到九州的哪个地区，营收就不同。他用本公司根据公开数据计算的各地区营收来讲。</p><a href="/zh-column-bess-earnings">阅读 →</a></li>
+<li><span class="np-n">03</span><h3>如何看储能电站的价格</h3><p>储能电站在建设前的权利阶段和建成之后都会被买卖。他按阶段说明价格由什么决定。</p><a href="/zh-column-project-price">阅读 →</a></li>
+<li><span class="np-n">04</span><h3>购买储能电站前要看的地方</h3><p>购买前要在文件和设备上确认的地方。他以从事计量与控制工作30年的眼光来讲。</p><a href="/zh-column-buyer-check">阅读 →</a></li>
+<li><span class="np-n">05</span><h3>储能电站建在哪里</h3><p>噪声、灾害、土地规则、运维、保险等，随建设地点而变的风险怎么看。</p><a href="/zh-guide-siting-risk">阅读 →</a></li>
+</ul>
+</div></section>
+<section class="md" id="numbers"><div class="container">
+<h2 class="md-h">自己计算、持续发布的数据</h2>
+<p class="md-lead">本公司收集政府与交易所公布的数据并加以计算，做成任何人都能阅读的页面（以下页面为英文）。</p>
+<ul class="np-cards np-num">
+<li><h3>市场笔记：每日展望（英文）</h3><p>根据辅助服务市场与批发电力市场（买卖电力本身的市场）的公开数据，每天发布明天和未来一周的展望。</p><a href="/en/research/flash">打开 →</a></li>
+<li><h3>市场笔记：月刊（每月1日，英文）</h3><p>重新收集上个月的公开数据，于每月1日汇编成一期。</p><a href="/en/research">打开 →</a></li>
+<li><h3>各地区营收地图（英文）</h3><p>用地图查看一座 2MW 储能电站在各地区每天、每月的营收。</p><a href="/en/research/flash#c56map">打开 →</a></li>
+</ul>
+</div></section>
+<section class="md" id="media"><div class="container md-body">
+<h2 class="md-h">媒体报道</h2>
+<p class="md-lead">媒体根据本公司公开的数字撰写的报道（日文）。点击标题即打开媒体的页面。</p>
+<ul class="nr-list">
+  <li><div class="nr-meta"><time datetime="2026-12-11">2026年12月11日</time><span class="nr-kind">環境ビジネスオンライン</span><span class="nr-lang">日文</span></div>
+    <a class="nr-t" href="https://www.kankyo-business.jp/news/3186ac11-7fd6-48c9-860b-b77d9aef5941" rel="noopener" lang="ja">系統用蓄電所の連系待ち時間、地域間で格差最大5倍　東北は平均42カ月</a>
+    <p class="nr-links"><a href="https://www.kankyo-business.jp/news/3186ac11-7fd6-48c9-860b-b77d9aef5941" rel="noopener">阅读报道 ↗</a></p></li>
+  <li><div class="nr-meta"><time datetime="2026-12-10">2026年12月10日</time><span class="nr-kind">環境ビジネスオンライン</span><span class="nr-lang">日文</span></div>
+    <a class="nr-t" href="https://www.kankyo-business.jp/news/84ba6f3f-fbc4-4e92-8978-34145913ca51" rel="noopener" lang="ja">蓄電所向け調整力枠、充足率0～96%　中部と関西など地域で大きな偏り</a>
+    <p class="nr-links"><a href="https://www.kankyo-business.jp/news/84ba6f3f-fbc4-4e92-8978-34145913ca51" rel="noopener">阅读报道 ↗</a></p></li>
+  <li><div class="nr-meta"><time datetime="2026-12-10">2026年12月10日</time><span class="nr-kind">メガソーラービジネス plus（日経BP）</span><span class="nr-lang">日文</span></div>
+    <a class="nr-t" href="https://project.nikkeibp.co.jp/ms/atcl/19/news/00001/06276/" rel="noopener" lang="ja">需給調整市場の蓄電池枠、東京81％・中部96％が埋まる</a>
+    <p class="nr-links"><a href="https://project.nikkeibp.co.jp/ms/atcl/19/news/00001/06276/" rel="noopener">阅读报道 ↗</a></p></li>
+  <li><div class="nr-meta"><time datetime="2026-12-09">2026年12月9日</time><span class="nr-kind">環境ビジネスオンライン</span><span class="nr-lang">日文</span></div>
+    <a class="nr-t" href="https://www.kankyo-business.jp/news/1e8561dd-b592-48bd-bd6c-377b0c40740d" rel="noopener" lang="ja">27年5月満了は10件　太陽光・蓄電設備関連機器のJC-STAR★1製品</a>
+    <p class="nr-links"><a href="https://www.kankyo-business.jp/news/1e8561dd-b592-48bd-bd6c-377b0c40740d" rel="noopener">阅读报道 ↗</a></p></li>
+  <li><div class="nr-meta"><time datetime="2026-12-01">2026年12月1日</time><span class="nr-kind">環境ビジネスオンライン</span><span class="nr-lang">日文</span></div>
+    <a class="nr-t" href="https://www.kankyo-business.jp/news/77219301-ddc2-4ba5-9000-1ed3aef9558e" rel="noopener" lang="ja">蓄電所、九州は平均13MW規模・関東は平均2.5MW　民間売買サイト公表</a>
+    <p class="nr-links"><a href="https://www.kankyo-business.jp/news/77219301-ddc2-4ba5-9000-1ed3aef9558e" rel="noopener">阅读报道 ↗</a></p></li>
+</ul>
+<p class="md-more"><a href="/en/newsroom#media">在新闻资料室查看报道所依据的发布（英文）→</a></p>
+</div></section>
+<section class="md" id="career"><div class="container md-body">
+<h2 class="md-h">经历</h2>
+<p class="md-lead">与公司介绍中的“代表简历”内容相同。</p>
+<table class="nr-t"><tbody>
+<tr><th scope="row">1988年</th><td>进入进化制药株式会社（研究员／药品质量管理、药事申报、制剂研究）</td></tr>
+<tr><th scope="row">1991年</th><td>进入西川计测株式会社（作为横河电机／惠普的代理商，经营计量仪器、分析装置、工厂控制系统的专业商社。27年间从事化学分析系统与LIMS的开发、GC/MS分析解决方案的设计）</td></tr>
+<tr><th scope="row">2010年</th><td>进入熊本县立大学研究生院博士后期课程（2013年修满学分）</td></tr>
+<tr><th scope="row">2014年</th><td>取得工学博士学位（长崎综合科学大学）</td></tr>
+<tr><th scope="row">2021年</th><td>就任东京家政大学讲师（化学）（5年）</td></tr>
+<tr><th scope="row">2021年</th><td>创立 Science X Inc.，就任代表董事（现任）。沼气系统在日本国内3处导入</td></tr>
+</tbody></table>
+<h3 class="md-s">主要研究成果</h3>
+<ul class="np-works">
+<li>博士论文（日文）：GC/MS 测定值不确定度的估算及其应用研究——长崎综合科学大学（2014年10月） <a href="https://nias.repo.nii.ac.jp/records/755" rel="noopener">在大学机构库阅读</a></li>
+          <li>论文：以 FUMI 理论估算 GC/MS 数据库中化合物的检出限与定量限，<em>Mass Spectrometry</em> 5(1), A0043（2016年） <a href="https://www.jstage.jst.go.jp/article/massspectrometry/5/1/5_A0043/_article" rel="noopener">在 J-STAGE 阅读</a></li>
+          <li>专利：JP 7038417 B2（2022年授权；公开号 JP 2021-20169 A）有机物处理设备管理装置及有机物处理设备管理方法——优化沼气生产的管理系统 <a href="https://patents.google.com/patent/JP2021020169A/en" rel="noopener">在 Google Patents 阅读</a></li>
+</ul>
+<p class="md-more"><a href="/zh-company#profile">在公司介绍中阅读完整简历 →</a></p>
+</div></section>
+<section class="md" id="ask"><div class="container md-body">
+<h2 class="md-h">采访、投稿与演讲的洽谈</h2>
+<div class="nr-ct">
+<p>关于日本电网侧储能的制度、市场与买卖的采访、投稿与演讲洽谈，请通过下面的窗口联系。</p>
+<p>MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a> / TEL: <a href="tel:+81366913484">+81 3 6691 3484</a></p>
+<p class="md-more"><a href="/zh-contact">通过联系表单发送 →</a></p>
+<p class="md-more"><a href="/en/newsroom#contact">查看新闻资料室的采访窗口（英文）→</a></p>
+<p class="md-more"><a href="/img/nakashima.png" download>可以使用本页的照片（PNG）。</a></p>
+</div>
+<p class="nr-upd">最后更新: <time datetime="2026-12-19">2026年12月19日</time></p>
+</div></section>
+<!-- ScienceX Footer — self-contained -->
+<style>
+  .scix-footer * { margin: 0; padding: 0; box-sizing: border-box; }
+  .scix-footer { background-color: #1F2A48; color: rgba(255,255,255,.85); font-family: 'Noto Sans SC','Noto Sans JP',sans-serif; font-weight: 300; font-size: 12.5px; line-height: 1.9; padding: 44px 28px 32px; width: 100%; }
+  .scix-footer-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .scix-footer-logo img { height: 48px; width: auto; display: block; opacity: .95; }
+  .scix-footer-info { text-align: center; }
+  .scix-footer-copyright { font-size: 11px; letter-spacing: .04em; color: rgba(255,255,255,.55); margin-top: 20px; }
+  .scix-footer-company { font-size: 12.5px; line-height: 2; color: rgba(255,255,255,.8); }
+  .scix-footer-company .company-name { font-weight: 500; font-size: 13.5px; color: rgba(255,255,255,.92); margin-bottom: 2px; }
+  .scix-footer-company .representative { margin-top: 4px; color: rgba(255,255,255,.6); font-size: 12px; }
+  .scix-footer-company a { color: rgba(255,255,255,.8); text-decoration: none; transition: color .2s ease; }
+  .scix-footer-company a:hover { color: #C49A3C; }
+  .scix-footer-divider { width: 60px; border: none; border-top: 1px solid rgba(255,255,255,.12); margin: 0 auto; }
+</style>
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+    <a href="https://www.scix.co.jp/zh" class="scix-footer-logo" aria-label="ScienceX 首页">
+      <img width="300" height="118" src="/img/logo-white.png" alt="ScienceX Science X Inc." loading="lazy" />
+    </a>
+    <hr class="scix-footer-divider" />
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.</div>
+        日本〒103-0016 东京都中央区日本桥小网町 8-2<br>
+        BIZMARKS 日本桥茅场町 801<br>
+        TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表董事 中岛晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>
+        <a href="/zh-knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">洞见</a>
+        <a href="/zh-qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">问答</a>
+        <a href="/zh-glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">术语表</a>
+        <a href="/zh-contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">联系我们</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄电所市场（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">出售项目（英文页面）</a>
+        <a href="/en/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市场研究（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">各地区储能电站收益（最高与平均）（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">储能相关企业与机构（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">登录（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">免费注册（英文页面）</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/zh-privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">隐私政策</a>
+      </div>
+      <div class="scix-footer-copyright">&copy; 2025–2026 Science X Inc. All Rights Reserved.</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
