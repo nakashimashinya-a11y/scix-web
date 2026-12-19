@@ -189,11 +189,6 @@
   "最初に効くのは資金の経路です（出資元に資本規制があれば、物件選定より前に設計します）。次の外為法では、電気業が指定業種のため、事前届出の公算が高くなります。2MW級は、コア業種には当たらない公算です。",
   "系統枠は申込だけが膨らみ、つながった容量はごく僅かです。枠は、押さえた事業者の側にあります。権利売りか完成渡しか・機器の出口・土地と税は、契約と設計で手当てします。"
  ],
- "column-four-labels.html": [
-  "系統用蓄電池（蓄電所）の規制は、いくつも重なります。電気事業法・地方税法・耐用年数の税務・都市計画法と農地法が、それぞれ別々のラベルを貼ります。",
-  "約2MW級は電気事業法の発電事業者に当たらず、手続きは軽く済みます。一方、現に電気を売っていれば、地方税法では電気供給業として、法人事業税の収入割がかかります。",
-  "約2MW級を市街化調整区域に立てるなら、発電事業者の除外には乗れません。第一種特定工作物として、開発許可を求めることになります。サイズ・立地・税は別々には選べません。"
- ],
  "column-grid-rules.html": [
   "系統用蓄電池の接続検討の申込みは2024年度に9,544件と、前年度の約6倍に増えました。「空押さえ」を防ぐ規制は、2026年から強まっています。",
   "2026年1月5日以降の接続検討の申込みから、事業用地の調査結果の提出が必要です。非FIT/非FIPの系統用蓄電池などは、連系承諾から2ヶ月以内に使用権原を示せなければ、連系の予約が取り消されます。",
@@ -208,26 +203,6 @@
   "ハザードマップは、水防法に基づく避難のための地図です。描かれているのは年超過確率1/1000以下の最悪像で、頻度の情報が消えています。そのため、20年の事業の可否は測れません。",
   "国が整備済みの多段階浸水想定図を、治水経済調査マニュアルと組み合わせます。すると、立地ハザードを期待損失（EAL）＝金額に翻訳できます。EALは、用地の減額交渉・対策工費・保険料・自家保有残余を、同じ通貨で比べる共通分母になります。",
   "線を引くのは、色の有無ではなく、EALの水準です。家屋倒壊等氾濫想定区域などのveto級は、定量化しても救えません。撤退です。"
- ],
- "column-investment-tax-law.html": [
-  "本税制に、業種の限定（指定事業）はありません。電気供給業・蓄電事業を除外する規定は、措置法・施行令・施行規則・産業競争力強化法・省令・告示のどの階層にもありません。",
-  "全量売電の蓄電所は、これまで中小企業経営強化税制を使えませんでした。理由は、措置法施行令27条の6第7項の指定事業に「電気業」がないことです。本税制は、その壁を持たない時限措置です。",
-  "売電専業の蓄電設備が「生産等設備」に当たるかについて、名指しした課税庁の解釈は見つかっていません。該当し得る、というところにとどまります。金額が大きい案件では、国税局への事前照会をおすすめします。"
- ],
- "column-investment-tax-practice.html": [
-  "売電用の蓄電池の耐用年数は、実務上17年です。「6年」は停電時照明用の区分のため、蓄電所には原則使えません。この17年が、投資利益率15%審査の分母になります。",
-  "賃貸借は対象外で確定し、運用委託は残ります。契約のかたちが、適用可否を分けます。",
-  "高圧2MW/8MWh級は、公表単価ベースの試算で約5.4億円です。中小枠5億円は、高圧1案件で射程に入ります。補助金をもらっても、5億円の判定は補助金を引く前の金額で見ます（経済産業省の質問集 投資計画-6）。"
- ],
- "column-investment-tax-schedule.html": [
-  "制度の骨格は、経済産業大臣の確認・取得等・事業供用・確定申告の4段です。締切は、確認が令和11年3月31日まで、取得・供用が確認日から5年以内の2つです。",
-  "申請は、様式第一と添付書類9点を管轄の経済産業局へ出します。確認書は、標準で約1か月で出ます。確認前に検収まで済ませると対象外になるリスクがあるため、引渡し・検収は確認書の後に置きます。",
-  "税制が効くのは、供用日を含む事業年度です。即時償却は期末供用でも満額で、税額控除は期首供用が効きます。決算期との位置関係を先に決め、供用目標日から逆算します。"
- ],
- "column-investment-tax.html": [
-  "大胆な投資促進税制が始まりました。2026年7月31日から、全国9つの経済産業局で投資計画の確認申請を受け付けています。",
-  "入口に立てるかは、4問（投資規模・決議の日・自社保有で自ら使うか・青色申告）で決まります。1つでも「いいえ」なら、使えないか、計画の再設計が要ります。",
-  "蓄電所では、耐用年数は6年ではなく17年です。「貸す」形は外れ、「運用を任せる」形は残ります。効くのは、支払った日ではなく、使い始めた日です。"
  ],
  "column-land-buyback.html": [
   "蓄電池用地に、一律の㎡単価の相場はありません。買取・売却価格は、連系条件・系統の容量・立地と造成・市場環境・権利の進捗段階の5つで決まります。",
@@ -328,16 +303,6 @@
   "最初に見るのは負担金の総額でも工期でもなく、申込内容・連系可否・工事の概要・負担金の内訳・工期の起算点・注意事項説明書の6か所です。",
   "接続検討回答書は連系の約束ではなく入口の紙で、系統の席は契約申込みの受付で順番が付き、連系承諾で確定します。",
   "工期は回答日でなく工事費負担金の入金日から数え、回答日の翌日から1年を過ぎると契約申込みを受け付けてもらえません。"
- ],
- "column-subsidies.html": [
-  "系統用蓄電池の補助金（SII・東京都）は「使うべきもの」ではなく、使うかどうかを判断するものです。見るのは額面の補助率でなく、縛りコストを織り込んだ実効補助率です。",
-  "縛りコストは4種類です。処分制限期間17年のオプション毀損、3年の効果報告と5年の書類保管の運用負荷、機器選定の制約、工期遅延の機会費用です。",
-  "検討会資料の補助事業案件の価格6.8万円/kWhにSII補助金1/3を当てると、約4.5万円/kWh（税等除く）になります。補助金事業以外で海外製を採用する案件では、2〜4万円/kWhの水準もみられます。"
- ],
- "column-tax.html": [
-  "「系統用蓄電池が一括償却できる」と言われているのは、大胆な投資促進税制の即時償却のことで、買った金額の全額を初年度に経費にするか、買った金額の7%の税額控除かを選べる制度です。",
-  "2026年7月31日に施行され、確認申請の受付が始まりました。ただ使うには、貸付けに当たらない契約のかたちや、買う前の経済産業大臣の確認など、5つの関門を越える必要があります。",
-  "即時償却は節税というより税の先送りで、耐用年数17年の減価償却を初年度に前倒しするだけなので、受け止める利益と売却時の課税まで見て選びます。"
  ],
  "column-trading.html": [
   "蓄電所の売り物は、用地・接続検討の回答つき権利・連系承諾済み・稼働済みの4段で、段ごとに値段の桁も確かめる書類も変わります。",
@@ -539,11 +504,6 @@
   "The first gate is the route the money travels (with capital controls in the source country, design it before choosing a property); next, under FEFTA, a grid-scale storage plant is a designated sector so prior notification is likely, though a 2MW-class asset is likely not a core sector.",
   "Connection applications surge while the capacity actually energized stays tiny and the slots sit with developers who already hold them; rights sale or completed asset, the equipment's exit bankability, land and tax have to be handled in the contract and the design."
  ],
- "en/column-four-labels.html": [
-  "Grid-scale battery storage regulation in Japan is four labels on one asset: the Electricity Business Act, the Local Tax Act, depreciation rules, and the City Planning / Agricultural Land Acts.",
-  "A ~2 MW unit is not a power-generation operator under the Electricity Business Act, yet once it sells electricity it is an electricity-supply business that pays the revenue levy.",
-  "A ~2 MW unit in an urbanization control area can't ride the permit exemption and must seek a development permit as a Category-1 designated structure; size, siting and tax can't be chosen separately."
- ],
  "en/column-grid-rules.html": [
   "Grid-scale battery connection study applications reached 9,544 in FY2024, about 6x the previous year's 1,599, and rules against speculative reservations tightened in 2026.",
   "For connection study applications from January 5, 2026 onward, land survey results are required. For non-FIT/non-FIP grid-scale storage and similar facilities, documents proving land usage rights are due within two months of connection consent, or the connection reservation is cancelled.",
@@ -558,11 +518,6 @@
   "A hazard map is a life-safety (evacuation) map under the Flood Control Act that draws the worst case at an annual exceedance probability of 1/1000 or less, so with the frequency information erased it cannot measure a 20-year business.",
   "Combining the government's multi-stage inundation maps with the Flood Control Economic Survey Manual translates a location hazard into Expected Annual Loss (EAL) in money, a common denominator that compares land-price reduction, countermeasure cost, premium and self-retained residual in the same currency.",
   "The line should be drawn not at the presence of color but at the level of the EAL, and veto-class sites such as building-collapse inundation zones cannot be saved even by quantifying them."
- ],
- "en/column-investment-tax.html": [
-  "The Bold Investment Promotion Tax Incentive has now started: the nine regional Bureaux began accepting applications for confirmation of investment plans from 31 July 2026.",
-  "Four questions (investment floor, date of the plan decision, own equipment used in your own business, blue-return status) decide whether you are at the door, and a single \"no\" means the measure is closed to you or the plan needs redesigning.",
-  "For a storage station, the useful life is 17 years rather than 6, letting equipment out drops out while handing over operation stays in, and what counts is the day you started using it, not the day you paid."
  ],
  "en/column-land-value.html": [
   "Five criteria determine a site's value: distance from the connection point, available grid capacity, land area and shape, legal restrictions and access, with distance having the greatest impact.",
@@ -628,16 +583,6 @@
   "Grid-scale battery revenue in Japan is built by revenue stacking: layering JEPX arbitrage, the balancing market and the capacity market rather than relying on one market.",
   "On JEPX, batteries charge in cheap 30-minute slots and discharge in expensive ones; in 2024 the average daily high–low spread was about 20 yen/kWh.",
   "The balancing-market cap fell to 10.00 yen from September 1, 2026, while the capacity market pays power sources for simply being there."
- ],
- "en/column-subsidies.html": [
-  "Japan's grid-scale BESS subsidies (SII and Tokyo) are not a default but a decision: judge them by the effective subsidy rate that counts the constraint costs, not by the headline rate.",
-  "The constraint costs fall into four buckets: the 17-year asset disposal restriction, 3-year outcome reporting with 5-year document retention, equipment-selection constraints, and schedule-slip cost.",
-  "A 1/3 SII grant on JPY 68,000/kWh (the study-group figure for subsidized projects) leaves about JPY 45,300/kWh excl. tax, while non-subsidized projects with overseas equipment have shown JPY 20,000–40,000/kWh."
- ],
- "en/column-tax.html": [
-  "The \"one-year write-off\" for grid-scale batteries refers to Japan's Bold Investment Promotion Tax Incentive: you choose either to expense the full purchase price in year one or to take a 7% tax credit.",
-  "The measure came into force on July 31, 2026 and applications for confirmation are open, but using it means clearing five gates, including a contract structure that is not \"leasing\" and the Minister's confirmation before you buy.",
-  "Immediate depreciation defers tax rather than cutting it: it pulls 17 years of depreciation into year one, so check who absorbs the loss and how an exit sale is taxed."
  ],
  "en/column-trading.html": [
   "What is for sale comes in four stages (land, rights with a connection study response, interconnection approval, operating plant), and the price bracket, the documents to check and the work after buying all change by stage.",
@@ -839,11 +784,6 @@
   "最先发挥作用的是资金的路径（出资方若设有资本管理，要在选定标的之前先规划）；接下来在外汇法下，电网侧储能电站属于指定行业，很可能成为事前申报的对象，就规模而言很可能不属于核心行业。",
   "并网额度方面，申请在膨胀而实际接入电网的容量极为有限，额度掌握在先行占住的企业一侧；权利转让还是完工交付、设备的出口可融资性、土地与税，则须以合同与设计加以安排。"
  ],
- "zh-column-four-labels.html": [
-  "日本电网级储能电站的监管，是《电气事业法》《地方税法》、折旧税务、《城市规划法》与《农地法》各贴一张标签叠在一起。",
-  "约2MW级不是《电气事业法》上的“发电企业”、手续较轻，但只要放电取得收入，在《地方税法》上就属于“电气供给业”，要交法人事业税的“收入划”。",
-  "约2MW级若建在市街化调整区域，无法搭上发电企业的除外通道，只能作为“第一种特定工作物”正面申请开发许可；规模·选址·税务无法各自独立地最优化。"
- ],
  "zh-column-grid-rules.html": [
   "日本电网级储能的接入系统研究申请，2024年度达9,544件，约为2023年度1,599件的6倍；排除“空占”的规则自2026年起收紧。",
   "2026年1月5日以后的接入系统研究申请，须提交事业用地的调查结果；非FIT／非FIP的电网级储能等，并网承诺后2个月内不能证明土地使用权，并网预约即被取消。",
@@ -858,11 +798,6 @@
   "灾害风险图是依据《水防法》为保护生命（避难疏散）而绘制的地图，描绘的是年超越概率1/1000以下的最坏图景，抹去了频率信息，衡量不了一项长达20年的业务。",
   "将国家已建立的多级淹没预测图与《治水经济调查手册》结合，选址灾害风险就能翻译为年期望损失（EAL）＝金额；EAL是把用地的减价谈判、对策工费、保费、自留残余放在同一货币下比较的公分母。",
   "该划线的地方不是有没有颜色，而是EAL的水平；房屋倒塌等泛滥预想区域等veto级，即便量化也救不了，应当撤退。"
- ],
- "zh-column-investment-tax.html": [
-  "大胆投资促进税制已经启动，自2026年7月31日起在全国9个经济产业局开始受理投资计划的确认申请。",
-  "能否站上入口由四个问题（投资规模、决议日期、是否自有并自用、蓝色申报）决定，只要有一个答「否」，这项制度就用不上，或者计划需要重新设计。",
-  "对储能站而言，耐用年限不是6年而是17年，「租出去」的形式会落选而「把运营托付出去」的形式还留在场内，起作用的不是付款之日而是开始使用之日。"
  ],
  "zh-column-land-value.html": [
   "决定储能用地价值的要素有5个：距并网点的距离、电网的可用容量、土地的面积与形状、法规限制、交通通达，其中距离影响最大。",
@@ -928,16 +863,6 @@
   "日本电网级储能的收益不靠单一市场，而是叠加JEPX套利、辅助服务市场、容量市场三者，即收益叠加（revenue stacking）。",
   "在JEPX，储能在低价时段充电、高价时段放电；2024年单日最高与最低价差平均约20日元/kWh。",
   "辅助服务市场的上限价格自2026年9月1日起降至10日元；容量市场则对电源“存在”本身支付对价。"
- ],
- "zh-column-subsidies.html": [
-  "日本电网级储能的补贴（SII、东京都），不是“该用”之物，而是“判断是否使用”之物；要看的不是名义补贴率，而是计入约束成本的实效补贴率。",
-  "约束成本分4类：处分限制期17年的期权价值毁损、3年效果报告与5年文件保管的运营负荷、设备选定的制约、工期延误的机会成本。",
-  "研讨会资料把补助事业项目的价格整理为6.8万日元/kWh，充用SII补贴1/3后约4.5万日元/kWh（不含税等）；在补贴事业之外采用海外制储能系统的项目中，亦可见2〜4万日元/kWh。"
- ],
- "zh-column-tax.html": [
-  "所谓电网级储能\"一年就能折完\"，指的是日本的大胆投资促进税制：第一年将取得价款全额计入费用（即时全额折旧），或选择取得价款7%的税额抵免，二选一。",
-  "该制度已于2026年7月31日施行，确认申请的受理已经开始；但要用上它，须穿过五道关卡，包括不属于\"出租\"的合同结构、购置前取得主管大臣的确认。",
-  "即时全额折旧不是减税而是税款递延：把17年的折旧提前到第一年，因此要一并考虑由谁来吸收亏损、以及退出出售时的课税。"
  ],
  "zh-column-trading.html": [
   "在售标的分用地、附接入系统研究答复的权利、已获并网承诺、已投运四个阶段，价格量级、要核对的文件和买下后的工作都随阶段而变。",

@@ -6,7 +6,7 @@ h1: Noise, Hazard and Siting Risk for Grid-Scale Battery Storage in Japan
 description: Battery storage in Japan: night-time noise, flood risk (EAL), DC-side O&M gaps, insurance and site checks before buying.
 columns: en/column-four-labels, en/column-noise, en/column-hazard-eal, en/column-om, en/column-bess-insurance, en/column-buyer-check
 published: 2026-11-22
-modified: 2026-11-23
+modified: 2026-12-19
 ---
 
 ## @tldr
@@ -21,7 +21,7 @@ For one and the same battery, four separate laws — the Electricity Business Ac
 
 The labels pull in different directions, so size, siting and tax have to be set together, as a single triangle, not one at a time. The column lays out the whole map for a ~2 MW / 8 MWh unit; the chapters below take the site-level risks one by one.
 
-more: Read more → [Grid-Scale Battery Storage in Japan: The Full Picture of Regulation, Tax & Siting](/en/column-four-labels)
+more: Read more → [Regulation, tax and siting for grid-scale battery storage plants — Four laws, four separate labels](/en/column-four-labels)
 
 ## Noise — the night-time standard is what gets missed
 

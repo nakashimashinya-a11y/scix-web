@@ -230,6 +230,10 @@ def main() -> int:
                     if isinstance(it, dict) and it.get("prev"):
                         items[k] = {"col": it["prev"][0], "prev": [it["col"]]}
                         return
+        # データに前の回が1つも無い時は、同じ頁を前の回に置く（日付が同じ＝前の回が新しくない）
+        items = d["guides"][0]["sections"][0]
+        c = items[0] if isinstance(items[0], str) else items[0]["col"]
+        items[0] = {"col": c, "prev": [c]}
     bad(swap_prev, "前の回の方が新しい")
 
     print(f"読む順のガイドの自己検査: {N[0]} 項目・NG {len(FAILS)}・古い頁 {len(STALE)}")
