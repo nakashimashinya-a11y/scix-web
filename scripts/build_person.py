@@ -82,7 +82,7 @@ T = {
              "前の月の公表データを取り直して、毎月1日に1冊にまとめています。",
              "/research"),
             ("管区ごとの売上の地図",
-             "2MW の蓄電所1基が、地域ごとに1日・1か月でいくら売り上げたかを、地図で見られます。",
+             "2MW の蓄電所1基の売上を、公表データから当社が計算し、地域ごとに1日・1か月の額を地図で見られます。",
              "/research/flash#c56map"),
         ],
         nb_open="開く →",
@@ -135,7 +135,7 @@ T = {
              "Each month's published data, collected again and put together in one issue on the 1st of the next month.",
              "/en/research"),
             ("Revenue map by area",
-             "A map of how much one 2MW battery plant took in, per day and per month, in each area.",
+             "A map of the revenue we calculate for one 2MW battery plant from published data, per day and per month, in each area.",
              "/en/research/flash#c56map"),
         ],
         nb_open="Open →",
@@ -188,7 +188,7 @@ T = {
              "重新收集上个月的公开数据，于每月1日汇编成一期。",
              "/en/research"),
             ("各地区营收地图（英文）",
-             "用地图查看一座 2MW 储能电站在各地区每天、每月的营收。",
+             "本公司根据公开数据计算一座 2MW 储能电站的营收，用地图查看各地区每天、每月的金额。",
              "/en/research/flash#c56map"),
         ],
         nb_open="打开 →",
@@ -219,7 +219,7 @@ CSS = """
 .np-hero .np-photo{flex:0 0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#fff;box-shadow:0 6px 18px rgba(31,42,72,.16);border:3px solid #fff}
 .np-hero h1{margin:4px 0 2px!important;font-size:clamp(1.7rem,3.6vw,2.5rem)!important}
 .np-hero .np-yomi{font-size:.9rem;margin:0}
-.np-hero .np-lead{font-size:1rem;line-height:1.8;max-width:640px;margin:0}
+.np-hero .np-lead{font-size:1rem;line-height:1.8;max-width:880px;margin:0}
 .np-hero .np-org{font-size:.86rem;margin:2px 0 0}
 .np-hero .np-org a{margin-left:10px}
 .np-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;max-width:1040px}
