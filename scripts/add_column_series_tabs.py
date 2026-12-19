@@ -192,6 +192,11 @@ SERIES = [
         ("bess-tax-basics-markets", "pulse", "市場のお金", "Markets", "市场收入"),
         ("bess-tax-basics-subsidy", "gov", "補助金", "Subsidy", "补贴"),
     ]),
+    ("COLUMN 10", [
+        ("noise", "home", "全体", "Overview", "总览"),
+        ("noise-distance", "pulse", "距離と壁", "Distance", "距离与墙"),
+        ("noise-local", "pin", "市と近所", "Neighbours", "市与邻居"),
+    ]),
 ]
 
 LANGS = {

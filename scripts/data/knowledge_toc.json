@@ -503,6 +503,24 @@
           }
         },
         {
+          "slug": "noise-distance",
+          "of": "noise",
+          "t": {
+            "ja": "音は何mで下がるか、壁は効くか",
+            "en": "How far noise drops, and what a wall does",
+            "zh": "噪声离多远会下降，墙有没有用"
+          }
+        },
+        {
+          "slug": "noise-local",
+          "of": "noise",
+          "t": {
+            "ja": "自治体と近所へ、どこまで説明するか",
+            "en": "How far to explain: the city and neighbours",
+            "zh": "向政府和邻居说明到多远"
+          }
+        },
+        {
           "slug": "hazard-eal",
           "main": true,
           "num": "36",
