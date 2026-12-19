@@ -4,20 +4,10 @@
   "同じ5%でも、総売上にかけるグロスか、充電コストなどを引いた市場利益にかけるネットかで、手数料の実額は倍近く変わります。",
   "率の差より効くのは、運用の腕です。英国では、同じ市場の蓄電池どうしで年30%以上の収益差が出ています。契約の前に、運用実績の開示を求めてください。"
  ],
- "column-area-data.html": [
-  "EPRX（電力需給調整力取引所）が公開する取引実績データを、9エリア×5商品に分けて分析しました。",
-  "2026年4〜6月（速報値）の一次調整力のオフライン枠は、全国不足率67.9%・蓄電池の落札シェア98.9%でした。平均落札単価は約12円/ΔkW・30分です。一次調整力全体（約5円）の2倍超、オフライン枠を除く分（約3円）の約4倍にあたります。",
-  "一次調整力（全体）の不足率はエリアで大きく違い、新制度下では東北60.9%・東京46.2%・北陸34.7%の順です。"
- ],
  "column-auction.html": [
   "メインオークションは、既存電源の維持管理費を毎年もらう1年契約です。LDAは、新設電源の建設費＋固定費を20年もらう、新設限定の制度です。考え方が根本から違います。",
   "既設の蓄電池と3万kW未満の案件は、メインオークション一択です。新設の3万kW以上で、プロジェクトファイナンスが要るなら、LDAを優先します。",
   "どちらが有利かは、一律には決まりません。事業のフェーズ・規模・リスク許容度で、答えが変わります。どちらでも、収益にいちばん効くのは立地です。"
- ],
- "column-balancing-market.html": [
-  "需給調整市場とは、需要と供給のずれを埋める調整力を一般送配電事業者が買う市場で、運営はEPRXです。",
-  "商品は、一次調整力から三次調整力②までの5つです。一次〜三次①の4商品は「複合商品」として、1つの入札で同時にエントリーできます。",
-  "一次調整力は応動が10秒以内で、蓄電池が最も得意とする商品です。10MW未満の蓄電池は、オフライン（専用線なし）でも参加できます。"
  ],
  "column-balancing-saturation-floor.html": [
   "上限が下がる前に、応札が増えた管区では、応札が価格を決め始めました。九州は上限15円のまま、8月に4.9円になりました。",
@@ -179,20 +169,10 @@
   "電力会社の線とつなぐ条件も、安全も、工期も、この半分で決まります。待機中の損失、点検で止める時間、入れ替えの手間もここで決まり、20年の収益が動きます。",
   "7本で、役目・しくみ・置き方・法律・手配・これからを書きます。どの本も、施工会社にそのまま聞ける問いで終わります。"
  ],
- "column-day-ahead.html": [
-  "需給調整市場の前日取引化とは、2026年3月13日の取引分から、一次〜三次①が「週間商品」から「前日取引」へ移った制度変更です。",
-  "前日14時に翌日分を入札し、取引単位は3時間ブロックから30分コマになりました。JEPXのスポット市場の1日48コマと、同じ時間粒度で並びます。",
-  "同じ2026年3月13日の取引分から、一次・二次①・複合商品の上限価格は19.51円から15円に下がりました。2026年9月1日実需給分からは10円です。収益を分けるのは、毎日の配分の判断がうまいかどうかです。"
- ],
  "column-development.html": [
   "蓄電所の開発は、適地スクリーニング・用地確保と行政確認・系統接続検討と契約・設計調達（EPC）・建設と系統連系の5フェーズで進みます。",
   "フェーズ2と3は、並行することが多くあります。全工程は最短2年・通常3〜5年です。太陽光と違い、双方向の空き容量と騒音対策が要ります。",
   "接続検討回答済み・土地確保済みの案件を取得すれば、フェーズ4（設計・調達）から始め、開発期間を1〜3年短くできます。"
- ],
- "column-eprx.html": [
-  "EPRX（イーピーアールエックス）とは、需給調整市場の取引所である一般社団法人電力需給調整力取引所のことです。",
-  "JEPXが電力量（kWh）を売買するのに対し、EPRXでは出力を上下できる状態で待つ調整力（ΔkW）を取引します。",
-  "蓄電池が参加するには取引会員登録と発電販売契約が要り、10MW以上は一次調整力でオンライン接続が必須です。"
  ],
  "column-equipment.html": [
   "接続検討回答書に書かれた蓄電池やPCSは検討の前提条件で、指定ではありません。権利を取得した後、別のメーカーの蓄電池やPCSを採用することは制度上可能です。",
@@ -379,20 +359,10 @@
   "The same 5% can nearly double in yen depending on whether it is charged on gross revenue or on net market profit after charging costs and penalties.",
   "Operational skill matters more than the rate: UK batteries in the same market differed by 30% or more in revenue, so ask for a 12-month track record."
  ],
- "en/column-area-data.html": [
-  "We analyzed the trading results published by EPRX (Electric Power Reserve Exchange) by 9 power areas and all 5 products of Japan's balancing market.",
-  "In April–June 2026 (preliminary values), the offline category of Primary Reserve had a national shortage rate of 67.9% and a 98.9% battery award share; its average awarded price was about 12 yen/delta-kW per 30 min, over twice Primary Reserve (whole) (about 5 yen) and about four times Primary Reserve excluding the offline category (about 3 yen).",
-  "Shortage rates differ widely by area: for Primary Reserve (whole) under the new regime, Tohoku is highest at 60.9%, followed by Tokyo 46.2% and Hokuriku 34.7%."
- ],
  "en/column-auction.html": [
   "The Main Auction pays annual maintenance costs for existing sources on a 1-year contract, while the LDA pays construction plus fixed costs over 20 years for new sources only, so their design philosophies differ fundamentally.",
   "Existing batteries and projects under 30MW can only use the Main Auction; new batteries of 30MW or more that need project finance should prioritize the LDA.",
   "It is not a question of which is more advantageous: the best choice depends on business phase, scale and risk tolerance, and in either case location is the biggest variable in profitability."
- ],
- "en/column-balancing-market.html": [
-  "Japan's balancing market is where general transmission and distribution companies buy the balancing capacity that fills the gap between demand and supply; EPRX runs it.",
-  "It has five products, from Primary Reserve to Tertiary Reserve 2, and the four from Primary to Tertiary 1 can be entered with one Composite bid.",
-  "Primary Reserve must respond within 10 seconds and suits batteries best; batteries under 10 MW can also join Offline, without a dedicated line."
  ],
  "en/column-balancing-saturation-floor.html": [
   "Before the cap came down, bids began to set the price in the areas where bidding grew, and Kyushu came in at ¥4.9 in August with the cap still at ¥15.",
@@ -554,20 +524,10 @@
   "The conditions for connecting to the grid company's lines, safety and the construction schedule are all decided in this half. Standby losses, the time the plant is stopped for inspections and the work of replacing equipment are decided here too, and they move 20 years of earnings.",
   "Across seven parts, we cover roles, how things work, placement, laws, procurement and what comes next. Every part ends with questions you can put to your contractor as they are."
  ],
- "en/column-day-ahead.html": [
-  "The shift to day-ahead trading is the rule change under which Primary through Tertiary Reserve 1 moved from weekly products to day-ahead trading from transactions on March 13, 2026.",
-  "The next day is now bid at 14:00 the day before, in 30-minute slots instead of 3-hour blocks, so the balancing market sits beside JEPX's 48 daily slots at the same time granularity.",
-  "From the same March 13, 2026 transactions the price cap for Primary, Secondary 1 and the combined product fell from ¥19.51 to ¥15 (¥10 from delivery on September 1, 2026), and daily allocation decisions now separate revenue."
- ],
  "en/column-development.html": [
   "Battery storage development runs in five phases: site screening; land, residents and permits; grid connection study and contract; design and procurement (EPC); construction and interconnection.",
   "Phases 2 and 3 are often run in parallel, and the whole process takes at least 2 years, typically 3-5; unlike solar, batteries need bidirectional grid capacity and noise measures.",
   "Acquiring a project with a connection study response and secured land lets you start from Phase 4 and shortens development by 1-3 years."
- ],
- "en/column-eprx.html": [
-  "EPRX, the Electric Power Reserve Exchange, is the general incorporated association that operates Japan's Balancing Market, separate from JEPX.",
-  "JEPX trades electrical energy (kWh); EPRX trades balancing capacity (delta-kW), where sellers are paid for standing by, ready to raise or lower output.",
-  "To bid, a battery needs EPRX trading membership and a generation sales contract; at 10 MW or more, Primary Reserve requires an Online connection."
  ],
  "en/column-equipment.html": [
   "The battery and PCS named in a connection study response are preconditions of the study, not a specification: in most cases you can adopt another manufacturer's equipment after acquiring the rights.",
@@ -704,20 +664,10 @@
   "同样的\"5%\"，按扣除前的总营收（毛额）还是按扣除充电成本等之后的市场利润（净额）计算，费用实额会相差近一倍。",
   "比费率更要紧的是运营力：英国同一市场的储能之间年收益差逾30%，签约前应要求披露过去12个月的运行记录。"
  ],
- "zh-column-area-data.html": [
-  "本文将 EPRX（电力供需调整力交易所）公开的交易数据，按9电力分区、全5商品加以分析，对象是日本辅助服务市场（需給調整市場）。",
-  "2026年4〜6月（速报值），一次调频中离线类别的全国不足率为67.9%、储能中标份额98.9%，平均中标单价约12日元/ΔkW·30分，为一次调频整体（约5日元）的2倍余、一次调频中除离线类别以外的部分（约3日元）的约4倍。",
-  "一次调频（整体）的不足率分区差异很大：新制度下东北60.9%最高，东京46.2%、北陆34.7%居次。"
- ],
  "zh-column-auction.html": [
   "主拍卖为既有电源逐年支付维持管理费、合同1年；LDA为新建电源支付建设费＋固定费、为期20年且仅限新建，两者设计思想根本不同。",
   "既有储能与不足3万kW的案件只能选主拍卖；新建的3万kW以上、需要项目融资的案件优先LDA。",
   "并非“哪个更划算”，而是因事业的阶段、规模、风险承受度而异；无论参加哪一个，选址都是收益性的最大变数。"
- ],
- "zh-column-balancing-market.html": [
-  "辅助服务市场（日文：需給調整市場），是一般输配电企业购买调整力、以填补供需落差的市场，由 EPRX 运营。",
-  "共有一次调频至三次备用② 五项商品，一次〜三次① 四项可作为“复合商品”以一次投标同时报名。",
-  "一次调频要求 10 秒以内反应，储能适性最高；不足 10MW 的储能也可通过离线（无需专线）参与。"
  ],
  "zh-column-balancing-saturation-floor.html": [
   "在上限下调之前，投标增加的分区就已由投标决定价格，九州在上限仍为15日元的情况下8月为4.9日元。",
@@ -879,20 +829,10 @@
   "与电网公司线路连接的条件、安全、工期，都由这一半决定。待机时的损耗、检查时停机的时间、更换的工作量，也由这里决定，并左右20年的收益。",
   "本系列用7篇，依次写作用・构造・安放方式・法律・采购・未来。每一篇都以可以直接拿去问施工单位的问题收尾。"
  ],
- "zh-column-day-ahead.html": [
-  "辅助服务市场的日前交易化，是指自2026年3月13日的交易起，一次～三次①由“周度商品”转为“日前交易”的制度变更。",
-  "前一日14时为次日投标，交易单位由3小时区块变为30分钟时段，与JEPX现货市场一天48个时段的时间粒度并列。",
-  "同样自2026年3月13日的交易起，一次、二次①、复合产品的上限价格由19.51日元降到15日元（2026年9月1日交割起为10日元），收益的高低取决于每天的分配判断。"
- ],
  "zh-column-development.html": [
   "储能电站的开发分为选址初筛、用地与行政确认、并网接入系统研究与签约、设计采购（EPC选定）、施工与并网五个阶段。",
   "阶段2与阶段3多并行推进，全流程最短2年、通常约需3〜5年；与光伏不同，储能需要双向的电网余量与噪声对策。",
   "取得已完成接入系统研究答复、已确保用地的项目，可从阶段4启动，将开发周期缩短1〜3年。"
- ],
- "zh-column-eprx.html": [
-  "EPRX 即一般社团法人 电力供需调整力交易所，是运营日本辅助服务市场（需給調整市場）的交易所，与 JEPX 是不同的法人。",
-  "JEPX 买卖电量（kWh）；EPRX 交易调整力（ΔkW），即对“可上下调整出力的待命状态”支付的对价。",
-  "储能参与须登记为交易会员并签订发电销售合同；10MW 以上的储能在一次调频须采用在线（专线）连接。"
  ],
  "zh-column-equipment.html": [
   "接入系统研究答复书所载的储能电池和PCS是研究时的前提条件，而非指定；多数情形下，取得权利后可以改用其他厂商的设备。",

@@ -82,13 +82,13 @@ body{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;color:var(--text);line
 .header-inner{max-width:720px;margin:0 auto}
 .header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
 .header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
-.header-num{font-family:'Noto Sans SC',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
-.header-date{font-family:'Noto Sans SC',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
-.article-header h1{font-family:'Noto Sans SC',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.header-num{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
 .article-header h1 em{font-style:normal;color:var(--accent-light)}
 .header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
 .article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
-h2{font-family:'Noto Sans SC',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h2{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
 h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
 p{margin-bottom:20px}
 .highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
@@ -104,7 +104,7 @@ p{margin-bottom:20px}
 .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
 .back-link:hover{opacity:.7}
 .cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
-.cta-section h3{color:#fff;font-family:'Noto Sans SC',sans-serif;margin:0 0 12px}
+.cta-section h3{color:#fff;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;margin:0 0 12px}
 .cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
 .cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
 .cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
@@ -178,23 +178,129 @@ p{margin-bottom:20px}
 .tl-fwd{background:var(--accent)}
 .tl-rev{background:var(--navy-light)}
 .tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
-.scix-footer *{margin:0;padding:0;box-sizing:border-box}
-.scix-footer{background-color:#1F2A48;color:rgba(255,255,255,0.85);font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:300;font-size:12.5px;line-height:1.9;padding:44px 28px 32px;width:100%}
-.scix-footer-inner{display:flex;flex-direction:column;align-items:center;gap:28px}
-.scix-footer-logo img{height:48px;width:auto;display:block;opacity:0.95}
-.scix-footer-info{text-align:center}
-.scix-footer-copyright{font-size:11px;letter-spacing:0.04em;color:rgba(255,255,255,0.55);margin-top:20px}
-.scix-footer-company{font-size:12.5px;line-height:2;color:rgba(255,255,255,0.8)}
-.scix-footer-company .company-name{font-weight:500;font-size:13.5px;color:rgba(255,255,255,0.92);margin-bottom:2px}
-.scix-footer-company .representative{margin-top:4px;color:rgba(255,255,255,0.6);font-size:12px}
-.scix-footer-company a{color:rgba(255,255,255,0.8);text-decoration:none}
-.scix-footer-divider{width:60px;border:none;border-top:1px solid rgba(255,255,255,0.12);margin:0 auto}
 .author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
 .author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
 .author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans SC','Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
 </style>
-<title>辅助服务市场的分区单价与成交结果 — 9电力×5商品的数据分析｜ScienceX</title>
-<meta name="description" content="以9电力分区×5商品分析EPRX的单价与交易数据。新制度迁移后（2026年4〜6月）一次调频中离线类别（内数）的不足率67.9%与储能份额98.9%、商品×分区的不足率热力图、广域融通的利用状况、夏冬高峰日的快照与容量市场的分区单价差，梳理储能事业选址判断所需的数据。">
+<title>辅助服务市场的交易实绩 ― 9个分区的价格（2026年11月与12月）｜ScienceX</title>
+<meta name="description" content="本公司根据电力供需调整力交易所（EPRX）公布的交易结果，统计了各分区（各输配电公司负责的地区，全国共9个）的价格。主要使用2026年11月的速报值，全国每月的数值使用交易所确定的值。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/zh-column-area-data">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-area-data">
@@ -202,43 +308,55 @@ p{margin-bottom:20px}
 <link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-area-data">
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-area-data">
 <meta property="og:type" content="article">
-<meta property="og:title" content="辅助服务市场的分区单价与成交结果 — 9电力×5商品的数据分析｜ScienceX">
-<meta property="og:description" content="以9电力分区×5商品分析EPRX的单价与交易数据。新制度迁移后（2026年4〜6月）一次调频中离线类别（内数）的不足率67.9%与储能份额98.9%、商品×分区的不足率热力图、广域融通的利用状况、夏冬高峰日的快照与容量市场的分区单价差，梳理储能事业选址判断所需的数据。">
+<meta property="og:title" content="辅助服务市场的交易实绩 ― 9个分区的价格（2026年11月与12月）｜ScienceX">
+<meta property="og:description" content="本公司根据电力供需调整力交易所（EPRX）公布的交易结果，统计了各分区（各输配电公司负责的地区，全国共9个）的价格。主要使用2026年11月的速报值，全国每月的数值使用交易所确定的值。">
 <meta property="og:url" content="https://www.scix.co.jp/zh-column-area-data">
-<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-zh.png">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="辅助服务市场的分区单价与成交结果 — 9电力×5商品的数据分析｜ScienceX">
-<meta name="twitter:description" content="以9电力分区×5商品分析EPRX的单价与交易数据。梳理储能事业选址判断所需的数据。">
-<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m-zh.png">
+<meta name="twitter:title" content="辅助服务市场的交易实绩 ― 9个分区的价格（2026年11月与12月）｜ScienceX">
+<meta name="twitter:description" content="本公司根据电力供需调整力交易所（EPRX）公布的交易结果，统计了各分区（各输配电公司负责的地区，全国共9个）的价格。主要使用2026年11月的速报值，全国每月的数值使用交易所确定的值。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-04-10">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "辅助服务市场的分区单价与成交结果 — 9电力×5商品的数据分析｜ScienceX",
-  "description": "以9电力分区×5商品分析EPRX的单价与交易数据。新制度迁移后（2026年4〜6月）一次调频中离线类别（内数）的不足率67.9%与储能份额98.9%、商品×分区的不足率热力图、广域融通的利用状况、夏冬高峰日的快照与容量市场的分区单价差，梳理储能事业选址判断所需的数据。",
+  "headline": "辅助服务市场的交易实绩 ― 9个分区的价格（2026年11月与12月）｜ScienceX",
+  "description": "本公司根据电力供需调整力交易所（EPRX）公布的交易结果，统计了各分区（各输配电公司负责的地区，全国共9个）的价格。主要使用2026年11月的速报值，全国每月的数值使用交易所确定的值。",
   "author": {
     "@type": "Person",
     "@id": "https://www.scix.co.jp/company#shinya-nakashima",
     "name": "中岛晋也",
     "url": "https://www.scix.co.jp/zh-company"
   },
-  "publisher": {"@type": "Organization","@id": "https://www.scix.co.jp/#organization","name": "ScienceX","logo": {"@type": "ImageObject","url": "https://www.scix.co.jp/img/logo-navy.png"}},
-  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
   "image": {
     "@type": "ImageObject",
-    "url": "https://www.scix.co.jp/img/ogp-m-zh.png",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
     "width": 1200,
     "height": 630
   },
   "datePublished": "2026-04-10",
-  "dateModified": "2026-12-13",
-  "mainEntityOfPage": "https://www.scix.co.jp/zh-column-area-data"
+  "dateModified": "2026-12-19",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://www.scix.co.jp/zh-column-area-data",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 15",
+    "url": "https://www.scix.co.jp/zh-column-balancing-market"
+  }
 }
 </script>
-<meta property="article:published_time" content="2026-04-10">
-<meta property="article:modified_time" content="2026-12-02">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -265,40 +383,8 @@ p{margin-bottom:20px}
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "辅助服务市场的分区成交结果 — 9电力×5商品的数据分析",
+      "name": "辅助服务市场的交易实绩 ― 9个分区的价格（2026年11月与12月）",
       "item": "https://www.scix.co.jp/zh-column-area-data"
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "日本辅助服务市场（需給調整市場）的交易数据在哪里看？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "由电力供需调整力交易所（EPRX）作为交易数据公开。本文使用其中的 TSO别（各分区输配电企业实际采购量）数据，2026年4〜6月为速报值，2025年度为确报值。因存在跨分区采购调整力的广域融通，“电源属地别”与“TSO别”的数值不同。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "辅助服务市场的成交单价是多少？上限价格是多少？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "2026年4〜6月的平均中标单价，一次调频中的离线类别约12日元/ΔkW·30分，一次调频整体约5日元（离线类别以外的部分约3日元）。上限价自2026年3月14日实际供需日起由19.51日元降至15日元；自2026年9月1日实际供需日起，一次调频（含一次离线）、二次调频①、复合产品的上限价为10日元，二次调频②、三次备用①仍为7.21日元（已对照 EPRX 2026年7月30日公布的上限价表确认）。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "哪些储能可以参与一次调频的离线类别？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "依 EPRX 交易规程，可参与离线类别的储能限定为设备容量1MW以上不足10MW（电压等级为特别高压或高压），或聚合不足1MW储能的情形。10MW以上的储能无法参与离线类别，参与一次调频必须在线接入。这一区分，并非企业可自由选择。"
-      }
     }
   ]
 }
@@ -307,319 +393,74 @@ p{margin-bottom:20px}
 </head>
 <body>
 <script src="/header.js"></script>
-<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-balancing-market" style="color:#555555;text-decoration:none">EPRX与日本辅助服务市场指南</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">辅助服务市场（需給調整市場）的分区成交结果 — 9电力×5商品的数据分析</span></nav>
-
-<div class="article-header">
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 15 各页"><button type="button" class="sxgo" data-d="l" aria-label="向左" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/zh-column-balancing-market" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">总览</span></a></li><li><a class="sxa" target="_top" href="/zh-column-balancing-market-primary" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="sxt">一次调频</span></a></li><li><a class="sxa" target="_top" href="/zh-column-eprx" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg></span><span class="sxt">交易所</span></a></li><li><a class="sxa" target="_top" href="/zh-column-day-ahead" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sxt">日前交易</span></a></li><li><a class="sxa" target="_top" href="/zh-column-area-data" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxt">各区价格</span></a></li><li><a class="sxa" target="_top" href="/zh-column-balancing-market-future" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxt">今后</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="向右" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge#kn-cat-balancing" style="color:#555555;text-decoration:none">辅助服务市场</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-balancing-market" style="color:#555555;text-decoration:none">EPRX与日本辅助服务市场指南</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">辅助服务市场的交易实绩 ― 9个分区的价格（2026年11月与12月）</span></nav>
+<div class="article-header c57head">
   <div class="header-inner">
     <div class="header-meta">
       <span class="header-num">COLUMN 16</span>
-      <span class="header-tag">市场数据</span>
-      <time class="header-date" datetime="2026-08-14">2026.04.10（2026.08.14 更新）</time>
+      <span class="header-tag">辅助服务市场的机制</span>
+      <time class="header-date" datetime="2026-04-10">发布 2026.04.10</time><span class="header-upd">｜ 更新 <time datetime="2026-12-19">2026.12.19</time></span>
     </div>
-    <h1>辅助服务市场的分区成交结果<br>— 从<em>9电力分区、5商品</em>的数据看储能的事业环境</h1>
-    <p class="header-desc">将EPRX（电力供需调整力交易所）公开的交易数据，按9电力分区、全5商品分析。以前一日交易化（前日取引化，2026年3月）后首个完整季度（2026年4〜6月）为主轴，连同储能占中标量98.9%的一次调频离线类别实态、容量市场的分区单价，梳理储能事业选址所需的数据。</p>
-<p style="font-size:.9em;color:#555555">主轴数据为2026年4〜6月（速报值），按季度更新。制度本身见<a href="/zh-column-balancing-market" style="color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C">辅助服务市场是什么</a>，交易所一侧的说明见<a href="/zh-column-eprx" style="color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C">EPRX是什么</a>。</p>
+    <h1>辅助服务市场的交易实绩 <br><span class="c57sub">― 9个分区的价格（2026年11月与12月）</span></h1>
   </div>
 </div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">答案</span>11月的平均价格，9个分区・3种商品都低于6日元</h2>
+<figure class="c57fig c57big c57-fig cbal-f16-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">图1</span>　9个分区11月的平均价格</figcaption><style>figure.cbal-f16-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cbal-f16-1 svg.c57-svg{display:block;width:100%;height:auto}figure.cbal-f16-1 .c57n{display:none}@media(max-width:900px){figure.cbal-f16-1 .c57w{display:none}figure.cbal-f16-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cbal-f16-1 .c57n{max-width:none}}</style>
 
-<div class="article-body">
-<!-- scix-summary:begin -->
-<div class="sum3" data-scix-summary><div class="s3-t">三句话说清</div><ol><li>本文将 EPRX（电力供需调整力交易所）公开的交易数据，按9电力分区、全5商品加以分析，对象是日本辅助服务市场（需給調整市場）。</li><li>2026年4〜6月（速报值），一次调频中离线类别的全国不足率为67.9%、储能中标份额98.9%，平均中标单价约12日元/ΔkW·30分，为一次调频整体（约5日元）的2倍余、一次调频中除离线类别以外的部分（约3日元）的约4倍。</li><li>一次调频（整体）的不足率分区差异很大：新制度下东北60.9%最高，东京46.2%、北陆34.7%居次。</li></ol></div>
-<!-- scix-summary:end -->
-<!-- scix-update:begin -->
-<aside class="scix-update" data-scix-update><div class="su-t">2026年11月补记</div><p>自2026年9月1日实际供需日起，一次调频（含一次离线）、二次调频①、复合产品的上限价已为10.00日元/ΔkW·30分（二次调频②、三次备用①仍为7.21日元）。容量市场方面，2029年度的主拍卖成交结果已于2026年1月20日公布，分区价格为北海道14,972日元/kW，东北·东京15,111日元/kW，中部·北陆·关西·中国·四国12,388日元/kW，九州15,112日元/kW。正文的数字是辅助服务市场2026年4〜6月、容量市场2028年度时的数据。</p><p class="su-src">出处：<a href="https://www.eprx.or.jp/information/post.php" target="_blank" rel="noopener">電力需給調整力取引所「需給調整市場のΔkW上限価格について」（2026年07月30日）</a>／<a href="https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf" target="_blank" rel="noopener">電力広域的運営推進機関「容量市場メインオークション約定結果（対象実需給年度：2029年度）」（2026年1月20日）</a></p></aside>
-<!-- scix-update:end -->
-<!-- scix-newer:begin -->
-<aside class="scix-newer" data-scix-newer data-placement="col-newer" data-nosnippet><div class="sn-t">本文的数字以2026年4〜6月为主。之后的变化与原因，请看下面两篇</div><a class="sn-a" target="_top" href="/zh-column-balancing-stats-areas" data-cta="col-newer">COLUMN 54-7　日本辅助服务市场的价格，为什么各分区不同 — 北陆高、四国低的原因 <span class="sn-n">2026年11月30日</span> →</a><a class="sn-a" target="_top" href="/en/research/flash" data-cta="col-newer">市场笔记：每日展望（英文页面）— 按商品、按分区的明日及1〜4周后的中标价格展望与成交结果 <span class="sn-n">每天更新</span> →</a></aside>
-<!-- scix-newer:end -->
-
-<a target="_top" href="https://www.scix.co.jp/zh-knowledge" class="back-link">← 返回洞见列表</a>
-
-<h2>分析前提</h2>
-
-<p>本文数据基于电力供需调整力交易所（EPRX）公开的交易数据。作为主轴的，是在前一日交易化、上限价下调（自2026年3月14日实际供需日起）之后，首个完整凑齐的季度＝<strong>2026年4〜6月（速报值）</strong>。因制度迁移前后市场结构不连续变化，旧制度下的2025年度（2025年4月〜2026年3月）仅作对比并列，二者不作平均。不足率以"（招标量 − 中标量）÷ 招标量 × 100"计算。不足率越高，意味着该商品、分区中调整力的供给越不足。</p>
-
-<p>辅助服务市场交易的商品有6个：一次调频、二次调频①、二次调频②、三次备用①、三次备用②（即日本的一次、二次、三次調整力），以及复合产品（複合商品）。一次调频之中，有无需专线连接也能参与的“离线类别”（一次调频的招标量、中标量含这一类别的部分）。储能主要参与的是一次调频（含离线类别）与复合这2个商品，本文以此为中心分析。</p>
-
-<p>另，辅助服务市场存在广域融通（広域融通，跨分区采购调整力），故"电源属地别"与"TSO别"数值不同。本文使用TSO别（各分区输配电企业〔送配電事業者〕实际采购量）的数据。</p>
-
-<div class="source">出处: 一般社团法人 电力供需调整力交易所 交易数据（2026年4〜6月为速报值，2025年度为确报值）<br>
-<a href="https://www.eprx.or.jp/information/results.php" target="_blank">https://www.eprx.or.jp/information/results.php</a></div>
-
-<div class="highlight-box">
-<strong>"离线类别的不足率68%"≠ 停电风险。</strong>本文的不足率，仅指辅助服务市场中未能采购到的比例。输配电企业（TSO）通过与火电、抽水蓄能电站签订的协议合同，或对自有电源直接下达指令，来确保市场上未能采购到的调整力，实际电网运行并未受到影响。调整力的相当部分仍由此类传统双边合同承担，向市场采购仍在推进途中。不足率越高，意味着向市场采购迁移的余地越大——即对新进入的储能而言成交余地越大。
+<div class="c57w"><svg viewBox="0 0 1000 665" role="img" aria-label="9个分区2026年11月的平均价格（日元/kW·30分钟）。一次调频：北海道4.07、东北2.96、东京2.05、中部2.57、北陆2.94、关西3.11、中国2.36、四国1.13、九州4.43。离线类别：5.48、1.97、1.19、1.96、3.36、5.96、4.38、4.60、2.08。复合商品：3.08、3.27、2.10、2.18、2.42、2.01、1.96、0.91、3.57。上限都是10日元。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="cbal-f16-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cbal-f16-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cbal-f16-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cbal-f16-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cbal-f16-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cbal-f16-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cbal-f16-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cbal-f16-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cbal-f16-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cbal-f16-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cbal-f16-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cbal-f16-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cbal-f16-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cbal-f16-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cbal-f16-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cbal-f16-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cbal-f16-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cbal-f16-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cbal-f16-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="24" y="14" width="14" height="14" rx="3" fill="#257de0"/><text x="44" y="26" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="700">一次调频</text><rect x="132" y="14" width="14" height="14" rx="3" fill="#1E3A8A"/><text x="152" y="26" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="700">离线类别</text><rect x="240" y="14" width="14" height="14" rx="3" fill="#00b894"/><text x="260" y="26" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="700">复合商品</text><text x="976" y="26" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="500">日元/kW·30分钟</text><rect x="20" y="50" width="310" height="190" rx="10" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/><text x="34" y="76" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">北海道</text><line x1="64" y1="224" x2="316" y2="224" stroke="#9AA3B2" stroke-width="1" stroke-linecap="round"/><text x="58" y="229" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">0</text><line x1="64" y1="161" x2="316" y2="161" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="58" y="166" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">5</text><line x1="64" y1="98" x2="316" y2="98" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/><text x="316" y="92" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="600">上限 10日元</text><text x="58" y="103" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">10</text><rect x="93" y="172.7" width="50" height="51.3" rx="3" fill="#257de0"/><text x="118" y="166.7" font-size="15" fill="#257de0" text-anchor="middle" font-weight="800">4.07</text><rect x="165" y="155" width="50" height="69" rx="3" fill="#1E3A8A"/><text x="190" y="149" font-size="15" fill="#1E3A8A" text-anchor="middle" font-weight="800">5.48</text><rect x="237" y="185.2" width="50" height="38.8" rx="3" fill="#00b894"/><text x="262" y="179.2" font-size="15" fill="#00785F" text-anchor="middle" font-weight="800">3.08</text><rect x="345" y="50" width="310" height="190" rx="10" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/><text x="359" y="76" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">东北</text><line x1="389" y1="224" x2="641" y2="224" stroke="#9AA3B2" stroke-width="1" stroke-linecap="round"/><text x="383" y="229" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">0</text><line x1="389" y1="161" x2="641" y2="161" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="383" y="166" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">5</text><line x1="389" y1="98" x2="641" y2="98" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/><text x="641" y="92" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="600">上限 10日元</text><text x="383" y="103" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">10</text><rect x="418" y="186.7" width="50" height="37.3" rx="3" fill="#257de0"/><text x="443" y="180.7" font-size="15" fill="#257de0" text-anchor="middle" font-weight="800">2.96</text><rect x="490" y="199.2" width="50" height="24.8" rx="3" fill="#1E3A8A"/><text x="515" y="193.2" font-size="15" fill="#1E3A8A" text-anchor="middle" font-weight="800">1.97</text><rect x="562" y="182.8" width="50" height="41.2" rx="3" fill="#00b894"/><text x="587" y="176.8" font-size="15" fill="#00785F" text-anchor="middle" font-weight="800">3.27</text><rect x="670" y="50" width="310" height="190" rx="10" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/><text x="684" y="76" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">东京</text><line x1="714" y1="224" x2="966" y2="224" stroke="#9AA3B2" stroke-width="1" stroke-linecap="round"/><text x="708" y="229" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">0</text><line x1="714" y1="161" x2="966" y2="161" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="708" y="166" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">5</text><line x1="714" y1="98" x2="966" y2="98" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/><text x="966" y="92" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="600">上限 10日元</text><text x="708" y="103" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">10</text><rect x="743" y="198.2" width="50" height="25.8" rx="3" fill="#257de0"/><text x="768" y="192.2" font-size="15" fill="#257de0" text-anchor="middle" font-weight="800">2.05</text><rect x="815" y="209" width="50" height="15" rx="3" fill="#1E3A8A"/><text x="840" y="203" font-size="15" fill="#1E3A8A" text-anchor="middle" font-weight="800">1.19</text><rect x="887" y="197.5" width="50" height="26.5" rx="3" fill="#00b894"/><text x="912" y="191.5" font-size="15" fill="#00785F" text-anchor="middle" font-weight="800">2.10</text><rect x="20" y="255" width="310" height="190" rx="10" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/><text x="34" y="281" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">中部</text><line x1="64" y1="429" x2="316" y2="429" stroke="#9AA3B2" stroke-width="1" stroke-linecap="round"/><text x="58" y="434" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">0</text><line x1="64" y1="366" x2="316" y2="366" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="58" y="371" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">5</text><line x1="64" y1="303" x2="316" y2="303" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/><text x="316" y="297" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="600">上限 10日元</text><text x="58" y="308" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">10</text><rect x="93" y="396.6" width="50" height="32.4" rx="3" fill="#257de0"/><text x="118" y="390.6" font-size="15" fill="#257de0" text-anchor="middle" font-weight="800">2.57</text><rect x="165" y="404.3" width="50" height="24.7" rx="3" fill="#1E3A8A"/><text x="190" y="398.3" font-size="15" fill="#1E3A8A" text-anchor="middle" font-weight="800">1.96</text><rect x="237" y="401.5" width="50" height="27.5" rx="3" fill="#00b894"/><text x="262" y="395.5" font-size="15" fill="#00785F" text-anchor="middle" font-weight="800">2.18</text><rect x="345" y="255" width="310" height="190" rx="10" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/><text x="359" y="281" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">北陆</text><line x1="389" y1="429" x2="641" y2="429" stroke="#9AA3B2" stroke-width="1" stroke-linecap="round"/><text x="383" y="434" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">0</text><line x1="389" y1="366" x2="641" y2="366" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="383" y="371" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">5</text><line x1="389" y1="303" x2="641" y2="303" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/><text x="641" y="297" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="600">上限 10日元</text><text x="383" y="308" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">10</text><rect x="418" y="392" width="50" height="37" rx="3" fill="#257de0"/><text x="443" y="386" font-size="15" fill="#257de0" text-anchor="middle" font-weight="800">2.94</text><rect x="490" y="386.7" width="50" height="42.3" rx="3" fill="#1E3A8A"/><text x="515" y="380.7" font-size="15" fill="#1E3A8A" text-anchor="middle" font-weight="800">3.36</text><rect x="562" y="398.5" width="50" height="30.5" rx="3" fill="#00b894"/><text x="587" y="392.5" font-size="15" fill="#00785F" text-anchor="middle" font-weight="800">2.42</text><rect x="670" y="255" width="310" height="190" rx="10" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/><text x="684" y="281" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">关西</text><line x1="714" y1="429" x2="966" y2="429" stroke="#9AA3B2" stroke-width="1" stroke-linecap="round"/><text x="708" y="434" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">0</text><line x1="714" y1="366" x2="966" y2="366" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="708" y="371" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">5</text><line x1="714" y1="303" x2="966" y2="303" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/><text x="966" y="297" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="600">上限 10日元</text><text x="708" y="308" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">10</text><rect x="743" y="389.8" width="50" height="39.2" rx="3" fill="#257de0"/><text x="768" y="383.8" font-size="15" fill="#257de0" text-anchor="middle" font-weight="800">3.11</text><rect x="815" y="353.9" width="50" height="75.1" rx="3" fill="#1E3A8A"/><text x="840" y="347.9" font-size="15" fill="#1E3A8A" text-anchor="middle" font-weight="800">5.96</text><rect x="887" y="403.7" width="50" height="25.3" rx="3" fill="#00b894"/><text x="912" y="397.7" font-size="15" fill="#00785F" text-anchor="middle" font-weight="800">2.01</text><rect x="20" y="460" width="310" height="190" rx="10" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/><text x="34" y="486" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">中国</text><line x1="64" y1="634" x2="316" y2="634" stroke="#9AA3B2" stroke-width="1" stroke-linecap="round"/><text x="58" y="639" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">0</text><line x1="64" y1="571" x2="316" y2="571" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="58" y="576" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">5</text><line x1="64" y1="508" x2="316" y2="508" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/><text x="316" y="502" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="600">上限 10日元</text><text x="58" y="513" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">10</text><rect x="93" y="604.3" width="50" height="29.7" rx="3" fill="#257de0"/><text x="118" y="598.3" font-size="15" fill="#257de0" text-anchor="middle" font-weight="800">2.36</text><rect x="165" y="578.8" width="50" height="55.2" rx="3" fill="#1E3A8A"/><text x="190" y="572.8" font-size="15" fill="#1E3A8A" text-anchor="middle" font-weight="800">4.38</text><rect x="237" y="609.3" width="50" height="24.7" rx="3" fill="#00b894"/><text x="262" y="603.3" font-size="15" fill="#00785F" text-anchor="middle" font-weight="800">1.96</text><rect x="345" y="460" width="310" height="190" rx="10" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/><text x="359" y="486" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">四国</text><line x1="389" y1="634" x2="641" y2="634" stroke="#9AA3B2" stroke-width="1" stroke-linecap="round"/><text x="383" y="639" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">0</text><line x1="389" y1="571" x2="641" y2="571" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="383" y="576" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">5</text><line x1="389" y1="508" x2="641" y2="508" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/><text x="641" y="502" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="600">上限 10日元</text><text x="383" y="513" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">10</text><rect x="418" y="619.8" width="50" height="14.2" rx="3" fill="#257de0"/><text x="443" y="613.8" font-size="15" fill="#257de0" text-anchor="middle" font-weight="800">1.13</text><rect x="490" y="576" width="50" height="58" rx="3" fill="#1E3A8A"/><text x="515" y="570" font-size="15" fill="#1E3A8A" text-anchor="middle" font-weight="800">4.60</text><rect x="562" y="622.5" width="50" height="11.5" rx="3" fill="#00b894"/><text x="587" y="616.5" font-size="15" fill="#00785F" text-anchor="middle" font-weight="800">0.91</text><rect x="670" y="460" width="310" height="190" rx="10" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/><text x="684" y="486" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">九州</text><line x1="714" y1="634" x2="966" y2="634" stroke="#9AA3B2" stroke-width="1" stroke-linecap="round"/><text x="708" y="639" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">0</text><line x1="714" y1="571" x2="966" y2="571" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="708" y="576" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">5</text><line x1="714" y1="508" x2="966" y2="508" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/><text x="966" y="502" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="600">上限 10日元</text><text x="708" y="513" font-size="13.5" fill="#5B667A" text-anchor="end" font-weight="500">10</text><rect x="743" y="578.2" width="50" height="55.8" rx="3" fill="#257de0"/><text x="768" y="572.2" font-size="15" fill="#257de0" text-anchor="middle" font-weight="800">4.43</text><rect x="815" y="607.8" width="50" height="26.2" rx="3" fill="#1E3A8A"/><text x="840" y="601.8" font-size="15" fill="#1E3A8A" text-anchor="middle" font-weight="800">2.08</text><rect x="887" y="589" width="50" height="45" rx="3" fill="#00b894"/><text x="912" y="583" font-size="15" fill="#00785F" text-anchor="middle" font-weight="800">3.57</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 672" role="img" aria-label="9个分区2026年11月的平均价格（日元/kW·30分钟）。一次调频：北海道4.07、东北2.96、东京2.05、中部2.57、北陆2.94、关西3.11、中国2.36、四国1.13、九州4.43。离线类别：5.48、1.97、1.19、1.96、3.36、5.96、4.38、4.60、2.08。复合商品：3.08、3.27、2.10、2.18、2.42、2.01、1.96、0.91、3.57。上限都是10日元。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="cbal-f16-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cbal-f16-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cbal-f16-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cbal-f16-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cbal-f16-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cbal-f16-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cbal-f16-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cbal-f16-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cbal-f16-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cbal-f16-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cbal-f16-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cbal-f16-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cbal-f16-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cbal-f16-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cbal-f16-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cbal-f16-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cbal-f16-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cbal-f16-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cbal-f16-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="16" y="14" width="14" height="14" rx="3" fill="#257de0"/><text x="36" y="26" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">一次调频</text><rect x="106" y="14" width="14" height="14" rx="3" fill="#1E3A8A"/><text x="126" y="26" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">离线类别</text><rect x="196" y="14" width="14" height="14" rx="3" fill="#00b894"/><text x="216" y="26" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">复合商品</text><text x="16" y="50" font-size="13" fill="#4A5568" text-anchor="start" font-weight="500">日元/kW·30分钟</text><line x1="300" y1="66" x2="300" y2="660" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/><text x="300" y="64" font-size="13" fill="#5B667A" text-anchor="middle" font-weight="600">上限 10日元</text><text x="14" y="104" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">北海道</text><rect x="84" y="80" width="87.9" height="13" rx="2" fill="#257de0"/><text x="176.9" y="92" font-size="13.5" fill="#257de0" text-anchor="start" font-weight="700">4.07</text><rect x="84" y="97" width="118.4" height="13" rx="2" fill="#1E3A8A"/><text x="207.4" y="109" font-size="13.5" fill="#1E3A8A" text-anchor="start" font-weight="700">5.48</text><rect x="84" y="114" width="66.5" height="13" rx="2" fill="#00b894"/><text x="155.5" y="126" font-size="13.5" fill="#00785F" text-anchor="start" font-weight="700">3.08</text><line x1="14" y1="136" x2="346" y2="136" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="14" y="170" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">东北</text><rect x="84" y="146" width="63.9" height="13" rx="2" fill="#257de0"/><text x="152.9" y="158" font-size="13.5" fill="#257de0" text-anchor="start" font-weight="700">2.96</text><rect x="84" y="163" width="42.6" height="13" rx="2" fill="#1E3A8A"/><text x="131.6" y="175" font-size="13.5" fill="#1E3A8A" text-anchor="start" font-weight="700">1.97</text><rect x="84" y="180" width="70.6" height="13" rx="2" fill="#00b894"/><text x="159.6" y="192" font-size="13.5" fill="#00785F" text-anchor="start" font-weight="700">3.27</text><line x1="14" y1="202" x2="346" y2="202" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="14" y="236" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">东京</text><rect x="84" y="212" width="44.3" height="13" rx="2" fill="#257de0"/><text x="133.3" y="224" font-size="13.5" fill="#257de0" text-anchor="start" font-weight="700">2.05</text><rect x="84" y="229" width="25.7" height="13" rx="2" fill="#1E3A8A"/><text x="114.7" y="241" font-size="13.5" fill="#1E3A8A" text-anchor="start" font-weight="700">1.19</text><rect x="84" y="246" width="45.4" height="13" rx="2" fill="#00b894"/><text x="134.4" y="258" font-size="13.5" fill="#00785F" text-anchor="start" font-weight="700">2.10</text><line x1="14" y1="268" x2="346" y2="268" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="14" y="302" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">中部</text><rect x="84" y="278" width="55.5" height="13" rx="2" fill="#257de0"/><text x="144.5" y="290" font-size="13.5" fill="#257de0" text-anchor="start" font-weight="700">2.57</text><rect x="84" y="295" width="42.3" height="13" rx="2" fill="#1E3A8A"/><text x="131.3" y="307" font-size="13.5" fill="#1E3A8A" text-anchor="start" font-weight="700">1.96</text><rect x="84" y="312" width="47.1" height="13" rx="2" fill="#00b894"/><text x="136.1" y="324" font-size="13.5" fill="#00785F" text-anchor="start" font-weight="700">2.18</text><line x1="14" y1="334" x2="346" y2="334" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="14" y="368" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">北陆</text><rect x="84" y="344" width="63.5" height="13" rx="2" fill="#257de0"/><text x="152.5" y="356" font-size="13.5" fill="#257de0" text-anchor="start" font-weight="700">2.94</text><rect x="84" y="361" width="72.6" height="13" rx="2" fill="#1E3A8A"/><text x="161.6" y="373" font-size="13.5" fill="#1E3A8A" text-anchor="start" font-weight="700">3.36</text><rect x="84" y="378" width="52.3" height="13" rx="2" fill="#00b894"/><text x="141.3" y="390" font-size="13.5" fill="#00785F" text-anchor="start" font-weight="700">2.42</text><line x1="14" y1="400" x2="346" y2="400" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="14" y="434" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">关西</text><rect x="84" y="410" width="67.2" height="13" rx="2" fill="#257de0"/><text x="156.2" y="422" font-size="13.5" fill="#257de0" text-anchor="start" font-weight="700">3.11</text><rect x="84" y="427" width="128.7" height="13" rx="2" fill="#1E3A8A"/><text x="217.7" y="439" font-size="13.5" fill="#1E3A8A" text-anchor="start" font-weight="700">5.96</text><rect x="84" y="444" width="43.4" height="13" rx="2" fill="#00b894"/><text x="132.4" y="456" font-size="13.5" fill="#00785F" text-anchor="start" font-weight="700">2.01</text><line x1="14" y1="466" x2="346" y2="466" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="14" y="500" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">中国</text><rect x="84" y="476" width="51" height="13" rx="2" fill="#257de0"/><text x="140" y="488" font-size="13.5" fill="#257de0" text-anchor="start" font-weight="700">2.36</text><rect x="84" y="493" width="94.6" height="13" rx="2" fill="#1E3A8A"/><text x="183.6" y="505" font-size="13.5" fill="#1E3A8A" text-anchor="start" font-weight="700">4.38</text><rect x="84" y="510" width="42.3" height="13" rx="2" fill="#00b894"/><text x="131.3" y="522" font-size="13.5" fill="#00785F" text-anchor="start" font-weight="700">1.96</text><line x1="14" y1="532" x2="346" y2="532" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="14" y="566" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">四国</text><rect x="84" y="542" width="24.4" height="13" rx="2" fill="#257de0"/><text x="113.4" y="554" font-size="13.5" fill="#257de0" text-anchor="start" font-weight="700">1.13</text><rect x="84" y="559" width="99.4" height="13" rx="2" fill="#1E3A8A"/><text x="188.4" y="571" font-size="13.5" fill="#1E3A8A" text-anchor="start" font-weight="700">4.60</text><rect x="84" y="576" width="19.7" height="13" rx="2" fill="#00b894"/><text x="108.7" y="588" font-size="13.5" fill="#00785F" text-anchor="start" font-weight="700">0.91</text><line x1="14" y1="598" x2="346" y2="598" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="14" y="632" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">九州</text><rect x="84" y="608" width="95.7" height="13" rx="2" fill="#257de0"/><text x="184.7" y="620" font-size="13.5" fill="#257de0" text-anchor="start" font-weight="700">4.43</text><rect x="84" y="625" width="44.9" height="13" rx="2" fill="#1E3A8A"/><text x="133.9" y="637" font-size="13.5" fill="#1E3A8A" text-anchor="start" font-weight="700">2.08</text><rect x="84" y="642" width="77.1" height="13" rx="2" fill="#00b894"/><text x="166.1" y="654" font-size="13.5" fill="#00785F" text-anchor="start" font-weight="700">3.57</text><line x1="84" y1="74" x2="84" y2="662" stroke="#9AA3B2" stroke-width="1.3" stroke-linecap="round"/></svg></div><p class="c57figline">一次调频・离线类别・复合商品这3种。离上限10日元，都还差得很远。</p></figure>
+<!-- c57-top:end -->
 </div>
-
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">本公司根据电力供需调整力交易所（EPRX）公布的交易结果，统计了各分区（各输配电公司负责的地区，全国共9个）的价格。主要使用2026年11月的速报值，全国每月的数值使用交易所确定的值。</p>
+<h2 id="s1">1. 11月的价格，各分区差别很大</h2>
+<p>一次调频的平均价格，九州为4.43日元、北海道为4.07日元，属于较高的一方。四国为1.13日元，是最便宜的分区。其他6个分区，在2〜3日元区间。</p>
+<p>一次调频的离线类别（没有专线的储能的类别），关西为5.96日元，北海道为5.48日元。东京为1.19日元，是9个分区中最便宜的。3种商品中，各分区差距最大的是离线类别。</p>
+<p>复合商品，九州为3.57日元，东北为3.27日元。四国为0.91日元。</p>
+<p>二次调频①是只有拉了专线的储能电站才能参加的商品。11月，九州的6.82日元是9个分区・4种商品中最高的。东北为5.22日元，四国为1.26日元。</p>
+<p>价格由各分区的购买量和申报量决定。各分区价格不同的原因，见 <a class="c57x" target="_top" href="/zh-column-balancing-stats-areas">COLUMN 54-7</a>。</p>
 <!-- scix-related-block:begin -->
-<!-- scix-readnext: 相关文章 -->
-<aside data-scix-readnext style="margin:32px 0;padding:14px 20px 10px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
-  <div style="font-size:12px;font-weight:700;color:#555555;letter-spacing:.08em;margin-bottom:2px">相关文章</div>
-  <a target="_top" href="/zh-column-balancing-saturation" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">储能饱和了吗 — 座位不到整体的一成，市场比上限先动了 →</a>
-  <a target="_top" href="/zh-column-price-cap" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">天花板，下调5日元 — 上限降至10日元，消失的约230亿日元 →</a>
-  <a target="_top" href="/zh-column-regional-revenue" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">同样的2MW，放在哪个分区、怎么赚，营收就不同 →</a>
-</aside>
 <!-- scix-guide: glossary -->
 <aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
-  <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary#term-EPRX电力供需调整力交易所" style="color:#1F2A48">EPRX</a>・<a target="_top" href="/zh-glossary#term-日前交易化前日取引化" style="color:#1F2A48">日前交易化</a>・<a target="_top" href="/zh-glossary#term-上限价格辅助服务市场" style="color:#1F2A48">上限价格</a>・<a target="_top" href="/zh-glossary#term-辅助服务市场需給調整市場" style="color:#1F2A48">辅助服务市场</a>・<a target="_top" href="/zh-glossary#term-一次调整力" style="color:#1F2A48">一次调频</a>／<a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
+  <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
   <p style="margin:8px 0 0;font-size:13px;color:#555555">市场数字： <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">市场数据（英文页面）</a>・<a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600">市场笔记（英文页面）</a></p>
 </aside>
 <!-- scix-related-block:end -->
-<h2>一次调频（整体）— 分区不足率（2026年4〜6月）</h2>
-
-<p>一次调频（整体，含离线类别的部分）与复合产品并列，是储能交易量最大的市场之一。新制度下（2026年4〜6月）的全国不足率（加权平均）为28.3%，较旧制度2025年度的59.2%几近腰斩。分区间差异依然很大。</p>
-
-<div class="bar-chart">
-  <div class="bar-row"><span class="bar-label">北海道</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:100%;background:rgba(41,128,185,0.5);border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff">供给过剩</div></div><div class="bar-value">4.00日元</div></div>
-  <div class="bar-row"><span class="bar-label">东北</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:39.1%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 60.9%</span></div><div class="bar-value">7.64日元</div></div>
-  <div class="bar-row"><span class="bar-label">东京</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:53.8%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 46.2%</span></div><div class="bar-value">4.35日元</div></div>
-  <div class="bar-row"><span class="bar-label">中部</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:80.7%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 19.3%</span></div><div class="bar-value">8.30日元</div></div>
-  <div class="bar-row"><span class="bar-label">北陆</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:65.3%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 34.7%</span></div><div class="bar-value">3.32日元</div></div>
-  <div class="bar-row"><span class="bar-label">关西</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:74.2%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 25.8%</span></div><div class="bar-value">4.15日元</div></div>
-  <div class="bar-row"><span class="bar-label">中国</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:96.3%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 3.7%</span></div><div class="bar-value">3.77日元</div></div>
-  <div class="bar-row"><span class="bar-label">四国</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:100%;background:rgba(41,128,185,0.5);border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff">供给过剩</div></div><div class="bar-value">1.93日元</div></div>
-  <div class="bar-row"><span class="bar-label">九州</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:95.1%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 4.9%</span></div><div class="bar-value">5.01日元</div></div>
-</div>
-
-<p>（绿色＝已满足部分。灰色＝缺口部分。右端数值为平均中标单价（有中标的区块的简单平均）。单位: 日元/ΔkW·30分）</p>
-
-<p>制度迁移后，东北（不足60.9%）与东京（不足46.2%）不足率仍高，储能成交余地大；而中国（不足3.7%）、九州（不足4.9%）几近充足，四国、北海道为供给过剩。旧制度下超7成的东京、中部、东北，新制度下中部降至19.3%，分区间的次序也发生了更替。</p>
-
-<h2>离线类别（一次调频的内数）— 储能独占98.9%的类别</h2>
-
-<p>一次调频之中，有无需专线连接也能参与的“离线类别”（一次调频的招标量、中标量含这一类别的部分）。能否参与离线类别，并非企业可自由选择。依EPRX交易规程，可参与离线类别的储能限定为设备容量1MW以上不足10MW（电压等级为特别高压（特別高圧，日本的电压分类，非中国800kV级的UHV）或高压），或聚合不足1MW储能的情形。即，10MW以上的储能无法参与离线类别，参与一次调频必须在线接入。</p>
-
-<p>这一离线类别，实态上储能占中标量的98.9%（其余为VPP），火力发电、水力发电的参与为零。</p>
-
-<div class="highlight-box">
-  <strong>全国不足率: 67.9%</strong> — 仍是其他商品、类别中最严重的不足（旧制度2025年度为96.6%）<br>
-  <strong>储能的中标份额: 98.9%</strong> — 仅由储能与VPP（1.1%）构成的类别<br>
-  <strong>平均中标单价: 约12日元/ΔkW·30分（接近上限15日元）</strong> — 一次调频整体（约5日元）的2倍余、一次调频中除离线类别以外的部分（约3日元）的约4倍
-</div>
-
-<div class="bar-chart">
-  <div class="bar-row"><span class="bar-label">北海道</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:16.8%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 83.2%</span></div><div class="bar-value">6.52日元</div></div>
-  <div class="bar-row"><span class="bar-label">东北</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:17.7%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 82.3%</span></div><div class="bar-value">14.36日元</div></div>
-  <div class="bar-row"><span class="bar-label">东京</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:70.7%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 29.3%</span></div><div class="bar-value">11.71日元</div></div>
-  <div class="bar-row"><span class="bar-label">中部</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:36.0%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 64.0%</span></div><div class="bar-value">14.00日元</div></div>
-  <div class="bar-row"><span class="bar-label">北陆</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:15.9%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 84.1%</span></div><div class="bar-value">13.25日元</div></div>
-  <div class="bar-row"><span class="bar-label">关西</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:23.6%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 76.4%</span></div><div class="bar-value">12.41日元</div></div>
-  <div class="bar-row"><span class="bar-label">中国</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:13.8%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 86.2%</span></div><div class="bar-value">11.96日元</div></div>
-  <div class="bar-row"><span class="bar-label">四国</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:4.8%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px;min-width:3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 95.2%</span></div><div class="bar-value">7.40日元</div></div>
-  <div class="bar-row"><span class="bar-label">九州</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:34.4%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 65.6%</span></div><div class="bar-value">8.68日元</div></div>
-</div>
-
-<p>新制度下离线类别的不足率也已下降，但除东京（不足29.3%）外仍处6〜9成，持续为其他商品、类别中最严重的不足。四国（95.2%）、中国（86.2%）、北陆（84.1%）招标量大半仍未得到满足。东京最充足，是因该分区储能参与最多。</p>
-
-<p>单价约12日元，是一次调频整体（约5日元）的2倍余、一次调频中除离线类别以外的部分（约3日元）的约4倍，为何不足仍在持续？理由是10MW以上的储能在制度上无法参与离线类别，能进入离线类别的仅限不足10MW的小型储能。而这类小型储能在市场上尚不足量，正是67.9%这一不足率的主因。</p>
-
-<p>另一方面，在线连接也有离线类别所无的优点。持有TSO通信线路的储能，不仅可参与一次调频中除离线类别以外的部分，还可向复合产品、二次①等多个商品投标，可按时段与市场环境作收益堆叠。离线类别的高单价虽有吸引力，但投标对象限于一次调频的离线类别这1个，是其取舍。</p>
-
-<p>看月度推移，旧制度下仅缓慢下降的不足率，以前一日交易化（自2026年3月14日实际供需日起）为界急速下降。2026年2月的91.7%，在制度迁移直后（3月14〜31日）降至79.6%，6月降至64.7%。</p>
-
-<div id="offline-trend"></div>
-
-<p>中标单价在东北、中部、北陆等多数分区接近新制度上限价15.00日元，为一次调频整体（约5日元）的2倍余、一次调频中除离线类别以外的部分（约3日元）的约4倍。对储能企业而言，离线类别是单价最高、且成交概率最高的类别。</p>
-
-<h2>二次调频① — 分区供给过剩与不足混在</h2>
-
-<p>二次调频①，自2024年4月起ΔkW（容量）的采购本身以广域市场撮合进行，但实际运行（LFC控制）在分区内完结。调整力的实效供给依赖分区内电源构成，故分区间差距比一次更大。</p>
-
-<div class="bar-chart">
-  <div class="bar-row"><span class="bar-label">北海道</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:100%;background:rgba(41,128,185,0.5);border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff">供给过剩</div></div><div class="bar-value">4.24日元</div></div>
-  <div class="bar-row"><span class="bar-label">东北</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:47.0%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 53.0%</span></div><div class="bar-value">5.60日元</div></div>
-  <div class="bar-row"><span class="bar-label">东京</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:74.1%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 25.9%</span></div><div class="bar-value">2.00日元</div></div>
-  <div class="bar-row"><span class="bar-label">中部</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:100%;background:rgba(41,128,185,0.5);border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff">供给过剩</div></div><div class="bar-value">1.74日元</div></div>
-  <div class="bar-row"><span class="bar-label">北陆</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:49.8%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 50.2%</span></div><div class="bar-value">2.62日元</div></div>
-  <div class="bar-row"><span class="bar-label">关西</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:13.2%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 86.8%</span></div><div class="bar-value">0.73日元</div></div>
-  <div class="bar-row"><span class="bar-label">中国</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:100%;background:rgba(41,128,185,0.5);border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff">供给过剩</div></div><div class="bar-value">2.66日元</div></div>
-  <div class="bar-row"><span class="bar-label">四国</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:90.0%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px"></div><span style="position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;font-size:.78em;font-weight:600;color:var(--navy)">不足 10.0%</span></div><div class="bar-value">1.82日元</div></div>
-  <div class="bar-row"><span class="bar-label">九州</span><div class="bar-track"><div style="position:absolute;left:0;top:0;height:100%;width:100%;background:rgba(41,128,185,0.5);border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff">供给过剩</div></div><div class="bar-value">4.05日元</div></div>
-</div>
-
-<p>关西（不足86.8%）、东北（不足53.0%）、北陆（不足50.2%）处于大幅不足状态，而北海道、中部、中国、九州为供给过剩。中部中标量远超招标量，呈强供给过剩。二次①因实际运行（LFC控制）在分区内完结，关西、东北、北陆若有储能参与，成交概率高。</p>
-
-<h2>二次②、三次①、三次② — 几近充足的市场</h2>
-
-<p>余下3商品，对储能而言参与价值有限。二次②全国大幅供给过剩（全国 -72.3%），三次①全国也转为供给过剩（-4.6%），旧制度下不足的东京也转为供给过剩。仅三次②全国略有不足（7.4%），但参与余地小。</p>
-
-<h2>商品×分区交叉汇总 — 不足率热力图</h2>
-
-<p>就主要5商品，按分区汇总新制度下（2026年4〜6月）的不足率。红色越浓，不足率越高（＝储能成交概率越高）。</p>
-
-<table class="heatmap-table">
-  <tr><th></th><th>一次调频<br>（整体）</th><th>其中<br>离线类别</th><th>二次①</th><th>三次①</th><th>复合</th></tr>
-  <tr><td class="area-cell">东京</td><td class="h4">46.2%</td><td class="h3">29.3%</td><td class="h3">25.9%</td><td class="h0">过剩</td><td class="h1">0.7%</td></tr>
-  <tr><td class="area-cell">中部</td><td class="h3">19.3%</td><td class="h4">64.0%</td><td class="h0">过剩</td><td class="h0">过剩</td><td class="h0">过剩</td></tr>
-  <tr><td class="area-cell">东北</td><td class="h4">60.9%</td><td class="h5">82.3%</td><td class="h4">53.0%</td><td class="h0">过剩</td><td class="h3">17.7%</td></tr>
-  <tr><td class="area-cell">九州</td><td class="h1">4.9%</td><td class="h5">65.6%</td><td class="h0">过剩</td><td class="h0">过剩</td><td class="h0">过剩</td></tr>
-  <tr><td class="area-cell">关西</td><td class="h3">25.8%</td><td class="h5">76.4%</td><td class="h5">86.8%</td><td class="h3">25.6%</td><td class="h3">21.5%</td></tr>
-  <tr><td class="area-cell">北陆</td><td class="h3">34.7%</td><td class="h5">84.1%</td><td class="h4">50.2%</td><td class="h3">18.5%</td><td class="h3">23.7%</td></tr>
-  <tr><td class="area-cell">中国</td><td class="h1">3.7%</td><td class="h5">86.2%</td><td class="h0">过剩</td><td class="h2">6.0%</td><td class="h3">17.6%</td></tr>
-  <tr><td class="area-cell">四国</td><td class="h0">过剩</td><td class="h5">95.2%</td><td class="h2">10.0%</td><td class="h0">过剩</td><td class="h1">1.6%</td></tr>
-  <tr><td class="area-cell">北海道</td><td class="h0">过剩</td><td class="h5">83.2%</td><td class="h0">过剩</td><td class="h2">12.5%</td><td class="h2">12.0%</td></tr>
-</table>
-
-<p>制度迁移后，一次调频的离线类别在多数分区仍留有6〜9成的不足，热力图上也是最浓的红列。一次调频（整体）中北海道、四国为供给过剩，但离线类别中北海道也有83.2%、四国也有95.2%的不足；就离线类别而言，储能参与余地不挑分区的格局并未改变。</p>
-
-<h2>储能的参与状况 — 不仅一次，也分散至复合</h2>
-
-<p>看电源种别中标数据（2026年4〜6月速报值），储能的中标量在一次调频（整体，含离线类别的部分）与复合产品中几乎等量分配。</p>
-
-<div id="rt-chart"></div>
-
-<p>看储能以中标量为基准的分配（离线类别是一次调频的内数，不重复计算），复合产品（45.5%）与一次调频（44.9%）几近等量并居首位。一次调频的构成为：离线类别26.5%，离线类别以外的部分18.4%。二次①以下合计仅9.6%。离线类别的单价为一次调频整体的2倍余，但能参与离线类别的仅是1MW以上不足10MW的小型储能，而当前运转的储能大半是10MW以上的大型项目，制度上限于在线接入。这一分配比例并非储能企业的"偏好"，而是反映基于设备容量的制度性分流。</p>
-
-<p>一次调频（整体）中储能的份额为24.5%，而离线类别达98.9%（离线类别以外的部分为11.8%）。看月度推移，储能在一次调频（整体）的份额自2025年秋的14.3%扩大，在前一日交易化（2026年3月13日成交、3月14日实际供需日起）后仍维持20〜28%的水平（离线类别以外的部分为9〜14%）。</p>
-
-<div id="rt-trend"></div>
-
-<p>值得注意的是，即便储能份额在一次调频（整体）达到2〜3成（离线类别以外的部分约1成）、不足率大幅下降后，一次调频（整体）的不足率仍为28.3%、离线类别为67.9%。参与余地虽在收窄，但尤其在离线类别仍然很大。</p>
-
-<div class="source">出处: EPRX 交易数据（速报值）电源种别 2026年4〜6月</div>
-
-<h2>广域融通（联络线）的利用状况</h2>
-
-<p>辅助服务市场中，经联络线（分区间输电线）进行广域融通。下列为旧制度（周间交易）中联络线确保量的利用率（2025年度，确保量÷上限值）；新制度下采购框架已迁移至前一日交易，故此处作为显示分区间潮流趋势的参考值列示。</p>
-
-<div id="tieline-chart"></div>
-
-<p>北海道→东北（逆方向47.2%）与中国→九州（顺方向23.3%）的利用率高。这显示北海道的抽蓄余剩流向东北、九州的调整力流向中国。东北→东京的顺方向（20.8%），反映东北的余剩调整力部分补填东京的不足。</p>
-
-<p>储能选址时，也须把这一广域融通的流向纳入考量。比起调整力流入的分区（如东京），在流出源增加供给，有时更不易受联络线制约。</p>
-
-<p>目前在售的项目分布在哪些供电区域、各有多少件，以及并网前景如何分布，请见“在售项目市场数据”（每天早晨更新）。</p>
-
-<h2>某一天的快照 — 2026年4月1日（48时段）</h2>
-
-<p>仅看年间平均，难见每日市场处于何种状态。这里就2026年4月1日（周三，2026年度首日），以30分时段为单位可视化各分区的招标量与中标量。</p>
-
-<p>在图上移动鼠标（或点按），即显示各时段的详细数据。绿色条为中标量（已满足部分），灰色为缺口部分。供给过剩的时段以蓝色显示超出部分。用标签切换商品，可比较各分区不足状况如何变化。</p>
-
-<div class="tab-bar" id="product-tabs">
-  <div class="tab-item active" data-product="一次在线">一次调频（整体）</div>
-  <div class="tab-item" data-product="一次离线">其中离线类别</div>
-  <div class="tab-item" data-product="二次①">二次①</div>
-  <div class="tab-item" data-product="三次①">三次①</div>
-  <div class="tab-item" data-product="复合">复合</div>
-</div>
-
-<div class="ts-legend">
-  <span class="ts-leg-item"><span class="ts-leg-box" style="background:#E8ECF0"></span>不足（未满足部分）</span>
-  <span class="ts-leg-item"><span class="ts-leg-box" style="background:#27AE60"></span>中标量（已满足部分）</span>
-  <span class="ts-leg-item"><span class="ts-leg-box" style="background:#2980B9"></span>供给过剩分</span>
-</div>
-
-<div id="all-charts"></div>
-
-<p>切换至离线类别的标签，四国48个时段全部中标量为零（不足率100%）。四国分区2025年8月首座电网级储能（12MW）投运，但未确认其向离线类别的投标。另一方面，东京的不足率为33.2%，改善至接近一次调频（整体）（36.3%）的水平，但仍有3成以上未充足。</p>
-
-<div class="source">出处: EPRX 交易数据（速报值）2026年4月<br>
-<a href="https://www.eprx.or.jp/information/results.php" target="_blank">https://www.eprx.or.jp/information/results.php</a></div>
-
-<h2>季节快照 — 夏季高峰日与冬季高峰日</h2>
-
-<p>仅凭4月1日的快照，看不出季节变动。这里就2025年度中不足率特别高的夏、冬各1日，比较商品别、分区别的招标量与中标量。</p>
-
-<p>另，此期间为旧制度（周间区块投标），每日时段数与春季快照（48时段）不同。这里不按时段，而以1日合计值看分区间差异。</p>
-
-<div class="tab-bar" id="season-product-tabs">
-  <div class="tab-item active" data-sproduct="一次在线">一次调频（整体）</div>
-  <div class="tab-item" data-sproduct="一次离线">其中离线类别</div>
-  <div class="tab-item" data-sproduct="二次①">二次①</div>
-  <div class="tab-item" data-sproduct="三次①">三次①</div>
-  <div class="tab-item" data-sproduct="复合">复合</div>
-</div>
-<div class="ts-legend" style="margin:8px 0 12px">
-  <span class="ts-leg-item"><span class="ts-leg-box" style="background:#E8ECF0"></span>不足（未满足部分）</span>
-  <span class="ts-leg-item"><span class="ts-leg-box" style="background:#27AE60"></span>中标量（已满足部分）</span>
-  <span class="ts-leg-item"><span class="ts-leg-box" style="background:#2980B9"></span>供给过剩</span>
-</div>
-<div id="season-compare">
-  <div><div id="season-header-summer"></div><div id="season-bars-summer"></div></div>
-  <div style="margin-top:24px"><div id="season-header-winter"></div><div id="season-bars-winter"></div></div>
-</div>
-
-<div class="source" style="margin-top:16px">出处: EPRX 交易数据（确报值）2025年度 一次调频、二次调频①、三次备用①、复合（系统成交结果，TSO别）</div>
-
-<p>一次调频（整体）夏季（全国62.8%）的不足比冬季（47.0%）更严重。东京分区夏季96.6%、冬季亦75.7%，全年慢性不足。中部夏季96.7%，与东京同档。</p>
-
-<p>二次调频①夏季东京97.7%、招标量几近全量不足，而冬季全国转为供给过剩（-10.8%）。三次①即便夏季全国17.8%、不足有限，冬季则完全供给过剩（-26.7%）。</p>
-
-<p>这一季节变动模式，直接关系储能企业的运营策略。以一次、二次①为主力时，夏季是最大收益机会；依赖三次①时，春季以外的成交概率大幅下降。</p>
-
-<h2>容量市场的分区成交单价</h2>
-
-<p>除辅助服务市场外，构成储能收益的另一支柱是容量市场。列示2024年度实施主拍卖（2024年10月实施，2028年度实际供需分）的分区成交单价。</p>
-
-<table class="comparison-table">
-  <tr><th>分区</th><th>成交单价（日元/kW）</th><th>与上限价之比</th></tr>
-  <tr><td class="em">北海道、东北、东京</td><td>14,812日元/kW</td><td>以上限价成交</td></tr>
-  <tr><td class="em">九州</td><td>13,177日元/kW</td><td>上限的89%</td></tr>
-  <tr><td>中部</td><td>10,280日元/kW</td><td>上限的69%</td></tr>
-  <tr><td>北陆、关西、中国、四国</td><td>8,785日元/kW</td><td>上限的59%</td></tr>
-</table>
-
-<p>北海道、东北、东京以上限价14,812日元/kW成交，与最低分区（北陆、关西、中国、四国的8,785日元/kW）相差约7成。意味着即便设置同一储能，来自容量市场的年间收入也因分区大不相同。</p>
-
-<div class="source">出处: 电力广域运营推进机构（OCCTO）"容量市场主拍卖成交结果（对象实际供需年度：2028年度）"（2025年1月29日）<br>
-<a href="https://www.occto.or.jp/market-board/market/oshirase/2024/20250129_youryouyakujokekka_kouhyou.html" target="_blank">https://www.occto.or.jp/market-board/market/oshirase/2024/20250129_youryouyakujokekka_kouhyou.html</a></div>
-
-<h2>以3市场的组合看分区特性</h2>
-
-<p>储能的事业性，由辅助服务市场、JEPX、容量市场3市场的组合（堆叠）决定。从3市场的视角汇总分区特性。一次调频记载的是（含离线类别的整体的）不足率。</p>
-
-<table class="comparison-table">
-  <tr><th>分区</th><th>辅助服务市场<br><small>（一次调频（整体）的不足率）</small></th><th>容量市场<br><small>（成交单价）</small></th><th>JEPX<br><small>（价格特性）</small></th></tr>
-  <tr><td class="em">东北</td><td>60.9%（最大）</td><td>14,812日元（最高）</td><td>可再生能源余剩、白昼低价</td></tr>
-  <tr><td class="em">东京</td><td>46.2%</td><td>14,812日元（最高）</td><td>需求大、稳定价差</td></tr>
-  <tr><td>北陆</td><td>34.7%</td><td>8,785日元</td><td>小规模市场、水力丰富</td></tr>
-  <tr><td>关西</td><td>25.8%</td><td>8,785日元</td><td>需求大、相对稳定</td></tr>
-  <tr><td>中部</td><td>19.3%</td><td>10,280日元</td><td>产业需求大</td></tr>
-  <tr><td>九州</td><td>4.9%</td><td>13,177日元</td><td>光伏余剩、鸭子曲线显著</td></tr>
-  <tr><td>中国</td><td>3.7%</td><td>8,785日元</td><td>中规模市场</td></tr>
-  <tr><td>四国</td><td>过剩</td><td>8,785日元</td><td>小规模市场</td></tr>
-  <tr><td>北海道</td><td>过剩</td><td>14,812日元（最高）</td><td>风电增加、冬季需求高</td></tr>
-</table>
-
-<p>以一次调频（整体）的不足率来看，新制度下东北（60.9%）成为最大不足率，东京（46.2%）、北陆（34.7%）居次。旧制度2025年度东京近9成（88.6%），中部、东北近8成（77.1%、76.5%）并列，制度迁移后全分区不足率下降，分区间次序也发生更替。结合容量市场单价（FY2028成交）综合评价，辅助服务与容量两面最有利的是东北、东京。</p>
-
-<h2>数据的注意点</h2>
-
-<div class="warning-box">
-  <strong>① 制度变更与本文对象期间：</strong>前一日交易化、上限价下调（19.51日元→15日元）自2026年3月13日成交分（3月14日实际供需日）起实施。本文以此新制度下首个完整凑齐的季度＝2026年4〜6月（速报值）为主轴，旧制度下的2025年度仅作对比并列（因市场结构不连续，二者不作平均）。另，15日元为分阶段下调的第1阶段，自2026年9月1日实际供需日起下调至10日元已经确定；进一步下调至7.21日元，则依竞争环境改善状况而定。<br><br>
-  <strong>② 不足率并非"仅关于储能的指标"：</strong>若大量储能进入不足率高的分区，不足率便下降、成交价也下降。实际上，制度迁移后一次调频（整体）的全国不足率由59.2%降至28.3%、离线类别由96.6%降至67.9%；现在的不足率未来未必持续。<br><br>
-  <strong>③ 广域融通的影响：</strong>TSO别中标量含跨分区的广域融通分。按电源属地别来看，不足率的分布可能不同。<br><br>
-  <strong>④ 逐日的波动：</strong>如快照所示，同一分区不足率也因日而大幅变动。将年间平均与特定日数据直接比较时需注意。<br><br>
-  <strong>⑤ 离线类别与其余部分的区别：</strong>一次调频之中有“离线类别”。可参与离线类别的储能限于设备容量不足10MW（电压等级为特别高压或高压），10MW以上的储能参与一次调频必须在线接入（EPRX交易规程）。离线类别与一次调频中除离线类别以外的部分，价格水平、储能份额大不相同（2026年4〜6月分别约为12日元与约3日元、98.9%与11.8%），事业计划须正确反映此区别。
-</div>
-
-
-<div class="cite-box" style="background:var(--light-bg,#F7F7F7);border:1px dashed var(--border,#E6E6E6);border-radius:8px;padding:18px 22px;margin-top:28px;font-size:.86em;line-height:1.9">
-  <div style="font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px">关于本数据的引用</div>
-  <p style="margin:0">本文的图表与数值，只要注明出处，即可直接用于文章、资料和内部研讨。推荐的出处写法：“出处：Science X Inc.《辅助服务市场的交易数据（9电力分区×5商品）》https://www.scix.co.jp/zh-column-area-data（确认日 YYYY-MM-DD）”。最近一次更新请以文中标注的更新日为准，下次更新以按季度为目标。</p>
-</div>
-
-
-<!-- 続きのコラムへ（COLUMN 47 連載） -->
-<a target="_top" href="/zh-column-balancing-saturation-supply" style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:8px;padding:20px 24px;margin:32px 0 0;text-decoration:none">
-  <span>
-    <span style="display:block;font-size:.78em;color:#666666;margin-bottom:4px">续篇 — COLUMN 47-3 供给篇</span>
-    <span style="display:block;font-weight:700;color:#1F2A48;font-size:.95em;line-height:1.55">这个67.9%，到2026年8月已降至53%</span>
-    <span style="display:block;font-size:.82em;color:#555555;line-height:1.8;margin-top:6px">用EPRX最新实际数据重新清点一次离线类别的不足率，并扩展到储能在整个市场中究竟占了多少座位。</span>
-  </span>
-  <span style="font-size:1.4em;color:#C49A3C;flex:0 0 auto">→</span>
-</a>
-<p class="press-note" style="margin:24px 0;padding:12px 16px;background:#F7F7F7;border-left:3px solid #C49A3C;font-size:0.9em;line-height:1.8">本文的图表（PNG）与表格（CSV）、出处的写法，汇总在“引用·转载指南”中。只要注明出处，即可直接用于文章、资料和内部研讨。</p>
-<!-- scix-faq:begin -->
-<section class="scix-faq" data-scix-faq id="faq">
-<h2>常见问题</h2>
-<div class="faq-item"><h3 class="faq-q">日本辅助服务市场（需給調整市場）的交易数据在哪里看？</h3><p class="faq-a">由电力供需调整力交易所（EPRX）作为交易数据公开。本文使用其中的 TSO别（各分区输配电企业实际采购量）数据，2026年4〜6月为速报值，2025年度为确报值。因存在跨分区采购调整力的广域融通，“电源属地别”与“TSO别”的数值不同。</p></div>
-<div class="faq-item"><h3 class="faq-q">辅助服务市场的成交单价是多少？上限价格是多少？</h3><p class="faq-a">2026年4〜6月的平均中标单价，一次调频中的离线类别约12日元/ΔkW·30分，一次调频整体约5日元（离线类别以外的部分约3日元）。上限价自2026年3月14日实际供需日起由19.51日元降至15日元；自2026年9月1日实际供需日起，一次调频（含一次离线）、二次调频①、复合产品的上限价为10日元，二次调频②、三次备用①仍为7.21日元（已对照 EPRX 2026年7月30日公布的上限价表确认）。</p></div>
-<div class="faq-item"><h3 class="faq-q">哪些储能可以参与一次调频的离线类别？</h3><p class="faq-a">依 EPRX 交易规程，可参与离线类别的储能限定为设备容量1MW以上不足10MW（电压等级为特别高压或高压），或聚合不足1MW储能的情形。10MW以上的储能无法参与离线类别，参与一次调频必须在线接入。这一区分，并非企业可自由选择。</p></div>
-</section>
-<!-- scix-faq:end -->
+<h2 id="s2">2. 全国的价格，在上限以下变动</h2>
+<p>全国11月的平均，一次调频为2.90日元，离线类别为2.80日元，复合商品为2.47日元。上限都是10日元。</p>
+<p>申报多于购买量。11月全国，一次调频的申报为购买量的134%，复合商品为153%。离线类别为98%，几乎填满了。</p>
+<figure class="c57fig c57big c57-fig cbal-f16-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">图2</span>　全国平均价格的月度变化</figcaption><style>figure.cbal-f16-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cbal-f16-2 svg.c57-svg{display:block;width:100%;height:auto}figure.cbal-f16-2 .c57n{display:none}@media(max-width:900px){figure.cbal-f16-2 .c57w{display:none}figure.cbal-f16-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cbal-f16-2 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 468" role="img" aria-label="2024年4月至2026年11月全国月平均价格的3条线。一次调频在2.19～4.83日元之间，复合商品在2.39～3.72日元之间。离线类别从2024年5月的17.92日元起一直在14～19日元左右，2026年3月为14.03日元，4月的12.31日元后下降，11月为2.80日元。上限从19.51日元，2026年3月14日降为15日元，9月1日降为10日元。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="cbal-f16-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cbal-f16-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cbal-f16-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cbal-f16-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cbal-f16-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cbal-f16-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cbal-f16-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cbal-f16-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cbal-f16-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cbal-f16-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cbal-f16-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cbal-f16-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cbal-f16-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cbal-f16-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cbal-f16-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cbal-f16-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cbal-f16-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cbal-f16-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cbal-f16-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="20" y="30" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="500">日元/kW·30分钟</text><line x1="70" y1="380" x2="820" y2="380" stroke="#9AA3B2" stroke-width="1.3" stroke-linecap="round"/><text x="63" y="385" font-size="14.5" fill="#5B667A" text-anchor="end" font-weight="500">0</text><line x1="70" y1="300" x2="820" y2="300" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="63" y="305" font-size="14.5" fill="#5B667A" text-anchor="end" font-weight="500">5</text><line x1="70" y1="220" x2="820" y2="220" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="63" y="225" font-size="14.5" fill="#5B667A" text-anchor="end" font-weight="500">10</text><line x1="70" y1="140" x2="820" y2="140" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="63" y="145" font-size="14.5" fill="#5B667A" text-anchor="end" font-weight="500">15</text><line x1="70" y1="60" x2="820" y2="60" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="63" y="65" font-size="14.5" fill="#5B667A" text-anchor="end" font-weight="500">20</text><path d="M70,67.8 L618.9,67.8 L618.9,140 L749.7,140 L749.7,220 L820,220" fill="none" stroke="#8C96AE" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/><text x="76" y="59.8" font-size="14" fill="#5B667A" text-anchor="start" font-weight="600">上限 19.51日元</text><text x="623.9" y="132" font-size="14" fill="#5B667A" text-anchor="start" font-weight="600">15日元</text><text x="824" y="225" font-size="14" fill="#5B667A" text-anchor="start" font-weight="600">10日元</text><line x1="618.9" y1="46" x2="618.9" y2="380" stroke="#5B667A" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 4"/><text x="618.9" y="38" font-size="14" fill="#1F2A48" text-anchor="middle" font-weight="700">2026年3月14日 改为前一天、每30分钟</text><path d="M81.7,345 L105.2,329 L128.6,337.6 L152,336.6 L175.5,320.5 L198.9,331.5 L222.3,324.3 L245.8,318.4 L269.2,330.6 L292.7,332.5 L316.1,329.3 L339.5,327.8 L363,334.4 L386.4,323.5 L409.8,319 L433.3,309.9 L456.7,319.8 L480.2,325.6 L503.6,326.7 L527,315.5 L550.5,316.3 L573.9,308.5 L597.3,303.7 L620.8,311 L644.2,311.8 L667.7,302.7 L691.1,316.3 L714.5,310.7 L738,310.2 L761.4,325.3 L784.8,328.5 L808.3,333.6" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="808.3" cy="333.6" r="4.4" fill="#257de0" stroke="#FFFFFF" stroke-width="1.4"/><path d="M105.2,93.3 L128.6,68 L152,96.8 L175.5,135.5 L198.9,155.8 L222.3,114.2 L245.8,98.6 L269.2,94.2 L292.7,96.3 L316.1,87.2 L339.5,134.4 L363,139.4 L386.4,124.3 L409.8,93.6 L433.3,85 L456.7,103.8 L480.2,103.8 L503.6,99.8 L527,97.8 L550.5,89.3 L573.9,89.8 L597.3,89.8 L620.8,155.5 L644.2,183 L667.7,179.5 L691.1,192.5 L714.5,215.7 L738,225.8 L761.4,287.2 L784.8,337 L808.3,335.2" fill="none" stroke="#1E3A8A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="808.3" cy="335.2" r="4.4" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="1.4"/><path d="M81.7,337.3 L105.2,335.8 L128.6,336 L152,337.4 L175.5,326.6 L198.9,330.6 L222.3,326.6 L245.8,331.8 L269.2,339 L292.7,339.8 L316.1,340.2 L339.5,337.8 L363,341.8 L386.4,334.9 L409.8,335.8 L433.3,320.5 L456.7,330.9 L480.2,335 L503.6,338.9 L527,336.5 L550.5,331.5 L573.9,333.1 L597.3,334.2 L620.8,337.3 L644.2,333.8 L667.7,331.2 L691.1,337.8 L714.5,333.8 L738,330.4 L761.4,338.2 L784.8,337.9 L808.3,340.5" fill="none" stroke="#00b894" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="808.3" cy="340.5" r="4.4" fill="#00b894" stroke="#FFFFFF" stroke-width="1.4"/><line x1="813.3" y1="333.6" x2="822.3" y2="333.6" stroke="#257de0" stroke-width="1.2" stroke-linecap="round"/><text x="824.3" y="338.6" font-size="16" fill="#257de0" text-anchor="start" font-weight="800">一次调频 2.90</text><line x1="813.3" y1="335.2" x2="822.3" y2="356.8" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/><text x="824.3" y="361.8" font-size="16" fill="#1E3A8A" text-anchor="start" font-weight="800">离线类别 2.80</text><line x1="813.3" y1="340.5" x2="822.3" y2="380" stroke="#00b894" stroke-width="1.2" stroke-linecap="round"/><text x="824.3" y="385" font-size="16" fill="#00785F" text-anchor="start" font-weight="800">复合商品 2.47</text><line x1="81.7" y1="380" x2="81.7" y2="386" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="81.7" y="404" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600"><tspan x="81.7" dy="0">2024年</tspan><tspan x="81.7" dy="18.1">4月</tspan></text><line x1="222.3" y1="380" x2="222.3" y2="386" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="222.3" y="404" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600">10月</text><line x1="363" y1="380" x2="363" y2="386" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="363" y="404" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600"><tspan x="363" dy="0">2025年</tspan><tspan x="363" dy="18.1">4月</tspan></text><line x1="503.6" y1="380" x2="503.6" y2="386" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="503.6" y="404" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600">10月</text><line x1="644.2" y1="380" x2="644.2" y2="386" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="644.2" y="404" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600"><tspan x="644.2" dy="0">2026年</tspan><tspan x="644.2" dy="18.1">4月</tspan></text><line x1="784.8" y1="380" x2="784.8" y2="386" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="784.8" y="404" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600">10月</text><text x="20" y="458" font-size="14" fill="#4A5568" text-anchor="start" font-weight="500">离线类别：2024年4月无中标</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 402" role="img" aria-label="2024年4月至2026年11月全国月平均价格的3条线。一次调频在2.19～4.83日元之间，复合商品在2.39～3.72日元之间。离线类别从2024年5月的17.92日元起一直在14～19日元左右，2026年3月为14.03日元，4月的12.31日元后下降，11月为2.80日元。上限从19.51日元，2026年3月14日降为15日元，9月1日降为10日元。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="cbal-f16-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cbal-f16-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cbal-f16-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cbal-f16-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cbal-f16-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cbal-f16-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cbal-f16-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cbal-f16-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cbal-f16-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cbal-f16-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cbal-f16-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cbal-f16-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cbal-f16-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cbal-f16-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cbal-f16-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cbal-f16-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cbal-f16-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cbal-f16-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cbal-f16-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="14" y="14" width="14" height="14" rx="3" fill="#257de0"/><text x="34" y="26" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">一次调频</text><rect x="104" y="14" width="14" height="14" rx="3" fill="#1E3A8A"/><text x="124" y="26" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">离线类别</text><rect x="194" y="14" width="14" height="14" rx="3" fill="#00b894"/><text x="214" y="26" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">复合商品</text><text x="14" y="52" font-size="13" fill="#4A5568" text-anchor="start" font-weight="500">日元/kW·30分钟</text><line x1="40" y1="330" x2="300" y2="330" stroke="#9AA3B2" stroke-width="1.3" stroke-linecap="round"/><text x="33" y="335" font-size="13" fill="#5B667A" text-anchor="end" font-weight="500">0</text><line x1="40" y1="269.5" x2="300" y2="269.5" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="33" y="274.5" font-size="13" fill="#5B667A" text-anchor="end" font-weight="500">5</text><line x1="40" y1="209" x2="300" y2="209" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="33" y="214" font-size="13" fill="#5B667A" text-anchor="end" font-weight="500">10</text><line x1="40" y1="148.5" x2="300" y2="148.5" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="33" y="153.5" font-size="13" fill="#5B667A" text-anchor="end" font-weight="500">15</text><line x1="40" y1="88" x2="300" y2="88" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="33" y="93" font-size="13" fill="#5B667A" text-anchor="end" font-weight="500">20</text><path d="M40,93.9 L230.3,93.9 L230.3,148.5 L275.6,148.5 L275.6,209 L300,209" fill="none" stroke="#8C96AE" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/><text x="46" y="85.9" font-size="13" fill="#5B667A" text-anchor="start" font-weight="600">上限 19.51日元</text><text x="235.3" y="140.5" font-size="13" fill="#5B667A" text-anchor="start" font-weight="600">15日元</text><text x="302" y="201" font-size="13" fill="#5B667A" text-anchor="end" font-weight="600">10日元</text><line x1="230.3" y1="74" x2="230.3" y2="330" stroke="#5B667A" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 4"/><text x="225.3" y="221.1" font-size="13" fill="#1F2A48" text-anchor="end" font-weight="700"><tspan x="225.3" dy="0">3月14日起</tspan><tspan x="225.3" dy="16.9">前一天、30分钟</tspan></text><path d="M44.1,303.5 L52.2,291.4 L60.3,297.9 L68.4,297.2 L76.6,285 L84.7,293.3 L92.8,287.9 L100.9,283.4 L109.1,292.6 L117.2,294.1 L125.3,291.6 L133.4,290.6 L141.6,295.5 L149.7,287.3 L157.8,283.9 L165.9,277 L174.1,284.5 L182.2,288.9 L190.3,289.7 L198.4,281.2 L206.6,281.8 L214.7,275.9 L222.8,272.3 L230.9,277.8 L239.1,278.5 L247.2,271.6 L255.3,281.8 L263.4,277.6 L271.6,277.2 L279.7,288.6 L287.8,291 L295.9,294.9" fill="none" stroke="#257de0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="295.9" cy="294.9" r="3.6" fill="#257de0" stroke="#FFFFFF" stroke-width="1.4"/><path d="M52.2,113.2 L60.3,94.1 L68.4,115.8 L76.6,145.1 L84.7,160.5 L92.8,129 L100.9,117.2 L109.1,113.9 L117.2,115.5 L125.3,108.6 L133.4,144.3 L141.6,148 L149.7,136.6 L157.8,113.4 L165.9,106.9 L174.1,121.2 L182.2,121.2 L190.3,118.1 L198.4,116.6 L206.6,110.1 L214.7,110.5 L222.8,110.5 L230.9,160.2 L239.1,181 L247.2,178.4 L255.3,188.2 L263.4,205.7 L271.6,213.4 L279.7,259.8 L287.8,297.5 L295.9,296.1" fill="none" stroke="#1E3A8A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="295.9" cy="296.1" r="3.6" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="1.4"/><path d="M44.1,297.7 L52.2,296.6 L60.3,296.7 L68.4,297.8 L76.6,289.6 L84.7,292.6 L92.8,289.6 L100.9,293.6 L109.1,299 L117.2,299.6 L125.3,299.9 L133.4,298.1 L141.6,301.1 L149.7,295.9 L157.8,296.6 L165.9,285 L174.1,292.9 L182.2,296 L190.3,298.9 L198.4,297.1 L206.6,293.3 L214.7,294.5 L222.8,295.4 L230.9,297.7 L239.1,295 L247.2,293.1 L255.3,298.1 L263.4,295 L271.6,292.5 L279.7,298.4 L287.8,298.2 L295.9,300.1" fill="none" stroke="#00b894" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="295.9" cy="300.1" r="3.6" fill="#00b894" stroke="#FFFFFF" stroke-width="1.4"/><line x1="300.9" y1="294.9" x2="309.9" y2="294.9" stroke="#257de0" stroke-width="1.2" stroke-linecap="round"/><text x="311.9" y="299.9" font-size="14" fill="#257de0" text-anchor="start" font-weight="800">2.90</text><line x1="300.9" y1="296.1" x2="309.9" y2="315.7" stroke="#1E3A8A" stroke-width="1.2" stroke-linecap="round"/><text x="311.9" y="320.7" font-size="14" fill="#1E3A8A" text-anchor="start" font-weight="800">2.80</text><line x1="300.9" y1="300.1" x2="309.9" y2="336.5" stroke="#00b894" stroke-width="1.2" stroke-linecap="round"/><text x="311.9" y="341.5" font-size="14" fill="#00785F" text-anchor="start" font-weight="800">2.47</text><line x1="44.1" y1="330" x2="44.1" y2="336" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="44.1" y="354" font-size="13" fill="#0B1530" text-anchor="middle" font-weight="600"><tspan x="44.1" dy="0">2024年</tspan><tspan x="44.1" dy="16.2">4月</tspan></text><line x1="92.8" y1="330" x2="92.8" y2="336" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="92.8" y="354" font-size="13" fill="#0B1530" text-anchor="middle" font-weight="600">10月</text><line x1="141.6" y1="330" x2="141.6" y2="336" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="141.6" y="354" font-size="13" fill="#0B1530" text-anchor="middle" font-weight="600"><tspan x="141.6" dy="0">2025年</tspan><tspan x="141.6" dy="16.2">4月</tspan></text><line x1="190.3" y1="330" x2="190.3" y2="336" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="190.3" y="354" font-size="13" fill="#0B1530" text-anchor="middle" font-weight="600">10月</text><line x1="239.1" y1="330" x2="239.1" y2="336" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="239.1" y="354" font-size="13" fill="#0B1530" text-anchor="middle" font-weight="600"><tspan x="239.1" dy="0">2026年</tspan><tspan x="239.1" dy="16.2">4月</tspan></text><line x1="287.8" y1="330" x2="287.8" y2="336" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="287.8" y="354" font-size="13" fill="#0B1530" text-anchor="middle" font-weight="600">10月</text><text x="14" y="392" font-size="13" fill="#4A5568" text-anchor="start" font-weight="500">离线类别：2024年4月无中标</text></svg></div><p class="c57figline">离线类别从18日元左右降到2日元区间。一次调频和复合商品，在2〜5日元之间变动。</p></figure>
+<p>一次调频从2024年4月到2026年11月，月平均在2.19〜4.83日元之间。无论上限是19.51日元的时候，还是现在的10日元，价格都在上限以下决定。</p>
+<p>离线类别的走势不同。2025年4月〜2026年2月，月平均在15〜18日元区间。2026年3月开始下降，从9月起一下子降下来，10月为2.69日元，11月为2.80日元。相对于类别上限的申报，从4月的31%增加到11月的98%（<a class="c57x" target="_top" href="/zh-column-balancing-market-primary">COLUMN 15-2</a>「一次调频是什么」）。</p>
+<h2 id="s3">3. 12月，北海道的价格在上升</h2>
+<p>12月1〜20日的速报中，北海道的一次调频为6.61日元，离线类别为8.24日元。都比11月高出2日元以上。其他8个分区，3种商品要么下降，要么上升也在0.4日元以内。</p>
+<p>三次备用②没有上限。12月1〜20日，北海道为18.40日元，东北为15.89日元。三次备用②是为太阳能等预测不准而准备的商品。</p>
+<p>12月的价格，等月份结束后会重新统计。速报值之后可能会换成确报值。每天的走势，见"储能电站的市场笔记"。</p>
+<h2 id="check">在自己公司要确认的事</h2>
+<ul class="c57chk"><li>把储能电站所在分区的价格，和运营公司（聚合商）明细中的价格并排来看。</li><li>在离线类别申报的储能电站，要问运营公司：10月以来的价格下降，是否已算进他们的预测。</li><li>不要凭1个月的价格做决定，要看半年以上的走势。价格每个月变化很大。</li></ul>
+<p class="c57next">按这样的价格，2MW 的储能电站能赚多少呢？COLUMN 56 按分区做了计算。</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 15 各页"><p class="sxf-lb"><b>COLUMN 15</b>本系列共6篇，您刚读完第5篇。</p><a class="sxf-next" target="_top" href="/zh-column-balancing-market-future" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxf-tx"><span class="sxf-k">接着读　15-3 今后</span><span class="sxf-t">辅助服务市场今后会怎样变化</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/zh-column-balancing-market" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 15 总览</span><span class="sxf-h">辅助服务市场是什么</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-balancing-market-primary" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="sxf-tx"><span class="sxf-n">15-2 一次调频</span><span class="sxf-h">一次调频是什么</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-eprx" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 25 交易所</span><span class="sxf-h">EPRX（电力供需调整力交易所）是什么</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-day-ahead" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 29 日前交易</span><span class="sxf-h">辅助服务市场的日前交易化是什么</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-area-data" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 16 各区价格<span class="sxf-here">当前页</span></span><span class="sxf-h">辅助服务市场的交易实绩</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-balancing-market-future" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxf-tx"><span class="sxf-n">15-3 今后</span><span class="sxf-h">辅助服务市场今后会怎样变化</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">数字的计算方法</h2>
+<ul class="c57notes"><li>本公司汇总 EPRX 公布的交易结果（速报值）所得的值。11月为1〜30日、12月为1〜20日交割的部分（2026年12月19日获取）。月份结束后，可能会换成确报值。</li><li>分区为"按 TSO"（该分区输配电公司买下的部分）。平均价格，是把每30分钟的平均中标价格，按中标量加权后在月内平均的值。全国的值，与本公司月报（2026年12月号）的表一致。</li><li>11月各分区的值（日元，每1kW・30分钟）。一次调频：北海道4.07・东北2.96・东京2.05・中部2.57・北陆2.94・关西3.11・中国2.36・四国1.13・九州4.43。离线类别：5.48・1.97・1.19・1.96・3.36・5.96・4.38・4.60・2.08。复合商品：3.08・3.27・2.10・2.18・2.42・2.01・1.96・0.91・3.57（顺序相同）。</li><li>12月1〜20日的北海道：一次调频6.61・离线类别8.24・复合商品4.79・三次备用②18.40。东北的三次备用②15.89。</li><li>全国的月度值，为2024年4月〜2026年11月。月平均使用交易所确定的值（确报值），按每30分钟的中标量加权。11月为确定之前的值（速报值）。到2026年3月13日为止每3小时一段，3月14日起每30分钟一段，也按时段的长度（3小时相当于6个30分钟）加权。离线类别在2024年4月没有中标。</li><li>不足的比例（购买量中没能买到的比例），本页没有统计。因为有跨分区购买的部分，有的月份各分区的中标量会超过购买量。</li></ul>
+<h2 id="sources">出处</h2>
+<ul class="source-list"><li>交易实绩（交易结果 确报值・速报值・2024年4月〜2026年12月20日交割部分）（电力供需调整力交易所）（日文：取引実績）<a href="https://www.eprx.or.jp/information/results.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/results.php</a></li><li>储能电站的市场笔记 2026年12月号（ScienceX・2026年12月1日）（日文：蓄電所の市場ノート）<a target="_top" href="/research/2026-12" hreflang="ja">https://www.scix.co.jp/research/2026-12</a></li><li>关于辅助服务市场的ΔkW上限价格（电力供需调整力交易所・2026年7月30日）（日文：需給調整市場のΔkW上限価格について）<a href="https://www.eprx.or.jp/information/post.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/post.php</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/zh-knowledge" class="back-link c57back">← 返回洞见一览</a>
 <!-- scix-role:begin -->
-<aside class="scix-role" data-scix-role><div class="sr-t">相关话题，详见以下文章</div><a target="_top" href="/zh-column-balancing-market">五项商品与复合中标的机制，见“理解日本辅助服务市场的商品结构” →</a><a target="_top" href="/zh-column-balancing-saturation-volume">募集量1σ化减掉了什么，见“1σ化究竟减掉了多少” →</a><a target="_top" href="/zh-column-eprx">交易所本身与参与方式，见“EPRX（电力供需调整力交易所）是什么” →</a><a target="_top" href="/zh-column-price-cap">上限价降至10日元会减掉多少，见“天花板，下调5日元” →</a></aside>
+<aside class="scix-role" data-scix-role><div class="sr-t">相关话题，详见以下文章</div><a target="_top" href="/zh-column-balancing-market">五项商品与复合中标的机制，见“辅助服务市场是什么” →</a><a target="_top" href="/zh-column-balancing-saturation-volume">募集量1σ化减掉了什么，见“1σ化究竟减掉了多少” →</a><a target="_top" href="/zh-column-eprx">交易所本身与参与方式，见“EPRX（电力供需调整力交易所）是什么” →</a><a target="_top" href="/zh-column-price-cap">上限价降至10日元会减掉多少，见“天花板，下调5日元” →</a></aside>
 <!-- scix-role:end -->
 <!-- scix-cluster:begin -->
 <p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">本主题的全貌：<a target="_top" href="/zh-guide-balancing-market" style="color:#1F2A48;font-weight:700">EPRX与日本辅助服务市场指南 →</a></p>
@@ -630,354 +471,19 @@ p{margin-bottom:20px}
 <div class="author-box">
   <div class="ab-label">本文监修</div>
   <div><span class="ab-name"><a href="/zh-company" target="_top" rel="author">中岛晋也</a></span>（Science X Inc. 代表董事、工学博士）</div>
-  <p style="margin:6px 0 0">从事日本电网侧储能电站的开发、买卖与技术尽职调查。本文基于实际项目的组建与评估经验撰写并监修。</p>
-</div>
-
-<div class="cta-section">
-  <h3>关于能源事业的咨询</h3>
-  <p>仅凭文章无法判断的项目专属信息，<br>可在蓄电所市场免费登记后查看，也欢迎通过表单垂询。</p>
-  <a target="_top" href="https://www.scix.co.jp/zh-contact" class="cta-btn">联系我们 →</a>
+  <p style="margin:6px 0 0">从事日本电网侧储能电站的开发、买卖与技术尽职调查。本文基于实际项目的组建与评估经验撰写并监修。本中文版译自日文原文，法律与税务事项以日文一手资料为准。</p>
 </div>
 
 </div>
-<script>
-const P = {
-"一次在线":{
-"北海道":{"d":[75,75,75,75,75,75,74,75,75,75,75,75,76,76,76,77,77,77,77,77,77,77,77,77,77,77,77,76,76,76,75,75,75,75,75,75,75,75,75,75,75,75,75,76,76,76,76,76],"a":[147,82.658,123,115,88,54.668,80.968,34.658,192.04,152.658,191.05,150.668,207.04,158.74,95,93,92,84,114,103,152.317,89.74,136,91.74,133.3,93.658,137,107.99,132,107,77,76.99,75,114,107,106,108,112,120,121,125,121,121,132,133,91,116,130],"p":[6.43,4.84,2.44,1.65,2.57,6.58,13.47,11.39,8.35,6.61,8.34,5.86,8.38,6.49,4.73,2.16,2.04,1.01,1.28,1.17,6.06,1.84,6.27,2.16,6.32,1.89,5.18,1.77,4.43,2.52,5.49,6.1,2.57,5.27,5.12,6.24,6.88,8.43,6.66,6.47,4.94,4.94,4.84,5.05,4.99,4.77,4.83,4.91],"s":-52.1,"ap":5.1},
-"东北":{"d":[191,191,191,191,191,191,190,190,190,190,190,190,201,207,213,217,217,217,145,145,147,148,147,147,146,146,146,145,144,143,211,211,211,209,206,203,201,201,201,200,200,200,111,111,111,111,110,110],"a":[59.07,59.07,59.07,59.07,59.07,59.07,59.07,59.07,59.07,59.07,59.07,59.07,71.07,60.4,71.07,71.07,71.07,71.07,81.07,81.07,93.07,93.07,93.07,93.07,94.42,94.42,94.42,94.42,82.42,82.42,72.42,72.42,72.42,72.42,72.42,72.42,72.42,72.42,72.42,72.42,72.42,72.42,60.42,60.42,58.52,58.52,58.52,58.52],"p":[6.38,6.5,7.26,7.16,7.06,6.75,6.5,6.46,6.46,6.42,6.32,6.28,5.91,6.17,6.81,7.81,6.87,7.81,7.06,7.06,7.79,7.79,7.79,7.83,7.89,7.44,7.07,6.04,5.79,5.36,4.79,5.35,6.82,6.54,5.78,5.35,6.19,7.94,5.89,5.66,5.43,5.28,6.02,6.25,6.08,6.7,6.16,6.17],"s":59.3,"ap":6.5},
-"东京":{"d":[604,604,604,604,602,602,600,601,602,602,602,602,622,630,636,640,640,640,629,629,629,629,626,626,624,624,624,624,624,623,622,623,623,623,623,623,624,624,624,623,621,621,621,621,621,619,618,617],"a":[310.149,296.383,321.29,359.94,355.904,355.904,363.889,361.969,369.823,347.158,342.165,336.649,346.302,372.588,354.938,347.084,441.992,423.47,486.129,486.13,505.005,529.11,486.03,437.947,461.742,474.242,439.858,449.588,436.946,476.607,431.201,406.617,423.561,366.688,454.158,379.425,387.508,387.232,408.682,340.153,336.78,329.521,314.201,363.252,363.185,395.699,420.248,361.825],"p":[2.77,2.97,2.52,2.75,2.48,2.46,2.88,2.92,2.88,3.08,3.22,3.19,3.61,3.15,3.62,3.23,3.28,3.6,3.56,3.57,2.91,3.35,4.54,4.44,4.23,4.19,3.93,4.01,3.94,4,3.65,2.85,2.82,4.21,4.09,4.95,4.13,3.98,4.47,3.58,4.5,4.18,4.12,4.19,3.65,3.71,3.62,4.74],"s":36.3,"ap":3.6},
-"中部":{"d":[59,59,59,59,59,58,58,58,58,58,58,58,68,72,75,78,78,78,83,83,83,82,81,80,77,77,77,77,77,77,75,75,75,75,75,74,73,73,73,73,73,72,70,70,70,69,67,65],"a":[59,59,59,59,59,58,58,58,58,21.675,55.819,58,23.665,49.336,75,78,69.174,75.815,23.665,23.665,23.665,25.66,25.66,25.66,46.356,21.671,21.671,31.039,77,68.099,75,75,52.859,52.471,21.671,26.662,73,73,73,73,32.355,72,70,21.675,21.675,69,67,65],"p":[2.34,1.76,1.85,2.33,2.56,3.18,1.28,2.18,1.68,14.07,6.69,1.14,14.87,8.44,1.82,3.28,5.9,6.34,14.92,14.91,14.91,14.93,14.92,14.92,8.64,14.92,14.92,11.71,4.3,7.62,4.81,2.36,7.67,7.93,14.92,12.15,3.74,3.21,1.98,0.83,10.27,2.23,0.73,14.92,14.87,1.74,1.5,1.45],"s":27.6,"ap":7.1},
-"北陆":{"d":[57,57,57,57,57,57,57,57,57,57,57,57,60,61,62,63,63,63,65,64,65,65,65,65,65,65,65,65,65,65,66,65,66,66,66,66,66,66,66,65,64,62,62,62,62,62,61,61],"a":[57,57,57,56.372,46.686,39.906,19,33.943,35,34,34,19,19,21,27.895,24.918,21,21,41,44,48,46,50,51,60,60,60,60,65,59,66,65,50,54,58,66,51.596,58.99,48,47,46,44,48,23,29.542,62,61,61],"p":[0.39,0.39,1.74,5.83,4.59,2.9,2.61,7.21,1.18,2.08,2.46,2.54,2.21,1.35,6.35,3.81,3.87,3.56,0.68,1.34,7.73,7.73,10.81,12.68,10.2,10.81,15,15,14.99,15,14.99,11.46,2.71,5.57,2.69,4.04,6.34,6.93,5.2,1.12,3.38,3.68,2.93,3.2,3.75,3.3,3.57,4.91],"s":26.2,"ap":5.6},
-"关西":{"d":[258,258,258,258,257,257,256,257,257,257,257,257,272,276,280,284,284,284,280,280,280,279,278,277,276,276,276,276,276,276,278,279,279,279,278,278,273,273,273,272,271,271,270,271,271,270,268,267],"a":[252.154,258,258,240.129,225.061,223.853,256,257,238.831,257,248.834,257,265.887,251.887,236.016,254.64,239.887,239.887,217.375,217.555,280,279,278,277,247.887,223.338,247.887,252.887,268.002,227.887,278,279,279,279,278,278,273,273,273,269.072,271,271,265.924,271,271,270,268,267],"p":[2.76,2.23,3.69,2.9,2.95,2.85,3.74,2.52,3.51,2.56,2.22,3.52,2.45,2.48,3.61,3.86,2.63,3.56,2.54,2.49,2.29,2.5,3.18,3.85,3.14,3.46,6.93,6.25,5.45,4.61,4.77,3.39,3.25,3.15,3.11,4.08,4.43,4.33,3.63,3.36,2.56,2.69,3.34,2.68,2.49,2.86,3.05,2.71],"s":4.8,"ap":3.3},
-"中国":{"d":[142,142,142,142,141,141,141,141,141,141,141,141,144,145,146,147,147,147,149,150,150,150,150,150,148,148,148,147,147,147,147,147,147,147,147,147,147,147,147,147,146,146,144,144,144,144,143,143],"a":[54.021,95.6,60.438,58.233,56.433,16.867,75.852,77.164,11.711,44.123,11.711,32.072,56.52,70.711,77.486,77.486,46.787,59.787,15.777,13.787,60.798,69.112,97.962,97.962,45.711,23.711,32.355,64.759,62.777,99.729,134.976,134.976,113.877,122.877,49.386,129.877,105.729,106.729,112.384,108.99,146,109.698,107.729,70.978,98,111.608,106.61,110.397],"p":[1.65,2.45,2.37,1.52,1.41,2.36,2.98,3.12,11.82,4.31,11.88,5.08,3.14,3.02,2.29,2.29,4.67,4.92,13.09,12.96,4.14,3.77,3.91,4.07,4.39,6.75,7.45,2.66,2.33,5.06,5.96,6.92,5.07,6.07,4.03,5.62,5.47,6.84,6.76,5.31,4.22,4.86,4.16,3.3,3.35,3.26,3.4,1.96],"s":47.7,"ap":4.8},
-"四国":{"d":[40,40,40,40,40,40,40,40,40,40,40,40,43,44,45,46,46,46,47,48,48,48,48,48,48,49,49,48,48,48,45,45,45,45,44,43,41,41,41,41,41,41,41,41,41,41,41,41],"a":[42,42,42,42,42,42,43,44,44,44,44,44,45,44,45,46,47,47,50,51,48,48,49,58,59,60,50,54,53,53,51,51,51,51,49,47,41,41,41,41,41,41,43,45,45,45,44,44],"p":[0.51,0.51,0.72,0.77,0.83,0.84,1.06,1.36,1.36,1.37,1.29,1.08,5.17,5.33,6.16,6.18,3.89,5.14,5.03,6.8,8.96,8.85,9.05,8.58,7.04,6.63,9.14,8.89,9.72,4.7,3.26,4.34,3.26,3.7,3.23,3.23,4.34,4.34,4.51,2.74,5.38,2.74,1.36,1.59,1.55,0.97,1.04,0.79],"s":-7.1,"ap":3.9},
-"九州":{"d":[161,161,161,161,161,161,161,161,161,161,161,161,164,166,168,169,169,169,175,176,176,176,177,175,175,175,175,175,175,174,171,171,171,170,168,167,164,164,164,164,164,164,164,166,166,165,165,164],"a":[160.229,160.229,94.219,160.229,160.229,160.229,159.784,161,161,91.774,89.784,91.774,94.714,94.714,94.714,92.724,96.71,104.71,106.548,108.538,111.016,107.038,107.038,101.212,99.222,99.222,105.04,105.04,107.038,107.038,111.016,107.038,107.038,108.538,106.548,106.548,107.375,106.375,105.114,105.114,131.74,105.114,104.471,101.22,121.049,137.72,131.82,126.82],"p":[5.72,4.29,3.77,3.54,4.28,5.28,5.63,6.03,6.34,6.67,6.89,7.14,7.24,7.16,6.82,6.67,8.51,9.21,7.92,8.13,8.38,8.22,8.36,8.19,7.69,7.84,9.85,10.24,12.34,12.57,12.44,11.77,12.09,12.62,11.27,13.1,12.63,12.6,12.66,11.46,7.07,8.55,7.48,7.18,6.37,5.48,5.73,6.16],"s":31.2,"ap":8.3}
-},
-"一次离线":{
-"北海道":{"d":[17,17,17,17,17,17,16,17,17,17,17,17,18,18,18,19,19,19,19,19,19,19,19,19,19,19,19,18,18,18,17,17,17,17,17,17,17,17,17,17,17,17,17,18,18,18,18,18],"a":[3.918,5.908,5.908,5.908,5.908,3.918,3.918,5.908,5.908,5.908,3.918,3.918,3.94,1.99,0,0,0,0,0,0,5.908,1.99,1.99,3.94,0,5.908,1.99,1.99,1.99,0,0,1.99,1.99,1,0,3.918,1.95,3.94,1.99,1.99,1.99,0,0,1.99,1,0,0,0],"p":[1.97,5.35,5.35,5.35,5.35,1.97,1.97,5.35,5.35,5.35,1.97,1.97,7.04,14,0,0,0,0,0,0,6.36,14,14,8.3,0,6.78,14,14,14,0,0,14,14,14,0,3.11,2.48,2.44,1.7,1.7,1.7,0,0,1.5,10,0,0,0],"s":86.3,"ap":6.9},
-"东北":{"d":[36,36,36,36,36,36,35,35,35,35,35,35,46,52,58,62,62,62,76,76,78,79,78,78,77,77,77,76,75,74,56,56,56,54,51,48,46,46,46,45,45,45,42,42,42,42,41,41],"a":[1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,1.9,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,1.35,1.35,1.35,1.35],"p":[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15],"s":95.4,"ap":15},
-"东京":{"d":[73,73,73,73,71,71,69,70,71,71,71,71,91,99,105,109,109,109,98,98,98,98,95,95,93,93,93,93,93,92,91,92,92,92,92,92,93,93,93,92,90,90,90,90,90,88,87,86],"a":[41.43,45.311,52.571,56.502,52.466,52.466,60.451,58.531,58.531,60.451,62.45,62.45,65.606,67.386,67.386,67.386,64.486,64.486,64.486,64.486,64.486,64.486,64.486,62.496,56.386,56.386,56.386,56.386,56.386,56.386,54.216,54.216,54.216,52.436,54.216,54.216,65.486,65.486,65.486,65.486,65.486,65.486,60.55,60.55,58.659,54.789,54.789,49.285],"p":[10.38,10.15,10.75,10.92,10.06,10.06,10.61,10.46,10.46,10.61,10.69,10.69,10.7,10.64,10.64,10.64,10.95,10.95,10.95,10.95,10.95,10.95,10.95,10.99,11.02,11.02,11.02,11.02,11.02,11.02,11.13,11.13,11.13,11.22,11.13,11.13,10.93,10.93,10.93,10.93,10.93,10.93,11.01,11.01,11.19,11.61,11.61,12.09],"s":33.2,"ap":10.9},
-"中部":{"d":[63,63,63,63,63,62,62,62,62,62,62,62,72,76,79,82,82,82,87,87,87,86,85,84,81,81,81,81,81,81,79,79,79,79,79,78,77,77,77,77,77,76,74,74,74,73,71,69],"a":[0,0,0,0,0,0,0,3.166,0,21.675,23.665,0,23.665,23.665,0,4.994,23.665,23.665,23.665,23.665,23.665,25.66,25.66,25.66,23.661,21.671,21.671,21.671,0,21.671,0,0,21.671,21.671,21.671,19.676,0,0,0,0,21.675,4.987,0,21.675,21.675,0,0,0],"p":[0,0,0,0,0,0,0,14.94,0,14.07,14.16,0,14.87,14.87,0,14.9,14.91,14.91,14.92,14.91,14.91,14.93,14.92,14.92,14.92,14.92,14.92,14.92,0,14.92,0,0,14.87,14.87,14.92,14.91,0,0,0,0,14.87,14.92,0,14.92,14.87,0,0,0],"s":84.4,"ap":14.8},
-"北陆":{"d":[21,21,21,21,21,21,21,21,21,21,21,21,24,25,26,27,27,27,29,28,29,29,29,29,29,29,29,29,29,29,30,29,30,30,30,30,30,30,30,29,28,26,26,26,26,26,25,25],"a":[0,0,0,15.828,7.686,1.988,0,12.535,0,0,0,0,0,0,9.895,3.918,0,0,0,0,0,0,0,0,0,0,0,0,5,0,6,4.928,0,0,0,0,11.712,11.89,8.027,0,0,8.774,3.85,0,0,4.568,0,13.762],"p":[0,0,0,14.89,14.88,14.9,0,13.46,0,0,0,0,0,0,14.9,14.85,0,0,0,0,0,0,0,0,0,0,0,0,14.91,0,14.9,14.92,0,0,0,0,14.91,14.9,14.92,0,0,14.82,14.68,0,0,14.74,0,14.85],"s":89.7,"ap":14.8},
-"关西":{"d":[78,78,78,78,77,77,76,77,77,77,77,77,92,96,100,104,104,104,100,100,100,99,98,97,96,96,96,96,96,96,98,99,99,99,98,98,93,93,93,92,91,91,90,91,91,90,88,87],"a":[29.185,21.332,30.974,17.491,15.829,21.537,37.287,17.6,35.347,15.522,17.462,41.127,17.462,17.462,31.232,32.215,17.462,17.462,17.462,17.462,17.462,17.462,17.462,17.462,17.462,17.462,17.462,17.462,34.133,17.462,19.452,26.421,17.462,3.977,17.462,10.575,27.425,27.247,31.11,39.137,13.614,25.376,35.287,17.462,12.058,24.776,27.962,19.587],"p":[13.89,13.53,13.48,11.37,10.9,11.76,14.15,12.42,13.54,11.29,11.52,14.1,13.34,13.24,14.02,14.05,13.37,13.37,13.37,13.37,13.37,13.37,13.37,13.37,13.37,13.37,13.37,13.37,14.13,13.37,13.53,13.89,13.37,14.95,13.37,12.73,13.93,13.92,14.05,14.22,12.91,13.8,14.09,13.37,14.25,13.74,14.59,14.91],"s":75.9,"ap":13.4},
-"中国":{"d":[71,71,71,71,70,70,70,70,70,70,70,70,73,74,75,76,76,76,78,79,79,79,79,79,77,77,77,76,76,76,76,76,76,76,76,76,76,76,76,76,75,75,73,73,73,73,72,72],"a":[2.8,10.653,7.005,2.8,1,1,11.711,15.697,11.711,11.711,11.711,11.711,10.711,10.711,10.711,10.711,13.787,13.787,15.777,13.787,13.787,13.787,10.711,10.711,10.711,10.711,10.711,10.711,8.729,8.729,22.41,16.513,8.729,22.214,8.729,15.616,8.729,8.729,9.729,9.729,9.961,9.729,9.729,9.729,15.133,19.522,20.904,9.927],"p":[11.98,14.11,11.81,8.45,14.99,14.99,12.6,12.61,11.82,11.83,11.88,12.6,12.38,12.38,12.38,12.38,12.96,12.96,13.09,12.96,12.96,12.96,12.38,12.38,12.38,12.38,12.38,12.38,12.21,12.21,13.83,13.44,12.21,12.59,12.21,13.15,12.21,12.21,12.5,12.5,13.16,12.5,12.5,12.5,11.77,13.71,12.88,13.38],"s":84.8,"ap":12.6},
-"四国":{"d":[7,7,7,7,7,7,7,7,7,7,7,7,10,11,12,13,13,13,14,15,15,15,15,15,15,16,16,15,15,15,12,12,12,12,11,10,8,8,8,8,8,8,8,8,8,8,8,8],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"s":100,"ap":0},
-"九州":{"d":[58,58,58,58,58,58,58,58,58,58,58,58,61,63,65,66,66,66,72,73,73,73,74,72,72,72,72,72,72,71,68,68,68,67,65,64,61,61,61,61,61,61,61,63,63,62,62,61],"a":[13.229,13.229,15.219,13.229,13.229,13.229,12.784,14,14,14.774,12.784,14.774,17.714,17.714,17.714,15.724,19.71,19.71,21.548,23.538,26.016,22.038,22.038,16.212,14.222,14.222,20.04,20.04,22.038,22.038,26.016,22.038,22.038,23.538,21.548,21.548,20.114,20.114,20.114,20.114,23.73,20.114,18.21,16.22,16.71,16.71,14.81,14.81],"p":[11.68,10.63,9.15,10.48,10.48,10.48,9.63,8.37,8.49,8.81,9.63,10.23,11.03,10.9,10.83,11.79,13.43,13.43,13.65,13.69,13.53,13.6,13.6,14.04,14.05,14.05,14.23,14.23,13.51,13.51,13.15,13.5,13.42,12.97,11.04,11.06,9.33,8.66,8.59,8.66,7.59,8.44,7.53,7.79,8.78,8.78,7.98,12.28],"s":71.7,"ap":11.1}
-},
-"二次①":{
-"北海道":{"d":[77,77,77,77,76,77,76,76,76,77,77,77,76,76,76,76,75,75,75,76,76,76,76,76,77,77,77,77,77,76,71,71,71,71,71,71,71,71,71,72,71,72,71,76,76,77,77,77],"a":[108.332,47,151.342,143.342,117.342,25,77.05,28.75,155.132,116.75,158.132,118.75,167.05,117.75,124,76,75,77,141,97,119.05,107.75,135.01,55.75,116.3,114,124.01,100,124.01,131,106,79,71.01,90,87,86,95.8,95.81,87.75,87.75,84,84,100,89,89,77,102,90],"p":[8.29,7.12,2.04,1.38,2.01,12.9,14.06,12.63,9.11,7.05,9.08,6.16,9.25,7.05,3.83,2.42,2.28,1.12,1.2,1.29,7.04,1.25,6.04,1.88,7.1,1.35,5.45,1.67,4.53,2.49,5.96,7.46,1.75,5.22,5.12,6.33,6.95,8.57,6.87,6.63,5.12,5.12,5.1,5.38,5.22,5.12,5.1,5.17],"s":-34.8,"ap":5.4},
-"东北":{"d":[180,180,179,180,180,180,180,182,183,183,183,183,196,199,206,209,209,209,141,141,145,145,145,145,145,145,145,143,142,141,199,199,199,196,192,189,184,184,184,183,182,182,95,97,97,96,96,97],"a":[51,51,51,51,51,51,51,51,51,51,51,51,68,68,68,68,68,68,143,143,160,160,160,160,160,160,160,160,143,143,68,68,68,68,68,68,68,68,68,68,68,68,51,51,51,51,51,51],"p":[3.63,3.84,5.19,5.01,4.82,4.28,3.84,3.76,3.76,3.7,3.52,3.44,3.61,3.83,5.02,6.57,5.1,6.57,5.17,5.17,6.16,6.16,6.16,6.21,6.16,5.59,5.11,3.79,3.18,2.56,1.58,2.41,4.78,4.35,3.15,2.41,3.8,6.68,3.31,2.93,2.59,2.36,2.64,3.04,3.24,4.33,3.38,3.4],"s":49.9,"ap":4.2},
-"东京":{"d":[570,570,569,570,570,570,569,573,575,576,576,576,594,603,604,606,604,604,598,598,597,598,593,598,607,608,608,603,599,595,577,577,577,577,577,577,575,574,575,574,571,573,577,584,584,583,583,584],"a":[409.119,381.668,409.119,409.119,409.119,409.119,409.119,409.119,416.973,377.209,345.092,361.465,366.542,406.413,378.96,371.106,520.498,484.786,598,598,630.251,660.257,604.962,555.979,640.235,594.869,664.481,649.509,652.269,760.341,660.358,642.052,656.164,538.183,681.294,570.273,595.453,574,531.51,442.455,406.891,388.595,384.006,463.342,474.992,524.08,563.785,447.784],"p":[1.64,1.75,0.92,0.74,0.7,0.77,1.08,1.33,1.33,1.34,1.4,1.4,1.94,1.6,1.98,1.46,1.9,2.11,2.79,2.8,1.9,2.36,3.56,3.28,3.28,3.34,2.88,2.93,2.94,2.91,2.57,1.72,1.75,2.98,2.68,3.61,2.7,2.56,3.23,1.85,3.4,2.54,2.77,2.81,2.28,2.47,2.44,4.07],"s":13,"ap":2.3},
-"中部":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,10,12,12,12,9,9,9,7,6,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"a":[305.506,434.55,113.249,484.606,491.413,387.326,453.657,425.85,217.918,56,88.154,178.776,149,207.671,287,298.006,85.92,215.73,276,275,284,286,287,288,367.695,365,363,376.368,442,413.428,409,409,353.188,332.8,252,215.986,169.596,197.319,184.655,166.933,41.68,126.886,187.59,49,59,131,131,131],"p":[0.9,1.01,2.47,2.65,2.98,2.76,1.62,1.15,1.75,1.2,1.09,1.01,1.04,0.9,1.51,2.3,1.2,2.52,0.78,0.88,1.03,1.15,2.15,2.72,2.06,2.39,5.64,5.01,4.4,4.49,4.72,2.34,2.46,3.12,2.24,4.24,3.69,3.17,1.99,0.87,0.7,1.03,0.74,0.7,0.95,1.36,1.25,1.3],"s":-12605.6,"ap":2.1},
-"北陆":{"d":[48,48,48,48,48,48,49,49,49,49,49,49,49,49,49,49,49,49,50,51,53,53,53,54,51,51,51,51,51,51,50,50,50,49,49,49,48,48,47,48,48,48,48,49,49,49,49,49],"a":[93,93,48,48,4.05,19.174,49,49,2.25,13.656,3.292,47.722,38.362,1.598,3.55,5.132,5.232,3.788,1.244,4.424,55,53,57,131,140,110,140,110,140,64,65,65,1.76,14.372,12.342,8.558,11.606,21.068,11.404,3.082,20.158,1.718,21.134,49,49,49,65,49],"p":[0.39,0.39,2.25,2.23,2.54,2.61,2.61,3.51,3.47,3.53,3.23,2.54,2.21,2.54,3.53,3.49,5.27,5.73,3.69,5.38,7.73,7.73,10.81,12.68,10.2,10.81,15,15,15,15,15,11.19,11.47,13.08,4.51,4.67,5.12,6.61,6.61,4.88,4.52,4.41,3.61,3.72,3.84,2.89,3.53,2.18],"s":13.5,"ap":6.1},
-"关西":{"d":[233,233,233,233,233,233,236,237,237,237,237,237,239,240,240,241,240,240,239,239,241,241,239,241,243,243,243,242,240,239,227,227,227,227,227,226,225,224,225,225,225,225,230,236,237,238,238,238],"a":[41.885,41.885,41.885,41.885,41.885,0,0,0,0,0,0,0,0,39.386,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,39.386,39.386,81.271],"p":[0.39,0.39,0.39,0.39,0.39,0,0,0,0,0,0,0,0,0.39,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.39,0.39,0.39],"s":96.4,"ap":0.4},
-"中国":{"d":[115,115,115,115,114,115,115,116,116,116,116,116,118,118,118,119,118,118,119,119,121,122,122,122,124,124,124,123,123,123,116,116,116,116,116,115,115,115,115,115,115,115,116,116,116,116,116,116],"a":[140.124,140.124,115,115,114,34.484,92.989,91.792,0,0,0,0,0,0,172.157,170.424,0,0,0,0,0,0,0,0,0,0,0,139.522,136.251,0,137.727,122.053,140.719,116.261,0,124.125,99.739,115,117.261,117.261,117.261,117.261,116,0,20.984,139.797,149.697,149.697],"p":[1.08,1.08,0.98,0.98,0.97,1.56,0.97,0.98,0,0,0,0,0,0,0.72,0.71,0,0,0,0,0,0,0,0,0,0,0,0.78,0.79,0,4.61,6.11,4.62,4.6,0,4.3,4.86,6.36,6.36,4.61,4.25,4.14,3.33,0,1.56,0.52,0.63,0.63],"s":40.4,"ap":2.6},
-"四国":{"d":[38,38,38,38,38,38,39,40,40,40,40,40,43,45,46,47,47,47,50,51,52,52,52,52,54,54,54,53,53,52,45,45,45,44,43,43,41,41,41,40,40,39,39,40,40,40,40,40],"a":[42,42,42,42,42,42,43,44,44,44,44,44,39,37,36,37,47,47,50,51,52,52,52,52,54,54,54,53,53,52,45,45,45,44,43,42,15,15,41,40,40,36,43,45,45,45,44,44],"p":[0.51,0.51,0.72,0.77,0.83,0.84,1.06,1.36,1.36,1.37,1.29,1.08,5.6,5.81,6.76,6.78,4.12,5.37,5.26,7.02,9.16,9.09,9.32,9.1,7.58,7.17,9.4,7.5,8.59,2.9,3.41,4.63,3.41,3.95,3.38,3.36,2.14,2.14,4.98,3.19,5.83,3.13,1.36,1.59,1.55,0.97,1.04,0.79],"s":0.6,"ap":3.9},
-"九州":{"d":[138,138,138,138,138,138,140,142,142,143,143,143,148,149,151,152,152,152,163,165,167,167,164,165,164,166,166,166,166,166,153,153,153,151,147,145,140,140,140,140,139,140,140,144,145,145,145,145],"a":[336,336,138,159,159,159,161,163,163,143,143,143,148,149,151,152,152,198,320,335,464.446,413.688,508,508,542,590,542,510,508,420,286.07,206.07,158,151,147,145,140,140,140,140,139,140,140,144,145,145,145,145],"p":[4.86,3.4,2.36,2.85,3.65,4.72,5.2,5.69,6.01,5.78,5.96,6.07,5.89,5.81,5.41,5.13,6.76,7.74,5.88,5.99,6.19,6.22,6.44,6.52,6.12,6.38,8.32,8.74,11.48,11.8,11.66,10.77,11.24,12.04,10.86,13.17,13.25,13.25,13.25,11.76,8.28,8.27,7.24,6.76,6.48,6.15,6.27,6.15],"s":-61.8,"ap":7.5}
-},
-"二次②":{
-"北海道":{"d":[47,48,48,48,47,48,55,62,72,75,75,75,91,91,91,89,87,87,75,75,74,75,75,75,71,72,70,72,72,72,77,77,76,73,72,67,56,56,56,55,53,51,48,47,48,48,48,48],"a":[95.26,23.99,148,142.99,115,0,52.05,5.74,141.04,93.74,141.05,93.75,144.04,122,122,136,135,142,141,138,121.723,109.74,137,78.623,127,126.872,126,110.84,126,131,125,125,125.99,121,120,121,113,111,112,111,110,109,103,104,102,107,104,105],"p":[7.66,1.92,1.8,1.35,1.79,0,14.61,12.98,8.72,5.6,8.62,5.45,8.66,4.84,1.57,3.7,0.91,4.38,1.2,3.65,7.17,1.48,6.15,4.43,6.94,1.97,5.58,2.15,4.68,2.49,5.29,5.46,3.59,4.52,3.89,5.9,5.65,8.1,6.08,5.33,4.28,4.23,4.9,4.95,4.63,4.48,4.98,4.91],"s":-69,"ap":5},
-"东北":{"d":[185,185,185,185,179,174,175,177,182,182,182,182,251,276,303,325,325,325,369,458,535,564,564,564,602,602,602,563,472,377,289,289,289,264,241,229,213,213,213,213,213,213,185,185,185,186,181,172],"a":[139,139,139,139,139,139,139,139,139,139,139,139,282,304,320,335,335,335,479,569,645,674,675,675,712,712,712,586.558,456.001,489,289,289,289,275,264,259,241,241,241,242,244,244,236,236,236,237,232,223],"p":[3.9,4.18,5.95,5.71,5.47,4.76,4.18,4.07,4.07,3.99,3.76,3.65,3.29,2.92,3.95,3.89,3.75,5.1,4,2.49,4.1,4.04,4.6,5.07,4.63,4.42,5.05,4.78,3.34,2.63,1.54,2.25,3.01,4.46,2.64,2.32,3.32,5.36,2.72,2.5,2.24,2.19,2.07,3.35,2.51,3.23,2.49,3.09],"s":-8.8,"ap":3.7},
-"东京":{"d":[275,275,275,264,170,87,93,111,142,154,154,154,343,400,431,443,445,445,636,675,658,662,669,670,606,590,559,593,563,529,476,476,476,449,385,356,205,205,205,206,208,208,291,295,303,320,320,320],"a":[660.846,591.668,619.119,715.559,715.559,715.559,715.559,741.844,964.724,751.111,675.669,756.656,640.261,727.132,749.679,770.825,920.217,971.139,1268.719,1307.719,1289.719,1349.516,1428.605,1290.036,1423.597,1219.588,1196.236,1196,1162,1344.239,1177.131,1056.193,1126.423,1038.488,1147.445,1007.473,1018.69,1045.077,1032.166,966.784,862.353,888.115,884.187,898.057,959.227,966.875,1004.039,814.931],"p":[1.5,1.76,1.62,1.86,1.75,1.57,1.64,1.63,1.72,1.85,1.89,1.93,2.08,1.55,1.71,1.4,1.65,2.18,2.03,1.94,1.66,1.97,2.85,2.64,3.15,2.9,2.86,2.88,2.62,2.86,2.36,1.65,1.53,2.69,2.22,3.04,2.76,2.43,2.38,1.45,2.46,1.76,2.44,2.73,2.23,2.66,2.69,3.66],"s":-163.1,"ap":2.2},
-"中部":{"d":[41,41,41,41,33,32,32,37,51,56,56,56,149,182,212,225,225,225,272,271,274,274,275,276,336,356,354,360,359,363,334,334,322,302,252,210,42,42,42,39,31,37,45,49,59,62,64,66],"a":[305.506,434.55,113.249,484.606,491.413,387.326,453.657,425.85,217.918,56,88.154,178.776,149,207.671,287,298.006,270.509,277.15,276,275,284,286,287,288,367.695,365,363,376.368,442,413.428,409,409,353.188,332.8,252,216.986,169.596,197.319,184.655,166.933,41.68,126.886,187.59,49,59,131,131,131],"p":[0.9,1.01,2.47,2.65,2.98,2.76,1.62,1.15,1.75,1.2,1.09,1.01,1.04,0.9,1.51,2.3,0.84,2.39,0.78,0.88,1.03,1.15,2.15,2.72,2.06,2.39,5.64,5.01,4.4,4.49,4.72,2.34,2.46,3.12,2.24,4.22,3.69,3.17,1.99,0.87,0.7,1.03,0.74,0.7,0.95,1.36,1.25,1.3],"s":-62,"ap":2.1},
-"北陆":{"d":[32,32,34,33,33,33,32,33,35,35,35,35,56,61,65,68,66,65,59,59,59,59,59,59,61,65,64,65,65,65,54,54,54,51,41,36,29,29,29,29,29,29,32,32,32,32,31,32],"a":[93,93,66,66,33,39,65,67,35,39.656,35,68.722,75.362,61,65,68,66,65,59,59,96,94,98,131,140,110,140,110,140,109,93,94,54,51,41,36,29,31,29,29,32,29,37,63,64,65,81,66],"p":[0.39,0.39,1.75,2.28,2.58,3.05,2.27,2.86,1.21,2.02,1.36,2.01,1.49,0.77,2.77,3,1.7,2.62,0.88,1.19,4.93,4.87,7.19,12.68,10.2,10.81,15,15,15,10.34,12.12,8.57,2.66,5.75,2.92,4.16,4.11,5.7,3.79,1.25,3.08,0.97,2.34,3.05,3.28,2.58,2.98,1.87],"s":-52.1,"ap":4.5},
-"关西":{"d":[179,179,179,174,145,130,131,135,138,138,138,138,196,229,255,265,266,268,245,245,245,245,245,245,263,271,268,271,271,271,288,289,283,277,254,226,167,167,167,167,167,167,187,184,196,201,201,201],"a":[120.628,120.628,179,174,157.948,130,131,135,138,138,138,138,196,229,255,265,266,268,245,245,245,245,245,245,263,271,268,271,271,271,288,289,283,277,254,226,167,167,167,167,167,167,187,184,196,201,202.264,227.212],"p":[0.39,0.39,2.04,2.56,2.01,1.98,1.45,1.82,1.05,1.46,0.95,0.92,0.78,0.45,2.2,1.84,0.85,2.64,0.86,0.63,0.71,0.93,0.63,3.1,2.1,3.08,6.57,6.3,5.12,3.02,2.73,2.16,2.46,2.52,1.25,4.03,3.37,3.57,2.02,0.9,0.85,0.68,1.16,0.97,0.64,0.77,0.64,0.64],"s":0.8,"ap":1.9},
-"中国":{"d":[73,73,83,84,84,84,85,89,89,89,89,89,174,193,214,224,224,221,170,170,170,170,170,170,181,180,181,192,192,192,224,238,235,225,212,190,88,88,88,88,79,76,78,78,78,79,76,76],"a":[140.124,140.124,160,160,159,84,135.989,137.792,89,89,89,89,174,193,277,289,224,221,170,170,170,170,170,170,181,180,181,277,284,192,261.261,261.261,261.261,250.261,212,215.261,166,167,168.261,166.261,162.261,154.261,157,78,78,158,158,159],"p":[1.08,1.08,2.04,1.38,1.42,1.85,1.08,1.34,1.34,1.86,1.48,0.84,0.86,0.68,0.99,0.58,1.43,1.1,0.55,0.45,0.6,0.48,2.17,3.17,2.81,3.41,4.84,2.77,2.6,0.77,4.45,4.13,3.57,3.67,1.49,4.08,4.37,5.36,5.02,3.53,3.26,3.3,2.69,0.68,1.02,0.51,0.62,0.62],"s":-25.5,"ap":2.1},
-"四国":{"d":[25,25,28,29,29,29,31,31,31,31,31,31,67,75,83,90,90,88,93,107,107,96,94,98,92,92,92,93,94,95,117,119,116,113,105,89,25,25,25,25,25,25,30,31,31,32,30,28],"a":[87,87,64,64,64,64,66,66,72,72,72,72,134,142,153,158,120,160,217,243,239,235,229,225,217,217,217,225,229,218,184,184,184,175,164,150,40,40,63,62,90,60,68,98,98,96,93,90],"p":[0.44,0.44,2.11,1.33,1.45,1.22,1.12,1.27,1.21,1.55,1.14,0.95,1.9,1.8,1.88,1.88,1.85,1.85,1.5,1.77,2.29,2.31,2.41,2.4,2.17,2.07,2.62,2.06,2.28,0.98,1.12,1.42,1.12,1.28,1.17,1.21,2.73,2.74,3.93,2.33,2.8,2.15,1.09,0.93,0.92,0.66,0.69,0.58],"s":-113.1,"ap":1.6},
-"九州":{"d":[96,96,96,96,95,94,98,100,103,103,103,103,242,272,294,312,312,306,240,240,240,234,221,221,226,221,223,229,229,229,289,318,335,331,328,311,107,107,107,104,84,79,91,93,107,110,110,109],"a":[336,336,179,200,200,196,201,206.99,218.99,199.99,198,199.99,340.99,365.99,386.99,399,400.99,396.99,334,336.99,466.436,415.678,509.99,509.99,542,590,543.99,511.99,541.89,448.92,386.99,406.99,425.99,423.99,414,403,204.99,204.99,204.99,203.99,189.99,185.99,196.99,194,208.99,211.99,213.99,207.99],"p":[4.86,3.4,2.42,2.74,3.75,4.19,4.41,4.74,4.75,4.54,4.7,4.6,3.12,3.03,2.56,3.46,3.39,5.15,5.65,6.04,6.23,6.26,6.47,6.55,6.12,6.38,8.34,8.76,11.23,11.53,8.81,5.74,4.68,5.12,5.28,5.62,10.41,10.1,9.7,8.4,6.35,6.44,5.38,5.18,4.87,4.79,4.71,4.67],"s":-77.4,"ap":5.7}
-},
-"三次①":{
-"北海道":{"d":[239,239,243,245,245,245,250,253,261,261,261,261,296,307,319,324,324,324,351,367,371,365,350,343,294,294,294,291,290,284,234,234,234,232,225,215,216,218,230,232,232,232,241,241,241,239,240,240],"a":[126.26,49.99,243,246.99,245,22,52.05,5.74,219.04,170.74,217.05,168.75,294.04,245.74,327,356,357,365,377,388,373.723,377,364,331.623,313,275.99,313,308,300,284,234,224.84,234,232,225,220.082,216,218,230,232,232,232,241,243,241,243,240,240],"p":[6.03,1.45,1.59,1.33,1.5,1.01,14.61,12.98,7.43,5.38,7.39,5.3,6.16,4.53,1.51,2.1,1.03,2.43,1.83,2.25,3.02,0.96,2.78,1.82,4.26,2.28,3.55,1.9,2.89,2.39,4.59,5.49,2.67,4.52,3.82,5.34,4.87,7.26,5.43,4.53,3.87,3.93,4.21,4.36,4.13,3.74,3.75,4.36],"s":8.3,"ap":4.1},
-"东北":{"d":[100,100,100,99,99,86,77,77,73,86,86,86,168,169,177,185,185,185,273,274,279,279,279,279,289,331,359,352,343,302,471,471,471,469,450,443,368,368,368,368,355,346,113,113,113,111,104,111],"a":[159,159,159,159,159,159,159,159,159,159,159,159,236,237,245,253,253,253,414,415,424,424,424,424,434,476,504,495,485,443,471,471,471,469,450,443,368,368,368,368,355,350,164,164,164,162,155,162],"p":[3.83,4.09,5.75,5.53,5.3,4.63,4.09,3.99,3.99,3.92,3.7,3.6,3.55,3.52,4.56,5,4.53,5.21,4.53,3.29,6.22,6.2,6.49,6.75,6.27,5.37,4.87,4.09,3.35,2.49,1.35,2.21,3.33,4.24,2.25,2.14,2.72,4.87,2.5,2.27,1.99,1.89,2.54,2.72,2.75,4.06,3.45,3.71],"s":-28.8,"ap":4},
-"东京":{"d":[954,954,954,951,954,954,917,917,917,917,917,917,1001,1113,1212,1287,1287,1287,1870,1942,2050,2050,2050,2050,2260,2358,2403,2463,2471,2389,1508,1508,1508,1459,1338,1258,1113,1113,1113,1100,1106,1105,1079,1079,1079,1067,1043,1035],"a":[954,954,954,1215.442,1218.466,1220.032,1221.59,1250.107,1610.158,1199.788,1189.946,1322.548,1150.694,1226.204,1212,1293.876,1368.388,1648.682,1998.719,2106.186,2206.253,2200.719,2202.719,2157.698,2323.101,2303.241,2023.438,1955.14,1788.381,1854.1,1508,1508,1508,1459,1338,1258,1136,1158.255,1113,1100,1106,1105,1079,1084.342,1091.992,1130.08,1150.785,1035],"p":[1.37,1.7,2.09,2.63,2.47,2.13,2.05,1.87,1.89,2.09,2.13,2.17,2.25,1.45,1.7,1.52,1.41,2.67,1.64,1.51,1.46,1.78,3.17,2.95,2.93,2.77,3.6,3.53,3.24,3.07,2.49,1.59,1.57,2.73,2.22,3.09,3.12,2.34,2.28,1.43,2.31,1.64,2.3,2.57,2.12,2.63,2.67,3.5],"s":-4.3,"ap":2.3},
-"中部":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,51,64,50,70,70,70,142,144,151,149,153,86,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"a":[450.363,623.444,113.249,484.606,491.413,387.326,453.657,425.85,217.918,56,88.154,178.776,149,207.671,287,298.006,85.92,215.73,276,275,284,286,287,288,367.695,365,363,376.368,442,413.428,409,409,353.188,332.8,252,215.986,169.596,197.319,184.655,166.933,41.68,126.886,187.59,49,59,131,131,131],"p":[0.78,0.97,2.47,2.65,2.98,2.76,1.62,1.15,1.75,1.2,1.09,1.01,1.04,0.9,1.51,2.3,1.2,2.52,0.78,0.88,1.03,1.15,2.15,2.72,2.06,2.39,5.64,5.01,4.4,4.49,4.72,2.34,2.46,3.12,2.24,4.24,3.69,3.17,1.99,0.87,0.7,1.03,0.74,0.7,0.95,1.36,1.25,1.3],"s":-965.4,"ap":2.1},
-"北陆":{"d":[90,90,90,84,85,90,84,84,84,84,84,84,109,115,128,141,141,141,218,236,244,241,242,235,216,216,216,215,216,215,180,180,180,174,161,148,88,88,88,88,88,88,100,100,100,99,98,97],"a":[103,103,91,91,85,90,91,90,84,84,84,92.722,115.362,115,128,141,141,141,218,236,244,241,242,235,216,216,216,216,216,215,190,191,180,174,161,148,88,88,88,88,88,88,100,100,100,99,115,98],"p":[0.39,0.39,2.02,2.29,2.9,3.06,2.35,2.42,1.1,1.56,1.73,1.71,1.27,0.66,1.76,2.06,1.94,2.51,0.76,0.93,2.59,2.47,4.21,12.68,10.2,10.81,15,15,14.72,7.6,8.39,5.41,2.49,3.76,2.34,4.21,3.84,4.3,2.55,1.01,2.12,0.77,1.26,2.16,2.39,2.08,2.32,1.78],"s":-1.5,"ap":3.8},
-"关西":{"d":[496,496,496,492,496,493,509,513,510,509,513,513,521,530,532,578,578,578,918,973,989,995,995,995,920,920,920,904,862,820,727,727,727,722,685,649,592,592,592,591,584,569,538,538,538,534,524,507],"a":[173.202,172.44,496,492,496,493,509,513,510,509,513,513,521,530,532,578,578,578,918,973,989,995,995,872.879,920,895.451,920,904,862,820,727,727,727,722,685,649,592,592,592,591,584,569,538,538,538,534,524,507],"p":[0.43,0.43,1.93,2.76,2.82,1.99,1.47,1.59,1.27,1.62,1.02,0.84,0.96,0.85,1.58,1.64,1.04,2.82,0.81,0.71,0.94,1.02,1.85,3.09,2.55,2.69,6.17,5.42,4.74,3.88,3.78,2.23,2.39,2.8,1.89,4.09,3.52,3.4,2,0.91,1.02,0.81,0.85,1.04,1.11,1.14,0.93,1.09],"s":2.5,"ap":2},
-"中国":{"d":[205,205,205,205,205,205,215,218,238,244,244,244,312,315,351,356,356,356,442,525,564,529,504,502,437,437,437,437,437,437,254,254,254,254,254,254,269,277,286,289,289,282,251,251,251,248,228,224],"a":[181.976,181.976,218.212,220.212,220.212,205,215,218,238,244,244,244,312,315,392,408,356,356,442,525,564,529,504,215.364,207,180,189.644,363.589,492,437,326.261,326.261,326.261,318.261,254,288.261,278,278,286,289,289,282,264,251,251,259,245,233],"p":[1.13,1.13,2.23,1.63,2.24,2.69,1.26,1.59,1.17,1.5,1.21,0.89,0.85,0.67,1.12,0.8,1.53,1.68,0.78,0.7,0.96,0.98,1.98,3.12,2.7,3.41,4.88,2.98,3.47,2.56,4.26,3.8,3.37,3.52,1.64,3.57,4.06,4.56,3.75,2.33,2.12,2.11,1.85,1.12,1.22,0.74,0.63,0.67],"s":3.8,"ap":2.1},
-"四国":{"d":[79,79,79,79,79,79,88,88,88,88,88,88,115,121,133,135,135,135,179,187,207,214,208,204,184,184,184,184,180,184,140,140,140,140,130,114,91,91,91,91,91,91,92,92,92,89,89,82],"a":[87,87,87,86,85,87,91,90,94,94,94,94,140,149,162,167,167,167,224,250,258,254,248,244,236,236,236,225,229,218,190,190,190,182,170,155,95,95,110,109,110,106,98,98,98,96,93,90],"p":[0.44,0.44,2.27,2.07,1.73,1.88,1.51,1.21,1.16,1.46,1.1,0.94,1.92,1.84,1.98,1.98,1.71,1.91,1.55,1.86,2.38,2.4,2.79,2.77,2.46,2.32,3,2.06,2.28,0.98,1.15,1.44,1.15,1.31,1.2,1.24,2.99,2.77,3.37,1.86,2.87,1.67,1.03,0.93,0.92,0.66,0.69,0.58],"s":-20.1,"ap":1.7},
-"九州":{"d":[321,321,317,321,321,321,336,341,335,350,350,350,392,440,458,462,462,462,587,594,594,594,594,594,641,641,641,621,619,617,538,538,538,511,493,452,387,383,383,387,383,387,363,363,363,360,357,352],"a":[336,336,317,336,336,334,336,341,349.99,350,350,350,468.99,503.99,535.99,559,560.99,560.99,621,627.99,633.99,632.99,633.99,635.99,682,683,679.99,680.99,681.99,676.99,641.99,641.99,640.99,621.99,594,559,387,383,383,387,383,387,363,363,363,360,357,352],"p":[4.86,3.4,3.13,2.95,3.26,3.39,3.49,3.43,3.57,3.17,3.11,3,2.55,2.4,2.02,3.18,2.88,4.38,3.38,3.77,4.9,4.51,6.56,6.64,6.29,6.48,8.49,8.89,11.36,11.18,6.99,4.54,3.96,4.46,4.31,5.22,7.1,7.14,6.18,4.83,3.53,3.52,3.27,3.21,3.24,3.44,3.42,3.21],"s":-8.2,"ap":4.6}
-},
-"三次②":{
-"北海道":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,9,16,24,31,39,45,96,104,110,114,116,117,122,119,114,105,94,82,131,103,74,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,9,16,24,31,39,45,96,104,110,114,116,117,122,119,114,105,94,82,131,103,74,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,17.1,1.78,1.49,1.01,1.16,1.21,3.51,0.85,0.79,1.59,1.59,1.3,1.23,1.9,1.5,2.16,1.99,5.11,3.72,3.28,2.69,3.66,2.99,2.08,0,0,0,0,0,0,0,0,0,0,0,0],"s":0,"ap":2.7},
-"东北":{"d":[0,0,0,0,0,0,0,0,0,0,3,7,17,74,166,245,346,364,427,454,480,505,502,477,386,340,316,290,242,195,115,83,50,15,7,1,0,0,0,0,0,0,0,0,0,0,0,0],"a":[0,0,0,0,0,0,0,0,0,0,3,7,17,74,166,245,346,364,427,454,480,505,502,477,386,340,316,290,242,195,115,83,50,15,7,1,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,3.27,3.22,1.98,1.78,2.38,2.98,1.53,3.05,3.29,3.34,2.11,2.22,2.71,3.22,1.47,1.36,2.89,2.48,2.3,3.64,2.5,2.36,2.48,3.66,2.99,2.08,0,0,0,0,0,0,0,0,0,0,0,0],"s":0,"ap":2.6},
-"东京":{"d":[0,0,0,0,0,0,0,0,0,0,0,6,26,69,119,170,214,0,715,704,671,630,587,526,88,71,56,46,36,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,6,26,69,119,170,214,0,715,704,671,630,587,526,88,71,56,46,36,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,1.05,1.98,1.75,1.76,1.42,0.39,0,1.2,1.12,1.04,0.92,3.03,2.52,0.91,0.96,2.71,2.4,2.23,8.03,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"s":0,"ap":2},
-"中部":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,4,24,21,25,49,75,65,72,58,48,45,50,76,75,42,35,27,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,4,24,21,24,68,75,65,72,58,48,45,50,76,75,42,35,27,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,24.66,42.26,38.12,42.26,6.77,5.61,3.72,3.82,1.08,1.11,2.4,3.28,2.66,6.23,14.41,13.96,2.29,27.2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"s":-2.2,"ap":13.4},
-"北陆":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,0,0,0,35,35,34,32,30,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,0,0,0,35,35,34,32,30,23.123,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3.76,0,0,0,0,0,2.67,7.7,14.44,14.02,2.25,63.22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"s":1.4,"ap":15.4},
-"关西":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,5,5,5],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,5,5,5],"p":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.39,0.39,0.39,0.39],"s":0,"ap":0.4},
-"中国":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,4,5,7,28,0,0,0,0,0,0,111,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,4,5,7,28,0,0,0,0,0,0,111,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"p":[0,0,0,0,0,0,0,0,0,0,0,0,1.82,0,3.15,3.11,6.77,5.61,2.55,0,0,0,0,0,0,4.63,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"s":0,"ap":3.9},
-"四国":{"d":[9,9,9,8,8,8,0,0,0,0,0,0,2,7,14,20,28,37,60,68,77,86,89,89,108,108,112,117,112,104,69,54,39,25,18,11,13,0,0,0,0,0,32,34,34,35,36,36],"a":[9,9,9,8,8,8,0,0,0,0,0,0,2,7,14,20,28,37,60,68,77,86,89,89,108,108,112,117,112,104,69,54,39,25,18,11,13,0,0,0,0,0,32,34,34,35,36,36],"p":[0.3,0.3,0.3,0.3,0.3,0.3,0,0,0,0,0,0,0.3,0.3,0.3,0.3,6.77,4.75,0.3,0.3,0.3,0.3,0.3,0.3,0.29,0.29,0.29,0.29,0.29,0.29,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0,0,0,0,0,0.3,0.3,0.32,0.32,0.33,0.32],"s":0,"ap":0.6},
-"九州":{"d":[0,0,0,0,0,0,0,0,0,0,0,0,1,0,13,40,48,69,13,0,0,0,0,0,0,76,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,19,18,18,16,20],"a":[0,0,0,0,0,0,0,0,0,0,0,0,1,0,13,40,48,69,13,0,0,0,0,0,0,76,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,19,18,18,16,20],"p":[0,0,0,0,0,0,0,0,0,0,0,0,1.82,0,20.4,5.66,7.2,7.79,5.8,0,0,0,0,0,0,5.75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4.29,2.61,0.39,0.39,0.39,0.39],"s":0,"ap":4.8}
-},
-"复合":{
-"北海道":{"d":[251,251,256,257,257,257,263,268,281,282,282,282,336,351,362,365,365,365,388,388,388,377,364,360,313,313,313,308,300,288,234,234,234,232,225,224,226,230,238,239,239,239,254,254,255,253,253,252],"a":[147,82.658,256,257,257,54.668,80.968,34.658,239.04,199.658,238.05,197.668,329.04,280.74,362,365,365,365,388,388,388,377,364,348.623,313,280.658,313,308,300,288,244,248.84,264,232,225,224,226,230,238,239,239,239,254,254,255,253,253,252],"p":[6.43,4.84,1.83,1.45,1.7,6.58,13.47,11.39,7.71,6.25,7.7,5.68,6.56,5.2,2.32,2.37,1.29,2.43,1.84,2.25,3.01,0.96,2.78,1.87,4.26,2.33,3.55,1.9,2.89,2.39,4.5,5.18,2.63,4.52,3.82,5.3,4.84,7.08,5.32,4.46,3.81,3.88,4.13,4.29,4.1,3.67,3.69,4.29],"s":8.8,"ap":4.3},
-"东北":{"d":[355,355,355,355,350,345,344,347,352,352,352,352,436,464,489,508,508,508,524,613,690,719,719,719,757,757,757,718,627,532,577,577,577,560,535,516,493,488,491,493,493,493,308,308,308,308,302,294],"a":[186.07,186.07,186.07,186.07,186.07,186.07,186.07,186.07,186.07,186.07,186.07,186.07,309.07,320.4,347.07,376.07,375.07,372.07,506.07,634.687,740.07,769.07,770.07,770.07,744.12,744.302,740.42,614.978,513.42,517.42,499.42,499.42,499.42,497.42,478.42,471.42,396.42,396.42,396.42,396.42,383.42,378.42,264.42,264.42,262.52,263.52,258.52,249.52],"p":[4.67,4.89,6.31,6.12,5.92,5.35,4.89,4.8,4.8,4.74,4.55,4.47,3.84,3.4,4.39,4.33,4.18,5.42,4.3,2.91,4.39,4.33,4.82,5.24,4.83,4.64,5.23,5.01,3.71,3.03,1.83,2.64,3.7,4.56,2.7,2.6,3.23,5.23,3.03,2.81,2.57,2.49,2.9,4.05,3.21,3.86,3.21,3.76],"s":17.7,"ap":4.1},
-"东京":{"d":[1040,1040,1040,1026,990,959,917,917,917,917,917,917,1120,1250,1378,1473,1473,1473,2031,2130,2231,2232,2232,2232,2466,2512,2583,2567,2556,2398,1508,1508,1508,1459,1338,1258,1195,1195,1191,1195,1195,1195,1263,1258,1254,1241,1222,1191],"a":[1010.43,1014.311,1021.571,1286.944,1285.932,1287.498,1297.041,1323.638,1683.689,1275.239,1267.396,1399.998,1231.3,1308.59,1294.386,1376.262,1447.874,1728.168,2078.205,2185.672,2285.739,2280.205,2282.205,2235.194,2394.487,2374.627,2094.824,2026.526,1859.767,1925.486,1577.216,1577.216,1577.216,1526.436,1407.216,1327.216,1216.486,1238.741,1193.486,1180.486,1186.486,1185.486,1154.55,1159.892,1165.651,1199.869,1220.574,1099.285],"p":[1.73,2.06,2.51,2.96,2.75,2.44,2.43,2.23,2.17,2.47,2.54,2.53,2.68,1.91,2.15,1.96,1.83,2.96,1.92,1.78,1.72,2.03,3.37,3.15,3.1,2.95,3.78,3.71,3.45,3.28,2.76,1.9,1.89,3,2.54,3.38,3.51,2.77,2.73,1.94,2.76,2.13,2.73,2.98,2.55,3.01,3.05,3.85],"s":-2.3,"ap":2.6},
-"中部":{"d":[100,100,100,100,92,90,90,95,109,114,114,114,217,254,287,303,303,303,359,358,367,368,368,368,422,442,440,444,442,444,409,409,397,377,327,284,115,115,115,112,104,109,115,119,129,131,131,131],"a":[450.363,623.444,113.249,484.606,491.413,387.326,453.657,429.016,217.918,77.675,111.819,178.776,172.665,231.336,287,303,294.174,300.815,299.665,298.665,307.665,311.66,312.66,313.66,391.356,386.671,384.671,398.039,442,435.099,409,409,374.859,354.471,273.671,236.662,169.596,197.319,184.655,166.933,63.355,131.873,187.59,70.675,80.675,131,131,131],"p":[0.78,0.97,2.47,2.65,2.98,2.76,1.62,1.25,1.75,4.79,3.86,1.01,2.94,2.33,1.51,2.51,1.97,3.37,1.89,1.99,2.09,2.29,3.2,3.72,2.83,3.09,6.16,5.55,4.4,5.01,4.72,2.34,3.18,3.84,3.24,5.11,3.69,3.17,1.99,0.87,5.55,1.56,0.74,5.06,4.69,1.36,1.25,1.3],"s":-19.9,"ap":2.9},
-"北陆":{"d":[103,103,103,103,103,103,103,103,106,107,107,107,142,155,172,183,183,183,242,256,261,260,257,249,221,221,221,221,221,221,196,196,196,186,169,148,106,106,106,106,106,106,114,114,116,114,115,114],"a":[103,103,108.156,128.372,92.686,91.988,91,102.535,84,84,84,92.722,115.362,115,137.895,144.918,141,141,218,236,244,241,242,235,216,216,216,216,221,215,196,196,180,174,161,148,99.712,99.89,96.027,88,88,96.774,103.85,100,100,118.568,115,121.824],"p":[0.39,0.39,1.76,3.86,3.9,3.31,2.35,3.77,1.1,1.56,1.73,1.71,1.27,0.66,2.7,2.4,1.94,2.51,0.76,0.93,2.59,2.47,4.21,12.68,10.2,10.81,15,15,14.72,7.6,8.59,5.65,2.49,3.76,2.34,4.21,5.14,5.56,3.58,1.01,2.12,2.05,1.76,2.16,2.39,2.43,2.32,3.19],"s":7.6,"ap":4.1},
-"关西":{"d":[602,600,602,602,585,578,581,581,581,584,583,584,607,634,677,702,702,702,950,1012,1045,1072,1072,1058,1028,1028,1028,1007,975,948,801,801,801,787,744,707,631,631,631,631,631,631,611,611,611,611,611,608],"a":[397.196,402.28,602,584.129,559.254,561.962,608.712,593.025,607.772,586.947,592.887,616.552,600.887,609.887,633.016,672.64,657.887,657.887,997.887,1052.887,1068.887,1074.887,1074.887,935.879,999.887,975.338,999.887,983.887,967.002,899.887,801,801,801,787,764.887,707,681.85,681.672,685.535,692.562,631,656.801,635.712,617.887,612.483,611,611,608],"p":[1.89,1.57,2.57,2.98,2.98,2.36,2.41,2.07,2.17,2.04,1.55,1.95,1.54,1.43,2.35,2.37,1.56,3.13,1.17,1.06,1.27,1.34,2.11,3.3,2.77,2.91,6.1,5.41,4.97,4.01,3.98,2.6,2.68,2.88,2.25,4.08,3.9,3.79,2.65,1.86,1.44,1.53,1.81,1.6,1.57,1.82,1.67,1.72],"s":1.2,"ap":2.5},
-"中国":{"d":[259,259,259,259,259,259,260,267,282,284,284,284,375,400,441,457,457,457,561,603,603,575,551,579,550,550,550,538,539,493,374,374,374,366,353,336,328,327,328,328,328,327,310,310,310,305,291,278],"a":[184.776,226.355,225.217,223.012,221.212,206,226.711,233.697,249.711,255.711,255.711,255.711,322.711,325.711,402.711,418.711,369.787,369.787,455.787,538.787,577.787,542.787,514.711,242.962,217.711,190.711,200.355,374.3,500.729,445.729,361.976,361.976,340.877,341.877,289.729,318.877,286.729,286.729,295.729,298.729,328,291.729,273.729,260.729,266.133,303.833,274.935,266.722],"p":[1.29,1.7,2.52,1.72,2.29,2.75,1.85,2.33,1.67,1.97,1.7,1.43,1.24,1.06,1.42,1.1,1.96,2.1,1.15,1.01,1.25,1.28,2.2,3.45,3.18,3.92,5.28,3.25,3.63,2.75,4.8,4.33,3.57,4.12,2.01,4.18,4.31,4.79,4.03,2.66,2.45,2.46,2.23,1.55,1.82,1.68,1.64,1.15],"s":17.4,"ap":2.5},
-"四国":{"d":[87,87,87,86,85,87,91,90,94,94,94,94,140,149,162,167,167,167,224,250,258,254,248,244,236,236,236,233,236,225,190,190,190,182,170,155,102,102,102,102,102,101,98,98,98,96,93,90],"a":[87,87,87,86,85,87,91,90,94,94,94,94,140,149,162,167,167,167,224,250,258,254,248,244,236,236,236,233,236,225,190,190,190,182,170,155,102,102,110,109,110,106,98,98,98,96,93,90],"p":[0.44,0.44,2.27,2.07,1.73,1.88,1.51,1.21,1.16,1.46,1.1,0.94,1.92,1.84,1.98,1.98,1.71,1.91,1.55,1.86,2.38,2.4,2.79,2.77,2.46,2.32,3,2.5,2.66,1.42,1.15,1.44,1.15,1.31,1.2,1.24,3.81,3.61,3.37,1.86,2.87,1.67,1.03,0.93,0.92,0.66,0.69,0.58],"s":-0.4,"ap":1.8},
-"九州":{"d":[350,350,350,350,350,348,342,345,362,367,367,367,502,540,573,599,599,599,668,673,677,676,677,677,725,725,721,722,723,718,682,682,681,662,635,599,413,413,413,411,397,395,363,363,363,360,359,359],"a":[349.229,349.229,332.219,349.229,349.229,347.229,348.784,353.01,362,362.784,362.784,362.784,484.714,519.714,551.714,574.724,578.71,578.71,642.548,649.538,658.016,653.038,654.038,650.212,696.222,697.222,698.04,699.04,702.038,697.038,666.016,662.038,661.038,643.538,615.548,580.548,405.124,401.124,401.124,405.124,404.74,405.124,379.22,379.22,377.72,374.72,369.82,364.82],"p":[5.12,3.67,3.4,3.24,3.53,3.66,3.72,3.62,3.76,3.4,3.34,3.28,2.85,2.68,2.29,3.41,3.2,4.65,3.72,4.1,5.22,4.79,6.77,6.8,6.45,6.64,8.63,9.03,11.42,11.25,7.21,4.81,4.24,4.75,4.54,5.44,7.18,7.22,6.3,5.01,3.76,3.76,3.46,3.41,3.43,3.62,3.54,3.52],"s":2,"ap":4.9}
-}
-};
-
-
-const areas = ['北海道','东北','东京','中部','北陆','关西','中国','四国','九州'];
-let currentProduct = '一次在线';
-
-const sortedOnce = ['北海道','东北','东京','中部','北陆','关西','中国','四国','九州'];
-
-function buildCharts(product) {
-  currentProduct = product;
-  const container = document.getElementById('all-charts');
-  container.innerHTML = '';
-  const pd = P[product];
-  if(!pd) return;
-
-  sortedOnce.forEach(area => {
-    const d = pd[area];
-    const id = 'c-' + area;
-    const div = document.createElement('div');
-    div.className = 'chart-container';
-    
-    if (d.s === null) {
-      div.innerHTML = '<div class="chart-header"><span class="chart-area-name">' + area + '</span><span class="chart-stats">当日无招标</span></div><div class="chart-no-data">该地区TSO招标量为0，无图表</div>';
-    } else {
-      const statsHTML = d.s < 0
-        ? '不足率 <strong class="surplus">供给过剩</strong> / 平均 ' + d.ap + '日元'
-        : '不足率 <strong>' + d.s + '%</strong> / 平均 ' + d.ap + '日元';
-      div.innerHTML = '<div class="chart-header"><span class="chart-area-name">' + area + '</span><span class="chart-stats">' + statsHTML + '</span></div><div class="chart-canvas-wrap"><canvas class="chart-canvas" id="' + id + '"></canvas><div class="chart-tooltip" id="t-' + area + '"></div></div><div class="chart-axis"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>';
-    }
-    container.appendChild(div);
-  });
-  
-  drawAll(product);
-  attachTips(product);
-}
-
-function drawOne(area, product) {
-  const canvas = document.getElementById('c-' + area);
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.getBoundingClientRect();
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-  ctx.scale(dpr, dpr);
-  const w = rect.width, h = rect.height;
-  const d = P[product][area];
-  const n = d.d.length; if (n === 0) return;
-  const pad = {top:4, bottom:2};
-  const ch = h - pad.top - pad.bottom;
-  const bw = w / n * 0.8;
-  const gap = w / n * 0.2;
-  const maxVal = Math.max(...d.d, ...d.a) * 1.08;
-  if (maxVal === 0) return;
-  ctx.clearRect(0, 0, w, h);
-  for (let i = 0; i < n; i++) {
-    const x = (w / n) * i + gap / 2;
-    const dH = (d.d[i] / maxVal) * ch;
-    const aH = (d.a[i] / maxVal) * ch;
-    const sr = d.d[i] > 0 ? (d.d[i] - d.a[i]) / d.d[i] : 0;
-    if (d.d[i] > d.a[i]) {
-      const shortH = ((d.d[i] - d.a[i]) / maxVal) * ch;
-      ctx.fillStyle = '#DFE3E9';
-      ctx.fillRect(x, pad.top + ch - dH, bw, shortH);
-    }
-    const cappedA = Math.min(d.a[i], d.d[i]);
-    const cappedH = (cappedA / maxVal) * ch;
-    ctx.fillStyle = 'rgba(39,174,96,0.80)';
-    ctx.fillRect(x, pad.top + ch - cappedH, bw, cappedH);
-    if (d.a[i] > d.d[i]) {
-      const surplusH = ((d.a[i] - d.d[i]) / maxVal) * ch;
-      ctx.fillStyle = 'rgba(41,128,185,0.55)';
-      ctx.fillRect(x, pad.top + ch - aH, bw, surplusH);
-    }
-  }
-}
-
-function drawAll(product) {
-  const pd = P[product];
-  if(!pd) return;
-  areas.forEach(a => { if (pd[a] && pd[a].s !== null) drawOne(a, product); });
-}
-
-function attachTips(product) {
-  areas.forEach(area => {
-    const canvas = document.getElementById('c-' + area);
-    const tip = document.getElementById('t-' + area);
-    if (!canvas || !tip) return;
-    function show(cx) {
-      const rect = canvas.getBoundingClientRect();
-      const x = cx - rect.left;
-      const d = P[product][area];
-      const n = d.d.length;
-      const bi = Math.min(n-1, Math.max(0, Math.floor(x / rect.width * n)));
-      const hr = Math.floor(bi/2), mn = (bi%2)*30;
-      const ts = String(hr).padStart(2,'0') + ':' + String(mn).padStart(2,'0');
-      const dm = d.d[bi], aw = d.a[bi], pr = d.p[bi];
-      const sr = dm > 0 ? ((dm - aw) / dm * 100).toFixed(0) : '0';
-      tip.innerHTML = '<b>' + ts + '</b><br>招标量: ' + dm + 'MW / 中标: ' + aw.toFixed(1) + 'MW<br>不足率: ' + sr + '% / 单价: ' + pr + '日元';
-      tip.style.opacity = '1';
-      tip.style.left = Math.min(x, rect.width - 200) + 'px';
-      tip.style.top = '0px';
-    }
-    canvas.addEventListener('mousemove', e => show(e.clientX));
-    canvas.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
-    canvas.addEventListener('touchmove', e => { e.preventDefault(); show(e.touches[0].clientX); }, {passive:false});
-  });
-}
-
-document.getElementById('product-tabs').addEventListener('click', function(e) {
-  const tab = e.target.closest('.tab-item');
-  if (!tab) return;
-  document.querySelectorAll('#product-tabs .tab-item').forEach(t => t.classList.remove('active'));
-  tab.classList.add('active');
-  buildCharts(tab.dataset.product);
-});
-
-window.addEventListener('load', () => buildCharts('一次在线'));
-window.addEventListener('resize', () => drawAll(currentProduct));
-
-
-const S = {"夏":{"date":"2025年7月7日（周一）","label":"夏","products":{"一次在线":{"national_sr":62.8,"areas":{"北海道":{"d":701,"a":939.7,"p":5.87},"东北":{"d":1142,"a":197.4,"p":7.22},"东京":{"d":4683,"a":159.9,"p":11.8},"中部":{"d":174,"a":5.8,"p":19.51},"北陆":{"d":682,"a":401,"p":3.82},"关西":{"d":2970,"a":1319.4,"p":5.92},"中国":{"d":1717,"a":1296,"p":3.19},"四国":{"d":452,"a":430,"p":3.82},"九州":{"d":1883,"a":615,"p":6.08}}},"一次离线":{"national_sr":98.5,"areas":{"北海道":{"d":345,"a":5.2,"p":19.5},"东北":{"d":576,"a":0.0,"p":0.0},"东京":{"d":1693,"a":38.2,"p":16.12},"中部":{"d":1256,"a":5.8,"p":19.51},"北陆":{"d":472,"a":0.0,"p":0.0},"关西":{"d":1709,"a":18.7,"p":19.04},"中国":{"d":1371,"a":9.0,"p":19.51},"四国":{"d":128,"a":0.0,"p":0.0},"九州":{"d":1120,"a":55.1,"p":19.37}}},"二次①":{"national_sr":32.1,"areas":{"北海道":{"d":522,"a":847.4,"p":4.11},"东北":{"d":411,"a":211,"p":2.74},"东京":{"d":4027,"a":92.4,"p":1.8},"中部":{"d":11,"a":148,"p":7.48},"北陆":{"d":228,"a":447,"p":3.78},"关西":{"d":1778,"a":1159.1,"p":5.47},"中国":{"d":755,"a":1286.9,"p":3.01},"四国":{"d":419,"a":506,"p":3.63},"九州":{"d":998,"a":1515,"p":2.1}}},"三次①":{"national_sr":17.8,"areas":{"北海道":{"d":1907,"a":862.7,"p":5.81},"东北":{"d":464,"a":584,"p":2.77},"东京":{"d":7988,"a":4774.3,"p":3.61},"中部":{"d":42,"a":161.1,"p":5.67},"北陆":{"d":653,"a":723,"p":3.65},"关西":{"d":2597,"a":2264.5,"p":5.19},"中国":{"d":1163,"a":1721.5,"p":3.08},"四国":{"d":1343,"a":1516.2,"p":2.65},"九州":{"d":1336,"a":1775,"p":2.06}}},"复合":{"national_sr":32.5,"areas":{"北海道":{"d":2098,"a":1550.8,"p":5.09},"东北":{"d":1545,"a":641.4,"p":6.14},"东京":{"d":9266,"a":4812.5,"p":3.77},"中部":{"d":746,"a":663.5,"p":4.87},"北陆":{"d":873,"a":734,"p":3.64},"关西":{"d":3701,"a":2965.9,"p":5.8},"中国":{"d":1968,"a":1730.5,"p":3.19},"四国":{"d":1567,"a":1516.2,"p":2.65},"九州":{"d":2631,"a":1856,"p":2.74}}}}},"冬":{"date":"2026年1月21日（周三）","label":"冬","products":{"一次在线":{"national_sr":47.0,"areas":{"北海道":{"d":121,"a":295.8,"p":5.42},"东北":{"d":1417,"a":448.1,"p":6.59},"东京":{"d":3143,"a":763.1,"p":9.62},"中部":{"d":712,"a":176.3,"p":12.12},"北陆":{"d":708,"a":441,"p":2.06},"关西":{"d":2077,"a":1518.9,"p":4.19},"中国":{"d":1869,"a":1447.1,"p":3.8},"四国":{"d":496,"a":478,"p":6.27},"九州":{"d":1968,"a":1058,"p":4.39}}},"一次离线":{"national_sr":92.5,"areas":{"北海道":{"d":393,"a":2.0,"p":15.85},"东北":{"d":948,"a":9.4,"p":19.51},"东京":{"d":1689,"a":369.2,"p":17.56},"中部":{"d":1249,"a":56.9,"p":19.48},"北陆":{"d":465,"a":0.0,"p":0.0},"关西":{"d":1628,"a":88.1,"p":17.07},"中国":{"d":1345,"a":20.8,"p":19.4},"四国":{"d":232,"a":9.7,"p":18.4},"九州":{"d":1174,"a":125.6,"p":19.43}}},"二次①":{"national_sr":-10.8,"areas":{"北海道":{"d":166,"a":262.4,"p":4.9},"东北":{"d":1114,"a":674,"p":2.09},"东京":{"d":1675,"a":1202.8,"p":2.56},"中部":{"d":402,"a":355,"p":3.06},"北陆":{"d":409,"a":733,"p":2.03},"关西":{"d":1338,"a":1816.2,"p":4.62},"中国":{"d":819,"a":1237.2,"p":3.38},"四国":{"d":463,"a":406.5,"p":4.58},"九州":{"d":1117,"a":1624.5,"p":1.24}}},"三次①":{"national_sr":-26.7,"areas":{"北海道":{"d":84,"a":223.2,"p":2.89},"东北":{"d":2025,"a":2361,"p":1.65},"东京":{"d":1282,"a":2307.2,"p":2.42},"中部":{"d":460,"a":663.2,"p":3.05},"北陆":{"d":1066,"a":1100,"p":2.03},"关西":{"d":2288,"a":2943.4,"p":3.68},"中国":{"d":1558,"a":1968.1,"p":2.74},"四国":{"d":1037,"a":1148.1,"p":3.19},"九州":{"d":1814,"a":2002.5,"p":1.38}}},"复合":{"national_sr":14.0,"areas":{"北海道":{"d":388,"a":393,"p":4.64},"东北":{"d":3345,"a":2656.1,"p":2.64},"东京":{"d":3365,"a":2916.4,"p":4.58},"中部":{"d":2105,"a":1196.1,"p":3.16},"北陆":{"d":1148,"a":1100,"p":2.03},"关西":{"d":3220,"a":3415.6,"p":4.56},"中国":{"d":2481,"a":2080.5,"p":3.07},"四国":{"d":1244,"a":1222.5,"p":4.04},"九州":{"d":2649,"a":2164.1,"p":2.58}}}}}};
-
-let curSProduct='一次在线';
-const areaOrder=['北海道','东北','东京','中部','北陆','关西','中国','四国','九州'];
-
-function renderSeasonBars(season,targetId,headerTargetId){
-  const sd=S[season],pd=sd.products[curSProduct];
-  const nsr=pd.national_sr;
-  const hdr=document.getElementById(headerTargetId);
-  const statsHtml=nsr<0?'<strong style="color:#2980B9">供给过剩（'+nsr.toFixed(1)+'%）</strong>':'不足率 <strong>'+nsr.toFixed(1)+'%</strong>';
-  hdr.innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0 4px"><span style="font-weight:700;color:var(--navy);font-size:.92em">'+sd.date+'</span><span style="font-size:.78em;color:var(--text-light)">'+statsHtml+'</span></div>';
-  let html='';
-  areaOrder.forEach(area=>{
-    const ad=pd.areas[area];
-    const sr=ad.d>0?(ad.d-ad.a)/ad.d*100:-999;
-    const fillPct=ad.d>0?Math.min(ad.a/ad.d*100,100).toFixed(1):'0';
-    const srText=sr>-900?sr.toFixed(0)+'%':'过剩';
-    html+='<div class="s-bar-row"><span class="s-bar-label">'+area+'</span><div class="s-bar-wrap">';
-    if(sr>0){
-      if(parseFloat(fillPct)>0) html+='<div class="s-bar-fill sl" style="position:absolute;top:0;left:0;width:'+fillPct+'%"></div>';
-      html+='<span style="position:absolute;right:4px;top:0;height:100%;display:flex;align-items:center;font-size:.72em;font-weight:600;color:#922B21">'+srText+'</span>';
-    } else {
-      html+='<div style="position:absolute;top:0;left:0;height:100%;width:100%;background:rgba(41,128,185,0.5);border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.72em;font-weight:600;color:#fff">过剩</div>';
-    }
-    html+='</div><span class="s-bar-meta">'+Math.round(ad.a)+' / '+Math.round(ad.d)+' MW</span></div>';
-  });
-  document.getElementById(targetId).innerHTML=html;
-}
-function renderSeason(){
-  renderSeasonBars('夏','season-bars-summer','season-header-summer');
-  renderSeasonBars('冬','season-bars-winter','season-header-winter');
-}
-document.getElementById('season-product-tabs').addEventListener('click',function(e){const tab=e.target.closest('.tab-item');if(!tab)return;this.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));tab.classList.add('active');curSProduct=tab.dataset.sproduct;renderSeason();});
-window.addEventListener('load',function(){setTimeout(renderSeason,100);});
-
-const RT = {
-  share: [
-    {name:'火力发电', val:63.9, color:'#7F8C8D'},
-    {name:'水力、抽蓄', val:11.1, color:'#3498DB'},
-    {name:'储能', val:24.5, color:'var(--accent)'},
-    {name:'VPP', val:0.5, color:'#95A5A6'}
-  ],
-  batteryDist: [
-    {name:'复合', pct:45.5, share:7.8},
-    {name:'一次调频（整体）', pct:44.9, share:24.5},
-    {name:'　其中离线类别', pct:26.5, share:98.9, sub:true},
-    {name:'　其中离线类别以外的部分', pct:18.4, share:11.8, sub:true},
-    {name:'二次①', pct:3.5, share:1.8},
-    {name:'三次①', pct:2.9, share:0.6},
-    {name:'二次②', pct:2.8, share:0.8}
-  ],
-  trend: [
-    {month:'2025/10', pct:14.3},
-    {month:'2025/11', pct:17.5},
-    {month:'2025/12', pct:15.7},
-    {month:'2026/01', pct:20.6},
-    {month:'2026/02', pct:22.5},
-    {month:'2026/04', pct:22.0},
-    {month:'2026/05', pct:28.2},
-    {month:'2026/06', pct:23.5}
-  ]
-};
-
-function renderRT(){
-  let h='<div style="margin:20px 0 8px;font-size:.82em;color:var(--text-light)">储能的商品别中标量分配</div>';
-  RT.batteryDist.forEach(p=>{
-    const w=Math.max(p.pct/50*100,3);
-    h+='<div class="s-bar-row"><span class="s-bar-label" style="width:150px;font-size:.78em">'+p.name+'</span><div class="s-bar-wrap"><div class="s-bar-fill" style="position:absolute;top:0;left:0;width:'+w+'%;background:var(--accent);'+(p.sub?'opacity:.55;':'')+'">';
-    if(w>10)h+=p.pct+'%';
-    h+='</div></div><span class="s-bar-meta" style="width:140px"><strong>'+p.pct+'%</strong>（市场内'+p.share+'%）</span></div>';
-  });
-
-  h+='<div style="margin:28px 0 8px;font-size:.82em;color:var(--text-light)">一次调频（整体）电源种别明细</div>';
-  h+='<div style="display:flex;height:48px;border-radius:4px;overflow:hidden;margin-bottom:8px">';
-  RT.share.forEach(s=>{
-    if(s.val<0.5)return;
-    h+='<div style="width:'+s.val+'%;background:'+s.color+';display:flex;align-items:center;justify-content:center;color:#fff;font-size:.72em;font-weight:600">';
-    if(s.val>5)h+=s.name+'<br>'+s.val+'%';
-    h+='</div>';
-  });
-  h+='</div>';
-  document.getElementById('rt-chart').innerHTML=h;
-
-  let t='<div style="margin:4px 0 8px;font-size:.82em;color:var(--text-light)">一次调频（整体）中储能份额月度推移</div>';
-  RT.trend.forEach(m=>{
-    const w=m.pct/30*100;
-    t+='<div class="s-bar-row"><span class="s-bar-label" style="width:60px;font-size:.78em">'+m.month+'</span><div class="s-bar-wrap"><div class="s-bar-fill" style="position:absolute;top:0;left:0;width:'+w+'%;background:linear-gradient(90deg,var(--accent),var(--accent-light))">';
-    if(w>15)t+=m.pct+'%';
-    t+='</div></div><span class="s-bar-meta" style="width:60px"><strong>'+m.pct+'%</strong></span></div>';
-  });
-  document.getElementById('rt-trend').innerHTML=t;
-}
-window.addEventListener('load',function(){setTimeout(renderRT,150);});
-
-function renderOfflineTrend(){
-  const data=[
-    {m:'2025/10',sr:97.3},{m:'2025/11',sr:95.5},{m:'2025/12',sr:94.6},
-    {m:'2026/01',sr:92.9},{m:'2026/02',sr:91.7},
-    {divider:'新制度（2026年3月14日实际供需日起）'},
-    {m:'3/14-31',sr:79.6},{m:'2026/04',sr:73.6},{m:'2026/05',sr:65.5},{m:'2026/06',sr:64.7}
-  ];
-  let h='<div style="margin:4px 0 8px;font-size:.82em;color:var(--text-light)">离线类别 月度不足率（全国）</div>';
-  data.forEach(d=>{
-    if(d.divider){h+='<div style="margin:6px 0;padding:3px 0;text-align:center;font-size:.72em;font-weight:600;color:#C0392B;border-top:1px dashed #E2A0A0;border-bottom:1px dashed #E2A0A0">'+d.divider+'</div>';return;}
-    const fill=(100-d.sr).toFixed(1);
-    h+='<div class="s-bar-row"><span class="s-bar-label" style="width:60px;font-size:.78em">'+d.m+'</span><div class="s-bar-wrap">';
-    h+='<div style="position:absolute;left:0;top:0;height:100%;width:'+fill+'%;background:rgba(39,174,96,0.8);border-radius:3px 0 0 3px;min-width:3px"></div>';
-    h+='<span style="position:absolute;right:6px;top:0;height:100%;display:flex;align-items:center;font-size:.75em;font-weight:600;color:var(--navy)">不足 '+d.sr+'%</span>';
-    h+='</div><span class="s-bar-meta" style="width:70px;font-size:.75em">充足'+(100-d.sr).toFixed(1)+'%</span></div>';
-  });
-  document.getElementById('offline-trend').innerHTML=h;
-}
-window.addEventListener('load',function(){setTimeout(renderOfflineTrend,120);});
-
-function renderTieline(){
-  const data=[
-    {label:'北海道↔东北', fwd:5.3, rev:47.2},
-    {label:'东北↔东京', fwd:20.8, rev:2.9},
-    {label:'东京↔中部', fwd:10.8, rev:21.4},
-    {label:'中部↔关西', fwd:12.8, rev:32.9},
-    {label:'中部↔北陆', fwd:1.9, rev:6.1},
-    {label:'北陆↔关西', fwd:2.1, rev:4.1},
-    {label:'关西↔中国', fwd:3.8, rev:1.9},
-    {label:'中国↔四国', fwd:3.2, rev:10.5},
-    {label:'中国↔九州', fwd:23.3, rev:6.1}
-  ];
-  let h='<div style="display:flex;gap:16px;margin-bottom:12px;font-size:.78em;color:var(--text-light)"><span style="display:flex;align-items:center;gap:4px"><span style="width:14px;height:14px;background:var(--accent);border-radius:2px;display:inline-block"></span>顺方向</span><span style="display:flex;align-items:center;gap:4px"><span style="width:14px;height:14px;background:var(--navy-light);border-radius:2px;display:inline-block"></span>逆方向</span></div>';
-  data.forEach(d=>{
-    const maxW=55;
-    const fW=Math.max(d.fwd/maxW*100,2);
-    const rW=Math.max(d.rev/maxW*100,2);
-    h+='<div class="tl-row"><span class="tl-label">'+d.label+'</span><div class="tl-bar-wrap"><div class="tl-bar tl-fwd" style="width:'+fW+'%">'+d.fwd+'%</div><div class="tl-bar tl-rev" style="width:'+rW+'%">'+d.rev+'%</div></div></div>';
-  });
-  h+='<div style="font-size:.72em;color:var(--text-light);margin-top:8px;font-style:italic">利用率 = 联络线确保量 ÷ 确保量上限值（2025年4月〜2026年3月13日 周间交易 速报值）</div>';
-  document.getElementById('tieline-chart').innerHTML=h;
-}
-window.addEventListener('load',function(){setTimeout(renderTieline,180);});
-</script>
+<!-- scix-column-cta : 1記事1つ。ZH は単一ファネル（/zh-contact）。蓄電所マーケットの画面は日本語・英語のみ -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <h3 style="color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">目前在售的日本电网侧储能项目，可以逐个项目确认</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">本公司经手的是已经拿到接入系统研究答复的项目。项目名称、所在县市、规模、电力手续阶段与照片无需登记即可查看；价格与资料在蓄电所市场免费登记后可见。</p>
+  <div style="text-align:center">
+    <a target="_top" href="https://www.scix.co.jp/zh-contact" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">联系我们 →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">将打开咨询表单。请在留言栏写明您是买方还是卖方，以及关注的设备或项目。蓄电所市场的画面只有日文和英文，中文读者请用英文画面：<a target="_top" href="https://dealroom.scix.co.jp/en" style="color:#1F2A48">蓄电所市场的在售项目（英文页面）</a>。</p>
+  </div>
+</div>
 
 <!-- scix-entrances:begin -->
 <div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
@@ -985,6 +491,22 @@ window.addEventListener('load',function(){setTimeout(renderTieline,180);});
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">蓄电所市场的在售项目（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">无需注册即可查看 →</span></a><a target="_top" href="/zh-contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">想出售项目，请联系我们<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">由本公司收购，或为您引荐买家 →</span></a><a target="_top" href="/en/research/data" data-cta="end" data-cta-target="site-en/report/data" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">市场数据（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">JEPX 与容量市场价格 →</span></a></div>
 </div>
 <!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained (zh-CN) -->
+<style>
+  .scix-footer *{margin:0;padding:0;box-sizing:border-box}
+  .scix-footer{background-color:#1F2A48;color:rgba(255,255,255,0.85);font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:300;font-size:12.5px;line-height:1.9;padding:44px 28px 32px;width:100%}
+  .scix-footer-inner{display:flex;flex-direction:column;align-items:center;gap:28px}
+  .scix-footer-logo img{height:48px;width:auto;display:block;opacity:0.95}
+  .scix-footer-info{text-align:center}
+  .scix-footer-copyright{font-size:11px;letter-spacing:0.04em;color:rgba(255,255,255,0.55);margin-top:20px}
+  .scix-footer-company{font-size:12.5px;line-height:2;color:rgba(255,255,255,0.8)}
+  .scix-footer-company .company-name{font-weight:500;font-size:13.5px;color:rgba(255,255,255,0.92);margin-bottom:2px}
+  .scix-footer-company .representative{margin-top:4px;color:rgba(255,255,255,0.6);font-size:12px}
+  .scix-footer-company a{color:rgba(255,255,255,0.8);text-decoration:none;transition:color 0.2s ease}
+  .scix-footer-company a:hover{color:#C49A3C}
+  .scix-footer-divider{width:60px;border:none;border-top:1px solid rgba(255,255,255,0.12);margin:0 auto}
+</style>
 
 <footer class="scix-footer">
   <div class="scix-footer-inner">
@@ -1025,6 +547,5 @@ window.addEventListener('load',function(){setTimeout(renderTieline,180);});
     </div>
   </div>
 </footer>
-
 </body>
 </html>

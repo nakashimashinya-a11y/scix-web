@@ -5,20 +5,20 @@ title: EPRX and Japan's Balancing Market: A Guide | ScienceX
 h1: EPRX and Japan's balancing market — a guide
 h1_sub: Products, trading results, the price cap and saturation on one page
 description: EPRX and Japan's balancing market on one page: 5 products, area results, the ¥10 cap, the fixed-cost adder, saturation.
-columns: en/column-balancing-market, en/column-eprx, en/column-area-data, en/column-day-ahead, en/column-price-cap, en/column-bidding-ceiling-market, en/column-bidding-ceiling, en/column-bidding-ceiling-law, en/column-bidding-ceiling-calc, en/column-bidding-ceiling-monitoring, en/column-balancing-saturation, en/column-balancing-saturation-volume, en/column-balancing-saturation-supply, en/column-balancing-saturation-floor, en/column-aggregator-fee, en/column-aggregators, en/column-aggregators-roster, en/column-aggregators-volume, en/column-aggregators-pricing, en/column-aggregators-switching, en/column-aggregators-overseas
+columns: en/column-balancing-market, en/column-balancing-market-primary, en/column-balancing-market-future, en/column-eprx, en/column-area-data, en/column-day-ahead, en/column-price-cap, en/column-bidding-ceiling-market, en/column-bidding-ceiling, en/column-bidding-ceiling-law, en/column-bidding-ceiling-calc, en/column-bidding-ceiling-monitoring, en/column-balancing-saturation, en/column-balancing-saturation-volume, en/column-balancing-saturation-supply, en/column-balancing-saturation-floor, en/column-aggregator-fee, en/column-aggregators, en/column-aggregators-roster, en/column-aggregators-volume, en/column-aggregators-pricing, en/column-aggregators-switching, en/column-aggregators-overseas
 published: 2026-11-22
-modified: 2026-12-16
+modified: 2026-12-19
 ---
 
 ## @lead
 
-The balancing market is one of the main sources of income for a battery in Japan. This page walks through the key points of our 21 columns on this market, in the order readers usually ask. Figures keep each column's data window (which data, from when). The evidence and sources are in each column.
+The balancing market is one of the main sources of income for a battery in Japan. This page walks through the key points of our 23 columns on this market, in the order readers usually ask. Figures keep each column's data window (which data, from when). The evidence and sources are in each column.
 
 ## @tldr
 
 - The balancing market is where the general transmission and distribution companies buy balancing capacity (ΔkW) to keep frequency stable. It is run by EPRX (Electric Power Reserve Exchange). For batteries, the fast products, Primary Reserve and Secondary Reserve 1, are the most advantageous.
 - From transactions on March 13, 2026, trading moved to day-ahead, 30-minute slots, and the cap for Primary, Secondary 1 and the composite product fell from ¥19.51 to ¥15; from delivery on September 1, 2026 it is ¥10.00 (per ΔkW·30 min).
-- In September, the first month under the ¥10 cap, the offline category (part of Primary Reserve) averaged ¥5.80 nationally (final figures). Only Tohoku (¥9.51) and Tokyo (¥8.57) stayed just under the cap, and in August the batteries-only frame was still half open (shortfall rate 53%).
+- The offline category (Primary Reserve for batteries without a dedicated line) filled up in autumn 2026. Offers rose from 31% of the category in April to 98% in November, and the national average price fell from ¥12.31 to ¥2.80 (November, preliminary figures).
 
 ## What the balancing market and EPRX are
 
@@ -26,30 +26,30 @@ The balancing market trades balancing capacity, not electrical energy itself. Th
 
 The market is run by EPRX, the Electric Power Reserve Exchange, a general incorporated association. It took on this role in line with the start of trading for all balancing market products in April 2024. EPRX is a separate entity and a separate market from JEPX (Japan Electric Power Exchange). A battery faces three markets: JEPX trades electrical energy (kWh), EPRX trades balancing capacity (ΔkW = standby), and the Capacity Market run by OCCTO secures future supply capability (kW). How the three are combined (stacked) decides a battery's business viability.
 
-more: Read more: [Japan's Balancing Market — 5 products and composite bidding](/en/column-balancing-market) / [What is EPRX](/en/column-eprx) / [The 3 revenue sources of batteries](/en/column-revenue)
+more: Read more: [What is Japan's balancing market? — 5 kinds of standby, and how composite products work](/en/column-balancing-market) / [What is EPRX](/en/column-eprx) / [The 3 revenue sources of batteries](/en/column-revenue)
 
 ## The five products, and Primary Reserve where batteries are strongest
 
 There are five products: Primary Reserve, Secondary Reserve 1, Secondary Reserve 2, Tertiary Reserve 1 and Tertiary Reserve 2. They differ by how quickly they respond and how long they sustain: Primary Reserve (online connection by dedicated line) within 10 seconds (the offline category within 30 seconds), Secondary 1 and 2 within 5 minutes, Tertiary 1 within 15 minutes, Tertiary 2 within 60 minutes. Primary through Tertiary 1 can be entered with a single bid as the composite product; only Tertiary 2 trades in an independent market.
 
-Besides the online connection by a dedicated line, Primary Reserve includes the offline category (part of Primary Reserve), with no dedicated line and the response record submitted afterwards. Under EPRX trading rules, Offline is open to batteries of 1 MW or more but less than 10 MW (or aggregated batteries under 1 MW); batteries of 10 MW or more must use Online for Primary Reserve. All products from Secondary Reserve onward require Online connection.
+Besides the online connection by a dedicated line, Primary Reserve includes the offline category (part of Primary Reserve), with no dedicated line and the response record submitted afterwards. The offline category is open to high-voltage batteries of 1 MW or more, and to some extra-high-voltage batteries under 10 MW, such as those at 22 kV. Batteries under 1 MW can join if several are bundled together. Batteries of 10 MW or more, and other extra-high-voltage batteries, can only join online (EPRX guide for batteries, 3rd edition). An offline battery connected through the aggregator's simplified dispatch system can also offer composite products. Secondary Reserve 1 can only be joined through a dedicated line.
 
 In the FY2025 first half, Primary Reserve (whole, including the offline category) awards ran at 9.6–13.5 yen for batteries and 2.1–3.4 yen for thermal (per ΔkW·30 min, monthly range). Excluding the offline category, the battery price was about ¥7 from October 2025 to March 2026 (about ¥11 for the whole). The gap in response speed shows up directly as a gap in price.
 
-more: Read more: [The 5 balancing market products — the offline category and composite](/en/column-balancing-market)
+more: Read more: [What is Japan's balancing market?](/en/column-balancing-market) / [What is Primary Reserve? — online and offline](/en/column-balancing-market-primary)
 
-## Reading the trading results — 9 areas × 5 products
+## Reading the trading results — prices in the 9 areas
 
-EPRX publishes its trading results, so you can check which product cleared, in which area and at what price (EPRX trading results: https://www.eprx.or.jp/information/results.php ). We organize them by 9 power areas and 5 products, using the first complete quarter after the move to day-ahead trading, April–June 2026 (preliminary figures), as the main data.
+EPRX publishes its trading results, so you can check which product was bought, in which area and at what price (EPRX trading results: https://www.eprx.or.jp/information/results.php ). An area is the territory of one transmission and distribution company; there are 9. These are the average prices for November 2026 as counted by ScienceX (preliminary figures, yen per kW·30 min).
 
-- Primary Reserve (whole, including the offline category): the national shortage rate is 28.3% (59.2% in FY2025 under the old system). Tohoku (60.9%) and Tokyo (46.2%) stay high; Chugoku (3.7%) and Kyushu (4.9%) are nearly fulfilled; Shikoku and Hokkaido are in oversupply.
-- The offline category (part of Primary Reserve): the national shortage rate is 67.9% (96.6% in FY2025). Batteries take 98.9% of awarded volume, and the average awarded price is about 12 yen per ΔkW·30 min.
-- Secondary 1: Kansai (86.8%), Tohoku (53.0%) and Hokuriku (50.2%) are short; Hokkaido, Chubu, Chugoku and Kyushu are in oversupply.
-- Secondary 2, Tertiary 1 and Tertiary 2: nearly fully supplied.
+- Primary Reserve: ¥2.90 nationwide. Kyushu (¥4.43) and Hokkaido (¥4.07) were higher; Shikoku was ¥1.13.
+- The offline category (Primary Reserve without a dedicated line): ¥2.80 nationwide. Kansai (¥5.96) and Hokkaido (¥5.48) were higher; Tokyo was ¥1.19.
+- Composite products: ¥2.47 nationwide. Kyushu (¥3.57) and Tohoku (¥3.27) were higher; Shikoku was ¥0.91.
+- Secondary Reserve 1: Kyushu's ¥6.82 was the highest across the 9 areas and 4 products.
 
-The shortage rate is (solicited volume − awarded volume) / solicited volume. It does not mean blackout risk: TSOs secure what the market does not supply through bilateral contracts with thermal and pumped-hydro plants and similar means. Read together with Capacity Market prices (FY2028 clearing), Tohoku and Tokyo are the most advantaged on both fronts.
+The cap for Primary Reserve and composite products is ¥10, and prices in every area were set well below it. Nationwide in November, offers were 134% of the volume to buy for Primary Reserve, 153% for composite products and 98% for the offline category.
 
-more: Read more: [Balancing market results by area — 9 areas × 5 products](/en/column-area-data) (figures, CSVs and how to credit them: [Citation & Press Guide](/en/press))
+more: Read more: [Trading results in Japan's balancing market — Prices in the 9 areas](/en/column-area-data) (how to credit the figures: [Citation & Press Guide](/en/press))
 
 ## What changed in 2026 — day-ahead trading and the price cap
 
@@ -61,7 +61,7 @@ What matters in operation is the daily split with JEPX. Only volume bid into the
 
 For example, if you sell all the electricity on the wholesale market and the battery is empty, you cannot offer Secondary Reserve, Tertiary Reserve or composite products until it charges again. All of them require the battery to keep delivering for 30 minutes when called (EPRX, "Product Requirements and Trading Schedule", in Japanese). The battery slot of Primary Reserve has no duration rule, but a completely empty battery cannot respond to a call. If you always keep 30 minutes of electricity (1 MWh for 2 MW), you can still offer standby after discharging. [COLUMN 56](/en/column-bess-earnings) calculates revenue by area with those 30 minutes kept.
 
-more: Read more: [The balancing market's shift to day-ahead trading](/en/column-day-ahead) / [The 5 products (FY2026 policy changes)](/en/column-balancing-market) / [The ceiling drops by five yen](/en/column-price-cap)
+more: Read more: [The balancing market's shift to day-ahead trading](/en/column-day-ahead) / [What changes in fiscal 2027](/en/column-balancing-market-future) / [The ceiling drops by five yen](/en/column-price-cap)
 
 ## What the ¥10 cap changed — the estimate, and September in practice
 
@@ -88,7 +88,7 @@ more: Read more: [The second ceiling](/en/column-bidding-ceiling) / [The fixed-c
 We re-read the published data of EPRX and JEPX and the government councils' primary materials and counted. The answer: the small seat has begun to fill, and the room is still wide.
 
 - Procurement volume did not fall to one third. FY2026 over FY2025, required volume is 0.55, the procurement volume put to the market for Primary Reserve (whole) is 0.71, and the largest product, the combined product, is 0.97. What halved is the batteries' own seat, the offline category (0.45, about 500 MW per slot nationwide); Primary Reserve excluding the offline category is 0.99. The combined product did not rise as far as the outlook (50% higher) because some volume is secured outside the market (bilateral pumped storage contracts total 266 × 10,000 kW).
-- The shortfall rate of the batteries-only frame (the offline category, part of Primary Reserve) went from 67.9% in April–June to 53% in August. Awarded battery volume rose about 1.8-fold in four months, but only Tokyo is 80% full; Kansai, Chugoku and Hokkaido are still largely open. In the seats outside the offline category, batteries compete with thermal and pumped storage on the same bids, holding, in August 2026, 9% of the combined product, 24% of Primary Reserve (whole) and 9% of Primary Reserve excluding the offline category.
+- The shortfall rate of the batteries-only frame (the offline category, part of Primary Reserve) went from 67.9% in April–June to 53% in August. Awarded battery volume rose about 1.8-fold in four months, but only Tokyo is 80% full; Kansai, Chugoku and Hokkaido are still largely open. These figures run to August; in November, offers nationwide reached 98% of the category (COLUMN 15-2). In the seats outside the offline category, batteries compete with thermal and pumped storage on the same bids, holding, in August 2026, 9% of the combined product, 24% of Primary Reserve (whole) and 9% of Primary Reserve excluding the offline category.
 - What arrives is part of what is applied for: contract applications are about 3,527 × 10,000 kW (end of March 2026). On the developers' own plans it is 631 × 10,000 kW in FY2030 — about the same height as the vessel formed by primary, secondary 1 and the combined product (about 630 × 10,000 kW).
 - The price floor is not "thermal's ¥3" but what a battery could earn on JEPX: ¥6–8 in the 8 evening slots depending on the area, in the ¥1 range averaged across 48 slots. Kyushu cleared at ¥4.9 in August with the cap still at ¥15.
 
@@ -115,7 +115,7 @@ more: Read more: [What is EPRX (steps to participate)](/en/column-eprx) / [Aggre
 EPRX is the Electric Power Reserve Exchange, a general incorporated association that runs Japan's balancing market. It took on this role in line with the start of trading for all balancing market products in April 2024. JEPX trades electrical energy (kWh); EPRX trades balancing capacity (ΔkW = standby). They are separate entities and separate markets.
 
 ### Where can I see the balancing market trading results?
-EPRX publishes them on its website (https://www.eprx.or.jp/information/results.php ), showing which product cleared, in which area and at what price. We organize them by 9 areas × 5 products, with April–June 2026 (preliminary) as the main data: [Balancing market results by area](/en/column-area-data).
+EPRX publishes them on its website (https://www.eprx.or.jp/information/results.php ), showing which product cleared, in which area and at what price. We count and publish prices in the 9 areas for November and December 2026: [Trading results in Japan's balancing market](/en/column-area-data).
 
 ### What products does the balancing market have?
 Five: Primary Reserve, Secondary Reserve 1, Secondary Reserve 2, Tertiary Reserve 1 and Tertiary Reserve 2. Primary through Tertiary 1 can be entered with one bid as the composite product; Tertiary 2 trades in an independent market. The faster the response, the better the fit for batteries.
@@ -124,4 +124,4 @@ Five: Primary Reserve, Secondary Reserve 1, Secondary Reserve 2, Tertiary Reserv
 From delivery on September 1, 2026, the cap for primary reserve (including the offline category), secondary reserve 1 and the composite product is ¥10.00 per ΔkW·30 min (¥15 for delivery from 14 March to 31 August 2026, ¥19.51 before that). Secondary 2 and tertiary 1 stay at ¥7.21; tertiary 2 has no cap. A bid above the cap can still clear but is clipped to ¥10 at settlement.
 
 ### Are batteries saturated in Japan's balancing market?
-On our count, the small seat has begun to fill and the room is still wide. The batteries-only frame (the offline category, part of Primary Reserve) still had a 53% shortfall rate in August 2026. In September, though, the offline category averaged ¥5.80 (final figures), and outside Tohoku and Tokyo competition, not the cap, set the price.
+On our count, the small seat has begun to fill and the room is still wide. The batteries-only frame (the offline category, part of Primary Reserve) still had a 53% shortfall rate in August 2026. Offers then rose, and reached 98% of the category in November. In September, though, the offline category averaged ¥5.80 (final figures), and outside Tohoku and Tokyo competition, not the cap, set the price.

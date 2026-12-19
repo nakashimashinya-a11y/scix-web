@@ -13,34 +13,6 @@
    "q": "アグリゲーター委託契約（運用委託契約）の前に、何を確かめればよいですか？"
   }
  ],
- "column-area-data.html": [
-  {
-   "a": "電力需給調整力取引所（EPRX）が、取引実績として公開しています。この記事は、そのうちTSO別（各エリアの送配電事業者が実際に調達した量）のデータを使っています。2026年4〜6月は速報値、2025年度は確報値です。エリアをまたぐ広域融通があるため、「電源属地別」と「TSO別」では数値が違います。",
-   "q": "需給調整市場の取引実績・約定結果はどこで見られますか？"
-  },
-  {
-   "a": "2026年4〜6月の平均落札単価は、一次調整力のオフライン枠が約12円/ΔkW・30分、一次調整力全体が約5円（オフライン枠を除く分は約3円）でした。上限価格は2026年3月14日実需給分から19.51円が15円に下がり、2026年9月1日実需給分からは一次調整力（一次オフライン枠を含む）・二次調整力①・複合商品が10円になっています（二次調整力②・三次調整力①は7.21円のまま。EPRX「ΔkW上限価格について」2026年7月30日で確認）。",
-   "q": "需給調整市場の単価（約定価格）はいくらですか？上限価格は？"
-  },
-  {
-   "a": "EPRX取引規程により、オフライン枠に参入できる蓄電池は、設備容量1MW以上10MW未満（電圧階級が特別高圧または高圧）か、1MW未満の蓄電池をアグリゲートする場合に限られます。10MW以上の蓄電池はオフライン枠に入れず、一次調整力に参加するにはオンライン接続が必須です。この区分は事業者が自由に選べるものではありません。",
-   "q": "一次調整力のオフライン枠には、どの蓄電池が参加できますか？"
-  }
- ],
- "column-balancing-market.html": [
-  {
-   "a": "一次調整力、二次調整力①、二次調整力②、三次調整力①、三次調整力②の5商品です。商品の違いは「どれだけ速く反応できるか」と「どれだけ長く持続するか」で決まります。商品ごとの要件（商品要件）のうち応動時間は、一次調整力が10秒以内（オフラインは30秒以内）、二次調整力①②が5分以内、三次調整力①が15分以内、三次調整力②が60分以内です。継続時間は2026年度の仕様で、一次調整力（専用線でつなぐオンライン接続）が5分以上（オフライン枠は設定なし）、二次調整力①から三次調整力②までが30分です。",
-   "q": "需給調整市場の商品一覧は？"
-  },
-  {
-   "a": "一次調整力・二次調整力①②・三次調整力①の4商品をまとめた入札方式（複合約定ロジック）で、独立した商品区分ではありません。1つの入札で複数の商品に同時にエントリーでき、約定は安い順に積み上げられ、最も高速な一次調整力から順に充足されます。三次調整力②は前日商品として独立した市場で取引され、複合商品の対象には含まれません。",
-   "q": "需給調整市場の複合商品とは？"
-  },
-  {
-   "a": "一次調整力とは、周波数の瞬時の変動を最初に吸収する商品です。応動（周波数の変動を検知して出力を調整する動き）は10秒以内、継続は5分以上と決まっています（オフラインの応動は30秒以内）。蓄電池はインバータの自動応答でこれを担い、5商品の中でいちばん向いている商品です。専用線でつなぐオンラインと、専用線なしで動いた記録をあとから出すオフラインの、2つの参加方式があります。設備容量10MW以上の蓄電池は、オンライン接続が必須です（EPRX取引規程）。2025年度の一次調整力市場では、オフライン枠の落札量の97.8%を蓄電池が占めました。",
-   "q": "一次調整力とは？応動とは？"
-  }
- ],
  "column-balancing-saturation-volume.html": [
   {
    "a": "一次調整力の必要量は、日々の需要のぶれに備える平常時分と、管区でいちばん大きな発電所が1台止まったときに備える異常時分の足し算です（二次①も同じ考え方）。その必要量から、揚水発電の随意契約や容量市場の落札電源との余力活用契約など市場の外で確保する分を差し引いたものが、市場の募集量です。2026年度を2025年度で割ると、一次調整力（オフライン枠の分を含む全体）は必要量0.55に対し募集量0.71で、「必要量」と「募集量」は別の数字です。",
@@ -227,17 +199,6 @@
    "q": "蓄電池のストレージ式運用とは"
   }
  ],
- "column-day-ahead.html": [
-  {
-   "a": "需給調整市場は2024年4月に全商品の取引が始まり、2026年3月12日までは、一次・二次①②・三次①を1週間分まとめて入札・約定する週間商品として取引していました。2026年3月13日の取引分から、前日14時に翌日分を入札する前日取引へ移りました。三次②はもともと前日商品として独立して取引されています。",
-   "q": "需給調整市場はいつから全商品の取引が始まり、前日取引はいつからですか？"
-  },
-  {
-   "a": "この頁の「③ 制度の方向性を織り込む」の段は、出典をEPRXの取引実績（確報値・2025年4月〜2026年2月）としています。エリア別・商品別の約定価格は「需給調整市場の取引実績 ── 9エリア×5商品の約定価格」に、商品別の単価レンジや充足率の実数は「需給調整市場の5商品」にまとめています。市場の数字は「蓄電所の市場データ」と「蓄電所の市場ノート」に載せています。",
-   "link": "/column-area-data",
-   "q": "需給調整市場の取引実績（約定結果・価格の推移）はどこで見られますか？"
-  }
- ],
  "column-development.html": [
   {
    "a": "グリーンフィールドの場合、適地スクリーニング1〜3ヶ月、用地確保・住民説明・行政確認3〜12ヶ月、系統接続検討・契約6〜18ヶ月、設計・調達（EPC選定）3〜6ヶ月、建設工事・系統連系12〜48ヶ月が目安です。フェーズ2と3は並行して進めることが多く、全工程で最短2年、通常3〜5年程度かかります。建設工事・系統連系の期間は、系統側の工事の規模で変わります。",
@@ -250,17 +211,6 @@
   {
    "a": "EPC（設計・調達・建設）の選定はフェーズ4で、系統側の工事と並行して蓄電池・PCS・特高変圧器を選びます。期間は3〜6ヶ月が目安です。接続検討は、容量（kW）・接続地点・系統影響を評価するものです。そのため、回答後に蓄電池メーカーを変えることは、実務上できます。ただし、申込時の仕様から大幅に変える場合は再検討が必要になることがあり、追加の時間と費用がかかる場合があります。",
    "q": "系統用蓄電池のEPCはいつ選び、蓄電池メーカーは後から変えられますか？"
-  }
- ],
- "column-eprx.html": [
-  {
-   "a": "EPRXは取引実績を公表しており、どの商品が・どのエリアで・いくらで約定したかを確認できます。EPRXの公式サイト（eprx.or.jp）では「取引情報」の「取引実績」で見られます。エリア別・商品別の最新の数字は、当社のコラム「需給調整市場の約定実績データ」（9エリア×5商品）に整理しています。",
-   "link": "/column-area-data",
-   "q": "需給調整市場（EPRX）の取引実績はどこで見られる？"
-  },
-  {
-   "a": "需給調整市場（EPRX）は、出力を上下できる状態で待つ調整力（ΔkW）を取引し、待つことへの対価が支払われます。JEPX（卸電力市場）は電力量（kWh）を売買する場で、容量市場（OCCTO運営）は将来の供給力（kW）を確保する市場で、固定的な容量収入になります。蓄電池の事業性は、この3つの市場をどう組み合わせる（スタッキングする）かで決まります。",
-   "q": "需給調整市場と容量市場・JEPXの違いは？"
   }
  ],
  "column-equipment.html": [
@@ -520,34 +470,6 @@
    "q": "What should I check before signing an aggregator contract in Japan?"
   }
  ],
- "en/column-area-data.html": [
-  {
-   "a": "The Electric Power Reserve Exchange (EPRX) publishes them as trading results. This article uses the data by TSO (the volume actually procured by each area's transmission and distribution operator); April–June 2026 are preliminary values and FY2025 final values. Because of cross-area interchange, the figures differ between \"by power source location\" and \"by TSO.\"",
-   "q": "Where are Japan's balancing market trading results published?"
-  },
-  {
-   "a": "In April–June 2026 the average awarded price was about 12 yen/delta-kW per 30 min for the offline category of Primary Reserve and about 5 yen for Primary Reserve (whole) (about 3 yen excluding the offline category). The cap fell from 19.51 yen to 15 yen from the March 14, 2026 delivery date. From September 1, 2026 delivery, the cap is 10 yen for Primary Reserve (including the Primary Offline category), Secondary Reserve 1 and Composite; Secondary 2 and Tertiary 1 stay at 7.21 yen (checked against EPRX's price-cap table of July 30, 2026).",
-   "q": "What are balancing market prices, and what is the price cap?"
-  },
-  {
-   "a": "Under EPRX trading rules, only batteries with installed capacity of 1 MW or more but less than 10 MW (at extra-high or high voltage), or aggregated batteries under 1 MW, are eligible. Batteries of 10 MW or more cannot enter the offline category and must use an online connection to take part in Primary Reserve. This classification is not something developers can freely choose.",
-   "q": "Which batteries can bid into the offline category of Primary Reserve?"
-  }
- ],
- "en/column-balancing-market.html": [
-  {
-   "a": "Five: Primary Reserve, Secondary Reserve 1, Secondary Reserve 2, Tertiary Reserve 1 and Tertiary Reserve 2. They differ in how quickly they respond and how long they sustain output. Response time is within 10 seconds for Primary Reserve (within 30 seconds for the offline category), within 5 minutes for Secondary 1 and 2, within 15 minutes for Tertiary 1 and within 60 minutes for Tertiary 2. Under the FY2026 specification, duration is 5 minutes or more for Primary Reserve (online connection by dedicated line; no setting for the offline category) and 30 minutes for Secondary 1 through Tertiary 2.",
-   "q": "What products does Japan's balancing market have?"
-  },
-  {
-   "a": "A Composite bid bundles four products, Primary Reserve, Secondary Reserve 1 and 2 and Tertiary Reserve 1, using composite clearing logic; it is not an independent product category. One bid can be awarded in any of the four products. Awards are stacked from the lowest price and fill the fastest product, Primary, first. Tertiary Reserve 2 is traded separately as a day-ahead product and is outside the Composite scope.",
-   "q": "What is a composite bid in the balancing market?"
-  },
-  {
-   "a": "Primary Reserve and Secondary Reserve 1, which have the fastest response. In FY2025 the fulfillment rate was 40.8% for Primary Reserve (whole, including the offline category) and 3.4% for the offline category, so shortages continue, and battery awarded unit prices reach 3-6 times those of thermal.",
-   "q": "Which product is most advantageous for batteries?"
-  }
- ],
  "en/column-balancing-saturation-volume.html": [
   {
    "a": "σ is the unit for the width of the distribution of demand–supply fluctuation. In the normal-distribution picture, preparing to 1σ means buying the volume that covers 84% of the fluctuation above the mean, against 99.9% at 3σ; the remaining 16% is handled outside the market. From the 14 March 2026 delivery day, primary and secondary ① moved from 3σ-equivalent to 1σ-equivalent, and the combined product was 1σ-equivalent from the start.",
@@ -734,12 +656,6 @@
    "q": "Who handles the daily market operations and bidding for a battery storage project?"
   }
  ],
- "en/column-day-ahead.html": [
-  {
-   "a": "Trading in all products started in April 2024, and until March 12, 2026 Primary, Secondary 1 and 2 and Tertiary 1 were traded as weekly products, bid and cleared a week at a time. From transactions on March 13, 2026 they moved to day-ahead trading, in which the next day is bid at 14:00 the day before. Tertiary 2 has already been traded separately as a day-ahead product.",
-   "q": "When did Japan's balancing market start trading all products, and when did day-ahead trading begin?"
-  }
- ],
  "en/column-development.html": [
   {
    "a": "For a greenfield site, the guide is 1-3 months for site screening, 3-12 months for land, residents and permits, 6-18 months for the grid connection study and contract, 3-6 months for design and procurement (EPC selection), and 12-48 months for construction and grid interconnection. Phases 2 and 3 are often run in parallel, and the whole process takes at least 2 years, typically 3-5 years. The construction and interconnection period depends on the scale of grid-side works.",
@@ -752,13 +668,6 @@
   {
    "a": "EPC selection is Phase 4, which takes about 3-6 months: in parallel with grid-side construction, the battery, PCS and extra-high-voltage transformer are selected and the EPC contract is signed. Because the connection study evaluates capacity (kW), connection point and grid impact, changing the battery manufacturer after the response is practically possible. A significant change from the original specifications may require re-review, with added time and cost.",
    "q": "When is the EPC chosen, and can the battery maker be changed later?"
-  }
- ],
- "en/column-eprx.html": [
-  {
-   "a": "EPRX publishes its trading results, so you can confirm which product was awarded, in which area and at what price. On the EPRX website (eprx.or.jp) they are under \"Transaction Information\". We organize the latest data by area and by product in our column on Balancing Market award results (9 areas × 5 products).",
-   "link": "/en/column-area-data",
-   "q": "Where can I see EPRX trading results?"
   }
  ],
  "en/column-equipment.html": [
@@ -1000,34 +909,6 @@
    "q": "签聚合商合同前应确认什么？"
   }
  ],
- "zh-column-area-data.html": [
-  {
-   "a": "由电力供需调整力交易所（EPRX）作为交易数据公开。本文使用其中的 TSO别（各分区输配电企业实际采购量）数据，2026年4〜6月为速报值，2025年度为确报值。因存在跨分区采购调整力的广域融通，“电源属地别”与“TSO别”的数值不同。",
-   "q": "日本辅助服务市场（需給調整市場）的交易数据在哪里看？"
-  },
-  {
-   "a": "2026年4〜6月的平均中标单价，一次调频中的离线类别约12日元/ΔkW·30分，一次调频整体约5日元（离线类别以外的部分约3日元）。上限价自2026年3月14日实际供需日起由19.51日元降至15日元；自2026年9月1日实际供需日起，一次调频（含一次离线）、二次调频①、复合产品的上限价为10日元，二次调频②、三次备用①仍为7.21日元（已对照 EPRX 2026年7月30日公布的上限价表确认）。",
-   "q": "辅助服务市场的成交单价是多少？上限价格是多少？"
-  },
-  {
-   "a": "依 EPRX 交易规程，可参与离线类别的储能限定为设备容量1MW以上不足10MW（电压等级为特别高压或高压），或聚合不足1MW储能的情形。10MW以上的储能无法参与离线类别，参与一次调频必须在线接入。这一区分，并非企业可自由选择。",
-   "q": "哪些储能可以参与一次调频的离线类别？"
-  }
- ],
- "zh-column-balancing-market.html": [
-  {
-   "a": "共 5 项：一次调频、二次调频①、二次调频②、三次备用①、三次备用②，差异由“反应多快”与“持续多久”决定。反应时间为一次调频 10 秒以内（离线 30 秒以内）、二次调频①② 5 分以内、三次备用① 15 分以内、三次备用② 60 分以内。持续时间按 2026 年度规格，一次调频（专线连接的在线接入）为 5 分以上（离线类别无设置），二次调频①至三次备用② 为 30 分。",
-   "q": "日本辅助服务市场（调整力市场）有哪些商品？"
-  },
-  {
-   "a": "复合商品是捆绑一次、二次①②、三次① 4 项商品的投标方式（复合中标逻辑），并非独立商品区分。一次投标可同时报名多项调整力商品，中标依由低到高堆叠，自最高速的一次调频依序充足。三次备用② 以“前一日商品”于独立市场交易，不含于复合商品对象。",
-   "q": "复合商品是什么？"
-  },
-  {
-   "a": "反应速度快的一次调频与二次调频①。2025年度，一次调频（整体，含离线类别的部分）的充足率为40.8%，其中离线类别（一次调频的内数）为3.4%，供给不足持续，储能的中标单价达火力的3〜6倍。",
-   "q": "对储能最有利的商品是哪一个？"
-  }
- ],
  "zh-column-balancing-saturation-volume.html": [
   {
    "a": "σ是表示供需波动分布宽度的单位。按正态分布来看，备到3σ，是买下覆盖向平均值之上偏离的波动的99.9%的量；备到1σ，是止步于覆盖84%的量，其余16%以市场之外的手段筹措。自2026年3月14日交割分起，一次、二次①的募集量由“3σ相当量”改为“1σ相当量”，复合商品原本即为1σ相当量。",
@@ -1208,13 +1089,6 @@
   {
    "a": "EPC（设计、采购、施工）的选定在阶段4，约需3〜6个月，与电网侧工程并行推进储能电池、PCS、特别高压变压器的选定与EPC合同的缔结。由于接入系统研究评估的是容量（kW）、接入地点与电网影响，取得答复后变更电池厂商在实务上可行；但若较申请时的规格大幅变更，可能需要重新研究，并产生额外的时间与成本。",
    "q": "储能电站的EPC何时选定？取得答复后能否变更电池厂商？"
-  }
- ],
- "zh-column-eprx.html": [
-  {
-   "a": "EPRX 公开交易数据，可确认哪项商品、于哪一区域、以多少价格中标。EPRX 官网（eprx.or.jp）的“取引情報”（Transaction Information）栏目中公布交易实绩。分区域、分商品的最新数据，在本站专栏《辅助服务市场的中标结果数据》（9 个区域×5 项商品）中整理。",
-   "link": "/zh-column-area-data",
-   "q": "EPRX 的交易结果（中标数据）在哪里看？"
   }
  ],
  "zh-column-equipment.html": [
