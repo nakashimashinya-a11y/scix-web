@@ -297,7 +297,7 @@
    "q": "系統用蓄電池（蓄電所）は電気事業法の発電事業者に当たりますか"
   },
   {
-   "a": "本稿（2026年6月時点）の整理では、地方税法は電気事業法の届出の有無を問わず、現に電気を売っていれば「電気供給業」として扱い、法人事業税は所得でなく収入金額にかかります。標準税率は収入金額の0.75％で、特別法人事業税が上乗せされ、負担は実効で売電収入のおよそ1.05％です。赤字でも売電収入がある限りかかり、建設中で売電を始めていない段階は通常どおり所得への課税です。需給調整市場のΔkWが収入金額に入るかは名指しの公的見解が見当たらず、本店所在地の県税事務所への事前照会で確かめます。",
+   "a": "本稿（2026年6月時点）の整理では、地方税法は電気事業法の届出の有無を問わず、現に電気を売っていれば「電気供給業」として扱い、法人事業税は所得でなく収入金額にかかります。標準税率は収入金額の0.75％で、特別法人事業税が上乗せされ、負担は実効で売電収入のおよそ1.05％です。このほかに、資本金1億円以下の会社はもうけに所得割（標準1.85％）、1億円を超える会社は付加価値割（0.37％）と資本割（0.15％）がかかります。赤字でも売電収入がある限りかかり、建設中で売電を始めていない段階は通常どおり所得への課税です。需給調整市場のΔkWが収入金額に入るかは名指しの公的見解が見当たらず、本店所在地の県税事務所への事前照会で確かめます。",
    "q": "系統用蓄電池の法人事業税（収入割）とは"
   },
   {
@@ -809,7 +809,7 @@
    "q": "Is a grid-scale battery a power-generation operator under Japan's Electricity Business Act?"
   },
   {
-   "a": "As of the column's June 2026 reading: under the Local Tax Act, anyone who actually sells electricity is an \"electricity-supply business,\" and its corporate enterprise tax falls on gross revenue rather than profit, even at a loss. The standard rate is 0.75% of revenue, plus a special corporate enterprise tax, for an effective burden of about 1.05% of sales. Whether balancing-market ΔkW counts as revenue has no published official view, so the practical step is an advance inquiry to the prefectural tax office covering your head office.",
+   "a": "As of the column's June 2026 reading: under the Local Tax Act, anyone who actually sells electricity is an \"electricity-supply business,\" and its corporate enterprise tax falls on gross revenue rather than profit, even at a loss. The standard rate is 0.75% of revenue, plus a special corporate enterprise tax, for an effective burden of about 1.05% of sales. On top of that, a company with capital of ¥100 million or less pays the income-based levy (standard 1.85%) on profit, and a larger company pays the value-added levy (0.37%) and the capital levy (0.15%). Whether balancing-market ΔkW counts as revenue has no published official view, so the practical step is an advance inquiry to the prefectural tax office covering your head office.",
    "q": "What is the revenue levy (shūnyū-wari) on battery storage in Japan?"
   }
  ],
@@ -1279,7 +1279,7 @@
    "q": "日本电网级储能电站算《电气事业法》上的“发电企业”吗？"
   },
   {
-   "a": "按本文（2026年6月时点）的梳理，《地方税法》不问是否在《电气事业法》下申报，只要实际在卖电就是“电气供给业”，法人事业税按“收入金额”而不是利润征收，亏损也要交。标准税率为收入金额的0.75％，再叠加特别法人事业税，实际负担约为售电收入的1.05％。辅助服务市场的ΔkW是否计入收入金额，目前没有当局点名的公开见解，实务上要向总部所在地主管的都道府县税务事务所事先照会。",
+   "a": "按本文（2026年6月时点）的梳理，《地方税法》不问是否在《电气事业法》下申报，只要实际在卖电就是“电气供给业”，法人事业税按“收入金额”而不是利润征收，亏损也要交。标准税率为收入金额的0.75％，再叠加特别法人事业税，实际负担约为售电收入的1.05％。此外，资本金1亿日元以下的公司要对利润交所得划（标准1.85％），超过1亿日元的公司要交附加价值划（0.37％）与资本划（0.15％）。辅助服务市场的ΔkW是否计入收入金额，目前没有当局点名的公开见解，实务上要向总部所在地主管的都道府县税务事务所事先照会。",
    "q": "日本储能电站的“收入划”（法人事业税）是什么？"
   },
   {

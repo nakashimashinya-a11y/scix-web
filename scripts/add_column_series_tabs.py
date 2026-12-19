@@ -38,9 +38,9 @@ OLD_FOOT_RE = re.compile(r'\n?<nav class="c50series c50series-foot"[^>]*>.*?</na
 
 # 本文の後ろに来る「締め」の見出し。頁の終わりの札は、最後に続くこれらの見出しの頭（＝本文を読み終えた所）に置く。
 CLOSE_H2 = {
-    "ja": {"よくある質問", "出典", "出どころ", "参考にした一次資料と、関連する記事", "あわせて読む", "参考表"},
-    "en": {"Frequently asked questions", "Sources", "Primary sources and related articles", "Related reading", "Reference tables"},
-    "zh": {"常见问题", "出处", "参考的一手资料与相关文章", "延伸阅读", "参考表"},
+    "ja": {"よくある質問", "出典", "出どころ", "参考にした一次資料と、関連する記事", "あわせて読む", "参考表", "数字の扱い"},
+    "en": {"Frequently asked questions", "Sources", "Primary sources and related articles", "Related reading", "Reference tables", "How the numbers are handled"},
+    "zh": {"常见问题", "出处", "参考的一手资料与相关文章", "延伸阅读", "参考表", "数字的计算方法"},
 }
 # 締めの見出しの後ろにあっても本文に数えない見出し（宣伝の箱など）
 TAIL_H2 = {"Investing in Japan's grid-scale storage?"}
@@ -182,6 +182,14 @@ SERIES = [
         ("cubicle-transformer-supply", "factory", "不足", "Shortage", "短缺"),
         ("cubicle-transformer-future", "clock", "10年後", "10 years on", "10年后"),
     ]),
+    ("COLUMN 57", [
+        ("bess-tax-basics", "home", "全体", "Overview", "总览"),
+        ("bess-tax-basics-timing", "clock", "即時償却", "Timing", "即时折旧"),
+        ("bess-tax-basics-threshold", "calc", "5億と15%", "Thresholds", "门槛"),
+        ("bess-tax-basics-entity", "brief", "持ち方", "Entity", "持有主体"),
+        ("bess-tax-basics-holding", "yen", "持つ間", "Holding", "持有期间"),
+        ("bess-tax-basics-choice", "switch", "選び方", "Choice", "怎么选"),
+    ]),
 ]
 
 LANGS = {
@@ -261,10 +269,14 @@ def h1_title(html):
     return out
 
 
+# 子の頁の番号の始まり（ふつうは入口の次が「-2」。COLUMN 57 は入口の次が「57-1」）
+SUB_FROM = {"COLUMN 57": 1}
+
+
 def num_label(name, idx):
     """返す物: 頁の番号の札（入口は「COLUMN 54」、ほかは「54-3」）。idx は連載の表の中の位置（0 から）。"""
     n = name.split()[-1]
-    return name if idx == 0 else f"{n}-{idx + 1}"
+    return name if idx == 0 else f"{n}-{idx + SUB_FROM.get(name, 2) - 1}"
 
 
 FOOT_WORDS = {

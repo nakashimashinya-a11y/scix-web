@@ -300,11 +300,17 @@
   "text": "16で「2026年6月に1.0%」と書いた日本銀行の政策金利は、その後2回上がりました。2026年9月18日の金融政策決定会合で1.25%程度に、12月18日の会合で1.5%程度に引き上げられています（無担保コールレート・オーバーナイト物。12月21日から）。冒頭の「金利環境」の欄の1.0%は、いまは1.5%です。07で固定収入の一つに挙げた容量市場では、次のメインオークション（実需給2030年度）の需要曲線が、2026年7月30日に公表されました。指標価格は20,911円/kW、上限価格は31,366.5円/kWです。約定結果は、12月18日の時点でまだ公表されていません。"
  },
  "column-four-labels.html": {
-  "label": "2026年11月時点の追記",
-  "more": {
-   "href": "/column-investment-tax",
-   "text": "即時償却、受付が始まった ── 大胆な投資促進税制、蓄電所で使う人の最初の1ページ"
-  },
+  "label": "2026年12月時点の追記",
+  "more": [
+   {
+    "href": "/column-investment-tax",
+    "text": "即時償却、受付が始まった ── 大胆な投資促進税制、蓄電所で使う人の最初の1ページ"
+   },
+   {
+    "href": "/column-bess-tax-basics-holding",
+    "text": "COLUMN 57-4　持っている間の税金 ― もうけと関係なくかかる2つの税"
+   }
+  ],
   "sources": [
    {
     "date": "2026-07-31",
@@ -315,9 +321,14 @@
     "date": "2026-07-30",
     "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」",
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "name": "地方税法（e-Gov 法令検索）第72条の2・第72条の24の7",
+    "url": "https://laws.e-gov.go.jp/law/325AC0000000226"
    }
   ],
-  "text": "03章で「施行日も未確定」とした特定生産性向上設備等投資促進税制（大胆な投資促進税制）に、動きがありました。経済産業省が2026年7月31日に、投資計画の確認申請の受付を始めたと発表しています（全国の窓口〔経済産業局など9局〕で受付）。発表によると、令和11年（2029年）3月31日までに産業競争力強化法に基づく確認を受け、その日から5年の間に設備投資を行えば、即時償却または税額控除を受けられます。発表には、対象設備の品名が書かれていません。そのため、蓄電池が当たるかどうかは、本文のとおり確定していません。蓄電所で使うときの要点は、当社の続報「即時償却、受付が始まった」（/column-investment-tax）にまとめています。05章の需給調整市場の上限価格については、電力需給調整力取引所（EPRX）が2026年7月30日に公表しています。一次調整力・二次調整力①・複合商品は、2026年9月1日の実需給分から10.00円/ΔkW・30分になりました。この3つは、今後の審議会等の結果で変わる場合があるとされています。二次調整力②・三次調整力①は7.21円の適用が当面の間続きます。"
+  "text": "03章で「施行日も未確定」とした特定生産性向上設備等投資促進税制（大胆な投資促進税制）に、動きがありました。経済産業省が2026年7月31日に、投資計画の確認申請の受付を始めたと発表しています（全国の窓口〔経済産業局など9局〕で受付）。発表によると、令和11年（2029年）3月31日までに産業競争力強化法に基づく確認を受け、その日から5年の間に設備投資を行えば、即時償却または税額控除を受けられます。発表には、対象設備の品名が書かれていません。そのため、蓄電池が当たるかどうかは、本文のとおり確定していません。蓄電所で使うときの要点は、当社の続報「即時償却、受付が始まった」（/column-investment-tax）にまとめています。05章の需給調整市場の上限価格については、電力需給調整力取引所（EPRX）が2026年7月30日に公表しています。一次調整力・二次調整力①・複合商品は、2026年9月1日の実需給分から10.00円/ΔkW・30分になりました。この3つは、今後の審議会等の結果で変わる場合があるとされています。二次調整力②・三次調整力①は7.21円の適用が当面の間続きます。2026年12月19日に、事業税の段を直しました。売上にかかる1.05%のほかに、資本金1億円以下の会社はもうけに所得割1.85%、1億円を超える会社は付加価値割0.37%と資本割0.15%がかかります（地方税法72条の24の7第3項）。令和9年度税制改正の大綱は、令和9年10月1日以後に始まる事業年度から、収入割と特別法人事業税の配分を県と国で入れ替える案ですが、売上への合計は1.05%のままです。",
+  "asof": "2026-12"
  },
  "column-grid-rules.html": {
   "label": "2026年11月時点の追記",
@@ -574,7 +585,7 @@
   "text": "本文の公開（2026年5月）のあと、SIIの系統用蓄電システム等の公募が「令和7年度補正 系統用蓄電システム等導入支援事業」として2026年9月4日〜11月4日17:00に行われ、締め切られました。交付決定の予定は2027年1月上旬です。リチウムイオン電池の補助率と上限は、最大受電電力1,000kW以上10,000kW未満が1/3以内・10億円、10,000kW以上30,000kW未満が1/3以内・25億円、30,000kW以上が1/2以内・40億円で、本文の「10MW以上で1/2以内・上限40億円」とは区分が変わりました。LDESは6時間容量未満が1/2以内、6時間容量以上が2/3以内（いずれも上限20億円）、リユース蓄電池は1/2以内・上限20億円です。補助事業の完了の最終期限は、単年度が2027年2月18日、複数年度は全体2年が2028年1月19日、全体3年が2029年1月19日です。申請は1社あたり共同申請を含めて2件までで、SPCや合同会社に出資する場合も出資比率に関わらず1件と数えます。処分制限期間（法定耐用年数）、事業完了の年度の終了後5年間の資料保存、運用開始日から3年間の運用データ等の提出、BMS・PCS・EMS等のJC-STAR★1は、今回の公募要領にも書かれています。長期脱炭素電源オークションは、応札年度2026年度の募集で、応札の受付が2027年1月19日〜26日です（OCCTO募集要綱）。"
  },
  "column-tax.html": {
-  "label": "2026年11月時点の追記",
+  "label": "2026年12月時点の追記",
   "sources": [
    {
     "date": "2026-01-20",
@@ -590,9 +601,19 @@
     "date": "2026-07-30",
     "name": "電力広域的運営推進機関（OCCTO）「容量市場 メインオークション募集要綱（対象実需給年度：2030年度）」p.9（募集スケジュール）・p.33（約定価格の決定方法）",
     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
+   },
+   {
+    "name": "経済産業省「大胆な投資促進税制（特定生産性向上設備等投資促進税制）」の頁（申請要領・Q&A集）",
+    "url": "https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html",
+    "date": "2026-10-22"
    }
   ],
-  "text": "05章の容量市場の数字は第5回（2028年度実需給分）の値です。2026年1月20日に公表された第6回（2029年度実需給分）のエリアプライスは、北海道14,972円/kW、東北・東京15,111円/kW、中部・北陸・関西・中国・四国12,388円/kW、九州15,112円/kWでした。次の回（2030年度実需給分）は、需要曲線の指標価格が20,911円/kWに上がり、約定結果は2026年12月頃に公表の予定です。投資利益率の前提に容量市場の単価を置くときは、最新の回の値で確かめてください。"
+  "text": "05章の容量市場の数字は第5回（2028年度実需給分）の値です。2026年1月20日に公表された第6回（2029年度実需給分）のエリアプライスは、北海道14,972円/kW、東北・東京15,111円/kW、中部・北陸・関西・中国・四国12,388円/kW、九州15,112円/kWでした。次の回（2030年度実需給分）は、需要曲線の指標価格が20,911円/kWに上がり、約定結果は2026年12月頃に公表の予定です。投資利益率の前提に容量市場の単価を置くときは、最新の回の値で確かめてください。2026年12月19日に、本文の税の記述を経済産業省の申請要領・質問集に合わせて直しました。35億円／5億円の下限は、補助金を引く前の金額で判定します（質問集 投資計画-6）。税額控除の3年の繰り越しは、別の計画（国際経済事情激変事業適応計画）の認定を受けた会社だけが使えます（申請要領 p.1）。計算機の税率の初めの値は、蓄電所の設備を経費にして下がる税の合計（約28%）にしました。",
+  "more": {
+   "href": "/column-bess-tax-basics",
+   "text": "COLUMN 57　蓄電所オーナーのための、税金のしくみ ― 買う年、持つ20年、売る年"
+  },
+  "asof": "2026-12"
  },
  "en/column-aggregator-fee.html": {
   "label": "Update as of November 2026",
@@ -890,11 +911,17 @@
   "text": "The Bank of Japan's policy rate, which §16 put at 1.0% from June 2026, has risen twice since. The target for the uncollateralized overnight call rate was raised to around 1.25% at the 18 September 2026 meeting and to around 1.5% at the 18 December meeting (effective 21 December). The 1.0% in the \"Interest rate environment\" box at the top is now 1.5%. For the capacity market, one of the contracted income sources in §07, OCCTO published the demand curve for the next main auction (delivery FY2030) on 30 July 2026: the reference price is ¥20,911/kW and the cap is ¥31,366.5/kW. As of 18 December, the results have not yet been published."
  },
  "en/column-four-labels.html": {
-  "label": "Update as of November 2026",
-  "more": {
-   "href": "/en/column-investment-tax",
-   "text": "Immediate Depreciation for Storage Stations — Now Open"
-  },
+  "label": "Update as of December 2026",
+  "more": [
+   {
+    "href": "/en/column-investment-tax",
+    "text": "Immediate Depreciation for Storage Stations — Now Open"
+   },
+   {
+    "href": "/en/column-bess-tax-basics-holding",
+    "text": "COLUMN 57-4  Taxes while you hold the plant — two taxes that ignore profit"
+   }
+  ],
   "sources": [
    {
     "date": "2026-07-31",
@@ -905,9 +932,14 @@
     "date": "2026-07-30",
     "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」",
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "name": "Local Tax Act (e-Gov), Arts. 72-2 and 72-24-7 — Japanese",
+    "url": "https://laws.e-gov.go.jp/law/325AC0000000226"
    }
   ],
-  "text": "On July 31, 2026, METI announced that it had begun accepting applications to confirm investment plans under the investment-promotion tax incentive for designated productivity-enhancing equipment, whose effective date Section 03 called unconfirmed (applications are taken at nine offices, including METI's regional bureaus). Per the announcement, a company that obtains confirmation by March 31, 2029 and makes the investment within five years of the confirmation can elect immediate expensing or a tax credit. The announcement names no eligible equipment, so whether batteries qualify remains unsettled, as the column says. Our follow-up, \"Immediate Depreciation for Storage Stations — Now Open\" (/en/column-investment-tax), covers what it means for a storage station. In the balancing market (Section 05), the exchange (EPRX) announced on July 30, 2026 that the price cap for primary reserve (一次調整力), secondary reserve ① (二次調整力①) and the combined product (複合商品) is ¥10.00 per ΔkW·30 min from the September 1, 2026 delivery day; these three may change after further council deliberations. Secondary reserve ② and tertiary reserve ① stay at ¥7.21 for the time being."
+  "text": "On July 31, 2026, METI announced that it had begun accepting applications to confirm investment plans under the investment-promotion tax incentive for designated productivity-enhancing equipment, whose effective date Section 03 called unconfirmed (applications are taken at nine offices, including METI's regional bureaus). Per the announcement, a company that obtains confirmation by March 31, 2029 and makes the investment within five years of the confirmation can elect immediate expensing or a tax credit. The announcement names no eligible equipment, so whether batteries qualify remains unsettled, as the column says. Our follow-up, \"Immediate Depreciation for Storage Stations — Now Open\" (/en/column-investment-tax), covers what it means for a storage station. In the balancing market (Section 05), the exchange (EPRX) announced on July 30, 2026 that the price cap for primary reserve (一次調整力), secondary reserve ① (二次調整力①) and the combined product (複合商品) is ¥10.00 per ΔkW·30 min from the September 1, 2026 delivery day; these three may change after further council deliberations. Secondary reserve ② and tertiary reserve ① stay at ¥7.21 for the time being. On 19 December 2026 we corrected the enterprise-tax section. On top of the 1.05% of sales, a company with capital of ¥100 million or less pays the income-based levy of 1.85% on profit, and a larger company pays the value-added levy (0.37%) and the capital levy (0.15%) (Local Tax Act, Art. 72-24-7(3)). The FY2027 tax reform outline proposes to swap the split between the prefecture and the national government for business years starting on or after 1 October 2027, but the total stays at 1.05% of sales.",
+  "asof": "2026-12"
  },
  "en/column-grid-rules.html": {
   "label": "Update as of November 2026",
@@ -1142,7 +1174,7 @@
   "text": "After this article was published (May 2026), SII ran its grid-scale storage call as the FY2025 supplementary-budget \"系統用蓄電システム等導入支援事業\" (grid-scale storage system adoption support), open from September 4 to November 4, 2026 (17:00). It is now closed, and grant decisions are scheduled for early January 2027. For lithium-ion systems the bands are: 1,000 kW to under 10,000 kW of maximum receiving power, up to 1/3 with a JPY 1.0 billion cap; 10,000 kW to under 30,000 kW, up to 1/3 with a JPY 2.5 billion cap; 30,000 kW and above, up to 1/2 with a JPY 4.0 billion cap — so the article's \"1/2 from 10 MW\" no longer matches. LDES is up to 1/2 below six hours of capacity and up to 2/3 at six hours or more (both capped at JPY 2.0 billion); reuse batteries are up to 1/2 with a JPY 2.0 billion cap. The final completion deadlines are February 18, 2027 (single-year), January 19, 2028 (two-year) and January 19, 2029 (three-year). Each company may file at most two applications, including joint ones; investing in an SPC or LLC formed for the project still counts as one. The disposal restriction period (statutory useful life), five years of document retention after the end of the fiscal year of completion, three years of operating-data reporting from the start of operation, and JC-STAR ★1 for BMS, PCS and EMS remain in the new guidelines. For the long-term decarbonization power source auction (bid year FY2026), the bid window is January 19–26, 2027, per OCCTO's solicitation guidelines."
  },
  "en/column-tax.html": {
-  "label": "Update as of November 2026",
+  "label": "Update as of December 2026",
   "sources": [
    {
     "date": "2026-01-20",
@@ -1158,9 +1190,19 @@
     "date": "2026-07-30",
     "name": "OCCTO, Capacity Market Main Auction Guidelines (delivery year FY2030), p. 9 (schedule) — Japanese",
     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
+   },
+   {
+    "name": "METI, Bold Investment Promotion Tax Incentive page (application guidelines and Q&A) — Japanese",
+    "url": "https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html",
+    "date": "2026-10-22"
    }
   ],
-  "text": "The capacity market figures in Chapter 05 are from Round 5 (delivery year FY2028). In Round 6 (delivery year FY2029), published on January 20, 2026, area prices were ¥14,972/kW in Hokkaido, ¥15,111/kW in Tohoku and Tokyo, ¥12,388/kW in Chubu, Hokuriku, Kansai, Chugoku and Shikoku, and ¥15,112/kW in Kyushu. For the next round (delivery year FY2030), the demand curve raises the indicative price to ¥20,911/kW, and clearing results are scheduled for around December 2026. When capacity prices feed your return-on-investment assumptions, check the latest round."
+  "text": "The capacity market figures in Chapter 05 are from Round 5 (delivery year FY2028). In Round 6 (delivery year FY2029), published on January 20, 2026, area prices were ¥14,972/kW in Hokkaido, ¥15,111/kW in Tohoku and Tokyo, ¥12,388/kW in Chubu, Hokuriku, Kansai, Chugoku and Shikoku, and ¥15,112/kW in Kyushu. For the next round (delivery year FY2030), the demand curve raises the indicative price to ¥20,911/kW, and clearing results are scheduled for around December 2026. When capacity prices feed your return-on-investment assumptions, check the latest round. On 19 December 2026 we corrected the tax statements in the body to match METI's application guidelines and Q&A. The ¥3.5 billion / ¥0.5 billion floor is tested on the amount before the subsidy is deducted (Q&A, Investment plan-6). Only a company certified under a separate plan (an International Economic Shock Business Adaptation Plan) can carry the tax credit forward for three years (guidelines, p. 1). The calculator's default tax rate is now the combined rate of the taxes that fall when you expense storage equipment (about 28%).",
+  "more": {
+   "href": "/en/column-bess-tax-basics",
+   "text": "COLUMN 57  Taxes for battery storage plant owners — the year you buy, 20 years of holding, the year you sell"
+  },
+  "asof": "2026-12"
  },
  "zh-column-aggregator-fee.html": {
   "label": "2026年11月补充",
@@ -1421,11 +1463,17 @@
   "text": "§16写作“2026年6月上调至1.0%”的日本银行政策利率，此后又上调了两次：2026年9月18日的金融政策决定会议把无担保隔夜拆借利率的目标调至1.25%左右，12月18日的会议再调至1.5%左右（12月21日起适用）。开头“利率环境”一栏的1.0%，现为1.5%。§07列为固定收入之一的容量市场，OCCTO已于2026年7月30日公布下一次主拍卖（实供需2030财年）的需求曲线：指标价格20,911日元/kW，上限价格31,366.5日元/kW。截至12月18日，成交结果尚未公布。"
  },
  "zh-column-four-labels.html": {
-  "label": "2026年11月补记",
-  "more": {
-   "href": "/zh-column-investment-tax",
-   "text": "即时全额折旧，申请受理已经开始 —— 大胆投资促进税制，储能站业主要读的第一页"
-  },
+  "label": "2026年12月补记",
+  "more": [
+   {
+    "href": "/zh-column-investment-tax",
+    "text": "即时全额折旧，申请受理已经开始 —— 大胆投资促进税制，储能站业主要读的第一页"
+   },
+   {
+    "href": "/zh-column-bess-tax-basics-holding",
+    "text": "COLUMN 57-4　持有期间的税金 ― 与利润无关的两种税"
+   }
+  ],
   "sources": [
    {
     "date": "2026-07-31",
@@ -1436,9 +1484,14 @@
     "date": "2026-07-30",
     "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」",
     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+   },
+   {
+    "name": "《地方税法》（e-Gov 法令检索）第72条之2、第72条之24之7（日文）",
+    "url": "https://laws.e-gov.go.jp/law/325AC0000000226"
    }
   ],
-  "text": "第03节中写作“施行日本身尚未确定”的特定生产性提升设备等投资促进税制（大胆投资促进税制），经济产业省已于2026年7月31日宣布开始受理投资计划的确认申请（全国经济产业局等共9处窗口受理）。据该发布，在2029年3月31日（令和11年）前取得确认、并自确认之日起5年内进行设备投资，即可选择即时折旧或税额抵扣。发布中未写明适用设备的品名，因此储能电池是否适用，仍如正文所述尚未确定。储能电站使用时的要点，见本站续篇《即时全额折旧，申请受理已经开始》（/zh-column-investment-tax）。第05节的辅助服务市场上限价格：运营方 EPRX（電力需給調整力取引所）于2026年7月30日公布，「一次調整力」「二次調整力①」「複合商品」自2026年9月1日的实际供需日起为10.00日元/ΔkW·30分（这三项今后可能随审议结果变动）。「二次調整力②」「三次調整力①」当前仍适用7.21日元。"
+  "text": "第03节中写作“施行日本身尚未确定”的特定生产性提升设备等投资促进税制（大胆投资促进税制），经济产业省已于2026年7月31日宣布开始受理投资计划的确认申请（全国经济产业局等共9处窗口受理）。据该发布，在2029年3月31日（令和11年）前取得确认、并自确认之日起5年内进行设备投资，即可选择即时折旧或税额抵扣。发布中未写明适用设备的品名，因此储能电池是否适用，仍如正文所述尚未确定。储能电站使用时的要点，见本站续篇《即时全额折旧，申请受理已经开始》（/zh-column-investment-tax）。第05节的辅助服务市场上限价格：运营方 EPRX（電力需給調整力取引所）于2026年7月30日公布，「一次調整力」「二次調整力①」「複合商品」自2026年9月1日的实际供需日起为10.00日元/ΔkW·30分（这三项今后可能随审议结果变动）。「二次調整力②」「三次調整力①」当前仍适用7.21日元。2026年12月19日，我们订正了事业税一节。在营业额的1.05%之外，资本金1亿日元以下的公司要对利润交所得划1.85%，超过1亿日元的公司要交附加价值划（0.37%）与资本划（0.15%）（《地方税法》第72条之24之7第3项）。令和9年度税制改正大纲提出，自2027年10月1日以后开始的事业年度起，调换收入划与特别法人事业税在县与国之间的分配，但对营业额的合计仍为1.05%。",
+  "asof": "2026-12"
  },
  "zh-column-grid-rules.html": {
   "label": "2026年11月时点的补记",
@@ -1673,7 +1726,7 @@
   "text": "本文发布（2026年5月）之后，SII的电网级储能等公募，以“令和7年度補正 系統用蓄電システム等導入支援事業”的名义，于2026年9月4日〜11月4日17:00实施并已截止，交付决定预定为2027年1月上旬。锂离子电池的补贴率与上限为：最大受电功率1,000kW以上不足10,000kW为1/3以内、10亿日元，10,000kW以上不足30,000kW为1/3以内、25亿日元，30,000kW以上为1/2以内、40亿日元——本文“10MW以上1/2以内”的区间已变。LDES不足6小时容量为1/2以内、6小时容量以上为2/3以内（上限均为20亿日元），再利用电池为1/2以内、20亿日元。补助事业完成的最终期限：单年度2027年2月18日，多年度全体2年2028年1月19日、全体3年2029年1月19日。每家公司（含共同申请）最多申请2件，为本事业出资设立SPC或合同会社时，无论出资比例亦计为1件。处分限制期（法定耐用年数）、事业完成之日所属年度结束后5年的资料保存、自运用开始日起3年的运用数据等提交、BMS/PCS/EMS等的JC-STAR★1，新公募要领中依然载明。长期脱碳电源拍卖（投标年度2026年度）的投标受理期为2027年1月19日〜26日（OCCTO募集要纲）。"
  },
  "zh-column-tax.html": {
-  "label": "2026年11月补记",
+  "label": "2026年12月补记",
   "sources": [
    {
     "date": "2026-01-20",
@@ -1689,9 +1742,19 @@
     "date": "2026-07-30",
     "name": "OCCTO《容量市场主拍卖募集要纲（交付年度2030财年）》p.9（日文）",
     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
+   },
+   {
+    "name": "经济产业省「大胆投资促进税制」页面（申请要领・Q&A集）（日文）",
+    "url": "https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html",
+    "date": "2026-10-22"
    }
   ],
-  "text": "第05章中的容量市场数字为第5次（交付年度2028财年）的数值。2026年1月20日公布的第6次（交付年度2029财年）区域价格为：北海道14,972日元/kW，东北与东京15,111日元/kW，中部、北陆、关西、中国、四国12,388日元/kW，九州15,112日元/kW。下一次（交付年度2030财年）需求曲线的指标价格上调至20,911日元/kW，拍卖结果预定于2026年12月前后公布。在投资回报率的前提中使用容量市场单价时，请核对最新一次的数值。"
+  "text": "第05章中的容量市场数字为第5次（交付年度2028财年）的数值。2026年1月20日公布的第6次（交付年度2029财年）区域价格为：北海道14,972日元/kW，东北与东京15,111日元/kW，中部、北陆、关西、中国、四国12,388日元/kW，九州15,112日元/kW。下一次（交付年度2030财年）需求曲线的指标价格上调至20,911日元/kW，拍卖结果预定于2026年12月前后公布。在投资回报率的前提中使用容量市场单价时，请核对最新一次的数值。2026年12月19日，我们按经济产业省的申请要领与问答集，订正了正文中有关税制的叙述。35亿日元／5亿日元的下限，按扣除补助金之前的金额判定（问答集 投资计划-6）。税额抵免结转三年，只有取得另一项计划（国际经济事情激变事业适应计划）认定的公司才能使用（申请要领 p.1）。试算器税率的初始值，改为将储能电站设备计入费用后减少的各税合计（约28%）。",
+  "more": {
+   "href": "/zh-column-bess-tax-basics",
+   "text": "COLUMN 57　写给储能电站业主的税金原理 ― 买入之年、持有20年、卖出之年"
+  },
+  "asof": "2026-12"
  },
  "column-jcstar-2027-existing.html": {
   "label": "",
@@ -2820,5 +2883,129 @@
    }
   ],
   "text": "IPA的取得产品清单已于2026年12月17日更新，共406件（全部为★1）。按本文相同的分类重新统计，与光伏·储能相关的为197件，比11月12日版的189件多8件（电网侧67件、户用61件、工商业或无法判别69件）。新增的8件是：光伏PCS 4件（安川电机 Enewell-SOL P3A·P3H、富士电机 PIS-112/420-J、SolarEdge），统一控制整座电站或储能场站的设备3件（日立能源与AZAPA的电站控制器、TAKUMI ENERGY的控制器），以及远程监控1件（Wave Energy的发电·受电数据采集服务器）。SolarEdge是在美国注册、总部位于以色列的公司。其余7件为日本公司，以及日立制作所旗下的日立能源（瑞士法人），与本文相同，按母公司所在国计为“日本”。华为、阳光电源、宁德时代、比亚迪等中国大陆大厂的名字，在12月17日版中仍然没有。截至12月18日，延期手续的具体规定仍是“预定于2026年公布”。下表为11月12日版的189件。"
+ },
+ "column-investment-tax.html": {
+  "label": "2026年12月時点の追記",
+  "text": "2026年12月19日に、04章「照会中の論点」を、経済産業省の申請要領・質問集と国税庁の通達に合わせて直しました。6つのうち4つ（5億円の判定は補助金を引く前・離れた場所の1計画化・申告に付ける書類・変更確認が要る範囲）は答えが出ました。蓄電所の「事業の用に供した日」と、運用委託が「貸付け」に当たらないことは、今も名指しの答えがありません。",
+  "sources": [
+   {
+    "name": "経済産業省「大胆な投資促進税制（特定生産性向上設備等投資促進税制）」の頁（申請要領・Q&A集）",
+    "url": "https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html",
+    "date": "2026-10-22"
+   },
+   {
+    "name": "国税庁「租税特別措置法関係通達（法人税編）」第42条の12の7関係",
+    "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hojin/sochiho/750214/01/01_42_12_8.htm"
+   }
+  ],
+  "more": {
+   "href": "/column-bess-tax-basics-threshold",
+   "text": "COLUMN 57-2　5億円と15%の数え方 ― 見積もりのどこまでが入るか"
+  },
+  "asof": "2026-12"
+ },
+ "column-investment-tax-law.html": {
+  "label": "2026年12月時点の追記",
+  "text": "2026年12月19日に、地方税と圧縮記帳の段を直しました。蓄電所の事業税は売上で計算し、本業と分けて出すので、蓄電所の即時償却は本業の事業税には効きません（地方税法72条の2第1項3号・同施行規則3条の14第2項）。5億円／35億円の下限は、補助金を引く前の金額で判定します（経済産業省の質問集 投資計画-6）。",
+  "sources": [
+   {
+    "name": "経済産業省「大胆な投資促進税制（特定生産性向上設備等投資促進税制）」の頁（申請要領・Q&A集）",
+    "url": "https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html",
+    "date": "2026-10-22"
+   },
+   {
+    "name": "国税庁「租税特別措置法関係通達（法人税編）」第42条の12の7関係",
+    "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hojin/sochiho/750214/01/01_42_12_8.htm"
+   },
+   {
+    "name": "地方税法（e-Gov 法令検索）第72条の2・第72条の24の7",
+    "url": "https://laws.e-gov.go.jp/law/325AC0000000226"
+   }
+  ],
+  "more": {
+   "href": "/column-bess-tax-basics-choice",
+   "text": "COLUMN 57-5　即時償却と7%控除 ― 利益と持つ年数で選ぶ"
+  },
+  "asof": "2026-12"
+ },
+ "column-investment-tax-schedule.html": {
+  "label": "2026年12月時点の追記",
+  "text": "2026年12月19日に、04・07・08章を経済産業省の申請要領・質問集に合わせて直しました。変更確認が要るのは、投資計画の目的・設備の種類・用途が変わる時だけです（申請要領 p.12・質問集 投資計画-11）。申告には、確認書と適合証明書の両方が要ります（申請要領 p.10）。「取得」は所有権を得た時で、検収の前は一般的に未取得です（質問集 設備-10）。",
+  "sources": [
+   {
+    "name": "経済産業省「大胆な投資促進税制（特定生産性向上設備等投資促進税制）」の頁（申請要領・Q&A集）",
+    "url": "https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html",
+    "date": "2026-10-22"
+   }
+  ],
+  "more": {
+   "href": "/column-bess-tax-basics-timing",
+   "text": "COLUMN 57-1　即時償却のしくみ ― 減るのでなく、払う時期が変わる"
+  },
+  "asof": "2026-12"
+ },
+ "column-investment-tax-practice.html": {
+  "label": "2026年12月時点の追記",
+  "text": "2026年12月19日に、論点04・05・07・09・11と判定表を直しました。5億円の判定は補助金を引く前の金額（経済産業省の質問集 投資計画-6）、離れた場所でも条件つきで1つの計画にできる（投資計画-4）、中小企業者等の判定は設備を使い始めた日の現況（対象者-5）です。蓄電所の事業税は本業と分けて計算するので、即時償却は本業の事業税には効きません。SII の補助金で1/2以内になるのは、リチウムイオンでは30MW以上です。",
+  "sources": [
+   {
+    "name": "経済産業省「大胆な投資促進税制（特定生産性向上設備等投資促進税制）」の頁（申請要領・Q&A集）",
+    "url": "https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html",
+    "date": "2026-10-22"
+   },
+   {
+    "name": "国税庁「租税特別措置法関係通達（法人税編）」第42条の12の7関係",
+    "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hojin/sochiho/750214/01/01_42_12_8.htm"
+   },
+   {
+    "name": "地方税法（e-Gov 法令検索）第72条の2・第72条の24の7",
+    "url": "https://laws.e-gov.go.jp/law/325AC0000000226"
+   }
+  ],
+  "more": {
+   "href": "/column-bess-tax-basics-threshold",
+   "text": "COLUMN 57-2　5億円と15%の数え方 ― 見積もりのどこまでが入るか"
+  },
+  "asof": "2026-12"
+ },
+ "en/column-investment-tax.html": {
+  "label": "Update as of December 2026",
+  "text": "On 19 December 2026 we updated Chapter 04, Open questions, against METI's application guidelines and Q&A and the NTA circulars. Four of the six now have answers: the ¥500 million floor is tested before the subsidy is deducted; sites far apart can form one plan; both certificates are attached to the return; and a confirmation of change is needed only when the purpose, type or use of the equipment changes. When a storage station is placed in service, and whether delegating operation is a lease, still have no answer that names storage.",
+  "sources": [
+   {
+    "name": "METI, Bold Investment Promotion Tax Incentive page (application guidelines and Q&A) — Japanese",
+    "url": "https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html",
+    "date": "2026-10-22"
+   },
+   {
+    "name": "National Tax Agency, Special Taxation Measures Act circulars (corporation tax), Art. 42-12-7 — Japanese",
+    "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hojin/sochiho/750214/01/01_42_12_8.htm"
+   }
+  ],
+  "more": {
+   "href": "/en/column-bess-tax-basics-threshold",
+   "text": "COLUMN 57-2  Counting ¥500 million and 15% — what in the quote counts"
+  },
+  "asof": "2026-12"
+ },
+ "zh-column-investment-tax.html": {
+  "label": "2026年12月补记",
+  "text": "2026年12月19日，我们按经济产业省的申请要领、问答集与国税厅的通达，更新了第04章「询问中的争点」。六项中有四项已有答案：5亿日元按扣除补助金之前判定；分散的场址可合为一份计划；申报须附确认书与符合证明书两者；只有目的、设备种类或用途改变时才需变更确认。储能站的「投入业务使用之日」，以及运营委托是否不构成「出租」，至今仍没有点名储能站的答案。",
+  "sources": [
+   {
+    "name": "经济产业省「大胆投资促进税制」页面（申请要领・Q&A集）（日文）",
+    "url": "https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html",
+    "date": "2026-10-22"
+   },
+   {
+    "name": "国税厅《租税特别措施法相关通达（法人税编）》第42条之12之7（日文）",
+    "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hojin/sochiho/750214/01/01_42_12_8.htm"
+   }
+  ],
+  "more": {
+   "href": "/zh-column-bess-tax-basics-threshold",
+   "text": "COLUMN 57-2　5亿日元与15%的算法 ― 报价中哪些计入"
+  },
+  "asof": "2026-12"
  }
 }

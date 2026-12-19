@@ -58,7 +58,8 @@ CLUSTERS = {
     "C5": ({"ja": "/column-study-reply"},
            "study-reply study-reply-2 study-reply-3 study-reply-4 grid grid-rules equipment nonfirm contract-flow contracts low-voltage development"),
     "C6": ({"ja": "/column-investment-tax", "en": "/en/column-investment-tax", "zh": "/zh-column-investment-tax"},
-           "tax investment-tax investment-tax-law investment-tax-practice investment-tax-schedule subsidies"),
+           "tax investment-tax investment-tax-law investment-tax-practice investment-tax-schedule subsidies "
+           "bess-tax-basics bess-tax-basics-timing bess-tax-basics-threshold bess-tax-basics-entity bess-tax-basics-holding bess-tax-basics-choice"),
     "C7": ({"ja": "/column-jcstar", "en": "/en/column-jcstar", "zh": "/zh-column-jcstar"},
            "jcstar jcstar-2027 jcstar-2027-list jcstar-2027-existing jcstar-2027-nationality"),
     "C8": ({"ja": "/guide-siting-risk", "en": "/en/guide-siting-risk", "zh": "/zh-guide-siting-risk"},

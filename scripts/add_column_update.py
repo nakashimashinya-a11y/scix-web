@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """コラムの本文の頭（要点の枠の下）に、日付つきの「追記」の枠を差す。本文の古くなった数字の、その後の公表値を書く所。
 
-データは scripts/data/column_update.json（{頁: {label, text, sources:[{name,url,date}], more?:{href,text}, asof?:"YYYY-MM"}}）。
+データは scripts/data/column_update.json（{頁: {label, text, sources:[{name,url,date}], more?:{href,text} か その並び, asof?:"YYYY-MM"}}）。
 英語の頁の出典の名前は scripts/data/column_update_src_en.json で英訳の題を添えた形に替える（原題は残す）。
 書くのは公表資料（官公庁・OCCTO・EPRX・JEPX・電力会社）を原本で確かめた事と、当社の月報の数字だけ（O16-8）。
 本文と h1 は触らない。<!-- scix-update:begin/end --> の目印で囲み、何度回しても同じ結果になる。
@@ -56,9 +56,10 @@ def block(lang, u):
     srcs = SEP[lang].join(src_html(lang, x) for x in u.get("sources", []))
     inner = (f'<aside class="scix-update" data-scix-update><div class="su-t">{cb.esc(label)}</div>'
              f'<p>{cb.esc(u["text"])}</p>')
-    if u.get("more"):
-        t = u["more"]["text"].rstrip(" →")
-        inner += f'<p class="su-more">{MORE[lang]}<a target="_top" href="{cb.esc(u["more"]["href"])}">{cb.esc(t)} →</a></p>'
+    more = u.get("more") or []
+    for mo in (more if isinstance(more, list) else [more]):   # 続きの記事は1本か、並べた数本（2026-12-19・税の既刊に COLUMN 57 を足した）
+        t = mo["text"].rstrip(" →")
+        inner += f'<p class="su-more">{MORE[lang]}<a target="_top" href="{cb.esc(mo["href"])}">{cb.esc(t)} →</a></p>'
     if srcs:
         inner += f'<p class="su-src">{SRC[lang]}{srcs}</p>'
     inner += "</aside>"
