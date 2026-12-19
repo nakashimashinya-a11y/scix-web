@@ -197,7 +197,6 @@ SERIES = [
         ("bess-tax-basics-entity", "brief", "持ち方", "Entity", "持有主体"),
         ("bess-tax-basics-holding", "yen", "持つ間", "Holding", "持有期间"),
         ("bess-tax-basics-choice", "switch", "選び方", "Choice", "怎么选"),
-        ("bess-tax-basics-markets", "pulse", "市場のお金", "Markets", "市场收入"),
         ("bess-tax-basics-subsidy", "gov", "補助金", "Subsidy", "补贴"),
     ]),
     ("COLUMN 10", [
