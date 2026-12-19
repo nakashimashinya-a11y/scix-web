@@ -421,13 +421,13 @@
       "mwh": 8.1,
       "cod": null,
       "codYm": null,
-      "leadMonths": 3,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "接続検討回答済",
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-17",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-20"
     },
     {
       "id": "HV-737",
@@ -438,13 +438,13 @@
       "mwh": 8.1,
       "cod": null,
       "codYm": null,
-      "leadMonths": 6,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "接続検討回答済",
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-17",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-20"
     },
     {
       "id": "HV-736",
@@ -455,13 +455,13 @@
       "mwh": 8.1,
       "cod": null,
       "codYm": null,
-      "leadMonths": 3,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "接続検討回答済",
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-17",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-20"
     },
     {
       "id": "HV-735",
@@ -1001,11 +1001,11 @@
       "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-10",
-      "updatedAt": null
+      "updatedAt": "2026-12-20"
     },
     {
       "id": "HV-691",
