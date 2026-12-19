@@ -48,9 +48,9 @@ with open(os.environ["STUB_TMP"] + "/claude_env.log", "a", encoding="utf-8") as 
 prompt = sys.argv[sys.argv.index("-p") + 1]
 out = pathlib.Path(re.search(r"マニフェストの出力先: (\S+)", prompt).group(1))
 scenario = os.environ["STUB_SCENARIO"]
-if scenario == "structure":      # ハブのカテゴリ順を入れ替える（並べ替えだけ）
+if scenario == "structure":      # ハブの目次の外の並びを入れ替える（並べ替えだけ。目次の中は表から台本が組む＝シェルの焼き直しで元に戻る）
     p = pathlib.Path("knowledge.html")
-    p.write_text(ss.swap_cat_blocks(p.read_text(encoding="utf-8")), encoding="utf-8")
+    p.write_text(ss.swap_hub_order(p.read_text(encoding="utf-8")), encoding="utf-8")
     man = {"proposal_title": "selftest: ハブのカテゴリ順を流入の多い順に", "summary_lines": ["selftest: ハブのカテゴリ順を入れ替えた"],
            "changes": [ss.entry(["knowledge.html"], ["/knowledge"], "hub-order", kpi_pages=["/projects"], private_note="selftest の非公開メモ")]}
 elif scenario == "structure-top":   # 同じ日の 2 回目の構成レビュー: /knowledge は 1 回目の hub-order で凍結中（O16-37）＝トップの節の順を変える

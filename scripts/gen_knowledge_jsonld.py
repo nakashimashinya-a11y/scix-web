@@ -13,7 +13,7 @@ Re-run after adding a column so the ItemList stays in sync with the page.
 ItemList の名前は各記事の頁の h1 のまま（ここで作らない）。
 
 件数と日付（JA ハブとトップ）:
-  * <!--S:kcount-->75<!--/S:kcount-->  … 記事数 = 目次の本編の数 + そもそも連載の子ページ数（従来の数え方のまま）
+  * <!--S:kcount-->75<!--/S:kcount-->  … 記事数 = 目次の棚にある記事の数（枝番の記事も1記事・棚の「◯本」の合計と同じ）
   * 「全N記事」 in the hub's <title> / meta description / og / twitter
   * <!--S:kdate-->…<!--/S:kdate-->  … 最新の datePublished
   * トップ（index.html）の <!--S:knew--> … 新しい3本（題は記事の h1）
@@ -166,8 +166,7 @@ def freshness(hub_src: str, index_path: Path, write: bool) -> str:
     """Stamp count / latest date into the JA hub, and count / date / 新着3枚 into the top page.
     Returns the (possibly rewritten) hub source."""
     cards = ja_cards()
-    series_children = len(list(Path(".").glob("column-somosomo-*.html")))
-    count = len(cards) + series_children
+    count = toc.article_count("ja")      # 棚の「◯本」の合計と同じ（枝番の記事も1記事）
     dated = by_date([c for c in cards if c["date"]])
     latest = dated[0]["date"] if dated else ""
 
@@ -187,7 +186,7 @@ def freshness(hub_src: str, index_path: Path, write: bool) -> str:
     )
     idx = index_path.read_text(encoding="utf-8")
     idx2 = stamp(idx, {"kcount": str(count), "kdate": ymd, "knew": "\n" + idx_new + "\n        "})
-    print(f"freshness: 記事数 {count}（本編 {len(cards)} + 連載 {series_children}）・最終更新 {latest}・新着 {[c['num'] for c in dated[:4]]}")
+    print(f"freshness: 記事数 {count}（本編 {len(cards)}）・最終更新 {latest}・新着 {[c['num'] for c in dated[:4]]}")
     if write and idx2 != idx:
         index_path.write_text(idx2, encoding="utf-8")
     return hub

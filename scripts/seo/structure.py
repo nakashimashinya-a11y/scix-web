@@ -242,20 +242,27 @@ def is_structure_entry(e: dict) -> bool:
 _S_BLOCK_RE = re.compile(r"<!--S:([a-z]+)-->.*?<!--/S:\1-->", re.S)
 _LD_BLOCK_RE = re.compile(r"<script\b[^>]*application/ld\+json[^>]*>.*?</script>", re.S | re.I)
 _CARD_BLOCK_RE = re.compile(r'<a\b[^>]*class="(?:ac|kn-card|kt-m|kt-s)(?:\s[^"]*)?"[^>]*>.*?</a>', re.S)
+# 2026-12-19 からのハブの目次（scripts/build_knowledge_toc.py が表から組む区画）。中は行き先の並びだけで比べる
+# （記事を 1 本足すと、行の <li>・テーマの「N本」・畳む所の行も変わる＝骨格に入れると、足しただけで構成の変更に見える）。
+_KTOC_RE = re.compile(r"<!-- scix-ktoc:begin -->.*?<!-- scix-ktoc:end -->", re.S)
+_HREF_RE = re.compile(r'<a\b[^>]*\bhref="([^"?]+)')
 
 
 def layout_signature(text: str):
-    """(骨格, カードの並び)。骨格＝<!--S:…--> の中身・JSON-LD・カード（a.ac／a.kn-card）を抜き、数字を N にした行の列
+    """(骨格, カードの並び)。骨格＝<!--S:…--> の中身・JSON-LD・カード（a.ac／a.kn-card）・目次の区画（scix-ktoc）を抜き、数字を N にした行の列
     （「全 N 記事」・カテゴリの件数の焼き直しを無視する）。カードの並び＝カードの href を出てくる順に。"""
     s = _S_BLOCK_RE.sub(lambda m: f"<!--S:{m.group(1)}--><!--/S:{m.group(1)}-->", text or "")
     s = _LD_BLOCK_RE.sub("", s)
     cards = []
 
     def take(m):
+        if m.group(0).startswith("<!-- scix-ktoc:begin"):   # 目次の区画: 行き先（#テーマも）を出てくる順に、カードの並びへ
+            cards.extend(h if h.startswith("#") else norm(h) for h in _HREF_RE.findall(m.group(0)))
+            return "<!-- scix-ktoc -->"
         h = re.search(r'href="([^"#?]+)', m.group(0))
         cards.append(norm(h.group(1)) if h else m.group(0)[:60])
         return ""
-    s = _CARD_BLOCK_RE.sub(take, s)
+    s = re.sub(_KTOC_RE.pattern + "|" + _CARD_BLOCK_RE.pattern, take, s, flags=re.S)
     skeleton = tuple(re.sub(r"[0-9０-９]+", "N", l.strip()) for l in s.splitlines() if l.strip())
     return skeleton, cards
 

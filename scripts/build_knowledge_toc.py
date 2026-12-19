@@ -98,6 +98,11 @@ def rows_of(lang, th):
     return [r for r in th["rows"] if has(lang, r["slug"])]
 
 
+def article_count(lang, tb=None):
+    """目次の棚にある記事の数（棚の「◯本」の合計）。頁の頭の「全N記事」もこの数。"""
+    return sum(len(rows_of(lang, th)) for th in (tb or table())["themes"])
+
+
 def problems(tb=None):
     """表と頁の食い違い。空なら合っている。"""
     tb = tb or table()

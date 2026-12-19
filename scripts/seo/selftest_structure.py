@@ -12,6 +12,9 @@
 4 回目の確かめの分: マニフェストに載せないハブ・トップは焼き直しだけ（凍結中・en/index.html・構成レビュー）・既にカードのあるコラムの
 カードは登録漏れの手当てではない・抜粋の窓の端で切れた非公開の禁止語の残りを出さない・invest.scix.co.jp のほかのパスと vercel.json が
 読めないとき・a neutral case manager・成功報酬／フィー／carry／hurdle／p.a.／年N%を目指す。
+2026-12-19 の分: ハブの目次（<!-- scix-ktoc:begin -->〜:end）は表から台本が組む＝手で並べ替え・行を足し・印を壊した目次は止める
+（焼き直すと元に戻る）。ハブの構成の場面は目次の外（終わりの段）で作り、札（カード）の場面は一時の倉のハブの目次の外に置く
+作り物の札の区画（put_base_cards・200 日前のコミット）で作る。9 節のコラムを足す場面は目次の表に 1 行足して焼き直す。
 公開の手順（2 コミット・差し戻しが衝突しない・記帳の失敗と拾い直し）は selftest_publish.py、効果測定とブリーフ 8 節は selftest_ramp.py。
 
     python3 scripts/seo/selftest_structure.py        # 0=全部通った（--keep で一時ディレクトリを残す）
@@ -118,12 +121,69 @@ def cat_block_ids(s):
     return ids
 
 
+TOC_BEGIN, TOC_END = "<!-- scix-ktoc:begin -->", "<!-- scix-ktoc:end -->"
+
+
 def swap_cat_blocks(s):
-    """knowledge.html の 2 番目と 3 番目のカテゴリブロックを入れ替える（並べ替えだけ＝正味の書き換え 0）。"""
+    """knowledge.html の 2 番目と 3 番目のカテゴリブロック（目次の区画の中のテーマの棚）を手で入れ替える。2026-12-19 から目次は
+    scripts/build_knowledge_toc.py が表から組む＝自動の回が手で並べ替えたら止まる・焼き直しで元に戻る（その場面と、履歴の合成に使う）。"""
     cat_block_ids(s)
     starts = [m.start() for m in re.finditer(r'<div class="cat-block[^"]*" id="cat-', s)]
     a, b, c = starts[1], starts[2], starts[3]
     return s[:a] + s[b:c] + s[a:b] + s[c:]
+
+
+def swap_hub_order(s):
+    """knowledge.html の目次の外（終わりの段「読んで、次に進むなら」の行き先）の 1 本目と 2 本目を入れ替える（並べ替えだけ＝正味の書き換え 0）。
+    2026-12-19 から目次の中は台本が組む＝ハブで構成レビューが動かせるのは目次の外だけ。"""
+    m = re.search(r'(<div class="cta-links">\n)([ \t]*<a [^\n]*\n)([ \t]*<a [^\n]*\n)', s)
+    assert m and TOC_END in s and s.index(TOC_END) < m.start(), "knowledge.html の終わりの段の行き先が想定と違う（selftest を直す）"
+    return s[:m.start()] + m.group(1) + m.group(3) + m.group(2) + s[m.end():]
+
+
+def outside_toc(fn):
+    """ハブの目次の区画より後ろ（終わりの段・下の帯）にだけ fn を当てる。導線の本数などの守りを、目次の検査と混ぜずに確かめる。"""
+    def g(s):
+        i = s.find(TOC_END)
+        return fn(s) if i < 0 else s[:i] + fn(s[i:])
+    return g
+
+
+def hub_para(s):
+    """ハブの目次の外（作り物の札の区画の前）に、カードでない段落（/projects へのリンク）を 1 つ足す。"""
+    assert '<div class="selftest-cards"' in s, "knowledge.html に作り物の札の区画が無い（selftest を直す）"
+    return s.replace('<div class="selftest-cards"', '<p class="selftest"><a href="/projects">販売中の案件一覧</a></p>\n<div class="selftest-cards"', 1)
+
+
+# 札（カード）の検査の場面の土台。2026-12-19 からハブ（日英中）の本編は目次（a.kt-m＝カードの形でない行）になり、a.ac／a.kn-card の
+# 札が無い。週次の「カードの追加だけは凍結中でも通す」（guard_diff.card_only_change）と、焼き直しの所（NEW バッジ・札の絵）の守りを
+# 確かめ続けるため、一時の倉の knowledge.html・zh-knowledge.html の目次の外に、前の形の札を置いた区画を 200 日前のコミットで足す。
+# 札の絵は道具の書く形（記事の図・大事な数）で、"selftest" の字を含めない（swap_kpic が差し替える相手）。
+BASE_JA_CARDS = ('<div class="selftest-cards" id="selftest-cards">\n'
+                 '      <a target="_top" href="/column-grid" class="ac is-new">\n        <div class="am"><span class="an">COLUMN</span>'
+                 '<span class="new">NEW</span><span class="at">base</span></div>\n        <h3>base: 前からある札</h3>\n'
+                 '        <p class="ad">base</p>\n        <div class="aa">→</div>\n      </a>\n'
+                 '      <a target="_top" href="/column-trading" class="ac"><!--kpic--><span class="kpic" data-cat="market">'
+                 '<img src="/img/kn/ja/column-trading.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><!--/kpic-->\n'
+                 '        <div class="am"><span class="an">COLUMN</span><span class="at">base</span></div>\n        <h3>base: 絵の付いた札</h3>\n'
+                 '        <p class="ad">base</p>\n        <div class="aa">→</div>\n      </a>\n</div>\n')
+BASE_ZH_CARDS = ('  <div class="selftest-cards" id="selftest-cards">\n'
+                 '    <a class="kn-card" href="/zh-column-grid"><!--kpic--><span class="kpic kpic-k" data-cat="grid" aria-hidden="true">'
+                 '<span class="kpic-ic"></span><b>10倍</b><i>费用</i></span><!--/kpic-->\n      <div class="kn-tag">COLUMN · base</div>\n'
+                 '      <div class="kn-title">base：已有的卡片</div>\n      <div class="kn-desc">base</div>\n    </a>\n  </div>\n')
+
+
+def put_base_cards(repo):
+    """一時の倉のハブ（日・中）の目次の外に、札の区画を足す（BASE_JA_CARDS・BASE_ZH_CARDS）。"""
+    def ja(s):
+        i = s.index('<div class="cta">', s.index(TOC_END))
+        return s[:i] + BASE_JA_CARDS + "\n" + s[i:]
+
+    def zh(s):
+        i = s.index('<div class="cta-box">', s.index(TOC_END))
+        return s[:i] + BASE_ZH_CARDS + "\n" + s[i:]
+    edit(repo, "knowledge.html", ja)
+    edit(repo, "zh-knowledge.html", zh)
 
 
 def swap_top_sections(s):
@@ -135,9 +195,9 @@ def swap_top_sections(s):
 
 
 def drop_one_funnel_link(s):
-    """ハブの本文から、収益ページ（/transfer）へのリンクを 1 本だけ消す（ほかは触らない）。"""
-    m = re.search(r'<a\b[^>]*href="/transfer"[^>]*>.*?</a>', s, re.S)
-    assert m, "knowledge.html に /transfer へのリンクが無い（selftest を直す）"
+    """ハブの本文から、収益ページ（/sourcing）へのリンクを 1 本だけ消す（ほかは触らない）。"""
+    m = re.search(r'<a\b[^>]*href="/sourcing"[^>]*>.*?</a>', s, re.S)
+    assert m, "knowledge.html に /sourcing へのリンクが無い（selftest を直す）"
     return s[:m.start()] + s[m.end():]
 
 
@@ -167,7 +227,10 @@ ZH_CARD_RE = r'<a class="kn-card" href="(/zh-column-[^"]+)"'
 
 def uncarded_column(repo, hub, card_re, pattern):
     """ハブにカードの無い既存コラムの URL パス（名前順の最初）。"""
-    carded = set(re.findall(card_re, (repo / hub).read_text(encoding="utf-8")))
+    text = (repo / hub).read_text(encoding="utf-8")
+    carded = set(re.findall(card_re, text))
+    # 目次の「はじめての3本」（a.kt-st・中に札の絵）もカードの形＝検査は「既にカードのあるコラム」に数える。足す側に選ばない
+    carded |= {re.sub(r"\.html$", "", h) for h, inner in re.findall(r'<a\b[^>]*href="(/[^"#?]+)"[^>]*>(.*?)</a>', text, re.S) if "<" in inner}
     cols = sorted("/" + f.name[:-5] for f in repo.glob(pattern) if "/" + f.name[:-5] not in carded)
     assert cols, f"{hub} にカードの無いコラムが無い（selftest を直す）"
     return cols[0]
@@ -181,8 +244,8 @@ KPIC_KEY = ('<!--kpic--><span class="kpic kpic-k" data-cat="market" aria-hidden=
 
 
 def swap_kpic(s, pic):
-    """新しい順の一覧（<!--S:kall-->）の外にある最初の札の絵を差し替える。"""
-    spans = [m.span() for m in re.finditer(r"<!--S:(\w+)-->.*?<!--/S:\1-->", s, re.S)]
+    """焼き直しの区画（<!--S:…-->）と目次の区画の外にある最初の札の絵（作り物の札の区画の絵）を差し替える。"""
+    spans = [m.span() for m in re.finditer(r"<!--S:(\w+)-->.*?<!--/S:\1-->|<!-- scix-ktoc:begin -->.*?<!-- scix-ktoc:end -->", s, re.S)]
     m = next(m for m in re.finditer(r"<!--kpic-->.*?<!--/kpic-->", s, re.S) if not any(a <= m.start() < b for a, b in spans) and m.group(0) != pic
              and "selftest" not in m.group(0))
     return s[:m.start()] + pic + s[m.end():]
@@ -195,9 +258,10 @@ def selftest_card(href=None, ad="selftest", pic=""):
 
 
 def add_card_for_existing(s, card=None):
-    """ハブの cat-market の先頭に、ハブにカードの無い既存コラム（CARD_COL）のカードを 1 枚足す（週次の「登録漏れの手当て」と同じ形）。"""
+    """ハブの札の区画（目次の外の作り物＝put_base_cards）の先頭に、ハブにカードの無い既存コラム（CARD_COL）のカードを 1 枚足す
+    （週次の「登録漏れの手当て」と同じ形）。"""
     card = card or selftest_card()
-    a = s.index('id="cat-market"')
+    a = s.index('id="selftest-cards"')
     pos = s.rfind("\n", 0, a + re.search(r'<a [^>]*class="ac', s[a:]).start()) + 1
     return s[:pos] + card + s[pos:]
 
@@ -293,24 +357,57 @@ def main() -> int:
         edit(repo, "header.js", nav_swap)
         git(repo, "commit", "-qam", "selftest: ナビを組み替えた (#999)")
         git(repo, "checkout", "-q", "--detach", quiet)
+        # 札の検査の場面の土台（目次の外の札の区画）を、凍結に数えない 200 日前のコミットで足し、それを「静かな ref」にする
+        put_base_cards(repo)
+        git(repo, "commit", "-qam", "selftest: ハブの目次の外に札の区画（札の検査の場面の土台）", env=env_old)
+        quiet = git(repo, "rev-parse", "HEAD")
+        git(repo, "update-ref", "refs/heads/selftest-quiet", quiet)
+        git(repo, "checkout", "-q", "--detach", quiet)
         c = Case(repo, ledger, tmp)
         CARD_COL = uncarded_column(repo, "knowledge.html", JA_CARD_RE, "column-*.html")
         ZH_CARD_COL = uncarded_column(repo, "zh-knowledge.html", ZH_CARD_RE, "zh-column-*.html")
         def hub(**kw):
             return dict(entry(["knowledge.html"], ["/knowledge"], "hub-order"), **kw)
 
-        # ---- 通す例
+        def weekly_entry(files, pages, cls="internal-link"):
+            e = entry(files, pages, cls); e.pop("measure", None)
+            return e
+
+        # ---- 通す例（ハブは目次の外だけ。目次の中＝テーマの順・テーマの中の順・入口は表から台本が組む＝2026-12-19〜）
+        edit(repo, "knowledge.html", swap_hub_order)
+        run([sys.executable, "scripts/gen_knowledge_jsonld.py", "--write"], repo)
+        c.guard("ハブの目次の外の並びを入れ替え（並べ替えだけ・シェルと同じく焼き直しの後）→ 経路は自動公開", {"changes": [hub()]}, True,
+                ("OK（structure）", "経路: 自動公開"), ref="selftest-quiet")
+
+        # ---- 目次の区画（scix-ktoc）は台本だけが組む: 手の並べ替え・足し・印の破損は止める。焼き直すと元に戻る
+        toc_why = "目次の区画が表からの焼き直しと違う"
+        edit(repo, "knowledge.html", swap_cat_blocks)
+        c.guard("構成: 目次の中のテーマの順を手で入れ替えた（焼き直しの前）→ 止める", {"changes": [hub()]}, False, toc_why, ref="selftest-quiet")
         edit(repo, "knowledge.html", swap_cat_blocks)
         run([sys.executable, "scripts/gen_knowledge_jsonld.py", "--write"], repo)
-        c.guard("ハブのカテゴリ順を入れ替え（並べ替えだけ）→ 経路は自動公開", {"changes": [hub()]}, True,
-                ("OK（structure）", "経路: 自動公開"), ref="selftest-quiet")
+        c.guard("構成: 目次を手で並べ替えても、シェルの焼き直しで元に戻る（差分なし＝公開する物が無い）", {"changes": [hub()]}, True,
+                "変更なし", ref="selftest-quiet")
+        edit(repo, "en/knowledge.html", swap_cat_blocks)
+        c.guard("構成: 英語のハブの目次を手で並べ替えた → 止める", {"changes": [hub(files=["en/knowledge.html"], pages=["/en/knowledge"])]},
+                False, ("en/knowledge.html: " + toc_why), ref="selftest-quiet")
+        edit(repo, "knowledge.html", lambda s: s.replace(TOC_END + "\n", "", 1))
+        c.guard("構成: 目次の区画の終わりの印を消した → 止める", {"changes": [hub()]}, False, "目次の区画の印が壊れている", ref="selftest-quiet")
+
+        def toc_add_row(s):   # 目次の棚に、表に無い記事の行を 1 本手で足す（前の形の「カードの登録漏れの手当て」の目次版）
+            m = re.search(r'<li class="kt-r"[^>]*><a class="kt-m" href="/column-[^"]+"[^>]*>[^<]*</a></li>\n', s)
+            return s[:m.start()] + '<li class="kt-r"><a class="kt-m" href="%s">selftest: 表に無い行</a></li>\n' % CARD_COL + s[m.start():]
+        edit(repo, "knowledge.html", toc_add_row)
+        c.guard("週次: 目次の棚に手で行を足した（class=hub でも）→ 止める", {"changes": [weekly_entry(["knowledge.html"], ["/knowledge"], "hub")]},
+                False, toc_why, profile="weekly")
+        edit(repo, "knowledge.html", toc_add_row)
+        c.guard("毎日の回: マニフェストに載せずに目次の棚へ行を足した → 止める", {"changes": [], "no_change_reason": "x"}, False,
+                toc_why, profile="daily")
 
         edit(repo, "index.html", swap_top_sections)
         c.guard("トップの節を入れ替え（ヒーローより下・S マーカーごと移動）",
                 {"changes": [entry(["index.html"], ["/"], "top-order")]}, True, ref="selftest-quiet")
         edit(repo, "index.html", swap_top_sections)
-        edit(repo, "knowledge.html", lambda s: s.replace('<div class="cat-block', '<p class="selftest"><a href="/projects">販売中の案件一覧</a></p>\n'
-                                                         '<div class="cat-block', 1))
+        edit(repo, "knowledge.html", hub_para)
         c.guard("構成: マニフェストに載せずにハブを書き換えたら止める（焼き直しの所のほかに差分がある）",
                 {"changes": [entry(["index.html"], ["/"], "top-order")]}, False, "マニフェストに載っていない変更: knowledge.html", ref="selftest-quiet")
 
@@ -319,20 +416,20 @@ def main() -> int:
         c.guard("ナビの組み替え（直近90日に変更なし・申告 null）→ 検査は通るが経路は PR", {"changes": [nav]}, True,
                 ("OK（structure）", "経路: PR"), ref="selftest-quiet")
 
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         run([sys.executable, "scripts/gen_knowledge_jsonld.py", "--write"], repo)
         edit(repo, "header.js", nav_swap)
         c.guard("ハブの並べ替え＋ナビの組み替え → その回は全体が PR（一部だけ公開、をしない）", {"changes": [hub(), nav]}, True,
                 "経路: PR", ref="selftest-quiet")
 
         # ---- 収益ページ・フォームへの導線の本数（人の目が入らない分、流れを変える変更が導線を消す事故を止める）
-        edit(repo, "knowledge.html", drop_one_funnel_link)
-        c.guard("収益ページ（/transfer）へのリンクを 1 本消した", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, False,
-                ("導線が減っている", "/transfer"), ref="selftest-quiet")
-        edit(repo, "knowledge.html", lambda s: s.replace('href="/transfer"', 'href="/knowledge"', 1))
+        edit(repo, "knowledge.html", outside_toc(drop_one_funnel_link))
+        c.guard("収益ページ（/sourcing）へのリンクを 1 本消した（目次の外）", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, False,
+                ("導線が減っている", "/sourcing"), ref="selftest-quiet")
+        edit(repo, "knowledge.html", outside_toc(lambda s: s.replace('href="/sourcing"', 'href="/knowledge"', 1)))
         c.guard("収益ページへのリンクを、収益ページでない行き先に付け替えた（＝1 本減った）", {"changes": [dict(hub(), **{"class": "funnel-block"})]},
                 False, "導線が減っている", ref="selftest-quiet")
-        edit(repo, "knowledge.html", reroute_one_funnel_link)
+        edit(repo, "knowledge.html", outside_toc(reroute_one_funnel_link))
         c.guard("行き先の付け替え（/contact → /sell-form・本数は同じ）は通す", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, True,
                 "経路: 自動公開", ref="selftest-quiet")
         edit(repo, "knowledge.html", lambda s: s.replace('</body>', '<p><a href="/investors?ref=hub#top">投資家の方へ</a></p>\n</body>', 1))
@@ -341,22 +438,22 @@ def main() -> int:
         # 買い手の入口は蓄電所マーケットの一覧（O16-6）。/projects はマーケットへ 308＝マーケットの住所への直のリンクと同じ行き先に数える
         # （2026-12-06 まで、どちらも自サイトの外として 0 本に数えていた＝/contact をマーケットへ付け替えると「導線が減った」で止まり、
         # マーケットへのリンクを消しても止まらなかった）
-        edit(repo, "knowledge.html", lambda s: s.replace('href="/contact"', 'href="https://dealroom.scix.co.jp/?src=site-knowledge"', 1))
+        edit(repo, "knowledge.html", outside_toc(lambda s: s.replace('href="/contact"', 'href="https://dealroom.scix.co.jp/?src=site-knowledge"', 1)))
         c.guard("/contact を蓄電所マーケットの住所へ付け替える（本数は同じ）は通す", {"changes": [dict(hub(), **{"class": "funnel-block"})]},
                 True, "経路: 自動公開", ref="selftest-quiet")
-        edit(repo, "knowledge.html", lambda s: s.replace('href="https://dealroom.scix.co.jp/"', 'href="/projects"', 1))
+        edit(repo, "knowledge.html", outside_toc(lambda s: s.replace('href="https://dealroom.scix.co.jp/"', 'href="/projects"', 1)))
         c.guard("マーケットの住所を /projects（マーケットへ 308）に付け替えても通す", {"changes": [dict(hub(), **{"class": "funnel-block"})]},
                 True, "経路: 自動公開", ref="selftest-quiet")
-        edit(repo, "knowledge.html", lambda s: s.replace('href="/contact"', 'href="/projects"', 1))
+        edit(repo, "knowledge.html", outside_toc(lambda s: s.replace('href="/contact"', 'href="/projects"', 1)))
         c.guard("/contact を /projects（マーケットへ 308）に付け替えても通す", {"changes": [dict(hub(), **{"class": "funnel-block"})]},
                 True, "経路: 自動公開", ref="selftest-quiet")
-        edit(repo, "knowledge.html", lambda s: re.sub(r'<a\b[^>]*href="https://dealroom\.scix\.co\.jp/"[^>]*>.*?</a>', "", s, count=1, flags=re.S))
+        edit(repo, "knowledge.html", outside_toc(lambda s: re.sub(r'<a\b[^>]*href="https://dealroom\.scix\.co\.jp/"[^>]*>.*?</a>', "", s, count=1, flags=re.S)))
         c.guard("蓄電所マーケットへのリンクを 1 本消した", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, False,
                 ("導線が減っている", "蓄電所マーケット"), ref="selftest-quiet")
-        edit(repo, "knowledge.html", lambda s: s.replace('href="https://dealroom.scix.co.jp/"', 'href="https://example.com/"', 1))
+        edit(repo, "knowledge.html", outside_toc(lambda s: s.replace('href="https://dealroom.scix.co.jp/"', 'href="https://example.com/"', 1)))
         c.guard("マーケットへのリンクを、よそのサイトに付け替えた（＝1 本減った）", {"changes": [dict(hub(), **{"class": "funnel-block"})]},
                 False, "導線が減っている", ref="selftest-quiet")
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("hypothesis（仮説）が無い", {"changes": [hub(hypothesis="")]}, False, "hypothesis が無い")
 
         # ---- 弾く例: ナビ
@@ -525,44 +622,44 @@ def main() -> int:
                 profile="weekly")
         git(repo, "checkout", "-q", "--detach", quiet)
         #   pages は編集したページだけ（送客先の収益ページは kpi_pages）
-        edit(repo, "knowledge.html", reroute_one_funnel_link)
+        edit(repo, "knowledge.html", outside_toc(reroute_one_funnel_link))
         c.guard("pages に、編集していない送客先の収益ページを入れた",
                 {"changes": [dict(hub(pages=["/knowledge", "/investors"]), **{"class": "funnel-block"})]}, False,
                 ("pages は編集したページ", "/investors", "kpi_pages"))
-        edit(repo, "knowledge.html", reroute_one_funnel_link)
+        edit(repo, "knowledge.html", outside_toc(reroute_one_funnel_link))
         c.guard("送客先は kpi_pages に書けば通す", {"changes": [dict(hub(kpi_pages=["/investors", "/projects"]), **{"class": "funnel-block"})]},
                 True, "経路: 自動公開", ref="selftest-quiet")
-        edit(repo, "knowledge.html", reroute_one_funnel_link)
+        edit(repo, "knowledge.html", outside_toc(reroute_one_funnel_link))
         c.guard("kpi_pages が URL パスでない", {"changes": [dict(hub(kpi_pages="/investors"), **{"class": "funnel-block"})]}, False, "kpi_pages は URL パス")
 
         # ---- 弾く例: マニフェスト
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("マニフェスト 4 件", {"changes": [hub(), hub(), hub(), hub()]}, False, "3 件まで")
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("measure が無い", {"changes": [hub(measure="")]}, False, "measure が無い")
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("rationale に数字が無い", {"changes": [hub(rationale="読まれているカテゴリを先に")]}, False, "根拠の数字が無い")
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("公開欄に問い合わせの件数", {"changes": [hub(rationale="28日のリード 6 件のうちコラム着地は 1 件")]}, False, "問い合わせの件数")
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("週次の class（title）は構成レビューでは使えない", {"changes": [dict(hub(), **{"class": "title"})]}, False, "class が想定外")
 
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("公開欄（PR の題 proposal_title）に問い合わせの件数",
                 {"proposal_title": "問い合わせ 6 件のうちハブ経由 4 件 → ハブの並びを変える", "changes": [hub()]}, False, "proposal_title")
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("公開欄（before／after）に問い合わせの件数", {"changes": [hub(before="問い合わせ 6 件", after="リード数 9")]}, False, "after に問い合わせの件数")
         #   ブリーフ自身の言い回し（括弧・「前→後」が挟まる形・数字が先の形・語彙）。どれも以前は素通しした。数字はどれも合成（実データではない）
         leaks = [("rationale", "S2 の遷移 40。問い合わせ（generate_lead）は 28 日で 3 件、うちハブ着地は 1 件"),
                  ("kpi", "フォーム送信が 28 日で 3 件 → 5 件"), ("hypothesis", "3 件の問い合わせが 5 件に増える"),
                  ("measure", "リード前 1 → 後 3 を 14 日後に確かめる"), ("summary", "CV 3 件のページを先頭へ")]
         for k, v in leaks:
-            edit(repo, "knowledge.html", swap_cat_blocks)
+            edit(repo, "knowledge.html", swap_hub_order)
             c.guard(f"公開欄（{k}）に問い合わせの件数: {v[:24]}…", {"changes": [hub(**{k: v})]}, False, f"{k} に問い合わせの件数")
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("公開欄（summary_lines）に「着地リード 前→後 は 2→0」", {"summary_lines": ["着地リード 前→後 は 2→0 のページを先頭へ"], "changes": [hub()]},
                 False, "summary_lines: 問い合わせの件数")
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("件数でない数字（日付・遷移・リードタイム）は止めない",
                 {"summary_lines": ["効果は 14 日後・28 日後の CTR と着地リードで見る"],
                  "changes": [hub(kpi="ハブ → コラムの遷移と、GA4 の着地→generate_lead", measure="着地リードを 14 日後・28 日後に見る",
@@ -577,9 +674,6 @@ def main() -> int:
         c.guard("マニフェスト 0 件なのに差分（焼き直しだけ）", {"changes": [], "no_change_reason": "根拠が弱い"}, False, "changes が 0 件なのに差分がある")
 
         # ---- 週次プロファイル: pages は必須（空のまま台帳に入ると 14 日後の立ち上がり判定の対象が無い）
-        def weekly_entry(files, pages, cls="internal-link"):
-            e = entry(files, pages, cls); e.pop("measure", None)
-            return e
         def link(s):   # 本文の末尾に内部リンクを 1 本足す（週次の internal-link と同じ形の小さな変更）
             return s.replace("</body>", '<p><a href="/projects">販売中の案件一覧</a></p>\n</body>', 1)
         edit(repo, "column-auction.html", link)
@@ -613,11 +707,11 @@ def main() -> int:
             led.write_text("".join(json.dumps(dict({"source": "auto", "date": str(TODAY), "summary": "selftest"}, **r), ensure_ascii=False) + "\n"
                                    for r in rows), encoding="utf-8")
         led_put({"id": "w-rollback", "class": "rollback", "pages": ["/knowledge"]})
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("構成: 週次が差し戻した直後（台帳に class=rollback）のハブの hub-order は凍結で止める", {"changes": [hub()]}, False,
                 "/knowledge: 14日以内に変えたページは変えない", ref="selftest-quiet")
         led_put({"id": "w-title", "class": "title", "pages": ["/knowledge"]})
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("構成: 台帳の title の変更ではハブを凍結しない＝hub-order は通す（コラムを足しただけの週と同じ）", {"changes": [hub()]}, True,
                 "経路: 自動公開", ref="selftest-quiet")
         led_put({"id": "w-t2", "class": "title", "pages": ["/", "/knowledge", "/zh-knowledge"]})   # 週次の数え方では /・/knowledge・/zh-knowledge が凍結中
@@ -654,8 +748,7 @@ def main() -> int:
                 "/knowledge: 14日以内に変えたページは変えない", profile="weekly")
         #   class=hub と申告しても、足した行がカードの形でなければ凍結を当てる（2026-09-23 の確かめ #66: 申告した class だけで抜けていた）
         hubk = {"changes": [weekly_entry(["knowledge.html"], ["/knowledge"], "hub")]}
-        edit(repo, "knowledge.html", lambda s: s.replace('<div class="cat-block', '<p class="selftest"><a href="/projects">販売中の案件一覧</a></p>\n'
-                                                         '<div class="cat-block', 1))
+        edit(repo, "knowledge.html", hub_para)
         c.guard("週次: 凍結中のハブに、カードでない段落（/projects へのリンク）を class=hub と申告して足したら凍結で止める", hubk, False,
                 ("/knowledge: 14日以内に変えたページは変えない", "カードの追加だけ"), profile="weekly")
         edit(repo, "knowledge.html", lambda s: add_card_for_existing(s, selftest_card("/projects")))
@@ -664,7 +757,7 @@ def main() -> int:
         edit(repo, "knowledge.html", lambda s: add_card_for_existing(s, selftest_card(ad="selftest <strong>販売中</strong>")))
         c.guard("週次: 凍結中のハブに、既存のカードと要素が違うカード（中に strong）を class=hub で足したら凍結で止める", hubk, False,
                 "カードの追加だけ", profile="weekly")
-        edit(repo, "knowledge.html", lambda s: add_card_for_existing(s).replace("<h3>", "<h3>selftest: ", 1))
+        edit(repo, "knowledge.html", lambda s: add_card_for_existing(s).replace("<h3>base: ", "<h3>selftest: base: ", 1))
         c.guard("週次: 凍結中のハブに、カードの追加と既存のカードの見出しの書き換えを class=hub で混ぜたら凍結で止める", hubk, False,
                 "カードの追加だけ", profile="weekly")
         edit(repo, "zh-knowledge.html", add_zh_card)
@@ -681,8 +774,7 @@ def main() -> int:
                 "カードの追加だけ", profile="weekly")
         #   マニフェストに載せないハブ・トップの書き換え（2026-09-23 の確かめ #66: 申告しないだけで凍結を抜けられた）
         en_only = {"changes": [weekly_entry(["en/column-auction.html"], ["/en/column-auction"])]}
-        edit(repo, "knowledge.html", lambda s: s.replace('<div class="cat-block', '<p class="selftest"><a href="/projects">販売中の案件一覧</a></p>\n'
-                                                         '<div class="cat-block', 1))
+        edit(repo, "knowledge.html", hub_para)
         edit(repo, "en/column-auction.html", link)
         c.guard("週次: 凍結中のハブをマニフェストに載せずに書き換えたら（焼き直しでない差分）凍結で止める", en_only, False,
                 ("/knowledge: 14日以内に変えたページは変えない", "マニフェストに載せずに"), profile="weekly")
@@ -813,7 +905,7 @@ def main() -> int:
         edit(repo, "column-auction.html", link)
         c.guard("週次: before に円の金額（元の title）があっても止めない（週次の before／after は公開されない）",
                 wk1("column-auction.html", before=syn_amount("title: selftest の費用は 1 件 {} 万円", 9), after="title: selftest の費用の目安"), True, profile="weekly")
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("構成: before に円の金額は止める（PR 本文に載る）", {"changes": [hub(before=syn_amount("並び: selftest の {} 万円のカテゴリが先", 9))]}, False,
                 "before: コミット・PR・変更日台帳に案件ID・金額を写さない", ref="selftest-quiet")
 
@@ -853,7 +945,7 @@ def main() -> int:
                  "changes": [dict(weekly_entry(["column-auction.html"], ["/column-auction"]), summary="Zxq-value へのリンクを足した")]},
                 False, ("summary_lines: 非公開の禁止語（SYN-1）", "マニフェスト 0: summary: 非公開の禁止語（SYN-2）",
                         "summary_lines: 問い合わせの件数"), profile="weekly", forbid=SYN_SHOWN)
-        edit(repo, "knowledge.html", swap_cat_blocks)
+        edit(repo, "knowledge.html", swap_hub_order)
         c.guard("構成レビュー: 公開される欄の非公開の禁止語も止める", {"changes": [hub(summary="ゼクシリアル語のカテゴリを先に")]}, False,
                 "マニフェスト 0: summary: 非公開の禁止語（SYN-1）", ref="selftest-quiet", forbid=SYN_SHOWN)
         #   一覧が無い・式が 0 個・壊れた行 → 止める（黙って通さない）。本番の一覧（~/.config/scix-web/private_banned.tsv）が消えた回と同じ
@@ -982,13 +1074,11 @@ def main() -> int:
 
         # ---- ブリーフ 9 節: 構成レビュー用は、ハブ・トップの凍結を変更台帳の構成系エントリだけで決める
         #   （コラムを足したコミット・ハブを触った全コミットで凍結すると、毎週コラムを足す運用では常に凍結される）
-        def add_card(s):
-            card = ('      <a target="_top" href="/column-selftest" class="ac is-new">\n        <div class="am"><span class="an">COLUMN 99</span>'
-                    '<span class="new">NEW</span><span class="at">selftest</span></div>\n        <h3>selftest のコラム</h3>\n'
-                    '        <p class="ad">selftest</p>\n        <div class="aa">→</div>\n      </a>\n')
-            a = s.index('id="cat-market"')
-            pos = s.rfind("\n", 0, a + re.search(r'<a [^>]*class="ac', s[a:]).start()) + 1
-            return s[:pos] + card + s[pos:]
+        def add_toc_row(s):   # 2026-12-19 から、コラムを足す人は目次の表に 1 行足して gen_knowledge_jsonld.py --write を回す
+            tb = json.loads(s)
+            th = next(t for t in tb["themes"] if t["id"] == "cat-market")
+            th["rows"].insert(0, {"slug": "selftest", "main": True, "num": "99", "t": {"ja": "selftest のコラム"}})
+            return json.dumps(tb, ensure_ascii=False, indent=1) + "\n"
         ledger3 = tmp / "ledger3"; (ledger3 / "ledger").mkdir(parents=True)
         def cooldown(structure, expr="sorted(b.cooldown_pages(structure=%s))"):
             code = ("import json,sys; sys.path.insert(0, %r); import build_brief as b, structure as st; "
@@ -1004,7 +1094,7 @@ def main() -> int:
         git(repo, "checkout", "-q", "-b", "selftest-cool", quiet)
         (repo / "column-selftest.html").write_text(re.sub(r'("datePublished":\s*")\d{4}-\d{2}-\d{2}', r"\g<1>" + str(TODAY),
                                                    (repo / "column-trading.html").read_text(encoding="utf-8")), encoding="utf-8")
-        edit(repo, "knowledge.html", add_card)
+        edit(repo, "scripts/data/knowledge_toc.json", add_toc_row)
         g = run([sys.executable, "scripts/gen_knowledge_jsonld.py", "--write"], repo)
         git(repo, "add", "-A")
         git(repo, "commit", "-qm", "feat(column): COLUMN 99 selftest を公開")
