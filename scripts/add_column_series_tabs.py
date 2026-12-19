@@ -222,6 +222,13 @@ SERIES = [
         ("land-permit", "law", "開発許可", "Permit", "开发许可"),
         ("land-farmland", "pin", "農地", "Farmland", "农地"),
     ]),
+    ("COLUMN 44", [
+        ("low-voltage", "home", "全体", "Overview", "总览"),
+        ("low-voltage-safety", "check", "保安", "Safety", "安全"),
+        ("low-voltage-apply", "doc", "申込み", "Apply", "申请"),
+        ("low-voltage-split", "map", "分割", "Splitting", "拆分"),
+        ("low-voltage-market", "yen", "市場", "Market", "市场"),
+    ]),
 ]
 
 LANGS = {

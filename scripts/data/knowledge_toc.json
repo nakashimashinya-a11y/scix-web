@@ -676,9 +676,45 @@
           "main": true,
           "num": "44",
           "t": {
-            "ja": "小さい蓄電所（低圧）も、簡単ではない",
-            "en": "Low voltage is not the easy route",
-            "zh": "低压储能站并不简单"
+            "ja": "低圧の蓄電所とは（太陽光とちがう3つ）",
+            "en": "What is low-voltage battery storage?",
+            "zh": "什么是低压储能电站"
+          }
+        },
+        {
+          "slug": "low-voltage-safety",
+          "of": "low-voltage",
+          "t": {
+            "ja": "低圧でも電気主任技術者は要るか",
+            "en": "Does it need a chief electrical engineer?",
+            "zh": "低压也需要电气主任技术者吗"
+          }
+        },
+        {
+          "slug": "low-voltage-apply",
+          "of": "low-voltage",
+          "t": {
+            "ja": "だれがどう申し込むか",
+            "en": "Who applies, and how",
+            "zh": "由谁、如何申请"
+          }
+        },
+        {
+          "slug": "low-voltage-split",
+          "of": "low-voltage",
+          "t": {
+            "ja": "並べて建てられるか（分割の決まり）",
+            "en": "Can you build them side by side?",
+            "zh": "能否并排建设（拆分规定）"
+          }
+        },
+        {
+          "slug": "low-voltage-market",
+          "of": "low-voltage",
+          "t": {
+            "ja": "どこで稼ぐか（21基を束ねる）",
+            "en": "Where they earn: 21 units per bid",
+            "zh": "在哪里获利（捆绑21座）"
           }
         }
       ]

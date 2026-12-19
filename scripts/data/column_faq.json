@@ -298,20 +298,6 @@
    "q": "トーリング契約の諸条件では、何を詰めますか"
   }
  ],
- "column-low-voltage.html": [
-  {
-   "a": "このコラムでは、受電電力50kW未満で系統に単独でつなぎ、放電（逆潮流）して売る系統用蓄電池（蓄電所）を指します。住宅用・自家消費用・太陽光併設は含みません。低圧の案件は49.5kWで設計されます。同じ49.5kWでも、太陽光は小規模事業用電気工作物です。蓄電所は、出力にかかわらず事業用電気工作物です。保安規程の届出と電気主任技術者の選任が要ります。",
-   "q": "低圧系統用蓄電池（低圧蓄電池・低圧蓄電所）とは何ですか"
-  },
-  {
-   "a": "必要です。蓄電所は、49.5kWでも事業用電気工作物です。保安規程の届出（電気事業法第42条）と、電気主任技術者の選任（第43条）が要ります。高圧以下で連系する出力5,000kW未満なら、外部委託承認制度で保安管理を委託できます。自分で主任技術者になる必要はありません。ただし委託費は、1基ごとの年間固定費として乗ります。",
-   "q": "低圧蓄電所に電気主任技術者は必要ですか"
-  },
-  {
-   "a": "放電（逆潮流）する低圧の蓄電所は、一般送配電事業者各社とも「発電量調整供給契約」の区分で申し込みます。契約の当事者は設置者ではなく小売電気事業者（発電契約者）で、設置者は承諾書を出す側です。申込みの操作を電気工事店などが委任で代行できると書いている電力会社もあります（中国電力ネットワークなど）。2026年6月1日からは、放電側と充電側の申込みを同時に受け付けることが、契約申込の受付要件です。",
-   "q": "低圧系統用蓄電池の申請は、だれがするのですか"
-  }
- ],
  "column-merchant.html": [
   {
    "a": "固定価格の長期契約を持たず、市場で売った分がそのまま収入になる形のことです。蓄電池では、JEPX（卸電力市場）・需給調整市場・容量市場で売った分が収入になります。収入の全部をこの形で得る運用方針を「フルマーチャント」と呼びます。",
@@ -689,20 +675,6 @@
    "q": "What terms are negotiated in a battery tolling agreement?"
   }
  ],
- "en/column-low-voltage.html": [
-  {
-   "a": "In this column it means a grid-scale battery (storage station) with a receiving capacity under 50 kW, connected to the grid on its own and selling by discharging (reverse power flow). Residential, self-consumption and solar-paired systems are not included. Low-voltage projects are designed at 49.5 kW; at that size solar counts as a small-scale business-use electrical facility, while a storage station is a business-use electrical facility whatever its output, which means a safety regulations filing and the appointment of a chief electrical engineer.",
-   "q": "What is a low-voltage grid-scale battery in Japan?"
-  },
-  {
-   "a": "Yes. Because a storage station is a business-use electrical facility even at 49.5 kW, it needs a safety regulations filing (Article 42 of the Electricity Business Act) and the appointment of a chief electrical engineer (Article 43). Facilities under 5,000 kW connected at high voltage or below can outsource safety management under the external outsourcing approval scheme, so you need not be the engineer yourself, but the fee lands as a fixed annual cost per unit.",
-   "q": "Does a low-voltage storage station need a chief electrical engineer?"
-  },
-  {
-   "a": "A discharging low-voltage storage station is filed under the Generation Output Adjustment Supply Contract, and the party to that contract is the retail electricity provider (the generation contract holder), not the owner; the owner issues a letter of consent. Some utilities, such as Chugoku Electric Power Network, state that an electrical contractor may file as agent. Since 1 June 2026, filing the discharge and charging sides together has been a condition of acceptance.",
-   "q": "Who files the application for a low-voltage grid battery?"
-  }
- ],
  "en/column-merchant.html": [
   {
    "a": "It means having no long-term fixed-price contract, so whatever is sold in the market becomes revenue as it is. For a battery, that market revenue comes from JEPX, the balancing market and the capacity market. Earning all revenue this way is the operating policy called full merchant.",
@@ -1060,20 +1032,6 @@
   {
    "a": "可用率保证（未达则扣减费用）、含老化衰减的容量保证、费用是否与CPI挂钩、充电电源的供给责任、调度权与循环上限，以及信用增级（母公司担保、L/C、评级触发条款）。由于标准合约不公开，具体水平只能从披露更充分的海外去推断。日本自2027年4月起强制适用新租赁会计准则，一旦tolling被识别为租赁，包销方一侧就可能入表。",
    "q": "容量租赁合约要谈定哪些条款？"
-  }
- ],
- "zh-column-low-voltage.html": [
-  {
-   "a": "本文中指受电功率不足50kW、单独接入电网、通过放电（逆潮流）售电的电网侧储能电池（储能站）。住宅用、自用消纳型和光伏配储不在其列。同样是49.5kW，光伏属于小规模事业用电气工作物，而储能站无论功率大小都属于事业用电气工作物，须提交保安规程并选任电气主任技术者。",
-   "q": "什么是低压电网侧储能电池？"
-  },
-  {
-   "a": "需要。储能站即使只有49.5kW也属于事业用电气工作物，须提交保安规程（电气事业法第42条）并选任电气主任技术者（第43条）。以高压及以下并网、功率不足5,000kW的设施，可通过外部委托承认制度委托保安管理，不必自己担任主任技术者，但委托费会作为每台机组的年度固定成本计入。",
-   "q": "低压储能站需要电气主任技术者吗？"
-  },
-  {
-   "a": "放电的低压储能站按「发电量调整供给合同」类别申请，合同当事人不是设置者，而是售电企业（发电合同人）；设置者是出具同意书的一方。中国电力Network等公司写明，申请操作可由电气工程店代办。自2026年6月1日起，发电侧（放电）与需求侧（充电）同时申请已成为受理条件。",
-   "q": "低压储能站由谁提出并网申请？"
   }
  ],
  "zh-column-merchant.html": [
