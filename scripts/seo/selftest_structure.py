@@ -895,11 +895,11 @@ def main() -> int:
                 profile="weekly")
         edit(repo, "column-auction.html", add_p("selftest：「中立」シナリオと中立ケース。"))
         c.guard("週次: 「中立」シナリオ・中立ケースは自称ではない（通す）", wk1("column-auction.html"), True, profile="weekly")
-        #   既存の引用符つきの行（自己診断の文言）を手直ししても、新しく現れた「中立」「neutral」ではない＝止めない（ページ全体の前後で比べる）
-        for f, a_, b_ in (("en/column-subsidies.html", "The three strategies are roughly tied.", "The three strategies are roughly even."),
-                          ("column-subsidies.html", "3戦略がほぼ拮抗", "3戦略がほぼ互角")):
+        #   前からある「中立」「neutral」の行のある頁で、離れた所を手直ししても、新しく現れた語ではない＝止めない（ページ全体の前後で比べる）
+        for f, a_, b_ in (("en/column-cubicle-transformer-law.html", "needs three procedures.", "needs these three procedures."),
+                          ("column-regional-revenue.html", "同時市場は遅延", "同時市場は遅れ")):
             edit(repo, f, lambda s, a_=a_, b_=b_: s.replace(a_, b_, 1))
-            c.guard(f"週次: 既存の引用符つきの「中立」「neutral」の行の、離れた所を直すだけなら止めない（{f}）", wk1(f), True, profile="weekly")
+            c.guard(f"週次: 前からある「中立」「neutral」の行から離れた所を直すだけなら止めない（{f}）", wk1(f), True, profile="weekly")
 
         # ---- 公開される欄の案件ID・金額: 週次の before／after は公開されない＝掛けない。構成レビューは PR 本文に載る＝掛ける
         edit(repo, "column-auction.html", link)
@@ -982,19 +982,23 @@ def main() -> int:
 
         # ---- title は最初の 1 つだけ読む（本文のインライン SVG の <title id="fig…"> を連結しない）
         grid_title = re.search(r"<title>(.*?)</title>", (repo / "column-grid.html").read_text(encoding="utf-8"), re.S).group(1)
-        assert (repo / "column-tax.html").read_text(encoding="utf-8").count("<title") >= 2, "column-tax.html に SVG の title が無い（selftest を直す）"
-        edit(repo, "column-tax.html", lambda s: re.sub(r"<title>.*?</title>", lambda m: "<title>" + grid_title + "</title>", s, count=1, flags=re.S))
-        c.guard("週次: SVG 図つきコラムでも title の重複を止める", {"changes": [weekly_entry(["column-tax.html"], ["/column-tax"], "title")]},
+        #      頁は決め打ちしない（コラムは組ごとに組み直すので、日英とも SVG の title を持つ頁をその場で選ぶ）
+        svg_t = lambda q: q.exists() and q.read_text(encoding="utf-8").count("<title") >= 2
+        tp = next((f.stem for f in sorted(repo.glob("column-*.html")) if svg_t(f) and svg_t(repo / "en" / f.name)
+                   and "&amp;" not in re.search(r"<title>(.*?)</title>", f.read_text(encoding="utf-8"), re.S).group(1)), None)
+        assert tp, "日英とも SVG の title を持つコラムが無い（selftest を直す）"
+        edit(repo, f"{tp}.html", lambda s: re.sub(r"<title>.*?</title>", lambda m: "<title>" + grid_title + "</title>", s, count=1, flags=re.S))
+        c.guard("週次: SVG 図つきコラムでも title の重複を止める", {"changes": [weekly_entry([f"{tp}.html"], [f"/{tp}"], "title")]},
                 False, "title が他ページと重複", profile="weekly")
         amp = next((f for f in sorted(repo.glob("column-*.html")) if "&amp;" in (re.search(r"<title>(.*?)</title>", f.read_text(encoding="utf-8"), re.S) or [""])[0]), None)
-        assert amp is not None and amp.name != "column-tax.html", "title に &amp; を持つコラムが無い（selftest を直す）"
+        assert amp is not None and amp.stem != tp, "title に &amp; を持つコラムが無い（selftest を直す）"
         amp_title = re.search(r"<title>(.*?)</title>", amp.read_text(encoding="utf-8"), re.S).group(1)
-        edit(repo, "column-tax.html", lambda s: re.sub(r"<title>.*?</title>", lambda m: "<title>" + amp_title + "</title>", s, count=1, flags=re.S))
-        c.guard("週次: 実体参照（&amp;）入りの title でも重複を止める", {"changes": [weekly_entry(["column-tax.html"], ["/column-tax"], "title")]},
+        edit(repo, f"{tp}.html", lambda s: re.sub(r"<title>.*?</title>", lambda m: "<title>" + amp_title + "</title>", s, count=1, flags=re.S))
+        c.guard("週次: 実体参照（&amp;）入りの title でも重複を止める", {"changes": [weekly_entry([f"{tp}.html"], [f"/{tp}"], "title")]},
                 False, "title が他ページと重複", profile="weekly")
-        edit(repo, "en/column-tax.html", lambda s: s.replace("</body>", '<p><a href="/en/contact">Contact</a></p>\n</body>', 1))
+        edit(repo, f"en/{tp}.html", lambda s: s.replace("</body>", '<p><a href="/en/contact">Contact</a></p>\n</body>', 1))
         c.guard("週次: SVG 図つきの EN コラムを title 70 字で誤って止めない",
-                {"changes": [weekly_entry(["en/column-tax.html"], ["/en/column-tax"])]}, True, profile="weekly")
+                {"changes": [weekly_entry([f"en/{tp}.html"], [f"/en/{tp}"])]}, True, profile="weekly")
 
         # ---- 週次プロファイル: ナレッジの件数（gen_knowledge_jsonld.py が焼く）は同期の検査に掛けない
         edit(repo, "knowledge.html", lambda s: re.sub(r"(<!--S:kcount-->)(\d+)", lambda m: m.group(1) + str(int(m.group(2)) + 1), s))

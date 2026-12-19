@@ -155,6 +155,12 @@ def short_title(lang, r):
     return text_of(r["t"], lang) or page_h1(lang, r["slug"])
 
 
+def first_date(lang, slug):
+    """その記事が最初に出た日（訳した頁は、日本語の頁の公開日の方が早ければそちら。前からある記事の訳が「新着」に並ぶのを防ぐ）。"""
+    d = [x for x in (date_published(lang, slug), date_published("ja", slug)) if x]
+    return min(d) if date_published(lang, slug) else ""
+
+
 def hub_cards(lang, tb=None):
     """目次の本編の札（gen_knowledge_jsonld・kn_thumbs・newsletter_draft が読む形）。並びは目次の順。"""
     tb = tb or table()
@@ -166,7 +172,7 @@ def hub_cards(lang, tb=None):
             out.append({"href": col_href(lang, r["slug"]), "cat": theme_id(lang, th), "cat_title": text_of(th["tag"], lang) or "",
                         "num": r.get("num", ""), "title": page_h1(lang, r["slug"]) or text_of(r["t"], lang),
                         "short": short_title(lang, r), "desc": page_desc(lang, r["slug"]),
-                        "date": date_published(lang, r["slug"]), "slug": r["slug"]})
+                        "date": first_date(lang, r["slug"]), "slug": r["slug"]})
     return out
 
 

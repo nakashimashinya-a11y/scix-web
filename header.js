@@ -91,9 +91,6 @@
   // Columns that exist in Japanese only. Switching language from these must
   // fall back to the knowledge hub instead of a URL that does not exist.
   var JA_ONLY_COLUMNS = [
-    '/column-land-buyback',
-    '/column-land-lease',
-    '/column-land-zoning',
     '/column-study-reply',
     '/column-study-reply-2',
     '/column-study-reply-3',

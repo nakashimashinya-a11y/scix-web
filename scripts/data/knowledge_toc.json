@@ -479,9 +479,38 @@
           "main": true,
           "num": "32",
           "t": {
-            "ja": "その土地は蓄電所に向くか（5つの見方）",
-            "en": "Does your land suit a storage plant?",
-            "zh": "您的土地适合建储能电站吗"
+            "ja": "その土地は蓄電池用地になるか（5つの条件）",
+            "en": "Is your land a storage site? Five conditions",
+            "zh": "土地能否成为储能用地（5个条件）"
+          }
+        },
+        {
+          "slug": "land-buyback",
+          "main": true,
+          "num": "26",
+          "t": {
+            "ja": "用地の値は、電気の工事費で決まる",
+            "en": "Land price is set by the connection cost",
+            "zh": "用地价格由并网工程费决定"
+          }
+        },
+        {
+          "slug": "land-lease",
+          "main": true,
+          "num": "42",
+          "t": {
+            "ja": "土地は売るか、貸すか（賃料の決まり方）",
+            "en": "Sell or lease? How the rent is set",
+            "zh": "卖还是租（租金如何决定）"
+          }
+        },
+        {
+          "slug": "land-contract",
+          "of": "land-lease",
+          "t": {
+            "ja": "貸す契約で見る5つ",
+            "en": "Five things to check in a land lease",
+            "zh": "出租合同要看的5点"
           }
         },
         {
@@ -489,7 +518,27 @@
           "main": true,
           "num": "43",
           "t": {
-            "ja": "市街化調整区域に建てられるか"
+            "ja": "市街化調整区域に置けるか",
+            "en": "Can it go in an Urbanization Control Area?",
+            "zh": "能否建在市街化调整区域"
+          }
+        },
+        {
+          "slug": "land-permit",
+          "of": "land-zoning",
+          "t": {
+            "ja": "開発許可は要るか（3つの問い）",
+            "en": "Is a development permit needed?",
+            "zh": "是否需要开发许可"
+          }
+        },
+        {
+          "slug": "land-farmland",
+          "of": "land-zoning",
+          "t": {
+            "ja": "農地に置けるか（農地の区分）",
+            "en": "Can it go on farmland?",
+            "zh": "能否建在农地上"
           }
         },
         {
@@ -528,22 +577,6 @@
             "ja": "水害の危なさを、お金で測る",
             "en": "Measuring flood risk in money",
             "zh": "用金额衡量水灾风险"
-          }
-        },
-        {
-          "slug": "land-buyback",
-          "main": true,
-          "num": "26",
-          "t": {
-            "ja": "蓄電池用地の買取の値段は、どう決まるか"
-          }
-        },
-        {
-          "slug": "land-lease",
-          "main": true,
-          "num": "42",
-          "t": {
-            "ja": "土地は売るか、貸すか"
           }
         }
       ]

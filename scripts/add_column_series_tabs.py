@@ -213,6 +213,15 @@ SERIES = [
         ("area-data", "map", "管区の値段", "Area prices", "各区价格"),
         ("balancing-market-future", "calendar", "これから", "What's next", "今后"),
     ]),
+    ("COLUMN 32", [
+        ("land-value", "home", "全体", "Overview", "总览"),
+        ("land-buyback", "yen", "相場", "Price", "价格"),
+        ("land-lease", "switch", "賃料", "Rent", "租金"),
+        ("land-contract", "doc", "契約", "Lease", "合同"),
+        ("land-zoning", "map", "調整区域", "Zoning", "调整区域"),
+        ("land-permit", "law", "開発許可", "Permit", "开发许可"),
+        ("land-farmland", "pin", "農地", "Farmland", "农地"),
+    ]),
 ]
 
 LANGS = {
@@ -301,6 +310,7 @@ NUM_AS = {
     "COLUMN 14": ["COLUMN 14", "14-2", "14-3", "COLUMN 52", "COLUMN 52-2", "COLUMN 52-3", "COLUMN 52-4"],
     "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "COLUMN 29", "COLUMN 16", "15-3"],
     "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "22-2", "COLUMN 20", "22-3", "COLUMN 31"],
+    "COLUMN 32": ["COLUMN 32", "COLUMN 26", "COLUMN 42", "32-2", "COLUMN 43", "32-3", "32-4"],
 }
 
 

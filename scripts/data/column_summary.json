@@ -204,26 +204,6 @@
   "国が整備済みの多段階浸水想定図を、治水経済調査マニュアルと組み合わせます。すると、立地ハザードを期待損失（EAL）＝金額に翻訳できます。EALは、用地の減額交渉・対策工費・保険料・自家保有残余を、同じ通貨で比べる共通分母になります。",
   "線を引くのは、色の有無ではなく、EALの水準です。家屋倒壊等氾濫想定区域などのveto級は、定量化しても救えません。撤退です。"
  ],
- "column-land-buyback.html": [
-  "蓄電池用地に、一律の㎡単価の相場はありません。買取・売却価格は、連系条件・系統の容量・立地と造成・市場環境・権利の進捗段階の5つで決まります。",
-  "価格をいちばん大きく動かすのは、系統連系の条件です。同じ規模の案件でも、工事費負担金は数億円から数十億円まで変わります。",
-  "権利が接続検討回答の取得まで進むほど、価格は上がりやすくなります。ただ、正確な金額は、ネットの相場表では出ません。個別の査定でしか出せません。"
- ],
- "column-land-lease.html": [
-  "賃料は近隣の地代ではなく、その土地で蓄電所事業がどれだけ成り立つかからの逆算で決まります。",
-  "契約は20〜30年の長期です。賃料の起算日は連系した日からとし、開発期間中は無償または軽減とする建付けがよく使われます。",
-  "賃貸なら、賃料の額より契約書が大事です。賃料の改定・発生時期・中途解約・撤去の担保・借主の5条項を、契約前に見ます。"
- ],
- "column-land-value.html": [
-  "蓄電池用地の価値を決める要素は、連系点からの距離・系統の空き容量・面積と形状・法規制・アクセスの5つです。いちばん効くのは距離です。",
-  "連系点から300m以内なら、鉄塔を新しく建てずに済みます。1km以上離れると、工事費だけで20億円を超えるのが普通です。",
-  "Google Earth・系統空き容量マップ・登記簿で、最初の確認は自分でもできます。ただ、実際の事業性の評価には、接続検討の申込と回答が要ります。"
- ],
- "column-land-zoning.html": [
-  "市街化調整区域でも、系統用蓄電池が一律に不可なわけではありません。都市計画法上の扱いと、自治体の審査基準の有無で決まります。",
-  "国都計第7号（2025年4月）の整理はこうです。電気事業の用に供する電気工作物に当たらず、危険物を含む系統用蓄電池は、第一種特定工作物に当たり得ます。",
-  "許可基準の無い自治体では、第一種特定工作物に当たる蓄電所に今は許可が出ません。農地は農地転用の許可も別に要るので、所管自治体への書面での事前照会が確実です。"
- ],
  "column-lda.html": [
   "LDA（長期脱炭素電源オークション）とは、落札した電源の固定費を賄う収入を、OCCTOが20年間、定額で支払う制度です。",
   "他の市場で得た利益は、3段階（95%・90%・85%）で還付します。LDAの固定収入は、100%手元に残ります。",
@@ -519,11 +499,6 @@
   "Combining the government's multi-stage inundation maps with the Flood Control Economic Survey Manual translates a location hazard into Expected Annual Loss (EAL) in money, a common denominator that compares land-price reduction, countermeasure cost, premium and self-retained residual in the same currency.",
   "The line should be drawn not at the presence of color but at the level of the EAL, and veto-class sites such as building-collapse inundation zones cannot be saved even by quantifying them."
  ],
- "en/column-land-value.html": [
-  "Five criteria determine a site's value: distance from the connection point, available grid capacity, land area and shape, legal restrictions and access, with distance having the greatest impact.",
-  "Within 300 meters no new tower is needed, while at 1 kilometer or more new tower construction is typically required and construction costs alone commonly exceed 2 billion yen.",
-  "You can screen a site yourself with Google Earth, the grid available capacity map and the property registry, but a real business viability assessment requires a connection study application and a response."
- ],
  "en/column-lda.html": [
   "The LDA (Long-Term Decarbonized Power Source Auction) pays winners a fixed amount from OCCTO for 20 years to cover fixed costs.",
   "Profits from other markets are refunded in three tiers of 95%, 90% and 85%, while the LDA fixed income stays fully with the operator.",
@@ -798,11 +773,6 @@
   "灾害风险图是依据《水防法》为保护生命（避难疏散）而绘制的地图，描绘的是年超越概率1/1000以下的最坏图景，抹去了频率信息，衡量不了一项长达20年的业务。",
   "将国家已建立的多级淹没预测图与《治水经济调查手册》结合，选址灾害风险就能翻译为年期望损失（EAL）＝金额；EAL是把用地的减价谈判、对策工费、保费、自留残余放在同一货币下比较的公分母。",
   "该划线的地方不是有没有颜色，而是EAL的水平；房屋倒塌等泛滥预想区域等veto级，即便量化也救不了，应当撤退。"
- ],
- "zh-column-land-value.html": [
-  "决定储能用地价值的要素有5个：距并网点的距离、电网的可用容量、土地的面积与形状、法规限制、交通通达，其中距离影响最大。",
-  "距并网点300m以内无需新设铁塔，相距1km以上则需新设铁塔，仅工程费便常超20亿日元。",
-  "可用Google Earth、电网可用容量地图和土地登记簿自行初步筛选，但实际的事业性评估需要接入系统研究申请并取得答复。"
  ],
  "zh-column-lda.html": [
   "长期脱碳电源拍卖（LDA）是一项制度：中标电源的固定费，由OCCTO在20年间定额支付。",
