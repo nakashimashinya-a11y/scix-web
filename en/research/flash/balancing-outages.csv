@@ -2,29 +2,21 @@
 area,type,plant_name_ja,unit_ja,output_mw,kind,outage_start,planned_return,shown_in_chart
 Chubu,thermal,武豊火力発電所,武豊5号,1070,planned outage,2026-12-15,2026-12-24,yes
 Shikoku,thermal,電源開発橘湾火力発電所,2号機,1050,planned outage,2026-12-11,2026-12-28,yes
+Kansai,nuclear,高浜発電所,1号機,826,planned outage,2026-12-20,2027-07-25,yes
 Shikoku,thermal,四国電力 橘湾発電所,単独,700,planned outage,2026-08-08,2026-12-24,yes
 Chubu,thermal,川越火力発電所,川越2号,700,planned outage,2026-12-19,2026-12-20,yes
-Kansai,thermal,神戸発電所,1号機,700,planned outage,2026-12-18,2026-12-19,yes
-Tokyo,thermal,常陸那珂共同火力発電所,常陸那珂共同火力1号,650,planned outage,2026-11-21,2026-12-19,yes
 Kansai,thermal,神戸発電所,3号機,650,planned outage,2026-10-17,,yes
 Tokyo,thermal,姉崎火力発電所,姉崎新2号,646.9,planned outage,2026-12-17,2026-12-28,yes
-Tohoku,thermal,勿来発電所,勿来9号機(東北系),600,planned outage,2026-09-02,2026-12-20,
+Tohoku,thermal,勿来発電所,勿来9号機(東北系),600,planned outage,2026-09-02,2026-12-20,yes
 Tohoku,thermal,東北電力東新潟火力発電所1号機,1号機,600,planned outage,2026-11-27,2026-12-21,
 Tokyo,thermal,勿来IGCC発電所,単独,525,planned outage,2026-10-18,2026-12-27,
-Hokuriku,thermal,北陸電力 富山新港火力発電所,2号機,500,planned outage,2026-12-17,2026-12-25,
+Hokuriku,thermal,北陸電力 富山新港火力発電所,2号機,500,planned outage,2026-12-17,2026-12-24,
 Chugoku,thermal,玉島発電所第3号機,3号機,500,planned outage,2026-12-19,2026-12-20,
-Kansai,thermal,姫路第二発電所,4号機,486.5,planned outage,2026-10-30,2026-12-19,
-Tokyo,thermal,南横浜火力発電所,南横浜3号,450,planned outage,2026-09-21,2026-12-20,
 Chubu,thermal,新名古屋火力発電所,新名古屋8-2号,400,planned outage,2026-11-20,2026-12-25,
-Tokyo,thermal,品川火力発電所,品川1-2号,380,planned outage,2026-09-22,2026-12-21,
 Tokyo,thermal,横浜火力発電所,横浜8-2号,377,planned outage,2026-10-26,2026-12-27,
 Kyushu,thermal,戸畑共同発電所,4号機,375,planned outage,2026-09-22,2026-12-25,
 Tokyo,thermal,千葉火力発電所,千葉1-3号,360,planned outage,2026-12-19,2026-12-20,
 Tohoku,thermal,酒田共同火力発電所,1号機,350,planned outage,2026-12-19,2026-12-24,
-Tokyo,pumped hydro,新高瀬川発電所,1号機,320,planned outage,2026-12-18,2026-12-19,yes
-Tokyo,pumped hydro,新高瀬川発電所,2号機,320,planned outage,2026-12-18,2026-12-19,yes
-Tokyo,pumped hydro,新高瀬川発電所,3号機,320,planned outage,2026-12-18,2026-12-19,yes
-Tokyo,pumped hydro,新高瀬川発電所,4号機,320,planned outage,2026-12-18,2026-12-19,yes
 Tohoku,thermal,上越火力発電所,上越1-1号,302,derating,2026-12-16,2026-12-21,
 Hokkaido,thermal,知内発電所,1号機,290,derating,2026-12-01,2026-12-31,
 Hokkaido,thermal,知内発電所,1号機,290,derating,2027-01-01,2027-01-31,
@@ -35,11 +27,10 @@ Shikoku,thermal,四国電力 坂出発電所,1号機,247,derating,2026-12-25,202
 Chugoku,thermal,福山共同発電所,新2号機,230,planned outage,2026-11-26,2026-12-25,
 Shikoku,thermal,四国電力 坂出発電所,4号機,216,derating,2026-12-01,2026-12-31,
 Kansai,pumped hydro,奥吉野発電所,4号機,201,planned outage,2026-10-05,2026-12-26,yes
-Kansai,pumped hydro,奥吉野発電所,5号機,201,planned outage,2026-10-05,2026-12-27,
-Kansai,pumped hydro,奥吉野発電所,6号機,201,planned outage,2026-10-05,2026-12-27,
+Kansai,pumped hydro,奥吉野発電所,5号機,201,planned outage,2026-10-05,2026-12-27,yes
+Kansai,pumped hydro,奥吉野発電所,6号機,201,planned outage,2026-10-05,2026-12-27,yes
 Tokyo,thermal,広野火力発電所,広野5号,200,derating,2026-12-18,,
 Tokyo,thermal,広野火力発電所,広野6号,200,derating,2026-12-18,,
-Kansai,nuclear,高浜発電所,1号機,826,planned outage,2026-12-20,2027-07-25,yes
 Tohoku,thermal,東北電力東新潟火力発電所2号機,2号機,600,planned outage,2026-12-21,2026-12-26,
 Kansai,pumped hydro,喜撰山発電所,1号機,233,planned outage,2026-12-21,2026-12-22,yes
 Kansai,pumped hydro,喜撰山発電所,2号機,233,planned outage,2026-12-21,2026-12-22,yes
@@ -47,11 +38,11 @@ Shikoku,thermal,四国電力 坂出発電所,2号機,289,planned outage,2026-12-
 Hokuriku,thermal,北陸電力 富山火力発電所,4号機,250,planned outage,2026-12-22,2026-12-31,
 Tokyo,thermal,鹿島火力発電所,鹿島7-1号,420,planned outage,2026-12-23,2026-12-29,
 Kansai,thermal,泉北天然ガス第二発電所,2号機,277,planned outage,2026-12-24,2026-12-27,
-Kyushu,thermal,ひびき発電所,単独,622.6,planned outage,2026-12-25,2026-12-29,
+Kyushu,thermal,ひびき発電所,単独,622.6,planned outage,2026-12-25,2026-12-29,yes
 Kansai,nuclear,大飯発電所,3号機,590,derating,2026-12-25,2027-02-22,
 Hokuriku,thermal,北陸電力 敦賀火力発電所,1号機,500,planned outage,2026-12-25,2026-12-28,
-Kansai,pumped hydro,奥吉野発電所,1号機,201,planned outage,2026-12-25,2026-12-27,
-Kansai,pumped hydro,奥吉野発電所,3号機,201,planned outage,2026-12-25,2026-12-27,
+Kansai,pumped hydro,奥吉野発電所,1号機,201,planned outage,2026-12-25,2026-12-27,yes
+Kansai,pumped hydro,奥吉野発電所,3号機,201,planned outage,2026-12-25,2026-12-27,yes
 Hokkaido,thermal,石狩湾新港発電所,1号機,569.4,planned outage,2026-12-26,2026-12-27,
 Shikoku,thermal,四国電力 西条発電所,1号機,500,planned outage,2026-12-26,2026-12-27,
 Chubu,thermal,碧南火力発電所,碧南5号,1000,planned outage,2026-12-27,2027-01-07,yes
