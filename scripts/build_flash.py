@@ -2279,8 +2279,8 @@ def outage_csv(d, lang):
     L = simple_of(d)
     o = outlook_of(d) if L else None
     og = dig(o, "context", "outages") or {}
-    src = ('"出典: 発電情報公開システム（HJKS）「発電所の停止」（https://hjks.jepx.or.jp/）から サイエンスエックス株式会社が集計（%s%s）"' % (BASE, PATH)) if J else \
-          ('"Source: power plant outage data from the JEPX power generation information system (HJKS, https://hjks.jepx.or.jp/), aggregated by Science X Inc. (%s%s)"' % (BASE, PATH_EN))
+    src = ('"出典: 発電情報公開システム（HJKS）「発電所の停止」（https://hjks.jepx.or.jp/hjks/）から サイエンスエックス株式会社が集計（%s%s）"' % (BASE, PATH)) if J else \
+          ('"Source: power plant outage data from the JEPX power generation information system (HJKS, https://hjks.jepx.or.jp/hjks/), aggregated by Science X Inc. (%s%s)"' % (BASE, PATH_EN))
     out = [src, ",".join(["エリア", "種別", "発電所", "号機", "出力（MW）", "区分", "停止の始まり", "復旧の予定", "図に出した"] if J else
                          ["area", "type", "plant_name_ja", "unit_ja", "output_mw", "kind", "outage_start", "planned_return", "shown_in_chart"])]
     rows, body = 0, []
