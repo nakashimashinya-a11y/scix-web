@@ -350,8 +350,11 @@
     // AbortController が無い古いブラウザでは、3秒たったら結果を捨てる
     var late = false;
     if (!ctl) setTimeout(function () { late = true; }, TIMEOUT_MS);
-    cardsDone = fetch(url, opts)
-      .then(function (r) { clearTimeout(timer); return r.ok ? r.json() : null; })
+    // 頁の頭の短い台本（トップ3言語の window.SCIX_CARDS_EARLY）が同じ住所を先に読んでいれば、それを使う（2度読まない・2026-12-20）。読めていなければ今までどおりここで読む。待つ長さ（3秒）は同じ
+    var early = window.SCIX_CARDS_EARLY, own = function () { return fetch(url, opts).then(function (r) { return r.ok ? r.json() : null; }); };
+    var first = early && early.url === url && early.p ? Promise.race([early.p, new Promise(function (res) { setTimeout(function () { res(null); }, TIMEOUT_MS); })]).then(function (j) { return j || own(); }, own) : own();
+    cardsDone = first
+      .then(function (j) { clearTimeout(timer); return j; })
       .then(function (j) { var cards = late ? null : valid(j); if (cards) draw(cards); })
       .catch(function () { clearTimeout(timer); /* 読めなければ焼いた行のまま */ });
   }
