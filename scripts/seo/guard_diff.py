@@ -23,6 +23,9 @@
     行の多重集合では、閉じタグを置き去りにした節の移動と、素の並べ替えを区別できない
   - robots の noindex を足さない。ハブ・トップ（HUBS）の <style> と <script>（JSON-LD 以外）は変えない
     （ヒーローの中身が同じでも CSS・JS で消せる）
+  - ナレッジのハブ（日英中）の目次の区画（<!-- scix-ktoc:begin -->〜:end と <head> の scix-ktoc-css）は、表からの焼き直し
+    （scripts/build_knowledge_toc.py の apply）と 1 字も違わないこと（2026-12-19〜）。手で並べ替え・足し・消した目次と、
+    印を壊した目次は止める。焼き直せない（台本・表が読めない）ときも止める（toc_problems）
   - ファイルの削除だけの差分も止める（「変更なし」で通さない）
   - HTML の骨格（title・description・canonical・h1 1つ・header.js・JSON-LD が壊れていない・内部リンク切れ無し）
   - EN は title 70字以内・description 155字以内（Bing の指摘）
@@ -800,6 +803,48 @@ def rollback_unverified(sha, path: str, before: str, after: str):
     return None
 
 
+# ナレッジの目次（2026-12-19 から）: <!-- scix-ktoc:begin -->〜:end と <head> の <!-- scix-ktoc-css:begin -->〜:end は、表
+# scripts/data/knowledge_toc.json から scripts/build_knowledge_toc.py が組む（週次・毎日・構成レビューのシェルは検査の前に
+# gen_knowledge_jsonld.py --write で組み直す）。表は scripts/ の中＝自動の回は触れない。だから検査では、変えたハブの目次が
+# 「いまの表からの焼き直し」と 1 字も違わないことを求める（手で並べ替え・足し・消した目次、印を壊した目次は止める）。
+TOC_BEGIN, TOC_END = "<!-- scix-ktoc:begin -->", "<!-- scix-ktoc:end -->"
+TOC_HUBS = {"knowledge.html": "ja", "en/knowledge.html": "en", "zh-knowledge.html": "zh"}
+_toc_mod = []
+
+
+def _toc_builder():
+    """検査しているリポジトリ（REPO）の scripts/build_knowledge_toc.py を読み込む（表・記事の頁も REPO の物を読む）。"""
+    if not _toc_mod:
+        import importlib.util  # noqa: PLC0415
+        spec = importlib.util.spec_from_file_location("scix_guard_ktoc", REPO / "scripts" / "build_knowledge_toc.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _toc_mod.append(mod)
+    return _toc_mod[0]
+
+
+def toc_problems(path: str, before: str, after: str) -> list:
+    """ハブ（TOC_HUBS）の目次の区画が、表からの焼き直しと同じか。前の版に目次の印が無く、後の版にも無い頁（前の形）は見ない。
+    印を消した・2 つにした・焼き直せない（台本が読めない・表が壊れている）も止める＝確かめられないまま公開しない。"""
+    lang = TOC_HUBS.get(path)
+    if not lang or (TOC_BEGIN not in before and TOC_BEGIN not in after):
+        return []
+    why = "目次の区画（<!-- scix-ktoc:begin -->〜:end）は scripts/build_knowledge_toc.py が表 scripts/data/knowledge_toc.json から組む"
+    if after.count(TOC_BEGIN) != 1 or after.count(TOC_END) != 1 or after.index(TOC_BEGIN) > after.index(TOC_END):
+        return [f"{path}: 目次の区画の印が壊れている（begin・end が 1 つずつ・この順で無い）。{why}"]
+    try:
+        toc = _toc_builder()
+        if toc.problems():
+            raise RuntimeError("表と頁が食い違う: " + "；".join(toc.problems())[:120])
+        rebuilt = toc.apply(lang, after)
+    except BaseException as ex:  # noqa: BLE001 — 台本の SystemExit も止める理由にする
+        return [f"{path}: 目次を焼き直して確かめられないので止める（{str(ex)[:120]}）"]
+    if rebuilt != after:
+        return [f"{path}: 目次の区画が表からの焼き直しと違う＝手で並べ替え・足し・消している。{why}。"
+                "中を変えたいときは変えずに、案を no_change_reason に書いて人に回す"]
+    return []
+
+
 COLUMN_PATH_RE = re.compile(r"^/(?:en/)?column-[a-z0-9-]+$|^/zh-column-[a-z0-9-]+$")
 _A_SPAN_RE = re.compile(r"<a\b[^>]*>.*?</a\s*>", re.S | re.I)
 
@@ -1258,6 +1303,7 @@ def main() -> int:
             # ヒーローの中身が同じでも CSS（.hero{display:none}）や JS で消せる。ハブ・トップの見た目の土台は人が変える
             problems.append(f"{path}: ハブ・トップの <style> と <script>（JSON-LD 以外）は自動では変えない"
                             "（節の見た目は既存の class と、節の開きタグの style 属性で）")
+        problems.extend(toc_problems(path, before, text))
         pg = Page(); pg.feed(text)
         pb = Page(); pb.feed(before)
         if pg.noindex() and not pb.noindex():

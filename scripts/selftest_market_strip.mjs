@@ -3,6 +3,7 @@
 //   node scripts/selftest_market_strip.mjs
 //   CHROME_BIN=/path/to/chrome node …                 # Chrome の場所を指す（無ければ試験は飛ばす）
 //   CARDS_JSON=<file> SHOTS=<dir> node …              # 手元で見た目を写すとき: 口の答えをその JSON で返し、頁の写しを <dir> に置く（倉には置かない）
+//   SHARDS=1 node …                                    # 組に分けず1つずつ（既定は4つの組を同時・見る中身と数は同じ）
 //   NEEDS_JSON=<file> …                                # 同じく、買主のリクエストの口の答え
 //   CARDS_EN_JSON=<file> …                             # 同じく、カードの口の英語（?lang=en）の答え
 // 見ること:
@@ -73,6 +74,26 @@ const server = http.createServer((req, res) => {
   }
   res.writeHead(404); res.end('not found');
 });
+// ---- 同じ確かめを SHARDS 個の組に分けて同時に流す（2026-12-19・1つずつ開くと約10分かかる）。頁ごとの確かめは互いに関係が無い＝分けても中身と数は同じ。
+//   SHARDS=1 node … で今までどおり1つずつ。SHARD=<番号>/<組の数> は子が使う。
+const [SHARD_I, SHARD_N] = (process.env.SHARD || '0/1').split('/').map(Number);
+const SHARDS = process.env.SHARD ? 1 : Math.max(1, Number(process.env.SHARDS || 4));
+if (SHARDS > 1) {
+  const runs = await Promise.all(Array.from({ length: SHARDS }, (_, i) => new Promise((res) => {
+    let out = ''; const c = spawn(process.execPath, [import.meta.filename], { env: { ...process.env, SHARD: `${i}/${SHARDS}` } });
+    c.stdout.on('data', (d) => { out += d; }); c.stderr.on('data', (d) => { out += d; }); c.on('close', (code) => res({ code, out }));
+  })));
+  let pass = 0, all = 0, bad = 0;
+  for (const [i, { code, out }] of runs.entries()) {
+    const m = out.match(/(\d+)\/(\d+) 通過\s*$/);
+    if (m) { pass += Number(m[1]); all += Number(m[2]); }
+    if (code !== 0 || !m) { bad++; console.log(`--- 組 ${i + 1}/${SHARDS}: rc ${code}${m ? '' : '（数が出ないまま止まった）'}`); console.log(out.trimEnd()); }
+  }
+  console.log(`${pass}/${all} 通過${bad ? `（落ちた組 ${bad}）` : ''}`);
+  process.exit(bad ? 1 : 0);
+}
+let turn = 0; const mine = () => (turn++ % SHARD_N) === SHARD_I;   // 頁1つ（か、分けられない組1つ）ごとに呼ぶ
+
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}`;
 
@@ -174,6 +195,7 @@ const NO = ['/', '/en', '/zh', '/contact', '/sell-form', '/column-' + wasOff[0],
   '/zh-company', '/zh-knowledge', '/zh-qa', '/zh-faq', '/zh-thanks', '/zh-contact', '/zh-market-data', zhCol[0], zhCol[zhCol.length - 1]]
   .filter((u) => u && (u.length < 4 || fs.existsSync(path.join(ROOT, u.slice(1).split('?')[0] + '.html')) || fs.existsSync(path.join(ROOT, u.slice(1).split('?')[0], 'index.html'))));
 for (const url of YES) {
+  if (!mine()) continue;
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
   ok(at + '帯が1つ・カード4枚・見出し・一覧へのリンク', s.n === 1 && s.cards === 4 && s.head === 'いま売りに出ている蓄電所' && s.more, JSON.stringify(s));
   ok(at + '本文の後・下の帯の前', s.afterH1 && s.beforeFooter, JSON.stringify(s));
@@ -191,7 +213,7 @@ for (const url of YES) {
   await p.close();
 }
 // ---- 1b. 売りたい方の頁: 買主のリクエストの帯 ----
-{
+if (mine()) {
   const p = await page(); await p.go(BASE + '/sourcing'); const s = await p.eval(STATE); const at = '[/sourcing] ';
   ok(at + '買主のリクエストの帯が1つ・札3枚・見出し・一覧へのリンク', s.n === 1 && s.kind === 'needs' && s.ncards === 3 && s.cards === 0 && s.head === 'いま買主が探している蓄電所' && s.moreNeeds, JSON.stringify(s));
   ok(at + '「売り方は2つ」の段のすぐ後', s.prev === 'ways' && s.next === 'what', `${s.prev} / ${s.next}`);
@@ -205,6 +227,7 @@ for (const url of YES) {
   await p.close();
 }
 for (const url of NO) {
+  if (!mine()) continue;
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE);
   ok(`[${url}] 帯を出さない・部品も読まない`, s.n === 0 && !s.loaded && s.slot === 0, JSON.stringify(s));
   if (url === '/column-land-value' || url === '/column-' + wasOn[0]) await p.shot('pc' + url.replace(/\//g, '_'));
@@ -218,6 +241,7 @@ const enGuides = fs.readdirSync(path.join(ROOT, 'en')).filter((f) => /^guide-[a-
 const YES_EN = ['/en/knowledge', '/en/research', '/en/research/data', ...fs.readdirSync(path.join(ROOT, 'en', 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1).map((d) => '/en/research/' + d),
   '/en/company', '/en/qa', '/en/faq', '/en/glossary', '/en/market-data', ...enGuides, '/en/market-entry-guide', '/en/primer', '/en/thanks'];
 for (const url of YES_EN) {
+  if (!mine()) continue;
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
   ok(at + '英語の帯が1つ・カード4枚・英語の見出し・英語の一覧へのリンク', s.n === 1 && s.kind === 'deals' && s.cards === 4 && s.head === 'Battery storage projects on sale now' && s.moreEn && s.moreText === 'See all projects →', JSON.stringify(s));
   ok(at + 'カードの口は ?lang=en だけを読む', JSON.stringify(p.asked) === JSON.stringify(['en']), JSON.stringify(p.asked));
@@ -240,7 +264,7 @@ for (const url of YES_EN) {
   await p.shot('pc' + url.replace(/\//g, '_'));
   await p.close();
 }
-{
+if (mine()) {
   const p = await page(); await p.go(BASE + '/en/knowledge');
   const got = await p.eval(`(${JSON.stringify(enCols)}).filter((x) => window.SCIX_STRIP_KIND_EN('/column-' + x) === 'deals')`);
   ok('英語のコラムには出さない（2026-12-02）', got.length === 0 && enColOn.length > 0, `${got.length}/${enColOn.length}/${enCols.length}`);
@@ -250,6 +274,7 @@ for (const url of YES_EN) {
 }
 // ---- 1d. 送信後の頁 ----
 for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals'], ['/thanks?intent=other', 'deals'], ['/thanks?intent=seller', 'needs']]) {
+  if (!mine()) continue;
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
   ok(at + (kind === 'needs' ? '買主のリクエストの帯（札3枚）' : '案件の帯（カード4枚）'), s.n === 1 && s.kind === kind && (kind === 'needs' ? s.ncards === 3 && s.head === 'いま買主が探している蓄電所' && s.moreNeeds : s.cards === 4 && s.head === 'いま売りに出ている蓄電所' && s.more), JSON.stringify(s));
   ok(at + '送信後の札の後・下の帯のすぐ前・価格の字が無い', /scix-footer/.test(s.next) && s.end && !s.price && s.placement === 'strip' && s.afterH1, `${s.prev} / ${s.next} / ${s.end}`);
@@ -257,7 +282,7 @@ for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals
   await p.shot('pc' + url.replace(/[\/?=]/g, '_'));
   await p.close();
 }
-{
+if (mine()) {
   // ファンドの申込の送信後（直前の頁が /fund）には出さない
   const p = await page(); await p.go(BASE + '/fund'); await p.go(BASE + '/thanks'); const s = await p.eval(STATE);
   ok('[/fund → /thanks] 帯を出さない・部品も読まない', s.n === 0 && !s.loaded && s.slot === 0, JSON.stringify(s));
@@ -269,6 +294,7 @@ for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals
   const latest = fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1)[0];
   for (const url of ['/research/' + latest, '/en/research/' + latest, '/research']) {
     for (const mobile of [false, true]) {
+      if (!mine()) continue;
       const p = await page(mobile ? { w: 375, h: 812, mobile: true } : {}); await p.go(BASE + url); const at = `[${url}${mobile ? ' 375px' : ''}] `;
       const m = await p.eval(`(async () => { window.scrollTo({ top: 0, behavior: 'instant' }); for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 90)); }
         const b = [...document.querySelectorAll('.mks')], w = b[0] && b[0].closest('.mks-wrap'), h2 = [...document.querySelectorAll('section.md h2')].filter((x) => !x.closest('.mks-wrap'));
@@ -283,13 +309,14 @@ for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals
 
 // ---- 1f. 毎朝の頁（日・英）: この帯は出さない（頁の中身の終わりに稼ぎの管区の帯＝/earn-road.js。くわしい中身は scripts/selftest_earn_road.mjs） ----
 for (const url of ['/research/flash', '/en/research/flash']) {
+  if (!mine()) continue;
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
   ok(at + '帯の部品は読まない・稼ぎの管区の帯の部品だけを読む', s.n === 0 && !s.loaded && (await p.eval(`!!document.querySelector('script[src="/earn-road.js"]')`)), JSON.stringify(s));
   await p.close();
 }
 
 // ---- 2. 日本語のコラム: 全部に出さない（2026-12-02・前は半分） ----
-{
+if (mine()) {
   const p = await page(); await p.go(BASE + '/knowledge');
   const got = await p.eval(`(${JSON.stringify(colSlugs)}).filter((s) => window.SCIX_STRIP_WANTED('/column-' + s))`);
   ok('日本語のコラムには、どれにも帯を出さない', got.length === 0 && colSlugs.length > 0, `${got.length}/${colSlugs.length}`);
@@ -298,6 +325,7 @@ for (const url of ['/research/flash', '/en/research/flash']) {
 
 // ---- 3. 口が読めない・0枚のとき ----
 for (const cards of ['fail', 'empty']) for (const url of ['/research/' + fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1)[0], '/company', '/market-data', '/sourcing', '/en/knowledge', '/en/company', '/en/market-data', '/thanks', '/thanks?intent=seller']) {
+  if (!mine()) continue;
   const p = await page({ cards }); await p.go(BASE + url); const s = await p.eval(STATE);
   ok(`[${url} 口が ${cards}] 何も出さない（枠も見出しも・仮の枠も残さない）`, s.loaded && s.n === 0 && s.slot === 0 && !(await p.eval(`!!document.querySelector('.mks-wrap, .mks-h, html[data-mks]')`)), JSON.stringify(s));
   await p.close();
@@ -308,6 +336,7 @@ for (const [url, mark] of [['/research', 'site-research'], ['/knowledge', 'knowl
   ['/company', 'site-company'], ['/market-data', 'site-market-data'], ['/en/market-data', 'site-market-data-en'], ['/sourcing', 'site-sourcing'], ['/for/major', 'site-for-major'], [guides[0], 'site-' + guides[0].slice(1)], ['/qa', 'site-qa'],
   ['/thanks', 'site-thanks'], ['/thanks?intent=seller', 'site-thanks'], ['/en/thanks', 'site-thanks-en'], ['/en/company', 'site-company-en'], ['/en/knowledge', 'knowledge-en'], ['/en/research', 'site-research-en'],
   [enGuides[0], 'site-' + enGuides[0].slice('/en/'.length) + '-en'], ['/en/market-entry-guide', 'site-market-entry-guide-en']]) {
+  if (!mine()) continue;
   const p = await page(); await p.go(BASE + url);
   const r = await p.eval(`(() => {
     window.__ev = []; window.gtag = function (a, b, c) { if (b === 'market_click') window.__ev.push(c); };
@@ -331,6 +360,7 @@ for (const [url, mark] of [['/research', 'site-research'], ['/knowledge', 'knowl
 // ---- 5. 携帯の幅 ----
 for (const url of ['/research', '/knowledge', '/company', '/market-data', '/en/market-data', '/sourcing', '/qa', '/for/major', guides[0], '/faq',
   '/thanks', '/thanks?intent=seller', '/en/thanks', '/en/company', '/en/knowledge', '/en/market-entry-guide', '/en/primer', '/en/qa']) {
+  if (!mine()) continue;
   const p = await page({ w: 375, h: 812, mobile: true }); await p.go(BASE + url); const s = await p.eval(STATE);
   ok(`[${url} 375px] 帯が出る・頁が横に広がらない`, s.n === 1 && (url === '/sourcing' || url === '/thanks?intent=seller' ? s.ncards === 3 : s.cards === 4) && s.scrollW <= s.W, JSON.stringify(s));
   await p.shot('sp' + url.replace(/[\/?=]/g, '_'));
@@ -354,6 +384,7 @@ for (const url of ['/research', '/knowledge', '/company', '/market-data', '/en/m
     const mark = 'col-' + slug + (lang === 'ja' ? '' : '-' + lang), d = DEST.get(slug);
     const want = 'https://dealroom.scix.co.jp' + (lang === 'ja' ? d : (d === '/' ? '/en' : '/en' + d));
     for (const mobile of [false, true]) {
+      if (!mine()) continue;
       const p = await page(mobile ? { w: 375, h: 812, mobile: true } : {}); await p.go(BASE + url); const at = `[${url}${mobile ? ' 375px' : ''}] `;
       const r = await p.eval(`(() => {
         const e = [...document.querySelectorAll('p.scix-entry')], end = e.find((x) => x.getAttribute('data-placement') === 'col-end');
@@ -468,10 +499,10 @@ for (const url of ['/research', '/knowledge', '/company', '/market-data', '/en/m
     ok(at + '頁が横に広がらない・箱の字がカードからはみ出さない', w.scrollW <= w.W && w.over === 0, JSON.stringify(w));
     await p.close();
   };
-  for (const [url, lang] of [['/', 'ja'], ['/en', 'en'], ['/zh', 'zh']]) for (const set of TOP) for (const mobile of [false, true]) await check(url, lang, '#top-cards', set, mobile);
-  for (const [url, lang] of [['/knowledge', 'jaS'], ['/en/knowledge', 'enS']]) for (const set of STRIP) await check(url, lang, '.mks', set, false);
-  for (const [url, lang] of [['/knowledge', 'jaS'], ['/en/knowledge', 'enS']]) await check(url, lang, '.mks', STRIP[0], true);
-  for (const k of Object.keys(seen)) ok(`運転・運転開始の箱: ${k} で全部の場合（${CASES.length}）を見た`, seen[k].size === CASES.length, `${seen[k].size}/${CASES.length}`);
+  const full = (k) => ok(`運転・運転開始の箱: ${k} で全部の場合（${CASES.length}）を見た`, seen[k].size === CASES.length, `${seen[k].size}/${CASES.length}`);
+  // 全部の場合を見たかは言葉ごとに数える＝1つの言葉は分けずに1つの組で見る
+  for (const [url, lang] of [['/', 'ja'], ['/en', 'en'], ['/zh', 'zh']]) { if (!mine()) continue; for (const set of TOP) for (const mobile of [false, true]) await check(url, lang, '#top-cards', set, mobile); full(lang); }
+  for (const [url, lang] of [['/knowledge', 'jaS'], ['/en/knowledge', 'enS']]) { if (!mine()) continue; for (const set of STRIP) await check(url, lang, '.mks', set, false); await check(url, lang, '.mks', STRIP[0], true); full(lang); }
 }
 
 try { ws.close(); } catch { /* 閉じ済み */ }
