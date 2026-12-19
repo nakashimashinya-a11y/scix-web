@@ -68,8 +68,9 @@
    - **リンクを置く側が 9 節「今週触らないページ」なら置かない**（別の置き場を探すか、翌週に回す）
 7. 人が足したコラムのハブ・新着・sitemap・JA 専用の登録漏れは直す `O16-46`
    - 見る所: ブリーフ 10 節で経過日数 7 以内のコラムと、旗「sitemap 未登録」「JA専用の登録漏れ」（機械が見つけた漏れ＝直す）
-   - 置き場: ハブ `knowledge.html`（EN/ZH があれば `en/knowledge.html`・`zh-knowledge.html`）のカード、新着（`python3 scripts/gen_knowledge_jsonld.py --write` が焼く）、`sitemap.xml` のエントリと hreflang、JA 専用なら `header.js` の `JA_ONLY_COLUMNS`
-   - class=hub。ハブ・トップは構成の変更だけが凍結に数えられ、カードの追加・件数や新着の焼き直しは 9 節で凍結中でも通る（CLAUDE.md の O16-38）。カードは既存のカードの markup を写す（同じ要素と class・中にリンクを入れない・行き先はコラム 1 本）。足すのはハブにカードの無いコラムだけ（既にカードのあるコラムに 2 枚目を足さない）で、触ったハブ・トップは files に書く（載せなければ焼き直しの差分しか通らない）。そのときも title・description・`<head>` は変えない。ハブ・トップへの title・description・段落・内部リンクなど、カードの追加以外は class=hub と書いても凍結を当てる（検査は足した行がカードの形だけかを確かめて止める）
+   - 置き場: `sitemap.xml` のエントリと hreflang、JA 専用なら `header.js` の `JA_ONLY_COLUMNS`。新着と件数は `python3 scripts/gen_knowledge_jsonld.py --write` が焼く
+   - **ハブの目次（`<!-- scix-ktoc:begin -->`〜`<!-- scix-ktoc:end -->` の中）は手で書かない**（2026-12-19 から、表 `scripts/data/knowledge_toc.json` と `scripts/build_knowledge_toc.py` が3言語を組む。中を書き換えても焼き直しで消える）。表は `scripts/` の中なので週次は触らない。`gen_knowledge_jsonld.py` の出力に「△ 目次: 目次の表に無い記事」が出たら、その記事を `no_change_reason` か `private_note` に書いて人に回す（ハブには足さない）
+   - 以下は前の形（札を並べたハブ）のときの決まり。目次の外にある札（トップの新着など）に当てる。class=hub。ハブ・トップは構成の変更だけが凍結に数えられ、カードの追加・件数や新着の焼き直しは 9 節で凍結中でも通る（CLAUDE.md の O16-38）。カードは既存のカードの markup を写す（同じ要素と class・中にリンクを入れない・行き先はコラム 1 本）。足すのはハブにカードの無いコラムだけ（既にカードのあるコラムに 2 枚目を足さない）で、触ったハブ・トップは files に書く（載せなければ焼き直しの差分しか通らない）。そのときも title・description・`<head>` は変えない。ハブ・トップへの title・description・段落・内部リンクなど、カードの追加以外は class=hub と書いても凍結を当てる（検査は足した行がカードの形だけかを確かめて止める）
 8. 表示があるのに受け皿が無い検索語は既存ページに節を足して受け、足りない主題だけ column_ideas に回す `O16-44`
 
 ## 触らないもの・壊さないもの

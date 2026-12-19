@@ -109,7 +109,8 @@ def _text(fragment: str) -> str:
 
 
 BLOCK_RE = re.compile(r'<div class="(?:cat-block|kn-group)[^"]*" id="((?:kn-)?cat-[a-z0-9-]+)"')
-CARD_RE = re.compile(r'<a\b[^>]*class="(?:ac|kn-card)(?:\s[^"]*)?"[^>]*>')
+# kt-m＝2026-12-19 からの目次（scripts/build_knowledge_toc.py）の本編の行。連載の各本（kt-s）は札に数えない＝前の形と同じ
+CARD_RE = re.compile(r'<a\b[^>]*class="(?:ac|kn-card|kt-m)(?:\s[^"]*)?"[^>]*>')
 TITLE_RE = re.compile(r'<(?:h2|div) class="(?:cat-title|kn-group-title)"[^>]*>(.*?)</(?:h2|div)>', re.S)
 
 
@@ -240,7 +241,7 @@ def is_structure_entry(e: dict) -> bool:
 # ブリーフの 28 日の数字はその変更より前のものが混ざる＝根拠として弱い、と Claude に知らせるため。
 _S_BLOCK_RE = re.compile(r"<!--S:([a-z]+)-->.*?<!--/S:\1-->", re.S)
 _LD_BLOCK_RE = re.compile(r"<script\b[^>]*application/ld\+json[^>]*>.*?</script>", re.S | re.I)
-_CARD_BLOCK_RE = re.compile(r'<a\b[^>]*class="(?:ac|kn-card)(?:\s[^"]*)?"[^>]*>.*?</a>', re.S)
+_CARD_BLOCK_RE = re.compile(r'<a\b[^>]*class="(?:ac|kn-card|kt-m|kt-s)(?:\s[^"]*)?"[^>]*>.*?</a>', re.S)
 
 
 def layout_signature(text: str):

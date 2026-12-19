@@ -431,6 +431,11 @@ KNOW_LABEL = {"ja": "このテーマの案内：", "en": "Guide to this topic: "
 
 
 def apply_knowledge(path: str, src: str, lang: str) -> str:
+    # 2026-12-19 から、ナレッジの目次は scripts/build_knowledge_toc.py が表 scripts/data/knowledge_toc.json から組む。
+    # テーマごとの案内の頁（下の KNOW_LINES の行き先）も、中国語の cat-* の錨も、その目次が持つので、ここでは足さない
+    # （前の形の区画は strip_blocks が外す）。前の形の頁（cat-block の札の並び）のときだけ、従来どおり足す。
+    if "<!-- scix-ktoc:begin -->" in src:
+        return src
     if lang == "zh":
         blk_tpl, list_anchor = '<div class="kn-group" id="kn-cat-{}">', '<div class="kn-list">'
     else:

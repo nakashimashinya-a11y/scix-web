@@ -1,0 +1,1900 @@
+{
+  "_": [
+    "ナレッジの目次（/knowledge・/en/knowledge・/zh-knowledge）の表。scripts/build_knowledge_toc.py がこの表から3言語の目次を組む。",
+    "記事や連載の本を足したら: themes のどれかの rows に1行（本編は main: true、連載の各本は of: 本編の slug）を足し、",
+    "t に日英中の短い題（目次に出す題・読み手の問いの形・28字くらいまで）を書いて、python3 scripts/gen_knowledge_jsonld.py --write を回す。",
+    "その言葉の頁が無い記事は、その言葉の目次に出ない（頁の有無は台本が見る）。短い題の無い言葉は頁の h1 で出し、gen_knowledge_jsonld.py が「△ 目次」で知らせる。表に無い記事も同じく知らせる（目次には出ない）。"
+  ],
+  "ui": {
+    "ja": {
+      "map_h": "蓄電所の一生で探す",
+      "map_sub": "1基の蓄電所が、土地さがしから売るまでに通る順です。絵を押すと、その段の記事へ。",
+      "start_h": "はじめての人は、この3本から",
+      "shelf_h": "テーマごとの記事",
+      "new_h": "新着",
+      "paths_h": "立場ごとの入口",
+      "doors_h": "ほかの入口",
+      "guide": "このテーマの案内：",
+      "more": "残り{n}本を見る",
+      "close": "閉じる",
+      "count": "{n}本",
+      "read": "読む →",
+      "none": "当たる記事がありません。別の言葉でお試しください（例: 償却、需給調整、用地、契約、保険）。",
+      "step": "{n}",
+      "map_aria": "蓄電所の一生の絵の目次",
+      "theme_nav": "テーマ"
+    },
+    "en": {
+      "map_h": "Find it by the life of a storage plant",
+      "map_sub": "The order one plant goes through, from finding land to selling. Tap a step to jump to its articles.",
+      "start_h": "New here? Start with these three",
+      "shelf_h": "Articles by topic",
+      "new_h": "Latest",
+      "paths_h": "Where to start, by role",
+      "doors_h": "Other ways in",
+      "guide": "Guide to this topic: ",
+      "more": "Show {n} more",
+      "close": "Close",
+      "count": "{n}",
+      "read": "Read →",
+      "none": "No matching articles. Try another word (e.g. depreciation, balancing, land, contract, insurance).",
+      "step": "{n}",
+      "map_aria": "Picture contents: the life of a storage plant",
+      "theme_nav": "Topics"
+    },
+    "zh": {
+      "map_h": "按储能电站的一生来找",
+      "map_sub": "一座储能电站从找土地到出售所经过的顺序。点击图中的阶段，即跳到该阶段的文章。",
+      "start_h": "第一次来，先读这3篇",
+      "shelf_h": "按主题分类的文章",
+      "new_h": "最新文章",
+      "paths_h": "按立场的入口",
+      "doors_h": "其他入口",
+      "guide": "本主题导读：",
+      "more": "展开其余{n}篇",
+      "close": "收起",
+      "count": "{n}篇",
+      "read": "阅读 →",
+      "none": "没有符合的文章。请换个词试试（例：折旧、辅助服务、用地、合同、保险）。",
+      "step": "{n}",
+      "map_aria": "储能电站一生的图解目录",
+      "theme_nav": "主题"
+    }
+  },
+  "stages": [
+    {
+      "key": "start",
+      "scene": "basics",
+      "name": {
+        "ja": "はじめに",
+        "en": "Start here",
+        "zh": "先读"
+      },
+      "themes": [
+        "basics"
+      ]
+    },
+    {
+      "key": "land",
+      "scene": "land",
+      "name": {
+        "ja": "土地をさがす",
+        "en": "Find land",
+        "zh": "找土地"
+      },
+      "themes": [
+        "land"
+      ]
+    },
+    {
+      "key": "grid",
+      "scene": "grid",
+      "name": {
+        "ja": "電線につなぐ",
+        "en": "Connect",
+        "zh": "接入电网"
+      },
+      "themes": [
+        "grid"
+      ]
+    },
+    {
+      "key": "build",
+      "scene": "build",
+      "name": {
+        "ja": "買う・建てる",
+        "en": "Buy & build",
+        "zh": "购买·建设"
+      },
+      "themes": [
+        "buy",
+        "build"
+      ]
+    },
+    {
+      "key": "run",
+      "scene": "earn",
+      "name": {
+        "ja": "動かして稼ぐ",
+        "en": "Run & earn",
+        "zh": "运营·赚钱"
+      },
+      "themes": [
+        "earn",
+        "balancing",
+        "ceiling",
+        "capacity",
+        "operate"
+      ]
+    },
+    {
+      "key": "tax",
+      "scene": "tax",
+      "name": {
+        "ja": "税とお金",
+        "en": "Tax & money",
+        "zh": "税金与资金"
+      },
+      "themes": [
+        "tax"
+      ]
+    },
+    {
+      "key": "sell",
+      "scene": "sell",
+      "name": {
+        "ja": "売る",
+        "en": "Sell",
+        "zh": "出售"
+      },
+      "themes": [
+        "sell"
+      ]
+    }
+  ],
+  "start": [
+    {
+      "slug": "somosomo",
+      "theme": "basics",
+      "t": {
+        "ja": "蓄電池の、そもそも",
+        "en": "Battery storage, from first principles",
+        "zh": "储能的根本"
+      },
+      "lead": {
+        "ja": "電気をためる箱が、なぜ今の日本に要るのか。18の素朴な疑問に短く答えます。",
+        "en": "Why Japan needs grid batteries now: 18 plain questions, short answers.",
+        "zh": "日本现在为什么需要储能：18个朴素的问题，简短作答。"
+      }
+    },
+    {
+      "slug": "bess-earnings",
+      "theme": "earn",
+      "t": {
+        "ja": "2MWの蓄電所は、いくら稼げるか",
+        "en": "How much does a 2MW plant earn?",
+        "zh": "2MW储能电站能赚多少"
+      },
+      "lead": {
+        "ja": "2MWの蓄電所1基の売上を、9つの管区ごとに公表データで計算しました。",
+        "en": "What one 2MW plant earns in each of Japan's nine areas, calculated from published data.",
+        "zh": "用公开数据，按9个分区计算一座2MW储能电站的销售额。"
+      }
+    },
+    {
+      "slug": "bess-tax-basics",
+      "theme": "tax",
+      "t": {
+        "ja": "蓄電所の税金のしくみ",
+        "en": "How taxes work for a storage plant",
+        "zh": "储能电站的税金原理"
+      },
+      "lead": {
+        "ja": "買う年・持つ20年・売る年に、どの税がいつかかるかを、1基の例で並べます。",
+        "en": "Which taxes apply in the year you buy, the 20 years you hold and the year you sell, using one plant.",
+        "zh": "以一座电站为例，列出买入之年、持有20年、卖出之年各要交哪些税。"
+      }
+    }
+  ],
+  "themes": [
+    {
+      "key": "basics",
+      "id": "cat-basics",
+      "scene": "basics",
+      "tag": {
+        "ja": "なぜ要るか",
+        "en": "The basics",
+        "zh": "为何需要"
+      },
+      "q": {
+        "ja": "そもそも、蓄電池はなぜ要るのか",
+        "en": "Why does Japan need grid batteries?",
+        "zh": "日本为什么需要储能"
+      },
+      "lead": {
+        "ja": "電気をためる箱が、いまの電気の仕組みで何の役に立つのか。",
+        "en": "What a big battery does for today's power system.",
+        "zh": "储能在今天的电力系统里起什么作用。"
+      },
+      "guides": [
+        {
+          "href": {
+            "ja": "/grid-storage"
+          },
+          "label": {
+            "ja": "系統用蓄電池とは"
+          }
+        },
+        {
+          "href": {
+            "en": "/en/primer",
+            "zh": "/zh-primer"
+          },
+          "label": {
+            "en": "Japan grid-scale storage: a primer",
+            "zh": "日本电网级储能入门"
+          }
+        },
+        {
+          "href": {
+            "en": "/en/guide-japan-bess-market",
+            "zh": "/zh-guide-japan-bess-market"
+          },
+          "label": {
+            "en": "Japan BESS market overview",
+            "zh": "日本电网侧储能市场概览"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "slug": "somosomo",
+          "main": true,
+          "num": "48",
+          "t": {
+            "ja": "なぜ日本に蓄電池が要るのか",
+            "en": "Why Japan needs grid batteries",
+            "zh": "日本为什么需要储能"
+          }
+        },
+        {
+          "slug": "somosomo-2",
+          "of": "somosomo",
+          "t": {
+            "ja": "昔は蓄電池がなくても回っていたよね",
+            "en": "The grid ran fine without batteries, didn't it?",
+            "zh": "过去没有储能，不也转得好好的吗"
+          }
+        },
+        {
+          "slug": "somosomo-3",
+          "of": "somosomo",
+          "t": {
+            "ja": "回る機械が減った系統で、何が消えるのか",
+            "en": "What disappears with fewer spinning machines?",
+            "zh": "旋转机械减少的电网，会失去什么"
+          }
+        },
+        {
+          "slug": "somosomo-4",
+          "of": "somosomo",
+          "t": {
+            "ja": "なぜ「10秒」なのか",
+            "en": "Why “ten seconds”?",
+            "zh": "为什么是“10秒”"
+          }
+        },
+        {
+          "slug": "somosomo-5",
+          "of": "somosomo",
+          "t": {
+            "ja": "再エネが増えるほど、調整する力が要るのか",
+            "en": "Do more renewables need more balancing?",
+            "zh": "可再生能源越多，越需要调整力吗"
+          }
+        },
+        {
+          "slug": "somosomo-6",
+          "of": "somosomo",
+          "t": {
+            "ja": "火力に調整させれば、足りるのでは",
+            "en": "Can't thermal plants do the balancing?",
+            "zh": "让火电去调节，不就够了吗"
+          }
+        },
+        {
+          "slug": "somosomo-7",
+          "of": "somosomo",
+          "t": {
+            "ja": "原発が増えたら、蓄電池はいらなくなる？",
+            "en": "If nuclear grows, are batteries still needed?",
+            "zh": "核电增加了，储能就不需要了吗"
+          }
+        },
+        {
+          "slug": "somosomo-8",
+          "of": "somosomo",
+          "t": {
+            "ja": "揚水を増やせば、足りるのでは",
+            "en": "Wouldn't more pumped hydro be enough?",
+            "zh": "多建抽水蓄能，不就够了吗"
+          }
+        },
+        {
+          "slug": "somosomo-9",
+          "of": "somosomo",
+          "t": {
+            "ja": "市場で買えなかった調整の力は、どこから来るか",
+            "en": "Where does unbought balancing power come from?",
+            "zh": "市场没买到的调整力从哪里来"
+          }
+        },
+        {
+          "slug": "somosomo-10",
+          "of": "somosomo",
+          "t": {
+            "ja": "データセンターが増えると、なぜ蓄電池なのか",
+            "en": "Why data centres point to batteries",
+            "zh": "数据中心增加，为什么需要储能"
+          }
+        },
+        {
+          "slug": "somosomo-11",
+          "of": "somosomo",
+          "t": {
+            "ja": "太陽光は、これからどうなる",
+            "en": "What happens to solar from here?",
+            "zh": "光伏今后会怎样"
+          }
+        },
+        {
+          "slug": "somosomo-12",
+          "of": "somosomo",
+          "t": {
+            "ja": "火力・原発・電気の使う量は、どうなる",
+            "en": "Thermal, nuclear and demand: what next?",
+            "zh": "火电、核电与用电量会怎样"
+          }
+        },
+        {
+          "slug": "somosomo-13",
+          "of": "somosomo",
+          "t": {
+            "ja": "蓄電池は、どれだけ増えるのか",
+            "en": "How many batteries are coming?",
+            "zh": "储能会增加多少"
+          }
+        },
+        {
+          "slug": "somosomo-14",
+          "of": "somosomo",
+          "t": {
+            "ja": "国は、蓄電池を増やしたいのか",
+            "en": "Does the government want more batteries?",
+            "zh": "国家想让储能增加吗"
+          }
+        },
+        {
+          "slug": "somosomo-15",
+          "of": "somosomo",
+          "t": {
+            "ja": "投資として、蓄電池は何に似ているか",
+            "en": "What is a battery like as an investment?",
+            "zh": "作为投资，储能像什么"
+          }
+        },
+        {
+          "slug": "somosomo-16",
+          "of": "somosomo",
+          "t": {
+            "ja": "稼ぎは細るって言うけど、本当？",
+            "en": "Will earnings really thin out?",
+            "zh": "都说收益会变薄，是真的吗"
+          }
+        },
+        {
+          "slug": "somosomo-17",
+          "of": "somosomo",
+          "t": {
+            "ja": "海外の真似をして、日本で稼げるか",
+            "en": "Can an overseas playbook work in Japan?",
+            "zh": "照搬海外做法，在日本能赚钱吗"
+          }
+        },
+        {
+          "slug": "somosomo-18",
+          "of": "somosomo",
+          "t": {
+            "ja": "蓄電池は、将来どれだけ要るのか",
+            "en": "How much storage will Japan need?",
+            "zh": "将来到底需要多少储能"
+          }
+        },
+        {
+          "slug": "somosomo-19",
+          "of": "somosomo",
+          "t": {
+            "ja": "蓄電池は、どこに置いても同じか",
+            "en": "Is a battery the same wherever it sits?",
+            "zh": "储能放在哪里都一样吗"
+          }
+        },
+        {
+          "slug": "somosomo-20",
+          "of": "somosomo",
+          "t": {
+            "ja": "いくらで買って、いくら戻るのか",
+            "en": "What do you pay, and what comes back?",
+            "zh": "花多少钱买，能回来多少"
+          }
+        },
+        {
+          "slug": "four-labels",
+          "main": true,
+          "num": "31",
+          "t": {
+            "ja": "決まり・税・土地を、1枚の地図で",
+            "en": "Rules, tax and siting on one map",
+            "zh": "监管、税务、选址的一张地图"
+          }
+        }
+      ]
+    },
+    {
+      "key": "land",
+      "id": "cat-land",
+      "scene": "land",
+      "tag": {
+        "ja": "土地",
+        "en": "Land",
+        "zh": "土地"
+      },
+      "q": {
+        "ja": "どこに建てられるか",
+        "en": "Where can you build one?",
+        "zh": "能建在哪里"
+      },
+      "lead": {
+        "ja": "土地の決まり、音、水害。建てる前に、土地で見ること。",
+        "en": "Land rules, noise and floods: what to check on the land first.",
+        "zh": "土地规定、噪声、水灾：建设前先看土地。"
+      },
+      "guides": [
+        {
+          "href": {
+            "ja": "/guide-siting-risk",
+            "en": "/en/guide-siting-risk",
+            "zh": "/zh-guide-siting-risk"
+          },
+          "label": {
+            "ja": "立地と運用のリスク",
+            "en": "Siting and operating risks",
+            "zh": "选址与运营风险"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "slug": "land-value",
+          "main": true,
+          "num": "32",
+          "t": {
+            "ja": "その土地は蓄電所に向くか（5つの見方）",
+            "en": "Does your land suit a storage plant?",
+            "zh": "您的土地适合建储能电站吗"
+          }
+        },
+        {
+          "slug": "land-zoning",
+          "main": true,
+          "num": "43",
+          "t": {
+            "ja": "市街化調整区域に建てられるか"
+          }
+        },
+        {
+          "slug": "noise",
+          "main": true,
+          "num": "10",
+          "t": {
+            "ja": "蓄電所の音と、夜の決まり",
+            "en": "Noise, and the night-time limits",
+            "zh": "储能电站的噪声与夜间标准"
+          }
+        },
+        {
+          "slug": "hazard-eal",
+          "main": true,
+          "num": "36",
+          "t": {
+            "ja": "水害の危なさを、お金で測る",
+            "en": "Measuring flood risk in money",
+            "zh": "用金额衡量水灾风险"
+          }
+        },
+        {
+          "slug": "land-buyback",
+          "main": true,
+          "num": "26",
+          "t": {
+            "ja": "蓄電池用地の買取の値段は、どう決まるか"
+          }
+        },
+        {
+          "slug": "land-lease",
+          "main": true,
+          "num": "42",
+          "t": {
+            "ja": "土地は売るか、貸すか"
+          }
+        }
+      ]
+    },
+    {
+      "key": "grid",
+      "id": "cat-grid",
+      "scene": "grid",
+      "tag": {
+        "ja": "電線につなぐ",
+        "en": "Grid connection",
+        "zh": "并网"
+      },
+      "q": {
+        "ja": "電線にどうつなぐか",
+        "en": "How do you connect to the grid?",
+        "zh": "怎样接入电网"
+      },
+      "lead": {
+        "ja": "電力会社への申し込みから、つながるまで。費用と時間が決まる所。",
+        "en": "From applying to the utility to getting connected: where cost and time are set.",
+        "zh": "从向电力公司申请到接入：费用和时间在这里决定。"
+      },
+      "guides": [],
+      "rows": [
+        {
+          "slug": "grid",
+          "main": true,
+          "num": "04",
+          "t": {
+            "ja": "つなぐ費用が、場所で10倍違う理由",
+            "en": "Why connection costs vary tenfold by site",
+            "zh": "并网费用为何因地点相差10倍"
+          }
+        },
+        {
+          "slug": "study-reply",
+          "main": true,
+          "num": "51",
+          "t": {
+            "ja": "電力会社の回答書で、最初に見る6か所"
+          }
+        },
+        {
+          "slug": "study-reply-2",
+          "of": "study-reply",
+          "t": {
+            "ja": "回答書の6か所の読み方"
+          }
+        },
+        {
+          "slug": "study-reply-3",
+          "of": "study-reply",
+          "t": {
+            "ja": "承諾で決まる物、まだ動く物"
+          }
+        },
+        {
+          "slug": "study-reply-4",
+          "of": "study-reply",
+          "t": {
+            "ja": "数字で見る回答書"
+          }
+        },
+        {
+          "slug": "grid-rules",
+          "main": true,
+          "num": "09",
+          "t": {
+            "ja": "2026年4月からの、申し込みの新しい決まり",
+            "en": "New application rules from April 2026",
+            "zh": "2026年4月起的申请新规则"
+          }
+        },
+        {
+          "slug": "nonfirm",
+          "main": true,
+          "num": "11",
+          "t": {
+            "ja": "混んだ電線につなぐときの決まり（ノンファーム）",
+            "en": "Non-firm connection and curtailment risk",
+            "zh": "非确定性并网与弃电风险"
+          }
+        },
+        {
+          "slug": "equipment",
+          "main": true,
+          "num": "06",
+          "t": {
+            "ja": "回答の後に、機器を替えるとき",
+            "en": "Changing equipment after the study reply",
+            "zh": "答复之后更换设备时"
+          }
+        },
+        {
+          "slug": "low-voltage",
+          "main": true,
+          "num": "44",
+          "t": {
+            "ja": "小さい蓄電所（低圧）も、簡単ではない",
+            "en": "Low voltage is not the easy route",
+            "zh": "低压储能站并不简单"
+          }
+        }
+      ]
+    },
+    {
+      "key": "buy",
+      "id": "cat-deal",
+      "scene": "buy",
+      "tag": {
+        "ja": "買い方と値段",
+        "en": "Buying",
+        "zh": "购买"
+      },
+      "q": {
+        "ja": "案件はいくらで、どう買うか",
+        "en": "What does a project cost, and how do you buy it?",
+        "zh": "项目多少钱、怎么买"
+      },
+      "lead": {
+        "ja": "値段の決まり方と、買う形。買う前に確かめること。",
+        "en": "How prices are set, the ways to buy, and what to check first.",
+        "zh": "价格怎样决定、有哪些买法、买前要核查什么。"
+      },
+      "guides": [
+        {
+          "href": {
+            "ja": "/guide-buy-sell",
+            "en": "/en/guide-buy-sell",
+            "zh": "/zh-guide-buy-sell"
+          },
+          "label": {
+            "ja": "案件の売買",
+            "en": "Buying and selling projects",
+            "zh": "项目买卖"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "slug": "project-price",
+          "main": true,
+          "num": "49",
+          "t": {
+            "ja": "蓄電所は、いくらで買えるか",
+            "en": "What does a storage plant cost to buy?",
+            "zh": "储能电站多少钱能买到"
+          }
+        },
+        {
+          "slug": "buyer-structures",
+          "main": true,
+          "num": "39",
+          "t": {
+            "ja": "買い方は4つ（権利・完成・実績・器）",
+            "en": "Four ways to buy: rights, completion, record, vehicle",
+            "zh": "四种买法：权利、完工、业绩、容器"
+          }
+        },
+        {
+          "slug": "buyer-check",
+          "main": true,
+          "num": "37",
+          "t": {
+            "ja": "買う前に確かめる、技術の点",
+            "en": "Technical checks before you buy",
+            "zh": "购买前的技术核查"
+          }
+        },
+        {
+          "slug": "foreign-investor",
+          "main": true,
+          "num": "24",
+          "t": {
+            "ja": "海外の会社が投資する前の関門",
+            "en": "Gates for foreign investors",
+            "zh": "外国资本投资前的关口"
+          }
+        }
+      ]
+    },
+    {
+      "key": "build",
+      "id": "cat-tech",
+      "scene": "build",
+      "tag": {
+        "ja": "建て方",
+        "en": "Building",
+        "zh": "建设"
+      },
+      "q": {
+        "ja": "何を、どの順で建てるか",
+        "en": "What gets built, and in what order?",
+        "zh": "建什么、按什么顺序建"
+      },
+      "lead": {
+        "ja": "工事の順番、建設費、契約、変圧器、機器の安全ラベル。",
+        "en": "The build steps, cost, contracts, transformers and the device security label.",
+        "zh": "施工顺序、建设成本、合同、变压器、设备安全标签。"
+      },
+      "guides": [],
+      "rows": [
+        {
+          "slug": "development",
+          "main": true,
+          "num": "13",
+          "t": {
+            "ja": "用地から、つながるまでの順番",
+            "en": "From site to grid connection: the steps",
+            "zh": "从选址到并网的顺序"
+          }
+        },
+        {
+          "slug": "construction-cost",
+          "main": true,
+          "num": "40",
+          "t": {
+            "ja": "建設費は、1kWhあたりいくらか",
+            "en": "Construction cost per kWh",
+            "zh": "每1kWh的建设成本"
+          }
+        },
+        {
+          "slug": "contract-flow",
+          "main": true,
+          "num": "21",
+          "t": {
+            "ja": "契約の流れと、よくある7つの失敗",
+            "en": "The contract flow and seven common failures",
+            "zh": "签约流程与7种常见失败"
+          }
+        },
+        {
+          "slug": "contracts",
+          "main": true,
+          "num": "19",
+          "t": {
+            "ja": "蓄電所が結ぶ、5つの電気の契約",
+            "en": "The five power contracts a plant signs",
+            "zh": "储能电站签订的5层电力合同"
+          }
+        },
+        {
+          "slug": "cubicle-transformer",
+          "main": true,
+          "num": "55",
+          "t": {
+            "ja": "電気は、電線から電池まで、どこを通るか",
+            "en": "Where power travels from grid to battery",
+            "zh": "电从电网到电池经过哪里"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-cubicle",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "キュービクルは、蓄電所の玄関とブレーカー",
+            "en": "The cubicle: front door and breaker",
+            "zh": "受电柜：玄关与断路器"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-transformer",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "変圧器の選び方で、20年の売上が変わる",
+            "en": "How the transformer choice changes 20 years",
+            "zh": "变压器的选法改变20年收益"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-siting",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "5トンの変圧器を、運んで置けるか",
+            "en": "Can a 5-ton transformer reach the site?",
+            "zh": "5吨变压器能运进、放下吗"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-law",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "変圧器まわりの法律と点検",
+            "en": "Laws and inspections around the transformer",
+            "zh": "变压器相关的法律与检查"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-supply",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "世界の変圧器不足と、日本での買い先",
+            "en": "The global transformer shortage",
+            "zh": "全球变压器短缺与日本的采购渠道"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-future",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "10年後のキュービクルと変圧器",
+            "en": "Cubicles and transformers in 10 years",
+            "zh": "10年后的受电柜与变压器"
+          }
+        },
+        {
+          "slug": "jcstar",
+          "main": true,
+          "num": "14",
+          "t": {
+            "ja": "JC-STARとは（機器の安全のラベル）",
+            "en": "What is JC-STAR? (device security label)",
+            "zh": "什么是JC-STAR（设备安全标签）"
+          }
+        },
+        {
+          "slug": "jcstar-2027",
+          "main": true,
+          "num": "52",
+          "t": {
+            "ja": "JC-STARのラベルを持つのは、だれか",
+            "en": "Who holds a JC-STAR label?",
+            "zh": "谁持有JC-STAR标签"
+          }
+        },
+        {
+          "slug": "jcstar-2027-list",
+          "of": "jcstar-2027",
+          "t": {
+            "ja": "★1を取った機器の一覧（189件）",
+            "en": "List of ★1 products (189)",
+            "zh": "已取得★1的产品清单（189件）"
+          }
+        },
+        {
+          "slug": "jcstar-2027-existing",
+          "of": "jcstar-2027",
+          "t": {
+            "ja": "いまある太陽光に足すときの★1",
+            "en": "Adding batteries to existing solar: ★1",
+            "zh": "在现有光伏上加装储能时的★1"
+          }
+        },
+        {
+          "slug": "jcstar-2027-nationality",
+          "of": "jcstar-2027",
+          "t": {
+            "ja": "国籍で線を引く欧米、ラベルの日本",
+            "en": "US/Europe draw lines by nationality, Japan by label",
+            "zh": "欧美按国籍划线，日本按标签划线"
+          }
+        }
+      ]
+    },
+    {
+      "key": "earn",
+      "id": "cat-market",
+      "scene": "earn",
+      "tag": {
+        "ja": "いくら稼ぐか",
+        "en": "Earnings",
+        "zh": "收益"
+      },
+      "q": {
+        "ja": "いくら稼げるか",
+        "en": "How much can it earn?",
+        "zh": "能赚多少"
+      },
+      "lead": {
+        "ja": "電気をためて売る3つの市場と、場所ごとの売上。",
+        "en": "The three markets a battery sells into, and revenue by area.",
+        "zh": "储能参与的三个市场，以及各分区的销售额。"
+      },
+      "guides": [
+        {
+          "href": {
+            "ja": "/guide-revenue-cost",
+            "en": "/en/guide-revenue-cost",
+            "zh": "/zh-guide-revenue-cost"
+          },
+          "label": {
+            "ja": "収益と費用",
+            "en": "Revenue and costs",
+            "zh": "收益与费用"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "slug": "bess-earnings",
+          "main": true,
+          "num": "56",
+          "t": {
+            "ja": "2MWの蓄電所は、どこで、いくら稼げるか",
+            "en": "Where and how much a 2MW plant earns",
+            "zh": "2MW储能电站在哪里、能赚多少"
+          }
+        },
+        {
+          "slug": "bess-earnings-areas",
+          "of": "bess-earnings",
+          "t": {
+            "ja": "あなたの蓄電所は、いくら稼ぐか",
+            "en": "How much will your plant earn?",
+            "zh": "你的储能电站能赚多少"
+          }
+        },
+        {
+          "slug": "bess-earnings-day",
+          "of": "bess-earnings",
+          "t": {
+            "ja": "蓄電所の1日（毎日の売上と天気）",
+            "en": "A day at the plant (revenue and weather)",
+            "zh": "储能电站的一天（销售额与天气）"
+          }
+        },
+        {
+          "slug": "bess-earnings-sources",
+          "of": "bess-earnings",
+          "t": {
+            "ja": "どの市場で稼ぐか",
+            "en": "Which markets does it earn in?",
+            "zh": "在哪些市场赚钱"
+          }
+        },
+        {
+          "slug": "bess-earnings-actuals",
+          "of": "bess-earnings",
+          "t": {
+            "ja": "予想の売上と、運用会社の実績",
+            "en": "Expected revenue vs aggregators' results",
+            "zh": "预期销售额与聚合商实绩"
+          }
+        },
+        {
+          "slug": "bess-earnings-build",
+          "of": "bess-earnings",
+          "t": {
+            "ja": "どこに建てるか",
+            "en": "Where to build?",
+            "zh": "在哪里建"
+          }
+        },
+        {
+          "slug": "bess-earnings-skill",
+          "of": "bess-earnings",
+          "t": {
+            "ja": "当社の計算のしくみ（数式）",
+            "en": "How we calculate (formulas)",
+            "zh": "本公司的计算方法（公式）"
+          }
+        },
+        {
+          "slug": "bess-earnings-markets",
+          "of": "bess-earnings",
+          "t": {
+            "ja": "稼ぐ3つの市場のしくみ",
+            "en": "How the three markets work",
+            "zh": "三个市场是怎样运作的"
+          }
+        },
+        {
+          "slug": "revenue",
+          "main": true,
+          "num": "02",
+          "t": {
+            "ja": "3つの市場で、重ねて稼ぐ",
+            "en": "Stacking three revenue sources",
+            "zh": "三大收益来源的叠加"
+          }
+        },
+        {
+          "slug": "regional-revenue",
+          "main": true,
+          "num": "35",
+          "t": {
+            "ja": "同じ2MWでも、場所で売上は変わる",
+            "en": "Same 2MW, different revenue by area",
+            "zh": "同样2MW，分区不同营收不同"
+          }
+        },
+        {
+          "slug": "biz",
+          "main": true,
+          "num": "05",
+          "t": {
+            "ja": "大きな蓄電所と2MWの、稼ぎ方の違い",
+            "en": "30MW+ vs 2MW: different business models",
+            "zh": "超过30MW与2MW的商业模式"
+          }
+        },
+        {
+          "slug": "long-term-contract",
+          "main": true,
+          "num": "30",
+          "t": {
+            "ja": "47MWを貸す契約（トーリング）の儲け",
+            "en": "Earnings of a 47MW plant under contract",
+            "zh": "47MW按合约能赚多少"
+          }
+        },
+        {
+          "slug": "merchant",
+          "main": true,
+          "num": "12",
+          "t": {
+            "ja": "市場だけで稼ぐ形は、成り立つか",
+            "en": "Can a plant live on market revenue alone?",
+            "zh": "只靠市场收入能成立吗"
+          }
+        }
+      ]
+    },
+    {
+      "key": "balancing",
+      "id": "cat-balancing",
+      "scene": "balancing",
+      "tag": {
+        "ja": "需給調整市場",
+        "en": "Balancing market",
+        "zh": "辅助服务市场"
+      },
+      "q": {
+        "ja": "需給調整市場は、どう動くか",
+        "en": "How does the balancing market work?",
+        "zh": "辅助服务市场怎样运作"
+      },
+      "lead": {
+        "ja": "蓄電池のいちばんの稼ぎ先。仕組みと、値段が動く理由。",
+        "en": "A battery's main income: how it works and why prices move.",
+        "zh": "储能最主要的收入来源：机制与价格变动的原因。"
+      },
+      "guides": [
+        {
+          "href": {
+            "ja": "/guide-balancing-market",
+            "en": "/en/guide-balancing-market",
+            "zh": "/zh-guide-balancing-market"
+          },
+          "label": {
+            "ja": "需給調整市場",
+            "en": "Balancing market",
+            "zh": "辅助服务市场"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "slug": "balancing-market",
+          "main": true,
+          "num": "15",
+          "t": {
+            "ja": "需給調整市場の、5つの商品",
+            "en": "The five products of the balancing market",
+            "zh": "辅助服务市场的五项商品"
+          }
+        },
+        {
+          "slug": "eprx",
+          "main": true,
+          "num": "25",
+          "t": {
+            "ja": "取引所（EPRX）と、蓄電池の参加のしかた",
+            "en": "EPRX and how batteries take part",
+            "zh": "EPRX与储能的参与方式"
+          }
+        },
+        {
+          "slug": "day-ahead",
+          "main": true,
+          "num": "29",
+          "t": {
+            "ja": "前日に取引する形で、何が変わったか",
+            "en": "What changed with day-ahead trading",
+            "zh": "改为日前交易后有何变化"
+          }
+        },
+        {
+          "slug": "area-data",
+          "main": true,
+          "num": "16",
+          "t": {
+            "ja": "管区ごとの値段と量（9管区×5商品）",
+            "en": "Prices and volumes by area (9 areas × 5 products)",
+            "zh": "各分区的价格与成交量"
+          }
+        },
+        {
+          "slug": "balancing-stats",
+          "main": true,
+          "num": "54",
+          "t": {
+            "ja": "値段は、なぜ動くのか（7つの要点）",
+            "en": "Why do prices move? Seven points",
+            "zh": "价格为什么会变动（7个要点）"
+          }
+        },
+        {
+          "slug": "balancing-stats-quantity",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "買う量と、蓄電池向けの枠",
+            "en": "Volume bought and the battery category",
+            "zh": "购买量与面向储能的类别"
+          }
+        },
+        {
+          "slug": "balancing-stats-bids",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "売り手の申し込みと、値段の上限",
+            "en": "Offers and the price cap",
+            "zh": "报价与价格上限"
+          }
+        },
+        {
+          "slug": "balancing-stats-daily",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "日々の動きと、市場レポートの読み方",
+            "en": "Daily moves and how to read our reports",
+            "zh": "每日走势与报告的读法"
+          }
+        },
+        {
+          "slug": "balancing-stats-abroad",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "海外の研究は、日本に当てはまるか",
+            "en": "Does overseas research fit Japan?",
+            "zh": "海外研究适用于日本吗"
+          }
+        },
+        {
+          "slug": "balancing-stats-connections",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "意外なつながり（原発・曇り・休日）",
+            "en": "Surprising links: nuclear, clouds, holidays",
+            "zh": "意想不到的关联（核电·阴天·假日）"
+          }
+        },
+        {
+          "slug": "balancing-stats-areas",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "管区で値段が違う理由",
+            "en": "Why prices differ by area",
+            "zh": "各分区价格不同的原因"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ceiling",
+      "id": "cat-ceiling",
+      "scene": "ceiling",
+      "tag": {
+        "ja": "値段の上限",
+        "en": "Price caps",
+        "zh": "价格上限"
+      },
+      "q": {
+        "ja": "値段の上限と、市場の混み具合",
+        "en": "Price caps, and how crowded the market is",
+        "zh": "价格上限与市场的拥挤程度"
+      },
+      "lead": {
+        "ja": "値段の天井は決まりで下がる。蓄電池が増えると、何が起きるか。",
+        "en": "Caps are lowered by rule. What happens as batteries pile in.",
+        "zh": "上限按规定下调。储能增多后会发生什么。"
+      },
+      "guides": [],
+      "rows": [
+        {
+          "slug": "price-cap",
+          "main": true,
+          "num": "41",
+          "t": {
+            "ja": "値段の上限が5円下がると、いくら減るか",
+            "en": "The cap drops ¥5: what is lost",
+            "zh": "上限下调5日元，减少多少"
+          }
+        },
+        {
+          "slug": "bidding-ceiling",
+          "main": true,
+          "num": "50",
+          "t": {
+            "ja": "もう1つの上限「一定額」を数える",
+            "en": "The second ceiling: the cost adder",
+            "zh": "另一层天花板：一定额"
+          }
+        },
+        {
+          "slug": "bidding-ceiling-law",
+          "of": "bidding-ceiling",
+          "t": {
+            "ja": "決まりの条文を読む",
+            "en": "Reading the guideline text",
+            "zh": "从条文读指南"
+          }
+        },
+        {
+          "slug": "bidding-ceiling-calc",
+          "of": "bidding-ceiling",
+          "t": {
+            "ja": "公表の数で、一定額を置く",
+            "en": "Setting the adder from published figures",
+            "zh": "用公开数值估算一定额"
+          }
+        },
+        {
+          "slug": "bidding-ceiling-market",
+          "of": "bidding-ceiling",
+          "t": {
+            "ja": "上限10円の後の値段",
+            "en": "Prices after the ¥10 cap",
+            "zh": "上限10日元之后的价格"
+          }
+        },
+        {
+          "slug": "bidding-ceiling-monitoring",
+          "of": "bidding-ceiling",
+          "t": {
+            "ja": "値段の見張りの、5年の歩み",
+            "en": "Five years of price monitoring",
+            "zh": "价格监视的5年历程"
+          }
+        },
+        {
+          "slug": "balancing-saturation",
+          "main": true,
+          "num": "47",
+          "t": {
+            "ja": "蓄電池は、増えすぎたのか",
+            "en": "Are batteries saturating the market?",
+            "zh": "储能饱和了吗"
+          }
+        },
+        {
+          "slug": "balancing-saturation-volume",
+          "of": "balancing-saturation",
+          "t": {
+            "ja": "必要量の見直しで、何が減ったか",
+            "en": "What the 1σ change cut",
+            "zh": "1σ化减掉了多少"
+          }
+        },
+        {
+          "slug": "balancing-saturation-supply",
+          "of": "balancing-saturation",
+          "t": {
+            "ja": "蓄電池は、いつ・どこに来るか",
+            "en": "When and where batteries arrive",
+            "zh": "储能何时来、来到何处"
+          }
+        },
+        {
+          "slug": "balancing-saturation-floor",
+          "of": "balancing-saturation",
+          "t": {
+            "ja": "値段の下は、どこで止まるか",
+            "en": "Where is the price floor?",
+            "zh": "价格的地板在哪里"
+          }
+        }
+      ]
+    },
+    {
+      "key": "capacity",
+      "id": "cat-capacity",
+      "scene": "capacity",
+      "tag": {
+        "ja": "20年の収入",
+        "en": "20-year income",
+        "zh": "20年收入"
+      },
+      "q": {
+        "ja": "20年の決まった収入はあるか",
+        "en": "Is there a fixed income for 20 years?",
+        "zh": "有没有20年的固定收入"
+      },
+      "lead": {
+        "ja": "容量市場と、長期脱炭素電源オークション（LDA）。",
+        "en": "The capacity market and the long-term decarbonisation auction (LDA).",
+        "zh": "容量市场与长期脱碳电源拍卖（LDA）。"
+      },
+      "guides": [
+        {
+          "href": {
+            "ja": "/guide-capacity-lda",
+            "en": "/en/guide-capacity-lda",
+            "zh": "/zh-guide-capacity-lda"
+          },
+          "label": {
+            "ja": "容量市場とLDA・長期契約",
+            "en": "Capacity market, LDA and long-term contracts",
+            "zh": "容量市场与LDA・长期合同"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "slug": "capacity-market",
+          "main": true,
+          "num": "28",
+          "t": {
+            "ja": "容量市場の値段の動きと、稼ぎ",
+            "en": "Capacity market prices and earnings",
+            "zh": "容量市场的价格与收益"
+          }
+        },
+        {
+          "slug": "lda",
+          "main": true,
+          "num": "01",
+          "t": {
+            "ja": "20年の決まった収入（LDA）のしくみ",
+            "en": "LDA: how the 20-year fixed income works",
+            "zh": "LDA：20年固定收入的机制"
+          }
+        },
+        {
+          "slug": "auction",
+          "main": true,
+          "num": "03",
+          "t": {
+            "ja": "容量市場とLDAの違い",
+            "en": "Capacity auction vs LDA",
+            "zh": "容量拍卖与LDA的区别"
+          }
+        }
+      ]
+    },
+    {
+      "key": "operate",
+      "id": "cat-operate",
+      "scene": "operate",
+      "tag": {
+        "ja": "運用と保守",
+        "en": "Operation",
+        "zh": "运营"
+      },
+      "q": {
+        "ja": "だれが動かし、だれが直すか",
+        "en": "Who runs it, and who fixes it?",
+        "zh": "谁来运营、谁来维修"
+      },
+      "lead": {
+        "ja": "運用をまかせる会社、止まったときの修理、保険。",
+        "en": "The aggregator you hire, repairs when it stops, and insurance.",
+        "zh": "委托的聚合商、停运时的维修、保险。"
+      },
+      "guides": [
+        {
+          "href": {
+            "ja": "/guide-siting-risk",
+            "en": "/en/guide-siting-risk",
+            "zh": "/zh-guide-siting-risk"
+          },
+          "label": {
+            "ja": "立地と運用のリスク",
+            "en": "Siting and operating risks",
+            "zh": "选址与运营风险"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "slug": "aggregators",
+          "main": true,
+          "num": "53",
+          "t": {
+            "ja": "運用会社は187社。どこが良いかは分かるか",
+            "en": "187 aggregators: can you tell which is best?",
+            "zh": "187家聚合商，哪家最好"
+          }
+        },
+        {
+          "slug": "aggregators-roster",
+          "of": "aggregators",
+          "t": {
+            "ja": "届け出に、腕の審査はない",
+            "en": "Filing has no skill test",
+            "zh": "备案不审查能力"
+          }
+        },
+        {
+          "slug": "aggregators-volume",
+          "of": "aggregators",
+          "t": {
+            "ja": "その「何MW」は、動いている分か",
+            "en": "Is that MW figure real?",
+            "zh": "那个“多少MW”是真的吗"
+          }
+        },
+        {
+          "slug": "aggregators-pricing",
+          "of": "aggregators",
+          "t": {
+            "ja": "上限が半分になり、腕の出番は減った",
+            "en": "The cap halved: less room to sell high",
+            "zh": "上限减半，“卖高价”空间变小"
+          }
+        },
+        {
+          "slug": "aggregators-overseas",
+          "of": "aggregators",
+          "t": {
+            "ja": "英国の運用会社の順位",
+            "en": "Britain's aggregator rankings",
+            "zh": "英国聚合商的排名"
+          }
+        },
+        {
+          "slug": "aggregators-switching",
+          "of": "aggregators",
+          "t": {
+            "ja": "運用会社の乗り換えの手順",
+            "en": "How to switch aggregators",
+            "zh": "更换聚合商的步骤"
+          }
+        },
+        {
+          "slug": "aggregator-fee",
+          "main": true,
+          "num": "17",
+          "t": {
+            "ja": "運用会社の手数料（グロスとネット）",
+            "en": "Aggregator fees: gross vs net",
+            "zh": "聚合商费用：毛额与净额"
+          }
+        },
+        {
+          "slug": "om",
+          "main": true,
+          "num": "23",
+          "t": {
+            "ja": "止まったとき、だれが直すか",
+            "en": "When it stops, who fixes it?",
+            "zh": "停运时谁来修"
+          }
+        },
+        {
+          "slug": "bess-insurance",
+          "main": true,
+          "num": "18",
+          "t": {
+            "ja": "動かしている間に入る、6つの保険",
+            "en": "Six insurances during operation",
+            "zh": "运营期间的6种保险"
+          }
+        }
+      ]
+    },
+    {
+      "key": "tax",
+      "id": "cat-rules",
+      "scene": "tax",
+      "tag": {
+        "ja": "税金とお金",
+        "en": "Tax and money",
+        "zh": "税金与资金"
+      },
+      "q": {
+        "ja": "税金とお金は、どうなるか",
+        "en": "How do tax and money work?",
+        "zh": "税金和资金怎么算"
+      },
+      "lead": {
+        "ja": "買う年・持つ20年・売る年の税金。補助金、現金と借入、20年のお金の流れ。",
+        "en": "Tax in the year you buy, the 20 years you hold and the year you sell. Subsidies, cash and loans.",
+        "zh": "买入、持有20年、卖出的税金；补贴、现金与贷款。"
+      },
+      "guides": [],
+      "rows": [
+        {
+          "slug": "bess-tax-basics",
+          "main": true,
+          "num": "57",
+          "t": {
+            "ja": "税金のしくみ（買う年・持つ20年・売る年）",
+            "en": "How taxes work: buy, hold 20 years, sell",
+            "zh": "税金原理：买入、持有20年、卖出"
+          }
+        },
+        {
+          "slug": "bess-tax-basics-timing",
+          "of": "bess-tax-basics",
+          "t": {
+            "ja": "即時償却は、払う時期が変わるだけ",
+            "en": "The immediate write-off moves when you pay",
+            "zh": "即时折旧只改变交税时间"
+          }
+        },
+        {
+          "slug": "bess-tax-basics-threshold",
+          "of": "bess-tax-basics",
+          "t": {
+            "ja": "5億円と15%の数え方",
+            "en": "Counting the ¥500m and the 15%",
+            "zh": "5亿日元与15%的算法"
+          }
+        },
+        {
+          "slug": "bess-tax-basics-entity",
+          "of": "bess-tax-basics",
+          "t": {
+            "ja": "どの会社で持つか",
+            "en": "Which company should own it?",
+            "zh": "由哪家公司持有"
+          }
+        },
+        {
+          "slug": "bess-tax-basics-holding",
+          "of": "bess-tax-basics",
+          "t": {
+            "ja": "持っている間の、2つの税",
+            "en": "Two taxes while you hold it",
+            "zh": "持有期间的两种税"
+          }
+        },
+        {
+          "slug": "bess-tax-basics-choice",
+          "of": "bess-tax-basics",
+          "t": {
+            "ja": "即時償却か、7%控除か",
+            "en": "Write-off or the 7% credit?",
+            "zh": "即时折旧还是7%抵免"
+          }
+        },
+        {
+          "slug": "bess-tax-basics-markets",
+          "of": "bess-tax-basics",
+          "t": {
+            "ja": "市場のお金と税（3つの市場のちがい）",
+            "en": "Market revenue and tax in three markets",
+            "zh": "市场收入与税：3个市场的差异"
+          }
+        },
+        {
+          "slug": "bess-tax-basics-subsidy",
+          "of": "bess-tax-basics",
+          "t": {
+            "ja": "補助金と税（引いて数えるか）",
+            "en": "Subsidies and tax: deduct first or not?",
+            "zh": "补贴与税：先扣除还是不扣除"
+          }
+        },
+        {
+          "slug": "tax",
+          "main": true,
+          "num": "22",
+          "t": {
+            "ja": "即時償却を通すための、5つの関門",
+            "en": "Five gates to the immediate write-off",
+            "zh": "即时折旧的五道关卡"
+          }
+        },
+        {
+          "slug": "investment-tax",
+          "main": true,
+          "num": "45",
+          "t": {
+            "ja": "即時償却の受付が始まった（最初の1頁）",
+            "en": "Immediate write-off: applications are open",
+            "zh": "即时折旧开始受理"
+          }
+        },
+        {
+          "slug": "investment-tax-law",
+          "of": "investment-tax",
+          "t": {
+            "ja": "条文で読む、対象になる根拠"
+          }
+        },
+        {
+          "slug": "investment-tax-practice",
+          "of": "investment-tax",
+          "t": {
+            "ja": "使うときの、11の実務の点"
+          }
+        },
+        {
+          "slug": "investment-tax-schedule",
+          "of": "investment-tax",
+          "t": {
+            "ja": "手続きの順番と、逆算の予定"
+          }
+        },
+        {
+          "slug": "subsidies",
+          "main": true,
+          "num": "20",
+          "t": {
+            "ja": "補助金は、使うべきか",
+            "en": "Should you use subsidies?",
+            "zh": "该不该用补贴"
+          }
+        },
+        {
+          "slug": "financing",
+          "main": true,
+          "num": "38",
+          "t": {
+            "ja": "蓄電所は、なぜ現金で買われるのか",
+            "en": "Why plants are bought with cash",
+            "zh": "储能电站为何以现金成交"
+          }
+        },
+        {
+          "slug": "cashflow",
+          "main": true,
+          "num": "07",
+          "t": {
+            "ja": "20年のお金の流れの見方",
+            "en": "Reading a 20-year cash flow",
+            "zh": "20年现金流的看法"
+          }
+        }
+      ]
+    },
+    {
+      "key": "sell",
+      "id": "cat-sell",
+      "scene": "sell",
+      "tag": {
+        "ja": "売り方",
+        "en": "Selling",
+        "zh": "出售"
+      },
+      "q": {
+        "ja": "売るときは、どうするか",
+        "en": "How do you sell?",
+        "zh": "怎么卖出"
+      },
+      "lead": {
+        "ja": "売る段階と書類、権利の譲り方、値段の決まり方。",
+        "en": "Stages and documents, transferring rights, and how prices are set.",
+        "zh": "出售的阶段与文件、权利转让、价格的决定方式。"
+      },
+      "guides": [
+        {
+          "href": {
+            "ja": "/guide-buy-sell",
+            "en": "/en/guide-buy-sell",
+            "zh": "/zh-guide-buy-sell"
+          },
+          "label": {
+            "ja": "案件の売買",
+            "en": "Buying and selling projects",
+            "zh": "项目买卖"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "slug": "trading",
+          "main": true,
+          "num": "46",
+          "t": {
+            "ja": "売り買いは、どう進むか（段階と書類）",
+            "en": "How a sale proceeds: stages and documents",
+            "zh": "买卖如何推进：阶段与文件"
+          }
+        },
+        {
+          "slug": "transfer",
+          "main": true,
+          "num": "34",
+          "t": {
+            "ja": "開発の権利を譲るときの手続き",
+            "en": "Transferring development rights",
+            "zh": "开发权转让的手续"
+          }
+        },
+        {
+          "slug": "options",
+          "main": true,
+          "num": "33",
+          "t": {
+            "ja": "回答を取ったが建てないときの、3つの道",
+            "en": "Have a study reply but won't build? Three options",
+            "zh": "取得答复但不建设时的3个选项"
+          }
+        },
+        {
+          "slug": "pricing",
+          "main": true,
+          "num": "08",
+          "t": {
+            "ja": "開発の権利の値段は、どう決まるか",
+            "en": "How development rights are priced",
+            "zh": "开发权的价格怎样决定"
+          }
+        }
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "for-buyers",
+      "name": {
+        "ja": "買う前に",
+        "en": "Before you buy",
+        "zh": "购买之前"
+      },
+      "themes": [
+        "buy",
+        "grid",
+        "earn"
+      ],
+      "links": [
+        {
+          "href": {
+            "ja": "/guide-reading-buyers",
+            "en": "/en/guide-reading-buyers"
+          },
+          "label": {
+            "ja": "読む順の案内",
+            "en": "Reading order"
+          }
+        },
+        {
+          "href": {
+            "ja": "/guide-reading-risk-check",
+            "en": "/en/guide-reading-risk-check"
+          },
+          "label": {
+            "ja": "買う前のリスクの確かめ",
+            "en": "Risk checks before buying"
+          }
+        }
+      ]
+    },
+    {
+      "id": "for-sellers",
+      "name": {
+        "ja": "売る前に",
+        "en": "Before you sell",
+        "zh": "出售之前"
+      },
+      "themes": [
+        "sell",
+        "grid",
+        "land"
+      ],
+      "links": [
+        {
+          "href": {
+            "ja": "/guide-reading-sellers"
+          },
+          "label": {
+            "ja": "読む順の案内"
+          }
+        },
+        {
+          "href": {
+            "ja": "/sourcing"
+          },
+          "label": {
+            "ja": "売るまでの流れ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "for-investors",
+      "name": {
+        "ja": "投資と税の前に",
+        "en": "Before you invest",
+        "zh": "投资之前"
+      },
+      "themes": [
+        "tax",
+        "earn",
+        "capacity"
+      ],
+      "links": [
+        {
+          "href": {
+            "ja": "/guide-reading-tax-rules"
+          },
+          "label": {
+            "ja": "読む順の案内"
+          }
+        },
+        {
+          "href": {
+            "ja": "/investors"
+          },
+          "label": {
+            "ja": "投資のかたち（1棟か、ファンドか）"
+          }
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "href": {
+        "ja": "/qa",
+        "en": "/en/qa",
+        "zh": "/zh-qa"
+      },
+      "label": {
+        "ja": "入門Q&A",
+        "en": "Q&A for beginners",
+        "zh": "入门问答"
+      }
+    },
+    {
+      "href": {
+        "ja": "/glossary",
+        "en": "/en/glossary",
+        "zh": "/zh-glossary"
+      },
+      "label": {
+        "ja": "用語集",
+        "en": "Glossary",
+        "zh": "术语表"
+      }
+    },
+    {
+      "href": {
+        "ja": "/research",
+        "en": "/en/research"
+      },
+      "label": {
+        "ja": "市場リサーチ",
+        "en": "Market research"
+      }
+    },
+    {
+      "href": {
+        "ja": "/guide-reading-basics",
+        "en": "/en/guide-reading-basics"
+      },
+      "label": {
+        "ja": "読む順の案内：はじめて",
+        "en": "Reading order: the basics"
+      }
+    },
+    {
+      "href": {
+        "ja": "/guide-reading-balancing",
+        "en": "/en/guide-reading-balancing"
+      },
+      "label": {
+        "ja": "読む順の案内：需給調整市場",
+        "en": "Reading order: the balancing market"
+      }
+    },
+    {
+      "href": {
+        "en": "/en/market-entry-guide"
+      },
+      "label": {
+        "en": "Japan BESS market entry guide"
+      }
+    }
+  ],
+  "itemlist_lead": {
+    "_": "目次の棚に無いが、記事の一覧（構造化データ ItemList）の頭に入れる頁（言葉ごと・題は頁の h1）",
+    "en": [
+      "/en/market-entry-guide"
+    ]
+  }
+}

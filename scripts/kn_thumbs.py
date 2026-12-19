@@ -5,10 +5,10 @@
     <venv の python（playwright あり）> scripts/kn_thumbs.py --force    # 全部作り直す
     <venv の python（playwright あり）> scripts/kn_thumbs.py --only column-noise
 
-- 記事の一覧は gen_knowledge_jsonld.hub_cards（ハブの札）から取る＝ハブに札を足せば絵の対象にもなる。
+- 記事の一覧は gen_knowledge_jsonld.hub_cards（目次の表 scripts/data/knowledge_toc.json の本編）から取る＝表に1行足せば絵の対象にもなる。
 - 絵は記事の最初の図（<figure> の中の図。無ければ本文のいちばん大きな図の svg）を、題・注・操作の部品を隠して撮り、
   白地の 16:10（960×600）に収めて img/kn/<ja|en|zh>/<記事の名前>.webp に置く。
-- 図の無い記事は絵を作らない（ハブは gen_knowledge_jsonld が、テーマの絵と「ひと目」の札で埋める）。
+- 図の無い記事は絵を作らない（目次の新着は絵なしで題だけ出す）。
 - 図の中身が変わった時だけ撮り直す（img/kn/manifest.json に図の HTML の印を持つ）。
 - 撮るのは手元の作業木（自分で起こす http.server）。本番の頁は読まない。
 2026-12-18 字だけの一覧を、記事の中身が絵で分かる形にした。
