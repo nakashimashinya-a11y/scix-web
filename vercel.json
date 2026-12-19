@@ -105,6 +105,21 @@
   ],
   "redirects": [
     {
+      "source": "/column-bess-tax-basics-markets",
+      "destination": "/column-bess-tax-basics-holding",
+      "permanent": true
+    },
+    {
+      "source": "/en/column-bess-tax-basics-markets",
+      "destination": "/en/column-bess-tax-basics-holding",
+      "permanent": true
+    },
+    {
+      "source": "/zh-column-bess-tax-basics-markets",
+      "destination": "/zh-column-bess-tax-basics-holding",
+      "permanent": true
+    },
+    {
       "source": "/column-bess-earnings-bid-price",
       "destination": "/column-bess-earnings-areas",
       "permanent": true
