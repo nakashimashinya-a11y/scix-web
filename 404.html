@@ -64,5 +64,31 @@
   </div>
   <p class="ja-note">系統用蓄電池の案件取得・売却・投資のご相談は、いつでもお問い合わせください。</p>
 </div>
+<script>
+/* 英語（/en…）・中国語（/zh…）の住所で開いた人には、その言葉で出す（2026-12-19） */
+(function () {
+  var p = location.pathname, en = /^\/en(\/|$)/.test(p), zh = /^\/zh(-|\/|$)/.test(p);
+  if (!en && !zh) return;
+  var t = en ? {
+    lang: 'en', title: 'Page not found (404) | ScienceX', h1: 'We could not find that page',
+    p: ['The address may have changed, or the page may have been removed.', 'Please continue from one of the links below.'],
+    links: [['/en', 'Back to home'], ['/en/knowledge', 'Knowledge (grid-scale batteries in Japan)'], ['https://dealroom.scix.co.jp/en', 'See projects for sale'], ['/en/contact', 'Contact us']],
+    note: 'Looking to buy, sell or invest in battery storage in Japan? Write to us any time.'
+  } : {
+    lang: 'zh-Hans', title: '找不到该页面（404）｜ScienceX', h1: '找不到您要访问的页面',
+    p: ['网址可能已更改，或页面已被删除。', '请从以下链接继续浏览。'],
+    links: [['/zh', '返回首页'], ['/zh-knowledge', '知识（日本电网侧储能）'], ['https://dealroom.scix.co.jp/en', '查看在售项目（英文）'], ['/zh-contact', '联系我们']],
+    note: '如需购买、出售或投资日本的储能项目，欢迎随时与我们联系。'
+  };
+  document.documentElement.lang = t.lang;
+  document.title = t.title;
+  document.querySelector('.wrap h1').textContent = t.h1;
+  var b = document.querySelector('.wrap p');
+  b.textContent = t.p[0]; b.appendChild(document.createElement('br')); b.appendChild(document.createTextNode(t.p[1]));
+  var a = document.querySelectorAll('.links a');
+  t.links.forEach(function (x, i) { if (a[i]) { a[i].href = x[0]; a[i].textContent = x[1]; } });
+  document.querySelector('.ja-note').textContent = t.note;
+})();
+</script>
 </body>
 </html>
