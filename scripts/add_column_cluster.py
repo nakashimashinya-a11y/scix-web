@@ -61,7 +61,7 @@ CLUSTERS = {
            "tax investment-tax investment-tax-law investment-tax-practice investment-tax-schedule subsidies "
            "bess-tax-basics bess-tax-basics-timing bess-tax-basics-threshold bess-tax-basics-entity bess-tax-basics-holding bess-tax-basics-choice bess-tax-basics-markets bess-tax-basics-subsidy"),
     "C7": ({"ja": "/column-jcstar", "en": "/en/column-jcstar", "zh": "/zh-column-jcstar"},
-           "jcstar jcstar-2027 jcstar-2027-list jcstar-2027-existing jcstar-2027-nationality"),
+           "jcstar jcstar-2027 jcstar-2027-list jcstar-2027-existing jcstar-2027-nationality jcstar-devices jcstar-auction"),
     "C8": ({"ja": "/guide-siting-risk", "en": "/en/guide-siting-risk", "zh": "/zh-guide-siting-risk"},
            "noise noise-distance noise-local hazard-eal land-zoning four-labels om bess-insurance "
            "cubicle-transformer cubicle-transformer-cubicle cubicle-transformer-transformer cubicle-transformer-siting "

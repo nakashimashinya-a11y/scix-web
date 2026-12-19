@@ -111,6 +111,91 @@
 <media:status>active</media:status>
 </item>
 <item>
+<title>JC-STARの対象機器 ― 蓄電所のどの機械に★1が要るか</title>
+<link>https://www.scix.co.jp/column-jcstar-devices</link>
+<guid>https://www.scix.co.jp/column-jcstar-devices</guid>
+<description><![CDATA[IP通信は、インターネットと同じ方式の通信です。国の改定案は、蓄電池と太陽光の設備の中で、IP通信ができる機械に★1を求めます。電力会社の電線の網（系統）につなぐ設備の話です。]]></description>
+<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="JC-STARの対象機器 ― 蓄電所のどの機械に★1が要るか" />
+<p>IP通信は、インターネットと同じ方式の通信です。国の改定案は、蓄電池と太陽光の設備の中で、IP通信ができる機械に★1を求めます。電力会社の電線の網（系統）につなぐ設備の話です。</p>
+<h2>1. 要るのは、ゲートウェイから内側の機械です</h2>
+<p>ゲートウェイは、設備の中の網と、外の網をつなぐ口です。改定案が★1を求めるのは、3つです。ゲートウェイそのもの、そこから設備側にある機械、ゲートウェイを通らず主な機械と話す機械です。</p>
+<p>資源エネルギー庁のよくある質問は、例として4つを挙げています。PCS は、電池の直流と、電線の交流を変える機械です。BMS は電池の温度や電圧の見張り役、EMS はいつ充電・放電するかを決める機械です。遠隔監視装置は、遠くから様子を見る機械です。</p>
+<p>電池のセルや箱は、IP通信をしません。そのため、★1の対象になりません。電池を海外のメーカーから買うこと自体は、この要件では止まりません。</p>
+<h2>2. ゲートウェイで囲っても、中の機械に要ります</h2>
+<p>★1のゲートウェイを関所に置けば、内側の PCS には★1が要らない。そう考える人がいました。よくある質問は、これを認めていません。</p>
+<p>IP通信の機能があれば、ネットに直接出ていなくても、★1が要ります（A6）。設定で論理的に切り離しても、同じです（A7）。機能があって使わないだけの機械も、要ります（A9）。機能が残っていると、設定しだいで外からつながるおそれが残るからです。</p>
+<figure><figcaption><span>図2</span>　「関所で囲えば中は要らない」は通りません</figcaption>
+
+<p>IP通信の機能がある PCS は、関所の内側でも★1が要ります。</p></figure>
+<h2>3. IP通信の機能がなければ、対象外です</h2>
+<p>RS485 は、昔からある、機械どうしをつなぐ線の決まりです。IP通信をしません。IP通信の機能を持たず、RS485 の口しかない機械は、★1なしで使えます（A9）。2027年4月の後も同じです。</p>
+<p>ただし、入札と補助金では、この機械も IP へ言葉を変える機械と組んだ形で★1を取ります（14-3）。</p>
+<p>中国の GoodWe は、PCS の通信を RS485 に限る形を発表しました（2026年8月・9月）。外への通信は、★1を取った EMS やデータロガーにまとめます。同社も、案件ごとに条件を確かめて出す、としています。電力会社が受け入れるかも、案件ごとに確かめます。</p>
+<p>ルーターの扱いは、資料で書き方が違います。よくある質問は、ルーターや監視カメラのように、設備の構成に直接入らない機械を対象外としています。ただ、発電を制御する機能があれば対象です。ゲートウェイを通らず、主な機械と直接話す時も対象です。改定案の本文がルーターを外すのは、家庭などの小さな設備（一般用電気工作物）だけです。蓄電所のルーターは、電力会社に確かめます。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>工事の会社に、通信の線の図を出してもらいます。どの機械が IP で話すかに印を付けてもらいます。</li><li>PCS のメーカーに、その型に IP通信の機能があるかを聞きます。あれば、★1の登録番号を聞きます。</li><li>RS485 だけの形を採るなら、電力会社に、受け入れるかを書面で確かめます。</li></ul>
+<p>系統の要件より先に★1を求める制度が、2つあります。14-3 で見ます。</p>
+
+<p><b>COLUMN 14</b>この連載は7本です。いま読んだのは2本目です。</p><a href="https://www.scix.co.jp/column-jcstar-auction"><span><span>次に読む　14-3 入札と補助</span><span>入札と補助金のJC-STAR</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-jcstar"><span><span>COLUMN 14 全体</span><span>JC-STAR（JCスター）とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-devices"><span><span>14-2 対象機器<span>いまの頁</span></span><span>JC-STARの対象機器</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-auction"><span><span>14-3 入札と補助</span><span>入札と補助金のJC-STAR</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027"><span><span>COLUMN 52 取得状況</span><span>JC-STARのラベルを持っているのは誰か</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-list"><span><span>COLUMN 52-2 一覧</span><span>JC-STAR取得製品一覧（蓄電池・PCS・BMS・EMS）197件</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-existing"><span><span>COLUMN 52-3 既設</span><span>いまある太陽光に蓄電池を足すとき、★1はどこまで要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-nationality"><span><span>COLUMN 52-4 海外</span><span>国籍で線を引く欧米、ラベルで線を引く日本</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>A6・A7・A9 は、資源エネルギー庁「よくあるご質問」の答えの番号。2026年7月23日に作られた PDF を、当社が11月15日に取って読んだ。12月19日は、この PDF が当社から開けなかった。</li><li>改定案の対象の範囲は、第2章第1節5（1）①アの文。</li><li>ルーターの「直接話す時も対象」は、A5 の※の文。入札と補助金の「言葉を変える機械と組む形」は、募集要綱の様式4 6②と、公募要領の文。</li></ul>
+<h2>出典</h2>
+<ul><li>「電力品質確保に係る系統連系技術要件ガイドライン」改定案 第2章第1節5（1）（資源エネルギー庁・2026年10月6日公示・e-Gov 案件番号620340012）<a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000322029">https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000322029</a></li><li>分散型電源のサイバーセキュリティ対策について よくあるご質問 A5〜A9（資源エネルギー庁・2026年7月）<a href="https://www.enecho.meti.go.jp/category/electricity_and_gas/other/cybersecurity/data/01.pdf">https://www.enecho.meti.go.jp/category/electricity_and_gas/other/cybersecurity/data/01.pdf</a></li><li>長期脱炭素電源オークション募集要綱（応札年度：2026年度）様式4（電力広域的運営推進機関・2026年9月2日）<a href="https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf">https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf</a></li><li>GoodWe Japan のお知らせ（PR TIMES・2026年8月10日・9月24日。当社が11月15日に読んだ）<a href="https://prtimes.jp/main/html/rd/p/000000019.000167163.html">https://prtimes.jp/main/html/rd/p/000000019.000167163.html</a> ／ <a href="https://prtimes.jp/main/html/rd/p/000000024.000167163.html">https://prtimes.jp/main/html/rd/p/000000024.000167163.html</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-jcstar-devices">https://www.scix.co.jp/column-jcstar-devices</a></p>]]></content:encoded>
+<category>JC-STAR,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>入札と補助金のJC-STAR ― 系統より先に★1を求める2つの制度</title>
+<link>https://www.scix.co.jp/column-jcstar-auction</link>
+<guid>https://www.scix.co.jp/column-jcstar-auction</guid>
+<description><![CDATA[電力会社の電線の網を、系統と呼びます。系統につなぐ時の★1の要件は、2027年4月1日に始まる予定です（COLUMN 14）。それより前に、国のお金が入る2つの制度が、もう★1を条件にしています。]]></description>
+<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="入札と補助金のJC-STAR ― 系統より先に★1を求める2つの制度" />
+<p>電力会社の電線の網を、系統と呼びます。系統につなぐ時の★1の要件は、2027年4月1日に始まる予定です（<a href="https://www.scix.co.jp/column-jcstar">COLUMN 14</a>）。それより前に、国のお金が入る2つの制度が、もう★1を条件にしています。</p>
+<h2>1. 長期脱炭素電源オークションは、登録の時に出します</h2>
+<p>長期脱炭素電源オークションは、新しい電源に、20年の決まった収入を約束する国の入札です。電力広域的運営推進機関（広域機関）が開きます。</p>
+<p>2026年度の募集要綱（2026年9月2日）は、蓄電池の制御の機械に★1を求めます。電池の見張り役の BMS、電気の形を変える PCS、充電と放電を決める EMS などです。外と直接話さない機械でも、設備全体に響くおそれがあれば入ります。</p>
+<p>出す物は3つです。1つめは、★1の適合ラベルです。2つめは、機械と★1の対応と、守りの形を示す構成図です。3つめは、対象にならない機械の説明です。</p>
+<p>IP通信のない機械は、IP に言葉を変える機械を組み入れた形で、★1を取ります。クラウドの上で動く機械は、対象にならない根拠と、同じ守りの説明を出します。</p>
+<p>この書類は、電源の情報を登録する時に出しました（2026年10月19日〜23日）。入札の札を出す応札は、2027年1月19日〜26日です。</p>
+<h2>2. 国の補助金も、設備の条件に★1を入れました</h2>
+<p>環境共創イニシアチブ（SII）が受け持つ、系統用蓄電システム等導入支援事業（令和7年度補正）です。公募は2026年9月4日〜11月4日で、もう締め切りました。交付の決定は、2027年1月上旬以降の予定です。</p>
+<p>公募要領は、補助の対象になる設備の条件として、BMS・PCS・EMS などに★1を求めています。外と直接話さない機械でも、設備全体に響くおそれがあれば入ります。IP通信のない機械の扱いも、オークションと同じです。</p>
+<figure><figcaption><span>図2</span>　★2の宿題</figcaption>
+
+<p>★1の対象にならない機械は、★2ができて対象になったら、★2を取ります。</p></figure>
+<h2>3. ★2の宿題が残ります</h2>
+<p>2つの制度には、同じ宿題があります。★1の対象にならない機械を使う時の決まりです。</p>
+<p>将来、★2の基準ができ、その機械が対象になったとします。その時は、電気を出し始めるまでに★2を取ります。出し始めた後なら、すぐに取ります。オークションは、そのために機械を替えて費用が出ても、約束の単価は変えないと書いています。</p>
+<p>★2の受付は、IPAが「2026年以降の開始を計画」としたまま、12月19日の時点で始まっていません。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>オークションに出した会社は、登録した構成図と、いま買う機械の型番が同じかを見ます。</li><li>★1の対象にならない機械があれば、その一覧を工事の会社と作ります。★2ができた時に替える費用を、見ておきます。</li><li>補助金を申請した会社は、交付の決定の知らせと、そこに付く条件を見ます。</li></ul>
+<p>ラベルを持っている会社は、どこの国の会社でしょうか。52 で数えます。</p>
+
+<p><b>COLUMN 14</b>この連載は7本です。いま読んだのは3本目です。</p><a href="https://www.scix.co.jp/column-jcstar-2027"><span><span>次に読む　COLUMN 52 取得状況</span><span>JC-STARのラベルを持っているのは誰か</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-jcstar"><span><span>COLUMN 14 全体</span><span>JC-STAR（JCスター）とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-devices"><span><span>14-2 対象機器</span><span>JC-STARの対象機器</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-auction"><span><span>14-3 入札と補助<span>いまの頁</span></span><span>入札と補助金のJC-STAR</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027"><span><span>COLUMN 52 取得状況</span><span>JC-STARのラベルを持っているのは誰か</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-list"><span><span>COLUMN 52-2 一覧</span><span>JC-STAR取得製品一覧（蓄電池・PCS・BMS・EMS）197件</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-existing"><span><span>COLUMN 52-3 既設</span><span>いまある太陽光に蓄電池を足すとき、★1はどこまで要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-nationality"><span><span>COLUMN 52-4 海外</span><span>国籍で線を引く欧米、ラベルで線を引く日本</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>期日は、募集要綱（応札年度2026年度）の「募集スケジュール」と、SII の公募の頁の文。どちらも、変わる時は各機関が知らせる。</li><li>「出す物は3つ」は、募集要綱の様式4「6．セキュリティ対策」の①〜③。IP通信のない機械は、様式4 6②と、公募要領の「IPとのプロトコル変換を行う機器を組み入れた構成等」の文。</li><li>補助金の★2の宿題は、2026年11月15日に当社が公募要領で読んだ文。オークションは、2026年度の募集要綱の様式4の※2と、本文の※4。</li></ul>
+<h2>出典</h2>
+<ul><li>長期脱炭素電源オークション募集要綱（応札年度：2026年度）（電力広域的運営推進機関・2026年9月2日）<a href="https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf">https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf</a></li><li>令和7年度補正 系統用蓄電システム等導入支援事業 公募情報・公募要領（一般社団法人 環境共創イニシアチブ・2026年9月）<a href="https://sii.or.jp/chikudenchi07r/public.html">https://sii.or.jp/chikudenchi07r/public.html</a> ／ <a href="https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf">https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf</a></li><li>★１と★２の新規申請手続き（IPA・2026年12月19日閲覧）<a href="https://www.ipa.go.jp/security/jc-star/shinsei/shinki-1-2/index.html">https://www.ipa.go.jp/security/jc-star/shinsei/shinki-1-2/index.html</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-jcstar-auction">https://www.scix.co.jp/column-jcstar-auction</a></p>]]></content:encoded>
+<category>JC-STAR,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
 <title>即時償却のしくみ ― 減るのでなく、払う時期が変わる</title>
 <link>https://www.scix.co.jp/column-bess-tax-basics-timing</link>
 <guid>https://www.scix.co.jp/column-bess-tax-basics-timing</guid>
@@ -776,52 +861,6 @@
 
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bess-earnings-areas">https://www.scix.co.jp/column-bess-earnings-areas</a></p>]]></content:encoded>
-<category>蓄電所の稼ぎ,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>平均的な予想売上金額とアグリゲーター実績値</title>
-<link>https://www.scix.co.jp/column-bess-earnings-actuals</link>
-<guid>https://www.scix.co.jp/column-bess-earnings-actuals</guid>
-<description><![CDATA[当社の平均的な予想売上金額に、動いている4つの蓄電所のアグリゲーター実績値を並べて確かめました。止まらずに動いた月は、よく合っています。]]></description>
-<pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="平均的な予想売上金額とアグリゲーター実績値" />
-<p>青い棒（一次＋卸）と緑の棒（全部の市場）は、同じ管区・同じ月の当社の平均的な予想売上金額（当社の計算）です。赤い棒は、動いている蓄電所のアグリゲーターの毎月の報告の売上を 2MW に直した実績値で、当社の計算がどれだけ合っているかを確かめるために並べました。どの棒にも容量市場は入っていません。</p>
-<p>東北の7〜9月と中部の6月は、青と緑がほぼ同じ高さです。全部の市場に出せる計算でも、一次の値段が高く、ほとんどの30分で一次を選んだためです（緑が少し低い月があるのは、前の日の値段で決めるので、複合商品に替えた日にその日の一次より安くなる分があるためです）。10月からは一次の値段が下がり、ほかの市場に替えた分だけ緑が上に離れます（東京E の11月）。</p>
-<p>止まらずに動いた月は、実績値が当社の計算によく合っています。東北A の7〜9月と中部C の6月は青（一次＋卸）の8〜9割、九州D の9月と東京E の11月は青とほぼ同じ高さです。止まった日がある月（九州D の8月）は、その分低くなります。</p>
-<p>あなたの蓄電所の月の売上は、56-1 の図2 で、同じ管区の当社の計算と見比べられます。</p>
-<h2>数字の扱い</h2>
-<ul><li>数は、出力2MW・容量8MWh（4時間分）の蓄電所1基の1か月の額で、税抜・当社の計算です。</li><li>「売上」は全部の市場の稼ぎと容量市場で落札した場合の額の合計（料金を引く前）、「手元に残る額」は売上から送電の料金・再エネ賦課金・取引所の手数料・止まる日の分を引いた額です。引いた物と入っていない物は 56-6 にまとめました。</li><li>2026年12月16日に、計算を直しました。それまでは、卸電力市場で電気を売り切った後の電池の残りを見ずに、待機を売れる形で数えていました。電池にいつも30分ぶんの電気を残す形に替え、2025年4月からの20か月を全部数え直しました。どの月・どの管区でも、売上の変わりは月28万円以内、手元に残る額の変わりは月32万円以内です。</li></ul>
-<h2>出典</h2>
-<ul><li>電力需給調整力取引所（EPRX）「取引結果」（速報値）2025年4月〜2026年11月</li><li>日本卸電力取引所（JEPX）「スポット市場 取引結果」2025年4月〜2026年11月</li><li>電力広域的運営推進機関「容量市場 追加オークション（対象実需給年度：2027年度）約定結果」2026年8月6日</li><li>各送配電会社「託送供給等約款」料金表（2026年11月1日改定）</li><li>資源エネルギー庁「再生可能エネルギー発電促進賦課金単価」2026年度</li><li>電力・ガス取引監視等委員会「需給調整市場ガイドライン」</li><li>電力・ガス取引監視等委員会 制度設計・監視専門会合 第23回（2026年8月28日）資料3・第24回（2026年9月29日）資料4・第25回（2026年10月30日）資料4・第26回（2026年11月30日）資料5・資料6（資料4〜6の中の、資源エネルギー庁 分散型エネルギー推進戦略ワーキンググループと電力広域的運営推進機関の資料の引用を含む）</li><li>電力需給調整力取引所「上限価格」「取引規程」「商品要件」、電力広域的運営推進機関「需給調整市場検討小委員会」資料</li><li>気象庁「過去の気象データ」（札幌・仙台・東京・名古屋・富山・大阪・広島・高松・福岡の日ごとの値。図3 は2025年4月から毎日）</li><li>各一般送配電事業者「エリア需給実績」（太陽光の発電量。図3 は2025年4月から毎日）</li><li>電力需給調整力取引所（EPRX）「三次調整力②の使用率等」2025年4月〜2026年10月</li><li>三菱総合研究所「系統用蓄電システムの需給調整市場における収益性分析」（経済産業省 2024年度第4回 定置用蓄電システム普及拡大検討会 資料3-1、2024年11月11日）</li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bess-earnings-actuals">https://www.scix.co.jp/column-bess-earnings-actuals</a></p>]]></content:encoded>
-<category>蓄電所の稼ぎ,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>2MW の蓄電所は、どこで、いくら稼げるか — 2025年4月〜2026年11月の公表データで、9つの管区の売上を当社が計算しました</title>
-<link>https://www.scix.co.jp/column-bess-earnings</link>
-<guid>https://www.scix.co.jp/column-bess-earnings</guid>
-<description><![CDATA[2MW の蓄電所の売上は、管区で月588万〜1,673万円（2026年11月）。いちばん大きい北海道（月1,673万円）と、いちばん小さい東京（月588万円）では、約3倍ちがいます。]]></description>
-<pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="2MW の蓄電所は、どこで、いくら稼げるか — 2025年4月〜2026年11月の公表データで、9つの管区の売上を当社が計算しました" />
-<p>◀ ▶ で月が替わります。</p>
-<p>いちばん大きい北海道（月1,673万円）と、いちばん小さい東京（月588万円）では、約3倍ちがいます。管区ごとに、市場の値段と、送配電会社が買う量がちがうためと見られます。</p>
-<h2>数字の扱い</h2>
-<ul><li>数は、出力2MW・容量8MWh（4時間分）の蓄電所1基の1か月の額で、税抜・当社の計算です。</li><li>「売上」は全部の市場の稼ぎと容量市場で落札した場合の額の合計（料金を引く前）、「手元に残る額」は売上から送電の料金・再エネ賦課金・取引所の手数料・止まる日の分を引いた額です。引いた物と入っていない物は 56-6 にまとめました。</li><li>2026年12月16日に、計算を直しました。それまでは、卸電力市場で電気を売り切った後の電池の残りを見ずに、待機を売れる形で数えていました。電池にいつも30分ぶんの電気を残す形に替え、2025年4月からの20か月を全部数え直しました。どの月・どの管区でも、売上の変わりは月28万円以内、手元に残る額の変わりは月32万円以内です。</li></ul>
-<h2>出典</h2>
-<ul><li>電力需給調整力取引所（EPRX）「取引結果」（速報値）2025年4月〜2026年11月</li><li>日本卸電力取引所（JEPX）「スポット市場 取引結果」2025年4月〜2026年11月</li><li>電力広域的運営推進機関「容量市場 追加オークション（対象実需給年度：2027年度）約定結果」2026年8月6日</li><li>各送配電会社「託送供給等約款」料金表（2026年11月1日改定）</li><li>資源エネルギー庁「再生可能エネルギー発電促進賦課金単価」2026年度</li><li>電力・ガス取引監視等委員会「需給調整市場ガイドライン」</li><li>電力・ガス取引監視等委員会 制度設計・監視専門会合 第23回（2026年8月28日）資料3・第24回（2026年9月29日）資料4・第25回（2026年10月30日）資料4・第26回（2026年11月30日）資料5・資料6（資料4〜6の中の、資源エネルギー庁 分散型エネルギー推進戦略ワーキンググループと電力広域的運営推進機関の資料の引用を含む）</li><li>電力需給調整力取引所「上限価格」「取引規程」「商品要件」、電力広域的運営推進機関「需給調整市場検討小委員会」資料</li><li>気象庁「過去の気象データ」（札幌・仙台・東京・名古屋・富山・大阪・広島・高松・福岡の日ごとの値。図3 は2025年4月から毎日）</li><li>各一般送配電事業者「エリア需給実績」（太陽光の発電量。図3 は2025年4月から毎日）</li><li>電力需給調整力取引所（EPRX）「三次調整力②の使用率等」2025年4月〜2026年10月</li><li>三菱総合研究所「系統用蓄電システムの需給調整市場における収益性分析」（経済産業省 2024年度第4回 定置用蓄電システム普及拡大検討会 資料3-1、2024年11月11日）</li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bess-earnings">https://www.scix.co.jp/column-bess-earnings</a></p>]]></content:encoded>
 <category>蓄電所の稼ぎ,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>

@@ -856,9 +856,27 @@
           "main": true,
           "num": "14",
           "t": {
-            "ja": "JC-STARとは（機器の安全のラベル）",
-            "en": "What is JC-STAR? (device security label)",
-            "zh": "什么是JC-STAR（设备安全标签）"
+            "ja": "JC-STARとは（★1はいつから要るか）",
+            "en": "What is JC-STAR? (when ★1 is required)",
+            "zh": "什么是JC-STAR（★1从何时起需要）"
+          }
+        },
+        {
+          "slug": "jcstar-devices",
+          "of": "jcstar",
+          "t": {
+            "ja": "★1が要る機械（対象機器）",
+            "en": "Which devices need ★1",
+            "zh": "哪些设备需要★1"
+          }
+        },
+        {
+          "slug": "jcstar-auction",
+          "of": "jcstar",
+          "t": {
+            "ja": "入札と補助金で先に要る★1",
+            "en": "★1 in auctions and subsidies",
+            "zh": "拍卖与补贴中先要求的★1"
           }
         },
         {
@@ -875,9 +893,9 @@
           "slug": "jcstar-2027-list",
           "of": "jcstar-2027",
           "t": {
-            "ja": "★1を取った機器の一覧（189件）",
-            "en": "List of ★1 products (189)",
-            "zh": "已取得★1的产品清单（189件）"
+            "ja": "★1を取った機器の一覧（197件）",
+            "en": "List of ★1 products (197)",
+            "zh": "已取得★1的产品清单（197件）"
           }
         },
         {

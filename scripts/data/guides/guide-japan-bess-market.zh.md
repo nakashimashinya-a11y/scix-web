@@ -7,7 +7,7 @@ h1_sub: 收益、并网、购买方式、市场数据与在售项目
 description: 一页读懂日本电网侧储能（BESS）市场：三个收益市场、并网手续的顺序、项目的取得方式、外汇法的问题、每月的数据与在售项目的入口。
 columns: zh-column-revenue, zh-column-balancing-market, zh-column-eprx, zh-column-capacity-market, zh-column-lda, zh-column-merchant, zh-column-development, zh-column-grid, zh-column-grid-rules, zh-column-nonfirm, zh-column-buyer-structures, zh-column-transfer, zh-column-buyer-check, zh-column-foreign-investor, zh-column-jcstar
 published: 2026-11-23
-modified: 2026-11-23
+modified: 2026-12-19
 ---
 
 ## @lead
@@ -61,7 +61,7 @@ more: 完整指南：[](/zh-guide-revenue-cost)
 
 ### 设备 — JC-STAR ★1
 
-要求使用JC-STAR ★1产品（PCS、EMS、网关等以IP通信的设备，不含电池单体）的电网规范修订正在推进：特别高压与高压自2027年4月起，以合同申请为基准。方向已定；本公司撰写专栏时，承载这一规则的指南尚未公布。
+要求使用JC-STAR ★1产品（PCS、EMS、网关等以IP通信的设备，不含电池单体）的电网规范修订正在推进：特别高压与高压自2027年4月1日起，以接入合同申请的受理日为基准。指南的修订草案已于2026年10月至11月公开征求意见；11月27日，至少6家输配电公司申请把★1写入托送供给等条款，政府的审查还在后面。
 
 more: 详细阅读：[](/zh-column-jcstar)
 
