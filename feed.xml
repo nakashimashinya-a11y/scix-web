@@ -10,16 +10,30 @@
 <item>
 <title>即時償却のしくみ ― 減るのでなく、払う時期が変わる</title>
 <link>https://www.scix.co.jp/column-bess-tax-basics-timing</link>
-<description>即時償却は、設備の値段を、買った年に全部経費にできる決まりです。年5億円の利益がある会社が、5億円の蓄電所を買う例で見ます。</description>
+<description>即時償却は、設備の値段を、使い始めた年に全部経費にできる決まりです。年5億円の利益がある会社が、5億円の蓄電所を買い、その年に使い始める例で見ます。</description>
 <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-bess-tax-basics-timing</guid>
 </item>
 <item>
 <title>5億円と15%の数え方 ― 見積もりのどこまでが入るか</title>
 <link>https://www.scix.co.jp/column-bess-tax-basics-threshold</link>
-<description>買った年に全部を経費にできる投資促進税制には、大きな条件が2つあります。設備の値段が5億円以上であること。そして、設備が1年に生むお金が、値段の15%以上であることです。経済産業省が使ってほしいと考えている税制です。自分の計画が合うかを、ここで数えてみてください。</description>
+<description>使い始めた年に全部を経費にできる投資促進税制には、大きな条件が2つあります。設備の値段が5億円以上であること。そして、設備が1年に生むお金が、値段の15%以上であることです。経済産業省が使ってほしいと考えている税制です。自分の計画が合うかを、ここで数えてみてください。</description>
 <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-bess-tax-basics-threshold</guid>
+</item>
+<item>
+<title>補助金と税 ― 引いて数える所と、引かずに数える所</title>
+<link>https://www.scix.co.jp/column-bess-tax-basics-subsidy</link>
+<description>国には、系統用の蓄電池を入れる会社への補助金があります。もらった額は、税の計算によって、引いて数える所と、引かずに数える所があります。設備5億円、補助金1億円の例で見ます。</description>
+<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-bess-tax-basics-subsidy</guid>
+</item>
+<item>
+<title>市場のお金と税 ― 3つの市場で、足して払われる物がちがう</title>
+<link>https://www.scix.co.jp/column-bess-tax-basics-markets</link>
+<description>蓄電所の売上は、3つの市場から入ります。電気を売り買いする卸電力市場、電気の過不足をならす需給調整市場、数年先の電気の備えにお金を払う容量市場です。市場ごとに、税がどう付いてくるかを見ます。</description>
+<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-bess-tax-basics-markets</guid>
 </item>
 <item>
 <title>持っている間の税金 ― もうけと関係なくかかる2つの税</title>
@@ -31,7 +45,7 @@
 <item>
 <title>どの会社で持つか ― 赤字が残る場所のちがい</title>
 <link>https://www.scix.co.jp/column-bess-tax-basics-entity</link>
-<description>設備の値段を買った年に全部経費にすることを、即時償却と呼びます。5億円の蓄電所なら、経費も5億円です。この大きな経費をどの利益から引けるかは、持つ会社で変わります。</description>
+<description>設備の値段を、使い始めた年に全部経費にすることを、即時償却と呼びます。5億円の蓄電所なら、経費も5億円です。この大きな経費をどの利益から引けるかは、持つ会社で変わります。</description>
 <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-bess-tax-basics-entity</guid>
 </item>
@@ -202,20 +216,6 @@
 <description>需給調整市場は、発電所や蓄電池の「待機」を、送配電会社が買う場です。値段は、売り手が申し込みに付けた値段で決まります。買う量と申し込みは、揚水発電所の契約と停止、天気、休みの日、決まりの変更で動きます。取引所（EPRX）の公表データを2024年4月〜2026年11月まで集計し直し、9つの管区で値段が違う理由と、海外の研究で言われている11の経験則との比べまで、7つの要点にまとめました。</description>
 <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats</guid>
-</item>
-<item>
-<title>アグリゲーターの「何MW」は、見込みか、動いている分か</title>
-<link>https://www.scix.co.jp/column-aggregators-volume</link>
-<description>蓄電池の預かり量を数字で発表しているアグリゲーターは、調べた約76社のうち9社。E-Flowの1.5GW超は2030年までの見込み、デジタルグリッドの250MWは運転を始めた分。数字の「段」を図で見て、契約前に聞く5つをまとめた。</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-aggregators-volume</guid>
-</item>
-<item>
-<title>アグリゲーターの乗り換えの手順は、どこにも書いていない</title>
-<link>https://www.scix.co.jp/column-aggregators-switching</link>
-<description>系統用蓄電池のアグリゲーターを替える手順を、EPRXの取引規程・取引ガイド704ページ・業務フロー・FAQで探した。「譲渡」の手順を書いた文書は無い。審査中は入札できず、性能の確認は原則3か月以内。最初の契約に書いておく5つを整理。</description>
-<pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-aggregators-switching</guid>
 </item>
 </channel>
 </rss>
