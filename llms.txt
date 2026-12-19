@@ -256,7 +256,7 @@
 - [大胆な投資促進税制を、自分の会社は使えるか ― 入口の4つの問いと2つの期限｜サイエンスエックス](https://www.scix.co.jp/column-investment-tax): 大胆な投資促進税制は、条件に合う設備を、使い始めた年に全額経費にできる国の税制です。申請の受付は、もう始まっています。細かい審査の前に、まず4つの問いで、自分の会社が入口に立てるかを見ます。
 - [蓄電所が大胆な投資促進税制の対象になる根拠 ― 業種で外す条文が無い｜サイエンスエックス](https://www.scix.co.jp/column-investment-tax-law): 太陽光や蓄電所で電気を売る会社は、これまで設備の税の特典を使いにくい立場でした。大胆な投資促進税制は、そこが違います。この頁では、どの法令のどこにそう書いてあるかを見ます。
 - [大胆な投資促進税制の手続き ― 決議から申告までの6つの段｜サイエンスエックス](https://www.scix.co.jp/column-investment-tax-schedule): 大胆な投資促進税制は、申請の順番を間違えると使えません。いちばん大事なのは、設備を受け取る前に、国の確認書を受け取ることです。決議から申告までを、6つの段で見ます。
-- [系統用蓄電池の耐用年数は17年 ― 6年でも8年でもない訳｜サイエンスエックス](https://www.scix.co.jp/column-investment-tax-practice): 耐用年数は、設備の値段を何年に分けて経費にするかを決める年数です。税の決まりで、設備の種類ごとに決まっています。蓄電池には6年、8年、17年と、3つの数がよく出てきます。電気を売る蓄電所が17年になる訳を、国税庁の文で見ます。
+- [系統用蓄電池の即時償却の実務 ― 耐用年数17年・見積もり・契約・検収｜サイエンスエックス](https://www.scix.co.jp/column-investment-tax-practice): 大胆な投資促進税制を使うと、設備の値段を、使い始めた年に全部経費にできます（即時償却）。見積もりから売るまで、仕事の順につまずく所と、国の答えを並べます。
 - [市街化調整区域に系統用蓄電池は置けるか ― 国の通知と、自治体の今｜サイエンスエックス](https://www.scix.co.jp/column-land-zoning): 「うちは市街化調整区域なので、蓄電池は無理ですよね」。土地の持ち主からよく出る問いです。一律に無理ではありませんが、今は多くの自治体で道が閉じています。国の通知と、自治体の今を見ます。
 - [接続検討回答書を毎日読む当社が、最初に見る6か所｜工期と負担金の2行は、そのあと｜サイエンスエックス](https://www.scix.co.jp/column-study-reply): 回答書は連系の約束ではなく、工期は入金の日から数え、1年で失効する。自社の申請分と売主から届く分で接続検討回答書を毎日読む当社が、最初に見る6か所と、この紙が事前相談から運転開始までの流れのどこに立っているかを、素人の買い手と自分で申し込む人に向けて書く。4本の連載の入口編。
 - [回答書の6か所を、当社はこう読む｜充電kW・但し書き・選定理由・内訳・起算点・注意事項｜サイエンスエックス](https://www.scix.co.jp/column-study-reply-2): 接続検討回答書で当社が最初に見る6か所を、1か所ずつ読む。各か所に、広域機関の記載例の文言で作った回答書の見本と、書き方ごとの読み方の表。件名の早見表、連系予定日の組み直し方、架空の2通を並べた事例、買う人が売主に求める書類のチェックリスト。連載の読み方編。
@@ -424,7 +424,7 @@
 - [Regulation, tax and siting for grid-scale battery storage plants](https://www.scix.co.jp/en/column-four-labels): A single 2MW plant is not a power generation business, but business tax falls on its sales.
 - [Why battery storage qualifies for the investment tax incentive](https://www.scix.co.jp/en/column-investment-tax-law): There is no industry restriction, and the NTA circular includes equipment used for sales.
 - [The procedure for the Bold Investment Promotion Tax Incentive](https://www.scix.co.jp/en/column-investment-tax-schedule): Receive the equipment only after the confirmation letter. Your tax return needs the letter and a certificate.
-- [The useful life of grid-scale batteries is 17 years | ScienceX](https://www.scix.co.jp/en/column-investment-tax-practice): Reading the tax tables gives 17 years. No NTA text names grid-scale batteries yet.
+- [Immediate write-off of grid-scale batteries in practice | ScienceX](https://www.scix.co.jp/en/column-investment-tax-practice): Can you write off a grid-scale battery at once in Japan? It depends on how the estimate is split, and on the order of confirmation, acceptance and start of use.
 - [Lease it out, entrust it, or lease it in? | ScienceX](https://www.scix.co.jp/en/column-tax-lease): Equipment leased to others is excluded. Leases depend on the type, and outsourced operation has no answer yet.
 - [The 17 years after a subsidy | ScienceX](https://www.scix.co.jp/en/column-tax-obligations): Approval for disposal: 17 years (batteries and PCS). Operating reports: 3 years. Records: 5 years.
 - [What Is a Tolling Contract? Is It Profitable? — 47 MW EHV | ScienceX](https://www.scix.co.jp/en/column-long-term-contract): A 47 MW storage asset, four contracts: balancing, capacity, LDA, tolling. How project IRR, equity IRR and DSCR shift, and why tolling's IRR reaches 18.6%.
@@ -584,7 +584,7 @@
 - [电网侧蓄电池的补贴 ― 国家与东京都的本期，补贴率与上限｜ScienceX](https://www.scix.co.jp/zh-column-subsidies): 电网侧蓄电池，是直接接入电力公司电网的大型蓄电池。日本国家和东京都，都有面向建设这类设施的公司的补贴。2026年这一期，两边的申请期都已经结束。本页来看本期的条件，以及哪些费用属于对象。
 - [储能电站成为大胆投资促进税制对象的依据 ― 没有按行业排除的条文｜ScienceX](https://www.scix.co.jp/zh-column-investment-tax-law): 用太阳能或储能电站卖电的公司，过去一直难以使用设备方面的税收优惠。大胆投资促进税制（日文：大胆な投資促進税制）在这一点上不同。本页来看，这写在哪部法令的哪个地方。
 - [大胆投资促进税制的手续 ― 从决议到申报的6个阶段｜ScienceX](https://www.scix.co.jp/zh-column-investment-tax-schedule): 大胆投资促进税制（日文：大胆な投資促進税制），申请的顺序一旦弄错就用不了。最重要的，是在接收设备之前拿到国家的确认书。下面分6个阶段，看从决议到申报的过程。
-- [电网侧蓄电池的耐用年数是17年 ― 为什么不是6年也不是8年｜ScienceX](https://www.scix.co.jp/zh-column-investment-tax-practice): 耐用年数，是决定把设备价格分几年计入费用的年数。税法按设备的种类分别规定。蓄电池常见的有6年、8年、17年三个数。下面用国税厅的文字，看卖电的储能电站为什么是17年。
+- [电网侧蓄电池即时全额折旧的实务 ― 耐用年数17年、报价、合同、验收｜ScienceX](https://www.scix.co.jp/zh-column-investment-tax-practice): 使用日本的大胆投资促进税制，可以在开始使用设备的那一年，把设备价格全部计入费用（即时全额折旧）。下面按工作的顺序，从报价到出售，列出容易出错的地方和国家的回答。
 - [出租、委托，还是租赁 ― 持有方式决定能否使用即时全额折旧｜ScienceX](https://www.scix.co.jp/zh-column-tax-lease): 大胆投资促进税制（日文：大胆な投資促進税制），是针对「用于事业（出租用途除外）」的设备的税制。储能电站常常是持有的公司和运营的公司不同。本页按持有方式，看能否使用即时全额折旧。
 - [拿到补贴后的17年 ― 出售、出租、抵押的批准，与3年的报告｜ScienceX](https://www.scix.co.jp/zh-column-tax-obligations): 拿了国家的补贴，储能电站就会附带几项约定。约定的长度有3种。本页来看几年、做什么，以及怎样决定用不用补贴。
 - [容量市场的主拍卖与 LDA 有什么不同 ― 储能电站能参加哪一个｜ScienceX](https://www.scix.co.jp/zh-column-auction): 日本的容量市场有2种主要竞拍：主拍卖，和长期脱碳电源拍卖（LDA）。两者都为“需要时能供电的能力”付钱。但付钱的方式，以及能参加的储能电站，差别很大。
