@@ -1080,9 +1080,27 @@
           "main": true,
           "num": "15",
           "t": {
-            "ja": "需給調整市場の、5つの商品",
-            "en": "The five products of the balancing market",
-            "zh": "辅助服务市场的五项商品"
+            "ja": "需給調整市場の、5つの待機",
+            "en": "Five kinds of standby in the balancing market",
+            "zh": "辅助服务市场的5种待命"
+          }
+        },
+        {
+          "slug": "balancing-market-primary",
+          "of": "balancing-market",
+          "t": {
+            "ja": "一次調整力に、どの蓄電所が入れるか",
+            "en": "Which plants can join Primary Reserve?",
+            "zh": "哪些储能电站能参加一次调频"
+          }
+        },
+        {
+          "slug": "balancing-market-future",
+          "of": "balancing-market",
+          "t": {
+            "ja": "2027年度に変わる事",
+            "en": "What changes in fiscal 2027",
+            "zh": "2027年度的变化"
           }
         },
         {
@@ -1110,9 +1128,9 @@
           "main": true,
           "num": "16",
           "t": {
-            "ja": "管区ごとの値段と量（9管区×5商品）",
-            "en": "Prices and volumes by area (9 areas × 5 products)",
-            "zh": "各分区的价格与成交量"
+            "ja": "管区ごとの値段（9つの管区・3つの商品）",
+            "en": "Prices by area (9 areas, 3 products)",
+            "zh": "各分区的价格（9个分区・3种商品）"
           }
         },
         {
