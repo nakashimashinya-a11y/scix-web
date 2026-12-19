@@ -20,6 +20,7 @@
 書く所: 頁の <!-- scix-ktoc:begin --> 〜 <!-- scix-ktoc:end -->（目次）と <!-- scix-ktoc-css:begin --> 〜 :end -->（<head> の見た目）。
   ほかの所（頭の題・検索の欄・終わりの段・下の帯）は触らない。日付で変わる物（新着）は <!--S:knew--> の中だけに置く。
 2026-12-19 目次を、蓄電所の一生の絵とテーマの棚に作り直した（同じ記事は新着と「はじめての3本」のほかは1回だけ）。
+2026-12-20 新着を目次のいちばん上に移し、出てから NEW_DAYS 日の記事の題に「新着」の札を付けた（棚・はじめての3本・畳んだ所の「残り◯本」）。
 """
 import datetime
 import hashlib
@@ -37,6 +38,7 @@ HUBS = {"ja": "knowledge.html", "en": "en/knowledge.html", "zh": "zh-knowledge.h
 LANG_OF = {v: k for k, v in HUBS.items()}
 FOLD = 6            # テーマの棚で先に見せる行の数（残りは畳む）
 NEW_N = 4           # 新着の本数
+NEW_DAYS = 14       # 「新着」の札を付ける日数（いちばん新しい記事の日から数えて組み、開いた日に過ぎていれば頁の中の JS が外す）
 BEGIN, END = "<!-- scix-ktoc:begin -->", "<!-- scix-ktoc:end -->"
 CSS_BEGIN, CSS_END = "<!-- scix-ktoc-css:begin -->", "<!-- scix-ktoc-css:end -->"
 
@@ -159,6 +161,24 @@ def first_date(lang, slug):
     """その記事が最初に出た日（訳した頁は、日本語の頁の公開日の方が早ければそちら。前からある記事の訳が「新着」に並ぶのを防ぐ）。"""
     d = [x for x in (date_published(lang, slug), date_published("ja", slug)) if x]
     return min(d) if date_published(lang, slug) else ""
+
+
+def new_slugs(lang, tb=None):
+    """「新着」の札を付ける記事 {slug: 出た日}。本編が新着の連載は、本編だけに付ける（各本には付けない＝札だらけにしない）。"""
+    tb = tb or table()
+    rows = [r for th in tb["themes"] for r in rows_of(lang, th)]
+    days = {r["slug"]: first_date(lang, r["slug"]) for r in rows}
+    last = max([d for d in days.values() if d] or [""])
+    if not last:
+        return {}
+    edge = (datetime.date.fromisoformat(last) - datetime.timedelta(days=NEW_DAYS)).isoformat()
+    hit = {s for s, d in days.items() if d and d > edge}
+    return {r["slug"]: days[r["slug"]] for r in rows if r["slug"] in hit and (r.get("main") or r.get("of") not in hit)}
+
+
+def new_badge(lang, day, tb):
+    """「新着」の札（day が無ければ空）。data-d から NEW_DAYS 日を過ぎたら、頁の中の JS が外す。"""
+    return '<span class="kt-nb" data-d="%s">%s</span>' % (day, esc(tb["ui"][lang]["new_b"])) if day else ""
 
 
 def hub_cards(lang, tb=None):
@@ -385,6 +405,7 @@ def sec_map(lang, tb):
 def sec_start(lang, tb):
     ui = tb["ui"][lang]
     ths = {th["key"]: th for th in tb["themes"]}
+    fresh = new_slugs(lang, tb)
     cards = []
     for st in tb["start"]:
         if not has(lang, st["slug"]):
@@ -392,12 +413,12 @@ def sec_start(lang, tb):
         th = ths[st["theme"]]
         pic = kpic(lang, st["slug"], th["key"]) or scene(th["scene"], "kt-pic kt-stp")
         cards.append('<a class="kt-st" href="%s">%s<span class="kt-stt">%s</span><span class="kt-stl">%s</span><span class="kt-go">%s</span></a>'
-                     % (col_href(lang, st["slug"]), pic, esc(text_of(st["t"], lang)), esc(text_of(st["lead"], lang)), esc(ui["read"])))
+                     % (col_href(lang, st["slug"]), pic, new_badge(lang, fresh.get(st["slug"]), tb) + esc(text_of(st["t"], lang)), esc(text_of(st["lead"], lang)), esc(ui["read"])))
     return ('<section class="kt-sec kt-start" id="kt-start" aria-labelledby="kt-start-h">\n<h2 class="kt-h2" id="kt-start-h">%s</h2>\n'
             '<div class="kt-stg">\n%s\n</div>\n</section>\n' % (esc(ui["start_h"]), "\n".join(cards)))
 
 
-def row_html(lang, r):
+def row_html(lang, r, nb=""):
     short = short_title(lang, r)
     t = esc(short)
     href = col_href(lang, r["slug"])
@@ -405,21 +426,22 @@ def row_html(lang, r):
     k = ' data-k="%s"' % attr(full) if full and full != short else ""   # 検索は記事の正式な題でも当たる
     if r.get("main"):
         num = ' data-num="%s"' % attr(r["num"]) if r.get("num") else ""
-        return '<li class="kt-r"%s><a class="kt-m" href="%s"%s>%s</a></li>' % (k, href, num, t)
-    return '<li class="kt-r kt-c"%s><a class="kt-s" href="%s">%s</a></li>' % (k, href, t)
+        return '<li class="kt-r"%s><a class="kt-m" href="%s"%s>%s%s</a></li>' % (k, href, num, nb, t)
+    return '<li class="kt-r kt-c"%s><a class="kt-s" href="%s">%s%s</a></li>' % (k, href, nb, t)
 
 
 def sec_shelves(lang, tb):
     ui = tb["ui"][lang]
     bar = ['<nav class="kh-bar kt-bar" aria-label="%s">' % attr(ui["theme_nav"])]
     blocks = []
+    fresh = new_slugs(lang, tb)
     for th in tb["themes"]:
         rows = rows_of(lang, th)
         if not rows:
             continue
         tid = theme_id(lang, th)
         bar.append('<a href="#%s">%s</a>' % (tid, esc(text_of(th["tag"], lang))))
-        lines = [row_html(lang, r) for r in rows]
+        lines = [row_html(lang, r, new_badge(lang, fresh.get(r["slug"]), tb)) for r in rows]
         head, rest = lines[:FOLD], lines[FOLD:]
         # 畳む所で連載が切れても、連載の残りは畳んだ中に続ける（行の字は全部 HTML に在る）
         b = ['<div class="cat-block kt-th" id="%s" data-key="%s">' % (tid, th["key"])]
@@ -429,8 +451,10 @@ def sec_shelves(lang, tb):
                  % (scene(th["scene"]), esc(text_of(th["q"], lang)), esc(ui["count"].format(n=len(rows))), esc(text_of(th["lead"], lang))))
         b.append('<ol class="kt-list">\n' + "\n".join(head) + "\n</ol>")
         if rest:
+            # 畳んだ中に新着があれば、開く前でも分かるように「残り◯本」の横にも札を出す
+            inner = max([fresh[r["slug"]] for r in rows[FOLD:] if r["slug"] in fresh] or [""])
             b.append('<details class="kt-fold"><summary><span class="o">%s</span><span class="c">%s</span></summary>\n<ol class="kt-list">\n%s\n</ol>\n</details>'
-                     % (esc(ui["more"].format(n=len(rest))), esc(ui["close"]), "\n".join(rest)))
+                     % (esc(ui["more"].format(n=len(rest))) + new_badge(lang, inner, tb), esc(ui["close"]), "\n".join(rest)))
         gl = [g for g in th.get("guides", []) if text_of(g["href"], lang)]
         if gl:
             b.append('<p class="kt-guide">%s%s</p>' % (esc(ui["guide"]), " ・ ".join(
@@ -448,19 +472,20 @@ def latest_html(lang, tb=None):
     tb = tb or table()
     cards = [c for c in hub_cards(lang, tb) if c["date"]]
     cards.sort(key=lambda c: (c["date"], int(re.match(r"\d+", c["num"] or "0").group(0)) if re.match(r"\d+", c["num"] or "") else 0), reverse=True)
+    fresh = new_slugs(lang, tb)
     out = []
     for c in cards[:NEW_N]:
         key = re.sub(r"^(kn-)?cat-", "", c["cat"])
         pic = kpic(lang, c["slug"], key)
-        out.append('<a class="kt-nw" href="%s">%s<span class="kt-nt">%s</span><time datetime="%s">%s</time></a>'
-                   % (c["href"], pic, esc(c["short"]), c["date"], esc(fmt_date(lang, c["date"]))))
+        out.append('<a class="kt-nw" href="%s">%s<span class="kt-nd">%s<time datetime="%s">%s</time></span><span class="kt-nt">%s</span></a>'
+                   % (c["href"], pic, new_badge(lang, fresh.get(c["slug"]), tb), c["date"], esc(fmt_date(lang, c["date"])), esc(c["short"])))
     return "\n" + "\n".join(out) + "\n"
 
 
 def sec_new(lang, tb):
     ui = tb["ui"][lang]
-    return ('<section class="kt-sec kt-new" id="latest" aria-labelledby="kl-h">\n<h2 class="kt-h2" id="kl-h">%s</h2>\n'
-            '<div class="kt-newg"><!--S:knew-->%s<!--/S:knew--></div>\n</section>\n' % (esc(ui["new_h"]), latest_html(lang, tb)))
+    return ('<section class="kt-sec kt-new" id="latest" aria-labelledby="kl-h">\n<h2 class="kt-h2" id="kl-h">%s</h2>\n<p class="kt-sub">%s</p>\n'
+            '<div class="kt-newg"><!--S:knew-->%s<!--/S:knew--></div>\n</section>\n' % (esc(ui["new_h"]), esc(ui["new_sub"].format(n=NEW_DAYS)), latest_html(lang, tb)))
 
 
 def sec_paths(lang, tb):
@@ -484,6 +509,8 @@ def sec_paths(lang, tb):
 
 SCRIPT = r"""<script>
 (function(){
+  // 「新着」の札は、出てから %d 日を過ぎたら外す（頁を組み直さない週でも古い札を残さない）
+  [].slice.call(document.querySelectorAll('.kt-nb')).forEach(function(b){ if(Date.now()-Date.parse(b.getAttribute('data-d')+'T00:00:00+09:00')>%d*864e5) b.parentNode.removeChild(b); });
   var q=document.getElementById('kq'), cnt=document.getElementById('kq-count'), none=document.getElementById('kh-none');
   var rows=[].slice.call(document.querySelectorAll('.kt-r')), blocks=[].slice.call(document.querySelectorAll('.kt-th'));
   var folds=[].slice.call(document.querySelectorAll('.kt-fold')), keys=null, typed=false, timer=null, was={};
@@ -510,14 +537,14 @@ SCRIPT = r"""<script>
   window.addEventListener('hashchange',function(){ if(q.value){ q.value=''; apply(); } });
   try{var m=/[?&]q=([^&]+)/.exec(location.search);if(m){q.value=decodeURIComponent(m[1].replace(/\+/g,' '));apply();}}catch(e){}
 })();
-</script>"""
+</script>""".replace("%d", str(NEW_DAYS))
 
 
 def region(lang, tb=None):
     tb = tb or table()
     art = ART.read_text(encoding="utf-8").strip()
     parts = [BEGIN, "<!-- この区画は scripts/build_knowledge_toc.py が表 scripts/data/knowledge_toc.json から組む。手で直さない。 -->",
-             art, '<div class="kt">', sec_map(lang, tb), sec_start(lang, tb), sec_shelves(lang, tb), sec_new(lang, tb), sec_paths(lang, tb),
+             art, '<div class="kt">', sec_new(lang, tb), sec_map(lang, tb), sec_start(lang, tb), sec_shelves(lang, tb), sec_paths(lang, tb),
              "</div>", SCRIPT, END]
     return "\n".join(parts)
 
@@ -586,8 +613,12 @@ CSS = r"""<style>
 .kt-nw:hover{border-color:var(--kt-acc)}
 .kt-nw .kpic{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--kt-line);margin:0 0 8px}
 .kt-nw .kpic img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#fff}
+.kt-nd{display:flex;align-items:center;gap:8px;margin:0 0 5px}
+.kt-nw time{font-size:13px;font-weight:700;color:var(--kt-mut)}
 .kt-nt{font-size:14.5px;font-weight:800;line-height:1.5;color:var(--kt-ink);flex:1}
-.kt-nw time{font-size:12.5px;color:var(--kt-mut);margin-top:6px}
+.kt-nb{display:inline-block;font-size:12px;font-weight:800;line-height:1.5;color:#fff;background:#C2410C;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px;white-space:nowrap}
+.kt-nd .kt-nb{margin-right:0}
+.kt-fold summary .kt-nb{margin:0 0 0 8px}
 .kt-pathg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .kt-path{background:#fff;border:1px solid var(--kt-line);border-radius:14px;padding:12px 14px;scroll-margin-top:110px}
 .kt .kt-path h3{font-size:16px;font-weight:800;color:var(--kt-ink);margin:0 0 8px}
