@@ -8,7 +8,7 @@
 
   - 日本語の対が無い頁・日本語の対の頁に「あわせて読む」が無い頁は足さない。
   - 手で作った「あわせて読む」・用語集がある頁は作り直さない（足りない行き先だけ末尾に足す）。
-  - 本文は書き換えない。1つ目の節のあと（2つ目の h2 の直前）に、印のコメントつきで入れる。もう入っていれば作り直す（何度走らせても同じ）。
+  - 本文は書き換えない。1つ目の節のあと（2つ目の h2 の直前。新しい形＝c57 の頁は、読み終えた後ろ）に、印のコメントつきで入れる。もう入っていれば作り直す（何度走らせても同じ）。
   - 市場の数字の話題（需給調整・容量・卸電力）の頁には、英語の市場データ・市場ノート（/en/research/data・/en/research）への静的リンクを1行
     （中国語の頁へは英語の頁である旨を添える）。/fund へは足さない（O16-67）。
 
@@ -211,7 +211,11 @@ def process(path, lang):
     # 入れる位置: 2つ目の h2 の直前（日本語の頁と同じ＝1つ目の節のあと）。h2 が1本以下の頁は著者の箱か CTA の前。
     h2 = [m.start() for m in re.finditer(r"<h2\b", s0[s0.find('class="article-body"') if 'class="article-body"' in s0 else 0:])]
     base = s0.find('class="article-body"') if 'class="article-body"' in s0 else 0
-    if len(h2) >= 2:
+    # 新しい形（c57）の頁は、本文の途中に入れず、読み終えた後ろ（「一覧に戻る」の下）にまとめる。
+    tail = re.search(r'<!-- c57-body:end -->\s*(?:<a [^>]*c57back[^>]*>.*?</a>\s*)?', s0, re.S)
+    if tail:
+        pos = tail.end()
+    elif len(h2) >= 2:
         pos = base + h2[1]
     else:
         m = re.search(r'<div class="author-box"|<div class="cta-section"|<section class="cta', s0)

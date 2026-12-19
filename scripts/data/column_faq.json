@@ -151,16 +151,6 @@
    "q": "BI保険（事業中断保険）の補償日数と免責期間は、どう決めますか？"
   }
  ],
- "column-capacity-market.html": [
-  {
-   "a": "単価には需要曲線で決まる上限があり、第5回（2028年度実需給分）では北海道・東北・東京の約定単価14,812円/kWがその上限価格に張り付きました。九州は上限の89%、中部は69%、北陸・関西・中国・四国は59%でした。第6回（2029年度実需給分）では、第1回を除くと初めて、全エリアのエリアプライスが指標価格（10,075円/kW）を上回りました。",
-   "q": "容量市場の上限価格と指標価格は、いくらでしたか？"
-  },
-  {
-   "a": "容量市場（OCCTO運営）が買うのは、指定された年度に必要な発電・放電能力が存在していることで、電源は実際に動いたかどうかにかかわらず対価を受け取ります。需給調整市場（EPRX運営）は、出力を上下できる状態で待つ調整力（ΔkW）を取引する市場で、JEPXは電力量（kWh）そのものを売買します。蓄電池は3つの市場を重ねて（スタッキング）収益を組み立てます。",
-   "q": "容量市場とは何を買う市場で、需給調整市場とどう違いますか？"
-  }
- ],
  "column-construction-cost.html": [
   {
    "a": "経済産業省の定置用蓄電システム普及拡大検討会の資料では、補助事業案件の2024年度平均で6.8万円/kWh（システム5.4万円＋工事1.4万円、税等除く）です。50MWh超の大規模案件ではシステム価格が4.9万円/kWhに下がり、工事を足すと6.3万円/kWhになります。補助金事業以外で海外製の蓄電システムを採用する案件では、2〜4万円/kWhのコスト水準もみられると書かれています。",
@@ -269,21 +259,6 @@
    "q": "蓄電池の系統接続が太陽光より難しいのはなぜですか"
   }
  ],
- "column-lda.html": [
-  {
-   "a": "LDAは「長期脱炭素電源オークション」の略称です。国が2023年度に容量市場の一部として創設し、電力広域的運営推進機関（OCCTO）が管理しています。",
-   "q": "LDAとは何の略称ですか"
-  },
-  {
-   "a": "「90%還付ルール」として知られる取り決めですが、実際は3段階です。市場で得た利益（JEPX・需給調整市場・非化石価値市場など）を、次のように還付します。応札価格に織り込んだ事業報酬額までは、95%を還付します。それを超えて、LDA約定単価とメインオークション約定価格の差額までは90%です。それを超える部分は85%です。還付の対象は、市場の利益だけです。LDAの固定収入は、100%手元に残ります。",
-   "q": "長期脱炭素電源オークションの「90%還付ルール」とは"
-  },
-  {
-   "a": "OCCTOが2026年9月2日に公表した募集要綱（PDF）で読めます。応札の受付は2027年1月19日〜26日です。募集上限は、リチウムイオン蓄電池（LiB）が40万kW、LiB以外の蓄電池が40万kWです。揚水とLDESは、合計40万kWの別の枠です。参加できる蓄電池は送電端3万kW以上で、連続6時間以上運転できるものに限られます。",
-   "link": "https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf",
-   "q": "第4回（応札年度2026年度）の募集要綱はどこで読めますか。蓄電池の枠は"
-  }
- ],
  "column-long-term-contract.html": [
   {
    "a": "蓄電所の容量と運用権を固定料金で相手（オフテイカー）に渡し、市場価格の変動リスクをその相手が引き受ける契約です。国内では「オフテイク契約」とほぼ同じ意味で使われます（当局の定義として完全に同義というわけではありません）。東京ガスが「オフテイク契約」と呼ぶスキームは火力のトーリング（委託加工）と同型で、蓄電池を保有するSPCが運用権を渡して固定料金を受け取り、市場価格リスクは引き取られます。",
@@ -296,20 +271,6 @@
   {
    "a": "可用率の保証（未達ならフィーを減額）、経年劣化を含む容量保証、フィーのCPI連動の有無、充電電源の供給責任、ディスパッチ権とサイクル上限、信用補完（親会社保証・L/C・格付トリガー）です。標準契約は非公開なので、具体的な水準は開示の進む海外から推し量ることになります。日本では2027年4月から新リース会計が強制適用され、トーリングがリースと識別されれば、オフテイカー（借手）側でオンバランスになり得ます。",
    "q": "トーリング契約の諸条件では、何を詰めますか"
-  }
- ],
- "column-merchant.html": [
-  {
-   "a": "固定価格の長期契約を持たず、市場で売った分がそのまま収入になる形のことです。蓄電池では、JEPX（卸電力市場）・需給調整市場・容量市場で売った分が収入になります。収入の全部をこの形で得る運用方針を「フルマーチャント」と呼びます。",
-   "q": "マーチャントとは？ 蓄電池でいう merchant の意味は？"
-  },
-  {
-   "a": "市場価格の変動を自分で負うことです。フルマーチャントには20年の固定収入がないため、市場価格の変動リスクを全て負います。需給調整市場の上限価格は引き下げ方向にあります（19.51円→15円、2026年9月1日の実需給分から10円）。制度が1段階動くだけで収支が大きく変わるので、計画は複数シナリオで見ます。",
-   "q": "マーチャントリスクとは？"
-  },
-  {
-   "a": "リスク許容度・資金調達・市場運用力・案件規模で分かれます。低リスクを重視しプロジェクトファイナンスで調達したいならLDA型が向きます。市場リスクを取れ、自己資金やコーポレートファイナンス、自社かアグリゲーターで運用できるならフルマーチャント型です。LDAの最低入札容量は30MWなので、2MW級の高圧案件はフルマーチャントです。30MW以上なら、まずLDAに応札し、落札できなければ切り替える二段構えもあります。",
-   "q": "蓄電池事業は、LDA型とフルマーチャント型のどちらを選べばよいですか？"
   }
  ],
  "column-nonfirm.html": [
@@ -375,7 +336,7 @@
    "q": "蓄電池のアービトラージとは？ 電力市場の値差で稼ぐしくみ"
   },
   {
-   "a": "容量市場（メインオークション）は、実需給の4年前にオークションを行い、電源が「存在する」ことに対価を支払う市場です。蓄電池は1,000kW以上で参加でき、落札率は96%超です。ただし、メインオークションでの蓄電池の応札容量は、全体の約0.1%（約24万kW）にとどまります。大型の蓄電池の多くは、LDA（長期脱炭素電源オークション）に流れています。最新のエリア別の約定価格は、この記事の追記と容量市場のコラムにまとめています。",
+   "a": "容量市場（メインオークション）は、実需給の4年前にオークションを行い、電源が「存在する」ことに対価を支払う市場です。蓄電池は1,000kW以上で参加できます。ただし、メインオークションでの蓄電池の応札容量は、全体の1.0%（169万kW・2029年度分）にとどまります。大型の蓄電池の多くは、LDA（長期脱炭素電源オークション）に流れています。最新のエリア別の約定価格は、この記事の追記と容量市場のコラムにまとめています。",
    "link": "/column-capacity-market",
    "q": "容量市場で蓄電池はどう収益を得る？"
   }
@@ -532,16 +493,6 @@
    "q": "How long should business interruption (BI) insurance cover a battery storage site?"
   }
  ],
- "en/column-capacity-market.html": [
-  {
-   "a": "Unit prices are capped by the demand curve. In Round 5 (delivery year FY2028), Hokkaido, Tohoku and Tokyo cleared at ¥14,812/kW, pinned to the price cap, while Kyushu cleared at 89% of the cap, Chubu at 69%, and Hokuriku, Kansai, Chugoku and Shikoku at 59%. In Round 6 (FY2029), for the first time apart from Round 1, area prices exceeded the indicative price (¥10,075/kW) in every area.",
-   "q": "What are the price cap and the indicative price in the capacity market, and what were they?"
-  },
-  {
-   "a": "The capacity market, run by OCCTO, pays for the existence of generating and discharging capability in a specified year, whether or not the resource actually runs. The balancing market, operated by EPRX, trades balancing capacity (ΔkW): payment for waiting in a state where output can be raised or lowered. JEPX is where electrical energy (kWh) itself is bought and sold, and a battery stacks revenue across all three.",
-   "q": "How does the capacity market differ from the balancing market?"
-  }
- ],
  "en/column-construction-cost.html": [
   {
    "a": "In METI's study group documents, the FY2024 average for subsidised projects is 68,000 yen/kWh (system 54,000 yen plus construction works 14,000 yen, excluding tax). For projects above 50 MWh the system price falls to 49,000 yen/kWh, or 63,000 yen/kWh including works. On non-subsidised projects adopting overseas-made systems, cost levels of 20,000–40,000 yen/kWh are also observed.",
@@ -646,21 +597,6 @@
    "q": "Why is grid interconnection harder for batteries than for solar?"
   }
  ],
- "en/column-lda.html": [
-  {
-   "a": "LDA is short for Japan's Long-Term Decarbonized Power Source Auction. The government created it in FY2023 as part of the capacity market, and it is managed by OCCTO (Organization for Cross-regional Coordination of Transmission Operators).",
-   "q": "What does LDA stand for?"
-  },
-  {
-   "a": "It is known as the \"90% refund rule,\" but it is actually three tiers. Market revenue up to the profit margin built into the bid price is refunded at 95%, the part above that up to the gap between the LDA and Main Auction contract prices at 90%, and anything above that at 85%. Only market profits are refunded; the LDA fixed income stays 100% with the operator.",
-   "q": "What is the LDA \"90% refund rule\"?"
-  },
-  {
-   "a": "OCCTO published the Round 4 call for bids on September 2, 2026, and bids are accepted January 19–26, 2027. The cap is 400MW for lithium-ion batteries and 400MW for non-LiB batteries, with pumped hydro and LDES in a separate 400MW category. Eligible batteries need 30MW or more at the transmission end and 6 continuous hours of operation.",
-   "link": "https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf",
-   "q": "When is Round 4 of the LDA, and how much is open to batteries?"
-  }
- ],
  "en/column-long-term-contract.html": [
   {
    "a": "It is an arrangement in which the owner hands the storage asset's capacity and dispatch rights to a counterparty — the offtaker — for a fixed fee, and the offtaker takes on the market-price risk. In Japan the term is used almost interchangeably with \"offtake contract,\" though the two are not perfectly synonymous as a matter of regulatory definition. The scheme Tokyo Gas calls an \"offtake contract\" is the same shape as a thermal-plant toll: the SPC that owns the battery hands over dispatch rights and receives a fixed fee.",
@@ -673,20 +609,6 @@
   {
    "a": "Availability guarantees (with fee reductions on a shortfall), capacity guarantees including degradation, whether the fee is CPI-linked, responsibility for charging energy, dispatch rights and cycle limits, and credit support such as a parent guarantee, letter of credit or rating triggers. Because standard contracts are confidential in Japan, the concrete levels have to be inferred from overseas markets. Japan's new lease accounting standard becomes mandatory from April 2027, and if tolling is identified as a lease it can sit on the offtaker's balance sheet.",
    "q": "What terms are negotiated in a battery tolling agreement?"
-  }
- ],
- "en/column-merchant.html": [
-  {
-   "a": "It means having no long-term fixed-price contract, so whatever is sold in the market becomes revenue as it is. For a battery, that market revenue comes from JEPX, the balancing market and the capacity market. Earning all revenue this way is the operating policy called full merchant.",
-   "q": "What does \"merchant\" mean for a battery storage project?"
-  },
-  {
-   "a": "It is bearing the fluctuation of the market price yourself. Without 20-year fixed income, a full merchant project bears all market price fluctuation risk. Balancing market price caps are trending downward (19.51 to 15 yen, then 10 yen from delivery on September 1, 2026), and a single policy step can change the economics, so income is planned across multiple scenarios.",
-   "q": "What is merchant risk?"
-  },
-  {
-   "a": "It depends on risk tolerance, financing, market operations capability and project scale. The LDA type suits owners who prioritize low risk and want project finance; full merchant suits those who can bear market risk, self-fund or use corporate finance, and operate through their own team or an aggregator. Because the LDA minimum bid is 30MW, 2MW-class high-voltage projects are full merchant, while projects over 30MW can bid in the LDA first and switch to full merchant if unsuccessful.",
-   "q": "LDA or full merchant — which should you choose?"
   }
  ],
  "en/column-nonfirm.html": [
@@ -752,7 +674,7 @@
    "q": "Which balancing-market products suit batteries in Japan, and what has changed?"
   },
   {
-   "a": "The capacity market (Main Auction) holds auctions four years before delivery and pays power sources for simply being there. Batteries of 1,000 kW or more can take part, with a win rate of over 96%. Battery bids in the Main Auction are only about 0.1% of the total (about 240 MW), as most large batteries go to the LDA. The latest clearing prices by area are in the update to this article.",
+   "a": "The capacity market (Main Auction) holds auctions four years before delivery and pays power sources for simply being there. Batteries of 1,000 kW or more can take part. Battery bids in the Main Auction are only 1.0% of the total (1,690 MW, for fiscal 2029), as most large batteries go to the LDA. The latest clearing prices by area are in the update to this article.",
    "link": "/en/column-capacity-market",
    "q": "How does the capacity market pay batteries in Japan?"
   }
@@ -1005,21 +927,6 @@
    "q": "为什么储能并网比光伏更难？"
   }
  ],
- "zh-column-lda.html": [
-  {
-   "a": "LDA指日本的\"长期脱碳电源拍卖\"（長期脱炭素電源オークション）。国家在2023年度作为容量市场的一部分创设，由电力广域运营推进机构（OCCTO）管理。",
-   "q": "LDA是什么的缩写？"
-  },
-  {
-   "a": "这是被称为\"九成返还规则\"的安排，实际是三阶段结构。至投标价中计入的事业报酬额为止的其他市场收益返还95%，超过后至LDA成交单价与主拍卖成交价之差额为止的部分返还90%，再超出的部分返还85%。返还对象仅为市场收益，LDA固定收入100%留在手中。",
-   "q": "LDA的\"九成返还规则\"是什么？"
-  },
-  {
-   "a": "OCCTO于2026年9月2日公布第4次募集要纲，投标受理时间为2027年1月19日〜26日。募集上限为锂离子电池40万kW、锂电池以外的储能40万kW，抽水蓄能与LDES另设合计40万kW的额度。可参与的储能限于送电端3万kW以上、可连续运行6小时以上者。",
-   "link": "https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf",
-   "q": "第4次LDA何时投标？储能的额度是多少？"
-  }
- ],
  "zh-column-long-term-contract.html": [
   {
    "a": "是持有者把储能电站的容量与运营权以固定费用交给对方（包销方，offtaker），由对方承担市场价格波动风险的合约。在日本，“包销合约”与“容量租赁合约”在实务中几乎当作同义使用，但并非监管定义上的完全等同。东京燃气所称的“包销合约”与火电的tolling同型：持有储能的SPC让渡运营权、收取固定费用，市场价格风险由对方承接。",
@@ -1032,20 +939,6 @@
   {
    "a": "可用率保证（未达则扣减费用）、含老化衰减的容量保证、费用是否与CPI挂钩、充电电源的供给责任、调度权与循环上限，以及信用增级（母公司担保、L/C、评级触发条款）。由于标准合约不公开，具体水平只能从披露更充分的海外去推断。日本自2027年4月起强制适用新租赁会计准则，一旦tolling被识别为租赁，包销方一侧就可能入表。",
    "q": "容量租赁合约要谈定哪些条款？"
-  }
- ],
- "zh-column-merchant.html": [
-  {
-   "a": "指没有固定价格的长期合同，在市场上卖出多少就获得多少收入的形态。对储能而言，收入来自JEPX（批发电力市场）、辅助服务市场、容量市场。全部收入都以这种形态取得的运营方针，称为全市场型（Full Merchant）。",
-   "q": "储能项目里的Merchant（商户型）是什么意思？"
-  },
-  {
-   "a": "指自行承担市场价格的波动。全市场型没有20年固定收入，须全数承受市场价格波动风险。辅助服务市场的上限价处于下调方向（19.51日元→15日元，自2026年9月1日的实际供需日起降至10日元），制度每变动一档收支便大不相同，因此收支计划要以多情景来看。",
-   "q": "什么是商户风险（merchant risk）？"
-  },
-  {
-   "a": "取决于风险承受度、资金筹措、市场运营力与项目规模。重视低风险、希望以项目融资筹措的适合LDA型；能够承担市场风险、具备自有资金或公司融资、可由自有团队或聚合商运营的适合全市场型。LDA最低投标容量为30MW，2MW级的高压项目属全市场型；30MW以上的项目可先投标LDA，未中标再切换为全市场型。",
-   "q": "LDA型与全市场型，该选哪一种？"
   }
  ],
  "zh-column-nonfirm.html": [
@@ -1107,7 +1000,7 @@
    "q": "储能套利（JEPX 价差）是怎么赚钱的？"
   },
   {
-   "a": "容量市场（主拍卖）在实际供需的 4 年前举办拍卖，对电源“存在”本身支付对价。储能于 1,000kW 以上即可参与，中标率超过 96%。不过储能在主拍卖的投标容量仅占整体约 0.1%（约 24 万 kW），大型储能多流向 LDA。最新的分区中标价格见本文补记。",
+   "a": "容量市场（主拍卖）在实际供需的 4 年前举办拍卖，对电源“存在”本身支付对价。储能于 1,000kW 以上即可参与。不过储能在主拍卖的投标容量仅占整体 1.0%（169 万 kW，2029年度），大型储能多流向 LDA。最新的分区中标价格见本文补记。",
    "q": "容量市场如何向储能支付收入？"
   }
  ]

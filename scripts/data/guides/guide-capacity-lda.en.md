@@ -4,9 +4,9 @@ lang: en
 title: Japan Capacity Market, LDA & Tolling Guide | ScienceX
 h1: Capacity Market, LDA, Tolling and Full Merchant — How a Battery's Long-Term Revenue Is Built in Japan
 description: Japan capacity market prices, LDA 20-year income and award rates, tolling and full merchant, in one guide.
-columns: en/column-capacity-market, en/column-lda, en/column-auction, en/column-merchant, en/column-long-term-contract
+columns: en/column-capacity-market, en/column-capacity-market-battery, en/column-lda, en/column-lda-rounds, en/column-auction, en/column-merchant, en/column-long-term-contract
 published: 2026-11-22
-modified: 2026-11-23
+modified: 2026-12-20
 ---
 
 ## @tldr
@@ -19,9 +19,9 @@ modified: 2026-11-23
 
 The capacity market is run by the Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO) to secure future supply capability (kW) in advance. Unlike JEPX, where energy (kWh) itself is bought and sold, and the balancing market, where balancing capacity (ΔkW) is traded, it buys "the existence, in a specified year, of the generating and discharging capability that will be needed." A resource is paid for being available as supply capability and standing ready, whether or not it actually runs.
 
-At its center is the main auction, held four years before the delivery year. Batteries can take part from 1,000 kW; the auction uses a single price (the price of the last successful bidder applies to everyone), and contracts are in principle for one year. Existing and new resources compete on the same footing.
+At its center is the main auction, held four years before the delivery year. Batteries can take part if their counted capacity (expected capacity) is 1,000 kW or more and they can keep delivering for 3 hours or more. Prices are set by bidding, and within an area most winners are paid the same price (from fiscal 2030, when the highest winning bid is above the reference price, winners who bid above it are paid their own bid). Contracts are in principle for one year. Existing and new resources compete on the same footing.
 
-more: Read more: [The Capacity Market Main Auction and Batteries — How Clearing Prices Have Moved and How They Feed Through to Revenue](/en/column-capacity-market)
+more: Read more: [How capacity market clearing prices have moved — a market that pays for "power you can deliver" years ahead](/en/column-capacity-market)
 
 ## What the LDA (Long-Term Decarbonized Power Source Auction) is
 
@@ -31,7 +31,7 @@ Market profit is partly refunded. What is known as the "90% refund rule" is actu
 
 Only new construction, replacement and renovation projects are eligible. For batteries, the minimum bid capacity is 30 MW from Round 2 (10 MW in Round 1), operation of 6 hours or more is required from Round 3, supply must start within 4 years of winning, and obtaining a connection study response is a prerequisite for bidding.
 
-more: Read more: [What is the Long-Term Decarbonized Power Source Auction (LDA)? — A Complete Guide to the 20-Year Fixed Revenue Mechanism](/en/column-lda)
+more: Read more: [What is the LDA (Long-Term Decarbonized Power Source Auction)? — a set amount, paid for 20 years](/en/column-lda)
 
 ## What a tolling contract is — fixing revenue with a long-term contract
 
@@ -47,13 +47,13 @@ more: Read more: [What Is a Tolling Contract?](/en/column-long-term-contract)
 
 Full merchant is an operating policy under which a battery project runs solely on market revenue from JEPX (the wholesale power market), the balancing market and the capacity market, without relying on fixed-income contracts such as the LDA. "Merchant" means having no long-term fixed-price contract, so whatever is sold in the market becomes revenue as it is; bearing the fluctuation of that market price yourself is called "merchant risk."
 
-Capacity revenue comes not from the LDA's 20-year fixed capacity payment but from the main auction (4-year forward, single-year contract), and the owner bears all market price fluctuation. Because cash-flow forecasts are uncertain, project finance is difficult to structure, so self-funding or corporate finance is the main approach.
+Capacity revenue comes not from the LDA's 20-year fixed capacity payment but from the main auction (4-year forward, single-year contract), and the owner bears all market price fluctuation. In Japan, project finance repaid from market revenue alone has also been arranged (Tanagawa; see the section on long-term contracts below).
 
-more: Read more: [What Is Full Merchant? — Economics of Battery Business Without LDA](/en/column-merchant)
+more: Read more: [What does "merchant" mean? — battery storage plants whose income is set by market prices](/en/column-merchant)
 
 ## How capacity market clearing prices have moved, and the gap between areas
 
-Main auction prices have swung widely. The Round 1 clearing price (¥14,137/kW) was a high price close to the upper end of the demand curve; in Round 2 (¥3,495/kW) it fell sharply to about a quarter of that, and it has been on an upward trend since. The overall average unit price (after the deduction for transitional measures):
+Main auction prices have swung widely. The average per kW for a year (the overall average unit price, after the deduction for transitional measures) fell to about a third in Round 2, then rose four rounds in a row:
 
 | Round | Delivery year | Overall average unit price |
 |---|---|---|
@@ -66,13 +66,15 @@ Main auction prices have swung widely. The Round 1 clearing price (¥14,137/kW) 
 
 In Round 6, whose results came out on January 20, 2026, the overall average unit price of ¥13,303/kW was above even Round 5's ¥11,134. The total contracted amount, approximately ¥2.2094 trillion, is the highest on record.
 
-Prices split by area. In Round 5, the highest areas (Hokkaido, Tohoku and Tokyo) were pinned to the price cap of ¥14,812/kW and the lowest (Hokuriku, Kansai, Chugoku and Shikoku) cleared at ¥8,785/kW, a gap of about 70%. In Round 6 the areas split into four blocks: Kyushu ¥15,112/kW, Tohoku and Tokyo ¥15,111/kW, Hokkaido ¥14,972/kW, and Chubu, Hokuriku, Kansai, Chugoku and Shikoku ¥12,388/kW; the gap between the highest and the lowest narrowed to about 20%. Because capacity market revenue is a fixed income per kW, the gap in unit price feeds straight through as a gap in annual revenue.
+For Round 7 (fiscal 2030), bids closed in October 2026, and the results, due in December, were pushed back to some time in January (OCCTO, 18 December 2026). From this round the reference price (index price) is ¥20,911 (¥10,075 last time) and the price cap is ¥31,366.5. When the highest winning bid is above the reference price, winners who bid above it are paid their own bid, and winners who bid at or below it are paid the reference price. The transitional measures ended from fiscal 2030.
 
-The award rate for batteries is over 96%, so almost all of the volume offered is awarded. Even so, battery bids in the main auction remain at about 0.1% of the total (about 240,000 kW), and most large batteries have gone to the LDA in pursuit of 20 years of fixed income.
+Prices split by area. In Round 5, the highest areas (Hokkaido, Tohoku and Tokyo) were pinned to the price cap of ¥14,812/kW and the lowest (Hokuriku, Kansai, Chugoku and Shikoku) cleared at ¥8,785/kW, a gap of ¥6,027 (about 70%). In Round 6 the areas split into four blocks: Kyushu ¥15,112/kW, Tohoku and Tokyo ¥15,111/kW, Hokkaido ¥14,972/kW, and Chubu, Hokuriku, Kansai, Chugoku and Shikoku ¥12,388/kW; the gap between the highest and the lowest narrowed to ¥2,724 (about 20%). Because capacity market revenue is a fixed income per kW, the gap in unit price feeds straight through as a gap in annual revenue.
 
-Sources: OCCTO clearing results for each round / Round 6 (published January 20, 2026; corrected January 23) / Agency for Natural Resources and Energy, "On the Capacity Market" (January 23, 2026, Document 3-3). Covers the rounds published as of October 2, 2026, up to Round 6.
+A battery is not counted at its full output. The share counted (the adjustment factor) depends on how long it can keep delivering: a 4-hour battery counts as 61–91% of its output, depending on area and month (Tokyo 61–81%). A 2 MW, 4-hour plant that wins at the fiscal 2027 additional auction price (¥10,361/kW in every area) receives ¥1.13–1.47 million a month, depending on area.
 
-more: Read more: [The Capacity Market Main Auction and Batteries](/en/column-capacity-market)
+Sources: OCCTO clearing results for each round / Round 6 (published January 20, 2026; corrected January 23) / Agency for Natural Resources and Energy, "On the Capacity Market" (January 23, 2026, Document 3-3). Round 7 (fiscal 2030) reference price, cap and pricing rule: OCCTO, main auction guidelines and demand curve for fiscal 2030 (30 July 2026); the delay of results: OCCTO notice of 18 December 2026.
+
+more: Read more: [How capacity market clearing prices have moved](/en/column-capacity-market) / [How much can a battery storage plant receive from the capacity market? — a 4-hour battery counts as 60–90% of its output](/en/column-capacity-market-battery)
 
 ## LDA results, and the Round 4 schedule
 
@@ -84,13 +86,13 @@ more: Read more: [The Capacity Market Main Auction and Batteries](/en/column-cap
 
 In Round 3, battery bids fell to 2,731MW, about 40% of Round 2, and the win rate rose to approx. 46% (LiB 36%, non-LiB 58%). The 19 projects awarded are the lowest of the three rounds, and the average award per project is approx. 66MW. The weighted average contract price (all decarbonized sources) was 58,000 yen/kW/year in Round 1 and 68,000 yen/kW/year in Round 2.
 
-From Round 3, the total cap for batteries, pumped hydro and LDES became 0.8GW, of which the LiB + pumped hydro replacement category is 0.4GW. The required operating duration rose from 3+ hours to continuous 6+ hours, and cell procurement from a specific country was limited to less than 30%.
+From Round 3, the total cap for batteries, pumped hydro and LDES became 0.8GW, of which the LiB + pumped hydro replacement category is 0.4GW. When total volume fell short, each category could award up to twice its cap, and in Round 3, 819,000kW and 886,000kW were actually awarded in the two categories. The required operating duration rose from 3+ hours to continuous 6+ hours, and cell procurement from a specific country was limited to less than 30%.
 
-OCCTO published the Round 4 call for bids on September 2, 2026. Bids are accepted from January 19 to 26, 2027. Before that came business operator registration (October 13–16, 2026) and power source registration (October 19–23), and a bid cannot be placed if these deadlines are missed (the column was confirmed as of September 27, 2026; both registration windows had passed by November 22, 2026). The solicitation cap is 400MW for lithium-ion batteries (LiB) and 400MW for non-LiB batteries; pumped hydro and LDES share a separate 400MW category. "Certified" LiB, using cells made at the manufacturer's own site by a manufacturer holding a supply assurance plan certification under the Economic Security Promotion Act (OEM not included), is awarded first, and LiB without certification may be awarded only if capacity remains in the category.
+OCCTO published the Round 4 call for bids on September 2, 2026. Bids are accepted from January 19 to 26, 2027, with results expected about three months after bidding closes. Before that came business operator registration (October 13–16, 2026) and power source registration (October 19–23), and a bid cannot be placed if these deadlines are missed (both registration windows have passed). The solicitation cap is 400MW for lithium-ion batteries (LiB) and 400MW for non-LiB batteries; pumped hydro and LDES share a separate 400MW category. In each battery category, bids are stacked from the cheapest, and awards run up to the first bid that takes the total past 400MW; there is no widening to twice the cap as in Round 3. "Certified" LiB, using cells made at the manufacturer's own site by a manufacturer holding a supply assurance plan certification under the Economic Security Promotion Act (OEM not included), is awarded first, and LiB without certification may be awarded only if capacity remains in the category.
 
 Sources: OCCTO Long-Term Decarbonized Power Source Auction contract results (published April 26, 2024, April 28, 2025 and May 13, 2026) / OCCTO Call for Bids (FY2026 bidding, published September 2, 2026).
 
-more: Read more: [What is the Long-Term Decarbonized Power Source Auction (LDA)?](/en/column-lda)
+more: Read more: [Batteries in the Long-Term Decarbonized Power Source Auction — wins in Rounds 1–3, and the categories in Round 4](/en/column-lda-rounds)
 
 ## How long contracts run, and who is signing them
 
@@ -106,9 +108,9 @@ more: Read more: [What Is a Tolling Contract?](/en/column-long-term-contract)
 
 ## What to watch
 
-- The main auction uses single-year contracts, so the clearing price moves every year; sharp falls such as Round 1's ¥14,137 → Round 2's ¥3,495 have actually happened. A design that leans revenue on the capacity market alone is high-risk; it only works on the premise of stacking with JEPX and the balancing market. (en/column-capacity-market)
+- The main auction uses single-year contracts, so the clearing price moves every year; sharp falls such as the average going from ¥9,534 in Round 1 to ¥3,109 in Round 2 have actually happened. A design that leans revenue on the capacity market alone is high-risk; it only works on the premise of stacking with JEPX and the balancing market. (en/column-capacity-market)
 - Winning the LDA is not guaranteed. In Round 2 only 1 in 5 bids succeeded, and the biggest differentiators are obtaining the connection study response in advance and low interconnection costs. With 6 continuous hours required from Round 3, 3–4 hour LiB batteries find it difficult to take part. (en/column-lda)
-- Full merchant has to build in the downward trend of balancing market price caps (19.51 to 15 yen, then 10 yen from delivery on September 1, 2026; a further cut to 7.21 yen is also part of the design). (en/column-merchant)
+- Full merchant income also moves when market rules change. The price cap for Primary Reserve, Secondary Reserve 1 and the composite product fell from 19.51 yen to 15 yen (14 March 2026) and to 10 yen (for delivery from 1 September 2026). Whether to change it again will be decided by watching the market; nothing has been decided yet. Plans should also count the case where the cap changes. (en/column-merchant)
 - Tolling presumes that the payer of the fixed fee (a major utility, gas company, etc.) is investment-grade equivalent or backed by a parent guarantee. Weak credit means no long-term debt. (en/column-long-term-contract)
 
 ## Which to choose — main auction, LDA, tolling or full merchant
@@ -118,18 +120,18 @@ While both fall under the "capacity market" framework, the main auction and the 
 | Item | Main auction | LDA |
 |---|---|---|
 | Contract period | 1 year (annual) | 20 years in principle |
-| Auction format | Single-price | Multi-price |
+| Price received | The auction price (most winners in an area get the same) | Your own bid |
 | Eligible sources | All sources, existing and new | New construction, replacement, renovation only |
-| Min. battery capacity | 1,000kW | 30,000kW (from Round 2) |
+| Battery entry conditions | Expected capacity 1,000kW+, 3 hours+ | 30,000kW+, 6 hours+ (from Round 3) |
 | Revenue from other markets | No restrictions (all of it retained) | Obligation to refund ~90% |
 
 The column's decision framework is four questions. Existing asset? Main auction only (the LDA is not open to it). Under 30MW? Main auction only. Need project finance? Prioritize the LDA. Can you bear market price volatility risk (and do you have market operations capability)? Main auction plus 3-market full merchant; if you want to limit risk, the LDA.
 
-Sources that win the LDA do not take part in the main auction; if unsuccessful in the LDA, they can take part in the main auction again. For projects over 30MW, a "two-stage" approach — bid in the LDA first and switch to full merchant if unsuccessful — is also an option.
+A plant that wins the LDA cannot bid in the main or additional auctions during its 20 years (except for the fiscal year it starts running). A plant that won the main auction cannot, as a rule, bid in the LDA. If unsuccessful in the LDA, it can bid in the main or additional auctions. For projects over 30MW, a "two-stage" approach — bid in the LDA first and switch to full merchant if unsuccessful — is also an option.
 
 With long-term contracts included, the questions to ask are: which of merchant, tolling, floor or LDA; over how many years; at what price; and who is the counterparty. And whichever of the main auction and the LDA you take part in, whether you can secure a suitable site with low grid connection costs is the biggest variable in profitability.
 
-more: Read more: [Main Auction vs LDA — 7 Key Differences](/en/column-auction) / [What Is Full Merchant?](/en/column-merchant) / [What Is a Tolling Contract?](/en/column-long-term-contract)
+more: Read more: [The capacity market's main auction and the LDA — which can a battery storage plant bid in?](/en/column-auction) / [What does "merchant" mean?](/en/column-merchant) / [What Is a Tolling Contract?](/en/column-long-term-contract)
 
 ## @faq
 
@@ -137,10 +139,13 @@ more: Read more: [Main Auction vs LDA — 7 Key Differences](/en/column-auction)
 An arrangement in which the owner hands a storage asset's capacity and dispatch rights to a counterparty (the offtaker) for a fixed fee, and the offtaker takes on the market-price risk. In Japan it is used almost interchangeably with "offtake contract." Every domestic offtake we could confirm was 20 years.
 
 ### How have Japan's capacity market clearing prices moved?
-The overall average unit price (after the deduction for transitional measures) was ¥9,534/kW in Round 1 (delivery year FY2024), ¥3,109 in Round 2, ¥5,226 in Round 3, ¥7,847 in Round 4, ¥11,134 in Round 5 and ¥13,303/kW in Round 6 (delivery year FY2029). After the clearing price fell sharply from ¥14,137 to ¥3,495 in Round 2, prices turned upward, and the total contracted amount in Round 6, approximately ¥2.2094 trillion, is the highest on record.
+The overall average unit price (after the deduction for transitional measures) was ¥9,534/kW in Round 1 (delivery year FY2024), ¥3,109 in Round 2, ¥5,226 in Round 3, ¥7,847 in Round 4, ¥11,134 in Round 5 and ¥13,303/kW in Round 6 (delivery year FY2029). After a sharp fall in Round 2, prices rose four rounds in a row, and the total contracted amount in Round 6, approximately ¥2.2094 trillion, is the highest on record. Round 7 (fiscal 2030) results are expected in January 2027.
 
 ### Has any area cleared at the capacity market price cap?
-Yes. In Round 5, Hokkaido, Tohoku and Tokyo cleared at the price cap of ¥14,812/kW, while the lowest areas, Hokuriku, Kansai, Chugoku and Shikoku, cleared at ¥8,785/kW, a gap of about 70%. In Round 6 the gap between the highest and the lowest narrowed to about 20%.
+Yes. In Round 5, Hokkaido, Tohoku and Tokyo cleared at the price cap of ¥14,812/kW, while the lowest areas, Hokuriku, Kansai, Chugoku and Shikoku, cleared at ¥8,785/kW, a gap of ¥6,027 (about 70%). In Round 6 the gap between the highest and the lowest narrowed to ¥2,724 (about 20%).
+
+### How much can a 2 MW battery receive from the capacity market?
+If a 2 MW, 4-hour (8 MWh) plant wins at the fiscal 2027 additional auction price (¥10,361/kW a year in every area), it receives ¥1.13–1.47 million a month, depending on area. A 4-hour battery is counted at 61–91% of its output, depending on area and month, not at its full output (COLUMN 28-2).
 
 ### What is the LDA (Long-Term Decarbonized Power Source Auction)?
 A scheme the government created in FY2023 as part of the capacity market, managed by OCCTO. It is open to new construction, replacement and renovation only, and a winner is paid a fixed amount covering fixed costs for 20 years. Market trading profit is refunded in three tiers (refund rates of 95%, 90% and 85%), while 100% of the LDA fixed income stays with the operator. Batteries need 30 MW or more from Round 2 and 6 hours or more of operation from Round 3.
@@ -149,7 +154,7 @@ A scheme the government created in FY2023 as part of the capacity market, manage
 Running a battery project solely on market revenue from JEPX, the balancing market and the capacity market, without fixed-income contracts such as the LDA. "Merchant" means having no long-term fixed-price contract, so whatever is sold in the market becomes revenue as it is; bearing that price fluctuation yourself is called "merchant risk."
 
 ### Can a battery take part in both the main auction and the LDA?
-Sources that win the LDA do not take part in the main auction. If unsuccessful in the LDA, they can take part in the main auction again.
+A plant that wins the LDA cannot bid in the main or additional auctions during its 20 years (except for the fiscal year it starts running). A plant that won the main auction cannot, as a rule, bid in the LDA. If unsuccessful in the LDA, it can bid in the main or additional auctions.
 
 ## @next
 

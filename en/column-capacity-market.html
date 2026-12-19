@@ -83,7 +83,7 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;ba
 .article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
 .article-header h1 em{font-style:normal;color:var(--accent-light)}
 .header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
-.article-body{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
 h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
 h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
 p{margin-bottom:20px}
@@ -91,64 +91,238 @@ p{margin-bottom:20px}
 .highlight-box strong{color:var(--navy)}
 .warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
 .data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
-.data-box .num{font-family:'Noto Sans JP',sans-serif;font-weight:700;color:var(--navy);font-size:1.1em}
 .source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
-.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.88em}
-.comparison-table th{background:var(--navy);color:#fff;padding:12px 16px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
-.comparison-table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
 .comparison-table tr:nth-child(even){background:var(--light-bg)}
 .comparison-table .em{font-weight:700;color:var(--navy)}
-.faq-item{border-bottom:1px solid var(--border);padding:20px 0}
-.faq-item:last-child{border-bottom:none}
-.faq-q{font-weight:700;color:var(--navy);margin-bottom:10px}
-.faq-q::before{content:'Q. ';color:var(--accent)}
-.faq-a{font-size:.95em;color:var(--text)}
-.faq-a::before{content:'A. ';color:var(--text-light);font-weight:700}
 .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
 .back-link:hover{opacity:.7}
 .cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
 .cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
 .cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
-.cta-btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
 .cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
-.next-link{display:flex;align-items:center;justify-content:space-between;background:var(--light-bg);border:1px solid var(--border);border-radius:8px;padding:20px 24px;margin-top:32px;text-decoration:none;transition:all .2s}
-.next-link:hover{border-color:var(--accent);box-shadow:0 2px 12px rgba(196,154,60,.15)}
-.next-link-label{font-size:.78em;color:var(--text-light);margin-bottom:4px}
-.next-link-title{font-weight:700;color:var(--navy);font-size:.95em}
-.next-link-arrow{font-size:1.4em;color:var(--accent)}
-@media(max-width:768px){.article-body{padding:32px 16px 60px}h2{font-size:1.2em}.comparison-table{font-size:.8em}.comparison-table th,.comparison-table td{padding:8px 10px}}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
 .author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
 .author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
 .author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* Figures that do not fit the 712px text column widen beyond it rather than shrinking the type;
+   only when the screen is narrower than that do they scroll sideways inside. */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
 .ja-tag{display:inline-block;margin-left:.35em;padding:0 .4em;font-size:.66em;font-weight:700;letter-spacing:.07em;color:#A07916;background:rgba(196,154,60,.15);border-radius:2px;vertical-align:.14em;text-decoration:none}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
 </style>
-<title>Capacity Market Main Auction: Battery Clearing Prices | ScienceX</title>
-<meta name="description" content="Japan's capacity market main auction, Rounds 1–6: record ¥13,303/kW average, area prices in four blocks, award rates, and how it differs from the LDA.">
+<title>How capacity market clearing prices have moved | ScienceX</title>
+<meta name="description" content="For fiscal 2029, the average price was ¥13,303 per kW a year. That is the highest of the 6 rounds.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/en/column-capacity-market">
-<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-capacity-market">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-capacity-market">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-capacity-market">
 <link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-capacity-market">
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-capacity-market">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Capacity Market Main Auction: Battery Clearing Prices | ScienceX">
-<meta property="og:description" content="Japan's capacity market main auction, Rounds 1–6: record ¥13,303/kW average, area prices in four blocks, award rates, and how it differs from the LDA.">
+<meta property="og:title" content="How capacity market clearing prices have moved | ScienceX">
+<meta property="og:description" content="For fiscal 2029, the average price was ¥13,303 per kW a year. That is the highest of the 6 rounds.">
 <meta property="og:url" content="https://www.scix.co.jp/en/column-capacity-market">
-<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Capacity Market Main Auction: Battery Clearing Prices | ScienceX">
-<meta name="twitter:description" content="Japan's capacity market main auction, Rounds 1–6: record ¥13,303/kW average, area prices in four blocks, award rates, and how it differs from the LDA.">
-<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m-en.png">
+<meta name="twitter:title" content="How capacity market clearing prices have moved | ScienceX">
+<meta name="twitter:description" content="For fiscal 2029, the average price was ¥13,303 per kW a year. That is the highest of the 6 rounds.">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-06-18">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "The Capacity Market Main Auction and Batteries — How Clearing Prices Have Moved and How They Feed Through to Revenue",
-  "description": "Clearing prices in Japan's capacity market main auction from Round 1 to Round 6 (delivery year FY2029, published January 2026), organized from primary sources: the overall average unit price reached a record ¥13,303/kW, area prices split into four blocks, award rates, how the auction feeds through to battery revenue, and how it differs from the LDA.",
-  "inLanguage": "en",
+  "headline": "How capacity market clearing prices have moved — a market that pays for \"power you can deliver\" years ahead | ScienceX",
+  "description": "For fiscal 2029, the average price was ¥13,303 per kW a year. That is the highest of the 6 rounds.",
   "author": {
     "@type": "Person",
     "@id": "https://www.scix.co.jp/company#shinya-nakashima",
@@ -166,72 +340,21 @@ p{margin-bottom:20px}
   },
   "image": {
     "@type": "ImageObject",
-    "url": "https://www.scix.co.jp/img/ogp-m-en.png",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
     "width": 1200,
     "height": 630
   },
   "datePublished": "2026-06-18",
-  "dateModified": "2026-12-02",
-  "mainEntityOfPage": "https://www.scix.co.jp/en/column-capacity-market"
+  "dateModified": "2026-12-20",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://www.scix.co.jp/en/column-capacity-market",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 28",
+    "url": "https://www.scix.co.jp/en/column-capacity-market"
+  }
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is the capacity market main auction?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It is a market run by the Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO) to secure future supply capability (kW) in advance. The auction is held four years before the delivery year, and it pays resources for being available and standing ready. It uses a single-price method, contracts are in principle for one year, all generation sources, existing or new, can take part, and batteries can participate from 1,000 kW."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How have capacity market clearing prices moved?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The overall average unit price (after the deduction for transitional measures) was ¥9,534/kW in Round 1 (delivery year FY2024), ¥3,109 in Round 2, ¥5,226 in Round 3, ¥7,847 in Round 4, ¥11,134 in Round 5 and ¥13,303/kW in Round 6 (delivery year FY2029). After the clearing price fell sharply from ¥14,137 to ¥3,495 in Round 2, prices turned upward, and the total contracted amount in Round 6, approximately ¥2.2094 trillion, is the highest on record (OCCTO published figures; aggregation by the Agency for Natural Resources and Energy)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does capacity market revenue depend on where the battery is located?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. In Round 5, Hokkaido, Tohoku and Tokyo cleared at the price cap of ¥14,812/kW, Kyushu at ¥13,177, Chubu at ¥10,280, and Hokuriku, Kansai, Chugoku and Shikoku at ¥8,785/kW, a gap of about 70% between the highest and the lowest. In Round 6, Kyushu cleared at ¥15,112, Tohoku and Tokyo at ¥15,111, Hokkaido at ¥14,972, and Chubu, Hokuriku, Kansai, Chugoku and Shikoku at ¥12,388/kW; the gap narrowed to about 20%, but the same battery still earns different capacity market revenue depending on the area where it is installed."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does the capacity market main auction differ from the LDA?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The main auction uses contracts of in principle one year, a single price and covers all generation sources; existing batteries and projects below 30,000 kW can take part, and they keep all of their revenue from other markets. The LDA (Long-Term Decarbonized Power Source Auction) is for new builds only, with contracts of in principle 20 years and multi-price bidding, and it carries an obligation to refund most revenue from other markets. A detailed comparison of the two is in the column 'Main Auction vs LDA'."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What are the price cap and the indicative price in the capacity market, and what were they?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Unit prices are capped by the demand curve. In Round 5 (delivery year FY2028), Hokkaido, Tohoku and Tokyo cleared at ¥14,812/kW, pinned to the price cap, while Kyushu cleared at 89% of the cap, Chubu at 69%, and Hokuriku, Kansai, Chugoku and Shikoku at 59%. In Round 6 (FY2029), for the first time apart from Round 1, area prices exceeded the indicative price (¥10,075/kW) in every area."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does the capacity market differ from the balancing market?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The capacity market, run by OCCTO, pays for the existence of generating and discharging capability in a specified year, whether or not the resource actually runs. The balancing market, operated by EPRX, trades balancing capacity (ΔkW): payment for waiting in a state where output can be raised or lowered. JEPX is where electrical energy (kWh) itself is bought and sold, and a battery stacks revenue across all three."
-      }
-    }
-  ]
-}
-</script>
-<meta property="article:published_time" content="2026-06-18">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -258,7 +381,7 @@ p{margin-bottom:20px}
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "The Capacity Market Main Auction and Batteries — How Clearing Prices Have Moved and How They Feed Through to Revenue",
+      "name": "How capacity market clearing prices have moved — a market that pays for \"power you can deliver\" years ahead",
       "item": "https://www.scix.co.jp/en/column-capacity-market"
     }
   ]
@@ -268,166 +391,74 @@ p{margin-bottom:20px}
 </head>
 <body>
 <script src="/header.js"></script>
-<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge" style="color:#555555;text-decoration:none">Knowledge</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge#cat-market" style="color:#555555;text-decoration:none">Revenue &amp; Markets</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/en/guide-capacity-lda" style="color:#555555;text-decoration:none">Japan Capacity Market, LDA &amp; Tolling Guide</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">The Capacity Market Main Auction and Batteries</span></nav>
-<div class="article-header">
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 28 pages"><button type="button" class="sxgo" data-d="l" aria-label="Scroll left" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/en/column-capacity-market" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">Overview</span></a></li><li><a class="sxa" target="_top" href="/en/column-capacity-market-battery" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">Payment</span></a></li><li><a class="sxa" target="_top" href="/en/column-lda" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxt">LDA</span></a></li><li><a class="sxa" target="_top" href="/en/column-lda-rounds" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxt">Results</span></a></li><li><a class="sxa" target="_top" href="/en/column-auction" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxt">Compare</span></a></li><li><a class="sxa" target="_top" href="/en/column-merchant" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxt">Merchant</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="Scroll right" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge" style="color:#555555;text-decoration:none">Knowledge</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge#cat-capacity" style="color:#555555;text-decoration:none">20-year income</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/en/guide-capacity-lda" style="color:#555555;text-decoration:none">Japan Capacity Market, LDA &amp; Tolling Guide</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">How capacity market clearing prices have moved — a market that pays for "power you can deliver" years ahead</span></nav>
+<div class="article-header c57head">
   <div class="header-inner">
     <div class="header-meta">
       <span class="header-num">COLUMN 28</span>
-      <span class="header-tag">Regulatory Guide</span>
-      <time class="header-date" datetime="2026-06-18">2026.06.18</time>
+      <span class="header-tag">The capacity market and 20-year fixed income</span>
+      <time class="header-date" datetime="2026-06-18">Published June 18, 2026</time><span class="header-upd">| Updated <time datetime="2026-12-20">December 20, 2026</time></span>
     </div>
-    <h1>The Capacity Market Main Auction and Batteries<br>— <em>How Clearing Prices Have Moved</em> and How They Feed Through to Revenue</h1>
-    <p class="header-desc">The main auction of the capacity market, which secures future supply capability (kW), gives a battery fixed revenue "simply for being available." We set out, from OCCTO's published data, how clearing prices have swung from Round 1 to Round 6 (published January 2026), how unit prices differ by area, and how all this feeds through to the revenue of a battery business.</p>
+    <h1>How capacity market clearing prices have moved <br><span class="c57sub">— a market that pays for "power you can deliver" years ahead</span></h1>
   </div>
+</div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">Answer</span>For fiscal 2029, the average price was ¥13,303 per kW a year. That is the highest of the 6 rounds</h2>
+<figure class="c57fig c57big c57-fig ccap-f28-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">Figure 1</span>　Average main auction price (per kW, for one year)</figcaption><style>figure.ccap-f28-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.ccap-f28-1 svg.c57-svg{display:block;width:100%;height:auto}figure.ccap-f28-1 .c57n{display:none}@media(max-width:900px){figure.ccap-f28-1 .c57w{display:none}figure.ccap-f28-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.ccap-f28-1 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 460" role="img" aria-label="Bar chart of the average main auction price in Japan's capacity market: Round 1 (fiscal 2024) ¥9,534, Round 2 ¥3,109, Round 3 ¥5,226, Round 4 ¥7,847, Round 5 ¥11,134, Round 6 (fiscal 2029) ¥13,303 per kW for one year. Results for fiscal 2030 (Round 7) are due in January; reference price ¥20,911, cap ¥31,366.5." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccap-f28-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="30" y="30" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700">¥/kW (one year)</text><g transform="translate(0 0) scale(1.000)"><rect x="435.7" y="18" width="16" height="14" rx="3" fill="#0E7490"/><text x="458.7" y="30" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700">Average price</text></g><circle cx="615.3" cy="24.8" r="6.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="2"/><text x="628.3" y="30" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700">Reference price set by the government</text><line x1="96" y1="380" x2="975" y2="380" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="88" y="385" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">0</text><line x1="96" y1="287.1" x2="975" y2="287.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="88" y="292.1" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">10,000</text><line x1="96" y1="194.1" x2="975" y2="194.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="88" y="199.2" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">20,000</text><line x1="96" y1="101.2" x2="975" y2="101.2" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="88" y="106.2" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">30,000</text><rect x="116.3" y="291.4" width="60" height="88.6" rx="0" fill="#0E7490"/><circle cx="146.3" cy="292.4" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="146.3" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">¥9,534</text><text x="146.3" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">Round 1</text><text x="146.3" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">fiscal 2024</text><rect x="217" y="351.1" width="60" height="28.9" rx="0" fill="#0E7490"/><circle cx="247" cy="292.9" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="247" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">¥3,109</text><text x="247" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">Round 2</text><text x="247" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">fiscal 2025</text><rect x="317.7" y="331.4" width="60" height="48.6" rx="0" fill="#0E7490"/><circle cx="347.7" cy="291.2" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="347.7" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">¥5,226</text><text x="347.7" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">Round 3</text><text x="347.7" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">fiscal 2026</text><rect x="418.3" y="307.1" width="60" height="72.9" rx="0" fill="#0E7490"/><circle cx="448.3" cy="289.2" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="448.3" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">¥7,847</text><text x="448.3" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">Round 4</text><text x="448.3" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">fiscal 2027</text><rect x="519" y="276.5" width="60" height="103.5" rx="0" fill="#0E7490"/><circle cx="549" cy="288.2" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="549" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">¥11,134</text><text x="549" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">Round 5</text><text x="549" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">fiscal 2028</text><rect x="619.7" y="256.4" width="60" height="123.6" rx="0" fill="#0E7490"/><circle cx="649.7" cy="286.4" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="649.7" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">¥13,303</text><text x="649.7" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">Round 6</text><text x="649.7" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">fiscal 2029</text><rect x="724" y="58" width="246" height="322" rx="10" fill="#F7F9FC" stroke="#8C96AE" stroke-width="1.6" stroke-dasharray="7 6"/><line x1="740" y1="88.5" x2="954" y2="88.5" stroke="#1F2A48" stroke-width="3" stroke-linecap="round"/><text x="847" y="78.5" font-size="16" fill="#1F2A48" text-anchor="middle" font-weight="800">Cap ¥31,366.5</text><line x1="740" y1="185.7" x2="954" y2="185.7" stroke="#3F4757" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 5"/><text x="847" y="175.7" font-size="16" fill="#3F4757" text-anchor="middle" font-weight="800">Reference ¥20,911</text><circle cx="847" cy="185.7" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="847" y="278.1" font-size="17" fill="#1F2A48" text-anchor="middle" font-weight="800">Results in January</text><text x="847" y="404" font-size="17" fill="#1F2A48" text-anchor="middle" font-weight="800">Not out yet</text><text x="847" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">Round 7</text><text x="847" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">fiscal 2030</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 493" role="img" aria-label="Bar chart of the average main auction price in Japan's capacity market: Round 1 (fiscal 2024) ¥9,534, Round 2 ¥3,109, Round 3 ¥5,226, Round 4 ¥7,847, Round 5 ¥11,134, Round 6 (fiscal 2029) ¥13,303 per kW for one year. Results for fiscal 2030 (Round 7) are due in January; reference price ¥20,911, cap ¥31,366.5." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccap-f28-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="10" y="20" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">¥/kW (one year)</text><rect x="10" y="31.5" width="16" height="14" rx="3" fill="#0E7490"/><text x="33" y="43.5" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">Average price</text><circle cx="17" cy="64.8" r="6.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="2"/><text x="30" y="69.5" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">Reference price set by the government</text><line x1="104" y1="92" x2="104" y2="394" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="104" y="411" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">0</text><line x1="159.6" y1="92" x2="159.6" y2="394" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="159.6" y="411" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">10,000</text><line x1="215.2" y1="92" x2="215.2" y2="394" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="215.2" y="411" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">20,000</text><line x1="270.9" y1="92" x2="270.9" y2="394" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="270.9" y="411" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">30,000</text><text x="8" y="114" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Round 1</text><text x="8" y="131" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">fiscal 2024</text><rect x="104" y="108" width="53" height="18" rx="0" fill="#0E7490"/><circle cx="156.4" cy="117" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="122" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">¥9,534</text><text x="8" y="156" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Round 2</text><text x="8" y="173" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">fiscal 2025</text><rect x="104" y="150" width="17.3" height="18" rx="0" fill="#0E7490"/><circle cx="156.1" cy="159" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="164" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">¥3,109</text><text x="8" y="198" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Round 3</text><text x="8" y="215" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">fiscal 2026</text><rect x="104" y="192" width="29.1" height="18" rx="0" fill="#0E7490"/><circle cx="157.2" cy="201" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="206" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">¥5,226</text><text x="8" y="240" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Round 4</text><text x="8" y="257" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">fiscal 2027</text><rect x="104" y="234" width="43.6" height="18" rx="0" fill="#0E7490"/><circle cx="158.3" cy="243" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="248" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">¥7,847</text><text x="8" y="282" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Round 5</text><text x="8" y="299" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">fiscal 2028</text><rect x="104" y="276" width="61.9" height="18" rx="0" fill="#0E7490"/><circle cx="158.9" cy="285" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="290" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">¥11,134</text><text x="8" y="324" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Round 6</text><text x="8" y="341" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">fiscal 2029</text><rect x="104" y="318" width="74" height="18" rx="0" fill="#0E7490"/><circle cx="160" cy="327" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="332" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">¥13,303</text><rect x="100" y="352" width="190" height="34" rx="6" fill="#F7F9FC" stroke="#8C96AE" stroke-width="1.4" stroke-dasharray="5 4"/><text x="8" y="366" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Round 7</text><text x="8" y="383" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">fiscal 2030</text><line x1="220.3" y1="356" x2="220.3" y2="382" stroke="#3F4757" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/><line x1="278.5" y1="356" x2="278.5" y2="382" stroke="#1F2A48" stroke-width="3" stroke-linecap="round"/><circle cx="220.3" cy="369" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="367" font-size="13" fill="#1F2A48" text-anchor="end" font-weight="800">Results</text><text x="352" y="383" font-size="13" fill="#1F2A48" text-anchor="end" font-weight="800">in Jan.</text><rect x="10" y="424" width="340" height="62.4" rx="10" fill="#F7F9FC" stroke="#8C96AE" stroke-width="1.2"/><text x="44" y="448.3" font-size="14" fill="#3F4757" text-anchor="start" font-weight="800">Reference ¥20,911</text><text x="44" y="470.5" font-size="14" fill="#1F2A48" text-anchor="start" font-weight="800">Cap ¥31,366.5</text><line x1="18" y1="444.1" x2="36" y2="444.1" stroke="#3F4757" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/><circle cx="27" cy="444.1" r="5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.6"/><line x1="27" y1="458.3" x2="27" y2="474.3" stroke="#1F2A48" stroke-width="3" stroke-linecap="round"/></svg></div><p class="c57figline">Prices fell sharply in Round 2, then rose 4 times in a row. The dots are the reference price set by the government.</p></figure>
+<!-- c57-top:end -->
 </div>
 <div class="article-body">
-<!-- scix-summary:begin -->
-<div class="sum3" data-scix-summary><div class="s3-t">In three lines</div><ol><li>Japan's capacity market main auction, run by OCCTO, secures supply capability (kW) four years ahead; batteries can bid from 1,000 kW.</li><li>The overall average unit price has risen every round since Round 2 (¥3,109/kW), reaching a record ¥13,303/kW in Round 6 (FY2029).</li><li>Batteries win over 96% of what they bid, but contracts run one year and prices move by year and area, so revenue is stacked with JEPX and the balancing market.</li></ol></div>
-<!-- scix-summary:end -->
-<!-- scix-update:begin -->
-<aside class="scix-update" data-scix-update><div class="su-t">Update as of November 2026</div><p>This article covers the rounds published as of October 2, 2026, up to Round 6. For the next round, Round 7 (delivery year FY2030), OCCTO's auction guidelines (July 30, 2026) set the bidding period at October 13–23, 2026 and the publication of clearing results for around December 2026 (planned). The demand curve published the same day sets the indicative price at ¥20,911/kW and the price cap at ¥31,366.5/kW, about twice Round 6's indicative price (¥10,075/kW). The pricing rule also changed from Round 6: where the highest winning bid exceeds the indicative price, the clearing price for resources that bid at or below the indicative price is the indicative price.</p><p class="su-src">Sources: <a href="https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf" target="_blank" rel="noopener">OCCTO, Capacity Market Main Auction Guidelines (delivery year FY2030), p. 9 (schedule) and p. 33 (price determination) — Japanese</a> (2026-07-30); <a href="https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf" target="_blank" rel="noopener">OCCTO, FY2026 Main Auction Demand Curve (delivery year FY2030), p. 2 — Japanese</a> (2026-07-30); <a href="https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/files/250731_mainauction_boshuyoukou_jitsujukyu2029.pdf" target="_blank" rel="noopener">OCCTO, Capacity Market Main Auction Guidelines (delivery year FY2029), pp. 32–33 (for comparison with the Round 6 rule) — Japanese</a> (2025-07-31)</p></aside>
-<!-- scix-update:end -->
-<a target="_top" href="/en/knowledge" class="back-link">← Back to Knowledge</a>
+<!-- c57-body:begin -->
+<p class="c57lead">Japan's capacity market (容量市場) buys, years in advance, "the ability to deliver power when it is needed". Each round sets the price by auction, and the price has moved a great deal from round to round.</p>
+<h2 id="s1">1. The capacity market buys "ability to deliver", not electricity</h2>
+<p>The market is run by the Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO; 電力広域的運営推進機関). OCCTO is a body licensed by the government. It watches whether Japan as a whole has enough power.</p>
+<p>What the market buys is not electricity itself (kWh). It buys the fact that, in a given fiscal year, you have the ability to deliver power (kW). Japan's fiscal year runs from April to March. A power plant or battery storage plant that wins is paid a set amount every month for that year.</p>
+<p>The main round is the "main auction" (メインオークション), held 4 years before the year of delivery. The price is set by the auction. Within one area, most winners are paid the same price (sections 3 and 4).</p>
+<h2 id="s2">2. How the price moved over 6 rounds</h2>
+<p>The price set by the auction is called the clearing price (約定価格). The average, per kW for one year, was as follows. Round 1 (for fiscal 2024) was ¥9,534, Round 2 ¥3,109 and Round 3 ¥5,226. Then it rose: Round 4 ¥7,847, Round 5 ¥11,134 and Round 6 (for fiscal 2029) ¥13,303.</p>
+<p>Japan is divided into 9 regions, one for each regional power company. These are called areas (管区). In Round 6, every area's price was above the reference price set by the government (the indicative price, ¥10,075). Apart from Round 1, this was the first time. The total paid came to about ¥2.2094 trillion nationwide.</p>
+<p>The government's papers give these reasons for the rise. The cost of goods went up, and so did the cost of keeping old power plants running. As a result, more power plants bid above the reference price. Tohoku and Tokyo did not have enough capability even when everything was added up. They were short areas for the second year in a row.</p>
+<h2 id="s3">3. Results for fiscal 2030 have been pushed back to January</h2>
+<p>Bids for Round 7 (for fiscal 2030) were taken from 13 to 23 October 2026. Results were due in December. On 18 December, OCCTO said they would be pushed back to some time in January. It is still checking the content of the bids.</p>
+<p>From this round, the reference price is ¥20,911 and the price cap is ¥31,366.5. Last time, the reference price was ¥10,075. The base for the reference price is an estimate of the cost of a gas-fired power plant. That estimate now uses 2023 prices instead of 2014 prices.</p>
+<p>One rule was also added to how prices are set. It applies when the highest winning bid is above the reference price. Winners who bid above the reference price are paid their own bid. Winners who bid at or below the reference price are paid the reference price. A rule that cut the pay of old power plants (transitional measures, 経過措置) ended from fiscal 2030.</p>
+<h2 id="s4">4. Prices differ by area</h2>
+<p>The lines between areas can carry only so much power. An area that is short of capability cannot borrow enough from the others. Only that area's price goes up. In Round 6, prices split 4 ways: Kyushu ¥15,112, Tohoku and Tokyo ¥15,111, and Hokkaido ¥14,972. Chubu, Hokuriku, Kansai, Chugoku and Shikoku were ¥12,388.</p>
+<figure class="c57fig c57big c57-fig ccap-f28-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">Figure 2</span>　Prices for fiscal 2029 split 4 ways</figcaption><style>figure.ccap-f28-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.ccap-f28-2 svg.c57-svg{display:block;width:100%;height:auto}figure.ccap-f28-2 .c57n{display:none}@media(max-width:900px){figure.ccap-f28-2 .c57w{display:none}figure.ccap-f28-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.ccap-f28-2 .c57n{max-width:none}}</style>
 
-<h2>What the Capacity Market Main Auction Is — A Market That Secures Future Supply Capability</h2>
-<p>The capacity market is run by the <strong>Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO)</strong> to secure future supply capability (kW) in advance. It differs both from JEPX, where electrical energy (kWh) itself is bought and sold, and from the supply and demand balancing market, where balancing capacity (ΔkW) for raising or lowering output is traded: what the capacity market buys is "the existence, in a specified year, of the generating and discharging capability that will be needed." A resource is paid for being available as supply capability and standing ready, whether or not it actually runs.</p>
-<p>At its center is the <strong>main auction</strong>, held four years before the delivery year. Batteries can take part from <strong>1,000 kW or more</strong>; the auction uses a <strong>single price</strong> (the price of the last successful bidder applies to everyone), and contracts are <strong>in principle for one year (a single fiscal year)</strong>. Existing and new resources compete on the same footing, which is the fundamental difference from the LDA (Long-Term Decarbonized Power Source Auction), which is open to new builds only.</p>
-<div class="highlight-box">
-  <strong>The 3 electricity markets a battery faces:</strong><br>
-  • <strong>JEPX (wholesale electricity market)</strong> … Electrical energy (kWh) is bought and sold. The arena for arbitrage — charging when prices are low and discharging when they are high.<br>
-  • <strong>Balancing market (operated by EPRX)</strong> … Balancing capacity (ΔkW = standby) is traded. Payment for waiting in a state where output can be raised or lowered.<br>
-  • <strong>Capacity market (operated by OCCTO)</strong> … Secures future supply capability (kW). Fixed capacity revenue for availability.<br><br>
-  This article focuses on the third, the capacity market, and within it the <strong>main auction</strong>. For the overall picture of how the three markets are combined (stacking), see <a target="_top" href="/en/column-revenue" style="color:var(--accent);font-weight:600">The 3 Revenue Sources of Batteries</a>.
-</div>
+<div class="c57w"><svg viewBox="0 0 1000 482" role="img" aria-label="Map of Japan. Fiscal 2029 main auction prices per kW for one year: Hokkaido ¥14,972; Tohoku and Tokyo ¥15,111; Chubu, Hokuriku, Kansai, Chugoku and Shikoku ¥12,388; Kyushu ¥15,112. Tohoku and Tokyo were short for the second year in a row." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccap-f28-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><g transform="translate(2 3)" opacity=".10"><polygon points="606.0,13.4 622.5,32.0 641.2,48.5 664.2,58.4 675.0,62.0 690.5,48.5 687.5,59.0 686.2,69.5 703.0,77.6 692.5,83.0 678.7,89.0 667.0,89.6 640.8,110.3 638.7,121.4 626.8,114.2 597.5,100.1 581.7,109.4 572.5,116.0 586.2,124.4 575.7,125.9 562.5,136.4 560.5,122.9 553.7,105.5 558.8,96.5 566.2,77.9 582.5,83.0 590.0,81.5 593.7,63.5 598.2,60.5 600.0,32.0 600.0,17.0" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="566.2,141.5 581.2,133.4 594.0,136.1 592.5,146.0 596.2,163.1 602.5,173.0 609.2,192.5 605.0,200.9 598.7,212.6 595.5,230.6 585.0,228.5 582.0,233.0 581.2,245.0 582.0,269.0 577.5,272.9 563.7,270.5 550.0,271.4 537.5,274.4 525.0,273.5 513.7,270.5 503.7,273.5 501.2,275.0 498.0,269.9 503.7,267.5 513.7,263.6 521.2,257.9 533.8,241.4 543.7,232.1 553.7,211.4 555.0,203.0 550.0,180.5 557.5,173.0 555.5,159.5 562.5,155.6" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="513.0,238.1 518.7,229.1 521.2,231.5 520.0,240.5 516.2,244.4 513.0,243.5" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="577.5,272.9 573.7,282.5 572.0,290.0 576.2,300.5 579.2,307.4 568.7,317.6 565.0,325.1 554.2,332.0 552.5,319.4 559.5,311.0 553.0,309.5 548.7,316.1 548.2,324.5 545.0,320.0 536.2,321.5 534.2,326.0 536.2,333.5 528.7,341.0 526.2,330.5 528.7,326.0 523.2,325.4 518.7,315.5 512.5,305.0 523.7,297.5 526.2,285.5 525.0,273.5 537.5,274.4 550.0,271.4 563.7,270.5 577.5,272.9" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="523.2,325.4 520.0,328.4 513.0,341.0 500.0,338.6 483.2,341.6 490.0,335.6 478.7,327.5 473.0,330.5 470.5,337.4 478.7,344.6 478.7,350.6 463.0,356.9 457.2,367.4 458.8,356.0 458.0,344.0 462.5,332.6 468.0,320.0 466.2,308.6 473.7,300.5 481.2,291.5 493.7,285.5 501.2,275.0 503.7,273.5 513.7,270.5 525.0,273.5 526.2,285.5 523.7,297.5 512.5,305.0 518.7,315.5 523.2,325.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="458.8,308.6 457.5,300.5 461.2,292.4 472.5,281.0 476.2,272.0 476.2,263.0 480.0,257.0 490.5,253.1 483.8,266.0 482.0,267.5 482.0,273.5 487.5,275.6 498.0,269.9 501.2,275.0 493.7,285.5 481.2,291.5 473.7,300.5 466.2,308.6 458.8,308.6" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="457.2,367.4 451.8,375.5 441.2,368.6 435.5,352.4 443.0,342.5 443.0,338.6 437.0,338.6 432.0,339.5 423.7,335.9 415.0,337.4 417.5,326.0 418.7,311.0 422.5,309.5 437.5,305.6 442.0,314.0 451.2,314.0 458.8,308.6 466.2,308.6 468.0,320.0 462.5,332.6 458.0,344.0 458.8,356.0 457.2,367.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="432.0,341.0 433.2,342.5 428.7,352.4 425.5,352.4 428.0,346.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="415.0,337.4 406.2,341.6 392.5,346.1 387.5,347.0 371.2,352.4 368.7,348.5 362.5,354.5 352.5,358.1 338.7,360.5 330.5,360.5 329.5,348.5 342.5,346.4 353.7,338.6 359.5,332.0 373.2,316.1 390.5,311.9 412.5,313.1 418.7,311.0 417.5,326.0 415.0,337.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="382.5,356.6 389.5,360.2 398.7,355.4 408.8,348.5 417.5,351.5 423.0,353.0 422.5,357.5 425.5,362.0 412.0,381.5 396.2,374.0 389.5,377.6 382.0,397.4 375.0,391.4 371.2,382.4 357.5,378.5 367.5,375.5 375.0,363.5" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="331.7,360.5 332.5,367.4 337.5,371.0 350.5,371.9 348.0,381.5 355.0,381.5 356.2,390.5 349.5,401.6 348.7,407.0 343.7,422.0 342.0,437.6 335.0,435.5 324.0,449.0 326.2,438.5 321.2,431.6 323.7,441.5 320.7,443.6 315.0,440.9 314.2,428.0 312.5,418.4 317.0,413.0 322.0,404.0 322.0,395.0 318.0,388.4 313.7,384.5 308.8,393.5 301.2,401.6 303.7,396.5 298.7,389.0 300.0,384.5 296.2,378.5 306.7,374.9 311.2,371.0 317.5,370.4 320.0,363.5 328.7,361.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/></g><polygon points="606.0,13.4 622.5,32.0 641.2,48.5 664.2,58.4 675.0,62.0 690.5,48.5 687.5,59.0 686.2,69.5 703.0,77.6 692.5,83.0 678.7,89.0 667.0,89.6 640.8,110.3 638.7,121.4 626.8,114.2 597.5,100.1 581.7,109.4 572.5,116.0 586.2,124.4 575.7,125.9 562.5,136.4 560.5,122.9 553.7,105.5 558.8,96.5 566.2,77.9 582.5,83.0 590.0,81.5 593.7,63.5 598.2,60.5 600.0,32.0 600.0,17.0" fill="#1B7C96" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="566.2,141.5 581.2,133.4 594.0,136.1 592.5,146.0 596.2,163.1 602.5,173.0 609.2,192.5 605.0,200.9 598.7,212.6 595.5,230.6 585.0,228.5 582.0,233.0 581.2,245.0 582.0,269.0 577.5,272.9 563.7,270.5 550.0,271.4 537.5,274.4 525.0,273.5 513.7,270.5 503.7,273.5 501.2,275.0 498.0,269.9 503.7,267.5 513.7,263.6 521.2,257.9 533.8,241.4 543.7,232.1 553.7,211.4 555.0,203.0 550.0,180.5 557.5,173.0 555.5,159.5 562.5,155.6" fill="#137792" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="513.0,238.1 518.7,229.1 521.2,231.5 520.0,240.5 516.2,244.4 513.0,243.5" fill="#137792" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="577.5,272.9 573.7,282.5 572.0,290.0 576.2,300.5 579.2,307.4 568.7,317.6 565.0,325.1 554.2,332.0 552.5,319.4 559.5,311.0 553.0,309.5 548.7,316.1 548.2,324.5 545.0,320.0 536.2,321.5 534.2,326.0 536.2,333.5 528.7,341.0 526.2,330.5 528.7,326.0 523.2,325.4 518.7,315.5 512.5,305.0 523.7,297.5 526.2,285.5 525.0,273.5 537.5,274.4 550.0,271.4 563.7,270.5 577.5,272.9" fill="#137792" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="523.2,325.4 520.0,328.4 513.0,341.0 500.0,338.6 483.2,341.6 490.0,335.6 478.7,327.5 473.0,330.5 470.5,337.4 478.7,344.6 478.7,350.6 463.0,356.9 457.2,367.4 458.8,356.0 458.0,344.0 462.5,332.6 468.0,320.0 466.2,308.6 473.7,300.5 481.2,291.5 493.7,285.5 501.2,275.0 503.7,273.5 513.7,270.5 525.0,273.5 526.2,285.5 523.7,297.5 512.5,305.0 518.7,315.5 523.2,325.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="458.8,308.6 457.5,300.5 461.2,292.4 472.5,281.0 476.2,272.0 476.2,263.0 480.0,257.0 490.5,253.1 483.8,266.0 482.0,267.5 482.0,273.5 487.5,275.6 498.0,269.9 501.2,275.0 493.7,285.5 481.2,291.5 473.7,300.5 466.2,308.6 458.8,308.6" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="457.2,367.4 451.8,375.5 441.2,368.6 435.5,352.4 443.0,342.5 443.0,338.6 437.0,338.6 432.0,339.5 423.7,335.9 415.0,337.4 417.5,326.0 418.7,311.0 422.5,309.5 437.5,305.6 442.0,314.0 451.2,314.0 458.8,308.6 466.2,308.6 468.0,320.0 462.5,332.6 458.0,344.0 458.8,356.0 457.2,367.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="432.0,341.0 433.2,342.5 428.7,352.4 425.5,352.4 428.0,346.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="415.0,337.4 406.2,341.6 392.5,346.1 387.5,347.0 371.2,352.4 368.7,348.5 362.5,354.5 352.5,358.1 338.7,360.5 330.5,360.5 329.5,348.5 342.5,346.4 353.7,338.6 359.5,332.0 373.2,316.1 390.5,311.9 412.5,313.1 418.7,311.0 417.5,326.0 415.0,337.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="382.5,356.6 389.5,360.2 398.7,355.4 408.8,348.5 417.5,351.5 423.0,353.0 422.5,357.5 425.5,362.0 412.0,381.5 396.2,374.0 389.5,377.6 382.0,397.4 375.0,391.4 371.2,382.4 357.5,378.5 367.5,375.5 375.0,363.5" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="331.7,360.5 332.5,367.4 337.5,371.0 350.5,371.9 348.0,381.5 355.0,381.5 356.2,390.5 349.5,401.6 348.7,407.0 343.7,422.0 342.0,437.6 335.0,435.5 324.0,449.0 326.2,438.5 321.2,431.6 323.7,441.5 320.7,443.6 315.0,440.9 314.2,428.0 312.5,418.4 317.0,413.0 322.0,404.0 322.0,395.0 318.0,388.4 313.7,384.5 308.8,393.5 301.2,401.6 303.7,396.5 298.7,389.0 300.0,384.5 296.2,378.5 306.7,374.9 311.2,371.0 317.5,370.4 320.0,363.5 328.7,361.4" fill="#137792" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><path d="M730,80 L716,80 L622.5,77" fill="none" stroke="#8C96AE" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="622.5" cy="77" r="5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/><rect x="732" y="43" width="156" height="80.1" rx="12" fill="#1F2A48" opacity=".06"/><rect x="730" y="40" width="156" height="80.1" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(754 90) scale(1.000)"><rect x="-10" y="-20" width="20" height="20" rx="4" fill="#1B7C96" stroke="#0A5568" stroke-width="1"/></g><text x="778" y="70.2" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">Hokkaido</text><text x="778" y="99.1" font-size="20" fill="#0A5568" text-anchor="start" font-weight="800">¥14,972</text><path d="M674.3,250.9 L660.3,250.9 L567.5,251" fill="none" stroke="#8C96AE" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="567.5" cy="251" r="5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/><rect x="676.3" y="193" width="300.7" height="121.8" rx="12" fill="#1F2A48" opacity=".06"/><rect x="674.3" y="190" width="300.7" height="121.8" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(698.3 260.9) scale(1.000)"><rect x="-10" y="-20" width="20" height="20" rx="4" fill="#137792" stroke="#0A5568" stroke-width="1"/></g><text x="722.3" y="220.2" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">Tohoku, Tokyo</text><text x="722.3" y="249.1" font-size="20" fill="#0A5568" text-anchor="start" font-weight="800">¥15,111</text><text x="722.3" y="273.9" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700"><tspan x="722.3" dy="0">Short for the second year in</tspan><tspan x="722.3" dy="18.9">a row</tspan></text><path d="M341.8,171.1 L355.8,171.1 L422.5,329" fill="none" stroke="#8C96AE" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="422.5" cy="329" r="5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/><rect x="32" y="123" width="311.8" height="102.2" rx="12" fill="#1F2A48" opacity=".06"/><rect x="30" y="120" width="311.8" height="102.2" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(54 181.1) scale(1.000)"><rect x="-10" y="-20" width="20" height="20" rx="4" fill="#B3D6DF" stroke="#0A5568" stroke-width="1"/></g><text x="78" y="150.2" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800"><tspan x="78" dy="0">Chubu, Hokuriku, Kansai,</tspan><tspan x="78" dy="22.1">Chugoku, Shikoku</tspan></text><text x="78" y="201.2" font-size="20" fill="#0A5568" text-anchor="start" font-weight="800">¥12,388</text><path d="M185.9,370.1 L199.9,370.1 L330,401" fill="none" stroke="#8C96AE" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="330" cy="401" r="5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/><rect x="32" y="333" width="155.9" height="80.1" rx="12" fill="#1F2A48" opacity=".06"/><rect x="30" y="330" width="155.9" height="80.1" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(54 380.1) scale(1.000)"><rect x="-10" y="-20" width="20" height="20" rx="4" fill="#137792" stroke="#0A5568" stroke-width="1"/></g><text x="78" y="360.1" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">Kyushu</text><text x="78" y="389.1" font-size="20" fill="#0A5568" text-anchor="start" font-weight="800">¥15,112</text><text x="970" y="470" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">per kW, for one year</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 608" role="img" aria-label="Map of Japan. Fiscal 2029 main auction prices per kW for one year: Hokkaido ¥14,972; Tohoku and Tokyo ¥15,111; Chubu, Hokuriku, Kansai, Chugoku and Shikoku ¥12,388; Kyushu ¥15,112. Tohoku and Tokyo were short for the second year in a row." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccap-f28-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><g transform="translate(2 3)" opacity=".10"><polygon points="248.9,7.7 260.1,20.3 272.8,31.5 288.5,38.3 295.8,40.7 306.3,31.5 304.3,38.7 303.4,45.8 314.8,51.3 307.7,55.0 298.3,59.1 290.4,59.5 272.5,73.6 271.1,81.1 263.0,76.2 243.1,66.6 232.4,73.0 226.1,77.4 235.4,83.2 228.3,84.2 219.3,91.3 217.9,82.1 213.3,70.3 216.8,64.2 221.8,51.5 232.9,55.0 238.0,54.0 240.5,41.7 243.6,39.7 244.8,20.3 244.8,10.1" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="221.8,94.8 232.0,89.3 240.7,91.1 239.7,97.8 242.2,109.5 246.5,116.2 251.1,129.5 248.2,135.2 243.9,143.1 241.7,155.4 234.6,153.9 232.6,157.0 232.0,165.2 232.6,181.5 229.5,184.1 220.1,182.5 210.8,183.1 202.3,185.2 193.8,184.5 186.1,182.5 179.3,184.5 177.6,185.6 175.4,182.1 179.3,180.5 186.1,177.8 191.2,173.9 199.8,162.7 206.5,156.4 213.3,142.3 214.2,136.6 210.8,121.3 215.9,116.2 214.5,107.0 219.3,104.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="185.6,160.5 189.5,154.3 191.2,156.0 190.4,162.1 187.8,164.8 185.6,164.1" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="229.5,184.1 226.9,190.7 225.8,195.8 228.6,202.9 230.7,207.6 223.5,214.5 221.0,219.6 213.7,224.3 212.5,215.8 217.3,210.0 212.8,209.0 209.9,213.5 209.6,219.2 207.4,216.2 201.4,217.2 200.1,220.2 201.4,225.3 196.3,230.4 194.6,223.3 196.3,220.2 192.6,219.8 189.5,213.1 185.3,206.0 192.9,200.9 194.6,192.7 193.8,184.5 202.3,185.2 210.8,183.1 220.1,182.5 229.5,184.1" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="192.6,219.8 190.4,221.9 185.6,230.4 176.8,228.8 165.4,230.8 170.0,226.8 162.3,221.3 158.4,223.3 156.7,228.0 162.3,232.9 162.3,237.0 151.6,241.3 147.7,248.4 148.8,240.6 148.2,232.5 151.3,224.7 155.0,216.2 153.8,208.4 158.9,202.9 164.0,196.8 172.5,192.7 177.6,185.6 179.3,184.5 186.1,182.5 193.8,184.5 194.6,192.7 192.9,200.9 185.3,206.0 189.5,213.1 192.6,219.8" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="148.8,208.4 147.9,202.9 150.4,197.4 158.1,189.6 160.6,183.5 160.6,177.4 163.2,173.3 170.3,170.7 165.8,179.4 164.6,180.5 164.6,184.5 168.3,186.0 175.4,182.1 177.6,185.6 172.5,192.7 164.0,196.8 158.9,202.9 153.8,208.4 148.8,208.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="147.7,248.4 144.0,253.9 136.8,249.2 132.9,238.2 138.0,231.5 138.0,228.8 134.0,228.8 130.6,229.4 124.9,227.0 119.0,228.0 120.7,220.2 121.5,210.0 124.1,209.0 134.3,206.4 137.4,212.1 143.6,212.1 148.8,208.4 153.8,208.4 155.0,216.2 151.3,224.7 148.2,232.5 148.8,240.6 147.7,248.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="130.6,230.4 131.4,231.5 128.3,238.2 126.1,238.2 127.8,234.1" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="119.0,228.0 113.0,230.8 103.7,233.9 100.3,234.5 89.2,238.2 87.5,235.5 83.3,239.6 76.5,242.1 67.1,243.7 61.5,243.7 60.9,235.5 69.7,234.1 77.3,228.8 81.3,224.3 90.6,213.5 102.3,210.7 117.3,211.5 121.5,210.0 120.7,220.2 119.0,228.0" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="96.9,241.0 101.7,243.5 107.9,240.2 114.8,235.5 120.7,237.6 124.4,238.6 124.1,241.7 126.1,244.7 117.0,258.0 106.2,252.9 101.7,255.3 96.6,268.8 91.8,264.7 89.2,258.6 79.9,255.9 86.7,253.9 91.8,245.7" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="62.4,243.7 62.9,248.4 66.3,250.8 75.1,251.5 73.4,258.0 78.2,258.0 79.0,264.1 74.5,271.6 73.9,275.3 70.5,285.5 69.4,296.1 64.6,294.7 57.1,303.9 58.6,296.7 55.2,292.0 56.9,298.8 54.9,300.2 51.0,298.4 50.5,289.6 49.3,283.1 52.4,279.4 55.8,273.3 55.8,267.2 53.0,262.7 50.1,260.0 46.8,266.1 41.6,271.6 43.3,268.2 39.9,263.1 40.8,260.0 38.2,255.9 45.4,253.5 48.4,250.8 52.7,250.4 54.4,245.7 60.3,244.3" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/></g><polygon points="248.9,7.7 260.1,20.3 272.8,31.5 288.5,38.3 295.8,40.7 306.3,31.5 304.3,38.7 303.4,45.8 314.8,51.3 307.7,55.0 298.3,59.1 290.4,59.5 272.5,73.6 271.1,81.1 263.0,76.2 243.1,66.6 232.4,73.0 226.1,77.4 235.4,83.2 228.3,84.2 219.3,91.3 217.9,82.1 213.3,70.3 216.8,64.2 221.8,51.5 232.9,55.0 238.0,54.0 240.5,41.7 243.6,39.7 244.8,20.3 244.8,10.1" fill="#1B7C96" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="221.8,94.8 232.0,89.3 240.7,91.1 239.7,97.8 242.2,109.5 246.5,116.2 251.1,129.5 248.2,135.2 243.9,143.1 241.7,155.4 234.6,153.9 232.6,157.0 232.0,165.2 232.6,181.5 229.5,184.1 220.1,182.5 210.8,183.1 202.3,185.2 193.8,184.5 186.1,182.5 179.3,184.5 177.6,185.6 175.4,182.1 179.3,180.5 186.1,177.8 191.2,173.9 199.8,162.7 206.5,156.4 213.3,142.3 214.2,136.6 210.8,121.3 215.9,116.2 214.5,107.0 219.3,104.4" fill="#137792" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="185.6,160.5 189.5,154.3 191.2,156.0 190.4,162.1 187.8,164.8 185.6,164.1" fill="#137792" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="229.5,184.1 226.9,190.7 225.8,195.8 228.6,202.9 230.7,207.6 223.5,214.5 221.0,219.6 213.7,224.3 212.5,215.8 217.3,210.0 212.8,209.0 209.9,213.5 209.6,219.2 207.4,216.2 201.4,217.2 200.1,220.2 201.4,225.3 196.3,230.4 194.6,223.3 196.3,220.2 192.6,219.8 189.5,213.1 185.3,206.0 192.9,200.9 194.6,192.7 193.8,184.5 202.3,185.2 210.8,183.1 220.1,182.5 229.5,184.1" fill="#137792" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="192.6,219.8 190.4,221.9 185.6,230.4 176.8,228.8 165.4,230.8 170.0,226.8 162.3,221.3 158.4,223.3 156.7,228.0 162.3,232.9 162.3,237.0 151.6,241.3 147.7,248.4 148.8,240.6 148.2,232.5 151.3,224.7 155.0,216.2 153.8,208.4 158.9,202.9 164.0,196.8 172.5,192.7 177.6,185.6 179.3,184.5 186.1,182.5 193.8,184.5 194.6,192.7 192.9,200.9 185.3,206.0 189.5,213.1 192.6,219.8" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="148.8,208.4 147.9,202.9 150.4,197.4 158.1,189.6 160.6,183.5 160.6,177.4 163.2,173.3 170.3,170.7 165.8,179.4 164.6,180.5 164.6,184.5 168.3,186.0 175.4,182.1 177.6,185.6 172.5,192.7 164.0,196.8 158.9,202.9 153.8,208.4 148.8,208.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="147.7,248.4 144.0,253.9 136.8,249.2 132.9,238.2 138.0,231.5 138.0,228.8 134.0,228.8 130.6,229.4 124.9,227.0 119.0,228.0 120.7,220.2 121.5,210.0 124.1,209.0 134.3,206.4 137.4,212.1 143.6,212.1 148.8,208.4 153.8,208.4 155.0,216.2 151.3,224.7 148.2,232.5 148.8,240.6 147.7,248.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="130.6,230.4 131.4,231.5 128.3,238.2 126.1,238.2 127.8,234.1" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="119.0,228.0 113.0,230.8 103.7,233.9 100.3,234.5 89.2,238.2 87.5,235.5 83.3,239.6 76.5,242.1 67.1,243.7 61.5,243.7 60.9,235.5 69.7,234.1 77.3,228.8 81.3,224.3 90.6,213.5 102.3,210.7 117.3,211.5 121.5,210.0 120.7,220.2 119.0,228.0" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="96.9,241.0 101.7,243.5 107.9,240.2 114.8,235.5 120.7,237.6 124.4,238.6 124.1,241.7 126.1,244.7 117.0,258.0 106.2,252.9 101.7,255.3 96.6,268.8 91.8,264.7 89.2,258.6 79.9,255.9 86.7,253.9 91.8,245.7" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="62.4,243.7 62.9,248.4 66.3,250.8 75.1,251.5 73.4,258.0 78.2,258.0 79.0,264.1 74.5,271.6 73.9,275.3 70.5,285.5 69.4,296.1 64.6,294.7 57.1,303.9 58.6,296.7 55.2,292.0 56.9,298.8 54.9,300.2 51.0,298.4 50.5,289.6 49.3,283.1 52.4,279.4 55.8,273.3 55.8,267.2 53.0,262.7 50.1,260.0 46.8,266.1 41.6,271.6 43.3,268.2 39.9,263.1 40.8,260.0 38.2,255.9 45.4,253.5 48.4,250.8 52.7,250.4 54.4,245.7 60.3,244.3" fill="#137792" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><line x1="260.1" y1="50.9" x2="282.1" y2="32.9" stroke="#1F2A48" stroke-width="1.3" stroke-linecap="round"/><circle cx="286.1" cy="29.9" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="286.1" y="34.6" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><line x1="226.1" y1="163.1" x2="248.1" y2="145.1" stroke="#1F2A48" stroke-width="1.3" stroke-linecap="round"/><circle cx="252.1" cy="142.1" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="252.1" y="146.8" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><line x1="113.9" y1="222.3" x2="135.9" y2="204.3" stroke="#1F2A48" stroke-width="1.3" stroke-linecap="round"/><circle cx="139.9" cy="201.3" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="139.9" y="206" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><line x1="61.2" y1="271.2" x2="83.2" y2="253.2" stroke="#1F2A48" stroke-width="1.3" stroke-linecap="round"/><circle cx="87.2" cy="250.2" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="87.2" y="254.9" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">4</text><circle cx="20" cy="330" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="20" y="334.7" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><rect x="38" y="321" width="16" height="16" rx="3" fill="#1B7C96" stroke="#0A5568" stroke-width="1"/><text x="62" y="331.8" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">Hokkaido</text><text x="62" y="355.1" font-size="15" fill="#0A5568" text-anchor="start" font-weight="800">¥14,972</text><circle cx="20" cy="384.4" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="20" y="389" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><rect x="38" y="375.4" width="16" height="16" rx="3" fill="#137792" stroke="#0A5568" stroke-width="1"/><text x="62" y="386.1" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">Tohoku, Tokyo</text><text x="62" y="409.5" font-size="15" fill="#0A5568" text-anchor="start" font-weight="800">¥15,111</text><text x="62" y="431.5" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700"><tspan x="62" dy="0">Short for the second year in a</tspan><tspan x="62" dy="17.6">row</tspan></text><circle cx="20" cy="477.8" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="20" y="482.5" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><rect x="38" y="468.8" width="16" height="16" rx="3" fill="#B3D6DF" stroke="#0A5568" stroke-width="1"/><text x="62" y="479.6" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800"><tspan x="62" dy="0">Chubu, Hokuriku, Kansai,</tspan><tspan x="62" dy="18.9">Chugoku, Shikoku</tspan></text><text x="62" y="521.8" font-size="15" fill="#0A5568" text-anchor="start" font-weight="800">¥12,388</text><circle cx="20" cy="551" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="20" y="555.7" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">4</text><rect x="38" y="542" width="16" height="16" rx="3" fill="#137792" stroke="#0A5568" stroke-width="1"/><text x="62" y="552.8" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">Kyushu</text><text x="62" y="576.1" font-size="15" fill="#0A5568" text-anchor="start" font-weight="800">¥15,112</text><text x="350" y="597.4" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">per kW, for one year</text></svg></div><p class="c57figline">Two battery storage plants with the same output are paid differently, depending on the area they sit in.</p></figure>
+<p>In Round 5 (for fiscal 2028), the gap between the highest and lowest areas was ¥6,027 per kW. In Round 6, it narrowed to ¥2,724.</p>
+<h2 id="check">What to check for your own company</h2>
+<ul class="c57chk"><li>Ask your operator whether your battery storage plant is in the capacity market, and for which fiscal year.</li><li>When the Round 7 results come out in January, look up the price for your area (they appear under "News" on OCCTO's site).</li><li>Ask whoever made the business plan how the price for the year you won is built into the plan.</li></ul>
+<p class="c57next">So how much can a 2MW battery storage plant receive from this market? We count it in <a class="c57x" target="_top" href="/en/column-capacity-market-battery">COLUMN 28-2</a>.</p>
 
-<!-- scix-guide -->
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 28 pages"><p class="sxf-lb"><b>COLUMN 28</b>This series has 6 parts. You have just read part 1.</p><a class="sxf-next" target="_top" href="/en/column-capacity-market-battery" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-k">Read next　28-2 Payment</span><span class="sxf-t">How much can a battery storage plant receive from the capacity market?</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/en/column-capacity-market" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 28 Overview<span class="sxf-here">You are here</span></span><span class="sxf-h">How capacity market clearing prices have moved</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-capacity-market-battery" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">28-2 Payment</span><span class="sxf-h">How much can a battery storage plant receive from the capacity market?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-lda" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 01 LDA</span><span class="sxf-h">What is the LDA (Long-Term Decarbonized Power Source Auction)?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-lda-rounds" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxf-tx"><span class="sxf-n">28-3 Results</span><span class="sxf-h">Batteries in the Long-Term Decarbonized Power Source Auction</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-auction" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 03 Compare</span><span class="sxf-h">The capacity market&#x27;s main auction and the LDA</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-merchant" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 12 Merchant</span><span class="sxf-h">What does &quot;merchant&quot; mean?</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">How the numbers are handled</h2>
+<ul class="c57notes"><li>The average prices are the "overall average unit price (after deducting transitional measures)" in a paper by the Agency for Natural Resources and Energy (23 January 2026). Each is the total paid divided by the total capability that won. The unit is yen per kW (for one year, before tax).</li><li>Round 6 prices and the total paid are from OCCTO's clearing results (published 20 January 2026, corrected 23 January). The ¥2.2094 trillion reflects the transitional measures.</li><li>Round 5 area prices were ¥14,812 for Hokkaido, Tohoku and Tokyo, ¥13,177 for Kyushu, ¥10,280 for Chubu, and ¥8,785 for Hokuriku, Kansai, Chugoku and Shikoku (from the same paper by the Agency for Natural Resources and Energy).</li><li>The fiscal 2030 reference price and price cap are the values in the chart of OCCTO's demand curve (30 July 2026). The base year for the gas-fired plant cost estimate behind the reference price was 2014 last time and is 2023 this time.</li><li>As of 20 December 2026, the Round 7 clearing results have not been published.</li></ul>
+<h2 id="sources">Sources</h2>
+<ul class="source-list"><li>About the capacity market (Material 3-3) pp.4–5, p.16 (容量市場について（資料3-3）) (Agency for Natural Resources and Energy, 23 January 2026) <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_03_03.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_03_03.pdf</a></li><li>Capacity market main auction clearing results (delivery year: fiscal 2029) pp.9–10 (容量市場メインオークション約定結果（対象実需給年度：2029年度）) (OCCTO, published 20 January 2026, corrected 23 January) <a href="https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2029_jitsujukyu_kanren/260123_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2029_jitsujukyu_kanren/260123_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf</a></li><li>Capacity market main auction guidelines (delivery year: fiscal 2030) p.9, p.33, p.38 (PDF pages) (容量市場 メインオークション募集要綱（対象実需給年度：2030年度）) (OCCTO, 30 July 2026) <a href="https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf</a></li><li>Capacity market FY2026 main auction demand curve (delivery year: fiscal 2030) p.3, p.5 (PDF pages) (容量市場 2026年度メインオークション需要曲線（対象実需給年度：2030年度）) (OCCTO, 30 July 2026) <a href="https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf</a></li><li>Postponement of the clearing results of the capacity market FY2026 main auction (delivery year: fiscal 2030) (容量市場 2026年度メインオークション（対象実需給年度：2030年度）の約定結果公表の延期について) (OCCTO, 18 December 2026) <a href="https://www.occto.or.jp/news/014212.html" target="_blank" rel="noopener">https://www.occto.or.jp/news/014212.html</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/en/knowledge" class="back-link c57back">← Back to Knowledge</a>
+<!-- scix-related-block:begin -->
+<!-- scix-guide: glossary -->
 <aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
-  <p style="margin:0;font-size:13px;color:#555555">Terms used here: <a target="_top" href="/en/glossary#term-capacity-market" style="color:#1F2A48">capacity market</a> · <a target="_top" href="/en/glossary#term-jepx" style="color:#1F2A48">JEPX</a> · <a target="_top" href="/en/glossary#term-delta-kw" style="color:#1F2A48">ΔkW</a> · <a target="_top" href="/en/glossary#term-balancing-market" style="color:#1F2A48">balancing market</a> · <a target="_top" href="/en/glossary#term-lda" style="color:#1F2A48">Long-Term Decarbonized Power Source Auction</a> / <a target="_top" href="/en/glossary" style="color:#1F2A48">glossary</a></p>
-  <p style="margin:8px 0 0;font-size:13px;color:#555555">Market numbers: <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">Battery Storage Market Data</a> · <a target="_top" href="/en/research" style="color:#1F2A48;font-weight:600">Battery Storage Market Notes</a></p>
+  <p style="margin:0;font-size:13px;color:#555555">Terms used here: <a target="_top" href="/en/glossary" style="color:#1F2A48">glossary</a></p>
+  <p style="margin:8px 0 0;font-size:13px;color:#555555">Market numbers: <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">Battery Storage Market Data</a> · <a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600">Battery Storage Market Notes</a></p>
 </aside>
-<!-- scix-readnext: related articles -->
-<aside data-scix-readnext style="margin:32px 0;padding:14px 20px 10px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif">
-  <div style="font-size:12px;font-weight:700;color:#555555;letter-spacing:.08em;margin-bottom:2px">Related reading</div>
-  <a target="_top" href="/en/column-lda" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">What is the Long-Term Decarbonized Power Source Auction (LDA)? — battery award rates and the Round 3 results →</a>
-  <a target="_top" href="/en/column-long-term-contract" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">Does a tolling contract pay for a storage plant? — the revenue breakdown of a 47 MW extra-high-voltage asset →</a>
-  <a target="_top" href="/en/column-regional-revenue" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">Grid-scale storage revenue by area — measured across 9 areas × 3 markets →</a>
-</aside>
-
-<h2>How Clearing Prices Have Moved — From a Sharp Fall to a Rise</h2>
-<p>Main auction prices have swung widely from Round 1 to Round 6. The Round 1 clearing price (¥14,137/kW) was a high price close to the upper end of the demand curve; in Round 2 (¥3,495/kW) it fell sharply to about a quarter of that, and it has been on an upward trend since. Behind this is the growth of new electricity demand, such as data centers and semiconductor plants.</p>
-<table class="comparison-table">
-  <tr><th>Round</th><th>Delivery year</th><th>Overall average unit price (after deduction for transitional measures)</th><th>Notes</th></tr>
-  <tr><td class="em">Round 1</td><td>FY2024</td><td>¥9,534/kW</td><td>Clearing price a uniform ¥14,137/kW nationwide. Criticized for being close to the upper end of the demand curve</td></tr>
-  <tr><td class="em">Round 2</td><td>FY2025</td><td>¥3,109/kW</td><td>Clearing price ¥3,495/kW (¥5,242 in Hokkaido and Kyushu), a sharp fall to about 1/4 of the previous round</td></tr>
-  <tr><td class="em">Round 3</td><td>FY2026</td><td>¥5,226/kW</td><td>Market splitting by area occurred</td></tr>
-  <tr><td class="em">Round 4</td><td>FY2027</td><td>¥7,847/kW</td><td>Turned to an upward trend</td></tr>
-  <tr><td class="em">Round 5</td><td>FY2028</td><td>¥11,134/kW</td><td>Total contracted amount approx. ¥1.8506 trillion</td></tr>
-  <tr><td class="em">Round 6</td><td>FY2029</td><td>¥13,303/kW</td><td>New record high. Total contracted amount approx. ¥2.2094 trillion. Areas split into 4 blocks</td></tr>
-</table>
-<p>The overall average unit price in Round 6 (delivery year FY2029), whose results came out on January 20, 2026, was <strong>¥13,303/kW</strong> (after the deduction for transitional measures), above even Round 5's ¥11,134. The total contracted amount, <strong>approximately ¥2.2094 trillion</strong>, is the highest on record. For the first time apart from Round 1, area prices exceeded the indicative price (¥10,075/kW) in every area. That prices move widely from one year to the next is inherent to the main auction, where capacity revenue is won anew at each annual renewal; since it is not a long-term fixed income, a business has to be designed with this volatility itself built in.</p>
-<div class="source">Source: Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO), clearing results for each round / Round 6 (published January 20, 2026; corrected January 23) / Agency for Natural Resources and Energy, "On the Capacity Market" (January 23, 2026, Document 3-3, p. 5; the overall average unit price is the total contracted amount (after the deduction for transitional measures) ÷ total contracted capacity). Covers the rounds published as of October 2, 2026, up to Round 6</div>
-
-<h2>Unit Prices Split by Area — Location Decides Capacity Revenue</h2>
-<p>Since Round 3, the capacity market has cleared not as a single national market but split by area. In Round 5 (delivery year FY2028), the gaps in unit price between areas are decisively large. Build the same battery, and its annual revenue from the capacity market changes greatly depending on the area where it is placed.</p>
-<table class="comparison-table">
-  <tr><th>Area</th><th>Clearing unit price (¥/kW)</th><th>Relative to the price cap</th></tr>
-  <tr><td class="em">Hokkaido, Tohoku, Tokyo</td><td>¥14,812/kW</td><td>Cleared at the price cap</td></tr>
-  <tr><td class="em">Kyushu</td><td>¥13,177/kW</td><td>89% of the cap</td></tr>
-  <tr><td>Chubu</td><td>¥10,280/kW</td><td>69% of the cap</td></tr>
-  <tr><td>Hokuriku, Kansai, Chugoku, Shikoku</td><td>¥8,785/kW</td><td>59% of the cap</td></tr>
-</table>
-<p>In Round 5, the gap between the highest areas (Hokkaido, Tohoku and Tokyo at ¥14,812/kW, pinned to the price cap) and the lowest (Hokuriku, Kansai, Chugoku and Shikoku at ¥8,785/kW) was <strong>about 70%</strong>. Because capacity market revenue is a fixed income per kW, this gap in unit price feeds straight through as a gap in annual revenue. When people say that in battery economics "location is everything," it is because not only grid connection costs but also these area characteristics of the capacity market and the balancing market act in combination. Location assessment that also draws on balancing market data by area is covered in <a target="_top" href="/en/column-revenue" style="color:var(--accent);font-weight:600">The 3 Revenue Sources of Batteries</a> as well.</p>
-<div class="source">Source: Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO), "Capacity Market Main Auction Clearing Results (Delivery Year: FY2028)" (January 29, 2025)</div>
-
-<p>In Round 6 (delivery year FY2029), the areas split into four blocks: Hokkaido / Tohoku and Tokyo / Kyushu / Chubu, Hokuriku, Kansai, Chugoku and Shikoku. The gap between the highest and the lowest narrowed to about 20%. Tohoku and Tokyo remained short of supply capability even after the additional clearing procedure, and became shortage areas for the second year running.</p>
-<table class="comparison-table">
-  <tr><th>Area</th><th>Clearing unit price (¥/kW)</th></tr>
-  <tr><td class="em">Kyushu</td><td>¥15,112/kW</td></tr>
-  <tr><td class="em">Tohoku, Tokyo</td><td>¥15,111/kW</td></tr>
-  <tr><td class="em">Hokkaido</td><td>¥14,972/kW</td></tr>
-  <tr><td>Chubu, Hokuriku, Kansai, Chugoku, Shikoku</td><td>¥12,388/kW</td></tr>
-</table>
-<div class="source">Source: Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO), "Capacity Market Main Auction Clearing Results (Delivery Year: FY2029)" (published January 20, 2026; corrected January 23), pp. 9–10 / Agency for Natural Resources and Energy, "On the Capacity Market" (January 23, 2026, Document 3-3), p. 4</div>
-
-<h2>How It Feeds Through to Battery Revenue — Base Income "Simply for Being Available"</h2>
-<p>For a battery, capacity revenue from the main auction is the most stable income it has: it "comes in even without running." The award rate for batteries is <strong>over 96%</strong>, so almost all of the volume offered is awarded; once a battery takes part, capacity revenue is all but certain. Stacking JEPX arbitrage and balancing market revenue on top of this base income is the basic form of revenue design for the main-auction (full merchant) model.</p>
-<div class="data-box">
-  <strong>Points that matter for a battery in the main auction:</strong><br>
-  • Award rate <span class="num">over 96%</span> — almost all of the volume offered is awarded, so little capacity revenue is missed<br>
-  • Contracts are in principle for one year — directly exposed to the year-to-year movement of the clearing price (not a long-term fixed income)<br>
-  • No restriction on revenue from other markets — all JEPX and balancing market revenue is kept<br>
-  • Minimum capacity 1,000 kW — small projects can take part too
-</div>
-<p>Note, however, that the main auction is a scheme in which "you keep everything, and in exchange carry the year-to-year price risk yourself." If a swing like the sharp fall from Round 1 to Round 2 occurs, capacity revenue for that year shrinks substantially. In a phase of rising prices it is a tailwind, but a design that leans revenue on the capacity market alone is high-risk; it only works on the premise of stacking with JEPX and the balancing market.</p>
-<div class="warning-box">
-  <strong>⚠ "Get into the capacity market and you are safe" is not true</strong><br><br>
-  Because the main auction uses single-year contracts, the clearing price moves every year. Sharp falls such as Round 1's ¥14,137 → Round 2's ¥3,495 have actually happened. Capacity revenue is only a base; if you want LDA-level revenue stability, that is a different scheme altogether.<br><br>
-  If you want to lock in revenue with 20 years of fixed income, the LDA; if you want to go after the year-to-year price movements while keeping all revenue from other markets, the main auction — that is how the two divide.
-</div>
-
-<h2>Few Batteries Bid into the Main Auction</h2>
-<p>Despite the high award rate of over 96%, the battery capacity bidding into the main auction is very small. Battery bids in the main auction remain at <strong>about 0.1% of the total (about 240,000 kW)</strong>, and most large batteries have gone to the LDA in pursuit of 20 years of fixed income.</p>
-<p>This is not "because the main auction is unpopular." For new large batteries, the LDA's 20 years of fixed income, which makes project finance easier to arrange, suits fundraising better. Put the other way, for <strong>existing batteries</strong> and for <strong>projects below 30,000 kW that do not reach the LDA's minimum capacity</strong>, the main auction is the realistic option for earning capacity revenue. Existing batteries cannot take part in the LDA (new builds only) in the first place, so for them the main auction is the only choice.</p>
-<div class="highlight-box">
-  <strong>Batteries suited to the main auction:</strong><br>
-  • <strong>Existing batteries</strong> (the LDA is for new builds only, so they cannot take part)<br>
-  • <strong>Projects below 30,000 kW</strong> (they do not reach the LDA's minimum bid capacity)<br>
-  • <strong>Full merchant</strong> businesses with market-trading know-how that can take on price risk<br><br>
-  For new large-scale projects, or where long-term stable income comes first, the analysis centers on the LDA side. A 7-point comparison of the two schemes is in <a target="_top" href="/en/column-auction" style="color:var(--accent);font-weight:600">Main Auction vs LDA</a>.
-</div>
-
-<h2>Where the Main Auction and the LDA Stand</h2>
-<p>Although they sit under the same "capacity market" umbrella, the main auction and the LDA differ fundamentally in design philosophy. This article focuses on the main auction side, but the decision to take part is always made by contrasting the two.</p>
-<table class="comparison-table">
-  <tr><th>Item</th><th>Main auction</th><th>LDA</th></tr>
-  <tr><td class="em">Contract period</td><td>In principle 1 year (single fiscal year)</td><td>In principle 20 years</td></tr>
-  <tr><td class="em">Method</td><td>Single price (uniform)</td><td>Multi-price (pay-as-bid)</td></tr>
-  <tr><td class="em">Eligible resources</td><td>All resources, existing and new</td><td>New builds, replacements and refurbishments only</td></tr>
-  <tr><td class="em">Minimum capacity for batteries</td><td>1,000 kW</td><td>30,000 kW (from Round 2)</td></tr>
-  <tr><td class="em">Revenue from other markets</td><td>No restriction (kept in full)</td><td>Obligation to refund most of it</td></tr>
-  <tr><td class="em">Award rate for batteries</td><td>Over 96%</td><td>About 20–46% (Rounds 1–3)</td></tr>
-</table>
-<p>The main auction is a market that "secures supply capability four years ahead, including keeping existing resources in service"; the LDA is a market that "guarantees new decarbonized resources 20 years of investment recovery." The question is not which is better: the best answer changes with whether the battery is existing or new, its size, the owner's risk tolerance and how it is financed. The details of the LDA's 20 years of fixed income and its refund rules are in <a target="_top" href="/en/column-lda" style="color:var(--accent);font-weight:600">What Is the LDA (Long-Term Decarbonized Power Source Auction)?</a>, and a framework for deciding between the two schemes is set out in detail in <a target="_top" href="/en/column-auction" style="color:var(--accent);font-weight:600">Main Auction vs LDA</a>.</p>
-<div class="source">Source: Agency for Natural Resources and Energy, "On the Capacity Market" (February 5, 2025) / OCCTO, clearing results for each round and LDA clearing results</div>
-
-<h2>Frequently Asked Questions</h2>
-<div class="faq-item">
-  <div class="faq-q">What is the capacity market main auction?</div>
-  <div class="faq-a">It is a market run by the Organization for Cross-regional Coordination of Transmission Operators, Japan (OCCTO) to secure future supply capability (kW) in advance. The auction is held four years before the delivery year, and it pays resources for being available and standing ready. It uses a single-price method, contracts are in principle for one year, all generation sources, existing or new, can take part, and batteries can participate from 1,000 kW.</div>
-</div>
-<div class="faq-item">
-  <div class="faq-q">How have capacity market clearing prices moved?</div>
-  <div class="faq-a">The overall average unit price (after the deduction for transitional measures) was ¥9,534/kW in Round 1 (delivery year FY2024), ¥3,109 in Round 2, ¥5,226 in Round 3, ¥7,847 in Round 4, ¥11,134 in Round 5 and ¥13,303/kW in Round 6 (delivery year FY2029). After the clearing price fell sharply from ¥14,137 to ¥3,495 in Round 2, prices turned upward, and the total contracted amount in Round 6, approximately ¥2.2094 trillion, is the highest on record (OCCTO published figures; aggregation by the Agency for Natural Resources and Energy).</div>
-</div>
-<div class="faq-item">
-  <div class="faq-q">Does capacity market revenue depend on where the battery is located?</div>
-  <div class="faq-a">Yes. In Round 5, Hokkaido, Tohoku and Tokyo cleared at the price cap of ¥14,812/kW, Kyushu at ¥13,177, Chubu at ¥10,280, and Hokuriku, Kansai, Chugoku and Shikoku at ¥8,785/kW, a gap of about 70% between the highest and the lowest. In Round 6, Kyushu cleared at ¥15,112, Tohoku and Tokyo at ¥15,111, Hokkaido at ¥14,972, and Chubu, Hokuriku, Kansai, Chugoku and Shikoku at ¥12,388/kW; the gap narrowed to about 20%, but the same battery still earns different capacity market revenue depending on the area where it is installed.</div>
-</div>
-<div class="faq-item">
-  <div class="faq-q">How does the capacity market main auction differ from the LDA?</div>
-  <div class="faq-a">The main auction uses contracts of in principle one year, a single price and covers all generation sources; existing batteries and projects below 30,000 kW can take part, and they keep all of their revenue from other markets. The LDA (Long-Term Decarbonized Power Source Auction) is for new builds only, with contracts of in principle 20 years and multi-price bidding, and it carries an obligation to refund most revenue from other markets. A detailed comparison of the two is in the column "Main Auction vs LDA."</div>
-</div>
-<!-- scix-faq:begin -->
-<div class="faq-item">
-  <div class="faq-q">What are the price cap and the indicative price in the capacity market, and what were they?</div>
-  <div class="faq-a">Unit prices are capped by the demand curve. In Round 5 (delivery year FY2028), Hokkaido, Tohoku and Tokyo cleared at ¥14,812/kW, pinned to the price cap, while Kyushu cleared at 89% of the cap, Chubu at 69%, and Hokuriku, Kansai, Chugoku and Shikoku at 59%. In Round 6 (FY2029), for the first time apart from Round 1, area prices exceeded the indicative price (¥10,075/kW) in every area.</div>
-</div>
-<div class="faq-item">
-  <div class="faq-q">How does the capacity market differ from the balancing market?</div>
-  <div class="faq-a">The capacity market, run by OCCTO, pays for the existence of generating and discharging capability in a specified year, whether or not the resource actually runs. The balancing market, operated by EPRX, trades balancing capacity (ΔkW): payment for waiting in a state where output can be raised or lowered. JEPX is where electrical energy (kWh) itself is bought and sold, and a battery stacks revenue across all three.</div>
-</div>
-<!-- scix-faq:end -->
-
-<a target="_top" href="/en/column-revenue" class="next-link">
-  <div>
-    <div class="next-link-label">NEXT → COLUMN 02</div>
-    <div class="next-link-title">3 Revenue Sources for Battery Storage — JEPX, Balancing Market &amp; Capacity Market Stacking Strategy</div>
-  </div>
-  <span class="next-link-arrow">→</span>
-</a>
-
+<!-- scix-related-block:end -->
 <!-- scix-role:begin -->
-<aside class="scix-role" data-scix-role><div class="sr-t">Covered in more detail elsewhere</div><a target="_top" href="/en/column-auction">Main Auction vs LDA: 7 key differences →</a><a target="_top" href="/en/column-balancing-market">What is Japan's balancing market? — 5 kinds of standby, and how composite products work →</a><a target="_top" href="/en/column-revenue">Battery revenue stacking: JEPX, balancing and capacity →</a></aside>
+<aside class="scix-role" data-scix-role><div class="sr-t">Covered in more detail elsewhere</div><a target="_top" href="/en/column-auction">The capacity market's main auction and the LDA — which can a battery storage plant bid in? →</a><a target="_top" href="/en/column-balancing-market">What is Japan's balancing market? — 5 kinds of standby, and how composite products work →</a><a target="_top" href="/en/column-revenue">Battery revenue stacking: JEPX, balancing and capacity →</a></aside>
 <!-- scix-role:end -->
 <!-- scix-cluster:begin -->
 <p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">The big picture on this topic: <a target="_top" href="/en/guide-capacity-lda" style="color:#1F2A48;font-weight:700">Japan Capacity Market, LDA &amp; Tolling Guide →</a></p>
@@ -438,11 +469,10 @@ p{margin-bottom:20px}
 <div class="author-box">
   <div class="ab-label">Supervised by</div>
   <div><span class="ab-name"><a href="/en/company" target="_top" rel="author">Shinya Nakashima, Ph.D. (Eng.)</a></span> — Representative Director, Science X Inc.</div>
-  <p style="margin:6px 0 0">Works on the development, sale and technical due diligence of grid-scale battery storage plants in Japan. This column is written and supervised on the basis of that hands-on transaction and due-diligence practice.</p>
+  <p style="margin:6px 0 0">Works on the development, sale and technical due diligence of grid-scale battery storage plants in Japan. This column is written and supervised on the basis of that hands-on transaction and due-diligence practice. This English edition is a translation of the Japanese original; for legal and tax matters, the Japanese primary sources govern.</p>
 </div>
 
 </div>
-
 <!-- scix-column-cta : one per article. Primary = Chikudensho Market; secondary = how to invest (each states where it leads) -->
 <div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
   <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">Capacity market unit prices differ by grid area. The project list can be filtered by area</h3>
@@ -466,32 +496,88 @@ p{margin-bottom:20px}
 </div>
 <!-- scix-entrances:end -->
 
-<!-- ScienceX Footer — self-contained -->
+<!-- ScienceX Footer — self-contained for Wix HTML embed -->
 <style>
-  .scix-footer * { margin: 0; padding: 0; box-sizing: border-box; }
-  .scix-footer { background-color: #1F2A48; color: rgba(255,255,255, 0.85); font-family: 'Noto Sans JP', sans-serif; font-weight: 300; font-size: 12.5px; line-height: 1.9; padding: 44px 28px 32px; width: 100%; }
-  .scix-footer-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
-  .scix-footer-logo img { height: 48px; width: auto; display: block; opacity: 0.95; }
-  .scix-footer-info { text-align: center; }
-  .scix-footer-copyright { font-size: 11px; letter-spacing: 0.04em; color: rgba(255,255,255, 0.55); margin-top: 20px; }
-  .scix-footer-company { font-size: 12.5px; line-height: 2; color: rgba(255,255,255, 0.8); }
-  .scix-footer-company .company-name { font-weight: 500; font-size: 13.5px; color: rgba(255,255,255, 0.92); margin-bottom: 2px; }
-  .scix-footer-company .representative { margin-top: 4px; color: rgba(255,255,255, 0.6); font-size: 12px; }
-  .scix-footer-company a { color: rgba(255,255,255, 0.8); text-decoration: none; transition: color 0.2s ease; }
-  .scix-footer-company a:hover { color: #C49A3C; }
-  .scix-footer-divider { width: 60px; border: none; border-top: 1px solid rgba(255,255,255, 0.12); margin: 0 auto; }
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
 </style>
 
-<!-- Global-investor CTA (discovery funnel → market-entry) -->
-<section style="background:#1F2A48;padding:52px 24px;text-align:center;font-family:'Noto Sans JP',sans-serif;">
-  <div style="max-width:720px;margin:0 auto;">
-    <div style="font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:#C49A3C;margin-bottom:12px;">For Global Investors</div>
-    <h2 style="font-family:'Noto Sans JP',sans-serif;font-size:clamp(1.3rem,3vw,1.7rem);color:#fff;font-weight:600;line-height:1.5;margin:0 0 14px;">Investing in Japan's grid-scale storage?</h2>
-    <p style="color:rgba(255,255,255,0.78);font-size:0.92rem;line-height:1.85;margin:0 0 26px;">If you are buying, grid-scale BESS projects in Japan that hold a connection study response are for sale on Chikudensho Market, open to view without registration. If you are selling, we either buy the project ourselves or introduce you to a buyer.</p>
-    <a href="/en" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;text-decoration:none;padding:14px 34px;border-radius:4px;font-size:0.9rem;">See the market-entry guide →</a>
-    <a href="https://dealroom.scix.co.jp/en" style="display:inline-block;margin:10px 0 0 12px;color:#fff;font-weight:600;text-decoration:none;padding:12px 26px;border:1px solid rgba(255,255,255,0.45);border-radius:4px;font-size:0.9rem;">See projects on Chikudensho Market →</a>
-  </div>
-</section>
 
 <footer class="scix-footer">
   <div class="scix-footer-inner">
@@ -499,7 +585,7 @@ p{margin-bottom:20px}
     <a href="https://www.scix.co.jp/en" class="scix-footer-logo" aria-label="ScienceX Home">
       <img width="300" height="118"
         src="/img/logo-white.png"
-        alt="ScienceX - Science X Inc."
+        alt="ScienceX — Science X Inc."
         loading="lazy"
       />
     </a>
@@ -511,7 +597,7 @@ p{margin-bottom:20px}
         <div class="company-name">Science X Inc.</div>
         8-2 Nihonbashi Koamicho, Chuo-ku, Tokyo 103-0016, Japan<br>
         BIZMARKS Nihonbashi Kayabacho<br>
-        TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
+        TEL: <a href="tel:+81366913484">+81-3-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
         <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
       </div>

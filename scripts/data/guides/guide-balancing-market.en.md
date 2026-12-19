@@ -106,7 +106,7 @@ more: Read more: [What is EPRX (steps to participate)](/en/column-eprx) / [Aggre
 
 - Buying: projects that hold a connection study response are for sale on [Chikudensho Market](https://dealroom.scix.co.jp/en), open to view without registration. Project-specific information not covered in our articles is available after free registration.
 - Selling a project that holds a connection study response: we either buy the project ourselves or introduce you to a buyer. → [Contact us](/en/contact)
-- Read the revenue side: [The 3 revenue sources of batteries](/en/column-revenue) / [Revenue by area](/en/column-regional-revenue) / [The capacity market main auction](/en/column-capacity-market)
+- Read the revenue side: [The 3 revenue sources of batteries](/en/column-revenue) / [Revenue by area](/en/column-regional-revenue) / [How capacity market clearing prices have moved](/en/column-capacity-market)
 - Terms: [Glossary](/en/glossary) / all columns: [Knowledge](/en/knowledge)
 
 ## @faq

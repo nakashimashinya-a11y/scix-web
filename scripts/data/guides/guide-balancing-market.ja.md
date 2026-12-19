@@ -107,7 +107,7 @@ more: くわしくは: [EPRXとは（参加までの流れ）](/column-eprx)／[
 - 買いたい方：[蓄電所マーケットの案件一覧](https://dealroom.scix.co.jp/)へ（登録なしで見られます）。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せていて、価格と資料は無料登録のあとです。載せているのは接続検討の回答が出た案件だけです。
 - 売りたい方（接続検討の回答が出た案件をお持ちの方）：当社が買い取るか、買い手におつなぎします。→ [売却のご相談](/sell-form)
 - 市場の数字を見る：[売り案件の市場データ（毎朝更新）](/market-data)
-- 収入の全体から読む：[蓄電池の3つの収益源](/column-revenue)／[系統用蓄電所の管区別収益](/column-regional-revenue)／[容量市場メインオークションと蓄電池](/column-capacity-market)
+- 収入の全体から読む：[蓄電池の3つの収益源](/column-revenue)／[系統用蓄電所の管区別収益](/column-regional-revenue)／[容量市場の約定価格の推移](/column-capacity-market)
 - 用語：[用語集](/glossary)
 
 ## @faq

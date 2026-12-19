@@ -6,7 +6,7 @@ h1: Grid battery revenue and cost in Japan — revenue stacking, the nine areas,
 description: Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit (November 2026), cost per kWh, IRR and DSCR.
 columns: en/column-bess-earnings, en/column-bess-earnings-areas, en/column-revenue, en/column-regional-revenue, en/column-construction-cost, en/column-biz, en/column-cashflow
 published: 2026-11-22
-modified: 2026-12-13
+modified: 2026-12-20
 show_modified: yes
 ---
 
@@ -37,7 +37,7 @@ ScienceX calculated, from published data, what one 2 MW / 8 MWh battery storage 
 - Of this, the capacity market part is ¥1.13–1.47 million per month.
 - One year earlier, in November 2025, counted the same way, revenue was ¥21.13 million in Hokkaido, ¥56.40 million in Tohoku, ¥48.45 million in Tokyo, ¥57.00 million in Chubu, ¥52.25 million in Hokuriku, ¥44.46 million in Kansai, ¥56.68 million in Chugoku, ¥52.35 million in Shikoku and ¥54.80 million in Kyushu. It has fallen sharply in every area over the year. In that time the price cap on standby was cut twice in 2026, and standby came to be bought the day before, in 30-minute slots.
 - The biggest source of revenue differs by area. In Kansai, 75% of revenue comes from Primary Reserve; in Hokkaido, 48% from Tertiary Reserve 2; in Tohoku and Kyushu, Secondary Reserve 2 and the composite product together make up 60–70%.
-- Capacity is credited not on nameplate kW but on expected capacity = installed capacity × derating coefficient. Even a 4-hour unit is credited at only about 56-90% depending on area and month; Tokyo at only about 70.8% on an annual average.
+- Capacity is credited not on nameplate kW but on expected capacity = installed capacity × derating coefficient. A 4-hour unit is credited at 61–91% of its output, depending on area and month (Tokyo 61–81%; COLUMN 28-2).
 
 COLUMN 56 gives revenue and the breakdown for each area; 56-1 lets you move between months and compare the areas.
 

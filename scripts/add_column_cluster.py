@@ -48,7 +48,7 @@ CLUSTERS = {
            "aggregators aggregators-roster aggregators-volume aggregators-pricing aggregators-overseas aggregators-switching "
            "balancing-stats balancing-stats-quantity balancing-stats-bids balancing-stats-daily balancing-stats-abroad balancing-stats-connections balancing-stats-areas"),
     "C2": ({"ja": "/guide-capacity-lda", "en": "/en/guide-capacity-lda", "zh": "/zh-guide-capacity-lda"},
-           "capacity-market lda auction long-term-contract merchant"),
+           "capacity-market lda auction long-term-contract merchant capacity-market-battery lda-rounds"),
     "C3": ({"ja": "/guide-revenue-cost", "en": "/en/guide-revenue-cost", "zh": "/zh-guide-revenue-cost"},
            "revenue regional-revenue cashflow construction-cost biz "
            "bess-earnings bess-earnings-areas bess-earnings-day bess-earnings-sources bess-earnings-actuals "

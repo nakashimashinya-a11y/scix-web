@@ -1139,9 +1139,9 @@
           "main": true,
           "num": "12",
           "t": {
-            "ja": "市場だけで稼ぐ形は、成り立つか",
-            "en": "Can a plant live on market revenue alone?",
-            "zh": "只靠市场收入能成立吗"
+            "ja": "マーチャントとは（市場だけで稼ぐ形）",
+            "en": "What is a merchant battery?",
+            "zh": "什么是merchant（仅靠市场收入）"
           }
         }
       ]
@@ -1459,9 +1459,27 @@
           "main": true,
           "num": "28",
           "t": {
-            "ja": "容量市場の値段の動きと、稼ぎ",
-            "en": "Capacity market prices and earnings",
-            "zh": "容量市场的价格与收益"
+            "ja": "容量市場の値段は、6回でどう動いたか",
+            "en": "How capacity market prices moved",
+            "zh": "容量市场价格6次的变化"
+          }
+        },
+        {
+          "slug": "capacity-market-battery",
+          "of": "capacity-market",
+          "t": {
+            "ja": "蓄電所は、いくら受け取れるか",
+            "en": "What a battery storage plant is paid",
+            "zh": "储能电站能拿到多少"
+          }
+        },
+        {
+          "slug": "lda-rounds",
+          "of": "capacity-market",
+          "t": {
+            "ja": "LDAの蓄電池：第1〜3回の結果と第4回",
+            "en": "LDA batteries: rounds 1–3, and round 4",
+            "zh": "LDA的蓄电池：第1〜3次与第4次"
           }
         },
         {
@@ -1470,8 +1488,8 @@
           "num": "01",
           "t": {
             "ja": "20年の決まった収入（LDA）のしくみ",
-            "en": "LDA: how the 20-year fixed income works",
-            "zh": "LDA：20年固定收入的机制"
+            "en": "How the 20-year LDA income works",
+            "zh": "20年固定收入（LDA）的机制"
           }
         },
         {

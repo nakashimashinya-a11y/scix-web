@@ -229,6 +229,14 @@ SERIES = [
         ("low-voltage-split", "map", "分割", "Splitting", "拆分"),
         ("low-voltage-market", "yen", "市場", "Market", "市场"),
     ]),
+    ("COLUMN 28", [
+        ("capacity-market", "home", "全体", "Overview", "总览"),
+        ("capacity-market-battery", "yen", "受け取る額", "Payment", "收入"),
+        ("lda", "calendar", "LDA", "LDA", "LDA"),
+        ("lda-rounds", "check", "LDAの結果", "Results", "结果"),
+        ("auction", "switch", "ちがい", "Compare", "区别"),
+        ("merchant", "tag", "マーチャント", "Merchant", "市场化"),
+    ]),
 ]
 
 LANGS = {
@@ -318,6 +326,7 @@ NUM_AS = {
     "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "COLUMN 29", "COLUMN 16", "15-3"],
     "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "22-2", "COLUMN 20", "22-3", "COLUMN 31"],
     "COLUMN 32": ["COLUMN 32", "COLUMN 26", "COLUMN 42", "32-2", "COLUMN 43", "32-3", "32-4"],
+    "COLUMN 28": ["COLUMN 28", "28-2", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
 }
 
 
