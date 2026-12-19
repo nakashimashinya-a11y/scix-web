@@ -214,11 +214,6 @@
   "国内では、「オフテイク契約」とほぼ同じ意味で使われます。東京ガスが公表した広原・石狩・芦屋の蓄電所のオフテイクは、いずれも20年です。",
   "トーリングの儲けの源泉は、事業の高収益ではなく、収益が確実なので借入を厚く引けること（高レバレッジ）です。国内のトール料の実額は当事者間で非開示です。"
  ],
- "column-low-voltage.html": [
-  "低圧系統用蓄電池（受電電力50kW未満の蓄電所）も、出力にかかわらず事業用電気工作物です。保安規程と電気主任技術者が要ります。",
-  "申込者は設置者でなく小売電気事業者です。低圧には接続検討がなく、工事費負担金は設計完了後に決まります。",
-  "需給調整市場の最低入札量は1MWで、49.5kWの1基では売れません。アグリゲーターに束ねてもらうのが前提です。"
- ],
  "column-merchant.html": [
   "マーチャントとは、固定価格の長期契約を持たず、市場で売った分が収入になる形です。その価格変動を負うのが、マーチャントリスクです。",
   "フルマーチャントは、長期脱炭素電源オークション（LDA）などの固定収入に頼らない方針です。JEPX・需給調整市場・容量市場の収入だけで、蓄電池事業を回します。",
@@ -509,11 +504,6 @@
   "In Japan it is used almost interchangeably with \"offtake contract,\" and every domestic offtake we could confirm — Tokyo Gas at Hirohara, Ishikari and Ashiya among them — was 20 years.",
   "The source of tolling's gain is not high project profitability but the high leverage that certain revenue makes possible. Domestic toll fees are undisclosed between the parties."
  ],
- "en/column-low-voltage.html": [
-  "A low-voltage grid battery (a storage station with a receiving capacity under 50 kW) is a business-use electrical facility whatever its output, so it needs a safety regulations filing and a chief electrical engineer.",
-  "The applicant is the retail electricity provider, not the owner; there is no connection study at low voltage, and the construction cost contribution is set after design completion.",
-  "The balancing market's minimum bid is 1 MW, so a single 49.5 kW unit sells nothing on its own and has to be bundled by an aggregator."
- ],
  "en/column-merchant.html": [
   "\"Merchant\" means having no long-term fixed-price contract, so whatever you sell in the market is your revenue; bearing that price swing is called merchant risk.",
   "Full merchant runs a battery project on JEPX, balancing market and capacity market revenue alone, without fixed-income contracts such as the Long-Term Decarbonized Power Source Auction (LDA).",
@@ -783,11 +773,6 @@
   "容量租赁（tolling）合约，是持有者把储能电站的容量与运营权以固定费用交给包销方，由包销方承担市场价格波动风险的合约。",
   "在日本它与“包销合约”（offtake）几乎同义；已确认的日本国内包销，包括东京燃气的广原、石狩、芦屋，全部为20年。",
   "容量租赁的赚钱来源不是项目本身高收益，而是收益确定所能拉到的高杠杆；日本国内的租赁费单价在当事方之间未披露。"
- ],
- "zh-column-low-voltage.html": [
-  "低压电网侧储能电池（受电功率不足50kW的储能站）无论功率大小都属于事业用电气工作物，需要提交保安规程并选任电气主任技术者。",
-  "申请人不是设置者而是售电企业；低压没有接入系统研究，并网工程费分摊在设计完成后才确定。",
-  "辅助服务市场的最低投标量为1MW，49.5kW的单台机组卖不了，必须由聚合商聚合后参与。"
  ],
  "zh-column-merchant.html": [
   "Merchant（商户型）是指没有固定价格的长期合同、在市场上卖出多少就获得多少收入的形态；自行承担其价格波动，称为商户风险（merchant risk）。",
