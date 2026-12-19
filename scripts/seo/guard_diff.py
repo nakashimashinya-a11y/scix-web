@@ -732,7 +732,7 @@ _BAKE_S_RE = re.compile(r"<!--S:(kcount|kdate|knew|kall)-->.*?<!--/S:\1-->", re.
 # kpic＝ハブの札の絵（2026-12-18 #544・gen_knowledge_jsonld.py の kpic() が札ごとに書く）。道具が書く3つの形（記事の図・大事な数・テーマの名前）
 # だけを焼き直しとみなす＝印の間にリンクや文を入れた物はそろえない（普通の書き換えとして凍結に当てる）。
 _BAKE_KPIC_RE = re.compile(
-    r'<!--kpic--><span class="kpic(?:" data-cat="[a-z0-9-]*"><img src="/img/kn/(?:ja|en|zh)/[a-z0-9-]+\.webp" alt="" loading="lazy" '
+    r'<!--kpic--><span class="kpic(?:" data-cat="[a-z0-9-]*"><img src="/img/kn/(?:ja|en|zh)/[a-z0-9-]+\.webp(?:\?v=[0-9a-f]{8})?" alt="" loading="lazy" '
     r'decoding="async" width="960" height="600">| kpic-k" data-cat="[a-z0-9-]*" aria-hidden="true"><span class="kpic-ic"></span>'
     r'<b>[^<>]*</b>(?:<i>[^<>]*</i>)?)</span><!--/kpic-->')
 BAKE_WHAT = "焼き直しの所（ハブの ItemList・<!--S:kcount／kdate／knew／kall-->・NEW バッジ・全N記事・札の絵 <!--kpic-->）"

@@ -25,6 +25,7 @@ stamped from the same cards, so a new column needs one edit (its card):
   日付は各記事の datePublished。並びは (日付, 番号) の新しい順。日付の無い記事は一覧の末尾。
 """
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -264,8 +265,10 @@ def pic_html(name: str, c: dict) -> str:
     cat = re.sub(r"^(kn-)?cat-", "", c.get("cat", "")) or "basics"
     img = Path("img/kn") / lang / f"{slug}.webp"
     if img.exists():
-        return ('<!--kpic--><span class="kpic" data-cat="%s"><img src="/%s" alt="" loading="lazy" decoding="async" '
-                'width="960" height="600"></span><!--/kpic-->' % (cat, img.as_posix()))
+        # /img/ は1年とっておく設定で配る（vercel.json）。撮り直した絵が前に見た人にも替わるよう、中身から作った印を住所に付ける
+        ver = hashlib.sha256(img.read_bytes()).hexdigest()[:8]
+        return ('<!--kpic--><span class="kpic" data-cat="%s"><img src="/%s?v=%s" alt="" loading="lazy" decoding="async" '
+                'width="960" height="600"></span><!--/kpic-->' % (cat, img.as_posix(), ver))
     key = _keys().get(slug, {}).get(lang)
     if key and key[0].lower() in _page_text(c["href"]).lower():
         return ('<!--kpic--><span class="kpic kpic-k" data-cat="%s" aria-hidden="true"><span class="kpic-ic"></span>'
