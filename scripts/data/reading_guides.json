@@ -184,10 +184,10 @@
         ],
         ["column-subsidies"],
         [
-          {
-            "col": "column-jcstar-2027",
-            "prev": ["column-jcstar"]
-          },
+          "column-jcstar",
+          "column-jcstar-devices",
+          "column-jcstar-auction",
+          "column-jcstar-2027",
           "column-jcstar-2027-list",
           "column-jcstar-2027-existing",
           "column-jcstar-2027-nationality"

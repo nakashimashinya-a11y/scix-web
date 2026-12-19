@@ -355,16 +355,16 @@ li{margin-bottom:8px}
 
 <h2>4. The equipment dimension — JC-STAR ★1 from April 2027</h2>
 
-<p>A second regulatory thread runs alongside the connection rules, and it shapes <em>equipment</em> selection. Japan is moving to require <strong>JC-STAR ★1-certified equipment</strong> — its IoT-product cybersecurity baseline, operated by the IPA under METI — as a condition of grid connection. For extra-high and high voltage (solar and storage), the draft keys the requirement to the <strong>connection-contract application from April 2027</strong>; low voltage under 50 kW follows from October 2027.</p>
+<p>A second regulatory thread runs alongside the connection rules, and it shapes <em>equipment</em> selection. Japan is moving to require <strong>JC-STAR ★1-certified equipment</strong> — its IoT-product cybersecurity baseline, operated by the IPA under METI — as a condition of grid connection. For extra-high and high voltage (solar and storage), the draft keys the requirement to <strong>the day the contract application is accepted, from 1 April 2027</strong>; low voltage under 50 kW follows from 1 October 2027.</p>
 <p style="font-size:0.92rem;color:#555555;line-height:1.85;margin:10px 0 0">Before any acquisition, foreign capital has to clear three gates — the FEFTA prior notification, the holding vehicle, and tax. We laid them out here: <a target="_top" href="/en/column-foreign-investor" style="color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C">The gates foreign capital must clear →</a></p>
 
 <div class="warning-box">
-<strong>Direction fixed, text not yet promulgated.</strong> The April 2027 mandate was agreed in committee (OCCTO Grid Code Review Committee, 20th and 21st sessions), and the trigger was unified to "the contract application for grid access." But the governing guideline and code have not yet been promulgated, and a grace request for some self-consumption HV types is still under coordination between ANRE and JPEA. Treat "mandatory from April 2027" as the firm direction, and confirm the exact application details against each T&amp;D company's technical requirements.
+<strong>Draft out for comment, grid terms filed, review still to come.</strong> The draft revision of the government guideline was open for public comment from 6 October to 6 November 2026; when we checked e-Gov on 19 December, the result had not been published. On 27 November 2026, at least 6 grid companies (Tokyo, Chubu, Kansai, Hokuriku, Chugoku and Kyushu) applied to add the ★1 condition to their wheeling terms, set to take effect on 1 April 2027. An application counts as accepted when the papers are complete and the deposit has been paid, and an installation that uses all its own power is treated like any other if it is connected to the grid. Confirm the details with the grid company you connect to.
 </div>
 
-<p>The practical consequences for an entrant: the in-scope devices are the <strong>PCS, the EMS/site controller and the gateway</strong> — the IP-communicating control elements — not the battery cells/packs themselves. The choice of battery cells and packs, overseas-made included, is not restricted. On the IPA's list of labelled products, updated November 12, 2026, 395 products held the JC-STAR label, all at ★1 (none yet at ★2 or above). By our count, 189 of them relate to solar and storage, including 14 PCS for storage and grid use, from both Japanese and overseas makers. A "gateway-separation" architecture (a ★1 EMS/gateway as the checkpoint, the PCS behind it on local communication) is not a way around the requirement: a PCS that communicates over IP needs ★1 itself. Equipment provenance is therefore part of due diligence, not an afterthought.</p>
+<p>The practical consequences for an entrant: the in-scope devices are the <strong>PCS, the EMS/site controller and the gateway</strong> — the IP-communicating control elements — not the battery cells/packs themselves. The choice of battery cells and packs, overseas-made included, is not restricted. On the IPA's list of labelled products (17 December 2026 version), all 406 products held the JC-STAR label at ★1 (none yet at ★2 or above). By our count, 197 of them relate to solar and storage, including 14 battery PCS from 12 Japanese and overseas makers, 11 of them grid-scale. A "gateway-separation" architecture (a ★1 EMS/gateway as the checkpoint, the PCS behind it on local communication) is not a way around the requirement: a PCS with an IP communication function needs ★1 itself, even if the function is not used. Equipment provenance is therefore part of due diligence, not an afterthought.</p>
 
-<p>We maintain a separate, primary-source deep-dive on this topic: <a target="_top" href="/en/column-jcstar">JC-STAR ★1 for grid connection — the gate is the contract application, not the connection date</a>.</p>
+<p>We maintain a separate, primary-source deep-dive on this topic: <a target="_top" href="/en/column-jcstar">What is JC-STAR? — When battery storage plants need ★1, and what decides it</a> and <a target="_top" href="/en/column-jcstar-devices">JC-STAR devices in scope</a>.</p>
 
 <h2>5. Grid-connection mechanics, in brief</h2>
 
@@ -434,7 +434,7 @@ li{margin-bottom:8px}
   <li>ANRE, 6th Next-Generation Grid WG (Dec 24, 2025) — deposit 5%→10%, installment tightening</li>
   <li>OCCTO, Grid Code Review Committee, 20th (Dec 16, 2025) &amp; 21st (Mar 31, 2026) — JC-STAR ★1 timing and the "contract application" trigger <a href="https://www.occto.or.jp/iinkai/gridcode/index.html" target="_blank">https://www.occto.or.jp/iinkai/gridcode/index.html</a></li>
   <li>ScienceX, Battery Storage Market Notes, October 2026 issue (Nov 1, 2026) — balancing, wholesale and capacity market figures and the connection study response medians <a target="_top" href="/en/research/2026-10">/en/research/2026-10</a></li>
-  <li>IPA (METI), JC-STAR scheme and conformance-label product list (list updated Nov 12, 2026: 395 products) <a href="https://www.ipa.go.jp/en/security/jc-star/index.html" target="_blank">English scheme page</a></li>
+  <li>IPA (METI), JC-STAR scheme and conformance-label product list (17 December 2026 version: 406 products) <a href="https://www.ipa.go.jp/en/security/jc-star/index.html" target="_blank">English scheme page</a></li>
 </ul>
 <p style="margin-top:10px;font-size:.95em;color:var(--text-light)">※ Some 2027 equipment-rule texts are pre-promulgation at the time of writing. Confirm the latest application details in each T&amp;D company's technical-requirements documents. This guide is informational and not an offer of securities or investment advice.</p>
 </div>
@@ -442,7 +442,7 @@ li{margin-bottom:8px}
 <div class="related">
   <h3>Related reading</h3>
   <a target="_top" href="/en/column-grid-rules"><span>Policy</span>New rules for grid connection — the April 2026 anti-speculation measures</a>
-  <a target="_top" href="/en/column-jcstar"><span>Cybersecurity</span>JC-STAR ★1 for grid connection — the trigger is the contract application, HV from April 2027</a>
+  <a target="_top" href="/en/column-jcstar"><span>Cybersecurity</span>What is JC-STAR? — When battery storage plants need ★1, and what decides it</a>
   <a target="_top" href="/en/column-nonfirm"><span>Grid</span>Non-firm grid connection and curtailment risk</a>
   <a target="_top" href="/en/column-development"><span>Process</span>The complete development process — from site selection to grid connection</a>
   <a target="_top" href="/en/knowledge"><span>Index</span>All Knowledge articles</a>

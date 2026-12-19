@@ -283,16 +283,6 @@
    "q": "蓄電池の系統接続が太陽光より難しいのはなぜですか"
   }
  ],
- "column-jcstar.html": [
-  {
-   "a": "IPA（情報処理推進機構）が「JC-STAR適合ラベル取得製品リスト」として公開していて、Excel形式でもダウンロードできます。2026年11月12日更新で395件、すべて★1でした。このうち太陽光・蓄電池まわりは当社の数えで189件で、登録番号・取得日・満了日つきの一覧は COLUMN 52-2 に置いています。調達の前には、使う機器が一覧に載っていて、ステータスが「有効」かを確かめます。",
-   "q": "JC-STAR（JCSTAR）の取得製品の一覧（リスト）はどこで見られますか？"
-  },
-  {
-   "a": "2026年11月12日版のIPAの取得製品リストに、HuaweiやSungrowなど中国の大手16社の自社名義の登録はありません。日経（2026年7月1日）は、中国側の「申請が却下されている」という主張と、個別の判断を明かさない経産省の姿勢を伝えていますが、理由は外からは確かめられません。中国系のPCSを前提にした案件は、取得の予定を照会し、IP通信を持たない構成で受け入れられるかも一般送配電事業者に確かめておきます。",
-   "q": "Huawei（ファーウェイ）やSungrowの機器はJC-STARを取得していますか？"
-  }
- ],
  "column-land-zoning.html": [
   {
    "a": "市街化調整区域では、造成を伴わなくても、第一種特定工作物の新設そのものに許可が要ります（都市計画法43条）。国都計第7号（2025年4月8日）は、ある系統用蓄電池を第一種特定工作物に当たり得ると整理しました。電気事業（小売電気事業・特定卸供給事業を除く）の用に供する電気工作物に当たらず、危険物を含むものです。高圧2MW級の蓄電所は発電事業者に当たらず、この除外に乗れません。第一種特定工作物として、正面から開発許可を求めるケースが多いです。調整区域の入口は、34条14号・施行令36条1項3号ホ（開発審査会の議を経るルート）です。",
@@ -732,16 +722,6 @@
    "q": "Why is grid interconnection harder for batteries than for solar?"
   }
  ],
- "en/column-jcstar.html": [
-  {
-   "a": "The IPA publishes it as the \"JC-STAR conformance-label product list,\" which can also be downloaded in Excel. As of its 12 November 2026 update it had 395 entries, all ★1. Of these, 189 relate to solar and storage by our count; the full list with registration number, acquisition date and expiry date is in COLUMN 52-2. Before procurement, check that the device is on the list and that its status is \"valid.\"",
-   "q": "Where can I find the list of JC-STAR certified products?"
-  },
-  {
-   "a": "Not under their own names. The 12 November 2026 edition of the IPA list has no own-brand entry for the 16 major Chinese makers, including Huawei and Sungrow. Nikkei (1 July 2026) reported the Chinese side's claim that applications are being rejected, and METI does not disclose individual decisions, so the reason cannot be verified from outside. If a project is premised on a Chinese-affiliated PCS, ask for the acquisition schedule and ask the grid operator whether a configuration without IP communication would be accepted.",
-   "q": "Do Huawei or Sungrow hold JC-STAR ★1?"
-  }
- ],
  "en/column-lda.html": [
   {
    "a": "LDA is short for Japan's Long-Term Decarbonized Power Source Auction. The government created it in FY2023 as part of the capacity market, and it is managed by OCCTO (Organization for Cross-regional Coordination of Transmission Operators).",
@@ -1155,16 +1135,6 @@
   {
    "a": "因为储能在充电与放电两个方向都会影响电网。充电时的顺潮流引起电压下降，放电时的逆潮流引起电压上升；光伏只需逆潮流的容量，储能则需要双向的可用容量。北海道分区顺潮流侧的可用容量不足趋于严重，已导入“N-1充电停止装置”与“早期连系追加对策”（2025年4月开始）。",
    "q": "为什么储能并网比光伏更难？"
-  }
- ],
- "zh-column-jcstar.html": [
-  {
-   "a": "IPA 以“JC-STAR 符合标签取得产品名单”公开，亦可下载 Excel 格式。2026年11月12日更新时为395件，全部为★1。其中光伏·储能相关，按本公司的统计为189件，附登记编号·取得日·到期日的全部清单放在 COLUMN 52-2。采购之前，要确认所用设备在这份名单上、且状态为“有效”。",
-   "q": "JC-STAR 的取得产品清单在哪里看？"
-  },
-  {
-   "a": "名单上没有以自家名义取得的记录。2026年11月12日版的名单中，华为、阳光电源等中国大型企业16家均无以自家名义取得的登记。日经（2026年7月1日）报道了中国方面“申请被驳回”的说法，以及经济产业省不公开个案判断的姿态，理由从外部无法确认。以中国系 PCS 为前提的项目，应查询其取得时间表，并向一般输配电企业确认不具备 IP 通信功能的构成能否被接受。",
-   "q": "华为（Huawei）、阳光电源（Sungrow）取得 JC-STAR 了吗？"
   }
  ],
  "zh-column-lda.html": [

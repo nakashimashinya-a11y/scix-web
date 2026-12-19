@@ -150,11 +150,14 @@ SERIES = [
         ("study-reply-3", "check", "承諾", "Approval", "承诺"),
         ("study-reply-4", "bars", "数字", "Numbers", "数字"),
     ]),
-    ("COLUMN 52", [
-        ("jcstar-2027", "home", "入口", "Overview", "入门"),
+    ("COLUMN 14", [
+        ("jcstar", "home", "全体", "Overview", "总览"),
+        ("jcstar-devices", "server", "対象機器", "Devices", "对象设备"),
+        ("jcstar-auction", "gov", "入札と補助", "Auctions", "拍卖与补贴"),
+        ("jcstar-2027", "check", "取得状況", "Who holds", "取得情况"),
         ("jcstar-2027-list", "list", "一覧", "The list", "清单"),
-        ("jcstar-2027-existing", "bolt", "既設", "Existing", "既有电站"),
-        ("jcstar-2027-nationality", "globe", "国籍", "Nationality", "国籍"),
+        ("jcstar-2027-existing", "sun", "既設", "Existing", "既有电站"),
+        ("jcstar-2027-nationality", "globe", "海外", "Overseas", "海外"),
     ]),
     ("COLUMN 53", [
         ("aggregators", "home", "入口", "Overview", "总览"),
@@ -291,6 +294,7 @@ SUB_FROM = {"COLUMN 57": 1}
 # 番号の札が「n-k」の並びにならない連載（古い頁を組み直した組）は、頁の並びのとおりの札を書く
 NUM_AS = {
     "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "COLUMN 29", "COLUMN 16", "15-3"],
+    "COLUMN 14": ["COLUMN 14", "14-2", "14-3", "COLUMN 52", "COLUMN 52-2", "COLUMN 52-3", "COLUMN 52-4"],
 }
 
 
