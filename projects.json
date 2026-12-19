@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-20",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 292,
+  "projectCount": 289,
   "projects": [
     {
       "id": "HV-771",
@@ -217,13 +217,13 @@
       "mwh": 5.0,
       "cod": null,
       "codYm": null,
-      "leadMonths": 8,
-      "leadBasis": "unspecified",
+      "leadMonths": null,
+      "leadBasis": null,
       "live": false,
       "status": "負担金確定",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-17",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-20"
     },
     {
       "id": "HV-757",
@@ -399,57 +399,6 @@
       "id": "HV-747",
       "area": "九州",
       "pref": "熊本県",
-      "voltage": "高圧",
-      "mw": null,
-      "mwh": null,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-12-16",
-      "updatedAt": null
-    },
-    {
-      "id": "HV-746",
-      "area": "九州",
-      "pref": "熊本県",
-      "voltage": "高圧",
-      "mw": null,
-      "mwh": null,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-12-16",
-      "updatedAt": null
-    },
-    {
-      "id": "HV-745",
-      "area": "東京",
-      "pref": "静岡県",
-      "voltage": "高圧",
-      "mw": null,
-      "mwh": null,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-12-16",
-      "updatedAt": null
-    },
-    {
-      "id": "HV-744",
-      "area": "東京",
-      "pref": "埼玉県",
       "voltage": "高圧",
       "mw": null,
       "mwh": null,
@@ -1626,15 +1575,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 7.7,
-      "cod": null,
-      "codYm": null,
+      "cod": "2029年度",
+      "codYm": "2029-05",
       "leadMonths": 18,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-28",
-      "updatedAt": null
+      "updatedAt": "2026-12-20"
     },
     {
       "id": "HV-639",
@@ -2254,7 +2203,7 @@
       "pref": "宮崎県",
       "voltage": "特別高圧",
       "mw": 29.27,
-      "mwh": null,
+      "mwh": 131.6,
       "cod": null,
       "codYm": null,
       "leadMonths": null,
@@ -2263,7 +2212,7 @@
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-18",
-      "updatedAt": "2026-11-18"
+      "updatedAt": "2026-12-20"
     },
     {
       "id": "SHV-581",
