@@ -161,6 +161,7 @@
         "title": "系統用蓄電池の税と制度を読む順",
         "sections": [
           "規制・税・立地の全体像",
+          "蓄電所の税金のしくみ（買う年・持つ20年・売る年）",
           "即時償却（大胆な投資促進税制）",
           "補助金",
           "機器の決まり：JC-STAR",
@@ -171,6 +172,7 @@
       },
       "sections": [
         ["column-four-labels"],
+        ["column-bess-tax-basics", "column-bess-tax-basics-timing", "column-bess-tax-basics-threshold", "column-bess-tax-basics-entity", "column-bess-tax-basics-holding", "column-bess-tax-basics-choice"],
         [
           {
             "col": "column-investment-tax",
