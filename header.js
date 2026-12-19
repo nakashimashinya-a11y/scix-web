@@ -65,6 +65,7 @@
     else if (path === '/zh-thanks') loc = '/thanks';
     else if (path === '/zh-primer') loc = '/primer';
     else if (path === '/zh-company') loc = '/company';
+    else if (path === '/zh-nakashima') loc = '/nakashima';   // 代表の頁（scripts/build_person.py）
     else if (path === '/zh-privacy') loc = '/privacy';
     else if (path === '/zh-faq') loc = '/faq';
     else if (path === '/zh-market-data') loc = '/market-data';
@@ -121,6 +122,7 @@
     '/press': { en: '/en/press', zh: '/zh' },
     '/newsroom': { en: '/en/newsroom', zh: '/zh' },   // 報道資料室（scripts/build_newsroom.py・中国語の頁は無いので中国語のトップへ）
     '/company': { en: '/en/company', zh: '/zh-company' },
+    '/nakashima': { en: '/en/nakashima', zh: '/zh-nakashima' },   // 代表 中島 晋也の頁（scripts/build_person.py）
     '/privacy': { en: '/en/privacy', zh: '/zh-privacy' }
   };
 
@@ -2047,6 +2049,8 @@
         var t = segs[sg].h.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
         if (t) info += '<span class="scix-ft-seg' + (segs[sg].addr ? ' is-addr' : '') + '">' + t + '</span>';
       }
+      // 代表者の行は代表の頁（/nakashima・scripts/build_person.py）へ結ぶ（頁の字そのまま・リンクが既にあれば足さない）
+      if (rep && !/<a\b/i.test(rep)) rep = '<a href="' + (isZh ? '/zh-nakashima' : (isEn ? '/en/nakashima' : '/nakashima')) + '">' + rep + '</a>';
       if (rep) info += '<span class="scix-ft-seg">' + rep + '</span>';
 
       // 1段目

@@ -150,6 +150,7 @@ L = {
         ],
         co_lead="系統用蓄電池に特化し、案件の売買を行う会社です。特定のメーカー・EPCと資本関係はありません。",
         pf_h="代表の略歴", pf_name="中島 晋也（工学博士）　代表取締役", pf_more=("略歴の全文と研究業績を見る →", "/company#profile"),
+        pf_page=("中島 晋也のページ（話せること・作っている数字・媒体の記事）を見る →", "/nakashima"),
         pf_rows=[
             ("1988年", "進化製薬株式会社 入社（研究員／医薬品の品質管理・薬事申請・製剤研究）"),
             ("1991年", "西川計測株式会社 入社（横河電機／ヒューレット・パッカードの代理店として計測器・分析装置・プラント制御システムを扱う専門商社。化学分析システム・LIMSの開発、GC/MS分析ソリューションの設計に27年間従事）"),
@@ -216,6 +217,7 @@ L = {
         co_lead="We focus on grid-scale battery storage, buying and selling projects. We have no capital ties to any manufacturer or EPC.",
         pf_h="Founder profile", pf_name="Shinya Nakashima, Ph.D. (Eng.), Representative Director",
         pf_more=("Full profile and research output →", "/en/company#profile"),
+        pf_page=("Shinya Nakashima's page (topics, data he publishes, media coverage) →", "/en/nakashima"),
         pf_rows=[
             ("1988", "Joined Shinka Pharmaceutical Co., Ltd. as a researcher (pharmaceutical quality control, regulatory submissions and formulation research)"),
             ("1991", "Joined Nishikawa Keisoku Co., Ltd., a specialist trading firm and distributor for Yokogawa Electric and Hewlett-Packard covering measuring instruments, analytical equipment and plant control systems; worked there for 27 years on developing chemical analysis systems and LIMS and designing GC/MS analysis solutions"),
@@ -872,6 +874,7 @@ def render(d: dict, lg: str, media: dict | None = None) -> str:
 <table class="nr-t"><tbody>
 {pf}
 </tbody></table>
+<p class="md-more"><a href="{c['pf_page'][1]}">{e(c['pf_page'][0])}</a></p>
 <p class="md-more"><a href="{c['pf_more'][1]}">{e(c['pf_more'][0])}</a></p>
 </div></section>
 <section class="md" id="assets"><div class="container md-body">
