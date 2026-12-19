@@ -34,6 +34,8 @@ W, H, PAD = 960, 600, 18
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 # 記事ごとに撮る図を決める時だけ（選び方の既定で別の図になる記事）。隠す部品も隠さない
 OVERRIDE = {"column-bess-earnings": "#f56-map"}
+# 記事ごとに画面の幅を変える（既定は900。広い画面の横長の図で撮りたい記事だけ）
+WIDTH = {"column-bess-tax-basics": 1280}
 LANG = {"knowledge.html": "ja", "en/knowledge.html": "en", "zh-knowledge.html": "zh"}
 
 # 図を選ぶ・隠す・撮る形にする（ページの中で動かす）
@@ -75,6 +77,18 @@ PICK_JS = r"""
     pick.style.setProperty('margin', '0', 'important');
   }
   return pick.outerHTML.length + ':' + pick.outerHTML.slice(0, 20000);
+}
+"""
+
+# 画面に貼り付く部品（頁の上のメニュー・連載の帯など）は、縦に長い図の上に重なって写るので、撮る前に消す
+UNSTICK_JS = r"""
+() => {
+  const pick = document.querySelector('[data-kn-pick="1"]');
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.contains(pick) || pick.contains(el)) continue;
+    const p = getComputedStyle(el).position;
+    if (p === 'fixed' || p === 'sticky') el.style.setProperty('display', 'none', 'important');
+  }
 }
 """
 
@@ -153,9 +167,10 @@ def main() -> int:
             fit.set_content(FIT_HTML)
             for lang, href in targets(set(a.only)):
                 key = f"{lang}:{href}"
+                name = href.rstrip("/").split("/")[-1].removeprefix("zh-")
+                pg.set_viewport_size({"width": WIDTH.get(name, 900), "height": 1400})
                 pg.goto(f"http://127.0.0.1:{port}/{page_path(href)}", wait_until="networkidle")
                 pg.wait_for_timeout(600)
-                name = href.rstrip("/").split("/")[-1].removeprefix("zh-")
                 sig = pg.evaluate(PICK_JS, OVERRIDE.get(name))
                 dst = out_path(lang, href)
                 if not sig:
@@ -168,6 +183,7 @@ def main() -> int:
                 if not a.force and manifest.get(key) == h and dst.exists():
                     kept += 1
                     continue
+                pg.evaluate(UNSTICK_JS)
                 el = pg.query_selector('[data-kn-pick="1"]')
                 el.scroll_into_view_if_needed()
                 pg.wait_for_timeout(300)
