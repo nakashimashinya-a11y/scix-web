@@ -274,11 +274,6 @@
   "フルマーチャントは、長期脱炭素電源オークション（LDA）などの固定収入に頼らない方針です。JEPX・需給調整市場・容量市場の収入だけで、蓄電池事業を回します。",
   "LDAに落札できなかった場合や30MW未満の案件では、フルマーチャントが唯一の選択肢です。需給調整市場の上限価格は引き下げ方向にあるため、収支は複数シナリオで見ます。"
  ],
- "column-noise.html": [
-  "騒音問題の元は電池でなく、冷却装置やPCSのファンなどの周辺設備です。24時間運転が基本で、夜に止める選択肢はほぼありません。",
-  "騒音規制法に「蓄電所」の区分はなく、冷却装置は「送風機」に当たる可能性が高いです。夜間の規制基準は区域ごとに40〜65dBです。",
-  "「うるさい」と言われる前の設計段階なら数百万円で済む対策が、稼働後の後付けでは桁が変わります。"
- ],
  "column-nonfirm.html": [
   "ノンファーム型接続（ノンファーム接続）とは、新規の系統接続を認める制度です。系統混雑時には、無補償で出力制御されることが前提です。",
   "2023年4月以降は、10kW未満の低圧を除く原則すべての新規接続に適用されています。蓄電池では、出力制御が「放電側」だけでなく「充電側」にも及びます。",
@@ -604,11 +599,6 @@
   "Full merchant runs a battery project on JEPX, balancing market and capacity market revenue alone, without fixed-income contracts such as the Long-Term Decarbonized Power Source Auction (LDA).",
   "If a project is under 30MW or did not win the LDA, full merchant is the only option, and because the balancing market price cap is trending downward, income is planned across multiple scenarios."
  ],
- "en/column-noise.html": [
-  "At a grid-scale battery site the noise comes not from the cells but from peripheral equipment such as the cooling systems and PCS fans, and with 24-hour operation, shutting them down at night is rarely an option.",
-  "Japan's Noise Regulation Act has no category for battery storage stations, but the cooling systems are highly likely to count as \"blowers\", and the nighttime standards (40–65 dB depending on the zone) are the element most often overlooked in site selection.",
-  "Measures that cost only several million yen at the design stage jump by an order of magnitude when retrofitted after operation."
- ],
  "en/column-nonfirm.html": [
   "Non-firm connection is a system that allows new grid connections on the premise of uncompensated output curtailment during grid congestion.",
   "Since April 2023 it has applied in principle to all new connections except low-voltage ones under 10kW. For batteries, output curtailment extends not only to the discharge side but also to the charging side.",
@@ -913,11 +903,6 @@
   "Merchant（商户型）是指没有固定价格的长期合同、在市场上卖出多少就获得多少收入的形态；自行承担其价格波动，称为商户风险（merchant risk）。",
   "全市场型（Full Merchant）不依赖长期脱碳电源拍卖（LDA）等固定收入合同，仅靠JEPX、辅助服务市场、容量市场三市场的收入来运营储能项目。",
   "未能中标LDA或本就不足30MW的项目，全市场型是唯一选项；辅助服务市场上限价处于下调方向，因此收支计划要以多情景来看。"
- ],
- "zh-column-noise.html": [
-  "电网侧储能（储能电站）的噪声不是来自电芯，而是来自冷却装置和PCS风扇等周边设备；以24小时运行为基本，夜间停机几乎不在选项之内。",
-  "日本《噪声规制法》中没有“储能电站”这一设施分类，但冷却装置很可能属于“送风机”，最易被忽视的是夜间标准（各区域为40〜65dB）。",
-  "设计阶段数百万日元即可了结的对策，到运行后事后加装便变了数量级。"
  ],
  "zh-column-nonfirm.html": [
   "非确定性并网（non-firm）是以电网拥堵时被无补偿出力控制为前提、准许新建电源接入的制度。",

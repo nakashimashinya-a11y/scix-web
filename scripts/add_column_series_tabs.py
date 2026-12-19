@@ -192,13 +192,10 @@ SERIES = [
         ("bess-tax-basics-markets", "pulse", "市場のお金", "Markets", "市场收入"),
         ("bess-tax-basics-subsidy", "gov", "補助金", "Subsidy", "补贴"),
     ]),
-    ("COLUMN 15", [
-        ("balancing-market", "home", "全体", "Overview", "总览"),
-        ("balancing-market-primary", "bolt", "一次調整力", "Primary", "一次调频"),
-        ("eprx", "gov", "取引所", "Exchange", "交易所"),
-        ("day-ahead", "clock", "前日取引", "Day-ahead", "日前交易"),
-        ("area-data", "map", "管区の値段", "Area prices", "各区价格"),
-        ("balancing-market-future", "calendar", "これから", "What's next", "今后"),
+    ("COLUMN 10", [
+        ("noise", "home", "全体", "Overview", "总览"),
+        ("noise-distance", "pulse", "距離と壁", "Distance", "距离与墙"),
+        ("noise-local", "pin", "市と近所", "Neighbours", "市与邻居"),
     ]),
 ]
 
@@ -283,16 +280,8 @@ def h1_title(html):
 SUB_FROM = {"COLUMN 57": 1}
 
 
-# 番号の札が「n-k」の並びにならない連載（古い頁を組み直した組）は、頁の並びのとおりの札を書く
-NUM_AS = {
-    "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "COLUMN 29", "COLUMN 16", "15-3"],
-}
-
-
 def num_label(name, idx):
     """返す物: 頁の番号の札（入口は「COLUMN 54」、ほかは「54-3」）。idx は連載の表の中の位置（0 から）。"""
-    if name in NUM_AS:
-        return NUM_AS[name][idx]
     n = name.split()[-1]
     return name if idx == 0 else f"{n}-{idx + SUB_FROM.get(name, 2) - 1}"
 

@@ -360,20 +360,6 @@
    "q": "蓄電池事業は、LDA型とフルマーチャント型のどちらを選べばよいですか？"
   }
  ],
- "column-noise.html": [
-  {
-   "a": "電池セルそのものは音を出しません。音の元は、充放電の熱を処理する冷却装置と、PCS（パワーコンディショナ）に内蔵されたファンなどの周辺設備です。主要メーカーのデータシートでは、1m地点で、蓄電コンテナの冷却装置が72〜75dBA程度、PCSのファンが機種により70〜80dBA程度です。住宅が50m以内に隣接していれば、苦情が出る水準です。系統用蓄電池は24時間運転が基本で、夜に止める選択肢はほぼありません。",
-   "q": "系統用蓄電池（蓄電所）の音は、なぜうるさいのですか"
-  },
-  {
-   "a": "騒音規制法に「蓄電所」の施設区分はありません。ただし冷却装置は、騒音規制法施行令の「送風機」（原動機の定格出力7.5kW以上）に当たる可能性が高いです。当たれば、設置場所は「特定工場等」として規制基準を受けます。直接の対象外でも、多くの自治体が条例で規制値を定めています。計画段階で、自治体の環境担当部署に事前に相談してください。",
-   "q": "蓄電所は騒音規制法の対象になりますか"
-  },
-  {
-   "a": "設計段階で検討する対策は、低騒音型の機器の選定（低減効果の目安5〜15dB）、配置計画（5〜10dB）、防音壁・防音フェンス（10〜20dB）、運用時間帯の制御（夜間の出力を絞る）の4つです。運用時間帯の制御は収益への影響が大きく、最終手段です。設計段階であれば数百万円で済む対策が、稼働後の後付けでは桁が変わります（後付けの防音工事は数百万〜千万円超）。トラブルが深刻になるいちばんの原因は、説明不足です。住民への事前説明会と連絡窓口は、最低限用意してください。",
-   "q": "系統用蓄電池の騒音トラブルを防ぐ対策は何ですか"
-  }
- ],
  "column-nonfirm.html": [
   {
    "a": "2023年4月以降は、ローカル系統を含め、10kW未満の低圧を除く原則すべての新規接続にノンファーム型接続が適用されています。現在開発中の蓄電池案件は、ほぼ全てがノンファーム型接続です。系統混雑時の出力制御の方法は、段階的に変わってきました。当初（2021年1月〜2022年12月）は、ノンファーム電源だけが一律に制御されていました。2022年12月21日からは、調整電源を活用する「再給電方式（調整電源の活用）」が適用されています。2023年12月28日からは、調整電源以外も含むすべての電源を一定の順序で制御する「再給電方式（一定の順序）」が適用されています。",
@@ -813,20 +799,6 @@
    "q": "LDA or full merchant — which should you choose?"
   }
  ],
- "en/column-noise.html": [
-  {
-   "a": "The battery cells make no sound. The noise comes from the cooling systems that remove the heat of charging and discharging and from the fans built into the PCS. According to major manufacturers' data sheets, at 1 m a container's cooling system produces about 72–75 dBA and PCS fans about 70–80 dBA depending on the model — a level that draws complaints if homes are within 50 m. Grid-scale batteries fundamentally operate 24 hours, and shutting down at night effectively does not exist as an option.",
-   "q": "Why are battery storage sites noisy?"
-  },
-  {
-   "a": "The Act has no facility category for battery storage stations. However, their cooling systems are highly likely to qualify as \"blowers\" (prime mover rated output of 7.5 kW or more) under the Enforcement Order, in which case the site is regulated as a \"specified factory\". Even where it is not directly covered, many municipalities set their own limits by ordinance, so consult the municipality's environmental department at the planning stage.",
-   "q": "Does Japan's Noise Regulation Act apply to battery storage stations?"
-  },
-  {
-   "a": "Four measures are considered at the design stage: low-noise PCS and cooling equipment (estimated reduction 5–15 dB), layout (5–10 dB), soundproofing walls or fences (10–20 dB) and operating-hour controls, which are a last resort because of their effect on revenue. Measures that cost only several million yen at the design stage jump by an order of magnitude when retrofitted; retrofit soundproofing after operation costs from several million to over 10 million yen. The biggest reason noise problems escalate is insufficient explanation, so briefings for residents and a contact point are the minimum.",
-   "q": "How can noise trouble at a battery storage site be prevented?"
-  }
- ],
  "en/column-nonfirm.html": [
   {
    "a": "The non-firm connection consent form includes the language \"By executing this contract, the applicant accepts that participation in the capacity market and balancing market may not be possible.\" This is a legal reservation for future restriction possibilities, not a blanket prohibition at present. Non-firm power sources are permitted to participate in the FY2027-2029 capacity market main auctions and in the balancing market for the time being (until FY2028), but both are provisional measures decided on a fiscal year basis, not permanent rights.",
@@ -1250,20 +1222,6 @@
   {
    "a": "取决于风险承受度、资金筹措、市场运营力与项目规模。重视低风险、希望以项目融资筹措的适合LDA型；能够承担市场风险、具备自有资金或公司融资、可由自有团队或聚合商运营的适合全市场型。LDA最低投标容量为30MW，2MW级的高压项目属全市场型；30MW以上的项目可先投标LDA，未中标再切换为全市场型。",
    "q": "LDA型与全市场型，该选哪一种？"
-  }
- ],
- "zh-column-noise.html": [
-  {
-   "a": "电芯本身不发声。声源是处理充放电发热的冷却装置，以及储能变流器（PCS）内置的风扇等周边设备。据主要厂商的数据表，在1m处，储能集装箱的冷却装置约72〜75dBA，PCS风扇视机型约70〜80dBA，住宅若在50m以内，便达可能引起投诉的水平。电网侧储能以24小时运行为基本，“夜间停机”这一选项在商业模式上几乎不存在。",
-   "q": "储能电站的噪声从哪里来？"
-  },
-  {
-   "a": "《噪声规制法》中没有“储能电站”的设施分类。但冷却装置很可能属于施行令中的“送风机”（原动机额定出力7.5kW以上），若属之，设置场所将作为“特定工厂等”受规制标准约束。即便不直接属对象，许多地方政府也以自有条例设定限值，规划阶段应向地方政府环境主管部门事前咨询。",
-   "q": "日本的《噪声规制法》适用于储能电站吗？"
-  },
-  {
-   "a": "设计阶段应研讨四项对策：选定低噪声型PCS与冷却装置（降噪效果参考值5〜15dB）、布置规划优化（5〜10dB）、设置隔音墙或围栏（10〜20dB），以及运行时段控制——后者对收益影响大，属最后手段。设计阶段数百万日元即可了结的对策，到运行后事后加装便变了数量级（事后加装隔音工程约需数百万〜逾千万日元）。噪声纠纷激化的最大原因是说明不足，事前召开说明会、设置联络窗口是最低限度。",
-   "q": "如何防止储能电站的噪声纠纷？"
   }
  ],
  "zh-column-nonfirm.html": [

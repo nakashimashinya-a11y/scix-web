@@ -25,13 +25,13 @@ more: Read more → [Grid-Scale Battery Storage in Japan: The Full Picture of Re
 
 ## Noise — the night-time standard is what gets missed
 
-Battery cells themselves make no noise. The sound comes from the cooling systems that keep the cells at temperature, and from the fans inside the PCS. At 1 m, a PCS cooling fan at full speed runs 70–80 dB, a battery-container cooling system 72–75 dB, and transformer hum 65–75 dB; at large sites with dozens of containers, the combined level rises well above any single unit. With homes within 50 m, the level is one that triggers complaints.
+Battery cells themselves make no noise. The sound comes from the cooling systems that keep the cells at temperature, and from the fans inside the PCS. Published spec sheets give examples of 75 dB or less at 1 m for a battery container and 65 dB at 10 m for a PCS. The more machines you line up, the higher the combined level. Even for the single PCS in our example, the sound needs about 100 m to fall to 45 dB, the night-time target.
 
 Grid-scale batteries run 24 hours, and "shut down at night" effectively isn't an option. Meanwhile, the cooling systems are highly likely to qualify as "blowers" under the Noise Regulation Act Enforcement Order, and daytime standards of 45–70 dB tighten to 40–65 dB at night.
 
 There are four measures to weigh at the design stage: low-noise equipment, layout, sound barriers, and operating-hour control (a last resort, because of the revenue impact). Boundary levels can be predicted with an ISO 9613-2 simulation, from several hundred thousand yen depending on scale. And the biggest reason noise problems escalate is insufficient explanation — hold briefings, set up a contact point, and monitor after start-up.
 
-more: Read more → [Noise Risk at Battery Storage Facilities — the night-time standard](/en/column-noise)
+more: Read more → [Noise at battery storage plants — where the sound comes from, and how many decibels are allowed at night](/en/column-noise)
 
 ## Hazard — measure Expected Annual Loss, not the color on the map
 
@@ -84,7 +84,7 @@ more: Read more → [The Technical Checks Before You Buy a Grid-Scale Battery St
 
 ### How loud is a grid-scale battery storage site?
 
-At 1 m, a PCS cooling fan at full speed runs 70–80 dB, a battery-container cooling system 72–75 dB, and transformer hum 65–75 dB; with dozens of containers the combined level rises further. Night-time standards are 40–65 dB, and with homes within 50 m the level is one that triggers complaints. (→ /en/column-noise)
+Published spec sheets give examples of 75 dB or less at 1 m for a battery container and 65 dB at 10 m for a PCS. For the single PCS in our example, the sound needs about 100 m to fall to 45 dB at night, and more units need more distance. Night-time limits are 40–65 dB. (→ /en/column-noise)
 
 ### How do you prevent noise trouble at a battery storage site?
 

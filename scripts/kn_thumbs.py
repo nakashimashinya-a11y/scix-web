@@ -35,7 +35,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 # 記事ごとに撮る図を決める時だけ（選び方の既定で別の図になる記事）。隠す部品も隠さない
 OVERRIDE = {"column-bess-earnings": "#f56-map"}
 # 記事ごとに画面の幅を変える（既定は900。広い画面の横長の図で撮りたい記事だけ）
-WIDTH = {"column-bess-tax-basics": 1280, "column-balancing-market": 1280, "column-balancing-market-primary": 1280, "column-eprx": 1280, "column-day-ahead": 1280, "column-area-data": 1280, "column-balancing-market-future": 1280}
+WIDTH = {"column-bess-tax-basics": 1280, "column-noise": 1280, "column-noise-distance": 1280, "column-noise-local": 1280}
 LANG = {"knowledge.html": "ja", "en/knowledge.html": "en", "zh-knowledge.html": "zh"}
 
 # 図を選ぶ・隠す・撮る形にする（ページの中で動かす）
