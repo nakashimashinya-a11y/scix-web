@@ -4,11 +4,6 @@
   "同じ5%でも、総売上にかけるグロスか、充電コストなどを引いた市場利益にかけるネットかで、手数料の実額は倍近く変わります。",
   "率の差より効くのは、運用の腕です。英国では、同じ市場の蓄電池どうしで年30%以上の収益差が出ています。契約の前に、運用実績の開示を求めてください。"
  ],
- "column-auction.html": [
-  "メインオークションは、既存電源の維持管理費を毎年もらう1年契約です。LDAは、新設電源の建設費＋固定費を20年もらう、新設限定の制度です。考え方が根本から違います。",
-  "既設の蓄電池と3万kW未満の案件は、メインオークション一択です。新設の3万kW以上で、プロジェクトファイナンスが要るなら、LDAを優先します。",
-  "どちらが有利かは、一律には決まりません。事業のフェーズ・規模・リスク許容度で、答えが変わります。どちらでも、収益にいちばん効くのは立地です。"
- ],
  "column-balancing-saturation-floor.html": [
   "上限が下がる前に、応札が増えた管区では、応札が価格を決め始めました。九州は上限15円のまま、8月に4.9円になりました。",
   "床は火力の3円ではなく、「蓄電池が他で稼げる額」です。夕方は6〜8円、1日に均すと1円台で、一本の線ではなく1日の形をしています。",
@@ -109,11 +104,6 @@
   "1段目と2段目の差は、大半が設備と工事の実費です。2段目と3段目の差では設備が1円も増えておらず、リスクと時間の引受価格になります。",
   "最上段の「実績」は、需給調整市場ではアグリゲーター名義に紐づきます。名義とともに買う設計でなければ、プレミアムの根拠が失われかねません。"
  ],
- "column-capacity-market.html": [
-  "容量市場メインオークションは、将来の供給力（kW）を実需給の4年前に確保する市場です。蓄電池は1,000kW以上で参加できます。",
-  "約定価格の総平均単価は、第2回の3,109円/kWから毎回上がりました。第6回（2029年度分）は13,303円/kWで、過去最高でした。",
-  "蓄電池の落札率は96%超です。ただ、契約は原則1年で、単価は年ごと・エリアごとに動きます。だから、JEPX・需給調整市場と重ねて収益を見ます。"
- ],
  "column-cashflow.html": [
   "LDA型は、20年固定の容量支払いで先が読める、安定したCFです。フルマーチャント型は、市場収益を全額受け取るぶんリターンは高いものの、変動の大きいCFです。",
   "IRRにいちばん大きく効くのは、連系工事費です。同じ50MWでも、工事費が2億円と20億円の案件では、総投資額に18億円の差が出ます。",
@@ -204,20 +194,10 @@
   "国が整備済みの多段階浸水想定図を、治水経済調査マニュアルと組み合わせます。すると、立地ハザードを期待損失（EAL）＝金額に翻訳できます。EALは、用地の減額交渉・対策工費・保険料・自家保有残余を、同じ通貨で比べる共通分母になります。",
   "線を引くのは、色の有無ではなく、EALの水準です。家屋倒壊等氾濫想定区域などのveto級は、定量化しても救えません。撤退です。"
  ],
- "column-lda.html": [
-  "LDA（長期脱炭素電源オークション）とは、落札した電源の固定費を賄う収入を、OCCTOが20年間、定額で支払う制度です。",
-  "他の市場で得た利益は、3段階（95%・90%・85%）で還付します。LDAの固定収入は、100%手元に残ります。",
-  "蓄電池の落札率は、第1回約24%・第2回約20%・第3回約46%でした。第4回は、2027年1月19日〜26日に応札を受け付けます。"
- ],
  "column-long-term-contract.html": [
   "トーリング契約とは、蓄電所の容量と運用権を、固定料金で相手（オフテイカー）に渡す契約です。市場価格の変動リスクは、その相手が引き受けます。",
   "国内では、「オフテイク契約」とほぼ同じ意味で使われます。東京ガスが公表した広原・石狩・芦屋の蓄電所のオフテイクは、いずれも20年です。",
   "トーリングの儲けの源泉は、事業の高収益ではなく、収益が確実なので借入を厚く引けること（高レバレッジ）です。国内のトール料の実額は当事者間で非開示です。"
- ],
- "column-merchant.html": [
-  "マーチャントとは、固定価格の長期契約を持たず、市場で売った分が収入になる形です。その価格変動を負うのが、マーチャントリスクです。",
-  "フルマーチャントは、長期脱炭素電源オークション（LDA）などの固定収入に頼らない方針です。JEPX・需給調整市場・容量市場の収入だけで、蓄電池事業を回します。",
-  "LDAに落札できなかった場合や30MW未満の案件では、フルマーチャントが唯一の選択肢です。需給調整市場の上限価格は引き下げ方向にあるため、収支は複数シナリオで見ます。"
  ],
  "column-nonfirm.html": [
   "ノンファーム型接続（ノンファーム接続）とは、新規の系統接続を認める制度です。系統混雑時には、無補償で出力制御されることが前提です。",
@@ -293,11 +273,6 @@
   "Aggregator fees for grid-scale batteries in Japan are almost never disclosed; RE100 Power is the only company that publishes its fee rate.",
   "The same 5% can nearly double in yen depending on whether it is charged on gross revenue or on net market profit after charging costs and penalties.",
   "Operational skill matters more than the rate: UK batteries in the same market differed by 30% or more in revenue, so ask for a 12-month track record."
- ],
- "en/column-auction.html": [
-  "The Main Auction pays annual maintenance costs for existing sources on a 1-year contract, while the LDA pays construction plus fixed costs over 20 years for new sources only, so their design philosophies differ fundamentally.",
-  "Existing batteries and projects under 30MW can only use the Main Auction; new batteries of 30MW or more that need project finance should prioritize the LDA.",
-  "It is not a question of which is more advantageous: the best choice depends on business phase, scale and risk tolerance, and in either case location is the biggest variable in profitability."
  ],
  "en/column-balancing-saturation-floor.html": [
   "Before the cap came down, bids began to set the price in the areas where bidding grew, and Kyushu came in at ¥4.9 in August with the cap still at ¥15.",
@@ -399,11 +374,6 @@
   "Most of the gap between the first and second rungs is hard cost for equipment and construction; between the second and third no equipment is added, so the gap is the price of risk and time.",
   "The top-rung track record may lose the basis of its premium unless the purchase is designed to buy the aggregator registration it is tied to."
  ],
- "en/column-capacity-market.html": [
-  "Japan's capacity market main auction, run by OCCTO, secures supply capability (kW) four years ahead; batteries can bid from 1,000 kW.",
-  "The overall average unit price has risen every round since Round 2 (¥3,109/kW), reaching a record ¥13,303/kW in Round 6 (FY2029).",
-  "Batteries win over 96% of what they bid, but contracts run one year and prices move by year and area, so revenue is stacked with JEPX and the balancing market."
- ],
  "en/column-cashflow.html": [
   "LDA type offers predictable, stable CF from fixed 20-year capacity payments, while full merchant type keeps all market revenue for a high-return but variable CF.",
   "The variable with the greatest impact on IRR is the grid connection cost: for the same 50MW, a 200 million yen versus 2 billion yen cost makes a 1.8 billion yen gap in total investment.",
@@ -494,20 +464,10 @@
   "Combining the government's multi-stage inundation maps with the Flood Control Economic Survey Manual translates a location hazard into Expected Annual Loss (EAL) in money, a common denominator that compares land-price reduction, countermeasure cost, premium and self-retained residual in the same currency.",
   "The line should be drawn not at the presence of color but at the level of the EAL, and veto-class sites such as building-collapse inundation zones cannot be saved even by quantifying them."
  ],
- "en/column-lda.html": [
-  "The LDA (Long-Term Decarbonized Power Source Auction) pays winners a fixed amount from OCCTO for 20 years to cover fixed costs.",
-  "Profits from other markets are refunded in three tiers of 95%, 90% and 85%, while the LDA fixed income stays fully with the operator.",
-  "Battery win rates were approx. 24%, 20% and 46% in Rounds 1–3; Round 4 bids are accepted January 19–26, 2027."
- ],
  "en/column-long-term-contract.html": [
   "A tolling contract hands a storage asset's capacity and dispatch rights to a counterparty (the offtaker) for a fixed fee, and the offtaker takes on the market-price risk.",
   "In Japan it is used almost interchangeably with \"offtake contract,\" and every domestic offtake we could confirm — Tokyo Gas at Hirohara, Ishikari and Ashiya among them — was 20 years.",
   "The source of tolling's gain is not high project profitability but the high leverage that certain revenue makes possible. Domestic toll fees are undisclosed between the parties."
- ],
- "en/column-merchant.html": [
-  "\"Merchant\" means having no long-term fixed-price contract, so whatever you sell in the market is your revenue; bearing that price swing is called merchant risk.",
-  "Full merchant runs a battery project on JEPX, balancing market and capacity market revenue alone, without fixed-income contracts such as the Long-Term Decarbonized Power Source Auction (LDA).",
-  "If a project is under 30MW or did not win the LDA, full merchant is the only option, and because the balancing market price cap is trending downward, income is planned across multiple scenarios."
  ],
  "en/column-nonfirm.html": [
   "Non-firm connection is a system that allows new grid connections on the premise of uncompensated output curtailment during grid congestion.",
@@ -563,11 +523,6 @@
   "日本电网级储能的聚合商费用几乎不公开，公开费率的只有RE100电力1家。",
   "同样的\"5%\"，按扣除前的总营收（毛额）还是按扣除充电成本等之后的市场利润（净额）计算，费用实额会相差近一倍。",
   "比费率更要紧的是运营力：英国同一市场的储能之间年收益差逾30%，签约前应要求披露过去12个月的运行记录。"
- ],
- "zh-column-auction.html": [
-  "主拍卖为既有电源逐年支付维持管理费、合同1年；LDA为新建电源支付建设费＋固定费、为期20年且仅限新建，两者设计思想根本不同。",
-  "既有储能与不足3万kW的案件只能选主拍卖；新建的3万kW以上、需要项目融资的案件优先LDA。",
-  "并非“哪个更划算”，而是因事业的阶段、规模、风险承受度而异；无论参加哪一个，选址都是收益性的最大变数。"
  ],
  "zh-column-balancing-saturation-floor.html": [
   "在上限下调之前，投标增加的分区就已由投标决定价格，九州在上限仍为15日元的情况下8月为4.9日元。",
@@ -669,11 +624,6 @@
   "第一级与第二级之间的差额大部分是设备与工程的实际成本，第二级与第三级之间设备一分钱都没有增加，价差就成了风险与时间的承接价格。",
   "最上面一级的“业绩”，若不采用连同聚合商名义一起买下的设计，溢价的依据就可能失去。"
  ],
- "zh-column-capacity-market.html": [
-  "容量市场主拍卖是在交割年度4年前确保未来供电能力（kW）的市场，储能1,000kW以上即可参加。",
-  "总平均单价自第2次的3,109日元/kW起逐次上升，第6次（2029年度交割）为13,303日元/kW，创历史新高。",
-  "储能中标率超过96%，但合同原则上为1年，单价每年、每个区域都在变动，因此要与JEPX、辅助服务市场叠加来看收益。"
- ],
  "zh-column-cashflow.html": [
   "LDA型是20年固定容量支付带来的可预测的稳定现金流，全市场型是全额享有市场收益、高回报但波动大的现金流。",
   "对IRR影响最大的变量是并网工程费：同为50MW的项目，工程费2亿日元与20亿日元相比，总投资额相差18亿日元。",
@@ -764,20 +714,10 @@
   "将国家已建立的多级淹没预测图与《治水经济调查手册》结合，选址灾害风险就能翻译为年期望损失（EAL）＝金额；EAL是把用地的减价谈判、对策工费、保费、自留残余放在同一货币下比较的公分母。",
   "该划线的地方不是有没有颜色，而是EAL的水平；房屋倒塌等泛滥预想区域等veto级，即便量化也救不了，应当撤退。"
  ],
- "zh-column-lda.html": [
-  "长期脱碳电源拍卖（LDA）是一项制度：中标电源的固定费，由OCCTO在20年间定额支付。",
-  "其他市场的收益按95%、90%、85%三个阶段返还，LDA固定收入则100%留在手中。",
-  "储能中标率第1次约24%、第2次约20%、第3次约46%；第4次于2027年1月19日〜26日受理投标。"
- ],
  "zh-column-long-term-contract.html": [
   "容量租赁（tolling）合约，是持有者把储能电站的容量与运营权以固定费用交给包销方，由包销方承担市场价格波动风险的合约。",
   "在日本它与“包销合约”（offtake）几乎同义；已确认的日本国内包销，包括东京燃气的广原、石狩、芦屋，全部为20年。",
   "容量租赁的赚钱来源不是项目本身高收益，而是收益确定所能拉到的高杠杆；日本国内的租赁费单价在当事方之间未披露。"
- ],
- "zh-column-merchant.html": [
-  "Merchant（商户型）是指没有固定价格的长期合同、在市场上卖出多少就获得多少收入的形态；自行承担其价格波动，称为商户风险（merchant risk）。",
-  "全市场型（Full Merchant）不依赖长期脱碳电源拍卖（LDA）等固定收入合同，仅靠JEPX、辅助服务市场、容量市场三市场的收入来运营储能项目。",
-  "未能中标LDA或本就不足30MW的项目，全市场型是唯一选项；辅助服务市场上限价处于下调方向，因此收支计划要以多情景来看。"
  ],
  "zh-column-nonfirm.html": [
   "非确定性并网（non-firm）是以电网拥堵时被无补偿出力控制为前提、准许新建电源接入的制度。",

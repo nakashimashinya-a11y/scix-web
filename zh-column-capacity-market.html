@@ -65,6 +65,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 百度/中文搜索引擎向け -->
 <meta name="applicable-device" content="pc,mobile">
 <meta name="renderer" content="webkit">
 <meta http-equiv="Cache-Control" content="no-transform">
@@ -86,7 +87,7 @@ body{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;color:var(--text);line
 .article-header h1{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
 .article-header h1 em{font-style:normal;color:var(--accent-light)}
 .header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
-.article-body{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
 h2{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
 h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
 p{margin-bottom:20px}
@@ -94,64 +95,236 @@ p{margin-bottom:20px}
 .highlight-box strong{color:var(--navy)}
 .warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
 .data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
-.data-box .num{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:700;color:var(--navy);font-size:1.1em}
 .source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
-.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.88em}
-.comparison-table th{background:var(--navy);color:#fff;padding:12px 16px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
-.comparison-table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
 .comparison-table tr:nth-child(even){background:var(--light-bg)}
 .comparison-table .em{font-weight:700;color:var(--navy)}
-.faq-item{border-bottom:1px solid var(--border);padding:20px 0}
-.faq-item:last-child{border-bottom:none}
-.faq-q{font-weight:700;color:var(--navy);margin-bottom:10px}
-.faq-q::before{content:'问：';color:var(--accent)}
-.faq-a{font-size:.95em;color:var(--text)}
-.faq-a::before{content:'答：';color:var(--text-light);font-weight:700}
 .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
 .back-link:hover{opacity:.7}
 .cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
 .cta-section h3{color:#fff;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;margin:0 0 12px}
 .cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
-.cta-btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
 .cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
-.next-link{display:flex;align-items:center;justify-content:space-between;background:var(--light-bg);border:1px solid var(--border);border-radius:8px;padding:20px 24px;margin-top:32px;text-decoration:none;transition:all .2s}
-.next-link:hover{border-color:var(--accent);box-shadow:0 2px 12px rgba(196,154,60,.15)}
-.next-link-label{font-size:.78em;color:var(--text-light);margin-bottom:4px}
-.next-link-title{font-weight:700;color:var(--navy);font-size:.95em}
-.next-link-arrow{font-size:1.4em;color:var(--accent)}
-@media(max-width:768px){.article-body{padding:32px 16px 60px}h2{font-size:1.2em}.comparison-table{font-size:.8em}.comparison-table th,.comparison-table td{padding:8px 10px}}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
 .author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
 .author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
 .author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
-.ja-tag{display:inline-block;margin-left:.35em;padding:0 .4em;font-size:.66em;font-weight:700;letter-spacing:.07em;color:#A07916;background:rgba(196,154,60,.15);border-radius:2px;vertical-align:.14em;text-decoration:none}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans SC','Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
 </style>
-<title>容量市场主拍卖与储能 — 单价（成交价格）的变迁与对收益的影响｜ScienceX</title>
-<meta name="description" content="依一手资料梳理日本容量市场主拍卖从第1次到第6次（2029年度交割·2026年1月公布）的单价（成交价格）变迁。总平均单价13,303日元/kW创历史新高，分为4个区块的区域单价、中标率、对储能收益的影响，以及与LDA的区别。">
+<title>容量市场成交价格的变化 ― 为几年后的“供电能力”付钱的市场｜ScienceX</title>
+<meta name="description" content="日本的容量市场（容量市場），是提前几年买下“需要时能供电的能力”的市场。价格每次由竞拍决定，每次之间变动很大。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/zh-column-capacity-market">
-<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-capacity-market">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-capacity-market">
 <link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-capacity-market">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-capacity-market">
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-capacity-market">
 <meta property="og:type" content="article">
-<meta property="og:title" content="容量市场主拍卖与储能 — 单价（成交价格）的变迁与对收益的影响｜ScienceX">
-<meta property="og:description" content="依一手资料梳理日本容量市场主拍卖从第1次到第6次（2029年度交割·2026年1月公布）的单价（成交价格）变迁。总平均单价13,303日元/kW创历史新高，分为4个区块的区域单价、中标率、对储能收益的影响，以及与LDA的区别。">
+<meta property="og:title" content="容量市场成交价格的变化 ― 为几年后的“供电能力”付钱的市场｜ScienceX">
+<meta property="og:description" content="日本的容量市场（容量市場），是提前几年买下“需要时能供电的能力”的市场。价格每次由竞拍决定，每次之间变动很大。">
 <meta property="og:url" content="https://www.scix.co.jp/zh-column-capacity-market">
-<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m-zh.png">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="容量市场主拍卖与储能 — 单价（成交价格）的变迁与对收益的影响｜ScienceX">
-<meta name="twitter:description" content="依一手资料梳理日本容量市场主拍卖从第1次到第6次（2029年度交割·2026年1月公布）的单价（成交价格）变迁。总平均单价13,303日元/kW创历史新高，分为4个区块的区域单价、中标率、对储能收益的影响，以及与LDA的区别。">
-<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m-zh.png">
+<meta name="twitter:title" content="容量市场成交价格的变化 ― 为几年后的“供电能力”付钱的市场｜ScienceX">
+<meta name="twitter:description" content="日本的容量市场（容量市場），是提前几年买下“需要时能供电的能力”的市场。价格每次由竞拍决定，每次之间变动很大。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-06-18">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "容量市场主拍卖与储能 — 成交价格的变迁与对收益的影响",
-  "description": "依一手资料梳理日本容量市场主拍卖从第1次到第6次（2029年度交割·2026年1月公布）的单价（成交价格）变迁。总平均单价13,303日元/kW创历史新高，分为4个区块的区域单价、中标率、对储能收益的影响，以及与LDA的区别。",
-  "inLanguage": "zh-CN",
+  "headline": "容量市场成交价格的变化 ― 为几年后的“供电能力”付钱的市场｜ScienceX",
+  "description": "日本的容量市场（容量市場），是提前几年买下“需要时能供电的能力”的市场。价格每次由竞拍决定，每次之间变动很大。",
   "author": {
     "@type": "Person",
     "@id": "https://www.scix.co.jp/company#shinya-nakashima",
@@ -169,56 +342,21 @@ p{margin-bottom:20px}
   },
   "image": {
     "@type": "ImageObject",
-    "url": "https://www.scix.co.jp/img/ogp-m-zh.png",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
     "width": 1200,
     "height": 630
   },
   "datePublished": "2026-06-18",
-  "dateModified": "2026-12-02",
-  "mainEntityOfPage": "https://www.scix.co.jp/zh-column-capacity-market"
+  "dateModified": "2026-12-20",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://www.scix.co.jp/zh-column-capacity-market",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 28",
+    "url": "https://www.scix.co.jp/zh-column-capacity-market"
+  }
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "什么是容量市场主拍卖？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "由电力广域运营推进机构（OCCTO）运营、预先确保未来供电能力（kW）的市场。在交割年度的4年前举行拍卖，对电源“存在并待命”支付对价。采用单一价格、原则上1年的合同，既有与新建的所有电源都能参加，储能1,000kW以上即可参加。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "容量市场的成交价格如何变化？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "总平均单价（扣除过渡措施后）为第1次（2024年度交割）9,534日元/kW、第2次3,109日元、第3次5,226日元、第4次7,847日元、第5次11,134日元、第6次（2029年度交割）13,303日元/kW。第2次成交价格由14,137日元急跌至3,495日元后转为上升，第6次的成交总额约2.2094万亿日元，为历史最高（OCCTO公布值、资源能源厅汇总）。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "容量市场的收入会因储能的选址而不同吗？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "会。第5次北海道、东北、东京为上限价格14,812日元/kW，九州13,177日元，中部10,280日元，北陆、关西、中国地区、四国8,785日元/kW，最高与最低相差约7成。第6次九州15,112日元，东北、东京15,111日元，北海道14,972日元，中部、北陆、关西、中国地区、四国12,388日元/kW，差距缩小到约2成，但即使是同样的储能，容量市场收入也会因设置区域而不同。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "容量市场主拍卖与LDA有何不同？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "主拍卖为原则1年合同、单一价格、面向全部电源，既有储能和不足3万kW的项目也能参加，并可全额享有其他市场的收益。LDA（长期脱碳电源拍卖）仅限新建、原则20年合同、多重价格，负有返还其他市场大部分收益的义务。两者的详细比较，在专栏《主拍卖 vs LDA》中解说。"
-      }
-    }
-  ]
-}
-</script>
-<meta property="article:published_time" content="2026-06-18">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -245,7 +383,7 @@ p{margin-bottom:20px}
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "容量市场主拍卖与储能",
+      "name": "容量市场成交价格的变化 ― 为几年后的“供电能力”付钱的市场",
       "item": "https://www.scix.co.jp/zh-column-capacity-market"
     }
   ]
@@ -255,153 +393,72 @@ p{margin-bottom:20px}
 </head>
 <body>
 <script src="/header.js"></script>
-<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-capacity-lda" style="color:#555555;text-decoration:none">容量市场主拍卖、LDA、容量租赁与全市场型</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">容量市场主拍卖与储能</span></nav>
-<div class="article-header">
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 28 各页"><button type="button" class="sxgo" data-d="l" aria-label="向左" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/zh-column-capacity-market" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">总览</span></a></li><li><a class="sxa" target="_top" href="/zh-column-capacity-market-battery" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">收入</span></a></li><li><a class="sxa" target="_top" href="/zh-column-lda" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxt">LDA</span></a></li><li><a class="sxa" target="_top" href="/zh-column-lda-rounds" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxt">结果</span></a></li><li><a class="sxa" target="_top" href="/zh-column-auction" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxt">区别</span></a></li><li><a class="sxa" target="_top" href="/zh-column-merchant" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxt">市场化</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="向右" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge#kn-cat-capacity" style="color:#555555;text-decoration:none">20年收入</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-capacity-lda" style="color:#555555;text-decoration:none">容量市场主拍卖、LDA、容量租赁与全市场型</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">容量市场成交价格的变化 ― 为几年后的“供电能力”付钱的市场</span></nav>
+<div class="article-header c57head">
   <div class="header-inner">
     <div class="header-meta">
       <span class="header-num">COLUMN 28</span>
-      <span class="header-tag">制度解说</span>
-      <time class="header-date" datetime="2026-06-18">2026.06.18</time>
+      <span class="header-tag">容量市场与20年固定收入</span>
+      <time class="header-date" datetime="2026-06-18">发布 2026.06.18</time><span class="header-upd">｜ 更新 <time datetime="2026-12-20">2026.12.20</time></span>
     </div>
-    <h1>容量市场主拍卖与储能<br>— <em>成交价格的变迁</em>与对收益的影响</h1>
-    <p class="header-desc">确保未来供电能力（kW）的容量市场主拍卖，让储能“只要存在”就能获得固定收入。本文依据OCCTO的公开数据，梳理从第1次到第6次（2026年1月公布）成交价格的波动、各区域的单价差异，以及它们如何作用于储能事业的收益。</p>
+    <h1>容量市场成交价格的变化 <br><span class="c57sub">― 为几年后的“供电能力”付钱的市场</span></h1>
   </div>
 </div>
-<div class="article-body">
-<!-- scix-summary:begin -->
-<div class="sum3" data-scix-summary><div class="s3-t">三句话说清</div><ol><li>容量市场主拍卖是在交割年度4年前确保未来供电能力（kW）的市场，储能1,000kW以上即可参加。</li><li>总平均单价自第2次的3,109日元/kW起逐次上升，第6次（2029年度交割）为13,303日元/kW，创历史新高。</li><li>储能中标率超过96%，但合同原则上为1年，单价每年、每个区域都在变动，因此要与JEPX、辅助服务市场叠加来看收益。</li></ol></div>
-<!-- scix-summary:end -->
-<a target="_top" href="/zh-knowledge" class="back-link">← 返回洞见一览</a>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">答案</span>2029年度的平均价格为每1kW每年13,303日元，是6次中最高的</h2>
+<figure class="c57fig c57big c57-fig ccap-f28-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">图1</span>　主拍卖的平均价格（每1kW・1年）</figcaption><style>figure.ccap-f28-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.ccap-f28-1 svg.c57-svg{display:block;width:100%;height:auto}figure.ccap-f28-1 .c57n{display:none}@media(max-width:900px){figure.ccap-f28-1 .c57w{display:none}figure.ccap-f28-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.ccap-f28-1 .c57n{max-width:none}}</style>
 
-<h2>什么是容量市场主拍卖 — 确保未来供电能力的市场</h2>
-<p>容量市场由<strong>电力广域运营推进机构（OCCTO）</strong>运营，用来预先确保未来的供电能力（kW）。它既不同于买卖电量（kWh）本身的日本电力交易所（JEPX），也不同于交易升降出力的调整力（ΔkW）的辅助服务市场（需給調整市場）：容量市场买的是“在指定年度，所需的发电、放电能力确实存在”。电源无论实际是否运行，都因作为供电能力存在并待命而获得对价。</p>
-<p>其中的核心是<strong>主拍卖</strong>，在交割年度（実需給年度）的4年前举行。储能<strong>1,000kW以上</strong>即可参加；拍卖采用<strong>单一价格</strong>（最后一个中标者的价格适用于所有人），合同<strong>原则上为1年（单一年度）</strong>。既有电源与新建电源在同一平台上参加，这一点与只面向新建的长期脱碳电源拍卖（長期脱炭素電源オークション，LDA）有根本区别。</p>
-<div class="highlight-box">
-  <strong>储能面对的3个电力市场：</strong><br>
-  · <strong>JEPX（电力批发市场）</strong> … 买卖电量（kWh）。在便宜的时段充电、在昂贵的时段放电的套利场所。<br>
-  · <strong>辅助服务市场（EPRX运营）</strong> … 交易调整力（ΔkW＝待命）。为保持可升降出力的状态等待而获得的对价。<br>
-  · <strong>容量市场（OCCTO运营）</strong> … 确保未来的供电能力（kW）。因存在而获得的固定容量收入。<br><br>
-  本文聚焦第3个容量市场，尤其是其中的<strong>主拍卖</strong>。如何叠加3个市场（收益堆叠）的全貌，请参阅<a target="_top" href="/zh-column-revenue" style="color:var(--accent);font-weight:600">储能的三大收益来源</a>。
+<div class="c57w"><svg viewBox="0 0 1000 460" role="img" aria-label="容量市场主拍卖的平均价格柱状图。第1次（2024年度）9,534日元，第2次3,109日元，第3次5,226日元，第4次7,847日元，第5次11,134日元，第6次（2029年度）13,303日元。2030年度（第7次）结果推迟到1月，参考价格20,911日元，上限31,366.5日元。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="ccap-f28-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="30" y="30" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700">日元/kW（1年）</text><g transform="translate(0 0) scale(1.000)"><rect x="629" y="18" width="16" height="14" rx="3" fill="#0E7490"/><text x="652" y="30" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700">平均价格</text></g><circle cx="747" cy="24.8" r="6.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="2"/><text x="760" y="30" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700">国家定的参考价格（指标价格）</text><line x1="96" y1="380" x2="975" y2="380" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="88" y="385" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">0</text><line x1="96" y1="287.1" x2="975" y2="287.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="88" y="292.1" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">10,000</text><line x1="96" y1="194.1" x2="975" y2="194.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="88" y="199.2" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">20,000</text><line x1="96" y1="101.2" x2="975" y2="101.2" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="88" y="106.2" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">30,000</text><rect x="116.3" y="291.4" width="60" height="88.6" rx="0" fill="#0E7490"/><circle cx="146.3" cy="292.4" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="146.3" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">9,534日元</text><text x="146.3" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">第1次</text><text x="146.3" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">2024年度</text><rect x="217" y="351.1" width="60" height="28.9" rx="0" fill="#0E7490"/><circle cx="247" cy="292.9" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="247" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">3,109日元</text><text x="247" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">第2次</text><text x="247" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">2025年度</text><rect x="317.7" y="331.4" width="60" height="48.6" rx="0" fill="#0E7490"/><circle cx="347.7" cy="291.2" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="347.7" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">5,226日元</text><text x="347.7" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">第3次</text><text x="347.7" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">2026年度</text><rect x="418.3" y="307.1" width="60" height="72.9" rx="0" fill="#0E7490"/><circle cx="448.3" cy="289.2" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="448.3" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">7,847日元</text><text x="448.3" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">第4次</text><text x="448.3" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">2027年度</text><rect x="519" y="276.5" width="60" height="103.5" rx="0" fill="#0E7490"/><circle cx="549" cy="288.2" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="549" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">11,134日元</text><text x="549" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">第5次</text><text x="549" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">2028年度</text><rect x="619.7" y="256.4" width="60" height="123.6" rx="0" fill="#0E7490"/><circle cx="649.7" cy="286.4" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="649.7" y="404" font-size="17" fill="#0A5568" text-anchor="middle" font-weight="800">13,303日元</text><text x="649.7" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">第6次</text><text x="649.7" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">2029年度</text><rect x="724" y="58" width="246" height="322" rx="10" fill="#F7F9FC" stroke="#8C96AE" stroke-width="1.6" stroke-dasharray="7 6"/><line x1="740" y1="88.5" x2="954" y2="88.5" stroke="#1F2A48" stroke-width="3" stroke-linecap="round"/><text x="847" y="78.5" font-size="16" fill="#1F2A48" text-anchor="middle" font-weight="800">上限 31,366.5日元</text><line x1="740" y1="185.7" x2="954" y2="185.7" stroke="#3F4757" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 5"/><text x="847" y="175.7" font-size="16" fill="#3F4757" text-anchor="middle" font-weight="800">参考 20,911日元</text><circle cx="847" cy="185.7" r="7" fill="#3F4757" stroke="#FFFFFF" stroke-width="2.2"/><text x="847" y="278.1" font-size="17" fill="#1F2A48" text-anchor="middle" font-weight="800">结果推迟到1月</text><text x="847" y="404" font-size="17" fill="#1F2A48" text-anchor="middle" font-weight="800">尚未公布</text><text x="847" y="425" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="700">第7次</text><text x="847" y="444" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">2030年度</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 467" role="img" aria-label="容量市场主拍卖的平均价格柱状图。第1次（2024年度）9,534日元，第2次3,109日元，第3次5,226日元，第4次7,847日元，第5次11,134日元，第6次（2029年度）13,303日元。2030年度（第7次）结果推迟到1月，参考价格20,911日元，上限31,366.5日元。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="ccap-f28-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="10" y="20" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">日元/kW（1年）</text><rect x="10" y="31.5" width="16" height="14" rx="3" fill="#0E7490"/><text x="33" y="43.5" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">平均价格</text><circle cx="116" cy="38.8" r="6.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="2"/><text x="129" y="43.5" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">国家定的参考价格（指标价格）</text><line x1="104" y1="66" x2="104" y2="368" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="104" y="385" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">0</text><line x1="159.6" y1="66" x2="159.6" y2="368" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="159.6" y="385" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">10,000</text><line x1="215.2" y1="66" x2="215.2" y2="368" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="215.2" y="385" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">20,000</text><line x1="270.9" y1="66" x2="270.9" y2="368" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="270.9" y="385" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">30,000</text><text x="8" y="88" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">第1次</text><text x="8" y="105" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">2024年度</text><rect x="104" y="82" width="53" height="18" rx="0" fill="#0E7490"/><circle cx="156.4" cy="91" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="96" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">9,534日元</text><text x="8" y="130" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">第2次</text><text x="8" y="147" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">2025年度</text><rect x="104" y="124" width="17.3" height="18" rx="0" fill="#0E7490"/><circle cx="156.1" cy="133" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="138" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">3,109日元</text><text x="8" y="172" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">第3次</text><text x="8" y="189" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">2026年度</text><rect x="104" y="166" width="29.1" height="18" rx="0" fill="#0E7490"/><circle cx="157.2" cy="175" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="180" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">5,226日元</text><text x="8" y="214" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">第4次</text><text x="8" y="231" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">2027年度</text><rect x="104" y="208" width="43.6" height="18" rx="0" fill="#0E7490"/><circle cx="158.3" cy="217" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="222" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">7,847日元</text><text x="8" y="256" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">第5次</text><text x="8" y="273" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">2028年度</text><rect x="104" y="250" width="61.9" height="18" rx="0" fill="#0E7490"/><circle cx="158.9" cy="259" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="264" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">11,134日元</text><text x="8" y="298" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">第6次</text><text x="8" y="315" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">2029年度</text><rect x="104" y="292" width="74" height="18" rx="0" fill="#0E7490"/><circle cx="160" cy="301" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="306" font-size="14" fill="#0A5568" text-anchor="end" font-weight="800">13,303日元</text><rect x="100" y="326" width="190" height="34" rx="6" fill="#F7F9FC" stroke="#8C96AE" stroke-width="1.4" stroke-dasharray="5 4"/><text x="8" y="340" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">第7次</text><text x="8" y="357" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">2030年度</text><line x1="220.3" y1="330" x2="220.3" y2="356" stroke="#3F4757" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/><line x1="278.5" y1="330" x2="278.5" y2="356" stroke="#1F2A48" stroke-width="3" stroke-linecap="round"/><circle cx="220.3" cy="343" r="5.5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.8"/><text x="352" y="341" font-size="13" fill="#1F2A48" text-anchor="end" font-weight="800">推迟</text><text x="352" y="357" font-size="13" fill="#1F2A48" text-anchor="end" font-weight="800">到1月</text><rect x="10" y="398" width="340" height="62.4" rx="10" fill="#F7F9FC" stroke="#8C96AE" stroke-width="1.2"/><text x="44" y="422.3" font-size="14" fill="#3F4757" text-anchor="start" font-weight="800">参考 20,911日元</text><text x="44" y="444.5" font-size="14" fill="#1F2A48" text-anchor="start" font-weight="800">上限 31,366.5日元</text><line x1="18" y1="418.1" x2="36" y2="418.1" stroke="#3F4757" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/><circle cx="27" cy="418.1" r="5" fill="#3F4757" stroke="#FFFFFF" stroke-width="1.6"/><line x1="27" y1="432.3" x2="27" y2="448.3" stroke="#1F2A48" stroke-width="3" stroke-linecap="round"/></svg></div><p class="c57figline">第2次大幅下跌，之后连续4次上涨。圆点是国家定的参考价格。</p></figure>
+<!-- c57-top:end -->
 </div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">日本的容量市场（容量市場），是提前几年买下“需要时能供电的能力”的市场。价格每次由竞拍决定，每次之间变动很大。</p>
+<h2 id="s1">1. 容量市场买的不是电，而是“供电能力”</h2>
+<p>运营方是电力广域运营推进机关（OCCTO，電力広域的運営推進機関）。这是经国家认可的机构，负责看全国的电够不够用。</p>
+<p>买的不是电本身（kWh），而是在指定年度拥有供电能力（kW）这件事。日本的年度从4月到次年3月。中标的发电站和储能电站，在那1年里每月收到固定金额。</p>
+<p>主要的竞拍是在使用年度4年前举行的“主拍卖”（メインオークション）。价格由竞拍决定。同一分区内，多数中标者收到相同的价格（第3节・第4节）。</p>
+<h2 id="s2">2. 6次的价格是这样变化的</h2>
+<p>竞拍决定的价格称为成交价格（約定価格）。每1kW、1年的平均如下。第1次（2024年度）9,534日元，第2次3,109日元，第3次5,226日元。之后上涨：第4次7,847日元，第5次11,134日元，第6次（2029年度）13,303日元。</p>
+<p>日本按电力公司分成9个地区，称为分区（管区）。第6次在所有分区都超过了国家定的参考价格（指标价格・10,075日元）。除第1次外，这是第一次。支付的总额全国约22,094亿日元（约2.21万亿日元）。</p>
+<p>国家的资料这样写涨价的原因。物价上涨，维持老旧发电站的费用也增加了。因此，以高于参考价格投标的发电站变多。东北和东京即使全部加起来，供电能力也不够，连续2年是供电能力不足的分区。</p>
+<h2 id="s3">3. 2030年度的结果推迟到1月</h2>
+<p>第7次（2030年度）的投标期是2026年10月13日〜23日。结果原定12月公布。广域机关在12月18日通知，推迟到1月内。原因是对投标内容的核查还在进行。</p>
+<p>从这次起，参考价格为20,911日元，上限为31,366.5日元。上次的参考价格是10,075日元。作为基准的燃气火力发电站费用估算，从2014年的价格换成了2023年的价格。</p>
+<p>定价方法也增加了1条。它适用于中标价格中最高的一个超过参考价格的时候。以高于参考价格投标并中标的，收到自己的中标价格。以参考价格以下投标的，收到参考价格。减少老旧发电站收入的规定（过渡措施，経過措置），从2030年度起取消。</p>
+<h2 id="s4">4. 价格按分区分开</h2>
+<p>分区之间的输电线路，能送的电量有限。供电能力不足的分区，无法从别处借够。只有那个分区价格上涨。第6次分成了4档。九州15,112日元，东北・东京15,111日元，北海道14,972日元。中部・北陆・关西・中国・四国为12,388日元。</p>
+<figure class="c57fig c57big c57-fig ccap-f28-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">图2</span>　2029年度的价格分成了4档</figcaption><style>figure.ccap-f28-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.ccap-f28-2 svg.c57-svg{display:block;width:100%;height:auto}figure.ccap-f28-2 .c57n{display:none}@media(max-width:900px){figure.ccap-f28-2 .c57w{display:none}figure.ccap-f28-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.ccap-f28-2 .c57n{max-width:none}}</style>
 
+<div class="c57w"><svg viewBox="0 0 1000 482" role="img" aria-label="日本地图。2029年度主拍卖的价格（每kW・1年）：北海道14,972日元，东北・东京15,111日元，中部・北陆・关西・中国・四国12,388日元，九州15,112日元。东北和东京连续2年供电能力不足。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="ccap-f28-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><g transform="translate(2 3)" opacity=".10"><polygon points="606.0,13.4 622.5,32.0 641.2,48.5 664.2,58.4 675.0,62.0 690.5,48.5 687.5,59.0 686.2,69.5 703.0,77.6 692.5,83.0 678.7,89.0 667.0,89.6 640.8,110.3 638.7,121.4 626.8,114.2 597.5,100.1 581.7,109.4 572.5,116.0 586.2,124.4 575.7,125.9 562.5,136.4 560.5,122.9 553.7,105.5 558.8,96.5 566.2,77.9 582.5,83.0 590.0,81.5 593.7,63.5 598.2,60.5 600.0,32.0 600.0,17.0" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="566.2,141.5 581.2,133.4 594.0,136.1 592.5,146.0 596.2,163.1 602.5,173.0 609.2,192.5 605.0,200.9 598.7,212.6 595.5,230.6 585.0,228.5 582.0,233.0 581.2,245.0 582.0,269.0 577.5,272.9 563.7,270.5 550.0,271.4 537.5,274.4 525.0,273.5 513.7,270.5 503.7,273.5 501.2,275.0 498.0,269.9 503.7,267.5 513.7,263.6 521.2,257.9 533.8,241.4 543.7,232.1 553.7,211.4 555.0,203.0 550.0,180.5 557.5,173.0 555.5,159.5 562.5,155.6" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="513.0,238.1 518.7,229.1 521.2,231.5 520.0,240.5 516.2,244.4 513.0,243.5" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="577.5,272.9 573.7,282.5 572.0,290.0 576.2,300.5 579.2,307.4 568.7,317.6 565.0,325.1 554.2,332.0 552.5,319.4 559.5,311.0 553.0,309.5 548.7,316.1 548.2,324.5 545.0,320.0 536.2,321.5 534.2,326.0 536.2,333.5 528.7,341.0 526.2,330.5 528.7,326.0 523.2,325.4 518.7,315.5 512.5,305.0 523.7,297.5 526.2,285.5 525.0,273.5 537.5,274.4 550.0,271.4 563.7,270.5 577.5,272.9" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="523.2,325.4 520.0,328.4 513.0,341.0 500.0,338.6 483.2,341.6 490.0,335.6 478.7,327.5 473.0,330.5 470.5,337.4 478.7,344.6 478.7,350.6 463.0,356.9 457.2,367.4 458.8,356.0 458.0,344.0 462.5,332.6 468.0,320.0 466.2,308.6 473.7,300.5 481.2,291.5 493.7,285.5 501.2,275.0 503.7,273.5 513.7,270.5 525.0,273.5 526.2,285.5 523.7,297.5 512.5,305.0 518.7,315.5 523.2,325.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="458.8,308.6 457.5,300.5 461.2,292.4 472.5,281.0 476.2,272.0 476.2,263.0 480.0,257.0 490.5,253.1 483.8,266.0 482.0,267.5 482.0,273.5 487.5,275.6 498.0,269.9 501.2,275.0 493.7,285.5 481.2,291.5 473.7,300.5 466.2,308.6 458.8,308.6" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="457.2,367.4 451.8,375.5 441.2,368.6 435.5,352.4 443.0,342.5 443.0,338.6 437.0,338.6 432.0,339.5 423.7,335.9 415.0,337.4 417.5,326.0 418.7,311.0 422.5,309.5 437.5,305.6 442.0,314.0 451.2,314.0 458.8,308.6 466.2,308.6 468.0,320.0 462.5,332.6 458.0,344.0 458.8,356.0 457.2,367.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="432.0,341.0 433.2,342.5 428.7,352.4 425.5,352.4 428.0,346.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="415.0,337.4 406.2,341.6 392.5,346.1 387.5,347.0 371.2,352.4 368.7,348.5 362.5,354.5 352.5,358.1 338.7,360.5 330.5,360.5 329.5,348.5 342.5,346.4 353.7,338.6 359.5,332.0 373.2,316.1 390.5,311.9 412.5,313.1 418.7,311.0 417.5,326.0 415.0,337.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="382.5,356.6 389.5,360.2 398.7,355.4 408.8,348.5 417.5,351.5 423.0,353.0 422.5,357.5 425.5,362.0 412.0,381.5 396.2,374.0 389.5,377.6 382.0,397.4 375.0,391.4 371.2,382.4 357.5,378.5 367.5,375.5 375.0,363.5" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="331.7,360.5 332.5,367.4 337.5,371.0 350.5,371.9 348.0,381.5 355.0,381.5 356.2,390.5 349.5,401.6 348.7,407.0 343.7,422.0 342.0,437.6 335.0,435.5 324.0,449.0 326.2,438.5 321.2,431.6 323.7,441.5 320.7,443.6 315.0,440.9 314.2,428.0 312.5,418.4 317.0,413.0 322.0,404.0 322.0,395.0 318.0,388.4 313.7,384.5 308.8,393.5 301.2,401.6 303.7,396.5 298.7,389.0 300.0,384.5 296.2,378.5 306.7,374.9 311.2,371.0 317.5,370.4 320.0,363.5 328.7,361.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/></g><polygon points="606.0,13.4 622.5,32.0 641.2,48.5 664.2,58.4 675.0,62.0 690.5,48.5 687.5,59.0 686.2,69.5 703.0,77.6 692.5,83.0 678.7,89.0 667.0,89.6 640.8,110.3 638.7,121.4 626.8,114.2 597.5,100.1 581.7,109.4 572.5,116.0 586.2,124.4 575.7,125.9 562.5,136.4 560.5,122.9 553.7,105.5 558.8,96.5 566.2,77.9 582.5,83.0 590.0,81.5 593.7,63.5 598.2,60.5 600.0,32.0 600.0,17.0" fill="#1B7C96" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="566.2,141.5 581.2,133.4 594.0,136.1 592.5,146.0 596.2,163.1 602.5,173.0 609.2,192.5 605.0,200.9 598.7,212.6 595.5,230.6 585.0,228.5 582.0,233.0 581.2,245.0 582.0,269.0 577.5,272.9 563.7,270.5 550.0,271.4 537.5,274.4 525.0,273.5 513.7,270.5 503.7,273.5 501.2,275.0 498.0,269.9 503.7,267.5 513.7,263.6 521.2,257.9 533.8,241.4 543.7,232.1 553.7,211.4 555.0,203.0 550.0,180.5 557.5,173.0 555.5,159.5 562.5,155.6" fill="#137792" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="513.0,238.1 518.7,229.1 521.2,231.5 520.0,240.5 516.2,244.4 513.0,243.5" fill="#137792" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="577.5,272.9 573.7,282.5 572.0,290.0 576.2,300.5 579.2,307.4 568.7,317.6 565.0,325.1 554.2,332.0 552.5,319.4 559.5,311.0 553.0,309.5 548.7,316.1 548.2,324.5 545.0,320.0 536.2,321.5 534.2,326.0 536.2,333.5 528.7,341.0 526.2,330.5 528.7,326.0 523.2,325.4 518.7,315.5 512.5,305.0 523.7,297.5 526.2,285.5 525.0,273.5 537.5,274.4 550.0,271.4 563.7,270.5 577.5,272.9" fill="#137792" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="523.2,325.4 520.0,328.4 513.0,341.0 500.0,338.6 483.2,341.6 490.0,335.6 478.7,327.5 473.0,330.5 470.5,337.4 478.7,344.6 478.7,350.6 463.0,356.9 457.2,367.4 458.8,356.0 458.0,344.0 462.5,332.6 468.0,320.0 466.2,308.6 473.7,300.5 481.2,291.5 493.7,285.5 501.2,275.0 503.7,273.5 513.7,270.5 525.0,273.5 526.2,285.5 523.7,297.5 512.5,305.0 518.7,315.5 523.2,325.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="458.8,308.6 457.5,300.5 461.2,292.4 472.5,281.0 476.2,272.0 476.2,263.0 480.0,257.0 490.5,253.1 483.8,266.0 482.0,267.5 482.0,273.5 487.5,275.6 498.0,269.9 501.2,275.0 493.7,285.5 481.2,291.5 473.7,300.5 466.2,308.6 458.8,308.6" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="457.2,367.4 451.8,375.5 441.2,368.6 435.5,352.4 443.0,342.5 443.0,338.6 437.0,338.6 432.0,339.5 423.7,335.9 415.0,337.4 417.5,326.0 418.7,311.0 422.5,309.5 437.5,305.6 442.0,314.0 451.2,314.0 458.8,308.6 466.2,308.6 468.0,320.0 462.5,332.6 458.0,344.0 458.8,356.0 457.2,367.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="432.0,341.0 433.2,342.5 428.7,352.4 425.5,352.4 428.0,346.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="415.0,337.4 406.2,341.6 392.5,346.1 387.5,347.0 371.2,352.4 368.7,348.5 362.5,354.5 352.5,358.1 338.7,360.5 330.5,360.5 329.5,348.5 342.5,346.4 353.7,338.6 359.5,332.0 373.2,316.1 390.5,311.9 412.5,313.1 418.7,311.0 417.5,326.0 415.0,337.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="382.5,356.6 389.5,360.2 398.7,355.4 408.8,348.5 417.5,351.5 423.0,353.0 422.5,357.5 425.5,362.0 412.0,381.5 396.2,374.0 389.5,377.6 382.0,397.4 375.0,391.4 371.2,382.4 357.5,378.5 367.5,375.5 375.0,363.5" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><polygon points="331.7,360.5 332.5,367.4 337.5,371.0 350.5,371.9 348.0,381.5 355.0,381.5 356.2,390.5 349.5,401.6 348.7,407.0 343.7,422.0 342.0,437.6 335.0,435.5 324.0,449.0 326.2,438.5 321.2,431.6 323.7,441.5 320.7,443.6 315.0,440.9 314.2,428.0 312.5,418.4 317.0,413.0 322.0,404.0 322.0,395.0 318.0,388.4 313.7,384.5 308.8,393.5 301.2,401.6 303.7,396.5 298.7,389.0 300.0,384.5 296.2,378.5 306.7,374.9 311.2,371.0 317.5,370.4 320.0,363.5 328.7,361.4" fill="#137792" stroke="#FFFFFF" stroke-width="1.40" stroke-linejoin="round"/><path d="M730,80 L716,80 L622.5,77" fill="none" stroke="#8C96AE" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="622.5" cy="77" r="5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/><rect x="732" y="43" width="184.5" height="80.1" rx="12" fill="#1F2A48" opacity=".06"/><rect x="730" y="40" width="184.5" height="80.1" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(754 90) scale(1.000)"><rect x="-10" y="-20" width="20" height="20" rx="4" fill="#1B7C96" stroke="#0A5568" stroke-width="1"/></g><text x="778" y="70.2" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">北海道</text><text x="778" y="99.1" font-size="20" fill="#0A5568" text-anchor="start" font-weight="800">14,972日元</text><path d="M730,241.5 L716,241.5 L567.5,251" fill="none" stroke="#8C96AE" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="567.5" cy="251" r="5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/><rect x="732" y="193" width="205.2" height="103" rx="12" fill="#1F2A48" opacity=".06"/><rect x="730" y="190" width="205.2" height="103" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(754 251.5) scale(1.000)"><rect x="-10" y="-20" width="20" height="20" rx="4" fill="#137792" stroke="#0A5568" stroke-width="1"/></g><text x="778" y="220.2" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">东北・东京</text><text x="778" y="249.1" font-size="20" fill="#0A5568" text-anchor="start" font-weight="800">15,111日元</text><text x="778" y="273.9" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700">连续2年供电能力不足</text><path d="M332,160.1 L346,160.1 L422.5,329" fill="none" stroke="#8C96AE" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="422.5" cy="329" r="5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/><rect x="32" y="123" width="302" height="80.1" rx="12" fill="#1F2A48" opacity=".06"/><rect x="30" y="120" width="302" height="80.1" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(54 170.1) scale(1.000)"><rect x="-10" y="-20" width="20" height="20" rx="4" fill="#B3D6DF" stroke="#0A5568" stroke-width="1"/></g><text x="78" y="150.2" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">中部・北陆・关西・中国・四国</text><text x="78" y="179.1" font-size="20" fill="#0A5568" text-anchor="start" font-weight="800">12,388日元</text><path d="M214.5,370.1 L228.5,370.1 L330,401" fill="none" stroke="#8C96AE" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="330" cy="401" r="5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/><rect x="32" y="333" width="184.5" height="80.1" rx="12" fill="#1F2A48" opacity=".06"/><rect x="30" y="330" width="184.5" height="80.1" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(54 380.1) scale(1.000)"><rect x="-10" y="-20" width="20" height="20" rx="4" fill="#137792" stroke="#0A5568" stroke-width="1"/></g><text x="78" y="360.1" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">九州</text><text x="78" y="389.1" font-size="20" fill="#0A5568" text-anchor="start" font-weight="800">15,112日元</text><text x="970" y="470" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">每kW・1年</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 571" role="img" aria-label="日本地图。2029年度主拍卖的价格（每kW・1年）：北海道14,972日元，东北・东京15,111日元，中部・北陆・关西・中国・四国12,388日元，九州15,112日元。东北和东京连续2年供电能力不足。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="ccap-f28-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><g transform="translate(2 3)" opacity=".10"><polygon points="248.9,7.7 260.1,20.3 272.8,31.5 288.5,38.3 295.8,40.7 306.3,31.5 304.3,38.7 303.4,45.8 314.8,51.3 307.7,55.0 298.3,59.1 290.4,59.5 272.5,73.6 271.1,81.1 263.0,76.2 243.1,66.6 232.4,73.0 226.1,77.4 235.4,83.2 228.3,84.2 219.3,91.3 217.9,82.1 213.3,70.3 216.8,64.2 221.8,51.5 232.9,55.0 238.0,54.0 240.5,41.7 243.6,39.7 244.8,20.3 244.8,10.1" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="221.8,94.8 232.0,89.3 240.7,91.1 239.7,97.8 242.2,109.5 246.5,116.2 251.1,129.5 248.2,135.2 243.9,143.1 241.7,155.4 234.6,153.9 232.6,157.0 232.0,165.2 232.6,181.5 229.5,184.1 220.1,182.5 210.8,183.1 202.3,185.2 193.8,184.5 186.1,182.5 179.3,184.5 177.6,185.6 175.4,182.1 179.3,180.5 186.1,177.8 191.2,173.9 199.8,162.7 206.5,156.4 213.3,142.3 214.2,136.6 210.8,121.3 215.9,116.2 214.5,107.0 219.3,104.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="185.6,160.5 189.5,154.3 191.2,156.0 190.4,162.1 187.8,164.8 185.6,164.1" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="229.5,184.1 226.9,190.7 225.8,195.8 228.6,202.9 230.7,207.6 223.5,214.5 221.0,219.6 213.7,224.3 212.5,215.8 217.3,210.0 212.8,209.0 209.9,213.5 209.6,219.2 207.4,216.2 201.4,217.2 200.1,220.2 201.4,225.3 196.3,230.4 194.6,223.3 196.3,220.2 192.6,219.8 189.5,213.1 185.3,206.0 192.9,200.9 194.6,192.7 193.8,184.5 202.3,185.2 210.8,183.1 220.1,182.5 229.5,184.1" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="192.6,219.8 190.4,221.9 185.6,230.4 176.8,228.8 165.4,230.8 170.0,226.8 162.3,221.3 158.4,223.3 156.7,228.0 162.3,232.9 162.3,237.0 151.6,241.3 147.7,248.4 148.8,240.6 148.2,232.5 151.3,224.7 155.0,216.2 153.8,208.4 158.9,202.9 164.0,196.8 172.5,192.7 177.6,185.6 179.3,184.5 186.1,182.5 193.8,184.5 194.6,192.7 192.9,200.9 185.3,206.0 189.5,213.1 192.6,219.8" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="148.8,208.4 147.9,202.9 150.4,197.4 158.1,189.6 160.6,183.5 160.6,177.4 163.2,173.3 170.3,170.7 165.8,179.4 164.6,180.5 164.6,184.5 168.3,186.0 175.4,182.1 177.6,185.6 172.5,192.7 164.0,196.8 158.9,202.9 153.8,208.4 148.8,208.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="147.7,248.4 144.0,253.9 136.8,249.2 132.9,238.2 138.0,231.5 138.0,228.8 134.0,228.8 130.6,229.4 124.9,227.0 119.0,228.0 120.7,220.2 121.5,210.0 124.1,209.0 134.3,206.4 137.4,212.1 143.6,212.1 148.8,208.4 153.8,208.4 155.0,216.2 151.3,224.7 148.2,232.5 148.8,240.6 147.7,248.4" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="130.6,230.4 131.4,231.5 128.3,238.2 126.1,238.2 127.8,234.1" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="119.0,228.0 113.0,230.8 103.7,233.9 100.3,234.5 89.2,238.2 87.5,235.5 83.3,239.6 76.5,242.1 67.1,243.7 61.5,243.7 60.9,235.5 69.7,234.1 77.3,228.8 81.3,224.3 90.6,213.5 102.3,210.7 117.3,211.5 121.5,210.0 120.7,220.2 119.0,228.0" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="96.9,241.0 101.7,243.5 107.9,240.2 114.8,235.5 120.7,237.6 124.4,238.6 124.1,241.7 126.1,244.7 117.0,258.0 106.2,252.9 101.7,255.3 96.6,268.8 91.8,264.7 89.2,258.6 79.9,255.9 86.7,253.9 91.8,245.7" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/><polygon points="62.4,243.7 62.9,248.4 66.3,250.8 75.1,251.5 73.4,258.0 78.2,258.0 79.0,264.1 74.5,271.6 73.9,275.3 70.5,285.5 69.4,296.1 64.6,294.7 57.1,303.9 58.6,296.7 55.2,292.0 56.9,298.8 54.9,300.2 51.0,298.4 50.5,289.6 49.3,283.1 52.4,279.4 55.8,273.3 55.8,267.2 53.0,262.7 50.1,260.0 46.8,266.1 41.6,271.6 43.3,268.2 39.9,263.1 40.8,260.0 38.2,255.9 45.4,253.5 48.4,250.8 52.7,250.4 54.4,245.7 60.3,244.3" fill="#1F2A48" stroke="#1F2A48" stroke-width="0.00" stroke-linejoin="round"/></g><polygon points="248.9,7.7 260.1,20.3 272.8,31.5 288.5,38.3 295.8,40.7 306.3,31.5 304.3,38.7 303.4,45.8 314.8,51.3 307.7,55.0 298.3,59.1 290.4,59.5 272.5,73.6 271.1,81.1 263.0,76.2 243.1,66.6 232.4,73.0 226.1,77.4 235.4,83.2 228.3,84.2 219.3,91.3 217.9,82.1 213.3,70.3 216.8,64.2 221.8,51.5 232.9,55.0 238.0,54.0 240.5,41.7 243.6,39.7 244.8,20.3 244.8,10.1" fill="#1B7C96" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="221.8,94.8 232.0,89.3 240.7,91.1 239.7,97.8 242.2,109.5 246.5,116.2 251.1,129.5 248.2,135.2 243.9,143.1 241.7,155.4 234.6,153.9 232.6,157.0 232.0,165.2 232.6,181.5 229.5,184.1 220.1,182.5 210.8,183.1 202.3,185.2 193.8,184.5 186.1,182.5 179.3,184.5 177.6,185.6 175.4,182.1 179.3,180.5 186.1,177.8 191.2,173.9 199.8,162.7 206.5,156.4 213.3,142.3 214.2,136.6 210.8,121.3 215.9,116.2 214.5,107.0 219.3,104.4" fill="#137792" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="185.6,160.5 189.5,154.3 191.2,156.0 190.4,162.1 187.8,164.8 185.6,164.1" fill="#137792" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="229.5,184.1 226.9,190.7 225.8,195.8 228.6,202.9 230.7,207.6 223.5,214.5 221.0,219.6 213.7,224.3 212.5,215.8 217.3,210.0 212.8,209.0 209.9,213.5 209.6,219.2 207.4,216.2 201.4,217.2 200.1,220.2 201.4,225.3 196.3,230.4 194.6,223.3 196.3,220.2 192.6,219.8 189.5,213.1 185.3,206.0 192.9,200.9 194.6,192.7 193.8,184.5 202.3,185.2 210.8,183.1 220.1,182.5 229.5,184.1" fill="#137792" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="192.6,219.8 190.4,221.9 185.6,230.4 176.8,228.8 165.4,230.8 170.0,226.8 162.3,221.3 158.4,223.3 156.7,228.0 162.3,232.9 162.3,237.0 151.6,241.3 147.7,248.4 148.8,240.6 148.2,232.5 151.3,224.7 155.0,216.2 153.8,208.4 158.9,202.9 164.0,196.8 172.5,192.7 177.6,185.6 179.3,184.5 186.1,182.5 193.8,184.5 194.6,192.7 192.9,200.9 185.3,206.0 189.5,213.1 192.6,219.8" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="148.8,208.4 147.9,202.9 150.4,197.4 158.1,189.6 160.6,183.5 160.6,177.4 163.2,173.3 170.3,170.7 165.8,179.4 164.6,180.5 164.6,184.5 168.3,186.0 175.4,182.1 177.6,185.6 172.5,192.7 164.0,196.8 158.9,202.9 153.8,208.4 148.8,208.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="147.7,248.4 144.0,253.9 136.8,249.2 132.9,238.2 138.0,231.5 138.0,228.8 134.0,228.8 130.6,229.4 124.9,227.0 119.0,228.0 120.7,220.2 121.5,210.0 124.1,209.0 134.3,206.4 137.4,212.1 143.6,212.1 148.8,208.4 153.8,208.4 155.0,216.2 151.3,224.7 148.2,232.5 148.8,240.6 147.7,248.4" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="130.6,230.4 131.4,231.5 128.3,238.2 126.1,238.2 127.8,234.1" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="119.0,228.0 113.0,230.8 103.7,233.9 100.3,234.5 89.2,238.2 87.5,235.5 83.3,239.6 76.5,242.1 67.1,243.7 61.5,243.7 60.9,235.5 69.7,234.1 77.3,228.8 81.3,224.3 90.6,213.5 102.3,210.7 117.3,211.5 121.5,210.0 120.7,220.2 119.0,228.0" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="96.9,241.0 101.7,243.5 107.9,240.2 114.8,235.5 120.7,237.6 124.4,238.6 124.1,241.7 126.1,244.7 117.0,258.0 106.2,252.9 101.7,255.3 96.6,268.8 91.8,264.7 89.2,258.6 79.9,255.9 86.7,253.9 91.8,245.7" fill="#B3D6DF" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><polygon points="62.4,243.7 62.9,248.4 66.3,250.8 75.1,251.5 73.4,258.0 78.2,258.0 79.0,264.1 74.5,271.6 73.9,275.3 70.5,285.5 69.4,296.1 64.6,294.7 57.1,303.9 58.6,296.7 55.2,292.0 56.9,298.8 54.9,300.2 51.0,298.4 50.5,289.6 49.3,283.1 52.4,279.4 55.8,273.3 55.8,267.2 53.0,262.7 50.1,260.0 46.8,266.1 41.6,271.6 43.3,268.2 39.9,263.1 40.8,260.0 38.2,255.9 45.4,253.5 48.4,250.8 52.7,250.4 54.4,245.7 60.3,244.3" fill="#137792" stroke="#FFFFFF" stroke-width="1.00" stroke-linejoin="round"/><line x1="260.1" y1="50.9" x2="282.1" y2="32.9" stroke="#1F2A48" stroke-width="1.3" stroke-linecap="round"/><circle cx="286.1" cy="29.9" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="286.1" y="34.6" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><line x1="226.1" y1="163.1" x2="248.1" y2="145.1" stroke="#1F2A48" stroke-width="1.3" stroke-linecap="round"/><circle cx="252.1" cy="142.1" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="252.1" y="146.8" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><line x1="113.9" y1="222.3" x2="135.9" y2="204.3" stroke="#1F2A48" stroke-width="1.3" stroke-linecap="round"/><circle cx="139.9" cy="201.3" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="139.9" y="206" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><line x1="61.2" y1="271.2" x2="83.2" y2="253.2" stroke="#1F2A48" stroke-width="1.3" stroke-linecap="round"/><circle cx="87.2" cy="250.2" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="87.2" y="254.9" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">4</text><circle cx="20" cy="330" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="20" y="334.7" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><rect x="38" y="321" width="16" height="16" rx="3" fill="#1B7C96" stroke="#0A5568" stroke-width="1"/><text x="62" y="331.8" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">北海道</text><text x="62" y="355.1" font-size="15" fill="#0A5568" text-anchor="start" font-weight="800">14,972日元</text><circle cx="20" cy="384.4" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="20" y="389" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><rect x="38" y="375.4" width="16" height="16" rx="3" fill="#137792" stroke="#0A5568" stroke-width="1"/><text x="62" y="386.1" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">东北・东京</text><text x="62" y="409.5" font-size="15" fill="#0A5568" text-anchor="start" font-weight="800">15,111日元</text><text x="62" y="431.5" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">连续2年供电能力不足</text><circle cx="20" cy="460.3" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="20" y="464.9" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><rect x="38" y="451.3" width="16" height="16" rx="3" fill="#B3D6DF" stroke="#0A5568" stroke-width="1"/><text x="62" y="462" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">中部・北陆・关西・中国・四国</text><text x="62" y="485.4" font-size="15" fill="#0A5568" text-anchor="start" font-weight="800">12,388日元</text><circle cx="20" cy="514.6" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="20" y="519.3" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">4</text><rect x="38" y="505.6" width="16" height="16" rx="3" fill="#137792" stroke="#0A5568" stroke-width="1"/><text x="62" y="516.4" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">九州</text><text x="62" y="539.7" font-size="15" fill="#0A5568" text-anchor="start" font-weight="800">15,112日元</text><text x="350" y="561" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">每kW・1年</text></svg></div><p class="c57figline">同样输出的储能电站，放在不同分区，收到的金额也不同。</p></figure>
+<p>第5次（2028年度），最高与最低分区之差为每1kW 6,027日元。第6次缩小到2,724日元。</p>
+<h2 id="check">在自己公司要确认的事</h2>
+<ul class="c57chk"><li>问运营公司，自己的储能电站是否参加了容量市场，是哪个年度的。</li><li>1月第7次结果出来后，看自己分区的价格（会登在广域机关的“新着信息”里）。</li><li>问制作事业计划的公司，中标年度的价格是怎样放进计划的。</li></ul>
+<p class="c57next">那么，2MW 的储能电站在这个市场能收到多少？<a class="c57x" target="_top" href="/zh-column-capacity-market-battery">COLUMN 28-2</a> 来算。</p>
 
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 28 各页"><p class="sxf-lb"><b>COLUMN 28</b>本系列共6篇，您刚读完第1篇。</p><a class="sxf-next" target="_top" href="/zh-column-capacity-market-battery" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-k">接着读　28-2 收入</span><span class="sxf-t">储能电站在容量市场能收到多少</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/zh-column-capacity-market" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 28 总览<span class="sxf-here">当前页</span></span><span class="sxf-h">容量市场成交价格的变化</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-capacity-market-battery" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">28-2 收入</span><span class="sxf-h">储能电站在容量市场能收到多少</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-lda" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 01 LDA</span><span class="sxf-h">LDA（长期脱碳电源拍卖）是什么</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-lda-rounds" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxf-tx"><span class="sxf-n">28-3 结果</span><span class="sxf-h">长期脱碳电源拍卖中的储能</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-auction" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 03 区别</span><span class="sxf-h">容量市场的主拍卖与 LDA 有什么不同</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-merchant" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 12 市场化</span><span class="sxf-h">merchant（商户型）是什么</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">数字的计算方法</h2>
+<ul class="c57notes"><li>平均价格来自资源能源厅资料（2026年1月23日）中的“总平均单价（扣除过渡措施后）”。是支付总额除以中标能力合计的值。单位为日元/kW（1年・不含税）。</li><li>第6次的价格和支付总额，来自广域机关的成交结果（2026年1月20日公布・1月23日订正）。22,094亿日元是考虑了过渡措施后的金额。</li><li>第5次各分区价格为：北海道・东北・东京14,812日元，九州13,177日元，中部10,280日元，北陆・关西・中国・四国8,785日元（同一份资源能源厅资料）。</li><li>2030年度的参考价格和上限，是广域机关需求曲线（2026年7月30日）图中的值。作为参考价格基准的燃气火力发电站费用估算，基准年上次为2014年，这次为2023年。</li><li>截至2026年12月20日，第7次的成交结果尚未公布。</li></ul>
+<h2 id="sources">出处</h2>
+<ul class="source-list"><li>关于容量市场（资料3-3）第4〜5页・第16页（资源能源厅・2026年1月23日）（日文：容量市場について（資料3-3））<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_03_03.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_03_03.pdf</a></li><li>容量市场主拍卖成交结果（实际供需年度：2029年度）第9〜10页（电力广域运营推进机关・2026年1月20日公布・1月23日订正）（日文：容量市場メインオークション約定結果（対象実需給年度：2029年度））<a href="https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2029_jitsujukyu_kanren/260123_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2029_jitsujukyu_kanren/260123_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf</a></li><li>容量市场 主拍卖招募要点（实际供需年度：2030年度）第9页・第33页・第38页（PDF页码）（电力广域运营推进机关・2026年7月30日）（日文：容量市場 メインオークション募集要綱（対象実需給年度：2030年度））<a href="https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf</a></li><li>容量市场 2026年度主拍卖需求曲线（实际供需年度：2030年度）第3页・第5页（PDF页码）（电力广域运营推进机关・2026年7月30日）（日文：容量市場 2026年度メインオークション需要曲線（対象実需給年度：2030年度））<a href="https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf</a></li><li>关于推迟公布容量市场 2026年度主拍卖（实际供需年度：2030年度）成交结果（电力广域运营推进机关・2026年12月18日）（日文：容量市場 2026年度メインオークション（対象実需給年度：2030年度）の約定結果公表の延期について）<a href="https://www.occto.or.jp/news/014212.html" target="_blank" rel="noopener">https://www.occto.or.jp/news/014212.html</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/zh-knowledge" class="back-link c57back">← 返回洞见一览</a>
 <!-- scix-related-block:begin -->
-<!-- scix-readnext: 相关文章 -->
-<aside data-scix-readnext style="margin:32px 0;padding:14px 20px 10px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
-  <div style="font-size:12px;font-weight:700;color:#555555;letter-spacing:.08em;margin-bottom:2px">相关文章</div>
-  <a target="_top" href="/zh-column-lda" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">什么是长期脱碳电源拍卖（LDA）— 储能中标率与第3次结果 →</a>
-  <a target="_top" href="/zh-column-long-term-contract" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">什么是容量租赁（Tolling）合约：特高47MW按合约能赚多少 →</a>
-  <a target="_top" href="/zh-column-regional-revenue" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">同样的2MW，放在哪个分区、怎么赚，营收就不同 →</a>
-</aside>
 <!-- scix-guide: glossary -->
 <aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
-  <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary#term-容量市场主拍卖" style="color:#1F2A48">容量市场</a>・<a target="_top" href="/zh-glossary#term-JEPX日本批发电力交易所" style="color:#1F2A48">JEPX</a>・<a target="_top" href="/zh-glossary#term-ΔkW" style="color:#1F2A48">ΔkW</a>・<a target="_top" href="/zh-glossary#term-辅助服务市场需給調整市場" style="color:#1F2A48">辅助服务市场</a>・<a target="_top" href="/zh-glossary#term-长期脱碳电源拍卖LDA" style="color:#1F2A48">长期脱碳电源拍卖</a>／<a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
+  <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
   <p style="margin:8px 0 0;font-size:13px;color:#555555">市场数字： <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">市场数据（英文页面）</a>・<a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600">市场笔记（英文页面）</a></p>
 </aside>
 <!-- scix-related-block:end -->
-<h2>成交价格的变迁 — 从急跌转为上涨</h2>
-<p>主拍卖的价格从第1次到第6次大幅波动。第1次的成交价格（14,137日元/kW）是接近需求曲线上限的高价，第2次（3,495日元/kW）急跌到约4分之1，此后转为上升趋势。背景是数据中心、半导体工厂等新的电力需求在增加。</p>
-<table class="comparison-table">
-  <tr><th>次</th><th>交割年度</th><th>总平均单价（扣除过渡措施后）</th><th>备注</th></tr>
-  <tr><td class="em">第1次</td><td>2024年度</td><td>9,534日元/kW</td><td>成交价格全国统一为14,137日元/kW。接近需求曲线上限而受到批评</td></tr>
-  <tr><td class="em">第2次</td><td>2025年度</td><td>3,109日元/kW</td><td>成交价格3,495日元/kW（北海道、九州为5,242日元），比上一次急跌至约1/4</td></tr>
-  <tr><td class="em">第3次</td><td>2026年度</td><td>5,226日元/kW</td><td>出现按区域的市场分割</td></tr>
-  <tr><td class="em">第4次</td><td>2027年度</td><td>7,847日元/kW</td><td>转为上升趋势</td></tr>
-  <tr><td class="em">第5次</td><td>2028年度</td><td>11,134日元/kW</td><td>成交总额约1.8506万亿日元</td></tr>
-  <tr><td class="em">第6次</td><td>2029年度</td><td>13,303日元/kW</td><td>创历史新高。成交总额约2.2094万亿日元。区域分割为4个区块</td></tr>
-</table>
-<p>2026年1月20日公布结果的第6次（2029年度交割）总平均单价为<strong>13,303日元/kW</strong>（扣除过渡措施后），进一步超过第5次的11,134日元。成交总额<strong>约2.2094万亿日元</strong>，为历史最高。除第1次外，区域价格首次在所有区域都超过了指标价格（10,075日元/kW）。价格逐年度大幅变动，是靠每年更新来争取容量收入的主拍卖的宿命；既然不是长期固定收入，就必须把这种变动本身纳入事业设计。</p>
-<div class="source">出处：电力广域运营推进机构（OCCTO）各次成交结果／第6次（2026年1月20日公布、1月23日更正）／资源能源厅《容量市場について》（关于容量市场）（2026年1月23日 资料3-3 第5页。总平均单价＝成交总额（扣除过渡措施后）÷成交总容量）。收录截至2026年10月2日已公布的第6次为止的结果</div>
-
-<h2>单价因区域而分化 — 选址决定容量收入</h2>
-<p>自第3次起，容量市场不再全国统一成交，而是按区域分割成交。在第5次（2028年度交割）中，区域间的单价差距决定性地拉大。即使建造同样的储能，放在哪个区域，来自容量市场的年收入都会大不相同。</p>
-<table class="comparison-table">
-  <tr><th>区域</th><th>成交单价（日元/kW）</th><th>相对上限价格</th></tr>
-  <tr><td class="em">北海道、东北、东京</td><td>14,812日元/kW</td><td>以上限价格成交</td></tr>
-  <tr><td class="em">九州</td><td>13,177日元/kW</td><td>上限的89%</td></tr>
-  <tr><td>中部</td><td>10,280日元/kW</td><td>上限的69%</td></tr>
-  <tr><td>北陆、关西、中国地区、四国</td><td>8,785日元/kW</td><td>上限的59%</td></tr>
-</table>
-<p>第5次最高的区域（北海道、东北、东京的14,812日元/kW＝贴住上限价格）与最低的区域（北陆、关西、中国地区、四国的8,785日元/kW）相差<strong>约7成</strong>。容量市场的收入是每kW的固定收入，这一单价差会原样体现为年收入的差距。谈到储能的收益性时常说“选址决定一切”，正是因为不只是并网成本，容量市场、辅助服务市场的这些区域特性也在复合地发挥作用。结合各区域辅助服务市场数据的选址评估，在<a target="_top" href="/zh-column-revenue" style="color:var(--accent);font-weight:600">储能的三大收益来源</a>中也有讨论。</p>
-<div class="source">出处：电力广域运营推进机构（OCCTO）《容量市场主拍卖成交结果（对象交割年度：2028年度）》（2025年1月29日）</div>
-
-<p>第6次（2029年度交割）中，区域分为北海道／东北、东京／九州／中部、北陆、关西、中国地区、四国4个区块。最高与最低的差距缩小到约2成。东北、东京在追加处理之后供电能力仍然不足，连续2年成为不足区域。</p>
-<table class="comparison-table">
-  <tr><th>区域</th><th>成交单价（日元/kW）</th></tr>
-  <tr><td class="em">九州</td><td>15,112日元/kW</td></tr>
-  <tr><td class="em">东北、东京</td><td>15,111日元/kW</td></tr>
-  <tr><td class="em">北海道</td><td>14,972日元/kW</td></tr>
-  <tr><td>中部、北陆、关西、中国地区、四国</td><td>12,388日元/kW</td></tr>
-</table>
-<div class="source">出处：电力广域运营推进机构（OCCTO）《容量市场主拍卖成交结果（对象交割年度：2029年度）》（2026年1月20日公布、1月23日更正）第9～10页／资源能源厅《容量市場について》（关于容量市场）（2026年1月23日 资料3-3）第4页</div>
-
-<h2>对储能收益的影响 — “只要存在”的基础收入</h2>
-<p>主拍卖的容量收入，对储能来说是“不运行也能进账”的最稳定的收入。储能的中标率<strong>超过96%</strong>，几乎全部可以中标，只要参加，容量收入几乎可以确保。在这份基础收入之上，叠加JEPX的套利与辅助服务市场的收益，是主拍卖型（全市场型）收益设计的基本形。</p>
-<div class="data-box">
-  <strong>对参加主拍卖的储能有影响的要点：</strong><br>
-  · 中标率 <span class="num">超过96%</span> — 几乎全部中标，不易错失容量收入<br>
-  · 合同原则上为1年 — 直接承受每年成交价格的变动（不是长期固定）<br>
-  · 对其他市场的收益没有限制 — 可全额享有JEPX、辅助服务市场的收益<br>
-  · 最低容量 1,000kW — 小规模项目也能参加
-</div>
-<p>但需要注意，主拍卖是“可以全额拿到，但每年的价格变动风险由自己承担”的制度。一旦发生第1次到第2次那样的急跌，当年度的容量收入就会大幅缩水。在价格上升的阶段是顺风，但只把收益押在容量市场上的设计风险很高，只有以与JEPX、辅助服务市场的收益堆叠为前提才能成立。</p>
-<div class="warning-box">
-  <strong>⚠ “进入容量市场就高枕无忧”并非如此</strong><br><br>
-  主拍卖是单一年度合同，成交价格每年都在变动。第1次14,137日元→第2次3,495日元这样的急跌确实发生过。容量收入终究只是基础；如果要求LDA那样的收益稳定性，那是完全不同的制度设计。<br><br>
-  想用20年固定收入锁定收益，选LDA；想在争取每年价格变动的同时全额享有其他市场收益，选主拍卖——两者就是这样分工的。
-</div>
-
-<h2>主拍卖中几乎没有储能参加</h2>
-<p>尽管中标率高达96%以上，参加主拍卖投标的储能容量却极少。储能在主拍卖中的投标容量仅占整体的<strong>约0.1%（约24万kW）</strong>，大型储能多数为了20年固定收入流向了LDA。</p>
-<p>这并不是“因为主拍卖不受欢迎”，而是因为对新建的大型储能而言，便于组成项目融资的LDA 20年固定收入，与资金筹措更相配。反过来说，对<strong>既有的储能</strong>和<strong>不足3万kW、达不到LDA最低容量的项目</strong>来说，主拍卖是获取容量收入的现实选择。既有储能本来就不能参加LDA（仅限新建），因此只能选主拍卖。</p>
-<div class="highlight-box">
-  <strong>适合主拍卖的储能：</strong><br>
-  · <strong>既有储能</strong>（LDA仅限新建，无法参加）<br>
-  · <strong>不足3万kW的项目</strong>（达不到LDA的最低投标容量）<br>
-  · 拥有市场交易经验、能承担价格变动风险的<strong>全市场型</strong>企业<br><br>
-  新建的大规模项目、重视长期稳定收入的，以LDA一方的研究为中心。两种制度的7项比较，请参阅<a target="_top" href="/zh-column-auction" style="color:var(--accent);font-weight:600">主拍卖 vs LDA</a>。
-</div>
-
-<h2>主拍卖与LDA的定位</h2>
-<p>虽同在“容量市场”这把伞下，主拍卖与LDA的设计思想根本不同。本文聚焦主拍卖一方，但是否参加的判断，总是在两者的对照中做出。</p>
-<table class="comparison-table">
-  <tr><th>项目</th><th>主拍卖</th><th>LDA</th></tr>
-  <tr><td class="em">合同期间</td><td>原则1年（单一年度）</td><td>原则20年</td></tr>
-  <tr><td class="em">方式</td><td>单一价格</td><td>多重价格</td></tr>
-  <tr><td class="em">对象电源</td><td>既有、新建的全部电源</td><td>仅限新建、设备更新替换、改造</td></tr>
-  <tr><td class="em">储能的最低容量</td><td>1,000kW</td><td>3万kW（第2次起）</td></tr>
-  <tr><td class="em">其他市场的收益</td><td>没有限制（全额享有）</td><td>有义务返还大部分</td></tr>
-  <tr><td class="em">储能的中标率</td><td>超过96%</td><td>约20～46%（第1～3次）</td></tr>
-</table>
-<p>主拍卖是“包括维持既有电源在内、确保4年后的供电能力”的市场，LDA是“保证新建脱碳电源20年投资回收”的市场。问题不在于哪个划算，而在于最优解会随既有还是新建、规模、风险承受度、资金筹措方式而改变。LDA一方的20年固定收入与返还规则的详情，见<a target="_top" href="/zh-column-lda" style="color:var(--accent);font-weight:600">什么是LDA（长期脱碳电源拍卖）</a>；两种制度的参与判断框架，在<a target="_top" href="/zh-column-auction" style="color:var(--accent);font-weight:600">主拍卖 vs LDA</a>中有详细整理。</p>
-<div class="source">出处：资源能源厅《容量市場について》（关于容量市场）（2025年2月5日）／OCCTO 各次成交结果、LDA成交结果</div>
-
-<h2>常见问题</h2>
-<div class="faq-item">
-  <div class="faq-q">什么是容量市场主拍卖？</div>
-  <div class="faq-a">由电力广域运营推进机构（OCCTO）运营、预先确保未来供电能力（kW）的市场。在交割年度的4年前举行拍卖，对电源“存在并待命”支付对价。采用单一价格、原则上1年的合同，既有与新建的所有电源都能参加，储能1,000kW以上即可参加。</div>
-</div>
-<div class="faq-item">
-  <div class="faq-q">容量市场的成交价格如何变化？</div>
-  <div class="faq-a">总平均单价（扣除过渡措施后）为第1次（2024年度交割）9,534日元/kW、第2次3,109日元、第3次5,226日元、第4次7,847日元、第5次11,134日元、第6次（2029年度交割）13,303日元/kW。第2次成交价格由14,137日元急跌至3,495日元后转为上升，第6次的成交总额约2.2094万亿日元，为历史最高（OCCTO公布值、资源能源厅汇总）。</div>
-</div>
-<div class="faq-item">
-  <div class="faq-q">容量市场的收入会因储能的选址而不同吗？</div>
-  <div class="faq-a">会。第5次北海道、东北、东京为上限价格14,812日元/kW，九州13,177日元，中部10,280日元，北陆、关西、中国地区、四国8,785日元/kW，最高与最低相差约7成。第6次九州15,112日元，东北、东京15,111日元，北海道14,972日元，中部、北陆、关西、中国地区、四国12,388日元/kW，差距缩小到约2成，但即使是同样的储能，容量市场收入也会因设置区域而不同。</div>
-</div>
-<div class="faq-item">
-  <div class="faq-q">容量市场主拍卖与LDA有何不同？</div>
-  <div class="faq-a">主拍卖为原则1年合同、单一价格、面向全部电源，既有储能和不足3万kW的项目也能参加，并可全额享有其他市场的收益。LDA（长期脱碳电源拍卖）仅限新建、原则20年合同、多重价格，负有返还其他市场大部分收益的义务。两者的详细比较，在专栏《主拍卖 vs LDA》中解说。</div>
-</div>
-
-<a target="_top" href="/zh-column-revenue" class="next-link">
-  <div>
-    <div class="next-link-label">NEXT → COLUMN 02</div>
-    <div class="next-link-title">电池储能的三大收益来源 — JEPX、辅助服务、容量市场的堆叠策略</div>
-  </div>
-  <span class="next-link-arrow">→</span>
-</a>
-
 <!-- scix-cluster:begin -->
 <p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">本主题的全貌：<a target="_top" href="/zh-guide-capacity-lda" style="color:#1F2A48;font-weight:700">容量市场主拍卖、LDA、容量租赁与全市场型 →</a></p>
 <!-- scix-cluster:end -->
@@ -411,11 +468,10 @@ p{margin-bottom:20px}
 <div class="author-box">
   <div class="ab-label">本文监修</div>
   <div><span class="ab-name"><a href="/zh-company" target="_top" rel="author">中岛晋也</a></span>（Science X Inc. 代表董事、工学博士）</div>
-  <p style="margin:6px 0 0">从事日本电网侧储能电站的开发、买卖与技术尽职调查。本文基于实际项目的组建与评估经验撰写并监修。</p>
+  <p style="margin:6px 0 0">从事日本电网侧储能电站的开发、买卖与技术尽职调查。本文基于实际项目的组建与评估经验撰写并监修。本中文版译自日文原文，法律与税务事项以日文一手资料为准。</p>
 </div>
 
 </div>
-
 <!-- scix-column-cta : 1記事1つ。ZH は単一ファネル（/zh-contact）。蓄電所マーケットの画面は日本語・英語のみ -->
 <div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
   <h3 style="color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">容量市场的单价因管区而不同。项目一览可按管区筛选</h3>
@@ -448,6 +504,7 @@ p{margin-bottom:20px}
   .scix-footer-company a:hover{color:#C49A3C}
   .scix-footer-divider{width:60px;border:none;border-top:1px solid rgba(255,255,255,0.12);margin:0 auto}
 </style>
+
 <footer class="scix-footer">
   <div class="scix-footer-inner">
     <a href="https://www.scix.co.jp/zh" class="scix-footer-logo" aria-label="ScienceX 首页">
@@ -456,7 +513,7 @@ p{margin-bottom:20px}
     <hr class="scix-footer-divider" />
     <div class="scix-footer-info">
       <div class="scix-footer-company">
-        <div class="company-name">Science X Inc.</div>
+        <div class="company-name">Science X Inc.（赛恩斯艾克斯）</div>
         日本〒103-0016 东京都中央区日本桥小网町8-2<br>
         BIZMARKS日本桥茅场町<br>
         TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
@@ -481,7 +538,9 @@ p{margin-bottom:20px}
         <!-- scix-ft-dest:end -->
         <a href="/zh-privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">隐私政策</a>
       </div>
-      <div class="scix-footer-copyright">&copy; 2025–2026 Science X Inc. All Rights Reserved.</div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
     </div>
   </div>
 </footer>

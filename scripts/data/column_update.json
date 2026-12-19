@@ -133,27 +133,6 @@
   ],
   "text": "2026年10月6日に意見公募にかけられた「電力品質確保に係る系統連系技術要件ガイドライン」の改定案（意見公募は11月6日に締切）の、その後です。2026年11月27日に、関西電力送配電と中部電力パワーグリッドが、託送供給等約款の変更認可を経済産業大臣に申請しました。関西電力送配電の発表では、IP通信の機能を持つ対象機器に、JC-STAR★1以上の認証を取った機器の使用を求めることを、約款の供給条件に入れています。実施は2027年4月1日からの予定で、国の審査はこれからです。ほかの送配電会社の申請と、改定後のガイドラインの本文は、当社が12月17日に調べた範囲ではまだ見つけていません。"
  },
- "column-capacity-market.html": {
-  "label": "2026年11月時点の追記",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力広域的運営推進機関（OCCTO）「容量市場 メインオークション募集要綱（対象実需給年度：2030年度）」p.9（募集スケジュール）・p.33（約定価格の決定方法）",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO「容量市場 2026年度メインオークション需要曲線（対象実需給年度：2030年度）」p.2（図）",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2025-07-31",
-    "name": "OCCTO「容量市場 メインオークション募集要綱（対象実需給年度：2029年度）」p.32〜33（約定価格の決定方法・第6回の決め方との比較用）",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/files/250731_mainauction_boshuyoukou_jitsujukyu2029.pdf"
-   }
-  ],
-  "text": "本文は2026年10月2日時点で第6回までを載せています。次は第7回（2030年度実需給分）です。OCCTOの募集要綱（2026年7月30日）では、応札の受付期間が2026年10月13日〜23日です。約定結果の公表は、2026年12月頃（予定）とされています。同日に公表された需要曲線では、指標価格が20,911円/kW、上限価格が31,366.5円/kWです。この指標価格は、第6回の指標価格（10,075円/kW）の約2倍です。約定価格の決め方も、第6回の募集要綱から変わりました。落札した電源の最も高い応札価格が指標価格を超える場合、指標価格以下で応札した電源の約定価格は指標価格になります。"
- },
  "column-contract-flow.html": {
   "label": "2026年11月時点の追記",
   "sources": [
@@ -257,22 +236,6 @@
   ],
   "text": "資源エネルギー庁は、2026年10月6日の審議会資料で、2026年6月末時点の値を示しました。系統用蓄電池（高圧以上）で、接続検討受付済みが約21,100万kW、契約申込み受付済みが約4,100万kW、連系済みが128万kWです。本文の2025年6月末の約14,300万kWから、接続検討はさらに増えています。1事業者あたりの接続検討申込件数の上限設定は2026年8月に導入されました。同じ資料は、接続検討料（現行は1地点22万円・税込）の引き上げを論点として整理し、議論を深める案を示しています。金額は決まっていません。"
  },
- "column-lda.html": {
-  "label": "2026年11月時点の追記",
-  "sources": [
-   {
-    "date": "2026-09-02",
-    "name": "OCCTO 長期脱炭素電源オークション募集要綱（応札年度2026年度）p.9「募集スケジュール」",
-    "url": "https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf"
-   },
-   {
-    "date": "2026-10-09（更新日）",
-    "name": "OCCTO お知らせ「長期脱炭素電源オークション（応札年度：2026年度）参加登録・応札等のスケジュールについて」",
-    "url": "https://www.occto.or.jp/news/013615.html"
-   }
-  ],
-  "text": "第4回の募集要綱の日程では、事業者情報の登録の受付が2026年10月13日〜16日でした。電源等情報の登録の受付は、10月19日〜23日でした。どちらも、2026年11月22日時点で終わっています。電源等情報の審査は、12月8日までです。期待容量の登録は、12月9日〜15日です。期待容量を登録できるのは、電源等情報の登録を済ませた事業者だけです。応札の受付は、2027年1月19日〜26日です。要綱には、不測の事態が生じた場合は日程が変わる可能性がある、と書かれています。"
- },
  "column-long-term-contract.html": {
   "label": "",
   "asof": "2026-12",
@@ -299,27 +262,6 @@
    }
   ],
   "text": "本文09・11には、需給調整市場の上限価格を19.51円から15円/ΔkW・30分へ引き下げた（施行済み）と書きました。その後、電力需給調整力取引所（EPRX）は、一次調整力・二次調整力①・複合商品の上限価格を、実需給日が2026年9月1日以降の分から10.00円/ΔkW・30分にしました（2026年7月30日公表。二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なし）。12月17日に確かめた時点で、この頁の更新は7月30日が最後です。本文10のJC-STARのその後です。2026年11月27日に、関西電力送配電と中部電力パワーグリッドが、託送供給等約款の変更認可を経済産業大臣に申請しました。関西電力送配電の発表では、IP通信の機能を持つ対象機器に、JC-STAR★1以上の認証を取った機器の使用を求めることを、約款の供給条件に入れています。実施は2027年4月1日からの予定で、国の審査はこれからです。ほかの送配電会社の申請と、改定後のガイドラインの本文は、当社が12月17日に調べた範囲ではまだ見つけていません。"
- },
- "column-merchant.html": {
-  "label": "2026年11月時点の追記",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "電力広域的運営推進機関（OCCTO）「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-09-02",
-    "name": "電力広域的運営推進機関（OCCTO）「容量市場 長期脱炭素電源オークション募集要綱（応札年度：2026年度）」p.13",
-    "url": "https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf"
-   }
-  ],
-  "text": "本文で「決定」とした需給調整市場の上限価格10円は、2026年9月1日の実需給分から適用されています。対象は、一次調整力・二次調整力①・複合商品です。適用の終わりは「当面の間」です。二次調整力②・三次調整力①は、7.21円のままです。容量市場では、2029年度分のメインオークションの約定結果（2026年1月20日公表）で、東北・東京のエリアプライスが15,111円/kWになりました。本文の14,812円/kWは、2028年度分です。LDAは、2026年度応札の募集要綱で、蓄電池の参加に条件を付けています。送電端3万kW以上で、1日1回以上、連続6時間以上の運転を続けられるものに限ります。"
  },
  "column-om.html": {
   "label": "2026年11月時点の追記",
@@ -554,27 +496,6 @@
   ],
   "text": "This follows the draft revision of the \"Grid Interconnection Technical Requirements Guideline for Ensuring Power Quality\" that went to public comment on October 6, 2026 (comments closed November 6). On November 27, 2026, Kansai Transmission and Distribution and Chubu Electric Power Grid applied to the Minister of Economy, Trade and Industry for approval of changes to their wheeling service terms. Kansai's announcement says it has written into the supply conditions a requirement to use devices certified at JC-STAR ★1 or above for covered equipment with IP communication functions. The changes are planned to take effect on April 1, 2027, and the government review is still ahead. As far as we could find on December 17, applications by the other grid operators and the final text of the revised guideline had not yet been published."
  },
- "en/column-capacity-market.html": {
-  "label": "Update as of November 2026",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO, Capacity Market Main Auction Guidelines (delivery year FY2030), p. 9 (schedule) and p. 33 (price determination) — Japanese",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO, FY2026 Main Auction Demand Curve (delivery year FY2030), p. 2 — Japanese",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2025-07-31",
-    "name": "OCCTO, Capacity Market Main Auction Guidelines (delivery year FY2029), pp. 32–33 (for comparison with the Round 6 rule) — Japanese",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/files/250731_mainauction_boshuyoukou_jitsujukyu2029.pdf"
-   }
-  ],
-  "text": "This article covers the rounds published as of October 2, 2026, up to Round 6. For the next round, Round 7 (delivery year FY2030), OCCTO's auction guidelines (July 30, 2026) set the bidding period at October 13–23, 2026 and the publication of clearing results for around December 2026 (planned). The demand curve published the same day sets the indicative price at ¥20,911/kW and the price cap at ¥31,366.5/kW, about twice Round 6's indicative price (¥10,075/kW). The pricing rule also changed from Round 6: where the highest winning bid exceeds the indicative price, the clearing price for resources that bid at or below the indicative price is the indicative price."
- },
  "en/column-contract-flow.html": {
   "label": "Update as of November 2026",
   "sources": [
@@ -678,22 +599,6 @@
   ],
   "text": "A paper from the Agency for Natural Resources and Energy dated October 6, 2026 reports that, as of end of June 2026, grid-scale batteries (high voltage and above) had about 211GW of connection studies accepted, about 41GW of contract applications accepted, and 1.28GW already connected. Connection studies have kept rising from the approx. 143GW at end of June 2025 cited above. A cap on the number of connection study applications per developer was introduced in August 2026. The same paper lays out raising the connection study fee, currently ¥220,000 per site including tax, as a topic for further discussion; no new amount has been set."
  },
- "en/column-lda.html": {
-  "label": "Update as of November 2026",
-  "sources": [
-   {
-    "date": "2026-09-02",
-    "name": "OCCTO, Call for Bids for the Long-Term Decarbonized Power Source Auction (FY2026 bidding), p.9 schedule (Japanese)",
-    "url": "https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf"
-   },
-   {
-    "date": "2026-10-09 (updated)",
-    "name": "OCCTO notice on registration and bidding schedule for the FY2026 LDA (Japanese)",
-    "url": "https://www.occto.or.jp/news/013615.html"
-   }
-  ],
-  "text": "Under the Round 4 schedule, business operator registration (October 13–16, 2026) and power source registration (October 19–23) had closed as of November 22, 2026. Power source review runs to December 8, and expected capacity registration (December 9–15) is open only to operators that completed power source registration. Bids are scheduled for January 19–26, 2027; the call for bids notes the schedule may change in unforeseen circumstances."
- },
  "en/column-long-term-contract.html": {
   "label": "",
   "asof": "2026-12",
@@ -720,27 +625,6 @@
    }
   ],
   "text": "§09 and §11 report the balancing-market price cap cut from ¥19.51 to ¥15/ΔkW·30min (in force). Since then, the Electric Power Reserve Exchange (EPRX) has set the cap for primary reserve, secondary reserve ① and the combined product at ¥10.00/ΔkW·30min for delivery from 1 September 2026 (announced 30 July 2026; secondary reserve ② and tertiary reserve ① stay at ¥7.21 and tertiary reserve ② has no cap). When we checked on 17 December, that page had not been updated since 30 July. On JC-STAR (§10): On November 27, 2026, Kansai Transmission and Distribution and Chubu Electric Power Grid applied to the Minister of Economy, Trade and Industry for approval of changes to their wheeling service terms. Kansai's announcement says it has written into the supply conditions a requirement to use devices certified at JC-STAR ★1 or above for covered equipment with IP communication functions. The changes are planned to take effect on April 1, 2027, and the government review is still ahead. As far as we could find on December 17, applications by the other grid operators and the final text of the revised guideline had not yet been published."
- },
- "en/column-merchant.html": {
-  "label": "Update as of November 2026",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "電力広域的運営推進機関（OCCTO）「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-09-02",
-    "name": "電力広域的運営推進機関（OCCTO）「容量市場 長期脱炭素電源オークション募集要綱（応札年度：2026年度）」p.13",
-    "url": "https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf"
-   }
-  ],
-  "text": "The 10-yen balancing market price cap described above as \"decided\" has applied to Primary Reserve, Secondary Reserve 1 and the combined product since delivery on September 1, 2026 (it runs \"for the time being\"; Secondary Reserve 2 and Tertiary Reserve 1 stay at 7.21 yen). In the capacity market, the main auction for FY2029 delivery (results published January 20, 2026) cleared at 15,111 yen/kW in the Tohoku and Tokyo areas (the 14,812 yen/kW used above is the FY2028 price). For the LDA, the guidelines for FY2026 bidding limit batteries to 30MW (sending end) or more that can run continuously for 6 hours or longer at least once a day."
  },
  "en/column-om.html": {
   "label": "Update as of November 2026",
@@ -1078,22 +962,6 @@
   ],
   "text": "据资源能源厅2026年10月6日的审议会资料，截至2026年6月末，电网级储能（高压以上）已受理的接入系统研究约21,100万kW、已受理的合同申请约4,100万kW、已并网128万kW。接入系统研究比正文所引2025年6月末的约14,300万kW又有增加。每家企业接入系统研究申请件数的上限已于2026年8月导入。同一份资料还把上调接入系统研究费（现为每个地点22万日元・含税）列为待讨论的议题，金额尚未确定。"
  },
- "zh-column-lda.html": {
-  "label": "2026年11月时点的补记",
-  "sources": [
-   {
-    "date": "2026-09-02",
-    "name": "OCCTO 长期脱碳电源拍卖募集要纲（2026年度投标）p.9 募集日程（日文）",
-    "url": "https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf"
-   },
-   {
-    "date": "2026-10-09（更新）",
-    "name": "OCCTO 通知「2026年度长期脱碳电源拍卖 参加登记・投标等日程」（日文）",
-    "url": "https://www.occto.or.jp/news/013615.html"
-   }
-  ],
-  "text": "按第4次募集要纲的日程，企业信息登记（2026年10月13日〜16日）与电源等信息登记（10月19日〜23日）截至2026年11月22日均已结束。电源等信息审查至12月8日，期待容量登记为12月9日〜15日，仅限已完成电源等信息登记的企业。投标受理为2027年1月19日〜26日（要纲注明遇不测事态日程可能变更）。"
- },
  "zh-column-long-term-contract.html": {
   "label": "",
   "asof": "2026-12",
@@ -1120,27 +988,6 @@
    }
   ],
   "text": "本文第 09、11 节写到，辅助服务市场的上限价格已由 19.51 日元下调至 15 日元/ΔkW·30分（已实施）。此后，电力供需调整力交易所（EPRX）将一次调频、二次调频①与复合产品的上限价格，自实际供需日 2026 年 9 月 1 日起定为 10.00 日元/ΔkW·30分（2026 年 7 月 30 日公布；二次②、三次①维持 7.21 日元，三次②无上限）。截至 12 月 17 日确认时，该页面最近一次更新仍为 7 月 30 日。关于本文第 10 节的 JC-STAR：2026 年 11 月 27 日，关西电力送配电与中部电力电网向经济产业大臣申请认可变更输配电服务条款（託送供給等約款）。据关西电力送配电的发布，其已将「对象设备中具有 IP 通信功能的设备，须使用取得 JC-STAR★1 以上认证的产品」写入条款的供应条件。预定自 2027 年 4 月 1 日起实施，国家审查尚待进行。截至本公司 12 月 17 日查找的范围，尚未见到其他输配电公司的申请及修订后指南的正文。"
- },
- "zh-column-merchant.html": {
-  "label": "2026年11月补记",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "電力広域的運営推進機関（OCCTO）「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-09-02",
-    "name": "電力広域的運営推進機関（OCCTO）「容量市場 長期脱炭素電源オークション募集要綱（応札年度：2026年度）」p.13",
-    "url": "https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf"
-   }
-  ],
-  "text": "正文中写作“已确定”的辅助服务市场上限价10日元，已自2026年9月1日的实际供需日起，适用于一次调整力、二次调整力①与复合商品（适用截止日写作“当面の間”，即暂无期限；二次调整力②、三次调整力①仍为7.21日元）。容量市场方面，对象年度2029年度的主拍卖成交结果（2026年1月20日公布）中，东北、东京地区的区域价格为15,111日元/kW（正文的14,812日元/kW为2028年度）。LDA方面，2026年度投标的募集要纲规定，储能须为送电端3万kW以上、且能每日1次以上连续运行6小时以上者。"
  },
  "zh-column-om.html": {
   "label": "截至2026年11月的补记",
@@ -1485,72 +1332,6 @@
    }
   ],
   "text": "这里接着正文中的一句：“电池的售出价格，月平均为 8.82〜13.52 日元（2025 年度・一次调频）”。电力供需调整力交易所（EPRX）于 2026 年 12 月 10 日公布的 2026 年度上半年交易结果显示，一次调频中电池的售出价格，月平均为：4 月 9.02 日元、5 月 9.83 日元、6 月 9.52 日元、7 月 8.50 日元、8 月 8.08 日元、9 月 5.16 日元（日元/ΔkW·30分）。EPRX 写道，9 月起平均价格下降，是上限价格调整的影响。上限自 2026 年 9 月 1 日起为 10 日元；我们在 12 月 17 日查看时，7 月 30 日公布之后没有更新。该数字是一次调频整体中储能中标部分的平均，与本文图6（一次调频的离线类别）的统计范围不同。"
- },
- "column-auction.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-01-20",
-    "name": "電力広域的運営推進機関「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-05-13",
-    "name": "電力広域的運営推進機関「長期脱炭素電源オークション約定結果（応札年度：2025年度）」",
-    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
-   },
-   {
-    "date": "2026-10-09",
-    "name": "電力広域的運営推進機関「長期脱炭素電源オークション（応札年度：2026年度）」の参加登録・応札等のスケジュール",
-    "url": "https://www.occto.or.jp/news/013615.html"
-   }
-  ],
-  "text": "本文の約定価格の表は、第5回（2028年度分）までです。その後、第6回（2029年度分）の約定結果が2026年1月20日に公表されました。エリアプライスは、北海道14,972円/kW、東北・東京15,111円/kW、中部・北陸・関西・中国・四国12,388円/kW、九州15,112円/kWで、約定総額は経過措置を踏まえて2兆2,094億円でした。LDAの蓄電池の落札率（落札量÷応札量）は、本文の第1回約24%・第2回約20%のあと、第3回（2026年5月13日公表）で約46%でした。次の第7回（2030年度分）の約定結果は、当社が12月17日に調べた範囲では、まだ見つけていません。"
- },
- "en/column-auction.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-01-20",
-    "name": "OCCTO (Organization for Cross-regional Coordination of Transmission Operators, Japan), \"Capacity Market Main Auction Results (Delivery Year: FY2029)\", pp. 9–10 (January 20, 2026; Japanese title: 容量市場メインオークション約定結果（対象実需給年度：2029年度）)",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-05-13",
-    "name": "OCCTO, \"Long-Term Decarbonization Power Source Auction Results (Bid Year: FY2025)\" (May 13, 2026; Japanese title: 長期脱炭素電源オークション約定結果（応札年度：2025年度）)",
-    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
-   },
-   {
-    "date": "2026-10-09",
-    "name": "OCCTO, \"Long-Term Decarbonization Power Source Auction (Bid Year: FY2026): Schedule for Participant Registration, Bidding, etc.\" (October 9, 2026; Japanese title: 長期脱炭素電源オークション（応札年度：2026年度）の参加登録・応札等のスケジュール)",
-    "url": "https://www.occto.or.jp/news/013615.html"
-   }
-  ],
-  "text": "The contract-price table in the main text goes up to the 5th auction (FY2028 delivery). Since then, the results of the 6th auction (FY2029 delivery) were published on January 20, 2026. The area prices were 14,972 yen/kW in Hokkaido, 15,111 yen/kW in Tohoku and Tokyo, 12,388 yen/kW in Chubu, Hokuriku, Kansai, Chugoku and Shikoku, and 15,112 yen/kW in Kyushu, and the total contract value, taking the transitional measures into account, was 2,209.4 billion yen. In the LDA (long-term decarbonization power source auction), the battery winning rate (awarded ÷ bid capacity) rose from about 24% in the 1st round and about 20% in the 2nd round, as in the text, to about 46% in the 3rd round (published May 13, 2026). As far as we could find on December 17, results of the next, 7th auction (FY2030 delivery) had not yet been published."
- },
- "zh-column-auction.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-01-20",
-    "name": "电力广域的运营推进机关（OCCTO）「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10（2026年1月20日）",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-05-13",
-    "name": "电力广域的运营推进机关（OCCTO）「長期脱炭素電源オークション約定結果（応札年度：2025年度）」（2026年5月13日）",
-    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
-   },
-   {
-    "date": "2026-10-09",
-    "name": "电力广域的运营推进机关（OCCTO）「長期脱炭素電源オークション（応札年度：2026年度）」の参加登録・応札等のスケジュール（2026年10月9日）",
-    "url": "https://www.occto.or.jp/news/013615.html"
-   }
-  ],
-  "text": "正文中的中标价格表只到第 5 次（2028 年度分）。其后，第 6 次（2029 年度分）的中标结果已于 2026 年 1 月 20 日公布。分区价格为：北海道 14,972 日元/kW，东北、东京 15,111 日元/kW，中部、北陆、关西、中国、四国 12,388 日元/kW，九州 15,112 日元/kW；考虑过渡措施后，中标总额为 2 兆 2,094 亿日元。在 LDA（长期脱碳电源拍卖）中，电池的中标率（中标量÷投标量）在本文所述第 1 次约 24%、第 2 次约 20% 之后，第 3 次（2026 年 5 月 13 日公布）约为 46%。下一次的第 7 次（2030 年度分）中标结果，截至本公司 12 月 17 日查找的范围，尚未见到。"
  },
  "column-biz.html": {
   "label": "",
