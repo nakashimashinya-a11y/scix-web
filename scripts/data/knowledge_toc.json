@@ -647,9 +647,18 @@
           "main": true,
           "num": "04",
           "t": {
-            "ja": "つなぐ費用が、場所で10倍違う理由",
-            "en": "Why connection costs vary tenfold by site",
-            "zh": "并网费用为何因地点相差10倍"
+            "ja": "つなぐ費用と年数",
+            "en": "Grid connection cost and time",
+            "zh": "并网的费用与年数"
+          }
+        },
+        {
+          "slug": "grid-charging",
+          "of": "grid",
+          "t": {
+            "ja": "充電の制限とは",
+            "en": "What is a charging restriction?",
+            "zh": "什么是充电限制"
           }
         },
         {
@@ -657,28 +666,36 @@
           "main": true,
           "num": "51",
           "t": {
-            "ja": "電力会社の回答書で、最初に見る6か所"
+            "ja": "接続検討回答書とは",
+            "en": "What is a connection study reply?",
+            "zh": "什么是接入系统研究答复书"
           }
         },
         {
           "slug": "study-reply-2",
           "of": "study-reply",
           "t": {
-            "ja": "回答書の6か所の読み方"
+            "ja": "回答書の6か所の読み方",
+            "en": "Reading the 6 places in the reply",
+            "zh": "答复书6处的读法"
           }
         },
         {
           "slug": "study-reply-3",
           "of": "study-reply",
           "t": {
-            "ja": "承諾で決まる物、まだ動く物"
+            "ja": "連系承諾とは",
+            "en": "What is connection approval?",
+            "zh": "什么是并网承诺"
           }
         },
         {
           "slug": "study-reply-4",
           "of": "study-reply",
           "t": {
-            "ja": "数字で見る回答書"
+            "ja": "数字で見る系統の申し込み",
+            "en": "Grid applications in numbers",
+            "zh": "用数字看电网申请"
           }
         },
         {
@@ -686,9 +703,9 @@
           "main": true,
           "num": "09",
           "t": {
-            "ja": "2026年4月からの、申し込みの新しい決まり",
-            "en": "New application rules from April 2026",
-            "zh": "2026年4月起的申请新规则"
+            "ja": "2026年に変わった申し込みの決まり",
+            "en": "Application rules changed in 2026",
+            "zh": "2026年改变的申请规则"
           }
         },
         {
@@ -696,9 +713,9 @@
           "main": true,
           "num": "11",
           "t": {
-            "ja": "混んだ電線につなぐときの決まり（ノンファーム）",
-            "en": "Non-firm connection and curtailment risk",
-            "zh": "非确定性并网与弃电风险"
+            "ja": "ノンファーム型接続とは",
+            "en": "What is non-firm connection?",
+            "zh": "什么是非确定性并网"
           }
         },
         {
@@ -706,9 +723,9 @@
           "main": true,
           "num": "06",
           "t": {
-            "ja": "回答の後に、機器を替えるとき",
-            "en": "Changing equipment after the study reply",
-            "zh": "答复之后更换设备时"
+            "ja": "回答の後に機器を替える手続き",
+            "en": "Changing equipment after the reply",
+            "zh": "答复后更换设备的手续"
           }
         },
         {

@@ -133,49 +133,6 @@
   ],
   "text": "2026年10月6日に意見公募にかけられた「電力品質確保に係る系統連系技術要件ガイドライン」の改定案（意見公募は11月6日に締切）の、その後です。2026年11月27日に、関西電力送配電と中部電力パワーグリッドが、託送供給等約款の変更認可を経済産業大臣に申請しました。関西電力送配電の発表では、IP通信の機能を持つ対象機器に、JC-STAR★1以上の認証を取った機器の使用を求めることを、約款の供給条件に入れています。実施は2027年4月1日からの予定で、国の審査はこれからです。ほかの送配電会社の申請と、改定後のガイドラインの本文は、当社が12月17日に調べた範囲ではまだ見つけていません。"
  },
- "column-equipment.html": {
-  "label": "2026年11月時点の追記",
-  "sources": [
-   {
-    "date": "2026-03-31",
-    "name": "OCCTO 第21回グリッドコード検討会 資料4（資源エネルギー庁）「分散型電源のサイバーセキュリティ対策の要件化について」p.9 注1",
-    "url": "https://www.occto.or.jp/assets/iinkai/gridcode/21/gridcode_21_04.pdf"
-   },
-   {
-    "date": "2026-08-21",
-    "name": "OCCTO 第22回グリッドコード検討会 資料3「第22回検討会の位置づけと資料内容」p.10「第21回検討会での議論の整理」",
-    "url": "https://www.occto.or.jp/assets/iinkai/gridcode/22/gridcode_22_03.pdf"
-   },
-   {
-    "date": "最終更新日 2026-11-18",
-    "name": "IPA「JC-STAR適合ラベル取得製品リスト」",
-    "url": "https://www.ipa.go.jp/security/jc-star/list/jc-star-product-list/index.html"
-   }
-  ],
-  "text": "本文の「2026年4月時点では正式な規程改正は未完了」と「★1取得済み製品（2025年10月時点）」のその後です。2026年3月31日の第21回グリッドコード検討会に、改定案が出ました。適用の起点は、「系統アクセスにおける契約申込み」とされています。改定案では、特別高圧・高圧に連系する太陽光発電設備と蓄電設備は、2027年4月以降に契約申込みを行う案件から適用するとしています。低圧に連系する物は、2027年10月以降に契約申込みを行う案件からです。2026年8月21日の第22回の資料には、第21回の議論の整理が載っています。この提案どおりに要件化し、今後、規定類の改定に向けて進める、と書かれています。IPAの適合ラベル取得製品リストには、2026年11月18日更新の時点で396件（登録番号の数）が載り、すべて★1です。"
- },
- "column-grid-rules.html": {
-  "label": "2026年11月時点の追記",
-  "sources": [
-   {
-    "date": "2026-10-06",
-    "name": "資源エネルギー庁「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3・p.9",
-    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
-   }
-  ],
-  "text": "資源エネルギー庁の2026年10月6日の資料（第13回 次世代電力系統WG 資料2）に、2026年6月末時点の数字が出ています。連系済みの系統用蓄電池は128万kW、接続検討受付済みは約21,100万kW、契約申込み受付済みは約4,100万kWです（高圧以上の集計）。本文の2025年9月末の契約申込み約2,400万kWから、さらに増えています。1事業者あたりの接続検討申込件数の上限設定は、2026年8月に導入されました。接続検討料（1地点22万円・税込）の引き上げも、論点に挙がっています（同資料の時点で金額は決まっていません）。"
- },
- "column-grid.html": {
-  "label": "2026年11月時点の追記",
-  "sources": [
-   {
-    "date": "2026-10-06",
-    "name": "資源エネルギー庁「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（次世代系統WG 資料2）p.3・p.9",
-    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
-   }
-  ],
-  "text": "資源エネルギー庁は、2026年10月6日の審議会資料で、2026年6月末時点の値を示しました。系統用蓄電池（高圧以上）で、接続検討受付済みが約21,100万kW、契約申込み受付済みが約4,100万kW、連系済みが128万kWです。本文の2025年6月末の約14,300万kWから、接続検討はさらに増えています。1事業者あたりの接続検討申込件数の上限設定は2026年8月に導入されました。同じ資料は、接続検討料（現行は1地点22万円・税込）の引き上げを論点として整理し、議論を深める案を示しています。金額は決まっていません。"
- },
  "column-om.html": {
   "label": "2026年11月時点の追記",
   "sources": [
@@ -351,49 +308,6 @@
   ],
   "text": "This follows the draft revision of the \"Grid Interconnection Technical Requirements Guideline for Ensuring Power Quality\" that went to public comment on October 6, 2026 (comments closed November 6). On November 27, 2026, Kansai Transmission and Distribution and Chubu Electric Power Grid applied to the Minister of Economy, Trade and Industry for approval of changes to their wheeling service terms. Kansai's announcement says it has written into the supply conditions a requirement to use devices certified at JC-STAR ★1 or above for covered equipment with IP communication functions. The changes are planned to take effect on April 1, 2027, and the government review is still ahead. As far as we could find on December 17, applications by the other grid operators and the final text of the revised guideline had not yet been published."
  },
- "en/column-equipment.html": {
-  "label": "Update as of November 2026",
-  "sources": [
-   {
-    "date": "2026-03-31",
-    "name": "OCCTO 第21回グリッドコード検討会 資料4（資源エネルギー庁）「分散型電源のサイバーセキュリティ対策の要件化について」p.9 注1",
-    "url": "https://www.occto.or.jp/assets/iinkai/gridcode/21/gridcode_21_04.pdf"
-   },
-   {
-    "date": "2026-08-21",
-    "name": "OCCTO 第22回グリッドコード検討会 資料3「第22回検討会の位置づけと資料内容」p.10「第21回検討会での議論の整理」",
-    "url": "https://www.occto.or.jp/assets/iinkai/gridcode/22/gridcode_22_03.pdf"
-   },
-   {
-    "date": "最終更新日 2026-11-18",
-    "name": "IPA「JC-STAR適合ラベル取得製品リスト」",
-    "url": "https://www.ipa.go.jp/security/jc-star/list/jc-star-product-list/index.html"
-   }
-  ],
-  "text": "This follows the passages saying that formal amendments had not been finalized as of April 2026 and listing ★1 products as of October 2025. In the revision proposal at the 21st Grid Code Study Group (31 March 2026), the trigger is the \"contract application in grid access\": the requirement applies to solar and storage facilities connected at extra-high and high voltage that apply in or after April 2027, and to low-voltage connections that apply in or after October 2027. The material for the 22nd meeting (21 August 2026) records, as a summary of the 21st meeting's discussion, that the requirement will proceed as proposed and that work will move on to revising the rules. IPA's list of products with the conformity label, updated 18 November 2026, carries 396 registrations (by registration number), all ★1."
- },
- "en/column-grid-rules.html": {
-  "label": "Update as of November 2026",
-  "sources": [
-   {
-    "date": "2026-10-06",
-    "name": "Agency for Natural Resources and Energy (ANRE), \"Measures for the prompt grid connection of generation facilities including grid-scale batteries\" (13th Next-Generation Power Grid Working Group, Document 2), pp. 3 and 9 (Japanese PDF)",
-    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
-   }
-  ],
-  "text": "An ANRE document dated October 6, 2026 (13th Next-Generation Power Grid Working Group, Document 2) reports that, as of end of June 2026, grid-connected grid-scale batteries totaled 1.28GW, connection studies received about 211GW, and contract applications received about 41GW (high voltage and above). Contract applications have kept growing from the ~24GW at end of September 2025 cited above. A per-operator cap on the number of connection study applications was introduced in August 2026, and raising the connection study fee (¥220,000 per site, tax incl.) is under discussion; the new amount had not been set as of that document."
- },
- "en/column-grid.html": {
-  "label": "Update as of November 2026",
-  "sources": [
-   {
-    "date": "2026-10-06",
-    "name": "Agency for Natural Resources and Energy (METI), \"Measures for faster grid connection of grid-scale batteries and other generation facilities\" (Next-Generation Grid WG, Document 2), pp.3 and 9",
-    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
-   }
-  ],
-  "text": "A paper from the Agency for Natural Resources and Energy dated October 6, 2026 reports that, as of end of June 2026, grid-scale batteries (high voltage and above) had about 211GW of connection studies accepted, about 41GW of contract applications accepted, and 1.28GW already connected. Connection studies have kept rising from the approx. 143GW at end of June 2025 cited above. A cap on the number of connection study applications per developer was introduced in August 2026. The same paper lays out raising the connection study fee, currently ¥220,000 per site including tax, as a topic for further discussion; no new amount has been set."
- },
  "en/column-om.html": {
   "label": "Update as of November 2026",
   "sources": [
@@ -568,49 +482,6 @@
    }
   ],
   "text": "以下是 2026 年 10 月 6 日公开征求意见的《电力品质确保相关并网技术要件指南》（日文原名「電力品質確保に係る系統連系技術要件ガイドライン」）修订案（意见征集于 11 月 6 日截止）的后续。2026 年 11 月 27 日，关西电力送配电与中部电力电网向经济产业大臣申请认可变更输配电服务条款（託送供給等約款）。据关西电力送配电的发布，其已将「对象设备中具有 IP 通信功能的设备，须使用取得 JC-STAR★1 以上认证的产品」写入条款的供应条件。预定自 2027 年 4 月 1 日起实施，国家审查尚待进行。截至本公司 12 月 17 日查找的范围，尚未见到其他输配电公司的申请及修订后指南的正文。"
- },
- "zh-column-equipment.html": {
-  "label": "2026年11月补充",
-  "sources": [
-   {
-    "date": "2026-03-31",
-    "name": "OCCTO 第21回グリッドコード検討会 資料4（資源エネルギー庁）「分散型電源のサイバーセキュリティ対策の要件化について」p.9 注1",
-    "url": "https://www.occto.or.jp/assets/iinkai/gridcode/21/gridcode_21_04.pdf"
-   },
-   {
-    "date": "2026-08-21",
-    "name": "OCCTO 第22回グリッドコード検討会 資料3「第22回検討会の位置づけと資料内容」p.10「第21回検討会での議論の整理」",
-    "url": "https://www.occto.or.jp/assets/iinkai/gridcode/22/gridcode_22_03.pdf"
-   },
-   {
-    "date": "最終更新日 2026-11-18",
-    "name": "IPA「JC-STAR適合ラベル取得製品リスト」",
-    "url": "https://www.ipa.go.jp/security/jc-star/list/jc-star-product-list/index.html"
-   }
-  ],
-  "text": "正文写到“截至2026年4月，正式规程修订尚未完成”，并列出截至2025年10月的★1产品。此后，2026年3月31日第21次电网规范研讨会的修订案，以“电网接入中的合同申请”为起点：接入特别高压、高压的光伏发电设备与储能设备，适用于2027年4月以后提出合同申请的项目；接入低压的，适用于2027年10月以后提出合同申请的项目。2026年8月21日第22次研讨会的资料（对第21次研讨会议论的整理）记载：按提案推进要求化，今后着手修订相关规定。IPA的符合标识取得产品列表（2026年11月18日更新）载有396件登记（按登记编号计），全部为★1。"
- },
- "zh-column-grid-rules.html": {
-  "label": "2026年11月时点的补记",
-  "sources": [
-   {
-    "date": "2026-10-06",
-    "name": "日本资源能源厅《关于系统用蓄电池等发电设备迅速并网的应对》（第13次次世代电力系统工作小组 资料2）p.3、p.9（日文PDF）",
-    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
-   }
-  ],
-  "text": "据日本资源能源厅2026年10月6日的资料（第13次次世代电力系统工作小组 资料2），截至2026年6月底，已并网的电网级储能为128万kW，已受理的接入系统研究约21,100万kW，已受理的合同申请约4,100万kW（高压以上的统计）。合同申请较本文所引2025年9月底的约2,400万kW进一步增加。每家企业的接入系统研究申请件数上限已于2026年8月导入，接入系统研究费（每地点22万日元、含税）的上调也已列为论点（该资料时点金额未定）。"
- },
- "zh-column-grid.html": {
-  "label": "2026年11月补记",
-  "sources": [
-   {
-    "date": "2026-10-06",
-    "name": "资源能源厅《关于加快电网级储能等发电设备并网的对策》（次世代系统WG 资料2）第3页·第9页",
-    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
-   }
-  ],
-  "text": "据资源能源厅2026年10月6日的审议会资料，截至2026年6月末，电网级储能（高压以上）已受理的接入系统研究约21,100万kW、已受理的合同申请约4,100万kW、已并网128万kW。接入系统研究比正文所引2025年6月末的约14,300万kW又有增加。每家企业接入系统研究申请件数的上限已于2026年8月导入。同一份资料还把上调接入系统研究费（现为每个地点22万日元・含税）列为待讨论的议题，金额尚未确定。"
  },
  "zh-column-om.html": {
   "label": "截至2026年11月的补记",

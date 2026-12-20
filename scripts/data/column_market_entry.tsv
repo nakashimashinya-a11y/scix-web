@@ -52,15 +52,16 @@ column	dest	top	end
 /column-day-ahead	/catalog/type/completed	前日取引で動かすのは、完成して市場に出ている蓄電所です。	前日取引の変わり方が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-development	/catalog/type/rights	用地探しから始めずに、接続検討の回答が出た権利を買う道もあります。	開発の順番が分かったら、途中の段から始められる権利渡しの案件を見ておけます。
 /column-eprx	/catalog/type/completed	EPRXの市場に参加するのは、完成して動き出した蓄電所です。	参加までの流れが分かったら、完成して引き渡される蓄電所を見ておけます。
-/column-equipment	/catalog/type/rights	この記事のメーカー変更は、権利を買った後に機器を選び直すときの手続きです。	機器を選び直せると分かったら、権利渡しの売り案件を見ておけます。
+/column-equipment	/catalog/type/rights	この記事の要否確認は、権利を買った後に蓄電池やPCSを替えるときの手続きです。	機器を替える手続きが分かったら、権利渡しの売り案件を見ておけます。
 /column-financing	/catalog/voltage/high-voltage	この記事の高圧2MW/8MWhと同じ高圧の蓄電所も、売りに出ています。	資金の付け方が分かったら、高圧の売り案件を見ておけます。
 /column-financing-review	/catalog/voltage/high-voltage	銀行の見る所が分かったら、高圧の売り案件を見ておけます。	銀行の見る所が分かったら、高圧の売り案件を見ておけます。
 /column-financing-cases	/catalog/voltage/high-voltage	借りた例が分かったら、高圧の売り案件を見ておけます。	借りた例が分かったら、高圧の売り案件を見ておけます。
 /column-financing-collateral	/catalog/voltage/high-voltage	担保の取り方が分かったら、高圧の売り案件を見ておけます。	担保の取り方が分かったら、高圧の売り案件を見ておけます。
 /column-foreign-investor	/catalog/voltage/extra-high-voltage	関門を先に知っておけば、特別高圧の売り案件をそのまま比べられます。	越える関門が分かったら、特別高圧の売り案件を見ておけます。
 /column-four-labels	/catalog/voltage/high-voltage	規制・税・立地の4つの目は、高圧の売り案件を見るときにもそのまま使えます。	4つのラベルが分かったら、高圧の売り案件を見ておけます。
-/column-grid	/catalog/type/rights	工事費負担金の額は、接続検討の回答が出た権利なら書類で分かります。	費用の差が分かったら、回答が出た権利渡しの案件を見ておけます。
-/column-grid-rules	/catalog/type/rights	新しいルールの下でも、接続検討の回答が出た権利は売りに出ています。	申込みのルールが分かったら、回答が出た権利渡しの案件を見ておけます。
+/column-grid	/catalog/type/rights	工事費負担金の額は、接続検討の回答が出た権利なら書類で分かります。	負担金が立地で変わると分かったら、回答が出た権利渡しの案件を見ておけます。
+/column-grid-charging	/catalog/type/rights	充電を止める約束は、権利の案件の回答書で、つなぐ条件として確かめる点です。	充電を止める約束が分かったら、回答が出た権利渡しの案件を見ておけます。
+/column-grid-rules	/catalog/type/rights	新しい決まりの下でも、接続検討の回答が出た権利は売りに出ています。	申し込みの決まりが分かったら、回答が出た権利渡しの案件を見ておけます。
 /column-hazard-eal	/	災害リスクの測り方は、売り案件の場所を見るときにも使えます。	測り方が分かったら、売り案件の場所を一覧で見られます。
 /column-investment-tax	/	この税制を使うかどうかは、どの蓄電所を買うかと一緒に決まります。	入口の4問を確かめたら、売り案件を一覧で見られます。
 /column-investment-tax-law	/	条文の線引きは、どの蓄電所を買うかを決めるときに効いてきます。	条文の線が分かったら、売り案件を一覧で見られます。
@@ -90,7 +91,7 @@ column	dest	top	end
 /column-noise-local	/	説明する範囲は、売り案件のある市によっても変わります。	市ごとの説明の範囲が分かったら、売り案件の場所を一覧で見られます。
 /column-noise-measure	/	測る場所が、売り案件の場所を見るときの手がかりになります。	だれがどこで測るかが分かったら、売り案件の場所を一覧で見られます。
 /column-noise-schedule	/	着工までの日数は、売り案件のある市によって変わります。	市ごとの日数が分かったら、売り案件の場所を一覧で見られます。
-/column-nonfirm	/	出力制御のリスクは、売り案件の場所と系統を見るときに確かめる点です。	収益への効き方が分かったら、売り案件を一覧で見られます。
+/column-nonfirm	/	混んだ時に放電を止められる約束は、売り案件の場所と系統を見るときに確かめる点です。	止める順番が分かったら、売り案件を一覧で見られます。
 /column-om	/catalog/type/completed	O&Mの取り決めが要るのは、完成して動き出した蓄電所です。	直す人の決め方が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-options	/needs	回答書を手放すと決めたときは、買主が何を探しているかを先に見られます。	選択肢が分かったら、いま買主が探している案件の条件を見ておけます。
 /column-price-cap	/	上限が下がった影響は管区で違うので、売り案件も管区で絞って見られます。	管区ごとの影響を読んだら、気になる管区の売り案件を一覧で絞って見られます。
@@ -122,7 +123,7 @@ column	dest	top	end
 /column-study-reply	/catalog/type/rights	回答書の6か所は、売りに出ている権利の案件を見るときにも同じ順で読めます。	読み方が分かったら、回答が出た権利渡しの案件を見ておけます。
 /column-study-reply-2	/catalog/type/rights	この記事の読み方は、売りに出ている権利の案件の回答書にも当てはまります。	6か所の読み方が分かったら、権利渡しの売り案件を見ておけます（資料は無料の登録のあと）。
 /column-study-reply-3	/catalog/type/rights	承諾で確定するものは、権利の案件を買うときに確かめる点です。	3つの時計が分かったら、権利渡しの売り案件を見ておけます。
-/column-study-reply-4	/catalog/type/rights	つながる量が限られる中で、回答が出た権利も売りに出ています。	管区ごとの水準を読んだら、権利渡しの売り案件を見ておけます。
+/column-study-reply-4	/catalog/type/rights	つながる量が限られる中で、回答が出た権利も売りに出ています。	申し込みの量が分かったら、回答が出た権利渡しの案件を見ておけます。
 /column-subsidies	/	補助の対象になる費用は、どの蓄電所かで変わります。	補助率と上限が分かったら、売り案件を一覧で見られます。
 /column-tax	/	即時償却を使えるかは、どの蓄電所を買うかでも変わります。	使うための条件が分かったら、売り案件を一覧で見られます。
 /column-tax-application	/	申し込みの準備は、どの蓄電所を建てるかで変わります。	申し込む前にそろえる物が分かったら、売り案件を一覧で見ておけます。

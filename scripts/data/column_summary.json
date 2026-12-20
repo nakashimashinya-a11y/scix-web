@@ -124,30 +124,10 @@
   "電力会社の線とつなぐ条件も、安全も、工期も、この半分で決まります。待機中の損失、点検で止める時間、入れ替えの手間もここで決まり、20年の収益が動きます。",
   "7本で、役目・しくみ・置き方・法律・手配・これからを書きます。どの本も、施工会社にそのまま聞ける問いで終わります。"
  ],
- "column-equipment.html": [
-  "接続検討回答書に書かれた蓄電池やPCSは検討の前提条件で、指定ではありません。権利を取得した後、別のメーカーの蓄電池やPCSを採用することは制度上可能です。",
-  "メーカー変更では、通常は接続検討の要否確認を使います。検討料はかからず、回答は原則1か月で、答えは「再検討不要」か「再検討が必要」です。",
-  "出力・連系電圧・接続点が変わらなければ再検討不要になりやすく、変更先のPCSはJC-STAR★1の取得も確認します。"
- ],
- "column-grid-rules.html": [
-  "系統用蓄電池の接続検討の申込みは2024年度に9,544件と、前年度の約6倍に増えました。「空押さえ」を防ぐ規制は、2026年から強まっています。",
-  "2026年1月5日以降の接続検討の申込みから、事業用地の調査結果の提出が必要です。非FIT/非FIPの系統用蓄電池などは、連系承諾から2ヶ月以内に使用権原を示せなければ、連系の予約が取り消されます。",
-  "2026年4月以降の契約申込みでは、保証金が工事費負担金の概算額の5%から10%に上がります（系統用蓄電池が対象）。回答を取得済みで負担金も確定した案件は、希少性が一層高まると見られます。"
- ],
- "column-grid.html": [
-  "系統用蓄電池の系統連系費用のうち、工事費負担金は初期コストの2〜14%（GrowShip社分析）ですが、立地で桁が変わります。",
-  "差を生むのは、系統までの距離、充電と放電の双方向に要る空き容量、接続検討の「空押さえ」（2024年末で95GW）の3つです。",
-  "接続検討は1件約20万円です。回答書には連系の可否と工事費負担金が書かれ、有効期限は1年です。事業判断の材料そのものになります。"
- ],
  "column-hazard-eal.html": [
   "ハザードマップは、水防法に基づく避難のための地図です。描かれているのは年超過確率1/1000以下の最悪像で、頻度の情報が消えています。そのため、20年の事業の可否は測れません。",
   "国が整備済みの多段階浸水想定図を、治水経済調査マニュアルと組み合わせます。すると、立地ハザードを期待損失（EAL）＝金額に翻訳できます。EALは、用地の減額交渉・対策工費・保険料・自家保有残余を、同じ通貨で比べる共通分母になります。",
   "線を引くのは、色の有無ではなく、EALの水準です。家屋倒壊等氾濫想定区域などのveto級は、定量化しても救えません。撤退です。"
- ],
- "column-nonfirm.html": [
-  "ノンファーム型接続（ノンファーム接続）とは、新規の系統接続を認める制度です。系統混雑時には、無補償で出力制御されることが前提です。",
-  "2023年4月以降は、10kW未満の低圧を除く原則すべての新規接続に適用されています。蓄電池では、出力制御が「放電側」だけでなく「充電側」にも及びます。",
-  "ノンファーム電源の容量市場・需給調整市場への参加は、「当面の間」認められている暫定措置です。需給調整市場は、2029年度以降の取扱いが決まっていません。"
  ],
  "column-om.html": [
   "法は、直流側も主任技術者の保安監督の対象にしています。ただ、直流側の是正と通信の復旧を誰がやるかは、契約で決めないと空白になります。",
@@ -158,26 +138,6 @@
   "需給調整市場の一次調整力・二次調整力①・複合商品の上限価格が変わりました。2026年9月1日の実需給分から、15円→10.00円/ΔkW・30分です。",
   "当社の静的推計では、対象3商品（一次調整力〔オフライン枠の分を含む〕・二次調整力①・複合商品）のΔkW代金が減ります。中央で▲7.2%・年約230億円です（幅1.5〜17%）。複合・一次調整力（全体）・二次①の平均価格は、もともと10円を下回っていました。",
   "いちばん深く効くのは、蓄電池が99%を占める一次オフライン（中央推計▲22%、東北は▲32%）です。その8月の全国平均は9.80円と、適用前に10円を割っていました。"
- ],
- "column-study-reply-2.html": [
-  "申込内容では放電kWだけでなく充電kWも見て、売主の資料や見積の値と突き合わせます。",
-  "負担金は、総額より内訳の行を見ます。変電設備・地中線・上位系統工事に金額があれば、高額で年単位の工事です。",
-  "所要工期は回答日ではなく入金の日から数えるので、連系予定日は自分で組み直します。"
- ],
- "column-study-reply-3.html": [
-  "連系承諾は契約の成立を知らせる2通目の紙で、この時点で連系予約（系統の席）が確定します。",
-  "承諾の日から時計が動き、1か月以内の工事費負担金契約や期日までの入金を守らなければ連系予約が取り消されます。",
-  "負担金の額は承諾と精算の2回動くので、承諾の額を最終額として買値や事業計画に置きません。"
- ],
- "column-study-reply-4.html": [
-  "接続検討を受け付けた容量に対し、連系済みは0.6%（2026年6月末）で、回答書は入口の紙にすぎません。",
-  "当社の束では、回答は原則3か月の期限のほぼ満了で来て、申込みから回答書を手にするまで5か月前後かかります。",
-  "当社が読んだ回答書では、負担金と工期は連系点（送電線か配電線か）と充電側の対策の有無で桁が決まり、管区と回答の時期でも水準が動きます。"
- ],
- "column-study-reply.html": [
-  "最初に見るのは負担金の総額でも工期でもなく、申込内容・連系可否・工事の概要・負担金の内訳・工期の起算点・注意事項説明書の6か所です。",
-  "接続検討回答書は連系の約束ではなく入口の紙で、系統の席は契約申込みの受付で順番が付き、連系承諾で確定します。",
-  "工期は回答日でなく工事費負担金の入金日から数え、回答日の翌日から1年を過ぎると契約申込みを受け付けてもらえません。"
  ],
  "en/column-aggregator-fee.html": [
   "Aggregator fees for grid-scale batteries in Japan are almost never disclosed; RE100 Power is the only company that publishes its fee rate.",
@@ -304,30 +264,10 @@
   "The conditions for connecting to the grid company's lines, safety and the construction schedule are all decided in this half. Standby losses, the time the plant is stopped for inspections and the work of replacing equipment are decided here too, and they move 20 years of earnings.",
   "Across seven parts, we cover roles, how things work, placement, laws, procurement and what comes next. Every part ends with questions you can put to your contractor as they are."
  ],
- "en/column-equipment.html": [
-  "The battery and PCS named in a connection study response are preconditions of the study, not a specification: in most cases you can adopt another manufacturer's equipment after acquiring the rights.",
-  "A manufacturer change typically goes through the connection study necessity confirmation, which carries no study fee, takes about one month and comes back as \"no re-study required\" or \"re-study is required.\"",
-  "If output, interconnection voltage and connection point stay the same, a re-study tends not to be required; also check that the replacement PCS holds the JC-STAR ★1 label."
- ],
- "en/column-grid-rules.html": [
-  "Grid-scale battery connection study applications reached 9,544 in FY2024, about 6x the previous year's 1,599, and rules against speculative reservations tightened in 2026.",
-  "For connection study applications from January 5, 2026 onward, land survey results are required. For non-FIT/non-FIP grid-scale storage and similar facilities, documents proving land usage rights are due within two months of connection consent, or the connection reservation is cancelled.",
-  "For contract applications from April 2026, the deposit rises from 5% to 10% of the estimated construction cost contribution (grid-scale batteries only). Projects that already hold their responses are expected to become scarcer."
- ],
- "en/column-grid.html": [
-  "Of a grid-scale battery's grid connection costs, only the construction cost contribution, at 2-14% of CAPEX in GrowShip's analysis, varies by orders of magnitude with location.",
-  "Three factors drive the gap: distance to the grid, the bidirectional capacity a battery needs for charging and discharging, and speculative reservation of connection studies (95GW by end of 2024).",
-  "A connection study costs about ¥200,000 per case; its response states connection feasibility and the cost contribution, and stays valid for one year."
- ],
  "en/column-hazard-eal.html": [
   "A hazard map is a life-safety (evacuation) map under the Flood Control Act that draws the worst case at an annual exceedance probability of 1/1000 or less, so with the frequency information erased it cannot measure a 20-year business.",
   "Combining the government's multi-stage inundation maps with the Flood Control Economic Survey Manual translates a location hazard into Expected Annual Loss (EAL) in money, a common denominator that compares land-price reduction, countermeasure cost, premium and self-retained residual in the same currency.",
   "The line should be drawn not at the presence of color but at the level of the EAL, and veto-class sites such as building-collapse inundation zones cannot be saved even by quantifying them."
- ],
- "en/column-nonfirm.html": [
-  "Non-firm connection is a system that allows new grid connections on the premise of uncompensated output curtailment during grid congestion.",
-  "Since April 2023 it has applied in principle to all new connections except low-voltage ones under 10kW. For batteries, output curtailment extends not only to the discharge side but also to the charging side.",
-  "Participation by non-firm power sources in the capacity and balancing markets is a provisional measure permitted \"for the time being,\" and balancing market treatment from FY2029 onward is undecided."
  ],
  "en/column-om.html": [
   "Japan's law brings the DC side of a storage facility under the licensed chief engineer's safety supervision, but who actually repairs the DC side and restores communications is a gap unless a contract assigns it.",
@@ -464,30 +404,10 @@
   "与电网公司线路连接的条件、安全、工期，都由这一半决定。待机时的损耗、检查时停机的时间、更换的工作量，也由这里决定，并左右20年的收益。",
   "本系列用7篇，依次写作用・构造・安放方式・法律・采购・未来。每一篇都以可以直接拿去问施工单位的问题收尾。"
  ],
- "zh-column-equipment.html": [
-  "接入系统研究答复书所载的储能电池和PCS是研究时的前提条件，而非指定；多数情形下，取得权利后可以改用其他厂商的设备。",
-  "更换厂商通常走“接入系统研究必要性确认”：不收研究费，回复原则1个月，结果为“无需重新研究”或“需要重新研究”。",
-  "出力、并网电压、接入点都不变，则易判定为无需重新研究；拟变更的PCS还要确认是否已取得JC-STAR★1。"
- ],
- "zh-column-grid-rules.html": [
-  "日本电网级储能的接入系统研究申请，2024年度达9,544件，约为2023年度1,599件的6倍；排除“空占”的规则自2026年起收紧。",
-  "2026年1月5日以后的接入系统研究申请，须提交事业用地的调查结果；非FIT／非FIP的电网级储能等，并网承诺后2个月内不能证明土地使用权，并网预约即被取消。",
-  "2026年4月以后的合同申请，保证金由并网工程费分摊概算额的5%提高至10%（限电网级储能）；已取得回复的案件，其稀缺性预计进一步提高。"
- ],
- "zh-column-grid.html": [
-  "电网级储能的并网费用中，并网工程费分摊占初期成本的2〜14%（GrowShip公司分析），唯独它会因选址而改变数量级。",
-  "造成差距的是三个因素：至电网的距离、充放电双向所需的可用容量，以及接入系统研究的“空占”（2024年末达95GW）。",
-  "接入系统研究每件约20万日元，答复书载明并网可否与并网工程费分摊，有效期为1年。"
- ],
  "zh-column-hazard-eal.html": [
   "灾害风险图是依据《水防法》为保护生命（避难疏散）而绘制的地图，描绘的是年超越概率1/1000以下的最坏图景，抹去了频率信息，衡量不了一项长达20年的业务。",
   "将国家已建立的多级淹没预测图与《治水经济调查手册》结合，选址灾害风险就能翻译为年期望损失（EAL）＝金额；EAL是把用地的减价谈判、对策工费、保费、自留残余放在同一货币下比较的公分母。",
   "该划线的地方不是有没有颜色，而是EAL的水平；房屋倒塌等泛滥预想区域等veto级，即便量化也救不了，应当撤退。"
- ],
- "zh-column-nonfirm.html": [
-  "非确定性并网（non-firm）是以电网拥堵时被无补偿出力控制为前提、准许新建电源接入的制度。",
-  "2023年4月以后，除不足10kW的低压外，原则上所有新建接入均适用。对储能而言，出力控制不仅及于\"放电侧\"，也及于\"充电侧\"。",
-  "非确定性电源参与容量市场、辅助服务市场，现阶段是\"当前一段时期\"准许的暂定措施；辅助服务市场2029年度以后的处理未决定。"
  ],
  "zh-column-om.html": [
   "法律已把直流侧纳入电气主任技术者的安全监督对象，但直流侧的修复与通信的恢复由谁来做，若不在合同中约定就是空白。",

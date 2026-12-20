@@ -17,17 +17,17 @@ A starting point for anyone looking at Japan's grid-scale battery storage (BESS)
 ## @tldr
 
 - A grid-scale battery in Japan earns from three markets — the balancing market (EPRX), wholesale power (JEPX) and the capacity market (OCCTO) — on merchant revenue, not a feed-in tariff.
-- Grid access is the bottleneck. As of the end of June 2026, 1.28 GW of grid-scale batteries were connected, against about 211 GW of connection studies and about 41 GW of contract applications received (ANRE).
+- Grid access is the bottleneck. As of the end of September 2026, 1.69 GW of grid-scale batteries were connected, against about 222 GW of connection studies and about 43.5 GW of contract applications received (ANRE).
 - On Chikudensho Market, projects that already hold a connection study response are sold as a completed-build handover or as a transfer of rights; the ones we list can be viewed without registration.
 
 ## The market in 30 seconds
 
 - **Three revenue sources.** The balancing market (EPRX) buys the capacity to correct surpluses and shortfalls; wholesale power (JEPX) pays the spread between cheap and expensive hours; the capacity market (OCCTO) pays for being available in a future year. Our monthly Market Notes are laid out in this order.
-- **Grid access decides the project.** The transmission and distribution company's connection study response sets the connection point, construction period and cost contribution. Connected capacity is small against the queue: 1.28 GW connected, about 211 GW of connection studies and about 41 GW of contract applications at the end of June 2026.
+- **Grid access decides the project.** The transmission and distribution company's connection study response sets the connection point, construction period and cost contribution. Connected capacity is small against the queue: 1.69 GW connected, about 222 GW of connection studies and about 43.5 GW of contract applications at the end of September 2026.
 - **What is for sale.** The projects that change hands are mostly ones with a connection study response, sold either as development rights the buyer builds out or as a completed-build handover.
 - **How many projects are for sale right now.** The number we list is recounted every morning, by grid area, prefecture, voltage and expected connection, on [Market data](/en/market-data). It is our own listing, not a statistic for the whole Japanese market.
 
-Sources: Agency for Natural Resources and Energy (ANRE), "Measures for the prompt grid connection of generation facilities including grid-scale batteries", 13th Next-Generation Power Grid Working Group, Document 2 (October 6, 2026), p.3 — [PDF, Japanese](https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf)
+Sources: Agency for Natural Resources and Energy (ANRE), "Responding to grid-related issues for grid-scale batteries", 14th Next-Generation Power Grid Working Group, Document 2 (November 20, 2026), pp.2–5 — [PDF, Japanese](https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf)
 
 more: The basics in one place: [](/en/primer) · [](/en/glossary)
 
@@ -83,7 +83,7 @@ more: Read more: [](/en/column-development) · [](/en/column-grid-rules)
 
 ### Cost and curtailment
 
-Of the grid connection costs, the construction cost contribution is the item that varies by orders of magnitude with location. Our column names three drivers: distance to the grid, the two-way capacity a battery needs for charging and discharging, and speculative reservation of connection studies. Since April 2023, new connections other than low-voltage ones under 10 kW are non-firm in principle, so output — and for a battery, charging too — can be curtailed when the grid is congested.
+Of the grid connection costs, the construction cost contribution is the item that varies by an order of magnitude with location. Our column names three drivers: distance to the grid, room on the line in the charging direction, and reinforcement of the larger lines and substations upstream. In the national survey, the median contribution at high voltage is ¥17,000 per kW, about ¥34 million for 2 MW. Since April 2023, new connections are non-firm in principle, so discharging can be curtailed when the grid is congested; where the charging side is short of room, a plant can also connect early by agreeing to stop charging.
 
 more: Read more: [](/en/column-grid) · [](/en/column-nonfirm)
 
@@ -130,7 +130,7 @@ No. A grid-scale battery earns from the balancing market, wholesale power and th
 more: Read more: [](/en/column-revenue)
 
 ### How large is the market?
-ANRE's figures for the end of June 2026: 1.28 GW of grid-scale batteries connected, about 211 GW of connection studies and about 41 GW of contract applications received. Not every connection study leads to a grid connection (ANRE). Projects that already hold a connection study response are for sale on Chikudensho Market.
+ANRE's figures for the end of September 2026: 1.69 GW of grid-scale batteries connected, about 222 GW of connection studies and about 43.5 GW of contract applications received. Not every connection study leads to a grid connection (ANRE). Projects that already hold a connection study response are for sale on Chikudensho Market.
 more: Read more: [](/en/column-grid-rules)
 
 ### Can a foreign company buy a project in Japan?
