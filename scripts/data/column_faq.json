@@ -1,196 +1,332 @@
 {
- "column-aggregator-fee.html": [
+ "column-balancing-stats-abroad.html": [
   {
-   "a": "系統用蓄電池の充放電を最適化し、需給調整市場（EPRX）や卸電力市場（JEPX）で取引する事業者です。需給調整市場ではアグリゲーターが取引主体になり、手数料・インバランスペナルティ・EPRX取引手数料を控除してからオーナーへ送金します。需給調整市場で入札するには、EPRX の取引会員になる必要があります。他社の電源を束ねて卸すアグリゲーターは、これとは別に、電気事業法に基づく「特定卸供給事業」の届出をします（許可や登録ではありません）。",
-   "q": "アグリゲーターとは何ですか？ 系統用蓄電池では何をしますか？"
+   "a": "いいえ。海外の研究で言われている11の経験則を、日本の公表データ（2024年4月〜2026年11月27日）で確かめました。そのまま当てはまった物は、ありませんでした。見通しの考え方は、日本の市場の決まりと、国内の公表データから作りました。値は、その管区のいまの値段の水準と、暦から計算します。幅は、過去に同じ方法で試した時、10回のうち約8回、実際の値が入った範囲です。幅が当たらなかった物と、幅が広すぎる物は、出していません。",
+   "q": "市場レポートの見通しは、海外の研究の式で作っているのですか？"
   },
   {
-   "a": "グロスは、充電コストやペナルティを差し引く前の、市場で得た収入の総額です。ネット（市場利益）は、総売上から充電コスト・託送料・インバランスペナルティ等を差し引いた後の利益です。同じ「5%」でも、計算ベースが違えば手数料の実額は倍近く変わります。「売上の5%」と言われたら、その売上に容量市場収入が含まれるか、充電コストは控除前か控除後かを確かめます。",
-   "q": "アグリゲーター手数料の「グロス」と「ネット」は、何が違いますか？"
+   "a": "台湾の速い待機（調頻備轉）は、民間の申し込みが買う量 500MW を超えた2024年1〜2月に、値段が0になりました。0は、2026年11月27日まで1,037日続いています。英国の速い待機（DC-L）は、2022年10月から2023年5月の7か月で、11.3 → 1.37ポンド/MW・時に下がりました。燃料の値段が下がった時期と重なります。ドイツのいちばん速い待機（FCR）は、2023〜2025年の年平均が 13〜16ユーロ/MW・時と、2017年並みに戻っています（報告の図から読んだ、およその値）。日本で同じことが起きるとは言えません。",
+   "q": "海外では、蓄電池が増えた後、待機の値段はどうなりましたか？"
   },
   {
-   "a": "手数料の計算ベース（市場利益か総売上か）とその定義を契約書に書いてもらい、手数料が需給調整市場の収入だけにかかるのか、JEPXの裁定益や容量市場の収入にもかかるのかを確かめます。アグリゲーター側のシステム障害・指令ミスによるインバランスペナルティを誰が負うか、契約期間と解約条件（ロックインの年数）も確かめます。あわせて、過去12ヶ月の運用実績（MW単位の収益額・約定率・稼働率）を開示できるかを確かめます。",
-   "q": "アグリゲーター委託契約（運用委託契約）の前に、何を確かめればよいですか？"
+   "a": "当社の読み（推定）では、前提が3つ違うためです。日本は、買われた申し込みに、それぞれ売り手が付けた値段を払います。大手の火力発電所と揚水発電所の申し込みには、「電気を売っていれば得られたもうけ＋0.33円＋手数料」という値段の目安があります。買い手の送配電会社は、市場の外でも待機を確保できます。当たらなかった経験則は3つです。そのうち、ドイツの「残りの需要で値段を説明する」経験則は、日本では、残りの需要だけで 0.4〜7% しか説明できませんでした。値段の上限が同じ期間の中だけで比べると、上限が15円だった期間には、4つの経験則で、値段が動く向きが海外と同じでした。けれども、値段の動きの大きさは合いませんでした。",
+   "q": "海外の経験則が、日本で当たらなかったのは、なぜですか？"
   }
  ],
- "column-balancing-saturation-volume.html": [
+ "column-balancing-stats-areas.html": [
   {
-   "a": "一次調整力の必要量は、日々の需要のぶれに備える平常時分と、管区でいちばん大きな発電所が1台止まったときに備える異常時分の足し算です（二次①も同じ考え方）。その必要量から、揚水発電の随意契約や容量市場の落札電源との余力活用契約など市場の外で確保する分を差し引いたものが、市場の募集量です。2026年度を2025年度で割ると、一次調整力（オフライン枠の分を含む全体）は必要量0.55に対し募集量0.71で、「必要量」と「募集量」は別の数字です。",
-   "q": "需給調整市場の募集量とは？必要量との違いは？"
+   "q": "需給調整市場の値段は、なぜ管区（エリア）で違うのですか？",
+   "a": "理由は、3つあります。1つ目は、送配電会社が買う量です。管区で使う電気の量、太陽光と風力の量、送配電会社が契約で確保している揚水発電所で決まります。2つ目は、売り手の申し込みです。その管区にある発電所と蓄電池、電気を売る方に回るかどうか、発電機の停止で決まります。3つ目は、どの管区の申し込みまで買えるかです。自分の管区の申し込みしか買えない待機（二次調整力①）があります。管区をつなぐ送電線に空きがあれば、ほかの管区の安い申し込みも買える待機もあります。なお、当社の市場レポートに出る管区の値段は、その管区の売り手の申し込みが買われた値段です。その管区の送配電会社が払った値段では、ありません。"
   },
   {
-   "a": "なっていません。1σは、正規分布で見ると平均より上に振れるぶれの84%を覆う量（3σは99.9%）です。ただ、幅を狭めても、σに関係しない異常時分（いちばん大きな発電所の備え）が残ります。EPRXの公表値から当社が割ると、一次調整力（オフライン枠の分を含む全体）の必要量は0.55、募集量は0.71、複合商品は0.97で、3分の1になった商品×管区は一つもありません。全国の募集量で半分以下になったのは、蓄電池の落札が98〜100%を占めるオフライン枠（一次調整力の内数・0.45）だけです。",
-   "q": "1σ化で募集量は3分の1になった？"
+   "q": "北陸の値段は、なぜ高いのですか？",
+   "a": "2026年11月3日〜30日の例では、北陸の売り手の申し込みが、30分ごとに2件ほどしかありませんでした。その売り手が付けた値段が、そのまま北陸の値段になったためです。待機に出せる発電機がないのでは、ありません。電力広域的運営推進機関の計画では、北陸には、一次調整力に出せる設備が247MWあります。けれども、11月に申し込みとして出たのは、その5%ほどでした。申し込みが少ない理由は、3つとみられます。動いている火力発電所が電気を売る方に回ること、蓄電池がごく少ないこと、揚水発電所と石炭火力発電所の停止が重なっていることです。北陸の送配電会社は、買った量の約8割を、ほかの管区の安い申し込みで買っていました（11月3日〜30日）。なお、2026年3月14日からの全期間で見ると、北陸の一次調整力は、高い順で9つの管区の8番目でした。安い側です。"
   },
   {
-   "a": "一次・二次①・複合商品の上限価格は19.51円から15円/ΔkW・30分（2026年3月14日受渡分から）、9月1日実需給分から10円に下がりました。次の段階として7.21円が示されていますが、時期は未定です（条件付き）。発動条件は「市場における競争状況に改善が見られない場合」で、第110回制度検討作業部会の資料4は、前日取引開始後1か月、2か月、3か月、6か月などの実績で、募集量に対する応札量や応札価格の分布を見て判定するとしています。同じ資料には、十分な競争が確かめられれば募集量を増やす条項もあります。",
-   "q": "需給調整市場の上限価格はいくら？次の7.21円はいつ？"
+   "q": "四国の値段は、なぜ安いのですか？",
+   "a": "四国の一次調整力の申し込みは、1件が約30MWの大きな申し込みが中心です。売り手が付ける値段も、低い値段です。買われた申し込みのうち、いちばん安い値段は、2026年11月は多くの時間で0.29円でした。待機している間に電気を売れなくても、逃すもうけが小さい発電所からの申し込み、とみられます。四国の送配電会社が買う量は、小さな量です。そのため、買われた申し込みの6割ほどは、中国とつなぐ送電線を通って、ほかの管区の送配電会社に買われました（11月3日〜30日）。安くなったのは、2026年6月からです。6月1日に何が変わったのかは、公表されていません。"
   }
  ],
- "column-bess-insurance.html": [
+ "column-balancing-stats-bids.html": [
   {
-   "a": "そのままでは使えません。太陽光で主流の動産総合保険は、出力500kW以上の発電所を対象外と各社の約款で定めていて、系統用蓄電所の本体は基本的に動産総合保険では受けられません。財物保険（企業財産包括）と機械保険に振り替え、BI・PL・サイバー・盗難を加えた6層で組み、蓄電池の実績がある代理店・ブローカーから見積を取ります。",
-   "q": "系統用蓄電池の保険は、太陽光の保険をそのまま使えますか？"
+   "q": "需給調整市場の値段の上限（上限価格）は、いくらですか？",
+   "a": "値段の上限は、これより高い値段は払われない、という決まりです。待機の種類のうち、三次調整力②を除く5つに付いています。一次調整力・二次調整力①・複合商品の上限は、19.51円から、2026年3月14日に15円になりました。2026年9月1日に、10円になりました。二次調整力②・三次調整力①は、7.21円のままです。三次調整力②に、上限はありません。値段は、1kW の設備を30分待機させた時の額です。2026年11月24日の国の報告は、需給調整市場のあり方について「引き続き検討」としています。"
   },
   {
-   "a": "事故の時点で同じ設備を買い直すのに要る金額、つまり再調達価額で決めます。時価だと、電池の値下がりとSOHの劣化が二重に控除される可能性があり、受け取る保険金が新品で復旧する額を大きく下回るおそれがあります。保険金額が再調達価額を下回ると比例てん補で保険金が減るので、全額で付保するのが基本です。電力会社に払う工事費負担金は電力会社の設備になるため、原則として財物保険の対象外で、保険金額の算定から外します。",
-   "q": "蓄電池の火災保険（財物保険）の保険金額は、どう決めますか？"
+   "q": "火力の申し込みの値段は、なぜ卸電力市場の電気の値段が上がっても、2〜3円のままなのですか？",
+   "a": "大手の火力・揚水の発電所の申し込みには、値段の目安があるからです。目安は「電気を売れば得られたはずのもうけ（機会費用）＋0.33円＋手数料」です。もうけは、卸電力市場（電気そのものを売り買いする市場）の電気の値段と、燃料などの原価の差です。電気の値段そのものでは、ありません。燃料が上がれば、電気の値段も原価も、いっしょに上がります。だから、差は大きく変わりません。2026年4月から11月に、電気の値段は、1kWh あたり14.8円から29.2円に上がりました。それでも、いちばん速い待機（一次調整力）で買われた火力の申し込みの値段は、2.15〜3.10円のままでした。"
   },
   {
-   "a": "カバーしたい事故の大きさで決めます。部分損だけなら90〜120日、中程度の損害までなら180日、全損まで想定するなら240〜365日が目安で、90日・180日・365日の3つの見積を取って保険料と補償額を比べるのが実務的です。免責期間は長いほど保険料が下がりますが、その間の逸失収益は自己負担になり、14日がBESSのグローバル標準です。",
-   "q": "BI保険（事業中断保険）の補償日数と免責期間は、どう決めますか？"
+   "q": "蓄電池向けの枠（一次調整力のオフライン枠）の値段は、なぜ西が先に下がったのですか？",
+   "a": "蓄電池向けの枠は、いちばん速い待機（一次調整力）のうち、蓄電池の多くが申し込む枠です。西（中部から九州）では、2026年6月に、一次調整力の申し込みが増えて、買う量を超えました。買う量を1とすると、申し込みは0.91から1.28になりました。東（東北・東京）では、10月1日に買う量が減って、申し込みが買う量を超えました。買う量を1とした申し込みは、0.86から1.45になりました。超えるまでは、蓄電池向けの枠の値段は、値段の上限の8割前後のままでした。超えた後に、まず、買われない申し込みが出ました。続いて、値段が下がりました。"
   }
  ],
- "column-om.html": [
+ "column-balancing-stats-connections.html": [
   {
-   "a": "高圧以上の蓄電所では、電気主任技術者の選任が必須です。自社選任と外部選任があります。選任に代えて保安管理業務を委託する制度が、外部委託承認制度（電気事業法施行規則第52条第2項）です。使えるのは、出力5,000kW未満の太陽電池発電所又は蓄電所で、電圧7,000V以下で連系等をするものに限られます。特別高圧の蓄電所は、自社選任か外部選任（または統括・兼任承認）の二択です。外部委託では、保安業務担当者が原則2時間以内に担当の事業場へ着けることが要ります（2時間ルール）。受託できる事業場の換算値（点数）の合計が、33を超えないことも要ります。",
-   "q": "蓄電所の電気主任技術者は外部委託できますか？（2時間ルール）"
+   "q": "原子力発電所が止まると、需給調整市場で送配電会社が買う量は変わりますか？",
+   "a": "2026年3月の1回の例では、変わりました。柏崎刈羽原子力発電所の6号機（1,356MW）が、3月14日に止まりました。その翌日、東北と東京の一次調整力の買う量は、合わせて144MW減りました（東北 −32MW、東京 −112MW）。一次調整力の買う量には、いちばん大きな発電機が急に止まった時への備えが入っています。その1台が止まっている間は、備える相手が小さくなるためです。蓄電池向けの枠（一次調整力のオフライン枠）の大きさは、161.7MWのまま動きませんでした。"
   },
   {
-   "a": "まず、EMS・PCS・BESS・BMSの異常時に、誰が最初に切り分けて復旧に着手するかを契約に書きます。法は、直流側を主任技術者の保安監督対象に含めています。ただ、その遂行を担う者は、契約で別に定めないと空白になります。あわせて、ルータ設定・IP表・系統図の引渡し時の納品と通信の復旧責任者、年間の可用性保証の有無と免責範囲、メーカー保証とO&Mの境界も決めておきます。",
-   "q": "蓄電所のO&M契約（保守契約）では、何を決めておけばよいですか？"
+   "q": "天気は、需給調整市場の値段や買う量に関係しますか？",
+   "a": "つながり方は、2通りありました。1つは、送配電会社の決まりを通るものです。三次調整力②の昼の買う量は、晴れの日と比べて、曇りの日は約4割多くなりました（+40〜+44%）。雨の日は、1割ほど少なくなりました（−11〜−15%）。期間は、2024年7月〜2026年8月です。もう1つは、電気の値段を通るものです。暑い日は、電気の値段が上がり、火力発電所・揚水発電所の申し込みの値段が上がりました。蓄電池の申し込みに天気が響いた形は、見つかっていません。確かめられたのは、2026年4〜8月です。"
+  },
+  {
+   "q": "株価や為替、選挙や大きな行事は、需給調整市場の値段に関係しますか？",
+   "a": "この期間の数字では、偶然と見分けられませんでした。株価・金利・為替・原油の日々の変化は、二次調整力の値段で、0.071〜0.083円より小さい影響は見分けられません。それぞれの数字が、ばらつき1つ分動いた時の大きさです。ばらつき1つ分は、ふだんの日ごとの散らばりの、ふつうの大きさです。国政選挙は1日だけなので、比べる物差しが粗くなります。二次調整力①の値段で、30.8〜41.5%より小さい差は見えません。「響いたと言えない」は、影響がないという意味ではありません。この大きさより小さい影響は見分けられない、という意味です。"
   }
  ],
- "column-price-cap.html": [
+ "column-balancing-stats-daily.html": [
   {
-   "a": "2026年9月1日の実需給分から、一次調整力（オフライン枠を含む）・二次調整力①・複合商品の上限価格は10.00円/ΔkW・30分です。二次調整力②・三次調整力①は7.21円のまま、三次調整力②にはもともと上限がありません。前日取引のため、新しい上限は9月1日分の約定処理が行われる8月31日から効いています。上限を超える札が約定しても、精算の段階で10円に切り下げられます。",
-   "q": "需給調整市場の上限価格はいくら？ 一次調整力の上限価格が10円になったのはいつから？"
+   "a": "上がるか下がるかは、ほとんど読めません。値段の高さは、前の日の近くに来やすいことが分かりました。けれども、「あすも、きょうと同じ値段」と置く予想がよく当たったのは、2026年9月18日〜11月27日です。この時期は、決まりが変わって、値段が一度に大きく動いた日がありました。そうした日がなかった7〜8月は、当たりませんでした。大きく動いたのは、買う量や値段の上限の決まりが変わった日です。",
+   "q": "需給調整市場の値段は、あすを予想できますか？"
   },
   {
-   "a": "一次調整力・二次調整力①・複合商品の上限価格は、導入時の2024年4月1日から19.51円でした。前日取引化と同時の2026年3月14日から15.00円、2026年9月1日から10.00円/ΔkW・30分です（日付は実需給日）。19.51円と7.21円は、算定式から出た数字です。三次調整力②の約定実績の加重平均単価1.06円に、標準偏差の3倍・1倍を足します。15円と10円は、式から出た数字ではありません。上限張り付きを直すために、その間を刻んだ水準です。",
-   "q": "需給調整市場の上限価格の推移は？ 引き下げは19.51円→15円→10円"
+   "a": "響き方は、待機の種類で違います。三次調整力②は、空模様で買う量が変わります。太陽光が中くらいに出た日に、いちばん多く買われました。暑い日は、電気の値段（卸電力市場の値段）を通じて、火力・揚水発電所の申し込みの値段が上がります。蓄電池の申し込みの値段に天気が響いた形は、2026年4〜8月には見つかっていません。同じ月の中の、日ごとの値段の上がり下がりのうち、天気で説明できたのは 5〜8% でした。",
+   "q": "天気は、需給調整市場の値段に響きますか？"
   },
   {
-   "a": "次の段は条件付きです。第110回制度検討作業部会（2026年1月23日・資料4）の整理はこうです。市場の競争状況に改善が見られない場合は、10円、7.21円/ΔkW・30分等と段階的に引き下げます。改善が見られれば、それ以上の引下げは行わないとも明記しています。判断の時期と定量の基準は、一次資料に示されていません。EPRXは、上限の変更を実需給日の2週間前までに公表します。いちばん早く分かるのは、EPRXの上限価格のページです。",
-   "q": "上限価格は次に7.21円へ下がる？ 第110回制度検討作業部会の整理は"
+   "a": "過去の例では、始まる4日〜約2か月（69日）前に、公開の資料に出ていました。値段の上限の10円（2026年9月1日から）は、49日前に案が出ました。東日本の、一次調整力の必要量の決め方の見直し（10月1日から）は、62日前に決まりました。関西の買う量の増加（11月4日から）は、36日前に図で予告されました。出る場所は、5つです。広域機関の小委員会、国の作業部会、電力・ガス取引監視等委員会の専門会合、取引所のお知らせ、送配電会社のお知らせです。",
+   "q": "買う量や値段の上限の変更は、どのくらい前に分かりますか？"
   }
  ],
- "en/column-aggregator-fee.html": [
+ "column-balancing-stats-quantity.html": [
   {
-   "a": "The aggregator optimizes the battery's charge and discharge cycles and trades in the Balancing Market (EPRX) and the wholesale market (JEPX). In the Balancing Market the aggregator is the trading entity: fees, imbalance penalties and EPRX transaction charges are deducted before the money is remitted to the owner. Bidding in the Balancing Market requires EPRX trading membership. Separately, an aggregator that bundles other parties' resources and supplies them wholesale files a notification as a \"Specified Wholesale Supply\" business under the Electricity Business Act (it is not a licence or registration).",
-   "q": "What does an aggregator do for a grid-scale battery in Japan?"
+   "a": "市場で買う量は、「必要量 − 市場の外で確保するぶん」です。必要量は、電気のゆれに備えるための式で決まります。取引所が「調整力必要量」として、半年分ずつ公表します。そこから、市場の外で確保するぶんを引きます。例えば、送配電会社が契約で確保している揚水発電所のぶんです。2026年3月14日から、ふだんのゆれへの備えで市場で買うのは、「ふだんの外れに備える量」までです。三次調整力②を除く、全ての待機の種類で同じです。それを超えるぶんは、市場の外で確保します。一次調整力のうち、いちばん大きな発電機が止まった時への備えは、今も市場で買います。値段は、この式に入っていません。",
+   "q": "需給調整市場で、送配電会社が買う量（募集量）は、どう決まりますか？"
   },
   {
-   "a": "A gross fee is charged on the total income earned from the market, before charging costs or penalties are deducted. A net fee is charged on market profit, after charging costs, wheeling charges and imbalance penalties are deducted. Even at the same 5%, a different base can nearly double the fee in yen. If you are told \"5% of revenue\", check whether that revenue includes capacity market income and whether charging costs are deducted first.",
-   "q": "What is the difference between a gross and a net aggregator fee?"
+   "a": "いいえ。電気の余裕が小さい30分でも、市場で買う量は増えません。電気の余裕は、使う量に対して、発電の余力がどれだけあるかです。ここでは、広域機関が公表する翌々日の見込み（広域予備率）が、10%未満の30分を言います。増やすぶんは、市場に出ていない発電所の余力で確保する決まりです。三次調整力②は、逆です。その30分では必要量が替わり、買う量が約6割減りました（2026年3月14日〜8月で −61%）。",
+   "q": "電気の余裕が小さい日は、市場で多く買うのですか？"
   },
   {
-   "a": "Have the fee base and the definition of \"market profit\" written into the contract, and confirm whether the fee applies only to Balancing Market revenue or also to JEPX arbitrage and capacity market income. Confirm who bears imbalance penalties caused by the aggregator's system failures or dispatch errors, and what the lock-in period and termination conditions are. Ask whether the aggregator can disclose the past 12 months of performance: revenue per MW, award rate and utilization rate.",
-   "q": "What should I check before signing an aggregator contract in Japan?"
+   "a": "2026年11月（27日まで）に、枠が埋まっていた時間の割合は、中部が96%、東京が81%でした。九州は56%、東北は10%です。関西・中国・北陸・四国・北海道は、0%でした。数えたのは、その管区にある蓄電池などが枠で買われた量が、枠の大きさから1MWを引いた量以上になった30分です。電力需給調整力取引所の取引結果を、当社が集計しました。",
+   "q": "蓄電池向けの枠（一次調整力のオフライン枠）は、どの管区で埋まっていますか？"
   }
  ],
- "en/column-balancing-saturation-volume.html": [
+ "column-balancing-stats.html": [
   {
-   "a": "σ is the unit for the width of the distribution of demand–supply fluctuation. In the normal-distribution picture, preparing to 1σ means buying the volume that covers 84% of the fluctuation above the mean, against 99.9% at 3σ; the remaining 16% is handled outside the market. From the 14 March 2026 delivery day, primary and secondary ① moved from 3σ-equivalent to 1σ-equivalent, and the combined product was 1σ-equivalent from the start.",
-   "q": "What does 1σ procurement volume mean in Japan's balancing market?"
+   "q": "需給調整市場の値段は、何で決まりますか？",
+   "a": "売り手が、申し込みに付けた値段で決まります。需給調整市場は、発電所や蓄電池の「待機」を、送配電会社が買う場です。送配電会社は、安い申し込みから順に買います。買われた申し込みには、売り手が付けた値段が、そのまま払われます。ただし、値段の上限より高い値段は、払う時に、上限の値段に直ります。買い手の送配電会社は、買う量だけを決めます。値段は付けません。買う量は、必要量と、契約で確保している揚水発電所などの決まりで決まります。申し込みの量は、その管区にある発電所が、待機に回れるか・回るかで動きます。蓄電所が受け取る額は「買われた申し込みの値段 × 申し込んだうち買われた割合」です。"
   },
   {
-   "a": "No. For primary, required volume has two parts: a normal-condition portion that σ multiplies, and a contingency portion for the largest plant in an area stopping, which σ does not change. Divided out by ScienceX from EPRX figures, FY2026 against FY2025 is 0.55 for required volume of Primary Reserve (whole, including the offline category), 0.71 for its procurement volume and 0.97 for the combined product, and not one product × area combination fell to one third. Nationwide, the only procurement volume that fell by more than half is the offline category (part of Primary Reserve, 0.45), where batteries take 98–100% of the awarded volume.",
-   "q": "Did the move from 3σ to 1σ cut procurement volume to one third?"
+   "q": "なぜ北陸は高く、四国や東京は安いのですか？",
+   "a": "市場レポートに出る管区の値段は、その管区の売り手が受け取った値段です。高い管区・安い管区の並びは、月で替わります。2026年11月（3日〜30日）の一次調整力は、北陸がいちばん高く、四国がいちばん安い並びでした。一次調整力は、いちばん速い待機です。北陸は、30分ごとに1〜2件の申し込みしか買われず、その値段が、そのまま北陸の値段になりました。四国は、安い値段を付けた大きな申し込みが多く、余った申し込みは、ほかの管区の送配電会社に買われています。東京は、蓄電池向けの枠への申し込みが増えて、枠の大きさの1.5倍になりました。申し込みどうしが競い合って、付ける値段が下がったとみられます。全国で見ると、蓄電池向けの枠で買われる申し込みは、全部が蓄電池です。北陸の一次調整力は、2026年3月14日から通して見ると、安い方から2番目でした。9つの管区の理由は、「管区ごとの値段の理由」にあります。"
   },
   {
-   "a": "For primary, secondary ① and the combined product the cap went from ¥19.51 to ¥15/ΔkW·30min from the 14 March 2026 delivery, and to ¥10 from the 1 September delivery. ¥7.21 is shown as the next step, but with no date set (it is conditional). The trigger is \"if no improvement is seen in the state of competition in the market,\" judged on the record 1, 2, 3 and 6 months and so on after day-ahead trading started. The same documents also say procurement volume will be increased once sufficient competition is confirmed.",
-   "q": "What is the balancing market price cap now, and is ¥7.21 next?"
+   "q": "送配電会社が買う量（募集量）は、なぜ日によって変わるのですか？",
+   "a": "買う量は、必要量から、市場の外で確保する分を引いて決まるからです。必要量は、送配電会社が「これだけ待機が要る」と、前もって決めている量です。市場の外で確保する分の1つが、契約で確保している揚水発電所です。この揚水発電所が止まる日・戻る日と、必要量が替わる日に、買う量も、いちどに替わります。三次調整力②の買う量は、あと2つのことでも動きます。1つは、前の日に出る、太陽光発電の予測です。曇りの日に、多くなります。もう1つは、電気の余裕（広域予備率）です。翌々日の余裕が10%を下回る見込みの時間は、約6割少なくなります。値段が安いから多く買う、ということは、ありません。"
+  },
+  {
+   "q": "蓄電池向けの枠（一次調整力のオフライン枠）の値段は、なぜ2026年に下がったのですか？",
+   "a": "3つのことと、同じ頃に下がりました。①一次調整力の値段の上限が、2回下がりました。まず、19.51円から15円へ。次に、10円へです。②西（中部から九州）では、2026年6月に、一次調整力の申し込みが増えました。③東（東北・東京）では、10月に、送配電会社が買う量が減りました。②と③の後に、値段が下がり始めたとみられます。どれがどれだけ効いたかは、分けられません。蓄電池向けの枠の全国の平均は、2026年2月は、値段が18.14円で、買われた割合が94%でした。10月は、値段が2.69円で、買われた割合が65%でした。"
+  },
+  {
+   "q": "需給調整市場の、この先の値段は分かりますか？",
+   "a": "このページは、過去に起きたことと、そのしくみの説明です。先の値段は、書いていません。日々の値段は、前の日に近い値段になりやすい動きでした。けれども、上がるか下がるかは、ほとんど読めませんでした。前もって分かるのは、買う量や値段の上限の決まりが、変わる日です。毎朝のページと月報には、見通しの値と幅を、理由といっしょに載せています。載せているのは、過去に試して、幅が当たっていた範囲だけです。"
+  },
+  {
+   "q": "海外の研究で分かっていたことは、日本の需給調整市場にも当てはまりますか？",
+   "a": "そのままは、当てはまりませんでした。海外の研究や公表資料には、「こうなると、こうなる」という経験則が書かれています。当社は、そのうち11を、日本の公表データ（2024年4月〜2026年11月27日）で確かめました。そのまま成り立った物は、ありませんでした。当たったのは2つで、どちらも、日本の決まりと資料から立てた予想でした。半分だけ当たったのは、5つでした。当たらなかったのは3つ、試せなかったのは1つです。日本の市場には、海外と違う所があります。買われた申し込みには、売り手が付けた値段が、そのまま払われます。大手の売り手の値段には、目安があります。買い手は、送配電会社です。送配電会社は、市場の外でも、待機を確保できます。このため、この連載は、日本の決まりと公表データから、数え直しています。"
   }
  ],
- "en/column-bess-insurance.html": [
+ "en/column-balancing-stats-abroad.html": [
   {
-   "a": "Not as it is. Movables comprehensive insurance, the mainstay for solar, excludes generation facilities of 500kW or more in each carrier's policy wording, so a grid-scale battery site cannot, in principle, be underwritten under it. Owners shift to property insurance plus machinery breakdown, add BI, liability, cyber and theft, and request quotes through a broker with battery storage experience.",
-   "q": "Can a solar insurance package cover a battery storage site in Japan?"
+   "a": "No. We checked 11 rules of thumb from overseas research against Japan's published data (April 2024 to 27 November 2026). None held as they are. The approach behind the outlook was built from the rules of Japan's market and from Japanese published data. The value is calculated from the area's current price level and the calendar. The range is where the actual value fell about 8 times in 10 when the same method was tested in the past. Cases whose range missed, or whose range is too wide, are not shown.",
+   "q": "Is the outlook in your market reports built with formulas from overseas research?"
   },
   {
-   "a": "Use replacement cost, the amount needed to rebuild equivalent equipment at the time of loss, not market value. Japanese property insurance applies proportional indemnity: if the insured value is below replacement cost, the payout is reduced. The grid connection cost burden paid to the utility is for utility-owned equipment, so it is in principle outside property insurance and is excluded from the insured value.",
-   "q": "How should the insured value be set for battery storage property insurance?"
+   "a": "Taiwan's fast standby (調頻備轉) went to a price of 0 in January–February 2024, when private offers exceeded the volume bought of 500 MW. The 0 has lasted 1,037 days, to 27 November 2026. The UK's fast standby (DC-L) fell from £11.3 to £1.37/MW·h over the seven months from October 2022 to May 2023. This overlaps the time when fuel prices fell. For Germany's fastest standby (FCR), the annual average for 2023–2025 has come back to the 2017 level, at €13–16/MW·h (approximate values read from a chart in a report). It cannot be said that the same will happen in Japan.",
+   "q": "Abroad, what happened to standby prices after batteries increased?"
   },
   {
-   "a": "It depends on the loss you want to cover: 90–120 days for partial loss only, 180 days for moderate loss, and 240–365 days for total loss. In practice, request quotes for 90, 180 and 365 days and compare premium against coverage. A longer elimination period lowers the premium, but the owner bears the lost revenue in that window; 14 days is the global standard for BESS.",
-   "q": "How long should business interruption (BI) insurance cover a battery storage site?"
+   "a": "In our reading (an estimate), it is because three assumptions differ. Japan pays each offer that is bought the price its provider set. Offers from large thermal plants and pumped-storage plants have a price guide: “the profit they could have made by selling electricity + ¥0.33 + fees”. The buyers, the grid companies, can also secure standby outside the market. Three rules of thumb did not hold. Among them, Germany's rule of thumb that “residual demand explains prices” explained only 0.4–7% in Japan, using residual demand alone. Comparing only within periods with the same price cap, in the period when the cap was ¥15, four rules of thumb showed the same direction of price movement as abroad. But the size of the price movement did not match.",
+   "q": "Why did the overseas rules of thumb not hold in Japan?"
   }
  ],
- "en/column-om.html": [
+ "en/column-balancing-stats-areas.html": [
   {
-   "a": "For HV storage facilities and above, appointing a licensed chief electrical engineer is mandatory. The outsourcing-approval scheme (Art. 52(2) of the Enforcement Regulation of the Electricity Business Act) is available only to solar power plants or storage facilities with output below 5,000 kW that interconnect at 7,000 V or below, so an EHV facility must choose between in-house and external appointment (or consolidated / concurrent-duty approval). Outsourcing also carries the two-hour rule for reaching the site and a cap of 33 on the sum of converted site values.",
-   "q": "Does a grid-scale battery storage facility in Japan need a chief electrical engineer, and can the role be outsourced?"
+   "q": "Why do prices in Japan's balancing market differ by area?",
+   "a": "There are 3 reasons. The first is the volume the grid company buys. It is set by the electricity used in the area, the amount of solar and wind, and the pumped-storage plants the grid company holds under contract. The second is the offers from providers. They depend on the power plants and batteries in that area, whether plants turn to selling electricity, and generator stops. The third is which areas' offers can be bought. For some standby, the grid company can buy only offers from its own area (Secondary Reserve 1). For other standby, it can also buy cheap offers from other areas, if the power lines between areas have spare room. Note that the area price in our market reports is the price at which that area's offers were bought. It is not the price paid by that area's grid company."
   },
   {
-   "a": "First, who triages and begins recovery when the EMS, PCS, BESS or BMS fails: the law includes the DC side in the chief engineer's supervision, but unless execution is defined by contract it becomes a gap. Also fix the delivery of router settings, the IP table and the system diagram at handover and who recovers communications, the annual availability guarantee and its exclusions, and the boundary between the manufacturer warranty and O&M.",
-   "q": "What should an O&M contract for a grid-scale BESS in Japan specify?"
+   "q": "Why is the price in Hokuriku high?",
+   "a": "In the example of 3–30 November 2026, Hokuriku had only about 2 offers from providers per 30-minute period. The prices those providers set became Hokuriku's price as they were. It is not that there are no generators that could provide standby. In OCCTO's plan, Hokuriku has 247 MW of equipment that can provide Primary Reserve. But only about 5% of that came out as offers in November. There appear to be 3 reasons why offers are few. Running thermal plants turn to selling electricity. There are very few batteries. And stops at pumped-storage and coal-fired plants overlap. Hokuriku's grid company bought about 80% of its volume with cheap offers from other areas (3–30 November). Note that over the whole period from 14 March 2026, Hokuriku's Primary Reserve ranked 8th of the 9 areas, from the highest. It was on the cheap side."
+  },
+  {
+   "q": "Why is the price in Shikoku low?",
+   "a": "Shikoku's Primary Reserve offers are mainly large offers of about 30 MW each. The prices its providers set are low. Of the offers that were bought, the cheapest price was ¥0.29 most of the time in November 2026. They appear to be offers from plants that lose little income even if they cannot sell electricity while on standby. The volume Shikoku's grid company buys is small. So about 60% of the offers that were bought went through the power line to Chugoku and were bought by grid companies in other areas (3–30 November). Prices became cheap from June 2026. What changed on 1 June has not been published."
   }
  ],
- "en/column-price-cap.html": [
+ "en/column-balancing-stats-bids.html": [
   {
-   "a": "From delivery on September 1, 2026, the cap for primary reserve (including the offline category), secondary reserve 1 and the composite product is ¥10.00/ΔkW·30min. Secondary 2 and tertiary 1 stay at ¥7.21, and tertiary 2 has never had a cap. Because trading is day-ahead, the new cap bites from the August 31 clearing. A bid above the cap can still clear, but it is clipped down to ¥10 at settlement.",
-   "q": "What is the price cap in Japan's balancing market now, and since when is it ¥10?"
+   "a": "The price cap is the rule that no price above it is paid. Five types of standby, all except Tertiary Reserve 2, have one. The cap for Primary Reserve, Secondary Reserve 1 and the combined product went from ¥19.51 to ¥15 on 14 March 2026. On 1 September 2026, it went to ¥10. Secondary Reserve 2 and Tertiary Reserve 1 stay at ¥7.21. Tertiary Reserve 2 has no cap. The price is the amount for keeping 1 kW of equipment on standby for 30 minutes. The government's report of 24 November 2026 says the shape of the balancing market will be “examined further”.",
+   "q": "What is the price cap in Japan's balancing market?"
   },
   {
-   "a": "For primary reserve, secondary reserve 1 and the composite product the cap was ¥19.51 from delivery on April 1, 2024, ¥15.00 from March 14, 2026 (together with the shift to day-ahead trading) and ¥10.00/ΔkW·30min from September 1, 2026. ¥19.51 and ¥7.21 came from a formula: the weighted-average awarded price of tertiary reserve 2, ¥1.06, plus three or one standard deviations. ¥15 and ¥10 are discretionary waypoints set to correct cap-pinning.",
-   "q": "How has the balancing-market price cap changed: ¥19.51, ¥15, ¥10?"
+   "a": "Because offers from large thermal and pumped-storage plants have a guide price. The guide is “the profit it could have made by selling electricity (the opportunity cost) + ¥0.33 + fees”. The profit is the gap between the electricity price in the wholesale power market (where electricity itself is traded) and the cost of fuel and so on. It is not the electricity price itself. When fuel goes up, the electricity price and the costs go up together. So the gap does not change much. From April to November 2026, the electricity price rose from ¥14.8 to ¥29.2 per kWh. Even so, the price of thermal offers bought in the fastest standby (Primary Reserve) stayed at ¥2.15–3.10.",
+   "q": "Why does the price of thermal offers stay at ¥2–3, even when the electricity price in the wholesale power market rises?"
   },
   {
-   "a": "The next step is conditional. The 110th System Design Working Group (January 23, 2026, Material 4) says the cap will be reduced in stages to ¥10, ¥7.21/ΔkW·30min, etc. if no improvement in competitive conditions is observed, and that no further cuts will be made if improvement is confirmed. ¥7.21 matches the current cap on secondary 2 and tertiary 1. No timing or quantitative criteria for the decision are given in the primary sources.",
-   "q": "Will the cap fall to ¥7.21 next?"
+   "a": "The battery category is the part of the fastest standby (Primary Reserve) where most batteries make their offers. In the West (Chubu to Kyushu), offers for Primary Reserve increased in June 2026 and came to exceed the volume bought. Taking the volume bought as 1, offers went from 0.91 to 1.28. In the East (Tohoku and Tokyo), the volume bought was cut on 1 October, and offers came to exceed it. Taking the volume bought as 1, offers went from 0.86 to 1.45. Until offers went over, the price in the battery category stayed at around 80% of the price cap. After they went over, some offers first went unbought. Then the price fell.",
+   "q": "Why did the price in the battery category (the offline category of Primary Reserve) fall first in the West?"
   }
  ],
- "zh-column-aggregator-fee.html": [
+ "en/column-balancing-stats-connections.html": [
   {
-   "a": "聚合商优化储能的充放电，在辅助服务市场（EPRX）和批发电力市场（JEPX）交易。在辅助服务市场中，聚合商是交易主体，扣除费用、不平衡罚款、EPRX交易手续费后再汇给业主。要在辅助服务市场报价，须成为EPRX的交易会员。此外，聚合他人电源并批发供给的聚合商，还须依《电气事业法》就\"特定批发供给事业\"进行备案（不是许可或登记）。",
-   "q": "聚合商在日本的电网级储能中做什么？"
+   "a": "In the single case of March 2026, it did. Unit 6 of the Kashiwazaki-Kariwa Nuclear Power Station (1,356 MW) stopped on 14 March. The next day, the volume bought of Primary Reserve in Tohoku and Tokyo fell by 144 MW in total (Tohoku −32 MW, Tokyo −112 MW). The volume bought of Primary Reserve includes cover for the largest generator suddenly stopping. While that unit is stopped, there is less to cover. The size of the battery category (the offline category of Primary Reserve) stayed at 161.7 MW and did not move.",
+   "q": "Does the volume the grid companies buy in Japan's balancing market change when a nuclear power plant stops?"
   },
   {
-   "a": "毛额是在市场所得收入的总额，即扣除充电成本与罚款之前的金额；净额（市场利润）是从总营收中扣除充电成本、输电费、不平衡罚款等之后的利润。同样的\"5%\"，计算基准不同，费用实额会相差近一倍。听到\"营收的5%\"时，应确认该营收是否包含容量市场收入。",
-   "q": "聚合商费用的\"毛额\"与\"净额\"有什么区别？"
+   "a": "There were 2 ways. One runs through the grid companies' rules. The midday volume bought of Tertiary Reserve 2, compared with sunny days, was about 40% higher on cloudy days (+40% to +44%). On rainy days, it was about 10% lower (−11% to −15%). The period is July 2024 to August 2026. The other runs through the electricity price. On hot days, the electricity price rose, and the offer prices of thermal and pumped-storage plants rose. No sign of the weather affecting battery offers has been found. This could be checked only for April–August 2026.",
+   "q": "Is the weather related to prices and the volume bought in Japan's balancing market?"
   },
   {
-   "a": "让合同明记费用的计算基准与\"市场利润\"的定义，确认费用仅针对辅助服务市场收入，还是也适用于JEPX套利收益与容量市场收入。确认因聚合商侧系统故障、指令失误而生的不平衡罚款由谁负担，以及合同期限、解约条件与锁定期。并确认对方能否披露过去12个月的实际数据（以MW计的收益额、成交率、可用率）。",
-   "q": "签聚合商合同前应确认什么？"
+   "a": "In the figures for this period, they could not be told apart from chance. For day-to-day changes in stock prices, interest rates, exchange rates and crude oil, an effect smaller than ¥0.071–0.083 in Secondary Reserve prices cannot be told apart. This is the size when each number moves by one typical swing. One typical swing is the usual size of the ordinary day-to-day scatter. A national election lasts only 1 day, so the yardstick is coarse. In the Secondary Reserve 1 price, a difference smaller than 30.8–41.5% cannot be seen. “Effect not shown” does not mean there is no effect. It means that an effect smaller than this size cannot be told apart.",
+   "q": "Are stock prices, exchange rates, elections or big events related to prices in Japan's balancing market?"
   }
  ],
- "zh-column-balancing-saturation-volume.html": [
+ "en/column-balancing-stats-daily.html": [
   {
-   "a": "σ是表示供需波动分布宽度的单位。按正态分布来看，备到3σ，是买下覆盖向平均值之上偏离的波动的99.9%的量；备到1σ，是止步于覆盖84%的量，其余16%以市场之外的手段筹措。自2026年3月14日交割分起，一次、二次①的募集量由“3σ相当量”改为“1σ相当量”，复合商品原本即为1σ相当量。",
-   "q": "辅助服务市场的“1σ相当量”是什么意思？"
+   "q": "Can you forecast tomorrow's price in Japan's balancing market?",
+   "a": "Whether it will rise or fall can hardly be read. We found that the price level tends to land near the previous day's. But a forecast of “tomorrow's price will be the same as today's” did well from 18 September to 27 November 2026. In that period, the rules changed, and there were days when the price moved a lot at once. In July and August, when there were no such days, it did not do well. The big moves came on days when the rules on the volume bought or the price cap changed."
   },
   {
-   "a": "没有。以一次为例，必要量由σ乘在其上的平常时部分，与为分区内最大发电厂停机做准备、不随σ变化的异常时部分相加而成。本公司按EPRX公布的数字相除，2026年度对2025年度，一次调频（整体，含离线类别的部分）的必要量为0.55、募集量为0.71，复合商品为0.97，变成三分之一的商品×分区一个也没有。全国的募集量中，减到一半以下的，只有储能中标份额占98〜100%的离线类别（一次调频的内数・0.45）。",
-   "q": "由3σ改为1σ后，募集量变成三分之一了吗？"
+   "q": "Does the weather affect prices in Japan's balancing market?",
+   "a": "It depends on the type of standby. For Tertiary Reserve 2, the volume bought changes with the sky. The most was bought on days when solar output was middling. On hot days, the price of thermal and pumped-storage plants' offers rises, through the electricity price (the price on the wholesale power market). No sign of the weather affecting the price of battery offers was found in April–August 2026. Of the day-to-day rises and falls in price within the same month, the weather explained 5–8%."
+  },
+  {
+   "q": "How far in advance are changes to the volume bought or the price cap known?",
+   "a": "In past cases, they appeared in public papers 4 days to about 2 months (69 days) before they began. The ¥10 price cap (from 1 September 2026) was proposed 49 days before. The review of how the Primary Reserve required volume is set in eastern Japan (from 1 October) was decided 62 days before. The increase in Kansai's volume bought (from 4 November) was announced in a chart 36 days before. They appear in five places: OCCTO's subcommittee, the government's working groups, the expert meetings of the Electricity and Gas Market Surveillance Commission, the exchange's notices, and the grid companies' notices."
   }
  ],
- "zh-column-bess-insurance.html": [
+ "en/column-balancing-stats-quantity.html": [
   {
-   "a": "不能直接沿用。光伏主流的动产综合保险，在各家条款中将出力500kW以上的发电站列为对象之外，电网级储能本体基本无法以动产综合保险承保。需转为财产保险（企业财产一揽子）＋机械保险，再加上BI、PL、网络、盗窃，按6层设计，经有储能承保业绩的代理、经纪取得报价。",
-   "q": "储能电站能直接沿用光伏的保险吗？"
+   "a": "The volume bought in the market is “required volume − what is secured outside the market”. The required volume is set by a formula for covering swings in electricity. The exchange publishes it as the “Required balancing capacity”, half a year at a time. From that, what is secured outside the market is subtracted. One example is pumped-storage plants that the grid company has under contract. From 14 March 2026, of the cover for ordinary swings, the market buys only up to “the volume for common swings”. This applies to every type of standby except Tertiary Reserve 2. Anything beyond that is secured outside the market. For Primary Reserve, the cover for the largest generator stopping is still bought in the market. Price is not part of this formula.",
+   "q": "How is the volume the grid companies buy (the procurement volume) in Japan's balancing market decided?"
   },
   {
-   "a": "宜以重置价值而非时价投保。日本的财产保险规定，保险金额低于重置价值时按\"比例赔付\"减少保险金，例如本文例中，对重置价值6亿日元以3亿日元投保（投保率50%），发生2亿日元的部分损，保险金削减为1亿日元。保险金额宜按重置价值的全额设定。",
-   "q": "储能电站财产保险的保险金额如何确定？"
+   "a": "No. Even in 30-minute periods when the power supply margin is small, the volume bought in the market does not increase. The power supply margin is how much spare generating capacity there is, compared with the amount of electricity used. Here, it means 30-minute periods where OCCTO's forecast for the day after next (the cross-regional reserve margin) is below 10%. The rule is that the extra is secured from the spare capacity of plants not offered in the market. Tertiary Reserve 2 goes the other way. In those periods its required volume switches, and the volume bought fell by about 60% (−61% from 14 March to August 2026).",
+   "q": "On days when the power supply margin is small, does the market buy more?"
   },
   {
-   "a": "取决于想覆盖的情景：仅覆盖部分损为90〜120天，覆盖至中度损为180天，覆盖至全损为240〜365天。实务上取得90天、180天、365天三份报价，比较保险费与补偿额的取舍。免赔期方面，14天是BESS行业的全球标准。",
-   "q": "储能电站的事业中断保险（BI）赔付天数如何决定？"
+   "a": "In November 2026 (to the 27th), the category was full 96% of the time in Chubu and 81% in Tokyo. It was full 56% of the time in Kyushu and 10% in Tohoku. In Kansai, Chugoku, Hokuriku, Shikoku and Hokkaido, it was 0%. We counted the 30-minute periods in which the volume actually bought in the category, from batteries and other resources in the area, reached the category size minus 1 MW, or more. This is ScienceX's tally of trading results from the Electric Power Reserve Exchange.",
+   "q": "In which areas is the battery category (the offline category of Primary Reserve) full?"
   }
  ],
- "zh-column-om.html": [
+ "en/column-balancing-stats.html": [
   {
-   "a": "高压以上的储能电站必须选任电气主任技术者。选任分自行选任与外部选任两种。以委托安全管理业务替代选任的外部委托许可制度（《电气事业法》施行规则第52条第2款），仅适用于出力未满5,000kW、且以7,000V以下并网的光伏电站或储能电站。特别高压的储能电站只能在自行选任与外部选任（或统括、兼任许可）之间二选一。外部委托还要求安全业务承担者原则上能在2小时以内到达事业场，可受托事业场的换算值合计不超过33。",
-   "q": "日本储能电站的电气主任技术者可以外部委托吗？"
+   "q": "What sets prices in Japan's balancing market?",
+   "a": "The prices that providers put on their offers. The balancing market is where grid companies buy the “standby” of power plants and batteries. The grid company buys the cheapest offers first. Each offer that is bought is paid the price its provider put on it, as it is. However, a price above the price cap is changed to the cap when it is paid. The buyer, the grid company, decides only the volume it buys. It does not set a price. The volume it buys is set by the required volume and by rules such as the pumped-storage plants it holds under contract. The volume of offers moves with whether the power plants in that area can turn to standby, and whether they do. What a storage station receives is “the price of offers that were bought × the share of the offered volume that was bought”."
   },
   {
-   "a": "首先要在合同中写明：EMS、PCS、BESS、BMS异常时，由谁最先切分、着手修复。法律已把直流侧纳入电气主任技术者的安全监督对象，但其履行的承担者若不在合同中另行约定便成空白。同时还要约定路由器设置、IP表、系统图在移交时的交付、通信的修复责任人，年可用率保障的有无与免责范围，还有厂商质保与运维的边界。",
-   "q": "储能电站的运维（O&M）合同应约定哪些事项？"
+   "q": "Why is Hokuriku high, and Shikoku and Tokyo low?",
+   "a": "The area price in our market reports is the price that the area's providers received. Which areas are high and which are low changes from month to month. For Primary Reserve in November 2026 (3rd to 30th), Hokuriku was the highest and Shikoku the lowest. Primary Reserve is the fastest standby. In Hokuriku, only 1–2 offers were bought in each 30-minute period, and their prices became Hokuriku's price as they were. In Shikoku, there were many large offers with low prices, and the leftover offers are bought by grid companies in other areas. In Tokyo, offers to the battery category increased to 1.5 times the size of the category. The offers competed with each other, and the prices put on them appear to have fallen. Nationwide, all of the offers bought in the battery category are batteries. Over the whole period from 14 March 2026, Hokuriku's Primary Reserve was the second cheapest. The reasons for the 9 areas are in “Why prices differ by area”."
+  },
+  {
+   "q": "Why does the volume the grid company buys (the procurement volume) change from day to day?",
+   "a": "Because it is set by taking the required volume and subtracting what is secured outside the market. The required volume is the volume the grid company decides in advance that it needs: “this much standby is needed”. One thing secured outside the market is the pumped-storage plants held under contract. On the days these pumped-storage plants stop or return, and on the days the required volume changes, the volume the grid company buys also changes at once. For Tertiary Reserve 2, the volume it buys moves with 2 more things. One is the solar forecast issued the day before. The volume is larger on cloudy days. The other is the power supply margin (the cross-regional reserve margin). In hours when the margin for the day after next is expected to fall below 10%, the volume is about 60% smaller. The grid company does not buy more because prices are cheap."
+  },
+  {
+   "q": "Why did the price of the battery category (the offline category of Primary Reserve) fall in 2026?",
+   "a": "It fell around the same time as 3 things. ① The price cap for Primary Reserve came down twice: first from ¥19.51 to ¥15, then to ¥10. ② In the West (Chubu to Kyushu), Primary Reserve offers increased in June 2026. ③ In the East (Tohoku and Tokyo), the volume the grid companies buy fell in October. The price appears to have started falling after ② and ③. How much each contributed cannot be separated. The nationwide average for the battery category in February 2026 was a price of ¥18.14, with a share bought of 94%. In October, it was a price of ¥2.69, with a share bought of 65%."
+  },
+  {
+   "q": "Can you tell future prices in Japan's balancing market?",
+   "a": "This page explains what happened in the past and how the mechanism works. It does not give future prices. Daily prices tended to stay close to the previous day's price. But whether they would rise or fall could hardly be read. What can be known in advance is the days when the rules on the volume the grid company buys, or on the price cap, change. The Daily Outlook and the monthly report give outlook values and ranges, together with the reasons. They show only the ranges that held when tested on the past."
+  },
+  {
+   "q": "Does what overseas research found also apply to Japan's balancing market?",
+   "a": "Not as it is. Overseas research and published documents contain rules of thumb of the form “when this happens, that follows”. We tested 11 of them against Japan's published data (April 2024 to 27 November 2026). None of them held as it was. 2 held, and both were predictions made from Japan's rules and documents. 5 held only partly. 3 did not hold, and 1 could not be tested. Japan's market differs from those abroad in several ways. Each offer that is bought is paid the price its provider put on it, as it is. There is a guide for the prices of large providers. The buyer is the grid company. The grid company can also secure standby outside the market. For these reasons, this series recounts from Japan's rules and published data."
   }
  ],
- "zh-column-price-cap.html": [
+ "zh-column-balancing-stats-abroad.html": [
   {
-   "a": "自2026年9月1日实际供需起，一次调频（含离线类别）、二次调频①、复合产品的上限价格为10.00日元/ΔkW·30分钟。二次②、三次①维持7.21日元，三次②本来就没有上限。由于实行日前交易，新上限从8月31日的成交处理起生效。超过上限的报单即便成交，也会在结算环节被削减至10日元。",
-   "q": "日本辅助服务市场的上限价格现在是多少？10日元从何时开始？"
+   "a": "不是。我们把海外研究中所说的11条经验规律，用日本的公开数据（2024年4月〜2026年11月27日）逐一验证，没有一条原样适用。展望的思路，来自日本市场的规则与日本国内的公开数据。数值根据该分区目前的价格水平与日历计算。区间是在过去用同样方法检验时，10次中约8次实际值落入的范围。区间没有命中的，以及区间过宽的，不公布。",
+   "q": "市场报告的展望，是用海外研究的公式做的吗？"
   },
   {
-   "a": "一次、二次①、复合产品的上限：自2024年4月1日起为19.51日元，2026年3月14日与日前交易化同步降至15.00日元，2026年9月1日起为10.00日元/ΔkW·30分钟（日期均为实际供需日）。19.51日元和7.21日元由公式得出：三次备用②成交加权平均单价1.06日元，加3倍或1倍标准差。15日元和10日元并非由公式得出，而是为纠正\"顶格成交\"酌情切分的中间水平。",
-   "q": "上限价格是怎样一路下调的？19.51日元→15日元→10日元"
+   "a": "台湾的快速待命（調頻備轉），在民间报价超过购买量 500MW 的2024年1〜2月，价格变成了0。0的状态到2026年11月27日已持续1,037天。英国的快速待命（DC-L），在2022年10月到2023年5月的7个月里，从 11.3 → 1.37英镑/MW・小时下降，这与燃料价格回落的时期重叠。德国最快的待命（FCR），2023〜2025年的年均价格为 13〜16欧元/MW・小时，回到了2017年的水平（从报告的图中读取的大致数值）。不能说日本也会发生同样的事。",
+   "q": "在海外，储能增加后，待命的价格怎样了？"
   },
   {
-   "a": "下一步是有条件的。第110次制度研讨工作组（2026/1/23、资料4）的整理是：若市场竞争状况未见改善，将分阶段下调至10日元、7.21日元/ΔkW·30分钟等水平；若竞争状况出现改善，则不再进一步下调。判断的时点与定量标准在一手资料中没有明示。EPRX规定上限变更须在实际供需日两周前公布，最早能获知的地方是EPRX的上限价格页面。",
-   "q": "上限价格下一步会降到7.21日元吗？"
+   "a": "按本公司的解读（推测），是因为有3个前提不同。日本对被买入的报价，按各卖方所报的价格支付。大型火电厂与抽水蓄能电站的报价，有“如果出售电力本可获得的利润＋0.33日元＋手续费”这一价格参考值。买方输配电企业，在市场之外也能确保待命。未命中的经验规律有3条。其中，德国“用剩余需求解释价格”的经验规律，在日本只用剩余需求，只能解释 0.4〜7%。只在价格上限相同的期间内比较，在上限为15日元的期间，有4条经验规律中价格变动的方向与海外相同。但是，价格变动的幅度并不吻合。",
+   "q": "海外的经验规律在日本没有命中，是为什么？"
+  }
+ ],
+ "zh-column-balancing-stats-areas.html": [
+  {
+   "a": "原因有3个。第1个，是输配电企业的购买量。由分区的用电量、太阳能与风力的量、输配电企业通过合同确保的抽水蓄能电站决定。第2个，是卖方的报价。由位于该分区的发电厂与储能、是否转去卖电、发电机停运决定。第3个，是能买到哪些分区的报价。有的待命只能买本分区的报价（二次调频①）。也有的待命，只要连接各分区的输电线有余量，就能买入其他分区的低价报价。另外，本公司市场报告中的分区价格，是该分区卖方的报价被买入的价格。并不是该分区的输配电企业支付的价格。",
+   "q": "辅助服务市场的价格，为什么因分区（area）而不同？"
+  },
+  {
+   "a": "在2026年11月3日〜30日的例子中，北陆卖方的报价每30分钟只有2笔左右。那位卖方定的价格，就直接成了北陆的价格。并不是没有能拿出来做待命的发电机。根据电力广域运营推进机构的计划，北陆能拿出来做一次调频的设备有247MW。但是，11月作为报价出现的，只有其5%左右。据推测，报价少的原因有3个：正在运转的火电厂转去卖电、储能极少、抽水蓄能电站与燃煤电厂的停运叠在一起。北陆的输配电企业，买入的量中约8成，是其他分区的低价报价（11月3日〜30日）。另外，从2026年3月14日起的整个期间来看，北陆的一次调频，按从高到低的顺序在9个分区中排第8。处于便宜的一侧。",
+   "q": "北陆的价格为什么高？"
+  },
+  {
+   "a": "四国的一次调频报价，以1笔约30MW的大额报价为主。卖方定的价格也很低。被买入的报价中，最便宜的价格在2026年11月的多数时间是0.29日元。据推测，是来自即使待命期间不能卖电、错过的收益也很小的发电厂的报价。四国输配电企业的购买量很小。因此，被买入的报价中约6成，经由连接中国地区的输电线，被其他分区的输配电企业买入（11月3日〜30日）。价格变便宜，是从2026年6月开始的。6月1日发生了什么变化，没有公布。",
+   "q": "四国的价格为什么低？"
+  }
+ ],
+ "zh-column-balancing-stats-bids.html": [
+  {
+   "a": "价格上限，是“不会支付高于这个价格的金额”的规则。在待命的种类中，除三次备用②以外的5种都设有上限。一次调频・二次调频①・复合产品的上限，2026年3月14日从19.51日元降到15日元。2026年9月1日，降到10日元。二次调频②・三次备用①仍为7.21日元。三次备用②没有上限。价格是让1kW的设备待命30分钟的金额。2026年11月24日的国家报告，对辅助服务市场的应有形态，写的是“继续研讨”（原文：引き続き検討）。",
+   "q": "辅助服务市场的价格上限（上限价格）是多少？"
+  },
+  {
+   "a": "因为大型发电企业的火电・抽水蓄能电站的报价，有一个价格的参考。参考值是“卖电本可赚到的利润（机会成本）＋0.33日元＋手续费”。利润，是批发电力市场（买卖电力本身的市场）的电价与燃料等成本之差，而不是电价本身。燃料上涨时，电价和成本会一起上涨。所以，差额变化不大。2026年4月到11月，电价按每1kWh计，从14.8日元涨到29.2日元。即便如此，在最快的待命（一次调频）中被买入的火电报价的价格，仍在2.15〜3.10日元。",
+   "q": "为什么即使批发电力市场的电价上涨，火电报价的价格仍在2〜3日元？"
+  },
+  {
+   "a": "面向蓄电池的类别，是最快的待命（一次调频）中，储能大多会报价的类别。西（中部至九州）在2026年6月，一次调频的报价增加，超过了购买量。把购买量当作1，报价从0.91变为1.28。东（东北・东京）在10月1日购买量减少，报价超过了购买量。把购买量当作1，报价从0.86变为1.45。超过之前，面向蓄电池的类别的价格，一直在价格上限的8成左右。超过之后，先出现了没被买入的报价。接着，价格下降。",
+   "q": "面向蓄电池的类别（一次调频的离线类别）的价格，为什么西先下降？"
+  }
+ ],
+ "zh-column-balancing-stats-connections.html": [
+  {
+   "q": "核电站停运后，输配电企业在辅助服务市场的购买量会变化吗？",
+   "a": "在2026年3月的1次例子中，变化了。柏崎刈羽核电站的6号机组（1,356MW），于3月14日停运。第二天，东北与东京一次调频的购买量，合计减少了144MW（东北 −32MW，东京 −112MW）。一次调频的购买量中，含有为最大的一台发电机突然停机时做的准备。这是因为在那一台停运期间，要防备的对象变小。面向蓄电池的类别（一次调频的离线类别）的大小，保持161.7MW没有变动。"
+  },
+  {
+   "q": "天气与辅助服务市场的价格和购买量有关系吗？",
+   "a": "关联的路径有2条。1条经由输配电企业的规则。三次备用②白天的购买量，与晴天相比，阴天多约4成（+40〜+44%），雨天少约1成（−11〜−15%）。期间为2024年7月〜2026年8月。另1条经由电价。炎热的日子，电价上涨，火电站・抽水蓄能电站报价的价格上升。天气传到储能报价的形态，还没有找到。能够核实的，是2026年4〜8月。"
+  },
+  {
+   "q": "股价和汇率、选举和大型活动，与辅助服务市场的价格有关系吗？",
+   "a": "用这段期间的数字，无法与偶然区分开。股价・利率・汇率・原油的每日变化，在二次调频的价格上，小于0.071〜0.083日元的影响无法分辨。这是各个数字变动1个标准差时的大小。1个标准差，是平常每天分散程度的一般大小。国政选举只有1天，所以比较的尺度较粗。在二次调频①的价格上，小于30.8〜41.5%的差看不出来。“未传到”，并不是说没有影响，而是说比这个幅度更小的影响无法分辨。"
+  }
+ ],
+ "zh-column-balancing-stats-daily.html": [
+  {
+   "q": "辅助服务市场的价格，能预测明天吗？",
+   "a": "会涨还是会跌，几乎读不出来。我们发现，价格的高低容易落在前一天附近。但是，“明天也与今天价格相同”这样的预测比较准的，是2026年9月18日〜11月27日。这段时期，有规则改变、价格一下子大幅变动的日子。没有这种日子的7〜8月，就不准。大幅变动的，是购买量或价格上限的规则改变的日子。"
+  },
+  {
+   "q": "天气会影响辅助服务市场的价格吗？",
+   "a": "影响方式因待命的种类而不同。三次备用②的购买量随天空状况变化，在太阳能出力中等的日子买得最多。炎热的日子，经由电价（批发电力市场的价格），火电・抽水蓄能电站报价的价格上升。天气影响储能报价价格的形态，在2026年4〜8月没有找到。同一个月内每天价格的涨跌中，能用天气说明的为 5〜8%。"
+  },
+  {
+   "q": "购买量和价格上限的变更，能提前多久知道？",
+   "a": "过去的例子中，在开始前4天〜约2个月（69天），就出现在公开资料里。价格上限10日元（自2026年9月1日起），在49天前提出了方案。东日本一次调频必要量决定方法的修订（自10月1日起），在62天前决定。关西购买量的增加（自11月4日起），在36天前用图预告。出现的地方有5个：广域机构的小委员会、政府的工作部会、电力・燃气交易监视等委员会的专门会议、交易所的通知、输配电企业的通知。"
+  }
+ ],
+ "zh-column-balancing-stats-quantity.html": [
+  {
+   "a": "市场上的购买量，是“必要量 − 在市场之外确保的部分”。必要量由应对电力波动的公式决定。交易所以“调整力必要量”为名，每次公布半年的量。再从中扣除在市场之外确保的部分，例如输配电企业通过合同确保的抽水蓄能电站的部分。2026年3月14日起，为应对日常波动而在市场上购买的量，只到“应对平常偏差的量”为止。除三次备用②以外，所有待命的种类都一样。超出的部分，在市场之外确保。一次调频中，应对最大一台发电机停机的备量，现在仍在市场上买。价格不在这个公式里。",
+   "q": "在辅助服务市场，输配电企业的购买量（募集量）是怎样决定的？"
+  },
+  {
+   "a": "不会。即使是电力余裕小的30分钟，市场上的购买量也不会增加。电力余裕，是相对于用电量，发电还有多少余力。这里指电力广域运营推进机构公布的后天的预测（广域备用率）低于10%的30分钟。按规则，增加的部分靠没有进入市场的电厂余力来确保。三次备用②则相反。在这样的30分钟，必要量会换成较小的值，购买量减少了约6成（2026年3月14日〜8月为 −61%）。",
+   "q": "电力余裕小的日子，市场上会多买吗？"
+  },
+  {
+   "a": "2026年11月（截至27日），该类别已满的时间比例，中部为96%，东京为81%。九州为56%，东北为10%。关西・中国地区・北陆・四国・北海道为0%。统计的是：位于该分区的储能等在该类别中被买入的量，达到类别大小减去1MW以上的30分钟。由本公司汇总电力供需调整力交易所的交易结果得出。",
+   "q": "面向蓄电池的类别（一次调频的离线类别），在哪些分区已满？"
+  }
+ ],
+ "zh-column-balancing-stats.html": [
+  {
+   "a": "由卖方在报价时定的价格决定。辅助服务市场，是输配电企业购买发电厂和储能的“待命”的场所。输配电企业从低价的报价开始依次购买。被买入的报价，按卖方定的价格原样支付。不过，高于价格上限的价格，在支付时会改为上限的价格。买方的输配电企业只决定购买量，不定价格。购买量由必要量，以及以合同确保的抽水蓄能电站等规则决定。报价的量，随位于该分区的发电厂能否转去待命、是否转去待命而变动。储能电站收到的金额是“被买入的报价的价格 × 报价中被买入的比例”。",
+   "q": "辅助服务市场的价格，由什么决定？"
+  },
+  {
+   "a": "市场报告中的分区价格，是该分区的卖方收到的价格。价格高的分区与低的分区的排列，随月份而变。2026年11月（3日〜30日）的一次调频，排列是北陆最高、四国最低。一次调频是最快的待命。北陆每30分钟只有1〜2笔报价被买入，其价格直接成为北陆的价格。四国定价低的大额报价较多，剩余的报价被其他分区的输配电企业买入。东京面向蓄电池的类别的报价增加，达到类别大小的1.5倍。据推测，报价之间相互竞争，所定的价格就降低了。从全国来看，在面向蓄电池的类别中被买入的报价，全部是储能。从2026年3月14日起的整个期间来看，北陆的一次调频是从低往高数的第2位。9个分区的原因，写在“各分区价格的原因”里。",
+   "q": "为什么北陆价格高，而四国和东京价格低？"
+  },
+  {
+   "a": "因为购买量，是从必要量中减去在市场之外确保的部分后决定的。必要量，是输配电企业事先决定的“需要这么多待命”的量。在市场之外确保的部分之一，是以合同确保的抽水蓄能电站。这些抽水蓄能电站停运・恢复的日子，以及必要量变更的日子，购买量也会一下子变化。三次备用②的购买量，还会因另外2件事而变动。一是前一天发布的太阳能发电预测，阴天会变多。二是电力余裕（广域备用率），预计后天的余裕低于10%的时段，约少6成。并不存在“价格便宜就多买”这回事。",
+   "q": "输配电企业的购买量（募集量）为什么每天不同？"
+  },
+  {
+   "a": "是与3件事在同一时期下降的。①一次调频的价格上限下调了2次：先从19.51日元降到15日元，再降到10日元。②西部（中部到九州）在2026年6月，一次调频的报价增加了。③东部（东北・东京）在10月，输配电企业的购买量减少了。据推测，是在②与③之后，价格开始下降。哪一项起了多大作用，分不清楚。面向蓄电池的类别的全国平均，2026年2月价格为18.14日元，被买入的比例为94%；10月价格为2.69日元，被买入的比例为65%。",
+   "q": "面向蓄电池的类别（一次调频的离线类别）的价格，为什么在2026年下降了？"
+  },
+  {
+   "a": "本页是对过去已发生之事及其机制的说明，没有写今后的价格。每天的价格，有容易接近前一天价格的倾向，但涨还是跌，几乎读不出来。能事先知道的，是购买量和价格上限的规则改变的日子。每天早上的页面与月报中，刊登了展望的数值与幅度，并附上原因。刊登的只是过去检验中幅度命中的范围。",
+   "q": "辅助服务市场今后的价格，能预知吗？"
+  },
+  {
+   "a": "不能原样成立。海外的研究与公开资料里，写有“出现这种情况，就会这样”的经验规律。本公司用日本的公开数据（2024年4月〜2026年11月27日），核实了其中11条。原样成立的，一条也没有。命中的有2条，都是根据日本的规则与资料提出的预测。部分命中的有5条。未命中的有3条，无法检验的有1条。日本的市场，有与海外不同的地方：被买入的报价，按卖方定的价格原样支付；大型卖方的价格有参考标准；买方是输配电企业；输配电企业在市场之外也能确保待命。因此，本系列从日本的规则与公开数据出发，重新清点。",
+   "q": "海外研究中已经弄清的事，在日本的辅助服务市场也成立吗？"
   }
  ]
 }

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* Figures that do not fit the 712px text column widen beyond it rather than shrinking the type;
+   only when the screen is narrower than that do they scroll sideways inside. */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+.ja-tag{display:inline-block;margin-left:.35em;padding:0 .4em;font-size:.66em;font-weight:700;letter-spacing:.07em;color:#A07916;background:rgba(196,154,60,.15);border-radius:2px;vertical-align:.14em;text-decoration:none}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>Once fixed costs are recovered, it is ¥0.33 | ScienceX</title>
+<meta name="description" content="From the moment the year&#x27;s fixed costs are recovered, the ceiling is ¥0.33.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/en/column-bidding-ceiling-recovery">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-bidding-ceiling-recovery">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-bidding-ceiling-recovery">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-bidding-ceiling-recovery">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-bidding-ceiling-recovery">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Once fixed costs are recovered, it is ¥0.33 | ScienceX">
+<meta property="og:description" content="From the moment the year&#x27;s fixed costs are recovered, the ceiling is ¥0.33.">
+<meta property="og:url" content="https://www.scix.co.jp/en/column-bidding-ceiling-recovery">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Once fixed costs are recovered, it is ¥0.33 | ScienceX">
+<meta name="twitter:description" content="From the moment the year&#x27;s fixed costs are recovered, the ceiling is ¥0.33.">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-12-20">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Once fixed costs are recovered, it is ¥0.33 — The ceiling drops partway through the year | ScienceX",
+  "description": "From the moment the year's fixed costs are recovered, the ceiling is ¥0.33.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "Shinya Nakashima",
+    "url": "https://www.scix.co.jp/en/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-21",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://www.scix.co.jp/en/column-bidding-ceiling-recovery",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 41",
+    "url": "https://www.scix.co.jp/en/column-price-cap"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.scix.co.jp/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Knowledge",
+      "item": "https://www.scix.co.jp/en/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EPRX and Japan's Balancing Market: A Guide",
+      "item": "https://www.scix.co.jp/en/guide-balancing-market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Once fixed costs are recovered, it is ¥0.33 — The ceiling drops partway through the year",
+      "item": "https://www.scix.co.jp/en/column-bidding-ceiling-recovery"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 41 pages"><button type="button" class="sxgo" data-d="l" aria-label="Scroll left" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/en/column-price-cap" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">Overview</span></a></li><li><a class="sxa" target="_top" href="/en/column-price-cap-why" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="sxt">Why ¥10</span></a></li><li><a class="sxa" target="_top" href="/en/column-price-cap-after" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></span><span class="sxt">After</span></a></li><li><a class="sxa" target="_top" href="/en/column-price-cap-next" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sxt">¥7.21</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxt">Adder</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-law" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxt">Rules</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-costs" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span class="sxt">Costs</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-calc" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxt">Calculation</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-recovery" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">Recovered</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-market" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxt">Areas</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-monitoring" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="sxt">Monitoring</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-review" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg></span><span class="sxt">Review</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg></span><span class="sxt">Saturation</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation-volume" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxt">Volume</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation-pumped" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><span class="sxt">Pumped</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation-supply" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span><span class="sxt">Supply</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation-grid" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="sxt">Lines</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation-floor" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></svg></span><span class="sxt">Floor</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="Scroll right" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge" style="color:#555555;text-decoration:none">Knowledge</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge#cat-ceiling" style="color:#555555;text-decoration:none">Price caps</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/en/guide-balancing-market" style="color:#555555;text-decoration:none">EPRX and Japan's Balancing Market: A Guide</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">Once fixed costs are recovered, it is ¥0.33 — The ceiling drops partway through the year</span></nav>
+<div class="article-header c57head">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 50-7</span>
+      <span class="header-tag">Price ceilings and saturation</span>
+      <time class="header-date" datetime="2026-12-20">Published December 20, 2026</time><span class="header-upd">| Updated <time datetime="2026-12-21">December 21, 2026</time></span>
+    </div>
+    <h1>Once fixed costs are recovered, it is ¥0.33 <br><span class="c57sub">— The ceiling drops partway through the year</span></h1>
+  </div>
+</div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">Answer</span>From the moment the year's fixed costs are recovered, the ceiling is ¥0.33</h2>
+<figure class="c57fig c57big c57-fig cceil-f50_7-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">Figure 1</span>　The day the recoverable amount is reached (Tokyo, year 2)</figcaption><style>figure.cceil-f50_7-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cceil-f50_7-1 svg.c57-svg{display:block;width:100%;height:auto}figure.cceil-f50_7-1 .c57n{display:none}@media(max-width:900px){figure.cceil-f50_7-1 .c57w{display:none}figure.cceil-f50_7-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cceil-f50_7-1 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 592" role="img" aria-label="Tokyo, 2MW/8MWh, year 2. Lines of accumulated standby payments, assuming the full 2MW wins in every half-hour. They reach the recoverable amount of ¥32.55 million in about 40 days at September's price of ¥8.57 and in about 87 days at the September–20 December average of ¥3.89. At ¥0.50 for 1–20 December, a year brings ¥17.52 million and does not reach it. In a year without the capacity market it is ¥53.93 million: about 66 days at ¥8.57, about 144 days at ¥3.89. After it is reached, the ceiling is ¥0.33." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cceil-f50_7-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cceil-f50_7-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cceil-f50_7-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cceil-f50_7-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cceil-f50_7-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cceil-f50_7-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cceil-f50_7-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cceil-f50_7-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cceil-f50_7-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cceil-f50_7-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cceil-f50_7-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cceil-f50_7-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cceil-f50_7-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cceil-f50_7-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cceil-f50_7-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cceil-f50_7-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cceil-f50_7-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cceil-f50_7-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cceil-f50_7-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><line x1="30" y1="25.8" x2="56" y2="25.8" stroke="#1857A3" stroke-width="3.2" stroke-linecap="round"/><text x="64" y="31" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700">September price ¥8.57</text><line x1="283.3" y1="25.8" x2="309.3" y2="25.8" stroke="#257de0" stroke-width="3.2" stroke-linecap="round"/><text x="317.3" y="31" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700">Sep – 20 Dec average ¥3.89</text><line x1="582.9" y1="25.8" x2="608.9" y2="25.8" stroke="#8DBBEE" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 4"/><text x="616.9" y="31" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700">1–20 Dec price ¥0.50</text><text x="30" y="63" font-size="14" fill="#4A5568" text-anchor="start" font-weight="700">Accumulated standby payment (¥ million)</text><line x1="100" y1="363" x2="960" y2="363" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="92" y="368" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">0</text><line x1="100" y1="269.7" x2="960" y2="269.7" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="92" y="274.7" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">20</text><line x1="100" y1="176.3" x2="960" y2="176.3" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="92" y="181.4" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">40</text><line x1="100" y1="83" x2="960" y2="83" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="92" y="88" font-size="14" fill="#4A5568" text-anchor="end" font-weight="600">60</text><line x1="100" y1="211.1" x2="960" y2="211.1" stroke="#9A7A12" stroke-width="2.6" stroke-linecap="round"/><text x="960" y="203.1" font-size="15.5" fill="#9A7A12" text-anchor="end" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">Recoverable amount ¥32.55 million</text><line x1="100" y1="111.3" x2="960" y2="111.3" stroke="#4A5568" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 4"/><line x1="100" y1="363" x2="193.2" y2="211.1" stroke="#1857A3" stroke-width="3.2" stroke-linecap="round"/><line x1="193.2" y1="211.1" x2="254.5" y2="111.3" stroke="#1857A3" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 4"/><circle cx="193.2" cy="211.1" r="6" fill="#1857A3" stroke="#FFFFFF" stroke-width="2"/><text x="201.2" y="199.1" font-size="15" fill="#1857A3" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">About 40 days</text><line x1="100" y1="363" x2="305.4" y2="211.1" stroke="#257de0" stroke-width="3.2" stroke-linecap="round"/><line x1="305.4" y1="211.1" x2="440.3" y2="111.3" stroke="#257de0" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 4"/><circle cx="305.4" cy="211.1" r="6" fill="#257de0" stroke="#FFFFFF" stroke-width="2"/><text x="313.4" y="233.1" font-size="15" fill="#1857A3" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">About 87 days</text><line x1="100" y1="363" x2="960" y2="281.2" stroke="#8DBBEE" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 4"/><text x="960" y="273.2" font-size="15" fill="#1857A3" text-anchor="end" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">¥17.52 million in a year: not reached</text><rect x="404.1" y="65.9" width="563.9" height="42.4" rx="4" fill="#FFFFFF" opacity="0.9"/><text x="960" y="82.2" font-size="14" fill="#4A5568" text-anchor="end" font-weight="700"><tspan x="960" dy="0">Year without the capacity market: ¥53.93 million (about 66 days at</tspan><tspan x="960" dy="18.2">¥8.57, about 144 days at ¥3.89)</tspan></text><text x="100" y="383" font-size="14" fill="#4A5568" text-anchor="middle" font-weight="600">Apr</text><text x="314.4" y="383" font-size="14" fill="#4A5568" text-anchor="middle" font-weight="600">Jul</text><text x="531.2" y="383" font-size="14" fill="#4A5568" text-anchor="middle" font-weight="600">Oct</text><text x="747.9" y="383" font-size="14" fill="#4A5568" text-anchor="middle" font-weight="600">Jan</text><text x="948" y="383" font-size="14" fill="#4A5568" text-anchor="middle" font-weight="600">Mar</text><text x="30" y="421.7" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="800">Ceiling over the year (Apr – Mar)</text><text x="100" y="449.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">September price ¥8.57</text><rect x="100" y="455.1" width="93.3" height="20" rx="3" fill="#E8CF7A"/><rect x="193.3" y="455.1" width="766.7" height="20" rx="3" fill="#E8ECF3"/><text x="201.3" y="470.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">After that, the ceiling is ¥0.33</text><text x="100" y="499.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">Sep – 20 Dec average ¥3.89</text><rect x="100" y="505.1" width="205.5" height="20" rx="3" fill="#E8CF7A"/><rect x="305.5" y="505.1" width="654.5" height="20" rx="3" fill="#E8ECF3"/><text x="313.5" y="520.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">After that, the ceiling is ¥0.33</text><text x="100" y="549.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">1–20 Dec price ¥0.50</text><rect x="100" y="555.1" width="860" height="20" rx="3" fill="#E8CF7A"/><text x="108" y="570.1" font-size="14" fill="#9A7A12" text-anchor="start" font-weight="800">Fixed-cost adder ceiling all year</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 620" role="img" aria-label="Tokyo, 2MW/8MWh, year 2. Lines of accumulated standby payments, assuming the full 2MW wins in every half-hour. They reach the recoverable amount of ¥32.55 million in about 40 days at September's price of ¥8.57 and in about 87 days at the September–20 December average of ¥3.89. At ¥0.50 for 1–20 December, a year brings ¥17.52 million and does not reach it. In a year without the capacity market it is ¥53.93 million: about 66 days at ¥8.57, about 144 days at ¥3.89. After it is reached, the ceiling is ¥0.33." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cceil-f50_7-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cceil-f50_7-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cceil-f50_7-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cceil-f50_7-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cceil-f50_7-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cceil-f50_7-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cceil-f50_7-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cceil-f50_7-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cceil-f50_7-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cceil-f50_7-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cceil-f50_7-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cceil-f50_7-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cceil-f50_7-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cceil-f50_7-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cceil-f50_7-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cceil-f50_7-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cceil-f50_7-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cceil-f50_7-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cceil-f50_7-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><line x1="10" y1="14.8" x2="36" y2="14.8" stroke="#1857A3" stroke-width="3.2" stroke-linecap="round"/><text x="44" y="19.5" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">September price ¥8.57</text><line x1="10" y1="38.4" x2="36" y2="38.4" stroke="#257de0" stroke-width="3.2" stroke-linecap="round"/><text x="44" y="43.1" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">Sep – 20 Dec average ¥3.89</text><line x1="10" y1="62" x2="36" y2="62" stroke="#8DBBEE" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 4"/><text x="44" y="66.8" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">1–20 Dec price ¥0.50</text><text x="10" y="98.8" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700">Accumulated standby payment (¥ million)</text><line x1="52" y1="338.8" x2="350" y2="338.8" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="44" y="343.4" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">0</text><line x1="52" y1="265.4" x2="350" y2="265.4" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="44" y="270.1" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">20</text><line x1="52" y1="192.1" x2="350" y2="192.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="44" y="196.8" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">40</text><line x1="52" y1="118.8" x2="350" y2="118.8" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="44" y="123.4" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">60</text><line x1="52" y1="219.4" x2="350" y2="219.4" stroke="#9A7A12" stroke-width="2.6" stroke-linecap="round"/><text x="350" y="211.4" font-size="14" fill="#9A7A12" text-anchor="end" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">Recoverable amount ¥32.55 million</text><line x1="52" y1="141" x2="350" y2="141" stroke="#4A5568" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 4"/><line x1="52" y1="338.8" x2="84.3" y2="219.4" stroke="#1857A3" stroke-width="3.2" stroke-linecap="round"/><line x1="84.3" y1="219.4" x2="105.5" y2="141" stroke="#1857A3" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 4"/><circle cx="84.3" cy="219.4" r="6" fill="#1857A3" stroke="#FFFFFF" stroke-width="2"/><text x="133.2" y="239.4" font-size="13.5" fill="#1857A3" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">About 40 days</text><line x1="52" y1="338.8" x2="123.2" y2="219.4" stroke="#257de0" stroke-width="3.2" stroke-linecap="round"/><line x1="123.2" y1="219.4" x2="169.9" y2="141" stroke="#257de0" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 4"/><circle cx="123.2" cy="219.4" r="6" fill="#257de0" stroke="#FFFFFF" stroke-width="2"/><text x="133.2" y="257.4" font-size="13.5" fill="#1857A3" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">About 87 days</text><line x1="52" y1="338.8" x2="350" y2="274.5" stroke="#8DBBEE" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 4"/><text x="350" y="294.5" font-size="13.5" fill="#1857A3" text-anchor="end" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">¥17.52 million in a year: not reached</text><text x="58" y="135" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">¥53.93 million</text><text x="52" y="358.8" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">Apr</text><text x="126.3" y="358.8" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">Jul</text><text x="201.4" y="358.8" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">Oct</text><text x="276.5" y="358.8" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">Jan</text><text x="338" y="358.8" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">Mar</text><text x="10" y="385.1" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700"><tspan x="10" dy="0">Year without the capacity market: ¥53.93</tspan><tspan x="10" dy="16.9">million (about 66 days at ¥8.57, about 144</tspan><tspan x="10" dy="16.9">days at ¥3.89)</tspan></text><text x="10" y="450.8" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Ceiling over the year (Apr – Mar)</text><text x="10" y="477.6" font-size="13" fill="#0B1530" text-anchor="start" font-weight="700">September price ¥8.57</text><rect x="10" y="483.6" width="36.9" height="20" rx="3" fill="#E8CF7A"/><rect x="46.9" y="483.6" width="303.1" height="20" rx="3" fill="#E8ECF3"/><text x="54.9" y="498.6" font-size="13" fill="#0B1530" text-anchor="start" font-weight="700">After that, the ceiling is ¥0.33</text><text x="10" y="527.6" font-size="13" fill="#0B1530" text-anchor="start" font-weight="700">Sep – 20 Dec average ¥3.89</text><rect x="10" y="533.6" width="81.2" height="20" rx="3" fill="#E8CF7A"/><rect x="91.2" y="533.6" width="258.8" height="20" rx="3" fill="#E8ECF3"/><text x="99.2" y="548.6" font-size="13" fill="#0B1530" text-anchor="start" font-weight="700">After that, the ceiling is ¥0.33</text><text x="10" y="577.6" font-size="13" fill="#0B1530" text-anchor="start" font-weight="700">1–20 Dec price ¥0.50</text><rect x="10" y="583.6" width="340" height="20" rx="3" fill="#E8CF7A"/><text x="18" y="598.6" font-size="13" fill="#9A7A12" text-anchor="start" font-weight="800">Fixed-cost adder ceiling all year</text></svg></div><p class="c57figline">About 40 days at September's price, about 87 days at the average for September to 20 December. At December's price it is not reached even in a full year.</p></figure>
+<!-- c57-top:end -->
+</div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">The fixed-cost adder is an add-on that lasts until the year's fixed costs are recovered. Once they are recovered, it drops to ¥0.33, even partway through the year. When costs count as recovered changes the shape of the year's ceiling a great deal.</p>
+<h2 id="s1">1. The text says "after recovery, Type A"</h2>
+<p>The guideline says: "after the year's fixed costs have been recovered, the fixed-cost adder shall be that of Type A resources" (p. 6). Type A is ¥0.33, open to anyone.</p>
+<p>The most you may recover is the year's fixed costs minus income from other markets. For a 2MW/8MWh plant in Tokyo in year 2, that is ¥32,552,719 (<a class="c57x" target="_top" href="/en/column-bidding-ceiling-calc">50-3</a>). In a year when the capacity market is not subtracted, it is ¥53,934,784.</p>
+<h2 id="s2">2. Counting the whole standby payment, you get there fast</h2>
+<p>The text does not say what counts towards "recovered". If you read it as counting the whole standby payment, the day you reach the amount depends on the price.</p>
+<p>Assume all 2MW is bought in every 30 minutes. Counting with prices in Tokyo's battery-only category gives the following.</p>
+<ul><li>September average of ¥8.57: ¥17,140 per 30 minutes. You reach it in about 40 days.</li><li>Average of ¥3.89 for 1 September to 20 December: you reach it in about 87 days.</li><li>Average of ¥0.50 for 1–20 December: even if bought all year, it is ¥17.52 million, and you do not reach it.</li></ul>
+<p>After the ¥10 cap, prices changed a lot from month to month. So the day you reach it moves from a month to "never". In a year when the capacity market is not subtracted, the larger amount makes it later: about 66 days at September's price and about 144 days at the September to 20 December average.</p>
+<h2 id="s3">3. Counting only the fixed-cost adder's share, you do not get there until the year ends</h2>
+<p>The other reading counts only the part of the payment received that comes from the fixed-cost adder. Read this way, recovery comes at the end of the year. That year's fixed-cost adder is a value set so that the recoverable amount is recovered over a full year.</p>
+<p>Depending on the reading, the height of the ceiling differs for most of the year. So decide your own way of counting first, and keep it on paper.</p>
+<h2 id="s4">4. The government pointed to a case of early recovery</h2>
+<p>The government's Surveillance Commission issued its report on April to June 2026 on 29 September. It covered 12 companies and 56 cases.</p>
+<p>In one case, a full year's fixed costs had been recovered in just the 3 months from April to June. It was a bundle of output offered by changing how factories use electricity. The explanation was that circumstances had changed and the volume offered had risen sharply.</p>
+<p>The secretariat wrote: "Offer behaviour that recovers the whole year's fixed costs in the first quarter alone cannot necessarily be called appropriate." It said that when the assumption about the volume that can be offered drifted from reality, the price should have been reviewed. After recovery, this case had been offering on the Type A basis.</p>
+<p>For resources that have recovered their costs, the secretariat said it would keep watching for offers above the sum of ¥0.33 and opportunity cost.</p>
+<figure class="c57fig c57big c57-fig cceil-f50_7-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">Figure 2</span>　2 types of income estimate</figcaption><style>figure.cceil-f50_7-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cceil-f50_7-2 svg.c57-svg{display:block;width:100%;height:auto}figure.cceil-f50_7-2 .c57n{display:none}@media(max-width:900px){figure.cceil-f50_7-2 .c57w{display:none}figure.cceil-f50_7-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cceil-f50_7-2 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 342" role="img" aria-label="2 types of income estimate. The build-up type stacks opportunity cost and the fixed-cost adder and assumes you offer at that price. The actual type multiplies exchange prices by the share of offers won. 3 reasons the actual type comes out high: it includes wins near the cap, it assumes the area's average win rate, and it tends to use high months." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cceil-f50_7-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cceil-f50_7-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cceil-f50_7-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cceil-f50_7-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cceil-f50_7-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cceil-f50_7-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cceil-f50_7-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cceil-f50_7-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cceil-f50_7-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cceil-f50_7-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cceil-f50_7-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cceil-f50_7-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cceil-f50_7-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cceil-f50_7-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cceil-f50_7-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cceil-f50_7-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cceil-f50_7-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cceil-f50_7-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cceil-f50_7-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="32" y="23" width="300" height="179.2" rx="12" fill="#1F2A48" opacity=".06"/><rect x="30" y="20" width="300" height="179.2" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(180 86) scale(1.000)"><g transform="translate(-30 0) scale(1.000)"><g transform="translate(0 0) scale(1.200)"><ellipse cx="1" cy="1.5" rx="20" ry="3" fill="#1F2A48" opacity=".10"/><rect x="-17" y="-6.5" width="34" height="6.5" rx="1.6" fill="#E8CF7A" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-3.3" x2="13" y2="-3.3" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-16.2" y="-13" width="34" height="6.5" rx="1.6" fill="#E8CF7A" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-9.8" x2="13" y2="-9.8" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-4.5" y="-13.8" width="9" height="13.8" rx="1" fill="#F7F1DC" stroke="#B9A35A" stroke-width="0.6"/></g></g><g transform="translate(20 0) scale(1.000)"><g transform="translate(0 0) scale(1.200)"><ellipse cx="1" cy="1.5" rx="20" ry="3" fill="#1F2A48" opacity=".10"/><rect x="-17" y="-6.5" width="34" height="6.5" rx="1.6" fill="#C9A227" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-3.3" x2="13" y2="-3.3" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-16.2" y="-13" width="34" height="6.5" rx="1.6" fill="#C9A227" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-9.8" x2="13" y2="-9.8" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-17" y="-19.5" width="34" height="6.5" rx="1.6" fill="#C9A227" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-16.3" x2="13" y2="-16.3" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-16.2" y="-26" width="34" height="6.5" rx="1.6" fill="#C9A227" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-22.8" x2="13" y2="-22.8" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-4.5" y="-26.8" width="9" height="26.8" rx="1" fill="#F7F1DC" stroke="#B9A35A" stroke-width="0.6"/></g></g><text x="-5" y="-36" font-size="22" fill="#1F2A48" text-anchor="middle" font-weight="800">+</text></g><text x="46" y="114" font-size="19" fill="#1F2A48" text-anchor="start" font-weight="800">Build-up type</text><text x="46" y="138.9" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="46" dy="0">Stack opportunity cost +</tspan><tspan x="46" dy="19.5">fixed-cost adder and assume</tspan><tspan x="46" dy="19.5">you offer at that price</tspan></text><rect x="672" y="23" width="300" height="179.2" rx="12" fill="#1F2A48" opacity=".06"/><rect x="670" y="20" width="300" height="179.2" rx="12" fill="#FFFFFF" stroke="#257de0" stroke-width="1.8"/><g transform="translate(820 100) scale(1.000)"><g transform="translate(0 0) scale(0.500)"><ellipse cx="4" cy="1.5" rx="66" ry="4.5" fill="#1F2A48" opacity=".10"/><rect x="-46" y="-26" width="5" height="26" rx="1" fill="#6E7785"/><rect x="37" y="-26" width="5" height="26" rx="1" fill="#6E7785"/><polygon points="54,-102 59.5,-106 59.5,-28 54,-24" fill="#141C33" stroke="#0E1528" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-58,-102 -52.5,-106 59.5,-106 54,-102" fill="#2B375A" stroke="#0E1528" stroke-width="0.8" stroke-linejoin="round"/><rect x="-58" y="-102" width="112" height="78" rx="0" fill="#1F2A48" stroke="#0E1528" stroke-width="0.8"/><line x1="-52" y1="-79.5" x2="48" y2="-79.5" stroke="#34416B" stroke-width="0.7" stroke-linecap="round"/><line x1="-52" y1="-63" x2="48" y2="-63" stroke="#34416B" stroke-width="0.7" stroke-linecap="round"/><line x1="-52" y1="-46.5" x2="48" y2="-46.5" stroke="#34416B" stroke-width="0.7" stroke-linecap="round"/><rect x="-48" y="-35.5" width="7" height="5.5" rx="0" fill="#5C82C8"/><rect x="-36" y="-38.8" width="7" height="8.8" rx="0" fill="#5C82C8"/><rect x="-24" y="-34.4" width="7" height="4.4" rx="0" fill="#5C82C8"/><rect x="-12" y="-41" width="7" height="11" rx="0" fill="#5C82C8"/><rect x="0" y="-37.1" width="7" height="7.2" rx="0" fill="#5C82C8"/><rect x="12" y="-43.2" width="7" height="13.2" rx="0" fill="#5C82C8"/><rect x="24" y="-38.2" width="7" height="8.2" rx="0" fill="#5C82C8"/><rect x="36" y="-36" width="7" height="6.1" rx="0" fill="#5C82C8"/><path d="M-50,-52 L-38,-60 L-26,-54 L-14,-72 L-2,-64 L10,-80 L22,-70 L34,-84 L46,-76" fill="none" stroke="#7FD3A8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46" cy="-76" r="2.6" fill="#7FD3A8"/><g transform="translate(82 0) scale(0.800)"><ellipse cx="4" cy="1.5" rx="15" ry="4.5" fill="#1F2A48" opacity=".10"/><polygon points="-3.6,-118 3.6,-118 5.6,0 -5.6,0" fill="url(#cceil-f50_7-2w-pole)" stroke="#8A94A6" stroke-width="0.6" stroke-linejoin="round"/><rect x="-4.2" y="-121" width="8.4" height="3.2" rx="1" fill="#8A94A6"/><rect x="-24" y="-106" width="48" height="4.2" rx="1" fill="#7E8796" stroke="#5E6775" stroke-width="0.4"/><rect x="-21.2" y="-113.5" width="4.4" height="7.5" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><rect x="-22.2" y="-115.5" width="6.4" height="2.6" rx="1" fill="#C9CED6" stroke="#7D8797" stroke-width="0.4"/><rect x="-2.2" y="-113.5" width="4.4" height="7.5" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><rect x="-3.2" y="-115.5" width="6.4" height="2.6" rx="1" fill="#C9CED6" stroke="#7D8797" stroke-width="0.4"/><rect x="16.8" y="-113.5" width="4.4" height="7.5" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><rect x="15.8" y="-115.5" width="6.4" height="2.6" rx="1" fill="#C9CED6" stroke="#7D8797" stroke-width="0.4"/></g><path d="M67,-88 Q100,-74 118,-92" fill="none" stroke="#5B6472" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M67,-86.2 Q100,-68 118,-86" fill="none" stroke="#5B6472" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M67,-84.4 Q100,-62 118,-80" fill="none" stroke="#5B6472" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/></g></g><text x="686" y="128.1" font-size="19" fill="#1F2A48" text-anchor="start" font-weight="800">Actual type</text><text x="686" y="152.9" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="686" dy="0">Exchange price × share of</tspan><tspan x="686" dy="19.5">offers won</tspan></text><text x="500" y="49.6" font-size="15" fill="#4A5568" text-anchor="middle" font-weight="800">Same plant, but</text><line x1="560" y1="109.6" x2="649" y2="109.6" stroke="#257de0" stroke-width="3" stroke-linecap="round"/><polygon points="660,109.6 649,115.6 649,103.5" fill="#257de0"/><text x="500" y="88.8" font-size="16" fill="#1857A3" text-anchor="middle" font-weight="800"><tspan x="500" dy="0">The actual type tends to come</tspan><tspan x="500" dy="20.8">out high</tspan></text><text x="30" y="237.2" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">3 reasons it comes out high</text><rect x="32" y="254.2" width="300" height="82.5" rx="12" fill="#1F2A48" opacity=".06"/><rect x="30" y="251.2" width="300" height="82.5" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><circle cx="56" cy="272.5" r="14" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="56" y="278.3" font-size="16.1" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><text x="78" y="277.4" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="78" dy="0">Actual prices include wins</tspan><tspan x="78" dy="19.5">near the cap</tspan></text><rect x="352" y="254.2" width="300" height="82.5" rx="12" fill="#1F2A48" opacity=".06"/><rect x="350" y="251.2" width="300" height="82.5" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><circle cx="376" cy="272.5" r="14" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="376" y="278.3" font-size="16.1" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><text x="398" y="277.4" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="398" dy="0">It assumes you win at the</tspan><tspan x="398" dy="19.5">area's average rate</tspan></text><rect x="672" y="254.2" width="300" height="82.5" rx="12" fill="#1F2A48" opacity=".06"/><rect x="670" y="251.2" width="300" height="82.5" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><circle cx="696" cy="272.5" r="14" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="696" y="278.3" font-size="16.1" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><text x="718" y="277.4" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="718" dy="0">It tends to use high</tspan><tspan x="718" dy="19.5">months (Tokyo: Sep ¥8.57,</tspan><tspan x="718" dy="19.5">Dec ¥0.50)</tspan></text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 430" role="img" aria-label="2 types of income estimate. The build-up type stacks opportunity cost and the fixed-cost adder and assumes you offer at that price. The actual type multiplies exchange prices by the share of offers won. 3 reasons the actual type comes out high: it includes wins near the cap, it assumes the area's average win rate, and it tends to use high months." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cceil-f50_7-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cceil-f50_7-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cceil-f50_7-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cceil-f50_7-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cceil-f50_7-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cceil-f50_7-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cceil-f50_7-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cceil-f50_7-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cceil-f50_7-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cceil-f50_7-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cceil-f50_7-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cceil-f50_7-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cceil-f50_7-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cceil-f50_7-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cceil-f50_7-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cceil-f50_7-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cceil-f50_7-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cceil-f50_7-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cceil-f50_7-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="10" y="11" width="344" height="100.8" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="8" width="344" height="100.8" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(304 78.4) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><g transform="translate(-30 0) scale(1.000)"><g transform="translate(0 0) scale(1.200)"><ellipse cx="1" cy="1.5" rx="20" ry="3" fill="#1F2A48" opacity=".10"/><rect x="-17" y="-6.5" width="34" height="6.5" rx="1.6" fill="#E8CF7A" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-3.3" x2="13" y2="-3.3" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-16.2" y="-13" width="34" height="6.5" rx="1.6" fill="#E8CF7A" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-9.8" x2="13" y2="-9.8" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-4.5" y="-13.8" width="9" height="13.8" rx="1" fill="#F7F1DC" stroke="#B9A35A" stroke-width="0.6"/></g></g><g transform="translate(20 0) scale(1.000)"><g transform="translate(0 0) scale(1.200)"><ellipse cx="1" cy="1.5" rx="20" ry="3" fill="#1F2A48" opacity=".10"/><rect x="-17" y="-6.5" width="34" height="6.5" rx="1.6" fill="#C9A227" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-3.3" x2="13" y2="-3.3" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-16.2" y="-13" width="34" height="6.5" rx="1.6" fill="#C9A227" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-9.8" x2="13" y2="-9.8" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-17" y="-19.5" width="34" height="6.5" rx="1.6" fill="#C9A227" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-16.3" x2="13" y2="-16.3" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-16.2" y="-26" width="34" height="6.5" rx="1.6" fill="#C9A227" stroke="#9A7A12" stroke-width="0.8"/><line x1="-13" y1="-22.8" x2="13" y2="-22.8" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round" opacity=".5"/><rect x="-4.5" y="-26.8" width="9" height="26.8" rx="1" fill="#F7F1DC" stroke="#B9A35A" stroke-width="0.6"/></g></g><text x="-5" y="-36" font-size="22" fill="#1F2A48" text-anchor="middle" font-weight="800">+</text></g></g><text x="20" y="34.7" font-size="15.5" fill="#1F2A48" text-anchor="start" font-weight="800">Build-up type</text><text x="20" y="57" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="20" dy="0">Stack opportunity cost +</tspan><tspan x="20" dy="17.6">fixed-cost adder and assume</tspan><tspan x="20" dy="17.6">you offer at that price</tspan></text><rect x="10" y="121.8" width="344" height="83.2" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="118.8" width="344" height="83.2" rx="12" fill="#FFFFFF" stroke="#257de0" stroke-width="1.8"/><g transform="translate(300 186) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><g transform="translate(0 0) scale(0.500)"><ellipse cx="4" cy="1.5" rx="66" ry="4.5" fill="#1F2A48" opacity=".10"/><rect x="-46" y="-26" width="5" height="26" rx="1" fill="#6E7785"/><rect x="37" y="-26" width="5" height="26" rx="1" fill="#6E7785"/><polygon points="54,-102 59.5,-106 59.5,-28 54,-24" fill="#141C33" stroke="#0E1528" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-58,-102 -52.5,-106 59.5,-106 54,-102" fill="#2B375A" stroke="#0E1528" stroke-width="0.8" stroke-linejoin="round"/><rect x="-58" y="-102" width="112" height="78" rx="0" fill="#1F2A48" stroke="#0E1528" stroke-width="0.8"/><line x1="-52" y1="-79.5" x2="48" y2="-79.5" stroke="#34416B" stroke-width="0.7" stroke-linecap="round"/><line x1="-52" y1="-63" x2="48" y2="-63" stroke="#34416B" stroke-width="0.7" stroke-linecap="round"/><line x1="-52" y1="-46.5" x2="48" y2="-46.5" stroke="#34416B" stroke-width="0.7" stroke-linecap="round"/><rect x="-48" y="-35.5" width="7" height="5.5" rx="0" fill="#5C82C8"/><rect x="-36" y="-38.8" width="7" height="8.8" rx="0" fill="#5C82C8"/><rect x="-24" y="-34.4" width="7" height="4.4" rx="0" fill="#5C82C8"/><rect x="-12" y="-41" width="7" height="11" rx="0" fill="#5C82C8"/><rect x="0" y="-37.1" width="7" height="7.2" rx="0" fill="#5C82C8"/><rect x="12" y="-43.2" width="7" height="13.2" rx="0" fill="#5C82C8"/><rect x="24" y="-38.2" width="7" height="8.2" rx="0" fill="#5C82C8"/><rect x="36" y="-36" width="7" height="6.1" rx="0" fill="#5C82C8"/><path d="M-50,-52 L-38,-60 L-26,-54 L-14,-72 L-2,-64 L10,-80 L22,-70 L34,-84 L46,-76" fill="none" stroke="#7FD3A8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46" cy="-76" r="2.6" fill="#7FD3A8"/><g transform="translate(82 0) scale(0.800)"><ellipse cx="4" cy="1.5" rx="15" ry="4.5" fill="#1F2A48" opacity=".10"/><polygon points="-3.6,-118 3.6,-118 5.6,0 -5.6,0" fill="url(#cceil-f50_7-2n-pole)" stroke="#8A94A6" stroke-width="0.6" stroke-linejoin="round"/><rect x="-4.2" y="-121" width="8.4" height="3.2" rx="1" fill="#8A94A6"/><rect x="-24" y="-106" width="48" height="4.2" rx="1" fill="#7E8796" stroke="#5E6775" stroke-width="0.4"/><rect x="-21.2" y="-113.5" width="4.4" height="7.5" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><rect x="-22.2" y="-115.5" width="6.4" height="2.6" rx="1" fill="#C9CED6" stroke="#7D8797" stroke-width="0.4"/><rect x="-2.2" y="-113.5" width="4.4" height="7.5" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><rect x="-3.2" y="-115.5" width="6.4" height="2.6" rx="1" fill="#C9CED6" stroke="#7D8797" stroke-width="0.4"/><rect x="16.8" y="-113.5" width="4.4" height="7.5" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><rect x="15.8" y="-115.5" width="6.4" height="2.6" rx="1" fill="#C9CED6" stroke="#7D8797" stroke-width="0.4"/></g><path d="M67,-88 Q100,-74 118,-92" fill="none" stroke="#5B6472" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M67,-86.2 Q100,-68 118,-86" fill="none" stroke="#5B6472" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M67,-84.4 Q100,-62 118,-80" fill="none" stroke="#5B6472" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/></g></g></g><text x="20" y="145.5" font-size="15.5" fill="#1F2A48" text-anchor="start" font-weight="800">Actual type</text><text x="20" y="167.8" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="20" dy="0">Exchange price × share of</tspan><tspan x="20" dy="17.6">offers won</tspan></text><text x="10" y="225.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">3 reasons it comes out high</text><rect x="10" y="241.2" width="344" height="55.1" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="238.2" width="344" height="55.1" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><circle cx="32" cy="256.6" r="14" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="32" y="262.4" font-size="16.1" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><text x="54" y="261.1" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="54" dy="0">Actual prices include wins near the</tspan><tspan x="54" dy="17.6">cap</tspan></text><rect x="10" y="304.4" width="344" height="55.1" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="301.4" width="344" height="55.1" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><circle cx="32" cy="319.7" r="14" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="32" y="325.5" font-size="16.1" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><text x="54" y="324.2" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="54" dy="0">It assumes you win at the area's</tspan><tspan x="54" dy="17.6">average rate</tspan></text><rect x="10" y="367.5" width="344" height="55.1" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="364.5" width="344" height="55.1" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><circle cx="32" cy="382.8" r="14" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="32" y="388.6" font-size="16.1" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><text x="54" y="387.3" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="54" dy="0">It tends to use high months (Tokyo:</tspan><tspan x="54" dy="17.6">Sep ¥8.57, Dec ¥0.50)</tspan></text></svg></div><p class="c57figline">One builds up from the formula; the other multiplies by actual prices. For the same plant, the numbers that come out differ a lot.</p></figure>
+<h2 id="s5">5. There are 2 types of income estimate</h2>
+<p>Estimates of a plant's income differ widely depending on who makes them. Most are one of these 2 types.</p>
+<ul><li>Build-up type: following the formula, stack opportunity cost and the fixed-cost adder, and assume the plant offers at that price.</li><li>Results type: multiply the exchange's actual prices by the share of offers that were bought.</li></ul>
+<p>The results type tends to come out higher, for 3 reasons.</p>
+<ul><li>Actual prices include offers bought near the cap. The build-up type only goes as high as you can explain with your own formula.</li><li>The results type assumes you are bought at the area's average share. If you offer high, the share falls.</li><li>It tends to use prices from high months. Tokyo was ¥8.57 in September and ¥0.50 for 1–20 December.</li></ul>
+<p>When you compare 2 estimates, first put them on the same type. Before comparing, ask 3 things. Is the price from the formula or from results, and from which months? What share did they assume would be bought? Did they include the ¥0.33 after recovery?</p>
+<p>Revenue for a 2MW plant counted at current prices is in "<a class="c57x" target="_top" href="/en/column-bess-earnings">Where, and how much, can a 2MW battery storage plant earn?</a>", area by area.</p>
+<h2 id="check">What to check for your own company</h2>
+<ul class="c57chk"><li>Ask your aggregator how it counts "recovered": the whole standby payment, or only the fixed-cost adder's share.</li><li>Ask the same company whether it records, every quarter, the amount recovered and the volume offered.</li><li>Ask whoever built your income model which of the 2 types they used.</li></ul>
+<p class="c57next">After the ¥10 cap, how did standby prices move in each area? <a class="c57x" target="_top" href="/en/column-bidding-ceiling-market">50-4</a> lines up the 9 areas month by month.</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 41 pages"><p class="sxf-lb"><b>COLUMN 41</b>This series has 18 parts. You have just read part 9.</p><a class="sxf-next" target="_top" href="/en/column-bidding-ceiling-market" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-k">Read next　COLUMN 50-4 Areas</span><span class="sxf-t">Primary offline prices after the ¥10 cap</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/en/column-price-cap" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 41 Overview</span><span class="sxf-h">What is the price cap in Japan&#x27;s balancing market?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-price-cap-why" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="sxf-tx"><span class="sxf-n">41-2 Why ¥10</span><span class="sxf-h">Why was the cap lowered to ¥10?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-price-cap-after" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></span><span class="sxf-tx"><span class="sxf-n">41-3 After</span><span class="sxf-h">After the ¥10 cap, how did prices and money move?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-price-cap-next" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sxf-tx"><span class="sxf-n">41-4 ¥7.21</span><span class="sxf-h">Will the balancing market cap fall to ¥7.21?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50 Adder</span><span class="sxf-h">The balancing market&#x27;s second ceiling</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-law" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-2 Rules</span><span class="sxf-h">The latest Balancing Market Guideline</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-costs" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-6 Costs</span><span class="sxf-h">Costs that go into the fixed-cost adder, and income that is subtracted</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-calc" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-3 Calculation</span><span class="sxf-h">Counting the fixed-cost adder from published figures</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-recovery" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-7 Recovered<span class="sxf-here">You are here</span></span><span class="sxf-h">Once fixed costs are recovered, it is ¥0.33</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-market" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-4 Areas</span><span class="sxf-h">Primary offline prices after the ¥10 cap</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-monitoring" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-5 Monitoring</span><span class="sxf-h">Who has watched ΔkW prices, and how</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-review" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-8 Review</span><span class="sxf-h">Monitoring the balancing market in fiscal 2027, and proposed revisions to the guideline</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47 Saturation</span><span class="sxf-h">Are batteries saturating Japan&#x27;s balancing market?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation-volume" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47-2 Volume</span><span class="sxf-h">The balancing market&#x27;s volume sought and the move to 1σ</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation-pumped" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47-5 Pumped</span><span class="sxf-h">Why the balancing market&#x27;s volume sought did not grow</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation-supply" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47-3 Supply</span><span class="sxf-h">When and where will batteries arrive?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation-grid" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47-6 Lines</span><span class="sxf-h">The years interconnection lines link the areas</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation-floor" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47-4 Floor</span><span class="sxf-h">Where will balancing market prices stop?</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">How the numbers are handled</h2>
+<ul class="c57notes"><li>The day the amount is reached is an upper-side guide, assuming 2,000kW is bought in every 30 minutes. The most you may recover is ¥32,552,719 for Tokyo in year 2 (<a class="c57x" target="_top" href="/en/column-bidding-ceiling-calc">50-3</a>). Days = recoverable amount ÷ (price × 2,000kW) ÷ 48. At ¥8.57, 1,899 half-hours = 39.6 days; at ¥3.89, 4,184 half-hours = 87.2 days.</li><li>In a year when the capacity market is not subtracted, the recoverable amount is ¥53,934,784: at ¥8.57, 3,147 half-hours = 65.6 days; at ¥3.89, 6,932 half-hours = 144.4 days.</li><li>Prices are averages weighted by volume bought in Tokyo's battery-only category, counted by ScienceX from the exchange's trading results. September and October are final figures; 1 November to 20 December are preliminary.</li><li>The ¥17.52 million counted for a year at December's price is ¥0.50 × 2,000kW × 48 × 365 days.</li><li>Recovery rates in the 24th meeting ranged from 4% to 117% overall (including recovery after moving to Type A). Excluding the one case above, 4% to 46%.</li></ul>
+<h2 id="sources">Sources</h2>
+<ul class="source-list"><li>Ministry of Economy, Trade and Industry, "Balancing Market Guideline" (需給調整市場ガイドライン), revised 13 March 2026 <a href="https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf" target="_blank" rel="noopener">https://www.egc.meti.go.jp/info/guideline/pdf/20260313001a.pdf</a></li><li>Electricity and Gas Market Surveillance Commission, 24th meeting of the Expert Committee on System Design and Market Surveillance, Material 4 (電力・ガス取引監視等委員会 第24回 制度設計・監視専門会合 資料4), 29 September 2026 <a href="https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/pdf/024_04_00.pdf" target="_blank" rel="noopener">https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/pdf/024_04_00.pdf</a></li><li>Electric Power Reserve Exchange, "Trading results" (取引結果) (Primary offline, delivery from 1 September to 20 December 2026) <a href="https://www.eprx.or.jp/information/results.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/results.php</a></li><li>ScienceX, "<a class="c57x" target="_top" href="/en/column-bess-earnings">Where, and how much, can a 2MW battery storage plant earn?</a>" (2MWの蓄電所は、いくら稼げるか), 20 December 2026 <a target="_top" href="/en/column-bess-earnings" hreflang="ja">https://www.scix.co.jp/en/column-bess-earnings</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/en/knowledge" class="back-link c57back">← Back to Knowledge</a>
+<!-- scix-related-block:begin -->
+<!-- scix-readnext: Related reading -->
+<aside data-scix-readnext style="margin:32px 0;padding:14px 20px 10px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif">
+  <div style="font-size:12px;font-weight:700;color:#555555;letter-spacing:.08em;margin-bottom:2px">Related reading</div>
+  <a target="_top" href="/en/column-day-ahead" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">What is the move to day-ahead trading in Japan's balancing market? — Offers the day before, for every 30 minutes →</a>
+</aside>
+<!-- scix-guide: glossary -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0;font-size:13px;color:#555555">Terms used here: <a target="_top" href="/en/glossary" style="color:#1F2A48">glossary</a></p>
+  <p style="margin:8px 0 0;font-size:13px;color:#555555">Market numbers: <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">Battery Storage Market Data</a> · <a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600">Battery Storage Market Notes</a></p>
+</aside>
+<!-- scix-related-block:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">The big picture on this topic: <a target="_top" href="/en/guide-balancing-market" style="color:#1F2A48;font-weight:700">EPRX and Japan's Balancing Market: A Guide →</a></p>
+<!-- scix-cluster:end -->
+<!-- scix-entry-end:begin -->
+<p class="scix-entry" data-scix-entry="end" data-placement="col-end" data-nosnippet>To see how this applies to real projects, browse the ones on sale now. <a target="_top" href="https://dealroom.scix.co.jp/en?src=col-bidding-ceiling-recovery-en&amp;pos=end" data-cta="col-end" data-cta-target="market">See projects for sale on Chikudensho Market (no sign-up) →</a></p>
+<!-- scix-entry-end:end -->
+<div class="author-box">
+  <div class="ab-label">Supervised by</div>
+  <div><span class="ab-name"><a href="/en/company" target="_top" rel="author">Shinya Nakashima, Ph.D. (Eng.)</a></span> — Representative Director, Science X Inc.</div>
+  <p style="margin:6px 0 0">Works on the development, sale and technical due diligence of grid-scale battery storage plants in Japan. This column is written and supervised on the basis of that hands-on transaction and due-diligence practice. This English edition is a translation of the Japanese original; for legal and tax matters, the Japanese primary sources govern.</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝フォーム、副＝解説ページ -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">Shall we review your deals on post–September 1 prices?</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">We will go through the deals you hold or are evaluating with the prices after the ¥10 cap, and the ¥7.21 step that has not been decided.</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://www.scix.co.jp/en/contact" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">Contact us &rarr;</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">Opens our contact form. Four fields only &mdash; enquiry type, name, company and email. Prices and documents are on Chikudensho Market after free registration.</p>
+  </div>
+</div>
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">Where to go next</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Projects for sale on Chikudensho Market<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">No registration to browse →</span></a><a target="_top" href="/en/contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Selling a project? Contact us<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">We buy it or introduce a buyer →</span></a><a target="_top" href="/en/research/data" data-cta="end" data-cta-target="site-en/report/data" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Battery Storage Market Data<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">JEPX and capacity prices →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained for Wix HTML embed -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/en" class="scix-footer-logo" aria-label="ScienceX Home">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX — Science X Inc."
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.</div>
+        8-2 Nihonbashi Koamicho, Chuo-ku, Tokyo 103-0016, Japan<br>
+        BIZMARKS Nihonbashi Kayabacho<br>
+        TEL: <a href="tel:+81366913484">+81-3-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
+        <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
+        <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
+        <a href="/en/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Glossary</a>
+        <a href="/en/market-entry-guide" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Entry Guide</a>
+        <a href="/en/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Company</a>
+        <a href="/en/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Contact</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/en/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Sell on Chikudensho Market</a>
+        <a href="/en/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Notes: Daily Outlook</a>
+        <a href="/en/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Notes: Monthly Issue (on the 1st)</a>
+        <a href="https://dealroom.scix.co.jp/en/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">BESS Revenue by Area (best and typical)</a>
+        <a href="https://dealroom.scix.co.jp/en/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Battery storage companies</a>
+        <a href="https://dealroom.scix.co.jp/en/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Log in</a>
+        <a href="https://dealroom.scix.co.jp/en/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Sign up free</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>

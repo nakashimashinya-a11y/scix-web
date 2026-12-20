@@ -38,9 +38,9 @@
         ["column-buyer-structures", "column-biz"],
         ["column-project-price", "column-pricing", "column-construction-cost", "column-construction-cost-yen", "column-construction-cost-extra", "column-construction-cost-quote", "column-project-price-area", "column-project-price-forms", "column-project-price-seller"],
         ["column-revenue", "column-revenue-payment", "column-long-term-contract-japan", "column-financing-collateral", "column-financing-cases", "column-financing-review", "column-regional-revenue", "column-cashflow", "column-somosomo-20", "column-long-term-contract", "column-merchant"],
-        ["column-trading", "column-transfer", "column-buyer-check", "column-contract-flow", "column-financing", "column-foreign-investor"],
+        ["column-trading", "column-buyer-structures-payment", "column-buyer-structures-track", "column-buyer-structures-spc", "column-buyer-check-site", "column-buyer-check-equipment", "column-buyer-check-contract", "column-foreign-investor-fefta", "column-foreign-investor-tax", "column-transfer", "column-buyer-check", "column-contract-flow", "column-financing", "column-foreign-investor"],
         ["column-bess-buyer-questions", "column-bess-buyer-questions-grid", "column-bess-buyer-questions-land", "column-bess-buyer-questions-site", "column-bess-buyer-questions-equipment", "column-bess-buyer-questions-operating", "column-bess-buyer-questions-unasked"],
-        ["column-om", "column-aggregators", "column-aggregator-fee", "column-bess-insurance"]
+        ["column-om", "column-om-engineer", "column-om-workload", "column-om-downtime", "column-om-replace", "column-om-network", "column-om-fire", "column-bess-insurance-amount", "column-bess-insurance-bi", "column-bess-insurance-claim", "column-hazard-eal-calc", "column-hazard-eal-quake", "column-hazard-eal-check", "column-aggregators", "column-aggregators-models", "column-aggregators-contract", "column-aggregators-self", "column-aggregator-fee", "column-bess-insurance"]
       ]
     },
     {
@@ -81,7 +81,7 @@
         ["column-grid", "column-grid-charging", "column-nonfirm"],
         ["column-jcstar-2027", "column-om", "column-bess-insurance", "column-aggregators-roster", "column-aggregators-volume", "column-aggregators-switching"],
         ["column-cubicle-transformer", "column-cubicle-transformer-cubicle", "column-cubicle-transformer-transformer", "column-cubicle-transformer-siting", "column-cubicle-transformer-law", "column-cubicle-transformer-supply", "column-cubicle-transformer-future"],
-        ["column-price-cap", "column-balancing-saturation", "column-somosomo-16"],
+        ["column-price-cap", "column-price-cap-why", "column-price-cap-after", "column-price-cap-next", "column-bidding-ceiling-costs", "column-bidding-ceiling-recovery", "column-bidding-ceiling-review", "column-balancing-saturation-pumped", "column-balancing-saturation-grid", "column-balancing-saturation", "column-somosomo-16"],
         ["column-low-voltage", "column-low-voltage-safety", "column-low-voltage-apply", "column-low-voltage-utilities", "column-low-voltage-split", "column-low-voltage-market"]
       ]
     },

@@ -37,31 +37,31 @@ more: Read more → [Noise at battery storage plants — where the sound comes f
 
 A flood hazard map is a life-safety (evacuation) map under the Flood Control Act; what it draws is the worst case at an annual exceedance probability of 1/1000 or less. Use its colors as a yes/no filter and you don't remove risk, you just trade it for another one, such as hillside sites with landslide risk and earthwork.
 
-Since December 2022, MLIT has been rolling out multi-stage inundation maps that show the same land's depth from 1/10 up to the maximum assumed scale. Combined with the Flood Control Economic Survey Manual, a location hazard becomes an Expected Annual Loss (EAL) in yen. In a model calculation we built ourselves (HV 2 MW / 8 MWh, ¥400M depreciable asset, illustrative probability bands for a riverside site), the EAL comes to about ¥16M a year; raising the equipment foundation by 1 m nearly halves it, to about ¥7.2M a year.
+MLIT publishes flood risk maps that show the depth of water on the same land for rain that comes once in 10, 30, 50 and 100 years, plus the river's planned scale (108 river systems, mainly rivers the national government manages). Combined with the damage ratios in the national flood-control manual (the Flood Control Economic Survey Manual, July 2025 edition), a location hazard becomes an expected annual loss (EAL) in yen. In our example calculation (2 MW / 8 MWh, a rebuild cost of ¥576 million, illustrative probability bands for a riverside site), the EAL comes to about ¥26.6 million a year; raising the equipment base by 1 m cuts it by about 60%, to about ¥10.4 million a year.
 
-Two zones stay out however you quantify them: the building-collapse inundation zone and the Special Landslide Hazard Zone. When a candidate address arrives, check those two first on the Overlay Hazard Map; if it falls inside, stop there.
+Two zones stay out however you quantify them: the building-collapse inundation zone and the Special Landslide Hazard Zone. When a candidate address arrives, check those two first on the Overlay Hazard Map; if it falls inside, stop there. A site that survives is checked against 12 items on maps in a single day.
 
-more: Read more → [Hazard-map colors can't choose a battery-storage site — Expected Annual Loss (EAL)](/en/column-hazard-eal)
+more: Read more → [Measure the disaster risk of a battery storage site by expected annual loss (EAL)](/en/column-hazard-eal) / [A 2MW battery storage plant by a river, in yen](/en/column-hazard-eal-calc) / [Checking one candidate battery storage site in one day](/en/column-hazard-eal-check)
 
 ## When the plant stops, who fixes it — the O&M gap
 
-Storage operation is often described as a three-party job: aggregator, licensed chief engineer and OEM. But the aggregator faces the market on the assumption the equipment is running, the chief engineer guards the receiving/transforming (AC) side, and the OEM looks only as far as its own devices. When something goes wrong on the DC side (EMS, PCS, BESS, BMS), no one is assigned to be the first to triage it and begin recovery. The law places safety supervision of the DC side on the chief engineer, but there is no provision that names who actually fixes the devices.
+Four parties are involved: the operating company (aggregator), the licensed chief electrical engineer, the equipment manufacturers and the maintenance company. The aggregator faces the market on the assumption the equipment is running, the chief engineer supervises safety, and each manufacturer looks only inside its own equipment. The law includes the battery side in that supervision, but supervising is not repairing: fixing the batteries or the PCS is not among the engineer's duties. The job of first working out whether the battery, the PCS or the EMS is at fault stays empty unless the maintenance contract names someone.
 
 Communications are the most exposed. A "comms fault" on the EMS means different instructions depending on whether the router or the fiber line went down, and if the as-built documentation was never handed over, no one can fix it at the moment of failure.
 
-A stop costs more than lost trading. In the capacity market, maintenance filed in advance as a planned outage counts at parity, while a sudden unplanned outage counts at 5x (excluding normal nights and holidays). O&M is a design matter before COD; in practice, start assembling it roughly six months before interconnection.
+A stop costs more than lost trading. By our calculation, a 2 MW plant stopped for one day loses about ¥200,000–¥550,000 of revenue at November 2026 levels. In the capacity market, maintenance filed in advance as a planned outage counts at parity, while a sudden unplanned outage counts at 5x (excluding normal nights and holidays). O&M is a design matter before COD; in practice, start assembling it roughly six months before interconnection.
 
-more: Read more → [When the storage stops, who fixes it?](/en/column-om)
+more: Read more → [Maintaining and replacing equipment at a battery storage plant ― when it stops, who fixes it?](/en/column-om) / [What a battery storage plant loses when it stops](/en/column-om-downtime) / [When a battery storage plant loses communications, who fixes it?](/en/column-om-network)
 
 ## Insurance — six layers, and keep the evidence
 
-The "movables + business interruption" package used for solar does not transfer: movables comprehensive insurance excludes generation facilities of 500 kW or more in each carrier's wording. For the operating phase, build cover in six layers — property, machinery, business interruption, liability, cyber and theft.
+The "movables + business interruption" package used for solar may fall short as it stands. Whether a storage plant's main equipment falls within a movables policy is decided by the "items not covered" clause in the policy wording, so ask to see that clause before requesting a quote. For the operating phase, get quotes for six covers: property, machinery, business interruption, liability, cyber and theft.
 
-Set the insured value on a replacement-cost basis, not market value. If it falls short, proportional indemnity cuts the payout: in the column's example, ¥300M of cover against a ¥600M replacement cost pays only ¥100M on a ¥200M partial loss.
+Set the sum insured at the rebuild (replacement) cost, not market value. If it falls short, proportional indemnity cuts the payout: a 2 MW / 8 MWh plant costs about ¥576 million to rebuild (the national average for subsidised projects in fiscal 2025), and insuring it for ¥400 million pays only about ¥139 million on a ¥200 million loss.
 
-The other pressure point is timing. In the Kagoshima case (Isa, March 27, 2024), the payout was reported as still unpaid more than a year after the event, although fire insurance was in place. From day one of operation, keep at least three years of BMS and EMS logs, operation history and maintenance records in cloud storage. On the hazard side, tsunami is a standard exclusion on the earthquake side, not "flood," and earthquake-triggered liquefaction falls on the same excluded side; filling the gap requires an earthquake-risk endorsement.
+The other pressure point is timing. Insurers pay once the cause and the amount of loss are confirmed, and at Moss Landing in the US (fire in January 2025) the investigation into the cause was still going on about 1 year and 8 months later. From before any incident, keep BMS and EMS records, operating and maintenance records and camera footage outside the plant; decide how many years to keep to match the manufacturer's warranty terms and what the insurer asks for. On the hazard side, damage from earthquakes, volcanic eruptions and tsunamis is outside the basic cover of commercial fire insurance, as are fires and water caused by them; filling the gap requires an earthquake-risk endorsement.
 
-more: Read more → [BESS Insurance Design — The Six Insurance Layers Owners Must Arrange During Operation](/en/column-bess-insurance)
+more: Read more → [Insurance for battery storage plants ― get quotes for six covers, and submit seven items](/en/column-bess-insurance) / [The sum insured for a battery storage plant](/en/column-bess-insurance-amount) / [After an accident at a battery storage plant, until the insurance money arrives](/en/column-bess-insurance-claim)
 
 ## Before you buy, check on site — neighbors, noise, delivery, ground
 
@@ -71,7 +71,7 @@ For community consent, open up "we've briefed them": when, to whom, what was exp
 
 Check the delivery route too (containers and transformers of tens of tons on 16-m-class trailers), the ground and hazards, and dated site photos. Only when coordinates, parcel number, photo and actual conditions all match can you talk about "that land."
 
-more: Read more → [The Technical Checks Before You Buy a Grid-Scale Battery Storage Facility](/en/column-buyer-check)
+more: Read more → [Is that “accepted” status real? — check the grid rights on paper before you buy](/en/column-buyer-check)
 
 ## @next
 
@@ -96,4 +96,4 @@ Color alone doesn't decide it. Read inundation depths by probability from the mu
 
 ### What insurance does a battery storage plant need?
 
-Not the solar "movables + BI" package — movables cover excludes generation facilities of 500 kW or more. Build six layers (property, machinery, BI, liability, cyber, theft) through a broker with battery storage experience, with the insured value on a replacement-cost basis. (→ /en/column-bess-insurance)
+The solar "movables + BI" package may fall short as it stands; whether the plant's main equipment is covered is decided by the "items not covered" clause. Get quotes for six covers (property, machinery, BI, liability, cyber, theft) from two or more agents or brokers that have insured batteries before, with the sum insured at the rebuild cost. (→ /en/column-bess-insurance)

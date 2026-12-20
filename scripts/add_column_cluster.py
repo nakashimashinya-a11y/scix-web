@@ -48,9 +48,9 @@ RESEARCH_PILLAR = re.compile(r"^bess-earnings(?:-[a-z]+)?$")
 CLUSTERS = {
     "C1": ({"ja": "/guide-balancing-market", "en": "/en/guide-balancing-market", "zh": "/zh-guide-balancing-market"},
            "eprx balancing-market area-data day-ahead balancing-market-primary balancing-market-future balancing-market-penalty price-cap balancing-saturation balancing-saturation-volume balancing-saturation-supply "
-           "balancing-saturation-floor bidding-ceiling bidding-ceiling-law bidding-ceiling-calc bidding-ceiling-market bidding-ceiling-monitoring aggregator-fee "
-           "aggregators aggregators-roster aggregators-volume aggregators-pricing aggregators-overseas aggregators-switching "
-           "balancing-stats balancing-stats-quantity balancing-stats-bids balancing-stats-daily balancing-stats-abroad balancing-stats-connections balancing-stats-areas balancing-stats-offline balancing-stats-offline-price balancing-stats-tertiary2 balancing-stats-schedule balancing-stats-areas-east balancing-stats-areas-west balancing-stats-abroad-cases"),
+           "balancing-saturation-floor bidding-ceiling bidding-ceiling-law bidding-ceiling-calc bidding-ceiling-market bidding-ceiling-monitoring price-cap-why price-cap-after price-cap-next bidding-ceiling-costs bidding-ceiling-recovery bidding-ceiling-review balancing-saturation-pumped balancing-saturation-grid aggregator-fee "
+           "aggregators aggregators-roster aggregators-volume aggregators-pricing aggregators-overseas aggregators-switching aggregators-models aggregators-contract aggregators-self "
+           "balancing-stats balancing-stats-quantity balancing-stats-bids balancing-stats-daily balancing-stats-abroad balancing-stats-connections balancing-stats-areas"),
     "C2": ({"ja": "/guide-capacity-lda", "en": "/en/guide-capacity-lda", "zh": "/zh-guide-capacity-lda"},
            "capacity-market lda auction long-term-contract long-term-contract-japan merchant capacity-market-battery lda-rounds capacity-market-rules"),
     "C3": ({"ja": "/guide-revenue-cost", "en": "/en/guide-revenue-cost", "zh": "/zh-guide-revenue-cost"},
@@ -58,7 +58,7 @@ CLUSTERS = {
            "bess-earnings bess-earnings-areas bess-earnings-day bess-earnings-sources bess-earnings-actuals "
            "bess-earnings-build bess-earnings-skill bess-earnings-markets"),
     "C4": ({"ja": "/guide-buy-sell", "en": "/en/guide-buy-sell", "zh": "/zh-guide-buy-sell"},
-           "buyer-structures trading project-price pricing transfer options buyer-check bess-buyer-questions bess-buyer-questions-grid bess-buyer-questions-land bess-buyer-questions-site bess-buyer-questions-equipment bess-buyer-questions-operating bess-buyer-questions-unasked financing financing-collateral financing-cases financing-review foreign-investor"),
+           "buyer-structures trading project-price pricing transfer options buyer-check bess-buyer-questions bess-buyer-questions-grid bess-buyer-questions-land bess-buyer-questions-site bess-buyer-questions-equipment bess-buyer-questions-operating bess-buyer-questions-unasked financing financing-collateral financing-cases financing-review foreign-investor buyer-structures-payment buyer-structures-track buyer-structures-spc buyer-check-site buyer-check-equipment buyer-check-contract foreign-investor-fefta foreign-investor-tax"),
     "C5": ({"ja": "/column-study-reply"},
            "study-reply study-reply-2 study-reply-3 study-reply-4 grid grid-rules equipment nonfirm grid-charging contract-flow contracts low-voltage low-voltage-safety low-voltage-apply low-voltage-split low-voltage-market low-voltage-utilities development contracts-tariff contracts-charge contracts-study contracts-startup"),
     "C6": ({"ja": "/column-tax", "en": "/en/column-tax", "zh": "/zh-column-tax"},
@@ -67,7 +67,7 @@ CLUSTERS = {
     "C7": ({"ja": "/column-jcstar", "en": "/en/column-jcstar", "zh": "/zh-column-jcstar"},
            "jcstar jcstar-2027 jcstar-2027-list jcstar-2027-existing jcstar-2027-nationality jcstar-devices jcstar-auction jcstar-label"),
     "C8": ({"ja": "/guide-siting-risk", "en": "/en/guide-siting-risk", "zh": "/zh-guide-siting-risk"},
-           "noise noise-distance noise-local noise-measure noise-schedule hazard-eal land-zoning land-value land-buyback land-lease land-contract land-permit land-farmland land-tax four-labels om bess-insurance "
+           "noise noise-distance noise-local noise-measure noise-schedule hazard-eal land-zoning land-value land-buyback land-lease land-contract land-permit land-farmland land-tax four-labels om bess-insurance om-engineer om-workload om-downtime om-replace om-network om-fire bess-insurance-amount bess-insurance-bi bess-insurance-claim hazard-eal-calc hazard-eal-quake hazard-eal-check "
            "cubicle-transformer cubicle-transformer-cubicle cubicle-transformer-transformer cubicle-transformer-siting "
            "cubicle-transformer-law cubicle-transformer-supply cubicle-transformer-future"),
     "C9": ({"ja": "/grid-storage", "en": "/en/primer", "zh": "/zh-primer"},
