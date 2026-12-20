@@ -79,7 +79,7 @@ more: Read more → [How a Battery Storage Plant Changes Hands](/en/column-tradi
 
 ## Checks before you buy — is that "approved" for real?
 
-At the end of December 2025, about 640 MW of grid-scale storage was connected in Japan, against about 172 GW under connection study. Most projects offered to buyers are not yet power plants: they are land, grid paperwork and a business plan.
+At the end of September 2026, 1.69 GW of grid-scale storage was connected in Japan, against about 222 GW of connection studies accepted and about 44 GW of contract applications. Most projects offered to buyers are not yet power plants: they are land, grid paperwork and a business plan.
 
 Two rules carry the whole check. Treat what the seller says ("agreed with the TSO", "already paid") as a claim until a third-party document — a TSO letter, a bank record, a registry — backs it. And sort every finding into Green (proceed), Yellow (proceed only with a condition, a price adjustment or a warranty) or Red (pass, or at least stop the deposit).
 

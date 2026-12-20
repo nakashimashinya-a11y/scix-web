@@ -175,9 +175,9 @@
         "zh": "储能的根本"
       },
       "lead": {
-        "ja": "電気をためる箱が、なぜ今の日本に要るのか。18の素朴な疑問に短く答えます。",
-        "en": "Why Japan needs grid batteries now: 18 plain questions, short answers.",
-        "zh": "日本现在为什么需要储能：18个朴素的问题，简短作答。"
+        "ja": "電気をためる箱が、なぜ今の日本に要るのか。電気のしくみから、原発・太陽光・海外・採算まで21本で答えます。",
+        "en": "Why Japan needs grid batteries now: from how the grid works to nuclear, solar, overseas markets and the economics, in 21 parts.",
+        "zh": "日本现在为什么需要储能：从电网的机制，到核电・光伏・海外・收支，用21篇作答。"
       }
     },
     {
@@ -274,52 +274,52 @@
           "slug": "somosomo-2",
           "of": "somosomo",
           "t": {
-            "ja": "昔は蓄電池がなくても回っていたよね",
-            "en": "The grid ran fine without batteries, didn't it?",
-            "zh": "过去没有储能，不也转得好好的吗"
+            "ja": "昔は蓄電池なしで、なぜ回っていたか",
+            "en": "How the grid ran without batteries",
+            "zh": "过去没有储能为什么也能运转"
           }
         },
         {
           "slug": "somosomo-3",
           "of": "somosomo",
           "t": {
-            "ja": "回る機械が減った系統で、何が消えるのか",
-            "en": "What disappears with fewer spinning machines?",
-            "zh": "旋转机械减少的电网，会失去什么"
+            "ja": "スペインの大停電で消えたもの",
+            "en": "What went missing in Spain's blackout",
+            "zh": "西班牙大停电时消失了什么"
           }
         },
         {
           "slug": "somosomo-4",
           "of": "somosomo",
           "t": {
-            "ja": "なぜ「10秒」なのか",
-            "en": "Why “ten seconds”?",
-            "zh": "为什么是“10秒”"
+            "ja": "一次調整力は、なぜ「10秒」か",
+            "en": "Why Primary Reserve is “10 seconds”",
+            "zh": "一次调频为什么是“10秒”"
           }
         },
         {
           "slug": "somosomo-5",
           "of": "somosomo",
           "t": {
-            "ja": "再エネが増えるほど、調整する力が要るのか",
+            "ja": "再エネが増えると、調整力は増えるか",
             "en": "Do more renewables need more balancing?",
-            "zh": "可再生能源越多，越需要调整力吗"
+            "zh": "可再生能源增加，调整力会增加吗"
           }
         },
         {
           "slug": "somosomo-6",
           "of": "somosomo",
           "t": {
-            "ja": "火力に調整させれば、足りるのでは",
-            "en": "Can't thermal plants do the balancing?",
-            "zh": "让火电去调节，不就够了吗"
+            "ja": "ガバナフリーとは",
+            "en": "What governor-free operation is",
+            "zh": "什么是调速器自由运行"
           }
         },
         {
           "slug": "somosomo-7",
           "of": "somosomo",
           "t": {
-            "ja": "原発が増えたら、蓄電池はいらなくなる？",
+            "ja": "原発が増えたら、蓄電池は要らない？",
             "en": "If nuclear grows, are batteries still needed?",
             "zh": "核电增加了，储能就不需要了吗"
           }
@@ -328,17 +328,17 @@
           "slug": "somosomo-8",
           "of": "somosomo",
           "t": {
-            "ja": "揚水を増やせば、足りるのでは",
-            "en": "Wouldn't more pumped hydro be enough?",
-            "zh": "多建抽水蓄能，不就够了吗"
+            "ja": "揚水発電と蓄電池の違い",
+            "en": "Pumped hydro vs batteries",
+            "zh": "抽水蓄能与储能的区别"
           }
         },
         {
           "slug": "somosomo-9",
           "of": "somosomo",
           "t": {
-            "ja": "市場で買えなかった調整の力は、どこから来るか",
-            "en": "Where does unbought balancing power come from?",
+            "ja": "市場で買えなかった調整力の出どころ",
+            "en": "Where unbought balancing power comes from",
             "zh": "市场没买到的调整力从哪里来"
           }
         },
@@ -346,7 +346,7 @@
           "slug": "somosomo-10",
           "of": "somosomo",
           "t": {
-            "ja": "データセンターが増えると、なぜ蓄電池なのか",
+            "ja": "データセンターが増えると、なぜ蓄電池か",
             "en": "Why data centres point to batteries",
             "zh": "数据中心增加，为什么需要储能"
           }
@@ -355,8 +355,8 @@
           "slug": "somosomo-11",
           "of": "somosomo",
           "t": {
-            "ja": "太陽光は、これからどうなる",
-            "en": "What happens to solar from here?",
+            "ja": "太陽光発電は、これからどうなるか",
+            "en": "What happens to solar from here",
             "zh": "光伏今后会怎样"
           }
         },
@@ -364,18 +364,18 @@
           "slug": "somosomo-12",
           "of": "somosomo",
           "t": {
-            "ja": "火力・原発・電気の使う量は、どうなる",
-            "en": "Thermal, nuclear and demand: what next?",
-            "zh": "火电、核电与用电量会怎样"
+            "ja": "火力・原発・需要は2040年度にどうなるか",
+            "en": "Thermal, nuclear and demand in FY2040",
+            "zh": "2040年度的火电、核电与需求"
           }
         },
         {
           "slug": "somosomo-13",
           "of": "somosomo",
           "t": {
-            "ja": "蓄電池は、どれだけ増えるのか",
-            "en": "How many batteries are coming?",
-            "zh": "储能会增加多少"
+            "ja": "系統用蓄電池は、どれだけつながったか",
+            "en": "How many grid batteries are connected",
+            "zh": "电网用储能接入了多少"
           }
         },
         {
@@ -384,43 +384,43 @@
           "t": {
             "ja": "国は、蓄電池を増やしたいのか",
             "en": "Does the government want more batteries?",
-            "zh": "国家想让储能增加吗"
+            "zh": "国家想增加储能吗"
           }
         },
         {
           "slug": "somosomo-15",
           "of": "somosomo",
           "t": {
-            "ja": "投資として、蓄電池は何に似ているか",
-            "en": "What is a battery like as an investment?",
-            "zh": "作为投资，储能像什么"
+            "ja": "蓄電所の収入は、何に似ているか",
+            "en": "What a battery plant's income resembles",
+            "zh": "储能电站的收入像什么"
           }
         },
         {
           "slug": "somosomo-16",
           "of": "somosomo",
           "t": {
-            "ja": "稼ぎは細るって言うけど、本当？",
-            "en": "Will earnings really thin out?",
-            "zh": "都说收益会变薄，是真的吗"
+            "ja": "蓄電所の稼ぎは細るのか",
+            "en": "Will battery earnings shrink?",
+            "zh": "储能电站的收益会变少吗"
           }
         },
         {
           "slug": "somosomo-17",
           "of": "somosomo",
           "t": {
-            "ja": "海外の真似をして、日本で稼げるか",
-            "en": "Can an overseas playbook work in Japan?",
-            "zh": "照搬海外做法，在日本能赚钱吗"
+            "ja": "海外の蓄電池の市場と、日本の違い",
+            "en": "Overseas battery markets vs Japan",
+            "zh": "海外储能市场与日本的不同"
           }
         },
         {
           "slug": "somosomo-18",
           "of": "somosomo",
           "t": {
-            "ja": "蓄電池は、将来どれだけ要るのか",
-            "en": "How much storage will Japan need?",
-            "zh": "将来到底需要多少储能"
+            "ja": "系統用蓄電池は、将来どれだけ要るか",
+            "en": "How much storage Japan will need",
+            "zh": "将来需要多少储能"
           }
         },
         {
@@ -436,9 +436,18 @@
           "slug": "somosomo-20",
           "of": "somosomo",
           "t": {
-            "ja": "いくらで買って、いくら戻るのか",
-            "en": "What do you pay, and what comes back?",
-            "zh": "花多少钱买，能回来多少"
+            "ja": "蓄電所の採算を自分で計算する",
+            "en": "Work out the economics yourself",
+            "zh": "自己计算储能电站的收支"
+          }
+        },
+        {
+          "slug": "somosomo-nuclear",
+          "of": "somosomo",
+          "t": {
+            "ja": "原発は、どこで、いつ戻るのか",
+            "en": "Where and when nuclear comes back",
+            "zh": "核电在哪里、何时恢复"
           }
         },
         {
