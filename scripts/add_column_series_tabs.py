@@ -223,6 +223,7 @@ SERIES = [
         ("land-value", "home", "全体", "Overview", "总览"),
         ("land-buyback", "yen", "相場", "Price", "价格"),
         ("land-lease", "switch", "賃料", "Rent", "租金"),
+        ("land-tax", "calc", "税金", "Tax", "税金"),
         ("land-contract", "doc", "契約", "Lease", "合同"),
         ("land-zoning", "map", "調整区域", "Zoning", "调整区域"),
         ("land-permit", "law", "開発許可", "Permit", "开发许可"),
@@ -338,11 +339,11 @@ SUB_FROM = {"COLUMN 57": 1}
 # 番号の札が「n-k」の並びにならない連載（古い頁を組み直した組）は、頁の並びのとおりの札を書く
 NUM_AS = {
     "COLUMN 14": ["COLUMN 14", "14-2", "14-3", "COLUMN 52", "COLUMN 52-2", "COLUMN 52-3", "COLUMN 52-4"],
-    "COLUMN 32": ["COLUMN 32", "COLUMN 26", "COLUMN 42", "32-2", "COLUMN 43", "32-3", "32-4"],
     "COLUMN 28": ["COLUMN 28", "28-2", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
     "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "22-2", "COLUMN 20", "COLUMN 20-2", "22-3", "COLUMN 31"],
     "COLUMN 19": ["COLUMN 19", "COLUMN 13", "19-4", "COLUMN 21", "19-5", "19-2", "19-3"],
     "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "15-4", "COLUMN 29", "COLUMN 16", "15-3"],
+    "COLUMN 32": ["COLUMN 32", "COLUMN 26", "COLUMN 42", "32-5", "32-2", "COLUMN 43", "32-3", "32-4"],
 }
 
 

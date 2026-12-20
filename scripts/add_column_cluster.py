@@ -67,7 +67,7 @@ CLUSTERS = {
     "C7": ({"ja": "/column-jcstar", "en": "/en/column-jcstar", "zh": "/zh-column-jcstar"},
            "jcstar jcstar-2027 jcstar-2027-list jcstar-2027-existing jcstar-2027-nationality jcstar-devices jcstar-auction"),
     "C8": ({"ja": "/guide-siting-risk", "en": "/en/guide-siting-risk", "zh": "/zh-guide-siting-risk"},
-           "noise noise-distance noise-local noise-measure noise-schedule hazard-eal land-zoning land-value land-buyback land-lease land-contract land-permit land-farmland four-labels om bess-insurance "
+           "noise noise-distance noise-local noise-measure noise-schedule hazard-eal land-zoning land-value land-buyback land-lease land-contract land-permit land-farmland land-tax four-labels om bess-insurance "
            "cubicle-transformer cubicle-transformer-cubicle cubicle-transformer-transformer cubicle-transformer-siting "
            "cubicle-transformer-law cubicle-transformer-supply cubicle-transformer-future"),
     "C9": ({"ja": "/grid-storage", "en": "/en/primer", "zh": "/zh-primer"},
