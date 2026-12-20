@@ -583,6 +583,24 @@
           }
         },
         {
+          "slug": "noise-measure",
+          "of": "noise",
+          "t": {
+            "ja": "音はだれが、どこで、どう測るか",
+            "en": "Who measures the noise, where, and how",
+            "zh": "噪声由谁、在哪里、怎么测"
+          }
+        },
+        {
+          "slug": "noise-schedule",
+          "of": "noise",
+          "t": {
+            "ja": "着工の何日前に、何を出すか（市ごと）",
+            "en": "What to file, how many days before construction",
+            "zh": "开工前多少天提交什么（各市）"
+          }
+        },
+        {
           "slug": "hazard-eal",
           "main": true,
           "num": "36",
@@ -1062,6 +1080,15 @@
           }
         },
         {
+          "slug": "jcstar-label",
+          "of": "jcstar",
+          "t": {
+            "ja": "★1のラベルの中身（16の決まりと取り方）",
+            "en": "Inside the ★1 label (16 rules and how makers get it)",
+            "zh": "★1标签的内容（16条基准与取得方法）"
+          }
+        },
+        {
           "slug": "jcstar-2027",
           "main": true,
           "num": "52",
@@ -1219,13 +1246,58 @@
           }
         },
         {
+          "slug": "revenue-payment",
+          "of": "revenue",
+          "t": {
+            "ja": "売上は、だれから、いつ入るか",
+            "en": "Who pays, and when",
+            "zh": "销售额由谁、何时支付"
+          }
+        },
+        {
+          "slug": "long-term-contract-japan",
+          "of": "revenue",
+          "t": {
+            "ja": "国内のトーリング契約は何年か",
+            "en": "Tolling agreements in Japan",
+            "zh": "国内的 Tolling 合同是几年"
+          }
+        },
+        {
+          "slug": "financing-collateral",
+          "of": "revenue",
+          "t": {
+            "ja": "蓄電池は担保に取れるか",
+            "en": "Can batteries be collateral?",
+            "zh": "储能电池能作担保吗"
+          }
+        },
+        {
+          "slug": "financing-cases",
+          "of": "revenue",
+          "t": {
+            "ja": "蓄電所でお金を借りた例",
+            "en": "Examples of borrowing",
+            "zh": "储能电站借款的例子"
+          }
+        },
+        {
+          "slug": "financing-review",
+          "of": "revenue",
+          "t": {
+            "ja": "銀行は稼ぎのどこを見るか",
+            "en": "What banks look at",
+            "zh": "银行看收益的哪里"
+          }
+        },
+        {
           "slug": "regional-revenue",
           "main": true,
           "num": "35",
           "t": {
-            "ja": "同じ2MWでも、場所で売上は変わる",
-            "en": "Same 2MW, different revenue by area",
-            "zh": "同样2MW，分区不同营收不同"
+            "ja": "管区で、売上はどれだけ違うか",
+            "en": "Revenue by area after the ¥10 cap",
+            "zh": "各分区的销售额差多少"
           }
         },
         {
@@ -1233,9 +1305,9 @@
           "main": true,
           "num": "05",
           "t": {
-            "ja": "大きな蓄電所と2MWの、稼ぎ方の違い",
-            "en": "30MW+ vs 2MW: different business models",
-            "zh": "超过30MW与2MW的商业模式"
+            "ja": "2MW と 30MW の、稼ぎ方の違い",
+            "en": "2MW vs 30MW: how they earn",
+            "zh": "2MW 与 30MW 的赚钱方式"
           }
         },
         {
@@ -1243,9 +1315,9 @@
           "main": true,
           "num": "30",
           "t": {
-            "ja": "47MWを貸す契約（トーリング）の儲け",
-            "en": "Earnings of a 47MW plant under contract",
-            "zh": "47MW按合约能赚多少"
+            "ja": "トーリング契約とは",
+            "en": "What is a tolling agreement?",
+            "zh": "什么是 Tolling 合同"
           }
         },
         {
@@ -1949,9 +2021,9 @@
           "main": true,
           "num": "38",
           "t": {
-            "ja": "蓄電所は、なぜ現金で買われるのか",
+            "ja": "なぜ現金で買われるか",
             "en": "Why plants are bought with cash",
-            "zh": "储能电站为何以现金成交"
+            "zh": "为什么用现金买"
           }
         },
         {
@@ -1959,9 +2031,9 @@
           "main": true,
           "num": "07",
           "t": {
-            "ja": "20年のお金の流れの見方",
-            "en": "Reading a 20-year cash flow",
-            "zh": "20年现金流的看法"
+            "ja": "20年のお金の流れ（IRR と DSCR）",
+            "en": "20 years of cash flow: IRR and DSCR",
+            "zh": "20年的资金流（IRR 与 DSCR）"
           }
         }
       ]

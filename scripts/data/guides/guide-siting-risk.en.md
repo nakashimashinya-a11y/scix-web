@@ -6,13 +6,13 @@ h1: Noise, Hazard and Siting Risk for Grid-Scale Battery Storage in Japan
 description: Battery storage in Japan: night-time noise, flood risk (EAL), DC-side O&M gaps, insurance and site checks before buying.
 columns: en/column-four-labels, en/column-noise, en/column-hazard-eal, en/column-om, en/column-bess-insurance, en/column-buyer-check
 published: 2026-11-22
-modified: 2026-12-19
+modified: 2026-12-20
 ---
 
 ## @tldr
 
 - The usual sources of trouble at a storage site are cooling-fan and PCS noise that does not stop at night, flood and landslide hazard, the gap over who fixes the DC side when the plant stops, and how the insurance is built.
-- O&M is a design matter before COD, not something to think about afterwards, and noise measures that cost several million yen at the design stage jump to a different order of magnitude when retrofitted after operation.
+- O&M is a design matter before COD, not something to think about afterwards, and for noise, machine layout and walls are hard to change once the plant is built.
 - The way to check is on paper: a night-time noise prediction, inundation depths by probability, the as-built documentation for communications, and the evidence trail you will be asked for after an incident. A seller's explanations are claims, not facts, until they are on third-party paper.
 
 ## Start with the map — size, siting and tax can't be chosen separately
@@ -27,11 +27,11 @@ more: Read more → [Regulation, tax and siting for grid-scale battery storage p
 
 Battery cells themselves make no noise. The sound comes from the cooling systems that keep the cells at temperature, and from the fans inside the PCS. Published spec sheets give examples of 75 dB or less at 1 m for a battery container and 65 dB at 10 m for a PCS. The more machines you line up, the higher the combined level. Even for the single PCS in our example, the sound needs about 100 m to fall to 45 dB, the night-time target.
 
-Grid-scale batteries run 24 hours, and "shut down at night" effectively isn't an option. Meanwhile, the cooling systems are highly likely to qualify as "blowers" under the Noise Regulation Act Enforcement Order, and daytime standards of 45–70 dB tighten to 40–65 dB at night.
+Grid-scale batteries run 24 hours, and "shut down at night" effectively isn't an option. A cooling unit's fan is a regulated “specified facility” under the Noise Regulation Act if its motor is 7.5 kW or more (3.75 kW or more under Shizuoka Prefecture's ordinance), and daytime standards of 45–70 dB tighten to 40–65 dB at night. For a battery storage plant, the notification goes not to the city but to the national government's regional industrial safety office, and work cannot start until 30 days after it is accepted.
 
-There are four measures to weigh at the design stage: low-noise equipment, layout, sound barriers, and operating-hour control (a last resort, because of the revenue impact). Boundary levels can be predicted with an ISO 9613-2 simulation, from several hundred thousand yen depending on scale. And the biggest reason noise problems escalate is insufficient explanation — hold briefings, set up a contact point, and monitor after start-up.
+There are four measures to weigh at the design stage: low-noise equipment, layout, sound barriers, and operating-hour control (a last resort, because of the revenue impact). Boundary levels can be predicted with an ISO 9613-2 simulation. And the biggest reason noise problems escalate is insufficient explanation — hold briefings, set up a contact point, and monitor after start-up. How far around the site you must explain differs by city: 100 m in Hamamatsu, about 300 m in Fukushima.
 
-more: Read more → [Noise at battery storage plants — where the sound comes from, and how many decibels are allowed at night](/en/column-noise)
+more: Read more → [Noise at battery storage plants — where the sound comes from, and how many decibels are allowed at night](/en/column-noise) / [Paperwork and lead times before construction](/en/column-noise-schedule) / [Measuring noise at a battery storage plant](/en/column-noise-measure)
 
 ## Hazard — measure Expected Annual Loss, not the color on the map
 
@@ -88,7 +88,7 @@ Published spec sheets give examples of 75 dB or less at 1 m for a battery contai
 
 ### How do you prevent noise trouble at a battery storage site?
 
-Weigh four measures at the design stage — low-noise equipment, layout, sound barriers and operating-hour control — and check the boundary level with a simulation. Measures that cost several million yen at the design stage jump to a different order of magnitude when retrofitted. Since insufficient explanation is the biggest reason disputes escalate, hold briefings, set up a contact point and monitor after start-up. (→ /en/column-noise)
+Weigh four measures at the design stage — low-noise equipment, layout, sound barriers and operating-hour control — and check the boundary level with a simulation. Walls and layout are hard to change once the plant is built. Since insufficient explanation is the biggest reason disputes escalate, hold briefings, set up a contact point and monitor after start-up. (→ /en/column-noise)
 
 ### Can a site inside a flood hazard area still be used?
 
