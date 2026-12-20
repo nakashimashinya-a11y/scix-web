@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 百度/中文搜索引擎向け -->
+<meta name="applicable-device" content="pc,mobile">
+<meta name="renderer" content="webkit">
+<meta http-equiv="Cache-Control" content="no-transform">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans SC','Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>出售・出租储能用地时的税金 ― 出售约20%，出租则因收入而异｜ScienceX</title>
+<meta name="description" content="把土地卖给还是租给储能电站公司，涉及的税种不同。本页面向个人所有人，用示例金额来看。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/zh-column-land-tax">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-land-tax">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-land-tax">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-land-tax">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-land-tax">
+<meta property="og:type" content="article">
+<meta property="og:title" content="出售・出租储能用地时的税金 ― 出售约20%，出租则因收入而异｜ScienceX">
+<meta property="og:description" content="把土地卖给还是租给储能电站公司，涉及的税种不同。本页面向个人所有人，用示例金额来看。">
+<meta property="og:url" content="https://www.scix.co.jp/zh-column-land-tax">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="出售・出租储能用地时的税金 ― 出售约20%，出租则因收入而异｜ScienceX">
+<meta name="twitter:description" content="把土地卖给还是租给储能电站公司，涉及的税种不同。本页面向个人所有人，用示例金额来看。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-12-20">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "出售・出租储能用地时的税金 ― 出售约20%，出租则因收入而异｜ScienceX",
+  "description": "把土地卖给还是租给储能电站公司，涉及的税种不同。本页面向个人所有人，用示例金额来看。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "中岛晋也",
+    "url": "https://www.scix.co.jp/zh-company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://www.scix.co.jp/zh-column-land-tax",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 32",
+    "url": "https://www.scix.co.jp/zh-column-land-value"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://www.scix.co.jp/zh"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "洞见",
+      "item": "https://www.scix.co.jp/zh-knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "储能电站的噪声与选址风险",
+      "item": "https://www.scix.co.jp/zh-guide-siting-risk"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "出售・出租储能用地时的税金 ― 出售约20%，出租则因收入而异",
+      "item": "https://www.scix.co.jp/zh-column-land-tax"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 32 各页"><button type="button" class="sxgo" data-d="l" aria-label="向左" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/zh-column-land-value" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">总览</span></a></li><li><a class="sxa" target="_top" href="/zh-column-land-buyback" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">价格</span></a></li><li><a class="sxa" target="_top" href="/zh-column-land-lease" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxt">租金</span></a></li><li><a class="sxa" target="_top" href="/zh-column-land-tax" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxt">税金</span></a></li><li><a class="sxa" target="_top" href="/zh-column-land-contract" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxt">合同</span></a></li><li><a class="sxa" target="_top" href="/zh-column-land-zoning" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxt">调整区域</span></a></li><li><a class="sxa" target="_top" href="/zh-column-land-permit" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxt">开发许可</span></a></li><li><a class="sxa" target="_top" href="/zh-column-land-farmland" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="sxt">农地</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="向右" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge#kn-cat-land" style="color:#555555;text-decoration:none">土地</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-siting-risk" style="color:#555555;text-decoration:none">储能电站的噪声与选址风险</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">出售・出租储能用地时的税金 ― 出售约20%，出租则因收入而异</span></nav>
+<div class="article-header c57head">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 32-5</span>
+      <span class="header-tag">土地的出售与出租</span>
+      <time class="header-date" datetime="2026-12-20">2026.12.20</time>
+    </div>
+    <h1>出售・出租储能用地时的税金 <br><span class="c57sub">― 出售约20%，出租则因收入而异</span></h1>
+  </div>
+</div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">答案</span>持有超过5年的土地出售，收益的约20%。租金按收入约15〜56%</h2>
+<figure class="c57fig c57big c57-fig cland-f32_5-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">图1</span>　祖传土地以3,000万日元出售时的税</figcaption><style>figure.cland-f32_5-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cland-f32_5-1 svg.c57-svg{display:block;width:100%;height:auto}figure.cland-f32_5-1 .c57n{display:none}@media(max-width:900px){figure.cland-f32_5-1 .c57w{display:none}figure.cland-f32_5-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cland-f32_5-1 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 321" role="img" aria-label="以3,000万日元出售时的2根横条。持有超过5年：税约579万日元，到手约2,421万日元。5年以下：税约1,129万日元，到手约1,871万日元。买入价视为售价的5%（150万日元），收益为2,850万日元。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="cland-f32_5-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="30" y="30" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">售价 3,000万日元</text><text x="30" y="97.2" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">持有超过5年</text><text x="30" y="120.1" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">所得税15%、住民税5%、复兴部分</text><text x="300" y="78" font-size="15" fill="#1F2A48" text-anchor="start" font-weight="800">税 约579万日元</text><text x="950" y="78" font-size="15" fill="#9A7A12" text-anchor="end" font-weight="800">到手 约2,421万日元</text><rect x="300" y="88" width="125.5" height="40" rx="4" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.2"/><rect x="425.4" y="88" width="524.5" height="40" rx="4" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.2"/><text x="30" y="199.2" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">持有5年以下</text><text x="30" y="222.1" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">所得税30%、住民税9%、复兴部分</text><text x="300" y="180" font-size="15" fill="#1F2A48" text-anchor="start" font-weight="800">税 约1,129万日元</text><text x="950" y="180" font-size="15" fill="#9A7A12" text-anchor="end" font-weight="800">到手 约1,871万日元</text><rect x="300" y="190" width="244.6" height="40" rx="4" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.2"/><rect x="544.6" y="190" width="405.4" height="40" rx="4" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.2"/><text x="30" y="277.3" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">买入价视为售价的5%（150万日元）→ 收益为2,850万日元</text><text x="30" y="299.5" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">把出售费用和特别扣除设为0日元的本公司计算</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 397" role="img" aria-label="以3,000万日元出售时的2根横条。持有超过5年：税约579万日元，到手约2,421万日元。5年以下：税约1,129万日元，到手约1,871万日元。买入价视为售价的5%（150万日元），收益为2,850万日元。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="cland-f32_5-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="12" y="26.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">售价 3,000万日元</text><text x="12" y="61.3" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">持有超过5年</text><text x="12" y="83.2" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">所得税15%、住民税5%、复兴部分</text><text x="12" y="109.9" font-size="14" fill="#1F2A48" text-anchor="start" font-weight="800">税 约579万日元</text><rect x="12" y="117.9" width="64.8" height="28" rx="4" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.2"/><rect x="76.8" y="117.9" width="271.2" height="28" rx="4" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.2"/><text x="348" y="163.9" font-size="14" fill="#9A7A12" text-anchor="end" font-weight="800">到手 约2,421万日元</text><text x="12" y="201.7" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">持有5年以下</text><text x="12" y="223.6" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">所得税30%、住民税9%、复兴部分</text><text x="12" y="250.3" font-size="14" fill="#1F2A48" text-anchor="start" font-weight="800">税 约1,129万日元</text><rect x="12" y="258.3" width="126.4" height="28" rx="4" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.2"/><rect x="138.4" y="258.3" width="209.6" height="28" rx="4" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.2"/><text x="348" y="304.3" font-size="14" fill="#9A7A12" text-anchor="end" font-weight="800">到手 约1,871万日元</text><text x="12" y="341.1" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">买入价视为售价的5%（150万日元）</tspan><tspan x="12" dy="17.6">→ 收益为2,850万日元</tspan></text><text x="12" y="380.2" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">把出售费用和特别扣除设为0日元的本公司计算</text></svg></div><p class="c57figline">买入价不明的土地的例子。持有超过5年约579万日元，5年以下约1,129万日元。</p></figure>
+<!-- c57-top:end -->
+</div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">把土地卖给还是租给储能电站公司，涉及的税种不同。本页面向个人所有人，用示例金额来看。</p>
+<h2 id="s1">1. 出售时，对收益征收约20%</h2>
+<p>出售土地时的税，不是按售价征收，而是按收益征收。收益是售价减去买入时的价格和出售费用后的金额。这个税与工资等其他所得分开计算。</p>
+<p>税率由持有年数决定。出售那年的1月1日持有超过5年，是所得税15%加住民税5%。所得税还要加上其2.1%的复兴特别所得税，合计20.315%。5年以下的话，是所得税30%加住民税9%，合计39.63%。</p>
+<p>祖传的土地，经常不知道买入时的价格。这时，把售价的5%视为买入价。</p>
+<p>以3,000万日元出售的例子，买入价视为150万日元。收益是2,850万日元，持有超过5年的话，税约579万日元。到手约2,421万日元。</p>
+<p>出售费用可以从收益中扣除。包括中介手续费、测量费、合同的印花税等。</p>
+<p>税要在出售次年的2月16日到3月15日之间，进行确定申报后缴纳。向居住地的税务署申报。</p>
+<h2 id="s2">2. 出租时，与其他所得合并</h2>
+<figure class="c57fig c57big c57-fig cland-f32_5-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">图2</span>　所得税的税率，按所得高低分为7档</figcaption><style>figure.cland-f32_5-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cland-f32_5-2 svg.c57-svg{display:block;width:100%;height:auto}figure.cland-f32_5-2 .c57n{display:none}@media(max-width:900px){figure.cland-f32_5-2 .c57w{display:none}figure.cland-f32_5-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cland-f32_5-2 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 477" role="img" aria-label="按应税所得金额划分的所得税税率7根条：不满195万日元5%、195〜330万日元10%、330〜695万日元20%、695〜900万日元23%、900〜1,800万日元33%、1,800〜4,000万日元40%、4,000万日元以上45%。正文的例子是20%这一档。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="cland-f32_5-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="30" y="30" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">按应税所得（1年、万日元）划分的所得税税率</text><rect x="66.6" y="331" width="79.7" height="29" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="106.4" y="323" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">5%</text><text x="106.4" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">不满195</text><rect x="199.4" y="302" width="79.7" height="58" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="239.3" y="294" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">10%</text><text x="239.3" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">195〜330</text><rect x="309.7" y="34" width="124.9" height="380" rx="8" fill="#EEF1F7"/><text x="372.1" y="54" font-size="14" fill="#1F2A48" text-anchor="middle" font-weight="800">正文例子的档</text><rect x="332.3" y="244" width="79.7" height="116" rx="3" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.2"/><text x="372.1" y="236" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">20%</text><text x="372.1" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">330〜695</text><rect x="465.1" y="226.6" width="79.7" height="133.4" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="505" y="218.6" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">23%</text><text x="505" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">695〜900</text><rect x="598" y="168.6" width="79.7" height="191.4" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="637.9" y="160.6" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">33%</text><text x="637.9" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">900〜1,800</text><rect x="730.9" y="128" width="79.7" height="232" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="770.7" y="120" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">40%</text><text x="770.7" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">1,800〜4,000</text><rect x="863.7" y="99" width="79.7" height="261" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="903.6" y="91" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">45%</text><text x="903.6" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">4,000以上</text><line x1="40" y1="360" x2="970" y2="360" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="30" y="433.3" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">此外，还要加上住民税10%和所得税的2.1%（复兴特别所得税）</text><text x="30" y="455.5" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">国税厅 No.2260 所得税的税率（2026年4月1日现在）</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 366" role="img" aria-label="按应税所得金额划分的所得税税率7根条：不满195万日元5%、195〜330万日元10%、330〜695万日元20%、695〜900万日元23%、900〜1,800万日元33%、1,800〜4,000万日元40%、4,000万日元以上45%。正文的例子是20%这一档。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="cland-f32_5-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="12" y="24.8" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">按应税所得（1年、万日元）划分的所得税税率</text><text x="106.5" y="57.5" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">不满195</text><rect x="116.5" y="43.5" width="19.4" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="141.8" y="57.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">5%</text><text x="106.5" y="87.5" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">195〜330</text><rect x="116.5" y="73.5" width="38.7" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="161.2" y="87.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">10%</text><rect x="6" y="98.5" width="348" height="28" rx="6" fill="#EEF1F7"/><text x="106.5" y="117.5" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">330〜695</text><rect x="116.5" y="103.5" width="77.4" height="18" rx="3" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="199.9" y="117.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">20%</text><text x="106.5" y="147.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">695〜900</text><rect x="116.5" y="133.6" width="89" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="211.5" y="147.6" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">23%</text><text x="106.5" y="177.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">900〜1,800</text><rect x="116.5" y="163.6" width="127.7" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="250.2" y="177.6" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">33%</text><text x="106.5" y="207.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">1,800〜4,000</text><rect x="116.5" y="193.6" width="154.8" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="277.3" y="207.6" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">40%</text><text x="106.5" y="237.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">4,000以上</text><rect x="116.5" y="223.6" width="174.2" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="296.6" y="237.6" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">45%</text><text x="12" y="262.4" font-size="13.5" fill="#1F2A48" text-anchor="start" font-weight="800">深色＝正文例子的档（租金120万日元的例子）</text><text x="12" y="291.9" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">此外，还要加上住民税10%和所得税的2.1%</tspan><tspan x="12" dy="17.6">（复兴特别所得税）</tspan></text><text x="12" y="331" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">国税厅 No.2260 所得税的税率</tspan><tspan x="12" dy="17.6">（2026年4月1日现在）</tspan></text></svg></div><p class="c57figline">按应税所得金额划分的税率。另加住民税10%，以及所得税的2.1%。</p></figure>
+<p>租金属于不动产所得。即租金减去固定资产税等经费后的金额。与工资、年金等其他所得合并，决定税率。</p>
+<p>所得税的税率，是5%到45%的7档。应税所得不满195万日元为5%，4,000万日元以上为45%。住民税不论所得多少，都是10%。</p>
+<p>以年租金120万日元为例。与其他所得合并后，应税所得在330万日元以上不满695万日元这一档的人，所得税为20%。加上住民税10%和复兴部分，约30.4%。扣除经费之前，税约36万日元。</p>
+<p>档次越高的人，同样的租金，到手的越少。把出售时的约20%与每年的税率比一比，就能看出哪条路更合适。</p>
+<p>土地的售价和租金，都不征收消费税。</p>
+<h2 id="s3">3. 固定资产税，随用途而变</h2>
+<p>固定资产税，向每年1月1日持有土地的人征收。即使出租了，也由所有人缴纳。</p>
+<p>税率在多数市町村是评估额的1.4%。在市街化区域内，还要加上都市计划税，上限0.3%。</p>
+<p>评估不按登记的地目，而按现在的用途决定。水田或旱田变成储能电站的用地后，就不再按农地评估。电站建成的下一年起，税可能会上升。这部分是否由承租公司承担，在合同中约定。</p>
+<h2 id="s4">4. 出租的土地，继承时的评估会降低</h2>
+<figure class="c57fig c57big c57-fig cland-f32_5-3" id="fig-3"><figcaption class="c57cap"><span class="c57fn">图3</span>　可从出租土地的评估中扣除的比例</figcaption><style>figure.cland-f32_5-3 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cland-f32_5-3 svg.c57-svg{display:block;width:100%;height:auto}figure.cland-f32_5-3 .c57n{display:none}@media(max-width:900px){figure.cland-f32_5-3 .c57w{display:none}figure.cland-f32_5-3 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cland-f32_5-3 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 516" role="img" aria-label="按剩余年数每组2根的条。有登记的权利等（与地上权相同）：10年以下5%、15年以下10%、20年以下20%、25年以下30%、30年以下40%、35年以下50%、40年以下60%、45年以下70%、50年以下80%、超过50年90%。普通租赁权为其一半。例：剩余30年的普通租赁权为20%。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="cland-f32_5-3w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-3w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-3w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-3w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-3w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-3w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-3w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-3w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-3w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-3w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-3w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-3w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-3w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-3w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-3w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-3w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-3w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-3w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-3w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="40" y="18" width="15" height="15" rx="3" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.4"/><text x="62" y="30" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700">有登记的权利等（与地上权相同的比例）</text><rect x="360" y="18" width="15" height="15" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.4"/><text x="382" y="30" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700">普通租赁权（其一半）</text><text x="30" y="60" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">承租公司权利的剩余年数</text><rect x="54.7" y="342.5" width="29.8" height="13.5" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="69.6" y="336.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">5%</text><rect x="88.5" y="349.2" width="29.8" height="6.8" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="103.4" y="343.2" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">2.5%</text><text x="86.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">10年以下</text><rect x="147.7" y="329" width="29.8" height="27" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="162.6" y="323" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">10%</text><rect x="181.5" y="342.5" width="29.8" height="13.5" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="196.4" y="336.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">5%</text><text x="179.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">15年以下</text><rect x="240.7" y="302" width="29.8" height="54" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="255.6" y="296" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">20%</text><rect x="274.5" y="329" width="29.8" height="27" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="289.4" y="323" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">10%</text><text x="272.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">20年以下</text><rect x="333.7" y="275" width="29.8" height="81" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="348.6" y="269" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">30%</text><rect x="367.5" y="315.5" width="29.8" height="40.5" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="382.4" y="309.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">15%</text><text x="365.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">25年以下</text><rect x="415" y="64" width="87" height="326" rx="8" fill="#EEF1F7"/><rect x="426.7" y="248" width="29.8" height="108" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="441.6" y="242" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">40%</text><rect x="460.5" y="302" width="29.8" height="54" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="475.4" y="296" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">20%</text><text x="458.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">30年以下</text><rect x="519.7" y="221" width="29.8" height="135" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="534.6" y="215" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">50%</text><rect x="553.5" y="288.5" width="29.8" height="67.5" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="568.4" y="282.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">25%</text><text x="551.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">35年以下</text><rect x="612.7" y="194" width="29.8" height="162" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="627.6" y="188" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">60%</text><rect x="646.5" y="275" width="29.8" height="81" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="661.4" y="269" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">30%</text><text x="644.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">40年以下</text><rect x="705.7" y="167" width="29.8" height="189" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="720.6" y="161" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">70%</text><rect x="739.5" y="261.5" width="29.8" height="94.5" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="754.4" y="255.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">35%</text><text x="737.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">45年以下</text><rect x="798.7" y="140" width="29.8" height="216" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="813.6" y="134" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">80%</text><rect x="832.5" y="248" width="29.8" height="108" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="847.4" y="242" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">40%</text><text x="830.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">50年以下</text><rect x="891.7" y="113" width="29.8" height="243" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="906.6" y="107" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">90%</text><rect x="925.5" y="234.5" width="29.8" height="121.5" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="940.4" y="228.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">45%</text><text x="923.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">超过50年</text><line x1="40" y1="356" x2="970" y2="356" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><rect x="32" y="407" width="457.6" height="43.5" rx="12" fill="#1F2A48" opacity=".06"/><rect x="30" y="404" width="457.6" height="43.5" rx="12" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.4"/><text x="42" y="430.2" font-size="15" fill="#1F2A48" text-anchor="start" font-weight="800">正文的例子：剩余30年的普通租赁权 → 扣除40%的一半即20%</text><text x="30" y="472.8" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">地区规定的借地权比例更低时，用那个比例</text><text x="30" y="495" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">相续税法 第23条、财产评估基本通达 86、87</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 587" role="img" aria-label="按剩余年数每组2根的条。有登记的权利等（与地上权相同）：10年以下5%、15年以下10%、20年以下20%、25年以下30%、30年以下40%、35年以下50%、40年以下60%、45年以下70%、50年以下80%、超过50年90%。普通租赁权为其一半。例：剩余30年的普通租赁权为20%。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="cland-f32_5-3n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-3n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-3n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-3n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-3n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-3n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-3n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-3n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-3n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-3n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-3n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-3n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-3n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-3n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-3n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-3n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-3n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-3n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-3n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="12" y="11.2" width="13.5" height="13.5" rx="3" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.4"/><text x="32.5" y="22" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">有登记的权利等（与地上权相同的比例）</text><rect x="12" y="33.8" width="13.5" height="13.5" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.4"/><text x="32.5" y="44.5" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">普通租赁权（其一半）</text><text x="12" y="73.9" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">承租公司权利的剩余年数</text><text x="68.7" y="108.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">10年以下</text><rect x="78.7" y="89.6" width="11.5" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="95.2" y="101.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">5%</text><rect x="78.7" y="105.6" width="5.7" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="89.4" y="117.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">2.5%</text><text x="68.7" y="148.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">15年以下</text><rect x="78.7" y="129.6" width="22.9" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="106.6" y="141.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">10%</text><rect x="78.7" y="145.6" width="11.5" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="95.2" y="157.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">5%</text><text x="68.7" y="188.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">20年以下</text><rect x="78.7" y="169.6" width="45.9" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="129.6" y="181.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">20%</text><rect x="78.7" y="185.6" width="22.9" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="106.6" y="197.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">10%</text><text x="68.7" y="228.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">25年以下</text><rect x="78.7" y="209.6" width="68.8" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="152.5" y="221.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">30%</text><rect x="78.7" y="225.6" width="34.4" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="118.1" y="237.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">15%</text><rect x="6" y="245.6" width="348" height="37" rx="6" fill="#EEF1F7"/><text x="68.7" y="268.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">30年以下</text><rect x="78.7" y="249.6" width="91.7" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="175.4" y="261.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">40%</text><rect x="78.7" y="265.6" width="45.9" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="129.6" y="277.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">20%</text><text x="68.7" y="308.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">35年以下</text><rect x="78.7" y="289.6" width="114.7" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="198.4" y="301.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">50%</text><rect x="78.7" y="305.6" width="57.3" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="141" y="317.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">25%</text><text x="68.7" y="348.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">40年以下</text><rect x="78.7" y="329.6" width="137.6" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="221.3" y="341.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">60%</text><rect x="78.7" y="345.6" width="68.8" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="152.5" y="357.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">30%</text><text x="68.7" y="388.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">45年以下</text><rect x="78.7" y="369.6" width="160.5" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="244.2" y="381.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">70%</text><rect x="78.7" y="385.6" width="80.3" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="164" y="397.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">35%</text><text x="68.7" y="428.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">50年以下</text><rect x="78.7" y="409.6" width="183.4" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="267.1" y="421.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">80%</text><rect x="78.7" y="425.6" width="91.7" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="175.4" y="437.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">40%</text><text x="68.7" y="468.6" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">超过50年</text><rect x="78.7" y="449.6" width="206.4" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="290.1" y="461.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">90%</text><rect x="78.7" y="465.6" width="103.2" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="186.9" y="477.1" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">45%</text><text x="12" y="503.5" font-size="13.5" fill="#1F2A48" text-anchor="start" font-weight="800"><tspan x="12" dy="0">正文的例子：剩余30年的普通租赁权</tspan><tspan x="12" dy="17.6">→ 扣除40%的一半即20%</tspan></text><text x="12" y="548.6" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">地区规定的借地权比例更低时，用那个比例</text><text x="12" y="570.1" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">相续税法 第23条、财产评估基本通达 86、87</text></svg></div><p class="c57figline">按承租公司权利的剩余年数划分的比例。有登记的权利为深色，普通租赁权是其一半。</p></figure>
+<p>租给储能电站的土地，在继承税的评估中，要扣除承租公司权利的部分。没有建筑物的储能电站用地，通常按杂种地（雑種地）评估。</p>
+<p>扣除的比例，由合同的剩余年数决定。地上权的话，剩余10年以下为5%，超过30年且35年以下为50%，超过50年为90%。</p>
+<p>租赁权中，有登记的等，按与地上权相同的比例看待。地区规定的借地权比例更低时，用那个比例。没有登记的普通租赁权，是其一半。</p>
+<p>评估1,000万日元的土地，以普通租赁权出租、剩余30年的例子。比例是40%的一半即20%，评估变为800万日元。</p>
+<p>继承前出售的话，留下的是钱。出租的话，留下的是土地，评估略低。哪个更合适，要结合其他财产，与税理士商量决定。</p>
+<h2 id="s5">自己要确认的事</h2>
+<ul><li>请税理士比较出售和出租两种情况下，20年里到手的金额。</li><li>找一找记录土地何时、以多少钱取得的文件。没有的话，按售价的5%计算。</li><li>向市政府的资产税部门，询问建成储能电站后的固定资产税预估。</li></ul>
+<p>税之后，是出租时的合同。<a class="c57x" target="_top" href="/zh-column-land-contract">32-2</a> 中看合同的5个要点。</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 32 各页"><p class="sxf-lb"><b>COLUMN 32</b>本系列共8篇，您刚读完第4篇。</p><a class="sxf-next" target="_top" href="/zh-column-land-contract" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxf-tx"><span class="sxf-k">接着读　32-2 合同</span><span class="sxf-t">出租储能用地的合同要看的5点</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/zh-column-land-value" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 32 总览</span><span class="sxf-h">这块土地能成为储能用地吗</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-land-buyback" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 26 价格</span><span class="sxf-h">储能用地的收购价格如何决定</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-land-lease" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 42 租金</span><span class="sxf-h">储能用地是卖还是租</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-land-tax" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">32-5 税金<span class="sxf-here">当前页</span></span><span class="sxf-h">出售・出租储能用地时的税金</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-land-contract" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">32-2 合同</span><span class="sxf-h">出租储能用地的合同要看的5点</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-land-zoning" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 43 调整区域</span><span class="sxf-h">电网侧储能能否建在市街化调整区域</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-land-permit" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxf-tx"><span class="sxf-n">32-3 开发许可</span><span class="sxf-h">电网侧储能是否需要开发许可</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-land-farmland" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="sxf-tx"><span class="sxf-n">32-4 农地</span><span class="sxf-h">电网侧储能能否建在农地上</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">数字的计算方法</h2>
+<ul class="c57notes"><li>都是针对个人所有人、依据2026年4月1日现行法令的内容。公司持有的土地，按法人税处理，方法不同。</li><li>出售时的税率，依据国税厅 No.3208（长期・15%和住民税5%）与 No.3211（短期・30%和住民税9%）。复兴特别所得税是所得税的2.1%（国税厅 No.3208 写的是“平成25年至令和29年的各年份”）。</li><li>买入价不明时的5%，依据国税厅 No.3258。以3,000万日元出售、视为150万日元的例子，是同一页面的例子。</li><li>图1的金额，是把出售费用和特别扣除设为0日元的本公司计算。长期：2,850万日元×15%＝427.5万日元，其2.1%＝约9.0万日元，住民税2,850万日元×5%＝142.5万日元，合计约579万日元。短期：855万日元＋约18.0万日元＋256.5万日元＝约1,129万日元。到手的金额，长期约2,421万日元，短期约1,871万日元。</li><li>出售费用的例子（中介手续费・测量费・印花税），依据国税厅 No.3208 的注。</li><li>确定申报的期间，是所得税法 第120条的“次年2月16日至3月15日”（遇周六日・节假日顺延至下一个工作日）。</li><li>所得税的7档，依据国税厅 No.2260（不满195万日元5%・不满330万日元10%・不满695万日元20%・不满900万日元23%・不满1,800万日元33%・不满4,000万日元40%・4,000万日元以上45%）。住民税的所得割，是县4%・市町村6%，合计10%（地方税法 第35条・第314条之3）。</li><li>租金例子中的约30.4%，是20%×1.021＋10%＝30.42%。120万日元×30.42%＝约36.5万日元。是扣除经费和所得扣除之前、只按档次税率计算的例子。</li><li>不动产所得，是总收入金额减去必要经费后的金额（国税厅 No.1370）。</li><li>消费税方面，土地的转让与出租为非课税（国税厅 No.6201）。不满1个月的出租，以及伴随停车场等设施使用的，不在此列。</li><li>固定资产税的标准税率1.4%是地方税法 第350条，都市计划税的上限0.3%是同法 第702条之4。也有采用非标准税率的市町村。向所有人征收，以及按现在的用途决定地目，依据总务省“固定资产评估的机制（土地评估）”。</li><li>“通常按杂种地评估”，是根据没有建筑物的用地不属于宅地・水田・旱田等而作的本公司解读。地目按继承时的现在用途决定。</li><li>图3的比例，依据相续税法 第23条（地上权按剩余期间的比例：10年以下5%・15年以下10%・20年以下20%・25年以下30%・30年以下40%・35年以下50%・40年以下60%・45年以下70%・50年以下80%・超过50年90%）。</li><li>租赁权的处理，依据财产评估基本通达 86・87 和国税厅的问答事例“杂种地租赁权的评估”（令和8年8月1日现在）。有登记的・收取了权利金的・以拥有坚固构筑物为目的的，取法定地上权比例与借地权比例中较低者。其他的，是法定地上权比例的2分之1。两者扣除的比例都有下限（通达86(1)的但书）。</li><li>1,000万日元的例子，是剩余30年（超过25年且30年以下为40%）的本公司计算。</li></ul>
+<h2 id="sources">出处</h2>
+<ul class="source-list"><li>No.3208 长期转让所得的税额计算（国税厅・令和8年4月1日现行法令等）（日文：長期譲渡所得の税額の計算）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3208.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3208.htm</a></li><li>No.3211 短期转让所得的税额计算（国税厅・令和8年4月1日现行法令等）（日文：短期譲渡所得の税額の計算）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3211.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3211.htm</a></li><li>No.3258 不知道取得费时（国税厅・令和8年4月1日现行法令等）（日文：取得費が分からないとき）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3258.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3258.htm</a></li><li>No.2260 所得税的税率（国税厅・令和8年4月1日现行法令等）（日文：所得税の税率）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm</a></li><li>No.1370 收到不动产收入时（不动产所得）（国税厅・令和8年4月1日现行法令等）（日文：不動産収入を受け取ったとき（不動産所得））<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1370.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1370.htm</a></li><li>No.6201 非课税的交易（国税厅・令和8年4月1日现行法令等）（日文：非課税となる取引）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6201.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6201.htm</a></li><li>地方税法 第35条・第314条之3・第350条・第702条之4（e-Gov 法令检索）（日文：地方税法）<a href="https://laws.e-gov.go.jp/law/325AC0000000226" target="_blank" rel="noopener">https://laws.e-gov.go.jp/law/325AC0000000226</a></li><li>所得税法 第120条（e-Gov 法令检索）（日文：所得税法）<a href="https://laws.e-gov.go.jp/law/340AC0000000033" target="_blank" rel="noopener">https://laws.e-gov.go.jp/law/340AC0000000033</a></li><li>相续税法 第23条（e-Gov 法令检索）（日文：相続税法）<a href="https://laws.e-gov.go.jp/law/325AC0000000073" target="_blank" rel="noopener">https://laws.e-gov.go.jp/law/325AC0000000073</a></li><li>财产评估基本通达 第10节 杂种地及杂种地上存在的权利（国税厅）（日文：財産評価基本通達）<a href="https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/16.htm" target="_blank" rel="noopener">https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/16.htm</a></li><li>杂种地租赁权的评估（国税厅・问答事例）（日文：雑種地の賃借権の評価）<a href="https://www.nta.go.jp/law/shitsugi/hyoka/04/18.htm" target="_blank" rel="noopener">https://www.nta.go.jp/law/shitsugi/hyoka/04/18.htm</a></li><li>固定资产评估的机制（土地评估）（总务省・2023年4月）（日文：固定資産評価のしくみについて（土地評価））<a href="https://www.soumu.go.jp/main_content/000877475.pdf" target="_blank" rel="noopener">https://www.soumu.go.jp/main_content/000877475.pdf</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/zh-knowledge" class="back-link c57back">← 返回洞见一览</a>
+<!-- scix-related-block:begin -->
+<!-- scix-guide: glossary -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
+</aside>
+<!-- scix-related-block:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">本主题的全貌：<a target="_top" href="/zh-guide-siting-risk" style="color:#1F2A48;font-weight:700">储能电站的噪声与选址风险 →</a></p>
+<!-- scix-cluster:end -->
+<div class="author-box">
+  <div class="ab-label">本文监修</div>
+  <div><span class="ab-name"><a href="/zh-company" target="_top" rel="author">中岛晋也</a></span>（Science X Inc. 代表董事、工学博士）</div>
+  <p style="margin:6px 0 0">从事日本电网侧储能电站的开发、买卖与技术尽职调查。本文基于实际项目的组建与评估经验撰写并监修。本中文版译自日文原文，法律与税务事项以日文一手资料为准。</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 每篇1个。主＝咨询表单（中文）。土地所有者：不承接仅土地；已取得接入系统研究答复的项目 -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans SC','Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">已取得接入系统研究答复的项目，我们可以接手</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">本公司不承接仅针对土地的收购、租赁或估价。若电力公司已就该项目出具接入系统研究答复，本公司将自行收购，或为您引荐买家。</p>
+  <div style="text-align:center">
+    <a target="_top" href="https://www.scix.co.jp/zh-contact" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">咨询出售项目 →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">将打开咨询表单。写几行即可：所在都道府县与电力管区、输出功率、项目所处阶段。</p>
+  </div>
+</div>
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">下一步</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="/zh-contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">想出售项目，请联系我们<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">由本公司收购，或为您引荐买家 →</span></a><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">蓄电所市场的在售项目（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">无需注册即可查看 →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained (zh-CN) -->
+<style>
+  .scix-footer *{margin:0;padding:0;box-sizing:border-box}
+  .scix-footer{background-color:#1F2A48;color:rgba(255,255,255,0.85);font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:300;font-size:12.5px;line-height:1.9;padding:44px 28px 32px;width:100%}
+  .scix-footer-inner{display:flex;flex-direction:column;align-items:center;gap:28px}
+  .scix-footer-logo img{height:48px;width:auto;display:block;opacity:0.95}
+  .scix-footer-info{text-align:center}
+  .scix-footer-copyright{font-size:11px;letter-spacing:0.04em;color:rgba(255,255,255,0.55);margin-top:20px}
+  .scix-footer-company{font-size:12.5px;line-height:2;color:rgba(255,255,255,0.8)}
+  .scix-footer-company .company-name{font-weight:500;font-size:13.5px;color:rgba(255,255,255,0.92);margin-bottom:2px}
+  .scix-footer-company .representative{margin-top:4px;color:rgba(255,255,255,0.6);font-size:12px}
+  .scix-footer-company a{color:rgba(255,255,255,0.8);text-decoration:none;transition:color 0.2s ease}
+  .scix-footer-company a:hover{color:#C49A3C}
+  .scix-footer-divider{width:60px;border:none;border-top:1px solid rgba(255,255,255,0.12);margin:0 auto}
+</style>
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+    <a href="https://www.scix.co.jp/zh" class="scix-footer-logo" aria-label="ScienceX 首页">
+      <img width="300" height="118" src="/img/logo-white.png" alt="ScienceX Science X Inc." loading="lazy" />
+    </a>
+    <hr class="scix-footer-divider" />
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.（赛恩斯艾克斯）</div>
+        日本〒103-0016 东京都中央区日本桥小网町8-2<br>
+        BIZMARKS日本桥茅场町<br>
+        TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表董事 中岛晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>
+        <a href="/zh-knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">洞见</a>
+        <a href="/zh-qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">问答</a>
+        <a href="/zh-glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">术语表</a>
+        <a href="/zh-company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">公司介绍</a>
+        <a href="/zh-contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">联系我们</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄电所市场（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">出售项目（英文页面）</a>
+        <a href="/en/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市场研究（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">各地区储能电站收益（最高与平均）（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">储能相关企业与机构（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">登录（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">免费注册（英文页面）</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/zh-privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">隐私政策</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -82,7 +82,7 @@
         ["column-jcstar-2027", "column-om", "column-bess-insurance", "column-aggregators-roster", "column-aggregators-volume", "column-aggregators-switching"],
         ["column-cubicle-transformer", "column-cubicle-transformer-cubicle", "column-cubicle-transformer-transformer", "column-cubicle-transformer-siting", "column-cubicle-transformer-law", "column-cubicle-transformer-supply", "column-cubicle-transformer-future"],
         ["column-price-cap", "column-balancing-saturation", "column-somosomo-16"],
-        ["column-low-voltage", "column-low-voltage-safety", "column-low-voltage-apply", "column-low-voltage-split", "column-low-voltage-market"]
+        ["column-low-voltage", "column-low-voltage-safety", "column-low-voltage-apply", "column-low-voltage-utilities", "column-low-voltage-split", "column-low-voltage-market"]
       ]
     },
     {
@@ -108,7 +108,7 @@
         ["column-options"],
         ["column-pricing", "column-transfer", "column-trading"],
         ["column-equipment", "column-grid-rules", "column-grid", "column-contracts", "column-contracts-study", "column-contracts-startup", "column-contracts-tariff", "column-contracts-charge", "column-contract-flow"],
-        ["column-development", "column-land-value", "column-land-contract", "column-land-permit", "column-land-farmland", "column-land-zoning", "column-land-buyback", "column-land-lease"]
+        ["column-development", "column-land-value", "column-land-tax", "column-land-contract", "column-land-permit", "column-land-farmland", "column-land-zoning", "column-land-buyback", "column-land-lease"]
       ]
     },
     {
@@ -176,8 +176,8 @@
       "sections": [
         ["column-four-labels"],
         ["column-bess-tax-basics", "column-bess-tax-basics-timing", "column-bess-tax-basics-threshold", "column-bess-tax-basics-entity", "column-bess-tax-basics-holding", "column-bess-tax-basics-choice", "column-bess-tax-basics-subsidy", "column-bess-tax-basics-prefecture", "column-bess-tax-basics-town", "column-bess-tax-basics-company"],
-        ["column-tax", "column-tax-application", "column-investment-tax", "column-investment-tax-law", "column-investment-tax-schedule", "column-investment-tax-practice", "column-tax-lease"],
-        ["column-subsidies", "column-tax-obligations"],
+        ["column-tax", "column-investment-tax", "column-investment-tax-law", "column-investment-tax-schedule", "column-investment-tax-practice", "column-tax-contract", "column-tax-lease"],
+        ["column-subsidies", "column-tax-application", "column-tax-obligations"],
         [
           "column-jcstar",
           "column-jcstar-devices",
@@ -189,7 +189,7 @@
           "column-jcstar-2027-nationality"
         ],
         ["column-grid-rules", "column-contracts", "column-nonfirm"],
-        ["column-capacity-market", "column-capacity-market-battery", "column-lda-rounds", "column-lda", "column-auction"],
+        ["column-capacity-market", "column-capacity-market-rules", "column-capacity-market-battery", "column-lda-rounds", "column-lda", "column-auction"],
         ["column-foreign-investor"]
       ]
     },

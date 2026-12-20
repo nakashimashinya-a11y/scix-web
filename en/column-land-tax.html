@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* Figures that do not fit the 712px text column widen beyond it rather than shrinking the type;
+   only when the screen is narrower than that do they scroll sideways inside. */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+.ja-tag{display:inline-block;margin-left:.35em;padding:0 .4em;font-size:.66em;font-weight:700;letter-spacing:.07em;color:#A07916;background:rgba(196,154,60,.15);border-radius:2px;vertical-align:.14em;text-decoration:none}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>Taxes when you sell or lease land for battery storage | ScienceX</title>
+<meta name="description" content="Sell land held over 5 years: about 20% of the gain. Rent: about 15–56%, by income.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/en/column-land-tax">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-land-tax">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-land-tax">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-land-tax">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-land-tax">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Taxes when you sell or lease land for battery storage | ScienceX">
+<meta property="og:description" content="Sell land held over 5 years: about 20% of the gain. Rent: about 15–56%, by income.">
+<meta property="og:url" content="https://www.scix.co.jp/en/column-land-tax">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Taxes when you sell or lease land for battery storage | ScienceX">
+<meta name="twitter:description" content="Sell land held over 5 years: about 20% of the gain. Rent: about 15–56%, by income.">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-12-20">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Taxes when you sell or lease land for battery storage — About 20% if you sell; if you lease, it depends on your income | ScienceX",
+  "description": "Sell land held over 5 years: about 20% of the gain. Rent: about 15–56%, by income.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "Shinya Nakashima",
+    "url": "https://www.scix.co.jp/en/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://www.scix.co.jp/en/column-land-tax",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 32",
+    "url": "https://www.scix.co.jp/en/column-land-value"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.scix.co.jp/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Knowledge",
+      "item": "https://www.scix.co.jp/en/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Battery Storage Noise and Siting Risk in Japan",
+      "item": "https://www.scix.co.jp/en/guide-siting-risk"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Taxes when you sell or lease land for battery storage — About 20% if you sell; if you lease, it depends on your income",
+      "item": "https://www.scix.co.jp/en/column-land-tax"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 32 pages"><button type="button" class="sxgo" data-d="l" aria-label="Scroll left" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/en/column-land-value" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">Overview</span></a></li><li><a class="sxa" target="_top" href="/en/column-land-buyback" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">Price</span></a></li><li><a class="sxa" target="_top" href="/en/column-land-lease" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxt">Rent</span></a></li><li><a class="sxa" target="_top" href="/en/column-land-tax" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxt">Tax</span></a></li><li><a class="sxa" target="_top" href="/en/column-land-contract" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxt">Lease</span></a></li><li><a class="sxa" target="_top" href="/en/column-land-zoning" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxt">Zoning</span></a></li><li><a class="sxa" target="_top" href="/en/column-land-permit" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxt">Permit</span></a></li><li><a class="sxa" target="_top" href="/en/column-land-farmland" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="sxt">Farmland</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="Scroll right" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge" style="color:#555555;text-decoration:none">Knowledge</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge#cat-land" style="color:#555555;text-decoration:none">Land</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/en/guide-siting-risk" style="color:#555555;text-decoration:none">Battery Storage Noise and Siting Risk in Japan</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">Taxes when you sell or lease land for battery storage — About 20% if you sell; if you lease, it depends on your income</span></nav>
+<div class="article-header c57head">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 32-5</span>
+      <span class="header-tag">Selling or leasing land</span>
+      <time class="header-date" datetime="2026-12-20">2026.12.20</time>
+    </div>
+    <h1>Taxes when you sell or lease land for battery storage <br><span class="c57sub">— About 20% if you sell; if you lease, it depends on your income</span></h1>
+  </div>
+</div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">Answer</span>Sell land held over 5 years: about 20% of the gain. Rent: about 15–56%, by income</h2>
+<figure class="c57fig c57big c57-fig cland-f32_5-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">Figure 1</span>　Tax on inherited land sold for 30 million yen</figcaption><style>figure.cland-f32_5-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cland-f32_5-1 svg.c57-svg{display:block;width:100%;height:auto}figure.cland-f32_5-1 .c57n{display:none}@media(max-width:900px){figure.cland-f32_5-1 .c57w{display:none}figure.cland-f32_5-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cland-f32_5-1 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 351" role="img" aria-label="Two horizontal bars for a sale at 30 million yen. Held over 5 years: tax about 5.79 million yen, about 24.21 million yen kept. Held 5 years or less: tax about 11.29 million yen, about 18.71 million yen kept. The purchase price is treated as 5% of the sale price (1.5 million yen); the gain is 28.5 million yen." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cland-f32_5-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="30" y="30" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">Sale price: ¥30 million</text><text x="30" y="97.2" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">Held over 5 years</text><text x="30" y="120.1" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="30" dy="0">Income tax 15%, resident tax</tspan><tspan x="30" dy="18.2">5%, plus reconstruction tax</tspan></text><text x="300" y="78" font-size="15" fill="#1F2A48" text-anchor="start" font-weight="800">Tax: about ¥5.79 million</text><text x="950" y="78" font-size="15" fill="#9A7A12" text-anchor="end" font-weight="800">You keep: about ¥24.21 million</text><rect x="300" y="88" width="125.5" height="40" rx="4" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.2"/><rect x="425.4" y="88" width="524.5" height="40" rx="4" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.2"/><text x="30" y="214.4" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">Held 5 years or less</text><text x="30" y="237.3" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="30" dy="0">Income tax 30%, resident tax</tspan><tspan x="30" dy="18.2">9%, plus reconstruction tax</tspan></text><text x="300" y="195.2" font-size="15" fill="#1F2A48" text-anchor="start" font-weight="800">Tax: about ¥11.29 million</text><text x="950" y="195.2" font-size="15" fill="#9A7A12" text-anchor="end" font-weight="800">You keep: about ¥18.71 million</text><rect x="300" y="205.2" width="244.6" height="40" rx="4" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.2"/><rect x="544.6" y="205.2" width="405.4" height="40" rx="4" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.2"/><text x="30" y="307.7" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">Purchase price treated as 5% of the sale price (¥1.5 million), so the gain is ¥28.5 million</text><text x="30" y="329.9" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">Our calculation, with selling costs and special deductions set to zero</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 468" role="img" aria-label="Two horizontal bars for a sale at 30 million yen. Held over 5 years: tax about 5.79 million yen, about 24.21 million yen kept. Held 5 years or less: tax about 11.29 million yen, about 18.71 million yen kept. The purchase price is treated as 5% of the sale price (1.5 million yen); the gain is 28.5 million yen." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cland-f32_5-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="12" y="26.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Sale price: ¥30 million</text><text x="12" y="61.3" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">Held over 5 years</text><text x="12" y="83.2" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">Income tax 15%, resident tax 5%, plus</tspan><tspan x="12" dy="17.6">reconstruction tax</tspan></text><text x="12" y="127.4" font-size="14" fill="#1F2A48" text-anchor="start" font-weight="800">Tax: about ¥5.79 million</text><rect x="12" y="135.4" width="64.8" height="28" rx="4" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.2"/><rect x="76.8" y="135.4" width="271.2" height="28" rx="4" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.2"/><text x="348" y="181.4" font-size="14" fill="#9A7A12" text-anchor="end" font-weight="800">You keep: about ¥24.21 million</text><text x="12" y="219.2" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">Held 5 years or less</text><text x="12" y="241.1" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">Income tax 30%, resident tax 9%, plus</tspan><tspan x="12" dy="17.6">reconstruction tax</tspan></text><text x="12" y="285.4" font-size="14" fill="#1F2A48" text-anchor="start" font-weight="800">Tax: about ¥11.29 million</text><rect x="12" y="293.4" width="126.4" height="28" rx="4" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.2"/><rect x="138.4" y="293.4" width="209.6" height="28" rx="4" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.2"/><text x="348" y="339.4" font-size="14" fill="#9A7A12" text-anchor="end" font-weight="800">You keep: about ¥18.71 million</text><text x="12" y="376.2" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">Purchase price treated as 5% of the sale</tspan><tspan x="12" dy="17.6">price (¥1.5 million), so the gain is ¥28.5</tspan><tspan x="12" dy="17.6">million</tspan></text><text x="12" y="432.9" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">Our calculation, with selling costs and</tspan><tspan x="12" dy="17.6">special deductions set to zero</tspan></text></svg></div><p class="c57figline">An example where the purchase price is unknown. Held over 5 years, about 5.79 million yen; 5 years or less, about 11.29 million yen.</p></figure>
+<!-- c57-top:end -->
+</div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">Whether you sell or lease land to a battery storage company changes which taxes apply. This page is for individual owners, and works through example amounts.</p>
+<h2 id="s1">1. A sale is taxed at about 20% of the gain</h2>
+<p>When you sell land, the tax is on the gain, not on the sale price. The gain is the sale price minus what the land cost and the costs of selling. This tax is calculated separately from salary and other income.</p>
+<p>The rate depends on how long you held the land. If you held it for more than 5 years as of 1 January of the year of sale, it is 15% income tax plus 5% resident tax. The income tax also carries a special reconstruction income tax of 2.1% of it, for 20.315% in all. For 5 years or less, it is 30% income tax plus 9% resident tax, for 39.63% in all.</p>
+<p>With land inherited from earlier generations, the purchase price is often unknown. In that case, 5% of the sale price is treated as the purchase price.</p>
+<p>In an example sale for 30 million yen, the purchase price is treated as 1.5 million yen. The gain is 28.5 million yen. Held over 5 years, the tax is about 5.79 million yen. You keep about 24.21 million yen.</p>
+<p>Costs of selling can be deducted from the gain. These include brokerage fees, survey costs and stamp duty on the contract.</p>
+<p>You pay the tax by filing a final return between 16 February and 15 March of the year after the sale. You file with the tax office for where you live.</p>
+<h2 id="s2">2. Rent is added to your other income</h2>
+<figure class="c57fig c57big c57-fig cland-f32_5-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">Figure 2</span>　Income tax rates fall into seven brackets by income</figcaption><style>figure.cland-f32_5-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cland-f32_5-2 svg.c57-svg{display:block;width:100%;height:auto}figure.cland-f32_5-2 .c57n{display:none}@media(max-width:900px){figure.cland-f32_5-2 .c57w{display:none}figure.cland-f32_5-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cland-f32_5-2 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 477" role="img" aria-label="Seven bars of income tax rates by taxable income: under 1.95 million yen 5%, 1.95 to 3.3 million 10%, 3.3 to 6.95 million 20%, 6.95 to 9 million 23%, 9 to 18 million 33%, 18 to 40 million 40%, 40 million and over 45%. The example in the text is the 20% bracket." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cland-f32_5-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="30" y="30" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">Income tax rate by taxable income (per year)</text><rect x="66.6" y="331" width="79.7" height="29" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="106.4" y="323" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">5%</text><text x="106.4" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">Under ¥1.95m</text><rect x="199.4" y="302" width="79.7" height="58" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="239.3" y="294" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">10%</text><text x="239.3" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">¥1.95–3.3m</text><rect x="309.7" y="34" width="124.9" height="380" rx="8" fill="#EEF1F7"/><text x="372.1" y="54" font-size="14" fill="#1F2A48" text-anchor="middle" font-weight="800">Our example</text><rect x="332.3" y="244" width="79.7" height="116" rx="3" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.2"/><text x="372.1" y="236" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">20%</text><text x="372.1" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">¥3.3–6.95m</text><rect x="465.1" y="226.6" width="79.7" height="133.4" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="505" y="218.6" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">23%</text><text x="505" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">¥6.95–9m</text><rect x="598" y="168.6" width="79.7" height="191.4" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="637.9" y="160.6" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">33%</text><text x="637.9" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">¥9–18m</text><rect x="730.9" y="128" width="79.7" height="232" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="770.7" y="120" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">40%</text><text x="770.7" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">¥18–40m</text><rect x="863.7" y="99" width="79.7" height="261" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.2"/><text x="903.6" y="91" font-size="17" fill="#0B1530" text-anchor="middle" font-weight="800">45%</text><text x="903.6" y="382" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">¥40m and over</text><line x1="40" y1="360" x2="970" y2="360" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><text x="30" y="433.3" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">On top of this come resident tax of 10% and 2.1% of the income tax (special reconstruction income tax)</text><text x="30" y="455.5" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">National Tax Agency No.2260, Income tax rates (as of 1 April 2026)</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 418" role="img" aria-label="Seven bars of income tax rates by taxable income: under 1.95 million yen 5%, 1.95 to 3.3 million 10%, 3.3 to 6.95 million 20%, 6.95 to 9 million 23%, 9 to 18 million 33%, 18 to 40 million 40%, 40 million and over 45%. The example in the text is the 20% bracket." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cland-f32_5-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="12" y="24.8" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">Income tax rate by taxable income (per</tspan><tspan x="12" dy="17.6">year)</tspan></text><text x="127.9" y="75.1" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">Under ¥1.95m</text><rect x="137.9" y="61.1" width="17.2" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="161.1" y="75.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">5%</text><text x="127.9" y="105.1" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">¥1.95–3.3m</text><rect x="137.9" y="91.1" width="34.4" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="178.3" y="105.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">10%</text><rect x="6" y="116.1" width="348" height="28" rx="6" fill="#EEF1F7"/><text x="127.9" y="135.1" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">¥3.3–6.95m</text><rect x="137.9" y="121.1" width="68.9" height="18" rx="3" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="212.7" y="135.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">20%</text><text x="127.9" y="165.1" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">¥6.95–9m</text><rect x="137.9" y="151.1" width="79.2" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="223" y="165.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">23%</text><text x="127.9" y="195.1" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">¥9–18m</text><rect x="137.9" y="181.1" width="113.6" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="257.5" y="195.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">33%</text><text x="127.9" y="225.1" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">¥18–40m</text><rect x="137.9" y="211.1" width="137.7" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="281.6" y="225.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">40%</text><text x="127.9" y="255.1" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">¥40m and over</text><rect x="137.9" y="241.1" width="154.9" height="18" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="298.8" y="255.1" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">45%</text><text x="12" y="279.9" font-size="13.5" fill="#1F2A48" text-anchor="start" font-weight="800"><tspan x="12" dy="0">Dark bar = the bracket in the text's</tspan><tspan x="12" dy="17.6">example (rent of ¥1.2 million)</tspan></text><text x="12" y="327" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">On top of this come resident tax of 10%</tspan><tspan x="12" dy="17.6">and 2.1% of the income tax (special</tspan><tspan x="12" dy="17.6">reconstruction income tax)</tspan></text><text x="12" y="383.7" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">National Tax Agency No.2260, Income tax</tspan><tspan x="12" dy="17.6">rates (as of 1 April 2026)</tspan></text></svg></div><p class="c57figline">The rate for each level of taxable income. Resident tax of 10% and 2.1% of the income tax are added on top.</p></figure>
+<p>Rent counts as real estate income. That is the rent minus expenses such as fixed asset tax. It is combined with salary, pensions and other income to set the rate.</p>
+<p>Income tax runs in seven brackets from 5% to 45%. Taxable income under 1.95 million yen is taxed at 5%; 40 million yen or more, at 45%. Resident tax is 10% whatever the income.</p>
+<p>Take annual rent of 1.2 million yen. If, with your other income, your taxable income falls between 3.3 million and 6.95 million yen, the income tax rate is 20%. Adding 10% resident tax and the reconstruction tax gives about 30.4%. Before expenses, the tax is about 0.36 million yen.</p>
+<p>The higher your bracket, the less of the same rent you keep. Compare about 20% on a sale with your yearly rate, and it becomes clear which route suits you.</p>
+<p>Neither the sale price of land nor rent is subject to consumption tax.</p>
+<h2 id="s3">3. Fixed asset tax changes with use</h2>
+<p>Fixed asset tax falls on whoever owns the land on 1 January each year. Even if the land is leased out, the owner pays.</p>
+<p>In most municipalities the rate is 1.4% of the assessed value. Inside an Urbanization Promotion Area, city planning tax is added, up to 0.3%.</p>
+<p>The valuation is set by actual use, not by the category in the registry. When a paddy or field becomes the site of a plant, it is no longer valued as farmland. The tax may rise from the year after the plant is built. Whether the leasing company bears this is settled in the contract.</p>
+<h2 id="s4">4. Leased land is valued lower for inheritance tax</h2>
+<figure class="c57fig c57big c57-fig cland-f32_5-3" id="fig-3"><figcaption class="c57cap"><span class="c57fn">Figure 3</span>　Share deducted from the value of leased land</figcaption><style>figure.cland-f32_5-3 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cland-f32_5-3 svg.c57-svg{display:block;width:100%;height:auto}figure.cland-f32_5-3 .c57n{display:none}@media(max-width:900px){figure.cland-f32_5-3 .c57w{display:none}figure.cland-f32_5-3 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cland-f32_5-3 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 516" role="img" aria-label="Pairs of bars by years left. Registered rights and the like (same as a superficies): 10 or less 5%, 15 or less 10%, 20 or less 20%, 25 or less 30%, 30 or less 40%, 35 or less 50%, 40 or less 60%, 45 or less 70%, 50 or less 80%, over 50 90%. An ordinary lease right is half. Example: an ordinary lease with 30 years left, 20%." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cland-f32_5-3w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-3w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-3w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-3w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-3w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-3w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-3w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-3w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-3w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-3w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-3w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-3w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-3w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-3w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-3w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-3w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-3w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-3w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-3w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="40" y="18" width="15" height="15" rx="3" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.4"/><text x="62" y="30" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700">Registered rights, etc. (same share as a superficies)</text><rect x="553.3" y="18" width="15" height="15" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.4"/><text x="575.3" y="30" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700">Ordinary lease right (half)</text><text x="30" y="60" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">Years left on the company's right</text><rect x="54.7" y="342.5" width="29.8" height="13.5" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="69.6" y="336.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">5%</text><rect x="88.5" y="349.2" width="29.8" height="6.8" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="103.4" y="343.2" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">2.5%</text><text x="86.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">10 or less</text><rect x="147.7" y="329" width="29.8" height="27" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="162.6" y="323" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">10%</text><rect x="181.5" y="342.5" width="29.8" height="13.5" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="196.4" y="336.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">5%</text><text x="179.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">15 or less</text><rect x="240.7" y="302" width="29.8" height="54" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="255.6" y="296" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">20%</text><rect x="274.5" y="329" width="29.8" height="27" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="289.4" y="323" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">10%</text><text x="272.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">20 or less</text><rect x="333.7" y="275" width="29.8" height="81" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="348.6" y="269" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">30%</text><rect x="367.5" y="315.5" width="29.8" height="40.5" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="382.4" y="309.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">15%</text><text x="365.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">25 or less</text><rect x="415" y="64" width="87" height="326" rx="8" fill="#EEF1F7"/><rect x="426.7" y="248" width="29.8" height="108" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="441.6" y="242" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">40%</text><rect x="460.5" y="302" width="29.8" height="54" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="475.4" y="296" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">20%</text><text x="458.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">30 or less</text><rect x="519.7" y="221" width="29.8" height="135" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="534.6" y="215" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">50%</text><rect x="553.5" y="288.5" width="29.8" height="67.5" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="568.4" y="282.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">25%</text><text x="551.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">35 or less</text><rect x="612.7" y="194" width="29.8" height="162" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="627.6" y="188" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">60%</text><rect x="646.5" y="275" width="29.8" height="81" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="661.4" y="269" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">30%</text><text x="644.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">40 or less</text><rect x="705.7" y="167" width="29.8" height="189" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="720.6" y="161" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">70%</text><rect x="739.5" y="261.5" width="29.8" height="94.5" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="754.4" y="255.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">35%</text><text x="737.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">45 or less</text><rect x="798.7" y="140" width="29.8" height="216" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="813.6" y="134" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">80%</text><rect x="832.5" y="248" width="29.8" height="108" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="847.4" y="242" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">40%</text><text x="830.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">50 or less</text><rect x="891.7" y="113" width="29.8" height="243" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.1"/><text x="906.6" y="107" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="800">90%</text><rect x="925.5" y="234.5" width="29.8" height="121.5" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.1"/><text x="940.4" y="228.5" font-size="13.5" fill="#0B1530" text-anchor="middle" font-weight="600">45%</text><text x="923.5" y="378" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">Over 50</text><line x1="40" y1="356" x2="970" y2="356" stroke="#7D8797" stroke-width="1.4" stroke-linecap="round"/><rect x="32" y="407" width="805.2" height="43.5" rx="12" fill="#1F2A48" opacity=".06"/><rect x="30" y="404" width="805.2" height="43.5" rx="12" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.4"/><text x="42" y="430.2" font-size="15" fill="#1F2A48" text-anchor="start" font-weight="800">Example in the text: ordinary lease, 30 years left → half of 40%, so 20% is deducted</text><text x="30" y="472.8" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">If the local leasehold ratio is lower, that is used instead</text><text x="30" y="495" font-size="14" fill="#4A5568" text-anchor="start" font-weight="600">Inheritance Tax Act, Article 23; Basic Circular on Property Valuation 86 and 87</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 658" role="img" aria-label="Pairs of bars by years left. Registered rights and the like (same as a superficies): 10 or less 5%, 15 or less 10%, 20 or less 20%, 25 or less 30%, 30 or less 40%, 35 or less 50%, 40 or less 60%, 45 or less 70%, 50 or less 80%, over 50 90%. An ordinary lease right is half. Example: an ordinary lease with 30 years left, 20%." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cland-f32_5-3n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cland-f32_5-3n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cland-f32_5-3n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cland-f32_5-3n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cland-f32_5-3n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cland-f32_5-3n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cland-f32_5-3n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cland-f32_5-3n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cland-f32_5-3n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cland-f32_5-3n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cland-f32_5-3n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cland-f32_5-3n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cland-f32_5-3n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cland-f32_5-3n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cland-f32_5-3n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cland-f32_5-3n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cland-f32_5-3n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cland-f32_5-3n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cland-f32_5-3n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="12" y="11.2" width="13.5" height="13.5" rx="3" fill="#1F2A48" stroke="#1F2A48" stroke-width="1.4"/><text x="32.5" y="22" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="32.5" dy="0">Registered rights, etc. (same share as</tspan><tspan x="32.5" dy="17.6">a superficies)</tspan></text><rect x="12" y="51.3" width="13.5" height="13.5" rx="3" fill="#8C96AE" stroke="#1F2A48" stroke-width="1.4"/><text x="32.5" y="62.1" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">Ordinary lease right (half)</text><text x="12" y="91.5" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">Years left on the company's right</text><text x="89.8" y="126.2" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">10 or less</text><rect x="99.8" y="107.2" width="10.4" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="115.2" y="118.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">5%</text><rect x="99.8" y="123.2" width="5.2" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="110" y="134.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">2.5%</text><text x="89.8" y="166.2" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">15 or less</text><rect x="99.8" y="147.2" width="20.8" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="125.7" y="158.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">10%</text><rect x="99.8" y="163.2" width="10.4" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="115.2" y="174.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">5%</text><text x="89.8" y="206.2" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">20 or less</text><rect x="99.8" y="187.2" width="41.6" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="146.5" y="198.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">20%</text><rect x="99.8" y="203.2" width="20.8" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="125.7" y="214.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">10%</text><text x="89.8" y="246.2" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">25 or less</text><rect x="99.8" y="227.2" width="62.4" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="167.3" y="238.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">30%</text><rect x="99.8" y="243.2" width="31.2" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="136.1" y="254.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">15%</text><rect x="6" y="263.2" width="348" height="37" rx="6" fill="#EEF1F7"/><text x="89.8" y="286.2" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">30 or less</text><rect x="99.8" y="267.2" width="83.3" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="188.1" y="278.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">40%</text><rect x="99.8" y="283.2" width="41.6" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="146.5" y="294.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">20%</text><text x="89.8" y="326.2" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">35 or less</text><rect x="99.8" y="307.2" width="104.1" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="208.9" y="318.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">50%</text><rect x="99.8" y="323.2" width="52" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="156.9" y="334.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">25%</text><text x="89.8" y="366.2" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">40 or less</text><rect x="99.8" y="347.2" width="124.9" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="229.7" y="358.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">60%</text><rect x="99.8" y="363.2" width="62.4" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="167.3" y="374.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">30%</text><text x="89.8" y="406.2" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">45 or less</text><rect x="99.8" y="387.2" width="145.7" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="250.6" y="398.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">70%</text><rect x="99.8" y="403.2" width="72.9" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="177.7" y="414.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">35%</text><text x="89.8" y="446.2" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">50 or less</text><rect x="99.8" y="427.2" width="166.5" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="271.4" y="438.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">80%</text><rect x="99.8" y="443.2" width="83.3" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="188.1" y="454.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">40%</text><text x="89.8" y="486.2" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">Over 50</text><rect x="99.8" y="467.2" width="187.3" height="13" rx="2" fill="#1F2A48" stroke="#1F2A48" stroke-width="1"/><text x="292.2" y="478.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="800">90%</text><rect x="99.8" y="483.2" width="93.7" height="13" rx="2" fill="#8C96AE" stroke="#1F2A48" stroke-width="1"/><text x="198.5" y="494.7" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600">45%</text><text x="12" y="521" font-size="13.5" fill="#1F2A48" text-anchor="start" font-weight="800"><tspan x="12" dy="0">Example in the text: ordinary lease, 30</tspan><tspan x="12" dy="17.6">years left → half of 40%, so 20% is</tspan><tspan x="12" dy="17.6">deducted</tspan></text><text x="12" y="583.7" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">If the local leasehold ratio is lower, that</tspan><tspan x="12" dy="17.6">is used instead</tspan></text><text x="12" y="622.8" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">Inheritance Tax Act, Article 23; Basic</tspan><tspan x="12" dy="17.6">Circular on Property Valuation 86 and 87</tspan></text></svg></div><p class="c57figline">The share by years left on the company's right. Registered rights in the dark colour; an ordinary lease right is half of that.</p></figure>
+<p>For land leased to a battery storage plant, the value of the company's right is deducted in the inheritance tax valuation. A plant site with no building is normally valued as miscellaneous land (雑種地).</p>
+<p>The share deducted depends on the years left on the contract. For a superficies (地上権), it is 5% with 10 years or less left, 50% with over 30 and up to 35 years, and 90% with over 50 years.</p>
+<p>A lease right that is registered, among others, is treated at the same share as a superficies. If the local leasehold ratio is lower, that is used instead. An ordinary unregistered lease right gets half.</p>
+<p>Take land valued at 10 million yen, under an ordinary lease with 30 years left. The share is half of 40%, or 20%, so the value becomes 8 million yen.</p>
+<p>Sell before an inheritance and it is left as cash. Lease and it is left as land, valued a little lower. Decide which suits you with a tax accountant, together with your other assets.</p>
+<h2 id="s5">What to check yourself</h2>
+<ul><li>Ask a tax accountant to compare what you keep over 20 years if you sell and if you lease.</li><li>Look for documents showing when and for how much the land was acquired. If there are none, the calculation uses 5% of the sale price.</li><li>Ask the property tax section of the city office for the expected fixed asset tax once the plant is built.</li></ul>
+<p>After tax comes the lease contract. <a class="c57x" target="_top" href="/en/column-land-contract">COLUMN 32-2</a> covers five things to check.</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 32 pages"><p class="sxf-lb"><b>COLUMN 32</b>This series has 8 parts. You have just read part 4.</p><a class="sxf-next" target="_top" href="/en/column-land-contract" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxf-tx"><span class="sxf-k">Read next　32-2 Lease</span><span class="sxf-t">Five things to check in a land lease for battery storage</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/en/column-land-value" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 32 Overview</span><span class="sxf-h">Is this land a battery storage site?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-land-buyback" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 26 Price</span><span class="sxf-h">How is the price of battery storage land set?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-land-lease" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 42 Rent</span><span class="sxf-h">Sell or lease land for battery storage?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-land-tax" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">32-5 Tax<span class="sxf-here">You are here</span></span><span class="sxf-h">Taxes when you sell or lease land for battery storage</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-land-contract" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">32-2 Lease</span><span class="sxf-h">Five things to check in a land lease for battery storage</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-land-zoning" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 43 Zoning</span><span class="sxf-h">Can grid-scale battery storage go in an Urbanization Control Area?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-land-permit" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxf-tx"><span class="sxf-n">32-3 Permit</span><span class="sxf-h">Does grid-scale battery storage need a development permit?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-land-farmland" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="sxf-tx"><span class="sxf-n">32-4 Farmland</span><span class="sxf-h">Can grid-scale battery storage go on farmland?</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">How the numbers are handled</h2>
+<ul class="c57notes"><li>All of this is for individual owners, under laws in force on 1 April 2026. Land owned by a company is treated differently under corporate tax.</li><li>Sale rates are from National Tax Agency No.3208 (long-term: 15% plus 5% resident tax) and No.3211 (short-term: 30% plus 9% resident tax). The special reconstruction income tax is 2.1% of income tax (No.3208 states "each year from 2013 to 2047").</li><li>The 5% when the purchase price is unknown is from No.3258. The example of a 30 million yen sale treated as 1.5 million yen is from that page.</li><li>The amounts in Figure 1 are our calculation with selling costs and special deductions set to zero. Long-term: 28.5 million × 15% = 4.275 million, 2.1% of that ≈ 0.09 million, resident tax 28.5 million × 5% = 1.425 million, about 5.79 million in all. Short-term: 8.55 million + about 0.18 million + 2.565 million ≈ 11.29 million. You keep about 24.21 million long-term and about 18.71 million short-term.</li><li>The examples of selling costs (brokerage fees, survey costs, stamp duty) are from the note in No.3208.</li><li>The filing period is "from 16 February to 15 March of the following year" in Article 120 of the Income Tax Act (moved to the next weekday when it falls on a weekend or holiday).</li><li>The seven brackets are from No.2260 (under 1.95 million 5%, under 3.3 million 10%, under 6.95 million 20%, under 9 million 23%, under 18 million 33%, under 40 million 40%, 40 million or more 45%). Resident tax on income is 4% prefectural plus 6% municipal, 10% in all (Local Tax Act, Articles 35 and 314-3).</li><li>The 30.4% in the rent example is 20% × 1.021 + 10% = 30.42%. 1.2 million × 30.42% ≈ 0.365 million. It applies the bracket rate only, before expenses and income deductions.</li><li>Real estate income is total revenue minus necessary expenses (No.1370).</li><li>Transfers and leases of land are exempt from consumption tax (No.6201). Leases of less than one month, and those tied to the use of facilities such as car parks, are excluded.</li><li>The standard fixed asset tax rate of 1.4% is Article 350 of the Local Tax Act; the 0.3% cap on city planning tax is Article 702-4. Some municipalities use rates other than the standard. That the tax falls on the owner, and that the category follows actual use, are from the Ministry of Internal Affairs and Communications, "How fixed assets are valued (land)."</li><li>"Normally valued as miscellaneous land" is our reading, since a site with no building is not residential land, paddy or field. The category is set by actual use at the time of inheritance.</li><li>The shares in Figure 3 are from Article 23 of the Inheritance Tax Act (by years left on a superficies: 10 or less 5%, 15 or less 10%, 20 or less 20%, 25 or less 30%, 30 or less 40%, 35 or less 50%, 40 or less 60%, 45 or less 70%, 50 or less 80%, over 50 90%).</li><li>Lease rights follow Basic Circular on Property Valuation 86 and 87, and the National Tax Agency Q&amp;A "Valuation of lease rights on miscellaneous land" (as of 1 August 2026). Rights that are registered, for which a premium was received, or whose purpose is owning a solid structure use the lower of the statutory superficies share and the leasehold ratio. Others use half the statutory superficies share. In both cases the share has a floor (proviso to Circular 86(1)).</li><li>The 10 million yen example is our calculation with 30 years left (over 25 and up to 30 years: 40%).</li></ul>
+<h2 id="sources">Sources</h2>
+<ul class="source-list"><li>No.3208 Calculating tax on long-term capital gains (長期譲渡所得の税額の計算) (National Tax Agency, laws as of 1 April 2026) <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3208.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3208.htm</a></li><li>No.3211 Calculating tax on short-term capital gains (短期譲渡所得の税額の計算) (National Tax Agency, laws as of 1 April 2026) <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3211.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3211.htm</a></li><li>No.3258 When the acquisition cost is unknown (取得費が分からないとき) (National Tax Agency, laws as of 1 April 2026) <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3258.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3258.htm</a></li><li>No.2260 Income tax rates (所得税の税率) (National Tax Agency, laws as of 1 April 2026) <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm</a></li><li>No.1370 Receiving real estate income (不動産収入を受け取ったとき（不動産所得）) (National Tax Agency, laws as of 1 April 2026) <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1370.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1370.htm</a></li><li>No.6201 Exempt transactions (非課税となる取引) (National Tax Agency, laws as of 1 April 2026) <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6201.htm" target="_blank" rel="noopener">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6201.htm</a></li><li>Local Tax Act, Articles 35, 314-3, 350 and 702-4 (地方税法) (e-Gov Law Search) <a href="https://laws.e-gov.go.jp/law/325AC0000000226" target="_blank" rel="noopener">https://laws.e-gov.go.jp/law/325AC0000000226</a></li><li>Income Tax Act, Article 120 (所得税法 第120条) (e-Gov Law Search) <a href="https://laws.e-gov.go.jp/law/340AC0000000033" target="_blank" rel="noopener">https://laws.e-gov.go.jp/law/340AC0000000033</a></li><li>Inheritance Tax Act, Article 23 (相続税法 第23条) (e-Gov Law Search) <a href="https://laws.e-gov.go.jp/law/325AC0000000073" target="_blank" rel="noopener">https://laws.e-gov.go.jp/law/325AC0000000073</a></li><li>Basic Circular on Property Valuation, Section 10: miscellaneous land and rights on it (財産評価基本通達 第10節) (National Tax Agency) <a href="https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/16.htm" target="_blank" rel="noopener">https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/16.htm</a></li><li>Valuation of lease rights on miscellaneous land (雑種地の賃借権の評価) (National Tax Agency, Q&amp;A) <a href="https://www.nta.go.jp/law/shitsugi/hyoka/04/18.htm" target="_blank" rel="noopener">https://www.nta.go.jp/law/shitsugi/hyoka/04/18.htm</a></li><li>How fixed assets are valued (land) (固定資産評価のしくみについて（土地評価）) (Ministry of Internal Affairs and Communications, April 2023) <a href="https://www.soumu.go.jp/main_content/000877475.pdf" target="_blank" rel="noopener">https://www.soumu.go.jp/main_content/000877475.pdf</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/en/knowledge" class="back-link c57back">← Back to Knowledge</a>
+<!-- scix-related-block:begin -->
+<!-- scix-guide: glossary -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0;font-size:13px;color:#555555">Terms used here: <a target="_top" href="/en/glossary" style="color:#1F2A48">glossary</a></p>
+</aside>
+<!-- scix-related-block:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">The big picture on this topic: <a target="_top" href="/en/guide-siting-risk" style="color:#1F2A48;font-weight:700">Battery Storage Noise and Siting Risk in Japan →</a></p>
+<!-- scix-cluster:end -->
+<div class="author-box">
+  <div class="ab-label">Supervised by</div>
+  <div><span class="ab-name"><a href="/en/company" target="_top" rel="author">Shinya Nakashima, Ph.D. (Eng.)</a></span> — Representative Director, Science X Inc.</div>
+  <p style="margin:6px 0 0">Works on the development, sale and technical due diligence of grid-scale battery storage plants in Japan. This column is written and supervised on the basis of that hands-on transaction and due-diligence practice. This English edition is a translation of the Japanese original; for legal and tax matters, the Japanese primary sources govern.</p>
+</div>
+
+</div>
+<!-- scix-column-cta : one per article. Primary = contact (EN). Land owners: we do not take land on its own; projects with a connection study reply -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">If a connection study reply has been issued, we will take the project on</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">We do not buy, lease or value land on its own. If the power company has issued a connection study reply for the project, we either buy it ourselves or introduce a buyer.</p>
+  <div style="text-align:center">
+    <a target="_top" href="https://www.scix.co.jp/en/contact" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">Ask about selling a project →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">Opens our contact form, in English. A few lines are enough: the prefecture and utility area, the output and the stage of the project.</p>
+  </div>
+</div>
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">Where to go next</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="/en/contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Selling a project? Contact us<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">We buy it or introduce a buyer →</span></a><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Projects for sale on Chikudensho Market<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">No registration to browse →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained for Wix HTML embed -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/en" class="scix-footer-logo" aria-label="ScienceX Home">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX — Science X Inc."
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.</div>
+        8-2 Nihonbashi Koamicho, Chuo-ku, Tokyo 103-0016, Japan<br>
+        BIZMARKS Nihonbashi Kayabacho<br>
+        TEL: <a href="tel:+81366913484">+81-3-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
+        <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
+        <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
+        <a href="/en/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Glossary</a>
+        <a href="/en/market-entry-guide" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Entry Guide</a>
+        <a href="/en/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Company</a>
+        <a href="/en/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Contact</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/en/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Sell on Chikudensho Market</a>
+        <a href="/en/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Notes: Daily Outlook</a>
+        <a href="/en/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Notes: Monthly Issue (on the 1st)</a>
+        <a href="https://dealroom.scix.co.jp/en/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">BESS Revenue by Area (best and typical)</a>
+        <a href="https://dealroom.scix.co.jp/en/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Battery storage companies</a>
+        <a href="https://dealroom.scix.co.jp/en/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Log in</a>
+        <a href="https://dealroom.scix.co.jp/en/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Sign up free</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>

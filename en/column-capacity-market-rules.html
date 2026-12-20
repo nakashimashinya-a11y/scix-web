@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* Figures that do not fit the 712px text column widen beyond it rather than shrinking the type;
+   only when the screen is narrower than that do they scroll sideways inside. */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+.ja-tag{display:inline-block;margin-left:.35em;padding:0 .4em;font-size:.66em;font-weight:700;letter-spacing:.07em;color:#A07916;background:rgba(196,154,60,.15);border-radius:2px;vertical-align:.14em;text-decoration:none}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>What you promise after winning in the capacity market | ScienceX</title>
+<meta name="description" content="Notified stops cost nothing for 180 days a year. Cuts are capped at 110% of yearly pay.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/en/column-capacity-market-rules">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-capacity-market-rules">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-capacity-market-rules">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-capacity-market-rules">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-capacity-market-rules">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What you promise after winning in the capacity market | ScienceX">
+<meta property="og:description" content="Notified stops cost nothing for 180 days a year. Cuts are capped at 110% of yearly pay.">
+<meta property="og:url" content="https://www.scix.co.jp/en/column-capacity-market-rules">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What you promise after winning in the capacity market | ScienceX">
+<meta name="twitter:description" content="Notified stops cost nothing for 180 days a year. Cuts are capped at 110% of yearly pay.">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-12-20">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What you promise after winning in the capacity market — how many days you may stop, and how much can be cut | ScienceX",
+  "description": "Notified stops cost nothing for 180 days a year. Cuts are capped at 110% of yearly pay.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "Shinya Nakashima",
+    "url": "https://www.scix.co.jp/en/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://www.scix.co.jp/en/column-capacity-market-rules",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 28",
+    "url": "https://www.scix.co.jp/en/column-capacity-market"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.scix.co.jp/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Knowledge",
+      "item": "https://www.scix.co.jp/en/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Japan Capacity Market, LDA & Tolling Guide",
+      "item": "https://www.scix.co.jp/en/guide-capacity-lda"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "What you promise after winning in the capacity market — how many days you may stop, and how much can be cut",
+      "item": "https://www.scix.co.jp/en/column-capacity-market-rules"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 28 pages"><button type="button" class="sxgo" data-d="l" aria-label="Scroll left" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/en/column-capacity-market" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">Overview</span></a></li><li><a class="sxa" target="_top" href="/en/column-capacity-market-battery" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">Payment</span></a></li><li><a class="sxa" target="_top" href="/en/column-capacity-market-rules" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg></span><span class="sxt">Obligations</span></a></li><li><a class="sxa" target="_top" href="/en/column-lda" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxt">LDA</span></a></li><li><a class="sxa" target="_top" href="/en/column-lda-rounds" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxt">Results</span></a></li><li><a class="sxa" target="_top" href="/en/column-auction" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxt">Compare</span></a></li><li><a class="sxa" target="_top" href="/en/column-merchant" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxt">Merchant</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="Scroll right" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge" style="color:#555555;text-decoration:none">Knowledge</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge#cat-capacity" style="color:#555555;text-decoration:none">20-year income</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/en/guide-capacity-lda" style="color:#555555;text-decoration:none">Japan Capacity Market, LDA &amp; Tolling Guide</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">What you promise after winning in the capacity market — how many days you may stop, and how much can be cut</span></nav>
+<div class="article-header c57head">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 28-4</span>
+      <span class="header-tag">The capacity market and 20-year fixed income</span>
+      <time class="header-date" datetime="2026-12-20">2026.12.20</time>
+    </div>
+    <h1>What you promise after winning in the capacity market <br><span class="c57sub">— how many days you may stop, and how much can be cut</span></h1>
+  </div>
+</div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">Answer</span>Notified stops cost nothing for 180 days a year. Cuts are capped at 110% of yearly pay</h2>
+<figure class="c57fig c57big c57-fig ccap-f28_4-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">Figure 1</span>　For fiscal 2030, 4 years pass between winning and being paid</figcaption><style>figure.ccap-f28_4-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.ccap-f28_4-1 svg.c57-svg{display:block;width:100%;height:auto}figure.ccap-f28_4-1 .c57n{display:none}@media(max-width:900px){figure.ccap-f28_4-1 .c57w{display:none}figure.ccap-f28_4-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.ccap-f28_4-1 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 358" role="img" aria-label="Timeline for the fiscal 2030 capacity market. Bids in October 2026, results in January 2027 (planned), contract by around March 2027, planning of stops in fiscal 2028, a check around March 2029 on whether to change or end the contract, an additional auction around June 2029 (only if held), and payment from April 2030 to March 2031." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccap-f28_4-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28_4-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28_4-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28_4-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28_4-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28_4-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28_4-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28_4-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28_4-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28_4-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28_4-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28_4-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28_4-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28_4-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28_4-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28_4-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28_4-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28_4-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28_4-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><line x1="60" y1="181.2" x2="960" y2="181.2" stroke="#9AA3B2" stroke-width="2" stroke-linecap="round"/><line x1="152.8" y1="175.2" x2="152.8" y2="187.2" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round"/><line x1="338.4" y1="175.2" x2="338.4" y2="187.2" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round"/><line x1="523.9" y1="175.2" x2="523.9" y2="187.2" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round"/><line x1="709.5" y1="175.2" x2="709.5" y2="187.2" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round"/><line x1="895.1" y1="175.2" x2="895.1" y2="187.2" stroke="#9AA3B2" stroke-width="1.5" stroke-linecap="round"/><circle cx="106.4" cy="181.2" r="7" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="106.4" y="126.6" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800">Bids</text><text x="106.4" y="146.5" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="700">Oct 2026</text><line x1="106.4" y1="172.2" x2="106.4" y2="154.2" stroke="#9AA3B2" stroke-width="1.2" stroke-linecap="round"/><circle cx="152.8" cy="181.2" r="7" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="152.8" y="245" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800">Results (planned)</text><text x="152.8" y="264.9" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="700">Jan 2027</text><line x1="152.8" y1="190.2" x2="152.8" y2="227.2" stroke="#9AA3B2" stroke-width="1.2" stroke-linecap="round"/><circle cx="183.7" cy="181.2" r="7" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="183.7" y="48.6" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800">Contract</text><text x="183.7" y="68.5" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="700">by around Mar 2027</text><line x1="183.7" y1="172.2" x2="183.7" y2="76.2" stroke="#9AA3B2" stroke-width="1.2" stroke-linecap="round"/><rect x="384.7" y="175.2" width="185.6" height="12" rx="3" fill="#8C96AE"/><text x="477.5" y="323" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800">Planning of stops</text><text x="477.5" y="342.9" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="700">FY2028</text><line x1="477.5" y1="190.2" x2="477.5" y2="305.2" stroke="#9AA3B2" stroke-width="1.2" stroke-linecap="round"/><circle cx="554.8" cy="181.2" r="7" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="554.8" y="107.8" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="554.8" dy="0">Check: change</tspan><tspan x="554.8" dy="18.9">or end</tspan></text><text x="554.8" y="146.5" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="700">around Mar 2029</text><line x1="554.8" y1="172.2" x2="554.8" y2="154.2" stroke="#9AA3B2" stroke-width="1.2" stroke-linecap="round"/><circle cx="601.2" cy="181.2" r="7" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="601.2" y="245" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="601.2" dy="0">Additional auction</tspan><tspan x="601.2" dy="18.9">(only if held)</tspan></text><text x="601.2" y="283.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="700">around Jun 2029</text><line x1="601.2" y1="190.2" x2="601.2" y2="227.2" stroke="#9AA3B2" stroke-width="1.2" stroke-linecap="round"/><rect x="755.9" y="167.2" width="185.6" height="28" rx="4" fill="#0E7490" stroke="#0A5568" stroke-width="1.2"/><text x="848.7" y="243.5" font-size="15" fill="#0A5568" text-anchor="middle" font-weight="800">The year you are paid</text><text x="848.7" y="264.1" font-size="14" fill="#4A5568" text-anchor="middle" font-weight="700">Apr 2030 – Mar 2031</text><text stroke="#FFFFFF" stroke-width="4" paint-order="stroke" x="152.8" y="212.2" font-size="14.5" fill="#4A5568" text-anchor="middle" font-weight="700">2027</text><text stroke="#FFFFFF" stroke-width="4" paint-order="stroke" x="338.4" y="212.2" font-size="14.5" fill="#4A5568" text-anchor="middle" font-weight="700">2028</text><text stroke="#FFFFFF" stroke-width="4" paint-order="stroke" x="523.9" y="212.2" font-size="14.5" fill="#4A5568" text-anchor="middle" font-weight="700">2029</text><text stroke="#FFFFFF" stroke-width="4" paint-order="stroke" x="709.5" y="212.2" font-size="14.5" fill="#4A5568" text-anchor="middle" font-weight="700">2030</text><text stroke="#FFFFFF" stroke-width="4" paint-order="stroke" x="895.1" y="212.2" font-size="14.5" fill="#4A5568" text-anchor="middle" font-weight="700">2031</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 387" role="img" aria-label="Timeline for the fiscal 2030 capacity market. Bids in October 2026, results in January 2027 (planned), contract by around March 2027, planning of stops in fiscal 2028, a check around March 2029 on whether to change or end the contract, an additional auction around June 2029 (only if held), and payment from April 2030 to March 2031." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccap-f28_4-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28_4-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28_4-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28_4-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28_4-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28_4-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28_4-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28_4-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28_4-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28_4-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28_4-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28_4-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28_4-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28_4-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28_4-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28_4-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28_4-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28_4-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28_4-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="10" y="19" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700">Plan for fiscal 2030 (may change)</text><line x1="18" y1="45" x2="18" y2="366.7" stroke="#9AA3B2" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="45" r="6" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="36" y="48.4" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700">Oct 2026</text><text x="36" y="67.2" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Bids</text><circle cx="18" cy="95.1" r="6" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="36" y="98.4" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700">Jan 2027</text><text x="36" y="117.3" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Results (planned)</text><circle cx="18" cy="145.2" r="6" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="36" y="148.5" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700">by around Mar 2027</text><text x="36" y="167.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Contract</text><circle cx="18" cy="195.3" r="6" fill="#8C96AE" stroke="#FFFFFF" stroke-width="2"/><text x="36" y="198.6" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700">FY2028</text><text x="36" y="217.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Planning of stops</text><circle cx="18" cy="245.4" r="6" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="36" y="248.7" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700">around Mar 2029</text><text x="36" y="267.6" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Check: change or end</text><circle cx="18" cy="295.5" r="6" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="36" y="298.9" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700">around Jun 2029</text><text x="36" y="317.7" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">Additional auction (only if held)</text><rect x="11" y="334.6" width="14" height="42.1" rx="4" fill="#0E7490" stroke="#0A5568" stroke-width="1"/><text x="36" y="349" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700">Apr 2030 – Mar 2031</text><text x="36" y="367.8" font-size="14" fill="#0A5568" text-anchor="start" font-weight="800">The year you are paid</text></svg></div><p class="c57figline">In between come the contract, a contract with the grid company and the planning of stops.</p></figure>
+<!-- c57-top:end -->
+</div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">Win in the capacity market and you are paid a set amount every month for one fiscal year (<a class="c57x" target="_top" href="/en/column-capacity-market-battery">COLUMN 28-2</a>). In return, you keep certain promises, and whatever you fail to keep is cut from your pay.</p>
+<h2 id="s1">1. There are 4 things to do before the year starts</h2>
+<p>The first is the contract with OCCTO. For fiscal 2030, the paperwork runs from the results until about March 2027.</p>
+<p>The second is the "contract on the use of spare capacity" (余力活用に関する契約) with the grid company. Plants that can offer products in the balancing market sign it (<a class="c57x" target="_top" href="/en/column-capacity-market-battery">COLUMN 28-2</a>). If you do not sign it, or end it during the year, the whole contract is treated as withdrawn. You then pay 10% of a year's amount. In the Tokyo 2MW, 4-hour example, that is about ¥1.36 million.</p>
+<p>The third is planning when to stop. In the fiscal year 2 years before delivery, OCCTO gathers every company's planned stops for inspections. For fiscal 2030, that is fiscal 2028. If you are asked to move a stop, you agree to it.</p>
+<p>The fourth, for a new plant, is proof that it has started. You submit it by the end of the month after the plant starts.</p>
+<h2 id="s2">2. A late start costs more than the months you miss</h2>
+<p>A plant still to be built reports, when it registers, the month it is due to start. If that month falls partway through the fiscal year, the year's amount is divided by the months from then to March.</p>
+<p>If the plant actually starts later than planned, and after April of the fiscal year, there is a cut. It is the number of months late times 110% of the monthly amount. Two months late cuts 2.2 times the monthly amount. In the Tokyo example, that is 2.2 times ¥1.13 million, or about ¥2.49 million.</p>
+<p>You can also pull out before the fiscal year starts. Up to the period around March 2029 for confirming "change or end the contract", you pay 5% of a year's amount. After that, you pay 10%. If what is left after pulling out is below 1,000kW, the whole amount is treated as withdrawn.</p>
+<h2 id="s3">3. There are 3 promises during the year</h2>
+<p>The first is to keep the promised capability ready to deliver. When you stop for inspections or the like, you submit the stop plan in advance.</p>
+<p>The second is to offer unused capability for sale, in the wholesale power market and elsewhere. A battery offers the hours it reported when it bid. A plant reported as 4 hours offers 4 hours' worth in a day.</p>
+<p>The third is to follow the grid company's instructions on days when power may run short. This covers times that OCCTO, from the day before onward, judges to have "little reserve".</p>
+<h2 id="s4">4. You may stop for up to 180 days a year</h2>
+<p>A year is counted in 30-minute slots, 17,520 of them. If you submit a stop plan, up to 8,640 slots (180 days) are not cut. This is for a plant running from April. 8,640 slots is about half the year. A plant starting in May gets 7,929 slots, and the later the start, the fewer.</p>
+<figure class="c57fig c57big c57-fig ccap-f28_4-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">Figure 2</span>　Example cuts for a 2MW, 4-hour plant in Tokyo</figcaption><style>figure.ccap-f28_4-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.ccap-f28_4-2 svg.c57-svg{display:block;width:100%;height:auto}figure.ccap-f28_4-2 .c57n{display:none}@media(max-width:900px){figure.ccap-f28_4-2 .c57w{display:none}figure.ccap-f28_4-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.ccap-f28_4-2 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 321" role="img" aria-label="Horizontal bar chart of example cuts. Stopping 1 day after the 180 days are used: about ¥81,000. Stopping 1 day with late notice: about ¥407,000. Monthly cap: about ¥2.48 million. Yearly cap: about ¥14.92 million. The dotted line is the year's amount of ¥13.56 million." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccap-f28_4-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28_4-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28_4-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28_4-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28_4-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28_4-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28_4-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28_4-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28_4-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28_4-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28_4-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28_4-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28_4-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28_4-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28_4-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28_4-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28_4-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28_4-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28_4-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><defs><pattern id="ccap-f28_4-2w-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#E3F3F6"/><path d="M0,0 L0,7" stroke="#C9A227" stroke-width="3"/></pattern></defs><text x="30" y="28" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700">Yen (for a year's amount of ¥13.56 million)</text><line x1="786.1" y1="42" x2="786.1" y2="278.6" stroke="#1F2A48" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/><text stroke="#FFFFFF" stroke-width="5" paint-order="stroke" x="30" y="60.7" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="700">Stopping 1 day with notice, after the 180 days</text><rect x="30" y="70.2" width="4.5" height="24" rx="2" fill="#C9A227" stroke="#9A7A12" stroke-width="1.2"/><text x="40.5" y="87.7" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="800">¥81,000</text><text stroke="#FFFFFF" stroke-width="5" paint-order="stroke" x="30" y="120.9" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="700">Stopping 1 weekday with late notice (×5)</text><rect x="30" y="130.3" width="22.7" height="24" rx="2" fill="#C9A227" stroke="#9A7A12" stroke-width="1.2"/><text x="58.7" y="147.9" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="800">¥407,000</text><text stroke="#FFFFFF" stroke-width="5" paint-order="stroke" x="30" y="181" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="700">Cap on cuts in a month (18.3%)</text><rect x="30" y="190.5" width="138.4" height="24" rx="2" fill="url(#ccap-f28_4-2w-hatch)" stroke="#9A7A12" stroke-width="1.2"/><text x="174.4" y="208" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="800">¥2.48m</text><text stroke="#FFFFFF" stroke-width="5" paint-order="stroke" x="30" y="241.2" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="700">Cap on cuts in a year (110%)</text><rect x="30" y="250.6" width="831.7" height="24" rx="2" fill="url(#ccap-f28_4-2w-hatch)" stroke="#9A7A12" stroke-width="1.2"/><text x="867.7" y="268.2" font-size="15.5" fill="#0B1530" text-anchor="start" font-weight="800">¥14.92m</text><g transform="translate(786.1 300.6) scale(1.000)"><rect x="-120.8" y="-14.4" width="241.6" height="28.9" rx="12" fill="#EEF1F7" stroke="#8C96AE" stroke-width="1.4"/><text x="0" y="4.8" font-size="14.5" fill="#1F2A48" text-anchor="middle" font-weight="800">A year's amount: ¥13.56m</text></g></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 286" role="img" aria-label="Horizontal bar chart of example cuts. Stopping 1 day after the 180 days are used: about ¥81,000. Stopping 1 day with late notice: about ¥407,000. Monthly cap: about ¥2.48 million. Yearly cap: about ¥14.92 million. The dotted line is the year's amount of ¥13.56 million." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccap-f28_4-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f28_4-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f28_4-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f28_4-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f28_4-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f28_4-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f28_4-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f28_4-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f28_4-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f28_4-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f28_4-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f28_4-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f28_4-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f28_4-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f28_4-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f28_4-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f28_4-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f28_4-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f28_4-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><defs><pattern id="ccap-f28_4-2n-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#E3F3F6"/><path d="M0,0 L0,7" stroke="#C9A227" stroke-width="3"/></pattern></defs><text x="10" y="18" font-size="13" fill="#4A5568" text-anchor="start" font-weight="700">Yen (for a year's amount of ¥13.56 million)</text><line x1="236.4" y1="28" x2="236.4" y2="246.8" stroke="#1F2A48" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/><text stroke="#FFFFFF" stroke-width="5" paint-order="stroke" x="10" y="44.8" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="10" dy="0">Stopping 1 day with notice, after the 180</tspan><tspan x="10" dy="17.6">days</tspan></text><rect x="10" y="71.1" width="1.4" height="20" rx="2" fill="#C9A227" stroke="#9A7A12" stroke-width="1.2"/><text x="17.4" y="86" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="800">¥81,000</text><text stroke="#FFFFFF" stroke-width="5" paint-order="stroke" x="10" y="112.9" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">Stopping 1 weekday with late notice (×5)</text><rect x="10" y="121.6" width="6.8" height="20" rx="2" fill="#C9A227" stroke="#9A7A12" stroke-width="1.2"/><text x="22.8" y="136.5" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="800">¥407,000</text><text stroke="#FFFFFF" stroke-width="5" paint-order="stroke" x="10" y="163.5" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">Cap on cuts in a month (18.3%)</text><rect x="10" y="172.2" width="41.4" height="20" rx="2" fill="url(#ccap-f28_4-2n-hatch)" stroke="#9A7A12" stroke-width="1.2"/><text x="57.4" y="187.1" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="800">¥2.48m</text><text stroke="#FFFFFF" stroke-width="5" paint-order="stroke" x="10" y="214" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">Cap on cuts in a year (110%)</text><rect x="10" y="222.8" width="249" height="20" rx="2" fill="url(#ccap-f28_4-2n-hatch)" stroke="#9A7A12" stroke-width="1.2"/><text x="265" y="237.6" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="800">¥14.92m</text><g transform="translate(236.4 265.8) scale(1.000)"><rect x="-109.6" y="-13.5" width="219.1" height="26.9" rx="12" fill="#EEF1F7" stroke="#8C96AE" stroke-width="1.4"/><text x="0" y="4.3" font-size="13" fill="#1F2A48" text-anchor="middle" font-weight="800">A year's amount: ¥13.56m</text></g></svg></div><p class="c57figline">A year's amount is taken as ¥13.56 million. The top 2 bars are for stopping 1 day.</p></figure>
+<p>Beyond 180 days, each slot cuts 0.0125% of a year's amount. With a year's amount of ¥13.56 million, that is ¥1,695 a slot, or about ¥81,000 for a day (48 slots).</p>
+<p>Late notice counts 5 times. If you submit by the end of the month before, 1 slot counts as 1. On a weekday daytime, if you submit after the weekly deadline of 17:00 on Tuesday, 1 slot counts as 5. The 180-day allowance also runs down 5 times as fast. Once it is used up, 1 day costs about ¥407,000.</p>
+<p>Capability you did not offer for sale, or did not deliver when told to, during times of short supply is also cut. A year's amount is treated as 90 hours of your contracted capability. Missing all of it for 1 hour costs 1/90 of a year's amount (about ¥151,000).</p>
+<h2 id="s5">5. Cuts are capped, and money is paid by bank transfer each month</h2>
+<p>Cuts are capped at 18.3% of a year's amount in a month and 110% in a year. In the Tokyo example, that is about ¥2.48 million a month and about ¥14.92 million a year.</p>
+<p>The year's amount is divided by 12 and paid by bank transfer each month, after that month's cuts. In the Tokyo example, that is ¥1.13 million a month before tax. The receiving company pays the transfer fee. Consumption tax is added on top of the amount. In a month when cuts are larger, OCCTO sends an invoice.</p>
+<p>OCCTO counts the cuts each month and tells you. If you disagree with how they were counted, you can raise it with OCCTO. A company that commits a serious breach may be barred from auctions for a time, or have the amount counted for it lowered.</p>
+<h2 id="check">What to check for your own company</h2>
+<ul class="c57chk"><li>Ask your operator whether it can submit inspection stops by the end of the month before.</li><li>Ask your operator how much it offers for sale in times of "little reserve", and how it follows instructions.</li><li>For a plant still to be built, ask your developer whether it will start in the month reported.</li></ul>
+<p class="c57next">There is also an auction that pays a set amount for 20 years. We look at it in <a class="c57x" target="_top" href="/en/column-lda">COLUMN 01</a>, "What is the LDA?".</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 28 pages"><p class="sxf-lb"><b>COLUMN 28</b>This series has 7 parts. You have just read part 3.</p><a class="sxf-next" target="_top" href="/en/column-lda" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxf-tx"><span class="sxf-k">Read next　COLUMN 01 LDA</span><span class="sxf-t">What is the LDA (Long-Term Decarbonized Power Source Auction)?</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/en/column-capacity-market" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 28 Overview</span><span class="sxf-h">How capacity market clearing prices have moved</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-capacity-market-battery" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">28-2 Payment</span><span class="sxf-h">How much can a battery storage plant receive from the capacity market?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-capacity-market-rules" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg></span><span class="sxf-tx"><span class="sxf-n">28-4 Obligations<span class="sxf-here">You are here</span></span><span class="sxf-h">What you promise after winning in the capacity market</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-lda" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 01 LDA</span><span class="sxf-h">What is the LDA (Long-Term Decarbonized Power Source Auction)?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-lda-rounds" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxf-tx"><span class="sxf-n">28-3 Results</span><span class="sxf-h">Batteries in the Long-Term Decarbonized Power Source Auction</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-auction" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 03 Compare</span><span class="sxf-h">The capacity market&#x27;s main auction and the LDA</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-merchant" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 12 Merchant</span><span class="sxf-h">What does &quot;merchant&quot; mean?</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">How the numbers are handled</h2>
+<ul class="c57notes"><li>The rules on this page follow the main auction guidelines for fiscal 2030. They are the rules for "stable power sources" (the category batteries enter) in the capacity market.</li><li>The schedule (contract paperwork from the results to about March 2027; stop planning from fiscal 2028; confirming changes or ending the contract around March 2029; announcing whether to hold an additional auction around April 2029, held around June 2029; delivery year 1 April 2030 to 31 March 2031) is the plan on pp.9–10 of the guidelines. It may change.</li><li>In the Tokyo example, 10% is ¥13.56 million × 10% = ¥1.356 million, and 2 months late is ¥1.13 million × 2 × 110% = ¥2.486 million (our multiplication).</li><li>The 10% for not signing or ending the spare capacity contract is on p.47. Proof of start (by the end of the next month) is on p.19. Stop planning (2 fiscal years ahead) is on p.40 and p.44.</li><li>The monthly amount when the planned start is after April (a year's amount divided by the months from the planned month) is on p.37. The cut for a late start (months late × monthly amount × 110%) is on p.59. For 2 months, 2 × 110% = 220%.</li><li>The 5% and 10% for pulling out, and what happens below 1,000kW, are on p.38.</li><li>The allowed number of slots (deducted slots) of 8,640 applies to a plant running from April or earlier (p.48). The later the start, the fewer (from 7,929 for May to 733 for March). 17,520 slots is 365 days × 48.</li><li>The rate of 0.0125% a slot is on p.57 (for a plant running from April or earlier; the later the start, the higher). The rule on counting 5 times (×1 if submitted by the end of the month before; ×5 if submitted after 17:00 Tuesday for a weekday daytime; for times of little reserve, ×5 unless submitted by 17:00 Tuesday) is on pp.51–52.</li><li>The example year's amount of ¥13.56 million is Tokyo's ¥1.13 million a month × 12 (<a class="c57x" target="_top" href="/en/column-capacity-market-battery">COLUMN 28-2</a>). 1 slot = ¥13.56 million × 0.0125% = ¥1,695. 1 day = ¥1,695 × 48 = ¥81,360. 1 day at ×5 = ¥81,360 × 5 = ¥406,800. Monthly cap = ¥13.56 million × 18.3% = ¥2.481 million. Yearly cap = ¥13.56 million × 110% = ¥14.916 million.</li><li>The rate for not offering for sale or not following instructions is "contract amount ÷ (contracted capacity × 90 hours)" (p.57). The ¥151,000 is our reading of missing all capability for 1 hour: ¥13.56 million ÷ 90 = about ¥150,700. These 2 cuts apply to times of little reserve (slots subject to the low-reserve assessment).</li><li>The monthly cap of 18.3% is for a plant running from April or earlier (p.60). The later the start, the higher. The yearly cap of 110% is on p.59.</li><li>The monthly amount, transfer fee, consumption tax (added on top) and invoices are on p.37 and pp.60–61. Notice of cuts, objections and treatment of serious breaches (entry penalty) are on p.60.</li></ul>
+<h2 id="sources">Sources</h2>
+<ul class="source-list"><li>Capacity market main auction guidelines (delivery year: fiscal 2030) pp.9–10, p.19, pp.37–38, p.40, p.44, pp.47–48, pp.51–52, pp.57–61 (PDF pages) (容量市場 メインオークション募集要綱（対象実需給年度：2030年度）) (OCCTO, 30 July 2026) <a href="https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/en/knowledge" class="back-link c57back">← Back to Knowledge</a>
+<!-- scix-related-block:begin -->
+<!-- scix-guide: glossary -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0;font-size:13px;color:#555555">Terms used here: <a target="_top" href="/en/glossary" style="color:#1F2A48">glossary</a></p>
+  <p style="margin:8px 0 0;font-size:13px;color:#555555">Market numbers: <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">Battery Storage Market Data</a> · <a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600">Battery Storage Market Notes</a></p>
+</aside>
+<!-- scix-related-block:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">The big picture on this topic: <a target="_top" href="/en/guide-capacity-lda" style="color:#1F2A48;font-weight:700">Japan Capacity Market, LDA &amp; Tolling Guide →</a></p>
+<!-- scix-cluster:end -->
+<!-- scix-entry-end:begin -->
+<p class="scix-entry" data-scix-entry="end" data-placement="col-end" data-nosnippet>To see how this applies to real projects, browse the ones on sale now. <a target="_top" href="https://dealroom.scix.co.jp/en/catalog/type/completed?src=col-capacity-market-rules-en&amp;pos=end" data-cta="col-end" data-cta-target="market">See completed (turnkey) projects for sale on Chikudensho Market (no sign-up) →</a></p>
+<!-- scix-entry-end:end -->
+<div class="author-box">
+  <div class="ab-label">Supervised by</div>
+  <div><span class="ab-name"><a href="/en/company" target="_top" rel="author">Shinya Nakashima, Ph.D. (Eng.)</a></span> — Representative Director, Science X Inc.</div>
+  <p style="margin:6px 0 0">Works on the development, sale and technical due diligence of grid-scale battery storage plants in Japan. This column is written and supervised on the basis of that hands-on transaction and due-diligence practice. This English edition is a translation of the Japanese original; for legal and tax matters, the Japanese primary sources govern.</p>
+</div>
+
+</div>
+<!-- scix-column-cta : one per article. Primary = Chikudensho Market; secondary = how to invest (each states where it leads) -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">Capacity market unit prices differ by grid area. The project list can be filtered by area</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">Prefecture, size, voltage, how the project is bought, the stage of the procedures and the expected start of operation can be viewed without registration. We list only projects that already have a connection study response.</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://dealroom.scix.co.jp/en" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">See projects on Chikudensho Market →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">Opens the project list on Chikudensho Market (English screens). No registration needed to browse; prices and documents are available after free registration.</p>
+  </div>
+
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <a target="_top" href="https://www.scix.co.jp/investors" hreflang="ja" style="color:#1F2A48;font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px solid #C49A3C;padding-bottom:2px">Two ways to invest in grid-scale battery storage</a><span class="ja-tag">JA</span>
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:10px 0 0">Owning a plant yourself, or through a fund. What it means for revenue to be set by the market, and the documents to check before deciding.</p>
+  </div>
+</div>
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">Where to go next</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Projects for sale on Chikudensho Market<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">No registration to browse →</span></a><a target="_top" href="/en/contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Selling a project? Contact us<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">We buy it or introduce a buyer →</span></a><a target="_top" href="/en/research/data" data-cta="end" data-cta-target="site-en/report/data" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Battery Storage Market Data<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">JEPX and capacity prices →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained for Wix HTML embed -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/en" class="scix-footer-logo" aria-label="ScienceX Home">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX — Science X Inc."
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.</div>
+        8-2 Nihonbashi Koamicho, Chuo-ku, Tokyo 103-0016, Japan<br>
+        BIZMARKS Nihonbashi Kayabacho<br>
+        TEL: <a href="tel:+81366913484">+81-3-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
+        <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
+        <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
+        <a href="/en/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Glossary</a>
+        <a href="/en/market-entry-guide" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Entry Guide</a>
+        <a href="/en/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Company</a>
+        <a href="/en/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Contact</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/en/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Sell on Chikudensho Market</a>
+        <a href="/en/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Notes: Daily Outlook</a>
+        <a href="/en/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Notes: Monthly Issue (on the 1st)</a>
+        <a href="https://dealroom.scix.co.jp/en/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">BESS Revenue by Area (best and typical)</a>
+        <a href="https://dealroom.scix.co.jp/en/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Battery storage companies</a>
+        <a href="https://dealroom.scix.co.jp/en/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Log in</a>
+        <a href="https://dealroom.scix.co.jp/en/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Sign up free</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
