@@ -36,8 +36,12 @@ column	dest	top	end
 /column-capacity-market-battery	/catalog/type/completed	容量市場で受け取るのは、完成して動き出した蓄電所です。	受け取れる額が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-cashflow	/catalog/type/completed	この記事の20年のお金の流れが始まるのは、蓄電所が完成してからです。	お金の流れの考え方が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-construction-cost	/catalog/type/completed	建設費を払って建てる代わりに、完成した蓄電所を買う道もあります。	建設費の内訳が分かったら、完成して引き渡される蓄電所と比べられます。
-/column-contract-flow	/catalog/type/rights	三語の取り違えは、権利の案件を買う前の確かめでも見る点です。	13点のチェックリストを手元に、権利渡しの売り案件を見ておけます。
-/column-contracts	/catalog/type/completed	この記事の5層の契約を結ぶのは、完成して動き出す蓄電所です。	契約の組み立て方が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-contract-flow	/catalog/type/rights	申込みの2本と期日は、権利の案件を買う前の確かめでも見る点です。	申込みから承諾までの期日が分かったら、権利渡しの売り案件を見ておけます。
+/column-contracts	/catalog/type/completed	この記事の5つの契約を結ぶのは、完成して動き出す蓄電所です。	5つの契約が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-contracts-study	/catalog/type/completed	この記事の5つの契約を結ぶのは、完成して動き出す蓄電所です。	接続検討の書類と回答書が分かったら、手続きを越えて完成した蓄電所を見ておけます。
+/column-contracts-startup	/catalog/type/completed	この記事の5つの契約を結ぶのは、完成して動き出す蓄電所です。	承諾の後の期日と届け出が分かったら、手続きを越えて完成した蓄電所を見ておけます。
+/column-contracts-tariff	/catalog/type/completed	この記事の5つの契約を結ぶのは、完成して動き出す蓄電所です。	特措で下がる託送料金が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-contracts-charge	/catalog/type/completed	この記事の5つの契約を結ぶのは、完成して動き出す蓄電所です。	発電側課金の額が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-day-ahead	/catalog/type/completed	前日取引で動かすのは、完成して市場に出ている蓄電所です。	前日取引の変わり方が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-development	/catalog/type/rights	用地探しから始めずに、接続検討の回答が出た権利を買う道もあります。	開発の順番が分かったら、途中の段から始められる権利渡しの案件を見ておけます。
 /column-eprx	/catalog/type/completed	EPRXの市場に参加するのは、完成して動き出した蓄電所です。	参加までの流れが分かったら、完成して引き渡される蓄電所を見ておけます。

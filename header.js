@@ -76,6 +76,9 @@
     loc = path;
   }
   var isCol = loc.indexOf('/column-') === 0;
+  // 2026-12-20: 「2MW の蓄電所は、どこで、いくら稼げるか」の8頁（住所は /column-… のまま）は市場リサーチの柱。メニューはナレッジでなく市場リサーチを光らせる
+  var isC56 = /^\/column-bess-earnings(?:-[a-z]+)?$/.test(loc);
+  var isEarn = isC56 || loc === '/research/earnings';   // 柱の中の1枚（管区と市場を選ぶ棒の図）
 
   // ページの側（色と絵）を <html data-side> に付ける。theme.css が帯の色・札の色・冒頭の絵を側ごとに替える
   // （2026-11-15: 蓄電所マーケットと同じ配色にそろえた。買う＝青・売る＝橙・読む＝紫）
@@ -226,6 +229,9 @@
     '/* two-column menu (ナレッジ): テーマで読む | はじめての方 */',
     '.scix-nav-dd-menu.scix-dd-wide{min-width:560px;flex-direction:row;gap:12px;padding:10px 12px 12px}',
     '.scix-nav-dd-menu.scix-dd-wide.scix-dd-3{min-width:720px;max-width:calc(100vw - 240px)}',
+    '/* 市場リサーチの引き出し: 3つ目「2MW の蓄電所は、どこで、いくら稼げるか」（英語は長い）は2行に折る＝引き出しが右の「ログイン」の手前まで広がらない（2026-12-20） */',
+    '@media(min-width:1101px){.scix-nav-dd[data-group=research] > .scix-nav-dd-menu{max-width:min(340px,calc(100vw - 24px))}}',
+    '.scix-nav-dd[data-group=research] .scix-nav-dd-menu a{word-break:auto-phrase;text-wrap:balance}',
     '.scix-dd-col{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}',
     '.scix-dd-col+.scix-dd-col{border-left:1px solid #E3E8F2;padding-left:12px}',
     '.scix-dd-head{font-family:"Inter Tight","Noto Sans JP",sans-serif;font-size:.72rem;font-weight:900;letter-spacing:.04em;color:#C2560A;padding:6px 12px 4px;white-space:nowrap}',
@@ -608,7 +614,13 @@
       ['/zh-qa',        '问答', '', '/qa'],
       [MKT + '/en/partners', '储能相关企业与机构' + EN_TAG]
     ], 'book'),
-    '<a href="/en/research/flash" data-page="/research">' + ic('chart') + '<span>市场研究</span>' + EN_TAG + '</a>',
+    // 2026-12-20 中島「２MW蓄電池ってさ、コラムというより毎日更新しているから位置づけ違うよね。市場リサーチに近いよね」→「ぜんぶやって」:
+    // 中国語の市场研究も引き出しにして、市場ノート（英語の頁）2つと、中国語の頁のある「2MW 的储能电站，在哪里、能赚多少」を置く（札そのものは今のまま英語の見通しへ）
+    ddNav('research', '市场研究', '/en/research/flash', [
+      ['/en/research/flash', '市场笔记 每日展望' + EN_TAG, '', '/research/flash'],
+      ['/en/research',       '市场笔记 月刊（每月1日）' + EN_TAG, '', '/research'],
+      ['/zh-column-bess-earnings', '2MW 的储能电站，在哪里、能赚多少', '', '/column-bess-earnings']
+    ], 'chart'),
     '<a href="/zh-company" data-page="/company">' + ic('co') + '<span>公司介绍</span></a>',
     '<a href="/zh-contact" data-page="/contact">' + ic('mail') + '<span>联系我们</span></a>'
   ] : isEn ? [
@@ -625,7 +637,8 @@
     ], 'book'),
     ddNav('research', 'Market Research', '/en/research/flash', [
       ['/en/research/flash', 'Market Notes: Daily Outlook', '', '/research/flash'],
-      ['/en/research',       'Market Notes: Monthly Issue (on the 1st)', '', '/research']
+      ['/en/research',       'Market Notes: Monthly Issue (on the 1st)', '', '/research'],
+      ['/en/column-bess-earnings', 'Where, and how much, can a 2MW battery storage plant earn?', '', '/column-bess-earnings']
     ], 'chart'),
     '<a href="/en/company" data-page="/company">' + ic('co') + '<span>Company</span></a>',
     '<a href="/en/contact" data-page="/contact">' + ic('mail') + '<span>Contact</span></a>'
@@ -653,7 +666,10 @@
     // 号をまたいだ推移（/research/data）は速報・月号の頁の中から、売り案件の市場データ（/market-data）は「買いたい」の引き出しへ。
     ddNav('research', '市場リサーチ', '/research/flash', [
       ['/research/flash', '市場ノート 見通し（毎日更新）'],
-      ['/research',       '市場ノート 月号（毎月1日）']
+      ['/research',       '市場ノート 月号（毎月1日）'],
+      // 2026-12-20 中島「２MW蓄電池ってさ、コラムというより毎日更新しているから位置づけ違うよね。市場リサーチに近いよね」→「ぜんぶやって」:
+      // 「2MW の蓄電所は、どこで、いくら稼げるか」（8頁・住所は /column-bess-earnings のまま）をナレッジのコラムから市場リサーチの柱へ。字は頁の h1（O16-27）。引き出しはこの3つまで（O16-72）
+      ['/column-bess-earnings', '2MW の蓄電所は、どこで、いくら稼げるか']
     ], 'chart'),
     '<a href="/company"  data-page="/company">' + ic('co') + '<span>会社案内</span></a>',
     '<a href="/contact"  data-page="/contact">' + ic('mail') + '<span>お問い合わせ</span></a>'
@@ -1114,10 +1130,13 @@
     if (page === '/' && (loc === '' || loc === '/index')) {
       links[i].classList.add('active');
     }
-    if (page === '/knowledge' && isCol && !exactHit) {
+    if (page === '/knowledge' && isCol && !isC56 && !exactHit) {
       links[i].classList.add('active');
     }
-    if (page === '/research' && loc.indexOf('/research') === 0) {
+    if (page === '/research' && loc.indexOf('/research') === 0 && !isEarn) {
+      links[i].classList.add('active');
+    }
+    if (page === '/column-bess-earnings' && isEarn) {
       links[i].classList.add('active');
     }
   }
@@ -1192,8 +1211,8 @@
       var toggle = dd.querySelector('.scix-nav-dd-toggle');   // 札（頁へのリンク）
       var menu = dd.querySelector('.scix-nav-dd-menu');
       var pages = GROUP_PAGES[key] || [];
-      var holdsCurrent = pages.indexOf(loc) !== -1 || (key === 'knowledge' && isCol) ||
-        (key === 'research' && (loc === '/research' || loc.indexOf('/research/') === 0));   // 市場ノートの号は「市場リサーチ」が光る（2026-11-22）
+      var holdsCurrent = pages.indexOf(loc) !== -1 || (key === 'knowledge' && isCol && !isC56) ||
+        (key === 'research' && (loc === '/research' || loc.indexOf('/research/') === 0 || isC56));   // 市場ノートの号は「市場リサーチ」が光る（2026-11-22）
       if (holdsCurrent) {
         toggle.classList.add('active');
         dd.classList.add('is-current');
@@ -1891,20 +1910,21 @@
     var COLS = isZh ? [
       { k: 'buy', h: '购买', items: [['/zh-market-data', '市场数据']] },
       { k: 'knowledge', h: '洞见', items: [['/zh-knowledge', '洞见'], ['/zh-qa', '问答'], ['/zh-faq', '常见问题'], ['/zh-glossary', '术语表']] },
-      { k: 'research', h: '市场研究', items: [['/en/research/flash', '市场研究' + TAG], [MKT + '/en/benchmark', '各地区储能电站收益（最高与平均）' + TAG]] },
+      { k: 'research', h: '市场研究', items: [['/en/research/flash', '市场研究' + TAG], ['/zh-column-bess-earnings', '2MW 的储能电站，在哪里、能赚多少'], [MKT + '/en/benchmark', '各地区储能电站收益（最高与平均）' + TAG]] },
       { k: 'co', h: '公司', items: [['/zh-company', '公司介绍'], ['/zh-contact', '联系我们'], [MKT + '/en/partners', '储能相关企业与机构' + TAG], ['@privacy', '隐私政策']] }
     ] : isEn ? [
       { k: 'buy', h: 'Buy', items: [['/en/market-data', 'Japan BESS Projects for Sale: Market Data']] },
       { k: 'knowledge', h: 'Knowledge', items: [['/en/knowledge', 'Knowledge'], ['/en/qa', 'Q&amp;A'], ['/en/glossary', 'Glossary'], ['/en/market-entry-guide', 'Market Entry Guide']] },
       // 2026-11-23: 市場リサーチは速報と月号の2本だけ（上の帯と同じ）。/en/market-data は行き先の title の言葉で「Buy」の列へ（O16-27）
-      { k: 'research', h: 'Market Research', items: [['/en/research/flash', 'Market Notes: Daily Outlook'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)'], [MKT + '/en/benchmark', 'BESS Revenue by Area (best and typical)']] },
+      { k: 'research', h: 'Market Research', items: [['/en/research/flash', 'Market Notes: Daily Outlook'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)'], ['/en/column-bess-earnings', 'Where, and how much, can a 2MW battery storage plant earn?'], [MKT + '/en/benchmark', 'BESS Revenue by Area (best and typical)']] },
       { k: 'co', h: 'Company', items: [['/en/company', 'Company'], ['/en/contact', 'Contact'], [MKT + '/en/partners', 'Battery storage companies'], ['@privacy', 'Privacy Policy']] }
     ] : [
       // 2026-11-23（O16-72）: 列ごとに4つまで。上の帯から外した行き先の受け皿。売りたいの列の先頭は「蓄電所を出す（無料）」
       { k: 'buy', h: '買いたい', items: [['/transfer', '買うまでの流れ・買い方3つ'], ['/fund', 'ファンドで持つ'], ['/investors', '系統用蓄電池への投資'], ['/market-data', '系統用蓄電池の売り案件 市場データ']] },
       { k: 'sell', h: '売りたい', items: [[MKT + '/start/sell', '蓄電所を出す（無料）'], ['/sell-form', '当社に無料で売却査定'], ['/sourcing', '売るまでの流れ'], ['/partners', '案件・投資家を紹介する']] },
       { k: 'knowledge', h: 'ナレッジ', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/qa', '入門Q&amp;A'], ['/grid-storage', '蓄電池事業のしくみ'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
-      { k: 'research', h: '市場リサーチ', items: [['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）'], ['/research/data', '蓄電所の市場データ'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']] },
+      // 2026-12-20: 上の帯と同じ3つ（見通し・月号・2MW の蓄電所）＋マーケットの管区ごとの稼ぎ。列は4つまでなので、推移の市場データ（/research/data）は見通し・月号・入口の頁の中から
+      { k: 'research', h: '市場リサーチ', items: [['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）'], ['/column-bess-earnings', '2MW の蓄電所は、どこで、いくら稼げるか'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']] },
       // 2026-12-05 中島「せめてここには出さないと」: マーケットの「蓄電池関連の会社・団体」（相互リンクの相手を分野ごとに載せた頁）への入口を会社の列に
       { k: 'co', h: '会社', items: [['/company', '会社案内'], ['/contact', 'お問い合わせ'], [MKT + '/partners', '蓄電池関連の会社・団体'], ['@privacy', 'プライバシーポリシー']] }
     ];

@@ -212,7 +212,6 @@ SERIES = [
         ("balancing-market", "home", "全体", "Overview", "总览"),
         ("balancing-market-primary", "bolt", "一次調整力", "Primary", "一次调频"),
         ("eprx", "gov", "取引所", "Exchange", "交易所"),
-        ("balancing-market-penalty", "timer", "罰と精算", "Penalties", "罚款与结算"),
         ("day-ahead", "clock", "前日取引", "Day-ahead", "日前交易"),
         ("area-data", "map", "管区の値段", "Area prices", "各区价格"),
         ("balancing-market-future", "calendar", "これから", "What's next", "今后"),
@@ -240,6 +239,15 @@ SERIES = [
         ("lda-rounds", "check", "LDAの結果", "Results", "结果"),
         ("auction", "switch", "ちがい", "Compare", "区别"),
         ("merchant", "tag", "マーチャント", "Merchant", "市场化"),
+    ]),
+    ("COLUMN 19", [
+        ("contracts", "home", "全体", "Overview", "总览"),
+        ("development", "map", "開発", "Build", "开发"),
+        ("contracts-study", "doc", "接続検討", "Study", "接入研究"),
+        ("contract-flow", "calendar", "申込み", "Apply", "申请"),
+        ("contracts-startup", "gov", "承諾の後", "After", "承诺之后"),
+        ("contracts-tariff", "battery", "特措", "Tariff", "特措"),
+        ("contracts-charge", "calc", "発電側課金", "Gen. fee", "发电侧计费"),
     ]),
 ]
 
@@ -327,10 +335,11 @@ SUB_FROM = {"COLUMN 57": 1}
 # 番号の札が「n-k」の並びにならない連載（古い頁を組み直した組）は、頁の並びのとおりの札を書く
 NUM_AS = {
     "COLUMN 14": ["COLUMN 14", "14-2", "14-3", "COLUMN 52", "COLUMN 52-2", "COLUMN 52-3", "COLUMN 52-4"],
+    "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "COLUMN 29", "COLUMN 16", "15-3"],
     "COLUMN 32": ["COLUMN 32", "COLUMN 26", "COLUMN 42", "32-2", "COLUMN 43", "32-3", "32-4"],
     "COLUMN 28": ["COLUMN 28", "28-2", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
     "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "22-2", "COLUMN 20", "COLUMN 20-2", "22-3", "COLUMN 31"],
-    "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "15-4", "COLUMN 29", "COLUMN 16", "15-3"],
+    "COLUMN 19": ["COLUMN 19", "COLUMN 13", "19-4", "COLUMN 21", "19-5", "19-2", "19-3"],
 }
 
 
