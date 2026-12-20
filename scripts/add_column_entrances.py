@@ -44,8 +44,8 @@ BEGIN = "<!-- scix-entrances:begin -->"
 END = "<!-- scix-entrances:end -->"
 DOORS = {
     "overseas": ("/en", "海外の投資家の方へ", "English page"),
-    "major": ("/for/major", "大手事業者・電力・商社の方へ", "特別高圧と高圧"),
-    "sme": ("/for/sme", "事業会社の方へ（高圧1件から）", "1件から買う"),
+    "major": ("https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage", "大手事業者・電力・商社の方へ", "特別高圧の案件を見る"),   # 前は /for/major（12/17 からマーケットへ転送）＝転送を挟まず、案件の一覧へ直に
+    "sme": ("https://dealroom.scix.co.jp/catalog/voltage/high-voltage", "事業会社の方へ（高圧1件から）", "高圧の案件を見る"),
     "dealers": ("/partners", "案件・投資家をご紹介いただける方へ", "紹介の窓口"),   # 前は /for/dealers（2026-11-23 /partners#dealers へ寄せて転送）
     # 売る話のコラム（2026-11-15 売り手の目で歩いた点検＝売る話の末尾が買う入口だけで、どれが自分向けか迷う）
     "sell": ("/sell-form", "無料で売却査定を依頼する", "5行で届きます"),
