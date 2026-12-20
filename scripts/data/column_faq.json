@@ -1,18 +1,4 @@
 {
- "column-balancing-saturation-volume.html": [
-  {
-   "a": "一次調整力の必要量は、日々の需要のぶれに備える平常時分と、管区でいちばん大きな発電所が1台止まったときに備える異常時分の足し算です（二次①も同じ考え方）。その必要量から、揚水発電の随意契約や容量市場の落札電源との余力活用契約など市場の外で確保する分を差し引いたものが、市場の募集量です。2026年度を2025年度で割ると、一次調整力（オフライン枠の分を含む全体）は必要量0.55に対し募集量0.71で、「必要量」と「募集量」は別の数字です。",
-   "q": "需給調整市場の募集量とは？必要量との違いは？"
-  },
-  {
-   "a": "なっていません。1σは、正規分布で見ると平均より上に振れるぶれの84%を覆う量（3σは99.9%）です。ただ、幅を狭めても、σに関係しない異常時分（いちばん大きな発電所の備え）が残ります。EPRXの公表値から当社が割ると、一次調整力（オフライン枠の分を含む全体）の必要量は0.55、募集量は0.71、複合商品は0.97で、3分の1になった商品×管区は一つもありません。全国の募集量で半分以下になったのは、蓄電池の落札が98〜100%を占めるオフライン枠（一次調整力の内数・0.45）だけです。",
-   "q": "1σ化で募集量は3分の1になった？"
-  },
-  {
-   "a": "一次・二次①・複合商品の上限価格は19.51円から15円/ΔkW・30分（2026年3月14日受渡分から）、9月1日実需給分から10円に下がりました。次の段階として7.21円が示されていますが、時期は未定です（条件付き）。発動条件は「市場における競争状況に改善が見られない場合」で、第110回制度検討作業部会の資料4は、前日取引開始後1か月、2か月、3か月、6か月などの実績で、募集量に対する応札量や応札価格の分布を見て判定するとしています。同じ資料には、十分な競争が確かめられれば募集量を増やす条項もあります。",
-   "q": "需給調整市場の上限価格はいくら？次の7.21円はいつ？"
-  }
- ],
  "column-balancing-stats-abroad.html": [
   {
    "a": "いいえ。海外の研究で言われている11の経験則を、日本の公表データ（2024年4月〜2026年11月27日）で確かめました。そのまま当てはまった物は、ありませんでした。見通しの考え方は、日本の市場の決まりと、国内の公表データから作りました。値は、その管区のいまの値段の水準と、暦から計算します。幅は、過去に同じ方法で試した時、10回のうち約8回、実際の値が入った範囲です。幅が当たらなかった物と、幅が広すぎる物は、出していません。",
@@ -121,34 +107,6 @@
   {
    "q": "海外の研究で分かっていたことは、日本の需給調整市場にも当てはまりますか？",
    "a": "そのままは、当てはまりませんでした。海外の研究や公表資料には、「こうなると、こうなる」という経験則が書かれています。当社は、そのうち11を、日本の公表データ（2024年4月〜2026年11月27日）で確かめました。そのまま成り立った物は、ありませんでした。当たったのは2つで、どちらも、日本の決まりと資料から立てた予想でした。半分だけ当たったのは、5つでした。当たらなかったのは3つ、試せなかったのは1つです。日本の市場には、海外と違う所があります。買われた申し込みには、売り手が付けた値段が、そのまま払われます。大手の売り手の値段には、目安があります。買い手は、送配電会社です。送配電会社は、市場の外でも、待機を確保できます。このため、この連載は、日本の決まりと公表データから、数え直しています。"
-  }
- ],
- "column-price-cap.html": [
-  {
-   "a": "2026年9月1日の実需給分から、一次調整力（オフライン枠を含む）・二次調整力①・複合商品の上限価格は10.00円/ΔkW・30分です。二次調整力②・三次調整力①は7.21円のまま、三次調整力②にはもともと上限がありません。前日取引のため、新しい上限は9月1日分の約定処理が行われる8月31日から効いています。上限を超える札が約定しても、精算の段階で10円に切り下げられます。",
-   "q": "需給調整市場の上限価格はいくら？ 一次調整力の上限価格が10円になったのはいつから？"
-  },
-  {
-   "a": "一次調整力・二次調整力①・複合商品の上限価格は、導入時の2024年4月1日から19.51円でした。前日取引化と同時の2026年3月14日から15.00円、2026年9月1日から10.00円/ΔkW・30分です（日付は実需給日）。19.51円と7.21円は、算定式から出た数字です。三次調整力②の約定実績の加重平均単価1.06円に、標準偏差の3倍・1倍を足します。15円と10円は、式から出た数字ではありません。上限張り付きを直すために、その間を刻んだ水準です。",
-   "q": "需給調整市場の上限価格の推移は？ 引き下げは19.51円→15円→10円"
-  },
-  {
-   "a": "次の段は条件付きです。第110回制度検討作業部会（2026年1月23日・資料4）の整理はこうです。市場の競争状況に改善が見られない場合は、10円、7.21円/ΔkW・30分等と段階的に引き下げます。改善が見られれば、それ以上の引下げは行わないとも明記しています。判断の時期と定量の基準は、一次資料に示されていません。EPRXは、上限の変更を実需給日の2週間前までに公表します。いちばん早く分かるのは、EPRXの上限価格のページです。",
-   "q": "上限価格は次に7.21円へ下がる？ 第110回制度検討作業部会の整理は"
-  }
- ],
- "en/column-balancing-saturation-volume.html": [
-  {
-   "a": "σ is the unit for the width of the distribution of demand–supply fluctuation. In the normal-distribution picture, preparing to 1σ means buying the volume that covers 84% of the fluctuation above the mean, against 99.9% at 3σ; the remaining 16% is handled outside the market. From the 14 March 2026 delivery day, primary and secondary ① moved from 3σ-equivalent to 1σ-equivalent, and the combined product was 1σ-equivalent from the start.",
-   "q": "What does 1σ procurement volume mean in Japan's balancing market?"
-  },
-  {
-   "a": "No. For primary, required volume has two parts: a normal-condition portion that σ multiplies, and a contingency portion for the largest plant in an area stopping, which σ does not change. Divided out by ScienceX from EPRX figures, FY2026 against FY2025 is 0.55 for required volume of Primary Reserve (whole, including the offline category), 0.71 for its procurement volume and 0.97 for the combined product, and not one product × area combination fell to one third. Nationwide, the only procurement volume that fell by more than half is the offline category (part of Primary Reserve, 0.45), where batteries take 98–100% of the awarded volume.",
-   "q": "Did the move from 3σ to 1σ cut procurement volume to one third?"
-  },
-  {
-   "a": "For primary, secondary ① and the combined product the cap went from ¥19.51 to ¥15/ΔkW·30min from the 14 March 2026 delivery, and to ¥10 from the 1 September delivery. ¥7.21 is shown as the next step, but with no date set (it is conditional). The trigger is \"if no improvement is seen in the state of competition in the market,\" judged on the record 1, 2, 3 and 6 months and so on after day-ahead trading started. The same documents also say procurement volume will be increased once sufficient competition is confirmed.",
-   "q": "What is the balancing market price cap now, and is ¥7.21 next?"
   }
  ],
  "en/column-balancing-stats-abroad.html": [
@@ -261,30 +219,6 @@
    "a": "Not as it is. Overseas research and published documents contain rules of thumb of the form “when this happens, that follows”. We tested 11 of them against Japan's published data (April 2024 to 27 November 2026). None of them held as it was. 2 held, and both were predictions made from Japan's rules and documents. 5 held only partly. 3 did not hold, and 1 could not be tested. Japan's market differs from those abroad in several ways. Each offer that is bought is paid the price its provider put on it, as it is. There is a guide for the prices of large providers. The buyer is the grid company. The grid company can also secure standby outside the market. For these reasons, this series recounts from Japan's rules and published data."
   }
  ],
- "en/column-price-cap.html": [
-  {
-   "a": "From delivery on September 1, 2026, the cap for primary reserve (including the offline category), secondary reserve 1 and the composite product is ¥10.00/ΔkW·30min. Secondary 2 and tertiary 1 stay at ¥7.21, and tertiary 2 has never had a cap. Because trading is day-ahead, the new cap bites from the August 31 clearing. A bid above the cap can still clear, but it is clipped down to ¥10 at settlement.",
-   "q": "What is the price cap in Japan's balancing market now, and since when is it ¥10?"
-  },
-  {
-   "a": "For primary reserve, secondary reserve 1 and the composite product the cap was ¥19.51 from delivery on April 1, 2024, ¥15.00 from March 14, 2026 (together with the shift to day-ahead trading) and ¥10.00/ΔkW·30min from September 1, 2026. ¥19.51 and ¥7.21 came from a formula: the weighted-average awarded price of tertiary reserve 2, ¥1.06, plus three or one standard deviations. ¥15 and ¥10 are discretionary waypoints set to correct cap-pinning.",
-   "q": "How has the balancing-market price cap changed: ¥19.51, ¥15, ¥10?"
-  },
-  {
-   "a": "The next step is conditional. The 110th System Design Working Group (January 23, 2026, Material 4) says the cap will be reduced in stages to ¥10, ¥7.21/ΔkW·30min, etc. if no improvement in competitive conditions is observed, and that no further cuts will be made if improvement is confirmed. ¥7.21 matches the current cap on secondary 2 and tertiary 1. No timing or quantitative criteria for the decision are given in the primary sources.",
-   "q": "Will the cap fall to ¥7.21 next?"
-  }
- ],
- "zh-column-balancing-saturation-volume.html": [
-  {
-   "a": "σ是表示供需波动分布宽度的单位。按正态分布来看，备到3σ，是买下覆盖向平均值之上偏离的波动的99.9%的量；备到1σ，是止步于覆盖84%的量，其余16%以市场之外的手段筹措。自2026年3月14日交割分起，一次、二次①的募集量由“3σ相当量”改为“1σ相当量”，复合商品原本即为1σ相当量。",
-   "q": "辅助服务市场的“1σ相当量”是什么意思？"
-  },
-  {
-   "a": "没有。以一次为例，必要量由σ乘在其上的平常时部分，与为分区内最大发电厂停机做准备、不随σ变化的异常时部分相加而成。本公司按EPRX公布的数字相除，2026年度对2025年度，一次调频（整体，含离线类别的部分）的必要量为0.55、募集量为0.71，复合商品为0.97，变成三分之一的商品×分区一个也没有。全国的募集量中，减到一半以下的，只有储能中标份额占98〜100%的离线类别（一次调频的内数・0.45）。",
-   "q": "由3σ改为1σ后，募集量变成三分之一了吗？"
-  }
- ],
  "zh-column-balancing-stats-abroad.html": [
   {
    "a": "不是。我们把海外研究中所说的11条经验规律，用日本的公开数据（2024年4月〜2026年11月27日）逐一验证，没有一条原样适用。展望的思路，来自日本市场的规则与日本国内的公开数据。数值根据该分区目前的价格水平与日历计算。区间是在过去用同样方法检验时，10次中约8次实际值落入的范围。区间没有命中的，以及区间过宽的，不公布。",
@@ -393,20 +327,6 @@
   {
    "a": "不能原样成立。海外的研究与公开资料里，写有“出现这种情况，就会这样”的经验规律。本公司用日本的公开数据（2024年4月〜2026年11月27日），核实了其中11条。原样成立的，一条也没有。命中的有2条，都是根据日本的规则与资料提出的预测。部分命中的有5条。未命中的有3条，无法检验的有1条。日本的市场，有与海外不同的地方：被买入的报价，按卖方定的价格原样支付；大型卖方的价格有参考标准；买方是输配电企业；输配电企业在市场之外也能确保待命。因此，本系列从日本的规则与公开数据出发，重新清点。",
    "q": "海外研究中已经弄清的事，在日本的辅助服务市场也成立吗？"
-  }
- ],
- "zh-column-price-cap.html": [
-  {
-   "a": "自2026年9月1日实际供需起，一次调频（含离线类别）、二次调频①、复合产品的上限价格为10.00日元/ΔkW·30分钟。二次②、三次①维持7.21日元，三次②本来就没有上限。由于实行日前交易，新上限从8月31日的成交处理起生效。超过上限的报单即便成交，也会在结算环节被削减至10日元。",
-   "q": "日本辅助服务市场的上限价格现在是多少？10日元从何时开始？"
-  },
-  {
-   "a": "一次、二次①、复合产品的上限：自2024年4月1日起为19.51日元，2026年3月14日与日前交易化同步降至15.00日元，2026年9月1日起为10.00日元/ΔkW·30分钟（日期均为实际供需日）。19.51日元和7.21日元由公式得出：三次备用②成交加权平均单价1.06日元，加3倍或1倍标准差。15日元和10日元并非由公式得出，而是为纠正\"顶格成交\"酌情切分的中间水平。",
-   "q": "上限价格是怎样一路下调的？19.51日元→15日元→10日元"
-  },
-  {
-   "a": "下一步是有条件的。第110次制度研讨工作组（2026/1/23、资料4）的整理是：若市场竞争状况未见改善，将分阶段下调至10日元、7.21日元/ΔkW·30分钟等水平；若竞争状况出现改善，则不再进一步下调。判断的时点与定量标准在一手资料中没有明示。EPRX规定上限变更须在实际供需日两周前公布，最早能获知的地方是EPRX的上限价格页面。",
-   "q": "上限价格下一步会降到7.21日元吗？"
   }
  ]
 }

@@ -1,24 +1,4 @@
 {
- "column-balancing-saturation-floor.html": [
-  "上限が下がる前に、応札が増えた管区では、応札が価格を決め始めました。九州は上限15円のまま、8月に4.9円になりました。",
-  "床は火力の3円ではなく、「蓄電池が他で稼げる額」です。夕方は6〜8円、1日に均すと1円台で、一本の線ではなく1日の形をしています。",
-  "海外4市場では、蓄電池は使われ続け、収益の主軸が裁定と容量へ移りました。日本は天井があるぶん、動きが穏やかです。"
- ],
- "column-balancing-saturation-supply.html": [
-  "蓄電池の席は2種類です。自分たちの枠（約500MW）は100%、オンラインの席では約1割（2026年4〜8月で、一次調整力のオフライン枠を除く分は10%、複合は8%）で、残りは火力・揚水です。",
-  "蓄電池だけの枠の空きは、4〜6月の67.9%から、8月に53%になりました。東京は8割埋まる一方、関西・中国・北海道はまだ大きく空いています。",
-  "来る量は、申込（3,527万kW）の一部です。事業者の計画では2030年度に631万kWで、器全体（約1,090万kW）は2030年度でも広いままです。"
- ],
- "column-balancing-saturation-volume.html": [
-  "1σ化の後も、需給調整市場の募集量は3分の1になっていません。前年度比で、一次調整力（全体・オフライン枠の分を含む）の必要量0.55・募集量0.71、複合は0.97です。",
-  "全国の募集量で半分以下になったのは、蓄電池の席のオフライン枠（一次調整力の内数・0.45・約500MW）だけです。枠を除く一次（約1,000MW・0.99）と複合3,700MWの器は、前年並みです。",
-  "募集量が見込みほど増えなかったのは、市場の外で確保した分があるためです。揚水随契は、合計266万kWです。競争が確認されれば、募集量を増やす手順もあります。"
- ],
- "column-balancing-saturation.html": [
-  "募集量は「3分の1」になっていません。必要量0.55に対し、市場に出た一次調整力の募集量は0.71（オフライン枠を除くと0.99）です。いちばん大きい複合商品は0.97で、ほぼ横ばいです。",
-  "蓄電池だけの枠の空きは、4〜6月の67.9%から、8月に53%へ下がりました。それでもまだ半分空いており、東京だけが8割埋まっています。",
-  "九州は上限15円のまま、8月に4.9円まで下がりました。応札が増えた管区から、価格は上限でなく応札で決まり始めています。"
- ],
  "column-balancing-stats-abroad.html": [
   "海外の研究と公表資料には、「こうなると、こうなる」という経験則が書かれています。当社は、そのうち11を、日本の公表データ（2024年4月〜2026年11月27日）で確かめました。そのまま当てはまった経験則は、ありませんでした。",
   "11のうち、当たったのは2つです。どちらも、海外の研究が言ったことではなく、日本の決まりと資料から立てた予想でした。半分だけ当たったのは5つ、当たらなかったのは3つ、試せなかったのは1つです。値段の上限は、この期間に2回下がりました。上限が15円だった期間の中だけで比べると、4つの経験則で、値段が動く向き（上がるか、下がるか）は海外と同じでした。けれども、動きの大きさは合いませんでした。",
@@ -53,31 +33,6 @@
   "需給調整市場は、発電所や蓄電池の「待機」を、送配電会社が買う場です。待機は、頼まれたらすぐ出力を変えられる状態で、待っていることです。蓄電所が受け取る額は「買われた申し込みの値段 × 申し込んだうち買われた割合」で決まります。値段は、売り手が自分で付けた値段そのままです。「申し込みが、買う量の何倍あるか」という数字は、値段を決める理由ではありません。後から付いてくる結果です。",
   "送配電会社が買う量は、値段ではなく、決まりと出来事で動きます。例えば、送配電会社が市場とは別に契約している発電所（揚水発電所）が止まると、そのぶん、市場で買う量が増えます。必要量の見直し、天気、電気の余裕でも動きます。売り手の申し込みは、その地域の発電所が、待機に回れるか・回るかで動きます。値段は、地域（管区）によって違います。買う量と申し込みが、管区ごとに違うからです。送配電会社が、ほかの管区の安い申し込みを買えるかどうかも、効きます。",
   "値段が大きく動くのは、決まりが変わる日です。その日は、前もって公開されます。日々の上がり下がりは、当てにくい物です。だから見通しは、過去に試して、幅が当たっていた範囲だけを出しています。海外の研究で言われている11の経験則を、日本の公表データで確かめました。そのまま当てはまった物は、ありませんでした。"
- ],
- "column-bidding-ceiling-calc.html": [
-  "東京エリアの2MW/8MWhで公表値だけを入れると、一定額は運開1年目1.411円、2年目0.959円です。18年目に減価償却が終わると、A種の0.33円に落ちます。",
-  "20年でいちばん大きく下がるのは、容量市場の見なし収入を引き始める2年目です。1.411円から0.959円へ、0.452円下がります。",
-  "公表単価の無い人件費・委託費・アグリゲーターの固定費などは、入れていません。足せば、その分だけ上がります。入力でいちばん効くのは、建設費です。"
- ],
- "column-bidding-ceiling-law.html": [
-  "札の値段の式は「逸失利益＋一定額＋売買手数料」で、市場の上限10円と比べて低いほうが実際の天井になります。",
-  "一定額は、A種の0.33円か、固定費から他市場の収入を引いて札を入れられる量で割るB種の額です。その年の固定費を回収したら、0.33円に落ちます。",
-  "式は義務ではありませんが、外れた札は理由を説明できなければ危うく、実務上は天井として効きます。"
- ],
- "column-bidding-ceiling-market.html": [
-  "上限が10円になった2026年9月、一次オフラインの全国の加重平均は、4〜8月の11.08円から5.80円になりました。",
-  "東北9.51円・東京8.57円は上限のすぐ下に残り、ほかの7管区は1〜3円台に下がりました。",
-  "二つを分ける数字を一つ挙げるなら、「札が通る割合」です。東北95.4%・東京84.8%のように、ほぼ全部通る管区では、価格が上限に寄ります。"
- ],
- "column-bidding-ceiling-monitoring.html": [
-  "札の値段の天井の監視は、三つの段に分かれてきました。報告徴収とガイドライン改定の段、協議で額を決める段（2024・2025年度）、自分で計算し後から見られる段（2026年度〜）です。",
-  "2026年6月、高値で約定した事業者の計算（「落札できそうな量」で割る、半年だけ出すのに1年分の固定費を使うなど）に、見直しの指摘が出ました。",
-  "協議がなくなり、根拠を残す責任は事業者の側に移りました。固定費の内訳や、札を入れられる量の根拠などを、手元に置いておいてください。"
- ],
- "column-bidding-ceiling.html": [
-  "需給調整市場ガイドラインは、札を「逸失利益＋一定額＋手数料」の中に収めるのが望ましい、と書いています。義務ではありません。ただ、不合理に高い札で不当にもうける行為は、業務改善命令の対象になり得ます。",
-  "公表値だけで置いた「一定額」は、東京の2MW/8MWhで運開1年目1.4円、2年目0.96円、18年目0.33円です。上限の10円とは、桁が違います。",
-  "2026年度からは、自分で計算して根拠を残す形になりました。固定費の内訳・札を入れられる量の数え方・容量市場に応札できたかの記録を、手元に置いてください。そうすれば、説明を頼まれても困りません。"
  ],
  "column-cubicle-transformer-cubicle.html": [
   "キュービクルは、電力会社から電気を受け取り、事故の時にすぐ切り離す箱です。切り離せないと、近所まで停電させる「波及事故」になります。",
@@ -114,31 +69,6 @@
   "電力会社の線とつなぐ条件も、安全も、工期も、この半分で決まります。待機中の損失、点検で止める時間、入れ替えの手間もここで決まり、20年の収益が動きます。",
   "7本で、役目・しくみ・置き方・法律・手配・これからを書きます。どの本も、施工会社にそのまま聞ける問いで終わります。"
  ],
- "column-price-cap.html": [
-  "需給調整市場の一次調整力・二次調整力①・複合商品の上限価格が変わりました。2026年9月1日の実需給分から、15円→10.00円/ΔkW・30分です。",
-  "当社の静的推計では、対象3商品（一次調整力〔オフライン枠の分を含む〕・二次調整力①・複合商品）のΔkW代金が減ります。中央で▲7.2%・年約230億円です（幅1.5〜17%）。複合・一次調整力（全体）・二次①の平均価格は、もともと10円を下回っていました。",
-  "いちばん深く効くのは、蓄電池が99%を占める一次オフライン（中央推計▲22%、東北は▲32%）です。その8月の全国平均は9.80円と、適用前に10円を割っていました。"
- ],
- "en/column-balancing-saturation-floor.html": [
-  "Before the cap came down, bids began to set the price in the areas where bidding grew, and Kyushu came in at ¥4.9 in August with the cap still at ¥15.",
-  "The floor is not thermal's ¥3 but what the battery could earn elsewhere: ¥6–8 in the evening and in the ¥1 range averaged over a day, so it is the shape of a day rather than one line.",
-  "In the 4 overseas markets batteries kept being used and the center of revenue moved to arbitrage and capacity, and Japan, with a ceiling, moves more gently."
- ],
- "en/column-balancing-saturation-supply.html": [
-  "Batteries have 2 kinds of seat: their own frame (about 500 MW) is 100% theirs, in the online seats they are about 10% (April–August 2026: 10% in Primary Reserve excluding the offline category, 8% in the combined product), and the rest is thermal and pumped storage.",
-  "The batteries-only frame went from 67.9% open in April–June to 53% open in August; Tokyo is 80% full, while Kansai, Chugoku and Hokkaido are still largely open.",
-  "What arrives is only part of the applications (3,527 × 10,000 kW): on the developers' plans it is 631 × 10,000 kW in FY2030, and the vessel as a whole (about 1,090 × 10,000 kW) is still wide."
- ],
- "en/column-balancing-saturation-volume.html": [
-  "After the 1σ change, procurement volume in Japan's balancing market did not fall to one third: against FY2025, required volume for Primary Reserve (whole, including the offline category) is 0.55, procurement 0.71, and the combined product 0.97.",
-  "Nationwide, the only product whose procurement volume fell below half is the battery seat, the offline category (part of Primary Reserve; 0.45, about 500 MW per slot); Primary Reserve excluding the offline category (about 1,000 MW, 0.99) and the 3,700 MW combined vessel stay at last year's level.",
-  "Procurement volume did not rise as the outlook suggested because volume is secured outside the market; bilateral pumped storage contracts alone total 2.66 million kW in FY2026. The rules also say procurement volume will be increased once sufficient competition is confirmed."
- ],
- "en/column-balancing-saturation.html": [
-  "Procurement volume did not fall to one third: required volume is 0.55, the Primary Reserve volume actually put to the market is 0.71 (0.99 excluding the offline category), and the combined product is essentially flat at 0.97.",
-  "The open share of the batteries-only frame went from 67.9% in April–June to 53% in August, so it is still half open, and only Tokyo is 80% full.",
-  "In Kyushu the price fell to ¥4.9 in August with the cap still at ¥15, and in areas where bidding has grown the price has begun to be set by bids rather than by the cap."
- ],
  "en/column-balancing-stats-abroad.html": [
   "Overseas research and published documents describe rules of thumb of the form “when this happens, that follows”. We checked 11 of them against Japan's published data (April 2024 to 27 November 2026). None of them held as they are.",
   "Of the 11, two held. Neither was something the overseas research said; both were predictions made from Japan's rules and documents. Five partly held, three did not hold, and one could not be tested. The price cap was lowered twice in this period. Comparing only within the period when the cap was ¥15, four rules of thumb showed the same direction of price movement as abroad (up or down). But the size of the movement did not match.",
@@ -173,31 +103,6 @@
   "The balancing market is where grid companies buy the “standby” of power plants and batteries. Standby means waiting, ready to change output as soon as asked. What a storage station receives is set by “the price of offers that were bought × the share of the offered volume that was bought”. The price is exactly the price each provider set itself. The figure for how many times more offers there are than the volume the grid company buys is not a reason that sets the price. It is a result that comes afterwards.",
   "The volume the grid company buys moves with rules and events, not with price. For example, when a plant the grid company holds by contract outside the market (a pumped-storage plant) stops, the grid company buys that much more in the market. Changes to the required volume, the weather and the power supply margin also move it. Providers' offers move with whether the power plants in that region can turn to standby, and whether they do. Prices differ by region (area), because the volume the grid company buys and the offers differ by area. Whether the grid company can buy cheap offers from other areas also matters.",
   "Prices make big moves on the days rules change. Those days are made public in advance. Day-to-day rises and falls are hard to predict. So our outlook shows only the ranges that held when we tested them on the past. We tested 11 rules of thumb from overseas research against Japan's published data. None of them applied as they were."
- ],
- "en/column-bidding-ceiling-calc.html": [
-  "For 2 MW / 8 MWh in Tokyo, published figures alone give an adder of ¥1.411 in year 1 and ¥0.959 in year 2, falling to the Type A ¥0.33 when depreciation ends in year 18.",
-  "The biggest drop in 20 years comes in year 2, when deemed capacity-market revenue starts to be deducted: ¥0.452, from ¥1.411 to ¥0.959.",
-  "Items with no published unit price, such as personnel, outsourcing and aggregator fixed costs, are left out, so adding them raises the adder by that much; construction cost is the input that matters most."
- ],
- "en/column-bidding-ceiling-law.html": [
-  "The bid-price formula is opportunity cost + fixed-cost adder + trading fee, and whichever is lower, this or the ¥10 market cap, is the real ceiling.",
-  "The adder is Type A ¥0.33 or a Type B amount (a year's fixed costs minus other-market revenue, divided by the volume you can bid), and it falls to ¥0.33 once the year's fixed costs are recovered.",
-  "The formula is not an obligation, but a bid outside it is exposed unless the reason can be explained, so in practice it works as a ceiling."
- ],
- "en/column-bidding-ceiling-market.html": [
-  "In September 2026, under the ¥10 cap, the national weighted average for primary offline went from ¥11.08 in April–August to ¥5.80.",
-  "Tohoku at ¥9.51 and Tokyo at ¥8.57 stayed just under the cap, while the other seven areas fell to the ¥1–3 range.",
-  "If one number separates the two groups, it is the award rate: where almost every bid gets through, as in Tohoku (95.4%) and Tokyo (84.8%), the price leans towards the cap."
- ],
- "en/column-bidding-ceiling-monitoring.html": [
-  "Monitoring of bid-price ceilings has moved through three stages: report requests and guideline amendments, a consultation stage that settled each adder (FY2024–2025), and, from FY2026, operators calculating it themselves and being checked afterwards.",
-  "In June 2026, calculations by operators awarded at high prices were sent back for revision, for example dividing by “the volume likely to be awarded” or using a full year of fixed costs for half a year in the market.",
-  "With consultations gone, the responsibility for keeping the evidence has moved to operators, who should keep the breakdown of fixed costs and the basis for the volume they can bid at hand."
- ],
- "en/column-bidding-ceiling.html": [
-  "The Balancing Market Guideline says it is desirable to keep a bid within “opportunity cost + fixed-cost adder + fee”; that is not an obligation, but unfairly earning profits through unreasonably high bids can be subject to a business improvement order.",
-  "Using only published figures for a 2 MW / 8 MWh plant in Tokyo, the adder is ¥1.4 in year 1 of operation, ¥0.96 in year 2 and ¥0.33 in year 18, an order of magnitude below the ¥10 cap.",
-  "From FY2026 owners calculate the amount themselves and keep the basis, so with the breakdown of fixed costs, how the volume they can bid is counted, and a record of capacity-market bidding at hand, they will not be stuck when asked to explain."
  ],
  "en/column-cubicle-transformer-cubicle.html": [
   "The cubicle is the box that receives electricity from the grid company (the general transmission and distribution utility) and disconnects at once when a fault occurs. If it cannot disconnect, the result is a “ripple-out outage”: an outage that spreads to neighbors.",
@@ -234,31 +139,6 @@
   "The conditions for connecting to the grid company's lines, safety and the construction schedule are all decided in this half. Standby losses, the time the plant is stopped for inspections and the work of replacing equipment are decided here too, and they move 20 years of earnings.",
   "Across seven parts, we cover roles, how things work, placement, laws, procurement and what comes next. Every part ends with questions you can put to your contractor as they are."
  ],
- "en/column-price-cap.html": [
-  "From delivery on September 1, 2026, Japan's balancing-market ΔkW price cap for primary reserve, secondary reserve 1 and the composite product fell from ¥15 to ¥10.00/ΔkW·30min.",
-  "Our aggregation of EPRX results puts the loss at a central −7.2% of ΔkW fees on the three capped products (Primary Reserve as a whole, including the offline category; secondary reserve 1; and the composite product), about ¥23 billion a year (range −1.5% to −17%, static estimate). Composite, Primary Reserve (whole) and secondary-1 averages were already below ¥10.",
-  "The deepest cut is in primary offline, where batteries hold a 99% share (central −22%; Tohoku −32%). Its August national average, ¥9.80, was already under ¥10 before the cap applied."
- ],
- "zh-column-balancing-saturation-floor.html": [
-  "在上限下调之前，投标增加的分区就已由投标决定价格，九州在上限仍为15日元的情况下8月为4.9日元。",
-  "地板不是火力的3日元，而是“储能在别处能赚到的钱”：傍晚为6〜8日元，摊平到一天则是1日元区间，不是一条线，而是一天的形状。",
-  "在海外4个市场中，储能都在持续被使用，收益的主轴转向了套利与容量，日本因为有天花板，变动更为平缓。"
- ],
- "zh-column-balancing-saturation-supply.html": [
-  "储能的座位有2种：自己的额度（约500MW）为100%，在线座位上约占一成（2026年4〜8月，一次调频中除离线类别以外的部分为10%、复合为8%），其余是火力与抽蓄。",
-  "储能专属额度的空余比例从4〜6月的67.9%降至8月的53%，东京已坐满八成，关西、中国、北海道仍大幅空着。",
-  "会来的量只是申请量（3,527万kW）的一部分，按企业的计划2030年度为631万kW，容器整体（约1,090万kW）到2030年度也仍然宽。"
- ],
- "zh-column-balancing-saturation-volume.html": [
-  "1σ化之后，辅助服务市场的募集量并没有变成三分之一：与2025年度相比，一次调频（整体，含离线类别的部分）的必要量为0.55、募集量为0.71，复合商品为0.97。",
-  "全国的募集量中，减到一半以下的只有储能的座位——离线类别（一次调频的内数・0.45、约500MW）；离线类别以外的一次（约1,000MW・0.99）与复合3,700MW的容器仍与上年相当。",
-  "募集量没有像预计的那样增加，是因为有一部分在市场之外确保，仅抽蓄随意合同就合计266万kW；确认竞争充分时将增加募集量的条款也已写明。"
- ],
- "zh-column-balancing-saturation.html": [
-  "募集量并没有减到三分之一：必要量为0.55，实际投放到市场的一次调频募集量为0.71（除去离线类别为0.99），最大的复合商品为0.97，几乎持平。",
-  "储能专属额度的空余比例从4〜6月的67.9%降至8月的53%，仍空着一半，填到八成的只有东京。",
-  "九州在上限仍为15日元的情况下8月降到4.9日元，从投标增加的分区开始，价格已不再由上限、而是由投标来决定。"
- ],
  "zh-column-balancing-stats-abroad.html": [
   "海外的研究与公开资料中，写有“出现这种情况，就会这样”的经验规律。本公司选出其中11条，用日本的公开数据（2024年4月〜2026年11月27日）逐一验证。没有一条经验规律原样适用。",
   "11条中，命中的有2条。这2条都不是海外研究所说的内容，而是根据日本的规则与资料提出的预测。部分命中的有5条，未命中的有3条，无法检验的有1条。价格上限在这一期间下调了2次。只在上限为15日元的期间内比较，有4条经验规律中，价格变动的方向（上涨还是下降）与海外相同。但是，变动的幅度并不吻合。",
@@ -294,31 +174,6 @@
   "输配电企业的购买量，不由价格决定，而随规则与事件而变动。例如，输配电企业在市场之外签约的发电厂（抽水蓄能电站）一停运，在市场上的购买量就会相应增加。必要量的调整、天气、电力余裕，也会让它变动。卖方的报价，随该地区的发电厂能否转去待命、是否转去待命而变动。价格因地区（分区）而不同，因为各分区的购买量与报价不同。输配电企业能否买到其他分区的低价报价，也有影响。",
   "价格大幅变动，发生在规则改变的日子。这些日子会事先公开。每天的涨跌，很难猜中。所以展望只给出在过去检验中幅度命中的范围。我们用日本的公开数据，核实了海外研究中提到的11条经验规律。原样成立的，一条也没有。"
  ],
- "zh-column-bidding-ceiling-calc.html": [
-  "以东京的2MW/8MWh只代入公开数值估算，一定额为投运第1年1.411日元、第2年0.959日元，第18年折旧结束后降到A类的0.33日元。",
-  "20年里下降最多的，是开始扣除容量市场视同收入的第2年，从1.411日元降到0.959日元，下降0.452日元。",
-  "没有公开单价的人工成本、委托费、聚合商固定成本等未计入，计入则相应上升；影响最大的输入是建设费。"
- ],
- "zh-column-bidding-ceiling-law.html": [
-  "报价的公式是机会成本＋一定额＋交易手续费，与市场上限10日元相比，较低者才是实际的天花板。",
-  "一定额是A类的0.33日元，或B类的金额（固定成本减去其他市场收益，再除以可投标的量），当年固定成本一旦收回就降为0.33日元。",
-  "公式不是义务，但偏离公式的报价如果说明不了理由就有风险，在实务上起着天花板的作用。"
- ],
- "zh-column-bidding-ceiling-market.html": [
-  "上限变为10日元的2026年9月，一次离线的全国加权平均从4〜8月的11.08日元降到5.80日元。",
-  "东北9.51日元、东京8.57日元留在上限正下方，其余7个分区降到1〜3日元区间。",
-  "若只举一个把两组分开的数字，就是“中标比例”：在东北95.4%、东京84.8%这样报价几乎全部中标的分区，价格会贴近上限。"
- ],
- "zh-column-bidding-ceiling-monitoring.html": [
-  "报价天花板的监督经历了三个阶段：报告征收与修改指南、协议确定一定额（2024、2025年度），以及2026年度起由企业自己计算、委员会事后核查。",
-  "2026年6月，以高价成交的企业的计算（用“预计能中标的量”计算、只投标半年却用1年固定成本等）被要求重新审视。",
-  "协议取消后，保留依据的责任转到了企业一方，因此要把固定成本明细和可投标量的依据备在手边。"
- ],
- "zh-column-bidding-ceiling.html": [
-  "《辅助服务市场指南》写道报价最好控制在“机会成本＋一定额＋手续费”以内，这不是义务，但以不合理的高价报价、不正当获利的行为可能成为业务改善命令的对象。",
-  "只用公开数字为东京的2MW/8MWh储能电站算出的“一定额”，投运第1年为1.4日元、第2年0.96日元、第18年0.33日元，与10日元的上限差了一个数量级。",
-  "2026年度起改为自己计算并保留依据，手边备齐固定成本明细、可投标量的计算方法、能否参加容量市场投标的记录，被要求说明时就不会为难。"
- ],
  "zh-column-cubicle-transformer-cubicle.html": [
   "受电柜是从电网公司接收电力、并在事故时立即切离的箱子。切离不了，就会变成让附近也停电的“波及事故”。",
   "里面是断路器・继电器・仪用互感器・避雷器等部件的集合。在储能电站，还要加上保护功能，监视反向流动的电，以及向本应停电的线路继续送电的“单独运行”。",
@@ -353,10 +208,5 @@
   "在蓄电池・PCS・EMS 的外侧，还有与电网相连的“另一半”。那就是分界开关、受电柜（箱式高压受电设备，日本称 Cubicle）、变压器、低压配电盘。",
   "与电网公司线路连接的条件、安全、工期，都由这一半决定。待机时的损耗、检查时停机的时间、更换的工作量，也由这里决定，并左右20年的收益。",
   "本系列用7篇，依次写作用・构造・安放方式・法律・采购・未来。每一篇都以可以直接拿去问施工单位的问题收尾。"
- ],
- "zh-column-price-cap.html": [
-  "自2026年9月1日实际供需起，辅助服务市场一次调频、二次调频①、复合产品的ΔkW上限价格由15日元降至10.00日元/ΔkW·30分钟。",
-  "按EPRX成交结果的本公司静态估算，3个受限产品（一次调频〔含离线类别的部分〕、二次调频①、复合产品）的ΔkW费用中位减少−7.2%、每年约230亿日元（区间−1.5～17%）；复合、一次调频（整体）、二次①的平均价本来就在10日元以下。",
-  "降幅最大的是储能份额99%的一次离线（中位估算−22%，东北−32%）；其8月全国平均为9.80日元，在上限适用前就已低于10日元。"
  ]
 }
