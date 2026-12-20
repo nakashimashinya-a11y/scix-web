@@ -60,7 +60,7 @@ CLUSTERS = {
     "C4": ({"ja": "/guide-buy-sell", "en": "/en/guide-buy-sell", "zh": "/zh-guide-buy-sell"},
            "buyer-structures trading project-price pricing transfer options buyer-check financing financing-collateral financing-cases financing-review foreign-investor"),
     "C5": ({"ja": "/column-study-reply"},
-           "study-reply study-reply-2 study-reply-3 study-reply-4 grid grid-rules equipment nonfirm contract-flow contracts low-voltage low-voltage-safety low-voltage-apply low-voltage-split low-voltage-market development contracts-tariff contracts-charge contracts-study contracts-startup"),
+           "study-reply study-reply-2 study-reply-3 study-reply-4 grid grid-rules equipment nonfirm contract-flow contracts low-voltage low-voltage-safety low-voltage-apply low-voltage-split low-voltage-market low-voltage-utilities development contracts-tariff contracts-charge contracts-study contracts-startup"),
     "C6": ({"ja": "/column-tax", "en": "/en/column-tax", "zh": "/zh-column-tax"},
            "tax investment-tax investment-tax-law investment-tax-practice investment-tax-schedule subsidies tax-lease tax-obligations tax-application "
            "bess-tax-basics bess-tax-basics-timing bess-tax-basics-threshold bess-tax-basics-entity bess-tax-basics-holding bess-tax-basics-choice bess-tax-basics-subsidy bess-tax-basics-prefecture bess-tax-basics-town bess-tax-basics-company"),

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* Figures that do not fit the 712px text column widen beyond it rather than shrinking the type;
+   only when the screen is narrower than that do they scroll sideways inside. */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+.ja-tag{display:inline-block;margin-left:.35em;padding:0 .4em;font-size:.66em;font-weight:700;letter-spacing:.07em;color:#A07916;background:rgba(196,154,60,.15);border-radius:2px;vertical-align:.14em;text-decoration:none}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>How do low-voltage battery applications differ between grid operators?</title>
+<meta name="description" content="Hokkaido, Chubu and Kyushu want the owner&#x27;s letter of consent. In Tohoku, the owner&#x27;s side also applies.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/en/column-low-voltage-utilities">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-low-voltage-utilities">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-low-voltage-utilities">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-low-voltage-utilities">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-low-voltage-utilities">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How do low-voltage battery applications differ between grid operators?">
+<meta property="og:description" content="Hokkaido, Chubu and Kyushu want the owner&#x27;s letter of consent. In Tohoku, the owner&#x27;s side also applies.">
+<meta property="og:url" content="https://www.scix.co.jp/en/column-low-voltage-utilities">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How do low-voltage battery applications differ between grid operators?">
+<meta name="twitter:description" content="Hokkaido, Chubu and Kyushu want the owner&#x27;s letter of consent. In Tohoku, the owner&#x27;s side also applies.">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-12-20">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How do low-voltage battery applications differ between grid operators? — The owner's letter of consent, applications by post, and extra papers for batteries | ScienceX",
+  "description": "Hokkaido, Chubu and Kyushu want the owner's letter of consent. In Tohoku, the owner's side also applies.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "Shinya Nakashima",
+    "url": "https://www.scix.co.jp/en/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://www.scix.co.jp/en/column-low-voltage-utilities",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 44",
+    "url": "https://www.scix.co.jp/en/column-low-voltage"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.scix.co.jp/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Knowledge",
+      "item": "https://www.scix.co.jp/en/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How do low-voltage battery applications differ between grid operators? — The owner's letter of consent, applications by post, and extra papers for batteries",
+      "item": "https://www.scix.co.jp/en/column-low-voltage-utilities"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 44 pages"><button type="button" class="sxgo" data-d="l" aria-label="Scroll left" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/en/column-low-voltage" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">Overview</span></a></li><li><a class="sxa" target="_top" href="/en/column-low-voltage-safety" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxt">Safety</span></a></li><li><a class="sxa" target="_top" href="/en/column-low-voltage-apply" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxt">Apply</span></a></li><li><a class="sxa" target="_top" href="/en/column-low-voltage-utilities" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="sxt">Utilities</span></a></li><li><a class="sxa" target="_top" href="/en/column-low-voltage-split" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxt">Splitting</span></a></li><li><a class="sxa" target="_top" href="/en/column-low-voltage-market" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">Market</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="Scroll right" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge" style="color:#555555;text-decoration:none">Knowledge</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge#cat-grid" style="color:#555555;text-decoration:none">Grid connection</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">How do low-voltage battery applications differ between grid operators? — The owner's letter of consent, applications by post, and extra papers for batteries</span></nav>
+<div class="article-header c57head">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 44-6</span>
+      <span class="header-tag">Low-voltage battery storage</span>
+      <time class="header-date" datetime="2026-12-20">2026.12.20</time>
+    </div>
+    <h1>How do low-voltage battery applications differ between grid operators? <br><span class="c57sub">— The owner's letter of consent, applications by post, and extra papers for batteries</span></h1>
+  </div>
+</div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">Answer</span>Hokkaido, Chubu and Kyushu want the owner's letter of consent. In Tohoku, the owner's side also applies</h2>
+<figure class="c57fig c57big c57-fig clv-f44_6-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">Figure 1</span>　What lands on the owner's desk differs by grid operator</figcaption><style>figure.clv-f44_6-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.clv-f44_6-1 svg.c57-svg{display:block;width:100%;height:auto}figure.clv-f44_6-1 .c57n{display:none}@media(max-width:900px){figure.clv-f44_6-1 .c57w{display:none}figure.clv-f44_6-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.clv-f44_6-1 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 608" role="img" aria-label="Tiles for the 10 areas laid out like a map. Hokkaido, Chubu and Kyushu need the owner's consent letter (Kyushu also 2 battery papers). In Tohoku the owner's side also applies by post. In Hokuriku the retailer applies by post, in Tokyo the buying company applies online, and in Chugoku an electrical contractor can file for you. For Kansai, Shikoku and Okinawa, ask that company's desk." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="clv-f44_6-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="clv-f44_6-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="clv-f44_6-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="clv-f44_6-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="clv-f44_6-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="clv-f44_6-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="clv-f44_6-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="clv-f44_6-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="clv-f44_6-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="clv-f44_6-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="clv-f44_6-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="clv-f44_6-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="clv-f44_6-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="clv-f44_6-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="clv-f44_6-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="clv-f44_6-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="clv-f44_6-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="clv-f44_6-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="clv-f44_6-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="836" y="14" width="150" height="118" rx="10" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.6"/><text x="846" y="37.7" font-size="16.5" fill="#0B1530" text-anchor="start" font-weight="800">Hokkaido</text><text x="846" y="59.3" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="846" dy="0">Copy of consent</tspan><tspan x="846" dy="17.6">(can sometimes</tspan><tspan x="846" dy="17.6">be skipped)</tspan></text><g transform="translate(964 126) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#clv-f44_6-1w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><circle cx="10" cy="-16" r="9" fill="none" stroke="#1F2A48" stroke-width="2"/><circle cx="10" cy="-16" r="4.2" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.2"/></g></g><rect x="836" y="144" width="150" height="118" rx="10" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.6"/><text x="846" y="167.7" font-size="16.5" fill="#0B1530" text-anchor="start" font-weight="800">Tohoku</text><text x="846" y="189.3" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="846" dy="0">Owner's side</tspan><tspan x="846" dy="17.6">applies by post</tspan></text><rect x="674" y="144" width="150" height="118" rx="10" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.6"/><text x="684" y="167.7" font-size="16.5" fill="#0B1530" text-anchor="start" font-weight="800">Hokuriku</text><text x="684" y="189.3" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="684" dy="0">Retailer</tspan><tspan x="684" dy="17.6">applies by post</tspan></text><rect x="836" y="274" width="150" height="118" rx="10" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.6"/><text x="846" y="297.7" font-size="16.5" fill="#0B1530" text-anchor="start" font-weight="800">Tokyo</text><text x="846" y="319.3" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="846" dy="0">Buying company</tspan><tspan x="846" dy="17.6">applies online</tspan></text><rect x="674" y="274" width="150" height="118" rx="10" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.6"/><text x="684" y="297.7" font-size="16.5" fill="#0B1530" text-anchor="start" font-weight="800">Chubu</text><text x="684" y="319.3" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="684" dy="0">Consent letter</tspan><tspan x="684" dy="17.6">(a waiver can</tspan><tspan x="684" dy="17.6">replace it)</tspan></text><g transform="translate(802 386) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#clv-f44_6-1w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><circle cx="10" cy="-16" r="9" fill="none" stroke="#1F2A48" stroke-width="2"/><circle cx="10" cy="-16" r="4.2" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.2"/></g></g><rect x="512" y="274" width="150" height="118" rx="10" fill="#F1F2F5" stroke="#B4BBC6" stroke-width="1.6" stroke-dasharray="6 4"/><text x="522" y="297.7" font-size="16.5" fill="#0B1530" text-anchor="start" font-weight="800">Kansai</text><text x="522" y="319.3" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">Ask the desk</text><rect x="350" y="274" width="150" height="118" rx="10" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.6"/><text x="360" y="297.7" font-size="16.5" fill="#0B1530" text-anchor="start" font-weight="800">Chugoku</text><text x="360" y="319.3" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="360" dy="0">Electrical</tspan><tspan x="360" dy="17.6">contractor</tspan><tspan x="360" dy="17.6">can file for you</tspan></text><rect x="431" y="410.5" width="150" height="118" rx="10" fill="#F1F2F5" stroke="#B4BBC6" stroke-width="1.6" stroke-dasharray="6 4"/><text x="441" y="434.2" font-size="16.5" fill="#0B1530" text-anchor="start" font-weight="800">Shikoku</text><text x="441" y="455.8" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">Ask the desk</text><rect x="212.3" y="371.5" width="150" height="118" rx="10" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.6"/><text x="222.3" y="395.2" font-size="16.5" fill="#0B1530" text-anchor="start" font-weight="800">Kyushu</text><text x="222.3" y="416.8" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="222.3" dy="0">Consent letter +</tspan><tspan x="222.3" dy="17.6">2 battery papers</tspan></text><g transform="translate(340.3 483.5) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#clv-f44_6-1w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><circle cx="10" cy="-16" r="9" fill="none" stroke="#1F2A48" stroke-width="2"/><circle cx="10" cy="-16" r="4.2" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.2"/></g></g><rect x="34.1" y="475.5" width="150" height="118" rx="10" fill="#F1F2F5" stroke="#B4BBC6" stroke-width="1.6" stroke-dasharray="6 4"/><text x="44.1" y="499.2" font-size="16.5" fill="#0B1530" text-anchor="start" font-weight="800">Okinawa</text><text x="44.1" y="520.8" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">Ask the desk</text><rect x="26" y="22" width="22" height="18" rx="4" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.4"/><text x="56" y="36" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="700">Owner's letter of consent attached</text><rect x="26" y="52" width="22" height="18" rx="4" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.4"/><text x="56" y="66" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="700">Owner's side also applies</text><rect x="26" y="82" width="22" height="18" rx="4" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.4"/><text x="56" y="96" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="700">Other differences</text><rect x="26" y="112" width="22" height="18" rx="4" fill="#F1F2F5" stroke="#B4BBC6" stroke-width="1.4" stroke-dasharray="5 3"/><text x="56" y="126" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="700">Ask that company's desk</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 718" role="img" aria-label="Tiles for the 10 areas laid out like a map. Hokkaido, Chubu and Kyushu need the owner's consent letter (Kyushu also 2 battery papers). In Tohoku the owner's side also applies by post. In Hokuriku the retailer applies by post, in Tokyo the buying company applies online, and in Chugoku an electrical contractor can file for you. For Kansai, Shikoku and Okinawa, ask that company's desk." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="clv-f44_6-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="clv-f44_6-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="clv-f44_6-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="clv-f44_6-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="clv-f44_6-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="clv-f44_6-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="clv-f44_6-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="clv-f44_6-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="clv-f44_6-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="clv-f44_6-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="clv-f44_6-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="clv-f44_6-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="clv-f44_6-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="clv-f44_6-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="clv-f44_6-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="clv-f44_6-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="clv-f44_6-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="clv-f44_6-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="clv-f44_6-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="8" y="6" width="20" height="16" rx="4" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.3"/><text x="36" y="19" font-size="13" fill="#0B1530" text-anchor="start" font-weight="700">Consent letter attached</text><rect x="8" y="30" width="20" height="16" rx="4" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.3"/><text x="36" y="43" font-size="13" fill="#0B1530" text-anchor="start" font-weight="700">Owner's side also applies</text><rect x="8" y="54" width="20" height="16" rx="4" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.3"/><text x="36" y="67" font-size="13" fill="#0B1530" text-anchor="start" font-weight="700">Other differences</text><rect x="8" y="78" width="20" height="16" rx="4" fill="#F1F2F5" stroke="#B4BBC6" stroke-width="1.3" stroke-dasharray="5 3"/><text x="36" y="91" font-size="13" fill="#0B1530" text-anchor="start" font-weight="700">Ask the desk</text><g transform="translate(0 106) scale(1.000)"><rect x="8" y="8" width="168" height="112" rx="10" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.6"/><text x="18" y="30.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Hokkaido</text><text x="18" y="50.9" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="18" dy="0">Copy of consent</tspan><tspan x="18" dy="16.9">(can sometimes</tspan><tspan x="18" dy="16.9">be skipped)</tspan></text><g transform="translate(154 114) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#clv-f44_6-1n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><circle cx="10" cy="-16" r="9" fill="none" stroke="#1F2A48" stroke-width="2"/><circle cx="10" cy="-16" r="4.2" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.2"/></g></g><rect x="184" y="8" width="168" height="112" rx="10" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.6"/><text x="194" y="30.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Tohoku</text><text x="194" y="50.9" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="194" dy="0">Owner's side</tspan><tspan x="194" dy="16.9">applies by post</tspan></text><rect x="8" y="128" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.6"/><text x="18" y="150.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Hokuriku</text><text x="18" y="170.8" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="18" dy="0">Retailer</tspan><tspan x="18" dy="16.9">applies by post</tspan></text><rect x="184" y="128" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.6"/><text x="194" y="150.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Tokyo</text><text x="194" y="170.8" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="194" dy="0">Buying company</tspan><tspan x="194" dy="16.9">applies online</tspan></text><rect x="8" y="248" width="168" height="112" rx="10" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.6"/><text x="18" y="270.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Chubu</text><text x="18" y="290.9" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="18" dy="0">Consent letter</tspan><tspan x="18" dy="16.9">(a waiver can</tspan><tspan x="18" dy="16.9">replace it)</tspan></text><g transform="translate(154 354) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#clv-f44_6-1n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><circle cx="10" cy="-16" r="9" fill="none" stroke="#1F2A48" stroke-width="2"/><circle cx="10" cy="-16" r="4.2" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.2"/></g></g><rect x="184" y="248" width="168" height="112" rx="10" fill="#F1F2F5" stroke="#B4BBC6" stroke-width="1.6" stroke-dasharray="6 4"/><text x="194" y="270.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Kansai</text><text x="194" y="290.9" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">Ask the desk</text><rect x="8" y="368" width="168" height="112" rx="10" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.6"/><text x="18" y="390.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Chugoku</text><text x="18" y="410.9" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="18" dy="0">Electrical</tspan><tspan x="18" dy="16.9">contractor</tspan><tspan x="18" dy="16.9">can file for you</tspan></text><rect x="184" y="368" width="168" height="112" rx="10" fill="#F1F2F5" stroke="#B4BBC6" stroke-width="1.6" stroke-dasharray="6 4"/><text x="194" y="390.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Shikoku</text><text x="194" y="410.9" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">Ask the desk</text><rect x="8" y="488" width="168" height="112" rx="10" fill="#FBF3D6" stroke="#9A7A12" stroke-width="1.6"/><text x="18" y="510.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Kyushu</text><text x="18" y="530.9" font-size="13" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="18" dy="0">Consent letter +</tspan><tspan x="18" dy="16.9">2 battery papers</tspan></text><g transform="translate(154 594) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#clv-f44_6-1n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><circle cx="10" cy="-16" r="9" fill="none" stroke="#1F2A48" stroke-width="2"/><circle cx="10" cy="-16" r="4.2" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.2"/></g></g><rect x="184" y="488" width="168" height="112" rx="10" fill="#F1F2F5" stroke="#B4BBC6" stroke-width="1.6" stroke-dasharray="6 4"/><text x="194" y="510.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Okinawa</text><text x="194" y="530.9" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">Ask the desk</text></g></svg></div><p class="c57figline">Checked on the guidance pages of 7 companies. For Kansai, Shikoku and Okinawa, ask that company's desk.</p></figure>
+<!-- c57-top:end -->
+</div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">Applications for low-voltage plants share the same frame across Japan. The company that takes the electricity applies, and the contract for the charging electricity goes in at the same time (<a class="c57x" target="_top" href="/en/column-low-voltage-apply">44-3</a>). But the papers the owner signs, and where they go, differ from one grid operator to another.</p>
+<p class="c57lead">On this page, we read the current guidance pages of 7 companies and set out what extra lands on the owner's desk.</p>
+<h2 id="s1">1. Hokkaido, Chubu and Kyushu attach the owner's letter of consent</h2>
+<p>The application is made by the company that takes the electricity (the generation contract holder). Three companies ask for the owner's (the generator's) letter of consent (承諾書) to be attached to it. In it, the owner promises to follow the rules for using the lines.</p>
+<p>Hokkaido Electric Power Network asks for a copy of the letter at the time of application. It may be left out if the contract with the company taking the electricity already makes the promise clear. Hokkaido Electric Power Network decides whether it can be left out.</p>
+<p>Chubu Electric Power Grid publishes letter templates for companies and for individuals. Submit a "consent to omit the letter" form, and the letter itself can be left out. For new low-voltage equipment, you also attach a connection contract application and the connection data sheet.</p>
+<p>Kyushu Electric Power Transmission and Distribution, on its page about the application flow, asks for letters of consent from both the generator and the consumer. The consumer is the side that uses electricity. A battery plant owner is the generator when sending power out, and also the consumer when charging.</p>
+<p>When the company taking the electricity asks, the owner signs in the company's name. Before signing, read what the sales contract with that company says.</p>
+<h2 id="s2">2. In Tohoku, the owner's side also applies</h2>
+<p>At Tohoku Electric Power Network, low-voltage applications come in 2 strands.</p>
+<p>The first is the "grid connection application" (系統連系申込). The owner (the generator), or someone acting for them (an application agent), sends the form by post. After its technical check, Tohoku Electric Power Network sends back a "grid connection approval" (系統連系承諾書) and a notice titled "On the start of grid connection" (系統連系開始について).</p>
+<p>The second is the application for generation output adjustment supply. The owner agrees the connection date with the company taking the electricity. The owner then hands "On the start of grid connection" to that company. The company sends it, together with its own application form, as PDFs by email.</p>
+<figure class="c57fig c57big c57-fig clv-f44_6-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">Figure 2</span>　In Tohoku, the owner's side and the buying company apply in 2 strands</figcaption><style>figure.clv-f44_6-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.clv-f44_6-2 svg.c57-svg{display:block;width:100%;height:auto}figure.clv-f44_6-2 .c57n{display:none}@media(max-width:900px){figure.clv-f44_6-2 .c57w{display:none}figure.clv-f44_6-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.clv-f44_6-2 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 380" role="img" aria-label="Tohoku's low-voltage application flow. 1 The owner (or an agent) posts the grid connection application to Tohoku Electric Power Network. 2 Tohoku Electric Power Network sends the owner the connection consent and &quot;Start of grid connection&quot;. 3 The owner, matching the connection date, hands &quot;Start of grid connection&quot; to the buying company. 4 The buying company emails the balancing-supply application and its PDF." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="clv-f44_6-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="clv-f44_6-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="clv-f44_6-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="clv-f44_6-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="clv-f44_6-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="clv-f44_6-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="clv-f44_6-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="clv-f44_6-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="clv-f44_6-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="clv-f44_6-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="clv-f44_6-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="clv-f44_6-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="clv-f44_6-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="clv-f44_6-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="clv-f44_6-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="clv-f44_6-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="clv-f44_6-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="clv-f44_6-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="clv-f44_6-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><g transform="translate(150 330) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><g transform="translate(26 0) scale(0.900)"><ellipse cx="0" cy="-14" rx="133" ry="30" fill="#DCEBD3"/><ellipse cx="0" cy="-16" rx="115" ry="22" fill="#ECE7DC"/><g transform="translate(0 -34) scale(1.000)"><rect x="-103" y="-26" width="172" height="26" rx="0" fill="url(#clv-f44_6-2w-mesh)" opacity="0.75"/><line x1="-103" y1="-26" x2="69" y2="-26" stroke="#7E8796" stroke-width="1.6" stroke-linecap="round"/><line x1="-103" y1="-1" x2="69" y2="-1" stroke="#9AA4B3" stroke-width="1" stroke-linecap="round"/><rect x="-104.3" y="-29" width="2.6" height="29" rx="1" fill="#6E7785"/><rect x="-61.3" y="-29" width="2.6" height="29" rx="1" fill="#6E7785"/><rect x="-18.3" y="-29" width="2.6" height="29" rx="1" fill="#6E7785"/><rect x="24.7" y="-29" width="2.6" height="29" rx="1" fill="#6E7785"/><rect x="67.7" y="-29" width="2.6" height="29" rx="1" fill="#6E7785"/></g><path d="M-67,-10 L35,-10" fill="none" stroke="#3A4560" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(-67 -12) scale(1.000)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="6" cy="1.5" rx="33" ry="4.5" fill="#1F2A48" opacity=".10"/><polygon points="24,-4 33.9,-11.2 33.9,-7.2 24,0" fill="#BFB9AE" stroke="#A39D92" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-24,-4 -14.1,-11.2 33.9,-11.2 24,-4" fill="#E1DDD6" stroke="#A39D92" stroke-width="0.8" stroke-linejoin="round"/><rect x="-24" y="-4" width="48" height="4" rx="0" fill="#D6D1C8" stroke="#A39D92" stroke-width="0.8"/><polygon points="22,-66 30.8,-72.4 30.8,-10.4 22,-4" fill="#D9DEE5" stroke="#7D8797" stroke-width="0.9" stroke-linejoin="round"/><polygon points="-22,-66 -13.2,-72.4 30.8,-72.4 22,-66" fill="#E6E9EE" stroke="#7D8797" stroke-width="0.9" stroke-linejoin="round"/><rect x="-22" y="-66" width="44" height="62" rx="0" fill="#F7F8FA" stroke="#7D8797" stroke-width="0.9"/><rect x="-22" y="-59" width="44" height="7" rx="0" fill="#4D7C0F"/><line x1="0" y1="-49" x2="0" y2="-7" stroke="#B5BDC9" stroke-width="0.8" stroke-linecap="round"/><rect x="-18" y="-36" width="15" height="2.3" rx="1" fill="#A3ACB9"/><rect x="-18" y="-30.8" width="15" height="2.3" rx="1" fill="#A3ACB9"/><rect x="-18" y="-25.6" width="15" height="2.3" rx="1" fill="#A3ACB9"/><rect x="-18" y="-20.4" width="15" height="2.3" rx="1" fill="#A3ACB9"/><rect x="3" y="-36" width="15" height="2.3" rx="1" fill="#A3ACB9"/><rect x="3" y="-30.8" width="15" height="2.3" rx="1" fill="#A3ACB9"/><rect x="3" y="-25.6" width="15" height="2.3" rx="1" fill="#A3ACB9"/><rect x="3" y="-20.4" width="15" height="2.3" rx="1" fill="#A3ACB9"/><circle cx="-15" cy="-45" r="1.9" fill="#0F7A52"/><rect x="-4.4" y="-44" width="1.7" height="7" rx="0" fill="#4E596B"/><rect x="2.7" y="-44" width="1.7" height="7" rx="0" fill="#4E596B"/></g></g><g transform="translate(-9 -12) scale(0.550)"><ellipse cx="9" cy="1.5" rx="42" ry="4.5" fill="#1F2A48" opacity=".10"/><polygon points="35,-6 46,-14 46,-8 35,0" fill="#BFB9AE" stroke="#A39D92" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-35,-6 -24,-14 46,-14 35,-6" fill="#E1DDD6" stroke="#A39D92" stroke-width="0.8" stroke-linejoin="round"/><rect x="-35" y="-6" width="70" height="6" rx="0" fill="#D6D1C8" stroke="#A39D92" stroke-width="0.8"/><polygon points="31,-66 40.9,-73.2 40.9,-13.2 31,-6" fill="#D9DEE5" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-31,-66 -21.1,-73.2 40.9,-73.2 31,-66" fill="#CBD1D9" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><rect x="-31" y="-66" width="62" height="60" rx="0" fill="url(#clv-f44_6-2w-pf)" stroke="#8E98A8" stroke-width="0.8"/><polygon points="32.5,-69.2 43,-76.8 43,-73.6 32.5,-66" fill="#CDD3DB" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-32.5,-69.2 -22,-76.8 43,-76.8 32.5,-69.2" fill="#D5DAE2" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><rect x="-32.5" y="-69.2" width="65" height="3.2" rx="0" fill="#E3E7EC" stroke="#8E98A8" stroke-width="0.8"/><line x1="0" y1="-64" x2="0" y2="-9" stroke="#B5BDC9" stroke-width="0.8" stroke-linecap="round"/><rect x="-26" y="-61" width="13" height="8" rx="1" fill="#1F2A48"/><path d="M-24.5,-55.5 L-21,-58 L-18,-56 L-14.5,-59" fill="none" stroke="#7FD3A8" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-8" cy="-57" r="1.8" fill="#0F7A52"/><rect x="-26" y="-49" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="-26" y="-44.1" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="-26" y="-39.2" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="-26" y="-34.3" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="-26" y="-29.4" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="-26" y="-24.5" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="-26" y="-19.6" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="-26" y="-14.7" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="4" y="-49" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="4" y="-44.1" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="4" y="-39.2" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="4" y="-34.3" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="4" y="-29.4" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="4" y="-24.5" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="4" y="-19.6" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="4" y="-14.7" width="22" height="2.4" rx="1.1" fill="#8E98A8"/><rect x="-4.2" y="-36" width="2" height="9" rx="0.8" fill="#4E596B"/><rect x="2.2" y="-36" width="2" height="9" rx="0.8" fill="#4E596B"/></g><g transform="translate(35 -10) scale(1.000)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="0" cy="1" rx="9" ry="2.4" fill="#1F2A48" opacity=".10"/><rect x="-2" y="-48" width="4" height="48" rx="0" fill="#8E98A8"/><rect x="-12" y="-64" width="24" height="28" rx="3" fill="#F4F6F8" stroke="#7D8797" stroke-width="1"/><circle cx="0" cy="-54" r="7.5" fill="#EAF3FB" stroke="#4E596B" stroke-width="1"/><line x1="0" y1="-54" x2="4.5" y2="-57.5" stroke="#4E596B" stroke-width="1.3" stroke-linecap="round"/><rect x="-7" y="-43" width="14" height="3" rx="1" fill="#4E596B"/></g></g><g transform="translate(109 -18) scale(0.820)"><ellipse cx="4" cy="1.5" rx="15" ry="4.5" fill="#1F2A48" opacity=".10"/><polygon points="-3.6,-120 3.6,-120 5.6,0 -5.6,0" fill="url(#clv-f44_6-2w-pole)" stroke="#8A94A6" stroke-width="0.6" stroke-linejoin="round"/><rect x="-4.2" y="-123" width="8.4" height="3.2" rx="1" fill="#8A94A6"/><rect x="-24" y="-108" width="48" height="4.2" rx="1" fill="#7E8796" stroke="#5E6775" stroke-width="0.4"/><rect x="-21.2" y="-115.5" width="4.4" height="7.5" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><rect x="-22.2" y="-117.5" width="6.4" height="2.6" rx="1" fill="#C9CED6" stroke="#7D8797" stroke-width="0.4"/><rect x="-2.2" y="-115.5" width="4.4" height="7.5" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><rect x="-3.2" y="-117.5" width="6.4" height="2.6" rx="1" fill="#C9CED6" stroke="#7D8797" stroke-width="0.4"/><rect x="16.8" y="-115.5" width="4.4" height="7.5" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><rect x="15.8" y="-117.5" width="6.4" height="2.6" rx="1" fill="#C9CED6" stroke="#7D8797" stroke-width="0.4"/></g><path d="M94,-108.2 Q66.5,-85.1 39,-74" fill="none" stroke="#5B6472" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M94,-108.2 Q126.5,-109.7 159,-119.2" fill="none" stroke="#5B6472" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M109,-108.2 Q134,-108.2 159,-116.2" fill="none" stroke="#5B6472" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M124,-108.2 Q141.5,-106.7 159,-113.2" fill="none" stroke="#5B6472" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(0 6) scale(1.000)"><rect x="-115" y="-18" width="210" height="18" rx="0" fill="url(#clv-f44_6-2w-mesh)" opacity="0.5"/><line x1="-115" y1="-18" x2="95" y2="-18" stroke="#7E8796" stroke-width="1.6" stroke-linecap="round"/><line x1="-115" y1="-1" x2="95" y2="-1" stroke="#9AA4B3" stroke-width="1" stroke-linecap="round"/><rect x="-116.3" y="-21" width="2.6" height="21" rx="1" fill="#6E7785"/><rect x="-74.3" y="-21" width="2.6" height="21" rx="1" fill="#6E7785"/><rect x="-32.3" y="-21" width="2.6" height="21" rx="1" fill="#6E7785"/><rect x="9.7" y="-21" width="2.6" height="21" rx="1" fill="#6E7785"/><rect x="51.7" y="-21" width="2.6" height="21" rx="1" fill="#6E7785"/><rect x="93.7" y="-21" width="2.6" height="21" rx="1" fill="#6E7785"/></g></g><g transform="translate(-122 -4) scale(1.000)"><g transform="translate(0 0) scale(1.050)"><ellipse cx="0" cy="1.5" rx="16" ry="3.5" fill="#1F2A48" opacity=".10"/><rect x="-9" y="-26" width="7" height="26" rx="3" fill="#4E596B"/><rect x="2" y="-26" width="7" height="26" rx="3" fill="#4E596B"/><path d="M-15,-24 Q-16,-50 0,-52 Q16,-50 15,-24 Z" fill="#6B8E3A" stroke="#6B8E3A" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-52" width="8" height="8" rx="2" fill="#E9C9A8"/><circle cx="0" cy="-60" r="10.5" fill="#F1D3B3" stroke="#C9A27C" stroke-width="0.6"/><path d="M-10.5,-62 Q-9,-73 0,-72 Q10,-73 10.5,-62 Q6,-67 0,-66 Q-6,-67 -10.5,-62 Z" fill="#3A3330" stroke="#3A3330" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></g><g transform="translate(520 330) scale(1.000)"><g transform="translate(0 0) scale(0.850)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="12" cy="1.5" rx="59" ry="4.5" fill="#1F2A48" opacity=".10"/><polygon points="46,-116 60.3,-126.4 60.3,-10.4 46,0" fill="url(#clv-f44_6-2w-bs)" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><polygon points="-46,-116 -31.7,-126.4 60.3,-126.4 46,-116" fill="#EDE9DF" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><rect x="-46" y="-116" width="92" height="116" rx="0" fill="url(#clv-f44_6-2w-bf)" stroke="#8E8A7E" stroke-width="0.9"/><polygon points="48,-121 63.4,-132.2 63.4,-127.2 48,-116" fill="#C2BBAA" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-48,-121 -32.6,-132.2 63.4,-132.2 48,-121" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><rect x="-48" y="-121" width="96" height="5" rx="0" fill="#D9D3C5" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-38" y="-102" width="20.3" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-12.7" y="-102" width="20.3" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="12.7" y="-102" width="20.3" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-38" y="-78" width="20.3" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-12.7" y="-78" width="20.3" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="12.7" y="-78" width="20.3" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-38" y="-54" width="20.3" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-12.7" y="-54" width="20.3" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="12.7" y="-54" width="20.3" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-11" y="-22" width="22" height="22" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#6E7785" stroke-width="0.8"/><line x1="0" y1="-22" x2="0" y2="0" stroke="#6E7785" stroke-width="0.8" stroke-linecap="round"/><rect x="-15" y="-26" width="30" height="4" rx="1" fill="#8A94A6"/><rect x="-38" y="-30" width="20.3" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="17.7" y="-30" width="20.3" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><polygon points="50,-104.9 57.3,-110.2 57.3,-97.2 50,-91.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><polygon points="50,-80.9 57.3,-86.2 57.3,-73.2 50,-67.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><polygon points="50,-56.9 57.3,-62.2 57.3,-49.2 50,-43.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/></g><circle cx="0" cy="-132" r="13" fill="#FFFFFF" stroke="#1F2A48" stroke-width="2"/><polygon points="2,-143 -6,-130 -1,-130 -4,-121 6,-135 1,-135 4,-143" fill="#C9A227" stroke="#9A7A12" stroke-width="0.6" stroke-linejoin="round"/></g></g><g transform="translate(850 330) scale(1.000)"><g transform="translate(0 0) scale(0.900)"><g transform="translate(58 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="33.5" ry="3.5" fill="#1F2A48" opacity=".10"/><line x1="-25.5" y1="0" x2="25.5" y2="0" stroke="#5B6472" stroke-width="1" stroke-linecap="round"/><line x1="-25.5" y1="0" x2="22.6" y2="-21.4" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="25.5" y1="0" x2="-22.6" y2="-21.4" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="-22.6" y1="-21.4" x2="22.6" y2="-21.4" stroke="#5B6472" stroke-width="1" stroke-linecap="round"/><line x1="-22.6" y1="-21.4" x2="19.7" y2="-42.9" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="22.6" y1="-21.4" x2="-19.7" y2="-42.9" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="-19.7" y1="-42.9" x2="19.7" y2="-42.9" stroke="#5B6472" stroke-width="1" stroke-linecap="round"/><line x1="-19.7" y1="-42.9" x2="16.8" y2="-64.3" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="19.7" y1="-42.9" x2="-16.8" y2="-64.3" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="-16.8" y1="-64.3" x2="16.8" y2="-64.3" stroke="#5B6472" stroke-width="1" stroke-linecap="round"/><line x1="-16.8" y1="-64.3" x2="13.9" y2="-85.7" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="16.8" y1="-64.3" x2="-13.9" y2="-85.7" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="-13.9" y1="-85.7" x2="13.9" y2="-85.7" stroke="#5B6472" stroke-width="1" stroke-linecap="round"/><line x1="-13.9" y1="-85.7" x2="11" y2="-107.1" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="13.9" y1="-85.7" x2="-11" y2="-107.1" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="-11" y1="-107.1" x2="11" y2="-107.1" stroke="#5B6472" stroke-width="1" stroke-linecap="round"/><line x1="-11" y1="-107.1" x2="8.1" y2="-128.6" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="11" y1="-107.1" x2="-8.1" y2="-128.6" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="-8.1" y1="-128.6" x2="8.1" y2="-128.6" stroke="#5B6472" stroke-width="1" stroke-linecap="round"/><line x1="-8.1" y1="-128.6" x2="5.2" y2="-150" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="8.1" y1="-128.6" x2="-5.2" y2="-150" stroke="#5B6472" stroke-width="0.8" stroke-linecap="round"/><line x1="-5.2" y1="-150" x2="5.2" y2="-150" stroke="#5B6472" stroke-width="1" stroke-linecap="round"/><path d="M-25.5,0 L-5.3,-150 M25.5,0 L5.3,-150" fill="none" stroke="#5B6472" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-39,-135 39,-135 15.6,-141 -15.6,-141" fill="none" stroke="#5B6472" stroke-width="1.4" stroke-linejoin="round"/><line x1="-39" y1="-135" x2="-39" y2="-126" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-41.2" y="-132" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="39" y1="-135" x2="39" y2="-126" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="36.8" y="-132" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-48,-114 48,-114 19.2,-120 -19.2,-120" fill="none" stroke="#5B6472" stroke-width="1.4" stroke-linejoin="round"/><line x1="-48" y1="-114" x2="-48" y2="-105" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-50.2" y="-111" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="48" y1="-114" x2="48" y2="-105" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="45.8" y="-111" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-39,-93 39,-93 15.6,-99 -15.6,-99" fill="none" stroke="#5B6472" stroke-width="1.4" stroke-linejoin="round"/><line x1="-39" y1="-93" x2="-39" y2="-84" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-41.2" y="-90" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="39" y1="-93" x2="39" y2="-84" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="36.8" y="-90" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-6.3,-150 6.3,-150 0,-162" fill="#5B6472"/></g><g transform="translate(-40 2) scale(1.000)"><ellipse cx="12" cy="1.5" rx="61" ry="4.5" fill="#1F2A48" opacity=".10"/><polygon points="48,-116 62.3,-126.4 62.3,-10.4 48,0" fill="url(#clv-f44_6-2w-bs)" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><polygon points="-48,-116 -33.7,-126.4 62.3,-126.4 48,-116" fill="#EDE9DF" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><rect x="-48" y="-116" width="96" height="116" rx="0" fill="url(#clv-f44_6-2w-bf)" stroke="#8E8A7E" stroke-width="0.9"/><polygon points="50,-121 65.4,-132.2 65.4,-127.2 50,-116" fill="#C2BBAA" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-50,-121 -34.6,-132.2 65.4,-132.2 50,-121" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><rect x="-50" y="-121" width="100" height="5" rx="0" fill="#D9D3C5" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-40" y="-102" width="21.7" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-13.3" y="-102" width="21.7" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="13.3" y="-102" width="21.7" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-40" y="-78" width="21.7" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-13.3" y="-78" width="21.7" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="13.3" y="-78" width="21.7" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-40" y="-54" width="21.7" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-13.3" y="-54" width="21.7" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="13.3" y="-54" width="21.7" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-11" y="-22" width="22" height="22" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#6E7785" stroke-width="0.8"/><line x1="0" y1="-22" x2="0" y2="0" stroke="#6E7785" stroke-width="0.8" stroke-linecap="round"/><rect x="-15" y="-26" width="30" height="4" rx="1" fill="#8A94A6"/><rect x="-40" y="-30" width="21.7" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="18.3" y="-30" width="21.7" height="13" rx="1" fill="url(#clv-f44_6-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><polygon points="52,-104.9 59.3,-110.2 59.3,-97.2 52,-91.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><polygon points="52,-80.9 59.3,-86.2 59.3,-73.2 52,-67.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><polygon points="52,-56.9 59.3,-62.2 59.3,-49.2 52,-43.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/></g><path d="M97,-125 Q102.5,-124 108,-131" fill="none" stroke="#5B6472" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M106,-104 Q107,-103 108,-110" fill="none" stroke="#5B6472" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M97,-83 Q102.5,-82 108,-89" fill="none" stroke="#5B6472" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/></g></g><rect x="112.2" y="341.2" width="75.6" height="29.5" rx="12" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.4"/><text x="150" y="360.9" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="800">Owner</text><rect x="438.4" y="341.2" width="163.3" height="29.5" rx="12" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.4"/><text x="520" y="360.9" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="800">Buying company</text><rect x="701.5" y="341.2" width="296.9" height="29.5" rx="12" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.4"/><text x="850" y="360.9" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="800">Tohoku Electric Power Network</text><path d="M190,170 C350,40 650,40 810,150" fill="none" stroke="#1F2A48" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><line x1="798" y1="138" x2="801.5" y2="141.5" stroke="#1F2A48" stroke-width="3" stroke-linecap="round"/><polygon points="810,150 796.8,146.2 806.2,136.8" fill="#1F2A48"/><rect x="331.5" y="46.6" width="337.1" height="30.9" rx="8" fill="#FFFFFF" stroke="#1F2A48" stroke-width="1.4"/><text x="500" y="66.8" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="700">Posts the grid connection application</text><circle cx="327.5" cy="62" r="13" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="327.5" y="67.4" font-size="14.9" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><path d="M780,186 C610,100 390,100 220,196" fill="none" stroke="#4D7C0F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><line x1="232" y1="188" x2="230" y2="189.3" stroke="#4D7C0F" stroke-width="3" stroke-linecap="round"/><polygon points="220,196 226.3,183.9 233.6,194.8" fill="#4D7C0F"/><rect x="274.4" y="112.6" width="451.1" height="30.9" rx="8" fill="#FFFFFF" stroke="#4D7C0F" stroke-width="1.4"/><text x="500" y="132.8" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="700">Connection consent and &quot;Start of grid connection&quot;</text><circle cx="270.4" cy="128" r="13" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="270.4" y="133.4" font-size="14.9" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><line x1="260" y1="290" x2="449" y2="290" stroke="#9A7A12" stroke-width="3" stroke-linecap="round"/><polygon points="460,290 449,296.1 449,283.9" fill="#9A7A12"/><rect x="196.6" y="244.9" width="326.8" height="30.2" rx="8" fill="#FFFFFF" stroke="#9A7A12" stroke-width="1.4"/><text x="360" y="264.6" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">Hands over &quot;Start of grid connection&quot;</text><circle cx="256" cy="290" r="13" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="256" y="295.4" font-size="14.9" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><line x1="580" y1="290" x2="749" y2="290" stroke="#9A7A12" stroke-width="3" stroke-linecap="round"/><polygon points="760,290 749,296.1 749,283.9" fill="#9A7A12"/><rect x="552.9" y="244.9" width="234.3" height="30.2" rx="8" fill="#FFFFFF" stroke="#9A7A12" stroke-width="1.4"/><text x="670" y="264.6" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="700">Emails the form and a PDF</text><circle cx="576" cy="290" r="13" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="576" y="295.4" font-size="14.9" fill="#FFFFFF" text-anchor="middle" font-weight="800">4</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 349" role="img" aria-label="Tohoku's low-voltage application flow. 1 The owner (or an agent) posts the grid connection application to Tohoku Electric Power Network. 2 Tohoku Electric Power Network sends the owner the connection consent and &quot;Start of grid connection&quot;. 3 The owner, matching the connection date, hands &quot;Start of grid connection&quot; to the buying company. 4 The buying company emails the balancing-supply application and its PDF." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="clv-f44_6-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="clv-f44_6-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="clv-f44_6-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="clv-f44_6-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="clv-f44_6-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="clv-f44_6-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="clv-f44_6-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="clv-f44_6-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="clv-f44_6-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="clv-f44_6-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="clv-f44_6-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="clv-f44_6-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="clv-f44_6-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="clv-f44_6-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="clv-f44_6-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="clv-f44_6-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="clv-f44_6-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="clv-f44_6-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="clv-f44_6-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="8" y="6" width="344" height="80" rx="10" fill="#FFFFFF" stroke="#1F2A48" stroke-width="1.6"/><circle cx="30" cy="46" r="13" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="30" y="51.4" font-size="14.9" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><text x="54" y="30.4" font-size="13" fill="#1F2A48" text-anchor="start" font-weight="800">Owner → Tohoku EPNW</text><text x="54" y="51.7" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="54" dy="0">Posts the grid connection</tspan><tspan x="54" dy="17.6">application</tspan></text><rect x="8" y="96" width="344" height="80" rx="10" fill="#FFFFFF" stroke="#4D7C0F" stroke-width="1.6"/><circle cx="30" cy="136" r="13" fill="#4D7C0F" stroke="#FFFFFF" stroke-width="2"/><text x="30" y="141.4" font-size="14.9" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><text x="54" y="120.3" font-size="13" fill="#4D7C0F" text-anchor="start" font-weight="800">Tohoku EPNW → Owner</text><text x="54" y="141.7" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="54" dy="0">Connection consent and</tspan><tspan x="54" dy="17.6">&quot;Start of grid connection&quot;</tspan></text><rect x="8" y="186" width="344" height="80" rx="10" fill="#FFFFFF" stroke="#9A7A12" stroke-width="1.6"/><circle cx="30" cy="226" r="13" fill="#9A7A12" stroke="#FFFFFF" stroke-width="2"/><text x="30" y="231.4" font-size="14.9" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><text x="54" y="210.3" font-size="13" fill="#9A7A12" text-anchor="start" font-weight="800">Owner → Buying company</text><text x="54" y="231.7" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="54" dy="0">Hands over &quot;Start of</tspan><tspan x="54" dy="17.6">grid connection&quot;</tspan></text><rect x="8" y="276" width="344" height="62.5" rx="10" fill="#FFFFFF" stroke="#9A7A12" stroke-width="1.6"/><circle cx="30" cy="307.2" r="13" fill="#9A7A12" stroke="#FFFFFF" stroke-width="2"/><text x="30" y="312.6" font-size="14.9" fill="#FFFFFF" text-anchor="middle" font-weight="800">4</text><text x="54" y="300.4" font-size="13" fill="#9A7A12" text-anchor="start" font-weight="800">Buying company → Tohoku EPNW</text><text x="54" y="321.7" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">Emails the form and a PDF</text></svg></div><p class="c57figline">The owner's side uses the post. The buying company uses email.</p></figure>
+<h2 id="s3">3. Hokuriku takes applications by post; in Chugoku an electrician can file</h2>
+<p>Hokuriku Electric Power Transmission &amp; Distribution takes low-voltage non-FIT applications by post. The owner talks to the retail electricity provider that will take the electricity. The provider posts the application form to the company's office in Toyama.</p>
+<p>Chugoku Electric Power Transmission &amp; Distribution takes applications under 50 kW online. For new equipment, an electrical contractor can file the application on the owner's behalf. In that case, the contract of the company taking the electricity and the connection contract must be signed first.</p>
+<p>At TEPCO Power Grid, the company that takes the electricity applies online. On 18 December, it announced that low-voltage applications are numerous and intake is taking time.</p>
+<h2 id="s4">4. Kyushu adds papers only for batteries</h2>
+<p>Kyushu Electric Power Transmission and Distribution adds 2 papers for battery equipment connected at low voltage.</p>
+<p>The first is a consent form for applications based on the operating agreement (updated 13 July 2026). It covers batteries that send power into the lines and charge from them. The second is the specification of the inverter (PCS), setting out the power factor and how fast charging and discharging output may change. Battery equipment that does not send power into the lines is exempt. The company also asks that the rate of output change actually be set in the equipment.</p>
+<p>On lines with non-firm connection (ノンファーム型接続, connecting without a firm promise of spare capacity), a consent form for that is also needed. This form is a national rule and covers low voltage except under 10 kW. It is due to be dropped, one grid operator at a time, as each is ready.</p>
+<h2 id="check">What to check for your own company</h2>
+<ul class="c57chk"><li>In Hokkaido, Chubu or Kyushu, ask the company taking the electricity who files the letter of consent, and when.</li><li>In Tohoku, decide who on the owner's side will post the grid connection application.</li><li>In Kansai, Shikoku or Okinawa, ask that company's wheeling desk whether a letter of consent or extra battery papers are needed.</li></ul>
+<p class="c57next">Even with a valid application, if the plant is judged to exceed 50 kW together with the plot next door, low voltage will not go through. We look at this in <a class="c57x" target="_top" href="/en/column-low-voltage-split">44-4</a>.</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 44 pages"><p class="sxf-lb"><b>COLUMN 44</b>This series has 6 parts. You have just read part 4.</p><a class="sxf-next" target="_top" href="/en/column-low-voltage-split" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-k">Read next　44-4 Splitting</span><span class="sxf-t">Can low-voltage battery storage plants be built side by side?</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/en/column-low-voltage" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 44 Overview</span><span class="sxf-h">What is a low-voltage battery storage plant?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-low-voltage-safety" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxf-tx"><span class="sxf-n">44-2 Safety</span><span class="sxf-h">Does a low-voltage battery storage plant need a chief electrical engineer?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-low-voltage-apply" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">44-3 Apply</span><span class="sxf-h">Who applies for a low-voltage battery storage plant, and how?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-low-voltage-utilities" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="sxf-tx"><span class="sxf-n">44-6 Utilities<span class="sxf-here">You are here</span></span><span class="sxf-h">How do low-voltage battery applications differ between grid operators?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-low-voltage-split" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-n">44-4 Splitting</span><span class="sxf-h">Can low-voltage battery storage plants be built side by side?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-low-voltage-market" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">44-5 Market</span><span class="sxf-h">Where does a low-voltage battery storage plant earn?</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">How the numbers are handled</h2>
+<ul class="c57notes"><li>The 7 companies are Hokkaido Electric Power Network, Tohoku Electric Power Network, TEPCO Power Grid, Chubu Electric Power Grid, Hokuriku Electric Power Transmission &amp; Distribution, Chugoku Electric Power Transmission &amp; Distribution and Kyushu Electric Power Transmission and Distribution. We opened each guidance page on 20 December 2026.</li><li>Hokkaido's letter and when it may be left out: the company's "Outline of generation output adjustment supply" ("a copy of the generator's letter of consent to the generation contract holder is submitted when applying for the generation output adjustment supply contract"; "when the Company judges the letter unnecessary, … it may be omitted").</li><li>Chubu's letter, the consent-to-omit form, and the low-voltage forms ("connection (interconnection) contract application and specified contract application (low-voltage connection)" and "grid connection data for generation equipment") are on the company's "Applying for a Generation Output Adjustment Supply Contract" page.</li><li>Kyushu's letters are from its "Steps until wheeling service starts": "letters of consent from each of the generator and the consumer are also submitted" (not a sentence limited to low voltage). The 2 battery papers are listed under "for battery equipment connected to the low-voltage grid (grid-scale batteries and batteries attached to other plants), please also submit the following": "Consent form for applications based on the operating agreement" (updated 13 July 2026; "only battery equipment that sends power into our grid and also charges") and "PCS specification on power-factor setting and rate of output change when charging and discharging" ("battery equipment that does not send power into our grid is exempt"). The setting is from the same page: "battery equipment connected to the low-voltage grid … must have the rate of output change set".</li><li>Tohoku's 2 strands are from answer A2 of the company's FAQ (for low voltage: the grid connection application form by post; the generation output adjustment application as a PDF by email). The agent is from the same FAQ: "the generator (including an application agent)".</li><li>Hokuriku is from the company's FAQ No.356: "&lt;Non-FIT&gt; generators … please consult the retail electricity provider that will buy the non-FIT electricity. Retail electricity providers, please apply to us by post."</li><li>Chugoku is from the company's page on applications for new and expanded connection work: the "generation output adjustment supply contract for generation output under 50 kW" is taken through its online application system, and "an electrical contractor may also apply on behalf. In that case, the connection supply contract and the generation output adjustment supply contract must have been concluded in advance."</li><li>The non-firm connection consent form is from p.13 of the Organization for Cross-regional Coordination of Transmission Operators' "Flow of grid access for generation facilities" (September 2026 edition): "submission of a consent form is required (except low voltage under 10 kW)"; "to be abolished in turn by each general transmission and distribution operator as it is ready".</li></ul>
+<h2 id="sources">Sources</h2>
+<ul class="source-list"><li>Outline of generation output adjustment supply (発電量調整供給の概要) (Hokkaido Electric Power Network, checked 20 December 2026) <a href="https://www.hepco.co.jp/network/con_service/supply_overview/genecapacity/index.html" target="_blank" rel="noopener">https://www.hepco.co.jp/network/con_service/supply_overview/genecapacity/index.html</a></li><li>FAQ on electrical equipment (電気工作物に関するFAQ) (Tohoku Electric Power Network, checked 20 December 2026) <a href="https://nw.tohoku-epco.co.jp/consignment/request/emit/pdf/electric-faq.pdf" target="_blank" rel="noopener">https://nw.tohoku-epco.co.jp/consignment/request/emit/pdf/electric-faq.pdf</a></li><li>Guide to applying for the Generation Output Adjustment Supply Contract (non-FIT/FIP), low voltage (発電量調整供給契約（非FIT・FIP）低圧お申込みのご案内) (TEPCO Power Grid, checked 20 December 2026) <a href="https://www.tepco.co.jp/pg/consignment/workshop/procedure/renewable/retailservice/low-pressure.html" target="_blank" rel="noopener">https://www.tepco.co.jp/pg/consignment/workshop/procedure/renewable/retailservice/low-pressure.html</a></li><li>Status of intake of applications for the Generation Output Adjustment Supply Contract (low voltage) (発電量調整供給契約（低圧）のお申込み受付状況について) (TEPCO Power Grid, 18 December 2026) <a href="https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/pdf/teiatsu_uketsukejoukyou.pdf" target="_blank" rel="noopener">https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/pdf/teiatsu_uketsukejoukyou.pdf</a></li><li>Applying for a Generation Output Adjustment Supply Contract (発電量調整供給契約のお申込み) (Chubu Electric Power Grid, checked 20 December 2026) <a href="https://powergrid.chuden.co.jp/goannai/hatsuden_kouri/takuso_kyokyu/takuso_etc/etc_chousei/index.html" target="_blank" rel="noopener">https://powergrid.chuden.co.jp/goannai/hatsuden_kouri/takuso_kyokyu/takuso_etc/etc_chousei/index.html</a></li><li>Where do I apply for advance study or consultation about a low-voltage generation site? FAQ No.356 (低圧の発電場所に関する事前検討・相談はどこに申込めばよいですか？) (Hokuriku Electric Power Transmission &amp; Distribution, checked 20 December 2026) <a href="https://faq-nw.rikuden.co.jp/faq/show/356" target="_blank" rel="noopener">https://faq-nw.rikuden.co.jp/faq/show/356</a></li><li>Applications for new and expanded connection work (新増設工事のお申込み) (Chugoku Electric Power Transmission &amp; Distribution, checked 20 December 2026) <a href="https://www.energia.co.jp/nw/service/retailer/shinzousetsu/" target="_blank" rel="noopener">https://www.energia.co.jp/nw/service/retailer/shinzousetsu/</a></li><li>Steps until wheeling service starts (託送供給等開始までのフロー) (Kyushu Electric Power Transmission and Distribution, checked 20 December 2026) <a href="https://www.kyuden.co.jp/td/service/wheeling/outline/flow.html" target="_blank" rel="noopener">https://www.kyuden.co.jp/td/service/wheeling/outline/flow.html</a></li><li>Applications (各種お申し込み) (Kyushu Electric Power Transmission and Distribution, checked 20 December 2026) <a href="https://www.kyuden.co.jp/td/application/electric-power-generation-business/application.html" target="_blank" rel="noopener">https://www.kyuden.co.jp/td/application/electric-power-generation-business/application.html</a></li><li>Flow of grid access for generation facilities (発電設備等に関する系統アクセスの流れ) (Organization for Cross-regional Coordination of Transmission Operators, September 2026 edition) <a href="https://www.occto.or.jp/assets/access_nagare_20260928.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/access_nagare_20260928.pdf</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/en/knowledge" class="back-link c57back">← Back to Knowledge</a>
+<!-- scix-related-block:begin -->
+<!-- scix-guide: glossary -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0;font-size:13px;color:#555555">Terms used here: <a target="_top" href="/en/glossary" style="color:#1F2A48">glossary</a></p>
+</aside>
+<!-- scix-related-block:end -->
+<!-- scix-entry-end:begin -->
+<p class="scix-entry" data-scix-entry="end" data-placement="col-end" data-nosnippet>To see how this applies to real projects, browse the ones on sale now. <a target="_top" href="https://dealroom.scix.co.jp/en/catalog/voltage/low-voltage?src=col-low-voltage-utilities-en&amp;pos=end" data-cta="col-end" data-cta-target="market">See low-voltage projects for sale on Chikudensho Market (no sign-up) →</a></p>
+<!-- scix-entry-end:end -->
+<div class="author-box">
+  <div class="ab-label">Supervised by</div>
+  <div><span class="ab-name"><a href="/en/company" target="_top" rel="author">Shinya Nakashima, Ph.D. (Eng.)</a></span> — Representative Director, Science X Inc.</div>
+  <p style="margin:6px 0 0">Works on the development, sale and technical due diligence of grid-scale battery storage plants in Japan. This column is written and supervised on the basis of that hands-on transaction and due-diligence practice. This English edition is a translation of the Japanese original; for legal and tax matters, the Japanese primary sources govern.</p>
+</div>
+
+</div>
+<!-- scix-column-cta : one per article. Primary = seller's valuation request (form), secondary = Chikudensho Market. Land-only purchase and leasing are not offered -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">For those who want to sell or buy grid-scale battery projects</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">ScienceX buys and sells grid-scale battery projects. If you are selling, we either buy the project ourselves or introduce you to a buyer. If you are buying, we list projects that already hold a connection study response on Chikudensho Market, open to view without registration.</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://www.scix.co.jp/en/contact" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">Request a free sale valuation →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.75;margin:10px 0 0">Opens our contact form. We take on high-voltage and extra-high-voltage projects that already hold a connection study response. We do not buy or lease land on its own.</p>
+  </div>
+
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <a target="_top" href="https://dealroom.scix.co.jp/en" style="color:#1F2A48;font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px solid #C49A3C;padding-bottom:2px">Buying? See Chikudensho Market →</a>
+    <p style="color:#555555;font-size:12.5px;line-height:1.8;margin:10px 0 0">Prefecture, size, voltage, how to buy, procedural stage and expected start of operation can be viewed without registering. Prices and documents are available after free registration.</p>
+  </div>
+</div>
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">Where to go next</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Projects for sale on Chikudensho Market<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">No registration to browse →</span></a><a target="_top" href="/en/contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Selling a project? Contact us<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">We buy it or introduce a buyer →</span></a><a target="_top" href="/en/knowledge" data-cta="end" data-cta-target="site-en/knowledge" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Knowledge — regulation, technology and business<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">All columns →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained for Wix HTML embed -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/en" class="scix-footer-logo" aria-label="ScienceX Home">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX — Science X Inc."
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.</div>
+        8-2 Nihonbashi Koamicho, Chuo-ku, Tokyo 103-0016, Japan<br>
+        BIZMARKS Nihonbashi Kayabacho<br>
+        TEL: <a href="tel:+81366913484">+81-3-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
+        <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
+        <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
+        <a href="/en/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Glossary</a>
+        <a href="/en/market-entry-guide" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Entry Guide</a>
+        <a href="/en/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Company</a>
+        <a href="/en/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Contact</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/en/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Sell on Chikudensho Market</a>
+        <a href="/en/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Notes: Daily Outlook</a>
+        <a href="/en/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Notes: Monthly Issue (on the 1st)</a>
+        <a href="https://dealroom.scix.co.jp/en/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">BESS Revenue by Area (best and typical)</a>
+        <a href="https://dealroom.scix.co.jp/en/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Battery storage companies</a>
+        <a href="https://dealroom.scix.co.jp/en/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Log in</a>
+        <a href="https://dealroom.scix.co.jp/en/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Sign up free</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>

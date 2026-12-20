@@ -232,6 +232,7 @@ SERIES = [
         ("low-voltage", "home", "全体", "Overview", "总览"),
         ("low-voltage-safety", "check", "保安", "Safety", "安全"),
         ("low-voltage-apply", "doc", "申込み", "Apply", "申请"),
+        ("low-voltage-utilities", "bolt", "電力会社", "Utilities", "电力公司"),
         ("low-voltage-split", "map", "分割", "Splitting", "拆分"),
         ("low-voltage-market", "yen", "市場", "Market", "市场"),
     ]),
@@ -357,6 +358,7 @@ NUM_AS = {
     "COLUMN 19": ["COLUMN 19", "COLUMN 13", "19-4", "COLUMN 21", "19-5", "19-2", "19-3"],
     "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "15-4", "COLUMN 29", "COLUMN 16", "15-3"],
     "COLUMN 02": ["COLUMN 02", "02-2", "COLUMN 35", "COLUMN 05", "COLUMN 07", "COLUMN 30", "COLUMN 30-2", "COLUMN 38", "COLUMN 38-2", "COLUMN 38-3", "COLUMN 38-4"],
+    "COLUMN 44": ["COLUMN 44", "44-2", "44-3", "44-6", "44-4", "44-5"],
 }
 
 
