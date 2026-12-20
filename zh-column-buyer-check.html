@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="zh-CN">
+<head>
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -62,9 +63,244 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
   })();
 </script>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>那份“已获许可”是真的吗 — 购买电网侧储能电站前的技术核查｜ScienceX</title>
-<meta name="description" content="接入系统研究申请量高达1.72亿kW，而实际并网仅64万kW。面向首次考虑收购电网侧储能电站的企业，本文从电网权利，到发电量调整供给·供需合同等电力手续、设备劣化保证、网络安全，直至合同框架，通盘梳理购买前“该核查什么·凭哪份文件·越过哪条线才算合格”。">
+<!-- 百度/中文搜索引擎向け -->
+<meta name="applicable-device" content="pc,mobile">
+<meta name="renderer" content="webkit">
+<meta http-equiv="Cache-Control" content="no-transform">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans SC','Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>那份“已获承诺”是真的吗 ― 购买之前，用文件确认电网接入权｜ScienceX</title>
+<meta name="description" content="出售的储能电站，大多还没有运行。买的是土地、电力公司的文件，以及一整套计划。本页看如何用电力公司的文件，确认这项权利真实到什么程度。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/zh-column-buyer-check">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-buyer-check">
@@ -72,118 +308,23 @@
 <link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-buyer-check">
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-buyer-check">
 <meta property="og:type" content="article">
-<meta property="og:title" content="那份“已获许可”是真的吗 — 购买电网侧储能电站前的技术核查｜ScienceX">
-<meta property="og:description" content="接入系统研究申请量高达1.72亿kW，而实际并网仅64万kW。市场上流通的项目，大半仍停留在纸面上。从电网权利到电力合同·设备·现场·合同框架，本文通盘梳理购买前“该核查什么·凭哪份文件·越过哪条线才算合格”，共9大领域43项。">
+<meta property="og:title" content="那份“已获承诺”是真的吗 ― 购买之前，用文件确认电网接入权｜ScienceX">
+<meta property="og:description" content="出售的储能电站，大多还没有运行。买的是土地、电力公司的文件，以及一整套计划。本页看如何用电力公司的文件，确认这项权利真实到什么程度。">
 <meta property="og:url" content="https://www.scix.co.jp/zh-column-buyer-check">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2026-07-20">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="那份“已获许可”是真的吗 — 购买电网侧储能电站前的技术核查｜ScienceX">
-<meta name="twitter:description" content="接入系统研究申请量高达1.72亿kW，而实际并网仅64万kW。市场上流通的项目，大半仍停留在纸面上。从电网权利到电力合同·设备·现场·合同框架，本文通盘梳理购买前“该核查什么·凭哪份文件·越过哪条线才算合格”，共9大领域43项。">
+<meta name="twitter:title" content="那份“已获承诺”是真的吗 ― 购买之前，用文件确认电网接入权｜ScienceX">
+<meta name="twitter:description" content="出售的储能电站，大多还没有运行。买的是土地、电力公司的文件，以及一整套计划。本页看如何用电力公司的文件，确认这项权利真实到什么程度。">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>
-<style>
-:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF;--warn:#c44;--warn-bg:#fef2f2;--red:#B94A48}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Noto Sans SC',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
-.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
-.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
-.header-inner{max-width:720px;margin:0 auto}
-.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
-.header-num{font-family:'Noto Sans SC',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
-.header-date{font-family:'Noto Sans SC',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
-.article-header h1{font-family:'Noto Sans SC',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
-.article-header h1 em{font-style:normal;color:var(--accent-light)}
-.header-desc{font-size:14px;color:rgba(255,255,255,0.62);line-height:1.85;max-width:600px;margin:0 auto}
-.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
-h2{font-family:'Noto Sans SC',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
-h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
-p{margin-bottom:20px}
-strong{color:var(--navy)}
-.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
-.data-box .db-head{font-size:.82em;color:var(--text-light);letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase}
-.premise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 20px}
-.premise-grid>div{min-width:0}
-.premise-grid dt{font-size:.78em;color:var(--text-light);letter-spacing:.06em;margin-bottom:2px}
-.premise-grid dd{font-family:'Noto Sans SC',sans-serif;font-weight:700;color:var(--navy);font-size:1.1em;line-height:1.55;margin:0}
-.premise-grid .unit{font-size:.7em;color:var(--text-light);font-weight:500;margin-left:3px}
-.note-small{font-size:.82em;color:var(--text-light);line-height:1.9;margin:16px 0 28px}
-.fig-cap{font-size:.8em;color:var(--text-light);margin:10px 0 28px;line-height:1.8}
-.stage-fig{display:flex;align-items:stretch;gap:10px;margin:28px 0 0}
-.stage{flex:1;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:16px 14px;text-align:center}
-.stage-no{font-size:.72em;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:6px}
-.stage-t{font-family:'Noto Sans SC',sans-serif;font-weight:700;color:var(--navy);font-size:.95em;line-height:1.5;margin-bottom:8px}
-.stage-d{font-size:.76em;color:var(--text-light);line-height:1.7}
-.stage-goal{background:var(--white);border:2px solid var(--accent)}
-.stage-arrow{align-self:center;color:var(--accent);font-size:1.3em;font-weight:700}
-.tl{margin:28px 0 0}
-.tl-row{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--border);align-items:baseline}
-.tl-row:first-child{border-top:1px dashed var(--border)}
-.tl-date{flex:0 0 128px;font-family:'Noto Sans SC',sans-serif;font-weight:700;color:var(--navy);font-size:.9em;white-space:nowrap}
-.tl-text{font-size:.9em;line-height:1.9}
-.judge-box{background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px 24px;margin:24px 0;font-size:.94em}
-.judge{display:flex;gap:12px;padding:9px 0;align-items:baseline}
-.judge+.judge{border-top:1px dashed var(--border)}
-.chip{flex:0 0 12px;width:12px;height:12px;border-radius:50%;position:relative;top:2px}
-.chip-g{background:var(--green)}
-.chip-y{background:var(--accent)}
-.chip-r{background:var(--red)}
-.judge div{line-height:1.9}
-.redflag-box{background:var(--warn-bg);border:1px solid #F0D5D5;border-left:4px solid var(--red);border-radius:0 6px 6px 0;padding:24px 28px;margin:28px 0}
-.rf-head{font-family:'Noto Sans SC',sans-serif;font-weight:700;color:var(--red);letter-spacing:.04em;margin-bottom:12px;font-size:.95em}
-.rf-list{margin:0;padding:0;list-style:none;counter-reset:rf;font-size:.92em}
-.rf-list li{counter-increment:rf;position:relative;padding:8px 0 8px 36px;line-height:1.85}
-.rf-list li+li{border-top:1px dashed #ECD9D9}
-.rf-list li::before{content:counter(rf);position:absolute;left:0;top:11px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:.72em;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans SC',sans-serif}
-.comparison-table{width:100%;border-collapse:collapse;margin:24px 0 0;font-size:.85em;line-height:1.8}
-.comparison-table th{background:var(--navy);color:#fff;padding:9px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
-.comparison-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
-.comparison-table tr:nth-child(even){background:var(--light-bg)}
-.comparison-table .em{font-weight:700;color:var(--navy)}
-.comparison-table .rd{color:var(--red);font-size:.94em}
-.comparison-table .no{font-family:'Noto Sans SC',sans-serif;font-weight:700;color:var(--accent);white-space:nowrap}
-.comparison-table .st{white-space:nowrap;font-weight:700;color:var(--navy);font-size:.92em}
-.table-scroll{overflow-x:auto;margin:24px 0 0}
-.table-scroll .comparison-table{margin:0;min-width:640px}
-.xref{display:inline-block;font-size:.92em;color:var(--accent);text-decoration:none;font-weight:600;border-bottom:1px solid rgba(196,154,60,.4);transition:opacity .2s}
-.xref:hover{opacity:.7}
-.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
-.back-link:hover{opacity:.7}
-.next-link{display:flex;align-items:center;justify-content:space-between;background:var(--light-bg);border:1px solid var(--border);border-radius:8px;padding:20px 24px;margin-top:48px;text-decoration:none;transition:all .2s;gap:16px}
-.next-link:hover{border-color:var(--accent);box-shadow:0 2px 12px rgba(196,154,60,.15)}
-.next-link-label{font-size:.78em;color:var(--text-light);margin-bottom:4px}
-.next-link-title{font-weight:700;color:var(--navy);font-size:.95em;line-height:1.6}
-.next-link-arrow{font-size:1.4em;color:var(--accent)}
-@media(max-width:560px){
-.premise-grid{grid-template-columns:repeat(2,1fr)}
-.stage-fig{flex-direction:column}
-.stage-arrow{transform:rotate(90deg)}
-.tl-row{flex-direction:column;gap:2px}
-.tl-date{flex:none}
-}
-
-.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
-.cta-section h3{color:#fff;font-family:'Noto Sans SC',sans-serif;margin:0 0 12px}
-.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
-.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
-.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
-.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
-.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
-.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
-</style>
+<meta property="article:published_time" content="2026-07-20">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "inLanguage": "zh-CN",
-  "headline": "那份“已获许可”是真的吗 — 购买电网侧储能电站前的技术核查｜ScienceX",
-  "description": "接入系统研究申请量高达1.72亿kW，而实际并网仅64万kW。面向首次考虑收购电网侧储能电站的企业，本文从电网权利，到发电量调整供给·供需合同等电力手续、设备劣化保证、网络安全，直至合同框架，通盘梳理购买前“该核查什么·凭哪份文件·越过哪条线才算合格”。",
+  "headline": "那份“已获承诺”是真的吗 ― 购买之前，用文件确认电网接入权｜ScienceX",
+  "description": "出售的储能电站，大多还没有运行。买的是土地、电力公司的文件，以及一整套计划。本页看如何用电力公司的文件，确认这项权利真实到什么程度。",
   "author": {
     "@type": "Person",
     "@id": "https://www.scix.co.jp/company#shinya-nakashima",
@@ -207,7 +348,13 @@ strong{color:var(--navy)}
   },
   "datePublished": "2026-07-20",
   "dateModified": "2026-12-20",
-  "mainEntityOfPage": "https://www.scix.co.jp/zh-column-buyer-check"
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://www.scix.co.jp/zh-column-buyer-check",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 46",
+    "url": "https://www.scix.co.jp/zh-column-trading"
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -236,7 +383,7 @@ strong{color:var(--navy)}
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "那份\"已获许可\"是真的吗 — 购买电网侧储能电站前的技术核查，9大领域40余项要点",
+      "name": "那份“已获承诺”是真的吗 ― 购买之前，用文件确认电网接入权",
       "item": "https://www.scix.co.jp/zh-column-buyer-check"
     }
   ]
@@ -246,370 +393,80 @@ strong{color:var(--navy)}
 </head>
 <body>
 <script src="/header.js"></script>
-<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-buy-sell" style="color:#555555;text-decoration:none">日本储能电站买卖指南</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">那份“已获许可”是真的吗 ── 购买电网侧储能电站前的技术…</span></nav>
-
-<div class="article-header">
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 46 各页"><button type="button" class="sxgo" data-d="l" aria-label="向左" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/zh-column-trading" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">总览</span></a></li><li><a class="sxa" target="_top" href="/zh-column-transfer" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxt">转让</span></a></li><li><a class="sxa" target="_top" href="/zh-column-options" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span class="sxt">3条路</span></a></li><li><a class="sxa" target="_top" href="/zh-column-buyer-structures" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxt">买法</span></a></li><li><a class="sxa" target="_top" href="/zh-column-buyer-structures-payment" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">付款</span></a></li><li><a class="sxa" target="_top" href="/zh-column-buyer-structures-track" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxt">业绩</span></a></li><li><a class="sxa" target="_top" href="/zh-column-buyer-structures-spc" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg></span><span class="sxt">买公司</span></a></li><li><a class="sxa" target="_top" href="/zh-column-buyer-check" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxt">电网文件</span></a></li><li><a class="sxa" target="_top" href="/zh-column-buyer-check-site" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxt">现场</span></a></li><li><a class="sxa" target="_top" href="/zh-column-buyer-check-equipment" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg></span><span class="sxt">设备</span></a></li><li><a class="sxa" target="_top" href="/zh-column-buyer-check-contract" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxt">定金</span></a></li><li><a class="sxa" target="_top" href="/zh-column-foreign-investor" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="sxt">外资</span></a></li><li><a class="sxa" target="_top" href="/zh-column-foreign-investor-fefta" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxt">外汇法</span></a></li><li><a class="sxa" target="_top" href="/zh-column-foreign-investor-tax" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxt">土地与税</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="向右" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge#kn-cat-sell" style="color:#555555;text-decoration:none">出售</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-buy-sell" style="color:#555555;text-decoration:none">日本储能电站买卖指南</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">那份“已获承诺”是真的吗 ― 购买之前，用文件确认电网接入权</span></nav>
+<div class="article-header c57head">
   <div class="header-inner">
     <div class="header-meta">
       <span class="header-num">COLUMN 37</span>
-      <span class="header-tag">技术DD</span>
-      <time class="header-date" datetime="2026-07-20">2026.07.20</time>
+      <span class="header-tag">储能电站的买卖</span>
+      <time class="header-date" datetime="2026-07-20">发布 2026.07.20</time><span class="header-upd">｜ 更新 <time datetime="2026-12-20">2026.12.20</time></span>
     </div>
-    <h1>那份"已获许可"，<em>是真的吗</em><br>购买电网侧储能电站前的技术核查，<em>9大领域40余项要点</em></h1>
-    <p class="header-desc">接入系统研究申请量高达1.72亿kW，而实际并网仅64万kW。如今流入市场的项目，大半仍停留在纸面上。面向首次考虑收购电网侧储能电站的企业，本文从电网权利，到发电量调整供给·供需合同等电力手续、设备劣化保证、网络安全，直至合同框架，通盘梳理购买前“该核查什么·凭哪份文件·越过哪条线才算合格”。</p>
+    <h1>那份“已获承诺”是真的吗 <br><span class="c57sub">― 购买之前，用文件确认电网接入权</span></h1>
   </div>
 </div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">答案</span>手上是答复、受理还是承诺的文件，决定了权利的阶段和价格</h2>
+<figure class="c57fig c57big c57-fig ccap-f37-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">图1</span>　接入电线之前的3个阶段，以及各阶段的文件</figcaption><style>figure.ccap-f37-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.ccap-f37-1 svg.c57-svg{display:block;width:100%;height:auto}figure.ccap-f37-1 .c57n{display:none}@media(max-width:900px){figure.ccap-f37-1 .c57w{display:none}figure.ccap-f37-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.ccap-f37-1 .c57n{max-width:none}}</style>
 
-<div class="article-body">
-<!-- scix-summary:begin -->
-<div class="sum3" data-scix-summary><div class="s3-t">三句话说清</div><ol><li>截至2025年12月末，已并网的电网侧储能电池约64万kW，接入系统研究受理中的约1.72亿kW，如今送到买方面前的待售项目大半还不是发电站。</li><li>卖方的说明要被转换为第三方出具的纸面文件才算事实，核查结果按绿·黄·红三档判定。</li><li>核查围绕9大领域·43项要点，分成两段：支付定金之前书面筛查有无红灯，取得之前再做含现场·实测·信用的全面调查。</li></ol></div>
-<!-- scix-summary:end -->
-<!-- scix-update:begin -->
-<aside class="scix-update" data-scix-update><div class="su-t">2026年12月补记</div><p>以下是本文「截至 2025 年 12 月底，已并网约 64 万kW、受理中的接入系统研究约 1 亿 7,200 万kW」之后的数字。据日本资源能源厅 2026 年 10 月 6 日的资料（第13次次世代电力系统工作小组 资料2），截至 2026 年 6 月底，已并网的电网级储能为 128 万kW，已受理的接入系统研究约 21,100 万kW，已受理的合同申请约 4,100 万kW（高压以上的统计）。并网量半年翻倍，但仍不到已受理量的 1%。本公司认为，出售的项目大多仍不是已建成的电站。</p><p class="su-src">出处：<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf" target="_blank" rel="noopener">日本资源能源厅《关于系统用蓄电池等发电设备迅速并网的应对》（第13次次世代电力系统工作小组 资料2）p.3（日文PDF）</a>（2026-10-06）</p></aside>
-<!-- scix-update:end -->
-
-<a target="_top" href="https://www.scix.co.jp/zh-knowledge" class="back-link">← 返回知识库列表</a>
-
-<h2>01 — 64万kW与1.72亿kW——买方当下所处的位置</h2>
-
-<p>先从两个数字说起。截至2025年12月末，已并入电网的电网侧储能电池约为64万kW；与此同时，处于接入系统研究受理中的约达1.72亿kW，接入合同申请受理中的约达3,000万kW（资源能源厅·次世代电力系统工作组资料）。也就是说，堆积在受理窗口的容量，约为已并网量的270倍。</p>
-
-<p>这一差距的含义很简单：如今作为"待售项目"送到买方面前的电网侧储能电站，大半还不是发电站。一块土地、一些与电网相关的文件，再加上一叠事业计划书——这才是"商品"的实体。接入合同申请量在2025年9月末约达2,400万kW，一年内膨胀约3.9倍（同期光伏为1.1倍、风电为0.8倍），国家审议会也明确认识到"存在大量事业化前景不明的项目申请"。正因如此，2026年电网接入规则接连修订。</p>
-
-<p>首次购买储能电站者的第一项工作，不是价格谈判。而是要认定送来的这叠文件"处于哪个阶段、是多确凿的权利"，并把权利以外的部分——土地、法令、电力合同、设备、现场、合同框架——一并纳入，将事实与主张逐一分拣。本文主要以高压并网、2MW／8MWh级的独立型储能电站为设想对象，将这项分拣工作的全貌整理为9大领域、40余项要点。篇幅较长，建议读者一边对照手头的项目资料，一边阅读各章末尾的核查清单（连续编号01～43）。此外，收益性本身的评估——市场价格前提、收益率是否合理——不在本文范围，另文再述（但第9章将讨论"能否确认存在接入收益的体制"，这属于技术核查的范畴）。</p>
-
-<div class="data-box">
-<div class="db-head">本文的射程</div>
-<dl class="premise-grid">
-  <div><dt>对象</dt><dd>高压 2MW／8MWh<span class="unit">级·独立型</span></dd></div>
-  <div><dt>标尺</dt><dd>一手凭证主义</dd></div>
-  <div><dt>判定</dt><dd>绿·黄·红</dd></div>
-  <div><dt>要点</dt><dd>43<span class="unit">项·9领域</span></dd></div>
-  <div><dt>即撤退信号</dt><dd>9<span class="unit">项</span></dd></div>
-  <div><dt>制度参照时点</dt><dd>2026.07<span class="unit">时点</span></dd></div>
-</dl>
+<div class="c57w"><svg viewBox="0 0 1000 462" role="img" aria-label="3级台阶。①接入系统研究的答复（文件：答复书）：还没有容量。②合同申请的受理（文件：受理通知、保证金10%）：暂时保留容量。③并网承诺（文件：承诺通知）：容量确定。容量画成椅子。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="ccap-f37-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f37-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f37-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f37-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f37-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f37-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f37-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f37-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f37-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f37-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f37-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f37-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f37-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f37-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f37-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f37-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f37-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f37-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f37-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><polygon points="964,236 976.1,227.2 976.1,437.2 964,446" fill="#D9DEE7" stroke="#B8C0CC" stroke-width="1" stroke-linejoin="round"/><polygon points="664,236 676.1,227.2 976.1,227.2 964,236" fill="#E6EAF0" stroke="#B8C0CC" stroke-width="1" stroke-linejoin="round"/><rect x="664" y="236" width="300" height="210" rx="0" fill="#F1F3F7" stroke="#B8C0CC" stroke-width="1"/><polygon points="652,306 664.1,297.2 664.1,437.2 652,446" fill="#D9DEE7" stroke="#B8C0CC" stroke-width="1" stroke-linejoin="round"/><polygon points="352,306 364.1,297.2 664.1,297.2 652,306" fill="#E6EAF0" stroke="#B8C0CC" stroke-width="1" stroke-linejoin="round"/><rect x="352" y="306" width="300" height="140" rx="0" fill="#F1F3F7" stroke="#B8C0CC" stroke-width="1"/><polygon points="340,376 352.1,367.2 352.1,437.2 340,446" fill="#D9DEE7" stroke="#B8C0CC" stroke-width="1" stroke-linejoin="round"/><polygon points="40,376 52.1,367.2 352.1,367.2 340,376" fill="#E6EAF0" stroke="#B8C0CC" stroke-width="1" stroke-linejoin="round"/><rect x="40" y="376" width="300" height="70" rx="0" fill="#F1F3F7" stroke="#B8C0CC" stroke-width="1"/><g transform="translate(136 370) scale(1.000)"><g transform="translate(0 0) scale(1.050)"><g transform="translate(-26 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="19.9" ry="3.5" fill="#1F2A48" opacity=".10"/><line x1="-11.9" y1="0" x2="11.9" y2="0" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-11.9" y1="0" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="11.9" y1="0" x2="-10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="10.6" y1="-10" x2="-9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="9.2" y1="-20" x2="-7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="7.9" y1="-30" x2="-6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="6.5" y1="-40" x2="-5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="5.2" y1="-50" x2="-3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="3.8" y1="-60" x2="-2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-2.5" y1="-70" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><path d="M-11.9,0 L-2.5,-70 M11.9,0 L2.5,-70" fill="none" stroke="#1D4C85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-18.2,-63 18.2,-63 7.3,-69 -7.3,-69" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-63" x2="-18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-63" x2="18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-22.4,-53.2 22.4,-53.2 9,-59.2 -9,-59.2" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-22.4" y1="-53.2" x2="-22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-24.6" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="22.4" y1="-53.2" x2="22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="20.2" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-18.2,-43.4 18.2,-43.4 7.3,-49.4 -7.3,-49.4" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-43.4" x2="-18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-43.4" x2="18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-3.5,-70 3.5,-70 0,-82" fill="#1D4C85"/></g><g transform="translate(26 0) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><rect x="-17" y="-56" width="34" height="30" rx="6" fill="none" stroke="#9AA3B0" stroke-width="1.8" stroke-dasharray="5 4"/><rect x="-20" y="-28" width="40" height="8" rx="3" fill="none" stroke="#9AA3B0" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="-15" y1="-20" x2="-15" y2="0" stroke="#9AA3B0" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="15" y1="-20" x2="15" y2="0" stroke="#9AA3B0" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/></g></g></g></g><g transform="translate(270 370) scale(1.000)"><g transform="translate(0 0) scale(1.100)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-1w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><polygon points="10,-24 3,-13 8,-13 6,-6 14,-17 9,-17" fill="#2E6DB4" stroke="#1D4C85" stroke-width="0.6" stroke-linejoin="round"/></g></g><text x="56" y="404.1" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">① 接入系统研究的答复</text><text x="56" y="427.9" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700">文件：答复书</text><rect x="140" y="243.6" width="100" height="32.8" rx="8" fill="#FFFFFF" stroke="#9AA3B0" stroke-width="1.6" stroke-dasharray="5 4"/><text x="190" y="265.3" font-size="16" fill="#0B1530" text-anchor="middle" font-weight="700">还没有容量</text><g transform="translate(448 300) scale(1.000)"><g transform="translate(0 0) scale(1.050)"><g transform="translate(-26 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="19.9" ry="3.5" fill="#1F2A48" opacity=".10"/><line x1="-11.9" y1="0" x2="11.9" y2="0" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-11.9" y1="0" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="11.9" y1="0" x2="-10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="10.6" y1="-10" x2="-9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="9.2" y1="-20" x2="-7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="7.9" y1="-30" x2="-6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="6.5" y1="-40" x2="-5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="5.2" y1="-50" x2="-3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="3.8" y1="-60" x2="-2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-2.5" y1="-70" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><path d="M-11.9,0 L-2.5,-70 M11.9,0 L2.5,-70" fill="none" stroke="#1D4C85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-18.2,-63 18.2,-63 7.3,-69 -7.3,-69" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-63" x2="-18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-63" x2="18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-22.4,-53.2 22.4,-53.2 9,-59.2 -9,-59.2" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-22.4" y1="-53.2" x2="-22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-24.6" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="22.4" y1="-53.2" x2="22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="20.2" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-18.2,-43.4 18.2,-43.4 7.3,-49.4 -7.3,-49.4" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-43.4" x2="-18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-43.4" x2="18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-3.5,-70 3.5,-70 0,-82" fill="#1D4C85"/></g><g transform="translate(26 0) scale(1.000)" opacity=".45"><g transform="translate(0 0) scale(0.800)"><ellipse cx="0" cy="1.5" rx="22" ry="3.5" fill="#1F2A48" opacity=".10"/><rect x="-17" y="-56" width="34" height="30" rx="6" fill="#2E6DB4" stroke="#1D4C85" stroke-width="1"/><rect x="-13" y="-52" width="26" height="22" rx="4" fill="#FFFFFF" opacity=".18"/><rect x="-20" y="-28" width="40" height="8" rx="3" fill="#2E6DB4" stroke="#1D4C85" stroke-width="1"/><rect x="-17" y="-20" width="4.5" height="20" rx="1.5" fill="#1D4C85"/><rect x="12.5" y="-20" width="4.5" height="20" rx="1.5" fill="#1D4C85"/></g></g><rect x="4" y="-50" width="44" height="50" rx="6" fill="none" stroke="#2E6DB4" stroke-width="1.6" stroke-dasharray="5 4"/></g></g><g transform="translate(582 300) scale(1.000)"><g transform="translate(0 0) scale(1.100)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-1w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><path d="M-1,-8 L15,-24" fill="none" stroke="#3A4560" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-3,-6 -1.5,-10.5 1.5,-7.5" fill="#3A4560"/></g></g><text x="368" y="334.1" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">② 合同申请的受理</text><text x="368" y="357.9" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700">文件：受理通知、保证金10%</text><rect x="444" y="173.6" width="116" height="32.8" rx="8" fill="#E4EEF9" stroke="#2E6DB4" stroke-width="1.6" stroke-dasharray="5 4"/><text x="502" y="195.3" font-size="16" fill="#0B1530" text-anchor="middle" font-weight="700">暂时保留容量</text><g transform="translate(760 230) scale(1.000)"><g transform="translate(0 0) scale(1.050)"><g transform="translate(-26 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="19.9" ry="3.5" fill="#1F2A48" opacity=".10"/><line x1="-11.9" y1="0" x2="11.9" y2="0" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-11.9" y1="0" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="11.9" y1="0" x2="-10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="10.6" y1="-10" x2="-9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="9.2" y1="-20" x2="-7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="7.9" y1="-30" x2="-6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="6.5" y1="-40" x2="-5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="5.2" y1="-50" x2="-3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="3.8" y1="-60" x2="-2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-2.5" y1="-70" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><path d="M-11.9,0 L-2.5,-70 M11.9,0 L2.5,-70" fill="none" stroke="#1D4C85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-18.2,-63 18.2,-63 7.3,-69 -7.3,-69" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-63" x2="-18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-63" x2="18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-22.4,-53.2 22.4,-53.2 9,-59.2 -9,-59.2" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-22.4" y1="-53.2" x2="-22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-24.6" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="22.4" y1="-53.2" x2="22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="20.2" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-18.2,-43.4 18.2,-43.4 7.3,-49.4 -7.3,-49.4" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-43.4" x2="-18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-43.4" x2="18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-3.5,-70 3.5,-70 0,-82" fill="#1D4C85"/></g><g transform="translate(26 0) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><ellipse cx="0" cy="1.5" rx="22" ry="3.5" fill="#1F2A48" opacity=".10"/><rect x="-17" y="-56" width="34" height="30" rx="6" fill="#2E6DB4" stroke="#1D4C85" stroke-width="1"/><rect x="-13" y="-52" width="26" height="22" rx="4" fill="#FFFFFF" opacity=".18"/><rect x="-20" y="-28" width="40" height="8" rx="3" fill="#2E6DB4" stroke="#1D4C85" stroke-width="1"/><rect x="-17" y="-20" width="4.5" height="20" rx="1.5" fill="#1D4C85"/><rect x="12.5" y="-20" width="4.5" height="20" rx="1.5" fill="#1D4C85"/></g></g></g></g><g transform="translate(894 230) scale(1.000)"><g transform="translate(0 0) scale(1.100)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-1w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><circle cx="8" cy="-15" r="8" fill="none" stroke="#C2560A" stroke-width="2"/><circle cx="8" cy="-15" r="4" fill="#C2560A"/></g></g><text x="680" y="264.1" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">③ 并网承诺</text><text x="680" y="287.9" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700">文件：承诺通知</text><rect x="772" y="103.6" width="84" height="32.8" rx="8" fill="#E4EEF9" stroke="#2E6DB4" stroke-width="1.6"/><text x="814" y="125.3" font-size="16" fill="#0B1530" text-anchor="middle" font-weight="700">容量确定</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 282" role="img" aria-label="3级台阶。①接入系统研究的答复（文件：答复书）：还没有容量。②合同申请的受理（文件：受理通知、保证金10%）：暂时保留容量。③并网承诺（文件：承诺通知）：容量确定。容量画成椅子。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="ccap-f37-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f37-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f37-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f37-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f37-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f37-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f37-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f37-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f37-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f37-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f37-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f37-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f37-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f37-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f37-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f37-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f37-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f37-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f37-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="10" y="55" width="9" height="10" rx="1.2" fill="#1F2A48"/><rect x="20" y="45" width="9" height="20" rx="1.2" fill="#DCE1E8"/><rect x="30" y="35" width="9" height="30" rx="1.2" fill="#DCE1E8"/><g transform="translate(90 73) scale(1.000)"><g transform="translate(0 0) scale(0.720)"><g transform="translate(-26 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="19.9" ry="3.5" fill="#1F2A48" opacity=".10"/><line x1="-11.9" y1="0" x2="11.9" y2="0" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-11.9" y1="0" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="11.9" y1="0" x2="-10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="10.6" y1="-10" x2="-9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="9.2" y1="-20" x2="-7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="7.9" y1="-30" x2="-6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="6.5" y1="-40" x2="-5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="5.2" y1="-50" x2="-3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="3.8" y1="-60" x2="-2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-2.5" y1="-70" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><path d="M-11.9,0 L-2.5,-70 M11.9,0 L2.5,-70" fill="none" stroke="#1D4C85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-18.2,-63 18.2,-63 7.3,-69 -7.3,-69" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-63" x2="-18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-63" x2="18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-22.4,-53.2 22.4,-53.2 9,-59.2 -9,-59.2" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-22.4" y1="-53.2" x2="-22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-24.6" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="22.4" y1="-53.2" x2="22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="20.2" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-18.2,-43.4 18.2,-43.4 7.3,-49.4 -7.3,-49.4" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-43.4" x2="-18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-43.4" x2="18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-3.5,-70 3.5,-70 0,-82" fill="#1D4C85"/></g><g transform="translate(26 0) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><rect x="-17" y="-56" width="34" height="30" rx="6" fill="none" stroke="#9AA3B0" stroke-width="1.8" stroke-dasharray="5 4"/><rect x="-20" y="-28" width="40" height="8" rx="3" fill="none" stroke="#9AA3B0" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="-15" y1="-20" x2="-15" y2="0" stroke="#9AA3B0" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="15" y1="-20" x2="15" y2="0" stroke="#9AA3B0" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/></g></g></g></g><text x="150" y="29.6" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">① 接入系统研究的答复</text><text x="150" y="51.7" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">文件：答复书</text><text x="150" y="73.7" font-size="14" fill="#4A5568" text-anchor="start" font-weight="800">还没有容量</text><line x1="10" y1="93" x2="350" y2="93" stroke="#D9DEE7" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="4 4"/><rect x="10" y="147" width="9" height="10" rx="1.2" fill="#DCE1E8"/><rect x="20" y="137" width="9" height="20" rx="1.2" fill="#1F2A48"/><rect x="30" y="127" width="9" height="30" rx="1.2" fill="#DCE1E8"/><g transform="translate(90 165) scale(1.000)"><g transform="translate(0 0) scale(0.720)"><g transform="translate(-26 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="19.9" ry="3.5" fill="#1F2A48" opacity=".10"/><line x1="-11.9" y1="0" x2="11.9" y2="0" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-11.9" y1="0" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="11.9" y1="0" x2="-10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="10.6" y1="-10" x2="-9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="9.2" y1="-20" x2="-7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="7.9" y1="-30" x2="-6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="6.5" y1="-40" x2="-5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="5.2" y1="-50" x2="-3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="3.8" y1="-60" x2="-2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-2.5" y1="-70" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><path d="M-11.9,0 L-2.5,-70 M11.9,0 L2.5,-70" fill="none" stroke="#1D4C85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-18.2,-63 18.2,-63 7.3,-69 -7.3,-69" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-63" x2="-18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-63" x2="18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-22.4,-53.2 22.4,-53.2 9,-59.2 -9,-59.2" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-22.4" y1="-53.2" x2="-22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-24.6" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="22.4" y1="-53.2" x2="22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="20.2" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-18.2,-43.4 18.2,-43.4 7.3,-49.4 -7.3,-49.4" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-43.4" x2="-18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-43.4" x2="18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-3.5,-70 3.5,-70 0,-82" fill="#1D4C85"/></g><g transform="translate(26 0) scale(1.000)" opacity=".45"><g transform="translate(0 0) scale(0.800)"><ellipse cx="0" cy="1.5" rx="22" ry="3.5" fill="#1F2A48" opacity=".10"/><rect x="-17" y="-56" width="34" height="30" rx="6" fill="#2E6DB4" stroke="#1D4C85" stroke-width="1"/><rect x="-13" y="-52" width="26" height="22" rx="4" fill="#FFFFFF" opacity=".18"/><rect x="-20" y="-28" width="40" height="8" rx="3" fill="#2E6DB4" stroke="#1D4C85" stroke-width="1"/><rect x="-17" y="-20" width="4.5" height="20" rx="1.5" fill="#1D4C85"/><rect x="12.5" y="-20" width="4.5" height="20" rx="1.5" fill="#1D4C85"/></g></g><rect x="4" y="-50" width="44" height="50" rx="6" fill="none" stroke="#2E6DB4" stroke-width="1.6" stroke-dasharray="5 4"/></g></g><text x="150" y="121.6" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">② 合同申请的受理</text><text x="150" y="143.7" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">文件：受理通知、保证金10%</text><text x="150" y="165.7" font-size="14" fill="#1D4C85" text-anchor="start" font-weight="800">暂时保留容量</text><line x1="10" y1="185" x2="350" y2="185" stroke="#D9DEE7" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="4 4"/><rect x="10" y="239" width="9" height="10" rx="1.2" fill="#DCE1E8"/><rect x="20" y="229" width="9" height="20" rx="1.2" fill="#DCE1E8"/><rect x="30" y="219" width="9" height="30" rx="1.2" fill="#1F2A48"/><g transform="translate(90 257) scale(1.000)"><g transform="translate(0 0) scale(0.720)"><g transform="translate(-26 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="19.9" ry="3.5" fill="#1F2A48" opacity=".10"/><line x1="-11.9" y1="0" x2="11.9" y2="0" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-11.9" y1="0" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="11.9" y1="0" x2="-10.6" y2="-10" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="10.6" y2="-10" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-10.6" y1="-10" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="10.6" y1="-10" x2="-9.2" y2="-20" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="9.2" y2="-20" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-9.2" y1="-20" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="9.2" y1="-20" x2="-7.9" y2="-30" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="7.9" y2="-30" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-7.9" y1="-30" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="7.9" y1="-30" x2="-6.5" y2="-40" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="6.5" y2="-40" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-6.5" y1="-40" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="6.5" y1="-40" x2="-5.2" y2="-50" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="5.2" y2="-50" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-5.2" y1="-50" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="5.2" y1="-50" x2="-3.8" y2="-60" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="3.8" y2="-60" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><line x1="-3.8" y1="-60" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="3.8" y1="-60" x2="-2.5" y2="-70" stroke="#1D4C85" stroke-width="0.8" stroke-linecap="round"/><line x1="-2.5" y1="-70" x2="2.5" y2="-70" stroke="#1D4C85" stroke-width="1" stroke-linecap="round"/><path d="M-11.9,0 L-2.5,-70 M11.9,0 L2.5,-70" fill="none" stroke="#1D4C85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-18.2,-63 18.2,-63 7.3,-69 -7.3,-69" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-63" x2="-18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-63" x2="18.2" y2="-54" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-60" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-22.4,-53.2 22.4,-53.2 9,-59.2 -9,-59.2" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-22.4" y1="-53.2" x2="-22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-24.6" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="22.4" y1="-53.2" x2="22.4" y2="-44.2" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="20.2" y="-50.2" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-18.2,-43.4 18.2,-43.4 7.3,-49.4 -7.3,-49.4" fill="none" stroke="#1D4C85" stroke-width="1.4" stroke-linejoin="round"/><line x1="-18.2" y1="-43.4" x2="-18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="-20.4" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><line x1="18.2" y1="-43.4" x2="18.2" y2="-34.4" stroke="#9AA3B0" stroke-width="1.6" stroke-linecap="round"/><rect x="16" y="-40.4" width="4.4" height="7" rx="1.2" fill="#B0774F" stroke="#5E3721" stroke-width="0.4"/><polygon points="-3.5,-70 3.5,-70 0,-82" fill="#1D4C85"/></g><g transform="translate(26 0) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><ellipse cx="0" cy="1.5" rx="22" ry="3.5" fill="#1F2A48" opacity=".10"/><rect x="-17" y="-56" width="34" height="30" rx="6" fill="#2E6DB4" stroke="#1D4C85" stroke-width="1"/><rect x="-13" y="-52" width="26" height="22" rx="4" fill="#FFFFFF" opacity=".18"/><rect x="-20" y="-28" width="40" height="8" rx="3" fill="#2E6DB4" stroke="#1D4C85" stroke-width="1"/><rect x="-17" y="-20" width="4.5" height="20" rx="1.5" fill="#1D4C85"/><rect x="12.5" y="-20" width="4.5" height="20" rx="1.5" fill="#1D4C85"/></g></g></g></g><text x="150" y="213.6" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">③ 并网承诺</text><text x="150" y="235.7" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">文件：承诺通知</text><text x="150" y="257.7" font-size="14" fill="#1D4C85" text-anchor="start" font-weight="800">容量确定</text></svg></div><p class="c57figline">只有接入系统研究的答复书，还没有拿到电线的容量。</p></figure>
+<!-- c57-top:end -->
 </div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">出售的储能电站，大多还没有运行。买的是土地、电力公司的文件，以及一整套计划。本页看如何用电力公司的文件，确认这项权利真实到什么程度。</p>
+<h2 id="s1">1. 出售的项目，大多还没有接入电线</h2>
+<p>截至2026年9月末，全国高压及以上的电网侧储能的量如下。</p>
+<ul><li>受理接入系统研究的量：约22,200万kW</li><li>受理合同申请的量：约4,400万kW</li><li>已接入电线的量：169万kW</li></ul>
+<p>已接入的量，约为申请量的4%。所以，出售的项目大多还停留在文件阶段。在国家的会议（2025年6月）上，也有企业提出：有把答复书打包、以远远超过工程费负担金的价格买卖的例子。</p>
+<h2 id="s2">2. 用文件的名称区分3个阶段</h2>
+<p><strong>① 接入系统研究的答复</strong>。电力公司答复“能否接入、工程要花多少钱”的文件。从答复日起超过1年，就不能用于合同申请。电线的容量还没有拿到。</p>
+<p><strong>② 合同申请的受理</strong>。申请已被受理的通知。受理后，电线的容量会被暂时保留。电网侧储能要把工程费负担金（工事費負担金，电线工程中由接入方承担的费用）预估额的10%作为保证金缴纳。</p>
+<p><strong>③ 并网承诺</strong>。并网，就是接入电线。这是电力公司决定“给你接入”的通知，容量在这里确定。</p>
+<p>有时对方说“已获承诺”，拿出来的却只有①的答复书。阶段不同，价格也不同。当场就要停下。</p>
+<h2 id="s3">3. 确认文件本身，以及付款记录</h2>
+<ul><li><strong>答复书原件</strong>。如果只有复印件，要请对方出示原件。看答复日，数一数到1年期限还剩多少天。</li><li><strong>答复书的前提</strong>。提交申请后，电力公司会重新调查电线的拥挤程度。如果答复书的前提变了，负担金和工期也会变。</li><li><strong>付款记录</strong>。如果对方说“保证金和负担金都付了”，要看转账记录和收据。电网侧储能从2026年4月1日以后的申请起，分期支付负担金时，第1期为50%以上。申请日期不同，应该已付的金额也不同。</li><li><strong>只是口头的话</strong>。“工期预计会缩短”“已经和电力公司谈好了”，要看是否有电力公司的书面文件或会议记录。如果没有，就把这个工期从计划中拿掉。</li><li><strong>名义</strong>。看文件是不是卖方公司的名义。名义的转移方法，见 <a class="c57x" target="_top" href="/zh-column-transfer">08</a>。</li></ul>
+<h2 id="s4">4. 看项目处在2026年新增规则的哪一侧</h2>
+<p>2026年，为减少只占容量的申请，接连出台了新规则。</p>
+<figure class="c57fig c57big c57-fig ccap-f37-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">图2</span>　2026年新增的电网规则</figcaption><style>figure.ccap-f37-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.ccap-f37-2 svg.c57-svg{display:block;width:100%;height:auto}figure.ccap-f37-2 .c57n{display:none}@media(max-width:900px){figure.ccap-f37-2 .c57w{display:none}figure.ccap-f37-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.ccap-f37-2 .c57n{max-width:none}}</style>
 
+<div class="c57w"><svg viewBox="0 0 1000 302" role="img" aria-label="2026年的时间线。1月5日受理起：接入系统研究和申请要附登记簿等土地文件。4月1日起：保证金从5%提高到10%，分期付款的第1次为50%以上。6月起：放电一侧和充电一侧的申请一起提交。8月1日起：接入系统研究的数量有上限（四国5件、东北6件、东京11件）。10月1日受理起：承诺后2个月内交土地使用权的文件。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="ccap-f37-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f37-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f37-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f37-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f37-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f37-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f37-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f37-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f37-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f37-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f37-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f37-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f37-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f37-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f37-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f37-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f37-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f37-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f37-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><line x1="40" y1="140.5" x2="960" y2="140.5" stroke="#8C96AE" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="134.5" x2="40" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><line x1="118.1" y1="134.5" x2="118.1" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><line x1="188.7" y1="134.5" x2="188.7" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><line x1="266.8" y1="134.5" x2="266.8" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><line x1="342.5" y1="134.5" x2="342.5" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><line x1="420.6" y1="134.5" x2="420.6" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><line x1="496.2" y1="134.5" x2="496.2" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><line x1="574.4" y1="134.5" x2="574.4" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><line x1="652.5" y1="134.5" x2="652.5" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><line x1="728.1" y1="134.5" x2="728.1" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><line x1="806.2" y1="134.5" x2="806.2" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><line x1="881.9" y1="134.5" x2="881.9" y2="146.5" stroke="#9AA3B0" stroke-width="1.4" stroke-linecap="round"/><text x="40" y="166.8" font-size="15" fill="#4A5568" text-anchor="start" font-weight="800">2026年</text><rect x="22" y="19" width="286" height="90.5" rx="12" fill="#1F2A48" opacity=".06"/><rect x="20" y="16" width="286" height="90.5" rx="12" fill="#FFFFFF" stroke="#8C96AE" stroke-width="1.3"/><g transform="translate(60 88.2) scale(1.000)"><g transform="translate(0 0) scale(0.950)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><polygon points="-1,-9 4,-20 17,-20 12,-9" fill="#E3F0DA" stroke="#5E9A4A" stroke-width="1.4" stroke-linejoin="round"/></g></g><text x="100" y="45.2" font-size="16" fill="#1F2A48" text-anchor="start" font-weight="800">1月5日受理起</text><text x="100" y="68.6" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="100" dy="0">接入系统研究和申请</tspan><tspan x="100" dy="18.9">附登记簿等土地文件</tspan></text><line x1="50.1" y1="140.5" x2="50.1" y2="106.5" stroke="#1F2A48" stroke-width="1.6" stroke-linecap="round"/><circle cx="50.1" cy="140.5" r="8" fill="#FFFFFF" stroke="#1F2A48" stroke-width="3"/><rect x="180" y="179.5" width="286" height="90.5" rx="12" fill="#1F2A48" opacity=".06"/><rect x="178" y="176.5" width="286" height="90.5" rx="12" fill="#FFFFFF" stroke="#8C96AE" stroke-width="1.3"/><g transform="translate(218 248.8) scale(1.000)"><g transform="translate(0 0) scale(0.950)"><ellipse cx="0" cy="1" rx="13.6" ry="2.5" fill="#1F2A48" opacity=".10"/><path d="M-5,-23.6 Q-16.1,-16.1 -13.6,-3.7 Q0,2.5 13.6,-3.7 Q16.1,-16.1 5,-23.6 Z" fill="#C9A227" stroke="#9A7A12" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-5.6,-23.6 -8.7,-31 -2.5,-27.9 0,-32.2 2.5,-27.9 8.7,-31 5.6,-23.6" fill="#C9A227" stroke="#9A7A12" stroke-width="1" stroke-linejoin="round"/><rect x="-6.2" y="-25.4" width="12.4" height="2.8" rx="1.2" fill="#9A7A12"/><path d="M-3.7,-16.7 L0,-11.8 L3.7,-16.7 M0,-11.8 L0,-3.7 M-5,-10.5 L5,-10.5 M-5,-7.8 L5,-7.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></g></g><text x="258" y="205.7" font-size="16" fill="#1F2A48" text-anchor="start" font-weight="800">4月1日起</text><text x="258" y="229.1" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="258" dy="0">保证金 5%→10%</tspan><tspan x="258" dy="18.9">分期付款第1次50%以上</tspan></text><line x1="266.8" y1="140.5" x2="266.8" y2="176.5" stroke="#1F2A48" stroke-width="1.6" stroke-linecap="round"/><circle cx="266.8" cy="140.5" r="8" fill="#FFFFFF" stroke="#1F2A48" stroke-width="3"/><rect x="354" y="19" width="286" height="90.5" rx="12" fill="#1F2A48" opacity=".06"/><rect x="352" y="16" width="286" height="90.5" rx="12" fill="#FFFFFF" stroke="#8C96AE" stroke-width="1.3"/><g transform="translate(392 88.2) scale(1.000)"><g transform="translate(0 0) scale(0.950)"><g transform="translate(-14 0) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><polygon points="10,-24 3,-13 8,-13 6,-6 14,-17 9,-17" fill="#2E6DB4" stroke="#1D4C85" stroke-width="0.6" stroke-linejoin="round"/></g></g><g transform="translate(14 4) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><polygon points="10,-24 3,-13 8,-13 6,-6 14,-17 9,-17" fill="#2E6DB4" stroke="#1D4C85" stroke-width="0.6" stroke-linejoin="round"/></g></g></g></g><text x="432" y="45.2" font-size="16" fill="#1F2A48" text-anchor="start" font-weight="800">6月起</text><text x="432" y="68.6" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="432" dy="0">放电一侧和充电一侧的</tspan><tspan x="432" dy="18.9">申请一起提交</tspan></text><line x1="420.6" y1="140.5" x2="420.6" y2="106.5" stroke="#1F2A48" stroke-width="1.6" stroke-linecap="round"/><circle cx="420.6" cy="140.5" r="8" fill="#FFFFFF" stroke="#1F2A48" stroke-width="3"/><rect x="516" y="179.5" width="286" height="109.4" rx="12" fill="#1F2A48" opacity=".06"/><rect x="514" y="176.5" width="286" height="109.4" rx="12" fill="#FFFFFF" stroke="#8C96AE" stroke-width="1.3"/><g transform="translate(554 258.2) scale(1.000)"><g transform="translate(0 0) scale(0.807)"><g transform="translate(-5 -67) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 40,0 40,0 40,52 0,52" fill="url(#ccap-f37-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(-10 -62) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 40,0 40,0 40,52 0,52" fill="url(#ccap-f37-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(-15 -57) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 40,0 40,0 40,52 0,52" fill="url(#ccap-f37-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(0 0) scale(1.000)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><polygon points="10,-24 3,-13 8,-13 6,-6 14,-17 9,-17" fill="#2E6DB4" stroke="#1D4C85" stroke-width="0.6" stroke-linejoin="round"/></g></g></g><text x="594" y="205.7" font-size="16" fill="#1F2A48" text-anchor="start" font-weight="800">8月1日起</text><text x="594" y="229.1" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="594" dy="0">接入系统研究的数量上限</tspan><tspan x="594" dy="18.9">四国5件、东北6件</tspan><tspan x="594" dy="18.9">东京11件</tspan></text><line x1="574.4" y1="140.5" x2="574.4" y2="176.5" stroke="#1F2A48" stroke-width="1.6" stroke-linecap="round"/><circle cx="574.4" cy="140.5" r="8" fill="#FFFFFF" stroke="#1F2A48" stroke-width="3"/><rect x="686" y="19" width="286" height="90.5" rx="12" fill="#1F2A48" opacity=".06"/><rect x="684" y="16" width="286" height="90.5" rx="12" fill="#FFFFFF" stroke="#8C96AE" stroke-width="1.3"/><g transform="translate(724 88.2) scale(1.000)"><g transform="translate(0 0) scale(0.950)"><g transform="translate(10 0) scale(1.000)"><g transform="translate(0 0) scale(0.850)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><polygon points="-1,-9 4,-20 17,-20 12,-9" fill="#E3F0DA" stroke="#5E9A4A" stroke-width="1.4" stroke-linejoin="round"/></g></g><g transform="translate(-18 -14) scale(1.000)"><ellipse cx="2" cy="4" rx="13" ry="12.3" fill="#1F2A48" opacity=".10"/><circle cx="0" cy="0" r="13" fill="#FFFFFF" stroke="#1F2A48" stroke-width="2"/><line x1="0" y1="-10.1" x2="0" y2="-8.6" stroke="#8E98A8" stroke-width="1.8" stroke-linecap="round"/><line x1="5.1" y1="-8.8" x2="4.7" y2="-8.1" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="8.8" y1="-5.1" x2="8.1" y2="-4.7" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="10.1" y1="-0" x2="8.6" y2="-0" stroke="#8E98A8" stroke-width="1.8" stroke-linecap="round"/><line x1="8.8" y1="5.1" x2="8.1" y2="4.7" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="5.1" y1="8.8" x2="4.7" y2="8.1" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="0" y1="10.1" x2="0" y2="8.6" stroke="#8E98A8" stroke-width="1.8" stroke-linecap="round"/><line x1="-5.1" y1="8.8" x2="-4.7" y2="8.1" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="-8.8" y1="5.1" x2="-8.1" y2="4.7" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="-10.1" y1="0" x2="-8.6" y2="0" stroke="#8E98A8" stroke-width="1.8" stroke-linecap="round"/><line x1="-8.8" y1="-5.1" x2="-8.1" y2="-4.7" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="-5.1" y1="-8.8" x2="-4.7" y2="-8.1" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="0" y1="0" x2="-4.7" y2="-2.7" stroke="#1F2A48" stroke-width="2.6" stroke-linecap="round"/><line x1="0" y1="0" x2="8.1" y2="-0" stroke="#1F2A48" stroke-width="1.8" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="#1F2A48"/><rect x="-3" y="-19" width="6" height="5" rx="1.5" fill="#1F2A48"/></g></g></g><text x="764" y="45.2" font-size="16" fill="#1F2A48" text-anchor="start" font-weight="800">10月1日受理起</text><text x="764" y="68.6" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="764" dy="0">承诺后2个月内</tspan><tspan x="764" dy="18.9">交土地使用权的文件</tspan></text><line x1="728.1" y1="140.5" x2="728.1" y2="106.5" stroke="#1F2A48" stroke-width="1.6" stroke-linecap="round"/><circle cx="728.1" cy="140.5" r="8" fill="#FFFFFF" stroke="#1F2A48" stroke-width="3"/></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 510" role="img" aria-label="2026年的时间线。1月5日受理起：接入系统研究和申请要附登记簿等土地文件。4月1日起：保证金从5%提高到10%，分期付款的第1次为50%以上。6月起：放电一侧和充电一侧的申请一起提交。8月1日起：接入系统研究的数量有上限（四国5件、东北6件、东京11件）。10月1日受理起：承诺后2个月内交土地使用权的文件。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="ccap-f37-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccap-f37-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccap-f37-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccap-f37-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccap-f37-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccap-f37-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccap-f37-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccap-f37-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccap-f37-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccap-f37-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccap-f37-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccap-f37-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccap-f37-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccap-f37-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccap-f37-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccap-f37-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccap-f37-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccap-f37-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccap-f37-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="12" y="25.3" font-size="14" fill="#4A5568" text-anchor="start" font-weight="800">2026年</text><rect x="38" y="43" width="318" height="80" rx="12" fill="#1F2A48" opacity=".06"/><rect x="36" y="40" width="318" height="80" rx="12" fill="#FFFFFF" stroke="#8C96AE" stroke-width="1.2"/><g transform="translate(69 103) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-2n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><polygon points="-1,-9 4,-20 17,-20 12,-9" fill="#E3F0DA" stroke="#5E9A4A" stroke-width="1.4" stroke-linejoin="round"/></g></g><text x="105" y="64.8" font-size="14.5" fill="#1F2A48" text-anchor="start" font-weight="800">1月5日受理起</text><text x="105" y="86.7" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="105" dy="0">接入系统研究和申请</tspan><tspan x="105" dy="17.6">附登记簿等土地文件</tspan></text><rect x="38" y="132.9" width="318" height="80" rx="12" fill="#1F2A48" opacity=".06"/><rect x="36" y="129.9" width="318" height="80" rx="12" fill="#FFFFFF" stroke="#8C96AE" stroke-width="1.2"/><g transform="translate(69 192.9) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><ellipse cx="0" cy="1" rx="13.6" ry="2.5" fill="#1F2A48" opacity=".10"/><path d="M-5,-23.6 Q-16.1,-16.1 -13.6,-3.7 Q0,2.5 13.6,-3.7 Q16.1,-16.1 5,-23.6 Z" fill="#C9A227" stroke="#9A7A12" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-5.6,-23.6 -8.7,-31 -2.5,-27.9 0,-32.2 2.5,-27.9 8.7,-31 5.6,-23.6" fill="#C9A227" stroke="#9A7A12" stroke-width="1" stroke-linejoin="round"/><rect x="-6.2" y="-25.4" width="12.4" height="2.8" rx="1.2" fill="#9A7A12"/><path d="M-3.7,-16.7 L0,-11.8 L3.7,-16.7 M0,-11.8 L0,-3.7 M-5,-10.5 L5,-10.5 M-5,-7.8 L5,-7.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></g></g><text x="105" y="154.7" font-size="14.5" fill="#1F2A48" text-anchor="start" font-weight="800">4月1日起</text><text x="105" y="176.6" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="105" dy="0">保证金 5%→10%</tspan><tspan x="105" dy="17.6">分期付款第1次50%以上</tspan></text><rect x="38" y="222.9" width="318" height="80" rx="12" fill="#1F2A48" opacity=".06"/><rect x="36" y="219.9" width="318" height="80" rx="12" fill="#FFFFFF" stroke="#8C96AE" stroke-width="1.2"/><g transform="translate(69 282.9) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><g transform="translate(-14 0) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-2n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><polygon points="10,-24 3,-13 8,-13 6,-6 14,-17 9,-17" fill="#2E6DB4" stroke="#1D4C85" stroke-width="0.6" stroke-linejoin="round"/></g></g><g transform="translate(14 4) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-2n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><polygon points="10,-24 3,-13 8,-13 6,-6 14,-17 9,-17" fill="#2E6DB4" stroke="#1D4C85" stroke-width="0.6" stroke-linejoin="round"/></g></g></g></g><text x="105" y="244.7" font-size="14.5" fill="#1F2A48" text-anchor="start" font-weight="800">6月起</text><text x="105" y="266.6" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="105" dy="0">放电一侧和充电一侧的</tspan><tspan x="105" dy="17.6">申请一起提交</tspan></text><rect x="38" y="312.8" width="318" height="97.5" rx="12" fill="#1F2A48" opacity=".06"/><rect x="36" y="309.8" width="318" height="97.5" rx="12" fill="#FFFFFF" stroke="#8C96AE" stroke-width="1.2"/><g transform="translate(69 381.6) scale(1.000)"><g transform="translate(0 0) scale(0.680)"><g transform="translate(-5 -67) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 40,0 40,0 40,52 0,52" fill="url(#ccap-f37-2n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(-10 -62) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 40,0 40,0 40,52 0,52" fill="url(#ccap-f37-2n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(-15 -57) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 40,0 40,0 40,52 0,52" fill="url(#ccap-f37-2n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(0 0) scale(1.000)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-2n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><polygon points="10,-24 3,-13 8,-13 6,-6 14,-17 9,-17" fill="#2E6DB4" stroke="#1D4C85" stroke-width="0.6" stroke-linejoin="round"/></g></g></g><text x="105" y="334.6" font-size="14.5" fill="#1F2A48" text-anchor="start" font-weight="800">8月1日起</text><text x="105" y="356.5" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="105" dy="0">接入系统研究的数量上限</tspan><tspan x="105" dy="17.6">四国5件、东北6件</tspan><tspan x="105" dy="17.6">东京11件</tspan></text><rect x="38" y="420.3" width="318" height="80" rx="12" fill="#1F2A48" opacity=".06"/><rect x="36" y="417.3" width="318" height="80" rx="12" fill="#FFFFFF" stroke="#8C96AE" stroke-width="1.2"/><g transform="translate(69 480.3) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><g transform="translate(10 0) scale(1.000)"><g transform="translate(0 0) scale(0.850)"><g transform="translate(-20 -52) scale(1.000)"><polygon points="2,3 42,3 42,55 2,55" fill="#1F2A48" opacity=".08"/><polygon points="0,0 28,0 40,12 40,52 0,52" fill="url(#ccap-f37-2n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="28,0 28,12 40,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="32" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="22" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="32" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><polygon points="-1,-9 4,-20 17,-20 12,-9" fill="#E3F0DA" stroke="#5E9A4A" stroke-width="1.4" stroke-linejoin="round"/></g></g><g transform="translate(-18 -14) scale(1.000)"><ellipse cx="2" cy="4" rx="13" ry="12.3" fill="#1F2A48" opacity=".10"/><circle cx="0" cy="0" r="13" fill="#FFFFFF" stroke="#1F2A48" stroke-width="2"/><line x1="0" y1="-10.1" x2="0" y2="-8.6" stroke="#8E98A8" stroke-width="1.8" stroke-linecap="round"/><line x1="5.1" y1="-8.8" x2="4.7" y2="-8.1" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="8.8" y1="-5.1" x2="8.1" y2="-4.7" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="10.1" y1="-0" x2="8.6" y2="-0" stroke="#8E98A8" stroke-width="1.8" stroke-linecap="round"/><line x1="8.8" y1="5.1" x2="8.1" y2="4.7" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="5.1" y1="8.8" x2="4.7" y2="8.1" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="0" y1="10.1" x2="0" y2="8.6" stroke="#8E98A8" stroke-width="1.8" stroke-linecap="round"/><line x1="-5.1" y1="8.8" x2="-4.7" y2="8.1" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="-8.8" y1="5.1" x2="-8.1" y2="4.7" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="-10.1" y1="0" x2="-8.6" y2="0" stroke="#8E98A8" stroke-width="1.8" stroke-linecap="round"/><line x1="-8.8" y1="-5.1" x2="-8.1" y2="-4.7" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="-5.1" y1="-8.8" x2="-4.7" y2="-8.1" stroke="#8E98A8" stroke-width="1.2" stroke-linecap="round"/><line x1="0" y1="0" x2="-4.7" y2="-2.7" stroke="#1F2A48" stroke-width="2.6" stroke-linecap="round"/><line x1="0" y1="0" x2="8.1" y2="-0" stroke="#1F2A48" stroke-width="1.8" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="#1F2A48"/><rect x="-3" y="-19" width="6" height="5" rx="1.5" fill="#1F2A48"/></g></g></g><text x="105" y="442.1" font-size="14.5" fill="#1F2A48" text-anchor="start" font-weight="800">10月1日受理起</text><text x="105" y="464" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="105" dy="0">承诺后2个月内</tspan><tspan x="105" dy="17.6">交土地使用权的文件</tspan></text><line x1="18" y1="64" x2="18" y2="441.3" stroke="#8C96AE" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="64" r="7" fill="#FFFFFF" stroke="#1F2A48" stroke-width="2.6"/><circle cx="18" cy="153.9" r="7" fill="#FFFFFF" stroke="#1F2A48" stroke-width="2.6"/><circle cx="18" cy="243.9" r="7" fill="#FFFFFF" stroke="#1F2A48" stroke-width="2.6"/><circle cx="18" cy="333.8" r="7" fill="#FFFFFF" stroke="#1F2A48" stroke-width="2.6"/><circle cx="18" cy="441.3" r="7" fill="#FFFFFF" stroke="#1F2A48" stroke-width="2.6"/></svg></div><p class="c57figline">项目的申请日在各项规则之前还是之后，要付的金额和要交的文件就不同。</p></figure>
+<ul><li><strong>2026年1月5日受理起</strong>。接入系统研究和合同申请，要附上用登记簿等确认土地的文件。</li><li><strong>2026年4月1日起</strong>。保证金从负担金预估额的5%提高到10%，分期支付时第1期为50%以上。</li><li><strong>2026年6月起</strong>。放电一侧和充电一侧的两份合同申请，要一起提交。广域机关把这一点列为受理条件。</li><li><strong>2026年8月1日起</strong>。1家企业同时能持有的接入系统研究数量有了上限：四国电力输配电为5件，东北电力Network为6件，东京电力Power Grid为11件。高压和特别高压合并计算。东京电力Power Grid答复说，即使换了公司，只要实质上是同一家企业，就沿用之前的数量。</li><li><strong>2026年10月1日受理起</strong>。在并网承诺后2个月以内，要提交土地使用权利的文件。交不出来，已确定的并网预约会被取消。</li></ul>
+<p>购买已获承诺的项目时，要按日期看这个2个月的期限是否正在走。如果看不到在期限前完成土地合同的希望，就停下。</p>
+<h2 id="s5">5. 即使权利是真的，也要看接入后的条件</h2>
+<ul><li><strong>非固定（ノンファーム型）接入</strong>。以电线拥挤时会被压低出力为前提的接入。</li><li><strong>出力控制</strong>。用该地区公布的信息，看大概会被压低多少。</li><li><strong>发电侧收费</strong>。放电的一侧，也要承担一部分输电费用。</li></ul>
+<p>把答复书的条件栏和该地区公布的信息放在一起读。在经常拥挤的地方，即使权利完整，能卖电的时间也会变少。</p>
+<p>也有接受充电时间限制、提早并网的路（早期并网追加对策・2025年4月起）。在国家的会议（2026年11月）上，还在讨论安装事故时停止充电的装置、利用空出的容量接入的方案。目前还只是方案。</p>
+<h2 id="check">在自己公司要确认的事</h2>
+<ul class="c57chk"><li>请卖方以原件出示：手上有的是答复书、受理通知还是承诺通知。</li><li>请卖方提供保证金和负担金的转账记录，以及申请日期。</li><li>请卖方向电力公司询问，转移名义时要提交哪些文件。</li></ul>
+<p class="c57next">土地、许可和现场，怎么确认？在 <a class="c57x" target="_top" href="/zh-column-buyer-check-site">37-2</a> 中来看。</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 46 各页"><p class="sxf-lb"><b>COLUMN 46</b>本系列共14篇，您刚读完第8篇。</p><a class="sxf-next" target="_top" href="/zh-column-buyer-check-site" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-k">接着读　COLUMN 37-2 现场</span><span class="sxf-t">土地、许可与现场</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/zh-column-trading" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 46 总览</span><span class="sxf-h">储能电站的买卖如何推进</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-transfer" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 08 转让</span><span class="sxf-h">开发权的转让手续</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-options" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 07 3条路</span><span class="sxf-h">拿到接入系统研究的答复却不建时</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-buyer-structures" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 39 买法</span><span class="sxf-h">储能电站的4种买法</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-buyer-structures-payment" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 39-2 付款</span><span class="sxf-h">建成交付的付款方法</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-buyer-structures-track" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 39-3 业绩</span><span class="sxf-h">运行中储能电站的“业绩”，是哪个时期的数字</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-buyer-structures-spc" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 39-4 买公司</span><span class="sxf-h">连同公司一起买储能电站</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-buyer-check" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 37 电网文件<span class="sxf-here">当前页</span></span><span class="sxf-h">那份“已获承诺”是真的吗</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-buyer-check-site" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 37-2 现场</span><span class="sxf-h">土地、许可与现场</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-buyer-check-equipment" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 37-3 设备</span><span class="sxf-h">蓄电池与电力合同</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-buyer-check-contract" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 37-4 定金</span><span class="sxf-h">定金、解除与拆除</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-foreign-investor" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 24 外资</span><span class="sxf-h">外国公司购买日本的储能电站之前</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-foreign-investor-fefta" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 24-2 外汇法</span><span class="sxf-h">外汇法的申报</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-foreign-investor-tax" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 24-3 土地与税</span><span class="sxf-h">土地与税</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">数字的计算方法</h2>
+<ul class="c57notes"><li>各个量，出自第14次 新一代电力系统工作组 资料2（2026年11月20日）p.3。为高压及以上的合计，中部和中国为2026年8月末的值。4%是169万kW÷约4,400万kW，是同一时点不同的量之间的比较。</li><li>答复的有效期1年、承诺后2个月、2026年10月1日受理起的做法，出自广域机关的资料《发电设备等的电网接入流程》2026年9月版。2个月这一项，如果有理由赶不上并获认可，可以延长到电力公司规定的期间。</li><li>保证金10%，以及分期支付时第1期50%以上，是电网侧储能的规则，适用于电力公司在2026年4月1日以后收到的申请。</li><li>接入系统研究数量的上限，是从申请到答复之间的研究数量。2026年7月31日之前受理的部分，即使超过上限也会答复。</li><li>把答复书打包买卖的说法，是对企业的访谈结果，出自第3次 新一代电力系统工作组 资料4（2025年6月27日）p.9，不是件数或比例。</li><li>东北电力Network的6件，出自该公司2026年7月24日的通知。合并计算的规则和沿用之前数量的做法，出自东京电力Power Grid的 FAQ（Q6・Q14）。</li><li>申请时暂时保留容量、承诺时确定，出自电网接入流程 2026年9月版 p.13〜14。申请后重新调查前提，也在同一页。</li><li>土地文件的2026年1月5日，出自资源能源厅的资料（2025年12月24日）p.4。格式在2025年12月15日修订（广域机关格式集的更新记录）。</li><li>两份合同一起提交的规则，出自电网接入流程2026年6月的修订（修订记录）和 p.22，依据第9次 新一代电力系统工作组（2026年3月27日）的整理。</li><li>充电时间的限制，出自广域机关格式集的更新记录（2025年4月1日那一行）。停止充电装置的方案，出自第14次 新一代电力系统工作组 资料2 p.12〜17（尚未决定）。</li></ul>
+<h2 id="sources">出处</h2>
+<ul class="source-list"><li>关于应对电网侧储能相关的电网课题 p.3・p.12〜17（第14次 新一代电力系统工作组 资料2・资源能源厅・2026年11月20日）（日文：系統用蓄電池に関する系統関連の課題への対応について）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf</a></li><li>发电设备等的电网接入流程 2026年9月版 p.11・p.13〜15・p.22（电力广域运营推进机关）（日文：発電設備等に関する系統アクセスの流れ）<a href="https://www.occto.or.jp/assets/access_nagare_20260928.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/access_nagare_20260928.pdf</a></li><li>关于保证金的计算方法（电力广域运营推进机关・2026年3月18日更新）（日文：保証金の算定方法について）<a href="https://www.occto.or.jp/news/access_oshirase_2020_200917_dengen_kentou.html" target="_blank" rel="noopener">https://www.occto.or.jp/news/access_oshirase_2020_200917_dengen_kentou.html</a></li><li>关于依据输配电等业务指针第103条第3项“同意变更工程费负担金支付条件时”的思路（电力广域运营推进机关・2026年3月18日更新）（日文：送配電等業務指針第103条第3項に基づき「工事費負担金の支払い条件の変更に応じる場合」の考え方について）<a href="https://www.occto.or.jp/" target="_blank" rel="noopener">https://www.occto.or.jp/</a></li><li>电网接入手续所用格式集 更新记录（电力广域运营推进机关）（日文：系統アクセス手続きで用いる様式集 更新履歴）<a href="https://www.occto.or.jp/" target="_blank" rel="noopener">https://www.occto.or.jp/</a></li><li>关于加强发电等设备电网接入手续的规范 p.4（资源能源厅・2025年12月24日）（日文：発電等設備における系統アクセス手続きの規律強化について）</li><li>关于设定每家企业的接入系统研究数量上限（四国电力输配电・2026年7月24日）（日文：一事業者あたりの接続検討数の上限設定について）<a href="https://www.yonden.co.jp/nw/assets/consignment_service/info/jyougen_20260724.pdf" target="_blank" rel="noopener">https://www.yonden.co.jp/nw/assets/consignment_service/info/jyougen_20260724.pdf</a></li><li>面向电网侧储能的迅速并网 p.9（第3次 新一代电力系统工作组 资料4・资源能源厅・2025年6月27日）（日文：系統用蓄電池の迅速な系統連系に向けて）</li><li>关于设定每家企业接入系统研究数量上限的FAQ v2（东京电力Power Grid・2026年7月24日）（日文：一事業者あたりの接続検討数の上限設定に関するFAQ v2）</li><li>每家企业的接入系统研究数量上限设定（东京电力Power Grid・2026年7月24日）（日文：一事業者あたりの接続検討数の上限設定）<a href="https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/20260724_01.html" target="_blank" rel="noopener">https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/20260724_01.html</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/zh-knowledge" class="back-link c57back">← 返回洞见一览</a>
 <!-- scix-related-block:begin -->
 <!-- scix-readnext: 相关文章 -->
 <aside data-scix-readnext style="margin:32px 0;padding:14px 20px 10px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
   <div style="font-size:12px;font-weight:700;color:#555555;letter-spacing:.08em;margin-bottom:2px">相关文章</div>
-  <a target="_top" href="/zh-column-study-reply" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">什么是接入系统研究答复书 ― 3份文件，与最先要看的6处 →</a>
-  <a target="_top" href="/zh-column-equipment" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">什么是接入系统研究的“要否确认” ― 答复后更换储能电池或PCS的手续 →</a>
-  <a target="_top" href="/zh-column-contracts" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">电网侧储能电站要签的5份合同 ― 电线、电力买卖、计划、市场 →</a>
   <a target="_top" href="/zh-column-project-price" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">储能电站，多少钱能买到 ― 权利・完工交付・已并网3个阶段 →</a>
 </aside>
 <!-- scix-guide: glossary -->
 <aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
-  <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary#term-接续研讨接続検討" style="color:#1F2A48">接入系统研究</a>・<a target="_top" href="/zh-glossary#term-储能电站电气事业法" style="color:#1F2A48">储能电站</a>・<a target="_top" href="/zh-glossary#term-合同申请正式回复" style="color:#1F2A48">合同申请</a>・<a target="_top" href="/zh-glossary#term-接续研讨回复书接続検討回答書" style="color:#1F2A48">接入系统研究答复书</a>・<a target="_top" href="/zh-glossary#term-工程费负担金" style="color:#1F2A48">并网工程费分摊</a>／<a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
+  <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
 </aside>
 <!-- scix-related-block:end -->
-<h2>02 — 判定的标尺——一手凭证主义，以及绿·黄·红</h2>
-
-<p>在进入具体要点之前，先立两把贯穿全篇的标尺。</p>
-
-<p><strong>第一，一手凭证主义。</strong>卖方的说明总有一套固定说辞。"和输配电商已经协商过了""工期预计可以缩短""居民已经说明过了""消防说没问题"。这些统统是主张，而非事实。变成事实只有一个条件——它们已被转换为第三方出具的纸面文件（或数据）：一般输配电企业（一般送配電事業者）的书面答复，地方政府、消防的询问答复或协商记录，转账记录、收据，不动产登记，实测数据。凡是无法转换的主张，无论卖方是否有恶意，一律按"未确认"处理。</p>
-
-<p><strong>第二，三色判定。</strong>核查结果不应是"齐备／不齐备"的二值，而应分成三档，才能在实务中派上用场。</p>
-
-<div class="judge-box">
-  <div class="judge"><span class="chip chip-g"></span><div><strong>绿</strong>：一手凭证齐全，风险轻微。可以往前推进。</div></div>
-  <div class="judge"><span class="chip chip-y"></span><div><strong>黄</strong>：有条件。主张存在，但尚未书面化·凭证化。唯有配套下列处理之一，方可推进：把取得凭证设为先决条件、把风险计入价格、以合同中的陈述与保证加以兜底。</div></div>
-  <div class="judge"><span class="chip chip-r"></span><div><strong>红</strong>：否决事由。仅此一点即应放弃该项目，至少应停止支付定金。</div></div>
-</div>
-
-<p>关键在于：不要用"大概没问题吧"把"黄"糊弄过去，并且要事先把"红"定义清楚。核查的不是"文件是否齐备"的清单，而是"文件的内容是否越过了会改变判定的那条线"。比如，看的不是有没有许可通知，而是许可的名义人是谁、该地位能否以合同承继给买方。此后各章，都将围绕这条线——从哪里起算是"黄"、出现什么就是"红"——来展开。各章末的核查清单，统一采用与DD现场相同的"核查内容／所需凭证／红灯"格式，并标注【定金前】【取得前】——应在哪个阶段之前完成核查。</p>
-
-<h2>03 — 电网权利——拆解"我们有接入系统研究答复书"</h2>
-
-<p>项目介绍几乎无一例外，都从"已取得接入系统研究答复书"这一句开始。这一张纸，需从8个角度拆解。</p>
-
-<p><strong>（1）答复书本身的真实性。</strong>核对原件，与广域机构（OCCTO）的最新格式比对。记载事项包括：能否并网、工程概要、所需工期、接入工程费概算，以及有效期（原则为1年）。若只拿得出PDF复印件，就无法排除篡改的可能。有疑义时，需向一般输配电企业查询，直至确认其确实存在。已失效的答复书，不是权利，只是一张纸。</p>
-
-<p><strong>（2）认定权利所处的阶段。</strong>通向并网确定的阶梯共三级：①已获接入系统研究答复 → ②已提交接入合同申请（受理通知）→ ③已获并网许可（许可通知）。接入系统研究答复只是对"能否并网"与概算的回复，并不等于并网已确定。实务中，把①阶段的项目当作"已获许可"来讲的张冠李戴并不罕见，这应按"误标"而非"误认"来对待——也就是红灯。阶段判断的错误，会直接变成价格判断的错误。</p>
-
-<div class="stage-fig">
-  <div class="stage"><div class="stage-no">STEP 1</div><div class="stage-t">已获接入<br>研究答复</div><div class="stage-d">接入系统研究答复书<br>对可否·概算·有效期的回复</div></div>
-  <div class="stage-arrow">›</div>
-  <div class="stage"><div class="stage-no">STEP 2</div><div class="stage-t">已提交<br>接入合同申请</div><div class="stage-d">受理通知</div></div>
-  <div class="stage-arrow">›</div>
-  <div class="stage stage-goal"><div class="stage-no">STEP 3</div><div class="stage-t">已获并网许可</div><div class="stage-d">许可通知<br>＝锁定并网额度</div></div>
-</div>
-<p class="fig-cap">图1｜通向并网确定的三级阶梯及对应文件。STEP 1只是给出研究结果，并非锁定并网额度。</p>
-
-<p><strong>（3）资金凭证。</strong>一旦对方称"保证金·接入工程费已支付"，就在合同书之外索取转账记录·收据。此处，2026年的规则开始发挥作用。自2026年4月以后受理的接入合同申请起，保证金由接入工程费概算额的5%上调至10%；分期支付工程费时，首期支付最低为50%。也就是说，视项目的申请时期不同，本应已投入的金额水平也不同。凡"已支付"的主张拿不出凭证者，处理上应视为无限接近红灯，而非黄灯。</p>
-
-<p><strong>（4）口头主张的书面化。</strong>"工期预计可缩短""与输配电商已协商"——把这类表述写进事业计划的项目不在少数。该追问的是：它们是否已转换为输配电商的书面答复或协商纪要？若未转换，就应把该工期·条件从计划中剔除后重新评估。把毫无依据的工期缩短算进收支，那就不是收支。</p>
-
-<p><strong>（5）名义与承继。</strong>答复书·合同须为卖方（或其关联公司·SPC）的名义。而其地位——接入合同、接入工程费合同、发电量调整供给合同、广域机构的会员资格——能否承继给买方。承继的可否与手续要件，需向一般输配电企业查询并取得书面确认。若无法承继，或承继必须依赖卖方配合却又未写入合同义务，则会在交割后使买方悬空，构成风险。</p>
-
-<p><strong>（6）处于2026年新规的哪一侧。</strong>作为对"占坑"的治理，规则层层叠加：①自2026年1月5日以后的申请起，用地调查结果·不动产登记簿等被列为附件要件；②同年4月起前述保证金10%·首期50%；③同年6月起，放电（发电侧）与充电（需求侧）的合同申请须同时受理；④并网许可后2个月内须提交土地使用权凭证（未提交则取消并网预约）；⑤自2026年8月1日起，同一区域可同时申请的接入系统研究件数设上限。对买方而言的含义是：项目的受理日·申请日落在哪条规则之下，所负的义务与期限就不同。<strong>能证明受理日的证迹本身，已成为一份新的必备文件。</strong>而作为监管收紧的反面，文件齐备的项目愈发稀缺。</p>
-
-<div class="tl">
-  <div class="tl-row"><div class="tl-date">2026.1.5起</div><div class="tl-text">接入系统研究·合同申请须附用地调查结果·不动产登记簿等</div></div>
-  <div class="tl-row"><div class="tl-date">2026.4起</div><div class="tl-text">保证金升至接入工程费概算额的10%（原5%）。分期首期支付最低50%</div></div>
-  <div class="tl-row"><div class="tl-date">2026.6起</div><div class="tl-text">放电（发电侧）与充电（需求侧）合同申请须同时受理</div></div>
-  <div class="tl-row"><div class="tl-date">并网许可＋2个月</div><div class="tl-text">须提交土地使用权凭证。未提交则取消并网预约</div></div>
-  <div class="tl-row"><div class="tl-date">2026.8.1起（拟）</div><div class="tl-text">同一区域可同时申请的接入系统研究件数设上限</div></div>
-</div>
-<p class="fig-cap">图2｜2026年层层叠加的"占坑"治理措施。项目的受理日·申请日，决定它落在哪条规则之下。</p>
-
-<p><strong>（7）使用权的定时炸弹。</strong>（6）中的④，重到应作为独立核查项对待。已获并网许可的项目，若在许可后2个月内拿不出证明土地使用权的文件，并网预约即被取消。对于在收购谈判进行中、这一期限正在倒计时的项目，必须以"天"为单位管理土地合同的完成前景与剩余天数。若期内无望锁定，那就是红灯。</p>
-
-<p><strong>（8）接入的实质内容——非固定式、出力抑制、收费。</strong>即便已获许可，接入条件不同，事业的面貌也会不同。是否为非固定式（non-firm）接入、在优先给电规则中的定位、预计的出力抑制频度、发电侧收费的kW负担，以及该区域·电网的拥堵状况。在长期拥堵的地点，纵使权利完美，运营也可能无法成立。这是一项把接入系统研究答复书的条件栏与区域公开信息相互对照的工作。</p>
-
-<div class="table-scroll"><table class="comparison-table">
-  <tr><th>No.</th><th>核查内容</th><th>所需凭证</th><th>红灯（应止步的界线）</th><th>阶段</th></tr>
-  <tr><td class="no">01</td><td class="em">答复书的真实性·有效期</td><td>答复书原件·与OCCTO最新格式比对·向输配电商查证存在</td><td class="rd">疑似篡改／已失效</td><td class="st">定金前</td></tr>
-  <tr><td class="no">02</td><td class="em">认定权利阶段</td><td>答复书·受理通知·许可通知中，究竟哪一份实际存在</td><td class="rd">阶段被误标</td><td class="st">定金前</td></tr>
-  <tr><td class="no">03</td><td class="em">保证金·接入工程费</td><td>合同书＋转账记录·收据</td><td class="rd">"已支付"却无凭证</td><td class="st">定金前</td></tr>
-  <tr><td class="no">04</td><td class="em">工期·条件的口头主张</td><td>输配电商的书面答复·协商纪要</td><td class="rd">把毫无依据的缩短算进收支</td><td class="st">定金前</td></tr>
-  <tr><td class="no">05</td><td class="em">名义·承继</td><td>接入合同·工程费合同·发调合同·OCCTO会员地位能否承继（输配电商书面答复）</td><td class="rd">无法承继／卖方配合非合同义务</td><td class="st">定金前</td></tr>
-  <tr><td class="no">06</td><td class="em">2026年新规的适用判定</td><td>能证明受理日·申请日的证迹、土地文件提交记录</td><td class="rd">误判所适用的规则</td><td class="st">定金前</td></tr>
-  <tr><td class="no">07</td><td class="em">使用权的期限管理</td><td>土地合同·提交计划·剩余天数管理表</td><td class="rd">许可后2个月内无望完成</td><td class="st">定金前</td></tr>
-  <tr><td class="no">08</td><td class="em">接入条件（非固定式·出力抑制·收费）</td><td>答复书条件栏·区域拥堵／出力抑制公开信息</td><td class="rd">长期拥堵致运营无法成立</td><td class="st">取得前</td></tr>
-</table></div>
-<p class="fig-cap">核查清单①｜电网权利（No.01～08）。全部以"文件的名称"来核查。</p>
-
-<h2>04 — 土地与权原——纸面上的一致，与边界之外</h2>
-
-<p><strong>叠图。</strong>出发点是把不动产登记簿·地籍图·地积测量图与设备布置图叠合。地号·地目·面积·现状是否一致？在布置图上画出地号线后，会发现围栏或进场道路越界压到了邻地——这类发现，只有做过这道工序才会浮现。若地目仍为农地，就直接牵出转用问题（第5章）。</p>
-
-<p><strong>边界。</strong>是否有确定测量与界址确认书。若在边界未定的情况下放置设备，就等于把越界纠纷的火种揣上20年。凡边界现存争议的土地，仅此一点即为红灯。</p>
-
-<p><strong>第三方土地的混入。</strong>常见的遗漏是里道、青道、水路，以及地块与地块之间的空白地。把地籍图与现场相互对照，确认它们是否压在用地内或进场道路上。若确有压占，其难度取决于它是仍在发挥作用的公共物（如现役水路）还是已丧失功能：要取得让渡，从用途废止算起，通常需按半年至一年以上的手续来预估——这是实务上的行情感。要认定所有者·管理者，则需向地方政府或财务局查询。</p>
-
-<p><strong>占用许可。</strong>若进场道路或线路走向涉及河川·道路的占用，则需占用许可书的原件及其能否承继。对于声称许可书"已遗失"的项目，需向许可权者确认能否以补发或续期通知替代。无法重新取得的占用，等同于进场道路消失。</p>
-
-<p><strong>租地的情形。</strong>租赁权·地上权的对抗要件（是否登记）、登记簿乙区的抵押权，以及地主对让渡·转租的同意。尤其是，在设有优先顺位抵押权的土地上、又未取得地主·抵押权人同意的结构，一次拍卖就会让事业基础灰飞烟灭，故按红灯对待。租金调整条款与合同期限是否覆盖20年事业期，也在此处一并查看。</p>
-
-<div class="table-scroll"><table class="comparison-table">
-  <tr><th>No.</th><th>核查内容</th><th>所需凭证</th><th>红灯（应止步的界线）</th><th>阶段</th></tr>
-  <tr><td class="no">09</td><td class="em">登记·地籍图与现状的一致</td><td>不动产登记簿·地籍图·地积测量图·设备布置图的叠合</td><td class="rd">重大不一致</td><td class="st">定金前</td></tr>
-  <tr><td class="no">10</td><td class="em">边界</td><td>确定测量图·界址确认书</td><td class="rd">边界争议现存</td><td class="st">取得前</td></tr>
-  <tr><td class="no">11</td><td class="em">里道·青道·水路的混入</td><td>地籍图＋现场确认、地方政府·财务局的答复</td><td class="rd">与有功能的公共物重叠＋难以让渡</td><td class="st">定金前＋取得前</td></tr>
-  <tr><td class="no">12</td><td class="em">占用许可</td><td>许可书原件＋向许可权者确认承继</td><td class="rd">无法重新取得</td><td class="st">定金前</td></tr>
-  <tr><td class="no">13</td><td class="em">租地·抵押·地主同意</td><td>租赁合同·登记乙区·地主让渡转租同意书</td><td class="rd">优先顺位抵押×无同意</td><td class="st">定金前</td></tr>
-</table></div>
-<p class="fig-cap">核查清单②｜土地与权原（No.09～13）。不动产登记簿·地籍图，买方可自行取得。</p>
-
-<h2>05 — 法令与许可——立足于2024～2026年的修法潮</h2>
-
-<p><strong>城市规划法。</strong>2025年4月8日国家发布的通知（国都计第7号）明确，电网侧储能电池可能构成"第一种特定工作物"。若伴随一定规模的场地平整等，即成为开发许可对象；在城市化调整区域，还须经过选址基准（第34条第14号等）的审查。此处最严苛的，是<strong>明明位于调整区域、地方政府却尚未制定审查基准的情形</strong>。没有基准的地方，目前难以指望取得许可，无法设置——也就是红灯。各地方政府正处于陆续完善基准的阶段，地域差异极大。不要凭"应该能建吧"，而要以地方政府的书面答复作为凭证。</p>
-
-<p><strong>消防·危险物。</strong>随消防厅示范条例的修订（2024年1月施行），各地方政府的火灾预防条例已将监管单位改为kWh。锂离子电池大致在超过20kWh时须申报，并按储存量要求与建筑物等保持间隔距离（3m为一项基准），无法取得间隔时则要求采取防止延烧措施。多个集装箱的容量如何合算等问题，实际上各辖区消防在运用上存在差异，凭证为申报存根与事前协商记录。凡间隔不足尚未解决、仍停在"协商中"的项目，无法往前推进。此外，因电解液构成危险物（第四类），视数量而定，还会牵涉危险物设施的监管与保安监督者的选任。</p>
-
-<p><strong>电气事业法。</strong>作为储能电站，需申报保安规程·选任主任技术者·完成使用前自我确认。在结构上应先了解：高压2MW／8MWh级低于工程计划申报的门槛（出力1万kW·容量8万kWh），因此与特别高压（日本的电压分类，非中国800kV级的UHV）的大型项目不同，不属于国家介入的法定核查——工程计划申报·使用前自主检查·安全管理审查——的对象。<strong>正因为在该规模上法定第三方核查较轻，买方一侧自主核查的兜底价值才相对更高。</strong>未经申报即擅自运行的既有项目，根本不在讨论之列，直接红灯。</p>
-
-<p><strong>选址相关的其他事项。</strong>视候选地而定，还有农地转用（第一种农地原则上不得转用）、林地开发、填土规制法的规制区域、砂防三法、河川法。以许可证原件核查，"拟申请"计为黄灯，并连同进度风险一并评估。</p>
-
-<p>本章的套路只有一个：法定基准明确者，凭条文·告示·许可证；地方政府裁量大者，凭书面查询的答复。不留下任何一个"大概没问题"。</p>
-
-<div class="table-scroll"><table class="comparison-table">
-  <tr><th>No.</th><th>核查内容</th><th>所需凭证</th><th>红灯（应止步的界线）</th><th>阶段</th></tr>
-  <tr><td class="no">14</td><td class="em">城市规划法（第一种特定工作物·开发许可）</td><td>地方政府书面答复（是否构成·是否需许可·有无审查基准）·开发许可证</td><td class="rd">调整区域×审查基准未制定</td><td class="st">定金前</td></tr>
-  <tr><td class="no">15</td><td class="em">消防·危险物（kWh监管·间隔）</td><td>申报存根·事前协商记录（间隔·合算的处理）</td><td class="rd">间隔不足未解决</td><td class="st">定金前＋取得前</td></tr>
-  <tr><td class="no">16</td><td class="em">电气事业法（储能电站的保安）</td><td>保安规程申报存根·主任技术者选任（外部委托批准）·使用前自我确认结果</td><td class="rd">未申报即运行</td><td class="st">定金前</td></tr>
-  <tr><td class="no">17</td><td class="em">农地·森林·填土·砂防·河川</td><td>转用许可·林地开发许可·区域指定确认·各许可证原件</td><td class="rd">第一种农地等不得转用</td><td class="st">定金前</td></tr>
-</table></div>
-<p class="fig-cap">核查清单③｜法令与许可（No.14～17）。地方政府裁量大的项目，凭证用书面查询的答复，而非口头。</p>
-
-<h2>06 — 设备的网络安全——以买方之眼读JC-STAR</h2>
-
-<p>面向2027年，设备选型又加入了一条新的坐标轴：JC-STAR——由IPA运营的IoT产品安全符合性标签制度。随并网技术要件（电网导则）的修订，制度建设正朝这一方向推进：<strong>高压·特别高压自2027年4月以后的接入合同申请起，以使用★1符合产品为前提</strong>（低压不足50kW为同年10月）。起点是"接入合同申请受理完成之日"而非"并网日"，这一点会直接影响开发进度。</p>
-
-<p>作为买方，需把握三点。</p>
-
-<p><strong>第一，★等级的含义。</strong>★1为16项基线要求（强制修改初始密码、安全通信、证明不含已知漏洞等），评估方式为自我符合声明。★2亦为自我符合声明，直到★3·★4才切换为第三方认证。并网层面当前所要求的是★1，并非★数越多对并网越有利。</p>
-
-<table class="comparison-table">
-  <tr><th>等级</th><th>评估方式</th><th>定位</th></tr>
-  <tr><td class="em">★1</td><td>自我符合声明</td><td>16项基线要求。并网当前所要求的水平</td></tr>
-  <tr><td class="em">★2</td><td>自我符合声明</td><td>—</td></tr>
-  <tr><td class="em">★3·★4</td><td>第三方认证</td><td>—</td></tr>
-</table>
-<p class="fig-cap">图3｜JC-STAR的符合等级与评估方式。★1·★2基于厂商声明——正因如此才需对登记加以查证。</p>
-
-<p><strong>第二，声明制导致的查证必要。</strong>★1可基于厂商声明取得。也就是说，"符合★1"的说明，本身即为一项主张。到IPA的符合产品清单中，比对目标型号是否确已登记——这里同样直接套用一手凭证主义。此外，符合标签设有有效期（自签发起最长2年，可延长），这一点在投运后也是一项管理事项。</p>
-
-<p><strong>第三，对象设备的划界。</strong>对象为"采用IP通信的控制类设备"，核心是PCS与EMS，此外BMS、网关等亦可能纳入。"只要让一台网关符合就能整体规避"与"凡接入网络的设备一律需要"，两种说法都不对。应从项目设备清单中梳理出采用IP通信的控制设备，逐一与清单比对。</p>
-
-<p>对当下所购项目的含义很明确：即便是在2027年4月之前就推进到接入合同申请的项目，在日后的扩建·设备更新，乃至转售场景中，符合状况也必然被追问。以未符合设备构成的项目，应把更换费用与进度影响计入评估；而在补贴领域，符合与否已开始被列为拨付要件。关于制度细节与适用起点，另有<a class="xref" target="_top" href="https://www.scix.co.jp/zh-column-jcstar">JC-STAR解读专栏</a>加以深入。要按型号核对登记，可用<a class="xref" target="_top" href="https://www.scix.co.jp/zh-column-jcstar-2027-list">附登记编号的储能电池·PCS·BMS·EMS认证产品清单</a>。</p>
-
-<div class="table-scroll"><table class="comparison-table">
-  <tr><th>No.</th><th>核查内容</th><th>所需凭证</th><th>红灯（应止步的界线）</th><th>阶段</th></tr>
-  <tr><td class="no">18</td><td class="em">适用起点判定（2027年4月×接入合同申请时期）</td><td>接入合同申请的时期·开发进度</td><td class="rd">—（适用后×未符合构成，按黄灯处理并计入重新设计费用）</td><td class="st">定金前</td></tr>
-  <tr><td class="no">19</td><td class="em">对象设备梳理（采用IP通信的控制设备）</td><td>设备清单·通信构成图</td><td class="rd">—（若构成无法确定，则把确定构成设为先决条件）</td><td class="st">取得前</td></tr>
-  <tr><td class="no">20</td><td class="em">★1符合的存在确认</td><td>在IPA符合产品清单中比对型号·标签有效期</td><td class="rd">—（未登记则按黄灯处理并计入更换费用·工期影响）</td><td class="st">取得前</td></tr>
-</table></div>
-<p class="fig-cap">核查清单④｜设备安全（No.18～20）。当前不作否决（红灯），而是以计入费用与工期的方式处理的领域。</p>
-
-<h2>07 — 设备·劣化·容量保证——用书面与实测确认这是不是能撑20年的机器</h2>
-
-<p>储能电站价值的实体，归根到底是电池。此处若无法核查，那就等于只买了个壳。</p>
-
-<p><strong>电芯的来历。</strong>厂商不只看公司名，还要看量产业绩·财务实力·在日本的供货业绩。化学体系（LFP还是NMC＝三元），以及制造年份。三元在能量密度上占优，但热失控时的行为更棘手，在消防协商·保险·居民说明各环节的难度都会上升。国内外众多火灾案例都与三元有关，这是买方应了解的背景。此外，电芯即使存放于仓库期间也会持续日历劣化。请以制造年月来核查"新品"的定义。</p>
-
-<p><strong>容量保证的实质内容。</strong>要核查的不是有没有保证，而是保证书的但书条款。①保证期间，以及期末（EOL）所保证的SOH（健康度）——<strong>EOL时SOH低于70%的保证水平，意味着事业后半段将日渐衰减，是一条警戒线</strong>。②作为保证前提的运营条件——年循环次数、充放电倍率、SOC运营区间、温度条件。此处若与实际运营计划（聚合商的运营方针）相左，保证便形同一纸空文。<strong>凡没有容量保证、或保证条件与运营计划始终不匹配的项目，均可按红灯对待。</strong></p>
-
-<p><strong>若是已投运项目，看实际数据。</strong>首要凭证是销售与运行记录——各市场的收益月报、投标·成交数据、不平衡量实际数据、可用率。设备一旦停机，必然反映在销售上，因此仅凭这叠数字，就能相当精确地看出运营质量与设备健康度。即便要确认SOH（健康度），通常也无需解析BMS原始日志；厂商或EMS定期发布的报告、容量保证下的SOH报告值即可。可以用实际数据而非样本值来核查，正是购买已投运项目的最大优点；反过来，对披露收益月报态度扭捏的卖方，这本身就是一个信号。</p>
-
-<p><strong>PCS与电网侧要件。</strong>认证的取得情况、功率因数·FRT等整定是否与接入条件相符，以及零部件供应年限与维护体制。PCS是一种10～15年就要纳入更新视野的设备，其费用与供应可持续性也会影响出口价格。</p>
-
-<p><strong>作出保证者的信用。</strong>再长的20年容量保证，若保证主体10年后已不存在，也只是一张纸。若为海外厂商，看其日本法人的实体与资本；若为EPC，看完工保证·瑕疵担保的支撑。设备的话题，最终都汇入信用的话题（第10章）。</p>
-
-<p><strong>竣工文件。</strong>竣工图、单线接线图、试验成绩书、使用前自我确认结果。既有项目若这些不齐备，将来每次改造·整改都要持续支付"没有图纸"的成本。关于运营阶段维护责任的空白，另在<a class="xref" target="_top" href="https://www.scix.co.jp/zh-column-om">《当储能电站停机时，谁来修》</a>中详述。</p>
-
-<div class="table-scroll"><table class="comparison-table">
-  <tr><th>No.</th><th>核查内容</th><th>所需凭证</th><th>红灯（应止步的界线）</th><th>阶段</th></tr>
-  <tr><td class="no">21</td><td class="em">电芯的来历</td><td>数据表·型式／认证（JET·UL9540A等）·制造年月·厂商供货业绩</td><td class="rd">无法确定型式·认证</td><td class="st">定金前</td></tr>
-  <tr><td class="no">22</td><td class="em">容量保证的但书</td><td>保证书原件（EOL SOH·年数·循环·温度等前提条件）＋与运营计划的比对</td><td class="rd">无保证／EOL SOH低于70%／与运营不匹配</td><td class="st">取得前</td></tr>
-  <tr><td class="no">23</td><td class="em">运营业绩（已投运项目）</td><td>各市场收益月报·投标／成交数据·不平衡量实际数据·可用率（SOH以厂商·EMS定期报告确认）</td><td class="rd">不披露收益·运行记录</td><td class="st">定金前</td></tr>
-  <tr><td class="no">24</td><td class="em">PCS·维护体制</td><td>认证·整定与接入条件相符·零部件供应年限·维护合同</td><td class="rd">供应中断风险显现</td><td class="st">取得前</td></tr>
-  <tr><td class="no">25</td><td class="em">保证主体的信用</td><td>合同主体（母公司还是日本法人）·财务信息·完工保证／瑕疵担保</td><td class="rd">保证主体存续存疑</td><td class="st">取得前</td></tr>
-  <tr><td class="no">26</td><td class="em">竣工文件</td><td>竣工图·单线接线图·试验成绩书·使用前自我确认结果</td><td class="rd">主要文件缺失</td><td class="st">取得前</td></tr>
-</table></div>
-<p class="fig-cap">核查清单⑤｜设备·劣化·保证（No.21～26）。保证书要读"但书"，而非只看"有无"。</p>
-
-<h2>08 — 只有到现场才看得清的东西——居民·噪音·运入·地基</h2>
-
-<p>在书面核查中最容易漏掉、购买后最易引发纠纷的，正是这一领域。</p>
-
-<p><strong>居民同意的证迹。</strong>把"已说明过"的实质摊开来看：在何时、面向谁、说明了什么——召开通知、出席记录、纪要、问答记录、同意书。同意书的关键在于"谁"的同意，相邻地权人与居委会的意义不同。既无纸面也无录像的说明会，稳妥的做法是当它没开过来对待。此外，还要调查该地区过去是否发生过针对光伏或其他储能电站的反对运动。投运后的20年间，一直做这片地区邻居的，不是卖方，而是买方。</p>
-
-<p><strong>噪音的定量。</strong>冷却风扇与PCS夜里也不停。噪音监管由地方政府按用途区域等分时段规定，最严的夜间在居住类区域大致为40～45dB水平（在用地边界评估）。先从现实说起："离民宅◯m就能买"这种以距离一刀切的做法行不通。若以距离切割，高压级别几乎剩不下能买的项目——因为民宅临近的小规模用地，恰恰是这一级别的典型选址。所以判定线不是距离，而是<strong>随距离而定的三件套</strong>：①基于设备声源数据、针对夜间基准的预测计算书（越近越必需）；②为满足预测所需的隔音措施——布局、隔音墙、低噪音机型——是否已计入设计与费用；③对居民的说明，尤其是邻近地权人同意的证迹。到民宅的距离不是"买或不买"的标准，而是<strong>一个调高所需凭证水平的旋钮</strong>：越近，就把预测提升为实测、把说明提升为逐一同意。唯有当夜间基准的超标即便采取措施也无法消除时——撤退线只在这一处。本要点另在<a class="xref" target="_top" href="https://www.scix.co.jp/zh-column-noise">专论噪音的独立专栏</a>中详述。</p>
-
-<p><strong>运入路线。</strong>电池集装箱与变压器均为40ft集装箱级、总重数十吨的重物，靠全长16m级的拖车运送。前方道路的宽度与转角切角、交叉口的转弯轨迹、路线上桥梁的承重（限重标志）、电线·跨路桥的高度，以及是否需要特殊车辆通行许可及其取得时长。若最后一段为私有道路或农道，还要看通行同意与是否需加固。很多情况纸面地图看不出来，实地跑一趟最为确凿。运不进去的土地，权利再完美也成不了储能电站。</p>
-
-<p><strong>地基与灾害风险。</strong>洪水·内涝·滑坡·海啸各类灾害地图，以及针对预想淹水深度的基础·地面标高设计。地基承载力的依据（地质调查报告书）。若伴随场地平整，还有与填土规制区域的关系。有淹水预想的土地，有时可通过设计应对，但一定会反映在保险费与融资条件上。</p>
-
-<p><strong>现场照片的日期。</strong>看似细枝末节，但请查看项目资料中的现场照片是否标有拍摄日。半年前的照片看不出现状。唯有坐标·地号·照片·现状四点一致，才谈得上"这块地"的事。</p>
-
-<div class="table-scroll"><table class="comparison-table">
-  <tr><th>No.</th><th>核查内容</th><th>所需凭证</th><th>红灯（应止步的界线）</th><th>阶段</th></tr>
-  <tr><td class="no">27</td><td class="em">居民同意的证迹</td><td>说明会纪要·出席记录·问答·同意书（谁的同意）</td><td class="rd">无证迹＋已发生反对</td><td class="st">定金前</td></tr>
-  <tr><td class="no">28</td><td class="em">噪音（随距离而定的三件套）</td><td>针对夜间基准的预测计算书（依ISO 9613-2）·隔音措施的规格与费用计列·邻近地权人同意·（已投运则）夜间实测</td><td class="rd">夜间基准的预测超标即便采取措施也无法消除</td><td class="st">定金前＋取得前</td></tr>
-  <tr><td class="no">29</td><td class="em">运入路线</td><td>运入计划·实地踏勘·特殊车辆通行许可是否需要的梳理·私有道路通行同意</td><td class="rd">物理上无法运入／无同意</td><td class="st">定金前＋取得前</td></tr>
-  <tr><td class="no">30</td><td class="em">地基·灾害风险</td><td>灾害地图输出·地质调查报告书与基础设计的相符</td><td class="rd">位于特别警戒区内／未调查×软弱迹象</td><td class="st">定金前＋取得前</td></tr>
-  <tr><td class="no">31</td><td class="em">现状的一致</td><td>标有拍摄日的现场照片（含进场道路·周边）·与坐标／地号一致</td><td class="rd">现状与资料不一致</td><td class="st">定金前＋取得前</td></tr>
-</table></div>
-<p class="fig-cap">核查清单⑥｜现场（No.27～31）。唯有这一领域，务必在书面之外亲赴现场。</p>
-
-<h2>09 — 电力合同与市场接入——发调·供需合同，由聚合商牵动的那些文件</h2>
-
-<p>如开篇所述，收益额是否合理的评估不在本文范围。但是，<strong>接入收益的体制是否确实存在</strong>，则属于技术核查的范畴。而这套体制并非抽象概念，是由一叠具体的合同与申请构成的。</p>
-
-<p><strong>理解结构。</strong>高压2MW级，单独达不到容量市场·长期脱碳电源拍卖（長期脱炭素電源オークション）的最低投标容量（储能电池为3万kW）。因此收益的支柱，是经由聚合商在辅助服务市场（需給調整市場）·批发市场的运营。也就是说，对这一级别的储能电站而言，聚合商不是备选项，而是前提条件。</p>
-
-<p><strong>合同的两面性——放电是发电，充电是需求。</strong>储能电站在制度上有两副面孔。放电时作为发电侧，需进入与一般输配电企业签订<strong>发电量调整供给合同（即发调合同）</strong>的框架，通常由聚合商作为发电平衡组的代表（发电合同人）担任该合同的当事人。充电时则为需求侧，需签订用以采购充电电力的<strong>与售电企业的供需合同</strong>（也有由聚合商与其旗下零售一体提供的形式）。第3章（6）所述2026年6月的"同时受理"要件，正是把这一两面性——唯有放电侧与充电侧两份合同申请齐备，储能电站方能成立——以制度形式加以明文化。买方需核查的，是把每一份合同分拣清楚：<strong>以谁的名义、能否承继、还是要由买方一侧重新签订</strong>。</p>
-
-<p><strong>由聚合商牵动的文件。</strong>在投运之前，聚合商（特定批发供给企业）一侧推进的手续也在并行：纳入平衡组、计量·地点信息的整备（切换）、计划值同时同量的计划提交体制、若参与辅助服务市场还需EPRX的交易会员资格与各商品的事前审查·实效性确认试验（即能否实际响应指令的测试），以及专线还是简易指令系统的通信建设。这些在文件上不易进入买方视野，但<strong>其中只要有一项未完成，设备建成了收益也无法开始</strong>。准备需以"月"为单位，因此运投进度表上是否载有这些工序，本身就是一项核查内容。</p>
-
-<div class="table-scroll"><table class="comparison-table">
-  <tr><th>No.</th><th>核查内容</th><th>所需凭证</th><th>红灯（应止步的界线）</th><th>阶段</th></tr>
-  <tr><td class="no">32</td><td class="em">接入合同·工程费合同的承继——把与输配电商的合同由卖方转给买方</td><td>合同书＋承继手续的输配电商书面答复</td><td class="rd">未以书面给出承继路径</td><td class="st">定金前</td></tr>
-  <tr><td class="no">33</td><td class="em">发电量调整供给合同（发调）——由输配电商与聚合商（发电BG代表）签订</td><td>合同·纳入BG的确认书</td><td class="rd">无签订·纳入的计划</td><td class="st">取得前</td></tr>
-  <tr><td class="no">34</td><td class="em">供需合同（充电电力的采购）——零售与买方（或与聚合商一体）</td><td>合同书·采购条件</td><td class="rd">充电电力采购方一片空白</td><td class="st">取得前</td></tr>
-  <tr><td class="no">35</td><td class="em">计量·地点信息（切换）</td><td>受电（供给）地点识别号·切换完成通知</td><td class="rd">尚未着手却主张运投日</td><td class="st">取得前</td></tr>
-  <tr><td class="no">36</td><td class="em">计划值同时同量的计划提交体制</td><td>提交体制说明·（已投运则）业绩</td><td class="rd">无体制说明</td><td class="st">取得前</td></tr>
-  <tr><td class="no">37</td><td class="em">EPRX会员·事前审查·实效性确认试验</td><td>会员资格·各商品试验合格通知</td><td class="rd">无取得计划却只有以商品为前提的收支</td><td class="st">取得前</td></tr>
-  <tr><td class="no">38</td><td class="em">通信（专线／简易指令系统）</td><td>通信构成图·开通进度</td><td class="rd">方式与工期未定</td><td class="st">取得前</td></tr>
-  <tr><td class="no">39</td><td class="em">容量市场·LDA登记（若参与）</td><td>电源等信息·期待容量的登记、成交通知</td><td class="rd">无凭证却计列收入</td><td class="st">取得前</td></tr>
-</table></div>
-<p class="fig-cap">核查清单⑦｜电力合同与手续（No.32～39）。名义·格式因一般输配电企业与各商品而异，须逐一以书面确认。其中任何一项未完成，都会造成"建成了却赚不了"。</p>
-
-<p><strong>聚合商合同本身的实质内容。</strong>是否有聚合商合同（或高确定性的内定）。"投运前再定"，意味着收益的支柱一片空白。若有合同——对方是否为已备案特定批发供给事业的企业、可对应的商品（一次至三次备用能覆盖到哪里）、通信要件（专线还是简易指令系统），以及控制用网关是否符合JC-STAR。对应一次调频的聚合商，有时会指定可搭配的PCS·EMS组合，而项目的设备构成是否与该指定相符，需以聚合商的确认书加以锁定。<strong>费率，与其看数字本身，不如看计算基准。</strong>是对市场收益毛额计费，还是对扣除费用后的净额计费，实际到手会完全不同。中途解约与资源替换条款也是必查项——考虑到20年间有更换聚合商的可能。</p>
-
-<p><strong>前提的时效。</strong>2026年，辅助服务市场在三个方向同时发生变动：上限价格下调（19.51日元→15日元/ΔkW·30分，若竞争未改善，已设计好向10日元·7.21日元的分阶段下调）、募集量缩减（由3σ降至相当于1σ）、交易手续费翻倍——单价、数量、成本三者齐动。项目的事业计划是否基于这次修订后的前提来编制——不要原封不动地相信按修订前单价描绘的计划。这不是对收益率的评估，而是对计划书时效的核查。</p>
-
-<p><strong>与电网侧条件的一致。</strong>第3章（8）看过的非固定式·出力抑制·区域拥堵，在此处汇合。在长期拥堵的地点，聚合商再优秀，可操作的余地也很窄。接入条件与运营计划，务必成套阅读。</p>
-
-<h2>10 — 合同·信用·拆除——买方提问最集中的领域</h2>
-
-<p>纵使权利、土地、设备都确凿，合同框架一旦松散，买方就得不到保护。在实际买卖谈判中，买方一侧提问最集中的，其实正是这一领域。（投运后储能电站所缔结合同的全貌，另在姊妹篇<a class="xref" target="_top" href="https://www.scix.co.jp/zh-column-contracts">《电网侧储能电站要签的5份合同》</a>中处理。买卖本身按什么顺序推进——从上架到名义变更——见<a class="xref" target="_top" href="/zh-column-trading">《储能电站的买卖如何推进》</a>。）</p>
-
-<p><strong>定金的结构。</strong>是否受到保全（分别管理·第三方托管等）。对于并网未成、许可未果、使用权期限徒过等不可归责于买方的中止情形，是否有退款条款。<strong>一边索取高额定金——比如买卖价款的四成——一边既无保全也无退款条款的结构，本身就是否决级的危险信号。</strong>处于权利阶段的项目，中止概率不为零，因此中止时钱能否退回的设计，几乎决定了合同框架的好坏。</p>
-
-<p><strong>解除条件的写法。</strong>"当并网工程费分摊（工事費負担金）较概算增加超过◯%时""当并网工期延误超过◯个月时"——是以金额与期限的阈值来写，而非努力条款？分摊金与工期都是会变动的。事先用数字把变动时的出口定好，正是合同的职责；此处含糊的合同书，无异于把变动风险全额转嫁给买方。</p>
-
-<p><strong>信用。</strong>即卖方·EPC·SPC的财务。陈述与保证、容量保证，都只是以作出方存续为前提的承诺。举一个典型的危险结构——<strong>SPC的注册资本低于拆除费用估算额，且无拆除费用的保全措施（积存·担保）的项目。</strong>此种情况下，20年后拆除费用的出处，在结构上根本无处可寻。</p>
-
-<p><strong>拆除的现实。</strong>光伏FIT中的废弃费用外部积存制度，不适用于非FIT的储能电站。锂离子电池的处理要求比一般产业废弃物更严格的管理，而拆除单价可靠的公开行情目前也几乎不存在。可核查的手段，唯有项目个别的拆除估算书。对于连估算都没有的项目，拆除费即为"不明"；不明状态下，无从谈信用。</p>
-
-<p><strong>"黄"的用法。</strong>至此各章出现的"黄"——未书面化、未协商完毕、保证条件不匹配——不是搁置起来的东西，而是<strong>可转换为先决条件·价格调整·陈述与保证的素材</strong>。唯有DD的发现事项反映到合同条款与价格上，核查工作才真正成为对买方的保护。</p>
-
-<div class="table-scroll"><table class="comparison-table">
-  <tr><th>No.</th><th>核查内容</th><th>所需凭证</th><th>红灯（应止步的界线）</th><th>阶段</th></tr>
-  <tr><td class="no">40</td><td class="em">定金的保全·退款</td><td>保全措施（分别管理·第三方托管等）·不可归责中止时的退款条款</td><td class="rd">无保全×高额定金×无退款条款</td><td class="st">定金前</td></tr>
-  <tr><td class="no">41</td><td class="em">解除条件的数值化</td><td>以数值阈值约定分摊金增额·工期延误的条款</td><td class="rd">仅努力条款（变动风险全额转嫁）</td><td class="st">定金前</td></tr>
-  <tr><td class="no">42</td><td class="em">卖方·EPC·SPC的信用</td><td>登记·决算·许可（建筑业等）·业绩</td><td class="rd">SPC注册资本＜拆除费估算×无保全</td><td class="st">定金前</td></tr>
-  <tr><td class="no">43</td><td class="em">拆除费的实在</td><td>项目个别的拆除估算书·把积存或担保等保全写入合同</td><td class="rd">估算不存在（拆除费始终"不明"）</td><td class="st">取得前</td></tr>
-</table></div>
-<p class="fig-cap">核查清单⑧｜合同·信用·拆除（No.40～43）。"黄"不搁置，转换为先决条件·价格·陈述与保证。</p>
-
-<h2>结 — 哪些自己做，哪些从哪一步交给第三方</h2>
-
-<p>至此，我们看完了9大领域·43项要点。最后，整理一下如何把这个整体运转起来。</p>
-
-<p><strong>分成两段。</strong>务实且合理的做法，是把核查分成两段。第一段，是支付定金之前的书面筛查——就本文而言，以第3～6章的文件类为主，在短期内只判定有无致命伤（红灯）。第二段，是取得（交割）之前的全面调查——把现场·实测·信用·定量评估都纳入，逐项深挖。这是一种把核查深度与买方决策时点相匹配的思路。各核查清单右端所标的<strong>【定金前】【取得前】</strong>，就是"应在这两段中的哪一段核查"的参照（"定金前＋取得前"是先在书面上摸个大概、再到现场·实测重新核实的项目）。反过来说，<strong>只要有一处红灯已经显现，就绝不能支付定金。</strong></p>
-
-<p><strong>应立即止步的信号。</strong>把各章的否决条件，归拢成九条。</p>
-
-<div class="redflag-box">
-<div class="rf-head">应立即止步的9个信号</div>
-<ol class="rf-list">
-<li>权利阶段被误标——说明为"已获许可"，拿出来的却只有接入系统研究答复书</li>
-<li>保证金·接入工程费的"已支付"没有缴纳凭证</li>
-<li>位于城市化调整区域，地方政府的选址审查基准尚未制定（现状无设置之路）</li>
-<li>并网许可后2个月须提交的使用权，期内无望完成</li>
-<li>最近民宅极近，夜间噪音的预测超标即便采取措施也无法消除</li>
-<li>无容量保证、EOL的SOH保证低于70%，或保证条件与运营计划不匹配</li>
-<li>SPC的注册资本低于拆除费估算，且拆除费无保全</li>
-<li>被索取高额定金，却无保全·退款条款</li>
-<li>边界争议、无申报运行、第一种农地等无从消解的法律缺陷</li>
-</ol>
-</div>
-
-<p><strong>自己能做的事。</strong>核实本文所列文件的有无并加以索取——也就是开口说"请出示"。与公开信息比对——灾害地图、用途区域、OCCTO的格式、IPA的符合产品清单。以及，把拿不出的文件·答不上的问题记录下来。编一份询问函这件事本身，就是筛选项目的第一道过滤。请把下面这份清单，当作那份询问函的底稿。</p>
-
-<div class="table-scroll"><table class="comparison-table">
-  <tr><th>领域</th><th>向卖方索取的文件（一览）</th></tr>
-  <tr><td class="em">电网·电力合同</td><td>接入系统研究答复书原件·受理通知·并网许可通知·接入合同·接入工程费合同与缴纳凭证·与输配电商的协商记录·发电量调整供给合同（或纳入聚合商BG的确认）·能证明受理日的证迹</td></tr>
-  <tr><td class="em">土地</td><td>登记簿·地籍图·地积测量图·设备布置图（叠合）·确定测量图／界址确认书·租赁合同·地主让渡转租同意书·占用许可书</td></tr>
-  <tr><td class="em">法令·许可</td><td>城市规划（是否构成·基准）的地方政府书面答复·开发许可证·消防申报存根与事前协商记录·保安规程申报存根·主任技术者选任（外部委托批准）·使用前自我确认结果·农地转用等各项许可证</td></tr>
-  <tr><td class="em">设备·保证</td><td>电芯／PCS／EMS的数据表与型式·认证书（JET·UL9540A等）·制造年月·容量保证书原件·性能保证（可用率·RTE）条款·JC-STAR登记的比对结果·单线接线图·竣工图·试验成绩书</td></tr>
-  <tr><td class="em">现场</td><td>标有拍摄日的现场照片（含进场道路·周边）·噪音预测计算书与隔音措施规格（已投运则夜间实测）·居民说明的纪要／出席记录／同意书·地质调查报告书·灾害地图输出·运入计划</td></tr>
-  <tr><td class="em">合同·信用</td><td>买卖合同草案（定金保全·退款·解除各条款）·聚合商合同（费率计算基准·SLA·解约条款）·EPC／O&M合同·拆除估算书与保全措施·卖方／EPC／SPC的登记·决算·许可·实际数据</td></tr>
-</table></div>
-<p class="fig-cap">资料索取清单｜先把这份清单发给卖方。"拿不出来的文件"清单，本身就是该项目的风险清单。</p>
-
-<p><strong>自己难以完成的事。</strong>向一般输配电企业·地方政府·辖区消防·财务局查询并回收书面答复。亲赴现场对居民·噪音·运入·地基的确认与实测。对卖方·EPC·SPC的信用评估。噪音预测、SOH评估、保证条件与运营计划是否一致等定量工作。而最重要的是，<strong>要在支付定金期限这个截止日之内</strong>把这一切做完。每一个单项，调查就能弄清；难的是要把43项要点在期限内、无遗漏地、以凭证为据逐一了结——这靠顺手兼做很难做到。</p>
-
-<p>购买储能电站中的"安心"，既不是遇到一位讨人喜欢的卖方，也不是买得比行情便宜。口头主张被换成一手凭证、"黄"被转换为合同条款、并已确认不存在"红"——这才是安心的真面目。而把这项确认，在购买决策期限之内、成体系地、以无利害关系的第三方之眼来完成的工作，是有名字的。那就是技术尽职调查。</p>
-
-<p>请把本文当作它的整体地图，也当作向卖方发出询问函的底稿。你不必事事亲力亲为。但是，什么已用凭证核实、什么还停在口头主张——唯有这个区分，是买方自身直到最后都不能放手的工作。</p>
-
-<p class="note-small">※本文基于2026年7月时点的制度信息提供参考，无意对个别项目作出评估或招揽特定交易。文中"SOH70%"等部分数值并非法定基准，含实务上的经验参照。噪音的判定框架不以到民宅的距离为准，而以是否符合夜间基准、以及措施·同意的证迹来判定。电力合同·申请的名义与格式，因一般输配电企业·市场商品而异。与地方政府·辖区消防·都道府县运用差异较大的项目一并，务必以个别书面查询加以确认。制度仍在持续修订，适用判断请以最新的一手信息为据。</p>
-
-<p class="note-small"><strong>主要一手信息（2026年7月时点确认）</strong><br>
-·资源能源厅 次世代电力系统工作组 第6～10次会议资料（2025年12月～2026年6月）：并网·接入系统研究·合同申请的受理状况，占坑治理（用地文件的附件要件化，保证金10%·首期支付50%，同时受理的要件化，使用权文件的提交期限，接入系统研究件数上限）<br>
-·OCCTO 发电设备等电网接入业务相关信息公开·《发电设备等电网接入流程》·各类格式（接入系统研究答复书的格式·有效期，发电量调整供给合同的定位）<br>
-·国土交通省 国都计第7号（令和7年4月8日）：电网侧储能电池的第一种特定工作物构成性与开发许可的处理<br>
-·消防厅 令和5年告示第7号等（2024年1月1日施行）：火灾预防条例中储能电池监管改为kWh单位<br>
-·电气事业法·同施行规则：储能电站的保安规程·主任技术者·使用前自我确认，工程计划申报门槛（出力1万kW·容量8万kWh）<br>
-·OCCTO 电网导则研讨会 第20·21次资料（2025年12月16日·2026年3月31日）：JC-STAR★1符合设备并网要件化的方向（高压·特别高压2027年4月，低压2027年10月，起点为接入合同申请受理完成之日）<br>
-·IPA《JC-STAR（安全要件符合评估及标签制度）》制度信息·符合产品清单<br>
-·EPRX 交易规程·会员资格·事前审查／实效性确认试验各要领<br>
-·资源能源厅 制度研讨工作部会 第108～110次资料（2025年10月～2026年1月）：辅助服务市场上限价格·募集量的调整</p>
-
-<a target="_top" href="https://www.scix.co.jp/zh-column-om" class="next-link">
-  <div>
-    <div class="next-link-label">相关文章 / Related</div>
-    <div class="next-link-title">当储能电站停机时，谁来修 — 主任技术者，不修储能电池</div>
-  </div>
-  <span class="next-link-arrow">→</span>
-</a>
-
 <!-- scix-cluster:begin -->
 <p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">本主题的全貌：<a target="_top" href="/zh-guide-buy-sell" style="color:#1F2A48;font-weight:700">日本储能电站买卖指南 →</a></p>
 <!-- scix-cluster:end -->
@@ -619,15 +476,16 @@ strong{color:var(--navy)}
 <div class="author-box">
   <div class="ab-label">本文监修</div>
   <div><span class="ab-name"><a href="/zh-company" target="_top" rel="author">中岛晋也</a></span>（Science X Inc. 代表董事、工学博士）</div>
-  <p style="margin:6px 0 0">从事日本电网侧储能电站的开发、买卖与技术尽职调查。本文基于实际项目的组建与评估经验撰写并监修。</p>
+  <p style="margin:6px 0 0">从事日本电网侧储能电站的开发、买卖与技术尽职调查。本文基于实际项目的组建与评估经验撰写并监修。本中文版译自日文原文，法律与税务事项以日文一手资料为准。</p>
 </div>
 
+</div>
+<!-- scix-column-cta : 1記事1つ。ZH は単一ファネル（/zh-contact）。蓄電所マーケットの画面は日本語・英語のみ -->
 <div class="cta-section">
-  <h3>请在购买前委托技术核查</h3>
-  <p>“已获承诺”的内容，不逐一对照书面文件就无法确认。由与厂商、EPC没有资本关系的本公司工学博士核对书面文件。</p>
+  <h3>在售项目，可按阶段查看</h3>
+  <p>所在都道府县、规模、并网预期时间、推进程度，无需登记即可浏览；只列出已收到接入系统研究答复的项目。价格与资料在蓄电所市场免费登记后可见。持有项目、考虑出售的一方，粗略的清单阶段也可以联系。蓄电所市场的画面只有日文和英文，中文读者请用英文画面：<a target="_top" href="https://dealroom.scix.co.jp/en">蓄电所市场的在售项目（英文页面）</a></p>
   <a target="_top" href="https://www.scix.co.jp/zh-contact" class="cta-btn">联系我们 →</a>
-</div>
-
+  <p style="margin:14px 0 0;font-size:.8em">将打开咨询表单。请在留言栏写明您是买方还是卖方，以及关注的阶段。</p>
 </div>
 
 <!-- scix-entrances:begin -->
@@ -637,33 +495,42 @@ strong{color:var(--navy)}
 </div>
 <!-- scix-entrances:end -->
 
-<!-- ScienceX Footer -->
+<!-- ScienceX Footer — self-contained (zh-CN) -->
 <style>
-  .scix-footer * { margin:0; padding:0; box-sizing:border-box; }
-  .scix-footer { background-color:#1F2A48; color:rgba(255,255,255,0.85); font-family:'Noto Sans SC',sans-serif; font-weight:300; font-size:12.5px; line-height:1.9; padding:44px 28px 32px; width:100%; }
-  .scix-footer-inner { display:flex; flex-direction:column; align-items:center; gap:28px; }
-  .scix-footer-logo img { height:40px; width:auto; display:block; }
-  .scix-footer-info { text-align:center; }
-  .scix-footer-company { margin-bottom:14px; }
-  .scix-footer-company .company-name { font-size:14px; font-weight:500; margin-bottom:6px; letter-spacing:.04em; }
-  .scix-footer-company a { color:rgba(255,255,255,0.85); text-decoration:none; }
-  .scix-footer-company .representative { margin-top:6px; font-size:12px; color:rgba(255,255,255,0.6); }
-  .scix-footer-copyright { font-size:11px; color:rgba(255,255,255,0.45); letter-spacing:.05em; }
-  .scix-footer-divider { width:60px; border:none; border-top:1px solid rgba(255,255,255,0.12); margin:0 auto; }
+  .scix-footer *{margin:0;padding:0;box-sizing:border-box}
+  .scix-footer{background-color:#1F2A48;color:rgba(255,255,255,0.85);font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:300;font-size:12.5px;line-height:1.9;padding:44px 28px 32px;width:100%}
+  .scix-footer-inner{display:flex;flex-direction:column;align-items:center;gap:28px}
+  .scix-footer-logo img{height:48px;width:auto;display:block;opacity:0.95}
+  .scix-footer-info{text-align:center}
+  .scix-footer-copyright{font-size:11px;letter-spacing:0.04em;color:rgba(255,255,255,0.55);margin-top:20px}
+  .scix-footer-company{font-size:12.5px;line-height:2;color:rgba(255,255,255,0.8)}
+  .scix-footer-company .company-name{font-weight:500;font-size:13.5px;color:rgba(255,255,255,0.92);margin-bottom:2px}
+  .scix-footer-company .representative{margin-top:4px;color:rgba(255,255,255,0.6);font-size:12px}
+  .scix-footer-company a{color:rgba(255,255,255,0.8);text-decoration:none;transition:color 0.2s ease}
+  .scix-footer-company a:hover{color:#C49A3C}
+  .scix-footer-divider{width:60px;border:none;border-top:1px solid rgba(255,255,255,0.12);margin:0 auto}
 </style>
+<div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans SC',sans-serif">
+  <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">相关文章</div>
+  <a target="_top" href="/zh-column-buyer-structures" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">储能电站的4种买法 ― 在哪个阶段买，承担哪些风险 →</a>
+  <a target="_top" href="/zh-column-contract-flow" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">从合同申请到开始运行 ― 充电和放电的2份合同，要一起提交 →</a>
+  <a target="_top" href="/zh-column-transfer" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">开发权的转让手续 ― 土地与权利两份合同，以及电力公司的名义 →</a>
+  <a target="_top" href="/zh-column-financing" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">储能电站为什么用现金买 ― 什么是全额自有资金（Full Equity） →</a>
+</div>
+
 <footer class="scix-footer">
   <div class="scix-footer-inner">
     <a href="https://www.scix.co.jp/zh" class="scix-footer-logo" aria-label="ScienceX 首页">
-      <img width="300" height="118" src="https://www.scix.co.jp/img/logo-white.png" alt="ScienceX Science X Inc." loading="lazy">
+      <img width="300" height="118" src="/img/logo-white.png" alt="ScienceX Science X Inc." loading="lazy" />
     </a>
-    <hr class="scix-footer-divider">
+    <hr class="scix-footer-divider" />
     <div class="scix-footer-info">
       <div class="scix-footer-company">
-        <div class="company-name">Science X 股份有限公司（ScienceX）</div>
-        〒103-0016 日本东京都中央区日本桥小网町8-2<br>
+        <div class="company-name">Science X Inc.（赛恩斯艾克斯）</div>
+        日本〒103-0016 东京都中央区日本桥小网町8-2<br>
         BIZMARKS日本桥茅场町<br>
-        电话: <a href="tel:+81366913484">+81-3-6691-3484</a><br>
-        邮箱: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
         <div class="representative">代表董事 中岛晋也（工学博士）</div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
@@ -685,10 +552,10 @@ strong{color:var(--navy)}
         <a href="/zh-privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">隐私政策</a>
       </div>
       <div class="scix-footer-copyright">
-        © 2025–2026 Science X Inc. All Rights Reserved.
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
       </div>
     </div>
   </div>
 </footer>
-
-</body></html>
+</body>
+</html>
