@@ -5032,11 +5032,11 @@ def c56map_html(d, lang):
     if J:
         lead = ("2MW・8MWh の蓄電所1基が、1か月に売り上げる額を、公表データから当社が計算しました（料金を引く前・税抜）。"
                 "いちばん多いのは%s（%s）、いちばん少ないのは%s（%s）です。" % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
-        more = "くわしくは COLUMN 56「2MW の蓄電所は、どこで、いくら稼げるか」（20か月の動き・手元に残る額・市場ごとの内訳）→"
+        more = "くわしくは「2MW の蓄電所は、どこで、いくら稼げるか」（20か月の動き・手元に残る額・市場ごとの内訳）→"
     else:
         lead = ("What one 2MW / 8MWh battery takes in over a month, calculated by ScienceX from published data (before charges, excluding tax). "
                 "Highest: %s (%s). Lowest: %s (%s)." % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
-        more = "More in COLUMN 56, “Where, and how much, can a 2MW battery storage plant earn?” (20 months, money left in hand, by market) →"
+        more = "More in “Where, and how much, can a 2MW battery storage plant earn?” (20 months, money left in hand, by market) →"
     # 数え方の断り（2026-12-16 中島「30分残す形に直す」「市場レポートも更新して」）: 売り切った電池はほとんどの待機を売れない（継続時間30分の決まり）
     keep = ("電池には、いつも30分ぶんの電気を残す数え方です（電気を売り切ると、次に充電するまで、ほとんどの種類の待機を売れないため）。" if J else
             "The battery always keeps 30 minutes of electricity in this count, because once it is empty it cannot sell most kinds of standby until it charges again.")
@@ -5119,8 +5119,8 @@ def c56mini_html(m, lang, prev, foot):
              "All markets + capacity · one 2MW / 8MWh battery · our calculation · before charges, excl. tax")
     sub_d = ("全部の市場＋容量（月の額を日割り）・2MW・8MWh の蓄電所1基・当社の計算・料金を引く前・税抜・毎朝、前の日の分を足します" if J else
              "All markets + capacity (monthly amount split by day) · one 2MW / 8MWh battery · our calculation · before charges, excl. tax · the previous day is added every morning")
-    more_m = ("くわしくは COLUMN 56「2MW の蓄電所は、どこで、いくら稼げるか」→" if J else
-              "More in COLUMN 56, “Where, and how much, can a 2MW battery storage plant earn?” →")
+    more_m = ("くわしくは「2MW の蓄電所は、どこで、いくら稼げるか」→" if J else
+              "More in “Where, and how much, can a 2MW battery storage plant earn?” →")
     data = json.dumps({"m": rows, "d": drows, "sm": sub_m, "sd": sub_d}, ensure_ascii=False, separators=(",", ":"))
     assert "</" not in data
     js = ("(function(){var R=document.getElementById('fl-c56m');if(!R||!R.querySelector)return;var D=%s,mo='%s',im=D.m.length-1,id=D.d.length-1,"

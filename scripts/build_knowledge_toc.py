@@ -21,6 +21,10 @@
   ほかの所（頭の題・検索の欄・終わりの段・下の帯）は触らない。日付で変わる物（新着）は <!--S:knew--> の中だけに置く。
 2026-12-19 目次を、蓄電所の一生の絵とテーマの棚に作り直した（同じ記事は新着と「はじめての3本」のほかは1回だけ）。
 2026-12-20 新着を目次のいちばん上に移し、出てから NEW_DAYS 日の記事の題に「新着」の札を付けた（棚・はじめての3本・畳んだ所の「残り◯本」）。
+2026-12-20 柱の行（表の行に "pillar": "research"）: 中島「２MW蓄電池ってさ、コラムというより毎日更新しているから位置づけ違うよね。市場リサーチに近いよね」→「ぜんぶやって」。
+  「2MW の蓄電所は、どこで、いくら稼げるか」（8頁・住所は /column-bess-earnings… のまま）は市場リサーチの柱になった。表の8行は残し（コラムの台本の
+  ktoc_rows.ensure が行を探す）、目次には本編の1行だけを「市場リサーチ」の札つきの案内として出す。連載の各本は出さない。記事の数・本編の札（構造化データの
+  ItemList・トップの新着・絵・メルマガの下書き）・新着には数えない。はじめての3本の札は、案内の札（「市場リサーチ」の印）にする。
 """
 import datetime
 import hashlib
@@ -95,14 +99,25 @@ def text_of(d, lang):
 
 
 # ---------------------------------------------------------------- 表を読む
+def pillar_slugs(th):
+    """市場リサーチの柱になった本編（"pillar" の印）の slug。"""
+    return {r["slug"] for r in th["rows"] if r.get("pillar")}
+
+
 def rows_of(lang, th):
-    """そのテーマの、その言葉に頁のある行（表の順）。"""
-    return [r for r in th["rows"] if has(lang, r["slug"])]
+    """そのテーマの、その言葉に頁のある行（表の順）。柱の本編は案内の1行として残し、その連載の各本は出さない。"""
+    pil = pillar_slugs(th)
+    return [r for r in th["rows"] if has(lang, r["slug"]) and r.get("of") not in pil]
+
+
+def article_rows(lang, th):
+    """記事として数える行（柱の案内の行を除く）。"""
+    return [r for r in rows_of(lang, th) if not r.get("pillar")]
 
 
 def article_count(lang, tb=None):
-    """目次の棚にある記事の数（棚の「◯本」の合計）。頁の頭の「全N記事」もこの数。"""
-    return sum(len(rows_of(lang, th)) for th in (tb or table())["themes"])
+    """目次の棚にある記事の数（棚の「◯本」の合計）。頁の頭の「全N記事」もこの数。柱の案内の行は数えない。"""
+    return sum(len(article_rows(lang, th)) for th in (tb or table())["themes"])
 
 
 def problems(tb=None):
@@ -166,7 +181,7 @@ def first_date(lang, slug):
 def new_slugs(lang, tb=None):
     """「新着」の札を付ける記事 {slug: 出た日}。本編が新着の連載は、本編だけに付ける（各本には付けない＝札だらけにしない）。"""
     tb = tb or table()
-    rows = [r for th in tb["themes"] for r in rows_of(lang, th)]
+    rows = [r for th in tb["themes"] for r in article_rows(lang, th)]
     days = {r["slug"]: first_date(lang, r["slug"]) for r in rows}
     last = max([d for d in days.values() if d] or [""])
     if not last:
@@ -186,7 +201,7 @@ def hub_cards(lang, tb=None):
     tb = tb or table()
     out = []
     for th in tb["themes"]:
-        for r in rows_of(lang, th):
+        for r in article_rows(lang, th):
             if not r.get("main"):
                 continue
             out.append({"href": col_href(lang, r["slug"]), "cat": theme_id(lang, th), "cat_title": text_of(th["tag"], lang) or "",
@@ -412,18 +427,29 @@ def sec_start(lang, tb):
             continue
         th = ths[st["theme"]]
         pic = kpic(lang, st["slug"], th["key"]) or scene(th["scene"], "kt-pic kt-stp")
+        if st["slug"] in pillar_slugs(th):   # 市場リサーチの柱: 案内の札（新着の札は付けない）
+            cards.append('<a class="kt-st kt-stx" href="%s">%s<span class="kt-stt">%s</span><span class="kt-stl">%s</span><span class="kt-go">%s</span></a>'
+                         % (col_href(lang, st["slug"]), pic, pillar_badge(lang, tb) + esc(text_of(st["t"], lang)), esc(text_of(st["lead"], lang)), esc(ui.get("pillar_go") or ui["read"])))
+            continue
         cards.append('<a class="kt-st" href="%s">%s<span class="kt-stt">%s</span><span class="kt-stl">%s</span><span class="kt-go">%s</span></a>'
                      % (col_href(lang, st["slug"]), pic, new_badge(lang, fresh.get(st["slug"]), tb) + esc(text_of(st["t"], lang)), esc(text_of(st["lead"], lang)), esc(ui["read"])))
     return ('<section class="kt-sec kt-start" id="kt-start" aria-labelledby="kt-start-h">\n<h2 class="kt-h2" id="kt-start-h">%s</h2>\n'
             '<div class="kt-stg">\n%s\n</div>\n</section>\n' % (esc(ui["start_h"]), "\n".join(cards)))
 
 
-def row_html(lang, r, nb=""):
+def pillar_badge(lang, tb):
+    """市場リサーチの柱の札（案内の行・はじめての札の題の頭）。"""
+    return '<span class="kt-xb">%s</span>' % esc(tb["ui"][lang].get("pillar_b") or "")
+
+
+def row_html(lang, r, nb="", tb=None):
     short = short_title(lang, r)
     t = esc(short)
     href = col_href(lang, r["slug"])
     full = page_h1(lang, r["slug"])
     k = ' data-k="%s"' % attr(full) if full and full != short else ""   # 検索は記事の正式な題でも当たる
+    if r.get("pillar"):   # 市場リサーチの柱への案内の1行（記事に数えない・新着の札なし）
+        return '<li class="kt-r kt-x"%s><a class="kt-m kt-xa" href="%s">%s%s</a></li>' % (k, href, pillar_badge(lang, tb or table()), t)
     if r.get("main"):
         num = ' data-num="%s"' % attr(r["num"]) if r.get("num") else ""
         return '<li class="kt-r"%s><a class="kt-m" href="%s"%s>%s%s</a></li>' % (k, href, num, nb, t)
@@ -441,14 +467,14 @@ def sec_shelves(lang, tb):
             continue
         tid = theme_id(lang, th)
         bar.append('<a href="#%s">%s</a>' % (tid, esc(text_of(th["tag"], lang))))
-        lines = [row_html(lang, r, new_badge(lang, fresh.get(r["slug"]), tb)) for r in rows]
+        lines = [row_html(lang, r, new_badge(lang, fresh.get(r["slug"]), tb), tb) for r in rows]
         head, rest = lines[:FOLD], lines[FOLD:]
         # 畳む所で連載が切れても、連載の残りは畳んだ中に続ける（行の字は全部 HTML に在る）
         b = ['<div class="cat-block kt-th" id="%s" data-key="%s">' % (tid, th["key"])]
         if lang == "zh":
             b.append('<span id="%s" class="kt-anc" aria-hidden="true"></span>' % th["id"])
         b.append('<div class="kt-hd">%s<div class="kt-hx"><h2 class="cat-title">%s<span class="kt-n">%s</span></h2><p class="kt-lead">%s</p></div></div>'
-                 % (scene(th["scene"]), esc(text_of(th["q"], lang)), esc(ui["count"].format(n=len(rows))), esc(text_of(th["lead"], lang))))
+                 % (scene(th["scene"]), esc(text_of(th["q"], lang)), esc(ui["count"].format(n=len(article_rows(lang, th)))), esc(text_of(th["lead"], lang))))
         b.append('<ol class="kt-list">\n' + "\n".join(head) + "\n</ol>")
         if rest:
             # 畳んだ中に新着があれば、開く前でも分かるように「残り◯本」の横にも札を出す
@@ -618,6 +644,8 @@ CSS = r"""<style>
 .kt-nt{font-size:14.5px;font-weight:800;line-height:1.5;color:var(--kt-ink);flex:1}
 .kt-nb{display:inline-block;font-size:12px;font-weight:800;line-height:1.5;color:#fff;background:#C2410C;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px;white-space:nowrap}
 .kt-nd .kt-nb{margin-right:0}
+.kt-xb{display:inline-block;font-size:12px;font-weight:800;line-height:1.5;color:#0F7A52;background:#E6F4EE;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px;white-space:nowrap}
+.kt-xa .kt-xb{display:table;margin:0 0 3px}
 .kt-fold summary .kt-nb{margin:0 0 0 8px}
 .kt-pathg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .kt-path{background:#fff;border:1px solid var(--kt-line);border-radius:14px;padding:12px 14px;scroll-margin-top:110px}

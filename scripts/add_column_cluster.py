@@ -39,6 +39,10 @@ if "--root" in sys.argv:
 BASE = "https://www.scix.co.jp"
 B, E = "<!-- scix-cluster:begin -->", "<!-- scix-cluster:end -->"
 LAND = {"land-buyback", "land-lease", "land-value", "land-zoning"}   # 土地の持ち主向け（O16-5・コラムの持ち場の column_blocks.py と同じ4本）
+# 市場リサーチの柱（2026-12-20 中島「２MW蓄電池ってさ、コラムというより毎日更新しているから位置づけ違うよね。市場リサーチに近いよね」→「ぜんぶやって」）。
+# 「2MW の蓄電所は、どこで、いくら稼げるか」の8頁は、パンくずが ホーム › 市場リサーチ › … になり、ナレッジのまとまりの1行も置かない（組むのは column56 の c56build＝
+# c56_research.apply_page）。C3 の並びの字は c56build の update_cluster・assert_hand_edits が見るので残し、ここで外す。
+RESEARCH_PILLAR = re.compile(r"^bess-earnings(?:-[a-z]+)?$")
 
 # まとまり: (柱の頁 {言葉: 住所}, 属するコラムの slug)
 CLUSTERS = {
@@ -98,7 +102,7 @@ def targets():
     out = []
     for _cid, (pillars, slugs) in CLUSTERS.items():
         for slug in slugs.split():
-            if slug in LAND:
+            if slug in LAND or RESEARCH_PILLAR.match(slug):
                 continue
             for lg, pre in (("ja", "column-"), ("en", "en/column-"), ("zh", "zh-column-")):
                 rel = pre + slug + ".html"
