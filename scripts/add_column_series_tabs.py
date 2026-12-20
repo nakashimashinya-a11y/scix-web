@@ -116,11 +116,25 @@ SERIES = [
         ("tax-obligations", "timer", "受けた後", "After", "补贴之后"),
         ("four-labels", "tag", "4つの札", "4 labels", "四张标签"),
     ]),
-    ("COLUMN 47", [
-        ("balancing-saturation", "home", "入口", "Overview", "导读"),
-        ("balancing-saturation-volume", "battery", "募集量", "Volume", "募集量"),
+    ("COLUMN 41", [
+        ("price-cap", "home", "全体", "Overview", "总览"),
+        ("price-cap-why", "pulse", "なぜ10円", "Why ¥10", "下调原因"),
+        ("price-cap-after", "down", "その後", "After", "之后"),
+        ("price-cap-next", "clock", "7.21円", "¥7.21", "7.21日元"),
+        ("bidding-ceiling", "tag", "一定額", "Adder", "一定额"),
+        ("bidding-ceiling-law", "law", "条文", "Rules", "条文"),
+        ("bidding-ceiling-costs", "list", "費用", "Costs", "费用"),
+        ("bidding-ceiling-calc", "calc", "試算", "Calculation", "试算"),
+        ("bidding-ceiling-recovery", "yen", "回収後", "Recovered", "回收后"),
+        ("bidding-ceiling-market", "map", "管区", "Areas", "分区"),
+        ("bidding-ceiling-monitoring", "search", "監視", "Monitoring", "监视"),
+        ("bidding-ceiling-review", "gov", "見直し", "Review", "修订"),
+        ("balancing-saturation", "battery", "飽和", "Saturation", "饱和"),
+        ("balancing-saturation-volume", "bars", "募集量", "Volume", "招标量"),
+        ("balancing-saturation-pumped", "drop", "揚水", "Pumped", "抽蓄"),
         ("balancing-saturation-supply", "factory", "供給", "Supply", "供给"),
-        ("balancing-saturation-floor", "floor", "床", "Floor", "地板价"),
+        ("balancing-saturation-grid", "link", "連系線", "Lines", "联络线"),
+        ("balancing-saturation-floor", "floor", "値段の床", "Floor", "地板价"),
     ]),
     ("COLUMN 48", [
         ("somosomo", "home", "入口", "Overview", "导读"),
@@ -143,13 +157,6 @@ SERIES = [
         ("somosomo-18", "bars", "将来", "Future", "将来"),
         ("somosomo-19", "pin", "場所", "Location", "位置"),
         ("somosomo-20", "yen", "回収", "Payback", "回报"),
-    ]),
-    ("COLUMN 50", [
-        ("bidding-ceiling", "home", "入口", "Overview", "导读"),
-        ("bidding-ceiling-law", "law", "条文", "Rules", "条文"),
-        ("bidding-ceiling-calc", "calc", "試算", "Calculation", "试算"),
-        ("bidding-ceiling-market", "bars", "市場", "Market", "市场"),
-        ("bidding-ceiling-monitoring", "search", "監視", "Monitoring", "监视"),
     ]),
     ("COLUMN 51", [
         ("study-reply", "home", "入口", "Overview", "导读"),
@@ -384,6 +391,7 @@ NUM_AS = {
     "COLUMN 44": ["COLUMN 44", "44-2", "44-3", "44-6", "44-4", "44-5"],
     "COLUMN 28": ["COLUMN 28", "28-2", "28-4", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
     "COLUMN 40": ["COLUMN 40", "40-2", "40-3", "40-4", "COLUMN 49", "COLUMN 49-2", "COLUMN 49-3", "COLUMN 49-4", "COLUMN 08"],
+    "COLUMN 41": ["COLUMN 41", "41-2", "41-3", "41-4", "COLUMN 50", "COLUMN 50-2", "COLUMN 50-6", "COLUMN 50-3", "COLUMN 50-7", "COLUMN 50-4", "COLUMN 50-5", "COLUMN 50-8", "COLUMN 47", "COLUMN 47-2", "COLUMN 47-5", "COLUMN 47-3", "COLUMN 47-6", "COLUMN 47-4"],
 }
 
 

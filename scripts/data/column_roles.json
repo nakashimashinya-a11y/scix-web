@@ -21,7 +21,7 @@
  },
  {
   "from": "/column-area-data",
-  "text": "上限価格の10円化で何がいくら減るかは「天井が、5円下がる — 需給調整市場の上限10円化」へ",
+  "text": "上限価格が19.51円から10円まで下がった歩みは「需給調整市場の上限価格は、いくらか」へ",
   "to": "/column-price-cap"
  },
  {
@@ -36,7 +36,7 @@
  },
  {
   "from": "/column-balancing-market",
-  "text": "需給調整市場の募集量と1σ化 ── 蓄電池の席はどれだけか",
+  "text": "需給調整市場の募集量と1σ化 ― 3分の1にはならなかった",
   "to": "/column-balancing-saturation-volume"
  },
  {
@@ -51,7 +51,7 @@
  },
  {
   "from": "/column-balancing-saturation-volume",
-  "text": "需給調整市場の上限10円化 ── 天井が、5円下がる",
+  "text": "需給調整市場の上限価格は、いくらか ― 19.51円→15円→10円と、その先",
   "to": "/column-price-cap"
  },
  {
@@ -336,7 +336,7 @@
  },
  {
   "from": "/en/column-area-data",
-  "text": "What the 1σ procurement change cut: \"What the 1σ Change Cut\"",
+  "text": "What the 1σ procurement change cut: \"The balancing market's volume sought and the move to 1σ\"",
   "to": "/en/column-balancing-saturation-volume"
  },
  {
@@ -351,7 +351,7 @@
  },
  {
   "from": "/en/column-area-data",
-  "text": "What the ¥10 cap removes: \"Balancing Market Price Cap Falls to ¥10\"",
+  "text": "How the cap came down from ¥19.51 to ¥10: \"What is the price cap in Japan's balancing market?\"",
   "to": "/en/column-price-cap"
  },
  {
@@ -366,7 +366,7 @@
  },
  {
   "from": "/en/column-balancing-market",
-  "text": "What the 1σ Change Cut: Required 0.55, Procured 0.71",
+  "text": "The balancing market's volume sought and the move to 1σ — It did not fall to a third",
   "to": "/en/column-balancing-saturation-volume"
  },
  {
@@ -381,7 +381,7 @@
  },
  {
   "from": "/en/column-balancing-saturation-volume",
-  "text": "Balancing market price cap falls to ¥10 — what disappears",
+  "text": "What is the price cap in Japan's balancing market? — ¥19.51, then ¥15, then ¥10, and what comes next",
   "to": "/en/column-price-cap"
  },
  {
@@ -491,7 +491,7 @@
  },
  {
   "from": "/en/column-price-cap",
-  "text": "What fell through procurement volume (the 1σ change) rather than the price cap: \"What the 1σ Change Cut\"",
+  "text": "What fell through procurement volume (the 1σ change) rather than the price cap: \"The balancing market's volume sought and the move to 1σ\"",
   "to": "/en/column-balancing-saturation-volume"
  },
  {
@@ -521,7 +521,7 @@
  },
  {
   "from": "/zh-column-area-data",
-  "text": "募集量1σ化减掉了什么，见“1σ化究竟减掉了多少”",
+  "text": "募集量1σ化减掉了什么，见“辅助服务市场的招标量与1σ化”",
   "to": "/zh-column-balancing-saturation-volume"
  },
  {
@@ -531,7 +531,7 @@
  },
  {
   "from": "/zh-column-area-data",
-  "text": "上限价降至10日元会减掉多少，见“天花板，下调5日元”",
+  "text": "上限价格由19.51日元降到10日元的经过，见“辅助服务市场的上限价格是多少”",
   "to": "/zh-column-price-cap"
  },
  {
@@ -546,7 +546,7 @@
  },
  {
   "from": "/zh-column-balancing-market",
-  "text": "1σ化究竟减掉了多少 — 必要量0.55、募集量0.71、复合0.97",
+  "text": "辅助服务市场的招标量与1σ化 ― 并没有变成3分之1",
   "to": "/zh-column-balancing-saturation-volume"
  },
  {
@@ -561,7 +561,7 @@
  },
  {
   "from": "/zh-column-balancing-saturation-volume",
-  "text": "天花板，下调5日元 ── 辅助服务市场上限价格降至10日元",
+  "text": "辅助服务市场的上限价格是多少 ― 19.51日元→15日元→10日元，以及之后",
   "to": "/zh-column-price-cap"
  },
  {
@@ -646,7 +646,7 @@
  },
  {
   "from": "/zh-column-price-cap",
-  "text": "不是价格上限、而是招标量（1σ化）减掉了多少，见“1σ化究竟减掉了多少”",
+  "text": "不是价格上限、而是招标量（1σ化）减掉了多少，见“辅助服务市场的招标量与1σ化”",
   "to": "/zh-column-balancing-saturation-volume"
  },
  {

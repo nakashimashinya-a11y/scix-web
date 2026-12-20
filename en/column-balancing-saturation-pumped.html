@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* Figures that do not fit the 712px text column widen beyond it rather than shrinking the type;
+   only when the screen is narrower than that do they scroll sideways inside. */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+.ja-tag{display:inline-block;margin-left:.35em;padding:0 .4em;font-size:.66em;font-weight:700;letter-spacing:.07em;color:#A07916;background:rgba(196,154,60,.15);border-radius:2px;vertical-align:.14em;text-decoration:none}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>Why the balancing market's volume sought did not grow | ScienceX</title>
+<meta name="description" content="2.66 million kW of pumped hydro was secured outside the market, and that amount was subtracted from the volume sought.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/en/column-balancing-saturation-pumped">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-balancing-saturation-pumped">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-balancing-saturation-pumped">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-balancing-saturation-pumped">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-balancing-saturation-pumped">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why the balancing market&#x27;s volume sought did not grow | ScienceX">
+<meta property="og:description" content="2.66 million kW of pumped hydro was secured outside the market, and that amount was subtracted from the volume sought.">
+<meta property="og:url" content="https://www.scix.co.jp/en/column-balancing-saturation-pumped">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why the balancing market&#x27;s volume sought did not grow | ScienceX">
+<meta name="twitter:description" content="2.66 million kW of pumped hydro was secured outside the market, and that amount was subtracted from the volume sought.">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-12-20">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why the balancing market's volume sought did not grow — 2.66 million kW of pumped hydro under negotiated contracts | ScienceX",
+  "description": "2.66 million kW of pumped hydro was secured outside the market, and that amount was subtracted from the volume sought.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "Shinya Nakashima",
+    "url": "https://www.scix.co.jp/en/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://www.scix.co.jp/en/column-balancing-saturation-pumped",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 41",
+    "url": "https://www.scix.co.jp/en/column-price-cap"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.scix.co.jp/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Knowledge",
+      "item": "https://www.scix.co.jp/en/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EPRX and Japan's Balancing Market: A Guide",
+      "item": "https://www.scix.co.jp/en/guide-balancing-market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Why the balancing market's volume sought did not grow — 2.66 million kW of pumped hydro under negotiated contracts",
+      "item": "https://www.scix.co.jp/en/column-balancing-saturation-pumped"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 41 pages"><button type="button" class="sxgo" data-d="l" aria-label="Scroll left" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/en/column-price-cap" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">Overview</span></a></li><li><a class="sxa" target="_top" href="/en/column-price-cap-why" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="sxt">Why ¥10</span></a></li><li><a class="sxa" target="_top" href="/en/column-price-cap-after" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></span><span class="sxt">After</span></a></li><li><a class="sxa" target="_top" href="/en/column-price-cap-next" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sxt">¥7.21</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxt">Adder</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-law" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxt">Rules</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-costs" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span class="sxt">Costs</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-calc" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxt">Calculation</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-recovery" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">Recovered</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-market" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxt">Areas</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-monitoring" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="sxt">Monitoring</span></a></li><li><a class="sxa" target="_top" href="/en/column-bidding-ceiling-review" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg></span><span class="sxt">Review</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg></span><span class="sxt">Saturation</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation-volume" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxt">Volume</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation-pumped" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><span class="sxt">Pumped</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation-supply" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span><span class="sxt">Supply</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation-grid" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="sxt">Lines</span></a></li><li><a class="sxa" target="_top" href="/en/column-balancing-saturation-floor" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></svg></span><span class="sxt">Floor</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="Scroll right" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge" style="color:#555555;text-decoration:none">Knowledge</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/knowledge#cat-ceiling" style="color:#555555;text-decoration:none">Price caps</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/en/guide-balancing-market" style="color:#555555;text-decoration:none">EPRX and Japan's Balancing Market: A Guide</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">Why the balancing market's volume sought did not grow — 2.66 million kW of pumped hydro under negotiated contracts</span></nav>
+<div class="article-header c57head">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 47-5</span>
+      <span class="header-tag">Price ceilings and saturation</span>
+      <time class="header-date" datetime="2026-12-20">2026.12.20</time>
+    </div>
+    <h1>Why the balancing market's volume sought did not grow <br><span class="c57sub">— 2.66 million kW of pumped hydro under negotiated contracts</span></h1>
+  </div>
+</div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">Answer</span>2.66 million kW of pumped hydro was secured outside the market, and that amount was subtracted from the volume sought</h2>
+<figure class="c57fig c57big c57-fig cceil-f47_5-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">Figure 1</span>　Negotiated contracts for pumped hydro in fiscal 2026 (by area)</figcaption><style>figure.cceil-f47_5-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cceil-f47_5-1 svg.c57-svg{display:block;width:100%;height:auto}figure.cceil-f47_5-1 .c57n{display:none}@media(max-width:900px){figure.cceil-f47_5-1 .c57w{display:none}figure.cceil-f47_5-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cceil-f47_5-1 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 497" role="img" aria-label="Contracts grid operators signed directly with pumped hydro in fiscal 2026: Tokyo about 1.2 GW, Chubu up to 0.61 GW, Kansai 0.47 GW, Tohoku up to 0.23 GW, Chugoku about 0.15 GW. Total 2.66 GW. None in Hokkaido." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cceil-f47_5-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cceil-f47_5-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cceil-f47_5-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cceil-f47_5-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cceil-f47_5-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cceil-f47_5-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cceil-f47_5-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cceil-f47_5-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cceil-f47_5-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cceil-f47_5-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cceil-f47_5-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cceil-f47_5-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cceil-f47_5-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cceil-f47_5-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cceil-f47_5-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cceil-f47_5-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cceil-f47_5-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cceil-f47_5-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cceil-f47_5-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><polygon points="631.3,15.8 649.1,35.9 669.3,53.7 694.2,64.4 705.8,68.3 722.5,53.7 719.3,65.1 717.9,76.4 736.0,85.2 724.7,91.0 709.8,97.5 697.2,98.1 668.8,120.5 666.6,132.5 653.7,124.7 622.1,109.5 605.1,119.5 595.1,126.6 609.9,135.7 598.6,137.3 584.3,148.7 582.1,134.1 574.8,115.3 580.2,105.6 588.3,85.5 605.9,91.0 614.0,89.4 618.0,69.9 622.9,66.7 624.8,35.9 624.8,19.7" fill="#EEF0F4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="588.3,154.2 604.5,145.4 618.3,148.3 616.7,159.0 620.8,177.5 627.5,188.2 634.8,209.3 630.2,218.3 623.4,231.0 619.9,250.4 608.6,248.1 605.4,253.0 604.5,266.0 605.4,291.9 600.5,296.1 585.6,293.5 570.8,294.5 557.3,297.7 543.8,296.7 531.6,293.5 520.8,296.7 518.1,298.4 514.6,292.9 520.8,290.3 531.6,286.0 539.8,279.9 553.2,262.1 564.0,252.0 574.8,229.7 576.2,220.6 570.8,196.3 578.9,188.2 576.7,173.6 584.3,169.4" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="530.8,258.5 537.0,248.8 539.8,251.4 538.4,261.1 534.3,265.3 530.8,264.3" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="600.5,296.1 596.4,306.5 594.6,314.6 599.1,325.9 602.4,333.4 591.0,344.4 587.0,352.5 575.4,359.9 573.5,346.3 581.1,337.2 574.0,335.6 569.4,342.7 568.9,351.8 565.4,347.0 555.9,348.6 553.8,353.4 555.9,361.5 547.8,369.6 545.1,358.3 547.8,353.4 541.9,352.8 537.0,342.1 530.3,330.8 542.4,322.7 545.1,309.7 543.8,296.7 557.3,297.7 570.8,294.5 585.6,293.5 600.5,296.1" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="541.9,352.8 538.4,356.0 530.8,369.6 516.8,367.0 498.7,370.3 506.0,363.8 493.8,355.1 487.6,358.3 484.9,365.8 493.8,373.5 493.8,380.0 476.8,386.8 470.6,398.2 472.2,385.8 471.4,372.9 476.3,360.6 482.2,347.0 480.3,334.6 488.4,325.9 496.5,316.2 510.0,309.7 518.1,298.4 520.8,296.7 531.6,293.5 543.8,296.7 545.1,309.7 542.4,322.7 530.3,330.8 537.0,342.1 541.9,352.8" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="472.2,334.6 470.9,325.9 474.9,317.2 487.1,304.8 491.1,295.1 491.1,285.4 495.2,278.9 506.5,274.7 499.2,288.6 497.4,290.3 497.4,296.7 503.3,299.0 514.6,292.9 518.1,298.4 510.0,309.7 496.5,316.2 488.4,325.9 480.3,334.6 472.2,334.6" fill="#EEF0F4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="470.6,398.2 464.7,406.9 453.3,399.4 447.1,382.0 455.2,371.3 455.2,367.0 448.8,367.0 443.4,368.0 434.4,364.1 425.0,365.8 427.7,353.4 429.0,337.2 433.1,335.6 449.3,331.4 454.2,340.5 464.1,340.5 472.2,334.6 480.3,334.6 482.2,347.0 476.3,360.6 471.4,372.9 472.2,385.8 470.6,398.2" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="443.4,369.6 444.7,371.3 439.8,382.0 436.3,382.0 439.0,375.5" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="425.0,365.8 415.5,370.3 400.7,375.1 395.3,376.1 377.8,382.0 375.0,377.7 368.3,384.2 357.5,388.1 342.6,390.7 333.7,390.7 332.7,377.7 346.7,375.5 358.8,367.0 365.1,359.9 379.9,342.7 398.5,338.2 422.3,339.5 429.0,337.2 427.7,353.4 425.0,365.8" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="389.9,386.5 397.5,390.4 407.4,385.2 418.2,377.7 427.7,381.0 433.6,382.6 433.1,387.5 436.3,392.3 421.8,413.4 404.8,405.3 397.5,409.2 389.4,430.6 381.8,424.1 377.8,414.4 362.9,410.1 373.7,406.9 381.8,393.9" fill="#EEF0F4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="335.1,390.7 335.9,398.2 341.3,402.0 355.3,403.0 352.6,413.4 360.2,413.4 361.5,423.1 354.3,435.1 353.4,440.9 348.0,457.1 346.2,474.0 338.6,471.7 326.7,486.3 329.1,474.9 323.8,467.5 326.4,478.2 323.2,480.4 317.0,477.5 316.2,463.6 314.3,453.2 319.2,447.4 324.6,437.7 324.6,428.0 320.2,420.8 315.6,416.6 310.2,426.3 302.1,435.1 304.8,429.6 299.4,421.5 300.8,416.6 296.8,410.1 308.1,406.3 312.9,402.0 319.7,401.4 322.4,393.9 331.8,391.7" fill="#EEF0F4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><g transform="translate(570.8 332.3) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g><g transform="translate(514.1 355) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g><g transform="translate(460.1 371.2) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g><g transform="translate(597.8 222.1) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g><g transform="translate(379.1 367.9) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g><line x1="570.8" y1="310.3" x2="768.2" y2="260" stroke="#6E8C6A" stroke-width="1.2" stroke-linecap="round"/><rect x="768.2" y="243.6" width="206.8" height="32.8" rx="8" fill="#FFFFFF" stroke="#6E8C6A" stroke-width="1.4"/><text x="871.6" y="265.3" font-size="16" fill="#0B1530" text-anchor="middle" font-weight="700">Tokyo about 1.2 GW</text><line x1="514.1" y1="333" x2="768.2" y2="340" stroke="#6E8C6A" stroke-width="1.2" stroke-linecap="round"/><rect x="768.2" y="323.6" width="212.5" height="32.8" rx="8" fill="#FFFFFF" stroke="#6E8C6A" stroke-width="1.4"/><text x="874.5" y="345.3" font-size="16" fill="#0B1530" text-anchor="middle" font-weight="700">Chubu up to 0.61 GW</text><line x1="460.1" y1="349.2" x2="260" y2="340" stroke="#6E8C6A" stroke-width="1.2" stroke-linecap="round"/><rect x="94.5" y="323.6" width="165.5" height="32.8" rx="8" fill="#FFFFFF" stroke="#6E8C6A" stroke-width="1.4"/><text x="177.3" y="345.3" font-size="16" fill="#0B1530" text-anchor="middle" font-weight="700">Kansai 0.47 GW</text><line x1="597.8" y1="200.1" x2="768.2" y2="120" stroke="#6E8C6A" stroke-width="1.2" stroke-linecap="round"/><rect x="768.2" y="103.6" width="223.8" height="32.8" rx="8" fill="#FFFFFF" stroke="#6E8C6A" stroke-width="1.4"/><text x="880.1" y="125.3" font-size="16" fill="#0B1530" text-anchor="middle" font-weight="700">Tohoku up to 0.23 GW</text><line x1="379.1" y1="345.9" x2="260" y2="250" stroke="#6E8C6A" stroke-width="1.2" stroke-linecap="round"/><rect x="19.2" y="233.6" width="240.8" height="32.8" rx="8" fill="#FFFFFF" stroke="#6E8C6A" stroke-width="1.4"/><text x="139.6" y="255.3" font-size="16" fill="#0B1530" text-anchor="middle" font-weight="700">Chugoku about 0.15 GW</text><rect x="663.7" y="59.4" width="161.6" height="30.2" rx="8" fill="#F4F6FA" stroke="#C9CED6" stroke-width="1.4"/><text x="744.5" y="79.1" font-size="14" fill="#4A5568" text-anchor="middle" font-weight="700">None in Hokkaido</text><rect x="93.4" y="42.3" width="166.6" height="35.4" rx="8" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.4"/><text x="176.7" y="65.9" font-size="18" fill="#1F2A48" text-anchor="middle" font-weight="700">Total 2.66 GW</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 518" role="img" aria-label="Contracts grid operators signed directly with pumped hydro in fiscal 2026: Tokyo about 1.2 GW, Chubu up to 0.61 GW, Kansai 0.47 GW, Tohoku up to 0.23 GW, Chugoku about 0.15 GW. Total 2.66 GW. None in Hokkaido." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cceil-f47_5-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cceil-f47_5-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cceil-f47_5-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cceil-f47_5-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cceil-f47_5-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cceil-f47_5-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cceil-f47_5-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cceil-f47_5-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cceil-f47_5-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cceil-f47_5-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cceil-f47_5-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cceil-f47_5-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cceil-f47_5-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cceil-f47_5-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cceil-f47_5-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cceil-f47_5-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cceil-f47_5-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cceil-f47_5-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cceil-f47_5-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><polygon points="258.5,14.2 271.3,28.7 286.0,41.6 303.9,49.3 312.3,52.1 324.4,41.6 322.0,49.8 321.1,58.0 334.1,64.3 325.9,68.5 315.2,73.2 306.1,73.6 285.6,89.8 284.0,98.5 274.7,92.8 251.8,81.8 239.6,89.1 232.3,94.2 243.1,100.8 234.9,102.0 224.5,110.2 223.0,99.6 217.7,86.0 221.6,79.0 227.5,64.5 240.1,68.5 246.0,67.3 248.9,53.3 252.4,50.9 253.8,28.7 253.8,17.0" fill="#EEF0F4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="227.5,114.1 239.2,107.8 249.1,109.9 247.9,117.6 250.9,131.0 255.8,138.7 261.0,153.9 257.7,160.5 252.8,169.6 250.3,183.6 242.1,182.0 239.8,185.5 239.2,194.9 239.8,213.6 236.2,216.6 225.5,214.8 214.8,215.5 205.0,217.8 195.3,217.1 186.5,214.8 178.7,217.1 176.8,218.3 174.2,214.3 178.7,212.4 186.5,209.4 192.4,204.9 202.1,192.1 209.9,184.8 217.7,168.7 218.7,162.1 214.8,144.5 220.6,138.7 219.1,128.2 224.5,125.1" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="185.9,189.5 190.4,182.5 192.4,184.3 191.4,191.3 188.5,194.4 185.9,193.7" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="236.2,216.6 233.3,224.1 232.0,230.0 235.3,238.2 237.6,243.5 229.4,251.5 226.5,257.3 218.1,262.7 216.8,252.9 222.2,246.3 217.1,245.2 213.8,250.3 213.4,256.9 210.9,253.4 204.1,254.5 202.5,258.0 204.1,263.9 198.2,269.7 196.3,261.5 198.2,258.0 193.9,257.6 190.4,249.8 185.5,241.7 194.3,235.8 196.3,226.4 195.3,217.1 205.0,217.8 214.8,215.5 225.5,214.8 236.2,216.6" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="193.9,257.6 191.4,259.9 185.9,269.7 175.8,267.9 162.7,270.2 168.0,265.5 159.2,259.2 154.7,261.5 152.8,266.9 159.2,272.5 159.2,277.2 146.9,282.1 142.5,290.3 143.6,281.4 143.0,272.1 146.5,263.2 150.8,253.4 149.5,244.5 155.3,238.2 161.2,231.1 170.9,226.4 176.8,218.3 178.7,217.1 186.5,214.8 195.3,217.1 196.3,226.4 194.3,235.8 185.5,241.7 190.4,249.8 193.9,257.6" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="143.6,244.5 142.6,238.2 145.6,231.8 154.3,222.9 157.3,215.9 157.3,208.9 160.2,204.2 168.4,201.2 163.1,211.2 161.8,212.4 161.8,217.1 166.0,218.7 174.2,214.3 176.8,218.3 170.9,226.4 161.2,231.1 155.3,238.2 149.5,244.5 143.6,244.5" fill="#EEF0F4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="142.5,290.3 138.2,296.6 130.0,291.3 125.5,278.6 131.3,270.9 131.3,267.9 126.7,267.9 122.8,268.6 116.3,265.8 109.5,266.9 111.4,258.0 112.4,246.3 115.3,245.2 127.0,242.1 130.6,248.7 137.8,248.7 143.6,244.5 149.5,244.5 150.8,253.4 146.5,263.2 143.0,272.1 143.6,281.4 142.5,290.3" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="122.8,269.7 123.7,270.9 120.2,278.6 117.7,278.6 119.6,274.0" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="109.5,266.9 102.7,270.2 91.9,273.7 88.0,274.4 75.4,278.6 73.4,275.6 68.5,280.3 60.8,283.1 50.0,284.9 43.6,284.9 42.8,275.6 52.9,274.0 61.7,267.9 66.2,262.7 76.9,250.3 90.4,247.0 107.5,248.0 112.4,246.3 111.4,258.0 109.5,266.9" fill="#E6F0E4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="84.1,281.9 89.6,284.7 96.8,281.0 104.6,275.6 111.4,277.9 115.7,279.1 115.3,282.6 117.7,286.1 107.2,301.3 94.9,295.5 89.6,298.3 83.8,313.7 78.3,309.1 75.4,302.0 64.6,299.0 72.4,296.6 78.3,287.3" fill="#EEF0F4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><polygon points="44.6,284.9 45.1,290.3 49.0,293.1 59.2,293.8 57.2,301.3 62.7,301.3 63.7,308.3 58.4,317.0 57.8,321.2 53.9,332.9 52.6,345.1 47.1,343.5 38.5,354.0 40.3,345.8 36.4,340.4 38.3,348.1 36.0,349.8 31.5,347.7 30.9,337.6 29.5,330.1 33.1,325.9 37.0,318.9 37.0,311.9 33.8,306.7 30.5,303.7 26.6,310.7 20.8,317.0 22.7,313.0 18.8,307.2 19.8,303.7 16.9,299.0 25.1,296.2 28.6,293.1 33.4,292.7 35.4,287.3 42.2,285.7" fill="#EEF0F4" stroke="#FFFFFF" stroke-width="1.20" stroke-linejoin="round"/><g transform="translate(214.8 243) scale(1.000)"><g transform="translate(0 0) scale(0.420)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g><g transform="translate(173.8 259.4) scale(1.000)"><g transform="translate(0 0) scale(0.420)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g><g transform="translate(134.8 271.1) scale(1.000)"><g transform="translate(0 0) scale(0.420)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g><g transform="translate(234.3 163.4) scale(1.000)"><g transform="translate(0 0) scale(0.420)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g><g transform="translate(76.3 268.7) scale(1.000)"><g transform="translate(0 0) scale(0.420)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g><rect x="189.5" y="95.4" width="151.5" height="28.9" rx="8" fill="#F4F6FA" stroke="#C9CED6" stroke-width="1.4"/><text x="265.2" y="114.1" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="700">None in Hokkaido</text><text x="10" y="382" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">Tokyo about 1.2 GW</text><text x="10" y="404" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">Chubu up to 0.61 GW</text><text x="10" y="426" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">Kansai 0.47 GW</text><text x="10" y="448" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">Tohoku up to 0.23 GW</text><text x="10" y="470" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">Chugoku about 0.15 GW</text><rect x="10" y="478.2" width="142.1" height="31.5" rx="8" fill="#EEF1F7" stroke="#1F2A48" stroke-width="1.4"/><text x="81.1" y="498.9" font-size="15" fill="#1F2A48" text-anchor="middle" font-weight="700">Total 2.66 GW</text></svg></div><p class="c57figline">Tokyo about 1.2 million kW, Chubu up to 610,000kW, Kansai 470,000kW, Tohoku up to 230,000kW, Chugoku about 150,000kW.</p></figure>
+<!-- c57-top:end -->
+</div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">In December 2025, the government expected the volume sought for composite products to grow by 50%. It turned out almost the same as the year before (<a class="c57x" target="_top" href="/en/column-balancing-saturation-volume">47-2</a>). What made the difference was pumped hydro that the grid operators secured outside the market.</p>
+<h2 id="s1">1. The forecast was "composite products up 50%"</h2>
+<p>The Working Group on System Review of the Agency for Natural Resources and Energy gave its forecast at its 109th meeting, on 12 December 2025. Aligning to 1σ equivalent, it expected the volume sought in fiscal 2026 to fall 13% for Primary and Secondary 1 and rise 50% for composite products.</p>
+<p>For April to August, Primary as a whole was 0.71 and composite products 0.97. Of the 608MW drop in Primary, 601MW was in the battery-only category. Composite products did not reach the forecast 50% rise.</p>
+<h2 id="s2">2. Pumped hydro was secured outside the market</h2>
+<p>A pumped hydro plant has reservoirs at the top and bottom of a mountain, and stores electricity by pumping water up. Grid operators can sign contracts directly with these plants. Because the counterparty is chosen rather than found by auction, these are called negotiated contracts (随意契約).</p>
+<p>The volume secured outside the market is subtracted from the market's volume sought. In fiscal 2026, 5 grid operators signed negotiated contracts for pumped hydro.</p>
+<ul><li>Tokyo: about 1.2 million kW (26 May 2026 to 31 March 2027)</li><li>Chubu: up to 610,000kW (from 1 April 2026)</li><li>Kansai: 470,000kW (from 4 April 2026)</li><li>Tohoku: up to 230,000kW (from 1 April 2026)</li><li>Chugoku: about 150,000kW (from 10 June 2026; a new contract)</li></ul>
+<p>Together, 2.66 million kW. The unit prices each company applied for, per kW per hour, were: Tokyo ¥2.19, Chubu ¥2.25, Tohoku ¥3.04, Kansai ¥3.24 and Chugoku ¥4.4. Tokyo doubled from 600,000kW the year before. In effect, it secured outside the market more than Tokyo's volume sought for composite products (1,061MW). Hokkaido did not sign one for fiscal 2026.</p>
+<p>Subtracting the volume sought from the required volume by area gives about 1,400MW in Tokyo, about 980MW in Chubu and about 860MW in Kansai. These are larger than the pumped hydro contracts, which suggests other volumes outside the market, such as contracts to use spare capacity, are also being subtracted.</p>
+<p>The exchange announced a revision of the volume sought with each contract. The notices came on 31 March for Chubu and Tohoku, 1 April for Kansai, 22 May for Tokyo and 8 June for Chugoku. The Chugoku notice was also updated on 29 September and 6 November.</p>
+<p>Up to the previous fiscal year, the practice of subtracting the volume outside the market from the volume sought had a time limit. The government's 109th meeting material gives that limit as March 2026. In fiscal 2026, the volume sought is revised area by area where a negotiated contract is signed.</p>
+<figure class="c57fig c57big c57-fig cceil-f47_5-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">Figure 2</span>　4 forces that move the volume sought</figcaption><style>figure.cceil-f47_5-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cceil-f47_5-2 svg.c57-svg{display:block;width:100%;height:auto}figure.cceil-f47_5-2 .c57n{display:none}@media(max-width:900px){figure.cceil-f47_5-2 .c57w{display:none}figure.cceil-f47_5-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cceil-f47_5-2 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 565" role="img" aria-label="4 forces that move the volume sought. Pushing down: pumped hydro contracts (2.66 GW in fiscal 2026; more when the market is high). Pushing up: solar (planned to grow from 83.59 GW in fiscal 2026 to 96.42 GW in fiscal 2030), large plants (Kashiwazaki-Kariwa Unit 6, 1.356 GW, in commercial operation from 16 April 2026), rising demand (data centres and chip plants, 4.2 GW in fiscal 2030; effect on the volume sought is a few per cent)." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cceil-f47_5-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cceil-f47_5-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cceil-f47_5-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cceil-f47_5-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cceil-f47_5-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cceil-f47_5-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cceil-f47_5-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cceil-f47_5-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cceil-f47_5-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cceil-f47_5-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cceil-f47_5-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cceil-f47_5-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cceil-f47_5-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cceil-f47_5-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cceil-f47_5-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cceil-f47_5-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cceil-f47_5-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cceil-f47_5-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cceil-f47_5-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="332" y="13" width="340" height="128.8" rx="12" fill="#1F2A48" opacity=".06"/><rect x="330" y="10" width="340" height="128.8" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(387 102.4) scale(1.000)"><g transform="translate(0 0) scale(0.800)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g><text x="446" y="38.1" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800"><tspan x="446" dy="0">Pumped hydro</tspan><tspan x="446" dy="22.1">contracts</tspan></text><text x="446" y="84" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700"><tspan x="446" dy="0">2.66 GW in FY2026.</tspan><tspan x="446" dy="18.9">More when the market is</tspan><tspan x="446" dy="18.9">high, less when it is low</tspan></text><line x1="500" y1="142.8" x2="500" y2="171" stroke="#6E8C6A" stroke-width="4" stroke-linecap="round"/><polygon points="500,184 492.9,171 507.1,171" fill="#6E8C6A"/><text x="512" y="169.4" font-size="14.5" fill="#4F6B4C" text-anchor="start" font-weight="800">Pushes down</text><rect x="350" y="190" width="300" height="80" rx="14" fill="#1F2A48"/><text x="500" y="240" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="800">Volume sought</text><rect x="32" y="363" width="300" height="194.7" rx="12" fill="#1F2A48" opacity=".06"/><rect x="30" y="360" width="300" height="194.7" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(180 418) scale(1.000)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><rect x="-40" y="-14" width="3" height="14" rx="0" fill="#6E7785"/><polygon points="-54,-12 -20,-12 -14,-38 -46,-38" fill="#2E4E86" stroke="#1F2A48" stroke-width="0.8" stroke-linejoin="round"/><line x1="-50" y1="-25" x2="-17" y2="-25" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/><line x1="-36" y1="-12" x2="-31" y2="-38" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/><rect x="-3" y="-14" width="3" height="14" rx="0" fill="#6E7785"/><polygon points="-17,-12 17,-12 23,-38 -9,-38" fill="#2E4E86" stroke="#1F2A48" stroke-width="0.8" stroke-linejoin="round"/><line x1="-13" y1="-25" x2="20" y2="-25" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/><line x1="1" y1="-12" x2="6" y2="-38" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/><rect x="34" y="-14" width="3" height="14" rx="0" fill="#6E7785"/><polygon points="20,-12 54,-12 60,-38 28,-38" fill="#2E4E86" stroke="#1F2A48" stroke-width="0.8" stroke-linejoin="round"/><line x1="24" y1="-25" x2="57" y2="-25" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/><line x1="38" y1="-12" x2="43" y2="-38" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/></g></g><text x="44" y="444.1" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">Solar</text><text x="44" y="467.9" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700"><tspan x="44" dy="0">Plan: 83.59 GW in FY2026 →</tspan><tspan x="44" dy="18.9">96.42 GW in FY2030</tspan></text><rect x="352" y="363" width="300" height="194.7" rx="12" fill="#1F2A48" opacity=".06"/><rect x="350" y="360" width="300" height="194.7" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(500 448) scale(1.000)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="46" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="6,-30 12.6,-34.8 12.6,-4.8 6,0" fill="#C9C2B2" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-44,-30 -37.4,-34.8 12.6,-34.8 6,-30" fill="#EDE9DF" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><rect x="-44" y="-30" width="50" height="30" rx="0" fill="#E4E0D6" stroke="#8E8A7E" stroke-width="0.8"/><rect x="10" y="-44" width="34" height="44" rx="0" fill="#F1EEE6" stroke="#8E8A7E" stroke-width="0.8"/><path d="M10,-44 Q27,-74 44,-44 Z" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/></g></g><text x="364" y="474.1" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">Large plants</text><text x="364" y="497.9" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700"><tspan x="364" dy="0">Kashiwazaki-Kariwa Unit 6,</tspan><tspan x="364" dy="18.9">1.356 GW (commercial</tspan><tspan x="364" dy="18.9">operation from 16 Apr 2026)</tspan></text><rect x="672" y="363" width="300" height="194.7" rx="12" fill="#1F2A48" opacity=".06"/><rect x="670" y="360" width="300" height="194.7" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(820 448) scale(1.000)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="52" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="38,-58 46.8,-64.4 46.8,-6.4 38,0" fill="#BCC4D0" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-48,-58 -39.2,-64.4 46.8,-64.4 38,-58" fill="#E9ECF1" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><rect x="-48" y="-58" width="86" height="58" rx="0" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8"/><rect x="-42" y="-52" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-39" cy="-48" r="1.3" fill="#7FD3A8"/><rect x="-26" y="-52" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-23" cy="-48" r="1.3" fill="#7FD3A8"/><rect x="-10" y="-52" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-7" cy="-48" r="1.3" fill="#7FD3A8"/><rect x="6" y="-52" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="9" cy="-48" r="1.3" fill="#7FD3A8"/><rect x="22" y="-52" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="25" cy="-48" r="1.3" fill="#7FD3A8"/><rect x="-42" y="-36" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-39" cy="-32" r="1.3" fill="#7FD3A8"/><rect x="-26" y="-36" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-23" cy="-32" r="1.3" fill="#7FD3A8"/><rect x="-10" y="-36" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-7" cy="-32" r="1.3" fill="#7FD3A8"/><rect x="6" y="-36" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="9" cy="-32" r="1.3" fill="#7FD3A8"/><rect x="22" y="-36" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="25" cy="-32" r="1.3" fill="#7FD3A8"/><rect x="-42" y="-20" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-39" cy="-16" r="1.3" fill="#7FD3A8"/><rect x="-26" y="-20" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-23" cy="-16" r="1.3" fill="#7FD3A8"/><rect x="-10" y="-20" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-7" cy="-16" r="1.3" fill="#7FD3A8"/><rect x="6" y="-20" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="9" cy="-16" r="1.3" fill="#7FD3A8"/><rect x="22" y="-20" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="25" cy="-16" r="1.3" fill="#7FD3A8"/></g></g><text x="684" y="474.1" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">Rising demand</text><text x="684" y="497.9" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700"><tspan x="684" dy="0">Data centres and chip plants:</tspan><tspan x="684" dy="18.9">4.2 GW in FY2030 (effect: a few</tspan><tspan x="684" dy="18.9">per cent)</tspan></text><line x1="180" y1="354" x2="387.7" y2="280.3" stroke="#f47230" stroke-width="4" stroke-linecap="round"/><polygon points="400,276 390.1,287.1 385.4,273.6" fill="#f47230"/><line x1="500" y1="354" x2="500" y2="289" stroke="#f47230" stroke-width="4" stroke-linecap="round"/><polygon points="500,276 507.1,289 492.9,289" fill="#f47230"/><line x1="820" y1="354" x2="612.3" y2="280.3" stroke="#f47230" stroke-width="4" stroke-linecap="round"/><polygon points="600,276 614.6,273.6 609.9,287.1" fill="#f47230"/><text x="512" y="320" font-size="14.5" fill="#A9471A" text-anchor="start" font-weight="800">Pushes up</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 566" role="img" aria-label="4 forces that move the volume sought. Pushing down: pumped hydro contracts (2.66 GW in fiscal 2026; more when the market is high). Pushing up: solar (planned to grow from 83.59 GW in fiscal 2026 to 96.42 GW in fiscal 2030), large plants (Kashiwazaki-Kariwa Unit 6, 1.356 GW, in commercial operation from 16 April 2026), rising demand (data centres and chip plants, 4.2 GW in fiscal 2030; effect on the volume sought is a few per cent)." class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cceil-f47_5-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cceil-f47_5-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cceil-f47_5-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cceil-f47_5-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cceil-f47_5-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cceil-f47_5-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cceil-f47_5-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cceil-f47_5-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cceil-f47_5-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cceil-f47_5-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cceil-f47_5-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cceil-f47_5-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cceil-f47_5-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cceil-f47_5-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cceil-f47_5-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cceil-f47_5-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cceil-f47_5-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cceil-f47_5-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cceil-f47_5-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="10" y="11" width="344" height="100.2" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="8" width="344" height="100.2" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(307 79.1) scale(1.000)"><g transform="translate(0 0) scale(1.000)"><g transform="translate(0 0) scale(0.600)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="-56,0 -18,-62 6,-50 30,-66 58,0" fill="#9DB89A" stroke="#6E8C6A" stroke-width="1" stroke-linejoin="round"/><polygon points="-30,-40 -12,-62 0,-54 -20,-36" fill="#C7D9C4"/><ellipse cx="10" cy="-54" rx="16" ry="5" fill="#5B9BD5"/><ellipse cx="-18" cy="-4" rx="26" ry="6" fill="#5B9BD5"/><path d="M8,-50 Q0,-26 -12,-8" fill="none" stroke="#4E596B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-14" width="14" height="10" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/></g></g></g><text x="20" y="34.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Pumped hydro contracts</text><text x="20" y="56.3" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700"><tspan x="20" dy="0">2.66 GW in FY2026. More</tspan><tspan x="20" dy="17.6">when the market is high, less</tspan><tspan x="20" dy="17.6">when it is low</tspan></text><line x1="180" y1="112.2" x2="180" y2="137.2" stroke="#6E8C6A" stroke-width="3.4" stroke-linecap="round"/><polygon points="180,148.2 173.9,137.2 186.1,137.2" fill="#6E8C6A"/><text x="194" y="136.2" font-size="13.5" fill="#4F6B4C" text-anchor="start" font-weight="800">Pushes down</text><rect x="70" y="154.2" width="220" height="56" rx="12" fill="#1F2A48"/><text x="180" y="190.2" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="800">Volume sought</text><line x1="180" y1="250.2" x2="180" y2="225.2" stroke="#f47230" stroke-width="3.4" stroke-linecap="round"/><polygon points="180,214.2 186.1,225.2 173.9,225.2" fill="#f47230"/><text x="194" y="238.2" font-size="13.5" fill="#A9471A" text-anchor="start" font-weight="800">Pushes up</text><rect x="10" y="261.1" width="344" height="82.6" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="258.1" width="344" height="82.6" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(307 312.6) scale(1.000)"><g transform="translate(0 0) scale(0.600)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="56" ry="4" fill="#1F2A48" opacity=".10"/><rect x="-40" y="-14" width="3" height="14" rx="0" fill="#6E7785"/><polygon points="-54,-12 -20,-12 -14,-38 -46,-38" fill="#2E4E86" stroke="#1F2A48" stroke-width="0.8" stroke-linejoin="round"/><line x1="-50" y1="-25" x2="-17" y2="-25" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/><line x1="-36" y1="-12" x2="-31" y2="-38" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/><rect x="-3" y="-14" width="3" height="14" rx="0" fill="#6E7785"/><polygon points="-17,-12 17,-12 23,-38 -9,-38" fill="#2E4E86" stroke="#1F2A48" stroke-width="0.8" stroke-linejoin="round"/><line x1="-13" y1="-25" x2="20" y2="-25" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/><line x1="1" y1="-12" x2="6" y2="-38" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/><rect x="34" y="-14" width="3" height="14" rx="0" fill="#6E7785"/><polygon points="20,-12 54,-12 60,-38 28,-38" fill="#2E4E86" stroke="#1F2A48" stroke-width="0.8" stroke-linejoin="round"/><line x1="24" y1="-25" x2="57" y2="-25" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/><line x1="38" y1="-12" x2="43" y2="-38" stroke="#7FA1D8" stroke-width="0.7" stroke-linecap="round"/></g></g></g><text x="20" y="284.4" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Solar</text><text x="20" y="306.5" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700"><tspan x="20" dy="0">Plan: 83.59 GW in FY2026 →</tspan><tspan x="20" dy="17.6">96.42 GW in FY2030</tspan></text><rect x="10" y="351.8" width="344" height="100.2" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="348.8" width="344" height="100.2" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(313 421) scale(1.000)"><g transform="translate(0 0) scale(0.600)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="46" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="6,-30 12.6,-34.8 12.6,-4.8 6,0" fill="#C9C2B2" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-44,-30 -37.4,-34.8 12.6,-34.8 6,-30" fill="#EDE9DF" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><rect x="-44" y="-30" width="50" height="30" rx="0" fill="#E4E0D6" stroke="#8E8A7E" stroke-width="0.8"/><rect x="10" y="-44" width="34" height="44" rx="0" fill="#F1EEE6" stroke="#8E8A7E" stroke-width="0.8"/><path d="M10,-44 Q27,-74 44,-44 Z" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/></g></g></g><text x="20" y="375" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Large plants</text><text x="20" y="397.1" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700"><tspan x="20" dy="0">Kashiwazaki-Kariwa Unit 6,</tspan><tspan x="20" dy="17.6">1.356 GW (commercial</tspan><tspan x="20" dy="17.6">operation from 16 Apr 2026)</tspan></text><rect x="10" y="459.9" width="344" height="100.2" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="456.9" width="344" height="100.2" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(310 529.2) scale(1.000)"><g transform="translate(0 0) scale(0.600)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="52" ry="4" fill="#1F2A48" opacity=".10"/><polygon points="38,-58 46.8,-64.4 46.8,-6.4 38,0" fill="#BCC4D0" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-48,-58 -39.2,-64.4 46.8,-64.4 38,-58" fill="#E9ECF1" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><rect x="-48" y="-58" width="86" height="58" rx="0" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8"/><rect x="-42" y="-52" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-39" cy="-48" r="1.3" fill="#7FD3A8"/><rect x="-26" y="-52" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-23" cy="-48" r="1.3" fill="#7FD3A8"/><rect x="-10" y="-52" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-7" cy="-48" r="1.3" fill="#7FD3A8"/><rect x="6" y="-52" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="9" cy="-48" r="1.3" fill="#7FD3A8"/><rect x="22" y="-52" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="25" cy="-48" r="1.3" fill="#7FD3A8"/><rect x="-42" y="-36" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-39" cy="-32" r="1.3" fill="#7FD3A8"/><rect x="-26" y="-36" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-23" cy="-32" r="1.3" fill="#7FD3A8"/><rect x="-10" y="-36" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-7" cy="-32" r="1.3" fill="#7FD3A8"/><rect x="6" y="-36" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="9" cy="-32" r="1.3" fill="#7FD3A8"/><rect x="22" y="-36" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="25" cy="-32" r="1.3" fill="#7FD3A8"/><rect x="-42" y="-20" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-39" cy="-16" r="1.3" fill="#7FD3A8"/><rect x="-26" y="-20" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-23" cy="-16" r="1.3" fill="#7FD3A8"/><rect x="-10" y="-20" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="-7" cy="-16" r="1.3" fill="#7FD3A8"/><rect x="6" y="-20" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="9" cy="-16" r="1.3" fill="#7FD3A8"/><rect x="22" y="-20" width="12" height="11" rx="1.5" fill="#2B375A"/><circle cx="25" cy="-16" r="1.3" fill="#7FD3A8"/></g></g></g><text x="20" y="483.1" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">Rising demand</text><text x="20" y="505.2" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700"><tspan x="20" dy="0">Data centres and chip plants:</tspan><tspan x="20" dy="17.6">4.2 GW in FY2030 (effect: a</tspan><tspan x="20" dy="17.6">few per cent)</tspan></text></svg></div><p class="c57figline">Pumped hydro contracts, rising demand, solar, and large power plants. Arrows show the forces pushing up and pushing down.</p></figure>
+<h2 id="s3">3. When the market is expensive, buying moves outside it</h2>
+<p>Unit prices for negotiated contracts in fiscal 2025 were ¥0.47–1.34 per kW per hour. Converted to 30 minutes, that is ¥0.2–0.7. The contracts work differently from market offers, so they cannot be compared directly. Even so, it is a cheap route for grid operators.</p>
+<p>One reason it is cheap is fixed costs. In Chubu and Tokyo, the counterparties are pumped hydro plants that also hold black start contracts. Black start is the role of starting up without outside power after a major blackout. In the government's after-the-fact check, these negotiated contracts were found not to carry any fixed-cost burden.</p>
+<p>Chugoku Electric Power Transmission &amp; Distribution signed a new negotiated contract in June. The reason was that, after trading moved to the day before, the unit price of buying in the market rose to about the same as the unit price in the pumped hydro application. Chugoku's application price was ¥4.4 per kW per hour.</p>
+<p>The higher market prices are, the more buying moves outside the market. Conversely, if offers in the market grow and prices fall, there is room for buying to return to the market.</p>
+<h2 id="s4">4. There is a rule to raise the volume sought once competition is confirmed</h2>
+<p>The 110th meeting's material says: "If it is confirmed that enough competition is working in the market, how about increasing the volume sought?" 1σ equivalent is not a fixed value.</p>
+<p>The part above 1σ, up to 3σ, is covered by contracts to use the spare capacity of capacity market plants. These contracts settle only the volume of electricity delivered. There is no standby payment.</p>
+<h2 id="s5">5. Forces that will move the volume sought from here</h2>
+<p>4 forces push on the volume sought.</p>
+<ul><li>Rising demand: demand from data centres and semiconductor factories is added on top of the expected national peak demand: 830,000kW in fiscal 2026, 4.2 million kW in fiscal 2030 and 7.62 million kW in fiscal 2035. It affects the everyday part, but its effect on the volume sought is in the order of a few percent.</li><li>Solar: planned to grow from 83.59 million kW in fiscal 2026 to 96.42 million kW in fiscal 2030. Forecast misses and swings grow, pushing the volume sought up.</li><li>Large power plants: the contingency part is set by the largest power plant. Kashiwazaki-Kariwa Unit 6 (1.356 million kW) entered commercial operation on 16 April 2026. It pushes Tokyo's required volume for Primary up. When nuclear runs at night, night-time thermal plants stop, which also works to open up the seats that thermal plants had taken.</li><li>Pumped hydro contracts: they grow when the market is expensive and shrink when it gets cheap.</li></ul>
+<h2 id="check">What to check for your own company</h2>
+<ul class="c57chk"><li>Ask your aggregator whether there are negotiated pumped hydro contracts in your area, and how large they are.</li><li>Ask the same company who is watching the exchange's notices of revisions to the volume sought.</li><li>Ask whoever built your income model what MW they assumed for the volume sought for composite products.</li></ul>
+<p class="c57next">Against the size of the market, when and how many batteries will arrive? <a class="c57x" target="_top" href="/en/column-balancing-saturation-supply">47-3</a> counts applications and the volume connected.</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 41 pages"><p class="sxf-lb"><b>COLUMN 41</b>This series has 18 parts. You have just read part 15.</p><a class="sxf-next" target="_top" href="/en/column-balancing-saturation-supply" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span><span class="sxf-tx"><span class="sxf-k">Read next　COLUMN 47-3 Supply</span><span class="sxf-t">When and where will batteries arrive?</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/en/column-price-cap" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 41 Overview</span><span class="sxf-h">What is the price cap in Japan&#x27;s balancing market?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-price-cap-why" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="sxf-tx"><span class="sxf-n">41-2 Why ¥10</span><span class="sxf-h">Why was the cap lowered to ¥10?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-price-cap-after" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></span><span class="sxf-tx"><span class="sxf-n">41-3 After</span><span class="sxf-h">After the ¥10 cap, how did prices and money move?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-price-cap-next" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sxf-tx"><span class="sxf-n">41-4 ¥7.21</span><span class="sxf-h">Will the balancing market cap fall to ¥7.21?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50 Adder</span><span class="sxf-h">The balancing market&#x27;s second ceiling</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-law" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-2 Rules</span><span class="sxf-h">The latest Balancing Market Guideline</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-costs" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-6 Costs</span><span class="sxf-h">Costs that go into the fixed-cost adder, and income that is subtracted</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-calc" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-3 Calculation</span><span class="sxf-h">Counting the fixed-cost adder from published figures</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-recovery" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-7 Recovered</span><span class="sxf-h">Once fixed costs are recovered, it is ¥0.33</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-market" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-4 Areas</span><span class="sxf-h">Primary offline prices after the ¥10 cap</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-monitoring" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-5 Monitoring</span><span class="sxf-h">Who has watched ΔkW prices, and how</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-bidding-ceiling-review" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 50-8 Review</span><span class="sxf-h">Monitoring the balancing market in fiscal 2027, and proposed revisions to the guideline</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47 Saturation</span><span class="sxf-h">Are batteries saturating Japan&#x27;s balancing market?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation-volume" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47-2 Volume</span><span class="sxf-h">The balancing market&#x27;s volume sought and the move to 1σ</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation-pumped" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47-5 Pumped<span class="sxf-here">You are here</span></span><span class="sxf-h">Why the balancing market&#x27;s volume sought did not grow</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation-supply" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47-3 Supply</span><span class="sxf-h">When and where will batteries arrive?</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation-grid" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47-6 Lines</span><span class="sxf-h">The years interconnection lines link the areas</span></span></a></li><li><a class="sxf-a" target="_top" href="/en/column-balancing-saturation-floor" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 47-4 Floor</span><span class="sxf-h">Where will balancing market prices stop?</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">How the numbers are handled</h2>
+<ul class="c57notes"><li>Contract volumes and periods are values in the Surveillance Commission's 19th and 20th meeting materials and in notices from each company and the exchange. Hokkaido's decision not to sign is based on press reports after the meeting at which it said it would decide after looking at market results.</li><li>Unit prices are fiscal 2025 results in the Surveillance Commission's material and each company's application prices (¥/ΔkW·h).</li><li>The start of each contract is the delivery date from which the volume sought was revised (Tokyo 26 May, Chugoku 10 June; from the 21st meeting's material and the exchange's notices). It is different from the date of the notice.</li><li>That no fixed-cost burden arose is from Material 6 of the 22nd meeting (after-the-fact check of fiscal 2025 negotiated pumped hydro contracts; Chubu and Tokyo).</li><li>608MW and 601MW are differences in the average volume sought per 30 minutes for April to August (counted by ScienceX).</li><li>The demand from data centres and semiconductor factories is from the reference pages of the fiscal 2026 supply plan summary (individually counted items in the demand forecast). Solar is from the same summary.</li></ul>
+<h2 id="sources">Sources</h2>
+<ul class="source-list"><li>Agency for Natural Resources and Energy, Working Group on System Review, 109th meeting, Material 6 (制度検討作業部会 第109回 資料6), 12 December 2025 <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/109_06_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/109_06_00.pdf</a></li><li>Same working group, 110th meeting, Material 4 (同 第110回 資料4), 23 January 2026 <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf</a></li><li>Electricity and Gas Market Surveillance Commission, 19th meeting of the Expert Committee on System Design and Market Surveillance, Materials 5-1 to 5-5, 30 March 2026; 20th meeting, Material 5, 29 May 2026 (電力・ガス取引監視等委員会 第19回 制度設計・監視専門会合 資料5-1〜5-5・第20回 資料5)</li><li>Electric Power Reserve Exchange, "Notice of revision of the volume sought for composite products following a negotiated contract using pumped hydro generators in the Chugoku area" (中国エリアにおける揚水発電機を用いた随意契約の締結に伴う複合市場商品の募集量の見直しのお知らせ), 8 June 2026 (partly updated 29 September and 6 November) <a href="https://www.eprx.or.jp/j_information/docs/news_202611061700.pdf" target="_blank" rel="noopener">https://www.eprx.or.jp/j_information/docs/news_202611061700.pdf</a></li><li>Transmission &amp; Distribution Grid Council, "Outline of and applications for contracts on using spare capacity" (送配電網協議会「余力活用に関する契約の概要と申込」) <a href="https://www.tdgc.jp/yoryoku/outline/" target="_blank" rel="noopener">https://www.tdgc.jp/yoryoku/outline/</a></li><li>Electricity and Gas Market Surveillance Commission, 21st meeting of the Expert Committee on System Design and Market Surveillance, Material 6 (電力・ガス取引監視等委員会 第21回 制度設計・監視専門会合 資料6), 19 June 2026 <a href="https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/pdf/021_06_00.pdf" target="_blank" rel="noopener">https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/pdf/021_06_00.pdf</a></li><li>Same committee, 22nd meeting, Material 6 "Results of the after-the-fact check of fiscal 2025 negotiated pumped hydro contracts" (同 第22回 資料6「2025年度揚水随意契約の事後確認結果について」), 31 July 2026</li><li>Electric Power Reserve Exchange, "Notice of revision of the volume sought for composite products following a negotiated contract using pumped hydro generators in the Tokyo area" (東京エリアにおける揚水発電機を用いた随意契約の締結に伴う複合市場商品の募集量の見直しのお知らせ), 22 May 2026 (partly updated 30 September) <a href="https://www.eprx.or.jp/j_information/docs/news_202609301110.pdf" target="_blank" rel="noopener">https://www.eprx.or.jp/j_information/docs/news_202609301110.pdf</a></li><li>OCCTO, "Demand forecasts for the whole country and by supply area (fiscal 2026)" (全国及び供給区域ごとの需要想定（2026年度）), 21 January 2026</li><li>OCCTO, "Summary of fiscal 2026 supply plans" (2026年度供給計画の取りまとめ), 30 March 2026 <a href="https://www.occto.or.jp/assets/various/kyoukei/torimatome/260330_kyokyukeikaku_torimatome/260330_kyokei_torimatome.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/various/kyoukei/torimatome/260330_kyokyukeikaku_torimatome/260330_kyokei_torimatome.pdf</a></li><li>Japan Atomic Industrial Forum, "Nuclear power reactors in Japan" (日本原子力産業協会「日本の原子力発電炉」), as of 9 November 2026</li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/en/knowledge" class="back-link c57back">← Back to Knowledge</a>
+<!-- scix-related-block:begin -->
+<!-- scix-guide: glossary -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0;font-size:13px;color:#555555">Terms used here: <a target="_top" href="/en/glossary" style="color:#1F2A48">glossary</a></p>
+  <p style="margin:8px 0 0;font-size:13px;color:#555555">Market numbers: <a target="_top" href="/en/research/data" style="color:#1F2A48;font-weight:600">Battery Storage Market Data</a> · <a target="_top" href="/en/research/flash" style="color:#1F2A48;font-weight:600">Battery Storage Market Notes</a></p>
+</aside>
+<!-- scix-related-block:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">The big picture on this topic: <a target="_top" href="/en/guide-balancing-market" style="color:#1F2A48;font-weight:700">EPRX and Japan's Balancing Market: A Guide →</a></p>
+<!-- scix-cluster:end -->
+<!-- scix-entry-end:begin -->
+<p class="scix-entry" data-scix-entry="end" data-placement="col-end" data-nosnippet>To see how this applies to real projects, browse the ones on sale now. <a target="_top" href="https://dealroom.scix.co.jp/en?src=col-balancing-saturation-pumped-en&amp;pos=end" data-cta="col-end" data-cta-target="market">See projects for sale on Chikudensho Market (no sign-up) →</a></p>
+<!-- scix-entry-end:end -->
+<div class="author-box">
+  <div class="ab-label">Supervised by</div>
+  <div><span class="ab-name"><a href="/en/company" target="_top" rel="author">Shinya Nakashima, Ph.D. (Eng.)</a></span> — Representative Director, Science X Inc.</div>
+  <p style="margin:6px 0 0">Works on the development, sale and technical due diligence of grid-scale battery storage plants in Japan. This column is written and supervised on the basis of that hands-on transaction and due-diligence practice. This English edition is a translation of the Japanese original; for legal and tax matters, the Japanese primary sources govern.</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝フォーム、副＝解説ページ -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">Shall we review your deals on post–September 1 prices?</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">We will go through the deals you hold or are evaluating with the prices after the ¥10 cap, and the ¥7.21 step that has not been decided.</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://www.scix.co.jp/en/contact" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">Contact us &rarr;</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">Opens our contact form. Four fields only &mdash; enquiry type, name, company and email. Prices and documents are on Chikudensho Market after free registration.</p>
+  </div>
+</div>
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">Where to go next</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Projects for sale on Chikudensho Market<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">No registration to browse →</span></a><a target="_top" href="/en/contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Selling a project? Contact us<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">We buy it or introduce a buyer →</span></a><a target="_top" href="/en/research/data" data-cta="end" data-cta-target="site-en/report/data" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Battery Storage Market Data<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">JEPX and capacity prices →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained for Wix HTML embed -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/en" class="scix-footer-logo" aria-label="ScienceX Home">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX — Science X Inc."
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.</div>
+        8-2 Nihonbashi Koamicho, Chuo-ku, Tokyo 103-0016, Japan<br>
+        BIZMARKS Nihonbashi Kayabacho<br>
+        TEL: <a href="tel:+81366913484">+81-3-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Chikudensho Market</a>
+        <a href="/en/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Knowledge</a>
+        <a href="/en/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Q&amp;A</a>
+        <a href="/en/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Glossary</a>
+        <a href="/en/market-entry-guide" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Entry Guide</a>
+        <a href="/en/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Company</a>
+        <a href="/en/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Contact</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/en/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Sell on Chikudensho Market</a>
+        <a href="/en/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Notes: Daily Outlook</a>
+        <a href="/en/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Market Notes: Monthly Issue (on the 1st)</a>
+        <a href="https://dealroom.scix.co.jp/en/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">BESS Revenue by Area (best and typical)</a>
+        <a href="https://dealroom.scix.co.jp/en/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Battery storage companies</a>
+        <a href="https://dealroom.scix.co.jp/en/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Log in</a>
+        <a href="https://dealroom.scix.co.jp/en/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Sign up free</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/en/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Privacy Policy</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>

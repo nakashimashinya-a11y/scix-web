@@ -27,7 +27,7 @@ column	dest	top	end
 /column-bidding-ceiling	/catalog/voltage/high-voltage	この記事で数える2MW/8MWhは、高圧の蓄電所の規模です。	もう一枚の天井の数え方が分かったら、高圧の売り案件を見ておけます。
 /column-bidding-ceiling-calc	/catalog/voltage/high-voltage	この記事で数える2MW/8MWhは、高圧の蓄電所の規模です。	一定額の数え方が分かったら、高圧の売り案件を見ておけます。
 /column-bidding-ceiling-law	/catalog/type/completed	この記事の「一定額」は、市場に出る蓄電所の申し込みの値段に関わります。	式の中身が分かったら、完成して引き渡される蓄電所を見ておけます。
-/column-bidding-ceiling-market	/catalog/area/tohoku	この記事で天井の下に残った東北の蓄電所も、売りに出ています。	東北の値段の動きを読んだら、東北エリアの売り案件も見ておけます。
+/column-bidding-ceiling-market	/catalog/area/tohoku	この記事で9月に上限の近くにいた東北の蓄電所も、売りに出ています。	東北の値段の動きを読んだら、東北エリアの売り案件も見ておけます。
 /column-bidding-ceiling-monitoring	/catalog/type/completed	この記事の監視を受けるのは、完成して市場に出ている蓄電所です。	見られ方の年表が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-biz	/catalog/voltage/extra-high-voltage	この記事の30MW超の事業は、特別高圧の蓄電所の規模です。	規模ごとの違いが分かったら、特別高圧の売り案件を見ておけます。
 /column-buyer-check	/catalog/type/completed	この記事のチェックを当てるのは、完成して引き渡される蓄電所です。	チェックの項目を手元に、完成して引き渡される蓄電所を見ておけます。
@@ -93,7 +93,15 @@ column	dest	top	end
 /column-nonfirm	/	出力制御のリスクは、売り案件の場所と系統を見るときに確かめる点です。	収益への効き方が分かったら、売り案件を一覧で見られます。
 /column-om	/catalog/type/completed	O&Mの取り決めが要るのは、完成して動き出した蓄電所です。	直す人の決め方が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-options	/needs	回答書を手放すと決めたときは、買主が何を探しているかを先に見られます。	選択肢が分かったら、いま買主が探している案件の条件を見ておけます。
-/column-price-cap	/	上限が下がった影響は管区で違うので、売り案件も管区で絞って見られます。	管区ごとの影響を読んだら、気になる管区の売り案件を一覧で絞って見られます。
+/column-price-cap	/	上限の後の値段は管区で違うので、売り案件も管区で絞って見られます。	上限の歩みが分かったら、気になる管区の売り案件を一覧で絞って見られます。
+/column-price-cap-why	/	上限の後の値段は管区で違うので、売り案件も管区で絞って見られます。	上限を下げた訳が分かったら、気になる管区の売り案件を一覧で絞って見られます。
+/column-price-cap-after	/	上限の後の値段は管区で違うので、売り案件も管区で絞って見られます。	上限の後の値段とお金の動きが分かったら、気になる管区の売り案件を一覧で絞って見られます。
+/column-price-cap-next	/	上限の後の値段は管区で違うので、売り案件も管区で絞って見られます。	次の上限の決まり方が分かったら、気になる管区の売り案件を一覧で絞って見られます。
+/column-bidding-ceiling-costs	/	上限の後の値段は管区で違うので、売り案件も管区で絞って見られます。	一定額に入る費用が分かったら、気になる管区の売り案件を一覧で絞って見られます。
+/column-bidding-ceiling-recovery	/	上限の後の値段は管区で違うので、売り案件も管区で絞って見られます。	固定費を取り戻した後の天井が分かったら、気になる管区の売り案件を一覧で絞って見られます。
+/column-bidding-ceiling-review	/	上限の後の値段は管区で違うので、売り案件も管区で絞って見られます。	2027年度の監視の案が分かったら、気になる管区の売り案件を一覧で絞って見られます。
+/column-balancing-saturation-pumped	/	上限の後の値段は管区で違うので、売り案件も管区で絞って見られます。	募集量が増えなかった訳が分かったら、気になる管区の売り案件を一覧で絞って見られます。
+/column-balancing-saturation-grid	/	上限の後の値段は管区で違うので、売り案件も管区で絞って見られます。	連系線が広がる年が分かったら、気になる管区の売り案件を一覧で絞って見られます。
 /column-pricing	/needs	開発権を売る側なら、買主がいま探している条件を先に見られます。	値段の決まり方が分かったら、買主のリクエストと照らし合わせられます。
 /column-project-price	/catalog/type/completed	この記事の値段の帯に当たる完成渡しの案件も、売りに出ています。	値段の帯が分かったら、完成渡しの売り案件を見ておけます（価格は無料の登録のあと）。
 /column-regional-revenue	/catalog/area/tohoku	この記事で管区別の首位だった東北の蓄電所も、売りに出ています。	管区ごとの収益を読んだら、東北エリアの売り案件も見ておけます。
