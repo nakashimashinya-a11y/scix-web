@@ -633,7 +633,7 @@ def column_tests(d):
                 x = with_simple(d)
                 h = b.render(x, lang, "2026-11-24", "2026-11", figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES)))[0]
                 check_page(h, lang, x, ORDER_S)
-                assert sec(h, "columns").count('class="fl-col"') == 9, "連載7本＋あわせて読む2本"
+                assert sec(h, "columns").count('class="fl-col"') == 16, "連載14本＋あわせて読む2本"
                 for sid in ("outlook", "national", "jepx", "schedule", "accuracy"):
                     assert 'class="fl-col"' in sec(h, sid), sid
                 hrefs = re.findall(r'<a class="fl-col" href="([^"]+)"', h)
@@ -1393,7 +1393,7 @@ def area_why_tests(d):
                 assert 'href="#why"' in t
             # 数え方の注と CSV
             assert 'href="%s/balancing-area-why.csv"' % (b.PATH if J else b.PATH_EN) in o
-            assert b.colcards(lang, ["area"], head=False) == "" or o.count('href="%scolumn-balancing-stats-quantity#area"' % ("/" if J else "/en/")) == 1, "訳の札は1回だけ"
+            assert b.colcards(lang, ["area"], head=False) == "" or o.count('href="%scolumn-balancing-stats-areas#answer"' % ("/" if J else "/en/")) == 1, "訳の札は1回だけ"
             if simple:                                   # 選んだ管区の札に「値段の訳（直近7日）」
                 assert o.count('class="fl-cw"') >= 9, o.count('class="fl-cw"')
         c = b.why_csv(y, "ja").decode("utf-8")

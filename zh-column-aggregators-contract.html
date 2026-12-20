@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 百度/中文搜索引擎向け -->
+<meta name="applicable-device" content="pc,mobile">
+<meta name="renderer" content="webkit">
+<meta http-equiv="Cache-Control" content="no-transform">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans SC','Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>与聚合商的委托合同中要定的7件事｜ScienceX</title>
+<meta name="description" content="委托运营公司（聚合商）的合同，被叫作&quot;聚合合同&quot;&quot;运营委托合同&quot;等。只看名称，定不下由谁报价、由谁承担损失。本页按顺序看一看合同中要写的7件事。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/zh-column-aggregators-contract">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-aggregators-contract">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-aggregators-contract">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-aggregators-contract">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-aggregators-contract">
+<meta property="og:type" content="article">
+<meta property="og:title" content="与聚合商的委托合同中要定的7件事｜ScienceX">
+<meta property="og:description" content="委托运营公司（聚合商）的合同，被叫作&quot;聚合合同&quot;&quot;运营委托合同&quot;等。只看名称，定不下由谁报价、由谁承担损失。本页按顺序看一看合同中要写的7件事。">
+<meta property="og:url" content="https://www.scix.co.jp/zh-column-aggregators-contract">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="与聚合商的委托合同中要定的7件事｜ScienceX">
+<meta name="twitter:description" content="委托运营公司（聚合商）的合同，被叫作&quot;聚合合同&quot;&quot;运营委托合同&quot;等。只看名称，定不下由谁报价、由谁承担损失。本页按顺序看一看合同中要写的7件事。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-12-20">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "与聚合商的委托合同中要定的7件事｜ScienceX",
+  "description": "委托运营公司（聚合商）的合同，被叫作\"聚合合同\"\"运营委托合同\"等。只看名称，定不下由谁报价、由谁承担损失。本页按顺序看一看合同中要写的7件事。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "中岛晋也",
+    "url": "https://www.scix.co.jp/zh-company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-21",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://www.scix.co.jp/zh-column-aggregators-contract",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 53",
+    "url": "https://www.scix.co.jp/zh-column-aggregators"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://www.scix.co.jp/zh"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "洞见",
+      "item": "https://www.scix.co.jp/zh-knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EPRX与日本辅助服务市场指南",
+      "item": "https://www.scix.co.jp/zh-guide-balancing-market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "与聚合商的委托合同中要定的7件事",
+      "item": "https://www.scix.co.jp/zh-column-aggregators-contract"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 53 各页"><button type="button" class="sxgo" data-d="l" aria-label="向左" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/zh-column-aggregators" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">总览</span></a></li><li><a class="sxa" target="_top" href="/zh-column-aggregators-roster" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span class="sxt">资格</span></a></li><li><a class="sxa" target="_top" href="/zh-column-aggregators-volume" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg></span><span class="sxt">多少MW</span></a></li><li><a class="sxa" target="_top" href="/zh-column-aggregators-pricing" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxt">定价</span></a></li><li><a class="sxa" target="_top" href="/zh-column-aggregators-overseas" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="sxt">海外</span></a></li><li><a class="sxa" target="_top" href="/zh-column-aggregator-fee" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxt">手续费</span></a></li><li><a class="sxa" target="_top" href="/zh-column-aggregators-models" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxt">合同形式</span></a></li><li><a class="sxa" target="_top" href="/zh-column-aggregators-contract" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxt">委托合同</span></a></li><li><a class="sxa" target="_top" href="/zh-column-aggregators-switching" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxt">更换</span></a></li><li><a class="sxa" target="_top" href="/zh-column-aggregators-self" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg></span><span class="sxt">自己做</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="向右" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge" style="color:#555555;text-decoration:none">洞见</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-knowledge#kn-cat-operate" style="color:#555555;text-decoration:none">运营</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/zh-guide-balancing-market" style="color:#555555;text-decoration:none">EPRX与日本辅助服务市场指南</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">与聚合商的委托合同中要定的7件事</span></nav>
+<div class="article-header c57head">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 53-8</span>
+      <span class="header-tag">委托运营储能电站</span>
+      <time class="header-date" datetime="2026-12-20">发布 2026.12.20</time><span class="header-upd">｜ 更新 <time datetime="2026-12-21">2026.12.21</time></span>
+    </div>
+    <h1>与聚合商的委托合同中要定的7件事</h1>
+  </div>
+</div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">答案</span>名义・手续费的基数・罚款・运营规则・数据・重新商定・解约这7件</h2>
+<figure class="c57fig c57big c57-fig agg-f53_8-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">图1</span>　委托合同的7个格子</figcaption><style>figure.agg-f53_8-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.agg-f53_8-1 svg.c57-svg{display:block;width:100%;height:auto}figure.agg-f53_8-1 .c57n{display:none}@media(max-width:900px){figure.agg-f53_8-1 .c57w{display:none}figure.agg-f53_8-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.agg-f53_8-1 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 572" role="img" aria-label="委托合同的文件，和有7个抽屉的柜子。1 名义：每个市场以谁的名义・补贴的使用者。2 手续费的基数：扣掉什么・乘在哪个市场。3 罚款：按未达的原因由谁承担。4 运营规则：守住电池保修的用法。5 数据：每月的数字交给业主。6 重新商定：制度改变时协商。7 解约：配合登记的交接。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="agg-f53_8-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="agg-f53_8-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="agg-f53_8-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="agg-f53_8-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="agg-f53_8-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="agg-f53_8-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="agg-f53_8-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="agg-f53_8-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="agg-f53_8-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="agg-f53_8-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="agg-f53_8-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="agg-f53_8-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="agg-f53_8-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="agg-f53_8-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="agg-f53_8-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="agg-f53_8-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="agg-f53_8-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="agg-f53_8-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="agg-f53_8-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><g transform="translate(34 60) scale(1.000)"><polygon points="2,3 152,3 152,193 2,193" fill="#1F2A48" opacity=".08"/><polygon points="0,0 138,0 150,12 150,190 0,190" fill="url(#agg-f53_8-1w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="138,0 138,12 150,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><text x="8" y="25" font-size="18" fill="#1F2A48" text-anchor="start" font-weight="800">委托合同</text><line x1="8" y1="31" x2="136" y2="31" stroke="#1F2A48" stroke-width="1.2" stroke-linecap="round"/><line x1="8" y1="42" x2="142" y2="42" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="51" x2="132" y2="51" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="60" x2="142" y2="60" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="69" x2="132" y2="69" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="78" x2="142" y2="78" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="87" x2="132" y2="87" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="96" x2="142" y2="96" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><text x="109" y="282.2" font-size="15" fill="#0B1530" text-anchor="middle" font-weight="800">7件事写进1份合同</text><line x1="200" y1="150" x2="245" y2="150" stroke="#1F2A48" stroke-width="3" stroke-linecap="round"/><polygon points="256,150 245,156.1 245,143.9" fill="#1F2A48"/><rect x="273" y="16" width="716" height="549.2" rx="10" fill="#1F2A48" opacity=".08"/><rect x="270" y="12" width="716" height="549.2" rx="10" fill="#C79B6B" stroke="#7E5A36" stroke-width="1.4"/><rect x="284" y="26" width="688" height="67.6" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="938" y="55.8" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="308" cy="59.8" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="308" y="64.7" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><text x="330" y="53.1" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">名义</text><text x="330" y="77.3" font-size="15" fill="#4A5568" text-anchor="start" font-weight="600">每个市场以谁的名义・补贴的使用者</text><rect x="284" y="101.6" width="688" height="67.6" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="938" y="131.4" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="308" cy="135.4" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="308" y="140.3" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><text x="330" y="128.8" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">手续费的基数</text><text x="330" y="152.9" font-size="15" fill="#4A5568" text-anchor="start" font-weight="600">扣掉什么之后・乘在哪个市场</text><rect x="284" y="177.2" width="688" height="67.6" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="938" y="207" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="308" cy="211" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="308" y="215.9" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><text x="330" y="204.3" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">罚款</text><text x="330" y="228.5" font-size="15" fill="#4A5568" text-anchor="start" font-weight="600">按未达的原因由谁承担</text><rect x="284" y="252.8" width="688" height="67.6" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="938" y="282.6" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="308" cy="286.6" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="308" y="291.5" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">4</text><text x="330" y="279.9" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">运营规则</text><text x="330" y="304.1" font-size="15" fill="#4A5568" text-anchor="start" font-weight="600">守住电池保修的用法</text><rect x="284" y="328.4" width="688" height="67.6" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="938" y="358.2" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="308" cy="362.2" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="308" y="367.1" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">5</text><text x="330" y="355.5" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">数据</text><text x="330" y="379.8" font-size="15" fill="#4A5568" text-anchor="start" font-weight="600">每月的数字交给业主</text><rect x="284" y="404" width="688" height="67.6" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="938" y="433.8" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="308" cy="437.8" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="308" y="442.7" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">6</text><text x="330" y="431.1" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">重新商定</text><text x="330" y="455.4" font-size="15" fill="#4A5568" text-anchor="start" font-weight="600">制度改变时协商</text><rect x="284" y="479.6" width="688" height="67.6" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="938" y="509.4" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="308" cy="513.4" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="308" y="518.3" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">7</text><text x="330" y="506.8" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">解约</text><text x="330" y="531" font-size="15" fill="#4A5568" text-anchor="start" font-weight="600">配合登记的交接</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 586" role="img" aria-label="委托合同的文件，和有7个抽屉的柜子。1 名义：每个市场以谁的名义・补贴的使用者。2 手续费的基数：扣掉什么・乘在哪个市场。3 罚款：按未达的原因由谁承担。4 运营规则：守住电池保修的用法。5 数据：每月的数字交给业主。6 重新商定：制度改变时协商。7 解约：配合登记的交接。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="agg-f53_8-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="agg-f53_8-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="agg-f53_8-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="agg-f53_8-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="agg-f53_8-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="agg-f53_8-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="agg-f53_8-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="agg-f53_8-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="agg-f53_8-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="agg-f53_8-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="agg-f53_8-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="agg-f53_8-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="agg-f53_8-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="agg-f53_8-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="agg-f53_8-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="agg-f53_8-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="agg-f53_8-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="agg-f53_8-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="agg-f53_8-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><g transform="translate(16 8) scale(1.000)"><polygon points="2,3 76,3 76,83 2,83" fill="#1F2A48" opacity=".08"/><polygon points="0,0 62,0 74,12 74,80 0,80" fill="url(#agg-f53_8-1n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="62,0 62,12 74,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><text x="8" y="20" font-size="13" fill="#1F2A48" text-anchor="start" font-weight="800">委托合同</text><line x1="8" y1="26" x2="60" y2="26" stroke="#1F2A48" stroke-width="1.2" stroke-linecap="round"/><line x1="8" y1="37" x2="66" y2="37" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="46" x2="56" y2="46" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="55" x2="66" y2="55" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="64" x2="56" y2="64" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><text x="108" y="43.8" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">7件事写进1份合同</text><rect x="6" y="96" width="348" height="483.7" rx="10" fill="#C79B6B" stroke="#7E5A36" stroke-width="1.4"/><rect x="14" y="106" width="332" height="61.1" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="312" y="132.6" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="35" cy="136.6" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="35" y="141.4" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><text x="54" y="130.3" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">名义</text><text x="54" y="151.5" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">每个市场以谁的名义・补贴的使用者</text><rect x="14" y="173.1" width="332" height="61.1" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="312" y="199.7" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="35" cy="203.7" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="35" y="208.5" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><text x="54" y="197.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">手续费的基数</text><text x="54" y="218.6" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">扣掉什么之后・乘在哪个市场</text><rect x="14" y="240.2" width="332" height="61.1" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="312" y="266.8" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="35" cy="270.8" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="35" y="275.6" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><text x="54" y="264.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">罚款</text><text x="54" y="285.8" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">按未达的原因由谁承担</text><rect x="14" y="307.3" width="332" height="61.1" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="312" y="333.8" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="35" cy="337.8" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="35" y="342.7" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">4</text><text x="54" y="331.6" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">运营规则</text><text x="54" y="352.8" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">守住电池保修的用法</text><rect x="14" y="374.4" width="332" height="61.1" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="312" y="400.9" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="35" cy="404.9" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="35" y="409.8" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">5</text><text x="54" y="398.7" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">数据</text><text x="54" y="419.9" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">每月的数字交给业主</text><rect x="14" y="441.5" width="332" height="61.1" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="312" y="468.1" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="35" cy="472.1" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="35" y="476.9" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">6</text><text x="54" y="465.8" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">重新商定</text><text x="54" y="487.1" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">制度改变时协商</text><rect x="14" y="508.6" width="332" height="61.1" rx="6" fill="#F7F1E6" stroke="#B9A27E" stroke-width="1.2"/><rect x="312" y="535.1" width="22" height="8" rx="4" fill="#A98B5E"/><circle cx="35" cy="539.1" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="35" y="544" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">7</text><text x="54" y="532.9" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">解约</text><text x="54" y="554.2" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">配合登记的交接</text></svg></div><p class="c57figline">从面向市场的名义，到结束时的交接，7件事写进1份合同。</p></figure>
+<!-- c57-top:end -->
+</div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">委托运营公司（聚合商）的合同，被叫作"聚合合同""运营委托合同"等。只看名称，定不下由谁报价、由谁承担损失。本页按顺序看一看合同中要写的7件事。</p>
+<h2 id="s1">1. 名义 ― 写清每个市场由谁当会员</h2>
+<p>辅助服务市场・批发电力市场・容量市场，分别写清以谁的名义卖。运营公司是会员的话，对市场负责的就是运营公司。</p>
+<p>也有业主自己成为会员、只把工作委托出去的形式。这时，需要交易所（EPRX）的同意（<a class="c57x" target="_top" href="/zh-column-aggregators-self">53-9</a>）。</p>
+<p>也要确认运营公司是否已向国家申报（<a class="c57x" target="_top" href="/zh-column-aggregators-roster">53-2</a>）。</p>
+<p>拿过国家补贴的储能电站，还有1条规定。补贴的"使用者"，是主要在市场上进行交易的公司。只受托运行和维护的公司，不算使用者。</p>
+<p>业主作为使用者领取了补贴，市场交易的主体就是业主。律师的解说写道，需要这样的合同：委托之后，业主仍能作为交易的主体做决定。形式是把运营方针，以及需要业主批准的事项写进合同。</p>
+<h2 id="s2">2. 手续费的基数 ― 从什么里扣掉什么，再乘百分比</h2>
+<p>手续费是"运营收益的○%"的话，要写清运营收益里包括什么、扣除什么。输电费用・交易所手续费・充电的电费・罚款，是扣除项目的候选（<a class="c57x" target="_top" href="/zh-column-aggregator-fee">17</a>）。</p>
+<p>也要写清百分比适用的市场。是只有辅助服务市场，还是也包括批发电力市场的价差和容量市场的收入。</p>
+<p>附最低保证或 Tolling 的话，也要写金额・期间・失效的条件（<a class="c57x" target="_top" href="/zh-column-aggregators-models">53-7</a>）。</p>
+<h2 id="s3">3. 罚款 ― 按未达的原因，由谁承担</h2>
+<p>在辅助服务市场没能按约定动作，会被扣罚款（<a class="c57x" target="_top" href="/zh-column-balancing-market-penalty">15-4</a>）。未达有2种，倍数不同。</p>
+<ul><li>没能准备好约定量的时段：按不足的比例，最多为该时段金额的1.5倍。</li><li>准备好了，但没能按指令动作的时段：与金额相同（1.0倍）。</li></ul>
+<p>与罚款分开，卖出的金额本身照样入账。2MW 以2.80日元卖出的时段，收到5,600日元。</p>
+<figure class="c57fig c57big c57-fig agg-f53_8-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">图2</span>　1个时段完全没能拿出时的金额（2MW・每1kW 2.80日元的例子）</figcaption><style>figure.agg-f53_8-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.agg-f53_8-2 svg.c57-svg{display:block;width:100%;height:auto}figure.agg-f53_8-2 .c57n{display:none}@media(max-width:900px){figure.agg-f53_8-2 .c57w{display:none}figure.agg-f53_8-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.agg-f53_8-2 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 380" role="img" aria-label="3根竖条（2MW・每1kW 2.80日元的1个时段完全没能拿出时）。收到的金额加5,600日元，被扣的罚款减8,400日元，到手减2,800日元。没能准备好时最多为金额的1.5倍，没能按指令动作时为1.0倍。因输电线一方的原因被认可的话，1.5倍变为1.0倍。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="agg-f53_8-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="agg-f53_8-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="agg-f53_8-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="agg-f53_8-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="agg-f53_8-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="agg-f53_8-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="agg-f53_8-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="agg-f53_8-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="agg-f53_8-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="agg-f53_8-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="agg-f53_8-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="agg-f53_8-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="agg-f53_8-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="agg-f53_8-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="agg-f53_8-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="agg-f53_8-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="agg-f53_8-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="agg-f53_8-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="agg-f53_8-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><line x1="110" y1="323.3" x2="620" y2="323.3" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="102" y="328.3" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="600">−8,000</text><line x1="110" y1="250" x2="620" y2="250" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="102" y="255" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="600">−4,000</text><line x1="110" y1="176.7" x2="620" y2="176.7" stroke="#7D8797" stroke-width="1.8" stroke-linecap="round"/><text x="102" y="181.7" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="600">0</text><line x1="110" y1="103.3" x2="620" y2="103.3" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="102" y="108.3" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="600">+4,000</text><line x1="110" y1="30" x2="620" y2="30" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="102" y="35" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="600">+8,000</text><rect x="144" y="74" width="102" height="102.7" rx="3" fill="#257de0"/><text x="195" y="64" font-size="18" fill="#0B1530" text-anchor="middle" font-weight="800">+5,600日元</text><text x="195" y="200.4" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800">收到的金额</text><rect x="314" y="176.7" width="102" height="154" rx="3" fill="#9AA4B2"/><text x="365" y="354.7" font-size="18" fill="#0B1530" text-anchor="middle" font-weight="800">−8,400日元</text><text x="365" y="142.7" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="365" dy="0">被扣的</tspan><tspan x="365" dy="18.9">罚款</tspan></text><rect x="484" y="176.7" width="102" height="51.3" rx="3" fill="#5E6775"/><text x="535" y="252" font-size="18" fill="#0B1530" text-anchor="middle" font-weight="800">−2,800日元</text><text x="535" y="161.6" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800">到手</text><text x="110" y="34" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">日元（1个时段）</text><rect x="662" y="73" width="288.2" height="63" rx="12" fill="#1F2A48" opacity=".06"/><rect x="660" y="70" width="288.2" height="63" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><text x="672" y="96.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="672" dy="0">没能准备好时，最多为金额的1.5倍。</tspan><tspan x="672" dy="19.5">没能按指令动作时为1.0倍</tspan></text><path d="M672,70 L666,70 L666,133 L672,133 A12,12 0 0 1 660,121 L660,82 A12,12 0 0 1 672,70 Z" fill="#9AA4B2" stroke="#9AA4B2" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><rect x="662" y="152" width="261" height="63" rx="12" fill="#1F2A48" opacity=".06"/><rect x="660" y="149" width="261" height="63" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><text x="672" y="175.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="672" dy="0">因输电线一方的原因被认可的话，</tspan><tspan x="672" dy="19.5">1.5倍变为1.0倍</tspan></text><path d="M672,149 L666,149 L666,212 L672,212 A12,12 0 0 1 660,200 L660,161 A12,12 0 0 1 672,149 Z" fill="#1F2A48" stroke="#1F2A48" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 459" role="img" aria-label="3根竖条（2MW・每1kW 2.80日元的1个时段完全没能拿出时）。收到的金额加5,600日元，被扣的罚款减8,400日元，到手减2,800日元。没能准备好时最多为金额的1.5倍，没能按指令动作时为1.0倍。因输电线一方的原因被认可的话，1.5倍变为1.0倍。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><defs><linearGradient id="agg-f53_8-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="agg-f53_8-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="agg-f53_8-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="agg-f53_8-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="agg-f53_8-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="agg-f53_8-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="agg-f53_8-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="agg-f53_8-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="agg-f53_8-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="agg-f53_8-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="agg-f53_8-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="agg-f53_8-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="agg-f53_8-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="agg-f53_8-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="agg-f53_8-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="agg-f53_8-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="agg-f53_8-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="agg-f53_8-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="agg-f53_8-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><line x1="64" y1="268.9" x2="350" y2="268.9" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="56" y="273.9" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">−8,000</text><line x1="64" y1="206.7" x2="350" y2="206.7" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="56" y="211.7" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">−4,000</text><line x1="64" y1="144.4" x2="350" y2="144.4" stroke="#7D8797" stroke-width="1.8" stroke-linecap="round"/><text x="56" y="149.4" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">0</text><line x1="64" y1="82.2" x2="350" y2="82.2" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="56" y="87.2" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">+4,000</text><line x1="64" y1="20" x2="350" y2="20" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="56" y="25" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">+8,000</text><rect x="83.1" y="57.3" width="57.2" height="87.1" rx="3" fill="#257de0"/><text x="111.7" y="47.3" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800">+5,600日元</text><text x="111.7" y="166.8" font-size="13" fill="#0B1530" text-anchor="middle" font-weight="800">收到的金额</text><rect x="178.4" y="144.4" width="57.2" height="130.7" rx="3" fill="#9AA4B2"/><text x="207" y="295.1" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800">−8,400日元</text><text x="207" y="113" font-size="13" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="207" dy="0">被扣的</tspan><tspan x="207" dy="16.9">罚款</tspan></text><rect x="273.7" y="144.4" width="57.2" height="43.6" rx="3" fill="#5E6775"/><text x="302.3" y="208" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="800">−2,800日元</text><text x="302.3" y="129.9" font-size="13" fill="#0B1530" text-anchor="middle" font-weight="800">到手</text><text x="64" y="20" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">日元（1个时段）</text><rect x="12" y="323" width="340" height="59.1" rx="12" fill="#1F2A48" opacity=".06"/><rect x="10" y="320" width="340" height="59.1" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><text x="22" y="344.8" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="22" dy="0">没能准备好时，最多为金额的1.5倍。</tspan><tspan x="22" dy="17.6">没能按指令动作时为1.0倍</tspan></text><path d="M22,320 L16,320 L16,379.1 L22,379.1 A12,12 0 0 1 10,367.1 L10,332 A12,12 0 0 1 22,320 Z" fill="#9AA4B2" stroke="#9AA4B2" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><rect x="12" y="392.1" width="340" height="59.1" rx="12" fill="#1F2A48" opacity=".06"/><rect x="10" y="389.1" width="340" height="59.1" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><text x="22" y="413.9" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700"><tspan x="22" dy="0">因输电线一方的原因被认可的话，</tspan><tspan x="22" dy="17.6">1.5倍变为1.0倍</tspan></text><path d="M22,389.1 L16,389.1 L16,448.2 L22,448.2 A12,12 0 0 1 10,436.2 L10,401.1 A12,12 0 0 1 22,389.1 Z" fill="#1F2A48" stroke="#1F2A48" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/></svg></div><p class="c57figline">收到5,600日元，被扣8,400日元，到手倒贴2,800日元。</p></figure>
+<p>完全没能拿出的时段，被扣8,400日元。到手是5,600日元减去8,400日元，倒贴2,800日元。</p>
+<p>有时1.0倍就可以。是因输电线一方的原因被压低出力的时候。仅限事先没有被通知，并且申报后输配电公司认可的情况。这时，也不计入暂停交易的次数。</p>
+<p>未达的原因，分为运营公司报价失误、通信故障、蓄电池故障等。律师的解说写道，有时对方会提出这样的条款：除运营公司有过失的情况外，罚款由业主承担。这时，要具体写清什么算过失。</p>
+<h2 id="s4">4. 运营规则 ― 守住电池保修的用法</h2>
+<p>运营公司为了增加收入，会想让电池多动作。电池的性能保修，以遵守合同中写明的使用条件为前提。超出条件，可能得不到保修。</p>
+<p>由业主写好运营规则交给对方，运营公司遵照执行。改变规则时，要规定需要业主的同意。</p>
+<h2 id="s5">5. 数据 ― 运行记录和卖出记录，由业主掌握</h2>
+<p>约定每个月提供下面这些数字。</p>
+<ul><li>各市场报价的时段・卖出的时段・卖出的价格。</li><li>未达的时段及其原因。罚款的金额。</li><li>停机的日子及其原因。</li><li>计算手续费的基数金额。</li></ul>
+<p>数字要以能和输配电公司开给运营公司的结算单据（付款明细书・请求书）副本核对的形式拿到。</p>
+<p>拿过国家补贴的储能电站，条件是从在市场上开始运行之日起3年内，能提交运营数据。提交给国家或环境共创倡议（SII，日文：環境共創イニシアチブ）。内容是每30分钟的充电和放电、报价和中标结果、收支的数字等。即使合同中途结束，也要能拿到那段期间的数据。</p>
+<h2 id="s6">6. 重新商定 ― 制度改变时的协商</h2>
+<p>辅助服务市场的上限，2026年从19.51日元降到了10日元（<a class="c57x" target="_top" href="/zh-column-price-cap">41</a>）。交易所的手续费，在年度中途也可以改变（<a class="c57x" target="_top" href="/zh-column-aggregator-fee">17</a>）。</p>
+<p>要写进制度改变时，重新商定手续费和下限的规定。也要写清谈不拢时能否解约。</p>
+<h2 id="s7">7. 解约 ― 结束时的交接</h2>
+<p>写清从通知解约到结束的期间，以及中途终止时的费用。写明结束时，配合办理把市场登记交给新公司的手续（<a class="c57x" target="_top" href="/zh-column-aggregators-switching">53-6</a>）。</p>
+<p>用银行贷款建的储能电站，银行可能会要求介入合同的权利。这是一种规定：业主还款拖欠时，银行或银行指定的公司可以接手合同。</p>
+<p>拿过补贴的设备，在设备的耐用年限内转让・出租・抵押时，需要事先得到 SII 的批准。也可能要退还补贴。要让与银行的合同、与运营公司的合同，都和这条规定对得上。</p>
+<h2 id="check">在自己公司要确认的事</h2>
+<ul class="c57chk"><li>看现在的合同或合同草案中，7件事里有没有没写的。</li><li>用例子的金额，确认按未达的原因由谁承担罚款。</li><li>如果领过补贴，确认使用者是谁、由谁提交数据。</li></ul>
+<p class="c57next">不委托运营公司，有没有自己进入市场的路呢？<a class="c57x" target="_top" href="/zh-column-aggregators-self">COLUMN 53-9</a> 看一看成为交易会员的费用和步骤。</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 53 各页"><p class="sxf-lb"><b>COLUMN 53</b>本系列共10篇，您刚读完第8篇。</p><a class="sxf-next" target="_top" href="/zh-column-aggregators-switching" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxf-tx"><span class="sxf-k">接着读　53-6 更换</span><span class="sxf-t">更换运营公司</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/zh-column-aggregators" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 53 总览</span><span class="sxf-h">聚合商是什么</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-aggregators-roster" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">53-2 资格</span><span class="sxf-h">聚合商的资格</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-aggregators-volume" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg></span><span class="sxf-tx"><span class="sxf-n">53-3 多少MW</span><span class="sxf-h">读懂聚合商的&quot;多少MW&quot;</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-aggregators-pricing" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxf-tx"><span class="sxf-n">53-4 定价</span><span class="sxf-h">辅助服务市场的上限价格，与运营公司的定价</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-aggregators-overseas" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="sxf-tx"><span class="sxf-n">53-5 海外</span><span class="sxf-h">海外运营公司的成绩表</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-aggregator-fee" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 17 手续费</span><span class="sxf-h">聚合商的手续费</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-aggregators-models" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxf-tx"><span class="sxf-n">53-7 合同形式</span><span class="sxf-h">委托运营合同的4种形式</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-aggregators-contract" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">53-8 委托合同<span class="sxf-here">当前页</span></span><span class="sxf-h">与聚合商的委托合同中要定的7件事</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-aggregators-switching" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxf-tx"><span class="sxf-n">53-6 更换</span><span class="sxf-h">更换运营公司</span></span></a></li><li><a class="sxf-a" target="_top" href="/zh-column-aggregators-self" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg></span><span class="sxf-tx"><span class="sxf-n">53-9 自己做</span><span class="sxf-h">自己成为交易会员</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">数字的计算方法</h2>
+<ul class="c57notes"><li>1.5倍・1.0倍，依据辅助服务市场 交易规程 ver.18 第40条。没能准备好约定量时（考核Ⅰ）为"ΔkW 金额×未达率×1.5"，没能按指令动作时（考核Ⅱ）为"ΔkW 金额×1.0"。两者都适用时，考核Ⅱ的部分按准备好的比例缩小。</li><li>因输电线一方原因适用1.0倍的条件，以及不计入次数，依据同规程 第40条第2项（区域内输电线拥挤时，第3项同样为1.0倍）。卖出的金额与罚款分开入账，依据同规程 第46条。</li><li>5,600日元是2,000kW×2.80日元。2.80日元，是2026年11月一次调频离线类别的全国平均（速报・<a class="c57x" target="_top" href="/zh-column-aggregators-pricing">53-4</a>）。8,400日元是5,600日元×1.5（完全拿不出时未达率为1）。2,800日元是8,400日元−5,600日元。</li><li>结算单据，依据同规程 第47条・第49条（输配电公司付给交易会员的金额由输配电公司开具的明细书列明，罚款为其返还）。</li><li>7件事的分法是本公司的归纳。以 Borderless 经营法律事务所解说中的确认表（委托范围与名义・收益的定义・报酬与最低保证・运营失败时的负担・运营上的限制・数据・制度变更・解约与交接等）为基础。罚款由业主承担的形式，以及银行介入的权利，是同一解说的原话。</li><li>补贴的使用者・3年的数据・财产处置的批准，依据环境共创倡议"令和7年度补正 电网侧储能系统等导入支援事业 公募要领"（2026年9月）第9页・第12页・第46页。第3年，到最后一天所在年度的年末为止。限制处置的期间，是设备的耐用年限期间。</li><li>上限的19.51日元・15日元・10日元，依据 <a class="c57x" target="_top" href="/zh-column-price-cap">COLUMN 41</a> 和 EPRX 上限价格的页面。</li></ul>
+<h2 id="sources">出处</h2>
+<ul class="source-list"><li>交易规程（辅助服务市场）ver.18 第40条・第41条・第46条・第47条・第49条（电力供需调整力交易所・2026年7月1日实施）（日文：取引規程（需給調整市場）ver.18 第40条・第41条・第46条・第47条・第49条）<a href="https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf" target="_blank" rel="noopener">https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf</a></li><li>令和7年度补正 电网侧储能系统等导入支援事业 公募要领（环境共创倡议・2026年9月）（日文：令和7年度補正 系統用蓄電システム等導入支援事業 公募要領）<a href="https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf" target="_blank" rel="noopener">https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf</a></li><li>Borderless 经营法律事务所"电网侧蓄电池的聚合合同 – 收益・责任・补贴的确认要点"（日文：ボーダレス経営法律事務所「系統用蓄電池のアグリゲーション契約 – 収益・責任・補助金の確認点」）<a href="https://www.borderless.law/topics/aggregation-contract/" target="_blank" rel="noopener">https://www.borderless.law/topics/aggregation-contract/</a></li><li>关于辅助服务市场的ΔkW上限价格（电力供需调整力交易所）（日文：需給調整市場のΔkW上限価格について）<a href="https://www.eprx.or.jp/information/post.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/post.php</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/zh-knowledge" class="back-link c57back">← 返回洞见一览</a>
+<!-- scix-related-block:begin -->
+<!-- scix-guide: glossary -->
+<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
+  <p style="margin:0;font-size:13px;color:#555555">本文术语： <a target="_top" href="/zh-glossary" style="color:#1F2A48">术语表</a></p>
+</aside>
+<!-- scix-related-block:end -->
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">本主题的全貌：<a target="_top" href="/zh-guide-balancing-market" style="color:#1F2A48;font-weight:700">EPRX与日本辅助服务市场指南 →</a></p>
+<!-- scix-cluster:end -->
+<!-- scix-entry-end:begin -->
+<p class="scix-entry" data-scix-entry="end" data-placement="col-end" data-nosnippet>读完本文后，可以对照现在在售的项目来看。 <a target="_top" href="https://dealroom.scix.co.jp/en/catalog/type/completed?src=col-aggregators-contract-zh&amp;pos=end" data-cta="col-end" data-cta-target="market">在蓄电所市场查看竣工交付的在售项目（英文页面，无需注册）→</a></p>
+<!-- scix-entry-end:end -->
+<div class="author-box">
+  <div class="ab-label">本文监修</div>
+  <div><span class="ab-name"><a href="/zh-company" target="_top" rel="author">中岛晋也</a></span>（Science X Inc. 代表董事、工学博士）</div>
+  <p style="margin:6px 0 0">从事日本电网侧储能电站的开发、买卖与技术尽职调查。本文基于实际项目的组建与评估经验撰写并监修。本中文版译自日文原文，法律与税务事项以日文一手资料为准。</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 1記事1つ。ZH は単一ファネル（/zh-contact）。蓄電所マーケットの画面は日本語・英語のみ -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <h3 style="color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">目前在售的日本电网侧储能项目，可以逐个项目确认</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">本公司经手的是已经拿到接入系统研究答复的项目。项目名称、所在县市、规模、电力手续阶段与照片无需登记即可查看；价格与资料在蓄电所市场免费登记后可见。</p>
+  <div style="text-align:center">
+    <a target="_top" href="https://www.scix.co.jp/zh-contact" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">联系我们 →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">将打开咨询表单。请在留言栏写明您是买方还是卖方，以及关注的设备或项目。蓄电所市场的画面只有日文和英文，中文读者请用英文画面：<a target="_top" href="https://dealroom.scix.co.jp/en" style="color:#1F2A48">蓄电所市场的在售项目（英文页面）</a>。</p>
+  </div>
+</div>
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">下一步</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">蓄电所市场的在售项目（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">无需注册即可查看 →</span></a><a target="_top" href="/zh-contact" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">想出售项目，请联系我们<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">由本公司收购，或为您引荐买家 →</span></a><a target="_top" href="/zh-knowledge" data-cta="end" data-cta-target="site-zh-knowledge" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">洞见：日本电网级储能的制度、收益、市场结构<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">全部文章 →</span></a></div>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — self-contained (zh-CN) -->
+<style>
+  .scix-footer *{margin:0;padding:0;box-sizing:border-box}
+  .scix-footer{background-color:#1F2A48;color:rgba(255,255,255,0.85);font-family:'Noto Sans SC','Noto Sans JP',sans-serif;font-weight:300;font-size:12.5px;line-height:1.9;padding:44px 28px 32px;width:100%}
+  .scix-footer-inner{display:flex;flex-direction:column;align-items:center;gap:28px}
+  .scix-footer-logo img{height:48px;width:auto;display:block;opacity:0.95}
+  .scix-footer-info{text-align:center}
+  .scix-footer-copyright{font-size:11px;letter-spacing:0.04em;color:rgba(255,255,255,0.55);margin-top:20px}
+  .scix-footer-company{font-size:12.5px;line-height:2;color:rgba(255,255,255,0.8)}
+  .scix-footer-company .company-name{font-weight:500;font-size:13.5px;color:rgba(255,255,255,0.92);margin-bottom:2px}
+  .scix-footer-company .representative{margin-top:4px;color:rgba(255,255,255,0.6);font-size:12px}
+  .scix-footer-company a{color:rgba(255,255,255,0.8);text-decoration:none;transition:color 0.2s ease}
+  .scix-footer-company a:hover{color:#C49A3C}
+  .scix-footer-divider{width:60px;border:none;border-top:1px solid rgba(255,255,255,0.12);margin:0 auto}
+</style>
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+    <a href="https://www.scix.co.jp/zh" class="scix-footer-logo" aria-label="ScienceX 首页">
+      <img width="300" height="118" src="/img/logo-white.png" alt="ScienceX Science X Inc." loading="lazy" />
+    </a>
+    <hr class="scix-footer-divider" />
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">Science X Inc.（赛恩斯艾克斯）</div>
+        日本〒103-0016 东京都中央区日本桥小网町8-2<br>
+        BIZMARKS日本桥茅场町<br>
+        TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表董事 中岛晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>
+        <a href="/zh-knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">洞见</a>
+        <a href="/zh-qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">问答</a>
+        <a href="/zh-glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">术语表</a>
+        <a href="/zh-company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">公司介绍</a>
+        <a href="/zh-contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">联系我们</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄电所市场（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">出售项目（英文页面）</a>
+        <a href="/en/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市场研究（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">各地区储能电站收益（最高与平均）（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">储能相关企业与机构（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">登录（英文页面）</a>
+        <a href="https://dealroom.scix.co.jp/en/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">免费注册（英文页面）</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/zh-privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">隐私政策</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
