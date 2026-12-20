@@ -2366,6 +2366,7 @@ NCSS = """
 .fl-today .k{display:inline-block;font-size:.76rem;font-weight:800;color:#fff;background:#138A62;border-radius:5px;padding:1px 8px;margin-right:8px;vertical-align:1px}
 .fl-today .go{display:inline-block;margin-left:6px;font-size:.84rem;font-weight:700;white-space:nowrap}
 .fl-today .w{display:block;font-size:.86rem;color:var(--text-2);line-height:1.7;margin-top:2px}
+.fl-key{font-size:.86rem;color:var(--text-2);line-height:1.7;margin:2px 0 8px;max-width:980px}
 #today h2.fl-h2s{font-size:1.05rem!important;color:var(--navy);margin:24px 0 6px!important;padding:0 0 0 10px!important;border:0!important;border-left:4px solid #C49A3C!important;background:none!important;line-height:1.5!important}
 #today h2.fl-h2s:before,#today h2.fl-h2s:after{display:none!important}
 /* 並べる図・札は、冒頭の札と同じ幅（1024px）まで使う。文と1枚の図は、サイトの決まりどおり 860px（theme.css） */
@@ -2836,14 +2837,19 @@ def news_block(d, lang, L, hm, mv):
         intro = "Moves from the previous day, %s. " % dw(pd, lang) + (("Below are the areas and products whose price moved %d%% or more and by %s yen or more, largest first." % (rate, ab)) if rows else
                                                                      "No area and product moved %d%% or more and by %s yen or more." % (rate, ab))
     sep = "" if J else " "
+    # 「20日ぶん」の意味（取引は前の日: 需給調整市場は前日の11:30〜14:00に入札・15:00までに約定＝取引所の決まり。頁の「データの時点」も同じ）。訳の文に「◯日ぶん」が出る日だけ
+    if rows and is_day(e.get("latest_day")) and is_day(pd):
+        if J and "日ぶん" in "".join(rows):
+            intro += "「%d日ぶん」は、%d日に使う待機を、前の日の%d日に売り買いした分です。" % (int(e["latest_day"][8:]), int(e["latest_day"][8:]), int(pd[8:]))
+        elif not J and "For " in "".join(rows):
+            intro += " “For %s” means the standby used on %s, which is bought and sold the day before (%s)." % (md_en(e["latest_day"]), md_en(e["latest_day"]), md_en(pd))
     body = '<span class="fl-nh">%s</span><span class="fl-ni">%s</span>' % (esc(news_title(mv, lang)), esc(intro))
     if rows:
         body += '<ol class="fl-mvs">%s</ol>' % "".join(rows)
     if rows:                                          # 値段がなぜそう動くかの説明と、「まだ分かっていません」の意味は、頭に1回だけ（毎日読む人には同じ文なので、たたんでおく）
         body += '<details class="fl-nd"><summary>%s</summary><p>%s</p></details>' % (esc("読み方: 値段が動くしくみ" if J else "How to read this: why prices move"), esc(("送配電会社は、安い申し込みから順に買います。だから、買う量が増えるか申し込みが減ると、高い申し込みまで買われて、値段は上がります。逆の時は、下がります。" if J else
                                                    "The grid company buys the cheapest offers first. So when it buys more or fewer offers come in, pricier offers get bought and the price rises. The reverse makes it fall.")
-                                                  + ((("「出来事はまだ分かっていません」は、休みの日・必要量・揚水発電所・発電所の停止の、どれにも当たらなかった所です。" if J else
-                                                       " “Cause not yet identified” means the move did not line up with non-working days, required volumes, pumped storage or plant outages.")) if unk else "")))
+                                                  ))                       # 「出来事はまだ分かっていません」の意味は、「きょうの要点」の頭の1行（fl-key）に移した（同じ文を2回出さない）
     dr = {r["code"]: r for r in (e.get("day") or {}).get("rows") or []}
     main3 = [c for c in ("1-0", "4-0", "3-2") if num_ok((dr.get(c) or {}).get("price"))]
     if main3:
@@ -2975,7 +2981,10 @@ def today_block(d, lang, L, hm, moves, m_h):
                 li.append('<li><span class="k">%s</span>%s%s</li>' % (esc("これから7日" if J else "Next 7 days"), esc(next7(d, L, lang)), go("schedule", "予定と材料へ" if J else "Schedule and inputs")))
             except Exception as ex:  # noqa: BLE001
                 print("注: これから7日の予定の1行を作れなかった: %s" % str(ex)[:120])
-    out = '<ul class="fl-today">%s</ul>' % "".join(li) if li else ""
+    out = '<p class="fl-key">%s</p>' % esc(
+        "「確かです」「おそらく、です」「まだ分かっていません」の印は、その理由がどれだけ確かかを示します。「出来事はまだ分かっていません」は、休みの日・必要量・揚水発電所・発電所の停止の、どれにも当たらなかった所です。" if J else
+        "The labels “Established”, “Probably” and “Not yet known” show how sure each explanation is. “Cause not yet identified” means the move matched none of: non-working days, required volumes, pumped storage, plant outages.") if li else ""
+    out += '<ul class="fl-today">%s</ul>' % "".join(li) if li else ""
     out += '\n<h2 class="fl-h2s">%s</h2>\n<ul class="rp-three">%s</ul>\n<p class="md-note">%s</p>' % (
         esc(m_h), "".join("<li>%s</li>" % esc(m) for m in moves),
         ('今月1日からの毎日の図は、<a href="#national">全国の流れ</a> と <a href="#jepx">卸電力市場</a> に。「申し込み ÷ 買う量」は、売り手の申し込みの量を、送配電会社が買う量で割った値です。4時間の値差は、その日の高い4時間と安い4時間の平均の差です。どちらも収益を示すものではありません。' if J else
@@ -4586,10 +4595,12 @@ WORDS_EN = [
 ]
 
 WORDS_NOTE_JA = ("1MW は 1,000kW です。家庭およそ300軒が同時に使う電気の大きさです（目安）。"
+                 "kW は出せる電気の大きさの単位で、電気の量を表す kWh とは別です。"
                  "揚水発電所は、水をくみ上げておき、要る時に落として発電する発電所です。"
                  "EPRX は電力需給調整力取引所、JEPX は日本卸電力取引所です。"
                  "「速報値」は、取引のすぐ後に出る値で、あとで少し直ることがあります。")
 WORDS_NOTE_EN = ("1 MW is 1,000 kW, roughly the electricity about 300 homes use at the same moment (a rough guide). "
+                 "kW is a unit of how much electricity can be put out. It is different from kWh, which shows an amount of electricity. "
                  "A pumped hydro plant pumps water uphill and lets it fall to generate when power is needed. "
                  "EPRX is the exchange for the balancing market; JEPX is the Japan Electric Power Exchange. "
                  "“Preliminary” figures come out just after trading and may be corrected slightly later.")
@@ -4793,7 +4804,7 @@ def ez_tiles_html(ez, lang, slug="all", code="1-0"):
     T = ez["t"]
     if not r:
         return ""
-    yen = (lambda v: "%s<small>円</small>" % format(v, ".2f")) if J else (lambda v: "%s<small> yen</small>" % format(v, ".2f"))
+    yen = (lambda v: "%s<small>円/kW・30分</small>" % format(v, ".2f")) if J else (lambda v: "%s<small> yen/kW·30 min</small>" % format(v, ".2f"))
     rng = (lambda p: "幅 %s〜%s円" % (format(p[1], ".2f"), format(p[2], ".2f"))) if J else (lambda p: "range %s–%s yen" % (format(p[1], ".2f"), format(p[2], ".2f")))
     pm, mt, a7, y, tt, ww = r
     nw = (("きょうは見通しを作れていません" if J else "No outlook today") if T.get("nof") else
@@ -4804,10 +4815,10 @@ def ez_tiles_html(ez, lang, slug="all", code="1-0"):
                        "a", "決まった値段（速報値）" if J else "settled (preliminary)"))
     out.append(ez_tile((("%sの見通し" % T["tday"]) if J else "Outlook for %s" % T["tday"]) if T["tday"] else ("次の日の見通し" if J else "Next-day outlook"), yen(tt[0]) if tt else ("出していません" if J else "Not shown"),
                        rng(tt) if tt else nw, "f", "見通し" if J else "outlook"))
-    out.append(ez_tile((("これから1週間（%s）" % T["wk"]) if J else "Next 7 days (%s)" % T["wk"]) if T["wk"] else ("これから1週間" if J else "Next 7 days"), (yen(ww[0]) + ("前後" if J else "")) if ww else ("出していません" if J else "Not shown"),
+    out.append(ez_tile((("これから1週間（%s）" % T["wk"]) if J else "Next 7 days (%s)" % T["wk"]) if T["wk"] else ("これから1週間" if J else "Next 7 days"), (("約" if J else "") + yen(ww[0])) if ww else ("出していません" if J else "Not shown"),
                        rng(ww) if ww else nw, "f", "見通し" if J else "outlook"))
     if pm is not None and mt is not None:
-        v = ("%s → %s<small>円</small>" % (format(pm, ".2f"), format(mt, ".2f"))) if J else "%s → %s<small> yen</small>" % (format(pm, ".2f"), format(mt, ".2f"))
+        v = ("%s → %s<small>円/kW・30分</small>" % (format(pm, ".2f"), format(mt, ".2f"))) if J else "%s → %s<small> yen/kW·30 min</small>" % (format(pm, ".2f"), format(mt, ".2f"))
         ch = (mt - pm) / pm if pm else 0
         s = ("上がっています" if ch > 0.05 else "下がっています" if ch < -0.05 else "ほぼ同じです") if J else ("up" if ch > 0.05 else "down" if ch < -0.05 else "about the same")
     else:
@@ -4833,8 +4844,13 @@ def sec_easy(d, lang, L, latest_issue, data, hm):
         esc("待機の種類" if J else "Type of standby"),
         "".join('<button type="button" data-code="%s" aria-pressed="%s">%s</button>' % (c, "true" if c == "1-0" else "false", esc(ez["short"][c])) for c in codes)))
     p.append('<p class="fl-ez-hint" id="ez-hint">%s</p>' % esc(
-        ("需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。値段は、1kW の設備を30分待機させた時の額です（円）。いま選んでいる種類: 一次調整力＝%s。" % PROD_HINT["1-0"][0]) if J else
-        "In the balancing market, grid companies buy “standby” from power plants and batteries. Price = what 1 kW of standby earns for 30 minutes (yen). Selected: primary reserve = %s." % PROD_HINT["1-0"][1]))
+        ("需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。値段は、1kW の設備を30分待機させた時の額です（円/kW・30分）。いま選んでいる種類: 一次調整力＝%s。" % PROD_HINT["1-0"][0]) if J else
+        "In the balancing market, grid companies buy “standby” from power plants and batteries. Price = what 1 kW of standby earns for 30 minutes (yen per kW per 30 minutes). Selected: primary reserve = %s." % PROD_HINT["1-0"][1]))
+    # 7つの種類の早見（今は選んだ1つだけが上の1行に出ていた＝2026-12-20 素人の目）。速さは PROD_HINT（「くわしく」の各札と同じ字）をそのまま使う
+    p.append('<ul class="fl-ez-kinds" aria-label="%s">%s</ul>' % (
+        esc("7つの種類の早見" if J else "The seven kinds at a glance"),
+        "".join('<li><b>%s</b>＝%s</li>' % (esc(ez["short"][c]), esc(PROD_HINT[c][0].replace("（蓄電池向けの枠）", ""))) for c in codes) if J else      # 蓄電池向けの枠だけは、名前が頭に出るので説明の中の名前を落とす
+        "".join('<li><b>%s</b> = %s</li>' % (esc(ez["short"][c]), esc(PROD_HINT[c][1].replace("the battery category: ", ""))) for c in codes)))
     p.append('<div class="fl-ez-row fl-ez-area" role="group" aria-label="%s">%s</div>' % (
         esc("管区" if J else "Area"),
         '<button type="button" data-area="all" aria-pressed="true">%s</button>' % esc("全国" if J else "Japan") +
@@ -4842,6 +4858,8 @@ def sec_easy(d, lang, L, latest_issue, data, hm):
     p.append('</div>')
     p.append('<p class="fl-ez-sel" id="ez-sel">%s</p>' % esc("全国・一次調整力" if J else "Japan · Primary reserve"))
     p.append('<div class="fl-ez-tiles" id="ez-tiles">%s</div>' % ez_tiles_html(ez, lang))
+    p.append('<p class="fl-ez-unit" id="ez-unit">%s</p>' % esc(
+        "値段の単位 円/kW・30分 ＝ 1kW を30分待機させた時の額です。" if J else "Unit: yen per kW per 30 minutes = what 1 kW of standby earns for 30 minutes."))
     p.append('<h3>%s</h3>' % esc("9つの管区を並べる" if J else "Nine areas side by side"))
     p.append('<p class="fl-ez-diff" id="ez-diff"></p>')
     p.append('<div class="fl-ez-chart" id="ez-chart"><p class="md-note">%s</p></div>' % esc(
@@ -5032,11 +5050,11 @@ def c56map_html(d, lang):
     if J:
         lead = ("2MW・8MWh の蓄電所1基が、1か月に売り上げる額を、公表データから当社が計算しました（料金を引く前・税抜）。"
                 "いちばん多いのは%s（%s）、いちばん少ないのは%s（%s）です。" % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
-        more = "くわしくは COLUMN 56「2MW の蓄電所は、どこで、いくら稼げるか」（20か月の動き・手元に残る額・市場ごとの内訳）→"
+        more = "くわしくは「2MW の蓄電所は、どこで、いくら稼げるか」（20か月の動き・手元に残る額・市場ごとの内訳）→"
     else:
         lead = ("What one 2MW / 8MWh battery takes in over a month, calculated by ScienceX from published data (before charges, excluding tax). "
                 "Highest: %s (%s). Lowest: %s (%s)." % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
-        more = "More in COLUMN 56, “Where, and how much, can a 2MW battery storage plant earn?” (20 months, money left in hand, by market) →"
+        more = "More in “Where, and how much, can a 2MW battery storage plant earn?” (20 months, money left in hand, by market) →"
     # 数え方の断り（2026-12-16 中島「30分残す形に直す」「市場レポートも更新して」）: 売り切った電池はほとんどの待機を売れない（継続時間30分の決まり）
     keep = ("電池には、いつも30分ぶんの電気を残す数え方です（電気を売り切ると、次に充電するまで、ほとんどの種類の待機を売れないため）。" if J else
             "The battery always keeps 30 minutes of electricity in this count, because once it is empty it cannot sell most kinds of standby until it charges again.")
@@ -5119,8 +5137,8 @@ def c56mini_html(m, lang, prev, foot):
              "All markets + capacity · one 2MW / 8MWh battery · our calculation · before charges, excl. tax")
     sub_d = ("全部の市場＋容量（月の額を日割り）・2MW・8MWh の蓄電所1基・当社の計算・料金を引く前・税抜・毎朝、前の日の分を足します" if J else
              "All markets + capacity (monthly amount split by day) · one 2MW / 8MWh battery · our calculation · before charges, excl. tax · the previous day is added every morning")
-    more_m = ("くわしくは COLUMN 56「2MW の蓄電所は、どこで、いくら稼げるか」→" if J else
-              "More in COLUMN 56, “Where, and how much, can a 2MW battery storage plant earn?” →")
+    more_m = ("くわしくは「2MW の蓄電所は、どこで、いくら稼げるか」→" if J else
+              "More in “Where, and how much, can a 2MW battery storage plant earn?” →")
     data = json.dumps({"m": rows, "d": drows, "sm": sub_m, "sd": sub_d}, ensure_ascii=False, separators=(",", ":"))
     assert "</" not in data
     js = ("(function(){var R=document.getElementById('fl-c56m');if(!R||!R.querySelector)return;var D=%s,mo='%s',im=D.m.length-1,id=D.d.length-1,"
@@ -5187,6 +5205,10 @@ EZ_CSS = """
 .fl-ez-row button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .fl-ez-mk button{font-size:.95rem;padding:8px 16px}
 .fl-ez-hint{font-size:.85rem;color:var(--text-2);margin:0;line-height:1.6}
+.fl-easy ul.fl-ez-kinds,.rp-body ul.fl-ez-kinds{list-style:none;margin:2px 0 0;padding:0;font-size:.82rem;color:var(--text-2);line-height:1.55;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px 18px}
+.fl-ez-kinds li{margin:0;padding:0}
+.fl-ez-kinds b{color:var(--navy)}
+.fl-ez-unit{font-size:.8rem;color:var(--text-2);margin:2px 0 6px;line-height:1.5}
 .fl-ez-sel{font-size:1.05rem;font-weight:800;color:var(--navy);margin:10px 0 2px}
 .fl-ez-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 4px}
 @media (max-width:760px){.fl-ez-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -5283,7 +5305,7 @@ EZ_JS = r"""
   function nn(v){return typeof v==='number'&&isFinite(v);}
   var codes=D.codes.filter(function(c){return Z.e[c];});
   var cur={mk:qp('mk')==='j'?'j':'e',code:(qp('code')&&Z.e[qp('code')])?qp('code'):(Z.e['1-0']?'1-0':codes[0]),area:(qp('area')&&(qp('area')==='all'||D.slugs.indexOf(qp('area'))>=0))?qp('area'):'all'};
-  var UNIT=function(){return cur.mk==='e'?(JA?'円':' yen'):(JA?'円/kWh':' yen/kWh');};
+  var UNIT=function(){return cur.mk==='e'?(JA?'円/kW・30分':' yen/kW·30 min'):(JA?'円/kWh':' yen/kWh');};
   function name(s){return D.full[s];}
   function row(s){return cur.mk==='e'?((Z.e[cur.code]||{})[s]||null):(Z.j[s]||null);}
   // 点の並び: 需給調整市場＝先月・直近7日・最新の1日・次の日・1週間／卸電力市場＝先月・今月ここまで・直近7日・最新の1日
@@ -5298,7 +5320,7 @@ EZ_JS = r"""
     if(cur.mk==='e'){if(!r){h='';}else{
       h+=tile(JA?(T.eday+'の値段'):('Price on '+T.eday),yen(r[3]),nn(r[2])?(JA?('直近7日の平均 '+f2(r[2])+'円'):('Last 7 days, average: '+f2(r[2])+' yen')):'','a',JA?'決まった値段（速報値）':'settled (preliminary)');
       h+=tile(T.tday?(JA?(T.tday+'の見通し'):('Outlook for '+T.tday)):(JA?'次の日の見通し':'Next-day outlook'),r[4]?yen(r[4][0]):NS_,r[4]?rng(r[4]):NW,'f',JA?'見通し':'outlook');
-      h+=tile(T.wk?(JA?('これから1週間（'+T.wk+'）'):('Next 7 days ('+T.wk+')')):(JA?'これから1週間':'Next 7 days'),r[5]?(yen(r[5][0])+(JA?'前後':'')):NS_,r[5]?rng(r[5]):NW,'f',JA?'見通し':'outlook');
+      h+=tile(T.wk?(JA?('これから1週間（'+T.wk+'）'):('Next 7 days ('+T.wk+')')):(JA?'これから1週間':'Next 7 days'),r[5]?((JA?'約':'')+yen(r[5][0])):NS_,r[5]?rng(r[5]):NW,'f',JA?'見通し':'outlook');
       h+=tile(JA?('先月（'+T.pmon+'）→ 今月ここまで'):('Last month ('+T.pmon+') → this month so far'),(nn(r[0])&&nn(r[1]))?(f2(r[0])+' → '+f2(r[1])+'<small>'+UNIT()+'</small>'):'—',trend(r[0],r[1]),'a');}}
     else if(r){
       h+=tile(JA?(T.jday+'の値段（1日の平均）'):('Price on '+T.jday+' (daily average)'),yen(r[3]),nn(r[2])?(JA?('直近7日の平均 '+f2(r[2])+'円/kWh'):('Last 7 days, average: '+f2(r[2])+' yen/kWh')):'','a',JA?'決まった値段':'settled');
@@ -5307,9 +5329,11 @@ EZ_JS = r"""
       h+=tile(JA?('先月（'+T.jpmon+'）→ 今月ここまで'):('Last month ('+T.jpmon+') → this month so far'),(nn(r[0])&&nn(r[1]))?(f2(r[0])+' → '+f2(r[1])+'<small>'+UNIT()+'</small>'):'—',trend(r[0],r[1]),'a');}
     document.getElementById('ez-tiles').innerHTML=h;
     var sel=document.getElementById('ez-sel');if(sel)sel.textContent=name(cur.area)+(JA?'・':' · ')+(cur.mk==='e'?Z.short[cur.code]:(JA?'卸電力市場':'Wholesale market'));
-    var hn=document.getElementById('ez-hint');if(hn)hn.textContent=cur.mk==='e'?(JA?('需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。値段は、1kW の設備を30分待機させた時の額です（円）。いま選んでいる種類: '+Z.short[cur.code]+'＝'+(T.hint[cur.code]||'')+'。')
-        :('In the balancing market, grid companies buy “standby” from power plants and batteries. Price = what 1 kW of standby earns for 30 minutes (yen). Selected: '+Z.short[cur.code]+' = '+(T.hint[cur.code]||'')+'.'))
-      :(JA?'卸電力市場は、電気そのものを売り買いする市場です。値段は 1kWh あたり（円）。4時間の値差は、蓄電池が安い時にためて高い時に出す時の、値段の差の目安です。':'The wholesale market is where electricity itself is traded. Price per kWh (yen). The 4-hour spread is a rough guide to the price gap a battery could work between cheap and dear hours.');}
+    var hn=document.getElementById('ez-hint');if(hn)hn.textContent=cur.mk==='e'?(JA?('需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。値段は、1kW の設備を30分待機させた時の額です（円/kW・30分）。いま選んでいる種類: '+Z.short[cur.code]+'＝'+(T.hint[cur.code]||'')+'。')
+        :('In the balancing market, grid companies buy “standby” from power plants and batteries. Price = what 1 kW of standby earns for 30 minutes (yen per kW per 30 minutes). Selected: '+Z.short[cur.code]+' = '+(T.hint[cur.code]||'')+'.'))
+      :(JA?'卸電力市場は、電気そのものを売り買いする市場です。値段は 1kWh あたり（円）。4時間の値差は、蓄電池が安い時にためて高い時に出す時の、値段の差の目安です。':'The wholesale market is where electricity itself is traded. Price per kWh (yen). The 4-hour spread is a rough guide to the price gap a battery could work between cheap and dear hours.');
+    var un=document.getElementById('ez-unit');if(un)un.textContent=cur.mk==='e'?(JA?'値段の単位 円/kW・30分 ＝ 1kW を30分待機させた時の額です。':'Unit: yen per kW per 30 minutes = what 1 kW of standby earns for 30 minutes.')
+      :(JA?'値段の単位 円/kWh ＝ 電気 1kWh を、市場で売り買いする時の値段です。':'Unit: yen per kWh = the price of 1 kWh of electricity traded in the market.');}
   function diff(){var k=cur.mk==='e'?2:2,best=null,low=null;D.slugs.forEach(function(s){var r=row(s);if(!r||!nn(r[k]))return;if(!best||r[k]>row(best)[k])best=s;if(!low||r[k]<row(low)[k])low=s;});
     var p=document.getElementById('ez-diff');if(!p)return;if(!best||!low||best===low){p.textContent='';return;}
     p.textContent=JA?('直近7日の平均で、いちばん高いのは'+name(best)+'（'+f2(row(best)[k])+UNIT()+'）、いちばん安いのは'+name(low)+'（'+f2(row(low)[k])+UNIT()+'）です。管区を押すと、上の数字がその管区に替わります。')

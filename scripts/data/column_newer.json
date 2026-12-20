@@ -1,25 +1,25 @@
 {
   "column-regional-revenue.html": {
     "label": "この記事の数は、2025年7月〜2026年6月の12か月の記録です。いまの数は、こちらにあります",
-    "text": "この12か月は、需給調整市場の上限の値段（一次調整力・複合商品など、1kW・30分あたり）が19.51円の日が大半でした。上限は2026年3月14日から15円、9月1日から10円になり、いまの水準とは違います。いまの数：2MW・8MWh の蓄電所1基の、2026年11月の1か月の売上（全部の市場＋容量市場・料金を引く前・税抜・当社の計算）は、北海道1,673万円・東北1,296万円・東京588万円・中部947万円・北陸1,145万円・関西1,328万円・中国926万円・四国763万円・九州1,509万円でした。管区の差は、北海道と東京で約2.8倍です。この記事の年商は、電池を使い切った後の待機も数えています。いまの数は、電池にいつも30分ぶんの電気を残して数えた額です。",
+    "text": "この12か月は、需給調整市場の上限の値段（一次調整力・複合商品など、1kW・30分あたり）が19.51円の日が大半でした。上限は2026年3月14日から15円、9月1日から10円になり、いまの水準とは違います。いまの数：2MW・8MWh の蓄電所1基の、2026年11月の1か月の売上（全部の市場＋容量市場・料金を引く前・税抜・当社の計算）は、北海道1,641万円・東北1,295万円・東京588万円・中部947万円・北陸1,127万円・関西1,344万円・中国926万円・四国763万円・九州1,507万円でした。管区の差は、北海道と東京で約2.8倍です。この記事の年商は、電池を使い切った後の待機も数えています。いまの数は、電池にいつも30分ぶんの電気を残して数えた額です。",
     "links": [
-      {"href": "/column-bess-earnings", "text": "COLUMN 56　2MW の蓄電所は、あなたの管区でいくら売り上げ、手元にいくら残るか", "note": "2026年12月13日"},
+      {"href": "/column-bess-earnings", "text": "2MW の蓄電所は、どこで、いくら稼げるか", "note": "毎月更新"},
       {"href": "/research/earnings", "text": "管区ごとの、蓄電所の毎月の売上 — 2025年4月〜2026年11月の20か月を、管区ごと・商品ごとに", "note": "毎月更新"}
     ]
   },
   "en/column-regional-revenue.html": {
     "label": "The figures in this article are a record of the 12 months from July 2025 to June 2026. The latest figures are here:",
-    "text": "For most of those 12 months, the balancing-market price cap (primary reserve, the composite product and others, per kW per 30 minutes) was ¥19.51. The cap became ¥15 on 14 March 2026 and ¥10 on 1 September 2026, so the level differs from today. Latest figures: in November 2026, one 2 MW / 8 MWh battery storage plant's revenue for the month (all markets plus the capacity market, before charges, excluding tax, our calculation) was Hokkaido ¥16.73 million, Tohoku ¥12.96 million, Tokyo ¥5.88 million, Chubu ¥9.47 million, Hokuriku ¥11.45 million, Kansai ¥13.28 million, Chugoku ¥9.26 million, Shikoku ¥7.63 million, Kyushu ¥15.09 million. Between Hokkaido and Tokyo, the gap is about 2.8 times. The annual figures in this article also count standby sold after the battery is empty; the latest figures keep 30 minutes of electricity in the battery at all times.",
+    "text": "For most of those 12 months, the balancing-market price cap (primary reserve, the composite product and others, per kW per 30 minutes) was ¥19.51. The cap became ¥15 on 14 March 2026 and ¥10 on 1 September 2026, so the level differs from today. Latest figures: in November 2026, one 2 MW / 8 MWh battery storage plant's revenue for the month (all markets plus the capacity market, before charges, excluding tax, our calculation) was Hokkaido ¥16.41 million, Tohoku ¥12.95 million, Tokyo ¥5.88 million, Chubu ¥9.47 million, Hokuriku ¥11.27 million, Kansai ¥13.44 million, Chugoku ¥9.26 million, Shikoku ¥7.63 million, Kyushu ¥15.07 million. Between Hokkaido and Tokyo, the gap is about 2.8 times. The annual figures in this article also count standby sold after the battery is empty; the latest figures keep 30 minutes of electricity in the battery at all times.",
     "links": [
-      {"href": "/en/column-bess-earnings", "text": "COLUMN 56  How much does a 2MW battery storage plant earn, and how much does it leave you, in your area?", "note": "13 Dec 2026"},
+      {"href": "/en/column-bess-earnings", "text": "Where, and how much, can a 2MW battery storage plant earn?", "note": "updated monthly"},
       {"href": "/en/research/earnings", "text": "Monthly Revenue of a Battery Storage Plant by Grid Area in Japan — 20 months from April 2025 to November 2026, by area and by product", "note": "updated monthly"}
     ]
   },
   "zh-column-regional-revenue.html": {
     "label": "本文的数字，是2025年7月～2026年6月这12个月的记录。最新的数字在这里",
-    "text": "这12个月里，大多数日子平衡调整市场的上限价格（一次调频、复合商品等，每1kW·30分钟）为19.51日元。上限自2026年3月14日起为15日元，自9月1日起为10日元，与现在的水平不同。最新的数字：2MW・8MWh 储能电站1座在2026年11月一个月的营收（全部市场＋容量市场・扣除费用之前・不含税・本公司的计算）为：北海道1,673万日元・东北1,296万日元・东京588万日元・中部947万日元・北陆1,145万日元・关西1,328万日元・中国926万日元・四国763万日元・九州1,509万日元。北海道与东京之间相差约2.8倍。本文的年收入把电池放空之后的待命也算在内；最新的数字是电池里始终留着30分钟的电来计算的。",
+    "text": "这12个月里，大多数日子平衡调整市场的上限价格（一次调频、复合商品等，每1kW·30分钟）为19.51日元。上限自2026年3月14日起为15日元，自9月1日起为10日元，与现在的水平不同。最新的数字：2MW・8MWh 储能电站1座在2026年11月一个月的营收（全部市场＋容量市场・扣除费用之前・不含税・本公司的计算）为：北海道1,641万日元・东北1,295万日元・东京588万日元・中部947万日元・北陆1,127万日元・关西1,344万日元・中国926万日元・四国763万日元・九州1,507万日元。北海道与东京之间相差约2.8倍。本文的年收入把电池放空之后的待命也算在内；最新的数字是电池里始终留着30分钟的电来计算的。",
     "links": [
-      {"href": "/zh-column-bess-earnings", "text": "COLUMN 56　2MW 的储能电站，在你的分区能卖多少钱、手里能留下多少钱", "note": "2026年12月13日"},
+      {"href": "/zh-column-bess-earnings", "text": "2MW 的储能电站，在哪里、能赚多少", "note": "每月更新"},
       {"href": "/en/research/earnings", "text": "各分区储能电站的每月营收（英文页面）— 2025年4月～2026年11月的20个月，按分区、按商品", "note": "每月更新"}
     ]
   },
