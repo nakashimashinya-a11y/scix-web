@@ -2330,7 +2330,7 @@ COLS = {
     "outlook": ("column-balancing-stats-daily", "", "日々の値段は、どこまで読めるか", "値段の高さは前の日の近くに来やすく、上がるか下がるかは、ほとんど読めませんでした。",
                 "How far daily prices can be read", "The level tends to stay near the day before; whether it rises or falls could hardly be read."),
     "abroad": ("column-balancing-stats-abroad", "", "海外の経験則は、日本に当てはまるか", "海外の研究と公表資料の11の経験則を、日本の公表データで確かめました。そのまま当てはまった物はありませんでした。",
-               "Do rules of thumb from abroad apply to Japan?", "We tested 11 rules of thumb from overseas research and documents against Japan's published data. None applied as they were."),
+               "Do rules of thumb from abroad apply to Japan?", "We tested 11 rules of thumb from overseas research and documents against Japan's published data. Not one of them held as it was."),
     "links": ("column-balancing-stats-connections", "", "原子力1基が止まると、どう動くか", "遠い出来事は、3つの道を通って響きます。柏崎刈羽6号機が止まった翌日、東北と東京の一次調整力の買う量は、合わせて144MW減りました。",
               "When one nuclear unit stops", "Distant events reach the market along three paths. The day after Kashiwazaki-Kariwa Unit 6 stopped, the Primary Reserve volume to buy in Tohoku and Tokyo fell by 144MW in total."),
     "areas": ("column-balancing-stats-areas-east", "", "北海道・東北・東京の値段の訳", "北海道は数件の大きな申し込みで値段が決まり、東京は安い申し込みで足ります。",
@@ -4462,7 +4462,7 @@ def sec_accuracy(d, lang, L, hm):
 
 
 def sec_columns(lang, latest_issue):
-    """読み解くコラム（#columns）: 連載「需給調整市場を統計で読む」の7本・ガイド・卸電気の側のコラムへの大きい札と、月号・メールの登録。"""
+    """読み解くコラム（#columns）: 連載「需給調整市場の値段が動く理由」の14本・ガイド・卸電気の側のコラムへの大きい札と、月号・メールの登録。"""
     J = lang == "ja"
     p = ['<p>%s</p>' % esc("このページの数字は、毎朝の「いま」だけです。値段がなぜそう動くのかは、コラムで読めます。" if J else
                            "This page shows only each morning's snapshot. The columns explain why prices move the way they do.")]
