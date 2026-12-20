@@ -80,13 +80,13 @@ GLOSS = {
             "c-1": [
                 ("term-clearing-method", "約定価格の決め方（需給調整市場・容量市場）", "やくじょうかかくのきめかた",
                  "需給調整市場の ΔkW は、落札した札ごとにその札の価格で精算するマルチプライス（pay-as-bid）で、市場の平均約定単価と個社の精算単価は一致しません。札には上限価格と、ガイドラインの一定額による上限がかかります。容量市場のメインオークションは、同じ管区なら多くの落札者が入札で決まった同じ値段を受け取ります（2030年度分からは、最も高い落札の値段が目安の値段を超えた時、目安より高く申し込んで落札した所は自分の申し込みの値段を受け取ります）。LDA は応札価格がそのまま約定価格になるマルチプライスです。",
-                 "/column-regional-revenue", "管区別の収益と pay-as-bid", "/column-regional-revenue /column-capacity-market /column-lda /glossary#term-一定額ガイドラインの"),
+                 "/column-regional-revenue", "管区で、蓄電所の売上はどれだけ違うか", "/column-regional-revenue /column-capacity-market /column-lda /glossary#term-一定額ガイドラインの"),
                 ("term-adjustment-factor-requirement", "調整係数・リクワイアメント（容量市場）", "ちょうせいけいすう・リクワイアメント",
                  "容量市場で契約になる容量は、設備容量そのものではなく「設備容量×調整係数」で、4時間の蓄電池は管区と月によって出力の61〜91%で数えます。リクワイアメントは、約定した電源が実需給の年に守る義務で、未達には経済的ペナルティがあり、上限は年間で契約金額の110%です。蓄電池は2027年度向けのメインオークションから、安定電源か発動指令電源として参加します。",
                  "/column-capacity-market-battery", "蓄電所は容量市場でいくら受け取れるか", "/qa#q3 /column-regional-revenue /column-contracts"),
                 ("term-spread-arbitrage", "スプレッド（価格差）・アービトラージ", "スプレッド・アービトラージ",
                  "卸電力市場（JEPX）で、安い時間帯に充電し、高い時間帯に放電して得る価格差の取引。JEPX は1日を30分ごとの48コマで取引し、1日の最高値と最安値の差は2024年に平均約20円/kWh（2020年頃は約4円/kWh）でした。",
-                 "/column-revenue", "3つの収益源とスタッキング", "/column-revenue /qa#q2"),
+                 "/column-revenue", "蓄電所の収益はいくらか", "/column-revenue /qa#q2"),
             ],
             "c-2": [
                 ("term-necessity-check-form", "接続検討要否確認依頼書", "せつぞくけんとうようひかくにんいらいしょ",
@@ -107,8 +107,8 @@ GLOSS = {
                  "JC-STAR はジェイシースターと読み、カタカナで「JCスター」、ハイフンを省いて「JCSTAR」とも書かれます。どれも、IPA が運営する IoT 機器のセキュリティのラベリング制度のことです。",
                  "/column-jcstar", "JC-STAR（JCスター）とは", "/column-jcstar /glossary#term-JCSTAR"),
                 ("term-development-permit", "開発許可（都市計画法）", "かいはつきょか",
-                 "都市計画法で、開発行為や、市街化調整区域での第一種特定工作物の新設に要る許可。国土交通省は2025年4月8日の技術的助言（国都計第7号）で、電気事業の用に供する電気工作物に当たらず危険物を含む系統用蓄電池は、第一種特定工作物に当たり得ると整理しました。高圧2MW級は発電事業者に当たらないので、正面から開発許可を求めることになる場合が多くなります。",
-                 "/column-land-zoning", "市街化調整区域と国都計第7号", "/column-land-zoning /qa#q6"),
+                 "都市計画法で、開発行為や、市街化調整区域での第一種特定工作物の新設に要る許可。国土交通省は2025年4月8日の技術的助言（国都計第7号）で、電気事業の用に供する電気工作物に当たらず危険物を含む系統用蓄電池は、第一種特定工作物に当たり得ると整理しました。発電事業に当たるかは、同じ会社が持つ設備の出力の合計（1万kW超）で決まります。2MWの1基だけなら発電事業に当たらないので、正面から開発許可を求めることになる場合が多くなります。",
+                 "/column-land-permit", "系統用蓄電池に開発許可は要るか", "/column-land-zoning /qa#q6"),
             ],
             "c-4": [
                 ("term-rights-sale", "権利渡し（権利売り・権利売買）", "けんりわたし",
@@ -136,7 +136,7 @@ GLOSS = {
             "c-1": [
                 ("term-spread-arbitrage", "Spread and arbitrage (JEPX)", None,
                  "Trading the price difference on the wholesale market (JEPX): charging in cheap half-hour slots and discharging in expensive ones. JEPX trades the day in 48 half-hour slots; the gap between the daily high and low averaged about ¥20/kWh in 2024, against about ¥4/kWh around 2020.",
-                 "/en/column-revenue", "The three revenue sources", "/column-revenue /en/column-revenue"),
+                 "/en/column-revenue", "How much does a battery storage plant earn?", "/column-revenue /en/column-revenue"),
             ],
             "c-3": [
                 ("term-jcstar-spelling", "JCSTAR, JC STAR (spellings of JC-STAR)", None,
@@ -169,7 +169,7 @@ GLOSS = {
             "c-1": [
                 ("term-spread-arbitrage", "价差（spread）・套利（arbitrage）", None,
                  "在批发电力市场（JEPX）的低价时段充电、高价时段放电，赚取价差的交易。JEPX 把一天分成48个30分钟时段交易，2024年一天中最高价与最低价之差平均约20日元/kWh（2020年前后约4日元/kWh）。",
-                 "/zh-column-revenue", "储能的3个收益来源", "/column-revenue /zh-column-revenue"),
+                 "/zh-column-revenue", "储能电站的收益有多少", "/column-revenue /zh-column-revenue"),
             ],
             "c-3": [
                 ("term-jcstar-spelling", "JCSTAR・JC STAR（JC-STAR 的写法）", None,
@@ -264,7 +264,7 @@ QA_NEW = [
      "<p>固定資産税は、土地・家屋・償却資産にかかる市町村の税です（東京23区は都）。償却資産は、土地と家屋のほかの事業用の資産です（<a href=\"https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/149767_08.html\" target=\"_blank\" rel=\"noopener\">総務省「固定資産税の概要」</a>）。</p>"
      "<p>総務省の概要では、標準税率は1.4%、償却資産の免税点は150万円（令和9年度分から180万円）、賦課期日はその年度の初日の属する年の1月1日です。償却資産の評価額は、取得価額から取得後の年数に応じた減価を引いた額で、最低限度は取得価額の5%です。</p>"
      "<p>当社が収支の目安を組むときも、毎年の費用に償却資産の税を入れています。蓄電池や PCS などのどの設備が、どの区分で、いくらの評価になるかは、所在地の市町村と税理士にご確認ください。</p>",
-     [("/column-somosomo-20", "いくらで買って、いくら戻るのか（費用の目盛り）"), ("/column-tax", "即時償却・一括償却")],
+     [("/column-somosomo-20", "いくらで買って、いくら戻るのか（費用の目盛り）"), ("/column-tax", "系統用蓄電池は一括償却できるか")],
      "/column-somosomo-20 https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/149767_08.html"),
     ("q31", "低圧・高圧・特別高圧は、何が違いますか。",
      "<p>系統につなぐときの受電電力による区分です。区分によって、受電設備・手続き・保安の重さが変わります。</p>"
@@ -275,7 +275,7 @@ QA_NEW = [
      "</tbody></table></div>"
      "<p>高圧の案件が1,990kW前後で設計されるのは、2,000kWの線を越えると特別高圧の設備と手続きになるためです。</p>"
      "<p>どの区分でも、蓄電所は電気事業法で出力にかかわらず事業用電気工作物で、保安規程と電気主任技術者が要ります。「低圧なら簡単」とは言えません。</p>",
-     [("/column-low-voltage", "「低圧なら簡単」は通用しない"), ("/glossary#term-高圧特別高圧低圧電圧区分", "用語集：高圧・特別高圧・低圧")],
+     [("/column-low-voltage", "低圧の蓄電所とは（太陽光とちがう3つ）"), ("/glossary#term-高圧特別高圧低圧電圧区分", "用語集：高圧・特別高圧・低圧")],
      "/glossary#term-高圧特別高圧低圧電圧区分 /glossary#term-JCSTAR1の義務化 /glossary#term-蓄電所電気事業法 /column-low-voltage"),
 ]
 
@@ -323,8 +323,8 @@ PILLARS = {
         ("/guide-buy-sell", "案件の売買", "4つの買い方・売買の順番・買う前の確認"),
         ("/guide-siting-risk", "立地と運用のリスク", "区域・騒音・災害・保険・O&M"),
         ("/column-study-reply", "接続検討と系統連系", "回答書・承諾・工事費負担金の読み方（連載）"),
-        ("/column-investment-tax", "税（即時償却）", "大胆な投資促進税制の受付と手続き（連載）"),
-        ("/column-subsidies", "補助金", "実効補助率と、使うかどうかの判断軸"),
+        ("/column-tax", "税（即時償却）", "一括償却・大胆な投資促進税制・耐用年数（連載）"),
+        ("/column-subsidies", "補助金", "国と東京都の補助率と上限・もらった後の17年"),
         ("/column-jcstar", "JC-STAR", "★1の義務化はいつから・対象機器"),
     ],
     "en": [

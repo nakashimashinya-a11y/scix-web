@@ -1,18 +1,18 @@
 ---
 slug: guide-balancing-market
 lang: ja
-title: 需給調整市場の全体ガイド｜商品・数字・上限・飽和のコラム23本を順に案内｜サイエンスエックス
+title: 需給調整市場の全体ガイド｜商品・数字・上限・飽和のコラム24本を順に案内｜サイエンスエックス
 h1: EPRXと需給調整市場のガイド
 h1_sub: 商品・取引実績・上限価格・飽和を、1ページで
-description: 需給調整市場について当社が書いたコラム23本の全体ガイドです。5つの商品と運営する取引所、9エリアの数字、2026年の前日取引化と上限10円、もう一枚の天井「一定額」、蓄電池は飽和したのかまで、要点を知りたい順に並べて各コラムへ案内します。
-columns: column-balancing-market, column-balancing-market-primary, column-balancing-market-future, column-eprx, column-area-data, column-day-ahead, column-price-cap, column-bidding-ceiling-market, column-bidding-ceiling, column-bidding-ceiling-law, column-bidding-ceiling-calc, column-bidding-ceiling-monitoring, column-balancing-saturation, column-balancing-saturation-volume, column-balancing-saturation-supply, column-balancing-saturation-floor, column-aggregator-fee, column-aggregators, column-aggregators-roster, column-aggregators-volume, column-aggregators-pricing, column-aggregators-switching, column-aggregators-overseas
+description: 需給調整市場について当社が書いたコラム24本の全体ガイドです。5つの商品と運営する取引所、9エリアの数字、2026年の前日取引化と上限10円、もう一枚の天井「一定額」、蓄電池は飽和したのかまで、要点を知りたい順に並べて各コラムへ案内します。
+columns: column-balancing-market, column-balancing-market-primary, column-balancing-market-future, column-balancing-market-penalty, column-eprx, column-area-data, column-day-ahead, column-price-cap, column-bidding-ceiling-market, column-bidding-ceiling, column-bidding-ceiling-law, column-bidding-ceiling-calc, column-bidding-ceiling-monitoring, column-balancing-saturation, column-balancing-saturation-volume, column-balancing-saturation-supply, column-balancing-saturation-floor, column-aggregator-fee, column-aggregators, column-aggregators-roster, column-aggregators-volume, column-aggregators-pricing, column-aggregators-switching, column-aggregators-overseas
 published: 2026-11-22
-modified: 2026-12-19
+modified: 2026-12-20
 ---
 
 ## @lead
 
-需給調整市場は、蓄電池の収入の柱のひとつです。このページは、当社がこの市場について書いてきたコラム23本の要点を、知りたい順に並べた案内です。数字は各コラムの集計の窓（いつの、どのデータか）のまま書いています。根拠と出典は、それぞれのコラムにあります。
+需給調整市場は、蓄電池の収入の柱のひとつです。このページは、当社がこの市場について書いてきたコラム24本の要点を、知りたい順に並べた案内です。数字は各コラムの集計の窓（いつの、どのデータか）のまま書いています。根拠と出典は、それぞれのコラムにあります。
 
 ## @tldr
 
@@ -26,7 +26,7 @@ modified: 2026-12-19
 
 運営するのはEPRX（一般社団法人 電力需給調整力取引所）です。2024年4月に全商品の取引が始まったのに合わせて、この市場の運営を担っています。JEPX（日本卸電力取引所）とは別の法人・別の市場です。蓄電池が向き合う市場は3つあり、JEPXは電力量（kWh）、EPRXは調整力（ΔkW＝待機）、容量市場（OCCTO運営）は将来の供給力（kW）を扱います。蓄電池の事業性は、この3市場をどう組み合わせるかで決まります。
 
-more: くわしくは: [需給調整市場とは ― 5つの待機と、複合商品のしくみ](/column-balancing-market)／[EPRX（電力需給調整力取引所）とは](/column-eprx)／[蓄電池の3つの収益源](/column-revenue)
+more: くわしくは: [需給調整市場とは ― 5つの待機と、複合商品のしくみ](/column-balancing-market)／[EPRX（電力需給調整力取引所）とは](/column-eprx)／[蓄電所の収益はいくらか](/column-revenue)
 
 ## 5つの商品と、蓄電池が得意な一次調整力
 
@@ -53,7 +53,7 @@ more: くわしくは: [需給調整市場の取引実績 ― 9つの管区の�
 
 ## 2026年に変わったこと — 前日取引化と上限価格
 
-2026年3月13日の取引分から、一次〜三次①は「週間商品」から、前日14時に翌日分を入札する「前日取引」へ移りました。取引単位は3時間ブロックから30分コマになり、二次①から三次②までの継続時間は30分にそろいました（一次は5分以上）。同じ取引分から、一次・二次①・複合の上限価格は19.51円から15円へ、一次・二次①の募集量は3σ相当から1σ相当へ変わっています。
+2026年3月13日の取引分から、一次〜三次①は「週間商品」から、前の日の11時30分〜14時に翌日分を入札する「前日取引」へ移りました。取引単位は3時間ブロックから30分コマになり、二次①から三次②までの継続時間は30分にそろいました（一次は5分以上）。同じ取引分から、一次・二次①・複合の上限価格は19.51円から15円へ、一次・二次①の募集量は3σ相当から1σ相当へ変わっています。
 
 上限はさらに、2026年9月1日の実需給分から10.00円になりました（EPRXが2026年7月30日に公表）。二次②・三次①は7.21円のまま、三次②にはもともと上限がありません。次の段の7.21円は、「市場における競争状況に改善が見られない場合」という条件つきで示されています。
 
@@ -96,18 +96,18 @@ more: くわしくは: [蓄電池は飽和したのか — 5つの数字](/colum
 
 ## 参加するには — 取引会員とアグリゲーター
 
-需給調整市場に応札するには、EPRXの取引会員として登録し、一般送配電事業者と発電販売契約を結んでバランシンググループに所属します。発電販売契約を結ぶ主体と取引会員は同じでなくてよく、「オーナーが取引会員となり、運用はアグリゲーターが担う」「アグリゲーターが取引会員として一括して参加する」といった分け方ができます。アグリゲーターとして参加する会社は、電気事業法の「特定卸供給事業」を国に届け出ます（許可や登録ではありません）。2026年10月30日時点で187社です（COLUMN 53）。
+需給調整市場に応札するには、EPRXの取引会員として登録し、一般送配電事業者と発電量調整供給契約を結びます（一次調整力のほかにも出す時は、蓄電所だけでバランシンググループを作ります）。発電量調整供給契約を結ぶ主体と取引会員は同じでなくてよく、「オーナーが取引会員となり、運用はアグリゲーターが担う」「アグリゲーターが取引会員として一括して参加する」といった分け方ができます。アグリゲーターとして参加する会社は、電気事業法の「特定卸供給事業」を国に届け出ます（許可や登録ではありません）。2026年10月30日時点で187社です（COLUMN 53）。
 
 前日取引化のあと、48コマの配分はアグリゲーターの運用アルゴリズムに左右され、同じ設備でも年間収益に差が出ます。手数料は率だけでは比べられません。計算のもとが総売上（グロス）か市場利益（ネット）かで、同じ率でも手取りが変わります。契約の前に確かめるのは5つです。計算のもとの定義を書面にすること、手数料がかかる範囲（需給調整市場だけか、JEPXの裁定益や容量市場の収入にもかかるか）、インバランスペナルティの負担先、契約期間と解約の条件、そして運用実績（過去12か月の収益・約定率・稼働率）を開示できるかです。
 
-more: くわしくは: [EPRXとは（参加までの流れ）](/column-eprx)／[アグリゲーター手数料の「グロスとネット」](/column-aggregator-fee)／[アグリゲーターを数える](/column-aggregators)
+more: くわしくは: [EPRXとは（参加までの流れ）](/column-eprx)／[約束を守れなかった時 ― 罰の料金と、お金が入る日](/column-balancing-market-penalty)／[アグリゲーター手数料の「グロスとネット」](/column-aggregator-fee)／[アグリゲーターを数える](/column-aggregators)
 
 ## @next
 
 - 買いたい方：[蓄電所マーケットの案件一覧](https://dealroom.scix.co.jp/)へ（登録なしで見られます）。案件名・県と市区町村・規模・電力の手続きの段・写真まで載せていて、価格と資料は無料登録のあとです。載せているのは接続検討の回答が出た案件だけです。
 - 売りたい方（接続検討の回答が出た案件をお持ちの方）：当社が買い取るか、買い手におつなぎします。→ [売却のご相談](/sell-form)
 - 市場の数字を見る：[売り案件の市場データ（毎朝更新）](/market-data)
-- 収入の全体から読む：[蓄電池の3つの収益源](/column-revenue)／[系統用蓄電所の管区別収益](/column-regional-revenue)／[容量市場の約定価格の推移](/column-capacity-market)
+- 収入の全体から読む：[蓄電所の収益はいくらか](/column-revenue)／[管区で、蓄電所の売上はどれだけ違うか](/column-regional-revenue)／[容量市場の約定価格の推移](/column-capacity-market)
 - 用語：[用語集](/glossary)
 
 ## @faq

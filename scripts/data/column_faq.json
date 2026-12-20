@@ -175,20 +175,6 @@
    "q": "要否確認で「再検討が必要」となるのは、どんなときですか"
   }
  ],
- "column-financing.html": [
-  {
-   "a": "デットサイジングとは、借入（デット）の額を収益の見込みに照らして決めることです。再エネのプロジェクトファイナンスの標準実務では、レンダーは保守的なP90シナリオ（超過確率90%の収益水準）でデットサイジングし、DSCR（元利金返済カバー率）で概ね1.2〜1.35倍程度を求めます。蓄電所は収益の大半が市場次第のマーチャント収益で、豪州の蓄電池向けレンダーは一過性の高収益イベントを債務サイジングに織り込まないと明言しています。収益のうち契約で固定された割合（固定収入比率）が高いほど、テナーとレバレッジの上限が上がります。",
-   "q": "デットサイジングとは？ 蓄電所ではどう決まりますか？"
-  },
-  {
-   "a": "フルエクイティは、借入れを使わず自己資金だけで買うことで、蓄電所の売買市場では多くの買い手がこの形で決済しています。筆者の現場観察では、売主は1ヶ月前後での決済を求めることが少なくなく、コーポレートローンでも1.5〜2ヶ月、プロジェクトファイナンスなら半年から1年かかるため、即断できる現金が勝ちます（審査期間の公表統計は確認できていません）。融資が付かないというより、間に合わないのです。そこに、中古の設備を売っても貸付金を回収できる見込みが立たない担保の事情と、運転実績の浅い変動収益が重なります。代わりに1基買えば資金が寝るので、稼働後にデットやリースで資金を回収して次の案件に回す「入口は現金、出口はリファイナンス」の設計が出てきています。",
-   "q": "フルエクイティとは？ なぜ蓄電所は現金で買われるのですか？"
-  },
-  {
-   "a": "付く案件があります。福島県西郷村の40MW/200MWhには長期脱炭素電源オークション（LDA）の20年の固定収入を土台に契約金額62億円・20年のシンジケートローンが付き、収益契約のないフルマーチャントの99MWにも市場収益だけを返済原資とするプロジェクトファイナンスが付きました（金額・テナーは非開示か控えめで、固定収入の厚さがデットの厚さを決めます）。高圧2MW/8MWhの1サイト単体は、デューデリジェンスや契約書作成の固定費が重くPFには構造的に不利ですが、全国14か所の高圧施設を束ねた貸付限度額49億円のノンリコース融資の例があります。",
-   "q": "系統用蓄電池（蓄電所）に融資やプロジェクトファイナンスは付きますか？"
-  }
- ],
  "column-grid-rules.html": [
   {
    "a": "事業化の見込みが低いまま系統の枠だけを押さえる申込みのことです。防災公園、他人の建物がある土地、地目上明らかに転用できない場所などで申し込まれました。これが、本気で事業化を進める事業者の接続検討が渋滞する原因になりました。2025年3月末時点で接続検討申込みの累計は約1.1億kWだったのに対し、連系まで済んだ系統用蓄電池は約23万kWでした。",
@@ -215,20 +201,6 @@
   {
    "a": "蓄電池は充電と放電の両方向で系統に影響するからです。充電時の順潮流は電圧の低下を、放電時の逆潮流は電圧の上昇を起こします。逆潮流だけの太陽光と違い、双方向の空き容量が要ります。北海道エリアでは、順潮流側の空き容量不足が深刻になっています。「N-1充電停止装置」の設置や「早期連系追加対策」（2025年4月開始）が導入されています。",
    "q": "蓄電池の系統接続が太陽光より難しいのはなぜですか"
-  }
- ],
- "column-long-term-contract.html": [
-  {
-   "a": "蓄電所の容量と運用権を固定料金で相手（オフテイカー）に渡し、市場価格の変動リスクをその相手が引き受ける契約です。国内では「オフテイク契約」とほぼ同じ意味で使われます（当局の定義として完全に同義というわけではありません）。東京ガスが「オフテイク契約」と呼ぶスキームは火力のトーリング（委託加工）と同型で、蓄電池を保有するSPCが運用権を渡して固定料金を受け取り、市場価格リスクは引き取られます。",
-   "q": "トーリング契約（tolling agreement）とは何ですか。オフテイク契約とは違いますか"
-  },
-  {
-   "a": "確認できた国内のオフテイクは、いずれも20年（HDRE案件は約20年）です。東京ガスが広原（宮崎・30MW）・石狩（北海道・30MW）・芦屋（福岡・50MW）で20年のオフテイクを公表し、2026年4月には、HDRE（泓徳能源）側のリリースで約190MWのオフテイクが示されました（東京ガス自社のリリースは触れていません）。MIRARTHとPowerXはトーリング（年限は非開示）、BisonとエンゲルハートCTPは10年のフロア契約（基本合意段階）です。海外のトーリングは5〜15年で、融資が付く目安は概ね10年以上かつ投資適格のオフテイカーとされています。",
-   "q": "蓄電池のトーリング契約は何年ですか。国内ではだれが結んでいますか"
-  },
-  {
-   "a": "可用率の保証（未達ならフィーを減額）、経年劣化を含む容量保証、フィーのCPI連動の有無、充電電源の供給責任、ディスパッチ権とサイクル上限、信用補完（親会社保証・L/C・格付トリガー）です。標準契約は非公開なので、具体的な水準は開示の進む海外から推し量ることになります。日本では2027年4月から新リース会計が強制適用され、トーリングがリースと識別されれば、オフテイカー（借手）側でオンバランスになり得ます。",
-   "q": "トーリング契約の諸条件では、何を詰めますか"
   }
  ],
  "column-nonfirm.html": [
@@ -267,36 +239,6 @@
   {
    "a": "次の段は条件付きです。第110回制度検討作業部会（2026年1月23日・資料4）の整理はこうです。市場の競争状況に改善が見られない場合は、10円、7.21円/ΔkW・30分等と段階的に引き下げます。改善が見られれば、それ以上の引下げは行わないとも明記しています。判断の時期と定量の基準は、一次資料に示されていません。EPRXは、上限の変更を実需給日の2週間前までに公表します。いちばん早く分かるのは、EPRXの上限価格のページです。",
    "q": "上限価格は次に7.21円へ下がる？ 第110回制度検討作業部会の整理は"
-  }
- ],
- "column-regional-revenue.html": [
-  {
-   "a": "いまの数から答えます。2MW・8MWh の蓄電所1基の、2026年11月の1か月の売上（全部の市場＋容量市場・料金を引く前・税抜・当社の計算）は、北海道1,641万円・東北1,295万円・東京588万円・中部947万円・北陸1,127万円・関西1,344万円・中国926万円・四国763万円・九州1,507万円でした（「2MWの蓄電所は、いくら稼げるか」）。この記事は、それより前の2025年7月〜2026年6月受渡の実測で基準機（2MW/8,000kWh・4時間）を組んだ記録です。この12か月は、需給調整市場の上限の値段が19.51円の日が大半でした。その年商は、管区合計の中央値で2.7〜2.9億円でした。内訳は、需給調整市場が約8割、JEPXと容量市場が合わせて約2割です。需給調整市場に全振りすると、年3.1億〜4.2億円の実測レンジになります。いずれもアグリゲーター手数料を引く前の数字で、JEPXの値は完全予見で計算した理論上限（器）です。",
-   "link": "/column-bess-earnings",
-   "q": "系統用蓄電池（高圧2MW/8MWh）の年間収益はいくらですか？"
-  },
-  {
-   "a": "蓄電池を安定電源で登録すると、契約容量は名目ではなく、「設備容量×調整係数」の期待容量で決まります。4時間機でも、エリアと月により約56〜90%しか評価されません。FY2029の約定単価で2MWの実受取を概算すると、首位は東北の約2,629万円です。東京は、約定単価が上限を1円下回る15,111円です。ただし係数が年平均約70.8%のため、約2,139万円にとどまり、単価12,388円の中国と同額になります。「15,112円×2,000kW＝3,022万円」という名目計算は上限値で、意思決定には使えません。2MW・4時間機は、長期脱炭素電源オークションの対象外です。新規参入で容量収入を得る入口は、メインオークションだけです。",
-   "q": "容量市場で蓄電池はいくら受け取れますか？"
-  },
-  {
-   "a": "2025年7月〜2026年6月の実測では、需給調整市場の募集の厚さ・不足率・属地単価の3点が、東北でそろっていました。その東北が、総合首位（年約2.9億円）でした。JEPXの裁定で首位の北海道は、需給調整の市場が細く、この稼ぎを取り切れていません。容量市場とJEPXの2層（床＋コア）だけで見ると、首位の北海道と最下位の関西の差は2MWで年約1,500万円です。裁定で攻めるか。調整力で取るか。床を固めて選んで買うか。先に戦略を決めると、管区が決まります。なお、2026年11月の1か月の売上では、北海道がいちばん大きく、東京がいちばん小さく、その差は約2.8倍でした（「2MWの蓄電所は、いくら稼げるか」）。",
-   "q": "系統用蓄電池は、どのエリア（管区）がいちばん稼げますか？"
-  }
- ],
- "column-revenue.html": [
-  {
-   "a": "1つの市場だけに頼らず、複数の市場の収益を重ねて組み立てることです。系統用蓄電池では、JEPXのアービトラージ（安く買って高く売る）、需給調整市場（電力の「保険」を売る）、容量市場（存在するだけで固定収入）の3つを重ねます。3つの市場をどう組み合わせるかが、事業の成否を分けます。3市場への同時参加には高度な運用ノウハウが必要で、多くの事業者はアグリゲーターを活用します。",
-   "q": "レベニュースタッキングとは？ 蓄電池の3つの収益源"
-  },
-  {
-   "a": "JEPX（卸電力市場）は、1日を30分刻みの48コマで取引します。蓄電池は、安値のコマで充電して高値のコマで放電する価格差取引（アービトラージ）で利益を得ます。太陽光の大量導入で、昼間は0.01円/kWh（特に九州エリア）まで下がり、夕方のピークは20円/kWhを超えます。この「ダックカーブ」が、いつもの形になっています。2024年の1日の最高値と最安値の差は平均約20円/kWhで、2020年頃の約4円/kWhの5倍に広がりました。",
-   "q": "蓄電池のアービトラージとは？ 電力市場の値差で稼ぐしくみ"
-  },
-  {
-   "a": "容量市場（メインオークション）は、実需給の4年前にオークションを行い、電源が「存在する」ことに対価を支払う市場です。蓄電池は1,000kW以上で参加できます。ただし、メインオークションでの蓄電池の応札容量は、全体の1.0%（169万kW・2029年度分）にとどまります。大型の蓄電池の多くは、LDA（長期脱炭素電源オークション）に流れています。最新のエリア別の約定価格は、この記事の追記と容量市場のコラムにまとめています。",
-   "link": "/column-capacity-market",
-   "q": "容量市場で蓄電池はどう収益を得る？"
   }
  ],
  "en/column-aggregator-fee.html": [
@@ -475,20 +417,6 @@
    "q": "When is a new connection study required, and what does it cost?"
   }
  ],
- "en/column-financing.html": [
-  {
-   "a": "Standard practice in renewable project finance is for lenders to size debt off a conservative P90 scenario — the revenue level exceeded with 90% probability — and to require a DSCR of roughly 1.2 to 1.35 times. Most storage revenue is merchant revenue from JEPX, the balancing market and the capacity market, and Australian lenders to battery projects say they do not size debt on one-off high-revenue events. The share of revenue fixed by contract sets the ceiling on tenor and leverage.",
-   "q": "What is debt sizing for a battery storage project in Japan?"
-  },
-  {
-   "a": "In the author's field observation, sellers often want settlement within about a month, while a corporate loan takes 1.5 to 2 months of internal approval and bank review and project finance six months to a year (no published statistics on review times could be confirmed). Cash that can decide today beats debt that is cheaper but slower: it isn't that debt won't come, it's that it won't come in time. Two further conditions add to this: the market for used batteries is immature, so collateral is hard to liquidate, and revenue is variable with a short operating record. Because storage is in principle all-equity, buying one unit ties up the capital, so buyers are starting to design cash at the entrance with refinancing at the exit.",
-   "q": "Why are battery storage plants in Japan bought all-equity, with cash?"
-  },
-  {
-   "a": "Yes, in some cases. A 40MW/200MWh project in Nishigo, Fukushima secured a ¥6.2 billion, 20-year syndicated loan backed by 20 years of fixed income from the Long-Term Decarbonized Power Source Auction, and even a 99MW full-merchant project secured project finance repaid solely from market revenue (amounts and tenors undisclosed or modest; the depth of fixed income sets the depth of the debt). A single high-voltage 2MW/8MWh site is structurally disadvantaged for PF because of heavy fixed costs, but one route is bundling: 14 high-voltage sites secured a ¥4.9 billion non-recourse commitment.",
-   "q": "Can a grid-scale battery in Japan get a bank loan or project finance?"
-  }
- ],
  "en/column-grid-rules.html": [
   {
    "a": "They are applications that hold grid capacity without a realistic plan to build: disaster prevention parks, land with others' buildings, or sites that clearly cannot be converted under their land classification. They created backlogs for developers who were actually advancing projects. As of end of March 2025, cumulative connection study applications were about 110GW, while only about 230MW of grid-scale batteries had completed grid connection.",
@@ -511,20 +439,6 @@
   {
    "a": "A battery affects the grid in both directions. Charging (forward flow) causes voltage drop and discharging (reverse flow) causes voltage rise, so unlike solar, which only needs reverse-flow capacity, a battery needs available capacity both ways. In Hokkaido the shortage of forward-flow capacity has become severe, and \"N-1 charging cutoff devices\" and \"early connection additional measures\" (from April 2025) have been introduced.",
    "q": "Why is grid interconnection harder for batteries than for solar?"
-  }
- ],
- "en/column-long-term-contract.html": [
-  {
-   "a": "It is an arrangement in which the owner hands the storage asset's capacity and dispatch rights to a counterparty — the offtaker — for a fixed fee, and the offtaker takes on the market-price risk. In Japan the term is used almost interchangeably with \"offtake contract,\" though the two are not perfectly synonymous as a matter of regulatory definition. The scheme Tokyo Gas calls an \"offtake contract\" is the same shape as a thermal-plant toll: the SPC that owns the battery hands over dispatch rights and receives a fixed fee.",
-   "q": "What is a tolling contract for battery storage in Japan?"
-  },
-  {
-   "a": "Every domestic offtake we could confirm was 20 years (about 20 for the HDRE deal). Tokyo Gas has published 20-year offtakes at Hirohara (Miyazaki, 30 MW), Ishikari (Hokkaido, 30 MW) and Ashiya (Fukuoka, 50 MW), and in April 2026 HDRE's release described about 190 MW of offtake as well (Tokyo Gas's own release does not mention it). MIRARTH and PowerX have a tolling contract with an undisclosed tenor, and Bison and Englehart CTP a 10-year floor agreed in principle. Overseas tolling ranges from 5 to 15 years, and the rule of thumb for bankability is roughly 10 years or more with an investment-grade offtaker.",
-   "q": "How long are battery tolling and offtake contracts in Japan, and who signs them?"
-  },
-  {
-   "a": "Availability guarantees (with fee reductions on a shortfall), capacity guarantees including degradation, whether the fee is CPI-linked, responsibility for charging energy, dispatch rights and cycle limits, and credit support such as a parent guarantee, letter of credit or rating triggers. Because standard contracts are confidential in Japan, the concrete levels have to be inferred from overseas markets. Japan's new lease accounting standard becomes mandatory from April 2027, and if tolling is identified as a lease it can sit on the offtaker's balance sheet.",
-   "q": "What terms are negotiated in a battery tolling agreement?"
   }
  ],
  "en/column-nonfirm.html": [
@@ -563,36 +477,6 @@
   {
    "a": "The next step is conditional. The 110th System Design Working Group (January 23, 2026, Material 4) says the cap will be reduced in stages to ¥10, ¥7.21/ΔkW·30min, etc. if no improvement in competitive conditions is observed, and that no further cuts will be made if improvement is confirmed. ¥7.21 matches the current cap on secondary 2 and tertiary 1. No timing or quantitative criteria for the decision are given in the primary sources.",
    "q": "Will the cap fall to ¥7.21 next?"
-  }
- ],
- "en/column-regional-revenue.html": [
-  {
-   "a": "Latest figures first: in November 2026, one 2 MW / 8 MWh battery storage plant's revenue for the month (all markets plus the capacity market, before charges, excluding tax, our calculation) was Hokkaido ¥16.41 million, Tohoku ¥12.95 million, Tokyo ¥5.88 million, Chubu ¥9.47 million, Hokuriku ¥11.27 million, Kansai ¥13.44 million, Chugoku ¥9.26 million, Shikoku ¥7.63 million, Kyushu ¥15.07 million (“How much can a 2MW battery storage plant earn?”). This article is an earlier record: built on measured deliveries from July 2025 to June 2026, when the balancing-market price cap was ¥19.51 on most days, the reference asset (2 MW / 8,000 kWh, 4-hour) came to an all-market median of ¥270–290M a year. Roughly 80% came from the balancing market, with JEPX and the capacity market making up the rest; going all-in on balancing (48 slots) gave ¥310–420M a year. These figures are before the aggregator fee, and the JEPX value is a perfect-foresight ceiling.",
-   "link": "/en/column-bess-earnings",
-   "q": "How much revenue does a 2 MW / 8 MWh grid battery (BESS) earn in Japan?"
-  },
-  {
-   "a": "A battery registered as a firm resource is contracted on expected capacity — installed capacity × derating coefficient — and even a 4-hour unit is credited at only about 56–90% depending on area and month. On FY2029 clearing prices, Tohoku has the highest actual receipt for a 2 MW unit (about ¥26.29M), while Tokyo, which cleared at ¥15,111 (one yen below the cap), receives about ¥21.39M because its coefficient averages about 70.8% — the same as Chugoku at ¥12,388. The nominal \"¥15,112 × 2,000 kW = ¥30.22M\" is a ceiling, not a basis for decisions. A 2 MW, 4-hour unit is outside the Long-Term Decarbonized Power Source Auction, so for a new build the entrance to capacity revenue is the main auction alone.",
-   "q": "How much does a battery actually receive from Japan's capacity market?"
-  },
-  {
-   "a": "Over the measured months from July 2025 to June 2026, Tohoku was the overall leader at about ¥290M a year: it was the only area strong on all three balancing-market measures — procurement scale, shortfall rate and resident price. Hokkaido leads on JEPX arbitrage but could not capture ΔkW in full. On the capacity market plus JEPX alone, Hokkaido (first) and Kansai (last) differ by about ¥15M a year for 2 MW. Decide the strategy first — arbitrage, reserves, or the floor — and the area follows. In November 2026, one month's revenue was largest in Hokkaido and smallest in Tokyo, about 2.8 times apart (“How much can a 2MW battery storage plant earn?”).",
-   "q": "Which area in Japan earns the most from a grid battery?"
-  }
- ],
- "en/column-revenue.html": [
-  {
-   "a": "Revenue stacking means layering income from several markets instead of relying on one. For a grid-scale battery in Japan the three layers are JEPX arbitrage (buy low, sell high), the balancing market (selling power \"insurance\") and the capacity market (fixed income for being there). How you combine the three markets determines success or failure. Running all three at once takes advanced operational expertise, so many project owners use aggregators.",
-   "q": "What is battery revenue stacking?"
-  },
-  {
-   "a": "The balancing market began trading all five products in April 2024, and primary reserve and secondary reserve 1 are the most advantageous for batteries. Bid shortfalls made it a seller's market in the first half of FY2024, but conditions have been improving since FY2025. The price cap for primary, secondary 1 and the combined product fell to 15 yen in March 2026 and to 10.00 yen/ΔkW per 30 min from delivery on September 1, 2026, and procurement volumes were cut from 3-sigma to 1-sigma equivalent.",
-   "q": "Which balancing-market products suit batteries in Japan, and what has changed?"
-  },
-  {
-   "a": "The capacity market (Main Auction) holds auctions four years before delivery and pays power sources for simply being there. Batteries of 1,000 kW or more can take part. Battery bids in the Main Auction are only 1.0% of the total (1,690 MW, for fiscal 2029), as most large batteries go to the LDA. The latest clearing prices by area are in the update to this article.",
-   "link": "/en/column-capacity-market",
-   "q": "How does the capacity market pay batteries in Japan?"
   }
  ],
  "zh-column-aggregator-fee.html": [
@@ -767,20 +651,6 @@
    "q": "什么情况下需要重新进行接入系统研究？费用多少？"
   }
  ],
- "zh-column-financing.html": [
-  {
-   "a": "据笔者的现场观察，卖方常要求一个月左右交割；即便是公司贷款，内部审批加银行审查也要1.5〜2个月，项目融资则须半年到一年（审查期间没有可确认的公开统计），案件不会等人，于是能当场拍板的现金胜过便宜却慢的债务。与其说贷不到，不如说来不及。此外，二手设备难以变现、担保的清算价值不足，运营业绩短、收益又随行就市，也是原因。代价是储能电站原则上全额自有资金，买一座资金就躺在那里——因此“入口是现金，出口是再融资”的设计正在出现。",
-   "q": "日本储能电站为何多以现金（全额自有资金）成交？"
-  },
-  {
-   "a": "有这样的案例。福岛县西乡村的40MW/200MWh项目以长期脱碳电源拍卖（LDA）原则20年的固定收入为基础，获得合同金额62亿日元、期限20年的银团贷款；没有收益合同的99MW纯市场套利型项目，也获得了以市场收益为唯一还款来源的项目融资（金额·期限未公开或较保守，固定收入的厚度决定债务的厚度）。高压2MW/8MWh单站做PF因固定成本很重而在结构上不利，但有把全国14处高压设施捆在一起、拿到额度49亿日元无追索权融资的例子。",
-   "q": "日本电网侧储能能否获得项目融资（PF）？"
-  },
-  {
-   "a": "在再生能源项目融资的标准实务中，贷款方以保守的P90情景（超越概率90%的收益水平）确定债务规模，并要求DSCR大致在1.2〜1.35倍左右。储能电站收益的大半是随行就市的市场套利型收益，澳大利亚面向储能的贷款方明言一次性的高收益事件不计入债务规模测算。收入中由合同固定的比例越高，期限与杠杆的上限就越高。",
-   "q": "储能项目的债务规模（debt sizing）如何确定？"
-  }
- ],
  "zh-column-grid-rules.html": [
   {
    "a": "指事业化可能性低、只占住电网容量的申请，例如防灾公园、有他人建筑物的土地、地目上明显无法转用的场所。这类申请使认真推动事业化的企业的接入系统研究陷入积压。截至2025年3月底，接入系统研究申请累计约1.1亿kW，而实际完成并网的电网级储能仅约23万kW。",
@@ -803,20 +673,6 @@
   {
    "a": "因为储能在充电与放电两个方向都会影响电网。充电时的顺潮流引起电压下降，放电时的逆潮流引起电压上升；光伏只需逆潮流的容量，储能则需要双向的可用容量。北海道分区顺潮流侧的可用容量不足趋于严重，已导入“N-1充电停止装置”与“早期连系追加对策”（2025年4月开始）。",
    "q": "为什么储能并网比光伏更难？"
-  }
- ],
- "zh-column-long-term-contract.html": [
-  {
-   "a": "是持有者把储能电站的容量与运营权以固定费用交给对方（包销方，offtaker），由对方承担市场价格波动风险的合约。在日本，“包销合约”与“容量租赁合约”在实务中几乎当作同义使用，但并非监管定义上的完全等同。东京燃气所称的“包销合约”与火电的tolling同型：持有储能的SPC让渡运营权、收取固定费用，市场价格风险由对方承接。",
-   "q": "储能电站的容量租赁（tolling）合约是什么？"
-  },
-  {
-   "a": "已确认的日本国内包销全部是20年（HDRE案例约20年）。东京燃气公布了广原（宫崎·30MW）、石狩（北海道·30MW）、芦屋（福冈·50MW）的20年包销；2026年4月，HDRE（泓德能源）一侧的发布又提到约190MW的包销（东京燃气自身的发布未提及此事）。MIRARTH与PowerX为容量租赁（年限未披露），Bison与Engelhart CTP为10年的保底合约（框架协议阶段）。海外的tolling在5〜15年之间，能获得融资的门槛大致是10年以上且包销方为投资级。",
-   "q": "日本储能的包销、容量租赁合约一般签几年？谁在签？"
-  },
-  {
-   "a": "可用率保证（未达则扣减费用）、含老化衰减的容量保证、费用是否与CPI挂钩、充电电源的供给责任、调度权与循环上限，以及信用增级（母公司担保、L/C、评级触发条款）。由于标准合约不公开，具体水平只能从披露更充分的海外去推断。日本自2027年4月起强制适用新租赁会计准则，一旦tolling被识别为租赁，包销方一侧就可能入表。",
-   "q": "容量租赁合约要谈定哪些条款？"
   }
  ],
  "zh-column-nonfirm.html": [
@@ -851,35 +707,6 @@
   {
    "a": "下一步是有条件的。第110次制度研讨工作组（2026/1/23、资料4）的整理是：若市场竞争状况未见改善，将分阶段下调至10日元、7.21日元/ΔkW·30分钟等水平；若竞争状况出现改善，则不再进一步下调。判断的时点与定量标准在一手资料中没有明示。EPRX规定上限变更须在实际供需日两周前公布，最早能获知的地方是EPRX的上限价格页面。",
    "q": "上限价格下一步会降到7.21日元吗？"
-  }
- ],
- "zh-column-regional-revenue.html": [
-  {
-   "a": "先说最新的数字：2MW・8MWh 储能电站1座在2026年11月一个月的营收（全部市场＋容量市场・扣除费用之前・不含税・本公司的计算）为：北海道1,641万日元・东北1,295万日元・东京588万日元・中部947万日元・北陆1,127万日元・关西1,344万日元・中国926万日元・四国763万日元・九州1,507万日元（“2MW 的储能电站能赚多少”）。本文是更早的记录：以2025年7月～2026年6月交割的实测搭建，这段时期大多数日子平衡调整市场的上限价格为19.51日元，基准机组（2MW/8,000kWh·4小时）的年营收按分区合计中位数为2.7～2.9亿日元。其中约八成来自平衡调整市场，JEPX与容量市场合计约两成；若全押平衡调整（48时段），则为每年3.1亿～4.2亿日元。以上均为扣除聚合商手续费之前的数字，JEPX部分是完全预见下的理论上限（容器）。",
-   "link": "/zh-column-bess-earnings",
-   "q": "日本2MW/8MWh电网侧储能，一年能赚多少？"
-  },
-  {
-   "a": "储能以“稳定电源”登录时，合同容量不按名义，而按期望容量＝设备容量×调整系数确定，4小时机组因分区与月份只被认可约56～90%。按FY2029成交单价概算2MW的实收，东北约2,629万日元居首；东京成交单价为15,111日元（比上限低1日元），但因年平均系数约70.8%，实收约2,139万日元，与单价12,388日元的中国地区同额。“15,112日元×2,000kW＝3,022万日元”只是上限值，不能用于决策；2MW·4小时机组也不在长期脱碳电源拍卖之列，新进入者获得容量收入的入口只有主拍卖。",
-   "q": "在日本容量市场，储能电站实际能拿到多少？"
-  },
-  {
-   "a": "按2025年7月～2026年6月的实测，招标规模、短缺率、属地单价三点全部满足的只有东北，综合首位为东北，约2.9亿日元。JEPX居首的北海道因平衡调整市场过细而吃不满行情。只看容量市场与JEPX两层（底座＋核心），首位北海道与末位关西之差按2MW每年约1,500万日元。以套利进攻、以调节力去取，还是稳住底座精选买入——先定战略，分区自然就定了。另外，2026年11月一个月的营收，以北海道最大、东京最小，两者相差约2.8倍（“2MW 的储能电站能赚多少”）。（文中“中国”指日本的中国地区。）",
-   "q": "日本哪个电网分区的储能收益最高？"
-  }
- ],
- "zh-column-revenue.html": [
-  {
-   "a": "指不依赖单一市场，而是叠加多个市场的收益。日本电网级储能叠加三者：JEPX 套利（低买高卖）、辅助服务市场（出售电力的“保险”）、容量市场（“只要存在”就有固定收入）。如何组合三个市场，决定事业的成败。同时参与三个市场需要高度的运营专业，多数企业会运用聚合商。",
-   "q": "什么是储能的收益叠加（revenue stacking）？"
-  },
-  {
-   "a": "JEPX 将 24 小时以 30 分钟为单位切成 48 个时段交易，储能在低价时段充电、于高价时段放电获利。光伏大量接入后，白天价格低至 0.01 日元/kWh（九州尤其常见），傍晚尖峰超过 20 日元/kWh。2024 年单日最高与最低价差平均约 20 日元/kWh，约为 2020 年前后（约 4 日元/kWh）的 5 倍。",
-   "q": "储能套利（JEPX 价差）是怎么赚钱的？"
-  },
-  {
-   "a": "容量市场（主拍卖）在实际供需的 4 年前举办拍卖，对电源“存在”本身支付对价。储能于 1,000kW 以上即可参与。不过储能在主拍卖的投标容量仅占整体 1.0%（169 万 kW，2029年度），大型储能多流向 LDA。最新的分区中标价格见本文补记。",
-   "q": "容量市场如何向储能支付收入？"
   }
  ]
 }

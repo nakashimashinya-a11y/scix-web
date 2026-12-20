@@ -47,18 +47,18 @@ RESEARCH_PILLAR = re.compile(r"^bess-earnings(?:-[a-z]+)?$")
 # まとまり: (柱の頁 {言葉: 住所}, 属するコラムの slug)
 CLUSTERS = {
     "C1": ({"ja": "/guide-balancing-market", "en": "/en/guide-balancing-market", "zh": "/zh-guide-balancing-market"},
-           "eprx balancing-market area-data day-ahead balancing-market-primary balancing-market-future price-cap balancing-saturation balancing-saturation-volume balancing-saturation-supply "
+           "eprx balancing-market area-data day-ahead balancing-market-primary balancing-market-future balancing-market-penalty price-cap balancing-saturation balancing-saturation-volume balancing-saturation-supply "
            "balancing-saturation-floor bidding-ceiling bidding-ceiling-law bidding-ceiling-calc bidding-ceiling-market bidding-ceiling-monitoring aggregator-fee "
            "aggregators aggregators-roster aggregators-volume aggregators-pricing aggregators-overseas aggregators-switching "
            "balancing-stats balancing-stats-quantity balancing-stats-bids balancing-stats-daily balancing-stats-abroad balancing-stats-connections balancing-stats-areas"),
     "C2": ({"ja": "/guide-capacity-lda", "en": "/en/guide-capacity-lda", "zh": "/zh-guide-capacity-lda"},
-           "capacity-market lda auction long-term-contract merchant capacity-market-battery lda-rounds"),
+           "capacity-market lda auction long-term-contract long-term-contract-japan merchant capacity-market-battery lda-rounds"),
     "C3": ({"ja": "/guide-revenue-cost", "en": "/en/guide-revenue-cost", "zh": "/zh-guide-revenue-cost"},
-           "revenue regional-revenue cashflow construction-cost biz "
+           "revenue revenue-payment regional-revenue cashflow construction-cost biz "
            "bess-earnings bess-earnings-areas bess-earnings-day bess-earnings-sources bess-earnings-actuals "
            "bess-earnings-build bess-earnings-skill bess-earnings-markets"),
     "C4": ({"ja": "/guide-buy-sell", "en": "/en/guide-buy-sell", "zh": "/zh-guide-buy-sell"},
-           "buyer-structures trading project-price pricing transfer options buyer-check financing foreign-investor"),
+           "buyer-structures trading project-price pricing transfer options buyer-check financing financing-collateral financing-cases financing-review foreign-investor"),
     "C5": ({"ja": "/column-study-reply"},
            "study-reply study-reply-2 study-reply-3 study-reply-4 grid grid-rules equipment nonfirm contract-flow contracts low-voltage low-voltage-safety low-voltage-apply low-voltage-split low-voltage-market development contracts-tariff contracts-charge contracts-study contracts-startup"),
     "C6": ({"ja": "/column-tax", "en": "/en/column-tax", "zh": "/zh-column-tax"},
@@ -67,7 +67,7 @@ CLUSTERS = {
     "C7": ({"ja": "/column-jcstar", "en": "/en/column-jcstar", "zh": "/zh-column-jcstar"},
            "jcstar jcstar-2027 jcstar-2027-list jcstar-2027-existing jcstar-2027-nationality jcstar-devices jcstar-auction jcstar-label"),
     "C8": ({"ja": "/guide-siting-risk", "en": "/en/guide-siting-risk", "zh": "/zh-guide-siting-risk"},
-           "noise noise-distance noise-local hazard-eal land-zoning land-value land-buyback land-lease land-contract land-permit land-farmland four-labels om bess-insurance "
+           "noise noise-distance noise-local noise-measure noise-schedule hazard-eal land-zoning land-value land-buyback land-lease land-contract land-permit land-farmland four-labels om bess-insurance "
            "cubicle-transformer cubicle-transformer-cubicle cubicle-transformer-transformer cubicle-transformer-siting "
            "cubicle-transformer-law cubicle-transformer-supply cubicle-transformer-future"),
     "C9": ({"ja": "/grid-storage", "en": "/en/primer", "zh": "/zh-primer"},

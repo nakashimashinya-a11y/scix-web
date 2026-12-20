@@ -177,7 +177,7 @@ li{margin-bottom:8px}
     "@id": "https://www.scix.co.jp/#organization"
   },
   "datePublished": "2026-11-22",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-20",
   "image": {
     "@type": "ImageObject",
     "url": "https://www.scix.co.jp/img/ogp-m-en.png",
@@ -286,7 +286,7 @@ li{margin-bottom:8px}
 
 <div class="highlight-box" data-scix-guide-tldr>
 <div class="box-label">In three lines</div>
-<ul><li>The usual sources of trouble at a storage site are cooling-fan and PCS noise that does not stop at night, flood and landslide hazard, the gap over who fixes the DC side when the plant stops, and how the insurance is built.</li><li>O&amp;M is a design matter before COD, not something to think about afterwards, and noise measures that cost several million yen at the design stage jump to a different order of magnitude when retrofitted after operation.</li><li>The way to check is on paper: a night-time noise prediction, inundation depths by probability, the as-built documentation for communications, and the evidence trail you will be asked for after an incident. A seller's explanations are claims, not facts, until they are on third-party paper.</li></ul>
+<ul><li>The usual sources of trouble at a storage site are cooling-fan and PCS noise that does not stop at night, flood and landslide hazard, the gap over who fixes the DC side when the plant stops, and how the insurance is built.</li><li>O&amp;M is a design matter before COD, not something to think about afterwards, and for noise, machine layout and walls are hard to change once the plant is built.</li><li>The way to check is on paper: a night-time noise prediction, inundation depths by probability, the as-built documentation for communications, and the evidence trail you will be asked for after an incident. A seller's explanations are claims, not facts, until they are on third-party paper.</li></ul>
 </div>
 
 <nav class="guide-toc" aria-label="On this page">
@@ -309,9 +309,9 @@ li{margin-bottom:8px}
 <p class="guide-more">Read more → <a href="/en/column-four-labels" target="_top">Regulation, tax and siting for grid-scale battery storage plants — Four laws, four separate labels</a></p>
 <h2 id="g2">2. Noise — the night-time standard is what gets missed</h2>
 <p>Battery cells themselves make no noise. The sound comes from the cooling systems that keep the cells at temperature, and from the fans inside the PCS. Published spec sheets give examples of 75 dB or less at 1 m for a battery container and 65 dB at 10 m for a PCS. The more machines you line up, the higher the combined level. Even for the single PCS in our example, the sound needs about 100 m to fall to 45 dB, the night-time target.</p>
-<p>Grid-scale batteries run 24 hours, and "shut down at night" effectively isn't an option. Meanwhile, the cooling systems are highly likely to qualify as "blowers" under the Noise Regulation Act Enforcement Order, and daytime standards of 45–70 dB tighten to 40–65 dB at night.</p>
-<p>There are four measures to weigh at the design stage: low-noise equipment, layout, sound barriers, and operating-hour control (a last resort, because of the revenue impact). Boundary levels can be predicted with an ISO 9613-2 simulation, from several hundred thousand yen depending on scale. And the biggest reason noise problems escalate is insufficient explanation — hold briefings, set up a contact point, and monitor after start-up.</p>
-<p class="guide-more">Read more → <a href="/en/column-noise" target="_top">Noise at battery storage plants — where the sound comes from, and how many decibels are allowed at night</a></p>
+<p>Grid-scale batteries run 24 hours, and "shut down at night" effectively isn't an option. A cooling unit's fan is a regulated “specified facility” under the Noise Regulation Act if its motor is 7.5 kW or more (3.75 kW or more under Shizuoka Prefecture's ordinance), and daytime standards of 45–70 dB tighten to 40–65 dB at night. For a battery storage plant, the notification goes not to the city but to the national government's regional industrial safety office, and work cannot start until 30 days after it is accepted.</p>
+<p>There are four measures to weigh at the design stage: low-noise equipment, layout, sound barriers, and operating-hour control (a last resort, because of the revenue impact). Boundary levels can be predicted with an ISO 9613-2 simulation. And the biggest reason noise problems escalate is insufficient explanation — hold briefings, set up a contact point, and monitor after start-up. How far around the site you must explain differs by city: 100 m in Hamamatsu, about 300 m in Fukushima.</p>
+<p class="guide-more">Read more → <a href="/en/column-noise" target="_top">Noise at battery storage plants — where the sound comes from, and how many decibels are allowed at night</a> / <a href="/en/column-noise-schedule" target="_top">Paperwork and lead times before construction</a> / <a href="/en/column-noise-measure" target="_top">Measuring noise at a battery storage plant</a></p>
 <h2 id="g3">3. Hazard — measure Expected Annual Loss, not the color on the map</h2>
 <p>A flood hazard map is a life-safety (evacuation) map under the Flood Control Act; what it draws is the worst case at an annual exceedance probability of 1/1000 or less. Use its colors as a yes/no filter and you don't remove risk, you just trade it for another one, such as hillside sites with landslide risk and earthwork.</p>
 <p>Since December 2022, MLIT has been rolling out multi-stage inundation maps that show the same land's depth from 1/10 up to the maximum assumed scale. Combined with the Flood Control Economic Survey Manual, a location hazard becomes an Expected Annual Loss (EAL) in yen. In a model calculation we built ourselves (HV 2 MW / 8 MWh, ¥400M depreciable asset, illustrative probability bands for a riverside site), the EAL comes to about ¥16M a year; raising the equipment foundation by 1 m nearly halves it, to about ¥7.2M a year.</p>
@@ -354,7 +354,7 @@ li{margin-bottom:8px}
 </div>
 <div class="faq-item">
   <div class="faq-q">How do you prevent noise trouble at a battery storage site?</div>
-  <div class="faq-a"><p>Weigh four measures at the design stage — low-noise equipment, layout, sound barriers and operating-hour control — and check the boundary level with a simulation. Measures that cost several million yen at the design stage jump to a different order of magnitude when retrofitted. Since insufficient explanation is the biggest reason disputes escalate, hold briefings, set up a contact point and monitor after start-up. (→ /en/column-noise)</p></div>
+  <div class="faq-a"><p>Weigh four measures at the design stage — low-noise equipment, layout, sound barriers and operating-hour control — and check the boundary level with a simulation. Walls and layout are hard to change once the plant is built. Since insufficient explanation is the biggest reason disputes escalate, hold briefings, set up a contact point and monitor after start-up. (→ /en/column-noise)</p></div>
 </div>
 <div class="faq-item">
   <div class="faq-q">Can a site inside a flood hazard area still be used?</div>

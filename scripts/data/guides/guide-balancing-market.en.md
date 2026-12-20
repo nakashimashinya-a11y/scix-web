@@ -5,9 +5,9 @@ title: EPRX and Japan's Balancing Market: A Guide | ScienceX
 h1: EPRX and Japan's balancing market — a guide
 h1_sub: Products, trading results, the price cap and saturation on one page
 description: EPRX and Japan's balancing market on one page: 5 products, area results, the ¥10 cap, the fixed-cost adder, saturation.
-columns: en/column-balancing-market, en/column-balancing-market-primary, en/column-balancing-market-future, en/column-eprx, en/column-area-data, en/column-day-ahead, en/column-price-cap, en/column-bidding-ceiling-market, en/column-bidding-ceiling, en/column-bidding-ceiling-law, en/column-bidding-ceiling-calc, en/column-bidding-ceiling-monitoring, en/column-balancing-saturation, en/column-balancing-saturation-volume, en/column-balancing-saturation-supply, en/column-balancing-saturation-floor, en/column-aggregator-fee, en/column-aggregators, en/column-aggregators-roster, en/column-aggregators-volume, en/column-aggregators-pricing, en/column-aggregators-switching, en/column-aggregators-overseas
+columns: en/column-balancing-market, en/column-balancing-market-primary, en/column-balancing-market-future, en/column-balancing-market-penalty, en/column-eprx, en/column-area-data, en/column-day-ahead, en/column-price-cap, en/column-bidding-ceiling-market, en/column-bidding-ceiling, en/column-bidding-ceiling-law, en/column-bidding-ceiling-calc, en/column-bidding-ceiling-monitoring, en/column-balancing-saturation, en/column-balancing-saturation-volume, en/column-balancing-saturation-supply, en/column-balancing-saturation-floor, en/column-aggregator-fee, en/column-aggregators, en/column-aggregators-roster, en/column-aggregators-volume, en/column-aggregators-pricing, en/column-aggregators-switching, en/column-aggregators-overseas
 published: 2026-11-22
-modified: 2026-12-19
+modified: 2026-12-20
 ---
 
 ## @lead
@@ -26,7 +26,7 @@ The balancing market trades balancing capacity, not electrical energy itself. Th
 
 The market is run by EPRX, the Electric Power Reserve Exchange, a general incorporated association. It took on this role in line with the start of trading for all balancing market products in April 2024. EPRX is a separate entity and a separate market from JEPX (Japan Electric Power Exchange). A battery faces three markets: JEPX trades electrical energy (kWh), EPRX trades balancing capacity (ΔkW = standby), and the Capacity Market run by OCCTO secures future supply capability (kW). How the three are combined (stacked) decides a battery's business viability.
 
-more: Read more: [What is Japan's balancing market? — 5 kinds of standby, and how composite products work](/en/column-balancing-market) / [What is EPRX](/en/column-eprx) / [The 3 revenue sources of batteries](/en/column-revenue)
+more: Read more: [What is Japan's balancing market? — 5 kinds of standby, and how composite products work](/en/column-balancing-market) / [What is EPRX](/en/column-eprx) / [How much does a battery storage plant earn?](/en/column-revenue)
 
 ## The five products, and Primary Reserve where batteries are strongest
 
@@ -53,7 +53,7 @@ more: Read more: [Trading results in Japan's balancing market — Prices in the 
 
 ## What changed in 2026 — day-ahead trading and the price cap
 
-From transactions on March 13, 2026, Primary through Tertiary 1 moved from weekly products to day-ahead trading, in which the next day is bid at 14:00 the day before. The trading unit went from 3-hour blocks to 30-minute slots, and the duration from Secondary 1 to Tertiary 2 was unified at 30 minutes (Primary is 5 minutes or more). At the same time, the cap for Primary, Secondary 1 and the composite product fell from ¥19.51 to ¥15, and procurement volume for Primary and Secondary 1 went from 3σ to 1σ.
+From transactions on March 13, 2026, Primary through Tertiary 1 moved from weekly products to day-ahead trading, in which the next day is bid between 11:30 and 14:00 the day before. The trading unit went from 3-hour blocks to 30-minute slots, and the duration from Secondary 1 to Tertiary 2 was unified at 30 minutes (Primary is 5 minutes or more). At the same time, the cap for Primary, Secondary 1 and the composite product fell from ¥19.51 to ¥15, and procurement volume for Primary and Secondary 1 went from 3σ to 1σ.
 
 The cap then fell to ¥10.00 from delivery on September 1, 2026 (EPRX announcement, July 30, 2026). Secondary 2 and Tertiary 1 stay at ¥7.21; Tertiary 2 has never had a cap. The next step, ¥7.21, applies "if no improvement in competitive conditions is observed in the market."
 
@@ -96,17 +96,17 @@ more: Read more: [Are batteries saturated?](/en/column-balancing-saturation) / [
 
 ## Taking part — trading membership and the aggregator
 
-To bid in the balancing market, you register as an EPRX trading member and conclude a generation sales contract with a general transmission and distribution company to join a balancing group. The party that concludes the generation sales contract and the trading member need not be the same: the owner can be the trading member while an aggregator handles operations, or an aggregator can take part collectively as the trading member. A company taking part as an aggregator files a notification for a Specified Wholesale Supply business under the Electricity Business Act (it is not a licence or registration); 187 had filed as of 30 October 2026 (COLUMN 53).
+To bid in the balancing market, you register as an EPRX trading member and conclude a generation balancing supply contract with the general transmission and distribution company (if the plant offers products other than Primary Reserve, it forms a balancing group of its own). The party that concludes the generation balancing supply contract and the trading member need not be the same: the owner can be the trading member while an aggregator handles operations, or an aggregator can take part collectively as the trading member. A company taking part as an aggregator files a notification for a Specified Wholesale Supply business under the Electricity Business Act (it is not a licence or registration); 187 had filed as of 30 October 2026 (COLUMN 53).
 
 After the move to day-ahead trading, the allocation across 48 slots depends on the aggregator's algorithms, and the same facility can yield different annual revenue. Fee rates alone do not compare: with the same rate, a gross or a net calculation base changes what the owner keeps. Before signing, check five points — the calculation base in writing, the scope of the fee (balancing market only, or JEPX arbitrage and capacity market income too), who bears imbalance penalties, contract duration and termination, and whether the aggregator can disclose the past 12 months of performance (revenue per MW, award rate, utilization rate).
 
-more: Read more: [What is EPRX (steps to participate)](/en/column-eprx) / [Aggregator fees: gross vs net](/en/column-aggregator-fee) / [Counting the aggregators](/en/column-aggregators)
+more: Read more: [What is EPRX (steps to participate)](/en/column-eprx) / [When a standby promise is not kept — penalties, and when the money arrives](/en/column-balancing-market-penalty) / [Aggregator fees: gross vs net](/en/column-aggregator-fee) / [Counting the aggregators](/en/column-aggregators)
 
 ## @next
 
 - Buying: projects that hold a connection study response are for sale on [Chikudensho Market](https://dealroom.scix.co.jp/en), open to view without registration. Project-specific information not covered in our articles is available after free registration.
 - Selling a project that holds a connection study response: we either buy the project ourselves or introduce you to a buyer. → [Contact us](/en/contact)
-- Read the revenue side: [The 3 revenue sources of batteries](/en/column-revenue) / [Revenue by area](/en/column-regional-revenue) / [How capacity market clearing prices have moved](/en/column-capacity-market)
+- Read the revenue side: [How much does a battery storage plant earn?](/en/column-revenue) / [Revenue by area](/en/column-regional-revenue) / [How capacity market clearing prices have moved](/en/column-capacity-market)
 - Terms: [Glossary](/en/glossary) / all columns: [Knowledge](/en/knowledge)
 
 ## @faq
