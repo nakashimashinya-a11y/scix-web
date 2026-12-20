@@ -10,7 +10,7 @@
  "column-buyer-check": {"ja": ["43の論点", "9つの領域で、買う前に確かめる"], "en": ["43", "points to check before you buy"], "zh": ["43", "买前要确认的事项"]},
  "column-capacity-market": {"ja": ["第1回から第6回", "容量市場の約定価格の動き"], "en": ["Main Auction", "Clearing prices and what they mean for batteries"], "zh": ["第1次到第6次", "容量市场成交价格的走势"]},
  "column-cashflow": {"ja": ["20年", "IRR と DSCR の考え方"], "en": ["20 years", "How to read IRR and DSCR"], "zh": ["20年", "IRR与DSCR的看法"]},
- "column-construction-cost": {"ja": ["6.8万円", "1kWh あたりの国内平均"], "en": ["68,000 yen", "per kWh, the national average"], "zh": ["6.8万日元", "每kWh，国内平均"]},
+ "column-construction-cost": {"ja": ["6.7万円", "1kWh あたりの国の平均（2025年度）"], "en": ["¥67,000", "per kWh, the national average (FY2025)"], "zh": ["6.7万日元", "每kWh，国家平均（2025年度）"]},
  "column-contract-flow": {"ja": ["6か月", "申込みから承諾まで（原則）"], "en": ["6 months", "application to acceptance, as a rule"], "zh": ["6个月", "从申请到承诺（原则上）"]},
  "column-day-ahead": {"ja": ["30分", "週間から前日の取引へ"], "en": ["30 minutes", "From weekly to day-ahead trading"], "zh": ["30分钟", "从周交易转向日前交易"]},
  "column-development": {"ja": ["約11か月", "承諾までの目安"], "en": ["11 months", "to connection acceptance, as a guide"], "zh": ["约11个月", "到获得承诺的大致时间"]},
@@ -29,7 +29,7 @@
  "column-noise": {"ja": ["40〜65dB", "夜の規制の値（区域ごと）"], "en": ["40–65 dB", "Night-time limits by zone"], "zh": ["40〜65dB", "各区域的夜间标准"]},
  "column-nonfirm": {"ja": ["ほぼ全て", "蓄電池の案件はノンファーム型接続"], "en": ["Non-Firm", "How curtailment hits battery revenue"], "zh": ["几乎全部", "储能项目为非确定性并网"]},
  "column-options": {"ja": ["3つ", "回答を取って事業にしない時"], "en": ["Three", "options if you won't build"], "zh": ["3个选项", "取得答复但不推进时"]},
- "column-pricing": {"ja": ["開発権", "値段は何で決まるか"], "en": ["5 Variables", "that set the price of development rights"], "zh": ["5个变量", "决定开发权的价格"]},
+ "column-pricing": {"ja": ["系統権", "値段は何で決まるか"], "en": ["Grid rights", "what sets their price"], "zh": ["系统权", "价格由什么决定"]},
  "column-revenue": {"ja": ["3つ", "卸・需給調整・容量の市場を重ねる"], "en": ["Three", "markets stacked: JEPX, balancing, capacity"], "zh": ["三个市场", "批发、调整力、容量的组合"]},
  "column-trading": {"ja": ["4段", "用地・権利・承諾済み・稼働済み"], "en": ["Four", "stages: site, rights, approved, operating"], "zh": ["权利、完工、投运", "各阶段的文件与顺序"]},
  "column-transfer": {"ja": ["5つ", "譲渡の契約の注意点"], "en": ["Transfer", "Steps and points to watch"], "zh": ["开发权的转让", "手续与注意点"]}

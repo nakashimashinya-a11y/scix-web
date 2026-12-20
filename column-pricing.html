@@ -4,27 +4,6 @@
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>蓄電池の開発権はいくらか — 価格を決める5つの変数｜サイエンスエックス</title>
-<meta name="description" content="系統用蓄電池の開発権価格を決める5つの変数を整理。土地と権利を分けて評価する理由、価値の源泉（何を省けるか）、太陽光FITのID転売との違い、空き容量押さえと規制強化の影響まで。価格の妥当性を見極める判断軸を、案件の売買の実務から。">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://www.scix.co.jp/column-pricing">
-<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-pricing">
-<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-pricing">
-<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-pricing">
-<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-pricing">
-<meta property="og:type" content="article">
-<meta property="og:title" content="蓄電池の開発権はいくらか — 価格を決める5つの変数｜サイエンスエックス">
-<meta property="og:description" content="蓄電池開発権の価格構造を解説。土地と権利の分離評価、価格を決める5つの変数を整理。">
-<meta property="og:url" content="https://www.scix.co.jp/column-pricing">
-<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
-<meta property="og:site_name" content="ScienceX">
-<meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="蓄電池の開発権はいくらか — 価格を決める5つの変数｜サイエンスエックス">
-<meta name="twitter:description" content="蓄電池開発権の価格構造を解説。土地と権利の分離評価、価格を決める5つの変数を整理。">
-<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
 <script>
@@ -84,45 +63,264 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
   })();
 </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
 <style>
-  :root { --navy: #1F2A48; --accent: #C49A3C; --green: #1A7A4C; --text: #1F2A48; --text-light: #666666; --border: #E6E6E6; --light-bg: #F7F7F7; --red: #C0392B; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: "Noto Sans JP", sans-serif; color: #1F2A48; line-height: 2.0; background: #fff; margin: 0; padding: 0; }
-  .column-container { max-width: 780px; margin: 0 auto; padding: 40px 24px; }
-  .meta { font-size: 0.82em; color: var(--accent); font-weight: 700; letter-spacing: 0.1em; margin-bottom: 8px; }
-  h1 { font-family: 'Noto Sans JP', sans-serif; font-size: 1.6em; color: var(--navy); line-height: 1.5; margin-bottom: 8px; }
-  .subtitle { font-size: 0.95em; color: var(--text-light); margin-bottom: 32px; padding-bottom: 24px; border-bottom: 2px solid var(--border); }
-  h2 { font-size: 1.15em; font-weight: 700; color: var(--navy); margin: 36px 0 12px; padding-left: 14px; border-left: 4px solid var(--accent); }
-  h3 { font-size: 1.0em; font-weight: 700; color: var(--navy); margin: 24px 0 8px; }
-  p { margin-bottom: 16px; font-size: 0.95em; }
-  .highlight-box { background: linear-gradient(135deg, #F0F7F3 0%, #E8F5EE 100%); border: 1px solid #A3D9B8; border-radius: 8px; padding: 20px 24px; margin: 20px 0; font-size: 0.92em; }
-  .highlight-box strong { color: var(--green); }
-  .warning-box { background: #FFF5F5; border: 1px solid #E8AAAA; border-radius: 8px; padding: 20px 24px; margin: 20px 0; font-size: 0.92em; }
-  .warning-box strong { color: var(--red); }
-  .data-box { background: var(--light-bg); border-radius: 8px; padding: 20px 24px; margin: 20px 0; font-size: 0.92em; }
-  .data-box .num { font-size: 1.4em; font-weight: 900; color: var(--navy); }
-  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.88em; }
-  th { background: var(--navy); color: #fff; padding: 10px 14px; text-align: left; font-weight: 700; }
-  td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
-  tr:nth-child(even) { background: var(--light-bg); }
-  .source { font-size: 0.78em; color: var(--text-light); margin-top: 4px; }
-  .related { background: var(--light-bg); border-radius: 8px; padding: 20px 24px; margin: 32px 0; }
-  .related h3 { font-size: 0.92em; color: var(--navy); margin-bottom: 10px; }
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
 .author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
 .author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
 .author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
-</style>
 
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>系統権（開発権）とは ― 値段は、省ける時間と負担金の安さで決まる｜サイエンスエックス</title>
+<meta name="description" content="「系統権」や「開発権」は、法律で決まった言葉ではありません。蓄電所を建てる前の段で、売り買いされる物の呼び名です。何を買っていて、値段が何で決まるかを見ます。高圧2MW級の権利の値段は、真ん中が1.2億円でした（49）。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/column-pricing">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-pricing">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-pricing">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-pricing">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-pricing">
+<meta property="og:type" content="article">
+<meta property="og:title" content="系統権（開発権）とは ― 値段は、省ける時間と負担金の安さで決まる｜サイエンスエックス">
+<meta property="og:description" content="「系統権」や「開発権」は、法律で決まった言葉ではありません。蓄電所を建てる前の段で、売り買いされる物の呼び名です。何を買っていて、値段が何で決まるかを見ます。高圧2MW級の権利の値段は、真ん中が1.2億円でした（49）。">
+<meta property="og:url" content="https://www.scix.co.jp/column-pricing">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="系統権（開発権）とは ― 値段は、省ける時間と負担金の安さで決まる｜サイエンスエックス">
+<meta name="twitter:description" content="「系統権」や「開発権」は、法律で決まった言葉ではありません。蓄電所を建てる前の段で、売り買いされる物の呼び名です。何を買っていて、値段が何で決まるかを見ます。高圧2MW級の権利の値段は、真ん中が1.2億円でした（49）。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-04-10">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "蓄電池の開発権はいくらか — 価格を決める5つの変数｜サイエンスエックス",
-  "description": "蓄電池開発権の価格構造を解説。土地と権利の分離評価、価格を決める5つの変数を整理。",
+  "headline": "系統権（開発権）とは ― 値段は、省ける時間と負担金の安さで決まる｜サイエンスエックス",
+  "description": "「系統権」や「開発権」は、法律で決まった言葉ではありません。蓄電所を建てる前の段で、売り買いされる物の呼び名です。何を買っていて、値段が何で決まるかを見ます。高圧2MW級の権利の値段は、真ん中が1.2億円でした（49）。",
   "author": {
     "@type": "Person",
     "@id": "https://www.scix.co.jp/company#shinya-nakashima",
@@ -144,13 +342,17 @@
     "width": 1200,
     "height": 630
   },
-  "inLanguage": "ja",
   "datePublished": "2026-04-10",
   "dateModified": "2026-12-20",
-  "mainEntityOfPage": "https://www.scix.co.jp/column-pricing"
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://www.scix.co.jp/column-pricing",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 40",
+    "url": "https://www.scix.co.jp/column-construction-cost"
+  }
 }
 </script>
-<meta property="article:published_time" content="2026-04-10">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -177,7 +379,7 @@
     {
       "@type": "ListItem",
       "position": 4,
-      "name": "蓄電池の開発権はいくらか — 価格を決める5つの変数",
+      "name": "系統権（開発権）とは ― 値段は、省ける時間と負担金の安さで決まる",
       "item": "https://www.scix.co.jp/column-pricing"
     }
   ]
@@ -187,164 +389,78 @@
 </head>
 <body>
 <script src="/header.js"></script>
-<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/" style="color:#555555;text-decoration:none">ホーム</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge" style="color:#555555;text-decoration:none">ナレッジ</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge#cat-deal" style="color:#555555;text-decoration:none">売買の実務</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/guide-buy-sell" style="color:#555555;text-decoration:none">系統用蓄電池（蓄電所）の売買・買取ガイド</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">蓄電池の開発権はいくらか — 価格を決める5つの変数</span></nav>
-<div class="column-container">
-<div class="meta">COLUMN 08 — 価格・取引 <time class="meta-date" datetime="2026-04-10" style="opacity:.65;font-weight:500">｜2026.04.10</time></div>
-<h1>開発権の価格はどう決まるのか<br>— 何にいくら払っているのか</h1>
-<div class="subtitle">蓄電池の開発権を取るときに払う金額は、「土地代」と「権利代」に分かれます。なかでも「権利代」が妥当かどうかは、太陽光FITのID転売とはまったく違う考え方で評価する必要があります。この記事では、開発権の価格をつくる要素と、その評価の考え方をまとめます。</div>
-
-<!-- scix-summary:begin -->
-<div class="sum3" data-scix-summary><div class="s3-t">3行で言うと</div><ol><li>開発権の価格は、土地代と権利代に分かれます。権利代は、買い手がそれを持つことで省ける時間・コスト・リスクの大きさで決まります。</li><li>価格をいちばん大きく動かすのは、連系負担金の安さです。権利代は、「連系コストが安い案件を確保できたこと」への対価です。</li><li>太陽光FITのID転売とは、考え方が違います。開発権は、書類上の権利ではなく、技術的に確かめられた事業化の前提条件として評価します。</li></ol></div>
-<!-- scix-summary:end -->
-<!-- scix-update:begin -->
-<aside class="scix-update" data-scix-update><div class="su-t">2026年12月時点の追記</div><p>本文の「接続検討の申込量は143GW（2025年6月末）」は、2026年6月末には約21,100万kW（211GW）になりました（高圧以上の系統用蓄電池・資源エネルギー庁 第13回次世代電力系統WG 資料2）。同じ時点で、実際につながった系統用蓄電池は128万kWです。規制も本文のあとに進み、1つの事業者が出せる接続検討の申込件数に上限を置く対応が、2026年8月から始まっています。</p><p class="su-src">出典：<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf" target="_blank" rel="noopener">資源エネルギー庁「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3</a>（2026-10-06）</p></aside>
-<!-- scix-update:end -->
-<h2>開発権パッケージの構成要素</h2>
-
-<p>「開発権」は、法律上の定義がある用語ではありません。実務では、下の要素をまとめて取引するものを、こう呼びます。</p>
-
-<div class="data-box">
-  <strong>開発権パッケージの4つの構成要素：</strong><br><br>
-  <strong>① 事業用地（土地の所有権または賃借権）</strong><br>
-  蓄電池を設置する土地そのもの。不動産取引として評価。<br><br>
-  <strong>② 接続検討回答書</strong><br>
-  送配電事業者が発行した系統連系条件の確定書類。開発権の核。<br><br>
-  <strong>③ 連系負担金の確定額</strong><br>
-  系統側の工事に必要な費用の確定値。これがCAPEXの一部を構成。<br><br>
-  <strong>④ 各種調査・許認可の成果物</strong><br>
-  地質調査、測量、環境アセスメント、農地転用許可、開発許可など。
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 40 の頁"><button type="button" class="sxgo" data-d="l" aria-label="前へ" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/column-construction-cost" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">建設費</span></a></li><li><a class="sxa" target="_top" href="/column-construction-cost-yen" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="sxt">円と世界</span></a></li><li><a class="sxa" target="_top" href="/column-construction-cost-extra" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="sxt">外の費用</span></a></li><li><a class="sxa" target="_top" href="/column-construction-cost-quote" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxt">見積もり</span></a></li><li><a class="sxa" target="_top" href="/column-project-price" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">買う値段</span></a></li><li><a class="sxa" target="_top" href="/column-project-price-area" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxt">管内</span></a></li><li><a class="sxa" target="_top" href="/column-project-price-forms" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxt">買い方</span></a></li><li><a class="sxa" target="_top" href="/column-project-price-seller" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxt">売る前</span></a></li><li><a class="sxa" target="_top" href="/column-pricing" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxt">系統権</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="次へ" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/" style="color:#555555;text-decoration:none">ホーム</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge" style="color:#555555;text-decoration:none">ナレッジ</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge#cat-tech" style="color:#555555;text-decoration:none">建て方</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/guide-buy-sell" style="color:#555555;text-decoration:none">系統用蓄電池（蓄電所）の売買・買取ガイド</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">系統権（開発権）とは ― 値段は、省ける時間と負担金の安さで決まる</span></nav>
+<div class="article-header c57head">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 08</span>
+      <span class="header-tag">蓄電所の値段と建設費</span>
+      <time class="header-date" datetime="2026-04-10">公開 2026.04.10</time><span class="header-upd">｜ 更新 <time datetime="2026-12-20">2026.12.20</time></span>
+    </div>
+    <h1>系統権（開発権）とは <br><span class="c57sub">― 値段は、省ける時間と負担金の安さで決まる</span></h1>
+  </div>
 </div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">答え</span>土地と接続検討の回答の束。値段は負担金の安さで大きく動きます</h2>
+<figure class="c57fig c57big c57-fig ccost-f08-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">図1</span>　開発権（系統権）の束</figcaption><style>figure.ccost-f08-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.ccost-f08-1 svg.c57-svg{display:block;width:100%;height:auto}figure.ccost-f08-1 .c57n{display:none}@media(max-width:900px){figure.ccost-f08-1 .c57w{display:none}figure.ccost-f08-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.ccost-f08-1 .c57n{max-width:none}}</style>
 
-<p>このうち、①の土地は、ふつうの不動産取引として評価できます。問題は②〜④です。特に②の「接続検討回答書」に紐づく価値を、どう評価するかです。</p>
-
-<!-- scix-guide: 立場別の導線と用語集（2026-10-29） -->
-<aside data-scix-guide style="margin:32px 0;padding:14px 20px 12px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14.5px;line-height:1.8;color:#1F2A48">
-  <p style="margin:0;font-size:13px;color:#555555">この記事の用語: <a target="_top" href="/glossary#term-接続検討" style="color:#1F2A48">接続検討</a> ・ <a target="_top" href="/glossary#term-接続検討回答書" style="color:#1F2A48">接続検討回答書</a> ・ <a target="_top" href="/glossary#term-権利譲渡" style="color:#1F2A48">権利譲渡</a> ・ <a target="_top" href="/glossary#term-容量市場メインオークション" style="color:#1F2A48">容量市場</a> ・ <a target="_top" href="/glossary#term-フルマーチャント" style="color:#1F2A48">フルマーチャント</a> ／ <a target="_top" href="/glossary" style="color:#1F2A48">用語集</a></p>
-</aside>
-<!-- scix-readnext: 近い主題の記事への案内 -->
-<aside data-scix-readnext style="margin:32px 0;padding:14px 20px 10px;background:#F7F7F7;border:1px solid #E6E6E6;border-left:4px solid #C49A3C;border-radius:6px;font-family:'Noto Sans JP',sans-serif">
-  <div style="font-size:12px;font-weight:700;color:#555555;letter-spacing:.08em;margin-bottom:2px">あわせて読む</div>
-  <a target="_top" href="/column-project-price" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">蓄電所は、いくらで買えるのか ── 用地ではなく、案件・設備の取得価格 →</a>
-  <a target="_top" href="/column-trading" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.7;padding:6px 0">蓄電所の売買はどう進むか ── 権利・完成・稼働、段階ごとの書類と順番 →</a>
-</aside>
-
-<h2>土地と権利は別々に評価される</h2>
-
-<p>開発権の売買では、土地と権利を分けて契約するのが一般的です。税務上の扱いが違い、価値の出どころも違うからです。</p>
-
-<table>
-  <tr><th>構成要素</th><th>評価の根拠</th><th>契約形態</th></tr>
-  <tr><td>土地</td><td>不動産としての実勢価格<br>（路線価、近隣取引事例等）</td><td>不動産売買契約<br>（宅建業法の適用あり）</td></tr>
-  <tr><td>権利</td><td>接続検討回答の経済的価値<br>（連系コストの節約額等）</td><td>権利譲渡契約<br>（民法上の「地位の譲渡」）</td></tr>
-</table>
-
-<h2>権利の価値は「何を省けるか」で決まる</h2>
-
-<p>開発権の「権利部分」の価値は、「省ける時間・コスト・リスク」で決まります。買い手がこの権利を持つことで、省けるものです。</p>
-
-<div class="data-box">
-  <strong>開発権を取得することで省ける主なコスト・リスク：</strong><br><br>
-
-  <strong>① 適地選定のコスト</strong><br>
-  系統の空き容量、送電設備からの距離、土地の法規制、地権者の協力。これらの条件を同時に満たす土地を見つけること自体が困難。デスクトップスクリーニングだけで数ヶ月、候補地の現地調査を含めると半年以上を要する。<br><br>
-
-  <strong>② 接続検討の時間と埋没コスト</strong><br>
-  接続検討の申込費用は1件あたり約20万円だが、結果が「不可」または「工事費が想定の数倍」となるケースは珍しくない。この場合、検討費用と数ヶ月の時間が埋没コストとなる。複数地点を並行検討するなら、埋没コストはさらに増大。<br><br>
-
-  <strong>③ 連系負担金の不確実性の排除</strong><br>
-  接続検討回答が出るまで、連系工事費は不明。同じ50MWの案件でも数億円〜数十億円まで変動するため、回答取得済みの案件は「コストが確定している」という極めて大きな価値を持つ。<br><br>
-
-  <strong>④ 参入スピードの確保</strong><br>
-  適地選定→接続検討申込→回答取得→工事申込の一連のプロセスには1〜2年以上かかる。開発権を取得すれば、このプロセスを丸ごとスキップできる。LDA入札のタイミングや補助金の公募スケジュールに間に合わせるために、時間そのものに価値がある。
+<div class="c57w"><svg viewBox="0 0 1000 498" role="img" aria-label="紐で束ねた4つの物の絵。土地（杭のある区画）、接続検討の回答書（電力会社の印・開発権の芯）、工事費負担金の額の紙、調べと許可の書類。束の上に「開発権・系統権」の札。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccost-f08-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccost-f08-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccost-f08-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccost-f08-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccost-f08-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccost-f08-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccost-f08-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccost-f08-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccost-f08-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccost-f08-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccost-f08-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccost-f08-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccost-f08-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccost-f08-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccost-f08-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccost-f08-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccost-f08-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccost-f08-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccost-f08-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><g transform="translate(500 330) scale(1.000)"><ellipse cx="0" cy="4" rx="250" ry="16" fill="#1F2A48" opacity=".10"/><g transform="translate(-150 -8) scale(1.000)"><polygon points="-91,6 99,6 130.5,-64 -59.5,-64" fill="#1F2A48" opacity=".07"/><polygon points="-95,0 95,0 95,8 -95,8" fill="#D9C3A0" stroke="#A9774A" stroke-width="1" stroke-linejoin="round"/><polygon points="95,0 126.5,-70 126.5,-62 95,8" fill="#C8AD86" stroke="#A9774A" stroke-width="1" stroke-linejoin="round"/><polygon points="-95,0 95,0 126.5,-70 -63.5,-70" fill="#F1E6D3" stroke="#A9774A" stroke-width="1.6" stroke-linejoin="round"/><path d="M-51.4,-21 l-3,-6 M-51.4,-21 l0,-7 M-51.4,-21 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M29.7,-15.4 l-3,-6 M29.7,-15.4 l0,-7 M29.7,-15.4 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M0.5,-43.4 l-3,-6 M0.5,-43.4 l0,-7 M0.5,-43.4 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.8,-49 l-3,-6 M82.8,-49 l0,-7 M82.8,-49 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M-47.6,-54.6 l-3,-6 M-47.6,-54.6 l0,-7 M-47.6,-54.6 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M36.6,-60.2 l-3,-6 M36.6,-60.2 l0,-7 M36.6,-60.2 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M-34.2,-8.4 l-3,-6 M-34.2,-8.4 l0,-7 M-34.2,-8.4 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M88.6,-28 l-3,-6 M88.6,-28 l0,-7 M88.6,-28 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="-96.6" y="-13" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="-97.6" y="-15" width="5.2" height="3" rx="0" fill="#E0A33A"/><rect x="93.4" y="-13" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="92.4" y="-15" width="5.2" height="3" rx="0" fill="#E0A33A"/><rect x="124.9" y="-83" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="123.9" y="-85" width="5.2" height="3" rx="0" fill="#E0A33A"/><rect x="-65.1" y="-83" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="-66.1" y="-85" width="5.2" height="3" rx="0" fill="#E0A33A"/></g><g transform="translate(110 -150) scale(1.000)"><polygon points="2,3 72,3 72,93 2,93" fill="#1F2A48" opacity=".08"/><polygon points="0,0 58,0 70,12 70,90 0,90" fill="url(#ccost-f08-1w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="58,0 58,12 70,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="62" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="52" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="62" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="41" x2="52" y2="41" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(132 -138) scale(1.000)"><polygon points="2,3 72,3 72,93 2,93" fill="#1F2A48" opacity=".08"/><polygon points="0,0 58,0 70,12 70,90 0,90" fill="url(#ccost-f08-1w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="58,0 58,12 70,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="62" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="52" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="62" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="41" x2="52" y2="41" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><circle cx="184" cy="-70" r="12" fill="none" stroke="#1F2A48" stroke-width="2"/><path d="M178,-70 L183,-64 L191,-76" fill="none" stroke="#1F2A48" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(40 -112) scale(1.000)"><polygon points="2,3 72,3 72,93 2,93" fill="#1F2A48" opacity=".08"/><polygon points="0,0 58,0 70,12 70,90 0,90" fill="url(#ccost-f08-1w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="58,0 58,12 70,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="62" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="52" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="62" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="41" x2="52" y2="41" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(92 -84) scale(1.000)"><ellipse cx="1.5" cy="2.9" rx="16" ry="15.2" fill="#574C78"/><circle cx="0" cy="0" r="16" fill="#7A6E9C" stroke="#574C78" stroke-width="1.2"/><circle cx="0" cy="0" r="11.8" fill="none" stroke="#FFFFFF" stroke-width="1.1"/><path d="M-7.6,-9.9 L0,-0.8 L7.6,-9.9 M0,-0.8 L0,10.6 M-6.8,1.5 L6.8,1.5 M-6.8,6.1 L6.8,6.1" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(-58 -168) scale(1.000)"><polygon points="2,3 98,3 98,127 2,127" fill="#1F2A48" opacity=".08"/><polygon points="0,0 84,0 96,12 96,124 0,124" fill="url(#ccost-f08-1w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="84,0 84,12 96,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="88" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="78" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="88" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="41" x2="78" y2="41" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="50" x2="88" y2="50" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><rect x="-58" y="-168" width="96" height="12" rx="3" fill="#7A6E9C"/><circle cx="14" cy="-70" r="18" fill="none" stroke="#7A6E9C" stroke-width="2.6"/><circle cx="14" cy="-70" r="8" fill="#7A6E9C"/><path d="M-232,-56 C-120,-40 120,-40 232,-58" fill="none" stroke="#B0895A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-232,-56 C-120,-40 120,-40 232,-58" fill="none" stroke="#D9BC94" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/><path d="M-10,-168 C-14,-120 -14,-80 -12,-44" fill="none" stroke="#B0895A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-10,-168 C-14,-120 -14,-80 -12,-44" fill="none" stroke="#D9BC94" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/><path d="M-12,-176 C-52,-214 -56,-160 -14,-172 M-8,-176 C32,-214 36,-160 -6,-172" fill="none" stroke="#B0895A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-10" cy="-174" r="8" fill="#B0895A" stroke="#8A6A40" stroke-width="1.4"/></g><line x1="490" y1="148" x2="490" y2="66" stroke="#8A6A40" stroke-width="1.6" stroke-linecap="round"/><g transform="translate(490 44) scale(1.000)"><rect x="-75.5" y="-16.1" width="151" height="32.1" rx="12" fill="#1F2A48"/><text x="0" y="5.6" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="800">開発権・系統権</text></g><rect x="22" y="153" width="210" height="66.3" rx="12" fill="#1F2A48" opacity=".06"/><rect x="20" y="150" width="210" height="66.3" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><text x="32" y="177.2" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">土地</text><text x="32" y="199.6" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">持つ権利か、借りる権利</text><path d="M32,150 L26,150 L26,216.3 L32,216.3 A12,12 0 0 1 20,204.3 L20,162 A12,12 0 0 1 32,150 Z" fill="#A9774A" stroke="#A9774A" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><line x1="230" y1="183.2" x2="310" y2="290" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="310" cy="290" r="4.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/><rect x="242" y="403" width="254" height="83.9" rx="12" fill="#1F2A48" opacity=".06"/><rect x="240" y="400" width="254" height="83.9" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(465 456.1) scale(1.000)"><g transform="translate(0 -14.1) scale(1.000)"><rect x="-17" y="-14.1" width="34" height="28.2" rx="12" fill="#7A6E9C"/><text x="0" y="4.6" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="800">芯</text></g></g><text x="252" y="427.2" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">接続検討の回答書</text><text x="252" y="449.6" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="252" dy="0">電力会社が出す、</tspan><tspan x="252" dy="17.6">つなぐ条件の答え</tspan></text><path d="M252,400 L246,400 L246,483.9 L252,483.9 A12,12 0 0 1 240,471.9 L240,412 A12,12 0 0 1 252,400 Z" fill="#7A6E9C" stroke="#7A6E9C" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><line x1="474" y1="400" x2="490" y2="220" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="490" cy="220" r="4.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/><rect x="562" y="403" width="210" height="66.3" rx="12" fill="#1F2A48" opacity=".06"/><rect x="560" y="400" width="210" height="66.3" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><text x="572" y="427.2" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">工事費負担金の額</text><text x="572" y="449.6" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">回答書に書かれる</text><path d="M572,400 L566,400 L566,466.4 L572,466.4 A12,12 0 0 1 560,454.4 L560,412 A12,12 0 0 1 572,400 Z" fill="#7A6E9C" stroke="#7A6E9C" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><line x1="580" y1="400" x2="580" y2="300" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="580" cy="300" r="4.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/><rect x="772" y="153" width="210" height="83.9" rx="12" fill="#1F2A48" opacity=".06"/><rect x="770" y="150" width="210" height="83.9" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><text x="782" y="177.2" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">調べと許可の書類</text><text x="782" y="199.6" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="782" dy="0">地盤の調べ・測量・</tspan><tspan x="782" dy="17.6">農地の転用・開発の許可</tspan></text><path d="M782,150 L776,150 L776,233.9 L782,233.9 A12,12 0 0 1 770,221.9 L770,162 A12,12 0 0 1 782,150 Z" fill="#1F2A48" stroke="#1F2A48" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/><line x1="770" y1="191.9" x2="690" y2="270" stroke="#8C96AE" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="690" cy="270" r="4.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="1.6"/></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 436" role="img" aria-label="紐で束ねた4つの物の絵。土地（杭のある区画）、接続検討の回答書（電力会社の印・開発権の芯）、工事費負担金の額の紙、調べと許可の書類。束の上に「開発権・系統権」の札。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccost-f08-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccost-f08-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccost-f08-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccost-f08-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccost-f08-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccost-f08-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccost-f08-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccost-f08-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccost-f08-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccost-f08-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccost-f08-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccost-f08-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccost-f08-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccost-f08-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccost-f08-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccost-f08-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccost-f08-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccost-f08-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccost-f08-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><g transform="translate(180 20) scale(1.000)"><rect x="-62.8" y="-14.4" width="125.5" height="28.9" rx="12" fill="#1F2A48"/><text x="0" y="4.8" font-size="14.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">開発権・系統権</text></g><line x1="173.7" y1="32" x2="173.7" y2="80.3" stroke="#8A6A40" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(180 192) scale(0.635)"><ellipse cx="0" cy="4" rx="250" ry="16" fill="#1F2A48" opacity=".10"/><g transform="translate(-150 -8) scale(1.000)"><polygon points="-91,6 99,6 130.5,-64 -59.5,-64" fill="#1F2A48" opacity=".07"/><polygon points="-95,0 95,0 95,8 -95,8" fill="#D9C3A0" stroke="#A9774A" stroke-width="1" stroke-linejoin="round"/><polygon points="95,0 126.5,-70 126.5,-62 95,8" fill="#C8AD86" stroke="#A9774A" stroke-width="1" stroke-linejoin="round"/><polygon points="-95,0 95,0 126.5,-70 -63.5,-70" fill="#F1E6D3" stroke="#A9774A" stroke-width="1.6" stroke-linejoin="round"/><path d="M-51.4,-21 l-3,-6 M-51.4,-21 l0,-7 M-51.4,-21 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M29.7,-15.4 l-3,-6 M29.7,-15.4 l0,-7 M29.7,-15.4 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M0.5,-43.4 l-3,-6 M0.5,-43.4 l0,-7 M0.5,-43.4 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.8,-49 l-3,-6 M82.8,-49 l0,-7 M82.8,-49 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M-47.6,-54.6 l-3,-6 M-47.6,-54.6 l0,-7 M-47.6,-54.6 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M36.6,-60.2 l-3,-6 M36.6,-60.2 l0,-7 M36.6,-60.2 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M-34.2,-8.4 l-3,-6 M-34.2,-8.4 l0,-7 M-34.2,-8.4 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M88.6,-28 l-3,-6 M88.6,-28 l0,-7 M88.6,-28 l3,-6" fill="none" stroke="#7FA65A" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="-96.6" y="-13" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="-97.6" y="-15" width="5.2" height="3" rx="0" fill="#E0A33A"/><rect x="93.4" y="-13" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="92.4" y="-15" width="5.2" height="3" rx="0" fill="#E0A33A"/><rect x="124.9" y="-83" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="123.9" y="-85" width="5.2" height="3" rx="0" fill="#E0A33A"/><rect x="-65.1" y="-83" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="-66.1" y="-85" width="5.2" height="3" rx="0" fill="#E0A33A"/></g><g transform="translate(110 -150) scale(1.000)"><polygon points="2,3 72,3 72,93 2,93" fill="#1F2A48" opacity=".08"/><polygon points="0,0 58,0 70,12 70,90 0,90" fill="url(#ccost-f08-1n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="58,0 58,12 70,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="62" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="52" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="62" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="41" x2="52" y2="41" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(132 -138) scale(1.000)"><polygon points="2,3 72,3 72,93 2,93" fill="#1F2A48" opacity=".08"/><polygon points="0,0 58,0 70,12 70,90 0,90" fill="url(#ccost-f08-1n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="58,0 58,12 70,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="62" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="52" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="62" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="41" x2="52" y2="41" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><circle cx="184" cy="-70" r="12" fill="none" stroke="#1F2A48" stroke-width="2"/><path d="M178,-70 L183,-64 L191,-76" fill="none" stroke="#1F2A48" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(40 -112) scale(1.000)"><polygon points="2,3 72,3 72,93 2,93" fill="#1F2A48" opacity=".08"/><polygon points="0,0 58,0 70,12 70,90 0,90" fill="url(#ccost-f08-1n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="58,0 58,12 70,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="62" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="52" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="62" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="41" x2="52" y2="41" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(92 -84) scale(1.000)"><ellipse cx="1.5" cy="2.9" rx="16" ry="15.2" fill="#574C78"/><circle cx="0" cy="0" r="16" fill="#7A6E9C" stroke="#574C78" stroke-width="1.2"/><circle cx="0" cy="0" r="11.8" fill="none" stroke="#FFFFFF" stroke-width="1.1"/><path d="M-7.6,-9.9 L0,-0.8 L7.6,-9.9 M0,-0.8 L0,10.6 M-6.8,1.5 L6.8,1.5 M-6.8,6.1 L6.8,6.1" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(-58 -168) scale(1.000)"><polygon points="2,3 98,3 98,127 2,127" fill="#1F2A48" opacity=".08"/><polygon points="0,0 84,0 96,12 96,124 0,124" fill="url(#ccost-f08-1n-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="84,0 84,12 96,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="88" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="78" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="88" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="41" x2="78" y2="41" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="50" x2="88" y2="50" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><rect x="-58" y="-168" width="96" height="12" rx="3" fill="#7A6E9C"/><circle cx="14" cy="-70" r="18" fill="none" stroke="#7A6E9C" stroke-width="2.6"/><circle cx="14" cy="-70" r="8" fill="#7A6E9C"/><path d="M-232,-56 C-120,-40 120,-40 232,-58" fill="none" stroke="#B0895A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-232,-56 C-120,-40 120,-40 232,-58" fill="none" stroke="#D9BC94" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/><path d="M-10,-168 C-14,-120 -14,-80 -12,-44" fill="none" stroke="#B0895A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-10,-168 C-14,-120 -14,-80 -12,-44" fill="none" stroke="#D9BC94" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/><path d="M-12,-176 C-52,-214 -56,-160 -14,-172 M-8,-176 C32,-214 36,-160 -6,-172" fill="none" stroke="#B0895A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-10" cy="-174" r="8" fill="#B0895A" stroke="#8A6A40" stroke-width="1.4"/></g><circle cx="59.4" cy="166.6" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="59.4" y="171.3" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><circle cx="173.7" cy="122.2" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="173.7" y="126.8" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><circle cx="230.8" cy="172.9" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="230.8" y="177.6" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><circle cx="300.6" cy="153.9" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="300.6" y="158.6" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">4</text><circle cx="21" cy="219.1" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="21" y="223.9" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><text x="40" y="223.3" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">土地</text><text x="40" y="244.5" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">持つ権利か、借りる権利</text><circle cx="21" cy="267.2" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="21" y="272" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><text x="40" y="271.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">接続検討の回答書（芯）</text><text x="40" y="292.6" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="40" dy="0">電力会社が出す、</tspan><tspan x="40" dy="16.9">つなぐ条件の答え</tspan></text><circle cx="21" cy="332.2" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="21" y="337" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><text x="40" y="336.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">工事費負担金の額</text><text x="40" y="357.6" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">回答書に書かれる</text><circle cx="21" cy="380.3" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="21" y="385.1" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">4</text><text x="40" y="384.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">調べと許可の書類</text><text x="40" y="405.7" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="40" dy="0">地盤の調べ・測量・</tspan><tspan x="40" dy="16.9">農地の転用・開発の許可</tspan></text></svg></div><p class="c57figline">土地、電力会社の回答書、工事費負担金の額、許可などの書類を、1つに束ねて売り買いします。</p></figure>
+<!-- c57-top:end -->
 </div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">「系統権」や「開発権」は、法律で決まった言葉ではありません。蓄電所を建てる前の段で、売り買いされる物の呼び名です。何を買っていて、値段が何で決まるかを見ます。高圧2MW級の権利の値段は、真ん中が1.2億円でした（<a class="c57x" target="_top" href="/column-project-price">49</a>）。</p>
+<h2 id="s1">1. 開発権は、4つの物の束です</h2>
+<p>開発権として売り買いされるのは、ふつう次の4つです。</p>
+<ul><li><strong>土地</strong>: 蓄電所を置く土地の、持つ権利か借りる権利です。</li><li><strong>接続検討の回答書</strong>: 電力会社が出す、電線につなぐ条件の答えです。開発権の芯です。</li><li><strong>工事費負担金の額</strong>: 電線につなぐ工事のうち、つなぐ人が払う額です。回答書に書かれます。</li><li><strong>調べと許可の書類</strong>: 地盤の調べ、測量、農地を転用する許可、開発の許可などです。</li></ul>
+<p>土地は、ふつうの不動産として値段が付きます。近くの取引や路線価が目安です。路線価は、国税庁が道ごとに決める、土地1㎡の値段です。土地の値段の決まり方は、<a class="c57x" target="_top" href="/column-land-buyback">26</a> で見ます。問題は、回答書に付く値段です。</p>
+<p>土地と権利は、分けて契約するのが一般的です。土地は不動産の売買の契約、権利は回答を受けた立場を譲る契約です。税の扱いも違います（<a class="c57x" target="_top" href="/column-project-price-seller">49-4</a>）。</p>
+<h2 id="s2">2. 権利の値段は、省ける物の大きさです</h2>
+<p>権利の値段は、買い手が省ける時間・お金・心配の大きさで決まります。</p>
+<p><strong>時間</strong>: 電線の空きがあり、法律の縛りが無く、地主が貸してくれる土地を探すのに、まず月の単位がかかります。接続検討を申し込むと、回答まで原則3か月です。その前の書類の確かめにも、2か月ほどかかっています。契約を申し込むと、原則6か月以内に検討の結果が出ます。つなげるなら、これがつなぐ承諾です。回答のある案件を買えば、この時間の一部を飛ばせます。</p>
+<p><strong>お金</strong>: 接続検討には、検討料がかかります。東京電力パワーグリッドでは、1地点1検討につき22万円（税込）です。国の会議では、この検討料を上げる案を話し合っています。額はまだ決まっていません。回答が「つなげない」や「負担金がとても大きい」になれば、検討料と時間は戻りません。何か所も試せば、その分だけ増えます。</p>
+<p><strong>心配</strong>: 回答が出るまで、工事費負担金の額は分かりません。同じ大きさの蓄電所でも、場所で桁が変わります。回答のある案件は、この額が見えています。</p>
+<h2 id="s3">3. 値段を動かす5つの条件</h2>
+<p>いちばん大きく効くのは、<strong>工事費負担金の安さ</strong>です。建設費は、機械の値段でおおむね決まります（<a class="c57x" target="_top" href="/column-construction-cost">40</a>）。負担金は、場所で桁が変わります。負担金の安い案件を押さえた事への対価が、権利の値段の芯です。</p>
+<p>ほかの4つは、次のとおりです。</p>
+<ul><li><strong>電圧</strong>: 特別高圧の案件は、大きな蓄電所を置けます。数が少なく、1kWあたりの値段で売り買いされます（<a class="c57x" target="_top" href="/column-project-price-area">49-2</a>）。</li><li><strong>回答の残りの期間</strong>: 回答は1年で使えなくなります。残りが短いほど、買い手の日程は苦しくなり、値段は下がります。</li><li><strong>手続きの進み方</strong>: 契約の申し込みと保証金が済んだ案件は、段が1つ上です（<a class="c57x" target="_top" href="/column-project-price-area">49-2</a>）。</li><li><strong>土地の状態</strong>: 農地の転用や開発の許可が済んでいれば、後の手続きの心配が減ります。</li></ul>
+<p>管内は、値札にはほとんど出ていません。高圧2MW級の権利の真ん中は、管内で1.0億〜1.3億円の幅でした。稼ぎは管内で違うので、同じ値段なら稼ぎの大きい管内が得です（<a class="c57x" target="_top" href="/column-project-price-area">49-2</a>）。</p>
+<p>権利の値段が高いか安いかは、完成渡しと比べて見ます。権利の真ん中1.2億円に、国の10MWh未満の平均で建てるお金を足します。2025年度の平均は1kWh 7.2万円で、8MWhなら約5.8億円です。合わせて約7.0億円です。完成渡しの真ん中6.7億円より高く、ここに負担金と受変電も乗ります。国の平均より安く建てられるかが、権利で買うかの分かれ目です（<a class="c57x" target="_top" href="/column-project-price">49</a>）。</p>
+<h2 id="s4">4. 太陽光のFITの「ID」とは違います</h2>
+<p>太陽光の固定価格買取制度（FIT）では、国の認定に、20年の決まった買取の値段が付いていました。認定そのものに値打ちがあり、認定だけが売り買いされた時期もありました。</p>
+<p>蓄電池の開発権には、決まった買取の値段はありません。稼ぎは、市場で売り買いして得ます（「<a class="c57x" target="_top" href="/column-bess-earnings">2MWの蓄電所は、いくら稼げるか</a>」）。回答を持っていても、負担金が高ければ事業は成り立ちません。開発権の値打ちは、紙の上の権利でなく、電力会社が技術で確かめたつなぐ条件にあります。</p>
+<h2 id="s5">5. 2026年の決まりで、回答はさらに貴重になりました</h2>
+<figure class="c57fig c57big c57-fig ccost-f08-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">図2</span>　2026年に始まった3つの決まりと、申し込みの量</figcaption><style>figure.ccost-f08-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.ccost-f08-2 svg.c57-svg{display:block;width:100%;height:auto}figure.ccost-f08-2 .c57n{display:none}@media(max-width:900px){figure.ccost-f08-2 .c57w{display:none}figure.ccost-f08-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.ccost-f08-2 .c57n{max-width:none}}</style>
 
-<h2>価格に影響する5つの変数</h2>
+<div class="c57w"><svg viewBox="0 0 1000 485" role="img" aria-label="上: 2026年の帯に3つの印。4月1日から保証金が概算の工事費負担金の5%から10%に。8月1日から1つの会社が同時に持てる接続検討の数に上限（東京電力の管内は11件）。10月1日から承諾から2か月以内に土地を使う権利の書類。下: 2026年9月末の横棒3本。接続検討 約2億2,200万kW、契約の申し込み 約4,400万kW、つながった 169万kW。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccost-f08-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccost-f08-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccost-f08-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccost-f08-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccost-f08-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccost-f08-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccost-f08-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccost-f08-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccost-f08-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccost-f08-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccost-f08-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccost-f08-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccost-f08-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccost-f08-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccost-f08-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccost-f08-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccost-f08-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccost-f08-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccost-f08-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="60" y="30" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">2026年に始まった3つの決まり</text><rect x="60" y="175.8" width="880" height="20" rx="10" fill="#EEF1F5" stroke="#C9CFD8" stroke-width="1"/><text x="96.7" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">1月</text><text x="170" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">2月</text><line x1="133.3" y1="175.8" x2="133.3" y2="195.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><text x="243.3" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">3月</text><line x1="206.7" y1="175.8" x2="206.7" y2="195.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><text x="316.7" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">4月</text><line x1="280" y1="175.8" x2="280" y2="195.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><text x="390" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">5月</text><line x1="353.3" y1="175.8" x2="353.3" y2="195.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><text x="463.3" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">6月</text><line x1="426.7" y1="175.8" x2="426.7" y2="195.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><text x="536.7" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">7月</text><line x1="500" y1="175.8" x2="500" y2="195.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><text x="610" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">8月</text><line x1="573.3" y1="175.8" x2="573.3" y2="195.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><text x="683.3" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">9月</text><line x1="646.7" y1="175.8" x2="646.7" y2="195.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><text x="756.7" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">10月</text><line x1="720" y1="175.8" x2="720" y2="195.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><text x="830" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">11月</text><line x1="793.3" y1="175.8" x2="793.3" y2="195.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><text x="903.3" y="219.8" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">12月</text><line x1="866.7" y1="175.8" x2="866.7" y2="195.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><line x1="280" y1="165.8" x2="280" y2="139.8" stroke="#8C96AE" stroke-width="1.6" stroke-linecap="round"/><polygon points="280,173.8 272,159.8 288,159.8" fill="#1F2A48"/><rect x="42" y="55" width="290" height="89.8" rx="12" fill="#1F2A48" opacity=".06"/><rect x="40" y="52" width="290" height="89.8" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(283 126.9) scale(1.000)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="0" cy="1" rx="17.6" ry="3.2" fill="#1F2A48" opacity=".10"/><path d="M-6.4,-30.4 Q-20.8,-20.8 -17.6,-4.8 Q0,3.2 17.6,-4.8 Q20.8,-20.8 6.4,-30.4 Z" fill="#C9A227" stroke="#9A7A12" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="-7.2,-30.4 -11.2,-40 -3.2,-36 0,-41.6 3.2,-36 11.2,-40 7.2,-30.4" fill="#C9A227" stroke="#9A7A12" stroke-width="1" stroke-linejoin="round"/><rect x="-8" y="-32.8" width="16" height="3.6" rx="1.6" fill="#9A7A12"/><path d="M-4.8,-21.6 L0,-15.2 L4.8,-21.6 M0,-15.2 L0,-4.8 M-6.4,-13.6 L6.4,-13.6 M-6.4,-10 L6.4,-10" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></g></g><text x="52" y="79.2" font-size="16" fill="#1F2A48" text-anchor="start" font-weight="800">4月1日から</text><text x="52" y="103" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">保証金 5%→10%</text><text x="52" y="125.1" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">概算の工事費負担金に対して</text><line x1="573.3" y1="165.8" x2="573.3" y2="139.8" stroke="#8C96AE" stroke-width="1.6" stroke-linecap="round"/><polygon points="573.3,173.8 565.3,159.8 581.3,159.8" fill="#1F2A48"/><rect x="347" y="55" width="290" height="89.8" rx="12" fill="#1F2A48" opacity=".06"/><rect x="345" y="52" width="290" height="89.8" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(588 126.9) scale(1.000)"><g transform="translate(-24 -46) scale(1.000)"><polygon points="2,3 36,3 36,45 2,45" fill="#1F2A48" opacity=".08"/><polygon points="0,0 22,0 34,12 34,42 0,42" fill="url(#ccost-f08-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="22,0 22,12 34,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="26" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="16" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="26" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(-14 -40) scale(1.000)"><polygon points="2,3 36,3 36,45 2,45" fill="#1F2A48" opacity=".08"/><polygon points="0,0 22,0 34,12 34,42 0,42" fill="url(#ccost-f08-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="22,0 22,12 34,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="26" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="16" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="26" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(-4 -34) scale(1.000)"><polygon points="2,3 36,3 36,45 2,45" fill="#1F2A48" opacity=".08"/><polygon points="0,0 22,0 34,12 34,42 0,42" fill="url(#ccost-f08-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="22,0 22,12 34,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="26" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="16" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="26" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g></g><text x="357" y="79.2" font-size="16" fill="#1F2A48" text-anchor="start" font-weight="800">8月1日から</text><text x="357" y="103" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">接続検討の数に上限</text><text x="357" y="125.1" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">東京電力の管内は11件</text><line x1="720" y1="165.8" x2="720" y2="139.8" stroke="#8C96AE" stroke-width="1.6" stroke-linecap="round"/><polygon points="720,173.8 712,159.8 728,159.8" fill="#1F2A48"/><rect x="652" y="55" width="290" height="89.8" rx="12" fill="#1F2A48" opacity=".06"/><rect x="650" y="52" width="290" height="89.8" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.2"/><g transform="translate(893 126.9) scale(1.000)"><g transform="translate(0 -4) scale(1.000)"><polygon points="-31,6 39,6 49.8,-18 -20.2,-18" fill="#1F2A48" opacity=".07"/><polygon points="-35,0 35,0 35,8 -35,8" fill="#D9C3A0" stroke="#A9774A" stroke-width="1" stroke-linejoin="round"/><polygon points="35,0 45.8,-24 45.8,-16 35,8" fill="#C8AD86" stroke="#A9774A" stroke-width="1" stroke-linejoin="round"/><polygon points="-35,0 35,0 45.8,-24 -24.2,-24" fill="#F1E6D3" stroke="#A9774A" stroke-width="1.6" stroke-linejoin="round"/><rect x="-36.6" y="-13" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="-37.6" y="-15" width="5.2" height="3" rx="0" fill="#E0A33A"/><rect x="33.4" y="-13" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="32.4" y="-15" width="5.2" height="3" rx="0" fill="#E0A33A"/><rect x="44.2" y="-37" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="43.2" y="-39" width="5.2" height="3" rx="0" fill="#E0A33A"/><rect x="-25.8" y="-37" width="3.2" height="13" rx="0" fill="#8A6A4F"/><rect x="-26.8" y="-39" width="5.2" height="3" rx="0" fill="#E0A33A"/></g><g transform="translate(14 -60) scale(0.900)"><polygon points="2,3 32,3 32,41 2,41" fill="#1F2A48" opacity=".08"/><polygon points="0,0 18,0 30,12 30,38 0,38" fill="url(#ccost-f08-2w-ppr)" stroke="#8E98A8" stroke-width="1" stroke-linejoin="round"/><polygon points="18,0 18,12 30,12" fill="#DDE2EA" stroke="#8E98A8" stroke-width="0.8" stroke-linejoin="round"/><line x1="8" y1="14" x2="22" y2="14" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="12" y2="23" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="32" x2="22" y2="32" stroke="#B5BDC9" stroke-width="2" stroke-linecap="round"/></g></g><text x="662" y="79.2" font-size="16" fill="#1F2A48" text-anchor="start" font-weight="800">10月1日から</text><text x="662" y="103" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">土地の書類</text><text x="662" y="125.1" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">承諾から2か月以内に出す</text><text x="60" y="273.9" font-size="17" fill="#0B1530" text-anchor="start" font-weight="800">申し込みの量（2026年9月末）</text><text x="286" y="317.9" font-size="15.5" fill="#0B1530" text-anchor="end" font-weight="800">接続検討</text><rect x="300" y="299.9" width="490" height="30" rx="3" fill="#7A6E9C"/><text x="800" y="320.9" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">約2億2,200万kW</text><text x="286" y="365.9" font-size="15.5" fill="#0B1530" text-anchor="end" font-weight="800">契約の申し込み</text><rect x="300" y="347.9" width="97.1" height="30" rx="3" fill="#7A6E9C"/><text x="407.1" y="368.9" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">約4,400万kW</text><text x="286" y="413.9" font-size="15.5" fill="#0B1530" text-anchor="end" font-weight="800">つながった</text><rect x="300" y="395.9" width="3.7" height="30" rx="3" fill="#7A6E9C"/><text x="313.7" y="416.9" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">169万kW</text><line x1="300" y1="289.9" x2="300" y2="433.9" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="300" y="454.7" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="300" dy="0">系統用蓄電池の分・</tspan><tspan x="300" dy="17.6">国の次世代電力系統ワーキンググループの資料</tspan></text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 485" role="img" aria-label="上: 2026年の帯に3つの印。4月1日から保証金が概算の工事費負担金の5%から10%に。8月1日から1つの会社が同時に持てる接続検討の数に上限（東京電力の管内は11件）。10月1日から承諾から2か月以内に土地を使う権利の書類。下: 2026年9月末の横棒3本。接続検討 約2億2,200万kW、契約の申し込み 約4,400万kW、つながった 169万kW。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="ccost-f08-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="ccost-f08-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="ccost-f08-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="ccost-f08-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="ccost-f08-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="ccost-f08-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="ccost-f08-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="ccost-f08-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="ccost-f08-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="ccost-f08-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="ccost-f08-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="ccost-f08-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="ccost-f08-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="ccost-f08-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="ccost-f08-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="ccost-f08-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="ccost-f08-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="ccost-f08-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="ccost-f08-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="10" y="22.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">2026年に始まった3つの決まり</text><rect x="14" y="39.5" width="332" height="14" rx="7" fill="#EEF1F5" stroke="#C9CFD8" stroke-width="1"/><circle cx="97" cy="46.5" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="97" y="51.2" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><circle cx="207.7" cy="46.5" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="207.7" y="51.2" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><circle cx="263" cy="46.5" r="10.5" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="263" y="51.2" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><text x="16" y="71.5" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">1月</text><text x="99" y="71.5" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">4月</text><text x="182" y="71.5" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">7月</text><text x="265" y="71.5" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">10月</text><circle cx="21" cy="94.6" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="21" y="99.5" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">1</text><text x="40" y="98.8" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">4月1日から　保証金 5%→10%</text><text x="40" y="120" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">概算の工事費負担金に対して</text><circle cx="21" cy="143.7" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="21" y="148.6" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">2</text><text x="40" y="147.9" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">8月1日から　接続検討の数に上限</text><text x="40" y="169.1" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">東京電力の管内は11件</text><circle cx="21" cy="192.8" r="11" fill="#1F2A48" stroke="#FFFFFF" stroke-width="2"/><text x="21" y="197.7" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800">3</text><text x="40" y="197" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">10月1日から　土地の書類</text><text x="40" y="218.2" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">承諾から2か月以内に出す</text><text x="10" y="261" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">申し込みの量（2026年9月末）</text><text x="10" y="290.3" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">接続検討</text><rect x="10" y="298.3" width="190" height="22" rx="3" fill="#7A6E9C"/><text x="208" y="314.3" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">約2億2,200万kW</text><text x="10" y="346.3" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">契約の申し込み</text><rect x="10" y="354.3" width="37.7" height="22" rx="3" fill="#7A6E9C"/><text x="55.7" y="370.3" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">約4,400万kW</text><text x="10" y="402.3" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">つながった</text><rect x="10" y="410.3" width="3" height="22" rx="3" fill="#7A6E9C"/><text x="21" y="426.3" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">169万kW</text><text x="10" y="456.6" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="10" dy="0">系統用蓄電池の分・</tspan><tspan x="10" dy="16.9">国の次世代電力系統ワーキンググループの資料</tspan></text></svg></div><p class="c57figline">2026年9月末で、接続検討は約2億2,200万kWです。契約の申し込みは約4,400万kW、つながったのは169万kWです。</p></figure>
+<p>系統用蓄電池は、つなぐ申し込みが大きく積み上がっています。2026年9月末で、接続検討を受け付けた分が約2億2,200万kWです。契約の申し込みは約4,400万kW、つながったのは169万kWです。実際に建てる気の薄い申し込み（空押さえ）を減らすため、国は2026年に3つの決まりを始めました。</p>
+<ul><li><strong>4月1日から</strong>: 契約を申し込む時の保証金が、概算の工事費負担金の5%から10%になりました。</li><li><strong>8月1日から</strong>: 1つの会社が同時に持てる接続検討の数に、上限が付きました。東京電力パワーグリッドの管内は11件です。</li><li><strong>10月1日から</strong>: 受け付けた申し込みは、つなぐ承諾から2か月以内に、土地を使う権利の書類を出します。出せないと、予約が取り消されます。</li></ul>
+<p>どれも、新しく回答を取って進めるお金と手間を増やします。その分、もう回答を持ち、土地を固めた案件の値打ちは上がります。売る時の期限と書類は、<a class="c57x" target="_top" href="/column-project-price-seller">49-4</a> にまとめています。</p>
+<h2 id="check">自分の会社で確かめること</h2>
+<ul class="c57chk"><li>売り手に、回答書の回答の日と、負担金の概算の額を見せてもらいます。</li><li>工事の会社に、その場所で自分が一から接続検討をした時の日数と費用を聞き、権利の値段と比べます。</li><li>土地の登記か借りる契約書で、承諾から2か月で土地の書類を出せるかを確かめます。</li></ul>
+<p class="c57next">権利・完成渡し・連系済みで、値段はどう違うのでしょうか。<a class="c57x" target="_top" href="/column-project-price">49</a> で見ます。</p>
 
-<table>
-  <tr><th>変数</th><th>価格への影響</th><th>理由</th></tr>
-  <tr><td><strong>連系負担金の安さ</strong></td><td style="color:var(--green);font-weight:700;">最大の価格決定因子</td><td>工事費が安い＝CAPEX圧縮＝IRR向上。買い手にとっての経済的価値が直結</td></tr>
-  <tr><td><strong>電圧階級</strong></td><td style="color:var(--green);font-weight:700;">特高（7,000V超）は高評価</td><td>特高接続は大規模案件（30MW超）に対応でき、LDA応札も可能。希少性が高い</td></tr>
-  <tr><td><strong>エリア</strong></td><td style="font-weight:700;">容量市場価格に連動</td><td>北海道・東北・東京エリアは容量市場約定価格が高く、収益性が高い</td></tr>
-  <tr><td><strong>回答書の有効期限残存</strong></td><td style="font-weight:700;">期限が近いほど減額</td><td>工事申込までの猶予が短いと、買い手のスケジュールリスクが増大</td></tr>
-  <tr><td><strong>土地の法的ステータス</strong></td><td style="font-weight:700;">許認可済みは高評価</td><td>農地転用許可・開発許可が取得済みなら、追加手続きの不確実性が排除される</td></tr>
-</table>
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 40 の頁"><p class="sxf-lb"><b>COLUMN 40</b>この連載は9本です。いま読んだのは9本目です。</p><a class="sxf-next" target="_top" href="/column-construction-cost" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-k">連載の入口へ戻る</span><span class="sxf-t">系統用蓄電池の建設費は、1kWhいくらか</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/column-construction-cost" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 40 建設費</span><span class="sxf-h">系統用蓄電池の建設費は、1kWhいくらか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-construction-cost-yen" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="sxf-tx"><span class="sxf-n">40-2 円と世界</span><span class="sxf-h">蓄電池の値段は2026年にどう動いたか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-construction-cost-extra" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="sxf-tx"><span class="sxf-n">40-3 外の費用</span><span class="sxf-h">建設費の外にかかるお金</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-construction-cost-quote" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">40-4 見積もり</span><span class="sxf-h">蓄電池の見積もりの読み方</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-project-price" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 49 買う値段</span><span class="sxf-h">蓄電所は、いくらで買えるのか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-project-price-area" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 49-2 管内</span><span class="sxf-h">蓄電所の値段は、管内で変わるか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-project-price-forms" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 49-3 買い方</span><span class="sxf-h">蓄電所の買い方4つ</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-project-price-seller" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 49-4 売る前</span><span class="sxf-h">蓄電所を売る前に</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-pricing" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 08 系統権<span class="sxf-here">いまの頁</span></span><span class="sxf-h">系統権（開発権）とは</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
 
-<h2>太陽光FITの「ID転売」との決定的な違い</h2>
-
-<p>蓄電池の開発権の取引は、太陽光のFIT時代の「ID転売」とは仕組みが違います。同じだと考えると、大事な所を見誤ります。</p>
-
-<div class="warning-box">
-  <strong>太陽光FIT ID転売と蓄電池開発権の根本的な違い</strong><br><br>
-  <strong>太陽光FIT ID転売：</strong><br>
-  ・FIT認定ID自体に経済的価値があった（20年間の固定買取価格が確定）<br>
-  ・IDの取得は書類手続きだけで容易<br>
-  ・系統連系の検討は後回しにできた<br>
-  ・結果として「ID取得→高値転売」の投機的行為が横行<br><br>
-  <strong>蓄電池の開発権：</strong><br>
-  ・FIT/FIPのような固定価格制度はない（LDA落札は別途のプロセス）<br>
-  ・接続検討回答の取得には実際の技術検討と数ヶ月の期間が必要<br>
-  ・回答を取得しても、連系負担金が高ければ事業性は成立しない<br>
-  ・価値の源泉は「工事費が安いこと」＝技術的・地理的に優れた案件であること<br><br>
-  蓄電池の開発権は、「書類上の権利」ではなく「技術的に検証された事業化の前提条件」です。
-</div>
-
-<h2>空押さえ問題と規制強化の影響</h2>
-
-<p>2024〜2025年にかけて、投機的な接続検討申込（いわゆる「空押さえ」）が急に増えました。申込量は143GW（2025年6月末）と、異常な量に達しました。これに対して、経産省は2025年度から規制を強めています。</p>
-
-<div class="data-box">
-  <strong>規制強化の主な内容：</strong><br><br>
-  ・接続検討申込の上限設定<br>
-  ・保証金の支払い義務化<br>
-  ・土地登記簿・測量書類の提出義務化<br>
-  ・契約申込時の保証金額引き上げ
-  <div class="source">出典: METI第53回系統WG資料（2024年12月2日）</div>
-</div>
-
-<p>この規制強化は、実質的に「接続検討回答の取得コスト」を引き上げます。新しく回答を取るのは、これから一段と難しく、高くつきます。そのため、すでに取ってある回答は希少になり、市場価値も上がる方向にあります。</p>
-
-<h2>「高い」「安い」の判断基準</h2>
-
-<div class="highlight-box">
-  <strong>開発権の価格が「高い」か「安い」かは、次の比べ方で判断します：</strong><br><br>
-
-  <strong>比較①：自社で一から開発した場合のコスト</strong><br>
-  適地選定→接続検討→回答取得→土地確保にかかる時間・人件費・埋没コストです。たとえば3件の接続検討をして、1件だけ事業が成り立つとします。その場合は、うまくいかなかった分のコストも含めて比べてください。<br><br>
-
-  <strong>比較②：連系工事費の節約額</strong><br>
-  連系工事費が相場の1/5〜1/10の案件なら、その差額だけで数億〜十数億円のコスト優位があります。この優位が、権利の「含み益」に当たります。<br><br>
-
-  <strong>比較③：IRRへの影響</strong><br>
-  開発権の取得費用を含めた総投資額でIRRを計算し、目標IRRを上回るかを見ます。LDA型なら3%以上、フルマーチャント型なら8%以上が、ひとつの目安です。
-</div>
-
-<h2>まとめ — 開発権の価格は「工事費の安さ」の対価である</h2>
-
-<p>開発権の「権利部分」に払う金額は、つまるところ「連系コストが安い案件を確保できたことへの対価」です。蓄電池事業では、建設費（蓄電池・PCS等）はおおむね市場価格で決まります。一方、連系工事費は、案件によって桁が変わります。</p>
-
-<p>工事費2億円の案件と工事費20億円の案件では、20年間のIRRに大きな差が出ます。この差額の一部が開発権の価格に乗るのは、経済の理屈で当然です。</p>
-
-<div class="related">
-  <h3>関連コラム</h3>
-  <a href="/column-grid" target="_top" style="display:block;color:#C49A3C;margin-bottom:4px;">→ 系統連系工事費が10倍違う理由</a>
-  <a href="/column-equipment" target="_top" style="display:block;color:#C49A3C;margin-bottom:4px;">→ 接続検討回答後の設備変更 — 何が変わり、何が変わらないのか</a>
-  <a href="/column-cashflow" target="_top" style="display:block;color:#C49A3C;margin-bottom:4px;">蓄電所の20年のお金の流れ ― IRR と DSCR の読み方</a>
-  <a href="/column-biz" target="_top" style="display:block;color:#C49A3C;">2MW と 30MW で、蓄電所の稼ぎ方はどう違うか</a>
-</div>
-
-<div class="source" style="margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);">
-  <strong>出典・参考資料:</strong><br>
-  ・METI第53回系統WG資料（2024年12月2日）<br>
-  ・第4回次世代電力系統WG資料（2025年9月24日）<br>
-  ・経産省 定置用蓄電システム普及拡大検討会 第5回資料（2025年1月30日）<br>
-  ・OCCTO 容量市場メインオークション各回約定結果<br>
-  ・OCCTO「発電設備等系統アクセスの流れ」
-</div>
+<h2 id="numbers">数字の扱い</h2>
+<ul class="c57notes"><li>権利の真ん中1.2億円と管内の1.0億〜1.3億円は、2026年1月〜9月に当社が見た高圧2MW級の売り出しの値段（土地と工事費負担金を含む・税抜・当社の観測）。</li><li>回答まで原則3か月・承諾まで原則6か月（話し合って決めた期間の時もある）・回答の有効期限1年・承諾から2か月は、広域機関の「発電設備等系統アクセスの流れ」2026年9月版による全国の決まり。</li><li>22万円（税込）は、東京電力パワーグリッドの接続検討の調査料。検討料を上げる案は、国の次世代電力系統ワーキンググループ（2026年10月）の論点で、額も対象も決まっていない。</li><li>書類の確かめの2か月ほどは、広域機関が受け付けた案件の過去5年の実績。</li><li>約7.0億円は、権利の真ん中1.2億円に5.76億円を足した計算（6.96億円）。5.76億円は、国の2025年度の10MWh未満の平均7.2万円×8,000kWh。国の平均は機械と工事だけで、負担金・受変電・土地は入らない。</li><li>約2億2,200万kW（資料の表記は約22,200万kW）・約4,400万kW・169万kWは、国の次世代電力系統ワーキンググループの資料の2026年9月末の数。</li><li>保証金の10%は、2026年4月1日以降に一般送配電事業者が受け取った契約申込みから。接続検討の上限は、申込みから回答までの検討の数。</li><li>上限が付いたのは、1つの会社が同じ電力会社に100件を超える接続検討を申し込む例が、いくつも見つかったため（広域機関の資料）。</li></ul>
+<h2 id="sources">出典</h2>
+<ul class="source-list"><li>発電設備等系統アクセスの流れ 2026年9月版 p.9〜11・p.13〜17（電力広域的運営推進機関）<a href="https://www.occto.or.jp/assets/access_nagare_20260928.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/access_nagare_20260928.pdf</a></li><li>第14回 次世代電力系統ワーキンググループ 資料2 p.3（資源エネルギー庁・2026年11月20日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf</a></li><li>第13回 次世代電力系統ワーキンググループ 資料2 p.9（資源エネルギー庁・2026年10月6日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf</a></li><li>令和7年度エネルギー需給構造高度化対策調査等事業 定置用蓄電システム等電力貯蔵システムの普及拡大に向けた調査 調査報告書 p.45（資源エネルギー庁の委託・三菱総合研究所・2026年3月31日）<a href="https://www.meti.go.jp/meti_lib/report/2025FY/080825/report_202608251639_0.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/meti_lib/report/2025FY/080825/report_202608251639_0.pdf</a></li><li>保証金の算定方法について（電力広域的運営推進機関・2026年3月18日更新）<a href="https://www.occto.or.jp/news/access_oshirase_2020_200917_dengen_kentou.html" target="_blank" rel="noopener">https://www.occto.or.jp/news/access_oshirase_2020_200917_dengen_kentou.html</a></li><li>一事業者あたりの接続検討数の上限設定（東京電力パワーグリッド・2026年7月24日）<a href="https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/20260724_01.html" target="_blank" rel="noopener">https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/20260724_01.html</a></li><li>特別高圧・高圧 発電量調整供給契約申込に関する手続きについて p.35（東京電力パワーグリッド・2026年9月）<a href="https://www.tepco.co.jp/pg/consignment/retailservice/pdf/20260817H_hatsudenmoushikomi.pdf" target="_blank" rel="noopener">https://www.tepco.co.jp/pg/consignment/retailservice/pdf/20260817H_hatsudenmoushikomi.pdf</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/knowledge" class="back-link c57back">← ナレッジ一覧に戻る</a>
 <!-- scix-cluster:begin -->
 <p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">このテーマの全体像: <a target="_top" href="/guide-buy-sell" style="color:#1F2A48;font-weight:700">系統用蓄電池（蓄電所）の売買・買取ガイド →</a></p>
 <!-- scix-cluster:end -->
 <!-- scix-entry-end:begin -->
-<p class="scix-entry" data-scix-entry="end" data-placement="col-end" data-nosnippet>値段を決める変数が分かったら、買主のリクエストと照らし合わせられます。 <a target="_top" href="https://dealroom.scix.co.jp/needs?src=col-pricing&amp;pos=end" data-cta="col-end" data-cta-target="market">蓄電所マーケットで買主のリクエストを見る（登録なし）→</a></p>
+<p class="scix-entry" data-scix-entry="end" data-placement="col-end" data-nosnippet>値段の決まり方が分かったら、買主のリクエストと照らし合わせられます。 <a target="_top" href="https://dealroom.scix.co.jp/needs?src=col-pricing&amp;pos=end" data-cta="col-end" data-cta-target="market">蓄電所マーケットで買主のリクエストを見る（登録なし）→</a></p>
 <!-- scix-entry-end:end -->
 <div class="author-box">
   <div class="ab-label">この記事の監修</div>
@@ -353,11 +469,10 @@
 </div>
 
 </div>
-
 <!-- scix-column-cta : 1記事1つ。主＝フォーム、副＝解説ページ（それぞれ行き先の中身を明記） -->
 <div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
   <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">提示された価格について、ご相談ください</h3>
-  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">その開発権が高いのか安いのかを、5つの変数に照らして、案件を売買している当社の目で見ます。</p>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">その開発権が高いのか安いのかを、省ける時間と工事費負担金の安さに照らして、案件を売買している当社の目で見ます。</p>
 
   <div style="text-align:center">
     <a target="_top" href="https://www.scix.co.jp/contact" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">お問い合わせ →</a>
@@ -369,7 +484,6 @@
     <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:10px 0 0">系統接続と用地が固まった確定案件を、どういう形でお引き渡しするのか。取得の進め方と、当社が technical DD として何を確認済みかをまとめています。</p>
   </div>
 </div>
-
 
 <!-- scix-entrances:begin -->
 <div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
