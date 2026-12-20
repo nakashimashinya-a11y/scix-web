@@ -6,10 +6,11 @@ column	dest	top	end
 /column-aggregators-roster	/catalog/type/completed	どのアグリゲーターに任せるかを決めるのは、蓄電所が完成してからです。	任せる先を選ぶ元になる蓄電所は、いま売りに出ている物から探せます。
 /column-aggregators-switching	/catalog/type/completed	アグリゲーターの乗り換えが要るのは、完成して動いている蓄電所です。	乗り換えの手順を知ったうえで、完成して引き渡される蓄電所を見ておけます。
 /column-aggregators-volume	/catalog/type/completed	「動いている分」に数えられるのは、完成して市場に出ている蓄電所です。	数字の読み方が分かったら、完成して引き渡される蓄電所を見ておけます。
-/column-area-data	/	エリアごとの数字は、売り案件をエリアで絞って見るときの手がかりになります。	数字を読んだら、気になるエリアの売り案件を一覧で絞って見られます。
+/column-area-data	/	管区ごとの値段は、売り案件を管区で絞って見るときの手がかりになります。	管区の値段が分かったら、気になる管区の売り案件を一覧で絞って見ておけます。
 /column-auction	/	どちらに出せるかは、蓄電所の大きさと続けて出せる時間で変わります。	出せる入札が分かったら、大きさの違う売り案件を一覧で見られます。
 /column-balancing-market	/catalog/type/completed	この記事の需給調整市場で稼ぐのは、完成して動き出した蓄電所です。	市場の仕組みが分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-balancing-market-future	/catalog/type/completed	市場の決まりが変わって効くのは、完成して動き出した蓄電所です。	2027年度に決まっている事が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-balancing-market-penalty	/catalog/type/completed	罰の料金を気にするのは、完成して動き出した蓄電所です。	罰の料金とお金が入る日が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-balancing-market-primary	/catalog/type/completed	一次調整力で稼ぐのは、完成して動き出した蓄電所です。	オンラインとオフラインの違いが分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-balancing-saturation	/catalog/type/completed	市場の席を取りにいくのは、完成して動き出した蓄電所です。	席の大きさが分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-balancing-saturation-floor	/catalog/area/kyushu	この記事で値段の動きを追う九州の蓄電所も、売りに出ています。	九州の値段の動きを読んだら、九州エリアの売り案件も見ておけます。
