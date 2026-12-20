@@ -518,6 +518,15 @@
           }
         },
         {
+          "slug": "land-tax",
+          "of": "land-lease",
+          "t": {
+            "ja": "売った時・貸した時の税金",
+            "en": "Taxes when you sell or lease",
+            "zh": "出售・出租时的税金"
+          }
+        },
+        {
           "slug": "land-contract",
           "of": "land-lease",
           "t": {
