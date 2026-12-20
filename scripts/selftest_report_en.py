@@ -40,6 +40,14 @@ for bad in ("our seller list", "purchase price", "track record", "SHV-123", "a@e
 ok(not B.safety_scan(m, "Selling rights, a 2MW site, sold out.", "", "en"), "false positive")
 sec = B.render_section(d["sections"][0], {1: "x"}, "2026-10", set(), "en")
 ok('src="/en/research/2026-10/f1.png"' in sec and '<p class="md-note">Source: JEPX' in sec, "render_section en")
+# 文の中の「コマ」→「30分」（2026-12-20）: 正式名の対応表の「＝コマ」だけ残す・前に出した号の頁は変えない・上位の割合は「30分の区切り」
+ok(B.koma_plain("広域予備率が10%を切るコマは46%") == "広域予備率が10%を切る30分は46%", "koma 1")
+ok(B.koma_plain("売上の上位10%のコマに集まりました") == "売上の上位10%の30分の区切りに集まりました", "koma top")
+ok(B.koma_plain("30分ごとの区切り＝コマ、蓄電池向けの枠＝オフライン枠") == "30分ごとの区切り＝コマ、蓄電池向けの枠＝オフライン枠", "koma glossary kept")
+JA = "# 蓄電所の市場ノート\n\n## 1. 節\n\n- 10%を切るコマは46%。\n- 30分ごとの区切り＝コマ。\n"
+dj = B.parse_md(JA, "ja")
+ok("10%を切る30分は46%" in B.render_section(dj["sections"][0], {}, B.PLAIN_FROM, set()) and "＝コマ" in B.render_section(dj["sections"][0], {}, B.PLAIN_FROM, set()), "koma section new issue")
+ok("切るコマは46%" in B.render_section(dj["sections"][0], {}, "2026-11", set()), "koma: older issue unchanged")
 sm = '<urlset>\n  <url><loc>https://www.scix.co.jp/research</loc><xhtml:link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/research"/><priority>0.7</priority><lastmod>2026-11-01</lastmod></url>\n</urlset>\n'
 rows = [{"key": "2026-10", "issued": "2026-11-01"}]
 out = B.sitemap_add(sm, rows, rows)

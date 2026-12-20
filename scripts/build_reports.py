@@ -86,13 +86,22 @@ PLAIN_WORDS = [("エリアの卸電気の", "の卸電力市場の"), ("、エ�
                ("この頁の数字", "このページの数字"), ("頁の住所:", "ページの住所:")]   # 終わりの2つ＝引用の箱（build_market_data.cite_html は他の頁と共用なので、号の頁でだけ言い換える）
 
 
+# 「コマ」は当社の中の呼び名なので、文の中では「30分」にする（2026-12-20 素人の目）。正式名の対応表の「30分ごとの区切り＝コマ」（＝の後ろ）の1回だけ残す。
+KOMA_TOP_RE = re.compile(r"(上位\d+(?:\.\d+)?%の)コマ")     # 「上位10%のコマ」は「30分」だけだと、30分の10%と読めるので「30分の区切り」
+KOMA_RE = re.compile(r"(?<!＝)コマ")
+
+
+def koma_plain(text):
+    return KOMA_RE.sub("30分", KOMA_TOP_RE.sub(r"\g<1>30分の区切り", text))
+
+
 def plain(text, key=None):
     """key が PLAIN_FROM より前の号なら text のまま（前の号の頁を変えない）。key=None は一覧・トップ（今の1枚）＝常に言い換える。"""
     if key is not None and key < PLAIN_FROM:
         return text
     for a, b in PLAIN_WORDS:
         text = text.replace(a, b)
-    return text
+    return koma_plain(text)
 # 図N → 図のファイル（bin/monthly_report.py の FIG_FILE と同じ。月報の節の並び）
 FIG_FILE = {1: "f9", 2: "f15", 3: "f18", 4: "f16", 5: "f13", 6: "f14", 7: "f5", 8: "f17", 9: "f1", 10: "f2", 11: "f12", 12: "f3", 13: "f10", 14: "f6", 15: "f7", 16: "f21", 17: "f22", 18: "f23", 19: "f24", 20: "f25"}   # bin/monthly_report.py の FIG_FILE と同じ（2026-11-05 の並び: 3つの稼ぎ口→①需給調整→②卸電気→③容量→当社の記録。2026-11-05 に図7＝管区ごとの約定率 f18 を足した。2026-11-29 に図16〜20＝「これから」のかたまりの図（見通し f21・必要量の表 f22・停止の計画 f23・これからの日程 f24・振り返り f25）を足した＝その図のある号だけ。同じ日に試した f19・f20 は外した）
 NAME, NAME_EN = "蓄電所の市場ノート", "Battery Storage Market Notes"
@@ -597,6 +606,9 @@ def linkify(escaped, lang="ja"):
 def render_section(sec, figs, month_key, used, lang="ja"):
     src_pre = "出典:" if lang == "ja" else "Source"
     ln = (lambda t: linkify(esc(t), lang)) if OUTLOOK_SEC_RE.search(sec["title"]) else esc
+    if lang == "ja" and month_key >= PLAIN_FROM:      # 文の中の「コマ」→「30分」（前に出した号の頁は1字も変えない）
+        _ln = ln
+        ln = lambda t: _ln(koma_plain(t))  # noqa: E731
     base = "/research" if lang == "ja" else "/en/research"
     out = [f'<section class="md" id="s{sec["num"] or ""}"><div class="container rp-body">']
     if sec["num"]:
@@ -983,7 +995,7 @@ def render_index(rows, has_en=False):
     head, mk = entry_split("ja")
     li = "".join(
         f'<li><a class="t" href="/research/{r["key"]}">{esc(r["title_h"])}</a>'
-        f'<div class="d">発行 {jp_date(r["issued"])}・{esc(data_label_ja(r["key"]))}・PDF あり</div><p>{esc(r["lead"])}</p></li>' for r in rows)
+        f'<div class="d">発行 {jp_date(r["issued"])}・{esc(data_label_ja(r["key"]))}・PDF あり</div><p>{esc(koma_plain(r["lead"]))}</p></li>' for r in rows)
     body = f"""{bmd.nav_crumbs([("ホーム", "/"), ("市場リサーチ", path)])}
 {head}
 </div></section>

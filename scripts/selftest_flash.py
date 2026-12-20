@@ -826,6 +826,14 @@ def movers_tests(d):
         assert ("東京の二次調整力①：" if J else "Tokyo, secondary reserve 1:") in vt and ("0.87円 → 2.12円（上がりました）" if J else "0.87 → 2.12 yen (up)") in vt
         assert ("同じ日に、一次調整力・複合商品も上がりました。" if J else "Primary reserve and composite product also went up the same day.") in vt
         assert ("出来事はまだ分かっていません" if J else "Cause not yet identified") in vt and vt.count("出来事はまだ分かっていません" if J else "Cause not yet identified") == 2, "分からない行は札だけ（＋読み方の中で1回）"
+        y4 = copy.deepcopy(y)                                              # 訳の文に「◯日ぶん」が出る日は、意味の1文を、その文より前に（出ない日は書かない）
+        y4["eprx"]["movers"]["moves"][1]["reasons"] = [{"kind": "x", "cert": "probably", "ja": "24日ぶんは、ごく安い申し込みが買われました。", "en": "For Nov 24, very cheap offers were bought."}]
+        vt4 = htmllib.unescape(visible_text(sec(b.render(y4, lang, "2026-11-24", "2026-11", allf)[0], "today")))
+        if J:
+            assert re.search(r"「\d+日ぶん」は、\d+日に使う待機を、前の日の\d+日に売り買いした分です。", vt4) and vt4.index("日に使う待機を、前の日の") < vt4.index("日ぶんは"), "◯日ぶんの意味を、初めて出る所の前に1文"
+            assert "日に使う待機を、前の日の" not in vt, "◯日ぶんが出ない日は書かない"
+        else:
+            assert "means the standby used on" in vt4 and vt4.index("means the standby used on") < vt4.index("For Nov 24,") and "means the standby used on" not in vt
         y2 = copy.deepcopy(y)                                              # 毎日の回が「分かった所まで」を書いた行（kind = partial）: 札はそのまま・確かさの札は付けずに文を出す
         y2["eprx"]["movers"]["moves"][1]["reasons"] = [{"kind": "partial", "cert": "unknown", "ja": "分かった所までの文です。", "en": "Known so far."}]
         td2 = sec(b.render(y2, lang, "2026-11-24", "2026-11", allf)[0], "today")
@@ -951,6 +959,17 @@ def simple_tests(d):
         assert "dealroom.scix.co.jp" not in o, "見通しの段（管区ごと）に宣伝を入れない（2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）"
         assert html.count("1kW の設備を30分待機させた時に受け取る額" if J else "1 kW of equipment earns for 30 minutes on standby") == 1 and o.count("円（1kW・30分あたり）" if J else "yen per kW, per 30 minutes") <= 4, "単位の説明は1回"
         assert html.count('<section id="words">') == 1 and html.index('<section id="words">') < html.index('id="today"'), "このページの言葉は、ページの頭のすぐ下に1回（2026-12-01）"
+        # 2026-12-20 素人の目: 種類の早見7つ（速さは「くわしく」の札と同じ字）・値段の単位・確かさの印の意味・kW と kWh
+        kinds = re.findall(r'(?s)<ul class="fl-ez-kinds".*?</ul>', html)
+        n_btn = len(re.findall(r'<button type="button" data-code="', re.search(r'(?s)<div class="fl-ez-row fl-ez-code".*?</div>', html).group(0)))
+        assert len(kinds) == 1 and kinds[0].count("<li>") == n_btn >= 5, "種類のボタンと同じ数の早見が1つ"
+        for c_ in ("1-0", "2-1", "2-2", "3-1", "3-2"):
+            if '<button type="button" data-code="%s"' % c_ in html:
+                assert b.esc(b.PROD_HINT[c_][0 if J else 1]) in kinds[0], "速さの説明は、くわしくの札と同じ字: %s" % c_
+        assert html.count('id="ez-unit"') == 1 and ("<small>円/kW・30分</small>" if J else "<small> yen/kW·30 min</small>") in html, "先頭の値段のカードに単位"
+        assert htmllib.unescape(html).count("その理由がどれだけ確かかを示します" if J else "show how sure each explanation is") == 1, "確かさの印の意味は「きょうの要点」の頭に1回"
+        assert ("kWh とは別です" if J else "different from kWh") in htmllib.unescape(html.split('<section id="words">')[1].split("</section>")[0]), "kW と kWh の違いは、このページの言葉に"
+        assert "コマ" not in re.sub(r"(?s)<script.*?</script>", "", html).replace("「コマ」です", "") and "コマ" not in b.WORDS_NOTE_JA, "文の中に「コマ」を使わない（正式名の対応表の1回だけ）"
         # きょうの要点: 全国の文と9管区の文（選んだ管区に替わる）・これから7日
         assert td.count('<span class="fl-nat">') == 1 and len(re.findall(r'<span class="fl-ao" data-area="([a-z]+)" hidden>', td)) == 9
         assert htmllib.unescape(td.split('<span class="fl-nat">')[1].split("</span>")[0]) == b.lead_text(x, L, lang, b.NAT)[0]

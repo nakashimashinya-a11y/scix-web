@@ -14,6 +14,7 @@
 
 | 変更日 | ページ | 変更 | PR | 変更前の基準（GSC 3か月） | 確認日 | 結果 |
 |---|---|---|---|---|---|---|
+| 2026-12-20 | /research/flash・/en/research/flash（毎朝の頁）・/research/2026-12 以降の月号・/research（月号の一覧） | 素人が止まる所に説明を足した（class: body。題・説明・見出し・数字・図は変えていない・台本 scripts/build_flash.py と build_reports.py の文だけ）: 毎朝の頁は、7つの待機の種類に1行ずつの説明（速さは「くわしく」の札と同じ字）・先頭の値段の単位（円/kW・30分）と1行の説明・「きょうの要点」の頭に確かさの印の意味と「◯日ぶん」の意味・「このページの言葉」に kW と kWh の違い。月号と一覧は、文の中の「コマ」を「30分」（上位の割合は「30分の区切り」）に替えた（正式名の対応表の1回は残す。前に出した号の頁は変えない）。日英。毎朝・毎月の自動の更新で頁に出る | — | 基準値なし（わかりやすさの直し） | — | |
 | 2026-12-20 | /column-bidding-ceiling-monitoring | 読み終えた後ろ（第8節の後・連載の案内の前）に、同じ題材の YouTube 動画（ΔkW価格の天井の話・2026-12-17 公開）を1つ埋め込んだ（youtube-nocookie・遅延読み込み・16:9）。動画の構造化データ（VideoObject）を足し、dateModified を直した（class: body・structured-data。題・説明・見出しは変えていない） | — | 基準値なし（動画の足し） | 2027-01-03 | |
 | 2026-12-20 | /en/column-buyer-structures | 題・説明に acquisition の語を入れた: 題 "Four Ways to Buy a Battery Storage Plant in Japan" → "Acquiring a Battery Storage Plant in Japan: Four Ways"、説明（meta・og・twitter・JSON-LD）の buy → acquire、og・twitter の題 "Buy" → "Acquire"（class: title・description） | — | 基準値なし（英語頁の語の直し） | 2027-01-03 | |
 | 2026-12-20 | /zh-column-om | 外部委託許可の対象「出力5,000kW以下」を「出力未满5,000kW」に直した（本文3か所。電気事業法施行規則第52条第2項の「5,000kW未満」と日本語版にそろえた。class: body・事実の直し。題・説明は変えていない） | — | 基準値なし（事実の直し） | — | |
