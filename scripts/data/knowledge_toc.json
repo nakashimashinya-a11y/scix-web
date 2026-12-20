@@ -1952,15 +1952,6 @@
           }
         },
         {
-          "slug": "tax-application",
-          "of": "tax",
-          "t": {
-            "ja": "補助金の申し込みで、先にそろえる物",
-            "en": "Applying for a subsidy: what to have ready first",
-            "zh": "申请补贴前要先备齐的东西"
-          }
-        },
-        {
           "slug": "investment-tax",
           "main": true,
           "num": "45",
@@ -1980,21 +1971,30 @@
           }
         },
         {
-          "slug": "investment-tax-practice",
-          "of": "investment-tax",
-          "t": {
-            "ja": "即時償却の実務（耐用年数17年・見積もり・契約・検収）",
-            "en": "The write-off in practice: useful life, estimate, contract, acceptance",
-            "zh": "即时折旧的实务（耐用年数17年、报价、合同、验收）"
-          }
-        },
-        {
           "slug": "investment-tax-schedule",
           "of": "investment-tax",
           "t": {
             "ja": "手続きの6つの段（決議から申告まで）",
             "en": "Six steps from decision to tax return",
             "zh": "从决议到申报的6个阶段"
+          }
+        },
+        {
+          "slug": "investment-tax-practice",
+          "of": "investment-tax",
+          "t": {
+            "ja": "見積もりの分け方と耐用年数17年",
+            "en": "Splitting the estimate, and the 17-year useful life",
+            "zh": "报价的拆分与17年耐用年数"
+          }
+        },
+        {
+          "slug": "tax-contract",
+          "of": "investment-tax",
+          "t": {
+            "ja": "契約・検収・申告と、売る時・入れ替える時",
+            "en": "Contracts, acceptance, filing, and selling or replacing",
+            "zh": "合同、验收、申报，以及出售与更换时"
           }
         },
         {
@@ -2005,6 +2005,15 @@
             "ja": "補助金の今の回（補助率と上限）",
             "en": "Subsidies: current rounds, rates and caps",
             "zh": "补贴的本期：补贴率与上限"
+          }
+        },
+        {
+          "slug": "tax-application",
+          "of": "subsidies",
+          "t": {
+            "ja": "補助金の申し込みで、先にそろえる物",
+            "en": "Applying for a subsidy: what to have ready first",
+            "zh": "申请补贴前要先备齐的东西"
           }
         },
         {
