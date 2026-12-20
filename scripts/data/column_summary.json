@@ -104,16 +104,6 @@
   "同じ2MW/8MWhでも、機器の産地と補助金の有無で、総額は大きく変わります。",
   "このコストに土地代と工事費負担金は入っていません。見積を比べるときは、kWh建てにそろえ、電池・PCS・その他・工事の4つに割ってもらいます。"
  ],
- "column-contract-flow.html": [
-  "系統用蓄電池は、充電側が「接続供給契約」、放電側が「発電量調整供給契約（発調契約）」で、二本を並べて結びます。",
-  "契約の流れを変えたのは、2024年4月に10社の託送供給等約款（§8(2)ホ。中部PGのみ§8(3)ホ）へ入った代理権の規定です。これで、発電者・発電契約者・取引会員を別々にできるようになりました。",
-  "系統用蓄電池では、契約申込みの受領が2026年4月1日以降なら、保証金は概算工事費負担金の10%（従前5%）です。分割払いの初回は、総額の50%以上です。"
- ],
- "column-contracts.html": [
-  "系統用蓄電所は、託送・発調・小売・BG・市場参加の5層の契約で動きます。組み立て方ひとつで、20年累計に2億円規模の差が出ます。",
-  "たとえば揚水特措（蓄電池特措）を使うと、託送契約電力を最大出力ベースの1,999kWから100kW近辺まで絞れます。託送料金は、年1,000万円規模で変わります。",
-  "放電時の発電側課金は、蓄電池ではkW部分（基本料金）だけが課され、kWh部分は免除されます。開発権の譲渡前には、契約の状態を11項目で確かめます。"
- ],
  "column-cubicle-transformer-cubicle.html": [
   "キュービクルは、電力会社から電気を受け取り、事故の時にすぐ切り離す箱です。切り離せないと、近所まで停電させる「波及事故」になります。",
   "中身は、遮断器・継電器・計器用変成器・避雷器などの部品の集まりです。蓄電所では、逆向きの電気と、止まったはずの線へ電気を送り続ける「単独運転」を見張る保護が加わります。",
@@ -148,11 +138,6 @@
   "蓄電池・PCS・EMS の外側に、系統とつなぐ「もう半分」があります。区切りの開閉器、受電盤（キュービクル）、変圧器、低圧盤です。",
   "電力会社の線とつなぐ条件も、安全も、工期も、この半分で決まります。待機中の損失、点検で止める時間、入れ替えの手間もここで決まり、20年の収益が動きます。",
   "7本で、役目・しくみ・置き方・法律・手配・これからを書きます。どの本も、施工会社にそのまま聞ける問いで終わります。"
- ],
- "column-development.html": [
-  "蓄電所の開発は、適地スクリーニング・用地確保と行政確認・系統接続検討と契約・設計調達（EPC）・建設と系統連系の5フェーズで進みます。",
-  "フェーズ2と3は、並行することが多くあります。全工程は最短2年・通常3〜5年です。太陽光と違い、双方向の空き容量と騒音対策が要ります。",
-  "接続検討回答済み・土地確保済みの案件を取得すれば、フェーズ4（設計・調達）から始め、開発期間を1〜3年短くできます。"
  ],
  "column-equipment.html": [
   "接続検討回答書に書かれた蓄電池やPCSは検討の前提条件で、指定ではありません。権利を取得した後、別のメーカーの蓄電池やPCSを採用することは制度上可能です。",
@@ -344,16 +329,6 @@
   "For the same 2 MW / 8 MWh plant, the total changes a great deal depending on where the equipment comes from and whether a subsidy is used.",
   "The figure excludes land and the grid connection contribution charge, so restate every quotation per kWh and split it into four categories before comparing prices."
  ],
- "en/column-contract-flow.html": [
-  "A grid-scale battery runs two contracts side by side: a Wheeling Service Contract for charging and a Generation Output Adjustment Supply Contract for discharging.",
-  "The April 2024 provision §8(2)(ho) in the 10 TSOs' wheeling tariffs (§8(3)(ho) at Chubu Electric Power Grid alone) allowed the Generator, the Generation Contract Holder and the Trading Member to be separate parties.",
-  "For grid-scale battery contract applications received on or after April 1, 2026, the security deposit is 10% of the indicative construction cost contribution (previously 5%), and when paid in installments the first installment must be at least 50%."
- ],
- "en/column-contracts.html": [
-  "A grid-scale battery storage plant runs on five contract layers — wheeling, generation supply adjustment (GSA), retail, BG and market participation — and how they are assembled can make a gap of roughly ¥200M over 20 years.",
-  "For example, applying the pumped-storage special measure (the \"battery special measure\") can compress wheeling contract demand from 1,999 kW to the ~100 kW range, worth roughly ¥10M a year in wheeling charges.",
-  "On discharge, a battery pays the kW part of the generation-side charge, but the kWh part is exempt. Before a development-right transfer, the contract state is checked against an 11-item list."
- ],
  "en/column-cubicle-transformer-cubicle.html": [
   "The cubicle is the box that receives electricity from the grid company (the general transmission and distribution utility) and disconnects at once when a fault occurs. If it cannot disconnect, the result is a “ripple-out outage”: an outage that spreads to neighbors.",
   "Inside is a collection of parts: circuit breakers, protective relays, instrument transformers, surge arresters and more. In a battery storage plant, protection is added to watch for electricity flowing the reverse way, and for “islanding”, in which the plant keeps sending electricity into a line that should have stopped.",
@@ -388,11 +363,6 @@
   "Outside the batteries, the PCS and the EMS, there is an “other half” that connects to the grid: the demarcation switch, the receiving switchgear (the cubicle, or packaged high-voltage receiving equipment), the transformer and the low-voltage switchboard.",
   "The conditions for connecting to the grid company's lines, safety and the construction schedule are all decided in this half. Standby losses, the time the plant is stopped for inspections and the work of replacing equipment are decided here too, and they move 20 years of earnings.",
   "Across seven parts, we cover roles, how things work, placement, laws, procurement and what comes next. Every part ends with questions you can put to your contractor as they are."
- ],
- "en/column-development.html": [
-  "Battery storage development runs in five phases: site screening; land, residents and permits; grid connection study and contract; design and procurement (EPC); construction and interconnection.",
-  "Phases 2 and 3 are often run in parallel, and the whole process takes at least 2 years, typically 3-5; unlike solar, batteries need bidirectional grid capacity and noise measures.",
-  "Acquiring a project with a connection study response and secured land lets you start from Phase 4 and shortens development by 1-3 years."
  ],
  "en/column-equipment.html": [
   "The battery and PCS named in a connection study response are preconditions of the study, not a specification: in most cases you can adopt another manufacturer's equipment after acquiring the rights.",
@@ -564,16 +534,6 @@
   "同样是2MW/8MWh，设备产地与有无补贴会让总额出现很大差异。",
   "这一单价不含土地费与并网工程费分摊。比较报价前，先统一为kWh基准，再按电池·PCS·其他·工程四类拆开。"
  ],
- "zh-column-contract-flow.html": [
-  "电网级储能需两份合同并行：充电侧为输电服务合同（接続供給契約），放电侧为发电量调整供给合同。",
-  "改写签约流程的是2024年4月嵌入10家TSO输电约款的第8条第2项第ホ目（仅中部电力Power Grid为第8条第3项第ホ目），发电者、发电合同方、交易会员可分属不同主体。",
-  "对电网级储能，2026年4月1日起受理的签约申请，保证金为并网工程费分摊概算的10%（此前5%），分期付款首期须达50%以上。"
- ],
- "zh-column-contracts.html": [
-  "电网级储能电站靠输电、发调、零售、BG、市场参与5层合同运转，5层的组建方式不同，20年累计可差出2亿日元级别。",
-  "例如适用抽蓄特措（储能特措）后，输电合同功率可由最大出力基准的1,999kW收窄至100kW附近，输电费一年相差逾1,000万日元。",
-  "放电时的发电侧计费，储能只缴kW部分（基本费），kWh部分免除。开发权转让前，以11项清单确认合同状态。"
- ],
  "zh-column-cubicle-transformer-cubicle.html": [
   "受电柜是从电网公司接收电力、并在事故时立即切离的箱子。切离不了，就会变成让附近也停电的“波及事故”。",
   "里面是断路器・继电器・仪用互感器・避雷器等部件的集合。在储能电站，还要加上保护功能，监视反向流动的电，以及向本应停电的线路继续送电的“单独运行”。",
@@ -608,11 +568,6 @@
   "在蓄电池・PCS・EMS 的外侧，还有与电网相连的“另一半”。那就是分界开关、受电柜（箱式高压受电设备，日本称 Cubicle）、变压器、低压配电盘。",
   "与电网公司线路连接的条件、安全、工期，都由这一半决定。待机时的损耗、检查时停机的时间、更换的工作量，也由这里决定，并左右20年的收益。",
   "本系列用7篇，依次写作用・构造・安放方式・法律・采购・未来。每一篇都以可以直接拿去问施工单位的问题收尾。"
- ],
- "zh-column-development.html": [
-  "储能电站的开发分为选址初筛、用地与行政确认、并网接入系统研究与签约、设计采购（EPC选定）、施工与并网五个阶段。",
-  "阶段2与阶段3多并行推进，全流程最短2年、通常约需3〜5年；与光伏不同，储能需要双向的电网余量与噪声对策。",
-  "取得已完成接入系统研究答复、已确保用地的项目，可从阶段4启动，将开发周期缩短1〜3年。"
  ],
  "zh-column-equipment.html": [
   "接入系统研究答复书所载的储能电池和PCS是研究时的前提条件，而非指定；多数情形下，取得权利后可以改用其他厂商的设备。",

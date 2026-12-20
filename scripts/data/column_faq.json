@@ -161,48 +161,6 @@
    "q": "系統用蓄電池の建設費に含まれていない費用は何ですか？"
   }
  ],
- "column-contract-flow.html": [
-  {
-   "a": "同じ蓄電池が、充電するときは需要家、放電するときは発電者の扱いになるため、契約が二本要ります。充電側が接続供給契約（託送供給で受電地点に電気を届ける契約）、放電側が発電量調整供給契約（発調契約。発電者から逆潮流分を受電し、発電量を調整する契約）です。発電量調整供給契約だけを申し込み、充電側の接続供給契約が漏れたため、本申請の段で1〜2か月の手戻りになった例があります。",
-   "q": "発電量調整供給契約と接続供給契約の違いは？"
-  },
-  {
-   "a": "どちらも属地TSO（その地域の一般送配電事業者）への直接の申込みが標準です。接続供給兼基本契約申込書は、小売電気事業者または小売ライセンスを取った蓄電池事業者が、需要者（蓄電所オーナー）の承諾書を添えて出します。発電量調整供給兼基本契約申込書は発電契約者（オーナーまたはアグリゲーター）が出し、保証金が要ります。",
-   "q": "接続供給兼基本契約申込書と発電量調整供給兼基本契約申込書は、誰が、どこへ出しますか"
-  },
-  {
-   "a": "買主側のDDでは、契約申込みの状態が「未申込」「申込済」「承諾済」のどれかを確かめます。承諾の通知（連系申込書本回答＝供給承諾通知）は、売主から取り揃える13点の9番目です。あわせて、接続検討回答書の発行日と残りの有効期間（1年）、契約申込みの受領日が2026年4月1日の前か後か（保証金10%・分割払い初回50%以上の境目）を確かめます。",
-   "q": "契約申込みが「申込済」で承諾がまだのとき（託送供給の承諾待ち）、何を確かめればよいですか"
-  }
- ],
- "column-contracts.html": [
-  {
-   "a": "託送供給等約款 附則4の「揚水発電設備等が設置された需要場所に接続供給を行なう場合の特別措置」のことです。系統用蓄電池は、2024年4月1日から正式に対象になりました。充電した電気の本体は託送料金の課金対象から外れ、損失相当分と自家消費分だけが残ります。「蓄電池特措」は経産省・電ガ小委の公式略称、「揚水特措」は業界の通称です。",
-   "q": "蓄電池特措（揚水特措）とは"
-  },
-  {
-   "a": "関西電力送配電が、逆潮流を伴う場合に別途提出を求める書類です。揚水特措は事前に申し出る制度で、入口は接続検討申込書 様式1(9)の特記事項欄です。「蓄電池特別措置適用の有無（予定）：有り」と書くのが、全TSO共通の出発点になります。",
-   "q": "揚水発電設備および蓄電池の特別措置に関する確認書とは。どこで申し出ますか"
-  },
-  {
-   "a": "TSOと結ぶ余力活用契約の運用の分け方です。OCCTO第105回調整力委員会資料2（2025年1月28日）が、ストレージ式運用と非ストレージ式運用の二つに分けて示しました。この記事の整理では、ストレージ式運用の対象は、①LDA落札の蓄電池、②容量市場メインオークション落札の蓄電池（安定電源）、③それ以外の蓄電池の3つです。いずれも10MW以上・専用線オンラインで、③は個別協議で対象にできます。",
-   "q": "蓄電池のストレージ式運用とは"
-  }
- ],
- "column-development.html": [
-  {
-   "a": "グリーンフィールドの場合、適地スクリーニング1〜3ヶ月、用地確保・住民説明・行政確認3〜12ヶ月、系統接続検討・契約6〜18ヶ月、設計・調達（EPC選定）3〜6ヶ月、建設工事・系統連系12〜48ヶ月が目安です。フェーズ2と3は並行して進めることが多く、全工程で最短2年、通常3〜5年程度かかります。建設工事・系統連系の期間は、系統側の工事の規模で変わります。",
-   "q": "蓄電所の開発・建設には何年かかりますか？"
-  },
-  {
-   "a": "蓄電池は放電（逆潮流）と充電（順潮流）の両方で系統に影響するため、双方向の空き容量が要ります。PCSの運転音は45〜60dB、冷却システムは50〜65dBに達します。住居系用途地域の夜間基準は45dB以下なので、近隣住民への説明と同意が事実上必須です。収益は市場価格次第（LDAに落札すると一部が固定化）で、発電側課金はkW課金のみです。",
-   "q": "系統用蓄電池の開発は、太陽光発電と何が違いますか？"
-  },
-  {
-   "a": "EPC（設計・調達・建設）の選定はフェーズ4で、系統側の工事と並行して蓄電池・PCS・特高変圧器を選びます。期間は3〜6ヶ月が目安です。接続検討は、容量（kW）・接続地点・系統影響を評価するものです。そのため、回答後に蓄電池メーカーを変えることは、実務上できます。ただし、申込時の仕様から大幅に変える場合は再検討が必要になることがあり、追加の時間と費用がかかる場合があります。",
-   "q": "系統用蓄電池のEPCはいつ選び、蓄電池メーカーは後から変えられますか？"
-  }
- ],
  "column-equipment.html": [
   {
    "a": "接続検討の回答を受けた後に、蓄電池やPCS、付帯設備を変えるときの手続きです。あらためて接続検討が必要かどうかを、連系先の一般送配電事業者に確かめます。OCCTO（電力広域的運営推進機関）が定めた正式な手続きです。高圧用と特別高圧用の依頼書の様式（接続検討要否確認依頼書）が、公開されています。検討料はかからず、回答は原則1か月で、「再検討不要」か「再検討が必要」のどちらかで返ります。",
@@ -445,48 +403,6 @@
    "q": "What is not included in the 68,000 yen/kWh construction cost?"
   }
  ],
- "en/column-contract-flow.html": [
-  {
-   "a": "The same battery is treated as a consumer when charging and as a generator when discharging, so it needs both. The Wheeling Service Contract (接続供給契約) covers the charging side; the Generation Output Adjustment Supply Contract (発電量調整供給契約) covers the discharging side. For grid-scale batteries, applications for both go directly to the TSO as standard.",
-   "q": "What is the difference between the Wheeling Service Contract and the Generation Output Adjustment Supply Contract?"
-  },
-  {
-   "a": "A Retail Electricity Provider, or a battery operator holding a retail license, files it with the area TSO, attaching the consent document of the consumer (the BESS owner). The application cannot proceed until the retailer is confirmed — an express requirement in all 10 TSOs' tariffs.",
-   "q": "Who files the Joint Wheeling Service / Basic Contract Application?"
-  },
-  {
-   "a": "One year, under OCCTO's Transmission and Distribution Business Guidelines, Art. 89(1)(vi). If the contract application (including the security deposit) is not received within that year, a re-study is needed. That brings a JPY 200,000-plus-tax study fee (some exemptions apply) and, in principle, a 3-month study period.",
-   "q": "How long is a Grid Connection Study Response valid?"
-  }
- ],
- "en/column-contracts.html": [
-  {
-   "a": "It is Annex 4 of the Wheeling Supply Tariff, \"Special Measures for Connection Supply to Demand Locations Where Pumped-Storage Generation Equipment Is Installed.\" Grid-scale batteries were formally brought into its scope on April 1, 2024. The body of the charged electricity drops out of the wheeling charge base; only the loss-equivalent portion and in-house consumption remain chargeable. \"Battery special measure\" is the official abbreviation (METI / Electricity-Gas Subcommittee); \"pumped-storage measure\" is the industry shorthand.",
-   "q": "What is the battery special measure (pumped-storage measure) in Japan's wheeling tariff?"
-  },
-  {
-   "a": "Yes, but only the kW component. The generation-side charge was introduced on April 1, 2024, and the kWh component is exempt for storage and pumped-storage, because the charged electricity was already charged when it was first generated. The kW component (basic charge) is levied as usual. Batteries co-located with already-approved FIT/FIP sources are treated separately.",
-   "q": "Do grid-scale batteries in Japan pay the generation-side charge?"
-  },
-  {
-   "a": "Either the owner runs its own BG, or it places the battery under an aggregator (a specified wholesale supply operator). A standalone BG keeps all imbalance risk and all revenue in-house, and in practice presupposes a 24-hour supply-balancing operating room. Under an aggregator, the owner can stay the contract holder on the GSA and connection supply contract while the aggregator handles market participation and BG operation; the EPRX Guide notes that the contract holder and the trading member need not be the same.",
-   "q": "Who handles the daily market operations and bidding for a battery storage project?"
-  }
- ],
- "en/column-development.html": [
-  {
-   "a": "For a greenfield site, the guide is 1-3 months for site screening, 3-12 months for land, residents and permits, 6-18 months for the grid connection study and contract, 3-6 months for design and procurement (EPC selection), and 12-48 months for construction and grid interconnection. Phases 2 and 3 are often run in parallel, and the whole process takes at least 2 years, typically 3-5 years. The construction and interconnection period depends on the scale of grid-side works.",
-   "q": "How long does it take to develop and build a grid-scale battery storage plant in Japan?"
-  },
-  {
-   "a": "A battery affects the grid in both directions — reverse flow when discharging and forward flow when charging — so it needs available capacity on both sides. PCS noise reaches 45-60dB and cooling systems 50-65dB, while residential zoning districts have a nighttime standard of 45dB or below, so explaining to and obtaining consent from neighbors is virtually mandatory. Revenue depends on market prices (partly fixed if the LDA is won), and only kW-based generator-side charges apply.",
-   "q": "How does battery storage development differ from solar?"
-  },
-  {
-   "a": "EPC selection is Phase 4, which takes about 3-6 months: in parallel with grid-side construction, the battery, PCS and extra-high-voltage transformer are selected and the EPC contract is signed. Because the connection study evaluates capacity (kW), connection point and grid impact, changing the battery manufacturer after the response is practically possible. A significant change from the original specifications may require re-review, with added time and cost.",
-   "q": "When is the EPC chosen, and can the battery maker be changed later?"
-  }
- ],
  "en/column-equipment.html": [
   {
    "a": "It is the procedure for checking with the general transmission and distribution company at the connection point whether a new connection study is needed when you change all or part of the equipment — the battery, the PCS or ancillary equipment — after receiving a connection study response. It is an official procedure set by OCCTO, with request forms published for high-voltage and extra-high-voltage applications. There is no study fee, the response normally takes about one month, and it comes back as either \"no re-study required\" or \"re-study is required.\"",
@@ -719,44 +635,6 @@
   {
    "a": "6.8万日元/kWh是设备与安装工程的数字。向一般输配电企业支付的并网工程费分摊另计，逐个项目通过接入研究答复书确定，不存在标准单价；土地取得与场平也不包含在内。运维（O&M）费同样尚不存在公开确立的标准单价。",
    "q": "6.8万日元/kWh的建设成本里不包含哪些费用？"
-  }
- ],
- "zh-column-contract-flow.html": [
-  {
-   "a": "同一台储能设备会随时段在两个法律身份之间切换：充电时为消费者，放电时为发电者，因此需要两份合同并行——充电侧为输电服务合同（接続供給契約），放电侧为发电量调整供给合同（発電量調整供給契約）。对电网级储能而言，发电侧的两项报送都以直接向TSO为标准，不经由零售商。",
-   "q": "发电量调整供给合同与输电服务合同有何区别？"
-  },
-  {
-   "a": "一年（OCCTO《输配电业务指针》第89条第1项第6号）。若一年内未受理签约申请（含保证金缴纳），便须重新研讨，产生20万日元另加税的研讨费（部分有豁免），研讨期原则上3个月。",
-   "q": "接入系统研究答复书的有效期多长？"
-  }
- ],
- "zh-column-contracts.html": [
-  {
-   "a": "指输电供给等条款附则4的\"对设有抽蓄发电设备等的需求场所进行输配电服务时的特别措施\"，电网级储能自2024年4月1日起被正式纳入对象。所充电力的本体不计入输电费的计费对象，只有损失相当分与自用消费分计费。\"储能特措\"是经产省、电燃小委的官方简称，\"抽蓄特措\"是业界通称。",
-   "q": "日本的储能特措（抽蓄特措）是什么"
-  },
-  {
-   "a": "要缴，但只缴kW部分。发电侧计费于2024年4月1日导入；储能与抽水蓄能的kWh部分被免除，因为充入的电力在发电时点已课过kWh计费。kW部分（基本费）照常计入。与既认定FIT/FIP电源并设的储能，另有整理。",
-   "q": "电网级储能要缴发电侧计费吗"
-  },
-  {
-   "a": "有两个选项：业主自行单独BG化，或纳入聚合商（特定批发供给企业）麾下。单独BG化由业主自己承担全部计划值同时同量责任与不平衡风险，收益也全部归自己，实务上以24小时供需管理体制为前提。纳入聚合商时，业主可保持发调合同、输配电服务合同的名义人，把市场参与与BG运营委托给聚合商；EPRX指南注明，合同签订者与交易会员无需为同一。",
-   "q": "储能电站的日常市场运营与投标由谁负责"
-  }
- ],
- "zh-column-development.html": [
-  {
-   "a": "以绿地新建为例，选址初筛1〜3个月，用地确保、居民说明、行政确认3〜12个月，并网接入系统研究与签约6〜18个月，设计、采购（EPC选定）3〜6个月，施工与并网12〜48个月。阶段2与阶段3多并行推进，全流程最短2年，通常约需3〜5年。施工与并网的周期，取决于电网侧工程的规模。",
-   "q": "日本的储能电站从开发到并网需要多久？"
-  },
-  {
-   "a": "储能在放电（逆潮流）与充电（顺潮流）两个方向都会影响电网，因此需要双向均有余量。PCS的运行噪声为45〜60dB，冷却系统可达50〜65dB，而居住类用途地域以夜间45dB以下为标准，向周边居民说明并取得同意事实上不可或缺。收益取决于市场价格（中标LDA可部分固定化），发电侧计费仅为kW计费。",
-   "q": "储能电站的开发与光伏有何不同？"
-  },
-  {
-   "a": "EPC（设计、采购、施工）的选定在阶段4，约需3〜6个月，与电网侧工程并行推进储能电池、PCS、特别高压变压器的选定与EPC合同的缔结。由于接入系统研究评估的是容量（kW）、接入地点与电网影响，取得答复后变更电池厂商在实务上可行；但若较申请时的规格大幅变更，可能需要重新研究，并产生额外的时间与成本。",
-   "q": "储能电站的EPC何时选定？取得答复后能否变更电池厂商？"
   }
  ],
  "zh-column-equipment.html": [
