@@ -1,9 +1,4 @@
 {
- "column-aggregator-fee.html": [
-  "系統用蓄電池の運用委託で払うアグリゲーター手数料はほぼ非公開で、率を公開しているのはRE100電力の1社だけです。",
-  "同じ5%でも、総売上にかけるグロスか、充電コストなどを引いた市場利益にかけるネットかで、手数料の実額は倍近く変わります。",
-  "率の差より効くのは、運用の腕です。英国では、同じ市場の蓄電池どうしで年30%以上の収益差が出ています。契約の前に、運用実績の開示を求めてください。"
- ],
  "column-balancing-saturation-floor.html": [
   "上限が下がる前に、応札が増えた管区では、応札が価格を決め始めました。九州は上限15円のまま、8月に4.9円になりました。",
   "床は火力の3円ではなく、「蓄電池が他で稼げる額」です。夕方は6〜8円、1日に均すと1円台で、一本の線ではなく1日の形をしています。",
@@ -209,11 +204,6 @@
   "土地の売買契約と権利の譲渡契約は分けて結び、権利側は送配電事業者への名義変更申請が要り、審査は概ね3〜6ヶ月です。",
   "回答の有効期限から逆算して日程を組み、名義変更後も接続条件が維持されることを停止条件にするのが安全です。"
  ],
- "en/column-aggregator-fee.html": [
-  "Aggregator fees for grid-scale batteries in Japan are almost never disclosed; RE100 Power is the only company that publishes its fee rate.",
-  "The same 5% can nearly double in yen depending on whether it is charged on gross revenue or on net market profit after charging costs and penalties.",
-  "Operational skill matters more than the rate: UK batteries in the same market differed by 30% or more in revenue, so ask for a 12-month track record."
- ],
  "en/column-balancing-saturation-floor.html": [
   "Before the cap came down, bids began to set the price in the areas where bidding grew, and Kyushu came in at ¥4.9 in August with the cap still at ¥15.",
   "The floor is not thermal's ¥3 but what the battery could earn elsewhere: ¥6–8 in the evening and in the ¥1 range averaged over a day, so it is the shape of a day rather than one line.",
@@ -398,11 +388,6 @@
   "\"Development rights\" has no legal definition; in practice it bundles the connection study response, the land rights and the permit deliverables, and the land and the response only hold value as a set.",
   "The land sale and the rights transfer are contracted separately, and the rights side needs an application to the transmission company to transfer applicant status, which typically takes 3-6 months.",
   "Plan the schedule backward from the response's expiration date, and make it a condition precedent that connection conditions are maintained after the name change."
- ],
- "zh-column-aggregator-fee.html": [
-  "日本电网级储能的聚合商费用几乎不公开，公开费率的只有RE100电力1家。",
-  "同样的\"5%\"，按扣除前的总营收（毛额）还是按扣除充电成本等之后的市场利润（净额）计算，费用实额会相差近一倍。",
-  "比费率更要紧的是运营力：英国同一市场的储能之间年收益差逾30%，签约前应要求披露过去12个月的运行记录。"
  ],
  "zh-column-balancing-saturation-floor.html": [
   "在上限下调之前，投标增加的分区就已由投标决定价格，九州在上限仍为15日元的情况下8月为4.9日元。",
