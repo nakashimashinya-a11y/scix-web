@@ -13,7 +13,7 @@ show_modified: yes
 ## @tldr
 
 - A grid battery in Japan earns by stacking three markets: the balancing market, JEPX (wholesale price spreads) and the capacity market. On ScienceX's calculation from published data for November 2026, one 2 MW / 8 MWh unit offered to all markets plus the capacity market earned ¥5.88 million (Tokyo) to ¥16.41 million (Hokkaido) in a month, before charges, depending on the area. That is far below November 2025.
-- Read construction cost per kWh. The METI study group's FY2024 average for subsidised projects is 68,000 yen/kWh, and it includes neither land nor the grid connection contribution charge.
+- Read construction cost per kWh. The government's FY2025 average for subsidised projects is 67,000 yen/kWh (72,000 yen for plants under 10 MWh, the class closest to 2 MW / 8 MWh), and it includes neither land nor the grid connection contribution charge.
 - The price cap on standby in the balancing market was cut twice in 2026. Whatever the scale or strategy, the one common success factor is securing a site with low grid connection costs.
 
 ## Revenue comes from stacking three markets
@@ -48,14 +48,13 @@ more: A column comparing the areas over the 3 months after the ¥10 cap, and the
 ## What it costs to build — read it per kWh
 
 - Compare construction cost per kWh, not per MW. The largest cost item, the battery cells, is priced by energy capacity (kWh), not by output (kW). Two projects can both be 2 MW, yet an 8 MWh unit contains twice as much battery as a 4 MWh one.
-- METI's Study Group on Expanding the Adoption of Stationary Storage Battery Systems (5th meeting, Document 3, 30 January 2025) puts the FY2024 average for subsidised projects at 68,000 yen/kWh, excluding tax and similar charges: battery 41,000, PCS 6,000, other 7,000 and construction works 14,000 yen/kWh. The battery alone is roughly 60% of the total.
-- The same study group's 3rd meeting (Document 3, 29 August 2024) states that cost levels of 20,000-40,000 yen/kWh are also observed on non-subsidised projects adopting overseas-made storage systems. The 5th-meeting document puts the system price above 50 MWh at 49,000 yen/kWh.
-- The 68,000 yen/kWh figure includes neither land nor the grid connection contribution charge. That charge is fixed project by project in the connection study response; there is no standard unit price.
-- In a sensitivity analysis submitted to the METI study group by Mitsubishi Research Institute, the conditions identified for profitability where revenue is not fixed by contract were a construction cost of 50,000 yen/kWh or below, or an upside in wholesale power price spreads.
+- In a survey report compiled by Mitsubishi Research Institute for the Agency for Natural Resources and Energy (March 2026), the FY2025 average for 37 subsidised projects is 67,000 yen/kWh, excluding tax and similar charges (per-project average): battery 48,000, PCS 4,000, other 5,000 and construction works 10,000 yen/kWh. The battery alone is roughly 70% of the total.
+- By size, the same report gives 72,000 yen/kWh under 10 MWh (about 580 million yen for 8 MWh), 75,000 yen for 10-50 MWh and 50,000 yen for 50 MWh or more. A government study-group document (29 August 2024) states that cost levels of 20,000-40,000 yen/kWh are also observed on non-subsidised projects adopting overseas-made storage systems.
+- The 67,000 yen/kWh figure includes neither land, nor the grid connection contribution charge, nor substation equipment. That charge is fixed project by project in the connection study response; there is no standard unit price.
 
 When you line up quotations, first restate them all on a kWh basis, then ask each supplier for the four-way split: battery, PCS, other, construction works.
 
-more: Read more: [Construction cost of a grid-scale battery: how much per kWh?](/en/column-construction-cost)
+more: Read more: [What does a grid-scale battery cost to build per kWh?](/en/column-construction-cost)
 
 ## Size changes which markets are open — 2 MW and 30 MW
 
@@ -105,7 +104,7 @@ Building revenue not from one market but by layering three: JEPX arbitrage, the 
 more: Read more: [](/en/column-revenue)
 
 ### What does grid-scale battery storage cost per kWh in Japan?
-The METI study group's FY2024 average for subsidised projects is 68,000 yen/kWh, excluding tax and similar charges. Cost levels of 20,000-40,000 yen/kWh are also observed on non-subsidised projects adopting overseas-made systems. The 68,000 yen/kWh figure includes neither land nor the grid connection contribution charge.
+The government's FY2025 average for subsidised projects is 67,000 yen/kWh, excluding tax and similar charges; for plants under 10 MWh, the class closest to 2 MW / 8 MWh, it is 72,000 yen/kWh (about 580 million yen for 8 MWh). Cost levels of 20,000-40,000 yen/kWh are also observed on non-subsidised projects adopting overseas-made systems. The 67,000 yen/kWh figure includes neither land nor the grid connection contribution charge.
 more: Read more: [](/en/column-construction-cost)
 
 ### How are IRR and DSCR used to compare battery storage projects?

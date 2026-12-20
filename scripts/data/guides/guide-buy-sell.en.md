@@ -40,7 +40,7 @@ more: Read more → [How a Battery Storage Plant Changes Hands](/en/column-tradi
 
 Because the response sets the conditions "at that location, with that capacity", the land and the response only hold value as a set. The value of the rights is the time, cost and risk the buyer saves by holding them — site search, a connection study that may come back unworkable, an unknown cost contribution, and the one to two years or more it takes to get from site selection to a construction application.
 
-more: Read more → [Battery Development Rights Transfer](/en/column-transfer) · [How Development Rights Are Priced](/en/column-pricing)
+more: Read more → [Battery Development Rights Transfer](/en/column-transfer) · [What are development rights (grid rights)?](/en/column-pricing)
 
 ## There are four ways to buy
 
@@ -57,11 +57,11 @@ more: Read more → [Four Ways to Buy a Battery Storage Plant in Japan](/en/colu
 
 We counted the asking prices we saw for high-voltage 2 MW-class plants between January and September 2026, one figure per project (total including land and the grid cost contribution, excluding tax, median; our observation, not a published statistic). Rights: ¥120 million. Completed handover before connection: ¥670 million. Connected or operating: ¥750 million.
 
-The gap between rights and a completed plant is mostly construction cost — the government study group's FY2024 domestic average of ¥68,000/kWh comes to ¥540 million for 8 MWh. The premium only shows clearly once the plant is connected: not one yen of equipment is added, but the plant is on the grid and the wait before it earns is gone.
+The gap between rights and a completed plant is mostly construction cost — the government's FY2025 average for plants under 10 MWh, ¥72,000/kWh, comes to about ¥580 million for 8 MWh. The premium only shows clearly once the plant is connected: not one yen of equipment is added, but the plant is on the grid and the wait before it earns is gone.
 
 Splitting the listings by service area shows little difference. What moves the price is whether the plant is connected, whether the cost contribution is final, and whether the deposit and contract application are done. For development rights, a low cost contribution is the largest price-determining factor.
 
-more: Read more → [What Does It Cost to Buy a Battery Storage Plant in Japan?](/en/column-project-price) · [How Development Rights Are Priced](/en/column-pricing)
+more: Read more → [What does it cost to buy a battery storage plant?](/en/column-project-price) · [What are development rights (grid rights)?](/en/column-pricing)
 
 ## The sequence — from listing to transfer of applicant status
 
@@ -111,7 +111,7 @@ Before putting a project on the market, assemble seven documents: the original c
 
 Depending on the project, we buy it ourselves or introduce it to a buyer. There are no fees until a deal closes.
 
-more: Read more → [You Have a Connection Study Response — 3 Options](/en/column-options) · [What Does It Cost to Buy a Battery Storage Plant in Japan? (the seller's side)](/en/column-project-price)
+more: Read more → [You Have a Connection Study Response — 3 Options](/en/column-options) · [What does it cost to buy a battery storage plant? (the seller's side)](/en/column-project-price)
 
 ## @next
 
