@@ -59,11 +59,6 @@
   "送配電会社が買う量は、値段ではなく、決まりと出来事で動きます。例えば、送配電会社が市場とは別に契約している発電所（揚水発電所）が止まると、そのぶん、市場で買う量が増えます。必要量の見直し、天気、電気の余裕でも動きます。売り手の申し込みは、その地域の発電所が、待機に回れるか・回るかで動きます。値段は、地域（管区）によって違います。買う量と申し込みが、管区ごとに違うからです。送配電会社が、ほかの管区の安い申し込みを買えるかどうかも、効きます。",
   "値段が大きく動くのは、決まりが変わる日です。その日は、前もって公開されます。日々の上がり下がりは、当てにくい物です。だから見通しは、過去に試して、幅が当たっていた範囲だけを出しています。海外の研究で言われている11の経験則を、日本の公表データで確かめました。そのまま当てはまった物は、ありませんでした。"
  ],
- "column-bess-insurance.html": [
-  "太陽光の「動産総合＋休損」は、そのままでは使えません。系統用蓄電池（蓄電所）の保険は、財物・機械・BI・PL・サイバー・盗難の6つで組み直します。",
-  "財物保険（火災保険）と機械保険の保険金額は、時価でなく再調達価額の全額で決めます。下回ると、比例てん補で保険金が減ります。",
-  "BI（事業中断保険）の補償日数は、90・180・365日の見積で比べます。原因究明に備えて、BMS・EMSのログを3年分以上残します。"
- ],
  "column-bidding-ceiling-calc.html": [
   "東京エリアの2MW/8MWhで公表値だけを入れると、一定額は運開1年目1.411円、2年目0.959円です。18年目に減価償却が終わると、A種の0.33円に落ちます。",
   "20年でいちばん大きく下がるのは、容量市場の見なし収入を引き始める2年目です。1.411円から0.959円へ、0.452円下がります。",
@@ -138,16 +133,6 @@
   "「EPCに発注すれば蓄電所が建つ」わけではありません。EPCが埋めるのは、設備の部分だけです。系統枠・土地・外国資本への規制・資本を国外へ動かす経路が、別に要ります。",
   "最初に効くのは資金の経路です（出資元に資本規制があれば、物件選定より前に設計します）。次の外為法では、電気業が指定業種のため、事前届出の公算が高くなります。2MW級は、コア業種には当たらない公算です。",
   "系統枠は申込だけが膨らみ、つながった容量はごく僅かです。枠は、押さえた事業者の側にあります。権利売りか完成渡しか・機器の出口・土地と税は、契約と設計で手当てします。"
- ],
- "column-hazard-eal.html": [
-  "ハザードマップは、水防法に基づく避難のための地図です。描かれているのは年超過確率1/1000以下の最悪像で、頻度の情報が消えています。そのため、20年の事業の可否は測れません。",
-  "国が整備済みの多段階浸水想定図を、治水経済調査マニュアルと組み合わせます。すると、立地ハザードを期待損失（EAL）＝金額に翻訳できます。EALは、用地の減額交渉・対策工費・保険料・自家保有残余を、同じ通貨で比べる共通分母になります。",
-  "線を引くのは、色の有無ではなく、EALの水準です。家屋倒壊等氾濫想定区域などのveto級は、定量化しても救えません。撤退です。"
- ],
- "column-om.html": [
-  "法は、直流側も主任技術者の保安監督の対象にしています。ただ、直流側の是正と通信の復旧を誰がやるかは、契約で決めないと空白になります。",
-  "容量確保契約では、突発の計画外停止が計画停止の5倍に数えられます。突発を計画停止に変えるO&Mの応答速度には、明確な経済的根拠があります。",
-  "機器の置き換え・交換（リプレース）は、接続検討・JC-STAR★1・補助金の処分制限・保証の境界の4点を発注の前に確かめます。"
  ],
  "column-options.html": [
   "接続検討の回答を取っても、事業化をあきらめるケースは珍しくありません。よくある理由は、工事負担金の想定超え・資金調達・LDAの競争倍率・会社の方針転換の4つです。",
@@ -229,11 +214,6 @@
   "The volume the grid company buys moves with rules and events, not with price. For example, when a plant the grid company holds by contract outside the market (a pumped-storage plant) stops, the grid company buys that much more in the market. Changes to the required volume, the weather and the power supply margin also move it. Providers' offers move with whether the power plants in that region can turn to standby, and whether they do. Prices differ by region (area), because the volume the grid company buys and the offers differ by area. Whether the grid company can buy cheap offers from other areas also matters.",
   "Prices make big moves on the days rules change. Those days are made public in advance. Day-to-day rises and falls are hard to predict. So our outlook shows only the ranges that held when we tested them on the past. We tested 11 rules of thumb from overseas research against Japan's published data. None of them applied as they were."
  ],
- "en/column-bess-insurance.html": [
-  "Solar's \"movables + business interruption\" package does not carry over: movables comprehensive policies explicitly exclude generation facilities of 500kW or more.",
-  "During operation, owners combine six layers of BESS insurance: property, machinery breakdown, business interruption, liability, cyber and theft.",
-  "Set the insured value at full replacement cost, not market value, and compare business interruption quotes for 90, 180 and 365 days."
- ],
  "en/column-bidding-ceiling-calc.html": [
   "For 2 MW / 8 MWh in Tokyo, published figures alone give an adder of ¥1.411 in year 1 and ¥0.959 in year 2, falling to the Type A ¥0.33 when depreciation ends in year 18.",
   "The biggest drop in 20 years comes in year 2, when deemed capacity-market revenue starts to be deducted: ¥0.452, from ¥1.411 to ¥0.959.",
@@ -308,16 +288,6 @@
   "Placing an EPC order does not build a plant: an EPC fills only the equipment piece, and grid capacity, land, regulation of foreign capital and a route to move capital out of the home country are needed separately.",
   "The first gate is the route the money travels (with capital controls in the source country, design it before choosing a property); next, under FEFTA, a grid-scale storage plant is a designated sector so prior notification is likely, though a 2MW-class asset is likely not a core sector.",
   "Connection applications surge while the capacity actually energized stays tiny and the slots sit with developers who already hold them; rights sale or completed asset, the equipment's exit bankability, land and tax have to be handled in the contract and the design."
- ],
- "en/column-hazard-eal.html": [
-  "A hazard map is a life-safety (evacuation) map under the Flood Control Act that draws the worst case at an annual exceedance probability of 1/1000 or less, so with the frequency information erased it cannot measure a 20-year business.",
-  "Combining the government's multi-stage inundation maps with the Flood Control Economic Survey Manual translates a location hazard into Expected Annual Loss (EAL) in money, a common denominator that compares land-price reduction, countermeasure cost, premium and self-retained residual in the same currency.",
-  "The line should be drawn not at the presence of color but at the level of the EAL, and veto-class sites such as building-collapse inundation zones cannot be saved even by quantifying them."
- ],
- "en/column-om.html": [
-  "Japan's law brings the DC side of a storage facility under the licensed chief engineer's safety supervision, but who actually repairs the DC side and restores communications is a gap unless a contract assigns it.",
-  "Under a capacity provision contract an unplanned outage counts five times a planned one (normal nights and holidays excluded), so O&M response speed that turns a sudden failure into a planned outage has a clear economic basis.",
-  "Before replacing or swapping equipment, check four points in order: the connection study response, device-level JC-STAR ★1, subsidy disposal restrictions and the warranty boundary."
  ],
  "en/column-options.html": [
   "Typical reasons for abandoning development after receiving a connection study response include construction cost contributions exceeding expectations, financing, intense LDA competition and a change in corporate strategy.",
@@ -399,11 +369,6 @@
   "输配电企业的购买量，不由价格决定，而随规则与事件而变动。例如，输配电企业在市场之外签约的发电厂（抽水蓄能电站）一停运，在市场上的购买量就会相应增加。必要量的调整、天气、电力余裕，也会让它变动。卖方的报价，随该地区的发电厂能否转去待命、是否转去待命而变动。价格因地区（分区）而不同，因为各分区的购买量与报价不同。输配电企业能否买到其他分区的低价报价，也有影响。",
   "价格大幅变动，发生在规则改变的日子。这些日子会事先公开。每天的涨跌，很难猜中。所以展望只给出在过去检验中幅度命中的范围。我们用日本的公开数据，核实了海外研究中提到的11条经验规律。原样成立的，一条也没有。"
  ],
- "zh-column-bess-insurance.html": [
-  "光伏的\"动产综合＋营业中断\"无法直接套用于储能电站：动产综合保险在各家条款中明文将出力500kW以上的发电站列为对象之外。",
-  "运营期间应按财产、机械、事业中断（BI）、责任、网络、盗窃6层组合投保。",
-  "保险金额宜按重置价值全额而非时价设定；BI则取90天、180天、365天三份报价比较。"
- ],
  "zh-column-bidding-ceiling-calc.html": [
   "以东京的2MW/8MWh只代入公开数值估算，一定额为投运第1年1.411日元、第2年0.959日元，第18年折旧结束后降到A类的0.33日元。",
   "20年里下降最多的，是开始扣除容量市场视同收入的第2年，从1.411日元降到0.959日元，下降0.452日元。",
@@ -478,16 +443,6 @@
   "「向EPC下单，储能电站就能建成」并不成立：EPC所承接的只是设备这一部分，并网额度、土地、对外国资本的规制，以及把资本调出本国的路径另有所需。",
   "最先发挥作用的是资金的路径（出资方若设有资本管理，要在选定标的之前先规划）；接下来在外汇法下，电网侧储能电站属于指定行业，很可能成为事前申报的对象，就规模而言很可能不属于核心行业。",
   "并网额度方面，申请在膨胀而实际接入电网的容量极为有限，额度掌握在先行占住的企业一侧；权利转让还是完工交付、设备的出口可融资性、土地与税，则须以合同与设计加以安排。"
- ],
- "zh-column-hazard-eal.html": [
-  "灾害风险图是依据《水防法》为保护生命（避难疏散）而绘制的地图，描绘的是年超越概率1/1000以下的最坏图景，抹去了频率信息，衡量不了一项长达20年的业务。",
-  "将国家已建立的多级淹没预测图与《治水经济调查手册》结合，选址灾害风险就能翻译为年期望损失（EAL）＝金额；EAL是把用地的减价谈判、对策工费、保费、自留残余放在同一货币下比较的公分母。",
-  "该划线的地方不是有没有颜色，而是EAL的水平；房屋倒塌等泛滥预想区域等veto级，即便量化也救不了，应当撤退。"
- ],
- "zh-column-om.html": [
-  "法律已把直流侧纳入电气主任技术者的安全监督对象，但直流侧的修复与通信的恢复由谁来做，若不在合同中约定就是空白。",
-  "在容量保障合同中，计划外停运按计划停运的5倍计数（平常时的夜间、休息日除外），因此把突发转化为计划停运的运维响应速度，有明确的经济依据。",
-  "更换·替换设备前，要依次确认接入系统研究答复、JC-STAR★1、补贴的处分限制，以及保证与运维的边界这4点。"
  ],
  "zh-column-options.html": [
   "取得接入系统研究答复后放弃事业化的典型理由包括：并网工程费分摊超出预想、资金筹措无着落、LDA竞争倍率过高、公司方针转变。",

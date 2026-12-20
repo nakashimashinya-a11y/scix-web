@@ -137,30 +137,6 @@
    "a": "そのままは、当てはまりませんでした。海外の研究や公表資料には、「こうなると、こうなる」という経験則が書かれています。当社は、そのうち11を、日本の公表データ（2024年4月〜2026年11月27日）で確かめました。そのまま成り立った物は、ありませんでした。当たったのは2つで、どちらも、日本の決まりと資料から立てた予想でした。半分だけ当たったのは、5つでした。当たらなかったのは3つ、試せなかったのは1つです。日本の市場には、海外と違う所があります。買われた申し込みには、売り手が付けた値段が、そのまま払われます。大手の売り手の値段には、目安があります。買い手は、送配電会社です。送配電会社は、市場の外でも、待機を確保できます。このため、この連載は、日本の決まりと公表データから、数え直しています。"
   }
  ],
- "column-bess-insurance.html": [
-  {
-   "a": "そのままでは使えません。太陽光で主流の動産総合保険は、出力500kW以上の発電所を対象外と各社の約款で定めていて、系統用蓄電所の本体は基本的に動産総合保険では受けられません。財物保険（企業財産包括）と機械保険に振り替え、BI・PL・サイバー・盗難を加えた6層で組み、蓄電池の実績がある代理店・ブローカーから見積を取ります。",
-   "q": "系統用蓄電池の保険は、太陽光の保険をそのまま使えますか？"
-  },
-  {
-   "a": "事故の時点で同じ設備を買い直すのに要る金額、つまり再調達価額で決めます。時価だと、電池の値下がりとSOHの劣化が二重に控除される可能性があり、受け取る保険金が新品で復旧する額を大きく下回るおそれがあります。保険金額が再調達価額を下回ると比例てん補で保険金が減るので、全額で付保するのが基本です。電力会社に払う工事費負担金は電力会社の設備になるため、原則として財物保険の対象外で、保険金額の算定から外します。",
-   "q": "蓄電池の火災保険（財物保険）の保険金額は、どう決めますか？"
-  },
-  {
-   "a": "カバーしたい事故の大きさで決めます。部分損だけなら90〜120日、中程度の損害までなら180日、全損まで想定するなら240〜365日が目安で、90日・180日・365日の3つの見積を取って保険料と補償額を比べるのが実務的です。免責期間は長いほど保険料が下がりますが、その間の逸失収益は自己負担になり、14日がBESSのグローバル標準です。",
-   "q": "BI保険（事業中断保険）の補償日数と免責期間は、どう決めますか？"
-  }
- ],
- "column-om.html": [
-  {
-   "a": "高圧以上の蓄電所では、電気主任技術者の選任が必須です。自社選任と外部選任があります。選任に代えて保安管理業務を委託する制度が、外部委託承認制度（電気事業法施行規則第52条第2項）です。使えるのは、出力5,000kW未満の太陽電池発電所又は蓄電所で、電圧7,000V以下で連系等をするものに限られます。特別高圧の蓄電所は、自社選任か外部選任（または統括・兼任承認）の二択です。外部委託では、保安業務担当者が原則2時間以内に担当の事業場へ着けることが要ります（2時間ルール）。受託できる事業場の換算値（点数）の合計が、33を超えないことも要ります。",
-   "q": "蓄電所の電気主任技術者は外部委託できますか？（2時間ルール）"
-  },
-  {
-   "a": "まず、EMS・PCS・BESS・BMSの異常時に、誰が最初に切り分けて復旧に着手するかを契約に書きます。法は、直流側を主任技術者の保安監督対象に含めています。ただ、その遂行を担う者は、契約で別に定めないと空白になります。あわせて、ルータ設定・IP表・系統図の引渡し時の納品と通信の復旧責任者、年間の可用性保証の有無と免責範囲、メーカー保証とO&Mの境界も決めておきます。",
-   "q": "蓄電所のO&M契約（保守契約）では、何を決めておけばよいですか？"
-  }
- ],
  "column-price-cap.html": [
   {
    "a": "2026年9月1日の実需給分から、一次調整力（オフライン枠を含む）・二次調整力①・複合商品の上限価格は10.00円/ΔkW・30分です。二次調整力②・三次調整力①は7.21円のまま、三次調整力②にはもともと上限がありません。前日取引のため、新しい上限は9月1日分の約定処理が行われる8月31日から効いています。上限を超える札が約定しても、精算の段階で10円に切り下げられます。",
@@ -313,30 +289,6 @@
    "a": "Not as it is. Overseas research and published documents contain rules of thumb of the form “when this happens, that follows”. We tested 11 of them against Japan's published data (April 2024 to 27 November 2026). None of them held as it was. 2 held, and both were predictions made from Japan's rules and documents. 5 held only partly. 3 did not hold, and 1 could not be tested. Japan's market differs from those abroad in several ways. Each offer that is bought is paid the price its provider put on it, as it is. There is a guide for the prices of large providers. The buyer is the grid company. The grid company can also secure standby outside the market. For these reasons, this series recounts from Japan's rules and published data."
   }
  ],
- "en/column-bess-insurance.html": [
-  {
-   "a": "Not as it is. Movables comprehensive insurance, the mainstay for solar, excludes generation facilities of 500kW or more in each carrier's policy wording, so a grid-scale battery site cannot, in principle, be underwritten under it. Owners shift to property insurance plus machinery breakdown, add BI, liability, cyber and theft, and request quotes through a broker with battery storage experience.",
-   "q": "Can a solar insurance package cover a battery storage site in Japan?"
-  },
-  {
-   "a": "Use replacement cost, the amount needed to rebuild equivalent equipment at the time of loss, not market value. Japanese property insurance applies proportional indemnity: if the insured value is below replacement cost, the payout is reduced. The grid connection cost burden paid to the utility is for utility-owned equipment, so it is in principle outside property insurance and is excluded from the insured value.",
-   "q": "How should the insured value be set for battery storage property insurance?"
-  },
-  {
-   "a": "It depends on the loss you want to cover: 90–120 days for partial loss only, 180 days for moderate loss, and 240–365 days for total loss. In practice, request quotes for 90, 180 and 365 days and compare premium against coverage. A longer elimination period lowers the premium, but the owner bears the lost revenue in that window; 14 days is the global standard for BESS.",
-   "q": "How long should business interruption (BI) insurance cover a battery storage site?"
-  }
- ],
- "en/column-om.html": [
-  {
-   "a": "For HV storage facilities and above, appointing a licensed chief electrical engineer is mandatory. The outsourcing-approval scheme (Art. 52(2) of the Enforcement Regulation of the Electricity Business Act) is available only to solar power plants or storage facilities with output below 5,000 kW that interconnect at 7,000 V or below, so an EHV facility must choose between in-house and external appointment (or consolidated / concurrent-duty approval). Outsourcing also carries the two-hour rule for reaching the site and a cap of 33 on the sum of converted site values.",
-   "q": "Does a grid-scale battery storage facility in Japan need a chief electrical engineer, and can the role be outsourced?"
-  },
-  {
-   "a": "First, who triages and begins recovery when the EMS, PCS, BESS or BMS fails: the law includes the DC side in the chief engineer's supervision, but unless execution is defined by contract it becomes a gap. Also fix the delivery of router settings, the IP table and the system diagram at handover and who recovers communications, the annual availability guarantee and its exclusions, and the boundary between the manufacturer warranty and O&M.",
-   "q": "What should an O&M contract for a grid-scale BESS in Japan specify?"
-  }
- ],
  "en/column-price-cap.html": [
   {
    "a": "From delivery on September 1, 2026, the cap for primary reserve (including the offline category), secondary reserve 1 and the composite product is ¥10.00/ΔkW·30min. Secondary 2 and tertiary 1 stay at ¥7.21, and tertiary 2 has never had a cap. Because trading is day-ahead, the new cap bites from the August 31 clearing. A bid above the cap can still clear, but it is clipped down to ¥10 at settlement.",
@@ -483,30 +435,6 @@
   {
    "a": "不能原样成立。海外的研究与公开资料里，写有“出现这种情况，就会这样”的经验规律。本公司用日本的公开数据（2024年4月〜2026年11月27日），核实了其中11条。原样成立的，一条也没有。命中的有2条，都是根据日本的规则与资料提出的预测。部分命中的有5条。未命中的有3条，无法检验的有1条。日本的市场，有与海外不同的地方：被买入的报价，按卖方定的价格原样支付；大型卖方的价格有参考标准；买方是输配电企业；输配电企业在市场之外也能确保待命。因此，本系列从日本的规则与公开数据出发，重新清点。",
    "q": "海外研究中已经弄清的事，在日本的辅助服务市场也成立吗？"
-  }
- ],
- "zh-column-bess-insurance.html": [
-  {
-   "a": "不能直接沿用。光伏主流的动产综合保险，在各家条款中将出力500kW以上的发电站列为对象之外，电网级储能本体基本无法以动产综合保险承保。需转为财产保险（企业财产一揽子）＋机械保险，再加上BI、PL、网络、盗窃，按6层设计，经有储能承保业绩的代理、经纪取得报价。",
-   "q": "储能电站能直接沿用光伏的保险吗？"
-  },
-  {
-   "a": "宜以重置价值而非时价投保。日本的财产保险规定，保险金额低于重置价值时按\"比例赔付\"减少保险金，例如本文例中，对重置价值6亿日元以3亿日元投保（投保率50%），发生2亿日元的部分损，保险金削减为1亿日元。保险金额宜按重置价值的全额设定。",
-   "q": "储能电站财产保险的保险金额如何确定？"
-  },
-  {
-   "a": "取决于想覆盖的情景：仅覆盖部分损为90〜120天，覆盖至中度损为180天，覆盖至全损为240〜365天。实务上取得90天、180天、365天三份报价，比较保险费与补偿额的取舍。免赔期方面，14天是BESS行业的全球标准。",
-   "q": "储能电站的事业中断保险（BI）赔付天数如何决定？"
-  }
- ],
- "zh-column-om.html": [
-  {
-   "a": "高压以上的储能电站必须选任电气主任技术者。选任分自行选任与外部选任两种。以委托安全管理业务替代选任的外部委托许可制度（《电气事业法》施行规则第52条第2款），仅适用于出力未满5,000kW、且以7,000V以下并网的光伏电站或储能电站。特别高压的储能电站只能在自行选任与外部选任（或统括、兼任许可）之间二选一。外部委托还要求安全业务承担者原则上能在2小时以内到达事业场，可受托事业场的换算值合计不超过33。",
-   "q": "日本储能电站的电气主任技术者可以外部委托吗？"
-  },
-  {
-   "a": "首先要在合同中写明：EMS、PCS、BESS、BMS异常时，由谁最先切分、着手修复。法律已把直流侧纳入电气主任技术者的安全监督对象，但其履行的承担者若不在合同中另行约定便成空白。同时还要约定路由器设置、IP表、系统图在移交时的交付、通信的修复责任人，年可用率保障的有无与免责范围，还有厂商质保与运维的边界。",
-   "q": "储能电站的运维（O&M）合同应约定哪些事项？"
   }
  ],
  "zh-column-price-cap.html": [
