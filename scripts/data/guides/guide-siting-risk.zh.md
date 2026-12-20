@@ -6,7 +6,7 @@ h1: 电网侧储能电站的噪声与选址风险 —— 灾害·运维·保险�
 description: 日本电网侧储能电站的噪声纠纷、淹没等灾害（EAL）、停运时直流侧由谁来修、保险怎么配，以及购买前的现场核查。依本公司专栏汇成一页。
 columns: zh-column-four-labels, zh-column-noise, zh-column-hazard-eal, zh-column-om, zh-column-bess-insurance, zh-column-buyer-check
 published: 2026-11-22
-modified: 2026-12-19
+modified: 2026-12-20
 ---
 
 ## @tldr
@@ -31,7 +31,7 @@ more: 详见 → [电网侧储能电站的监管、税务、选址 ― 4部法�
 
 设计阶段应研讨四项对策：选定低噪声型机器、布置规划、隔音墙与隔音围栏、运行时段控制（对收益影响大，属最后手段）。场地边界处的预测值可依ISO 9613-2模拟算出。噪声纠纷激化的最大原因是"说明不足"，事前说明会、联络窗口、运行后的监测都要备好。说明的范围因市而异，滨松市是100m，福岛市约300m。
 
-more: 详见 → [储能电站的噪声纠纷 ― 声音从哪里来，夜间限值是多少分贝](/zh-column-noise)
+more: 详见 → [储能电站的噪声纠纷 ― 声音从哪里来，夜间限值是多少分贝](/zh-column-noise) / [储能电站开工前的手续和天数](/zh-column-noise-schedule) / [储能电站噪声的测量方法](/zh-column-noise-measure)
 
 ## 灾害 —— 不看风险图的颜色，用年期望损失（EAL）来量
 

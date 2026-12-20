@@ -7,7 +7,7 @@ h1_sub: 收益、并网、购买方式、市场数据与在售项目
 description: 一页读懂日本电网侧储能（BESS）市场：三个收益市场、并网手续的顺序、项目的取得方式、外汇法的问题、每月的数据与在售项目的入口。
 columns: zh-column-revenue, zh-column-balancing-market, zh-column-eprx, zh-column-capacity-market, zh-column-lda, zh-column-merchant, zh-column-development, zh-column-grid, zh-column-grid-rules, zh-column-nonfirm, zh-column-buyer-structures, zh-column-transfer, zh-column-buyer-check, zh-column-foreign-investor, zh-column-jcstar
 published: 2026-11-23
-modified: 2026-12-19
+modified: 2026-12-20
 ---
 
 ## @lead
