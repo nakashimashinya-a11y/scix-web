@@ -495,6 +495,55 @@
 <media:status>active</media:status>
 </item>
 <item>
+<title>★1のラベルの中身 ― 16の決まりと、メーカーが取るまで</title>
+<link>https://www.scix.co.jp/column-jcstar-label</link>
+<guid>https://www.scix.co.jp/column-jcstar-label</guid>
+<description><![CDATA[★1は、蓄電所の制御の機械に、2027年4月から要る予定のラベルです（COLUMN 14）。この頁では、ラベルの中身を見ます。何を満たせば取れるのか。だれが確かめるのか。いくらで、何年もつのか。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="★1のラベルの中身 ― 16の決まりと、メーカーが取るまで" />
+<p>★1は、蓄電所の制御の機械に、2027年4月から要る予定のラベルです（<a href="https://www.scix.co.jp/column-jcstar">COLUMN 14</a>）。この頁では、ラベルの中身を見ます。何を満たせば取れるのか。だれが確かめるのか。いくらで、何年もつのか。</p>
+<h2>1. 16の決まりは、最低限の守りです</h2>
+<p>★1の決まりは、IPA（情報処理推進機構）の「★1適合基準」に16個あります。今の版は1.1版（2024年12月）です。中身は、6つに分けられます。</p>
+<p>1つめは、入る時の鍵です。4つあります。ネット越しの操作に、本人確認を求めます。初めのパスワードは、機械ごとに違う6文字以上にします。または、最初に動かす時、8文字以上への変更を求めます。パスワードを変えられ、何度も当てずっぽうに試す攻めに強いことも求めます。</p>
+<p>2つめは、ソフトの更新です。これも4つです。ソフトを直せること、今の版を確かめられること、手順が分かりやすいことです。ネットで更新する時は、届いたソフトが本物かを先に確かめます。急ぐ更新を決める方針を、文書にしておきます。</p>
+<p>3つめは、守る情報です。3つあります。通信の設定などを、機械の中に安全にしまいます。送る時は、盗み聞きされない形にします。暗号の通信のほか、VPN や専用線の中だけで送る形も認めます。使い終えた時に、データを消せることも求めます。</p>
+<p>4つめは、知らせ口です。2つあります。弱点の知らせを受ける窓口と、その後の手順を公開します。サポートの期限、更新の中身、安全な捨て方も知らせます。</p>
+<p>5つめは、要らない口を閉じることです。使わない通信の口、Bluetooth、USB を止めます。弱点を探す道具で検査し、悪用できる弱点が無いことを確かめます。</p>
+<p>6つめは、そのほかの2つです。型番を、機械かその画面で示します。停電の後も、パスワードや更新済みのソフトを保ちます。</p>
+<h2>2. メーカーが自分で確かめる「自己適合宣言」です</h2>
+<p>★1は、メーカーが自分で確かめて宣言する方式です。メーカーは16の決まりを確かめ、IPA のチェックリストに書きます。16のうち6つは、機械を実際に動かして試します。残る10は、取扱説明書や技術の書類で確かめます。外の評価機関に頼んでもかまいません。</p>
+<p>IPA は、出されたチェックリストで、1つずつ合うかを確かめはしません。その分、メーカーには証拠を、ラベルの有効期間のあいだ取っておく務めがあります。疑いが出た時、IPA は後から検査できます。直らなければ、ラベルを取り消します。</p>
+<figure><figcaption><span>図2</span>　★1のラベルが出るまで</figcaption>
+
+<p>申請から受理までに、IPA が経済産業省と確かめる段があります。</p></figure>
+<h2>3. IPAは、出す前に国と確かめます</h2>
+<p>申請の流れは、5つの段です。メーカーが自分で確かめ、チェックリストを添えて IPA に出します。申請の番号は、IPA の受付の画面で先に取ります。IPA は、経済産業省と必要な確認をしてから受理します。受理の後に、メーカーが手数料の198,000円を払います。そこで、ラベルが出ます。</p>
+<p>★1の基準の文書には、注が1つあります。IPA は、ラベルを出す前に、サプライチェーンの危うさを、経済産業省を含む国の機関に照会します。サプライチェーンは、部品や製品が作られて届くまでのつながりです。その照会の結果で、ラベルを出すかを決めます。</p>
+<p>かかる日数は、公表されていません。IPA は2026年7月31日に、申請が急に増え、確かめに時間がかかると知らせました。払った手数料は、申請が却下されても戻りません。</p>
+<h2>4. 2年ごとに延ばし、仕様を変えたら取り直します</h2>
+<p>ラベルは、出た日から最大2年もちます。延長を申請すれば、2年ずつ延びます。延長の細かい手続きは、IPA が「2026年に公表する予定」としたまま、12月19日の時点で出ていません。</p>
+<p>有効期間の途中で、守りに響く仕様の変更をした時は、メーカーが IPA に届けます。その時点で、ラベルは失効します。自分から取り下げた扱いです。蓄電所は20年近く動きます。その間に、ラベルは何度も延長か取り直しが要ります。</p>
+<p>★1は、完全な守りを約束する物ではありません。IPA も、そう書いています。ラベルは、最低限の守りが整った印です。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>メーカーに、IPA の製品の頁にあるサポートの期限を聞きます。蓄電所を動かす年数より短くないかを見ます。</li><li>メーカーに、ラベルが切れる月と、延長の申請の予定を書面で出してもらいます。</li><li>工事の会社に、初めのパスワードを変えた記録と、更新の手順書をもらいます。</li></ul>
+<p>★1が要る機械は、蓄電所のどれでしょうか。<a href="https://www.scix.co.jp/column-jcstar-devices">14-2</a> で、中を1つずつ見ます。</p>
+
+<p><b>COLUMN 14</b>この連載は8本です。いま読んだのは4本目です。</p><a href="https://www.scix.co.jp/column-jcstar-2027"><span><span>次に読む　COLUMN 52 取得状況</span><span>JC-STARのラベルを持っているのは誰か</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-jcstar"><span><span>COLUMN 14 全体</span><span>JC-STAR（JCスター）とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-devices"><span><span>14-2 対象機器</span><span>JC-STARの対象機器</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-auction"><span><span>14-3 入札と補助</span><span>入札と補助金のJC-STAR</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-label"><span><span>14-4 ラベルの中身<span>いまの頁</span></span><span>★1のラベルの中身</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027"><span><span>COLUMN 52 取得状況</span><span>JC-STARのラベルを持っているのは誰か</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-list"><span><span>COLUMN 52-2 一覧</span><span>JC-STAR取得製品一覧（蓄電池・PCS・BMS・EMS）197件</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-existing"><span><span>COLUMN 52-3 既設</span><span>いまある太陽光に蓄電池を足すとき、★1はどこまで要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-nationality"><span><span>COLUMN 52-4 海外</span><span>国籍で線を引く欧米、ラベルで線を引く日本</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>16の決まりは、IPA「★1（レベル1）適合基準・評価手法」1.1版（JST-CR-01-01-2024R1・2024年12月）の S1.1-01〜16。6つの分け方は当社の分け方。鍵（S1.1-01〜04）・更新（S1.1-06〜09）・守る情報（S1.1-11・12・15）・知らせ口（S1.1-05・16）・口を閉じる（S1.1-13）・そのほか（S1.1-10・14）。</li><li>実機で試す6つは、同じ文書の「実機テスト：対象とする」の6つ（S1.1-04・06・10・13・14・15）。ほかの10は「なし」。</li><li>IPA は2026年2月26日に、次の改定で項目の名前を変えると知らせた。求める中身は変わらない、とある。</li><li>照会の注は、同じ文書の 1.3 の注1の文。「IPA は、ラベル取得の申請に対して、ラベル発行前にサプライチェーン・リスクについて経済産業省を含めた政府関係機関に照会をかけ、その照会結果に基づきラベルを付与する。」</li><li>手数料198,000円は税込。英国とシンガポールの相互承認の道は140,000円（<a href="https://www.scix.co.jp/column-jcstar-2027-nationality">COLUMN 52-4</a>）。</li><li>仕様の変更で失効する事と、2年以内の有効期間も選べる事は、同じ文書の 1.4 の文。</li></ul>
+<h2>出典</h2>
+<ul><li>★1（レベル1）適合基準・評価手法 1.1版・★1 の文書構成の変更に向けた事前告知（IPA・2024年12月・2026年2月26日）<a href="https://www.ipa.go.jp/security/jc-star/tekigou-kizyun-guide/label1/index.html">https://www.ipa.go.jp/security/jc-star/tekigou-kizyun-guide/label1/index.html</a></li><li>★１と★２の新規申請手続き（IPA・2026年12月20日閲覧）<a href="https://www.ipa.go.jp/security/jc-star/shinsei/shinki-1-2/index.html">https://www.ipa.go.jp/security/jc-star/shinsei/shinki-1-2/index.html</a></li><li>申請手続き（手数料・有効期間・延長）（IPA・2026年12月19日閲覧）<a href="https://www.ipa.go.jp/security/jc-star/shinsei/index.html">https://www.ipa.go.jp/security/jc-star/shinsei/index.html</a></li><li>★１と★２の延長申請手続き（IPA・2026年12月19日閲覧）<a href="https://www.ipa.go.jp/security/jc-star/shinsei/entyo-1-2/index.html">https://www.ipa.go.jp/security/jc-star/shinsei/entyo-1-2/index.html</a></li><li>JC-STAR 制度の頁（IPA・2026年12月20日閲覧）<a href="https://www.ipa.go.jp/security/jc-star/index.html">https://www.ipa.go.jp/security/jc-star/index.html</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-jcstar-label">https://www.scix.co.jp/column-jcstar-label</a></p>]]></content:encoded>
+<category>JC-STAR,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
 <title>デットサイジングとは ― 銀行は蓄電所の稼ぎのどこを見るか</title>
 <link>https://www.scix.co.jp/column-financing-review</link>
 <guid>https://www.scix.co.jp/column-financing-review</guid>
@@ -984,68 +1033,6 @@
 
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bess-tax-basics-town">https://www.scix.co.jp/column-bess-tax-basics-town</a></p>]]></content:encoded>
-<category>蓄電所の税金,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>会社のある県と市で変わる税金 ― 47都道府県の率と、20年の額</title>
-<link>https://www.scix.co.jp/column-bess-tax-basics-prefecture</link>
-<guid>https://www.scix.co.jp/column-bess-tax-basics-prefecture</guid>
-<description><![CDATA[県の税と市の税には、国が決めた標準の率があります。標準より高い率を使う県と市も多く、差は1年で0円から約52万円になります。設備5億円、売上が年1億2,000万円、20年のもうけ11億円の蓄電所で、47の市を全部計算しました。]]></description>
-<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="会社のある県と市で変わる税金 ― 47都道府県の率と、20年の額" />
-<p>県の税と市の税には、国が決めた標準の率があります。標準より高い率を使う県と市も多く、差は1年で0円から約52万円になります。設備5億円、売上が年1億2,000万円、20年のもうけ11億円の蓄電所で、47の市を全部計算しました。</p>
-<h2>1. 会社の事務所がある県と市に納める税は、4つです</h2>
-<p>蓄電所を持つ会社が県と市に納める税のうち、4つは、会社の事務所がある所で決まります。例の蓄電所では、標準の率なら20年で約6,341万円です。中身は次の4つです。</p>
-<ul><li>売上の税（事業税）: 約2,520万円。売上の1.05%です。</li><li>もうけの事業税: 約2,035万円。もうけの1.85%です。</li><li>市民税: 約1,531万円。法人税の額の6.0%です。</li><li>県民税: 約255万円。法人税の額の1.0%です。</li></ul>
-<p>県と市が変えられるのは、この率です。売上やもうけの数え方は、全国で同じです。</p>
-<figure><figcaption><span>図2</span>　どの税を、どこに納めるか</figcaption>
-<div><div><div><div>会社の事務所</div><div>人がいて、仕事を続けている所<br />東京都・名古屋市など</div><div><span>売上の税</span><span>もうけの事業税</span><span>県民税</span><span>市民税</span></div><div><b>事務所のある 県と市 へ</b><span>4つ合わせて 20年で約6,341万円</span></div></div><div><div>蓄電所</div><div>人のいない設備<br />北海道・九州など</div><div><span>固定資産税</span></div><div><b>設備のある 市町村 へ</b><span>20年で約4,818万円</span></div></div></div><p>設備5億円の例を、どちらも国の標準の率で数えました。</p></div><p>事務所のある所に4つ、蓄電所のある所に1つです。</p></figure>
-<p>納める先は、蓄電所のある所ではありません。人がいて、仕事を続けている事務所のある所です。東京に事務所がある会社が北海道に無人の蓄電所を持つ時、4つの税は東京都に納めます。北海道の市町村に納めるのは、設備にかかる固定資産税です。こちらは <a href="https://www.scix.co.jp/column-bess-tax-basics-town">57-8</a> で見ます。</p>
-<h2>2. 高いのは仙台市と神戸市、標準のままなのは静岡市です</h2>
-<p>図1の例は、本業のある会社です。資本金は5,000万円、会社全体のもうけは年1億8,000万円を超えると置きました。</p>
-<p>いちばん多いのは、仙台市と神戸市です。20年で、標準より約1,044万円多くなります。東京23区は約969万円、京都市は約867万円です。</p>
-<p>青森市、さいたま市、名古屋市、大阪市、福岡市など33の市は、約817万円で並びます。県民税が1.8%で、市民税が8.4%の市です。大阪市だけは県民税が2.0%、市民税が8.2%で、足すと同じ額になります。</p>
-<p>少ないのは、千葉市、横浜市、岐阜市、津市、那覇市の約204万円です。市民税が標準の6.0%で、県民税だけが高い市です。静岡市は0円です。静岡県も静岡市も、標準の率を使っています。</p>
-<p>1年に直すと、差は最大で約52万円です。会社を置く場所は、人や取引先で決めてかまわない大きさです。計画の税の欄には、自分の県と市の率を入れます。</p>
-<h2>3. 差のほとんどは、市民税です</h2>
-<p>市民税は、法人税の額に率を掛けて計算します。標準は6.0%、上の限りは8.4%です。全国の市町村のうち、約930が8.4%を使い、約700が標準の6.0%のままです。例の蓄電所では、この差が20年で約612万円になります。</p>
-<p>同じ県の中でも変わります。愛知県では、名古屋市が8.4%、豊橋市・岡崎市・一宮市・豊田市が6.0%です。宮城県では、仙台市が8.4%、気仙沼市・白石市・登米市が6.0%です。福島県では、福島市が7.1%、郡山市が6.0%です。</p>
-<p>県民税は、標準が1.0%です。44の道府県が1.8%、東京都と大阪府が2.0%、静岡県が標準の1.0%を使っています。差は20年で約204万円から約255万円です。</p>
-<h2>4. もうけの小さい会社は、標準の率で計算します</h2>
-<p>もうけの小さい会社の負担が重くならないように、どの県も線を引いています。多くの県は、資本金1億円以下で、法人税が年1,000万円以下の会社を、標準の1.0%にしています。法人税1,000万円は、もうけに直すと年約4,600万円です。</p>
-<p>線の引き方は、県でちがいます。</p>
-<ul><li>愛知県・岡山県: 法人税が年1,500万円まで。</li><li>滋賀県・大阪府・兵庫県: 年2,000万円まで。</li><li>京都府: 年1,600万円まで（資本金は3億円まで）。</li><li>神奈川県: 年4,000万円まで（資本金は2億円まで）。</li><li>山梨県: 資本金が1億円以下なら、もうけが大きくても1.0%。</li></ul>
-<p>市も、線を決めています。仙台市とさいたま市は法人税が年1,000万円まで、京都市と神戸市は年1,600万円まで、名古屋市は年2,500万円までなら、6.0%です。千葉市は資本金などが1億円以下、横浜市は5億円より小さければ、もうけが大きくても6.0%です。</p>
-<p>蓄電所だけを持つ会社なら、例のもうけは年約5,100万円、法人税は年約1,100万円です。1,000万円の線を少し超えます。本業のある会社は、本業と合わせた法人税で見ます。</p>
-<h2>5. 売上の税は、蓄電所1か所なら全国で同じです</h2>
-<p>売上の税には、8つの都府県が高い率を持っています。宮城県・東京都・神奈川県・静岡県・愛知県・京都府・大阪府・兵庫県です。率は1.05%から、最大で1.1025%に上がります。かかるのは、売上が下の線を超えた会社です。</p>
-<figure><figcaption><span>図3</span>　売上の税が高くなる、年の売上の線</figcaption>
-<div><div><span><i></i>高い率になる線</span><span><i></i>例の蓄電所 1か所 1億2,000万円</span><span><i></i>2か所 2億4,000万円</span></div><div><div>東京都</div><div><i></i><i></i><span><b>2億円</b></span></div></div><div><div>静岡県</div><div><i></i><i></i><span><b>2億4,000万円</b></span></div></div><div><div>宮城県</div><div><i></i><i></i><span><b>3億2,000万円</b></span></div></div><div><div>京都府</div><div><i></i><i></i><span><b>3億2,000万円</b></span></div></div><div><div>愛知県</div><div><i></i><i></i><span><b>4億円</b></span></div></div><div><div>大阪府</div><div><i></i><i></i><span><b>4億円</b></span></div></div><div><div>兵庫県</div><div><i></i><i></i><span><b>5億6,000万円</b></span></div></div><div><div>神奈川県</div><div><i></i><i></i><span><b>12億円</b></span></div></div><p>この線を超えると、売上の税が1.05%から1.1025%（愛知県は1.089%）に上がります。</p></div><p>資本金1億円以下の会社の線です。例の蓄電所は年1億2,000万円で、どの線より下です。</p></figure>
-<p>例の蓄電所1か所なら、どの県でも標準の1.05%です。2か所目を持つと売上は2億4,000万円になり、東京都の線を超えます。</p>
-<p>もうけの事業税は、東京都と京都府だけ、別の線で見ます。東京都はもうけが年2,500万円、京都府は年4,000万円を超えると、1.85%が1.9425%になります。例では20年で約102万円多くなります。</p>
-<p>宮城県と兵庫県では、本業のもうけも見ます。宮城県は年4,000万円、兵庫県は年7,000万円を超えると、蓄電所の売上の税ともうけの事業税の両方が高い率です。例では20年で約228万円多くなります。仙台市と神戸市がいちばん上に来たのは、このためです。</p>
-<h2>6. 新しい会社を作ると、毎年7万円からの税が加わります</h2>
-<p>蓄電所のために会社を作ると、もうけが0円の年にもかかる税があります。均等割です。資本金などが1,000万円以下で、働く人が50人以下の会社なら、県に2万円、市に5万円で、年7万円です。20年で140万円になります。資本金などが1,000万円を超えて1億円までの会社は、年18万円からです。</p>
-<p>県の分に、森を守るための額を1年に1,000〜2,200円ほど足す県も多くあります。熊本市、長野市、函館市など約380の市町村は、市町村の分を1.2倍の6万円にしています。</p>
-<p>事務所が2つの県にある会社は、4つの税を分けて納めます。県民税と市民税は、働く人の数で分けます。電気の事業の分の事業税は、4分の3を発電所などの設備の値段、残りを事務所の設備の値段で分けます。</p>
-<p>申告は、決算の日の翌日から2か月以内です。県の分は県税事務所（東京23区は都税事務所）へ、市の分は市役所の税の課へ出します。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>税理士さんに、「会社のある県と市の率と、うちが標準の率になるか」を聞きます。</li><li>2か所目を持つ計画なら、売上の合計が県の線を超える年を見ておきます。</li><li>会社を新しく作る時は、登記する住所の市民税の率を、決める前に市役所の頁で見ます。</li></ul>
-<p>会社のある所で決まる税は、ここまでです。蓄電所を置く所で決まる税は、どこが高いのでしょうか。<a href="https://www.scix.co.jp/column-bess-tax-basics-town">57-8</a> で見ます。</p>
-
-<p><b>COLUMN 57</b>この連載は10本です。いま読んだのは8本目です。</p><a href="https://www.scix.co.jp/column-bess-tax-basics-town"><span><span>次に読む　57-8 市町村</span><span>蓄電所を置く市町村で、固定資産税はいくら違うか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-bess-tax-basics"><span><span>COLUMN 57 全体</span><span>即時償却と、蓄電所にかかる税金を全部解説</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-timing"><span><span>57-1 即時償却</span><span>即時償却のしくみ</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-threshold"><span><span>57-2 5億と15%</span><span>5億円と15%の数え方</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-entity"><span><span>57-3 持ち方</span><span>どの会社で持つか</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-holding"><span><span>57-4 持つ間</span><span>持っている間の税金</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-choice"><span><span>57-5 選び方</span><span>即時償却と7%控除</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-subsidy"><span><span>57-6 補助金</span><span>補助金と税</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-prefecture"><span><span>57-7 県と市<span>いまの頁</span></span><span>会社のある県と市で変わる税金</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-town"><span><span>57-8 市町村</span><span>蓄電所を置く市町村で、固定資産税はいくら違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-company"><span><span>57-9 会社</span><span>蓄電所の会社を作る・変える・売る</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>率は、2026年4月1日現在の国の一覧表と、2026年12月に開いた県と市の頁で見た。率には期限があり、延びたり変わったりする。長野県の1.8%は2026年10月31日までに始まる年度の物だったが、県が2031年10月31日まで延ばした。</li><li>例の蓄電所は、設備5億円・売上 年1億2,000万円・経費 年4,000万円・20年。もうけは20年で11億円、法人税は率23.2%で約2億5,520万円と置いた。税を経費に入れた時の減りは数えていない。どれも例の数字。</li><li>図1は、県民税・市民税・事業税の、標準の率との差を20年分足した額。仙台市と神戸市は約1,044万円（県民税204万円・市民税612万円・売上の税126万円・もうけの事業税102万円）。東京23区は約969万円（255・612・0・102）。京都市は約867万円（204・561・0・102）。札幌市は約766万円（204・561・0・0）、長野市は約638万円（204・434・0・0）、甲府市は約612万円（0・612・0・0）、福島市は約485万円（204・281・0・0）。</li><li>市町村の数は、国の一覧表から当社が数えた。8.4%の約930には、資本金やもうけで6.0%などに下げる約200を含む。</li><li>会社の例は、資本金5,000万円、会社全体の法人税が年4,000万円を超える会社。もうけに直すと年約1億8,000万円を超える。</li><li>東京23区は、市町村の分も都が受け取る。法人税の10.4%（標準7.0%）を、都の分2.0%と市町村の分8.4%に分けて数えた。</li><li>もうけ約4,600万円は、資本金1億円以下の会社の率（年800万円まで15%、超えた分23.2%）で、法人税が1,000万円になるもうけ。蓄電所だけの会社のもうけ 年約5,100万円は、売上から経費と、17年で分けた設備の経費を引いた額。</li><li>売上の税1.05%は、県の分0.75%と、国に回る分0.30%の合計。県の分の高い率は0.8025%（愛知県は0.789%で、合計1.089%）。国に回る分は、高い率の県でも0.30%のまま。愛知県は、もうけの事業税は標準の1.85%。</li><li>神奈川県・静岡県・愛知県・大阪府は、電気を売る事業の高い率を、売上の線だけで決めると国の一覧表に書いてある。東京都と京都府は、売上の税ともうけの事業税を別々に見ると、それぞれの資料に書いてある。宮城県は、本業と電気の事業のどちらか一方が線を超えると、両方に高い率を使う。兵庫県は、もうけが年7,000万円か、売上が年5億6,000万円を超えた会社を対象にしている。本業のある会社は、申告の前に県税事務所に確かめる。</li><li>線の額は、1年の年度の時。半年の年度なら半分にする。2つ以上の県に事務所がある会社は、分ける前の額で見る所が多い。</li><li>資本金が1億円を超える会社は、線に関係なく高い率になる県が多い。事業税の計算も別になる（<a href="https://www.scix.co.jp/column-bess-tax-basics-holding">57-4</a>）。</li><li>無人の設備だけがある所を事務所と数えないのは、国の通知の「人的及び物的設備」があり、そこで続けて事業をする場所、という決めから読んだ。蓄電所を名指しした文ではない。12の県の手引きは、人のいない発電設備だけがある県には申告しなくてよいと書いている。</li><li>均等割の年18万円は、県5万円と市13万円。大阪府の県の分は、資本金などが1,000万円以下なら標準、1億円以下なら1.5倍。</li></ul>
-<h2>出典</h2>
-<ul><li>法人住民税・法人事業税 税率一覧表（総務省・令和8年4月1日現在）<a href="https://www.soumu.go.jp/main_content/001092939.pdf">https://www.soumu.go.jp/main_content/001092939.pdf</a></li><li>税率等別市町村数調（総務省・令和7年度）<a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/pdf/ichiran06_r08/ichiran06_r08_13.pdf">https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/pdf/ichiran06_r08/ichiran06_r08_13.pdf</a></li><li>地方税法 第51条・第52条・第57条・第72条の24の7・第72条の48・第312条・第314条の4・第321条の13（e-Gov 法令検索）</li><li>地方税法の施行に関する取扱いについて（道府県税関係）（総務省・平成22年4月1日）<a href="https://www.soumu.go.jp/main_content/000066975.pdf">https://www.soumu.go.jp/main_content/000066975.pdf</a></li><li>電気供給業のガイドブック（東京都主税局・令和6年11月）<a href="https://www.tax.metro.tokyo.lg.jp/documents/d/tax/tax-electrical-guide2024">https://www.tax.metro.tokyo.lg.jp/documents/d/tax/tax-electrical-guide2024</a></li><li>電気供給業を行う法人の事業税について（京都地方税機構・令和7年2月）<a href="https://www.pref.kyoto.jp/zeimu/documents/dennkir702.pdf">https://www.pref.kyoto.jp/zeimu/documents/dennkir702.pdf</a></li><li>法人事業税の税率表（宮城県）<a href="https://www.pref.miyagi.jp/documents/28552/2022zigyozei.pdf">https://www.pref.miyagi.jp/documents/28552/2022zigyozei.pdf</a></li><li>法人事業税の税率（神奈川県）<a href="https://www.pref.kanagawa.jp/zei/kenzei/a001/b006/006.html">https://www.pref.kanagawa.jp/zei/kenzei/a001/b006/006.html</a></li><li>法人事業税の超過課税・税率表（静岡県・2026年9月）<a href="https://www.pref.shizuoka.jp/kurashikankyo/zei/kenzeigaiyou/1002343/1011857.html">https://www.pref.shizuoka.jp/kurashikankyo/zei/kenzeigaiyou/1002343/1011857.html</a></li><li>法人事業税の超過課税（兵庫県）<a href="https://web.pref.hyogo.lg.jp/kk22/houjinnjigyouzei_tyoukakazei.html">https://web.pref.hyogo.lg.jp/kk22/houjinnjigyouzei_tyoukakazei.html</a></li><li>法人市民税の案内（仙台市 <a href="https://www.city.sendai.jp/hojinkaze/kurashi/tetsuzuki/zekin/hojin/hojin.html">https://www.city.sendai.jp/hojinkaze/kurashi/tetsuzuki/zekin/hojin/hojin.html</a> ・千葉市 <a href="https://www.city.chiba.jp/zaiseikyoku/zeimu/tobushizei/hojin/houjinshiminzeikeisanhouhou.html">https://www.city.chiba.jp/zaiseikyoku/zeimu/tobushizei/hojin/houjinshiminzeikeisanhouhou.html</a> ・横浜市 <a href="https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/shizei/hojin/_.html">https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/shizei/hojin/_.html</a> ・名古屋市 <a href="https://www.city.nagoya.jp/jigyou/zei/1037360/1011928/1011929.html">https://www.city.nagoya.jp/jigyou/zei/1037360/1011928/1011929.html</a> ・京都市 <a href="https://www.city.kyoto.lg.jp/gyozai/page/0000090272.html">https://www.city.kyoto.lg.jp/gyozai/page/0000090272.html</a> ・神戸市 <a href="https://www.city.kobe.lg.jp/a35984/kurashi/tax/houjin/200.html">https://www.city.kobe.lg.jp/a35984/kurashi/tax/houjin/200.html</a> ・津市 <a href="https://www.info.city.tsu.mie.jp/kurashi/zeikin/1001833/1001868/1001869.html">https://www.info.city.tsu.mie.jp/kurashi/zeikin/1001833/1001868/1001869.html</a> ）</li><li>法人県民税法人税割の超過課税の適用期間延長について（長野県）<a href="https://www.pref.nagano.lg.jp/zeimu/kurashi/kenze/aramashi/aramashi/hojinchoka.html">https://www.pref.nagano.lg.jp/zeimu/kurashi/kenze/aramashi/aramashi/hojinchoka.html</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bess-tax-basics-prefecture">https://www.scix.co.jp/column-bess-tax-basics-prefecture</a></p>]]></content:encoded>
 <category>蓄電所の税金,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>
