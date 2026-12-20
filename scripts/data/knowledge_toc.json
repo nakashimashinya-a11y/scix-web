@@ -785,6 +785,70 @@
       ],
       "rows": [
         {
+          "slug": "bess-buyer-questions",
+          "main": true,
+          "num": "58",
+          "t": {
+            "ja": "買う人は、売り手に何を訊いているか",
+            "en": "What buyers ask sellers (203 questions)",
+            "zh": "买家向卖方问些什么（203个提问）"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-grid",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "「連系承諾済み」の次に訊く3つ",
+            "en": "After \"connection approved\": three questions",
+            "zh": "听到“并网承诺已取得”后问的3件事"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-land",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "土地を20年使うには、だれの同意が要るか",
+            "en": "Whose consent to use the land for 20 years",
+            "zh": "用地20年需要谁的同意"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-site",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "25トンの蓄電池は、その道を通れるか",
+            "en": "Can a 25-tonne container use that road?",
+            "zh": "25吨的储能电池过得了那条路吗"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-equipment",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "メーカーを替えたら、つながる日は動くか",
+            "en": "Changing the manufacturer: does the date move?",
+            "zh": "换了厂商，并网日期会变吗"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-operating",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "「稼働率97%」は、何を数えた数か",
+            "en": "\"97% availability\": 97% of what?",
+            "zh": "“可用率97%”数的是什么"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-unasked",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "プロは訊くのに、買い手が訊かない5つ",
+            "en": "Five things buyers rarely ask",
+            "zh": "专业人士会问、买方很少问的5件事"
+          }
+        },
+        {
           "slug": "project-price",
           "main": true,
           "num": "49",
