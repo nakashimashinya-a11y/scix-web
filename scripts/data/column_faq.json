@@ -1,16 +1,16 @@
 {
- "column-aggregator-fee.html": [
+ "column-balancing-saturation-volume.html": [
   {
-   "a": "系統用蓄電池の充放電を最適化し、需給調整市場（EPRX）や卸電力市場（JEPX）で取引する事業者です。需給調整市場ではアグリゲーターが取引主体になり、手数料・インバランスペナルティ・EPRX取引手数料を控除してからオーナーへ送金します。需給調整市場で入札するには、EPRX の取引会員になる必要があります。他社の電源を束ねて卸すアグリゲーターは、これとは別に、電気事業法に基づく「特定卸供給事業」の届出をします（許可や登録ではありません）。",
-   "q": "アグリゲーターとは何ですか？ 系統用蓄電池では何をしますか？"
+   "a": "一次調整力の必要量は、日々の需要のぶれに備える平常時分と、管区でいちばん大きな発電所が1台止まったときに備える異常時分の足し算です（二次①も同じ考え方）。その必要量から、揚水発電の随意契約や容量市場の落札電源との余力活用契約など市場の外で確保する分を差し引いたものが、市場の募集量です。2026年度を2025年度で割ると、一次調整力（オフライン枠の分を含む全体）は必要量0.55に対し募集量0.71で、「必要量」と「募集量」は別の数字です。",
+   "q": "需給調整市場の募集量とは？必要量との違いは？"
   },
   {
-   "a": "グロスは、充電コストやペナルティを差し引く前の、市場で得た収入の総額です。ネット（市場利益）は、総売上から充電コスト・託送料・インバランスペナルティ等を差し引いた後の利益です。同じ「5%」でも、計算ベースが違えば手数料の実額は倍近く変わります。「売上の5%」と言われたら、その売上に容量市場収入が含まれるか、充電コストは控除前か控除後かを確かめます。",
-   "q": "アグリゲーター手数料の「グロス」と「ネット」は、何が違いますか？"
+   "a": "なっていません。1σは、正規分布で見ると平均より上に振れるぶれの84%を覆う量（3σは99.9%）です。ただ、幅を狭めても、σに関係しない異常時分（いちばん大きな発電所の備え）が残ります。EPRXの公表値から当社が割ると、一次調整力（オフライン枠の分を含む全体）の必要量は0.55、募集量は0.71、複合商品は0.97で、3分の1になった商品×管区は一つもありません。全国の募集量で半分以下になったのは、蓄電池の落札が98〜100%を占めるオフライン枠（一次調整力の内数・0.45）だけです。",
+   "q": "1σ化で募集量は3分の1になった？"
   },
   {
-   "a": "手数料の計算ベース（市場利益か総売上か）とその定義を契約書に書いてもらい、手数料が需給調整市場の収入だけにかかるのか、JEPXの裁定益や容量市場の収入にもかかるのかを確かめます。アグリゲーター側のシステム障害・指令ミスによるインバランスペナルティを誰が負うか、契約期間と解約条件（ロックインの年数）も確かめます。あわせて、過去12ヶ月の運用実績（MW単位の収益額・約定率・稼働率）を開示できるかを確かめます。",
-   "q": "アグリゲーター委託契約（運用委託契約）の前に、何を確かめればよいですか？"
+   "a": "一次・二次①・複合商品の上限価格は19.51円から15円/ΔkW・30分（2026年3月14日受渡分から）、9月1日実需給分から10円に下がりました。次の段階として7.21円が示されていますが、時期は未定です（条件付き）。発動条件は「市場における競争状況に改善が見られない場合」で、第110回制度検討作業部会の資料4は、前日取引開始後1か月、2か月、3か月、6か月などの実績で、募集量に対する応札量や応札価格の分布を見て判定するとしています。同じ資料には、十分な競争が確かめられれば募集量を増やす条項もあります。",
+   "q": "需給調整市場の上限価格はいくら？次の7.21円はいつ？"
   }
  ],
  "column-balancing-stats-abroad.html": [
@@ -123,98 +123,32 @@
    "a": "そのままは、当てはまりませんでした。海外の研究や公表資料には、「こうなると、こうなる」という経験則が書かれています。当社は、そのうち11を、日本の公表データ（2024年4月〜2026年11月27日）で確かめました。そのまま成り立った物は、ありませんでした。当たったのは2つで、どちらも、日本の決まりと資料から立てた予想でした。半分だけ当たったのは、5つでした。当たらなかったのは3つ、試せなかったのは1つです。日本の市場には、海外と違う所があります。買われた申し込みには、売り手が付けた値段が、そのまま払われます。大手の売り手の値段には、目安があります。買い手は、送配電会社です。送配電会社は、市場の外でも、待機を確保できます。このため、この連載は、日本の決まりと公表データから、数え直しています。"
   }
  ],
- "column-bess-insurance.html": [
+ "column-price-cap.html": [
   {
-   "a": "そのままでは使えません。太陽光で主流の動産総合保険は、出力500kW以上の発電所を対象外と各社の約款で定めていて、系統用蓄電所の本体は基本的に動産総合保険では受けられません。財物保険（企業財産包括）と機械保険に振り替え、BI・PL・サイバー・盗難を加えた6層で組み、蓄電池の実績がある代理店・ブローカーから見積を取ります。",
-   "q": "系統用蓄電池の保険は、太陽光の保険をそのまま使えますか？"
+   "a": "2026年9月1日の実需給分から、一次調整力（オフライン枠を含む）・二次調整力①・複合商品の上限価格は10.00円/ΔkW・30分です。二次調整力②・三次調整力①は7.21円のまま、三次調整力②にはもともと上限がありません。前日取引のため、新しい上限は9月1日分の約定処理が行われる8月31日から効いています。上限を超える札が約定しても、精算の段階で10円に切り下げられます。",
+   "q": "需給調整市場の上限価格はいくら？ 一次調整力の上限価格が10円になったのはいつから？"
   },
   {
-   "a": "事故の時点で同じ設備を買い直すのに要る金額、つまり再調達価額で決めます。時価だと、電池の値下がりとSOHの劣化が二重に控除される可能性があり、受け取る保険金が新品で復旧する額を大きく下回るおそれがあります。保険金額が再調達価額を下回ると比例てん補で保険金が減るので、全額で付保するのが基本です。電力会社に払う工事費負担金は電力会社の設備になるため、原則として財物保険の対象外で、保険金額の算定から外します。",
-   "q": "蓄電池の火災保険（財物保険）の保険金額は、どう決めますか？"
+   "a": "一次調整力・二次調整力①・複合商品の上限価格は、導入時の2024年4月1日から19.51円でした。前日取引化と同時の2026年3月14日から15.00円、2026年9月1日から10.00円/ΔkW・30分です（日付は実需給日）。19.51円と7.21円は、算定式から出た数字です。三次調整力②の約定実績の加重平均単価1.06円に、標準偏差の3倍・1倍を足します。15円と10円は、式から出た数字ではありません。上限張り付きを直すために、その間を刻んだ水準です。",
+   "q": "需給調整市場の上限価格の推移は？ 引き下げは19.51円→15円→10円"
   },
   {
-   "a": "カバーしたい事故の大きさで決めます。部分損だけなら90〜120日、中程度の損害までなら180日、全損まで想定するなら240〜365日が目安で、90日・180日・365日の3つの見積を取って保険料と補償額を比べるのが実務的です。免責期間は長いほど保険料が下がりますが、その間の逸失収益は自己負担になり、14日がBESSのグローバル標準です。",
-   "q": "BI保険（事業中断保険）の補償日数と免責期間は、どう決めますか？"
+   "a": "次の段は条件付きです。第110回制度検討作業部会（2026年1月23日・資料4）の整理はこうです。市場の競争状況に改善が見られない場合は、10円、7.21円/ΔkW・30分等と段階的に引き下げます。改善が見られれば、それ以上の引下げは行わないとも明記しています。判断の時期と定量の基準は、一次資料に示されていません。EPRXは、上限の変更を実需給日の2週間前までに公表します。いちばん早く分かるのは、EPRXの上限価格のページです。",
+   "q": "上限価格は次に7.21円へ下がる？ 第110回制度検討作業部会の整理は"
   }
  ],
- "column-equipment.html": [
+ "en/column-balancing-saturation-volume.html": [
   {
-   "a": "接続検討の回答を受けた後に、蓄電池やPCS、付帯設備を変えるときの手続きです。あらためて接続検討が必要かどうかを、連系先の一般送配電事業者に確かめます。OCCTO（電力広域的運営推進機関）が定めた正式な手続きです。高圧用と特別高圧用の依頼書の様式（接続検討要否確認依頼書）が、公開されています。検討料はかからず、回答は原則1か月で、「再検討不要」か「再検討が必要」のどちらかで返ります。",
-   "q": "接続検討の要否確認（要否確認）とは何ですか"
+   "a": "σ is the unit for the width of the distribution of demand–supply fluctuation. In the normal-distribution picture, preparing to 1σ means buying the volume that covers 84% of the fluctuation above the mean, against 99.9% at 3σ; the remaining 16% is handled outside the market. From the 14 March 2026 delivery day, primary and secondary ① moved from 3σ-equivalent to 1σ-equivalent, and the combined product was 1σ-equivalent from the start.",
+   "q": "What does 1σ procurement volume mean in Japan's balancing market?"
   },
   {
-   "a": "多くのケースで変えられます。回答書に書かれた設備の仕様は検討時の前提条件で、その設備を使う義務はありません。回答書が確定させるのは、接続点・連系電圧・工事負担金の概算額・系統側の増強工事という、系統側の条件です。これを変えない範囲なら、事業者側の設備は変更できます。系統への影響がはっきりしないメーカー変更やPCSの仕様変更は、要否確認で確かめます。",
-   "q": "接続検討回答書の蓄電池・PCSは、別のメーカーに変えられますか"
+   "a": "No. For primary, required volume has two parts: a normal-condition portion that σ multiplies, and a contingency portion for the largest plant in an area stopping, which σ does not change. Divided out by ScienceX from EPRX figures, FY2026 against FY2025 is 0.55 for required volume of Primary Reserve (whole, including the offline category), 0.71 for its procurement volume and 0.97 for the combined product, and not one product × area combination fell to one third. Nationwide, the only procurement volume that fell by more than half is the offline category (part of Primary Reserve, 0.45), where batteries take 98–100% of the awarded volume.",
+   "q": "Did the move from 3σ to 1σ cut procurement volume to one third?"
   },
   {
-   "a": "典型は、発電出力の増加（50MWを60MWにするなど）、別の変電所への接続点の変更、66kVから154kVへのような連系電圧の変更、系統に与える電気的特性が大きく変わる場合です。再度の接続検討は2〜3か月・約20万円かかります。東北電力ネットワークは、仕様の変更があれば原則として再検討が必要としています。ただ「原則として」なので、要否確認で「不要」と判断される余地は十分にあります。",
-   "q": "要否確認で「再検討が必要」となるのは、どんなときですか"
-  }
- ],
- "column-grid-rules.html": [
-  {
-   "a": "事業化の見込みが低いまま系統の枠だけを押さえる申込みのことです。防災公園、他人の建物がある土地、地目上明らかに転用できない場所などで申し込まれました。これが、本気で事業化を進める事業者の接続検討が渋滞する原因になりました。2025年3月末時点で接続検討申込みの累計は約1.1億kWだったのに対し、連系まで済んだ系統用蓄電池は約23万kWでした。",
-   "q": "系統用蓄電池の「空押さえ」とは"
-  },
-  {
-   "a": "2026年1月5日以降の申込みから、事業用地の調査結果の提出が要件になりました。設置場所の登記簿等の確認結果（地番・地目・面積）、土地所有者名、地権者との対応状況（交渉中・同意取得済み等）です。この段階では、使用権原の取得までは要りません。非FIT/非FIPの系統用蓄電池などは、使用権原を連系承諾から2ヶ月以内に書類で示します。",
-   "q": "系統用蓄電池の接続検討申込で、2026年から何が必要ですか"
-  },
-  {
-   "a": "接続検討の申込時に、事業者が「上位系統増強の受容性の有無」と「工事費負担金の上限額」を示す仕組みです。検討の途中でその条件を超えると分かった段階で、速やかに「否」と回答されます。配電系統に連系する高圧の発電等設備から2026年4月に始まりました。特別高圧の導入時期は、本文を書いた2026年4月時点では未定です。",
-   "q": "「工事費負担金の上限額」の事前提示とは"
-  }
- ],
- "column-grid.html": [
-  {
-   "a": "工事費負担金は、事業者専用の電源線の敷設などを全額事業者が負う「特定負担」と、エリア全体の基幹系統の増強を託送料金で回収する「一般負担」に分かれます。最寄りの送電鉄塔や変電所から遠いと数kmの専用線が要り、費用が桁違いに膨らみます。増強の要らない空き容量のある系統に接続できるかどうかで、工事費負担金は数億円から数十億円まで変わります。",
-   "q": "工事費負担金の一般負担と特定負担とは"
-  },
-  {
-   "a": "一般送配電事業者への事前相談は無料で、接続検討の申込みは1件あたり約20万円です。回答書は原則、500kW未満で2ヶ月、それ以上で3ヶ月で届き、申込みが集中すると長くなります。回答書には連系の可否、必要な工事の概要、概算工期、工事費負担金が書かれ、有効期限は1年間です。",
-   "q": "接続検討の費用と、回答が出るまでの期間は"
-  },
-  {
-   "a": "蓄電池は充電と放電の両方向で系統に影響するからです。充電時の順潮流は電圧の低下を、放電時の逆潮流は電圧の上昇を起こします。逆潮流だけの太陽光と違い、双方向の空き容量が要ります。北海道エリアでは、順潮流側の空き容量不足が深刻になっています。「N-1充電停止装置」の設置や「早期連系追加対策」（2025年4月開始）が導入されています。",
-   "q": "蓄電池の系統接続が太陽光より難しいのはなぜですか"
-  }
- ],
- "column-nonfirm.html": [
-  {
-   "a": "2023年4月以降は、ローカル系統を含め、10kW未満の低圧を除く原則すべての新規接続にノンファーム型接続が適用されています。現在開発中の蓄電池案件は、ほぼ全てがノンファーム型接続です。系統混雑時の出力制御の方法は、段階的に変わってきました。当初（2021年1月〜2022年12月）は、ノンファーム電源だけが一律に制御されていました。2022年12月21日からは、調整電源を活用する「再給電方式（調整電源の活用）」が適用されています。2023年12月28日からは、調整電源以外も含むすべての電源を一定の順序で制御する「再給電方式（一定の順序）」が適用されています。",
-   "q": "ノンファーム型接続はいつから、どの接続に適用されていますか？"
-  },
-  {
-   "a": "同意書には「本契約を締結することで、容量市場および需給調整市場に参加できない場合は、これを容認すること。」という文言が含まれます。これは将来の制限可能性に対する法的な留保で、現時点での一律禁止ではありません。容量市場では、2027年度〜2029年度のメインオークションで、ノンファーム電源の参加が認められています。需給調整市場でも、当面（2028年度まで）は認められています。ただし、どちらも年度ごとに判断される暫定的な措置で、恒久的な権利ではありません。",
-   "q": "ノンファーム型接続の同意書には何が書かれていますか？容量市場・需給調整市場に参加できなくなりますか？"
-  },
-  {
-   "a": "ノンファーム型接続の放電側の制御は、系統混雑時にオンラインで放電が抑制されるもので、比較的予見できます。N-1電制（転送遮断）は、N-1故障が起きたときに蓄電池の出力を瞬時に遮断するものです。充電側には、N-1充電停止装置の設置が要ります。充電側の制限はN-1故障という突発的な出来事に連動するため、放電側とは性質が違います。故障の頻度は、接続検討回答書の「N-1故障実績」に書かれています。「0.667回/年」なら、3年間で2回の故障実績があるという意味です。",
-   "q": "N-1電制とノンファーム型接続の出力制御は、どう違いますか？"
-  }
- ],
- "column-om.html": [
-  {
-   "a": "高圧以上の蓄電所では、電気主任技術者の選任が必須です。自社選任と外部選任があります。選任に代えて保安管理業務を委託する制度が、外部委託承認制度（電気事業法施行規則第52条第2項）です。使えるのは、出力5,000kW未満の太陽電池発電所又は蓄電所で、電圧7,000V以下で連系等をするものに限られます。特別高圧の蓄電所は、自社選任か外部選任（または統括・兼任承認）の二択です。外部委託では、保安業務担当者が原則2時間以内に担当の事業場へ着けることが要ります（2時間ルール）。受託できる事業場の換算値（点数）の合計が、33を超えないことも要ります。",
-   "q": "蓄電所の電気主任技術者は外部委託できますか？（2時間ルール）"
-  },
-  {
-   "a": "まず、EMS・PCS・BESS・BMSの異常時に、誰が最初に切り分けて復旧に着手するかを契約に書きます。法は、直流側を主任技術者の保安監督対象に含めています。ただ、その遂行を担う者は、契約で別に定めないと空白になります。あわせて、ルータ設定・IP表・系統図の引渡し時の納品と通信の復旧責任者、年間の可用性保証の有無と免責範囲、メーカー保証とO&Mの境界も決めておきます。",
-   "q": "蓄電所のO&M契約（保守契約）では、何を決めておけばよいですか？"
-  }
- ],
- "en/column-aggregator-fee.html": [
-  {
-   "a": "The aggregator optimizes the battery's charge and discharge cycles and trades in the Balancing Market (EPRX) and the wholesale market (JEPX). In the Balancing Market the aggregator is the trading entity: fees, imbalance penalties and EPRX transaction charges are deducted before the money is remitted to the owner. Bidding in the Balancing Market requires EPRX trading membership. Separately, an aggregator that bundles other parties' resources and supplies them wholesale files a notification as a \"Specified Wholesale Supply\" business under the Electricity Business Act (it is not a licence or registration).",
-   "q": "What does an aggregator do for a grid-scale battery in Japan?"
-  },
-  {
-   "a": "A gross fee is charged on the total income earned from the market, before charging costs or penalties are deducted. A net fee is charged on market profit, after charging costs, wheeling charges and imbalance penalties are deducted. Even at the same 5%, a different base can nearly double the fee in yen. If you are told \"5% of revenue\", check whether that revenue includes capacity market income and whether charging costs are deducted first.",
-   "q": "What is the difference between a gross and a net aggregator fee?"
-  },
-  {
-   "a": "Have the fee base and the definition of \"market profit\" written into the contract, and confirm whether the fee applies only to Balancing Market revenue or also to JEPX arbitrage and capacity market income. Confirm who bears imbalance penalties caused by the aggregator's system failures or dispatch errors, and what the lock-in period and termination conditions are. Ask whether the aggregator can disclose the past 12 months of performance: revenue per MW, award rate and utilization rate.",
-   "q": "What should I check before signing an aggregator contract in Japan?"
+   "a": "For primary, secondary ① and the combined product the cap went from ¥19.51 to ¥15/ΔkW·30min from the 14 March 2026 delivery, and to ¥10 from the 1 September delivery. ¥7.21 is shown as the next step, but with no date set (it is conditional). The trigger is \"if no improvement is seen in the state of competition in the market,\" judged on the record 1, 2, 3 and 6 months and so on after day-ahead trading started. The same documents also say procurement volume will be increased once sufficient competition is confirmed.",
+   "q": "What is the balancing market price cap now, and is ¥7.21 next?"
   }
  ],
  "en/column-balancing-stats-abroad.html": [
@@ -327,94 +261,28 @@
    "a": "Not as it is. Overseas research and published documents contain rules of thumb of the form “when this happens, that follows”. We tested 11 of them against Japan's published data (April 2024 to 27 November 2026). None of them held as it was. 2 held, and both were predictions made from Japan's rules and documents. 5 held only partly. 3 did not hold, and 1 could not be tested. Japan's market differs from those abroad in several ways. Each offer that is bought is paid the price its provider put on it, as it is. There is a guide for the prices of large providers. The buyer is the grid company. The grid company can also secure standby outside the market. For these reasons, this series recounts from Japan's rules and published data."
   }
  ],
- "en/column-bess-insurance.html": [
+ "en/column-price-cap.html": [
   {
-   "a": "Not as it is. Movables comprehensive insurance, the mainstay for solar, excludes generation facilities of 500kW or more in each carrier's policy wording, so a grid-scale battery site cannot, in principle, be underwritten under it. Owners shift to property insurance plus machinery breakdown, add BI, liability, cyber and theft, and request quotes through a broker with battery storage experience.",
-   "q": "Can a solar insurance package cover a battery storage site in Japan?"
+   "a": "From delivery on September 1, 2026, the cap for primary reserve (including the offline category), secondary reserve 1 and the composite product is ¥10.00/ΔkW·30min. Secondary 2 and tertiary 1 stay at ¥7.21, and tertiary 2 has never had a cap. Because trading is day-ahead, the new cap bites from the August 31 clearing. A bid above the cap can still clear, but it is clipped down to ¥10 at settlement.",
+   "q": "What is the price cap in Japan's balancing market now, and since when is it ¥10?"
   },
   {
-   "a": "Use replacement cost, the amount needed to rebuild equivalent equipment at the time of loss, not market value. Japanese property insurance applies proportional indemnity: if the insured value is below replacement cost, the payout is reduced. The grid connection cost burden paid to the utility is for utility-owned equipment, so it is in principle outside property insurance and is excluded from the insured value.",
-   "q": "How should the insured value be set for battery storage property insurance?"
+   "a": "For primary reserve, secondary reserve 1 and the composite product the cap was ¥19.51 from delivery on April 1, 2024, ¥15.00 from March 14, 2026 (together with the shift to day-ahead trading) and ¥10.00/ΔkW·30min from September 1, 2026. ¥19.51 and ¥7.21 came from a formula: the weighted-average awarded price of tertiary reserve 2, ¥1.06, plus three or one standard deviations. ¥15 and ¥10 are discretionary waypoints set to correct cap-pinning.",
+   "q": "How has the balancing-market price cap changed: ¥19.51, ¥15, ¥10?"
   },
   {
-   "a": "It depends on the loss you want to cover: 90–120 days for partial loss only, 180 days for moderate loss, and 240–365 days for total loss. In practice, request quotes for 90, 180 and 365 days and compare premium against coverage. A longer elimination period lowers the premium, but the owner bears the lost revenue in that window; 14 days is the global standard for BESS.",
-   "q": "How long should business interruption (BI) insurance cover a battery storage site?"
+   "a": "The next step is conditional. The 110th System Design Working Group (January 23, 2026, Material 4) says the cap will be reduced in stages to ¥10, ¥7.21/ΔkW·30min, etc. if no improvement in competitive conditions is observed, and that no further cuts will be made if improvement is confirmed. ¥7.21 matches the current cap on secondary 2 and tertiary 1. No timing or quantitative criteria for the decision are given in the primary sources.",
+   "q": "Will the cap fall to ¥7.21 next?"
   }
  ],
- "en/column-equipment.html": [
+ "zh-column-balancing-saturation-volume.html": [
   {
-   "a": "It is the procedure for checking with the general transmission and distribution company at the connection point whether a new connection study is needed when you change all or part of the equipment — the battery, the PCS or ancillary equipment — after receiving a connection study response. It is an official procedure set by OCCTO, with request forms published for high-voltage and extra-high-voltage applications. There is no study fee, the response normally takes about one month, and it comes back as either \"no re-study required\" or \"re-study is required.\"",
-   "q": "What is a connection study necessity confirmation in Japan?"
+   "a": "σ是表示供需波动分布宽度的单位。按正态分布来看，备到3σ，是买下覆盖向平均值之上偏离的波动的99.9%的量；备到1σ，是止步于覆盖84%的量，其余16%以市场之外的手段筹措。自2026年3月14日交割分起，一次、二次①的募集量由“3σ相当量”改为“1σ相当量”，复合商品原本即为1σ相当量。",
+   "q": "辅助服务市场的“1σ相当量”是什么意思？"
   },
   {
-   "a": "In most cases, yes. The equipment specifications in the response are preconditions at the time of the study, not an obligation to use that equipment. What the response confirms are grid-side conditions — the connection point, the interconnection voltage, the estimated construction cost contribution and the grid-side reinforcement works — and developer-side equipment can be changed as long as those stay the same. A manufacturer change or PCS specification change whose grid impact is unclear goes through the necessity confirmation.",
-   "q": "Can I change the battery or PCS manufacturer after receiving the connection study response?"
-  },
-  {
-   "a": "Typical cases are an output increase (for example from 50MW to 60MW), a change of connection point to a different substation, a change of interconnection voltage such as from 66kV to 154kV, and significant changes to the electrical characteristics affecting the grid. A new connection study takes 2-3 months and costs approximately 200,000 yen. Tohoku Electric Power Network says a specification change requires a new study \"in principle,\" which leaves room for the necessity confirmation to find it \"not required.\"",
-   "q": "When is a new connection study required, and what does it cost?"
-  }
- ],
- "en/column-grid-rules.html": [
-  {
-   "a": "They are applications that hold grid capacity without a realistic plan to build: disaster prevention parks, land with others' buildings, or sites that clearly cannot be converted under their land classification. They created backlogs for developers who were actually advancing projects. As of end of March 2025, cumulative connection study applications were about 110GW, while only about 230MW of grid-scale batteries had completed grid connection.",
-   "q": "What are \"speculative reservations\" of grid capacity in Japan?"
-  },
-  {
-   "a": "From applications submitted on or after January 5, 2026: registry confirmation results for the site (lot number, land classification, area), the land owner's name, and the status of dealings with landowners. Usage rights are not yet required at this stage. For non-FIT/non-FIP grid-scale storage and similar facilities, they must be proven within two months of connection consent.",
-   "q": "What land documents does a connection study application need from 2026?"
-  }
- ],
- "en/column-grid.html": [
-  {
-   "a": "The construction cost contribution splits into \"specific charges\" (dedicated power lines for the developer's exclusive use, fully borne by the developer) and \"general charges\" (trunk grid reinforcement for the whole area, recovered through wheeling charges). A site far from the nearest transmission tower or substation needs several kilometers of dedicated line, and costs balloon by orders of magnitude. Whether the battery can connect to a grid with available capacity, with no reinforcement, moves the contribution from several hundred million to several billion yen.",
-   "q": "What are specific charges and general charges in Japan's grid connection costs?"
-  },
-  {
-   "a": "A preliminary consultation with the general transmission and distribution company is free; a formal connection study costs about ¥200,000 per case. The response comes in 2 months in principle for projects under 500kW and 3 months for larger ones, and takes longer when applications pile up. It states connection feasibility, the outline of required works, the estimated construction period and the construction cost contribution, and is valid for one year.",
-   "q": "How much does a grid connection study cost in Japan, and how long does it take?"
-  },
-  {
-   "a": "A battery affects the grid in both directions. Charging (forward flow) causes voltage drop and discharging (reverse flow) causes voltage rise, so unlike solar, which only needs reverse-flow capacity, a battery needs available capacity both ways. In Hokkaido the shortage of forward-flow capacity has become severe, and \"N-1 charging cutoff devices\" and \"early connection additional measures\" (from April 2025) have been introduced.",
-   "q": "Why is grid interconnection harder for batteries than for solar?"
-  }
- ],
- "en/column-nonfirm.html": [
-  {
-   "a": "The non-firm connection consent form includes the language \"By executing this contract, the applicant accepts that participation in the capacity market and balancing market may not be possible.\" This is a legal reservation for future restriction possibilities, not a blanket prohibition at present. Non-firm power sources are permitted to participate in the FY2027-2029 capacity market main auctions and in the balancing market for the time being (until FY2028), but both are provisional measures decided on a fiscal year basis, not permanent rights.",
-   "q": "Can a battery on a non-firm connection still participate in the capacity and balancing markets?"
-  },
-  {
-   "a": "Under non-firm congestion management, discharge is curtailed online during grid congestion, which is relatively predictable. N-1 transfer tripping instantly cuts off battery output when an N-1 fault occurs, and on the charging side an N-1 charging stop device is required. Charging-side restrictions are linked to sudden N-1 fault events, so they differ in nature from discharge-side curtailment. The frequency is shown as \"N-1 fault records\" in the connection study response: \"0.667 times/year\" means 2 faults occurred over 3 years.",
-   "q": "How is N-1 transfer tripping different from non-firm curtailment?"
-  },
-  {
-   "a": "No. The LDA (Long-Term Decarbonized Power Source Auction) operates within the capacity market framework, and since non-firm power sources are permitted in the capacity market, LDA bidding is also possible. All new connections since April 2023 are in principle non-firm, and 30 battery projects (1,092MW) were awarded in the 1st LDA (January 2024) and 961MW of batteries in the 2nd LDA (January 2025), so non-firm connected projects are considered to have been awarded in the LDA.",
-   "q": "Does a non-firm connection prevent LDA bidding?"
-  }
- ],
- "en/column-om.html": [
-  {
-   "a": "For HV storage facilities and above, appointing a licensed chief electrical engineer is mandatory. The outsourcing-approval scheme (Art. 52(2) of the Enforcement Regulation of the Electricity Business Act) is available only to solar power plants or storage facilities with output below 5,000 kW that interconnect at 7,000 V or below, so an EHV facility must choose between in-house and external appointment (or consolidated / concurrent-duty approval). Outsourcing also carries the two-hour rule for reaching the site and a cap of 33 on the sum of converted site values.",
-   "q": "Does a grid-scale battery storage facility in Japan need a chief electrical engineer, and can the role be outsourced?"
-  },
-  {
-   "a": "First, who triages and begins recovery when the EMS, PCS, BESS or BMS fails: the law includes the DC side in the chief engineer's supervision, but unless execution is defined by contract it becomes a gap. Also fix the delivery of router settings, the IP table and the system diagram at handover and who recovers communications, the annual availability guarantee and its exclusions, and the boundary between the manufacturer warranty and O&M.",
-   "q": "What should an O&M contract for a grid-scale BESS in Japan specify?"
-  }
- ],
- "zh-column-aggregator-fee.html": [
-  {
-   "a": "聚合商优化储能的充放电，在辅助服务市场（EPRX）和批发电力市场（JEPX）交易。在辅助服务市场中，聚合商是交易主体，扣除费用、不平衡罚款、EPRX交易手续费后再汇给业主。要在辅助服务市场报价，须成为EPRX的交易会员。此外，聚合他人电源并批发供给的聚合商，还须依《电气事业法》就\"特定批发供给事业\"进行备案（不是许可或登记）。",
-   "q": "聚合商在日本的电网级储能中做什么？"
-  },
-  {
-   "a": "毛额是在市场所得收入的总额，即扣除充电成本与罚款之前的金额；净额（市场利润）是从总营收中扣除充电成本、输电费、不平衡罚款等之后的利润。同样的\"5%\"，计算基准不同，费用实额会相差近一倍。听到\"营收的5%\"时，应确认该营收是否包含容量市场收入。",
-   "q": "聚合商费用的\"毛额\"与\"净额\"有什么区别？"
-  },
-  {
-   "a": "让合同明记费用的计算基准与\"市场利润\"的定义，确认费用仅针对辅助服务市场收入，还是也适用于JEPX套利收益与容量市场收入。确认因聚合商侧系统故障、指令失误而生的不平衡罚款由谁负担，以及合同期限、解约条件与锁定期。并确认对方能否披露过去12个月的实际数据（以MW计的收益额、成交率、可用率）。",
-   "q": "签聚合商合同前应确认什么？"
+   "a": "没有。以一次为例，必要量由σ乘在其上的平常时部分，与为分区内最大发电厂停机做准备、不随σ变化的异常时部分相加而成。本公司按EPRX公布的数字相除，2026年度对2025年度，一次调频（整体，含离线类别的部分）的必要量为0.55、募集量为0.71，复合商品为0.97，变成三分之一的商品×分区一个也没有。全国的募集量中，减到一半以下的，只有储能中标份额占98〜100%的离线类别（一次调频的内数・0.45）。",
+   "q": "由3σ改为1σ后，募集量变成三分之一了吗？"
   }
  ],
  "zh-column-balancing-stats-abroad.html": [
@@ -527,76 +395,18 @@
    "q": "海外研究中已经弄清的事，在日本的辅助服务市场也成立吗？"
   }
  ],
- "zh-column-bess-insurance.html": [
+ "zh-column-price-cap.html": [
   {
-   "a": "不能直接沿用。光伏主流的动产综合保险，在各家条款中将出力500kW以上的发电站列为对象之外，电网级储能本体基本无法以动产综合保险承保。需转为财产保险（企业财产一揽子）＋机械保险，再加上BI、PL、网络、盗窃，按6层设计，经有储能承保业绩的代理、经纪取得报价。",
-   "q": "储能电站能直接沿用光伏的保险吗？"
+   "a": "自2026年9月1日实际供需起，一次调频（含离线类别）、二次调频①、复合产品的上限价格为10.00日元/ΔkW·30分钟。二次②、三次①维持7.21日元，三次②本来就没有上限。由于实行日前交易，新上限从8月31日的成交处理起生效。超过上限的报单即便成交，也会在结算环节被削减至10日元。",
+   "q": "日本辅助服务市场的上限价格现在是多少？10日元从何时开始？"
   },
   {
-   "a": "宜以重置价值而非时价投保。日本的财产保险规定，保险金额低于重置价值时按\"比例赔付\"减少保险金，例如本文例中，对重置价值6亿日元以3亿日元投保（投保率50%），发生2亿日元的部分损，保险金削减为1亿日元。保险金额宜按重置价值的全额设定。",
-   "q": "储能电站财产保险的保险金额如何确定？"
+   "a": "一次、二次①、复合产品的上限：自2024年4月1日起为19.51日元，2026年3月14日与日前交易化同步降至15.00日元，2026年9月1日起为10.00日元/ΔkW·30分钟（日期均为实际供需日）。19.51日元和7.21日元由公式得出：三次备用②成交加权平均单价1.06日元，加3倍或1倍标准差。15日元和10日元并非由公式得出，而是为纠正\"顶格成交\"酌情切分的中间水平。",
+   "q": "上限价格是怎样一路下调的？19.51日元→15日元→10日元"
   },
   {
-   "a": "取决于想覆盖的情景：仅覆盖部分损为90〜120天，覆盖至中度损为180天，覆盖至全损为240〜365天。实务上取得90天、180天、365天三份报价，比较保险费与补偿额的取舍。免赔期方面，14天是BESS行业的全球标准。",
-   "q": "储能电站的事业中断保险（BI）赔付天数如何决定？"
-  }
- ],
- "zh-column-equipment.html": [
-  {
-   "a": "是在取得接入系统研究答复后，若变更储能电池、PCS或附属设备，向并网所在的一般输配电企业确认是否需要重新进行接入系统研究的手续。这是OCCTO（电力广域运营推进机构）所定的正式手续，公开了高压用与特别高压用的申请书格式。必要性确认本身不收研究费，回复原则1个月，结果为“无需重新研究”或“需要重新研究”二者之一。",
-   "q": "日本的接入系统研究必要性确认是什么？"
-  },
-  {
-   "a": "多数情形下可以。答复书所载的设备规格是研究时的前提条件，并不强制使用该设备。答复书确定的是接入点、并网电压、并网工程费分摊的概算额、电网侧所需的增强工程这些电网侧的条件，在不改变这些条件的范围内，企业侧的设备可以变更。是否影响电网不明确的厂商变更或PCS规格变更，通过必要性确认来确认。",
-   "q": "接入系统研究答复后，能否更换储能电池或PCS的厂商？"
-  },
-  {
-   "a": "典型情形是发电出力增加（如50MW扩至60MW）、改接到别的变电站、并网电压由66kV改为154kV，以及对电网的电气特性大幅改变。再次接入系统研究的周期为2〜3个月，费用约20万日元。东北电力网络称规格变更“原则上”须重新研究，但既为“原则上”，以必要性确认判定为“不需要”的余地充分存在。",
-   "q": "什么情况下需要重新进行接入系统研究？费用多少？"
-  }
- ],
- "zh-column-grid-rules.html": [
-  {
-   "a": "指事业化可能性低、只占住电网容量的申请，例如防灾公园、有他人建筑物的土地、地目上明显无法转用的场所。这类申请使认真推动事业化的企业的接入系统研究陷入积压。截至2025年3月底，接入系统研究申请累计约1.1亿kW，而实际完成并网的电网级储能仅约23万kW。",
-   "q": "日本电网的“空占”是什么"
-  },
-  {
-   "a": "企业在申请接入系统研究时，提示“上位系统增强的可受容性有无”与“并网工程费分摊的上限额”。审查途中判明将超过所提示的条件时，即迅速回复“否”。连接配电系统的高压发电等设备自2026年4月起开始；特别高压（日本的电压分类）的导入时期，在本文写作的2026年4月时点尚未确定。",
-   "q": "“上限额事前提示”制度是什么"
-  }
- ],
- "zh-column-grid.html": [
-  {
-   "a": "并网工程费分摊分为两类：企业专用电源线敷设等、全额由企业负担的“特定负担”，以及全区域基干电网增强、通过输配电费用回收的“一般负担”。距最近的输电铁塔或变电站较远时，需敷设数km专用线，费用呈数量级膨胀。能否接入无需增强、尚有可用容量的电网，会让并网工程费分摊在数亿日元到数十亿日元之间变动。",
-   "q": "并网工程费分摊的“特定负担”与“一般负担”是什么？"
-  },
-  {
-   "a": "向一般输配电企业的事前咨询免费，正式的接入系统研究每件约20万日元。答复原则上不足500kW为2个月，其余为3个月，申请集中时会更长。答复书载明并网可否、所需工程概要、概算工期与并网工程费分摊，有效期为1年。",
-   "q": "日本的接入系统研究（接続検討）要花多少钱、多长时间？"
-  },
-  {
-   "a": "因为储能在充电与放电两个方向都会影响电网。充电时的顺潮流引起电压下降，放电时的逆潮流引起电压上升；光伏只需逆潮流的容量，储能则需要双向的可用容量。北海道分区顺潮流侧的可用容量不足趋于严重，已导入“N-1充电停止装置”与“早期连系追加对策”（2025年4月开始）。",
-   "q": "为什么储能并网比光伏更难？"
-  }
- ],
- "zh-column-nonfirm.html": [
-  {
-   "a": "同意书中含有\"缔结本合同，即表示对无法参与容量市场及辅助服务市场的情形予以容认。\"的文字。这是对未来限制可能性的法律保留，并非现阶段的一律禁止。容量市场在2027年度〜2029年度的主拍卖中、辅助服务市场在当前（至2028年度）准许非确定性电源参与，但两者均为逐年度判断的暂定措施，并非恒久权利。",
-   "q": "非确定性并网的同意书写了什么？还能参与容量市场、辅助服务市场吗？"
-  },
-  {
-   "a": "非确定性并网的放电侧控制，是电网拥堵时在线抑制放电，相对可预见。N-1出力控制（转送切断）是发生N-1故障时瞬时切断储能的出力；充电侧则要求设置N-1充电停止装置。充电侧的限制联动于N-1故障这一突发事件，与放电侧性质不同。故障频率载于接入系统研究答复书的\"N-1故障记录\"，例如\"0.667次/年\"意味着3年内有2次故障记录。",
-   "q": "N-1出力控制（转送切断）与非确定性并网的出力控制有何不同？"
-  }
- ],
- "zh-column-om.html": [
-  {
-   "a": "高压以上的储能电站必须选任电气主任技术者。选任分自行选任与外部选任两种。以委托安全管理业务替代选任的外部委托许可制度（《电气事业法》施行规则第52条第2款），仅适用于出力未满5,000kW、且以7,000V以下并网的光伏电站或储能电站。特别高压的储能电站只能在自行选任与外部选任（或统括、兼任许可）之间二选一。外部委托还要求安全业务承担者原则上能在2小时以内到达事业场，可受托事业场的换算值合计不超过33。",
-   "q": "日本储能电站的电气主任技术者可以外部委托吗？"
-  },
-  {
-   "a": "首先要在合同中写明：EMS、PCS、BESS、BMS异常时，由谁最先切分、着手修复。法律已把直流侧纳入电气主任技术者的安全监督对象，但其履行的承担者若不在合同中另行约定便成空白。同时还要约定路由器设置、IP表、系统图在移交时的交付、通信的修复责任人，年可用率保障的有无与免责范围，还有厂商质保与运维的边界。",
-   "q": "储能电站的运维（O&M）合同应约定哪些事项？"
+   "a": "下一步是有条件的。第110次制度研讨工作组（2026/1/23、资料4）的整理是：若市场竞争状况未见改善，将分阶段下调至10日元、7.21日元/ΔkW·30分钟等水平；若竞争状况出现改善，则不再进一步下调。判断的时点与定量标准在一手资料中没有明示。EPRX规定上限变更须在实际供需日两周前公布，最早能获知的地方是EPRX的上限价格页面。",
+   "q": "上限价格下一步会降到7.21日元吗？"
   }
  ]
 }
