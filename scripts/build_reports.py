@@ -95,6 +95,55 @@ def koma_plain(text):
     return KOMA_RE.sub("30分", KOMA_TOP_RE.sub(r"\g<1>30分の区切り", text))
 
 
+# 号の文の中の、素人が止まる所の言い換え（2026-12-20 素人の目・第2便）。台本（作業域 bin/monthly_report.py・market_area_reasons.py）は次の号から同じ形で書くので、
+# 出ている2026-12号の頁にだけ、この表が当たる（次の号では、元の文がもう新しい形なので何も当たらない）。数字・日付・管区・確かさの印は変えない。
+def _mw_of_man_kw(m):
+    n = int(m.group(1).replace(",", "")) * 10          # 301万kW ＝ 3,010MW（必要量の MW と並べて読めるように）
+    return "で使う電気は、平均%sMWです" % format(n, ",")
+
+
+MONTH_PLAIN_JA = [
+    (re.compile(r"で使う電気は、平均([\d,]+)万kWです"), _mw_of_man_kw),
+    (re.compile(r"にある大きな発電機のうち、((?:[^。]*。){2})ここで大きな発電機とは、10万kW以上で、発電情報公開システムに登録のある物です。"),
+     r"にある、10万kW以上で発電情報公開システムに登録のある大きな発電機のうち、\1"),
+    (re.compile(r"かっこの中の「確かです」「おそらく、です」「まだ分かっていません」は、その理由がどれだけ確かかを示します。"),
+     "かっこの中の「確かです」は、決まりや公表された数字で確かめたこと。「おそらく、です」は、数字からそう読めるが、ほかの説明を消せていないこと。「まだ分かっていません」は、確かめられていないことです。"),
+    (re.compile(r"確報値は、月が終わってから公表される値で、速報値と少し違います。"), ""),
+    (re.compile(r"待機には、反応の速さで7つの種類があります（市場の資料では「商品」と呼びます）。"),
+     "待機には、反応の速さで7つの種類があります（一次調整力・一次調整力（オフライン枠）・二次調整力①・二次調整力②・三次調整力①・三次調整力②・複合商品。市場の資料では「商品」と呼びます）。"),
+    (re.compile(r"この枠は別に売り買いされるので、「一次調整力（オフライン枠）」として別に示します。「一次調整力」は、蓄電池向けの枠（オフライン枠）のぶんを含む全体です。「一次調整力（オフライン枠）」は、そのうちの蓄電池向けの枠のぶんです。2つを足すと、同じぶんを2回数えることになります。"),
+     "この枠は一次調整力の中の1つの部屋ですが、別に売り買いされるので、「一次調整力（オフライン枠）」として別に示します。「一次調整力」は枠のぶんを含む全体なので、2つを足すと同じぶんを2回数えます。"),
+    (re.compile(r"(値段は、1kW の設備を30分待機させた時に受け取る額です（単位は円/kW・30分）。)kW は出せる電気の大きさの単位で、電気の量を表す kWh とは別です。"), r"\1"),
+    (re.compile(r"(1MW は 1,000kW です。家庭およそ300軒が同時に使う電気の大きさです（目安）。)"), r"\1kW は出せる電気の大きさの単位で、電気の量を表す kWh とは別です。"),
+    (re.compile(r"「システム（全国）」は、日本全体を1つの市場とみなしたときの値段です（システムプライス）。管区の間の送電線が混み合うと、北海道から九州までの管区ごとの値段が分かれます（エリアプライス）。"),
+     "電気の値段は、2つで見ます。日本全体を1つの市場とみなした「全国の値段」（システムプライス）と、管区の間の送電線が混み合って、北海道から九州までの管区ごとに分かれた「管区の値段」（エリアプライス）です。"),
+    (re.compile(r"システム（全国）"), "全国"),
+]
+MONTH_PLAIN_EN = [
+    (re.compile(r'The words in parentheses \(certain, probable, not known\) show how sure each explanation is\.'),
+     'The words in parentheses show how sure each explanation is: “certain” means checked against the rules or published figures; “probable” means the figures point that way but other explanations are not ruled out; “not known” means it could not be checked.'),
+    (re.compile(r" ?Final figures are values published after the month ends, and they differ slightly from preliminary figures\."), ""),
+    (re.compile(r'There are 7 types of standby, by speed of response \(market documents call them "products"\)\.'),
+     'There are 7 types of standby, by speed of response: Primary reserve, Primary reserve (offline category), Secondary reserve 1, Secondary reserve 2, Tertiary reserve 1, Tertiary reserve 2 and the Composite product (market documents call them "products").'),
+    (re.compile(r'This category is traded separately, so we show it separately as "Primary reserve \(offline category\)"\. "Primary reserve" is the whole, including the category open to batteries \(offline category\)\. "Primary reserve \(offline category\)" is the part of it in the category open to batteries\. Adding the 2 together counts the same part twice\.'),
+     'This category is one room inside Primary reserve, but it is traded separately, so we show it separately as "Primary reserve (offline category)". "Primary reserve" is the whole, including that category, so adding the 2 together counts the same part twice.'),
+    (re.compile(r"( \(unit: yen/kW per 30 min\)\.) kW is a unit of how much electricity can be put out\. It is different from kWh, which shows an amount of electricity\."), r"\1"),
+    (re.compile(r"(1 MW is 1,000 kW\. That is about the amount of electricity that about 300 homes use at the same time \(a rough guide\)\.)"), r"\1 kW is a unit of how much electricity can be put out; it is different from kWh, which shows an amount of electricity."),
+    (re.compile(r'"System \(nationwide\)" is the price when all of Japan is treated as 1 market \(system price\)\. When the power lines between grid areas get congested, the prices of the grid areas from Hokkaido to Kyushu split apart \(area prices\)\.'),
+     'The electricity price is read in 2 ways: the "nationwide price" (system price), when all of Japan is treated as 1 market, and the "area price", which splits by grid area from Hokkaido to Kyushu when the power lines between areas get congested.'),
+    (re.compile(r"the System \(nationwide\) price"), "the nationwide price"),
+    (re.compile(r"in System \(nationwide\),"), "in the nationwide figure,"),
+    (re.compile(r"Among the large generating units in ([A-Za-z]+), ([^.]*\.) Large here means 100 MW and above, as registered in the public HJKS system\."),
+     r"Among the large generating units (100 MW and above, as registered in the public HJKS system) in \1, \2"),
+]
+
+
+def month_plain(text, lang):
+    for pat, new in (MONTH_PLAIN_JA if lang == "ja" else MONTH_PLAIN_EN):
+        text = pat.sub(new, text)
+    return text
+
+
 def plain(text, key=None):
     """key が PLAIN_FROM より前の号なら text のまま（前の号の頁を変えない）。key=None は一覧・トップ（今の1枚）＝常に言い換える。"""
     if key is not None and key < PLAIN_FROM:
@@ -606,9 +655,9 @@ def linkify(escaped, lang="ja"):
 def render_section(sec, figs, month_key, used, lang="ja"):
     src_pre = "出典:" if lang == "ja" else "Source"
     ln = (lambda t: linkify(esc(t), lang)) if OUTLOOK_SEC_RE.search(sec["title"]) else esc
-    if lang == "ja" and month_key >= PLAIN_FROM:      # 文の中の「コマ」→「30分」（前に出した号の頁は1字も変えない）
+    if month_key >= PLAIN_FROM:      # 文の中の「コマ」→「30分」と、素人が止まる所の言い換え（前に出した号の頁は1字も変えない）
         _ln = ln
-        ln = lambda t: _ln(koma_plain(t))  # noqa: E731
+        ln = (lambda t: _ln(month_plain(koma_plain(t), "ja"))) if lang == "ja" else (lambda t: _ln(month_plain(t, "en")))  # noqa: E731
     base = "/research" if lang == "ja" else "/en/research"
     out = [f'<section class="md" id="s{sec["num"] or ""}"><div class="container rp-body">']
     if sec["num"]:

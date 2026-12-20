@@ -970,6 +970,28 @@ def simple_tests(d):
         assert htmllib.unescape(html).count("その理由がどれだけ確かかを示します" if J else "show how sure each explanation is") == 1, "確かさの印の意味は「きょうの要点」の頭に1回"
         assert ("kWh とは別です" if J else "different from kWh") in htmllib.unescape(html.split('<section id="words">')[1].split("</section>")[0]), "kW と kWh の違いは、このページの言葉に"
         assert "コマ" not in re.sub(r"(?s)<script.*?</script>", "", html).replace("「コマ」です", "") and "コマ" not in b.WORDS_NOTE_JA, "文の中に「コマ」を使わない（正式名の対応表の1回だけ）"
+        # 2026-12-20 素人の目・第2便: 先頭の図の前の言葉と3つの市場・値段の幅の意味・図の説明の言葉をほどく・同じ注を繰り返さない
+        fw = re.search(r'<p class="fl-key fl-first">(.*?)</p>', html)
+        assert fw and ('id="c56map"' not in html or html.index('class="fl-key fl-first"') < html.index('id="c56map"')), "言葉と3つの市場の2行は、先頭の図より前に"
+        assert ('href="#words"' in fw.group(1)) and ("待機＝頼まれたらすぐ出力を変えられる状態で待つこと" if J else "standby = being ready to change output") in htmllib.unescape(fw.group(1)), "待機・MW・管区・速報値と、くわしくの行き先"
+        assert ("容量市場は4年先の電気の供給力を前もって買う市場" if J else "capacity market buys electricity supply capacity four years ahead") in htmllib.unescape(fw.group(1)), "3つの市場"
+        vt_all = htmllib.unescape(visible_text(b.flash_plain(html, "ja" if J else "en")))
+        assert ("10回のうち8回が入る範囲" if J else "holds 8 times in 10") in vt_all, "幅の意味を札に"
+        if J:
+            assert "過去の試し（昔のデータで同じ方法の見通しを出し、あとで実際の値と比べたもの）" in vt_all and "真ん中の値＝日ごとの値段を小さい順に並べた" in vt_all, "過去の試しと真ん中の値を初めて出る所で言う"
+        assert not re.search(r"この値段は、[^。<>]{1,10}にある発電所や蓄電池の申し込みのうち、買われた分の平均です。" if J else r" It is the average price of the offers bought from power plants and batteries located there\.", vt_all), "管区の箱ごとに繰り返さない（頭の説明に1回）"
+        ok_note = b.c56note_plain("全部の市場（一次調整力）に出し、待機を売るだけで。容量市場は、どの月も2027年度向け追加の値段で落札した場合の額（月113〜147万円）を足しています。" if J else
+                                   "All markets are used. The capacity market is included at the amount you would receive if won at the price of the additional auction for fiscal 2027 (¥1.13–1.47M a month), the same in every month.", "ja" if J else "en")
+        assert ("月113〜147万円" if J else "¥1.13–1.47M a month") in ok_note and ("落札" if J else "if won") not in ok_note and ("4年先" if J else "four years ahead") in ok_note, "地図の注: 月の額はそのまま・落札を使わない"
+        assert b.c56note_plain("月の額が読めない注", "ja") == "月の額が読めない注", "読めない時は元の注のまま"
+        fp = b.flash_plain("北陸の電気が23円を超え、北海道では、余裕（広域予備率）が10%を切る30分が、1日48回のうち5回から42回に増えます。余裕が10%を切る時間は、三次調整力②の必要量に、小さい方の数字を使う決まりです。"
+                           "確かめた大きさ: x。差は0.065円で、偶然でも出る大きさでした。中部で、X発電所が、また動ける予定です（発電情報公開システム＝発電所の停止の届け出の公開）。東京で、Y発電所が、また動ける予定です（発電情報公開システム＝発電所の停止の届け出の公開）。"
+                           "の足し引き（あす: 2.17円→2.47円）", "ja") if J else None
+        if J:
+            assert "北陸の電気の値段（1kWh あたり）が23円を超え" in fp and "1日48個のうち5個から42個" in fp and "小さい方の版に替わる決まり" in fp, "電気の値段の単位・48個・小さい方の版"
+            assert "過去のデータでの大きさ: x" in fp and "たまたま出た差と見分けられない大きさでした" in fp and "止まっていた期間を終えて、また動ける予定です" in fp, "見出し・偶然・また動ける"
+            assert fp.count("発電情報公開システム＝発電所の停止の届け出の公開") == 1, "停止の注は最初の1回だけ"
+            assert "足し引き（あす: 足す前 2.17円 → 足した後 2.47円）" in fp, "矢印の左右の意味"
         # きょうの要点: 全国の文と9管区の文（選んだ管区に替わる）・これから7日
         assert td.count('<span class="fl-nat">') == 1 and len(re.findall(r'<span class="fl-ao" data-area="([a-z]+)" hidden>', td)) == 9
         assert htmllib.unescape(td.split('<span class="fl-nat">')[1].split("</span>")[0]) == b.lead_text(x, L, lang, b.NAT)[0]
@@ -1117,7 +1139,7 @@ def why_tests(x, lang, html, o, J_):
     assert p["pk"] == "band" and len(p["p"]) == 28 and p["p"][0] == [2.0, 1.6, 2.5] and p["p"][-1] is None, p.get("p")
     assert J_["areas"]["tokyo"]["1-0"]["pk"] == "line" and J_["areas"]["tokyo"]["1-0"]["p"][0] == 1.4
     assert "p" not in J_["areas"]["tokyo"]["3-1"], "あすを出していない商品（週だけ）には過去の「あす」を重ねない"
-    assert ("前の日の時点の「あす」の見通し（その日までのデータだけで計算し直した過去の試し）" if J else "as of the day before (past tests, recalculated from data up to each day)") in htmllib.unescape(ac)
+    assert ("その前の日に出した見通し（その日までのデータだけで計算し直した過去の試し）" if J else "outlook published the day before (past tests, recalculated from data up to each day)") in htmllib.unescape(ac)
     assert "fl-pb" in html and "fl-pl" in html and 'id="track"' not in html, "台本が帯と点線を描く・成績の1文は数がそろうまで出さない"
 
 
