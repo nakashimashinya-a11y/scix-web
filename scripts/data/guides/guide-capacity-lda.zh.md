@@ -39,7 +39,7 @@ more: 详见：[LDA（长期脱碳电源拍卖）是什么 ― 20年收到固定
 
 按这一坐标可分为四类：由包销方全额承担的纯容量租赁；下行由包销方承担、上行分配的保底＋收益分成；由设备持有者保留风险的全方位优化委托运营；部分租赁＋部分市场化的混合型。合约要谈定的，是可用率保证（未达则扣减费用）、容量保证（含老化衰减）、费用是否与CPI挂钩、充电电源的供给责任、调度权与循环上限，以及信用增级（母公司担保、L/C、评级触发条款）。
 
-more: 详见：[什么是容量租赁（Tolling）合约](/zh-column-long-term-contract)
+more: 详见：[什么是 Tolling 合同](/zh-column-long-term-contract)
 
 ## 什么是全市场型（Full Merchant）
 
@@ -89,7 +89,7 @@ more: 详见：[长期脱碳电源拍卖中的储能 ― 第1〜3次的中标，
 
 出处：东京燃气（2024-04-24·2025-06-30）、HDRE（2026-04-16）、MIRARTH（2025-09-08）、共同社PR Wire（Bison·2025-07-07）。
 
-more: 详见：[什么是容量租赁（Tolling）合约](/zh-column-long-term-contract)
+more: 详见：[什么是 Tolling 合同](/zh-column-long-term-contract)
 
 ## 需要注意的地方
 
@@ -116,7 +116,7 @@ more: 详见：[什么是容量租赁（Tolling）合约](/zh-column-long-term-c
 
 把长期合约也算进来，该问的是：用市场化、容量租赁、保底、LDA中的哪一种，锁定几年、锁定多少钱，以及对手方是谁。而无论参加主拍卖还是LDA，能否确保并网成本低的合适地块，都是收益性的最大变数。
 
-more: 详见：[容量市场的主拍卖与 LDA 有什么不同](/zh-column-auction)／[merchant（商户型）是什么](/zh-column-merchant)／[什么是容量租赁（Tolling）合约](/zh-column-long-term-contract)
+more: 详见：[容量市场的主拍卖与 LDA 有什么不同](/zh-column-auction)／[merchant（商户型）是什么](/zh-column-merchant)／[什么是 Tolling 合同](/zh-column-long-term-contract)
 
 ## @faq
 

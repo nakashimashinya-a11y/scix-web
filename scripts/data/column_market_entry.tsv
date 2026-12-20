@@ -47,6 +47,9 @@ column	dest	top	end
 /column-eprx	/catalog/type/completed	EPRXの市場に参加するのは、完成して動き出した蓄電所です。	参加までの流れが分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-equipment	/catalog/type/rights	この記事のメーカー変更は、権利を買った後に機器を選び直すときの手続きです。	機器を選び直せると分かったら、権利渡しの売り案件を見ておけます。
 /column-financing	/catalog/voltage/high-voltage	この記事の高圧2MW/8MWhと同じ高圧の蓄電所も、売りに出ています。	資金の付け方が分かったら、高圧の売り案件を見ておけます。
+/column-financing-review	/catalog/voltage/high-voltage	銀行の見る所が分かったら、高圧の売り案件を見ておけます。	銀行の見る所が分かったら、高圧の売り案件を見ておけます。
+/column-financing-cases	/catalog/voltage/high-voltage	借りた例が分かったら、高圧の売り案件を見ておけます。	借りた例が分かったら、高圧の売り案件を見ておけます。
+/column-financing-collateral	/catalog/voltage/high-voltage	担保の取り方が分かったら、高圧の売り案件を見ておけます。	担保の取り方が分かったら、高圧の売り案件を見ておけます。
 /column-foreign-investor	/catalog/voltage/extra-high-voltage	関門を先に知っておけば、特別高圧の売り案件をそのまま比べられます。	越える関門が分かったら、特別高圧の売り案件を見ておけます。
 /column-four-labels	/catalog/voltage/high-voltage	規制・税・立地の4つの目は、高圧の売り案件を見るときにもそのまま使えます。	4つのラベルが分かったら、高圧の売り案件を見ておけます。
 /column-grid	/catalog/type/rights	工事費負担金の額は、接続検討の回答が出た権利なら書類で分かります。	費用の差が分かったら、回答が出た権利渡しの案件を見ておけます。
@@ -66,6 +69,7 @@ column	dest	top	end
 /column-lda	/	LDAに出すかどうかは、案件の規模と段階で変わります。	制度の仕組みが分かったら、売り案件を一覧で見られます。
 /column-lda-rounds	/	LDAに出せるかは、蓄電所の大きさと続けて出せる時間で変わります。	これまでの結果と第4回の枠が分かったら、売り案件を一覧で見られます。
 /column-long-term-contract	/catalog/voltage/extra-high-voltage	この記事で比べる47MWは、特別高圧の蓄電所の規模です。	契約の比べ方が分かったら、特別高圧の売り案件を見ておけます。
+/column-long-term-contract-japan	/catalog/voltage/extra-high-voltage	国内の契約の年限が分かったら、特別高圧の売り案件を見ておけます。	国内の契約の年限が分かったら、特別高圧の売り案件を見ておけます。
 /column-low-voltage	/catalog/voltage/low-voltage	この記事の3つのちがいは、低圧の売り案件を見るときにも確かめる点です。	太陽光とのちがいが分かったら、低圧の売り案件を見ておけます。
 /column-low-voltage-safety	/catalog/voltage/low-voltage	この記事の3つのちがいは、低圧の売り案件を見るときにも確かめる点です。	要る人と届出が分かったら、低圧の売り案件を見ておけます。
 /column-low-voltage-apply	/catalog/voltage/low-voltage	この記事の3つのちがいは、低圧の売り案件を見るときにも確かめる点です。	申込みの順番が分かったら、低圧の売り案件を見ておけます。
@@ -85,6 +89,7 @@ column	dest	top	end
 /column-project-price	/catalog/type/completed	この記事の値段の帯に当たる完成渡しの案件も、売りに出ています。	値段の帯が分かったら、完成渡しの売り案件を見ておけます（価格は無料の登録のあと）。
 /column-regional-revenue	/catalog/area/tohoku	この記事で管区別の首位だった東北の蓄電所も、売りに出ています。	管区ごとの収益を読んだら、東北エリアの売り案件も見ておけます。
 /column-revenue	/catalog/type/completed	3つの収益を重ねて稼ぐのは、完成して動き出した蓄電所です。	収益の組み立て方が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-revenue-payment	/catalog/type/completed	入金の日と手元に残る額が分かったら、完成して引き渡される蓄電所を見ておけます。	入金の日と手元に残る額が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-somosomo	/	この連載で話す蓄電池は、売りに出ている物を一覧で見られます。	18の疑問を読んだら、売りに出ている蓄電所を一覧で見られます。
 /column-somosomo-10	/	データセンターの話に出てくる蓄電池は、売りに出ている物を一覧で見られます。	席の不足の話を読んだら、売りに出ている蓄電所を一覧で見られます。
 /column-somosomo-11	/catalog/area/kyushu	この記事で出力制御の話に出てくる九州の蓄電所も、売りに出ています。	太陽光の見通しを読んだら、九州エリアの売り案件も見ておけます。

@@ -93,7 +93,7 @@ Sellers frequently want settlement within about a month, while a corporate loan 
 
 Battery equipment can be taken as collateral — for example through a security assignment over aggregate movables. What decides whether debt is available is not the collateral but the contract: how much of the revenue is fixed, and for how long. Five archetypes of domestic debt were disclosed between 2023 and 2026. Project finance on a single site is structurally disadvantaged: its fixed costs — due diligence, documentation, agency work — cannot be absorbed into the interest rate on a project of a few hundred million yen. The practical designs are cash first and refinancing once operating, locking in a long-term contract before raising debt, or leasing.
 
-more: Read more → [Why Grid-Scale Storage Is Bought With Cash, Not Debt](/en/column-financing)
+more: Read more → [Why are battery storage plants bought with cash? — What full equity means](/en/column-financing)
 
 ## For overseas investors — the gates to clear before you buy
 

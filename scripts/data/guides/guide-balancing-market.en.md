@@ -26,7 +26,7 @@ The balancing market trades balancing capacity, not electrical energy itself. Th
 
 The market is run by EPRX, the Electric Power Reserve Exchange, a general incorporated association. It took on this role in line with the start of trading for all balancing market products in April 2024. EPRX is a separate entity and a separate market from JEPX (Japan Electric Power Exchange). A battery faces three markets: JEPX trades electrical energy (kWh), EPRX trades balancing capacity (ΔkW = standby), and the Capacity Market run by OCCTO secures future supply capability (kW). How the three are combined (stacked) decides a battery's business viability.
 
-more: Read more: [What is Japan's balancing market? — 5 kinds of standby, and how composite products work](/en/column-balancing-market) / [What is EPRX](/en/column-eprx) / [The 3 revenue sources of batteries](/en/column-revenue)
+more: Read more: [What is Japan's balancing market? — 5 kinds of standby, and how composite products work](/en/column-balancing-market) / [What is EPRX](/en/column-eprx) / [How much does a battery storage plant earn?](/en/column-revenue)
 
 ## The five products, and Primary Reserve where batteries are strongest
 
@@ -106,7 +106,7 @@ more: Read more: [What is EPRX (steps to participate)](/en/column-eprx) / [When 
 
 - Buying: projects that hold a connection study response are for sale on [Chikudensho Market](https://dealroom.scix.co.jp/en), open to view without registration. Project-specific information not covered in our articles is available after free registration.
 - Selling a project that holds a connection study response: we either buy the project ourselves or introduce you to a buyer. → [Contact us](/en/contact)
-- Read the revenue side: [The 3 revenue sources of batteries](/en/column-revenue) / [Revenue by area](/en/column-regional-revenue) / [How capacity market clearing prices have moved](/en/column-capacity-market)
+- Read the revenue side: [How much does a battery storage plant earn?](/en/column-revenue) / [Revenue by area](/en/column-regional-revenue) / [How capacity market clearing prices have moved](/en/column-capacity-market)
 - Terms: [Glossary](/en/glossary) / all columns: [Knowledge](/en/knowledge)
 
 ## @faq
