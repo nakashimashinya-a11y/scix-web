@@ -36,7 +36,7 @@ def read(p):
 # 1. data.json
 CAPV = [134, 146, 113, 141, 142, 138, 145, 147, 138]      # COLUMN 56 の容量市場（万円/月・北海道〜九州）
 CAPV = dict(zip(E.AREA_ORDER, CAPV))
-REV_1111 = dict(zip(E.AREA_ORDER, [1673, 1296, 588, 947, 1145, 1328, 926, 763, 1509]))   # COLUMN 56 の 2026年11月の売上（全部の市場＋容量・料金を引く前）
+REV_1111 = dict(zip(E.AREA_ORDER, [1641, 1295, 588, 947, 1127, 1344, 926, 763, 1507]))   # COLUMN 56 の 2026年11月の売上（12/20 待機の数え方の直しの後）（全部の市場＋容量・料金を引く前）
 d = E.load()
 ok([a["ja"] for a in d["areas"]] == E.AREA_ORDER, "管区の並び")
 ok(len(E.COMBOS) == 15 and sorted(d["data"][d["months"][0]][0]["c"]) == sorted(E.COMBOS), "組み合わせが15通りでない")

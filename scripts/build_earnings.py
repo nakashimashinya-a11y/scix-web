@@ -66,6 +66,7 @@ T = {
         "notes_h": "数え方と出どころ",
         "notes": [
             "当社の計算です。毎日、前の日までに分かっている値段で札を出したとして数えています。需給調整市場の札の値段は、前の7日の同じ時間帯の平均落札価格です。"
+            "札の値段が、その管区で落札されたいちばん高い値段を超えた時は、ほかの管区とまとめて買う範囲で、まだ買う量が足りない時だけ落札されたとして数えます。"
             "卸電力市場で充電し放電する時間は、前の日の値段で決めます（1日に1回まで）。",
             "待機に出す間は、電池にいつも30分ぶん（1MWh）の電気を残します。待機の多くは、指示が来たら30分続けて電気を出せることが、売る時の決まりだからです。卸電力市場で充電し放電するのは、残りの3時間半ぶんです。",
             "最初の表示は、全部の市場（一次調整力・複合商品・二次・三次調整力・卸電力市場）に出し、容量市場でも落札できた場合です。COLUMN 56 の「全部の市場」と同じ数です。チェックを外すと、その市場に出さなかった場合の額に変わります。市場を増やすと、かえって額が減る月や管区があります（前の日までに分かる値段だけで札を決める計算のため）。",
@@ -81,6 +82,8 @@ T = {
             "送電の料金・再エネ賦課金・取引所の手数料・止まる日（点検や故障）と、アグリゲーターへの手数料は引いていません。税抜です。",
             "毎月、前の月の公表データがそろったあとに、新しい月を足します。",
             "2026年12月16日に、計算を直しました。それまでは、卸電力市場で電気を売り切った後の電池の残りを見ずに、待機を売れる形で数えていました。電池にいつも30分ぶんの電気を残す形に替え、2025年4月からの全部の月を数え直しました。",
+            "2026年12月20日に、計算を直しました。札の値段が、その管区で落札されたいちばん高い値段を超えた時に、ほかの管区とまとめて買う範囲で買う量が足りているかを見ずに、落札されたとして数えていた所がありました。"
+            "2025年4月からの全部の月を数え直しました。直近12か月（2025年12月〜2026年11月）の合計で、北海道と北陸が約1%下がり、ほかの管区はほぼ同じです。",
         ],
         "src_h": "出どころ",
         "more": "どの管区でどう稼ぐか、手元にいくら残るかは、",
@@ -110,7 +113,7 @@ T = {
         "notes_h": "How we count, and sources",
         "notes": [
             "This is our calculation. Each day we assume bids are placed using only prices known by the day before. The bid price in the balancing market is the "
-            "average clearing price of the same time block over the previous 7 days. The hours to charge and discharge in the wholesale market are set from the previous day's prices (at most once a day).",
+            "average clearing price of the same time block over the previous 7 days. When a bid is above the top price cleared in that area, we count it as cleared only when the wider range bought together with other areas is still short of its volume. The hours to charge and discharge in the wholesale market are set from the previous day's prices (at most once a day).",
             "While standing by, the battery always keeps 30 minutes' worth of electricity (1MWh), because most kinds of standby must be able to keep delivering for 30 minutes once instructed. What it charges and discharges in the wholesale market is the remaining three and a half hours' worth.",
             "The first view is the plant selling into every market (primary reserve, composite product, secondary and tertiary reserve, wholesale power) and also winning in the capacity market. "
             "It is the same figure as “every market” in COLUMN 56. Unticking a market shows what the plant earns without it. Adding a market can lower the amount in some months and areas (the calculation sets bids using only prices known by the day before).",
@@ -127,6 +130,8 @@ T = {
             "Network charges, the renewable energy surcharge, exchange fees, days out of service (inspection or faults) and aggregator fees are not deducted. Excluding tax.",
             "A new month is added each month once the previous month's published data are complete.",
             "We corrected the calculation on 16 December 2026. Until then, we counted standby as sold without checking how much electricity was left after the battery had sold out in the wholesale market. We changed it so that the battery always keeps 30 minutes' worth of electricity, and recounted every month from April 2025.",
+            "We corrected the calculation on 20 December 2026. When a bid was above the top price cleared in its area, we had in some cases counted it as cleared without checking whether the wider range bought together with other areas was still short of its volume. "
+            "We recounted every month from April 2025. Over the latest 12 months (December 2025 to November 2026), Hokkaido and Hokuriku fell by about 1% in total, and the other areas are almost unchanged.",
         ],
         "src_h": "Sources",
         "more": "How each area earns, and what is left after charges: ",
