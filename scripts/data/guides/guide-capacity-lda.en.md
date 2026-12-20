@@ -4,7 +4,7 @@ lang: en
 title: Japan Capacity Market, LDA & Tolling Guide | ScienceX
 h1: Capacity Market, LDA, Tolling and Full Merchant — How a Battery's Long-Term Revenue Is Built in Japan
 description: Japan capacity market prices, LDA 20-year income and award rates, tolling and full merchant, in one guide.
-columns: en/column-capacity-market, en/column-capacity-market-battery, en/column-lda, en/column-lda-rounds, en/column-auction, en/column-merchant, en/column-long-term-contract
+columns: en/column-capacity-market, en/column-capacity-market-battery, en/column-capacity-market-rules, en/column-lda, en/column-lda-rounds, en/column-auction, en/column-merchant, en/column-long-term-contract
 published: 2026-11-22
 modified: 2026-12-20
 ---
@@ -108,6 +108,7 @@ more: Read more: [What is a tolling agreement?](/en/column-long-term-contract)
 
 ## What to watch
 
+- Winning in the capacity market comes with promises. If you notify planned stops in advance, up to 180 days a year (8,640 half-hour slots) cost nothing. Stops beyond that, and stops notified after the deadline (counted five times over), cut the amount you are paid; the cuts are capped at 110% of a year's amount ([](/en/column-capacity-market-rules)).
 - The main auction uses single-year contracts, so the clearing price moves every year; sharp falls such as the average going from ¥9,534 in Round 1 to ¥3,109 in Round 2 have actually happened. A design that leans revenue on the capacity market alone is high-risk; it only works on the premise of stacking with JEPX and the balancing market. (en/column-capacity-market)
 - Winning the LDA is not guaranteed. In Round 2 only 1 in 5 bids succeeded, and the biggest differentiators are obtaining the connection study response in advance and low interconnection costs. With 6 continuous hours required from Round 3, 3–4 hour LiB batteries find it difficult to take part. (en/column-lda)
 - Full merchant income also moves when market rules change. The price cap for Primary Reserve, Secondary Reserve 1 and the composite product fell from 19.51 yen to 15 yen (14 March 2026) and to 10 yen (for delivery from 1 September 2026). Whether to change it again will be decided by watching the market; nothing has been decided yet. Plans should also count the case where the cap changes. (en/column-merchant)

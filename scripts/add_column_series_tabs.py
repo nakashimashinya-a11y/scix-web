@@ -242,6 +242,7 @@ SERIES = [
     ("COLUMN 28", [
         ("capacity-market", "home", "全体", "Overview", "总览"),
         ("capacity-market-battery", "yen", "受け取る額", "Payment", "收入"),
+        ("capacity-market-rules", "timer", "守る約束", "Obligations", "约定"),
         ("lda", "calendar", "LDA", "LDA", "LDA"),
         ("lda-rounds", "check", "LDAの結果", "Results", "结果"),
         ("auction", "switch", "ちがい", "Compare", "区别"),
@@ -363,7 +364,6 @@ SUB_FROM = {"COLUMN 57": 1}
 
 # 番号の札が「n-k」の並びにならない連載（古い頁を組み直した組）は、頁の並びのとおりの札を書く
 NUM_AS = {
-    "COLUMN 28": ["COLUMN 28", "28-2", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
     "COLUMN 19": ["COLUMN 19", "COLUMN 13", "19-4", "COLUMN 21", "19-5", "19-2", "19-3"],
     "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "15-4", "COLUMN 29", "COLUMN 16", "15-3"],
     "COLUMN 02": ["COLUMN 02", "02-2", "COLUMN 35", "COLUMN 05", "COLUMN 07", "COLUMN 30", "COLUMN 30-2", "COLUMN 38", "COLUMN 38-2", "COLUMN 38-3", "COLUMN 38-4"],
@@ -371,6 +371,7 @@ NUM_AS = {
     "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "COLUMN 45-5", "22-2", "COLUMN 20", "COLUMN 20-2", "22-3", "COLUMN 31"],
     "COLUMN 32": ["COLUMN 32", "COLUMN 26", "COLUMN 42", "32-5", "32-2", "COLUMN 43", "32-3", "32-4"],
     "COLUMN 44": ["COLUMN 44", "44-2", "44-3", "44-6", "44-4", "44-5"],
+    "COLUMN 28": ["COLUMN 28", "28-2", "28-4", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
 }
 
 

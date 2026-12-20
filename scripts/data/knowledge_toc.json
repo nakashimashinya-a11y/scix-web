@@ -1696,6 +1696,15 @@
           }
         },
         {
+          "slug": "capacity-market-rules",
+          "of": "capacity-market",
+          "t": {
+            "ja": "落札した後の約束と、減る額",
+            "en": "After you win: obligations and cuts",
+            "zh": "中标后的约定与扣减"
+          }
+        },
+        {
           "slug": "lda",
           "main": true,
           "num": "01",
