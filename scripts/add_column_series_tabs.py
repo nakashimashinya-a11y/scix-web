@@ -279,6 +279,17 @@ SERIES = [
         ("bess-buyer-questions-operating", "pulse", "稼働済み", "Operating", "已运行"),
         ("bess-buyer-questions-unasked", "search", "訊かない事", "Unasked", "少问的事"),
     ]),
+    ("COLUMN 40", [
+        ("construction-cost", "home", "建設費", "Build cost", "建设费"),
+        ("construction-cost-yen", "globe", "円と世界", "Yen & world", "日元与全球"),
+        ("construction-cost-extra", "bolt", "外の費用", "Extras", "额外费用"),
+        ("construction-cost-quote", "doc", "見積もり", "Quotes", "报价"),
+        ("project-price", "yen", "買う値段", "Buy price", "买价"),
+        ("project-price-area", "map", "管内", "By area", "分区"),
+        ("project-price-forms", "switch", "買い方", "How to buy", "买法"),
+        ("project-price-seller", "check", "売る前", "Selling", "出售前"),
+        ("pricing", "tag", "系統権", "Grid rights", "系统权"),
+    ]),
 ]
 
 LANGS = {
@@ -372,6 +383,7 @@ NUM_AS = {
     "COLUMN 32": ["COLUMN 32", "COLUMN 26", "COLUMN 42", "32-5", "32-2", "COLUMN 43", "32-3", "32-4"],
     "COLUMN 44": ["COLUMN 44", "44-2", "44-3", "44-6", "44-4", "44-5"],
     "COLUMN 28": ["COLUMN 28", "28-2", "28-4", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
+    "COLUMN 40": ["COLUMN 40", "40-2", "40-3", "40-4", "COLUMN 49", "COLUMN 49-2", "COLUMN 49-3", "COLUMN 49-4", "COLUMN 08"],
 }
 
 
