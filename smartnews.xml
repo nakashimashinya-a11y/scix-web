@@ -502,6 +502,58 @@
 <media:status>active</media:status>
 </item>
 <item>
+<title>約束を守れなかった時 ― 罰の料金と、お金が入る日</title>
+<link>https://www.scix.co.jp/column-balancing-market-penalty</link>
+<guid>https://www.scix.co.jp/column-balancing-market-penalty</guid>
+<description><![CDATA[待機は、買われた後に、約束どおり待てたかを確かめられます。守れなかった分は、罰の料金で引かれます。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="約束を守れなかった時 ― 罰の料金と、お金が入る日" />
+<p>待機は、買われた後に、約束どおり待てたかを確かめられます。守れなかった分は、罰の料金で引かれます。</p>
+<h2>1. 送配電会社は、30分ごとに2つの事を確かめます</h2>
+<p>確かめる事を、アセスメントと呼びます。蓄電所のある管区の送配電会社が、30分ごとに見ます。見る事は2つです。</p>
+<p>アセスメントⅠは、約束した量を出せる状態だったかを見ます。出せる量を、蓄電所の計画で確かめます。電池の残りが少なく、約束の量に足りないと、守れなかった事になります。</p>
+<p>アセスメントⅡは、実際に指示どおりに動いたかを見ます。出した電気の記録が、決まった幅に入っているかです。オフラインの一次調整力では、1秒ごとの記録を後で出して確かめます（<a href="https://www.scix.co.jp/column-balancing-market-primary">COLUMN 15-2</a>）。</p>
+<h2>2. 罰の料金は、待機の額の1.5倍までです</h2>
+<p>アセスメントⅠで足りなかった時の罰は、待機の額×足りなかった割合×1.5です。足りなかった割合は、約束の量のうち出せる状態になかった量の割合です。</p>
+<p>2MW が2.90円で30分買われた例で見ます。待機の額は5,800円です。1MW しか出せる状態になかったら、足りない割合は50%です。罰は5,800円×0.5×1.5で、4,350円です。手取りは1,450円に減ります。</p>
+<p>全く出せなかったら、罰は8,700円です。待機の額の5,800円を受け取っても、差し引き2,900円を払います。</p>
+<p>アセスメントⅡで、指示どおりに動けなかった時の罰は、待機の額の1.0倍です。さきの例なら5,800円が引かれ、その30分の手取りは0円です。2つが重なっても、罰の合計は待機の額の1.5倍までです。</p>
+<h2>3. 前もって分かれば、申し出ます</h2>
+<p>故障などで出せないと分かったら、すぐに「代替不可申請」をします。市場の仕組みに登録し、送配電会社に電話で知らせます。期限は、その時間帯が始まる1時間前です。後で、出せなかった訳の届けをメールで出します。</p>
+<p>まだ買われる前なら、申し込みを取り消します。買われた後の申し出では、罰の倍率は1.5倍のままです。2MW の全部を申し出ると、2.90円×2,000kW×1.5で8,700円です。全く出せなかった時と同じ額です。倍率が1.0倍に下がるのは、次の2つの時です。</p>
+<ul><li>電線の都合で、出力を止められた時: 電線の事故や、送配電会社の指示による止めです。様式24 で申し出て、送配電会社が認めた時に限ります。</li><li>管区の中の電線が混んだ時: 送配電会社が、前の日の17時より後に、電話とメールで知らせます。代替不可申請をすれば、倍率は1.0倍です。</li></ul>
+<h2>4. 何度も外すと、取引を止められます</h2>
+<p>同じ蓄電所が、同じ商品で、1か月にアセスメントⅡを3回以上外すと、新しい取引を止められる事があります。止められた商品は、もう一度試験で動かし、条件を満たせば戻れます。</p>
+<p>アセスメントⅠを外した時は、EPRX が訳や回数、直す手立てを見て決めます。是正の勧告（直すようにという求め）が出る事があります。直らない時は、取引を止められたり、取引会員から外されたりします。勧告や停止は、EPRX の頁で公表されます。</p>
+<p>EPRX は、外した例も公表しています。登録で、単位の kWh と kW を取り違えた例があります。計画の変更を、市場の仕組みに入れ忘れた例もあります。仕組みの不具合で、蓄電所を周波数に合わせて動く形に切り替えられず、指示に追えなかった例もあります。</p>
+<h2>5. お金は、2か月後の月末に動きます</h2>
+<p>お金は、1か月分をまとめて、2か月後に精算します。4月1〜30日の分なら、次の順です。</p>
+<ul><li>5月: 送配電会社が、計画と実績の数を集めて計算します。</li><li>6月15日まで: 送配電会社が、精算の額を取引会員に知らせます。</li><li>知らせの翌日から6日以内: 受け取る側が、相手に請求書を送ります。</li><li>6月30日まで: 払う側が払います。この日が銀行の休みなら、その前の日です。</li></ul>
+<figure><figcaption><span>図2</span>　4月の分のお金が動くまで</figcaption>
+
+<p>6月15日までに額が届き、6月30日までに払われます。</p></figure>
+<p>待機の額・電気の代金・罰の料金は、差し引きして、払う側と受け取る側を決めます。EPRX の売買手数料も、同じ翌々月に精算します。払う日に遅れると、遅れた分の利息がかかります。</p>
+<p>運用会社（アグリゲーター）に任せている時は、取引会員は運用会社です。オーナーにお金が渡る日と額は、運用会社との契約で決まります。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>運用会社に、罰の料金をだれが持つかを聞きます。オーナーか、運用会社か、分けるかです。</li><li>電池の残りが足りず、代替不可申請や取り消しをした回数を、毎月の報告に入れてもらいます。</li><li>契約で、4月の分のお金がオーナーにいつ入るかを確かめます。</li></ul>
+<p>申し込みは、前の日の何時に決まるのでしょうか。<a href="https://www.scix.co.jp/column-day-ahead">COLUMN 29</a>「前日取引化」で見ます。</p>
+
+<p><b>COLUMN 15</b>この連載は7本です。いま読んだのは4本目です。</p><a href="https://www.scix.co.jp/column-day-ahead"><span><span>次に読む　COLUMN 29 前日取引</span><span>需給調整市場の前日取引化とは</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-balancing-market"><span><span>COLUMN 15 全体</span><span>需給調整市場とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-market-primary"><span><span>15-2 一次調整力</span><span>一次調整力とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-eprx"><span><span>COLUMN 25 取引所</span><span>EPRX（電力需給調整力取引所）とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-market-penalty"><span><span>15-4 罰と精算<span>いまの頁</span></span><span>約束を守れなかった時</span></span></a></li><li><a href="https://www.scix.co.jp/column-day-ahead"><span><span>COLUMN 29 前日取引</span><span>需給調整市場の前日取引化とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-area-data"><span><span>COLUMN 16 管区の値段</span><span>需給調整市場の取引実績</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-market-future"><span><span>15-3 これから</span><span>需給調整市場は、これからどう変わるか</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>アセスメントは、取引ガイド第10版 スライド480「属地TSOは…30分ごとに確認」「ΔkWの供出可否を確認する『アセスメントⅠ』と…応動実績を確認する『アセスメントⅡ』」のとおり。</li><li>罰の料金の式は、同 スライド643・645・646。アセスメントⅡだけを外した例は 5,800×1.0＝5,800円で、手取り0円。代替不可申請の例は 2.90円×2,000kW×1.5＝8,700円。ペナルティ料金Ⅰ＝ΔkW料金×未達率×1.5、未達率＝（ΔkW約定量−供出可能量）÷ΔkW約定量（0が下限）。ペナルティ料金Ⅱ＝ΔkW料金×1.0（Ⅰが同時にかかる時は、Ⅰで引かれた残りの分に1.0倍）。「ペナルティ料金は約定したΔｋW料金の1.5倍が上限」。</li><li>例は、2,000kW×2.90円（2026年11月の一次調整力の全国の平均・速報値）＝5,800円。足りない割合50%で 5,800×0.5×1.5＝4,350円、手取り 1,450円。100%で 5,800×1.5＝8,700円、差し引き −2,900円。図1 の線は、この式で0%から100%まで計算した値。</li><li>代替不可申請の期限は「提供期間の開始時刻の１時間前（１コマ目のGC）」、訳の届けは様式23（同 スライド454）。代替不可申請の罰は、ΔkW約定単価×代替不可申請量×1.5（同 スライド645）。</li><li>倍率が1.0倍になる場合は、同 スライド647（系統起因による出力抑制等・様式24・入札受付の開始の時点で送配電会社から知らせが無かった事などの条件）と、スライド648（地内系統混雑・前日17時以降に電話とメールで通知）。</li><li>取引を止める基準は、EPRX「アセスメント不適合時の処分等の実施基準および公表内容」の「同一リソース…、同一商品における不適合が1暦月内で3回以上となった場合に、そのリソースの新規取引を停止処分とすることがあります」「実働試験を実施しその条件を満たしていることが確認できた場合、取引停止処分を解除」。アセスメントⅠは、故意・過失の程度・再発性・行為の規模など7つの項目で総合判断。外した例は、同じ頁の「アセスメント不適合事例」（アセスメントⅠの11と12・アセスメントⅡの3）。</li><li>精算の時期は、同 スライド667・668（約定料金・ペナルティ料金・調整電力量料金・売買手数料は月1回・翌々月。4月分は6月15日までに精算額通知書）。請求書は通知日の翌日から6日以内、支払期日は同じ月の末日（金融機関の休業日なら、その前の休業日でない日）（取引規程 第51条 第3〜5項）。</li></ul>
+<h2>出典</h2>
+<ul><li>取引ガイド（全商品）第10版 スライド454・480・643〜648・667〜668（電力需給調整力取引所・2026年7月1日実施）<a href="https://www.eprx.or.jp/outline/docs/guide_ver.10_260701.pdf">https://www.eprx.or.jp/outline/docs/guide_ver.10_260701.pdf</a></li><li>取引規程（一連版・2026年7月1日実施）第40条・第41条・第51条（電力需給調整力取引所）<a href="https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf">https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf</a></li><li>アセスメント不適合時の処分等の実施基準および公表内容（電力需給調整力取引所）<a href="https://www.eprx.or.jp/outline/assessment.html">https://www.eprx.or.jp/outline/assessment.html</a></li><li>取引結果（速報値）2026年11月（電力需給調整力取引所）<a href="https://www.eprx.or.jp/information/results.php">https://www.eprx.or.jp/information/results.php</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-balancing-market-penalty">https://www.scix.co.jp/column-balancing-market-penalty</a></p>]]></content:encoded>
+<category>需給調整市場のしくみ,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
 <title>補助金をもらった後の17年 ― 売る・貸す・担保の承認と、3年の報告</title>
 <link>https://www.scix.co.jp/column-tax-obligations</link>
 <guid>https://www.scix.co.jp/column-tax-obligations</guid>
@@ -906,65 +958,6 @@
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-jcstar-auction">https://www.scix.co.jp/column-jcstar-auction</a></p>]]></content:encoded>
 <category>JC-STAR,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>即時償却のしくみ ― 減るのでなく、払う時期が変わる</title>
-<link>https://www.scix.co.jp/column-bess-tax-basics-timing</link>
-<guid>https://www.scix.co.jp/column-bess-tax-basics-timing</guid>
-<description><![CDATA[即時償却は、設備の値段を、使い始めた年に全部経費にできる決まりです。年5億円の利益がある会社が、5億円の蓄電所を買い、その年に使い始める例で見ます。]]></description>
-<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="即時償却のしくみ ― 減るのでなく、払う時期が変わる" />
-<p>即時償却は、設備の値段を、使い始めた年に全部経費にできる決まりです。年5億円の利益がある会社が、5億円の蓄電所を買い、その年に使い始める例で見ます。</p>
-<h2>1. 経費の合計は、どちらも5億円です</h2>
-<p>設備の値段は、ふつうは決まった年数に分けて、少しずつ経費にします。これを減価償却と呼びます。蓄電所を17年で数えると、1年目に経費にできるのは5,900万円です。</p>
-<p>国の投資促進税制の条件に合うと、1年目に5億円の全部を経費にできます。経費が増えると利益が減り、税も少なくなります。少なくなる税は、経費にした額の約28%です。</p>
-<p>1年目の税は、約1億4,000万円少なくなります。17年に分ける時は、約1,700万円です。</p>
-<p>2年目からは逆になります。即時償却をした会社には、経費にできる分が残っていません。17年に分けた会社は、毎年経費が出ます。17年たつと、経費の合計はどちらも5億円です。</p>
-<h2>2. 経費になる年は、動き始めた日で決まります</h2>
-<p>経費にできるのは、設備を使い始めた年からです。買った日や、引き渡しを受けた日とは別です。</p>
-<p>経済産業省の質問集は、2つの日を分けています。1つ目は取得の日で、設備の引き渡しを受けた日です。検収が終わっていない設備は、まだ取得していないと見ます。2つ目が使い始めた日です。機械なら、据え付けと試運転を終えて、物を作り始めた日です。</p>
-<p>太陽光の発電所で、この日が争われた例があります。決算は3月末の会社でした。設備の引き渡しは、2016年3月28日です。電力会社の線に電気がつながったのは、半年後の9月28日でした。</p>
-<p>発電の設備は、電気がつながった日に使い始めたと判断されました。その年度の経費と認められたのは、先に役目を果たしていたフェンスと門だけです。税の争いを扱う国税不服審判所が2018年にこう判断し、2020年に東京地方裁判所も同じ見方をしました。</p>
-<figure><figcaption><span>図2</span>　引き渡しと、電気がつながった日のあいだに決算が来た例</figcaption>
-<div><div><div><i></i><b>2015.12.22</b><span>国の確認</span></div><div><i></i><b>2016.3.28</b><span>設備の引き渡し</span></div><div><i></i><b>2016.3.31</b><span>決算の日</span></div><div><i></i><b>2016.9.28</b><span>電気がつながった日</span></div></div><div><div><em>決算の前の年度</em><p>この年度の経費になった物</p><b>フェンスと門だけ 約681万円</b><span>申告したのは 約1億2,953万円</span></div><div><em>次の年度</em><p>経費が始まる物</p><b>太陽光の発電設備</b><span>電気がつながった日から</span></div></div></div><p>太陽光の争いの日付です。その年度の経費になったのは、フェンスと門だけでした。</p></figure>
-<p>蓄電所なら、電気の出し入れを始めた日が、この日に当たると考えられます。候補は、電力会社の線につながった日、試運転を終えた日、市場で初めて取引した日です。どの日かを名指しした国の資料は、見つかっていません。</p>
-<p>決算の日の近くで動き出す時は、日付が分かる紙をそろえておきます。引き渡しと検収の書類、電力会社からの受電の日の知らせ、試運転の記録、最初の取引の記録です。動かした年度の終わりまでに、経済産業局へ出す申請（事後照合）もあります。決算の数日前に動き出すと、この申請の準備が数日しかありません。</p>
-<h2>3. 1年目に引ききれない分は、翌年から引けます</h2>
-<p>5億円の経費が、その年の利益より大きいと、会社は赤字になります。この赤字は、翌年から10年の間、利益から引けます。これを欠損金の繰り越しと呼びます。</p>
-<p>本業の利益が3億円の会社で見ます。蓄電所の8,000万円を足しても、5億円を引くと1億2,000万円の赤字です。翌年の利益が3億8,000万円なら、そこから全部を引けます。</p>
-<p>1年に引ける額には、上限があります。資本金1億円以下の会社は、その年の利益の全部まで引けます。資本金が1億円を超える会社は、利益の半分までです。資本金5億円以上の会社の100%子会社も、半分までです。</p>
-<p>資本金1億円以下の会社には、もう1つの道があります。赤字を前の年に戻し、前の年に払った法人税を返してもらう方法です。欠損金の繰戻し還付と呼び、戻せるのは1年前までです。</p>
-<p>赤字を作らない選び方もあります。1年目の経費を5億円より少なくし、残りを翌年に回せます。回せるのは、翌年の1年だけです。</p>
-<p>どの道も、青色申告をしている会社の決まりです。</p>
-<h2>4. 申告には、明細書と2枚の証明を付けます</h2>
-<p>即時償却は、確定申告書に明細書を付けた時だけ認められます。即時償却の額を計算した明細書です。このほかに、経済産業局から受け取る確認書と適合証明書を付けます。この2枚を受け取る順番は、<a href="https://www.scix.co.jp/column-investment-tax-schedule">45-3</a> にあります。</p>
-<p>経費にできるのは、決算で帳簿に経費として入れた額までです。法人税法が、償却の経費をこう決めています。決算を締めた後に、申告だけを直して経費を足すことは、この決まりからはできないと読めます。決算を締める前に、帳簿に5億円を入れたかを税理士さんと確かめます。</p>
-<p>1年目の帳簿に入れた額が5億円に届かなかった時は、足りない分を翌年に足せます。2つの年の申告に、明細書を付けた時です。</p>
-<h2>5. 途中で売ると、残りの税をその年に払います</h2>
-<p>売る時は、売値と、帳簿の上の値段の差がもうけになります。即時償却をした設備は、帳簿の値段がほぼ0円です。17年に分けた設備は、5年後に約2億6,700万円が帳簿に残っています。この差のぶん、もうけが大きくなり、税が増えます。</p>
-<p>5年後に売ると、17年に分けた時より税は約7,500万円多くなります。10年後なら約4,000万円、15年後なら約1,100万円です。17年持つと0円です。高く売れれば税はどちらも増えますが、2つの差は売値では変わりません。</p>
-<figure><figcaption><span>図3</span>　売る年に増える税と、遅く払う得</figcaption>
-
-<p>長く持つほど、売る年に増える税は小さくなり、得は大きくなります。例の数字です。</p></figure>
-<p>得になるのは、税を遅く払うぶん、お金を長く使えるからです。手元のお金を本業に回し、年5%増やせると置きます。すると、今の100万円と、1年後の105万円が同じ値打ちになります。この見方で数えると、10年持った時の得は約2,800万円、15年なら約3,200万円です。売る年に増える税を払った後の額です。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>工事の会社と電力会社に、電力会社の線につながる予定の日を聞きます。その日が、決算の日より前かを見ます。</li><li>税理士さんを通して、蓄電所の「使い始めた日」をどの日と見るかを、税務署に聞きます。</li><li>税理士さんに、使い始める年の利益の見込みを聞きます。5億円を1年で引ききれるか、翌年に回すかを決めます。</li></ul>
-<p>投資促進税制の条件に合う蓄電所とは、どんな物でしょうか。<a href="https://www.scix.co.jp/column-bess-tax-basics-threshold">57-2</a> で、5億円と15%を数えます。</p>
-
-<p><b>COLUMN 57</b>この連載は10本です。いま読んだのは2本目です。</p><a href="https://www.scix.co.jp/column-bess-tax-basics-threshold"><span><span>次に読む　57-2 5億と15%</span><span>5億円と15%の数え方</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-bess-tax-basics"><span><span>COLUMN 57 全体</span><span>即時償却と、蓄電所にかかる税金を全部解説</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-timing"><span><span>57-1 即時償却<span>いまの頁</span></span><span>即時償却のしくみ</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-threshold"><span><span>57-2 5億と15%</span><span>5億円と15%の数え方</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-entity"><span><span>57-3 持ち方</span><span>どの会社で持つか</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-holding"><span><span>57-4 持つ間</span><span>持っている間の税金</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-choice"><span><span>57-5 選び方</span><span>即時償却と7%控除</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-subsidy"><span><span>57-6 補助金</span><span>補助金と税</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-prefecture"><span><span>57-7 県と市</span><span>会社のある県と市で変わる税金</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-town"><span><span>57-8 市町村</span><span>蓄電所を置く市町村で、固定資産税はいくら違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-company"><span><span>57-9 会社</span><span>蓄電所の会社を作る・変える・売る</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>例の会社は、1年の利益5億円・資本金1億円以下・黒字の本業がある会社。例の蓄電所は、設備5億円・17年で経費にする。どれも例の数字。</li><li>17年に分ける時は、法律で決まった方法（定率法・償却率0.118・改定償却率0.125・保証率0.04038）で数えた。系統用の蓄電池を名指しした年数は法令になく、実務で広く使われる17年を置いた。法令にある「蓄電池電源設備」の6年は、建物に付ける設備の年数。</li><li>少なくなる税の割合は約28.14%（法人税23.2%に、地方法人税・防衛特別法人税・住民税を足した標準の率）。本業の事業税は少なくならない。蓄電所の事業税は本業と分けて計算するため。</li><li>売る年の税の差は、17年に分けた時に帳簿に残る値段（5年後 約2億6,700万円・10年後 約1億4,100万円・15年後 約4,000万円）に約28.14%を掛けた額。資本金1億円以下の会社は、蓄電所のもうけに事業税1.85%が加わり、5年後 約7,900万円・10年後 約4,200万円・15年後 約1,200万円になる見込み。</li><li>遅く払う得は、割引率5%で今の値打ちに直した額。5年で約1,800万円・10年で約2,800万円・15年で約3,200万円・17年で約3,200万円。</li><li>太陽光の例は、投資促進税制より前の税制での争い。国の確認 2015年12月22日、引き渡し 2016年3月28日、決算の日 2016年3月31日、電気がつながった日 2016年9月28日。申告した経費 1億2,952万7,955円のうち、認められた額は681万3,099円。</li><li>取得の日と使い始めた日の見方は、経済産業省の質問集（設備-10・設備-11）による。蓄電所でどの日に当たるかは、質問集にない。</li><li>赤字の例は、本業の利益3億円＋蓄電所8,000万円−5億円＝−1億2,000万円。翌年は蓄電所の経費が0円なので、利益は3億8,000万円と置いた。</li><li>繰り越せる年数の10年は、2018年4月1日以後に始まった年度の赤字。「資本金1億円以下の会社」は、資本金5億円以上の会社の100%子会社などを除く。上限が半分になる会社でも、作ったばかりの会社の一定の年度などは除かれる。</li><li>繰戻し還付を、資本金1億円を超える会社などは、2028年3月31日までに終わる年度に使えない（会社をたたむ時などを除く）。前の年から続けて青色申告をし、赤字の年の申告を期限までに出している時に使える。</li><li>経費を翌年に回すしくみは、特別償却不足額の繰り越し。1年目の経費を少なくして、準備金として積み立てる方法もある。</li><li>会社をたたむ年度と、清算中の年度は、即時償却を使えない。</li><li>添付する明細書の名前は、法律では「特定機械装置等の償却限度額の計算に関する明細書」。資本金1億円を超える会社などは、給料と国内投資の2つの条件を満たしたことを示す書類も付ける。</li></ul>
-<h2>出典</h2>
-<ul><li>租税特別措置法 第42条の12の7・第52条の2（e-Gov 法令検索・2026年12月1日施行版）<a href="https://laws.e-gov.go.jp/law/332AC0000000026">https://laws.e-gov.go.jp/law/332AC0000000026</a></li><li>特定生産性向上設備等投資促進税制 Q&amp;A集 設備-10・設備-11・事後照合-3、申請要領（経済産業省・2026年10月）<a href="https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html">https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html</a></li><li>法人税法 第31条・第57条・第80条（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/340AC0000000034">https://laws.e-gov.go.jp/law/340AC0000000034</a></li><li>法人税法施行令 第48条の2・第53条、減価償却資産の耐用年数等に関する省令 別表第十（e-Gov 法令検索）</li><li>タックスアンサー No.5762 青色申告書を提出した事業年度の欠損金の繰越控除（国税庁・令和8年4月1日現在）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5762.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5762.htm</a></li><li>タックスアンサー No.5763 欠損金の繰戻しによる還付（国税庁・令和8年4月1日現在）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5763.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5763.htm</a></li><li>タックスアンサー No.5800 一定の大法人等の100％子法人等における中小企業向け特例措置の不適用について（国税庁・令和8年4月1日現在）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5800.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5800.htm</a></li><li>裁決事例集 No.111 平成30年6月19日裁決（国税不服審判所）<a href="https://www.kfs.go.jp/service/JP/111/12/index.html">https://www.kfs.go.jp/service/JP/111/12/index.html</a></li><li>東京地方裁判所 令和2年1月17日判決（税務訴訟資料 第270号-8・順号13368）<a href="https://www.nta.go.jp/about/organization/ntc/soshoshiryo/kazei/2020/pdf/13368.pdf">https://www.nta.go.jp/about/organization/ntc/soshoshiryo/kazei/2020/pdf/13368.pdf</a></li><li>地方税法の施行に関する取扱いについて（道府県税関係）（総務省・平成22年4月1日）<a href="https://www.soumu.go.jp/main_content/000066975.pdf">https://www.soumu.go.jp/main_content/000066975.pdf</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bess-tax-basics-timing">https://www.scix.co.jp/column-bess-tax-basics-timing</a></p>]]></content:encoded>
-<category>蓄電所の税金,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>
 <media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />

@@ -1215,6 +1215,15 @@
           }
         },
         {
+          "slug": "balancing-market-penalty",
+          "of": "balancing-market",
+          "t": {
+            "ja": "約束を守れなかった時の罰の料金と、お金が入る日",
+            "en": "Penalties for missed standby, and when the money arrives",
+            "zh": "未能履约时的罚款与资金到账日"
+          }
+        },
+        {
           "slug": "eprx",
           "main": true,
           "num": "25",
