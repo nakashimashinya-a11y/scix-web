@@ -896,8 +896,8 @@ def main() -> int:
         edit(repo, "column-auction.html", add_p("selftest：「中立」シナリオと中立ケース。"))
         c.guard("週次: 「中立」シナリオ・中立ケースは自称ではない（通す）", wk1("column-auction.html"), True, profile="weekly")
         #   前からある「中立」「neutral」の行のある頁で、離れた所を手直ししても、新しく現れた語ではない＝止めない（ページ全体の前後で比べる）
-        for f, a_, b_ in (("en/column-cubicle-transformer-law.html", "needs three procedures.", "needs these three procedures."),
-                          ("column-regional-revenue.html", "同時市場は遅延", "同時市場は遅れ")):
+        #   日本語の頁で「中立」の行が前からある頁は、収益の組（35）を組み直した後は無くなったので、英語の頁だけで確かめる
+        for f, a_, b_ in (("en/column-cubicle-transformer-law.html", "needs three procedures.", "needs these three procedures."),):
             edit(repo, f, lambda s, a_=a_, b_=b_: s.replace(a_, b_, 1))
             c.guard(f"週次: 前からある「中立」「neutral」の行から離れた所を直すだけなら止めない（{f}）", wk1(f), True, profile="weekly")
 
