@@ -266,6 +266,15 @@ SERIES = [
         ("financing-cases", "doc", "借入の例", "Loans", "借款例子"),
         ("financing-review", "check", "審査", "Review", "审查"),
     ]),
+    ("COLUMN 58", [
+        ("bess-buyer-questions", "home", "全体", "Overview", "总览"),
+        ("bess-buyer-questions-grid", "bolt", "系統", "Grid", "电网"),
+        ("bess-buyer-questions-land", "map", "土地", "Land", "土地"),
+        ("bess-buyer-questions-site", "truck", "現地", "Site", "现场"),
+        ("bess-buyer-questions-equipment", "battery", "機器と名義", "Equipment", "设备与名义"),
+        ("bess-buyer-questions-operating", "pulse", "稼働済み", "Operating", "已运行"),
+        ("bess-buyer-questions-unasked", "search", "訊かない事", "Unasked", "少问的事"),
+    ]),
 ]
 
 LANGS = {
