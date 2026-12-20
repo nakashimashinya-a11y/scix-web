@@ -60,6 +60,59 @@
 <media:status>active</media:status>
 </item>
 <item>
+<title>蓄電所の売上は、だれから、いつ入るか ― 3つの市場の入金と、手元に残る額</title>
+<link>https://www.scix.co.jp/column-revenue-payment</link>
+<guid>https://www.scix.co.jp/column-revenue-payment</guid>
+<description><![CDATA[蓄電所の売上は、3つの市場から、別々の人が、別々の日に払います。売上の計画が合っていても、入る日がずれると、お金の足りない月が出ます。この頁では、払う人・払う日・引かれる物を、2026年11月の数で見ます。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電所の売上は、だれから、いつ入るか ― 3つの市場の入金と、手元に残る額" />
+<p>蓄電所の売上は、3つの市場から、別々の人が、別々の日に払います。売上の計画が合っていても、入る日がずれると、お金の足りない月が出ます。この頁では、払う人・払う日・引かれる物を、2026年11月の数で見ます。</p>
+<h2>1. 卸電力市場は、2営業日後に取引所から入ります</h2>
+<p>卸電力市場で売った電気の代金は、日本卸電力取引所（JEPX）を通って届きます。買った会社が取引所に払い、取引所が売った会社に払います。</p>
+<p>前の日に値段が決まる取引（スポット市場）では、決済の日は、約定の知らせから2つ目の金融機関の営業日です。11月18日（水）に知らせが来た分なら、11月20日（金）に決済されます。代金には、消費税が足されます。</p>
+<p>九州の2MW の蓄電所なら、11月の卸電力市場の稼ぎは約246万円でした（<a href="https://www.scix.co.jp/column-revenue">02</a>）。この分は、11月のうちに、ほぼ毎日入ってきます。</p>
+<h2>2. 需給調整市場は、翌々月の末に送配電会社から入ります</h2>
+<p>需給調整市場で待機を売った代金は、その管区の送配電会社が払います。11月分なら、送配電会社が、翌々月の1月15日までに額を知らせます。</p>
+<p>売った側は、知らせの翌日から6日以内に請求書を送ります。支払いは、その月の末日です。11月の稼ぎは、2027年1月29日（金）に入ります。1月31日が日曜なので、前の営業日になります。</p>
+<p>この時、いくつかの額が差し引きされます。待機を約束どおりに出せなかった時の罰の料金は、その30分の代金の最大1.5倍です。取引所の売買手数料は、2026年度は1kW・30分あたり0.06円（税抜）です。2MW なら30分で120円になります。</p>
+<p>九州の11月の需給調整市場の稼ぎは、約1,123万円でした。この額は、2か月あとに入ります。</p>
+<h2>3. 容量市場は、毎月、広域機関から入ります</h2>
+<p>容量市場のお金は、電力広域的運営推進機関（広域機関）が払います。落札した1年の額を、月ごとに分けて振り込みます。年度は4月から翌年3月までです。2027年度分なら、2027年4月から受け取ります。</p>
+<p>約束の時間に出せなかった月は、罰の額を引いて振り込まれます。振込の手数料は、受け取る側が持ちます。2MW・4時間の蓄電所なら、2027年度分の値段で、月113万〜147万円です（<a href="https://www.scix.co.jp/column-capacity-market-battery">28-2</a>）。</p>
+<h2>4. 自分で市場の会員になるか、運用会社を通すか</h2>
+<p>市場で直接売るには、市場の会員になります。JEPX の取引会員は、純資産が1,000万円以上の会社です。入会金と年会費を納め、信認金100万円を預けます。取引の額に応じた預託金も預けます（最低100万円）。</p>
+<p>需給調整市場の会員も、純資産が1,000万円以上の会社です。インボイス（適格請求書）を出せることも条件です。</p>
+<p>会員にならずに、運用会社（アグリゲーター）を通して市場に出す形もあります（<a href="https://www.scix.co.jp/column-aggregators">53</a>）。この時、3つの市場のお金は、まず運用会社に入ります。オーナーに届く日は、運用会社との契約で決まります。市場から入る日より、後になります。</p>
+<h2>5. 売上から、引かれる物があります</h2>
+<figure><figcaption><span>図2</span>　2026年11月の売上と、手元に残る額</figcaption>
+
+<p>2MW・8MWh の蓄電所1基です。売上から、送電の料金などを引いた額を並べました。</p></figure>
+<p>「<a href="https://www.scix.co.jp/column-bess-earnings">2MW の蓄電所は、どこで、いくら稼げるか</a>」の「手元に残る額」は、売上から4つを引いた額です。送電の料金（託送料金）、再エネ賦課金、取引所の手数料、止まる日の分です。</p>
+<p>2026年11月は、売上の81〜90%が残りました。九州は1,507万円のうち1,350万円、東京は588万円のうち475万円です。売上の小さい管区ほど、残る割合が下がりました。</p>
+<p>ここから、さらに引く物があります。運用会社の手数料、保守、保険、土地代、税です。税は、設備5億円・売上が年1億2,000万円の例で、1年目に約780万円です（<a href="https://www.scix.co.jp/column-bess-tax-basics-holding">57-4</a>）。運用会社の手数料は、契約で決まります（<a href="https://www.scix.co.jp/column-aggregators">53</a>）。</p>
+<h2>6. 動き始めの3か月は、手元のお金で回します</h2>
+<p>需給調整市場の稼ぎは、2か月遅れて入ります。動き始めた月の分が入るのは、3か月目の末です。その間も、送電の料金や運用会社の手数料は払います。</p>
+<p>運転を始める時は、需給調整市場の分が入るまでの支払いを、手元のお金で用意しておきます。借入がある時は、最初の返済の日と、入金の日の順も確かめます。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>運用会社との契約で、オーナーに払う日が、市場の入金の何日後かを確かめます。</li><li>動き始めてからの3か月分の支払いを、手元のお金で用意できるかを確かめます。</li><li>運用会社の明細に、市場ごとの額・罰の料金・手数料・消費税が分けて書かれるかを聞きます。</li></ul>
+<p>管区で、売上はどれだけ違うのでしょうか。35 で、上限10円の後の3か月を比べます。</p>
+
+<p><b>COLUMN 02</b>この連載は11本です。いま読んだのは2本目です。</p><a href="https://www.scix.co.jp/column-regional-revenue"><span><span>次に読む　COLUMN 35 管区</span><span>管区で、蓄電所の売上はどれだけ違うか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-revenue"><span><span>COLUMN 02 全体</span><span>蓄電所の収益はいくらか</span></span></a></li><li><a href="https://www.scix.co.jp/column-revenue-payment"><span><span>02-2 入金<span>いまの頁</span></span><span>蓄電所の売上は、だれから、いつ入るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-regional-revenue"><span><span>COLUMN 35 管区</span><span>管区で、蓄電所の売上はどれだけ違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-biz"><span><span>COLUMN 05 大きさ</span><span>2MW と 30MW で、蓄電所の稼ぎ方はどう違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-cashflow"><span><span>COLUMN 07 20年</span><span>蓄電所の20年のお金の流れ</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract"><span><span>COLUMN 30 トーリング</span><span>トーリング契約とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract-japan"><span><span>COLUMN 30-2 国内の例</span><span>国内のトーリング契約は何年か</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing"><span><span>COLUMN 38 現金</span><span>蓄電所はなぜ現金で買われるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-collateral"><span><span>COLUMN 38-2 担保</span><span>蓄電池は担保に取れるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-cases"><span><span>COLUMN 38-3 借入の例</span><span>蓄電所でお金を借りた例</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-review"><span><span>COLUMN 38-4 審査</span><span>デットサイジングとは</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>卸電力市場の決済の日は、JEPX の取引規程 第22条「約定通知を行った日から起算して２金融機関営業日…後に該当する日」による。11月18日・20日は例の日付。</li><li>需給調整市場の通知・請求・支払いは、取引規程（需給調整市場）第51条による（提供期間の属する月の翌々月15日までに通知・通知日の翌日から6日以内に請求書・同月末日に支払い。末日が金融機関の休業日なら、その前の休業日でない日）。</li><li>罰の料金（ペナルティ料金Ⅰ）は、ΔkW 料金×未達率×1.5。未達率は0〜100% なので、最大でその30分の代金の1.5倍。</li><li>売買手数料0.06円は、EPRX の2026年度の単価（税抜）。120円は0.06円×2,000kW。</li><li>九州の卸電力市場 約246万円・需給調整市場 約1,123万円は、当社の計算の2026年11月の市場ごとの切れ（02 の数字の扱いと同じ）。</li><li>容量市場の支払いは、広域機関の2030年度分の募集要綱「容量確保契約金額（各月）の支払・請求について」による。月113万〜147万円は、当社の計算が2027年度分の追加オークションの値段（1kW・1年 10,361円）で受け取ると置いた額。</li><li>JEPX の会員の条件は、取引会員規程 第3条（純資産1,000万円）・第11条（信認金100万円）と、取引規程細則 第3条（預託金。最低100万円）による。入会金と年会費の額は、JEPX が別に決める。</li><li>需給調整市場の会員の条件は、EPRX の参加申込の頁と取引規程 第4条による。</li><li>手元に残る額は、当社の計算の2026年11月の値。北海道1,460万・東北1,129万・東京475万・中部834万・北陸996万・関西1,186万・中国801万・四国643万・九州1,350万円。売上に対する割合は、東京81%から九州90%。当社の計算は、2026年9月と10月を改定前の送電の料金で数えている。</li><li>税の約780万円は、<a href="https://www.scix.co.jp/column-bess-tax-basics-holding">57-4</a> の例（設備の税 約655万円・売上の税 約126万円）。</li></ul>
+<h2>出典</h2>
+<ul><li>取引規程・取引会員規程・取引規程細則（日本卸電力取引所）<a href="https://www.jepx.jp/">https://www.jepx.jp/</a></li><li>取引規程（需給調整市場）第4条・第51条（電力需給調整力取引所・2026年7月1日）<a href="https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf">https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf</a></li><li>取引ガイド 第10版 2-10・2-12・2-13（電力需給調整力取引所・2026年7月1日実施）<a href="https://www.eprx.or.jp/outline/docs/guide_ver.10_260701.pdf">https://www.eprx.or.jp/outline/docs/guide_ver.10_260701.pdf</a></li><li>需給調整市場の参加申込（電力需給調整力取引所）<a href="https://www.eprx.or.jp/outline/application.html">https://www.eprx.or.jp/outline/application.html</a></li><li>売買手数料単価（電力需給調整力取引所）<a href="https://www.eprx.or.jp/outline/commission.html">https://www.eprx.or.jp/outline/commission.html</a></li><li>容量市場 メインオークション募集要綱（対象実需給年度：2030年度）（電力広域的運営推進機関・2026年7月30日）<a href="https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf">https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf</a></li><li>「<a href="https://www.scix.co.jp/column-bess-earnings">2MW の蓄電所は、どこで、いくら稼げるか</a>」・「<a href="https://www.scix.co.jp/column-bess-earnings-skill">当社の計算のしくみ ── 数式</a>」（サイエンスエックス・2026年12月13日）、<a href="https://www.scix.co.jp/column-bess-tax-basics-holding">COLUMN 57-4</a>（2026年12月19日）</li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-revenue-payment">https://www.scix.co.jp/column-revenue-payment</a></p>]]></content:encoded>
+<category>蓄電所のお金の回り方,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
 <title>低圧の蓄電所を並べて建てられるか ― 分割の決まりと、5年さかのぼる見直し案</title>
 <link>https://www.scix.co.jp/column-low-voltage-split</link>
 <guid>https://www.scix.co.jp/column-low-voltage-split</guid>
@@ -238,6 +291,55 @@
 <media:status>active</media:status>
 </item>
 <item>
+<title>国内のトーリング契約は何年か ― 公表された例で見る</title>
+<link>https://www.scix.co.jp/column-long-term-contract-japan</link>
+<guid>https://www.scix.co.jp/column-long-term-contract-japan</guid>
+<description><![CDATA[トーリング契約（30）の中身は、相手と持ち主の間で決まり、額は公表されません。それでも、相手・場所・年限は、会社の発表で分かります。この頁では、2026年12月までに公表された国内の例を見ます。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="国内のトーリング契約は何年か ― 公表された例で見る" />
+<p>トーリング契約（<a href="https://www.scix.co.jp/column-long-term-contract">30</a>）の中身は、相手と持ち主の間で決まり、額は公表されません。それでも、相手・場所・年限は、会社の発表で分かります。この頁では、2026年12月までに公表された国内の例を見ます。</p>
+<h2>1. 最初の例は、2024年の宮崎の蓄電所です</h2>
+<p>東京ガスは2024年4月、宮崎市の広原蓄電所で、オフテイク契約を結んだと発表しました。出力3万kW・容量12万kWh の蓄電所です。東京ガスが20年のあいだ決まった額を払い、動かす権利を得ます。商業運転は2026年7月の予定でした。</p>
+<p>この蓄電所は、三菱 UFJ 銀行の融資（プロジェクトファイナンス）も受けています。東京ガスの発表は、同行として国内の蓄電所で初めての融資だと書いています（<a href="https://www.scix.co.jp/column-financing-cases">38-3</a>）。</p>
+<h2>2. 2025年に、北海道と福岡が続きました</h2>
+<p>2025年6月、東京ガスは、北海道石狩市の石狩蓄電所（30MW）で20年の契約を結びました。同じ日に、福岡県芦屋町の芦屋蓄電所（50MW）でも結んでいます。どちらも2027年度の運転開始の予定です。これで、東京ガスのオフテイク契約は3件・110MW になりました。</p>
+<h2>3. 2026年は、契約がさらに増えています</h2>
+<p>2026年4月、蓄電所を開発する HDRE（泓徳能源科技日本）は、東京ガスとのオフテイク契約を発表しました。宮崎県日向市・岩手県八幡平市・仙台市・福島県相馬市の蓄電所で、合わせて約190MW、期間は約20年です。</p>
+<p>同じ4月、新潟県小千谷市の49MW の蓄電所で、100億円の債券が出されました。東京ガスとの20年の契約を元にしています（<a href="https://www.scix.co.jp/column-financing-cases">38-3</a>）。7月には、福島県の49.7MW の蓄電所でも、東京ガスとの20年の契約が公表されました。運転開始は2029年度の予定です。</p>
+<h2>4. 高圧の小さな蓄電所にも、例があります</h2>
+<p>神奈川県愛川町の蓄電所は、出力1,997kW の高圧で、2025年9月に運転を始めました。パワーエックスが、蓄電所の賃貸借契約にもとづき、決まった額を払う形です。この例は、年限を公表していません。</p>
+<h2>5. 権利を取る形と、運用を任される形があります</h2>
+<p>東京ガスは、蓄電所を動かす仕事を、3つの形で受けています。自社で建てる形、オフテイク契約で権利を取る形、持ち主から運用を任される形（最適運用サービス）です。</p>
+<p>運用を任される形では、市場の稼ぎは持ち主の物です。2026年7月の発表で、東京ガスが動かす予定の蓄電所は、3つの形を合わせて107.6万kW になりました。2030年代の前半に200万kW を目指すとしています。</p>
+<figure><figcaption><span>図2</span>　東京ガスが動かす予定の蓄電所の量</figcaption>
+
+<p>自社で建てる・権利を取る・運用を任される、の3つの形を合わせた量です。各回の発表の値です。</p></figure>
+<p>量は、2024年4月の5.5万kW から、2年あまりで約20倍になりました。大きく増えたのは2026年4月で、前の発表の32.5万kW から95.5万kW になりました。</p>
+<p>どちらの形かで、市場の値段の上下を負うのが、持ち主か相手かが変わります。申し出の名前でなく、だれが稼ぎを持つかで見分けます。</p>
+<h2>6. 契約は、動き始める2〜3年前に結ばれています</h2>
+<p>公表の例では、契約は、蓄電所が動き始める前に結ばれています。広原は、2024年4月の契約で、運転は2026年7月の予定でした。石狩と芦屋は2025年6月の契約で、2027年度の予定です。福島は2026年7月の公表で、2029年度の予定です。</p>
+<p>建てる前に20年の収入を決めておくと、建てるためのお金を借りやすくなります。小千谷では、この形で100億円の債券が出されました（<a href="https://www.scix.co.jp/column-financing-cases">38-3</a>）。</p>
+<p>公表の例の相手は、東京ガスが6件、パワーエックスが1件です。東京ガスの相手で、1か所の出力が公表された蓄電所は、どれも30MW 以上です。高圧の例は、パワーエックスとの1件だけです。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>自分の蓄電所の大きさで、トーリングの相手がいるかを確かめます。</li><li>申し出を受けたら、オフテイクか、運用を任せる形かを確かめます。</li><li>年限が、借入を返す年数より長いかを確かめます。</li><li>動き始める何年前に契約を結ぶかを、建てる日程と借入の日程に合わせて決めます。</li></ul>
+<p>20年の決まった収入があると、お金は借りやすくなります。それでも、蓄電所はなぜ現金で買われることが多いのでしょうか。<a href="https://www.scix.co.jp/column-financing">38</a> で見ます。</p>
+
+<p><b>COLUMN 02</b>この連載は11本です。いま読んだのは7本目です。</p><a href="https://www.scix.co.jp/column-financing"><span><span>次に読む　COLUMN 38 現金</span><span>蓄電所はなぜ現金で買われるか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-revenue"><span><span>COLUMN 02 全体</span><span>蓄電所の収益はいくらか</span></span></a></li><li><a href="https://www.scix.co.jp/column-revenue-payment"><span><span>02-2 入金</span><span>蓄電所の売上は、だれから、いつ入るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-regional-revenue"><span><span>COLUMN 35 管区</span><span>管区で、蓄電所の売上はどれだけ違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-biz"><span><span>COLUMN 05 大きさ</span><span>2MW と 30MW で、蓄電所の稼ぎ方はどう違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-cashflow"><span><span>COLUMN 07 20年</span><span>蓄電所の20年のお金の流れ</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract"><span><span>COLUMN 30 トーリング</span><span>トーリング契約とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract-japan"><span><span>COLUMN 30-2 国内の例<span>いまの頁</span></span><span>国内のトーリング契約は何年か</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing"><span><span>COLUMN 38 現金</span><span>蓄電所はなぜ現金で買われるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-collateral"><span><span>COLUMN 38-2 担保</span><span>蓄電池は担保に取れるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-cases"><span><span>COLUMN 38-3 借入の例</span><span>蓄電所でお金を借りた例</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-review"><span><span>COLUMN 38-4 審査</span><span>デットサイジングとは</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>東京ガスの運用予定の量は、東京ガスの発表の値。2024年4月5.5万kW、2025年3月22万kW、2025年6月30万kW、2025年11月32.5万kW、2026年4月95.5万kW、2026年7月107.6万kW。</li><li>図2の値は、東京ガスの各回の発表の値（万kW）。2026年4月は、前の2025年11月の32.5万kW から95.5万kW。約20倍は 107.6÷5.5（約19.6倍）。</li><li>「東京ガスが6件」は、図1の東京ガスの札の数（広原・石狩・芦屋・HDRE の4か所〔1件と数えた〕・小千谷・福島）。パワーエックスは愛川の1件。</li><li>HDRE の約190MW・約20年は、HDRE の発表による。同じ時期の東京ガスの発表は、青森の2か所の運用を任される契約だけを書いている。</li><li>107.6万kW に HDRE の約190MW が入っているかは、発表からは分からない。</li><li>図1の出力は、各社の発表の値。足し合わせた数は出さない。</li><li>広原の融資は、東京ガスの発表（2024年4月24日）による。額は公表されていない。</li></ul>
+<h2>出典</h2>
+<ul><li>系統用蓄電池に関するオフテイク契約の締結について（東京ガス・2024年4月24日）<a href="https://www.tokyo-gas.co.jp/news/press/20240424-01.html">https://www.tokyo-gas.co.jp/news/press/20240424-01.html</a></li><li>系統用蓄電池に関するオフテイク契約の締結について（東京ガス・2025年6月30日）<a href="https://www.tokyo-gas.co.jp/news/press/20250630-01.html">https://www.tokyo-gas.co.jp/news/press/20250630-01.html</a></li><li>泓徳能源、東京ガスと提携 約340MW規模の系統用蓄電池協業で日本事業を推進（HDRE・2026年4月16日）<a href="https://kyodonewsprwire.jp/release/202604167560">https://kyodonewsprwire.jp/release/202604167560</a></li><li>国内初の系統用蓄電所開発資金を使途とするプロジェクトボンドの組成について（みずほ証券・CHC Japan・オリックス銀行・2026年4月17日）<a href="https://zaikei.co.jp/releases/3398611/">https://zaikei.co.jp/releases/3398611/</a></li><li>岡山県美作市の系統用蓄電所に関する最適運用サービス契約を締結（東京ガス・2026年7月15日）<a href="https://www.tokyo-gas.co.jp/news/press/20260715-01.html">https://www.tokyo-gas.co.jp/news/press/20260715-01.html</a></li><li>東京ガスとの系統用蓄電池事業に関する長期オフテイク契約締結について（ヘキサ・エネルギーサービス・2026年7月28日）<a href="https://zaikei.co.jp/releases/3544347/">https://zaikei.co.jp/releases/3544347/</a></li><li>MSB 神奈川愛川蓄電所の商業運転開始について（MIRARTH ホールディングス・2025年9月8日）<a href="https://s3.ap-northeast-1.amazonaws.com/disclose.ifis.co.jp/e9f/140120250908554684.pdf">https://s3.ap-northeast-1.amazonaws.com/disclose.ifis.co.jp/e9f/140120250908554684.pdf</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-long-term-contract-japan">https://www.scix.co.jp/column-long-term-contract-japan</a></p>]]></content:encoded>
+<category>蓄電所のお金の回り方,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
 <title>長期脱炭素電源オークションの蓄電池 ― 第1〜3回の落札と、第4回の枠</title>
 <link>https://www.scix.co.jp/column-lda-rounds</link>
 <guid>https://www.scix.co.jp/column-lda-rounds</guid>
@@ -274,6 +376,163 @@
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-lda-rounds">https://www.scix.co.jp/column-lda-rounds</a></p>]]></content:encoded>
 <category>容量市場と20年の固定収入,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>デットサイジングとは ― 銀行は蓄電所の稼ぎのどこを見るか</title>
+<link>https://www.scix.co.jp/column-financing-review</link>
+<guid>https://www.scix.co.jp/column-financing-review</guid>
+<description><![CDATA[蓄電所の稼ぎは、市場の値段で動きます。銀行は、その稼ぎを低めに見て、貸す額を決めます。この頁では、貸す額の決まり方と、銀行に見せる数の選び方を見ます。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="デットサイジングとは ― 銀行は蓄電所の稼ぎのどこを見るか" />
+<p>蓄電所の稼ぎは、市場の値段で動きます。銀行は、その稼ぎを低めに見て、貸す額を決めます。この頁では、貸す額の決まり方と、銀行に見せる数の選び方を見ます。</p>
+<h2>1. 貸す額は、返せる額から逆に出します</h2>
+<p>デットサイジングは、借りられる額（デット）の大きさを決めることです。銀行は、まず1年に残るお金を低めに見ます。そこから、余裕を残して、1年に返せる額を決めます。最後に、その額を何年返せば、いくら貸せるかを出します。</p>
+<p>仮の数で見ます。低めに見て1年に4,000万円残るとします。余裕を残し、その8割の3,200万円を1年に返す額にします。10年・年2.5% なら、借りられる額は約2億8,000万円です。</p>
+<p>1年に残る額を3,000万円と見ると、借りられる額は約2億1,000万円に減ります。余裕の幅は、DSCR（07）で表します。この例の DSCR は1.25 です。</p>
+<h2>2. 返す期間と金利で、借りられる額が変わります</h2>
+<figure><figcaption><span>図2</span>　返す期間と金利で変わる、借りられる額</figcaption>
+
+<p>1年に返す額を3,200万円にそろえ、返す期間と金利を変えました。仮の数です。</p></figure>
+<p>同じ1年に3,200万円を返す時でも、返す期間が長いほど、借りられる額は大きくなります。年2.5% なら、10年で約2億8,000万円、15年で約3億9,600万円、19年で約4億7,900万円です。</p>
+<p>金利が1% 上がり年3.5% になると、10年で約2億6,600万円、19年で約4億3,900万円に減ります。</p>
+<p>公表の例で返す期間が分かるのは、Helios の最長19年と、西郷村の20年です（<a href="https://www.scix.co.jp/column-financing-cases">38-3</a>）。どちらも、20年近い期間です。ただし Helios は債券で、西郷村は20年の入札（LDA）の決まった収入があります。市場の稼ぎだけの蓄電所に、どこまで長く貸すかは、銀行と案件で決まります。</p>
+<p>金利の今の値は、07 にまとめました。日本銀行の政策金利は、2026年12月18日に1.5% になりました。借りる金利は、これに銀行の上乗せを足して決まり、上乗せの幅は公表されていません。</p>
+<h2>3. 銀行が確かめられる数を見せます</h2>
+<p>銀行は、計画の数が正しいかを、自分で確かめられる所から見ます。確かめられる数は、次の3つです。</p>
+<p>1つ目は、市場の実際の値段です。需給調整市場の取引の結果は、取引所が毎日公表しています。2026年11月の一次調整力の平均は、30分あたり1kW 2.90円でした。</p>
+<p>2つ目は、制度で決まった事です。一次調整力などの上限の値段は、19.51円から、2026年3月に15円、9月に10円へ下がりました。これより下げるかは、市場の様子を見て決めるとされ、まだ決まっていません。</p>
+<p>3つ目は、契約で決まった収入です。容量市場の受け取り（<a href="https://www.scix.co.jp/column-capacity-market-battery">28-2</a>）、20年の入札（<a href="https://www.scix.co.jp/column-lda">01</a>）、トーリング契約（<a href="https://www.scix.co.jp/column-long-term-contract">30</a>）の額は、契約書で確かめられます。</p>
+<h2>4. 上限が下がった後の月を、分けて見せます</h2>
+<p>同じ蓄電所でも、どの月を基にするかで、1年の額が1億円以上ちがいます（<a href="https://www.scix.co.jp/column-cashflow">07</a>）。上限が19.51円だった冬と、10円になった後の月は、分けて見せます。</p>
+<p>管区によっても、稼ぎはちがいます（<a href="https://www.scix.co.jp/column-regional-revenue">35</a>）。自分の蓄電所のある管区の、上限が下がった後の月を見せると、銀行も比べやすくなります。</p>
+<h2>5. 第三者の見立てを付ける例があります</h2>
+<p>北海道の Helios 蓄電所は、債券を出しました（<a href="https://www.scix.co.jp/column-financing-cases">38-3</a>）。この時、海外の電力の調査会社が、稼ぎの計算と動かし方の試算を出しています。</p>
+<p>計画を作った会社と別の会社が数を出すと、銀行は確かめやすくなります。</p>
+<p>債券では、返せる見込みを記号で表す格付も付きます。Helios の債券は、R&amp;I から「BBB」を得ました。発表は、投資に適した段（投資適格）と書いています。小千谷の債券は、東京ガスとの20年の契約を元に「A-」を得ています（<a href="https://www.scix.co.jp/column-long-term-contract">30</a>）。A の段は、BBB の段より上です。決まった収入のある方が、上の記号でした。</p>
+<h2>6. 書類と契約も、先にそろえます</h2>
+<p>数の他に、銀行は、蓄電所を引き継げる形かを見ます（<a href="https://www.scix.co.jp/column-financing-collateral">38-2</a>）。蓄電所だけを持つ会社（SPC）、土地の権利と期間、送配電会社との契約の移し方を確かめます。メーカーの保証、保険、売上が入る口座も見ます。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>計画の1年の額が、上限が下がった後の月の実績で作られているかを確かめます。</li><li>容量市場やトーリングなど、契約で決まった収入を分けて書きます。</li><li>銀行に、返す期間を何年まで見られるかと、金利が固定か動くかを聞きます。</li><li>補助金をもらった設備は、担保に入れる前に、補助金を出した所（国や事務局）の承認が要ります（<a href="https://www.scix.co.jp/column-tax-obligations">22-3</a>）。</li></ul>
+<p>この組のはじめ（<a href="https://www.scix.co.jp/column-revenue">02</a>）に戻ると、3つの市場の稼ぎの重ね方を確かめられます。</p>
+
+<p><b>COLUMN 02</b>この連載は11本です。いま読んだのは11本目です。</p><a href="https://www.scix.co.jp/column-revenue"><span><span>連載の入口へ戻る</span><span>蓄電所の収益はいくらか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-revenue"><span><span>COLUMN 02 全体</span><span>蓄電所の収益はいくらか</span></span></a></li><li><a href="https://www.scix.co.jp/column-revenue-payment"><span><span>02-2 入金</span><span>蓄電所の売上は、だれから、いつ入るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-regional-revenue"><span><span>COLUMN 35 管区</span><span>管区で、蓄電所の売上はどれだけ違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-biz"><span><span>COLUMN 05 大きさ</span><span>2MW と 30MW で、蓄電所の稼ぎ方はどう違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-cashflow"><span><span>COLUMN 07 20年</span><span>蓄電所の20年のお金の流れ</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract"><span><span>COLUMN 30 トーリング</span><span>トーリング契約とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract-japan"><span><span>COLUMN 30-2 国内の例</span><span>国内のトーリング契約は何年か</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing"><span><span>COLUMN 38 現金</span><span>蓄電所はなぜ現金で買われるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-collateral"><span><span>COLUMN 38-2 担保</span><span>蓄電池は担保に取れるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-cases"><span><span>COLUMN 38-3 借入の例</span><span>蓄電所でお金を借りた例</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-review"><span><span>COLUMN 38-4 審査<span>いまの頁</span></span><span>デットサイジングとは</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>借りられる額の例は、仮の数（1年に残る額4,000万円・3,000万円、その8割を返す額、10年・年2.5%・毎年同じ額を返す形）。返す額3,200万円で28,007万円、2,400万円で21,005万円（当社の計算）。</li><li>図2の額は、1年に3,200万円を毎年同じ額で返す形の、借りられる額（当社の計算・万円）。年2.5%: 10年28,007・15年39,620・19年47,932。年3.5%: 10年26,613・15年36,856・19年43,871。</li><li>Helios の「BBB」と最長19年は HDRE の発表（2026年3月19日）、小千谷の「A-」はみずほ証券ほかの発表（2026年4月17日）、西郷村の20年は三井住友銀行の発表（2025年5月27日）による。「投資適格」は HDRE の発表の言葉（「BBBの投資適格格付」）。記号の並び（AAA・AA・A・BBB の順）は格付の一般の並びで、R&amp;I の定義の頁は開けていない。</li><li>DSCR 1.25 は例の数。銀行が求める値は、銀行と案件ごとに決まり、公表された決まった値はない。</li><li>一次調整力の11月の平均は、当社が EPRX の取引結果を集計した値（月報2026年12月号）。</li><li>上限の値段は EPRX の上限価格の資料による。10円になったのは一次調整力・二次調整力①・複合商品で、二次調整力②と三次調整力①は7.21円のまま、三次調整力②には上限がない。これからの扱いは広域機関とエネ庁の資料による。</li></ul>
+<h2>出典</h2>
+<ul><li>需給調整市場のΔkW上限価格について（電力需給調整力取引所・2026年7月30日）<a href="https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf">https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf</a></li><li>議論の方向性と整理（電力広域的運営推進機関 第64回 需給調整市場検討小委員会 参考資料1・2026年11月5日）<a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/64/jukyu_shijyo_64_sankou_01.pdf">https://www.occto.or.jp/assets/iinkai/jukyuchousei/64/jukyu_shijyo_64_sankou_01.pdf</a></li><li>需給調整市場について（資源エネルギー庁 第110回 制度検討作業部会 資料4・2026年1月23日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf</a></li><li>蓄電所の市場ノート 月報 2026年12月号（サイエンスエックス）<a href="https://www.scix.co.jp/research/2026-12">https://www.scix.co.jp/research/2026-12</a></li><li>泓徳能源、北海道の系統用蓄電池で54億円調達 日本初の蓄電池グリーンプロジェクトボンド（HDRE・2026年3月19日）<a href="https://kyodonewsprwire.jp/release/202603195986">https://kyodonewsprwire.jp/release/202603195986</a></li><li>国内初の系統用蓄電所開発資金を使途とするプロジェクトボンドの組成について（みずほ証券・CHC Japan・オリックス銀行・2026年4月17日）<a href="https://zaikei.co.jp/releases/3398611/">https://zaikei.co.jp/releases/3398611/</a></li><li>当面の金融政策運営について（日本銀行・2026年12月18日）<a href="https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf">https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf</a></li><li>オーロラ・エナジー・リサーチ、HD Renewable Energy による北海道・Helios 50MW 系統用蓄電池プロジェクトの経済性評価を支援（Aurora Energy Research・2026年3月23日）<a href="https://www.zaikei.co.jp/releases/3356939/">https://www.zaikei.co.jp/releases/3356939/</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-financing-review">https://www.scix.co.jp/column-financing-review</a></p>]]></content:encoded>
+<category>蓄電所のお金の回り方,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>蓄電池は担保に取れるか ― 全資産担保とは</title>
+<link>https://www.scix.co.jp/column-financing-collateral</link>
+<guid>https://www.scix.co.jp/column-financing-collateral</guid>
+<description><![CDATA[「蓄電池は担保に取れないから、お金は借りられない」と言われることがあります。法律の上では、取る手段があります。この頁では、手段と、それでも審査が重くなる訳を見ます。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電池は担保に取れるか ― 全資産担保とは" />
+<p>「蓄電池は担保に取れないから、お金は借りられない」と言われることがあります。法律の上では、取る手段があります。この頁では、手段と、それでも審査が重くなる訳を見ます。</p>
+<h2>1. 設備は、登記をして担保にできます</h2>
+<p>蓄電池のコンテナや電気を変える機械（パワーコンディショナ）は、法律では動く物（動産）です。会社が持つ動産は、まとめて担保にし、法務局に登記できます（動産譲渡登記）。</p>
+<p>登記をすると、品物を引き渡したのと同じ扱いになると、法律が定めています。登記をした銀行は、ほかの人に対しても、自分が担保を取っていると言えます。</p>
+<h2>2. 土地と設備を、1つにして担保にする手段もあります</h2>
+<p>工場抵当法では、電気を供給する事業に使う場所も、工場と見なされます。土地・建物・機械を1つの束（工場財団）にし、まとめて担保にできます。</p>
+<p>土地を自分で持っていない時も使えます。地上権（人の土地に物を置くための、登記できる強い権利）も、束に入れられます。貸す人が認めた土地の借りる権利も入れられると、法律に書かれています。</p>
+<p>工場財団を登記する時は、束に入れる物を1つずつ書いた一覧（工場財団目録）を出します。蓄電池やパワーコンディショナを、型と数で書き出しておくと、手続きが進みます。</p>
+<h2>3. 銀行は、全部をまとめて取ります</h2>
+<p>蓄電所の稼ぎを返す元にする借入では、会社の持つ物を全部まとめて担保にするのが基本です（当社が見てきた借入の形）。これを全資産担保と言います。</p>
+<p>束に入るのは、次の物です。</p>
+<ul><li>蓄電池と機械</li><li>土地の持ち主の権利か、借りる権利</li><li>送配電会社とつなぐ契約・運用会社との契約の、契約の当事者の立場</li><li>保険金を受け取る権利と、売上が入る銀行の口座</li><li>蓄電所の会社（SPC）の持ち分</li></ul>
+<p>銀行は、蓄電池をばらして売るより、蓄電所を丸ごと引き継ぐことを考えます。契約の立場を移すには、相手の会社の承諾が要ります。</p>
+<h2>4. 2026年5月に、新しい担保の手段が始まりました</h2>
+<p>2026年5月25日、企業価値担保権が始まりました。金融庁は、借り手の「総財産（将来性を含めた事業全体）」を担保にする制度と説明しています。設定できるのは、株式を発行する会社と、持分会社です。商業登記簿に登記されます。</p>
+<p>金融庁のチラシは、使い道の例にプロジェクトファイナンスを挙げています。似た性質の全資産担保に比べ、設定の手続きが簡単で安い、としています。</p>
+<p>蓄電所の値打ちは、これからの稼ぎにあります。この制度を使った蓄電所の例は、2026年12月までに公表を見つけられていません。</p>
+<h2>5. 登記にかかる税は、担保の取り方で変わります</h2>
+<figure><figcaption><span>図2</span>　3億円を借りる時の、担保の登記にかかる税</figcaption>
+
+<p>登録免許税の額です。取り方ごとに、法律の率で数えました。</p></figure>
+<p>担保を登記する時は、国に登録免許税を納めます。3億円を借りる例で数えます。</p>
+<p>土地と建物に抵当権を付けると、借りる額の0.4% で120万円です。工場財団に抵当権を付けると0.25% で75万円です。工場財団は、先に財団を作る登記が要り、1つ3万円かかります。</p>
+<p>動産譲渡登記は、借りる額に関係なく、1件7,500円です。登記の期間は、原則10年までです。返す期間が10年を超える時は、期間を延ばす登記をします（1件3,000円）。企業価値担保権は、1件3万円です。</p>
+<p>土地を借りて地上権を登記する時は、別に、土地の値打ちの1% がかかります。</p>
+<h2>6. 手段はあっても、売った時の値段が読みにくい</h2>
+<p>銀行が最後に気にするのは、引き継いだ後に、稼ぎが読めるかです。中古の蓄電池を売り買いする市場は、まだ小さい段階です。電池の古さを測る決まった方法も、当社の見る限り、まだありません。</p>
+<p>20年の決まった収入がある蓄電所ほど、銀行は引き継いだ後の稼ぎを読めます（<a href="https://www.scix.co.jp/column-long-term-contract">30</a>）。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>土地が、持ち主の権利か、地上権か、借りる権利かを確かめます。借りる権利なら、地主が担保に入れることを認めるかを聞きます。</li><li>登記の税と、司法書士の費用を、借入の費用に入れておきます。</li><li>送配電会社との契約を、銀行に移せるかを確かめます。</li><li>補助金をもらった設備は、担保に入れる前に、補助金を出した所（国や事務局）の承認が要ります（<a href="https://www.scix.co.jp/column-tax-obligations">22-3</a>）。</li></ul>
+<p>担保に取れるなら、実際に借りた例はあるのでしょうか。<a href="https://www.scix.co.jp/column-financing-cases">38-3</a> で、公表された例を見ます。</p>
+
+<p><b>COLUMN 02</b>この連載は11本です。いま読んだのは9本目です。</p><a href="https://www.scix.co.jp/column-financing-cases"><span><span>次に読む　COLUMN 38-3 借入の例</span><span>蓄電所でお金を借りた例</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-revenue"><span><span>COLUMN 02 全体</span><span>蓄電所の収益はいくらか</span></span></a></li><li><a href="https://www.scix.co.jp/column-revenue-payment"><span><span>02-2 入金</span><span>蓄電所の売上は、だれから、いつ入るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-regional-revenue"><span><span>COLUMN 35 管区</span><span>管区で、蓄電所の売上はどれだけ違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-biz"><span><span>COLUMN 05 大きさ</span><span>2MW と 30MW で、蓄電所の稼ぎ方はどう違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-cashflow"><span><span>COLUMN 07 20年</span><span>蓄電所の20年のお金の流れ</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract"><span><span>COLUMN 30 トーリング</span><span>トーリング契約とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract-japan"><span><span>COLUMN 30-2 国内の例</span><span>国内のトーリング契約は何年か</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing"><span><span>COLUMN 38 現金</span><span>蓄電所はなぜ現金で買われるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-collateral"><span><span>COLUMN 38-2 担保<span>いまの頁</span></span><span>蓄電池は担保に取れるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-cases"><span><span>COLUMN 38-3 借入の例</span><span>蓄電所でお金を借りた例</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-review"><span><span>COLUMN 38-4 審査</span><span>デットサイジングとは</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>動産譲渡登記の効き目は、動産・債権譲渡特例法 第3条による。法人が動産を譲る場合の決まり。</li><li>工場財団に入れられる物は、工場抵当法 第11条による。電気を供給する事業に使う場所を工場と見なすのは、同じ法律の第1条2項。目録を出すのは第22条。</li><li>登録免許税は、登録免許税法 別表第一 一（五）の抵当権の設定（債権金額の1000分の4）・五（一）の工場財団の所有権の保存（1個3万円）・五（二）の工場財団の抵当権の設定（1000分の2.5）・六の二（一）の企業価値担保権の設定（1件3万円）・一（三）イの地上権の設定（不動産の価額の1000分の10）による。動産の譲渡の登記は、本則1件1万5,000円で、租税特別措置法 第84条の6 で1件7,500円（期間を延ばす登記は1件3,000円）。</li><li>120万円・75万円は、3億円×0.4%・3億円×0.25%。土地と建物の価額や、工場財団に入れる物の数によって、件数や額は変わる。司法書士の報酬は入れていない。</li><li>動産譲渡登記の期間は、動産・債権譲渡特例法 第7条3項（10年を超えられない。特別の事由がある時を除く）。</li><li>企業価値担保権を設定できる会社と登記の先は、金融庁のチラシによる。</li><li>全資産担保の束の中身は、当社が見てきた借入の形。法律で決まった一覧ではない。</li><li>企業価値担保権の始まった日は、金融庁の案内の頁による（2026年5月25日）。</li></ul>
+<h2>出典</h2>
+<ul><li>登録免許税法 別表第一（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/342AC0000000035">https://laws.e-gov.go.jp/law/342AC0000000035</a></li><li>租税特別措置法 第84条の6（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/332AC0000000026">https://laws.e-gov.go.jp/law/332AC0000000026</a></li><li>工場抵当法（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/138AC0000000054">https://laws.e-gov.go.jp/law/138AC0000000054</a></li><li>動産及び債権の譲渡の対抗要件に関する民法の特例等に関する法律（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/410AC0000000104">https://laws.e-gov.go.jp/law/410AC0000000104</a></li><li>金融仲介機能の発揮／事業性融資の推進（企業価値担保権等）（金融庁）<a href="https://www.fsa.go.jp/policy/kigyoukachi-tanpo/index.html">https://www.fsa.go.jp/policy/kigyoukachi-tanpo/index.html</a></li><li>企業価値担保権のチラシ（金融庁）<a href="https://www.fsa.go.jp/policy/kigyoukachi-tanpo/kigyoukachi_tanpoken_brochure.pdf">https://www.fsa.go.jp/policy/kigyoukachi-tanpo/kigyoukachi_tanpoken_brochure.pdf</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-financing-collateral">https://www.scix.co.jp/column-financing-collateral</a></p>]]></content:encoded>
+<category>蓄電所のお金の回り方,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>蓄電所でお金を借りた例 ― 国内のプロジェクトファイナンス</title>
+<link>https://www.scix.co.jp/column-financing-cases</link>
+<guid>https://www.scix.co.jp/column-financing-cases</guid>
+<description><![CDATA[「蓄電所にはお金が付かない」と言われてきました。2026年までに、公表された借入の例は増えています。この頁では、例を、何を返す元にしたかで3つに分けて見ます。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電所でお金を借りた例 ― 国内のプロジェクトファイナンス" />
+<p>「蓄電所にはお金が付かない」と言われてきました。2026年までに、公表された借入の例は増えています。この頁では、例を、何を返す元にしたかで3つに分けて見ます。</p>
+<h2>1. 決まった収入のある蓄電所が、借りた例</h2>
+<p>宮崎市の広原蓄電所（30MW）は、東京ガスと20年のオフテイク契約を結びました（<a href="https://www.scix.co.jp/column-long-term-contract-japan">30-2</a>）。同じ蓄電所は、三菱 UFJ 銀行の融資も受けています（2024年・額は公表なし）。</p>
+<p>福島県西郷村の蓄電所（40MW）は、20年の入札（LDA）で決まった収入を元に借りました。三井住友銀行と東邦銀行が、62億円・20年の借入を組みました。決まった収入が、原則20年あることを理由に挙げています。</p>
+<p>新潟県小千谷市の蓄電所（49MW）は、東京ガスとの20年のトーリング契約を元にしました（<a href="https://www.scix.co.jp/column-long-term-contract">30</a>）。銀行の借入でなく、100億円の債券を出しています。</p>
+<p>大分県臼杵市の野津の蓄電所（50MW／196MWh）も、2026年9月に、あおぞら銀行から借りました。第1回の LDA で落札し、20年の収入を受けます。この収入は、消費者物価指数に合わせて動くと、発表は書いています。運転開始は2028年9月を目指しています。額は公表されていません。</p>
+<h2>2. 市場の稼ぎだけを元に、借りた例</h2>
+<p>市場で稼ぐだけの蓄電所に、最初に付いた例は2023年です。レノバは、姫路の蓄電所（15MW）で国内初の例だったと書いています。</p>
+<p>2025年3月には、関西電力などが出資する大阪府岬町の多奈川の蓄電所（99MW）が続きました。三菱 UFJ 銀行は、市場の稼ぎだけを前提にした例として、本邦初としています。2社は、それぞれ自社の数え方で「初」と書いています。</p>
+<p>2026年は、例が続けて出ました。レノバは、静岡県の菊川の蓄電所（90MW）で約60億円、袋井の蓄電所（99.9MW）で約72億円を借りています。</p>
+<p>北海道の Helios 蓄電所（50MW）は、市場での取引を始めた後に、約54億円の債券を出しました。返す期間は最長19年です。格付会社の R&amp;I は、投資に適した段の「BBB」を付けています。</p>
+<h2>3. 高圧の蓄電所を束ねて借りた例</h2>
+<p>高圧の1基では、借入の手間が重くなります（<a href="https://www.scix.co.jp/column-biz">05</a>）。日本蓄電池は2026年4月、全国14か所の高圧の蓄電所を束ね、リコーリースから最大49億円を借りる契約を結びました。10月には、SBI スマートエナジーと出資を出し合い、7か所の高圧の蓄電所の事業を始めました。同じ形で借りて資金を集めると発表しています（貸し手と額は公表なし）。</p>
+<p>どちらも、蓄電所の会社（SPC）の稼ぎだけを返す元にし、親の会社に返す責任を負わせない形です。</p>
+<h2>4. 借りた額と、借りた条件</h2>
+<p>大分県日出町の蓄電所（51MW）も、2026年5月に、あおぞら銀行が組んだ借入が公表されました。市場の稼ぎか決まった収入かは、発表からは分かりません。</p>
+<p>公表された額は、1か所で約54億円から100億円です。金利、返す期間の多く、担保の中身は、ほとんど公表されていません。返す期間が分かるのは、西郷村の20年と、Helios の最長19年です。</p>
+<figure><figcaption><span>図2</span>　出力1MW あたりの、借りた額</figcaption>
+
+<p>額と出力の両方が公表された5か所です。返す元の種類で色を分けました。</p></figure>
+<p>出力1MW あたりで並べると、決まった収入のある2か所が上に来ます。小千谷は約2.0億円、西郷村は約1.6億円です。市場の稼ぎだけの3か所は、Helios が約1.1億円、袋井が約0.7億円、菊川が約0.7億円です。</p>
+<p>ただし、この比べ方には限りがあります。蓄電池の時間（容量）が案件でちがいます。小千谷は債券で、建てるお金の全体に当てています。親の会社の保証の有無も分かりません。自分の案件の借りられる額は、<a href="https://www.scix.co.jp/column-financing-review">38-4</a> の順で、自分の稼ぎから出します。</p>
+<p>西郷村は、事業にかかる額が約65億円で、借りた額は62億円です。ただ、親の会社の保証があるかは公表されていません。借りた額の割合を、ほかの案件に当てはめることはできません。</p>
+<p>公表の例は、どれも特別高圧か、高圧を何か所も束ねた物です。高圧の1基だけで借りた例は、2026年12月までに見つけていません。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>自分の蓄電所の稼ぎが、決まった収入か、市場の稼ぎかを分けます。</li><li>高圧なら、束ねて借りる相手がいるかを、銀行やリース会社に聞きます。</li><li>公表の例の条件が、自分の案件に当てはまるかを、銀行に確かめます。</li></ul>
+<p>市場の稼ぎを元に借りる時、銀行は何を見るのでしょうか。<a href="https://www.scix.co.jp/column-financing-review">38-4</a> で、審査の見方を見ます。</p>
+
+<p><b>COLUMN 02</b>この連載は11本です。いま読んだのは10本目です。</p><a href="https://www.scix.co.jp/column-financing-review"><span><span>次に読む　COLUMN 38-4 審査</span><span>デットサイジングとは</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-revenue"><span><span>COLUMN 02 全体</span><span>蓄電所の収益はいくらか</span></span></a></li><li><a href="https://www.scix.co.jp/column-revenue-payment"><span><span>02-2 入金</span><span>蓄電所の売上は、だれから、いつ入るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-regional-revenue"><span><span>COLUMN 35 管区</span><span>管区で、蓄電所の売上はどれだけ違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-biz"><span><span>COLUMN 05 大きさ</span><span>2MW と 30MW で、蓄電所の稼ぎ方はどう違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-cashflow"><span><span>COLUMN 07 20年</span><span>蓄電所の20年のお金の流れ</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract"><span><span>COLUMN 30 トーリング</span><span>トーリング契約とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract-japan"><span><span>COLUMN 30-2 国内の例</span><span>国内のトーリング契約は何年か</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing"><span><span>COLUMN 38 現金</span><span>蓄電所はなぜ現金で買われるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-collateral"><span><span>COLUMN 38-2 担保</span><span>蓄電池は担保に取れるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-cases"><span><span>COLUMN 38-3 借入の例<span>いまの頁</span></span><span>蓄電所でお金を借りた例</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-review"><span><span>COLUMN 38-4 審査</span><span>デットサイジングとは</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>12件は、2026年12月20日までに当社が会社の発表で確かめた物。姫路（2023年）、広原（2024年4月の東京ガスの発表）、西郷村（2025年1月契約）、多奈川（2025年3月契約）、Helios（2026年3月）、菊川西村（2026年3月）、小千谷（2026年4月）、日本蓄電池14か所（2026年4月）、日出（2026年5月・51MW・あおぞら銀行）、袋井宇刈（2026年7月）、野津（2026年9月・50MW・あおぞら銀行）、日本蓄電池7か所（2026年10月）。公表されていない例は数えていない。</li><li>西郷村の額は、三井住友銀行の発表の表による（契約金額62億円・契約期間20年・総事業費約65億円）。同じ発表の本文には「総額約60億円」ともある。</li><li>野津は、のぞみエナジーの発表（2026年9月14日）による。「あおぞら銀行よりノンリコース・プロジェクトファイナンスによる資金調達を確保」「20年間にわたり消費者物価指数（CPI）に連動した容量収入」。</li><li>図2の1MW あたりの額は、公表の額÷出力（当社の計算）。小千谷100億円÷49MW＝約2.04億円、西郷村62億円÷40MW＝約1.55億円、Helios 約54億円÷50MW＝約1.08億円、袋井 約72億円÷99.9MW＝約0.72億円、菊川 約60億円÷90MW＝約0.67億円。容量（MWh）が公表されているのは、菊川270MWh・袋井280MWh。</li><li>1か所の額の幅は、額を公表した特別高圧の1か所の例（Helios 約54億円〜小千谷100億円）。束ねた高圧の49億円は入れていない。</li></ul>
+<h2>出典</h2>
+<ul><li>【国内最大級】レノバ、静岡県菊川市で 90MW/270MWh の「市場販売型」蓄電所を開発（レノバ・2026年3月31日）<a href="https://www.renovainc.com/news/business/pdf/20260331_01_PRESS.pdf">https://www.renovainc.com/news/business/pdf/20260331_01_PRESS.pdf</a></li><li>系統用蓄電池に関するオフテイク契約の締結について（東京ガス・2024年4月24日）<a href="https://www.tokyo-gas.co.jp/news/press/20240424-01.html">https://www.tokyo-gas.co.jp/news/press/20240424-01.html</a></li><li>福島県西郷村における系統用蓄電池事業向けファイナンス組成について（三井住友銀行・2025年5月27日）<a href="https://www.smbc.co.jp/hojin/financing/sustainable/kokusai/pdf/250527_01.pdf">https://www.smbc.co.jp/hojin/financing/sustainable/kokusai/pdf/250527_01.pdf</a></li><li>本邦系統用蓄電池設備によりフルマーチャントを前提に行う事業に対する本邦初のプロジェクトファイナンス組成について（三菱UFJ銀行・2025年5月7日）<a href="https://www.bk.mufg.jp/info/pdf/full_merchant.pdf">https://www.bk.mufg.jp/info/pdf/full_merchant.pdf</a></li><li>泓徳能源、北海道の系統用蓄電池で54億円調達 日本初の蓄電池グリーンプロジェクトボンド（HDRE・2026年3月19日）<a href="https://kyodonewsprwire.jp/release/202603195986">https://kyodonewsprwire.jp/release/202603195986</a></li><li>国内初の系統用蓄電所開発資金を使途とするプロジェクトボンドの組成について（みずほ証券ほか・2026年4月17日）<a href="https://zaikei.co.jp/releases/3398611/">https://zaikei.co.jp/releases/3398611/</a></li><li>系統用蓄電池事業におけるプロジェクトファイナンスの実行について（日本蓄電池・2026年4月27日）<a href="https://www.nipponchikudenchi.co.jp/news/1629/">https://www.nipponchikudenchi.co.jp/news/1629/</a></li><li>大分県速見郡日出町における系統用蓄電池事業への出資参画に関するお知らせ（伊藤忠エネクス・2026年5月29日）<a href="https://www.itcenex.com/ja/news/2026/20260529.html">https://www.itcenex.com/ja/news/2026/20260529.html</a></li><li>レノバ、約100MWの袋井宇刈蓄電所を着工（レノバ・2026年7月31日）<a href="https://prtimes.jp/main/html/rd/p/000000058.000054933.html">https://prtimes.jp/main/html/rd/p/000000058.000054933.html</a></li><li>のぞみエナジー、大分県臼杵市における196MWh規模の蓄電池プロジェクトファイナンシャル・クローズを達成（のぞみエナジー・2026年9月14日）<a href="https://prtimes.jp/main/html/rd/p/000000001.000190411.html">https://prtimes.jp/main/html/rd/p/000000001.000190411.html</a></li><li>系統用蓄電池事業ファンドの組成及び運営開始のお知らせ（日本蓄電池・2026年10月19日）<a href="https://prtimes.jp/main/html/rd/p/000000115.000161802.html">https://prtimes.jp/main/html/rd/p/000000115.000161802.html</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-financing-cases">https://www.scix.co.jp/column-financing-cases</a></p>]]></content:encoded>
+<category>蓄電所のお金の回り方,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>
 <media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
@@ -732,239 +991,6 @@
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-land-permit">https://www.scix.co.jp/column-land-permit</a></p>]]></content:encoded>
 <category>土地を売る・貸す,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>農地に系統用蓄電池は置けるか ― 農地の区分で、転用の許可が決まる</title>
-<link>https://www.scix.co.jp/column-land-farmland</link>
-<guid>https://www.scix.co.jp/column-land-farmland</guid>
-<description><![CDATA[田や畑に蓄電所を置くには、農地を農地でない物にする許可が要ります。これを農地転用と呼びます。許可が出るかは、その農地がどの区分かで、おおむね決まります。]]></description>
-<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="農地に系統用蓄電池は置けるか ― 農地の区分で、転用の許可が決まる" />
-<p>田や畑に蓄電所を置くには、農地を農地でない物にする許可が要ります。これを農地転用と呼びます。許可が出るかは、その農地がどの区分かで、おおむね決まります。</p>
-<h2>1. 農地の区分は5つです</h2>
-<p>いちばん固いのは、農用地区域の中の農地です。「青地」とも呼ばれ、市町村が農業に使うと決めた区域です。転用は原則できません。まず区域から外す手続きが要ります。</p>
-<p>次が甲種農地と第1種農地です。まとまった大きな農地や、国のお金で整えた農地です。原則として許可されません。例外は、農業のための施設などに限られます。</p>
-<p>第2種農地は、まとまりの小さい、国のお金で整えていない農地などです。ほかの土地に置けない時に、許可されます。</p>
-<p>第3種農地は、街の中や街に近い農地です。原則として許可されます。</p>
-<h2>2. 許可するのは、都道府県か市町村です</h2>
-<p>許可するのは、都道府県の知事です。国が指定した市町村では、その市町村長が許可します。4haを超える時は、国との協議が要ります。申し込みは、市町村の農業委員会を通します。</p>
-<p>自分で使うために転用する時は、農地法の第4条の許可です。人に売る・貸して転用させる時は、第5条の許可です。蓄電所の会社に売る・貸すなら、第5条の許可を、持ち主と会社が一緒に受けます。</p>
-<p>市街化区域（街を進める区域）の中の農地は、許可でなく届け出で済みます。</p>
-<h2>3. 調整区域の農地は、門が2つになることがあります</h2>
-<figure><figcaption><span>図2</span>　調整区域の農地に立つ、2つの門</figcaption>
-
-<p>都市計画の許可と、農地転用の許可です。都市計画の許可が要る蓄電所なら、片方だけでは置けません。</p></figure>
-<p>市街化調整区域の中の農地で、その蓄電所に都市計画の許可が要る時（<a href="https://www.scix.co.jp/column-land-permit">32-3</a>）は、農地転用の許可と両方が要ります。今は都市計画の許可の基準が無い自治体が多くあります（<a href="https://www.scix.co.jp/column-land-zoning">43</a>）。その時は、農地の区分が良くても置けません。</p>
-<p>農地転用の許可には、区分のほかに一般の基準があります。転用が確かに行われる見込みが無いと、許可されません。ほかの法律の許可の見込みが無い時も、これに当たります。2つの門は、つながっています。</p>
-<p>置けた後の固定資産税も変わります。この税は、登記の地目でなく今の使い方で評価します。農地が蓄電所になると、農地の評価ではなくなります。</p>
-<h2>自分で確かめること</h2>
-<ul><li>市町村の農業委員会に、土地の農地の区分と、農用地区域かを聞きます。</li><li>市役所の都市計画の課に、市街化調整区域かを聞きます（<a href="https://www.scix.co.jp/column-land-zoning">43</a>）。</li><li>市役所の資産税の課に、転用した後の固定資産税の見込みを聞きます。</li></ul>
-<p>区分が分かったら、値の話に戻ります。買う会社が農地の値をどう見るかは <a href="https://www.scix.co.jp/column-land-buyback">26</a> にあります。</p>
-
-<p><b>COLUMN 32</b>この連載は7本です。いま読んだのは7本目です。</p><a href="https://www.scix.co.jp/column-land-value"><span><span>連載の入口へ戻る</span><span>あなたの土地は蓄電池用地になるか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-land-value"><span><span>COLUMN 32 全体</span><span>あなたの土地は蓄電池用地になるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-buyback"><span><span>COLUMN 26 相場</span><span>蓄電池用地の買取相場はどう決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-lease"><span><span>COLUMN 42 賃料</span><span>蓄電池用地は売るか、貸すか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-contract"><span><span>32-2 契約</span><span>蓄電池用地を貸す契約で見る5つ</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-zoning"><span><span>COLUMN 43 調整区域</span><span>市街化調整区域に系統用蓄電池は置けるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-permit"><span><span>32-3 開発許可</span><span>系統用蓄電池に開発許可は要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-farmland"><span><span>32-4 農地<span>いまの頁</span></span><span>農地に系統用蓄電池は置けるか</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>区分と許可の方針は、農林水産省「農地転用許可制度の概要」の表による。</li><li>都市計画の許可が要るのは、危険物を含む電池で、発電事業などの電気事業に使わない蓄電所（国都計第7号・<a href="https://www.scix.co.jp/column-land-permit">32-3</a>）。</li><li>許可の権限は、都道府県知事か指定市町村の長。4ha超は農林水産大臣に協議（同じ資料と「農業振興地域制度と農地転用許可制度の概要」）。</li><li>第4条（自分で転用）・第5条（転用のための権利の設定・移転。当事者が許可を受ける）は農地法の条文。</li><li>市街化区域内は農業委員会への届出で転用可能（同じ資料の注）。</li><li>一般基準の「転用の確実性が認められない場合（他法令の許認可の見込みがない場合・関係権利者の同意がない場合 等）」は不許可（「農地転用許可制度の概要」）。</li><li>申請は、農地のある市町村の農業委員会を経由して出す（「農地転用許可の手続について」）。</li><li>農用地区域から外す手続きにかかる月日は、一次の資料で確かめていないので書かない。</li><li>固定資産税の地目は現況で認定（総務省「固定資産評価のしくみについて（土地評価）」、評価基準 第1章第1節一）。</li></ul>
-<h2>出典</h2>
-<ul><li>農地転用許可制度の概要（農林水産省・2023年12月の資料）<a href="https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-29.pdf">https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-29.pdf</a></li><li>農業振興地域制度と農地転用許可制度の概要（農林水産省）<a href="https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-56.pdf">https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-56.pdf</a></li><li>農地転用許可の手続について（農林水産省・2022年4月の資料）<a href="https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-14.pdf">https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-14.pdf</a></li><li>農地転用許可制度について（農林水産省）<a href="https://www.maff.go.jp/j/nousin/noukei/totiriyo/nouchi_tenyo.html">https://www.maff.go.jp/j/nousin/noukei/totiriyo/nouchi_tenyo.html</a></li><li>農地法 第4条・第5条（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/327AC0000000229">https://laws.e-gov.go.jp/law/327AC0000000229</a></li><li>固定資産評価のしくみについて（土地評価）（総務省・2023年4月）<a href="https://www.soumu.go.jp/main_content/000877475.pdf">https://www.soumu.go.jp/main_content/000877475.pdf</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-land-farmland">https://www.scix.co.jp/column-land-farmland</a></p>]]></content:encoded>
-<category>土地を売る・貸す,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>蓄電池用地を貸す契約で見る5つ ― 賃料の始まる日から、片付けの費用まで</title>
-<link>https://www.scix.co.jp/column-land-contract</link>
-<guid>https://www.scix.co.jp/column-land-contract</guid>
-<description><![CDATA[土地を貸す約束は、何十年も続きます。一度結ぶと、直す機会はほとんどありません。賃料の額より、契約書の中身が大事です。]]></description>
-<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電池用地を貸す契約で見る5つ ― 賃料の始まる日から、片付けの費用まで" />
-<p>土地を貸す約束は、何十年も続きます。一度結ぶと、直す機会はほとんどありません。賃料の額より、契約書の中身が大事です。</p>
-<h2>1. 法律の形を、先に確かめます</h2>
-<p>建物を建てるために土地を借りる時は、借地借家法という法律が使われます。「事業用定期借地権」も、この法律の形です。この形は、公正証書で結ぶ決まりです。</p>
-<p>この法律は、建物を持つための借地に当たります。中に人が入らない、電池と機械だけの専用の箱を1段で置くなら、建築の法律では建物に当たりません。建物が無ければ、借地借家法の形は使えないことがあります。</p>
-<p>その時は、民法の賃貸借か、地上権で結びます。地上権は、他人の土地に物を置いて使う権利で、登記ができます。民法の賃貸借で結べる長さは、最長50年です。</p>
-<p>どちらの形でも、登記ができます。登記しておくと、後で土地を売っても、借りる会社の権利は新しい持ち主に対しても続きます。借りる会社が登記を求めるのは、このためです。</p>
-<p>どの形が合うかは、契約の前に司法書士さんか弁護士さんに聞きます。</p>
-<h2>2. 見る所は5つです</h2>
-<p>1つ目は、賃料の始まる日です。蓄電所は、電力会社の手続きと工事に年単位の時間がかかります。「電線につないだ日から賃料を払う。それまでは賃料を軽くする」という形がよく出てきます。満額がいつからかを確かめます。</p>
-<p>2つ目は、期間と賃料の見直しです。何年の約束か、物価が上がった時に賃料を見直すかを見ます。</p>
-<p>3つ目は、途中でやめる時です。借りる会社がやめられる条件と、その時の払いを見ます。</p>
-<p>4つ目は、片付けの費用の備え（担保）です。片付けは何十年も先の話です。その時に借りる会社が無くなっていても、費用が出る形かを見ます。</p>
-<figure><figcaption><span>図2</span>　片付けの費用を備える3つの形</figcaption>
-
-<p>預けるお金・毎年の積み立て・親の会社の保証です。</p></figure>
-<p>5つ目は、借り手がだれかです。蓄電所ごとに作った会社（特別目的会社、SPC）が借りることがよくあります。SPCの財産は、その蓄電所だけです。賃料と片付けを、親の会社が保証するかを聞きます。</p>
-<h2>3. つなぐ承諾の後、2か月で判を頼まれます</h2>
-<p>2026年10月から、全国の電力会社の決まりが変わりました。つなぐ承諾の後2か月以内に、土地を使える書類が要ります。承諾は、電力会社がつなぐと決めることです（<a href="https://www.scix.co.jp/column-land-buyback">26</a>）。</p>
-<p>東京電力パワーグリッドでは、出すのは土地の登記簿です。持ち主と申し込む会社の名前が違えば、ほかの書類も添えます。売買や賃貸の契約書の写しか、持ち主が使ってよいと書いた書面です。</p>
-<p>出せないと、申し込みは取り下げたものと扱われます。訳があれば、期限を延ばせることもあります。持ち主は、この頃に急いで判を頼まれます。契約書の中身は、急かされる前に読んでおくと安心です。</p>
-<h2>自分で確かめること</h2>
-<ul><li>司法書士さんか弁護士さんに、契約の形（賃貸借か地上権か）と登記の要否を聞きます。</li><li>借りる会社に、賃料の満額が始まる日と、それまでの額を書面でもらいます。</li><li>借りる会社に、片付けの費用の備えの形と、保証する会社の名前を聞きます。</li></ul>
-<p>貸すにも売るにも、そもそも置けない土地があります。市街化調整区域は <a href="https://www.scix.co.jp/column-land-zoning">43</a> で見ます。</p>
-
-<p><b>COLUMN 32</b>この連載は7本です。いま読んだのは4本目です。</p><a href="https://www.scix.co.jp/column-land-zoning"><span><span>次に読む　COLUMN 43 調整区域</span><span>市街化調整区域に系統用蓄電池は置けるか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-land-value"><span><span>COLUMN 32 全体</span><span>あなたの土地は蓄電池用地になるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-buyback"><span><span>COLUMN 26 相場</span><span>蓄電池用地の買取相場はどう決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-lease"><span><span>COLUMN 42 賃料</span><span>蓄電池用地は売るか、貸すか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-contract"><span><span>32-2 契約<span>いまの頁</span></span><span>蓄電池用地を貸す契約で見る5つ</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-zoning"><span><span>COLUMN 43 調整区域</span><span>市街化調整区域に系統用蓄電池は置けるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-permit"><span><span>32-3 開発許可</span><span>系統用蓄電池に開発許可は要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-farmland"><span><span>32-4 農地</span><span>農地に系統用蓄電池は置けるか</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>借地権は「建物の所有を目的とする地上権又は土地の賃借権」（借地借家法 第2条1号）。</li><li>事業用定期借地権は、事業用の建物の所有が目的で、10年以上50年未満（同 第23条1項・2項）。契約は公正証書で（同 第23条3項）。</li><li>電池の箱が建物に当たらない扱いは、国の技術的助言（国住指第4846号）。土地に自立して置き、中は電池と要る設備の最小限の空間だけ、動く時は無人で、大きな故障の時のほかは人が入らない物。積み重ねると建築物。</li><li>建築の法律の「建築物」と、借地借家法の「建物」は、同じ言葉ではない。当たるかは個別の判断。</li><li>賃貸借の存続期間は最長50年（民法 第604条）。</li><li>登記した不動産の賃貸借は、その不動産を後で取得した人にも対抗できる（民法 第605条）。賃借権も登記できる権利に入る（不動産登記法 第3条）。</li><li>地上権は「他人の土地において工作物又は竹木を所有するため、その土地を使用する権利」（民法 第265条）。登記できる権利に入る（不動産登記法 第3条）。</li><li>2か月の決まりは、2026年10月1日以降に受け付ける契約申し込みから、全国の電力会社で始まった（電力広域的運営推進機関「系統アクセスの流れ」15頁）。FIT・FIPを使う予定の電源は外れる。東京電力パワーグリッドのFAQのA2では、高圧・特別高圧が対象。</li><li>出す書類は、東京電力パワーグリッドのFAQのA5（2026年11月26日更新）。登記簿謄本（全部事項証明書）が、使う土地の全部の区画について要る。権利者と申し込む会社の名前が違う時は、賃貸借・売買・地上権設定の契約書の写しか、使用許諾書のどれか。</li><li>期限を延ばせるのも全国の決まり（同じ15頁）。東京電力パワーグリッドの形は、同じFAQのA8（2026年10月9日追加）。合理的な訳で2か月以内が難しいと認められた時、譲渡または賃貸の証明書を出し、電力会社が決める期間までに書類を出す。</li></ul>
-<h2>出典</h2>
-<ul><li>民法 第265条・第604条・第605条（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/129AC0000000089">https://laws.e-gov.go.jp/law/129AC0000000089</a></li><li>不動産登記法 第3条（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/416AC0000000123">https://laws.e-gov.go.jp/law/416AC0000000123</a></li><li>借地借家法 第2条・第23条（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/403AC0000000090">https://laws.e-gov.go.jp/law/403AC0000000090</a></li><li>蓄電池を収納する専用コンテナに係る建築基準法の取扱いについて（技術的助言）（国土交通省・国住指第4846号・2013年3月29日。国都計第137号の中に引用）<a href="https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf">https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf</a></li><li>発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月）<a href="https://www.occto.or.jp/assets/access_nagare_20260928.pdf">https://www.occto.or.jp/assets/access_nagare_20260928.pdf</a></li><li>契約申込における事業用地の使用権原を証する書類提出の要件化に関するFAQ（東京電力パワーグリッド・2026年11月）<a href="https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/pdf/20260918_faq.pdf">https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/pdf/20260918_faq.pdf</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-land-contract">https://www.scix.co.jp/column-land-contract</a></p>]]></content:encoded>
-<category>土地を売る・貸す,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>JC-STARの対象機器 ― 蓄電所のどの機械に★1が要るか</title>
-<link>https://www.scix.co.jp/column-jcstar-devices</link>
-<guid>https://www.scix.co.jp/column-jcstar-devices</guid>
-<description><![CDATA[IP通信は、インターネットと同じ方式の通信です。国の改定案は、蓄電池と太陽光の設備の中で、IP通信ができる機械に★1を求めます。電力会社の電線の網（系統）につなぐ設備の話です。]]></description>
-<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="JC-STARの対象機器 ― 蓄電所のどの機械に★1が要るか" />
-<p>IP通信は、インターネットと同じ方式の通信です。国の改定案は、蓄電池と太陽光の設備の中で、IP通信ができる機械に★1を求めます。電力会社の電線の網（系統）につなぐ設備の話です。</p>
-<h2>1. 要るのは、ゲートウェイから内側の機械です</h2>
-<p>ゲートウェイは、設備の中の網と、外の網をつなぐ口です。改定案が★1を求めるのは、3つです。ゲートウェイそのもの、そこから設備側にある機械、ゲートウェイを通らず主な機械と話す機械です。</p>
-<p>資源エネルギー庁のよくある質問は、例として4つを挙げています。PCS は、電池の直流と、電線の交流を変える機械です。BMS は電池の温度や電圧の見張り役、EMS はいつ充電・放電するかを決める機械です。遠隔監視装置は、遠くから様子を見る機械です。</p>
-<p>電池のセルや箱は、IP通信をしません。そのため、★1の対象になりません。電池を海外のメーカーから買うこと自体は、この要件では止まりません。</p>
-<h2>2. ゲートウェイで囲っても、中の機械に要ります</h2>
-<p>★1のゲートウェイを関所に置けば、内側の PCS には★1が要らない。そう考える人がいました。よくある質問は、これを認めていません。</p>
-<p>IP通信の機能があれば、ネットに直接出ていなくても、★1が要ります（A6）。設定で論理的に切り離しても、同じです（A7）。機能があって使わないだけの機械も、要ります（A9）。機能が残っていると、設定しだいで外からつながるおそれが残るからです。</p>
-<figure><figcaption><span>図2</span>　「関所で囲えば中は要らない」は通りません</figcaption>
-
-<p>IP通信の機能がある PCS は、関所の内側でも★1が要ります。</p></figure>
-<h2>3. IP通信の機能がなければ、対象外です</h2>
-<p>RS485 は、昔からある、機械どうしをつなぐ線の決まりです。IP通信をしません。IP通信の機能を持たず、RS485 の口しかない機械は、★1なしで使えます（A9）。2027年4月の後も同じです。</p>
-<p>ただし、入札と補助金では、この機械も IP へ言葉を変える機械と組んだ形で★1を取ります（<a href="https://www.scix.co.jp/column-jcstar-auction">14-3</a>）。</p>
-<p>中国の GoodWe は、PCS の通信を RS485 に限る形を発表しました（2026年8月・9月）。外への通信は、★1を取った EMS やデータロガーにまとめます。同社も、案件ごとに条件を確かめて出す、としています。電力会社が受け入れるかも、案件ごとに確かめます。</p>
-<p>ルーターの扱いは、資料で書き方が違います。よくある質問は、ルーターや監視カメラのように、設備の構成に直接入らない機械を対象外としています。ただ、発電を制御する機能があれば対象です。ゲートウェイを通らず、主な機械と直接話す時も対象です。改定案の本文がルーターを外すのは、家庭などの小さな設備（一般用電気工作物）だけです。蓄電所のルーターは、電力会社に確かめます。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>工事の会社に、通信の線の図を出してもらいます。どの機械が IP で話すかに印を付けてもらいます。</li><li>PCS のメーカーに、その型に IP通信の機能があるかを聞きます。あれば、★1の登録番号を聞きます。</li><li>RS485 だけの形を採るなら、電力会社に、受け入れるかを書面で確かめます。</li></ul>
-<p>系統の要件より先に★1を求める制度が、2つあります。<a href="https://www.scix.co.jp/column-jcstar-auction">14-3</a> で見ます。</p>
-
-<p><b>COLUMN 14</b>この連載は7本です。いま読んだのは2本目です。</p><a href="https://www.scix.co.jp/column-jcstar-auction"><span><span>次に読む　14-3 入札と補助</span><span>入札と補助金のJC-STAR</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-jcstar"><span><span>COLUMN 14 全体</span><span>JC-STAR（JCスター）とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-devices"><span><span>14-2 対象機器<span>いまの頁</span></span><span>JC-STARの対象機器</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-auction"><span><span>14-3 入札と補助</span><span>入札と補助金のJC-STAR</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027"><span><span>COLUMN 52 取得状況</span><span>JC-STARのラベルを持っているのは誰か</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-list"><span><span>COLUMN 52-2 一覧</span><span>JC-STAR取得製品一覧（蓄電池・PCS・BMS・EMS）197件</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-existing"><span><span>COLUMN 52-3 既設</span><span>いまある太陽光に蓄電池を足すとき、★1はどこまで要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-nationality"><span><span>COLUMN 52-4 海外</span><span>国籍で線を引く欧米、ラベルで線を引く日本</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>A6・A7・A9 は、資源エネルギー庁「よくあるご質問」の答えの番号。2026年7月23日に作られた PDF を、当社が11月15日に取って読んだ。12月19日は、この PDF が当社から開けなかった。</li><li>改定案の対象の範囲は、第2章第1節5（1）①アの文。</li><li>ルーターの「直接話す時も対象」は、A5 の※の文。入札と補助金の「言葉を変える機械と組む形」は、募集要綱の様式4 6②と、公募要領の文。</li></ul>
-<h2>出典</h2>
-<ul><li>「電力品質確保に係る系統連系技術要件ガイドライン」改定案 第2章第1節5（1）（資源エネルギー庁・2026年10月6日公示・e-Gov 案件番号620340012）<a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000322029">https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000322029</a></li><li>分散型電源のサイバーセキュリティ対策について よくあるご質問 A5〜A9（資源エネルギー庁・2026年7月）<a href="https://www.enecho.meti.go.jp/category/electricity_and_gas/other/cybersecurity/data/01.pdf">https://www.enecho.meti.go.jp/category/electricity_and_gas/other/cybersecurity/data/01.pdf</a></li><li>長期脱炭素電源オークション募集要綱（応札年度：2026年度）様式4（電力広域的運営推進機関・2026年9月2日）<a href="https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf">https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf</a></li><li>GoodWe Japan のお知らせ（PR TIMES・2026年8月10日・9月24日。当社が11月15日に読んだ）<a href="https://prtimes.jp/main/html/rd/p/000000019.000167163.html">https://prtimes.jp/main/html/rd/p/000000019.000167163.html</a> ／ <a href="https://prtimes.jp/main/html/rd/p/000000024.000167163.html">https://prtimes.jp/main/html/rd/p/000000024.000167163.html</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-jcstar-devices">https://www.scix.co.jp/column-jcstar-devices</a></p>]]></content:encoded>
-<category>JC-STAR,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>入札と補助金のJC-STAR ― 系統より先に★1を求める2つの制度</title>
-<link>https://www.scix.co.jp/column-jcstar-auction</link>
-<guid>https://www.scix.co.jp/column-jcstar-auction</guid>
-<description><![CDATA[電力会社の電線の網を、系統と呼びます。系統につなぐ時の★1の要件は、2027年4月1日に始まる予定です（COLUMN 14）。それより前に、国のお金が入る2つの制度が、もう★1を条件にしています。]]></description>
-<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="入札と補助金のJC-STAR ― 系統より先に★1を求める2つの制度" />
-<p>電力会社の電線の網を、系統と呼びます。系統につなぐ時の★1の要件は、2027年4月1日に始まる予定です（<a href="https://www.scix.co.jp/column-jcstar">COLUMN 14</a>）。それより前に、国のお金が入る2つの制度が、もう★1を条件にしています。</p>
-<h2>1. 長期脱炭素電源オークションは、登録の時に出します</h2>
-<p>長期脱炭素電源オークションは、新しい電源に、20年の決まった収入を約束する国の入札です。電力広域的運営推進機関（広域機関）が開きます。</p>
-<p>2026年度の募集要綱（2026年9月2日）は、蓄電池の制御の機械に★1を求めます。電池の見張り役の BMS、電気の形を変える PCS、充電と放電を決める EMS などです。外と直接話さない機械でも、設備全体に響くおそれがあれば入ります。</p>
-<p>出す物は3つです。1つめは、★1の適合ラベルです。2つめは、機械と★1の対応と、守りの形を示す構成図です。3つめは、対象にならない機械の説明です。</p>
-<p>IP通信のない機械は、IP に言葉を変える機械を組み入れた形で、★1を取ります。クラウドの上で動く機械は、対象にならない根拠と、同じ守りの説明を出します。</p>
-<p>この書類は、電源の情報を登録する時に出しました（2026年10月19日〜23日）。入札の札を出す応札は、2027年1月19日〜26日です。</p>
-<h2>2. 国の補助金も、設備の条件に★1を入れました</h2>
-<p>環境共創イニシアチブ（SII）が受け持つ、系統用蓄電システム等導入支援事業（令和7年度補正）です。公募は2026年9月4日〜11月4日で、もう締め切りました。交付の決定は、2027年1月上旬以降の予定です。</p>
-<p>公募要領は、補助の対象になる設備の条件として、BMS・PCS・EMS などに★1を求めています。外と直接話さない機械でも、設備全体に響くおそれがあれば入ります。IP通信のない機械の扱いも、オークションと同じです。</p>
-<figure><figcaption><span>図2</span>　★2の宿題</figcaption>
-
-<p>★1の対象にならない機械は、★2ができて対象になったら、★2を取ります。</p></figure>
-<h2>3. ★2の宿題が残ります</h2>
-<p>2つの制度には、同じ宿題があります。★1の対象にならない機械を使う時の決まりです。</p>
-<p>将来、★2の基準ができ、その機械が対象になったとします。その時は、電気を出し始めるまでに★2を取ります。出し始めた後なら、すぐに取ります。オークションは、そのために機械を替えて費用が出ても、約束の単価は変えないと書いています。</p>
-<p>★2の受付は、IPAが「2026年以降の開始を計画」としたまま、12月19日の時点で始まっていません。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>オークションに出した会社は、登録した構成図と、いま買う機械の型番が同じかを見ます。</li><li>★1の対象にならない機械があれば、その一覧を工事の会社と作ります。★2ができた時に替える費用を、見ておきます。</li><li>補助金を申請した会社は、交付の決定の知らせと、そこに付く条件を見ます。</li></ul>
-<p>ラベルを持っている会社は、どこの国の会社でしょうか。<a href="https://www.scix.co.jp/column-jcstar-2027">52</a> で数えます。</p>
-
-<p><b>COLUMN 14</b>この連載は7本です。いま読んだのは3本目です。</p><a href="https://www.scix.co.jp/column-jcstar-2027"><span><span>次に読む　COLUMN 52 取得状況</span><span>JC-STARのラベルを持っているのは誰か</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-jcstar"><span><span>COLUMN 14 全体</span><span>JC-STAR（JCスター）とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-devices"><span><span>14-2 対象機器</span><span>JC-STARの対象機器</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-auction"><span><span>14-3 入札と補助<span>いまの頁</span></span><span>入札と補助金のJC-STAR</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027"><span><span>COLUMN 52 取得状況</span><span>JC-STARのラベルを持っているのは誰か</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-list"><span><span>COLUMN 52-2 一覧</span><span>JC-STAR取得製品一覧（蓄電池・PCS・BMS・EMS）197件</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-existing"><span><span>COLUMN 52-3 既設</span><span>いまある太陽光に蓄電池を足すとき、★1はどこまで要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-nationality"><span><span>COLUMN 52-4 海外</span><span>国籍で線を引く欧米、ラベルで線を引く日本</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>期日は、募集要綱（応札年度2026年度）の「募集スケジュール」と、SII の公募の頁の文。どちらも、変わる時は各機関が知らせる。</li><li>「出す物は3つ」は、募集要綱の様式4「6．セキュリティ対策」の①〜③。IP通信のない機械は、様式4 6②と、公募要領の「IPとのプロトコル変換を行う機器を組み入れた構成等」の文。</li><li>補助金の★2の宿題は、2026年11月15日に当社が公募要領で読んだ文。オークションは、2026年度の募集要綱の様式4の※2と、本文の※4。</li></ul>
-<h2>出典</h2>
-<ul><li>長期脱炭素電源オークション募集要綱（応札年度：2026年度）（電力広域的運営推進機関・2026年9月2日）<a href="https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf">https://www.occto.or.jp/assets/260902_boshuyoukou_long_2026.pdf</a></li><li>令和7年度補正 系統用蓄電システム等導入支援事業 公募情報・公募要領（一般社団法人 環境共創イニシアチブ・2026年9月）<a href="https://sii.or.jp/chikudenchi07r/public.html">https://sii.or.jp/chikudenchi07r/public.html</a> ／ <a href="https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf">https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf</a></li><li>★１と★２の新規申請手続き（IPA・2026年12月19日閲覧）<a href="https://www.ipa.go.jp/security/jc-star/shinsei/shinki-1-2/index.html">https://www.ipa.go.jp/security/jc-star/shinsei/shinki-1-2/index.html</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-jcstar-auction">https://www.scix.co.jp/column-jcstar-auction</a></p>]]></content:encoded>
-<category>JC-STAR,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>即時償却のしくみ ― 減るのでなく、払う時期が変わる</title>
-<link>https://www.scix.co.jp/column-bess-tax-basics-timing</link>
-<guid>https://www.scix.co.jp/column-bess-tax-basics-timing</guid>
-<description><![CDATA[即時償却は、設備の値段を、使い始めた年に全部経費にできる決まりです。年5億円の利益がある会社が、5億円の蓄電所を買い、その年に使い始める例で見ます。]]></description>
-<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="即時償却のしくみ ― 減るのでなく、払う時期が変わる" />
-<p>即時償却は、設備の値段を、使い始めた年に全部経費にできる決まりです。年5億円の利益がある会社が、5億円の蓄電所を買い、その年に使い始める例で見ます。</p>
-<h2>1. 経費の合計は、どちらも5億円です</h2>
-<p>設備の値段は、ふつうは決まった年数に分けて、少しずつ経費にします。これを減価償却と呼びます。蓄電所を17年で数えると、1年目に経費にできるのは5,900万円です。</p>
-<p>国の投資促進税制の条件に合うと、1年目に5億円の全部を経費にできます。経費が増えると利益が減り、税も少なくなります。少なくなる税は、経費にした額の約28%です。</p>
-<p>1年目の税は、約1億4,000万円少なくなります。17年に分ける時は、約1,700万円です。</p>
-<p>2年目からは逆になります。即時償却をした会社には、経費にできる分が残っていません。17年に分けた会社は、毎年経費が出ます。17年たつと、経費の合計はどちらも5億円です。</p>
-<h2>2. 経費になる年は、動き始めた日で決まります</h2>
-<p>経費にできるのは、設備を使い始めた年からです。買った日や、引き渡しを受けた日とは別です。</p>
-<p>経済産業省の質問集は、2つの日を分けています。1つ目は取得の日で、設備の引き渡しを受けた日です。検収が終わっていない設備は、まだ取得していないと見ます。2つ目が使い始めた日です。機械なら、据え付けと試運転を終えて、物を作り始めた日です。</p>
-<p>太陽光の発電所で、この日が争われた例があります。決算は3月末の会社でした。設備の引き渡しは、2016年3月28日です。電力会社の線に電気がつながったのは、半年後の9月28日でした。</p>
-<p>発電の設備は、電気がつながった日に使い始めたと判断されました。その年度の経費と認められたのは、先に役目を果たしていたフェンスと門だけです。税の争いを扱う国税不服審判所が2018年にこう判断し、2020年に東京地方裁判所も同じ見方をしました。</p>
-<figure><figcaption><span>図2</span>　引き渡しと、電気がつながった日のあいだに決算が来た例</figcaption>
-<div><div><div><i></i><b>2015.12.22</b><span>国の確認</span></div><div><i></i><b>2016.3.28</b><span>設備の引き渡し</span></div><div><i></i><b>2016.3.31</b><span>決算の日</span></div><div><i></i><b>2016.9.28</b><span>電気がつながった日</span></div></div><div><div><em>決算の前の年度</em><p>この年度の経費になった物</p><b>フェンスと門だけ 約681万円</b><span>申告したのは 約1億2,953万円</span></div><div><em>次の年度</em><p>経費が始まる物</p><b>太陽光の発電設備</b><span>電気がつながった日から</span></div></div></div><p>太陽光の争いの日付です。その年度の経費になったのは、フェンスと門だけでした。</p></figure>
-<p>蓄電所なら、電気の出し入れを始めた日が、この日に当たると考えられます。候補は、電力会社の線につながった日、試運転を終えた日、市場で初めて取引した日です。どの日かを名指しした国の資料は、見つかっていません。</p>
-<p>決算の日の近くで動き出す時は、日付が分かる紙をそろえておきます。引き渡しと検収の書類、電力会社からの受電の日の知らせ、試運転の記録、最初の取引の記録です。動かした年度の終わりまでに、経済産業局へ出す申請（事後照合）もあります。決算の数日前に動き出すと、この申請の準備が数日しかありません。</p>
-<h2>3. 1年目に引ききれない分は、翌年から引けます</h2>
-<p>5億円の経費が、その年の利益より大きいと、会社は赤字になります。この赤字は、翌年から10年の間、利益から引けます。これを欠損金の繰り越しと呼びます。</p>
-<p>本業の利益が3億円の会社で見ます。蓄電所の8,000万円を足しても、5億円を引くと1億2,000万円の赤字です。翌年の利益が3億8,000万円なら、そこから全部を引けます。</p>
-<p>1年に引ける額には、上限があります。資本金1億円以下の会社は、その年の利益の全部まで引けます。資本金が1億円を超える会社は、利益の半分までです。資本金5億円以上の会社の100%子会社も、半分までです。</p>
-<p>資本金1億円以下の会社には、もう1つの道があります。赤字を前の年に戻し、前の年に払った法人税を返してもらう方法です。欠損金の繰戻し還付と呼び、戻せるのは1年前までです。</p>
-<p>赤字を作らない選び方もあります。1年目の経費を5億円より少なくし、残りを翌年に回せます。回せるのは、翌年の1年だけです。</p>
-<p>どの道も、青色申告をしている会社の決まりです。</p>
-<h2>4. 申告には、明細書と2枚の証明を付けます</h2>
-<p>即時償却は、確定申告書に明細書を付けた時だけ認められます。即時償却の額を計算した明細書です。このほかに、経済産業局から受け取る確認書と適合証明書を付けます。この2枚を受け取る順番は、<a href="https://www.scix.co.jp/column-investment-tax-schedule">45-3</a> にあります。</p>
-<p>経費にできるのは、決算で帳簿に経費として入れた額までです。法人税法が、償却の経費をこう決めています。決算を締めた後に、申告だけを直して経費を足すことは、この決まりからはできないと読めます。決算を締める前に、帳簿に5億円を入れたかを税理士さんと確かめます。</p>
-<p>1年目の帳簿に入れた額が5億円に届かなかった時は、足りない分を翌年に足せます。2つの年の申告に、明細書を付けた時です。</p>
-<h2>5. 途中で売ると、残りの税をその年に払います</h2>
-<p>売る時は、売値と、帳簿の上の値段の差がもうけになります。即時償却をした設備は、帳簿の値段がほぼ0円です。17年に分けた設備は、5年後に約2億6,700万円が帳簿に残っています。この差のぶん、もうけが大きくなり、税が増えます。</p>
-<p>5年後に売ると、17年に分けた時より税は約7,500万円多くなります。10年後なら約4,000万円、15年後なら約1,100万円です。17年持つと0円です。高く売れれば税はどちらも増えますが、2つの差は売値では変わりません。</p>
-<figure><figcaption><span>図3</span>　売る年に増える税と、遅く払う得</figcaption>
-
-<p>長く持つほど、売る年に増える税は小さくなり、得は大きくなります。例の数字です。</p></figure>
-<p>得になるのは、税を遅く払うぶん、お金を長く使えるからです。手元のお金を本業に回し、年5%増やせると置きます。すると、今の100万円と、1年後の105万円が同じ値打ちになります。この見方で数えると、10年持った時の得は約2,800万円、15年なら約3,200万円です。売る年に増える税を払った後の額です。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>工事の会社と電力会社に、電力会社の線につながる予定の日を聞きます。その日が、決算の日より前かを見ます。</li><li>税理士さんを通して、蓄電所の「使い始めた日」をどの日と見るかを、税務署に聞きます。</li><li>税理士さんに、使い始める年の利益の見込みを聞きます。5億円を1年で引ききれるか、翌年に回すかを決めます。</li></ul>
-<p>投資促進税制の条件に合う蓄電所とは、どんな物でしょうか。<a href="https://www.scix.co.jp/column-bess-tax-basics-threshold">57-2</a> で、5億円と15%を数えます。</p>
-
-<p><b>COLUMN 57</b>この連載は10本です。いま読んだのは2本目です。</p><a href="https://www.scix.co.jp/column-bess-tax-basics-threshold"><span><span>次に読む　57-2 5億と15%</span><span>5億円と15%の数え方</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-bess-tax-basics"><span><span>COLUMN 57 全体</span><span>即時償却と、蓄電所にかかる税金を全部解説</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-timing"><span><span>57-1 即時償却<span>いまの頁</span></span><span>即時償却のしくみ</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-threshold"><span><span>57-2 5億と15%</span><span>5億円と15%の数え方</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-entity"><span><span>57-3 持ち方</span><span>どの会社で持つか</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-holding"><span><span>57-4 持つ間</span><span>持っている間の税金</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-choice"><span><span>57-5 選び方</span><span>即時償却と7%控除</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-subsidy"><span><span>57-6 補助金</span><span>補助金と税</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-prefecture"><span><span>57-7 県と市</span><span>会社のある県と市で変わる税金</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-town"><span><span>57-8 市町村</span><span>蓄電所を置く市町村で、固定資産税はいくら違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-company"><span><span>57-9 会社</span><span>蓄電所の会社を作る・変える・売る</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>例の会社は、1年の利益5億円・資本金1億円以下・黒字の本業がある会社。例の蓄電所は、設備5億円・17年で経費にする。どれも例の数字。</li><li>17年に分ける時は、法律で決まった方法（定率法・償却率0.118・改定償却率0.125・保証率0.04038）で数えた。系統用の蓄電池を名指しした年数は法令になく、実務で広く使われる17年を置いた。法令にある「蓄電池電源設備」の6年は、建物に付ける設備の年数。</li><li>少なくなる税の割合は約28.14%（法人税23.2%に、地方法人税・防衛特別法人税・住民税を足した標準の率）。本業の事業税は少なくならない。蓄電所の事業税は本業と分けて計算するため。</li><li>売る年の税の差は、17年に分けた時に帳簿に残る値段（5年後 約2億6,700万円・10年後 約1億4,100万円・15年後 約4,000万円）に約28.14%を掛けた額。資本金1億円以下の会社は、蓄電所のもうけに事業税1.85%が加わり、5年後 約7,900万円・10年後 約4,200万円・15年後 約1,200万円になる見込み。</li><li>遅く払う得は、割引率5%で今の値打ちに直した額。5年で約1,800万円・10年で約2,800万円・15年で約3,200万円・17年で約3,200万円。</li><li>太陽光の例は、投資促進税制より前の税制での争い。国の確認 2015年12月22日、引き渡し 2016年3月28日、決算の日 2016年3月31日、電気がつながった日 2016年9月28日。申告した経費 1億2,952万7,955円のうち、認められた額は681万3,099円。</li><li>取得の日と使い始めた日の見方は、経済産業省の質問集（設備-10・設備-11）による。蓄電所でどの日に当たるかは、質問集にない。</li><li>赤字の例は、本業の利益3億円＋蓄電所8,000万円−5億円＝−1億2,000万円。翌年は蓄電所の経費が0円なので、利益は3億8,000万円と置いた。</li><li>繰り越せる年数の10年は、2018年4月1日以後に始まった年度の赤字。「資本金1億円以下の会社」は、資本金5億円以上の会社の100%子会社などを除く。上限が半分になる会社でも、作ったばかりの会社の一定の年度などは除かれる。</li><li>繰戻し還付を、資本金1億円を超える会社などは、2028年3月31日までに終わる年度に使えない（会社をたたむ時などを除く）。前の年から続けて青色申告をし、赤字の年の申告を期限までに出している時に使える。</li><li>経費を翌年に回すしくみは、特別償却不足額の繰り越し。1年目の経費を少なくして、準備金として積み立てる方法もある。</li><li>会社をたたむ年度と、清算中の年度は、即時償却を使えない。</li><li>添付する明細書の名前は、法律では「特定機械装置等の償却限度額の計算に関する明細書」。資本金1億円を超える会社などは、給料と国内投資の2つの条件を満たしたことを示す書類も付ける。</li></ul>
-<h2>出典</h2>
-<ul><li>租税特別措置法 第42条の12の7・第52条の2（e-Gov 法令検索・2026年12月1日施行版）<a href="https://laws.e-gov.go.jp/law/332AC0000000026">https://laws.e-gov.go.jp/law/332AC0000000026</a></li><li>特定生産性向上設備等投資促進税制 Q&amp;A集 設備-10・設備-11・事後照合-3、申請要領（経済産業省・2026年10月）<a href="https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html">https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html</a></li><li>法人税法 第31条・第57条・第80条（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/340AC0000000034">https://laws.e-gov.go.jp/law/340AC0000000034</a></li><li>法人税法施行令 第48条の2・第53条、減価償却資産の耐用年数等に関する省令 別表第十（e-Gov 法令検索）</li><li>タックスアンサー No.5762 青色申告書を提出した事業年度の欠損金の繰越控除（国税庁・令和8年4月1日現在）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5762.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5762.htm</a></li><li>タックスアンサー No.5763 欠損金の繰戻しによる還付（国税庁・令和8年4月1日現在）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5763.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5763.htm</a></li><li>タックスアンサー No.5800 一定の大法人等の100％子法人等における中小企業向け特例措置の不適用について（国税庁・令和8年4月1日現在）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5800.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5800.htm</a></li><li>裁決事例集 No.111 平成30年6月19日裁決（国税不服審判所）<a href="https://www.kfs.go.jp/service/JP/111/12/index.html">https://www.kfs.go.jp/service/JP/111/12/index.html</a></li><li>東京地方裁判所 令和2年1月17日判決（税務訴訟資料 第270号-8・順号13368）<a href="https://www.nta.go.jp/about/organization/ntc/soshoshiryo/kazei/2020/pdf/13368.pdf">https://www.nta.go.jp/about/organization/ntc/soshoshiryo/kazei/2020/pdf/13368.pdf</a></li><li>地方税法の施行に関する取扱いについて（道府県税関係）（総務省・平成22年4月1日）<a href="https://www.soumu.go.jp/main_content/000066975.pdf">https://www.soumu.go.jp/main_content/000066975.pdf</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bess-tax-basics-timing">https://www.scix.co.jp/column-bess-tax-basics-timing</a></p>]]></content:encoded>
-<category>蓄電所の税金,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>
 <media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />

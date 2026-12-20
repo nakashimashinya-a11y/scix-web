@@ -187,33 +187,6 @@
   ],
   "text": "本文の「2026年4月時点では正式な規程改正は未完了」と「★1取得済み製品（2025年10月時点）」のその後です。2026年3月31日の第21回グリッドコード検討会に、改定案が出ました。適用の起点は、「系統アクセスにおける契約申込み」とされています。改定案では、特別高圧・高圧に連系する太陽光発電設備と蓄電設備は、2027年4月以降に契約申込みを行う案件から適用するとしています。低圧に連系する物は、2027年10月以降に契約申込みを行う案件からです。2026年8月21日の第22回の資料には、第21回の議論の整理が載っています。この提案どおりに要件化し、今後、規定類の改定に向けて進める、と書かれています。IPAの適合ラベル取得製品リストには、2026年11月18日更新の時点で396件（登録番号の数）が載り、すべて★1です。"
  },
- "column-financing.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-09-18",
-    "name": "日本銀行「金融市場調節方針の変更について」",
-    "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k260918a.pdf"
-   },
-   {
-    "date": "2026-12-18",
-    "name": "日本銀行「金融市場調節方針の変更について」",
-    "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO「2026年度メインオークション需要曲線（対象実需給年度：2030年度）」p.2",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2026-12-18 閲覧",
-    "name": "OCCTO「容量市場 対象実需給年度：2030年度」の頁（約定結果はまだ載っていない）",
-    "url": "https://www.occto.or.jp/various/capacity-market/jitsujukyukanren/2030_jitsujukyu_kanren.html"
-   }
-  ],
-  "text": "16で「2026年6月に1.0%」と書いた日本銀行の政策金利は、その後2回上がりました。2026年9月18日の金融政策決定会合で1.25%程度に、12月18日の会合で1.5%程度に引き上げられています（無担保コールレート・オーバーナイト物。12月21日から）。冒頭の「金利環境」の欄の1.0%は、いまは1.5%です。07で固定収入の一つに挙げた容量市場では、次のメインオークション（実需給2030年度）の需要曲線が、2026年7月30日に公表されました。指標価格は20,911円/kW、上限価格は31,366.5円/kWです。約定結果は、12月18日の時点でまだ公表されていません。"
- },
  "column-grid-rules.html": {
   "label": "2026年11月時点の追記",
   "sources": [
@@ -235,33 +208,6 @@
    }
   ],
   "text": "資源エネルギー庁は、2026年10月6日の審議会資料で、2026年6月末時点の値を示しました。系統用蓄電池（高圧以上）で、接続検討受付済みが約21,100万kW、契約申込み受付済みが約4,100万kW、連系済みが128万kWです。本文の2025年6月末の約14,300万kWから、接続検討はさらに増えています。1事業者あたりの接続検討申込件数の上限設定は2026年8月に導入されました。同じ資料は、接続検討料（現行は1地点22万円・税込）の引き上げを論点として整理し、議論を深める案を示しています。金額は決まっていません。"
- },
- "column-long-term-contract.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-10-06 公示・2026-11-06 23:59 締切",
-    "name": "e-Gov パブリック・コメント 案件番号620340012「「電力品質確保に係る系統連系技術要件ガイドライン」改定案に対する意見公募」（資源エネルギー庁 電力・ガス事業部 電力基盤整備課）と、その「命令などの案」の PDF",
-    "url": "https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=620340012&Mode=0"
-   },
-   {
-    "date": "2026-11-27",
-    "name": "関西電力送配電「託送供給等約款の変更認可申請について（需要側の系統接続に係る規律の導入等）」（2026年11月27日）",
-    "url": "https://www.kansai-td.co.jp/corporate/press-release/2026/pdf/1127_1j_01.pdf"
-   },
-   {
-    "date": "2026-11-27",
-    "name": "中部電力パワーグリッド「託送供給等約款の変更認可申請について」（2026年11月27日）",
-    "url": "https://powergrid.chuden.co.jp/news/press/1218719_3281.html"
-   }
-  ],
-  "text": "本文09・11には、需給調整市場の上限価格を19.51円から15円/ΔkW・30分へ引き下げた（施行済み）と書きました。その後、電力需給調整力取引所（EPRX）は、一次調整力・二次調整力①・複合商品の上限価格を、実需給日が2026年9月1日以降の分から10.00円/ΔkW・30分にしました（2026年7月30日公表。二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なし）。12月17日に確かめた時点で、この頁の更新は7月30日が最後です。本文10のJC-STARのその後です。2026年11月27日に、関西電力送配電と中部電力パワーグリッドが、託送供給等約款の変更認可を経済産業大臣に申請しました。関西電力送配電の発表では、IP通信の機能を持つ対象機器に、JC-STAR★1以上の認証を取った機器の使用を求めることを、約款の供給条件に入れています。実施は2027年4月1日からの予定で、国の審査はこれからです。ほかの送配電会社の申請と、改定後のガイドラインの本文は、当社が12月17日に調べた範囲ではまだ見つけていません。"
  },
  "column-om.html": {
   "label": "2026年11月時点の追記",
@@ -308,64 +254,6 @@
    }
   ],
   "text": "2026年11月29日の訂正：対象の商品を数える時、取引所の「一次調整力」（オフライン枠の分を含む全体）とオフライン枠を、別々の商品として足していました。そのため、同じ代金を二重に数えていました。対象は3商品で、ΔkW代金の減りは中央で▲7.2%・年約230億円です（前は4商品・▲8.6%・年約300億円）。題・要点・表・図・本文の数字を直しました。上限10.00円は、2026年9月1日の実需給分から予定どおり適用されました。EPRXの上限価格表（2026年7月30日更新）は、2026年11月22日時点でも10.00円を「当面の間」としています。7.21円への引下げは、公表されていません。適用後の9月（確報値）、一次オフラインの全国の加重平均は、11.08円（4〜8月）から5.80円になりました。東北9.51円・東京8.57円は上限のすぐ下に残り、ほかの7管区は1〜3円台でした（続きの記事「上限10円の9月、一次オフラインは5.80円」）。本文09の容量市場（2030年度実需給分）は、募集要綱で応札の受付期間が2026年10月13日〜23日と定められています。需要曲線（2026年7月30日公表）では、指標価格が20,911円/kW、上限価格が31,366.5円/kWです。約定結果は、2026年12月頃に公表の予定です。"
- },
- "column-regional-revenue.html": {
-  "label": "2026年11月時点の追記",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」（「上限価格」ページの PDF）",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-07-30（PDF の更新日）",
-    "name": "EPRX「上限価格」ページ",
-    "url": "https://www.eprx.or.jp/information/post.php"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO「2026年度メインオークション需要曲線（対象実需給年度：2030年度）」p.2",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO「容量市場 メインオークション募集要綱（対象実需給年度：2030年度）」第3章1. 募集スケジュール・約定価格の決め方（シングルプライス方式）",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
-   }
-  ],
-  "text": "02・11・13で「方針決定」の段階（条件付・未発動）とした上限10円への引下げは、第4回電力安定供給ワーキンググループ（2026年7月14日）の審議を経て決まりました。一次（オフライン枠を含む）・二次①・複合商品のΔkW上限価格は、2026年9月1日実需給分から10.00円/ΔkW・30分になりました（8月31日実需給分までは15.00円。二次②・三次①は7.21円のまま、三次②は上限なし。EPRXは「当面の間」の上限として示しています）。12の強気シナリオの前提（上限15円の維持）は、この決定で外れています。05の時間割で「7月末頃」とした需要曲線は、2026年7月30日にOCCTOが公表しました。FY2030向けメインオークションの募集要綱と同じ日です。指標価格は20,911円/kW、上限価格は31,366.5円/kWです（05・11で審議中の案として書いた約2.05万円/kW・上限3.075万円/kWに対する公表値です）。約定価格は、シングルプライス方式で決まります。落札電源の最高応札価格が指標価格を超える場合は、指標価格以下の応札が指標価格で約定します。募集要綱の応札の受付期間は、2026年10月13日〜23日です。約定結果の公表は2026年12月頃（予定）で、05の時間割の「2027年1月頃」より早い予定です。"
- },
- "column-revenue.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」（上限価格の頁 https://www.eprx.or.jp/information/post.php に「※2026/7/30更新」として掲載の版）",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-12-01 発行",
-    "name": "サイエンスエックス「蓄電所の市場ノート 2026年12月号」20「市場の数字」（EPRX 公表の取引結果〔速報値〕の当社集計）",
-    "url": "https://www.scix.co.jp/research/2026-12#s20"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "電力広域的運営推進機関（OCCTO）「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "電力広域的運営推進機関（OCCTO）「2026年度メインオークション需要曲線（対象実需給年度：2030年度）」p.2（図の指標価格・上限価格）",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "電力広域的運営推進機関（OCCTO）「容量市場 メインオークション募集要綱（対象実需給年度：2030年度）」の「1.募集スケジュール」",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
-   }
-  ],
-  "text": "需給調整市場：一次調整力・二次調整力①・複合商品の上限価格は、2026年9月1日の実需給分から10.00円/ΔkW・30分です（2026年3月14日〜8月31日は15.00円。二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なし）。2026年12月17日に電力需給調整力取引所（EPRX）の上限価格の頁を確かめた時点では、更新は7月30日が最後です。2026年11月（1日〜30日・速報値・全国・当社集計）の平均落札価格は、一次調整力（オフライン枠の分を含む全体）2.90円・二次調整力①3.17円・複合商品2.47円/ΔkW・30分でした。容量市場：2025年度に行われたメインオークション（2029年度実需給分・2026年1月20日公表）のエリアプライスは、北海道14,972円/kW・東北と東京15,111円/kW・中部・北陸・関西・中国・四国12,388円/kW・九州15,112円/kWで、約定総額は経過措置を踏まえて2兆2,094億円でした。次の2030年度実需給分は、2026年10月13日〜23日に応札を受け付けました（需要曲線の指標価格は20,911円/kW）。約定結果は2026年12月頃に公表の予定です。当社が12月17日に調べた範囲では、まだ公表を見つけていません。"
  },
  "en/column-aggregator-fee.html": {
   "label": "Update as of November 2026",
@@ -550,33 +438,6 @@
   ],
   "text": "This follows the passages saying that formal amendments had not been finalized as of April 2026 and listing ★1 products as of October 2025. In the revision proposal at the 21st Grid Code Study Group (31 March 2026), the trigger is the \"contract application in grid access\": the requirement applies to solar and storage facilities connected at extra-high and high voltage that apply in or after April 2027, and to low-voltage connections that apply in or after October 2027. The material for the 22nd meeting (21 August 2026) records, as a summary of the 21st meeting's discussion, that the requirement will proceed as proposed and that work will move on to revising the rules. IPA's list of products with the conformity label, updated 18 November 2026, carries 396 registrations (by registration number), all ★1."
  },
- "en/column-financing.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-09-18",
-    "name": "日本銀行「金融市場調節方針の変更について」",
-    "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k260918a.pdf"
-   },
-   {
-    "date": "2026-12-18",
-    "name": "日本銀行「金融市場調節方針の変更について」",
-    "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO「2026年度メインオークション需要曲線（対象実需給年度：2030年度）」p.2",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2026-12-18 閲覧",
-    "name": "OCCTO「容量市場 対象実需給年度：2030年度」の頁（約定結果はまだ載っていない）",
-    "url": "https://www.occto.or.jp/various/capacity-market/jitsujukyukanren/2030_jitsujukyu_kanren.html"
-   }
-  ],
-  "text": "The Bank of Japan's policy rate, which §16 put at 1.0% from June 2026, has risen twice since. The target for the uncollateralized overnight call rate was raised to around 1.25% at the 18 September 2026 meeting and to around 1.5% at the 18 December meeting (effective 21 December). The 1.0% in the \"Interest rate environment\" box at the top is now 1.5%. For the capacity market, one of the contracted income sources in §07, OCCTO published the demand curve for the next main auction (delivery FY2030) on 30 July 2026: the reference price is ¥20,911/kW and the cap is ¥31,366.5/kW. As of 18 December, the results have not yet been published."
- },
  "en/column-grid-rules.html": {
   "label": "Update as of November 2026",
   "sources": [
@@ -598,33 +459,6 @@
    }
   ],
   "text": "A paper from the Agency for Natural Resources and Energy dated October 6, 2026 reports that, as of end of June 2026, grid-scale batteries (high voltage and above) had about 211GW of connection studies accepted, about 41GW of contract applications accepted, and 1.28GW already connected. Connection studies have kept rising from the approx. 143GW at end of June 2025 cited above. A cap on the number of connection study applications per developer was introduced in August 2026. The same paper lays out raising the connection study fee, currently ¥220,000 per site including tax, as a topic for further discussion; no new amount has been set."
- },
- "en/column-long-term-contract.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-10-06 公示・2026-11-06 23:59 締切",
-    "name": "e-Gov パブリック・コメント 案件番号620340012「「電力品質確保に係る系統連系技術要件ガイドライン」改定案に対する意見公募」（資源エネルギー庁 電力・ガス事業部 電力基盤整備課）と、その「命令などの案」の PDF",
-    "url": "https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=620340012&Mode=0"
-   },
-   {
-    "date": "2026-11-27",
-    "name": "Kansai Transmission and Distribution, \"Application for approval of changes to the wheeling service terms (introduction of rules on demand-side grid connection, etc.)\" (27 November 2026; Japanese PDF; Japanese title: 託送供給等約款の変更認可申請について)",
-    "url": "https://www.kansai-td.co.jp/corporate/press-release/2026/pdf/1127_1j_01.pdf"
-   },
-   {
-    "date": "2026-11-27",
-    "name": "Chubu Electric Power Grid, \"Application for approval of changes to the wheeling service terms\" (27 November 2026; Japanese)",
-    "url": "https://powergrid.chuden.co.jp/news/press/1218719_3281.html"
-   }
-  ],
-  "text": "§09 and §11 report the balancing-market price cap cut from ¥19.51 to ¥15/ΔkW·30min (in force). Since then, the Electric Power Reserve Exchange (EPRX) has set the cap for primary reserve, secondary reserve ① and the combined product at ¥10.00/ΔkW·30min for delivery from 1 September 2026 (announced 30 July 2026; secondary reserve ② and tertiary reserve ① stay at ¥7.21 and tertiary reserve ② has no cap). When we checked on 17 December, that page had not been updated since 30 July. On JC-STAR (§10): On November 27, 2026, Kansai Transmission and Distribution and Chubu Electric Power Grid applied to the Minister of Economy, Trade and Industry for approval of changes to their wheeling service terms. Kansai's announcement says it has written into the supply conditions a requirement to use devices certified at JC-STAR ★1 or above for covered equipment with IP communication functions. The changes are planned to take effect on April 1, 2027, and the government review is still ahead. As far as we could find on December 17, applications by the other grid operators and the final text of the revised guideline had not yet been published."
  },
  "en/column-om.html": {
   "label": "Update as of November 2026",
@@ -671,64 +505,6 @@
    }
   ],
   "text": "Correction of November 29, 2026: When counting the capped products, we added EPRX's \"Primary Reserve\" (the whole, including the offline category) and the offline category as separate products, so the same ΔkW fees were counted twice. There are three capped products, and the cut in ΔkW fees is a central −7.2%, about ¥23 billion a year (previously four products, −8.6%, about ¥30 billion a year). We corrected the figures in the summary, tables, figure and body. The ¥10.00 cap took effect as scheduled from delivery on September 1, 2026. As of November 22, 2026, EPRX's cap table (updated July 30, 2026) still lists ¥10.00 \"until further notice,\" and no cut to ¥7.21 has been announced. In September (final values), the national weighted average for primary offline fell from ¥11.08 (April–August) to ¥5.80; Tohoku at ¥9.51 and Tokyo at ¥8.57 stayed just under the cap, while the other seven areas fell to between ¥1.37 and ¥3.65 (follow-up column \"Primary Offline Under the ¥10 Cap\"). For the FY2030 capacity-market main auction mentioned in section 09, the OCCTO bidding rules set the bid-acceptance period at October 13–23, 2026, and the demand curve published July 30, 2026 shows a benchmark price of ¥20,911/kW (price cap ¥31,366.5/kW); results are scheduled for around December 2026."
- },
- "en/column-regional-revenue.html": {
-  "label": "Update as of November 2026",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」（「上限価格」ページの PDF）",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-07-30（PDF の更新日）",
-    "name": "EPRX「上限価格」ページ",
-    "url": "https://www.eprx.or.jp/information/post.php"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO「2026年度メインオークション需要曲線（対象実需給年度：2030年度）」p.2",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO「容量市場 メインオークション募集要綱（対象実需給年度：2030年度）」第3章1. 募集スケジュール・約定価格の決め方（シングルプライス方式）",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
-   }
-  ],
-  "text": "The further cut to a ¥10 cap, which Sections 02, 11 and 13 treated as decided in principle but not triggered, has now been decided after the 4th Stable Power Supply Working Group (14 July 2026): from delivery on 1 September 2026, the cap for primary (including the offline category), secondary-① and the composite product is ¥10.00 per ΔkW per 30-minute slot (¥15.00 up to delivery on 31 August; secondary-② and tertiary-① stay at ¥7.21; tertiary-② remains uncapped; EPRX lists the new cap as applying \"for the time being\"). The bull case in Section 12, which assumed the ¥15 cap holds, no longer applies. For the FY2030-delivery capacity main auction, OCCTO published the demand curve — the \"around end-July\" item in the Section 05 timeline — on 30 July 2026, the same day as the application guidelines: the reference price is ¥20,911/kW and the cap ¥31,366.5/kW (against the roughly ¥20,500/kW and ¥30,750/kW proposals described in Section 05). The clearing price is set by the single-price method: where the highest winning bid exceeds the reference price, bids at or below it clear at the reference price. The guidelines set the bid window at 13–23 October 2026, and results are scheduled for around December 2026 — earlier than the \"around January 2027\" in Section 05."
- },
- "en/column-revenue.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "EPRX, \"需給調整市場のΔkW上限価格について\" (Balancing Market ΔkW price caps)",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "published 2026-12-01",
-    "name": "ScienceX, Battery Storage Market Notes, December 2026 issue, section 20 \"Market numbers\" (our totals of EPRX preliminary trading results)",
-    "url": "https://www.scix.co.jp/en/research/2026-12#s20"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "OCCTO, \"容量市場メインオークション約定結果（対象実需給年度：2029年度）\" pp.9–10",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO, \"2026年度メインオークション需要曲線（対象実需給年度：2030年度）\" p.2",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO, \"容量市場 メインオークション募集要綱（対象実需給年度：2030年度）\", 1. schedule",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
-   }
-  ],
-  "text": "Balancing market: the cap for primary reserve, secondary reserve 1 and the composite product has been 10.00 yen/ΔkW per 30 min since delivery on September 1, 2026 (it was 15.00 yen from March 14 to August 31, 2026; secondary 2 and tertiary 1 stay at 7.21 yen; tertiary 2 has no cap). When we checked EPRX's price-cap page on December 17, 2026, its last update was still July 30. In November 2026 (1–30, preliminary, nationwide, our aggregation), average awarded prices were 2.90 yen for primary reserve (total, including the offline category), 3.17 yen for secondary reserve 1 and 2.47 yen for the composite product (per ΔkW per 30 min). Capacity market: the main auction held in FY2025 (delivery FY2029, published January 20, 2026) cleared at area prices of 14,972 yen/kW in Hokkaido, 15,111 yen/kW in Tohoku and Tokyo, 12,388 yen/kW in Chubu, Hokuriku, Kansai, Chugoku and Shikoku, and 15,112 yen/kW in Kyushu; the total contract value after transitional measures was 2,209.4 billion yen. Bids for the next auction (delivery FY2030) were accepted from October 13 to 23, 2026 (demand-curve index price 20,911 yen/kW). Results are scheduled for around December 2026; as far as we could find on December 17, they had not yet been published."
  },
  "zh-column-aggregator-fee.html": {
   "label": "2026年11月补充",
@@ -913,33 +689,6 @@
   ],
   "text": "正文写到“截至2026年4月，正式规程修订尚未完成”，并列出截至2025年10月的★1产品。此后，2026年3月31日第21次电网规范研讨会的修订案，以“电网接入中的合同申请”为起点：接入特别高压、高压的光伏发电设备与储能设备，适用于2027年4月以后提出合同申请的项目；接入低压的，适用于2027年10月以后提出合同申请的项目。2026年8月21日第22次研讨会的资料（对第21次研讨会议论的整理）记载：按提案推进要求化，今后着手修订相关规定。IPA的符合标识取得产品列表（2026年11月18日更新）载有396件登记（按登记编号计），全部为★1。"
  },
- "zh-column-financing.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-09-18",
-    "name": "日本銀行「金融市場調節方針の変更について」",
-    "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k260918a.pdf"
-   },
-   {
-    "date": "2026-12-18",
-    "name": "日本銀行「金融市場調節方針の変更について」",
-    "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO「2026年度メインオークション需要曲線（対象実需給年度：2030年度）」p.2",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2026-12-18 閲覧",
-    "name": "OCCTO「容量市場 対象実需給年度：2030年度」の頁（約定結果はまだ載っていない）",
-    "url": "https://www.occto.or.jp/various/capacity-market/jitsujukyukanren/2030_jitsujukyu_kanren.html"
-   }
-  ],
-  "text": "§16写作“2026年6月上调至1.0%”的日本银行政策利率，此后又上调了两次：2026年9月18日的金融政策决定会议把无担保隔夜拆借利率的目标调至1.25%左右，12月18日的会议再调至1.5%左右（12月21日起适用）。开头“利率环境”一栏的1.0%，现为1.5%。§07列为固定收入之一的容量市场，OCCTO已于2026年7月30日公布下一次主拍卖（实供需2030财年）的需求曲线：指标价格20,911日元/kW，上限价格31,366.5日元/kW。截至12月18日，成交结果尚未公布。"
- },
  "zh-column-grid-rules.html": {
   "label": "2026年11月时点的补记",
   "sources": [
@@ -961,33 +710,6 @@
    }
   ],
   "text": "据资源能源厅2026年10月6日的审议会资料，截至2026年6月末，电网级储能（高压以上）已受理的接入系统研究约21,100万kW、已受理的合同申请约4,100万kW、已并网128万kW。接入系统研究比正文所引2025年6月末的约14,300万kW又有增加。每家企业接入系统研究申请件数的上限已于2026年8月导入。同一份资料还把上调接入系统研究费（现为每个地点22万日元・含税）列为待讨论的议题，金额尚未确定。"
- },
- "zh-column-long-term-contract.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-10-06 公示・2026-11-06 23:59 締切",
-    "name": "e-Gov パブリック・コメント 案件番号620340012「「電力品質確保に係る系統連系技術要件ガイドライン」改定案に対する意見公募」（資源エネルギー庁 電力・ガス事業部 電力基盤整備課）と、その「命令などの案」の PDF",
-    "url": "https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=620340012&Mode=0"
-   },
-   {
-    "date": "2026-11-27",
-    "name": "关西电力送配电「託送供給等約款の変更認可申請について（需要側の系統接続に係る規律の導入等）」（2026年11月27日，日文PDF）",
-    "url": "https://www.kansai-td.co.jp/corporate/press-release/2026/pdf/1127_1j_01.pdf"
-   },
-   {
-    "date": "2026-11-27",
-    "name": "中部电力电网「託送供給等約款の変更認可申請について」（2026年11月27日，日文）",
-    "url": "https://powergrid.chuden.co.jp/news/press/1218719_3281.html"
-   }
-  ],
-  "text": "本文第 09、11 节写到，辅助服务市场的上限价格已由 19.51 日元下调至 15 日元/ΔkW·30分（已实施）。此后，电力供需调整力交易所（EPRX）将一次调频、二次调频①与复合产品的上限价格，自实际供需日 2026 年 9 月 1 日起定为 10.00 日元/ΔkW·30分（2026 年 7 月 30 日公布；二次②、三次①维持 7.21 日元，三次②无上限）。截至 12 月 17 日确认时，该页面最近一次更新仍为 7 月 30 日。关于本文第 10 节的 JC-STAR：2026 年 11 月 27 日，关西电力送配电与中部电力电网向经济产业大臣申请认可变更输配电服务条款（託送供給等約款）。据关西电力送配电的发布，其已将「对象设备中具有 IP 通信功能的设备，须使用取得 JC-STAR★1 以上认证的产品」写入条款的供应条件。预定自 2027 年 4 月 1 日起实施，国家审查尚待进行。截至本公司 12 月 17 日查找的范围，尚未见到其他输配电公司的申请及修订后指南的正文。"
  },
  "zh-column-om.html": {
   "label": "截至2026年11月的补记",
@@ -1034,64 +756,6 @@
    }
   ],
   "text": "2026年11月29日的订正：计算对象产品时，把EPRX的“一次调频”（含离线类别的部分的整体）与离线类别当作各自独立的产品相加，同一笔费用被重复计算了。对象是3个产品，ΔkW费用的减少中位为−7.2%、每年约230亿日元（此前为4个产品、−8.6%、每年约300亿日元）。标题、要点、表、图、正文的数字均已订正。10.00日元上限已按计划自2026年9月1日实际供需起适用。截至2026年11月22日，EPRX的上限价格表（2026年7月30日更新）仍将10.00日元的适用终止日记为“暂无期限”，尚未公布下调至7.21日元。适用后的9月（确报值），一次离线的全国加权平均由11.08日元（4〜8月）降至5.80日元；东北9.51日元、东京8.57日元留在上限正下方，其余7个分区降到1.37〜3.65日元之间（续篇《上限10日元的9月，一次离线为5.80日元》）。本文09提到的容量市场（2030财年实际供需）主拍卖，募集要纲规定投标受理期为2026年10月13〜23日，2026年7月30日公布的需求曲线中指标价格为20,911日元/kW（上限价格31,366.5日元/kW），成交结果预计于2026年12月前后公布。"
- },
- "zh-column-regional-revenue.html": {
-  "label": "2026年11月补记",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」（「上限価格」ページの PDF）",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-07-30（PDF の更新日）",
-    "name": "EPRX「上限価格」ページ",
-    "url": "https://www.eprx.or.jp/information/post.php"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO「2026年度メインオークション需要曲線（対象実需給年度：2030年度）」p.2",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "OCCTO「容量市場 メインオークション募集要綱（対象実需給年度：2030年度）」第3章1. 募集スケジュール・約定価格の決め方（シングルプライス方式）",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
-   }
-  ],
-  "text": "02、11、13中按“方针已定”阶段（有条件·未发动）处理的上限降至10日元，已经第4次电力稳定供给工作组（2026年7月14日）审议后决定：自2026年9月1日交割分起，一次调频（含离线类别）、二次①与复合商品的上限价格为10.00日元/ΔkW·30分钟（8月31日交割分之前为15.00日元；二次②、三次①仍为7.21日元，三次②无上限；EPRX注明为“当面期间”的上限）。12中以“维持上限15日元”为前提的乐观情景，前提已不再成立。05时间表中写作“7月底前后”公布的需求曲线，OCCTO已于2026年7月30日与FY2030主拍卖的募集要纲同日公布：指标价格20,911日元/kW，上限价格31,366.5日元/kW（对照05中作为审议案写出的约2.05万日元/kW、上限3.075万日元/kW）。成交价格按单一价格方式确定：若中标电源的最高报价超过指标价格，则报价在指标价格以下者按指标价格成交。募集要纲规定的应标受理期间为2026年10月13日～23日，成交结果预定于2026年12月前后公布（早于05时间表中的“2027年1月前后”）。"
- },
- "zh-column-revenue.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "电力供需调整力交易所（EPRX）「需給調整市場のΔkW上限価格について」",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-12-01 发行",
-    "name": "Science X 市场笔记（英文页面）2026 年 12 月号 第 20 节「Market numbers」（EPRX 公布的交易结果・速报值，本公司汇总）",
-    "url": "https://www.scix.co.jp/en/research/2026-12#s20"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "电力广域的运营推进机关（OCCTO）「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "电力广域的运营推进机关（OCCTO）「2026年度メインオークション需要曲線（対象実需給年度：2030年度）」p.2",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_jyuyoukyokusen_jitsujukyu2030.pdf"
-   },
-   {
-    "date": "2026-07-30",
-    "name": "电力广域的运营推进机关（OCCTO）「容量市場 メインオークション募集要綱（対象実需給年度：2030年度）」募集日程",
-    "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_mainauction_boshuyoukou_jitsujukyu2030.pdf"
-   }
-  ],
-  "text": "辅助服务市场：一次调频、二次调频①与复合产品的上限价格，自 2026 年 9 月 1 日实际供需日起为 10.00 日元/ΔkW·30分（2026 年 3 月 14 日〜8 月 31 日为 15.00 日元；二次②、三次①维持 7.21 日元，三次②无上限）。本公司于 2026 年 12 月 17 日查看电力供需调整力交易所（EPRX）的上限价格页面时，最近一次更新仍为 7 月 30 日。2026 年 11 月（1〜30 日、速报值、全国、本公司汇总）的平均中标价格为：一次调频（整体，含离线类别的部分）2.90 日元、二次调频① 3.17 日元、复合产品 2.47 日元。容量市场：2025 年度举办的主拍卖（2029 年度实际供需分，2026 年 1 月 20 日公布）的分区价格为北海道 14,972 日元/kW、东北与东京 15,111 日元/kW、中部、北陆、关西、中国、四国 12,388 日元/kW、九州 15,112 日元/kW，扣除过渡措施后的中标总额为 2 兆 2,094 亿日元。下一次（2030 年度实际供需分）已于 2026 年 10 月 13〜23 日受理投标（需求曲线指标价格 20,911 日元/kW），结果预定于 2026 年 12 月前后公布；截至本公司 12 月 17 日查找的范围，尚未见到公布。"
  },
  "column-buyer-check.html": {
   "label": "",
@@ -1333,87 +997,6 @@
   ],
   "text": "这里接着正文中的一句：“电池的售出价格，月平均为 8.82〜13.52 日元（2025 年度・一次调频）”。电力供需调整力交易所（EPRX）于 2026 年 12 月 10 日公布的 2026 年度上半年交易结果显示，一次调频中电池的售出价格，月平均为：4 月 9.02 日元、5 月 9.83 日元、6 月 9.52 日元、7 月 8.50 日元、8 月 8.08 日元、9 月 5.16 日元（日元/ΔkW·30分）。EPRX 写道，9 月起平均价格下降，是上限价格调整的影响。上限自 2026 年 9 月 1 日起为 10 日元；我们在 12 月 17 日查看时，7 月 30 日公布之后没有更新。该数字是一次调频整体中储能中标部分的平均，与本文图6（一次调频的离线类别）的统计范围不同。"
  },
- "column-biz.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」（2026年07月30日）",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "電力広域的運営推進機関「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-10-06",
-    "name": "資源エネルギー庁「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3",
-    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
-   },
-   {
-    "date": "2026-05-13",
-    "name": "電力広域的運営推進機関「長期脱炭素電源オークション約定結果（応札年度：2025年度）」",
-    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
-   }
-  ],
-  "text": "本文は、2026年3月の上限の引下げ（19.51円→15円）と、容量市場の第5回（2028年度分）のときの数字です。その後、一次調整力・二次調整力①・複合商品の上限は、2026年9月1日の実需給分から10.00円/ΔkW・30分になりました（二次調整力②・三次調整力①は7.21円のまま）。容量市場は2029年度分の約定結果が2026年1月20日に公表され、東北・東京のエリアプライスは15,111円/kWでした（本文の14,812円/kWは2028年度分です）。接続検討の受付は、2026年6月末で約21,100万kW（本文の143GWは2025年6月末）で、LDAの蓄電池の落札率は第3回（2026年5月13日公表）で約46%でした。"
- },
- "en/column-biz.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "EPRX, \"On the ΔkW Price Caps of the Balancing Market\" (July 30, 2026; Japanese title: 需給調整市場のΔkW上限価格について)",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "OCCTO, \"Capacity Market Main Auction Results (Delivery Year: FY2029)\", pp. 9–10 (January 20, 2026; Japanese title: 容量市場メインオークション約定結果（対象実需給年度：2029年度）)",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-10-06",
-    "name": "Agency for Natural Resources and Energy (METI), \"Measures for Prompt Grid Interconnection of Generation and Other Facilities, Including Grid-Scale Batteries\" (13th Next-Generation Power Grid WG, Document 2), p. 3 (October 6, 2026; Japanese title: 系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について)",
-    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
-   },
-   {
-    "date": "2026-05-13",
-    "name": "OCCTO, \"Long-Term Decarbonization Power Source Auction Results (Bid Year: FY2025)\" (May 13, 2026; Japanese title: 長期脱炭素電源オークション約定結果（応札年度：2025年度）)",
-    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
-   }
-  ],
-  "text": "The main text uses the figures from the March 2026 cap cut (19.51 yen → 15 yen) and from the 5th capacity market auction (FY2028 delivery). Since then, the cap for primary reserve, secondary reserve 1 and the composite product has been 10.00 yen/ΔkW per 30 min for delivery from September 1, 2026 (secondary reserve 2 and tertiary reserve 1 stay at 7.21 yen). For the capacity market, the results for FY2029 delivery were published on January 20, 2026, and the Tohoku/Tokyo area price was 15,111 yen/kW (the 14,812 yen/kW in the main text is for FY2028). Applications for grid-connection studies stood at about 211GW at the end of June 2026 (the 143GW in the main text is as of the end of June 2025), and the LDA (long-term decarbonization power source auction) winning rate for batteries was about 46% in the 3rd round (published May 13, 2026)."
- },
- "zh-column-biz.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "电力供需调整力交易所（EPRX）「需給調整市場のΔkW上限価格について」（2026年7月30日）",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "电力广域的运营推进机关（OCCTO）「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10（2026年1月20日）",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   },
-   {
-    "date": "2026-10-06",
-    "name": "资源能源厅「系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について」（第13回 次世代電力系統WG 資料2）p.3（2026年10月6日）",
-    "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf"
-   },
-   {
-    "date": "2026-05-13",
-    "name": "电力广域的运营推进机关（OCCTO）「長期脱炭素電源オークション約定結果（応札年度：2025年度）」（2026年5月13日）",
-    "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
-   }
-  ],
-  "text": "正文使用的是 2026 年 3 月上限下调（19.51 日元→15 日元）以及容量市场第 5 次（2028 年度分）时的数字。其后，一次调频、二次调频①与复合产品的上限，自 2026 年 9 月 1 日的实际供需分起为 10.00 日元/ΔkW·30分（二次调频②、三次调频①仍为 7.21 日元）。容量市场方面，2029 年度分的中标结果已于 2026 年 1 月 20 日公布，东北、东京的分区价格为 15,111 日元/kW（正文中的 14,812 日元/kW 是 2028 年度分）。并网研究（接续检讨）的受理量，2026 年 6 月底约为 21,100 万 kW（约 211GW）（正文中的 143GW 是 2025 年 6 月底的数字）；LDA（长期脱碳电源拍卖）中，第 3 次（2026 年 5 月 13 日公布）电池的中标率约为 46%。"
- },
  "column-foreign-investor.html": {
   "label": "",
   "asof": "2026-12",
@@ -1494,72 +1077,6 @@
    }
   ],
   "text": "正文中的“上限 15 日元”，其后已变为：一次调频、二次调频①与复合产品自 2026 年 9 月 1 日的实际供需分起为 10.00 日元/ΔkW·30分（二次调频②、三次调频①仍为 7.21 日元）。系统用蓄电池的并网研究（接续检讨）受理量，2026 年 6 月底约为 21,100 万 kW（约 211GW），合同申请约为 4,100 万 kW（约 41GW），已并网的为 128 万 kW（1.28GW）（正文中的数字是 2025 年 12 月底的）。关于 JC-STAR：2026 年 10 月 6 日，系统并网技术要求指南的修订草案开始征求意见；11 月 27 日，关西输配电申请认可变更托送供给等条款，把使用 JC-STAR ★1 以上的设备列入供给条件（预定 2027 年 4 月 1 日实施）。"
- },
- "column-cashflow.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所「需給調整市場のΔkW上限価格について」（2026年07月30日）",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-12-17 閲覧",
-    "name": "電力需給調整力取引所「上限価格」の頁（掲載の資料は2026年7月30日更新の1本）",
-    "url": "https://www.eprx.or.jp/information/post.php"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "電力広域的運営推進機関「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   }
-  ],
-  "text": "本文の「15円」は、2026年9月1日の実需給分から10.00円/ΔkW・30分になりました（一次調整力・二次調整力①・複合商品。二次調整力②・三次調整力①は7.21円のまま、三次調整力②は上限なしです）。EPRXは適用の終わりを「当面の間」としていて、12月17日に確かめた時点で、7月30日の公表のあとの更新はありません。容量市場は、2029年度分の約定結果（2026年1月20日公表）で、エリアプライスが北海道14,972円/kW、東北・東京15,111円/kW、中部・北陸・関西・中国・四国12,388円/kW、九州15,112円/kWでした。"
- },
- "en/column-cashflow.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "EPRX, \"On the ΔkW Price Caps of the Balancing Market\" (July 30, 2026; Japanese title: 需給調整市場のΔkW上限価格について)",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "viewed 2026-12-17",
-    "name": "EPRX, \"Price caps\" page (the one document listed was updated on July 30, 2026; Japanese title: 上限価格)",
-    "url": "https://www.eprx.or.jp/information/post.php"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "OCCTO, \"Capacity Market Main Auction Results (Delivery Year: FY2029)\", pp. 9–10 (January 20, 2026; Japanese title: 容量市場メインオークション約定結果（対象実需給年度：2029年度）)",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   }
-  ],
-  "text": "The \"15 yen\" in the main text became 10.00 yen/ΔkW per 30 min for delivery from September 1, 2026 (for primary reserve, secondary reserve 1 and the composite product; secondary reserve 2 and tertiary reserve 1 stay at 7.21 yen, and tertiary reserve 2 has no cap). EPRX describes the end of the application period as \"for the time being,\" and when we checked on December 17, there had been no update since the July 30 announcement. In the capacity market, the results for FY2029 delivery (published January 20, 2026) gave area prices of 14,972 yen/kW in Hokkaido, 15,111 yen/kW in Tohoku and Tokyo, 12,388 yen/kW in Chubu, Hokuriku, Kansai, Chugoku and Shikoku, and 15,112 yen/kW in Kyushu."
- },
- "zh-column-cashflow.html": {
-  "label": "",
-  "asof": "2026-12",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "电力供需调整力交易所（EPRX）「需給調整市場のΔkW上限価格について」（2026年7月30日）",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   },
-   {
-    "date": "2026-12-17 查阅",
-    "name": "电力供需调整力交易所（EPRX）「上限価格」页面（所载资料为 2026 年 7 月 30 日更新的 1 份）",
-    "url": "https://www.eprx.or.jp/information/post.php"
-   },
-   {
-    "date": "2026-01-20",
-    "name": "电力广域的运营推进机关（OCCTO）「容量市場メインオークション約定結果（対象実需給年度：2029年度）」p.9〜10（2026年1月20日）",
-    "url": "https://www.occto.or.jp/assets/news/capacity-market/260120_mainauction_youryouyakujokekka_kouhyou_jitsujukyu2029.pdf"
-   }
-  ],
-  "text": "正文中的“15 日元”，自 2026 年 9 月 1 日的实际供需分起变为 10.00 日元/ΔkW·30分（适用于一次调频、二次调频①与复合产品；二次调频②、三次调频①仍为 7.21 日元，三次调频②没有上限）。EPRX 对适用期限的结束写的是“暂时”，我们在 12 月 17 日查看时，7 月 30 日公布之后没有更新。容量市场方面，2029 年度分的中标结果（2026 年 1 月 20 日公布）中，分区价格为：北海道 14,972 日元/kW，东北、东京 15,111 日元/kW，中部、北陆、关西、中国、四国 12,388 日元/kW，九州 15,112 日元/kW。"
  },
  "column-aggregators-roster.html": {
   "label": "",

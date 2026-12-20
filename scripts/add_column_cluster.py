@@ -52,13 +52,13 @@ CLUSTERS = {
            "aggregators aggregators-roster aggregators-volume aggregators-pricing aggregators-overseas aggregators-switching "
            "balancing-stats balancing-stats-quantity balancing-stats-bids balancing-stats-daily balancing-stats-abroad balancing-stats-connections balancing-stats-areas"),
     "C2": ({"ja": "/guide-capacity-lda", "en": "/en/guide-capacity-lda", "zh": "/zh-guide-capacity-lda"},
-           "capacity-market lda auction long-term-contract merchant capacity-market-battery lda-rounds"),
+           "capacity-market lda auction long-term-contract long-term-contract-japan merchant capacity-market-battery lda-rounds"),
     "C3": ({"ja": "/guide-revenue-cost", "en": "/en/guide-revenue-cost", "zh": "/zh-guide-revenue-cost"},
-           "revenue regional-revenue cashflow construction-cost biz "
+           "revenue revenue-payment regional-revenue cashflow construction-cost biz "
            "bess-earnings bess-earnings-areas bess-earnings-day bess-earnings-sources bess-earnings-actuals "
            "bess-earnings-build bess-earnings-skill bess-earnings-markets"),
     "C4": ({"ja": "/guide-buy-sell", "en": "/en/guide-buy-sell", "zh": "/zh-guide-buy-sell"},
-           "buyer-structures trading project-price pricing transfer options buyer-check financing foreign-investor"),
+           "buyer-structures trading project-price pricing transfer options buyer-check financing financing-collateral financing-cases financing-review foreign-investor"),
     "C5": ({"ja": "/column-study-reply"},
            "study-reply study-reply-2 study-reply-3 study-reply-4 grid grid-rules equipment nonfirm contract-flow contracts low-voltage low-voltage-safety low-voltage-apply low-voltage-split low-voltage-market development"),
     "C6": ({"ja": "/column-tax", "en": "/en/column-tax", "zh": "/zh-column-tax"},

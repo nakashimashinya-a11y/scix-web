@@ -89,11 +89,6 @@
   "公表値だけで置いた「一定額」は、東京の2MW/8MWhで運開1年目1.4円、2年目0.96円、18年目0.33円です。上限の10円とは、桁が違います。",
   "2026年度からは、自分で計算して根拠を残す形になりました。固定費の内訳・札を入れられる量の数え方・容量市場に応札できたかの記録を、手元に置いてください。そうすれば、説明を頼まれても困りません。"
  ],
- "column-biz.html": [
-  "系統用蓄電池は、規模によって収益の仕組みが違います。同じ50MWでも、「LDA型」と「フルマーチャント型」では、まったく別の事業になります。",
-  "LDA型は、20年の固定収入で安定する一方、収益性は低めです。フルマーチャント型は、収益性が高い代わりに、市場リスクを負います。",
-  "2MW級はLDAに参加できないため、全額を市場収益で回収するフルマーチャント型になります。最大のリスクは、制度の変動です。"
- ],
  "column-buyer-check.html": [
   "2025年12月末時点で、系統に連系済みの系統用蓄電池は約64万kW、接続検討の受付中は約1億7,200万kWです。いま売りに出る案件の大半は、まだ発電所ではありません。",
   "売り手の説明は、第三者が発行した書面になって初めて事実とします。確認結果は、Green・Yellow・Redの三色で判定します。",
@@ -103,11 +98,6 @@
   "蓄電所の買い方は4つで、権利・完成・実績という3段の階段と、直接売買かSPC持分かという器の2択の組み合わせです。値段の交渉より先に、段と器を決めます。",
   "1段目と2段目の差は、大半が設備と工事の実費です。2段目と3段目の差では設備が1円も増えておらず、リスクと時間の引受価格になります。",
   "最上段の「実績」は、需給調整市場ではアグリゲーター名義に紐づきます。名義とともに買う設計でなければ、プレミアムの根拠が失われかねません。"
- ],
- "column-cashflow.html": [
-  "LDA型は、20年固定の容量支払いで先が読める、安定したCFです。フルマーチャント型は、市場収益を全額受け取るぶんリターンは高いものの、変動の大きいCFです。",
-  "IRRにいちばん大きく効くのは、連系工事費です。同じ50MWでも、工事費が2億円と20億円の案件では、総投資額に18億円の差が出ます。",
-  "金融機関が重く見るのはDSCRです。LDA型なら太陽光FITに近い設計ができ、PFに向きます。フルマーチャント型は、市場の変動で1.0を下回る年が出るおそれがあり、PFを組むのは困難です。"
  ],
  "column-construction-cost.html": [
   "系統用蓄電池の価格（建設費）は、補助事業の2024年度平均で6.8万円/kWhです。うち電池が4.1万円、工事が1.4万円です。",
@@ -169,11 +159,6 @@
   "メーカー変更では、通常は接続検討の要否確認を使います。検討料はかからず、回答は原則1か月で、答えは「再検討不要」か「再検討が必要」です。",
   "出力・連系電圧・接続点が変わらなければ再検討不要になりやすく、変更先のPCSはJC-STAR★1の取得も確認します。"
  ],
- "column-financing.html": [
-  "蓄電所が現金で買われる大きな理由は、融資が付かないことではありません。売主が求める1ヶ月前後の決済に、買い手側の審査が間に合わないことです（筆者の現場観察）。",
-  "蓄電池は担保に取れ、西郷村には62億円・20年のローンが付きました。融資の可否を決めるのは担保ではなく、固定収入を生む契約です。",
-  "金融機関の収支審査には、実勢・制度シナリオ・固定収入という、検証できる3つの数字で前提を挟んで応じます。できれば、第三者の検証も付けます。"
- ],
  "column-foreign-investor.html": [
   "「EPCに発注すれば蓄電所が建つ」わけではありません。EPCが埋めるのは、設備の部分だけです。系統枠・土地・外国資本への規制・資本を国外へ動かす経路が、別に要ります。",
   "最初に効くのは資金の経路です（出資元に資本規制があれば、物件選定より前に設計します）。次の外為法では、電気業が指定業種のため、事前届出の公算が高くなります。2MW級は、コア業種には当たらない公算です。",
@@ -193,11 +178,6 @@
   "ハザードマップは、水防法に基づく避難のための地図です。描かれているのは年超過確率1/1000以下の最悪像で、頻度の情報が消えています。そのため、20年の事業の可否は測れません。",
   "国が整備済みの多段階浸水想定図を、治水経済調査マニュアルと組み合わせます。すると、立地ハザードを期待損失（EAL）＝金額に翻訳できます。EALは、用地の減額交渉・対策工費・保険料・自家保有残余を、同じ通貨で比べる共通分母になります。",
   "線を引くのは、色の有無ではなく、EALの水準です。家屋倒壊等氾濫想定区域などのveto級は、定量化しても救えません。撤退です。"
- ],
- "column-long-term-contract.html": [
-  "トーリング契約とは、蓄電所の容量と運用権を、固定料金で相手（オフテイカー）に渡す契約です。市場価格の変動リスクは、その相手が引き受けます。",
-  "国内では、「オフテイク契約」とほぼ同じ意味で使われます。東京ガスが公表した広原・石狩・芦屋の蓄電所のオフテイクは、いずれも20年です。",
-  "トーリングの儲けの源泉は、事業の高収益ではなく、収益が確実なので借入を厚く引けること（高レバレッジ）です。国内のトール料の実額は当事者間で非開示です。"
  ],
  "column-nonfirm.html": [
   "ノンファーム型接続（ノンファーム接続）とは、新規の系統接続を認める制度です。系統混雑時には、無補償で出力制御されることが前提です。",
@@ -228,16 +208,6 @@
   "高圧2MW級の売り出しの中央値は、権利1.2億円・完成渡し6.7億円・連系済み7.5億円です（当社観測・税別）。公表された取得価格も、この帯に重なります。",
   "権利と完成渡しの差は、大半が建設費です。値段を動かすのは管内ではなく、連系が済んでいるかどうかです。",
   "買う形は、権利・完成渡し・稼働済み・SPC持分の4つです。形ごとに、引き継げる契約と要る同意が違います。"
- ],
- "column-regional-revenue.html": [
-  "2025年7月〜2026年6月の12か月の実測で、高圧2MW/8MWh（4時間）の系統用蓄電池の年商は、管区合計の中央値2.7〜2.9億円でした。首位は東北の約2.9億円です。上限の値段が高かった時期の記録で、いまの数は下の枠にあります。",
-  "稼ぎの約8割は需給調整市場です。JEPX首位の北海道は需給調整の市場そのものが細く、この稼ぎ方を取り切れませんでした。",
-  "需給調整の収入が制度で削られた後には、容量市場とJEPXの2層が残ります。それだけで見ても、管区の差は2MWで年約1,500万円開きます。"
- ],
- "column-revenue.html": [
-  "蓄電池の収益は、JEPXのアービトラージ・需給調整市場・容量市場の3つを重ねるレベニュースタッキングで組み立てます。",
-  "JEPXでは安い時間に充電して高い時間に放電し、2024年は1日の最高値と最安値の差が平均約20円/kWhでした。",
-  "需給調整市場の上限は2026年9月1日から10円に下がりました。容量市場は、電源が存在することに対して対価が払われる市場です。"
  ],
  "column-study-reply-2.html": [
   "申込内容では放電kWだけでなく充電kWも見て、売主の資料や見積の値と突き合わせます。",
@@ -359,11 +329,6 @@
   "Using only published figures for a 2 MW / 8 MWh plant in Tokyo, the adder is ¥1.4 in year 1 of operation, ¥0.96 in year 2 and ¥0.33 in year 18, an order of magnitude below the ¥10 cap.",
   "From FY2026 owners calculate the amount themselves and keep the basis, so with the breakdown of fixed costs, how the volume they can bid is counted, and a record of capacity-market bidding at hand, they will not be stuck when asked to explain."
  ],
- "en/column-biz.html": [
-  "Grid-scale battery revenue structures differ by scale, and even at the same 50MW, the LDA type and the full merchant type are entirely different businesses.",
-  "The LDA type is stable thanks to 20-year fixed income but has lower profitability, while the full merchant type offers higher profitability but carries market risk.",
-  "The 2MW class cannot join the LDA, so it is a full merchant type recovering everything through market revenue, and regulatory change is its biggest risk."
- ],
  "en/column-buyer-check.html": [
   "As of the end of December 2025, about 640 MW of grid-scale storage was connected against about 172 GW under connection study, so most deals now for sale are not yet power plants.",
   "A seller's claim counts as fact only once it is converted into paper issued by a third party, and each finding is graded Green, Yellow or Red.",
@@ -373,11 +338,6 @@
   "There are four ways to buy a battery storage plant: three rungs (rights, completion, track record) combined with two vehicles (direct sale or SPC equity), and you fix the rung and the vehicle before the price.",
   "Most of the gap between the first and second rungs is hard cost for equipment and construction; between the second and third no equipment is added, so the gap is the price of risk and time.",
   "The top-rung track record may lose the basis of its premium unless the purchase is designed to buy the aggregator registration it is tied to."
- ],
- "en/column-cashflow.html": [
-  "LDA type offers predictable, stable CF from fixed 20-year capacity payments, while full merchant type keeps all market revenue for a high-return but variable CF.",
-  "The variable with the greatest impact on IRR is the grid connection cost: for the same 50MW, a 200 million yen versus 2 billion yen cost makes a 1.8 billion yen gap in total investment.",
-  "On DSCR, the metric lenders value most, LDA type can be structured like solar FIT and suits PF, while full merchant type risks years below 1.0 and makes PF difficult."
  ],
  "en/column-construction-cost.html": [
   "The published Japanese average construction cost of a grid-scale battery is 68,000 yen/kWh (FY2024, subsidised projects): battery 41,000, PCS 6,000, other 7,000 and construction works 14,000 yen/kWh.",
@@ -439,11 +399,6 @@
   "A manufacturer change typically goes through the connection study necessity confirmation, which carries no study fee, takes about one month and comes back as \"no re-study required\" or \"re-study is required.\"",
   "If output, interconnection voltage and connection point stay the same, a re-study tends not to be required; also check that the replacement PCS holds the JC-STAR ★1 label."
  ],
- "en/column-financing.html": [
-  "In the author's field observation, grid-scale storage in Japan is bought with cash not because debt is unavailable, but because buyers' bank and project-finance reviews cannot keep pace with sellers' timelines.",
-  "Batteries can be taken as collateral: Nishigo secured a ¥6.2 billion, 20-year loan. What decides whether debt comes is the contract behind fixed income, not the collateral.",
-  "Answer a lender's review of the revenue model by bracketing the assumptions with three verifiable numbers: market outturn, the policy path, and contracted income."
- ],
  "en/column-foreign-investor.html": [
   "Placing an EPC order does not build a plant: an EPC fills only the equipment piece, and grid capacity, land, regulation of foreign capital and a route to move capital out of the home country are needed separately.",
   "The first gate is the route the money travels (with capital controls in the source country, design it before choosing a property); next, under FEFTA, a grid-scale storage plant is a designated sector so prior notification is likely, though a 2MW-class asset is likely not a core sector.",
@@ -463,11 +418,6 @@
   "A hazard map is a life-safety (evacuation) map under the Flood Control Act that draws the worst case at an annual exceedance probability of 1/1000 or less, so with the frequency information erased it cannot measure a 20-year business.",
   "Combining the government's multi-stage inundation maps with the Flood Control Economic Survey Manual translates a location hazard into Expected Annual Loss (EAL) in money, a common denominator that compares land-price reduction, countermeasure cost, premium and self-retained residual in the same currency.",
   "The line should be drawn not at the presence of color but at the level of the EAL, and veto-class sites such as building-collapse inundation zones cannot be saved even by quantifying them."
- ],
- "en/column-long-term-contract.html": [
-  "A tolling contract hands a storage asset's capacity and dispatch rights to a counterparty (the offtaker) for a fixed fee, and the offtaker takes on the market-price risk.",
-  "In Japan it is used almost interchangeably with \"offtake contract,\" and every domestic offtake we could confirm — Tokyo Gas at Hirohara, Ishikari and Ashiya among them — was 20 years.",
-  "The source of tolling's gain is not high project profitability but the high leverage that certain revenue makes possible. Domestic toll fees are undisclosed between the parties."
  ],
  "en/column-nonfirm.html": [
   "Non-firm connection is a system that allows new grid connections on the premise of uncompensated output curtailment during grid congestion.",
@@ -498,16 +448,6 @@
   "For a high-voltage 2 MW class plant, median asking prices are ¥120M for rights, ¥670M on completed handover and ¥750M once connected (our observation, excluding tax), and the disclosed acquisition prices fall in the same bands.",
   "Most of the gap between rights and completed handover is construction cost, and what moves the price is not the service area but whether the plant is connected.",
   "There are four ways to buy (rights, completed handover, an operating plant as assets, or the SPC's equity), and what carries over and whose consent is needed differs for each."
- ],
- "en/column-regional-revenue.html": [
-  "Measured over the 12 months from July 2025 to June 2026, a high-voltage 2 MW / 8 MWh (4-hour) reference battery came to an all-market median of ¥270–290M a year; Tohoku led at about ¥290M. This is a record from a period when the price cap was higher; the latest figures are in the box below.",
-  "Roughly 80% of that comes from the balancing market (ΔkW). Hokkaido, the JEPX arbitrage leader, could not capture it because its balancing market was too thin.",
-  "Even on the two layers left after the balancing-market engine is cut — the capacity market and JEPX — the gap between areas is about ¥15M a year for a 2 MW unit."
- ],
- "en/column-revenue.html": [
-  "Grid-scale battery revenue in Japan is built by revenue stacking: layering JEPX arbitrage, the balancing market and the capacity market rather than relying on one market.",
-  "On JEPX, batteries charge in cheap 30-minute slots and discharge in expensive ones; in 2024 the average daily high–low spread was about 20 yen/kWh.",
-  "The balancing-market cap fell to 10.00 yen from September 1, 2026, while the capacity market pays power sources for simply being there."
  ],
  "en/column-trading.html": [
   "What is for sale comes in four stages (land, rights with a connection study response, interconnection approval, operating plant), and the price bracket, the documents to check and the work after buying all change by stage.",
@@ -609,11 +549,6 @@
   "只用公开数字为东京的2MW/8MWh储能电站算出的“一定额”，投运第1年为1.4日元、第2年0.96日元、第18年0.33日元，与10日元的上限差了一个数量级。",
   "2026年度起改为自己计算并保留依据，手边备齐固定成本明细、可投标量的计算方法、能否参加容量市场投标的记录，被要求说明时就不会为难。"
  ],
- "zh-column-biz.html": [
-  "电网级储能因规模而收益结构不同，即便同为50MW，LDA型与全市场型也是截然不同的事业。",
-  "LDA型凭20年固定收入而稳定，但盈利性较低；全市场型盈利性较高，但要承担市场风险。",
-  "2MW级无法参与LDA，因此是全额以市场收益回收的全市场型，最大的风险是制度变动。"
- ],
  "zh-column-buyer-check.html": [
   "截至2025年12月末，已并网的电网侧储能电池约64万kW，接入系统研究受理中的约1.72亿kW，如今送到买方面前的待售项目大半还不是发电站。",
   "卖方的说明要被转换为第三方出具的纸面文件才算事实，核查结果按绿·黄·红三档判定。",
@@ -623,11 +558,6 @@
   "储能电站的买法有四种，是权利、完工、业绩三级阶梯与资产直接买卖或SPC权益两种容器的组合，应先于价格谈判确定台阶与容器。",
   "第一级与第二级之间的差额大部分是设备与工程的实际成本，第二级与第三级之间设备一分钱都没有增加，价差就成了风险与时间的承接价格。",
   "最上面一级的“业绩”，若不采用连同聚合商名义一起买下的设计，溢价的依据就可能失去。"
- ],
- "zh-column-cashflow.html": [
-  "LDA型是20年固定容量支付带来的可预测的稳定现金流，全市场型是全额享有市场收益、高回报但波动大的现金流。",
-  "对IRR影响最大的变量是并网工程费：同为50MW的项目，工程费2亿日元与20亿日元相比，总投资额相差18亿日元。",
-  "金融机构最重视的DSCR，LDA型可作与光伏FIT类似的设计、适合PF；全市场型则存在低于1.0的年份风险，PF组成困难。"
  ],
  "zh-column-construction-cost.html": [
   "日本电网侧储能电站的价格（建设成本），补贴项目2024年度平均为6.8万日元/kWh，由电池4.1、PCS 0.6、其他0.7、工程1.4（均为万日元/kWh）构成。",
@@ -689,11 +619,6 @@
   "更换厂商通常走“接入系统研究必要性确认”：不收研究费，回复原则1个月，结果为“无需重新研究”或“需要重新研究”。",
   "出力、并网电压、接入点都不变，则易判定为无需重新研究；拟变更的PCS还要确认是否已取得JC-STAR★1。"
  ],
- "zh-column-financing.html": [
-  "据笔者的现场观察，日本储能电站多以现金成交，不是因为贷不到款，而是买方的公司贷款与项目融资审批来不及。",
-  "储能可以设定担保，西乡村拿到了62亿日元·20年的贷款；决定能否融资的不是担保，而是带来固定收入的合同。",
-  "面对金融机构的收支审查，用市场实际数据·制度情景·固定收入这三个可验证的数字把前提夹住。"
- ],
  "zh-column-foreign-investor.html": [
   "「向EPC下单，储能电站就能建成」并不成立：EPC所承接的只是设备这一部分，并网额度、土地、对外国资本的规制，以及把资本调出本国的路径另有所需。",
   "最先发挥作用的是资金的路径（出资方若设有资本管理，要在选定标的之前先规划）；接下来在外汇法下，电网侧储能电站属于指定行业，很可能成为事前申报的对象，就规模而言很可能不属于核心行业。",
@@ -713,11 +638,6 @@
   "灾害风险图是依据《水防法》为保护生命（避难疏散）而绘制的地图，描绘的是年超越概率1/1000以下的最坏图景，抹去了频率信息，衡量不了一项长达20年的业务。",
   "将国家已建立的多级淹没预测图与《治水经济调查手册》结合，选址灾害风险就能翻译为年期望损失（EAL）＝金额；EAL是把用地的减价谈判、对策工费、保费、自留残余放在同一货币下比较的公分母。",
   "该划线的地方不是有没有颜色，而是EAL的水平；房屋倒塌等泛滥预想区域等veto级，即便量化也救不了，应当撤退。"
- ],
- "zh-column-long-term-contract.html": [
-  "容量租赁（tolling）合约，是持有者把储能电站的容量与运营权以固定费用交给包销方，由包销方承担市场价格波动风险的合约。",
-  "在日本它与“包销合约”（offtake）几乎同义；已确认的日本国内包销，包括东京燃气的广原、石狩、芦屋，全部为20年。",
-  "容量租赁的赚钱来源不是项目本身高收益，而是收益确定所能拉到的高杠杆；日本国内的租赁费单价在当事方之间未披露。"
  ],
  "zh-column-nonfirm.html": [
   "非确定性并网（non-firm）是以电网拥堵时被无补偿出力控制为前提、准许新建电源接入的制度。",
@@ -748,16 +668,6 @@
   "高压2MW级的在售报价中位数为：权利1.2亿日元、完工交付6.7亿日元、已并网7.5亿日元（本公司观测，不含税），已公开的收购价格也落在这一区间内。",
   "权利与完工交付的差额大半是建设费，左右价格的不是分区，而是有没有并网。",
   "买法有4种：权利、完工交付、已投运设备（资产转让）、SPC权益，各自能承继的合同与需要的同意不同。"
- ],
- "zh-column-regional-revenue.html": [
-  "按2025年7月～2026年6月这12个月的实测，高压2MW/8MWh电网侧储能的年营收，分区合计中位数为2.7～2.9亿日元，东北约2.9亿日元居首。这是上限价格较高时期的记录，最新的数字在下面的框中。",
-  "约八成来自平衡调整市场（ΔkW）；JEPX套利居首的北海道，平衡调整市场本身过细，吃不满这份收益。",
-  "即便只看被制度削减后仍留下的容量市场与JEPX两层，分区之差按2MW计每年仍有约1,500万日元。"
- ],
- "zh-column-revenue.html": [
-  "日本电网级储能的收益不靠单一市场，而是叠加JEPX套利、辅助服务市场、容量市场三者，即收益叠加（revenue stacking）。",
-  "在JEPX，储能在低价时段充电、高价时段放电；2024年单日最高与最低价差平均约20日元/kWh。",
-  "辅助服务市场的上限价格自2026年9月1日起降至10日元；容量市场则对电源“存在”本身支付对价。"
  ],
  "zh-column-trading.html": [
   "在售标的分用地、附接入系统研究答复的权利、已获并网承诺、已投运四个阶段，价格量级、要核对的文件和买下后的工作都随阶段而变。",
