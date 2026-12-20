@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>蓄電所を置く市町村で、固定資産税はいくら違うか ― 148の市町村の率と、安くなる仕組み｜サイエンスエックス</title>
+<meta name="description" content="固定資産税は、設備を置いた市町村に毎年納める税です。会社がどこにあっても、蓄電所のある所の率で決まります。国の標準は1.4%ですが、148の市町村はそれより高い率を使っています。どこが高いのかを、名前で並べます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/column-bess-tax-basics-town">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-bess-tax-basics-town">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-bess-tax-basics-town">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-bess-tax-basics-town">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-bess-tax-basics-town">
+<meta property="og:type" content="article">
+<meta property="og:title" content="蓄電所を置く市町村で、固定資産税はいくら違うか ― 148の市町村の率と、安くなる仕組み｜サイエンスエックス">
+<meta property="og:description" content="固定資産税は、設備を置いた市町村に毎年納める税です。会社がどこにあっても、蓄電所のある所の率で決まります。国の標準は1.4%ですが、148の市町村はそれより高い率を使っています。どこが高いのかを、名前で並べます。">
+<meta property="og:url" content="https://www.scix.co.jp/column-bess-tax-basics-town">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="蓄電所を置く市町村で、固定資産税はいくら違うか ― 148の市町村の率と、安くなる仕組み｜サイエンスエックス">
+<meta name="twitter:description" content="固定資産税は、設備を置いた市町村に毎年納める税です。会社がどこにあっても、蓄電所のある所の率で決まります。国の標準は1.4%ですが、148の市町村はそれより高い率を使っています。どこが高いのかを、名前で並べます。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-12-20">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "蓄電所を置く市町村で、固定資産税はいくら違うか ― 148の市町村の率と、安くなる仕組み｜サイエンスエックス",
+  "description": "固定資産税は、設備を置いた市町村に毎年納める税です。会社がどこにあっても、蓄電所のある所の率で決まります。国の標準は1.4%ですが、148の市町村はそれより高い率を使っています。どこが高いのかを、名前で並べます。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "中島 晋也",
+    "url": "https://www.scix.co.jp/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://www.scix.co.jp/column-bess-tax-basics-town",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 57",
+    "url": "https://www.scix.co.jp/column-bess-tax-basics"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://www.scix.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ナレッジ",
+      "item": "https://www.scix.co.jp/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "系統用蓄電池は一括償却できるか ― 即時償却のしくみと、使うための条件",
+      "item": "https://www.scix.co.jp/column-tax"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "蓄電所を置く市町村で、固定資産税はいくら違うか ― 148の市町村の率と、安くなる仕組み",
+      "item": "https://www.scix.co.jp/column-bess-tax-basics-town"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 57 の頁"><button type="button" class="sxgo" data-d="l" aria-label="前へ" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/column-bess-tax-basics" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">全体</span></a></li><li><a class="sxa" target="_top" href="/column-bess-tax-basics-timing" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sxt">即時償却</span></a></li><li><a class="sxa" target="_top" href="/column-bess-tax-basics-threshold" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxt">5億と15%</span></a></li><li><a class="sxa" target="_top" href="/column-bess-tax-basics-entity" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg></span><span class="sxt">持ち方</span></a></li><li><a class="sxa" target="_top" href="/column-bess-tax-basics-holding" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">持つ間</span></a></li><li><a class="sxa" target="_top" href="/column-bess-tax-basics-choice" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxt">選び方</span></a></li><li><a class="sxa" target="_top" href="/column-bess-tax-basics-subsidy" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg></span><span class="sxt">補助金</span></a></li><li><a class="sxa" target="_top" href="/column-bess-tax-basics-prefecture" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxt">県と市</span></a></li><li><a class="sxa" target="_top" href="/column-bess-tax-basics-town" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="sxt">市町村</span></a></li><li><a class="sxa" target="_top" href="/column-bess-tax-basics-company" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxt">会社</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="次へ" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/" style="color:#555555;text-decoration:none">ホーム</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge" style="color:#555555;text-decoration:none">ナレッジ</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge#cat-rules" style="color:#555555;text-decoration:none">税制・制度・規制</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/column-tax" style="color:#555555;text-decoration:none">系統用蓄電池は一括償却できるか ― 即時償却のしくみと、使うための条件</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">蓄電所を置く市町村で、固定資産税はいくら違うか ― 148の市町村の率と、安くなる仕組み</span></nav>
+<div class="article-header c57head">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 57-8</span>
+      <span class="header-tag">蓄電所の税金</span>
+      <time class="header-date" datetime="2026-12-20">2026.12.20</time>
+    </div>
+    <h1>蓄電所を置く市町村で、固定資産税はいくら違うか <br><span class="c57sub">― 148の市町村の率と、安くなる仕組み</span></h1>
+  </div>
+</div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">答え</span>設備5億円なら、置く市町村で20年に最大約1,200万円ちがいます</h2>
+<figure class="c57fig c57big c57fig c57big c57h81" id="f57-8-1"><figcaption class="c57cap"><span class="c57fn">図1</span>　固定資産税の率で、20年に標準より多く払う額</figcaption><style>figure.c57h81 .c57hb{background:#fff;border:1px solid #D9DEE7;border-radius:8px;padding:20px 22px;font-size:15px;line-height:1.55;color:#0F1B3D;box-sizing:border-box}figure.c57h81 .c57hb *{box-sizing:border-box}figure.c57h81 .lg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 14px;font-size:14px;color:#0F1B3D}figure.c57h81 .lg i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:6px;vertical-align:-1.5px}figure.c57h81 .ft{margin:14px 0 0;font-size:13.5px;color:#4A5468}@media(max-width:600px){figure.c57h81 .c57hb{padding:14px 12px;font-size:14px}figure.c57h81 .lg{font-size:13.5px}}figure.c57h81 .r{display:grid;grid-template-columns:250px 1fr;gap:14px;align-items:center;padding:6px 0}figure.c57h81 .nm{display:flex;gap:10px;align-items:baseline}figure.c57h81 .nm b{font-size:17px;min-width:58px}figure.c57h81 .nm span{font-size:14px;color:#4A5468;line-height:1.4}figure.c57h81 .bw{display:flex;align-items:center;gap:10px}figure.c57h81 .bar{display:flex;gap:2px;height:26px;flex:none;width:calc(var(--w)*.78)}figure.c57h81 .bar span:last-child{border-radius:0 4px 4px 0}figure.c57h81 .vl{font-size:15px;white-space:nowrap}@media(max-width:600px){figure.c57h81 .r{grid-template-columns:1fr;gap:2px}figure.c57h81 .nm b{font-size:15.5px}figure.c57h81 .nm span{font-size:13.5px}figure.c57h81 .bar{height:20px;width:calc(var(--w)*.64)}figure.c57h81 .vl{font-size:14px}}</style>
+<div class="c57hb" role="group" aria-label="固定資産税の率ごとの、20年の税"><div class="lg"><span><i style="background:#A9BFEF"></i>標準1.4%の20年の税 約4,818万円</span><span><i style="background:#B4471A"></i>率が高いぶん</span></div><div class="r"><div class="nm"><b>1.4%</b><span>国の標準（1,571の市町村）</span></div><div class="bw"><div class="bar" style="--w:80.01%"><span style="flex:4818;background:#A9BFEF"></span></div><div class="vl"><b>約4,818万円</b></div></div></div><div class="r"><div class="nm"><b>1.45%</b><span>花巻市・南砺市など</span></div><div class="bw"><div class="bar" style="--w:82.86%"><span style="flex:4818;background:#A9BFEF"></span><span style="flex:172;background:#B4471A"></span></div><div class="vl"><b>+172万円</b></div></div></div><div class="r"><div class="nm"><b>1.5%</b><span>鳥取市・高知市など</span></div><div class="bw"><div class="bar" style="--w:85.72%"><span style="flex:4818;background:#A9BFEF"></span><span style="flex:344;background:#B4471A"></span></div><div class="vl"><b>+344万円</b></div></div></div><div class="r"><div class="nm"><b>1.55%</b><span>江津市・水俣市など</span></div><div class="bw"><div class="bar" style="--w:88.58%"><span style="flex:4818;background:#A9BFEF"></span><span style="flex:516;background:#B4471A"></span></div><div class="vl"><b>+516万円</b></div></div></div><div class="r"><div class="nm"><b>1.6%</b><span>青森市・秋田市など</span></div><div class="bw"><div class="bar" style="--w:91.43%"><span style="flex:4818;background:#A9BFEF"></span><span style="flex:688;background:#B4471A"></span></div><div class="vl"><b>+688万円</b></div></div></div><div class="r"><div class="nm"><b>1.65%</b><span>下北山村</span></div><div class="bw"><div class="bar" style="--w:94.29%"><span style="flex:4818;background:#A9BFEF"></span><span style="flex:860;background:#B4471A"></span></div><div class="vl"><b>+860万円</b></div></div></div><div class="r"><div class="nm"><b>1.7%</b><span>歌志内市・白川村など</span></div><div class="bw"><div class="bar" style="--w:97.14%"><span style="flex:4818;background:#A9BFEF"></span><span style="flex:1032;background:#B4471A"></span></div><div class="vl"><b>+1,032万円</b></div></div></div><div class="r"><div class="nm"><b>1.75%</b><span>三笠市</span></div><div class="bw"><div class="bar" style="--w:100.00%"><span style="flex:4818;background:#A9BFEF"></span><span style="flex:1204;background:#B4471A"></span></div><div class="vl"><b>+1,204万円</b></div></div></div></div><p class="c57figline">設備5億円の蓄電所の例です。国の標準は1.4%で、20年の税は約4,818万円です。</p></figure>
+<!-- c57-top:end -->
+</div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">固定資産税は、設備を置いた市町村に毎年納める税です。会社がどこにあっても、蓄電所のある所の率で決まります。国の標準は1.4%ですが、148の市町村はそれより高い率を使っています。どこが高いのかを、名前で並べます。</p>
+<h2 id="s1">1. 148の市町村は、1.4%より高い率です</h2>
+<p>設備5億円の蓄電所が、標準の1.4%の市町村にあると、最初の年の税は約655万円です。設備の値段は毎年下げて数えるので、税も年ごとに減り、20年の合計は約4,818万円になります。</p>
+<p>率が1.5%の市町村では、20年で約344万円多くなります。1.6%なら約688万円、1.7%なら約1,032万円です。いちばん高いのは北海道三笠市の1.75%で、約1,204万円多くなります。</p>
+<p>標準より高いのは、全国1,719のうち148の市町村です。県庁のある大きな市は、ほとんどが1.4%です。人口50万人以上の28の市は、全部1.4%です。高いのは、人口の少ない市と町村に多くあります。</p>
+<h2 id="s2">2. 富山・島根・宮崎・長野に多くあります</h2>
+<figure class="c57fig c57big c57fig c57big c57h82" id="f57-8-2"><figcaption class="c57cap"><span class="c57fn">図2</span>　固定資産税が1.4%より高い市町村</figcaption><style>figure.c57h82 .c57hb{background:#fff;border:1px solid #D9DEE7;border-radius:8px;padding:20px 22px;font-size:15px;line-height:1.55;color:#0F1B3D;box-sizing:border-box}figure.c57h82 .c57hb *{box-sizing:border-box}figure.c57h82 .lg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 14px;font-size:14px;color:#0F1B3D}figure.c57h82 .lg i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:6px;vertical-align:-1.5px}figure.c57h82 .ft{margin:14px 0 0;font-size:13.5px;color:#4A5468}@media(max-width:600px){figure.c57h82 .c57hb{padding:14px 12px;font-size:14px}figure.c57h82 .lg{font-size:13.5px}}figure.c57h82 .ps{columns:2;column-gap:26px}figure.c57h82 .p{break-inside:avoid;padding:9px 0;border-top:1px solid #E8ECF3}figure.c57h82 .p h4{margin:0 0 6px;padding:0;border:0;font-size:15.5px;font-weight:800;color:#0F1B3D;background:none}figure.c57h82 .p h4 em{font-style:normal;font-weight:600;font-size:13.5px;color:#4A5468;margin-left:8px}figure.c57h82 .p div{display:flex;flex-wrap:wrap;gap:5px}figure.c57h82 .p span{font-size:14px;line-height:1.35;padding:4px 9px;border-radius:6px;white-space:nowrap}figure.c57h82 .p span.t0{background:#E8F0FE;color:#0F1B3D}figure.c57h82 .p span.t1{background:#B9CFF8;color:#0F1B3D}figure.c57h82 .p span.t2{background:#2563EB;color:#fff}figure.c57h82 .p span.t3{background:#0F1B3D;color:#fff}@media(max-width:700px){figure.c57h82 .ps{columns:1}figure.c57h82 .p span{font-size:13.5px;padding:4px 7px}}</style>
+<div class="c57hb" role="group" aria-label="固定資産税が1.4%より高い139の市町村と率"><div class="lg"><span><i style="background:#E8F0FE;border:1px solid #9DB7F2"></i>1.45〜1.48%</span><span><i style="background:#B9CFF8;border:1px solid #9DB7F2"></i>1.5〜1.58%</span><span><i style="background:#2563EB;border:1px solid #9DB7F2"></i>1.6〜1.65%</span><span><i style="background:#0F1B3D;border:1px solid #9DB7F2"></i>1.7〜1.75%</span></div><div class="ps"><div class="p"><h4>北海道<em>9</em></h4><div><span class="t3">三笠市 <b>1.75</b></span><span class="t3">歌志内市 <b>1.7</b></span><span class="t3">白老町 <b>1.7</b></span><span class="t1">滝川市 <b>1.5</b></span><span class="t1">砂川市 <b>1.5</b></span><span class="t0">夕張市 <b>1.45</b></span><span class="t0">美唄市 <b>1.45</b></span><span class="t0">芦別市 <b>1.45</b></span><span class="t0">赤平市 <b>1.45</b></span></div></div><div class="p"><h4>青森県<em>5</em></h4><div><span class="t2">青森市 <b>1.6</b></span><span class="t2">弘前市 <b>1.6</b></span><span class="t2">八戸市 <b>1.6</b></span><span class="t2">黒石市 <b>1.6</b></span><span class="t2">五所川原市 <b>1.6</b></span></div></div><div class="p"><h4>岩手県<em>8</em></h4><div><span class="t1">宮古市 <b>1.5</b></span><span class="t1">大船渡市 <b>1.5</b></span><span class="t1">遠野市 <b>1.5</b></span><span class="t1">陸前高田市 <b>1.5</b></span><span class="t1">釜石市 <b>1.5</b></span><span class="t1">奥州市 <b>1.5</b></span><span class="t1">金ケ崎町 <b>1.5</b></span><span class="t0">花巻市 <b>1.45</b></span></div></div><div class="p"><h4>秋田県<em>1</em></h4><div><span class="t2">秋田市 <b>1.6</b></span></div></div><div class="p"><h4>山形県<em>2</em></h4><div><span class="t2">西川町 <b>1.6</b></span><span class="t1">米沢市 <b>1.5</b></span></div></div><div class="p"><h4>福島県<em>7</em></h4><div><span class="t3">金山町 <b>1.7</b></span><span class="t3">檜枝岐村 <b>1.7</b></span><span class="t2">只見町 <b>1.6</b></span><span class="t1">会津若松市 <b>1.5</b></span><span class="t0">喜多方市 <b>1.45</b></span><span class="t0">相馬市 <b>1.45</b></span><span class="t0">二本松市 <b>1.45</b></span></div></div><div class="p"><h4>富山県<em>14</em></h4><div><span class="t2">高岡市 <b>1.6</b></span><span class="t2">魚津市 <b>1.6</b></span><span class="t2">氷見市 <b>1.6</b></span><span class="t2">黒部市 <b>1.6</b></span><span class="t1">小矢部市 <b>1.55</b></span><span class="t1">立山町 <b>1.55</b></span><span class="t1">滑川市 <b>1.5</b></span><span class="t1">射水市 <b>1.5</b></span><span class="t1">舟橋村 <b>1.5</b></span><span class="t1">上市町 <b>1.5</b></span><span class="t1">入善町 <b>1.5</b></span><span class="t1">朝日町 <b>1.5</b></span><span class="t0">南砺市 <b>1.45</b></span><span class="t0">砺波市 <b>1.45</b></span></div></div><div class="p"><h4>石川県<em>6</em></h4><div><span class="t3">川北町 <b>1.7</b></span><span class="t2">珠洲市 <b>1.6</b></span><span class="t2">能登町 <b>1.6</b></span><span class="t1">穴水町 <b>1.55</b></span><span class="t1">七尾市 <b>1.5</b></span><span class="t1">輪島市 <b>1.5</b></span></div></div><div class="p"><h4>福井県<em>2</em></h4><div><span class="t1">美浜町 <b>1.5</b></span><span class="t1">おおい町 <b>1.5</b></span></div></div><div class="p"><h4>山梨県<em>1</em></h4><div><span class="t2">早川町 <b>1.6</b></span></div></div><div class="p"><h4>長野県<em>11</em></h4><div><span class="t3">王滝村 <b>1.7</b></span><span class="t2">天龍村 <b>1.62</b></span><span class="t2">阿南町 <b>1.6</b></span><span class="t2">売木村 <b>1.6</b></span><span class="t2">泰阜村 <b>1.6</b></span><span class="t2">上松町 <b>1.6</b></span><span class="t2">南木曽町 <b>1.6</b></span><span class="t2">大桑村 <b>1.6</b></span><span class="t1">大鹿村 <b>1.5</b></span><span class="t1">木曽町 <b>1.5</b></span><span class="t1">木祖村 <b>1.5</b></span></div></div><div class="p"><h4>岐阜県<em>6</em></h4><div><span class="t3">白川村 <b>1.7</b></span><span class="t3">七宗町 <b>1.7</b></span><span class="t2">下呂市 <b>1.6</b></span><span class="t2">白川町 <b>1.6</b></span><span class="t2">東白川村 <b>1.6</b></span><span class="t1">八百津町 <b>1.5</b></span></div></div><div class="p"><h4>愛知県<em>1</em></h4><div><span class="t3">豊根村 <b>1.7</b></span></div></div><div class="p"><h4>京都府<em>8</em></h4><div><span class="t2">舞鶴市 <b>1.6</b></span><span class="t1">福知山市 <b>1.5</b></span><span class="t1">綾部市 <b>1.5</b></span><span class="t1">亀岡市 <b>1.5</b></span><span class="t1">南丹市 <b>1.5</b></span><span class="t1">和束町 <b>1.5</b></span><span class="t1">宮津市 <b>1.5</b></span><span class="t1">京丹波町 <b>1.5</b></span></div></div><div class="p"><h4>兵庫県<em>1</em></h4><div><span class="t1">豊岡市 <b>1.5</b></span></div></div><div class="p"><h4>奈良県<em>4</em></h4><div><span class="t2">下北山村 <b>1.65</b></span><span class="t2">上北山村 <b>1.65</b></span><span class="t2">十津川村 <b>1.6</b></span><span class="t1">平群町 <b>1.58</b></span></div></div><div class="p"><h4>和歌山県<em>3</em></h4><div><span class="t1">有田市 <b>1.5</b></span><span class="t1">新宮市 <b>1.5</b></span><span class="t1">広川町 <b>1.5</b></span></div></div><div class="p"><h4>鳥取県<em>9</em></h4><div><span class="t2">日吉津村 <b>1.6</b></span><span class="t2">江府町 <b>1.6</b></span><span class="t1">鳥取市 <b>1.5</b></span><span class="t1">米子市 <b>1.5</b></span><span class="t1">倉吉市 <b>1.5</b></span><span class="t1">境港市 <b>1.5</b></span><span class="t1">智頭町 <b>1.5</b></span><span class="t1">日南町 <b>1.5</b></span><span class="t1">日野町 <b>1.5</b></span></div></div><div class="p"><h4>島根県<em>13</em></h4><div><span class="t2">大田市 <b>1.6</b></span><span class="t2">安来市 <b>1.6</b></span><span class="t2">飯南町 <b>1.6</b></span><span class="t2">川本町 <b>1.6</b></span><span class="t2">美郷町 <b>1.6</b></span><span class="t1">江津市 <b>1.55</b></span><span class="t1">雲南市 <b>1.55</b></span><span class="t1">奥出雲町 <b>1.55</b></span><span class="t1">浜田市 <b>1.5</b></span><span class="t1">出雲市 <b>1.5</b></span><span class="t1">益田市 <b>1.5</b></span><span class="t1">津和野町 <b>1.5</b></span><span class="t0">邑南町 <b>1.45</b></span></div></div><div class="p"><h4>岡山県<em>1</em></h4><div><span class="t2">新庄村 <b>1.6</b></span></div></div><div class="p"><h4>高知県<em>2</em></h4><div><span class="t1">高知市 <b>1.5</b></span><span class="t1">土佐市 <b>1.5</b></span></div></div><div class="p"><h4>福岡県<em>8</em></h4><div><span class="t2">大牟田市 <b>1.6</b></span><span class="t2">八女市 <b>1.6</b></span><span class="t1">田川市 <b>1.5</b></span><span class="t1">筑後市 <b>1.5</b></span><span class="t1">大川市 <b>1.5</b></span><span class="t1">行橋市 <b>1.5</b></span><span class="t1">豊前市 <b>1.5</b></span><span class="t1">那珂川市 <b>1.5</b></span></div></div><div class="p"><h4>佐賀県<em>2</em></h4><div><span class="t1">鹿島市 <b>1.5</b></span><span class="t0">武雄市 <b>1.48</b></span></div></div><div class="p"><h4>熊本県<em>4</em></h4><div><span class="t2">八代市 <b>1.6</b></span><span class="t1">水俣市 <b>1.55</b></span><span class="t1">荒尾市 <b>1.5</b></span><span class="t1">宇土市 <b>1.5</b></span></div></div><div class="p"><h4>宮崎県<em>11</em></h4><div><span class="t3">美郷町 <b>1.7</b></span><span class="t2">日南市 <b>1.6</b></span><span class="t2">西都市 <b>1.6</b></span><span class="t2">木城町 <b>1.6</b></span><span class="t2">門川町 <b>1.6</b></span><span class="t2">日之影町 <b>1.6</b></span><span class="t2">五ヶ瀬町 <b>1.6</b></span><span class="t2">延岡市 <b>1.6</b></span><span class="t2">日向市 <b>1.6</b></span><span class="t2">高千穂町 <b>1.6</b></span><span class="t1">串間市 <b>1.55</b></span></div></div></div></div><p class="c57figline">公式の資料で率を確かめた139の市町村です。数字は率（%）です。</p></figure>
+<p>富山県は、富山市のほかの14の市町村が、全部1.45%から1.6%です。島根県は松江市、宮崎県は宮崎市が1.4%で、まわりに1.45%から1.7%の市町村が並びます。長野県で高いのは、木曽郡と下伊那郡の11の町村です。県庁のある市で標準より高いのは、青森市（1.6%）、秋田市（1.6%）、鳥取市と高知市（1.5%）です。</p>
+<p>図に名前が無い市町村も、契約の前に率を見ます。148のうち、公式の資料で率まで確かめられたのは139です。市町村の名前と「固定資産税 税率」で探すと、役所の頁が出てきます。</p>
+<p>率は変わります。和歌山県の湯浅町は、2025年度まで1.5%でしたが、2026年度から1.4%に下げました。</p>
+<h2 id="s3">3. 大きな蓄電所では、税の一部を県が受け取ります</h2>
+<p>小さな町や村に大きな設備ができると、市町村が受け取れる額に上の限りがあります。人口5,000人未満の町村では、設備の値段の5億円分までです。人口1万人の市町村では7億6,800万円分、3万人の市では12億8,000万円分までです。大きな政令指定都市には、この限りがありません。</p>
+<p>限りを超えた分は、県が固定資産税として受け取ります。県の率は、標準が1.4%です。ですから100億円の蓄電所を1.7%の村に置いても、高い率がかかるのは、村が受け取る分だけです。</p>
+<p>会社が払う先は、2つに分かれます。率の差だけで町村を外す前に、役場の税の係に「うちの設備は、県の分がいくらになりますか」と聞きます。</p>
+<h2 id="s4">4. 賃上げをすると、3年から5年、税が下がります</h2>
+<p>中小の会社には、市町村の認定を受けて、固定資産税を下げる仕組みがあります。先端設備等導入計画という名前の計画です。2025年4月から2027年3月までに設備を買う会社が使えます。</p>
+<figure class="c57fig c57big c57fig c57big c57h83" id="f57-8-3"><figcaption class="c57cap"><span class="c57fn">図3</span>　20年の固定資産税は、賃上げの約束でいくら下がるか</figcaption><style>figure.c57h83 .c57hb{background:#fff;border:1px solid #D9DEE7;border-radius:8px;padding:20px 22px;font-size:15px;line-height:1.55;color:#0F1B3D;box-sizing:border-box}figure.c57h83 .c57hb *{box-sizing:border-box}figure.c57h83 .lg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 14px;font-size:14px;color:#0F1B3D}figure.c57h83 .lg i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:6px;vertical-align:-1.5px}figure.c57h83 .ft{margin:14px 0 0;font-size:13.5px;color:#4A5468}@media(max-width:600px){figure.c57h83 .c57hb{padding:14px 12px;font-size:14px}figure.c57h83 .lg{font-size:13.5px}}figure.c57h83 .r{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:center;padding:8px 0}figure.c57h83 .nm b{display:block;font-size:15.5px}figure.c57h83 .nm span{display:block;font-size:14px;color:#4A5468;line-height:1.5}figure.c57h83 .bar{display:flex;gap:2px;height:44px;width:100%}figure.c57h83 .bw{width:100%}figure.c57h83 .bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;white-space:nowrap;min-width:0}figure.c57h83 .bar .c{border:1.6px dashed #12794F;background:#F1FAF5;color:#12794F;border-radius:0 4px 4px 0}figure.c57h83 .bar em{font-style:normal}figure.c57h83 .nm{position:relative}figure.c57h83 .nm u{display:none;text-decoration:none;color:#12794F;font-weight:800;font-size:14px}@media(max-width:600px){figure.c57h83 .r{grid-template-columns:1fr;gap:4px}figure.c57h83 .bar{height:34px}figure.c57h83 .bar span{font-size:13.5px}figure.c57h83 .bar em{display:none}figure.c57h83 .nm u{display:block;position:absolute;right:0;bottom:0}}</style>
+<div class="c57hb" role="group" aria-label="賃上げの約束ごとの、20年の固定資産税"><div class="lg"><span><i style="background:#2563EB"></i>20年の税</span><span><i style="background:#fff;border:1.6px dashed #12794F"></i>減る額</span></div><div class="r"><div class="nm"><b>約束なし</b><span>1.4%のまま</span></div><div class="bw"><div class="bar"><span style="flex:4818;background:#2563EB">約4,818万円</span></div></div></div><div class="r"><div class="nm"><b>給料を1.5%以上ふやす</b><span>3年間 2分の1<br>今の決まり（2027年3月まで）</span><u>−863万円</u></div><div class="bw"><div class="bar"><span style="flex:3955;background:#2563EB">約3,955万円</span><span class="c" style="flex:863"><em>−863万円</em></span></div></div></div><div class="r"><div class="nm"><b>給料を6%以上ふやす</b><span>5年間 3分の1<br>2027年4月からの案</span><u>−1,695万円</u></div><div class="bw"><div class="bar"><span style="flex:3123;background:#6F93EC">約3,123万円</span><span class="c" style="flex:1695"><em>−1,695万円</em></span></div></div></div><div class="r"><div class="nm"><b>給料を3%以上ふやす</b><span>5年間 4分の1<br>今の決まり（2027年3月まで）</span><u>−1,907万円</u></div><div class="bw"><div class="bar"><span style="flex:2911;background:#2563EB">約2,911万円</span><span class="c" style="flex:1907"><em>−1,907万円</em></span></div></div></div></div><p class="c57figline">設備5億円、率1.4%の例です。5年3分の1は、2027年4月からの案です。</p></figure>
+<p>給料の総額を1.5%以上ふやすと従業員に約束すると、3年間は税が半分です。例では約863万円減ります。3%以上ふやす約束なら、5年間は4分の1で、約1,907万円減ります。</p>
+<p>使うには、次の条件を全部満たします。</p>
+<ul><li>資本金が1億円以下。大きな会社が半分以上を出す子会社は使えません。</li><li>設備が新品で、1台160万円以上。</li><li>投資の利益率が年平均5%以上になる見込み。</li><li>1人あたりの働きの成果が、年平均3%以上のびる見込み。</li></ul>
+<p>順番も決まっています。商工会議所や税理士などの認定支援機関に計画を見てもらい、市町村へ申請し、認定を受けてから設備を買います。先に買うと使えません。</p>
+<p>従業員のいない、蓄電所だけの会社では使えません。約束する相手の従業員がいないからです。本業のある会社が、自分で持つ時の仕組みです。</p>
+<p>2026年12月の与党の案では、期限が2年延びます。給料を3%以上ふやす約束で3年間半分、6%以上で5年間3分の1になり、利益率の条件は7%以上に上がります。まだ決まった法律ではありません。</p>
+<h2 id="s5">5. 売電の設備を外している市町村があります</h2>
+<p>市町村は、どの設備を対象にするかを自分で決められます。石川県加賀市、千葉県多古町、三重県亀山市、栃木県足利市、広島県三原市は、売電のための設備や太陽光を外すと書いています。</p>
+<p>蓄電所を名前で書いた市町村は、探した範囲では見つかりませんでした。契約の前に、市町村の商工の係へ「電気を売り買いする蓄電池は、対象になりますか」と聞き、答えを文書かメールで残します。</p>
+<p>即時償却や7%控除には、いっしょに使えない税の仕組みが決まっています。固定資産税のこの仕組みは、その中に入っていません。</p>
+<h2 id="s6">6. 1年の流れは、1月1日から始まります</h2>
+<p>固定資産税は、1月1日に設備を持っている会社が、その年の4月からの分を納めます。12月に運転を始めると、翌年から税がかかります。1月2日に始めると、次の年の1月1日まで、かかりません。</p>
+<p>会社は、1月31日までに、設備の一覧を市町村へ出します。償却資産の申告書です。機械の名前、買った月、値段を書きます。春に納める額の通知が届き、4月・7月・12月・2月など年4回に分けて納めます。</p>
+<p>都市計画税は、土地と建物だけにかかります。蓄電池や変圧器などの設備には、かかりません。</p>
+<p>土地を買った時は、土地にも同じ率の固定資産税がかかります。借りた土地なら、納めるのは地主さんです。</p>
+<h2 id="check">自分の会社で確かめること</h2>
+<ul class="c57chk"><li>候補の土地がある市町村の率を、役所の頁で見ます。計画の表には、1.4%でなくその率を入れます。</li><li>賃上げの仕組みを使うなら、設備を注文する前に、市町村の商工の係と認定支援機関へ行きます。</li><li>年末に運転を始める計画なら、1月1日をまたぐかどうかで、1年分の税が変わります。</li></ul>
+<p class="c57next">蓄電所だけの会社を作って持つ時は、作る費用と届けの期限があります。<a class="c57x" target="_top" href="/column-bess-tax-basics-company">57-9</a> で、会社を作る・変える・売る時の税を見ます。</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 57 の頁"><p class="sxf-lb"><b>COLUMN 57</b>この連載は10本です。いま読んだのは9本目です。</p><a class="sxf-next" target="_top" href="/column-bess-tax-basics-company" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxf-tx"><span class="sxf-k">次に読む　57-9 会社</span><span class="sxf-t">蓄電所の会社を作る・変える・売る</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/column-bess-tax-basics" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 57 全体</span><span class="sxf-h">即時償却と、蓄電所にかかる税金を全部解説</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-tax-basics-timing" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sxf-tx"><span class="sxf-n">57-1 即時償却</span><span class="sxf-h">即時償却のしくみ</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-tax-basics-threshold" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">57-2 5億と15%</span><span class="sxf-h">5億円と15%の数え方</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-tax-basics-entity" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg></span><span class="sxf-tx"><span class="sxf-n">57-3 持ち方</span><span class="sxf-h">どの会社で持つか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-tax-basics-holding" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">57-4 持つ間</span><span class="sxf-h">持っている間の税金</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-tax-basics-choice" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxf-tx"><span class="sxf-n">57-5 選び方</span><span class="sxf-h">即時償却と7%控除</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-tax-basics-subsidy" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg></span><span class="sxf-tx"><span class="sxf-n">57-6 補助金</span><span class="sxf-h">補助金と税</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-tax-basics-prefecture" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-n">57-7 県と市</span><span class="sxf-h">会社のある県と市で変わる税金</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-tax-basics-town" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="sxf-tx"><span class="sxf-n">57-8 市町村<span class="sxf-here">いまの頁</span></span><span class="sxf-h">蓄電所を置く市町村で、固定資産税はいくら違うか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-tax-basics-company" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">57-9 会社</span><span class="sxf-h">蓄電所の会社を作る・変える・売る</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">数字の扱い</h2>
+<ul class="c57notes"><li>例の蓄電所は、設備5億円・20年。設備の値段は、蓄電池と電気の設備を17年の物として、1年目に0.936倍、次の年から0.873倍ずつ下げ、買った値段の5%で止めた。1年目 約655万円、2年目 約572万円、3年目 約499万円、5年目 約381万円。</li><li>148の市町村・1,719の団体は、総務省の2025年度の調べ。東京23区は1つに数える。2026年度の数はまだ出ていない。</li><li>名前と率は、139の市町村の公式の頁・条例・県の資料で確かめた。北海道の市町村は、道庁の2024年度の一覧で見た。残りの9は、公式の資料で今の率を確かめられなかったので、名前を書いていない。</li><li>県が受け取る分の決まりは、地方税法の第349条の4と第740条。人口5,000人以上は、人口が1,000人ふえるごとに限りが上がる。市町村の財政によっては限りがさらに上がり、新しい設備は最初の6年度に市町村の分を多くする決まり（第349条の5）もある。政令指定都市の分は、全部が市に入る。</li><li>賃上げで下がる額は、1年目からの税を、3年は2分の1、5年は4分の1（案は3分の1）にして足した。率1.4%の例。</li><li>売電の設備を外す市町村は、2026年12月に各市町の導入促進基本計画を見て書いた。例で、全部ではない。足利市と三原市は太陽光の売電について書いている。</li><li>「投資の利益率」は、営業利益と減価償却費の増えた分（3年の平均）を、設備の値段で割った物。</li></ul>
+<h2 id="sources">出典</h2>
+<ul class="source-list"><li>市町村民税及び固定資産税の税率等別市町村数調（総務省・令和7年度）<a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/pdf/ichiran06_r08/ichiran06_r08_13.pdf" target="_blank" rel="noopener">https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/pdf/ichiran06_r08/ichiran06_r08_13.pdf</a></li><li>地方税法 第349条の4・第349条の5・第350条・第359条・第362条・第383条・第702条・第740条・第741条・附則第15条第42項（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/325AC0000000226" target="_blank" rel="noopener">https://laws.e-gov.go.jp/law/325AC0000000226</a></li><li>固定資産評価基準 第3章 償却資産（総務省）</li><li>市町村税の税率一覧（北海道・令和6年度）<a href="https://www.pref.hokkaido.lg.jp/ss/scs/gaiyou.html" target="_blank" rel="noopener">https://www.pref.hokkaido.lg.jp/ss/scs/gaiyou.html</a></li><li>各市町村の固定資産税の頁と税条例（図2の市町村・2026年12月に確かめた）</li><li>先端設備等導入計画 策定の手引き（中小企業庁・令和7年4月版）<a href="https://www.chusho.meti.go.jp/keiei/seisansei/01_gaiyou/1-1_02_tebiki.pdf" target="_blank" rel="noopener">https://www.chusho.meti.go.jp/keiei/seisansei/01_gaiyou/1-1_02_tebiki.pdf</a></li><li>令和9年度 与党税制改正大綱（2026年12月・63ページ）</li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/knowledge" class="back-link c57back">← ナレッジ一覧に戻る</a>
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">このテーマの全体像: <a target="_top" href="/column-tax" style="color:#1F2A48;font-weight:700">系統用蓄電池は一括償却できるか ― 即時償却のしくみと、使うための条件 →</a></p>
+<!-- scix-cluster:end -->
+<div class="author-box">
+  <div class="ab-label">この記事の監修</div>
+  <div><span class="ab-name"><a href="/company" target="_top" rel="author">中島 晋也</a></span>（サイエンスエックス株式会社 代表取締役・工学博士）</div>
+  <p style="margin:6px 0 0">系統用蓄電池発電所の開発・売買・技術デューデリジェンスを手がける。本コラムは、実案件の組成と評価の実務に基づいて執筆・監修しています。</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝蓄電所マーケット、副＝買う手順 -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">いま売りに出ている系統用蓄電所の案件を、案件ごとに確かめられます</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">当社が扱うのは、接続検討の回答が出た案件です。案件名・県と市区町村・規模・電力の手続きの段・写真まで、登録なしで見られます。</p>
+  <div style="text-align:center">
+    <a target="_top" href="https://dealroom.scix.co.jp/" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">蓄電所マーケットで案件を見る →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">蓄電所マーケットの案件一覧が開きます。登録なしで見られます。価格と資料は無料登録のあとです。</p>
+  </div>
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:0">買う側の手順は <a target="_top" href="https://www.scix.co.jp/transfer" style="color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C">案件を買う</a>（資料・QA・面談・書面・条件合意・契約の順と、確かめる項目）。接続検討の回答が出た案件をお持ちで売りたい方は <a target="_top" href="https://www.scix.co.jp/sell-form" style="color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C">案件の無料査定を依頼する</a> へ。</p>
+  </div>
+</div>
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">この話題に近い入口</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="/for/sme" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">事業会社の方へ（高圧1件から）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">1件から買う →</span></a><a target="_top" href="/for/major" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">大手事業者・電力・商社の方へ<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">特別高圧と高圧 →</span></a><a target="_top" href="/partners" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">案件・投資家をご紹介いただける方へ<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">紹介の窓口 →</span></a></div>
+  <p style="margin:14px 0 0;font-size:13px;line-height:2.1;color:#555555">今ある案件を見る（登録なし）：<a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage" style="color:#1F2A48;font-weight:700">特別高圧</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/high-voltage" style="color:#1F2A48;font-weight:700">高圧</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/pref/hokkaido" style="color:#1F2A48;font-weight:700">北海道エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/tohoku" style="color:#1F2A48;font-weight:700">東北エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/tokyo" style="color:#1F2A48;font-weight:700">東京エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/chubu" style="color:#1F2A48;font-weight:700">中部エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/hokuriku" style="color:#1F2A48;font-weight:700">北陸エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/kansai" style="color:#1F2A48;font-weight:700">関西エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/chugoku" style="color:#1F2A48;font-weight:700">中国エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/shikoku" style="color:#1F2A48;font-weight:700">四国エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/kyushu" style="color:#1F2A48;font-weight:700">九州エリア</a></p>
+  <p style="margin:18px 0 0;text-align:center"><a target="_top" href="https://dealroom.scix.co.jp/register" onclick="window.gtag&&gtag('event','dr2_register_click',{target:'column_end'})" style="display:inline-block;background:#1F2A48;color:#fff;font-weight:700;font-size:14px;padding:13px 30px;text-decoration:none">蓄電所マーケットに無料登録 →</a></p>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — Wix HTML embed用 self-contained -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+<div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans JP',sans-serif">
+  <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">関連記事</div>
+  <a target="_top" href="/column-investment-tax" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">大胆な投資促進税制を、自分の会社は使えるか ― 入口の4つの問いと2つの期限 →</a>
+  <a target="_top" href="/column-investment-tax-law" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">蓄電所が大胆な投資促進税制の対象になる根拠 ― 業種で外す条文が無い →</a>
+  <a target="_top" href="/column-investment-tax-schedule" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">大胆な投資促進税制の手続き ― 決議から申告までの6つの段 →</a>
+  <a target="_top" href="/column-investment-tax-practice" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">系統用蓄電池の即時償却の実務 ― 耐用年数17年・見積もり・契約・検収 →</a>
+  <a target="_top" href="/column-tax" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">系統用蓄電池は一括償却できるか ― 即時償却のしくみと、使うための条件 →</a>
+  <a target="_top" href="/column-four-labels" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">系統用蓄電所の規制・税・立地 ― 4つの法律が、別々の札を貼る →</a>
+</div>
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX サイエンスエックス株式会社"
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">サイエンスエックス株式会社</div>
+        〒103-0016 東京都中央区日本橋小網町8-2<br>
+        BIZMARKS日本橋茅場町<br>
+        TEL: <a href="tel:0366913484">03-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
+        <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
+        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
+        <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
+        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
+        <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
+        <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
+        <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
+        <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
+        <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
+        <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
+        <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
+        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
+        <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
+        <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>
+        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
+        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
+        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>

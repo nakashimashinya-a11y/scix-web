@@ -199,6 +199,9 @@ SERIES = [
         ("bess-tax-basics-holding", "yen", "持つ間", "Holding", "持有期间"),
         ("bess-tax-basics-choice", "switch", "選び方", "Choice", "怎么选"),
         ("bess-tax-basics-subsidy", "gov", "補助金", "Subsidy", "补贴"),
+        ("bess-tax-basics-prefecture", "map", "県と市", "Prefecture", "县和市"),
+        ("bess-tax-basics-town", "pin", "市町村", "Town", "市町村"),
+        ("bess-tax-basics-company", "doc", "会社", "Company", "公司"),
     ]),
     ("COLUMN 10", [
         ("noise", "home", "全体", "Overview", "总览"),
