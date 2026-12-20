@@ -160,6 +160,7 @@ SERIES = [
         ("jcstar", "home", "全体", "Overview", "总览"),
         ("jcstar-devices", "server", "対象機器", "Devices", "对象设备"),
         ("jcstar-auction", "gov", "入札と補助", "Auctions", "拍卖与补贴"),
+        ("jcstar-label", "tag", "ラベルの中身", "The label", "标签内容"),
         ("jcstar-2027", "check", "取得状況", "Who holds", "取得情况"),
         ("jcstar-2027-list", "list", "一覧", "The list", "清单"),
         ("jcstar-2027-existing", "sun", "既設", "Existing", "既有电站"),
@@ -334,12 +335,12 @@ SUB_FROM = {"COLUMN 57": 1}
 
 # 番号の札が「n-k」の並びにならない連載（古い頁を組み直した組）は、頁の並びのとおりの札を書く
 NUM_AS = {
-    "COLUMN 14": ["COLUMN 14", "14-2", "14-3", "COLUMN 52", "COLUMN 52-2", "COLUMN 52-3", "COLUMN 52-4"],
     "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "COLUMN 29", "COLUMN 16", "15-3"],
     "COLUMN 32": ["COLUMN 32", "COLUMN 26", "COLUMN 42", "32-2", "COLUMN 43", "32-3", "32-4"],
     "COLUMN 28": ["COLUMN 28", "28-2", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
     "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "22-2", "COLUMN 20", "COLUMN 20-2", "22-3", "COLUMN 31"],
     "COLUMN 19": ["COLUMN 19", "COLUMN 13", "19-4", "COLUMN 21", "19-5", "19-2", "19-3"],
+    "COLUMN 14": ["COLUMN 14", "14-2", "14-3", "14-4", "COLUMN 52", "COLUMN 52-2", "COLUMN 52-3", "COLUMN 52-4"],
 }
 
 

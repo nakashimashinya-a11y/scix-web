@@ -280,6 +280,55 @@
 <media:status>active</media:status>
 </item>
 <item>
+<title>★1のラベルの中身 ― 16の決まりと、メーカーが取るまで</title>
+<link>https://www.scix.co.jp/column-jcstar-label</link>
+<guid>https://www.scix.co.jp/column-jcstar-label</guid>
+<description><![CDATA[★1は、蓄電所の制御の機械に、2027年4月から要る予定のラベルです（COLUMN 14）。この頁では、ラベルの中身を見ます。何を満たせば取れるのか。だれが確かめるのか。いくらで、何年もつのか。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="★1のラベルの中身 ― 16の決まりと、メーカーが取るまで" />
+<p>★1は、蓄電所の制御の機械に、2027年4月から要る予定のラベルです（<a href="https://www.scix.co.jp/column-jcstar">COLUMN 14</a>）。この頁では、ラベルの中身を見ます。何を満たせば取れるのか。だれが確かめるのか。いくらで、何年もつのか。</p>
+<h2>1. 16の決まりは、最低限の守りです</h2>
+<p>★1の決まりは、IPA（情報処理推進機構）の「★1適合基準」に16個あります。今の版は1.1版（2024年12月）です。中身は、6つに分けられます。</p>
+<p>1つめは、入る時の鍵です。4つあります。ネット越しの操作に、本人確認を求めます。初めのパスワードは、機械ごとに違う6文字以上にします。または、最初に動かす時、8文字以上への変更を求めます。パスワードを変えられ、何度も当てずっぽうに試す攻めに強いことも求めます。</p>
+<p>2つめは、ソフトの更新です。これも4つです。ソフトを直せること、今の版を確かめられること、手順が分かりやすいことです。ネットで更新する時は、届いたソフトが本物かを先に確かめます。急ぐ更新を決める方針を、文書にしておきます。</p>
+<p>3つめは、守る情報です。3つあります。通信の設定などを、機械の中に安全にしまいます。送る時は、盗み聞きされない形にします。暗号の通信のほか、VPN や専用線の中だけで送る形も認めます。使い終えた時に、データを消せることも求めます。</p>
+<p>4つめは、知らせ口です。2つあります。弱点の知らせを受ける窓口と、その後の手順を公開します。サポートの期限、更新の中身、安全な捨て方も知らせます。</p>
+<p>5つめは、要らない口を閉じることです。使わない通信の口、Bluetooth、USB を止めます。弱点を探す道具で検査し、悪用できる弱点が無いことを確かめます。</p>
+<p>6つめは、そのほかの2つです。型番を、機械かその画面で示します。停電の後も、パスワードや更新済みのソフトを保ちます。</p>
+<h2>2. メーカーが自分で確かめる「自己適合宣言」です</h2>
+<p>★1は、メーカーが自分で確かめて宣言する方式です。メーカーは16の決まりを確かめ、IPA のチェックリストに書きます。16のうち6つは、機械を実際に動かして試します。残る10は、取扱説明書や技術の書類で確かめます。外の評価機関に頼んでもかまいません。</p>
+<p>IPA は、出されたチェックリストで、1つずつ合うかを確かめはしません。その分、メーカーには証拠を、ラベルの有効期間のあいだ取っておく務めがあります。疑いが出た時、IPA は後から検査できます。直らなければ、ラベルを取り消します。</p>
+<figure><figcaption><span>図2</span>　★1のラベルが出るまで</figcaption>
+
+<p>申請から受理までに、IPA が経済産業省と確かめる段があります。</p></figure>
+<h2>3. IPAは、出す前に国と確かめます</h2>
+<p>申請の流れは、5つの段です。メーカーが自分で確かめ、チェックリストを添えて IPA に出します。申請の番号は、IPA の受付の画面で先に取ります。IPA は、経済産業省と必要な確認をしてから受理します。受理の後に、メーカーが手数料の198,000円を払います。そこで、ラベルが出ます。</p>
+<p>★1の基準の文書には、注が1つあります。IPA は、ラベルを出す前に、サプライチェーンの危うさを、経済産業省を含む国の機関に照会します。サプライチェーンは、部品や製品が作られて届くまでのつながりです。その照会の結果で、ラベルを出すかを決めます。</p>
+<p>かかる日数は、公表されていません。IPA は2026年7月31日に、申請が急に増え、確かめに時間がかかると知らせました。払った手数料は、申請が却下されても戻りません。</p>
+<h2>4. 2年ごとに延ばし、仕様を変えたら取り直します</h2>
+<p>ラベルは、出た日から最大2年もちます。延長を申請すれば、2年ずつ延びます。延長の細かい手続きは、IPA が「2026年に公表する予定」としたまま、12月19日の時点で出ていません。</p>
+<p>有効期間の途中で、守りに響く仕様の変更をした時は、メーカーが IPA に届けます。その時点で、ラベルは失効します。自分から取り下げた扱いです。蓄電所は20年近く動きます。その間に、ラベルは何度も延長か取り直しが要ります。</p>
+<p>★1は、完全な守りを約束する物ではありません。IPA も、そう書いています。ラベルは、最低限の守りが整った印です。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>メーカーに、IPA の製品の頁にあるサポートの期限を聞きます。蓄電所を動かす年数より短くないかを見ます。</li><li>メーカーに、ラベルが切れる月と、延長の申請の予定を書面で出してもらいます。</li><li>工事の会社に、初めのパスワードを変えた記録と、更新の手順書をもらいます。</li></ul>
+<p>★1が要る機械は、蓄電所のどれでしょうか。<a href="https://www.scix.co.jp/column-jcstar-devices">14-2</a> で、中を1つずつ見ます。</p>
+
+<p><b>COLUMN 14</b>この連載は8本です。いま読んだのは4本目です。</p><a href="https://www.scix.co.jp/column-jcstar-2027"><span><span>次に読む　COLUMN 52 取得状況</span><span>JC-STARのラベルを持っているのは誰か</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-jcstar"><span><span>COLUMN 14 全体</span><span>JC-STAR（JCスター）とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-devices"><span><span>14-2 対象機器</span><span>JC-STARの対象機器</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-auction"><span><span>14-3 入札と補助</span><span>入札と補助金のJC-STAR</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-label"><span><span>14-4 ラベルの中身<span>いまの頁</span></span><span>★1のラベルの中身</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027"><span><span>COLUMN 52 取得状況</span><span>JC-STARのラベルを持っているのは誰か</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-list"><span><span>COLUMN 52-2 一覧</span><span>JC-STAR取得製品一覧（蓄電池・PCS・BMS・EMS）197件</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-existing"><span><span>COLUMN 52-3 既設</span><span>いまある太陽光に蓄電池を足すとき、★1はどこまで要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-jcstar-2027-nationality"><span><span>COLUMN 52-4 海外</span><span>国籍で線を引く欧米、ラベルで線を引く日本</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>16の決まりは、IPA「★1（レベル1）適合基準・評価手法」1.1版（JST-CR-01-01-2024R1・2024年12月）の S1.1-01〜16。6つの分け方は当社の分け方。鍵（S1.1-01〜04）・更新（S1.1-06〜09）・守る情報（S1.1-11・12・15）・知らせ口（S1.1-05・16）・口を閉じる（S1.1-13）・そのほか（S1.1-10・14）。</li><li>実機で試す6つは、同じ文書の「実機テスト：対象とする」の6つ（S1.1-04・06・10・13・14・15）。ほかの10は「なし」。</li><li>IPA は2026年2月26日に、次の改定で項目の名前を変えると知らせた。求める中身は変わらない、とある。</li><li>照会の注は、同じ文書の 1.3 の注1の文。「IPA は、ラベル取得の申請に対して、ラベル発行前にサプライチェーン・リスクについて経済産業省を含めた政府関係機関に照会をかけ、その照会結果に基づきラベルを付与する。」</li><li>手数料198,000円は税込。英国とシンガポールの相互承認の道は140,000円（<a href="https://www.scix.co.jp/column-jcstar-2027-nationality">COLUMN 52-4</a>）。</li><li>仕様の変更で失効する事と、2年以内の有効期間も選べる事は、同じ文書の 1.4 の文。</li></ul>
+<h2>出典</h2>
+<ul><li>★1（レベル1）適合基準・評価手法 1.1版・★1 の文書構成の変更に向けた事前告知（IPA・2024年12月・2026年2月26日）<a href="https://www.ipa.go.jp/security/jc-star/tekigou-kizyun-guide/label1/index.html">https://www.ipa.go.jp/security/jc-star/tekigou-kizyun-guide/label1/index.html</a></li><li>★１と★２の新規申請手続き（IPA・2026年12月20日閲覧）<a href="https://www.ipa.go.jp/security/jc-star/shinsei/shinki-1-2/index.html">https://www.ipa.go.jp/security/jc-star/shinsei/shinki-1-2/index.html</a></li><li>申請手続き（手数料・有効期間・延長）（IPA・2026年12月19日閲覧）<a href="https://www.ipa.go.jp/security/jc-star/shinsei/index.html">https://www.ipa.go.jp/security/jc-star/shinsei/index.html</a></li><li>★１と★２の延長申請手続き（IPA・2026年12月19日閲覧）<a href="https://www.ipa.go.jp/security/jc-star/shinsei/entyo-1-2/index.html">https://www.ipa.go.jp/security/jc-star/shinsei/entyo-1-2/index.html</a></li><li>JC-STAR 制度の頁（IPA・2026年12月20日閲覧）<a href="https://www.ipa.go.jp/security/jc-star/index.html">https://www.ipa.go.jp/security/jc-star/index.html</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-jcstar-label">https://www.scix.co.jp/column-jcstar-label</a></p>]]></content:encoded>
+<category>JC-STAR,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
 <title>蓄電池特措（揚水特措）とは ― 充電の託送料金は、失われた分だけ</title>
 <link>https://www.scix.co.jp/column-contracts-tariff</link>
 <guid>https://www.scix.co.jp/column-contracts-tariff</guid>
@@ -963,49 +1012,6 @@
 
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-land-permit">https://www.scix.co.jp/column-land-permit</a></p>]]></content:encoded>
-<category>土地を売る・貸す,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>農地に系統用蓄電池は置けるか ― 農地の区分で、転用の許可が決まる</title>
-<link>https://www.scix.co.jp/column-land-farmland</link>
-<guid>https://www.scix.co.jp/column-land-farmland</guid>
-<description><![CDATA[田や畑に蓄電所を置くには、農地を農地でない物にする許可が要ります。これを農地転用と呼びます。許可が出るかは、その農地がどの区分かで、おおむね決まります。]]></description>
-<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="農地に系統用蓄電池は置けるか ― 農地の区分で、転用の許可が決まる" />
-<p>田や畑に蓄電所を置くには、農地を農地でない物にする許可が要ります。これを農地転用と呼びます。許可が出るかは、その農地がどの区分かで、おおむね決まります。</p>
-<h2>1. 農地の区分は5つです</h2>
-<p>いちばん固いのは、農用地区域の中の農地です。「青地」とも呼ばれ、市町村が農業に使うと決めた区域です。転用は原則できません。まず区域から外す手続きが要ります。</p>
-<p>次が甲種農地と第1種農地です。まとまった大きな農地や、国のお金で整えた農地です。原則として許可されません。例外は、農業のための施設などに限られます。</p>
-<p>第2種農地は、まとまりの小さい、国のお金で整えていない農地などです。ほかの土地に置けない時に、許可されます。</p>
-<p>第3種農地は、街の中や街に近い農地です。原則として許可されます。</p>
-<h2>2. 許可するのは、都道府県か市町村です</h2>
-<p>許可するのは、都道府県の知事です。国が指定した市町村では、その市町村長が許可します。4haを超える時は、国との協議が要ります。申し込みは、市町村の農業委員会を通します。</p>
-<p>自分で使うために転用する時は、農地法の第4条の許可です。人に売る・貸して転用させる時は、第5条の許可です。蓄電所の会社に売る・貸すなら、第5条の許可を、持ち主と会社が一緒に受けます。</p>
-<p>市街化区域（街を進める区域）の中の農地は、許可でなく届け出で済みます。</p>
-<h2>3. 調整区域の農地は、門が2つになることがあります</h2>
-<figure><figcaption><span>図2</span>　調整区域の農地に立つ、2つの門</figcaption>
-
-<p>都市計画の許可と、農地転用の許可です。都市計画の許可が要る蓄電所なら、片方だけでは置けません。</p></figure>
-<p>市街化調整区域の中の農地で、その蓄電所に都市計画の許可が要る時（<a href="https://www.scix.co.jp/column-land-permit">32-3</a>）は、農地転用の許可と両方が要ります。今は都市計画の許可の基準が無い自治体が多くあります（<a href="https://www.scix.co.jp/column-land-zoning">43</a>）。その時は、農地の区分が良くても置けません。</p>
-<p>農地転用の許可には、区分のほかに一般の基準があります。転用が確かに行われる見込みが無いと、許可されません。ほかの法律の許可の見込みが無い時も、これに当たります。2つの門は、つながっています。</p>
-<p>置けた後の固定資産税も変わります。この税は、登記の地目でなく今の使い方で評価します。農地が蓄電所になると、農地の評価ではなくなります。</p>
-<h2>自分で確かめること</h2>
-<ul><li>市町村の農業委員会に、土地の農地の区分と、農用地区域かを聞きます。</li><li>市役所の都市計画の課に、市街化調整区域かを聞きます（<a href="https://www.scix.co.jp/column-land-zoning">43</a>）。</li><li>市役所の資産税の課に、転用した後の固定資産税の見込みを聞きます。</li></ul>
-<p>区分が分かったら、値の話に戻ります。買う会社が農地の値をどう見るかは <a href="https://www.scix.co.jp/column-land-buyback">26</a> にあります。</p>
-
-<p><b>COLUMN 32</b>この連載は7本です。いま読んだのは7本目です。</p><a href="https://www.scix.co.jp/column-land-value"><span><span>連載の入口へ戻る</span><span>あなたの土地は蓄電池用地になるか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-land-value"><span><span>COLUMN 32 全体</span><span>あなたの土地は蓄電池用地になるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-buyback"><span><span>COLUMN 26 相場</span><span>蓄電池用地の買取相場はどう決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-lease"><span><span>COLUMN 42 賃料</span><span>蓄電池用地は売るか、貸すか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-contract"><span><span>32-2 契約</span><span>蓄電池用地を貸す契約で見る5つ</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-zoning"><span><span>COLUMN 43 調整区域</span><span>市街化調整区域に系統用蓄電池は置けるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-permit"><span><span>32-3 開発許可</span><span>系統用蓄電池に開発許可は要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-land-farmland"><span><span>32-4 農地<span>いまの頁</span></span><span>農地に系統用蓄電池は置けるか</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>区分と許可の方針は、農林水産省「農地転用許可制度の概要」の表による。</li><li>都市計画の許可が要るのは、危険物を含む電池で、発電事業などの電気事業に使わない蓄電所（国都計第7号・<a href="https://www.scix.co.jp/column-land-permit">32-3</a>）。</li><li>許可の権限は、都道府県知事か指定市町村の長。4ha超は農林水産大臣に協議（同じ資料と「農業振興地域制度と農地転用許可制度の概要」）。</li><li>第4条（自分で転用）・第5条（転用のための権利の設定・移転。当事者が許可を受ける）は農地法の条文。</li><li>市街化区域内は農業委員会への届出で転用可能（同じ資料の注）。</li><li>一般基準の「転用の確実性が認められない場合（他法令の許認可の見込みがない場合・関係権利者の同意がない場合 等）」は不許可（「農地転用許可制度の概要」）。</li><li>申請は、農地のある市町村の農業委員会を経由して出す（「農地転用許可の手続について」）。</li><li>農用地区域から外す手続きにかかる月日は、一次の資料で確かめていないので書かない。</li><li>固定資産税の地目は現況で認定（総務省「固定資産評価のしくみについて（土地評価）」、評価基準 第1章第1節一）。</li></ul>
-<h2>出典</h2>
-<ul><li>農地転用許可制度の概要（農林水産省・2023年12月の資料）<a href="https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-29.pdf">https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-29.pdf</a></li><li>農業振興地域制度と農地転用許可制度の概要（農林水産省）<a href="https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-56.pdf">https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-56.pdf</a></li><li>農地転用許可の手続について（農林水産省・2022年4月の資料）<a href="https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-14.pdf">https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-14.pdf</a></li><li>農地転用許可制度について（農林水産省）<a href="https://www.maff.go.jp/j/nousin/noukei/totiriyo/nouchi_tenyo.html">https://www.maff.go.jp/j/nousin/noukei/totiriyo/nouchi_tenyo.html</a></li><li>農地法 第4条・第5条（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/327AC0000000229">https://laws.e-gov.go.jp/law/327AC0000000229</a></li><li>固定資産評価のしくみについて（土地評価）（総務省・2023年4月）<a href="https://www.soumu.go.jp/main_content/000877475.pdf">https://www.soumu.go.jp/main_content/000877475.pdf</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-land-farmland">https://www.scix.co.jp/column-land-farmland</a></p>]]></content:encoded>
 <category>土地を売る・貸す,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>
