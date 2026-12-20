@@ -111,6 +111,7 @@ SERIES = [
         ("investment-tax-practice", "clock", "実務", "Practice", "实务"),
         ("tax-lease", "switch", "持ち方", "Holding", "持有方式"),
         ("subsidies", "gov", "補助金", "Subsidies", "补贴"),
+        ("tax-application", "doc", "申し込み", "Applying", "申请"),
         ("tax-obligations", "timer", "受けた後", "After", "补贴之后"),
         ("four-labels", "tag", "4つの札", "4 labels", "四张标签"),
     ]),
@@ -323,9 +324,9 @@ SUB_FROM = {"COLUMN 57": 1}
 NUM_AS = {
     "COLUMN 14": ["COLUMN 14", "14-2", "14-3", "COLUMN 52", "COLUMN 52-2", "COLUMN 52-3", "COLUMN 52-4"],
     "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "COLUMN 29", "COLUMN 16", "15-3"],
-    "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "22-2", "COLUMN 20", "22-3", "COLUMN 31"],
     "COLUMN 32": ["COLUMN 32", "COLUMN 26", "COLUMN 42", "32-2", "COLUMN 43", "32-3", "32-4"],
     "COLUMN 28": ["COLUMN 28", "28-2", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
+    "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "22-2", "COLUMN 20", "COLUMN 20-2", "22-3", "COLUMN 31"],
 }
 
 
