@@ -250,6 +250,15 @@ SERIES = [
         ("contracts-tariff", "battery", "特措", "Tariff", "特措"),
         ("contracts-charge", "calc", "発電側課金", "Gen. fee", "发电侧计费"),
     ]),
+    ("COLUMN 58", [
+        ("bess-buyer-questions", "home", "全体", "Overview", "总览"),
+        ("bess-buyer-questions-grid", "bolt", "系統", "Grid", "电网"),
+        ("bess-buyer-questions-land", "map", "土地", "Land", "土地"),
+        ("bess-buyer-questions-site", "truck", "現地", "Site", "现场"),
+        ("bess-buyer-questions-equipment", "battery", "機器と名義", "Equipment", "设备与名义"),
+        ("bess-buyer-questions-operating", "pulse", "稼働済み", "Operating", "已运行"),
+        ("bess-buyer-questions-unasked", "search", "訊かない事", "Unasked", "少问的事"),
+    ]),
 ]
 
 LANGS = {

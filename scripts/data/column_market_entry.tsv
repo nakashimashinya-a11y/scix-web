@@ -113,3 +113,10 @@ column	dest	top	end
 /column-tax-obligations	/	補助金をもらった蓄電所は、売る・貸す時に承認が要ります。	売る・貸す時の承認と報告が分かったら、売り案件を一覧で見られます。
 /column-trading	/	この記事の権利・完成・稼働の段は、売り案件の一覧で段ごとに見られます。	段ごとの書類が分かったら、売り案件を一覧で見比べられます。
 /column-transfer	/needs	開発権を譲る側なら、買主がいま探している案件の条件を先に見られます。	手続きが分かったら、買主のリクエストを見ておけます。
+/column-bess-buyer-questions	/	この記事の訊く順番は、売り案件の一覧で権利と完成品を見比べる時にも使えます。	訊く順番が分かったら、売り案件を一覧で見ておけます。
+/column-bess-buyer-questions-grid	/catalog/type/rights	この記事の3つは、売りに出ている権利の案件を見る時にも同じ順で訊けます。	次に訊く3つが分かったら、回答が出た権利渡しの案件を見ておけます。
+/column-bess-buyer-questions-land	/catalog/type/rights	土地の同意は、権利渡しの案件を見る時に最初に訊く事の1つです。	土地の同意の確かめ方が分かったら、権利渡しの案件を見ておけます。
+/column-bess-buyer-questions-site	/	道と近所と水は、売り案件の一覧で場所を見ながら確かめられます。	道と近所の見方が分かったら、売り案件を一覧で見ておけます。
+/column-bess-buyer-questions-equipment	/catalog/type/rights	機器と名義の移し方は、権利渡しの案件を買う時に効いてきます。	機器と名義の移し方が分かったら、権利渡しの案件を見ておけます。
+/column-bess-buyer-questions-operating	/catalog/type/completed	稼働率と精算書を訊くのは、完成して引き渡される蓄電所です。	稼働率の訊き方が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-bess-buyer-questions-unasked	/	この記事の5つは、売り案件の一覧でどの段の案件を見る時にも訊けます。	訊き漏れやすい5つが分かったら、売り案件を一覧で見ておけます。

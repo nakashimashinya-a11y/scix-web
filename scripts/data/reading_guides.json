@@ -18,6 +18,7 @@
           "いくらで買えるか",
           "収入と収支",
           "売買の進め方",
+          "売り手に訊くこと（質問の紙つき）",
           "買った後の運用"
         ]
       },
@@ -29,6 +30,7 @@
           "What it costs",
           "Revenue and cash flow",
           "How a purchase proceeds",
+          "What to ask the seller (with question sheets)",
           "Operating the plant after purchase"
         ]
       },
@@ -37,6 +39,7 @@
         ["column-project-price", "column-pricing", "column-construction-cost"],
         ["column-revenue", "column-regional-revenue", "column-cashflow", "column-somosomo-20", "column-long-term-contract", "column-merchant"],
         ["column-trading", "column-transfer", "column-buyer-check", "column-contract-flow", "column-financing", "column-foreign-investor"],
+        ["column-bess-buyer-questions", "column-bess-buyer-questions-grid", "column-bess-buyer-questions-land", "column-bess-buyer-questions-site", "column-bess-buyer-questions-equipment", "column-bess-buyer-questions-operating", "column-bess-buyer-questions-unasked"],
         ["column-om", "column-aggregators", "column-aggregator-fee", "column-bess-insurance"]
       ]
     },

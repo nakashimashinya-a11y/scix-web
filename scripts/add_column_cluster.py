@@ -58,7 +58,7 @@ CLUSTERS = {
            "bess-earnings bess-earnings-areas bess-earnings-day bess-earnings-sources bess-earnings-actuals "
            "bess-earnings-build bess-earnings-skill bess-earnings-markets"),
     "C4": ({"ja": "/guide-buy-sell", "en": "/en/guide-buy-sell", "zh": "/zh-guide-buy-sell"},
-           "buyer-structures trading project-price pricing transfer options buyer-check financing foreign-investor"),
+           "buyer-structures trading project-price pricing transfer options buyer-check bess-buyer-questions bess-buyer-questions-grid bess-buyer-questions-land bess-buyer-questions-site bess-buyer-questions-equipment bess-buyer-questions-operating bess-buyer-questions-unasked financing foreign-investor"),
     "C5": ({"ja": "/column-study-reply"},
            "study-reply study-reply-2 study-reply-3 study-reply-4 grid grid-rules equipment nonfirm contract-flow contracts low-voltage low-voltage-safety low-voltage-apply low-voltage-split low-voltage-market development contracts-tariff contracts-charge contracts-study contracts-startup"),
     "C6": ({"ja": "/column-tax", "en": "/en/column-tax", "zh": "/zh-column-tax"},
