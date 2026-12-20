@@ -11,7 +11,7 @@
  ],
  "column-balancing-saturation-supply.html": [
   "蓄電池の席は2種類です。自分たちの枠（約500MW）は100%、オンラインの席では約1割（2026年4〜8月で、一次調整力のオフライン枠を除く分は10%、複合は8%）で、残りは火力・揚水です。",
-  "蓄電池だけの枠は、4〜6月の不足率67.9%が、8月に53%になりました。東京は8割埋まる一方、関西・中国・北海道はまだ大きく空いています。",
+  "蓄電池だけの枠の空きは、4〜6月の67.9%から、8月に53%になりました。東京は8割埋まる一方、関西・中国・北海道はまだ大きく空いています。",
   "来る量は、申込（3,527万kW）の一部です。事業者の計画では2030年度に631万kWで、器全体（約1,090万kW）は2030年度でも広いままです。"
  ],
  "column-balancing-saturation-volume.html": [
@@ -21,7 +21,7 @@
  ],
  "column-balancing-saturation.html": [
   "募集量は「3分の1」になっていません。必要量0.55に対し、市場に出た一次調整力の募集量は0.71（オフライン枠を除くと0.99）です。いちばん大きい複合商品は0.97で、ほぼ横ばいです。",
-  "蓄電池だけの枠の不足率は、4〜6月の67.9%から、8月に53%へ下がりました。それでもまだ半分空いており、東京だけが8割埋まっています。",
+  "蓄電池だけの枠の空きは、4〜6月の67.9%から、8月に53%へ下がりました。それでもまだ半分空いており、東京だけが8割埋まっています。",
   "九州は上限15円のまま、8月に4.9円まで下がりました。応札が増えた管区から、価格は上限でなく応札で決まり始めています。"
  ],
  "column-balancing-stats-abroad.html": [
@@ -281,7 +281,7 @@
  ],
  "en/column-balancing-saturation-supply.html": [
   "Batteries have 2 kinds of seat: their own frame (about 500 MW) is 100% theirs, in the online seats they are about 10% (April–August 2026: 10% in Primary Reserve excluding the offline category, 8% in the combined product), and the rest is thermal and pumped storage.",
-  "The batteries-only frame went from a shortfall rate of 67.9% in April–June to 53% in August; Tokyo is 80% full, while Kansai, Chugoku and Hokkaido are still largely open.",
+  "The batteries-only frame went from 67.9% open in April–June to 53% open in August; Tokyo is 80% full, while Kansai, Chugoku and Hokkaido are still largely open.",
   "What arrives is only part of the applications (3,527 × 10,000 kW): on the developers' plans it is 631 × 10,000 kW in FY2030, and the vessel as a whole (about 1,090 × 10,000 kW) is still wide."
  ],
  "en/column-balancing-saturation-volume.html": [
@@ -291,7 +291,7 @@
  ],
  "en/column-balancing-saturation.html": [
   "Procurement volume did not fall to one third: required volume is 0.55, the Primary Reserve volume actually put to the market is 0.71 (0.99 excluding the offline category), and the combined product is essentially flat at 0.97.",
-  "The shortfall rate of the batteries-only frame went from 67.9% in April–June to 53% in August, so it is still half open, and only Tokyo is 80% full.",
+  "The open share of the batteries-only frame went from 67.9% in April–June to 53% in August, so it is still half open, and only Tokyo is 80% full.",
   "In Kyushu the price fell to ¥4.9 in August with the cap still at ¥15, and in areas where bidding has grown the price has begun to be set by bids rather than by the cap."
  ],
  "en/column-balancing-stats-abroad.html": [
@@ -531,7 +531,7 @@
  ],
  "zh-column-balancing-saturation-supply.html": [
   "储能的座位有2种：自己的额度（约500MW）为100%，在线座位上约占一成（2026年4〜8月，一次调频中除离线类别以外的部分为10%、复合为8%），其余是火力与抽蓄。",
-  "储能专属额度的不足率从4〜6月的67.9%降至8月的53%，东京已坐满八成，关西、中国、北海道仍大幅空着。",
+  "储能专属额度的空余比例从4〜6月的67.9%降至8月的53%，东京已坐满八成，关西、中国、北海道仍大幅空着。",
   "会来的量只是申请量（3,527万kW）的一部分，按企业的计划2030年度为631万kW，容器整体（约1,090万kW）到2030年度也仍然宽。"
  ],
  "zh-column-balancing-saturation-volume.html": [
@@ -541,7 +541,7 @@
  ],
  "zh-column-balancing-saturation.html": [
   "募集量并没有减到三分之一：必要量为0.55，实际投放到市场的一次调频募集量为0.71（除去离线类别为0.99），最大的复合商品为0.97，几乎持平。",
-  "储能专属额度的不足率从4〜6月的67.9%降至8月的53%，仍空着一半，填到八成的只有东京。",
+  "储能专属额度的空余比例从4〜6月的67.9%降至8月的53%，仍空着一半，填到八成的只有东京。",
   "九州在上限仍为15日元的情况下8月降到4.9日元，从投标增加的分区开始，价格已不再由上限、而是由投标来决定。"
  ],
  "zh-column-balancing-stats-abroad.html": [
