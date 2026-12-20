@@ -518,6 +518,15 @@
           }
         },
         {
+          "slug": "land-tax",
+          "of": "land-lease",
+          "t": {
+            "ja": "売った時・貸した時の税金",
+            "en": "Taxes when you sell or lease",
+            "zh": "出售・出租时的税金"
+          }
+        },
+        {
           "slug": "land-contract",
           "of": "land-lease",
           "t": {
@@ -794,6 +803,70 @@
       ],
       "rows": [
         {
+          "slug": "bess-buyer-questions",
+          "main": true,
+          "num": "58",
+          "t": {
+            "ja": "買う人は、売り手に何を訊いているか",
+            "en": "What buyers ask sellers (203 questions)",
+            "zh": "买家向卖方问些什么（203个提问）"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-grid",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "「連系承諾済み」の次に訊く3つ",
+            "en": "After \"connection approved\": three questions",
+            "zh": "听到“并网承诺已取得”后问的3件事"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-land",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "土地を20年使うには、だれの同意が要るか",
+            "en": "Whose consent to use the land for 20 years",
+            "zh": "用地20年需要谁的同意"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-site",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "25トンの蓄電池は、その道を通れるか",
+            "en": "Can a 25-tonne container use that road?",
+            "zh": "25吨的储能电池过得了那条路吗"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-equipment",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "メーカーを替えたら、つながる日は動くか",
+            "en": "Changing the manufacturer: does the date move?",
+            "zh": "换了厂商，并网日期会变吗"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-operating",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "「稼働率97%」は、何を数えた数か",
+            "en": "\"97% availability\": 97% of what?",
+            "zh": "“可用率97%”数的是什么"
+          }
+        },
+        {
+          "slug": "bess-buyer-questions-unasked",
+          "of": "bess-buyer-questions",
+          "t": {
+            "ja": "プロは訊くのに、買い手が訊かない5つ",
+            "en": "Five things buyers rarely ask",
+            "zh": "专业人士会问、买方很少问的5件事"
+          }
+        },
+        {
           "slug": "project-price",
           "main": true,
           "num": "49",
@@ -1022,6 +1095,15 @@
             "ja": "入札と補助金で先に要る★1",
             "en": "★1 in auctions and subsidies",
             "zh": "拍卖与补贴中先要求的★1"
+          }
+        },
+        {
+          "slug": "jcstar-label",
+          "of": "jcstar",
+          "t": {
+            "ja": "★1のラベルの中身（16の決まりと取り方）",
+            "en": "Inside the ★1 label (16 rules and how makers get it)",
+            "zh": "★1标签的内容（16条基准与取得方法）"
           }
         },
         {
@@ -1888,15 +1970,6 @@
           }
         },
         {
-          "slug": "tax-application",
-          "of": "tax",
-          "t": {
-            "ja": "補助金の申し込みで、先にそろえる物",
-            "en": "Applying for a subsidy: what to have ready first",
-            "zh": "申请补贴前要先备齐的东西"
-          }
-        },
-        {
           "slug": "investment-tax",
           "main": true,
           "num": "45",
@@ -1916,21 +1989,30 @@
           }
         },
         {
-          "slug": "investment-tax-practice",
-          "of": "investment-tax",
-          "t": {
-            "ja": "即時償却の実務（耐用年数17年・見積もり・契約・検収）",
-            "en": "The write-off in practice: useful life, estimate, contract, acceptance",
-            "zh": "即时折旧的实务（耐用年数17年、报价、合同、验收）"
-          }
-        },
-        {
           "slug": "investment-tax-schedule",
           "of": "investment-tax",
           "t": {
             "ja": "手続きの6つの段（決議から申告まで）",
             "en": "Six steps from decision to tax return",
             "zh": "从决议到申报的6个阶段"
+          }
+        },
+        {
+          "slug": "investment-tax-practice",
+          "of": "investment-tax",
+          "t": {
+            "ja": "見積もりの分け方と耐用年数17年",
+            "en": "Splitting the estimate, and the 17-year useful life",
+            "zh": "报价的拆分与17年耐用年数"
+          }
+        },
+        {
+          "slug": "tax-contract",
+          "of": "investment-tax",
+          "t": {
+            "ja": "契約・検収・申告と、売る時・入れ替える時",
+            "en": "Contracts, acceptance, filing, and selling or replacing",
+            "zh": "合同、验收、申报，以及出售与更换时"
           }
         },
         {
@@ -1941,6 +2023,15 @@
             "ja": "補助金の今の回（補助率と上限）",
             "en": "Subsidies: current rounds, rates and caps",
             "zh": "补贴的本期：补贴率与上限"
+          }
+        },
+        {
+          "slug": "tax-application",
+          "of": "subsidies",
+          "t": {
+            "ja": "補助金の申し込みで、先にそろえる物",
+            "en": "Applying for a subsidy: what to have ready first",
+            "zh": "申请补贴前要先备齐的东西"
           }
         },
         {

@@ -58,16 +58,16 @@ CLUSTERS = {
            "bess-earnings bess-earnings-areas bess-earnings-day bess-earnings-sources bess-earnings-actuals "
            "bess-earnings-build bess-earnings-skill bess-earnings-markets"),
     "C4": ({"ja": "/guide-buy-sell", "en": "/en/guide-buy-sell", "zh": "/zh-guide-buy-sell"},
-           "buyer-structures trading project-price pricing transfer options buyer-check financing financing-collateral financing-cases financing-review foreign-investor"),
+           "buyer-structures trading project-price pricing transfer options buyer-check bess-buyer-questions bess-buyer-questions-grid bess-buyer-questions-land bess-buyer-questions-site bess-buyer-questions-equipment bess-buyer-questions-operating bess-buyer-questions-unasked financing financing-collateral financing-cases financing-review foreign-investor"),
     "C5": ({"ja": "/column-study-reply"},
            "study-reply study-reply-2 study-reply-3 study-reply-4 grid grid-rules equipment nonfirm contract-flow contracts low-voltage low-voltage-safety low-voltage-apply low-voltage-split low-voltage-market low-voltage-utilities development contracts-tariff contracts-charge contracts-study contracts-startup"),
     "C6": ({"ja": "/column-tax", "en": "/en/column-tax", "zh": "/zh-column-tax"},
-           "tax investment-tax investment-tax-law investment-tax-practice investment-tax-schedule subsidies tax-lease tax-obligations tax-application "
+           "tax investment-tax investment-tax-law investment-tax-practice investment-tax-schedule subsidies tax-lease tax-obligations tax-application tax-contract "
            "bess-tax-basics bess-tax-basics-timing bess-tax-basics-threshold bess-tax-basics-entity bess-tax-basics-holding bess-tax-basics-choice bess-tax-basics-subsidy bess-tax-basics-prefecture bess-tax-basics-town bess-tax-basics-company"),
     "C7": ({"ja": "/column-jcstar", "en": "/en/column-jcstar", "zh": "/zh-column-jcstar"},
-           "jcstar jcstar-2027 jcstar-2027-list jcstar-2027-existing jcstar-2027-nationality jcstar-devices jcstar-auction"),
+           "jcstar jcstar-2027 jcstar-2027-list jcstar-2027-existing jcstar-2027-nationality jcstar-devices jcstar-auction jcstar-label"),
     "C8": ({"ja": "/guide-siting-risk", "en": "/en/guide-siting-risk", "zh": "/zh-guide-siting-risk"},
-           "noise noise-distance noise-local noise-measure noise-schedule hazard-eal land-zoning land-value land-buyback land-lease land-contract land-permit land-farmland four-labels om bess-insurance "
+           "noise noise-distance noise-local noise-measure noise-schedule hazard-eal land-zoning land-value land-buyback land-lease land-contract land-permit land-farmland land-tax four-labels om bess-insurance "
            "cubicle-transformer cubicle-transformer-cubicle cubicle-transformer-transformer cubicle-transformer-siting "
            "cubicle-transformer-law cubicle-transformer-supply cubicle-transformer-future"),
     "C9": ({"ja": "/grid-storage", "en": "/en/primer", "zh": "/zh-primer"},

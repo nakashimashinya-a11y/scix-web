@@ -18,6 +18,7 @@
           "いくらで買えるか",
           "収入と収支",
           "売買の進め方",
+          "売り手に訊くこと（質問の紙つき）",
           "買った後の運用"
         ]
       },
@@ -29,6 +30,7 @@
           "What it costs",
           "Revenue and cash flow",
           "How a purchase proceeds",
+          "What to ask the seller (with question sheets)",
           "Operating the plant after purchase"
         ]
       },
@@ -37,6 +39,7 @@
         ["column-project-price", "column-pricing", "column-construction-cost"],
         ["column-revenue", "column-revenue-payment", "column-long-term-contract-japan", "column-financing-collateral", "column-financing-cases", "column-financing-review", "column-regional-revenue", "column-cashflow", "column-somosomo-20", "column-long-term-contract", "column-merchant"],
         ["column-trading", "column-transfer", "column-buyer-check", "column-contract-flow", "column-financing", "column-foreign-investor"],
+        ["column-bess-buyer-questions", "column-bess-buyer-questions-grid", "column-bess-buyer-questions-land", "column-bess-buyer-questions-site", "column-bess-buyer-questions-equipment", "column-bess-buyer-questions-operating", "column-bess-buyer-questions-unasked"],
         ["column-om", "column-aggregators", "column-aggregator-fee", "column-bess-insurance"]
       ]
     },
@@ -105,7 +108,7 @@
         ["column-options"],
         ["column-pricing", "column-transfer", "column-trading"],
         ["column-equipment", "column-grid-rules", "column-grid", "column-contracts", "column-contracts-study", "column-contracts-startup", "column-contracts-tariff", "column-contracts-charge", "column-contract-flow"],
-        ["column-development", "column-land-value", "column-land-contract", "column-land-permit", "column-land-farmland", "column-land-zoning", "column-land-buyback", "column-land-lease"]
+        ["column-development", "column-land-value", "column-land-tax", "column-land-contract", "column-land-permit", "column-land-farmland", "column-land-zoning", "column-land-buyback", "column-land-lease"]
       ]
     },
     {
@@ -173,12 +176,13 @@
       "sections": [
         ["column-four-labels"],
         ["column-bess-tax-basics", "column-bess-tax-basics-timing", "column-bess-tax-basics-threshold", "column-bess-tax-basics-entity", "column-bess-tax-basics-holding", "column-bess-tax-basics-choice", "column-bess-tax-basics-subsidy", "column-bess-tax-basics-prefecture", "column-bess-tax-basics-town", "column-bess-tax-basics-company"],
-        ["column-tax", "column-tax-application", "column-investment-tax", "column-investment-tax-law", "column-investment-tax-schedule", "column-investment-tax-practice", "column-tax-lease"],
-        ["column-subsidies", "column-tax-obligations"],
+        ["column-tax", "column-investment-tax", "column-investment-tax-law", "column-investment-tax-schedule", "column-investment-tax-practice", "column-tax-contract", "column-tax-lease"],
+        ["column-subsidies", "column-tax-application", "column-tax-obligations"],
         [
           "column-jcstar",
           "column-jcstar-devices",
           "column-jcstar-auction",
+          "column-jcstar-label",
           "column-jcstar-2027",
           "column-jcstar-2027-list",
           "column-jcstar-2027-existing",
