@@ -2317,26 +2317,38 @@ SHORTP_JA = {"1-0": "一次調整力", "1-1": "蓄電池向けの枠", "4-0": "�
 SHORTP_EN = {"1-0": "Primary", "1-1": "Battery category", "4-0": "Composite", "2-1": "Secondary 1", "2-2": "Secondary 2", "3-1": "Tertiary 1", "3-2": "Tertiary 2"}
 # 読み解くコラム（札）: 鍵 → (頁, 節の印, 題, 1行, 英語の題, 英語の1行)。1行は、その頁の説明と見出しに書いてある事だけ。行き先の頁（日本語は日本語・英語は英語）がリポジトリに在る時だけ出す
 COLS = {
-    "area": ("column-balancing-stats-quantity", "area", "管区で値段が違う理由と、管区をつなぐ送電線", "送配電会社が買う量はルールで決まり、蓄電池向けの枠の大きさは管区ごとに違います。管区をつなぐ送電線（連系線）の話も。",
-             "Why prices differ by area, and the lines linking areas", "Rules set the volume sought, and the size of the battery category differs by area. The lines linking areas (interconnectors) are covered too."),
-    "bids": ("column-balancing-stats-bids", "cap", "申し込みと値段", "待機を売る人は、大きく2種類です。値段の上限が階段のように下がった流れと、申し込みの値段の動きも。",
-             "Offers and prices", "Two kinds of standby providers, the price cap that stepped down, and how offer prices moved."),
-    "daily": ("column-balancing-stats-daily", "", "日々の動きは、どう読むか", "前の日・曜日・天気・予定と、このページのどの図が何に当たるか。",
-              "How to read day-to-day moves", "Previous day, weekday, weather, schedules, and which chart on this page shows what."),
-    "sched": ("column-balancing-stats-daily", "schedule", "決まっている予定は、どう効くか", "必要量が替わる日など、日付の決まっている変わり目の読み方。",
-              "How scheduled changes matter", "How to read changes with a fixed date, such as changes in the required volume."),
-    "outlook": ("column-balancing-stats-daily", "outlook", "見通しの読み方", "見通しの「理由」、図、見通しがどれだけ当たったかの読み方。",
-                "How to read the outlook", "How to read the reasons on each card, the charts, and how often the outlook held."),
-    "abroad": ("column-balancing-stats-abroad", "eleven", "海外の先行研究を、日本に当てると", "海外の11の経験則を、日本のデータに当てて確かめた結果。",
-               "Overseas research, tested on Japan", "Eleven rules of thumb from overseas research, tested against Japan's data."),
-    "links": ("column-balancing-stats-connections", "", "「えっ」と思う結びつき", "原子力1基の停止、曇り空、休みの夜が、送配電会社が買う量と値段に、どう影響したか。",
-              "Surprising connections", "How a nuclear unit going offline, a cloudy sky and a holiday night affected the volume the grid company buys and the price."),
-    "areas": ("column-balancing-stats-areas", "", "管区ごとの値段の理由", "北陸が高く、四国が安い理由を、送配電会社が買う量・売り手の申し込み・値段の決まり方の3つに分けて。9つの管区を1つずつ。",
-              "Why prices differ by area, one by one", "Why Hokuriku runs high and Shikoku low, in three parts: the volume the grid company buys, offers and how prices are set. All nine areas."),
-    "top": ("column-balancing-stats", "", "需給調整市場の値段は、なぜ動くのか", "送配電会社が買う量を動かす決まりと出来事、売り手の申し込み、管区の差の理由を、海外の先行研究とも比べた7つの要点（連載の入口）。",
-            "Why balancing market prices move", "Seven points: the rules and events that move the volume the grid company buys, offers, and why prices differ by area, compared with overseas research (series index)."),
-    "quantity": ("column-balancing-stats-quantity", "", "買う量と蓄電池向けの枠", "送配電会社が買う量はルールで決まり、蓄電池向けの枠の大きさは管区ごとに決まります。",
-                 "Volume sought and the battery category", "Rules set the volume sought, and each area has a battery category of a set size."),
+    "area": ("column-balancing-stats-areas", "answer", "管区で値段が違う理由", "同じ待機でも、管区で値段が違います。買う量・申し込み・ほかの管区から買えるかの3つで決まります。",
+             "Why prices differ by area", "The same standby has a different price in each area. Three things decide it: the volume to buy, the offers, and whether other areas can be bought from."),
+    "area0": ("column-balancing-stats-areas", "", "管区で値段が違う理由", "同じ待機でも、管区で値段が違います。買う量・申し込み・ほかの管区から買えるかの3つで決まります。",
+              "Why prices differ by area", "The same standby has a different price in each area. Three things decide it: the volume to buy, the offers, and whether other areas can be bought from."),
+    "bids": ("column-balancing-stats-bids", "", "上限価格と、申し込みの値段", "上限は一次調整力10円・三次調整力①7.21円・三次調整力②なし。上限の下で、2種類の売り手が値段を付けます。",
+             "Price caps and offer prices", "Caps: ¥10 for Primary Reserve, ¥7.21 for Tertiary Reserve 1, none for Tertiary Reserve 2. Below the caps, two kinds of provider set the prices."),
+    "daily": ("column-balancing-stats-daily", "", "前の日と曜日で、どう動くか", "値段の高さは前の日に近く、上がるか下がるかは読めません。休みの日は、火力の側の値段が下がります。",
+              "How prices move with the previous day and weekday", "The level stays near the day before; whether it rises or falls cannot be read. On days off, prices on the thermal side fall."),
+    "sched": ("column-balancing-stats-schedule", "", "値段が一度に動く日は、前もって分かるか", "決まりの変わり目は、始まる4日〜2か月前に、公開の資料に出ていました。",
+              "Can the days when prices jump be known ahead?", "Rule changes appeared in public documents 4 days to 2 months before they started."),
+    "outlook": ("column-balancing-stats-daily", "", "日々の値段は、どこまで読めるか", "値段の高さは前の日の近くに来やすく、上がるか下がるかは、ほとんど読めませんでした。",
+                "How far daily prices can be read", "The level tends to stay near the day before; whether it rises or falls could hardly be read."),
+    "abroad": ("column-balancing-stats-abroad", "", "海外の経験則は、日本に当てはまるか", "海外の研究と公表資料の11の経験則を、日本の公表データで確かめました。そのまま当てはまった物はありませんでした。",
+               "Do rules of thumb from abroad apply to Japan?", "We tested 11 rules of thumb from overseas research and documents against Japan's published data. None applied as they were."),
+    "links": ("column-balancing-stats-connections", "", "原子力1基が止まると、どう動くか", "遠い出来事は、3つの道を通って響きます。柏崎刈羽6号機が止まった翌日、東北と東京の一次調整力の買う量は、合わせて144MW減りました。",
+              "When one nuclear unit stops", "Distant events reach the market along three paths. The day after Kashiwazaki-Kariwa Unit 6 stopped, the Primary Reserve volume to buy in Tohoku and Tokyo fell by 144MW in total."),
+    "areas": ("column-balancing-stats-areas-east", "", "北海道・東北・東京の値段の訳", "北海道は数件の大きな申し込みで値段が決まり、東京は安い申し込みで足ります。",
+              "Prices in Hokkaido, Tohoku and Tokyo", "Hokkaido's price is set by a few large offers; in Tokyo, cheap offers are enough."),
+    "areas_w": ("column-balancing-stats-areas-west", "", "中部から九州の値段の訳", "北陸と関西は申し込みが少なく、中部や四国の申し込みを買っています。",
+                "Prices from Chubu to Kyushu", "Hokuriku and Kansai have few offers and buy offers from Chubu and Shikoku."),
+    "offline": ("column-balancing-stats-offline", "", "蓄電池向けの枠は、どの管区で埋まっているか", "東京・中部・九州は埋まりがちで、ほかの6つの管区には空きがあります。",
+                "In which areas is the battery slot full?", "Tokyo, Chubu and Kyushu tend to fill up; the other six areas have room."),
+    "offline_price": ("column-balancing-stats-offline-price", "", "蓄電池向けの枠の値段は、なぜ下がったか", "申し込みが買う量を超えた後に下がりました。西は6月、東は10月からです。",
+                      "Why did battery-slot prices fall?", "They fell once offers exceeded the volume to buy: the west from June, the east from October."),
+    "tertiary2": ("column-balancing-stats-tertiary2", "", "三次調整力②は、なぜ別の動きをするか", "天気と電気の余裕で買う量が変わり、値段の上限もありません。",
+                  "Why does Tertiary Reserve 2 move differently?", "Its volume to buy moves with the weather and the power supply margin, and it has no price cap."),
+    "abroad_cases": ("column-balancing-stats-abroad-cases", "", "海外で蓄電池が増えた後の値段", "台湾は0、英国とテキサスは低いままで、ドイツは戻りました。",
+                     "Prices abroad after batteries grew", "Taiwan fell to 0, Britain and Texas stayed low, and Germany came back."),
+    "top": ("column-balancing-stats", "", "需給調整市場の値段は、何で決まるか", "買う量と申し込みの2つで動きます。払われるのは、売り手が付けた値段のままです（連載の入口）。",
+            "What sets prices in Japan's balancing market", "Two things move them: the volume to buy and the offers. Each accepted offer is paid at its own price (series index)."),
+    "quantity": ("column-balancing-stats-quantity", "", "募集量（買う量）の決まり方", "必要量から、市場の外でまかなう分を引いた残りです。決まりの変わる日に、階段のように動きます。",
+                 "How the volume to buy is set", "It is the required volume minus the part covered outside the market. It moves in steps on the days the rules change."),
     "guide": ("guide-balancing-market", "", "需給調整市場のガイド", "5つの待機の種類と、管区ごとの結果の読み方、値段の上限を1ページで。",
               "A guide to the balancing market", "Five types of standby, results by area and the price cap, on one page."),
     "regional": ("column-regional-revenue", "", "管区ごとの違いを、3つの市場で見る", "9つの管区と3つの市場（卸電力市場・需給調整市場・容量市場）を並べたコラム。",
@@ -3412,7 +3424,15 @@ WHY_SIDE_JA = {"req": "送配電会社が買う量", "bid": "売り手の申し�
 WHY_SIDE_EN = {"req": "Volume sought", "bid": "Offers", "price": "Price", "result": "Auction outcome (figures)"}
 WHY_UNKNOWN_JA = "この7日の理由は、まだ分かっていません。"
 WHY_UNKNOWN_EN = "The reason for these 7 days is not yet understood."
-WHY_RULE_PAGE = "column-balancing-stats-connections"   # 「こうなると、こう動く」の札の行き先（ナレッジ「えっ」と思う結びつき・印 #c1〜）
+# 「こうなると、こう動く」の札の行き先（出来事の種類＝束の why.rules.items[].key ごと。その話がある COLUMN 54 の組の頁・段の印は付けない）: 頁・日本語の短い題・英語の短い題
+WHY_RULE_PAGES = {
+    "pumped": ("column-balancing-stats-quantity", "募集量（買う量）の決まり方", "How the volume to buy is set"),
+    "need": ("column-balancing-stats-quantity", "募集量（買う量）の決まり方", "How the volume to buy is set"),
+    "outage": ("column-balancing-stats-connections", "原子力1基が止まった時の動き", "When one nuclear unit stops"),
+    "weather": ("column-balancing-stats-tertiary2", "三次調整力②の別の動き", "Why Tertiary Reserve 2 moves differently"),
+    "reserve": ("column-balancing-stats-tertiary2", "三次調整力②の別の動き", "Why Tertiary Reserve 2 moves differently"),
+    "holiday": ("column-balancing-stats-daily", "前の日と曜日で、どう動くか", "How prices move with the previous day and weekday"),
+}
 
 
 def why_story(W, c, a, lang):
@@ -3548,7 +3568,6 @@ def why_rules_html(W, lang):
     its = dig(W, "rules", "items")
     if not isinstance(its, list):
         return ""
-    has_page = os.path.isfile(os.path.join(KN_ROOT, (WHY_RULE_PAGE if J else "en/" + WHY_RULE_PAGE) + ".html"))
     cards = []
     for it in its:
         if not isinstance(it, dict):
@@ -3559,8 +3578,9 @@ def why_rules_html(W, lang):
         size, ahead, nsh = (_wt(it.get(k), lang) for k in ("size", "ahead", "now_short"))
         nn = it.get("now_n")
         zero = isinstance(nn, (int, float)) and not isinstance(nn, bool) and nn == 0
-        lk = it.get("link")
-        href = (("/" if J else "/en/") + WHY_RULE_PAGE + "#" + lk) if (has_page and isinstance(lk, str) and re.match(r"^[A-Za-z0-9_-]{1,40}$", lk)) else ""
+        pg = WHY_RULE_PAGES.get(it.get("key"))
+        has_page = bool(pg) and os.path.isfile(os.path.join(KN_ROOT, (pg[0] if J else "en/" + pg[0]) + ".html"))
+        href = (("/" if J else "/en/") + pg[0]) if has_page else ""
         b = ['<p>%s</p>' % esc(move)]
         if size:
             b.append('<p class="sz">%s</p>' % esc(size))
@@ -3568,7 +3588,7 @@ def why_rules_html(W, lang):
         if ahead:
             b.append('<p><span class="h">%s</span>%s</p>' % (esc("これから1週間" if J else "Next 7 days"), esc(ahead)))
         if href:
-            b.append('<p><a href="%s">%s</a></p>' % (href, esc("くわしくは → 「えっ」と思う結びつき" if J else "More → Surprising connections")))
+            b.append('<p><a href="%s">%s</a></p>' % (href, esc(("くわしくは → " + pg[1]) if J else ("More → " + pg[2]))))
         cards.append('<details class="fl-wu"><summary><b>%s</b><span class="ar">%s</span>%s</summary><div class="b">%s</div></details>' % (
             esc(title), esc("→ " + arrow), ('<span class="fl-wun%s">%s</span>' % (" z" if zero else "", esc(nsh))) if nsh else "", "".join(b)))
     if not cards:
@@ -3709,7 +3729,7 @@ def why_block(d, lang, bars=True):
                                           "The bars in the panels above (last 7 days, average) average the daily average prices with equal weight per day. That differs from the method here "
                                           "(weighted by volume bought; the monthly prices quoted in the notes use it), so the figures can differ even for the same 7 days. ")),
         base, WHY_CSV, esc("数字の CSV" if J else "CSV")))
-    p.append(colcards(lang, ["areas", "area"], head=("管区で値段が違う理由を、コラムで" if J else "Why prices differ by area, in the column")))
+    p.append(colcards(lang, ["area", "areas", "areas_w"], head=("管区で値段が違う理由を、コラムで" if J else "Why prices differ by area, in the column")))
     sn = dig(W, "events", "source_note", lang)        # 出来事の理由の出どころの一覧（束に在る時だけ。文は束の側＝事実の表が持つ）
     if isinstance(sn, str) and sn.strip():
         p.append('<p class="md-note">%s</p>' % esc(sn.strip()))
@@ -4365,7 +4385,7 @@ def sec_schedule(d, lang, L, data):
                 esc(((md_ja(day) + "　") if J else (md_en(day) + " ")) if day else ""), esc(n["url"]), esc(n.get("title_ja") if J else (n.get("title_en") or n.get("title"))),
                 '<span class="s">%s</span>' % esc(summ) if summ else ""))
         q.append('<h3>%s</h3><ul class="fl-nw">%s</ul>' % (esc("新しい発表・論文（直近14日）" if J else "New announcements and papers (last 14 days)"), "".join(li)))
-    q.append(colcards(lang, ["sched", "links"]))
+    q.append(colcards(lang, ["sched", "tertiary2", "links"]))
     return "\n".join(x for x in q if x)
 
 
@@ -4447,7 +4467,7 @@ def sec_columns(lang, latest_issue):
     p = ['<p>%s</p>' % esc("このページの数字は、毎朝の「いま」だけです。値段がなぜそう動くのかは、コラムで読めます。" if J else
                            "This page shows only each morning's snapshot. The columns explain why prices move the way they do.")]
     p.append("<h3>%s</h3>" % esc("連載「需給調整市場を統計で読む」" if J else "Series: reading the balancing market through statistics"))
-    p.append(colcards(lang, ["top", "quantity", "bids", "daily", "abroad", "links", "areas"], head=False, big=True))
+    p.append(colcards(lang, ["top", "quantity", "bids", "daily", "abroad", "links", "area0", "offline", "offline_price", "tertiary2", "sched", "areas", "areas_w", "abroad_cases"], head=False, big=True))
     p.append("<h3>%s</h3>" % esc("あわせて読む" if J else "Also read"))
     p.append(colcards(lang, ["guide", "regional"], head=False, big=True))
     p.append("<h3>%s</h3>" % esc("月号（毎月1日）" if J else "Monthly issue (1st of each month)"))
@@ -4577,7 +4597,7 @@ def simple_csv(d, lang, which):
 
 
 # ページの頭の「このページの言葉」（2026-12-01 中島「表ってなに？札って？…席って？」「相手は素人。電気も統計も数学も知らない」）。
-# 言葉と1文は連載の入口（column-balancing-stats.html の #words）と同じ字にそろえる。8つまで・各1〜2文。
+# 言葉と1文は、ナレッジの COLUMN 54 の組（値段が動く理由）の言葉にそろえる。8つまで・各1〜2文。
 WORDS_JA = [
     ("待機", "発電所や蓄電池が、頼まれたらすぐ出力を変えられる状態で待っていることです。待っているだけで、お金を受け取れます。"),
     ("送配電会社", "電線を持ち、電気の流れを保つ会社です（東京なら東京電力パワーグリッド）。待機の買い手は、この会社です。"),
@@ -4612,11 +4632,11 @@ WORDS_NOTE_EN = ("1 MW is 1,000 kW, roughly the electricity about 300 homes use 
 
 
 def words_block(lang):
-    """ページの頭のまとめのすぐ下（最初の数字の図の前）に置く「このページの言葉」。くわしくは連載の入口の #words へ（行き先がある時だけ）。"""
+    """ページの頭のまとめのすぐ下（最初の数字の図の前）に置く「このページの言葉」。値段が動く理由は、連載の入口へ（行き先がある時だけ）。"""
     J = lang == "ja"
     rows = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(t), esc(x)) for t, x in (WORDS_JA if J else WORDS_EN))
-    more = kl(lang, "", "words", "連載の入口の「このページの言葉」" if J else "the word list on the series index page")
-    more = ('<p class="fl-wmore">%s</p>' % (("くわしくは、%sに。" % more) if J else "More in %s." % more)) if more else ""
+    more = kl(lang, "", "", "連載「需給調整市場の値段が動く理由」" if J else "the series “Why balancing market prices move”")
+    more = ('<p class="fl-wmore">%s</p>' % (("値段が動く理由は、%sにあります。" % more) if J else "Why the prices move is explained in %s." % more)) if more else ""
     note = ('<p class="fl-wmore">%s</p>' % esc(WORDS_NOTE_JA if J else WORDS_NOTE_EN))
     return ('<section id="words"><div class="container"><div class="fl-words">\n<h2>%s</h2>\n<p class="fl-wlead">%s</p>\n<dl>%s</dl>\n%s%s</div></div></section>') % (
         esc("このページの言葉" if J else "Words used on this page"),

@@ -1393,7 +1393,7 @@ def area_why_tests(d):
                 assert 'href="#why"' in t
             # 数え方の注と CSV
             assert 'href="%s/balancing-area-why.csv"' % (b.PATH if J else b.PATH_EN) in o
-            assert b.colcards(lang, ["area"], head=False) == "" or o.count('href="%scolumn-balancing-stats-quantity#area"' % ("/" if J else "/en/")) == 1, "訳の札は1回だけ"
+            assert b.colcards(lang, ["area"], head=False) == "" or o.count('href="%scolumn-balancing-stats-areas#answer"' % ("/" if J else "/en/")) == 1, "訳の札は1回だけ"
             if simple:                                   # 選んだ管区の札に「値段の訳（直近7日）」
                 assert o.count('class="fl-cw"') >= 9, o.count('class="fl-cw"')
         c = b.why_csv(y, "ja").decode("utf-8")

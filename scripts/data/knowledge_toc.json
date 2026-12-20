@@ -1527,54 +1527,54 @@
           "main": true,
           "num": "54",
           "t": {
-            "ja": "値段は、なぜ動くのか（7つの要点）",
-            "en": "Why do prices move? Seven points",
-            "zh": "价格为什么会变动（7个要点）"
+            "ja": "値段は、何で決まるか",
+            "en": "What sets the prices",
+            "zh": "价格由什么决定"
           }
         },
         {
           "slug": "balancing-stats-quantity",
           "of": "balancing-stats",
           "t": {
-            "ja": "買う量と、蓄電池向けの枠",
-            "en": "Volume bought and the battery category",
-            "zh": "购买量与面向储能的类别"
+            "ja": "募集量（買う量）の決まり方",
+            "en": "How the volume to buy is set",
+            "zh": "购买量是怎么定的"
           }
         },
         {
           "slug": "balancing-stats-bids",
           "of": "balancing-stats",
           "t": {
-            "ja": "売り手の申し込みと、値段の上限",
-            "en": "Offers and the price cap",
-            "zh": "报价与价格上限"
+            "ja": "上限価格と、申し込みの値段",
+            "en": "Price caps and offer prices",
+            "zh": "价格上限与报价"
           }
         },
         {
           "slug": "balancing-stats-daily",
           "of": "balancing-stats",
           "t": {
-            "ja": "日々の動きと、市場レポートの読み方",
-            "en": "Daily moves and how to read our reports",
-            "zh": "每日走势与报告的读法"
+            "ja": "前の日と曜日で、どう動くか",
+            "en": "Moves by previous day and weekday",
+            "zh": "随前一天和星期几的变动"
           }
         },
         {
           "slug": "balancing-stats-abroad",
           "of": "balancing-stats",
           "t": {
-            "ja": "海外の研究は、日本に当てはまるか",
-            "en": "Does overseas research fit Japan?",
-            "zh": "海外研究适用于日本吗"
+            "ja": "海外の経験則は、当てはまるか",
+            "en": "Do rules of thumb from abroad apply?",
+            "zh": "海外经验法则适用吗"
           }
         },
         {
           "slug": "balancing-stats-connections",
           "of": "balancing-stats",
           "t": {
-            "ja": "意外なつながり（原発・曇り・休日）",
-            "en": "Surprising links: nuclear, clouds, holidays",
-            "zh": "意想不到的关联（核电·阴天·假日）"
+            "ja": "原子力1基が止まった時の動き",
+            "en": "When one nuclear unit stops",
+            "zh": "一台核电机组停运时"
           }
         },
         {
@@ -1584,6 +1584,69 @@
             "ja": "管区で値段が違う理由",
             "en": "Why prices differ by area",
             "zh": "各分区价格不同的原因"
+          }
+        },
+        {
+          "slug": "balancing-stats-offline",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "蓄電池向けの枠の埋まり方",
+            "en": "Where the battery slot is full",
+            "zh": "储能名额在哪里已填满"
+          }
+        },
+        {
+          "slug": "balancing-stats-offline-price",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "蓄電池向けの枠の値段が下がった訳",
+            "en": "Why battery-slot prices fell",
+            "zh": "储能名额价格下降的原因"
+          }
+        },
+        {
+          "slug": "balancing-stats-tertiary2",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "三次調整力②の別の動き",
+            "en": "Why Tertiary Reserve 2 moves differently",
+            "zh": "三次备用②为何走势不同"
+          }
+        },
+        {
+          "slug": "balancing-stats-schedule",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "値段が動く日は、前もって分かるか",
+            "en": "Can price-move days be known ahead?",
+            "zh": "价格变动日能事先知道吗"
+          }
+        },
+        {
+          "slug": "balancing-stats-areas-east",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "北海道・東北・東京の値段の訳",
+            "en": "Prices in Hokkaido, Tohoku and Tokyo",
+            "zh": "北海道、东北和东京的价格"
+          }
+        },
+        {
+          "slug": "balancing-stats-areas-west",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "中部から九州の値段の訳",
+            "en": "Prices from Chubu to Kyushu",
+            "zh": "中部到九州的价格"
+          }
+        },
+        {
+          "slug": "balancing-stats-abroad-cases",
+          "of": "balancing-stats",
+          "t": {
+            "ja": "海外で蓄電池が増えた後の値段",
+            "en": "Prices abroad after batteries grew",
+            "zh": "海外储能增加后的价格"
           }
         }
       ]
