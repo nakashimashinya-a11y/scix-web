@@ -41,7 +41,7 @@ Because a battery does not generate net electricity, a PPA that sells a fixed vo
 
 On that axis there are four types: pure tolling (the offtaker carries all of it), floor + revenue share (downside to the offtaker, upside shared), full-service optimisation (the owner retains the risk), and hybrids (part toll, part merchant). What the contract nails down is availability guarantees (fee reductions on a shortfall), capacity guarantees including degradation, whether the fee is CPI-linked, responsibility for charging energy, dispatch rights and cycle limits, and credit support (parent guarantee, letter of credit, rating triggers).
 
-more: Read more: [What Is a Tolling Contract?](/en/column-long-term-contract)
+more: Read more: [What is a tolling agreement?](/en/column-long-term-contract)
 
 ## What full merchant means
 
@@ -104,7 +104,7 @@ The financing precedents are now all in place, all arranged by MUFG Bank: Hiroha
 
 Sources: Tokyo Gas (2024-04-24 / 2025-06-30), HDRE (2026-04-16), MIRARTH (2025-09-08), Kyodo PR Wire (Bison, 2025-07-07).
 
-more: Read more: [What Is a Tolling Contract?](/en/column-long-term-contract)
+more: Read more: [What is a tolling agreement?](/en/column-long-term-contract)
 
 ## What to watch
 
@@ -131,7 +131,7 @@ A plant that wins the LDA cannot bid in the main or additional auctions during i
 
 With long-term contracts included, the questions to ask are: which of merchant, tolling, floor or LDA; over how many years; at what price; and who is the counterparty. And whichever of the main auction and the LDA you take part in, whether you can secure a suitable site with low grid connection costs is the biggest variable in profitability.
 
-more: Read more: [The capacity market's main auction and the LDA — which can a battery storage plant bid in?](/en/column-auction) / [What does "merchant" mean?](/en/column-merchant) / [What Is a Tolling Contract?](/en/column-long-term-contract)
+more: Read more: [The capacity market's main auction and the LDA — which can a battery storage plant bid in?](/en/column-auction) / [What does "merchant" mean?](/en/column-merchant) / [What is a tolling agreement?](/en/column-long-term-contract)
 
 ## @faq
 
