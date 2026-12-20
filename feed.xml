@@ -50,6 +50,34 @@
 <guid isPermaLink="true">https://www.scix.co.jp/column-lda-rounds</guid>
 </item>
 <item>
+<title>蓄電池特措（揚水特措）とは ― 充電の託送料金は、失われた分だけ</title>
+<link>https://www.scix.co.jp/column-contracts-tariff</link>
+<description>託送料金は、電力会社の電線を使う料金です。電気を使う側は、最大の電力（kW）と使った量（kWh）に応じて払います。これを蓄電池の充電にそのままかけると、困ることがあります。</description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-contracts-tariff</guid>
+</item>
+<item>
+<title>接続検討 ― 出す書類と、返ってくる回答書</title>
+<link>https://www.scix.co.jp/column-contracts-study</link>
+<description>接続検討は、蓄電所を電線につなげるかを、電力会社が調べる手続きです。蓄電所の開発で、最初に払うお金がかかる手続きでもあります。ここでは、出す書類、返ってくる回答書、1社あたりの数の上限を見ます。</description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-contracts-study</guid>
+</item>
+<item>
+<title>承諾から運転開始まで ― 1か月・2か月の期日と、国への届け出</title>
+<link>https://www.scix.co.jp/column-contracts-startup</link>
+<description>電線につなぐ承諾が出ても、すぐには動かせません。電力会社との期日が2つあり、国への届け出もあります。どれも、出す先と期日が決まっています。</description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-contracts-startup</guid>
+</item>
+<item>
+<title>蓄電池の発電側課金 ― kWの分だけ払い、kWhの分は払わない</title>
+<link>https://www.scix.co.jp/column-contracts-charge</link>
+<description>発電側課金は、電気を電線に出す側も、電線の費用の一部を払う決まりです。2024年4月に始まりました。電力会社の約款では「系統連系受電サービス料金」と呼びます。それまで、電線の費用は小売の会社だけが払っていました。電線を使う発電の側にも一部を求め、負担を公平にする狙いです。</description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<guid isPermaLink="true">https://www.scix.co.jp/column-contracts-charge</guid>
+</item>
+<item>
 <title>蓄電所は容量市場でいくら受け取れるか ― 4時間の蓄電池は、出力の6〜9割で数える</title>
 <link>https://www.scix.co.jp/column-capacity-market-battery</link>
 <description>容量市場では、蓄電所の出力をそのまま売れるわけではありません。何時間続けて出せるかで、数えてもらえる量が決まります。2MW・8MWh（4時間分）の蓄電所で見ます。</description>
@@ -188,34 +216,6 @@
 <description>売上の中身は管区でちがい、2026年11月の稼ぎ頭の市場は9管区で5通りでした。</description>
 <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-bess-earnings-sources</guid>
-</item>
-<item>
-<title>当社の計算のしくみ ── 数式</title>
-<link>https://www.scix.co.jp/column-bess-earnings-skill</link>
-<description>前の日の締め切りまでに分かる公表データだけで決め、市場で決まった値段で数え、料金を引いて手元に残る額と年数を出す式。</description>
-<pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-bess-earnings-skill</guid>
-</item>
-<item>
-<title>蓄電池が稼ぐ3つの市場のしくみ</title>
-<link>https://www.scix.co.jp/column-bess-earnings-markets</link>
-<description>電気を売り買いする市場、待機を売る市場、何年も先の力を売る市場。</description>
-<pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-bess-earnings-markets</guid>
-</item>
-<item>
-<title>蓄電所の1日（毎日の売上と、その日の天気）</title>
-<link>https://www.scix.co.jp/column-bess-earnings-day</link>
-<description>蓄電所の売上は、日によって大きく変わります。管区を選ぶと、その月の毎日の売上が、その日の天気と並んで出ます。</description>
-<pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-bess-earnings-day</guid>
-</item>
-<item>
-<title>どこに建てるか</title>
-<link>https://www.scix.co.jp/column-bess-earnings-build</link>
-<description>国の機関の見通しで、これから10年に増える太陽光・風力と電気を使う量を、今の蓄電池と並べて管区ごとに見ました。</description>
-<pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-<guid isPermaLink="true">https://www.scix.co.jp/column-bess-earnings-build</guid>
 </item>
 </channel>
 </rss>

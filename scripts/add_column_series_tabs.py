@@ -237,6 +237,15 @@ SERIES = [
         ("auction", "switch", "ちがい", "Compare", "区别"),
         ("merchant", "tag", "マーチャント", "Merchant", "市场化"),
     ]),
+    ("COLUMN 19", [
+        ("contracts", "home", "全体", "Overview", "总览"),
+        ("development", "map", "開発", "Build", "开发"),
+        ("contracts-study", "doc", "接続検討", "Study", "接入研究"),
+        ("contract-flow", "calendar", "申込み", "Apply", "申请"),
+        ("contracts-startup", "gov", "承諾の後", "After", "承诺之后"),
+        ("contracts-tariff", "battery", "特措", "Tariff", "特措"),
+        ("contracts-charge", "calc", "発電側課金", "Gen. fee", "发电侧计费"),
+    ]),
 ]
 
 LANGS = {
@@ -327,6 +336,7 @@ NUM_AS = {
     "COLUMN 32": ["COLUMN 32", "COLUMN 26", "COLUMN 42", "32-2", "COLUMN 43", "32-3", "32-4"],
     "COLUMN 28": ["COLUMN 28", "28-2", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
     "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "22-2", "COLUMN 20", "COLUMN 20-2", "22-3", "COLUMN 31"],
+    "COLUMN 19": ["COLUMN 19", "COLUMN 13", "19-4", "COLUMN 21", "19-5", "19-2", "19-3"],
 }
 
 

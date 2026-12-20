@@ -133,39 +133,6 @@
   ],
   "text": "2026年10月6日に意見公募にかけられた「電力品質確保に係る系統連系技術要件ガイドライン」の改定案（意見公募は11月6日に締切）の、その後です。2026年11月27日に、関西電力送配電と中部電力パワーグリッドが、託送供給等約款の変更認可を経済産業大臣に申請しました。関西電力送配電の発表では、IP通信の機能を持つ対象機器に、JC-STAR★1以上の認証を取った機器の使用を求めることを、約款の供給条件に入れています。実施は2027年4月1日からの予定で、国の審査はこれからです。ほかの送配電会社の申請と、改定後のガイドラインの本文は、当社が12月17日に調べた範囲ではまだ見つけていません。"
  },
- "column-contract-flow.html": {
-  "label": "2026年11月時点の追記",
-  "sources": [
-   {
-    "date": "2026-07-24（2026-10-07 追記は制度のFAQの更新）",
-    "name": "東京電力パワーグリッド「【高圧・特別高圧】系統用蓄電池における一事業者あたりの接続検討数の上限設定による対応について」（2026年7月24日・2026年10月7日追記）",
-    "url": "https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/20260724_01.html"
-   }
-  ],
-  "text": "本文の E-1 の行で「2026/8/1から導入予定」とした項目があります。系統用蓄電池（高圧・特別高圧）の、1事業者あたりの接続検討数の上限です。この上限は、2026年8月1日から運用が始まっています。数えるのは接続検討の申込みから回答までの件数で、東京電力パワーグリッドの上限は11件です。2026年7月31日までに受付済み（申込書類に必要事項が記載され、検討料が入金されているもの）の申込みは、上限を超えていても従来どおり回答されます。それ以降に上限を超えた分は、対象の件数が上限未満になってから、あらためて申し込むことができます。"
- },
- "column-contracts.html": {
-  "label": "2026年11月時点の追記",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "電力需給調整力取引所（EPRX）「需給調整市場のΔkW上限価格について」",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   }
-  ],
-  "text": "6-2と9-1で、制度検討作業部会で示された案として書いた需給調整市場の上限価格の引下げは、その後に実施されています。複合商品・一次調整力・二次調整力①の上限価格は、実需給日が2026年3月14日〜8月31日の分で15.00円/ΔkW・30分です。2026年9月1日からは、当面の間10.00円/ΔkW・30分です。二次調整力②・三次調整力①は7.21円のまま、三次調整力②に上限はありません。EPRXは、今後の審議会等の結果で変わる場合があるとしています。"
- },
- "column-development.html": {
-  "label": "2026年11月時点の追記",
-  "sources": [
-   {
-    "date": "2026-09-28（ファイル名）",
-    "name": "電力広域的運営推進機関（OCCTO）「発電設備等に関する系統アクセスの流れ」（改定履歴 2026年7月・2026年9月）資料内のページ番号15「事業用地の使用権原を証する書類の提出」・16〜19「系統用蓄電池の一事業者あたりの接続検討数の上限設定」",
-    "url": "https://www.occto.or.jp/assets/access_nagare_20260928.pdf"
-   }
-  ],
-  "text": "本文は2026年4月時点の情報です。その後、接続検討と契約申込みの段で2つの運用が始まりました。1つは、系統用蓄電池の1事業者あたりの接続検討数の上限です。2026年8月1日から、各一般送配電事業者が定める上限を超えた申込みは受領されません。上限を下回ってから、申し込み直します。2026年7月31日までに受付済みの分は、従来どおり回答されます。もう1つは、事業用地の使用権原を証する書類です。2026年10月1日以降に契約申込みの受付を行う案件（FIT・FIP電源となる予定の設備を除く）は、原則として連系承諾後2か月以内に書類を出します。期限内に出さなければ、確定した連系予約が取り消されます。"
- },
  "column-equipment.html": {
   "label": "2026年11月時点の追記",
   "sources": [
@@ -496,39 +463,6 @@
   ],
   "text": "This follows the draft revision of the \"Grid Interconnection Technical Requirements Guideline for Ensuring Power Quality\" that went to public comment on October 6, 2026 (comments closed November 6). On November 27, 2026, Kansai Transmission and Distribution and Chubu Electric Power Grid applied to the Minister of Economy, Trade and Industry for approval of changes to their wheeling service terms. Kansai's announcement says it has written into the supply conditions a requirement to use devices certified at JC-STAR ★1 or above for covered equipment with IP communication functions. The changes are planned to take effect on April 1, 2027, and the government review is still ahead. As far as we could find on December 17, applications by the other grid operators and the final text of the revised guideline had not yet been published."
  },
- "en/column-contract-flow.html": {
-  "label": "Update as of November 2026",
-  "sources": [
-   {
-    "date": "2026-07-24",
-    "name": "TEPCO Power Grid notice on the per-operator cap on grid connection studies for grid-scale batteries (July 24, 2026; updated October 7, 2026; Japanese)",
-    "url": "https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/20260724_01.html"
-   }
-  ],
-  "text": "The per-operator cap on grid connection studies for grid-scale batteries (high-voltage and extra-high-voltage), described in the E-1 row as scheduled from August 1, 2026, has been in operation since that date. It counts studies from application to response; TEPCO Power Grid's cap is 11. Applications accepted by July 31, 2026 (forms complete and study fee paid) are still answered even above the cap; later applications over the cap can be filed again once the count falls below it."
- },
- "en/column-contracts.html": {
-  "label": "Update as of November 2026",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "EPRX, \"On the ΔkW price ceilings in the balancing market\" (July 30, 2026; Japanese PDF)",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   }
-  ],
-  "text": "The balancing-market price-ceiling cut that 6-2 and 9-1 describe as a proposal presented to the working group has since been implemented. For the composite product, primary control reserve and secondary control reserve I, the ceiling was ¥15.00/ΔkW per 30 minutes for delivery from March 14 to August 31, 2026, and has been ¥10.00/ΔkW per 30 minutes since September 1, 2026, for the time being. Secondary control reserve II and tertiary control reserve I stay at ¥7.21; tertiary control reserve II has no ceiling. EPRX notes the values may change with future council deliberations."
- },
- "en/column-development.html": {
-  "label": "Update as of November 2026",
-  "sources": [
-   {
-    "date": "2026-09-28（ファイル名）",
-    "name": "電力広域的運営推進機関（OCCTO）「発電設備等に関する系統アクセスの流れ」（改定履歴 2026年7月・2026年9月）p.15「事業用地の使用権原を証する書類の提出」・p.16〜19「系統用蓄電池の一事業者あたりの接続検討数の上限設定」",
-    "url": "https://www.occto.or.jp/assets/access_nagare_20260928.pdf"
-   }
-  ],
-  "text": "This column reflects information as of April 2026. Since then, two rules have come into operation at the connection study and contract application stages. First, a cap on the number of connection studies per company for grid-scale batteries: from August 1, 2026, applications above the cap set by each general transmission and distribution company are not received, and must be filed again once the count falls below the cap (those already accepted by July 31, 2026 are answered as before). Second, documents proving the right to use the project land: for projects whose contract application is accepted on or after October 1, 2026 (excluding equipment planned as FIT or FIP sources), the documents must in principle be submitted within 2 months of grid connection approval, and if they are not, the confirmed connection reservation is cancelled."
- },
  "en/column-equipment.html": {
   "label": "Update as of November 2026",
   "sources": [
@@ -858,39 +792,6 @@
    }
   ],
   "text": "以下是 2026 年 10 月 6 日公开征求意见的《电力品质确保相关并网技术要件指南》（日文原名「電力品質確保に係る系統連系技術要件ガイドライン」）修订案（意见征集于 11 月 6 日截止）的后续。2026 年 11 月 27 日，关西电力送配电与中部电力电网向经济产业大臣申请认可变更输配电服务条款（託送供給等約款）。据关西电力送配电的发布，其已将「对象设备中具有 IP 通信功能的设备，须使用取得 JC-STAR★1 以上认证的产品」写入条款的供应条件。预定自 2027 年 4 月 1 日起实施，国家审查尚待进行。截至本公司 12 月 17 日查找的范围，尚未见到其他输配电公司的申请及修订后指南的正文。"
- },
- "zh-column-contract-flow.html": {
-  "label": "2026年11月时点的补记",
-  "sources": [
-   {
-    "date": "2026-07-24",
-    "name": "东京电力Power Grid《【高压·特别高压】系统用蓄电池每家企业接入系统研究件数上限的应对》（2026年7月24日，10月7日追记，日文）",
-    "url": "https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/20260724_01.html"
-   }
-  ],
-  "text": "正文E-1一行中\"预定自2026年8月1日实施\"的电网级储能（高压・特别高压）每家企业接入系统研究件数上限，已于2026年8月1日起运行。计数范围为从接入系统研究申请到答复；东京电力Power Grid的上限为11件。2026年7月31日前已受理（申请书类填写完整且研讨费已缴）的申请，即便超过上限仍照常答复；超出上限的部分，待件数降到上限以下后可重新申请。"
- },
- "zh-column-contracts.html": {
-  "label": "2026年11月时点的补记",
-  "sources": [
-   {
-    "date": "2026-07-30",
-    "name": "EPRX《关于辅助服务市场ΔkW上限价》（2026年7月30日；日文PDF）",
-    "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
-   }
-  ],
-  "text": "6-2与9-1中作为工作组提出的方案写到的辅助服务市场上限价下调，此后已经实施。复合商品、一次调频、二次调频①的上限价，实际供需日为2026年3月14日〜8月31日的部分是15.00日元/ΔkW·30分，自2026年9月1日起暂定为10.00日元/ΔkW·30分。二次调频②、三次备用①维持7.21日元，三次备用②无上限。EPRX注明，今后可能依审议会等的结果变更。"
- },
- "zh-column-development.html": {
-  "label": "2026年11月补记",
-  "sources": [
-   {
-    "date": "2026-09-28（ファイル名）",
-    "name": "電力広域的運営推進機関（OCCTO）「発電設備等に関する系統アクセスの流れ」（改定履歴 2026年7月・2026年9月）p.15「事業用地の使用権原を証する書類の提出」・p.16〜19「系統用蓄電池の一事業者あたりの接続検討数の上限設定」",
-    "url": "https://www.occto.or.jp/assets/access_nagare_20260928.pdf"
-   }
-  ],
-  "text": "本专栏所载内容基于截至2026年4月的信息。此后，在接入系统研究与合同申请阶段有两项运用开始实施。其一是电网侧储能每家企业的接入系统研究件数上限：自2026年8月1日起，超过各一般输配电企业所定上限的申请不予受理，须待件数低于上限后重新申请（2026年7月31日前已受理的部分照常答复）。其二是证明项目用地使用权源的文件：2026年10月1日以后受理合同申请的项目（拟作为FIT、FIP电源的设备除外），原则上须在并网承诺后2个月以内提交，逾期未提交则已确定的并网预约将被取消。"
  },
  "zh-column-equipment.html": {
   "label": "2026年11月补充",

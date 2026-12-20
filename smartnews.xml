@@ -280,6 +280,238 @@
 <media:status>active</media:status>
 </item>
 <item>
+<title>蓄電池特措（揚水特措）とは ― 充電の託送料金は、失われた分だけ</title>
+<link>https://www.scix.co.jp/column-contracts-tariff</link>
+<guid>https://www.scix.co.jp/column-contracts-tariff</guid>
+<description><![CDATA[託送料金は、電力会社の電線を使う料金です。電気を使う側は、最大の電力（kW）と使った量（kWh）に応じて払います。これを蓄電池の充電にそのままかけると、困ることがあります。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電池特措（揚水特措）とは ― 充電の託送料金は、失われた分だけ" />
+<p>託送料金は、電力会社の電線を使う料金です。電気を使う側は、最大の電力（kW）と使った量（kWh）に応じて払います。これを蓄電池の充電にそのままかけると、困ることがあります。</p>
+<h2>1. 同じ電気に、2回かけないための決まり</h2>
+<p>充電した電気は、後で放電され、どこかの家や工場で使われます。そこでも託送料金がかかります。充電の時にも全部にかけると、同じ電気に2回かかります。</p>
+<p>そこで、電力会社の約款（託送供給等約款）に特別な扱いがあります。揚水発電と蓄電池が対象で、「蓄電池特措」や「揚水特措」と呼ばれます。充電した電気のうち、失われた分にだけ託送料金をかけます。</p>
+<p>使える前提は、電線から充電し、電線へ放電することです。kWにもkWhにも、同じ割合が掛かります。</p>
+<h2>2. 失われる割合は、機械の効率から決めます</h2>
+<p>失われる割合を「損失率」と呼びます。電池に出し入れする時、電気の一部が熱になって失われるからです。</p>
+<p>東京電力パワーグリッドの低圧の手引きは、変換器（PCS）と電池の効率を掛けて求めます。変換器は充電と放電で2回通るので、2回掛けます。高圧と特別高圧では、損失率は電力会社と話し合って決めます。</p>
+<p>手引きの式で、変換器97%・電池98%なら、損失率は約7.8%です。2MW の蓄電所が1,990kW で充電すると、料金がかかるのは約155kW 分になります。</p>
+<p>1,990kW にしたのは、高圧の線があるからです。高圧の契約は、原則として50kW以上、2,000kW未満です。2,000kW以上は、特別高圧の料金になります。</p>
+<p>系統用蓄電池は、同じ場所に電池のほかの発電や需要の設備が無い物を言います。そのため、電池以外に使う分は数えません。太陽光などと並べて置く時は、ほかの設備の分を話し合いで分けます。</p>
+<h2>3. 1年で、いくら違うか</h2>
+<figure><figcaption><span>図2</span>　東京・高圧・2MWの、充電の側の1年の基本料金</figcaption>
+
+<p>特措が無いと約1,821万円、あると約142万円です。損失率7.8%の例です。</p></figure>
+<p>東京電力パワーグリッドの高圧の基本料金は、2026年11月から1kWあたり月762円44銭です。1,990kW の例で、特措が無いと1年に約1,821万円、あると約142万円です。使った量の料金も、同じ割合で小さくなります。</p>
+<h2>4. 9つの地域で、いくら違うか</h2>
+<figure><figcaption><span>図3</span>　特措を使った時の、充電の側の1年の基本料金（高圧・2MW）</figcaption>
+
+<p>北海道が約207万円で最も高く、中部が約113万円で最も低いです。損失率7.8%の例です。</p></figure>
+<p>高圧の基本料金は、電力会社ごとに違います。2026年11月からの1kWあたり月の額は、北海道電力ネットワークが1,108円80銭です。中部電力パワーグリッドは605円56銭です。</p>
+<p>北陸電力送配電は、11月に単価を改めていません。ほかの8社は、11月1日に単価を上げました。</p>
+<p>特措が無い時の1年は、北海道で約2,648万円、中部で約1,446万円です。特措を使うと、どの地域でも、その1割に満たない額になります。</p>
+<p>放電の側には、別に発電側課金がかかります。そのkWは、出す最大のkWから、充電の側の契約のkWを引いて数えます（<a href="https://www.scix.co.jp/column-contracts-charge">COLUMN 19-3</a>）。特措の後の小さなkWをどう使うかは、電力会社に確かめます。</p>
+<h2>5. 申し出は、契約を結ぶ前までに</h2>
+<p>特措は、申し出て使う決まりです。東京電力パワーグリッドの発調契約の申込書には、「揚水・蓄電池特措の適用有無」の欄があります。契約を結ぶ前までに、書くことが要ります。</p>
+<p>東京電力パワーグリッドでは、2026年11月9日以降の案内から、「特措希望確認書」で損失率に同意して出します。これまで地点ごとに結んでいた覚書は、要らなくなりました。</p>
+<p>関西電力送配電では、「蓄電池設備の特別措置に関する確認書」で希望の有無を選びます。託送料金は電気代の中に入っています。特措が電気代に映るかは、小売の会社の料金の作りで決まります。</p>
+<p>関西電力（小売）は2026年8月、低圧の系統用蓄電池について、特措を前提にした申し込みを受けていないと案内しました。</p>
+<p>東京電力パワーグリッドの低圧の手引きには、ほかに3つの決まりがあります。高圧で同じかは、電力会社に確かめます。</p>
+<p>1つ目は、時間です。希望の確認書を出してから、手続きが済むまで、おおむね1か月です。</p>
+<p>2つ目は、特措を使わない時の縛りです。電気を受け始めてから3年は、特措を使う形に変えられません。特措を使うかで、工事費負担金も変わります。</p>
+<p>3つ目は、小売の会社を替えた時です。託送の契約が替わると、特措は続かずに切れます。新しい会社のもとで使うなら、申し込み直します。</p>
+<h2>6. 特措は、再エネ賦課金には効きません</h2>
+<p>特措が小さくするのは、託送料金だけです。充電の電気代には、再エネ賦課金も入ります。賦課金は、小売の会社が売った電気の量に掛かります。</p>
+<p>2026年度の単価は、1kWhあたり4.18円です。1日に8MWhを充電すると、1年に約1,221万円です。法律の減免の決まりは、電気を多く使う事業所の認定で、蓄電池の充電を名指しした条はありません。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>電力会社に、特措の申し出の欄と時期と、損失率の決め方を聞きます。</li><li>変換器と電池の会社に効率の資料をもらい、損失率を出します。</li><li>充電の電気を売る小売の会社に、特措を電気代に映す料金があるかと、賦課金の扱いを聞きます。</li></ul>
+<p>放電の側の料金は、どう決まるのでしょうか。<a href="https://www.scix.co.jp/column-contracts-charge">COLUMN 19-3</a> で数えます。</p>
+
+<p><b>COLUMN 19</b>この連載は7本です。いま読んだのは6本目です。</p><a href="https://www.scix.co.jp/column-contracts-charge"><span><span>次に読む　19-3 発電側課金</span><span>蓄電池の発電側課金</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-contracts"><span><span>COLUMN 19 全体</span><span>系統用蓄電所が結ぶ5つの契約</span></span></a></li><li><a href="https://www.scix.co.jp/column-development"><span><span>COLUMN 13 開発</span><span>蓄電所の開発は、何をどの順でするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-study"><span><span>19-4 接続検討</span><span>接続検討</span></span></a></li><li><a href="https://www.scix.co.jp/column-contract-flow"><span><span>COLUMN 21 申込み</span><span>契約申込みから運転開始まで</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-startup"><span><span>19-5 承諾の後</span><span>承諾から運転開始まで</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-tariff"><span><span>19-2 特措<span>いまの頁</span></span><span>蓄電池特措（揚水特措）とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-charge"><span><span>19-3 発電側課金</span><span>蓄電池の発電側課金</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>損失率の式と例は、東京電力パワーグリッドの「【低圧】蓄電池特措に関するＱＡ」（2026年11月）。損失率＝1−（PCSの効率（充電時）×電池の効率×PCSの効率（放電時））。97%×98%×97%で7.79%、小数点第1位までにして7.8%。</li><li>高圧・特別高圧の申込みの資料（2026年9月）は、課金の対象の電力と電力量（kW・kWh）＝蓄電池の計量値×ロス率（協議値）＋その他の負荷、と書く。系統用蓄電池には、その他の負荷は無い。高圧の例に7.8%を使ったのは、低圧の手引きの式を当てた例。</li><li>約155kW は、1,990kW×7.8%＝155.22kW。1,990kW は例の数（高圧は2,000kW 未満）。</li><li>基本料金は、東京電力パワーグリッドの高圧標準接続送電サービスの基本料金（税込・2026年11月1日から）762円44銭/kW・月。特措なしは充電の側の契約を1,990kWとした例で、1,990kW×762.44円×12か月＝約1,821万円。特措ありは 155.22kW×762.44円×12か月＝約142万円。割引と力率による増減は入れていない。</li><li>使った量の料金は、同じサービスの電力量料金 1円84銭/kWh（税込）。1日に8MWhを1回充電する例で、特措なし 8,000kWh×365日×1.84円＝約537万円、あり（×7.8%）約42万円。</li><li>高圧の契約電力の範囲（原則50kW以上・2,000kW未満）は、関西電力送配電と北陸電力送配電の託送供給等約款の高圧標準接続送電サービスの適用範囲。</li><li>9つの地域の高圧の基本料金（税込・2026年11月1日から・円/kW・月）: 北海道 1,108.80・東北 874.50・東京 762.44・中部 605.56・北陸 748.00（改定なし）・関西 779.90・中国 729.85・四国 849.20・九州 740.52。各社の2026年9月11日の届出の単価表（中国は8月24日届出）、北陸は2026年10月1日実施の約款。北陸が改定していないことは、資源エネルギー庁の報告（2026年9月18日）の表に北陸が無いことでも確かめた。沖縄電力は調べていない。</li><li>図3の額は、155.22kW×各社の単価×12か月（北海道 約207万円・東北 約163万円・東京 約142万円・中部 約113万円・北陸 約139万円・関西 約145万円・中国 約136万円・四国 約158万円・九州 約138万円）。特措なしは1,990kW×単価×12か月（北海道 約2,648万円・中部 約1,446万円）。損失率は電力会社ごとに協議で決まるので、7.8%は例。</li><li>確認書から約1か月・特措を使わないと接続供給開始後3年は変更できない・特措の有無で工事費負担金が異なる・スイッチングで特措は解約になる、は東京電力パワーグリッドの「【低圧】蓄電池特措に関するＱＡ」の Q12・Q13・Q8。</li><li>賦課金の決まりは、再生可能エネルギー電気の利用の促進に関する特別措置法の第32条・第36条（小売電気事業者等が供給した電気の量に単価を掛ける）と第37条（減免の認定）。2026年12月12日に e-Gov で読んだ条文。4.18円/kWh は2026年5月検針分から2027年4月検針分まで（経済産業省・2026年3月19日）。約1,221万円は 8,000kWh×365日×4.18円。小売の会社によっては、別の形で請求することがある。</li><li>発電側課金のkWの数え方は <a href="https://www.scix.co.jp/column-contracts-charge">COLUMN 19-3</a>。特措の後の充電の側のkWを引き算に使うかは、電力会社ごとに確かめる。</li><li>託送料金は、充電の電気を売る小売の会社が電力会社に払う形で、蓄電所の電気代に入る。</li></ul>
+<h2>出典</h2>
+<ul><li>【低圧】蓄電池特措に関するＱＡ（東京電力パワーグリッド・2026年11月）<a href="https://www.tepco.co.jp/pg/consignment/workshop/procedure/low-pressure/pdf/ps_qa.pdf">https://www.tepco.co.jp/pg/consignment/workshop/procedure/low-pressure/pdf/ps_qa.pdf</a></li><li>揚水発電設備および蓄電池の特別措置における覚書締結の見直しについて（東京電力パワーグリッド・2026年11月2日）<a href="https://www.tepco.co.jp/pg/consignment/workshop/procedure/low-pressure/pdf/yousuisetsubi_minaoshi.pdf">https://www.tepco.co.jp/pg/consignment/workshop/procedure/low-pressure/pdf/yousuisetsubi_minaoshi.pdf</a></li><li>特別高圧・高圧 発電量調整供給契約申込に関する手続きについて（東京電力パワーグリッド・2026年9月）<a href="https://www.tepco.co.jp/pg/consignment/retailservice/pdf/20260817H_hatsudenmoushikomi.pdf">https://www.tepco.co.jp/pg/consignment/retailservice/pdf/20260817H_hatsudenmoushikomi.pdf</a></li><li>託送料金単価表（東京電力パワーグリッド・2026年9月11日届出、11月1日実施）<a href="https://www.tepco.co.jp/pg/company/press-information/press/2026/pdf/26x4102.pdf">https://www.tepco.co.jp/pg/company/press-information/press/2026/pdf/26x4102.pdf</a></li><li>低圧分野の系統用蓄電池に係る電気契約のお取扱いについて（関西電力・2026年8月）<a href="https://biz.kepco.jp/pdf/construction/information/2026/202608_battery_special_measures.pdf">https://biz.kepco.jp/pdf/construction/information/2026/202608_battery_special_measures.pdf</a></li><li>託送料金単価表（北海道電力ネットワーク・2026年9月11日）<a href="https://www.hepco.co.jp/network/info/2026/__icsFiles/afieldfile/2026/09/11/260911b.pdf">https://www.hepco.co.jp/network/info/2026/__icsFiles/afieldfile/2026/09/11/260911b.pdf</a></li><li>託送供給等約款の変更届出について（東北電力ネットワーク・2026年9月11日）<a href="https://nw.tohoku-epco.co.jp/news/pdf/__icsFiles/afieldfile/2026/09/11/260911001.pdf">https://nw.tohoku-epco.co.jp/news/pdf/__icsFiles/afieldfile/2026/09/11/260911001.pdf</a></li><li>託送料金単価表（2026年11月1日実施）（中部電力パワーグリッド）<a href="https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/ryokin/fre_pricelist_tanka_20261101_01.pdf">https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/ryokin/fre_pricelist_tanka_20261101_01.pdf</a></li><li>託送供給等約款（北陸電力送配電・2026年10月1日実施）<a href="https://www.rikuden.co.jp/nw_soden_yakkan/attach/takusouyakkan20261001.pdf">https://www.rikuden.co.jp/nw_soden_yakkan/attach/takusouyakkan20261001.pdf</a></li><li>託送供給等約款の変更届出について（関西電力送配電・2026年9月11日）<a href="https://www.kansai-td.co.jp/corporate/press-release/2026/pdf/0911_1j_01.pdf">https://www.kansai-td.co.jp/corporate/press-release/2026/pdf/0911_1j_01.pdf</a></li><li>料金単価表（中国電力ネットワーク・2026年8月24日届出）<a href="https://www.energia.co.jp/nw/press/assets/2026/np20260824-1b.pdf">https://www.energia.co.jp/nw/press/assets/2026/np20260824-1b.pdf</a></li><li>託送供給等約款の変更届出について（四国電力送配電・2026年9月11日）<a href="https://www.yonden.co.jp/nw/press/2026/__icsFiles/afieldfile/2026/09/11/npr003.pdf">https://www.yonden.co.jp/nw/press/2026/__icsFiles/afieldfile/2026/09/11/npr003.pdf</a></li><li>変更届出を行った託送料金等の単価（九州電力送配電・2026年9月11日）<a href="https://www.kyuden.co.jp/var/rev0/0913/3819/td_Di9n9kNP.pdf">https://www.kyuden.co.jp/var/rev0/0913/3819/td_Di9n9kNP.pdf</a></li><li>託送供給等約款の変更届出について（報告）（資源エネルギー庁 電力事業環境整備WG 資料3・2026年9月18日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/electric_power_wg/pdf/004_03_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/electric_power_wg/pdf/004_03_00.pdf</a></li><li>再生可能エネルギー電気の利用の促進に関する特別措置法（e-Gov）<a href="https://laws.e-gov.go.jp/law/423AC0000000108">https://laws.e-gov.go.jp/law/423AC0000000108</a></li><li>2026年度の再エネ賦課金単価（経済産業省 報道発表・2026年3月19日）<a href="https://www.meti.go.jp/press/2025/03/20260319004/20260319004.html">https://www.meti.go.jp/press/2025/03/20260319004/20260319004.html</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-contracts-tariff">https://www.scix.co.jp/column-contracts-tariff</a></p>]]></content:encoded>
+<category>契約と開発の手順,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>接続検討 ― 出す書類と、返ってくる回答書</title>
+<link>https://www.scix.co.jp/column-contracts-study</link>
+<guid>https://www.scix.co.jp/column-contracts-study</guid>
+<description><![CDATA[接続検討は、蓄電所を電線につなげるかを、電力会社が調べる手続きです。蓄電所の開発で、最初に払うお金がかかる手続きでもあります。ここでは、出す書類、返ってくる回答書、1社あたりの数の上限を見ます。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="接続検討 ― 出す書類と、返ってくる回答書" />
+<p>接続検討は、蓄電所を電線につなげるかを、電力会社が調べる手続きです。蓄電所の開発で、最初に払うお金がかかる手続きでもあります。ここでは、出す書類、返ってくる回答書、1社あたりの数の上限を見ます。</p>
+<h2>1. だれが、どこへ、いくらで申し込むか</h2>
+<p>申し込むのは、蓄電所をつなぎたい会社です。資料では「系統連系希望者」と呼びます。出す先は、蓄電所がある地域の電力会社です。</p>
+<p>料金は、つなぐ点1つ、検討1回ごとにかかります。東京電力パワーグリッドでは22万円（税込）です。</p>
+<p>受け付けの日は、申し込んだ日ではありません。書類に足りない所が無いことと、料金の入金を、両方確かめた日です。これまでの実績では、書類を直すやり取りに2か月ほどかかっています。</p>
+<p>回答は、受け付けから原則3か月以内です。高圧で、変換器を使う500kW未満の設備なら、原則2か月以内です。</p>
+<h2>2. 出す書類は、設備の図と運転の形</h2>
+<p>東京電力パワーグリッドの高圧の例では、申込書は様式1から5まであります。蓄電池で出すのは、次のような物です。</p>
+<ul><li>申込書と、設備の概要（様式1・2）</li><li>電池と変換器の中身、守りの装置（リレー）の中身（様式3）</li><li>受電の設備（様式4）</li><li>運転の形と、受電の電力の形（様式5の3）</li><li>電気のつながりの図（単線結線図）、設備の配置図、敷地の図、周りの地図（様式5の4〜5の7）</li></ul>
+<p>蓄電池では、充電の電力も書きます。電線から受け取る側も調べるためです。申込書の中身が後で変わると、検討のやり直しになることがあります。</p>
+<p>2026年1月5日からは、土地の確かめの結果も出します。登記簿などで確かめた結果を書いた書類です。</p>
+<p>高圧では、2026年4月から書く欄が2つ増えました。上の電線（上位系統）の増強を受け入れるかと、払える工事費負担金の上限です。調べる途中で上限を超えると分かると、その時点で「否」の回答書が返ります。「否」の回答書では、契約申込みに進めません（COLUMN 09）。</p>
+<h2>3. 回答書に書かれる9項目</h2>
+<figure><figcaption><span>図2</span>　回答書の9項目は、4つに分けて読む</figcaption>
+
+<p>つなげるか・お金・時間・条件の4つです。お金と時間が、続けるかやめるかを決めます。</p></figure>
+<p>回答書の9項目を、4つに分けると読みやすくなります。</p>
+<p>つなげるか。希望した最大の電力でつなげるかと、そのための電線の工事の中身です。つなげない時は、その訳と代わりの案が書かれます。</p>
+<p>お金。概算の工事費と、工事費負担金の概算です。どちらも内訳と、計算の元が付きます。</p>
+<p>時間。工事にかかる期間（所要工期）です。</p>
+<p>条件。こちらに要る対策、検討の前提にした電線のデータ、運用の上の制約です。もう1つ、ほかの申し込みとまとめて検討する手続き（一括検討）の対象になるかも書かれます。</p>
+<p>回答書の額と工期は、約束ではありません。契約申込みの後の現地の調べで、変わることがあります。</p>
+<p>回答書には、有効期限があります。回答の日から1年を過ぎると、契約申込みを受け付けてもらえません。</p>
+<p>東京電力パワーグリッドは独自に、もっと早く知らせています。特別高圧では、申し込みの時点で負担金と工期の概算を知らせます。高圧でも、大きな工事が見込まれる時は工期の概算を知らせます。</p>
+<h2>4. 1社が持てる検討の数は、東京で11件まで</h2>
+<p>系統用蓄電池は、2026年8月1日から、1社あたりの接続検討の数に上限があります。東京電力パワーグリッドの上限は11件です。上限の数は、電力会社ごとに決めます。</p>
+<p>数えるのは、申し込んでから回答を受けるまでの途中にある件数です。回答を受けた案件は、数から外れます。</p>
+<p>上限に達している時は、新しい申し込みは受け取られません。電力会社からメールで知らせが届き、申込書は原則として捨てられます。数が減ってから、申し込み直します。</p>
+<p>入れ替えはできます。途中の1件を取り下げれば、新しい1件を出せます。受け付けの後に取り下げた料金は、原則として戻りません。取り下げた案件を出し直すと、検討は最初からです。</p>
+<p>残りが1件の時に2件を同時に出すと、受け取るのは1件だけです。どちらにするかは、電力会社が申し込んだ会社に確かめます。</p>
+<p>太陽光などと並べて置く蓄電池も、蓄電池が主な設備なら数に入ります。判定は、電力会社がします。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>電力会社に、自分の会社が今いくつの接続検討を持っているかと、その電力会社の上限の数を聞きます。</li><li>設計を頼む会社に、単線結線図と運転の形を、申し込む前にそろえてもらいます。</li><li>回答書を受け取ったら、日付から1年の期限と、工事費負担金の概算を、資金の計画に書き込みます。</li></ul>
+<p>回答書を受け取った後は、契約申込みです。充電と放電の2本を、そろえて出します。<a href="https://www.scix.co.jp/column-contract-flow">COLUMN 21</a> で見ます。</p>
+
+<p><b>COLUMN 19</b>この連載は7本です。いま読んだのは3本目です。</p><a href="https://www.scix.co.jp/column-contract-flow"><span><span>次に読む　COLUMN 21 申込み</span><span>契約申込みから運転開始まで</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-contracts"><span><span>COLUMN 19 全体</span><span>系統用蓄電所が結ぶ5つの契約</span></span></a></li><li><a href="https://www.scix.co.jp/column-development"><span><span>COLUMN 13 開発</span><span>蓄電所の開発は、何をどの順でするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-study"><span><span>19-4 接続検討<span>いまの頁</span></span><span>接続検討</span></span></a></li><li><a href="https://www.scix.co.jp/column-contract-flow"><span><span>COLUMN 21 申込み</span><span>契約申込みから運転開始まで</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-startup"><span><span>19-5 承諾の後</span><span>承諾から運転開始まで</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-tariff"><span><span>19-2 特措</span><span>蓄電池特措（揚水特措）とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-charge"><span><span>19-3 発電側課金</span><span>蓄電池の発電側課金</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>申し込む人（系統連系希望者）・1受電地点1検討の料金・受付の条件（申込書類に不備がないことと検討料の入金。送配電等業務指針第81条第1項）・書類の確認と直しの2か月程度（広域機関が受けた案件の過去5年の実績）・回答の原則3か月（高圧で逆変換装置を使う500kW未満は2か月）・充電の電力を申込書に書くこと・申込書の中身が変わると再度の検討の可能性・回答書の9項目・回答は確約でないこと・有効期限1年・上限の扱い（受領しない・メールで通知・申込書は原則破棄・入れ替え・検討料・同時2件）・並べて置く蓄電池の扱いは、広域機関「発電設備等に関する系統アクセスの流れ」（2026年9月版）。</li><li>料金22万円（税込）・様式1〜5の書類の一覧・高圧の2つの欄（上位系統増強の受容性の有無・工事費負担金の上限額。2026年4月1日から）と「否」の回答書・上限11件・独自の概算の知らせは、東京電力パワーグリッドの2026年9月の説明会資料。様式の一覧は「太陽光・蓄電池」の列で「〇」の物を、言葉を平たくして並べた。2つの欄と「否」の回答書は、国の審議会の整理を受けて高圧（6kV）で始まった。</li><li>上限は、2026年7月31日までに受け付けた分は、上限を超えていても従来どおり回答される。東京電力パワーグリッド以外の上限の数は、この頁では確かめていない。</li><li>土地の確かめの書類は「登記簿等の確認結果などが記載された書類」（第6回 次世代電力系統WG 資料3・2025年12月24日）。</li></ul>
+<h2>出典</h2>
+<ul><li>発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月）<a href="https://www.occto.or.jp/assets/access_nagare_20260928.pdf">https://www.occto.or.jp/assets/access_nagare_20260928.pdf</a></li><li>特別高圧・高圧 発電量調整供給契約申込に関する手続きについて（東京電力パワーグリッド・2026年9月）<a href="https://www.tepco.co.jp/pg/consignment/retailservice/pdf/20260817H_hatsudenmoushikomi.pdf">https://www.tepco.co.jp/pg/consignment/retailservice/pdf/20260817H_hatsudenmoushikomi.pdf</a></li><li>【高圧・特別高圧】系統用蓄電池における一事業者あたりの接続検討数の上限設定による対応について（東京電力パワーグリッド・2026年7月24日、10月7日追記）<a href="https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/20260724_01.html">https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/20260724_01.html</a></li><li>第6回 次世代電力系統WG 資料3（資源エネルギー庁・2025年12月24日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/006_03_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/006_03_00.pdf</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-contracts-study">https://www.scix.co.jp/column-contracts-study</a></p>]]></content:encoded>
+<category>契約と開発の手順,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>承諾から運転開始まで ― 1か月・2か月の期日と、国への届け出</title>
+<link>https://www.scix.co.jp/column-contracts-startup</link>
+<guid>https://www.scix.co.jp/column-contracts-startup</guid>
+<description><![CDATA[電線につなぐ承諾が出ても、すぐには動かせません。電力会社との期日が2つあり、国への届け出もあります。どれも、出す先と期日が決まっています。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="承諾から運転開始まで ― 1か月・2か月の期日と、国への届け出" />
+<p>電線につなぐ承諾が出ても、すぐには動かせません。電力会社との期日が2つあり、国への届け出もあります。どれも、出す先と期日が決まっています。</p>
+<h2>1. 工事費負担金の契約は、承諾から1か月以内</h2>
+<p>工事費負担金は、電線の工事のうち、自分の会社が払う分です。承諾から1か月以内に、その契約を結びます。期限を過ぎたり、払わなかったりすると、つなぐ予約が取り消されます。</p>
+<p>額は、契約申込みの後の設計で決まります。東京電力パワーグリッドは、設計が終わった後に額を知らせる、としています。回答書の概算から、上下することがあります。</p>
+<p>払う先は、電力会社が指定する口座です。東京電力パワーグリッドは、振り込んだら、どの案件の分かをメールで知らせてほしい、と頼んでいます。同じ額の入金が多く、案件を見分けにくいからです。</p>
+<p>前に預けた保証金は、この負担金に充てられます。</p>
+<p>工事が何年にもわたる時は、分けて払うことを話し合えます。認められた時、系統用蓄電池は1回目に総額の50%以上を払います。2026年4月1日以降に受け付けた申し込みからです。</p>
+<h2>2. 土地の書類は、承諾から2か月以内</h2>
+<p>2026年10月1日以降の申し込みは、承諾から2か月以内に、土地を使える権利の書類を出します。出す先は電力会社です。出せないと、つなぐ予約が取り消されます。</p>
+<p>電線の空きを、使うあての無いまま押さえる事（空押さえ）を防ぐ決まりです。FIT・FIP の電源になる予定の設備のほかは、全部が対象です。訳があって2か月で出せない時は、電力会社が決める期日まで延ばせます。</p>
+<p>土地の持ち主との契約は、この期日までに結んでおきます。どの書類が当たるかは、<a href="https://www.scix.co.jp/column-land-contract">COLUMN 32-2</a> で見ます。</p>
+<h2>3. 発電所の番号（系統コード）</h2>
+<p>系統コードは、電力会社が発電所ごとに付ける番号です。発調契約の申込書と照らし合わせてから付けます。</p>
+<p>東京電力パワーグリッドは、照らし合わせでずれが多い所を4つ挙げています。</p>
+<ul><li>最大の受電の電力に、発電の出力を書いた。設備を変えた後に、前の値のまま書いた</li><li>住所の枝番が足りない。蓄電所でなく、会社の住所を書いた</li><li>発電所の名前が、発調契約の申込書と違う</li><li>番号を頼んだのに、その地点の発調契約の申し込みが確かめられない</li></ul>
+<p>番号の申請の前に、申込書と同じ値かを見直します。</p>
+<h2>4. 安全の届け出は、全部の蓄電所に</h2>
+<figure><figcaption><span>図2</span>　発電事業の届け出が要るかは、合計の大きさで決まる</figcaption>
+
+<p>小売などに出す電力の合計が1万kWを超えると、発電事業です。2MWの蓄電所の数で見た例です。</p></figure>
+<p>蓄電所は、電気事業法の安全の決まりの対象です。国土交通省の資料は、電力安全課と調整した内容として、こう書きます。</p>
+<p>全部の蓄電所に、3つが求められます。保安の決まり（保安規程）の届け出、電気の技術者を選ぶ事、技術の基準を守り続ける事です。国は、必要なら報告を求め、立ち入って検査します。事故が起きた時は、報告が要ります。</p>
+<p>一定の大きさを超える蓄電所は、さらに2つ要ります。工事の計画の届け出と、使う前の自主検査です。その大きさの線は、経済産業省の電力安全課（蓄電所担当）が答えます。</p>
+<h2>5. 発電事業の届け出は、1万kWを超えたら</h2>
+<p>電気事業法の「発電事業」は、小売などに出す電力の合計が1万kWを超える事業です。数えるのは、次の3つにすべて当たる設備です。</p>
+<ul><li>出力が1,000kW以上</li><li>託送の契約の上の最大の受電の電力のうち、5割より多くを送る（自分の会社どうしの送電は除く）</li><li>1年に電線へ流す量が5割より多い</li></ul>
+<p>1つの会社が持つ設備を足して数えます。2MWの蓄電所なら、6か所で1万2,000kWとなり、1万kWを超えます。届け出は、資源エネルギー庁が受け付けます。問い合わせの先は、電力供給室です。出力1,000kW未満の設備は、届け出が任意です。</p>
+<p>発電事業に使う設備は、都市計画法の開発許可が要らない側に入ります（<a href="https://www.scix.co.jp/column-land-permit">COLUMN 32-3</a>）。</p>
+<h2>6. つなぐ日は、電力会社と決めます</h2>
+<p>工事費を払い、電力会社が電線の工事をします。その後、条件を話し合い、つなぐ日を決めます。電線へ電気を出し始めた日から、発電側課金がかかります（<a href="https://www.scix.co.jp/column-contracts-charge">COLUMN 19-3</a>）。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>電力会社に、工事費負担金の額を知らせる予定日と、分けて払えるかを聞きます。</li><li>土地の持ち主と、承諾から2か月以内に出す書類を、いつ結べるか決めます。</li><li>電力安全課に、自分の蓄電所の大きさで、工事計画の届け出と使う前の自主検査が要るかを聞きます。</li></ul>
+<p>運転を始めたら、5つの契約がそろって働きます。<a href="https://www.scix.co.jp/column-contracts">COLUMN 19</a> で全体を見ます。</p>
+
+<p><b>COLUMN 19</b>この連載は7本です。いま読んだのは5本目です。</p><a href="https://www.scix.co.jp/column-contracts-tariff"><span><span>次に読む　19-2 特措</span><span>蓄電池特措（揚水特措）とは</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-contracts"><span><span>COLUMN 19 全体</span><span>系統用蓄電所が結ぶ5つの契約</span></span></a></li><li><a href="https://www.scix.co.jp/column-development"><span><span>COLUMN 13 開発</span><span>蓄電所の開発は、何をどの順でするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-study"><span><span>19-4 接続検討</span><span>接続検討</span></span></a></li><li><a href="https://www.scix.co.jp/column-contract-flow"><span><span>COLUMN 21 申込み</span><span>契約申込みから運転開始まで</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-startup"><span><span>19-5 承諾の後<span>いまの頁</span></span><span>承諾から運転開始まで</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-tariff"><span><span>19-2 特措</span><span>蓄電池特措（揚水特措）とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-charge"><span><span>19-3 発電側課金</span><span>蓄電池の発電側課金</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>工事費負担金の契約は承諾から1か月以内・過ぎると連系予約の取消し・保証金の充当・使える権利の書類は承諾から2か月以内（2026年10月1日以降に受け付けた契約申込みから）・空押さえの防止・FIT・FIP の予定の設備を除く全電源・合理的な理由があれば電力会社が別に定める期間まで、は、広域機関「発電設備等に関する系統アクセスの流れ」（2026年9月版）。既に事業をしている用地で増強などをする場合は、書類が要らないことがある。</li><li>分割払いの1回目50%以上は、広域機関の工事費負担金の支払条件の考え方（2026年3月18日更新）。工事の段ごとに分けて1回目が50%を超える時は、その額。</li><li>額を設計の完了後に知らせる、は東京電力パワーグリッドの「【低圧】蓄電池特措に関するＱＡ」（2026年11月）の Q7。高圧の額の知らせの時期は、電力会社に確かめる。</li><li>振り込みの後のメール・系統コードの4つのずれ（最大受電電力に発電出力を記載・設備変更前の情報・住所の枝番の不足や事業者の住所・発電所名の不一致・地点ごとの発調申込みが確認できない）は、東京電力パワーグリッドの2026年9月の説明会資料。</li><li>安全の決まり（全ての蓄電所に保安規程の届出・電気技術者の選任・技術基準維持義務、必要に応じて報告徴収・立入検査、事故時の報告、一定規模以上は工事計画届出・使用前自主検査）と問い合わせ先は、国土交通省 国都計第137号の Q4・Q6。大きさの線の数は、この資料に無い。</li><li>発電事業の3つの要件・1万kW超・電気事業法第27条の27第1項の届出を資源エネルギー庁が受理すること・出力1,000kW未満の届出は任意・問い合わせ先は、同じ資料の Q3・Q6。出力が10万kWを超える設備は、2つ目と3つ目の割合が「10%を超える」に替わる。1万2,000kW は、2,000kW×6か所の例。</li><li>発電事業の用に供する電気工作物が開発許可の適用除外になることは、同じ資料の Q3。</li><li>発電側課金を払い始める日（系統連系開始日）は、電力・ガス取引監視等委員会の中間とりまとめ概要の「実務上の取扱い」。</li></ul>
+<h2>出典</h2>
+<ul><li>発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月）<a href="https://www.occto.or.jp/assets/access_nagare_20260928.pdf">https://www.occto.or.jp/assets/access_nagare_20260928.pdf</a></li><li>送配電等業務指針第103条第3項に基づく「工事費負担金の支払い条件の変更に応じる」場合の考え方 別紙（電力広域的運営推進機関・2026年3月18日更新）<a href="https://www.occto.or.jp/assets/260318_koujifutankin_besshi.pdf">https://www.occto.or.jp/assets/260318_koujifutankin_besshi.pdf</a></li><li>特別高圧・高圧 発電量調整供給契約申込に関する手続きについて（東京電力パワーグリッド・2026年9月）<a href="https://www.tepco.co.jp/pg/consignment/retailservice/pdf/20260817H_hatsudenmoushikomi.pdf">https://www.tepco.co.jp/pg/consignment/retailservice/pdf/20260817H_hatsudenmoushikomi.pdf</a></li><li>【低圧】蓄電池特措に関するＱＡ（東京電力パワーグリッド・2026年11月）<a href="https://www.tepco.co.jp/pg/consignment/workshop/procedure/low-pressure/pdf/ps_qa.pdf">https://www.tepco.co.jp/pg/consignment/workshop/procedure/low-pressure/pdf/ps_qa.pdf</a></li><li>系統用蓄電池の開発許可制度上の取扱いに関する質疑応答について（国土交通省・国都計第137号・2026年12月16日）<a href="https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf">https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf</a></li><li>発電側課金の導入について 中間とりまとめ 概要（電力・ガス取引監視等委員会・2023年4月、2025年4月改定）<a href="https://www.egc.meti.go.jp/info/public/pdf/20241210001.pdf">https://www.egc.meti.go.jp/info/public/pdf/20241210001.pdf</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-contracts-startup">https://www.scix.co.jp/column-contracts-startup</a></p>]]></content:encoded>
+<category>契約と開発の手順,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>蓄電池の発電側課金 ― kWの分だけ払い、kWhの分は払わない</title>
+<link>https://www.scix.co.jp/column-contracts-charge</link>
+<guid>https://www.scix.co.jp/column-contracts-charge</guid>
+<description><![CDATA[発電側課金は、電気を電線に出す側も、電線の費用の一部を払う決まりです。2024年4月に始まりました。電力会社の約款では「系統連系受電サービス料金」と呼びます。それまで、電線の費用は小売の会社だけが払っていました。電線を使う発電の側にも一部を求め、負担を公平にする狙いです。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電池の発電側課金 ― kWの分だけ払い、kWhの分は払わない" />
+<p>発電側課金は、電気を電線に出す側も、電線の費用の一部を払う決まりです。2024年4月に始まりました。電力会社の約款では「系統連系受電サービス料金」と呼びます。</p>
+<p>それまで、電線の費用は小売の会社だけが払っていました。電線を使う発電の側にも一部を求め、負担を公平にする狙いです。</p>
+<h2>1. 量の分は、蓄電池と揚水では免除です</h2>
+<p>発電側課金には、kWにかかる基本料金と、kWhにかかる電力量料金があります。蓄電池と揚水発電は、kWhの分が免除されています。ほかの電源は、東京で1kWhあたり32銭です。</p>
+<p>充電した電気は、もとは別の発電所が作った物です。国の審議会は、蓄電池を通る電気の負担を見て、ほかの電源との釣り合いから、kWhの分を免除と決めました。</p>
+<p>太陽光などと並べて置く蓄電池は、扱いが分かれます。電線から充電して放電した分は、免除です。並べた発電所が作った電気を出した分には、kWhの分がかかります。</p>
+<p>並べた発電所が2024年3月までに認定を受けたFIT・FIPなら、その分は買い取りの期間が終わるまでかかりません。</p>
+<h2>2. kWの分は、充電の側の契約を引いて数えます</h2>
+<p>kWの分は、電線に出す最大の電力から、充電の側の契約のkWを引いた分にかかります。蓄電池は充電もするので、この引き算で額が変わります。</p>
+<p>充電の側の契約のkWは、蓄電池特措（<a href="https://www.scix.co.jp/column-contracts-tariff">COLUMN 19-2</a>）で小さくなります。その小さな値を引き算に使うかは、電力会社に確かめます。</p>
+<p>払い始めるのは、電線につないで電気を出し始めた日からです。電気を1度も出さなかった月は、kWの分が半額になります。</p>
+<h2>3. 2026年11月から、単価が上がりました</h2>
+<figure><figcaption><span>図2</span>　東京・1,000kWあたりの、1年の発電側課金（kWの分）</figcaption>
+
+<p>2026年10月までの単価で約104万円、11月からの単価で約120万円です。割引を使わない時の例です。</p></figure>
+<p>東京電力パワーグリッドは、2026年11月1日に託送料金の単価を改めました。国が9月に、5年間の収入の見通しの変更を認めたためです。</p>
+<p>発電側課金の基本料金は、1kWあたり月87円01銭から100円12銭になりました。1,000kWあたりでは、1年に約104万円が約120万円になります。</p>
+<h2>4. 9つの地域で、いくら違うか</h2>
+<figure><figcaption><span>図3</span>　1,000kWあたりの、1年の発電側課金（kWの分・2026年11月から）</figcaption>
+
+<p>北海道が約165万円で最も高く、中国が約107万円で最も低いです。割引を使わない時の例です。</p></figure>
+<p>発電側課金の単価も、電力会社ごとに違います。2026年11月からの1kWあたり月の額は、北海道が137円50銭で最も高いです。最も低いのは中国の89円00銭です。</p>
+<p>北陸は11月に改めておらず、93円47銭のままです。10月までと比べると、上げ幅が最も大きいのは北海道で、1kWあたり月27円50銭です。</p>
+<h2>5. 割引に当たると、いくら下がるか</h2>
+<p>電線を増やす費用が少なくて済む場所の電源は、割引で安くなります。基幹の送電線への影響で決まる割引Aと、高圧や低圧でつなぐ電源の割引Bです。</p>
+<p>東京電力パワーグリッドの11月からの割引の額は、1kWあたり月で次のとおりです。割引Aは、A-1が35円53銭です。割引Bは、B-1が56円27銭、B-2が20円92銭です。</p>
+<p>1,000kWの例では、B-1に当たると、1年に約68万円下がります。A-1なら約43万円です。</p>
+<p>対象の地域と額は、5年ごとに見直されます。割引の対象の変電所の名前は、約款に載ります。高圧と低圧は、地域の地図も電力会社の頁に出ます。</p>
+<h2>6. 払うのは発電者、仕組みは発調契約の中</h2>
+<p>発電側課金は、電線に電気を出す発電者が払います。課金の仕組みは、発電量調整供給契約（発調契約）の枠を使います（<a href="https://www.scix.co.jp/column-contract-flow">COLUMN 21</a>）。発調契約は、発電者が電線に電気を出せるようになる基本の契約だからです。</p>
+<p>請求は月ごとで、期日は計量日の翌日から30日目です。電力会社は、請求の額と、その計算の元を、発電者に知らせます。払わないままだと、電力会社は発調契約を解約することがあります。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>電力会社に、充電の側の契約のkWと、発電側課金のkWを、どう数えるかを聞きます。</li><li>電力会社の頁と約款で、その場所が割引Aや割引Bのどの区分かを見ます。</li><li>発電契約者（電気を買う会社）との契約で、発電側課金をだれがどう払うかを決めます。</li></ul>
+<p>契約と料金が分かったら、蓄電所は1年にいくら稼ぐのでしょうか。<a href="https://www.scix.co.jp/column-bess-earnings">COLUMN 56</a> で数えています。</p>
+
+<p><b>COLUMN 19</b>この連載は7本です。いま読んだのは7本目です。</p><a href="https://www.scix.co.jp/column-contracts"><span><span>連載の入口へ戻る</span><span>系統用蓄電所が結ぶ5つの契約</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-contracts"><span><span>COLUMN 19 全体</span><span>系統用蓄電所が結ぶ5つの契約</span></span></a></li><li><a href="https://www.scix.co.jp/column-development"><span><span>COLUMN 13 開発</span><span>蓄電所の開発は、何をどの順でするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-study"><span><span>19-4 接続検討</span><span>接続検討</span></span></a></li><li><a href="https://www.scix.co.jp/column-contract-flow"><span><span>COLUMN 21 申込み</span><span>契約申込みから運転開始まで</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-startup"><span><span>19-5 承諾の後</span><span>承諾から運転開始まで</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-tariff"><span><span>19-2 特措</span><span>蓄電池特措（揚水特措）とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-contracts-charge"><span><span>19-3 発電側課金<span>いまの頁</span></span><span>蓄電池の発電側課金</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>免除と並べて置く蓄電池の扱いは、電力・ガス取引監視等委員会「発電側課金の導入について 中間とりまとめ」（2023年4月、2025年4月改定）の本文。免除の訳は「揚水発電・蓄電池を経由した際の発電側課金の負担に鑑み、他の電源との公平性の観点から」。</li><li>ほかの電源のkWhの分 32銭/kWh（税込）は、東京電力パワーグリッドの系統連系受電サービス料金の電力量料金（2026年11月1日から。10月までは28銭）。2024年3月31日以前に認定を受けたFIT・FIPは、調達期間などが終わるまで発電側課金の対象外（中間とりまとめ概要）。</li><li>kWの分の数え方「需要側の託送契約kWを上回る発電側の逆潮kW分」は同じ資料。東京電力パワーグリッドの単価表も「需要側の順潮kWを上回る発電側の逆潮kW分が対象」と書く。並べて置く蓄電池では、需要に係る契約電力（接続供給課金対象電力）の差し引き分も踏まえて数える（監視等委員会 2025年4月25日の資料）。系統用蓄電池での数え方は、電力会社に確かめる。</li><li>払い始める日（系統連系開始日）と、電気を出さなかった月（不使用月・逆潮の実績で判定）の半額は、中間とりまとめ概要の「実務上の取扱い」。</li><li>単価は東京電力パワーグリッドの系統連系受電サービス料金の基本料金（税込）。2026年10月まで 87円01銭、11月1日から 100円12銭/kW・月。1,000kW×87.01円×12か月＝約104万円、1,000kW×100.12円×12か月＝約120万円。実際のkWは、出す最大の電力から充電の側の契約のkWを引いた値。割引A・Bは入れていない。</li><li>単価を改めた訳（2026年9月4日に国が承認した「託送供給等に係る収入の見通し」による見直し）は、東京電力パワーグリッドの2026年9月11日の知らせ。ほかの電力会社では、単価が違う。</li><li>9つの地域の系統連系受電サービス料金の基本料金（税込・円/kW・月・2026年10月まで→11月1日から）: 北海道 110.00→137.50・東北 93.04→109.37・東京 87.01→100.12・中部 80.42→95.61・北陸 93.47（改定なし）・関西 97.98→116.23・中国 85.02→89.00・四国 92.73→110.04・九州 85.10→98.56。どれも本土の値で、割引の前。出どころは <a href="https://www.scix.co.jp/column-contracts-tariff">COLUMN 19-2</a> の数字の扱いと同じ各社の単価表と約款。沖縄電力は調べていない。</li><li>図3の額は、1,000kW×各社の11月からの単価×12か月（北海道 約165万円・東北 約131万円・東京 約120万円・中部 約115万円・北陸 約112万円・関西 約139万円・中国 約107万円・四国 約132万円・九州 約118万円）。</li><li>東京電力パワーグリッドの割引（税込・2026年11月1日から）は、A-1 35円53銭、A-2 13円50銭（受電の電圧が140,000V以下）・6円75銭（超える）、A-3 6円75銭（以下）・3円38銭（超える）、B-1 56円27銭、B-2 20円92銭。約68万円は 1,000kW×56.27円×12か月、約43万円は 1,000kW×35.53円×12か月。</li><li>割引の考え方と5年ごとの見直し、変電所の名前と地図の公表は、中間とりまとめ概要の「割引制度」。</li><li>狙い（それまで小売の会社が全部払っていた電線の費用の一部を、発電の側にも求める）と、月ごとの請求と期日は、中間とりまとめ概要の「背景・趣旨」と「実務上の取扱い」。</li><li>支払いが遅れた時の解約と、発電者への通知は、中間とりまとめ概要の「実務上の取扱い」。発調契約を直接結んでいない発電者は、発電のグループから外される。</li></ul>
+<h2>出典</h2>
+<ul><li>発電側課金の導入について 中間とりまとめ 概要（電力・ガス取引監視等委員会・2023年4月、2025年4月改定）<a href="https://www.egc.meti.go.jp/info/public/pdf/20241210001.pdf">https://www.egc.meti.go.jp/info/public/pdf/20241210001.pdf</a></li><li>発電側課金の中間とりまとめ改定等について（電力・ガス取引監視等委員会 第8回 制度設計・監視専門会合・2025年4月25日）<a href="https://www.egc.meti.go.jp/info/public/pdf/20250428001c.pdf">https://www.egc.meti.go.jp/info/public/pdf/20250428001c.pdf</a></li><li>託送供給等約款の変更届出について（東京電力パワーグリッド・2026年9月11日）<a href="https://www.tepco.co.jp/pg/company/press-information/press/2026/pdf/26x4101.pdf">https://www.tepco.co.jp/pg/company/press-information/press/2026/pdf/26x4101.pdf</a></li><li>託送料金単価表（東京電力パワーグリッド・2026年11月1日実施）<a href="https://www.tepco.co.jp/pg/company/press-information/press/2026/pdf/26x4102.pdf">https://www.tepco.co.jp/pg/company/press-information/press/2026/pdf/26x4102.pdf</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-contracts-charge">https://www.scix.co.jp/column-contracts-charge</a></p>]]></content:encoded>
+<category>契約と開発の手順,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
 <title>蓄電所は容量市場でいくら受け取れるか ― 4時間の蓄電池は、出力の6〜9割で数える</title>
 <link>https://www.scix.co.jp/column-capacity-market-battery</link>
 <guid>https://www.scix.co.jp/column-capacity-market-battery</guid>
@@ -731,210 +963,6 @@
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-jcstar-auction">https://www.scix.co.jp/column-jcstar-auction</a></p>]]></content:encoded>
 <category>JC-STAR,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>即時償却のしくみ ― 減るのでなく、払う時期が変わる</title>
-<link>https://www.scix.co.jp/column-bess-tax-basics-timing</link>
-<guid>https://www.scix.co.jp/column-bess-tax-basics-timing</guid>
-<description><![CDATA[即時償却は、設備の値段を、使い始めた年に全部経費にできる決まりです。年5億円の利益がある会社が、5億円の蓄電所を買い、その年に使い始める例で見ます。]]></description>
-<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="即時償却のしくみ ― 減るのでなく、払う時期が変わる" />
-<p>即時償却は、設備の値段を、使い始めた年に全部経費にできる決まりです。年5億円の利益がある会社が、5億円の蓄電所を買い、その年に使い始める例で見ます。</p>
-<h2>1. 経費の合計は、どちらも5億円です</h2>
-<p>設備の値段は、ふつうは決まった年数に分けて、少しずつ経費にします。これを減価償却と呼びます。蓄電所を17年で数えると、1年目に経費にできるのは5,900万円です。</p>
-<p>国の投資促進税制の条件に合うと、1年目に5億円の全部を経費にできます。経費が増えると利益が減り、税も少なくなります。少なくなる税は、経費にした額の約28%です。</p>
-<p>1年目の税は、約1億4,000万円少なくなります。17年に分ける時は、約1,700万円です。</p>
-<p>2年目からは逆になります。即時償却をした会社には、経費にできる分が残っていません。17年に分けた会社は、毎年経費が出ます。17年たつと、経費の合計はどちらも5億円です。</p>
-<h2>2. 途中で売ると、残りの税をその年に払います</h2>
-<p>売る時は、売値と、帳簿の上の値段の差がもうけになります。即時償却をした設備は、帳簿の値段がほぼ0円です。17年に分けた設備は、5年後に約2億6,700万円が帳簿に残っています。この差のぶん、もうけが大きくなり、税が増えます。</p>
-<p>5年後に売ると、17年に分けた時より税は約7,500万円多くなります。10年後なら約4,000万円、17年持つと0円です。高く売れれば税はどちらも増えますが、2つの差は売値では変わりません。</p>
-<figure><figcaption><span>図2</span>　売る年に増える税と、遅く払う得</figcaption>
-
-<p>長く持つほど、売る年に増える税は小さくなり、得は大きくなります。例の数字です。</p></figure>
-<p>得になるのは、税を遅く払うぶん、お金を長く使えるからです。手元のお金を本業に回し、年5%増やせると置きます。すると、今の100万円と、1年後の105万円が同じ値打ちになります。この見方で数えると、10年持った時の得は約2,800万円です。売る年に増える税を払った後の額です。</p>
-<h2>3. いつの年の経費になるかは、動いた日で決まります</h2>
-<p>経費にできるのは、設備を使い始めた年からです。買った日や、引き渡しを受けた日とは別です。経済産業省の質問集は、その設備の本来の仕事を始めた日としています。機械なら、据え付けと試運転を終えて、物を作り始めた日です。</p>
-<p>太陽光の発電所で、この日が争われた例があります。決算は3月末の会社でした。設備の引き渡しは3月28日です。電力会社の線に電気がつながったのは、その半年後でした。</p>
-<p>発電の設備は、電気がつながった日に使い始めたと判断されました。その年度の経費と認められたのは、先に役目を果たしていたフェンスと門だけです。税の争いを扱う国の機関が判断し、東京地方裁判所も同じ見方をしました。</p>
-<p>蓄電所なら、電気の出し入れを始めた日が、この日に当たると考えられます。名指しした国の資料は見つかっていないので、買う前に税務署に確かめます。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>工事の会社と電力会社に、電力会社の線につながる予定の日を聞きます。その日が、決算の日より前かを見ます。</li><li>税理士さんを通して、蓄電所の「使い始めた日」をどの日と見るかを、税務署に聞きます。</li><li>何年持つつもりかを話し、売る年の税を計算してもらいます。</li></ul>
-<p>投資促進税制の条件に合う蓄電所とは、どんな物でしょうか。<a href="https://www.scix.co.jp/column-bess-tax-basics-threshold">57-2</a> で、5億円と15%を数えます。</p>
-
-<p><b>COLUMN 57</b>この連載は7本です。いま読んだのは2本目です。</p><a href="https://www.scix.co.jp/column-bess-tax-basics-threshold"><span><span>次に読む　57-2 5億と15%</span><span>5億円と15%の数え方</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-bess-tax-basics"><span><span>COLUMN 57 全体</span><span>即時償却と、蓄電所にかかる税金を全部解説</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-timing"><span><span>57-1 即時償却<span>いまの頁</span></span><span>即時償却のしくみ</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-threshold"><span><span>57-2 5億と15%</span><span>5億円と15%の数え方</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-entity"><span><span>57-3 持ち方</span><span>どの会社で持つか</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-holding"><span><span>57-4 持つ間</span><span>持っている間の税金</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-choice"><span><span>57-5 選び方</span><span>即時償却と7%控除</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-subsidy"><span><span>57-6 補助金</span><span>補助金と税</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>例の会社は、1年の利益5億円・資本金1億円以下・黒字の本業がある会社。例の蓄電所は、設備5億円・17年で経費にする。どれも例の数字。</li><li>17年に分ける時は、法律で決まった方法（定率法・償却率0.118）で数えた。系統用の蓄電池を名指しした年数は法令になく、実務で広く使われる17年を置いた。法令にある「蓄電池電源設備」の6年は、建物に付ける設備の年数。</li><li>少なくなる税の割合は約28.14%（法人税23.2%に、地方法人税・防衛特別法人税・住民税を足した標準の率）。本業の事業税は少なくならない。蓄電所の事業税は本業と分けて計算するため。</li><li>売る年の税の差は、17年に分けた時に帳簿に残る値段（5年後 約2億6,700万円・10年後 約1億4,100万円）に約28.14%を掛けた額。資本金1億円以下の会社は、蓄電所のもうけに事業税1.85%が加わり、5年後 約7,900万円・10年後 約4,200万円になる見込み。</li><li>遅く払う得は、割引率5%で今の値打ちに直した額。5年で約1,800万円・10年で約2,800万円・17年で約3,200万円。</li><li>太陽光の例は、投資促進税制より前の税制での争い。国の確認 2015年12月22日、引き渡し 2016年3月28日、電気がつながった日 2016年9月28日。申告した経費 1億2,952万7,955円のうち、認められた額は681万3,099円。</li></ul>
-<h2>出典</h2>
-<ul><li>租税特別措置法 第42条の12の7（e-Gov 法令検索・2026年12月1日施行版）</li><li>特定生産性向上設備等投資促進税制 Q&amp;A集 設備-11（経済産業省・2026年10月）<a href="https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html">https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html</a></li><li>法人税法施行令 第48条の2・第53条、減価償却資産の耐用年数等に関する省令 別表第十（e-Gov 法令検索）</li><li>裁決事例集 No.111 平成30年6月19日裁決（国税不服審判所）<a href="https://www.kfs.go.jp/service/JP/111/12/index.html">https://www.kfs.go.jp/service/JP/111/12/index.html</a></li><li>東京地方裁判所 令和2年1月17日判決（税務訴訟資料 第270号-8・順号13368）<a href="https://www.nta.go.jp/about/organization/ntc/soshoshiryo/kazei/2020/pdf/13368.pdf">https://www.nta.go.jp/about/organization/ntc/soshoshiryo/kazei/2020/pdf/13368.pdf</a></li><li>地方税法の施行に関する取扱いについて（道府県税関係）（総務省・平成22年4月1日）<a href="https://www.soumu.go.jp/main_content/000066975.pdf">https://www.soumu.go.jp/main_content/000066975.pdf</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bess-tax-basics-timing">https://www.scix.co.jp/column-bess-tax-basics-timing</a></p>]]></content:encoded>
-<category>蓄電所の税金,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>5億円と15%の数え方 ― 見積もりのどこまでが入るか</title>
-<link>https://www.scix.co.jp/column-bess-tax-basics-threshold</link>
-<guid>https://www.scix.co.jp/column-bess-tax-basics-threshold</guid>
-<description><![CDATA[使い始めた年に全部を経費にできる投資促進税制には、大きな条件が2つあります。設備の値段が5億円以上であること。そして、設備が1年に生むお金が、値段の15%以上であることです。経済産業省が使ってほしいと考えている税制です。自分の計画が合うかを、ここで数えてみてください。]]></description>
-<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="5億円と15%の数え方 ― 見積もりのどこまでが入るか" />
-<p>使い始めた年に全部を経費にできる投資促進税制には、大きな条件が2つあります。設備の値段が5億円以上であること。そして、設備が1年に生むお金が、値段の15%以上であることです。経済産業省が使ってほしいと考えている税制です。自分の計画が合うかを、ここで数えてみてください。</p>
-<h2>1. 5億円に入る物と、入らない物</h2>
-<p>5億円は、資本金1億円以下の会社の条件です。1億円を超える会社は、35億円以上になります。</p>
-<p>入るのは、蓄電池や、直流と交流を変える機械の値段です。据え付けの工事と、試運転の費用も入ります。土地の値段は入りません。</p>
-<p>電力会社の線につなぐ工事のお金も、入らないと見て計画します。工事費負担金と呼ばれる物です。国税庁は太陽光の例で、設備の値段に含められないと答えています。このお金は、15年に分けて経費にしてよいとしています。</p>
-<p>基礎、フェンス、造成、設計の費用は、中身で決まります。例えばフェンスは、1つが120万円以上でないと入りません。造成は、土地の値段になる部分が外れます。この4つは、税理士さんに仕分けてもらいます。</p>
-<p>補助金をもらう時は、引く前の値段で5億円を見ます。5億円の設備に1億円の補助金なら、条件は5億円で見て、経費にできるのは4億円です。</p>
-<h2>2. 15%は、売上から払う経費を引いて数えます</h2>
-<p>設備が1年に生むお金は、売上から、実際に払う経費を引いて数えます。それを、設備の値段で割ります。5億円の設備なら、年7,500万円が要ります。</p>
-<p>正式な式では、営業利益に減価償却費を足します。減価償却費は、お金が出ていかない経費だからです。どちらで数えても、同じ額になります。</p>
-<figure><figcaption><span>図2</span>　15%の数え方</figcaption>
-
-<p>売上から、実際に払う経費を引いた額を、設備の値段で割ります。例の数字です。</p></figure>
-<p>例の蓄電所は、売上が年1億2,000万円、払う経費が年4,000万円です。残りは8,000万円で、16%です。払う経費が年4,500万円を超えると、15%を下回ります。</p>
-<p>年7,500万円は、月にすると625万円です。当社は COLUMN 56-1 で、2026年11月の稼ぎを計算しました。送電の料金などを引いた後に残る額は、9つの地域で月475万円から1,495万円です。1つの地域が625万円を下回りました。ここからさらに、運用の委託、保守、保険の費用を払います。</p>
-<p>稼ぎは月によって大きく変わるので、1か月の数では決まりません。15%は、いちばん長い減価償却の年数の平均で見ます。例では17年です。動いてから5〜10年の営業利益の見込みを立て、その後は最後の年の額が続くと置きます。</p>
-<p>動かした後に、稼ぎが計画に届かなくても、すぐに罰を受けることはありません。動かす前に15%に届かないと分かった時は、経済産業局に早めに知らせます。国の確認が取り消されるのは、会社の都合で計画を変えて条件を外れた時などです。</p>
-<h2>3. 対象になるのは、新品の設備です</h2>
-<p>対象は、まだ使われたことのない設備です。自分で建てる時と、新品の完成品を買う時が当たります。</p>
-<p>順番も決まっています。先に投資の計画を出し、条件に合うと国に認めてもらいます。これを国の確認と呼びます。設備を受け取るのは、その後です。</p>
-<p>動いている蓄電所を買う時は、投資促進税制の対象外です。その代わり、経費にする年数が短くなります。3年動いた蓄電所なら、17年でなく14年で経費にできます。</p>
-<p>人に貸す設備も対象外です。設備を貸して賃料をもらう契約が、これに当たります。運用の仕事を頼んで手数料を払う契約は、形が違います。どちらに当たるかは契約の中身で決まるので、契約書を見て確かめます。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>工事の会社に、機械、据え付けの工事、基礎、土地、負担金を分けた見積もりを出してもらいます。</li><li>税理士さんに、見積もりを「入る」「入らない」に仕分けてもらい、迷う所は税務署に聞いてもらいます。</li><li>運用を任せる契約書の案を、税理士さんに見てもらいます。</li></ul>
-<p>条件に合う蓄電所を、どの会社の名前で買うのがよいでしょうか。<a href="https://www.scix.co.jp/column-bess-tax-basics-entity">57-3</a> で、持ち方のちがいを見ます。</p>
-
-<p><b>COLUMN 57</b>この連載は7本です。いま読んだのは3本目です。</p><a href="https://www.scix.co.jp/column-bess-tax-basics-entity"><span><span>次に読む　57-3 持ち方</span><span>どの会社で持つか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-bess-tax-basics"><span><span>COLUMN 57 全体</span><span>即時償却と、蓄電所にかかる税金を全部解説</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-timing"><span><span>57-1 即時償却</span><span>即時償却のしくみ</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-threshold"><span><span>57-2 5億と15%<span>いまの頁</span></span><span>5億円と15%の数え方</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-entity"><span><span>57-3 持ち方</span><span>どの会社で持つか</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-holding"><span><span>57-4 持つ間</span><span>持っている間の税金</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-choice"><span><span>57-5 選び方</span><span>即時償却と7%控除</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-subsidy"><span><span>57-6 補助金</span><span>補助金と税</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>例の蓄電所は、2MW・8MWh・設備5億円・売上 年1億2,000万円（仮）・経費 年4,000万円（仮）。どれも例の数字。経費は、送電の料金、固定資産税と事業税、運用の委託、保守、保険、土地代を合わせた仮の数。</li><li>COLUMN 56-1 の数は、2026年11月の1か月分で、2MW・8MWh の蓄電所1基の計算。売上から送電の料金・再エネ賦課金・取引所の手数料・止まる日の分を引いた後の額で、容量市場で落札した場合の額を含む。運用の委託・保守・保険・土地代・税は引いていない。</li><li>15%の分子は、営業利益と会計の減価償却費を足した額の年平均。いちばん長い減価償却の年数までの平均で数える。分母は、補助金を引く前の設備の値段。</li><li>基礎・フェンスなどの構築物は、1つの値段が120万円以上の物が対象。</li><li>「経費にできるのは4億円」は、補助金の分だけ設備の値段を小さくする処理（圧縮記帳）をした時。</li><li>税抜きで経理をしている会社は、税抜きの値段で5億円を見る。</li><li>中古の年数は、（17年−動いた年数）＋動いた年数×0.2 で数え、1年に満たない端数は切り捨てる。3年動いた物は14年。</li><li>資本金1億円以下でも、資本金が1億円を超えるような大きな会社が株を持つ時は、35億円の条件になる場合がある。1社で半分以上、または2社以上で3分の2以上を持つ時。</li><li>資本金1億円を超える会社などは、利益が前の年より増えた年に使う時、給料を増やすか、国内の投資を一定より多くする条件も加わる。</li><li>質問集は、為替や資源の値段のせいで15%を下回った時は、会社の責任に当たらないとしている。電気の市場の値段は名指しされていない。</li><li>確認が取り消された時に、前の年の税がどうなるかは、質問集に書かれていない。</li></ul>
-<h2>出典</h2>
-<ul><li>租税特別措置法 第42条の12の7（e-Gov 法令検索・2026年12月1日施行版）</li><li>大胆な投資促進税制（特定生産性向上設備等投資促進税制）について（申請要領）、同 Q&amp;A集 投資計画-5・6・9・10・14・15・16、取得価額-1、設備-6・8、申請手続-3、フォローアップ-2（経済産業省・2026年10月）<a href="https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html">https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html</a></li><li>質疑応答事例「太陽光発電設備の連系工事負担金の取扱いについて」（国税庁・令和8年8月1日現在）<a href="https://www.nta.go.jp/law/shitsugi/hojin/06/06.htm">https://www.nta.go.jp/law/shitsugi/hojin/06/06.htm</a></li><li>タックスアンサー No.5400（国税庁）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5400.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5400.htm</a></li><li>タックスアンサー No.5404（国税庁）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5404.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5404.htm</a></li><li>COLUMN 56-1「あなたの蓄電所はいくら稼ぐか」（サイエンスエックス・2026年12月13日）<a href="https://www.scix.co.jp/column-bess-earnings-areas">https://www.scix.co.jp/column-bess-earnings-areas</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bess-tax-basics-threshold">https://www.scix.co.jp/column-bess-tax-basics-threshold</a></p>]]></content:encoded>
-<category>蓄電所の税金,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>補助金と税 ― 即時償却の5億円は、どうなるか</title>
-<link>https://www.scix.co.jp/column-bess-tax-basics-subsidy</link>
-<guid>https://www.scix.co.jp/column-bess-tax-basics-subsidy</guid>
-<description><![CDATA[即時償却は、設備の値段を、使い始めた年に全部経費にすることです。国の補助金をもらうと、もらった分だけ、経費にできる額が減ります。でも、5億円以上という条件は、補助金を引く前の値段で見ます。設備5億円、補助金1億円の例で見ます。]]></description>
-<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="補助金と税 ― 即時償却の5億円は、どうなるか" />
-<p>即時償却は、設備の値段を、使い始めた年に全部経費にすることです。国の補助金をもらうと、もらった分だけ、経費にできる額が減ります。でも、5億円以上という条件は、補助金を引く前の値段で見ます。設備5億円、補助金1億円の例で見ます。</p>
-<h2>1. 即時償却の5億円は、こうなります</h2>
-<p>まず、5億円の条件です。投資促進税制を使うには、設備が5億円以上であることが要ります。この5億円は、補助金を引く前の値段で見ます。補助金を1億円もらっても、条件は満たしたままです。</p>
-<p>設備が1年に生むお金が15%以上、という条件も、引く前の値段で割ります。国の質問集には、補助金をもらった設備も、原則として対象になると書いてあります。</p>
-<p>次に、経費にできる額です。自分のお金で払うのは、5億円から補助金を引いた4億円です。即時償却できるのも、この4億円です。</p>
-<figure><figcaption><span>図2</span>　補助金があると、5億円はどう変わるか</figcaption>
-
-<p>経費にできる額は4億円に減ります。補助金の1億円が入るので、合わせて助かる額は大きくなります。例の数字です。</p></figure>
-<p>使い始めた年に少なくなる税は、補助金が無ければ約1億4,000万円です。補助金が1億円あれば、約1億1,300万円になります。税の分は約2,800万円小さくなりますが、補助金の1億円が入ります。合わせると、補助金をもらう方が約7,200万円多く残ります。</p>
-<h2>2. 補助金を引く方法（圧縮記帳）</h2>
-<p>補助金は、会社の収入になります。そのままだと、もらった年のもうけが増えて、税も増えます。そこで、設備の値段から補助金を引く方法があります。圧縮記帳と呼びます。5億円の設備を、帳簿に4億円と書く方法です。</p>
-<p>使わない時は、5億円を全部経費にして、補助金の1億円を収入に入れます。差し引きは、同じ4億円です。</p>
-<p>国の系統用蓄電池の補助金は、2021年度の補正予算の回について、国税庁が圧縮記帳を使えると答えています。ほかの回は、税理士さんに確かめます。</p>
-<p>気をつけるのは、設備が動く年と、補助金が入る年がずれる時です。先に5億円を全部経費にすると、後から入る補助金を引く所が残りません。その時は、もらった年の税が増えます。補助金1億円なら、約2,800万円です。</p>
-<h2>3. ほかの税では、こう数えます</h2>
-<p>固定資産税は、補助金を引く前の5億円で計算します。20年の合計は、約4,800万円のままです。売上の税の計算では、国や自治体の補助金を売上から外します。</p>
-<p>設備を買う時の消費税5,000万円は、国の補助の対象から外れています。自分で用意します。消費税をふつうの計算で納めている会社なら、<a href="https://www.scix.co.jp/column-bess-tax-basics-holding">57-4</a> で見たとおり、申告の後で戻ります。もらう補助金そのものには、消費税がかかりません。</p>
-<h2>4. もらう順番と、17年の約束</h2>
-<figure><figcaption><span>図3</span>　申し込みから、17年の約束まで</figcaption>
-
-<p>契約は補助金が決まった後です。お金が入るのは、代金を払い終えた後です。</p></figure>
-<p>設備の契約と発注は、補助金が決まった日の後にします。先に契約した設備は、対象になりません。土地や、電力会社の線につなぐ契約は、もともと対象外なので、先に進められます。でき上がった蓄電所を買う計画では、売る側の発注が先に済んでいることが多くあります。その時は対象になりません。</p>
-<p>お金が入るのは、設備を入れ、代金を全部払い終え、書類の確かめを受けた後です。設備の代金は、いったん全部を自分で用意します。</p>
-<p>もらった後は、17年の間、約束があります。売る時、貸す時、捨てる時、担保に入れる時は、前もって承認をもらいます。補助金を返すことになる場合もあります。17年より前に電池を入れ替える時も、事務局に確かめます。途中で売るつもりの会社は、<a href="https://www.scix.co.jp/column-bess-tax-basics-timing">57-1</a> で見た売る年の税と、この約束を一緒に考えます。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>補助金の事務局に、契約してよい日と、対象になる費用を聞きます。</li><li>税理士さんに、その補助金で圧縮記帳を使えるかと、補助金が翌年に入る時の税を聞きます。</li><li>動いている蓄電所を買う時は、売る側に、補助金をもらったか、承認が要るかを聞きます。</li></ul>
-<p>買う年、持つ間、売る年の税に、補助金が加わりました。全体の並びは、本編の図で見返せます。</p>
-
-<p><b>COLUMN 57</b>この連載は7本です。いま読んだのは7本目です。</p><a href="https://www.scix.co.jp/column-bess-tax-basics"><span><span>連載の入口へ戻る</span><span>即時償却と、蓄電所にかかる税金を全部解説</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-bess-tax-basics"><span><span>COLUMN 57 全体</span><span>即時償却と、蓄電所にかかる税金を全部解説</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-timing"><span><span>57-1 即時償却</span><span>即時償却のしくみ</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-threshold"><span><span>57-2 5億と15%</span><span>5億円と15%の数え方</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-entity"><span><span>57-3 持ち方</span><span>どの会社で持つか</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-holding"><span><span>57-4 持つ間</span><span>持っている間の税金</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-choice"><span><span>57-5 選び方</span><span>即時償却と7%控除</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-subsidy"><span><span>57-6 補助金<span>いまの頁</span></span><span>補助金と税</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>設備5億円・補助金1億円は例の数字。実際の額は、対象の費用と補助率で決まる。</li><li>助かる額は、利益が5億円ある会社が、使い始めた年に全部を経費にした時の例。税の率は、法人税に地方の税などを足した28.14%で数えた。5億円で約1億4,070万円、4億円で約1億1,256万円。即時償却は、税を払う時期が早いか遅いかのちがいで、後の年の経費は減る（<a href="https://www.scix.co.jp/column-bess-tax-basics-timing">57-1</a>）。</li><li>補助金は、国の「系統用蓄電システム等導入支援事業」（令和7年度補正）の要領で見た。2026年の申し込みは9月4日から11月4日までで、もう終わっている。次の回があるか、条件が同じかは決まっていない。</li><li>この回のリチウムイオン電池の補助率は、1,000kW以上10,000kW未満で3分の1以内・上限10億円。対象は蓄電システムの設計・設備・工事の費用。昇圧の変圧器、受変電の設備、電力会社の線につなぐ工事は対象外。</li><li>ほかの国の補助金とは一緒に使えない。税制と一緒に使えるかは、補助金の要領では、税の窓口に確かめるように書いてある。</li><li>圧縮記帳を使わない時は、補助金1億円が収入になり、5億円を経費にする。使う時と使わない時で、経費と収入の差し引きの合計は同じ。</li><li>固定資産税は、<a href="https://www.scix.co.jp/column-bess-tax-basics-holding">57-4</a> と同じ置き方（税率1.4%・20年の合計 約4,818万円）。</li><li>年をまたぐ工事では、途中で補助金の一部が入る場合がある。</li><li>補助金が入る年は、補助金の額が最後に決まり、返さなくてよいと決まった年のこと。</li><li>投資促進税制で7%の税額控除を選ぶ時も、補助金を引いた後の値段に7%を掛ける。補助金が翌年に入る時は、入る予定の額を引く。</li><li>国の補助金が団体を通して配られる時も、福岡県の手引では、売上の税の計算で外してよい例に入っている。ほかの県では、県税事務所に確かめる。</li><li>補助金が後の年に入る時に引ける額は、その時の設備の帳簿の値段で決まる（法人税法施行令 第79条の2）。</li><li>17年は、電気業の設備に当てた時の法定の耐用年数。設備の区分で変わるので、税理士さんに確かめる。要領では、この期間を処分制限期間と呼ぶ。</li></ul>
-<h2>出典</h2>
-<ul><li>令和7年度補正 系統用蓄電システム等導入支援事業 公募要領（環境共創イニシアチブ・2026年9月）<a href="https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf">https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf</a></li><li>大胆な投資促進税制（特定生産性向上設備等投資促進税制）のQ&amp;A集 設備-8・投資計画-6・投資計画-10（経済産業省・2026年10月）<a href="https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html">https://www.meti.go.jp/policy/economy/kyosoryoku_kyoka/henkashien/daitanzeisei/daitan.html</a></li><li>令和7年度補正 系統用蓄電システム等導入支援事業 よくあるご質問（環境共創イニシアチブ・2026年10月）<a href="https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_faq_02.pdf">https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_faq_02.pdf</a></li><li>圧縮記帳等についてのお知らせ（令和3年度補正 系統用蓄電池等導入支援事業・環境共創イニシアチブ）<a href="https://sii.or.jp/chikudenchi03r/">https://sii.or.jp/chikudenchi03r/</a></li><li>質疑応答事例「間接交付された国又は地方公共団体の補助金で取得した固定資産の圧縮記帳の適用について」（国税庁・令和8年8月1日現在）<a href="https://www.nta.go.jp/law/shitsugi/hojin/07/11.htm">https://www.nta.go.jp/law/shitsugi/hojin/07/11.htm</a></li><li>法人税法 第42条、法人税法施行令 第79条の2（e-Gov 法令検索）、法人税基本通達 10-2-1（国税庁）</li><li>固定資産税（償却資産）申告の手引き 令和9年度（東京都主税局）<a href="https://www.tax.metro.tokyo.lg.jp/documents/d/tax/r9_shinkokutebiki_mihiraki">https://www.tax.metro.tokyo.lg.jp/documents/d/tax/r9_shinkokutebiki_mihiraki</a></li><li>電気供給業を行う法人の事業税について（福岡県・令和8年2月）<a href="https://www.pref.fukuoka.lg.jp/uploaded/attachment/277721.pdf">https://www.pref.fukuoka.lg.jp/uploaded/attachment/277721.pdf</a></li><li>タックスアンサー No.6157（国税庁）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6157.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6157.htm</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bess-tax-basics-subsidy">https://www.scix.co.jp/column-bess-tax-basics-subsidy</a></p>]]></content:encoded>
-<category>蓄電所の税金,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>持っている間の税金 ― 設備の税、売上の税、3つの市場のお金</title>
-<link>https://www.scix.co.jp/column-bess-tax-basics-holding</link>
-<guid>https://www.scix.co.jp/column-bess-tax-basics-holding</guid>
-<description><![CDATA[蓄電所を持っている間は、もうけと関係なくかかる税が2つあります。設備にかかる税と、売上にかかる税です。売上は、卸電力・需給調整・容量の3つの市場から入ります。設備5億円、売上が年1億2,000万円の例で、市場ごとの扱いまで見ます。]]></description>
-<pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="持っている間の税金 ― 設備の税、売上の税、3つの市場のお金" />
-<p>蓄電所を持っている間は、もうけと関係なくかかる税が2つあります。設備にかかる税と、売上にかかる税です。売上は、卸電力・需給調整・容量の3つの市場から入ります。設備5億円、売上が年1億2,000万円の例で、市場ごとの扱いまで見ます。</p>
-<h2>1. 設備の税（固定資産税）</h2>
-<p>固定資産税は、土地や建物、設備を持つ人に、市町村が毎年かける税です。市町村が設備の値打ちを計算し、その1.4%が税になります。</p>
-<p>値打ちは、年がたつと下がります。だから税も下がります。例では、1年目が約655万円です。5年目は約380万円、10年目は約190万円に下がります。</p>
-<p>17年で経費にし終わった後も、設備がある間は税が続きます。20年目は約50万円です。20年の合計は約4,800万円になります。</p>
-<h2>2. 売上の税（事業税）</h2>
-<p>事業税は、会社の事業に都道府県がかける税です。ふつうの事業は、もうけで計算します。電気を売る事業は、売上でも計算する決まりです。蓄電所は、ためた電気を出して売るので、この事業に入ります。</p>
-<p>電気の会社は、大きな設備を持つのに、料金は低く抑えられてきました。もうけで計算すると、事業の大きさのわりに税が小さくなります。そこで1949年から、売上で計算してきました。</p>
-<p>率は、国に回る分も合わせて売上の1.05%です。例では年126万円です。20年の合計は約2,500万円になります。もうけが0円の年にも、同じ率でかかります。建設中はかかりません。納めるのは年度の終わりの後だけでなく、年度の途中にも一度あります。</p>
-<p>設備の税と売上の税を合わせると、1年目は約780万円、20年で約7,300万円です。</p>
-<p>もうけが出た年には、もうけにかかる事業税も加わります。資本金1億円以下の会社なら、蓄電所のもうけの1.85%です。例では、20年を合わせて約2,000万円です。</p>
-<p>本業がある会社も、蓄電所の事業税は本業と分けて計算します。蓄電所が赤字でも、本業の事業税は変わりません。</p>
-<h2>3. 3つの市場のお金に、かかる税は同じです</h2>
-<p>蓄電所の売上は、3つの市場から入ります。電気を売り買いする卸電力市場。電気の過不足をならす需給調整市場。数年先の電気の備えにお金を払う容量市場です。</p>
-<p>どの市場のお金にも、同じ3つの税がかかります。もうけの税、売上の税、消費税です。もうけの税は、3つの市場の売上を足して、経費を引いた残りにかかります。</p>
-<p>市場でちがうのは、代金に足して払ってもらえる物だけです。</p>
-<figure><figcaption><span>図2</span>　100万円の売上に、足して払われる額</figcaption>
-
-<p>3つの市場とも消費税が足されます。需給調整市場では、売上の税の分も足されます。例の数字です。</p></figure>
-<p>消費税は、3つの市場とも足されます。100万円の売上なら、10万円が一緒に入ります。この10万円は、もうけではありません。充電の電気を買う時などに払った消費税を引いて、残りを国に納めます。</p>
-<p>売上の税の分が足されるのは、需給調整市場です。買い手の送配電会社が、代金に足して払います。100万円なら約1万600円です。足してもらうには、自分の税の率を市場に登録しておきます。入札の値段には、この分を入れません。</p>
-<p>卸電力市場と容量市場では、受け取った代金から自分で納めます。100万円なら約1万500円です。</p>
-<h2>4. 自治体で変わるのは、税の率だけです</h2>
-<p>どのお金が売上に入るかは、国の法律で決まっています。全国で同じです。事業の収入は、原則として全部が入ります。外してよい物の一覧も法律にあり、市場の収入はそこにありません。</p>
-<p>都道府県が決められるのは、率です。国の標準は1.05%で、東京都のように少し高い所もあります。納める先は、会社の事務所がある都道府県です。</p>
-<p>国の答えがまだ無いのは、2つです。1つ目は、充電の電気代を売上から引けるか。2つ目は、運用を任せた会社の手数料を、引く前と後のどちらで数えるか。計画では、どちらも引かずに数えておきます。そうすれば、納める額が後から増える心配がありません。</p>
-<h2>5. 運用を任せた時は、契約書で3つを見ます</h2>
-<p>市場の運用を任される会社を、アグリゲーターと呼びます。任せた時は、市場のお金がまずアグリゲーターに入ります。その後、契約に沿ってオーナーに届きます。</p>
-<p>契約書で見る所は3つです。1つ目は、需給調整市場で足された売上の税の分を、オーナーに渡すか。2つ目は、書いてある額に消費税が入っているか。3つ目は、手数料を引く前と後の、どちらをオーナーの売上とするかです。</p>
-<h2>6. 設備を買う時の消費税</h2>
-<p>設備5億円を買う時は、消費税5,000万円を払います。消費税は、売上で預かった額から、買う時に払った額を引いて納めます。払った額が多い年は、差が国から戻ります。</p>
-<figure><figcaption><span>図3</span>　消費税5,000万円の流れ</figcaption>
-
-<p>買う時に払い、申告の後に戻ります。その間は立て替えです。</p></figure>
-<p>戻るのは、決算の後に申告をしてからです。それまで、5,000万円を立て替えます。本業で消費税を納めている会社なら、本業の分と差し引きして、残りが戻ります。</p>
-<p>蓄電所のために新しい会社を作る時は、気をつける所があります。新しい会社は、消費税を納めなくてよい場合があります。その時は、払った5,000万円も戻りません。届け出をして、納める側になっておきます。期限は、会社を作った年度なら、その年度の終わりまでです。2年目からは、設備を買う年度が始まる前です。売上だけから数える簡単な計算（簡易課税）を選んだ会社にも、戻りません。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>資金の計画に、1年目は約780万円の税を入れておきます。</li><li>税理士さんを通して、県税事務所に2つを聞きます。充電の電気代を売上から引けるか。手数料を引く前と後の、どちらを売上とするか。</li><li>アグリゲーターとの契約書で、3つの所がどう書いてあるかを見ます。</li><li>一緒に入る消費税を、毎月の入金から分けておきます。</li><li>新しい会社で買う時は、税理士さんに、消費税の届け出の期限を聞きます。</li></ul>
-<p>次は、選び方です。投資促進税制には、即時償却のほかに、もう1つの選び方があります。<a href="https://www.scix.co.jp/column-bess-tax-basics-choice">57-5</a> で見ます。</p>
-
-<p><b>COLUMN 57</b>この連載は7本です。いま読んだのは5本目です。</p><a href="https://www.scix.co.jp/column-bess-tax-basics-choice"><span><span>次に読む　57-5 選び方</span><span>即時償却と7%控除</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-bess-tax-basics"><span><span>COLUMN 57 全体</span><span>即時償却と、蓄電所にかかる税金を全部解説</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-timing"><span><span>57-1 即時償却</span><span>即時償却のしくみ</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-threshold"><span><span>57-2 5億と15%</span><span>5億円と15%の数え方</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-entity"><span><span>57-3 持ち方</span><span>どの会社で持つか</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-holding"><span><span>57-4 持つ間<span>いまの頁</span></span><span>持っている間の税金</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-choice"><span><span>57-5 選び方</span><span>即時償却と7%控除</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-tax-basics-subsidy"><span><span>57-6 補助金</span><span>補助金と税</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>例の蓄電所は、設備5億円・売上 年1億2,000万円（仮）・経費 年4,000万円（仮）。どれも例の数字。</li><li>固定資産税は、標準の税率1.4%で数えた。設備の評価は、1年目に値段の93.6%、2年目から前の年の87.3%と置いた。20年の合計は約4,818万円。最初の税は、設備を取得した次の1月1日の年度から。</li><li>売上の税1.05%は、県の事業税0.75%と、国の特別法人事業税0.30%を足した標準の率。県の分0.75%は、標準の1.22倍まで高くできる。東京都のように、売上が大きい会社などに少し高い率を使う所もある。126万円は、売上の全部に掛けた数。電気を売るほかの会社から買った電気の代金を引く決まりはあるが、充電の電気に当てはまるかは、国の資料に名指しの答えがない。県税事務所に確かめる。売上が20年同じと置いた。</li><li>もうけの1.85%は、20年のもうけを11億円（売上24億円−経費8億円−設備5億円）と置いた。資本金が1億円を超える会社は、1.85%の代わりに、別の2つの計算（付加価値割0.37%・資本割0.15%）がかかる。</li><li>蓄電所の売上が本業の1割ほどまでで、本業に付いた小さな事業と認められる時は、事業税を本業に含めてよい場合がある。1割以下というだけでは決まらないので、県税事務所に確かめる。</li><li>年度が6か月を超える会社は、年度の途中でも、事業税の申告と納付をする。</li><li>消費税は税率10%。申告の期限は、決算の日の翌日から2か月以内。1,000万円以上の設備を買うと、買った年を入れて3年は、消費税を納めない側に戻れず、簡単な計算（簡易課税）も選べない。年度をまたいで建てる時は、でき上がった年度から3年。</li><li>資本金1,000万円以上で作った会社は、1年目から消費税を納める側になる。</li><li>本業を合わせた売上が年5億円を超える会社や、土地の売買のように消費税のかからない売上が多い会社は、払った消費税の全部は戻らない場合がある。計算の方法で変わるので、税理士さんに確かめる。売り手から受け取るインボイス（適格請求書）も要る。</li><li>3つの市場のお金を全部入れるのは、法律の文からの当社の読み。地方税法は、事業で受け取る額の総額から、補助金・設備を売ったお金・政令に並ぶ物だけを引くと決めている。国の通知も「原則として電気供給業の事業収入に係るすべての収入を含む」とする。需給調整市場を名指しした国の資料と県の手引きは見つからない。18の都府県の手引きは、2026年12月20日に開いた。</li><li>図2の100万円は、税抜きの売上の例。需給調整市場で足す額は、代金×1.05%÷（1−1.05%）で数えて約1万600円。消費税は、この分を足した額の10%。合わせて約111万2,000円になる。</li><li>需給調整市場で売上の税の分を足してもらえるのは、市場に登録した会社が、事業税を売上でも計算する会社の時。</li><li>需給調整市場に自分で登録する会社は、純資産が1,000万円以上で、インボイス（適格請求書）を出せる会社であることが要る（取引規程 第4条）。</li><li>需給調整市場で、出す電気を減らす側に動いた時（充電を含む）と、約束どおりに動けなかった時は、送配電会社へお金を払う。この時は、送配電会社の事業税の分を足して払う。</li><li>容量市場の消費税は、約束の時間に動けなかった時の減額を引いた後の額にかかる。減額が受け取る額を超えた部分には、かからない。</li><li>容量市場で受け取るお金が売上の税の計算に入ることは、電気を売る会社が容量市場に払うお金を引く特例と、その説明から読んだ。この特例は2027年3月31日までに始まる年度が対象で、2026年12月18日の税制改正大綱に、3年延ばす案がある。蓄電所を名指しした国の資料は見つかっていない。</li><li>申告の先は、会社の事務所や事業所がある都道府県。12の手引きは、人のいない発電設備だけがある県には申告しなくてよい、と書いている。蓄電所を名指しした文ではない。</li><li>消費税の説明は、消費税をふつうの計算で納めている会社の時。売上だけから数える簡単な計算（簡易課税）の会社は、納める額の数え方が違う。</li></ul>
-<h2>出典</h2>
-<ul><li>地方税法 第72条の2・第72条の24の2・第72条の24の7・第350条、地方税法施行令 第22条、地方税法施行規則 第3条の14（e-Gov 法令検索）</li><li>令和4年度地方税制改正等に関する地方財政審議会意見（地方財政審議会・令和3年11月16日）<a href="https://www.soumu.go.jp/main_content/000778566.pdf">https://www.soumu.go.jp/main_content/000778566.pdf</a></li><li>償却資産の評価の減価残存率の表（大阪市）<a href="https://www.city.osaka.lg.jp/zaisei/cmsfiles/contents/0000004/4501/P14.pdf">https://www.city.osaka.lg.jp/zaisei/cmsfiles/contents/0000004/4501/P14.pdf</a></li><li>地方税法の施行に関する取扱いについて（道府県税関係）（総務省・平成22年4月1日）<a href="https://www.soumu.go.jp/main_content/000066975.pdf">https://www.soumu.go.jp/main_content/000066975.pdf</a></li><li>電気供給業を行う法人の事業税について（福岡県・令和8年2月）<a href="https://www.pref.fukuoka.lg.jp/uploaded/attachment/277721.pdf">https://www.pref.fukuoka.lg.jp/uploaded/attachment/277721.pdf</a></li><li>電気供給業に係る法人事業税の概要について（千葉県）<a href="https://www.pref.chiba.lg.jp/zeimu/houjinyoushiki/youshiki/documents/toriatukai1.pdf">https://www.pref.chiba.lg.jp/zeimu/houjinyoushiki/youshiki/documents/toriatukai1.pdf</a></li><li>タックスアンサー No.6401（国税庁・令和8年4月1日現在）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6401.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6401.htm</a></li><li>タックスアンサー No.6501（国税庁・令和8年4月1日現在）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm</a></li><li>タックスアンサー No.6502（国税庁・令和8年4月1日現在）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6502.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6502.htm</a></li><li>タックスアンサー No.6503（国税庁）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6503.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6503.htm</a></li><li>タックスアンサー No.6505（国税庁）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm</a></li><li>タックスアンサー No.6601（国税庁）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6601.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6601.htm</a></li><li>タックスアンサー No.6613（国税庁）<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm">https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm</a></li><li>取引規程 第8条・第23条・第72条（日本卸電力取引所）<a href="https://www.jepx.jp/">https://www.jepx.jp/</a></li><li>取引規程（需給調整市場）第48条・第49条（電力需給調整力取引所・2026年7月1日）<a href="https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf">https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf</a></li><li>容量確保契約金額における消費税の取り扱い（電力広域的運営推進機関・2024年4月17日）<a href="https://www.occto.or.jp/market-board/market/files/240417_youryou_consumptiontax.pdf">https://www.occto.or.jp/market-board/market/files/240417_youryou_consumptiontax.pdf</a></li><li>容量確保契約金額に係る収入金課税事業者割合について（電力広域的運営推進機関・2026年7月3日）<a href="https://www.occto.or.jp/various/capacity-market/jitsujukyukanren/sonota_oshiraseassets/20260703_youryou_ratio.pdf">https://www.occto.or.jp/various/capacity-market/jitsujukyukanren/sonota_oshiraseassets/20260703_youryou_ratio.pdf</a></li><li>令和9年度地方税制改正要望事項 収入割の特例措置の延長（経済産業省の要望・総務省のサイトに掲載）<a href="https://www.soumu.go.jp/main_content/001090048.pdf">https://www.soumu.go.jp/main_content/001090048.pdf</a></li><li>令和9年度税制改正大綱（自由民主党・日本維新の会・2026年12月18日）<a href="https://www.jimin.jp/news/policy/214884.html">https://www.jimin.jp/news/policy/214884.html</a></li><li>電気供給業のガイドブック（東京都主税局・令和6年11月）<a href="https://www.tax.metro.tokyo.lg.jp/documents/d/tax/tax-electrical-guide2024">https://www.tax.metro.tokyo.lg.jp/documents/d/tax/tax-electrical-guide2024</a></li><li>電気供給業の手引き（岐阜県・令和6年12月）<a href="https://www.pref.gifu.lg.jp/uploaded/attachment/429028.pdf">https://www.pref.gifu.lg.jp/uploaded/attachment/429028.pdf</a></li><li>電気供給業を行う法人の事業税について（京都地方税機構・令和7年2月）<a href="https://www.pref.kyoto.jp/zeimu/documents/dennkir702.pdf">https://www.pref.kyoto.jp/zeimu/documents/dennkir702.pdf</a></li><li>電気供給業を行う法人の法人事業税の申告について（長崎県・令和8年4月）<a href="https://www.pref.nagasaki.jp/fs/1/0/2/8/2/_/11.R8.4______________.pdf">https://www.pref.nagasaki.jp/fs/1/0/2/8/2/_/11.R8.4______________.pdf</a></li><li>電気供給業を行う法人の法人事業税申告の手引（山口県・令和8年1月一部改正）<a href="https://www.pref.yamaguchi.lg.jp/uploaded/attachment/230612.pdf">https://www.pref.yamaguchi.lg.jp/uploaded/attachment/230612.pdf</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-bess-tax-basics-holding">https://www.scix.co.jp/column-bess-tax-basics-holding</a></p>]]></content:encoded>
-<category>蓄電所の税金,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>
 <media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />

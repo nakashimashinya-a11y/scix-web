@@ -69,7 +69,7 @@ more: Read more: [](/en/column-jcstar)
 
 ### The steps
 
-Our development column splits a project into five phases — site screening; land, residents and permits; connection study and contract; design and procurement; construction and interconnection — and puts the whole at least 2 years, typically 3 to 5. Buying a project that already has a connection study response and secured land starts you at phase 4.
+Our development column runs four tracks side by side — land, the utility, the authorities, and equipment and construction — with the utility's procedure as the backbone. About 2 months of paperwork, the connection study (3 months as a rule) and contract application to acceptance (6 months as a rule) add up to about 11 months to acceptance; it takes longer when applications pile up, and the construction period after that is stated in the study reply. Buying a project that already has a connection study response and secured land starts you after the study.
 
 On the grid side the order is: connection study → contract application → connection approval → cost contribution contract (within one month of approval) → construction → connection. Three rules shape the timing today:
 
@@ -142,7 +142,7 @@ In a transfer of rights you buy the land rights and the grid position and build 
 more: Read more: [](/en/guide-buy-sell)
 
 ### How long does it take to develop a grid-scale battery in Japan?
-At least 2 years, typically 3 to 5, from site screening to interconnection, in our development column. A connection study response lapses one year after the response date if no contract application is filed.
+In our development column, the utility's steps take about 11 months from the paperwork to connection acceptance, longer when applications pile up; the construction period after that is stated in the study reply and varies widely by site. A connection study response lapses one year after the response date if no contract application is filed.
 more: Read more: [](/en/column-development)
 
 ### Where are prices shown?
