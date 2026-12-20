@@ -30,8 +30,8 @@ column	dest	top	end
 /column-bidding-ceiling-market	/catalog/area/tohoku	この記事で天井の下に残った東北の蓄電所も、売りに出ています。	東北の値段の動きを読んだら、東北エリアの売り案件も見ておけます。
 /column-bidding-ceiling-monitoring	/catalog/type/completed	この記事の監視を受けるのは、完成して市場に出ている蓄電所です。	見られ方の年表が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-biz	/catalog/voltage/extra-high-voltage	この記事の30MW超の事業は、特別高圧の蓄電所の規模です。	規模ごとの違いが分かったら、特別高圧の売り案件を見ておけます。
-/column-buyer-check	/catalog/type/completed	この記事のチェックを当てるのは、完成して引き渡される蓄電所です。	チェックの項目を手元に、完成して引き渡される蓄電所を見ておけます。
-/column-buyer-structures	/	この記事の4つの買い方は、売り案件の一覧で段ごとに見比べられます。	買い方の段と器を決めたら、売り案件を一覧で見比べられます。
+/column-buyer-check	/catalog/type/completed	この記事のチェックを当てるのは、完成して引き渡される蓄電所です。	紙で確かめる所が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-buyer-structures	/	この記事の4つの買い方は、売り案件の一覧で段ごとに見比べられます。	どの段で買うかを決めたら、売り案件を一覧で見比べられます。
 /column-capacity-market	/catalog/type/completed	容量市場の約定価格が効いてくるのは、完成して動く蓄電所です。	約定価格の推移が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-capacity-market-battery	/catalog/type/completed	容量市場で受け取るのは、完成して動き出した蓄電所です。	受け取れる額が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-capacity-market-rules	/catalog/type/completed	落札した後の約束を守るのは、完成して動き出した蓄電所です。	落札した後の約束と減る額が分かったら、完成して引き渡される蓄電所を見ておけます。
@@ -130,6 +130,14 @@ column	dest	top	end
 /column-tax-lease	/	即時償却を使えるかは、蓄電所の持ち方でも変わります。	持ち方と即時償却の関係が分かったら、売り案件を一覧で見られます。
 /column-tax-obligations	/	補助金をもらった蓄電所は、売る・貸す時に承認が要ります。	売る・貸す時の承認と報告が分かったら、売り案件を一覧で見られます。
 /column-trading	/	この記事の権利・完成・稼働の段は、売り案件の一覧で段ごとに見られます。	段ごとの書類が分かったら、売り案件を一覧で見比べられます。
+/column-buyer-structures-payment	/	この記事の権利・完成・稼働の段は、売り案件の一覧で段ごとに見られます。	払う時の組み方が分かったら、売り案件を一覧で見ておけます。
+/column-buyer-structures-track	/	この記事の権利・完成・稼働の段は、売り案件の一覧で段ごとに見られます。	「実績」の数の読み方が分かったら、売り案件を一覧で見ておけます。
+/column-buyer-structures-spc	/	この記事の権利・完成・稼働の段は、売り案件の一覧で段ごとに見られます。	会社ごと買う時の条項が分かったら、売り案件を一覧で見ておけます。
+/column-buyer-check-site	/	この記事の権利・完成・稼働の段は、売り案件の一覧で段ごとに見られます。	土地と現地で見る所が分かったら、売り案件を一覧で見ておけます。
+/column-buyer-check-equipment	/	この記事の権利・完成・稼働の段は、売り案件の一覧で段ごとに見られます。	電池と契約で見る所が分かったら、売り案件を一覧で見ておけます。
+/column-buyer-check-contract	/	この記事の権利・完成・稼働の段は、売り案件の一覧で段ごとに見られます。	手付と解除の書き方が分かったら、売り案件を一覧で見ておけます。
+/column-foreign-investor-fefta	/	この記事の権利・完成・稼働の段は、売り案件の一覧で段ごとに見られます。	外為法の届け出が分かったら、売り案件を一覧で見ておけます。
+/column-foreign-investor-tax	/	この記事の権利・完成・稼働の段は、売り案件の一覧で段ごとに見られます。	土地と税の決まりが分かったら、売り案件を一覧で見ておけます。
 /column-transfer	/needs	開発権を譲る側なら、買主がいま探している案件の条件を先に見られます。	手続きが分かったら、買主のリクエストを見ておけます。
 /column-bess-buyer-questions	/	この記事の訊く順番は、売り案件の一覧で権利と完成品を見比べる時にも使えます。	訊く順番が分かったら、売り案件を一覧で見ておけます。
 /column-bess-buyer-questions-grid	/catalog/type/rights	この記事の3つは、売りに出ている権利の案件を見る時にも同じ順で訊けます。	次に訊く3つが分かったら、回答が出た権利渡しの案件を見ておけます。

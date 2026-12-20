@@ -71,7 +71,7 @@ For community consent, open up "we've briefed them": when, to whom, what was exp
 
 Check the delivery route too (containers and transformers of tens of tons on 16-m-class trailers), the ground and hazards, and dated site photos. Only when coordinates, parcel number, photo and actual conditions all match can you talk about "that land."
 
-more: Read more → [The Technical Checks Before You Buy a Grid-Scale Battery Storage Facility](/en/column-buyer-check)
+more: Read more → [Is that “accepted” status real? — check the grid rights on paper before you buy](/en/column-buyer-check)
 
 ## @next
 

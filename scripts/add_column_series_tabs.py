@@ -290,6 +290,22 @@ SERIES = [
         ("project-price-seller", "check", "売る前", "Selling", "出售前"),
         ("pricing", "tag", "系統権", "Grid rights", "系统权"),
     ]),
+    ("COLUMN 46", [
+        ("trading", "home", "全体", "Overview", "总览"),
+        ("transfer", "switch", "権利譲渡", "Transfer", "转让"),
+        ("options", "list", "3つの道", "Options", "3条路"),
+        ("buyer-structures", "tag", "買い方", "Ways to buy", "买法"),
+        ("buyer-structures-payment", "yen", "払い方", "Payment", "付款"),
+        ("buyer-structures-track", "bars", "実績", "Track record", "业绩"),
+        ("buyer-structures-spc", "brief", "会社ごと", "Buy the SPC", "买公司"),
+        ("buyer-check", "check", "系統の紙", "Grid papers", "电网文件"),
+        ("buyer-check-site", "map", "土地と現地", "Site", "现场"),
+        ("buyer-check-equipment", "battery", "電池と契約", "Equipment", "设备"),
+        ("buyer-check-contract", "doc", "手付と解除", "Deposits", "定金"),
+        ("foreign-investor", "globe", "外国の会社", "Foreign buyers", "外资"),
+        ("foreign-investor-fefta", "law", "外為法", "FEFTA", "外汇法"),
+        ("foreign-investor-tax", "calc", "土地と税", "Land & tax", "土地与税"),
+    ]),
 ]
 
 LANGS = {
@@ -384,6 +400,7 @@ NUM_AS = {
     "COLUMN 44": ["COLUMN 44", "44-2", "44-3", "44-6", "44-4", "44-5"],
     "COLUMN 28": ["COLUMN 28", "28-2", "28-4", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
     "COLUMN 40": ["COLUMN 40", "40-2", "40-3", "40-4", "COLUMN 49", "COLUMN 49-2", "COLUMN 49-3", "COLUMN 49-4", "COLUMN 08"],
+    "COLUMN 46": ["COLUMN 46", "COLUMN 08", "COLUMN 07", "COLUMN 39", "COLUMN 39-2", "COLUMN 39-3", "COLUMN 39-4", "COLUMN 37", "COLUMN 37-2", "COLUMN 37-3", "COLUMN 37-4", "COLUMN 24", "COLUMN 24-2", "COLUMN 24-3"],
 }
 
 

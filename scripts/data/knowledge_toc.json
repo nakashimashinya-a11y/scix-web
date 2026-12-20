@@ -881,9 +881,36 @@
           "main": true,
           "num": "39",
           "t": {
-            "ja": "買い方は4つ（権利・完成・実績・器）",
-            "en": "Four ways to buy: rights, completion, record, vehicle",
-            "zh": "四种买法：权利、完工、业绩、容器"
+            "ja": "買い方は4つ（どのリスクを負うか）",
+            "en": "Four ways to buy, and the risks you take",
+            "zh": "4种买法与承担的风险"
+          }
+        },
+        {
+          "slug": "buyer-structures-payment",
+          "of": "buyer-structures",
+          "t": {
+            "ja": "完成渡しの払い方",
+            "en": "Paying for a turnkey plant",
+            "zh": "建成交付的付款方法"
+          }
+        },
+        {
+          "slug": "buyer-structures-track",
+          "of": "buyer-structures",
+          "t": {
+            "ja": "動いている蓄電所の「実績」は、いつの数か",
+            "en": "When is the track record from?",
+            "zh": "“业绩”是哪个时期的数字"
+          }
+        },
+        {
+          "slug": "buyer-structures-spc",
+          "of": "buyer-structures",
+          "t": {
+            "ja": "蓄電所を会社ごと買う時の条項",
+            "en": "Buying the company that owns the plant",
+            "zh": "连同公司一起买储能电站"
           }
         },
         {
@@ -891,9 +918,36 @@
           "main": true,
           "num": "37",
           "t": {
-            "ja": "買う前に確かめる、技術の点",
-            "en": "Technical checks before you buy",
-            "zh": "购买前的技术核查"
+            "ja": "「承諾済み」を紙で確かめる",
+            "en": "Check the grid rights on paper",
+            "zh": "用文件确认电网接入权"
+          }
+        },
+        {
+          "slug": "buyer-check-site",
+          "of": "buyer-check",
+          "t": {
+            "ja": "土地と許可と現地",
+            "en": "Land, permits and the site",
+            "zh": "土地、许可与现场"
+          }
+        },
+        {
+          "slug": "buyer-check-equipment",
+          "of": "buyer-check",
+          "t": {
+            "ja": "電池と電力の契約",
+            "en": "Batteries and power contracts",
+            "zh": "蓄电池与电力合同"
+          }
+        },
+        {
+          "slug": "buyer-check-contract",
+          "of": "buyer-check",
+          "t": {
+            "ja": "手付と解除と撤去",
+            "en": "Earnest money, cancellation and removal",
+            "zh": "定金、解除与拆除"
           }
         },
         {
@@ -901,9 +955,27 @@
           "main": true,
           "num": "24",
           "t": {
-            "ja": "海外の会社が投資する前の関門",
-            "en": "Gates for foreign investors",
-            "zh": "外国资本投资前的关口"
+            "ja": "外国の会社が越える6つの関門",
+            "en": "Six gates for foreign buyers",
+            "zh": "外国公司的6道关口"
+          }
+        },
+        {
+          "slug": "foreign-investor-fefta",
+          "of": "foreign-investor",
+          "t": {
+            "ja": "外為法の届け出",
+            "en": "Notification under FEFTA",
+            "zh": "外汇法的申报"
+          }
+        },
+        {
+          "slug": "foreign-investor-tax",
+          "of": "foreign-investor",
+          "t": {
+            "ja": "土地と税（重要土地法・配当の税）",
+            "en": "Land and tax",
+            "zh": "土地与税"
           }
         }
       ]
@@ -2167,9 +2239,9 @@
           "main": true,
           "num": "46",
           "t": {
-            "ja": "売り買いは、どう進むか（段階と書類）",
-            "en": "How a sale proceeds: stages and documents",
-            "zh": "买卖如何推进：阶段与文件"
+            "ja": "売買の7つの段（案内から名義まで）",
+            "en": "How a sale proceeds: 7 steps",
+            "zh": "买卖如何推进：7个步骤"
           }
         },
         {
@@ -2177,9 +2249,9 @@
           "main": true,
           "num": "34",
           "t": {
-            "ja": "開発の権利を譲るときの手続き",
+            "ja": "開発権を譲る手続き（2つの契約と名義）",
             "en": "Transferring development rights",
-            "zh": "开发权转让的手续"
+            "zh": "开发权的转让手续"
           }
         },
         {
@@ -2187,9 +2259,9 @@
           "main": true,
           "num": "33",
           "t": {
-            "ja": "回答を取ったが建てないときの、3つの道",
-            "en": "Have a study reply but won't build? Three options",
-            "zh": "取得答复但不建设时的3个选项"
+            "ja": "回答を取ったが建てない時の、3つの道",
+            "en": "Have a study reply but won't build? 3 paths",
+            "zh": "取得答复却不建时的3条路"
           }
         },
         {
