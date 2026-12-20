@@ -108,8 +108,7 @@ SERIES = [
         ("investment-tax", "check", "入口", "Entry", "入口"),
         ("investment-tax-law", "law", "条文", "The law", "条文"),
         ("investment-tax-schedule", "calendar", "手続き", "Steps", "手续"),
-        ("investment-tax-practice", "clock", "見積もり", "Estimate", "报价"),
-        ("tax-contract", "brief", "契約と売る時", "Contracts", "合同与出售"),
+        ("investment-tax-practice", "clock", "実務", "Practice", "实务"),
         ("tax-lease", "switch", "持ち方", "Holding", "持有方式"),
         ("subsidies", "gov", "補助金", "Subsidies", "补贴"),
         ("tax-application", "doc", "申し込み", "Applying", "申请"),
@@ -161,6 +160,7 @@ SERIES = [
         ("jcstar", "home", "全体", "Overview", "总览"),
         ("jcstar-devices", "server", "対象機器", "Devices", "对象设备"),
         ("jcstar-auction", "gov", "入札と補助", "Auctions", "拍卖与补贴"),
+        ("jcstar-label", "tag", "ラベルの中身", "The label", "标签内容"),
         ("jcstar-2027", "check", "取得状況", "Who holds", "取得情况"),
         ("jcstar-2027-list", "list", "一覧", "The list", "清单"),
         ("jcstar-2027-existing", "sun", "既設", "Existing", "既有电站"),
@@ -208,6 +208,8 @@ SERIES = [
         ("noise", "home", "全体", "Overview", "总览"),
         ("noise-distance", "pulse", "距離と壁", "Distance", "距离与墙"),
         ("noise-local", "pin", "市と近所", "Neighbours", "市与邻居"),
+        ("noise-measure", "check", "測り方", "Measuring", "测量方法"),
+        ("noise-schedule", "calendar", "日数", "Lead times", "天数"),
     ]),
     ("COLUMN 15", [
         ("balancing-market", "home", "全体", "Overview", "总览"),
@@ -250,6 +252,28 @@ SERIES = [
         ("contracts-startup", "gov", "承諾の後", "After", "承诺之后"),
         ("contracts-tariff", "battery", "特措", "Tariff", "特措"),
         ("contracts-charge", "calc", "発電側課金", "Gen. fee", "发电侧计费"),
+    ]),
+    ("COLUMN 02", [
+        ("revenue", "home", "全体", "Overview", "总览"),
+        ("revenue-payment", "calendar", "入金", "Payments", "入账"),
+        ("regional-revenue", "map", "管区", "By area", "分区"),
+        ("biz", "bars", "大きさ", "By size", "规模"),
+        ("cashflow", "calc", "20年", "20 years", "20年"),
+        ("long-term-contract", "switch", "トーリング", "Tolling", "Tolling"),
+        ("long-term-contract-japan", "list", "国内の例", "In Japan", "国内例子"),
+        ("financing", "yen", "現金", "Cash", "现金"),
+        ("financing-collateral", "law", "担保", "Collateral", "担保"),
+        ("financing-cases", "doc", "借入の例", "Loans", "借款例子"),
+        ("financing-review", "check", "審査", "Review", "审查"),
+    ]),
+    ("COLUMN 58", [
+        ("bess-buyer-questions", "home", "全体", "Overview", "总览"),
+        ("bess-buyer-questions-grid", "bolt", "系統", "Grid", "电网"),
+        ("bess-buyer-questions-land", "map", "土地", "Land", "土地"),
+        ("bess-buyer-questions-site", "truck", "現地", "Site", "现场"),
+        ("bess-buyer-questions-equipment", "battery", "機器と名義", "Equipment", "设备与名义"),
+        ("bess-buyer-questions-operating", "pulse", "稼働済み", "Operating", "已运行"),
+        ("bess-buyer-questions-unasked", "search", "訊かない事", "Unasked", "少问的事"),
     ]),
 ]
 
@@ -336,12 +360,13 @@ SUB_FROM = {"COLUMN 57": 1}
 
 # 番号の札が「n-k」の並びにならない連載（古い頁を組み直した組）は、頁の並びのとおりの札を書く
 NUM_AS = {
-    "COLUMN 14": ["COLUMN 14", "14-2", "14-3", "COLUMN 52", "COLUMN 52-2", "COLUMN 52-3", "COLUMN 52-4"],
     "COLUMN 32": ["COLUMN 32", "COLUMN 26", "COLUMN 42", "32-2", "COLUMN 43", "32-3", "32-4"],
     "COLUMN 28": ["COLUMN 28", "28-2", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
+    "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "22-2", "COLUMN 20", "COLUMN 20-2", "22-3", "COLUMN 31"],
     "COLUMN 19": ["COLUMN 19", "COLUMN 13", "19-4", "COLUMN 21", "19-5", "19-2", "19-3"],
     "COLUMN 15": ["COLUMN 15", "15-2", "COLUMN 25", "15-4", "COLUMN 29", "COLUMN 16", "15-3"],
-    "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "COLUMN 45-5", "22-2", "COLUMN 20", "COLUMN 20-2", "22-3", "COLUMN 31"],
+    "COLUMN 02": ["COLUMN 02", "02-2", "COLUMN 35", "COLUMN 05", "COLUMN 07", "COLUMN 30", "COLUMN 30-2", "COLUMN 38", "COLUMN 38-2", "COLUMN 38-3", "COLUMN 38-4"],
+    "COLUMN 14": ["COLUMN 14", "14-2", "14-3", "14-4", "COLUMN 52", "COLUMN 52-2", "COLUMN 52-3", "COLUMN 52-4"],
 }
 
 

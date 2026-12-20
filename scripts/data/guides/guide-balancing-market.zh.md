@@ -26,7 +26,7 @@ modified: 2026-12-20
 
 运营这个市场的是EPRX，正式名称为一般社团法人 电力供需调整力交易所，配合2024年4月辅助服务市场全部商品开始交易而承担运营。EPRX与JEPX（日本批发电力交易所）是彼此独立的另一法人、另一市场。储能面对三个市场：JEPX买卖电量（kWh），EPRX交易调整力（ΔkW＝待命），容量市场（OCCTO运营）确保未来的供给力（kW）。储能的事业性，取决于如何组合这三个市场。
 
-more: 详见：[辅助服务市场是什么 ― 5种待命，以及复合商品的机制](/zh-column-balancing-market)／[EPRX（电力供需调整力交易所）是什么](/zh-column-eprx)／[储能的三大收益来源](/zh-column-revenue)
+more: 详见：[辅助服务市场是什么 ― 5种待命，以及复合商品的机制](/zh-column-balancing-market)／[EPRX（电力供需调整力交易所）是什么](/zh-column-eprx)／[储能电站的收益有多少](/zh-column-revenue)
 
 ## 五项商品，与储能最擅长的一次调频
 
@@ -106,7 +106,7 @@ more: 详见：[EPRX是什么（参与流程）](/zh-column-eprx)／[未能履�
 
 - 想买的方：已取得接入系统研究答复的项目，可在[蓄电所市场（Chikudensho Market）](https://dealroom.scix.co.jp/en)无需登记查看项目名称、所在县市、规模、电压、购买方式、手续阶段、预计投运时间与照片。
 - 想卖的方（持有已取得接入系统研究答复的项目）：本公司收购，或为您介绍买方。→ [联系我们](/zh-contact)
-- 从收入整体读：[储能的三大收益来源](/zh-column-revenue)／[储能电站的分区收益](/zh-column-regional-revenue)
+- 从收入整体读：[储能电站的收益有多少](/zh-column-revenue)／[储能电站的销售额，各分区差多少](/zh-column-regional-revenue)
 - 术语：[术语表](/zh-glossary)／全部专栏：[洞见](/zh-knowledge)
 
 ## @faq

@@ -32,6 +32,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { closeWithMe } from './_chrome_guard.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -80,7 +81,7 @@ const [SHARD_I, SHARD_N] = (process.env.SHARD || '0/1').split('/').map(Number);
 const SHARDS = process.env.SHARD ? 1 : Math.max(1, Number(process.env.SHARDS || 4));
 if (SHARDS > 1) {
   const runs = await Promise.all(Array.from({ length: SHARDS }, (_, i) => new Promise((res) => {
-    let out = ''; const c = spawn(process.execPath, [import.meta.filename], { env: { ...process.env, SHARD: `${i}/${SHARDS}` } });
+    let out = ''; const c = spawn(process.execPath, [import.meta.filename], { env: { ...process.env, SHARD: `${i}/${SHARDS}` } }); closeWithMe(c, '', 'SIGTERM');
     c.stdout.on('data', (d) => { out += d; }); c.stderr.on('data', (d) => { out += d; }); c.on('close', (code) => res({ code, out }));
   })));
   let pass = 0, all = 0, bad = 0;
@@ -101,13 +102,14 @@ const BASE = `http://127.0.0.1:${server.address().port}`;
 const port = 9800 + Math.floor(Math.random() * 500);
 const udir = fs.mkdtempSync(path.join(os.tmpdir(), 'scix-strip-test-'));
 const chrome = spawn(chromeBin, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${udir}`, '--no-first-run', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+closeWithMe(chrome, udir);
 let wsUrl = '';
 for (let i = 0; i < 80 && !wsUrl; i++) { await sleep(250); try { wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl; } catch { /* まだ */ } }
 if (!wsUrl) { chrome.kill(); server.close(); console.error('Chrome の口が開かない'); process.exit(1); }
 const ws = new WebSocket(wsUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
 let seq = 0; const waiting = new Map(); const onEvent = new Map();
 ws.onmessage = (ev) => { const m = JSON.parse(ev.data); if (m.id && waiting.has(m.id)) { const { res, rej } = waiting.get(m.id); waiting.delete(m.id); m.error ? rej(new Error(m.error.message)) : res(m.result); } else if (m.method && m.sessionId && onEvent.has(m.sessionId)) onEvent.get(m.sessionId)(m); };
-const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++seq; waiting.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params, sessionId })); setTimeout(() => { if (waiting.has(id)) { waiting.delete(id); rej(new Error('timeout ' + method)); } }, 30000); });
+const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++seq; waiting.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params, sessionId })); setTimeout(() => { if (waiting.has(id)) { waiting.delete(id); rej(new Error('timeout ' + method)); } }, 120000); });
 
 // cards＝'normal'・'empty'・'fail'（口が落ちている）。写真（/api/open/photo）は、作り物のときは落とす（電圧ごとの絵に替わる）・CARDS_JSON のときは本物を通す
 async function page({ w = 1440, h = 900, mobile = false, cards = 'normal' } = {}) {

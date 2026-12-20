@@ -26,7 +26,7 @@ Grid-scale battery revenue does not come from a single market. It is built by "s
 
 How you design the balance across the three markets is the biggest variable affecting IRR (internal rate of return). Taking part in all three at once needs advanced operational expertise, so many project owners use aggregators (market trading agents).
 
-more: Read more: [3 Revenue Sources for Battery Storage — JEPX, Balancing Market & Capacity Market Stacking Strategy](/en/column-revenue)
+more: Read more: [How much does a battery storage plant earn? — Stacking earnings from 3 markets (revenue stacking)](/en/column-revenue)
 
 ## How much it earns — the area decides
 
@@ -43,7 +43,7 @@ ScienceX calculated, from published data, what one 2 MW / 8 MWh battery storage 
 
 more: Read more: [Where, and how much, can a 2MW battery storage plant earn?](/en/column-bess-earnings)
 more: Compare the areas month by month: [Revenue in your area, and what you keep](/en/column-bess-earnings-areas)
-more: An earlier column that tallied the 12 months from July 2025 to June 2026 (its figures differ from the above): [Read the 12-month tally by area](/en/column-regional-revenue)
+more: A column comparing the areas over the 3 months after the ¥10 cap, and the events behind the gaps: [How much does battery storage revenue differ by area?](/en/column-regional-revenue)
 
 ## What it costs to build — read it per kWh
 
@@ -57,28 +57,26 @@ When you line up quotations, first restate them all on a kWh basis, then ask eac
 
 more: Read more: [Construction cost of a grid-scale battery: how much per kWh?](/en/column-construction-cost)
 
-## Scale changes the business — over 30 MW vs 2 MW
+## Size changes which markets are open — 2 MW and 30 MW
 
-- Above 30 MW there are two fundamentally different business models: the LDA type, which bids in the Long-Term Decarbonized Power Source Auction, and the full merchant type, which does not. Even for the same 50 MW project, the revenue structure, risk profile and financing approach differ entirely.
-- A 2 MW unit cannot take part in the LDA (minimum requirement 30 MW+), so it is a full merchant project that recovers all investment through market revenue. From Round 3 the LDA also requires continuous operation of 6 hours or more.
-- On financing: the LDA type's 20-year fixed income makes project finance DSCR structuring easier; the full merchant type faces high project-finance hurdles because market revenue is hard to forecast, so corporate finance is the practical option in most cases.
-- The FY2024 grid-scale battery system price was 54,000 yen/kWh, about 13% below the previous year's 62,000 yen/kWh.
+- Below 2,000 kW a plant connects at high voltage; at 2,000 kW or more, at extra-high voltage. Some 2 MW-class plants are built at 1,999 kW to stay below 2,000 kW.
+- A 2 MW plant earns in 3 markets: wholesale, balancing and capacity. The balancing market has an offline category of Primary Reserve that high-voltage batteries of 1 MW to under 10 MW can enter without a dedicated communication line to the grid operator. A tolling agreement has been signed for a 1,997 kW high-voltage plant.
+- At 30 MW or more, a plant can also bid in the Long-Term Decarbonization Power Source Auction (LDA), which pays a new plant a fixed amount every year for 20 years. Batteries must have 30 MW or more of output and be able to run for 6 hours or more in a row. In return, about 90% of earnings from the other markets is paid back. In Round 3, 46% of the battery capacity that applied won.
+- The work of a loan review and contracts does not shrink with the size of the plant. Project finance on a single 2 MW plant is heavy, and loans that bundle several high-voltage plants have appeared.
 
-At any scale and under either strategy, low grid connection costs are the biggest lever for profitability. Projects with low connection costs raise the probability of an LDA award and directly boost IRR for full merchant.
-
-more: Read more: [30MW+ vs 2MW — Completely Different Battery Business Models by Scale](/en/column-biz)
+more: Read more: [How do 2MW and 30MW battery storage plants differ in how they earn?](/en/column-biz)
 
 ## Reading the 20-year cash flow — IRR and DSCR
 
-The column explains an investment decision framework rather than numbers for any specific project.
+We check how to read the two numbers with assumed figures.
 
-- **IRR (internal rate of return)** is the discount rate at which the present value of 20 years of cash flow equals the investment amount.
-- **DSCR (debt service coverage ratio)** is annual net cash flow ÷ annual debt service. Below 1.0, that year's debt service cannot be met. It is the metric lenders value most in project finance.
-- The LDA type receives fixed capacity payments over 20 years, and about 10% of market revenue remains on top as additional income. Only market trading profits are subject to refund; the LDA capacity payment itself stays 100% with the operator. The full merchant type captures 100% of the revenue from the three markets, and, without 20-year fixed income, bears all of the market price fluctuation risk.
-- The variable with the greatest impact on IRR is grid connection construction cost. For the same 50 MW project, 200 million yen versus 2 billion yen in connection costs creates a 1.8 billion yen gap in total investment.
-- For a 20-year model, the column recommends examining base, optimistic and conservative cases for six variables: connection cost, the battery cell price decline rate, the JEPX spread, the balancing-market clearing rate and unit price, the capacity-market clearing price, and interest rates.
+- The years to get your money back are the purchase price ÷ the amount left each year. Buy for ¥400 million with ¥80 million left each year, and it takes 5 years.
+- **IRR (internal rate of return)** is the return across all 20 years. Buy for ¥400 million with the same amount left every year for 20 years: ¥80 million a year gives about 19%, ¥40 million about 8%, ¥20 million about 0%.
+- **DSCR (debt service coverage ratio)** is the cash left in a year ÷ that year's principal and interest. Below 1, you cannot repay without adding cash. Borrow ¥300 million over 10 years at 2.5% and the repayment is about ¥34.3 million a year; with ¥40 million left, DSCR is about 1.2.
+- The amount left each year changes a lot with the months it is based on. For one 2 MW / 8 MWh plant in Kyushu, the money left in hand was about ¥287 million over the 12 months from December 2025 to November 2026, and about ¥148 million when the September–November average after the ¥10 cap is multiplied by 12.
+- What goes into IRR and DSCR is the money left in hand minus the aggregator's fee, maintenance, insurance, land rent and tax.
 
-more: Read more: [20-Year Cash Flow Structure for Battery Business — Understanding IRR & DSCR](/en/column-cashflow)
+more: Read more: [20 years of cash flow at a battery storage plant — How to read IRR and DSCR](/en/column-cashflow)
 
 ## What to watch — rule changes that move the revenue
 
@@ -87,7 +85,7 @@ more: Read more: [20-Year Cash Flow Structure for Battery Business — Understan
 - The price of standby is set by the amount batteries offer against the amount the grid operators buy. In November 2026, in Hokkaido, Tohoku, Hokuriku, Kansai, Chugoku and Shikoku the batteries on offer still fell short of the amount to buy; in Tokyo, Chubu and Kyushu they exceeded it. As more batteries start operating, prices can fall even in areas where they are high today. Not relying on Primary Reserve alone — combining the composite product, other products and the capacity market — is the shape that keeps earning.
 - The capacity market comes with obligations. Failure to meet the capacity-securing requirements carries an economic penalty; the floor is not "revenue you receive" but "revenue in exchange for obligations".
 
-more: Read more: [3 Revenue Sources for Battery Storage (Pocket 2, balancing market)](/en/column-revenue)
+more: Read more: [How much does a battery storage plant earn?](/en/column-revenue)
 more: Related: [Balancing Market Price Cap Falls to ¥10 — What Disappears](/en/column-price-cap)
 
 ## @next
@@ -103,7 +101,7 @@ On ScienceX's calculation for November 2026, one 2 MW / 8 MWh unit offered to al
 more: Read more: [](/en/column-bess-earnings)
 
 ### What is battery revenue stacking?
-Building revenue not from one market but by layering three: JEPX arbitrage, the balancing market and the capacity market. How the balance across the three is designed is the biggest variable affecting IRR.
+Building revenue not from one market but by layering three: JEPX arbitrage, the balancing market and the capacity market. The same electricity cannot be sold twice for the same time, so the aggregator decides every 30 minutes whether to sell electricity or standby.
 more: Read more: [](/en/column-revenue)
 
 ### What does grid-scale battery storage cost per kWh in Japan?
@@ -111,9 +109,9 @@ The METI study group's FY2024 average for subsidised projects is 68,000 yen/kWh,
 more: Read more: [](/en/column-construction-cost)
 
 ### How are IRR and DSCR used to compare battery storage projects?
-IRR is the discount rate that sets the present value of 20 years of cash flow equal to the investment amount; DSCR is annual net cash flow ÷ annual debt service, and below 1.0 that year's debt service cannot be met. The LDA type's 20-year fixed capacity payment allows DSCR structuring similar to solar FIT; the full merchant type risks years where DSCR falls below 1.0 due to market fluctuations, which makes project finance difficult. For either, the variable with the greatest impact on IRR is grid connection construction cost.
+IRR is the return across all 20 years; DSCR is the cash left in a year ÷ that year's principal and interest, and below 1 that year cannot be repaid without adding cash. Lenders check that DSCR stays above 1 even in a bad year. The level they ask for is set by each lender and project; there is no published fixed value. Always check which months the yearly amount is based on.
 more: Read more: [](/en/column-cashflow)
 
 ### Can a 2 MW battery bid in the LDA?
-No. The LDA has a minimum requirement of 30 MW+, so a 2 MW unit is a full merchant project that recovers its investment through market revenue.
+No. The LDA requires 30 MW or more of output, so a 2 MW plant earns in the wholesale, balancing and capacity markets. A fixed income is still possible through a tolling agreement; one has been signed for a 1,997 kW high-voltage plant.
 more: Read more: [](/en/column-biz)
