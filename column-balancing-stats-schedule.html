@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>値段が一度に動く日は、前もって分かるか ― 決まりの変わり目は資料に先に出る｜サイエンスエックス</title>
+<meta name="description" content="日々の上がり下がりは読めません（54-4）。けれども、値段が一度に大きく動く日は、決まりの変わり目でした。変わり目は、前もって公開の資料に出ていました。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/column-balancing-stats-schedule">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-balancing-stats-schedule">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-balancing-stats-schedule">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-balancing-stats-schedule">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-balancing-stats-schedule">
+<meta property="og:type" content="article">
+<meta property="og:title" content="値段が一度に動く日は、前もって分かるか ― 決まりの変わり目は資料に先に出る｜サイエンスエックス">
+<meta property="og:description" content="日々の上がり下がりは読めません（54-4）。けれども、値段が一度に大きく動く日は、決まりの変わり目でした。変わり目は、前もって公開の資料に出ていました。">
+<meta property="og:url" content="https://www.scix.co.jp/column-balancing-stats-schedule">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="値段が一度に動く日は、前もって分かるか ― 決まりの変わり目は資料に先に出る｜サイエンスエックス">
+<meta name="twitter:description" content="日々の上がり下がりは読めません（54-4）。けれども、値段が一度に大きく動く日は、決まりの変わり目でした。変わり目は、前もって公開の資料に出ていました。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-12-21">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "値段が一度に動く日は、前もって分かるか ― 決まりの変わり目は資料に先に出る｜サイエンスエックス",
+  "description": "日々の上がり下がりは読めません（54-4）。けれども、値段が一度に大きく動く日は、決まりの変わり目でした。変わり目は、前もって公開の資料に出ていました。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "中島 晋也",
+    "url": "https://www.scix.co.jp/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://www.scix.co.jp/column-balancing-stats-schedule",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 54",
+    "url": "https://www.scix.co.jp/column-balancing-stats"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://www.scix.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ナレッジ",
+      "item": "https://www.scix.co.jp/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "需給調整市場の全体ガイド",
+      "item": "https://www.scix.co.jp/guide-balancing-market"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "値段が一度に動く日は、前もって分かるか ― 決まりの変わり目は資料に先に出る",
+      "item": "https://www.scix.co.jp/column-balancing-stats-schedule"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 54 の頁"><button type="button" class="sxgo" data-d="l" aria-label="前へ" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/column-balancing-stats" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">全体</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-quantity" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxt">買う量</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-bids" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxt">上限</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-daily" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="sxt">日々</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-abroad" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="sxt">経験則</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-connections" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-60 12 12)"/></svg></span><span class="sxt">原子力</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-areas" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxt">管区</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-offline" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg></span><span class="sxt">枠の埋まり</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-offline-price" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></span><span class="sxt">枠の値段</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-tertiary2" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="sxt">三次②</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-schedule" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxt">予定</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-areas-east" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="sxt">東の管区</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-areas-west" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="sxt">西の管区</span></a></li><li><a class="sxa" target="_top" href="/column-balancing-stats-abroad-cases" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4M12 8v4l3 2"/></svg></span><span class="sxt">海外の例</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="次へ" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/" style="color:#555555;text-decoration:none">ホーム</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge" style="color:#555555;text-decoration:none">ナレッジ</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge#cat-balancing" style="color:#555555;text-decoration:none">需給調整市場</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/guide-balancing-market" style="color:#555555;text-decoration:none">需給調整市場の全体ガイド</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">値段が一度に動く日は、前もって分かるか ― 決まりの変わり目は資料に先に出る</span></nav>
+<div class="article-header c57head">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 54-11</span>
+      <span class="header-tag">需給調整市場の値段が動く理由</span>
+      <time class="header-date" datetime="2026-12-21">2026.12.21</time>
+    </div>
+    <h1>値段が一度に動く日は、前もって分かるか <br><span class="c57sub">― 決まりの変わり目は資料に先に出る</span></h1>
+  </div>
+</div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">答え</span>決まりの変わり目は、始まる4日〜2か月前に公開の資料に出ていました</h2>
+<figure class="c57fig c57big c57-fig cstat-f54_11-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">図1</span>　予告から始まりまでの日数</figcaption><style>figure.cstat-f54_11-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cstat-f54_11-1 svg.c57-svg{display:block;width:100%;height:auto}figure.cstat-f54_11-1 .c57n{display:none}@media(max-width:900px){figure.cstat-f54_11-1 .c57w{display:none}figure.cstat-f54_11-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cstat-f54_11-1 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 596" role="img" aria-label="5つの変わり目の、資料に出た日から始まった日までの日数" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cstat-f54_11-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cstat-f54_11-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cstat-f54_11-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cstat-f54_11-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cstat-f54_11-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cstat-f54_11-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cstat-f54_11-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cstat-f54_11-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cstat-f54_11-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cstat-f54_11-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cstat-f54_11-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cstat-f54_11-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cstat-f54_11-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cstat-f54_11-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cstat-f54_11-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cstat-f54_11-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cstat-f54_11-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cstat-f54_11-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cstat-f54_11-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><line x1="360" y1="50" x2="360" y2="536" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="360" y="558" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600">70</text><line x1="441.4" y1="50" x2="441.4" y2="536" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="441.4" y="558" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600">60</text><line x1="522.9" y1="50" x2="522.9" y2="536" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="522.9" y="558" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600">50</text><line x1="604.3" y1="50" x2="604.3" y2="536" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="604.3" y="558" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600">40</text><line x1="685.7" y1="50" x2="685.7" y2="536" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="685.7" y="558" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600">30</text><line x1="767.1" y1="50" x2="767.1" y2="536" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="767.1" y="558" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600">20</text><line x1="848.6" y1="50" x2="848.6" y2="536" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="848.6" y="558" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600">10</text><line x1="930" y1="50" x2="930" y2="536" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="930" y="558" font-size="14.5" fill="#0B1530" text-anchor="middle" font-weight="600">0</text><text x="645" y="581.8" font-size="14.5" fill="#4A5568" text-anchor="middle" font-weight="700">始まる日までの日数</text><line x1="930" y1="42" x2="930" y2="536" stroke="#1F2A48" stroke-width="2.4" stroke-linecap="round"/><text x="930" y="37.8" font-size="14.5" fill="#1F2A48" text-anchor="middle" font-weight="800">始まり</text><text x="24" y="108.8" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">東の一次調整力の必要量の見直し</text><rect x="368.1" y="99" width="561.9" height="10" rx="5" fill="#D6E6F8"/><circle cx="368.1" cy="104" r="8" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="368.1" y="65.6" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="368.1" dy="0">69日前</tspan><tspan x="368.1" dy="18.2">会議の議題</tspan></text><circle cx="425.1" cy="104" r="8" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="425.1" y="131.3" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="425.1" dy="0">62日前</tspan><tspan x="425.1" dy="18.2">決まった</tspan></text><circle cx="710.1" cy="104" r="8" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="710.1" y="65.6" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="710.1" dy="0">27日前</tspan><tspan x="710.1" dy="18.2">新しい必要量</tspan></text><text x="24" y="204.8" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">上限15円</text><rect x="522.9" y="195" width="407.1" height="10" rx="5" fill="#D6E6F8"/><circle cx="522.9" cy="200" r="8" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="522.9" y="161.6" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="522.9" dy="0">50日前</tspan><tspan x="522.9" dy="18.2">案</tspan></text><circle cx="628.7" cy="200" r="8" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="628.7" y="227.3" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="628.7" dy="0">37日前</tspan><tspan x="628.7" dy="18.2">取引所の公表</tspan></text><text x="24" y="300.8" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">上限10円</text><rect x="531" y="291" width="399" height="10" rx="5" fill="#D6E6F8"/><line x1="320" y1="296" x2="531" y2="296" stroke="#7D8797" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/><line x1="330" y1="296" x2="323" y2="296" stroke="#7D8797" stroke-width="2" stroke-linecap="round"/><polygon points="316,296 323,292.1 323,299.9" fill="#7D8797"/><text x="326" y="283.3" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">約7か月前に条件つき</text><circle cx="531" cy="296" r="8" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="531" y="257.6" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="531" dy="0">49日前</tspan><tspan x="531" dy="18.2">案</tspan></text><circle cx="661.3" cy="296" r="8" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="661.3" y="323.3" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="661.3" dy="0">33日前</tspan><tspan x="661.3" dy="18.2">取引所の公表</tspan></text><text x="24" y="396.8" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">揚水発電所の契約</text><rect x="465.9" y="387" width="464.1" height="10" rx="5" fill="#D6E6F8"/><circle cx="465.9" cy="392" r="8" fill="#FFFFFF" stroke="#1F2A48" stroke-width="2"/><text x="465.9" y="353.6" font-size="14" fill="#4A5568" text-anchor="middle" font-weight="800"><tspan x="465.9" dy="0">57日前</tspan><tspan x="465.9" dy="18.2">東京の案（国の専門会合）</tspan></text><circle cx="832.3" cy="392" r="8" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="832.3" y="419.3" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="832.3" dy="0">12日前</tspan><tspan x="832.3" dy="18.2">中国で始まる日が出た</tspan></text><circle cx="897.4" cy="392" r="8" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="907.4" y="353.6" font-size="14" fill="#0B1530" text-anchor="end" font-weight="800"><tspan x="907.4" dy="0">4日前</tspan><tspan x="907.4" dy="18.2">東京で始まる日が出た</tspan></text><text x="24" y="492.8" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800">関西の買う量の増加</text><rect x="636.9" y="483" width="293.1" height="10" rx="5" fill="#D6E6F8"/><circle cx="636.9" cy="488" r="8" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="636.9" y="449.6" font-size="14" fill="#0B1530" text-anchor="middle" font-weight="800"><tspan x="636.9" dy="0">36日前</tspan><tspan x="636.9" dy="18.2">関西の送配電会社が図で予告</tspan></text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 632" role="img" aria-label="5つの変わり目の、資料に出た日から始まった日までの日数" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cstat-f54_11-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cstat-f54_11-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cstat-f54_11-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cstat-f54_11-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cstat-f54_11-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cstat-f54_11-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cstat-f54_11-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cstat-f54_11-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cstat-f54_11-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cstat-f54_11-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cstat-f54_11-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cstat-f54_11-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cstat-f54_11-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cstat-f54_11-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cstat-f54_11-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cstat-f54_11-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cstat-f54_11-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cstat-f54_11-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cstat-f54_11-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="12" y="43.8" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">東の一次調整力の必要量の見直し</text><line x1="30" y1="64.8" x2="320" y2="64.8" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><rect x="34.1" y="59.8" width="285.9" height="10" rx="5" fill="#D6E6F8"/><line x1="320" y1="54.8" x2="320" y2="74.8" stroke="#1F2A48" stroke-width="2.4" stroke-linecap="round"/><circle cx="34.1" cy="64.8" r="6" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><circle cx="63.1" cy="64.8" r="6" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><circle cx="208.1" cy="64.8" r="6" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="22" y="93.7" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">69日前　会議の議題</text><text x="22" y="113.2" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">62日前　決まった</text><text x="22" y="132.8" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">27日前　新しい必要量</text><text x="12" y="167.3" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">上限15円</text><line x1="30" y1="188.3" x2="320" y2="188.3" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><rect x="112.9" y="183.3" width="207.1" height="10" rx="5" fill="#D6E6F8"/><line x1="320" y1="178.3" x2="320" y2="198.3" stroke="#1F2A48" stroke-width="2.4" stroke-linecap="round"/><circle cx="112.9" cy="188.3" r="6" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><circle cx="166.7" cy="188.3" r="6" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="22" y="217.2" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">50日前　案</text><text x="22" y="236.7" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">37日前　取引所の公表</text><text x="12" y="271.2" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">上限10円</text><line x1="30" y1="292.3" x2="320" y2="292.3" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><rect x="117" y="287.3" width="203" height="10" rx="5" fill="#D6E6F8"/><line x1="320" y1="282.3" x2="320" y2="302.3" stroke="#1F2A48" stroke-width="2.4" stroke-linecap="round"/><circle cx="117" cy="292.3" r="6" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><circle cx="183.3" cy="292.3" r="6" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="22" y="321.1" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">49日前　案</text><text x="22" y="340.7" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">33日前　取引所の公表</text><text x="22" y="360.2" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">約7か月前に条件つき</text><text x="12" y="394.7" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">揚水発電所の契約</text><line x1="30" y1="415.8" x2="320" y2="415.8" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><rect x="83.9" y="410.8" width="236.1" height="10" rx="5" fill="#D6E6F8"/><line x1="320" y1="405.8" x2="320" y2="425.8" stroke="#1F2A48" stroke-width="2.4" stroke-linecap="round"/><circle cx="83.9" cy="415.8" r="6" fill="#FFFFFF" stroke="#1F2A48" stroke-width="2"/><circle cx="270.3" cy="415.8" r="6" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><circle cx="303.4" cy="415.8" r="6" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="22" y="444.6" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">57日前　東京の案（国の専門会合）</text><text x="22" y="464.2" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">12日前　中国で始まる日が出た</text><text x="22" y="483.7" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">4日前　東京で始まる日が出た</text><text x="12" y="518.2" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">関西の買う量の増加</text><line x1="30" y1="539.3" x2="320" y2="539.3" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><rect x="170.9" y="534.3" width="149.1" height="10" rx="5" fill="#D6E6F8"/><line x1="320" y1="529.3" x2="320" y2="549.3" stroke="#1F2A48" stroke-width="2.4" stroke-linecap="round"/><circle cx="170.9" cy="539.3" r="6" fill="#1F2A48" stroke="#1F2A48" stroke-width="2"/><text x="22" y="568.1" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">36日前　関西の送配電会社が図で予告</text><text x="12" y="601.7" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600"><tspan x="12" dy="0">棒は、資料に出た日から始まった日まで</tspan><tspan x="12" dy="17.6">（右の端が始まり）</tspan></text></svg></div><p class="c57figline">5つの変わり目ごとに、資料に出た日から始まった日までを横の棒で並べました。</p></figure>
+<!-- c57-top:end -->
+</div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">日々の上がり下がりは読めません（<a class="c57x" target="_top" href="/column-balancing-stats-daily">54-4</a>）。けれども、値段が一度に大きく動く日は、決まりの変わり目でした。変わり目は、前もって公開の資料に出ていました。</p>
+<h2 id="s1">1. 大きな変わり目は、4日〜69日前に出ていました</h2>
+<p>当社は、5つの大きな変わり目を確かめました。どれも、始まる4日〜69日前に、公開の資料に出ています。</p>
+<p>東日本の一次調整力の必要量の決め方は、2026年10月1日に変わりました。69日前に会議の議題に出て、62日前に決まりました。新しい必要量は、27日前に出ました。</p>
+<p>上限の15円は50日前、10円は49日前に案が出ました。取引所の公表は、37日前と33日前です。10円は、約7か月前にも条件つきで示されていました。</p>
+<h2 id="s2">2. 揚水発電所の契約は、直前に出ることがあります</h2>
+<p>送配電会社が揚水発電所を契約で確保する話は、始まる日が出るのが遅めでした。中国の管区は12日前、東京の管区は4日前でした。</p>
+<p>ただ、東京の契約（最大120万kW）の案は、57日前の3月30日に国の専門会合の資料に出ていました。量の見当は、早くから付いたことになります。</p>
+<p>関西の買う量が増えた件（2026年11月4日から）は、36日前に関西の送配電会社が図で予告していました。</p>
+<h2 id="s3">3. 出る所は、決まっています</h2>
+<p>必要量の決め方の見直しは、電力広域的運営推進機関の需給調整市場検討小委員会に出ます。上限の変更は、資源エネルギー庁の作業部会と電力安定供給ワーキンググループです。</p>
+<p>揚水発電所の契約は、電力・ガス取引監視等委員会の専門会合に出ます。買う量の決まりの変更と必要量の新しい版は、取引所（EPRX）のお知らせと「調整力必要量」に載ります。</p>
+<p>取引所のお知らせから始まりまでは、揚水発電所の契約や市場の外の分を引く件で1〜8日でした。上限の変更で33〜37日、東の必要量の見直しで27日です。</p>
+<p>揚水発電所の点検で買う量が増える日は、送配電会社のお知らせと、発電所の停止の公表で分かります。上限を変える時は、実需給の2週間前までに EPRX の頁に出ます。</p>
+<h2 id="s4">4. 値段が先回りして動いた形は、見えませんでした</h2>
+<p>予告から始まりまでの間に、値段が先に動いた形は見えませんでした。値段が動いたのは、実際に変わった日か、その後です。</p>
+<p>東の一次調整力の必要量が変わった10月1日を見ます。東京の買う量は、前の週の平均443MWから275MWに減りました。値段は、4.82円から3.71円に下がりました。東北も、買う量は165MWから112MWに減りました。値段は7.98円から6.48円です。</p>
+<p>北海道は、買う量が65MWから49MWに減りました。ところが値段は、その次の週に5.17円へ上がりました（前の週は1.45円）。必要量が減っても、値段が下がるとは限りません。</p>
+<p>上限10円の公表（7月30日）の前後2週で比べると、蓄電池の値段は8.53円と8.17円でした。ふだんの上下の中です。新しい上限が始まった後は、5.48円でした。</p>
+<p>予定を知っていれば、「いつ値段が動きそうか」は分かります。「どこまで動くか」は、その日にならないと分かりません。</p>
+<h2 id="s5">5. まだ日付の決まっていない話もあります</h2>
+<p>上限について、資源エネルギー庁の11月24日の資料は「今後の在り方について引き続き検討」と書いています。また下げるか・いつかは決まっていません。</p>
+<p>二次調整力①は、ほかの管区の申し込みも買う形（広域調達）があります。広域機関の小委員会は、送配電会社の準備ができれば、2027年度から始めることを目指しています。決まった日付は、まだ出ていません。</p>
+<p>市場の外に残る火力の余力（自然体余力）の話もあります。広域機関が2026年7〜9月を調べると、市場で買われずに残った火力の余力は、9管区の合計で平均5,320MWでした。前の年の同じ時期は4,999MWです。</p>
+<p>多いのは、東京1,502MW・中部1,125MW・東北967MWです。広域機関は、売り手に訳を訊いた後、市場への申し込みを増やす手や、買う量からその分を引く事を検討すると書いています。決まってはいません。</p>
+<p>引く事が決まれば、市場で買う量は減ります。どれだけ減るかは、まだ出ていません。</p>
+<figure class="c57fig c57big c57-fig cstat-f54_11-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">図2</span>　変わり目の知らせが出る所</figcaption><style>figure.cstat-f54_11-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cstat-f54_11-2 svg.c57-svg{display:block;width:100%;height:auto}figure.cstat-f54_11-2 .c57n{display:none}@media(max-width:900px){figure.cstat-f54_11-2 .c57w{display:none}figure.cstat-f54_11-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cstat-f54_11-2 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 422" role="img" aria-label="変わり目の知らせが出る3つの所と、それぞれで分かる事" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cstat-f54_11-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cstat-f54_11-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cstat-f54_11-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cstat-f54_11-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cstat-f54_11-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cstat-f54_11-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cstat-f54_11-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cstat-f54_11-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cstat-f54_11-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cstat-f54_11-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cstat-f54_11-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cstat-f54_11-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cstat-f54_11-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cstat-f54_11-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cstat-f54_11-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cstat-f54_11-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cstat-f54_11-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cstat-f54_11-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cstat-f54_11-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="26" y="13" width="304" height="401.8" rx="12" fill="#1F2A48" opacity=".06"/><rect x="24" y="10" width="304" height="401.8" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.3"/><g transform="translate(176 140) scale(1.000)"><g transform="translate(0 0) scale(0.850)"><ellipse cx="8" cy="1.5" rx="71" ry="4.5" fill="#1F2A48" opacity=".10"/><rect x="-66" y="-8" width="132" height="8" rx="0" fill="#D9D3C5" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-62" y="-14" width="124" height="6" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-56" y="-66" width="112" height="52" rx="0" fill="url(#cstat-f54_11-2w-gv)" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-53" y="-64" width="10" height="50" rx="2" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.7"/><line x1="-50" y1="-62" x2="-50" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><line x1="-46" y1="-62" x2="-46" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><rect x="-55" y="-67" width="14" height="4" rx="1" fill="#E6E1D5" stroke="#A39D92" stroke-width="0.6"/><rect x="-29" y="-64" width="10" height="50" rx="2" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.7"/><line x1="-26" y1="-62" x2="-26" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><line x1="-22" y1="-62" x2="-22" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><rect x="-31" y="-67" width="14" height="4" rx="1" fill="#E6E1D5" stroke="#A39D92" stroke-width="0.6"/><rect x="-5" y="-64" width="10" height="50" rx="2" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.7"/><line x1="-2" y1="-62" x2="-2" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><line x1="2" y1="-62" x2="2" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><rect x="-7" y="-67" width="14" height="4" rx="1" fill="#E6E1D5" stroke="#A39D92" stroke-width="0.6"/><rect x="19" y="-64" width="10" height="50" rx="2" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.7"/><line x1="22" y1="-62" x2="22" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><line x1="26" y1="-62" x2="26" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><rect x="17" y="-67" width="14" height="4" rx="1" fill="#E6E1D5" stroke="#A39D92" stroke-width="0.6"/><rect x="43" y="-64" width="10" height="50" rx="2" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.7"/><line x1="46" y1="-62" x2="46" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><line x1="50" y1="-62" x2="50" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><rect x="41" y="-67" width="14" height="4" rx="1" fill="#E6E1D5" stroke="#A39D92" stroke-width="0.6"/><rect x="-60" y="-74" width="120" height="8" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/><polygon points="-63,-74 0,-98 63,-74" fill="#F1EEE6" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><circle cx="0" cy="-83" r="4.5" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.8"/></g></g><text x="176" y="167.1" font-size="18" fill="#1F2A48" text-anchor="middle" font-weight="800">国の会議</text><text x="44" y="199.8" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="44" dy="0">・広域機関の需給調整市場検討小委員会</tspan><tspan x="44" dy="18.9">・資源エネルギー庁の作業部会・</tspan><tspan x="44" dy="18.9">　電力安定供給ワーキンググループ</tspan><tspan x="44" dy="18.9">・監視等委員会の専門会合</tspan></text><rect x="36" y="271.4" width="280" height="96.4" rx="8" fill="#F4F6FA"/><text x="46" y="291.2" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700">ここで分かる事</text><text x="46" y="312.6" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800"><tspan x="46" dy="0">必要量の決め方の見直し・</tspan><tspan x="46" dy="20.8">上限の変更・</tspan><tspan x="46" dy="20.8">揚水発電所の契約</tspan></text><rect x="346" y="13" width="304" height="401.8" rx="12" fill="#1F2A48" opacity=".06"/><rect x="344" y="10" width="304" height="401.8" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.3"/><g transform="translate(496 140) scale(1.000)"><g transform="translate(0 0) scale(0.850)"><ellipse cx="12" cy="1.5" rx="68" ry="4.5" fill="#1F2A48" opacity=".10"/><polygon points="55,-92 71.5,-104 71.5,-12 55,0" fill="url(#cstat-f54_11-2w-bs)" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><polygon points="-55,-92 -38.5,-104 71.5,-104 55,-92" fill="#EDE9DF" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><rect x="-55" y="-92" width="110" height="92" rx="0" fill="url(#cstat-f54_11-2w-bf)" stroke="#8E8A7E" stroke-width="0.9"/><polygon points="57,-97 74.6,-109.8 74.6,-104.8 57,-92" fill="#C2BBAA" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-57,-97 -39.4,-109.8 74.6,-109.8 57,-97" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><rect x="-57" y="-97" width="114" height="5" rx="0" fill="#D9D3C5" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-47" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-23.5" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="0" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="23.5" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-47" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-23.5" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="0" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="23.5" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-11" y="-22" width="22" height="22" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#6E7785" stroke-width="0.8"/><line x1="0" y1="-22" x2="0" y2="0" stroke="#6E7785" stroke-width="0.8" stroke-linecap="round"/><rect x="-15" y="-26" width="30" height="4" rx="1" fill="#8A94A6"/><rect x="-47" y="-30" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="28.5" y="-30" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><polygon points="59,-80.9 68.5,-87.8 68.5,-74.8 59,-67.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><polygon points="59,-56.9 68.5,-63.8 68.5,-50.8 59,-43.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><g transform="translate(78 0) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><ellipse cx="0" cy="1.5" rx="34" ry="3.5" fill="#1F2A48" opacity=".10"/><rect x="-6" y="-14" width="12" height="14" rx="0" fill="#8E98A8"/><rect x="-22" y="-4" width="44" height="4" rx="2" fill="#6E7785"/><rect x="-40" y="-70" width="80" height="56" rx="5" fill="#2B375A" stroke="#1F2A48" stroke-width="1"/><rect x="-35" y="-65" width="70" height="46" rx="2" fill="#F4F6FA"/><path d="M-30,-30 L-18,-40 L-6,-34 L6,-52 L18,-44 L30,-58" fill="none" stroke="#257de0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></g><text x="496" y="167.1" font-size="18" fill="#1F2A48" text-anchor="middle" font-weight="800">取引所（EPRX）</text><text x="364" y="199.8" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="364" dy="0">・お知らせ</tspan><tspan x="364" dy="18.9">・調整力必要量</tspan><tspan x="364" dy="18.9">・上限の頁</tspan></text><rect x="356" y="252.6" width="280" height="96.4" rx="8" fill="#F4F6FA"/><text x="366" y="272.3" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700">ここで分かる事</text><text x="366" y="293.8" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800"><tspan x="366" dy="0">買う量の決まりの変更と、</tspan><tspan x="366" dy="20.8">必要量の新しい版。</tspan><tspan x="366" dy="20.8">上限の変更は実需給の2週間前まで</tspan></text><rect x="666" y="13" width="304" height="401.8" rx="12" fill="#1F2A48" opacity=".06"/><rect x="664" y="10" width="304" height="401.8" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.3"/><g transform="translate(816 140) scale(1.000)"><g transform="translate(0 0) scale(0.850)"><ellipse cx="12" cy="1.5" rx="68" ry="4.5" fill="#1F2A48" opacity=".10"/><polygon points="55,-92 71.5,-104 71.5,-12 55,0" fill="url(#cstat-f54_11-2w-ms)" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><polygon points="-55,-92 -38.5,-104 71.5,-104 55,-92" fill="#EDE9DF" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><rect x="-55" y="-92" width="110" height="92" rx="0" fill="url(#cstat-f54_11-2w-mf)" stroke="#8E8A7E" stroke-width="0.9"/><polygon points="57,-97 74.6,-109.8 74.6,-104.8 57,-92" fill="#C2BBAA" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-57,-97 -39.4,-109.8 74.6,-109.8 57,-97" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><rect x="-57" y="-97" width="114" height="5" rx="0" fill="#D9D3C5" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-47" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-23.5" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="0" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="23.5" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-47" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-23.5" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="0" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="23.5" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-11" y="-22" width="22" height="22" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#6E7785" stroke-width="0.8"/><line x1="0" y1="-22" x2="0" y2="0" stroke="#6E7785" stroke-width="0.8" stroke-linecap="round"/><rect x="-15" y="-26" width="30" height="4" rx="1" fill="#8A94A6"/><rect x="-47" y="-30" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="28.5" y="-30" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2w-gl)" stroke="#8E98A8" stroke-width="0.6"/><polygon points="59,-80.9 68.5,-87.8 68.5,-74.8 59,-67.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><polygon points="59,-56.9 68.5,-63.8 68.5,-50.8 59,-43.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><g transform="translate(74 2) scale(0.800)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="16" ry="3.5" fill="#1F2A48" opacity=".10"/><rect x="-9" y="-26" width="7" height="26" rx="3" fill="#4E596B"/><rect x="2" y="-26" width="7" height="26" rx="3" fill="#4E596B"/><path d="M-15,-24 Q-16,-50 0,-52 Q16,-50 15,-24 Z" fill="#5C82C8" stroke="#5C82C8" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-52" width="8" height="8" rx="2" fill="#E9C9A8"/><circle cx="0" cy="-60" r="10.5" fill="#F1D3B3" stroke="#C9A27C" stroke-width="0.6"/><path d="M-10.5,-62 Q-9,-73 0,-72 Q10,-73 10.5,-62 Q6,-67 0,-66 Q-6,-67 -10.5,-62 Z" fill="#3A3330" stroke="#3A3330" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></g><text x="816" y="167.1" font-size="18" fill="#1F2A48" text-anchor="middle" font-weight="800">送配電会社</text><text x="684" y="199.8" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="684" dy="0">・お知らせ</tspan><tspan x="684" dy="18.9">・発電所の停止の公表</tspan></text><rect x="676" y="233.7" width="280" height="75.6" rx="8" fill="#F4F6FA"/><text x="686" y="253.5" font-size="14.5" fill="#4A5568" text-anchor="start" font-weight="700">ここで分かる事</text><text x="686" y="274.9" font-size="16" fill="#0B1530" text-anchor="start" font-weight="800"><tspan x="686" dy="0">揚水発電所の点検で</tspan><tspan x="686" dy="20.8">買う量が増える日</tspan></text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 821" role="img" aria-label="変わり目の知らせが出る3つの所と、それぞれで分かる事" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cstat-f54_11-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cstat-f54_11-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cstat-f54_11-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cstat-f54_11-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cstat-f54_11-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cstat-f54_11-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cstat-f54_11-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cstat-f54_11-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cstat-f54_11-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cstat-f54_11-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cstat-f54_11-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cstat-f54_11-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cstat-f54_11-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cstat-f54_11-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cstat-f54_11-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cstat-f54_11-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cstat-f54_11-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cstat-f54_11-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cstat-f54_11-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="10" y="11" width="344" height="284.8" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="8" width="344" height="284.8" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.3"/><g transform="translate(70 92) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><ellipse cx="8" cy="1.5" rx="71" ry="4.5" fill="#1F2A48" opacity=".10"/><rect x="-66" y="-8" width="132" height="8" rx="0" fill="#D9D3C5" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-62" y="-14" width="124" height="6" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-56" y="-66" width="112" height="52" rx="0" fill="url(#cstat-f54_11-2n-gv)" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-53" y="-64" width="10" height="50" rx="2" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.7"/><line x1="-50" y1="-62" x2="-50" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><line x1="-46" y1="-62" x2="-46" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><rect x="-55" y="-67" width="14" height="4" rx="1" fill="#E6E1D5" stroke="#A39D92" stroke-width="0.6"/><rect x="-29" y="-64" width="10" height="50" rx="2" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.7"/><line x1="-26" y1="-62" x2="-26" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><line x1="-22" y1="-62" x2="-22" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><rect x="-31" y="-67" width="14" height="4" rx="1" fill="#E6E1D5" stroke="#A39D92" stroke-width="0.6"/><rect x="-5" y="-64" width="10" height="50" rx="2" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.7"/><line x1="-2" y1="-62" x2="-2" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><line x1="2" y1="-62" x2="2" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><rect x="-7" y="-67" width="14" height="4" rx="1" fill="#E6E1D5" stroke="#A39D92" stroke-width="0.6"/><rect x="19" y="-64" width="10" height="50" rx="2" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.7"/><line x1="22" y1="-62" x2="22" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><line x1="26" y1="-62" x2="26" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><rect x="17" y="-67" width="14" height="4" rx="1" fill="#E6E1D5" stroke="#A39D92" stroke-width="0.6"/><rect x="43" y="-64" width="10" height="50" rx="2" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.7"/><line x1="46" y1="-62" x2="46" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><line x1="50" y1="-62" x2="50" y2="-16" stroke="#D9D3C5" stroke-width="0.8" stroke-linecap="round"/><rect x="41" y="-67" width="14" height="4" rx="1" fill="#E6E1D5" stroke="#A39D92" stroke-width="0.6"/><rect x="-60" y="-74" width="120" height="8" rx="0" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8"/><polygon points="-63,-74 0,-98 63,-74" fill="#F1EEE6" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><circle cx="0" cy="-83" r="4.5" fill="#FFFFFF" stroke="#A39D92" stroke-width="0.8"/></g></g><text x="140" y="63.2" font-size="16" fill="#1F2A48" text-anchor="start" font-weight="800">国の会議</text><text x="20" y="116.8" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="20" dy="0">・広域機関の需給調整市場検討小委員会</tspan><tspan x="20" dy="17.6">・資源エネルギー庁の作業部会・</tspan><tspan x="20" dy="17.6">　電力安定供給ワーキンググループ</tspan><tspan x="20" dy="17.6">・監視等委員会の専門会合</tspan></text><rect x="16" y="184.2" width="328" height="90.6" rx="8" fill="#F4F6FA"/><text x="26" y="203" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">ここで分かる事</text><text x="26" y="224" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800"><tspan x="26" dy="0">必要量の決め方の見直し・</tspan><tspan x="26" dy="18.9">上限の変更・</tspan><tspan x="26" dy="18.9">揚水発電所の契約</tspan></text><rect x="10" y="305.8" width="344" height="267.2" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="302.8" width="344" height="267.2" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.3"/><g transform="translate(70 386.8) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><ellipse cx="12" cy="1.5" rx="68" ry="4.5" fill="#1F2A48" opacity=".10"/><polygon points="55,-92 71.5,-104 71.5,-12 55,0" fill="url(#cstat-f54_11-2n-bs)" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><polygon points="-55,-92 -38.5,-104 71.5,-104 55,-92" fill="#EDE9DF" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><rect x="-55" y="-92" width="110" height="92" rx="0" fill="url(#cstat-f54_11-2n-bf)" stroke="#8E8A7E" stroke-width="0.9"/><polygon points="57,-97 74.6,-109.8 74.6,-104.8 57,-92" fill="#C2BBAA" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-57,-97 -39.4,-109.8 74.6,-109.8 57,-97" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><rect x="-57" y="-97" width="114" height="5" rx="0" fill="#D9D3C5" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-47" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-23.5" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="0" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="23.5" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-47" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-23.5" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="0" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="23.5" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-11" y="-22" width="22" height="22" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#6E7785" stroke-width="0.8"/><line x1="0" y1="-22" x2="0" y2="0" stroke="#6E7785" stroke-width="0.8" stroke-linecap="round"/><rect x="-15" y="-26" width="30" height="4" rx="1" fill="#8A94A6"/><rect x="-47" y="-30" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="28.5" y="-30" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><polygon points="59,-80.9 68.5,-87.8 68.5,-74.8 59,-67.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><polygon points="59,-56.9 68.5,-63.8 68.5,-50.8 59,-43.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><g transform="translate(78 0) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><ellipse cx="0" cy="1.5" rx="34" ry="3.5" fill="#1F2A48" opacity=".10"/><rect x="-6" y="-14" width="12" height="14" rx="0" fill="#8E98A8"/><rect x="-22" y="-4" width="44" height="4" rx="2" fill="#6E7785"/><rect x="-40" y="-70" width="80" height="56" rx="5" fill="#2B375A" stroke="#1F2A48" stroke-width="1"/><rect x="-35" y="-65" width="70" height="46" rx="2" fill="#F4F6FA"/><path d="M-30,-30 L-18,-40 L-6,-34 L6,-52 L18,-44 L30,-58" fill="none" stroke="#257de0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></g><text x="140" y="357.9" font-size="16" fill="#1F2A48" text-anchor="start" font-weight="800">取引所（EPRX）</text><text x="20" y="411.6" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="20" dy="0">・お知らせ</tspan><tspan x="20" dy="17.6">・調整力必要量</tspan><tspan x="20" dy="17.6">・上限の頁</tspan></text><rect x="16" y="461.4" width="328" height="90.6" rx="8" fill="#F4F6FA"/><text x="26" y="480.2" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">ここで分かる事</text><text x="26" y="501.2" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800"><tspan x="26" dy="0">買う量の決まりの変更と、</tspan><tspan x="26" dy="18.9">必要量の新しい版。</tspan><tspan x="26" dy="18.9">上限の変更は実需給の2週間前まで</tspan></text><rect x="10" y="583" width="344" height="230.8" rx="12" fill="#1F2A48" opacity=".06"/><rect x="8" y="580" width="344" height="230.8" rx="12" fill="#FFFFFF" stroke="#C9D1DD" stroke-width="1.3"/><g transform="translate(70 664) scale(1.000)"><g transform="translate(0 0) scale(0.550)"><ellipse cx="12" cy="1.5" rx="68" ry="4.5" fill="#1F2A48" opacity=".10"/><polygon points="55,-92 71.5,-104 71.5,-12 55,0" fill="url(#cstat-f54_11-2n-ms)" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><polygon points="-55,-92 -38.5,-104 71.5,-104 55,-92" fill="#EDE9DF" stroke="#8E8A7E" stroke-width="0.9" stroke-linejoin="round"/><rect x="-55" y="-92" width="110" height="92" rx="0" fill="url(#cstat-f54_11-2n-mf)" stroke="#8E8A7E" stroke-width="0.9"/><polygon points="57,-97 74.6,-109.8 74.6,-104.8 57,-92" fill="#C2BBAA" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><polygon points="-57,-97 -39.4,-109.8 74.6,-109.8 57,-97" fill="#E6E1D5" stroke="#8E8A7E" stroke-width="0.8" stroke-linejoin="round"/><rect x="-57" y="-97" width="114" height="5" rx="0" fill="#D9D3C5" stroke="#8E8A7E" stroke-width="0.8"/><rect x="-47" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-23.5" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="0" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="23.5" y="-78" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-47" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-23.5" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="0" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="23.5" y="-54" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="-11" y="-22" width="22" height="22" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#6E7785" stroke-width="0.8"/><line x1="0" y1="-22" x2="0" y2="0" stroke="#6E7785" stroke-width="0.8" stroke-linecap="round"/><rect x="-15" y="-26" width="30" height="4" rx="1" fill="#8A94A6"/><rect x="-47" y="-30" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><rect x="28.5" y="-30" width="18.5" height="13" rx="1" fill="url(#cstat-f54_11-2n-gl)" stroke="#8E98A8" stroke-width="0.6"/><polygon points="59,-80.9 68.5,-87.8 68.5,-74.8 59,-67.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><polygon points="59,-56.9 68.5,-63.8 68.5,-50.8 59,-43.9" fill="#B9CCE4" stroke="#8E98A8" stroke-width="0.5" stroke-linejoin="round"/><g transform="translate(74 2) scale(0.800)"><g transform="translate(0 0) scale(1.000)"><ellipse cx="0" cy="1.5" rx="16" ry="3.5" fill="#1F2A48" opacity=".10"/><rect x="-9" y="-26" width="7" height="26" rx="3" fill="#4E596B"/><rect x="2" y="-26" width="7" height="26" rx="3" fill="#4E596B"/><path d="M-15,-24 Q-16,-50 0,-52 Q16,-50 15,-24 Z" fill="#5C82C8" stroke="#5C82C8" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="-4" y="-52" width="8" height="8" rx="2" fill="#E9C9A8"/><circle cx="0" cy="-60" r="10.5" fill="#F1D3B3" stroke="#C9A27C" stroke-width="0.6"/><path d="M-10.5,-62 Q-9,-73 0,-72 Q10,-73 10.5,-62 Q6,-67 0,-66 Q-6,-67 -10.5,-62 Z" fill="#3A3330" stroke="#3A3330" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/></g></g></g></g><text x="140" y="635.2" font-size="16" fill="#1F2A48" text-anchor="start" font-weight="800">送配電会社</text><text x="20" y="688.8" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="600"><tspan x="20" dy="0">・お知らせ</tspan><tspan x="20" dy="17.6">・発電所の停止の公表</tspan></text><rect x="16" y="721.1" width="328" height="71.7" rx="8" fill="#F4F6FA"/><text x="26" y="739.9" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="700">ここで分かる事</text><text x="26" y="760.8" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800"><tspan x="26" dy="0">揚水発電所の点検で</tspan><tspan x="26" dy="18.9">買う量が増える日</tspan></text></svg></div><p class="c57figline">会議・取引所・送配電会社の3つの所と、それぞれで分かる事を並べました。</p></figure>
+<h2 id="check">自分の会社で確かめること</h2>
+<ul class="c57chk"><li>EPRX のお知らせと上限の頁を、2週間ごとに見ているか</li><li>自分の管区の揚水発電所の点検の予定</li><li>二次調整力①の広域調達が始まる日（自分の管区の値段が変わる）</li></ul>
+<p class="c57next">次の問い: 北海道・東北・東京の値段は、なぜそうなるのか（<a class="c57x" target="_top" href="/column-balancing-stats-areas-east">54-12</a>）。</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 54 の頁"><p class="sxf-lb"><b>COLUMN 54</b>この連載は14本です。いま読んだのは11本目です。</p><a class="sxf-next" target="_top" href="/column-balancing-stats-areas-east" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="sxf-tx"><span class="sxf-k">次に読む　54-12 東の管区</span><span class="sxf-t">北海道・東北・東京の値段の訳</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/column-balancing-stats" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 54 全体</span><span class="sxf-h">需給調整市場の値段は、何で決まるか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-quantity" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-2 買う量</span><span class="sxf-h">需給調整市場の募集量（送配電会社が買う量）は、どう決まるか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-bids" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-3 上限</span><span class="sxf-h">需給調整市場の上限価格と、申し込みの値段</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-daily" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-4 日々</span><span class="sxf-h">日々の値段は、前の日と曜日でどう動くか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-abroad" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-5 経験則</span><span class="sxf-h">海外の経験則は、日本の需給調整市場に当てはまるか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-connections" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-60 12 12)"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-6 原子力</span><span class="sxf-h">原子力1基が止まると、需給調整市場はどう動くか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-areas" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-7 管区</span><span class="sxf-h">需給調整市場の値段は、なぜ管区で違うか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-offline" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-8 枠の埋まり</span><span class="sxf-h">蓄電池向けの枠は、どの管区で埋まっているか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-offline-price" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-9 枠の値段</span><span class="sxf-h">蓄電池向けの枠の値段は、なぜ下がったか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-tertiary2" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-10 三次②</span><span class="sxf-h">三次調整力②は、なぜ別の動きをするか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-schedule" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-11 予定<span class="sxf-here">いまの頁</span></span><span class="sxf-h">値段が一度に動く日は、前もって分かるか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-areas-east" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-12 東の管区</span><span class="sxf-h">北海道・東北・東京の値段の訳</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-areas-west" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-13 西の管区</span><span class="sxf-h">中部から九州の値段の訳</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-balancing-stats-abroad-cases" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4M12 8v4l3 2"/></svg></span><span class="sxf-tx"><span class="sxf-n">54-14 海外の例</span><span class="sxf-h">海外で蓄電池が増えた後、待機の値段はどうなったか</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">数字の扱い</h2>
+<ul class="c57notes"><li>予告からの日数は、会議の資料・取引所の公表の日付と、始まった日の差（当社の集計・2026年11月27日まで）。</li><li>蓄電池の値段の8.53円・8.17円・5.48円は、一次調整力の蓄電池の買われた申し込みの平均（当社の集計）。値段は、1kWを30分待たせた時の円。</li><li>自然体余力は、発電できる上限から、発電の計画と待機で買われた量を引いた余り。9管区の合計の平均。</li><li>東京の57日前は、3月30日の資料から5月26日の始まりまでの日数。</li><li>10月1日の前と後は、2026年9月24〜30日と10月1〜7日（北海道の5.17円は10月8〜14日）の一次調整力の比べ。買う量は30分ごとの募集量の平均、値段は買われた量で重みを付けた平均（当社の集計）。</li></ul>
+<h2 id="sources">出典</h2>
+<ul class="source-list"><li>需給調整市場のΔkW上限価格について（電力需給調整力取引所・2026年7月30日）<a href="https://www.eprx.or.jp/information/post.php" target="_blank" rel="noopener">https://www.eprx.or.jp/information/post.php</a></li><li>需給調整市場について（資源エネルギー庁 電力安定供給ワーキンググループ 第8回 資料6・2026年11月24日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li><li>需給調整市場について（資源エネルギー庁 第110回 制度検討作業部会 資料4・2026年1月23日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf</a></li><li>需給調整市場検討小委員会における議論の方向性と整理（電力広域的運営推進機関 第64回 需給調整市場検討小委員会 参考資料1・2026年11月5日）2ページ <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/64/jukyu_shijyo_64_sankou_01.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/64/jukyu_shijyo_64_sankou_01.pdf</a></li><li>需給調整市場前日取引化後の市場外調整力の状況等について（その２）（電力広域的運営推進機関 第64回 需給調整市場検討小委員会 資料2・2026年11月5日）7・26・31ページ <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/64/jukyu_shijyo_64_02.pdf" target="_blank" rel="noopener">https://www.occto.or.jp/assets/iinkai/jukyuchousei/64/jukyu_shijyo_64_02.pdf</a></li><li>東京エリアにおける2026年度の揚水随意契約について（東京電力パワーグリッド・電力・ガス取引監視等委員会 第19回 制度設計・監視専門会合 資料5-4・2026年3月30日）<a href="https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/" target="_blank" rel="noopener">https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/</a></li><li>電力需給調整力取引所 お知らせ <a href="https://www.eprx.or.jp/information/" target="_blank" rel="noopener">https://www.eprx.or.jp/information/</a></li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/knowledge" class="back-link c57back">← ナレッジ一覧に戻る</a>
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">このテーマの全体像: <a target="_top" href="/guide-balancing-market" style="color:#1F2A48;font-weight:700">需給調整市場の全体ガイド →</a></p>
+<!-- scix-cluster:end -->
+<!-- scix-entry-end:begin -->
+<p class="scix-entry" data-scix-entry="end" data-placement="col-end" data-nosnippet>変わり目の見つけ方が分かったら、完成して引き渡される蓄電所を見ておけます。 <a target="_top" href="https://dealroom.scix.co.jp/catalog/type/completed?src=col-balancing-stats-schedule&amp;pos=end" data-cta="col-end" data-cta-target="market">蓄電所マーケットで完成渡しの売り案件を見る（登録なし）→</a></p>
+<!-- scix-entry-end:end -->
+<div class="author-box">
+  <div class="ab-label">この記事の監修</div>
+  <div><span class="ab-name"><a href="/company" target="_top" rel="author">中島 晋也</a></span>（サイエンスエックス株式会社 代表取締役・工学博士）</div>
+  <p style="margin:6px 0 0">系統用蓄電池発電所の開発・売買・技術デューデリジェンスを手がける。本コラムは、実案件の組成と評価の実務に基づいて執筆・監修しています。</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝蓄電所マーケット、副＝市場レポートの速報（それぞれ行き先の中身を明記） -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">値段が動く理由が分かったら、いま売りに出ている案件を</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">案件名・県と市区町村・規模・電力の手続きの段・写真まで、登録なしで見られます。載せているのは接続検討の回答が出た案件だけです。</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://dealroom.scix.co.jp/" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">蓄電所マーケットで案件を見る →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">蓄電所マーケットの案件一覧が開きます。登録なしで見られます。価格と資料は無料登録のあとです。</p>
+  </div>
+
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <a target="_top" href="/research/flash" style="color:#1F2A48;font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px solid #C49A3C;padding-bottom:2px">毎日の数字は、市場ノート 見通しへ →</a>
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:10px 0 0">需給調整市場と卸電気の、今月1日からの日ごとの数字を、毎日更新しています（値段は15時すぎ）。月のまとめは「蓄電所の市場ノート」（月報）にあります。</p>
+  </div>
+</div>
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">この話題に近い入口</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="/en" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">海外の投資家の方へ<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">English page →</span></a><a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">大手事業者・電力・商社の方へ<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">特別高圧の案件を見る →</span></a><a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/high-voltage" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">事業会社の方へ（高圧1件から）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">高圧の案件を見る →</span></a></div>
+  <p style="margin:14px 0 0;font-size:13px;line-height:2.1;color:#555555">今ある案件を見る（登録なし）：<a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage" style="color:#1F2A48;font-weight:700">特別高圧</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/high-voltage" style="color:#1F2A48;font-weight:700">高圧</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/pref/hokkaido" style="color:#1F2A48;font-weight:700">北海道エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/tohoku" style="color:#1F2A48;font-weight:700">東北エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/tokyo" style="color:#1F2A48;font-weight:700">東京エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/chubu" style="color:#1F2A48;font-weight:700">中部エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/hokuriku" style="color:#1F2A48;font-weight:700">北陸エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/kansai" style="color:#1F2A48;font-weight:700">関西エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/chugoku" style="color:#1F2A48;font-weight:700">中国エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/shikoku" style="color:#1F2A48;font-weight:700">四国エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/kyushu" style="color:#1F2A48;font-weight:700">九州エリア</a></p>
+  <p style="margin:10px 0 0;font-size:13px;line-height:2.1;color:#555555">市場の数字：<a target="_top" href="/research/data" style="color:#1F2A48;font-weight:700">蓄電所の市場データ</a>・<a target="_top" href="/research/flash" style="color:#1F2A48;font-weight:700">蓄電所の市場ノート</a></p>
+  <p style="margin:18px 0 0;text-align:center"><a target="_top" href="https://dealroom.scix.co.jp/register" onclick="window.gtag&&gtag('event','dr2_register_click',{target:'column_end'})" style="display:inline-block;background:#1F2A48;color:#fff;font-weight:700;font-size:14px;padding:13px 30px;text-decoration:none">蓄電所マーケットに無料登録 →</a></p>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — Wix HTML embed用 self-contained -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+<div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans JP',sans-serif">
+  <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">関連記事</div>
+  <a target="_top" href="/column-balancing-stats-quantity" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">需給調整市場の募集量（送配電会社が買う量）は、どう決まるか ― 必要量から市場の外の分を引いた残り →</a>
+  <a target="_top" href="/column-balancing-stats-bids" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">需給調整市場の上限価格と、申し込みの値段 ― 一次は10円、売り手は2種類 →</a>
+  <a target="_top" href="/column-balancing-stats-daily" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">日々の値段は、前の日と曜日でどう動くか ― 高さは前の日の近く、向きは読めない →</a>
+  <a target="_top" href="/column-balancing-stats-abroad" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">海外の経験則は、日本の需給調整市場に当てはまるか ― 11のうち、そのままは0 →</a>
+  <a target="_top" href="/column-balancing-stats-connections" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">原子力1基が止まると、需給調整市場はどう動くか ― 遠い出来事が響く3つの道 →</a>
+  <a target="_top" href="/column-balancing-stats-areas" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">需給調整市場の値段は、なぜ管区で違うか ― 買う量・申し込み・ほかの管区の3つ →</a>
+</div>
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX サイエンスエックス株式会社"
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">サイエンスエックス株式会社</div>
+        〒103-0016 東京都中央区日本橋小網町8-2<br>
+        BIZMARKS日本橋茅場町<br>
+        TEL: <a href="tel:0366913484">03-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
+        <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
+        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
+        <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
+        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
+        <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
+        <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
+        <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
+        <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
+        <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
+        <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
+        <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
+        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
+        <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
+        <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>
+        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
+        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
+        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>

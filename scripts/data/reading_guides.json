@@ -147,7 +147,7 @@
         ["column-balancing-market", "column-balancing-market-penalty", "column-balancing-market-primary", "column-balancing-market-future", "column-eprx", "column-day-ahead"],
         ["column-area-data", "column-regional-revenue"],
         ["column-bess-earnings", "column-bess-earnings-areas", "column-bess-earnings-day", "column-bess-earnings-sources", "column-bess-earnings-actuals", "column-bess-earnings-build", "column-bess-earnings-skill", "column-bess-earnings-markets"],
-        ["column-balancing-stats", "column-balancing-stats-quantity", "column-balancing-stats-bids", "column-balancing-stats-daily", "column-balancing-stats-areas", "column-balancing-stats-connections", "column-balancing-stats-abroad"],
+        ["column-balancing-stats", "column-balancing-stats-offline", "column-balancing-stats-offline-price", "column-balancing-stats-tertiary2", "column-balancing-stats-schedule", "column-balancing-stats-areas-east", "column-balancing-stats-areas-west", "column-balancing-stats-abroad-cases", "column-balancing-stats-quantity", "column-balancing-stats-bids", "column-balancing-stats-daily", "column-balancing-stats-areas", "column-balancing-stats-connections", "column-balancing-stats-abroad"],
         ["column-price-cap", "column-bidding-ceiling-market", "column-bidding-ceiling", "column-bidding-ceiling-law", "column-bidding-ceiling-calc", "column-bidding-ceiling-monitoring"],
         ["column-balancing-saturation", "column-balancing-saturation-volume", "column-balancing-saturation-supply", "column-balancing-saturation-floor"],
         ["column-aggregators", "column-aggregators-roster", "column-aggregators-volume", "column-aggregators-pricing", "column-aggregators-switching", "column-aggregators-overseas", "column-aggregator-fee"]
