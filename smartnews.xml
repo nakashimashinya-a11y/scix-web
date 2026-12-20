@@ -4,12 +4,401 @@
 <title>サイエンスエックス ナレッジ</title>
 <link>https://www.scix.co.jp/knowledge</link>
 <description>系統用蓄電池の制度・市場・売買の解説</description>
-<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
 <language>ja</language>
 <copyright>© Science X Inc.</copyright>
 <ttl>60</ttl>
 <snf:logo><url>https://www.scix.co.jp/img/press/logo-navy-700x100.png</url></snf:logo>
 <snf:darkModeLogo><url>https://www.scix.co.jp/img/press/logo-white-700x100.png</url></snf:darkModeLogo>
+<item>
+<title>三次調整力②は、なぜ別の動きをするか ― 天気と電気の余裕で買う量が変わる</title>
+<link>https://www.scix.co.jp/column-balancing-stats-tertiary2</link>
+<guid>https://www.scix.co.jp/column-balancing-stats-tertiary2</guid>
+<description><![CDATA[三次調整力②は、ほかの待機と動き方が違います。買う量が天気で変わり、値段に上限がありません。そのため、ある管区だけ高い日が続くことがあります。]]></description>
+<pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="三次調整力②は、なぜ別の動きをするか ― 天気と電気の余裕で買う量が変わる" />
+<p>三次調整力②は、ほかの待機と動き方が違います。買う量が天気で変わり、値段に上限がありません。そのため、ある管区だけ高い日が続くことがあります。</p>
+<h2>1. 太陽光の予測の外れに備える待機です</h2>
+<p>三次調整力②は、太陽光などの発電が、前の日の予測から外れた時に備える待機です。応える速さは60分以内でよい、いちばん遅い待機です。どの蓄電池がどの待機に出せるかは（<a href="https://www.scix.co.jp/column-balancing-market-primary">15-2</a>）に書きました。</p>
+<p>必要量は、前の日に予測した太陽光の大きさごとに決めてあります。決め方は、過去にどれだけ予測が外れたかです。だから、空模様で買う量が変わります。</p>
+<h2>2. いちばん多く買うのは、晴れたり曇ったりの日です</h2>
+<p>太陽光の出力が、その月の最大の5〜6割だった日は、買う量が月の平均より32%多くなりました。最大に近い9〜10割の日は、17%少なくなりました（2026年3月14日〜8月31日）。</p>
+<p>天気で分けると、曇りの日は晴れの日より約4割多く買いました。雨の日は1割ほど少なめです（2024年7月〜2026年8月）。予測が外れやすい日に、多く備える形です。</p>
+<p>2026年9〜11月は、この山の形が見えていません。</p>
+<h2>3. 夜はほとんど買いません</h2>
+<p>三次調整力②は、ほぼ昼だけ買われます。量は、30分ひと区切り（1コマ）ごとの平均です。1MWは1,000kWです。</p>
+<p>2026年度の買う量は、昼（9〜15時）が全国で1,442MWでした。夜（0〜6時）は16MWです（4月1日〜12月21日）。</p>
+<p>冬は太陽光が少なく、買う量も減ります。2026年12月の昼は587MWでした（21日までの速報）。</p>
+<h2>4. 電気の余裕が小さい時間は、逆に少なく買います</h2>
+<p>電気の余裕は、使う量に対して発電の余力がどれだけあるかです（正式には広域予備率）。2日後の見込みで10%未満の時間は、必要量が小さい値に替わる決まりです。</p>
+<p>その時間は、買う量が約6割減りました。2026年3月14日〜8月は61%、9〜11月は56%の減りです。この決まりの前の2025年度は6%で、偶然でも出る大きさでした。</p>
+<p>こうした時間は、4〜9月は12〜23%でしたが、11月は47%に増えました（28日まで）。</p>
+<p>さらに、買う量を減らす仕組みがあります。上限は、ふだんの外れに備える量（1σ相当）です。そこから、市場の外の発電所の余力の平均の値段より安い申し込みが足りない分だけ減らします。</p>
+<p>資源エネルギー庁の資料は、実際の買う量が上限の50%を下回る月が、2026年5月から8月を除いて続いたと書いています。全国の買う量は、8月の484MWから、10月は387MW、11月は313MWに減りました。12月は169MWです（21日までの速報）。</p>
+<p>12月の昼（9〜15時）に買う量が0だったコマは、東北で100%、中国で53%、北海道で50%でした。九州は10%、四国は8%です。</p>
+<h2>5. 上限が無いので、少ない量で高くなる日があります</h2>
+<p>三次調整力②には、値段の上限がありません。2026年4〜8月は、買い切れなかったコマの値段が11.48円でした。買い切れたコマは1.65円です。</p>
+<p>全国の平均は、2025年度はおおむね1円前後でした。2026年4月は3.03円、5月は4.18円に上がり、6月から2円前後です（資源エネルギー庁）。前の日に売り買いする形に変わった後、三次調整力②への申し込みが2分の1〜3分の1に減ったと、同じ資料は書いています。</p>
+<p>その後、当社の数えでは、全国の平均は11月が3.79円、12月が4.66円に上がりました（12月は21日までの速報）。値段は、1kWを30分待たせた時の円です。</p>
+<p>休みの日は、平日より3〜6割安くなりました。買う量は変わらず、申し込みが厚くなるためです。</p>
+<p>2026年12月は、北海道で高い日が続きました。3日からは、買われなかった5日を除き、北海道の売り手が受け取った値段の1日平均が15〜40円です。買われた量は1日ごとの1コマ平均で0.1〜27MWと小さく、少ない申し込みから出た値です。高い訳は、まだ分かっていません。</p>
+<figure><figcaption><span>図2</span>　昼と夜の買う量</figcaption>
+
+<p>2026年4月〜12月の月ごとに、昼（9〜15時）と夜（0〜6時）を並べました。夜はほぼ0です。</p></figure>
+<h2>自分の会社で確かめること</h2>
+<ul><li>三次調整力②に出す時、昼のコマに絞っているか</li><li>自分の管区の電気の余裕が10%を切る見込みの時間（買う量が減る）</li><li>少ない量で高い日の値段を、ふだんの収入の見込みに入れていないか</li></ul>
+<p>次の問い: 値段が一度に動く日は、前もって分かるのか（<a href="https://www.scix.co.jp/column-balancing-stats-schedule">54-11</a>）。</p>
+
+<p><b>COLUMN 54</b>この連載は14本です。いま読んだのは10本目です。</p><a href="https://www.scix.co.jp/column-balancing-stats-schedule"><span><span>次に読む　54-11 予定</span><span>値段が一度に動く日は、前もって分かるか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-balancing-stats"><span><span>COLUMN 54 全体</span><span>需給調整市場の値段は、何で決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-quantity"><span><span>54-2 買う量</span><span>需給調整市場の募集量（送配電会社が買う量）は、どう決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-bids"><span><span>54-3 上限</span><span>需給調整市場の上限価格と、申し込みの値段</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-daily"><span><span>54-4 日々</span><span>日々の値段は、前の日と曜日でどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad"><span><span>54-5 経験則</span><span>海外の経験則は、日本の需給調整市場に当てはまるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-connections"><span><span>54-6 原子力</span><span>原子力1基が止まると、需給調整市場はどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas"><span><span>54-7 管区</span><span>需給調整市場の値段は、なぜ管区で違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline"><span><span>54-8 枠の埋まり</span><span>蓄電池向けの枠は、どの管区で埋まっているか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline-price"><span><span>54-9 枠の値段</span><span>蓄電池向けの枠の値段は、なぜ下がったか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-tertiary2"><span><span>54-10 三次②<span>いまの頁</span></span><span>三次調整力②は、なぜ別の動きをするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-schedule"><span><span>54-11 予定</span><span>値段が一度に動く日は、前もって分かるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-east"><span><span>54-12 東の管区</span><span>北海道・東北・東京の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-west"><span><span>54-13 西の管区</span><span>中部から九州の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases"><span><span>54-14 海外の例</span><span>海外で蓄電池が増えた後、待機の値段はどうなったか</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>買う量・値段は EPRX の取引結果から当社が数えた。2026年12月21日の受渡分まで（11月以降は速報。後で直ることがある数）。</li><li>太陽光の出方・天気・電気の余裕との関係は、2024年4月1日〜2026年11月28日の解析（当社の集計・12月の分では数え直していない）。天気は、気象庁の代表9地点のその日の実績。</li><li>北海道の12月は、日ごとに買われた量で重みを付けた平均。12月5日は買われた量が0。</li><li>全国の買う量（484・387・313・169MW）は、管区の合計の1コマ平均。図2の昼は4月2,705・5月1,701・6月1,689・7月1,003・8月1,475・9月1,148・10月1,305・11月1,116・12月587MW、夜は6〜37MW。</li><li>休みの日の3〜6割は、平日との値段の差の割合（当社の解析・年によって幅がある）。2025年度の6%は、余裕の小さい時間の買う量の減り。</li></ul>
+<h2>出典</h2>
+<ul><li>電力需給調整力取引所 取引結果・調整力必要量・三次調整力②の使用率等 <a href="https://www.eprx.or.jp/outline/">https://www.eprx.or.jp/outline/</a></li><li>需給調整市場について（資源エネルギー庁 電力安定供給ワーキンググループ 第8回 資料6・2026年11月24日）16・19・20ページ <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li><li>電力広域的運営推進機関 広域予備率の公表 <a href="https://www.occto.or.jp/">https://www.occto.or.jp/</a></li><li>気象庁 過去の気象データ <a href="https://www.data.jma.go.jp/stats/etrn/">https://www.data.jma.go.jp/stats/etrn/</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-balancing-stats-tertiary2">https://www.scix.co.jp/column-balancing-stats-tertiary2</a></p>]]></content:encoded>
+<category>需給調整市場の値段が動く理由,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>値段が一度に動く日は、前もって分かるか ― 決まりの変わり目は資料に先に出る</title>
+<link>https://www.scix.co.jp/column-balancing-stats-schedule</link>
+<guid>https://www.scix.co.jp/column-balancing-stats-schedule</guid>
+<description><![CDATA[日々の上がり下がりは読めません（54-4）。けれども、値段が一度に大きく動く日は、決まりの変わり目でした。変わり目は、前もって公開の資料に出ていました。]]></description>
+<pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="値段が一度に動く日は、前もって分かるか ― 決まりの変わり目は資料に先に出る" />
+<p>日々の上がり下がりは読めません（<a href="https://www.scix.co.jp/column-balancing-stats-daily">54-4</a>）。けれども、値段が一度に大きく動く日は、決まりの変わり目でした。変わり目は、前もって公開の資料に出ていました。</p>
+<h2>1. 大きな変わり目は、4日〜69日前に出ていました</h2>
+<p>当社は、5つの大きな変わり目を確かめました。どれも、始まる4日〜69日前に、公開の資料に出ています。</p>
+<p>東日本の一次調整力の必要量の決め方は、2026年10月1日に変わりました。69日前に会議の議題に出て、62日前に決まりました。新しい必要量は、27日前に出ました。</p>
+<p>上限の15円は50日前、10円は49日前に案が出ました。取引所の公表は、37日前と33日前です。10円は、約7か月前にも条件つきで示されていました。</p>
+<h2>2. 揚水発電所の契約は、直前に出ることがあります</h2>
+<p>送配電会社が揚水発電所を契約で確保する話は、始まる日が出るのが遅めでした。中国の管区は12日前、東京の管区は4日前でした。</p>
+<p>ただ、東京の契約（最大120万kW）の案は、57日前の3月30日に国の専門会合の資料に出ていました。量の見当は、早くから付いたことになります。</p>
+<p>関西の買う量が増えた件（2026年11月4日から）は、36日前に関西の送配電会社が図で予告していました。</p>
+<h2>3. 出る所は、決まっています</h2>
+<p>必要量の決め方の見直しは、電力広域的運営推進機関の需給調整市場検討小委員会に出ます。上限の変更は、資源エネルギー庁の作業部会と電力安定供給ワーキンググループです。</p>
+<p>揚水発電所の契約は、電力・ガス取引監視等委員会の専門会合に出ます。買う量の決まりの変更と必要量の新しい版は、取引所（EPRX）のお知らせと「調整力必要量」に載ります。</p>
+<p>取引所のお知らせから始まりまでは、揚水発電所の契約や市場の外の分を引く件で1〜8日でした。上限の変更で33〜37日、東の必要量の見直しで27日です。</p>
+<p>揚水発電所の点検で買う量が増える日は、送配電会社のお知らせと、発電所の停止の公表で分かります。上限を変える時は、実需給の2週間前までに EPRX の頁に出ます。</p>
+<h2>4. 値段が先回りして動いた形は、見えませんでした</h2>
+<p>予告から始まりまでの間に、値段が先に動いた形は見えませんでした。値段が動いたのは、実際に変わった日か、その後です。</p>
+<p>東の一次調整力の必要量が変わった10月1日を見ます。東京の買う量は、前の週の平均443MWから275MWに減りました。値段は、4.82円から3.71円に下がりました。東北も、買う量は165MWから112MWに減りました。値段は7.98円から6.48円です。</p>
+<p>北海道は、買う量が65MWから49MWに減りました。ところが値段は、その次の週に5.17円へ上がりました（前の週は1.45円）。必要量が減っても、値段が下がるとは限りません。</p>
+<p>上限10円の公表（7月30日）の前後2週で比べると、蓄電池の値段は8.53円と8.17円でした。ふだんの上下の中です。新しい上限が始まった後は、5.48円でした。</p>
+<p>予定を知っていれば、「いつ値段が動きそうか」は分かります。「どこまで動くか」は、その日にならないと分かりません。</p>
+<h2>5. まだ日付の決まっていない話もあります</h2>
+<p>上限について、資源エネルギー庁の11月24日の資料は「今後の在り方について引き続き検討」と書いています。また下げるか・いつかは決まっていません。</p>
+<p>二次調整力①は、ほかの管区の申し込みも買う形（広域調達）があります。広域機関の小委員会は、送配電会社の準備ができれば、2027年度から始めることを目指しています。決まった日付は、まだ出ていません。</p>
+<p>市場の外に残る火力の余力（自然体余力）の話もあります。広域機関が2026年7〜9月を調べると、市場で買われずに残った火力の余力は、9管区の合計で平均5,320MWでした。前の年の同じ時期は4,999MWです。</p>
+<p>多いのは、東京1,502MW・中部1,125MW・東北967MWです。広域機関は、売り手に訳を訊いた後、市場への申し込みを増やす手や、買う量からその分を引く事を検討すると書いています。決まってはいません。</p>
+<p>引く事が決まれば、市場で買う量は減ります。どれだけ減るかは、まだ出ていません。</p>
+<figure><figcaption><span>図2</span>　変わり目の知らせが出る所</figcaption>
+
+<p>会議・取引所・送配電会社の3つの所と、それぞれで分かる事を並べました。</p></figure>
+<h2>自分の会社で確かめること</h2>
+<ul><li>EPRX のお知らせと上限の頁を、2週間ごとに見ているか</li><li>自分の管区の揚水発電所の点検の予定</li><li>二次調整力①の広域調達が始まる日（自分の管区の値段が変わる）</li></ul>
+<p>次の問い: 北海道・東北・東京の値段は、なぜそうなるのか（<a href="https://www.scix.co.jp/column-balancing-stats-areas-east">54-12</a>）。</p>
+
+<p><b>COLUMN 54</b>この連載は14本です。いま読んだのは11本目です。</p><a href="https://www.scix.co.jp/column-balancing-stats-areas-east"><span><span>次に読む　54-12 東の管区</span><span>北海道・東北・東京の値段の訳</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-balancing-stats"><span><span>COLUMN 54 全体</span><span>需給調整市場の値段は、何で決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-quantity"><span><span>54-2 買う量</span><span>需給調整市場の募集量（送配電会社が買う量）は、どう決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-bids"><span><span>54-3 上限</span><span>需給調整市場の上限価格と、申し込みの値段</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-daily"><span><span>54-4 日々</span><span>日々の値段は、前の日と曜日でどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad"><span><span>54-5 経験則</span><span>海外の経験則は、日本の需給調整市場に当てはまるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-connections"><span><span>54-6 原子力</span><span>原子力1基が止まると、需給調整市場はどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas"><span><span>54-7 管区</span><span>需給調整市場の値段は、なぜ管区で違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline"><span><span>54-8 枠の埋まり</span><span>蓄電池向けの枠は、どの管区で埋まっているか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline-price"><span><span>54-9 枠の値段</span><span>蓄電池向けの枠の値段は、なぜ下がったか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-tertiary2"><span><span>54-10 三次②</span><span>三次調整力②は、なぜ別の動きをするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-schedule"><span><span>54-11 予定<span>いまの頁</span></span><span>値段が一度に動く日は、前もって分かるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-east"><span><span>54-12 東の管区</span><span>北海道・東北・東京の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-west"><span><span>54-13 西の管区</span><span>中部から九州の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases"><span><span>54-14 海外の例</span><span>海外で蓄電池が増えた後、待機の値段はどうなったか</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>予告からの日数は、会議の資料・取引所の公表の日付と、始まった日の差（当社の集計・2026年11月27日まで）。</li><li>蓄電池の値段の8.53円・8.17円・5.48円は、一次調整力の蓄電池の買われた申し込みの平均（当社の集計）。値段は、1kWを30分待たせた時の円。</li><li>自然体余力は、発電できる上限から、発電の計画と待機で買われた量を引いた余り。9管区の合計の平均。</li><li>東京の57日前は、3月30日の資料から5月26日の始まりまでの日数。</li><li>10月1日の前と後は、2026年9月24〜30日と10月1〜7日（北海道の5.17円は10月8〜14日）の一次調整力の比べ。買う量は30分ごとの募集量の平均、値段は買われた量で重みを付けた平均（当社の集計）。</li></ul>
+<h2>出典</h2>
+<ul><li>需給調整市場のΔkW上限価格について（電力需給調整力取引所・2026年7月30日）<a href="https://www.eprx.or.jp/information/post.php">https://www.eprx.or.jp/information/post.php</a></li><li>需給調整市場について（資源エネルギー庁 電力安定供給ワーキンググループ 第8回 資料6・2026年11月24日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li><li>需給調整市場について（資源エネルギー庁 第110回 制度検討作業部会 資料4・2026年1月23日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf</a></li><li>需給調整市場検討小委員会における議論の方向性と整理（電力広域的運営推進機関 第64回 需給調整市場検討小委員会 参考資料1・2026年11月5日）2ページ <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/64/jukyu_shijyo_64_sankou_01.pdf">https://www.occto.or.jp/assets/iinkai/jukyuchousei/64/jukyu_shijyo_64_sankou_01.pdf</a></li><li>需給調整市場前日取引化後の市場外調整力の状況等について（その２）（電力広域的運営推進機関 第64回 需給調整市場検討小委員会 資料2・2026年11月5日）7・26・31ページ <a href="https://www.occto.or.jp/assets/iinkai/jukyuchousei/64/jukyu_shijyo_64_02.pdf">https://www.occto.or.jp/assets/iinkai/jukyuchousei/64/jukyu_shijyo_64_02.pdf</a></li><li>東京エリアにおける2026年度の揚水随意契約について（東京電力パワーグリッド・電力・ガス取引監視等委員会 第19回 制度設計・監視専門会合 資料5-4・2026年3月30日）<a href="https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/">https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/</a></li><li>電力需給調整力取引所 お知らせ <a href="https://www.eprx.or.jp/information/">https://www.eprx.or.jp/information/</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-balancing-stats-schedule">https://www.scix.co.jp/column-balancing-stats-schedule</a></p>]]></content:encoded>
+<category>需給調整市場の値段が動く理由,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>蓄電池向けの枠の値段は、なぜ下がったか ― 申し込みが買う量を超えた後に</title>
+<link>https://www.scix.co.jp/column-balancing-stats-offline-price</link>
+<guid>https://www.scix.co.jp/column-balancing-stats-offline-price</guid>
+<description><![CDATA[蓄電池向けの枠（一次調整力のオフライン枠）の値段は、2026年に大きく下がりました。下がったのは、申し込みが買う量を超えた後でした。超えた時期は、西と東で4か月ずれています。]]></description>
+<pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電池向けの枠の値段は、なぜ下がったか ― 申し込みが買う量を超えた後に" />
+<p>蓄電池向けの枠（一次調整力のオフライン枠）の値段は、2026年に大きく下がりました。下がったのは、申し込みが買う量を超えた後でした。超えた時期は、西と東で4か月ずれています。</p>
+<h2>1. 月平均は、18円台から2円台になりました</h2>
+<p>全国の枠の値段は、2025年4月〜2026年2月の月平均で15.04〜18.44円でした。1kW・30分あたりの額です。</p>
+<p>2026年4月は12.31円、8月は9.64円でした。9月は5.80円、10月は2.69円です。12月は2.18円でした（21日までの速報）。</p>
+<p>同じ間に、上限は15円から10円に下がりました（2026年9月1日）。けれども、10月からの値段は、上限よりずっと下にあります。</p>
+<h2>2. 下がり始めたのは、申し込みが買う量を超えた後です</h2>
+<p>一次調整力と枠は、北海道・東（東北と東京）・西（中部から九州）の3つの範囲で買われます。範囲ごとに、一次調整力の申し込みが買う量の何倍かを見ました。</p>
+<p>西では、4月の申し込みは買う量の0.96倍でした。6月に1.28倍となり、買う量を超えました。</p>
+<p>超えた週に、枠で申し込んだうち買われた割合が78%から65%に落ちました。値段は2週ほど遅れて下がり始め、数週間かけて13円台から7円台まで下がりました（上限15円の間）。</p>
+<p>東では、4月は0.41倍でした。10月1日に東の一次調整力の必要量が見直され、買う量は9月の663MWから10月は362MWに減りました。</p>
+<p>10月は1.45倍となり、ここで買う量を超えました。その日のうちに、買われた割合は84%から24%に落ち、値段も当日から下がり始めました。</p>
+<h2>3. 東は、10月から一気に下がりました</h2>
+<p>東の枠の値段は、4月は11.61円でした。10月は4.16円、12月は0.74円です（21日までの速報）。</p>
+<p>西は、4月が13.20円、6月が11.31円でした。12月は2.76円です。東の方が後から超え、今は西より安くなっています。</p>
+<p>北海道は、12月も8.27円でした。北海道の中で買う決まりで、ほかの範囲の申し込みは入りません。</p>
+<p>北海道は、9月に1.37円まで下がった後、12月は8.27円に上がりました。12月の北海道の申し込みは、枠の4割ほどでした。枠に空きがあるのに値段が上がった訳は、まだ分かっていません。</p>
+<h2>4. 高い申し込みが外れ、蓄電池の値段も下がりました</h2>
+<p>申し込みが買う量を超えると、高い申し込みから買われなくなります。売り手が値段を下げないと、買われにくくなります。</p>
+<p>資源エネルギー庁の11月24日の資料も、複合商品で蓄電池の申し込みの値段が9月から大きく下がったと書いています。9円を超える申し込みに占める蓄電池の割合も、大きく減りました。</p>
+<p>申し込みの多さが同じくらいの時間どうしで比べても、値段は月を追って下がりました。西で申し込みが買う量の1.0〜1.2倍だった時間の枠の値段は、4月は約13.1円、10月は約2.1円です。</p>
+<p>1件ごとの申し込みは公表されていません。同じ売り手が値段を下げたのか、安い売り手に入れ替わったのかは分かりません。</p>
+<p>申し込みのうち買われた割合は、全国で12月は56%でした。申し込みの約半分は、買われていません。</p>
+<h2>5. 買う量が増えた所では、値段が戻りました</h2>
+<p>11月5日から、関西と中部の一次調整力の買う量が増えました。揚水発電所でまかなえる量が小さくなったためです。</p>
+<p>枠に空きのあった関西では、枠の値段が11月に戻りました。12月も、関西の蓄電池が受け取った値段（売り手の側）は6.21円です。枠が埋まっていた中部は戻りませんでした。前後の値と、埋まり方との関係は（<a href="https://www.scix.co.jp/column-balancing-stats-offline">54-8</a>）に書きました。</p>
+<h2>6. 枠の外では、蓄電池はまだ高く買われています</h2>
+<p>2026年12月の蓄電池の値段は、二次調整力①で9.08円、三次調整力①で5.76円でした。ただし買われた量は小さく、二次調整力①は1コマ平均33.0MWです。</p>
+<p>枠で買われた蓄電池は、同じ月に299.7MWでした。蓄電池の大半は、まだ枠で売っています。ほかの待機の種類に出すには、専用の通信線などの条件があります（<a href="https://www.scix.co.jp/column-balancing-market-primary">15-2</a>）。</p>
+<figure><figcaption><span>図2</span>　東と西の、申し込みの倍と枠の値段</figcaption>
+
+<p>2026年4月〜12月の月ごと。申し込みが1倍を超えた月から、値段が下がっています。</p></figure>
+<h2>自分の会社で確かめること</h2>
+<ul><li>自分の範囲（北海道・東・西）で、申し込みが買う量を超えているか</li><li>申し込みのうち買われた割合（値段だけで判断しない）</li><li>揚水発電所が止まる予定（買う量が増え、値段が戻る日）</li></ul>
+<p>次の問い: 三次調整力②は、なぜ別の動きをするのか（<a href="https://www.scix.co.jp/column-balancing-stats-tertiary2">54-10</a>）。</p>
+
+<p><b>COLUMN 54</b>この連載は14本です。いま読んだのは9本目です。</p><a href="https://www.scix.co.jp/column-balancing-stats-tertiary2"><span><span>次に読む　54-10 三次②</span><span>三次調整力②は、なぜ別の動きをするか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-balancing-stats"><span><span>COLUMN 54 全体</span><span>需給調整市場の値段は、何で決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-quantity"><span><span>54-2 買う量</span><span>需給調整市場の募集量（送配電会社が買う量）は、どう決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-bids"><span><span>54-3 上限</span><span>需給調整市場の上限価格と、申し込みの値段</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-daily"><span><span>54-4 日々</span><span>日々の値段は、前の日と曜日でどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad"><span><span>54-5 経験則</span><span>海外の経験則は、日本の需給調整市場に当てはまるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-connections"><span><span>54-6 原子力</span><span>原子力1基が止まると、需給調整市場はどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas"><span><span>54-7 管区</span><span>需給調整市場の値段は、なぜ管区で違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline"><span><span>54-8 枠の埋まり</span><span>蓄電池向けの枠は、どの管区で埋まっているか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline-price"><span><span>54-9 枠の値段<span>いまの頁</span></span><span>蓄電池向けの枠の値段は、なぜ下がったか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-tertiary2"><span><span>54-10 三次②</span><span>三次調整力②は、なぜ別の動きをするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-schedule"><span><span>54-11 予定</span><span>値段が一度に動く日は、前もって分かるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-east"><span><span>54-12 東の管区</span><span>北海道・東北・東京の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-west"><span><span>54-13 西の管区</span><span>中部から九州の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases"><span><span>54-14 海外の例</span><span>海外で蓄電池が増えた後、待機の値段はどうなったか</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>EPRX の取引結果から当社が数えた。2026年12月21日の受渡分まで。10月31日までは確報、それより後は速報（後で直ることがある数）。</li><li>範囲の申し込みの倍は、一次調整力全体の申し込み÷買う量。枠の値段は、買われた量で重みを付けた平均。</li><li>西の13円台→7円台（上限15円の0.88倍→0.49倍）は、2026年3月14日〜8月31日の解析の数（当社の集計）。7円台は期間の終わりの14日の平均。</li><li>78%→65%・663MW→362MW・84%→24%・約13.1円と約2.1円は、2026年11月27日までの当社の集計。約13.1円は上限15円×0.87、約2.1円は上限10円×0.21。</li><li>北海道の9月1.37円・12月8.27円は、買われた量で重みを付けた月の平均。12月の申し込み÷枠は0.39（申し込みの量の合計÷枠の合計）。</li></ul>
+<h2>出典</h2>
+<ul><li>電力需給調整力取引所 取引結果 <a href="https://www.eprx.or.jp/information/results.php">https://www.eprx.or.jp/information/results.php</a></li><li>需給調整市場について（資源エネルギー庁 電力安定供給ワーキンググループ 第8回 資料6・2026年11月24日）8〜10ページ <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li><li>需給調整市場のΔkW上限価格について（電力需給調整力取引所・2026年7月30日）<a href="https://www.eprx.or.jp/information/post.php">https://www.eprx.or.jp/information/post.php</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-balancing-stats-offline-price">https://www.scix.co.jp/column-balancing-stats-offline-price</a></p>]]></content:encoded>
+<category>需給調整市場の値段が動く理由,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>蓄電池向けの枠は、どの管区で埋まっているか ― 東京・中部・九州は埋まりがち</title>
+<link>https://www.scix.co.jp/column-balancing-stats-offline</link>
+<guid>https://www.scix.co.jp/column-balancing-stats-offline</guid>
+<description><![CDATA[蓄電池の多くは、一次調整力の中の「オフライン枠」に申し込みます。この頁では蓄電池向けの枠と呼びます。枠の大きさは管区ごとに決まっていて、埋まり方も管区で違います。]]></description>
+<pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電池向けの枠は、どの管区で埋まっているか ― 東京・中部・九州は埋まりがち" />
+<p>蓄電池の多くは、一次調整力の中の「オフライン枠」に申し込みます。この頁では蓄電池向けの枠と呼びます。枠の大きさは管区ごとに決まっていて、埋まり方も管区で違います。</p>
+<h2>1. 蓄電池向けの枠は、一次調整力の中の決まった大きさの枠です</h2>
+<p>一次調整力は、電気のゆれに10秒ほどで応える、いちばん速い待機です。ふつうは、送配電会社と専用の通信線でつなぐ必要があります。</p>
+<p>蓄電池向けの枠は、専用の通信線が無くても参加できる枠です。応える速さは30秒以内でよい決まりです。どんな蓄電池が入れるかは（<a href="https://www.scix.co.jp/column-balancing-market-primary">15-2</a>）に書きました。</p>
+<p>枠の大きさは、ふだんのゆれに備える量（1σ相当）までと決まっています。量は、30分ひと区切り（1コマ）ごとの平均です。1MWは1,000kWです。</p>
+<p>2026年3月13日までは、全国で1コマ平均1,201MWでした。14日から、上限を3σ相当から1σ相当に下げ、507MWになりました。4月からは約500MWで、12月は503.7MWです。</p>
+<h2>2. 枠の大きさは、蓄電池の数では決まりません</h2>
+<p>枠の大きさは、管区の必要量から決まります。蓄電池が増えても、枠は大きくなりません。</p>
+<p>2026年12月の枠は、関西が96MW、東京が89MW、中部が76MWでした。小さい方は、四国が10MW、北海道が18MWです。</p>
+<p>枠より多くは買われません。枠を1MWより多く超えて買われたのは、111,888回のうち20回だけでした。3月14日〜11月27日の、管区ごとの30分の数です。</p>
+<p>申し込みが枠を超えると、高い申し込みから買われなくなります。埋まった管区では、安い申し込みから順に買われます。</p>
+<p>国は2026年1月の資料で、競争が十分と確かめられたら、一次調整力の買う量を増やす考えを示しています。枠を大きくする日は、決まっていません。</p>
+<h2>3. 枠が埋まった時間は、東京・中部・九州に集まっています</h2>
+<p>買われた量が枠いっぱいだった時間の割合を、管区ごとに数えました。2026年12月1日〜21日は、中部が89%、東京が84%、九州が68%でした。</p>
+<p>東北は4%、中国は1%です。北海道・北陸・関西・四国は0%でした。この6管区では、枠に空きがあります。</p>
+<p>枠は上限なので、埋まらなかった分は「足りない」ではなく「空き」です。</p>
+<p>空きがあっても、出した申し込みが全部買われるとは限りません。12月に買われた割合は、東北が36%、四国が37%、北陸が53%でした。</p>
+<p>枠への申し込みは、同じ範囲の一次調整力の申し込みと、安い順に比べて買われます。枠に空きがあっても、範囲の買う量が先に埋まれば、高い申し込みは買われません。</p>
+<p>空きの大きさも管区で違います。12月の申し込みは、北陸で枠の13%、北海道で39%、四国で49%でした。</p>
+<h2>4. 申し込みは、8か月で枠を超えるまで増えました</h2>
+<p>全国の申し込みは、2026年4月は枠の31%でした。11月は98%、12月は106%です（12月は21日までの速報）。</p>
+<p>蓄電池の買われた量も増えました。全国の1コマ平均で、4月は129.9MWでした。11月は312.1MWで、12月は299.7MWです。</p>
+<p>埋まった時間の割合も、月を追って増えました。東京は10月の68%から、11月は81%です。中部は74%から96%、九州は49%から57%でした。</p>
+<h2>5. 枠が埋まった事だけでは、値段は下がりませんでした</h2>
+<p>東京は、2026年9月に83%の時間で枠が埋まっていました。それでも枠の値段は8.57円で、上限の10円の近くのままでした。値段は、1kWを30分待たせた時の円です。関西は枠が一度も埋まらないまま、中部と同じように下がりました。</p>
+<p>値段が下がり始めたのは、範囲（東と西）の一次調整力の申し込みが、買う量を超えた後です（<a href="https://www.scix.co.jp/column-balancing-stats-offline-price">54-9</a>）。</p>
+<p>違いが出たのは、値段が戻る時でした。11月に、西で買う量が増えました。中部と関西で、揚水発電所でまかなえる量が小さくなったためです。</p>
+<p>枠が空いていた関西は、枠の値段が10月の2.08円から11月は6.84円に戻りました。枠が96%埋まっていた中部は、2.08円から1.91円で、戻りませんでした（11月は速報）。</p>
+<figure><figcaption><span>図2</span>　枠が埋まった時間の割合</figcaption>
+
+<p>2026年10月・11月・12月の、管区ごとの割合です。東京・中部・九州が高く、ほかはほぼ0です。</p></figure>
+<h2>自分の会社で確かめること</h2>
+<ul><li>自分の管区の枠の大きさと、埋まった時間の割合</li><li>埋まりがちな管区なら、申し込みの値段で買われにくくなっていないか</li><li>空きのある管区なら、出した申し込みのうち買われた割合</li></ul>
+<p>次の問い: 蓄電池向けの枠の値段は、なぜ下がったのか（<a href="https://www.scix.co.jp/column-balancing-stats-offline-price">54-9</a>）。</p>
+
+<p><b>COLUMN 54</b>この連載は14本です。いま読んだのは8本目です。</p><a href="https://www.scix.co.jp/column-balancing-stats-offline-price"><span><span>次に読む　54-9 枠の値段</span><span>蓄電池向けの枠の値段は、なぜ下がったか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-balancing-stats"><span><span>COLUMN 54 全体</span><span>需給調整市場の値段は、何で決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-quantity"><span><span>54-2 買う量</span><span>需給調整市場の募集量（送配電会社が買う量）は、どう決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-bids"><span><span>54-3 上限</span><span>需給調整市場の上限価格と、申し込みの値段</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-daily"><span><span>54-4 日々</span><span>日々の値段は、前の日と曜日でどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad"><span><span>54-5 経験則</span><span>海外の経験則は、日本の需給調整市場に当てはまるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-connections"><span><span>54-6 原子力</span><span>原子力1基が止まると、需給調整市場はどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas"><span><span>54-7 管区</span><span>需給調整市場の値段は、なぜ管区で違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline"><span><span>54-8 枠の埋まり<span>いまの頁</span></span><span>蓄電池向けの枠は、どの管区で埋まっているか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline-price"><span><span>54-9 枠の値段</span><span>蓄電池向けの枠の値段は、なぜ下がったか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-tertiary2"><span><span>54-10 三次②</span><span>三次調整力②は、なぜ別の動きをするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-schedule"><span><span>54-11 予定</span><span>値段が一度に動く日は、前もって分かるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-east"><span><span>54-12 東の管区</span><span>北海道・東北・東京の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-west"><span><span>54-13 西の管区</span><span>中部から九州の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases"><span><span>54-14 海外の例</span><span>海外で蓄電池が増えた後、待機の値段はどうなったか</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>枠の大きさは EPRX の一次オフライン枠の募集量、申し込みと買われた量は取引結果から当社が数えた。2026年12月21日の受渡分まで（11月以降は速報。後で直ることがある数）。</li><li>埋まった時間は「買われた量が枠−1MW 以上」のコマの割合。速報で数えたので、11月27日までの古い値と少し違う。</li><li>申し込みの割合は、申し込みの量÷枠の大きさ。</li><li>管区の枠の値段は、その管区の蓄電池が買われた値段（売り手の側）を、買われた量で重みを付けた平均。</li><li>枠の大きさの全国の値は、日ごとの量を日数で平均した。3月13日までは3時間の区切りで1,200.6MW、14日は506.9MW。</li><li>図1の12月の枠（北海道から九州の順）: 18・48・89・76・30・96・74・10・62MW。図2の東北は10月9%・11月10%・12月4%。</li><li>111,888回のうち20回は、2026年3月14日〜11月27日の当社の集計。</li></ul>
+<h2>出典</h2>
+<ul><li>電力需給調整力取引所 取引結果 <a href="https://www.eprx.or.jp/information/results.php">https://www.eprx.or.jp/information/results.php</a></li><li>需給調整市場について（資源エネルギー庁 第110回 制度検討作業部会 資料4・2026年1月23日）6ページ <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf</a></li><li>取引ガイド（全商品）第10版（電力需給調整力取引所・2026年7月1日実施）<a href="https://www.eprx.or.jp/outline/docs/guide_ver.10_260701.pdf">https://www.eprx.or.jp/outline/docs/guide_ver.10_260701.pdf</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-balancing-stats-offline">https://www.scix.co.jp/column-balancing-stats-offline</a></p>]]></content:encoded>
+<category>需給調整市場の値段が動く理由,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>中部から九州の値段の訳 ― 北陸と関西はほかの管区から買い、中部と四国は売る</title>
+<link>https://www.scix.co.jp/column-balancing-stats-areas-west</link>
+<guid>https://www.scix.co.jp/column-balancing-stats-areas-west</guid>
+<description><![CDATA[中部から九州の6つの管区は、一次調整力では同じ範囲（西）で買われます。同じ範囲の中なら、ほかの管区の申し込みも買えます。数は2026年12月1日〜21日の一次調整力です（速報）。量は、30分ひと区切り（1コマ）ごとの平均です。1MWは1,000kWです。値段は、1kWを1コマ待たせた時の円です。値段は2つあります。]]></description>
+<pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="中部から九州の値段の訳 ― 北陸と関西はほかの管区から買い、中部と四国は売る" />
+<p>中部から九州の6つの管区は、一次調整力では同じ範囲（西）で買われます。同じ範囲の中なら、ほかの管区の申し込みも買えます。数は2026年12月1日〜21日の一次調整力です（速報）。</p>
+<p>量は、30分ひと区切り（1コマ）ごとの平均です。1MWは1,000kWです。値段は、1kWを1コマ待たせた時の円です。</p>
+<p>値段は2つあります。その管区の発電所や蓄電池が受け取った値段が「売り手の側」です。その管区の送配電会社が払った値段が「買い手の側」です。</p>
+<h2>1. 中部は申し込みが多く、ほかの管区に売っています</h2>
+<p>中部の必要量は242MWで、市場で買ったのは65MWでした。揚水発電所の契約（610MW）があるためです。</p>
+<p>申し込みは1コマ平均72.4件、合わせて315MWでした。買う量の4.82倍です。中部の申し込みのうち72%は、ほかの管区の送配電会社に買われました。</p>
+<p>売り手の側の値段は2.12円でした。蓄電池向けの枠は89%の時間で埋まっています（<a href="https://www.scix.co.jp/column-balancing-stats-offline">54-8</a>）。</p>
+<h2>2. 北陸は申し込みが少なく、ほかの管区から買います</h2>
+<p>北陸の必要量は66MWで、揚水発電所の契約は無く、全部を市場で買います。申し込みは1コマ平均2.7件・22MWで、買う量の3分の1でした。</p>
+<p>北陸の送配電会社は、買った量の68%をほかの管区から買いました。売り手の側の値段は3.89円、買い手の側は2.68円です。</p>
+<p>北陸に、待機に出せる設備が無いのではありません。広域機関の2026年度の計画の取りまとめでは、北陸の一次調整力の設備は、管区の中だけで必要量を満たしています。それでも、市場に出た申し込みは必要量の3分の1でした。</p>
+<h2>3. 関西は、契約の揚水発電所が止まり、全部を市場で買っています</h2>
+<p>関西の必要量は282MWで、12月は全部を市場で買いました。契約の揚水発電所が11月4日から止まり始め、5日からは全部を市場で買う形になりました。止まるのは2027年1月下旬までの計画です。</p>
+<p>申し込みは1コマ平均32.4件・132MWで、買う量の半分ほどでした。関西の送配電会社は、買った量の61%をほかの管区から買いました。</p>
+<p>二次調整力①は自分の管区の申し込みしか買えず、関西は買う量の82%を買えませんでした（12月）。関西の二次調整力①で値段を付けた電源は、種類が分かる時間の全部が火力でした（2025年10月〜2026年12月）。値段の突き合わせによる推定です。</p>
+<p>関西の蓄電池向けの枠の値段は、売り手の側で6.21円です。関西の三次調整力②への申し込みは、6月の161MWから、11月は6MWに減りました。訳は、まだ分かっていません。</p>
+<h2>4. 中国は、揚水発電所の契約で買う量を減らしています</h2>
+<p>中国の必要量は149MWで、市場で買ったのは121MWでした。揚水発電所の契約（150MW）が、2026年6月10日からあります。</p>
+<p>売り手の側の値段は2.48円、買い手の側は2.31円でした。中国の送配電会社がほかの管区から買った割合は14%、中国の申し込みがほかに買われた割合は17%です。</p>
+<p>中国は、電気の値段が前の日より上がった日に、待機の値段も上がりやすい管区でした。一次・二次①・二次②・三次①・複合の5つとも、そうでした（2026年3月14日〜11月27日の解析）。</p>
+<h2>5. 四国は値段の低い大きな申し込みが多く、ほかの管区に売っています</h2>
+<p>四国の必要量は45MWで、全部を市場で買います。申し込みは1コマ平均7.5件・127MWで、買う量の2.80倍でした。</p>
+<p>売り手の側の値段は1.00円で、9つの管区でいちばん安い値段でした。四国の申し込みのうち39%は、ほかの管区に買われました。</p>
+<p>安くなったのは2026年6月からです。6月1日に、一次調整力の申し込みが71MWから178MWに増えました。この日に何が変わったかは、公表されていません。</p>
+<p>関西と四国の間の送電線は、待機に使える空きが、2026年3月14日から12月21日まで全部の時間で0でした。四国の申し込みをほかの管区が買う時は、中国とつなぐ線を使います。</p>
+<h2>6. 九州は、売り手の側の値段が高めです</h2>
+<p>九州の必要量は167MWで、揚水発電所の契約は無く、全部を市場で買います。申し込みは1コマ平均56.2件・227MWで、買う量の1.36倍でした。</p>
+<p>売り手の側の値段は4.87円で、北海道に次ぐ高さでした。九州は太陽光の多い管区で、蓄電池向けの枠は68%の時間で埋まっています。九州だけ高い訳は、まだ分かっていません。</p>
+<figure><figcaption><span>図2</span>　ほかの管区との売り買いの割合</figcaption>
+
+<p>ほかの管区から買った割合と、ほかの管区に買われた割合を、6つの管区で並べました。</p></figure>
+<h2>自分の会社で確かめること</h2>
+<ul><li>自分の管区が、ほかから買う側か、ほかに売る側か</li><li>関西なら、揚水発電所が戻る2027年1月下旬の後の買う量</li><li>四国なら、中国とつなぐ線の空きが0の時間</li></ul>
+<p>次の問い: 海外で蓄電池が増えた後、値段はどうなったのか（<a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases">54-14</a>）。</p>
+
+<p><b>COLUMN 54</b>この連載は14本です。いま読んだのは13本目です。</p><a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases"><span><span>次に読む　54-14 海外の例</span><span>海外で蓄電池が増えた後、待機の値段はどうなったか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-balancing-stats"><span><span>COLUMN 54 全体</span><span>需給調整市場の値段は、何で決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-quantity"><span><span>54-2 買う量</span><span>需給調整市場の募集量（送配電会社が買う量）は、どう決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-bids"><span><span>54-3 上限</span><span>需給調整市場の上限価格と、申し込みの値段</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-daily"><span><span>54-4 日々</span><span>日々の値段は、前の日と曜日でどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad"><span><span>54-5 経験則</span><span>海外の経験則は、日本の需給調整市場に当てはまるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-connections"><span><span>54-6 原子力</span><span>原子力1基が止まると、需給調整市場はどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas"><span><span>54-7 管区</span><span>需給調整市場の値段は、なぜ管区で違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline"><span><span>54-8 枠の埋まり</span><span>蓄電池向けの枠は、どの管区で埋まっているか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline-price"><span><span>54-9 枠の値段</span><span>蓄電池向けの枠の値段は、なぜ下がったか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-tertiary2"><span><span>54-10 三次②</span><span>三次調整力②は、なぜ別の動きをするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-schedule"><span><span>54-11 予定</span><span>値段が一度に動く日は、前もって分かるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-east"><span><span>54-12 東の管区</span><span>北海道・東北・東京の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-west"><span><span>54-13 西の管区<span>いまの頁</span></span><span>中部から九州の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases"><span><span>54-14 海外の例</span><span>海外で蓄電池が増えた後、待機の値段はどうなったか</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>EPRX の電源属地別（売り手の側）と送配電会社別（買い手の側）の取引結果から当社が数えた。2026年12月1日〜21日の受渡分（速報。後で直ることがある数）。</li><li>ほかから買った割合は、送配電会社が買った量のうちほかの管区の電源の量。ほかに買われた割合は、その管区の電源のうちほかの送配電会社が買った量。</li><li>二次調整力①の買えなかった割合は、コマごとの「買う量−買えた量」の合計÷買う量の合計。</li><li>値段を付けた電源の種類は、同じ30分の全国の電源の種類ごとの落札（EPRX・2025年10月1日から公表）の中で、その値段の電源が1つだけの時に決めた。</li><li>北陸の設備は、広域機関の取りまとめの「エリア内のみで設備量が充足」の印（11ページ）。</li><li>送電線の空きは、EPRX の「連系線確保量」の上限の欄（複合商品・三次調整力②の取引・2026年3月14日〜12月21日）から当社が数えた。</li><li>図2の値（中部・北陸・関西・中国・四国・九州の順）: ほかから買った割合 0・68・61・14・0・7%、ほかに買われた割合 72・8・1・17・39・6%。</li><li>関西の三次調整力②の申し込み（161MW・6MW）と四国の71MW・178MW は、2026年11月27日までの当社の集計。</li></ul>
+<h2>出典</h2>
+<ul><li>電力需給調整力取引所 取引結果 <a href="https://www.eprx.or.jp/information/results.php">https://www.eprx.or.jp/information/results.php</a></li><li>電力需給調整力取引所 調整力必要量 <a href="https://www.eprx.or.jp/information/requirements_table.php">https://www.eprx.or.jp/information/requirements_table.php</a></li><li>2026年度調整力の確保に関する計画の取りまとめについて（電力広域的運営推進機関 第118回 調整力及び需給バランス評価等に関する委員会・2026年5月14日）11ページ <a href="https://www.occto.or.jp/">https://www.occto.or.jp/</a></li><li>中部エリアにおける2026年度の揚水随意契約について（中部電力パワーグリッド・電力・ガス取引監視等委員会 第19回 制度設計・監視専門会合 資料5-1・2026年3月30日・最大61万kW）<a href="https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/">https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/</a></li><li>送配電会社各社のお知らせ（揚水発電所の契約に伴う募集量の見直し）</li><li>電力・ガス取引監視等委員会 制度設計・監視専門会合 第19〜21回の資料（揚水発電所の契約の期間）</li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-balancing-stats-areas-west">https://www.scix.co.jp/column-balancing-stats-areas-west</a></p>]]></content:encoded>
+<category>需給調整市場の値段が動く理由,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>北海道・東北・東京の値段の訳 ― 北海道は数件で決まり、東京は安い申し込みが多い</title>
+<link>https://www.scix.co.jp/column-balancing-stats-areas-east</link>
+<guid>https://www.scix.co.jp/column-balancing-stats-areas-east</guid>
+<description><![CDATA[管区の値段は、買う量・申し込み・ほかの管区から買えるかの3つで決まります（54-7）。この頁では、東の3つの管区を1つずつ見ます。数は2026年12月1日〜21日の一次調整力です（速報）。量は、30分ひと区切り（1コマ）ごとの平均です。1MWは1,000kWです。値段は、1kWを1コマ待たせた時の円です。]]></description>
+<pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="北海道・東北・東京の値段の訳 ― 北海道は数件で決まり、東京は安い申し込みが多い" />
+<p>管区の値段は、買う量・申し込み・ほかの管区から買えるかの3つで決まります（<a href="https://www.scix.co.jp/column-balancing-stats-areas">54-7</a>）。この頁では、東の3つの管区を1つずつ見ます。数は2026年12月1日〜21日の一次調整力です（速報）。</p>
+<p>量は、30分ひと区切り（1コマ）ごとの平均です。1MWは1,000kWです。値段は、1kWを1コマ待たせた時の円です。</p>
+<h2>1. 北海道は、数件の大きな申し込みで値段が決まります</h2>
+<p>北海道は、電気を使う量が少なく、一次調整力の必要量は49MWです。北海道の送配電会社は、2025年度は揚水発電所を契約していました。2026年度は改めて決めるとし、12月まで契約は無く、49MWの全部を市場で買っています。</p>
+<p>一次調整力と蓄電池向けの枠は、北海道の中の申し込みしか買えない決まりです。だから、北海道の売り手が付けた値段が、そのまま北海道の値段になります。</p>
+<p>申し込みは1コマ平均6.7件、合わせて97MWでした。そのうち2.8件は蓄電池向けの枠の外の大きな申し込みで、1件が約32MWです。数件の値段で、値段が決まります。</p>
+<p>12月の一次調整力は6.70円で、9つの管区でいちばん高い値段でした。北海道の発電所や蓄電池が受け取った値段（売り手の側）です。蓄電池向けの枠は8.27円、二次調整力①は6.56円です。</p>
+<p>北海道の三次調整力①で、値段を付けた電源の種類を調べました（値段の突き合わせによる推定）。3円未満は、種類が分かる時間のほぼ全部が火力でした。8円以上は、ほぼ全部が蓄電池です（2026年4月〜12月21日）。安い火力の申し込みが無い時間に、蓄電池の9円台の申し込みまで買われます。</p>
+<p>北海道と本州をつなぐ送電線は、待機に使える空きが小さい線です。本州の申し込みを北海道が買う向きの空きは、平均39MWでした。3割の時間は0です（複合商品・3月14日〜12月21日）。</p>
+<h2>2. 東北は、東京の安い申し込みを多く買います</h2>
+<p>東北の一次調整力の必要量は131MWで、市場で買ったのは100MWでした。東北の送配電会社は、揚水発電所を契約で確保しています（2025年4月12日から）。</p>
+<p>東北の発電所や蓄電池が受け取った値段（売り手の側）は3.93円でした。東北の送配電会社が払った値段（買い手の側）は2.49円です。東北の送配電会社は、買った量の42%を、東京などほかの管区の申し込みで買いました。</p>
+<p>逆に、東北の申し込みを東京が買う向きは、待機に使える空きが0の時間が3分の2でした。複合商品の3月14日〜12月21日の数です。東北の申し込みは、ほかの管区に買われにくい形です。</p>
+<p>東北の売り手の値段は、昼と休みの日に高くなります。ほかの多くの管区とは逆です。訳は、まだ分かっていません。1件ごとの申し込みの中身が公表されていないからです。</p>
+<h2>3. 東京は、安い申し込みだけで買う量に足ります</h2>
+<p>東京の一次調整力の必要量は369MWで、市場で買ったのは179MWでした。揚水発電所の契約（最大120万kW）が、2026年5月26日からあるためです。</p>
+<p>申し込みは1コマ平均89.9件、合わせて470MWでした。買う量の2.63倍です。そのうち73.3件・142MWは、蓄電池向けの枠への申し込みでした。</p>
+<p>申し込みが多いので、安い申し込みだけで買う量に足ります。12月の一次調整力は、売り手の側で1.08円、蓄電池向けの枠は0.50円でした。枠が埋まった時間は84%です（<a href="https://www.scix.co.jp/column-balancing-stats-offline">54-8</a>）。</p>
+<p>東京の申し込みのうち、17%はほかの管区の送配電会社に買われました。</p>
+<p>東京の複合商品では、蓄電池の居場所が入れ替わりました（値段の突き合わせによる推定）。2026年4〜8月は、いちばん高い値段を付けた電源が分かる時間の、ほぼ全部が蓄電池でした。10月からは、いちばん安い値段の側で、9割近くが蓄電池です。</p>
+<h2>4. 揚水発電所が止まる間は、東京の買う量が増えます</h2>
+<p>東京の契約の揚水発電所には、前もって公表された止まる計画がありました。2026年11月2日から18日までです。</p>
+<p>この間は揚水発電所でまかなえる量が小さくなり、市場で多く買いました。11月19日からまた元どおりまかなえるようになりました。一次調整力の買う量は、17日の289MWから、19日は173MWに減りました。</p>
+<p>東京の蓄電池向けの枠の値段は、2026年9月は8.57円、11月は1.13円でした。</p>
+<figure><figcaption><span>図2</span>　3つの管区の、申し込みの中身</figcaption>
+
+<p>12月の1コマ平均の件数と量を、蓄電池向けの枠と枠の外に分けました。</p></figure>
+<h2>自分の会社で確かめること</h2>
+<ul><li>北海道なら、数件の大きな申し込みが止まる日（値段が大きく動く）</li><li>東北なら、売り手の側と買い手の側のどちらの値段で見ているか</li><li>東京なら、枠が埋まった時間に、自分の申し込みが買われているか</li></ul>
+<p>次の問い: 中部から九州の値段は、なぜそうなるのか（<a href="https://www.scix.co.jp/column-balancing-stats-areas-west">54-13</a>）。</p>
+
+<p><b>COLUMN 54</b>この連載は14本です。いま読んだのは12本目です。</p><a href="https://www.scix.co.jp/column-balancing-stats-areas-west"><span><span>次に読む　54-13 西の管区</span><span>中部から九州の値段の訳</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-balancing-stats"><span><span>COLUMN 54 全体</span><span>需給調整市場の値段は、何で決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-quantity"><span><span>54-2 買う量</span><span>需給調整市場の募集量（送配電会社が買う量）は、どう決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-bids"><span><span>54-3 上限</span><span>需給調整市場の上限価格と、申し込みの値段</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-daily"><span><span>54-4 日々</span><span>日々の値段は、前の日と曜日でどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad"><span><span>54-5 経験則</span><span>海外の経験則は、日本の需給調整市場に当てはまるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-connections"><span><span>54-6 原子力</span><span>原子力1基が止まると、需給調整市場はどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas"><span><span>54-7 管区</span><span>需給調整市場の値段は、なぜ管区で違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline"><span><span>54-8 枠の埋まり</span><span>蓄電池向けの枠は、どの管区で埋まっているか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline-price"><span><span>54-9 枠の値段</span><span>蓄電池向けの枠の値段は、なぜ下がったか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-tertiary2"><span><span>54-10 三次②</span><span>三次調整力②は、なぜ別の動きをするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-schedule"><span><span>54-11 予定</span><span>値段が一度に動く日は、前もって分かるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-east"><span><span>54-12 東の管区<span>いまの頁</span></span><span>北海道・東北・東京の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-west"><span><span>54-13 西の管区</span><span>中部から九州の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases"><span><span>54-14 海外の例</span><span>海外で蓄電池が増えた後、待機の値段はどうなったか</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>EPRX の電源属地別（売り手の側）と送配電会社別（買い手の側）の取引結果から当社が数えた。2026年12月1日〜21日の受渡分（速報。後で直ることがある数）。</li><li>必要量は EPRX「調整力必要量」（2026年10月1日からの版）の12月の平均。市場で買った量は取引結果の募集量。</li><li>値段を付けた電源の種類は、同じ30分の全国の電源の種類ごとの落札（EPRX・2025年10月1日から公表）の中で、その値段の電源が1つだけの時に決めた。分けられない時間は数に入れていない。</li><li>送電線の空きは、EPRX の「連系線確保量」の上限の欄（複合商品の取引・2026年3月14日〜12月21日）から当社が数えた。東北から東京の向きの空きが0だった時間は67%（三次調整力②の取引では69%・2024年4月〜2026年3月13日の1日ごとの取引では64%）。</li><li>東京の11月の買う量は、日ごとの1コマ平均（当社の集計）。</li><li>図2の値（1コマ平均）: 北海道 枠3.9件・7MW／枠の外2.8件・90MW、東北 枠20.6件・40MW／枠の外3.9件・55MW、東京 枠73.3件・142MW／枠の外16.7件・327MW。</li></ul>
+<h2>出典</h2>
+<ul><li>電力需給調整力取引所 取引結果・調整力必要量 <a href="https://www.eprx.or.jp/information/results.php">https://www.eprx.or.jp/information/results.php</a></li><li>電力需給調整力取引所 連系線確保量 <a href="https://www.eprx.or.jp/information/results.php">https://www.eprx.or.jp/information/results.php</a></li><li>北海道エリアにおける揚水随意契約について（北海道電力ネットワーク・電力・ガス取引監視等委員会 第21回 制度設計・監視専門会合 資料7-1・2026年6月19日）<a href="https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/">https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/</a></li><li>東京エリアにおける2026年度の揚水随意契約について（東京電力パワーグリッド・同 第19回 資料5-4・2026年3月30日）<a href="https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/">https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/</a></li><li>需給調整市場について（資源エネルギー庁 電力安定供給ワーキンググループ 第8回 資料6・2026年11月24日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-balancing-stats-areas-east">https://www.scix.co.jp/column-balancing-stats-areas-east</a></p>]]></content:encoded>
+<category>需給調整市場の値段が動く理由,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
+<title>海外で蓄電池が増えた後、待機の値段はどうなったか ― 台湾は0、ドイツは戻った</title>
+<link>https://www.scix.co.jp/column-balancing-stats-abroad-cases</link>
+<guid>https://www.scix.co.jp/column-balancing-stats-abroad-cases</guid>
+<description><![CDATA[海外では、蓄電池が増えた後に、待機の値段が大きく下がった例があります。ただ、下がり方は国で違い、戻った国もあります。ここに書くのは、ほかの国で過去に起きた事です。]]></description>
+<pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="海外で蓄電池が増えた後、待機の値段はどうなったか ― 台湾は0、ドイツは戻った" />
+<p>海外では、蓄電池が増えた後に、待機の値段が大きく下がった例があります。ただ、下がり方は国で違い、戻った国もあります。ここに書くのは、ほかの国で過去に起きた事です。</p>
+<h2>1. 台湾では、申し込みが買う量を超えた月に0になりました</h2>
+<p>台湾電力の速い待機「調頻備轉」は、買う量を500MWに決めて買います（2021年10月から）。1MWは1,000kWです。</p>
+<p>台湾は、買われた申し込みの全部に、同じ値段を払う方式です。民間の申し込みの月平均が、2024年1月に518MWとなり、500MWを超えました。</p>
+<p>この月に、一部の時間で値段が0元になりました。2月からは、全部の時間で0です。0は、2024年1月26日から2026年11月27日まで、1,037日続きました。</p>
+<p>値段は、申し込みが余る前から下がり始めていました。1MW・1時間あたりで、2022年8月は599元、2023年9月は384元です。</p>
+<h2>2. 量に合わせて値段を下げる買い方でも、0になりました</h2>
+<p>台湾のもう1つの速い待機「E-dReg」は、2024年7月22日から買い方が替わりました。量が増えるほど、払う値段を下げて買う方式です。</p>
+<p>申し込みが、その方式の想定の端を超えた2025年12月に、こちらも値段が0になりました。0は、2025年12月17日から2026年11月27日まで346日続いています。</p>
+<p>0になったのは、競りで決まる「待っている量」への値段です。E-dReg には、ほかに決まった額の支払いがあります。</p>
+<p>台湾電力の取引を見張る課の課長は、こう書いています。買う量を決まった量にして買うと、申し込みが少し増えただけで、値段が大きく下がり得る、という内容です。</p>
+<h2>3. 英国とテキサスは、低いままになりました</h2>
+<p>英国の速い待機「DC-L」は、燃料の値段が高かった2022年6月に、1MW・1時間あたり38.03ポンドでした。2022年10月から2023年5月の7か月で、11.3ポンドから1.37ポンドに下がりました。</p>
+<p>その後も、月平均は1.1〜6.4ポンドです（2026年11月まで）。同じ頃に燃料の値段も下がったので、蓄電池と燃料のどちらが効いたのかは分けられません。</p>
+<p>テキサスの待機「RRS」の年平均は、2023年の21.04ドルから、2025年は2.74ドルでした。2023年は新しい待機（ECRS）が始まった年で、仕組みの変化と蓄電池の分は分けられません。</p>
+<h2>4. 豪州では、待機の種類で向きが分かれました</h2>
+<p>豪州では、大きな蓄電池が入った州と入らなかった州を比べた論文があります。比べた相手は、蓄電池の入らなかったタスマニア州です。</p>
+<p>南オーストラリア州には、2017年11月に100MWの蓄電池が入りました（後に150MWに増設）。2017〜2019年で比べると、速い待機（レギュレーション上げ）は、1MW・1時間あたり115豪ドル下がりました。</p>
+<p>同じ州で、60秒と5分の遅い待機は、逆に少し上がりました（0.82豪ドルと1.89豪ドル）。</p>
+<p>ビクトリア州の30MWの蓄電池の後は、5分の待機が5.52豪ドル下がりました。一方で、レギュレーション上げは10.63豪ドル上がりました。蓄電池が入れば、どの待機も下がるとは限りません。</p>
+<h2>5. ドイツは、蓄電池が多くても値段が戻りました</h2>
+<p>ドイツのいちばん速い待機「FCR」は、日本の一次調整力に当たります。2023年1月の時点で、ドイツの FCR の買う量は570MWでした。FCR に出せると認められた大きな蓄電池は、630MWありました。</p>
+<p>それでも、年平均の値段は、1MW・1時間あたり13〜16ユーロ（2023〜2025年）で、2017年並みに戻りました。欧州の送電の運用者の団体の報告の図から読んだ、およその値です。</p>
+<h2>6. 日本では、0までは下がっていません</h2>
+<p>日本の蓄電池向けの枠も、申し込みが買う量を超えた後に下がりました（<a href="https://www.scix.co.jp/column-balancing-stats-offline-price">54-9</a>）。2026年12月の全国平均は2.18円です（21日までの速報）。1kWを30分待たせた時の円です。</p>
+<p>日本は、売り手が付けた値段のまま払う形です。台湾やドイツの FCR のように、全員に同じ値段を払う形とは違います。全員に同じ値段なら、申し込みが余ると全部の値段が一度に下がり得ます。日本では、安く付けた人だけが安く払われます。</p>
+<p>買い手が市場の外で確保できる量や、上限の決まりも国で違います。だから、海外の下がり方をそのまま日本に当てはめることはできません（<a href="https://www.scix.co.jp/column-balancing-stats-abroad">54-5</a>）。</p>
+<figure><figcaption><span>図2</span>　台湾の調頻備轉の、民間の申し込みと値段</figcaption>
+
+<p>2021年11月〜2026年11月の月ごと。申し込みが500MWを超えた2024年1月から、値段が0です。</p></figure>
+<h2>自分の会社で確かめること</h2>
+<ul><li>海外の下がり方を、自分の収入の見込みにそのまま使っていないか</li><li>自分の範囲で、申し込みが買う量を何倍超えているか</li><li>待機の収入が下がった時、電気の売り買いでの収入の見込み</li></ul>
+<p>次の問い: 需給調整市場の値段は、何で決まるのか（<a href="https://www.scix.co.jp/column-balancing-stats">54</a>）。</p>
+
+<p><b>COLUMN 54</b>この連載は14本です。いま読んだのは14本目です。</p><a href="https://www.scix.co.jp/column-balancing-stats"><span><span>連載の入口へ戻る</span><span>需給調整市場の値段は、何で決まるか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-balancing-stats"><span><span>COLUMN 54 全体</span><span>需給調整市場の値段は、何で決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-quantity"><span><span>54-2 買う量</span><span>需給調整市場の募集量（送配電会社が買う量）は、どう決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-bids"><span><span>54-3 上限</span><span>需給調整市場の上限価格と、申し込みの値段</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-daily"><span><span>54-4 日々</span><span>日々の値段は、前の日と曜日でどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad"><span><span>54-5 経験則</span><span>海外の経験則は、日本の需給調整市場に当てはまるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-connections"><span><span>54-6 原子力</span><span>原子力1基が止まると、需給調整市場はどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas"><span><span>54-7 管区</span><span>需給調整市場の値段は、なぜ管区で違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline"><span><span>54-8 枠の埋まり</span><span>蓄電池向けの枠は、どの管区で埋まっているか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline-price"><span><span>54-9 枠の値段</span><span>蓄電池向けの枠の値段は、なぜ下がったか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-tertiary2"><span><span>54-10 三次②</span><span>三次調整力②は、なぜ別の動きをするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-schedule"><span><span>54-11 予定</span><span>値段が一度に動く日は、前もって分かるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-east"><span><span>54-12 東の管区</span><span>北海道・東北・東京の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-west"><span><span>54-13 西の管区</span><span>中部から九州の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases"><span><span>54-14 海外の例<span>いまの頁</span></span><span>海外で蓄電池が増えた後、待機の値段はどうなったか</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>台湾の値は、台湾電力の公開の時間ごとの値から当社が数えた（2021年11月16日〜2026年11月27日）。1,037日・346日は11月27日までの日数で、12月の分では数え直していない。公開の値は、調頻備轉の2つの種類（dReg・sReg）を分けていない。</li><li>英国の月平均は運用者（NESO）の公表値から、テキサスの年平均は市場監視人の年次報告から当社が数えた。ドイツの値段は報告の図から読んだ値で、±2ユーロほどの幅がある。</li><li>豪州の数は、論文の表6（差の差の推定・5分ごとのデータ）から。南オーストラリア州は2017〜2019年、ビクトリア州は2018〜2020年の比べ。</li><li>図1の9つの待機（高い時期の値段→後の値段）: 台湾 dReg 599.27元（2022年8月）→0、E-dReg 600元（2023年10月〜2024年5月）→0、スウェーデン FCR-D 上げ 123.8ユーロ（2022年6月）→2.7（2026年9月）、英国 DC-L 38.03ポンド（2022年6月）→1.37（2023年5月）、テキサス ECRS 73.18ドル→2.65・Reg-Up 34.88→2.97・RRS 21.04→2.74（2023年→2025年）、ドイツ FCR 2015年→2020年で約5割（論文の文）、米国ニューイングランドの調整 19.23ドル（2021年）→12.21（2025年）。</li><li>スウェーデンは2024年2月に払い方が替わり、前と後で物差しが違う。海外の値段は、それぞれの通貨と単位のまま。</li></ul>
+<h2>出典</h2>
+<ul><li>台湾電力「電力交易平台」公開の市場資料 <a href="https://etp.taipower.com.tw/">https://etp.taipower.com.tw/</a></li><li>黃晏奇「淺談日前輔助服務市場E-dReg需求曲線機制」TEPA 電子報 第92期（2025年1月20日）<a href="http://www.tepa108.org.tw/EpaperHtm/20250120143609.htm">http://www.tepa108.org.tw/EpaperHtm/20250120143609.htm</a></li><li>NESO Data Portal「Dynamic Containment, Regulation and Moderation auction results」「Enduring Auction Capability (EAC) auction results」<a href="https://api.neso.energy/api/3/action/package_show?id=dynamic-containment-data">https://api.neso.energy/api/3/action/package_show?id=dynamic-containment-data</a></li><li>Potomac Economics「2025 State of the Market Report for the ERCOT Electricity Markets」（2026年）<a href="https://www.potomaceconomics.com/wp-content/uploads/2026/06/2025-State-of-the-Market-Report-for-ERCOT.pdf">https://www.potomaceconomics.com/wp-content/uploads/2026/06/2025-State-of-the-Market-Report-for-ERCOT.pdf</a></li><li>Rangarajan, A., Foley, S., Trück, S. (2023) Assessing the impact of battery storage on Australian electricity markets. Energy Economics 120, 106601（表3・表6）<a href="https://doi.org/10.1016/j.eneco.2023.106601">https://doi.org/10.1016/j.eneco.2023.106601</a></li><li>Figgener, J. ほか (2023) The development of battery storage systems in Germany: A market review (status 2023)（6〜7ページ）<a href="https://doi.org/10.48550/arXiv.2203.06762">https://doi.org/10.48550/arXiv.2203.06762</a></li><li>ENTSO-E「Balancing Report 2026」p.35〜36 <a href="https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Reports/2026/260629_ENTSO-E_Balancing_Report.pdf">https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Reports/2026/260629_ENTSO-E_Balancing_Report.pdf</a></li><li>Figgener ほか（2021）arXiv:2107.03489 <a href="https://arxiv.org/abs/2107.03489">https://arxiv.org/abs/2107.03489</a></li><li>Svenska kraftnät「Mimer – FCR」<a href="https://mimer.svk.se/PrimaryRegulation/PrimaryRegulationIndex">https://mimer.svk.se/PrimaryRegulation/PrimaryRegulationIndex</a></li><li>ISO New England Internal Market Monitor「2025 Annual Markets Report」<a href="https://www.iso-ne.com/static-assets/documents/100035/2025-annual-markets-report.pdf">https://www.iso-ne.com/static-assets/documents/100035/2025-annual-markets-report.pdf</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases">https://www.scix.co.jp/column-balancing-stats-abroad-cases</a></p>]]></content:encoded>
+<category>需給調整市場の値段が動く理由,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
 <item>
 <title>即時償却の実務2 ― 契約・検収・申告と、売る時・入れ替える時</title>
 <link>https://www.scix.co.jp/column-tax-contract</link>
@@ -729,386 +1118,6 @@
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-om-fire">https://www.scix.co.jp/column-om-fire</a></p>]]></content:encoded>
 <category>蓄電所を動かし続ける,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>蓄電所の電気主任技術者 ― 外に任せられるのは5,000kW未満・7,000V以下</title>
-<link>https://www.scix.co.jp/column-om-engineer</link>
-<guid>https://www.scix.co.jp/column-om-engineer</guid>
-<description><![CDATA[電気主任技術者は、蓄電所の電気の保安を見る国家資格の人です。蓄電所には、低圧の小さな物でも要ります（44-2）。どう選ぶかは、出力と電圧で決まります。]]></description>
-<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電所の電気主任技術者 ― 外に任せられるのは5,000kW未満・7,000V以下" />
-<p>電気主任技術者は、蓄電所の電気の保安を見る国家資格の人です。蓄電所には、低圧の小さな物でも要ります（<a href="https://www.scix.co.jp/column-low-voltage-safety">44-2</a>）。どう選ぶかは、出力と電圧で決まります。</p>
-<h2>1. 2MW・高圧なら、外の人に任せられます</h2>
-<p>出力5,000kW未満で、7,000V以下で電力会社につなぐ蓄電所は、保安を外に任せられます。高圧の電線は6,600Vなので、2MWの蓄電所はこれに当たります。</p>
-<p>高圧の電線につなげるのは、原則2,000kW未満の設備です。この連載の「2MW」は、この線の内側に収めた蓄電所を指します。</p>
-<p>任せる先は2通りです。免状を持つ個人の事業者か、保安の仕事をする会社（電気保安法人）です。その相手と委託の契約を結び、国の承認を受けます。承認は蓄電所1か所ごとで、委託の費用も1か所ごとにかかります。</p>
-<p>ほかに2つの道があります。自社の社員を選ぶ道（選任）と、ほかの事業場の主任技術者に兼ねてもらう道（兼任）です。兼任は、高圧で2,000kW未満の所を、6か所までがめやすです。</p>
-<p>全国の自家用の電気の設備では、外に任せる形が91%です。自社で選ぶのは4%です（2023年1月末）。</p>
-<p>任せる相手の1人が受け持てる量には、国の告示で上限があります。2時間以内に着ける所にいることも求められます。数え方と、担い手の今は <a href="https://www.scix.co.jp/column-om-workload">23-7</a> にまとめました。</p>
-<h2>2. 5,000kW以上は、第二種以上の人を選びます</h2>
-<p>電気主任技術者の免状は、第一種・第二種・第三種の3つです。監督できる範囲は、電圧と出力で決まります。</p>
-<p>第三種は、5万V未満の設備を監督できます。ただし、出力5,000kW以上の発電所と蓄電所は外れます。第二種は17万V未満、第一種は全部です。</p>
-<p>出力5,000kW以上か、7,000Vを超えてつなぐ蓄電所は、保安を外に任せる（外部委託の）承認を受けられません。免状を持つ人を選び、国に届けます（選任）。5,000kW以上なら、その人は第二種か第一種の免状が要ります。</p>
-<h2>3. 1万kW以上は、届けが増えます</h2>
-<p>出力1万kW以上か、電池が8万kWh以上の蓄電所は、工事の前に計画を国に届けます。動かす前に、自分で検査（使用前自主検査）もします。</p>
-<p>発電事業の届けが要るかは、別の線で決まります。数えるのは、1か所1,000kW以上で、出す電気の半分を超える分を売る蓄電所などです。そのつなぐ電力を足して1万kWを超えると、届けが要ります。</p>
-<figure><figcaption><span>図2</span>　主任技術者が見る所と、見ない所</figcaption>
-
-<p>受変電の操作と点検はします。電池やPCSを直すのは、メーカーと保守会社です。</p></figure>
-<h2>4. 主任技術者は、電池を直す人ではありません</h2>
-<p>主任技術者の仕事は、保安の監督です。月ごとや年ごとの点検で、設備が国の基準に合っているかを見ます。受変電（キュービクル）の操作や、止めて動かす手順も受け持ちます。</p>
-<p>外に任せた蓄電所の点検の回数は、国の告示が下の線を決めています。蓄電所の全体は、6か月に1回以上です。電線とつなぐ受変電の設備は、ふつう2か月に1回以上です。信頼性の高い機械なら3か月に1回以上です。</p>
-<p>異常の時に確かに止められる見張りの仕組みがあると認められれば、受変電も3か月に1回以上でよくなります。信頼性の高い機械なら、4か月に1回以上です。</p>
-<p>これとは別に、年に1回は、原則として電気を止めて点検します（年次点検）。止めた日は売上が入らないので、日は売上の低い月に寄せます（<a href="https://www.scix.co.jp/column-om-downtime">23-3</a>・<a href="https://www.scix.co.jp/column-om-workload">23-7</a>）。</p>
-<p>電池やPCSの故障を直すのは、ふつうメーカーと保守会社です。主任技術者が保安法人の人でも、電池の中までは見ないと契約で分けている例があります（<a href="https://www.scix.co.jp/column-om">23</a>）。</p>
-<h2>5. 使い始める前に、3つをそろえます</h2>
-<p>1つ目は保安規程です。保安の決まりを書いた紙で、使い始める前に国へ届けます。2つ目は主任技術者の届けか、外に任せる承認です。外に任せる時は、承認を受けてから使い始めます。3つ目は消防への届けで、20kWhを超える電池は置く前に出します（<a href="https://www.scix.co.jp/column-om-fire">23-6</a>）。</p>
-<p>出す先は、蓄電所のある地域の産業保安監督部です。中部と近畿は、中部近畿産業保安監督部が蓄電所の手続きを1つの頁にまとめています。</p>
-<p>並べる順は、逆に数えて決めます。電力会社の受電の日の前に承認がそろうよう、委託の相手を早めに決めます。人が足りない地域では、相手を探すのに時間がかかります（<a href="https://www.scix.co.jp/column-om-workload">23-7</a>）。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>保安法人に、承認の手続きの日数・年の委託費・点検の回数を訊きます。</li><li>設計の会社に、出力（kW）・電池の量（kWh）・つなぐ電圧を訊き、図1のどの道かを決めます。</li><li>保守会社に、主任技術者と保守会社の受け持ちの線を、契約書で分けてもらいます。</li></ul>
-<p>外に任せる相手は、何か所まで受け持てるのでしょうか。<a href="https://www.scix.co.jp/column-om-workload">23-7</a> で見ます。</p>
-
-<p><b>COLUMN 23</b>この連載は15本です。いま読んだのは2本目です。</p><a href="https://www.scix.co.jp/column-om-workload"><span><span>次に読む　23-7 受け持ち</span><span>外に任せる主任技術者</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-om"><span><span>COLUMN 23 全体</span><span>蓄電所の保守と機器の置き換え</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-engineer"><span><span>23-2 主任技術者<span>いまの頁</span></span><span>蓄電所の電気主任技術者</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-workload"><span><span>23-7 受け持ち</span><span>外に任せる主任技術者</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-downtime"><span><span>23-3 止まる損</span><span>蓄電所が止まると、いくら失うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-replace"><span><span>23-4 取り替え</span><span>蓄電所の電池やPCSを替える前に確かめる4つ</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-network"><span><span>23-5 通信</span><span>蓄電所の通信が切れた時、だれが直すか</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-fire"><span><span>23-6 火事</span><span>蓄電所の火事</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-insurance"><span><span>COLUMN 18 保険</span><span>蓄電所の保険</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-insurance-amount"><span><span>COLUMN 18-2 保険金額</span><span>蓄電所の保険金額</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-insurance-bi"><span><span>COLUMN 18-3 休業</span><span>止まった間の売上を補う保険</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-insurance-claim"><span><span>COLUMN 18-4 請求</span><span>蓄電所の事故の後、保険金を受け取るまで</span></span></a></li><li><a href="https://www.scix.co.jp/column-hazard-eal"><span><span>COLUMN 36 水害</span><span>蓄電所用地の災害リスクは期待損失（EAL）で測る</span></span></a></li><li><a href="https://www.scix.co.jp/column-hazard-eal-calc"><span><span>COLUMN 36-2 円にする</span><span>川沿いの2MWの蓄電所を円にすると</span></span></a></li><li><a href="https://www.scix.co.jp/column-hazard-eal-quake"><span><span>COLUMN 36-3 地震</span><span>地震・津波は火災保険の外</span></span></a></li><li><a href="https://www.scix.co.jp/column-hazard-eal-check"><span><span>COLUMN 36-4 候補地</span><span>蓄電所の候補地1件を、1日で見る</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>外に任せる条件（出力5,000kW未満・7,000V以下でつなぐ蓄電所・国の承認）は、電気事業法施行規則 第52条第2項。任せる相手（個人の事業者と法人）と受け持ちの上限は、同じ規則 第52条の2（「別に告示する算定方法で算定した値が別に告示する値未満であること」）。上限の数は <a href="https://www.scix.co.jp/column-om-workload">23-7</a>。</li><li>高圧の2,000kW未満は、「電力品質確保に係る系統連系技術要件ガイドライン」第1章 4.（2）の文（「発電等設備の一設置者当たりの電力容量が原則として２，０００ｋＷ未満の発電等設備は…高圧配電線と連系することができる。」）。2026年10月6日公示の改定案でも同じ文。</li><li>兼任の6か所・2,000kW未満と、選び方の割合（外部委託91%・選任4%・統括2%・兼任2%・許可選任1%・2023年1月末）は、経済産業省「電気主任技術者制度について」（第13回 電気保安制度ワーキンググループ 資料1・2023年3月31日）p.12・p.3。割合は、蓄電所だけでなく自家用の電気の設備全体の数。</li><li>免状ごとの範囲は、同じ規則 第56条の表（第三種は「電圧五万ボルト未満の事業用電気工作物（出力五千キロワット以上の発電所又は蓄電所を除く。）」、第二種は「電圧十七万ボルト未満」）。</li><li>工事の計画の届出と使用前自主検査の線（1万kW以上・8万kWh以上）は、同じ規則の工事計画の別表。発電事業の線は、同じ規則 第3条の4第2項（出力1,000kW以上・出力に占める売る分の接続最大電力の割合が50%超・出す電気の量に占める売る分の割合が50%超の見込み、の3つに当たる物の接続最大電力の合計が1万kW超）。</li><li>点検の回数は、平成15年 経済産業省告示第249号 第4条四・四の二・四の三（受変電の設備は、責任分界点から逆変換装置の系統側の接続箇所まで）。保安を外に任せる時の決まり。年次点検は、経済産業省「主任技術者制度の解釈及び運用（内規）」4.（7）③イ（「１年に１回以上行う。」）。止めて行うのが原則であることは <a href="https://www.scix.co.jp/column-om-workload">23-7</a> に書いた関東東北産業保安監督部の紙による。</li><li>保安規程を使い始める前に届けるのは電気事業法 第42条第1項、主任技術者を選んだ届けは第43条第3項。</li><li>高圧の電線6,600Vは、電力会社の高圧の配電の電圧。</li></ul>
-<h2>出典</h2>
-<ul><li>電気事業法施行規則 第3条の4・第52条・第52条の2・第56条（e-Gov 法令検索・2026年12月2日施行版）<a href="https://laws.e-gov.go.jp/law/407M50000400077">https://laws.e-gov.go.jp/law/407M50000400077</a></li><li>電気事業法 第42条・第43条（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/339AC0000000170">https://laws.e-gov.go.jp/law/339AC0000000170</a></li><li>電気主任技術者制度について（経済産業省 第13回 電気保安制度ワーキンググループ 資料1・2023年3月31日）<a href="https://www.meti.go.jp/shingikai/sankoshin/hoan_shohi/denryoku_anzen/hoan_seido/pdf/013_01_00.pdf">https://www.meti.go.jp/shingikai/sankoshin/hoan_shohi/denryoku_anzen/hoan_seido/pdf/013_01_00.pdf</a></li><li>平成15年経済産業省告示第249号（最後の改正 令和8年10月1日 経済産業省告示第127号）<a href="https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/tenkenhindokokuji.pdf">https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/tenkenhindokokuji.pdf</a></li><li>電力貯蔵装置（蓄電池）・蓄電所の各種手続き（中部近畿産業保安監督部）<a href="https://www.safety-chubu.meti.go.jp/denryoku/jikayou/detail/tikuden.html">https://www.safety-chubu.meti.go.jp/denryoku/jikayou/detail/tikuden.html</a></li><li>「電力品質確保に係る系統連系技術要件ガイドライン」改定案（資源エネルギー庁・2026年10月6日公示）第1章 4.（2） <a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000322029">https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000322029</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-om-engineer">https://www.scix.co.jp/column-om-engineer</a></p>]]></content:encoded>
-<category>蓄電所を動かし続ける,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>蓄電所が止まると、いくら失うか ― 1日の売上と、市場の罰と、保守の費用</title>
-<link>https://www.scix.co.jp/column-om-downtime</link>
-<guid>https://www.scix.co.jp/column-om-downtime</guid>
-<description><![CDATA[蓄電所が止まった時に失う物は、3つあります。その日の売上、市場の罰、そして直すまでの日数です。2MW・8MWh（4時間分）の蓄電所で見ます。]]></description>
-<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電所が止まると、いくら失うか ― 1日の売上と、市場の罰と、保守の費用" />
-<p>蓄電所が止まった時に失う物は、3つあります。その日の売上、市場の罰、そして直すまでの日数です。2MW・8MWh（4時間分）の蓄電所で見ます。</p>
-<h2>1. 1日止まると、売上20万〜55万円が入りません</h2>
-<p>2MWの蓄電所の2026年11月の売上は、管区によって月588万〜1,641万円でした。当社の計算で、全部の市場に出し、容量市場で落札した場合の額です（「<a href="https://www.scix.co.jp/column-bess-earnings">2MWの蓄電所は、いくら稼げるか</a>」）。</p>
-<p>30日で割ると、1日あたり約20万〜55万円です。いちばん少ない東京で約20万円、いちばん多い北海道で約55万円です。</p>
-<p>この額には、容量市場の分（月113万〜147万円・1日約4万〜5万円）も入っています。1日止まっても、この分がすぐ全部消えるわけではありません。どれだけ減るかは、<a href="https://www.scix.co.jp/column-capacity-market-rules">28-4</a> の数え方で決まります。</p>
-<p>売上は月ごとに大きく動きます。2026年9月の北海道は月435万円で、11月の約4分の1でした。同じ1日でも、止まる月によって失う額が変わります。9管区をならすと、11月は1日約37.5万円です。</p>
-<h2>2. 止まる月で、失う額は大きく変わります</h2>
-<p>同じ計算で、直近の12か月を1日あたりにしました。9管区の平均です。2025年12月から2026年2月は、1日150万円を超えていました。2026年1月は約161万円です。</p>
-<p>春から下がり、2026年10月は約32万円でした。1月と10月で、1日の損は約129万円ちがいます。</p>
-<p>下がった訳の1つは、国が待機の値段の上限を2回下げた事です。1kWを30分待つ値段の上限が、2026年3月14日に19.51円から15円へ、9月1日に10円へ下がりました（<a href="https://www.scix.co.jp/column-bess-insurance-bi">18-3</a>）。</p>
-<figure><figcaption><span>図2</span>　9管区の平均の、1日あたりの売上（2025年12月〜2026年11月）</figcaption>
-
-<p>冬は1日150万円を超え、秋は30万円台です。止まる月で、失う額が変わります。</p></figure>
-<p>止まる時期を選べる点検や交換は、売上の低い月に寄せます。冬に長く止まらないよう、冬の前に予備の部品をそろえます。管区の差も大きく、北海道は冬の月も1日約50万〜70万円でした。</p>
-<h2>3. 待機を約束した後に止まると、罰の料金がかかります</h2>
-<p>需給調整市場は、送配電会社が「すぐ動ける待機」を30分ごとに買う市場です。待機を約束した時間に止まると、受け取る額が引かれます。</p>
-<p>出せる状態でなかった分は、待機の額の最大1.5倍が引かれます。待機の額より多く払うこともあります。同じ商品で、1か月に3回以上、指示どおりに動けないと、新しい取引を止められることもあります（<a href="https://www.scix.co.jp/column-balancing-market-penalty">15-4</a>）。</p>
-<p>容量市場で落札した蓄電所は、届けずに止まると重く数えます。平日の昼に届けが遅れた停止は、30分の枠（コマ）1つを5つに数えます（<a href="https://www.scix.co.jp/column-capacity-market-rules">28-4</a>）。突然の故障は、前もって届けられないので、この重い数え方に入りやすくなります。</p>
-<p>故障で出せないと分かったら、その時間帯が始まる1時間前までに、需給調整市場へ代替不可申請を出します。故障の時は、申し出ても罰は1.5倍のままです。届けの手順と、罰が1.0倍に下がる2つの時は <a href="https://www.scix.co.jp/column-balancing-market-penalty">15-4</a> にあります。</p>
-<h2>4. 大きな事故より、短い停止の積み重ねが効きます</h2>
-<p>欧米の50超の蓄電所の調べでは、止まった時間の元でいちばん多いのはPCSでした。止まった時間の半分を超える分は、小さな停止のくり返しでした。数と調べ方は <a href="https://www.scix.co.jp/column-bess-buyer-questions-operating">58-6</a> にあります。</p>
-<p>短い停止も、積もると額になります。11月の9管区の平均で、1日止まると約37.5万円です。1週間で約263万円、1か月で約1,126万円が入りません。</p>
-<figure><figcaption><span>図3</span>　止まった長さと、入らない売上</figcaption>
-
-<p>2026年11月の9管区の平均（1日約37.5万円）で数えました。1日・1週間・1か月の3本です。</p></figure>
-<p>1か所を8年見た記録もあります。米国ケンタッキー州で、大学と電力会社が動かす1MW・2MWhの蓄電池です。動けた時間の割合は、1年目の2018年が54.4%、2025年が96.4%でした。</p>
-<figure><figcaption><span>図4</span>　1か所の蓄電池の、動けた時間の割合（米国ケンタッキー州・1MW）</figcaption>
-
-<p>2019年は、同じ電池を使う別の州の蓄電所の火事を受けて、止めて確かめました。2021年は計画外の停止が33.8%でした。</p></figure>
-<p>2019年は38.5%でした。同じ電池を使うアリゾナ州の姉妹の設備で火事があり、隊員4人が入院しました。安全の確認と、消防との訓練を終えるまで止めたためです。</p>
-<p>2021年は、計画にない停止が33.8%で、そのうち27.8%が電気を変える機械（PCS）でした。0℃を下回る日に、計画外の止まりが増えたとも書いています。寒い地域の蓄電所は、冬の止まりに備えます。</p>
-<h2>5. 保守の費用は、1年に1,000万円が国の目安です</h2>
-<p>国の長期脱炭素電源オークションは、20年分の受け取りを入札で決める仕組みです（<a href="https://www.scix.co.jp/column-lda">01</a>）。その上限の値段の計算に、蓄電池の運転と維持の費用を1kWあたり年5,000円と置きました。2MWなら年1,000万円です。</p>
-<p>米国の国立再生可能エネルギー研究所（NREL）は、建設費の4%を毎年の費用に置いています。電池を足して容量を保つ費用を含めた数です。建設費を5.76億円とすると、年約2,300万円です（<a href="https://www.scix.co.jp/column-construction-cost-extra">40-3</a>）。5.76億円は、国の補助事業に採択された蓄電所の平均で数えた額です。</p>
-<p>保守の費用を削ると、短い停止が増えるおそれがあります。1日の売上と並べて、駆けつけの時間と予備の部品にいくら払うかを決めます。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>運用会社に、止まった日の売上と罰の料金を、オーナーと運用会社のどちらが持つかを訊きます。</li><li>保守会社に、PCSの予備の部品を、どこに何台置くかを訊きます。</li><li>運用会社に、止まった日の売上を月ごと・日ごとに出せるかを訊きます。保険の請求に使います（<a href="https://www.scix.co.jp/column-bess-insurance-bi">18-3</a>）。</li><li>保守会社に、点検で止める日を、売上の低い月に寄せられるかを訊きます。</li></ul>
-<p>電池やPCSを替える時は、何を確かめるのでしょうか。<a href="https://www.scix.co.jp/column-om-replace">23-4</a> で見ます。</p>
-
-<p><b>COLUMN 23</b>この連載は15本です。いま読んだのは4本目です。</p><a href="https://www.scix.co.jp/column-om-replace"><span><span>次に読む　23-4 取り替え</span><span>蓄電所の電池やPCSを替える前に確かめる4つ</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-om"><span><span>COLUMN 23 全体</span><span>蓄電所の保守と機器の置き換え</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-engineer"><span><span>23-2 主任技術者</span><span>蓄電所の電気主任技術者</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-workload"><span><span>23-7 受け持ち</span><span>外に任せる主任技術者</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-downtime"><span><span>23-3 止まる損<span>いまの頁</span></span><span>蓄電所が止まると、いくら失うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-replace"><span><span>23-4 取り替え</span><span>蓄電所の電池やPCSを替える前に確かめる4つ</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-network"><span><span>23-5 通信</span><span>蓄電所の通信が切れた時、だれが直すか</span></span></a></li><li><a href="https://www.scix.co.jp/column-om-fire"><span><span>23-6 火事</span><span>蓄電所の火事</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-insurance"><span><span>COLUMN 18 保険</span><span>蓄電所の保険</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-insurance-amount"><span><span>COLUMN 18-2 保険金額</span><span>蓄電所の保険金額</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-insurance-bi"><span><span>COLUMN 18-3 休業</span><span>止まった間の売上を補う保険</span></span></a></li><li><a href="https://www.scix.co.jp/column-bess-insurance-claim"><span><span>COLUMN 18-4 請求</span><span>蓄電所の事故の後、保険金を受け取るまで</span></span></a></li><li><a href="https://www.scix.co.jp/column-hazard-eal"><span><span>COLUMN 36 水害</span><span>蓄電所用地の災害リスクは期待損失（EAL）で測る</span></span></a></li><li><a href="https://www.scix.co.jp/column-hazard-eal-calc"><span><span>COLUMN 36-2 円にする</span><span>川沿いの2MWの蓄電所を円にすると</span></span></a></li><li><a href="https://www.scix.co.jp/column-hazard-eal-quake"><span><span>COLUMN 36-3 地震</span><span>地震・津波は火災保険の外</span></span></a></li><li><a href="https://www.scix.co.jp/column-hazard-eal-check"><span><span>COLUMN 36-4 候補地</span><span>蓄電所の候補地1件を、1日で見る</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>月588万〜1,641万円は、「<a href="https://www.scix.co.jp/column-bess-earnings">2MWの蓄電所は、いくら稼げるか</a>」の2026年11月の売上（当社の計算・料金を引く前・税抜）。容量市場は2027年度分の追加オークションの値段で落札した場合の月113万〜147万円を含む。1日あたりは30日で割った値（588÷30＝19.6万円、1,641÷30＝54.7万円）。容量市場の分は月113万円（東京）〜147万円（四国）で、30で割ると1日3.8万〜4.9万円。</li><li>2026年9月の北海道 435万円も同じ計算。435÷1,641＝27%（約4分の1）。9管区の11月の平均は、1,641・1,295・588・947・1,127・1,344・926・763・1,507万円の平均で月1,126.4万円、30で割って1日37.5万円。1週間は37.5×7＝263万円。図1の管区ごとの1日は、月の売上÷30（北海道54.7・東北43.2・東京19.6・中部31.6・北陸37.6・関西44.8・中国30.9・四国25.4・九州50.2万円）。</li><li>図2は、同じ計算の2025年12月〜2026年11月の各月の売上を、9管区で平均し、その月の日数で割った値（2025年12月159.5・2026年1月160.7・2月153.5・3月109.6・4月80.9・5月92.0・6月67.2・7月57.3・8月58.3・9月35.1・10月31.7・11月37.5万円）。11月の37.5万円は30で割った値と同じ。1月と10月の差は160.7−31.7＝129.0万円。北海道の12〜2月は、69.6・64.5・49.5万円。</li><li>待機の値段の上限（一次調整力・二次調整力①・複合商品）の2回の引き下げは、「<a href="https://www.scix.co.jp/column-bess-earnings">2MWの蓄電所は、いくら稼げるか</a>」の管区の頁の注の文（<a href="https://www.scix.co.jp/column-bess-insurance-bi">18-3</a>）。</li><li>図4と1か所の記録は、Kyeremeh ほか「Utility-Scale BESS―Field Pilot Unit Experience, Analysis, and Review of Technological Advancements」（IEEE Access・2026年）の Table 2（動けた時間の割合 2018年54.4・2019年38.5・2020年89.3・2021年65.4・2022年83.4・2023年64.0・2024年70.5・2025年96.4%、計画外の停止 2021年33.8%・うち電力変換装置27.8%）と本文（アリゾナ州 Surprise の姉妹の設備の火事の後に止めたこと、0℃を下回ると計画外の止まりが増えること）。1基の試験の設備で、一般の値ではない。</li><li>罰の倍率（アセスメントⅠは最大1.5倍・Ⅱは1.0倍・合わせて1.5倍まで）と、1か月3回で取引の停止、代替不可申請の期限（時間帯の始まる1時間前）と、故障の申し出でも1.5倍のままであることは、<a href="https://www.scix.co.jp/column-balancing-market-penalty">15-4</a> に書いた EPRX の取引ガイドによる。5倍の数え方は、<a href="https://www.scix.co.jp/column-capacity-market-rules">28-4</a> に書いた容量市場の募集要綱による。</li><li>PCS がいちばん多い元であることと、小さな停止のくり返しが半分を超えることは、ACCURE（独）が2026年9月21日に出した報告（米国・英国・ドイツなどの50超の蓄電所）。数は <a href="https://www.scix.co.jp/column-bess-buyer-questions-operating">58-6</a> に書いた（36.4%・57.6%）。</li><li>年5,000円は、長期脱炭素電源オークションの上限の値段の計算に使った蓄電池のモデルの運転維持費を、国の検討会の資料（2025年3月7日のとりまとめ p.38）が引いた数。5,000円×2,000kW＝1,000万円。</li><li>NREL の4%は、4時間の蓄電池の毎年の固定の費用（2025年の見直し）。5.76億円は、国の補助事業に採択された2025年度の10MWh未満の蓄電所の平均（1kWhあたり7.2万円×8,000kWh・40）。5.76億×4%＝2,304万円。</li></ul>
-<h2>出典</h2>
-<ul><li>2MWの蓄電所は、いくら稼げるか（サイエンスエックス・市場リサーチ・2026年12月20日更新）</li><li>Utility-Scale BESS―Field Pilot Unit Experience, Analysis, and Review of Technological Advancements（Kyeremeh ほか・IEEE Access・2026年）<a href="https://doi.org/10.1109/ACCESS.2026.3693606">https://doi.org/10.1109/ACCESS.2026.3693606</a></li><li>Three in four BESS sites over-report availability, new research finds（ACCURE Battery Intelligence・2026年9月21日）<a href="https://www.accure.net/news/accure-releases-banking-bess-report">https://www.accure.net/news/accure-releases-banking-bess-report</a></li><li>2024年度 定置用蓄電システム普及拡大検討会の結果とりまとめ（経済産業省・2025年3月7日）p.38 <a href="https://www.meti.go.jp/shingikai/energy_environment/storage_system/pdf/20250307_1.pdf">https://www.meti.go.jp/shingikai/energy_environment/storage_system/pdf/20250307_1.pdf</a></li><li>Cost Projections for Utility-Scale Battery Storage: 2025 Update（NREL/TP-6A40-93281・2025年6月）p.11 <a href="https://www.nlr.gov/research/publications">https://www.nlr.gov/research/publications</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-om-downtime">https://www.scix.co.jp/column-om-downtime</a></p>]]></content:encoded>
-<category>蓄電所を動かし続ける,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>蓄電所の着工までの手続きと日数 ― 市ごとに、何日前に何を出すか</title>
-<link>https://www.scix.co.jp/column-noise-schedule</link>
-<guid>https://www.scix.co.jp/column-noise-schedule</guid>
-<description><![CDATA[音の説明と届出は、着工の日から逆に数えて組みます。国、湖西市、福島市、浜松市、神戸市、静岡市の案を、日数で並べます。]]></description>
-<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電所の着工までの手続きと日数 ― 市ごとに、何日前に何を出すか" />
-<p>音の説明と届出は、着工の日から逆に数えて組みます。国、湖西市、福島市、浜松市、神戸市、静岡市の案を、日数で並べます。</p>
-<h2>1. 国の届出は、受理から30日たつまで着工できません</h2>
-<p>2MW・8MWhの蓄電所でも、指定地域に、決まった大きさ以上の送風機などを置く時は、電気事業法の工事計画の届出が要ります。出す先は、計画地を受け持つ産業保安監督部長です。</p>
-<p>届出が受理された日から30日たつまで、工事を始められません。書類の直しで受理が遅れると、着工も遅れます。当たるかどうかは、<a href="https://www.scix.co.jp/column-noise">COLUMN 10</a> の4章で見ます。</p>
-<p>国の補助を使う時は、説明会を工事の前に開きます。期限は原則2026年度の末です。</p>
-<h2>2. 湖西市は、説明会から着工まで74日以上かかります</h2>
-<p>湖西市の流れは、次のとおりです。</p>
-<ul><li>自治会長に、説明会を開きたいと頼みます。自治会の区域は市民課で分かります。</li><li>説明会を開きます。住民は、その日から14日以内に意見書を出せます。</li><li>意見書が来たら、事業者は見解書を出し、住民に説明します。</li><li>自治会長の記名と押印をもらった報告書を、環境課へ出します。</li><li>着工の予定日の60日前までに、事業届を窓口へ出します。</li><li>市から同意の通知が来たら、着手届を出します。着手届の前に、工事はできません。</li></ul>
-<p>説明会から意見書の期限までが14日、事業届から着工までが60日です。足すと、説明会は着工の74日前より前に要ります。住民に協定を求められたら、協定を結びます。</p>
-<p>工事が終わったら14日以内に、設置完了届を出します。</p>
-<h2>3. 福島市は、説明会の後、約30日は意見を受けます</h2>
-<p>福島市は、まず事前協議書を、企業振興課へ出します。全部の添付書類がそろってから、説明会を開きます。</p>
-<p>説明会では、終わった翌日から約30日の間、意見書を出せると伝えます。意見には、必要に応じて話し合い、誠実に答えます。</p>
-<p>その後、説明会の議事録を付けた協議経過の報告書を出します。着手届は、工事を始める日の1か月前までに出します。工事が終わったら、翌日から14日以内に完了届です。</p>
-<p>説明会の日から数えると、意見の約30日と着手届の1か月で、着工まで約60日以上かかります。</p>
-<figure><figcaption><span>図2</span>　説明会の後、住民の意見を受ける日数</figcaption>
-
-<p>湖西市は14日、神戸市は14日以上、福島市は約30日です。</p></figure>
-<h2>4. 浜松市は、質問への答えを着手届の前に済ませます</h2>
-<p>浜松市は、計画が見えた所で、近所への説明の前に事業計画書を出します。説明は、説明会か、家を1軒ずつ回る形です。</p>
-<p>その場で答えられなかった質問は、工事着手届を出す前までに答えます。着手届は、工事を始める前に出します。設置が終わったら、翌日から10日以内、運用開始の前までに報告書を出します。</p>
-<h2>5. 神戸市は、説明会の2週間前に知らせます</h2>
-<p>神戸市の条例は、出力1万kW以上か、容量8万kWh以上の蓄電所が対象です。許可が要る区域では、申請の前に市との事前協議が義務です。</p>
-<p>説明会の日時と場所は、開く2週間前までに、書面の配布か回覧板で知らせます。説明会の後、2週間以上、質問を受け付け、書面で答えます。</p>
-<p>建てた後も、毎年6月30日までに、前の年度の維持管理を市に報告します。</p>
-<h2>6. 静岡市の案は、120日前の事前協議です</h2>
-<p>静岡市の骨子案は、市長の同意が要る区域で、120日前までの事前協議を求めます。工業の区域は、90日前までの事前協議と、60日前までの設置届出です。</p>
-<p>案の資料には、何の日の120日前かは書いてありません。施行は2027年4月の予定で、中身は変わることがあります。</p>
-<h2>7. 例: 2027年7月1日に着工するなら</h2>
-<p>湖西市なら、事業届は2027年5月2日までです。説明会は、意見書の14日を足して、4月18日より前に開きます。自治会長への頼みは、その前です。</p>
-<p>福島市なら、着手届は2027年6月1日までです。説明会の後の約30日を足すと、説明会は5月初めより前です。事前協議書は、さらにその前に出します。</p>
-<p>国の工事計画の届出が要るなら、6月1日までに受理されている必要があります。どの市でも、説明会は着工の3か月ほど前を目安に組むと、日数が足ります。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>市の担当課に、事前協議・説明会・届出が、着工の何日前までに要るかを訊きます。</li><li>電気の保安を任せる会社に、工事計画の届出が要るかと、出す日を決めてもらいます。</li><li>工事の会社に、着工の日を、市と国の日数を足した後ろに置いた工程表を頼みます。</li></ul>
-<p>音の元と、守る基準に戻る時は、本編（<a href="https://www.scix.co.jp/column-noise">COLUMN 10</a>）へ。</p>
-
-<p><b>COLUMN 10</b>この連載は5本です。いま読んだのは5本目です。</p><a href="https://www.scix.co.jp/column-noise"><span><span>連載の入口へ戻る</span><span>蓄電所の騒音トラブル</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-noise"><span><span>COLUMN 10 全体</span><span>蓄電所の騒音トラブル</span></span></a></li><li><a href="https://www.scix.co.jp/column-noise-distance"><span><span>10-2 距離と壁</span><span>蓄電所の騒音は何mで下がるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-noise-local"><span><span>10-3 市と近所</span><span>蓄電所と自治体・近所への説明</span></span></a></li><li><a href="https://www.scix.co.jp/column-noise-measure"><span><span>10-4 測り方</span><span>蓄電所の音の測り方</span></span></a></li><li><a href="https://www.scix.co.jp/column-noise-schedule"><span><span>10-5 日数<span>いまの頁</span></span><span>蓄電所の着工までの手続きと日数</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>国: 電気事業法 第48条第1項・第2項（受理から30日を経過した後でなければ工事を開始してはならない）。工事計画の届出が要る工事は、電気事業法施行規則 第65条・別表第二の八（指定地域内の騒音規制法の特定施設に当たる送風機などの設置）。出す先は電気事業法施行令 第48条第3項の表 十七（蓄電用の電気工作物の工事で、1つの産業保安監督部の管轄区域内のもの）。</li><li>国の補助の説明会: SII 公募要領 p.10（開催期限は原則2026年度末・着工前）。</li><li>湖西市: 市の手続きの案内（2026年2月）の Step.2〜Step.6。意見書は「説明会が開催された日から起算して14日以内」。事業届は「着手予定日の60日前までに」（窓口のみ・事前の来訪の約束が要る）。同意通知の後に事業着手届。設置完了届は設置完了から14日以内。74日＝14日＋60日（当社の足し算）。</li><li>福島市: ガイドライン 第4章と巻末の手続の流れ。説明会は事前協議書（全部の添付書類がそろった時に限る）の提出後。意見書は「説明会が終了した日の翌日から起算して概ね30日以内」。着手届は協議経過等報告書（様式第6号）の提出後、「工事に着手する日から起算して1か月前までに」。完了届は設置工事完了の翌日から14日以内。約60日＝約30日＋1か月（当社の足し算）。</li><li>浜松市: ガイドライン 第4章。事業計画書は「設置計画が明らかになった段階かつ近隣関係者への説明等の前までに」。その場で答えられなかった質問は「工事着手届の提出前までに回答」。運用開始の報告は、設置完了日の翌日から起算して10日以内、運用開始の前まで。</li><li>神戸市: 条例施行規則 第4条第2項（説明会の開催予定日の2週間前までに、投函・個別訪問による書面配布か、回覧板・広報への掲載で通知。説明会の後、2週間以上質問等を受け付けて書面で回答）、第15条（維持管理の報告は毎年6月30日まで）。事前協議は、許可申請をする時の義務（市の頁）。</li><li>7章の日付: 2027年7月1日から、60日前＝5月2日・74日前＝4月18日・30日前＝6月1日（python の日付の引き算）。福島市の1か月前は6月1日とした。「3か月ほど前」は、湖西市の74日と福島市の約60日に、書類の直しの日を足した当社の目安。日の数え方（当日を入れるか）は市に確かめる。</li><li>静岡市: 骨子案 資料2 p.6（設置抑制区域は120日前までの事前協議・住民説明会の開催、工業系は90日前までの事前協議・60日前までの設置届出）。何の日の前かは資料に書いていない。</li></ul>
-<h2>出典</h2>
-<ul><li>電気事業法 第48条（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/339AC0000000170">https://laws.e-gov.go.jp/law/339AC0000000170</a></li><li>電気事業法施行令 第48条（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/340CO0000000206">https://laws.e-gov.go.jp/law/340CO0000000206</a></li><li>電気事業法施行規則 第65条・別表第二（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/407M50000400077">https://laws.e-gov.go.jp/law/407M50000400077</a></li><li>令和7年度補正 系統用蓄電システム等導入支援事業 公募要領 p.10（環境共創イニシアチブ・2026年9月）<a href="https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf">https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf</a></li><li>湖西市再生可能エネルギー発電設備等の適正な設置に関する条例に基づく手続きについて（湖西市・2026年2月）<a href="https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf">https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf</a></li><li>福島市系統用蓄電池設備に関するガイドライン（福島市・2026年5月）<a href="https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf">https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf</a></li><li>浜松市蓄電池設備に関するガイドライン（浜松市・2026年4月1日改訂）<a href="https://www.city.hamamatsu.shizuoka.jp/documents/13411/tikuden-guideline.pdf">https://www.city.hamamatsu.shizuoka.jp/documents/13411/tikuden-guideline.pdf</a></li><li>神戸市太陽光発電施設等の適正な設置及び維持管理に関する条例施行規則（神戸市・2025年3月31日改正）<a href="https://www.city.kobe.lg.jp/documents/80763/20260803164458.pdf">https://www.city.kobe.lg.jp/documents/80763/20260803164458.pdf</a></li><li>事業用太陽光発電施設等の設置・管理（神戸市・2026年10月30日更新）<a href="https://www.city.kobe.lg.jp/a66958/business/kaihatsu/plan/sp.html">https://www.city.kobe.lg.jp/a66958/business/kaihatsu/plan/sp.html</a></li><li>（仮称）静岡市コンテナ型系統用蓄電池及びコンテナ型データセンターの適正な設置及び管理に関する条例 骨子案 p.6（静岡市・2026年11月24日 環境審議会 資料2）<a href="https://www.city.shizuoka.lg.jp/documents/8404/1124-04shiryou2.pdf">https://www.city.shizuoka.lg.jp/documents/8404/1124-04shiryou2.pdf</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-noise-schedule">https://www.scix.co.jp/column-noise-schedule</a></p>]]></content:encoded>
-<category>騒音と用地えらび,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>蓄電所の音の測り方 ― だれが、どこで、どう測るか</title>
-<link>https://www.scix.co.jp/column-noise-measure</link>
-<guid>https://www.scix.co.jp/column-noise-measure</guid>
-<description><![CDATA[蓄電所の音は、建てた後に測って見せる時代になり、湖西市は測った結果を市に出すよう求めています。だれが、どこで、どう測るかを見ます。]]></description>
-<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電所の音の測り方 ― だれが、どこで、どう測るか" />
-<p>蓄電所の音は、建てた後に測って見せる時代になり、湖西市は測った結果を市に出すよう求めています。だれが、どこで、どう測るかを見ます。</p>
-<h2>1. 敷地の境の上限は、その時の音の大きさで見ます</h2>
-<p>規制基準は、敷地の境で測ります。測る道具は、計量法の検定に合格した騒音計です。騒音計の検定の印は、5年で切れます。</p>
-<p>騒音計は、人の耳の聞こえ方に合わせる「A特性」と、速く追う「FAST」に合わせます。測り方は、日本産業規格（JIS Z 8731）によります。</p>
-<p>音が揺れる時の決め方は、国の告示に4つあります。</p>
-<ul><li>ほとんど揺れない音は、そのまま読んだ値です。</li><li>回ったり止まったりで、山の高さがほぼ同じ音は、山ごとの最大の平均です。</li><li>不規則に大きく揺れる音は、測った値の上から5%の所（90%レンジの上端）です。</li><li>回ったり止まったりで、山の高さがばらばらな音は、山ごとの最大の90%レンジの上端です。</li></ul>
-<p>冷やす機械は、温度に合わせて回ったり止まったりします。その時は、山ごとの最大で見ます。静かな時の値で、上限を下回ったと言うことはできません。</p>
-<h2>2. 家の所の国の目標は、夜通しの平均で見ます</h2>
-<p>環境基準は、家の建物の、音を受けやすい面で測ります。夜10時から朝6時までの8時間を通した、平均の音（等価騒音レベル）で見ます。</p>
-<p>平均は、大きな音ほど重く数えます。例えば、夜8時間のうち1時間だけ50dBで、ほかの7時間が35dBの時です。平均は約42dBで、45dBの下に入ります。8時間ずっと50dBなら、平均も50dBです。</p>
-<p>ふだんの夜の音には、虫や車の音も入ります。工事の前に、夜の今の音を測っておくと、建てた後に蓄電所の音と分けて見られます。</p>
-<h2>3. 証明に使う数は、県に登録した会社が測ります</h2>
-<p>音の大きさを測り、その数を証明として出す仕事には、県の登録が要ります。計量法の「計量証明の事業」で、事業所ごとに都道府県知事の登録を受けます。</p>
-<p>登録した会社の騒音計は、3年ごとに県などの検査を受けます。市に出す測定の報告は、この登録をした会社に頼むと、数の出どころをはっきり示せます。</p>
-<p>市町村長も、指定地域の音を測ります。苦情が来た時は、市が測った数を物差しにすることがあります。前もって自社の数を持っておくと、同じ場所・同じ時刻で比べられます。</p>
-<h2>4. 低い音は、家の中で、音の高さごとに見ます</h2>
-<p>変圧器のうなりのような低い音は、ふだんの騒音の dB とは別に見ます。Hz（ヘルツ）は音の高さの単位で、小さいほど低い音です。</p>
-<p>100Hzより低い音には、環境省の手引書の「参照値」があります。苦情が出た時に、原因かどうかを見分ける目安です。窓を閉めた家の中で測った値と比べます。</p>
-<figure><figcaption><span>図2</span>　低い音の参照値</figcaption>
-
-<p>家の中で比べる「体の不調」の値と、家の外で比べる「窓のがたつき」の値です。音が低いほど、値は大きくなります。</p></figure>
-<p>値は、80Hzあたりで41dB、50Hzあたりで52dB、20Hzあたりで76dBです。人の耳は低い音を感じにくいので、低いほど値が大きくなります。</p>
-<p>窓や戸がガタガタ鳴るという苦情には、別の参照値があります。こちらは家の外で測ります。50Hzあたりで99dB、20Hzあたりで80dB、5Hzあたりで70dBです。</p>
-<p>低い音は、ふだんの騒音計では分かりません。音の高さの帯ごとに測れる計器で測ります。どちらの参照値にも当たらなければ、低い音が原因の見込みは小さいとされます。その時は、100Hzより高い音や、地面の揺れも調べます。</p>
-<p>この dB は、ふだんの騒音の dB と測り方が違います。夜の45dBとは、そのまま比べられません。守る義務のある基準ではありませんが、静岡市の骨子案は、この値以下を求めています。</p>
-<h2>5. いつ測り、だれに出すかは、市で違います</h2>
-<p>湖西市は、工事が終わってから14日以内に、設置完了届を出します。そこに、音を測った結果を付けます。</p>
-<p>浜松市は、設置が終わった翌日から10日以内に、運用開始の報告書を出します。福島市は、設置が終わった翌日から14日以内に、完了届を出します。</p>
-<p>国の補助を使う計画では、問い合わせの窓口を置き、内容を記録します。苦情が来た日・時刻・場所と、その時の運転の記録を残すと、原因を探す時に使えます。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>市の環境の課に、建てた後の測定が要るか、どこで何時に測るかを訊きます。</li><li>測る会社に、計量証明の事業の登録があるか、低い音も測れるかを訊きます。</li><li>工事の前に、計画地の境と近くの家の前で、夜の今の音を測ってもらいます。</li></ul>
-<p>測った結果を出す日を含め、着工までの手続きは市ごとに違います。<a href="https://www.scix.co.jp/column-noise-schedule">COLUMN 10-5</a> で日数を並べます。</p>
-
-<p><b>COLUMN 10</b>この連載は5本です。いま読んだのは4本目です。</p><a href="https://www.scix.co.jp/column-noise-schedule"><span><span>次に読む　10-5 日数</span><span>蓄電所の着工までの手続きと日数</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-noise"><span><span>COLUMN 10 全体</span><span>蓄電所の騒音トラブル</span></span></a></li><li><a href="https://www.scix.co.jp/column-noise-distance"><span><span>10-2 距離と壁</span><span>蓄電所の騒音は何mで下がるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-noise-local"><span><span>10-3 市と近所</span><span>蓄電所と自治体・近所への説明</span></span></a></li><li><a href="https://www.scix.co.jp/column-noise-measure"><span><span>10-4 測り方<span>いまの頁</span></span><span>蓄電所の音の測り方</span></span></a></li><li><a href="https://www.scix.co.jp/column-noise-schedule"><span><span>10-5 日数</span><span>蓄電所の着工までの手続きと日数</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>騒音計と測り方: 特定工場等において発生する騒音の規制に関する基準（環境省告示）の備考3・4。騒音計は計量法第71条の条件に合格した物、A特性、速い動特性（FAST）。測定方法は JIS Z 8731。4つの決め方は備考4の（一）〜（四）。</li><li>騒音計の検定証印等の有効期間は5年（計量法施行令 別表第三 八）。計量証明事業者の騒音計は、計量証明検査を3年ごとに受ける（同 別表第五 三）。</li><li>計量証明の事業: 計量法 第107条第2号。音圧レベル（聴感補正に係るもの）は、計量法施行令 第28条第2号で計量証明の事業の量に入る。事業所ごとに、所在地の都道府県知事の登録。</li><li>市町村長の測定: 騒音規制法 第21条の2。</li><li>環境基準の測り方: 騒音に係る環境基準について（環境庁告示）第1の2。建物の騒音の影響を受けやすい面で、時間の区分（夜22〜6時）を通した等価騒音レベル。</li><li>平均の例: 10×log10((1×10^(50/10)＋7×10^(35/10))÷8)＝41.8dB。例の数字で、python で数えた。</li><li>低周波音の参照値（心身に係る苦情）: 10Hz 92・12.5Hz 88・16Hz 83・20Hz 76・25Hz 70・31.5Hz 64・40Hz 57・50Hz 52・63Hz 47・80Hz 41dB（1/3オクターブの帯ごとの音圧レベル）、G特性92dB。心身に係る苦情は屋内の測定値と比べる。苦情が出た時に原因を見分ける目安で、守る基準ではない（低周波音問題対応の手引書・評価指針）。</li><li>物的苦情（建具のがたつき）の参照値: 5Hz 70・6.3Hz 71・8Hz 72・10Hz 73・12.5Hz 75・16Hz 77・20Hz 80・25Hz 83・31.5Hz 87・40Hz 93・50Hz 99dB。物的苦情は屋外の測定値と比べる。どちらの参照値にも当てはまらなければ低周波音問題の可能性は低く、100Hz 以上の騒音や地盤振動も調べる（評価指針の概要 ②Ⅲ）。参照値は対策目標値ではない。</li><li>静岡市の骨子案は、低周波音（1Hz〜100Hz）について、手引書の心身の苦情に関する参照値以下を求める（資料2 p.7）。</li><li>湖西市: 設置完了届は設置完了から14日以内（市の手続きの案内 Step.6）。測った結果を付ける（同 p.18 ほか）。</li><li>浜松市: 特定蓄電池設備（設置完了・運用開始）報告書は、設置完了日の翌日から起算して10日以内、運用開始の前まで（ガイドライン）。</li><li>福島市: 特定蓄電池設備設置完了届は、設置工事完了の日の翌日から起算して14日以内（ガイドライン）。</li><li>国の補助の窓口: SII 公募要領の事業者の要件8)（問い合わせ窓口と、問い合わせ内容の記録）。</li></ul>
-<h2>出典</h2>
-<ul><li>特定工場等において発生する騒音の規制に関する基準（昭和43年告示第1号・平成27年改正。環境省）<a href="https://www.env.go.jp/hourei/07/000052.html">https://www.env.go.jp/hourei/07/000052.html</a></li><li>騒音に係る環境基準について（平成10年環境庁告示第64号・平成24年改正。環境省）<a href="https://www.env.go.jp/kijun/oto1-1.html">https://www.env.go.jp/kijun/oto1-1.html</a></li><li>計量法 第71条・第107条（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/404AC0000000051">https://laws.e-gov.go.jp/law/404AC0000000051</a></li><li>計量法施行令 第28条・別表第三・別表第五（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/405CO0000000329">https://laws.e-gov.go.jp/law/405CO0000000329</a></li><li>騒音規制法 第21条の2（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/343AC0000000098">https://laws.e-gov.go.jp/law/343AC0000000098</a></li><li>低周波音問題対応の手引書（環境省・2004年6月）と評価指針の概要 <a href="https://www.env.go.jp/content/900405768.pdf">https://www.env.go.jp/content/900405768.pdf</a> ・ <a href="https://www.env.go.jp/content/900526639.pdf">https://www.env.go.jp/content/900526639.pdf</a></li><li>（仮称）静岡市コンテナ型系統用蓄電池及びコンテナ型データセンターの適正な設置及び管理に関する条例 骨子案 p.7（静岡市・2026年11月24日 環境審議会 資料2）<a href="https://www.city.shizuoka.lg.jp/documents/8404/1124-04shiryou2.pdf">https://www.city.shizuoka.lg.jp/documents/8404/1124-04shiryou2.pdf</a></li><li>同条例に基づく手続きについて（湖西市・2026年2月）<a href="https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf">https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf</a></li><li>浜松市蓄電池設備に関するガイドライン（浜松市・2026年4月1日改訂）<a href="https://www.city.hamamatsu.shizuoka.jp/documents/13411/tikuden-guideline.pdf">https://www.city.hamamatsu.shizuoka.jp/documents/13411/tikuden-guideline.pdf</a></li><li>福島市系統用蓄電池設備に関するガイドライン（福島市・2026年5月）<a href="https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf">https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf</a></li><li>令和7年度補正 系統用蓄電システム等導入支援事業 公募要領（環境共創イニシアチブ・2026年9月）<a href="https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf">https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-noise-measure">https://www.scix.co.jp/column-noise-measure</a></p>]]></content:encoded>
-<category>騒音と用地えらび,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>低圧の蓄電所の申込みは、電力会社でどうちがうか ― オーナーの承諾書・郵送の申込み・電池に増える紙</title>
-<link>https://www.scix.co.jp/column-low-voltage-utilities</link>
-<guid>https://www.scix.co.jp/column-low-voltage-utilities</guid>
-<description><![CDATA[低圧の蓄電所の申込みは、全国で同じ骨組みです。申し込むのは電気を引き取る会社で、充電の電気の契約も同時に出します（44-3）。けれども、オーナーが署名する紙や、出す先は、送配電会社ごとにちがいます。この頁では、7社の今の案内の頁を読み、オーナーの手元で何が増えるかを並べます。]]></description>
-<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="低圧の蓄電所の申込みは、電力会社でどうちがうか ― オーナーの承諾書・郵送の申込み・電池に増える紙" />
-<p>低圧の蓄電所の申込みは、全国で同じ骨組みです。申し込むのは電気を引き取る会社で、充電の電気の契約も同時に出します（<a href="https://www.scix.co.jp/column-low-voltage-apply">44-3</a>）。けれども、オーナーが署名する紙や、出す先は、送配電会社ごとにちがいます。</p>
-<p>この頁では、7社の今の案内の頁を読み、オーナーの手元で何が増えるかを並べます。</p>
-<h2>1. 北海道・中部・九州は、オーナーの承諾書を付けます</h2>
-<p>申込みは、電気を引き取る会社（発電契約者）が出します。その申込みに、オーナー（発電者）の承諾書を付ける会社が3つあります。電線を使う決まりを守る、という約束の紙です。</p>
-<p>北海道電力ネットワークは、承諾書の写しを申込みの時に出すよう求めています。引き取る会社との契約で、守る約束がもう明らかな時は、省ける場合があります。省けるかを決めるのは、北海道電力ネットワークです。</p>
-<p>中部電力パワーグリッドは、法人向けと個人向けの承諾書の様式を出しています。「承諾書の提出を省く取り扱いの同意書」を出せば、承諾書を省けます。低圧の新しい設備では、つなぐ契約の申込書と、つなぎ方の資料も付けます。</p>
-<p>九州電力送配電は、申込みの流れの頁で、発電者と需要者のそれぞれの承諾書を求めています。需要者は、電気を使う側です。蓄電所のオーナーは、出す側の発電者で、充電する側の需要者でもあります。</p>
-<p>オーナーは、引き取る会社に頼まれたら、法人の名前で署名します。署名の前に、その会社と結ぶ売り買いの契約の中身を読んでおきます。</p>
-<h2>2. 東北は、オーナー側も申し込みます</h2>
-<p>東北電力ネットワークの低圧は、申込みが2本立てです。</p>
-<p>1本目は「系統連系申込」です。オーナー（発電者）か、その代わりの人（申込代理人）が、申込書を郵送します。東北電力ネットワークは、技術の確認の後に「系統連系承諾書」と「系統連系開始について」を送ります。</p>
-<p>2本目は「発電量調整供給」の申込みです。オーナーは、引き取る会社と、つなぐ日を合わせます。その後、「系統連系開始について」を引き取る会社に渡します。引き取る会社は、自社の申込書とこれをPDFにして、メールで出します。</p>
-<figure><figcaption><span>図2</span>　東北は、オーナー側と引き取る会社の2本で申し込みます</figcaption>
-
-<p>オーナー側は郵送、引き取る会社はメールです。</p></figure>
-<h2>3. 北陸は郵送、中国は工事店が代わりに出せます</h2>
-<p>北陸電力送配電は、低圧の非FITの申込みを郵送で受けます。オーナーは、電気を引き取る小売電気事業者に相談します。小売電気事業者が、富山の窓口へ申込書を郵送します。</p>
-<p>中国電力ネットワークは、50kW未満の申込みをインターネットで受けます。設備の新設の申込みは、電気工事店が代わりに出せます。その時は、引き取る会社の契約と、つなぐ契約を先に結んでおきます。</p>
-<p>東京電力パワーグリッドは、引き取る会社がWebで申し込みます。12月18日には、低圧の申込みが多く、受付に時間がかかっていると知らせています。</p>
-<h2>4. 九州は、蓄電池だけに増える紙があります</h2>
-<p>九州電力送配電は、低圧につなぐ蓄電設備に、紙を2つ足しています。</p>
-<p>1つ目は、運用の申合せを踏まえた申込みの同意書です（2026年7月13日に更新）。電線へ出し、電線から充電する蓄電池が対象です。2つ目は、力率と、充電・放電の出力の変わる速さの設定を書いた、機械（PCS）の仕様です。電線へ出さない蓄電設備は対象外です。あわせて、出力の変わる速さを、実際に機械に設定するよう求めています。</p>
-<p>さらに、空きを先に約束しないつなぎ方（ノンファーム型接続）の電線では、その同意書も出します。この同意書は全国の決まりで、10kW未満を除く低圧も対象です。準備のできた送配電会社から、順に廃止する予定です。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>北海道・中部・九州なら、承諾書をだれがいつ出すかを、引き取る会社に訊きます。</li><li>東北なら、系統連系申込をオーナー側のだれが郵送するかを決めます。</li><li>関西・四国・沖縄なら、承諾書と電池の追加の紙が要るかを、その会社の託送の窓口に訊きます。</li></ul>
-<p>申し込めても、隣の区画と合わせて50kWを超えると見られれば、低圧では通りません。<a href="https://www.scix.co.jp/column-low-voltage-split">44-4</a> で見ます。</p>
-
-<p><b>COLUMN 44</b>この連載は6本です。いま読んだのは4本目です。</p><a href="https://www.scix.co.jp/column-low-voltage-split"><span><span>次に読む　44-4 分割</span><span>低圧の蓄電所を並べて建てられるか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-low-voltage"><span><span>COLUMN 44 全体</span><span>低圧の蓄電所とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-safety"><span><span>44-2 保安</span><span>低圧の蓄電所に電気主任技術者は要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-apply"><span><span>44-3 申込み</span><span>低圧の蓄電所は、だれがどう申し込むか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-utilities"><span><span>44-6 電力会社<span>いまの頁</span></span><span>低圧の蓄電所の申込みは、電力会社でどうちがうか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-split"><span><span>44-4 分割</span><span>低圧の蓄電所を並べて建てられるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-market"><span><span>44-5 市場</span><span>低圧の蓄電所は、どこで稼ぐか</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>7社は、北海道電力ネットワーク・東北電力ネットワーク・東京電力パワーグリッド・中部電力パワーグリッド・北陸電力送配電・中国電力ネットワーク・九州電力送配電。どれも2026年12月20日に案内の頁を開いて確かめた。</li><li>北海道の承諾書と省ける場合は、同社の「発電量調整供給の概要」の「発電者の発電契約者に対する承諾書の写しを発電量調整供給契約のお申し込み時に提出」「当社が当該承諾書の提出を不要と判断するときは、…省略することができる」。</li><li>中部の承諾書・省略の同意書・低圧の申込書（「接続（連系）契約申込書 兼 特定契約申込書（低圧連系）」と「発電設備等の系統連系資料」）は、同社の「発電量調整供給契約のお申込み」の頁。</li><li>九州の承諾書は、同社の「託送供給等開始までのフロー」の「あわせて発電者および需要者それぞれの承諾書を提出していただきます」（低圧に限った文ではない）。蓄電設備の2つの紙は、同社の申込みの頁の「低圧系統に連系する蓄電設備（系統用蓄電池、蓄電池併設）※については、以下の書類もご提出ください」の下にある「運用申合せ事項を踏まえた申込みについて【同意書】」（2026年7月13日更新・「当社系統に逆潮流し、かつ充電する蓄電池設備のみ対象」）と「力率設定および充放電時の出力変化速度に関するPCS仕様」（「当社系統に逆潮流しない蓄電設備は対象外」）。設定は同じ頁の「低圧系統に連系する蓄電設備…については、出力変化速度を設定いただく必要がございます」。</li><li>東北の2本立ては、同社の「電気工作物に関するFAQ」A2（低圧の場合：系統連系申込書を郵送、発調申込はメールでPDF）。代わりの人は同じFAQの「発電者（申込代理人含む）」。</li><li>北陸は、同社のFAQ No.356 の「＜非FIT＞発電者…は非FIT電気の買取をしていただける小売電気事業者さまへご相談ください。小売電気事業者のみなさまは当社まで郵送にてお申込みください」。</li><li>中国は、同社の「新増設工事のお申込み」の頁の「発電出力50kW未満の発電量調整供給契約」を「託送Web新増設工事申込み」で受ける事と、「電気工事店による代行申込みも可能です。その場合，事前に接続供給契約，発電量調整供給契約が締結されていることが必要」。</li><li>ノンファーム型接続の同意書は、電力広域的運営推進機関の「発電設備等に関する系統アクセスの流れ」（2026年9月版）p.13 の「同意書の提出が必要となります(10kW未満の低圧を除く)」「準備の整った各一般送配電事業者から順次廃止予定」。</li></ul>
-<h2>出典</h2>
-<ul><li>発電量調整供給の概要（北海道電力ネットワーク・2026年12月20日に確認）<a href="https://www.hepco.co.jp/network/con_service/supply_overview/genecapacity/index.html">https://www.hepco.co.jp/network/con_service/supply_overview/genecapacity/index.html</a></li><li>電気工作物に関するFAQ（東北電力ネットワーク・2026年12月20日に確認）<a href="https://nw.tohoku-epco.co.jp/consignment/request/emit/pdf/electric-faq.pdf">https://nw.tohoku-epco.co.jp/consignment/request/emit/pdf/electric-faq.pdf</a></li><li>発電量調整供給契約（非FIT・FIP）低圧お申込みのご案内（東京電力パワーグリッド・2026年12月20日に確認）<a href="https://www.tepco.co.jp/pg/consignment/workshop/procedure/renewable/retailservice/low-pressure.html">https://www.tepco.co.jp/pg/consignment/workshop/procedure/renewable/retailservice/low-pressure.html</a></li><li>発電量調整供給契約（低圧）のお申込み受付状況について（東京電力パワーグリッド・2026年12月18日）<a href="https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/pdf/teiatsu_uketsukejoukyou.pdf">https://www.tepco.co.jp/pg/consignment/workshop/information/renewable/adjustment/pdf/teiatsu_uketsukejoukyou.pdf</a></li><li>発電量調整供給契約のお申込み（中部電力パワーグリッド・2026年12月20日に確認）<a href="https://powergrid.chuden.co.jp/goannai/hatsuden_kouri/takuso_kyokyu/takuso_etc/etc_chousei/index.html">https://powergrid.chuden.co.jp/goannai/hatsuden_kouri/takuso_kyokyu/takuso_etc/etc_chousei/index.html</a></li><li>低圧の発電場所に関する事前検討・相談はどこに申込めばよいですか？ FAQ No.356（北陸電力送配電・2026年12月20日に確認）<a href="https://faq-nw.rikuden.co.jp/faq/show/356">https://faq-nw.rikuden.co.jp/faq/show/356</a></li><li>新増設工事のお申込み（中国電力ネットワーク・2026年12月20日に確認）<a href="https://www.energia.co.jp/nw/service/retailer/shinzousetsu/">https://www.energia.co.jp/nw/service/retailer/shinzousetsu/</a></li><li>託送供給等開始までのフロー（九州電力送配電・2026年12月20日に確認）<a href="https://www.kyuden.co.jp/td/service/wheeling/outline/flow.html">https://www.kyuden.co.jp/td/service/wheeling/outline/flow.html</a></li><li>各種お申し込み（九州電力送配電・2026年12月20日に確認）<a href="https://www.kyuden.co.jp/td/application/electric-power-generation-business/application.html">https://www.kyuden.co.jp/td/application/electric-power-generation-business/application.html</a></li><li>発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月版）<a href="https://www.occto.or.jp/assets/access_nagare_20260928.pdf">https://www.occto.or.jp/assets/access_nagare_20260928.pdf</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-low-voltage-utilities">https://www.scix.co.jp/column-low-voltage-utilities</a></p>]]></content:encoded>
-<category>低圧の蓄電所,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>低圧の蓄電所を並べて建てられるか ― 分割の決まりと、5年さかのぼる見直し案</title>
-<link>https://www.scix.co.jp/column-low-voltage-split</link>
-<guid>https://www.scix.co.jp/column-low-voltage-split</guid>
-<description><![CDATA[広い土地を区切って、49.5kWの蓄電所を何基も並べる。こうした形を、国は「分割」と呼んで止めています。高圧の決まりを避ける形だからです。よく聞く「4年さかのぼる」という決まりは、国の資料に見当たりません。いまは1年、案では5年です。]]></description>
-<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="低圧の蓄電所を並べて建てられるか ― 分割の決まりと、5年さかのぼる見直し案" />
-<p>広い土地を区切って、49.5kWの蓄電所を何基も並べる。こうした形を、国は「分割」と呼んで止めています。高圧の決まりを避ける形だからです。よく聞く「4年さかのぼる」という決まりは、国の資料に見当たりません。いまは1年、案では5年です。</p>
-<h2>1. 隣り合う区画は、まとめて1か所と見られます</h2>
-<p>決まりの元は、電気事業法の省令にある「一の需要場所」の定めです。柵や塀で囲った敷地（構内）は、ふつうは1か所ずつ数えます。</p>
-<p>ただし、訳もなく、発電や蓄電の設備を隣り合う構内に置く時は別です。まとめて1か所として扱います。2022年4月に太陽光などで始まり、2023年4月から蓄電の設備にも当たります。</p>
-<p>見るのは、持ち主と地主です。持ち主は、設備を持って動かす会社です。地主は、その土地を売り買いできる人です。新しい設備と、隣か近くの設備の持ち主が同じか。地主が同じか。どちらかが同じで、分けてよい訳（3章）も無ければ、分割と判断されます。</p>
-<p>判断するのは、送配電会社（電線を持つ電力会社）です。低圧では、申込みの後の技術の確認の時に見ます。分割と見られると、合計の出力で区分が決まります。合計が50kW以上なら、低圧では申し込めません。</p>
-<h2>2. 地主を調べる期間は、1年から5年に延びる案です</h2>
-<p>いまは、申し込む年度から1年さかのぼって、登記簿の地主を見ます。1年より前に名義を分けた土地は、分割に当たらないと扱われる場合がありました。</p>
-<p>2026年11月20日の国の会議に、蓄電の設備は5年さかのぼる案が出ました。大きな設備を小さく分けた疑いがある時です。5年のどこかで同じ地主の時期があれば、同じ地主と見ます。</p>
-<figure><figcaption><span>図2</span>　1年の見方と、5年の見方</figcaption>
-
-<p>同じ3つの土地でも、さかのぼる長さで答えが変わります。</p></figure>
-<p>同じ案で、太陽光の隣の蓄電池の扱いも変わります。いまは、種類のちがう設備を隣に置くのは、分けてよい訳になります。案では、蓄電の設備をこの訳から外します。低圧の太陽光の隣に、低圧の蓄電所を足す形は、分割と見られやすくなります。</p>
-<p>新しい決まりは、国がよくある質問の紙を出し直した後に、送配電会社が受け取る申込みから当たる案です。前に受け取った申込みは、いまの決まりで見ます。送配電会社が、登記簿などの追加の書類を求められる案も出ています。</p>
-<h2>3. 分けてよい訳は、決まった形の8つだけです</h2>
-<p>分けてよい訳（特段の理由）は、国のよくある質問の紙に8つ並んでいます。土地の形・つなぎ方・隣の設備の3つに分けて見ます。</p>
-<p>土地の形は2つです。1つ目は、元から道路や川を挟んでいる時です。里道や水路のように、いま使われている公の道や水の道も入ります。2つ目は、農地や保安林など、ほかに使えない土地を挟む時です。住宅を挟む時も入ります。</p>
-<p>つなぎ方は3つです。4つ目は、分けても、それぞれが特別高圧でつなぐ時です。7つ目は、すでに動いている設備から自分の電線を引き、1か所にまとめる時です。8つ目は、送配電会社の電線からの引込みの数が増えない時です。</p>
-<p>隣の設備は3つです。3つ目は、建物の屋根の設備の隣です。5つ目は、種類のちがう設備の隣です。6つ目は、2013年度までにFITの認定を受けた設備の隣です。</p>
-<figure><figcaption><span>図3</span>　分けてよい8つの訳と、11月の案で変わる所</figcaption>
-
-<p>案では、蓄電の設備は5と6から外れます。4は、種類がちがっても使えます。</p></figure>
-<p>11月の案は、このうち3つを変えます。5と6からは、蓄電の設備が外れます。4は、種類のちがう設備にも広げます。たとえば2,500kWの太陽光の隣に2,500kWの蓄電池を置く形も、分けてよい訳になります。</p>
-<p>この形に当たっても、高圧の決まりを避ける目的と見られれば、分割と判断されることがあります。名義が違っても、実際は1つの土地を分けたと見られれば、同じ地主と扱われます。</p>
-<h2>4. つないだ後に分かると、解約もあります</h2>
-<p>中部電力パワーグリッドは、2022年3月のお知らせで、見方を具体に書いています。同じ申込み人から、同じ頃に、近い土地の申込みが続く形は、分割と見ます。</p>
-<p>この形でなくても、分割と見る例を3つ挙げています。わざと私道を作って土地を分ける形です。ほかの会社と組んで、同じ会社が続かないように並べる形です。同じ会社が、種類のちがう設備を交互に置く形です。</p>
-<p>疑いがあれば、土地の登記簿などを求めます。つないだ後に分割と分かり、直すよう求めても応じない時は、契約を解約することがある、と書いています。このお知らせは発電の設備について書いた物で、今も同社の頁に載っています。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>隣の土地の登記簿で5年の間の地主を見て、同じ持ち主の設備が無いかを売り手に訊きます。</li><li>区画の間に道路や水路があるなら、それが元からあるかを、公図と登記の日付で見ます。</li><li>計画の早いうちに、送配電会社に分割に当たらないかを相談します。</li></ul>
-<p>分割の心配が無くても、1基では市場に出られません。どう稼ぐのかを、<a href="https://www.scix.co.jp/column-low-voltage-market">44-5</a> で見ます。</p>
-
-<p><b>COLUMN 44</b>この連載は6本です。いま読んだのは5本目です。</p><a href="https://www.scix.co.jp/column-low-voltage-market"><span><span>次に読む　44-5 市場</span><span>低圧の蓄電所は、どこで稼ぐか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-low-voltage"><span><span>COLUMN 44 全体</span><span>低圧の蓄電所とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-safety"><span><span>44-2 保安</span><span>低圧の蓄電所に電気主任技術者は要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-apply"><span><span>44-3 申込み</span><span>低圧の蓄電所は、だれがどう申し込むか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-utilities"><span><span>44-6 電力会社</span><span>低圧の蓄電所の申込みは、電力会社でどうちがうか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-split"><span><span>44-4 分割<span>いまの頁</span></span><span>低圧の蓄電所を並べて建てられるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-market"><span><span>44-5 市場</span><span>低圧の蓄電所は、どこで稼ぐか</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>決まりの元は、電気事業法施行規則 第3条第2項第2号のただし書き（「特段の理由がないのに複数の発電等用電気工作物を隣接した構内に設置する場合を除く」）。</li><li>1年と、FITの太陽光の2014年度までの扱いは、資源エネルギー庁 2026年11月20日の資料 p.25 の「現行運用」。名義の扱いも同じ頁の「形式的に名義が異なる場合でも、実態として事業用地を分割して…実質的に『同一の地権者』とみなす場合がある」。</li><li>持ち主と地主の言い方は、同じ資料 p.24 の「設置者（発電等設備を所有又は占有して発電等を行う者）」「地権者（当該土地を処分する権利を有する者）」。</li><li>分割の条件に「特段の理由なく」が付く事と、形式的に当たっても総合判断する事は、同じ資料 p.24。分割と見られた後は、合計の出力で区分を見る。同じ資料 p.28 の例（太陽光20kWと蓄電池20kW）は、合わせても50kW未満なので低圧のまま。</li><li>5年・特段の理由5と6を蓄電の設備から外す・特段の理由4を種類によらず当てる・当てる時期・追加の書類は、同じ資料 p.27〜32 の案。国のよくある質問の紙は、2026年12月20日に開いた版が11月16日の更新で、まだ出し直されていない。</li><li>特段の理由の並び（8つ）と中身は、同じ資料 p.26 と、資源エネルギー庁 2026年10月6日の資料 p.23。8つ目には「本来適用される保安上の規制を回避する目的があると判断されるものは除く」が付く。3つ目は屋根に置いた既設の設備の隣で、合計20kW以上で一部を地上に置いて自営線でつなぐ形を除く。</li><li>4を種類によらず当てる例（太陽光2,500kWと蓄電池2,500kW・どちらも特高連系）は、同じ資料 p.30。</li><li>中部電力パワーグリッドの見方と解約の話は、同社の「同一敷地内における発電設備に係る規制について（お知らせ）」（2022年3月7日）の「２ 分割案件と判定される対象」と「３ 留意事項（２）（３）」。2026年12月20日に、同社の頁で今も公開されている事を確かめた。</li><li>この頁の前の版に書いていた「4年さかのぼる」という話は、ここに挙げた国の資料と法令には見当たらない。</li></ul>
-<h2>出典</h2>
-<ul><li>電気事業法施行規則 第3条（e-Gov 法令検索・2026年12月2日施行版）<a href="https://laws.e-gov.go.jp/law/407M50000400077">https://laws.e-gov.go.jp/law/407M50000400077</a></li><li>系統用蓄電池に関する系統関連の課題への対応について（資源エネルギー庁・次世代電力系統WG 第14回 資料2・2026年11月20日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf</a></li><li>系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について（資源エネルギー庁・同 第13回 資料2・2026年10月6日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf</a></li><li>同一敷地内における発電設備に係る規制について（お知らせ）（中部電力パワーグリッド・2022年3月7日）<a href="https://powergrid.chuden.co.jp/resource/goannai/ippan/powerconnection/saiene/sai_imp_20220307_01.pdf">https://powergrid.chuden.co.jp/resource/goannai/ippan/powerconnection/saiene/sai_imp_20220307_01.pdf</a></li><li>発電等設備の分割対策に関するQ&amp;A（資源エネルギー庁・2026年11月16日更新）<a href="https://www.enecho.meti.go.jp/category/electricity_and_gas/electric/summary/regulations/02_faq/index.html">https://www.enecho.meti.go.jp/category/electricity_and_gas/electric/summary/regulations/02_faq/index.html</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-low-voltage-split">https://www.scix.co.jp/column-low-voltage-split</a></p>]]></content:encoded>
-<category>低圧の蓄電所,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>低圧の蓄電所に電気主任技術者は要るか ― 49.5kWでも保安の届出、20kWh超は消防の届出</title>
-<link>https://www.scix.co.jp/column-low-voltage-safety</link>
-<guid>https://www.scix.co.jp/column-low-voltage-safety</guid>
-<description><![CDATA[低圧の太陽光を持つ人は、「低圧なら届出だけ」と覚えています。蓄電所では、この覚え方は通りません。何が要るかを、3つの決まりで見ます。]]></description>
-<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="低圧の蓄電所に電気主任技術者は要るか ― 49.5kWでも保安の届出、20kWh超は消防の届出" />
-<p>低圧の太陽光を持つ人は、「低圧なら届出だけ」と覚えています。蓄電所では、この覚え方は通りません。何が要るかを、3つの決まりで見ます。</p>
-<h2>1. 49.5kWでも、保安の決まりは高圧と同じ側です</h2>
-<p>電気事業法は、電気の設備を「一般用」「小規模事業用」「事業用」に分けます。低圧の太陽光の多くは、小規模事業用です。10kW以上50kW未満の太陽光は、2023年3月20日からこの枠に入りました。付くのは、設備の基礎の情報の届出と、使う前の自己確認などで、手続きは軽く済みます。</p>
-<p>小規模事業用に入れるのは、小さな発電の設備だけです。蓄電所は発電の設備ではないので、49.5kWでも事業用になります。</p>
-<p>事業用の設備には、3つが付きます。1つ目は、国の技術の基準に合うように設備を保つ義務です。2つ目は保安規程で、点検や事故の時の決まりを書いた物です。使い始める前に国に届けます。3つ目は電気主任技術者で、保安を見る国家資格の人です。</p>
-<p>反対に、低圧では要らない物もあります。工事の計画の届出と、使う前の自主検査です。これは、出力1万kW以上か、電池が8万kWh以上の蓄電所に付く決まりです。</p>
-<h2>2. 主任技術者は、外の人に任せられます</h2>
-<p>自分で資格の人を雇う必要はありません。出力5,000kW未満で、7,000V以下でつなぐ蓄電所は、保安を外に任せられます。低圧の蓄電所は、どれも当たります。</p>
-<p>任せる先は2通りです。電気主任技術者の免状を持つ個人の事業者か、保安の仕事をする会社です。その相手と委託の契約を結び、国の承認を受けます。承認されれば、自社で主任技術者を選ばずに済みます。</p>
-<p>承認するのは経済産業大臣です。1つの産業保安監督部の区域の中だけにある時は、その監督部の部長が承認します。承認は、蓄電所1か所ごとに受けます。委託の費用も、1か所ごとに毎年かかります。</p>
-<p>つまずきやすいのは、受け持てる数です。任せる相手の1人が受け持てる量には、国の告示で上限があります。設備の種類と大きさから値を計算し、上限の未満でなければなりません。低圧の蓄電所を何十も持つ時は、担当の人が足りるかを先に訊きます。</p>
-<h2>3. 電池が20kWhを超えると、事故を国に報告します</h2>
-<p>2025年11月20日から、電池の量が20kWhを超える蓄電の装置も、事故の報告の対象になりました。</p>
-<p>火事や壊れる事故が起きたら、知った時から24時間以内に、電話などで国に知らせます。30日以内に、報告書も出します。知らせる先は、その土地の産業保安監督部です。報告するのは、蓄電所を持つ会社です。保安を任せた相手が書く時も、報告の義務はオーナーにあります。</p>
-<p>低圧の蓄電所は、ほぼ全部が当たります。49.5kWで30分出し続けるだけでも、約25kWhの電池が要るからです。</p>
-<h2>4. 消防は、10kWh・20kWh・3mの3つです</h2>
-<p>火の元になる設備の決まりは、消防法に基づいて、市町村の条例で決まります。2024年1月1日から、電池の決まりは量（kWh）で分けるようになりました。前は、電池1つの容量に電池の数を掛けた値で分けていました。</p>
-<p>10kWhを超える電池は、屋内でも屋外でも、置き方の決まりの対象です。転ばない・壊れにくい・雨が入らない作りが求められます。外に置く電池は、決まった箱（キュービクル）でなくても、雨の入らない箱に収めればよくなりました。</p>
-<p>20kWhを超える電池は、置く前に、その土地の消防署へ届け出ます。届け出るのは、電池を置こうとする人です。届け先は、その市町村の消防長か消防署長です。</p>
-<figure><figcaption><span>図2</span>　外に置く電池は、建物から3m離します</figcaption>
-
-<p>燃え広がりを防ぐ作りの物は、離さなくてよい場合があります。</p></figure>
-<p>外に置く電池は、原則として建物から3m以上離します。燃え広がりを防ぐ作りだと国が決めた物は、この距離が要りません。細かい所は市町村ごとに違うので、先に消防署に相談します。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>電気保安の会社に、承認の手続き・年間の委託費・担当の人の受け持ちの余裕を訊きます。</li><li>機械の会社の仕様書で、電池の量（kWh）と、燃え広がりを防ぐ作りかを見ます。</li><li>その市町村の消防署に、届出の時期と、建物からの距離を訊きます。</li></ul>
-<p>保安の次は、送配電会社への申込みです。だれが申し込むのでしょうか。<a href="https://www.scix.co.jp/column-low-voltage-apply">44-3</a> で見ます。</p>
-
-<p><b>COLUMN 44</b>この連載は6本です。いま読んだのは2本目です。</p><a href="https://www.scix.co.jp/column-low-voltage-apply"><span><span>次に読む　44-3 申込み</span><span>低圧の蓄電所は、だれがどう申し込むか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-low-voltage"><span><span>COLUMN 44 全体</span><span>低圧の蓄電所とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-safety"><span><span>44-2 保安<span>いまの頁</span></span><span>低圧の蓄電所に電気主任技術者は要るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-apply"><span><span>44-3 申込み</span><span>低圧の蓄電所は、だれがどう申し込むか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-utilities"><span><span>44-6 電力会社</span><span>低圧の蓄電所の申込みは、電力会社でどうちがうか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-split"><span><span>44-4 分割</span><span>低圧の蓄電所を並べて建てられるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-low-voltage-market"><span><span>44-5 市場</span><span>低圧の蓄電所は、どこで稼ぐか</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>「事業用」になる訳は、電気事業法 第38条（小規模事業用は「小規模発電設備」に限る）。技術の基準に合うように保つ義務は第39条、保安規程は第42条、電気主任技術者は第43条。蓄電所に主任技術者と保安規程が要るのが50kW未満まで同じ事は、資源エネルギー庁 2026年10月6日の資料 p.22 の「蓄電所に係る事前の保安規制」の表による。</li><li>外部に任せる形は、電気事業法施行規則 第52条第2項（出力5,000kW未満の太陽電池発電所又は蓄電所で、電圧7,000V以下でつなぐもの・経済産業大臣の承認を受けたもの）。承認する人は同じ項のかっこ書き（事業場が1つの産業保安監督部の管轄区域の中だけにある時は、その監督部長）。</li><li>任せる相手（個人の事業者と法人）と、担当する事業場の種類と大きさから計算した値が告示の値の未満である事は、同じ施行規則 第52条の2。</li><li>工事の計画の届出と使う前の自主検査の線（1万kW・8万kWh）は、資源エネルギー庁 2026年10月6日の資料の「蓄電所に係る事前の保安規制」の表による。8万kWhは、同じ施行規則の別表第二（電力貯蔵装置）にもある。</li><li>事故の報告は、電気関係報告規則 第1条・第3条（2025年11月20日施行版）。蓄電の装置は「容量が二十キロワットアワーを超えるもの」。報告の先は同条の表の「電気工作物の設置の場所を管轄する産業保安監督部長」。保安規程を「使用…の開始前に」届けるのは電気事業法 第42条第1項。</li><li>10kW以上50kW未満の太陽光が2023年3月20日から小規模事業用になり、基礎情報の届出・使用前自己確認などが付く事は、中国電力ネットワークの「小規模事業用電気工作物に係る保安規制について」のお知らせ（2026年12月20日に確認）。</li><li>報告するのが設置した会社である事は、電気関係報告規則 第3条（「自家用電気工作物を設置する者は…報告しなければならない」）。</li><li>約25kWhは、49.5kW×0.5時間＝24.75kWh。需給調整市場の二次・三次の商品は、30分続けて出すことが求められる。</li><li>消防の線は、対象火気省令 第3条第17号（10kWh以下と、10kWhを超え20kWh以下で火を防ぐ作りの物は対象外）と、火災予防条例（例）第44条（届出から20kWh以下を外す）。どちらも2024年1月1日から。届出は「設置しようとする者は、あらかじめ、その旨を消防長（消防署長）に届け出なければならない」（同条）。屋内か屋外かを問わない事と、前の分け方（定格容量と電槽数の積。前は屋内の電池だけの条）は、消防予第306号の条例（例）第13条の新旧の対照の旧の側。3mは同省令 第16条第4号。雨の入らない箱でよくなった事は同省令 第14条第5号。転ばない・壊れにくい・雨が入らない作りは、火災予防条例（例）第13条（消防予第306号の新旧の対照）。</li><li>市町村の条例で、届出の時期や様式が違う。</li></ul>
-<h2>出典</h2>
-<ul><li>電気事業法 第38条・第39条・第42条・第43条（e-Gov 法令検索・2026年12月2日施行版）<a href="https://laws.e-gov.go.jp/law/339AC0000000170">https://laws.e-gov.go.jp/law/339AC0000000170</a></li><li>電気事業法施行規則 第52条・第52条の2（e-Gov 法令検索・2026年12月2日施行版）<a href="https://laws.e-gov.go.jp/law/407M50000400077">https://laws.e-gov.go.jp/law/407M50000400077</a></li><li>電気関係報告規則 第1条・第3条（e-Gov 法令検索・2025年11月20日施行版）<a href="https://laws.e-gov.go.jp/law/340M50000400054">https://laws.e-gov.go.jp/law/340M50000400054</a></li><li>系統用蓄電池をはじめとする発電等設備の迅速な系統連系に向けた対応について（資源エネルギー庁・次世代電力系統WG 第13回 資料2・2026年10月6日）p.22 <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf</a></li><li>新増設工事のお申込み（中国電力ネットワーク・2026年12月20日に確認）<a href="https://www.energia.co.jp/nw/service/retailer/shinzousetsu/">https://www.energia.co.jp/nw/service/retailer/shinzousetsu/</a></li><li>消防法施行規則及び対象火気設備等の位置、構造及び管理並びに対象火気器具等の取扱いに関する条例の制定に関する基準を定める省令の一部を改正する省令等の公布について（消防庁 消防予第306号・2023年5月31日）<a href="https://www.fdma.go.jp/laws/tutatsu/items/230531_yobou_306.pdf">https://www.fdma.go.jp/laws/tutatsu/items/230531_yobou_306.pdf</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-low-voltage-safety">https://www.scix.co.jp/column-low-voltage-safety</a></p>]]></content:encoded>
-<category>低圧の蓄電所,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>
 <media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
