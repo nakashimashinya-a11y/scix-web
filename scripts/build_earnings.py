@@ -9,7 +9,10 @@
   作るのは ~/.openclaw/workspace/bin/area_earnings_combos.py（このリポジトリの外・道具 area_benchmark.py の「平均的」と同じ決め方）。
   data.json の形: {"months": [YYYY-MM…], "areas": [{"ja","en"}×9], "data": {YYYY-MM: [{"cap": 万円, "c": {"PCSW": [一次, 複合, 二次三次, 卸]}}×9]}}
   PCSW は 一次調整力・複合商品・二次三次調整力（二次②・三次①・三次②）・卸電力市場 の on(1)/off(0)（"0000" は持たない・15通り）。
-  cap（容量市場）はどの月も同じ額（COLUMN 56 と同じ・2027年度向け追加オークションの約定価格で落札した場合）。
+  cap（容量市場）はどの月も同じ額（「2MW の蓄電所は、どこで、いくら稼げるか」と同じ・2027年度向け追加オークションの約定価格で落札した場合）。
+2026-12-20 中島「２MW蓄電池ってさ、コラムというより毎日更新しているから位置づけ違うよね。市場リサーチに近いよね」→「ぜんぶやって」:
+  この頁は、市場リサーチの柱「2MW の蓄電所は、どこで、いくら稼げるか」（/column-bess-earnings の8頁）の1枚。頭に8頁と同じタブ（nav.sxtabs・見た目は
+  theme.css）を出し、パンくずは ホーム › 市場リサーチ › 2MWの蓄電所は、いくら稼げるか › この頁。頭の札に「毎月更新」と更新日（data.json を作った日）。住所は変えない。
 置く物（全文を書き直す・手で直さない）:
   research/earnings/index.html・en/research/earnings/index.html（数は頁に埋め込む・JS は頁の中だけ・外の部品を読まない）
   sitemap.xml の2行（日英の hreflang つき・無ければ足す・lastmod は data.json の新しい月が変わった日）
@@ -46,6 +49,45 @@ SOURCES = [
     ("https://www.occto.or.jp/market-board/market/", "電力広域的運営推進機関（OCCTO）容量市場 メインオークション約定結果", "OCCTO capacity market main auction results"),
 ]
 COLUMN = {"ja": "/column-bess-earnings", "en": "/en/column-bess-earnings"}
+# 柱の8頁（並びと字・色・絵は column56 の c56build の STRIP・STRIP_COL・ICONS と同じ）＋この頁（9枚目・c56_research.EARN）
+PILLAR_TABS = [
+    ("", "地図", "Map", "#2563EB", "#1D4ED8", '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>'),
+    ("-areas", "毎月", "Monthly", "#0891B2", "#0E7490", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+    ("-day", "1日", "Day", "#F59E0B", "#B45309", '<circle cx="8.5" cy="9" r="3.2"/><path d="M8.5 2.6v1.4M2.4 9h1.4M4.2 4.7l1 1M12.8 4.7l-1 1M4.2 13.3l1-1"/>'
+     '<path d="M21 17.2A5.6 5.6 0 1 1 15 10.1a4.4 4.4 0 0 0 6 7.1z"/>'),
+    ("-sources", "中身", "Mix", "#10B981", "#047857", '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5M12 12l-6 6"/>'),
+    ("-actuals", "実績", "Actuals", "#DC2626", "#B91C1C", '<path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/>'),
+    ("-build", "どこに", "Where", "#7C3AED", "#6D28D9", '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+    ("-skill", "数式", "Formulas", "#EA580C", "#C2410C", '<path d="M18 5H6.5l6 7-6 7H18"/>'),
+    ("-markets", "しくみ", "Basics", "#DB2777", "#BE185D", '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>'),
+    (None, "選んで比べる", "Compare", "#0D9488", "#0F766E", '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/>'
+     '<circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'),
+]
+PILLAR = {"ja": ("2MWの蓄電所は、いくら稼げるか", "/column-bess-earnings"), "en": ("How much can a 2MW battery storage plant earn?", "/en/column-bess-earnings")}
+
+
+def _tint(hx, a=0.13):
+    r, g, b = (int(hx[i:i + 2], 16) for i in (1, 3, 5))
+    return "#%02X%02X%02X" % tuple(round(255 - (255 - c) * a) for c in (r, g, b))
+
+
+def pillar_tabs(lang):
+    """柱の9枚のタブ（この頁が9枚目・aria-current）。形は add_column_series_tabs.py の nav.sxtabs と同じ（見た目は theme.css）。"""
+    import add_column_series_tabs as _tabs   # noqa: E402  頁を横に送る小さな台本（SCRIPT）を同じ物にする
+    J = lang == "ja"
+    lis = []
+    for suf, ja, en, c, cd, ic in PILLAR_TABS:
+        href = PATH[lang] if suf is None else COLUMN[lang] + suf
+        cur = ' aria-current="page"' if suf is None else ""
+        lis.append(f'<li><a class="sxa" target="_top" href="{href}" style="--c:{c};--cd:{cd};--cl:{_tint(c)}"{cur}><span class="sxb">'
+                   '<svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" '
+                   f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ic}</svg></span>'
+                   f'<span class="sxt">{_esc(ja if J else en)}</span></a></li>')
+    label = f"「{PILLAR['ja'][0]}」の頁" if J else f"Pages of “{PILLAR['en'][0]}”"
+    prev_lb, next_lb = ("前へ", "次へ") if J else ("Scroll left", "Scroll right")
+    return (f'<nav class="sxtabs" aria-label="{_esc(label)}">'
+            f'<button type="button" class="sxgo" data-d="l" aria-label="{prev_lb}" tabindex="-1">‹</button><ul>{"".join(lis)}</ul>'
+            f'<button type="button" class="sxgo" data-d="r" aria-label="{next_lb}" tabindex="-1">›</button></nav>' + _tabs.SCRIPT)
 
 T = {
     "ja": {
@@ -53,7 +95,9 @@ T = {
         "desc": ("2MW・8MWh の蓄電所1基が、9つの管区で毎月いくら売り上げるかを当社が計算しました（全部の市場に出した場合・料金を引く前）。"
                  "一次調整力・複合商品・二次・三次調整力・卸電力市場・容量市場を選ぶと、色つきの棒が伸び縮みします。EPRX・JEPX・OCCTO の公表データから毎月更新。"),
         "h1": "管区ごとの、蓄電所の毎月の売上",
-        "label": "数字で見る",
+        "label": "市場リサーチ",
+        "upd": "毎月更新",
+        "upd_on": "更新日 ",
         "lead": ("2MW・8MWh の蓄電所1基が、毎月いくら売り上げるかを、管区ごとに当社が計算しました（全部の市場に出した場合・料金を引く前・税抜）。"
                  "出す市場のチェックを外したり入れたりすると、棒が伸び縮みします。"),
         "checks": ["一次調整力", "複合商品", "二次・三次調整力", "卸電力市場", "容量市場"],
@@ -62,14 +106,14 @@ T = {
         "view_area": "管区を選んで、月ごとに見る",
         "prev": "前の月", "next": "次の月", "month_sel": "月",
         "unit": "万円/月",
-        "crumb": [("ホーム", "/"), ("市場リサーチ", "/research"), ("管区ごとの、蓄電所の毎月の売上", "/research/earnings")],
+        "crumb": [("ホーム", "/"), ("市場リサーチ", "/research"), ("2MWの蓄電所は、いくら稼げるか", "/column-bess-earnings"), ("管区ごとの、蓄電所の毎月の売上", "/research/earnings")],
         "notes_h": "数え方と出どころ",
         "notes": [
             "当社の計算です。毎日、前の日までに分かっている値段で札を出したとして数えています。需給調整市場の札の値段は、前の7日の同じ時間帯の平均落札価格です。"
             "札の値段が、その管区で落札されたいちばん高い値段を超えた時は、ほかの管区とまとめて買う範囲で、まだ買う量が足りない時だけ落札されたとして数えます。"
             "卸電力市場で充電し放電する時間は、前の日の値段で決めます（1日に1回まで）。",
             "待機に出す間は、電池にいつも30分ぶん（1MWh）の電気を残します。待機の多くは、指示が来たら30分続けて電気を出せることが、売る時の決まりだからです。卸電力市場で充電し放電するのは、残りの3時間半ぶんです。",
-            "最初の表示は、全部の市場（一次調整力・複合商品・二次・三次調整力・卸電力市場）に出し、容量市場でも落札できた場合です。COLUMN 56 の「全部の市場」と同じ数です。チェックを外すと、その市場に出さなかった場合の額に変わります。市場を増やすと、かえって額が減る月や管区があります（前の日までに分かる値段だけで札を決める計算のため）。",
+            "最初の表示は、全部の市場（一次調整力・複合商品・二次・三次調整力・卸電力市場）に出し、容量市場でも落札できた場合です。「2MW の蓄電所は、どこで、いくら稼げるか」の「全部の市場」と同じ数です。チェックを外すと、その市場に出さなかった場合の額に変わります。市場を増やすと、かえって額が減る月や管区があります（前の日までに分かる値段だけで札を決める計算のため）。",
             "一次調整力・複合商品・二次・三次調整力の分は、待機の代金です。待機を売るだけで、電気を出さなかった場合の額で、指示で電気を出し入れした分の代金は入れていません。待機中に電気を出すと、その分は少なくなります。",
             "卸電力市場で充電しながら、同じ時間に待機にも出す形（ネガポジ）を入れています。",
             "一次調整力は、専用線が無くても出せる一次調整力のオフライン枠です。複合商品は、一次調整力・二次調整力②・三次調整力①をまとめて出す商品です。"
@@ -78,7 +122,7 @@ T = {
             "毎日1回、安い時間に充電して高い時間に放電したとして数えています（待機を売らないので、4時間ぶんを使い切ります）。",
             "電池を動かしておくために毎日卸電力市場から買う電気（1kW あたり1日 0.386kWh・その月の卸電力市場の平均の値段）は、"
             "一次調整力か複合商品を選んだ時に、選んだ色のうち、その月にいちばん大きい色から引いています。二次・三次調整力と卸電力市場だけの時は引いていません。",
-            "容量市場は、2027年度向けの追加オークションの約定価格（管区ごとの値）で落札できた場合の額です。電池の期待容量（2,000kW・4時間の調整係数）で数え、どの月も同じ額です（COLUMN 56 と同じ数です）。",
+            "容量市場は、2027年度向けの追加オークションの約定価格（管区ごとの値）で落札できた場合の額です。電池の期待容量（2,000kW・4時間の調整係数）で数え、どの月も同じ額です（「2MW の蓄電所は、どこで、いくら稼げるか」と同じ数です）。",
             "送電の料金・再エネ賦課金・取引所の手数料・止まる日（点検や故障）と、アグリゲーターへの手数料は引いていません。税抜です。",
             "毎月、前の月の公表データがそろったあとに、新しい月を足します。",
             "2026年12月16日に、計算を直しました。それまでは、卸電力市場で電気を売り切った後の電池の残りを見ずに、待機を売れる形で数えていました。電池にいつも30分ぶんの電気を残す形に替え、2025年4月からの全部の月を数え直しました。",
@@ -87,7 +131,7 @@ T = {
         ],
         "src_h": "出どころ",
         "more": "どの管区でどう稼ぐか、手元にいくら残るかは、",
-        "more_link": "COLUMN 56「2MW の蓄電所は、あなたの管区で手元にいくら残るか」",
+        "more_link": "「2MW の蓄電所は、どこで、いくら稼げるか」",
         "more_end": " で詳しく書いています。",
         "cite": "数字と図は、出典（サイエンスエックス「管区ごとの、蓄電所の毎月の売上」）を書けばそのままお使いいただけます（<a href=\"/press\">引用・転載ガイド</a>）。",
         "noscript": "この頁の棒の図は JavaScript で描いています。",
@@ -100,7 +144,9 @@ T = {
         "desc": ("What one 2MW / 8MWh battery storage plant earns each month in each of Japan's nine grid areas (our calculation, selling into every market, before charges). "
                  "Tick primary reserve, composite product, secondary and tertiary reserve, wholesale power and capacity market to grow or shrink the coloured bars. Updated monthly from EPRX, JEPX and OCCTO data."),
         "h1": "Monthly revenue of a battery storage plant, by grid area",
-        "label": "In figures",
+        "label": "Market Research",
+        "upd": "Updated monthly",
+        "upd_on": "Updated ",
         "lead": ("Our calculation of what one 2MW / 8MWh battery storage plant earns each month in each grid area, selling into every market (before charges, excluding tax). "
                  "Untick or tick the markets it sells into and the bars shrink or grow."),
         "checks": ["Primary Reserve", "Composite product", "Secondary & tertiary reserve", "Wholesale power market", "Capacity market"],
@@ -109,14 +155,14 @@ T = {
         "view_area": "Pick an area, see it month by month",
         "prev": "Previous month", "next": "Next month", "month_sel": "Month",
         "unit": "¥ million / month",
-        "crumb": [("Home", "/en"), ("Market Research", "/en/research"), ("Monthly revenue by grid area", "/en/research/earnings")],
+        "crumb": [("Home", "/en"), ("Market Research", "/en/research"), ("How much can a 2MW battery storage plant earn?", "/en/column-bess-earnings"), ("Monthly revenue by grid area", "/en/research/earnings")],
         "notes_h": "How we count, and sources",
         "notes": [
             "This is our calculation. Each day we assume bids are placed using only prices known by the day before. The bid price in the balancing market is the "
             "average clearing price of the same time block over the previous 7 days. When a bid is above the top price cleared in that area, we count it as cleared only when the wider range bought together with other areas is still short of its volume. The hours to charge and discharge in the wholesale market are set from the previous day's prices (at most once a day).",
             "While standing by, the battery always keeps 30 minutes' worth of electricity (1MWh), because most kinds of standby must be able to keep delivering for 30 minutes once instructed. What it charges and discharges in the wholesale market is the remaining three and a half hours' worth.",
             "The first view is the plant selling into every market (primary reserve, composite product, secondary and tertiary reserve, wholesale power) and also winning in the capacity market. "
-            "It is the same figure as “every market” in COLUMN 56. Unticking a market shows what the plant earns without it. Adding a market can lower the amount in some months and areas (the calculation sets bids using only prices known by the day before).",
+            "It is the same figure as “every market” in “Where, and how much, can a 2MW battery storage plant earn?”. Unticking a market shows what the plant earns without it. Adding a market can lower the amount in some months and areas (the calculation sets bids using only prices known by the day before).",
             "Primary Reserve, Composite product and Secondary & tertiary reserve revenue is the payment for standing by. It assumes the plant only stands by and delivers no energy; "
             "payment for energy delivered on instruction is not included. Delivering energy while standing by would reduce these amounts.",
             "We include charging in the wholesale market while standing by in the balancing market at the same time (“nega-posi”).",
@@ -126,7 +172,7 @@ T = {
             "The electricity bought every day from the wholesale market to keep the battery running (0.386 kWh per kW per day, at that month's average wholesale price) "
             "is deducted, when Primary Reserve or Composite product is ticked, from whichever ticked colour is largest that month. It is not deducted when only Secondary & tertiary reserve and wholesale power are ticked.",
             "Capacity market is the amount if the plant wins at the clearing price of the supplementary auction for fiscal 2027 (area price). It is counted on the battery's expected capacity (2,000 kW × the 4-hour adjustment factor) "
-            "and is the same every month (the same figure as COLUMN 56).",
+            "and is the same every month (the same figure as in “Where, and how much, can a 2MW battery storage plant earn?”).",
             "Network charges, the renewable energy surcharge, exchange fees, days out of service (inspection or faults) and aggregator fees are not deducted. Excluding tax.",
             "A new month is added each month once the previous month's published data are complete.",
             "We corrected the calculation on 16 December 2026. Until then, we counted standby as sold without checking how much electricity was left after the battery had sold out in the wholesale market. We changed it so that the battery always keeps 30 minutes' worth of electricity, and recounted every month from April 2025.",
@@ -135,7 +181,7 @@ T = {
         ],
         "src_h": "Sources",
         "more": "How each area earns, and what is left after charges: ",
-        "more_link": "COLUMN 56 “How much does a 2MW battery storage plant leave you in your area?”",
+        "more_link": "“Where, and how much, can a 2MW battery storage plant earn?”",
         "more_end": ".",
         "cite": "Figures may be used as they are with the source credited (ScienceX, “Monthly revenue of a battery storage plant, by grid area”; <a href=\"/en/press\">citation guide</a>).",
         "noscript": "The bar chart on this page is drawn with JavaScript.",
@@ -146,6 +192,9 @@ T = {
 }
 
 CSS = """
+.er-updrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 10px}
+.er-updrow .er-upd{display:inline-block;font-size:12px;font-weight:700;line-height:1.6;color:#0F7A52;background:#E6F4EE;border-radius:999px;padding:0 9px;white-space:nowrap}
+.er-updrow .er-upd-d{font-size:12px;font-weight:700;color:#4A5568;white-space:nowrap}
 .er-wrap{max-width:1040px;--lw:3.6em;--tw:7.4em}
 .er-wrap [hidden]{display:none!important}
 html[lang="en"] .er-wrap{--tw:6.6em}
@@ -413,9 +462,13 @@ def render(d, lang):
     other = PATH["en" if J else "ja"]
     data_js = json.dumps({"months": d["months"], "areas": d["areas"], "combos": COMBOS, "data": d["data"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     text_js = json.dumps(text, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    body = f"""{bmd.nav_crumbs(t["crumb"])}
+    lm = modified(d)
+    upd = (f'\n  <div class="er-updrow"><span class="er-upd">{_esc(t["upd"])}</span><time class="er-upd-d" datetime="{lm}">{_esc(t["upd_on"])}'
+           f'{lm.replace("-", ".") if J else datetime.date.fromisoformat(lm).strftime("%b %-d, %Y")}</time></div>')
+    body = f"""{pillar_tabs(lang)}
+{bmd.nav_crumbs(t["crumb"])}
 <section class="hero"><div class="container">
-  <div class="section-label">{_esc(t["label"])}</div>
+  <div class="section-label">{_esc(t["label"])}</div>{upd}
   <h1>{_esc(t["h1"])}</h1>
   <p>{_esc(t["lead"])}{' （<a href="' + other + '" hreflang="en">English</a>）' if J else ' (<a href="' + other + '" hreflang="ja">日本語</a>)'}</p>
 </div></section>
