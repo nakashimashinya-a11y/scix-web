@@ -139,17 +139,18 @@ SERIES = [
     ("COLUMN 48", [
         ("somosomo", "home", "入口", "Overview", "导读"),
         ("somosomo-2", "history", "昔は", "The past", "过去"),
-        ("somosomo-3", "spin", "回る機械", "Spinning", "旋转机械"),
+        ("somosomo-3", "spin", "スペイン", "Spain", "西班牙"),
         ("somosomo-4", "timer", "10秒", "10 sec", "10秒"),
         ("somosomo-5", "wind", "再エネ", "Renewables", "可再生"),
         ("somosomo-6", "flame", "火力", "Thermal", "火电"),
         ("somosomo-7", "atom", "原発", "Nuclear", "核电"),
+        ("somosomo-nuclear", "map", "再稼働", "Restarts", "重启"),
         ("somosomo-8", "drop", "揚水", "Pumped", "抽蓄"),
         ("somosomo-9", "search", "出どころ", "Sources", "来源"),
-        ("somosomo-10", "server", "データセンター", "Data centres", "数据中心"),
+        ("somosomo-10", "server", "DC需要", "Data centres", "数据中心"),
         ("somosomo-11", "sun", "太陽光", "Solar", "光伏"),
         ("somosomo-12", "pulse", "需給", "Supply/demand", "供需"),
-        ("somosomo-13", "up", "増え方", "Growth", "增量"),
+        ("somosomo-13", "up", "つながり", "Connected", "接入量"),
         ("somosomo-14", "gov", "国", "Policy", "国家"),
         ("somosomo-15", "bridge", "似た投資", "Look-alikes", "类比"),
         ("somosomo-16", "down", "稼ぎ", "Earnings", "收益"),
@@ -445,6 +446,7 @@ NUM_AS = {
     "COLUMN 23": ["COLUMN 23", "23-2", "23-7", "23-3", "23-4", "23-5", "23-6", "COLUMN 18", "COLUMN 18-2", "COLUMN 18-3", "COLUMN 18-4", "COLUMN 36", "COLUMN 36-2", "COLUMN 36-3", "COLUMN 36-4"],
     "COLUMN 53": ["COLUMN 53", "53-2", "53-3", "53-4", "53-5", "COLUMN 17", "53-7", "53-8", "53-6", "53-9"],
     "COLUMN 41": ["COLUMN 41", "41-2", "41-3", "41-4", "COLUMN 50", "COLUMN 50-2", "COLUMN 50-6", "COLUMN 50-3", "COLUMN 50-7", "COLUMN 50-4", "COLUMN 50-5", "COLUMN 50-8", "COLUMN 47", "COLUMN 47-2", "COLUMN 47-5", "COLUMN 47-3", "COLUMN 47-6", "COLUMN 47-4"],
+    "COLUMN 48": ["COLUMN 48", "48-2", "48-3", "48-4", "48-5", "48-6", "48-7", "48-21", "48-8", "48-9", "48-10", "48-11", "48-12", "48-13", "48-14", "48-15", "48-16", "48-17", "48-18", "48-19", "48-20"],
 }
 
 
