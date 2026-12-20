@@ -99,11 +99,6 @@
   "1段目と2段目の差は、大半が設備と工事の実費です。2段目と3段目の差では設備が1円も増えておらず、リスクと時間の引受価格になります。",
   "最上段の「実績」は、需給調整市場ではアグリゲーター名義に紐づきます。名義とともに買う設計でなければ、プレミアムの根拠が失われかねません。"
  ],
- "column-construction-cost.html": [
-  "系統用蓄電池の価格（建設費）は、補助事業の2024年度平均で6.8万円/kWhです。うち電池が4.1万円、工事が1.4万円です。",
-  "同じ2MW/8MWhでも、機器の産地と補助金の有無で、総額は大きく変わります。",
-  "このコストに土地代と工事費負担金は入っていません。見積を比べるときは、kWh建てにそろえ、電池・PCS・その他・工事の4つに割ってもらいます。"
- ],
  "column-cubicle-transformer-cubicle.html": [
   "キュービクルは、電力会社から電気を受け取り、事故の時にすぐ切り離す箱です。切り離せないと、近所まで停電させる「波及事故」になります。",
   "中身は、遮断器・継電器・計器用変成器・避雷器などの部品の集まりです。蓄電所では、逆向きの電気と、止まったはずの線へ電気を送り続ける「単独運転」を見張る保護が加わります。",
@@ -183,16 +178,6 @@
   "需給調整市場の一次調整力・二次調整力①・複合商品の上限価格が変わりました。2026年9月1日の実需給分から、15円→10.00円/ΔkW・30分です。",
   "当社の静的推計では、対象3商品（一次調整力〔オフライン枠の分を含む〕・二次調整力①・複合商品）のΔkW代金が減ります。中央で▲7.2%・年約230億円です（幅1.5〜17%）。複合・一次調整力（全体）・二次①の平均価格は、もともと10円を下回っていました。",
   "いちばん深く効くのは、蓄電池が99%を占める一次オフライン（中央推計▲22%、東北は▲32%）です。その8月の全国平均は9.80円と、適用前に10円を割っていました。"
- ],
- "column-pricing.html": [
-  "開発権の価格は、土地代と権利代に分かれます。権利代は、買い手がそれを持つことで省ける時間・コスト・リスクの大きさで決まります。",
-  "価格をいちばん大きく動かすのは、連系負担金の安さです。権利代は、「連系コストが安い案件を確保できたこと」への対価です。",
-  "太陽光FITのID転売とは、考え方が違います。開発権は、書類上の権利ではなく、技術的に確かめられた事業化の前提条件として評価します。"
- ],
- "column-project-price.html": [
-  "高圧2MW級の売り出しの中央値は、権利1.2億円・完成渡し6.7億円・連系済み7.5億円です（当社観測・税別）。公表された取得価格も、この帯に重なります。",
-  "権利と完成渡しの差は、大半が建設費です。値段を動かすのは管内ではなく、連系が済んでいるかどうかです。",
-  "買う形は、権利・完成渡し・稼働済み・SPC持分の4つです。形ごとに、引き継げる契約と要る同意が違います。"
  ],
  "column-study-reply-2.html": [
   "申込内容では放電kWだけでなく充電kWも見て、売主の資料や見積の値と突き合わせます。",
@@ -324,11 +309,6 @@
   "Most of the gap between the first and second rungs is hard cost for equipment and construction; between the second and third no equipment is added, so the gap is the price of risk and time.",
   "The top-rung track record may lose the basis of its premium unless the purchase is designed to buy the aggregator registration it is tied to."
  ],
- "en/column-construction-cost.html": [
-  "The published Japanese average construction cost of a grid-scale battery is 68,000 yen/kWh (FY2024, subsidised projects): battery 41,000, PCS 6,000, other 7,000 and construction works 14,000 yen/kWh.",
-  "For the same 2 MW / 8 MWh plant, the total changes a great deal depending on where the equipment comes from and whether a subsidy is used.",
-  "The figure excludes land and the grid connection contribution charge, so restate every quotation per kWh and split it into four categories before comparing prices."
- ],
  "en/column-cubicle-transformer-cubicle.html": [
   "The cubicle is the box that receives electricity from the grid company (the general transmission and distribution utility) and disconnects at once when a fault occurs. If it cannot disconnect, the result is a “ripple-out outage”: an outage that spreads to neighbors.",
   "Inside is a collection of parts: circuit breakers, protective relays, instrument transformers, surge arresters and more. In a battery storage plant, protection is added to watch for electricity flowing the reverse way, and for “islanding”, in which the plant keeps sending electricity into a line that should have stopped.",
@@ -408,16 +388,6 @@
   "From delivery on September 1, 2026, Japan's balancing-market ΔkW price cap for primary reserve, secondary reserve 1 and the composite product fell from ¥15 to ¥10.00/ΔkW·30min.",
   "Our aggregation of EPRX results puts the loss at a central −7.2% of ΔkW fees on the three capped products (Primary Reserve as a whole, including the offline category; secondary reserve 1; and the composite product), about ¥23 billion a year (range −1.5% to −17%, static estimate). Composite, Primary Reserve (whole) and secondary-1 averages were already below ¥10.",
   "The deepest cut is in primary offline, where batteries hold a 99% share (central −22%; Tohoku −32%). Its August national average, ¥9.80, was already under ¥10 before the cap applied."
- ],
- "en/column-pricing.html": [
-  "Development rights pricing splits into land cost and rights cost, and the rights cost is set by the time, cost and risk a buyer avoids by holding the rights.",
-  "The biggest price driver is how low the grid construction cost contribution is; the rights cost is the price of having secured a project with low interconnection costs.",
-  "Unlike solar FIT ID resale, a development right is not a paper right but a technically verified prerequisite for commercialization."
- ],
- "en/column-project-price.html": [
-  "For a high-voltage 2 MW class plant, median asking prices are ¥120M for rights, ¥670M on completed handover and ¥750M once connected (our observation, excluding tax), and the disclosed acquisition prices fall in the same bands.",
-  "Most of the gap between rights and completed handover is construction cost, and what moves the price is not the service area but whether the plant is connected.",
-  "There are four ways to buy (rights, completed handover, an operating plant as assets, or the SPC's equity), and what carries over and whose consent is needed differs for each."
  ],
  "en/column-trading.html": [
   "What is for sale comes in four stages (land, rights with a connection study response, interconnection approval, operating plant), and the price bracket, the documents to check and the work after buying all change by stage.",
@@ -529,11 +499,6 @@
   "第一级与第二级之间的差额大部分是设备与工程的实际成本，第二级与第三级之间设备一分钱都没有增加，价差就成了风险与时间的承接价格。",
   "最上面一级的“业绩”，若不采用连同聚合商名义一起买下的设计，溢价的依据就可能失去。"
  ],
- "zh-column-construction-cost.html": [
-  "日本电网侧储能电站的价格（建设成本），补贴项目2024年度平均为6.8万日元/kWh，由电池4.1、PCS 0.6、其他0.7、工程1.4（均为万日元/kWh）构成。",
-  "同样是2MW/8MWh，设备产地与有无补贴会让总额出现很大差异。",
-  "这一单价不含土地费与并网工程费分摊。比较报价前，先统一为kWh基准，再按电池·PCS·其他·工程四类拆开。"
- ],
  "zh-column-cubicle-transformer-cubicle.html": [
   "受电柜是从电网公司接收电力、并在事故时立即切离的箱子。切离不了，就会变成让附近也停电的“波及事故”。",
   "里面是断路器・继电器・仪用互感器・避雷器等部件的集合。在储能电站，还要加上保护功能，监视反向流动的电，以及向本应停电的线路继续送电的“单独运行”。",
@@ -613,16 +578,6 @@
   "自2026年9月1日实际供需起，辅助服务市场一次调频、二次调频①、复合产品的ΔkW上限价格由15日元降至10.00日元/ΔkW·30分钟。",
   "按EPRX成交结果的本公司静态估算，3个受限产品（一次调频〔含离线类别的部分〕、二次调频①、复合产品）的ΔkW费用中位减少−7.2%、每年约230亿日元（区间−1.5～17%）；复合、一次调频（整体）、二次①的平均价本来就在10日元以下。",
   "降幅最大的是储能份额99%的一次离线（中位估算−22%，东北−32%）；其8月全国平均为9.80日元，在上限适用前就已低于10日元。"
- ],
- "zh-column-pricing.html": [
-  "开发权价格分为土地费用与权利费用，权利费用由买家持有该权利后能省下的时间、成本和风险决定。",
-  "对价格影响最大的是并网工程费分摊之低，权利费用是为确保并网成本低的案件所付的对价。",
-  "与光伏FIT的ID转售不同，开发权不是书面上的权利，而是经技术验证的事业化前提条件。"
- ],
- "zh-column-project-price.html": [
-  "高压2MW级的在售报价中位数为：权利1.2亿日元、完工交付6.7亿日元、已并网7.5亿日元（本公司观测，不含税），已公开的收购价格也落在这一区间内。",
-  "权利与完工交付的差额大半是建设费，左右价格的不是分区，而是有没有并网。",
-  "买法有4种：权利、完工交付、已投运设备（资产转让）、SPC权益，各自能承继的合同与需要的同意不同。"
  ],
  "zh-column-trading.html": [
   "在售标的分用地、附接入系统研究答复的权利、已获并网承诺、已投运四个阶段，价格量级、要核对的文件和买下后的工作都随阶段而变。",

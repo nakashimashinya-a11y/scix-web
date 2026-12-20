@@ -946,7 +946,61 @@
           "t": {
             "ja": "建設費は、1kWhあたりいくらか",
             "en": "Construction cost per kWh",
-            "zh": "每1kWh的建设成本"
+            "zh": "每1kWh的建设费是多少"
+          }
+        },
+        {
+          "slug": "construction-cost-yen",
+          "of": "construction-cost",
+          "t": {
+            "ja": "2026年、蓄電池の値段はどう動いたか",
+            "en": "How battery prices moved in 2026",
+            "zh": "2026年储能电池价格怎样变动"
+          }
+        },
+        {
+          "slug": "construction-cost-extra",
+          "of": "construction-cost",
+          "t": {
+            "ja": "建設費の外にかかるお金",
+            "en": "Costs outside the construction cost",
+            "zh": "建设费之外的费用"
+          }
+        },
+        {
+          "slug": "construction-cost-quote",
+          "of": "construction-cost",
+          "t": {
+            "ja": "見積もりは、何をそろえて比べるか",
+            "en": "How to compare quotations",
+            "zh": "报价怎样统一后比较"
+          }
+        },
+        {
+          "slug": "project-price-area",
+          "of": "construction-cost",
+          "t": {
+            "ja": "値段は、管内で変わるか",
+            "en": "Does the price change by area?",
+            "zh": "价格会因分区而变吗"
+          }
+        },
+        {
+          "slug": "project-price-forms",
+          "of": "construction-cost",
+          "t": {
+            "ja": "蓄電所の4つの買い方",
+            "en": "4 ways to buy a plant",
+            "zh": "储能电站的4种买法"
+          }
+        },
+        {
+          "slug": "project-price-seller",
+          "of": "construction-cost",
+          "t": {
+            "ja": "売る前にそろえる7つの書類",
+            "en": "7 documents to gather before selling",
+            "zh": "出售前要备齐的7份文件"
           }
         },
         {
@@ -2143,9 +2197,9 @@
           "main": true,
           "num": "08",
           "t": {
-            "ja": "開発の権利の値段は、どう決まるか",
-            "en": "How development rights are priced",
-            "zh": "开发权的价格怎样决定"
+            "ja": "系統権（開発権）とは",
+            "en": "What are development rights?",
+            "zh": "什么是系统权（开发权）"
           }
         }
       ]
