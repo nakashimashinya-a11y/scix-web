@@ -1717,6 +1717,33 @@
           }
         },
         {
+          "slug": "bess-tax-basics-prefecture",
+          "of": "bess-tax-basics",
+          "t": {
+            "ja": "会社のある県と市で変わる税金",
+            "en": "Taxes by prefecture and city",
+            "zh": "因公司所在县市而变的税"
+          }
+        },
+        {
+          "slug": "bess-tax-basics-town",
+          "of": "bess-tax-basics",
+          "t": {
+            "ja": "市町村で変わる固定資産税",
+            "en": "Fixed asset tax by town",
+            "zh": "因市町村而变的固定资产税"
+          }
+        },
+        {
+          "slug": "bess-tax-basics-company",
+          "of": "bess-tax-basics",
+          "t": {
+            "ja": "蓄電所の会社を作る・変える・売る",
+            "en": "Setting up, changing and selling the company",
+            "zh": "设立、变更、出售储能电站的公司"
+          }
+        },
+        {
           "slug": "tax",
           "main": true,
           "num": "22",
