@@ -1935,54 +1935,81 @@
           "main": true,
           "num": "53",
           "t": {
-            "ja": "運用会社は187社。どこが良いかは分かるか",
-            "en": "187 aggregators: can you tell which is best?",
-            "zh": "187家聚合商，哪家最好"
+            "ja": "運用会社は195社。順位表はあるか",
+            "en": "195 aggregators: is there a ranking?",
+            "zh": "195家聚合商，有排名吗"
           }
         },
         {
           "slug": "aggregators-roster",
           "of": "aggregators",
           "t": {
-            "ja": "届け出に、腕の審査はない",
-            "en": "Filing has no skill test",
-            "zh": "备案不审查能力"
+            "ja": "国への届け出と、取引所の会員は別",
+            "en": "Government filing vs exchange membership",
+            "zh": "国家申报与交易所会员是两回事"
           }
         },
         {
           "slug": "aggregators-volume",
           "of": "aggregators",
           "t": {
-            "ja": "その「何MW」は、動いている分か",
-            "en": "Is that MW figure real?",
-            "zh": "那个“多少MW”是真的吗"
+            "ja": "「何MW」の読み方（1GW＝1,000MW）",
+            "en": "Reading \"X MW\" (1GW = 1,000MW)",
+            "zh": "读懂“多少MW”（1GW＝1,000MW）"
           }
         },
         {
           "slug": "aggregators-pricing",
           "of": "aggregators",
           "t": {
-            "ja": "上限が半分になり、腕の出番は減った",
-            "en": "The cap halved: less room to sell high",
-            "zh": "上限减半，“卖高价”空间变小"
+            "ja": "上限10円と、11月の値段",
+            "en": "The ¥10 cap and November prices",
+            "zh": "10日元上限与11月的价格"
           }
         },
         {
           "slug": "aggregators-overseas",
           "of": "aggregators",
           "t": {
-            "ja": "英国の運用会社の順位",
-            "en": "Britain's aggregator rankings",
-            "zh": "英国聚合商的排名"
+            "ja": "英国とテキサスの成績表",
+            "en": "League tables in Britain and Texas",
+            "zh": "英国与得州的成绩表"
           }
         },
         {
           "slug": "aggregators-switching",
           "of": "aggregators",
           "t": {
-            "ja": "運用会社の乗り換えの手順",
-            "en": "How to switch aggregators",
-            "zh": "更换聚合商的步骤"
+            "ja": "運用会社の乗り換えと、止まる期間",
+            "en": "Switching aggregators, and downtime",
+            "zh": "更换运营公司与停机期间"
+          }
+        },
+        {
+          "slug": "aggregators-models",
+          "of": "aggregators",
+          "t": {
+            "ja": "任せる契約の4つの形",
+            "en": "4 forms of operating contract",
+            "zh": "委托合同的4种形式"
+          }
+        },
+        {
+          "slug": "aggregators-contract",
+          "of": "aggregators",
+          "t": {
+            "ja": "委託契約で決める7つの事",
+            "en": "7 things to settle in the agreement",
+            "zh": "委托合同中要定的7件事"
+          }
+        },
+        {
+          "slug": "aggregators-self",
+          "of": "aggregators",
+          "t": {
+            "ja": "自分で取引会員になる費用と手順",
+            "en": "Becoming a trading member yourself",
+            "zh": "自己成为交易会员的费用与步骤"
           }
         },
         {
@@ -1990,9 +2017,9 @@
           "main": true,
           "num": "17",
           "t": {
-            "ja": "運用会社の手数料（グロスとネット）",
-            "en": "Aggregator fees: gross vs net",
-            "zh": "聚合商费用：毛额与净额"
+            "ja": "手数料のグロスとネット",
+            "en": "Fees: gross vs net",
+            "zh": "手续费：毛额与净额"
           }
         },
         {

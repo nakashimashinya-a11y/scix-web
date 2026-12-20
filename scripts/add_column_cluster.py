@@ -49,7 +49,7 @@ CLUSTERS = {
     "C1": ({"ja": "/guide-balancing-market", "en": "/en/guide-balancing-market", "zh": "/zh-guide-balancing-market"},
            "eprx balancing-market area-data day-ahead balancing-market-primary balancing-market-future balancing-market-penalty price-cap balancing-saturation balancing-saturation-volume balancing-saturation-supply "
            "balancing-saturation-floor bidding-ceiling bidding-ceiling-law bidding-ceiling-calc bidding-ceiling-market bidding-ceiling-monitoring aggregator-fee "
-           "aggregators aggregators-roster aggregators-volume aggregators-pricing aggregators-overseas aggregators-switching "
+           "aggregators aggregators-roster aggregators-volume aggregators-pricing aggregators-overseas aggregators-switching aggregators-models aggregators-contract aggregators-self "
            "balancing-stats balancing-stats-quantity balancing-stats-bids balancing-stats-daily balancing-stats-abroad balancing-stats-connections balancing-stats-areas"),
     "C2": ({"ja": "/guide-capacity-lda", "en": "/en/guide-capacity-lda", "zh": "/zh-guide-capacity-lda"},
            "capacity-market lda auction long-term-contract long-term-contract-japan merchant capacity-market-battery lda-rounds capacity-market-rules"),
