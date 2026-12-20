@@ -85,7 +85,7 @@ more: Read more: [20 years of cash flow at a battery storage plant — How to re
 - The capacity market comes with obligations. Failure to meet the capacity-securing requirements carries an economic penalty; the floor is not "revenue you receive" but "revenue in exchange for obligations".
 
 more: Read more: [How much does a battery storage plant earn?](/en/column-revenue)
-more: Related: [Balancing Market Price Cap Falls to ¥10 — What Disappears](/en/column-price-cap)
+more: Related: [Prices and money after the ¥10 cap](/en/column-price-cap-after)
 
 ## @next
 

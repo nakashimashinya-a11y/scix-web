@@ -1713,9 +1713,36 @@
           "main": true,
           "num": "41",
           "t": {
-            "ja": "値段の上限が5円下がると、いくら減るか",
-            "en": "The cap drops ¥5: what is lost",
-            "zh": "上限下调5日元，减少多少"
+            "ja": "需給調整市場の上限価格は、いくらか",
+            "en": "What is the balancing market's price cap?",
+            "zh": "辅助服务市场的上限价格是多少"
+          }
+        },
+        {
+          "slug": "price-cap-why",
+          "of": "price-cap",
+          "t": {
+            "ja": "なぜ上限を10円に下げたのか",
+            "en": "Why the cap was lowered to ¥10",
+            "zh": "为什么把上限降到10日元"
+          }
+        },
+        {
+          "slug": "price-cap-after",
+          "of": "price-cap",
+          "t": {
+            "ja": "上限10円の後、値段とお金はどう動いたか",
+            "en": "Prices and money after the ¥10 cap",
+            "zh": "上限10日元之后的价格和资金"
+          }
+        },
+        {
+          "slug": "price-cap-next",
+          "of": "price-cap",
+          "t": {
+            "ja": "上限は7.21円まで下がるのか",
+            "en": "Will the cap fall to ¥7.21?",
+            "zh": "上限会降到7.21日元吗"
           }
         },
         {
@@ -1723,8 +1750,8 @@
           "main": true,
           "num": "50",
           "t": {
-            "ja": "もう1つの上限「一定額」を数える",
-            "en": "The second ceiling: the cost adder",
+            "ja": "もう一枚の天井「一定額」",
+            "en": "The second ceiling: the fixed-cost adder",
             "zh": "另一层天花板：一定额"
           }
         },
@@ -1732,36 +1759,63 @@
           "slug": "bidding-ceiling-law",
           "of": "bidding-ceiling",
           "t": {
-            "ja": "決まりの条文を読む",
-            "en": "Reading the guideline text",
-            "zh": "从条文读指南"
+            "ja": "ガイドラインの最新版を条文で読む",
+            "en": "Reading the latest guideline text",
+            "zh": "从条文读最新版指南"
+          }
+        },
+        {
+          "slug": "bidding-ceiling-costs",
+          "of": "bidding-ceiling",
+          "t": {
+            "ja": "一定額に入れる費用、引かれる収入",
+            "en": "Costs in the adder, income subtracted",
+            "zh": "计入一定额的费用与扣除的收入"
           }
         },
         {
           "slug": "bidding-ceiling-calc",
           "of": "bidding-ceiling",
           "t": {
-            "ja": "公表の数で、一定額を置く",
-            "en": "Setting the adder from published figures",
-            "zh": "用公开数值估算一定额"
+            "ja": "一定額を公表値で数える",
+            "en": "Counting the adder from published figures",
+            "zh": "用公开数值计算一定额"
+          }
+        },
+        {
+          "slug": "bidding-ceiling-recovery",
+          "of": "bidding-ceiling",
+          "t": {
+            "ja": "固定費を取り戻したら0.33円",
+            "en": "¥0.33 once fixed costs are recovered",
+            "zh": "收回固定成本后为0.33日元"
           }
         },
         {
           "slug": "bidding-ceiling-market",
           "of": "bidding-ceiling",
           "t": {
-            "ja": "上限10円の後の値段",
-            "en": "Prices after the ¥10 cap",
-            "zh": "上限10日元之后的价格"
+            "ja": "一次オフラインの値段、上限10円の後",
+            "en": "Primary offline prices after the ¥10 cap",
+            "zh": "上限10日元之后的一次离线价格"
           }
         },
         {
           "slug": "bidding-ceiling-monitoring",
           "of": "bidding-ceiling",
           "t": {
-            "ja": "値段の見張りの、5年の歩み",
-            "en": "Five years of price monitoring",
-            "zh": "价格监视的5年历程"
+            "ja": "ΔkWの値段は、だれがどう見てきたか",
+            "en": "Who has watched ΔkW prices, and how",
+            "zh": "ΔkW价格由谁、怎样监视"
+          }
+        },
+        {
+          "slug": "bidding-ceiling-review",
+          "of": "bidding-ceiling",
+          "t": {
+            "ja": "2027年度の監視と、ガイドラインの見直し案",
+            "en": "Fiscal 2027 monitoring and guideline revisions",
+            "zh": "2027年度的监视与指南修订方案"
           }
         },
         {
@@ -1769,18 +1823,27 @@
           "main": true,
           "num": "47",
           "t": {
-            "ja": "蓄電池は、増えすぎたのか",
+            "ja": "蓄電池は、需給調整市場で飽和したのか",
             "en": "Are batteries saturating the market?",
-            "zh": "储能饱和了吗"
+            "zh": "储能在辅助服务市场饱和了吗"
           }
         },
         {
           "slug": "balancing-saturation-volume",
           "of": "balancing-saturation",
           "t": {
-            "ja": "必要量の見直しで、何が減ったか",
-            "en": "What the 1σ change cut",
-            "zh": "1σ化减掉了多少"
+            "ja": "募集量と1σ化（3分の1にはならなかった）",
+            "en": "Volume sought and the move to 1σ",
+            "zh": "招标量与1σ化"
+          }
+        },
+        {
+          "slug": "balancing-saturation-pumped",
+          "of": "balancing-saturation",
+          "t": {
+            "ja": "募集量が増えなかった訳（揚水の随意契約）",
+            "en": "Why volume sought did not grow: pumped hydro",
+            "zh": "招标量没有增加的原因：抽水蓄能"
           }
         },
         {
@@ -1789,16 +1852,25 @@
           "t": {
             "ja": "蓄電池は、いつ・どこに来るか",
             "en": "When and where batteries arrive",
-            "zh": "储能何时来、来到何处"
+            "zh": "储能何时、在哪里到来"
+          }
+        },
+        {
+          "slug": "balancing-saturation-grid",
+          "of": "balancing-saturation",
+          "t": {
+            "ja": "連系線が管区をつなぐ年",
+            "en": "The years interconnection lines link the areas",
+            "zh": "联络线连接各分区的年份"
           }
         },
         {
           "slug": "balancing-saturation-floor",
           "of": "balancing-saturation",
           "t": {
-            "ja": "値段の下は、どこで止まるか",
-            "en": "Where is the price floor?",
-            "zh": "价格的地板在哪里"
+            "ja": "値段は、どこで止まるか（床）",
+            "en": "Where will prices stop? (the floor)",
+            "zh": "价格会停在哪里（地板）"
           }
         }
       ]

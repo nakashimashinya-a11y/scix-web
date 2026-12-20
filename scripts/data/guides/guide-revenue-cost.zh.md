@@ -85,7 +85,7 @@ more: 详见：[储能电站20年的资金流 ― IRR 和 DSCR 的读法](/zh-co
 - 容量市场带有义务：容量确保合同的履约要求若未达成，附经济惩罚。底座不是"白拿的收入"，而是"以义务换取的收入"。
 
 more: 详见：[储能电站的收益有多少](/zh-column-revenue)
-more: 相关：[天花板，下调5日元 ── 辅助服务市场上限价格降至10日元](/zh-column-price-cap)
+more: 相关：[上限10日元之后的价格和资金](/zh-column-price-cap-after)
 
 ## @next
 
