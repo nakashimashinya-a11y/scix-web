@@ -2992,8 +2992,8 @@ def today_block(d, lang, L, hm, moves, m_h):
     out += '<ul class="fl-today">%s</ul>' % "".join(li) if li else ""
     out += '\n<h2 class="fl-h2s">%s</h2>\n<ul class="rp-three">%s</ul>\n<p class="md-note">%s</p>' % (
         esc(m_h), "".join("<li>%s</li>" % esc(m) for m in moves),
-        ('今月1日からの毎日の図は、<a href="#national">全国の流れ</a> と <a href="#jepx">卸電力市場</a> に。「申し込み ÷ 買う量」は、売り手の申し込みの量を、送配電会社が買う量で割った値で、「買う量100に対して、申し込みが◯」と同じ数です（1倍＝100）。100を超えると、売りたい人が買う量より多く集まったという意味です。円/kWh は、電気 1kWh あたりの値段です。4時間の値差は、その日のいちばん高い4時間と安い4時間の平均の差で、蓄電池が安い時にためて高い時に出して稼ぐ余地の目安です。どちらも収益を示すものではありません。' if J else
-         'Daily charts from the 1st are under <a href="#national">National trend</a> and <a href="#jepx">Wholesale electricity market</a>. “Offers ÷ volume sought” is the volume of offers divided by the volume the grid company buys; it is the same number as “offers per 100 of volume sought” (1× = 100). Above 100, more people want to sell than the grid company wants to buy. Yen/kWh is the price of 1 kWh of electricity. '
+        ('今月1日からの毎日の図は、<a href="#national">全国の流れ</a> と <a href="#jepx">卸電力市場</a> に。「申し込み ÷ 買う量」は、売り手の申し込みの量を、送配電会社が買う量で割った値で、「買う量100に対して、申し込みが◯」とも読めます（1倍なら100、2倍なら200）。100を超えると、売りたい人が買う量より多く集まったという意味です。円/kWh は、電気 1kWh あたりの値段です。4時間の値差は、その日のいちばん高い4時間と安い4時間の平均の差で、蓄電池が安い時にためて高い時に出して稼ぐ余地の目安です。どちらも収益を示すものではありません。' if J else
+         'Daily charts from the 1st are under <a href="#national">National trend</a> and <a href="#jepx">Wholesale electricity market</a>. “Offers ÷ volume sought” is the volume of offers divided by the volume the grid company buys; it can also be read as “offers per 100 of volume sought” (1× is 100, 2× is 200). Above 100, more people want to sell than the grid company wants to buy. Yen/kWh is the price of 1 kWh of electricity. '
          'The 4-hour spread is the average of the day\'s 4 most expensive hours minus the average of its 4 cheapest, a rough guide to what a battery could gain by charging when cheap and discharging when dear. Neither is a revenue figure.'))
     return out + "\n" + colcards(lang, ["top"], head=("数字の「なぜ」は、コラムで" if J else "The why behind the numbers is in the columns"))
 
@@ -3968,8 +3968,8 @@ def sec_outlook(d, lang, L, F, data):
         if any(x.get("p") for k, a in areas.items() if k != "all" for x in a.values()):   # 前の日の時点の「あす」の見通し（予実）を重ねている時だけ、色の見出しに足す
             pl = '<span><i style="background:none;border-top:2px dotted %s;height:0"></i>%s</span>' % (PAST_COL, esc("その前の日に出した見通し（点線）" if J else "Outlook published the day before (dotted)"))
         p.append('<div class="fl-alg"><span><i style="background:#1B2A4A"></i>%s</span><span><i style="background:#A9B0BD;height:3px"></i>%s</span>%s<span><i style="background:rgba(196,154,60,.3)"></i>%s</span><span><i style="background:#8A6420;width:6px;border-radius:3px"></i>%s</span><span>%s</span></div>' %
-                 ((esc("その管区の実際（直近4週）" if J else "Actual in the area (last 4 weeks)"), esc("全国（比べる相手）" if J else "Japan as a whole (for comparison)"), pl) + tuple(esc(x) for x in (("これから1週間の見通しと幅", "%sの見通しと幅" % tw_name(lang), anchor_word(lang)) if J else
-                                                                                                     ("Next 7 days: outlook and range", "%s's outlook and range" % tw_name(lang, True), anchor_word(lang))))))
+                 ((esc("その管区の実際（直近4週）" if J else "Actual in the area (last 4 weeks)"), esc("全国（比べる相手）" if J else "Japan as a whole (for comparison)"), pl) + tuple(esc(x) for x in (("この先の見通しと幅（帯1つが1週ぶん）", "%sの見通しと幅" % tw_name(lang), anchor_word(lang)) if J else
+                                                                                                     ("Outlook and range ahead (each band is one week)", "%s's outlook and range" % tw_name(lang, True), anchor_word(lang))))))
         p.append('<div class="fl-sm"></div>')
         p.append('<p class="fl-sub">%s</p>' % esc("図を押すと、その管区が選ばれます。線の上にマウスを置くか押すと、その日の数字が出ます。" if J else "Tap a panel to choose that area. Hover or tap the line to see each day's figure."))
         # 選んだ管区のくわしい札（数字と幅・理由・気をつける予定・出していない商品と訳・売り案件への結び）
@@ -4019,7 +4019,7 @@ def sec_national(d, lang, L, F, data, e_note):
                                  ("Price and offers ÷ volume sought, by type of standby, every day from the 1st" + (", with the outlook ahead" if L else ""))))
     leg = [("#1B2A4A", "値段（平均・日ごと・円（1kW・30分あたり））" if J else "Price (average, daily; yen per 1 kW per 30 min)")]
     if L:
-        leg += [("rgba(196,154,60,.3)", "これから1週間の見通しと幅" if J else "Next 7 days: outlook and range"), ("#8A6420", ("%sの見通しと幅" % tw_name(lang)) if J else "%s's outlook and range" % tw_name(lang, True)), ("", anchor_word(lang))]
+        leg += [("rgba(196,154,60,.3)", "この先の見通しと幅（帯1つが1週ぶん）" if J else "Outlook and range ahead (each band is one week)"), ("#8A6420", ("%sの見通しと幅" % tw_name(lang)) if J else "%s's outlook and range" % tw_name(lang, True)), ("", anchor_word(lang))]
         if any(isinstance(x, dict) and x.get("p") for x in ((data.get("areas") or {}).get("all") or {}).values()):   # 予実（前の日の時点の「あす」の見通しの幅）を重ねている時
             leg.insert(1, (PAST_COL + "59", "その前の日に出した見通しの幅" if J else "Range of the outlook published the day before"))
     leg += [("#9AA3B5", "申し込み ÷ 買う量（下の棒）" if J else "Offers ÷ volume sought (bars below)"), ("#C49A3C", "申し込み ÷ 買う量が100%以上の日" if J else "days when offers ÷ volume sought was 100% or higher")]
