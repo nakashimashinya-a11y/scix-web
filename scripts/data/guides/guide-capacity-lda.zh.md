@@ -3,8 +3,8 @@ slug: guide-capacity-lda
 lang: zh
 title: 容量市场主拍卖、LDA、容量租赁与全市场型 — 日本储能收入指南｜ScienceX
 h1: 容量市场主拍卖、LDA、容量租赁与全市场型 — 日本储能的长期收入如何组合
-description: 日本容量市场主拍卖的价格变迁、长期脱碳电源拍卖（LDA）的20年固定收入与中标率、容量租赁（Tolling）合约与全市场型的含义，以本公司7篇洞见汇成一页指南。
-columns: zh-column-capacity-market, zh-column-capacity-market-battery, zh-column-lda, zh-column-lda-rounds, zh-column-auction, zh-column-merchant, zh-column-long-term-contract
+description: 日本容量市场主拍卖的价格变迁、长期脱碳电源拍卖（LDA）的20年固定收入与中标率、容量租赁（Tolling）合约与全市场型的含义，以本公司8篇洞见汇成一页指南。
+columns: zh-column-capacity-market, zh-column-capacity-market-battery, zh-column-capacity-market-rules, zh-column-lda, zh-column-lda-rounds, zh-column-auction, zh-column-merchant, zh-column-long-term-contract
 published: 2026-11-22
 modified: 2026-12-20
 ---
@@ -93,6 +93,7 @@ more: 详见：[什么是 Tolling 合同](/zh-column-long-term-contract)
 
 ## 需要注意的地方
 
+- 在容量市场中标后，也有要遵守的约定。提前申报停机计划的话，每年180天（8,640个时段）以内不扣钱。超过的部分，以及在截止时间之后才申报的部分（按5倍计算）会扣减收到的金额，扣减的上限是1年金额的110%（[](/zh-column-capacity-market-rules)）。
 - 主拍卖可全额享有其他市场收益，代价是承受每年的价格波动风险；平均从第1次9,534日元/kW到第2次3,109日元/kW（约降至1/3）的骤降已经发生过。（zh-column-auction）
 - LDA并非"投标即过"。第2次是五投其一的竞争，最大的胜负分水岭是事前取得接入系统研究答复与并网工程费分摊（工事費負担金）之低。第3次起须连续6小时以上，3〜4小时型的锂电池储能难以参与LDA。（zh-column-lda）
 - 全市场型的收入，也会随市场规则变化。一次调频、二次调频①与复合商品的上限价，从19.51日元降到15日元（2026年3月14日），再降到10日元（2026年9月1日的实际供需起）。今后是否再改，要看市场情况决定，目前还没有定下的事。计划要把上限变化的情形也算进去。（zh-column-merchant）

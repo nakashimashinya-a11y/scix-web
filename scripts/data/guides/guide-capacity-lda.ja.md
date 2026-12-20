@@ -1,10 +1,10 @@
 ---
 slug: guide-capacity-lda
 lang: ja
-title: 蓄電池の長い収入の組み方｜容量市場・LDA・トーリングのコラム7本の全体ガイド｜サイエンスエックス
+title: 蓄電池の長い収入の組み方｜容量市場・LDA・トーリングのコラム8本の全体ガイド｜サイエンスエックス
 h1: 容量市場・LDA・トーリング・フルマーチャント — 蓄電池の長い収入をどう組むか
-description: 蓄電池の長い収入をどう組むかの全体ガイドです。容量市場メインオークションの約定価格の推移、長期脱炭素電源オークション（LDA）の20年の固定収入と落札率、トーリングとフルマーチャントの意味まで、当社のコラム7本の要点を並べて各コラムへ案内します。
-columns: column-capacity-market, column-capacity-market-battery, column-lda, column-lda-rounds, column-auction, column-merchant, column-long-term-contract
+description: 蓄電池の長い収入をどう組むかの全体ガイドです。容量市場メインオークションの約定価格の推移、長期脱炭素電源オークション（LDA）の20年の固定収入と落札率、トーリングとフルマーチャントの意味まで、当社のコラム8本の要点を並べて各コラムへ案内します。
+columns: column-capacity-market, column-capacity-market-battery, column-capacity-market-rules, column-lda, column-lda-rounds, column-auction, column-merchant, column-long-term-contract
 published: 2026-11-22
 modified: 2026-12-20
 ---
@@ -108,6 +108,7 @@ more: くわしくは: [トーリング契約とは ― 蓄電所を動かす権
 
 ## 気をつけること
 
+- 容量市場で落札した後も、守る約束があります。止める計画を前もって届ければ、年180日分（8,640コマ）までは受け取る額が減りません。超えた分と、締め切りより後に届けた分（5倍に数えます）で減り、減る額の上限は1年分の110%です（[](/column-capacity-market-rules)）。
 - メインオークションは単年度の契約なので、約定価格は毎年動きます。平均で第1回9,534円→第2回3,109円のような急落も実際に起きています。容量市場だけに収益を寄せる設計はリスクが高く、JEPX・需給調整市場と重ねる前提で初めて成り立ちます。（column-capacity-market）
 - LDAは「入札すれば通る」制度ではありません。第2回は5件に1件しか通らない競争で、最大の分かれ目は接続検討回答の事前取得と連系負担金の低さです。また第3回から連続6時間以上が要るので、3〜4時間型のLiB蓄電池はLDAへの参加が難しくなっています。（column-lda）
 - フルマーチャントの収入は、市場の決まりでも動きます。一次調整力・二次調整力①・複合商品の上限は、19.51円→15円（2026年3月14日）→10円（9月1日の実需給分から）と下がりました。この先を変えるかは市場の様子を見て決め、決まった事はまだありません。計画は、上限を変えた場合も数えておきます。（column-merchant）
