@@ -173,12 +173,16 @@ SERIES = [
         ("jcstar-2027-nationality", "globe", "海外", "Overseas", "海外"),
     ]),
     ("COLUMN 53", [
-        ("aggregators", "home", "入口", "Overview", "总览"),
-        ("aggregators-roster", "list", "名簿", "Roster", "名册"),
-        ("aggregators-volume", "battery", "預かり量", "Volumes", "受托量"),
-        ("aggregators-pricing", "tag", "値付け", "Pricing", "报价"),
+        ("aggregators", "home", "全体", "Overview", "总览"),
+        ("aggregators-roster", "list", "資格", "Licence", "资格"),
+        ("aggregators-volume", "battery", "何MW", "MW figures", "多少MW"),
+        ("aggregators-pricing", "tag", "値付け", "Pricing", "定价"),
         ("aggregators-overseas", "globe", "海外", "Overseas", "海外"),
+        ("aggregator-fee", "calc", "手数料", "Fees", "手续费"),
+        ("aggregators-models", "bars", "契約の形", "Contract types", "合同形式"),
+        ("aggregators-contract", "doc", "委託契約", "Agreement", "委托合同"),
         ("aggregators-switching", "switch", "乗り換え", "Switching", "更换"),
+        ("aggregators-self", "gov", "自分で", "Do it yourself", "自己做"),
     ]),
     ("COLUMN 54", [
         ("balancing-stats", "home", "入口", "Overview", "导读"),
@@ -425,6 +429,7 @@ NUM_AS = {
     "COLUMN 04": ["COLUMN 04", "04-2", "COLUMN 09", "COLUMN 11", "COLUMN 06", "COLUMN 51", "COLUMN 51-2", "COLUMN 51-3", "COLUMN 51-4"],
     "COLUMN 46": ["COLUMN 46", "COLUMN 08", "COLUMN 07", "COLUMN 39", "COLUMN 39-2", "COLUMN 39-3", "COLUMN 39-4", "COLUMN 37", "COLUMN 37-2", "COLUMN 37-3", "COLUMN 37-4", "COLUMN 24", "COLUMN 24-2", "COLUMN 24-3"],
     "COLUMN 23": ["COLUMN 23", "23-2", "23-7", "23-3", "23-4", "23-5", "23-6", "COLUMN 18", "COLUMN 18-2", "COLUMN 18-3", "COLUMN 18-4", "COLUMN 36", "COLUMN 36-2", "COLUMN 36-3", "COLUMN 36-4"],
+    "COLUMN 53": ["COLUMN 53", "53-2", "53-3", "53-4", "53-5", "COLUMN 17", "53-7", "53-8", "53-6", "53-9"],
 }
 
 
