@@ -1,7 +1,7 @@
 {
   "_note": "読む順のガイド（scripts/build_reading_guides.py が読む）。ここに書くのは 問い（h1）・題に使う短い名前（title）・並びの見出し・コラムの並び・行き先 だけ。コラムの説明の文は書かない（題・紹介文・日付は生成器が各コラムの頁から引く＝O16-1）。同じ話題に新旧があるときは新しい方を並べ、古い方を prev に置く。",
   "published": "2026-12-06",
-  "modified": "2026-12-13",
+  "modified": "2026-12-20",
   "guides": [
     {
       "slug": "guide-reading-buyers",

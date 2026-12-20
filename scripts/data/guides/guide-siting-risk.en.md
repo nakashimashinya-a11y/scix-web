@@ -6,7 +6,7 @@ h1: Noise, Hazard and Siting Risk for Grid-Scale Battery Storage in Japan
 description: Battery storage in Japan: night-time noise, flood risk (EAL), DC-side O&M gaps, insurance and site checks before buying.
 columns: en/column-four-labels, en/column-noise, en/column-hazard-eal, en/column-om, en/column-bess-insurance, en/column-buyer-check
 published: 2026-11-22
-modified: 2026-12-19
+modified: 2026-12-20
 ---
 
 ## @tldr
@@ -31,7 +31,7 @@ Grid-scale batteries run 24 hours, and "shut down at night" effectively isn't an
 
 There are four measures to weigh at the design stage: low-noise equipment, layout, sound barriers, and operating-hour control (a last resort, because of the revenue impact). Boundary levels can be predicted with an ISO 9613-2 simulation. And the biggest reason noise problems escalate is insufficient explanation — hold briefings, set up a contact point, and monitor after start-up. How far around the site you must explain differs by city: 100 m in Hamamatsu, about 300 m in Fukushima.
 
-more: Read more → [Noise at battery storage plants — where the sound comes from, and how many decibels are allowed at night](/en/column-noise)
+more: Read more → [Noise at battery storage plants — where the sound comes from, and how many decibels are allowed at night](/en/column-noise) / [Paperwork and lead times before construction](/en/column-noise-schedule) / [Measuring noise at a battery storage plant](/en/column-noise-measure)
 
 ## Hazard — measure Expected Annual Loss, not the color on the map
 
