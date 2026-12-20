@@ -576,6 +576,24 @@
           }
         },
         {
+          "slug": "noise-measure",
+          "of": "noise",
+          "t": {
+            "ja": "音はだれが、どこで、どう測るか",
+            "en": "Who measures the noise, where, and how",
+            "zh": "噪声由谁、在哪里、怎么测"
+          }
+        },
+        {
+          "slug": "noise-schedule",
+          "of": "noise",
+          "t": {
+            "ja": "着工の何日前に、何を出すか（市ごと）",
+            "en": "What to file, how many days before construction",
+            "zh": "开工前多少天提交什么（各市）"
+          }
+        },
+        {
           "slug": "hazard-eal",
           "main": true,
           "num": "36",

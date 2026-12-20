@@ -207,6 +207,8 @@ SERIES = [
         ("noise", "home", "全体", "Overview", "总览"),
         ("noise-distance", "pulse", "距離と壁", "Distance", "距离与墙"),
         ("noise-local", "pin", "市と近所", "Neighbours", "市与邻居"),
+        ("noise-measure", "check", "測り方", "Measuring", "测量方法"),
+        ("noise-schedule", "calendar", "日数", "Lead times", "天数"),
     ]),
     ("COLUMN 15", [
         ("balancing-market", "home", "全体", "Overview", "总览"),
