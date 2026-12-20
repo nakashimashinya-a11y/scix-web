@@ -295,22 +295,21 @@ SERIES = [
         ("project-price-seller", "check", "売る前", "Selling", "出售前"),
         ("pricing", "tag", "系統権", "Grid rights", "系统权"),
     ]),
-    ("COLUMN 23", [
-        ("om", "home", "全体", "Overview", "总览"),
-        ("om-engineer", "law", "主任技術者", "Engineer", "主任技术者"),
-        ("om-workload", "clock", "受け持ち", "Coverage", "负责量"),
-        ("om-downtime", "yen", "止まる損", "Downtime", "停运损失"),
-        ("om-replace", "switch", "取り替え", "Replacing", "更换"),
-        ("om-network", "link", "通信", "Comms", "通信"),
-        ("om-fire", "flame", "火事", "Fire", "火灾"),
-        ("bess-insurance", "doc", "保険", "Insurance", "保险"),
-        ("bess-insurance-amount", "calc", "保険金額", "Sum insured", "保险金额"),
-        ("bess-insurance-bi", "timer", "休業", "Lost revenue", "营业中断"),
-        ("bess-insurance-claim", "list", "請求", "Claims", "理赔"),
-        ("hazard-eal", "drop", "水害", "Flood", "水灾"),
-        ("hazard-eal-calc", "bars", "円にする", "In yen", "换算"),
-        ("hazard-eal-quake", "pulse", "地震", "Quakes", "地震"),
-        ("hazard-eal-check", "map", "候補地", "Site check", "候选地"),
+    ("COLUMN 46", [
+        ("trading", "home", "全体", "Overview", "总览"),
+        ("transfer", "switch", "権利譲渡", "Transfer", "转让"),
+        ("options", "list", "3つの道", "Options", "3条路"),
+        ("buyer-structures", "tag", "買い方", "Ways to buy", "买法"),
+        ("buyer-structures-payment", "yen", "払い方", "Payment", "付款"),
+        ("buyer-structures-track", "bars", "実績", "Track record", "业绩"),
+        ("buyer-structures-spc", "brief", "会社ごと", "Buy the SPC", "买公司"),
+        ("buyer-check", "check", "系統の紙", "Grid papers", "电网文件"),
+        ("buyer-check-site", "map", "土地と現地", "Site", "现场"),
+        ("buyer-check-equipment", "battery", "電池と契約", "Equipment", "设备"),
+        ("buyer-check-contract", "doc", "手付と解除", "Deposits", "定金"),
+        ("foreign-investor", "globe", "外国の会社", "Foreign buyers", "外资"),
+        ("foreign-investor-fefta", "law", "外為法", "FEFTA", "外汇法"),
+        ("foreign-investor-tax", "calc", "土地と税", "Land & tax", "土地与税"),
     ]),
 ]
 
@@ -407,7 +406,7 @@ NUM_AS = {
     "COLUMN 28": ["COLUMN 28", "28-2", "28-4", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
     "COLUMN 40": ["COLUMN 40", "40-2", "40-3", "40-4", "COLUMN 49", "COLUMN 49-2", "COLUMN 49-3", "COLUMN 49-4", "COLUMN 08"],
     "COLUMN 04": ["COLUMN 04", "04-2", "COLUMN 09", "COLUMN 11", "COLUMN 06", "COLUMN 51", "COLUMN 51-2", "COLUMN 51-3", "COLUMN 51-4"],
-    "COLUMN 23": ["COLUMN 23", "23-2", "23-7", "23-3", "23-4", "23-5", "23-6", "COLUMN 18", "COLUMN 18-2", "COLUMN 18-3", "COLUMN 18-4", "COLUMN 36", "COLUMN 36-2", "COLUMN 36-3", "COLUMN 36-4"],
+    "COLUMN 46": ["COLUMN 46", "COLUMN 08", "COLUMN 07", "COLUMN 39", "COLUMN 39-2", "COLUMN 39-3", "COLUMN 39-4", "COLUMN 37", "COLUMN 37-2", "COLUMN 37-3", "COLUMN 37-4", "COLUMN 24", "COLUMN 24-2", "COLUMN 24-3"],
 }
 
 

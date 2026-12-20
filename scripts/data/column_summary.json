@@ -59,6 +59,11 @@
   "送配電会社が買う量は、値段ではなく、決まりと出来事で動きます。例えば、送配電会社が市場とは別に契約している発電所（揚水発電所）が止まると、そのぶん、市場で買う量が増えます。必要量の見直し、天気、電気の余裕でも動きます。売り手の申し込みは、その地域の発電所が、待機に回れるか・回るかで動きます。値段は、地域（管区）によって違います。買う量と申し込みが、管区ごとに違うからです。送配電会社が、ほかの管区の安い申し込みを買えるかどうかも、効きます。",
   "値段が大きく動くのは、決まりが変わる日です。その日は、前もって公開されます。日々の上がり下がりは、当てにくい物です。だから見通しは、過去に試して、幅が当たっていた範囲だけを出しています。海外の研究で言われている11の経験則を、日本の公表データで確かめました。そのまま当てはまった物は、ありませんでした。"
  ],
+ "column-bess-insurance.html": [
+  "太陽光の「動産総合＋休損」は、そのままでは使えません。系統用蓄電池（蓄電所）の保険は、財物・機械・BI・PL・サイバー・盗難の6つで組み直します。",
+  "財物保険（火災保険）と機械保険の保険金額は、時価でなく再調達価額の全額で決めます。下回ると、比例てん補で保険金が減ります。",
+  "BI（事業中断保険）の補償日数は、90・180・365日の見積で比べます。原因究明に備えて、BMS・EMSのログを3年分以上残します。"
+ ],
  "column-bidding-ceiling-calc.html": [
   "東京エリアの2MW/8MWhで公表値だけを入れると、一定額は運開1年目1.411円、2年目0.959円です。18年目に減価償却が終わると、A種の0.33円に落ちます。",
   "20年でいちばん大きく下がるのは、容量市場の見なし収入を引き始める2年目です。1.411円から0.959円へ、0.452円下がります。",
@@ -83,16 +88,6 @@
   "需給調整市場ガイドラインは、札を「逸失利益＋一定額＋手数料」の中に収めるのが望ましい、と書いています。義務ではありません。ただ、不合理に高い札で不当にもうける行為は、業務改善命令の対象になり得ます。",
   "公表値だけで置いた「一定額」は、東京の2MW/8MWhで運開1年目1.4円、2年目0.96円、18年目0.33円です。上限の10円とは、桁が違います。",
   "2026年度からは、自分で計算して根拠を残す形になりました。固定費の内訳・札を入れられる量の数え方・容量市場に応札できたかの記録を、手元に置いてください。そうすれば、説明を頼まれても困りません。"
- ],
- "column-buyer-check.html": [
-  "2025年12月末時点で、系統に連系済みの系統用蓄電池は約64万kW、接続検討の受付中は約1億7,200万kWです。いま売りに出る案件の大半は、まだ発電所ではありません。",
-  "売り手の説明は、第三者が発行した書面になって初めて事実とします。確認結果は、Green・Yellow・Redの三色で判定します。",
-  "確認は、9つの領域・43の論点を二段で進めます。手付金の前の机上スクリーニング（Redの有無）と、取得前の現地・実測・与信まで含むフル調査です。"
- ],
- "column-buyer-structures.html": [
-  "蓄電所の買い方は4つで、権利・完成・実績という3段の階段と、直接売買かSPC持分かという器の2択の組み合わせです。値段の交渉より先に、段と器を決めます。",
-  "1段目と2段目の差は、大半が設備と工事の実費です。2段目と3段目の差では設備が1円も増えておらず、リスクと時間の引受価格になります。",
-  "最上段の「実績」は、需給調整市場ではアグリゲーター名義に紐づきます。名義とともに買う設計でなければ、プレミアムの根拠が失われかねません。"
  ],
  "column-cubicle-transformer-cubicle.html": [
   "キュービクルは、電力会社から電気を受け取り、事故の時にすぐ切り離す箱です。切り離せないと、近所まで停電させる「波及事故」になります。",
@@ -129,30 +124,20 @@
   "電力会社の線とつなぐ条件も、安全も、工期も、この半分で決まります。待機中の損失、点検で止める時間、入れ替えの手間もここで決まり、20年の収益が動きます。",
   "7本で、役目・しくみ・置き方・法律・手配・これからを書きます。どの本も、施工会社にそのまま聞ける問いで終わります。"
  ],
- "column-foreign-investor.html": [
-  "「EPCに発注すれば蓄電所が建つ」わけではありません。EPCが埋めるのは、設備の部分だけです。系統枠・土地・外国資本への規制・資本を国外へ動かす経路が、別に要ります。",
-  "最初に効くのは資金の経路です（出資元に資本規制があれば、物件選定より前に設計します）。次の外為法では、電気業が指定業種のため、事前届出の公算が高くなります。2MW級は、コア業種には当たらない公算です。",
-  "系統枠は申込だけが膨らみ、つながった容量はごく僅かです。枠は、押さえた事業者の側にあります。権利売りか完成渡しか・機器の出口・土地と税は、契約と設計で手当てします。"
+ "column-hazard-eal.html": [
+  "ハザードマップは、水防法に基づく避難のための地図です。描かれているのは年超過確率1/1000以下の最悪像で、頻度の情報が消えています。そのため、20年の事業の可否は測れません。",
+  "国が整備済みの多段階浸水想定図を、治水経済調査マニュアルと組み合わせます。すると、立地ハザードを期待損失（EAL）＝金額に翻訳できます。EALは、用地の減額交渉・対策工費・保険料・自家保有残余を、同じ通貨で比べる共通分母になります。",
+  "線を引くのは、色の有無ではなく、EALの水準です。家屋倒壊等氾濫想定区域などのveto級は、定量化しても救えません。撤退です。"
  ],
- "column-options.html": [
-  "接続検討の回答を取っても、事業化をあきらめるケースは珍しくありません。よくある理由は、工事負担金の想定超え・資金調達・LDAの競争倍率・会社の方針転換の4つです。",
-  "選択肢は、自社で事業化・開発権の売却・接続検討の取り下げの3つです。開発権を売れば、短期間で現金化でき、投下コスト以上の対価も回収できます。",
-  "接続検討の回答には有効期限があります。期限を過ぎれば、権利は失効します。放っておいて失効させるのが、最悪の選択です。"
+ "column-om.html": [
+  "法は、直流側も主任技術者の保安監督の対象にしています。ただ、直流側の是正と通信の復旧を誰がやるかは、契約で決めないと空白になります。",
+  "容量確保契約では、突発の計画外停止が計画停止の5倍に数えられます。突発を計画停止に変えるO&Mの応答速度には、明確な経済的根拠があります。",
+  "機器の置き換え・交換（リプレース）は、接続検討・JC-STAR★1・補助金の処分制限・保証の境界の4点を発注の前に確かめます。"
  ],
  "column-price-cap.html": [
   "需給調整市場の一次調整力・二次調整力①・複合商品の上限価格が変わりました。2026年9月1日の実需給分から、15円→10.00円/ΔkW・30分です。",
   "当社の静的推計では、対象3商品（一次調整力〔オフライン枠の分を含む〕・二次調整力①・複合商品）のΔkW代金が減ります。中央で▲7.2%・年約230億円です（幅1.5〜17%）。複合・一次調整力（全体）・二次①の平均価格は、もともと10円を下回っていました。",
   "いちばん深く効くのは、蓄電池が99%を占める一次オフライン（中央推計▲22%、東北は▲32%）です。その8月の全国平均は9.80円と、適用前に10円を割っていました。"
- ],
- "column-trading.html": [
-  "蓄電所の売り物は、用地・接続検討の回答つき権利・連系承諾済み・稼働済みの4段で、段ごとに値段の桁も確かめる書類も変わります。",
-  "買い手は、回答書の日付と工期、工事費負担金、管内と連系の時期、用地の区域、機器と認証の5つで値を付けます。",
-  "売買はティーザーから名義変更まで7つの順番で進み、買い手が急ぐなら買付意向書を早く出すのが唯一の近道です。"
- ],
- "column-transfer.html": [
-  "開発権に法律上の定義はなく、実務では接続検討回答書・土地の利用権・調査や許認可の成果物のパッケージを指し、土地と回答はセットで初めて価値を持ちます。",
-  "土地の売買契約と権利の譲渡契約は分けて結び、権利側は送配電事業者への名義変更申請が要り、審査は概ね3〜6ヶ月です。",
-  "回答の有効期限から逆算して日程を組み、名義変更後も接続条件が維持されることを停止条件にするのが安全です。"
  ],
  "en/column-aggregator-fee.html": [
   "Aggregator fees for grid-scale batteries in Japan are almost never disclosed; RE100 Power is the only company that publishes its fee rate.",
@@ -214,6 +199,11 @@
   "The volume the grid company buys moves with rules and events, not with price. For example, when a plant the grid company holds by contract outside the market (a pumped-storage plant) stops, the grid company buys that much more in the market. Changes to the required volume, the weather and the power supply margin also move it. Providers' offers move with whether the power plants in that region can turn to standby, and whether they do. Prices differ by region (area), because the volume the grid company buys and the offers differ by area. Whether the grid company can buy cheap offers from other areas also matters.",
   "Prices make big moves on the days rules change. Those days are made public in advance. Day-to-day rises and falls are hard to predict. So our outlook shows only the ranges that held when we tested them on the past. We tested 11 rules of thumb from overseas research against Japan's published data. None of them applied as they were."
  ],
+ "en/column-bess-insurance.html": [
+  "Solar's \"movables + business interruption\" package does not carry over: movables comprehensive policies explicitly exclude generation facilities of 500kW or more.",
+  "During operation, owners combine six layers of BESS insurance: property, machinery breakdown, business interruption, liability, cyber and theft.",
+  "Set the insured value at full replacement cost, not market value, and compare business interruption quotes for 90, 180 and 365 days."
+ ],
  "en/column-bidding-ceiling-calc.html": [
   "For 2 MW / 8 MWh in Tokyo, published figures alone give an adder of ¥1.411 in year 1 and ¥0.959 in year 2, falling to the Type A ¥0.33 when depreciation ends in year 18.",
   "The biggest drop in 20 years comes in year 2, when deemed capacity-market revenue starts to be deducted: ¥0.452, from ¥1.411 to ¥0.959.",
@@ -238,16 +228,6 @@
   "The Balancing Market Guideline says it is desirable to keep a bid within “opportunity cost + fixed-cost adder + fee”; that is not an obligation, but unfairly earning profits through unreasonably high bids can be subject to a business improvement order.",
   "Using only published figures for a 2 MW / 8 MWh plant in Tokyo, the adder is ¥1.4 in year 1 of operation, ¥0.96 in year 2 and ¥0.33 in year 18, an order of magnitude below the ¥10 cap.",
   "From FY2026 owners calculate the amount themselves and keep the basis, so with the breakdown of fixed costs, how the volume they can bid is counted, and a record of capacity-market bidding at hand, they will not be stuck when asked to explain."
- ],
- "en/column-buyer-check.html": [
-  "As of the end of December 2025, about 640 MW of grid-scale storage was connected against about 172 GW under connection study, so most deals now for sale are not yet power plants.",
-  "A seller's claim counts as fact only once it is converted into paper issued by a third party, and each finding is graded Green, Yellow or Red.",
-  "The 43 issues across nine domains are checked in two stages: desk screening for any Red before the deposit, then a full investigation of site, measurement and credit before acquisition."
- ],
- "en/column-buyer-structures.html": [
-  "There are four ways to buy a battery storage plant: three rungs (rights, completion, track record) combined with two vehicles (direct sale or SPC equity), and you fix the rung and the vehicle before the price.",
-  "Most of the gap between the first and second rungs is hard cost for equipment and construction; between the second and third no equipment is added, so the gap is the price of risk and time.",
-  "The top-rung track record may lose the basis of its premium unless the purchase is designed to buy the aggregator registration it is tied to."
  ],
  "en/column-cubicle-transformer-cubicle.html": [
   "The cubicle is the box that receives electricity from the grid company (the general transmission and distribution utility) and disconnects at once when a fault occurs. If it cannot disconnect, the result is a “ripple-out outage”: an outage that spreads to neighbors.",
@@ -284,30 +264,20 @@
   "The conditions for connecting to the grid company's lines, safety and the construction schedule are all decided in this half. Standby losses, the time the plant is stopped for inspections and the work of replacing equipment are decided here too, and they move 20 years of earnings.",
   "Across seven parts, we cover roles, how things work, placement, laws, procurement and what comes next. Every part ends with questions you can put to your contractor as they are."
  ],
- "en/column-foreign-investor.html": [
-  "Placing an EPC order does not build a plant: an EPC fills only the equipment piece, and grid capacity, land, regulation of foreign capital and a route to move capital out of the home country are needed separately.",
-  "The first gate is the route the money travels (with capital controls in the source country, design it before choosing a property); next, under FEFTA, a grid-scale storage plant is a designated sector so prior notification is likely, though a 2MW-class asset is likely not a core sector.",
-  "Connection applications surge while the capacity actually energized stays tiny and the slots sit with developers who already hold them; rights sale or completed asset, the equipment's exit bankability, land and tax have to be handled in the contract and the design."
+ "en/column-hazard-eal.html": [
+  "A hazard map is a life-safety (evacuation) map under the Flood Control Act that draws the worst case at an annual exceedance probability of 1/1000 or less, so with the frequency information erased it cannot measure a 20-year business.",
+  "Combining the government's multi-stage inundation maps with the Flood Control Economic Survey Manual translates a location hazard into Expected Annual Loss (EAL) in money, a common denominator that compares land-price reduction, countermeasure cost, premium and self-retained residual in the same currency.",
+  "The line should be drawn not at the presence of color but at the level of the EAL, and veto-class sites such as building-collapse inundation zones cannot be saved even by quantifying them."
  ],
- "en/column-options.html": [
-  "Typical reasons for abandoning development after receiving a connection study response include construction cost contributions exceeding expectations, financing, intense LDA competition and a change in corporate strategy.",
-  "The three options are developing the project yourself, selling the development rights and withdrawing the application; selling allows quick monetization and recovering more than the development costs invested.",
-  "Connection study responses have expiration dates, so letting one lapse through inaction is the worst possible choice."
+ "en/column-om.html": [
+  "Japan's law brings the DC side of a storage facility under the licensed chief engineer's safety supervision, but who actually repairs the DC side and restores communications is a gap unless a contract assigns it.",
+  "Under a capacity provision contract an unplanned outage counts five times a planned one (normal nights and holidays excluded), so O&M response speed that turns a sudden failure into a planned outage has a clear economic basis.",
+  "Before replacing or swapping equipment, check four points in order: the connection study response, device-level JC-STAR ★1, subsidy disposal restrictions and the warranty boundary."
  ],
  "en/column-price-cap.html": [
   "From delivery on September 1, 2026, Japan's balancing-market ΔkW price cap for primary reserve, secondary reserve 1 and the composite product fell from ¥15 to ¥10.00/ΔkW·30min.",
   "Our aggregation of EPRX results puts the loss at a central −7.2% of ΔkW fees on the three capped products (Primary Reserve as a whole, including the offline category; secondary reserve 1; and the composite product), about ¥23 billion a year (range −1.5% to −17%, static estimate). Composite, Primary Reserve (whole) and secondary-1 averages were already below ¥10.",
   "The deepest cut is in primary offline, where batteries hold a 99% share (central −22%; Tohoku −32%). Its August national average, ¥9.80, was already under ¥10 before the cap applied."
- ],
- "en/column-trading.html": [
-  "What is for sale comes in four stages (land, rights with a connection study response, interconnection approval, operating plant), and the price bracket, the documents to check and the work after buying all change by stage.",
-  "Buyers price a project on five things: the response date and construction start, the cost contribution, the service area and connection timing, the land rights and zoning, and equipment certification.",
-  "A deal moves through seven steps from listing to transfer of applicant status, and a buyer in a hurry has one shortcut: submit the letter of intent early."
- ],
- "en/column-transfer.html": [
-  "\"Development rights\" has no legal definition; in practice it bundles the connection study response, the land rights and the permit deliverables, and the land and the response only hold value as a set.",
-  "The land sale and the rights transfer are contracted separately, and the rights side needs an application to the transmission company to transfer applicant status, which typically takes 3-6 months.",
-  "Plan the schedule backward from the response's expiration date, and make it a condition precedent that connection conditions are maintained after the name change."
  ],
  "zh-column-aggregator-fee.html": [
   "日本电网级储能的聚合商费用几乎不公开，公开费率的只有RE100电力1家。",
@@ -369,6 +339,11 @@
   "输配电企业的购买量，不由价格决定，而随规则与事件而变动。例如，输配电企业在市场之外签约的发电厂（抽水蓄能电站）一停运，在市场上的购买量就会相应增加。必要量的调整、天气、电力余裕，也会让它变动。卖方的报价，随该地区的发电厂能否转去待命、是否转去待命而变动。价格因地区（分区）而不同，因为各分区的购买量与报价不同。输配电企业能否买到其他分区的低价报价，也有影响。",
   "价格大幅变动，发生在规则改变的日子。这些日子会事先公开。每天的涨跌，很难猜中。所以展望只给出在过去检验中幅度命中的范围。我们用日本的公开数据，核实了海外研究中提到的11条经验规律。原样成立的，一条也没有。"
  ],
+ "zh-column-bess-insurance.html": [
+  "光伏的\"动产综合＋营业中断\"无法直接套用于储能电站：动产综合保险在各家条款中明文将出力500kW以上的发电站列为对象之外。",
+  "运营期间应按财产、机械、事业中断（BI）、责任、网络、盗窃6层组合投保。",
+  "保险金额宜按重置价值全额而非时价设定；BI则取90天、180天、365天三份报价比较。"
+ ],
  "zh-column-bidding-ceiling-calc.html": [
   "以东京的2MW/8MWh只代入公开数值估算，一定额为投运第1年1.411日元、第2年0.959日元，第18年折旧结束后降到A类的0.33日元。",
   "20年里下降最多的，是开始扣除容量市场视同收入的第2年，从1.411日元降到0.959日元，下降0.452日元。",
@@ -393,16 +368,6 @@
   "《辅助服务市场指南》写道报价最好控制在“机会成本＋一定额＋手续费”以内，这不是义务，但以不合理的高价报价、不正当获利的行为可能成为业务改善命令的对象。",
   "只用公开数字为东京的2MW/8MWh储能电站算出的“一定额”，投运第1年为1.4日元、第2年0.96日元、第18年0.33日元，与10日元的上限差了一个数量级。",
   "2026年度起改为自己计算并保留依据，手边备齐固定成本明细、可投标量的计算方法、能否参加容量市场投标的记录，被要求说明时就不会为难。"
- ],
- "zh-column-buyer-check.html": [
-  "截至2025年12月末，已并网的电网侧储能电池约64万kW，接入系统研究受理中的约1.72亿kW，如今送到买方面前的待售项目大半还不是发电站。",
-  "卖方的说明要被转换为第三方出具的纸面文件才算事实，核查结果按绿·黄·红三档判定。",
-  "核查围绕9大领域·43项要点，分成两段：支付定金之前书面筛查有无红灯，取得之前再做含现场·实测·信用的全面调查。"
- ],
- "zh-column-buyer-structures.html": [
-  "储能电站的买法有四种，是权利、完工、业绩三级阶梯与资产直接买卖或SPC权益两种容器的组合，应先于价格谈判确定台阶与容器。",
-  "第一级与第二级之间的差额大部分是设备与工程的实际成本，第二级与第三级之间设备一分钱都没有增加，价差就成了风险与时间的承接价格。",
-  "最上面一级的“业绩”，若不采用连同聚合商名义一起买下的设计，溢价的依据就可能失去。"
  ],
  "zh-column-cubicle-transformer-cubicle.html": [
   "受电柜是从电网公司接收电力、并在事故时立即切离的箱子。切离不了，就会变成让附近也停电的“波及事故”。",
@@ -439,29 +404,19 @@
   "与电网公司线路连接的条件、安全、工期，都由这一半决定。待机时的损耗、检查时停机的时间、更换的工作量，也由这里决定，并左右20年的收益。",
   "本系列用7篇，依次写作用・构造・安放方式・法律・采购・未来。每一篇都以可以直接拿去问施工单位的问题收尾。"
  ],
- "zh-column-foreign-investor.html": [
-  "「向EPC下单，储能电站就能建成」并不成立：EPC所承接的只是设备这一部分，并网额度、土地、对外国资本的规制，以及把资本调出本国的路径另有所需。",
-  "最先发挥作用的是资金的路径（出资方若设有资本管理，要在选定标的之前先规划）；接下来在外汇法下，电网侧储能电站属于指定行业，很可能成为事前申报的对象，就规模而言很可能不属于核心行业。",
-  "并网额度方面，申请在膨胀而实际接入电网的容量极为有限，额度掌握在先行占住的企业一侧；权利转让还是完工交付、设备的出口可融资性、土地与税，则须以合同与设计加以安排。"
+ "zh-column-hazard-eal.html": [
+  "灾害风险图是依据《水防法》为保护生命（避难疏散）而绘制的地图，描绘的是年超越概率1/1000以下的最坏图景，抹去了频率信息，衡量不了一项长达20年的业务。",
+  "将国家已建立的多级淹没预测图与《治水经济调查手册》结合，选址灾害风险就能翻译为年期望损失（EAL）＝金额；EAL是把用地的减价谈判、对策工费、保费、自留残余放在同一货币下比较的公分母。",
+  "该划线的地方不是有没有颜色，而是EAL的水平；房屋倒塌等泛滥预想区域等veto级，即便量化也救不了，应当撤退。"
  ],
- "zh-column-options.html": [
-  "取得接入系统研究答复后放弃事业化的典型理由包括：并网工程费分摊超出预想、资金筹措无着落、LDA竞争倍率过高、公司方针转变。",
-  "选项有自行事业化、出售开发权、撤回接入系统研究3个；出售开发权可短期内变现，并回收超过已投入成本的对价。",
-  "接入系统研究答复有有效期，过期则权利失效，放置到失效是最坏的选择。"
+ "zh-column-om.html": [
+  "法律已把直流侧纳入电气主任技术者的安全监督对象，但直流侧的修复与通信的恢复由谁来做，若不在合同中约定就是空白。",
+  "在容量保障合同中，计划外停运按计划停运的5倍计数（平常时的夜间、休息日除外），因此把突发转化为计划停运的运维响应速度，有明确的经济依据。",
+  "更换·替换设备前，要依次确认接入系统研究答复、JC-STAR★1、补贴的处分限制，以及保证与运维的边界这4点。"
  ],
  "zh-column-price-cap.html": [
   "自2026年9月1日实际供需起，辅助服务市场一次调频、二次调频①、复合产品的ΔkW上限价格由15日元降至10.00日元/ΔkW·30分钟。",
   "按EPRX成交结果的本公司静态估算，3个受限产品（一次调频〔含离线类别的部分〕、二次调频①、复合产品）的ΔkW费用中位减少−7.2%、每年约230亿日元（区间−1.5～17%）；复合、一次调频（整体）、二次①的平均价本来就在10日元以下。",
   "降幅最大的是储能份额99%的一次离线（中位估算−22%，东北−32%）；其8月全国平均为9.80日元，在上限适用前就已低于10日元。"
- ],
- "zh-column-trading.html": [
-  "在售标的分用地、附接入系统研究答复的权利、已获并网承诺、已投运四个阶段，价格量级、要核对的文件和买下后的工作都随阶段而变。",
-  "买方按答复书日期与工期起算点、并网工程费分摊、辖区与并网时间、用地权利与区域划分、设备与认证这五点来定价。",
-  "从上架到名义变更按七步推进，买方若想快，唯一的捷径是尽早提交购买意向书。"
- ],
- "zh-column-transfer.html": [
-  "开发权没有法律上的定义，实务上是接入系统研究答复书、土地使用权、调查与许可成果物的打包，土地与答复成套才有价值。",
-  "土地买卖与权利让渡分成两份合同签订，权利一侧要向输配电企业申请名义变更，审查大致3〜6个月。",
-  "日程要从答复的有效期倒算，并在合同中以\"名义变更后接入条件维持\"为停止条件。"
  ]
 }
