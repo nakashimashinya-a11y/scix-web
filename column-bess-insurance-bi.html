@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-num{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5)}
+.header-date{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-family:'Noto Sans JP',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+h2{font-family:'Noto Sans JP',sans-serif;font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:32px 0 12px;line-height:1.5}
+p{margin-bottom:20px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.highlight-box strong{color:var(--navy)}
+.warning-box{background:#FFF8F0;border-left:4px solid #E67E22;padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.92em;line-height:2}
+.data-box{background:var(--light-bg);border:1px solid var(--border);padding:24px 28px;margin:28px 0;border-radius:6px;font-size:.92em;line-height:2}
+.source{font-size:.75em;color:var(--text-light);margin-top:12px;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.85em}
+.comparison-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:500;font-size:.82em;letter-spacing:.5px}
+.comparison-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.comparison-table .em{font-weight:700;color:var(--navy)}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px;transition:opacity .3s}
+.back-link:hover{opacity:.7}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:48px 28px;border-radius:8px;text-align:center;margin-top:48px}
+.cta-section h3{color:#fff;font-family:'Noto Sans JP',sans-serif;margin:0 0 12px}
+.cta-section p{color:rgba(255,255,255,.55);font-size:.88em;margin-bottom:24px}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 32px;border-radius:4px;font-weight:600;font-size:.88em;text-decoration:none;transition:all .3s}
+.cta-btn:hover{background:var(--accent-light);box-shadow:0 4px 20px rgba(196,154,60,.35)}
+.seo-note{display:none}
+.bar-chart{margin:28px 0}
+.bar-row{display:flex;align-items:center;margin-bottom:6px;font-size:.85em}
+.bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.bar-track{flex:1;background:#EEEEEE;height:28px;border-radius:3px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;min-width:2px;transition:width .6s ease}
+.bar-fill.high{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.bar-fill.mid{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.bar-fill.low{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.bar-fill.over{background:linear-gradient(90deg,#2980B9,#3498DB)}
+.bar-value{margin-left:8px;font-size:.82em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:80px}
+.heatmap-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:.82em}
+.heatmap-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:center;font-weight:500;font-size:.78em}
+.heatmap-table td{padding:8px 10px;text-align:center;border:1px solid #E6E6E6;font-weight:600}
+.heatmap-table td.h5{background:#FDEBEB;color:#922B21}
+.heatmap-table td.h4{background:#FDEBD0;color:#935116}
+.heatmap-table td.h3{background:#FEF9E7;color:#7D6608}
+.heatmap-table td.h2{background:#EAFAF1;color:#1E8449}
+.heatmap-table td.h1{background:#D4EFDF;color:#196F3D}
+.heatmap-table td.h0{background:#D6EAF8;color:#21618C}
+.heatmap-table .area-cell{text-align:left;font-weight:700;background:#F7F7F7;color:var(--navy)}
+.tab-bar{display:flex;border-bottom:2px solid var(--border);margin:24px 0 0;gap:0;flex-wrap:wrap}
+.tab-item{padding:10px 20px;font-size:.88em;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.tab-item:hover{color:var(--navy)}
+.tab-item.active{color:var(--navy);border-bottom-color:var(--accent)}
+@media(max-width:480px){.tab-item{padding:8px 12px;font-size:.78em}}
+.ts-legend{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 16px;font-size:.78em;color:var(--text-light)}
+.ts-leg-item{display:flex;align-items:center;gap:5px}
+.ts-leg-box{width:14px;height:14px;border-radius:2px;flex-shrink:0}
+.chart-container{position:relative;margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.chart-header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 4px}
+.chart-area-name{font-weight:700;color:var(--navy);font-size:1em}
+.chart-stats{font-size:.82em;color:var(--text-light)}
+.chart-stats strong{color:var(--navy)}
+.chart-stats .surplus{color:#2980B9}
+.chart-no-data{padding:12px 20px 16px;font-size:.82em;color:var(--text-light);text-align:center}
+.chart-canvas-wrap{position:relative;padding:0 16px 4px}
+.chart-canvas{width:100%;height:80px;display:block}
+.chart-tooltip{position:absolute;background:rgba(31,42,72,0.95);color:#fff;padding:8px 12px;border-radius:4px;font-size:.75em;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-axis{display:flex;justify-content:space-between;font-size:.68em;color:var(--text-light);padding:0 16px 10px}
+@media(max-width:768px){
+  .article-body{padding:32px 16px 60px}
+  h2{font-size:1.2em}
+  .comparison-table{font-size:.78em}
+  .comparison-table th,.comparison-table td{padding:6px 8px}
+  .bar-label{width:44px;font-size:.78em}
+  .heatmap-table{font-size:.72em}
+  .heatmap-table th,.heatmap-table td{padding:5px 4px}
+  .chart-canvas{height:64px}
+  .chart-header{padding:10px 12px 3px}
+  .chart-canvas-wrap{padding:0 12px 3px}
+  .chart-axis{padding:0 12px 8px;font-size:.6em}
+}
+.s-bar-row{display:flex;align-items:center;margin-bottom:5px;font-size:.85em}
+.s-bar-label{width:52px;text-align:right;padding-right:10px;font-weight:500;color:var(--navy);flex-shrink:0}
+.s-bar-wrap{flex:1;position:relative;height:28px;background:#EEEEEE;border-radius:3px;overflow:hidden}
+.s-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:.78em;font-weight:600;color:#fff;transition:width .4s ease}
+.s-bar-fill.sh{background:linear-gradient(90deg,#C0392B,#E74C3C)}
+.s-bar-fill.sm{background:linear-gradient(90deg,#E67E22,#F39C12)}
+.s-bar-fill.sl{background:linear-gradient(90deg,#27AE60,#2ECC71)}
+.s-bar-meta{margin-left:8px;font-size:.8em;color:var(--text-light);white-space:nowrap;flex-shrink:0;width:120px}
+.s-bar-meta strong{color:var(--navy)}
+.tieline-flow{margin:28px 0;font-size:.85em}
+.tl-row{display:flex;align-items:center;margin-bottom:4px;gap:4px}
+.tl-label{width:100px;text-align:right;font-weight:500;color:var(--navy);flex-shrink:0;font-size:.82em}
+.tl-bar-wrap{flex:1;display:flex;gap:2px}
+.tl-bar{height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.7em;font-weight:600;color:#fff;min-width:20px}
+.tl-fwd{background:var(--accent)}
+.tl-rev{background:var(--navy-light)}
+.tl-val{width:44px;font-size:.78em;color:var(--text-light);text-align:right;flex-shrink:0}
+.author-box{background:var(--light-bg,#F7F7F7);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin-top:32px;font-size:.88em;line-height:1.9}
+.author-box .ab-label{font-size:.8em;font-weight:700;color:var(--accent,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
+.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
+
+
+:root{--c50-cyan:#4599c6}
+figure.c50{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50 .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);
+  border:1px solid var(--border);border-radius:3px}
+figure.c50 .c50scroll>svg{display:block;min-width:var(--fmin,0)}
+figure.c50 figcaption{font-size:.78em;color:var(--text-light);margin-top:10px;line-height:1.7}
+figure.c50 .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em}
+/* 本文（712px）に収まらない図は、字を縮めずに本文の外へ広げる。
+   画面がそれより狭いときだけ中で横スクロールになる。 */
+figure.c50.wide{width:min(calc(100vw - 32px), var(--fw));margin-left:50%;transform:translateX(-50%)}
+figure.c50.wide .c50hint{display:none}
+@media(max-width:1100px){figure.c50.wide .c50hint{display:block}}
+figure.c50fig{margin:30px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:18px}
+figure.c50fig .c50top{font-size:.78em;color:var(--text-light);margin:0 0 12px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.table-wrap .comparison-table{margin:0;min-width:520px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;
+  padding-left:1.15em;margin:0 0 8px}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+ul.source-list a:hover{border-bottom-color:var(--accent)}
+.c50series{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;padding:12px 14px;
+  background:var(--light-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.c50series .lb{font-size:.74em;color:var(--text-light);letter-spacing:.06em;width:100%;margin-bottom:2px}
+.c50series a,.c50series span.cur{font-size:.83em;text-decoration:none;padding:3px 10px;border-radius:3px;line-height:1.7}
+.c50series a{color:var(--navy);background:var(--white);border:1px solid var(--border)}
+.c50series a:hover{border-color:var(--accent)}
+.c50series span.cur{color:var(--white);background:var(--navy);font-weight:600}
+@media(max-width:768px){figure.c50,figure.c50fig{padding:12px}}
+
+
+.c50cards{display:grid;gap:14px;margin:0}
+.c50cards.n3{grid-template-columns:repeat(3,1fr)}
+.c50cards.n4{grid-template-columns:repeat(2,1fr)}
+.c50card{border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;
+  background:var(--white);padding:16px 18px 14px;display:flex;flex-direction:column}
+.c50card.k-volume{border-top-color:var(--navy)}
+.c50card.k-supply{border-top-color:#4599c6}
+.c50card.k-floor{border-top-color:var(--accent)}
+.c50card .k{font-size:.78em;letter-spacing:.06em;color:var(--text-light);margin-bottom:6px}
+.c50card .v{font-family:'Noto Sans JP',sans-serif;font-weight:600;color:var(--navy);
+  font-size:1.02em;line-height:1.5;margin-bottom:10px}
+.c50card ul{list-style:none;margin:0 0 10px;padding:0;font-size:.84em;line-height:1.8;color:var(--text)}
+.c50card ul li{padding-left:11px;position:relative}
+.c50card ul li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.c50card .go{margin-top:auto;font-size:.82em;font-weight:600;color:var(--navy);
+  text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start;padding-bottom:2px}
+.c50card .go:hover{color:var(--accent)}
+@media(max-width:700px){.c50cards.n3,.c50cards.n4{grid-template-columns:1fr}}
+
+/* COLUMN 50 */
+figure.c50fig svg{display:block;width:100%;height:auto;font-family:'Noto Sans JP',sans-serif}
+figure.c50fig .c50scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--white);border:1px solid var(--border);border-radius:3px}
+figure.c50fig .c50scroll>svg{min-width:var(--fmin,0)}
+figure.c50fig .c50hint{font-size:.72em;color:var(--text-light);margin:0 0 7px;letter-spacing:.04em;display:none}
+@media(max-width:600px){figure.c50fig .c50hint{display:block}}
+.mk{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.04em;padding:0 6px;border-radius:3px;line-height:1.75;margin:0 2px;vertical-align:.12em;white-space:nowrap}
+.mk.ok{background:var(--navy);color:#fff}
+.mk.say{background:#F3EBD8;color:#7A5A12}
+.mk.open{background:#fff;color:#666666;border:1px dashed #999999}
+.comparison-table td.blank{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F5F5 6px,#F5F5F5 12px);color:var(--text-light);font-size:.92em}
+.comparison-table td.num,.comparison-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.open-list{list-style:none;padding:0;margin:20px 0}
+.open-list li{border:1px solid var(--border);border-left:3px solid #999999;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:10px;font-size:.9em;line-height:1.85;background:var(--white)}
+.open-list li b{color:var(--navy)}
+.open-list li .to{display:block;font-size:.88em;color:var(--text-light);margin-top:2px}
+.formula{font-family:'Noto Sans JP',sans-serif;font-size:1.02em;color:var(--navy);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:20px 0;line-height:1.9;text-align:center}
+blockquote.gl{margin:20px 0;padding:12px 18px;border-left:3px solid var(--navy);background:var(--light-bg);font-size:.9em;line-height:1.95;color:var(--text)}
+blockquote.gl cite{display:block;font-style:normal;font-size:.82em;color:var(--text-light);margin-top:4px}
+
+/* COLUMN 57: small header, answer and first figure in the first view */
+body .article-header.c57head{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:6px 24px 0!important;text-align:left!important;max-width:760px!important;margin:0 auto!important;position:static!important}
+body .article-header.c57head::after,body .article-header.c57head::before{display:none!important;content:none!important}
+body .article-header.c57head .header-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .article-header.c57head .header-meta{justify-content:flex-start!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.6!important}
+body .article-header.c57head .header-meta>*{color:var(--text-light,#64748B)!important;background:none!important;border:0!important;padding:0!important;font-size:12px!important;letter-spacing:0!important;font-weight:600!important}
+body .article-header.c57head .header-meta .header-num{color:var(--m-orange,#C2560A)!important}
+body .article-header.c57head h1{color:var(--m-ink,#0B1530)!important;font-size:clamp(19px,2.2vw,23px)!important;line-height:1.45!important;margin:0!important;font-weight:700!important;text-align:left!important}
+body .article-header.c57head h1 br{display:none}
+body .article-header.c57head h1 .c57sub{display:inline-block}
+body nav[data-scix-breadcrumb]{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.c57top{max-width:760px;margin:0 auto;padding:12px 24px 0}
+.c57top+.article-body{padding-top:24px}
+.c57top h2.c57ans{font-size:clamp(17px,1.9vw,21px);line-height:1.5;color:var(--m-ink,#0B1530);font-weight:800;margin:0 0 10px;padding:0;border:0;background:none}
+.c57top h2.c57ans::before,.c57top h2.c57ans::after{display:none!important;content:none!important}
+.c57top .c57anslb{display:inline-block;margin:0 10px 0 0;padding:1px 9px;border-radius:6px;background:var(--m-orange,#C2560A);color:#fff;font-size:.72em;font-weight:800;vertical-align:.14em;letter-spacing:.02em}
+.c57top figure.c57fig{margin:0}
+.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
+.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+p.c57lead{font-size:1.04em;line-height:1.95}
+.c57chk{list-style:none;margin:0 0 20px;padding:14px 18px;background:var(--light-bg);border:1px solid var(--border);border-left:5px solid var(--m-navy,#1F2A48);border-radius:0 10px 10px 0}
+.c57chk li{position:relative;margin:0;padding:8px 0 8px 30px;border-top:1px solid var(--border);line-height:1.8}
+.c57chk li:first-child{border-top:0}
+.c57chk li::before{content:"";position:absolute;left:2px;top:14px;width:16px;height:16px;border-radius:4px;border:2px solid var(--m-navy,#1F2A48);box-sizing:border-box}
+p.c57next{background:var(--m-green-soft,#E3F6EC);border-left:4px solid var(--m-green,#0F7A52);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.97em;margin:24px 0;font-weight:600}
+.article-body a.c57x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
+.article-body a.c57x:hover{color:var(--m-orange,#C2560A)}
+a.back-link.c57back{display:inline-flex;margin:18px 0 0}
+ul.c57notes{font-size:.86em;line-height:1.85;color:var(--text-light);padding-left:1.15em;margin:0 0 20px}
+ul.c57notes li{margin:0 0 6px}
+ul.source-list{font-size:.82em;line-height:1.95;color:var(--text-light);word-break:break-word;padding-left:1.15em;margin:0 0 8px}
+ul.source-list li{word-break:break-word;overflow-wrap:anywhere}
+ul.source-list a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--border)}
+h2[id],h3[id],figure.c57fig{scroll-margin-top:112px}
+figure.c57fig{margin:28px 0;background:var(--light-bg);border:1px solid var(--border);border-radius:12px;padding:14px;box-sizing:border-box;max-width:100%}
+figure.c57fig .c57cap{font-size:.86em;color:var(--m-ink,#0B1530);font-weight:700;line-height:1.6;margin:0 0 10px}
+figure.c57fig .c57cap .c57fn{color:var(--m-orange,#C2560A);font-weight:800}
+figure.c57fig p.c57figline{font-size:.8em;color:var(--text-light);line-height:1.7;margin:10px 0 0}
+figure.c57fig svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+figure.c57fig .c57n{display:none}
+figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;min-height:220px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
+@media(min-width:801px){figure.c57fig.c57big{width:min(1040px,calc(100vw - 64px));max-width:none;margin-left:50%;transform:translateX(-50%)}}
+@media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
+@media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
+</style>
+<title>止まった間の売上を補う保険 ― 1日の額と、何日分を掛けるか｜サイエンスエックス</title>
+<meta name="description" content="蓄電所が火事や故障で止まると、その間の売上が入りません。これを補うのが、休業の保険（利益の保険）です。決める事は2つです。1日いくらを補うかと、何日分を補うかです。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/column-bess-insurance-bi">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-bess-insurance-bi">
+<link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/column-bess-insurance-bi">
+<link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-bess-insurance-bi">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-bess-insurance-bi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="止まった間の売上を補う保険 ― 1日の額と、何日分を掛けるか｜サイエンスエックス">
+<meta property="og:description" content="蓄電所が火事や故障で止まると、その間の売上が入りません。これを補うのが、休業の保険（利益の保険）です。決める事は2つです。1日いくらを補うかと、何日分を補うかです。">
+<meta property="og:url" content="https://www.scix.co.jp/column-bess-insurance-bi">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="止まった間の売上を補う保険 ― 1日の額と、何日分を掛けるか｜サイエンスエックス">
+<meta name="twitter:description" content="蓄電所が火事や故障で止まると、その間の売上が入りません。これを補うのが、休業の保険（利益の保険）です。決める事は2つです。1日いくらを補うかと、何日分を補うかです。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="article:published_time" content="2026-12-20">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "止まった間の売上を補う保険 ― 1日の額と、何日分を掛けるか｜サイエンスエックス",
+  "description": "蓄電所が火事や故障で止まると、その間の売上が入りません。これを補うのが、休業の保険（利益の保険）です。決める事は2つです。1日いくらを補うかと、何日分を補うかです。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
+    "name": "中島 晋也",
+    "url": "https://www.scix.co.jp/company"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.scix.co.jp/img/ogp-m.png",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "ja",
+  "mainEntityOfPage": "https://www.scix.co.jp/column-bess-insurance-bi",
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "COLUMN 23",
+    "url": "https://www.scix.co.jp/column-om"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://www.scix.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ナレッジ",
+      "item": "https://www.scix.co.jp/knowledge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "系統用蓄電池の立地リスクの全体ガイド",
+      "item": "https://www.scix.co.jp/guide-siting-risk"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "止まった間の売上を補う保険 ― 1日の額と、何日分を掛けるか",
+      "item": "https://www.scix.co.jp/column-bess-insurance-bi"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<!-- scix-series-tabs:begin -->
+<nav class="sxtabs" aria-label="COLUMN 23 の頁"><button type="button" class="sxgo" data-d="l" aria-label="前へ" tabindex="-1">‹</button><ul><li><a class="sxa" target="_top" href="/column-om" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxt">全体</span></a></li><li><a class="sxa" target="_top" href="/column-om-engineer" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxt">主任技術者</span></a></li><li><a class="sxa" target="_top" href="/column-om-workload" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sxt">受け持ち</span></a></li><li><a class="sxa" target="_top" href="/column-om-downtime" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxt">止まる損</span></a></li><li><a class="sxa" target="_top" href="/column-om-replace" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxt">取り替え</span></a></li><li><a class="sxa" target="_top" href="/column-om-network" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="sxt">通信</span></a></li><li><a class="sxa" target="_top" href="/column-om-fire" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"/></svg></span><span class="sxt">火事</span></a></li><li><a class="sxa" target="_top" href="/column-bess-insurance" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxt">保険</span></a></li><li><a class="sxa" target="_top" href="/column-bess-insurance-amount" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxt">保険金額</span></a></li><li><a class="sxa" target="_top" href="/column-bess-insurance-bi" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg></span><span class="sxt">休業</span></a></li><li><a class="sxa" target="_top" href="/column-bess-insurance-claim" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span class="sxt">請求</span></a></li><li><a class="sxa" target="_top" href="/column-hazard-eal" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><span class="sxt">水害</span></a></li><li><a class="sxa" target="_top" href="/column-hazard-eal-calc" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxt">円にする</span></a></li><li><a class="sxa" target="_top" href="/column-hazard-eal-quake" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="sxt">地震</span></a></li><li><a class="sxa" target="_top" href="/column-hazard-eal-check" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxt">候補地</span></a></li></ul><button type="button" class="sxgo" data-d="r" aria-label="次へ" tabindex="-1">›</button></nav><script>(function(){var n=document.currentScript.previousElementSibling,u=n&&n.querySelector('ul');if(!u)return;var a=u.querySelector('[aria-current]'),li=a?a.parentNode:null,me=0;function ed(){var o=u.scrollWidth>u.clientWidth+1;n.classList.toggle('sxov',o);n.classList.toggle('sxl',o&&u.scrollLeft>2);n.classList.toggle('sxr',o&&u.scrollLeft+u.clientWidth<u.scrollWidth-2);}function f(){if(!me&&li&&u.scrollWidth>u.clientWidth+1){u.scrollLeft=Math.max(0,li.offsetLeft-(u.clientWidth-li.offsetWidth)/2);}ed();}['touchstart','wheel','pointerdown'].forEach(function(e){u.addEventListener(e,function(){me=1;},{passive:true});});u.addEventListener('scroll',ed,{passive:true});n.querySelectorAll('button.sxgo').forEach(function(b){b.addEventListener('click',function(){me=1;u.scrollBy({left:(b.dataset.d==='l'?-1:1)*u.clientWidth*0.7,behavior:'smooth'});});});f();window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);if(window.ResizeObserver){var ro=new ResizeObserver(f);ro.observe(u);setTimeout(function(){ro.disconnect();},4000);}var w0=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;me=0;f();}});})();</script>
+<!-- scix-series-tabs:end -->
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/" style="color:#555555;text-decoration:none">ホーム</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge" style="color:#555555;text-decoration:none">ナレッジ</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/knowledge#cat-operate" style="color:#555555;text-decoration:none">運用と保守</a><span style="color:#C49A3C;margin:0 7px">›</span><a data-scix-cluster href="/guide-siting-risk" style="color:#555555;text-decoration:none">系統用蓄電池の立地リスクの全体ガイド</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">止まった間の売上を補う保険 ― 1日の額と、何日分を掛けるか</span></nav>
+<div class="article-header c57head">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-num">COLUMN 18-3</span>
+      <span class="header-tag">蓄電所を動かし続ける</span>
+      <time class="header-date" datetime="2026-12-20">2026.12.20</time>
+    </div>
+    <h1>止まった間の売上を補う保険 <br><span class="c57sub">― 1日の額と、何日分を掛けるか</span></h1>
+  </div>
+</div>
+<div class="c57top">
+<!-- c57-top:begin -->
+<h2 class="c57ans" id="answer"><span class="c57anslb">答え</span>1日の売上×直るまでの日数で決めます。2MWなら1日約35万円が目安です</h2>
+<figure class="c57fig c57big c57-fig cop-f18_3-1" id="fig-1"><figcaption class="c57cap"><span class="c57fn">図1</span>　2MWの蓄電所の、管区ごとの1日の売上（2026年9〜11月）</figcaption><style>figure.cop-f18_3-1 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cop-f18_3-1 svg.c57-svg{display:block;width:100%;height:auto}figure.cop-f18_3-1 .c57n{display:none}@media(max-width:900px){figure.cop-f18_3-1 .c57w{display:none}figure.cop-f18_3-1 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cop-f18_3-1 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 508" role="img" aria-label="横棒のグラフ。2MW・8MWhの蓄電所の2026年9〜11月の1日あたりの売上（3か月の和÷91日）。北海道35.4万円・東北60.7万円・東京41.8万円・中部26.8万円・北陸27.7万円・関西29.5万円・中国27.0万円・四国18.6万円・九州45.3万円。点線は9管区の平均34.8万円。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cop-f18_3-1w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cop-f18_3-1w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cop-f18_3-1w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cop-f18_3-1w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cop-f18_3-1w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cop-f18_3-1w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cop-f18_3-1w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cop-f18_3-1w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cop-f18_3-1w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cop-f18_3-1w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cop-f18_3-1w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cop-f18_3-1w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cop-f18_3-1w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cop-f18_3-1w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cop-f18_3-1w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cop-f18_3-1w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cop-f18_3-1w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cop-f18_3-1w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cop-f18_3-1w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="20" y="32.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">2MW・8MWhの蓄電所</text><text x="20" y="54.8" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">1日あたりの売上（万円・9〜11月の和÷91日）</text><line x1="150" y1="84" x2="150" y2="478" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="150" y="496" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">0</text><line x1="247.1" y1="84" x2="247.1" y2="478" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="247.1" y="496" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">10</text><line x1="344.3" y1="84" x2="344.3" y2="478" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="344.3" y="496" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">20</text><line x1="441.4" y1="84" x2="441.4" y2="478" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="441.4" y="496" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">30</text><line x1="538.6" y1="84" x2="538.6" y2="478" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="538.6" y="496" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">40</text><line x1="635.7" y1="84" x2="635.7" y2="478" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="635.7" y="496" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">50</text><line x1="732.9" y1="84" x2="732.9" y2="478" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="732.9" y="496" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">60</text><line x1="830" y1="84" x2="830" y2="478" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="830" y="496" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">70</text><text x="140" y="112.4" font-size="16" fill="#0B1530" text-anchor="end" font-weight="700">北海道</text><rect x="150" y="92" width="343.9" height="30" rx="3" fill="#E08A1E"/><text x="140" y="156.4" font-size="16" fill="#0B1530" text-anchor="end" font-weight="700">東北</text><rect x="150" y="136" width="589.3" height="30" rx="3" fill="#E08A1E"/><text x="140" y="200.4" font-size="16" fill="#0B1530" text-anchor="end" font-weight="700">東京</text><rect x="150" y="180" width="405.8" height="30" rx="3" fill="#E08A1E"/><text x="140" y="244.4" font-size="16" fill="#0B1530" text-anchor="end" font-weight="700">中部</text><rect x="150" y="224" width="260.6" height="30" rx="3" fill="#E08A1E"/><text x="140" y="288.4" font-size="16" fill="#0B1530" text-anchor="end" font-weight="700">北陸</text><rect x="150" y="268" width="269.2" height="30" rx="3" fill="#E08A1E"/><text x="140" y="332.4" font-size="16" fill="#0B1530" text-anchor="end" font-weight="700">関西</text><rect x="150" y="312" width="286.3" height="30" rx="3" fill="#E08A1E"/><text x="140" y="376.4" font-size="16" fill="#0B1530" text-anchor="end" font-weight="700">中国</text><rect x="150" y="356" width="262.5" height="30" rx="3" fill="#E08A1E"/><text x="140" y="420.4" font-size="16" fill="#0B1530" text-anchor="end" font-weight="700">四国</text><rect x="150" y="400" width="180.7" height="30" rx="3" fill="#E08A1E"/><text x="140" y="464.4" font-size="16" fill="#0B1530" text-anchor="end" font-weight="700">九州</text><rect x="150" y="444" width="440.2" height="30" rx="3" fill="#E08A1E"/><line x1="487.6" y1="78" x2="487.6" y2="480" stroke="#1F2A48" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/><text x="501.9" y="113" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">35.4万円</text><text x="747.3" y="157" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">60.7万円</text><text x="563.8" y="201" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">41.8万円</text><text x="495.6" y="245" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">26.8万円</text><text x="495.6" y="289" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">27.7万円</text><text x="495.6" y="333" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">29.5万円</text><text x="420.5" y="377" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">27万円</text><text x="338.7" y="421" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">18.6万円</text><text x="598.2" y="465" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">45.3万円</text><text x="487.6" y="72" font-size="14" fill="#1F2A48" text-anchor="middle" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">9管区の平均 34.8万円</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 412" role="img" aria-label="横棒のグラフ。2MW・8MWhの蓄電所の2026年9〜11月の1日あたりの売上（3か月の和÷91日）。北海道35.4万円・東北60.7万円・東京41.8万円・中部26.8万円・北陸27.7万円・関西29.5万円・中国27.0万円・四国18.6万円・九州45.3万円。点線は9管区の平均34.8万円。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cop-f18_3-1n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cop-f18_3-1n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cop-f18_3-1n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cop-f18_3-1n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cop-f18_3-1n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cop-f18_3-1n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cop-f18_3-1n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cop-f18_3-1n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cop-f18_3-1n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cop-f18_3-1n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cop-f18_3-1n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cop-f18_3-1n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cop-f18_3-1n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cop-f18_3-1n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cop-f18_3-1n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cop-f18_3-1n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cop-f18_3-1n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cop-f18_3-1n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cop-f18_3-1n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="10" y="21.3" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800">2MW・8MWhの蓄電所</text><text x="10" y="42.5" font-size="13" fill="#4A5568" text-anchor="start" font-weight="600">1日あたりの売上（万円・9〜11月の和÷91日）</text><line x1="74" y1="73.1" x2="74" y2="381.1" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="74" y="399.1" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">0</text><line x1="100.9" y1="73.1" x2="100.9" y2="381.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="100.9" y="399.1" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">10</text><line x1="127.7" y1="73.1" x2="127.7" y2="381.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="127.7" y="399.1" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">20</text><line x1="154.6" y1="73.1" x2="154.6" y2="381.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="154.6" y="399.1" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">30</text><line x1="181.4" y1="73.1" x2="181.4" y2="381.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="181.4" y="399.1" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">40</text><line x1="208.3" y1="73.1" x2="208.3" y2="381.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="208.3" y="399.1" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">50</text><line x1="235.1" y1="73.1" x2="235.1" y2="381.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="235.1" y="399.1" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">60</text><line x1="262" y1="73.1" x2="262" y2="381.1" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="262" y="399.1" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">70</text><text x="64" y="97.4" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">北海道</text><rect x="74" y="81.1" width="95.1" height="24" rx="3" fill="#E08A1E"/><text x="64" y="131.4" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">東北</text><rect x="74" y="115.1" width="162.9" height="24" rx="3" fill="#E08A1E"/><text x="64" y="165.4" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">東京</text><rect x="74" y="149.1" width="112.2" height="24" rx="3" fill="#E08A1E"/><text x="64" y="199.4" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">中部</text><rect x="74" y="183.1" width="72" height="24" rx="3" fill="#E08A1E"/><text x="64" y="233.4" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">北陸</text><rect x="74" y="217.1" width="74.4" height="24" rx="3" fill="#E08A1E"/><text x="64" y="267.4" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">関西</text><rect x="74" y="251.1" width="79.2" height="24" rx="3" fill="#E08A1E"/><text x="64" y="301.4" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">中国</text><rect x="74" y="285.1" width="72.6" height="24" rx="3" fill="#E08A1E"/><text x="64" y="335.4" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">四国</text><rect x="74" y="319.1" width="50" height="24" rx="3" fill="#E08A1E"/><text x="64" y="369.4" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="700">九州</text><rect x="74" y="353.1" width="121.7" height="24" rx="3" fill="#E08A1E"/><line x1="167.3" y1="67.1" x2="167.3" y2="383.1" stroke="#1F2A48" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/><text x="177.1" y="97.9" font-size="13" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">35.4万円</text><text x="244.9" y="131.9" font-size="13" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">60.7万円</text><text x="194.2" y="165.9" font-size="13" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">41.8万円</text><text x="175.3" y="199.9" font-size="13" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">26.8万円</text><text x="175.3" y="233.9" font-size="13" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">27.7万円</text><text x="175.3" y="267.9" font-size="13" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">29.5万円</text><text x="175.3" y="301.9" font-size="13" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">27万円</text><text x="175.3" y="335.9" font-size="13" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">18.6万円</text><text x="203.7" y="369.9" font-size="13" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">45.3万円</text><text x="167.3" y="63.1" font-size="13" fill="#1F2A48" text-anchor="middle" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">9管区の平均 34.8万円</text></svg></div><p class="c57figline">いちばん少ない四国で約19万円、いちばん多い東北で約61万円です。</p></figure>
+<!-- c57-top:end -->
+</div>
+<div class="article-body">
+<!-- c57-body:begin -->
+<p class="c57lead">蓄電所が火事や故障で止まると、その間の売上が入りません。これを補うのが、休業の保険（利益の保険）です。決める事は2つです。1日いくらを補うかと、何日分を補うかです。</p>
+<h2 id="s1">1. 1日の額は、管区で3倍違います</h2>
+<p>2MW・8MWhの蓄電所の売上を、当社が公表の値で計算しています（「<a class="c57x" target="_top" href="/column-bess-earnings">2MWの蓄電所は、いくら稼げるか</a>」）。2026年9〜11月の3か月を1日あたりにすると、9管区の平均は約34.8万円でした。売上は季節で動くので、3か月をならしました。11月だけで数えた <a class="c57x" target="_top" href="/column-om-downtime">23-3</a> の約37.5万円とは、この分だけ違います。</p>
+<p>管区で大きく違います。いちばん少ない四国は約18.6万円、いちばん多い東北は約60.7万円です。九州は約45.3万円、東京は約41.8万円でした。</p>
+<p>同じ管区でも、月で大きく動きます。北海道は、9月が月435万円、11月が月1,641万円でした。止まった月で、失う額が変わります。</p>
+<h2 id="s2">2. 去年の冬の額で決めると、高すぎます</h2>
+<p>1年前の冬は、売上がずっと高い月でした。2025年12月の東北は、月5,874万円でした。</p>
+<p>その後、一部の商品で、待機の値段の上限が2回下がりました。1kWを30分待つ値段の上限です。2026年3月14日に19.51円から15円へ、9月1日に10円へ下がりました。上限が下がる前の月で1日の額を決めると、今の売上より大きくなります。保険料も高くなります。</p>
+<p>管区ごとに、1年前の12月と今の11月を並べました。9管区の平均は、2025年12月が1日約160万円、2026年11月が約37.5万円です。東京は、約173万円から約20万円になりました。北海道だけは、約70万円から約55万円で、下がり方が小さい管区です。</p>
+<figure class="c57fig c57big c57-fig cop-f18_3-2" id="fig-2"><figcaption class="c57cap"><span class="c57fn">図2</span>　1年前の12月と、今の11月の1日の売上（管区ごと）</figcaption><style>figure.cop-f18_3-2 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cop-f18_3-2 svg.c57-svg{display:block;width:100%;height:auto}figure.cop-f18_3-2 .c57n{display:none}@media(max-width:900px){figure.cop-f18_3-2 .c57w{display:none}figure.cop-f18_3-2 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cop-f18_3-2 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 577" role="img" aria-label="横棒のグラフ（管区ごとに2本）。2MW・8MWhの蓄電所の1日あたりの売上。2025年12月（÷31）と2026年11月（÷30）。北海道69.6と54.7万円・東北189.5と43.2万円・東京173.4と19.6万円・中部188.2と31.6万円・北陸157.7と37.6万円・関西146.5と44.8万円・中国175.2と30.9万円・四国155.8と25.4万円・九州180.1と50.2万円。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cop-f18_3-2w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cop-f18_3-2w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cop-f18_3-2w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cop-f18_3-2w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cop-f18_3-2w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cop-f18_3-2w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cop-f18_3-2w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cop-f18_3-2w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cop-f18_3-2w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cop-f18_3-2w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cop-f18_3-2w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cop-f18_3-2w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cop-f18_3-2w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cop-f18_3-2w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cop-f18_3-2w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cop-f18_3-2w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cop-f18_3-2w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cop-f18_3-2w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cop-f18_3-2w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="20" y="32.2" font-size="15" fill="#0B1530" text-anchor="start" font-weight="800">2MW・8MWhの蓄電所</text><text x="20" y="54.8" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">1日あたりの売上（万円）</text><rect x="20" y="72" width="16" height="14" rx="3" fill="#A8620E"/><text x="43" y="84" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">2025年12月</text><rect x="154.9" y="72" width="16" height="14" rx="3" fill="#E08A1E"/><text x="177.9" y="84" font-size="14" fill="#0B1530" text-anchor="start" font-weight="700">2026年11月</text><line x1="120" y1="106" x2="120" y2="547" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="120" y="565" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">0</text><line x1="307.5" y1="106" x2="307.5" y2="547" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="307.5" y="565" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">50</text><line x1="495" y1="106" x2="495" y2="547" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="495" y="565" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">100</text><line x1="682.5" y1="106" x2="682.5" y2="547" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="682.5" y="565" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">150</text><line x1="870" y1="106" x2="870" y2="547" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="870" y="565" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">200</text><text x="110" y="137.9" font-size="15" fill="#0B1530" text-anchor="end" font-weight="700">北海道</text><rect x="120" y="114" width="260.9" height="17" rx="3" fill="#A8620E"/><text x="387.9" y="127.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">69.6万円</text><rect x="120" y="134" width="205.1" height="17" rx="3" fill="#E08A1E"/><text x="332.1" y="147.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">54.7万円</text><text x="110" y="186.9" font-size="15" fill="#0B1530" text-anchor="end" font-weight="700">東北</text><rect x="120" y="163" width="710.6" height="17" rx="3" fill="#A8620E"/><text x="837.6" y="176.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">189.5万円</text><rect x="120" y="183" width="161.9" height="17" rx="3" fill="#E08A1E"/><text x="288.9" y="196.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">43.2万円</text><text x="110" y="235.9" font-size="15" fill="#0B1530" text-anchor="end" font-weight="700">東京</text><rect x="120" y="212" width="650.2" height="17" rx="3" fill="#A8620E"/><text x="777.2" y="225.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">173.4万円</text><rect x="120" y="232" width="73.5" height="17" rx="3" fill="#E08A1E"/><text x="200.5" y="245.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">19.6万円</text><text x="110" y="284.9" font-size="15" fill="#0B1530" text-anchor="end" font-weight="700">中部</text><rect x="120" y="261" width="705.6" height="17" rx="3" fill="#A8620E"/><text x="832.6" y="274.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">188.2万円</text><rect x="120" y="281" width="118.4" height="17" rx="3" fill="#E08A1E"/><text x="245.4" y="294.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">31.6万円</text><text x="110" y="333.9" font-size="15" fill="#0B1530" text-anchor="end" font-weight="700">北陸</text><rect x="120" y="310" width="591.3" height="17" rx="3" fill="#A8620E"/><text x="718.3" y="323.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">157.7万円</text><rect x="120" y="330" width="140.9" height="17" rx="3" fill="#E08A1E"/><text x="267.9" y="343.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">37.6万円</text><text x="110" y="382.9" font-size="15" fill="#0B1530" text-anchor="end" font-weight="700">関西</text><rect x="120" y="359" width="549.3" height="17" rx="3" fill="#A8620E"/><text x="676.3" y="372.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">146.5万円</text><rect x="120" y="379" width="168" height="17" rx="3" fill="#E08A1E"/><text x="295" y="392.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">44.8万円</text><text x="110" y="431.9" font-size="15" fill="#0B1530" text-anchor="end" font-weight="700">中国</text><rect x="120" y="408" width="656.9" height="17" rx="3" fill="#A8620E"/><text x="783.9" y="421.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">175.2万円</text><rect x="120" y="428" width="115.8" height="17" rx="3" fill="#E08A1E"/><text x="242.8" y="441.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">30.9万円</text><text x="110" y="480.9" font-size="15" fill="#0B1530" text-anchor="end" font-weight="700">四国</text><rect x="120" y="457" width="584.2" height="17" rx="3" fill="#A8620E"/><text x="711.2" y="470.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">155.8万円</text><rect x="120" y="477" width="95.4" height="17" rx="3" fill="#E08A1E"/><text x="222.4" y="490.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">25.4万円</text><text x="110" y="529.9" font-size="15" fill="#0B1530" text-anchor="end" font-weight="700">九州</text><rect x="120" y="506" width="675.4" height="17" rx="3" fill="#A8620E"/><text x="802.4" y="519.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">180.1万円</text><rect x="120" y="526" width="188.4" height="17" rx="3" fill="#E08A1E"/><text x="315.4" y="539.5" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">50.2万円</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 519" role="img" aria-label="横棒のグラフ（管区ごとに2本）。2MW・8MWhの蓄電所の1日あたりの売上。2025年12月（÷31）と2026年11月（÷30）。北海道69.6と54.7万円・東北189.5と43.2万円・東京173.4と19.6万円・中部188.2と31.6万円・北陸157.7と37.6万円・関西146.5と44.8万円・中国175.2と30.9万円・四国155.8と25.4万円・九州180.1と50.2万円。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cop-f18_3-2n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cop-f18_3-2n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cop-f18_3-2n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cop-f18_3-2n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cop-f18_3-2n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cop-f18_3-2n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cop-f18_3-2n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cop-f18_3-2n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cop-f18_3-2n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cop-f18_3-2n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cop-f18_3-2n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cop-f18_3-2n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cop-f18_3-2n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cop-f18_3-2n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cop-f18_3-2n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cop-f18_3-2n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cop-f18_3-2n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cop-f18_3-2n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cop-f18_3-2n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><text x="10" y="21.8" font-size="14.5" fill="#0B1530" text-anchor="start" font-weight="800">2MW・8MWhの蓄電所</text><text x="10" y="43.7" font-size="13.5" fill="#4A5568" text-anchor="start" font-weight="600">1日あたりの売上（万円）</text><rect x="10" y="67.9" width="16" height="14" rx="3" fill="#A8620E"/><text x="33" y="79.9" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">2025年12月</text><rect x="141.7" y="67.9" width="16" height="14" rx="3" fill="#E08A1E"/><text x="164.7" y="79.9" font-size="13.5" fill="#0B1530" text-anchor="start" font-weight="700">2026年11月</text><line x1="60" y1="99.9" x2="60" y2="488.9" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="60" y="506.9" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">0</text><line x1="117.5" y1="99.9" x2="117.5" y2="488.9" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="117.5" y="506.9" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">50</text><line x1="175" y1="99.9" x2="175" y2="488.9" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="175" y="506.9" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">100</text><line x1="232.5" y1="99.9" x2="232.5" y2="488.9" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="232.5" y="506.9" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">150</text><line x1="290" y1="99.9" x2="290" y2="488.9" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="290" y="506.9" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">200</text><text x="50" y="129.4" font-size="14" fill="#0B1530" text-anchor="end" font-weight="700">北海道</text><rect x="60" y="107.9" width="80" height="15" rx="3" fill="#A8620E"/><text x="147" y="120.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">69.6万円</text><rect x="60" y="125.9" width="62.9" height="15" rx="3" fill="#E08A1E"/><text x="129.9" y="138.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">54.7万円</text><text x="50" y="172.4" font-size="14" fill="#0B1530" text-anchor="end" font-weight="700">東北</text><rect x="60" y="150.9" width="217.9" height="15" rx="3" fill="#A8620E"/><text x="284.9" y="163.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">189.5万円</text><rect x="60" y="168.9" width="49.6" height="15" rx="3" fill="#E08A1E"/><text x="116.6" y="181.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">43.2万円</text><text x="50" y="215.4" font-size="14" fill="#0B1530" text-anchor="end" font-weight="700">東京</text><rect x="60" y="193.9" width="199.4" height="15" rx="3" fill="#A8620E"/><text x="266.4" y="206.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">173.4万円</text><rect x="60" y="211.9" width="22.5" height="15" rx="3" fill="#E08A1E"/><text x="89.5" y="224.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">19.6万円</text><text x="50" y="258.4" font-size="14" fill="#0B1530" text-anchor="end" font-weight="700">中部</text><rect x="60" y="236.9" width="216.4" height="15" rx="3" fill="#A8620E"/><text x="283.4" y="249.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">188.2万円</text><rect x="60" y="254.9" width="36.3" height="15" rx="3" fill="#E08A1E"/><text x="103.3" y="267.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">31.6万円</text><text x="50" y="301.4" font-size="14" fill="#0B1530" text-anchor="end" font-weight="700">北陸</text><rect x="60" y="279.9" width="181.3" height="15" rx="3" fill="#A8620E"/><text x="248.3" y="292.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">157.7万円</text><rect x="60" y="297.9" width="43.2" height="15" rx="3" fill="#E08A1E"/><text x="110.2" y="310.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">37.6万円</text><text x="50" y="344.4" font-size="14" fill="#0B1530" text-anchor="end" font-weight="700">関西</text><rect x="60" y="322.9" width="168.5" height="15" rx="3" fill="#A8620E"/><text x="235.5" y="335.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">146.5万円</text><rect x="60" y="340.9" width="51.5" height="15" rx="3" fill="#E08A1E"/><text x="118.5" y="353.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">44.8万円</text><text x="50" y="387.4" font-size="14" fill="#0B1530" text-anchor="end" font-weight="700">中国</text><rect x="60" y="365.9" width="201.4" height="15" rx="3" fill="#A8620E"/><text x="268.4" y="378.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">175.2万円</text><rect x="60" y="383.9" width="35.5" height="15" rx="3" fill="#E08A1E"/><text x="102.5" y="396.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">30.9万円</text><text x="50" y="430.4" font-size="14" fill="#0B1530" text-anchor="end" font-weight="700">四国</text><rect x="60" y="408.9" width="179.1" height="15" rx="3" fill="#A8620E"/><text x="246.1" y="421.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">155.8万円</text><rect x="60" y="426.9" width="29.2" height="15" rx="3" fill="#E08A1E"/><text x="96.2" y="439.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">25.4万円</text><text x="50" y="473.4" font-size="14" fill="#0B1530" text-anchor="end" font-weight="700">九州</text><rect x="60" y="451.9" width="207.1" height="15" rx="3" fill="#A8620E"/><text x="274.1" y="464.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">180.1万円</text><rect x="60" y="469.9" width="57.8" height="15" rx="3" fill="#E08A1E"/><text x="124.8" y="482.4" font-size="14" fill="#0B1530" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">50.2万円</text></svg></div><p class="c57figline">どの管区も、12月の方が高い月でした。東京は約173万円から約20万円、北海道は約70万円から約55万円です。</p></figure>
+<p>いつの月で1日の額を決めるかを、保険の会社と決めます。直近の月の記録を、月ごと・市場ごとに残しておきます。冬の月に事故が起きると、補う額より失う額の方が大きくなることもあります。何か月の平均を使うか、季節で額を変えられるかを、見積もりの時に訊きます。</p>
+<p>決め方で、1日の額は大きく変わります。9管区の平均で、3つを並べます。</p>
+<ul><li>直近の3か月（2026年9〜11月）: 1日約34.8万円</li><li>11月だけ: 1日約37.5万円</li><li>直近の12か月（2025年12月〜2026年11月）: 1日約86.8万円</li></ul>
+<p>12か月で決めると、冬の高い月が入るので、額が大きくなります。180日分で、3か月の額なら約6,300万円、12か月の額なら約1億5,600万円です。高く掛ければ保険料も上がります。上限が下がった後の今の売上に近いのは、直近の月の額です。</p>
+<p>1日の額の中には、容量市場の分も入っています。月113万〜147万円で、1日約4万〜5万円です（<a class="c57x" target="_top" href="/column-om-downtime">23-3</a>）。止まっても、容量市場の受け取りがすぐ全部消えるとは限りません。休業の保険の額に、この分を入れるかも決めます（<a class="c57x" target="_top" href="/column-capacity-market-rules">28-4</a>）。</p>
+<figure class="c57fig c57big c57-fig cop-f18_3-3" id="fig-3"><figcaption class="c57cap"><span class="c57fn">図3</span>　何日分を掛けるかで、補う額はこう変わる</figcaption><style>figure.cop-f18_3-3 .c57-line{display:block;font-weight:500;margin-top:2px}figure.cop-f18_3-3 svg.c57-svg{display:block;width:100%;height:auto}figure.cop-f18_3-3 .c57n{display:none}@media(max-width:900px){figure.cop-f18_3-3 .c57w{display:none}figure.cop-f18_3-3 .c57n{display:block;max-width:560px;margin:0 auto}}@media(max-width:600px){figure.cop-f18_3-3 .c57n{max-width:none}}</style>
+
+<div class="c57w"><svg viewBox="0 0 1000 422" role="img" aria-label="線のグラフ。横は補う日数（0〜3年）、縦は補う額。1日約34.8万円の直線の上に、90日で約3,100万円、180日で約6,300万円、365日で約1億2,700万円の点。2年半から3年のところに、変圧器の米国の納期の灰の帯。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cop-f18_3-3w-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cop-f18_3-3w-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cop-f18_3-3w-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cop-f18_3-3w-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cop-f18_3-3w-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cop-f18_3-3w-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cop-f18_3-3w-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cop-f18_3-3w-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cop-f18_3-3w-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cop-f18_3-3w-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cop-f18_3-3w-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cop-f18_3-3w-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cop-f18_3-3w-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cop-f18_3-3w-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cop-f18_3-3w-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cop-f18_3-3w-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cop-f18_3-3w-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cop-f18_3-3w-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cop-f18_3-3w-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="815.1" y="50" width="141" height="320" rx="0" fill="#E4E7EC"/><text x="952.1" y="41.3" font-size="13.5" fill="#0B1530" text-anchor="end" font-weight="800">変圧器の納期（米国）2年半〜3年</text><line x1="110" y1="370" x2="960" y2="370" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="102" y="375" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="600">0</text><line x1="110" y1="292.5" x2="960" y2="292.5" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="102" y="297.5" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="600">1億</text><line x1="110" y1="215" x2="960" y2="215" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="102" y="220" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="600">2億</text><line x1="110" y1="137.5" x2="960" y2="137.5" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="102" y="142.5" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="600">3億</text><line x1="110" y1="60" x2="960" y2="60" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="102" y="65" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="600">4億</text><text x="110" y="390" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">0</text><text x="392" y="390" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">1年</text><text x="674.1" y="390" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">2年</text><text x="956.1" y="390" font-size="13.5" fill="#4A5568" text-anchor="middle" font-weight="600">3年</text><text x="960" y="410" font-size="13.5" fill="#4A5568" text-anchor="end" font-weight="600">補う日数</text><line x1="110" y1="370" x2="960" y2="73.3" stroke="#E08A1E" stroke-width="3.4" stroke-linecap="round"/><line x1="179.5" y1="345.7" x2="179.5" y2="370" stroke="#F1C48A" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="179.5" cy="345.7" r="6.5" fill="#E08A1E" stroke="#FFFFFF" stroke-width="2"/><text x="128" y="90" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">90日　約3,100万円</text><line x1="171.9" y1="96" x2="179.5" y2="337.7" stroke="#E5A65A" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"/><line x1="249.1" y1="321.5" x2="249.1" y2="370" stroke="#F1C48A" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="249.1" cy="321.5" r="6.5" fill="#E08A1E" stroke="#FFFFFF" stroke-width="2"/><text x="128" y="124" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">180日　約6,300万円</text><line x1="175.2" y1="130" x2="249.1" y2="313.5" stroke="#E5A65A" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"/><line x1="392" y1="271.6" x2="392" y2="370" stroke="#F1C48A" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="392" cy="271.6" r="6.5" fill="#E08A1E" stroke="#FFFFFF" stroke-width="2"/><text x="128" y="158" font-size="15" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">365日　約1億2,700万円</text><line x1="183" y1="164" x2="392" y2="263.6" stroke="#E5A65A" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"/><text x="577.5" y="236.8" font-size="14.5" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">1日 34.8万円</text></svg></div>
+<div class="c57n"><svg viewBox="0 0 360 412" role="img" aria-label="線のグラフ。横は補う日数（0〜3年）、縦は補う額。1日約34.8万円の直線の上に、90日で約3,100万円、180日で約6,300万円、365日で約1億2,700万円の点。2年半から3年のところに、変圧器の米国の納期の灰の帯。" class="c57-svg" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP','Hiragino Sans',sans-serif"><defs><linearGradient id="cop-f18_3-3n-mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF0F4"/><stop offset="1" stop-color="#D3D9E2"/></linearGradient><linearGradient id="cop-f18_3-3n-ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6CDD8"/><stop offset="1" stop-color="#B0B8C5"/></linearGradient><linearGradient id="cop-f18_3-3n-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E97A4"/><stop offset="1" stop-color="#6E7785"/></linearGradient><linearGradient id="cop-f18_3-3n-tks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B7481"/><stop offset="1" stop-color="#5A6270"/></linearGradient><linearGradient id="cop-f18_3-3n-cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EBF0"/></linearGradient><linearGradient id="cop-f18_3-3n-cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2E6EC"/><stop offset="1" stop-color="#CDD3DC"/></linearGradient><linearGradient id="cop-f18_3-3n-pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#E4E8ED"/></linearGradient><linearGradient id="cop-f18_3-3n-pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA5AF"/><stop offset=".45" stop-color="#DADEE3"/><stop offset="1" stop-color="#99A1AB"/></linearGradient><linearGradient id="cop-f18_3-3n-bush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6A3F27"/><stop offset=".45" stop-color="#B0774F"/><stop offset="1" stop-color="#74462C"/></linearGradient><linearGradient id="cop-f18_3-3n-gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1E1"/><stop offset="1" stop-color="#D6E8CE"/></linearGradient><linearGradient id="cop-f18_3-3n-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#E2D5C1"/></linearGradient><linearGradient id="cop-f18_3-3n-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient><linearGradient id="cop-f18_3-3n-bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9D3C5"/><stop offset="1" stop-color="#C9C2B2"/></linearGradient><linearGradient id="cop-f18_3-3n-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#A9C8EA"/></linearGradient><linearGradient id="cop-f18_3-3n-gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F4EF"/><stop offset="1" stop-color="#E3DFD5"/></linearGradient><linearGradient id="cop-f18_3-3n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><linearGradient id="cop-f18_3-3n-trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D7FB8"/><stop offset="1" stop-color="#40608F"/></linearGradient><linearGradient id="cop-f18_3-3n-ppr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F5F9"/></linearGradient><pattern id="cop-f18_3-3n-mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 L0,6 M0,0 L6,0" stroke="#9AA4B3" stroke-width="0.7" fill="none"/></pattern></defs><rect x="297.8" y="80" width="50.8" height="280" rx="0" fill="#E4E7EC"/><text x="344.6" y="54.5" font-size="13" fill="#0B1530" text-anchor="end" font-weight="800"><tspan x="344.6" dy="0">変圧器の納期（米国）</tspan><tspan x="344.6" dy="16.9">2年半〜3年</tspan></text><line x1="44" y1="360" x2="350" y2="360" stroke="#9AA3B2" stroke-width="1.4" stroke-linecap="round"/><text x="36" y="365" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">0</text><line x1="44" y1="292.5" x2="350" y2="292.5" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="36" y="297.5" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">1億</text><line x1="44" y1="225" x2="350" y2="225" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="36" y="230" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">2億</text><line x1="44" y1="157.5" x2="350" y2="157.5" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="36" y="162.5" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">3億</text><line x1="44" y1="90" x2="350" y2="90" stroke="#E8ECF3" stroke-width="1" stroke-linecap="round"/><text x="36" y="95" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">4億</text><text x="44" y="380" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">0</text><text x="145.5" y="380" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">1年</text><text x="247.1" y="380" font-size="13" fill="#4A5568" text-anchor="middle" font-weight="600">2年</text><text x="354" y="380" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">3年</text><text x="350" y="400" font-size="13" fill="#4A5568" text-anchor="end" font-weight="600">補う日数</text><line x1="44" y1="360" x2="350" y2="101.6" stroke="#E08A1E" stroke-width="3.4" stroke-linecap="round"/><line x1="69" y1="338.9" x2="69" y2="360" stroke="#F1C48A" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="69" cy="338.9" r="6.5" fill="#E08A1E" stroke="#FFFFFF" stroke-width="2"/><text x="62" y="104" font-size="13.5" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">90日　約3,100万円</text><line x1="101.5" y1="110" x2="69" y2="330.9" stroke="#E5A65A" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"/><line x1="94.1" y1="317.7" x2="94.1" y2="360" stroke="#F1C48A" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="94.1" cy="317.7" r="6.5" fill="#E08A1E" stroke="#FFFFFF" stroke-width="2"/><text x="62" y="134" font-size="13.5" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">180日　約6,300万円</text><line x1="104.5" y1="140" x2="94.1" y2="309.7" stroke="#E5A65A" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"/><line x1="145.5" y1="274.3" x2="145.5" y2="360" stroke="#F1C48A" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="145.5" cy="274.3" r="6.5" fill="#E08A1E" stroke="#FFFFFF" stroke-width="2"/><text x="62" y="164" font-size="13.5" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">365日　約1億2,700万円</text><line x1="111.5" y1="170" x2="145.5" y2="266.3" stroke="#E5A65A" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"/><text x="212.3" y="249.9" font-size="13" fill="#A8620E" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">1日 34.8万円</text></svg></div><p class="c57figline">1日約34.8万円で、90日・180日・365日の3本。変圧器の納期（米国で2年半〜3年）の線も引きました。</p></figure>
+<h2 id="s3">3. 何日分かは、直すのにかかる日数で決めます</h2>
+<p>補う日数は、オーナーが決めます。目安は、壊れた物を直すのにかかる日数です。</p>
+<p>9管区の平均の1日約34.8万円で数えます。90日なら約3,100万円、180日なら約6,300万円、365日なら約1億2,700万円です。</p>
+<p>管区で並べると、差が大きく出ます。180日分で、四国は約3,350万円、東北は約1億900万円です。自分の管区の1日の額で掛け直します。</p>
+<p>いちばん長くかかるのは、変圧器です。米国では、新品の納期が2年半〜3年と言われます（<a class="c57x" target="_top" href="/column-cubicle-transformer-supply">55-6</a>）。365日分を掛けても、変圧器が燃えたら足りないことがあります。予備の変圧器を持つか、早く手に入る先を決めておくかと、並べて考えます。</p>
+<p>PCSや電池の箱は、メーカーと型で納期が違います。保守会社とメーカーに、壊れた時に何日で届くかを書面で訊きます。その日数に、据え付けと電力会社の試験の日数を足します。</p>
+<h2 id="s4">4. 補わない日数と、市場の罰も確かめます</h2>
+<p>休業の保険に、事故から何日かは払わない決まりがあるかを、約款で確かめます。あれば、その日数の損はオーナーが持ちます。日数の長さと保険料を、見積もりで並べてもらいます。</p>
+<p>容量市場で落札した蓄電所は、止まると受け取る額が減ることがあります（<a class="c57x" target="_top" href="/column-capacity-market-rules">28-4</a>）。需給調整市場でも、約束した待機に応えないと罰の料金がかかります（<a class="c57x" target="_top" href="/column-balancing-market-penalty">15-4</a>）。この減る額と罰が、休業の保険で補われるかを約款で確かめます。</p>
+<h2 id="check">自分の会社で確かめること</h2>
+<ul class="c57chk"><li>代理店に、1日の額を「いつの何か月」で決めるかと、払わない日数の選び方を訊きます。</li><li>保守会社とメーカーに、PCS・電池の箱・変圧器が壊れた時、何日で届くかを書面で訊きます。</li><li>運用会社に、月ごと・市場ごとの売上の記録を、事故の時にすぐ出せるかを訊きます。</li></ul>
+<p class="c57next">事故の後、保険金はいつ出るのでしょうか。<a class="c57x" target="_top" href="/column-bess-insurance-claim">18-4</a> で見ます。</p>
+
+<!-- scix-series-foot:begin -->
+<nav class="sxfoot" id="rensai" aria-label="COLUMN 23 の頁"><p class="sxf-lb"><b>COLUMN 23</b>この連載は15本です。いま読んだのは10本目です。</p><a class="sxf-next" target="_top" href="/column-bess-insurance-claim" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-k">次に読む　COLUMN 18-4 請求</span><span class="sxf-t">蓄電所の事故の後、保険金を受け取るまで</span></span><span class="sxf-ar" aria-hidden="true">→</span></a><ul><li><a class="sxf-a" target="_top" href="/column-om" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 23 全体</span><span class="sxf-h">蓄電所の保守と機器の置き換え</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-om-engineer" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v17M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><span class="sxf-tx"><span class="sxf-n">23-2 主任技術者</span><span class="sxf-h">蓄電所の電気主任技術者</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-om-workload" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sxf-tx"><span class="sxf-n">23-7 受け持ち</span><span class="sxf-h">外に任せる主任技術者</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-om-downtime" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">23-3 止まる損</span><span class="sxf-h">蓄電所が止まると、いくら失うか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-om-replace" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg></span><span class="sxf-tx"><span class="sxf-n">23-4 取り替え</span><span class="sxf-h">蓄電所の電池やPCSを替える前に確かめる4つ</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-om-network" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="sxf-tx"><span class="sxf-n">23-5 通信</span><span class="sxf-h">蓄電所の通信が切れた時、だれが直すか</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-om-fire" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"/></svg></span><span class="sxf-tx"><span class="sxf-n">23-6 火事</span><span class="sxf-h">蓄電所の火事</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-insurance" style="--c:#DB2777;--cd:#BE185D;--cl:#FAE3ED"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 18 保険</span><span class="sxf-h">蓄電所の保険</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-insurance-amount" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 18-2 保険金額</span><span class="sxf-h">蓄電所の保険金額</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-insurance-bi" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5" aria-current="page"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 18-3 休業<span class="sxf-here">いまの頁</span></span><span class="sxf-h">止まった間の売上を補う保険</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-bess-insurance-claim" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 18-4 請求</span><span class="sxf-h">蓄電所の事故の後、保険金を受け取るまで</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-hazard-eal" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 36 水害</span><span class="sxf-h">蓄電所用地の災害リスクは期待損失（EAL）で測る</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-hazard-eal-calc" style="--c:#DC2626;--cd:#B91C1C;--cl:#FAE3E3"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M10.5 20V5M16 20v-7M3 20h18"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 36-2 円にする</span><span class="sxf-h">川沿いの2MWの蓄電所を円にすると</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-hazard-eal-quake" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 36-3 地震</span><span class="sxf-h">地震・津波は火災保険の外</span></span></a></li><li><a class="sxf-a" target="_top" href="/column-hazard-eal-check" style="--c:#EA580C;--cd:#C2410C;--cl:#FCE9DF"><span class="sxb"><svg class="sxic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sxf-tx"><span class="sxf-n">COLUMN 36-4 候補地</span><span class="sxf-h">蓄電所の候補地1件を、1日で見る</span></span></a></li></ul></nav>
+<!-- scix-series-foot:end -->
+
+<h2 id="numbers">数字の扱い</h2>
+<ul class="c57notes"><li>1日の額は、「<a class="c57x" target="_top" href="/column-bess-earnings">2MWの蓄電所は、いくら稼げるか</a>」の計算（当社・全部の市場に出し容量市場で落札した場合・料金を引く前・税抜）。2026年9〜11月の3か月の和を91日で割った（北海道3,222万→35.4万円・東北5,520万→60.7万円・東京3,801万→41.8万円・中部2,441万→26.8万円・北陸2,522万→27.7万円・関西2,682万→29.5万円・中国2,459万→27.0万円・四国1,693万→18.6万円・九州4,124万→45.3万円。9管区の平均34.8万円）。</li><li>北海道の9月435万円・11月1,641万円、東北の2025年12月5,874万円も同じ計算。</li><li>図2の12月は、2025年12月の月の売上を31で割った値（北海道69.6・東北189.5・東京173.4・中部188.2・北陸157.7・関西146.5・中国175.2・四国155.8・九州180.1万円・9管区の平均159.5万円）。11月は30で割った値（<a class="c57x" target="_top" href="/column-om-downtime">23-3</a> 図1 と同じ）。</li><li>直近12か月は、2025年12月〜2026年11月の9管区の平均の和3億1,668万円（<a class="c57x" target="_top" href="/column-hazard-eal-calc">36-2</a> と同じ）を365で割った86.8万円。86.8÷34.8＝2.5。180日分は、86.8万円×180＝1億5,617万円、34.8万円×180＝6,264万円。</li><li>容量市場の分は、同じ計算の cap（月113万円〔東京〕〜147万円〔四国〕・30で割って1日3.8万〜4.9万円）。</li><li>180日分は、18.6万円×180＝3,348万円（四国）、60.7万円×180＝1億926万円（東北）。</li><li>待機の値段の上限（1kW・30分あたり。19.51円→15円が2026年3月14日、→10円が9月1日）は、同じ頁の注の文（一次調整力・二次調整力①・複合商品の上限）。</li><li>11月だけの1日（37.5万円）は、<a class="c57x" target="_top" href="/column-om-downtime">23-3</a> の数え方（11月の9管区の平均1,126.4万円÷30）。</li><li>補う額は、34.8万円×90日＝3,132万円、×180日＝6,264万円、×365日＝1億2,702万円。</li><li>変圧器の米国の納期は、<a class="c57x" target="_top" href="/column-cubicle-transformer-supply">55-6</a> に書いた値。</li></ul>
+<h2 id="sources">出典</h2>
+<ul class="source-list"><li>2MWの蓄電所は、いくら稼げるか（サイエンスエックス・市場リサーチ・2026年12月20日更新）</li><li>「<a class="c57x" target="_top" href="/column-bess-earnings">2MWの蓄電所は、いくら稼げるか</a>」の管区ごとの頁（同・2026年12月20日更新）</li></ul>
+<!-- c57-body:end -->
+<a target="_top" href="/knowledge" class="back-link c57back">← ナレッジ一覧に戻る</a>
+<!-- scix-cluster:begin -->
+<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;border-radius:6px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#1F2A48">このテーマの全体像: <a target="_top" href="/guide-siting-risk" style="color:#1F2A48;font-weight:700">系統用蓄電池の立地リスクの全体ガイド →</a></p>
+<!-- scix-cluster:end -->
+<!-- scix-entry-end:begin -->
+<p class="scix-entry" data-scix-entry="end" data-placement="col-end" data-nosnippet>休業の保険の掛け方が分かったら、完成して引き渡される蓄電所を見ておけます。 <a target="_top" href="https://dealroom.scix.co.jp/catalog/type/completed?src=col-bess-insurance-bi&amp;pos=end" data-cta="col-end" data-cta-target="market">蓄電所マーケットで完成渡しの売り案件を見る（登録なし）→</a></p>
+<!-- scix-entry-end:end -->
+<div class="author-box">
+  <div class="ab-label">この記事の監修</div>
+  <div><span class="ab-name"><a href="/company" target="_top" rel="author">中島 晋也</a></span>（サイエンスエックス株式会社 代表取締役・工学博士）</div>
+  <p style="margin:6px 0 0">系統用蓄電池発電所の開発・売買・技術デューデリジェンスを手がける。本コラムは、実案件の組成と評価の実務に基づいて執筆・監修しています。</p>
+</div>
+
+</div>
+<!-- scix-column-cta : 1記事1つ。主＝お問い合わせフォーム、副＝解説ページ（それぞれ行き先の中身を明記） -->
+<div style="max-width:760px;margin:48px auto 0;padding:32px 28px;background:#F5F5F3;border:1px solid #E6E6E6;border-radius:8px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-family:'Noto Sans JP',sans-serif;color:#1F2A48;font-size:1.12em;font-weight:600;margin:0 0 10px;line-height:1.55;text-align:center">O&M体制について、ご相談ください</h3>
+  <p style="color:#555555;font-size:14px;line-height:1.9;margin:0 0 22px;text-align:center">誰が何をどこまで負うのかは、契約書で切り分けておく必要があります。</p>
+
+  <div style="text-align:center">
+    <a target="_top" href="https://www.scix.co.jp/contact?intent=buyer" style="display:inline-block;background:#C49A3C;color:#1F2A48;font-weight:700;font-size:14px;padding:13px 30px;border-radius:4px;text-decoration:none">お問い合わせ →</a>
+    <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">お問い合わせフォームが開きます。ご用件・お名前・会社名・メールアドレスの4項目だけで送信できます。案件の価格と資料は、蓄電所マーケットの無料登録のあとにご覧いただけます。</p>
+  </div>
+
+  <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
+    <a target="_top" href="https://www.scix.co.jp/transfer" style="color:#1F2A48;font-weight:600;font-size:13.5px;text-decoration:none;border-bottom:1px solid #C49A3C;padding-bottom:2px">「案件取得」のページを読む →</a>
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:10px 0 0">系統接続と用地が固まった確定案件を、どういう形でお引き渡しするのか。取得の進め方と、当社が technical DD として何を確認済みかをまとめています。</p>
+  </div>
+</div>
+
+<!-- scix-entrances:begin -->
+<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
+  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">この話題に近い入口</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/high-voltage" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">事業会社の方へ（高圧1件から）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">高圧の案件を見る →</span></a><a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">大手事業者・電力・商社の方へ<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">特別高圧の案件を見る →</span></a><a target="_top" href="/partners" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">案件・投資家をご紹介いただける方へ<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">紹介の窓口 →</span></a></div>
+  <p style="margin:14px 0 0;font-size:13px;line-height:2.1;color:#555555">今ある案件を見る（登録なし）：<a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage" style="color:#1F2A48;font-weight:700">特別高圧</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/high-voltage" style="color:#1F2A48;font-weight:700">高圧</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/pref/hokkaido" style="color:#1F2A48;font-weight:700">北海道エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/tohoku" style="color:#1F2A48;font-weight:700">東北エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/tokyo" style="color:#1F2A48;font-weight:700">東京エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/chubu" style="color:#1F2A48;font-weight:700">中部エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/hokuriku" style="color:#1F2A48;font-weight:700">北陸エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/kansai" style="color:#1F2A48;font-weight:700">関西エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/chugoku" style="color:#1F2A48;font-weight:700">中国エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/shikoku" style="color:#1F2A48;font-weight:700">四国エリア</a>・<a target="_top" href="https://dealroom.scix.co.jp/catalog/area/kyushu" style="color:#1F2A48;font-weight:700">九州エリア</a></p>
+  <p style="margin:18px 0 0;text-align:center"><a target="_top" href="https://dealroom.scix.co.jp/register" onclick="window.gtag&&gtag('event','dr2_register_click',{target:'column_end'})" style="display:inline-block;background:#1F2A48;color:#fff;font-weight:700;font-size:14px;padding:13px 30px;text-decoration:none">蓄電所マーケットに無料登録 →</a></p>
+</div>
+<!-- scix-entrances:end -->
+
+<!-- ScienceX Footer — Wix HTML embed用 self-contained -->
+<style>
+
+  .scix-footer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .scix-footer {
+    background-color: #1F2A48;
+    color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 12.5px;
+    line-height: 1.9;
+    padding: 44px 28px 32px;
+    width: 100%;
+  }
+
+  .scix-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .scix-footer-logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    opacity: 0.95;
+  }
+
+  .scix-footer-info {
+    text-align: center;
+  }
+
+  .scix-footer-copyright {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55);
+    margin-top: 20px;
+  }
+
+  .scix-footer-company {
+    font-size: 12.5px;
+    line-height: 2;
+    color: rgba(255,255,255, 0.8);
+  }
+
+  .scix-footer-company .company-name {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: rgba(255,255,255, 0.92);
+    margin-bottom: 2px;
+  }
+
+  .scix-footer-company .representative {
+    margin-top: 4px;
+    color: rgba(255,255,255, 0.6);
+    font-size: 12px;
+  }
+
+  .scix-footer-company a {
+    color: rgba(255,255,255, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .scix-footer-company a:hover {
+    color: #C49A3C;
+  }
+
+  .scix-footer-divider {
+    width: 60px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12);
+    margin: 0 auto;
+  }
+</style>
+
+
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+
+    <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
+      <img width="300" height="118"
+        src="/img/logo-white.png"
+        alt="ScienceX サイエンスエックス株式会社"
+        loading="lazy"
+      />
+    </a>
+
+    <hr class="scix-footer-divider" />
+
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">サイエンスエックス株式会社</div>
+        〒103-0016 東京都中央区日本橋小網町8-2<br>
+        BIZMARKS日本橋茅場町<br>
+        TEL: <a href="tel:0366913484">03-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
+        <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
+        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
+        <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
+        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
+        <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
+        <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
+        <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
+        <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
+        <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
+        <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
+        <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
+        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
+        <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
+        <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>
+        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
+        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
+        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>

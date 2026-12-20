@@ -991,7 +991,10 @@ def main() -> int:
         c.guard("週次: SVG 図つきコラムでも title の重複を止める", {"changes": [weekly_entry([f"{tp}.html"], [f"/{tp}"], "title")]},
                 False, "title が他ページと重複", profile="weekly")
         amp = next((f for f in sorted(repo.glob("column-*.html")) if "&amp;" in (re.search(r"<title>(.*?)</title>", f.read_text(encoding="utf-8"), re.S) or [""])[0]), None)
-        assert amp is not None and amp.stem != tp, "title に &amp; を持つコラムが無い（selftest を直す）"
+        if amp is None:   # 組み直しで & 入りの題が無くなった時は、別のコラムの title に & を足して試す（この試験の中だけ）
+            amp = next(f for f in sorted(repo.glob("column-*.html")) if f.stem != tp)
+            edit(repo, amp.name, lambda s: re.sub(r"<title>(.*?)</title>", lambda m: "<title>" + m.group(1) + " &amp; Q</title>", s, count=1, flags=re.S))
+        assert amp.stem != tp, "title に &amp; を持つコラムが無い（selftest を直す）"
         amp_title = re.search(r"<title>(.*?)</title>", amp.read_text(encoding="utf-8"), re.S).group(1)
         edit(repo, f"{tp}.html", lambda s: re.sub(r"<title>.*?</title>", lambda m: "<title>" + amp_title + "</title>", s, count=1, flags=re.S))
         c.guard("週次: 実体参照（&amp;）入りの title でも重複を止める", {"changes": [weekly_entry([f"{tp}.html"], [f"/{tp}"], "title")]},

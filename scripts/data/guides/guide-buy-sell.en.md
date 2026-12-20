@@ -28,7 +28,7 @@ modified: 2026-11-23
 
 The same 2 MW is treated as worth more at ④ than at ②, because the revenue is already visible. Projects awarded in the Long-Term Decarbonized Power Source Auction (LDA) are not covered here: the scheme assumes the winner builds and runs the plant itself.
 
-more: Read more → [How a Battery Storage Plant Changes Hands](/en/column-trading)
+more: Read more → [How does a battery storage plant change hands?](/en/column-trading)
 
 ## What "development rights" are — land and rights are contracted separately
 
@@ -40,7 +40,7 @@ more: Read more → [How a Battery Storage Plant Changes Hands](/en/column-tradi
 
 Because the response sets the conditions "at that location, with that capacity", the land and the response only hold value as a set. The value of the rights is the time, cost and risk the buyer saves by holding them — site search, a connection study that may come back unworkable, an unknown cost contribution, and the one to two years or more it takes to get from site selection to a construction application.
 
-more: Read more → [Battery Development Rights Transfer](/en/column-transfer) · [What are development rights (grid rights)?](/en/column-pricing)
+more: Read more → [How to transfer development rights](/en/column-transfer) · [What are development rights (grid rights)?](/en/column-pricing)
 
 ## There are four ways to buy
 
@@ -51,7 +51,7 @@ more: Read more → [Battery Development Rights Transfer](/en/column-transfer) �
 
 These four are not ranked; the right one depends on what the buyer can do and what risk it can carry. When you buy an operating plant, its track record comes in two layers. Cleared prices and availability pass to you as information. Market qualifications and contract positions survive or not depending on the legal form — the dividing line is whether the contracting entity changes. Decide the rung and the vehicle first, then look at price.
 
-more: Read more → [Four Ways to Buy a Battery Storage Plant in Japan](/en/column-buyer-structures)
+more: Read more → [4 ways to buy a battery storage plant — at which stage you buy, and which risks you take on](/en/column-buyer-structures)
 
 ## What it costs — connection and the cost contribution move the price
 
@@ -73,19 +73,19 @@ more: Read more → [What does it cost to buy a battery storage plant?](/en/colu
 6. Purchase agreement and application to the TSO to transfer applicant status — most of the price is customarily paid here.
 7. Transfer completed and the balance paid.
 
-A buyer in a hurry should submit the letter of intent early; a seller in a hurry should have the step 3 package ready from the start. The TSO's review of the transfer typically takes three to six months. Whether you buy assets, SPC equity or the whole business changes tax treatment, how the Construction Business Act applies and how contracts carry over.
+A buyer in a hurry should submit the letter of intent early; a seller in a hurry should have the step 3 package ready from the start. We could not find any rule in the utilities' terms on how many days the change of the holder's name takes, so split the payment between the application and its completion. Whether you buy assets, SPC equity or the whole business changes tax treatment, how the Construction Business Act applies and how contracts carry over.
 
-more: Read more → [How a Battery Storage Plant Changes Hands](/en/column-trading) · [Battery Development Rights Transfer](/en/column-transfer)
+more: Read more → [How does a battery storage plant change hands?](/en/column-trading) · [How to transfer development rights](/en/column-transfer)
 
 ## Checks before you buy — is that "approved" for real?
 
-At the end of December 2025, about 640 MW of grid-scale storage was connected in Japan, against about 172 GW under connection study. Most projects offered to buyers are not yet power plants: they are land, grid paperwork and a business plan.
+At the end of September 2026, 1.69 GW of grid-scale storage (high voltage and above) was connected in Japan, against about 222 GW accepted for connection studies. Most projects offered to buyers are not yet power plants: they are land, grid paperwork and a business plan.
 
-Two rules carry the whole check. Treat what the seller says ("agreed with the TSO", "already paid") as a claim until a third-party document — a TSO letter, a bank record, a registry — backs it. And sort every finding into Green (proceed), Yellow (proceed only with a condition, a price adjustment or a warranty) or Red (pass, or at least stop the deposit).
+Two rules carry the whole check. Treat what the seller says ("agreed with the TSO", "already paid") as a claim until a third-party document — a TSO letter, a bank record, a registry — backs it. And if even one stop sign shows (only a study response, no bank record, the two-month deadline after approval running out), stop before the deposit.
 
-The rights stage has three steps: connection study answered → contract application filed (receipt notice) → interconnection approved (approval notice). A project described as "approved" that can only show a study response is a Red. The column sets out 43 items across nine domains, from grid rights and land to JC-STAR, degradation warranties, the site, power contracts and credit, in two passes: desk screening before the deposit, and a full investigation before closing.
+The rights stage has three steps: connection study answered → contract application filed (receipt notice) → interconnection approved (approval notice). A project described as "approved" that can only show a study response stops there. The columns split the checks into four: the grid papers, the land and the site, the batteries and power contracts, and the deposit, cancellation and removal. They run in two passes: desk screening before the deposit, and a full investigation before closing.
 
-more: Read more → [Is That "Approved" for Real — technical checks before you buy](/en/column-buyer-check)
+more: Read more → [Is that “accepted” status real? — check the grid rights on paper before you buy](/en/column-buyer-check) · [Earnest money, cancellation and removal — does the contract give your money back if things stop?](/en/column-buyer-check-contract)
 
 ## Why plants are bought with cash — debt does not arrive in time
 
@@ -99,9 +99,9 @@ more: Read more → [Why are battery storage plants bought with cash? — What f
 
 "If we order from a Japanese EPC, will the plant get built?" The equipment, yes. But to run as a business a plant also needs four things beyond the hardware: the grid capacity to connect, the land to host that capacity, the regulation governing foreign capital entering Japan's electricity sector, and a route to move capital out of the home country. Grid capacity sits with the developers who already hold it; it is not something an EPC can sell.
 
-The column walks through six gates in order: whether the funds can leave the source country; FEFTA (the electricity business is a designated sector, so prior notification is likely, while core sectors are limited to plants of 50 MW and above, which a 2 MW-class asset does not reach); scarce grid capacity and land; buying rights or a completed asset; how equipment marks the exit (JC-STAR and the U.S. lists); and land and tax, including the Important Land Survey Act. If the first gate does not open, nothing downstream can move.
+The column walks through six gates in order: whether the funds can leave the source country; FEFTA (the electricity business is a designated sector, so plan on prior notification; from 4 January 2027 the takeover of a foreign parent is covered too; in electricity the core sectors are grid companies and companies of 50 MW or more, which a 2 MW-class asset does not reach); scarce grid capacity and land; buying rights or a completed asset; how equipment marks the exit (JC-STAR and the U.S. lists); and land and tax, including the Important Land Survey Act. If the first gate does not open, nothing downstream can move.
 
-more: Read more → [Japan's Grid-Scale Storage — Gates Foreign Capital Clears](/en/column-foreign-investor)
+more: Read more → [Before a foreign company buys a battery storage plant in Japan — 6 gates](/en/column-foreign-investor) · [Notification under FEFTA — notify in advance, and from January 2027 parent company takeovers too](/en/column-foreign-investor-fefta)
 
 ## If you hold a connection study response and will not build
 
@@ -111,7 +111,7 @@ Before putting a project on the market, assemble seven documents: the original c
 
 Depending on the project, we buy it ourselves or introduce it to a buyer. There are no fees until a deal closes.
 
-more: Read more → [You Have a Connection Study Response — 3 Options](/en/column-options) · [What does it cost to buy a battery storage plant? (the seller's side)](/en/column-project-price)
+more: Read more → [You got a connection study reply but will not build — 3 paths, and the deadline to choose](/en/column-options) · [What does it cost to buy a battery storage plant? (the seller's side)](/en/column-project-price)
 
 ## @next
 
