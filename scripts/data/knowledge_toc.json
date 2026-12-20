@@ -834,9 +834,9 @@
           "main": true,
           "num": "13",
           "t": {
-            "ja": "用地から、つながるまでの順番",
-            "en": "From site to grid connection: the steps",
-            "zh": "从选址到并网的顺序"
+            "ja": "開発は、何をどの順でするか",
+            "en": "Development: what to do, in what order",
+            "zh": "开发按什么顺序做什么"
           }
         },
         {
@@ -854,9 +854,9 @@
           "main": true,
           "num": "21",
           "t": {
-            "ja": "契約の流れと、よくある7つの失敗",
-            "en": "The contract flow and seven common failures",
-            "zh": "签约流程与7种常见失败"
+            "ja": "契約申込みから運転開始まで",
+            "en": "From contract application to operation",
+            "zh": "从合同申请到开始运行"
           }
         },
         {
@@ -864,9 +864,45 @@
           "main": true,
           "num": "19",
           "t": {
-            "ja": "蓄電所が結ぶ、5つの電気の契約",
-            "en": "The five power contracts a plant signs",
-            "zh": "储能电站签订的5层电力合同"
+            "ja": "蓄電所が結ぶ5つの契約",
+            "en": "The five contracts of a storage plant",
+            "zh": "储能电站要签的5份合同"
+          }
+        },
+        {
+          "slug": "contracts-tariff",
+          "of": "contracts",
+          "t": {
+            "ja": "蓄電池特措（揚水特措）とは",
+            "en": "The battery special measure",
+            "zh": "什么是储能特措（抽蓄特措）"
+          }
+        },
+        {
+          "slug": "contracts-charge",
+          "of": "contracts",
+          "t": {
+            "ja": "蓄電池の発電側課金",
+            "en": "The generation-side charge for batteries",
+            "zh": "储能电池的发电侧计费"
+          }
+        },
+        {
+          "slug": "contracts-study",
+          "of": "contracts",
+          "t": {
+            "ja": "接続検討で出す書類と、回答書の9項目",
+            "en": "The connection study: what you submit and the 9-item reply",
+            "zh": "接入系统研究：要交的文件和9项答复书"
+          }
+        },
+        {
+          "slug": "contracts-startup",
+          "of": "contracts",
+          "t": {
+            "ja": "承諾から運転開始まで（1か月・2か月の期日と国への届け出）",
+            "en": "From acceptance to operation: deadlines and government filings",
+            "zh": "从承诺到开始运行（1个月、2个月的期限和向国家的申报）"
           }
         },
         {

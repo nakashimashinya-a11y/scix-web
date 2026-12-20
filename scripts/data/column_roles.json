@@ -86,12 +86,12 @@
  },
  {
   "from": "/column-contract-flow",
-  "text": "揚水特措（蓄電池特措）と、蓄電所が結ぶ5層の電力契約 →",
+  "text": "系統用蓄電所が結ぶ5つの契約 ― 電線・電気の売り買い・計画・市場 →",
   "to": "/column-contracts"
  },
  {
   "from": "/column-contracts",
-  "text": "接続供給契約と発電量調整供給契約は、誰がどこへどの順で申し込むか →",
+  "text": "契約申込みから運転開始まで ― 充電と放電の2本を、そろえて出す →",
   "to": "/column-contract-flow"
  },
  {
@@ -151,7 +151,7 @@
  },
  {
   "from": "/column-equipment",
-  "text": "メーカー選びは開発のどの段か — 蓄電所開発の5フェーズ →",
+  "text": "蓄電所の開発は、何をどの順でするか ― 背骨は電力会社の手続き →",
   "to": "/column-development"
  },
  {
@@ -161,7 +161,7 @@
  },
  {
   "from": "/column-four-labels",
-  "text": "蓄電所開発の全工程 ── 用地選定から系統連系まで →",
+  "text": "蓄電所の開発は、何をどの順でするか ― 背骨は電力会社の手続き →",
   "to": "/column-development"
  },
  {
@@ -176,7 +176,7 @@
  },
  {
   "from": "/column-grid",
-  "text": "用地選定から系統連系までの順番 →",
+  "text": "蓄電所の開発は、何をどの順でするか ― 背骨は電力会社の手続き →",
   "to": "/column-development"
  },
  {
@@ -186,7 +186,7 @@
  },
  {
   "from": "/column-grid-rules",
-  "text": "接続検討は開発の5フェーズのどこか →",
+  "text": "蓄電所の開発は、何をどの順でするか ― 背骨は電力会社の手続き →",
   "to": "/column-development"
  },
  {
@@ -211,7 +211,7 @@
  },
  {
   "from": "/column-land-zoning",
-  "text": "行政確認は開発のどの段か — 蓄電所開発の全工程 →",
+  "text": "蓄電所の開発は、何をどの順でするか ― 背骨は電力会社の手続き →",
   "to": "/column-development"
  },
  {
@@ -221,7 +221,7 @@
  },
  {
   "from": "/column-low-voltage",
-  "text": "蓄電所開発の全工程 ── 用地選定から系統連系まで",
+  "text": "蓄電所の開発は、何をどの順でするか ― 背骨は電力会社の手続き",
   "to": "/column-development"
  },
  {
@@ -236,7 +236,7 @@
  },
  {
   "from": "/column-noise",
-  "text": "蓄電所開発の全工程 ── 用地選定から系統連系まで",
+  "text": "蓄電所の開発は、何をどの順でするか ― 背骨は電力会社の手続き",
   "to": "/column-development"
  },
  {
@@ -256,7 +256,7 @@
  },
  {
   "from": "/column-om",
-  "text": "蓄電所の開発の全工程 — 用地選定から系統連系まで →",
+  "text": "蓄電所の開発は、何をどの順でするか ― 背骨は電力会社の手続き →",
   "to": "/column-development"
  },
  {
@@ -406,12 +406,12 @@
  },
  {
   "from": "/en/column-contract-flow",
-  "text": "Grid battery contracts — the 5 layers a storage plant signs →",
+  "text": "The five contracts of a grid-scale battery storage plant — lines, power trading, plans and markets →",
   "to": "/en/column-contracts"
  },
  {
   "from": "/en/column-contracts",
-  "text": "Who applies for which contract, and in what order →",
+  "text": "From contract application to start of operation — file the charging and discharging contracts together →",
   "to": "/en/column-contract-flow"
  },
  {
@@ -451,12 +451,12 @@
  },
  {
   "from": "/en/column-equipment",
-  "text": "Where maker selection sits in the 5 development phases →",
+  "text": "Developing a battery storage plant: what to do, and in what order — the utility's procedure is the backbone →",
   "to": "/en/column-development"
  },
  {
   "from": "/en/column-grid-rules",
-  "text": "Where the connection study sits in the 5 development phases →",
+  "text": "Developing a battery storage plant: what to do, and in what order — the utility's procedure is the backbone →",
   "to": "/en/column-development"
  },
  {
@@ -481,7 +481,7 @@
  },
  {
   "from": "/en/column-om",
-  "text": "Complete battery storage development process — site selection to grid connection →",
+  "text": "Developing a battery storage plant: what to do, and in what order — the utility's procedure is the backbone →",
   "to": "/en/column-development"
  },
  {
@@ -571,12 +571,12 @@
  },
  {
   "from": "/zh-column-contract-flow",
-  "text": "电网级储能电站签订的5层电力合同 →",
+  "text": "电网侧储能电站要签的5份合同 ― 电线、电力买卖、计划、市场 →",
   "to": "/zh-column-contracts"
  },
  {
   "from": "/zh-column-contracts",
-  "text": "输电服务合同与发电量调整供给合同：谁、向谁、按什么顺序申请 →",
+  "text": "从合同申请到开始运行 ― 充电和放电的2份合同，要一起提交 →",
   "to": "/zh-column-contract-flow"
  },
  {
@@ -606,12 +606,12 @@
  },
  {
   "from": "/zh-column-equipment",
-  "text": "选定厂商在开发五个阶段中的哪一步 →",
+  "text": "储能电站的开发，按什么顺序做什么 ― 主轴是输配电公司的手续 →",
   "to": "/zh-column-development"
  },
  {
   "from": "/zh-column-grid-rules",
-  "text": "接入系统研究在开发五个阶段中的位置 →",
+  "text": "储能电站的开发，按什么顺序做什么 ― 主轴是输配电公司的手续 →",
   "to": "/zh-column-development"
  },
  {
@@ -636,7 +636,7 @@
  },
  {
   "from": "/zh-column-om",
-  "text": "储能电站开发的全流程 — 从选址到并网 →",
+  "text": "储能电站的开发，按什么顺序做什么 ― 主轴是输配电公司的手续 →",
   "to": "/zh-column-development"
  },
  {
