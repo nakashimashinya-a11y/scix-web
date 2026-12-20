@@ -93,12 +93,7 @@
 
   // Columns that exist in Japanese only. Switching language from these must
   // fall back to the knowledge hub instead of a URL that does not exist.
-  var JA_ONLY_COLUMNS = [
-    '/column-study-reply',
-    '/column-study-reply-2',
-    '/column-study-reply-3',
-    '/column-study-reply-4'
-  ];
+  var JA_ONLY_COLUMNS = [];
   // Columns with an English page but no Chinese page yet: the 简中 link goes to the Chinese knowledge hub.
   var NO_ZH_COLUMNS = [];
   // Pages with no Japanese counterpart. /grid-storage is the closest JA page

@@ -938,6 +938,64 @@
 <media:status>active</media:status>
 </item>
 <item>
+<title>充電の制限とは ― 充電の線が足りない所に、早くつなぐ約束</title>
+<link>https://www.scix.co.jp/column-grid-charging</link>
+<guid>https://www.scix.co.jp/column-grid-charging</guid>
+<description><![CDATA[蓄電池は、電力会社の線から電気を受けて充電します。受ける向きの線に空きが無い所では、ふつうは線の増強が終わるまでつなげません。そこで国と電力会社は、充電を止める約束と引き換えに、先につなぐ道を作りました。]]></description>
+<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="充電の制限とは ― 充電の線が足りない所に、早くつなぐ約束" />
+<p>蓄電池は、電力会社の線から電気を受けて充電します。受ける向きの線に空きが無い所では、ふつうは線の増強が終わるまでつなげません。そこで国と電力会社は、充電を止める約束と引き換えに、先につなぐ道を作りました。</p>
+<h2>1. 放電は止められる前提、充電はそうではありませんでした</h2>
+<p>出す向き（放電）は、混んだ時に止められる前提でつなぎます。これをノンファーム型接続と呼びます（<a href="https://www.scix.co.jp/column-nonfirm">COLUMN 11</a>）。</p>
+<p>受ける向き（充電）は、事情が違いました。家や工場と同じ「電気を使う側」として、いつでも満額を受けられる容量を取っておきます。電力会社は今、蓄電池が24時間いつでも最大で充電すると見て、線の空きを数えています。空きが足りなければ、増強の工事が終わるまで待つことになります。</p>
+<p>増強の工期は、東北で5年程度〜10年超、関西で4年〜10年以上という地域があります（<a href="https://www.scix.co.jp/column-grid">COLUMN 04</a>）。</p>
+<h2>2. 1つ目の約束は、事故の時だけ止める装置です</h2>
+<p>電力会社の線は、2本のうち1本が事故で切れても、残りの1本で電気を送れるように空きを残しています。この残している分を、蓄電池の充電に使わせる方法です。</p>
+<p>代わりに、1本が切れた瞬間に、蓄電池の充電を自動で止める装置を付けます。N-1充電停止装置と呼びます。2023年9月から、新しく特別高圧でつなぐ系統用蓄電池に使われています。</p>
+<p>装置の費用は、蓄電池の会社が持ちます。取り替えや保守、撤去の費用もです。止まった間に稼げなかった分も、蓄電池の会社が負います。</p>
+<h2>3. 2つ目の約束は、混む時間に毎日止める約束です</h2>
+<p>電力会社が決めた時間帯と量だけ、ふだんの日も充電を止めます。広域機関は「充電条件の設定」と呼び、回答書には「早期連系追加対策（充電制限）」と書かれます。2025年4月から、高圧以上の新しい系統用蓄電池に使われています。</p>
+<figure><figcaption><span>図2</span>　1日の充電と放電に、止められる時間を重ねる</figcaption>
+
+<p>昼に安い電気を受け、夕方に出す蓄電所の例です。止められる時間は、電力会社が線の混み方で決めます。</p></figure>
+<p>止める時間は、1日12時間までが目安です。広域機関の資料にそう書かれています。</p>
+<p>使いたい会社は、接続検討の申込書で希望を出します。電力会社は回答書で、使えるかどうかと、混み方の見込みの数を示します。契約申込みでは、同意書を出します。</p>
+<p>止める時間と量は、運用の取り決め（申合せ）を結ぶまでに示されます。つないだ後の見直しは、原則として年に1回です。止める約束があっても、卸電力市場・容量市場・需給調整市場には、ほかの蓄電池と同じに出られます。</p>
+<p>使う順番も決まっています。空きがあれば、増強なしでつなぎます。空きが無ければ、まず1つ目の装置でつなげるかを見ます。それもできなければ増強ですが、2つ目の約束に両方が合意すれば、増強なしでつなげます。</p>
+<h2>4. 同意書には、止める時の細かい約束が並びます</h2>
+<p>同意書は14の項目です。まず、決まった時刻に止める運転（スケジュール運転）の機能を、つなぐまでに入れます。</p>
+<p>遠くから見張る蓄電池は、通信が切れた時の備えも要ります。自分で決めた運転に切り替わるか、充電を自動で止める機能です。</p>
+<p>電力会社の線が故障した時や、工事で止める時も、言われれば充電を止めます。混み方が変わって止める時間が見直されたら、決めた日までに設定し直します。</p>
+<p>約束を守らなければ、託送（電線を使う契約）が止められるか、解約されます。止まって稼げなかった分や機能の費用は、蓄電池の会社の負担です。</p>
+<h2>5. 北海道には、もう1つの道があります</h2>
+<p>北海道電力ネットワークは、充電制御装置を使ってつなぐ試行をしています。充電の向きの空きが足りない線でも、充電を制約する条件で早くつなぐ道です。</p>
+<p>使える線は、2026年10月23日の時点で28系統です。西札幌・旭川・苫小牧・東釧路などの変電所から先の線が、名前で載っています。</p>
+<h2>6. 国は今、充電の容量をもっと柔らかく数える案を出しています</h2>
+<p>2026年11月20日の国の会議（次世代電力系統WG）が、次の案を出しました。まだ決まっていません。</p>
+<p>1つ目は、N-1充電停止装置を付けた蓄電池の分を、柔らかく数える案です。線の事故の時だけでなく、設備を取り替える工事で止める時も、充電を止める前提です。空いた分は、大きな需要をはじめ、一般の需要に先に回す案になっています。</p>
+<p>2つ目は、夕方、家や店の明かりがつく時間帯（点灯時間帯）に、蓄電池が充電しない前提で数える案です。蓄電池は値段の高い夕方の充電を避けるはずですが、その時間に充電する例も見つかったと書かれています。</p>
+<p>止められた時の損害を補償するかも、論点に挙がりました。卸電力市場で放電が売れていた時や、需給調整市場で罰金が出た時を例にしています。</p>
+<p>充電の向きでも混んだ時だけ止める本格的なしくみ（需要側のノンファーム型接続）は、導入に長い期間がかかるとされています。</p>
+<h2>自分の会社で確かめること</h2>
+<ul><li>開発会社に、回答書に「早期連系追加対策（充電制限）」の文があるかを訊きます。あれば、止める時間帯と量を出してもらいます。</li><li>運用会社に、止める時間帯で、計画した市場の売り方が成り立つかを訊きます（「<a href="https://www.scix.co.jp/column-bess-earnings">2MWの蓄電所は、いくら稼げるか</a>」）。</li><li>機器の会社に、通信が切れた時に自動で止まる機能があるかを訊きます。</li></ul>
+<p>放電の向きの「止められる約束」は、どこまで収入に効くのでしょうか。<a href="https://www.scix.co.jp/column-nonfirm">COLUMN 11</a> で見ます。</p>
+
+<p><b>COLUMN 04</b>この連載は9本です。いま読んだのは2本目です。</p><a href="https://www.scix.co.jp/column-grid-rules"><span><span>次に読む　COLUMN 09 決まり</span><span>2026年に変わった申し込みの決まり</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-grid"><span><span>COLUMN 04 費用と年数</span><span>系統につなぐ費用と年数</span></span></a></li><li><a href="https://www.scix.co.jp/column-grid-charging"><span><span>04-2 充電の制限<span>いまの頁</span></span><span>充電の制限とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-grid-rules"><span><span>COLUMN 09 決まり</span><span>2026年に変わった申し込みの決まり</span></span></a></li><li><a href="https://www.scix.co.jp/column-nonfirm"><span><span>COLUMN 11 混む電線</span><span>ノンファーム型接続とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-equipment"><span><span>COLUMN 06 機器の変更</span><span>接続検討の要否確認とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-study-reply"><span><span>COLUMN 51 回答書</span><span>接続検討回答書とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-study-reply-2"><span><span>COLUMN 51-2 読み方</span><span>回答書の6か所の読み方</span></span></a></li><li><a href="https://www.scix.co.jp/column-study-reply-3"><span><span>COLUMN 51-3 承諾</span><span>連系承諾とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-study-reply-4"><span><span>COLUMN 51-4 数字</span><span>数字で見る系統の申し込み</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>頁の番号は、広域機関「系統の接続および利用ルールについて ～系統用蓄電池～」（2025年4月1日作成・同年9月1日掲載の32頁の版）の、頁の右上の番号。</li><li>適用の始まり（N-1充電停止装置 2023年9月〜・充電条件の設定 2025年4月〜）は p.6、1日12時間の目安は p.24。</li><li>対象（N-1充電停止装置は新しい特別高圧の系統用蓄電池、充電条件の設定は新しい高圧以上の系統用蓄電池で、系統から充電する併設の蓄電池を含む）と費用の負担は p.11・p.17、使う順番は p.15。</li><li>申込書での希望・同意書・年1回の見直しは p.19、スケジュール運転と通信が切れた時の機能は p.18、同意書の14項目は p.21〜22、市場に出るのに制限が無いことは p.23、北海道の試行は p.26〜27。</li><li>北海道の28系統は、北海道電力ネットワークのお知らせ（2026年10月23日・27系統に臨空苫東系統を足した数）。</li><li>増強の工期の目安は、東北電力ネットワーク（2026年11月15日現在）と関西電力送配電（2026年10月時点）の公表資料。</li><li>国の案は、次世代電力系統WG 第14回 資料2 p.12〜20（2026年11月20日）。決まった事ではない。</li><li>回答書の文は、広域機関の接続検討回答書の記載例（特別高圧・2026年10月の版）の記載例9。</li></ul>
+<h2>出典</h2>
+<ul><li>系統の接続および利用ルールについて ～系統用蓄電池～ p.6・p.11・p.15・p.17〜19・p.21〜24・p.26〜27（電力広域的運営推進機関・2025年4月1日作成・2025年9月1日掲載の版）<a href="https://www.occto.or.jp/grid/business/documents/chikudenchi_20250901.pdf">https://www.occto.or.jp/grid/business/documents/chikudenchi_20250901.pdf</a></li><li>系統用蓄電池に関する系統関連の課題への対応について（次世代電力系統WG 第14回 資料2）p.9〜20（資源エネルギー庁・2026年11月20日）<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf</a></li><li>接続検討回答書 記載例（特別高圧版）AK7-202610（電力広域的運営推進機関）<a href="https://www.occto.or.jp/access/kentou/youshiki.html">https://www.occto.or.jp/access/kentou/youshiki.html</a></li><li>充電制御装置を活用した系統用蓄電池の接続（対象系統の追加）について（北海道電力ネットワーク・2026年10月23日）<a href="https://www.hepco.co.jp/network/info/info2026/1253223_2078.html">https://www.hepco.co.jp/network/info/info2026/1253223_2078.html</a></li><li>系統用蓄電池申込みにおける接続検討に関する回答状況（154kV以上の系統増強工事の要否）について（東北電力ネットワーク・2026年11月15日現在）<a href="https://nw.tohoku-epco.co.jp/consignment/system/status/data/kei.pdf">https://nw.tohoku-epco.co.jp/consignment/system/status/data/kei.pdf</a></li><li>蓄電池連系に伴い大規模な上位系統増強が必要となる地域マップ（関西電力送配電・2026年10月時点）<a href="https://www.kansai-td.co.jp/consignment/disclosure/distribution-equipment/pdf/map.pdf">https://www.kansai-td.co.jp/consignment/disclosure/distribution-equipment/pdf/map.pdf</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-grid-charging">https://www.scix.co.jp/column-grid-charging</a></p>]]></content:encoded>
+<category>系統につなぐ,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
 <title>デットサイジングとは ― 銀行は蓄電所の稼ぎのどこを見るか</title>
 <link>https://www.scix.co.jp/column-financing-review</link>
 <guid>https://www.scix.co.jp/column-financing-review</guid>
@@ -1038,56 +1096,6 @@
 
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-financing-collateral">https://www.scix.co.jp/column-financing-collateral</a></p>]]></content:encoded>
-<category>蓄電所のお金の回り方,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>蓄電所でお金を借りた例 ― 国内のプロジェクトファイナンス</title>
-<link>https://www.scix.co.jp/column-financing-cases</link>
-<guid>https://www.scix.co.jp/column-financing-cases</guid>
-<description><![CDATA[「蓄電所にはお金が付かない」と言われてきました。2026年までに、公表された借入の例は増えています。この頁では、例を、何を返す元にしたかで3つに分けて見ます。]]></description>
-<pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="蓄電所でお金を借りた例 ― 国内のプロジェクトファイナンス" />
-<p>「蓄電所にはお金が付かない」と言われてきました。2026年までに、公表された借入の例は増えています。この頁では、例を、何を返す元にしたかで3つに分けて見ます。</p>
-<h2>1. 決まった収入のある蓄電所が、借りた例</h2>
-<p>宮崎市の広原蓄電所（30MW）は、東京ガスと20年のオフテイク契約を結びました（<a href="https://www.scix.co.jp/column-long-term-contract-japan">30-2</a>）。同じ蓄電所は、三菱 UFJ 銀行の融資も受けています（2024年・額は公表なし）。</p>
-<p>福島県西郷村の蓄電所（40MW）は、20年の入札（LDA）で決まった収入を元に借りました。三井住友銀行と東邦銀行が、62億円・20年の借入を組みました。決まった収入が、原則20年あることを理由に挙げています。</p>
-<p>新潟県小千谷市の蓄電所（49MW）は、東京ガスとの20年のトーリング契約を元にしました（<a href="https://www.scix.co.jp/column-long-term-contract">30</a>）。銀行の借入でなく、100億円の債券を出しています。</p>
-<p>大分県臼杵市の野津の蓄電所（50MW／196MWh）も、2026年9月に、あおぞら銀行から借りました。第1回の LDA で落札し、20年の収入を受けます。この収入は、消費者物価指数に合わせて動くと、発表は書いています。運転開始は2028年9月を目指しています。額は公表されていません。</p>
-<h2>2. 市場の稼ぎだけを元に、借りた例</h2>
-<p>市場で稼ぐだけの蓄電所に、最初に付いた例は2023年です。レノバは、姫路の蓄電所（15MW）で国内初の例だったと書いています。</p>
-<p>2025年3月には、関西電力などが出資する大阪府岬町の多奈川の蓄電所（99MW）が続きました。三菱 UFJ 銀行は、市場の稼ぎだけを前提にした例として、本邦初としています。2社は、それぞれ自社の数え方で「初」と書いています。</p>
-<p>2026年は、例が続けて出ました。レノバは、静岡県の菊川の蓄電所（90MW）で約60億円、袋井の蓄電所（99.9MW）で約72億円を借りています。</p>
-<p>北海道の Helios 蓄電所（50MW）は、市場での取引を始めた後に、約54億円の債券を出しました。返す期間は最長19年です。格付会社の R&amp;I は、投資に適した段の「BBB」を付けています。</p>
-<h2>3. 高圧の蓄電所を束ねて借りた例</h2>
-<p>高圧の1基では、借入の手間が重くなります（<a href="https://www.scix.co.jp/column-biz">05</a>）。日本蓄電池は2026年4月、全国14か所の高圧の蓄電所を束ね、リコーリースから最大49億円を借りる契約を結びました。10月には、SBI スマートエナジーと出資を出し合い、7か所の高圧の蓄電所の事業を始めました。同じ形で借りて資金を集めると発表しています（貸し手と額は公表なし）。</p>
-<p>どちらも、蓄電所の会社（SPC）の稼ぎだけを返す元にし、親の会社に返す責任を負わせない形です。</p>
-<h2>4. 借りた額と、借りた条件</h2>
-<p>大分県日出町の蓄電所（51MW）も、2026年5月に、あおぞら銀行が組んだ借入が公表されました。市場の稼ぎか決まった収入かは、発表からは分かりません。</p>
-<p>公表された額は、1か所で約54億円から100億円です。金利、返す期間の多く、担保の中身は、ほとんど公表されていません。返す期間が分かるのは、西郷村の20年と、Helios の最長19年です。</p>
-<figure><figcaption><span>図2</span>　出力1MW あたりの、借りた額</figcaption>
-
-<p>額と出力の両方が公表された5か所です。返す元の種類で色を分けました。</p></figure>
-<p>出力1MW あたりで並べると、決まった収入のある2か所が上に来ます。小千谷は約2.0億円、西郷村は約1.6億円です。市場の稼ぎだけの3か所は、Helios が約1.1億円、袋井が約0.7億円、菊川が約0.7億円です。</p>
-<p>ただし、この比べ方には限りがあります。蓄電池の時間（容量）が案件でちがいます。小千谷は債券で、建てるお金の全体に当てています。親の会社の保証の有無も分かりません。自分の案件の借りられる額は、<a href="https://www.scix.co.jp/column-financing-review">38-4</a> の順で、自分の稼ぎから出します。</p>
-<p>西郷村は、事業にかかる額が約65億円で、借りた額は62億円です。ただ、親の会社の保証があるかは公表されていません。借りた額の割合を、ほかの案件に当てはめることはできません。</p>
-<p>公表の例は、どれも特別高圧か、高圧を何か所も束ねた物です。高圧の1基だけで借りた例は、2026年12月までに見つけていません。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>自分の蓄電所の稼ぎが、決まった収入か、市場の稼ぎかを分けます。</li><li>高圧なら、束ねて借りる相手がいるかを、銀行やリース会社に聞きます。</li><li>公表の例の条件が、自分の案件に当てはまるかを、銀行に確かめます。</li></ul>
-<p>市場の稼ぎを元に借りる時、銀行は何を見るのでしょうか。<a href="https://www.scix.co.jp/column-financing-review">38-4</a> で、審査の見方を見ます。</p>
-
-<p><b>COLUMN 02</b>この連載は11本です。いま読んだのは10本目です。</p><a href="https://www.scix.co.jp/column-financing-review"><span><span>次に読む　COLUMN 38-4 審査</span><span>デットサイジングとは</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-revenue"><span><span>COLUMN 02 全体</span><span>蓄電所の収益はいくらか</span></span></a></li><li><a href="https://www.scix.co.jp/column-revenue-payment"><span><span>02-2 入金</span><span>蓄電所の売上は、だれから、いつ入るか</span></span></a></li><li><a href="https://www.scix.co.jp/column-regional-revenue"><span><span>COLUMN 35 管区</span><span>管区で、蓄電所の売上はどれだけ違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-biz"><span><span>COLUMN 05 大きさ</span><span>2MW と 30MW で、蓄電所の稼ぎ方はどう違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-cashflow"><span><span>COLUMN 07 20年</span><span>蓄電所の20年のお金の流れ</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract"><span><span>COLUMN 30 トーリング</span><span>トーリング契約とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-long-term-contract-japan"><span><span>COLUMN 30-2 国内の例</span><span>国内のトーリング契約は何年か</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing"><span><span>COLUMN 38 現金</span><span>蓄電所はなぜ現金で買われるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-collateral"><span><span>COLUMN 38-2 担保</span><span>蓄電池は担保に取れるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-cases"><span><span>COLUMN 38-3 借入の例<span>いまの頁</span></span><span>蓄電所でお金を借りた例</span></span></a></li><li><a href="https://www.scix.co.jp/column-financing-review"><span><span>COLUMN 38-4 審査</span><span>デットサイジングとは</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>12件は、2026年12月20日までに当社が会社の発表で確かめた物。姫路（2023年）、広原（2024年4月の東京ガスの発表）、西郷村（2025年1月契約）、多奈川（2025年3月契約）、Helios（2026年3月）、菊川西村（2026年3月）、小千谷（2026年4月）、日本蓄電池14か所（2026年4月）、日出（2026年5月・51MW・あおぞら銀行）、袋井宇刈（2026年7月）、野津（2026年9月・50MW・あおぞら銀行）、日本蓄電池7か所（2026年10月）。公表されていない例は数えていない。</li><li>西郷村の額は、三井住友銀行の発表の表による（契約金額62億円・契約期間20年・総事業費約65億円）。同じ発表の本文には「総額約60億円」ともある。</li><li>野津は、のぞみエナジーの発表（2026年9月14日）による。「あおぞら銀行よりノンリコース・プロジェクトファイナンスによる資金調達を確保」「20年間にわたり消費者物価指数（CPI）に連動した容量収入」。</li><li>図2の1MW あたりの額は、公表の額÷出力（当社の計算）。小千谷100億円÷49MW＝約2.04億円、西郷村62億円÷40MW＝約1.55億円、Helios 約54億円÷50MW＝約1.08億円、袋井 約72億円÷99.9MW＝約0.72億円、菊川 約60億円÷90MW＝約0.67億円。容量（MWh）が公表されているのは、菊川270MWh・袋井280MWh。</li><li>1か所の額の幅は、額を公表した特別高圧の1か所の例（Helios 約54億円〜小千谷100億円）。束ねた高圧の49億円は入れていない。</li></ul>
-<h2>出典</h2>
-<ul><li>【国内最大級】レノバ、静岡県菊川市で 90MW/270MWh の「市場販売型」蓄電所を開発（レノバ・2026年3月31日）<a href="https://www.renovainc.com/news/business/pdf/20260331_01_PRESS.pdf">https://www.renovainc.com/news/business/pdf/20260331_01_PRESS.pdf</a></li><li>系統用蓄電池に関するオフテイク契約の締結について（東京ガス・2024年4月24日）<a href="https://www.tokyo-gas.co.jp/news/press/20240424-01.html">https://www.tokyo-gas.co.jp/news/press/20240424-01.html</a></li><li>福島県西郷村における系統用蓄電池事業向けファイナンス組成について（三井住友銀行・2025年5月27日）<a href="https://www.smbc.co.jp/hojin/financing/sustainable/kokusai/pdf/250527_01.pdf">https://www.smbc.co.jp/hojin/financing/sustainable/kokusai/pdf/250527_01.pdf</a></li><li>本邦系統用蓄電池設備によりフルマーチャントを前提に行う事業に対する本邦初のプロジェクトファイナンス組成について（三菱UFJ銀行・2025年5月7日）<a href="https://www.bk.mufg.jp/info/pdf/full_merchant.pdf">https://www.bk.mufg.jp/info/pdf/full_merchant.pdf</a></li><li>泓徳能源、北海道の系統用蓄電池で54億円調達 日本初の蓄電池グリーンプロジェクトボンド（HDRE・2026年3月19日）<a href="https://kyodonewsprwire.jp/release/202603195986">https://kyodonewsprwire.jp/release/202603195986</a></li><li>国内初の系統用蓄電所開発資金を使途とするプロジェクトボンドの組成について（みずほ証券ほか・2026年4月17日）<a href="https://zaikei.co.jp/releases/3398611/">https://zaikei.co.jp/releases/3398611/</a></li><li>系統用蓄電池事業におけるプロジェクトファイナンスの実行について（日本蓄電池・2026年4月27日）<a href="https://www.nipponchikudenchi.co.jp/news/1629/">https://www.nipponchikudenchi.co.jp/news/1629/</a></li><li>大分県速見郡日出町における系統用蓄電池事業への出資参画に関するお知らせ（伊藤忠エネクス・2026年5月29日）<a href="https://www.itcenex.com/ja/news/2026/20260529.html">https://www.itcenex.com/ja/news/2026/20260529.html</a></li><li>レノバ、約100MWの袋井宇刈蓄電所を着工（レノバ・2026年7月31日）<a href="https://prtimes.jp/main/html/rd/p/000000058.000054933.html">https://prtimes.jp/main/html/rd/p/000000058.000054933.html</a></li><li>のぞみエナジー、大分県臼杵市における196MWh規模の蓄電池プロジェクトファイナンシャル・クローズを達成（のぞみエナジー・2026年9月14日）<a href="https://prtimes.jp/main/html/rd/p/000000001.000190411.html">https://prtimes.jp/main/html/rd/p/000000001.000190411.html</a></li><li>系統用蓄電池事業ファンドの組成及び運営開始のお知らせ（日本蓄電池・2026年10月19日）<a href="https://prtimes.jp/main/html/rd/p/000000115.000161802.html">https://prtimes.jp/main/html/rd/p/000000115.000161802.html</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-financing-cases">https://www.scix.co.jp/column-financing-cases</a></p>]]></content:encoded>
 <category>蓄電所のお金の回り方,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>

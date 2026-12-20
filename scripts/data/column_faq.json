@@ -151,62 +151,6 @@
    "q": "BI保険（事業中断保険）の補償日数と免責期間は、どう決めますか？"
   }
  ],
- "column-equipment.html": [
-  {
-   "a": "接続検討の回答を受けた後に、蓄電池やPCS、付帯設備を変えるときの手続きです。あらためて接続検討が必要かどうかを、連系先の一般送配電事業者に確かめます。OCCTO（電力広域的運営推進機関）が定めた正式な手続きです。高圧用と特別高圧用の依頼書の様式（接続検討要否確認依頼書）が、公開されています。検討料はかからず、回答は原則1か月で、「再検討不要」か「再検討が必要」のどちらかで返ります。",
-   "q": "接続検討の要否確認（要否確認）とは何ですか"
-  },
-  {
-   "a": "多くのケースで変えられます。回答書に書かれた設備の仕様は検討時の前提条件で、その設備を使う義務はありません。回答書が確定させるのは、接続点・連系電圧・工事負担金の概算額・系統側の増強工事という、系統側の条件です。これを変えない範囲なら、事業者側の設備は変更できます。系統への影響がはっきりしないメーカー変更やPCSの仕様変更は、要否確認で確かめます。",
-   "q": "接続検討回答書の蓄電池・PCSは、別のメーカーに変えられますか"
-  },
-  {
-   "a": "典型は、発電出力の増加（50MWを60MWにするなど）、別の変電所への接続点の変更、66kVから154kVへのような連系電圧の変更、系統に与える電気的特性が大きく変わる場合です。再度の接続検討は2〜3か月・約20万円かかります。東北電力ネットワークは、仕様の変更があれば原則として再検討が必要としています。ただ「原則として」なので、要否確認で「不要」と判断される余地は十分にあります。",
-   "q": "要否確認で「再検討が必要」となるのは、どんなときですか"
-  }
- ],
- "column-grid-rules.html": [
-  {
-   "a": "事業化の見込みが低いまま系統の枠だけを押さえる申込みのことです。防災公園、他人の建物がある土地、地目上明らかに転用できない場所などで申し込まれました。これが、本気で事業化を進める事業者の接続検討が渋滞する原因になりました。2025年3月末時点で接続検討申込みの累計は約1.1億kWだったのに対し、連系まで済んだ系統用蓄電池は約23万kWでした。",
-   "q": "系統用蓄電池の「空押さえ」とは"
-  },
-  {
-   "a": "2026年1月5日以降の申込みから、事業用地の調査結果の提出が要件になりました。設置場所の登記簿等の確認結果（地番・地目・面積）、土地所有者名、地権者との対応状況（交渉中・同意取得済み等）です。この段階では、使用権原の取得までは要りません。非FIT/非FIPの系統用蓄電池などは、使用権原を連系承諾から2ヶ月以内に書類で示します。",
-   "q": "系統用蓄電池の接続検討申込で、2026年から何が必要ですか"
-  },
-  {
-   "a": "接続検討の申込時に、事業者が「上位系統増強の受容性の有無」と「工事費負担金の上限額」を示す仕組みです。検討の途中でその条件を超えると分かった段階で、速やかに「否」と回答されます。配電系統に連系する高圧の発電等設備から2026年4月に始まりました。特別高圧の導入時期は、本文を書いた2026年4月時点では未定です。",
-   "q": "「工事費負担金の上限額」の事前提示とは"
-  }
- ],
- "column-grid.html": [
-  {
-   "a": "工事費負担金は、事業者専用の電源線の敷設などを全額事業者が負う「特定負担」と、エリア全体の基幹系統の増強を託送料金で回収する「一般負担」に分かれます。最寄りの送電鉄塔や変電所から遠いと数kmの専用線が要り、費用が桁違いに膨らみます。増強の要らない空き容量のある系統に接続できるかどうかで、工事費負担金は数億円から数十億円まで変わります。",
-   "q": "工事費負担金の一般負担と特定負担とは"
-  },
-  {
-   "a": "一般送配電事業者への事前相談は無料で、接続検討の申込みは1件あたり約20万円です。回答書は原則、500kW未満で2ヶ月、それ以上で3ヶ月で届き、申込みが集中すると長くなります。回答書には連系の可否、必要な工事の概要、概算工期、工事費負担金が書かれ、有効期限は1年間です。",
-   "q": "接続検討の費用と、回答が出るまでの期間は"
-  },
-  {
-   "a": "蓄電池は充電と放電の両方向で系統に影響するからです。充電時の順潮流は電圧の低下を、放電時の逆潮流は電圧の上昇を起こします。逆潮流だけの太陽光と違い、双方向の空き容量が要ります。北海道エリアでは、順潮流側の空き容量不足が深刻になっています。「N-1充電停止装置」の設置や「早期連系追加対策」（2025年4月開始）が導入されています。",
-   "q": "蓄電池の系統接続が太陽光より難しいのはなぜですか"
-  }
- ],
- "column-nonfirm.html": [
-  {
-   "a": "2023年4月以降は、ローカル系統を含め、10kW未満の低圧を除く原則すべての新規接続にノンファーム型接続が適用されています。現在開発中の蓄電池案件は、ほぼ全てがノンファーム型接続です。系統混雑時の出力制御の方法は、段階的に変わってきました。当初（2021年1月〜2022年12月）は、ノンファーム電源だけが一律に制御されていました。2022年12月21日からは、調整電源を活用する「再給電方式（調整電源の活用）」が適用されています。2023年12月28日からは、調整電源以外も含むすべての電源を一定の順序で制御する「再給電方式（一定の順序）」が適用されています。",
-   "q": "ノンファーム型接続はいつから、どの接続に適用されていますか？"
-  },
-  {
-   "a": "同意書には「本契約を締結することで、容量市場および需給調整市場に参加できない場合は、これを容認すること。」という文言が含まれます。これは将来の制限可能性に対する法的な留保で、現時点での一律禁止ではありません。容量市場では、2027年度〜2029年度のメインオークションで、ノンファーム電源の参加が認められています。需給調整市場でも、当面（2028年度まで）は認められています。ただし、どちらも年度ごとに判断される暫定的な措置で、恒久的な権利ではありません。",
-   "q": "ノンファーム型接続の同意書には何が書かれていますか？容量市場・需給調整市場に参加できなくなりますか？"
-  },
-  {
-   "a": "ノンファーム型接続の放電側の制御は、系統混雑時にオンラインで放電が抑制されるもので、比較的予見できます。N-1電制（転送遮断）は、N-1故障が起きたときに蓄電池の出力を瞬時に遮断するものです。充電側には、N-1充電停止装置の設置が要ります。充電側の制限はN-1故障という突発的な出来事に連動するため、放電側とは性質が違います。故障の頻度は、接続検討回答書の「N-1故障実績」に書かれています。「0.667回/年」なら、3年間で2回の故障実績があるという意味です。",
-   "q": "N-1電制とノンファーム型接続の出力制御は、どう違いますか？"
-  }
- ],
  "column-om.html": [
   {
    "a": "高圧以上の蓄電所では、電気主任技術者の選任が必須です。自社選任と外部選任があります。選任に代えて保安管理業務を委託する制度が、外部委託承認制度（電気事業法施行規則第52条第2項）です。使えるのは、出力5,000kW未満の太陽電池発電所又は蓄電所で、電圧7,000V以下で連系等をするものに限られます。特別高圧の蓄電所は、自社選任か外部選任（または統括・兼任承認）の二択です。外部委託では、保安業務担当者が原則2時間以内に担当の事業場へ着けることが要ります（2時間ルール）。受託できる事業場の換算値（点数）の合計が、33を超えないことも要ります。",
@@ -383,58 +327,6 @@
    "q": "How long should business interruption (BI) insurance cover a battery storage site?"
   }
  ],
- "en/column-equipment.html": [
-  {
-   "a": "It is the procedure for checking with the general transmission and distribution company at the connection point whether a new connection study is needed when you change all or part of the equipment — the battery, the PCS or ancillary equipment — after receiving a connection study response. It is an official procedure set by OCCTO, with request forms published for high-voltage and extra-high-voltage applications. There is no study fee, the response normally takes about one month, and it comes back as either \"no re-study required\" or \"re-study is required.\"",
-   "q": "What is a connection study necessity confirmation in Japan?"
-  },
-  {
-   "a": "In most cases, yes. The equipment specifications in the response are preconditions at the time of the study, not an obligation to use that equipment. What the response confirms are grid-side conditions — the connection point, the interconnection voltage, the estimated construction cost contribution and the grid-side reinforcement works — and developer-side equipment can be changed as long as those stay the same. A manufacturer change or PCS specification change whose grid impact is unclear goes through the necessity confirmation.",
-   "q": "Can I change the battery or PCS manufacturer after receiving the connection study response?"
-  },
-  {
-   "a": "Typical cases are an output increase (for example from 50MW to 60MW), a change of connection point to a different substation, a change of interconnection voltage such as from 66kV to 154kV, and significant changes to the electrical characteristics affecting the grid. A new connection study takes 2-3 months and costs approximately 200,000 yen. Tohoku Electric Power Network says a specification change requires a new study \"in principle,\" which leaves room for the necessity confirmation to find it \"not required.\"",
-   "q": "When is a new connection study required, and what does it cost?"
-  }
- ],
- "en/column-grid-rules.html": [
-  {
-   "a": "They are applications that hold grid capacity without a realistic plan to build: disaster prevention parks, land with others' buildings, or sites that clearly cannot be converted under their land classification. They created backlogs for developers who were actually advancing projects. As of end of March 2025, cumulative connection study applications were about 110GW, while only about 230MW of grid-scale batteries had completed grid connection.",
-   "q": "What are \"speculative reservations\" of grid capacity in Japan?"
-  },
-  {
-   "a": "From applications submitted on or after January 5, 2026: registry confirmation results for the site (lot number, land classification, area), the land owner's name, and the status of dealings with landowners. Usage rights are not yet required at this stage. For non-FIT/non-FIP grid-scale storage and similar facilities, they must be proven within two months of connection consent.",
-   "q": "What land documents does a connection study application need from 2026?"
-  }
- ],
- "en/column-grid.html": [
-  {
-   "a": "The construction cost contribution splits into \"specific charges\" (dedicated power lines for the developer's exclusive use, fully borne by the developer) and \"general charges\" (trunk grid reinforcement for the whole area, recovered through wheeling charges). A site far from the nearest transmission tower or substation needs several kilometers of dedicated line, and costs balloon by orders of magnitude. Whether the battery can connect to a grid with available capacity, with no reinforcement, moves the contribution from several hundred million to several billion yen.",
-   "q": "What are specific charges and general charges in Japan's grid connection costs?"
-  },
-  {
-   "a": "A preliminary consultation with the general transmission and distribution company is free; a formal connection study costs about ¥200,000 per case. The response comes in 2 months in principle for projects under 500kW and 3 months for larger ones, and takes longer when applications pile up. It states connection feasibility, the outline of required works, the estimated construction period and the construction cost contribution, and is valid for one year.",
-   "q": "How much does a grid connection study cost in Japan, and how long does it take?"
-  },
-  {
-   "a": "A battery affects the grid in both directions. Charging (forward flow) causes voltage drop and discharging (reverse flow) causes voltage rise, so unlike solar, which only needs reverse-flow capacity, a battery needs available capacity both ways. In Hokkaido the shortage of forward-flow capacity has become severe, and \"N-1 charging cutoff devices\" and \"early connection additional measures\" (from April 2025) have been introduced.",
-   "q": "Why is grid interconnection harder for batteries than for solar?"
-  }
- ],
- "en/column-nonfirm.html": [
-  {
-   "a": "The non-firm connection consent form includes the language \"By executing this contract, the applicant accepts that participation in the capacity market and balancing market may not be possible.\" This is a legal reservation for future restriction possibilities, not a blanket prohibition at present. Non-firm power sources are permitted to participate in the FY2027-2029 capacity market main auctions and in the balancing market for the time being (until FY2028), but both are provisional measures decided on a fiscal year basis, not permanent rights.",
-   "q": "Can a battery on a non-firm connection still participate in the capacity and balancing markets?"
-  },
-  {
-   "a": "Under non-firm congestion management, discharge is curtailed online during grid congestion, which is relatively predictable. N-1 transfer tripping instantly cuts off battery output when an N-1 fault occurs, and on the charging side an N-1 charging stop device is required. Charging-side restrictions are linked to sudden N-1 fault events, so they differ in nature from discharge-side curtailment. The frequency is shown as \"N-1 fault records\" in the connection study response: \"0.667 times/year\" means 2 faults occurred over 3 years.",
-   "q": "How is N-1 transfer tripping different from non-firm curtailment?"
-  },
-  {
-   "a": "No. The LDA (Long-Term Decarbonized Power Source Auction) operates within the capacity market framework, and since non-firm power sources are permitted in the capacity market, LDA bidding is also possible. All new connections since April 2023 are in principle non-firm, and 30 battery projects (1,092MW) were awarded in the 1st LDA (January 2024) and 961MW of batteries in the 2nd LDA (January 2025), so non-firm connected projects are considered to have been awarded in the LDA.",
-   "q": "Does a non-firm connection prevent LDA bidding?"
-  }
- ],
  "en/column-om.html": [
   {
    "a": "For HV storage facilities and above, appointing a licensed chief electrical engineer is mandatory. The outsourcing-approval scheme (Art. 52(2) of the Enforcement Regulation of the Electricity Business Act) is available only to solar power plants or storage facilities with output below 5,000 kW that interconnect at 7,000 V or below, so an EHV facility must choose between in-house and external appointment (or consolidated / concurrent-duty approval). Outsourcing also carries the two-hour rule for reaching the site and a cap of 33 on the sum of converted site values.",
@@ -605,54 +497,6 @@
   {
    "a": "取决于想覆盖的情景：仅覆盖部分损为90〜120天，覆盖至中度损为180天，覆盖至全损为240〜365天。实务上取得90天、180天、365天三份报价，比较保险费与补偿额的取舍。免赔期方面，14天是BESS行业的全球标准。",
    "q": "储能电站的事业中断保险（BI）赔付天数如何决定？"
-  }
- ],
- "zh-column-equipment.html": [
-  {
-   "a": "是在取得接入系统研究答复后，若变更储能电池、PCS或附属设备，向并网所在的一般输配电企业确认是否需要重新进行接入系统研究的手续。这是OCCTO（电力广域运营推进机构）所定的正式手续，公开了高压用与特别高压用的申请书格式。必要性确认本身不收研究费，回复原则1个月，结果为“无需重新研究”或“需要重新研究”二者之一。",
-   "q": "日本的接入系统研究必要性确认是什么？"
-  },
-  {
-   "a": "多数情形下可以。答复书所载的设备规格是研究时的前提条件，并不强制使用该设备。答复书确定的是接入点、并网电压、并网工程费分摊的概算额、电网侧所需的增强工程这些电网侧的条件，在不改变这些条件的范围内，企业侧的设备可以变更。是否影响电网不明确的厂商变更或PCS规格变更，通过必要性确认来确认。",
-   "q": "接入系统研究答复后，能否更换储能电池或PCS的厂商？"
-  },
-  {
-   "a": "典型情形是发电出力增加（如50MW扩至60MW）、改接到别的变电站、并网电压由66kV改为154kV，以及对电网的电气特性大幅改变。再次接入系统研究的周期为2〜3个月，费用约20万日元。东北电力网络称规格变更“原则上”须重新研究，但既为“原则上”，以必要性确认判定为“不需要”的余地充分存在。",
-   "q": "什么情况下需要重新进行接入系统研究？费用多少？"
-  }
- ],
- "zh-column-grid-rules.html": [
-  {
-   "a": "指事业化可能性低、只占住电网容量的申请，例如防灾公园、有他人建筑物的土地、地目上明显无法转用的场所。这类申请使认真推动事业化的企业的接入系统研究陷入积压。截至2025年3月底，接入系统研究申请累计约1.1亿kW，而实际完成并网的电网级储能仅约23万kW。",
-   "q": "日本电网的“空占”是什么"
-  },
-  {
-   "a": "企业在申请接入系统研究时，提示“上位系统增强的可受容性有无”与“并网工程费分摊的上限额”。审查途中判明将超过所提示的条件时，即迅速回复“否”。连接配电系统的高压发电等设备自2026年4月起开始；特别高压（日本的电压分类）的导入时期，在本文写作的2026年4月时点尚未确定。",
-   "q": "“上限额事前提示”制度是什么"
-  }
- ],
- "zh-column-grid.html": [
-  {
-   "a": "并网工程费分摊分为两类：企业专用电源线敷设等、全额由企业负担的“特定负担”，以及全区域基干电网增强、通过输配电费用回收的“一般负担”。距最近的输电铁塔或变电站较远时，需敷设数km专用线，费用呈数量级膨胀。能否接入无需增强、尚有可用容量的电网，会让并网工程费分摊在数亿日元到数十亿日元之间变动。",
-   "q": "并网工程费分摊的“特定负担”与“一般负担”是什么？"
-  },
-  {
-   "a": "向一般输配电企业的事前咨询免费，正式的接入系统研究每件约20万日元。答复原则上不足500kW为2个月，其余为3个月，申请集中时会更长。答复书载明并网可否、所需工程概要、概算工期与并网工程费分摊，有效期为1年。",
-   "q": "日本的接入系统研究（接続検討）要花多少钱、多长时间？"
-  },
-  {
-   "a": "因为储能在充电与放电两个方向都会影响电网。充电时的顺潮流引起电压下降，放电时的逆潮流引起电压上升；光伏只需逆潮流的容量，储能则需要双向的可用容量。北海道分区顺潮流侧的可用容量不足趋于严重，已导入“N-1充电停止装置”与“早期连系追加对策”（2025年4月开始）。",
-   "q": "为什么储能并网比光伏更难？"
-  }
- ],
- "zh-column-nonfirm.html": [
-  {
-   "a": "同意书中含有\"缔结本合同，即表示对无法参与容量市场及辅助服务市场的情形予以容认。\"的文字。这是对未来限制可能性的法律保留，并非现阶段的一律禁止。容量市场在2027年度〜2029年度的主拍卖中、辅助服务市场在当前（至2028年度）准许非确定性电源参与，但两者均为逐年度判断的暂定措施，并非恒久权利。",
-   "q": "非确定性并网的同意书写了什么？还能参与容量市场、辅助服务市场吗？"
-  },
-  {
-   "a": "非确定性并网的放电侧控制，是电网拥堵时在线抑制放电，相对可预见。N-1出力控制（转送切断）是发生N-1故障时瞬时切断储能的出力；充电侧则要求设置N-1充电停止装置。充电侧的限制联动于N-1故障这一突发事件，与放电侧性质不同。故障频率载于接入系统研究答复书的\"N-1故障记录\"，例如\"0.667次/年\"意味着3年内有2次故障记录。",
-   "q": "N-1出力控制（转送切断）与非确定性并网的出力控制有何不同？"
   }
  ],
  "zh-column-om.html": [

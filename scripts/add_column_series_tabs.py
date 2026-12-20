@@ -151,8 +151,13 @@ SERIES = [
         ("bidding-ceiling-market", "bars", "市場", "Market", "市场"),
         ("bidding-ceiling-monitoring", "search", "監視", "Monitoring", "监视"),
     ]),
-    ("COLUMN 51", [
-        ("study-reply", "home", "入口", "Overview", "导读"),
+    ("COLUMN 04", [
+        ("grid", "home", "費用と年数", "Cost & time", "费用与工期"),
+        ("grid-charging", "battery", "充電の制限", "Charging limit", "充电限制"),
+        ("grid-rules", "law", "決まり", "New rules", "新规则"),
+        ("nonfirm", "pulse", "混む電線", "Non-firm", "非确定"),
+        ("equipment", "switch", "機器の変更", "Equipment", "设备变更"),
+        ("study-reply", "doc", "回答書", "Study reply", "答复书"),
         ("study-reply-2", "book", "読み方", "Reading", "读法"),
         ("study-reply-3", "check", "承諾", "Approval", "承诺"),
         ("study-reply-4", "bars", "数字", "Numbers", "数字"),
@@ -384,6 +389,7 @@ NUM_AS = {
     "COLUMN 44": ["COLUMN 44", "44-2", "44-3", "44-6", "44-4", "44-5"],
     "COLUMN 28": ["COLUMN 28", "28-2", "28-4", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
     "COLUMN 40": ["COLUMN 40", "40-2", "40-3", "40-4", "COLUMN 49", "COLUMN 49-2", "COLUMN 49-3", "COLUMN 49-4", "COLUMN 08"],
+    "COLUMN 04": ["COLUMN 04", "04-2", "COLUMN 09", "COLUMN 11", "COLUMN 06", "COLUMN 51", "COLUMN 51-2", "COLUMN 51-3", "COLUMN 51-4"],
 }
 
 
