@@ -4815,7 +4815,7 @@ def ez_tiles_html(ez, lang, slug="all", code="1-0"):
                        "a", "決まった値段（速報値）" if J else "settled (preliminary)"))
     out.append(ez_tile((("%sの見通し" % T["tday"]) if J else "Outlook for %s" % T["tday"]) if T["tday"] else ("次の日の見通し" if J else "Next-day outlook"), yen(tt[0]) if tt else ("出していません" if J else "Not shown"),
                        rng(tt) if tt else nw, "f", "見通し" if J else "outlook"))
-    out.append(ez_tile((("これから1週間（%s）" % T["wk"]) if J else "Next 7 days (%s)" % T["wk"]) if T["wk"] else ("これから1週間" if J else "Next 7 days"), (yen(ww[0]) + ("前後" if J else "")) if ww else ("出していません" if J else "Not shown"),
+    out.append(ez_tile((("これから1週間（%s）" % T["wk"]) if J else "Next 7 days (%s)" % T["wk"]) if T["wk"] else ("これから1週間" if J else "Next 7 days"), (("約" if J else "") + yen(ww[0])) if ww else ("出していません" if J else "Not shown"),
                        rng(ww) if ww else nw, "f", "見通し" if J else "outlook"))
     if pm is not None and mt is not None:
         v = ("%s → %s<small>円/kW・30分</small>" % (format(pm, ".2f"), format(mt, ".2f"))) if J else "%s → %s<small> yen/kW·30 min</small>" % (format(pm, ".2f"), format(mt, ".2f"))
@@ -5320,7 +5320,7 @@ EZ_JS = r"""
     if(cur.mk==='e'){if(!r){h='';}else{
       h+=tile(JA?(T.eday+'の値段'):('Price on '+T.eday),yen(r[3]),nn(r[2])?(JA?('直近7日の平均 '+f2(r[2])+'円'):('Last 7 days, average: '+f2(r[2])+' yen')):'','a',JA?'決まった値段（速報値）':'settled (preliminary)');
       h+=tile(T.tday?(JA?(T.tday+'の見通し'):('Outlook for '+T.tday)):(JA?'次の日の見通し':'Next-day outlook'),r[4]?yen(r[4][0]):NS_,r[4]?rng(r[4]):NW,'f',JA?'見通し':'outlook');
-      h+=tile(T.wk?(JA?('これから1週間（'+T.wk+'）'):('Next 7 days ('+T.wk+')')):(JA?'これから1週間':'Next 7 days'),r[5]?(yen(r[5][0])+(JA?'前後':'')):NS_,r[5]?rng(r[5]):NW,'f',JA?'見通し':'outlook');
+      h+=tile(T.wk?(JA?('これから1週間（'+T.wk+'）'):('Next 7 days ('+T.wk+')')):(JA?'これから1週間':'Next 7 days'),r[5]?((JA?'約':'')+yen(r[5][0])):NS_,r[5]?rng(r[5]):NW,'f',JA?'見通し':'outlook');
       h+=tile(JA?('先月（'+T.pmon+'）→ 今月ここまで'):('Last month ('+T.pmon+') → this month so far'),(nn(r[0])&&nn(r[1]))?(f2(r[0])+' → '+f2(r[1])+'<small>'+UNIT()+'</small>'):'—',trend(r[0],r[1]),'a');}}
     else if(r){
       h+=tile(JA?(T.jday+'の値段（1日の平均）'):('Price on '+T.jday+' (daily average)'),yen(r[3]),nn(r[2])?(JA?('直近7日の平均 '+f2(r[2])+'円/kWh'):('Last 7 days, average: '+f2(r[2])+' yen/kWh')):'','a',JA?'決まった値段':'settled');
@@ -5333,7 +5333,7 @@ EZ_JS = r"""
         :('In the balancing market, grid companies buy “standby” from power plants and batteries. Price = what 1 kW of standby earns for 30 minutes (yen per kW per 30 minutes). Selected: '+Z.short[cur.code]+' = '+(T.hint[cur.code]||'')+'.'))
       :(JA?'卸電力市場は、電気そのものを売り買いする市場です。値段は 1kWh あたり（円）。4時間の値差は、蓄電池が安い時にためて高い時に出す時の、値段の差の目安です。':'The wholesale market is where electricity itself is traded. Price per kWh (yen). The 4-hour spread is a rough guide to the price gap a battery could work between cheap and dear hours.');
     var un=document.getElementById('ez-unit');if(un)un.textContent=cur.mk==='e'?(JA?'値段の単位 円/kW・30分 ＝ 1kW を30分待機させた時の額です。':'Unit: yen per kW per 30 minutes = what 1 kW of standby earns for 30 minutes.')
-      :(JA?'値段の単位 円/kWh ＝ 電気を1kWh 使った時の値段です。':'Unit: yen per kWh = the price of 1 kWh of electricity.');}
+      :(JA?'値段の単位 円/kWh ＝ 電気 1kWh を、市場で売り買いする時の値段です。':'Unit: yen per kWh = the price of 1 kWh of electricity traded in the market.');}
   function diff(){var k=cur.mk==='e'?2:2,best=null,low=null;D.slugs.forEach(function(s){var r=row(s);if(!r||!nn(r[k]))return;if(!best||r[k]>row(best)[k])best=s;if(!low||r[k]<row(low)[k])low=s;});
     var p=document.getElementById('ez-diff');if(!p)return;if(!best||!low||best===low){p.textContent='';return;}
     p.textContent=JA?('直近7日の平均で、いちばん高いのは'+name(best)+'（'+f2(row(best)[k])+UNIT()+'）、いちばん安いのは'+name(low)+'（'+f2(row(low)[k])+UNIT()+'）です。管区を押すと、上の数字がその管区に替わります。')
