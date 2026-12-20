@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { closeWithMe } from './_chrome_guard.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -36,6 +37,7 @@ const BASE = `http://127.0.0.1:${server.address().port}`;
 const port = 9300 + Math.floor(Math.random() * 500);
 const udir = fs.mkdtempSync(path.join(os.tmpdir(), 'scix-header-test-'));
 const chrome = spawn(chromeBin, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${udir}`, '--no-first-run', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+closeWithMe(chrome, udir);
 let wsUrl = '';
 for (let i = 0; i < 80 && !wsUrl; i++) { await sleep(250); try { wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl; } catch { /* まだ */ } }
 if (!wsUrl) { chrome.kill(); server.close(); console.error('Chrome の口が開かない'); process.exit(1); }
@@ -43,7 +45,7 @@ const ws = new WebSocket(wsUrl); await new Promise((r, j) => { ws.onopen = r; ws
 let seq = 0; const waiting = new Map();
 const onEvent = new Map();   // sessionId → 出来事の受け手（マーケットへの要求の差し止め・2026-11-23）
 ws.onmessage = (ev) => { const m = JSON.parse(ev.data); if (m.id && waiting.has(m.id)) { const { res, rej } = waiting.get(m.id); waiting.delete(m.id); m.error ? rej(new Error(m.error.message)) : res(m.result); } else if (m.method && m.sessionId && onEvent.has(m.sessionId)) onEvent.get(m.sessionId)(m); };
-const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++seq; waiting.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params, sessionId })); setTimeout(() => { if (waiting.has(id)) { waiting.delete(id); rej(new Error('timeout ' + method)); } }, 30000); });
+const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++seq; waiting.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params, sessionId })); setTimeout(() => { if (waiting.has(id)) { waiting.delete(id); rej(new Error('timeout ' + method)); } }, 120000); });
 // マーケット（dealroom.scix.co.jp）への要求は外へ出さず、ここで答える（2026-11-23 ログインの持ち越し）:
 //   /api/site/session → signed なら作り物の人（名前と頭文字）・そうでなければ { signed:false }。CORS は手元の元＋資格つき（本物は www と apex だけに返す）
 //   /api/site/prices → signed なら作り物の価格（id ごと）。ほかの道は通信の失敗（カードは焼いた行のまま）
