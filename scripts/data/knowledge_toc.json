@@ -618,6 +618,33 @@
             "en": "Measuring flood risk in money",
             "zh": "用金额衡量水灾风险"
           }
+        },
+        {
+          "slug": "hazard-eal-calc",
+          "of": "hazard-eal",
+          "t": {
+            "ja": "川沿いの2MWを円にする",
+            "en": "A riverside 2MW plant in yen",
+            "zh": "把河边的2MW换算成日元"
+          }
+        },
+        {
+          "slug": "hazard-eal-quake",
+          "of": "hazard-eal",
+          "t": {
+            "ja": "地震・津波と、撤退の線",
+            "en": "Earthquakes, tsunamis and when to walk away",
+            "zh": "地震・海啸与撤退的线"
+          }
+        },
+        {
+          "slug": "hazard-eal-check",
+          "of": "hazard-eal",
+          "t": {
+            "ja": "候補地1件を、1日で見る",
+            "en": "Checking one site in a day",
+            "zh": "1天看完1处候选地"
+          }
         }
       ]
     },
@@ -1979,6 +2006,60 @@
           }
         },
         {
+          "slug": "om-engineer",
+          "of": "om",
+          "t": {
+            "ja": "主任技術者を、外に任せられるか",
+            "en": "Can you outsource the chief electrical engineer?",
+            "zh": "主任技术者能否外包"
+          }
+        },
+        {
+          "slug": "om-workload",
+          "of": "om",
+          "t": {
+            "ja": "外の主任技術者の受け持ちと2時間の線",
+            "en": "One engineer's load, and the 2-hour reach",
+            "zh": "外包技术者的负责量与2小时线"
+          }
+        },
+        {
+          "slug": "om-downtime",
+          "of": "om",
+          "t": {
+            "ja": "止まると、1日いくら失うか",
+            "en": "What a day of downtime costs",
+            "zh": "停运1天损失多少"
+          }
+        },
+        {
+          "slug": "om-replace",
+          "of": "om",
+          "t": {
+            "ja": "電池やPCSを替える前の4つ",
+            "en": "Four checks before replacing equipment",
+            "zh": "更换设备前的4项确认"
+          }
+        },
+        {
+          "slug": "om-network",
+          "of": "om",
+          "t": {
+            "ja": "通信が切れた時、だれが直すか",
+            "en": "Who fixes lost communications?",
+            "zh": "通信断了谁来修"
+          }
+        },
+        {
+          "slug": "om-fire",
+          "of": "om",
+          "t": {
+            "ja": "火事の事例と、消防・国・保険への届け",
+            "en": "Fires, and what to report to whom",
+            "zh": "火灾事例与报告对象"
+          }
+        },
+        {
           "slug": "bess-insurance",
           "main": true,
           "num": "18",
@@ -1986,6 +2067,33 @@
             "ja": "動かしている間に入る、6つの保険",
             "en": "Six insurances during operation",
             "zh": "运营期间的6种保险"
+          }
+        },
+        {
+          "slug": "bess-insurance-amount",
+          "of": "bess-insurance",
+          "t": {
+            "ja": "保険金額は、建て直す額で決める",
+            "en": "Setting the sum insured at rebuild cost",
+            "zh": "按重建金额定保险金额"
+          }
+        },
+        {
+          "slug": "bess-insurance-bi",
+          "of": "bess-insurance",
+          "t": {
+            "ja": "止まった間の売上を補う保険",
+            "en": "Covering lost revenue while stopped",
+            "zh": "补偿停运期间销售额的保险"
+          }
+        },
+        {
+          "slug": "bess-insurance-claim",
+          "of": "bess-insurance",
+          "t": {
+            "ja": "事故の後、保険金が出るまで",
+            "en": "From accident to insurance payout",
+            "zh": "事故后到拿到保险金"
           }
         }
       ]

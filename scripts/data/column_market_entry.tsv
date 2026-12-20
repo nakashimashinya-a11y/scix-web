@@ -147,3 +147,15 @@ column	dest	top	end
 /column-bess-buyer-questions-equipment	/catalog/type/rights	機器と名義の移し方は、権利渡しの案件を買う時に効いてきます。	機器と名義の移し方が分かったら、権利渡しの案件を見ておけます。
 /column-bess-buyer-questions-operating	/catalog/type/completed	稼働率と精算書を訊くのは、完成して引き渡される蓄電所です。	稼働率の訊き方が分かったら、完成して引き渡される蓄電所を見ておけます。
 /column-bess-buyer-questions-unasked	/	この記事の5つは、売り案件の一覧でどの段の案件を見る時にも訊けます。	訊き漏れやすい5つが分かったら、売り案件を一覧で見ておけます。
+/column-om-engineer	/catalog/type/completed	O&Mの取り決めが要るのは、完成して動き出した蓄電所です。	主任技術者の任せ方が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-om-workload	/catalog/type/completed	O&Mの取り決めが要るのは、完成して動き出した蓄電所です。	受け持ちの線が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-om-downtime	/catalog/type/completed	O&Mの取り決めが要るのは、完成して動き出した蓄電所です。	止まった時の損が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-om-replace	/catalog/type/completed	O&Mの取り決めが要るのは、完成して動き出した蓄電所です。	替える前の4つが分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-om-network	/catalog/type/completed	O&Mの取り決めが要るのは、完成して動き出した蓄電所です。	引き渡しで受け取る物が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-om-fire	/catalog/type/completed	O&Mの取り決めが要るのは、完成して動き出した蓄電所です。	火事の届けが分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-bess-insurance-amount	/catalog/type/completed	この記事の保険を手当てするのは、完成した蓄電所のオーナーです。	保険金額の決め方が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-bess-insurance-bi	/catalog/type/completed	この記事の保険を手当てするのは、完成した蓄電所のオーナーです。	休業の保険の掛け方が分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-bess-insurance-claim	/catalog/type/completed	この記事の保険を手当てするのは、完成した蓄電所のオーナーです。	事故の後の流れが分かったら、完成して引き渡される蓄電所を見ておけます。
+/column-hazard-eal-calc	/	災害リスクの測り方は、売り案件の場所を見るときにも使えます。	損を円にする数え方が分かったら、売り案件の場所を一覧で見られます。
+/column-hazard-eal-quake	/	災害リスクの測り方は、売り案件の場所を見るときにも使えます。	撤退の線が分かったら、売り案件の場所を一覧で見られます。
+/column-hazard-eal-check	/	災害リスクの測り方は、売り案件の場所を見るときにも使えます。	候補地の見方が分かったら、売り案件の場所を一覧で見られます。
