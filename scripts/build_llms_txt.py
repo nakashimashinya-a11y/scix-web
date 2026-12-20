@@ -45,7 +45,7 @@ MARKET = {
 # 区画: (鍵, 見出し)。頁の振り分けは section_of()。
 SECTIONS = [
     ("data", "売り案件の市場データ（Market data: BESS projects for sale in Japan）"),
-    ("notes", "月の市場ノートと市場データ（Monthly market notes）"),
+    ("notes", "市場リサーチ: 市場ノートと市場データ・2MW の蓄電所の売上（Market research: market notes, market data and 2MW plant revenue）"),
     ("market", "蓄電所マーケット・登録なしで見られる案件の一覧（Chikudensho Market: project list without registration, prices after registration）"),
     ("pillar", "柱の頁（Guides and main pages）"),
     ("press", "プレスリリース（Press releases）"),
@@ -101,6 +101,8 @@ def section_of(url):
         return "data"
     if bare == "/research" or bare.startswith("/research/"):
         return "notes"
+    if re.match(r"^/column-bess-earnings(?:-[a-z]+)?$", bare):   # 2MW の蓄電所は、どこで、いくら稼げるか（2026-12-20〜 市場リサーチの柱・住所は column- のまま）
+        return "notes"
     if bare == "/projects" or bare.startswith("/projects-"):
         return "market"
     if bare.startswith("/newsroom/"):                 # プレスリリース1本ごとの頁（scripts/build_newsroom.py。一覧の頁 /newsroom は柱の頁のまま）
@@ -120,6 +122,12 @@ def issue_key(url):
         return (0, 0)
     if p == "/research/flash":                       # 毎日更新の速報は入口の次（2026-11-23・市場の頁は速報と月号の2本）
         return (0, 1)
+    if p == "/column-bess-earnings":                 # 2MW の蓄電所の柱（2026-12-20）: 入口 → 選んで比べる → 7つの頁（上の帯の3つ目）
+        return (0, 2)
+    if p == "/research/earnings":
+        return (0, 3)
+    if p.startswith("/column-bess-earnings-"):
+        return (0, 4)
     m = re.search(r"^/research/(\d{4})-(\d{2})$", p)
     if m:
         return (1, -(int(m.group(1)) * 100 + int(m.group(2))))

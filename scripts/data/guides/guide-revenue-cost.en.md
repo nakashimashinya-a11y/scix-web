@@ -30,7 +30,7 @@ more: Read more: [3 Revenue Sources for Battery Storage — JEPX, Balancing Mark
 
 ## How much it earns — the area decides
 
-ScienceX calculated, from published data, what one 2 MW / 8 MWh battery storage plant earned in one month — November 2026 — when offered to all markets (Primary Reserve, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2, the composite product and the wholesale power market) plus the capacity market (COLUMN 56).
+ScienceX calculated, from published data, what one 2 MW / 8 MWh battery storage plant earned in one month — November 2026 — when offered to all markets (Primary Reserve, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2, the composite product and the wholesale power market) plus the capacity market (“How much can a 2MW battery storage plant earn?”).
 
 - Revenue was ¥16.41 million in Hokkaido, ¥12.95 million in Tohoku, ¥5.88 million in Tokyo, ¥9.47 million in Chubu, ¥11.27 million in Hokuriku, ¥13.44 million in Kansai, ¥9.26 million in Chugoku, ¥7.63 million in Shikoku and ¥15.07 million in Kyushu (excluding tax, before charges). Multiplied by 12, that is roughly ¥70 million a year in Tokyo and ¥200 million in Hokkaido. The figure moves every month, so read the annual number as a rough guide only.
 - What you keep, after transmission charges, the renewable energy surcharge, exchange fees and stopped days, is ¥14.60 million in Hokkaido, ¥11.29 million in Tohoku, ¥4.75 million in Tokyo, ¥8.34 million in Chubu, ¥9.96 million in Hokuriku, ¥11.86 million in Kansai, ¥8.01 million in Chugoku, ¥6.43 million in Shikoku and ¥13.50 million in Kyushu. The aggregator's fee is not subtracted.
@@ -39,10 +39,10 @@ ScienceX calculated, from published data, what one 2 MW / 8 MWh battery storage 
 - The biggest source of revenue differs by area. In Kansai, 75% of revenue comes from Primary Reserve; in Hokkaido, 48% from Tertiary Reserve 2; in Tohoku and Kyushu, Secondary Reserve 2 and the composite product together make up 60–70%.
 - Capacity is credited not on nameplate kW but on expected capacity = installed capacity × derating coefficient. A 4-hour unit is credited at 61–91% of its output, depending on area and month (Tokyo 61–81%; COLUMN 28-2).
 
-COLUMN 56 gives revenue and the breakdown for each area; 56-1 lets you move between months and compare the areas.
+“How much can a 2MW battery storage plant earn?” gives revenue and the breakdown for each area; its page “How much will your plant earn?” lets you move between months and compare the areas.
 
-more: Read more: [How much does a 2MW battery storage plant earn, and how much does it leave you, in your area? (COLUMN 56)](/en/column-bess-earnings)
-more: Compare the areas month by month: [Revenue in your area, and what you keep (56-1)](/en/column-bess-earnings-areas)
+more: Read more: [Where, and how much, can a 2MW battery storage plant earn?](/en/column-bess-earnings)
+more: Compare the areas month by month: [Revenue in your area, and what you keep](/en/column-bess-earnings-areas)
 more: An earlier column that tallied the 12 months from July 2025 to June 2026 (its figures differ from the above): [Read the 12-month tally by area](/en/column-regional-revenue)
 
 ## What it costs to build — read it per kWh
@@ -84,7 +84,7 @@ more: Read more: [20-Year Cash Flow Structure for Battery Business — Understan
 
 - From deliveries on 14 March 2026, the balancing-market cap for primary, secondary-① and the composite product was cut from ¥19.51 to ¥15.00 (secondary-② and tertiary-① stay at ¥7.21; tertiary-② remains uncapped). From the same deliveries, procurement for primary and secondary-① was cut from a 3σ to a 1σ equivalent (about 13% down).
 - From delivery on 1 September 2026, the cap for primary, secondary 1 and the combined product has fallen to 10.00 yen/ΔkW per 30 minutes.
-- The price of standby is set by the amount batteries offer against the amount the grid operators buy. In November 2026, in Hokkaido, Tohoku, Hokuriku, Kansai, Chugoku and Shikoku the batteries on offer still fell short of the amount to buy; in Tokyo, Chubu and Kyushu they exceeded it. As more batteries start operating, prices can fall even in areas where they are high today. Not relying on Primary Reserve alone — combining the composite product, other products and the capacity market — is the shape that keeps earning (56-5).
+- The price of standby is set by the amount batteries offer against the amount the grid operators buy. In November 2026, in Hokkaido, Tohoku, Hokuriku, Kansai, Chugoku and Shikoku the batteries on offer still fell short of the amount to buy; in Tokyo, Chubu and Kyushu they exceeded it. As more batteries start operating, prices can fall even in areas where they are high today. Not relying on Primary Reserve alone — combining the composite product, other products and the capacity market — is the shape that keeps earning.
 - The capacity market comes with obligations. Failure to meet the capacity-securing requirements carries an economic penalty; the floor is not "revenue you receive" but "revenue in exchange for obligations".
 
 more: Read more: [3 Revenue Sources for Battery Storage (Pocket 2, balancing market)](/en/column-revenue)

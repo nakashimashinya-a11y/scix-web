@@ -5,9 +5,9 @@ title: EPRX与日本辅助服务市场指南｜商品、成交结果、上限价
 h1: EPRX与日本辅助服务市场指南
 h1_sub: 商品、成交结果、上限价格与饱和，一页读懂
 description: 一页读懂由EPRX（电力供需调整力交易所）运营的日本辅助服务市场：五项商品、9分区成交结果、上限10日元、另一层天花板“一定额”，以及储能是否饱和。
-columns: zh-column-balancing-market, zh-column-balancing-market-primary, zh-column-balancing-market-future, zh-column-eprx, zh-column-area-data, zh-column-price-cap, zh-column-bidding-ceiling-market, zh-column-bidding-ceiling, zh-column-bidding-ceiling-law, zh-column-bidding-ceiling-calc, zh-column-bidding-ceiling-monitoring, zh-column-balancing-saturation, zh-column-balancing-saturation-volume, zh-column-balancing-saturation-supply, zh-column-balancing-saturation-floor, zh-column-aggregator-fee, zh-column-aggregators, zh-column-aggregators-roster, zh-column-aggregators-volume, zh-column-aggregators-pricing, zh-column-aggregators-switching, zh-column-aggregators-overseas
+columns: zh-column-balancing-market, zh-column-balancing-market-primary, zh-column-balancing-market-future, zh-column-balancing-market-penalty, zh-column-eprx, zh-column-area-data, zh-column-day-ahead, zh-column-price-cap, zh-column-bidding-ceiling-market, zh-column-bidding-ceiling, zh-column-bidding-ceiling-law, zh-column-bidding-ceiling-calc, zh-column-bidding-ceiling-monitoring, zh-column-balancing-saturation, zh-column-balancing-saturation-volume, zh-column-balancing-saturation-supply, zh-column-balancing-saturation-floor, zh-column-aggregator-fee, zh-column-aggregators, zh-column-aggregators-roster, zh-column-aggregators-volume, zh-column-aggregators-pricing, zh-column-aggregators-switching, zh-column-aggregators-overseas
 published: 2026-11-22
-modified: 2026-12-19
+modified: 2026-12-20
 ---
 
 ## @lead
@@ -43,7 +43,7 @@ more: 详见：[辅助服务市场是什么](/zh-column-balancing-market)／[一
 EPRX公开交易数据，可确认哪项商品、在哪一分区、以多少价格成交（EPRX 交易结果：https://www.eprx.or.jp/information/results.php ）。分区是各输配电公司负责的地域，全国共9个。以下是本公司统计的2026年11月平均价格（速报值，日元/kW·30分）。
 
 - 一次调频：全国平均2.90日元。九州4.43日元、北海道4.07日元较高，四国为1.13日元。
-- 离线类别（一次调频中不拉专线的类别）：全国2.80日元。关西5.96日元、北海道5.48日元较高，东京为1.19日元。以上是截至8月的数字；11月，全国的申报增加到类别上限的98%（COLUMN 15-2）。
+- 离线类别（一次调频中不拉专线的类别）：全国2.80日元。关西5.96日元、北海道5.48日元较高，东京为1.19日元。
 - 复合商品：全国2.47日元。九州3.57日元、东北3.27日元较高，四国为0.91日元。
 - 二次调频①：九州的6.82日元，是9个分区、4种商品中最高的。
 
@@ -53,15 +53,15 @@ more: 详见：[辅助服务市场的交易实绩 ― 9个分区的价格](/zh-c
 
 ## 2026年变了什么 — 前一日交易化与上限价格
 
-自2026年3月13日交易分起，一次〜三次①由“周度商品”改为前一日14时投标翌日分的“前一日交易”。交易单位由3小时区块细分为30分时段，二次①至三次②的持续时间统一为30分（一次为5分以上）。同时，一次、二次①、复合商品的上限价由19.51日元降至15日元，一次、二次①的招标量由3σ相当改为1σ相当。
+自2026年3月13日交易分起，一次〜三次①由“周度商品”改为前一日11时30分〜14时投标翌日分的“前一日交易”。交易单位由3小时区块细分为30分时段，二次①至三次②的持续时间统一为30分（一次为5分以上）。同时，一次、二次①、复合商品的上限价由19.51日元降至15日元，一次、二次①的招标量由3σ相当改为1σ相当。
 
 上限随后自2026年9月1日交割起降为10.00日元（EPRX 2026年7月30日公布）。二次②、三次①维持7.21日元，三次②本来就没有上限。下一档7.21日元，附有“若市场竞争状况未见改善”的条件。
 
 运营上要紧的，是与JEPX的逐日取舍。规则是“仅JEPX现货投标后的卖剩量”才能投标辅助服务市场，所以企业每天都要就翌日48个时段，逐一判断“在JEPX出售，还是在辅助服务市场待命”。储能暂停充电的部分，也可以作为上调能力投标（EPRX《利用抽水蓄能或储能设备参与辅助服务市场的处理指南》，日文：https://www.eprx.or.jp/outline/docs/yousuichikudenchi_guide_250401.pdf ）。不过，在哪些时段充电，会改变电池的余量和可投标的量，所以48个时段的充电与投标如何安排，直接左右收益。
 
-例如，在批发市场把电全部卖完、电池放空之后，到下一次充电为止，都不能投二次调频、三次备用和复合商品。因为规定收到指令后要能连续放电30分钟（EPRX《商品要件与交易日程》，日文）。一次调频中面向储能电池的名额没有持续时间的规定，但电池完全放空时也无法响应指令。电池里始终留着30分钟的电（2MW 为 1MWh），放电之后也能继续投标。始终留着30分钟电的销售额，[COLUMN 56](/zh-column-bess-earnings)按分区做了计算。
+例如，在批发市场把电全部卖完、电池放空之后，到下一次充电为止，都不能投二次调频、三次备用和复合商品。因为规定收到指令后要能连续放电30分钟（EPRX《商品要件与交易日程》，日文）。一次调频中面向储能电池的名额没有持续时间的规定，但电池完全放空时也无法响应指令。电池里始终留着30分钟的电（2MW 为 1MWh），放电之后也能继续投标。始终留着30分钟电的销售额，[“2MW 的储能电站能赚多少”](/zh-column-bess-earnings)按分区做了计算。
 
-more: 详见：[今后怎样变化 ― 2027年度已确定的事](/zh-column-balancing-market-future)／[天花板，下调5日元](/zh-column-price-cap)
+more: 详见：[辅助服务市场的日前交易化是什么](/zh-column-day-ahead)／[今后怎样变化 ― 2027年度已确定的事](/zh-column-balancing-market-future)／[天花板，下调5日元](/zh-column-price-cap)
 
 ## 上限10日元改变了什么 — 估算与9月的实际
 
@@ -88,7 +88,7 @@ more: 详见：[另一层天花板](/zh-column-bidding-ceiling)／[从条文读�
 本公司重新通读EPRX与JEPX的公开数据及审议会一手资料并逐一清点，答案是“小的座位已开始被填满，房间仍然很宽”。
 
 - 募集量并没有减到三分之一。2026年度除以2025年度，必要量为0.55，实际投放到市场的一次调频（整体）募集量为0.71，最大的复合商品为0.97。减半的是储能的座位——离线类别（0.45，全国约500MW/时段），离线类别以外的部分为0.99。复合没有像预计（增加五成）那样增加，是因为有一部分在市场之外确保（抽蓄随意合同合计266万kW）。
-- 储能专属额度（离线类别・一次调频的内数）的空余比例，由4〜6月的67.9%降至8月的53%。储能中标量4个月里增至约1.8倍，但填到八成的只有东京，关西、中国、北海道仍大幅空着。离线类别之外的座位要与火力、抽蓄以同样的报价竞争，2026年8月储能在复合商品占9%、在一次调频（整体）占24%、在离线类别以外的部分占9%。
+- 储能专属额度（离线类别・一次调频的内数）的空余比例，由4〜6月的67.9%降至8月的53%。储能中标量4个月里增至约1.8倍，但填到八成的只有东京，关西、中国、北海道仍大幅空着。以上是截至8月的数字；11月，全国的申报增加到类别上限的98%（COLUMN 15-2）。离线类别之外的座位要与火力、抽蓄以同样的报价竞争，2026年8月储能在复合商品占9%、在一次调频（整体）占24%、在离线类别以外的部分占9%。
 - 真正会来的量，只是申请量的一部分。合同申请约3,527万kW（2026年3月末）；按企业自身的计划，2030年度为631万kW，与一次、二次①、复合合起来的容器（约630万kW）几乎同高。
 - 价格的地板不是“火力的3日元”，而是储能在JEPX能赚到的金额：只看傍晚的8个时段，按分区为6〜8日元；摊平到48个时段则是1日元区间。九州在上限仍为15日元时，8月就已降到4.9日元。
 
@@ -96,11 +96,11 @@ more: 详见：[储能饱和了吗](/zh-column-balancing-saturation)／[1σ化�
 
 ## 如何参与 — 交易会员与聚合商
 
-要在辅助服务市场应标，须登记为EPRX的交易会员，并与一般输配电企业签订发电销售合同、隶属于平衡集团。签订发电销售合同的主体与交易会员不必为同一者，可以“业主成为交易会员、运营由聚合商承担”，也可以“聚合商作为交易会员统一参与市场”。作为聚合商参与的公司，须依《电气事业法》向国家备案“特定批发供给事业”（不是许可或登记）；截至2026年10月30日共187家（COLUMN 53）。
+要在辅助服务市场应标，须登记为EPRX的交易会员，并与一般输配电企业签订发电量调整供给合同（除一次调频外还要申报其他商品时，储能电站要单独组成平衡组）。签订发电量调整供给合同的主体与交易会员不必为同一者，可以“业主成为交易会员、运营由聚合商承担”，也可以“聚合商作为交易会员统一参与市场”。作为聚合商参与的公司，须依《电气事业法》向国家备案“特定批发供给事业”（不是许可或登记）；截至2026年10月30日共187家（COLUMN 53）。
 
 前一日交易化之后，48个时段的配分依赖聚合商的运营算法，同一设备的年度收益也会出现差距。费用不能只比费率：同样的费率，计算基准是毛额（总营收）还是净额（市场利润），实得就不同。签约前要确认5点：以书面确认计算基准；费用的适用范围（仅辅助服务市场，还是也含JEPX套利益与容量市场收入）；不平衡罚款由谁负担；合同期限与解约条件；能否披露过去12个月的实际数据（以MW计的收益额、成交率、可用率）。
 
-more: 详见：[EPRX是什么（参与流程）](/zh-column-eprx)／[聚合商费用的“毛额与净额”](/zh-column-aggregator-fee)／[数一数聚合商](/zh-column-aggregators)
+more: 详见：[EPRX是什么（参与流程）](/zh-column-eprx)／[未能履约时 ― 罚款，与资金到账的日子](/zh-column-balancing-market-penalty)／[聚合商费用的“毛额与净额”](/zh-column-aggregator-fee)／[数一数聚合商](/zh-column-aggregators)
 
 ## @next
 
