@@ -73,10 +73,13 @@
 e.p=fetch(e.url,{mode:'cors',credentials:'omit',headers:{Accept:'application/json'}}).then(function(r){return r.ok?r.json():null;}).then(function(j){
 var c=j&&j.cards&&j.cards[0];if(c&&!c.locked&&(c.img==='cover'||c.img==='sat')&&/^[A-Za-z]{1,6}-\d{1,6}$/.test(String(c.id||''))){var i=e.img=new Image();i.fetchPriority='high';
 i.src=m+'/api/open/photo?id='+encodeURIComponent(c.id)+(c.img==='cover'&&typeof c.pv==='string'&&/^[0-9a-z]{1,8}$/.test(c.pv)?'&v='+c.pv:'');}
-return j;});e.p.catch(function(){});}catch(x){}})();</script>
+return j;});e.p.catch(function(){});
+/* 字の形（数十本）は、その1枚が届いてから読む（長くても2.5秒。字の表がすぐ届いた時＝速い回線・2回目の来訪は待たない） */
+var t=Date.now();window.SCIX_FONT=function(l){var d=0,go=function(){if(!d){d=1;l.rel='stylesheet';}};if(Date.now()-t<200)return go();setTimeout(go,2500);
+e.p.then(function(){var i=e.img;if(!i||i.complete)go();else i.onload=i.onerror=go;},go);};}catch(x){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;window.SCIX_FONT?SCIX_FONT(this):this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
 <style>
 :root {
