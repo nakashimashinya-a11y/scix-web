@@ -5246,6 +5246,7 @@ EZ_CSS = """
 #flhero h1{margin:0!important;font-size:1.5rem!important;line-height:1.35!important}
 #flhero .fl-upd{margin:0!important}
 #flhero .fl-upd b{font-size:1rem!important}
+@media (max-width:1099px){#flhero.hero::before{content:none!important;display:none!important}}
 #easy.fl-easy{padding-top:12px!important}
 #easy .md-h{margin-top:6px!important}
 #easy,#more,#today,#outlook,#national,#jepx,#columns,#asof{scroll-margin-top:96px}
