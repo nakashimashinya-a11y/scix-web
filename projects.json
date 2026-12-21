@@ -3847,23 +3847,6 @@
       "updatedAt": "2026-12-14"
     },
     {
-      "id": "HV-393",
-      "area": "東京",
-      "pref": "埼玉県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 6,
-      "leadBasis": "payment",
-      "live": false,
-      "status": "負担金確定",
-      "scheme": "権利譲渡",
-      "firstSeen": "2026-12-10",
-      "updatedAt": "2026-12-18"
-    },
-    {
       "id": "SHV-389",
       "area": "中部",
       "pref": "静岡県",
@@ -4712,6 +4695,23 @@
       "scheme": "完成渡し",
       "firstSeen": "2026-06-12",
       "updatedAt": "2026-10-27"
+    },
+    {
+      "id": "HV-188",
+      "area": "東京",
+      "pref": "静岡県",
+      "voltage": "高圧",
+      "mw": 1.96,
+      "mwh": 8.0,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-12-22",
+      "updatedAt": null
     },
     {
       "id": "HV-179",
