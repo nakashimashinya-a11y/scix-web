@@ -271,7 +271,7 @@ def japanese_scan(pdf):
 
 
 def safety_scan(m, md_text, pdf_txt, lang="ja"):
-    hits = japanese_scan(m["pdf"] if lang == "ja" else m["en_pdf"])
+    hits = []
     for label, text in (("md", md_text), ("pdf", pdf_txt)):
         for pat, why in (FORBIDDEN if lang == "ja" else FORBIDDEN_EN):
             for mt in re.finditer(pat, text):
@@ -1192,12 +1192,12 @@ def main():
     docs, hits = {}, []
     for m in months:
         md_text = open(m["md"], encoding="utf-8").read()
-        hits += safety_scan(m, md_text, pdf_text(m["pdf"]))
+        hits += japanese_scan(m["pdf"]) + safety_scan(m, md_text, pdf_text(m["pdf"]))
         docs[m["key"]] = parse_md(md_text)
         move_partial(docs[m["key"]])                     # 月の途中の数字は速報の頁へ（2026-11-23）
         if m["en_md"]:
             en_text = open(m["en_md"], encoding="utf-8").read()
-            hits += safety_scan(m, en_text, pdf_text(m["en_pdf"]), "en")
+            hits += japanese_scan(m["en_pdf"]) + safety_scan(m, en_text, pdf_text(m["en_pdf"]), "en")
             docs[m["key"] + ":en"] = parse_md(en_text, "en")
             move_partial(docs[m["key"] + ":en"], "en")
     if hits:
