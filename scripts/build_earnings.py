@@ -33,6 +33,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_market_data as bmd  # noqa: E402  頭・下の帯・パンくず・JSON-LD の型は市場リサーチのほかの頁と同じ物
+import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
 from inject_stats import _esc  # noqa: E402
 
 BASE = bmd.BASE
@@ -44,7 +45,7 @@ COMBOS = ["%d%d%d%d" % (p, c, s, w) for p in (1, 0) for c in (1, 0) for s in (1,
 # dataviz の validate_palette.js で検査: 青・緑・橙は色の弱い型でも見分けられる（差 12.6 以上）・灰の卸は「灰に見える」のが狙い・容量は斜線で見分ける。
 C_P, C_C, C_S, C_W, C_K, C_K2 = "#257de0", "#00b894", "#f47230", "#4a4a4a", "#e3e3e3", "#8A8A8A"
 SOURCES = [
-    ("https://www.eprx.or.jp/information/results.php", "電力需給調整力取引所（EPRX）取引結果", "EPRX (balancing market) results"),
+    ("https://www.eprx.or.jp/information/results.php", eprx_credit.credit("ja") + "（EPRX 取引結果）", eprx_credit.credit("en") + " (EPRX trading results)"),
     ("https://www.jepx.jp/", "日本卸電力取引所（JEPX）スポット市場 取引結果", "JEPX day-ahead spot results"),
     ("https://www.occto.or.jp/market-board/market/", "電力広域的運営推進機関（OCCTO）容量市場 メインオークション約定結果", "OCCTO capacity market main auction results"),
 ]

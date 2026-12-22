@@ -52,6 +52,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_reports as brp  # noqa: E402  head・CSS・禁止の語・発行者を共用する
 import build_market_data as bmd  # noqa: E402
+import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
 
 BASE = bmd.BASE
 SRC = os.environ.get("SCIX_FLASH_JSON", os.path.join(os.path.expanduser("~"), ".openclaw", "workspace", "state", "market_flash", "latest.json"))
@@ -330,7 +331,7 @@ def fig_sections(d, lang, figs, ver):
     dn = md_ja if J else md_en
     base = PATH if J else PATH_EN
     E1 = E2 = ""
-    src_e = ("出典: 電力需給調整力取引所（EPRX）公表の取引結果（速報値）。当社集計。" if J else "Source: EPRX trading results (preliminary), aggregated by ScienceX.")
+    src_e = ("出典: %s。使った数: 取引結果（速報値）。" % eprx_credit.credit("ja") if J else "Source: %s Figures used: trading results (preliminary)." % eprx_credit.credit("en"))
     src_j = ("出典: JEPX（卸電力市場）。当社集計。" if J else "Source: JEPX (wholesale electricity market), aggregated by ScienceX.")
     def body(lead, fact, name, cap, src):
         img = '<figure class="rp-fig"><img src="%s/%s.svg?v=%s"%s alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>' % (
@@ -723,6 +724,8 @@ def src_note(o, keys, lang):
         if not s or not s.get("url"):
             continue
         name = s.get("name") if lang == "ja" else SRC_EN.get(k)
+        if k in ("eprx", "need"):   # 取引所（EPRX）のデータは、取引所が示した決まった字で（scripts/eprx_credit.py）
+            name = eprx_credit.credit(lang, "" if k == "eprx" else "調整力必要量") + (("（取引結果の速報値）" if lang == "ja" else " (trading results, preliminary)") if k == "eprx" else "")
         if name:
             items.append('<a href="%s" rel="noopener">%s</a>' % (esc(s["url"].replace("information/requirement.php", "information/requirements_table.php")), esc(name)))   # 束の出典の住所が古い時（404）の直し
     if not items:
@@ -3719,12 +3722,12 @@ def why_block(d, lang, bars=True):
         "数え方: 申し込み＝その管区にある発電所や蓄電池の申し込みの量（30分ごとの平均）／買う量＝その管区の送配電会社が買う量／買われた割合＝買われた量÷申し込みの量／値段＝買われた申し込みの平均（買われた量で重みを付けます）／"
         "幅＝買われた申し込みがあった30分ごとの区切りで、値段（平均）を小さい順に並べた時の、10%の位置〜90%の位置。一次調整力・二次調整力①・二次調整力②・三次調整力①の申し込みと買われた分には、複合商品の申し込みが入ります。そのため、買われた分が買う量を超えることがあります。"
         "需給調整市場は、管区をまたいで買います。そのため、申し込みが足りない管区の不足分は、管区どうしをつなぐ送電線（連系線）の空きの範囲で、ほかの管区の申し込みから入ることがあります。"
-        "{fig}{cap}出典: 需給調整市場の取引結果（速報値）から サイエンスエックス株式会社が集計。" if J else
+        "{fig}{cap}出典: {eprx}。使った数: 取引結果（速報値）。" if J else
         "How it is counted: offers = the volume offered by power plants and batteries in the area (average per 30-minute period); volume sought = the volume the grid company of the area sets out to buy; "
         "share bought = volume bought ÷ volume offered; price = average of the offers that were bought (weighted by volume bought); range = 10th–90th percentile of the average price in 30-minute periods with purchases. "
         "Offers and volumes bought for primary reserve, secondary reserve 1 and 2 and tertiary reserve 1 include offers for the composite product (so the volume bought can exceed the volume sought). "
         "The balancing market buys across areas, so a shortfall in one area can be met by offers from other areas, within the spare room on the lines linking areas (interconnectors). "
-        "{fig}{cap}Source: balancing market trading results (preliminary), aggregated by Science X Inc.").replace("{cap}", esc(why_cap_note(W, lang) + ("" if J else " ")) if why_cap_note(W, lang) else "").replace(
+        "{fig}{cap}Source: {eprx} Figures used: trading results (preliminary).").replace("{eprx}", eprx_credit.credit("ja" if J else "en")).replace("{cap}", esc(why_cap_note(W, lang) + ("" if J else " ")) if why_cap_note(W, lang) else "").replace(
             "{fig}", "" if bars else esc("上の図の棒（直近7日の平均）は、日ごとの値段（平均）を、どの日も同じ重みで平均した値です。ここの数え方（買われた量で重みを付けます。文の中の月の値段はこちら）とは違うので、同じ7日でも数字が違うことがあります。" if J else
                                           "The bars in the panels above (last 7 days, average) average the daily average prices with equal weight per day. That differs from the method here "
                                           "(weighted by volume bought; the monthly prices quoted in the notes use it), so the figures can differ even for the same 7 days. ")),
@@ -3765,8 +3768,8 @@ def why_csv(d, lang):
                                      g(w.get("price")), g(w.get("bid"), 1), g(w.get("req"), 1), g(w.get("won"), 1), g(w.get("ratio")), g(w.get("award"), 3),
                                      g(bd.get("p10")), g(bd.get("p90")), g(x.get("n_bid"), 1), la.get("date") or "", g(la.get("price")), g(la.get("ratio")), x.get("kind") or "",
                                      g(cp[0]) if cp else "", g(cp[1], 3) if cp else "", str(cp[2]) if cp else ""]))
-    src = ("出典: 需給調整市場の取引結果（速報値）から サイエンスエックス株式会社が集計（%s%s#why）。複合商品の申し込みを含む待機の種類があります" % (BASE, PATH)) if J else \
-          ("Source: balancing market trading results (preliminary), aggregated by Science X Inc. (%s%s#why). Some types of standby include offers for the composite product" % (BASE, PATH_EN))
+    src = ("出典: %s（取引結果の速報値・%s%s#why）。複合商品の申し込みを含む待機の種類があります" % (eprx_credit.credit("ja"), BASE, PATH)) if J else \
+          ("Source: %s Trading results, preliminary (%s%s#why). Some types of standby include offers for the composite product" % (eprx_credit.credit("en"), BASE, PATH_EN))
     out.append('"%s"' % src)
     return ("﻿" + "\r\n".join(out) + "\r\n").encode("utf-8")
 
@@ -4548,14 +4551,14 @@ def simple_csv(d, lang, which):
                 s = series(d, L, c, NAT)
                 for dt, p in s["days"][:1]:      # あすの行だけ（2〜7日先の日ごとの幅は、過去の試しで確かめた物に入っていない＝出さない）
                     out.append(",".join([dt, pn(c), f2(p.get("mid")), f2(p.get("lo80")), f2(p.get("hi80")), "", "", "", L["made_on"]]))
-            out.append('"%s"' % (("出典: 電力需給調整力取引所（EPRX）の取引結果（速報値）・調整力必要量、内閣府 ほかから サイエンスエックス株式会社が機械で計算した参考の値。過去の試しで幅が当たっている物だけ（%s%s）" % (BASE, PATH)) if J else
-                                 "Source: reference values calculated automatically by Science X Inc. from EPRX trading results and requirement tables, the Cabinet Office and others; only outlooks whose ranges held in past tests (%s%s)" % (BASE, PATH_EN)))
+            out.append('"%s"' % (("出典: %s（取引結果の速報値・調整力必要量）。内閣府ほかの公表も使い、機械で計算した参考の値。過去の試しで幅が当たっている物だけ（%s%s）" % (eprx_credit.credit("ja"), BASE, PATH)) if J else
+                                 "Source: %s Reference values calculated automatically from trading results (preliminary) and requirement tables, the Cabinet Office and others; only outlooks whose ranges held in past tests (%s%s)" % (eprx_credit.credit("en"), BASE, PATH_EN)))
         else:
             out.append('"%s"' % ("今日は見通しを出していません（%s%s）" % (BASE, PATH) if J else "No outlook today (%s%s)" % (BASE, PATH_EN)))
         return ("﻿" + "\r\n".join(out) + "\r\n").encode("utf-8")
-    src = ('"出典: 電力需給調整力取引所（EPRX）「取引結果」速報値（https://www.eprx.or.jp/information/results.php）・「調整力必要量」（https://www.eprx.or.jp/information/requirements_table.php）、'
+    src = ('"出典: ' + eprx_credit.credit("ja") + '（取引結果の速報値 https://www.eprx.or.jp/information/results.php ・調整力必要量 https://www.eprx.or.jp/information/requirements_table.php ）、'
            '内閣府「国民の祝日について」（https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html）から サイエンスエックス株式会社が機械で計算した参考の値。過去の試しで幅が当たっている物だけ（%s%s）"' % (BASE, PATH)) if J else \
-          ('"Source: reference values calculated automatically by Science X Inc. from EPRX trading results (https://www.eprx.or.jp/information/results.php) and requirement tables '
+          ('"Source: ' + eprx_credit.credit("en") + ' Reference values calculated automatically by Science X Inc. from EPRX trading results (https://www.eprx.or.jp/information/results.php) and requirement tables '
            '(https://www.eprx.or.jp/information/requirements_table.php) and the Cabinet Office holiday list (https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html); only outlooks whose ranges held in past tests (%s%s)"' % (BASE, PATH_EN))
     out = [src]
     if which == "long":
@@ -5483,7 +5486,7 @@ def render(d, lang, modified, latest_issue, figs, outlook=True):
                  "jepx": ("卸電力市場（JEPX）", "卸電力市場"), "schedule": ("これからの予定と、見通しの材料", "予定と材料"), "accuracy": ("見通しの決め方と確かさ", "見通しの決め方"),
                  "columns": ("読み解くコラム", "コラム"), "asof": ("データの時点と出典", "出典")}
         e_note = ("申し込み ÷ 買う量＝売り手の申し込みの量 ÷ 送配電会社が買う量。値段は、買われた量で重みを付けた平均です（単位は円）。全国の値です（公表ファイルの合計の列）。今月の数字は月の途中の速報値で、"
-                  "月が終わると変わります。月が終わってから公表される確報値とは少し違うことがあります。" + PRIMARY_NOTE["ja"] + "出典: 電力需給調整力取引所（EPRX）公表の取引結果（速報値）。当社集計。")
+                  "月が終わると変わります。月が終わってから公表される確報値とは少し違うことがあります。" + PRIMARY_NOTE["ja"] + "出典: %s。使った数: 取引結果（速報値）。" % eprx_credit.credit("ja"))
         j_note = ("平均は、30分の区切りごとの値段の単純な平均です。4時間の値差は、その日の高い区切り8つ（4時間ぶん）の平均から、安い区切り8つの平均を引いた差を、日ごとに出した物です。安い時間と高い時間の順番、"
                   "充放電で失う電気、手数料・税・送電線の使用料（託送料金）は見ていません。収益を示すものではありません。点にマウスを置くか押すと数字が出ます。出典: 日本卸電力取引所（JEPX）公表の卸電力市場の取引結果。当社集計。")
         csvl = '<p class="md-note">卸電力市場の日ごとの数字（今月と前月・全国と管区の10区分）: <a href="/research/flash/jepx-daily.csv" download>CSV（日ごとの平均と4時間の値差）</a></p>'
@@ -5523,7 +5526,7 @@ def render(d, lang, modified, latest_issue, figs, outlook=True):
                  "schedule": ("Upcoming schedule and inputs to the outlook", "Schedule and inputs"), "accuracy": ("How the outlook is made, and how often it holds", "How it is made"),
                  "columns": ("Columns that explain the numbers", "Columns"), "asof": ("Data dates and sources", "Sources")}
         e_note = ("Offers ÷ volume sought = offers ÷ the volume the grid company sets out to buy. Price (average) is weighted by the volume bought (unit: yen). National totals. This month's figures are preliminary "
-                  "and change after the month ends; final values published later can differ slightly. " + PRIMARY_NOTE["en"] + " Source: EPRX trading results (preliminary), aggregated by ScienceX.")
+                  "and change after the month ends; final values published later can differ slightly. " + PRIMARY_NOTE["en"] + " Source: %s Figures used: trading results (preliminary)." % eprx_credit.credit("en"))
         j_note = ("Averages are simple averages over half-hour periods. The 4-hour spread is the average of the 8 most expensive periods minus the average of the 8 cheapest, worked out for each day. "
                   "It ignores the order of the periods, losses, fees, taxes and network charges, and is not a revenue figure. Hover or tap a dot to see the figure. Source: JEPX wholesale electricity market results, aggregated by ScienceX.")
         csvl = '<p class="md-note">JEPX daily figures (this month and last month, 10 areas): <a href="/en/research/flash/jepx-daily.csv" download>CSV (daily averages and 4-hour spreads)</a></p>'
@@ -5724,7 +5727,7 @@ EMBED_AREAS = [("areas-primary", "1-0"), ("areas-battery", "1-1"), ("areas-compo
 # 名前 → 作ってある図（頁の e4・e5・e6・j1・j2・j4）。頁と同じ SVG を使う
 EMBED_STATIC = [("balancing-hours", "e4"), ("balancing-area-range", "e5"), ("balancing-area-bought", "e6"),
                 ("jepx-daily-average", "j1"), ("jepx-daily-spread", "j2"), ("jepx-day-curve", "j4")]
-EMBED_AREA_H = {"ja": 750, "en": 880}   # 9管区の図の、貼るコードの高さ（px・貼る場所の幅が500px以上なら切れない値＝ヘッドレス Chrome の実測。狭い画面は、高さを自動で合わせる台本で）
+EMBED_AREA_H = {"ja": 780, "en": 930}   # 9管区の図の、貼るコードの高さ（px・貼る場所の幅が500px以上なら切れない値＝ヘッドレス Chrome の実測。狭い画面は、高さを自動で合わせる台本で）
 EMBED_CSS = """
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff}
@@ -5919,7 +5922,7 @@ def embed_pages(d, figs):
         for name, kind, title, desc, ref in embed_texts(lang, d, F):
             if kind == "area":
                 c = ref
-                src_line = ("（電力需給調整力取引所（EPRX）公表の取引結果〔速報値〕を、当社が集計）" if J else " (EPRX trading results, preliminary, aggregated by ScienceX)")
+                src_line = ("（%s〔取引結果の速報値〕）" % eprx_credit.credit("ja") if J else " (%s Trading results, preliminary.)" % eprx_credit.credit("en"))
                 note = (("縦の目盛りは0から始め、途中で切っていません。単位は円（1kW・30分あたり）。幅＝過去の試しで10回のうち約8回、実際の値が入った範囲です。見通しを出していないのは、過去の試しで幅が当たらなかったか、幅が広すぎる所です。管区は、北海道から九州の同じ順です。" +
                          ("下の段の棒は、売り手の申し込み ÷ 買う量です（点線＝1倍・目盛りは0〜%g倍）。" % WHY_BAR_MAX if (wq or {}).get(c) else "")) if J else
                         ("Each vertical scale starts at zero and is not broken. Unit: yen per 1 kW per 30 minutes. Range = where the actual value fell about 8 times in 10 in past tests. No outlook is shown where its range did not hold in past tests, or is too wide. Areas run in the same order, Hokkaido to Kyushu." +
@@ -5948,7 +5951,7 @@ def embed_pages(d, figs):
                 files[embed_rel(lang, name)] = embed_page(lang, name, title, esc(PROD_HINT[c][0 if J else 1][:1].upper() + PROD_HINT[c][0 if J else 1][1:] + ("。" if J else ".")) + "<br>" + esc(pm_words(d, asof)), inner, note, src_line, script).encode("utf-8")
             else:
                 x = F[ref]
-                src_line = (" （電力需給調整力取引所（EPRX）公表の取引結果〔速報値〕を、当社が集計）" if J else " (EPRX trading results, preliminary, aggregated by ScienceX)") if ref[0] == "e" else \
+                src_line = (" （%s〔取引結果の速報値〕）" % eprx_credit.credit("ja") if J else " (%s Trading results, preliminary.)" % eprx_credit.credit("en")) if ref[0] == "e" else \
                            (" （日本卸電力取引所（JEPX）公表の取引結果を、当社が集計）" if J else " (JEPX trading results, aggregated by ScienceX)")
                 asof = ("データ: %s %sの分まで。毎朝、自動で新しくなります。" % (("需給調整市場" if ref[0] == "e" else "卸電力市場"), dw((e if ref[0] == "e" else j)["latest_day"], lang)) if J else
                         "Data: %s up to %s. Updated automatically every morning." % (("balancing market" if ref[0] == "e" else "wholesale electricity market"), dw((e if ref[0] == "e" else j)["latest_day"], lang)))
@@ -6015,7 +6018,7 @@ def embed_howto(d, figs, lang):
         autoh = ("貼るコードの高さは、最も狭い画面でも切れない値にしてあります。ぴったり合わせたい場合は、貼る頁に次の短いコードを1回だけ足してください。"
                  "図の頁が送ってくる高さを受け取って、iframe の高さを合わせます（高さ以外は何も変えません）。")
         terms = ["図の中身は、変えずにお使いください。出典のリンクは消さないでください。",
-                 "数字は、電力需給調整力取引所（EPRX）と日本卸電力取引所（JEPX）が公表したデータを、サイエンスエックスが集計した物です。需給調整市場の数字は速報値で、月が終わると変わることがあります。",
+                 "需給調整市場の数字は、%sした物です。卸電力市場の数字は、日本卸電力取引所（JEPX）が公表したデータを、サイエンスエックスが集計した物です。需給調整市場の数字は" % eprx_credit.credit("ja") + "速報値で、月が終わると変わることがあります。",
                  "見通しは、過去の試しで幅が当たっている物だけを出す参考の値で、将来を約束する物ではありません。投資や取引の判断は、ご自身でお願いします。",
                  "貼った先の頁のレイアウトが崩れる、図が出ないなどの場合は、お問い合わせください。貼ったことを教えていただけると、とても助かります。"]
         ctrl = ("コードをコピー", "コピーしました")
@@ -6045,7 +6048,7 @@ def embed_howto(d, figs, lang):
         autoh = ("The height in the code is set so that nothing is cut off even on the narrowest screens. To make it fit exactly, add this short snippet once to your page. "
                  "It receives the height that the chart page sends and sets the iframe's height (it changes nothing else).")
         terms = ["Please use the charts as they are, and keep the source link.",
-                 "The figures are ScienceX's aggregation of data published by EPRX (balancing market) and JEPX (wholesale electricity). Balancing market figures are preliminary and can change after the month ends.",
+                 "Balancing market figures: " + eprx_credit.credit("en") + " Wholesale electricity figures are ScienceX's aggregation of data published by JEPX. Balancing market figures are preliminary and can change after the month ends.",
                  "The outlook shows only ranges that held in past tests. It is reference information, not a promise about the future, and not advice for investment or trading.",
                  "If the layout breaks or a chart does not appear on your page, please contact us. We would also be glad to hear that you have put a chart on your site."]
         ctrl = ("Copy code", "Copied")

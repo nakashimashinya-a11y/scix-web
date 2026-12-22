@@ -67,6 +67,7 @@ def modified_of(path, issued, text=None):
     return max(issued, mt.group(1)) if mt else issued
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_market_data as bmd  # noqa: E402  head / FOOTER / CSS / ld / crumbs / nav_crumbs / ORG を共用する
+import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
 import build_report_data as brd  # noqa: E402  市場データ（/research/data）とエリアの頁（/research/area/<slug>）
 
 HOME = os.path.expanduser("~")
@@ -215,7 +216,7 @@ FORBIDDEN = [
     (r"地番|番地|丁目|緯度|経度|〒|登記", "住所・地番の語"),
     (r"\b(?:SHV|HV|UR|GT)-\d+", "案件ID"),
     (r"仕入|売主|売値|販売価格|希望価格|土地代|工事費負担金の額|元付", "価格類・関係者の語"),
-    (r"成約|取扱高|取引実績|買取実績", "実績の語（O16-7）"),
+    (r"成約|取扱高|取引実績(?!\s*デ\s*ー\s*タ\s*』)|買取実績", "実績の語（O16-7）"),
     (r"[\w.+-]+@(?!scix\.co\.jp)[\w-]+\.[\w.]+", "scix 以外のメールアドレス"),
     (r"(?:https?://)?(?:\S*\.)?(?:drive|docs)\.google\.com\S*", "Drive のリンク"),
 ]
@@ -1115,6 +1116,7 @@ def home_card(m, doc, figs, lang="ja"):
         btn, pdf_l, back = "Read this issue", "Download PDF", "All issues"
         back_href, label = "/en/research", "Market Notes"
         flash_href, flash_l = "/en/research/flash", "Daily Outlook"
+    credit = ("需給調整市場の数字: " if lang == "ja" else "Balancing market figures: ") + eprx_credit.credit(lang)
     flash_link = (f'<a href="{flash_href}" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none">{flash_l}</a>'
                   if os.path.exists(os.path.join(ROOT, flash_href.lstrip("/"), "index.html")) else "")
     fig = (f'<a class="rp-home-fig" href="{base}#s{sec_f["num"]}"><img src="{base}/f{fn}.png" alt="{esc(cap_f)}"{img_dims(figs[fn])} loading="lazy">{esc(cap_f)}</a>'
@@ -1127,6 +1129,7 @@ def home_card(m, doc, figs, lang="ja"):
     <h2 class="section-title" style="margin-bottom:10px"><a href="{base}" style="color:inherit;text-decoration:none">{esc(title)}</a></h2>
     <p class="rp-home-lead">{esc(lead)}</p>
     <ul>{"".join(f"<li>{esc(t)}</li>" for t in moves)}</ul>
+    <p class="rp-home-lead" style="font-size:.8rem;margin:0 0 14px">{esc(credit)}</p>
     <p class="rp-home-btns"><a class="btn-primary" href="{base}">{btn}</a><a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="{pdf}" download>{pdf_l}</a><a href="{back_href}" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none">{back}</a>{flash_link}</p>
   </div>
   {fig}
@@ -1193,12 +1196,12 @@ def main():
     for m in months:
         md_text = open(m["md"], encoding="utf-8").read()
         hits += japanese_scan(m["pdf"]) + safety_scan(m, md_text, pdf_text(m["pdf"]))
-        docs[m["key"]] = parse_md(md_text)
+        docs[m["key"]] = parse_md(eprx_credit.report_text(md_text, "ja"))   # 取引所の数の出典の行は、取引所が示した決まった字で出す
         move_partial(docs[m["key"]])                     # 月の途中の数字は速報の頁へ（2026-11-23）
         if m["en_md"]:
             en_text = open(m["en_md"], encoding="utf-8").read()
             hits += japanese_scan(m["en_pdf"]) + safety_scan(m, en_text, pdf_text(m["en_pdf"]), "en")
-            docs[m["key"] + ":en"] = parse_md(en_text, "en")
+            docs[m["key"] + ":en"] = parse_md(eprx_credit.report_text(en_text, "en"), "en")
             move_partial(docs[m["key"] + ":en"], "en")
     if hits:
         print("NG 公開してはいけない語が月報の中にある。何も書かずに止める:")

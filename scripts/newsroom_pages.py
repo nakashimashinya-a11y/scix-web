@@ -27,6 +27,11 @@ import re
 import urllib.parse
 from html.parser import HTMLParser
 
+import eprx_credit  # 取引所（EPRX）の公表データの、決まった出典の字
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "eprx_credit.json"), encoding="utf-8") as _f:
+    EPRX_IDS = frozenset(json.load(_f)["newsroom"])
+
 BASE = "https://www.scix.co.jp"
 MARKET = "https://dealroom.scix.co.jp"
 OWN_HOSTS = ("www.scix.co.jp", "scix.co.jp")
@@ -493,6 +498,14 @@ def body_html(body: dict, image: dict | None, fig_from: str) -> str:
     return "\n".join(out)
 
 
+def eprx_line(r: dict, lg: str) -> str:
+    """取引所（EPRX）の取引の数を使う発表（scripts/data/eprx_credit.json の newsroom）だけ、本文の下に決まった出典の字を1行。本文の字は配信のまま。"""
+    if r["id"] not in EPRX_IDS:
+        return ""
+    lead = "この発表の需給調整市場の数字: " if lg == "ja" else "Balancing market figures in this release: "
+    return '\n<p class="md-note" style="max-width:820px;margin-top:18px">' + html.escape(lead + eprx_credit.credit(lg), quote=True) + "</p>"
+
+
 def render_page(r: dict, body: dict, c: dict) -> str:
     """プレスリリース1本の頁。c は build_newsroom.py が渡す部品:
     L（一覧の頁の言葉）・css・ga・font・footer・org_id・site_id・outlet_name・date(ymd, lg)・related(href, title, csvs)・image・alt_path。"""
@@ -599,7 +612,7 @@ def render_page(r: dict, body: dict, c: dict) -> str:
   <div class="pr-meta"><time datetime="{published}">{e(date)}</time><span>{e(g['by'])}</span>{posted_line}{upd_line}</div>
 {sub}</div></header>
 <div class="container" id="body"><div class="pr-body">
-{body_html(body, image, g['fig_from'])}
+{body_html(body, image, g['fig_from'])}{eprx_line(r, lg)}
 </div></div>
 </article>
 <section class="md" id="cite"><div class="container md-body">

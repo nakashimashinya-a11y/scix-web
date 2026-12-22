@@ -49,6 +49,8 @@ EPRX publishes its trading results, so you can check which product was bought, i
 
 The cap for Primary Reserve and composite products is ¥10, and prices in every area were set well below it. Nationwide in November, offers were 134% of the volume to buy for Primary Reserve, 153% for composite products and 98% for the offline category.
 
+Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc.
+
 more: Read more: [Trading results in Japan's balancing market — Prices in the 9 areas](/en/column-area-data) (how to credit the figures: [Citation & Press Guide](/en/press))
 
 ## What changed in 2026 — day-ahead trading and the price cap
@@ -71,6 +73,8 @@ Prices began to fall before the cap came down. The national monthly average in t
 
 In September 2026, the offline category (part of Primary Reserve) averaged ¥5.80 nationally, down from ¥11.08 in April–August (both final figures). Tohoku at ¥9.51 and Tokyo at ¥8.57 stayed just under the cap; the other seven areas fell to the ¥1–3 range. What split them was the award rate — the share of bids that were awarded: Tohoku 95.4%, Tokyo 84.8%. Where almost every bid gets through, the price leans towards the cap. For 1–20 December the national average was ¥2.22; the high side moved to Hokkaido at ¥8.24 and Hokuriku at ¥7.90, and Tokyo fell to ¥0.50 (preliminary).
 
+Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc.
+
 more: Read more: [What is the balancing market's price cap?](/en/column-price-cap) / [Prices and money after the ¥10 cap](/en/column-price-cap-after) / [Primary offline prices after the ¥10 cap](/en/column-bidding-ceiling-market)
 
 ## The second ceiling — the fixed-cost adder
@@ -91,6 +95,8 @@ We re-read the published data of EPRX and JEPX and the government councils' prim
 - The open share of the batteries-only frame (the offline category, part of Primary Reserve) went from 67.9% in April–June to 52% in August and 38% in November. In November, Tokyo, Chubu and Kyushu drew more offers than the category, while Hokuriku, Hokkaido and Shikoku still had few. Outside the category, in the combined product, batteries compete with thermal and pumped storage on the same bids; batteries were 12.0% of the volume bought there for 1–20 December.
 - What arrives is part of what is applied for: contract applications are 43.52 million kW and 1.69 million kW is connected and running (both end of September 2026), about 4%. On the developers' own plans it is 6.31 million kW in FY2030 — about the same height as the volume sought for primary, secondary 1 and the combined product (about 6.2 million kW).
 - Where prices will stop is not yet in sight. What a battery earns per discharging half-hour on JEPX is ¥6.11–10.24 depending on the area (1 September to 20 December 2026), but the battery-only category was ¥2–3 nationally in October–December, below that. "Thermal's ¥3" is not a floor either.
+
+Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc.
 
 more: Read more: [Are batteries saturating the market?](/en/column-balancing-saturation) / [Volume sought and the move to 1σ](/en/column-balancing-saturation-volume) / [Why volume sought did not grow: pumped hydro](/en/column-balancing-saturation-pumped) / [When and where will batteries arrive?](/en/column-balancing-saturation-supply) / [The years interconnection lines link the areas](/en/column-balancing-saturation-grid) / [Where will prices stop? (the floor)](/en/column-balancing-saturation-floor)
 
