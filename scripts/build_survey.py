@@ -663,11 +663,13 @@ def render_issue(d, lang):
     ])
     src = src_mark(issue, lang)
     mk = MARKET + ("" if J else "/en")
-    tk, tk_hv = row_of(sa["rows"], "東京"), row_of(hv["rows"], "東京")
+    tk_hv = row_of(hv["rows"], "東京")
+    top = max((r for r in sa["rows"] if r["area"] != OTHER), key=lambda r: r["n"])   # 売り案件がいちばん多い管区（texts() と同じ選び方。号ごとに替わる）
+    top_slug = next(a[1] for a in bmd.AREAS if a[0] == top["area"])
     lim = hv["codLimit"]
     if J:
         ent = [(f"{mk}/catalog/voltage/high-voltage/completed?src={src}", "高圧・完成渡しの売り案件を見る", "図4の元になった区分の一覧です"),
-               (f"{mk}/catalog/area/tokyo?src={src}", "東京エリアの売り案件を見る", "図3でいちばん件数の多い管区です"),
+               (f"{mk}/catalog/area/{top_slug}?src={src}", f"{top['area']}エリアの売り案件を見る", "図3でいちばん件数の多い管区です"),
                (f"{mk}/needs?src={src}", "買主のリクエストを見る", "図1・図2の元になった、買主の条件の一覧です"),
                (f"{mk}/?src={src}", "売り案件の一覧を全部見る", "写真つき・登録なしで見られます")]
         body = f"""{bmd.nav_crumbs(crumb)}
@@ -691,7 +693,7 @@ def render_issue(d, lang):
 </div></section>
 <section class="md" id="stage"><div class="container">
   <h2 class="md-h">図3　管区ごとに、工事費負担金を支払済と分かる案件の割合</h2>
-  <p class="md-lead">工事費負担金は、蓄電所を電線につなぐ工事のために、送配電会社へ払うお金です。送配電会社がつなぐ工事に取りかかるのは、この支払いのあとです。{("売り案件がいちばん多い東京の管区では、" + str(tk['n']) + "件のうち" + str(tk['paid']) + "件（" + str(pct(tk['paid'], tk['n'])) + "%）が、支払済と分かる案件でした。") if tk else ""}全国では{sa['all']['n']}件のうち{sa['all']['paid']}件（{pct(sa['all']['paid'], sa['all']['n'])}%）です。</p>
+  <p class="md-lead">工事費負担金は、蓄電所を電線につなぐ工事のために、送配電会社へ払うお金です。送配電会社がつなぐ工事に取りかかるのは、この支払いのあとです。売り案件がいちばん多い{top['area']}の管区では、{top['n']}件のうち{top['paid']}件（{pct(top['paid'], top['n'])}%）が、支払済と分かる案件でした。全国では{sa['all']['n']}件のうち{sa['all']['paid']}件（{pct(sa['all']['paid'], sa['all']['n'])}%）です。</p>
   <p class="md-note">言葉の説明: 「管区」は、電力会社ごとの地域です。北海道から九州まで9つあります。</p>
   {fig_stage(d, 'ja')}
 </div></section>
@@ -719,7 +721,7 @@ def render_issue(d, lang):
 """
     else:
         ent = [(f"{mk}/catalog/voltage/high-voltage/completed?src={src}", "See high-voltage completed-build listings", "The group behind Figure 4"),
-               (f"{mk}/catalog/area/tokyo?src={src}", "See listings in the Tokyo grid area", "The area with the most listings in Figure 3"),
+               (f"{mk}/catalog/area/{top_slug}?src={src}", f"See listings in the {area_name(top['area'], 'en')} grid area", "The area with the most listings in Figure 3"),
                (f"{mk}/needs?src={src}", "See the buyer requests", "The buyers' conditions behind Figures 1 and 2"),
                (f"{mk}?src={src}", "See all listings", "With photos, no registration needed")]
         body = f"""{bmd.nav_crumbs(crumb)}
@@ -743,7 +745,7 @@ def render_issue(d, lang):
 </div></section>
 <section class="md" id="stage"><div class="container">
   <h2 class="md-h">Figure 3. Share of listings shown as having paid the grid connection cost, by grid area</h2>
-  <p class="md-lead">The grid connection cost is what a project pays the grid operator for the works that connect the plant to the grid. The grid operator starts those works after it is paid. {("In the Tokyo grid area, which has the most listings, " + str(tk['paid']) + " of " + str(tk['n']) + " (" + str(pct(tk['paid'], tk['n'])) + "%) are shown as paid. ") if tk else ""}Across all areas it is {sa['all']['paid']} of {sa['all']['n']} ({pct(sa['all']['paid'], sa['all']['n'])}%).</p>
+  <p class="md-lead">The grid connection cost is what a project pays the grid operator for the works that connect the plant to the grid. The grid operator starts those works after it is paid. In the {area_name(top['area'], 'en')} grid area, which has the most listings, {top['paid']} of {top['n']} ({pct(top['paid'], top['n'])}%) are shown as paid. Across all areas it is {sa['all']['paid']} of {sa['all']['n']} ({pct(sa['all']['paid'], sa['all']['n'])}%).</p>
   <p class="md-note">Terms: Japan has nine grid areas, one per regional grid operator, from Hokkaido to Kyushu.</p>
   {fig_stage(d, 'en')}
 </div></section>
