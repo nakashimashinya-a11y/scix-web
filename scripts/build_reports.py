@@ -255,6 +255,21 @@ def pdf_text(pdf):
         raise SystemExit(f"NG PDF の文字を取れない（pdftotext）: {pdf}: {e}")
 
 
+PDF_CJK = os.path.expanduser("~/.openclaw/workspace/bin/pdf_cjk.py")   # 日本語の抜けの関所（PDF を作る・置く・公開する口の共通の1つ・2026-12-22）
+
+
+def japanese_scan(pdf):
+    """公開する PDF の日本語が抜けていないか（開くと日本語が空白になる PDF を会社サイトに出さない）。
+    2026-12-22 中島「よくPDFで日本語が抜けていることがときどきある。ちゃんとやって」。関所が無い・動かない時も止める（黙って出さない）。"""
+    py = os.path.expanduser("~/.openclaw/bin/python3")
+    if not os.path.isfile(PDF_CJK) or not os.path.isfile(py):
+        return [f"{os.path.basename(pdf)}: 日本語の関所（{PDF_CJK}）が無い＝確かめられない"]
+    r = subprocess.run([py, "-B", PDF_CJK, pdf], capture_output=True, text=True, timeout=300)
+    if r.returncode == 0:
+        return []
+    return [f"{os.path.basename(pdf)}: {(r.stdout or r.stderr).strip()[-300:]}"]
+
+
 def safety_scan(m, md_text, pdf_txt, lang="ja"):
     hits = []
     for label, text in (("md", md_text), ("pdf", pdf_txt)):
@@ -1177,12 +1192,12 @@ def main():
     docs, hits = {}, []
     for m in months:
         md_text = open(m["md"], encoding="utf-8").read()
-        hits += safety_scan(m, md_text, pdf_text(m["pdf"]))
+        hits += japanese_scan(m["pdf"]) + safety_scan(m, md_text, pdf_text(m["pdf"]))
         docs[m["key"]] = parse_md(md_text)
         move_partial(docs[m["key"]])                     # 月の途中の数字は速報の頁へ（2026-11-23）
         if m["en_md"]:
             en_text = open(m["en_md"], encoding="utf-8").read()
-            hits += safety_scan(m, en_text, pdf_text(m["en_pdf"]), "en")
+            hits += japanese_scan(m["en_pdf"]) + safety_scan(m, en_text, pdf_text(m["en_pdf"]), "en")
             docs[m["key"] + ":en"] = parse_md(en_text, "en")
             move_partial(docs[m["key"] + ":en"], "en")
     if hits:
