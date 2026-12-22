@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-22",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 296,
+  "projectCount": 295,
   "projects": [
     {
       "id": "HV-785",
@@ -3080,23 +3080,6 @@
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-08",
       "updatedAt": "2026-12-16"
-    },
-    {
-      "id": "HV-527",
-      "area": "中部",
-      "pref": "静岡県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": null,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 24,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "権利譲渡",
-      "firstSeen": "2026-11-08",
-      "updatedAt": "2026-11-27"
     },
     {
       "id": "HV-522",
