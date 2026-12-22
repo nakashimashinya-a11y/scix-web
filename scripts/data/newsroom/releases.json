@@ -1,7 +1,7 @@
 {
   "_about": "報道資料室（/newsroom・/en/newsroom）に並べる、配信済みのプレスリリース。scripts/build_newsroom.py が頁を作る（手で頁を直さない）。1本ごとに 題（配信先の頁の字のまま）・配信の日・配信先（valuepress／prtimes）・配信後の住所・関係する自社の頁 を持つ（英語で配信した本は lang: en・同じ発表の別の言葉の本は alt・1本の頁にしない本は nopage に訳）。本文は body/<id>.json に持ち、1本ごとの頁（/newsroom/<slug>）になる（配信先の公開の頁から取り出した、配信した本の字のまま）。足すのは配信の後に build_newsroom.py add（配信先を読んで 200 と題を確かめてから足す）。予約中・承認待ちの本は載せない。価格・手数料・利回り・実績・取引先名・個別の案件名は書かない（本文に入っていた本は頁にしない）。",
   "published": "2026-11-24",
-  "modified": "2026-12-21",
+  "modified": "2026-12-22",
   "releases": [
     {
       "id": "2026-11-24-valuepress-385013",
@@ -416,6 +416,22 @@
       "url": "https://www.value-press.com/pressrelease/386644",
       "title": "蓄電所（系統用蓄電池）の融資の相談で金融機関に出す項目を、案件ごとに1枚のExcelの表で取り出せる機能を追加　蓄電所マーケット",
       "page": "https://dealroom.scix.co.jp/how"
+    },
+    {
+      "id": "2026-12-22-prtimes-000000044-000195288",
+      "date": "2026-12-22",
+      "outlet": "prtimes",
+      "url": "https://prtimes.com/main/html/rd/p/000000044.000195288.html",
+      "title": "蓄電所（系統用蓄電池）の売り案件、東京エリア64件の県ごとの内訳　埼玉県が29件で最も多く、栃木県・群馬県が続く　売買の一覧を当社が集計",
+      "page": "https://dealroom.scix.co.jp/catalog/area/tokyo"
+    },
+    {
+      "id": "2026-12-22-valuepress-387163",
+      "date": "2026-12-22",
+      "outlet": "valuepress",
+      "url": "https://www.value-press.com/pressrelease/387163",
+      "title": "即時償却と、蓄電所（系統用蓄電池）にかかる税金を全部解説　47都道府県の率と、固定資産税が高い市町村まで、連載10本を公開",
+      "page": "/column-bess-tax-basics"
     }
   ]
 }
