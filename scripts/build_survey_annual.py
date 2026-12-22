@@ -37,6 +37,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_market_data as bmd  # noqa: E402
 import build_survey as bs  # noqa: E402
+import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
 from inject_stats import _esc  # noqa: E402
 
 BASE, MARKET = bs.BASE, bs.MARKET
@@ -488,8 +489,8 @@ def fig_frame_monthly(d, lang):
     f, l = ms[0], ms[-1]
     label = (f'蓄電池向けの枠の全国の数字。{ym_lab(f["month"], lang)}は値段の平均{f["yen"]:.2f}円・買う量100に対して申し込み{p1(f["per100"])}、{ym_lab(l["month"], lang)}は{l["yen"]:.2f}円・{p1(l["per100"])}。' if J else
              f'Battery category, national: {ym_lab(f["month"], lang)} average price {f["yen"]:.2f} yen with {p1(f["per100"])} offered per 100 bought; {ym_lab(l["month"], lang)} {l["yen"]:.2f} yen and {p1(l["per100"])}.')
-    cap = ("出典: 電力需給調整力取引所（EPRX）が公表した取引結果（速報値）を、当社が月ごとに集計したものです（蓄電所の市場ノートの各号の「市場の数字」）。全国の、月の全部の日の数字です。" if J else
-           "Source: trading results (preliminary) published by the Electric Power Reserve eXchange (EPRX), aggregated by month by ScienceX (the “market figures” in each issue of Battery Storage Market Notes). National figures for all days of each month.")
+    cap = ("出典: " + eprx_credit.credit("ja") + "（取引結果の速報値を、月ごとに集計。蓄電所の市場ノートの各号の「市場の数字」）。全国の、月の全部の日の数字です。" if J else
+           "Source: " + eprx_credit.credit("en") + " Trading results (preliminary), aggregated by month (the “market figures” in each issue of Battery Storage Market Notes). National figures for all days of each month.")
     return _fig(label, '<div class="sva-p">' + "".join(a) + "".join(b) + "</div>", cap)
 
 
@@ -510,8 +511,8 @@ def fig_frame_area(d, lang):
     lab_areas = ("、" if J else ", ").join(f'{an(r["area"], lang)}{r["frame"]:.2f}' + ("円" if J else "") for r in fr)
     label = (f'{ym_lab(ba["month"], lang)}の蓄電池向けの枠の値段の平均。{lab_areas}。' if J else f'Average price of the battery category in {ym_lab(ba["month"], lang)}: {lab_areas} (yen).')
     lg = _legend([(C_N, "蓄電池向けの枠" if J else "Battery category"), (C_B, "一次調整力（蓄電池向けの枠の分を含む全体）" if J else "Primary reserve (all, including the battery category)")])
-    cap = (f'{ym_lab(ba["month"], lang)}の月の全部の日の平均です。値段は、1kWの設備を30分待機させた時に受け取る額です。出典: 電力需給調整力取引所（EPRX）の取引結果（速報値）を当社が集計（<a href="/research/flash">蓄電所の市場ノート 見通し</a>の「ひと目で」と同じ数字）。「—」は、その月の数字がない管区です。' if J else
-           f'Averages over all days of {ym_lab(ba["month"], lang)}. The price is what 1 kW of capacity receives for standing by for 30 minutes. Source: EPRX trading results (preliminary), aggregated by ScienceX (the same figures as “At a glance” on <a href="/en/research/flash">Battery Storage Market Notes: Daily Outlook</a>). “—” means no figure for that month.')
+    cap = (f'{ym_lab(ba["month"], lang)}の月の全部の日の平均です。値段は、1kWの設備を30分待機させた時に受け取る額です。出典: {eprx_credit.credit("ja")}（取引結果の速報値・<a href="/research/flash">蓄電所の市場ノート 見通し</a>の「ひと目で」と同じ数字）。「—」は、その月の数字がない管区です。' if J else
+           f'Averages over all days of {ym_lab(ba["month"], lang)}. The price is what 1 kW of capacity receives for standing by for 30 minutes. Source: {eprx_credit.credit("en")} Trading results, preliminary (the same figures as “At a glance” on <a href="/en/research/flash">Battery Storage Market Notes: Daily Outlook</a>). “—” means no figure for that month.')
     return _fig(label, lg + '<div class="sva-p">' + "".join(out) + "</div>", cap)
 
 
@@ -662,7 +663,7 @@ def overview(d, lang):
     <li>図4・図5: 当社サイトの公開の一覧の {L['base']}件のうち、運転開始の見込みの月が{bs.ja_ym(d['asOf'][:7])}か、それより後の {c['n']}件（図4）と、回答書に連系までの月数が書かれている {L['n']}件（図5）を数えました。月数の起点は、回答書の記載のままです。</li>
     <li>図5の中央値は、案件を月数の短い順に並べた時の、真ん中の値です。帯は、真ん中の半分の案件が入る幅です。</li>
     <li>図6: リクエストが書いた条件ごとに、その条件を書いたリクエストの数と、条件に合う売り案件の数を並べました。管区はいくつも選べるので、割合の合計は100%を超えます。</li>
-    <li>図8・図9: 電力需給調整力取引所（EPRX）が公表した取引結果（速報値）を、当社が集計した数字です。蓄電所の市場ノートの月報と、毎朝のページに載せた数字だけを使っています。</li>
+    <li>図8・図9: {eprx_credit.credit("ja")}した数字です（取引結果の速報値）。蓄電所の市場ノートの月報と、毎朝のページに載せた数字だけを使っています。</li>
   </ul></dd>
   <dt>読む時の注意</dt><dd><ul>
     <li>日本の市場全体の統計ではありません。売り案件とリクエストの数は、蓄電所マーケットに載っているものだけを数えた、当社の観測です。</li>
@@ -687,7 +688,7 @@ def overview(d, lang):
     <li>Figures 4 and 5: of the {L['base']} projects on our website's public list, the {c['n']} with a planned month of start in {bs.en_ym(d['asOf'][:7])} or later (Figure 4) and the {L['n']} whose reply states the months to grid connection (Figure 5). The starting point of the period is as written in each reply.</li>
     <li>The median in Figure 5 is the middle value when listings are ordered by months; the band covers the middle half of listings.</li>
     <li>Figure 6: for each condition, the number of requests stating it and the number of listings meeting it. A request may name several grid areas, so shares add up to more than 100%.</li>
-    <li>Figures 8 and 9: trading results (preliminary) published by the Electric Power Reserve eXchange (EPRX), aggregated by ScienceX. Only figures already published in Battery Storage Market Notes are used.</li>
+    <li>Figures 8 and 9: {eprx_credit.credit("en")} Trading results, preliminary. Only figures already published in Battery Storage Market Notes are used.</li>
   </ul></dd>
   <dt>Notes for readers</dt><dd><ul>
     <li>These are not statistics for the whole Japanese market. Listing and request counts are ScienceX's own count of what is on Chikudensho Market.</li>

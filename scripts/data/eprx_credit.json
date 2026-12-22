@@ -1,0 +1,34 @@
+{
+  "_note": "電力需給調整力取引所（EPRX）が公表した取引の数（値段・申し込み・買う量・それで計算した蓄電所の売上）を使っているコラム。出典の一覧の先頭に、取引所が示した決まった出典の字を1行入れる（scripts/add_eprx_credit.py・字は scripts/eprx_credit.py）。取引の数を使う新しいコラムを出したら、ここに1行足して台本を回す。制度・規程・上限の値段だけを引く頁は入れない。",
+  "columns": [
+    "aggregator-fee", "aggregators", "aggregators-contract", "aggregators-pricing", "aggregators-switching", "area-data",
+    "balancing-market", "balancing-market-penalty", "balancing-market-primary",
+    "balancing-saturation", "balancing-saturation-floor", "balancing-saturation-grid", "balancing-saturation-supply", "balancing-saturation-volume",
+    "balancing-stats", "balancing-stats-abroad", "balancing-stats-areas", "balancing-stats-areas-east", "balancing-stats-areas-west", "balancing-stats-bids",
+    "balancing-stats-connections", "balancing-stats-daily", "balancing-stats-offline", "balancing-stats-offline-price", "balancing-stats-quantity",
+    "balancing-stats-schedule", "balancing-stats-tertiary2",
+    "bess-earnings", "bess-earnings-actuals", "bess-earnings-areas", "bess-earnings-build", "bess-earnings-day", "bess-earnings-markets", "bess-earnings-skill", "bess-earnings-sources",
+    "bess-insurance-bi", "bidding-ceiling", "bidding-ceiling-market", "bidding-ceiling-recovery", "biz", "buyer-structures-track", "cashflow", "day-ahead", "eprx",
+    "financing-review", "foreign-investor", "hazard-eal-calc", "land-lease", "long-term-contract", "low-voltage-market", "merchant", "om-downtime",
+    "price-cap", "price-cap-after", "price-cap-next", "project-price-area", "regional-revenue", "revenue", "revenue-payment",
+    "somosomo-4", "somosomo-6", "somosomo-9", "somosomo-15", "somosomo-16", "somosomo-17", "somosomo-20"
+  ],
+  "members": ["aggregators", "aggregators-roster"],
+  "newsroom": [
+    "2026-11-25-prtimes-000000002-000195288",
+    "2026-12-01-prtimes-000000022-000195288",
+    "2026-12-01-valuepress-385648",
+    "2026-12-03-prtimes-000000024-000195288",
+    "2026-12-04-prtimes-000000023-000195288",
+    "2026-12-04-valuepress-385012",
+    "2026-12-07-prtimes-000000026-000195288",
+    "2026-12-08-prtimes-000000025-000195288",
+    "2026-12-08-valuepress-385680",
+    "2026-12-09-prtimes-000000021-000195288",
+    "2026-12-14-prtimes-000000041-000195288",
+    "2026-12-16-prtimes-000000039-000195288",
+    "2026-12-17-prtimes-000000035-000195288",
+    "2026-12-17-valuepress-386745",
+    "2026-12-18-prtimes-000000042-000195288"
+  ]
+}
