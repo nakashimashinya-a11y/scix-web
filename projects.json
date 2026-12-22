@@ -5,6 +5,23 @@
   "projectCount": 296,
   "projects": [
     {
+      "id": "HV-785",
+      "area": "九州",
+      "pref": "福岡県",
+      "voltage": "高圧",
+      "mw": 1.99,
+      "mwh": 8.0,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "負担金確定",
+      "scheme": "権利譲渡",
+      "firstSeen": "2026-12-22",
+      "updatedAt": null
+    },
+    {
       "id": "HV-784",
       "area": "九州",
       "pref": "佐賀県",
@@ -1134,14 +1151,14 @@
       "mw": 2.0,
       "mwh": 8.2,
       "cod": "2027年度",
-      "codYm": "2027-05",
+      "codYm": "2027-06",
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-11",
-      "updatedAt": null
+      "updatedAt": "2026-12-22"
     },
     {
       "id": "HV-694",
@@ -2910,23 +2927,6 @@
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-11",
       "updatedAt": "2026-12-18"
-    },
-    {
-      "id": "HV-538",
-      "area": "関西",
-      "pref": "兵庫県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 12,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "権利譲渡",
-      "firstSeen": "2026-11-11",
-      "updatedAt": null
     },
     {
       "id": "HV-537",
