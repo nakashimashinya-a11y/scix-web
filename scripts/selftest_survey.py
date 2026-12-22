@@ -96,6 +96,12 @@ def rules():
         ok("四国" not in html and "Shikoku" not in html, f"まとめた管区の名前が頁に出ている（{lang}）")
         ok(re.search(r"\?src=site-survey-2026-12(-en)?\"", html) is not None, f"マーケットへの入口に出所の印が無い（{lang}）")
         ok(not re.search(r"ZZ-0001|X蓄電所|Y町", html), f"頁に案件の番号・名前・市区町村が出ている（{lang}）")
+    # 売り案件がいちばん多い管区は号ごとに替わる: 九州が最多の号では、図3の文と案内のリンクも九州になる（東京の固定の字に戻さない）
+    d2 = S.count(cards + [card("九州", "特別高圧", "権利渡し", 5) for _ in range(12)], [n1, n2, n3, n4], "2026-12-06", "2026-12-05T23:45:10.998Z")
+    for lang, want in (("ja", ("売り案件がいちばん多い九州の管区では、14件のうち12件（86%）", "/catalog/area/kyushu?src=", "九州エリアの売り案件を見る")),
+                       ("en", ("In the Kyushu grid area, which has the most listings, 12 of 14 (86%)", "/catalog/area/kyushu?src=", "See listings in the Kyushu grid area"))):
+        html = S.render_issue(d2, lang)
+        ok(all(w in html for w in want) and "/catalog/area/tokyo?src=" not in html, f"いちばん多い管区の文かリンクが、数と合わない（{lang}）")
     ok(re.match(r"^(site)-[a-z0-9][a-z0-9-]{0,40}(-en)?$", S.src_mark("2026-12", "en")) is not None, "出所の印がマーケットの来訪の表の形に合わない")
 
 
