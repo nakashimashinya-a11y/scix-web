@@ -24,6 +24,10 @@ def bump_date_modified(path: str, today: str) -> None:
     new = re.sub(r'("dateModified"\s*:\s*")\d{4}-\d\d-\d\d(")', lambda m: m.group(1) + today + m.group(2), html)
     new = re.sub(r'(<meta property="article:modified_time" content=")[^"]*(")', lambda m: m.group(1) + today + m.group(2), new)
     if new != html:
+        # コラムの頭に見えている「公開 … ｜ 更新 …」も同じ日にする（片方だけ動くと、読む人に見える日と検索に渡す日がずれる）
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+        import add_column_dates
+        new = add_column_dates.fix(os.path.relpath(path), new)
         open(path, "w", encoding="utf-8").write(new)
 
 

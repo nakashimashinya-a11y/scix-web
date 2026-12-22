@@ -450,13 +450,13 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
     <div class="header-meta">
       <span class="header-num">市场研究</span>
       <span class="header-tag">储能电站的收益</span>
-      <span class="header-upd" style="display:inline-block;font-size:12px;font-weight:700;line-height:1.6;color:#0F7A52;background:#E6F4EE;border-radius:999px;padding:0 9px;white-space:nowrap">每日更新</span>
-      <time class="header-date" datetime="2026-12-20" data-c56-last>更新日期 2026.12.20</time>
+      <span class="header-freq" style="display:inline-block;font-size:12px;font-weight:700;line-height:1.6;color:#0F7A52;background:#E6F4EE;border-radius:999px;padding:0 9px;white-space:nowrap">每日更新</span>
+      <time class="header-date" datetime="2026-12-13">发布 2026.12.13</time><span class="header-upd">｜ 更新 <time datetime="2026-12-20" data-c56-last>2026.12.20</time></span>
     </div>
     <h1>储能电站的一天（每天的销售额和当天的天气）</h1>
   </div>
 </div>
-<script data-c56-last>(function(){var t=document.querySelector('time[data-c56-last]');if(!t||!window.fetch)return;fetch('/research/bess-day/index.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){var d=j&&j.last;if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'')||d<=t.getAttribute('datetime'))return;var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],L=document.documentElement.lang||'ja';t.setAttribute('datetime',d);t.textContent="更新日期 "+(L==='en'?M[+d.slice(5,7)-1]+' '+(+d.slice(8))+', '+d.slice(0,4):d.replace(/-/g,'.'));}).catch(function(){});})();</script>
+<script data-c56-last>(function(){var t=document.querySelector('time[data-c56-last]');if(!t||!window.fetch)return;fetch('/research/bess-day/index.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){var d=j&&j.last;if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'')||d<=t.getAttribute('datetime'))return;var M=["January","February","March","April","May","June","July","August","September","October","November","December"],L=document.documentElement.lang||'ja';t.setAttribute('datetime',d);t.textContent=(L==='en'?M[+d.slice(5,7)-1]+' '+(+d.slice(8))+', '+d.slice(0,4):d.replace(/-/g,'.'));}).catch(function(){});})();</script>
 <div class="c56top">
 <h3 class="c56msg c56msgtop">即使同一个月，销售额多的日子有时是少的日子的好几倍</h3>
 <figure class="c56fig c56big" id="f56-day" data-base="/research/bess-day/" data-baked="2026-12-19">

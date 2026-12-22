@@ -59,3 +59,5 @@ jobs:
         run: python3 scripts/selftest_survey.py
       - name: 管区ごとの、蓄電所の毎月の売上（data.json の形・頁と sitemap の一致・表や使わない語が無いこと。ネットは使わない）
         run: python3 scripts/selftest_earnings.py
+      - name: コラムの頭の「公開・更新」の日が、構造化データの日と同じか（日英中の全頁。ネットは使わない）
+        run: python3 scripts/add_column_dates.py --check
