@@ -896,10 +896,16 @@ def main() -> int:
         edit(repo, "column-auction.html", add_p("selftest：「中立」シナリオと中立ケース。"))
         c.guard("週次: 「中立」シナリオ・中立ケースは自称ではない（通す）", wk1("column-auction.html"), True, profile="weekly")
         #   前からある「中立」「neutral」の行のある頁で、離れた所を手直ししても、新しく現れた語ではない＝止めない（ページ全体の前後で比べる）
-        #   日本語の頁で「中立」の行が前からある頁は、収益の組（35）を組み直した後は無くなったので、英語の頁だけで確かめる
-        for f, a_, b_ in (("en/column-cubicle-transformer-law.html", "needs three procedures.", "needs these three procedures."),):
-            edit(repo, f, lambda s, a_=a_, b_=b_: s.replace(a_, b_, 1))
+        #   この語の行が前からある頁は、コラムの組み直しで日英とも無くなった。一時の倉で、行を先に入れた版（200 日前のコミット）を作ってから、
+        #   離れた所（最初の段落）を直す＝頁の中身が変わっても試しは変わらない
+        had = (("en/column-auction.html", "selftest: the neutral point of the winding is grounded."), ("column-auction.html", "selftest：巻線の中立の点を大地につなぐ。"))
+        for f, t in had:
+            edit(repo, f, add_p(t))
+        git(repo, "commit", "-qam", "selftest: 「中立」「neutral」の行が前からある版", env=env_old)
+        for f, t in had:
+            edit(repo, f, lambda s: s.replace("</p>", " selftest</p>", 1))
             c.guard(f"週次: 前からある「中立」「neutral」の行から離れた所を直すだけなら止めない（{f}）", wk1(f), True, profile="weekly")
+        git(repo, "checkout", "-q", "--detach", quiet)
 
         # ---- 公開される欄の案件ID・金額: 週次の before／after は公開されない＝掛けない。構成レビューは PR 本文に載る＝掛ける
         edit(repo, "column-auction.html", link)
@@ -986,7 +992,13 @@ def main() -> int:
         svg_t = lambda q: q.exists() and q.read_text(encoding="utf-8").count("<title") >= 2
         tp = next((f.stem for f in sorted(repo.glob("column-*.html")) if svg_t(f) and svg_t(repo / "en" / f.name)
                    and "&amp;" not in re.search(r"<title>(.*?)</title>", f.read_text(encoding="utf-8"), re.S).group(1)), None)
-        assert tp, "日英とも SVG の title を持つコラムが無い（selftest を直す）"
+        if tp is None:   # 組み直しで図の中に title を持つコラムが無くなった時は、一時の倉でその形の版（200 日前のコミット）を作って試す
+            tp = "column-auction"
+            svg = '<svg role="img" aria-labelledby="figselftest" width="1" height="1"><title id="figselftest">' + "selftest figure title " * 4 + "</title></svg>"
+            for f in (f"{tp}.html", f"en/{tp}.html"):
+                edit(repo, f, lambda s: s.replace("</body>", svg + "\n</body>", 1))
+                assert svg_t(repo / f), f"{f} に図の title を入れられない（selftest を直す）"
+            git(repo, "commit", "-qam", "selftest: 図の中に title を持つ版", env=env_old)
         edit(repo, f"{tp}.html", lambda s: re.sub(r"<title>.*?</title>", lambda m: "<title>" + grid_title + "</title>", s, count=1, flags=re.S))
         c.guard("週次: SVG 図つきコラムでも title の重複を止める", {"changes": [weekly_entry([f"{tp}.html"], [f"/{tp}"], "title")]},
                 False, "title が他ページと重複", profile="weekly")
@@ -1002,6 +1014,7 @@ def main() -> int:
         edit(repo, f"en/{tp}.html", lambda s: s.replace("</body>", '<p><a href="/en/contact">Contact</a></p>\n</body>', 1))
         c.guard("週次: SVG 図つきの EN コラムを title 70 字で誤って止めない",
                 {"changes": [weekly_entry([f"en/{tp}.html"], [f"/en/{tp}"])]}, True, profile="weekly")
+        git(repo, "checkout", "-q", "--detach", quiet)
 
         # ---- 週次プロファイル: ナレッジの件数（gen_knowledge_jsonld.py が焼く）は同期の検査に掛けない
         edit(repo, "knowledge.html", lambda s: re.sub(r"(<!--S:kcount-->)(\d+)", lambda m: m.group(1) + str(int(m.group(2)) + 1), s))
