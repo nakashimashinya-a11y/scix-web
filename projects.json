@@ -1796,15 +1796,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.4,
-      "cod": "2029年度",
-      "codYm": "2029-12",
-      "leadMonths": null,
-      "leadBasis": null,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": 14,
+      "leadBasis": "unspecified",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-30",
-      "updatedAt": null
+      "updatedAt": "2026-12-24"
     },
     {
       "id": "HV-642",
@@ -3139,15 +3139,15 @@
       "voltage": "高圧",
       "mw": 1.99,
       "mwh": 8.4,
-      "cod": "2026年度",
-      "codYm": "2027-01",
+      "cod": null,
+      "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
       "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-06",
-      "updatedAt": "2026-12-14"
+      "updatedAt": "2026-12-24"
     },
     {
       "id": "HV-521",
@@ -4822,15 +4822,15 @@
       "voltage": "高圧",
       "mw": 2.0,
       "mwh": 8.0,
-      "cod": "2027年度",
-      "codYm": "2027-09",
+      "cod": null,
+      "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
       "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-06-12",
-      "updatedAt": "2026-11-10"
+      "updatedAt": "2026-12-24"
     },
     {
       "id": "HV-207",
