@@ -197,6 +197,68 @@
 <media:status>active</media:status>
 </item>
 <item>
+<title>系統の空き容量マップの見方 ― 変電所の変圧器と、上の電線の2つを見る</title>
+<link>https://www.scix.co.jp/column-grid-space</link>
+<guid>https://www.scix.co.jp/column-grid-space</guid>
+<description><![CDATA[系統の空き容量は、変電所や電線に、あとどれだけ電気を流せるかの数です。全国に10ある送配電会社が、一覧や地図（空き容量マップ）で公表しています。]]></description>
+<pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="系統の空き容量マップの見方 ― 変電所の変圧器と、上の電線の2つを見る" />
+<p>系統の空き容量は、変電所や電線に、あとどれだけ電気を流せるかの数です。全国に10ある送配電会社が、一覧や地図（空き容量マップ）で公表しています。</p>
+<h2>1. 見る所は、変圧器と、その上の電線です</h2>
+<p>2MWの蓄電所は、ふつう電柱の6,600ボルトの電線につなぎます。この電線の元は、町の変電所の変圧器です。変圧器は、電気の電圧を変える機械です。</p>
+<p>1つ目の見る所は、この変圧器だけの空きです。一覧では「当該設備」の空容量と書かれます。</p>
+<p>2つ目は、変圧器の先にある、鉄塔の電線まで見た空きです。一覧では「上位系等考慮」の空容量と書かれます。変圧器が空いていても、先の電線がいっぱいなら、この数は0になります。</p>
+<p>2つの0は、意味がちがいます。上の電線が0でも、混んだ時に放電を止める約束（ノンファーム型接続）で、つなげることがあります。この約束は、町の変電所の変圧器には使えません（<a href="https://www.scix.co.jp/column-nonfirm">COLUMN 11</a>）。変圧器が0なら、変圧器を増やす工事がいるかを調べてもらいます。</p>
+<h2>2. 変圧器は8割に空き、上の電線まで見ると27%です</h2>
+<p>9つの会社の一覧を、サイエンスエックスが1行ずつ数えました（2026年12月に公表されていた版）。中部電力パワーグリッドは、地図の画面だけで一覧が無いため、入っていません。</p>
+<p>町の変電所の変圧器は、9社で5,452ありました。そのうち4,515、83%に2MW以上の空きがあります。</p>
+<p>上の電線まで見た数を載せているのは、5社です。北海道・東京・関西・中国・九州です。この5社で比べると、変圧器だけなら80%に、2MW以上の空きがあります。上の電線まで見ると、27%に減ります。72%は空きが0です。</p>
+<figure><figcaption><span>図2</span>　2MW以上の空きがある変圧器の割合</figcaption>
+
+<p>上の帯は変圧器だけ、下の帯は上の電線まで見た時。下の帯がある5社は、どこも大きく縮みます。</p></figure>
+<p>詰まっているのは、変電所よりも、上の電線です。残りがいちばん少ないのは中国電力ネットワークで、75%が9%になります。いちばん残るのは関西電力送配電で、82%が43%です。</p>
+<h2>3. 首都圏では、千葉と茨城の全部が0です</h2>
+<p>東京電力パワーグリッドの変圧器は1,421です。上の電線まで見ると、1,088、77%が空き0になります。</p>
+<p>県ごとの差は大きく出ます。千葉県の167と茨城県の117は、全部が0です。栃木県も97%が0です。東京の多摩は27%、静岡県の富士川より東は42%にとどまります。</p>
+<figure><figcaption><span>図3</span>　上の電線まで見て、空きが0の変圧器の割合</figcaption>
+
+<p>千葉県と茨城県は100%。東京の多摩は27%です。</p></figure>
+<p>東京23区の320は、変圧器だけなら、全部に2MW以上の空きがあります。上の電線まで見ると、49に減ります。</p>
+<h2>4. 空きがあっても、放電を止められることがあります</h2>
+<p>一覧には「平常時出力制御の可能性」という欄もあります。「有り」なら、事故の時でなくても、電線が混めば放電を止められる可能性があります。</p>
+<p>9社の5,452のうち、3,680、67%が「有り」でした。東北は98%、中国は90%、沖縄は0です。</p>
+<figure><figcaption><span>図4</span>　混んだ時に放電を止められる可能性がある変圧器の割合</figcaption>
+
+<p>北陸の3県は、空きは同じように多くても、この割合が大きくちがいます。</p></figure>
+<p>北陸は、195のうち184、94%に2MW以上の空きがあります。ところが富山県は、63のうち59が「有り」です。石川県は86のうち18、福井県は46のうち11です。空きの数だけを見ると、この差を見落とします。</p>
+<h2>5. 読みちがえやすい所が3つあります</h2>
+<ul><li>載っているのは、放電の向きの数です。充電の向きの空きは、接続検討で調べてもらいます（<a href="https://www.scix.co.jp/column-grid-charging">04-2</a>）。</li><li>空きが0でも、申し込みはできます。東京電力パワーグリッドは、空きが無いことを理由に、事前相談や接続検討の受付を制限しないと書いています。</li><li>数は目安です。接続検討の結果で変わります。先に申し込んだ会社の分でも変わるので、一覧の日付も見ます。</li></ul>
+<h2>6. 土地をえらぶ時は、一覧、事前相談、接続検討の順です</h2>
+<p>まず、土地に近い変電所を地図でさがし、一覧で2つの空きと「有り」の欄を見ます。どの変電所につながるかは、電力会社が決めます。</p>
+<p>次に、事前相談をします。無料で、原則1か月以内に答えが来ます。分かるのは、変圧器の空きと、変電所までの電線の長さです。工事の中身や費用は書かれません。</p>
+<p>最後が接続検討です。22万円（税込）を払い、原則3か月で、工事の中身と費用、工期の答えが来ます（<a href="https://www.scix.co.jp/column-study-reply">COLUMN 51</a>）。費用の目安は <a href="https://www.scix.co.jp/column-grid">COLUMN 04</a> にあります。</p>
+<h2>7. 10の送配電会社の、公表のページです</h2>
+<ul><li>北海道電力ネットワーク「系統情報の公表について」 <a href="https://www.hepco.co.jp/network/con_service/public_document/bid_info.html">https://www.hepco.co.jp/network/con_service/public_document/bid_info.html</a></li><li>東北電力ネットワーク「系統の予想潮流等に関する情報」 <a href="https://nw.tohoku-epco.co.jp/consignment/system/announcement/">https://nw.tohoku-epco.co.jp/consignment/system/announcement/</a></li><li>東京電力パワーグリッド「当社における系統情報について」 <a href="https://www.tepco.co.jp/pg/consignment/system/index-j.html">https://www.tepco.co.jp/pg/consignment/system/index-j.html</a></li><li>中部電力パワーグリッド「系統空容量マッピング」 <a href="https://powergrid.chuden.co.jp/goannai/hatsuden_kouri/takuso_kyokyu/rule/map/">https://powergrid.chuden.co.jp/goannai/hatsuden_kouri/takuso_kyokyu/rule/map/</a></li><li>北陸電力送配電「予想潮流等の情報公開」 <a href="https://www.rikuden.co.jp/nw_notification/U_154seiyaku.html">https://www.rikuden.co.jp/nw_notification/U_154seiyaku.html</a></li><li>関西電力送配電「流通設備建設計画・系統連系制約等」 <a href="https://www.kansai-td.co.jp/consignment/disclosure/distribution-equipment/index.html">https://www.kansai-td.co.jp/consignment/disclosure/distribution-equipment/index.html</a></li><li>中国電力ネットワーク「系統アクセス情報の公開」 <a href="https://www.energia.co.jp/nw/service/retailer/keitou/access/">https://www.energia.co.jp/nw/service/retailer/keitou/access/</a></li><li>四国電力送配電「系統アクセス情報の公表」 <a href="https://www.yonden.co.jp/nw/line_access/">https://www.yonden.co.jp/nw/line_access/</a></li><li>九州電力送配電「系統情報の公開」 <a href="https://www.kyuden.co.jp/td/service/wheeling/disclosure.html">https://www.kyuden.co.jp/td/service/wheeling/disclosure.html</a></li><li>沖縄電力「系統連系制約および流通設備計画について」 <a href="https://www.okiden.co.jp/business-support/service/rule/plan/index.html">https://www.okiden.co.jp/business-support/service/rule/plan/index.html</a></li></ul>
+<h2>自分の会社で確かめること</h2>
+<ul><li>開発会社に、つなぐ変電所の名前を訊きます。一覧で、2つの空きと「平常時出力制御の可能性」を見ます。</li><li>一覧の日付を見ます。事前相談や接続検討の答えが、それより新しいかも見ます。</li><li>接続検討の回答書で、充電の向きに工事や制限が付いていないかを見ます（<a href="https://www.scix.co.jp/column-study-reply-2">51-2</a>）。</li></ul>
+<p>では、充電の向きに空きが無い所には、つなげないのでしょうか。<a href="https://www.scix.co.jp/column-grid-charging">04-2</a> で見ます。</p>
+
+<p><b>COLUMN 04</b>この連載は10本です。いま読んだのは3本目です。</p><a href="https://www.scix.co.jp/column-grid-rules"><span><span>次に読む　COLUMN 09 決まり</span><span>2026年に変わった申し込みの決まり</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-grid"><span><span>COLUMN 04 費用と年数</span><span>系統につなぐ費用と年数</span></span></a></li><li><a href="https://www.scix.co.jp/column-grid-charging"><span><span>04-2 充電の制限</span><span>充電の制限とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-grid-space"><span><span>04-3 空き容量<span>いまの頁</span></span><span>系統の空き容量マップの見方</span></span></a></li><li><a href="https://www.scix.co.jp/column-grid-rules"><span><span>COLUMN 09 決まり</span><span>2026年に変わった申し込みの決まり</span></span></a></li><li><a href="https://www.scix.co.jp/column-nonfirm"><span><span>COLUMN 11 混む電線</span><span>ノンファーム型接続とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-equipment"><span><span>COLUMN 06 機器の変更</span><span>接続検討の要否確認とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-study-reply"><span><span>COLUMN 51 回答書</span><span>接続検討回答書とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-study-reply-2"><span><span>COLUMN 51-2 読み方</span><span>回答書の6か所の読み方</span></span></a></li><li><a href="https://www.scix.co.jp/column-study-reply-3"><span><span>COLUMN 51-3 承諾</span><span>連系承諾とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-study-reply-4"><span><span>COLUMN 51-4 数字</span><span>数字で見る系統の申し込み</span></span></a></li></ul>
+
+<h2>数字の扱い</h2>
+<ul><li>数えたのは、二次の電圧（町の側の電圧）が6.6kVか6kVの変圧器の行で、一覧の1行を1つとした。1行に変圧器が2台以上ある所も1つと数えた。空きの数が載っていない行と、発電所や工場の専用の設備の印（◇）が付いた行は入れていない。</li><li>東京電力パワーグリッドの一覧は、配電用変電所の電圧の欄が空いているため、「配電用変電所」の行を全部数えた。22kVの物が混じっている可能性がある。静岡県は富士川より東だけ。</li><li>2MW以上・1MW・0MWは、一覧の整数の空容量で分けた。0より小さい数は0に入れた。</li><li>一覧の時点: 北海道は24の地区ごとにちがう（2025年5月29日〜2026年12月7日更新・多くは2026年10月と11月）。東北は2026年7月3日と12月10日作成。東京は2026年11月2日、北陸は12月17日、関西は12月21日、中国と九州は11月27日、四国は12月1日の更新。沖縄は2026年11月末時点。</li><li>変圧器だけの空き（計・2MW以上・0）: 北海道374・322・22／東北666・613・33／東京1,421・1,199・199／北陸195・184・6／関西1,295・1,068・125／中国492・369・93／四国219・196・15／九州677・459・143／沖縄113・105・6。</li><li>上の電線まで見た空き（計・2MW以上・0）: 北海道374・61・311／東京1,421・331・1,088／関西1,295・555・709／中国492・43・448／九州676・151・521。合わせて4,258のうち、2MW以上が1,141、1MWが40、0が3,077。九州は、この欄の数が無い行が1つある。</li><li>5社の変圧器だけの80%は、4,259のうち3,417。東北・北陸・四国・沖縄の一覧には、上の電線まで見た空きの数が載っていない。</li><li>関西の内訳: 変圧器だけなら2MW以上1,068（82%）・1MW 102・0が125（10%）・10MW以上587。上の電線まで見ると2MW以上555（43%）・1MW 31・0が709（55%）・10MW以上336。「有り」は546。</li><li>北陸の内訳（2MW以上・1MW・0・10MW以上）: 富山県58・3・2・47、石川県80・2・4・40、福井県46・0・0・29。0の変電所は、富山県が馬場島と中崎、石川県が九谷・市ノ瀬・押水・中島。福井県の専用の設備2つ（どちらも空き0）は数えていない。</li><li>東京電力パワーグリッドの内訳（計・上の電線まで見て0・2MW以上）: 東京23区320・271・49／多摩97・26・71／神奈川県207・148・59／埼玉県194・127・67／千葉県167・167・0／茨城県117・117・0／栃木県91・88・3／群馬県100・86・14／山梨県61・30・29／静岡県（富士川より東）67・28・39。</li><li>「平常時出力制御の可能性 有り」: 北海道305・東北654・東京1,088・北陸88・関西546・中国443・四国116・九州440・沖縄0。止められる時間の長さは、一覧に書かれていない。</li><li>事前相談と接続検討の期間は、広域機関の資料の原則の期間。高圧で500kW未満の接続検討は2か月。</li></ul>
+<h2>出典</h2>
+<ul><li>予想潮流・空容量の一覧（変圧器・北海道・東北・東京・北陸・中国・四国・九州・沖縄の8社）（各社・上の公表のページから2026年12月23日に取得）</li><li>空容量一覧（154kV未満）（関西電力送配電・2026年12月21日現在）<a href="https://www.kansai-td.co.jp/interchange/takusou/pdf/154kv_less_space.pdf">https://www.kansai-td.co.jp/interchange/takusou/pdf/154kv_less_space.pdf</a></li><li>予想潮流等の公表に関する留意事項（東京電力パワーグリッド）<a href="https://www.tepco.co.jp/pg/consignment/system/pdf/yosouchoryu_points_to_note.pdf">https://www.tepco.co.jp/pg/consignment/system/pdf/yosouchoryu_points_to_note.pdf</a></li><li>発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月版）<a href="https://www.occto.or.jp/assets/access_nagare_20260928.pdf">https://www.occto.or.jp/assets/access_nagare_20260928.pdf</a></li><li>系統の接続および利用ルールについて ～ノンファーム型接続～（電力広域的運営推進機関・2026年7月10日掲載）<a href="https://www.occto.or.jp/grid/assets/NF_setuzokuriyou_20260710.pdf">https://www.occto.or.jp/grid/assets/NF_setuzokuriyou_20260710.pdf</a></li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-grid-space">https://www.scix.co.jp/column-grid-space</a></p>]]></content:encoded>
+<category>系統につなぐ,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
+<item>
 <title>世界の変圧器不足 ― 米国は約2年半〜3年待ち、出荷の値段は約1.9倍</title>
 <link>https://www.scix.co.jp/column-cubicle-transformer-world</link>
 <guid>https://www.scix.co.jp/column-cubicle-transformer-world</guid>
@@ -1099,60 +1161,6 @@
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-somosomo-nuclear">https://www.scix.co.jp/column-somosomo-nuclear</a></p>]]></content:encoded>
 <category>蓄電池の、そもそも,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>三次調整力②は、なぜ別の動きをするか ― 天気と電気の余裕で買う量が変わる</title>
-<link>https://www.scix.co.jp/column-balancing-stats-tertiary2</link>
-<guid>https://www.scix.co.jp/column-balancing-stats-tertiary2</guid>
-<description><![CDATA[三次調整力②は、ほかの待機と動き方が違います。買う量が天気で変わり、値段に上限がありません。そのため、ある管区だけ高い日が続くことがあります。]]></description>
-<pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="三次調整力②は、なぜ別の動きをするか ― 天気と電気の余裕で買う量が変わる" />
-<p>三次調整力②は、ほかの待機と動き方が違います。買う量が天気で変わり、値段に上限がありません。そのため、ある管区だけ高い日が続くことがあります。</p>
-<h2>1. 太陽光の予測の外れに備える待機です</h2>
-<p>三次調整力②は、太陽光などの発電が、前の日の予測から外れた時に備える待機です。応える速さは60分以内でよい、いちばん遅い待機です。どの蓄電池がどの待機に出せるかは（<a href="https://www.scix.co.jp/column-balancing-market-primary">15-2</a>）に書きました。</p>
-<p>必要量は、前の日に予測した太陽光の大きさごとに決めてあります。決め方は、過去にどれだけ予測が外れたかです。だから、空模様で買う量が変わります。</p>
-<h2>2. いちばん多く買うのは、晴れたり曇ったりの日です</h2>
-<p>太陽光の出力が、その月の最大の5〜6割だった日は、買う量が月の平均より32%多くなりました。最大に近い9〜10割の日は、17%少なくなりました。最大の2割に届かない日は、約6割少なくなりました（2026年3月14日〜8月31日）。</p>
-<p>天気で分けると、曇りの日は晴れの日より約4割多く買いました。雨の日は1割ほど少なめです（2024年7月〜2026年8月）。予測が外れやすい日に、多く備える形です。</p>
-<p>2026年9〜11月は、この山の形が見えていません。</p>
-<h2>3. 夜はほとんど買いません</h2>
-<p>三次調整力②は、ほぼ昼だけ買われます。量は、30分ひと区切り（1コマ）ごとの平均です。1MWは1,000kWです。</p>
-<p>2026年度の買う量は、昼（9〜15時）が全国で1,442MWでした。夜（0〜6時）は16MWです（4月1日〜12月21日）。</p>
-<p>冬は太陽光が少なく、買う量も減ります。2026年12月の昼は587MWでした（21日までの速報）。</p>
-<h2>4. 電気の余裕が小さい時間は、逆に少なく買います</h2>
-<p>電気の余裕は、使う量に対して発電の余力がどれだけあるかです（正式には広域予備率）。2日後の見込みで10%未満の時間は、必要量が小さい値に替わる決まりです。</p>
-<p>その時間は、買う量が約6割減りました。2026年3月14日〜8月は61%、9〜11月は56%の減りです。この決まりの前の2025年度は6%で、偶然でも出る大きさでした。</p>
-<p>こうした時間は、4〜9月は12〜23%でしたが、11月は47%に増えました（28日まで）。</p>
-<p>さらに、買う量を減らす仕組みがあります。上限は、ふだんの外れに備える量（1σ相当）です。そこから、市場の外の発電所の余力の平均の値段より安い申し込みが足りない分だけ減らします。</p>
-<p>資源エネルギー庁の資料は、実際の買う量が上限の50%を下回る月が、2026年5月から8月を除いて続いたと書いています。全国の買う量は、8月の484MWから、10月は387MW、11月は313MWに減りました。12月は169MWです（21日までの速報）。</p>
-<p>12月の昼（9〜15時）に買う量が0だったコマは、東北で100%、中国で53%、北海道で50%でした。九州は10%、四国は8%です。</p>
-<h2>5. 上限が無いので、少ない量で高くなる日があります</h2>
-<p>三次調整力②には、値段の上限がありません。2026年4〜8月は、買い切れなかったコマの値段が11.48円でした。買い切れたコマは1.65円です。</p>
-<p>全国の平均は、2025年度はおおむね1円前後でした。2026年4月は3.03円、5月は4.18円に上がり、6月から2円前後です（資源エネルギー庁）。前の日に売り買いする形に変わった後、三次調整力②への申し込みが2分の1〜3分の1に減ったと、同じ資料は書いています。</p>
-<p>その後、当社の数えでは、全国の平均は11月が3.79円、12月が4.66円に上がりました（12月は21日までの速報）。値段は、1kWを30分待たせた時の円です。</p>
-<p>休みの日は、平日より3〜6割安くなりました。買う量は変わらず、申し込みが厚くなるためです。</p>
-<p>2026年12月は、北海道で高い日が続きました。3日からは、買われなかった5日を除き、北海道の売り手が受け取った値段の1日平均が15〜40円です。買われた量は1日ごとの1コマ平均で0.1〜27MWと小さく、少ない申し込みから出た値です。高い訳は、まだ分かっていません。</p>
-<figure><figcaption><span>図2</span>　昼と夜の買う量</figcaption>
-
-<p>2026年4月〜12月の月ごとに、昼（9〜15時）と夜（0〜6時）を並べました。夜はほぼ0です。</p></figure>
-<h2>自分の会社で確かめること</h2>
-<ul><li>三次調整力②に出す時、昼のコマに絞っているか</li><li>自分の管区の電気の余裕が10%を切る見込みの時間（買う量が減る）</li><li>少ない量で高い日の値段を、ふだんの収入の見込みに入れていないか</li></ul>
-<p>次の問い: 値段が一度に動く日は、前もって分かるのか（<a href="https://www.scix.co.jp/column-balancing-stats-schedule">54-11</a>）。</p>
-
-<p><b>COLUMN 54</b>この連載は14本です。いま読んだのは10本目です。</p><a href="https://www.scix.co.jp/column-balancing-stats-schedule"><span><span>次に読む　54-11 予定</span><span>値段が一度に動く日は、前もって分かるか</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-balancing-stats"><span><span>COLUMN 54 全体</span><span>需給調整市場の値段は、何で決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-quantity"><span><span>54-2 買う量</span><span>需給調整市場の募集量（送配電会社が買う量）は、どう決まるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-bids"><span><span>54-3 上限</span><span>需給調整市場の上限価格と、申し込みの値段</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-daily"><span><span>54-4 日々</span><span>日々の値段は、前の日と曜日でどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad"><span><span>54-5 経験則</span><span>海外の経験則は、日本の需給調整市場に当てはまるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-connections"><span><span>54-6 原子力</span><span>原子力1基が止まると、需給調整市場はどう動くか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas"><span><span>54-7 管区</span><span>需給調整市場の値段は、なぜ管区で違うか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline"><span><span>54-8 枠の埋まり</span><span>蓄電池向けの枠は、どの管区で埋まっているか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-offline-price"><span><span>54-9 枠の値段</span><span>蓄電池向けの枠の値段は、なぜ下がったか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-tertiary2"><span><span>54-10 三次②<span>いまの頁</span></span><span>三次調整力②は、なぜ別の動きをするか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-schedule"><span><span>54-11 予定</span><span>値段が一度に動く日は、前もって分かるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-east"><span><span>54-12 東の管区</span><span>北海道・東北・東京の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-areas-west"><span><span>54-13 西の管区</span><span>中部から九州の値段の訳</span></span></a></li><li><a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases"><span><span>54-14 海外の例</span><span>海外で蓄電池が増えた後、待機の値段はどうなったか</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>買う量・値段は EPRX の取引結果から当社が数えた。2026年12月21日の受渡分まで（11月以降は速報。後で直ることがある数）。</li><li>太陽光の出方・天気・電気の余裕との関係は、2024年4月1日〜2026年11月28日の解析（当社の集計・12月の分では数え直していない）。天気は、気象庁の代表9地点のその日の実績。</li><li>北海道の12月は、日ごとに買われた量で重みを付けた平均。12月5日は買われた量が0。</li><li>全国の買う量（484・387・313・169MW）は、管区の合計の1コマ平均。図2の昼は4月2,705・5月1,701・6月1,689・7月1,003・8月1,475・9月1,148・10月1,305・11月1,116・12月587MW、夜は6〜37MW。</li><li>休みの日の3〜6割は、平日との値段の差の割合（当社の解析・年によって幅がある）。2025年度の6%は、余裕の小さい時間の買う量の減り。</li></ul>
-<h2>出典</h2>
-<ul><li>一般社団法人電力需給調整力取引所『需給調整市場 取引実績データ』を基にサイエンスエックス株式会社にて加工（この頁の需給調整市場の数字と、それを使った売上の計算）</li><li>電力需給調整力取引所 取引結果・調整力必要量・三次調整力②の使用率等 <a href="https://www.eprx.or.jp/outline/">https://www.eprx.or.jp/outline/</a></li><li>需給調整市場について（資源エネルギー庁 電力安定供給ワーキンググループ 第8回 資料6・2026年11月24日）16・19・20ページ <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/pdf/008_06_00.pdf</a></li><li>電力広域的運営推進機関 広域予備率の公表 <a href="https://www.occto.or.jp/">https://www.occto.or.jp/</a></li><li>気象庁 過去の気象データ <a href="https://www.data.jma.go.jp/stats/etrn/">https://www.data.jma.go.jp/stats/etrn/</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-balancing-stats-tertiary2">https://www.scix.co.jp/column-balancing-stats-tertiary2</a></p>]]></content:encoded>
-<category>需給調整市場の値段が動く理由,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>
 <media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
