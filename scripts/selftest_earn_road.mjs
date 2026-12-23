@@ -17,6 +17,8 @@
 //  ・口が読めない・0枚: 何も出さない（毎朝の頁の文字の案内はそのまま）
 //  ・印: 押すと ?src=<頁の印>・GA4 market_click は placement=earn-area・link_path で行き先が分かる
 //  ・英語の帯に日本語の字が無い・中国語の頁は英語の答え（?lang=en）を読む・価格の字が無い・ログイン中は登録の一言を出さない・携帯の幅で横に広がらない
+//  ・話題の帯（1b）: 出す頁は header.js の TOPIC_COL の16本。件数＝見出し・主のボタン・行き先の一覧。税の連載（tax・2026-12-23）は、もう動いている物と、運転開始が4か月より手前の物をカードに出さない・
+//    「税制が使える」と読める字と、税の期限に見える年月を書かない
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -53,13 +55,26 @@ function build(en, dropArea, noReady) {
   return { cards: (dropArea ? cards.filter((c) => c.area !== dropArea) : cards).map((c) => (c.area === noReady ? { ...c, ready: undefined } : c)) };
 }
 // 話題の帯（page=topic）の作り物: 段と電圧を散らす。jcstar＝高圧・特別高圧で保証金から後ろ／balancing＝需給調整市場に参加済み
+// tax（2026-12-23）＝完成渡しの全部を数え、カードは「まだ動いていない・運転開始の見込みが4か月より先」の物だけ。TP-21 から後ろは段が無い＝jcstar と balancing の数は変わらない
+const ymIn = (n) => { const d = new Date(Date.now() + 9 * 3600e3), t = d.getUTCFullYear() * 12 + d.getUTCMonth() + n; return Math.floor(t / 12) + '-' + String(t % 12 + 1).padStart(2, '0'); };   // 今月（日本の時刻）の nか月先
+const est = (kind, n) => ({ kind, ym: ymIn(n), label: ymIn(n).slice(0, 4) + '年' + Number(ymIn(n).slice(5)) + '月', labelEn: 'Starts ' + ymIn(n).slice(0, 4), sub: '', subEn: '' });
 const STEPS8 = ['study', 'apply', 'deposit', 'ms', 'approval', 'cost', 'complete', 'market'].map((key) => ({ key }));
 function topicCards(en) {
   const c = (n, voltage, level, over = {}) => ({ id: 'TP-' + n, ready: 1, name: en ? 'Topic project ' + n : '話題の案件' + n, pref: '試験県', muni: '試験市', placeEn: 'Test City', area: '九州', voltage, saleType: '完成渡し', mw: 2, capacityMwh: 8,
     img: 'cover', viewersTotal: 5, firstSeen: '2026-12-01', gs: level < 0 ? null : { level, steps: STEPS8 }, ...over });
-  return { cards: [c(1, '高圧', 0), c(2, '高圧', 1), c(3, '高圧', 2, { img: '' }), c(4, '特別高圧', 5), c(5, '低圧', 5), c(6, '高圧', 7), c(7, '高圧', -1), c(8, '高圧', 7, { sold: true }), c(9, '高圧', 4, { locked: true }), c(10, '高圧', 2), c(11, '高圧', 7), c(12, '高圧', 7, { ready: 0, firstSeen: '2026-12-31' })] };
+  return { cards: [c(1, '高圧', 0), c(2, '高圧', 1), c(3, '高圧', 2, { img: '' }), c(4, '特別高圧', 5), c(5, '低圧', 5), c(6, '高圧', 7), c(7, '高圧', -1), c(8, '高圧', 7, { sold: true }), c(9, '高圧', 4, { locked: true }), c(10, '高圧', 2), c(11, '高圧', 7), c(12, '高圧', 7, { ready: 0, firstSeen: '2026-12-31' }),
+    c(21, '高圧', -1, { op: { cod: ymIn(12) }, codEst: est('date', 12) }),                                      // 出す: 1年先
+    c(22, '高圧', -1, { op: { running: true }, codEst: { kind: 'market', ym: ymIn(12), label: '運転中', labelEn: 'Operating', sub: '', subEn: '' } }),   // もう動いている＝数えるだけ
+    c(23, '高圧', -1, { op: { cod: ymIn(3) }, codEst: est('building', 3) }),                                    // 3か月先＝国の確認が間に合わない＝数えるだけ
+    c(24, '高圧', -1, { op: { cod: ymIn(4) }, codEst: est('date', 4) }),                                        // 出す: 4か月先（境目）
+    c(25, '高圧', -1, { saleType: '権利渡し', op: { cod: ymIn(12) }, codEst: est('date', 12) }),                // 権利渡し＝数えない
+    c(26, '高圧', -1, { saleType: '両方', op: { cod: ymIn(12) }, codEst: est('date', 12) }),                    // 両方＝マーケットの「完成渡し」の入口に並ばない＝数えない
+    c(27, '高圧', -1, { ready: 0, op: { cod: ymIn(12) }, codEst: est('date', 12) }),                            // 材料がそろわない＝数えるだけ
+    c(28, '特別高圧', -1, { codEst: est('est', 9) })] };                                                       // 出す: 月は codEst だけに在る
 }
-const DATA = { thin: { ja: build(false, '', '中国'), en: build(true, '', '中国') }, topic: { ja: topicCards(false), en: topicCards(true) }, normal: { ja: build(false), en: build(true) }, none: { ja: build(false, '四国'), en: build(true, '四国') }, empty: { ja: { cards: [] }, en: { cards: [] } } };
+const TAX_N = 17, TAX_IDS = ['TP-21', 'TP-24', 'TP-28'];   // 件数＝完成渡しで売却済みでない物の全部（TP-1〜7・9〜12 の11件と、21・22・23・24・27・28 の6件）
+const taxNone = (en) => ({ cards: topicCards(en).cards.filter((c) => !TAX_IDS.includes(c.id)) });
+const DATA = { taxnone: { ja: taxNone(false), en: taxNone(true) }, thin: { ja: build(false, '', '中国'), en: build(true, '', '中国') }, topic: { ja: topicCards(false), en: topicCards(true) }, normal: { ja: build(false), en: build(true) }, none: { ja: build(false, '四国'), en: build(true, '四国') }, empty: { ja: { cards: [] }, en: { cards: [] } } };
 const N = (data, lang, ai) => data[lang].cards.filter((c) => !c.sold && /^[A-Za-z]{1,6}-\d{1,6}$/.test(c.id) && (ai < 0 || c.area === AREA_JA[ai])).length;
 
 // ---- 手元の配信（cleanUrls つき） ----
@@ -169,7 +184,10 @@ for (const url of ['/', '/en', '/zh', '/knowledge', '/research', '/column-bess-i
 }
 
 // ---- 1b. 話題の帯（コラムの本文の箱の後ろ・日・英・中） ----
-const TOPICS = { 'column-jcstar': 'jcstar', 'column-jcstar-2027': 'jcstar', 'column-jcstar-2027-list': 'jcstar', 'column-jcstar-2027-existing': 'jcstar', 'column-jcstar-2027-nationality': 'jcstar', 'column-balancing-market': 'balancing' };
+const TAX_SLUGS = ['', '-timing', '-threshold', '-entity', '-holding', '-choice', '-subsidy', '-prefecture', '-town', '-company'].map((x) => 'column-bess-tax-basics' + x);   // 税の連載 COLUMN 57 の10頁
+const TOPICS = { 'column-jcstar': 'jcstar', 'column-jcstar-2027': 'jcstar', 'column-jcstar-2027-list': 'jcstar', 'column-jcstar-2027-existing': 'jcstar', 'column-jcstar-2027-nationality': 'jcstar', 'column-balancing-market': 'balancing',
+  ...Object.fromEntries(TAX_SLUGS.map((x) => [x, 'tax'])) };
+const TWANT = { jcstar: [['TP-4', 'TP-6', 'TP-10'], 7], balancing: [['TP-6', 'TP-11'], 3], tax: [TAX_IDS, TAX_N] };   // 話題 → [カード3枚, 見出しと主のボタンの件数]
 const TSTATE = `(() => { const e = document.querySelector('section.ear'); const o = { n: document.querySelectorAll('section.ear').length, W: innerWidth, sw: document.documentElement.scrollWidth };
   o.top = !!document.querySelector('p.scix-entry[data-scix-entry="top"]'); o.ent = ${ENT};
   const ctas = [...document.querySelectorAll('body > div, main > div')].filter((x) => { let q = x.previousSibling; while (q && q.nodeType === 3) q = q.previousSibling; return q && q.nodeType === 8 && /scix-column-cta/.test(q.nodeValue); }); o.ctaShown = ctas.length ? ctas.some((x) => x.getClientRects().length > 0) : null;
@@ -178,26 +196,46 @@ const TSTATE = `(() => { const e = document.querySelector('section.ear'); const 
     ids: [...e.querySelectorAll('article.sc')].map((a) => a.getAttribute('data-id')), head: e.querySelector('.ear-h').textContent, lead: e.querySelector('.ear-lead').textContent, chips: e.querySelectorAll('button').length,
     go: e.querySelector('a.ear-go').textContent, href: e.querySelector('a.ear-go').getAttribute('href'), gos: e.querySelectorAll('a.ear-go').length, ja: /[\\u3040-\\u30ff]/.test(e.textContent), price: /[0-9]\\s*(億|万)?円|税抜|税込|JPY|¥/.test(e.textContent) }); })()`;
 for (const [slug, topic] of Object.entries(TOPICS)) for (const lang of ['ja', 'en', 'zh']) {
-  const url = { ja: '/', en: '/en/', zh: '/zh-' }[lang] + slug, mob = slug === 'column-jcstar' || topic === 'balancing';
+  const url = { ja: '/', en: '/en/', zh: '/zh-' }[lang] + slug, mob = slug === 'column-jcstar' || topic === 'balancing' || slug === 'column-bess-tax-basics';
   for (const size of mob ? [{}, { w: 375, h: 812, mobile: true }] : [{}]) {
     const p = await page({ cards: 'topic', ...size }); await p.go(BASE + url); const s = await p.eval(TSTATE); const at = `[話題 ${url} ${size.w || 1280}] `;
-    const want = topic === 'jcstar' ? ['TP-4', 'TP-6', 'TP-10'] : ['TP-6', 'TP-11'], n = topic === 'jcstar' ? 7 : 3;   // 限定（TP-9）と材料のそろわない物（TP-12）は件数だけに入る・低圧・段の無い物・売却済みは入らない
+    const [want, n] = TWANT[topic];   // 限定（TP-9）と材料のそろわない物（TP-12）は件数だけに入る・低圧・段の無い物・売却済みは入らない（tax は渡し方だけで数える＝低圧・段の無い物も入る）
     ok(at + '帯が1つ・本文の箱の後ろ・印は topic-band・すぐ後ろの同じ案内の箱は隠す・近い入口の箱は残る・題のすぐ下に案内が無い', s.n === 1 && s.place === 'topic-band' && s.topic === topic && s.after && s.ctaShown !== true && s.ent !== false && !s.top, JSON.stringify(s));
     ok(at + 'カードは話に合う段の物だけ（写真を先に）・件数', JSON.stringify(s.ids) === JSON.stringify(want) && s.head.includes(String(n)) && s.chips === 0, JSON.stringify([s.ids, s.head]));
     const en = lang !== 'ja' ? '/en' : '';
     // 主のボタンは、見出しの N件の一覧へ（2026-12-18: jcstar は全国の一覧 → 一覧を「保証金 支払済から後ろ」で絞った住所 ?stage=deposit・言葉は見出しと同じ件数）。balancing は前のまま
     const TGO = { jcstar: { ja: `保証金まで支払済みの案件を見る（${n}件）→`, en: `See the ${n} projects with the deposit paid →`, zh: `查看保证金已支付的项目（${n}个）→` },
-      balancing: { ja: `参加済みの案件を見る（${n}件）→`, en: `See the plants in the market (${n}) →`, zh: `查看已参与市场的项目（${n}个）→` } };
-    ok(at + '主のボタンは1つ・行き先は見出しの件数の一覧', s.gos === 1 && s.href === 'https://dealroom.scix.co.jp' + (topic === 'jcstar' ? (en || '/') + '?stage=deposit' : en + '/catalog/stage/market'), JSON.stringify([s.go, s.href]));
+      balancing: { ja: `参加済みの案件を見る（${n}件）→`, en: `See the plants in the market (${n}) →`, zh: `查看已参与市场的项目（${n}个）→` },
+      tax: { ja: `完成渡しの案件を見る（${n}件）→`, en: `See the ${n} projects sold on completion →`, zh: `查看竣工后转让的项目（${n}个）→` } };
+    const THREF = { jcstar: (en || '/') + '?stage=deposit', balancing: en + '/catalog/stage/market', tax: en + '/catalog/type/completed' };
+    ok(at + '主のボタンは1つ・行き先は見出しの件数の一覧', s.gos === 1 && s.href === 'https://dealroom.scix.co.jp' + THREF[topic], JSON.stringify([s.go, s.href]));
     ok(at + '主のボタンの言葉は見出しと同じ件数', s.go === TGO[topic][lang] && s.head.includes(String(n)), JSON.stringify([s.go, s.head]));
     if (size.w) {
       const b = await p.eval(`(() => { const a = document.querySelector('section.ear a.ear-go'), lh = parseFloat(getComputedStyle(a).lineHeight), cs = getComputedStyle(a); return { lines: Math.round((a.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / lh), parts: [...a.querySelectorAll('.ear-hp')].map((x) => x.getClientRects().length) }; })()`);
       ok(at + '携帯の幅のボタンは2行まで（塊の途中で折れない）', b.lines <= 2 && b.parts.every((k) => k === 1), JSON.stringify(b));
+      if (topic === 'tax') {
+        const h = await p.eval(`(() => { const e = document.querySelector('section.ear .ear-h'); return { lines: Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)), parts: [...e.querySelectorAll('.ear-hp')].map((x) => Math.round(x.getBoundingClientRect().height / parseFloat(getComputedStyle(x).lineHeight))) }; })()`);
+        ok(at + '携帯の幅の見出しは2行まで（日本語と中国語は、塊の途中で折れない）', h.lines <= 2 && h.parts.length === (lang === 'en' ? 0 : 2) && h.parts.every((k) => k === 1), JSON.stringify(h));
+      }
     }
     ok(at + '価格の字が無い・横に広がらない', !s.price && s.sw <= s.W && s.l >= 0 && s.r <= s.W, JSON.stringify(s));
     if (lang === 'en') ok(at + '日本語の字が無い', !s.ja, s.head + s.lead);
+    if (topic === 'tax') {
+      // 税の帯の言葉（2026-12-23）: 「この案件で税制が使える」と読める字を出さない・税の期限に見える年月を書かない（本文の期限は国の確認の2029年3月31日と、確認から5年）・国の確認が先に要る事と、動いている物は対象外の事を書く
+      const TXT = { ja: [/税理士さん/, /受け取る前に国の確認/, /動いている蓄電所は、対象外/], en: [/tax accountant/, /government confirmation before you take delivery/, /already operating do not qualify/], zh: [/税理士/, /接收设备之前获得国家的确认/, /已经在运行的储能电站，不属于对象/] };
+      ok(at + '前置き: 値段と時期・国の確認が先・動いている物は対象外', TXT[lang].every((r) => r.test(s.lead)), s.lead);
+      ok(at + '「税制が使える」と読める字・税の期限に見える年月が無い', !/使えます|受けられます|対象になります|償却できます|節税|20\d\d年|20\d\d/.test(s.head + s.lead + s.go) && !/\b(?:eligible|qualif(?:y|ies) for|you can (?:use|claim|write off))\b/i.test(s.head + s.lead + s.go) && !/可以使用|能享受|符合条件|可享/.test(s.head + s.lead + s.go), s.head + s.lead + s.go);
+      const run = await p.eval(`[...document.querySelectorAll('section.ear article.sc .sc-spec')].map((x) => x.textContent)`);
+      ok(at + 'カードの3枚はどれも、これから動く物（「運転中」を出さない・時期が出る）', run.length === 3 && run.every((t) => !/運転中|Operating|运行中/.test(t) && /20\d\d/.test(t)), JSON.stringify(run));
+    }
     await p.close();
   }
+}
+{
+  // 税の帯に出せる物（これから動く・時期が分かる・4か月より先）が無い時は、数える物があっても帯を出さない
+  const p = await page({ cards: 'taxnone' }); await p.go(BASE + '/column-bess-tax-basics'); await sleep(600); const s = await p.eval(TSTATE);
+  ok('[話題 tax 出せるカードが無い] 帯を出さず、終わりの案内の箱が残る', s.n === 0 && s.ctaShown === true, JSON.stringify(s));
+  await p.close();
 }
 for (const cards of ['empty', 'fail']) {
   const p = await page({ cards }); await p.go(BASE + '/column-jcstar'); await sleep(600); const s = await p.eval(TSTATE);
@@ -213,8 +251,23 @@ for (const cards of ['empty', 'fail']) {
   const g = await p.eval(`({ href: document.querySelector('section.ear a.ear-go').href, link: window.__ev.map((e) => e.link_path) })`);
   ok('[話題 jcstar] 押すと、絞り込みの印を残したまま出所の印が付く（?stage=deposit&src=…）・link_path は今の決まりのまま', g.href === 'https://dealroom.scix.co.jp/?stage=deposit&src=col-jcstar' && JSON.stringify(g.link) === JSON.stringify(['/deal', '/', '/register']), JSON.stringify(g));
   const only = await p.eval(`(${JSON.stringify(fs.readdirSync(ROOT).filter((f) => /^column-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5)))}).filter((x) => window.SCIX_EARN_PAGE(x, false) === 'topic')`);
-  ok('[話題] 出すコラムは決めた6本だけ', JSON.stringify(only.sort()) === JSON.stringify(Object.keys(TOPICS).map((x) => '/' + x).sort()), JSON.stringify(only));
+  ok('[話題] 出すコラムは決めた16本だけ', JSON.stringify(only.sort()) === JSON.stringify(Object.keys(TOPICS).map((x) => '/' + x).sort()) && only.length === 16, JSON.stringify(only));
   await p.close();
+}
+{
+  // 税の連載（2026-12-23）: 倉に在る税の頁の全部（日・英・中）に出る＝頁を足して header.js の TOPIC_COL に足し忘れると落ちる
+  const on = (re) => fs.readdirSync(ROOT).filter((f) => re.test(f)), enOn = fs.readdirSync(path.join(ROOT, 'en')).filter((f) => /^column-bess-tax-[a-z0-9-]+\.html$/.test(f));
+  const want = JSON.stringify(TAX_SLUGS.slice().sort()), strip = (list, k) => JSON.stringify(list.map((f) => f.slice(k, -5)).sort());
+  ok('[話題 tax] 倉の税の頁は、日・英・中とも決めた10頁', strip(on(/^column-bess-tax-[a-z0-9-]+\.html$/), 0) === want && strip(enOn, 0) === want && strip(on(/^zh-column-bess-tax-[a-z0-9-]+\.html$/), 3) === want, strip(on(/^(zh-)?column-bess-tax-/), 0));
+  for (const [url, mark] of [['/column-bess-tax-basics', 'col-bess-tax-basics'], ['/en/column-bess-tax-basics-prefecture', 'col-bess-tax-basics-prefecture-en'], ['/zh-column-bess-tax-basics-timing', 'col-bess-tax-basics-timing-zh']]) {
+    const p = await page({ cards: 'topic' }); await p.go(BASE + url);
+    const r = await p.eval(`(() => { window.__ev = []; window.gtag = function (a, b, c) { if (b === 'market_click') window.__ev.push(c); }; document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); });
+      const a = document.querySelector('section.ear a.ear-go'); if (!a) return { href: '', ev: [] }; a.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      return { href: a.href, ev: window.__ev.map((e) => e.placement + ' ' + e.src_mark + ' ' + e.link_path) }; })()`);
+    const en = url[1] === 'c' ? '' : '/en';
+    ok(`[話題 tax ${url}] 押すと、どの頁から来たかの印が付く（placement=topic-band・src=${mark}）`, r.href === `https://dealroom.scix.co.jp${en}/catalog/type/completed?src=${mark}` && JSON.stringify(r.ev) === JSON.stringify([`topic-band ${mark} ${en}/catalog/type/completed`]), JSON.stringify(r));
+    await p.close();
+  }
 }
 
 // ---- 2. 出す頁: 差す所と中身（日・英・中のコラム8頁、日・英の毎朝の頁） ----

@@ -18,7 +18,10 @@
        そこにある文字の案内（.fl-mk・HTML に焼いてある）は、帯を差せた時だけ隠す。この頁には /market-strip.js の帯を出さない（同じ案件の帯が2つ並ぶため）。
      ・話題の帯（page=topic・2026-12-17）… よく読まれているのにマーケットへ進む人がほとんどいないコラム。置き場は COLUMN 56 と同じ（本文の箱の後ろ）。
        管区の札は出さず、読んだ話に合う段の売り案件だけを3枚（中身と合う案件の決め方は topicFit・言葉は T の topic）。合う案件が無ければ出さない。
-       主のボタンは、見出しの N件の一覧へ（jcstar＝マーケットの一覧の ?stage=deposit〔2026-12-18〕・balancing＝/catalog/stage/market）。言葉の件数は見出しと同じ数。
+       主のボタンは、見出しの N件の一覧へ（jcstar＝マーケットの一覧の ?stage=deposit〔2026-12-18〕・balancing＝/catalog/stage/market・tax＝/catalog/type/completed）。言葉の件数は見出しと同じ数。
+       tax（2026-12-23・税の連載 COLUMN 57 の10頁）… 完成渡しの売り案件。運転開始の年月では切らない＝連載の本文の期限は「国の確認を2029年3月31日までに受け、確認から5年以内に使い始める」（57-5・45）で、
+         近い年月の線は無い。カードの3枚は、本文の決まりに合う物だけ（まだ動いていない＝57-2 の5・国の確認を受けてから受け取る時間が残る＝topicCard）。
+         「この案件で税制が使える」とは書かない（使えるかは、計画ごとに国が確かめる）。
        印は data-placement="topic-band"。どの頁に出すかは header.js の TOPIC_COL だけが決める。
    中身: 見出し・管区を選ぶ札（全国＋9管区・決まった順・件数）・写真つきのカード3枚（PC は3列・スマホは横に送る）・
          主のボタン1つ「◯◯の案件を見る（N件）→」（マーケットの管区の入口／全国はマーケットの入口）・
@@ -56,7 +59,7 @@
   var UI = CFG.lang === 'en' || CFG.lang === 'zh' ? CFG.lang : 'ja';
   var DATA_LANG = UI === 'ja' ? 'ja' : 'en';   // マーケットは日本語と英語だけ。中国語の頁は英語の答えを、中国語の字の枠で出す（トップと同じ）
   var PAGE = CFG.page === 'flash' ? 'flash' : CFG.page === 'topic' ? 'topic' : 'col';
-  var TOPIC = PAGE === 'topic' ? (CFG.topic === 'balancing' ? 'balancing' : 'jcstar') : '';   // 話題の帯（読んだ話に合う段の売り案件だけ・頭の説明）
+  var TOPIC = PAGE === 'topic' ? (CFG.topic === 'balancing' || CFG.topic === 'tax' ? CFG.topic : 'jcstar') : '';   // 話題の帯（読んだ話に合う段の売り案件だけ・頭の説明）
   var SHOW = 3, TIMEOUT_MS = 5000;
   var WHERE = PAGE === 'topic' ? 'topic-band' : 'earn-area';
 
@@ -94,7 +97,10 @@
           lead: '★1が要るかは、契約申込みを受け付けた日（書類がそろい、保証金の入金を確かめた日）で決まります。高圧・特別高圧の線は2027年4月1日です（改定案）。',
           go: function (n) { return ['保証金まで支払済みの', '案件を見る（' + n + '件）→']; } },
         balancing: { head: function (n) { return '需給調整市場に参加済みの蓄電所、いま' + n + '件が売りに出ています'; },
-          lead: 'この記事の市場で、もう動いている蓄電所です（売主の資料による）。', go: function (n) { return '参加済みの案件を見る（' + n + '件）→'; } }
+          lead: 'この記事の市場で、もう動いている蓄電所です（売主の資料による）。', go: function (n) { return '参加済みの案件を見る（' + n + '件）→'; } },
+        tax: { head: function (n) { return ['完成してから受け取る蓄電所、', 'いま' + n + '件が売りに出ています']; },
+          lead: '候補を1つ選ぶと、値段と動き出す時期を見せて、税理士さんに相談できます。即時償却を使うなら、受け取る前に国の確認が要ります。もう動いている蓄電所は、対象外です。',
+          go: function (n) { return ['完成渡しの', '案件を見る（' + n + '件）→']; } }
       }
     },
     en: {
@@ -119,7 +125,10 @@
           lead: 'Whether ★1 is needed depends on the day the contract application is accepted (documents in order and the deposit confirmed). For high and extra-high voltage, the line is 1 April 2027 (draft revision).',
           go: function (n) { return ['See the ' + n + ' project' + (n === 1 ? '' : 's') + ' with the deposit paid →']; } },
         balancing: { head: function (n) { return n + ' battery storage plant' + (n === 1 ? '' : 's') + ' already in the balancing market, for sale now'; },
-          lead: 'These plants already run in the market this article explains (according to the seller\u2019s documents).', go: function (n) { return 'See the plants in the market (' + n + ') →'; } }
+          lead: 'These plants already run in the market this article explains (according to the seller\u2019s documents).', go: function (n) { return 'See the plants in the market (' + n + ') →'; } },
+        tax: { head: function (n) { return n + ' battery storage project' + (n === 1 ? '' : 's') + ' for sale, handed over once built'; },
+          lead: 'Pick one candidate, and you can take its price and expected start date to your tax accountant. An immediate write-off needs government confirmation before you take delivery. Plants already operating do not qualify.',
+          go: function (n) { return ['See the ' + n + ' project' + (n === 1 ? '' : 's') + ' sold on completion →']; } }
       }
     },
     zh: {
@@ -144,7 +153,10 @@
           lead: '是否需要★1，取决于合同申请的受理日（申请材料无误、保证金到账之日）。高压和特别高压以2027年4月1日为界（修订草案）。',
           go: function (n) { return ['查看保证金已支付的', '项目（' + n + '个）→']; } },
         balancing: { head: function (n) { return '已参与辅助服务市场的储能电站，现有' + n + '个在售'; },
-          lead: '这些电站已在本文介绍的市场中运行（依据卖方资料）。', go: function (n) { return '查看已参与市场的项目（' + n + '个）→'; } }
+          lead: '这些电站已在本文介绍的市场中运行（依据卖方资料）。', go: function (n) { return '查看已参与市场的项目（' + n + '个）→'; } },
+        tax: { head: function (n) { return ['建成后再接收的储能电站，', '现有' + n + '个在售']; },
+          lead: '先选一个候选项目，就能带着价格和预计开始运行的时间，去咨询税理士（日本的税务师）。若要使用即时全额折旧，须在接收设备之前获得国家的确认。已经在运行的储能电站，不属于对象。',
+          go: function (n) { return ['查看竣工后转让的', '项目（' + n + '个）→']; } }
       }
     }
   };
@@ -186,6 +198,20 @@
   }
   function stepKey(c) { var g = c.gs; return g && g.level >= 0 && g.steps && g.steps[g.level] ? String(g.steps[g.level].key || '') : ''; }
   function hasPhoto(c) { return !c.locked && (c.img === 'cover' || c.img === 'sat'); }
+  // もう動いている蓄電所か（カードの3つめの箱が「運転中」になる物と同じ）。口の codEst があればその種類・無ければ段と op.running
+  function isRun(c) {
+    var e = c.codEst && typeof c.codEst === 'object' ? c.codEst : null, k = stepKey(c);
+    return e ? (e.kind === 'market' || e.kind === 'running') : !!(k === 'market' || k === 'complete' || (c.op && c.op.running));
+  }
+  // 運転開始の見込みの年月（'YYYY-MM'・分からなければ空）。口の op.cod、無ければ codEst の ym＝カードに出る月と同じ元
+  function startYm(c) {
+    var m = String((c.op && c.op.cod) || (c.codEst && c.codEst.ym) || '').match(/^20\d{2}-(?:0[1-9]|1[0-2])/);
+    return m ? m[0] : '';
+  }
+  function ymAhead(n) {   // 今月（日本の時刻）の nか月先
+    var d = new Date(Date.now() + 9 * 3600e3), t = d.getUTCFullYear() * 12 + d.getUTCMonth() + n;
+    return Math.floor(t / 12) + '-' + ('0' + (t % 12 + 1)).slice(-2);
+  }
 
   function gsHtml(c) {
     var g = c.gs, k = stepKey(c);
@@ -221,11 +247,10 @@
     return '<div><small>' + esc(L[head]) + '</small><b>' + esc(lab) + '</b>' + (sub ? '<span class="sc-cm">' + esc(sub) + '</span>' : '') + '</div>';
   }
   function specHtml(c) {
-    var k = stepKey(c), op = c.op || {};
+    var op = c.op || {};
     var e = c.codEst && typeof c.codEst === 'object' ? c.codEst : null, kind = e && typeof e.kind === 'string' ? e.kind : '';
-    var running = e ? (kind === 'market' || kind === 'running') : (k === 'market' || k === 'complete' || op.running);
     var third = '';
-    if (running) third = '<div><small>' + esc(L.op) + '</small><b>' + esc(L.run) + '</b>' + (op.ym && ymText(op.ym) ? '<span class="sc-cm">' + esc(UI === 'en' ? L.completed + ' ' + ymText(op.ym) : ymText(op.ym) + ' ' + L.completed) + '</span>' : '') + '</div>';
+    if (isRun(c)) third = '<div><small>' + esc(L.op) + '</small><b>' + esc(L.run) + '</b>' + (op.ym && ymText(op.ym) ? '<span class="sc-cm">' + esc(UI === 'en' ? L.completed + ' ' + ymText(op.ym) : ymText(op.ym) + ' ' + L.completed) + '</span>' : '') + '</div>';
     else {
       if (e) third = estHtml(e, kind);
       if (!third && op.cod) third = '<div><small>' + esc(L.cod) + '</small><b>' + esc(slash(op.cod)) + '</b></div>';
@@ -280,20 +305,31 @@
       var row = { c: c, i: i };
       all.push(row);
       if (ai >= 0) byArea[ai].list.push(row);
-      if (fit) topic.list.push(row);
+      if (fit && topicCard(c)) topic.list.push(row);
     }
     if (!total || !all.length || (TOPIC && !topic.list.length)) return null;   // 話題に合う案件が1件も無ければ、帯を出さない（頭の文字の案内が残る）
     return { total: total, all: all, byArea: byArea, topic: topic };
   }
-  // 話題に合う案件か。段は口の gs（電力の手続き）だけで決める
+  // 話題に合う案件か（件数＝見出し・主のボタン・行き先の一覧の件数）。段は口の gs（電力の手続き）だけで決める
   //   jcstar＝高圧・特別高圧で、保証金の支払いまで済んだ段から後ろ（契約申込みの受付は「書類がそろい、保証金の入金を確かめた時点」＝COLUMN 14 の本文）
   //   balancing＝需給調整市場に参加済み（マーケットの入口 /catalog/stage/market と同じ分け方）
+  //   tax＝渡し方が完成渡し（マーケットの入口 /catalog/type/completed と同じ分け方＝「両方」は入れない）
   function topicFit(c) {
     if (TOPIC === 'balancing') return stepKey(c) === 'market';
+    if (TOPIC === 'tax') return c.saleType === '完成渡し';
     var vk = voltKey(c.voltage), g = c.gs;
     if ((vk !== 'hv' && vk !== 'ehv') || !g || !g.steps || !(g.level >= 0)) return false;
     for (var i = 0; i < g.steps.length; i++) if (g.steps[i] && g.steps[i].key === 'deposit') return g.level >= i;
     return false;
+  }
+  // 合う案件のうち、カードに出す物。税の帯だけ狭める＝読んだ本文の決まりに合わない物を、3枚の中に出さない:
+  //   ・もう動いている蓄電所は出さない（「動いている蓄電所を買う時は、対象外です」＝COLUMN 57-2 の5）
+  //   ・運転開始の見込みが TAX_AHEAD か月より手前の物は出さない（受け取りは国の確認の後＝57-5 の2。社内で計画を決めてから確認書まで、COLUMN 45-3 の日程の例で3か月半ほど）
+  var TAX_AHEAD = 4;
+  function topicCard(c) {
+    if (TOPIC !== 'tax') return true;
+    var ym = startYm(c);
+    return !isRun(c) && !!ym && ym >= ymAhead(TAX_AHEAD);
   }
   // 写真のある物を先に。全国は新しく売りに出た順（firstSeen の新しい順・同じなら口の並び）、管区は口の並び（マーケットの一覧の既定の並び）のまま
   function top3(rows, newest) {
@@ -484,18 +520,23 @@
     var name = ai < 0 ? L.all : AREA_NAME[ai];
     return '<button type="button" class="ear-c" data-a="' + ai + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(name) + '<span>' + n + '</span></button>';
   }
+  // 言葉の塊（配列）は、狭い幅では塊の間で折れる（言葉の途中で折れない）。字だけ・塊が1つなら、そのまま
+  function chunks(w) {
+    if (typeof w === 'string') return esc(w);
+    var h = '';
+    for (var i = 0; i < w.length; i++) h += w.length > 1 ? '<span class="ear-hp">' + esc(w[i]) + '</span>' : esc(w[i]);
+    return h;
+  }
   function renderTopic(box, d) {
     var tx = L.topic[TOPIC], cards = top3(d.topic.list, false), mid = '';
     for (var k = 0; k < cards.length; k++) mid += cardHtml(cards[k]);
     // 主のボタンは、見出しの N件の一覧へ（言葉の件数は見出しと同じ数 d.topic.n をそのまま使う）。
     //   balancing＝マーケットの「需給調整市場に参加済み」の入口／jcstar＝マーケットの一覧を「保証金 支払済から後ろ」で絞った住所（?stage=deposit・2026-12-18。前は全国の一覧）
+    //   tax＝マーケットの「完成渡し」の入口
     var enp = DATA_LANG === 'en' ? '/en' : '';
-    var href = TOPIC === 'balancing' ? MARKET + enp + '/catalog/stage/market' : MARKET + (enp || '/') + '?stage=deposit';
-    var word = tx.go(d.topic.n), wordHtml = '';
-    if (typeof word === 'string') wordHtml = esc(word);
-    else for (var w = 0; w < word.length; w++) wordHtml += word.length > 1 ? '<span class="ear-hp">' + esc(word[w]) + '</span>' : esc(word[w]);   // 2つの塊は、狭い幅では塊の間で折れる
-    var go = '<a class="ear-go" target="_top" href="' + esc(href) + '">' + wordHtml + '</a>';
-    box.innerHTML = '<div class="ear-h" role="heading" aria-level="2">' + esc(tx.head(d.topic.n)) + '</div><p class="ear-lead">' + esc(tx.lead) + '</p>' +
+    var href = MARKET + (TOPIC === 'balancing' ? enp + '/catalog/stage/market' : TOPIC === 'tax' ? enp + '/catalog/type/completed' : (enp || '/') + '?stage=deposit');
+    var go = '<a class="ear-go" target="_top" href="' + esc(href) + '">' + chunks(tx.go(d.topic.n)) + '</a>';
+    box.innerHTML = '<div class="ear-h" role="heading" aria-level="2">' + chunks(tx.head(d.topic.n)) + '</div><p class="ear-lead">' + esc(tx.lead) + '</p>' +
       '<div class="sc-grid ear-grid">' + mid + '</div>' +
       '<div class="ear-ft">' + go + '<p class="ear-reg">' + esc(L.reg) + ' <a target="_top" href="' + esc(REG_HREF) + '">' + esc(L.regLink) + '</a></p></div>';
     box.setAttribute('data-topic', TOPIC);

@@ -1844,10 +1844,13 @@
     //   印: data-placement="earn-area"（7a の出所の印は頁の印＝STRIP_MARK・7b の market_click は placement=earn-area）
     var EARN_COL_RX = /^\/column-bess-earnings(?:-[a-z]+)?$/;
     //   ・話題の帯（2026-12-17）: よく読まれているのに、売り案件へ進む人がほとんどいないコラム（TOPIC_COL・日・英・中）。本文の箱の後ろに、
-    //     その話に合う段の売り案件を3枚（jcstar＝保証金まで支払済み・balancing＝需給調整市場に参加済み）。印は data-placement="topic-band"。
+    //     その話に合う段の売り案件を3枚（jcstar＝保証金まで支払済み・balancing＝需給調整市場に参加済み・tax＝完成渡し）。印は data-placement="topic-band"。
+    //     tax（2026-12-23）は、税の連載 COLUMN 57 の10頁の全部（頁を足したら、ここにも足す＝試験が数を見る）
     var TOPIC_COL = {
       '/column-jcstar': 'jcstar', '/column-jcstar-2027': 'jcstar', '/column-jcstar-2027-list': 'jcstar', '/column-jcstar-2027-existing': 'jcstar', '/column-jcstar-2027-nationality': 'jcstar',
-      '/column-balancing-market': 'balancing'
+      '/column-balancing-market': 'balancing',
+      '/column-bess-tax-basics': 'tax', '/column-bess-tax-basics-timing': 'tax', '/column-bess-tax-basics-threshold': 'tax', '/column-bess-tax-basics-entity': 'tax', '/column-bess-tax-basics-holding': 'tax',
+      '/column-bess-tax-basics-choice': 'tax', '/column-bess-tax-basics-subsidy': 'tax', '/column-bess-tax-basics-prefecture': 'tax', '/column-bess-tax-basics-town': 'tax', '/column-bess-tax-basics-company': 'tax'
     };
     function topicOf(p) { p = String(p || ''); return Object.prototype.hasOwnProperty.call(TOPIC_COL, p) ? TOPIC_COL[p] : ''; }
     function earnPage(p, zh) {                                                    // p＝言葉の違いを外した道（loc）。'' ＝出さない・'col'・'flash'・'topic'

@@ -8,6 +8,7 @@
 //      マウス＝合わせると開く・下ろす途中で閉じない・押すと頁へ（preventDefault されない）・離れると閉じる（押して固定されない）・別の札に合わせると前の札は閉じる・外を押すと閉じる
 //      指（hover なし）と畳んだメニュー＝1回目の押下で開き（頁は移らない）・2回目で頁へ
 //      キーボード＝Enter は頁へ・↓ で開いて最初のリンクへ・Esc で閉じて札へ戻る・aria-expanded が開閉に合う
+//  ・話題の帯の頁の対応（7i の TOPIC_COL）: 税の連載 COLUMN 57 の全部の頁・前からの2つの話題・渡さない頁
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -295,6 +296,25 @@ for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
     ok('[印だけ] 答えでログインなしの形に戻り、仮置きも印も消える', !s.attr && s.logins === 6 && s.waits === 0 && s.hmPr && left === null, JSON.stringify(s) + left);
     await p.close();
   }
+}
+
+// ---- 6. 話題の帯の頁の対応（header.js の 7i の TOPIC_COL・2026-12-23） ----
+// 税の連載 COLUMN 57 の頁には tax を渡す・前からの2つの話題（jcstar・balancing）はそのまま・連載でない税のコラムには渡さない。
+// 英語と中国語は、はじめの2頁だけ見る（道から言葉の印を外す所は同じ）。30頁の全部で帯が出るか・中身・件数・置き場は selftest_earn_road.mjs が見る。
+{
+  const tax = fs.readdirSync(ROOT).filter((f) => /^column-bess-tax-[a-z-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5));   // 頁を足したら TOPIC_COL にも足す（忘れるとここで落ちる）
+  const CASES = [];
+  tax.forEach((u, i) => { for (const [lang, url] of [['ja', u], ['en', '/en' + u], ['zh', '/zh-' + u.slice(1)]].slice(0, i < 2 ? 3 : 1)) CASES.push([url, { lang, page: 'topic', topic: 'tax' }]); });
+  CASES.push(['/column-jcstar', { lang: 'ja', page: 'topic', topic: 'jcstar' }], ['/en/column-balancing-market', { lang: 'en', page: 'topic', topic: 'balancing' }]);
+  for (const u of ['/column-tax', '/column-investment-tax', '/zh-column-tax']) CASES.push([u, null]);
+  ok('[話題の頁] 税の連載は10頁ある', tax.length === 10, String(tax.length));
+  const p = await page({ w: 1280 });
+  for (const [url, want] of CASES) {
+    await p.go(BASE + url);
+    const got = await p.eval(`({ at: location.pathname, cfg: window.SCIX_EARN || null })`);
+    ok(`[話題の頁 ${url}] ${want ? want.topic + ' を渡す' : '渡さない'}`, got.at === url && JSON.stringify(got.cfg) === JSON.stringify(want), JSON.stringify(got));
+  }
+  await p.close();
 }
 
 try { ws.close(); } catch { /* 閉じ済み */ }
