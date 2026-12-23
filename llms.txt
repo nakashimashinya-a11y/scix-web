@@ -428,7 +428,7 @@
 - [2027年度の需給調整市場の監視と、ガイドラインの見直し案｜サイエンスエックス](https://www.scix.co.jp/column-bidding-ceiling-review): 国の監視等委員会は、2026年9月から12月に、4回の会議で需給調整市場を取り上げました。2027年度の監視の形と、ガイドラインを直す案が出ています。どれも「案」で、12月20日までに決まった事ではありません。
 - [需給調整市場の募集量が増えなかった訳 ― 揚水の随意契約266万kW｜サイエンスエックス](https://www.scix.co.jp/column-balancing-saturation-pumped): 国は2025年12月、複合の募集量が5割増えると見込んでいました。実際は、前の年とほぼ同じでした（47-2）。差を作ったのは、送配電会社が市場の外で押さえた揚水発電です。
 - [連系線が管区をつなぐ年 ― 2027年11月の東北と東京から｜サイエンスエックス](https://www.scix.co.jp/column-balancing-saturation-grid): 需給調整市場は、管区ごとに募集します。ただ、管区をつなぐ線（連系線）に空きがあれば、隣の管区の蓄電池も落札できます。線が広がる年で、自分の管区の席に座る相手が変わります。
-- [需給調整市場の値段は、何で決まるか ― 動かすのは「買う量」と「申し込み」｜サイエンスエックス](https://www.scix.co.jp/column-balancing-stats): 需給調整市場は、電気のずれを直す「待機」を、送配電会社が前もって買う市場です。値段の上がり下がりは、買う量と申し込みの2つに分けると読めます。
+- [需給調整市場の値段は、何で決まるか ― 動かすのは「買う量」と「申し込み」｜サイエンスエックス](https://www.scix.co.jp/column-balancing-stats): 需給調整市場は、電気のずれを直す「待機」を、送配電会社が前もって買う市場です。値段の上がり下がりは、買う量と申し込みの2つに分けると分かりやすくなります。
 - [需給調整市場の募集量（送配電会社が買う量）は、どう決まるか ― 必要量から市場の外の分を引いた残り｜サイエンスエックス](https://www.scix.co.jp/column-balancing-stats-quantity): 送配電会社が市場で買う待機の量を、買う量（正式には募集量）と呼びます。買う量は値段で決まらず、公表された決まりで決まります。
 - [需給調整市場の上限価格と、申し込みの値段 ― 一次は10円、売り手は2種類｜サイエンスエックス](https://www.scix.co.jp/column-balancing-stats-bids): 需給調整市場には、待機の種類ごとに値段の上限（上限価格）があります。上限の下で、2種類の売り手がそれぞれの考えで値段を付けます。
 - [日々の値段は、前の日と曜日でどう動くか ― 高さは前の日の近く、向きは読めない｜サイエンスエックス](https://www.scix.co.jp/column-balancing-stats-daily): 日々の値段は、きのうの近くに来やすい動きでした。上がるか下がるかは、ほとんど読めません。曜日と暑さは、火力と揚水の値段を通して響きました。
@@ -656,15 +656,15 @@
 - [The years interconnection lines link the areas | ScienceX](https://www.scix.co.jp/en/column-balancing-saturation-grid): The lines between Tohoku and Tokyo widen in November 2027, and between Chubu and Kansai in June 2030.
 - [What sets prices in Japan's balancing market? | ScienceX](https://www.scix.co.jp/en/column-balancing-stats): Two things move prices: the volume to buy and the offers. Sellers are paid their own price.
 - [How is the volume to buy in Japan's balancing market decided?](https://www.scix.co.jp/en/column-balancing-stats-quantity): Required volume minus the part outside the market. It moves in steps when rules change.
-- [Price caps in Japan's balancing market, and the prices of offers](https://www.scix.co.jp/en/column-balancing-stats-bids): Caps: ¥10 Primary, ¥7.21 Tertiary 1, none for Tertiary 2. Two kinds of seller set prices.
-- [How do daily prices move with the previous day and weekday? | ScienceX](https://www.scix.co.jp/en/column-balancing-stats-daily): The level stays near the day before; the direction cannot be read. Thermal falls on days off. Daily prices tended to land close to yesterday's.
+- [Price caps in Japan's balancing market, and the prices of offers](https://www.scix.co.jp/en/column-balancing-stats-bids): Caps: ¥10 Primary, ¥7.21 Tertiary 1, none for Tertiary 2. Two kinds of seller (thermal and pumped storage, and batteries) set prices.
+- [How do daily prices move with the previous day and weekday? | ScienceX](https://www.scix.co.jp/en/column-balancing-stats-daily): Prices stay near the previous day's level; whether they will rise or fall cannot be predicted. Thermal offer prices fall on days off.
 - [Do rules of thumb from abroad apply to Japan's balancing market?](https://www.scix.co.jp/en/column-balancing-stats-abroad): Of 11 rules of thumb, none applied to Japan as they were.
 - [When one nuclear unit stops, how does Japan's balancing market move?](https://www.scix.co.jp/en/column-balancing-stats-connections): Next day, Tohoku and Tokyo's Primary volume to buy fell 144MW, as the rules say.
 - [Why do prices in Japan's balancing market differ by area? | ScienceX](https://www.scix.co.jp/en/column-balancing-stats-areas): Three things decide it: the volume to buy, the offers, and whether other areas can be bought from.
 - [In which areas is the battery slot full? | ScienceX](https://www.scix.co.jp/en/column-balancing-stats-offline): Tokyo, Chubu and Kyushu tend to fill up; the other 6 areas have room.
 - [Why did prices in the battery slot fall? | ScienceX](https://www.scix.co.jp/en/column-balancing-stats-offline-price): They fell once offers exceeded the volume to buy: the west from June, the east from October.
 - [Why does Tertiary Reserve 2 move differently? | ScienceX](https://www.scix.co.jp/en/column-balancing-stats-tertiary2): Its volume to buy moves with weather and the power supply margin, and it has no price cap.
-- [Can the days when prices move all at once be known in advance?](https://www.scix.co.jp/en/column-balancing-stats-schedule): Rule changes appeared in public documents 4 days to 2 months before they started. Day-to-day rises and falls cannot be read (54-4).
+- [Can the days when prices move all at once be known in advance?](https://www.scix.co.jp/en/column-balancing-stats-schedule): Rule changes appeared in public documents 4 to 69 days before they started. Day-to-day rises and falls cannot be read (54-4).
 - [Why prices in Hokkaido, Tohoku and Tokyo are what they are | ScienceX](https://www.scix.co.jp/en/column-balancing-stats-areas-east): Hokkaido's price is set by a few large offers; in Tokyo, cheap offers are enough.
 - [Why prices from Chubu to Kyushu are what they are | ScienceX](https://www.scix.co.jp/en/column-balancing-stats-areas-west): Hokuriku and Kansai have few offers and buy offers from Chubu and Shikoku.
 - [What happened to standby prices abroad after batteries increased?](https://www.scix.co.jp/en/column-balancing-stats-abroad-cases): Taiwan fell to 0, Britain and Texas stayed low, and Germany came back. Abroad, there are cases where standby prices fell sharply after batteries increased.
@@ -874,17 +874,17 @@
 - [联络线连接各分区的年份 ― 从2027年11月的东北与东京开始｜ScienceX](https://www.scix.co.jp/zh-column-balancing-saturation-grid): 日本辅助服务市场（日文：需給調整市場）按分区招标。不过，如果连接分区的线路（联络线，日文：連系線）有空余，邻近分区的储能也能中标。线路扩容的年份，会改变坐到自己分区座位上的对手。
 - [辅助服务市场的价格由什么决定 ― 推动价格的是"购买量"和"报价"｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats): 日本的辅助服务市场（日文：需給調整市場），是输配电公司为了修正用电量与发电量的偏差，提前购买"待命"的市场。把价格的涨跌拆成购买量和报价两样来看，就能读懂。
 - [辅助服务市场的购买量（输配电公司买的量）是怎么定的 ― 必要量减去市场之外的部分，剩下的就是｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-quantity): 输配电公司在市场上买的待命的量，叫做购买量（正式名称为募集量，日文：募集量）。购买量不由价格决定，而由公布的规则决定。
-- [辅助服务市场的价格上限，与报价的价格 ― 一次调频10日元，卖方有2种｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-bids): 日本的辅助服务市场（日文：需給調整市場），每种待命都有价格的上限（价格上限）。在上限之下，2种卖方按各自的想法报价。
+- [辅助服务市场的价格上限，与报价的价格 ― 一次调频10日元，卖方有2种｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-bids): 日本的辅助服务市场（日文：需給調整市場），每种待命都有价格的上限（价格上限）。在上限之下，2种卖方（火电・抽水蓄能电站与储能）按各自的想法报价。
 - [每天的价格，随前一天和星期几怎样变动 ― 高度接近前一天，方向读不出来｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-daily): 每天的价格，容易落在昨天的附近。会涨还是会跌，几乎读不出来。星期几和炎热，是通过火电和抽水蓄能的价格产生影响的。
 - [海外的经验法则，适用于日本的辅助服务市场吗 ― 11条中，原样成立的是0条｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-abroad): 我们从海外的研究和公开资料中，取出了11条"发生这种情况，就会那样"的经验法则。用日本的公开数据（2024年4月〜2026年11月27日），逐条进行了确认。
-- [一台核电机组停运，辅助服务市场会怎样变动 ― 远处的事件产生影响的3条路径｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-connections): 发电厂的停运和天气，不会直接影响日本的辅助服务市场（日文：需給調整市場）。它们是经过中间的东西产生影响的。中间的东西，我们找到了3个。
+- [一台核电机组停运，辅助服务市场会怎样变动 ― 远处的事件产生影响的3条路径｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-connections): 发电厂的停运和天气，不会直接影响日本的辅助服务市场（也称供需调整市场，日文：需給調整市場）。它们是经过中间的东西产生影响的。中间的东西，我们找到了3个。
 - [辅助服务市场的价格，为什么因分区而不同 ― 购买量、报价、其他分区这3样｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-areas): 同样的待命，价格也因分区（各输配电公司负责的9个区域）而不同。差别产生在3个地方。读价格也有2种角度：卖方一侧和买方一侧。
 - [储能名额在哪些分区已经填满 ― 东京、中部和九州容易填满｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-offline): 多数储能报价进入一次调频中的"离线类别"（日文：一次調整力のオフライン枠）。本页称它为面向储能电池的名额（简称储能名额）。名额的大小按分区决定，填满的方式也因分区而不同。
 - [储能名额的价格为什么下降了 ― 在报价超过购买量之后｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-offline-price): 面向储能电池的名额（一次调频的离线类别，日文：一次調整力のオフライン枠）的价格，在2026年大幅下降。下降发生在报价超过购买量之后。超过的时间，西部和东部相差4个月。
 - [三次备用②为什么走势不同 ― 购买量随天气和电力余裕变化｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-tertiary2): 三次备用②（日文：三次調整力②）的走势与其他待命不同。购买量随天气变化，价格没有上限。所以有时会出现只有某个分区价格持续偏高的日子。
 - [价格一下子变动的日子，能事先知道吗 ― 规则的转折点会先出现在资料里｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-schedule): 每天的涨跌读不出来（54-4）。但是，价格一下子大幅变动的日子，都是规则的转折点。转折点会事先出现在公开资料里。
-- [北海道、东北和东京价格的原因 ― 北海道由几笔报价决定，东京便宜的报价多｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-areas-east): 分区的价格，由购买量、报价、能否向其他分区购买这3样决定（54-7）。本页逐个看东部的3个分区。数字是2026年12月1日〜21日的一次调频（速报）。量是每30分钟一个单位（一个时段）的平均。1MW就是1,000kW。价格，是让1kW待命一个时段的日元。
-- [中部到九州价格的原因 ― 北陆和关西向其他分区买，中部和四国卖给其他分区｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-areas-west): 中部到九州的6个分区，在一次调频中属于同一个范围（西部）购买。同一范围内，也能买其他分区的报价。数字是2026年12月1日〜21日的一次调频（速报）。量是每30分钟一个单位（一个时段）的平均。1MW就是1,000kW。价格，是让1kW待命一个时段的日元。价格有2种。该分区的发电厂和储能拿到的价格是"卖方一侧"。
+- [北海道、东北和东京价格的原因 ― 北海道由几笔报价决定，东京便宜的报价多｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-areas-east): 分区的价格，由购买量、报价、能否向其他分区购买这3样决定（54-7）。本页逐个看东部的3个分区。数字是2026年12月1日〜21日的一次调频（速报）。量是每30分钟一个单位（一个时段）的平均。1MW就是1,000kW。价格以日元计，指让1kW待命一个时段的价钱。
+- [中部到九州价格的原因 ― 北陆和关西向其他分区买，中部和四国卖给其他分区｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-areas-west): 中部到九州的6个分区，在一次调频中属于同一个范围（西部）购买。同一范围内，也能买其他分区的报价。数字是2026年12月1日〜21日的一次调频（速报）。量是每30分钟一个单位（一个时段）的平均。1MW就是1,000kW。价格以日元计，指让1kW待命一个时段的价钱。价格有2种。该分区的发电厂和储能拿到的价格是"卖方一侧"。
 - [海外储能增加后，待命的价格怎样了 ― 台湾降到0，德国回升了｜ScienceX](https://www.scix.co.jp/zh-column-balancing-stats-abroad-cases): 在海外，有储能增加后待命价格大幅下降的例子。不过，下降的方式因国家而异，也有回升的国家。这里写的是其他国家过去发生的事。
 - [储能电站的受变电设备与PCS ― 电从电网到电池，经过哪些地方｜ScienceX](https://www.scix.co.jp/zh-column-cubicle-transformer): 电池和PCS，大家会比较厂家再选。可是它们外侧的设备，往往全交给施工公司决定。电全都从那里经过，停掉1处，销售额就是0日元。
 - [储能电站的受电柜是什么 ― 2个作用，和箱子里的断路器｜ScienceX](https://www.scix.co.jp/zh-column-cubicle-transformer-cubicle): 立在储能电站入口的铁箱，就是受电柜（日文：キュービクル）。大家常按价格和交货期来选它，但它的工作，是不让事故跑出场地。断开失败，连附近的停电也成了自己的责任。
