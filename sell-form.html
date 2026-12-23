@@ -319,6 +319,32 @@
     margin-top: 16px; line-height: 1.7;
   }
 
+  /* ===== 3つの型: 送る物と、返る物（2026-12-23） ===== */
+  .st-wrap { padding: 44px 0 0; background: transparent; }
+  .st-head { font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.5; }
+  .st-lead { font-size: 14px; color: var(--text-secondary); margin: 6px 0 20px; }
+  .st-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .st-card {
+    display: flex; flex-direction: column; text-align: left; font: inherit; cursor: pointer;
+    color: var(--m-body, #24304A); background: #fff; padding: 20px 20px 18px;
+    border: 1px solid var(--m-line, #E3E8F2); border-top: 4px solid var(--st); border-radius: 18px;
+    box-shadow: 0 2px 10px rgba(11,21,48,.05); transition: box-shadow .2s ease, transform .2s ease;
+  }
+  .st-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(11,21,48,.10); }
+  .st-card:focus-visible { outline: 3px solid var(--st); outline-offset: 2px; }
+  .st-card[aria-pressed="true"] { background: var(--st-soft); border-color: var(--st); }
+  .st-name { font-size: 18px; font-weight: 700; color: var(--st); line-height: 1.4; }
+  .st-when { font-size: 13px; color: var(--m-muted, #4A5568); margin: 2px 0 12px; line-height: 1.7; }
+  .st-k { font-size: 13px; font-weight: 700; color: var(--m-ink, #0B1530); margin-top: 6px; }
+  .st-list { display: block; margin: 4px 0 8px; }
+  .st-list > span { display: block; position: relative; padding-left: 1em; font-size: 14px; line-height: 1.75; }
+  .st-list > span::before { content: "・"; position: absolute; left: 0; }
+  .st-pick { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 700; color: var(--st); }
+  .st-skip { display: none; margin-top: 8px; font-weight: 700; color: var(--m-orange, #C2560A); }
+  .st-foot { font-size: 14px; color: var(--text-secondary); margin-top: 16px; }
+  .st-foot a { color: var(--navy); }
+  @media (max-width: 860px) { .st-grid { grid-template-columns: 1fr; gap: 14px; } .st-wrap { padding-top: 28px; } .st-skip { display: block; } }
+
   /* Persona-driven visibility */
 
   /* ===== SIDEBAR ===== */
@@ -518,13 +544,51 @@
   </div>
 </section>
 
+<!-- ===== 3つの型: 送る物と、返る物 ===== -->
+<section class="st-wrap" aria-labelledby="stHead">
+  <div class="container">
+    <h2 class="st-head" id="stHead">何を送ると、何が返るか</h2>
+    <p class="st-lead">お手元の案件に近い形を選んでください。送る物は、1つからで大丈夫です。<a class="st-skip" href="#formCard">すぐにフォームを書く ↓</a></p>
+    <div class="st-grid">
+      <button type="button" class="st-card" data-sale-form="権利譲渡（開発中）" aria-pressed="false" style="--st:var(--m-blue,#1D4ED8);--st-soft:var(--m-blue-soft,#EAF1FF)">
+        <span class="st-name">土地と権利</span>
+        <span class="st-when">回答は出たが、自分では建てない</span>
+        <span class="st-k">送る物</span>
+        <span class="st-list" role="list"><span role="listitem">接続検討の回答書</span><span role="listitem">土地の登記か、借りる契約書</span><span role="listitem">希望の価格（決まっていれば）</span></span>
+        <span class="st-k">返る物</span>
+        <span class="st-list" role="list"><span role="listitem">買い手が先に訊く所</span><span role="listitem">回答の期限の残り</span><span role="listitem">足りない書類</span></span>
+        <span class="st-pick">この形で書く ↓</span>
+      </button>
+      <button type="button" class="st-card" data-sale-form="これから建てて渡す" aria-pressed="false" style="--st:var(--m-orange,#C2560A);--st-soft:var(--m-orange-soft,#FFF1E3)">
+        <span class="st-name">これから建てる</span>
+        <span class="st-when">建てて渡す。まだ建っていない</span>
+        <span class="st-k">送る物</span>
+        <span class="st-list" role="list"><span role="listitem">回答書と、負担金の支払いの控え</span><span role="listitem">着工から引き渡しまでの工程表</span><span role="listitem">機器の型式（決まっていれば）</span></span>
+        <span class="st-k">返る物</span>
+        <span class="st-list" role="list"><span role="listitem">つながる日と、工程が合っているか</span><span role="listitem">買い手と決めた方がよい物</span><span role="listitem">足りない書類</span></span>
+        <span class="st-pick">この形で書く ↓</span>
+      </button>
+      <button type="button" class="st-card" data-sale-form="稼働中の案件" aria-pressed="false" style="--st:var(--m-green,#0F7A52);--st-soft:var(--m-green-soft,#E3F6EC)">
+        <span class="st-name">完成品</span>
+        <span class="st-when">建った蓄電所、動いている蓄電所</span>
+        <span class="st-k">送る物</span>
+        <span class="st-list" role="list"><span role="listitem">電力会社との契約か、回答書</span><span role="listitem">機器の一覧と、保証書</span><span role="listitem">動いていれば、月ごとの精算書</span></span>
+        <span class="st-k">返る物</span>
+        <span class="st-list" role="list"><span role="listitem">買い手へ移す時に、同意が要る契約</span><span role="listitem">実績の数字の見せ方</span><span role="listitem">足りない書類</span></span>
+        <span class="st-pick">この形で書く ↓</span>
+      </button>
+    </div>
+    <p class="st-foot">どの形でも、当社が買い取るか、買い手につなぐかの見立てと、手数料の率を、最初の返事に書きます。</p>
+  </div>
+</section>
+
 <!-- ===== MAIN CONTENT ===== -->
 <section class="contact-main">
   <div class="container">
     <div class="contact-grid">
 
       <!-- FORM -->
-      <div class="form-card">
+      <div class="form-card" id="formCard">
         <h2>査定依頼フォーム</h2>
         <p class="form-lead">わかる範囲で構いません。最初の連絡は5行で足ります。</p>
         <p class="form-note-land" style="margin:-4px 0 22px;padding:12px 16px;border-left:3px solid var(--gold);background:#FBF8F1;font-size:0.85rem;line-height:1.8;color:var(--navy);">土地だけの買取・お借り受け・査定は、承っていません。電力会社の接続検討の回答が出た案件から、お預かりします。</p>
@@ -581,10 +645,11 @@
 
             <div class="form-group">
               <label>お売りになる形<span class="optional">（任意）</span></label>
-              <select name="sale_form">
+              <select name="sale_form" id="saleForm">
                 <option value="">選択してください</option>
                 <option value="権利譲渡（開発中）">権利譲渡（開発中）</option>
-                <option value="完成渡し">完成渡し</option>
+                <option value="これから建てて渡す">これから建てて渡す</option>
+                <option value="完成渡し">完成渡し（建った）</option>
                 <option value="稼働中の案件">稼働中の案件</option>
                 <option value="まだ決めていない">まだ決めていない</option>
               </select>
@@ -681,7 +746,7 @@
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span>最初の返事に、<strong style="color:var(--navy);">当社が買うか、買い手につなぐか</strong>の見立て・手数料の率・足りない書類を書きます</span>
+              <span>最初の返事に、<strong style="color:var(--navy);">買い手が先に訊く所と、足りない書類</strong>を書きます。当社が買うか、買い手につなぐかの見立てと、手数料の率も書きます</span>
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -733,6 +798,22 @@
     </div>
   </div>
 </section>
+
+<script>
+// 3つの型の札: 押すと「お売りになる形」に入れて、フォームへ送る
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.st-card')), sel = document.getElementById('saleForm');
+  if (!sel) return;
+  function mark() { cards.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-sale-form') === sel.value)); }); }
+  cards.forEach(function (c) {
+    c.addEventListener('click', function () {
+      sel.value = c.getAttribute('data-sale-form'); mark();
+      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  sel.addEventListener('change', mark);
+})();
+</script>
 
 <script>
 (function () {
