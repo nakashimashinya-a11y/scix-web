@@ -1324,7 +1324,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
 </div></section>
 {more.sections(ps, today, cs, nd, "ja")}{section_needs(nd, "ja")}
 {section_download("ja", generated, len(weekly) >= 2, bool(nd and nd.get("n")), "系統用蓄電池の売り案件 市場データ", BASE + path,
-                  '<p>数字の読み方は <a href="/column-project-price">蓄電所は、いくらで買えるのか</a>（取得価格の中央値）と <a href="/column-study-reply">接続検討回答書を毎日読む当社が、最初に見る6か所</a> に。</p>')}
+                  '<p>数字の読み方は <a href="/column-project-price">蓄電所は、いくらで買えるのか</a>（取得価格の中央値）と <a href="/column-study-reply">接続検討回答書とは</a> に。</p>')}
 {CTA}{FOOTER}
 </body>
 </html>
