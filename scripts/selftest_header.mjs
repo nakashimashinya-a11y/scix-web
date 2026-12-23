@@ -125,6 +125,11 @@ const mm = (p, x, y) => p.S('Input.dispatchMouseEvent', { type: 'mouseMoved', x,
 const click = async (p, x, y) => { await mm(p, x, y); await p.S('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 }); await p.S('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 }); };
 const key = async (p, k, vk) => { await p.S('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: k, code: k, windowsVirtualKeyCode: vk }); await p.S('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code: k, windowsVirtualKeyCode: vk }); };
 const tap = async (p, x, y) => { await p.S('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await p.S('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(150); };
+// 混んでいる Mac では、描き終わる前に押すと指が札に当たらず、当たっても答えが 150ms より遅れる（本番では同じ札が毎回開く・2026-12-23 に実測）。
+// 札の位置が止まってから押し、押した印（window.__dp）が出るまで待つ（長くて3秒）。見る中身は変えない＝印が出なければ・2つ出れば落ちる。
+const stillRect = async (p, sel) => { let a = await rectOf(p, sel); for (let i = 0; i < 50; i++) { await p.eval('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))'); await sleep(60); const b = await rectOf(p, sel); if (a && b && b.x > 0 && b.y > 0 && a.x === b.x && a.y === b.y) return b; a = b; } return a; };
+const tapLink = async (p, r) => { await p.eval('window.__dp = []'); await tap(p, r.x, r.y); for (let i = 0; i < 60 && !(await p.eval('window.__dp.length')); i++) await sleep(50); await sleep(60); };
+const openMenu = async (p) => { const b = await stillRect(p, '#scix-header-burger'); await tap(p, b.x, b.y); for (let i = 0; i < 60 && !(await p.eval(`document.getElementById('scix-header').classList.contains('scix-header-open')`)); i++) await sleep(50); };
 
 for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
   const groups = lg === 'ja' ? ['sell', 'knowledge', 'research'] : ['knowledge', 'research'];   // 2026-11-23（O16-72）: 日本語の買いたいは引き出しの無い札（マーケットの一覧へ直行）
@@ -156,25 +161,25 @@ for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
     const p = await page({ w: 1280, touch: true }); await p.go(BASE + url); await watch(p); const at = `[指1280 ${lg}] `;
     ok(at + 'hover:none', (await p.eval(`matchMedia('(hover:hover)').matches`)) === false);
     for (const g of groups) {
-      const r = await rectOf(p, sel(g)); await p.eval('window.__dp = []'); await tap(p, r.x, r.y);
+      const r = await stillRect(p, sel(g)); await tapLink(p, r);
       let st = await state(p), dp = await p.eval('window.__dp'); ok(at + `${g} 1回目の押下で開く（頁は移らない）`, st[g][0] && st[g][1] === 'true' && dp.length === 1 && dp[0].dp === true, JSON.stringify(st[g]) + JSON.stringify(dp));
-      await p.eval('window.__dp = []'); await tap(p, r.x, r.y); dp = await p.eval('window.__dp'); ok(at + `${g} 2回目の押下で頁へ`, dp.length === 1 && dp[0].dp === false, JSON.stringify(dp));
+      await tapLink(p, r); dp = await p.eval('window.__dp'); ok(at + `${g} 2回目の押下で頁へ`, dp.length === 1 && dp[0].dp === false, JSON.stringify(dp));
       await p.go(BASE + url); await watch(p);
     }
     await p.close();
   }
   {   // 畳んだメニュー（375）
     const p = await page({ w: 375, h: 780, mobile: true, touch: true }); await p.go(BASE + url); await watch(p); const at = `[畳んだメニュー ${lg}] `;
-    const bu = await rectOf(p, '#scix-header-burger'); await tap(p, bu.x, bu.y);
+    await openMenu(p);
     ok(at + 'メニューが開く', await p.eval(`document.getElementById('scix-header').classList.contains('scix-header-open')`));
     const first = await p.eval(`(() => { const h = document.querySelector('.scix-header-nav'); const e = h.firstElementChild; return e.className; })()`);
     ok(at + '一番上はまとまり', /scix-mg/.test(first), first);
     for (const g of groups) {
-      const r = await rectOf(p, sel(g)); await p.eval('window.__dp = []'); await tap(p, r.x, r.y);
+      const r = await stillRect(p, sel(g)); await tapLink(p, r);
       let st = await state(p), dp = await p.eval('window.__dp');
       ok(at + `${g} 1回目の押下で開く（頁は移らない・メニューは閉じない）`, st[g][0] && dp.length === 1 && dp[0].dp === true && (await p.eval(`document.getElementById('scix-header').classList.contains('scix-header-open')`)), JSON.stringify(st[g]) + JSON.stringify(dp));
-      await p.eval('window.__dp = []'); await tap(p, r.x, r.y); dp = await p.eval('window.__dp'); ok(at + `${g} 2回目の押下で頁へ`, dp.length === 1 && dp[0].dp === false, JSON.stringify(dp));
-      await p.go(BASE + url); await watch(p); const b2 = await rectOf(p, '#scix-header-burger'); await tap(p, b2.x, b2.y);
+      await tapLink(p, r); dp = await p.eval('window.__dp'); ok(at + `${g} 2回目の押下で頁へ`, dp.length === 1 && dp[0].dp === false, JSON.stringify(dp));
+      await p.go(BASE + url); await watch(p); await openMenu(p);
     }
     await p.close();
   }
@@ -192,12 +197,12 @@ for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
   }
   for (const [lg, url] of [['ja', '/research'], ['en', '/en/research']]) {   // 畳んだメニュー: この頁を含む札（市場リサーチ）も閉じて始まる
     const p = await page({ w: 375, h: 780, mobile: true, touch: true }); await p.go(BASE + url); await watch(p); const at = `[畳んだメニュー ${lg} ${url}] `;
-    const bu = await rectOf(p, '#scix-header-burger'); await tap(p, bu.x, bu.y);
+    await openMenu(p);
     let st = await state(p); ok(at + '開いたとき、引き出しは全部閉じている', Object.values(st).every((v) => !v[0] && v[1] === 'false' && v[2] === 'none'), JSON.stringify(st));
     ok(at + '今の頁の札（市場リサーチ）は光っている', await p.eval(`!!document.querySelector('.scix-nav-dd[data-group=research] .scix-nav-dd-toggle.active')`));
-    const r = await rectOf(p, '.scix-nav-dd[data-group=research] .scix-nav-dd-toggle'); await p.eval('window.__dp = []'); await tap(p, r.x, r.y);
+    const r = await stillRect(p, '.scix-nav-dd[data-group=research] .scix-nav-dd-toggle'); await tapLink(p, r);
     st = await state(p); let dp = await p.eval('window.__dp'); ok(at + '1回目の押下で開く（頁は移らない）', st.research[0] && dp.length === 1 && dp[0].dp === true, JSON.stringify(st.research) + JSON.stringify(dp));
-    await p.eval('window.__dp = []'); await tap(p, r.x, r.y); dp = await p.eval('window.__dp'); ok(at + '2回目の押下で頁へ', dp.length === 1 && dp[0].dp === false, JSON.stringify(dp));
+    await tapLink(p, r); dp = await p.eval('window.__dp'); ok(at + '2回目の押下で頁へ', dp.length === 1 && dp[0].dp === false, JSON.stringify(dp));
     await p.close();
   }
   for (const w of [320, 375, 768, 1000, 1280]) for (const url of ['/research', '/en/research']) {   // 札の題は、まとまりの途中で折れない（折れるのは「 」の所だけ）
