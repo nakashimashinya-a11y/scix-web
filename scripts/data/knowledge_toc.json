@@ -1198,54 +1198,189 @@
           "slug": "cubicle-transformer-cubicle",
           "of": "cubicle-transformer",
           "t": {
-            "ja": "キュービクルは、蓄電所の玄関とブレーカー",
-            "en": "The cubicle: front door and breaker",
-            "zh": "受电柜：玄关与断路器"
+            "ja": "キュービクルの2つの役目と、箱の中",
+            "en": "What the cubicle does, and what is inside",
+            "zh": "受电柜的2个作用与箱内构造"
           }
         },
         {
           "slug": "cubicle-transformer-transformer",
           "of": "cubicle-transformer",
           "t": {
-            "ja": "変圧器の選び方で、20年の売上が変わる",
-            "en": "How the transformer choice changes 20 years",
-            "zh": "变压器的选法改变20年收益"
+            "ja": "変圧器が失う電気は、20年でいくらか",
+            "en": "What transformer losses cost over 20 years",
+            "zh": "变压器的损耗，20年是多少钱"
           }
         },
         {
           "slug": "cubicle-transformer-siting",
           "of": "cubicle-transformer",
           "t": {
-            "ja": "5トンの変圧器を、運んで置けるか",
+            "ja": "5トンの変圧器は、その道を通れるか",
             "en": "Can a 5-ton transformer reach the site?",
-            "zh": "5吨变压器能运进、放下吗"
+            "zh": "5吨的变压器那条路过得去吗"
           }
         },
         {
           "slug": "cubicle-transformer-law",
           "of": "cubicle-transformer",
           "t": {
-            "ja": "変圧器まわりの法律と点検",
-            "en": "Laws and inspections around the transformer",
-            "zh": "变压器相关的法律与检查"
+            "ja": "いつ、何を、どこへ出すか",
+            "en": "When, what and where to file",
+            "zh": "何时、把什么、提交到哪里"
           }
         },
         {
           "slug": "cubicle-transformer-supply",
           "of": "cubicle-transformer",
           "t": {
-            "ja": "世界の変圧器不足と、日本での買い先",
-            "en": "The global transformer shortage",
-            "zh": "全球变压器短缺与日本的采购渠道"
+            "ja": "2026年の、国内の納期",
+            "en": "Lead times in Japan in 2026",
+            "zh": "2026年日本国内的交货期"
           }
         },
         {
           "slug": "cubicle-transformer-future",
           "of": "cubicle-transformer",
           "t": {
-            "ja": "10年後のキュービクルと変圧器",
-            "en": "Cubicles and transformers in 10 years",
-            "zh": "10年后的受电柜与变压器"
+            "ja": "工場で組む一体型の重さと量産",
+            "en": "Factory-built skids: weight and production",
+            "zh": "工厂组装一体型的重量与量产"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-protection",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "止まった線に電気を送らない見張り",
+            "en": "Never feeding a dead line: islanding",
+            "zh": "不向停电线路送电的监视"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-standards",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "JIS・IEC・推奨品・認定品のちがい",
+            "en": "JIS, IEC, recommended or certified?",
+            "zh": "JIS・IEC・推荐品・认定品的区别"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-ehv",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "特別高圧で変わる、5つの所",
+            "en": "Five things that change at extra-high voltage",
+            "zh": "特别高压不同的5个地方"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-efficiency",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "2026年4月の省エネ基準の対象か",
+            "en": "Is it covered by the April 2026 standard?",
+            "zh": "是否属于2026年4月节能标准"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-life",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "油入変圧器の寿命は何年か",
+            "en": "How long an oil-immersed transformer lasts",
+            "zh": "油浸式变压器能用几年"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-inrush",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "入れた瞬間に流れる、10倍の電流",
+            "en": "Inrush: 10 times the rating at switch-on",
+            "zh": "合闸瞬间流过的10倍电流"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-grounding",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "B種接地と混触防止板",
+            "en": "Class B grounding and the metal plate",
+            "zh": "B类接地与混触防止板"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-clearance",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "建物から3m、箱のまわりは1m",
+            "en": "3m from buildings, 1m around the box",
+            "zh": "离建筑3m，箱子四周1m"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-disaster",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "地震・浸水・雪・塩で守る所",
+            "en": "Earthquake, flood, snow and salt",
+            "zh": "地震・浸水・雪・盐该守哪里"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-oil",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "変圧器の油は危険物か",
+            "en": "Is transformer oil a hazardous material?",
+            "zh": "变压器的油是危险物吗"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-renewal",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "点検と替え時の、20年の予定",
+            "en": "A 20-year inspection and renewal plan",
+            "zh": "检查与更换的20年计划"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-world",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "世界の変圧器不足と、日本への波",
+            "en": "The global shortage, and what reaches Japan",
+            "zh": "全球变压器短缺与对日本的影响"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-import",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "海外製を選ぶ前に確かめる5つ",
+            "en": "Five checks before buying overseas-made",
+            "zh": "选海外产品前要确认的5项"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-monitoring",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "止めずに見ると、点検は減るか",
+            "en": "Watching without stopping",
+            "zh": "不停机监测，检查会减少吗"
+          }
+        },
+        {
+          "slug": "cubicle-transformer-sst",
+          "of": "cubicle-transformer",
+          "t": {
+            "ja": "アモルファス・植物の油・SST",
+            "en": "Amorphous cores, plant oil and SST",
+            "zh": "非晶铁芯・植物油・SST"
           }
         },
         {
