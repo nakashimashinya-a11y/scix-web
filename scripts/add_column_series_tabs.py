@@ -162,6 +162,7 @@ SERIES = [
     ("COLUMN 04", [
         ("grid", "home", "費用と年数", "Cost & time", "费用与工期"),
         ("grid-charging", "battery", "充電の制限", "Charging limit", "充电限制"),
+        ("grid-space", "map", "空き容量", "Grid space", "空余容量"),
         ("grid-rules", "law", "決まり", "New rules", "新规则"),
         ("nonfirm", "pulse", "混む電線", "Non-firm", "非确定"),
         ("equipment", "switch", "機器の変更", "Equipment", "设备变更"),
@@ -456,7 +457,6 @@ NUM_AS = {
     "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "COLUMN 45-5", "22-2", "COLUMN 20", "COLUMN 20-2", "22-3", "COLUMN 31"],
     "COLUMN 28": ["COLUMN 28", "28-2", "28-4", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
     "COLUMN 40": ["COLUMN 40", "40-2", "40-3", "40-4", "COLUMN 49", "COLUMN 49-2", "COLUMN 49-3", "COLUMN 49-4", "COLUMN 08"],
-    "COLUMN 04": ["COLUMN 04", "04-2", "COLUMN 09", "COLUMN 11", "COLUMN 06", "COLUMN 51", "COLUMN 51-2", "COLUMN 51-3", "COLUMN 51-4"],
     "COLUMN 23": ["COLUMN 23", "23-2", "23-7", "23-3", "23-4", "23-5", "23-6", "COLUMN 18", "COLUMN 18-2", "COLUMN 18-3", "COLUMN 18-4", "COLUMN 36", "COLUMN 36-2", "COLUMN 36-3", "COLUMN 36-4"],
     "COLUMN 53": ["COLUMN 53", "53-2", "53-3", "53-4", "53-5", "COLUMN 17", "53-7", "53-8", "53-6", "53-9"],
     "COLUMN 41": ["COLUMN 41", "41-2", "41-3", "41-4", "COLUMN 50", "COLUMN 50-2", "COLUMN 50-6", "COLUMN 50-3", "COLUMN 50-7", "COLUMN 50-4", "COLUMN 50-5", "COLUMN 50-8", "COLUMN 47", "COLUMN 47-2", "COLUMN 47-5", "COLUMN 47-3", "COLUMN 47-6", "COLUMN 47-4"],
@@ -466,6 +466,7 @@ NUM_AS = {
     "COLUMN 32": ["COLUMN 32", "32-6", "32-7", "COLUMN 26", "COLUMN 42", "32-5", "32-2", "COLUMN 43", "32-3", "32-4"],
     "COLUMN 44": ["COLUMN 44", "44-2", "44-3", "44-6", "44-7", "44-4", "44-5"],
     "COLUMN 46": ["COLUMN 46", "COLUMN 08", "COLUMN 07", "COLUMN 39", "COLUMN 39-2", "COLUMN 39-3", "COLUMN 39-4", "COLUMN 37", "COLUMN 37-2", "COLUMN 37-3", "COLUMN 37-4", "COLUMN 24", "COLUMN 24-2", "COLUMN 24-3"],
+    "COLUMN 04": ["COLUMN 04", "04-2", "04-3", "COLUMN 09", "COLUMN 11", "COLUMN 06", "COLUMN 51", "COLUMN 51-2", "COLUMN 51-3", "COLUMN 51-4"],
 }
 
 
