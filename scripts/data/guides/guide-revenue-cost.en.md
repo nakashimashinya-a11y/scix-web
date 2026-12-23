@@ -6,7 +6,7 @@ h1: Grid battery revenue and cost in Japan — revenue stacking, the nine areas,
 description: Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit (November 2026), cost per kWh, IRR and DSCR.
 columns: en/column-bess-earnings, en/column-bess-earnings-areas, en/column-revenue, en/column-regional-revenue, en/column-construction-cost, en/column-biz, en/column-cashflow
 published: 2026-11-22
-modified: 2026-12-20
+modified: 2026-12-23
 show_modified: yes
 ---
 
@@ -52,7 +52,7 @@ more: A column comparing the areas over the 3 months after the ¥10 cap, and the
 - Compare construction cost per kWh, not per MW. The largest cost item, the battery cells, is priced by energy capacity (kWh), not by output (kW). Two projects can both be 2 MW, yet an 8 MWh unit contains twice as much battery as a 4 MWh one.
 - In a survey report compiled by Mitsubishi Research Institute for the Agency for Natural Resources and Energy (March 2026), the FY2025 average for 37 subsidised projects is 67,000 yen/kWh, excluding tax and similar charges (per-project average): battery 48,000, PCS 4,000, other 5,000 and construction works 10,000 yen/kWh. The battery alone is roughly 70% of the total.
 - By size, the same report gives 72,000 yen/kWh under 10 MWh (about 580 million yen for 8 MWh), 75,000 yen for 10-50 MWh and 50,000 yen for 50 MWh or more. A government study-group document (29 August 2024) states that cost levels of 20,000-40,000 yen/kWh are also observed on non-subsidised projects adopting overseas-made storage systems.
-- The 67,000 yen/kWh figure includes neither land, nor the grid connection contribution charge, nor substation equipment. That charge is fixed project by project in the connection study response; there is no standard unit price.
+- The 67,000 yen/kWh figure includes neither land, nor the grid connection contribution charge, nor substation equipment. That charge is fixed project by project in the connection study response. Japan's cross-regional grid body (OCCTO) publishes ranges of standard unit prices for lines and transformers ([How much does distance from a power line cost?](/en/column-land-distance)).
 
 When you line up quotations, first restate them all on a kWh basis, then ask each supplier for the four-way split: battery, PCS, other, construction works.
 
