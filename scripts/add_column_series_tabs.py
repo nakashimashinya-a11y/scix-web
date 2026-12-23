@@ -277,6 +277,7 @@ SERIES = [
         ("low-voltage-safety", "check", "保安", "Safety", "安全"),
         ("low-voltage-apply", "doc", "申込み", "Apply", "申请"),
         ("low-voltage-utilities", "bolt", "電力会社", "Utilities", "电力公司"),
+        ("low-voltage-cost", "timer", "工事費", "Cost", "工程费"),
         ("low-voltage-split", "map", "分割", "Splitting", "拆分"),
         ("low-voltage-market", "yen", "市場", "Market", "市场"),
     ]),
@@ -453,7 +454,6 @@ NUM_AS = {
     "COLUMN 02": ["COLUMN 02", "02-2", "COLUMN 35", "COLUMN 05", "COLUMN 07", "COLUMN 30", "COLUMN 30-2", "COLUMN 38", "COLUMN 38-2", "COLUMN 38-3", "COLUMN 38-4"],
     "COLUMN 14": ["COLUMN 14", "14-2", "14-3", "14-4", "COLUMN 52", "COLUMN 52-2", "COLUMN 52-3", "COLUMN 52-4"],
     "COLUMN 22": ["COLUMN 22", "COLUMN 45", "COLUMN 45-2", "COLUMN 45-3", "COLUMN 45-4", "COLUMN 45-5", "22-2", "COLUMN 20", "COLUMN 20-2", "22-3", "COLUMN 31"],
-    "COLUMN 44": ["COLUMN 44", "44-2", "44-3", "44-6", "44-4", "44-5"],
     "COLUMN 28": ["COLUMN 28", "28-2", "28-4", "COLUMN 01", "28-3", "COLUMN 03", "COLUMN 12"],
     "COLUMN 40": ["COLUMN 40", "40-2", "40-3", "40-4", "COLUMN 49", "COLUMN 49-2", "COLUMN 49-3", "COLUMN 49-4", "COLUMN 08"],
     "COLUMN 04": ["COLUMN 04", "04-2", "COLUMN 09", "COLUMN 11", "COLUMN 06", "COLUMN 51", "COLUMN 51-2", "COLUMN 51-3", "COLUMN 51-4"],
@@ -465,6 +465,7 @@ NUM_AS = {
     "COLUMN 55": ["COLUMN 55", "55-2", "55-8", "55-9", "55-10", "55-3", "55-13", "55-11", "55-12", "55-17", "55-4", "55-15", "55-14", "55-5", "55-16", "55-18", "55-6", "55-19", "55-20", "55-7", "55-21", "55-22"],
     "COLUMN 19": ["COLUMN 19", "COLUMN 13", "19-4", "COLUMN 21", "19-5", "19-2", "19-3"],
     "COLUMN 32": ["COLUMN 32", "32-6", "32-7", "COLUMN 26", "COLUMN 42", "32-5", "32-2", "COLUMN 43", "32-3", "32-4"],
+    "COLUMN 44": ["COLUMN 44", "44-2", "44-3", "44-6", "44-7", "44-4", "44-5"],
 }
 
 
