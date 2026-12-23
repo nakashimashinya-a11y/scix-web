@@ -507,6 +507,24 @@
           }
         },
         {
+          "slug": "land-size",
+          "of": "land-value",
+          "t": {
+            "ja": "2MWに土地は何㎡要るか（広さと形）",
+            "en": "How much land does 2 MW need?",
+            "zh": "2MW需要多少㎡土地"
+          }
+        },
+        {
+          "slug": "land-distance",
+          "of": "land-value",
+          "t": {
+            "ja": "電線まで遠いと、いくら不利か",
+            "en": "What distance from the line costs",
+            "zh": "离电线远，要多花多少钱"
+          }
+        },
+        {
           "slug": "land-buyback",
           "main": true,
           "num": "26",
@@ -817,6 +835,15 @@
             "ja": "電力会社でちがう申込み（承諾書・郵送・電池の紙）",
             "en": "How the application differs by grid operator",
             "zh": "各电力公司申请的不同"
+          }
+        },
+        {
+          "slug": "low-voltage-cost",
+          "of": "low-voltage",
+          "t": {
+            "ja": "電線につなぐ工事はいくらで何か月か",
+            "en": "What the line work costs, and how long it takes",
+            "zh": "接电线的工程要多少钱、几个月"
           }
         }
       ]
