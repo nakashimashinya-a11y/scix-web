@@ -507,6 +507,24 @@
           }
         },
         {
+          "slug": "land-size",
+          "of": "land-value",
+          "t": {
+            "ja": "2MWに土地は何㎡要るか（広さと形）",
+            "en": "How much land does 2 MW need?",
+            "zh": "2MW需要多少㎡土地"
+          }
+        },
+        {
+          "slug": "land-distance",
+          "of": "land-value",
+          "t": {
+            "ja": "電線まで遠いと、いくら不利か",
+            "en": "What distance from the line costs",
+            "zh": "离电线远，要多花多少钱"
+          }
+        },
+        {
           "slug": "land-buyback",
           "main": true,
           "num": "26",
