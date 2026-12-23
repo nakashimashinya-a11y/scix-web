@@ -896,10 +896,16 @@ def main() -> int:
         edit(repo, "column-auction.html", add_p("selftest：「中立」シナリオと中立ケース。"))
         c.guard("週次: 「中立」シナリオ・中立ケースは自称ではない（通す）", wk1("column-auction.html"), True, profile="weekly")
         #   前からある「中立」「neutral」の行のある頁で、離れた所を手直ししても、新しく現れた語ではない＝止めない（ページ全体の前後で比べる）
-        #   日本語の頁で「中立」の行が前からある頁は、収益の組（35）を組み直した後は無くなったので、英語の頁だけで確かめる
-        for f, a_, b_ in (("en/column-cubicle-transformer-law.html", "needs three procedures.", "needs these three procedures."),):
-            edit(repo, f, lambda s, a_=a_, b_=b_: s.replace(a_, b_, 1))
+        #   この語の行が前からある頁は、コラムの組み直しで日英とも無くなった。一時の倉で、行を先に入れた版（200 日前のコミット）を作ってから、
+        #   離れた所（最初の段落）を直す＝頁の中身が変わっても試しは変わらない
+        had = (("en/column-auction.html", "selftest: the neutral point of the winding is grounded."), ("column-auction.html", "selftest：巻線の中立の点を大地につなぐ。"))
+        for f, t in had:
+            edit(repo, f, add_p(t))
+        git(repo, "commit", "-qam", "selftest: 「中立」「neutral」の行が前からある版", env=env_old)
+        for f, t in had:
+            edit(repo, f, lambda s: s.replace("</p>", " selftest</p>", 1))
             c.guard(f"週次: 前からある「中立」「neutral」の行から離れた所を直すだけなら止めない（{f}）", wk1(f), True, profile="weekly")
+        git(repo, "checkout", "-q", "--detach", quiet)
 
         # ---- 公開される欄の案件ID・金額: 週次の before／after は公開されない＝掛けない。構成レビューは PR 本文に載る＝掛ける
         edit(repo, "column-auction.html", link)

@@ -71,7 +71,7 @@ This is the domain most often missed in desk-based document checks and most bitt
 
 For community consent, open up "we've briefed them": when, to whom, what was explained, with invitations, attendance records, minutes and consent forms — and whose consent it is. For noise, a cutoff like "◯ m from a home and I can buy it" doesn't work. Look instead at three things: a predictive calculation against the night-time standard, whether the mitigation is folded into design and cost, and evidence of resident briefing and adjacent landowners' consent. The walk-away line is a night-time exceedance that mitigation can't resolve.
 
-Check the delivery route too (containers and transformers of tens of tons on 16-m-class trailers), the ground and hazards, and dated site photos. Only when coordinates, parcel number, photo and actual conditions all match can you talk about "that land."
+Check the delivery route too (large battery containers weigh tens of tons and travel on 16-m-class trailers; one 2,000 kVA transformer weighs about 5 to 6 tons), the ground and hazards, and dated site photos. Only when coordinates, parcel number, photo and actual conditions all match can you talk about "that land."
 
 more: Read more → [Is that “accepted” status real? — check the grid rights on paper before you buy](/en/column-buyer-check)
 
