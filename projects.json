@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-24",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 301,
+  "projectCount": 300,
   "projects": [
     {
       "id": "HV-794",
@@ -2383,23 +2383,6 @@
       "scheme": "完成渡し",
       "firstSeen": "2026-11-19",
       "updatedAt": "2026-11-19"
-    },
-    {
-      "id": "HV-586",
-      "area": "東北",
-      "pref": "宮城県",
-      "voltage": "高圧",
-      "mw": 1.95,
-      "mwh": 8.1,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": true,
-      "status": "連系済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-12-18",
-      "updatedAt": null
     },
     {
       "id": "HV-585",
