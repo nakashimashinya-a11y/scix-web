@@ -51,7 +51,7 @@ more: Read more → [How to transfer development rights](/en/column-transfer) ·
 
 These four are not ranked; the right one depends on what the buyer can do and what risk it can carry. When you buy an operating plant, its track record comes in two layers. Cleared prices and availability pass to you as information. Market qualifications and contract positions survive or not depending on the legal form — the dividing line is whether the contracting entity changes. Decide the rung and the vehicle first, then look at price.
 
-more: Read more → [4 ways to buy a battery storage plant — at which stage you buy, and which risks you take on](/en/column-buyer-structures)
+more: Read more → [4 ways to buy a battery storage plant — who you sign with, the names, the taxes, and what comes back if it stops](/en/column-buyer-structures)
 
 ## What it costs — connection and the cost contribution move the price
 
