@@ -629,6 +629,12 @@ def merge_small(counter, keep_min, other_label=OTHER):
 NEEDS_FIELDS = [("sale_type", "買い方", "Purchase structure"), ("voltage", "電圧", "Voltage"),
                 ("grid_area", "求めるエリア（複数選べる・延べ）", "Grid areas wanted (several allowed)"),
                 ("cod", "運転開始の希望", "Wanted commercial operation"), ("grid_stage", "電力の手続き", "Grid-process stage wanted")]
+# 土地の条件: 選択肢でなく「その条件を書いたリクエストの数」だけを出す（深さや距離の細かい値は1件ずつの札＝蓄電所マーケットの頁で読む）
+NEEDS_SITE = [("landslide", "土砂災害警戒区域", "Landslide warning zone", "泥石流、滑坡警戒区"), ("house_m", "住宅からの距離", "Distance from houses", "与住宅的距离"),
+              ("flood_m", "浸水の深さ", "Flood depth", "淹水深度"), ("road_m", "搬入路", "Access road", "进场道路"),
+              ("liquefaction", "液状化のおそれ", "Liquefaction risk", "液化风险")]
+NEEDS_SITE_ANY = ("landslide", "house_m", "flood_m")    # 「このどれかを書いた条件」の数に使う3つ
+NEEDS_SITE_MIN = 5    # 土地の条件は、書いたリクエストがこれ未満なら出さない（頁にも公開の控えにも）
 NEEDS_ORDER = {"sale_type": ["権利渡し", "完成渡し"], "voltage": ["高圧", "特別高圧", "高圧・特別高圧", "低圧"],
                "grid_area": ["北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州", "沖縄"],
                "grid_stage": ["本回答あり（またはその先）", "保証金支払済（またはその先）", "工事負担金支払済（またはその先）"]}
@@ -652,6 +658,10 @@ def needs_counts(items):
             for part in (v.split("・") if k == "grid_area" else [v]):
                 vals[part.strip()] += 1
         out["fields"][k] = {"set": n_set, "values": dict(sorted(vals.items()))}
+    wrote = [{r.get("k") for r in it.get("rows", []) if r.get("value")} for it in items]
+    cnt = {k: sum(k in w for w in wrote) for k, *_ in NEEDS_SITE}
+    shown = {k: c for k, c in cnt.items() if c >= NEEDS_SITE_MIN}
+    out["site"] = {"any": sum(any(k in w for k in NEEDS_SITE_ANY) for w in wrote) if all(k in shown for k in NEEDS_SITE_ANY) else 0, "values": shown}
     return merge_small_needs(out)
 
 
@@ -691,8 +701,8 @@ def fetch_needs(today):
         print(f"注意: 買主のリクエストの口が読めない（前の控えのまま）: {e}", file=sys.stderr)
         return old
     c = needs_counts(items)
-    if old and old.get("n") == c["n"] and old.get("fields") == c["fields"]:
-        return old
+    if old and old.get("n") == c["n"] and old.get("fields") == c["fields"] and old.get("site", c["site"]) == c["site"]:
+        return {**old, "site": c["site"]}      # 土地の条件の欄が無い前の控えには足すだけ（件数が変わった日は動かさない）
     return {"source": NEEDS_PAGE, "asOf": today.isoformat(), **c}
 
 
@@ -721,6 +731,26 @@ def needs_pairs(nd, k):
     if small:
         pairs.append(("その他の選択肢", small))
     return pairs, nd["n"] - f["set"], f["set"]
+
+
+def needs_site(nd, lang):
+    """土地の条件の [(名前, 書いた件数)]（NEEDS_SITE_MIN 未満は出さない）。前の控えに無ければ空。"""
+    vals = (nd.get("site") or {}).get("values", {})
+    i = {"ja": 1, "en": 2, "zh": 3}[lang]
+    return [(f[i], vals[f[0]]) for f in NEEDS_SITE if vals.get(f[0], 0) >= NEEDS_SITE_MIN]
+
+
+def needs_site_note(nd, lang):
+    """土地の条件の注の1文。3つとも出ている時だけ「どれか」の数も書く。"""
+    site = nd.get("site") or {}
+    if not needs_site(nd, lang):
+        return ""
+    k = site.get("any", 0)
+    if lang == "ja":
+        return f"土地の条件は、その条件を書いたリクエストの数です（1件で幾つも書けるので延べ）。{NEEDS_SITE_MIN}件未満の条件は出していません。" + (f"土砂災害警戒区域・住宅からの距離・浸水の深さのどれかを書いたものは{k}件です。" if k else "")
+    if lang == "zh":
+        return f"场地条件按写明该条件的需求条数统计（一条需求可写多项，因此为累计数），不足{NEEDS_SITE_MIN}条的条件不列出。" + (f"写明泥石流、滑坡警戒区、与住宅的距离、淹水深度中任意一项的有{k}条。" if k else "")
+    return f"Site conditions show how many requests state each condition (a request may state several); conditions stated in fewer than {NEEDS_SITE_MIN} are not shown. " + (f"{k} requests state at least one of landslide warning zone, distance from houses and flood depth. " if k else "")
 
 
 def needs_en(v):
@@ -895,6 +925,9 @@ def needs_csv(nd, lang):
             out.append([nd["asOf"], ja if lang == "ja" else en, lab, c, nd["n"], note, src])
         if unset:
             out.append([nd["asOf"], ja if lang == "ja" else en, "指定なし" if lang == "ja" else "Not specified", unset, nd["n"], "", src])
+    for lab, c in needs_site(nd, lang if lang == "ja" else "en"):
+        out.append([nd["asOf"], "土地の条件" if lang == "ja" else "Site conditions stated", lab, c, nd["n"],
+                    "その条件を書いたリクエストの数（延べ）" if lang == "ja" else "Requests stating this condition; several per request allowed", src])
     return csv_text(out)
 
 
@@ -1080,6 +1113,9 @@ def section_needs(nd, lang):
         if unset:
             pairs = pairs + [({"ja": "指定なし", "en": "Not specified", "zh": "未指定"}[lang], unset)]
         blocks.append(f'<div>{H3}{_esc(ja if J else (NEEDS_ZH_FIELD[k] if lang == "zh" else en))}</h3>{bar_rows(pairs, n, lang=lang)}</div>')
+    site = needs_site(nd, lang)
+    if site:
+        blocks.append(f'<div>{H3}{ {"ja": "土地の条件（書いたリクエストの数・延べ）", "en": "Site conditions stated (several allowed)", "zh": "场地条件（写明的条数，累计）"}[lang] }</h3>{bar_rows(site, n, lang=lang)}</div>')
     asof = nd.get("asOf", "")
     if lang == "zh":
         return f"""<section class="md" id="buyer-requests"><div class="container">
@@ -1087,7 +1123,7 @@ def section_needs(nd, lang):
   <h2 class="md-h">买方目前的需求条件（{n}条）</h2>
   <p class="md-lead">蓄电所市场上，买方发布的<a href="{NEEDS_PAGE_EN}" target="_top">买方需求</a>（买方自行发布的想买项目的条件，英文页面）目前有{n}条，下面按选项统计各条件的数量。可用来大致判断您想出售的项目是否符合买方的条件。</p>
   <div class="md-grid">{"".join(blocks)}</div>
-  <p class="md-note">由于仅有{n}条，不列出随时间的变化（走势）；也不公布买方公司的属性与发布日期。希望的区域可多选，因此按累计数统计，占比为占{n}条需求的比例。选择次数不足{NEEDS_MIN}次的选项合并为“其他选项”，未填写条件的需求计入“未指定”。每天早上根据蓄电所市场的公开一览重新统计（条数最后变动的日期：<time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
+  <p class="md-note">由于仅有{n}条，不列出随时间的变化（走势）；也不公布买方公司的属性与发布日期。希望的区域可多选，因此按累计数统计，占比为占{n}条需求的比例。选择次数不足{NEEDS_MIN}次的选项合并为“其他选项”，未填写条件的需求计入“未指定”。{needs_site_note(nd, lang)}每天早上根据蓄电所市场的公开一览重新统计（条数最后变动的日期：<time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
 </div></section>
 """
     if J:
@@ -1096,7 +1132,7 @@ def section_needs(nd, lang):
   <h2 class="md-h">いま載っている買主のリクエストの条件（{n}件）</h2>
   <p class="md-lead">蓄電所マーケットの<a href="{NEEDS_PAGE}" target="_top">買主のリクエスト</a>（買いたい案件の条件を、買主が載せたもの）に、いま載っている{n}件の条件を、選択肢ごとに数えました。売りたい案件が条件に合うかの見当付けにお使いください。</p>
   <div class="md-grid">{"".join(blocks)}</div>
-  <p class="md-note">{n}件と少ないため、増え方（推移）は出していません。買主の会社の属性と、載った日も出していません。求めるエリアは1件で複数を選べるので延べの数で、割合は{n}件に対する割合です。{NEEDS_MIN}件未満の選択肢は「その他の選択肢」にまとめ、条件を書いていないリクエストは「指定なし」にしました。毎朝、蓄電所マーケットの公開の一覧から数え直しています（件数が最後に変わった日: <time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
+  <p class="md-note">{n}件と少ないため、増え方（推移）は出していません。買主の会社の属性と、載った日も出していません。求めるエリアは1件で複数を選べるので延べの数で、割合は{n}件に対する割合です。{NEEDS_MIN}件未満の選択肢は「その他の選択肢」にまとめ、条件を書いていないリクエストは「指定なし」にしました。{needs_site_note(nd, lang)}毎朝、蓄電所マーケットの公開の一覧から数え直しています（件数が最後に変わった日: <time datetime="{_esc(asof)}">{_esc(asof)}</time>）。</p>
 </div></section>
 """
     return f"""<section class="md" id="buyer-requests"><div class="container">
@@ -1104,7 +1140,7 @@ def section_needs(nd, lang):
   <h2 class="md-h">What buyers are asking for now ({n} requests)</h2>
   <p class="md-lead">The conditions in the {n} <a href="{NEEDS_PAGE_EN}" target="_top">buyer requests</a> now listed on Chikudensho Market (conditions that buyers post for projects they want to buy), counted by option.</p>
   <div class="md-grid">{"".join(blocks)}</div>
-  <p class="md-note">With only {n} requests, no trend over time is shown, and neither the buyers&rsquo; company profiles nor the dates posted are published. A request may name several grid areas, so area counts can add up to more than {n}; shares are of the {n} requests. Options chosen fewer than {NEEDS_MIN} times are combined as &ldquo;Other options&rdquo;; requests that leave a field blank are &ldquo;Not specified&rdquo;. Recounted every morning from the public list on Chikudensho Market (counts last changed: <time datetime="{_esc(asof)}">{_esc(asof)}</time>).</p>
+  <p class="md-note">With only {n} requests, no trend over time is shown, and neither the buyers&rsquo; company profiles nor the dates posted are published. A request may name several grid areas, so area counts can add up to more than {n}; shares are of the {n} requests. Options chosen fewer than {NEEDS_MIN} times are combined as &ldquo;Other options&rdquo;; requests that leave a field blank are &ldquo;Not specified&rdquo;. {needs_site_note(nd, lang)}Recounted every morning from the public list on Chikudensho Market (counts last changed: <time datetime="{_esc(asof)}">{_esc(asof)}</time>).</p>
 </div></section>
 """
 
