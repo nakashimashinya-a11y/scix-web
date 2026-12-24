@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-24",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 319,
+  "projectCount": 318,
   "projects": [
     {
       "id": "HV-822",
@@ -4389,23 +4389,6 @@
       "scheme": "完成渡し",
       "firstSeen": "2026-10-22",
       "updatedAt": null
-    },
-    {
-      "id": "HV-394",
-      "area": "中部",
-      "pref": "岐阜県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": "2027年度",
-      "codYm": "2027-07",
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "権利譲渡",
-      "firstSeen": "2026-10-21",
-      "updatedAt": "2026-12-14"
     },
     {
       "id": "SHV-389",
