@@ -1172,6 +1172,22 @@ body {
     <div class="hm-more">
       <a class="hm-go" target="_top" href="https://dealroom.scix.co.jp/en">查看全部项目（<!--S:count-->304<!--/S:count-->个·英文）→</a>
     </div>
+    <!--RQ:top（scripts/build_request_page.py が焼く・手で直さない）-->
+    <div class="rq" id="request" data-rq="top">
+      <h2 class="rq-h">发送您想找的条件</h2>
+      <p class="rq-p">我们最多挑选3个符合条件的项目，用邮件回复您。无需登记。</p>
+        <div class="rq-area" role="group" aria-label="区域（可多选）"><span class="rq-l">区域（可多选）</span><div class="rq-chips"><button type="button" class="rq-chip" data-v="hokkaido" data-ja="北海道" aria-pressed="false">北海道</button><button type="button" class="rq-chip" data-v="tohoku" data-ja="東北" aria-pressed="false">东北</button><button type="button" class="rq-chip" data-v="tokyo" data-ja="東京" aria-pressed="false">东京</button><button type="button" class="rq-chip" data-v="chubu" data-ja="中部" aria-pressed="false">中部</button><button type="button" class="rq-chip" data-v="hokuriku" data-ja="北陸" aria-pressed="false">北陆</button><button type="button" class="rq-chip" data-v="kansai" data-ja="関西" aria-pressed="false">关西</button><button type="button" class="rq-chip" data-v="chugoku" data-ja="中国" aria-pressed="false">中国地区</button><button type="button" class="rq-chip" data-v="shikoku" data-ja="四国" aria-pressed="false">四国</button><button type="button" class="rq-chip" data-v="kyushu" data-ja="九州" aria-pressed="false">九州</button><button type="button" class="rq-chip" data-v="okinawa" data-ja="沖縄" aria-pressed="false">冲绳</button></div></div>
+        <div class="rq-sels">
+        <label class="rq-sel"><span class="rq-l">电压</span><select data-k="volt" data-ja="電圧"><option value="">不限</option><option value="hv" data-ja="高圧">高压</option><option value="ehv" data-ja="特別高圧">特别高压</option><option value="lv" data-ja="低圧">低压</option></select></label>
+        <label class="rq-sel"><span class="rq-l">取得方式</span><select data-k="sale" data-ja="渡し方"><option value="">不限</option><option value="rights" data-ja="権利渡し（自分で建てる）">权利转让（自行建设）</option><option value="built" data-ja="完成渡し（できた蓄電所を買う）">完工交付（购买建成的电站）</option></select></label>
+        <label class="rq-sel"><span class="rq-l">规模</span><select data-k="size" data-ja="規模"><option value="">不限</option><option value="s" data-ja="2MW まで">2MW 以内</option><option value="m" data-ja="2〜10MW">2–10MW</option><option value="l" data-ja="10〜50MW">10–50MW</option><option value="xl" data-ja="50MW 以上">50MW 以上</option></select></label>
+        <label class="rq-sel"><span class="rq-l">投运时间</span><select data-k="when" data-ja="運転開始の時期"><option value="">不限</option><option value="now" data-ja="すぐ（運転中・完工済み）">立即（运行中或已完工）</option><option value="2027" data-ja="2027年末まで">2027年底前</option><option value="2028" data-ja="2028年末まで">2028年底前</option><option value="later" data-ja="2029年以降でもよい">2029年以后也可</option></select></label>
+        <label class="rq-sel"><span class="rq-l">预算（不含税）</span><select data-k="budget" data-ja="予算の目安（税抜）"><option value="">不限</option><option value="100" data-ja="1億円まで">1亿日元以内</option><option value="300" data-ja="3億円まで">3亿日元以内</option><option value="600" data-ja="6億円まで">6亿日元以内</option><option value="1000" data-ja="10億円まで">10亿日元以内</option><option value="over" data-ja="10億円を超えてもよい">10亿日元以上</option></select></label>
+        <a class="rq-go" target="_top" href="/zh-request" data-cta="top-request" data-cta-target="request">下一步 →</a>
+      </div>
+    </div>
+    <script defer src="/request.js"></script>
+    <!--/RQ:top-->
     <p class="hm-sell">想卖的一方｜<a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en/needs">买方的求购需求<span class="n" data-mk="needs"></span>（英文）→</a>｜<a class="hm-lk" target="_top" href="/sell-form" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_top_sell_form'})">向本公司出售的估价（免费·日文页面）→</a></p>
   </div>
 </section>
@@ -1443,7 +1459,6 @@ body {
     <div class="hello-go">
       <a class="btn-primary" target="_top" href="/zh-contact" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_hello_contact'})">咨询（免费）→</a>
       <a class="btn-secondary" target="_top" href="#wechat">微信咨询 →</a>
-      <a class="btn-secondary" target="_top" href="/zh-company">公司介绍 →</a>
       <a class="btn-secondary" target="_top" href="/sell-form" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_hello_sell'})">向本公司出售的估价（免费·日文页面）→</a>
     </div>
   </div>

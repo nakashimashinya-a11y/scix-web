@@ -1135,6 +1135,22 @@ body {
       <a class="hm-go" target="_top" href="https://dealroom.scix.co.jp/">すべての案件を見る（<!--S:count-->304<!--/S:count-->件）→</a>
       <p class="hm-new"><!--S:pjnew--><a target="_top" href="https://dealroom.scix.co.jp/" style="color:inherit">この14日の新着 98件（HV-807・HV-806・HV-805・HV-804 ほか）</a><!--/S:pjnew--></p>
     </div>
+    <!--RQ:top（scripts/build_request_page.py が焼く・手で直さない）-->
+    <div class="rq" id="request" data-rq="top">
+      <h2 class="rq-h">探している条件を送る</h2>
+      <p class="rq-p">条件に合う案件を3件まで選び、メールでお返しします。登録は要りません。</p>
+        <div class="rq-area" role="group" aria-label="エリア（いくつでも）"><span class="rq-l">エリア（いくつでも）</span><div class="rq-chips"><button type="button" class="rq-chip" data-v="hokkaido" data-ja="北海道" aria-pressed="false">北海道</button><button type="button" class="rq-chip" data-v="tohoku" data-ja="東北" aria-pressed="false">東北</button><button type="button" class="rq-chip" data-v="tokyo" data-ja="東京" aria-pressed="false">東京</button><button type="button" class="rq-chip" data-v="chubu" data-ja="中部" aria-pressed="false">中部</button><button type="button" class="rq-chip" data-v="hokuriku" data-ja="北陸" aria-pressed="false">北陸</button><button type="button" class="rq-chip" data-v="kansai" data-ja="関西" aria-pressed="false">関西</button><button type="button" class="rq-chip" data-v="chugoku" data-ja="中国" aria-pressed="false">中国</button><button type="button" class="rq-chip" data-v="shikoku" data-ja="四国" aria-pressed="false">四国</button><button type="button" class="rq-chip" data-v="kyushu" data-ja="九州" aria-pressed="false">九州</button><button type="button" class="rq-chip" data-v="okinawa" data-ja="沖縄" aria-pressed="false">沖縄</button></div></div>
+        <div class="rq-sels">
+        <label class="rq-sel"><span class="rq-l">電圧</span><select data-k="volt" data-ja="電圧"><option value="">指定なし</option><option value="hv" data-ja="高圧">高圧</option><option value="ehv" data-ja="特別高圧">特別高圧</option><option value="lv" data-ja="低圧">低圧</option></select></label>
+        <label class="rq-sel"><span class="rq-l">渡し方</span><select data-k="sale" data-ja="渡し方"><option value="">指定なし</option><option value="rights" data-ja="権利渡し（自分で建てる）">権利渡し（自分で建てる）</option><option value="built" data-ja="完成渡し（できた蓄電所を買う）">完成渡し（できた蓄電所を買う）</option></select></label>
+        <label class="rq-sel"><span class="rq-l">規模</span><select data-k="size" data-ja="規模"><option value="">指定なし</option><option value="s" data-ja="2MW まで">2MW まで</option><option value="m" data-ja="2〜10MW">2〜10MW</option><option value="l" data-ja="10〜50MW">10〜50MW</option><option value="xl" data-ja="50MW 以上">50MW 以上</option></select></label>
+        <label class="rq-sel"><span class="rq-l">運転開始の時期</span><select data-k="when" data-ja="運転開始の時期"><option value="">指定なし</option><option value="now" data-ja="すぐ（運転中・完工済み）">すぐ（運転中・完工済み）</option><option value="2027" data-ja="2027年末まで">2027年末まで</option><option value="2028" data-ja="2028年末まで">2028年末まで</option><option value="later" data-ja="2029年以降でもよい">2029年以降でもよい</option></select></label>
+        <label class="rq-sel"><span class="rq-l">予算の目安（税抜）</span><select data-k="budget" data-ja="予算の目安（税抜）"><option value="">指定なし</option><option value="100" data-ja="1億円まで">1億円まで</option><option value="300" data-ja="3億円まで">3億円まで</option><option value="600" data-ja="6億円まで">6億円まで</option><option value="1000" data-ja="10億円まで">10億円まで</option><option value="over" data-ja="10億円を超えてもよい">10億円を超えてもよい</option></select></label>
+        <a class="rq-go" target="_top" href="/request" data-cta="top-request" data-cta-target="request">次へ →</a>
+      </div>
+    </div>
+    <script defer src="/request.js"></script>
+    <!--/RQ:top-->
     <p class="hm-sell">売りたい方｜<a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/needs">買主のリクエスト<span class="n" data-mk="needs"></span>を見る →</a>｜<a class="hm-lk" target="_top" href="/sell-form" onclick="window.gtag&&gtag('event','cta_click',{target:'top_sell_form'})">当社に無料で売却査定 →</a></p>
   </div>
 </section>
@@ -1207,8 +1223,7 @@ body {
     </div>
     <div class="deal-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;">
       <a target="_top" href="/en" class="deal-card" style="text-decoration:none;padding:26px 22px;"><div class="deal-tag">海外の方</div><h3 style="font-size:1.05rem;">海外の投資家の方へ</h3><span class="deal-more">English page →</span></a>
-      <a target="_top" href="https://dealroom.scix.co.jp/?src=site-for-major" class="deal-card" style="text-decoration:none;padding:26px 22px;"><div class="deal-tag">大手の方</div><h3 style="font-size:1.05rem;">大手事業者・電力・商社の方へ</h3><span class="deal-more">特別高圧と高圧 →</span></a>
-      <a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/high-voltage?src=site-for-sme" class="deal-card" style="text-decoration:none;padding:26px 22px;"><div class="deal-tag">事業会社の方</div><h3 style="font-size:1.05rem;">事業会社の方へ（高圧1件から）</h3><span class="deal-more">1件から買う →</span></a>
+      <a target="_top" href="#request" class="deal-card" style="text-decoration:none;padding:26px 22px;" data-cta="top-entrance" data-cta-target="request"><div class="deal-tag">買いたい会社の方</div><h3 style="font-size:1.05rem;">大手の方も事業会社の方も（特別高圧・高圧1件から）</h3><span class="deal-more">探している条件を送る →</span></a>
       <a target="_top" href="/fund" class="deal-card" style="text-decoration:none;padding:26px 22px;"><div class="deal-tag">まとめて持ちたい方</div><h3 style="font-size:1.05rem;">ファンドで持つ（複数の蓄電所をまとめて）</h3><span class="deal-more">ファンドのご案内 →</span></a>
       <a target="_top" href="/partners" class="deal-card" style="text-decoration:none;padding:26px 22px;"><div class="deal-tag">ご紹介・提携の方へ</div><h3 style="font-size:1.05rem;">案件・お客様・投資家を紹介する（成功報酬）</h3><span class="deal-more">紹介の条件・ご紹介コード →</span></a>
     </div>

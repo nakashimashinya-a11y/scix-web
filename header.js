@@ -79,6 +79,7 @@
     else if (path === '/zh-qa') loc = '/qa';
     else if (path === '/zh-glossary') loc = '/glossary';
     else if (path === '/zh-contact') loc = '/contact';
+    else if (path === '/zh-request') loc = '/request';   // 探している条件を送る（scripts/build_request_page.py）
     else if (path === '/zh-thanks') loc = '/thanks';
     else if (path === '/zh-primer') loc = '/primer';
     else if (path === '/zh-company') loc = '/company';
@@ -100,7 +101,7 @@
   // ページの側（色と絵）を <html data-side> に付ける。theme.css が帯の色・札の色・冒頭の絵を側ごとに替える
   // （2026-11-15: 蓄電所マーケットと同じ配色にそろえた。買う＝青・売る＝橙・読む＝紫）
   var side = loc === '/' ? 'home'
-    : /^\/(transfer|projects|investors|market-data|fund|grid-storage|for\/)/.test(loc) ? 'buy'
+    : /^\/(transfer|projects|investors|market-data|fund|grid-storage|request$|for\/)/.test(loc) ? 'buy'
     : /^\/(sourcing|sell-form|partners)/.test(loc) ? 'sell'
     : /^\/(knowledge|column-|guide-|report|research|glossary|qa|faq|primer|market-entry|citation)/.test(loc) ? 'read'
     : 'co';
@@ -125,6 +126,7 @@
     '/market-data': { en: '/en/market-data', zh: '/zh-market-data' },
     '/glossary': { en: '/en/glossary', zh: '/zh-glossary' },
     '/contact': { en: '/en/contact', zh: '/zh-contact' },
+    '/request': { en: '/en/request', zh: '/zh-request' },
     '/thanks': { en: '/en/thanks', zh: '/zh-thanks' },
     '/primer': { en: '/en/primer', zh: '/zh-primer' },
     '/market-entry-guide': { en: '/en/market-entry-guide', zh: '/zh' },
@@ -963,7 +965,7 @@
 
   // Floating contact CTA (mobile only; hidden on the contact/sell-form/thanks pages themselves)
   // 売主向けのページ（案件・権利を売る話）だけ、売却査定のフォームへ直行させる。
-  if (!/contact|sell-form|thanks/.test(path)) {
+  if (!/contact|sell-form|thanks|request$/.test(path)) {
     var isSellPage = ['/sourcing', '/partners', '/column-transfer', '/column-options', '/column-pricing'].indexOf(path) !== -1;
     var fcta = document.createElement('a');
     fcta.className = 'scix-float-cta';
@@ -982,7 +984,7 @@
   // blastmail_sync.py がブラストメールへ登録）。置き場所: <div data-scix-newsletter> があればそこ、
   // 無ければ JA コラムの末尾（関連記事の下・フッターの上）。コラムの1記事1CTA（案件/フォーム）とは別物＝更新通知。
   var NL_API = 'https://dealroom.scix.co.jp/api/newsletter';
-  var NL_SKIP = /^\/(contact|sell-form|thanks|privacy)$/;
+  var NL_SKIP = /^\/(contact|request|sell-form|thanks|privacy)$/;
   if (isJa && !NL_SKIP.test(loc)) {
     var nlCss = [
       '.scix-nl{max-width:760px;margin:40px auto 0;padding:26px 26px 22px;background:linear-gradient(118deg,#D4C6FF 0%,#EFE8FF 52%,#FFDDF0 100%);color:#0B1530;border-radius:24px;box-shadow:0 14px 32px rgba(31,42,72,.12);font-family:"Noto Sans JP",sans-serif;box-sizing:border-box}',

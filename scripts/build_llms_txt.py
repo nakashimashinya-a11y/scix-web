@@ -109,7 +109,7 @@ def section_of(url):
         return "press"
     if bare.startswith("/column-"):
         return "column"
-    if bare in ("/contact", "/privacy", "/thanks"):
+    if bare in ("/contact", "/request", "/privacy", "/thanks"):
         return "other"
     return "pillar"
 
