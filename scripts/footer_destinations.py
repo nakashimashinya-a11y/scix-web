@@ -76,7 +76,8 @@ def add(s):
     if not lang:
         return s, None
     have = set(h.replace("https://www.scix.co.jp", "").split("#")[0].rstrip("/") or "/" for h in re.findall(r'href="([^"]+)"', body))
-    items = [(h, t) for h, t in DEST[lang] if (h.replace("https://www.scix.co.jp", "").rstrip("/") or "/") not in have]
+    seller_page = 'id="sellForm"' in s
+    items = [(h, t) for h, t in DEST[lang] if not (seller_page and h.startswith(MKT)) and (h.replace("https://www.scix.co.jp", "").rstrip("/") or "/") not in have]
     if not items:
         return s[:m.start(2)] + body + s[m.end(2):], lang
     ind = re.search(r"\n([ \t]*)<a ", body)
