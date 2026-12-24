@@ -230,63 +230,6 @@
   }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
-  /* ===== UPLOAD ZONE ===== */
-  .upload-zone {
-    border: 2px dashed var(--gray-300);
-    border-radius: 10px;
-    padding: 28px 20px;
-    background: var(--off-white);
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    position: relative;
-  }
-  .upload-zone:hover, .upload-zone.dragover {
-    border-color: var(--gold);
-    background: var(--gold-pale);
-  }
-  .upload-zone input[type="file"] { display: none; }
-  .upload-zone-icon {
-    width: 32px; height: 32px;
-    color: var(--gold);
-    margin: 0 auto 10px;
-  }
-  .upload-zone-title {
-    font-size: 14px; font-weight: 600;
-    color: var(--navy); margin-bottom: 4px;
-  }
-  .upload-zone-sub {
-    font-size: 12px; color: var(--gray-500); line-height: 1.6;
-  }
-  .file-list {
-    margin-top: 14px; display: flex; flex-direction: column; gap: 8px;
-  }
-  .file-item {
-    display: flex; align-items: center; gap: 10px;
-    background: var(--white); border: 1px solid var(--gray-300);
-    border-radius: 6px; padding: 10px 14px;
-    font-size: 13px;
-  }
-  .file-item.uploading { background: var(--gold-pale); border-color: var(--gold); }
-  .file-item.done { border-color: var(--green); }
-  .file-item.error { border-color: var(--red); background: rgba(192,72,72, 0.05); }
-  .file-item .file-icon { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
-  .file-item.done .file-icon { color: var(--green); }
-  .file-item.error .file-icon { color: var(--red); }
-  .file-item .file-name {
-    flex: 1; color: var(--text-primary);
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .file-item .file-size { color: var(--gray-500); font-size: 12px; flex-shrink: 0; }
-  .file-item .file-status { color: var(--gray-500); font-size: 12px; flex-shrink: 0; }
-  .file-item.done .file-status { color: var(--green); font-weight: 600; }
-  .file-item.error .file-status { color: var(--red); font-weight: 600; }
-  .file-item .file-remove {
-    background: none; border: none; cursor: pointer;
-    color: var(--gray-500); padding: 0; line-height: 1;
-    font-size: 18px; flex-shrink: 0;
-  }
-  .file-item .file-remove:hover { color: var(--red); }
 
   /* Submit Button */
   .submit-btn {
@@ -318,6 +261,32 @@
     text-align: center; font-size: 12px; color: var(--gray-500);
     margin-top: 16px; line-height: 1.7;
   }
+
+  /* ===== 3つの型: 送る物と、返る物（2026-12-23） ===== */
+  .st-wrap { padding: 44px 0 0; background: transparent; }
+  .st-head { font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.5; }
+  .st-lead { font-size: 14px; color: var(--text-secondary); margin: 6px 0 20px; }
+  .st-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .st-card {
+    display: flex; flex-direction: column; text-align: left; font: inherit; cursor: pointer;
+    color: var(--m-body, #24304A); background: #fff; padding: 20px 20px 18px;
+    border: 1px solid var(--m-line, #E3E8F2); border-top: 4px solid var(--st); border-radius: 18px;
+    box-shadow: 0 2px 10px rgba(11,21,48,.05); transition: box-shadow .2s ease, transform .2s ease;
+  }
+  .st-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(11,21,48,.10); }
+  .st-card:focus-visible { outline: 3px solid var(--st); outline-offset: 2px; }
+  .st-card[aria-pressed="true"] { background: var(--st-soft); border-color: var(--st); }
+  .st-name { font-size: 18px; font-weight: 700; color: var(--st); line-height: 1.4; }
+  .st-when { font-size: 13px; color: var(--m-muted, #4A5568); margin: 2px 0 12px; line-height: 1.7; }
+  .st-k { font-size: 13px; font-weight: 700; color: var(--m-ink, #0B1530); margin-top: 6px; }
+  .st-list { display: block; margin: 4px 0 8px; }
+  .st-list > span { display: block; position: relative; padding-left: 1em; font-size: 14px; line-height: 1.75; }
+  .st-list > span::before { content: "・"; position: absolute; left: 0; }
+  .st-pick { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 700; color: var(--st); }
+  .st-skip { display: none; margin-top: 8px; font-weight: 700; color: var(--m-orange, #C2560A); }
+  .st-foot { font-size: 14px; color: var(--text-secondary); margin-top: 16px; }
+  .st-foot a { color: var(--navy); }
+  @media (max-width: 860px) { .st-grid { grid-template-columns: 1fr; gap: 14px; } .st-wrap { padding-top: 28px; } .st-skip { display: block; } }
 
   /* Persona-driven visibility */
 
@@ -518,13 +487,51 @@
   </div>
 </section>
 
+<!-- ===== 3つの型: 送る物と、返る物 ===== -->
+<section class="st-wrap" aria-labelledby="stHead">
+  <div class="container">
+    <h2 class="st-head" id="stHead">何を送ると、何が返るか</h2>
+    <p class="st-lead">お手元の案件に近い形を選んでください。送る物は、1つからで大丈夫です。<a class="st-skip" href="#formCard">すぐにフォームを書く ↓</a></p>
+    <div class="st-grid">
+      <button type="button" class="st-card" data-stage="land" aria-pressed="false" style="--st:var(--m-blue,#1D4ED8);--st-soft:var(--m-blue-soft,#EAF1FF)">
+        <span class="st-name">土地と権利</span>
+        <span class="st-when">回答は出たが、自分では建てない</span>
+        <span class="st-k">送る物</span>
+        <span class="st-list" role="list"><span role="listitem">接続検討の回答書</span><span role="listitem">土地の登記か、借りる契約書</span><span role="listitem">希望の価格</span></span>
+        <span class="st-k">返る物</span>
+        <span class="st-list" role="list"><span role="listitem">買い手が先に訊く所</span><span role="listitem">回答の期限の残り</span><span role="listitem">足りない書類</span></span>
+        <span class="st-pick">この形で書く ↓</span>
+      </button>
+      <button type="button" class="st-card" data-stage="build" aria-pressed="false" style="--st:var(--m-orange,#C2560A);--st-soft:var(--m-orange-soft,#FFF1E3)">
+        <span class="st-name">これから建てる</span>
+        <span class="st-when">建てて渡す。まだ建っていない</span>
+        <span class="st-k">送る物</span>
+        <span class="st-list" role="list"><span role="listitem">回答書と、負担金の支払いの控え</span><span role="listitem">着工から引き渡しまでの工程表</span><span role="listitem">機器の型式（決まっていれば）</span></span>
+        <span class="st-k">返る物</span>
+        <span class="st-list" role="list"><span role="listitem">つながる日と、工程が合っているか</span><span role="listitem">買い手と決めた方がよい物</span><span role="listitem">足りない書類</span></span>
+        <span class="st-pick">この形で書く ↓</span>
+      </button>
+      <button type="button" class="st-card" data-stage="built" aria-pressed="false" style="--st:var(--m-green,#0F7A52);--st-soft:var(--m-green-soft,#E3F6EC)">
+        <span class="st-name">完成品</span>
+        <span class="st-when">建った蓄電所、動いている蓄電所</span>
+        <span class="st-k">送る物</span>
+        <span class="st-list" role="list"><span role="listitem">電力会社との契約か、回答書</span><span role="listitem">機器の一覧と、保証書</span><span role="listitem">動いていれば、月ごとの精算書</span></span>
+        <span class="st-k">返る物</span>
+        <span class="st-list" role="list"><span role="listitem">買い手へ移す時に、同意が要る契約</span><span role="listitem">実績の数字の見せ方</span><span role="listitem">足りない書類</span></span>
+        <span class="st-pick">この形で書く ↓</span>
+      </button>
+    </div>
+    <p class="st-foot">どの形でも、当社が買い取るか、買い手につなぐかの見立てを、最初の返事に書きます。</p>
+  </div>
+</section>
+
 <!-- ===== MAIN CONTENT ===== -->
 <section class="contact-main">
   <div class="container">
     <div class="contact-grid">
 
       <!-- FORM -->
-      <div class="form-card">
+      <div class="form-card" id="formCard">
         <h2>査定依頼フォーム</h2>
         <p class="form-lead">わかる範囲で構いません。最初の連絡は5行で足ります。</p>
         <p class="form-note-land" style="margin:-4px 0 22px;padding:12px 16px;border-left:3px solid var(--gold);background:#FBF8F1;font-size:0.85rem;line-height:1.8;color:var(--navy);">土地だけの買取・お借り受け・査定は、承っていません。電力会社の接続検討の回答が出た案件から、お預かりします。</p>
@@ -538,8 +545,8 @@
               <input type="text" name="name" placeholder="山田 太郎" required>
             </div>
             <div class="form-group">
-              <label>会社名<span class="optional">（任意）</span></label>
-              <input type="text" name="company" placeholder="株式会社○○（個人の方は空欄で結構です）">
+              <label>会社名<span class="required">*</span></label>
+              <input type="text" name="company" placeholder="株式会社○○（個人の方は「個人」）" required>
             </div>
           </div>
 
@@ -550,93 +557,22 @@
               <input type="email" name="email" placeholder="yamada@example.co.jp" required>
             </div>
             <div class="form-group">
-              <label>電話番号<span class="required">*</span></label>
-              <input type="tel" name="phone" placeholder="090-0000-0000" required>
+              <label>電話番号<span class="optional">（任意）</span></label>
+              <input type="tel" name="phone" placeholder="090-0000-0000">
             </div>
           </div>
 
-          <!-- ===== SELLER SECTION（業者様）===== -->
-          <div data-persona-section="seller" class="active">
-            <div class="form-group">
-              <label>案件件数<span class="optional">（任意）</span></label>
-              <select name="case_count">
-                <option value="">選択してください</option>
-                <option value="1件">1件</option>
-                <option value="2-5件">2〜5件</option>
-                <option value="6件以上">6件以上</option>
-              </select>
-              <small class="form-help">複数件まとめての査定にも対応します。</small>
-            </div>
+          <!-- 売る方の欄と資料の箱（中身は /intake.js） -->
+          <div id="sellerFields" hidden></div>
+          <div id="fileBox"></div>
 
-            <div class="form-group">
-              <label>接続検討回答書（PDF・画像）<span class="optional">（任意・最大5ファイル / 各15MB）</span></label>
-              <div class="upload-zone" id="uploadZone">
-                <input type="file" id="uploadInput" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif" multiple>
-                <svg class="upload-zone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                <div class="upload-zone-title">クリックまたはドラッグ＆ドロップで添付</div>
-                <div class="upload-zone-sub">PDF / JPG / PNG / HEIC ／ 最大5ファイル・各15MBまで<br>※添付いただければ、案件規模・工事費負担金・連系時期などの個別ヒアリングは省略できます</div>
-              </div>
-              <div class="file-list" id="fileList"></div>
-            </div>
-
-            <div class="form-group">
-              <label>お売りになる形<span class="optional">（任意）</span></label>
-              <select name="sale_form">
-                <option value="">選択してください</option>
-                <option value="権利譲渡（開発中）">権利譲渡（開発中）</option>
-                <option value="完成渡し">完成渡し</option>
-                <option value="稼働中の案件">稼働中の案件</option>
-                <option value="まだ決めていない">まだ決めていない</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>電力会社の回答の段階<span class="optional">（任意）</span></label>
-              <select name="grid_stage">
-                <option value="">選択してください</option>
-                <option value="事前相談まで">事前相談まで</option>
-                <option value="接続検討の回答を取得済み">接続検討の回答を取得済み</option>
-                <option value="契約申込みの回答（本回答）を取得済み">契約申込みの回答（本回答）を取得済み</option>
-                <option value="連系済み">連系済み</option>
-              </select>
-              <small class="form-help">当社がお預かりできるのは、接続検討の回答が出ている案件からです。事前相談の段階では買い手が付きません。</small>
-            </div>
-            <div class="form-group">
-              <label>工事費負担金<span class="optional">（任意）</span></label>
-              <select name="deposit_status">
-                <option value="">選択してください</option>
-                <option value="未確定">未確定</option>
-                <option value="金額は確定・未払い">金額は確定・未払い</option>
-                <option value="支払済み">支払済み</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>お立場<span class="optional">（任意）</span></label>
-              <select name="seller_role">
-                <option value="">選択してください</option>
-                <option value="売主本人">売主本人</option>
-                <option value="売主と直接つながっている">売主と直接つながっている</option>
-                <option value="間に他社が入っている">間に他社が入っている</option>
-              </select>
-              <small class="form-help">間に他社が入っている場合も、売主様（権利者）と直接お会いいただける形をお願いしています。</small>
-            </div>
-            <div class="form-group">
-              <label>他社にも並行してご相談中ですか<span class="optional">（任意）</span></label>
-              <select name="other_broker">
-                <option value="">選択してください</option>
-                <option value="当社のみ">当社のみ</option>
-                <option value="他社にも相談中">他社にも相談中</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>その他ご要望・補足<span class="optional">（任意）</span></label>
-              <textarea name="message_seller" placeholder="NDA締結を希望される場合や、譲渡条件のご要望、ご質問などをご記入ください。"></textarea>
-            </div>
+          <div class="form-group">
+            <label>ひとこと<span class="optional">（任意）</span></label>
+            <textarea name="message" placeholder="NDA の締結を先に希望される場合や、ご質問など"></textarea>
           </div>
 
           <!-- Persona hidden field -->
           <input type="hidden" name="persona" id="personaField" value="seller">
-          <!-- Uploaded file keys (R2) -->
-          <input type="hidden" name="uploaded_files" id="uploadedFilesField" value="">
 
           <!-- FormSubmit.co Config -->
           <!-- _subject は web-contact 側では未使用だが、persona 切替JSが id で参照するため残置 -->
@@ -681,7 +617,7 @@
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span>最初の返事に、<strong style="color:var(--navy);">当社が買うか、買い手につなぐか</strong>の見立て・手数料の率・足りない書類を書きます</span>
+              <span>最初の返事に、<strong style="color:var(--navy);">買い手が先に訊く所と、足りない書類</strong>を書きます。当社が買うか、買い手につなぐかの見立ても書きます</span>
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -734,174 +670,28 @@
   </div>
 </section>
 
+<script src="/intake.js"></script>
 <script>
 (function () {
-  var UPLOAD_ENDPOINT = 'https://dealroom.scix.co.jp/api/web-sell-upload';  // 2026-12-12 旧 DealRoom から蓄電所マーケットの受け口へ移した
-  var MAX_FILES = 5;
-  var MAX_SIZE = 15 * 1024 * 1024;
-  var ALLOWED_EXT = ['pdf', 'jpg', 'jpeg', 'png', 'heic', 'heif'];
-
-  // 2026-10-18: 土地だけの買取・賃借はしないので、種別（業者様／地主様）の切り替えをやめた。送るのは売主（seller）だけ。
-  var personaField = document.getElementById('personaField');
-  var subjectField = document.getElementById('subjectField');
-  var ndaCard = document.getElementById('ndaCard');
-  var uploadZone = document.getElementById('uploadZone');
-  var uploadInput = document.getElementById('uploadInput');
-  var fileList = document.getElementById('fileList');
-  var uploadedFilesField = document.getElementById('uploadedFilesField');
   var form = document.getElementById('sellForm');
   var submitBtn = document.getElementById('submitBtn');
+  var personaField = document.getElementById('personaField');
+  var intake = window.ScixIntake.mount({ lang: 'ja', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
+  intake.setSeller(true);
 
-  // Track uploaded files: [{key, filename, size, status}]
-  var uploadedFiles = [];
-
-  personaField.value = 'seller';
-  subjectField.value = '【ScienceXウェブサイト】事業権利の査定依頼（業者様）';
-  if (ndaCard) ndaCard.style.display = '';
-
-  function fmtSize(bytes) {
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-  }
-
-  function syncUploadedFilesField() {
-    var lines = uploadedFiles.filter(function (f) { return f.downloadUrl; }).map(function (f) {
-      return f.filename + ' → ' + f.downloadUrl;
-    });
-    uploadedFilesField.value = lines.join('\n');
-  }
-
-  function renderFileItem(entry) {
-    var div = document.createElement('div');
-    div.className = 'file-item ' + entry.status;
-    div.innerHTML =
-      '<svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' +
-      '<span class="file-name"></span>' +
-      '<span class="file-size"></span>' +
-      '<span class="file-status"></span>' +
-      '<button type="button" class="file-remove" aria-label="削除">×</button>';
-    div.querySelector('.file-name').textContent = entry.filename;
-    div.querySelector('.file-size').textContent = fmtSize(entry.size);
-    var statusEl = div.querySelector('.file-status');
-    if (entry.status === 'uploading') statusEl.textContent = 'アップロード中…';
-    else if (entry.status === 'done') statusEl.textContent = '完了';
-    else if (entry.status === 'error') statusEl.textContent = entry.error || '失敗';
-    div.querySelector('.file-remove').addEventListener('click', function () {
-      var idx = uploadedFiles.indexOf(entry);
-      if (idx >= 0) uploadedFiles.splice(idx, 1);
-      div.remove();
-      syncUploadedFilesField();
-    });
-    entry._el = div;
-    fileList.appendChild(div);
-  }
-
-  function updateFileItem(entry) {
-    if (!entry._el) return;
-    entry._el.className = 'file-item ' + entry.status;
-    var statusEl = entry._el.querySelector('.file-status');
-    if (entry.status === 'uploading') statusEl.textContent = 'アップロード中…';
-    else if (entry.status === 'done') statusEl.textContent = '完了';
-    else if (entry.status === 'error') statusEl.textContent = entry.error || '失敗';
-  }
-
-  function uploadFile(file) {
-    var ext = (file.name.split('.').pop() || '').toLowerCase();
-    var entry = {
-      file: file,
-      filename: file.name,
-      size: file.size,
-      status: 'uploading',
-      key: null,
-      error: null,
-    };
-    if (uploadedFiles.length >= MAX_FILES) {
-      entry.status = 'error';
-      entry.error = '最大5ファイルまで';
-      uploadedFiles.push(entry);
-      renderFileItem(entry);
-      return;
-    }
-    if (ALLOWED_EXT.indexOf(ext) < 0) {
-      entry.status = 'error';
-      entry.error = '対応外の拡張子';
-      uploadedFiles.push(entry);
-      renderFileItem(entry);
-      return;
-    }
-    if (file.size > MAX_SIZE) {
-      entry.status = 'error';
-      entry.error = '15MB超';
-      uploadedFiles.push(entry);
-      renderFileItem(entry);
-      return;
-    }
-    uploadedFiles.push(entry);
-    renderFileItem(entry);
-
-    var fd = new FormData();
-    fd.append('persona', personaField.value);
-    var emailVal = (form.querySelector('input[name="email"]') || {}).value || '';
-    fd.append('email', emailVal);
-    fd.append('file', file);
-
-    fetch(UPLOAD_ENDPOINT, { method: 'POST', body: fd })
-      .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
-      .then(function (r) {
-        if (!r.ok || !r.data.ok) {
-          throw new Error(r.data.error || ('HTTP ' + (r.ok ? 'OK' : 'NG')));
-        }
-        var up = (r.data.uploaded || [])[0];
-        var failed = (r.data.failed || [])[0];
-        if (up) {
-          entry.status = 'done';
-          entry.key = up.key;
-          entry.downloadUrl = up.downloadUrl;
-        } else if (failed) {
-          entry.status = 'error';
-          entry.error = failed.reason;
-        } else {
-          entry.status = 'error';
-          entry.error = '不明エラー';
-        }
-        updateFileItem(entry);
-        syncUploadedFilesField();
-      })
-      .catch(function (err) {
-        entry.status = 'error';
-        entry.error = String(err.message || err).substring(0, 60);
-        updateFileItem(entry);
-        syncUploadedFilesField();
-      });
-  }
-
-  uploadZone.addEventListener('click', function (e) {
-    if (e.target.tagName !== 'BUTTON') uploadInput.click();
-  });
-  uploadInput.addEventListener('change', function () {
-    Array.prototype.forEach.call(uploadInput.files, uploadFile);
-    uploadInput.value = '';
-  });
-  ['dragenter', 'dragover'].forEach(function (ev) {
-    uploadZone.addEventListener(ev, function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      uploadZone.classList.add('dragover');
+  // 3つの型の札: 押すと「渡し方と時期」に入れて、フォームへ送る
+  var cards = [].slice.call(document.querySelectorAll('.st-card'));
+  function cardOf(stage) { return stage === 'running' ? 'built' : stage; }
+  function mark() { cards.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-stage') === cardOf(intake.stage()))); }); }
+  cards.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var st = c.getAttribute('data-stage');
+      if (cardOf(intake.stage()) !== st) intake.setStage(st);
+      mark();
+      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
-  ['dragleave', 'drop'].forEach(function (ev) {
-    uploadZone.addEventListener(ev, function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      uploadZone.classList.remove('dragover');
-    });
-  });
-  uploadZone.addEventListener('drop', function (e) {
-    if (e.dataTransfer && e.dataTransfer.files) {
-      Array.prototype.forEach.call(e.dataTransfer.files, uploadFile);
-    }
-  });
+  form.addEventListener('change', function (e) { if (e.target && e.target.name === 'stage') mark(); });
 
   // 入力を素のオブジェクトにする（Object.fromEntries の無い古いブラウザでも動く書き方）
   function formToObject(f) {
@@ -921,11 +711,6 @@
   // 失敗・例外・25秒の無応答は、メールで送る導線に切り替える（「送信中...」のまま止めない）。
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var uploading = uploadedFiles.some(function (f) { return f.status === 'uploading'; });
-    if (uploading) {
-      alert('ファイルアップロードが完了するまでお待ちください。');
-      return;
-    }
     var originalBtnHTML = submitBtn.innerHTML;
     var data = {};
     var settled = false;
@@ -946,9 +731,10 @@
     submitBtn.style.opacity = '0.7';
     submitBtn.disabled = true;
 
+    intake.whenUploaded(function (text) { submitBtn.innerHTML = text; }, function () {
+    submitBtn.innerHTML = '送信中...';
     try {
-      syncUploadedFilesField();
-      data = formToObject(form);
+      data = intake.collect(formToObject(form));
       timer = setTimeout(function () { fail('timeout'); }, 25000);
       fetch(form.action, {
         method: 'POST',
@@ -976,12 +762,14 @@
     } catch (err) {
       fail('exception');
     }
+    }, function () { submitBtn.innerHTML = originalBtnHTML; submitBtn.style.opacity = '1'; submitBtn.disabled = false; });
   });
 
   // 送信先サーバー(FormSubmit)障害時でも相談を取りこぼさない退避導線
   function showMailFallback(form, data) {
     var TO = 's@scix.co.jp';
-    var labels = { persona:'種別', name:'お名前', company:'会社名', email:'メール', phone:'電話', case_count:'案件件数', sale_form:'お売りになる形', grid_stage:'電力会社の回答の段階', deposit_status:'工事費負担金', seller_role:'お立場', other_broker:'他社への並行相談', message_seller:'ご要望・補足', uploaded_files:'アップロード書類' };
+    var labels = { persona:'種別', name:'お名前', company:'会社名', email:'メール', phone:'電話', message:'ひとこと' };
+    Object.keys(intake.labels).forEach(function (k) { labels[k] = intake.labels[k]; });
     var lines = [];
     Object.keys(data).forEach(function (k) {
       if (k.charAt(0) === '_') return;
@@ -999,7 +787,7 @@
       box.style.cssText = 'margin-top:20px;padding:18px 20px;border:1px solid #E6E6E6;border-left:3px solid #C49A3C;border-radius:8px;background:#FFFBF3;color:#1F2A48;font-size:0.9rem;line-height:1.85;';
       form.appendChild(box);
     }
-    box.innerHTML = '送信サーバーが一時的に応答していません。お手数ですが、下のボタンからメールでお送りください（ご入力内容は本文に自動で入ります／アップロード済み書類のリンクも含まれます）。<br>または <a href="mailto:' + TO + '" style="color:#C49A3C;font-weight:600;">' + TO + '</a> ／ TEL <a href="tel:0366913484" style="color:#C49A3C;font-weight:600;">03-6691-3484</a> まで直接ご連絡ください。<div style="margin-top:14px;"><a href="' + mailto + '" style="display:inline-block;padding:13px 30px;background:#C49A3C;color:#ffffff;text-decoration:none;border-radius:4px;font-weight:600;">&#9993; メールで送信する</a></div>';
+    box.innerHTML = '送信サーバーが一時的に応答していません。お手数ですが、下のボタンからメールでお送りください（ご入力内容は本文に自動で入ります）。<br>または <a href="mailto:' + TO + '" style="color:#C49A3C;font-weight:600;">' + TO + '</a> ／ TEL <a href="tel:0366913484" style="color:#C49A3C;font-weight:600;">03-6691-3484</a> まで直接ご連絡ください。<div style="margin-top:14px;"><a href="' + mailto + '" style="display:inline-block;padding:13px 30px;background:#C49A3C;color:#ffffff;text-decoration:none;border-radius:4px;font-weight:600;">&#9993; メールで送信する</a></div>';
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 })();
@@ -1063,7 +851,6 @@
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
-        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
         <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
@@ -1073,16 +860,8 @@
         <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
         <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
-        <!-- scix-ft-dest:begin -->
-        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
-        <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>
-        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
-        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
-        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
-        <!-- scix-ft-dest:end -->
         <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
       </div>
       <div class="scix-footer-copyright">
