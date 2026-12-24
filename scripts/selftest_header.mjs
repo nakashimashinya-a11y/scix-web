@@ -201,9 +201,11 @@ for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
   const WORD = { ja: ['売り案件', 'https://dealroom.scix.co.jp/', 'site-headerlink'], en: ['For sale', 'https://dealroom.scix.co.jp/en', 'site-headerlink-en'], zh: ['出售项目', 'https://dealroom.scix.co.jp/en', 'site-headerlink-zh'] };
   const seen = (s, lg) => s.shown && s.text === WORD[lg][0] && s.href === WORD[lg][1] && s.label.indexOf(s.text) === 0 && s.place === 'headerlink' && s.lines === 1 && s.inBar && s.H === 52 && s.sw <= s.W && s.flags && s.next === 'scix-header-burger' && Math.min(...s.gaps.slice(0, 3)) >= 4 && s.gaps[3] >= 8;
   for (const [lg, url] of [['ja', '/column-jcstar'], ['en', '/en/column-jcstar'], ['zh', '/zh-column-jcstar']]) {
-    for (const w of [320, 340, 341, 360, 368, 375, 380, 390, 430, 479, 480, 768, 999]) {
+    for (const w of [320, 344, 359, 360, 374, 375, 389, 390, 430, 479, 480, 768, 999]) {   // 段の境目（359/360・374/375・389/390・479/480）の両側も見る
       const p = await page({ w, h: 700, mobile: w < 500 }); await p.go(BASE + url); const s = await p.eval(HL);
       ok(`[入口 ${lg} ${w}px] ロゴ → 国旗 → 入口 → 三本線 が重ならず1行・帯の高さ 52px・横に広がらない・行き先は公開の一覧`, seen(s, lg), JSON.stringify(s));
+      await p.eval(`(() => { const c = document.createElement('style'); c.textContent = '.scix-header,.scix-header *{font-family:"Hiragino Sans",Arial,sans-serif!important}'; document.head.appendChild(c); })()`); await sleep(120);
+      const f = await p.eval(HL); ok(`[入口 ${lg} ${w}px] 字の読み込みが遅れて、代わりの字で出ている間も同じ`, seen(f, lg), JSON.stringify(f));
       await p.close();
     }
     for (const w of [1000, 1100, 1101, 1440]) {

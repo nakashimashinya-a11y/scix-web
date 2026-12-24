@@ -485,6 +485,7 @@
   // 読み物の宣伝は中身を全部読み終えた後ろにだけ置く（O16-72）ので、本文・題・要約・図の近くには足さない。帯の中＝言葉の切り替えと三本線の間に1つだけ。帯の高さ（52px）は変えない。
   // 出す頁: コラム・柱の頁・ナレッジ・用語集・よくある質問・市場リサーチ（日英中）。トップ・/lp・/contact・/sell-form・会社の頁などには出さない（HTML にも書かない）。
   // 狭い幅では、この頁だけ（.has-hl）国旗と左右の余白を少し詰める＝320px でも ロゴ → 国旗 → 入口 → 三本線 が1段に並ぶ（ロゴの大きさは変えない）。規則の頭に .scix-header を付けるのは、英語の国旗の規則（html[lang="en"] .scix-lang a）に負けないため。
+  // 段の境目は、字の読み込みが遅れて太い代わりの字（英語は 9px 広い）で出ている間も、ロゴと国旗が触れない所に置いてある（試験 selftest_header.mjs の 2b が両方の字で見る）。
   // 行き先はマーケットの公開の一覧（/・英語と中国語は /en）。押した数は GA4 の market_click・placement=headerlink（どの頁かは from_path）、マーケットの来訪の印は src=site-headerlink（-en・-zh）。
   var READ_RX = /^\/(?:knowledge|glossary|qa|faq|research)$|^\/(?:column-|guide-|research\/)/;
   var showHl = READ_RX.test(loc);
@@ -496,9 +497,9 @@
     '.scix-header.has-hl a.scix-hl:focus-visible{outline:3px solid #C2560A;outline-offset:2px}' +
     '}' +
     '\n@media(max-width:479px){.scix-header.has-hl .scix-lang a{padding:4px 5px}.scix-header.has-hl .scix-flag{width:24px;height:16px}.scix-header.has-hl a.scix-hl{height:28px;margin-right:10px;padding:0 8px;font-size:12px}}' +
-    '\n@media(max-width:380px){.scix-header.has-hl .scix-lang a{padding:4px}.scix-header.has-hl .scix-flag{width:22px;height:15px}}' +
-    '\n@media(max-width:368px){.scix-header.has-hl .scix-header-inner{padding:0 16px}}' +
-    '\n@media(max-width:340px){.scix-header.has-hl .scix-header-inner{padding:0 12px}.scix-header.has-hl .scix-lang{margin-right:6px}.scix-header.has-hl .scix-lang a{padding:4px 3px}.scix-header.has-hl .scix-flag{width:20px;height:13px}.scix-header.has-hl a.scix-hl{margin-right:8px;padding:0 6px;font-size:11px}}';
+    '\n@media(max-width:389px){.scix-header.has-hl .scix-lang a{padding:4px}.scix-header.has-hl .scix-flag{width:22px;height:15px}}' +
+    '\n@media(max-width:374px){.scix-header.has-hl .scix-header-inner{padding:0 16px}}' +
+    '\n@media(max-width:359px){.scix-header.has-hl .scix-header-inner{padding:0 12px}.scix-header.has-hl .scix-lang{margin-right:6px}.scix-header.has-hl .scix-lang a{padding:4px 3px}.scix-header.has-hl .scix-flag{width:20px;height:13px}.scix-header.has-hl a.scix-hl{margin-right:8px;padding:0 5px;font-size:11px}}';
   // 中国語の頁で Noto Sans SC を読んでいない頁（zh-faq・zh-glossary・zh-qa）には、帯の字のためにここで読む
   if (isZh && !document.querySelector('link[href*="Noto+Sans+SC"]')) {
     var scLink = document.createElement('link');
