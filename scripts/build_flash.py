@@ -5261,7 +5261,7 @@ def c56mini_html(m, lang, prev, foot):
     go += '<span class="gs">%s</span>' % "".join('<a href="%s">%s</a>' % (esc(h_), esc(t_)) for h_, t_ in (
         (base + "-day" + day_q, "30分ごとの動きと稼ぎ" if J else "What it did every 30 minutes, day by day"),
         (base + "-skill", "計算の式を全部" if J else "Every formula we used"),
-        (base + "-actuals", "実際の蓄電所との比べ" if J else "Compared with batteries in operation")))
+        (base + "-markets", "蓄電池が稼ぐ仕組み" if J else "How a battery earns money")))
     day_note = ""
     if drows:
         day_note = (" 1日の売上＝その日の30分ごとの稼ぎの合計から、一次調整力で動かすための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。" if J else

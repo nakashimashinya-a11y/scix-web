@@ -571,7 +571,7 @@ def c56map_tests(d):
                 # 2026-12-25 中島「くわしくは・・・が目立たなくておせない」: 売上の頁への入口は、大きなボタン1つと、中身が分かるボタン3つ
                 gobox = ez.split('<p class="go">')[1].split("</p>")[0]
                 assert gobox.count("<a ") == 4 and gobox.count('class="gm"') == 1 and "くわしくは" not in gobox, "売上の頁への入口は大きなボタン1つと3つ"
-                for tail in ("-day", "-skill", "-actuals"):
+                for tail in ("-day", "-skill", "-markets"):   # 中島「実際の蓄電所との比べより、仕組みのほうがいい」
                     assert "column-bess-earnings" + tail in gobox, ("入口の行き先", tail)
                 assert not b.safety([ez], None if J else b.brp.FORBIDDEN_EN), "公開してはいけない語が無い"
         for kw in (dict(mrev={"2025-04": dict(C56_REV, 東京=2)}), dict(nomini="en")):        # 月ごとの額が合わない・小さな絵が無い日は大きな地図に戻す
