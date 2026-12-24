@@ -5222,8 +5222,9 @@ def c56mini_html(m, lang, prev, foot):
              "If it sells into every market (balancing, wholesale and capacity): one 2 MW (about 600 homes) / 8 MWh (stored energy) battery · our calculation · before charges, excl. tax")
     sub_d = ("需給調整市場・卸電力市場・容量市場の全部に出した場合の、2MW（家庭およそ600軒ぶん）・8MWh（ためられる電気の量）の蓄電所1基の売上（容量市場は月の額を日割り）・当社の計算・料金を引く前・税抜・毎朝、前の日の分を足します" if J else
              "If it sells into every market (balancing, wholesale and capacity): one 2 MW (about 600 homes) / 8 MWh (stored energy) battery (capacity market: the monthly amount split by day) · our calculation · before charges, excl. tax · the previous day is added every morning")
-    more_m = ("くわしくは「2MW の蓄電所は、どこで、いくら稼げるか」→" if J else
-              "More in “Where, and how much, can a 2MW battery storage plant earn?” →")
+    n_m = len(months)
+    more_m = (("どこで、いくら稼げるか、全部見る", "%dか月の売上と手元に残る額・9つの管区ぜんぶ｜無料・登録なし" % n_m) if J else
+              ("See where a battery earns most, and how much", "%d months of revenue and money left in hand, all 9 areas | free, no sign-up" % n_m))
     data = json.dumps({"m": rows, "d": drows, "sm": sub_m, "sd": sub_d}, ensure_ascii=False, separators=(",", ":"))
     assert "</" not in data
     js = ("(function(){var R=document.getElementById('fl-c56m');if(!R||!R.querySelector)return;var D=%s,mo='%s',im=D.m.length-1,id=D.d.length-1,"
@@ -5253,7 +5254,14 @@ def c56mini_html(m, lang, prev, foot):
         ctrl.append(nav("d", opts_d, "日" if J else "Day", "前の日" if J else "Previous day", "次の日" if J else "Next day"))
     ctrl.append(nav("m", opts_m, "月" if J else "Month", "前の月" if J else "Previous month", "次の月" if J else "Next month"))
     ctrl.append('<span class="sb">%s</span>' % esc(sub_d if mode == "d" else sub_m))
-    go = '<a class="gm" href="%s">%s</a>' % (C56_PATH[lang], esc(more_m))   # 1日を選んでも1か月を選んでも、行き先は COLUMN 56 の1つだけ
+    # 2026-12-25 中島「くわしくは・・・が目立たなくておせない」「過去の売上や計算の式、30分ごとの結果とか全部公開している。もっとみせて」: 細い文字の1行をやめ、大きなボタン1つと、中身が分かるボタン3つにする
+    base = C56_PATH[lang]
+    day_q = ("?d=%s" % drows[-1]["d"]) if drows else ""
+    go = '<a class="gm" href="%s"><b>%s</b><span>%s</span></a>' % (base, esc(more_m[0]), esc(more_m[1]))
+    go += '<span class="gs">%s</span>' % "".join('<a href="%s">%s</a>' % (esc(h_), esc(t_)) for h_, t_ in (
+        (base + "-day" + day_q, "30分ごとの動きと稼ぎ" if J else "What it did every 30 minutes, day by day"),
+        (base + "-skill", "計算の式を全部" if J else "Every formula we used"),
+        (base + "-actuals", "実際の蓄電所との比べ" if J else "Compared with batteries in operation")))
     day_note = ""
     if drows:
         day_note = (" 1日の売上＝その日の30分ごとの稼ぎの合計から、一次調整力で動かすための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。" if J else
@@ -5327,7 +5335,7 @@ EZ_CSS = """
 .fl-c56 .n svg{max-width:400px;margin:0 auto}
 .fl-c56 figcaption{font-size:.78rem;color:var(--text-2);line-height:1.65;margin:8px 2px 0}
 @media (max-width:600px){.fl-c56 .w{display:none}.fl-c56 .n{display:block}.fl-c56{padding:6px}}
-.fl-c56m{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "mp ld" "mp go";grid-template-rows:auto auto auto 1fr;gap:4px 18px;align-items:start;background:#F5F8FC;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:4px 0 4px}
+.fl-c56m{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "mp ld" "go go";grid-template-rows:auto auto 1fr auto;gap:4px 18px;align-items:start;background:#F5F8FC;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:4px 0 4px}
 .fl-c56m .mc{grid-area:mc;display:none;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 2px}
 .fl-c56m.on .mc{display:flex}
 .fl-c56m .mc button{min-width:40px;min-height:36px;border:1px solid #9FB3D6;border-radius:8px;background:#fff;color:#2563EB;font-weight:700;cursor:pointer;padding:0 10px}
@@ -5358,11 +5366,21 @@ EZ_CSS = """
 .fl-c56m .lg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:8px 0 0;font-size:.78rem;color:var(--text-2)}
 .fl-c56m .lg .bar{display:inline-block;width:80px;height:9px;border-radius:3px;border:1px solid #9AA4B2;background:linear-gradient(90deg,#DBEAFE,#1D4ED8)}
 .fl-c56m .ld{grid-area:ld;margin:6px 0 0;font-size:.9rem;font-weight:700;color:var(--text);line-height:1.6}
-.fl-c56m .go{grid-area:go;margin:0;font-size:.86rem;font-weight:700}
+.fl-c56m .go{grid-area:go;margin:8px 0 2px;display:grid;gap:8px;font-weight:700}
+.fl-c56m .go .gm{position:relative;display:block;padding:13px 52px 13px 18px;border-radius:12px;background:#1D4ED8;color:#fff!important;text-decoration:none!important;box-shadow:0 3px 10px rgba(29,78,216,.28);line-height:1.4}
+.fl-c56m .go .gm b{display:block;font-size:1.16rem;font-weight:800;color:#fff}
+.fl-c56m .go .gm span{display:block;margin-top:2px;font-size:.86rem;font-weight:700;color:#fff}
+.fl-c56m .go .gm::after{content:"→";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:800}
+.fl-c56m .go .gm:hover{background:#1E3FAE}
+.fl-c56m .go .gs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fl-c56m .go .gs a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 14px;border:2px solid #1D4ED8;border-radius:10px;background:#fff;color:#1D4ED8!important;text-decoration:none!important;font-size:.92rem;font-weight:800;line-height:1.35}
+.fl-c56m .go .gs a::after{content:"→"}
+.fl-c56m .go .gs a:hover{background:#EAF0FE}
+.fl-c56m .go a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56d{margin:0 0 10px}
 .fl-c56d summary{cursor:pointer;font-size:.8rem;font-weight:700;color:#2563EB;padding:4px 2px}
 .fl-c56d p{font-size:.78rem;color:var(--text-2);line-height:1.65;margin:4px 2px 0}
-@media (max-width:600px){.fl-c56m{grid-template-columns:40% minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "ld ld" "go go";grid-template-rows:auto;gap:4px 10px;padding:8px 10px}.fl-c56m ul{grid-template-columns:1fr}.fl-c56m li{padding:4px 0;font-size:.86rem}.fl-c56m .mc .sb{flex-basis:100%}}
+@media (max-width:600px){.fl-c56m{grid-template-columns:40% minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "ld ld" "go go";grid-template-rows:auto;gap:4px 10px;padding:8px 10px}.fl-c56m ul{grid-template-columns:1fr}.fl-c56m li{padding:4px 0;font-size:.86rem}.fl-c56m .mc .sb{flex-basis:100%}.fl-c56m .go .gs{grid-template-columns:1fr}.fl-c56m .go .gm b{font-size:1.06rem}}
 .fl-ez-go{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .fl-more{margin:0}
 .fl-more>summary{list-style:none;cursor:pointer;padding:6px 0 22px}
