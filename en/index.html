@@ -924,6 +924,22 @@ body {
     <div class="hm-more">
       <a class="hm-go" target="_top" href="https://dealroom.scix.co.jp/en">See all projects (<!--S:count-->318<!--/S:count-->) →</a>
     </div>
+    <!--RQ:top（scripts/build_request_page.py が焼く・手で直さない）-->
+    <div class="rq" id="request" data-rq="top">
+      <h2 class="rq-h">Send us your criteria</h2>
+      <p class="rq-p">We pick up to three matching projects and reply by email. No registration needed.</p>
+        <div class="rq-area" role="group" aria-label="Grid areas (any number)"><span class="rq-l">Grid areas (any number)</span><div class="rq-chips"><button type="button" class="rq-chip" data-v="hokkaido" data-ja="北海道" aria-pressed="false">Hokkaido</button><button type="button" class="rq-chip" data-v="tohoku" data-ja="東北" aria-pressed="false">Tohoku</button><button type="button" class="rq-chip" data-v="tokyo" data-ja="東京" aria-pressed="false">Tokyo</button><button type="button" class="rq-chip" data-v="chubu" data-ja="中部" aria-pressed="false">Chubu</button><button type="button" class="rq-chip" data-v="hokuriku" data-ja="北陸" aria-pressed="false">Hokuriku</button><button type="button" class="rq-chip" data-v="kansai" data-ja="関西" aria-pressed="false">Kansai</button><button type="button" class="rq-chip" data-v="chugoku" data-ja="中国" aria-pressed="false">Chugoku</button><button type="button" class="rq-chip" data-v="shikoku" data-ja="四国" aria-pressed="false">Shikoku</button><button type="button" class="rq-chip" data-v="kyushu" data-ja="九州" aria-pressed="false">Kyushu</button><button type="button" class="rq-chip" data-v="okinawa" data-ja="沖縄" aria-pressed="false">Okinawa</button></div></div>
+        <div class="rq-sels">
+        <label class="rq-sel"><span class="rq-l">Voltage</span><select data-k="volt" data-ja="電圧"><option value="">Any</option><option value="hv" data-ja="高圧">High voltage</option><option value="ehv" data-ja="特別高圧">Extra-high voltage</option><option value="lv" data-ja="低圧">Low voltage</option></select></label>
+        <label class="rq-sel"><span class="rq-l">Sale type</span><select data-k="sale" data-ja="渡し方"><option value="">Any</option><option value="rights" data-ja="権利渡し（自分で建てる）">Rights (you build)</option><option value="built" data-ja="完成渡し（できた蓄電所を買う）">Completed build</option></select></label>
+        <label class="rq-sel"><span class="rq-l">Size</span><select data-k="size" data-ja="規模"><option value="">Any</option><option value="s" data-ja="2MW まで">Up to 2 MW</option><option value="m" data-ja="2〜10MW">2–10 MW</option><option value="l" data-ja="10〜50MW">10–50 MW</option><option value="xl" data-ja="50MW 以上">50 MW or more</option></select></label>
+        <label class="rq-sel"><span class="rq-l">Start of operation</span><select data-k="when" data-ja="運転開始の時期"><option value="">Any</option><option value="now" data-ja="すぐ（運転中・完工済み）">Now (operating or built)</option><option value="2027" data-ja="2027年末まで">By end of 2027</option><option value="2028" data-ja="2028年末まで">By end of 2028</option><option value="later" data-ja="2029年以降でもよい">2029 or later is fine</option></select></label>
+        <label class="rq-sel"><span class="rq-l">Budget (excl. tax)</span><select data-k="budget" data-ja="予算の目安（税抜）"><option value="">Any</option><option value="100" data-ja="1億円まで">≤ JPY 100M</option><option value="300" data-ja="3億円まで">≤ JPY 300M</option><option value="600" data-ja="6億円まで">≤ JPY 600M</option><option value="1000" data-ja="10億円まで">≤ JPY 1B</option><option value="over" data-ja="10億円を超えてもよい">&gt; JPY 1B</option></select></label>
+        <a class="rq-go" target="_top" href="/en/request" data-cta="top-request" data-cta-target="request">Next →</a>
+      </div>
+    </div>
+    <script defer src="/request.js"></script>
+    <!--/RQ:top-->
     <p class="hm-sell">Selling a project? <a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en/needs">See buyer requests<span class="n" data-mk="needs"></span> →</a> | <a class="hm-lk" target="_top" href="/en/contact">Contact us →</a></p>
   </div>
 </section>
@@ -1045,7 +1061,7 @@ body {
     </div>
     <div class="hello-grid"><div class="hello-card"><img src="/img/site/talk.svg" alt="" width="260" height="170" loading="lazy"><b>Reply within 1 business day</b><span>Tokyo (JST, UTC+9) business hours.</span></div><div class="hello-card"><img src="/img/site/hello.svg" alt="" width="260" height="170" loading="lazy"><b>Online or in person</b><span>Individual consultations are available.</span></div><div class="hello-card"><img src="/img/site/secret.svg" alt="" width="260" height="170" loading="lazy"><b>Free registration</b><span>Prices and documents on Chikudensho Market after free registration.</span></div><div class="hello-card"><img src="/img/site/hand.svg" alt="" width="260" height="170" loading="lazy"><b>No capital ties</b><span>None to any manufacturer or EPC.</span></div></div>
     <div class="hello-go"><a class="btn-primary" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="hello" data-cta-target="market">Browse projects on Chikudensho Market (no sign-up) →</a>
-    <a class="btn-secondary" target="_top" href="/en/contact">Request a briefing →</a>
+    <a class="btn-secondary" target="_top" href="/en/request" data-cta="hello" data-cta-target="request">Send us your criteria →</a>
     <a class="btn-secondary" target="_top" href="/en/company">Company →</a></div>
   </div>
 </section>
