@@ -1931,7 +1931,8 @@
     window.SCIX_EARN_PAGE = earnPage;   // 確かめ用（試験が読む・ほかからは使わない）
     var earnNow = earnPage(loc, isZh);
     if (earnNow) {
-      window.SCIX_EARN = { lang: isEn ? 'en' : (isZh ? 'zh' : 'ja'), page: earnNow, topic: topicOf(loc), ahead: areaCol(loc) && AREA_COL[loc] };
+      window.SCIX_EARN = { lang: isEn ? 'en' : (isZh ? 'zh' : 'ja'), page: earnNow, topic: topicOf(loc) };
+      if (areaCol(loc) && AREA_COL[loc]) window.SCIX_EARN.ahead = true;
       var loadEarn = function () {
         try { var se = document.createElement('script'); se.src = '/earn-road.js'; se.async = true; document.body.appendChild(se); } catch (err) { /* 帯が無くても頁はそのまま */ }
       };
