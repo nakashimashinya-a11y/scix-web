@@ -1669,6 +1669,19 @@ def area_why_v2_tests(d):
         assert ("この7日の理由は、まだ分かっていません。" if J else "The reason for these 7 days is not yet understood.") in o, lang
         assert ("「申し込み ÷ 買う量」は結果です。" if J else "Offers ÷ volume sought is a result.") in o and o.index("は結果です" if J else "is a result") < o.index('id="why"'), lang
         assert ('<span class="h">送配電会社が買う量</span>' if J else '<span class="h">Volume sought</span>') in h and ('<span class="h">売り手の申し込み</span>' if J else '<span class="h">Offers</span>') in h and ("取引の結果（数字）" if J else "Auction outcome (figures)") in h, lang
+    # 見通しを出していない商品（四国の枠）も、最新の受渡日に書いた理由（束の story.day）は、閉じた札で出す（2026-12-24。前は1行だけで、書いた理由が頁に出ていなかった）
+    for lang in ("ja", "en"):
+        J = lang == "ja"
+        yh = copy.deepcopy(y2)
+        cell = copy.deepcopy(W2["by_code"]["1-0"]["四国"])
+        cell["story"] = {"day": [{"side": "price", "ja": "四国の枠の、その日の理由です。", "en": "The reason for that day in Shikoku.", "cert": "確か"}, {"side": "bid", "ja": 3}, "こわれた"]}
+        yh["eprx"]["why"]["by_code"]["1-1"] = {"四国": cell}
+        o = sec(b.render(yh, lang, "2026-11-24", "2026-11", allf)[0], "outlook")
+        assert "fl-hw" not in sec(v2[lang], "outlook") and "fl-hw" not in sec(v1[lang], "outlook"), "その日の段が無い束では、札を作らない"
+        hw = o[o.index('<details class="fl-ad" data-area="shikoku"'):].split('<details class="fl-ad"')[1].split('<details class="fl-wu fl-hw">')
+        assert o.count("fl-hw") == 1 and len(hw) == 2 and ("四国の、見通しを出していない待機の種類の「値段の理由」（" if J else "Why prices moved: types without an outlook in Shikoku (") in hw[1], lang
+        body = hw[1].split("</details>")[0]
+        assert body.count('class="fl-cws"') == 1 and ("その日の理由です。" if J else "for that day in Shikoku.") in body and b.esc(b.PROD_JA["1-1"] if J else b.PROD_EN["1-1"]) in body and "fl-card" not in body, lang
     # 行の作り: 訳が先・数字は小さく後ろ。理由の無い管区は「まだ分かっていません」と数字
     hd, nm = b.why_v2_row(W2, "1-0", "関西", "ja")
     assert hd == "関西は、契約の揚水が止まっています。" and nm == "数字: 申し込みは買う量の0.56倍。申し込んだうち、買われたのは84%", (hd, nm)          # 行の数字は、倍と通った割合だけの短い1行

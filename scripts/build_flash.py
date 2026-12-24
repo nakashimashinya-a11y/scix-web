@@ -1248,7 +1248,37 @@ def simple_block(d, L, lang, a):
         ks = [k for k in ("miss", "wide", "both") if k in grp]
         out.append('<p class="md-note">%s</p>' % esc(("%sで見通しを出していない待機の種類: %s" % (an, "、".join("%s（%s）" % ("・".join(grp[k]), wj[k]) for k in ks))) if J else
                                                      "Types of standby without an outlook for %s: %s." % (an, "; ".join("%s (%s)" % (", ".join(grp[k]), we[k]) for k in ks))))
+        out.append(hidden_whys(d, lang, a, hidden))
     return "\n".join(x for x in out if x)
+
+
+def hidden_whys(d, lang, a, hidden):
+    """見通しを出していない商品の、最新の受渡日の「値段の理由」（閉じた札1つ・商品ごと）。見通しの幅が当たらない事と、値段の理由は別の話なので、その日に書いた理由は頁に出す（2026-12-24）。
+    出すのは束の story.day（最新の受渡日の段）だけ＝前の日までの文と、しくみの文は出さない。無ければ ""。"""
+    W = why_of(d)
+    if a == NAT or not why_v2(W):
+        return ""
+    J = lang == "ja"
+    sh = WHY_SIDE_JA if J else WHY_SIDE_EN
+    b, seen = [], []
+    for c in hidden:                                         # 同じ段が2つ以上の商品に付く時は、商品の名前をまとめて1回だけ出す
+        nd = dig(_wx(W, c, a) or {}, "story", "day")
+        nd = [n for n in nd if isinstance(n, dict) and isinstance(n.get(lang), str) and n[lang].strip()] if isinstance(nd, list) else []
+        if not nd:
+            continue
+        h = "".join('<p class="fl-cws"><span class="h">%s</span>%s</p>' % (esc(sh.get(_wside(n), "")), esc(n[lang].strip())) for n in nd)
+        k = next((i for i, x in enumerate(seen) if x[1] == h), None)
+        if k is None:
+            seen.append([[c], h])
+        else:
+            seen[k][0].append(c)
+    for cs, h in seen:
+        b.append('<p class="fl-sub"><b>%s</b></p><div class="fl-cw">%s</div>' % (esc(("・" if J else ", ").join(PROD_JA.get(c, c) if J else PROD_EN.get(c, c) for c in cs)), h))
+    if not b:
+        return ""
+    ld = dig(d, "eprx", "latest_day")
+    t = ("%sの、見通しを出していない待機の種類の「値段の理由」（%sの受渡ぶん）" % (a, md_ja(ld))) if J else "Why prices moved: types without an outlook in %s (delivery on %s)" % (AREA_EN[a], md_en(ld))
+    return '<details class="fl-wu fl-hw"><summary><b>%s</b></summary><div class="b">%s</div></details>' % (esc(t), "".join(b))
 
 
 def past_label(d, lang, a):
