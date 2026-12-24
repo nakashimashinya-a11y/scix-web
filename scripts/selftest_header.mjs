@@ -8,6 +8,7 @@
 //      マウス＝合わせると開く・下ろす途中で閉じない・押すと頁へ（preventDefault されない）・離れると閉じる（押して固定されない）・別の札に合わせると前の札は閉じる・外を押すと閉じる
 //      指（hover なし）と畳んだメニュー＝1回目の押下で開き（頁は移らない）・2回目で頁へ
 //      キーボード＝Enter は頁へ・↓ で開いて最初のリンクへ・Esc で閉じて札へ戻る・aria-expanded が開閉に合う
+//  ・読み物の頁の、幅 1000px 未満の帯の入口「売り案件」（2b・2026-12-24）: 出す頁と出さない頁・320〜999px で ロゴ → 国旗 → 入口 → 三本線 が重ならず1行・1000px から出ない・帯の高さは同じ・行き先と印（headerlink・site-headerlink）
 //  ・話題の帯の頁の対応（7i の TOPIC_COL）: 税の連載 COLUMN 57 の全部の頁・前からの2つの話題・渡さない頁
 import http from 'node:http';
 import fs from 'node:fs';
@@ -182,6 +183,60 @@ for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
       await tapLink(p, r); dp = await p.eval('window.__dp'); ok(at + `${g} 2回目の押下で頁へ`, dp.length === 1 && dp[0].dp === false, JSON.stringify(dp));
       await p.go(BASE + url); await watch(p); await openMenu(p);
     }
+    await p.close();
+  }
+}
+
+// ---- 2b. 読み物の頁の、幅 1000px 未満の帯の入口「売り案件」（.scix-hl・2026-12-24） ----
+{
+  const HL = `(() => {
+    const h = document.querySelector('header.scix-header'), e = h.querySelector('.scix-hl'), o = { dom: !!e, on: h.classList.contains('has-hl'), H: Math.round(h.getBoundingClientRect().height), sw: document.documentElement.scrollWidth, W: innerWidth, shown: false };
+    const r = (x) => { const b = x.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom }; };
+    if (!e || !e.getClientRects().length) return o;
+    const g = document.createRange(); g.selectNodeContents(e);
+    const logo = r(h.querySelector('.scix-header-logo img')), lang = r(h.querySelector('.scix-lang')), hl = r(e), bg = r(h.querySelector('.scix-header-burger'));
+    return Object.assign(o, { shown: true, text: e.textContent, href: e.getAttribute('href'), label: e.getAttribute('aria-label'), place: e.getAttribute('data-placement'), gaps: [lang.l - logo.r, hl.l - lang.r, bg.l - hl.r, innerWidth - bg.r].map(Math.round),
+      lines: new Set([...g.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top / 4))).size, inBar: hl.t >= 0 && hl.b <= o.H, flags: [...h.querySelectorAll('.scix-lang a')].every((a) => a.getBoundingClientRect().width >= 24), next: e.nextElementSibling.id });
+  })()`;
+  const WORD = { ja: ['売り案件', 'https://dealroom.scix.co.jp/', 'site-headerlink'], en: ['For sale', 'https://dealroom.scix.co.jp/en', 'site-headerlink-en'], zh: ['出售项目', 'https://dealroom.scix.co.jp/en', 'site-headerlink-zh'] };
+  const seen = (s, lg) => s.shown && s.text === WORD[lg][0] && s.href === WORD[lg][1] && s.label.indexOf(s.text) === 0 && s.place === 'headerlink' && s.lines === 1 && s.inBar && s.H === 52 && s.sw <= s.W && s.flags && s.next === 'scix-header-burger' && Math.min(...s.gaps.slice(0, 3)) >= 4 && s.gaps[3] >= 8;
+  for (const [lg, url] of [['ja', '/column-jcstar'], ['en', '/en/column-jcstar'], ['zh', '/zh-column-jcstar']]) {
+    for (const w of [320, 344, 359, 360, 374, 375, 389, 390, 430, 479, 480, 768, 999]) {   // 段の境目（359/360・374/375・389/390・479/480）の両側も見る
+      const p = await page({ w, h: 700, mobile: w < 500 }); await p.go(BASE + url); const s = await p.eval(HL);
+      ok(`[入口 ${lg} ${w}px] ロゴ → 国旗 → 入口 → 三本線 が重ならず1行・帯の高さ 52px・横に広がらない・行き先は公開の一覧`, seen(s, lg), JSON.stringify(s));
+      await p.eval(`(() => { const c = document.createElement('style'); c.textContent = '.scix-header,.scix-header *{font-family:"Hiragino Sans",Arial,sans-serif!important}'; document.head.appendChild(c); })()`); await sleep(120);
+      const f = await p.eval(HL); ok(`[入口 ${lg} ${w}px] 字の読み込みが遅れて、代わりの字で出ている間も同じ`, seen(f, lg), JSON.stringify(f));
+      await p.close();
+    }
+    for (const w of [1000, 1100, 1101, 1440]) {
+      const p = await page({ w, h: 700 }); await p.go(BASE + url); const s = await p.eval(HL);
+      ok(`[入口 ${lg} ${w}px] 1000px から上は出ない`, s.dom && !s.shown && s.sw <= s.W, JSON.stringify(s));
+      await p.close();
+    }
+  }
+  const guide = fs.readdirSync(ROOT).filter((f) => /^guide-[a-z0-9-]+\.html$/.test(f)).sort()[0].slice(0, -5), issue = fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).sort().slice(-1)[0];
+  for (const [lg, url] of [['ja', '/knowledge'], ['ja', '/' + guide], ['ja', '/glossary'], ['ja', '/qa'], ['ja', '/faq'], ['ja', '/research'], ['ja', '/research/' + issue], ['ja', '/research/flash'], ['ja', '/research/data'], ['ja', '/research/survey'], ['ja', '/column-bess-earnings'], ['en', '/en/knowledge'], ['en', '/en/research/flash'], ['zh', '/zh-knowledge'], ['zh', '/zh-qa']]) {
+    const p = await page({ w: 390, h: 700, mobile: true }); await p.go(BASE + url); const s = await p.eval(HL);
+    ok(`[入口 ${url} 390px] 読み物の頁には出る`, seen(s, lg), JSON.stringify(s));
+    await p.close();
+  }
+  for (const url of ['/', '/en', '/zh', '/contact', '/en/contact', '/zh-contact', '/sell-form', '/company', '/transfer', '/sourcing', '/investors', '/market-data', '/newsroom', '/lp/buy', '/lp/sell']) {
+    if (![url, url + '.html', url + '/index.html'].some((f) => { try { return fs.statSync(path.join(ROOT, f)).isFile(); } catch { return false; } }) && url !== '/') continue;   // 倉に無い頁は見ない
+    const p = await page({ w: 390, h: 700, mobile: true });
+    await p.S('Page.navigate', { url: BASE + url }); for (let i = 0; i < 40; i++) { await sleep(250); try { if (await p.eval(`document.readyState === 'complete'`)) break; } catch { /* まだ */ } } await sleep(400);
+    ok(`[入口 ${url}] 読み物でない頁には出さない（HTML にも書かない）`, await p.eval(`!document.querySelector('.scix-hl, .has-hl, [data-placement="headerlink"]')`));
+    await p.close();
+  }
+  for (const [lg, url] of [['ja', '/column-jcstar'], ['en', '/en/column-jcstar'], ['zh', '/zh-column-jcstar']]) {
+    const p = await page({ w: 390, h: 780, mobile: true, touch: true }); await p.go(BASE + url);
+    const clean = await p.eval(`document.querySelector('.scix-hl').getAttribute('href')`);
+    const r = await p.eval(`(() => { const ev = []; window.gtag = function (a, b, c) { if (a === 'event') ev.push([b, c.placement || c.nav_group || '', c.src_mark || '', c.from_path || '', c.link_path || '']); };
+      const a = document.querySelector('.scix-hl'); document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.scix-hl')) e.preventDefault(); });
+      a.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); return { ev, href: a.getAttribute('href') }; })()`);
+    ok(`[入口 ${lg}] 押すと market_click が1回（placement=headerlink・src=${WORD[lg][2]}・どの頁から押したか）・リンクの印は押す直前に付く`,
+      clean === WORD[lg][1] && r.href === WORD[lg][1] + '?src=' + WORD[lg][2] && JSON.stringify(r.ev) === JSON.stringify([['market_click', 'headerlink', WORD[lg][2], url, lg === 'ja' ? '/' : '/en']]), JSON.stringify([clean, r]));
+    await openMenu(p); await sleep(500);
+    ok(`[入口 ${lg}] メニューを開くと、入口はメニューの下に隠れる（三本線は押せる）`, await p.eval(`(() => { const c = (e) => { const b = e.getBoundingClientRect(); return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); }; const a = document.querySelector('.scix-hl'), g = document.getElementById('scix-header-burger'); return !a.contains(c(a)) && g.contains(c(g)); })()`));
     await p.close();
   }
 }
