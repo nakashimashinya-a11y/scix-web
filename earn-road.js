@@ -14,6 +14,8 @@
    出す頁（header.js の 7i だけが決め、当たる頁でだけ load の後にこの部品を読む）:
      ・COLUMN 56 の8頁（/column-bess-earnings と /column-bess-earnings-<名>・英語 /en/…・中国語 /zh-…）… 本文の箱（.article-body）が全部終わった後ろ。
        そこにある終わりの案内の箱（「いま売りに出ている…」・HTML に焼いてある）は、帯を差せた時だけ隠す（同じ案内を2つ並べない。帯を差せない時は箱が残る）。
+     ・制度・税・工事のコラム10本（header.js の AREA_COL・2026-12-24）… COLUMN 56 と同じ帯・同じ置き場（本文の箱が全部終わった後ろ）。初めは全国、
+       この訪問で前に選んだ管区があればその管区。/column-tax だけは、もう動いている蓄電所をカードに出さない（即時償却の対象外）。
      ・毎朝の頁 /research/flash（日・英。中国語の毎朝の頁は無い）… 「くわしく見る」（details#more）の後ろ＝頁の中身の終わり。
        そこにある文字の案内（.fl-mk・HTML に焼いてある）は、帯を差せた時だけ隠す。この頁には /market-strip.js の帯を出さない（同じ案件の帯が2つ並ぶため）。
      ・話題の帯（page=topic・2026-12-17）… よく読まれているのにマーケットへ進む人がほとんどいないコラム。置き場は COLUMN 56 と同じ（本文の箱の後ろ）。
@@ -61,6 +63,7 @@
   var PAGE = CFG.page === 'flash' ? 'flash' : CFG.page === 'topic' ? 'topic' : 'col';
   var TOPIC = PAGE === 'topic' ? (CFG.topic === 'balancing' || CFG.topic === 'tax' ? CFG.topic : 'jcstar') : '';   // 話題の帯（読んだ話に合う段の売り案件だけ・頭の説明）
   var SHOW = 3, TIMEOUT_MS = 5000;
+  var AHEAD = PAGE === 'col' && CFG.ahead === true;   // もう動いている蓄電所をカードに出さない頁（/column-tax・header.js の AREA_COL）
   var WHERE = PAGE === 'topic' ? 'topic-band' : 'earn-area';
 
   // 管区の決まった順（北海道→九州・値段や件数で並べ替えない＝2026-11-30 中島）。値は口の area（日本語の短い名前）
@@ -302,6 +305,7 @@
       if (c.ready !== 1 || c.locked || !c.name) continue;
       if (UI === 'en' && JA_RX.test(String(c.name))) continue;   // 英語の名前が返らない物は、英語の帯に使わない
       if (UI === 'zh' && KANA_RX.test(String(c.name))) continue;  // 中国語の帯は英語の答えの名前を使う。仮名の残る名前（英語の名前が返らない物）は使わない
+      if (AHEAD && isRun(c)) continue;   // 件数（一覧に並ぶ全部の数）には入れたまま
       var row = { c: c, i: i };
       all.push(row);
       if (ai >= 0) byArea[ai].list.push(row);
@@ -420,11 +424,12 @@
     var art = box && box.closest('.article-body');
     if (!box) return null;
     if (!art) art = box;   // 本文の箱の無い頁（中国語の1本）は、監修の欄のすぐ後ろ
-    // 本文の箱のすぐ後ろの、終わりの案内の箱（HTML の目印 scix-column-cta の付いた物だけ。「この話題に近い入口」の箱は隠さない）
+    // 本文の箱のすぐ後ろの、終わりの案内の箱（HTML の目印 scix-column-cta の付いた物だけ。「この話題に近い入口」の箱は隠さない）。
+    // 隠すのは帯と同じ行き先（マーケットの一覧）の箱だけ＝お問い合わせだけの箱と、民家までの距離で絞る箱（?land=・/column-noise）は、帯に無い中身なので残す（2026-12-24）
     var cta = null, mark = false;
     for (var n = art.nextSibling; n; n = n.nextSibling) {
       if (n.nodeType === 8 && /scix-column-cta/.test(n.nodeValue)) mark = true;
-      if (n.nodeType === 1) { if (mark && n.tagName === 'DIV' && n.querySelector('a[href^="' + MARKET + '"]')) cta = n; break; }
+      if (n.nodeType === 1) { if (mark && n.tagName === 'DIV' && n.querySelector('a[href^="' + MARKET + '"]:not([href*="land="])')) cta = n; break; }
     }
     return { parent: art.parentNode, before: art.nextSibling, hide: cta };
   }

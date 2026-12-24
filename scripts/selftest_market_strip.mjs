@@ -383,7 +383,7 @@ for (const url of ['/research', '/knowledge', '/company', '/market-data', '/en/m
   const DEST = new Map(tsv.map(([c, d]) => [c.slice('/column-'.length), d]));
   const SITE_MARK_RX = /^(top|top-card|knowledge|report(-\d{4}-\d{2}|-flash)?|(col|site)-[a-z0-9][a-z0-9-]{0,40})(-en|-zh)?$/;   // dealroom の functions/_lib/open_visits.ts と同じ
   const pick = (d) => [...DEST].find(([slug, x]) => x === d && !LAND.has(slug))?.[0];
-  const slugs = [...new Set([pick('/catalog/type/completed'), pick('/catalog/type/rights'), pick('/'), pick('/needs'), pick('/catalog/area/kyushu'), 'study-reply', wasOn[0], wasOff[0]].filter(Boolean))];
+  const slugs = [...new Set([pick('/catalog/type/completed'), pick('/catalog/type/rights'), pick('/catalog/stage/market'), pick('/catalog/cod/by-2028-03'), pick('/catalog/cod/ehv-by-2030-03'), pick('/'), pick('/needs'), pick('/catalog/area/kyushu'), 'study-reply', wasOn[0], wasOff[0]].filter(Boolean))];
   const cases = [];
   for (const slug of slugs) {
     cases.push(['/column-' + slug, 'ja', slug]);
