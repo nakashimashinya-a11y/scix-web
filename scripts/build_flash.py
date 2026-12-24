@@ -5177,12 +5177,202 @@ def c56day_lead(row, lang, yest):
     i_hi, i_lo = AREAS[1:].index(tops[0]), AREAS[1:].index(bots[0])
     amt = row["_amt"]
     if row["d"] == yest:
-        lab = ("昨日（%s）" % row["_label"].replace("（", "・").replace("）", "")) if J else ("Yesterday (%s)" % row["_label"])
+        lab = "昨日" if J else ("Yesterday (%s)" % row["_label"])
     else:
         lab = row["_label"]
     if J:
         return "%sは、いちばん多いのが%s（%s）、いちばん少ないのが%s（%s）でした。" % (lab, "と".join(tops), amt[i_hi], "と".join(bots), amt[i_lo])
     return "%s: highest %s (%s), lowest %s (%s)." % (lab, " and ".join(AREA_EN[a] for a in tops), amt[i_hi], " and ".join(AREA_EN[a] for a in bots), amt[i_lo])
+
+
+# ---- 売上の頁への入口（2026-12-25 中島「目立たなくておせない」「過去の売上や計算の式、30分ごとの結果とか全部公開している。もっとみせて」） ----
+# 帯＝その日・その管区の30分ごとの動きと稼ぎの実物。絵の寸法・色・棒の目盛りは /column-bess-earnings-day の帯（bandSvg・mscale）と同じにする。
+# 昨日の分は頁に焼き（元は state/market_day/earn＝06:20 にできる。/research/bess-day は 06:52 なので焼きに間に合わない）、ほかの日は画面が /research/bess-day/<月>.json を読む。
+BAND_KEYS = ["hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu"]
+BAND_PC = {"1": "#257de0", "2": "#f47230", "3": "#6a4ce2", "4": "#f2a600", "5": "#00b894"}
+BAND_C, BAND_D, BAND_I, BAND_G = "#9AA0AE", "#4a4a4a", "#E9EDF3", "#7D8694"
+
+
+def band_col(c):
+    if c in BAND_PC:
+        return BAND_PC[c]
+    if c in "abcde":
+        return BAND_PC["12345"["abcde".index(c)]]
+    return {"C": BAND_C, "D": BAND_D}.get(c, BAND_I)
+
+
+def band_fx(v):
+    n = int(math.floor(v * 10 + 0.5))
+    return "%d%s" % (n // 10, (".%d" % (n % 10)) if n % 10 else "")
+
+
+def band_scale(mp, mn):
+    s = 46.0 / mp
+    return min(s, 18.0 / mn) if mn > 0 else s
+
+
+def band_svg(codes, earn, sc):
+    """1日の頁の bandSvg と同じ線（幅576・高さ96・上が48の色・下が48の稼ぎの棒）。"""
+    cell = "h8v19h-8z"
+    path = lambda ks: "M%s 3.5%s" % (band_fx(ks[0] * 12 + 2), cell) + "".join("m%s 0%s" % (band_fx((b - a) * 12), cell) for a, b in zip(ks, ks[1:]))
+    o = ['<path class="g" d="%s"/>' % "".join("M%d 0v96" % (h * 24) for h in range(0, 25, 6))]
+    seg, pat = {}, []
+    for k, c in enumerate(codes):
+        seg.setdefault(band_col(c), []).append(k)
+        if c in "abcde":
+            pat.append(k)
+    o += ['<path class="c" color="%s" d="%s"/>' % (col, path(ks)) for col, ks in seg.items()]
+    if pat:
+        o.append('<path class="c p" d="%s"/>' % path(pat))
+    o.append('<path class="z0" d="M0 76h576"/>')
+    bars = {}
+    for k, e in enumerate(earn):
+        if e:
+            hh = max(abs(e) * sc, 0.8)
+            bars.setdefault(BAND_G if codes[k] == "-" else band_col(codes[k]), []).append("M%s 76V%s" % (band_fx(k * 12 + 6), band_fx(76 - hh if e > 0 else 76 + hh)))
+    o += ['<path class="b" color="%s" d="%s"/>' % (col, "".join(ps)) for col, ps in bars.items()]
+    return "".join(o)
+
+
+def band_money(yen, lang):
+    """日の額の字（地図の額＝make_map_part.py の day_money と同じ書き方）。"""
+    v, neg = abs(yen), "−" if yen < 0 else ""
+    return neg + ("¥{:,}k".format(int(math.floor(v / 1000.0 + 0.5))) if lang == "en" else "%.1f万円" % (int(math.floor(v / 1000.0 + 0.5)) / 10.0))
+
+
+def band_data(day, amt, lang):
+    """day（YYYY-MM-DD）の9管区の動きと稼ぎ。元が読めない・48個でない・地図の額と合わない時は None（帯を出さず、入口だけ残す）。"""
+    try:
+        src = json.load(open(os.path.join(C56_DAY_EARN, day[:7] + ".json"), encoding="utf-8"))["areas"]
+        out = {"d": day, "c": [], "y": [], "m": [], "s": []}
+        for i, a in enumerate(AREAS[1:]):
+            r = src[a][day]
+            if len(r["c"]) != 48 or len(r["y"]) != 48 or band_money(r["sales"], lang) != amt[i]:
+                print("注: 30分ごとの帯の元が地図の額と合わない（%s %s）＝帯を出さない" % (day, a))
+                return None
+            ys = [y for q in src[a].values() for y in q["y"]]
+            out["c"].append(r["c"])
+            out["y"].append(r["y"])
+            out["s"].append(r["sales"])
+            out["m"].append([max(1, max(ys)), max(0, -min(ys))])       # 棒の目盛り＝その管区のその月の毎日で同じ（1日の頁と同じ）
+        return out
+    except (OSError, ValueError, KeyError, TypeError) as ex:
+        print("注: 30分ごとの帯の元が読めない（%s）＝帯を出さない" % str(ex)[:120])
+        return None
+
+
+def c56_counts():
+    """札に書く数を、出している物から数える（字で焼かない）。読めない数は 0＝札にその数を書かない。"""
+    n = {"days": 0, "first": "", "eq": 0, "mk": 0}
+    try:
+        for f in sorted(os.listdir(C56_DAY_EARN)):
+            if re.fullmatch(r"\d{4}-\d{2}\.json", f):
+                ds = sorted(json.load(open(os.path.join(C56_DAY_EARN, f), encoding="utf-8"))["areas"][AREAS[1]])
+                n["days"] += len(ds)
+                n["first"] = n["first"] or (ds[0] if ds else "")
+    except (OSError, ValueError, KeyError, TypeError):
+        n["days"], n["first"] = 0, ""
+    try:
+        q = {int(x) for x in re.findall(r">\s*\((\d{1,2})\)\s*<", open(os.path.join(ROOT, "column-bess-earnings-skill.html"), encoding="utf-8").read())}
+        n["eq"] = len(q) if q and q == set(range(1, len(q) + 1)) else 0
+        m = re.search(r"<h1[^>]*>[^<]*?(\d+)つの市場", open(os.path.join(ROOT, "column-bess-earnings-markets.html"), encoding="utf-8").read())
+        n["mk"] = int(m.group(1)) if m else 0
+    except OSError:
+        pass
+    return n
+
+
+def band_title(iso, area, top, lang, yest):
+    y, mo, dd = int(iso[:4]), int(iso[5:7]), int(iso[8:])
+    if lang == "ja":
+        return "%s、%s%sの蓄電所は、30分ごとに何をして、いくら稼いだか" % (("昨日（%d月%d日）" if yest else "%d月%d日") % (mo, dd), "いちばん多かった" if top else "", area)
+    return "%s: what a battery in %s%s did every 30 minutes, and what it earned" % (("Yesterday (%d %s)" if yest else "%d %s") % (dd, MON_EN3[mo - 1]), area, " (the top area)" if top else "")
+
+
+MON_EN3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+BAND_T = {
+    "ja": {"sum": "30分ごとの稼ぎを足すと{y}です。これに、容量市場（4年先の電気の供給力を買う市場）の1日ぶんを足し、動かすための電気代を引いた{s}が、上の地図の額です。", "calc": "公表データからの当社の計算で、実際の運用の記録ではありません。",
+           "see": "この日をくわしく見る", "go": "{a}のこの日の、30分ごとの動きと稼ぎを見る", "hint": "上の管区の名前を押すと、その管区の1日に替わります",
+           "lg": ("頼まれるのを待つ＝待機（待つだけでお金を受け取れます。色は待機の種類）", "電気を買ってためる", "ためた電気を売る", "電気をためながら、待機もする", "何もしない"),
+           "bar": "色の下の棒＝その30分の稼ぎ（下向きは、電気を買うのに払ったお金）", "hr": "{h}時"},
+    "en": {"sum": "The 30-minute earnings add up to {y}. Adding one day of the capacity market (which buys supply four years ahead) and subtracting the cost of power to run gives {s}, the amount on the map.", "calc": "Our calculation from published data, not a record of an actual plant.",
+           "see": "See this day in full", "go": "See every 30 minutes of this day in {a}", "hint": "Choose an area above to change this strip",
+           "lg": ("On standby (paid just to wait; colour = type of standby)", "Buying power to charge", "Selling stored power", "Charging while on standby", "Idle"),
+           "bar": "Bars below = earnings in that half hour (downward = paid to buy power)", "hr": "{h}:00"}}
+
+
+def band_html(b, i, top, lang, yest):
+    """帯の箱。b＝band_data（None なら絵なしの入口だけ・画面の台本が読めた日だけ絵を足す）。"""
+    T, J = BAND_T[lang], lang == "ja"
+    nm = AREAS[1:][i] if J else AREA_EN[AREAS[1:][i]]
+    sw = lambda st: '<i style="%s"></i>' % st
+    lg = [sw("background:" + c) for c in BAND_PC.values()]
+    items = ["".join(lg) + esc(T["lg"][0]), sw("background:" + BAND_C) + esc(T["lg"][1]), sw("background:" + BAND_D) + esc(T["lg"][2]),
+             sw("background:repeating-linear-gradient(45deg,#257de0 0 3.6px,rgba(255,255,255,.85) 3.6px 6px)") + esc(T["lg"][3]), sw("background:%s;border:1px solid #C5CCD8" % BAND_I) + esc(T["lg"][4])]
+    return "".join([
+        '<div class="bd" id="fl-band"><p class="bh">%s</p>' % esc(band_title(b["d"], nm, top, lang, yest)),
+        '<a class="bl" data-cta="flash-earn-band" data-cta-target="earn-day" href="%s-day?d=%s&amp;a=%s" aria-label="%s">' % (C56_PATH[lang], b["d"], BAND_KEYS[i], esc(T["go"].replace("{a}", nm))),
+        '<span class="bp"><svg class="bs" viewBox="0 0 576 96" aria-hidden="true" focusable="false"><defs><pattern id="flb-st" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="#FFFFFF" fill-opacity=".85"/></pattern></defs><g class="bg">%s</g></svg>' % band_svg(b["c"][i], b["y"][i], band_scale(*b["m"][i])),
+        '<span class="bx" aria-hidden="true">%s</span></span>' % "".join("<i>%s</i>" % T["hr"].replace("{h}", str(h)) for h in range(0, 25, 6)),
+        '<span class="br"><span class="ba">%s</span><b class="bv">%s</b><span class="bb">%s →</span></span></a>' % (esc(nm), esc(band_money(b["s"][i], lang)), esc(T["see"])),
+        '<p class="bk">%s</p>' % "".join("<span>%s</span>" % x for x in items),
+        '<p class="bn"><span>%s</span> <span class="bt">%s</span> <span>%s</span><span class="bi"> %s</span></p></div>' % (
+            esc(T["bar"] + ("。" if J else ".")), esc(T["sum"].replace("{y}", band_money(sum(b["y"][i]), lang)).replace("{s}", band_money(b["s"][i], lang))), esc(T["calc"]), esc(T["hint"] + ("。" if J else ".")))])
+
+
+def earn_cards(lang, n_months, day_q, last_yest, last):
+    """行き先4つの札（4つ目は 2026-12-25 中島「実際の蓄電所との比べより、仕組みのほうがいい」で -markets）。数は c56_counts と地図の月の数（字で焼かない）。"""
+    J, n, base = lang == "ja", c56_counts(), C56_PATH[lang]
+    y0, m0 = (int(n["first"][:4]), int(n["first"][5:7])) if n["first"] else (0, 0)
+    if J:
+        span = ("%d年%d月から%sまで毎日・9つの管区ぜんぶ" % (y0, m0, "昨日" if last_yest else "%d月%d日" % (int(last[5:7]), int(last[8:])))) if y0 and last else "毎日・9つの管区ぜんぶ"
+        cs = [("day", day_q, "30分ごとの動きと稼ぎ", "%d日ぶん" % n["days"] if n["days"] else "毎日ぶん", span),
+              ("month", "", "月ごとの売上と、手元に残る額", "%dか月ぶん" % n_months, "9つの管区の地図・送電の料金などを引いた後の額も"),
+              ("skill", "", "売上を出した計算の式", "%dの式を全部" % n["eq"] if n["eq"] else "式を全部", "市場で売る値段の決め方から、元が取れる年数まで"),
+              ("markets", "", "蓄電池が稼ぐ仕組み", "%dつの市場" % n["mk"] if n["mk"] else "図で説明", "どの市場で、何を売って、お金を受け取るか")]
+        head, see = "全部、無料・登録なしで見られます", "見る →"
+    else:
+        span = ("Every day from %s %d to %s, all 9 areas" % (MON_EN3[m0 - 1], y0, "yesterday" if last_yest else "%d %s" % (int(last[8:]), MON_EN3[int(last[5:7]) - 1]))) if y0 and last else "Every day, all 9 areas"
+        cs = [("day", day_q, "What it did and earned every 30 minutes", "%d days" % n["days"] if n["days"] else "Every day", span),
+              ("month", "", "Monthly revenue, and what is left in hand", "%d months" % n_months, "A map of all 9 areas, before and after charges"),
+              ("skill", "", "The formulas behind the revenue", "All %d formulas" % n["eq"] if n["eq"] else "Every formula", "From how bids are priced to years to pay back"),
+              ("markets", "", "How a battery earns money", "%d markets" % n["mk"] if n["mk"] else "In pictures", "What it sells in each market, and how it is paid")]
+        head, see = "All of it is free to view, with no sign-up", "View →"
+    return '<div class="go"><p class="gh">%s</p><div class="gs">%s</div></div>' % (esc(head), "".join(
+        '<a data-cta="flash-earn-%s" data-cta-target="earn-%s" href="%s%s%s"><b>%s</b><strong>%s</strong><span>%s</span><em>%s</em></a>' % (
+            k, k, base, "" if k == "month" else "-" + k, esc(q), esc(t_), esc(num), esc(s), esc(see)) for k, q, t_, num, s in cs))
+
+
+# 画面の台本（地図の台本の中に入る。D・R・id・G は外の物）: 管区を選ぶ（一覧と地図）・日か管区が替われば帯と入口を替える。読めない日は絵を消して入口だけ残す
+BAND_JS = r"""
+var B=D.b,X=document.getElementById('fl-band'),ar=B?B.i:0,mc={},tk=0,LS=R.querySelectorAll('li[data-i]'),PG=R.querySelectorAll('svg .pg');
+function pickA(k){if(k===ar)return;ar=k;bd();}
+function bfx(v){var n=Math.floor(v*10+0.5);return Math.floor(n/10)+(n%10?'.'+(n%10):'');}
+function bcol(c){var j='abcde'.indexOf(c);if(j>=0)c=String(j+1);return B.p[c]||B.p['-'];}
+function bamt(y){var v=Math.floor(Math.abs(y)/1000+0.5),s=y<0?'−':'';return B.en?s+'¥'+String(v).replace(/\B(?=(\d{3})+$)/g,',')+'k':s+Math.floor(v/10)+'.'+(v%10)+'万円';}
+function bsvg(c,y,m){var o='<path class="g" d="M0 0v96M144 0v96M288 0v96M432 0v96M576 0v96"/>',S={},Q=[],W=[],k,e,h,col,q=m[1]>0?Math.min(46/m[0],18/m[1]):46/m[0];
+function pa(a){var s='M'+bfx(a[0]*12+2)+' 3.5h8v19h-8z',n;for(n=1;n!==a.length;n++)s+='m'+bfx((a[n]-a[n-1])*12)+' 0h8v19h-8z';return s;}
+for(k=0;k!==48;k++){col=bcol(c.charAt(k));if(!S[col]){S[col]=[];Q.push(col);}S[col].push(k);if('abcde'.indexOf(c.charAt(k))>=0)W.push(k);}
+for(k=0;k!==Q.length;k++)o+='<path class="c" color="'+Q[k]+'" d="'+pa(S[Q[k]])+'"/>';if(W.length)o+='<path class="c p" d="'+pa(W)+'"/>';o+='<path class="z0" d="M0 76h576"/>';S={};Q=[];
+for(k=0;k!==48;k++){e=y[k];if(!e)continue;h=Math.max(Math.abs(e)*q,0.8);col=c.charAt(k)==='-'?B.g:bcol(c.charAt(k));if(!S[col]){S[col]='';Q.push(col);}S[col]+='M'+bfx(k*12+6)+' 76V'+bfx(e>0?76-h:76+h);}
+for(k=0;k!==Q.length;k++)o+='<path class="b" color="'+Q[k]+'" d="'+S[Q[k]]+'"/>';return o;}
+function bput(c,y,m,s){var t=0,k;if(!c||c.length!==48||!y||y.length!==48||bamt(s)!==D.d[id].a[ar])return bno();for(k=0;k!==48;k++)t+=y[k];
+X.querySelector('.bg').innerHTML=bsvg(c,y,m);X.querySelector('.bt').textContent=B.t.sum.replace('{y}',bamt(t)).replace('{s}',bamt(s));X.className='bd';}
+function bno(){X.className='bd no';}
+function bmon(ym){if(!mc[ym])mc[ym]=fetch('/research/bess-day/'+ym+'.json').then(function(r){if(!r.ok)throw 0;return r.json();});mc[ym].catch(function(){delete mc[ym];});return mc[ym];}
+function bd(){var k,x=D.d[id],q,n,my=++tk,a,g;if(!B||!X)return;
+for(k=0;k!==LS.length;k++)LS[k].setAttribute('aria-pressed',k===ar?'true':'false');
+a='-day?d='+x.d+'&a='+B.k[ar];q=X.querySelector('.bl');q.setAttribute('href',B.u+a);q.setAttribute('aria-label',B.t.go.replace('{a}',B.n[ar]));g=R.querySelector('.gs a');if(g)g.setAttribute('href',B.u+a);
+X.querySelector('.bh').textContent=x.b[x.t.indexOf(ar)>=0?0:1].replace('{a}',B.n[ar]);X.querySelector('.ba').textContent=B.n[ar];X.querySelector('.bv').textContent=x.a[ar];
+if(x.d===B.d)return bput(B.c[ar],B.y[ar],B.m[ar],B.s[ar]);
+X.className='bd wt';if(!window.fetch||!window.Promise)return bno();
+n=ar;bmon(x.d.slice(0,7)).then(function(M){var mp=1,mn=0,r=null,j,i,e;if(my!==tk)return;
+for(j=0;j!==M.days.length;j++){if(M.days[j].d===x.d)r=M.days[j].a[n];if(M.days[j].a[n])for(i=0;i!==48;i++){e=M.days[j].a[n][1][i];if(e>mp)mp=e;if(-e>mn)mn=-e;}}
+if(r)bput(r[0],r[1],[mp,mn],r[2]);else bno();}).catch(function(){if(my===tk)bno();});}
+if(B){[].forEach.call(LS,function(l){var k=+l.getAttribute('data-i');l.setAttribute('role','button');l.setAttribute('tabindex','0');l.addEventListener('click',function(){pickA(k);});
+l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pickA(k);}});});
+[].forEach.call(PG,function(l){l.addEventListener('click',function(){pickA(+l.getAttribute('data-i'));});});R.className+=' ap';}
+"""
 
 
 def c56mini_html(m, lang, prev, foot):
@@ -5204,7 +5394,8 @@ def c56mini_html(m, lang, prev, foot):
         for row, tt in zip(m["days"], m["days_text"][lang]):
             r2 = dict(row, _amt=tt["amt"], _label=tt["label"])
             drows.append({"d": row["d"], "l": tt["label"] + ((("・昨日" if J else " · yesterday")) if row["d"] == yest else ""),
-                          "a": tt["amt"], "f": [row["fill"][a] for a in AREAS[1:]], "lo": tt["lo"], "hi": tt["hi"], "h": c56day_lead(r2, lang, yest)})
+                          "a": tt["amt"], "f": [row["fill"][a] for a in AREAS[1:]], "lo": tt["lo"], "hi": tt["hi"], "h": c56day_lead(r2, lang, yest),
+                          "t": [i for i, a in enumerate(AREAS[1:]) if row["rev"][a] == max(row["rev"].values())], "b": [band_title(row["d"], "{a}", top, lang, row["d"] == yest) for top in (True, False)]})
     mode = "d" if drows else "m"
     cur = drows[-1] if drows else rows[last]
     svg = m["mini"][lang]
@@ -5218,14 +5409,19 @@ def c56mini_html(m, lang, prev, foot):
         h = "2MW の蓄電所1基は、管区でいくら売り上げたか（1日・1か月）" if J else "How much one 2MW battery takes in, by area (per day and per month)"
     else:
         h = "2MW の蓄電所1基は、管区で1か月にいくら売り上げたか" if J else "How much one 2MW battery takes in per month, by area"
-    sub_m = ("需給調整市場・卸電力市場・容量市場の全部に出した場合の、2MW（家庭およそ600軒ぶん）・8MWh（ためられる電気の量）の蓄電所1基の売上・当社の計算・料金を引く前・税抜" if J else
-             "If it sells into every market (balancing, wholesale and capacity): one 2 MW (about 600 homes) / 8 MWh (stored energy) battery · our calculation · before charges, excl. tax")
-    sub_d = ("需給調整市場・卸電力市場・容量市場の全部に出した場合の、2MW（家庭およそ600軒ぶん）・8MWh（ためられる電気の量）の蓄電所1基の売上（容量市場は月の額を日割り）・当社の計算・料金を引く前・税抜・毎朝、前の日の分を足します" if J else
-             "If it sells into every market (balancing, wholesale and capacity): one 2 MW (about 600 homes) / 8 MWh (stored energy) battery (capacity market: the monthly amount split by day) · our calculation · before charges, excl. tax · the previous day is added every morning")
-    n_m = len(months)
-    more_m = (("どこで、いくら稼げるか、全部見る", "%dか月の売上と手元に残る額・9つの管区ぜんぶ｜無料・登録なし" % n_m) if J else
-              ("See where a battery earns most, and how much", "%d months of revenue and money left in hand, all 9 areas | free, no sign-up" % n_m))
-    data = json.dumps({"m": rows, "d": drows, "sm": sub_m, "sd": sub_d}, ensure_ascii=False, separators=(",", ":"))
+    # 頭の1行は短く（縦の狭い画面で、下の帯まで見えるように）。長い前提は「数の出し方と出典」へ
+    sub_m = sub_d = ("2MW・8MWh の蓄電所1基を、3つの市場の全部に出した場合・公表データからの当社の計算・料金を引く前・税抜" if J else
+                     "One 2 MW / 8 MWh battery selling into all three markets · our calculation from published data · before charges, excl. tax")
+    sub_long = ("2MW は家庭およそ600軒ぶんの電気の大きさ、8MWh はためられる電気の量です。3つの市場は、需給調整市場・卸電力市場・容量市場です。" if J else
+                "2 MW is about the power used by 600 homes; 8 MWh is the energy it can store. The three markets are balancing, wholesale and capacity.")
+    names = [(a if J else AREA_EN[a]) for a in AREAS[1:]]
+    band = band_data(drows[-1]["d"], drows[-1]["a"], lang) if drows else None
+    i0 = drows[-1]["t"][0] if drows else 0
+    pack = {"m": rows, "d": drows, "sm": sub_m, "sd": sub_d}
+    if band:
+        pack["b"] = dict(band, i=i0, k=BAND_KEYS, n=names, u=C56_PATH[lang], g=BAND_G, p=dict(BAND_PC, **{"C": BAND_C, "D": BAND_D, "-": BAND_I}),
+                         t={k: BAND_T[lang][k] for k in ("sum", "go")}, en=0 if J else 1)
+    data = json.dumps(pack, ensure_ascii=False, separators=(",", ":"))
     assert "</" not in data
     js = ("(function(){var R=document.getElementById('fl-c56m');if(!R||!R.querySelector)return;var D=%s,mo='%s',im=D.m.length-1,id=D.d.length-1,"
           "G={m:R.querySelector('.g[data-g=\"m\"]'),d:R.querySelector('.g[data-g=\"d\"]')},T=R.querySelectorAll('.tb button');"
@@ -5236,13 +5432,14 @@ def c56mini_html(m, lang, prev, foot):
           "R.querySelector('.ld').textContent=m.h;R.querySelector('.lo').textContent=m.lo;R.querySelector('.hi').textContent=m.hi;R.querySelector('.sb').textContent=mo==='d'?D.sd:D.sm;"
           "for(k=0;k!==T.length;k++){T[k].setAttribute('aria-selected',T[k].getAttribute('data-t')===mo?'true':'false');}"
           "G.m.hidden=mo!=='m';if(G.d)G.d.hidden=mo!=='d';"
-          "g.querySelector('select').value=String(i);g.querySelector('button[data-d=\"-1\"]').disabled=i===0;g.querySelector('button[data-d=\"1\"]').disabled=i===L.length-1;}"
+          "g.querySelector('select').value=String(i);g.querySelector('button[data-d=\"-1\"]').disabled=i===0;g.querySelector('button[data-d=\"1\"]').disabled=i===L.length-1;/*BAND1*/}"
           "function wire(k){var g=G[k];if(!g)return;var sel=g.querySelector('select');"
           "sel.addEventListener('change',function(){if(k==='d'){id=+sel.value;}else{im=+sel.value;}draw();});"
           "g.querySelector('button[data-d=\"-1\"]').addEventListener('click',function(){if(k==='d'){if(id>0)id--;}else{if(im>0)im--;}draw();});"
           "g.querySelector('button[data-d=\"1\"]').addEventListener('click',function(){var n=(k==='d'?D.d:D.m).length-1;if(k==='d'){if(id<n)id++;}else{if(im<n)im++;}draw();});}"
           "wire('m');wire('d');for(var t=0;t!==T.length;t++){T[t].addEventListener('click',function(){mo=this.getAttribute('data-t');draw();});}"
-          "R.className+=' on';draw();})();") % (data, mode)
+          "R.className+=' on';/*BAND2*/draw();})();") % (data, mode)
+    js = js.replace("/*BAND1*/", "bd();" if band else "").replace("/*BAND2*/", BAND_JS.strip() if band else "")
     nav = lambda key, opts, lab, pv, nx: ('<span class="g" data-g="%s"%s><button type="button" data-d="-1" aria-label="%s">◀</button><select aria-label="%s">%s</select>'
                                           '<button type="button" data-d="1" aria-label="%s">▶</button></span>') % (
         key, "" if key == mode else " hidden", esc(pv), esc(lab), opts, esc(nx))
@@ -5253,15 +5450,11 @@ def c56mini_html(m, lang, prev, foot):
             "true" if mode == "m" else "false", esc("1か月" if J else "Per month")))
         ctrl.append(nav("d", opts_d, "日" if J else "Day", "前の日" if J else "Previous day", "次の日" if J else "Next day"))
     ctrl.append(nav("m", opts_m, "月" if J else "Month", "前の月" if J else "Previous month", "次の月" if J else "Next month"))
+    ctrl.append('<span class="lg">%s <span class="bar" aria-hidden="true"></span> <span class="lo">%s</span>〜<span class="hi">%s</span></span>' % (
+        esc("色が濃いほど多い" if J else "Darker = more"), esc(cur["lo"]), esc(cur["hi"])))
     ctrl.append('<span class="sb">%s</span>' % esc(sub_d if mode == "d" else sub_m))
-    # 2026-12-25 中島「くわしくは・・・が目立たなくておせない」「過去の売上や計算の式、30分ごとの結果とか全部公開している。もっとみせて」: 細い文字の1行をやめ、大きなボタン1つと、中身が分かるボタン3つにする
-    base = C56_PATH[lang]
-    day_q = ("?d=%s" % drows[-1]["d"]) if drows else ""
-    go = '<a class="gm" href="%s"><b>%s</b><span>%s</span></a>' % (base, esc(more_m[0]), esc(more_m[1]))
-    go += '<span class="gs">%s</span>' % "".join('<a href="%s">%s</a>' % (esc(h_), esc(t_)) for h_, t_ in (
-        (base + "-day" + day_q, "30分ごとの動きと稼ぎ" if J else "What it did every 30 minutes, day by day"),
-        (base + "-skill", "計算の式を全部" if J else "Every formula we used"),
-        (base + "-actuals", "実際の蓄電所との比べ" if J else "Compared with batteries in operation")))
+    day_q = ("?d=%s&a=%s" % (drows[-1]["d"], BAND_KEYS[i0])) if drows else ""
+    go = earn_cards(lang, len(months), day_q, bool(drows) and drows[-1]["d"] == yest, drows[-1]["d"] if drows else "")
     day_note = ""
     if drows:
         day_note = (" 1日の売上＝その日の30分ごとの稼ぎの合計から、一次調整力で動かすための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。" if J else
@@ -5271,12 +5464,12 @@ def c56mini_html(m, lang, prev, foot):
         '<div class="fl-c56m" id="fl-c56m">',
         '<div class="mc" role="group" aria-label="%s">%s</div>' % (esc("選ぶ" if J else "Choose"), "".join(ctrl)),
         '<div class="mp">%s</div>' % svg,
-        '<div class="sd"><p class="ml">%s</p><ul>%s</ul><p class="lg">%s <span class="bar" aria-hidden="true"></span> <span class="lo">%s</span>〜<span class="hi">%s</span></p></div>' % (
-            esc(cur["l"]), lis, esc("色が濃いほど売上が多い" if J else "Darker = more revenue"), esc(cur["lo"]), esc(cur["hi"])),
+        '<div class="sd"><p class="ml">%s</p><ul>%s</ul></div>' % (esc(cur["l"]), lis),
         '<p class="ld">%s</p>' % esc(cur["h"]),
-        '<p class="go">%s</p>' % go,
+        band_html(band, i0, True, lang, drows[-1]["d"] == yest) if band else "",
+        go,
         '</div>',
-        '<details class="fl-c56d"><summary>%s</summary><p>%s</p></details>' % (esc("数の出し方と出典" if J else "How the numbers are made, and sources"), esc((foot + day_note).strip())),
+        '<details class="fl-c56d"><summary>%s</summary><p>%s</p></details>' % (esc("数の出し方と出典" if J else "How the numbers are made, and sources"), esc((sub_long + ("" if J else " ") + foot + day_note).strip())),
         '<script>//<![CDATA[\n%s\n//]]></script>' % js])
 
 
@@ -5335,7 +5528,7 @@ EZ_CSS = """
 .fl-c56 .n svg{max-width:400px;margin:0 auto}
 .fl-c56 figcaption{font-size:.78rem;color:var(--text-2);line-height:1.65;margin:8px 2px 0}
 @media (max-width:600px){.fl-c56 .w{display:none}.fl-c56 .n{display:block}.fl-c56{padding:6px}}
-.fl-c56m{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "mp ld" "go go";grid-template-rows:auto auto 1fr auto;gap:4px 18px;align-items:start;background:#F5F8FC;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:4px 0 4px}
+.fl-c56m{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "mp ld" "bd bd" "go go";grid-template-rows:auto auto 1fr auto auto;gap:4px 18px;align-items:start;background:#F5F8FC;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:4px 0 4px}
 .fl-c56m .mc{grid-area:mc;display:none;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 2px}
 .fl-c56m.on .mc{display:flex}
 .fl-c56m .mc button{min-width:40px;min-height:36px;border:1px solid #9FB3D6;border-radius:8px;background:#fff;color:#2563EB;font-weight:700;cursor:pointer;padding:0 10px}
@@ -5363,24 +5556,57 @@ EZ_CSS = """
 .fl-c56m li i{width:12px;height:12px;border-radius:2px;border:1px solid #9AA4B2;flex:none}
 .fl-c56m li b{font-weight:800;color:var(--text)}
 .fl-c56m li span{margin-left:auto;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
-.fl-c56m .lg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:8px 0 0;font-size:.78rem;color:var(--text-2)}
+.fl-c56m .lg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0;font-size:.78rem;color:var(--text-2)}
 .fl-c56m .lg .bar{display:inline-block;width:80px;height:9px;border-radius:3px;border:1px solid #9AA4B2;background:linear-gradient(90deg,#DBEAFE,#1D4ED8)}
 .fl-c56m .ld{grid-area:ld;margin:6px 0 0;font-size:.9rem;font-weight:700;color:var(--text);line-height:1.6}
-.fl-c56m .go{grid-area:go;margin:8px 0 2px;display:grid;gap:8px;font-weight:700}
-.fl-c56m .go .gm{position:relative;display:block;padding:13px 52px 13px 18px;border-radius:12px;background:#1D4ED8;color:#fff!important;text-decoration:none!important;box-shadow:0 3px 10px rgba(29,78,216,.28);line-height:1.4}
-.fl-c56m .go .gm b{display:block;font-size:1.16rem;font-weight:800;color:#fff}
-.fl-c56m .go .gm span{display:block;margin-top:2px;font-size:.86rem;font-weight:700;color:#fff}
-.fl-c56m .go .gm::after{content:"→";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:800}
-.fl-c56m .go .gm:hover{background:#1E3FAE}
-.fl-c56m .go .gs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.fl-c56m .go .gs a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 14px;border:2px solid #1D4ED8;border-radius:10px;background:#fff;color:#1D4ED8!important;text-decoration:none!important;font-size:.92rem;font-weight:800;line-height:1.35}
-.fl-c56m .go .gs a::after{content:"→"}
-.fl-c56m .go .gs a:hover{background:#EAF0FE}
-.fl-c56m .go a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+.fl-c56m .bd{grid-area:bd;min-width:0;margin:0;padding:5px 0 0;border-top:1px solid #C9D6EC}
+.fl-c56m .bh{margin:0 0 4px;font-size:1rem;font-weight:800;color:var(--navy);line-height:1.45}
+.fl-c56m .bl{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:0 18px;align-items:center;padding:8px 12px 6px;border:2px solid #1D4ED8;border-radius:12px;background:#fff;color:var(--navy)!important;text-decoration:none!important}
+.fl-c56m .bl:hover{background:#EAF0FE}
+.fl-c56m .bl:hover .bb{background:#1E3FAE}
+.fl-c56m .bp{display:block;min-width:0}
+.fl-c56m .bs{display:block;width:100%;height:auto}
+.fl-c56m .bs .g{fill:none;stroke:#E6E9EF;stroke-width:1px}
+.fl-c56m .bs .c{fill:currentColor;stroke:currentColor;stroke-width:3px;stroke-linejoin:round}
+.fl-c56m .bs .p{fill:url(#flb-st);stroke:url(#flb-st)}
+.fl-c56m .bs .z0{fill:none;stroke:#7D8694;stroke-width:.8px}
+.fl-c56m .bs .b{fill:none;stroke:currentColor;stroke-width:7.7px}
+.fl-c56m .bx{display:flex;justify-content:space-between;font-size:.74rem;font-weight:600;color:#4A5568;line-height:1.3}
+.fl-c56m .bx i{font-style:normal}
+.fl-c56m .br{display:grid;justify-items:center;text-align:center;line-height:1.3}
+.fl-c56m .ba{font-size:.9rem;font-weight:700}
+.fl-c56m .bv{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+.fl-c56m .bb{margin-top:5px;padding:9px 12px;border-radius:9px;background:#1D4ED8;color:#fff;font-size:.86rem;font-weight:800;white-space:nowrap}
+.fl-c56m .bd.wt .bp{visibility:hidden}
+.fl-c56m .bd.no .bp,.fl-c56m .bd.no .bk,.fl-c56m .bd.no .bn,.fl-c56m .bd.wt .bt{display:none}
+.fl-c56m .bd.no .bl{grid-template-columns:minmax(0,1fr)}
+.fl-c56m .bk{display:flex;flex-wrap:wrap;gap:3px 14px;font-weight:500;margin:7px 0 0;font-size:.78rem;color:#3B4556;line-height:1.5}
+.fl-c56m .bk span{display:inline-flex;align-items:center}
+.fl-c56m .bk i{flex:none;width:12px;height:12px;border-radius:2px;margin-right:2px}
+.fl-c56m .bk i:last-of-type{margin-right:6px}
+.fl-c56m .bn{font-weight:500;margin:3px 0 0;font-size:.78rem;color:#4A5568;line-height:1.6}
+.fl-c56m .bi{display:none}
+.fl-c56m.ap .bi{display:inline}
+.fl-c56m.ap li{cursor:pointer}
+.fl-c56m.ap li[aria-pressed="true"]{background:#DCE7FD;box-shadow:inset 0 -3px 0 #1D4ED8}
+.fl-c56m.ap li:hover{background:#EAF0FE}
+.fl-c56m.ap li:focus-visible{outline:3px solid #C2560A;outline-offset:-2px}
+.fl-c56m.ap svg .pg{cursor:pointer}
+.fl-c56m .go{grid-area:go;margin:10px 0 2px;min-width:0}
+.fl-c56m .gh{margin:0 0 6px;font-size:1rem;font-weight:800;color:var(--navy);line-height:1.45}
+.fl-c56m .gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fl-c56m .gs a{display:flex;flex-direction:column;gap:3px;padding:12px;border:2px solid #1D4ED8;border-radius:12px;background:#fff;color:var(--navy)!important;text-decoration:none!important;line-height:1.4}
+.fl-c56m .gs a:hover{background:#EAF0FE}
+.fl-c56m .gs b{font-size:.92rem;font-weight:800}
+.fl-c56m .gs strong{font-size:1.24rem;font-weight:800;color:#1D4ED8;line-height:1.35}
+.fl-c56m .gs span{font-size:.8rem;color:#3B4556;line-height:1.5}
+.fl-c56m .gs em{margin-top:auto;padding:7px 0;border-radius:8px;background:#1D4ED8;color:#fff;font-size:.88rem;font-weight:800;font-style:normal;text-align:center}
+.fl-c56m .gs a:hover em{background:#1E3FAE}
+.fl-c56m .bl:focus-visible,.fl-c56m .go a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56d{margin:0 0 10px}
 .fl-c56d summary{cursor:pointer;font-size:.8rem;font-weight:700;color:#2563EB;padding:4px 2px}
 .fl-c56d p{font-size:.78rem;color:var(--text-2);line-height:1.65;margin:4px 2px 0}
-@media (max-width:600px){.fl-c56m{grid-template-columns:40% minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "ld ld" "go go";grid-template-rows:auto;gap:4px 10px;padding:8px 10px}.fl-c56m ul{grid-template-columns:1fr}.fl-c56m li{padding:4px 0;font-size:.86rem}.fl-c56m .mc .sb{flex-basis:100%}.fl-c56m .go .gs{grid-template-columns:1fr}.fl-c56m .go .gm b{font-size:1.06rem}}
+@media (max-width:600px){.fl-c56m{grid-template-columns:40% minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "ld ld" "bd bd" "go go";grid-template-rows:auto;gap:4px 10px;padding:8px 10px}.fl-c56m ul{grid-template-columns:1fr}.fl-c56m li{padding:4px 0;font-size:.86rem}.fl-c56m .mc .sb{flex-basis:100%}.fl-c56m .bl{grid-template-columns:minmax(0,1fr);gap:6px;padding:8px}.fl-c56m .br{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}.fl-c56m .bv{font-size:1.2rem;margin-right:auto}.fl-c56m .bb{margin:0}.fl-c56m .gs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fl-c56m .gs a{padding:10px}.fl-c56m .gs strong{font-size:1.1rem}}
 .fl-ez-go{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .fl-more{margin:0}
 .fl-more>summary{list-style:none;cursor:pointer;padding:6px 0 22px}

@@ -506,6 +506,82 @@ def c56map_use(root):
     b._C56.clear()
 
 
+def band_fixture(root, spoil=None):
+    """小さな地図の合成に、直近3日の日ごとの売上（30分ごとの動きと稼ぎつき）を足す。spoil＝最後の日の元を壊す（short＝47個・amt＝地図の額と違う）。返り: (元の置き場, 日の並び, 元の数)。"""
+    c56mini_fixture(root)
+    meta = json.load(open(os.path.join(root, "meta.json"), encoding="utf-8"))
+    earn = os.path.join(root, "earn")
+    os.makedirs(earn)
+    ds = [(b.datetime.date.today() - b.datetime.timedelta(days=n)).isoformat() for n in (3, 2, 1)]
+    src = {}
+    for n, day in enumerate(ds):
+        for i, a in enumerate(C56_REV):
+            c = ("1a2b3c4d5eCD-" * 5)[i:i + 48]
+            y = [(k * 137 + i * 911 + n * 53) % 9000 - (2500 if c[k] in "Cabcde" else 0) for k in range(48)]
+            y[7] = 0
+            src.setdefault(day[:7], {}).setdefault(a, {})[day] = {"c": c, "y": y, "sales": sum(y) + 24000 + (90000 if a == "九州" else 0)}
+    meta["days"] = [{"d": day, "rev": {a: src[day[:7]][a][day]["sales"] for a in C56_REV}, "fill": {a: "#336699" for a in C56_REV}, "lo": 1, "hi": 2} for day in ds]
+    meta["days_text"] = {lg: [{"d": x_["d"], "label": x_["d"], "amt": [b.band_money(x_["rev"][a], lg) for a in b.AREAS[1:]], "lo": "1", "hi": "2"} for x_ in meta["days"]] for lg in ("ja", "en")}
+    if spoil == "short":
+        src[ds[-1][:7]]["東京"][ds[-1]]["y"].pop()
+    if spoil == "amt":
+        for lg in ("ja", "en"):
+            meta["days_text"][lg][-1]["amt"][2] = "1"
+    for ym, ar in src.items():
+        json.dump({"areas": ar}, open(os.path.join(earn, ym + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(meta, open(os.path.join(root, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    return earn, ds, src
+
+
+def band_tests(x, allf):
+    """30分ごとの動きの帯（2026-12-25）: 48の色と稼ぎが元と1つずつ同じ・合計の文・入口の日と管区・元が壊れた日は帯を出さずに入口だけ残す。"""
+    keep = b.C56_DAY_EARN
+    try:
+        for spoil in (None, "short", "amt"):
+            with tempfile.TemporaryDirectory() as t:
+                earn, ds, src = band_fixture(t, spoil)
+                b.C56_DAY_EARN = earn
+                c56map_use(t)
+                for lang in ("ja", "en"):
+                    J = lang == "ja"
+                    h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
+                    ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
+                    tops = [i for i, a in enumerate(b.AREAS[1:]) if src[ds[-1][:7]][a][ds[-1]]["sales"] == max(r[ds[-1]]["sales"] for r in src[ds[-1][:7]].values())]
+                    q = "%s-day?d=%s&amp;a=%s" % (b.C56_PATH[lang], ds[-1], b.BAND_KEYS[tops[0]])
+                    assert 'data-cta="flash-earn-day"' in ez and 'href="%s"' % q in ez, "札の入口は、その日・いちばん多い管区へ"
+                    assert ("3日ぶん" if J else "3 days") in ez, "日の数は元から数える"
+                    if spoil:
+                        assert 'id="fl-band"' not in ez and '"b":{"d"' not in ez, ("元が壊れた日は帯を出さない", spoil)
+                        continue
+                    bd = ez.split('id="fl-band"')[1].split('<div class="go">')[0]
+                    assert 'data-cta="flash-earn-band"' in bd and 'href="%s"' % q in bd
+                    r = src[ds[-1][:7]][b.AREAS[1:][tops[0]]][ds[-1]]
+                    cells, bars = {}, {}
+                    for cl, col, dd in re.findall(r'<path class="(c|b)" color="([^"]+)" d="([^"]+)"', bd):
+                        if cl == "c":
+                            pos = 0.0
+                            for s in dd.split("z")[:-1]:
+                                v = float(re.match(r"[Mm]([\d.]+) ", s).group(1))
+                                pos = v if s[0] == "M" else pos + v
+                                assert round((pos - 2) / 12) not in cells
+                                cells[round((pos - 2) / 12)] = col
+                        else:
+                            for px, v in re.findall(r"M([\d.]+) 76V([\d.]+)", dd):
+                                bars[round((float(px) - 6) / 12)] = 76 - float(v)
+                    assert [cells[k] for k in range(48)] == [b.band_col(c) for c in r["c"]], "48の色が元と同じ"
+                    ys = [y for q_ in src[ds[-1][:7]][b.AREAS[1:][tops[0]]].values() for y in q_["y"]]
+                    sc = b.band_scale(max(1, max(ys)), max(0, -min(ys)))
+                    for k, y in enumerate(r["y"]):
+                        assert (k in bars) == bool(y) and (not y or abs(bars[k] - (1 if y > 0 else -1) * max(abs(y) * sc, 0.8)) < 0.06), ("48の稼ぎが元と同じ", k)
+                    txt = visible_text(bd)
+                    assert b.band_money(sum(r["y"]), lang) in txt and b.band_money(r["sales"], lang) in txt, "帯の合計と地図の額"
+                    assert ("実際の運用の記録ではありません" if J else "not a record of an actual plant") in txt
+                    assert not re.search("コマ|札|席|約定|応札|COLUMN 56", txt), "説明なしの業界の言葉が無い"
+                    assert ("昨日" if J else "Yesterday") in txt and not b.safety([ez], None if J else b.brp.FORBIDDEN_EN)
+    finally:
+        b.C56_DAY_EARN = keep
+
+
 def c56map_tests(d):
     """管区ごとの1か月の売上の地図（COLUMN 56 の図1・2026-12-14 中島「このコラムの図１を…flash に最新を出したほうがいいよね」）:
     「ひと目で見る」の最後（予定の後・リンクの前）に出る／額が 出せるデータ.json の最後の月と同じ／月や額が合わない・絵が無い日は段を落とす（頁は落ちない）。"""
@@ -568,12 +644,15 @@ def c56map_tests(d):
                 js = ez.split('id="fl-c56m"')[1].split("<script>")[1].split("</script>")[0]
                 assert '"m":[' in js and "2025年4月" in js if J else "Apr 2025" in js
                 assert ez.index('id="fl-c56m"') < ez.index('class="fl-ez-ctl"'), "小さな地図は「ひと目で」の頭"
-                # 2026-12-25 中島「くわしくは・・・が目立たなくておせない」: 売上の頁への入口は、大きなボタン1つと、中身が分かるボタン3つ
-                gobox = ez.split('<p class="go">')[1].split("</p>")[0]
-                assert gobox.count("<a ") == 4 and gobox.count('class="gm"') == 1 and "くわしくは" not in gobox, "売上の頁への入口は大きなボタン1つと3つ"
-                for tail in ("-day", "-skill", "-actuals"):
-                    assert "column-bess-earnings" + tail in gobox, ("入口の行き先", tail)
+                # 2026-12-25 中島「目立たなくておせない…もっとみせて」: 売上の頁への入口は、中身が分かる札4つ（数は出している物から数える）
+                gobox = ez.split('<div class="go">')[1].split("</div></div>")[0]
+                assert gobox.count("<a ") == 4 and gobox.count("<em>") == 4 and "くわしくは" not in gobox and "-actuals" not in gobox, "売上の頁への入口は札4つ（比べの頁は札にしない）"
+                for k, tail in (("day", "-day"), ("month", ""), ("skill", "-skill"), ("markets", "-markets")):
+                    assert 'data-cta="flash-earn-%s"' % k in gobox and 'href="%s%s"' % (b.C56_PATH[lang], tail) in gobox, ("入口の行き先と数える印", k)
+                assert ("2か月ぶん" if J else "2 months") in gobox and ("無料・登録なし" if J else "free") in gobox, "月の数は地図の月から数える"
+                assert 'id="fl-band"' not in ez, "日ごとの数が無い日は、帯を出さない（嘘の帯を出さない）"
                 assert not b.safety([ez], None if J else b.brp.FORBIDDEN_EN), "公開してはいけない語が無い"
+        band_tests(x, allf)
         for kw in (dict(mrev={"2025-04": dict(C56_REV, 東京=2)}), dict(nomini="en")):        # 月ごとの額が合わない・小さな絵が無い日は大きな地図に戻す
             with tempfile.TemporaryDirectory() as t:
                 c56mini_fixture(t, **kw)
