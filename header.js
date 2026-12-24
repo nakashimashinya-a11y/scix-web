@@ -1912,11 +1912,19 @@
       '/column-bess-tax-basics': 'tax', '/column-bess-tax-basics-timing': 'tax', '/column-bess-tax-basics-threshold': 'tax', '/column-bess-tax-basics-entity': 'tax', '/column-bess-tax-basics-holding': 'tax',
       '/column-bess-tax-basics-choice': 'tax', '/column-bess-tax-basics-subsidy': 'tax', '/column-bess-tax-basics-prefecture': 'tax', '/column-bess-tax-basics-town': 'tax', '/column-bess-tax-basics-company': 'tax'
     };
+    //   ・管区を選ぶ帯を、制度・税・工事のコラムにも（2026-12-24・AREA_COL の10本・日・英・中）: 稼ぎのコラムと同じ帯を、本文の箱が全部終わった後ろに出す。印は data-placement="earn-area"。
+    //     土地の持ち主向けの4本には入れない（O16-5）。低圧のコラムは、並ぶのがほとんど高圧の案件なので入れない（終わりの1行が低圧の一覧へ）。
+    //     true＝もう動いている蓄電所をカードに出さない（/column-tax: 動いている蓄電所を買う時は即時償却の対象外）
+    var AREA_COL = {
+      '/column-noise': false, '/column-tax': true, '/column-cubicle-transformer': false, '/column-construction-cost': false, '/column-capacity-market': false,
+      '/column-eprx': false, '/column-cubicle-transformer-cubicle': false, '/column-contract-flow': false, '/column-om': false, '/column-study-reply': false
+    };
+    function areaCol(p) { return Object.prototype.hasOwnProperty.call(AREA_COL, p); }
     function topicOf(p) { p = String(p || ''); return Object.prototype.hasOwnProperty.call(TOPIC_COL, p) ? TOPIC_COL[p] : ''; }
     function earnPage(p, zh) {                                                    // p＝言葉の違いを外した道（loc）。'' ＝出さない・'col'・'flash'・'topic'
       p = String(p || '').replace(/\/index$/, '');
       if (topicOf(p)) return 'topic';
-      if (EARN_COL_RX.test(p)) return 'col';
+      if (EARN_COL_RX.test(p) || areaCol(p)) return 'col';
       if (p === '/research/flash' && !zh) return 'flash';
       return '';
     }
@@ -1924,6 +1932,7 @@
     var earnNow = earnPage(loc, isZh);
     if (earnNow) {
       window.SCIX_EARN = { lang: isEn ? 'en' : (isZh ? 'zh' : 'ja'), page: earnNow, topic: topicOf(loc) };
+      if (areaCol(loc) && AREA_COL[loc]) window.SCIX_EARN.ahead = true;
       var loadEarn = function () {
         try { var se = document.createElement('script'); se.src = '/earn-road.js'; se.async = true; document.body.appendChild(se); } catch (err) { /* 帯が無くても頁はそのまま */ }
       };

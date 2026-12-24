@@ -361,13 +361,15 @@ for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
   const CASES = [];
   tax.forEach((u, i) => { for (const [lang, url] of [['ja', u], ['en', '/en' + u], ['zh', '/zh-' + u.slice(1)]].slice(0, i < 2 ? 3 : 1)) CASES.push([url, { lang, page: 'topic', topic: 'tax' }]); });
   CASES.push(['/column-jcstar', { lang: 'ja', page: 'topic', topic: 'jcstar' }], ['/en/column-balancing-market', { lang: 'en', page: 'topic', topic: 'balancing' }]);
-  for (const u of ['/column-tax', '/column-investment-tax', '/zh-column-tax']) CASES.push([u, null]);
+  CASES.push(['/column-investment-tax', null]);
+  // 管区を選ぶ帯の頁（7i の AREA_COL・2026-12-24）: 話題は渡さない・/column-tax だけ「もう動いている物を出さない」の印を渡す
+  CASES.push(['/column-tax', { lang: 'ja', page: 'col', topic: '', ahead: true }], ['/zh-column-tax', { lang: 'zh', page: 'col', topic: '', ahead: true }], ['/column-noise', { lang: 'ja', page: 'col', topic: '' }]);
   ok('[話題の頁] 税の連載は10頁ある', tax.length === 10, String(tax.length));
   const p = await page({ w: 1280 });
   for (const [url, want] of CASES) {
     await p.go(BASE + url);
     const got = await p.eval(`({ at: location.pathname, cfg: window.SCIX_EARN || null })`);
-    ok(`[話題の頁 ${url}] ${want ? want.topic + ' を渡す' : '渡さない'}`, got.at === url && JSON.stringify(got.cfg) === JSON.stringify(want), JSON.stringify(got));
+    ok(`[話題の頁 ${url}] ${want ? (want.topic || '管区の帯の印') + ' を渡す' : '渡さない'}`, got.at === url && JSON.stringify(got.cfg) === JSON.stringify(want), JSON.stringify(got));
   }
   await p.close();
 }
