@@ -236,6 +236,14 @@
   </div>
 </main>
 
+<script>
+// 売る方（?intent=seller）には、買う方向けの2番目の段を差し替える
+if (document.documentElement.hasAttribute('data-scix-seller')) {
+  var st = document.querySelectorAll('.next-steps .step-text');
+  if (st[1]) st[1].innerHTML = 'We will <strong>read the documents you sent</strong> before we reply';
+}
+</script>
+
 
 <!-- ScienceX Footer -->
 <style>

@@ -681,23 +681,20 @@
       <div class="form-card">
         <h2>お問い合わせフォーム</h2>
         <p class="form-lead">以下のフォームにご記入ください。内容を確認の上、担当よりご連絡いたします。</p>
-        <p class="form-lead" style="margin-top:-6px;">連系時期・検討の順・蓄電所マーケットの登録・価格などは、先に<a href="/faq" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none;">よくあるご質問</a>でお答えしています。</p>
+        <p class="form-lead" data-not-seller style="margin-top:-6px;">連系時期・検討の順・蓄電所マーケットの登録・価格などは、先に<a href="/faq" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none;">よくあるご質問</a>でお答えしています。</p>
 
         <form id="contactForm" action="/api/contact" method="POST">
           <!-- Inquiry Type -->
           <div class="inquiry-types">
             <label>ご用件<span class="required">*</span></label>
-<span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="案件取得（買い手）" data-intent="buyer" required>買い手</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="売主（案件・権利の売却）" data-intent="seller">売主（案件・権利の売却）</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="業者（EPC・施工・保守）" data-intent="vendor">業者（EPC・施工・保守）</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="媒体・取材" data-intent="media">媒体・取材</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="紹介（案件・投資家）" data-intent="partner">案件のご紹介</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="協業・その他" data-intent="other">その他</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="売りたい（案件・土地・権利）" data-intent="seller" required>売りたい（案件・土地・権利）</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="買いたい" data-intent="buyer">買いたい</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="その他（取材・業者・協業・ご紹介）" data-intent="other">その他（取材・業者・協業・ご紹介）</span>
             <p class="inquiry-error" id="inquiryError" role="alert" hidden>ご用件を1つ選んでください。</p>
           </div>
 
           <!-- 案件IDバナー（/projects から ?pid= 付きで来訪したとき表示） -->
-          <div id="pidBanner" style="display:none;margin-bottom:24px;padding:14px 18px;border:1px solid var(--gold);border-left:3px solid var(--gold);border-radius:8px;background:var(--gold-pale);font-size:13px;color:var(--navy);line-height:1.7;">
+          <div id="pidBanner" data-not-seller style="display:none;margin-bottom:24px;padding:14px 18px;border:1px solid var(--gold);border-left:3px solid var(--gold);border-radius:8px;background:var(--gold-pale);font-size:13px;color:var(--navy);line-height:1.7;">
             ご関心の案件: <strong id="pidLabel"></strong><br>
             <span style="color:var(--text-secondary);font-size:12px;">この案件IDを添えてお送りします。価格と資料は、蓄電所マーケットの無料登録のあとにご覧いただけます。</span>
           </div>
@@ -710,12 +707,12 @@
             </div>
             <div class="form-group">
               <label>会社名<span class="required">*</span></label>
-              <input type="text" name="company" placeholder="株式会社○○" required>
+              <input type="text" name="company" placeholder="株式会社○○（個人は「個人」）" required>
             </div>
           </div>
 
           <!-- Department & Title -->
-          <div class="form-row">
+          <div class="form-row" data-not-seller>
             <div class="form-group">
               <label>部署名</label>
               <input type="text" name="department" placeholder="環境エネルギー事業部">
@@ -738,9 +735,12 @@
             </div>
           </div>
 
+          <!-- 売る方のときだけ出す欄（中身は /intake.js） -->
+          <div id="sellerFields" hidden></div>
+
           <!-- 買い手のときだけ出す条件（すべて任意・required は付けない） -->
           <div id="buyerNewFields" style="display:none;">
-            <p style="margin:0 0 16px;padding:12px 16px;background:#F5F5F3;border-left:4px solid #C49A3C;border-radius:4px;font-size:0.9rem;line-height:1.8;color:#1F2A48">今売りに出ている案件は、<a target="_top" href="https://dealroom.scix.co.jp/" data-cta="contact" data-cta-target="market" style="color:#1F2A48;font-weight:600">蓄電所マーケット</a>で登録なしで見られます（案件名・県と市区町村・規模・電力の手続きの段・写真まで。価格と資料は無料の登録のあと）。条件を出しておきたい方は、<a target="_top" href="https://dealroom.scix.co.jp/register?next=%2Fneed-edit" rel="nofollow" style="color:#1F2A48;font-weight:600">ほしい蓄電所をリクエスト</a>できます。このフォームからのご相談も承ります。</p>
+            <p data-not-seller style="margin:0 0 16px;padding:12px 16px;background:#F5F5F3;border-left:4px solid #C49A3C;border-radius:4px;font-size:0.9rem;line-height:1.8;color:#1F2A48">今売りに出ている案件は、<a target="_top" href="https://dealroom.scix.co.jp/" data-cta="contact" data-cta-target="market" style="color:#1F2A48;font-weight:600">蓄電所マーケット</a>で登録なしで見られます（案件名・県と市区町村・規模・電力の手続きの段・写真まで。価格と資料は無料の登録のあと）。条件を出しておきたい方は、<a target="_top" href="https://dealroom.scix.co.jp/register?next=%2Fneed-edit" rel="nofollow" style="color:#1F2A48;font-weight:600">ほしい蓄電所をリクエスト</a>できます。このフォームからのご相談も承ります。</p>
             <div class="form-row">
               <div class="form-group">
                 <label>電圧</label>
@@ -843,17 +843,21 @@
             </p>
           </div>
 
+          <!-- 資料の箱（どの用件でも） -->
+          <div id="fileBox"></div>
+
           <!-- Message -->
           <div class="form-group">
-            <label>メッセージ</label>
+            <label id="messageLabel">メッセージ</label>
             <textarea name="message" placeholder="ご質問やご希望の内容をご記入ください。&#10;（例：50MW蓄電池案件の詳細資料を希望します）"></textarea>
           </div>
 
-          <!-- web-contact (scix-dealroom2 / Resend) 設定 -->
+          <!-- web-contact (Resend) 設定 -->
           <input type="hidden" name="_form" value="contact">
           <input type="hidden" name="intent" id="intentField" value="">
           <input type="hidden" name="pid" id="pidField" value="">
           <input type="hidden" name="source_page" id="sourcePage" value="">
+          <input type="hidden" name="persona" id="personaField" value="">
           <input type="text" name="_honey" style="display:none">
 
           <!-- Submit -->
@@ -936,7 +940,10 @@
   </div>
 </section>
 
+<script src="/intake.js"></script>
 <script>
+var intake = window.ScixIntake.mount({ lang: 'ja', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
+
 function toggleChip(el) {
   var chips = document.querySelectorAll('.chip');
   for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
@@ -947,6 +954,7 @@ function toggleChip(el) {
   var intentField = document.getElementById('intentField');
   if (intentField) intentField.value = intent;
   syncConditionalFields(intent);
+  intake.choose(intent);
   setInquiryMissing(false);
 }
 
@@ -1011,9 +1019,10 @@ function syncConditionalFields(intent) {
     .slice(0, 20);
   var pid = ids.join(', ').substring(0, 300);
 
+  if (window.ScixIntake.wantsSell()) intent = 'seller';
   if (intent) {
-    // 旧い ?intent= は、いまの選択肢に寄せる（送る intent は元の値のまま）
-    var alias = { investor: 'other', proposal: 'vendor', owner: 'buyer', dealroom: 'buyer', land: 'other' };
+    // 旧い ?intent= は、いまの3つの選択肢に寄せる（送る intent は元の値のまま）
+    var alias = { investor: 'other', proposal: 'other', vendor: 'other', media: 'other', partner: 'other', land: 'other', owner: 'buyer', dealroom: 'buyer', buy: 'buyer', sell: 'seller' };
     var key = intent.replace(/[^a-z]/g, '');
     var chipInput = document.querySelector('.chip input[data-intent="' + key + '"]') ||
       (alias[key] ? document.querySelector('.chip input[data-intent="' + alias[key] + '"]') : null);
@@ -1107,8 +1116,10 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   btn.style.opacity = '0.7';
   btn.disabled = true;
 
+  intake.whenUploaded(function (text) { btn.innerHTML = text; }, function () {
+  btn.innerHTML = '送信中...';
   try {
-    data = formToObject(form);
+    data = intake.collect(formToObject(form));
     timer = setTimeout(function () { fail('timeout'); }, 25000);
 
     fetch(form.action, {
@@ -1149,6 +1160,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   } catch (err) {
     fail('exception');
   }
+  }, function () { btn.innerHTML = origHTML; btn.style.opacity = '1'; btn.disabled = false; });
 });
 
 // 送信先サーバー(FormSubmit)障害時でも問い合わせを取りこぼさないための退避導線
@@ -1166,6 +1178,7 @@ function showMailFallback(form, data) {
     (data.want_areas ? 'エリア: ' + data.want_areas : ''),
     (data.want_mw ? '規模(MW): ' + data.want_mw : ''),
     (data.want_when ? '時期: ' + data.want_when : ''),
+    ...Object.keys(intake.labels).map(function (k) { return data[k] ? intake.labels[k] + ': ' + data[k] : ''; }).filter(Boolean),
     '',
     'メッセージ:',
     (data.message || '')
