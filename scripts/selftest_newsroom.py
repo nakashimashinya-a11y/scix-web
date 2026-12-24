@@ -16,6 +16,9 @@
   6. 同じ発表を2つの配信先で出した本（2026-12-13）: 1本ごとの頁どうしで題（title）が重ならないか（点検が止めるか・本物の頁の <title> に重なりが無いか）。
      add は、題がもう在る行と同じ本を足す時に、後から足す方を一覧の行だけ（nopage）にするか。題が重ならない本・先の本が頁にしない本の時は今までどおりか。
      頁をやめた住所の転送（vercel.json の /newsroom/…）は、恒久で、行き先に頁があり、出どころに頁も sitemap の行も残っていないか。
+  7. 計算の元のファイル（Excel と PDF・2026-12-24）: files の無い本の頁は1文字も変わらないか・在る本だけ段とリンク（種類と大きさ）が出るか。
+     禁じる拡張子・大きすぎる・載せない字が中に在る（シート・コメント・図の題・名前の定義・式・数の見せ方・隣のセルに分かれた字）・隠したシート・マクロ・
+     外への接続・画像・手元の道・作成者違い・迷子のファイル・住所の違い が止まるか。add は落ちたファイルだけ付けず、本は足すか。
 使い方: python3 scripts/selftest_newsroom.py   （合わなければ 1）
 """
 from __future__ import annotations
@@ -29,6 +32,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_newsroom as B  # noqa: E402
+import newsroom_files as NF  # noqa: E402
 import newsroom_pages as NP  # noqa: E402
 
 bad = []
@@ -109,6 +113,8 @@ def t_rules():
         "中国電力ネットワーク株式会社のお知らせ（6月8日付）によると、揚水発電所（約15万kW）が止まる計画です。北海道の市場では一次調整力の申し込みが最少でした。",
         "負担金 支払済のカードが85件、本回答ありが44件です。",
         "蓄電池向けなどの特殊な仕様が入ると、納期は6〜10か月かかります。標準仕様の機器も同様です。",   # 「仕様」「同様」の「様」は敬称ではない
+        "利用者の皆様がこれらの情報を使用されたことについて、責任を負うものではありません。",   # 「皆様」は人の名前ではない（取引所の決まった断り書き）
+        "その日の空模様で、太陽光の量が変わります。",   # 「空模様」は人の名前ではない
     ]
     for g in good:
         ok(NP.body_problems(body_of(g)) == [], f"通るはずの文が止まった: {g[:30]} → {NP.body_problems(body_of(g))}")
@@ -119,7 +125,8 @@ def t_rules():
         "実績": "成約は12件になりました。", "取扱高": "取扱高は50億に達しました。", "取引先": "取引先は30社です。",
         "先行買取": "当社が先行買取します。", "地番": "所在は字見本123番4です。", "市区町村": "見本県見本市の2MWの案件です。",
         "案件の番号": "HV-000 を新しく載せました。", "特高の番号": "SHV-000 は販売中です。",
-        "人の名前": "担当の見本様からお聞きしました。", "人の名前（さん）": "見本さんに伺いました。", "人の名前（仕様の後）": "標準仕様について、見本様に伺いました。",
+        "人の名前": "担当の見本様からお聞きしました。", "人の名前（さん）": "見本さんに伺いました。", "人の名前（姓）": "山田様に伺いました。", "人の名前（姓と名）": "田中太郎様に伺いました。", "人の名前（皆の付く姓）": "皆川様に伺いました。", "人の名前（空模様の後）": "空模様について、見本様に伺いました。",
+        "人の名前（皆様の後）": "利用者の皆様と、見本様に伺いました。", "人の名前（仕様の後）": "標準仕様について、見本様に伺いました。",
         "メール": "問い合わせは sample@example.co.jp まで。",
         "電話": "窓口は 090-0000-0000 です。", "会社名": "売主は株式会社見本です。", "合同会社": "見本エナジー合同会社の案件です。",
         "座標": "位置は 35.0000, 135.0000 です。", "社内の語": "元付から聞いた話です。",
@@ -285,7 +292,7 @@ def t_same():
         try:
             with contextlib.redirect_stdout(out):
                 rc = B.cmd_add(argparse.Namespace(outlet=other[base["outlet"]], url=fake[base["outlet"]], title=title, page=base["page"],
-                                                  date=base["date"], lang=B.lang_of(base), alt=None, image=None, market=None, no_fetch=False, html=None))
+                                                  date=base["date"], lang=B.lang_of(base), alt=None, image=None, market=None, no_fetch=False, html=None, file=[]))
         except SystemExit as ex:
             rc = f"止まった: {ex}"
         finally:
@@ -304,6 +311,157 @@ def t_same():
         rc, new, made, bodies, out = run(skipped["title"], skipped)
         ok(rc == 0 and "nopage" not in new and made == [new.get("id")],
            f"add: 先の本が頁にしない本（nopage）なら、後から足す本は今までどおり rc={rc} new={new}")
+
+
+def book(path, cells=(("管区", "月の値"), ("北海道", 134)), sheet="はじめに", state="visible", author="Dr. Shinya Nakashima", company="ScienceX Inc.",
+         names="", styles="", fmt=0, formula="", links="", extra=None):
+    """試しの Excel（標準の zipfile だけで作る）。extra＝足す部品 {名前: 中身}。"""
+    import zipfile
+    from xml.sax.saxutils import escape
+    M = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    rows = "".join("<row>" + "".join(f'<c t="inlineStr"><is><t>{escape(v)}</t></is></c>' if isinstance(v, str) else f'<c s="{fmt}"><v>{v}</v></c>' for v in row) + "</row>" for row in cells)
+    if formula:
+        rows += f"<row><c><f>{escape(formula)}</f><v>1</v></c></row>"
+    parts = {
+        "[Content_Types].xml": '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>',
+        "xl/workbook.xml": f'<workbook {M}><sheets><sheet name="見本" sheetId="1"/><sheet name="{escape(sheet)}" sheetId="2" state="{state}"/></sheets>{names}</workbook>',
+        "xl/worksheets/sheet1.xml": f"<worksheet {M}><sheetData>{rows}</sheetData></worksheet>",
+        "xl/worksheets/_rels/sheet1.xml.rels": f'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{links.replace("REL", R)}</Relationships>',
+        "xl/styles.xml": f"<styleSheet {M}>{styles}</styleSheet>",
+        "docProps/core.xml": f'<cp xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:creator>{author}</dc:creator></cp>',
+        "docProps/app.xml": f"<Properties><Company>{company}</Company></Properties>"}
+    parts.update(extra or {})
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for n, t in parts.items():
+            z.writestr(n, t)
+    return path
+
+
+def t_files():
+    """計算の元のファイル（newsroom_files.py）。試しのファイルは一時の置き場に作り、リポジトリには書かない。"""
+    import argparse
+    import contextlib
+    import copy
+    import io
+    import tempfile
+    from unittest import mock
+    A = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+    M = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    with tempfile.TemporaryDirectory() as d:
+        x = os.path.join(d, "prtimes-Mihon_202612.xlsx")
+        P = lambda **kw: NF.file_problems(book(x, **kw))  # noqa: E731
+        ok(P() == [], f"ファイル: 通るはずの Excel が止まった {P()}")
+        ok(P(cells=[("1kWあたり年10,361円", "出典: 電力広域的運営推進機関")], formula="B5-$B$7") == [], "ファイル: 公表の値段と、場所の指し方（$B$7）は通る")
+        ng = {
+            "シートの字": ("人の名前", dict(cells=[("担当の見本様",)])),
+            "隣のセルに分かれた値段": ("価格", dict(cells=[("合計", 3200, "万円")])),
+            "隣のセルに分かれた県と市": ("市区町村", dict(cells=[("見本県", "見本市")])),
+            "数の見せ方（¥）": ("価格", dict(fmt=1, styles='<numFmts><numFmt numFmtId="170" formatCode="&quot;¥&quot;#,##0"/></numFmts><cellXfs><xf numFmtId="0"/><xf numFmtId="170"/></cellXfs>')),
+            "数の見せ方（通貨の番号）": ("価格", dict(fmt=1, styles='<cellXfs><xf numFmtId="0"/><xf numFmtId="6"/></cellXfs>')),
+            "式の中の字": ("手数料", dict(formula='IF(B2>1,"手数料は別","")')),
+            "シートの名前": ("取引の実績", dict(sheet="成約の一覧")),
+            "コメント": ("会社の名前", dict(extra={"xl/comments/comment1.xml": f"<comments {M}><commentList><comment><text><r><t>売主は株式会</t></r><r><t>社見本</t></r></text></comment></commentList></comments>"})),
+            "コメントを書いた人": ("連絡先（メール）", dict(extra={"xl/persons/person1.xml": '<personList><person displayName="sample@example.co.jp"/></personList>'})),
+            "図の題": ("手数料", dict(extra={"xl/charts/chart1.xml": f"<c {A}><a:p><a:r><a:t>手数</a:t></a:r><a:r><a:t>料の推移</a:t></a:r></a:p></c>"})),
+            "図の説明": ("案件の番号", dict(extra={"xl/drawings/drawing1.xml": '<d><cNvPr id="1" name="図" descr="HV-000 の位置"/></d>'})),
+            "名前の定義": ("手数料", dict(names="<definedNames><definedName name=\"仲介料\">見本!$A$1</definedName></definedNames>")),
+            "緯度・経度の欄": ("緯度・経度", dict(cells=[("緯度", "経度"), (35.0001, 135.0001)])),
+            "隠したシート": ("隠したシート", dict(state="hidden")), "深く隠したシート": ("隠したシート", dict(state="veryHidden")),
+            "マクロ": ("マクロ", dict(extra={"xl/vbaProject.bin": "x"})),
+            "外のブック": ("外への接続", dict(extra={"xl/externalLinks/externalLink1.xml": "<x/>"})),
+            "外への接続": ("外への接続", dict(extra={"xl/connections.xml": "<x/>"})),
+            "外の図": ("外への接続", dict(links='<Relationship Id="r1" Type="REL/image" Target="https://example.com/a.png" TargetMode="External"/>')),
+            "外を読む式": ("外を読みに行く式", dict(formula='WEBSERVICE("https://example.com")')),
+            "画像": ("中身を読めない画像", dict(extra={"xl/media/image1.png": "x"})),
+            "知らない部品": ("検査で読めない部品", dict(extra={"xl/richData/x.xml": "<x/>"})),
+            "手元の道": ("手元の道", dict(cells=[("/Users/mihon/a.xlsx",)])),
+            "手元の道へのリンク": ("手元の道", dict(links='<Relationship Id="r1" Type="REL/hyperlink" Target="file:///C:/a.xlsx" TargetMode="External"/>')),
+            "作成者": ("作成者", dict(author="openpyxl")), "会社": ("会社が", dict(company="")),
+        }
+        for name, (word, kw) in ng.items():
+            hit = P(**kw)
+            ok(any(word in w for w in hit), f"ファイル: 止まるはずの Excel が通った（{name}）: {hit}")
+        with open(os.path.join(d, "ng.txt"), "w", encoding="utf-8") as f:
+            f.write("MihonWord\n")
+        with mock.patch.dict(os.environ, {NP.NG_FILE_ENV: f.name}):
+            hit = P(cells=[("mihon word の表",)])
+            ok(any("倉の外" in w for w in hit) and "mihon" not in " ".join(hit).lower(), f"ファイル: 倉の外の語は、間に空白が在っても止め、語は出さない {hit}")
+
+        put = lambda name, raw: (open(os.path.join(d, name), "wb").write(raw), os.path.join(d, name))[1]  # noqa: E731
+        ok(any("だけ" in w for w in NF.file_problems(put("a.csv", b"x"))) and any("だけ" in w for w in NF.file_problems(put("a.xlsm", b"x"))), "ファイル: xlsx と pdf だけ")
+        ok(any("大きすぎる" in w for w in NF.file_problems(put("b.xlsx", b"0" * (NF.MAX_BYTES + 1)))), "ファイル: 大きすぎる物は止める")
+        ok(any("開けない" in w for w in NF.file_problems(put("c.xlsx", b"x"))) and any("開けない" in w for w in NF.file_problems(put("c.pdf", b"x"))), "ファイル: 形の違う物は止める")
+        ok(NF.file_problems(os.path.join(d, "nai.xlsx")) == ["ファイルが無い"], "ファイル: 無い物は訳を返す")
+
+        # pdf: 道具の無い所では「見ていない」を残して通す・動く部品と手元の道は道具が無くても止める
+        pdf = b"%PDF-1.7\n1 0 obj<</Type/Catalog>>endobj\n"
+        keep, NF.NOTES[:] = list(NF.NOTES), []
+        with mock.patch.object(NF, "_tool", lambda n: ""):
+            ok(NF.file_problems(put("d.pdf", pdf)) == [] and any("見ていない" in n and "d.pdf" in n for n in NF.NOTES), f"PDF: 道具が無い所では「見ていない」と出す {NF.NOTES}")
+            ok(NF.file_problems(put("e.pdf", pdf + b"<</S/JavaScript/JS(x)>>")) and NF.file_problems(put("e.pdf", pdf + b"(file:///Users/mihon)")), "PDF: 動く部品・手元の道は、道具が無くても止める")
+        NF.NOTES[:] = keep
+        info = "Author:   Dr. Shinya Nakashima, ScienceX Inc.\nPages: 1\n"
+
+        def tool(text, meta=info):
+            return mock.patch.object(NF, "_tool", lambda n: "/x/" + n), mock.patch.object(
+                NF.subprocess, "run", lambda cmd, **kw: argparse.Namespace(returncode=0, stdout=(text if "pdftotext" in cmd[0] else meta).encode("utf-8")))
+        for name, word, text, meta in (("ふつうの字", "", "容量市場の追加オークションの結果をまとめた表です。", info), ("載せない字", "手数料", "この表の数字に、仲介の手数料は入っていません。", info),
+                                       ("折り返しで切れた字", "手数料", "この表の数字に、仲介の手数\n料は入っていません。", info), ("絵だけ", "字が取れない", "\f", info),
+                                       ("作成者", "作成者", "容量市場の追加オークションの結果をまとめた表です。", "Author: x\n")):
+            t1, t2 = tool(text, meta)
+            with t1, t2:
+                hit = NF.file_problems(put("f.pdf", pdf))
+            ok((hit == []) if not word else any(word in w for w in hit), f"PDF: {name}: {hit}")
+
+        # 名前・大きさ・付け方・住所・迷子
+        ok([NF.web_name(n) for n in ("/a/prtimes-mihon-202612.xlsx", "見本 A_1.PDF", "見本.xlsx")] == ["mihon-202612.xlsx", "a-1.pdf", "data.xlsx"], "ファイル: 住所に使える名前")
+        ok([NF.size_text(n) for n in (300, 24400, 1572864)] == ["1KB", "24KB", "1.5MB"], "ファイル: 大きさの字")
+        r = rec()
+        ex = NP.extract("prtimes", PT)
+        b = {"id": r["id"], "source": r["url"], "published": ex["published"], "posted": "2026-12-06", "title": r["title"], "subtitle": ex["subtitle"], "blocks": ex["blocks"]}
+        plain = NP.render_page(r, b, ctx(r))
+        ok(NF.entry_problems(b, NP.slug_of(r), d) == [] and "計算の元のデータ" not in plain and 'id="files"' not in plain, "files の無い本: 点検は空・段を出さない")
+        ok(NP.render_page(r, b, dict(ctx(r), files=NF.rows(b, d))) == plain, "files の無い本の頁は1文字も変わらない")
+        book(x)
+        b2 = copy.deepcopy(b)
+        done, miss = NF.attach(b2, NP.slug_of(r), [x, put("a.csv", b"x"), os.path.join(d, "nai.pdf")], d, "ja")
+        href = "/newsroom/files/2026-12-04-prtimes-23/mihon-202612.xlsx"
+        ok(done == [href] and [n for n, _w in miss] == ["a.csv", "nai.pdf"] and b2["files"] == [{"href": href, "kind": "xlsx", "label": "計算の元の数と図"}], f"付けた物と付けなかった物 {done} {miss} {b2.get('files')}")
+        ok(set(b2) <= B.BODY_KEYS and NF.entry_problems(b2, NP.slug_of(r), d) == [], f"付けた本の点検 {NF.entry_problems(b2, NP.slug_of(r), d)}")
+        t2 = NP.render_page(r, b2, dict(ctx(r), files=NF.rows(b2, d)))
+        li = f'<li><a href="{href}" download>計算の元の数と図</a>（Excel・{NF.size_text(os.path.getsize(x))}）</li>'
+        ok(li in t2 and "計算の元のデータ" in t2 and t2.index(li) < t2.index("関係する頁とデータ") and B.page_problems(t2, r, b2) == [], "ファイル付きの頁: 段・リンク・種類と大きさ")
+        a, z = t2.index('<h3 class="md-s" id="files">'), t2.index('<h3 class="md-s">関係する頁とデータ')
+        ok(t2[:a] + t2[z:] == plain, "ファイル付きの頁は、足した段のほかは同じ字")
+        was = NF.digest(b2, d)
+        ok(NF.attach(b2, NP.slug_of(r), [x], d, "ja")[0] == [href] and len(b2["files"]) == 1 and NF.digest(b2, d) == was and was[0][0] == href, "同じ名前の物は置き替える（増えない）")
+        ok(NF.strays([href], d) == [] and NF.strays([], d) == [href[1:]], "迷子のファイル（どの頁からも指されていない）を見つける")
+        f0 = b2["files"][0]
+        for name, files in (("別の本の置き場", [dict(f0, href=href.replace("-23/", "-24/"))]), ("ファイルが無い", [dict(f0, href=href.replace("mihon", "nai"))]), ("種類違い", [dict(f0, kind="pdf")]),
+                            ("上の置き場へ出る", [dict(f0, href="/newsroom/files/2026-12-04-prtimes-23/../x.xlsx")]), ("持たない欄", [dict(f0, x=1)]), ("空", []), ("字に載せない物", [dict(f0, label="手数料の表")]),
+                            ("5つ", [dict(f0, href=href.replace("mihon", "m%d" % i)) for i in range(5)]), ("同じ住所", [f0, f0])):
+            ok(NF.entry_problems(dict(b, files=files), NP.slug_of(r), d), f"files の点検: 止まるはずが通った（{name}）")
+        book(os.path.join(d, href[1:]), state="hidden")
+        ok(NF.entry_problems(b2, NP.slug_of(r), d), "置いた後のファイルも、中身を見る")
+
+        # add の動き: 落ちたファイルは付けず、本は足す。1本の頁にならない本には付けず、訳を出す
+        real = B.load()
+        base = next(q for q in real["releases"] if B.has_page(q) and q["outlet"] == "valuepress")
+        good, hidden = book(os.path.join(d, "good.xlsx")), book(os.path.join(d, "hidden.xlsx"), state="hidden")
+
+        def add(why):
+            bodies, out = [], io.StringIO()
+            with mock.patch.multiple(B, ROOT=d, load=lambda: copy.deepcopy(real), save=lambda _d: None, problems=lambda _d: [], media_problems=lambda *_a: [], build=lambda check: 0,
+                                     fetch_ok=lambda *_a: ("", "<html></html>"), make_body=lambda q, t, **kw: ({"id": q["id"]}, why), save_body=bodies.append,
+                                     has_page=lambda q: bool(bodies)), contextlib.redirect_stdout(out):
+                rc = B.cmd_add(argparse.Namespace(outlet="prtimes", url="https://prtimes.com/main/html/rd/p/000009999.000195288.html", title="試しの題　ほかと重ならない", page=base["page"],
+                                                  date=base["date"], lang="ja", alt=None, image=None, market=None, no_fetch=False, html=None, file=[good, hidden]))
+            return rc, bodies, out.getvalue()
+        rc, bodies, out = add([])
+        ok(rc == 0 and [f["href"].split("/")[-1] for f in bodies[0]["files"]] == ["good.xlsx"] and "ファイルを付けない: hidden.xlsx: 隠したシート" in out and "1本の頁: " in out, f"add: 落ちた物だけ付けない {rc} {bodies} {out!r}")
+        rc, bodies, out = add(["載せない物: x"])
+        ok(rc == 0 and not bodies and out.count("ファイルを付けない: ") == 2 and "1本の頁が無い" in out, f"add: 1本の頁にならない本には付けず、訳を出す {out!r}")
 
 
 def t_media():
@@ -495,8 +653,11 @@ def main():
     t_page()
     t_hosts()
     t_same()
+    t_files()
     nm = t_media()
     n = t_real()
+    for n in NF.NOTES:
+        print(n)
     for b in bad:
         print("NG:", b)
     print(f"selftest_newsroom: {'NG ' + str(len(bad)) + ' 件' if bad else 'OK'}（本物の頁 {n} 本・メディアでの紹介 {nm} 行）")

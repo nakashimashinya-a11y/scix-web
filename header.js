@@ -47,6 +47,23 @@
   var isZh = path === '/zh' || path.indexOf('/zh/') === 0 || path.indexOf('/zh-') === 0;
   var isJa = !isEn && !isZh;
   var prefix = isEn ? '/en' : '';
+
+  // 2026-12-24: 資料を頼む売る方へメールで渡す住所（売却査定の頁・問い合わせ頁の ?type=sell／#sell・売る方の送信後の頁）は、上の帯と下の帯から市場の行き先を外す
+  // （当社の市場への掲載をまだ知らない相手に渡すため）。頁の側は <html data-scix-seller> を見る（intake.js）。
+  var SELLER_VIEW = path === '/sell-form' ||
+    (/^\/(en\/)?contact$|^\/zh-contact$/.test(path) && (/[?&]type=sell(&|$)/.test(window.location.search) || window.location.hash === '#sell')) ||
+    (/^\/(en\/)?thanks$|^\/zh-thanks$/.test(path) && /[?&]intent=seller(&|$)/.test(window.location.search));
+  if (SELLER_VIEW) document.documentElement.setAttribute('data-scix-seller', '1');
+  function sellerScrub(root) {
+    if (!SELLER_VIEW || !root) return;
+    var drop = function (el) { if (el && el.parentNode) el.parentNode.removeChild(el); };
+    var els = root.querySelectorAll('.scix-mg, .scix-nav-sep, .scix-auth, .scix-auth-m, .scix-ft-mg, .scix-ft-auth');
+    for (var i = 0; i < els.length; i++) drop(els[i]);
+    var as = root.querySelectorAll('a[href*="dealroom.scix.co.jp"]');
+    for (var j = 0; j < as.length; j++) drop(as[j].parentNode && as[j].parentNode.nodeName === 'LI' ? as[j].parentNode : as[j]);
+    var cols = root.querySelectorAll('.scix-ft-col');   // 中身が無くなった列は出さない
+    for (var k = 0; k < cols.length; k++) if (!cols[k].querySelector('a')) drop(cols[k]);
+  }
   // trailingSlash is false, so '/en/' would cost a 308 on every EN page.
   var logoHref = isZh ? '/zh' : (isEn ? '/en' : '/');
 
@@ -692,7 +709,7 @@
   // ・名前は textContent だけで入れる（innerHTML に入れない）。人の印はリンクにしない（マーケットの帯の印と同じ・マーケットへの入口は左の「蓄電所マーケット」のまとまり＝行き先を帯の中で重ねない）＝GA4 の nav_click に名前は乗らない。
   // ・www と apex 以外（invest.scix.co.jp・プレビューの住所）はマーケットが許していないので聞かない（手元の試しの localhost・127.0.0.1 だけ聞く＝許されず失敗→ログインなしの形）。
   var MKT_IN_KEY = 'scix.mkt.signed';
-  var MKT_CARRY = /^(?:www\.scix\.co\.jp|scix\.co\.jp|localhost|127\.0\.0\.1)$/.test(location.hostname) && typeof fetch === 'function' && typeof Promise === 'function';
+  var MKT_CARRY = !SELLER_VIEW && /^(?:www\.scix\.co\.jp|scix\.co\.jp|localhost|127\.0\.0\.1)$/.test(location.hostname) && typeof fetch === 'function' && typeof Promise === 'function';
   var AUTH_IN = isZh ? { out: '退出登录', you: '已登录蓄电所市场' }
               : isEn ? { out: 'Log out', you: 'Signed in to Chikudensho Market' }
               : { out: 'ログアウト', you: '蓄電所マーケットにログイン中' };
@@ -906,7 +923,18 @@
     '</div>'
   ].join('\n');
 
+  sellerScrub(header);
   document.body.insertBefore(header, document.body.firstChild);
+
+  // 2026-12-24: 「出售」「Selling a project」のように売る話を書いた問い合わせ頁へのリンクは、「売りたい」を選んだ形（?intent=seller）で開く
+  function sellLinks() {
+    var as = document.querySelectorAll('a[href$="/contact"], a[href$="/zh-contact"]');
+    for (var i = 0; i < as.length; i++) {
+      var h = as[i].getAttribute('href');
+      if (/^(https:\/\/www\.scix\.co\.jp)?\/(en\/contact|zh-contact|contact)$/.test(h) && /売りた|売却|[Ss]elling|出售|估价/.test(as[i].textContent)) as[i].setAttribute('href', h + '?intent=seller');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sellLinks); else sellLinks();
 
   // Floating contact CTA (mobile only; hidden on the contact/sell-form/thanks pages themselves)
   // 売主向けのページ（案件・権利を売る話）だけ、売却査定のフォームへ直行させる。
@@ -1805,21 +1833,23 @@
     //     英語のコラムは全部に出す（半分の比べは日本語のコラムだけ）。土地の持ち主向けの記事には出さない。英語のトップ /en（もうカードがある）・報道の頁・方針の頁・
     //     広告の着地の頁（頁の中の台本が utm を足す作りで、主ボタンと副のリンクの数を決めてある）・入力のフォームの頁には出さない。
     //     買主のリクエストの口は英語を返さないので、英語の頁に買主のリクエストの帯は出さない。中国語の頁は、カードの口に中国語が無いので出さない。
-    //   ・送信後の頁 /thanks: 案件の帯。売却の相談の送信後（?intent=seller）は買主のリクエストの帯。ファンドの申込の送信後（直前の頁が /fund）と、古い ?type=land には出さない。
+    //   ・送信後の頁 /thanks: 案件の帯。売却の相談の送信後（?intent=seller）には出さない（2026-12-24・資料を頼んだ売る方には市場の行き先を見せない＝SELLER_VIEW）。ファンドの申込の送信後（直前の頁が /fund）と、古い ?type=land には出さない。
     //     /en/thanks は英語の案件の帯。/zh-thanks には出さない。送信後の頁に新しい計測の札やイベントは足していない（帯のリンクは、ほかの頁と同じ market_click だけ）。
     var STRIP_DEAL_PAGES_EN = ['/company', '/qa', '/faq', '/glossary', '/market-data', '/market-entry-guide', '/primer', '/thanks'];
     // 2026-12-02: コラム（日・英）からは帯を外した。日本語のコラムの半分で比べた結果、帯のある側 594→10（1.7%）・無い側 664→14（2.1%）で差が無かった。
     //   代わりに、コラムの本文の終わりに、話に合う売り案件の頁への1行の入口を HTML に焼く（scripts/add_column_market_entry.py・placement col-end。読み始めの1行は 2026-12-17 にやめた）。
     function thanksKind() {                                                       // 送信後の頁（日本語）: 用件と直前の頁で決める
       var q = null;
+      if (SELLER_VIEW) return '';                                                 // 売る方の送信後は帯なし
       try { q = new URLSearchParams(window.location.search); } catch (err) { q = null; }
       if (q && q.get('type') === 'land') return '';
       var ref = '';
       try { ref = document.referrer ? new URL(document.referrer).pathname.replace(/\.html$/, '') : ''; } catch (err) { ref = ''; }
       if (prev === '/fund' || ref === '/fund') return '';
-      return q && String(q.get('intent') || '').toLowerCase() === 'seller' ? 'needs' : 'deals';
+      return 'deals';
     }
     function stripKindEn(p) {                                                     // 英語の頁（p＝/en を外した道）。'' か 'deals'
+      if (SELLER_VIEW && p === '/thanks') return '';
       if (/^\/research(?:\/(?:data|\d{4}-\d{2}))?$/.test(p) || p === '/knowledge') return 'deals';
       if (STRIP_DEAL_PAGES_EN.indexOf(p) !== -1 || /^\/guide-[a-z0-9-]+$/.test(p)) return 'deals';
       return '';                                                                  // 英語のコラムには出さない（2026-12-02・上の説明）
@@ -2127,6 +2157,7 @@
         '<div class="scix-ft-co"><p class="scix-ft-info"><span class="scix-ft-info-in">' + info + '</span></p>' + lang + '</div>' +
         '<p class="scix-ft-copy">' + copyHtml + '</p>' +
       '</div>';
+      sellerScrub(ft);
       mktPaint(ft);   // ログイン中と分かっていれば、下の帯の「ログイン」「無料で登録」もログイン中の形に（2026-11-23）
     }
     function buildAll() {

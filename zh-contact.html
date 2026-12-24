@@ -191,7 +191,11 @@
     background: var(--gold-pale); font-weight: 500;
   }
 
-  .chip input { display: none; }
+  .chip input { position: absolute; left: 50%; bottom: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+  .chip { position: relative; }
+  .chip:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .inquiry-types.is-missing .chip { border-color: #C0392B; }
+  .inquiry-error { width: 100%; margin: 2px 0 0; font-size: 12.5px; color: #C0392B; }
 
   .submit-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -392,12 +396,10 @@
           <!-- Inquiry Type -->
           <div class="inquiry-types">
             <label>询问类型<span class="required">*</span></label>
-            <span class="chip active" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="购买项目（买方）" data-intent="buyer" checked>买方</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="卖方（出售项目·权利）" data-intent="seller">卖方（出售项目·权利）</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="服务企业（EPC·施工·运维）" data-intent="vendor">服务企业（EPC·施工·运维）</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="媒体·采访" data-intent="media">媒体·采访</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="介绍（项目·投资人）" data-intent="partner">介绍项目</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="合作·其他" data-intent="other">其他</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="出售（项目·土地·权利）" data-intent="seller" required>出售（项目·土地·权利）</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="购买" data-intent="buyer">购买</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="其他（采访·服务商·合作·介绍）" data-intent="other">其他（采访·服务商·合作·介绍）</span>
+            <p class="inquiry-error" id="inquiryError" role="alert" hidden>请选择一项询问类型。</p>
           </div>
 
           <!-- Name & Company -->
@@ -408,12 +410,12 @@
             </div>
             <div class="form-group">
               <label>公司<span class="required">*</span></label>
-              <input type="text" name="company" placeholder="公司名称" required>
+              <input type="text" name="company" placeholder="公司名称（个人请填“个人”）" required>
             </div>
           </div>
 
           <!-- Department & Title -->
-          <div class="form-row">
+          <div class="form-row" data-not-seller>
             <div class="form-group">
               <label>部门</label>
               <input type="text" name="department" placeholder="能源事业部">
@@ -436,14 +438,21 @@
             </div>
           </div>
 
+          <!-- What sellers fill in (see /intake.js) -->
+          <div id="sellerFields" hidden></div>
+
+          <!-- File box (every inquiry type) -->
+          <div id="fileBox"></div>
+
           <!-- Message -->
           <div class="form-group">
-            <label>消息</label>
+            <label id="messageLabel">消息</label>
             <textarea name="message" placeholder="请描述您的问题或兴趣。&#10;（例如：希望取得 50MW 储能项目的详细资料）"></textarea>
           </div>
 
-          <!-- web-contact (scix-dealroom2 / Resend) -->
+          <!-- web-contact (Resend) -->
           <input type="hidden" name="_form" value="contact">
+          <input type="hidden" name="persona" id="personaField" value="">
           <input type="text" name="_honey" style="display:none">
 
           <!-- Submit -->
@@ -538,26 +547,55 @@
   </div>
 </section>
 
+<script src="/intake.js"></script>
 <script>
-// ?intent=dealroom（来自 /zh）时，默认选中“申请 DealRoom”
-(function () {
-  try {
-    var q = new URLSearchParams(window.location.search);
-    if ((q.get('intent') || '').toLowerCase() === 'dealroom') {
-      var inp = document.querySelector('.chip input[data-intent="dealroom"]');
-      if (inp) toggleChip(inp.closest('.chip'));
-      var msg = document.querySelector('textarea[name="message"]');
-      if (msg && !msg.value) msg.value = '我想登记蓄电所市场（Chikudensho Market）。';
-    }
-  } catch (e) {}
-})();
+var intake = window.ScixIntake.mount({ lang: 'zh', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
 
 function toggleChip(el) {
   var chips = document.querySelectorAll('.chip');
   for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
   el.classList.add('active');
-  el.querySelector('input').checked = true;
+  var input = el.querySelector('input');
+  input.checked = true;
+  intake.choose(input.getAttribute('data-intent') || 'other');
+  setInquiryMissing(false);
 }
+
+// 用件が未選択のまま送信したときは、選択肢の所に理由を出す
+function setInquiryMissing(on) {
+  var box = document.querySelector('.inquiry-types');
+  var msg = document.getElementById('inquiryError');
+  if (box) { if (on) box.classList.add('is-missing'); else box.classList.remove('is-missing'); }
+  if (msg) msg.hidden = !on;
+}
+
+(function watchInquiry() {
+  var radios = document.querySelectorAll('input[name="inquiry"]');
+  for (var i = 0; i < radios.length; i++) {
+    radios[i].addEventListener('invalid', function () {
+      setInquiryMissing(true);
+      var box = document.querySelector('.inquiry-types');
+      if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center' });
+    });
+    radios[i].addEventListener('change', function () { if (this.checked) toggleChip(this.parentNode); });
+  }
+})();
+
+// ?type=sell・#sell（売る方に渡す住所）と ?intent= を、3つの用件に寄せる
+(function presetFromQuery() {
+  try {
+    var key = (new URLSearchParams(window.location.search).get('intent') || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (window.ScixIntake.wantsSell()) key = 'sell';
+    if (!key) return;
+    var alias = { sell: 'seller', seller: 'seller', buy: 'buyer', buyer: 'buyer', owner: 'buyer', dealroom: 'buyer' };
+    var inp = document.querySelector('.chip input[data-intent="' + (alias[key] || 'other') + '"]');
+    if (inp) toggleChip(inp.closest('.chip'));
+    if (key === 'dealroom') {
+      var msg = document.querySelector('textarea[name="message"]');
+      if (msg && !msg.value) msg.value = '我想登记蓄电所市场（Chikudensho Market）。';
+    }
+  } catch (e) {}
+})();
 
 // 入力を素のオブジェクトにする（Object.fromEntries の無い古いブラウザでも動く書き方）
 function formToObject(form) {
@@ -598,11 +636,13 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   btn.style.opacity = '0.7';
   btn.disabled = true;
 
+  intake.whenUploaded(function (text) { btn.innerHTML = text; }, function () {
+  btn.innerHTML = '提交中…';
   try {
     timer = setTimeout(function () { fail('timeout'); }, 25000);
     fetch(form.action, {
       method: 'POST',
-      body: JSON.stringify(formToObject(form)),
+      body: JSON.stringify(intake.collect(formToObject(form))),
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
@@ -616,16 +656,12 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
       if (data && data.success) {
         if (timer) clearTimeout(timer);
         settled = true;
+        var _il = document.querySelector('input[name="inquiry"]:checked');
+        var _intent = (_il && _il.getAttribute('data-intent')) || 'other';
         try {
-          var _il = document.querySelector('input[name="inquiry"]:checked');
-          var _v = (_il && _il.value) || '';
-          var _intent = (_il && _il.getAttribute('data-intent')) || (/DealRoom|Chikudensho Market|蓄电所市场/i.test(_v) ? 'dealroom' : /投资|投資家|Investor/i.test(_v) ? 'investor' :
-             /案件取得|買い手|Buyer/i.test(_v) ? 'buyer' :
-             /售|売却|査定|Seller/i.test(_v) ? 'seller' :
-             /用地|Land/i.test(_v) ? 'land' : 'other');
           if (window.gtag) gtag('event', 'generate_lead', { form_type: 'contact', intent: _intent, page_lang: (document.documentElement.lang || 'zh-CN'), transport_type: 'beacon' });
         } catch (e) {}
-        window.location.href = '/zh-thanks';
+        window.location.href = '/zh-thanks' + (_intent === 'seller' ? '?intent=seller' : '');
       } else {
         throw new Error('response');
       }
@@ -637,6 +673,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   } catch (err) {
     fail('exception');
   }
+  }, function () { btn.innerHTML = origHTML; btn.style.opacity = '1'; btn.disabled = false; });
 });
 </script>
 

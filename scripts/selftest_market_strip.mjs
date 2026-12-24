@@ -20,7 +20,7 @@
 //  ・2026-11-25（3）: 英語の頁（ナレッジ・市場ノート・英語のコラム全部・会社案内・Q&A・FAQ・用語集・柱の頁・海外の買い手向けの読み物・送信後）に英語の案件の帯
 //    （見出しとリンクは英語・カードの口は ?lang=en・行き先は /deal?id=…&lang=en と /en・印は末尾 -en・帯の中に日本語の字が出ない・英語の名前が返らない物は使わない）。
 //    英語のトップ・報道と方針と広告の着地・英語の土地の記事・中国語の頁には出さない。/en/market-data は日本語と同じく集計の段の後ろ。
-//    送信後の頁 /thanks は案件の帯、?intent=seller は買主のリクエストの帯、?type=land と /fund の送信後には出さない。
+//    送信後の頁 /thanks は案件の帯、?type=land と /fund の送信後と ?intent=seller（2026-12-24・資料を頼んだ売る方には市場の行き先を見せない）には出さない。
 //  ・2026-12-02: コラム（日・英・中）には帯を出さない（日本語のコラムの半分で比べて差が無かった）。代わりにコラムの HTML に焼いた
 //    売り案件への1行の入口（scripts/add_column_market_entry.py）を、6. で確かめる: 本文の終わりに1つだけ（2026-12-17 から題のすぐ下には置かない）・行き先は表のとおり・
 //    押すと ?src=<頁の印>&pos=end のまま（7a が替えない）・GA4 の market_click は placement=col-end・src_mark は頁の印・携帯の幅で横に広がらない
@@ -275,13 +275,21 @@ if (mine()) {
   await p.close();
 }
 // ---- 1d. 送信後の頁 ----
-for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals'], ['/thanks?intent=other', 'deals'], ['/thanks?intent=seller', 'needs']]) {
+for (const [url, kind] of [['/thanks', 'deals'], ['/thanks?intent=buyer', 'deals'], ['/thanks?intent=other', 'deals']]) {
   if (!mine()) continue;
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
-  ok(at + (kind === 'needs' ? '買主のリクエストの帯（札3枚）' : '案件の帯（カード4枚）'), s.n === 1 && s.kind === kind && (kind === 'needs' ? s.ncards === 3 && s.head === 'いま買主が探している蓄電所' && s.moreNeeds : s.cards === 4 && s.head === 'いま売りに出ている蓄電所' && s.more), JSON.stringify(s));
+  ok(at + '案件の帯（カード4枚）', s.n === 1 && s.kind === kind && s.cards === 4 && s.head === 'いま売りに出ている蓄電所' && s.more, JSON.stringify(s));
   ok(at + '送信後の札の後・下の帯のすぐ前・価格の字が無い', /scix-footer/.test(s.next) && s.end && !s.price && s.placement === 'strip' && s.afterH1, `${s.prev} / ${s.next} / ${s.end}`);
   ok(at + '送信後の案内（h1・今後の流れ）は今のまま', await p.eval(`!!document.querySelector('.thanks-card h1') && document.querySelectorAll('.thanks-card .step-item').length >= 3 && !document.querySelector('.thanks-card .mks')`));
   await p.shot('pc' + url.replace(/[\/?=]/g, '_'));
+  await p.close();
+}
+// 売る方の送信後（日・英・中）: 帯を出さず、上の帯・下の帯・本文に市場の行き先と呼び名が無い
+for (const url of ['/thanks?intent=seller', '/en/thanks?intent=seller', '/zh-thanks?intent=seller']) {
+  if (!mine()) continue;
+  const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE);
+  const m = await p.eval(`({ links: document.querySelectorAll('a[href*="dealroom"]').length, words: (document.body.innerText.match(/蓄電所マーケット|ベスマ|DealRoom|储能电站市场|BESS Market/gi) || []).length })`);
+  ok(`[${url}] 帯を出さない・部品も読まない・市場の行き先と呼び名が無い`, s.n === 0 && !s.loaded && s.slot === 0 && m.links === 0 && m.words === 0, JSON.stringify({ ...s, ...m }));
   await p.close();
 }
 if (mine()) {
@@ -326,7 +334,7 @@ if (mine()) {
 }
 
 // ---- 3. 口が読めない・0枚のとき ----
-for (const cards of ['fail', 'empty']) for (const url of ['/research/' + fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1)[0], '/company', '/market-data', '/sourcing', '/en/knowledge', '/en/company', '/en/market-data', '/thanks', '/thanks?intent=seller']) {
+for (const cards of ['fail', 'empty']) for (const url of ['/research/' + fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1)[0], '/company', '/market-data', '/sourcing', '/en/knowledge', '/en/company', '/en/market-data', '/thanks']) {
   if (!mine()) continue;
   const p = await page({ cards }); await p.go(BASE + url); const s = await p.eval(STATE);
   ok(`[${url} 口が ${cards}] 何も出さない（枠も見出しも・仮の枠も残さない）`, s.loaded && s.n === 0 && s.slot === 0 && !(await p.eval(`!!document.querySelector('.mks-wrap, .mks-h, html[data-mks]')`)), JSON.stringify(s));
@@ -336,7 +344,7 @@ for (const cards of ['fail', 'empty']) for (const url of ['/research/' + fs.read
 // ---- 4. 印と GA4 ----
 for (const [url, mark] of [['/research', 'site-research'], ['/knowledge', 'knowledge'],
   ['/company', 'site-company'], ['/market-data', 'site-market-data'], ['/en/market-data', 'site-market-data-en'], ['/sourcing', 'site-sourcing'], ['/for/major', 'site-for-major'], [guides[0], 'site-' + guides[0].slice(1)], ['/qa', 'site-qa'],
-  ['/thanks', 'site-thanks'], ['/thanks?intent=seller', 'site-thanks'], ['/en/thanks', 'site-thanks-en'], ['/en/company', 'site-company-en'], ['/en/knowledge', 'knowledge-en'], ['/en/research', 'site-research-en'],
+  ['/thanks', 'site-thanks'], ['/en/thanks', 'site-thanks-en'], ['/en/company', 'site-company-en'], ['/en/knowledge', 'knowledge-en'], ['/en/research', 'site-research-en'],
   [enGuides[0], 'site-' + enGuides[0].slice('/en/'.length) + '-en'], ['/en/market-entry-guide', 'site-market-entry-guide-en']]) {
   if (!mine()) continue;
   const p = await page(); await p.go(BASE + url);
@@ -350,7 +358,7 @@ for (const [url, mark] of [['/research', 'site-research'], ['/knowledge', 'knowl
     }
     return { src: out, paths, ev: window.__ev.map((e) => e.placement + ':' + e.src_mark), link: window.__ev.map((e) => e.link_path) };
   })()`);
-  if (url === '/sourcing' || url === '/thanks?intent=seller') ok(`[${url}] 行き先はマーケットの /needs（札は ?need=<番号> つき）`, JSON.stringify(r.paths) === JSON.stringify(['/needs?need', '/needs']) && r.link.every((x) => x === '/needs'), JSON.stringify(r));
+  if (url === '/sourcing') ok(`[${url}] 行き先はマーケットの /needs（札は ?need=<番号> つき）`, JSON.stringify(r.paths) === JSON.stringify(['/needs?need', '/needs']) && r.link.every((x) => x === '/needs'), JSON.stringify(r));
   else if (url.indexOf('/en/') === 0) ok(`[${url}] 行き先は英語のトップのカードと同じ（札は /deal・一覧は /en）`, JSON.stringify(r.paths) === JSON.stringify(['/deal', '/en']), JSON.stringify(r));
   else ok(`[${url}] 行き先は今までどおり（札は /deal・一覧は /）`, JSON.stringify(r.paths) === JSON.stringify(['/deal', '/']), JSON.stringify(r));
   const SITE_MARK_RX = /^(top|top-card|knowledge|report(-\d{4}-\d{2})?|(col|site)-[a-z0-9][a-z0-9-]{0,40})(-en|-zh)?$/;   // dealroom の functions/_lib/open_visits.ts と同じ
@@ -361,10 +369,10 @@ for (const [url, mark] of [['/research', 'site-research'], ['/knowledge', 'knowl
 
 // ---- 5. 携帯の幅 ----
 for (const url of ['/research', '/knowledge', '/company', '/market-data', '/en/market-data', '/sourcing', '/qa', '/for/major', guides[0], '/faq',
-  '/thanks', '/thanks?intent=seller', '/en/thanks', '/en/company', '/en/knowledge', '/en/market-entry-guide', '/en/primer', '/en/qa']) {
+  '/thanks', '/en/thanks', '/en/company', '/en/knowledge', '/en/market-entry-guide', '/en/primer', '/en/qa']) {
   if (!mine()) continue;
   const p = await page({ w: 375, h: 812, mobile: true }); await p.go(BASE + url); const s = await p.eval(STATE);
-  ok(`[${url} 375px] 帯が出る・頁が横に広がらない`, s.n === 1 && (url === '/sourcing' || url === '/thanks?intent=seller' ? s.ncards === 3 : s.cards === 4) && s.scrollW <= s.W, JSON.stringify(s));
+  ok(`[${url} 375px] 帯が出る・頁が横に広がらない`, s.n === 1 && (url === '/sourcing' ? s.ncards === 3 : s.cards === 4) && s.scrollW <= s.W, JSON.stringify(s));
   await p.shot('sp' + url.replace(/[\/?=]/g, '_'));
   await p.close();
 }
