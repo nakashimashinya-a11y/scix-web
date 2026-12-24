@@ -29,6 +29,8 @@
     同じ読みから本文を取り出し、載せない物の検査を通れば1本の頁も作る（通らなければ訳を出して、一覧の行だけ足す）。
     読めない所で足すときだけ --no-fetch（配信済みを自分の目で確かめてから。本文は取らない＝頁は後から body で作る）。
     この Mac から配信先につながらないときは、ブラウザで保存した配信先の頁を --html で渡す。
+  - --file /手元の/道.xlsx（何本でも）は計算の元の Excel と PDF。newsroom/files/<slug>/ へ写し、頁の「計算の元のデータ」に出す（2026-12-24）。
+    検査（scripts/newsroom_files.py）で落ちた物は付けずに、訳を1行出す（本そのものは足す）。後から付けるのは body --id <id> --file …。
   - --image /research/2026-12/f4.png は本文が指す自社の頁の図（リポジトリに在る画像だけ）。--market は話題に合う蓄電所マーケットの入口。
   - 英語で配信した本は --lang en（頁は /en/newsroom/<slug>）。同じ発表の日本語の本があれば --alt <その id> で対にする。
   - 同じ発表を2つの配信先で出した本（題がもう在る行と同じ・配信先が違う）は、後から足す方を自動で「一覧の行だけ」にする
@@ -74,13 +76,14 @@ import urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
+import newsroom_files as NF  # noqa: E402  計算の元のファイル（Excel と PDF）の検査と置き場
 import newsroom_pages as NP  # noqa: E402  1本ごとの頁（取り出し・載せない物の検査・頁）
 
 DATA = os.path.join(ROOT, "scripts", "data", "newsroom", "releases.json")
 BODY_DIR = os.path.join(ROOT, "scripts", "data", "newsroom", "body")   # 1本ごとの本文（<id>.json）
 PAGE_DIRS = ("newsroom", "en/newsroom")                                # 1本ごとの頁の置き場（この台本だけが書く）
 REC_KEYS = {"id", "date", "outlet", "url", "title", "page", "lang", "alt", "nopage"}   # nopage＝1本の頁にしない訳（一覧の行だけ）
-BODY_KEYS = {"id", "source", "published", "posted", "modified", "title", "subtitle", "blocks", "image", "market", "allow"}
+BODY_KEYS = {"id", "source", "published", "posted", "modified", "title", "subtitle", "blocks", "image", "market", "allow", "files"}   # files＝計算の元の Excel と PDF（newsroom_files.py）
 MEDIA = os.path.join(ROOT, "scripts", "data", "newsroom", "media.json")   # メディアでの紹介（当社の発表をもとに媒体が書いた記事の行）
 MEDIA_KEYS = {"id", "date", "outlet", "title", "url", "release", "lang", "allow"}   # release＝元になった当社の発表の id・allow は本文と同じ形
 MEDIA_OWN = ("サイエンスエックス", "ScienceX", "蓄電所マーケット")       # 記事の頁に在るはずの当社の名前（空白を詰めて見る）
@@ -561,7 +564,7 @@ def body_problems_for(b: dict, r: dict) -> list:
 
 def body_file_problems(d: dict) -> list:
     """1本ごとの本文（body/<id>.json）の全部を点検する。"""
-    out = []
+    out, hrefs = [], []
     by_id = {r.get("id"): r for r in d.get("releases", [])}
     names = sorted(os.listdir(BODY_DIR)) if os.path.isdir(BODY_DIR) else []
     for fn in names:
@@ -580,7 +583,9 @@ def body_file_problems(d: dict) -> list:
         if r.get("nopage"):
             out.append(f"body/{fn}: 頁にしないと決めた本（nopage）に本文がある")
             continue
-        out += [f"body/{fn}: {why}" for why in body_problems_for(b, r)]
+        out += [f"body/{fn}: {why}" for why in body_problems_for(b, r) + NF.entry_problems(b, NP.slug_of(r), ROOT)]
+        hrefs += [str(f.get("href")) for f in b.get("files") or [] if isinstance(f, dict)]
+    out += [f"{p}: 置いてあるのに、どの頁からも指されていないファイル" for p in NF.strays(hrefs, ROOT)]
     return out
 
 
@@ -995,7 +1000,7 @@ def page_ctx(d: dict, r: dict, b: dict) -> dict:
     return {"L": c, "css": CSS, "ga": ga_tag.TAGS, "font": FONT,
             "footer": open(os.path.join(PARTS, f"footer.{lg}.part"), encoding="utf-8").read().rstrip("\n"),
             "org_id": ORG_ID, "outlet_name": OUTLETS[r["outlet"]][0], "date": disp_date, "related": related,
-            "image": b.get("image"), "alt_path": NP.page_path(alt) if alt and has_page(alt) else ""}
+            "files": NF.rows(b, ROOT), "image": b.get("image"), "alt_path": NP.page_path(alt) if alt and has_page(alt) else ""}
 
 
 def page_problems(text: str, r: dict, b: dict) -> list:
@@ -1083,6 +1088,8 @@ def stale_pages(want: dict) -> list:
 def build(check: bool) -> int:
     d = load()
     bad = problems(d) + media_problems(load_media(), d)
+    for n in NF.NOTES:
+        print(n)
     for b in bad:
         print("決まりに触れる:", b)
     if bad:
@@ -1161,7 +1168,7 @@ def fetch_ok(url: str, title: str, html_file: str = ""):
 
 def make_body(r: dict, page_text: str, old: dict | None = None, image: dict | None = None, market: str = ""):
     """配信先の頁の中身から、1本の本文を作って点検する。(本文, 訳の並び)。訳があれば頁にしない。
-    old（前に作った本文）があれば、当サイトに載せた日・人が決めた図と入口と allow を引き継ぐ。"""
+    old（前に作った本文）があれば、当サイトに載せた日・人が決めた図と入口と allow・計算の元のファイルを引き継ぐ。"""
     ex = NP.extract(r["outlet"], page_text)
     if not ex["blocks"]:
         return None, ["配信先の頁に、本文の入れ物が見つからない（配信先の頁の作りが変わった）"]
@@ -1172,13 +1179,23 @@ def make_body(r: dict, page_text: str, old: dict | None = None, image: dict | No
         b["modified"] = today_jst()
     elif old.get("modified"):
         b["modified"] = old["modified"]
-    for k, v in (("image", image or old.get("image")), ("market", market or old.get("market")), ("allow", old.get("allow"))):
+    for k, v in (("image", image or old.get("image")), ("market", market or old.get("market")), ("allow", old.get("allow")), ("files", old.get("files"))):
         if v:
             b[k] = v
     bad = []
     if squash(ex["title"]) and squash(ex["title"]) != squash(r["title"]):
         bad.append("配信先の頁の題が、一覧の題と違う")
     return b, bad + body_problems_for(b, r)
+
+
+def attach_files(body: dict, r: dict, paths) -> list:
+    """手元の Excel・PDF を検査して、body の files に足す。足した住所の並び。付けなかった物は、訳を1行ずつ出す（本そのものは足す）。"""
+    done, bad = NF.attach(body, NP.slug_of(r), paths or [], ROOT, lang_of(r))
+    for href in done:
+        print("ファイルを付けた:", href)
+    for name, why in bad:
+        print(f"ファイルを付けない: {name}: {why}")
+    return done
 
 
 def cmd_add(a) -> int:
@@ -1224,10 +1241,14 @@ def cmd_add(a) -> int:
         if why:
             print("1本の頁は作らない（一覧の行だけ）:", " ／ ".join(why))
         else:
+            attach_files(body, rec, a.file)
             save_body(body)
             print("1本の頁:", NP.page_path(rec))
     else:
         print("1本の頁は作っていない（配信先を読んでいない）。後から: build_newsroom.py body --id", rec["id"])
+    if a.file and not has_page(rec):
+        for p in a.file:
+            print(f"ファイルを付けない: {os.path.basename(p)}: 1本の頁が無い（一覧の行だけの本には、置く所が無い）")
     return build(check=False)
 
 
@@ -1261,6 +1282,9 @@ def cmd_body(a) -> int:
             print(f"頁にしない: {r['id']}: " + " ／ ".join(bad))
             skipped += 1
             continue
+        was = NF.digest(body, ROOT)
+        if a.file and attach_files(body, r, a.file) and NF.digest(body, ROOT) != was:
+            body["modified"] = today_jst()                    # 頁に出す物が増えた・替わった
         if body != load_body(r["id"]):
             save_body(body)
             made += 1
@@ -1335,6 +1359,7 @@ def main() -> int:
     p.add_argument("--alt", help="同じ発表を別の言葉で配信した本の id（互いを対にする）")
     p.add_argument("--image", help="本文が指す自社の頁の図（リポジトリに在る PNG。例 /research/2026-12/f4.png）")
     p.add_argument("--market", help="話題に合う蓄電所マーケットの入口（例 https://dealroom.scix.co.jp/catalog/area/chugoku）")
+    p.add_argument("--file", action="append", default=[], help="計算の元のファイル（手元の .xlsx・.pdf。何本でも。検査で落ちた物は付けずに訳を出す）")
     p = sub.add_parser("body", help="もう一覧に在る本の1本の頁を、配信先の頁から作る・作り直す")
     p.add_argument("--id", help="1本だけ")
     p.add_argument("--missing", action="store_true", help="本文をまだ持っていない本の全部")
@@ -1342,6 +1367,7 @@ def main() -> int:
     p.add_argument("--html-dir", help="保存してある配信先の頁の置き場（<id>.html）")
     p.add_argument("--image", help="本文が指す自社の頁の図（--id と使う）")
     p.add_argument("--market", help="話題に合う蓄電所マーケットの入口（--id と使う）")
+    p.add_argument("--file", action="append", default=[], help="計算の元のファイル（手元の .xlsx・.pdf。--id と使う）")
     p.add_argument("--sleep", type=float, default=2.0, help="配信先を続けて読むときの間（秒）")
     p = sub.add_parser("media-add", help="「メディアでの紹介」に、当社の発表をもとに媒体が書いた記事を1行足す")
     p.add_argument("--outlet", required=True, help="媒体の名前（頁に出す字。記事の頁に出ている媒体の名前のまま）")
@@ -1358,8 +1384,8 @@ def main() -> int:
     if a.cmd == "media-add":
         return cmd_media_add(a)
     if a.cmd == "body":
-        if (a.html or a.image or a.market) and not a.id:
-            raise SystemExit("--html・--image・--market は --id と使う")
+        if (a.html or a.image or a.market or a.file) and not a.id:
+            raise SystemExit("--html・--image・--market・--file は --id と使う")
         return cmd_body(a)
     return build(check=a.check)
 

@@ -298,8 +298,8 @@ RULES = [
     ("住所・地番・座標", re.compile(r"地番|番地|丁目|%s\s*番\s*%s|字[一-龥]{1,6}%s|[23]\d\.\d{3,}\s*[,、，]\s*1[234]\d\.\d{3,}" % (NUM, NUM, NUM))),
     ("市区町村（都道府県より細かい所）", re.compile(r"(?:都|道|府|県)[一-龥ァ-ヶー][一-龥ぁ-んァ-ヶー]{0,6}?(?:市|郡|町|村|区)(?![場街況販町])")),
     ("案件の番号", re.compile(r"(?<![A-Za-z])(?:S?HV|UR|GT)[-‐－]?\d{1,4}(?!\d)")),
-    # 「仕様」「同様」は名前ではない（名前の終わりに来ない字＝仕・同 の直後の「様」だけ外す。ほかの字の後の「様」は今までどおり止める）
-    ("人の名前（敬称つき）", re.compile(r"[一-龥ァ-ヶー]{1,6}\s?(?:(?<![仕同])様|さん)(?![々子式ま])|[一-龥]{1,4}\s?[一-龥]{1,4}氏")),
+    # 「仕様」「同様」「皆様」「空模様」は名前ではない（名前の終わりに来ない字＝仕・同・皆・模 の直後の「様」だけ外す。ほかの字の後の「様」は今までどおり止める）
+    ("人の名前（敬称つき）", re.compile(r"[一-龥ァ-ヶー]{1,6}\s?(?:(?<![仕同皆模])様|さん)(?![々子式ま])|[一-龥]{1,4}\s?[一-龥]{1,4}氏")),
     ("社内の語", re.compile(r"社内メモ|内部参考|仕入値|owner限定|売主名|元付")),
 ]
 NG_FILE_ENV = "SCIX_NG_WORDS_FILE"
@@ -371,6 +371,7 @@ PG = {
         cite_p="この発表の数字や図表は、出典を書いていただければ、許諾の連絡なしにお使いいただけます。出典は、次のように書いてください。",
         cite_fmt="出典：サイエンスエックス株式会社『{title}』（{date}）{url}",
         cite_more=("引用・転載ガイド（出典の書き方・図表・埋め込みコード）を見る →", "/press"),
+        file_h="計算の元のデータ", file_label={"xlsx": "計算の元の数と図", "pdf": "印刷して読める資料"}, file_size="（{kind}・{size}）",
         data_h="関係する頁とデータ", data_page="関係する頁: ", csv="（CSV）",
         outlet_h="配信先", outlet_p="この発表は、{date}に {outlet} で配信しました。", outlet_a="{outlet} の頁を見る ↗",
         mk_h="蓄電所マーケット",
@@ -388,6 +389,7 @@ PG = {
         cite_p="You may use the figures and charts in this release without asking permission, as long as you credit the source. Please credit it as follows.",
         cite_fmt="Source: Science X Inc., \"{title}\" ({date}), {url}",
         cite_more=("See the Citation & Press Guide (how to cite, charts, embed code) →", "/en/press"),
+        file_h="Source data for the figures", file_label={"xlsx": "Source figures and charts", "pdf": "Printable document"}, file_size=" ({kind}, {size})",
         data_h="Related page and data", data_page="Related page: ", csv=" (CSV)",
         outlet_h="Distribution", outlet_p="This release was distributed on {date} through {outlet}.", outlet_a="See it on {outlet} ↗",
         mk_h="Chikudensho Market",
@@ -400,6 +402,7 @@ PG = {
     ),
 }
 
+FILE_KIND = {"xlsx": "Excel", "pdf": "PDF"}
 PAGE_CSS = """.pr-hero{padding:56px 0 30px;background:linear-gradient(160deg,var(--white) 0%,var(--off-white) 60%,#EEEEEC 100%)}
 .pr-hero h1{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;color:var(--navy);line-height:1.55;margin-bottom:14px;max-width:860px}
 .pr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:.86rem;color:var(--text-2)}
@@ -508,7 +511,8 @@ def eprx_line(r: dict, lg: str) -> str:
 
 def render_page(r: dict, body: dict, c: dict) -> str:
     """プレスリリース1本の頁。c は build_newsroom.py が渡す部品:
-    L（一覧の頁の言葉）・css・ga・font・footer・org_id・site_id・outlet_name・date(ymd, lg)・related(href, title, csvs)・image・alt_path。"""
+    L（一覧の頁の言葉）・css・ga・font・footer・org_id・site_id・outlet_name・date(ymd, lg)・related(href, title, csvs)・image・alt_path・
+    files（計算の元のファイル [(住所, 種類, 字, 大きさ)]。無い本は段そのものを出さない）。"""
     lg = "en" if r.get("lang") == "en" else "ja"
     g, li = PG[lg], c["L"]
     e = lambda s: html.escape(s, quote=True)  # noqa: E731
@@ -561,6 +565,8 @@ def render_page(r: dict, body: dict, c: dict) -> str:
     rel_ext = "" if rel_href.startswith("/") else ' rel="noopener"'
     data_rows = f'<li>{e(g["data_page"])}<a href="{e(rel_href)}"{rel_ext}>{e(rel_title)}</a></li>\n' + "".join(
         f'<li><a href="{e(p)}" download>{e(t)}{e(g["csv"])}</a></li>\n' for p, t in csvs)
+    files = "".join(f'<li><a href="{e(p)}" download>{e(t)}</a>{e(g["file_size"].format(kind=FILE_KIND[k], size=size))}</li>\n' for p, k, t, size in c.get("files") or [])
+    file_html = f'<h3 class="md-s" id="files">{e(g["file_h"])}</h3>\n<ul class="nr-dl">\n{files}</ul>\n' if files else ""
     cite = g["cite_fmt"].format(title=title, date=date, url=url)
     mk = market_entry(r, body, lg)
     return f"""<!DOCTYPE html>
@@ -620,7 +626,7 @@ def render_page(r: dict, body: dict, c: dict) -> str:
 <p class="md-lead">{e(g['cite_p'])}</p>
 <p class="pr-cite">{e(cite)}</p>
 <p class="md-more"><a href="{g['cite_more'][1]}">{e(g['cite_more'][0])}</a></p>
-<h3 class="md-s">{e(g['data_h'])}</h3>
+{file_html}<h3 class="md-s">{e(g['data_h'])}</h3>
 <ul class="nr-dl">
 {data_rows}</ul>
 </div></section>
