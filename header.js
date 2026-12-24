@@ -480,6 +480,25 @@
     'html[lang^=zh] .scix-dd-head{font-family:"Inter Tight",' + ZH_FONT + '}';
   // 〜1100px の言葉の切り替え（国旗だけ・見た目は高さ 26px のまま）: 押せる所を上下に広げて 38px に（2026-11-23）
   css += '\n@media(max-width:' + BP + 'px){.scix-lang a{position:relative}.scix-lang a::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}}';
+
+  // 読み物の頁の、幅 1000px 未満の帯だけに出す小さな入口「売り案件」（2026-12-24・data-placement="headerlink"）。
+  // 読み物の宣伝は中身を全部読み終えた後ろにだけ置く（O16-72）ので、本文・題・要約・図の近くには足さない。帯の中＝言葉の切り替えと三本線の間に1つだけ。帯の高さ（52px）は変えない。
+  // 出す頁: コラム・柱の頁・ナレッジ・用語集・よくある質問・市場リサーチ（日英中）。トップ・/lp・/contact・/sell-form・会社の頁などには出さない（HTML にも書かない）。
+  // 狭い幅では、この頁だけ（.has-hl）国旗と左右の余白を少し詰める＝320px でも ロゴ → 国旗 → 入口 → 三本線 が1段に並ぶ（ロゴの大きさは変えない）。規則の頭に .scix-header を付けるのは、英語の国旗の規則（html[lang="en"] .scix-lang a）に負けないため。
+  // 行き先はマーケットの公開の一覧（/・英語と中国語は /en）。押した数は GA4 の market_click・placement=headerlink（どの頁かは from_path）、マーケットの来訪の印は src=site-headerlink（-en・-zh）。
+  var READ_RX = /^\/(?:knowledge|glossary|qa|faq|research)$|^\/(?:column-|guide-|research\/)/;
+  var showHl = READ_RX.test(loc);
+  css += '\n.scix-hl{display:none}' +
+    '\n@media(max-width:999px){' +
+    '.scix-header.has-hl .scix-lang{margin-right:8px}' +
+    '.scix-header.has-hl a.scix-hl{display:inline-flex;align-items:center;position:relative;flex:0 0 auto;height:30px;margin:0 12px 0 0;padding:0 10px;border:1.5px solid #C9D2E3;border-radius:999px;background:#fff;color:#1F2A48;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;text-decoration:none}' +
+    '.scix-header.has-hl a.scix-hl::after{content:"";position:absolute;left:-3px;right:-5px;top:-9px;bottom:-9px}' +   // 押せる所は、見た目より上下に広い（45px ほど）
+    '.scix-header.has-hl a.scix-hl:focus-visible{outline:3px solid #C2560A;outline-offset:2px}' +
+    '}' +
+    '\n@media(max-width:479px){.scix-header.has-hl .scix-lang a{padding:4px 5px}.scix-header.has-hl .scix-flag{width:24px;height:16px}.scix-header.has-hl a.scix-hl{height:28px;margin-right:10px;padding:0 8px;font-size:12px}}' +
+    '\n@media(max-width:380px){.scix-header.has-hl .scix-lang a{padding:4px}.scix-header.has-hl .scix-flag{width:22px;height:15px}}' +
+    '\n@media(max-width:368px){.scix-header.has-hl .scix-header-inner{padding:0 16px}}' +
+    '\n@media(max-width:340px){.scix-header.has-hl .scix-header-inner{padding:0 12px}.scix-header.has-hl .scix-lang{margin-right:6px}.scix-header.has-hl .scix-lang a{padding:4px 3px}.scix-header.has-hl .scix-flag{width:20px;height:13px}.scix-header.has-hl a.scix-hl{margin-right:8px;padding:0 6px;font-size:11px}}';
   // 中国語の頁で Noto Sans SC を読んでいない頁（zh-faq・zh-glossary・zh-qa）には、帯の字のためにここで読む
   if (isZh && !document.querySelector('link[href*="Noto+Sans+SC"]')) {
     var scLink = document.createElement('link');
@@ -883,11 +902,15 @@
     '</div>'
   ].join('\n');
 
+  // 読み物の頁の帯の入口（幅 1000px 未満だけ・見た目と決まりは上の .scix-hl）
+  var headLink = showHl ? '  <a class="scix-hl" target="_top" data-placement="headerlink" href="https://dealroom.scix.co.jp/' + (isJa ? '' : 'en') + '" aria-label="' +
+    (isEn ? 'For sale: battery storage projects on Chikudensho Market' : (isZh ? '出售项目（蓄电所市场的列表・英文）' : '売り案件（蓄電所マーケットの一覧）')) + '">' + (isEn ? 'For sale' : (isZh ? '出售项目' : '売り案件')) + '</a>' : '';
+
   var burgerLabel = isEn ? 'Open menu' : (isZh ? '开启菜单' : 'メニューを開く');
   var navLabel = isEn ? 'Main navigation' : (isZh ? '主导航' : 'メインナビゲーション');
 
   var header = document.createElement('header');
-  header.className = 'scix-header' + (isJa ? ' is-ja' : '');   // 日本語は名前が長いので、狭い幅（1101〜1279）で名前を枠の上の縁の見出しにする（CSS の .is-ja）
+  header.className = 'scix-header' + (isJa ? ' is-ja' : '') + (showHl ? ' has-hl' : '');   // 日本語は名前が長いので、狭い幅（1101〜1279）で名前を枠の上の縁の見出しにする（CSS の .is-ja）
   header.id = 'scix-header';
   header.innerHTML = [
     '<div class="scix-header-overlay" id="scix-header-overlay"></div>',
@@ -900,6 +923,7 @@
     '  </nav>',
        authHtml('scix-auth'),
        langSwitch,
+       headLink,
     '  <button class="scix-header-burger" id="scix-header-burger" aria-label="' + burgerLabel + '" aria-expanded="false" aria-controls="scix-header-nav">',
     '    <span></span><span></span><span></span>',
     '  </button>',
@@ -1432,7 +1456,7 @@
   //      コラム col-<slug>／市場ノート report・report-<YYYY-MM>／ナレッジの一覧 knowledge／トップ top／ほかは site-<頁>。英語は末尾に -en、中国語は -zh。
   //      頁を読み込んだ時点では href を変えない（検索エンジンが読むリンクは今のまま）。
   //  7b. GA4: マーケットへのリンクが押されたら market_click を1回（from_path・src_mark・placement＝header/card/hero/body/end/footer・link_path。
-  //      画面が差し込む置き場は strip（案件の帯＝7g）と area-row（その帯の中の管区の1行）。
+  //      画面が差し込む置き場は strip（案件の帯＝7g）と area-row（その帯の中の管区の1行）。読み物の頁のスマホの帯の入口「売り案件」は headerlink（.scix-hl・2026-12-24）。
   //      COLUMN 56 の8頁と毎朝の頁の、中身を読み終えた所の管区ごとの売り案件の帯は earn-area（/earn-road.js＝7i・2026-12-16）。
   //      コラムの頁の HTML に焼いた売り案件への1行の入口は col-end（scripts/add_column_market_entry.py・2026-12-02）。
   //      前からの dr2_promo_click・dr2_register_click（各頁の onclick）は内訳として残し、legacy_event・legacy_target に写す＝マーケットへの送客は market_click だけで数える（足さない）。
@@ -1481,13 +1505,16 @@
     // col-end＝コラムの本文の終わりの、話に合う売り案件の頁への1行の入口（HTML に焼いてある・scripts/add_column_market_entry.py・2026-12-02。
     // リンクには焼いた時に ?src=<頁の印>&pos=end が付いている＝7a は替えない）。どれも出所の印は STRIP_MARK、GA4 の placement はこの値。
     // earn-area＝稼ぎの頁を読み終えた所の、管区ごとの売り案件の帯（/earn-road.js・7i・2026-12-16）。topic-band＝同じ部品の話題の帯（7i の TOPIC_COL・2026-12-17）。
-    var OWN_PLACEMENT = { 'strip': 1, 'area-row': 1, 'col-end': 1, 'earn-area': 1, 'topic-band': 1 };
+    // headerlink＝読み物の頁の、幅 1000px 未満の帯の入口「売り案件」（.scix-hl・2026-12-24）。これだけは出所の印も入口の名（site-headerlink）＝マーケットの来訪の表で、この入口から来た人が分かる
+    var OWN_PLACEMENT = { 'strip': 1, 'area-row': 1, 'col-end': 1, 'earn-area': 1, 'topic-band': 1, 'headerlink': 1 };
+    var HL_MARK = 'site-headerlink' + langSfx;
     function ownPlacement(a) {
       var h = a && a.closest ? a.closest('[data-placement]') : null, v = h ? h.getAttribute('data-placement') : '';
       return OWN_PLACEMENT[v] === 1 ? v : '';
     }
     function markOf(a) {
       if (!a || !a.closest) return MARK;
+      if (a.closest('[data-placement="headerlink"]')) return HL_MARK;
       if (ownPlacement(a)) return STRIP_MARK;
       return a.closest('[data-placement="card"]') ? CARD_MARK : MARK;
     }
