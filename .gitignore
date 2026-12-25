@@ -1,6 +1,9 @@
 .wrangler/
 .vercel/
 *.zip
+# 書式・手引き（/templates）で配る「まとめて落とす」zip は載せる（scripts/build_templates.py が作る）
+!files/kinrin/*.zip
+!files/forms/*.zip
 enaris.txt
 .DS_Store
 __pycache__/

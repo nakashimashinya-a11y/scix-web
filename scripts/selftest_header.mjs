@@ -134,7 +134,7 @@ const tapLink = async (p, r) => { await p.eval('window.__dp = []'); await tap(p,
 const openMenu = async (p) => { const b = await stillRect(p, '#scix-header-burger'); await tap(p, b.x, b.y); for (let i = 0; i < 60 && !(await p.eval(`document.getElementById('scix-header').classList.contains('scix-header-open')`)); i++) await sleep(50); };
 
 for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
-  const groups = lg === 'ja' ? ['sell', 'knowledge', 'research'] : ['knowledge', 'research'];   // 2026-11-23（O16-72）: 日本語の買いたいは引き出しの無い札（マーケットの一覧へ直行）
+  const groups = lg === 'ja' ? ['sell', 'knowledge', 'research', 'co'] : ['knowledge', 'research'];   // 2026-11-23（O16-72）: 日本語の買いたいは引き出しの無い札（マーケットの一覧へ直行）
   const sel = (g) => `.scix-nav-dd[data-group=${g}] .scix-nav-dd-toggle`;
   {   // マウス（1440・hover あり）
     const p = await page({ w: 1440 }); await p.go(BASE + url); await watch(p); const at = `[マウス ${lg}] `;

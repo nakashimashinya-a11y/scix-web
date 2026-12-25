@@ -55,6 +55,7 @@ html[data-side=buy]  {--acc:#2563EB;--acc-2:#1D4ED8;--acc-soft:#EAF1FF;--h1:#BCD
 html[data-side=sell] {--acc:#EF7A1A;--acc-2:#C2560A;--acc-soft:#FFF1E3;--h1:#FFC891;--h2:#FFE2C2;--h3:#FFF3B0;--art:url(/img/market/sell.svg)}
 html[data-side=deal] {--acc:#10B981;--acc-2:#0F7A52;--acc-soft:#E3F6EC;--h1:#9EEBC8;--h2:#DDF8EA;--h3:#FFF3B8;--art:url(/img/market/deals.svg)}
 html[data-side=read] {--acc:#7C4DDB;--acc-2:#5B32B5;--acc-soft:#F2EDFF;--h1:#D4C6FF;--h2:#EFE8FF;--h3:#FFDDF0;--art:url(/img/market/how.svg)}
+html[data-side=form] {--acc:#0C8599;--acc-2:#0B6B7A;--acc-soft:#E3F5F8;--h1:#A5E3EC;--h2:#DDF5F8;--h3:#FFF0C2;--art:url(/img/site/check.svg)}   /* 書式・手引き（2026-12-25） */
 html[data-side=co]   {--acc:#2563EB;--acc-2:#1D4ED8;--acc-soft:#EAF1FF;--h1:#C7D9FF;--h2:#FFE1EF;--h3:#FFE8B0;--art:url(/img/market/hero.svg)}
 
 /* ページごとの冒頭の絵（同じ絵を何ページも使い回さない・2026-11-15 訪問者の目で歩いた点検） */

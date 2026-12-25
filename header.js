@@ -103,6 +103,7 @@
   var side = loc === '/' ? 'home'
     : /^\/(transfer|projects|investors|market-data|fund|grid-storage|request$|for\/)/.test(loc) ? 'buy'
     : /^\/(sourcing|sell-form|partners)/.test(loc) ? 'sell'
+    : /^\/template/.test(loc) ? 'form'   // 書式・手引き（/templates と /template-…・2026-12-25）
     : /^\/(knowledge|column-|guide-|report|research|glossary|qa|faq|primer|market-entry|citation)/.test(loc) ? 'read'
     : 'co';
   if (/^\/(projects|market-data)/.test(loc)) side = 'deal';
@@ -184,6 +185,7 @@
     '.scix-nav-dd[data-group=buy],.scix-mg a.scix-top-buy{--pc:#2563EB}',
     '.scix-nav-dd[data-group=sell],.scix-mg a.scix-top-sell{--pc:#C2560A}',
     '.scix-nav-dd[data-group=research],.scix-header-nav > a[data-page="/research"]{--pc:#138A62}',
+    '.scix-header-nav > a[data-page="/templates"]{--pc:#0B7285}',
     '.scix-header-nav > a:hover,.scix-header-nav > .scix-nav-dd > .scix-nav-main:hover,.scix-header-nav > .scix-nav-dd.open > .scix-nav-main{background:#F3F5FA;box-shadow:inset 0 -4px 0 var(--pc)}',
     '.scix-header-nav > a.active,.scix-header-nav > .scix-nav-dd > .scix-nav-main.active{color:var(--pc);font-weight:700;background:none;box-shadow:inset 0 -4px 0 var(--pc)}',
     '.scix-nav-sep{align-self:center;flex:0 0 auto;width:1px;height:28px;margin:0 6px 0 8px;background:#D5DCEA}',
@@ -602,7 +604,8 @@
     mail: '<rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/>',
     home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
     q: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.6V14"/><path d="M12 17.2v.1"/>',
-    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
+    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M12 10.5v6M9.4 14l2.6 2.6 2.6-2.6"/>'
   };
   function ic(k) { return '<svg class="scix-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">' + ICON[k] + '</svg>'; }
 
@@ -611,6 +614,7 @@
     knowledge: ['/knowledge', '/qa', '/grid-storage', '/glossary', '/column-somosomo', '/primer', '/market-entry-guide'],
     buy:   ['/transfer', '/fund', '/investors', '/for/sme', '/for/major', '/market-data'],
     sell:  ['/sourcing', '/sell-form', '/partners', '/for/dealers'],
+    co: ['/company', '/contact', '/nakashima', '/newsroom', '/privacy'],   // 日本語の「会社案内・お問い合わせ」の引き出し（2026-12-25）
     research: ['/research']   // 2026-11-25: 市場の頁は /research の下へ（入口＝月号の一覧）。2026-11-23: 市場の頁は速報（/research/flash）と月号（/research/<月>）の2本だけ。売り案件の市場データは「買いたい」へ戻した
   };
 
@@ -705,8 +709,13 @@
       // 「2MW の蓄電所は、どこで、いくら稼げるか」（8頁・住所は /column-bess-earnings のまま）をナレッジのコラムから市場リサーチの柱へ。字は頁の h1（O16-27）。引き出しはこの3つまで（O16-72）
       ['/column-bess-earnings', '2MW の蓄電所は、どこで、いくら稼げるか']
     ], 'chart'),
-    '<a href="/company"  data-page="/company">' + ic('co') + '<span>会社案内</span></a>',
-    '<a href="/contact"  data-page="/contact">' + ic('mail') + '<span>お問い合わせ</span></a>'
+    // 2026-12-25 中島「このテンプレート集は多分実務で使うからコラムとは別だよね。どうホームページにする？」→「作って」: 実務で使う物の棚 /templates（scripts/build_templates.py）。
+    // 札の数は増やさない（O16-72）: 会社案内とお問い合わせを1つの引き出しにまとめて、空いた所へ。引き出しは付けない（書式を足しても、この帯は変えなくてよい）。書式は日本語だけなので、英語・中国語の帯は今のまま
+    '<a href="/templates" data-page="/templates">' + ic('doc') + '<span>書式・手引き</span></a>',
+    ddNav('co', '会社案内・お問い合わせ', '/company', [
+      ['/company', '会社案内'],
+      ['/contact', 'お問い合わせ']
+    ], 'co')
   ];
 
   // 2026-11-22: ログイン・無料で登録は頁の案内ではなく利用者の操作なので、メニューの並びから外し、右端（言語の切り替えの手前）に隣り合わせで置く。
@@ -1187,6 +1196,9 @@
       links[i].classList.add('active');
     }
     if (page === '/column-bess-earnings' && isEarn) {
+      links[i].classList.add('active');
+    }
+    if (page === '/templates' && loc.indexOf('/template-') === 0) {
       links[i].classList.add('active');
     }
   }
@@ -1990,7 +2002,8 @@
       // 2026-11-23（O16-72）: 列ごとに4つまで。上の帯から外した行き先の受け皿。売りたいの列の先頭は「蓄電所を出す（無料）」
       { k: 'buy', h: '買いたい', items: [['/transfer', '買うまでの流れ・買い方3つ'], ['/fund', 'ファンドで持つ'], ['/investors', '系統用蓄電池への投資'], ['/market-data', '系統用蓄電池の売り案件 市場データ']] },
       { k: 'sell', h: '売りたい', items: [[MKT + '/start/sell', '蓄電所を出す（無料）'], ['/sell-form', '当社に無料で売却査定'], ['/sourcing', '売るまでの流れ'], ['/partners', '案件・投資家を紹介する']] },
-      { k: 'knowledge', h: 'ナレッジ', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/qa', '入門Q&amp;A'], ['/grid-storage', '蓄電池事業のしくみ'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
+      // 2026-12-25: 書式・手引き（/templates）を入れ、上の帯の引き出しにある入門Q&A を外した（列は4つまで＝O16-72）
+      { k: 'knowledge', h: 'ナレッジ・書式', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/templates', '書式・手引き'], ['/grid-storage', '蓄電池事業のしくみ'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
       // 2026-12-20: 上の帯と同じ3つ（見通し・月号・2MW の蓄電所）＋マーケットの管区ごとの稼ぎ。列は4つまでなので、推移の市場データ（/research/data）は見通し・月号・入口の頁の中から
       { k: 'research', h: '市場リサーチ', items: [['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）'], ['/column-bess-earnings', '2MW の蓄電所は、どこで、いくら稼げるか'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']] },
       // 2026-12-05 中島「せめてここには出さないと」: マーケットの「蓄電池関連の会社・団体」（相互リンクの相手を分野ごとに載せた頁）への入口を会社の列に
@@ -2003,7 +2016,7 @@
       if (/needs$|\/(en\/)?(sourcing|sell-form|partners)$/.test(n)) return 'sell';
       if (/^dealroom\.scix\.co\.jp|\/(en\/)?(transfer|investors|fund|projects)$|^\/for\/|market-data$/.test(n)) return 'buy';
       if (/research/.test(n)) return 'research';
-      if (/knowledge|qa$|faq$|glossary|grid-storage|primer|market-entry|guide-|column-/.test(n)) return 'knowledge';
+      if (/templates?|knowledge|qa$|faq$|glossary|grid-storage|primer|market-entry|guide-|column-/.test(n)) return 'knowledge';
       return 'co';
     }
     function flagSvg(code) {   // 上の帯の国旗と同じ絵。英国旗の clipPath の id は上の帯（scix-flag-uk）と重ならない名前にする
