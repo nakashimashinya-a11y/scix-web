@@ -1,14 +1,14 @@
 ---
 slug: template-hikiwatashi
 title: 蓄電所の引き渡しチェックリストと名義変更・届出の一覧（Excel・無料）｜サイエンスエックス
-h1: 蓄電所の引き渡しの1式
+h1: 引き渡しと名義の切り替えの1式
 description: 蓄電所を引き渡す日に受け取る物の確認表、電力会社の名義や保安・土地・税の届け出の一覧、引き渡しの後30日・90日・1年の確認表を無料で配ります。期限は法令の原文で確かめた物だけを書いています。登録は要りません。
 who: 購入者
 card: 受け取る物・届け出・その後の確認
 published: 2026-12-25
 modified: 2026-12-25
 order: 30
-zip: files/forms/hikiwatashi-all.zip | 蓄電所の引き渡しの1式.zip
+zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の切り替えの1式.zip
 ---
 
 

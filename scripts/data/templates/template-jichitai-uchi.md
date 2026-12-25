@@ -8,7 +8,7 @@ card: 事業者に訊く事・進み具合の台帳・問い合わせ票
 published: 2026-12-25
 modified: 2026-12-25
 order: 12
-zip: files/forms/jichitai-uchi-all.zip | 役場の中で使う1式.zip
+zip: files/forms/jichitai-uchi-all.zip | 蓄電所_役場の中で使う1式.zip
 ---
 
 ## @lead

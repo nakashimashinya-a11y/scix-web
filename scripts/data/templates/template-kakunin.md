@@ -1,14 +1,14 @@
 ---
 slug: template-kakunin
 title: 蓄電所を買う前の確認チェックリストと質問票（Excel・Word・無料）｜サイエンスエックス
-h1: 蓄電所を買う前の確認の1式
+h1: 買う前の確認の1式
 description: 系統用蓄電池を買う前に確かめる表、売り手への質問票、現地を見る日の記録を無料で配ります。土地、電力会社の手続き、機器、運転まで、取引が止まりやすい項目を上に並べました。ExcelとWordで、登録は要りません。
 who: 購入者
 card: 買う前の表・質問票・現地の記録の3点
 published: 2026-12-25
 modified: 2026-12-25
 order: 10
-zip: files/forms/kakunin-all.zip | 蓄電所を買う前の確認の1式.zip
+zip: files/forms/kakunin-all.zip | 蓄電所_買う前の確認の1式.zip
 ---
 
 
