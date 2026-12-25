@@ -216,7 +216,7 @@ READ_ART = {"ja": "記事を読む ↗", "en": "Read the article ↗", "zh": "�
 
 CSS = """
 .np-hero .np-top{display:flex;gap:20px;align-items:center;margin-bottom:10px}
-.np-hero .np-photo{flex:0 0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#fff;box-shadow:0 6px 18px rgba(31,42,72,.16);border:3px solid #fff}
+.np-hero .np-photo{flex:0 0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#fff;box-shadow:0 6px 18px rgba(31,42,72,.16);border:3px solid #fff}
 .np-hero h1{margin:4px 0 2px!important;font-size:clamp(1.7rem,3.6vw,2.5rem)!important}
 .np-hero .np-yomi{font-size:.9rem;margin:0}
 .np-hero .np-lead{font-size:1rem;line-height:1.8;max-width:880px;margin:0}

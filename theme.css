@@ -351,7 +351,7 @@ a[style*="border:1px solid #E6E6E6"]:hover{transform:translateY(-2px);box-shadow
 .hello-head .section-title{margin:12px 0 10px!important;font-size:clamp(1.8rem,3.4vw,2.6rem)!important}
 .hello-head .section-subtitle{font-size:1.02rem;line-height:1.9}
 .hello-me{display:flex;align-items:flex-end;gap:14px;justify-content:flex-end}
-.hello-me img{width:118px;height:118px;object-fit:cover;object-position:50% 12%;border-radius:50%;border:5px solid #fff;box-shadow:0 8px 20px rgba(31,42,72,.16);flex:0 0 auto;background:#EAF1FF}
+.hello-me img{width:118px;height:118px;object-fit:cover;object-position:50% 0;border-radius:50%;border:5px solid #fff;box-shadow:0 8px 20px rgba(31,42,72,.16);flex:0 0 auto;background:#EAF1FF}
 .hello-bubble{position:relative;margin:0 0 22px;background:linear-gradient(118deg,#FFE1EF,#FFE8B0);border-radius:20px 20px 20px 4px;padding:14px 18px;max-width:330px;box-shadow:0 6px 16px rgba(31,42,72,.08)}
 .hello-bubble b{display:block;font-size:1.02rem;font-weight:900;color:var(--m-ink);line-height:1.6}
 .hello-bubble span{display:block;font-size:.84rem;color:var(--m-body);line-height:1.7;margin-top:2px}
