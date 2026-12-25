@@ -22,7 +22,7 @@ zip: files/forms/kakunin-all.zip | 蓄電所_買う前の確認の1式.zip
 
 ## @tldr
 - 上ほど、取引が止まりやすい項目です。
-- 質問票は31問で、答えられない所は「無い」「確認中」と書いてもらいます。
+- 質問票は34問で、答えられない所は「無い」「確認中」と書いてもらいます。
 - 期限や面積などの数は、2026年12月25日・26日に法令や公開資料で確かめた物です。最後は電力会社や役所の窓口で確かめてください。
 
 ## いつ、だれが使うか
@@ -53,6 +53,7 @@ zip: files/forms/kakunin-all.zip | 蓄電所_買う前の確認の1式.zip
 ## 出典
 - [発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月28日。回答の1年、承諾から1か月と2か月、土地の書類が要る案件）](https://www.occto.or.jp/assets/access_nagare_20260928.pdf)
 - [接続検討回答書（高圧版）の様式 AP8（電力広域的運営推進機関・2026年10月版。工期は負担金の入金の後から）](https://www.occto.or.jp/assets/AP8_202610.docx)
+- [接続検討回答書（高圧版）の記載例（電力広域的運営推進機関・2025年4月版。充電の制限と、放電の制御の書き方）](https://www.occto.or.jp/assets/access/kentou/files/AP8_kisairei_202504.pdf)
 - [接続検討回答書（特別高圧版）の記載例 AK7（電力広域的運営推進機関・2026年10月版）](https://www.occto.or.jp/assets/AK7_kisairei_202610r.pdf)
 - [契約申込みなどの保証金の算定方法（電力広域的運営推進機関・2026年4月1日からの扱いを記載。系統用蓄電池は10%）](https://www.occto.or.jp/news/access_oshirase_2020_200917_dengen_kentou.html)
 - [工事費負担金の支払い条件の考え方 別紙（電力広域的運営推進機関・2026年3月18日更新。分割の1回目50%以上）](https://www.occto.or.jp/assets/260318_koujifutankin_besshi.pdf)
@@ -78,7 +79,10 @@ zip: files/forms/kakunin-all.zip | 蓄電所_買う前の確認の1式.zip
 - [文化財保護法 第92条・第93条](https://laws.e-gov.go.jp/law/325AC0100000214)
 - [土壌汚染対策法 第4条](https://laws.e-gov.go.jp/law/414AC0000000053)
 - [土壌汚染対策法施行規則 第22条・第25条](https://laws.e-gov.go.jp/law/414M60001000029)
-- [民法 第252条・第612条](https://laws.e-gov.go.jp/law/129AC0000000089)
+- [民法 第252条・第605条・第612条](https://laws.e-gov.go.jp/law/129AC0000000089)
+- [不動産登記法 第76条の2・第76条の5（相続や、住所と社名の変更の登記）](https://laws.e-gov.go.jp/law/416AC0000000123)
+- [都市計画法 第36条（開発の工事が終わった後の届け）](https://laws.e-gov.go.jp/law/343AC0000000100)
+- [農地法関係事務処理要領の抜粋（農林水産省。転用の許可の後の報告）](https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-102.pdf)
 - [電気事業法 第48条（工事計画の届出。e-Gov 法令検索・2026年12月26日に確認）](https://laws.e-gov.go.jp/law/339AC0000000170)
 - [騒音規制法 第21条（電気の設備の扱い）](https://laws.e-gov.go.jp/law/343AC0000000098)
 - [騒音規制法施行令 別表第一（7.5kW以上の送風機・空気圧縮機）](https://laws.e-gov.go.jp/law/343CO0000000324)
