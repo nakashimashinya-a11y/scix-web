@@ -326,8 +326,14 @@ def render(lg: str) -> str:
     footer = open(os.path.join(NR.PARTS, f"footer.{lg}.part"), encoding="utf-8").read().rstrip("\n")
     alts = "\n".join(f'<link rel="alternate" hreflang="{h}" href="{BASE}{PATHS[k]}">'
                      for h, k in (("ja", "ja"), ("en", "en"), ("zh-CN", "zh"), ("x-default", "en")))
+    # 中国語の頁は簡体字の書体を先頭に（Noto Sans JP が先だと、JP に無い簡体字だけ別の細い書体に落ちて太さがまだらになる）
+    font, css, fam = NR.FONT, NR.CSS + CSS, "'Noto Sans JP',sans-serif"
+    if lg == "zh":
+        zfam = "'Noto Sans SC'," + fam
+        font = font.replace("&display=swap", "&family=Noto+Sans+SC:wght@400;500;700;900&display=swap")
+        css, fam = css.replace(fam, zfam), zfam
     crumb = (f'<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1100px;margin:0 auto;padding:14px 24px 0;'
-             f"font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C\">"
+             f"font-family:{fam};font-size:12.5px;line-height:1.6;color:#8C8C8C\">"
              f'<a href="{c["home"][1]}" style="color:#555555;text-decoration:none">{e(c["home"][0])}</a>'
              f'<span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">{e(c["name"])}</span></nav>')
     return f"""<!DOCTYPE html>
@@ -358,10 +364,10 @@ def render(lg: str) -> str:
 <meta name="twitter:image" content="{BASE}{PHOTO}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="{NR.FONT}" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="{NR.FONT}"></noscript>
+<link rel="preload" as="style" href="{font}" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{font}"></noscript>
 <style>
-{NR.CSS}{CSS}</style>
+{css}</style>
 {NR.jsonld(ld_page)}
 {NR.jsonld(ld_bc)}
 <link rel="stylesheet" href="/theme.css">

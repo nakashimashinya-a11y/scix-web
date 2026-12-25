@@ -30,7 +30,8 @@
   --m-r:18px; --m-r-lg:28px;
   --m-shadow:0 8px 22px rgba(31,42,72,.08);
   --m-shadow-hi:0 16px 32px rgba(31,42,72,.15);
-  --m-num:"Inter Tight","Noto Sans JP","Noto Sans SC",sans-serif;
+  --m-cjk:"Noto Sans JP","Noto Sans SC",sans-serif;   /* 日本語・中国語の字の書体。部品はこれを使う（中国語の頁は、この下で簡体字の書体を先頭に替える） */
+  --m-num:"Inter Tight",var(--m-cjk);
   /* 側の色（トップと会社の既定。下で data-side ごとに替える） */
   --acc:#2563EB; --acc-2:#1D4ED8; --acc-soft:#EAF1FF;
   --h1:#C7D9FF; --h2:#FFE1EF; --h3:#FFE8B0;
@@ -47,6 +48,9 @@
   /* 前の theme の変数を読むページのため */
   --x-ink:#1F2A48; --x-ink-2:#4A5568; --x-gold:#F59E0B; --x-gold-deep:#C2560A; --x-soft:#F2F6FF; --x-line:#E3E8F2; --x-gold-label:#C2560A; --x-num:var(--m-num);
 }
+/* 中国語の頁: 簡体字の書体を先頭にする。Noto Sans JP が先だと、JP に無い簡体字だけ別の細い書体に落ちて、1つの語の中で太さがまだらになる（2026-12-25） */
+html[lang^=zh]{--m-cjk:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans JP",sans-serif}
+html[lang^=zh] svg[font-family^="'Noto Sans JP'"]{font-family:var(--m-cjk)}
 html[data-side=buy]  {--acc:#2563EB;--acc-2:#1D4ED8;--acc-soft:#EAF1FF;--h1:#BCD4FF;--h2:#DCEBFF;--h3:#FFF1C7;--art:url(/img/market/buy.svg)}
 html[data-side=sell] {--acc:#EF7A1A;--acc-2:#C2560A;--acc-soft:#FFF1E3;--h1:#FFC891;--h2:#FFE2C2;--h3:#FFF3B0;--art:url(/img/market/sell.svg)}
 html[data-side=deal] {--acc:#10B981;--acc-2:#0F7A52;--acc-soft:#E3F6EC;--h1:#9EEBC8;--h2:#DDF8EA;--h3:#FFF3B8;--art:url(/img/market/deals.svg)}
@@ -155,7 +159,7 @@ h3{font-weight:800}
 .hero-stats .stat-item{text-align:left!important;background:#fff;border-radius:var(--m-r);padding:14px 16px 16px!important;box-shadow:var(--m-shadow);border-top:6px solid var(--cc,#2563EB);border-left:0!important}
 .hero-stats .stat-item:nth-child(4n+2){--cc:#EA580C}.hero-stats .stat-item:nth-child(4n+3){--cc:#059669}.hero-stats .stat-item:nth-child(4n+4){--cc:#8B5CF6}
 .hero-stats .stat-number{font-family:var(--m-num)!important;font-weight:900!important;font-size:clamp(1.7rem,3vw,2.5rem)!important;line-height:1.1!important;color:var(--m-ink)!important;letter-spacing:-.03em!important;white-space:normal!important;word-break:keep-all}
-.hero-stats .stat-number span{font-family:"Noto Sans JP","Noto Sans SC",sans-serif;font-size:.9rem!important;font-weight:800!important;color:var(--m-muted)!important;letter-spacing:0;margin-left:3px}
+.hero-stats .stat-number span{font-family:var(--m-cjk);font-size:.9rem!important;font-weight:800!important;color:var(--m-muted)!important;letter-spacing:0;margin-left:3px}
 .hero-stats .stat-label{font-size:.84rem!important;color:var(--m-muted)!important;margin-top:8px!important;letter-spacing:0!important;font-weight:700}
 .hero-stats a.stat-item{display:block;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}.hero-stats a.stat-item:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,23,42,.14)}.hero-stats a.stat-item:focus-visible{outline:3px solid var(--m-orange);outline-offset:2px}
 .hero-card-divider{display:none!important}
@@ -174,7 +178,7 @@ h3{font-weight:800}
 :is(.section-label,.hero-label,.eyebrow,.page-label)::after{content:none!important;display:none!important}
 .header-tag,.k-tag,.deal-tag,.biz-feature-tag,.cc-tag,.col-tag,.cb-tag,.update-badge,.tag-new,.ja-tag,.column-meta .tag{
   display:inline-flex;align-items:center;border-radius:999px!important;padding:3px 11px!important;font-weight:800!important;letter-spacing:0!important;
-  background:var(--acc-soft)!important;color:var(--acc-2)!important;border:0!important;font-family:"Noto Sans JP","Noto Sans SC",sans-serif!important;
+  background:var(--acc-soft)!important;color:var(--acc-2)!important;border:0!important;font-family:var(--m-cjk)!important;
 }
 .header-tag{background:var(--acc-2)!important;color:#fff!important}
 .tag-new,.update-badge{background:#F97316!important;color:#fff!important}
@@ -1479,7 +1483,7 @@ nav.sxtabs ul{position:relative;list-style:none;margin:0 auto;padding:6px 8px 0;
 nav.sxtabs ul::-webkit-scrollbar{display:none}
 nav.sxtabs li{flex:0 0 auto;margin:0;padding:0;list-style:none}
 nav.sxtabs li::before{content:none}
-nav.sxtabs a.sxa{display:flex;flex-direction:row;align-items:center;gap:7px;padding:3px 10px 5px;font-family:'Noto Sans JP',sans-serif;font-size:13px;line-height:1.3;font-weight:800;color:var(--m-navy,#1F2A48);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;transition:transform .15s,background-color .15s}
+nav.sxtabs a.sxa{display:flex;flex-direction:row;align-items:center;gap:7px;padding:3px 10px 5px;font-family:var(--m-cjk);font-size:13px;line-height:1.3;font-weight:800;color:var(--m-navy,#1F2A48);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;transition:transform .15s,background-color .15s}
 nav.sxtabs .sxb{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--cl);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);transition:box-shadow .15s,transform .15s}
 nav.sxtabs svg.sxic{flex:0 0 auto;width:18px;height:18px}
 nav.sxtabs a.sxa:hover{color:var(--cd);background:var(--cl)}
@@ -1487,7 +1491,7 @@ nav.sxtabs a.sxa:hover .sxb{transform:translateY(-2px);box-shadow:inset 0 0 0 1.
 nav.sxtabs a.sxa:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
 nav.sxtabs a.sxa[aria-current="page"]{color:var(--cd);border-bottom-color:var(--c);background:var(--cl)}
 nav.sxtabs a.sxa[aria-current="page"] .sxb{background:var(--c);color:#fff;box-shadow:0 3px 8px rgba(31,42,72,.2)}
-nav.sxtabs button.sxgo{display:none;position:absolute;top:0;bottom:0;z-index:2;width:44px;margin:0;border:0;padding:0;font:700 26px/1 'Noto Sans JP',sans-serif;color:var(--m-navy,#1F2A48);cursor:pointer}
+nav.sxtabs button.sxgo{display:none;position:absolute;top:0;bottom:0;z-index:2;width:44px;margin:0;border:0;padding:0;font:700 26px/1 var(--m-cjk);color:var(--m-navy,#1F2A48);cursor:pointer}
 nav.sxtabs button.sxgo[data-d="l"]{left:0;text-align:left;padding-left:8px;background:linear-gradient(90deg,#fff 50%,rgba(255,255,255,0))}
 nav.sxtabs button.sxgo[data-d="r"]{right:0;text-align:right;padding-right:8px;background:linear-gradient(270deg,#fff 50%,rgba(255,255,255,0))}
 nav.sxtabs.sxl button.sxgo[data-d="l"],nav.sxtabs.sxr button.sxgo[data-d="r"]{display:block}
@@ -1496,7 +1500,7 @@ nav.sxtabs.sxl button.sxgo[data-d="l"],nav.sxtabs.sxr button.sxgo[data-d="r"]{di
 
 /* 連載のコラムの頁の終わりの札（scripts/add_column_series_tabs.py が本文を読み終えた所に置く nav.sxfoot）— 2026-12-18
    頭のタブ（nav.sxtabs）と同じ絵と色。大きな「次に読む」の札（次の頁の題つき）と、全部の頁の札（番号・短い呼び名・題）を並べる。 */
-nav.sxfoot{scroll-margin-top:130px;margin:44px 0 40px;padding:20px 20px 18px;border-radius:16px;background:#fff;border:1px solid var(--border,#E6E6E6);box-shadow:0 8px 24px rgba(31,42,72,.09);font-family:'Noto Sans JP',sans-serif}
+nav.sxfoot{scroll-margin-top:130px;margin:44px 0 40px;padding:20px 20px 18px;border-radius:16px;background:#fff;border:1px solid var(--border,#E6E6E6);box-shadow:0 8px 24px rgba(31,42,72,.09);font-family:var(--m-cjk)}
 nav.sxfoot p.sxf-lb{margin:0 0 12px;padding:0;font-size:14px;line-height:1.6;font-weight:700;color:var(--m-navy,#1F2A48)}
 nav.sxfoot p.sxf-lb b{display:inline-block;margin:0 10px 0 0;padding:2px 9px;border-radius:6px;background:var(--m-navy,#1F2A48);color:#fff;font-size:12px;letter-spacing:.04em;vertical-align:1px}
 nav.sxfoot a.sxf-next{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:14px 18px 14px 14px;border-radius:14px;background:var(--cl);box-shadow:inset 0 0 0 2px var(--c);color:var(--m-navy,#1F2A48);text-decoration:none;border:0;transition:transform .15s,box-shadow .15s}
