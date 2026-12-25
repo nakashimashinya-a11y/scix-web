@@ -595,10 +595,12 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
 /* ナレッジの目次（scripts/build_knowledge_toc.py が書く） */
 .kt{--kt-ink:#0B1530;--kt-body:#24304A;--kt-mut:#4A5568;--kt-line:#E3E8F2;--kt-navy:#1F2A48;--kt-acc:#5B32B5;font-family:var(--m-cjk,'Noto Sans JP','Noto Sans SC',sans-serif);color:var(--kt-body);padding-top:30px}
 .kt-sec{margin:0 0 44px}
-.kt-tabs{display:flex;gap:22px;margin:-18px 0 24px;border-bottom:1px solid var(--kt-line)}
-.kt .kt-tabs a{font-size:14px;font-weight:700;line-height:1.5;color:var(--kt-navy);padding:4px 0 7px;white-space:nowrap}
-.kt-tabs b{font-weight:700;color:var(--kt-mut);margin-left:2px}
-.kt .kt-tabs a:hover,.kt .kt-tabs a:hover b{color:var(--kt-acc)}
+.kt-tabs{display:flex;gap:8px;margin:-12px 0 26px}
+.kt .kt-tabs a{font-size:15px;font-weight:800;line-height:1.5;color:var(--kt-navy);background:#fff;border:1px solid #C9D0DC;border-radius:999px;padding:6px 18px;white-space:nowrap}
+.kt .kt-tabs a:first-child{color:#fff;background:var(--kt-navy);border-color:var(--kt-navy)}
+.kt-tabs b{font-size:13px;font-weight:700;opacity:.8;margin-left:4px}
+.kt .kt-tabs a:hover{border-color:var(--kt-acc);color:var(--kt-acc)}
+.kt .kt-tabs a:first-child:hover{color:#fff;background:var(--kt-acc)}
 #latest,#releases{scroll-margin-top:110px}
 .kt .kt-h2{font-size:22px!important;line-height:1.4;font-weight:800;color:var(--kt-ink);margin:0 0 6px;letter-spacing:.01em}
 .kt .kt-h2.kt-h2s{font-size:17px!important;margin-top:22px!important}
@@ -722,7 +724,8 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
   .kt-r a{padding-top:6px;padding-bottom:6px;font-size:14.5px}
   .kt-r.kt-c a{font-size:13.5px}
   .kt-sec{margin-bottom:36px}
-  .kt-tabs{margin:-20px 0 20px;gap:18px}
+  .kt-tabs{margin:-14px 0 22px}
+  .kt .kt-tabs a{font-size:14px;padding:6px 14px}
   .kt-prbox{padding:4px 12px}
   .kt-r.kt-pr a{flex-direction:column;gap:1px}
   .kt-pr time{flex:none}
@@ -741,7 +744,7 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
   <div class="wrapper">
     <h1>系統用蓄電池のナレッジ</h1>
     <p class="kh-tagline">制度・市場・税制・用地・売買の実務を、公表資料と案件の書類から読む。</p>
-    <div class="kh-meta">全<!--S:kcount-->223<!--/S:kcount-->記事 ｜ 毎週1本更新 ｜ 最終更新 <!--S:kdate-->2026.12.20<!--/S:kdate--> ｜ 書き手 <a target="_top" href="/company">中島 晋也（工学博士）</a></div>
+    <div class="kh-meta">全<!--S:kcount-->223<!--/S:kcount-->記事 ｜ 毎週1本更新 ｜ 最終更新 <!--S:kdate-->2026.12.23<!--/S:kdate--> ｜ 書き手 <a target="_top" href="/company">中島 晋也（工学博士）</a></div>
     <form class="kh-search" role="search" action="/knowledge" method="get" onsubmit="return false;">
       <input type="search" name="q" id="kq" placeholder="記事を探す（例: 即時償却、需給調整市場、用地、JC-STAR）" aria-label="記事を検索" autocomplete="off">
       <span class="kq-count" id="kq-count" aria-live="polite"></span>
@@ -778,7 +781,7 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
 <a class="kt-nw" href="/column-bess-buyer-questions"><!--kpic--><span class="kpic" data-cat="deal"><img src="/img/kn/ja/column-bess-buyer-questions.webp?v=6b89c302" alt="" loading="lazy" decoding="async" width="960" height="600"></span><!--/kpic--><span class="kt-nd"><span class="kt-nb" data-d="2026-12-20">新着</span><time datetime="2026-12-20">2026.12.20</time></span><span class="kt-nt">買う人は、売り手に何を訊いているか</span><span class="kt-ns">全7頁・図19枚</span></a>
 <a class="kt-nw" href="/column-bess-tax-basics"><!--kpic--><span class="kpic" data-cat="rules"><img src="/img/kn/ja/column-bess-tax-basics.webp?v=01c5a1a7" alt="" loading="lazy" decoding="async" width="960" height="600"></span><!--/kpic--><span class="kt-nd"><span class="kt-nb" data-d="2026-12-19">新着</span><time datetime="2026-12-19">2026.12.19</time></span><span class="kt-nt">即時償却と税金の全部（買う・持つ・売る）</span><span class="kt-ns">全10頁・図29枚</span></a>
 <a class="kt-nw" href="/column-cubicle-transformer"><!--kpic--><span class="kpic" data-cat="tech"><img src="/img/kn/ja/column-cubicle-transformer.webp?v=bd08bacf" alt="" loading="lazy" decoding="async" width="960" height="600"></span><!--/kpic--><span class="kt-nd"><time datetime="2026-12-08">2026.12.08</time></span><span class="kt-nt">電気は、電線から電池まで、どこを通るか</span><span class="kt-ns">全22頁・図62枚</span></a>
-<a class="kt-nw" href="/column-balancing-stats"><!--kpic--><span class="kpic" data-cat="balancing"><img src="/img/kn/ja/column-balancing-stats.webp?v=896a5117" alt="" loading="lazy" decoding="async" width="960" height="600"></span><!--/kpic--><span class="kt-nd"><time datetime="2026-11-29">2026.11.29</time></span><span class="kt-nt">値段は、何で決まるか</span><span class="kt-ns">全14頁・図28枚</span></a>
+<a class="kt-nw" href="/column-balancing-stats"><!--kpic--><span class="kpic" data-cat="balancing"><img src="/img/kn/ja/column-balancing-stats.webp?v=896a5117" alt="" loading="lazy" decoding="async" width="960" height="600"></span><!--/kpic--><span class="kt-nd"><time datetime="2026-11-29">2026.11.29</time></span><span class="kt-nt">需給調整市場の値段は、何で決まるか</span><span class="kt-ns">全14頁・図28枚</span></a>
 <!--/S:knew--></div>
 </section>
 
@@ -1006,7 +1009,7 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
 <details class="kt-fold"><summary><span class="o">残り15本を見る<span class="kt-nb" data-d="2026-12-21">新着</span></span><span class="c">閉じる</span></summary>
 <ol class="kt-list">
 <li class="kt-r" data-k="需給調整市場の取引実績 ― 9つの管区の値段（2026年11月と12月）"><a class="kt-m" href="/column-area-data" data-num="16">管区ごとの値段（9つの管区・3つの商品）</a></li>
-<li class="kt-r" data-k="需給調整市場の値段は、何で決まるか ― 動かすのは「買う量」と「申し込み」"><a class="kt-m" href="/column-balancing-stats" data-num="54">値段は、何で決まるか<span class="kt-pp">全14頁</span></a></li>
+<li class="kt-r" data-k="需給調整市場の値段は、何で決まるか ― 動かすのは「買う量」と「申し込み」"><a class="kt-m" href="/column-balancing-stats" data-num="54">需給調整市場の値段は、何で決まるか<span class="kt-pp">全14頁</span></a></li>
 <li class="kt-r kt-c" data-k="需給調整市場の募集量（送配電会社が買う量）は、どう決まるか ― 必要量から市場の外の分を引いた残り"><a class="kt-s" href="/column-balancing-stats-quantity">募集量（買う量）の決まり方</a></li>
 <li class="kt-r kt-c" data-k="需給調整市場の上限価格と、申し込みの値段 ― 一次は10円、売り手は2種類"><a class="kt-s" href="/column-balancing-stats-bids">上限価格と、申し込みの値段</a></li>
 <li class="kt-r kt-c" data-k="日々の値段は、前の日と曜日でどう動くか ― 高さは前の日の近く、向きは読めない"><a class="kt-s" href="/column-balancing-stats-daily">前の日と曜日で、どう動くか</a></li>

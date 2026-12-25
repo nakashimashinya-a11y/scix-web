@@ -49,6 +49,8 @@ ART = ROOT / "scripts/data/knowledge_toc_art.svg"
 
 HUBS = {"ja": "knowledge.html", "en": "en/knowledge.html", "zh": "zh-knowledge.html"}
 LANG_OF = {v: k for k, v in HUBS.items()}
+HUB_HREF = {"ja": "/knowledge", "en": "/en/knowledge", "zh": "/zh-knowledge"}
+RELEASE_WORD = {"ja": "プレスリリース", "en": "Press release", "zh": "新闻稿"}   # 題の上の小さな字
 FOLD = 6            # テーマの棚で先に見せる行の数（残りは畳む）
 NEW_N = 4           # 新着の本数
 NEW_DAYS = 14       # 「新着」の札を付ける日数（いちばん新しい記事の日から数えて組み、開いた日に過ぎていれば頁の中の JS が外す）
@@ -143,6 +145,11 @@ def article_count(lang, tb=None):
     return sum(len(article_rows(lang, th)) for th in (tb or table())["themes"])
 
 
+def latest_date(lang, tb=None):
+    """棚の記事（連載の各本も）の、いちばん新しい公開日。頁の頭の「最終更新」。"""
+    return max([first_date(lang, r["slug"]) for th in (tb or table())["themes"] for r in article_rows(lang, th)] or [""])
+
+
 def problems(tb=None):
     """表と頁の食い違い。空なら合っている。"""
     tb = tb or table()
@@ -172,6 +179,13 @@ def problems(tb=None):
                 out.append('%s の kind が違う: %r（"release" か "knowledge"）' % (slug, kind))
             if kind == "release" and (r.get("of") or slug in kids or r.get("pillar") or not r.get("main")):
                 out.append('%s: "kind": "release" を付けられるのは、1頁だけの本編の行' % slug)
+            if kind == "release":
+                for lg in HUBS:
+                    if has(lg, slug):
+                        src = col_file(lg, slug).read_text(encoding="utf-8")
+                        if '<span class="header-num">%s</span>' % RELEASE_WORD[lg] not in src or 'href="%s#releases"' % HUB_HREF[lg] not in src:
+                            out.append('%s（%s）: プレスリリースの記事の頁なのに、題の上の「%s」か、パンくずの %s#releases が無い（「COLUMN N」やテーマの段のままにしない・手本は column-price-by-area）'
+                                       % (slug, lg, RELEASE_WORD[lg], HUB_HREF[lg]))
             if r.get("main") and not r.get("pillar") and slug not in kids and "kind" not in r:
                 day = min([d for d in (date_published(lg, slug) for lg in HUBS) if d] or [""])
                 if day >= KIND_SINCE:
@@ -564,6 +578,12 @@ def sec_new(lang, tb):
             '<div class="kt-newg"><!--S:knew-->%s<!--/S:knew--></div>\n</section>\n' % (esc(ui["new_h"]), esc(ui["new_sub"].format(n=NEW_DAYS)), latest_html(lang, tb)))
 
 
+def en_title(t):
+    """英語で配信した本の題は「日本語の題｜英語の題」の形なので、英語の頁では英語の側だけを出す。"""
+    tail = t.rsplit("｜", 1)[-1].strip()
+    return tail if tail.isascii() and " " in tail else t
+
+
 def release_items(lang, tb=None):
     """プレスリリースの全部 [{date, title, href, ext, article}]（新しい順）。
     報道資料室の配信済みの本（その言葉で配信した物・同じ題は1本）と、kind: release の記事（その言葉の頁がある物）。
@@ -584,7 +604,7 @@ def release_items(lang, tb=None):
                 if own and seen[key]["ext"]:
                     seen[key].update(href=own, ext=False)
                 continue
-            seen[key] = {"date": r["date"], "title": r["title"], "href": own or r["url"], "ext": not own, "article": False}
+            seen[key] = {"date": r["date"], "title": en_title(r["title"]) if lang == "en" else r["title"], "href": own or r["url"], "ext": not own, "article": False}
         books = list(seen.values())
     return sorted(arts + books, key=lambda x: x["date"], reverse=True)
 
@@ -693,10 +713,12 @@ CSS = r"""<style>
 /* ナレッジの目次（scripts/build_knowledge_toc.py が書く） */
 .kt{--kt-ink:#0B1530;--kt-body:#24304A;--kt-mut:#4A5568;--kt-line:#E3E8F2;--kt-navy:#1F2A48;--kt-acc:#5B32B5;font-family:var(--m-cjk,'Noto Sans JP','Noto Sans SC',sans-serif);color:var(--kt-body);padding-top:30px}
 .kt-sec{margin:0 0 44px}
-.kt-tabs{display:flex;gap:22px;margin:-18px 0 24px;border-bottom:1px solid var(--kt-line)}
-.kt .kt-tabs a{font-size:14px;font-weight:700;line-height:1.5;color:var(--kt-navy);padding:4px 0 7px;white-space:nowrap}
-.kt-tabs b{font-weight:700;color:var(--kt-mut);margin-left:2px}
-.kt .kt-tabs a:hover,.kt .kt-tabs a:hover b{color:var(--kt-acc)}
+.kt-tabs{display:flex;gap:8px;margin:-12px 0 26px}
+.kt .kt-tabs a{font-size:15px;font-weight:800;line-height:1.5;color:var(--kt-navy);background:#fff;border:1px solid #C9D0DC;border-radius:999px;padding:6px 18px;white-space:nowrap}
+.kt .kt-tabs a:first-child{color:#fff;background:var(--kt-navy);border-color:var(--kt-navy)}
+.kt-tabs b{font-size:13px;font-weight:700;opacity:.8;margin-left:4px}
+.kt .kt-tabs a:hover{border-color:var(--kt-acc);color:var(--kt-acc)}
+.kt .kt-tabs a:first-child:hover{color:#fff;background:var(--kt-acc)}
 #latest,#releases{scroll-margin-top:110px}
 .kt .kt-h2{font-size:22px!important;line-height:1.4;font-weight:800;color:var(--kt-ink);margin:0 0 6px;letter-spacing:.01em}
 .kt .kt-h2.kt-h2s{font-size:17px!important;margin-top:22px!important}
@@ -820,7 +842,8 @@ CSS = r"""<style>
   .kt-r a{padding-top:6px;padding-bottom:6px;font-size:14.5px}
   .kt-r.kt-c a{font-size:13.5px}
   .kt-sec{margin-bottom:36px}
-  .kt-tabs{margin:-20px 0 20px;gap:18px}
+  .kt-tabs{margin:-14px 0 22px}
+  .kt .kt-tabs a{font-size:14px;padding:6px 14px}
   .kt-prbox{padding:4px 12px}
   .kt-r.kt-pr a{flex-direction:column;gap:1px}
   .kt-pr time{flex:none}

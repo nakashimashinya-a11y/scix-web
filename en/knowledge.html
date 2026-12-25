@@ -547,10 +547,12 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
 /* ナレッジの目次（scripts/build_knowledge_toc.py が書く） */
 .kt{--kt-ink:#0B1530;--kt-body:#24304A;--kt-mut:#4A5568;--kt-line:#E3E8F2;--kt-navy:#1F2A48;--kt-acc:#5B32B5;font-family:var(--m-cjk,'Noto Sans JP','Noto Sans SC',sans-serif);color:var(--kt-body);padding-top:30px}
 .kt-sec{margin:0 0 44px}
-.kt-tabs{display:flex;gap:22px;margin:-18px 0 24px;border-bottom:1px solid var(--kt-line)}
-.kt .kt-tabs a{font-size:14px;font-weight:700;line-height:1.5;color:var(--kt-navy);padding:4px 0 7px;white-space:nowrap}
-.kt-tabs b{font-weight:700;color:var(--kt-mut);margin-left:2px}
-.kt .kt-tabs a:hover,.kt .kt-tabs a:hover b{color:var(--kt-acc)}
+.kt-tabs{display:flex;gap:8px;margin:-12px 0 26px}
+.kt .kt-tabs a{font-size:15px;font-weight:800;line-height:1.5;color:var(--kt-navy);background:#fff;border:1px solid #C9D0DC;border-radius:999px;padding:6px 18px;white-space:nowrap}
+.kt .kt-tabs a:first-child{color:#fff;background:var(--kt-navy);border-color:var(--kt-navy)}
+.kt-tabs b{font-size:13px;font-weight:700;opacity:.8;margin-left:4px}
+.kt .kt-tabs a:hover{border-color:var(--kt-acc);color:var(--kt-acc)}
+.kt .kt-tabs a:first-child:hover{color:#fff;background:var(--kt-acc)}
 #latest,#releases{scroll-margin-top:110px}
 .kt .kt-h2{font-size:22px!important;line-height:1.4;font-weight:800;color:var(--kt-ink);margin:0 0 6px;letter-spacing:.01em}
 .kt .kt-h2.kt-h2s{font-size:17px!important;margin-top:22px!important}
@@ -674,7 +676,8 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
   .kt-r a{padding-top:6px;padding-bottom:6px;font-size:14.5px}
   .kt-r.kt-c a{font-size:13.5px}
   .kt-sec{margin-bottom:36px}
-  .kt-tabs{margin:-20px 0 20px;gap:18px}
+  .kt-tabs{margin:-14px 0 22px}
+  .kt .kt-tabs a{font-size:14px;padding:6px 14px}
   .kt-prbox{padding:4px 12px}
   .kt-r.kt-pr a{flex-direction:column;gap:1px}
   .kt-pr time{flex:none}
@@ -730,7 +733,7 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
 <a class="kt-nw" href="/en/column-bess-buyer-questions"><!--kpic--><span class="kpic" data-cat="deal"><img src="/img/kn/en/column-bess-buyer-questions.webp?v=5dbb2ca4" alt="" loading="lazy" decoding="async" width="960" height="600"></span><!--/kpic--><span class="kt-nd"><span class="kt-nb" data-d="2026-12-20">New</span><time datetime="2026-12-20">Dec 20, 2026</time></span><span class="kt-nt">What buyers ask sellers (203 questions)</span><span class="kt-ns">7 pages, 19 figures</span></a>
 <a class="kt-nw" href="/en/column-bess-tax-basics"><!--kpic--><span class="kpic" data-cat="rules"><img src="/img/kn/en/column-bess-tax-basics.webp?v=cd57d80e" alt="" loading="lazy" decoding="async" width="960" height="600"></span><!--/kpic--><span class="kt-nd"><span class="kt-nb" data-d="2026-12-19">New</span><time datetime="2026-12-19">Dec 19, 2026</time></span><span class="kt-nt">Immediate write-off and every tax</span><span class="kt-ns">10 pages, 29 figures</span></a>
 <a class="kt-nw" href="/en/column-cubicle-transformer"><!--kpic--><span class="kpic" data-cat="tech"><img src="/img/kn/en/column-cubicle-transformer.webp?v=5b59a873" alt="" loading="lazy" decoding="async" width="960" height="600"></span><!--/kpic--><span class="kt-nd"><time datetime="2026-12-08">Dec 8, 2026</time></span><span class="kt-nt">Where power travels from grid to battery</span><span class="kt-ns">22 pages, 62 figures</span></a>
-<a class="kt-nw" href="/en/column-balancing-stats"><!--kpic--><span class="kpic" data-cat="balancing"><img src="/img/kn/en/column-balancing-stats.webp?v=e0f13a3b" alt="" loading="lazy" decoding="async" width="960" height="600"></span><!--/kpic--><span class="kt-nd"><time datetime="2026-11-29">Nov 29, 2026</time></span><span class="kt-nt">What sets the prices</span><span class="kt-ns">14 pages, 28 figures</span></a>
+<a class="kt-nw" href="/en/column-balancing-stats"><!--kpic--><span class="kpic" data-cat="balancing"><img src="/img/kn/en/column-balancing-stats.webp?v=e0f13a3b" alt="" loading="lazy" decoding="async" width="960" height="600"></span><!--/kpic--><span class="kt-nd"><time datetime="2026-11-29">Nov 29, 2026</time></span><span class="kt-nt">What sets balancing market prices</span><span class="kt-ns">14 pages, 28 figures</span></a>
 <!--/S:knew--></div>
 </section>
 
@@ -958,7 +961,7 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
 <details class="kt-fold"><summary><span class="o">Show 15 more<span class="kt-nb" data-d="2026-12-21">New</span></span><span class="c">Close</span></summary>
 <ol class="kt-list">
 <li class="kt-r" data-k="Trading results in Japan&#x27;s balancing market — Prices in the 9 areas (November and December 2026)"><a class="kt-m" href="/en/column-area-data" data-num="16">Prices by area (9 areas, 3 products)</a></li>
-<li class="kt-r" data-k="What sets prices in Japan&#x27;s balancing market? — Two things move them: the volume to buy and the offers"><a class="kt-m" href="/en/column-balancing-stats" data-num="54">What sets the prices<span class="kt-pp">14 pages</span></a></li>
+<li class="kt-r" data-k="What sets prices in Japan&#x27;s balancing market? — Two things move them: the volume to buy and the offers"><a class="kt-m" href="/en/column-balancing-stats" data-num="54">What sets balancing market prices<span class="kt-pp">14 pages</span></a></li>
 <li class="kt-r kt-c" data-k="How is the volume to buy in Japan&#x27;s balancing market (what the grid operator buys) decided? — What is left after the required volume minus the part outside the market"><a class="kt-s" href="/en/column-balancing-stats-quantity">How the volume to buy is set</a></li>
 <li class="kt-r kt-c" data-k="Price caps in Japan&#x27;s balancing market, and the prices of offers — ¥10 for Primary Reserve, and two kinds of seller"><a class="kt-s" href="/en/column-balancing-stats-bids">Price caps and offer prices</a></li>
 <li class="kt-r kt-c" data-k="How do daily prices move with the previous day and the day of the week? — The level stays near yesterday&#x27;s; the direction cannot be read"><a class="kt-s" href="/en/column-balancing-stats-daily">Moves by previous day and weekday</a></li>
@@ -1097,9 +1100,9 @@ body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.8;bac
 <ul class="kt-prl">
 <li class="kt-r kt-pr"><a class="kt-pa" href="/en/column-price-by-area"><time datetime="2026-12-25">Dec 25, 2026</time><span>How much does Japan's power price differ by area? — In fiscal 2026, Tokyo's price was 1.8 times Shikoku's</span></a></li>
 <li class="kt-r kt-pr"><a class="kt-pa" href="/en/column-fit-solar-buyer"><time datetime="2026-12-24">Dec 24, 2026</time><span>When a solar company whose FIT is ending buys a battery storage plant — can today's land and grid connection be reused?</span></a></li>
-<li class="kt-r kt-pr"><a class="kt-pa" href="/en/newsroom/2026-12-23-prtimes-55"><time datetime="2026-12-23">Dec 23, 2026</time><span>蓄電所（系統用蓄電池）の売り案件296件を、管区ごとの件数と出力で英語に｜Japan BESS for sale by grid area</span></a></li>
-<li class="kt-r kt-pr"><a class="kt-pa" href="/en/newsroom/2026-12-14-prtimes-41"><time datetime="2026-12-14">Dec 14, 2026</time><span>蓄電所の蓄電池向け「待機」枠が埋まっていた時間、東京81%・関西0%｜Japan BESS: Tokyo full 81% of time, Kansai 0%</span></a></li>
-<li class="kt-r kt-pr"><a class="kt-pa" href="/en/newsroom/2026-12-08-prtimes-33"><time datetime="2026-12-08">Dec 8, 2026</time><span>蓄電所（系統用蓄電池）の売り案件253件・合計2,341MWを英語で公開｜Japan BESS listings open in English</span></a></li>
+<li class="kt-r kt-pr"><a class="kt-pa" href="/en/newsroom/2026-12-23-prtimes-55"><time datetime="2026-12-23">Dec 23, 2026</time><span>Japan BESS for sale by grid area</span></a></li>
+<li class="kt-r kt-pr"><a class="kt-pa" href="/en/newsroom/2026-12-14-prtimes-41"><time datetime="2026-12-14">Dec 14, 2026</time><span>Japan BESS: Tokyo full 81% of time, Kansai 0%</span></a></li>
+<li class="kt-r kt-pr"><a class="kt-pa" href="/en/newsroom/2026-12-08-prtimes-33"><time datetime="2026-12-08">Dec 8, 2026</time><span>Japan BESS listings open in English</span></a></li>
 </ul>
 <!--/S:krel--><p class="kt-prm"><a href="/en/newsroom">See all in the Newsroom →</a></p></div>
 </section>
