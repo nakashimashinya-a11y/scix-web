@@ -52,6 +52,25 @@ CSS = """
 .tp-card b{display:block;margin:0 0 4px;font-size:16.5px;font-weight:800;line-height:1.5;color:#0B1530}
 .tp-card span{display:block;font-size:14px;line-height:1.7;color:#4A5568}
 .tp-card i{display:block;margin-top:auto;padding-top:10px;font-style:normal;font-size:13px;font-weight:700;color:var(--acc-2)}
+.tp-wrap h2{scroll-margin-top:84px}
+.tp-card em{display:block;margin-top:2px;font-style:normal;font-size:12.5px;line-height:1.6;color:#667085}
+.tp-read{margin:6px 0 0;font-size:14px;line-height:1.8;color:#4A5568}
+.tp-read a{color:var(--acc-2);font-weight:700}
+.tp-dan{margin:0 0 8px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden;counter-reset:dan}
+.tp-dan li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:0;padding:12px 18px;border-top:1px solid #E8EDF5;list-style:none;counter-increment:dan}
+.tp-dan li:first-child{border-top:0}
+.tp-dan b{flex:0 0 15em;font-size:15px;font-weight:800;line-height:1.6;color:#0B1530}
+.tp-dan b::before{content:counter(dan) ". ";color:var(--acc-2)}
+.tp-dan a{font-size:14.5px;font-weight:700;line-height:1.7;color:var(--acc-2);text-decoration:none}
+.tp-dan a:hover,.tp-all a:hover{text-decoration:underline}
+.tp-all{columns:2;column-gap:36px;margin:0}
+.tp-all>div{break-inside:avoid;margin:0 0 22px}
+.tp-all b{font-size:15.5px;font-weight:800;line-height:1.6}
+.tp-all b a{color:#0B1530;text-decoration:none}
+.tp-all ul{margin:4px 0 0;padding:0;list-style:none}
+.tp-all li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:5px 0;border-top:1px solid #E8EDF5;font-size:14px;line-height:1.6;list-style:none}
+.tp-all li a{color:#1F2A48;text-decoration:none}
+.tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:700;color:#667085}
 .tp-dl{margin:0 0 32px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden}
 .tp-dl li{margin:0;padding:0;list-style:none;border-top:1px solid #E8EDF5}
 .tp-dl li:first-child{border-top:0}
@@ -67,7 +86,7 @@ CSS = """
 .tp-more{margin:36px 0 0;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.9}
 .tp-more a{color:var(--acc-2);font-weight:700}
 @media(max-width:900px){.tp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.tp-wrap{padding:28px 16px 56px}.tp-grid{grid-template-columns:minmax(0,1fr)}.article-body .tp-dl a{grid-template-columns:54px minmax(0,1fr);padding:14px}.tp-go{grid-column:2}}
+@media(max-width:600px){.tp-wrap{padding:28px 16px 56px}.tp-grid{grid-template-columns:minmax(0,1fr)}.tp-all{columns:1}.tp-dan b{flex-basis:100%}.article-body .tp-dl a{grid-template-columns:54px minmax(0,1fr);padding:14px}.tp-go{grid-column:2}}
 """
 
 
@@ -212,31 +231,47 @@ def footer() -> str:
 
 def render_hub(hub: dict, items: list) -> tuple[str, list]:
     links, secs, jump, listed = [], [], [], []
+    first: dict = {}   # 同じ1式が2つ目の組に出る時は「同じ物」と書く
+    by = {d["slug"]: d for d in items}
     for g in hub["groups"]:
         cards = []
         for d in items:
             if g["who"] in d["who"]:
                 cards.append((d["order"], "/" + d["slug"], d["h1"], d["card"], kinds(d)))
-        for x in hub["links"]:
-            if g["who"] in x["who"]:
-                cards.append((900, x["href"], x["name"], x["card"], x["kind"]))
-        if not any(o < 900 for o, *_ in cards):
+        if not cards:
             continue   # 書式の無い組は出さない
         cards.sort(key=lambda t: t[0])
-        lis = "\n".join(f'<li><a class="tp-card" href="{e(h)}" target="_top"><b>{e(n)}</b><span>{e(c)}</span><i>{e(k)} →</i></a></li>' for _, h, n, c, k in cards)
-        secs.append(f'<h2 id="{g["id"]}">{e(g["head"])}</h2>\n<ul class="tp-grid">\n{lis}\n</ul>')
+        lis = "\n".join(f'<li><a class="tp-card" href="{e(h)}" target="_top"><b>{e(n)}</b><span>{e(c)}</span><i>{e(k)} →</i>'
+                        + (f'<em>{e(first[h])}の欄と同じ物です</em>' if h in first else "") + "</a></li>" for _, h, n, c, k in cards)
+        for _, h, *_r in cards:
+            first.setdefault(h, g["who"])
+        yomu = [x for x in hub["links"] if g["who"] in x["who"]]   # 落とす物でない頁は、札と分けて1行で置く
+        secs.append(f'<h2 id="{g["id"]}">{e(g["head"])}</h2>\n<ul class="tp-grid">\n{lis}\n</ul>' + "".join(
+            f'\n<p class="tp-read">{e(x["kind"])}: <a href="{e(x["href"])}" target="_top">{e(x["name"])}</a>（{e(x["card"])}）</p>' for x in yomu))
+        cards += [(900, x["href"], x["name"], "", "") for x in yomu]
         jump.append(f'<li><a href="#{g["id"]}">{e(g["who"])}</a></li>')
         for _, h, n, *_r in cards:
             links.append(h)
             if (h, n) not in listed:
                 listed.append((h, n))
+    stages = [(st["name"], [by[x] for x in st["sets"] if x in by]) for st in hub["stages"]]
+    left = set(by) - {x for st in hub["stages"] for x in st["sets"]}
+    assert not left, f"_hub.json の stages に無い1式: {sorted(left)}"
+    dan = '<h2 id="dan">いまの段から選ぶ</h2>\n<ol class="tp-dan">\n' + "\n".join(
+        f'<li><b>{e(n)}</b>' + "".join(f'<a href="/{d["slug"]}" target="_top">{e(d["h1"])}</a>' for d in ds) + "</li>" for n, ds in stages if ds) + "\n</ol>"
+    num = sum(len(d["files"]) for d in items)
+    zen = f'<h2 id="zenbu">全部の書式（{num}点）</h2>\n<div class="tp-all">\n' + "\n".join(
+        f'<div><b><a href="/{d["slug"]}" target="_top">{e(d["h1"])}</a></b>\n<ul>' + "".join(
+            f'<li><a href="/{e(f["path"])}" download="{e(f["name"])}" data-cta="download" data-cta-target="{re.sub(r"[^a-z0-9-]", "", os.path.splitext(os.path.basename(f["path"]))[0].lower())}">'
+            f'{e(re.sub(r"^[0-9]{2} |[.][a-z]+$", "", f["name"].replace("_", " ")))}</a><i>{KIND.get(f["ext"], "")}</i></li>' for f in d["files"]) + "</ul></div>"
+        for d in {d["slug"]: d for _, ds in stages for d in ds}.values()) + "\n</div>"
     trail = [("ホーム", "/"), (hub["h1"], "")]
     lds = ld_common(hub["title"], hub["description"], HUB, hub, trail, "CollectionPage")
     lds[0]["mainEntity"] = {"@id": BASE + HUB + "#itemlist"}
     lds.append({"@context": "https://schema.org", "@type": "ItemList", "@id": BASE + HUB + "#itemlist", "name": hub["h1"], "numberOfItems": len(listed),
                 "itemListElement": [{"@type": "ListItem", "position": i, "url": BASE + h, "name": n} for i, (h, n) in enumerate(listed, 1)]})
-    body = (head(hub["title"], hub["description"], HUB, "", lds) + crumb(trail) + "\n" + hero("無料・登録なし", hub["h1"], hub["lead"]) +
-            '<div class="tp-wrap">\n' + f'<ul class="tp-jump" aria-label="使う人で選ぶ">\n{chr(10).join(jump)}\n</ul>\n' + "\n\n".join(secs) +
+    body = (head(hub["title"], hub["description"], HUB, "", lds) + crumb(trail) + "\n" + hero("無料・登録なし", hub["h1"], hub["lead"].replace("{N}", str(num))) +
+            '<div class="tp-wrap">\n' + f'<ul class="tp-jump" aria-label="使う人で選ぶ">\n{chr(10).join(jump)}\n<li><a href="#zenbu">全部の書式</a></li>\n</ul>\n' + dan + "\n\n" + "\n\n".join(secs) + "\n\n" + zen +
             '\n\n<p class="tp-more">ほしい書式が無い時は、<a href="/contact" target="_top" data-cta="end" data-cta-target="contact">お問い合わせ</a>から教えてください。どんな場面で使うかを1行で書いていただければ、足す順を決める参考にします。</p>\n'
             f'<p class="tp-note">{e(NOTE)}</p>\n</div>\n\n{footer()}\n</body>\n</html>\n')
     return body, links + ["/contact"]
