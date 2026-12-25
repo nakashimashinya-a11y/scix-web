@@ -6,7 +6,7 @@ description: 蓄電所を引き渡す日に受け取る物の確認表、電力�
 who: 購入者
 card: 受け取る物・届け出・その後の確認
 published: 2026-12-25
-modified: 2026-12-25
+modified: 2026-12-26
 order: 30
 zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の切り替えの1式.zip
 ---
@@ -22,7 +22,7 @@ zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の切り�
 
 ## @tldr
 - 引き渡しの日の表は34項目です。パスワードそのものは書きません。
-- 届け出には、30日、90日、2週間などの期限がある物と、引き渡しの前に承認が要る物があります。
+- 届け出には、90日、2週間などの期限がある物と、引き渡しの前に承認が要る物があります。
 - 会社どうしの売り買いでは、遅滞なく調べ、不具合は直ちに知らせます。
 
 ## いつ、だれが使うか
@@ -36,7 +36,7 @@ zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の切り�
 ## 気をつける事
 - 期限は、原文で確かめた物だけを書いています。「決まりは見当たらない」物も、引き渡しに間に合う日を自分で決めます。
 - 市町村の条例、電力会社の様式、産業保安監督部の扱いは、場所と会社で違います。
-- 商法では、見つけた不具合は直ちに知らせます。すぐ分からない不具合も、6か月以内に見つけて直ちに知らせないと請求できなくなります。契約で別に決めている事があるので、契約の文を先に見ます。
+- 商法では、見つけた不具合は直ちに知らせます。すぐ分からない不具合も、6か月以内に見つけて直ちに知らせないと請求できなくなります（売り手が不具合を知っていた時は別です）。契約で別に決めている事があるので、契約の文を先に見ます。
 - パスワードや暗証番号は、表にもメールにも書かず、別の安全な方法で受け渡します。
 
 ## @faq
@@ -50,21 +50,44 @@ zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の切り�
 合併・分割・相続で引き継ぐ時は、地位を引き継ぐ届けの決まりがあります。蓄電所を買う時は、買い手が自分で保安規程や主任技術者を届けると読めます。手続きは、地域の産業保安監督部に聞いてください。
 
 ## 出典
-- [電気事業法 第27条の27・第28条の3・第42条・第43条・第53条・第55条の2（e-Gov 法令検索）](https://laws.e-gov.go.jp/law/339AC0000000170)
-- [電気事業法施行規則 第45条の19・第45条の27・第52条・第53条・第87条（e-Gov 法令検索）](https://laws.e-gov.go.jp/law/407M50000400077)
+- 電力会社の名義の変更の条と紙（各社の約款と様式を2026年12月23日に確認。中国・四国・九州は12月26日に確かめ直した）: [開発権を譲る手続き](/column-transfer)
+- [事業者名義変更申込書（北海道電力ネットワーク）](https://www.hepco.co.jp/network/con_service/app_consult_inquiry/doc/business_name_change_app.docx)
+- [申込書（関西電力送配電。「その他の変更」の欄がある様式）](https://www.kansai-td.co.jp/application/excel/common_apply_05.xlsx)
+- [事業承継に関する届出書（中国電力ネットワーク）](https://www.energia.co.jp/nw/energy/kaitori/document/doc/jigyoshoukei_sohai.docx)
+- [申込みの説明資料（四国電力送配電・2023年の表示。PDFの26枚目に名義の変更の手順）](https://www.yonden.co.jp/nw/assets/consignment_service/briefing_for_e-retailer/briefing_03.pdf)
+- [事業承継届出書 高圧・特別高圧用（九州電力送配電）](https://www.kyuden.co.jp/var/rev0/0986/9730/td_q8ubvwke.docx)
+- [事業承継の手続きの頁（九州電力送配電。2つの届出書の使い分け）](https://www.kyuden.co.jp/td/renewable-energy/purchase/business.html)
+- [よくあるご質問（電力需給調整力取引所。札を出す会社を替える手続き）](https://www.eprx.or.jp/contact/jukyuchoseishijo/faq.html)
+- [需給調整市場に関する契約書 ひな型（電力需給調整力取引所・2026年3月14日の版。第26条に承継の決まり）](https://www.eprx.or.jp/outline/docs/keiyaku_260314.pdf)
+- [容量確保契約約款（対象実需給年度2024〜2029年度）第26条（電力広域的運営推進機関・2026年7月）](https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_kakuhokeiyaku_2024-2029.pdf)
+- [長期脱炭素電源オークション 容量確保契約約款（電力広域的運営推進機関・2026年9月2日）](https://www.occto.or.jp/assets/260902_kakuhokeiyaku_long.pdf)
+- [蓄電所の各種手続き（中部近畿産業保安監督部・2026年6月17日更新）](https://www.safety-chubu.meti.go.jp/denryoku/jikayou/detail/tikuden.html)
+- [名称等変更・地位承継・廃止等について（中国四国産業保安監督部）](https://www.safety-chugoku.meti.go.jp/electric/otherProcedures.html)
+- [よくある質問（太陽電池発電設備・蓄電所。工事計画の届出の大きさ）（中部近畿産業保安監督部）](https://www.safety-chubu.meti.go.jp/denryoku/qa/qa_sun.html)
+- [電気事業法 第27条の27・第28条の3・第42条・第43条・第48条・第53条・第55条の2（e-Gov 法令検索）](https://laws.e-gov.go.jp/law/339AC0000000170)
+- [電気事業法施行規則 第45条の19・第45条の27・第52条・第53条・第65条・第73条の2の2・第87条・別表第二・別表第四（e-Gov 法令検索）](https://laws.e-gov.go.jp/law/407M50000400077)
 - [電気関係報告規則 第5条（e-Gov 法令検索）](https://laws.e-gov.go.jp/law/340M50000400054)
 - [系統用蓄電池の開発許可制度上の取扱いに関する質疑応答（国土交通省・国都計第137号・2026年12月16日。発電事業の3条件と1万kW）](https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf)
-- [名称等変更・地位承継・廃止等について（中国四国産業保安監督部）](https://www.safety-chugoku.meti.go.jp/electric/otherProcedures.html)
-- [蓄電所の各種手続き（中部近畿産業保安監督部・2026年6月17日更新）](https://www.safety-chubu.meti.go.jp/denryoku/jikayou/detail/tikuden.html)
-- [よくある質問（太陽電池発電設備・蓄電所。工事計画の届出の大きさ）（中部近畿産業保安監督部）](https://www.safety-chubu.meti.go.jp/denryoku/qa/qa_sun.html)
-- 騒音規制法 第11条 [laws.e-gov.go.jp](https://laws.e-gov.go.jp/law/343AC0000000098) ／振動規制法 第11条 [laws.e-gov.go.jp](https://laws.e-gov.go.jp/law/351AC0000000064)
-- 重要土地等調査法 第13条 [laws.e-gov.go.jp](https://laws.e-gov.go.jp/law/503AC0000000084) ／同法施行令 第4条 [laws.e-gov.go.jp](https://laws.e-gov.go.jp/law/504CO0000000308)
+- [騒音規制法 第21条（電気の設備には「引き継いだ届け」を当てない）](https://laws.e-gov.go.jp/law/343AC0000000098)
+- [騒音規制法施行令 別表第一（7.5kW以上の送風機・空気圧縮機）](https://laws.e-gov.go.jp/law/343CO0000000324)
+- [振動規制法 第18条（電気の設備には「引き継いだ届け」を当てない）](https://laws.e-gov.go.jp/law/351AC0000000064)
+- [振動規制法施行令 別表第一（7.5kW以上の圧縮機）](https://laws.e-gov.go.jp/law/351CO0000000280)
+- [消防法 第11条第6項（危険物の許可を受けた人の地位の引き継ぎ）](https://laws.e-gov.go.jp/law/323AC1000000186)
+- [再エネ届出の書類の1式 事業承継届を含む（湖西市・2026年4月1日から）](https://www.city.kosai.shizuoka.jp/material/files/group/12/R804_kosai_saiene_todokede.zip)
+- [湖西市の再エネの条例 第17条（引き継いだ日を入れて14日以内）](https://www.city.kosai.shizuoka.jp/section/reiki/reiki_honbun/g322RG00001158.html)
+- [御殿場市の再エネの条例 第18条（引き継いだ日を入れて14日以内）](https://www.city.gotemba.lg.jp/kurashi/kanri/assets/uploads/2026/04/jourei.pdf)
+- [土地等売買等届出書 様式第三・連名（内閣府・2026年4月1日からの様式。特別注視区域の土地を移す時）](https://www.cao.go.jp/tochi-chosa/data/shinyoshiki3.docx)
+- [重要土地等調査法 第13条](https://laws.e-gov.go.jp/law/503AC0000000084)
+- [重要土地等調査法施行令 第4条](https://laws.e-gov.go.jp/law/504CO0000000308)
 - [国土利用計画法 第23条](https://laws.e-gov.go.jp/law/349AC1000000092)
-- 森林法 第10条の7の2 [laws.e-gov.go.jp](https://laws.e-gov.go.jp/law/326AC1000000249) ／同法施行規則 第7条 [laws.e-gov.go.jp](https://laws.e-gov.go.jp/law/326M50010000054)
+- [土地取引の規制に関する措置等の運用指針（国土交通省・2026年2月2日改正。権利金を払う借地の扱い）](https://www.mlit.go.jp/common/001199260.pdf)
+- [森林の土地の所有者届出制度（林野庁・2026年4月から新しい様式）](https://www.rinya.maff.go.jp/j/keikaku/todokede/index.html)
+- [森林法 第10条の7の2](https://laws.e-gov.go.jp/law/326AC1000000249)
+- [森林法施行規則 第7条](https://laws.e-gov.go.jp/law/326M50010000054)
+- [都市計画法 第45条](https://laws.e-gov.go.jp/law/343AC0000000100)
 - [地方税法 第383条](https://laws.e-gov.go.jp/law/325AC0000000226)
 - [補助金等に係る予算の執行の適正化に関する法律 第22条](https://laws.e-gov.go.jp/law/330AC0000000179)
-- [都市計画法 第45条](https://laws.e-gov.go.jp/law/343AC0000000100)
-- 民法 第612条 [laws.e-gov.go.jp](https://laws.e-gov.go.jp/law/129AC0000000089) ／商法 第526条 [laws.e-gov.go.jp](https://laws.e-gov.go.jp/law/132AC0000000048)
-- [容量確保契約約款（対象実需給年度2024〜2029年度）第26条（電力広域的運営推進機関・2026年7月）](https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_kakuhokeiyaku_2024-2029.pdf)
-- [よくあるご質問（電力需給調整力取引所）](https://www.eprx.or.jp/contact/jukyuchoseishijo/faq.html)
-- 電力会社の名義の変更の条と紙（各社の約款と様式を2026年12月23日に確認）: [開発権を譲る手続き](/column-transfer)
+- [民法 第612条](https://laws.e-gov.go.jp/law/129AC0000000089)
+- [商法 第526条](https://laws.e-gov.go.jp/law/132AC0000000048)
+- [リチウムイオン蓄電池の技術仕様のひな形 英語（米国エネルギー省・2025年版。受け取る時の試験と書類の項目）](https://www.energy.gov/sites/default/files/2026-03/technical-specifications-lithium-ion-battery-storage_2025.docx)
+- [蓄電設備の試運転 手引きの第21章 英語（米国サンディア国立研究所・2021年9月の表示）](https://www.sandia.gov/app/uploads/sites/163/2021/09/ESHB_Ch21_Commissioning_Schoenung.pdf)
