@@ -91,7 +91,8 @@ fi
 # 公開してはいけない語が月報にあれば build_reports.py が何も書かずに止まる（rc 2）。止まっても案件の同期は続ける。
 if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] \
    && git diff --quiet -- sitemap.xml research en/research && git diff --cached --quiet && [ -z "$(git ls-files -o --exclude-standard research en/research)" ]; then
-  python3 scripts/build_reports.py; RC=$?
+  # 月報の置き場（マイドライブ）は 2026-12-24 から外付けの SSD。/usr/bin/python3 には launchd から SSD を読む許可が無く、号が1本も見えなかった（rc 3）＝入口の Python で焼く。
+  "$HOME/.openclaw/bin/python3" scripts/build_reports.py; RC=$?
   if [ "$RC" = "2" ]; then
     log "NG 月報に公開してはいけない語がある。/research は更新しない（月報を直すまで毎朝ここで止まる）"
   elif [ "$RC" = "0" ] && { ! git diff --quiet -- sitemap.xml research en/research || [ -n "$(git ls-files -o --exclude-standard research en/research)" ]; }; then
@@ -175,7 +176,7 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ -f "$ER_FLAG" ] && [ 
     log "NG 管区ごとの毎月の売上の新しい月を作れなかった（area_earnings_combos.py rc=$RC・/tmp/ai.scix.projects-json.out）。/research/earnings は前の版のまま"
   elif ! git diff --quiet -- research/earnings/data.json; then
     # 月号が見えない時（rc 3）も、売上の新しい月は出す（月号の段の NG は上で残している）
-    if python3 scripts/build_earnings.py && { python3 scripts/build_reports.py || [ "$?" = "3" ]; } && python3 scripts/build_llms_txt.py && python3 scripts/selftest_earnings.py; then
+    if python3 scripts/build_earnings.py && { "$HOME/.openclaw/bin/python3" scripts/build_reports.py || [ "$?" = "3" ]; } && python3 scripts/build_llms_txt.py && python3 scripts/selftest_earnings.py; then
       git add $ER_PATHS \
         && git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" \
              commit -q -m "chore(report): 管区ごとの、蓄電所の毎月の売上に新しい月を足す（scripts/build_earnings.py による自動発行）" \
