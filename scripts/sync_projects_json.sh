@@ -118,7 +118,17 @@ fi
 if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] \
    && git diff --quiet -- sitemap.xml research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed && git diff --cached --quiet \
    && [ -z "$(git ls-files -o --exclude-standard research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed)" ]; then
-  python3 scripts/build_flash.py; RC=$?
+  # 焼くのは入口の Python（~/.openclaw/bin/python3）。「1日と今月の動き」の段は外付けの SSD の市場データの棚を読み、Mac に元からある
+  # /usr/bin/python3 には launchd から SSD を読む許可が無い（2026-12-25 15:15 に authorization denied で段が丸ごと抜けた）。latest.json を作るのも同じ Python。
+  "$HOME/.openclaw/bin/python3" scripts/build_flash.py; RC=$?
+  # 段が抜けた頁は、焼けていても黙らない（共通ルール O17-48）
+  for F in research/flash/index.html en/research/flash/index.html; do
+    if [ "$RC" = "0" ] && ! grep -q 'id="fl-mid"' "$F"; then
+      MSG="市場ノートの頁（$F）に「1日と今月の動きを、図で見る」の段が無いまま焼けた（市場データの棚を読めない／古い。/tmp/ai.scix.projects-json.out の「注:」を見る）。"
+      log "NG $MSG"
+      "$HOME/.openclaw/bin/python3" "$HOME/.openclaw/workspace/bin/action_log.py" append --job projects-json --text "$MSG" >/dev/null 2>&1 || true
+    fi
+  done
   if [ "$RC" != "0" ]; then
     log "NG 速報を焼けなかった（rc=$RC）。/research/flash は前の版のまま"
   elif ! git diff --quiet -- sitemap.xml research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed || [ -n "$(git ls-files -o --exclude-standard research/flash en/research/flash research/embed.html en/research/embed.html embed en/embed)" ]; then
