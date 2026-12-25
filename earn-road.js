@@ -363,7 +363,7 @@
 
   // ---- 見た目（theme.css の .sc の上に、帯の形だけ足す。色の意味はコラムの図と同じ＝選んだ札は図の札と同じ青） ----
   var STYLE =
-    '.ear{container:ear/inline-size;margin:40px auto 8px;padding:18px 18px 16px;background:#fff;border:1px solid #DDE3EC;border-radius:14px;box-sizing:border-box;font-family:"Noto Sans JP","Noto Sans SC","Hiragino Sans",sans-serif;color:var(--m-ink,#1F2A48)}' +
+    '.ear{container:ear/inline-size;margin:40px auto 8px;padding:18px 18px 16px;background:#fff;border:1px solid #DDE3EC;border-radius:14px;box-sizing:border-box;font-family:var(--m-cjk,"Noto Sans JP","Noto Sans SC","Hiragino Sans",sans-serif);color:var(--m-ink,#1F2A48)}' +
     '.ear{width:min(1040px,calc(100% - 32px))}' +
     '.ear-t .ear-h{margin:0 0 6px}' +
     '.ear-lead{margin:0 0 12px!important;font-size:14px;line-height:1.75;color:#4A5568}' +

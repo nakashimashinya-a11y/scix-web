@@ -491,7 +491,7 @@
 
   // Floating mobile contact CTA — on mobile the nav collapses into the hamburger,
   // so keep a persistent, always-visible conversion path. white-on-black = WCAG AAA.
-  css += "\n.scix-float-cta{position:fixed;right:16px;bottom:16px;z-index:9000;display:none;align-items:center;gap:7px;padding:13px 20px;background:linear-gradient(135deg,#C2560A,#B45309);color:#fff;font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:900;text-decoration:none;border-radius:999px;box-shadow:0 8px 22px rgba(234,88,12,.38)}.scix-float-cta:active{transform:translateY(1px)}.scix-float-cta svg{width:16px;height:16px}@media(max-width:768px){.scix-float-cta{display:inline-flex;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .2s,transform .2s}.scix-float-cta.on{opacity:1;transform:none;pointer-events:auto}}";
+  css += "\n.scix-float-cta{position:fixed;right:16px;bottom:16px;z-index:9000;display:none;align-items:center;gap:7px;padding:13px 20px;background:linear-gradient(135deg,#C2560A,#B45309);color:#fff;font-family:var(--m-cjk,'Noto Sans JP',sans-serif);font-size:14px;font-weight:900;text-decoration:none;border-radius:999px;box-shadow:0 8px 22px rgba(234,88,12,.38)}.scix-float-cta:active{transform:translateY(1px)}.scix-float-cta svg{width:16px;height:16px}@media(max-width:768px){.scix-float-cta{display:inline-flex;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .2s,transform .2s}.scix-float-cta.on{opacity:1;transform:none;pointer-events:auto}}";
 
   // 中国語の頁の上の帯・下の帯は簡体字の書体を先頭に（前は Noto Sans JP が先頭で、JP に無い簡体字だけ別の書体に落ち、「购买」は細く「出售」は太く混ざった・2026-11-23）
   var ZH_FONT = '"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans JP",sans-serif';
@@ -987,10 +987,10 @@
   var NL_SKIP = /^\/(contact|request|sell-form|thanks|privacy)$/;
   if (isJa && !NL_SKIP.test(loc)) {
     var nlCss = [
-      '.scix-nl{max-width:760px;margin:40px auto 0;padding:26px 26px 22px;background:linear-gradient(118deg,#D4C6FF 0%,#EFE8FF 52%,#FFDDF0 100%);color:#0B1530;border-radius:24px;box-shadow:0 14px 32px rgba(31,42,72,.12);font-family:"Noto Sans JP",sans-serif;box-sizing:border-box}',
+      '.scix-nl{max-width:760px;margin:40px auto 0;padding:26px 26px 22px;background:linear-gradient(118deg,#D4C6FF 0%,#EFE8FF 52%,#FFDDF0 100%);color:#0B1530;border-radius:24px;box-shadow:0 14px 32px rgba(31,42,72,.12);font-family:var(--m-cjk,"Noto Sans JP",sans-serif);box-sizing:border-box}',
       '.scix-nl *{box-sizing:border-box}',
-      '.scix-nl-label{display:inline-flex;font-family:"Inter Tight","Noto Sans JP",sans-serif;font-size:.76rem;letter-spacing:.02em;color:#5B32B5;background:#fff;border-radius:999px;padding:4px 12px;font-weight:900;margin-bottom:10px;box-shadow:0 2px 8px rgba(31,42,72,.08)}',
-      '.scix-nl h3{font-family:"Noto Sans JP",sans-serif;font-size:1.15rem;font-weight:900;line-height:1.55;margin:0 0 6px;color:#0B1530}',
+      '.scix-nl-label{display:inline-flex;font-family:"Inter Tight",var(--m-cjk,"Noto Sans JP",sans-serif);font-size:.76rem;letter-spacing:.02em;color:#5B32B5;background:#fff;border-radius:999px;padding:4px 12px;font-weight:900;margin-bottom:10px;box-shadow:0 2px 8px rgba(31,42,72,.08)}',
+      '.scix-nl h3{font-family:var(--m-cjk,"Noto Sans JP",sans-serif);font-size:1.15rem;font-weight:900;line-height:1.55;margin:0 0 6px;color:#0B1530}',
       '.scix-nl p{font-size:.86rem;line-height:1.8;color:#24304A;margin:0 0 16px}',
       '.scix-nl form{display:flex;flex-wrap:wrap;gap:8px}',
       '.scix-nl input{flex:1 1 200px;min-width:0;font:inherit;font-size:.95rem;padding:12px 14px;border:2px solid #fff;border-radius:999px;background:#fff;color:#1F2A48;outline:none}',
@@ -1680,7 +1680,7 @@
         try {
           var tst = document.createElement('div');
           tst.setAttribute('role', 'status');
-          tst.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:10050;max-width:calc(100vw - 32px);background:#1F2A48;color:#fff;font:700 13px/1.6 "Noto Sans JP",sans-serif;padding:10px 16px;border-radius:14px;box-shadow:0 8px 22px rgba(31,42,72,.3)';
+          tst.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:10050;max-width:calc(100vw - 32px);background:#1F2A48;color:#fff;font:700 13px/1.6 var(--m-cjk,"Noto Sans JP",sans-serif);padding:10px 16px;border-radius:14px;box-shadow:0 8px 22px rgba(31,42,72,.3)';
           tst.textContent = qi === '1' ? 'この端末の閲覧に社内の印を付けました（外すときは ?internal=0）' : 'この端末の社内の印を外しました';
           document.body.appendChild(tst);
           setTimeout(function () { if (tst.parentNode) tst.parentNode.removeChild(tst); }, 5000);
@@ -1757,7 +1757,7 @@
     var RP_JA_ONLY = [];   // 英語版の無い記事（容量市場・前日取引化は英語版ができたので外した）
     var wantCard = isCol && ((isJa && RP_COLS.indexOf(loc) !== -1) || (isEn && RP_COLS.indexOf(loc) !== -1 && RP_JA_ONLY.indexOf(loc) === -1));
     var cardCss = [
-      '.scix-rp-card{max-width:760px;margin:36px 0;padding:18px 22px 16px;background:#fff;border:1px solid #D6E9E0;border-left:6px solid #138A62;border-radius:18px;box-shadow:0 8px 22px rgba(31,42,72,.08);font-family:"Noto Sans JP",sans-serif;box-sizing:border-box;color:#0B1530}',
+      '.scix-rp-card{max-width:760px;margin:36px 0;padding:18px 22px 16px;background:#fff;border:1px solid #D6E9E0;border-left:6px solid #138A62;border-radius:18px;box-shadow:0 8px 22px rgba(31,42,72,.08);font-family:var(--m-cjk,"Noto Sans JP",sans-serif);box-sizing:border-box;color:#0B1530}',
       '.scix-rp-card *{box-sizing:border-box}',
       '.scix-rp-label{display:inline-flex;font-size:.74rem;font-weight:900;color:#0F7A52;background:#E6F7EF;border-radius:999px;padding:3px 12px;margin:0 0 8px}',
       '.scix-rp-h{font-weight:900;font-size:1.02rem;line-height:1.5;margin:0 0 4px;color:#0B1530}',
