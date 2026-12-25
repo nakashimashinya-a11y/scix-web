@@ -616,22 +616,22 @@ def move_partial(doc, lang="ja"):
         hit = True
         if lang == "ja":
             mon = f"{m.group(1)}年{int(m.group(2))}月"
-            sec["title"] = f"{mon}の途中経過は「速報」へ移しました"
+            sec["title"] = f"{mon}の途中経過は「市場ノート 見通し」へ移しました"
             sec["items"] = [("html", f'<p>{esc(mon)}の途中の数字（今月ここまで・最新の1日・前の月との比べ・週ごと）は、公表された最新のデータを毎日取り直す'
-                                     f'<a href="/research/flash">蓄電所の市場ノート 速報</a>に載せています。この号は前の月の全日の数字です。</p>')]
+                                     f'<a href="/research/flash">市場ノート 見通し</a>に載せています。この号は前の月の全日の数字です。</p>')]
         else:
             mon = m.group(1)
-            sec["title"] = f"{mon} so far: moved to the Daily Flash"
+            sec["title"] = f"{mon} so far: moved to the Daily Outlook"
             sec["items"] = [("html", f'<p>Figures for {esc(mon)} so far (this month to date, the latest day, comparison with last month and by week) are on the '
-                                     f'<a href="/en/research/flash">Daily Flash</a>, re-fetched from the latest published data every day. This issue covers the whole previous month.</p>')]
+                                     f'<a href="/en/research/flash">Daily Outlook</a>, re-fetched from the latest published data every day. This issue covers the whole previous month.</p>')]
     if not hit:
         return False
     for sec in doc["sections"]:
         items = []
         for kind, txt in sec["items"]:
             if kind == "p":                              # 「…の途中の数字は、次の節に載せました。」→ 速報を指す（次の節にはもう数字が無い＝2026-11-23 別の目①）
-                txt = re.sub(r"(\d{4}年\d{1,2}月)の途中の数字は、次の節に載せました。", r"\1の途中の数字は、毎日更新の速報に移しました。", txt)
-                txt = re.sub(r"Figures for part of ([A-Z][a-z]+ \d{4}) are in the next section\.", r"Figures for part of \1 have moved to the Daily Flash.", txt)
+                txt = re.sub(r"(\d{4}年\d{1,2}月)の途中の数字は、次の節に載せました。", r"\1の途中の数字は、毎日更新の「市場ノート 見通し」に移しました。", txt)
+                txt = re.sub(r"Figures for part of ([A-Z][a-z]+ \d{4}) are in the next section\.", r"Figures for part of \1 have moved to the Daily Outlook.", txt)
             if kind == "table":
                 txt = [r for i, r in enumerate(txt) if i == 0 or not PARTIAL_ROW.search(r[0])]
             elif kind == "li" and PARTIAL_NOTE.search(txt):
@@ -766,6 +766,24 @@ def issue_nav(nav, lang="ja"):
     return '<p class="rp-nav">' + f'<span class="rp-nav-sep">{sep}</span>'.join(parts) + "</p>"
 
 
+LATEST_BOX = "margin:12px 0 16px;padding:10px 14px;background:#F7F3EA;border-left:3px solid #C49A3C;font-size:15px;line-height:1.75"
+
+
+def latest_note(key, nav, lang="ja"):
+    """最新でない号の頭に、いまの数字の頁（/research/flash＝市場ノート 見通し）への1行（2026-12-25）。検索や AI の答えから古い号に着いた人が、
+    古い数字のまま帰っていたため。いちばん新しい号（nav の新しい側が無い）と、見通しの頁が焼かれていない時は空。マーケットの案内は入れない（読み物の宣伝は終わりだけ＝O16-72）。"""
+    newer = (nav or (None, None))[1]
+    rel = "research/flash/index.html" if lang == "ja" else "en/research/flash/index.html"
+    if not newer or not os.path.exists(os.path.join(ROOT, rel)):
+        return ""
+    if lang == "ja":
+        txt = (f'この号に載せたのは、{esc(data_label_ja(key))}です。いまの数字は、毎朝更新の「<a href="/research/flash">市場ノート 見通し</a>」で見られます。')
+    else:
+        covers = f"Data in this issue: {DATA_MIXED[key][1]}." if key in DATA_MIXED else f"This issue covers {data_month_en(key)}."
+        txt = f'{esc(covers)} For current figures, see the <a href="/en/research/flash">Daily Outlook</a>, updated every morning.'
+    return f'\n  <p class="rp-latest" style="{LATEST_BOX}">{txt}</p>'
+
+
 def render_month(m, doc, figs, page_imgs, has_en=False, nav=None):
     key = m["key"]
     y, mo = key.split("-")
@@ -813,7 +831,7 @@ def render_month(m, doc, figs, page_imgs, has_en=False, nav=None):
     body = f"""{bmd.nav_crumbs([("ホーム", "/"), ("市場ノート", "/research"), (title_h, path)])}
 <section class="hero"><div class="container">
   <div class="section-label">毎月発行・出典つき</div>
-  <h1>{esc(title_h)}</h1>
+  <h1>{esc(title_h)}</h1>{latest_note(key, nav)}
   <p>{esc(doc["intro"])}</p>
   <p class="md-note">サイエンスエックス株式会社　発行 {jp_date(doc["issued"])}　A4・全{page_count(m)}ページ</p>
   <div class="rp-btns"><a class="btn-primary" href="{path}/{pdf_name}" download="{NAME}_{key}.pdf">PDF をダウンロード</a>
@@ -878,7 +896,7 @@ def render_month_en(m, doc, figs, nav=None):
     body = f"""{bmd.nav_crumbs([("Home", "/en"), ("Reports", "/en/research"), (title_h, path)])}
 <section class="hero"><div class="container">
   <div class="section-label">Monthly &middot; Sources cited</div>
-  <h1>{esc(title_h)}</h1>
+  <h1>{esc(title_h)}</h1>{latest_note(key, nav, "en")}
   <p>{esc(doc["intro"])}</p>
   <p class="md-note">Science X Inc. &middot; Published {en_date(doc["issued"])} &middot; A4, {page_count(m, True)} pages</p>
   <div class="rp-btns"><a class="btn-primary" href="{path}/{pdf_name}" download="{pdf_name}">Download the PDF</a>
