@@ -413,6 +413,7 @@ def main():
     area_reasons_tests(d)
     movers_tests(d)
     mid_tests()
+    late_tests()
     print("ok")
 
 
@@ -1968,6 +1969,100 @@ def mid_tests():
                 assert 'id="mid"' not in h and 'id="ez-chart"' in h and ".fl-mid" not in h, bad
         fm.SHELF = keep
         fm._CACHE.clear()
+
+
+def make_late(late, last="2026-11-24", to="2026-11-25", outlook=True):
+    """速報値が種類ごとに違う日に届いた束（late の種類だけ last まで・ほかは to まで）。形は bin/market_flash.py の eprx.ahead・outlook.ahead と同じ。"""
+    x = with_simple(make(e_days=24, j_days=25))
+    codes = [c for c, _ in CODES]
+    early = [c for c in codes if c not in late]
+    x["eprx"]["ahead"] = {"latest": {c: (last if c in late else to) for c in codes}, "to": to, "late": list(late), "days": [
+        {"date": to, "rows": [{"code": c, "name": n, "ratio": 120.0, "award": 60.0, "price": 7.77 + i, "komas": 48} for i, (c, n) in enumerate(CODES) if c in early],
+         "by_area": {c: {a: 8.88 for a in b.AREAS9} for c in early}, "hourly": {c: [2.0] * 24 for c in early}}]}
+    if outlook:
+        o2, L2 = make_outlook(to), make_long(to)
+        for i, (c, _) in enumerate(CODES):                               # 実績の列の最後の日は、取引所の分と同じ値
+            o2["daily"][c]["recent"][-1]["price"] = 7.77 + i
+        x["outlook"]["ahead"] = {c: {"last": to, "daily": {k: o2["daily"][c][k] for k in ("recent", "fcst", "method")}, "weeks": L2["weeks"][:4], "national": {"weeks": L2["national"][c]["weeks"][:4]},
+                                     "area": {a: {"days": L2["area"][c][a]["days"], "weeks": L2["area"][c][a]["weeks"][:4]} for a in b.AREAS9}, "show": x["outlook"]["long"]["show"][c], "next_dir": {}} for c in early}
+    return x
+
+
+def late_tests():
+    """取引所の速報値が種類ごとに違う日に届いた日（2026-12-25）: 届いた種類は翌日分まで・遅れた種類はそろう日のまま、その種類を選んだ時だけ1行。そろった日は1字も変わらない。"""
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
+    R = lambda x, lang: b.render(x, lang, "2026-11-24", "2026-11", allf)[0]  # noqa: E731
+    even = with_simple(make(e_days=24, j_days=25))
+    base = {lang: R(even, lang) for lang in ("ja", "en")}
+    assert all("ez-late" not in h and "まだ取引所から" not in h and "has not yet sent" not in h for h in base.values()), "そろった日に、遅れの字が出ている"
+    names = dict(ja=b.PROD_JA, en=b.PROD_EN)
+    for late in (["4-0"], ["1-0"], ["1-0", "4-0", "3-2"]):
+        x = make_late(late)
+        keep = copy.deepcopy(x)
+        for lang in ("ja", "en"):
+            J, h, w = lang == "ja", R(x, lang), (lang, late)
+            assert x == keep, "束を書き換えない"
+            no_none(h, w)
+            assert "<table" not in h, w
+            # 頭の札: どこまで届いたかを、遅れた種類の名前と日付つきで
+            v = visible_text(h)
+            assert ("11月25日の分まで（%sは11月24日まで）" % "・".join(names["ja"][c] for c in b.SIMPLE_ORDER if c in late) if J else "up to Nov 25 (") in v, w
+            # 1行の注は、初めに出る種類（一次調整力）が遅れた日だけ見える。ほかの種類の注は、選んだ時に台本が出す
+            m = re.search(r'<p class="fl-ez-late" id="ez-late"[^>]*?( hidden)?>([^<]*)</p>', h)
+            assert m and bool(m.group(1)) == ("1-0" not in late) and bool(m.group(2)) == ("1-0" in late), (w, m and m.groups())
+            for c, _ in CODES:
+                n = b.late_note(x, c, lang)
+                assert bool(n) == (c in late) and (not n or ("11月25日の分は、まだ取引所から届いていません" if J else "for Nov 25") in n), (w, c, n)
+                D, L = b.kview(x, x["outlook"]["long"], c)
+                assert (D is x) == (c in late), (w, c)
+                if c not in late:                                       # 先に届いた種類: 値段は 25日・見通しは26日から＝決まった日の見通しを残さない
+                    assert D["eprx"]["latest_day"] == "2026-11-25" and D["eprx"]["day"]["rows"][0]["price"] == 7.77 + [q for q, _ in CODES].index(c), (w, c)
+                    assert D["outlook"]["daily"][c]["fcst"][0]["date"] == "2026-11-26" and L["weeks"][0]["from"] == "2026-11-26", (w, c)
+                    assert D["eprx"]["mtd"] == x["eprx"]["mtd"], "月の集計は、そろう日のまま"
+            if "1-0" not in late:
+                t = h.split('id="ez-tiles"')[1].split('id="ez-late"')[0]
+                assert "7.77" in t and ("11月25日" if J else "Nov 25") in t and ("11月26日" if J else "Nov 26") in t, (w, visible_text(t)[:300])
+            assert not b.safety([h.split("<footer")[0].split("</head>")[1]], None if J else b.brp.FORBIDDEN_EN), w
+        emb = b.embed_pages(x, figs())
+        for n, c in b.EMBED_AREAS:
+            assert ("まだ取引所から届いていません" in emb[b.embed_rel("ja", n)].decode("utf-8")) == (c in late), (late, n)
+    # 値段だけ先に届き、その次の日からの見通しがまだ無い: 決まった日の見通しは出さず、「まだ作り直せていません」
+    x = make_late(["4-0"], outlook=False)
+    for lang in ("ja", "en"):
+        t = R(x, lang).split('id="ez-tiles"')[1].split('id="ez-late"')[0]
+        assert "7.77" in t and ("先の見通しを、まだ作り直せていません" if lang == "ja" else "The outlook has not been rebuilt yet") in t, lang
+    # 足した鍵の形がこわれた束: 鍵の無い時と1字も違わない頁
+    for spoil in ({"latest": None}, {"days": "x"}, {"to": "x"}, {"to": "2026-11-24"}):
+        y = make_late(["4-0"])
+        y["eprx"]["ahead"].update(spoil)
+        z = b.drop_ahead(y)
+        assert "ahead" not in z["eprx"] and "ahead" not in z["outlook"] and R(y, "ja") == R(z, "ja") == base["ja"], spoil
+    # 遅れた種類が届いた後（翌朝）: 鍵が無くなり、注も消える
+    assert "ez-late" not in R(b.drop_ahead(make_late(["4-0"])), "ja")
+    # 「1日と今月の動きを、図で見る」: 棚で種類ごとの最後の日が違う日だけ、組を分ける
+    with tempfile.TemporaryDirectory() as t:
+        keep, fm.SHELF = fm.SHELF, os.path.join(t, "s.sqlite")
+        try:
+            dd = make(e_month="2026-12", e_days=24, j_month="2026-12", j_days=25)
+            for cut in ("3-2", "1-0", None):
+                fm._CACHE.clear()
+                mid_shelf(fm.SHELF)
+                if cut:
+                    con = sqlite3.connect(fm.SHELF)
+                    con.execute("delete from eprx_block where code=? and date='2026-12-25'", (cut,))
+                    con.commit()
+                    con.close()
+                h = b.render(dd, "ja", "2026-12-25", "2026-11", figs())[0]
+                M = mid_data(h)["e"]
+                if not cut:
+                    assert "eg" not in M and "gs" not in M and "M.e.gs" not in h, "そろった日は、組を分けない"
+                    continue
+                own = M["gs"][M["eg"]["3-2"]]
+                assert (M["last"], own["last"]) == (("12月25日（金）", "12月24日（木）") if cut == "3-2" else ("12月24日（木）", "12月25日（金）")), (cut, M["last"], own["last"])
+                assert "M.e.gs" in h and own["n2"] and own["n3"], cut
+        finally:
+            fm.SHELF = keep
+            fm._CACHE.clear()
 
 
 def six_check():
