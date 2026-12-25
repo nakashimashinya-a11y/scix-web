@@ -3,7 +3,7 @@
 //   node scripts/selftest_earn_road.mjs
 //   CHROME_BIN=/path/to/chrome node …   # Chrome の場所を指す（無ければ試験は飛ばす）
 // 見ること:
-//  ・出す頁: COLUMN 56 の8頁と、制度・税・工事の10本（AREA_COLS・2026-12-24。/column-tax は動いている蓄電所をカードに出さない）（日・英・中）と毎朝の頁（日・英）だけ。ほかのコラム・トップ・市場ノートの入口と月号には出さない（部品も読まない）
+//  ・出す頁: COLUMN 56 の8頁と、制度・税・工事の10本と管区ごとの電気の値段（COLUMN 60）の1本（AREA_COLS・2026-12-24・12-25。/column-tax は動いている蓄電所をカードに出さない）（日・英・中）と毎朝の頁（日・英）だけ。ほかのコラム・トップ・市場ノートの入口と月号には出さない（部品も読まない）
 //  ・差す所（2026-12-17 中島「この宣伝の位置を下げて、グラフ選択（ほかグラフ）が上」「ナレッジの価値をなくしてまで広告しない」）: コラムは本文の箱（監修の欄まで）の後ろ／
 //    毎朝の頁は「くわしく見る」（#more）の後ろ。すぐ後ろにある同じ案内の箱（scix-column-cta・section.fl-end）は隠す。「この話題に近い入口」の箱は残る
 //  ・カードは材料のそろった案件（口の ready が 1）だけ。件数の字は全部の数。そろった案件の無い管区は、カードを出さず一覧へのボタンだけ
@@ -189,14 +189,14 @@ const ALL_ZH = ['全国', '北海道', '东北', '东京', '中部', '北陆', '
 const ALL = { ja: ['全国', ...AREA_JA], en: ['All Japan', 'Hokkaido', 'Tohoku', 'Tokyo', 'Chubu', 'Hokuriku', 'Kansai', 'Chugoku', 'Shikoku', 'Kyushu'], zh: ALL_ZH };
 const chipsWant = (lang, data, on) => ALL[lang].map((nm, k) => nm + N(DATA[data], lang === 'ja' ? 'ja' : 'en', k - 1) + (k - 1 === on ? '*' : ''));
 
-// 制度・税・工事のコラム10本（2026-12-24・header.js の AREA_COL）
-const AREA_COLS = ['column-noise', 'column-tax', 'column-cubicle-transformer', 'column-construction-cost', 'column-capacity-market', 'column-eprx', 'column-cubicle-transformer-cubicle', 'column-contract-flow', 'column-om', 'column-study-reply'];
+// 制度・税・工事のコラム10本（2026-12-24）と COLUMN 60（2026-12-25）＝header.js の AREA_COL
+const AREA_COLS = ['column-noise', 'column-tax', 'column-cubicle-transformer', 'column-construction-cost', 'column-capacity-market', 'column-eprx', 'column-cubicle-transformer-cubicle', 'column-contract-flow', 'column-om', 'column-study-reply', 'column-price-by-area'];
 // ---- 1. 出す頁の決め（header.js の 7i）と、出さない頁 ----
 if (mine()) {
   const p = await page(); await p.go(BASE + '/knowledge');
   const allCols = fs.readdirSync(ROOT).filter((f) => /^column-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5));
   const got = await p.eval(`(${JSON.stringify(allCols)}).filter((s) => window.SCIX_EARN_PAGE(s, false) === 'col')`);
-  ok('出すコラムは COLUMN 56 の8頁と、制度・税・工事の10本だけ', JSON.stringify(got.sort()) === JSON.stringify([...colSlugs, ...AREA_COLS].map((s) => '/' + s).sort()) && colSlugs.length === 8 && AREA_COLS.length === 10, JSON.stringify(got));
+  ok('出すコラムは COLUMN 56 の8頁と、制度・税・工事の10本・COLUMN 60 だけ', JSON.stringify(got.sort()) === JSON.stringify([...colSlugs, ...AREA_COLS].map((s) => '/' + s).sort()) && colSlugs.length === 8 && AREA_COLS.length === 11, JSON.stringify(got));
   ok('土地の持ち主向けの4本には出さない（O16-5）', !got.some((s) => /^\/column-land-(buyback|lease|value|zoning)$/.test(s)), JSON.stringify(got));
   ok('毎朝の頁は日・英だけ（中国語の毎朝の頁は無い）', await p.eval(`window.SCIX_EARN_PAGE('/research/flash', false) === 'flash' && window.SCIX_EARN_PAGE('/research/flash/index', false) === 'flash' && window.SCIX_EARN_PAGE('/research/flash', true) === '' && window.SCIX_EARN_PAGE('/research', false) === '' && window.SCIX_EARN_PAGE('/research/2026-12', false) === ''`));
   await p.close();

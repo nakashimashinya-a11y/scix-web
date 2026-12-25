@@ -1912,12 +1912,13 @@
       '/column-bess-tax-basics': 'tax', '/column-bess-tax-basics-timing': 'tax', '/column-bess-tax-basics-threshold': 'tax', '/column-bess-tax-basics-entity': 'tax', '/column-bess-tax-basics-holding': 'tax',
       '/column-bess-tax-basics-choice': 'tax', '/column-bess-tax-basics-subsidy': 'tax', '/column-bess-tax-basics-prefecture': 'tax', '/column-bess-tax-basics-town': 'tax', '/column-bess-tax-basics-company': 'tax'
     };
-    //   ・管区を選ぶ帯を、制度・税・工事のコラムにも（2026-12-24・AREA_COL の10本・日・英・中）: 稼ぎのコラムと同じ帯を、本文の箱が全部終わった後ろに出す。印は data-placement="earn-area"。
+    //   ・管区を選ぶ帯を、制度・税・工事のコラム10本（2026-12-24）と、管区ごとの電気の値段の COLUMN 60（2026-12-25）にも（AREA_COL の11本・日・英・中）: 稼ぎのコラムと同じ帯を、本文の箱が全部終わった後ろに出す。印は data-placement="earn-area"。
     //     土地の持ち主向けの4本には入れない（O16-5）。低圧のコラムは、並ぶのがほとんど高圧の案件なので入れない（終わりの1行が低圧の一覧へ）。
     //     true＝もう動いている蓄電所をカードに出さない（/column-tax: 動いている蓄電所を買う時は即時償却の対象外）
     var AREA_COL = {
       '/column-noise': false, '/column-tax': true, '/column-cubicle-transformer': false, '/column-construction-cost': false, '/column-capacity-market': false,
-      '/column-eprx': false, '/column-cubicle-transformer-cubicle': false, '/column-contract-flow': false, '/column-om': false, '/column-study-reply': false
+      '/column-eprx': false, '/column-cubicle-transformer-cubicle': false, '/column-contract-flow': false, '/column-om': false, '/column-study-reply': false,
+      '/column-price-by-area': false   // 2026-12-25: 管区ごとの電気の値段（COLUMN 60）＝読み終わりに、気になる管区の売り案件へ
     };
     function areaCol(p) { return Object.prototype.hasOwnProperty.call(AREA_COL, p); }
     function topicOf(p) { p = String(p || ''); return Object.prototype.hasOwnProperty.call(TOPIC_COL, p) ? TOPIC_COL[p] : ''; }
