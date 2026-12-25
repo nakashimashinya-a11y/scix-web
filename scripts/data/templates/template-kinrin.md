@@ -46,6 +46,7 @@ more: 市ごとの説明の範囲は → [](/column-noise-local)
 - **音の数字は、計算の紙がある物だけを書きます。** 敷地の境と、いちばん近いお宅の所の2つです。計算した会社の名前も書きます。
 - **火事への備えは、機械の会社の資料と、消防署に届け出た中身に合わせます。** 決まっていない事は「決まり次第お知らせします」と書き、日を添えます。
 - **同意書の条件は、話し合った言葉のまま残します。** 壁の高さ、草刈りの回数、連絡先の看板などです。持ち主が変わる時に、次の会社が守れる形で書きます。
+- **近くのお宅までの距離は、家の建物でなく、敷地の一番近い所まで測ります。** 湖西市は、境から10m以内に住む人の書面の了承を求め、敷地が少しでも10mの中に入れば対象です（騒音などの特定施設がある事業場は除く）。
 - **確認書と同意書には、市区町村や、設備を引き継ぐ会社へ出す時に、お名前を出してよいかの印の欄があります。** お願いする時に、その1行も読み上げます。印の無いお宅の分は、お名前とご住所を消して出します。
 
 more: 音の計算のしかたは → [](/column-noise-distance)
@@ -77,7 +78,7 @@ more: 音の計算のしかたは → [](/column-noise-distance)
 - [福島市系統用蓄電池設備に関するガイドライン（2026年5月。おおむね300m以内の相手と、市に出す物）](https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf)
 - [浜松市蓄電池設備に関するガイドライン（2025年12月策定・2026年4月改訂。100m以内の相手と、記録に残す数）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/tikuden-guideline.pdf)
 - [浜松市適正な蓄電池設備の設置等に関する要綱（2025年12月1日施行。第2条の説明の相手）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/youkou.pdf)
-- [湖西市再生可能エネルギー発電設備等の適正な設置に関する条例に基づく手続きについて（湖西市環境課・2026年2月。10頁に、境から10m以内に住む人の書面の了承）](https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf)
+- [湖西市再生可能エネルギー発電設備等の適正な設置に関する条例に基づく手続きについて（湖西市環境課・2026年2月。10頁に、境から10m以内に住む人の書面の了承、19頁に、敷地で測る図）](https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf)
 - [湖西市の同じ条例の施行規則（第10条。書面の了承と、当てはまらない事業場）](https://www.city.kosai.shizuoka.jp/section/reiki/reiki_honbun/g322RG00001172.html)
 - [さくら市 系統用蓄電池（蓄電所）を設置する際の近隣住民等への配慮について（2026年8月13日更新）](https://www.city.tochigi-sakura.lg.jp/life/000014/000121/000599/p004879.html)
 - [SII 系統用蓄電システム等導入支援事業 公募要領（令和7年度補正・2026年9月。境から最低100m以内の説明）](https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf)

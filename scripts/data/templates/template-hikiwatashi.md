@@ -27,7 +27,7 @@ zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の切り�
 - files/forms/hikiwatashi-09-fuguai.docx | 蓄電所の不具合の通知書.docx | 見つけた不具合を書いて知らせ、着いた日と返事を控えに残す
 
 ## @tldr
-- 引き渡しの日の表は35項目です。パスワードそのものは書きません。
+- 引き渡しの日の表は36項目です。パスワードそのものは書きません。
 - 届け出には、90日、2週間などの期限がある物と、引き渡しの前に承認が要る物があります。
 - 会社どうしの売り買いでは、遅滞なく調べ、不具合は直ちに知らせます。
 
@@ -60,6 +60,8 @@ zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の切り�
 - 市場の入金と、計画のずれの精算は、使った月の2か月ほど後に届く物があります。引き渡しの日に全部は終わりません。
 - 火・煙・焦げたにおい・液の漏れがある時は、近づかずに119番へ電話します。電池や主な機器が壊れた・焼けた時、人が亡くなった・入院した時、電力会社の電線の側に停電を起こした時などは、国への報告（知った時から24時間以内に速報、知った日を1日目として30日以内に様式第13）が要る事があります。主任技術者にすぐ知らせます。
 - 内容証明の郵便には、写真や図は一緒に入れられません。別の便で送り、本文にその事を書きます。
+- 契約の申込みの後に機器を替える時は、変更の紙を出す前に、軽い変更で済むかを電力会社に書面で聞きます。軽い変更でないと、前の申込みが取り消される会社があります（関西・東京の約款）。特別高圧は、充電の側の負担金を、承諾から3か月以内に入金する決まりの会社があります（関西・東京）。
+- 需給調整市場の契約を結んだ会社が替わる時は、取引所の手続きのほかに、前もって地域の電力会社へ書面で知らせ、承認をもらいます。
 
 ## @faq
 ### 会社ごと（株や持分で）買う時も使えますか
@@ -91,7 +93,7 @@ zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の切り�
 - [名称等変更・地位承継・廃止等について（中国四国産業保安監督部）](https://www.safety-chugoku.meti.go.jp/electric/otherProcedures.html)
 - [よくある質問（太陽電池発電設備・蓄電所。工事計画の届出の大きさ）（中部近畿産業保安監督部）](https://www.safety-chubu.meti.go.jp/denryoku/qa/qa_sun.html)
 - [電気事業法 第27条の27・第27条の29・第28条の3・第42条・第43条・第48条・第51条・第53条・第55条の2（e-Gov 法令検索）](https://laws.e-gov.go.jp/law/339AC0000000170)
-- [電気事業法施行規則 第45条の19・第45条の21・第45条の27・第52条・第53条・第65条・第73条の2の2・第87条・別表第二・別表第四（e-Gov 法令検索）](https://laws.e-gov.go.jp/law/407M50000400077)
+- [電気事業法施行規則 第45条の19・第45条の21・第45条の27・第52条・第53条・第65条・第73条の2の2・第73条の6・第73条の6の2・第87条・別表第二・別表第四（e-Gov 法令検索）](https://laws.e-gov.go.jp/law/407M50000400077)
 - [電気関係報告規則 第3条・第5条（e-Gov 法令検索）](https://laws.e-gov.go.jp/law/340M50000400054)
 - [系統用蓄電池の開発許可制度上の取扱いに関する質疑応答（国土交通省・国都計第137号・2026年12月16日。発電事業の3条件と1万kW）](https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf)
 - [騒音規制法 第21条（電気の設備には「引き継いだ届け」を当てない）](https://laws.e-gov.go.jp/law/343AC0000000098)
@@ -121,7 +123,7 @@ zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の切り�
 - [送配電等業務指針 第87条・第94条（電力広域的運営推進機関・2026年12月4日変更。機器を替える時の軽い変更）](https://www.occto.or.jp/assets/occto/article/index/shishin2612_2.pdf)
 - [接続検討回答書（高圧版）の様式 AP8（電力広域的運営推進機関・2026年10月版。開示の禁止）](https://www.occto.or.jp/assets/AP8_202610.docx)
 - [接続検討回答書（高圧版）の記載例（電力広域的運営推進機関・2025年4月版。充電の制限の書き方）](https://www.occto.or.jp/assets/access/kentou/files/AP8_kisairei_202504.pdf)
-- [託送供給等約款（東京電力パワーグリッド・2026年9月11日の版。名義の変更、計画のずれの精算の日）](https://www.tepco.co.jp/pg/consignment/notification/pdf/takusou_yakkan20260911.pdf)
+- [託送供給等約款（東京電力パワーグリッド・2026年9月11日の版。名義の変更、申込みを変えた時の取り消し、充電の側の入金の3か月、計画のずれの精算の日）](https://www.tepco.co.jp/pg/consignment/notification/pdf/takusou_yakkan20260911.pdf)
 - [早期連系追加対策（充電制限）について（中国電力ネットワーク。充電の電気を売る会社が替わる時の同意書の出し直し）](https://www.energia.co.jp/nw/energy/kaitori/souki/)
 - [需給調整市場 取引規程 ver.18（電力需給調整力取引所・2026年7月1日。札の締め切り、料金の知らせと支払いの日）](https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf)
 - [取引規程（日本卸電力取引所。前日の札の締め切り、お金の受け渡しの日）](https://www.jepx.jp/electricpower/outline/pdf/tr_rules.pdf)
@@ -143,3 +145,10 @@ zip: files/forms/hikiwatashi-all.zip | 蓄電所_引き渡しと名義の切り�
 - [土地の所有権を移す登記の申請書の記載例（法務局の公式の様式。売買の時）](https://houmukyoku.moj.go.jp/homu/content/001470114.pdf)
 - [不動産の登記の申請の様式の一覧（法務局の公式の様式）](https://houmukyoku.moj.go.jp/homu/minji79.html)
 - [電力会社への申込みの様式の一覧（電力広域的運営推進機関の公式の様式。接続検討・接続供給・発電量調整供給の申込書）](https://www.occto.or.jp/institution/access/kentou/youshiki.html)
+- [託送供給等約款の主な変更点（関西電力送配電・2026年10月1日から。充電の側の入金の3か月、申込みを変えた時の取り消し）](https://www.kansai-td.co.jp/consignment/disclosure/pdf/20260930_1.pdf)
+- [高圧・特別高圧の新設の手続き（東京電力パワーグリッド。名義の変更は、原則として供給承諾の前まで）](https://www.tepco.co.jp/pg/consignment/workshop/procedure/renewable/retailservice/high-new.html)
+- [容量確保契約約款 対象実需給年度2030 第26条（電力広域的運営推進機関・2026年7月30日）](https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_kakuhokeiyaku_2030.pdf)
+- [消費税法 第30条・第57条の4（インボイス）](https://laws.e-gov.go.jp/law/363AC0000000108)
+- [未経過固定資産税等の取扱い 質疑応答（国税庁・2026年8月1日現在）](https://www.nta.go.jp/law/shitsugi/shohi/02/33.htm)
+- [契約申込みなどの保証金の算定方法（電力広域的運営推進機関。系統用蓄電池は10%）](https://www.occto.or.jp/news/access_oshirase_2020_200917_dengen_kentou.html)
+- [出力制御時の連絡先変更申込書などの様式の頁（北海道電力ネットワーク）](https://www.hepco.co.jp/network/con_service/app_consult_inquiry/index.html)
