@@ -5815,7 +5815,7 @@ EZ_CSS = """
 .fl-c56m{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "mp ld" "bd bd" "go go";grid-template-rows:auto auto 1fr auto auto;gap:4px 18px;align-items:start;background:#F5F8FC;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:4px 0 4px}
 .fl-c56m .mc{grid-area:mc;display:none;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 2px}
 .fl-c56m.on .mc{display:flex}
-.fl-c56m .mc button{min-width:40px;min-height:36px;border:1px solid #9FB3D6;border-radius:8px;background:#fff;color:#2563EB;font-weight:700;cursor:pointer;padding:0 10px}
+.fl-c56m .mc button{min-width:40px;min-height:36px;border:1px solid #9FB3D6;border-radius:8px;background:#fff;color:#1F2A48;font-weight:700;cursor:pointer;padding:0 10px}
 .fl-c56m .mc button:disabled{opacity:.35;cursor:default}
 .fl-c56m .mc select{min-height:36px;border:1px solid #9FB3D6;border-radius:8px;background:#fff;color:#1F2A48;font-weight:700;padding:0 8px;cursor:pointer}
 .fl-c56m .mc button:focus-visible,.fl-c56m .mc select:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
@@ -5825,7 +5825,7 @@ EZ_CSS = """
 .fl-c56m .mc .tb{display:inline-flex;border:1px solid #9FB3D6;border-radius:9px;overflow:hidden;background:#fff}
 .fl-c56m .mc .tb button{min-width:64px;border:0;border-radius:0;color:#1F2A48;background:#fff}
 .fl-c56m .mc .tb button+button{border-left:1px solid #9FB3D6}
-.fl-c56m .mc .tb button[aria-selected="true"]{background:#1D4ED8;color:#fff}
+.fl-c56m .mc .tb button[aria-selected="true"]{background:#1F2A48;color:#fff}
 .fl-c56m .mc .sb{flex-basis:100%}
 .fl-c56m .mp{grid-area:mp}
 .fl-c56m .sd{grid-area:sd}
@@ -5841,7 +5841,7 @@ EZ_CSS = """
 .fl-c56m li b{font-weight:800;color:var(--text)}
 .fl-c56m li span{margin-left:auto;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fl-c56m .lg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0;font-size:.78rem;color:var(--text-2)}
-.fl-c56m .lg .bar{display:inline-block;width:80px;height:9px;border-radius:3px;border:1px solid #9AA4B2;background:linear-gradient(90deg,#DBEAFE,#1D4ED8)}
+.fl-c56m .lg .bar{display:inline-block;width:80px;height:9px;border-radius:3px;border:1px solid #9AA4B2;background:linear-gradient(90deg,#F9E3F0,#B0247E)}
 .fl-c56m .ld{grid-area:ld;margin:6px 0 0;font-size:.9rem;font-weight:700;color:var(--text);line-height:1.6}
 .fl-c56m .bd{grid-area:bd;min-width:0;margin:0;padding:5px 0 0;border-top:1px solid #C9D6EC}
 .fl-c56m .bh{margin:0 0 4px;font-size:1rem;font-weight:800;color:var(--navy);line-height:1.45}
@@ -5872,8 +5872,8 @@ EZ_CSS = """
 .fl-c56m .bi{display:none}
 .fl-c56m.ap .bi{display:inline}
 .fl-c56m.ap li{cursor:pointer}
-.fl-c56m.ap li[aria-pressed="true"]{background:#DCE7FD;box-shadow:inset 0 -3px 0 #1D4ED8}
-.fl-c56m.ap li:hover{background:#EAF0FE}
+.fl-c56m.ap li[aria-pressed="true"]{background:#EEF0F5;box-shadow:inset 0 -3px 0 #1F2A48}
+.fl-c56m.ap li:hover{background:#EEF0F5}
 .fl-c56m.ap li:focus-visible{outline:3px solid #C2560A;outline-offset:-2px}
 .fl-c56m.ap svg .pg{cursor:pointer}
 .fl-c56m .go{grid-area:go;margin:10px 0 2px;min-width:0}
@@ -5888,7 +5888,7 @@ EZ_CSS = """
 .fl-c56m .gs a:hover em{background:#1E3FAE}
 .fl-c56m .bl:focus-visible,.fl-c56m .go a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56d{margin:0 0 10px}
-.fl-c56d summary{cursor:pointer;font-size:.8rem;font-weight:700;color:#2563EB;padding:4px 2px}
+.fl-c56d summary{cursor:pointer;font-size:.8rem;font-weight:700;color:#1F2A48;padding:4px 2px}
 .fl-c56d p{font-size:.78rem;color:var(--text-2);line-height:1.65;margin:4px 2px 0}
 @media (max-width:600px){.fl-c56m{grid-template-columns:40% minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "ld ld" "bd bd" "go go";grid-template-rows:auto;gap:4px 10px;padding:8px 10px}.fl-c56m ul{grid-template-columns:1fr}.fl-c56m li{padding:4px 0;font-size:.86rem}.fl-c56m .mc .sb{flex-basis:100%}.fl-c56m .bl{grid-template-columns:minmax(0,1fr);gap:6px;padding:8px}.fl-c56m .br{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}.fl-c56m .bv{font-size:1.2rem;margin-right:auto}.fl-c56m .bb{margin:0}.fl-c56m .gs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fl-c56m .gs a{padding:10px}.fl-c56m .gs strong{font-size:1.1rem}}
 .fl-ez-go{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
