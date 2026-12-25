@@ -102,6 +102,7 @@ const MEASURE = `(() => {
     if (!(logo && lang && burger)) o.bad.push('部品が無い');
     else { if (lang.l < logo.r) o.bad.push('ロゴと言葉の切り替えが重なる'); if (burger.l < lang.r) o.bad.push('言葉の切り替えと burger が重なる'); if (burger.r > W) o.bad.push('burger がはみ出す'); }
   }
+  { const fs = (q) => [...new Set([...hdr.querySelectorAll(q)].map((e) => parseFloat(getComputedStyle(e).fontSize)))]; o.fsSide = fs('.scix-mg .scix-nav-main'); o.fsOuter = fs('.scix-header-nav > a, .scix-header-nav > .scix-nav-dd > .scix-nav-main'); }
   o.logoSrc = hdr.querySelector('.scix-header-logo img').getAttribute('src'); o.logoHref = hdr.querySelector('.scix-header-logo').getAttribute('href');
   const nm = hdr.querySelector('.scix-mg-name'); o.nameHref = nm ? nm.getAttribute('href') : ''; o.mgLinks = hdr.querySelectorAll('.scix-mg .scix-nav-main').length;
   return o;
@@ -114,6 +115,7 @@ for (const [lg, url, logoHref] of PAGES) for (const w of WIDTHS) {
   ok(at + '帯の高さ（広い帯 44px・畳んだ形 52px）', m.hdrH === (w > 1100 ? 44 : 52), String(m.hdrH));
   ok(at + '頁が横に広がらない', m.scrollW <= m.W, `${m.scrollW}>${m.W}`);
   ok(at + '並び・はみ出し・折れ', m.bad.length === 0, m.bad.join(' / '));
+  ok(at + '札の字の大きさがそろっている（広い帯は全部 14px・畳んだ形は外の札どうし、側の札どうし）', w > 1100 ? [...m.fsSide, ...m.fsOuter].every((x) => x === 14) : m.fsSide.length === 1 && m.fsOuter.length === 1, `側=${m.fsSide} 外=${m.fsOuter}`);
   ok(at + 'ロゴは ScienceX の紺の版で固定・行き先は会社サイトのトップ', m.logoSrc === '/img/logo-navy.png' && m.logoHref === logoHref, `${m.logoSrc} ${m.logoHref}`);
   ok(at + 'まとまりの名前はマーケットのトップへ・買いたい／売りたいの2つ', /dealroom\.scix\.co\.jp\/(en)?$/.test(m.nameHref) && m.mgLinks === 2, `${m.nameHref} ${m.mgLinks}`);
   await p.close();
