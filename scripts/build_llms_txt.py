@@ -48,6 +48,7 @@ SECTIONS = [
     ("notes", "市場リサーチ: 市場ノートと市場データ・2MW の蓄電所の売上（Market research: market notes, market data and 2MW plant revenue）"),
     ("market", "蓄電所マーケット・登録なしで見られる案件の一覧（Chikudensho Market: project list without registration, prices after registration）"),
     ("pillar", "柱の頁（Guides and main pages）"),
+    ("form", "書式・手引き: 蓄電所の売買と開発で使う書式（Templates for BESS projects in Japan, Japanese only, free download）"),
     ("press", "プレスリリース（Press releases）"),
     ("column", "コラム（Columns）"),
     ("other", "その他（Optional）"),
@@ -105,6 +106,8 @@ def section_of(url):
         return "notes"
     if bare == "/projects" or bare.startswith("/projects-"):
         return "market"
+    if re.match(r"^/templates?(-|$)", bare):           # 書式・手引き（scripts/build_templates.py・2026-12-25）
+        return "form"
     if bare.startswith("/newsroom/"):                 # プレスリリース1本ごとの頁（scripts/build_newsroom.py。一覧の頁 /newsroom は柱の頁のまま）
         return "press"
     if bare.startswith("/column-"):

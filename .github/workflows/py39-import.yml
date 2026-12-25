@@ -61,3 +61,5 @@ jobs:
         run: python3 scripts/selftest_earnings.py
       - name: コラムの頭の「公開・更新」の日が、構造化データの日と同じか（日英中の全頁。ネットは使わない）
         run: python3 scripts/add_column_dates.py --check
+      - name: 書式・手引きの棚（頁・sitemap・まとめて落とす zip が文のデータと同じか・無いファイルが無いか。ネットは使わない）
+        run: python3 scripts/build_templates.py --check
