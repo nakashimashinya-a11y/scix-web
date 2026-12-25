@@ -135,6 +135,25 @@ li{margin-bottom:8px}
 .tp-card b{display:block;margin:0 0 4px;font-size:16.5px;font-weight:800;line-height:1.5;color:#0B1530}
 .tp-card span{display:block;font-size:14px;line-height:1.7;color:#4A5568}
 .tp-card i{display:block;margin-top:auto;padding-top:10px;font-style:normal;font-size:13px;font-weight:700;color:var(--acc-2)}
+.tp-wrap h2{scroll-margin-top:84px}
+.tp-card em{display:block;margin-top:2px;font-style:normal;font-size:12.5px;line-height:1.6;color:#667085}
+.tp-read{margin:6px 0 0;font-size:14px;line-height:1.8;color:#4A5568}
+.tp-read a{color:var(--acc-2);font-weight:700}
+.tp-dan{margin:0 0 8px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden;counter-reset:dan}
+.tp-dan li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:0;padding:12px 18px;border-top:1px solid #E8EDF5;list-style:none;counter-increment:dan}
+.tp-dan li:first-child{border-top:0}
+.tp-dan b{flex:0 0 15em;font-size:15px;font-weight:800;line-height:1.6;color:#0B1530}
+.tp-dan b::before{content:counter(dan) ". ";color:var(--acc-2)}
+.tp-dan a{font-size:14.5px;font-weight:700;line-height:1.7;color:var(--acc-2);text-decoration:none}
+.tp-dan a:hover,.tp-all a:hover{text-decoration:underline}
+.tp-all{columns:2;column-gap:36px;margin:0}
+.tp-all>div{break-inside:avoid;margin:0 0 22px}
+.tp-all b{font-size:15.5px;font-weight:800;line-height:1.6}
+.tp-all b a{color:#0B1530;text-decoration:none}
+.tp-all ul{margin:4px 0 0;padding:0;list-style:none}
+.tp-all li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:5px 0;border-top:1px solid #E8EDF5;font-size:14px;line-height:1.6;list-style:none}
+.tp-all li a{color:#1F2A48;text-decoration:none}
+.tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:700;color:#667085}
 .tp-dl{margin:0 0 32px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden}
 .tp-dl li{margin:0;padding:0;list-style:none;border-top:1px solid #E8EDF5}
 .tp-dl li:first-child{border-top:0}
@@ -150,7 +169,7 @@ li{margin-bottom:8px}
 .tp-more{margin:36px 0 0;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.9}
 .tp-more a{color:var(--acc-2);font-weight:700}
 @media(max-width:900px){.tp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.tp-wrap{padding:28px 16px 56px}.tp-grid{grid-template-columns:minmax(0,1fr)}.article-body .tp-dl a{grid-template-columns:54px minmax(0,1fr);padding:14px}.tp-go{grid-column:2}}
+@media(max-width:600px){.tp-wrap{padding:28px 16px 56px}.tp-grid{grid-template-columns:minmax(0,1fr)}.tp-all{columns:1}.tp-dan b{flex-basis:100%}.article-body .tp-dl a{grid-template-columns:54px minmax(0,1fr);padding:14px}.tp-go{grid-column:2}}
 </style>
 <title>蓄電所の秘密保持契約書のひな形（Word・無料）｜サイエンスエックス</title>
 <meta name="description" content="系統用蓄電池（蓄電所）の案件の資料を、売る会社と買う会社がお互いに見せる前に結ぶ、秘密保持契約書（NDA）のひな形です。Word で1枚、無料・登録なしで落とせます。埋める所と、直す事が多い3か所の見方も書きました。">
