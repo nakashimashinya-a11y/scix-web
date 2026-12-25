@@ -8,7 +8,7 @@ card: 説明資料・同意書・記録の表など6点
 order: 10
 zip: files/kinrin/kinrin-all.zip | 近隣への説明の1式.zip
 published: 2026-12-25
-modified: 2026-12-25
+modified: 2026-12-26
 ---
 
 ## @lead
@@ -46,7 +46,7 @@ more: 市ごとの説明の範囲は → [](/column-noise-local)
 - **音の数字は、計算の紙がある物だけを書きます。** 敷地の境と、いちばん近いお宅の所の2つです。計算した会社の名前も書きます。
 - **火事への備えは、機械の会社の資料と、消防署に届け出た中身に合わせます。** 決まっていない事は「決まり次第お知らせします」と書き、日を添えます。
 - **同意書の条件は、話し合った言葉のまま残します。** 壁の高さ、草刈りの回数、連絡先の看板などです。持ち主が変わる時に、次の会社が守れる形で書きます。
-- **確認書と同意書には、設備を引き継ぐ会社に見せる事があると書いてあります。** お願いする時に、その1行も読み上げます。
+- **確認書と同意書には、市区町村への報告に使う事と、設備を引き継ぐ会社やその検討をする会社に見せる事があると書いてあります。** お願いする時に、その1行も読み上げます。
 
 more: 音の計算のしかたは → [](/column-noise-distance)
 
@@ -62,8 +62,32 @@ more: 音の計算のしかたは → [](/column-noise-distance)
 
 ### 会えなかったお宅はどうしますか。
 
-01 の説明の紙と連絡先を残し、記録の表に「会えず・資料を配った」と書きます。日と時間を変えて、もう一度うかがいます。
+01 の説明の紙と連絡先を残し、記録の表の「説明の形」で「資料の配布（会えず）」を選びます。日と時間を変えて、もう一度うかがいます。
 
 ## @market
 
 近所への説明が済んだ蓄電所を売りたい方は → [蓄電所を出す（無料）](https://dealroom.scix.co.jp/start/sell)
+
+## 出典
+
+- [福島市 系統用蓄電池の様式の頁（第1号〜第11号の Word。説明の範囲の説明書と、協議の報告書。2026年12月4日更新）](https://www.city.fukushima.fukushima.jp/soshiki/5/1018/2/15311.html)
+- [浜松市 蓄電池設備の様式の頁（様式1〜6の Word。2026年12月11日更新）](https://www.city.hamamatsu.shizuoka.jp/shin-ene/new_ene/index.html)
+- [浜松市 特定蓄電池設備設置工事着手届（様式第3号の Word。説明した人数を相手ごとに書く欄）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/yousiki_3.docx)
+- [浜松市 大型蓄電池設備の設置に関する事業者への対応等について（住民の方が訊く事の一覧。2026年6月）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/bess.pdf)
+- [福島市系統用蓄電池設備に関するガイドライン（2026年5月。おおむね300m以内の相手と、市に出す物）](https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf)
+- [浜松市蓄電池設備に関するガイドライン（2025年12月策定・2026年4月改訂。100m以内の相手と、記録に残す数）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/tikuden-guideline.pdf)
+- [浜松市適正な蓄電池設備の設置等に関する要綱（2025年12月1日施行。第2条の説明の相手）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/youkou.pdf)
+- [湖西市再生可能エネルギー発電設備等の適正な設置に関する条例に基づく手続きについて（湖西市環境課・2026年2月。10頁に、境から10m以内に住む人の書面の了承）](https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf)
+- [湖西市の同じ条例の施行規則（第10条。書面の了承と、当てはまらない事業場）](https://www.city.kosai.shizuoka.jp/section/reiki/reiki_honbun/g322RG00001172.html)
+- [さくら市 系統用蓄電池（蓄電所）を設置する際の近隣住民等への配慮について（2026年8月13日更新）](https://www.city.tochigi-sakura.lg.jp/life/000014/000121/000599/p004879.html)
+- [SII 系統用蓄電システム等導入支援事業 公募要領（令和7年度補正・2026年9月。境から最低100m以内の説明）](https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf)
+- [環境省 騒音に係る環境基準について（平成10年環境庁告示第64号・2012年3月30日改正。夜の45dBなどの目標と、道路に面する所の数）](https://www.env.go.jp/kijun/oto1-1.html)
+- [環境省 環境基準について（環境基準は目標であるという説明。2026年12月26日に確認）](https://www.env.go.jp/kijun/)
+- [環境省 特定工場等において発生する騒音の規制に関する基準（2015年4月20日改正。市や県が敷地の境の上限を決める時の幅）](https://www.env.go.jp/hourei/07/000052.html)
+- [騒音規制法 第2条・第4条・第5条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/343AC0000000098)
+- [日本建設業連合会 距離減衰（2019年11月14日。離れると音が下がる割合と、機械が並ぶ時の違い）](https://nikkenren.com/kenchiku/sound/pdf/glossary/ka-0500.pdf)
+- [宮城県 騒音の尺度（日付の記載なし。距離と台数で音がどう変わるかの式と例）](https://www.pref.miyagi.jp/documents/13403/95295.pdf)
+- [スコットランド政府 蓄電池の計画の指針（英語・2026年3月19日。音の元と夜の音）](https://www.gov.scot/publications/planning-guidance-battery-energy-storage-systems/pages/4/)
+- [東京消防庁 火災予防条例等の一部改正について（2024年1月1日施行。20kWhを超える蓄電池設備の届出）](https://www.tfd.metro.tokyo.lg.jp/content/000026241.pdf)
+- [消防庁 電気施設等における警防活動時等の留意事項について（消防消第122号ほか・2024年4月26日。火事の時の有毒なガスと放水）](https://www.fdma.go.jp/laws/tutatsu/items/23bab9ff197a3806c371fb28f9130c43360543dd.pdf)
+- [個人情報保護委員会 個人情報保護法ガイドライン（通則編・2026年6月改正。名前と住所の使い道の示し方）](https://www.ppc.go.jp/files/pdf/260614_guidelines01.pdf)

@@ -6,7 +6,7 @@ description: 蓄電所（系統用蓄電池）の相談を受けた市町村向�
 who: 自治体
 card: 相談票・計画書・説明の報告書・届など5点
 published: 2026-12-25
-modified: 2026-12-25
+modified: 2026-12-26
 order: 10
 zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書類の1式.zip
 ---
@@ -44,6 +44,7 @@ zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書�
 - 消防の届出や保安規程の届出など、法律で決まった様式がある手続きは、この書式の代わりになりません。
 - 事業者の情報を公開するかどうかは、町の情報公開条例で決まります。申出書は参考の材料で、非公開の約束ではありません。
 - 近くの方の個人の名前は、報告書に書かないようにしています。
+- 2027年4月1日から、捨てるリチウム蓄電池の集め方・運び方・処分の国の基準が新しく加わります。撤去の計画を見る時は、新しい基準も確かめてください。
 
 ## @faq
 ### 条例が無い町でも使えますか。
@@ -59,6 +60,21 @@ zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書�
 応じる義務が生じるものではありません。開示の請求があったときに、町の情報公開条例に沿って町が判断します。
 
 ## 出典
+- [国土交通省 系統用蓄電池の開発許可制度上の取扱いに関する質疑応答（国都計第137号・2026年12月16日）](https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf)
+- [国土交通省 系統用蓄電池の開発許可制度上の取扱いについて（国都計第7号・2025年4月8日）](https://www.mlit.go.jp/toshi/city_plan/content/001883478.pdf)
+- [国土交通省 蓄電池を収納する専用コンテナの建築基準法の取扱い（国住指第4846号・2013年3月29日）](https://www.mlit.go.jp/common/001014057.pdf)
+- [消防庁 火災予防条例（例）（2026年3月31日版。第13条・第44条）](https://www.fdma.go.jp/laws/laws/items/20260331_joureirei.pdf)
+- [消防庁 改正火災予防条例（例）の運用等について（消防予第332号・2023年5月31日。火が出る・燃え広がるのを防ぐ規格の一覧）](https://www.fdma.go.jp/laws/tutatsu/items/3d9170d6f53881e638afae8b22f52dd70746c9fe.pdf)
+- [消防庁 蓄電池設備の基準の告示（令和5年消防庁告示第7号）を載せた報道資料（2023年5月31日）](https://www.fdma.go.jp/pressrelease/houdou/items/230531_yobou.pdf)
+- [消防庁 消防予第558号（2025年12月23日。UL 1973・UL 9540の追加）](https://www.fdma.go.jp/laws/tutatsu/items/251223_yobou_1.pdf)
+- [情報処理推進機構（IPA） JC-STARの頁（通信の守りのラベルの説明と、取った製品）](https://www.ipa.go.jp/security/jc-star/index.html)
+- [情報処理推進機構（IPA） JC-STAR 適合ラベル取得申請の手引（JSM-02-A・2025年3月。★の数の違い）](https://www.ipa.go.jp/security/jc-star/begoj90000003563-att/JSM-02-A.pdf)
+- [環境省 廃棄物処理法施行令の改正の発表（リチウム蓄電池の処理の基準。2027年4月1日施行）](https://www.env.go.jp/press/press_05963.html)
+- [福島市 系統用蓄電池の頁（事前協議書から撤去までの様式のWord。2026年12月4日更新）](https://www.city.fukushima.fukushima.jp/soshiki/5/1018/2/15311.html)
+- [浜松市 特定蓄電事業計画書（様式第1号）のWord（要綱は2025年12月1日施行）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/yousiki1.docx)
+- [神戸市 条例の様式一式のWord（条例は2025年7月1日施行）](https://www.city.kobe.lg.jp/documents/80763/yoshiki_isshiki.docx)
+- [石巻市 条例の様式と事前相談書のWord（zip。2026年3月31日作成）](https://www.city.ishinomaki.lg.jp/cont/10301000/chouwajorei/youshikiword.zip)
+- [浜松市 開発許可制度における系統用蓄電池の取扱い（2025年12月1日から）](https://www.city.hamamatsu.shizuoka.jp/tochi/kaihatu/20251201.html)
 - [福島市系統用蓄電池設備に関するガイドライン（令和8年5月）](https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf)
 - [浜松市適正な蓄電池設備の設置等に関する要綱（2025年12月1日施行）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/youkou.pdf)
 - [浜松市の再生可能エネルギーと蓄電池の頁（開発許可の扱いを含む）](https://www.city.hamamatsu.shizuoka.jp/shin-ene/new_ene/index.html)
@@ -66,23 +82,21 @@ zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書�
 - [湖西市再生可能エネルギー発電設備等の適正な設置に関する条例に基づく手続きについて（湖西市環境課・令和8年2月発行）](https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf)
 - [御殿場市の条例（2026年10月1日施行）](https://www.city.gotemba.lg.jp/kurashi/kanri/assets/uploads/2026/04/jourei.pdf)
 - [神戸市の条例と規則の頁（蓄電所は2025年7月1日施行）](https://www.city.kobe.lg.jp/a66958/business/kaihatsu/plan/sp.html)
-- [消防庁 火災予防条例（例）（2026年3月31日版。第13条・第44条）](https://www.fdma.go.jp/laws/laws/items/20260331_joureirei.pdf)
-- [消防庁 消防予第558号（2025年12月23日。UL 1973・UL 9540の追加）](https://www.fdma.go.jp/laws/tutatsu/items/251223_yobou_1.pdf)
 - [資源エネルギー庁の定置用蓄電システムの調査報告書（2026年3月31日。安全の規格の名前）](https://www.meti.go.jp/meti_lib/report/2025FY/080825/report_202608251639_0.pdf)
 - [米サンディア国立研究所の報告書（2025年10月。UL 9540Aは試験の方法）](https://www.osti.gov/servlets/purl/3453390)
 - [行政手続法 第3条・第32条（e-Gov法令検索）](https://laws.e-gov.go.jp/law/405AC0000000088)
 - [行政機関の保有する情報の公開に関する法律 第5条・第13条（国の機関の法律。町は町の条例によります）](https://laws.e-gov.go.jp/law/411AC0000000042)
-- [電気事業法 第27条の27・第42条・第43条・第48条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/339AC0000000170)
-- [電気事業法施行規則 別表第二（出力1万kW以上か容量8万kWh以上の区切り）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/407M50000400077)
-- [森林法 第10条の2・第10条の8（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/326AC1000000249)
-- [森林法施行令 第2条の3（林地開発の面積の区切り）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/326CO0000000276)
-- [森林法施行規則 第9条（伐採の届出の時期）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/326M50010000054)
-- [土壌汚染対策法 第4条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/414AC0000000053)
-- [土壌汚染対策法施行規則 第22条（3,000㎡の区切り）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/414M60001000029)
-- [文化財保護法 第93条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/325AC0100000214)
-- [景観法 第16条・第18条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/416AC0000000110)
-- [都市計画法 第4条・第29条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/343AC0000000100)
-- [騒音規制法 第5条・第14条・第21条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/343AC0000000098)
-- [騒音規制法施行令 別表第一（定格7.5kW以上の送風機など）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/343CO0000000324)
-- [振動規制法 第14条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/351AC0000000064)
-- [宅地造成及び特定盛土等規制法 第11条・第12条・第27条・第29条・第30条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/336AC0000000191)
+- [電気事業法 第27条の27・第28条の3・第42条・第43条・第48条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/339AC0000000170)
+- [電気事業法施行規則 第3条の4・第45条の19・第45条の27・第45条の28・第52条・別表第二・別表第四（工事計画の区切り、接続の届出、主任技術者の外部への委託）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/407M50000400077)
+- [森林法 第10条の2・第10条の8（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/326AC1000000249)
+- [森林法施行令 第2条の3（林地開発の面積の区切り）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/326CO0000000276)
+- [森林法施行規則 第9条（伐採の届出の時期）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/326M50010000054)
+- [土壌汚染対策法 第4条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/414AC0000000053)
+- [土壌汚染対策法施行規則 第22条（3,000㎡と900㎡の区切り）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/414M60001000029)
+- [文化財保護法 第93条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/325AC0100000214)
+- [景観法 第16条・第18条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/416AC0000000110)
+- [都市計画法 第4条・第29条・第43条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/343AC0000000100)
+- [騒音規制法 第5条・第12条・第14条・第21条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/343AC0000000098)
+- [騒音規制法施行令 別表第一（定格7.5kW以上の送風機など）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/343CO0000000324)
+- [振動規制法 第14条・第18条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/351AC0000000064)
+- [宅地造成及び特定盛土等規制法 第11条・第12条・第27条・第29条・第30条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/336AC0000000191)

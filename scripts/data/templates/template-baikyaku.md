@@ -6,7 +6,7 @@ description: 蓄電所の権利や完成品を売る時に使う書式4点を無
 who: 事業者
 card: 概要書・資料一覧・回答書・期限の表
 published: 2026-12-25
-modified: 2026-12-25
+modified: 2026-12-26
 order: 18
 zip: files/forms/baikyaku-all.zip | 蓄電所_売る時に渡す書類の1式.zip
 ---
@@ -39,7 +39,7 @@ zip: files/forms/baikyaku-all.zip | 蓄電所_売る時に渡す書類の1式.zi
 - 接続検討の回答には期限があります。広域機関の資料では、回答の日から1年を過ぎると契約の申込みを受け付けてもらえません。系統用蓄電池は、発電側と需要側の契約申込みを同時に出します。
 - 連系の承諾の後は、工事費負担金の契約（1か月以内）と、土地を使える証の書類（原則2か月以内。対象の案件に条件あり）の期限があります。
 - 期限の表の日付は目安です。「○日前まで」の日は早めに数えています。休日の扱いや市ごとの手続きは、出す先で確かめてください。
-- 市街化区域の農地は、許可でなく届出です。青地（農用地区域）の農地は、先に区域から外す手続きが要ります。くわしくは [農地に系統用蓄電池は置けるか](/column-land-farmland) にあります。
+- 市街化区域の農地は、許可でなく届出です。青地（農用地区域）の農地は、原則転用できません。先に区域から外す手続き（農振除外）が要り、認められない事もあります。くわしくは [農地に系統用蓄電池は置けるか](/column-land-farmland) にあります。
 - 契約の名義を移せるか、いつ移せるかは、電力会社ごとに違います。
 - 売買の契約書や秘密を守る約束の書面は、この一式に入っていません。弁護士などに確かめて作ってください。
 
@@ -52,30 +52,46 @@ zip: files/forms/baikyaku-all.zip | 蓄電所_売る時に渡す書類の1式.zi
 運転を始めた日、精算書が何か月分あるか、止まった日と理由、稼働率の数え方、引き継ぐ契約が移せるかです。
 
 ## 出典
-- [電力広域的運営推進機関「発電設備等に関する系統アクセスの流れ」（2026年9月28日）](https://www.occto.or.jp/assets/access_nagare_20260928.pdf)
+- [発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月28日。回答の1年、承諾から1か月と2か月）](https://www.occto.or.jp/assets/access_nagare_20260928.pdf)
+- [接続検討回答書（高圧版）の様式 AP8（電力広域的運営推進機関・2026年10月版。回答書のどの欄を概要書に写すか）](https://www.occto.or.jp/assets/AP8_202610.docx)
+- [接続検討回答書（特別高圧版）の記載例 AK7（電力広域的運営推進機関・2026年10月版。工期・負担金・条件の読み方）](https://www.occto.or.jp/assets/AK7_kisairei_202610r.pdf)
+- [土地調査結果（様式6）の記入の例（四国電力送配電。土地の地番と持ち主を1筆ずつ書く形）](https://www.yonden.co.jp/nw/assets/renewable_energy/high/tochi_01.pdf)
+- [系統用蓄電池の開発許可の質疑応答（国土交通省・国都計第137号・2026年12月16日。許可が要らない「発電事業」と、市に見せる届出書）](https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf)
+- [系統用蓄電池の開発許可の技術的助言（国土交通省・国都計第7号・2025年4月8日）](https://www.mlit.go.jp/toshi/city_plan/content/001883478.pdf)
+- [土地取引の規制に関する措置等の運用指針（国土交通省・2026年2月2日改正。借りる契約で届出が要る時と要らない時）](https://www.mlit.go.jp/common/001199260.pdf)
+- [国土利用計画法の届出の期限の数え方（金沢市が載せている案内）](https://www4.city.kanazawa.lg.jp/material/files/group/70/kokudohou_kokkoushou_R6.pdf)
+- [農業振興地域制度の概要（農林水産省。青地から外す手続き）](https://www.maff.go.jp/j/nousin/noukei/totiriyo/t_sinko/sinko_01.html)
+- [景観法運用指針（国土交通省・農林水産省・環境省・2026年11月。着手までの30日が短くなる時と延びる時）](https://www.mlit.go.jp/toshi/townscape/content/002049120.pdf)
+- [蓄電池設備の火災予防の通知（消防庁・消防予第306号・2023年5月31日。20kWhの線）](https://www.fdma.go.jp/laws/tutatsu/items/230531_yobou_306.pdf)
+- [リチウムイオン蓄電池の貯蔵と取扱いの運用（消防庁・消防危第303号・2011年12月27日。2024年7月2日に全部改正、訂正版 2024年9月17日。電解液の量を箱ごとに見る条件）](https://www.fdma.go.jp/laws/tutatsu/items/240917_kiho_jimu1.pdf)
+- [電気設備設置（変更）届出書（東京消防庁。届出の紙と検査）](https://www.tfd.metro.tokyo.lg.jp/drs/ss_04/005.html)
+- [東京都火災予防条例 第57条（工事に着手する日の7日前まで）](https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00002311.html)
+- [太陽光発電施設・蓄電所の設置の案内（神戸市。市の許可と届出の分かれ目）](https://www.city.kobe.lg.jp/a66958/business/kaihatsu/plan/sp.html)
+- [許可申請・届出の参考様式（神戸市・Word）](https://www.city.kobe.lg.jp/documents/80763/yoshiki_isshiki.docx)
+- [神戸市太陽光発電施設等の適正な設置及び維持管理に関する条例](https://www.city.kobe.lg.jp/documents/80763/20260803164408.pdf)
+- [神戸市の同じ条例の施行規則](https://www.city.kobe.lg.jp/documents/80763/20260803164458.pdf)
+- [湖西市の条例に基づく手続きについて（湖西市環境課・2026年2月）](https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf)
+- [再エネ届出の書類の1式（湖西市・2026年4月1日から・圧縮ファイル。事業届・説明会の報告・着手届など）](https://www.city.kosai.shizuoka.jp/material/files/group/12/R804_kosai_saiene_todokede.zip)
+- [届出の添付書類のチェックシート（湖西市・2026年4月1日から・Excel）](https://www.city.kosai.shizuoka.jp/material/files/group/12/R804_todokede_checksheet_.xlsx)
+- [湖西市の条例施行規則 第10条（境から10m以内の書面の了承）](https://www.city.kosai.shizuoka.jp/section/reiki/reiki_honbun/g322RG00001172.html)
+- [御殿場市の再生可能エネルギー発電事業の条例の手引き（2026年4月・7月改訂）](https://www.city.gotemba.lg.jp/kurashi/kanri/assets/uploads/2026/04/93b60f86e0807fa563906e7bb565f60e.pdf)
+- [系統用蓄電システム等導入支援事業 公募要領（SII・令和7年度補正・2026年9月）](https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf)
+- [農地法 第4条・第5条](https://laws.e-gov.go.jp/law/327AC0000000229)
+- [都市計画法施行令 第1条・第21条](https://laws.e-gov.go.jp/law/344CO0000000158)
+- [国土利用計画法 第23条](https://laws.e-gov.go.jp/law/349AC1000000092)
+- [文化財保護法 第93条](https://laws.e-gov.go.jp/law/325AC0100000214)
+- [土壌汚染対策法 第4条](https://laws.e-gov.go.jp/law/414AC0000000053)
+- [土壌汚染対策法施行規則 第22条](https://laws.e-gov.go.jp/law/414M60001000029)
+- [景観法 第16条・第17条・第18条](https://laws.e-gov.go.jp/law/416AC0000000110)
+- [森林法 第10条の2・第10条の8・第34条](https://laws.e-gov.go.jp/law/326AC1000000249)
+- [森林法施行規則 第9条](https://laws.e-gov.go.jp/law/326M50010000054)
+- [騒音規制法 第14条・第21条](https://laws.e-gov.go.jp/law/343AC0000000098)
+- [騒音規制法施行令 別表第一（7.5kW以上の送風機・空気圧縮機）](https://laws.e-gov.go.jp/law/343CO0000000324)
+- [振動規制法施行令 別表第一（7.5kW以上の圧縮機）](https://laws.e-gov.go.jp/law/351CO0000000280)
+- [消防法 第9条の4・第10条・第11条](https://laws.e-gov.go.jp/law/323AC1000000186)
+- [電気事業法 第27条の27・第28条の3・第42条・第43条・第48条](https://laws.e-gov.go.jp/law/339AC0000000170)
+- [電気事業法施行規則 第3条の4（発電事業の3つの条件）・第45条の27・第52条・第65条・別表第二・別表第四](https://laws.e-gov.go.jp/law/407M50000400077)
 - [蓄電所を売る時にそろえる資料](/guide-sell-documents)
 - [蓄電所を買う人は、売り手に何を訊いているか](/column-bess-buyer-questions)
 - [開発権を譲る手続き（10社の約款の名義の変更）](/column-transfer)
 - [農地に系統用蓄電池は置けるか](/column-land-farmland)
-- [農地法 第4条・第5条](https://laws.e-gov.go.jp/law/327AC0000000229)
-- [国土交通省 系統用蓄電池の開発許可の技術的助言（国都計第7号・2025年4月8日）](https://www.mlit.go.jp/toshi/city_plan/content/001883478.pdf)
-- [同 質疑応答（国都計第137号・2026年12月16日）](https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf)
-- [国土利用計画法 第23条](https://laws.e-gov.go.jp/law/349AC1000000092)
-- [国土利用計画法の届出の期限の数え方（金沢市が載せている案内）](https://www4.city.kanazawa.lg.jp/material/files/group/70/kokudohou_kokkoushou_R6.pdf)
-- [文化財保護法 第93条](https://laws.e-gov.go.jp/law/325AC0100000214)
-- [土壌汚染対策法 第4条](https://laws.e-gov.go.jp/law/414AC0000000053)
-- [土壌汚染対策法施行規則 第22条](https://laws.e-gov.go.jp/law/414M60001000029)
-- [景観法 第16条・第18条](https://laws.e-gov.go.jp/law/416AC0000000110)
-- [森林法 第10条の8](https://laws.e-gov.go.jp/law/326AC1000000249)
-- [森林法施行規則 第9条](https://laws.e-gov.go.jp/law/326M50010000054)
-- [騒音規制法 第14条](https://laws.e-gov.go.jp/law/343AC0000000098)
-- [消防庁 消防予第306号（2023年5月31日）](https://www.fdma.go.jp/laws/tutatsu/items/230531_yobou_306.pdf)
-- [東京消防庁 電気設備設置（変更）届出書](https://www.tfd.metro.tokyo.lg.jp/drs/ss_04/005.html)
-- [消防法 第9条の4・第11条](https://laws.e-gov.go.jp/law/323AC1000000186)
-- [電気事業法 第27条の27・第42条・第43条・第48条](https://laws.e-gov.go.jp/law/339AC0000000170)
-- [電気事業法施行規則 第52条と別表第二](https://laws.e-gov.go.jp/law/407M50000400077)
-- [御殿場市の再生可能エネルギー発電事業の条例の手引き（2026年4月・7月改訂）](https://www.city.gotemba.lg.jp/kurashi/kanri/assets/uploads/2026/04/93b60f86e0807fa563906e7bb565f60e.pdf)
-- [湖西市の条例に基づく手続きについて（湖西市環境課・2026年2月）](https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf)
-- [神戸市太陽光発電施設等の適正な設置及び維持管理に関する条例](https://www.city.kobe.lg.jp/documents/80763/20260803164408.pdf)
-- [神戸市の同じ条例の施行規則](https://www.city.kobe.lg.jp/documents/80763/20260803164458.pdf)
-- [SII 系統用蓄電システム等導入支援事業 公募要領（令和7年度補正・2026年9月）](https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf)

@@ -6,7 +6,7 @@ description: 蓄電所の検査と試運転の確認表、手直しの一覧、�
 who: 建設会社、事業者、購入者
 card: 検査の表・手直し・完成図書・報告書
 published: 2026-12-25
-modified: 2026-12-25
+modified: 2026-12-26
 order: 26
 zip: files/forms/kansei-all.zip | 蓄電所_工事の検査と完成の1式.zip
 ---
@@ -45,18 +45,27 @@ zip: files/forms/kansei-all.zip | 蓄電所_工事の検査と完成の1式.zip
 
 ## @faq
 ### 容量の合格の線はいくつにすればよいですか
-決まった国の数はありません。契約で、何kWhを、どの場所で、どんな条件（出力、気温、充電の範囲）で測るかを決めます。
+契約で決めます。何kWhを、どの場所で、どんな条件（出力、気温、充電の範囲）で測るかを書きます。国の使う前の自主検査が要る大きな蓄電所は、検査の項目を産業保安監督部の窓口で確かめてください。
 ### 接地の抵抗はいくつ以下ですか
-A種とC種は10Ω以下、D種は100Ω以下です（C種とD種は、地絡の時に0.5秒以内に切る装置があれば500Ω以下）。B種は、電力会社に地絡の電流の値を訊いて計算します（電気設備の技術基準の解釈第17条）。
+A種とC種は10Ω以下、D種は100Ω以下です（C種とD種は、地絡の時に0.5秒以内に切る装置があれば500Ω以下）。B種は、変圧器の電圧の高い側で電気が地面にもれた時（地絡）の電流から計算します。電力会社の高圧の配電線につながる変圧器は、その値を電力会社に訊きます。特別高圧で受けて構内で電圧を下げる時は、設計者が計算か実測で出します（電気設備の技術基準の解釈 第17条・第24条）。
 ### 消防の検査はいつ受けますか
 市町村で扱いが違います。東京では、工事が終わって電気を使い始める前に消防署の検査を受けます（内容によって省略される場合があります）。
 
 ## 出典
-- [電気事業法（e-Gov法令検索・2026-12-25確認）](https://laws.e-gov.go.jp/law/339AC0000000170)
-- [電気事業法施行規則（同）](https://laws.e-gov.go.jp/law/407M50000400077)
-- [電気設備に関する技術基準を定める省令（同）](https://laws.e-gov.go.jp/law/409M50000400052)
-- [電気設備の技術基準の解釈（経済産業省・2025-11-20改正）](https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/dengikaishaku.pdf)
-- [消防予第306号と火災予防条例（例）の改正（消防庁・2023-05-31）](https://www.fdma.go.jp/laws/tutatsu/items/230531_yobou_306.pdf)
-- [電気設備設置（変更）届出書（東京消防庁）](https://www.tfd.metro.tokyo.lg.jp/drs/ss_04/005.html)
+- [電気設備設置（変更）届出書の頁（東京消防庁・2026-12-26確認。届出の期限と検査の受け方）](https://www.tfd.metro.tokyo.lg.jp/drs/ss_04/005.html)
+- [電気設備設置（変更）届出書・Word（東京消防庁）](https://www.tfd.metro.tokyo.lg.jp/content/000003164.doc)
+- [蓄電池設備概要表・Word（東京消防庁。電池の規格と延焼を防ぐ規格を書く欄つき）](https://www.tfd.metro.tokyo.lg.jp/content/000003175.docx)
+- [非常電源（蓄電池設備）点検票（東京消防庁。測る機器の型と校正の日を残す欄の見本）](https://www.tfd.metro.tokyo.lg.jp/content/000001794.pdf)
+- [電力貯蔵装置（蓄電池）・蓄電所の各種手続き（中部近畿産業保安監督部・2026-06-17更新。大きさごとに要る届出）](https://www.safety-chubu.meti.go.jp/denryoku/jikayou/detail/tikuden.html)
+- [電気設備の技術基準の解釈（経済産業省・2025-11-20改正。絶縁・耐圧・接地・柵の値）](https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/dengikaishaku.pdf)
+- [電気設備に関する技術基準を定める省令（第58条 低圧の絶縁の抵抗。e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/409M50000400052)
+- [電気事業法（e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/339AC0000000170)
+- [電気事業法施行規則（e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/407M50000400077)
+- [消防予第306号と火災予防条例（例）の改正（消防庁・2023-05-31。建物からの離れ）](https://www.fdma.go.jp/laws/tutatsu/items/230531_yobou_306.pdf)
+- [消防予第558号（消防庁・2025-12-23。海外の規格〔UL〕の電池の扱い）](https://www.fdma.go.jp/laws/tutatsu/items/251223_yobou_1.pdf)
 - JIS C 8715-2（産業用リチウム二次電池の安全性要求事項。上の解釈第44条の2が引く2024年版）
-- IEC 62933-2-1（蓄電システムの性能の値と試験の方法）、JIS Z 8731（環境騒音の表示・測定方法）。どちらも本文は有料です
+- [IEC 62933-2-1の販売の頁・英語（IEC・2017-12-13。蓄電システムの性能の値と試験の方法。本文は有料）](https://webstore.iec.ch/en/publication/27124)
+- [JIS Z 8731:2019の販売の頁（日本規格協会。環境騒音の表示・測定方法。本文は有料）](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+Z+8731%3A2019)
+- [蓄電システムの試運転の手引き・英語（米EPRI・2023-05。ESIC Energy Storage Commissioning Guide）](https://restservice.epri.com/publicdownload/000000003002027455/0/Product)
+- [蓄電システムの性能の試験・英語（米サンディア国立研究所・2021。容量・効率・応答の試験の仕方）](https://www.sandia.gov/app/uploads/sites/163/2021/09/ESHB_Ch16_Testing_Rosewater.pdf)
+- [蓄電システムの評価の方法・英語（米エネルギー省・2023-12。運転の記録から容量と効率を出す計算）](https://www.energy.gov/sites/default/files/2024-01/bess-evaluation-method.pdf)
