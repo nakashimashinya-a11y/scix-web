@@ -11,6 +11,7 @@
 柱の頁がその言葉に無いまとまり（例: 接続検討の柱は日本語だけ）は、その言葉のコラムには足さない。柱の頁そのものにも足さない。
 土地の持ち主向けのコラム（land-buyback・land-lease・land-value）には足さない（O16-5）。
 
+プレスリリースの記事（目次の表の "kind": "release"・2026-12-26）は、本文末の1行は置き、柱の頁のパンくずの段は置かない（画面は ホーム › ナレッジ › プレスリリース › 題）。
 まとまり9個は、2026-11-22 のコラムの棚卸し（U4_clusters.csv）のとおり。柱の頁は新しい5本（scripts/build_guides.py）と、
 今ある4本（/column-jcstar・/grid-storage〔英語は /en/primer・中国語は /zh-primer〕・/column-study-reply・/column-tax）。
 
@@ -186,12 +187,23 @@ def fix_ld(s: str, pil: str, name: str, pillars: set) -> str:
     return re.sub(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', one, s, flags=re.S)
 
 
-def apply(s: str, lg: str, pil: str, name: str, pillars: set) -> str:
+def release_slugs() -> set:
+    """目次の表で "kind": "release" の記事（パンくずは ホーム › ナレッジ › プレスリリース › 題＝テーマと柱の段を置かない）。"""
+    t = os.path.join(ROOT, "scripts", "data", "knowledge_toc.json")
+    if not os.path.isfile(t):
+        return set()
+    tb = json.load(open(t, encoding="utf-8"))
+    return {r["slug"] for th in tb["themes"] for r in th["rows"] if r.get("kind") == "release"}
+
+
+def apply(s: str, lg: str, pil: str, name: str, pillars: set, crumb: bool = True) -> str:
     s = strip_mine(s, pillars)
     line = (f'{B}\n<p class="scix-cluster" data-scix-cluster style="margin:20px 0;padding:10px 16px;background:#F7F7F7;border:1px solid #E6E6E6;'
             f'border-radius:6px;font-family:{FONT[lg]};font-size:14px;line-height:1.8;color:#1F2A48">{html.escape(LABEL[lg], quote=False)}'
             f'<a target="_top" href="{pil}" style="color:#1F2A48;font-weight:700">{html.escape(name, quote=False)} →</a></p>\n{E}\n')
     s = put_line(s, line)
+    if not crumb:
+        return s
     s = put_crumb(s, lg, pil, name)
     return fix_ld(s, pil, name, pillars)
 
@@ -200,6 +212,7 @@ def main() -> int:
     check = "--check" in sys.argv
     pillars = {p for ps, _ in CLUSTERS.values() for p in ps.values()}
     names = {}
+    releases = release_slugs()
     bad, n = 0, 0
     for rel, lg, pil in targets():
         if pil not in names:
@@ -207,7 +220,8 @@ def main() -> int:
         p = os.path.join(ROOT, rel)
         s = open(p, encoding="utf-8").read()
         try:
-            out = apply(s, lg, pil, names[pil], pillars)
+            slug = re.sub(r"^(?:en/|zh-)?column-", "", rel[:-5])
+            out = apply(s, lg, pil, names[pil], pillars, crumb=slug not in releases)
         except ValueError as e:
             print(f"止めた: {rel}（{e}）")
             bad = 1
