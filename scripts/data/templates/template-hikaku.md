@@ -35,6 +35,7 @@ order: 12
 ## 気をつける事
 - 金額は税抜でそろえます。税込の提示は、売り手に税抜の額を聞きます。土地の代金には消費税がかかりません。
 - 容量は、定格（資料に書かれた量）でそろえます。実際に出し入れできる量は少ない事があります。
+- 保証金は、後で工事費負担金に充てられます。負担金の全額を入れた時は「その他」に足しません（二重に数えます）。
 - 安い順は、総額だけの並びです。手続きの段、土地、許可も一緒に見ます。
 - 売上の見込みは [2MW の蓄電所は、どこで、いくら稼げるか](/column-bess-earnings) で見られます。
 
@@ -50,7 +51,7 @@ order: 12
 - [負担金と工期が回答書のどこに在るか（高圧）: 接続検討回答書の様式 AP8（電力広域的運営推進機関・2026年10月版）](https://www.occto.or.jp/assets/AP8_202610.docx)
 - [充電の制限が回答書のどこに在るか（高圧）: 接続検討回答書の記載例（電力広域的運営推進機関・2025年4月版）](https://www.occto.or.jp/assets/access/kentou/files/AP8_kisairei_202504.pdf)
 - [同じく特別高圧の読み方: 接続検討回答書の記載例 AK7（電力広域的運営推進機関・2026年10月版）](https://www.occto.or.jp/assets/AK7_kisairei_202610r.pdf)
-- [「その他」に入れる保証金の額: 保証金の算定方法（電力広域的運営推進機関・2026年4月1日からの扱いを記載）](https://www.occto.or.jp/news/access_oshirase_2020_200917_dengen_kentou.html)
+- [保証金の額の決まり（負担金に充てられるので、二重に足さない）: 保証金の算定方法（電力広域的運営推進機関・2026年4月1日からの扱いを記載）](https://www.occto.or.jp/news/access_oshirase_2020_200917_dengen_kentou.html)
 - [残りの負担金をいつ払うか: 工事費負担金の支払い条件の考え方 別紙（電力広域的運営推進機関・2026年3月18日）](https://www.occto.or.jp/assets/260318_koujifutankin_besshi.pdf)
 - [消費税がかからない取引（土地の譲渡など）: 国税庁 タックスアンサー No.6201（2026年4月1日現在）](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6201.htm)
 - [登記の費用の計算: 国税庁 タックスアンサー No.7191 登録免許税の税額表（2026年4月1日現在）](https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7191.htm)

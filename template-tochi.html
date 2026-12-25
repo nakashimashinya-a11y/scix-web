@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- scripts/build_templates.py が scripts/data/templates/template-tochi.md から作る頁（手で直さない） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-date{font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+h2{font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:28px 0 10px;line-height:1.5}
+p{margin-bottom:20px}
+ul,ol{margin:0 0 20px 1.4em}
+li{margin-bottom:8px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.95em;line-height:2}
+.highlight-box .box-label{font-weight:700;color:var(--navy);margin-bottom:6px}
+.highlight-box ul{margin-bottom:0}
+.source{font-size:.78em;color:var(--text-light);margin:-8px 0 20px}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.comparison-table{width:100%;border-collapse:collapse;font-size:.88em}
+.comparison-table th{background:var(--navy);color:#fff;padding:12px 16px;text-align:left;font-weight:500;font-size:.88em}
+.comparison-table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.guide-more{font-size:.9em;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:10px 16px}
+.guide-more a,.guide-go a,.article-body p a,.article-body li a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent)}
+.guide-go{font-weight:600}
+.guide-toc{margin:28px 0;padding:16px 22px;border:1px solid var(--border);border-radius:6px;font-size:.92em}
+.guide-toc .box-label{font-weight:700;margin-bottom:6px}
+.guide-toc ol{margin:0 0 0 1.4em}
+.guide-toc li{margin-bottom:2px}
+.guide-toc a{color:var(--navy);text-decoration:none}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 28px;border-radius:4px;font-weight:700;font-size:.92em;text-decoration:none}
+.guide-cols ul{list-style:none;margin:0;padding:0}
+.guide-cols li{border-bottom:1px solid var(--border);margin:0;padding:10px 0}
+.guide-cols li a{color:var(--navy);font-weight:600;text-decoration:none}
+.guide-cols .note{font-size:.85em;color:var(--text-light)}
+.faq-item{border-bottom:1px solid var(--border);padding:20px 0}
+.faq-item:last-child{border-bottom:none}
+.faq-q{font-weight:700;color:var(--navy);margin-bottom:10px}
+.faq-q::before{content:'Q. ';color:var(--accent)}
+.faq-a{font-size:.95em;color:var(--text)}
+.faq-a p:last-child{margin-bottom:0}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:40px 28px;border-radius:8px;margin-top:48px}
+.cta-section h2{color:#fff;border-bottom:0;margin:0 0 16px;padding:0}
+.cta-section p,.cta-section li{color:rgba(255,255,255,.8)}
+@media(max-width:768px){.article-body{padding:32px 16px 60px}h2{font-size:1.2em}.comparison-table{font-size:.8em}.comparison-table th,.comparison-table td{padding:8px 10px}}
+
+.tp-wrap{max-width:1072px;margin:0 auto;padding:40px 24px 72px}
+.tp-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+.tp-jump li{margin:0}
+.tp-jump a{display:inline-block;padding:8px 16px;border:1px solid #C9D2E3;border-radius:999px;background:#fff;color:#1F2A48;font-size:14px;font-weight:700;line-height:1.5;text-decoration:none}
+.tp-jump a:hover{border-color:var(--acc-2);color:var(--acc-2)}
+.tp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 8px;padding:0;list-style:none}
+.tp-grid li{margin:0;padding:0;list-style:none}
+.tp-card{display:flex;flex-direction:column;height:100%;padding:18px 20px;border:1px solid #DCE3EF;border-radius:16px;background:#fff;color:#1F2A48;text-decoration:none}
+.tp-card:hover{border-color:var(--acc-2);box-shadow:0 6px 18px rgba(31,42,72,.08)}
+.tp-card b{display:block;margin:0 0 4px;font-size:16.5px;font-weight:800;line-height:1.5;color:#0B1530}
+.tp-card span{display:block;font-size:14px;line-height:1.7;color:#4A5568}
+.tp-card i{display:block;margin-top:auto;padding-top:10px;font-style:normal;font-size:13px;font-weight:700;color:var(--acc-2)}
+.tp-wrap h2{scroll-margin-top:84px}
+.tp-card em{display:block;margin-top:2px;font-style:normal;font-size:12.5px;line-height:1.6;color:#667085}
+.tp-read{margin:6px 0 0;font-size:14px;line-height:1.8;color:#4A5568}
+.tp-read a{color:var(--acc-2);font-weight:700}
+.tp-dan{margin:0 0 8px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden;counter-reset:dan}
+.tp-dan li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:0;padding:12px 18px;border-top:1px solid #E8EDF5;list-style:none;counter-increment:dan}
+.tp-dan li:first-child{border-top:0}
+.tp-dan b{flex:0 0 15em;font-size:15px;font-weight:800;line-height:1.6;color:#0B1530}
+.tp-dan b::before{content:counter(dan) ". ";color:var(--acc-2)}
+.tp-dan a{font-size:14.5px;font-weight:700;line-height:1.7;color:var(--acc-2);text-decoration:none}
+.tp-dan a:hover,.tp-all a:hover{text-decoration:underline}
+.tp-all{columns:2;column-gap:36px;margin:0}
+.tp-all>div{break-inside:avoid;margin:0 0 22px}
+.tp-all b{font-size:15.5px;font-weight:800;line-height:1.6}
+.tp-all b a{color:#0B1530;text-decoration:none}
+.tp-all ul{margin:4px 0 0;padding:0;list-style:none}
+.tp-all li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:5px 0;border-top:1px solid #E8EDF5;font-size:14px;line-height:1.6;list-style:none}
+.tp-all li a{color:#1F2A48;text-decoration:none}
+.tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:700;color:#667085}
+.tp-dl{margin:0 0 32px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden}
+.tp-dl li{margin:0;padding:0;list-style:none;border-top:1px solid #E8EDF5}
+.tp-dl li:first-child{border-top:0}
+.article-body .tp-dl a{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 18px;border:0;color:#1F2A48;text-decoration:none}
+.article-body .tp-dl a:hover{background:var(--acc-soft)}
+.tp-kind{padding:3px 0;border-radius:6px;background:#EAF1FF;color:#1D4ED8;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5}
+.tp-kind.x{background:#E3F6EC;color:#0F7A52}
+.tp-kind.z{background:#1F2A48;color:#fff}
+.tp-dl b{display:block;font-size:15.5px;font-weight:800;line-height:1.5;color:#0B1530}
+.tp-dl small{display:block;font-size:13.5px;font-weight:400;line-height:1.6;color:#4A5568}
+.tp-go{font-size:13.5px;font-weight:800;color:var(--acc-2);white-space:nowrap}
+.tp-note{margin:40px 0 0;font-size:13.5px;line-height:1.85;color:#4A5568}
+.tp-more{margin:36px 0 0;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.9}
+.tp-more a{color:var(--acc-2);font-weight:700}
+@media(max-width:900px){.tp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tp-wrap{padding:28px 16px 56px}.tp-grid{grid-template-columns:minmax(0,1fr)}.tp-all{columns:1}.tp-dan b{flex-basis:100%}.article-body .tp-dl a{grid-template-columns:54px minmax(0,1fr);padding:14px}.tp-go{grid-column:2}}
+</style>
+<title>蓄電所の土地と接続を調べる時の書式（下調べ・接続検討・許認可・消防・地主／Word・Excel・無料）｜サイエンスエックス</title>
+<meta name="description" content="系統用蓄電池の土地を探す時の書式5点を無料で配ります。候補の土地を比べる下調べの表、接続検討の回答を読み解く表、許認可と電気の手続きの当てはめ表、消防へ相談に行く紙、地主が確かめる紙です。直して使えます。登録は不要です。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/template-tochi">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/template-tochi">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/template-tochi">
+<meta property="og:type" content="website">
+<meta property="og:title" content="蓄電所の土地と接続を調べる時の書式（下調べ・接続検討・許認可・消防・地主／Word・Excel・無料）｜サイエンスエックス">
+<meta property="og:description" content="系統用蓄電池の土地を探す時の書式5点を無料で配ります。候補の土地を比べる下調べの表、接続検討の回答を読み解く表、許認可と電気の手続きの当てはめ表、消防へ相談に行く紙、地主が確かめる紙です。直して使えます。登録は不要です。">
+<meta property="og:url" content="https://www.scix.co.jp/template-tochi">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="蓄電所の土地と接続を調べる時の書式（下調べ・接続検討・許認可・消防・地主／Word・Excel・無料）｜サイエンスエックス">
+<meta name="twitter:description" content="系統用蓄電池の土地を探す時の書式5点を無料で配ります。候補の土地を比べる下調べの表、接続検討の回答を読み解く表、許認可と電気の手続きの当てはめ表、消防へ相談に行く紙、地主が確かめる紙です。直して使えます。登録は不要です。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.scix.co.jp/template-tochi#webpage",
+  "url": "https://www.scix.co.jp/template-tochi",
+  "name": "蓄電所の土地と接続を調べる時の書式（下調べ・接続検討・許認可・消防・地主／Word・Excel・無料）｜サイエンスエックス",
+  "description": "系統用蓄電池の土地を探す時の書式5点を無料で配ります。候補の土地を比べる下調べの表、接続検討の回答を読み解く表、許認可と電気の手続きの当てはめ表、消防へ相談に行く紙、地主が確かめる紙です。直して使えます。登録は不要です。",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://www.scix.co.jp/#website",
+    "url": "https://www.scix.co.jp/",
+    "name": "ScienceX"
+  },
+  "author": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "alternateName": [
+      "サイエンスエックス",
+      "サイエンスエックス株式会社"
+    ],
+    "url": "https://www.scix.co.jp/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "publisher": {
+    "@id": "https://www.scix.co.jp/#organization"
+  },
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "isAccessibleForFree": true,
+  "breadcrumb": {
+    "@id": "https://www.scix.co.jp/template-tochi#breadcrumb"
+  },
+  "hasPart": [
+    {
+      "@type": "DigitalDocument",
+      "name": "土地の下調べの表",
+      "url": "https://www.scix.co.jp/files/forms/tochi-01-shitashirabe.xlsx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "接続検討の回答を読み解く表",
+      "url": "https://www.scix.co.jp/files/forms/tochi-02-setsuzoku.xlsx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "許認可と電気の手続きの当てはめ表",
+      "url": "https://www.scix.co.jp/files/forms/tochi-03-tetsuzuki.xlsx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "消防へ相談に行く時の紙",
+      "url": "https://www.scix.co.jp/files/forms/tochi-04-shobo.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "地主が確かめる紙・地主に訊く紙",
+      "url": "https://www.scix.co.jp/files/forms/tochi-05-jinushi.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://www.scix.co.jp/template-tochi#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://www.scix.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "書式・手引き",
+      "item": "https://www.scix.co.jp/templates"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "土地と接続を調べる時の1式",
+      "item": "https://www.scix.co.jp/template-tochi"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/" style="color:#555555;text-decoration:none">ホーム</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/templates" style="color:#555555;text-decoration:none">書式・手引き</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">土地と接続を調べる時の1式</span></nav>
+<div class="article-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-tag">書式・無料・登録なし</span>
+    </div>
+    <h1>土地と接続を調べる時の1式</h1>
+    <p class="header-desc">蓄電所の土地を探し始めてから、電力会社に契約を申し込むまでに使う書式です。土地を比べる、回答書を読む、要る手続きを分ける、消防と地主に訊く、の順に使えます。</p>
+  </div>
+</div>
+<div class="article-body">
+<a target="_top" href="/templates" class="back-link">← 書式・手引きの一覧</a>
+
+<ul class="tp-dl">
+<li><a href="/files/forms/tochi-all.zip" download="蓄電所_土地と接続を調べる時の1式.zip" data-cta="download" data-cta-target="tochi-all"><span class="tp-kind z">まとめて</span><span><b>蓄電所 土地と接続を調べる時の1式</b><small>5点をまとめて落とす</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/tochi-01-shitashirabe.xlsx" download="土地の下調べの表.xlsx" data-cta="download" data-cta-target="tochi-01-shitashirabe"><span class="tp-kind x">Excel</span><span><b>土地の下調べの表</b><small>候補を4か所まで並べ、地主に会う前と契約の前の27項目で比べる</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/tochi-02-setsuzoku.xlsx" download="接続検討の回答を読み解く表.xlsx" data-cta="download" data-cta-target="tochi-02-setsuzoku"><span class="tp-kind x">Excel</span><span><b>接続検討の回答を読み解く表</b><small>回答書の番号の順に写すと、申込みの期限と保証金の目安が出る</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/tochi-03-tetsuzuki.xlsx" download="許認可と電気の手続きの当てはめ表.xlsx" data-cta="download" data-cta-target="tochi-03-tetsuzuki"><span class="tp-kind x">Excel</span><span><b>許認可と電気の手続きの当てはめ表</b><small>26の問いに答えると、25の手続きを「要る・要らない・窓口で確かめる」に分ける</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/tochi-04-shobo.docx" download="消防へ相談に行く時の紙.docx" data-cta="download" data-cta-target="tochi-04-shobo"><span class="tp-kind">Word</span><span><b>消防へ相談に行く時の紙</b><small>電解液の量・離れ・水・入口を1枚で伝え、裏に答えを書く</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/tochi-05-jinushi.docx" download="地主が確かめる紙・地主に訊く紙.docx" data-cta="download" data-cta-target="tochi-05-jinushi"><span class="tp-kind">Word</span><span><b>地主が確かめる紙・地主に訊く紙</b><small>表は地主が会社に訊く事、裏は会社が地主に訊く事</small></span><span class="tp-go">落とす ↓</span></a></li>
+</ul>
+
+<div class="highlight-box">
+<div class="box-label">3行で言うと</div>
+<ul><li>地図で分かる「止まる所」を先に見つけ、地主に会うのはその後にします。</li><li>接続検討の回答は、回答の日から1年で使えなくなります。負担金の総額は税込、内訳は税抜です。</li><li>許可が要るかは、広さ・場所・設備の大きさで決まります。境目に近い時は、窓口で書面の答えをもらいます。</li></ul>
+</div>
+
+<h2>いつ、だれが使うか</h2>
+<p>蓄電所を開発する会社と、土地や計画を買う会社が使います。5つ目の紙の表は、地主に会う前に刷って渡します。<br>土地の権利や計画をほかの会社から買う時は、<a href="/template-kakunin" target="_top">買う前の確認の1式</a>の「蓄電所を買う前に確かめる表」も使います。</p>
+<ul><li>候補の土地を選ぶ時: 土地の下調べの表</li><li>接続検討の回答が届いた時: 接続検討の回答を読み解く表</li><li>配置の図ができた時と、大きさが変わった時: 許認可と電気の手続きの当てはめ表</li><li>機器の候補が決まった時: 消防へ相談に行く時の紙</li><li>地主に会う時: 地主が確かめる紙・地主に訊く紙</li></ul>
+<h2>埋め方</h2>
+<ol><li>土地の下調べの表の1枚目を、公式の地図だけで埋めます。地図の名前と住所は「調べる先」の表にあります。</li><li>「止まる」が付いた土地は、解けるかを先に確かめます。残った土地の地主に会い、2枚目を埋めます。</li><li>接続検討の回答が届いたら、回答日・負担金の総額・工期を写します。契約の申込みの最後の日、保証金の目安、工事が終わる見込みの日が出ます。</li><li>回答書の欄を番号の順に写し、「良い・訊く・止まる」を選びます。「訊く」の行をまとめて、電力会社に出します。</li><li>当てはめ表の1枚目に答えます。分からない事は「分からない」を選びます。2枚目の「要る」の行は、<a href="/template-baikyaku" target="_top">手続きと期限の表</a>に写して日付を入れます。</li><li>消防へは、電解液の量が分かるメーカーの資料と、配置の図を持って行きます。もらった答えは、だれが、どの決まりで答えたかまで書きます。</li><li>地主に渡す紙は、会う前に渡します。その場で名前や印をもらう紙ではありません。</li></ol>
+<h2>気をつける事</h2>
+<ul><li>契約の申込みは、書類に不備が無く、保証金が入った時に受け付けになります。最後の日に出すのでは間に合いません。放電の側と充電の側は、同時に受け付けられる事が条件です。</li><li>電力会社が2027年4月1日以降に受け付ける契約の申込みから、通信する機器（PCS・制御の仕組みなど）に JC-STAR★1 が要る予定です（国の案・まだ決まる前。低圧は別の時期）。</li><li>土地を使える証の書類は、承諾の後、原則2か月以内に出します。期限までに出さないと、つなぐ枠の予約が取り消され、接続の契約も解除されます。</li><li>保証金の目安は、2026年4月1日以降に契約の申込みを受け取ってもらう系統用蓄電池の決まり（負担金の概算の10%）で計算しています。</li><li>回答書の工期は、ふつう負担金を払った後から数えます。契約の手続きの期間は入っていません。</li><li>回答書には「第三者への開示を禁止」の表示があります。買い手や銀行に見せる前に、電力会社に確かめます。</li><li>開発の許可が要るかは、つなぐ電圧では決まりません。電気事業（小売などを除く）に使う設備は外れます。発電事業は、条件に合う設備から小売などに出す電力の、会社の合計が1万kWを超える事業です。国が受理した届出書を窓口に見せて確かめます。</li><li>電池の箱を積み重ねると、建物の扱いになります。</li><li>農地は、登記の地目でなく今の様子で見ます。青地は、転用の前に区域から外す手続きが要り、認められない事があります。</li><li>急傾斜地崩壊危険区域の中の工事は、大きさに関わらず、国の認可が要る事があります。着工の前に産業保安監督部で確かめます。</li><li>危険物の量は、電解液の種類と引火点で変わります。箱ごとに見てもらえるかは、受け持ちの消防が決めます。</li><li>家からの距離や説明会の決まりは、市町村ごとに違います。この書式には、1つの市の数字を入れていません。</li><li>契約書・承諾書のひな形は入っていません。契約の中身は、弁護士などに確かめて作ります。</li></ul>
+<h3>出す時は、決まった様式を使います</h3>
+<p>この書式は、出す前の準備のための物です。次の物は、公式の様式で出します。</p>
+<ul><li>接続検討と契約の申込み: 電力会社の様式（広域機関の様式の一覧は、出典の「様式集」）</li><li>農地の転用・開発の許可・盛土・林地: 市町村か都道府県の様式</li><li>蓄電池設備の届出・危険物の許可: 受け持ちの消防本部の様式</li><li>電気の届出: 産業保安監督部と経済産業局の様式</li></ul>
+
+<section id="faq">
+<h2>よくある質問</h2>
+<div class="faq-item">
+  <div class="faq-q">接続検討の前に、どこまで調べればよいですか</div>
+  <div class="faq-a"><p>土地の下調べの表の1枚目までです。電力会社の事前相談は無料で、回答は原則1か月です。接続検討は検討料がかかり、回答は受付から原則3か月です。系統用蓄電池は、電力会社ごとに、1つの会社が同時に申し込める数の上限があります。</p></div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">回答の期限の1年は、延ばせますか</div>
+  <div class="faq-a"><p>広域機関の資料では、1年を過ぎると契約の申込みは受け付けられず、検討料も含めてやり直しです。延ばせる決まりは見つかっていません。</p></div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">当てはめ表で「要らない」と出たら、窓口に行かなくてよいですか</div>
+  <div class="faq-a"><p>答えが正しい時の目安です。境目に近い時と、市町村の条例は、窓口で確かめます。答えた部署と日を、表の右の欄に残します。</p></div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">共有の土地は、一部の人の同意で借りられますか</div>
+  <div class="faq-a"><p>土地の形を大きく変える時は、共有する人の全員の同意が要ります。持分の過半数で決められる土地の貸し借りは、5年までです（山林で木を植える・切るための物を除く）。</p></div>
+</div>
+</section>
+
+<h2>出典</h2>
+<div class="tp-src"><ul><li><a href="https://www.occto.or.jp/assets/access_nagare_20260928.pdf" target="_blank" rel="noopener">発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月28日。回答の1年、事前相談と接続検討の期間、申込みの条件）</a></li><li><a href="https://www.occto.or.jp/institution/access/kentou/youshiki.html" target="_blank" rel="noopener">様式集（電力広域的運営推進機関。接続検討と契約の申込みの様式の一覧）</a></li><li><a href="https://www.occto.or.jp/assets/AP8_202610.docx" target="_blank" rel="noopener">接続検討回答書（高圧版）の様式 AP8（電力広域的運営推進機関・2026年10月版）</a></li><li><a href="https://www.occto.or.jp/assets/AP8_kisairei_202610.pdf" target="_blank" rel="noopener">接続検討回答書（高圧版）の記載例（電力広域的運営推進機関・2026年10月版。負担金・工期・申込みの条件の書き方）</a></li><li><a href="https://www.occto.or.jp/assets/AK7_202610.docx" target="_blank" rel="noopener">接続検討回答書（特別高圧版）の様式 AK7（電力広域的運営推進機関・2026年10月版）</a></li><li><a href="https://www.occto.or.jp/assets/AK7_kisairei_202610r.pdf" target="_blank" rel="noopener">接続検討回答書（特別高圧版）の記載例 AK7（電力広域的運営推進機関・2026年10月版。充電の制限の書き方）</a></li><li><a href="https://www.occto.or.jp/news/access_oshirase_2020_200917_dengen_kentou.html" target="_blank" rel="noopener">契約の申込みの保証金の見直し（電力広域的運営推進機関・2026年3月18日更新。系統用蓄電池は10%）</a></li><li><a href="https://www.mlit.go.jp/toshi/city_plan/content/001883478.pdf" target="_blank" rel="noopener">系統用蓄電池の開発許可の技術的助言（国土交通省・国都計第7号・2025年4月8日。箱を積み重ねる時の扱いも）</a></li><li><a href="https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf" target="_blank" rel="noopener">系統用蓄電池の開発許可の質疑応答（国土交通省・国都計第137号・2026年12月16日）</a></li><li><a href="https://www.mlit.go.jp/toshi/web/morido.html" target="_blank" rel="noopener">盛土規制法について（国土交通省）</a></li><li><a href="https://www.mlit.go.jp/totikensangyo/totikensangyo_tk2_000019.html" target="_blank" rel="noopener">土地取引の規制の制度（国土交通省。2週間以内の届出と広さの線）</a></li><li><a href="https://www.rinya.maff.go.jp/j/tisan/tisan/con_4.html" target="_blank" rel="noopener">林地開発許可制度（林野庁。1haと0.5haの線）</a></li><li><a href="https://www.maff.go.jp/j/nousin/noukei/totiriyo/t_sinko/sinko_01.html" target="_blank" rel="noopener">農業振興地域制度の概要（農林水産省。青地から外す手続き）</a></li><li><a href="https://www.safety-chubu.meti.go.jp/denryoku/jikayou/detail/tikuden.html" target="_blank" rel="noopener">蓄電所の各種手続き（中部近畿産業保安監督部・2026年6月17日更新。大きさごとに要る届出）</a></li><li><a href="https://www.fdma.go.jp/laws/tutatsu/items/230531_yobou_306.pdf" target="_blank" rel="noopener">蓄電池設備の火災予防の通知（消防庁・消防予第306号・2023年5月31日。20kWhと3mの線）</a></li><li><a href="https://www.fdma.go.jp/laws/tutatsu/items/240917_kiho_jimu1.pdf" target="_blank" rel="noopener">リチウムイオン蓄電池の貯蔵と取扱いの運用（消防庁・消防危第303号・2011年12月27日。2024年7月2日に全部改正、訂正版 2024年9月17日。耐火の箱の条件）</a></li><li><a href="https://www.fdma.go.jp/laws/laws/items/20260331_joureirei.pdf" target="_blank" rel="noopener">火災予防条例（例）（消防庁。蓄電池設備と少量の危険物の届出）</a></li><li><a href="https://www.tfd.metro.tokyo.lg.jp/drs/ss_04/005.html" target="_blank" rel="noopener">電気設備設置（変更）届出書（東京消防庁。届出と使う前の検査の例）</a></li><li><a href="https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00002311.html" target="_blank" rel="noopener">東京都火災予防条例 第57条（工事に着手する日の7日前まで）</a></li><li><a href="https://www.moj.go.jp/MINJI/minji05_00599.html" target="_blank" rel="noopener">相続登記の申請義務化について（法務省。3年と2027年3月31日）</a></li><li><a href="https://houmukyoku.moj.go.jp/tokyo/page000001_01072.html" target="_blank" rel="noopener">住所等変更登記の義務化（東京法務局・2026年4月30日更新。2年と2028年3月31日）</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4147.htm" target="_blank" rel="noopener">農業相続人が農地等を相続した場合の納税猶予の特例（国税庁 No.4147）</a></li><li><a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener">不動産情報ライブラリ（国土交通省）</a></li><li><a href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener">ハザードマップポータルサイト（国土交通省・国土地理院）</a></li><li><a href="https://map.maff.go.jp/" target="_blank" rel="noopener">eMAFF農地ナビ（農林水産省）</a></li><li><a href="https://www.cao.go.jp/tochi-chosa/" target="_blank" rel="noopener">重要土地等調査法と重要土地ウェブ地図（内閣府）</a></li><li><a href="https://www.bunka.go.jp/seisaku/bunkazai/shokai/maizo.html" target="_blank" rel="noopener">埋蔵文化財（文化庁）</a></li><li><a href="https://www1.touki.or.jp/" target="_blank" rel="noopener">登記情報提供サービス（民事法務協会）</a></li><li><a href="https://www.occto.or.jp/keitoujouhou/index.html" target="_blank" rel="noopener">系統情報サービス等（電力広域的運営推進機関）</a></li><li><a href="https://laws.e-gov.go.jp/law/343AC0000000100" target="_blank" rel="noopener">都市計画法 第29条</a></li><li><a href="https://laws.e-gov.go.jp/law/344CO0000000158" target="_blank" rel="noopener">都市計画法施行令 第1条・第19条・第22条の2</a></li><li><a href="https://laws.e-gov.go.jp/law/325AC0000000201" target="_blank" rel="noopener">建築基準法 第2条・第6条</a></li><li><a href="https://laws.e-gov.go.jp/law/327AC0000000229" target="_blank" rel="noopener">農地法 第4条・第5条・第18条</a></li><li><a href="https://laws.e-gov.go.jp/law/344AC0000000058" target="_blank" rel="noopener">農業振興地域の整備に関する法律 第13条・第15条の2</a></li><li><a href="https://laws.e-gov.go.jp/law/349AC0000000068" target="_blank" rel="noopener">生産緑地法 第8条</a></li><li><a href="https://laws.e-gov.go.jp/law/326AC1000000249" target="_blank" rel="noopener">森林法 第10条の2・第10条の8・第34条</a></li><li><a href="https://laws.e-gov.go.jp/law/336AC0000000191" target="_blank" rel="noopener">盛土規制法 第12条・第15条・第27条・第30条</a></li><li><a href="https://laws.e-gov.go.jp/law/337CO0000000016" target="_blank" rel="noopener">盛土規制法施行令 第3条・第23条・第28条</a></li><li><a href="https://laws.e-gov.go.jp/law/344AC0000000057" target="_blank" rel="noopener">急傾斜地の崩壊による災害の防止に関する法律 第7条</a></li><li><a href="https://laws.e-gov.go.jp/law/339AC0000000167" target="_blank" rel="noopener">河川法 第24条・第26条・第27条・第55条</a></li><li><a href="https://laws.e-gov.go.jp/law/325AC0100000214" target="_blank" rel="noopener">文化財保護法 第93条</a></li><li><a href="https://laws.e-gov.go.jp/law/414AC0000000053" target="_blank" rel="noopener">土壌汚染対策法 第4条</a></li><li><a href="https://laws.e-gov.go.jp/law/414M60001000029" target="_blank" rel="noopener">土壌汚染対策法施行規則 第22条・第25条</a></li><li><a href="https://laws.e-gov.go.jp/law/416AC0000000110" target="_blank" rel="noopener">景観法 第16条・第17条・第18条</a></li><li><a href="https://laws.e-gov.go.jp/law/332AC0000000161" target="_blank" rel="noopener">自然公園法 第20条・第21条・第33条</a></li><li><a href="https://laws.e-gov.go.jp/law/503AC0000000084" target="_blank" rel="noopener">重要土地等調査法 第13条</a></li><li><a href="https://laws.e-gov.go.jp/law/349AC1000000092" target="_blank" rel="noopener">国土利用計画法 第23条</a></li><li><a href="https://laws.e-gov.go.jp/law/327AC1000000180" target="_blank" rel="noopener">道路法 第24条・第32条</a></li><li><a href="https://laws.e-gov.go.jp/law/339AC0000000170" target="_blank" rel="noopener">電気事業法 第27条の27・第28条の3・第42条・第43条・第47条・第48条・第51条</a></li><li><a href="https://laws.e-gov.go.jp/law/407M50000400077" target="_blank" rel="noopener">電気事業法施行規則 第3条の4・第45条の19・第45条の27・第52条・第62条・第65条・別表第二・別表第四</a></li><li><a href="https://laws.e-gov.go.jp/law/323AC1000000186" target="_blank" rel="noopener">消防法 第9条の4・第10条・第11条・別表第一</a></li><li><a href="https://laws.e-gov.go.jp/law/334CO0000000306" target="_blank" rel="noopener">危険物の規制に関する政令 別表第三（指定数量）</a></li><li><a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">民法 第251条・第252条・第602条・第612条</a></li><li><a href="https://laws.e-gov.go.jp/law/416AC0000000123" target="_blank" rel="noopener">不動産登記法 第76条の2・第76条の5</a></li><li><a href="https://laws.e-gov.go.jp/law/324AC0000000195" target="_blank" rel="noopener">土地改良法 第43条</a></li><li><a href="https://www.fdma.go.jp/pressrelease/houdou/items/230531_yobou.pdf" target="_blank" rel="noopener">蓄電池設備の出火防止措置及び延焼防止措置に関する基準（消防庁・令和5年告示第7号・2023年5月31日）</a></li><li><a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_04_00.pdf" target="_blank" rel="noopener">系統連系技術要件の改定について（JC-STAR★1要件化）（資源エネルギー庁・2026年10月6日）</a></li><li><a href="/column-land-farmland" target="_top">農地に系統用蓄電池は置けるか</a></li><li><a href="/column-buyer-check" target="_top">その「承諾済み」は本物か</a></li><li><a href="/column-bess-buyer-questions-site" target="_top">25トンの蓄電池は、その道を通れるか</a></li></ul></div>
+<p class="tp-note">この書式は、だれでも無料で使えます。自分の会社に合わせて直して使ってください。法律の助言ではないので、使う前に、弁護士など専門の方と、市町村や電力会社の窓口で確かめてください。使った結果について、当社は責任を負えません。</p>
+</div>
+
+<!-- ScienceX Footer — self-contained -->
+<style>
+  .scix-footer * { margin: 0; padding: 0; box-sizing: border-box; }
+  .scix-footer { background-color: #1F2A48; color: rgba(255,255,255, 0.85); font-family: 'Noto Sans JP', sans-serif; font-weight: 300; font-size: 12.5px; line-height: 1.9; padding: 44px 28px 32px; width: 100%; }
+  .scix-footer-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .scix-footer-logo img { height: 48px; width: auto; display: block; opacity: 0.95; }
+  .scix-footer-info { text-align: center; }
+  .scix-footer-copyright { font-size: 11px; letter-spacing: 0.04em; color: rgba(255,255,255, 0.55); margin-top: 20px; }
+  .scix-footer-company { font-size: 12.5px; line-height: 2; color: rgba(255,255,255, 0.8); }
+  .scix-footer-company .company-name { font-weight: 500; font-size: 13.5px; color: rgba(255,255,255, 0.92); margin-bottom: 2px; }
+  .scix-footer-company .representative { margin-top: 4px; color: rgba(255,255,255, 0.6); font-size: 12px; }
+  .scix-footer-company a { color: rgba(255,255,255, 0.8); text-decoration: none; transition: color 0.2s ease; }
+  .scix-footer-company a:hover { color: #C49A3C; }
+  .scix-footer-divider { width: 60px; border: none; border-top: 1px solid rgba(255,255,255, 0.12); margin: 0 auto; }
+</style>
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+    <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
+      <img width="300" height="118" src="/img/logo-white.png" alt="ScienceX サイエンスエックス株式会社" loading="lazy" />
+    </a>
+    <hr class="scix-footer-divider" />
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">サイエンスエックス株式会社</div>
+        〒103-0016 東京都中央区日本橋小網町8-2<br>
+        BIZMARKS日本橋茅場町<br>
+        TEL: <a href="tel:0366913484">03-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
+        <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
+        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
+        <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
+        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
+        <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
+        <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
+        <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
+        <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
+        <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
+        <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
+        <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
+        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
+        <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
+        <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>
+        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
+        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
+        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

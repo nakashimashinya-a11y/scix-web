@@ -39,6 +39,8 @@ zip: files/forms/kakunin-all.zip | 蓄電所_買う前の確認の1式.zip
 - 接続検討の回答書には、電線の技術の情報が入っています。秘密保持の約束を交わしてから受け取ります。
 - 市町村の条例や要綱、電力会社の扱いは、場所で違います。
 - JC-STAR（通信の機器の国の印）の要件は、2026年12月の時点で予定です。
+- 契約の申込みの後に機器を替える時は、変更の紙を出す前に、軽い変更で済むかを電力会社に書面で聞きます。軽い変更でないと、前の申込みが取り消される会社があります（関西・東京の約款）。自分の都合で申込みを取り下げると、保証金も戻りません。
+- 出力1万kW以上か容量8万kWh以上の蓄電所は、自分でした検査の記録のほかに、検査の体制の審査（使用前安全管理審査）の結果も見ます。
 
 ## @faq
 ### 売り手が答えられない質問があります
@@ -64,7 +66,7 @@ zip: files/forms/kakunin-all.zip | 蓄電所_買う前の確認の1式.zip
 - [系統用蓄電池の開発許可の質疑応答（国土交通省・国都計第137号・2026年12月16日。許可が要らない蓄電所と、見せてもらう発電事業の届出書）](https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf)
 - [系統用蓄電池の開発許可制度上の取扱いについて（国土交通省・国都計第7号・2025年4月8日）](https://www.mlit.go.jp/toshi/city_plan/content/001883478.pdf)
 - [都市計画法施行令 第1条・第21条](https://laws.e-gov.go.jp/law/344CO0000000158)
-- [電気事業法施行規則 第3条の4（発電事業の3つの条件と1万kW）・第65条・別表第四（工事計画の届出）](https://laws.e-gov.go.jp/law/407M50000400077)
+- [電気事業法施行規則 第3条の4（発電事業の3つの条件と1万kW）・第65条・別表第四（工事計画の届出）・第73条の6・第73条の6の2（使用前安全管理審査）](https://laws.e-gov.go.jp/law/407M50000400077)
 - [系統用蓄電池を置けないと示している市の例（羽生市・2026年12月1日）](https://www.city.hanyu.lg.jp/docs/2026111000027)
 - [農地法 第2条・第4条・第5条](https://laws.e-gov.go.jp/law/327AC0000000229)
 - [農地法関係事務に係る処理基準 抜粋（農林水産省・最終改正 2025年3月31日。いつでも耕せる土地も農地）](https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-75.pdf)
@@ -83,7 +85,7 @@ zip: files/forms/kakunin-all.zip | 蓄電所_買う前の確認の1式.zip
 - [不動産登記法 第76条の2・第76条の5（相続や、住所と社名の変更の登記）](https://laws.e-gov.go.jp/law/416AC0000000123)
 - [都市計画法 第36条（開発の工事が終わった後の届け）](https://laws.e-gov.go.jp/law/343AC0000000100)
 - [農地法関係事務処理要領の抜粋（農林水産省。転用の許可の後の報告）](https://www.maff.go.jp/j/nousin/noukei/totiriyo/attach/pdf/nouchi_tenyo-102.pdf)
-- [電気事業法 第48条（工事計画の届出。e-Gov 法令検索・2026年12月26日に確認）](https://laws.e-gov.go.jp/law/339AC0000000170)
+- [電気事業法 第48条・第51条（工事計画の届出、使う前の検査と審査。e-Gov 法令検索・2026年12月26日に確認）](https://laws.e-gov.go.jp/law/339AC0000000170)
 - [騒音規制法 第21条（電気の設備の扱い）](https://laws.e-gov.go.jp/law/343AC0000000098)
 - [騒音規制法施行令 別表第一（7.5kW以上の送風機・空気圧縮機）](https://laws.e-gov.go.jp/law/343CO0000000324)
 - [振動規制法 第18条（電気の設備の扱い）](https://laws.e-gov.go.jp/law/351AC0000000064)
@@ -93,4 +95,6 @@ zip: files/forms/kakunin-all.zip | 蓄電所_買う前の確認の1式.zip
 - [車両制限令 第3条（道の重さの上限）](https://laws.e-gov.go.jp/law/336CO0000000265)
 - [道路法 第47条の2・第47条の10（超える時の許可と確認）](https://laws.e-gov.go.jp/law/327AC1000000180)
 - [蓄電池のコンテナの重さ約25トン（国内メーカーの発表・2026年10月26日）](https://power-x.jp/newsroom/2026-10-26)
+- [託送供給等約款の主な変更点（関西電力送配電・2026年10月1日から。充電の側の入金の3か月、申込みを変えた時の取り消し）](https://www.kansai-td.co.jp/consignment/disclosure/pdf/20260930_1.pdf)
+- [託送供給等約款 第9条・第71条（東京電力パワーグリッド・2026年9月11日の版。申込みを変えた時の取り消し、充電の側の入金の3か月）](https://www.tepco.co.jp/pg/consignment/notification/pdf/takusou_yakkan20260911.pdf)
 - くわしい読み方: [その「承諾済み」は本物か](/column-buyer-check) ／ [蓄電所を買う人は、売り手に何を訊いているか](/column-bess-buyer-questions) ／ [25トンの蓄電池は、その道を通れるか](/column-bess-buyer-questions-site)
