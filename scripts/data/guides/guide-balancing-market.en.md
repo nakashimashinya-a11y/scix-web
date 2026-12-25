@@ -12,7 +12,7 @@ modified: 2026-12-26
 
 ## @lead
 
-The balancing market is one of the main sources of income for a battery in Japan. This page walks through the key points of our 23 columns on this market, in the order readers usually ask. Figures keep each column's data window (which data, from when). The evidence and sources are in each column.
+The balancing market is one of the main sources of income for a battery in Japan. This page walks through the key points of our 23 columns on this market, in the order readers usually ask. Figures keep each column's data window (which data, from when). The evidence and sources are in each column. On 26 December 2026 we corrected the total standby payment and the total volume the market seeks, because the same volume had been counted twice.
 
 ## @tldr
 
@@ -67,7 +67,7 @@ more: Read more: [The balancing market's shift to day-ahead trading](/en/column-
 
 ## What the ¥10 cap changed — results up to 20 December
 
-The standby payment grid operators made per day for the three capped products (Primary Reserve, Secondary Reserve 1 and the composite product) fell about 20%, from ¥904 million a day in April–August under the ¥15 cap to ¥722 million a day from 1 October to 20 December. In the battery-only category (the offline category of Primary Reserve) it fell about 60%, from ¥98 million to ¥38 million a day (counted by ScienceX from EPRX trading results; preliminary from November). A bid above the cap can still clear, but it is clipped down to ¥10 at settlement.
+The standby payment grid operators made per day for Primary Reserve to Tertiary Reserve 1 in total fell about 20%, from ¥497 million a day in April–August under the ¥15 cap to ¥406 million a day from 1 October to 20 December. In the battery-only category (the offline category of Primary Reserve) it fell about 60%, from ¥98 million to ¥38 million a day (counted by ScienceX from EPRX trading results; preliminary from November). A bid above the cap can still clear, but it is clipped down to ¥10 at settlement.
 
 Prices began to fall before the cap came down. The national monthly average in the battery-only category was ¥11.72 in June, ¥10.27 in July and ¥9.64 in August.
 
@@ -93,7 +93,7 @@ We re-read the published data of EPRX and JEPX and the government councils' prim
 
 - Procurement volume did not fall to one third. FY2026 over FY2025, required volume is 0.55, the procurement volume put to the market for Primary Reserve (whole) is 0.71, and the largest product, the combined product, is 0.97. What halved is the batteries' own seat, the offline category (0.45, about 500 MW per slot nationwide); Primary Reserve excluding the offline category is 0.99. The combined product did not rise as far as the outlook (50% higher) because some volume is secured outside the market (bilateral pumped storage contracts total 266 × 10,000 kW).
 - The open share of the batteries-only frame (the offline category, part of Primary Reserve) went from 67.9% in April–June to 52% in August and 38% in November. In November, Tokyo, Chubu and Kyushu drew more offers than the category, while Hokuriku, Hokkaido and Shikoku still had few. Outside the category, in the combined product, batteries compete with thermal and pumped storage on the same bids; batteries were 12.0% of the volume bought there for 1–20 December.
-- What arrives is part of what is applied for: contract applications are 43.52 million kW and 1.69 million kW is connected and running (both end of September 2026), about 4%. On the developers' own plans it is 6.31 million kW in FY2030 — about the same height as the volume sought for primary, secondary 1 and the combined product (about 6.2 million kW).
+- What arrives is part of what is applied for: contract applications are 43.52 million kW and 1.69 million kW is connected and running (both end of September 2026), about 4%. On the developers' own plans it is 6.31 million kW in FY2030 — about 1.5 times the standby volume the market seeks (about 4.1 million kW nationwide for each 30 minutes in November 2026).
 - Where prices will stop is not yet in sight. What a battery earns per discharging half-hour on JEPX is ¥6.11–10.24 depending on the area (1 September to 20 December 2026), but the battery-only category was ¥2–3 nationally in October–December, below that. "Thermal's ¥3" is not a floor either.
 
 Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc.
