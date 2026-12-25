@@ -6,7 +6,7 @@ h1: Noise, Hazard and Siting Risk for Grid-Scale Battery Storage in Japan
 description: Battery storage in Japan: night-time noise, flood risk (EAL), DC-side O&M gaps, insurance and site checks before buying.
 columns: en/column-four-labels, en/column-noise, en/column-hazard-eal, en/column-om, en/column-bess-insurance, en/column-buyer-check
 published: 2026-11-22
-modified: 2026-12-20
+modified: 2026-12-26
 ---
 
 ## @tldr
@@ -49,9 +49,9 @@ Four parties are involved: the operating company (aggregator), the licensed chie
 
 Communications are the most exposed. A "comms fault" on the EMS means different instructions depending on whether the router or the fiber line went down, and if the as-built documentation was never handed over, no one can fix it at the moment of failure.
 
-A stop costs more than lost trading. By our calculation, a 2 MW plant stopped for one day loses about ¥200,000–¥550,000 of revenue at November 2026 levels. In the capacity market, maintenance filed in advance as a planned outage counts at parity, while a sudden unplanned outage counts at 5x (excluding normal nights and holidays). O&M is a design matter before COD; in practice, start assembling it roughly six months before interconnection.
+A stop costs more than lost trading. By our calculation, a 2 MW plant stopped for one day loses about ¥190,000–¥550,000 of revenue at November 2026 levels. In the capacity market, maintenance filed in advance as a planned outage counts at parity, while a sudden unplanned outage counts at 5x (excluding normal nights and holidays). O&M is a design matter before COD; in practice, start assembling it roughly six months before interconnection.
 
-Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc.
+Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc. On 26 December 2026 we corrected the revenue figures from our calculation (we stopped counting the exchange's "composite" table as a separate product, and now count it as bids submitted together). Details are in "[Where, and how much, can a 2MW battery storage plant earn?](/en/column-bess-earnings)".
 
 more: Read more → [Maintaining and replacing equipment at a battery storage plant ― when it stops, who fixes it?](/en/column-om) / [What a battery storage plant loses when it stops](/en/column-om-downtime) / [When a battery storage plant loses communications, who fixes it?](/en/column-om-network)
 
