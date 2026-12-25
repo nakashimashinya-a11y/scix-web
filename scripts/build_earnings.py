@@ -117,7 +117,7 @@ T = {
             "最初の表示は、全部の市場（一次調整力・複合商品・二次・三次調整力・卸電力市場）に出し、容量市場でも落札できた場合です。「2MW の蓄電所は、どこで、いくら稼げるか」の「全部の市場」と同じ数です。チェックを外すと、その市場に出さなかった場合の額に変わります。市場を増やすと、かえって額が減る月や管区があります（前の日までに分かる値段だけで札を決める計算のため）。",
             "一次調整力・複合商品・二次・三次調整力の分は、待機の代金です。待機を売るだけで、電気を出さなかった場合の額で、指示で電気を出し入れした分の代金は入れていません。待機中に電気を出すと、その分は少なくなります。",
             "卸電力市場で充電しながら、同じ時間に待機にも出す形（ネガポジ）を入れています。",
-            "一次調整力は、専用線が無くても出せる一次調整力のオフライン枠です。複合商品は、一次調整力・二次調整力②・三次調整力①をまとめて出す商品です。"
+            "一次調整力は、専用線が無くても出せる一次調整力のオフライン枠です。複合商品は、一次調整力・二次調整力②・三次調整力①をまとめて出す商品です。1つの値段で3つにまとめて札を出し、どれか1つで落札されれば、2MW を1回だけ数えます。札の値段は、3つの商品の前の7日の平均のうち、いちばん高い値段です。"
             "二次・三次調整力は、二次調整力②・三次調整力①・三次調整力②を、それぞれ別に出した分の合計です。どれも、アグリゲーターの簡易指令の仕組みが要ります。",
             "卸電力市場を外した時は、毎日すべての時間を需給調整市場の待機に出したとして数えています。卸電力市場だけの時は、需給調整市場に出さず、"
             "毎日1回、安い時間に充電して高い時間に放電したとして数えています（待機を売らないので、4時間ぶんを使い切ります）。",
@@ -129,6 +129,10 @@ T = {
             "2026年12月16日に、計算を直しました。それまでは、卸電力市場で電気を売り切った後の電池の残りを見ずに、待機を売れる形で数えていました。電池にいつも30分ぶんの電気を残す形に替え、2025年4月からの全部の月を数え直しました。",
             "2026年12月20日に、計算を直しました。札の値段が、その管区で落札されたいちばん高い値段を超えた時に、ほかの管区とまとめて買う範囲で買う量が足りているかを見ずに、落札されたとして数えていた所がありました。"
             "2025年4月からの全部の月を数え直しました。直近12か月（2025年12月〜2026年11月）の合計で、北海道と北陸が約1%下がり、ほかの管区はほぼ同じです。",
+            "2026年12月26日に、計算を直しました。取引所の「複合」の表は、一次調整力から三次調整力①までの落札をまとめた集計です。それまでは、これを別の商品として足し、二重に数えていました。"
+            "いまは、2MW の蓄電所が1つの値段で3つの商品にまとめて札を出し、どれか1つで落札されれば、1回だけ数えます。2025年4月からの全部の月を数え直しました。"
+            "直近12か月（2025年12月〜2026年11月）の合計は、北海道で約6%下がり、ほかの8つの管区の変わりは0.5%以内です。"
+            "北海道は、2025年6〜8月は約25〜44%上がり、2025年11月〜2026年3月は約15〜33%下がりました。ほかの管区も、月によっては最大で約9%動きました（2026年11月は、北陸が約8%上がり、東北が約5%下がりました）。",
         ],
         "src_h": "出どころ",
         "more": "どの管区でどう稼ぐか、手元にいくら残るかは、",
@@ -170,7 +174,7 @@ T = {
             "Primary Reserve, Composite product and Secondary & tertiary reserve revenue is the payment for standing by. It assumes the plant only stands by and delivers no energy; "
             "payment for energy delivered on instruction is not included. Delivering energy while standing by would reduce these amounts.",
             "We include charging in the wholesale market while standing by in the balancing market at the same time (“nega-posi”).",
-            "Primary Reserve is the offline slot of primary reserve, which needs no dedicated line. The Composite product bundles primary reserve, secondary reserve 2 and tertiary reserve 1. "
+            "Primary Reserve is the offline slot of primary reserve, which needs no dedicated line. The Composite product bundles primary reserve, secondary reserve 2 and tertiary reserve 1. We place one bid at one price for all three, and if any one of them clears, we count the 2MW once. The bid price is the highest of the three products' averages over the previous 7 days. "
             "Secondary & tertiary reserve is the total of secondary reserve 2, tertiary reserve 1 and tertiary reserve 2, each sold separately. All of them need an aggregator's simplified dispatch system.",
             "With the wholesale market unticked, every hour of every day goes to standing by in the balancing market. With only the wholesale market ticked, the battery charges once in cheap hours and discharges in dear hours each day, with no balancing market (it uses the full 4 hours, as it sells no standby).",
             "The electricity bought every day from the wholesale market to keep the battery running (0.386 kWh per kW per day, at that month's average wholesale price) "
@@ -182,6 +186,10 @@ T = {
             "We corrected the calculation on 16 December 2026. Until then, we counted standby as sold without checking how much electricity was left after the battery had sold out in the wholesale market. We changed it so that the battery always keeps 30 minutes' worth of electricity, and recounted every month from April 2025.",
             "We corrected the calculation on 20 December 2026. When a bid was above the top price cleared in its area, we had in some cases counted it as cleared without checking whether the wider range bought together with other areas was still short of its volume. "
             "We recounted every month from April 2025. Over the latest 12 months (December 2025 to November 2026), Hokkaido and Hokuriku fell by about 1% in total, and the other areas are almost unchanged.",
+            "We corrected the calculation on 26 December 2026. The exchange's table of “composite” products is a total of all awards from primary reserve to tertiary reserve 1. Until then, we added it as a separate product, which counted the same awards twice. "
+            "Now the 2MW plant places one bid at one price for three products together, and if any one of them clears, we count it once. We recounted every month from April 2025. "
+            "Over the latest 12 months (December 2025 to November 2026), the total fell by about 6% in Hokkaido and changed by no more than 0.5% in the other eight areas. "
+            "In Hokkaido, June to August 2025 rose by about 25–44% and November 2025 to March 2026 fell by about 15–33%. Other areas also moved by up to about 9% in some months (in November 2026, Hokuriku rose by about 8% and Tohoku fell by about 5%).",
         ],
         "src_h": "Sources",
         "more": "How each area earns, and what is left after charges: ",

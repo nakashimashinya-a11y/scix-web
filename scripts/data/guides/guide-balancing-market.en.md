@@ -7,7 +7,7 @@ h1_sub: Products, trading results, the price cap and saturation on one page
 description: EPRX and Japan's balancing market on one page: 5 products, area results, the ¥10 cap, the fixed-cost adder, saturation.
 columns: en/column-balancing-market, en/column-balancing-market-primary, en/column-balancing-market-future, en/column-balancing-market-penalty, en/column-eprx, en/column-area-data, en/column-day-ahead, en/column-price-cap, en/column-bidding-ceiling-market, en/column-bidding-ceiling, en/column-bidding-ceiling-law, en/column-bidding-ceiling-calc, en/column-bidding-ceiling-monitoring, en/column-balancing-saturation, en/column-balancing-saturation-volume, en/column-balancing-saturation-supply, en/column-balancing-saturation-floor, en/column-aggregator-fee, en/column-aggregators, en/column-aggregators-roster, en/column-aggregators-volume, en/column-aggregators-pricing, en/column-aggregators-switching, en/column-aggregators-overseas, en/column-aggregators-models, en/column-aggregators-contract, en/column-aggregators-self
 published: 2026-11-22
-modified: 2026-12-20
+modified: 2026-12-26
 ---
 
 ## @lead
@@ -44,7 +44,7 @@ EPRX publishes its trading results, so you can check which product was bought, i
 
 - Primary Reserve: ¥2.90 nationwide. Kyushu (¥4.43) and Hokkaido (¥4.07) were higher; Shikoku was ¥1.13.
 - The offline category (Primary Reserve without a dedicated line): ¥2.80 nationwide. Kansai (¥5.96) and Hokkaido (¥5.48) were higher; Tokyo was ¥1.19.
-- Composite products: ¥2.47 nationwide. Kyushu (¥3.57) and Tohoku (¥3.27) were higher; Shikoku was ¥0.91.
+- Composite products (the total of all awards from Primary to Tertiary 1): ¥2.47 nationwide. Kyushu (¥3.57) and Tohoku (¥3.27) were higher; Shikoku was ¥0.91.
 - Secondary Reserve 1: Kyushu's ¥6.82 was the highest across the 9 areas and 4 products.
 
 The cap for Primary Reserve and composite products is ¥10, and prices in every area were set well below it. Nationwide in November, offers were 134% of the volume to buy for Primary Reserve, 153% for composite products and 98% for the offline category.

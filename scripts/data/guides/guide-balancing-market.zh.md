@@ -7,7 +7,7 @@ h1_sub: 商品、成交结果、上限价格与饱和，一页读懂
 description: 一页读懂由EPRX（电力供需调整力交易所）运营的日本辅助服务市场：五项商品、9分区成交结果、上限10日元、另一层天花板“一定额”，以及储能是否饱和。
 columns: zh-column-balancing-market, zh-column-balancing-market-primary, zh-column-balancing-market-future, zh-column-balancing-market-penalty, zh-column-eprx, zh-column-area-data, zh-column-day-ahead, zh-column-price-cap, zh-column-bidding-ceiling-market, zh-column-bidding-ceiling, zh-column-bidding-ceiling-law, zh-column-bidding-ceiling-calc, zh-column-bidding-ceiling-monitoring, zh-column-balancing-saturation, zh-column-balancing-saturation-volume, zh-column-balancing-saturation-supply, zh-column-balancing-saturation-floor, zh-column-aggregator-fee, zh-column-aggregators, zh-column-aggregators-roster, zh-column-aggregators-volume, zh-column-aggregators-pricing, zh-column-aggregators-switching, zh-column-aggregators-overseas, zh-column-aggregators-models, zh-column-aggregators-contract, zh-column-aggregators-self
 published: 2026-11-22
-modified: 2026-12-20
+modified: 2026-12-26
 ---
 
 ## @lead
@@ -44,7 +44,7 @@ EPRX公开交易数据，可确认哪项商品、在哪一分区、以多少价�
 
 - 一次调频：全国平均2.90日元。九州4.43日元、北海道4.07日元较高，四国为1.13日元。
 - 离线类别（一次调频中不拉专线的类别）：全国2.80日元。关西5.96日元、北海道5.48日元较高，东京为1.19日元。
-- 复合商品：全国2.47日元。九州3.57日元、东北3.27日元较高，四国为0.91日元。
+- 复合商品（一次到三次①中标的汇总）：全国2.47日元。九州3.57日元、东北3.27日元较高，四国为0.91日元。
 - 二次调频①：九州的6.82日元，是9个分区、4种商品中最高的。
 
 一次调频和复合商品的上限是10日元，各分区的价格都远低于上限。11月全国的申报，一次调频为购买量的134%，复合商品为153%，离线类别为98%。
