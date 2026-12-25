@@ -4,7 +4,9 @@
     "記事や連載の本を足したら: themes のどれかの rows に1行（本編は main: true、連載の各本は of: 本編の slug）を足し、",
     "t に日英中の短い題（目次に出す題・読み手の問いの形・28字くらいまで）を書いて、python3 scripts/gen_knowledge_jsonld.py --write を回す。",
     "その言葉の頁が無い記事は、その言葉の目次に出ない（頁の有無は台本が見る）。短い題の無い言葉は頁の h1 で出し、gen_knowledge_jsonld.py が「△ 目次」で知らせる。表に無い記事も同じく知らせる（目次には出ない）。",
-    "市場リサーチの柱になった本編は、行に \"pillar\": \"research\" を付ける（行は残す）。目次には本編の1行だけを ui の pillar_b の札つきの案内として出し、連載の各本は出さず、記事の数・本編の札・新着に数えない（2026-12-20）。"
+    "市場リサーチの柱になった本編は、行に \"pillar\": \"research\" を付ける（行は残す）。目次には本編の1行だけを ui の pillar_b の札つきの案内として出し、連載の各本は出さず、記事の数・本編の札・新着に数えない（2026-12-20）。",
+    "プレスリリースの印: 行に \"kind\": \"release\" を付けた記事は、テーマの棚・棚の「◯本」・「全N記事」・新着・はじめての3本・ItemList・トップの新着に出さず、「プレスリリース」の段に出す（2026-12-26）。",
+    "宣伝の回が作る1頁の話題の記事には、必ず \"kind\": \"release\" を付ける（2026-12-24 以降の1頁の本編に kind が無いと組まずに止まる。ナレッジとして出すなら \"kind\": \"knowledge\"）。"
   ],
   "ui": {
     "ja": {
@@ -12,8 +14,15 @@
       "map_sub": "1基の蓄電所が、土地さがしから売るまでに通る順です。絵を押すと、その段の記事へ。",
       "start_h": "はじめての人は、この3本から",
       "shelf_h": "テーマごとの記事",
-      "new_h": "新着のコラム",
-      "new_sub": "新しい順に4本です。出てから{n}日のあいだは、題に「新着」が付きます。下のテーマごとの記事でも同じです。",
+      "new_h": "新着のナレッジ",
+      "tab_k": "ナレッジ",
+      "tabs_aria": "ナレッジとプレスリリース",
+      "series": "全{p}頁・図{f}枚",
+      "pages": "全{n}頁",
+      "rel_h": "プレスリリース",
+      "rel_sub": "市場の動きや、蓄電所マーケットの数字を短く伝える発表です。",
+      "rel_all": "報道資料室で全部見る",
+      "new_sub": "ナレッジを新しい順に4本。出てから{n}日のあいだは、下のテーマごとの記事でも、題に「新着」が付きます。",
       "new_b": "新着",
       "paths_h": "立場ごとの入口",
       "doors_h": "ほかの入口",
@@ -34,8 +43,15 @@
       "map_sub": "The order one plant goes through, from finding land to selling. Tap a step to jump to its articles.",
       "start_h": "New here? Start with these three",
       "shelf_h": "Articles by topic",
-      "new_h": "Latest columns",
-      "new_sub": "The four newest, latest first. Articles carry a “New” tag for {n} days after they come out, here and in the topics below.",
+      "new_h": "New in Knowledge",
+      "tab_k": "Knowledge",
+      "tabs_aria": "Knowledge and press releases",
+      "series": "{p} pages, {f} figures",
+      "pages": "{n} pages",
+      "rel_h": "Press releases",
+      "rel_sub": "Short announcements on market moves and figures from Chikudensho Market.",
+      "rel_all": "See all in the Newsroom",
+      "new_sub": "The four newest knowledge articles. Each carries a “New” tag for {n} days after it comes out, here and in the topics below.",
       "new_b": "New",
       "paths_h": "Where to start, by role",
       "doors_h": "Other ways in",
@@ -56,8 +72,14 @@
       "map_sub": "一座储能电站从找土地到出售所经过的顺序。点击图中的阶段，即跳到该阶段的文章。",
       "start_h": "第一次来，先读这3篇",
       "shelf_h": "按主题分类的文章",
-      "new_h": "最新专栏",
-      "new_sub": "按时间排列的最新4篇。发布后{n}天内，标题会带有「新」字标签，下面各主题的文章也一样。",
+      "new_h": "最新洞见",
+      "tab_k": "洞见",
+      "tabs_aria": "洞见与新闻稿",
+      "series": "共{p}页・{f}张图",
+      "pages": "共{n}页",
+      "rel_h": "新闻稿",
+      "rel_sub": "简短介绍市场动向的发布。",
+      "new_sub": "按时间排列的最新4篇洞见。发布后{n}天内，标题会带有「新」字标签，下面各主题的文章也一样。",
       "new_b": "新",
       "paths_h": "按立场的入口",
       "doors_h": "其他入口",
@@ -894,6 +916,7 @@
         {
           "slug": "fit-solar-buyer",
           "main": true,
+          "kind": "release",
           "num": "59",
           "t": {
             "ja": "太陽光のFITが終わる会社が、蓄電所を買う時",
@@ -1542,6 +1565,7 @@
         {
           "slug": "price-by-area",
           "main": true,
+          "kind": "release",
           "num": "60",
           "t": {
             "ja": "電気の値段は、地域でどれだけ違うか",
@@ -1826,9 +1850,9 @@
           "main": true,
           "num": "54",
           "t": {
-            "ja": "値段は、何で決まるか",
-            "en": "What sets the prices",
-            "zh": "价格由什么决定"
+            "ja": "需給調整市場の値段は、何で決まるか",
+            "en": "What sets balancing market prices",
+            "zh": "辅助服务市场的价格由什么决定"
           }
         },
         {

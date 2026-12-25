@@ -6,7 +6,7 @@
     python3 scripts/selftest_reading_guides.py --strict   # 書いてある頁が古いのも NG（頁を作り直した後・PR の前）
 
 見る事:
-  1. データの形（書いてよい鍵だけ＝説明の文を足す置き場が無い）・日本語のコラム全部がどれかの頁に並んでいる
+  1. データの形（書いてよい鍵だけ＝説明の文を足す置き場が無い）・日本語のコラム全部（プレスリリースの記事を除く）がどれかの頁に並んでいる
   2. 頁に出るコラムの題・紹介文・日付が、そのコラムの頁の字と一字ずつ同じ（言い換え・切り詰めが無い）
   3. 画面の字のうち、コラムから引いた字を除いた残りが、データの字（問い・見出し）と生成器の枠の字だけ
   4. 構造化データ（CollectionPage・BreadcrumbList・ItemList）の数と順・canonical・hreflang の対
@@ -76,7 +76,7 @@ def main() -> int:
 
     # 1. データの形と、全コラム
     ok(not errs, f"決まりの指摘が無い: {errs[:3]}")
-    all_cols = {f[:-5] for f in os.listdir(ROOT) if re.match(r"^column-[a-z0-9-]+\.html$", f)}
+    all_cols = rg.guide_columns()   # プレスリリースの記事（目次の表の "kind": "release"）は並べない
     placed = set()
     for i in infos:
         if i["lang"] == "ja":
@@ -133,7 +133,7 @@ def main() -> int:
         url = rg.BASE + i["path"]
         cp, bc, il = lds
         ok(cp["url"] == url and cp["mainEntity"]["@id"] == il["@id"] and cp["breadcrumb"]["@id"] == bc["@id"], f"{rel}: CollectionPage の結び")
-        ok(cp["datePublished"] == data["published"] and cp["dateModified"] == data["modified"] and cp["dateModified"] >= cp["datePublished"], f"{rel}: 頁の日付")
+        ok(cp["datePublished"] == data["published"] and cp["dateModified"] == (next(g for g in data["guides"] if g["slug"] == i["slug"]).get("modified") or data["modified"]) and cp["dateModified"] >= cp["datePublished"], f"{rel}: 頁の日付")
         ok(il["numberOfItems"] == i["n"] == len(il["itemListElement"]), f"{rel}: ItemList の数")
         ok([x["position"] for x in il["itemListElement"]] == list(range(1, i["n"] + 1)), f"{rel}: ItemList の順")
         ok([x["url"] for x in il["itemListElement"]] == [rg.BASE + rg.col_path(col, lang) for col in i["items"]], f"{rel}: ItemList の住所が画面の並びと同じ")

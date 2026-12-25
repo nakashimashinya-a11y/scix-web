@@ -158,6 +158,17 @@ def page_title(path: str) -> str:
     return SUFFIX_RX.sub("", html.unescape(m.group(1)).strip()) if m else ""
 
 
+def release_columns() -> set:
+    """目次の表（scripts/data/knowledge_toc.json）で "kind": "release" の記事（プレスリリース。読む順の案内には並べない）。"""
+    tb = json.load(open(os.path.join(ROOT, "scripts", "data", "knowledge_toc.json"), encoding="utf-8"))
+    return {"column-" + r["slug"] for th in tb["themes"] for r in th["rows"] if r.get("kind") == "release"}
+
+
+def guide_columns() -> set:
+    """読む順の案内に並べる日本語のコラム全部（プレスリリースの記事を除く）。"""
+    return {f[:-5] for f in os.listdir(ROOT) if re.match(r"^column-[a-z0-9-]+\.html$", f)} - release_columns()
+
+
 # ---------------- データ ----------------
 def load() -> dict:
     return json.load(open(DATA, encoding="utf-8"))
@@ -333,7 +344,7 @@ def render(g: dict, lang: str, data: dict, projects: list) -> tuple[str, list, d
         "name": title, "description": desc, "inLanguage": c["in_lang"],
         "isPartOf": {"@type": "WebSite", "@id": SITE_ID, "url": BASE + "/", "name": "ScienceX"},
         "author": org, "publisher": {"@id": ORG_ID},
-        "datePublished": data["published"], "dateModified": data["modified"],
+        "datePublished": data["published"], "dateModified": g.get("modified") or data["modified"],
         "image": {"@type": "ImageObject", "url": BASE + c["og_img"], "width": 1200, "height": 630},
         "breadcrumb": {"@id": url + "#breadcrumb"}, "mainEntity": {"@id": url + "#itemlist"},
     }
@@ -494,7 +505,7 @@ def sitemap_text(data: dict) -> str:
             ls = langs_of(g)
             alt = "".join(f'<xhtml:link rel="alternate" hreflang="{F[x]["hreflang"]}" href="{BASE + me_path(g["slug"], x)}"/>' for x in ls)
             alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE + me_path(g["slug"], "en" if "en" in ls else "ja")}"/>'
-            rows.append(f"  <url><loc>{BASE + me_path(g['slug'], lang)}</loc>{alt}<priority>0.8</priority><lastmod>{data['modified']}</lastmod></url>")
+            rows.append(f"  <url><loc>{BASE + me_path(g['slug'], lang)}</loc>{alt}<priority>0.8</priority><lastmod>{g.get('modified') or data['modified']}</lastmod></url>")
     block = SM_BEGIN + "\n" + "\n".join(rows) + "\n" + SM_END
     sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     if SM_BEGIN in sm:
@@ -513,7 +524,7 @@ def check_data(data: dict) -> list:
         if not SLUG_RX.match(slug) or slug in seen_slugs:
             errs.append(f"頁の名前の形が違うか、重なっている: {slug!r}")
         seen_slugs.add(slug)
-        extra = set(g) - {"slug", "market", "sell_form", "pillar", "ja", "en", "sections"}
+        extra = set(g) - {"slug", "modified", "market", "sell_form", "pillar", "ja", "en", "sections"}
         if extra:
             errs.append(f"{slug}: 決まっていない鍵 {sorted(extra)}")
         if "ja" not in g:
@@ -541,7 +552,10 @@ def check_data(data: dict) -> list:
         if dup:
             errs.append(f"{slug}: 同じ頁に同じコラムが2度 {dup}")
         placed |= set(here)
-    all_cols = {f[:-5] for f in os.listdir(ROOT) if re.match(r"^column-[a-z0-9-]+\.html$", f)}
+    all_cols = guide_columns()
+    releases = release_columns()
+    if placed & releases:
+        errs.append(f"プレスリリースの記事は読む順に並べない: {sorted(placed & releases)}")
     if all_cols - placed:
         errs.append(f"どの頁にも並べていないコラム: {sorted(all_cols - placed)}")
     return errs

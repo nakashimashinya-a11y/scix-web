@@ -10,6 +10,7 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-26 | /knowledge・/en/knowledge・/zh-knowledge（生成器 scripts/build_knowledge_toc.py）・トップ / の新着・/column-fit-solar-buyer・/column-price-by-area（どちらも /en/・/zh- も）・/guide-reading-buyers・/guide-reading-balancing（/en/ も） | ナレッジとプレスリリースを分けた（class: structure。2本の記事の本文・図・住所・title は変えていない）: 目次のいちばん上に2つの切り替え、「新着のナレッジ」4本（連載は全N頁・図の数）、棚の後ろに「プレスリリース」の段（新しい順の8行）。話題に合わせた1頁の記事2本は棚・件数・新着・ItemList から外してプレスリリースの段へ移し、題の上の字とパンくずを「プレスリリース」にした。読む順の案内からも2本を外した | 中島さんの指示 | 基準値なし | 2027-01-09 | |
 | 2026-12-25 | /research/flash・/en/research/flash と、貼る図の頁 /embed/flash/（生成器 scripts/build_flash.py・scripts/flash_mid.py） | 取引所の速報値が種類ごとに違う日に届いた日の出し方（class: other。題・説明・h1・住所は変えていない）: 1種類の遅れで全部の種類が前の日で止まっていた。届いた種類は翌日の分まで出し、遅れた種類は、その種類を選んだ時だけ「まだ取引所から届いていません」の1行を出す。頭の札に、どの種類がどの日までかを書く。全部そろった日の頁は1字も変わらない |
 | 2026-12-25 | 中国語の全頁の共通の部品（theme.css・header.js・earn-road.js）と、/zh-qa・/zh-glossary・/zh-faq・/zh-nakashima・/zh-knowledge ほか中国語の頁の直書きの所（生成器 scripts/build_person.py・scripts/build_knowledge_toc.py も） | 中国語の字の書体の順を直した（class: other。題・説明・見出し・本文は変えていない）: 日本語の書体が先だったので、日本語に無い簡体字だけ細い別の書体に落ち、1つの語の中で太さがまだらだった。書体は theme.css の --m-cjk の1か所で決める |
 | 2026-12-25 | /knowledge・/nakashima・/en/nakashima・/zh-nakashima（生成器 scripts/build_person.py）と、トップの日英中の代表の写真（theme.css の .hello-me） | 代表の写真の丸抜きを上そろえにした（class: other。題・説明・見出し・本文は変えていない）: 縦長の写真を真ん中や少し下で切っていて、頭が枠の外に出ていた |

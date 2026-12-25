@@ -25,6 +25,13 @@
   「2MW の蓄電所は、どこで、いくら稼げるか」（8頁・住所は /column-bess-earnings… のまま）は市場リサーチの柱になった。表の8行は残し（コラムの台本の
   ktoc_rows.ensure が行を探す）、目次には本編の1行だけを「市場リサーチ」の札つきの案内として出す。連載の各本は出さない。記事の数・本編の札（構造化データの
   ItemList・トップの新着・絵・メルマガの下書き）・新着には数えない。はじめての3本の札は、案内の札（「市場リサーチ」の印）にする。
+2026-12-26 ナレッジとプレスリリースを分けた（中島「内容の濃い本当のナレッジとリリース用を分けて見せたい」）。
+  表の行の "kind": "release"＝話題に合わせて1頁で出した発表の記事。分ける線は字数でも頁数でもない。
+  宣伝の回が作る1頁の話題の記事には、必ず "kind": "release" を付ける。
+  印の付いた記事はテーマの棚・棚の「◯本」・「全N記事」・新着・はじめての3本・ItemList・トップの新着に出さず、「プレスリリース」の段
+  （報道資料室の配信済みの本 scripts/data/newsroom/releases.json と合わせて新しい順に RELEASE_N 行）に出す。
+  住所・sitemap・feed・llms.txt は変えない。公開日が KIND_SINCE 以降の1頁の本編に kind が無ければ組まずに止める（ナレッジとして出すなら "knowledge"）。
+  段と札の数は <!--S:krel-->・<!--S:kreln-->・<!--S:ktab--> の中に置く（報道資料室に本が増えるだけの日は、焼き直しの差分として扱える）。
 """
 import datetime
 import hashlib
@@ -34,15 +41,23 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "scripts/data/knowledge_toc.json"
 ART = ROOT / "scripts/data/knowledge_toc_art.svg"
 
 HUBS = {"ja": "knowledge.html", "en": "en/knowledge.html", "zh": "zh-knowledge.html"}
 LANG_OF = {v: k for k, v in HUBS.items()}
+HUB_HREF = {"ja": "/knowledge", "en": "/en/knowledge", "zh": "/zh-knowledge"}
+RELEASE_WORD = {"ja": "プレスリリース", "en": "Press release", "zh": "新闻稿"}   # 題の上の小さな字
 FOLD = 6            # テーマの棚で先に見せる行の数（残りは畳む）
 NEW_N = 4           # 新着の本数
 NEW_DAYS = 14       # 「新着」の札を付ける日数（いちばん新しい記事の日から数えて組み、開いた日に過ぎていれば頁の中の JS が外す）
+RELEASE_N = 8       # プレスリリースの段の行数（kind: release の記事は、入り切らなくても落とさない）
+KINDS = ("release", "knowledge")
+KIND_SINCE = "2026-12-24"   # この日以降に公開した1頁だけの本編は、kind を書かないと組まない
+NEWSROOM = {"ja": "/newsroom", "en": "/en/newsroom"}   # 中国語の報道資料室は無い
 BEGIN, END = "<!-- scix-ktoc:begin -->", "<!-- scix-ktoc:end -->"
 CSS_BEGIN, CSS_END = "<!-- scix-ktoc-css:begin -->", "<!-- scix-ktoc-css:end -->"
 
@@ -104,10 +119,20 @@ def pillar_slugs(th):
     return {r["slug"] for r in th["rows"] if r.get("pillar")}
 
 
+def is_release(r):
+    """プレスリリースの印の付いた行（ナレッジの棚・件数・新着に出さない）。"""
+    return r.get("kind") == "release"
+
+
+def release_slugs(tb=None):
+    return {r["slug"] for th in (tb or table())["themes"] for r in th["rows"] if is_release(r)}
+
+
 def rows_of(lang, th):
-    """そのテーマの、その言葉に頁のある行（表の順）。柱の本編は案内の1行として残し、その連載の各本は出さない。"""
+    """そのテーマの、その言葉に頁のある行（表の順）。柱の本編は案内の1行として残し、その連載の各本は出さない。
+    プレスリリースの印の行は、棚に出さない（プレスリリースの段が出す）。"""
     pil = pillar_slugs(th)
-    return [r for r in th["rows"] if has(lang, r["slug"]) and r.get("of") not in pil]
+    return [r for r in th["rows"] if has(lang, r["slug"]) and r.get("of") not in pil and not is_release(r)]
 
 
 def article_rows(lang, th):
@@ -118,6 +143,11 @@ def article_rows(lang, th):
 def article_count(lang, tb=None):
     """目次の棚にある記事の数（棚の「◯本」の合計）。頁の頭の「全N記事」もこの数。柱の案内の行は数えない。"""
     return sum(len(article_rows(lang, th)) for th in (tb or table())["themes"])
+
+
+def latest_date(lang, tb=None):
+    """棚の記事（連載の各本も）の、いちばん新しい公開日。頁の頭の「最終更新」。"""
+    return max([first_date(lang, r["slug"]) for th in (tb or table())["themes"] for r in article_rows(lang, th)] or [""])
 
 
 def problems(tb=None):
@@ -135,9 +165,32 @@ def problems(tb=None):
         for r in th["rows"]:
             if r.get("of") and r["of"] not in mains:
                 out.append("%s の本編 %s が表に無い" % (r["slug"], r["of"]))
+    rel = release_slugs(tb)
     for st in tb["start"]:
         if st["slug"] not in seen:
             out.append("はじめての3本の記事が表に無い: %s" % st["slug"])
+        if st["slug"] in rel:
+            out.append("はじめての3本にプレスリリースの記事は置けない: %s" % st["slug"])
+    kids = {r["of"] for th in tb["themes"] for r in th["rows"] if r.get("of")}
+    for th in tb["themes"]:
+        for r in th["rows"]:
+            kind, slug = r.get("kind"), r["slug"]
+            if "kind" in r and kind not in KINDS:
+                out.append('%s の kind が違う: %r（"release" か "knowledge"）' % (slug, kind))
+            if kind == "release" and (r.get("of") or slug in kids or r.get("pillar") or not r.get("main")):
+                out.append('%s: "kind": "release" を付けられるのは、1頁だけの本編の行' % slug)
+            if kind == "release":
+                for lg in HUBS:
+                    if has(lg, slug):
+                        src = col_file(lg, slug).read_text(encoding="utf-8")
+                        if '<span class="header-num">%s</span>' % RELEASE_WORD[lg] not in src or 'href="%s#releases"' % HUB_HREF[lg] not in src:
+                            out.append('%s（%s）: プレスリリースの記事の頁なのに、題の上の「%s」か、パンくずの %s#releases が無い（「COLUMN N」やテーマの段のままにしない・手本は column-price-by-area）'
+                                       % (slug, lg, RELEASE_WORD[lg], HUB_HREF[lg]))
+            if r.get("main") and not r.get("pillar") and slug not in kids and "kind" not in r:
+                day = min([d for d in (date_published(lg, slug) for lg in HUBS) if d] or [""])
+                if day >= KIND_SINCE:
+                    out.append('%s（公開 %s）: 1頁の新しい記事に kind が無い。話題に合わせた発表の記事なら "kind": "release"、'
+                               'ナレッジとして出すなら "kind": "knowledge" を書く' % (slug, day))
     keys = {th["key"] for th in tb["themes"]}
     for sg in tb["stages"]:
         for k in sg["themes"]:
@@ -194,6 +247,13 @@ def new_slugs(lang, tb=None):
 def new_badge(lang, day, tb):
     """「新着」の札（day が無ければ空）。data-d から NEW_DAYS 日を過ぎたら、頁の中の JS が外す。"""
     return '<span class="kt-nb" data-d="%s">%s</span>' % (day, esc(tb["ui"][lang]["new_b"])) if day else ""
+
+
+def series_size(lang, slug, tb=None):
+    """その本編の連載の (頁数, 図の数)。その言葉の頁がある本だけ数える。図は本文の <figure の数。"""
+    tb = tb or table()
+    pages = [s for s in [slug] + [r["slug"] for th in tb["themes"] for r in th["rows"] if r.get("of") == slug] if has(lang, s)]
+    return len(pages), sum(len(re.findall(r"<figure\b", col_file(lang, s).read_text(encoding="utf-8"))) for s in pages)
 
 
 def hub_cards(lang, tb=None):
@@ -442,7 +502,7 @@ def pillar_badge(lang, tb):
     return '<span class="kt-xb">%s</span>' % esc(tb["ui"][lang].get("pillar_b") or "")
 
 
-def row_html(lang, r, nb="", tb=None):
+def row_html(lang, r, nb="", tb=None, pages=1):
     short = short_title(lang, r)
     t = esc(short)
     href = col_href(lang, r["slug"])
@@ -452,7 +512,8 @@ def row_html(lang, r, nb="", tb=None):
         return '<li class="kt-r kt-x"%s><a class="kt-m kt-xa" href="%s">%s%s</a></li>' % (k, href, pillar_badge(lang, tb or table()), t)
     if r.get("main"):
         num = ' data-num="%s"' % attr(r["num"]) if r.get("num") else ""
-        return '<li class="kt-r"%s><a class="kt-m" href="%s"%s>%s%s</a></li>' % (k, href, num, nb, t)
+        size = ('<span class="kt-pp">%s</span>' % esc((tb or table())["ui"][lang]["pages"].format(n=pages))) if pages > 1 else ""
+        return '<li class="kt-r"%s><a class="kt-m" href="%s"%s>%s%s%s</a></li>' % (k, href, num, nb, t, size)
     return '<li class="kt-r kt-c"%s><a class="kt-s" href="%s">%s%s</a></li>' % (k, href, nb, t)
 
 
@@ -467,7 +528,8 @@ def sec_shelves(lang, tb):
             continue
         tid = theme_id(lang, th)
         bar.append('<a href="#%s">%s</a>' % (tid, esc(text_of(th["tag"], lang))))
-        lines = [row_html(lang, r, new_badge(lang, fresh.get(r["slug"]), tb), tb) for r in rows]
+        lines = [row_html(lang, r, new_badge(lang, fresh.get(r["slug"]), tb), tb, series_size(lang, r["slug"], tb)[0] if r.get("main") else 1)
+                 for r in rows]
         head, rest = lines[:FOLD], lines[FOLD:]
         # 畳む所で連載が切れても、連載の残りは畳んだ中に続ける（行の字は全部 HTML に在る）
         b = ['<div class="cat-block kt-th" id="%s" data-key="%s">' % (tid, th["key"])]
@@ -503,8 +565,10 @@ def latest_html(lang, tb=None):
     for c in cards[:NEW_N]:
         key = re.sub(r"^(kn-)?cat-", "", c["cat"])
         pic = kpic(lang, c["slug"], key)
-        out.append('<a class="kt-nw" href="%s">%s<span class="kt-nd">%s<time datetime="%s">%s</time></span><span class="kt-nt">%s</span></a>'
-                   % (c["href"], pic, new_badge(lang, fresh.get(c["slug"]), tb), c["date"], esc(fmt_date(lang, c["date"])), esc(c["short"])))
+        pages, figs = series_size(lang, c["slug"], tb)
+        size = ('<span class="kt-ns">%s</span>' % esc(tb["ui"][lang]["series"].format(p=pages, f=figs))) if pages > 1 else ""
+        out.append('<a class="kt-nw" href="%s">%s<span class="kt-nd">%s<time datetime="%s">%s</time></span><span class="kt-nt">%s</span>%s</a>'
+                   % (c["href"], pic, new_badge(lang, fresh.get(c["slug"]), tb), c["date"], esc(fmt_date(lang, c["date"])), esc(c["short"]), size))
     return "\n" + "\n".join(out) + "\n"
 
 
@@ -512,6 +576,74 @@ def sec_new(lang, tb):
     ui = tb["ui"][lang]
     return ('<section class="kt-sec kt-new" id="latest" aria-labelledby="kl-h">\n<h2 class="kt-h2" id="kl-h">%s</h2>\n<p class="kt-sub">%s</p>\n'
             '<div class="kt-newg"><!--S:knew-->%s<!--/S:knew--></div>\n</section>\n' % (esc(ui["new_h"]), esc(ui["new_sub"].format(n=NEW_DAYS)), latest_html(lang, tb)))
+
+
+def en_title(t):
+    """英語で配信した本の題は「日本語の題｜英語の題」の形なので、英語の頁では英語の側だけを出す。"""
+    tail = t.rsplit("｜", 1)[-1].strip()
+    return tail if tail.isascii() and " " in tail else t
+
+
+def release_items(lang, tb=None):
+    """プレスリリースの全部 [{date, title, href, ext, article}]（新しい順）。
+    報道資料室の配信済みの本（その言葉で配信した物・同じ題は1本）と、kind: release の記事（その言葉の頁がある物）。
+    中国語は報道資料室が無いので記事だけ。本のリンクは報道資料室の一覧と同じ（当社の頁があればそこ・無ければ配信先）。"""
+    tb = tb or table()
+    arts = [{"date": first_date(lang, r["slug"]), "title": page_h1(lang, r["slug"]), "href": col_href(lang, r["slug"]), "ext": False, "article": True}
+            for th in tb["themes"] for r in th["rows"] if is_release(r) and has(lang, r["slug"])]
+    books = []
+    if lang in NEWSROOM:
+        import build_newsroom as nr   # 報道資料室の並びとリンクの決め方をそのまま使う
+        seen = {}
+        for r in nr.entries(nr.load()):
+            if nr.lang_of(r) != lang:
+                continue
+            own = nr.NP.page_path(r) if nr.has_page(r) else ""
+            key = nr.squash(r["title"])
+            if key in seen:           # 同じ発表を2つの配信先で出した本: 当社の頁がある方の1本
+                if own and seen[key]["ext"]:
+                    seen[key].update(href=own, ext=False)
+                continue
+            seen[key] = {"date": r["date"], "title": en_title(r["title"]) if lang == "en" else r["title"], "href": own or r["url"], "ext": not own, "article": False}
+        books = list(seen.values())
+    return sorted(arts + books, key=lambda x: x["date"], reverse=True)
+
+
+def release_rows(lang, tb=None):
+    """段に出す行: 記事は全部、残りを報道資料室の新しい本で RELEASE_N 行まで。新しい順。"""
+    items = release_items(lang, tb)
+    room = max(0, RELEASE_N - sum(1 for x in items if x["article"]))
+    out = []
+    for x in items:
+        if x["article"]:
+            out.append(x)
+        elif room:
+            out.append(x)
+            room -= 1
+    return out
+
+
+def sec_releases(lang, tb):
+    ui = tb["ui"][lang]
+    rows = release_rows(lang, tb)
+    if not rows:
+        return ""
+    lis = "\n".join('<li class="kt-r kt-pr"><a class="kt-pa" href="%s"%s><time datetime="%s">%s</time><span>%s</span></a></li>'
+                    % (attr(x["href"]), ' rel="noopener"' if x["ext"] else "", x["date"], esc(fmt_date(lang, x["date"])), esc(x["title"])) for x in rows)
+    more = ('<p class="kt-prm"><a href="%s">%s →</a></p>' % (NEWSROOM[lang], esc(ui["rel_all"]))) if lang in NEWSROOM else ""
+    return ('<section class="kt-sec kt-rel" id="releases" aria-labelledby="kt-rel-h">\n<h2 class="kt-h2" id="kt-rel-h">%s</h2>\n<p class="kt-sub">%s</p>\n'
+            '<div class="kt-prbox"><!--S:krel-->\n<ul class="kt-prl">\n%s\n</ul>\n<!--/S:krel-->%s</div>\n</section>\n'
+            % (esc(ui["rel_h"]), esc(ui["rel_sub"]), lis, more))
+
+
+def sec_tabs(lang, tb):
+    """目次のいちばん上の、ナレッジとプレスリリースの切り替え（それぞれの段へ飛ぶだけのリンク）。"""
+    ui = tb["ui"][lang]
+    n = len(release_items(lang, tb))
+    pr = ('<a href="#releases">%s <b><!--S:kreln-->%s<!--/S:kreln--></b></a>' % (esc(ui["rel_h"]), esc(ui["count"].format(n=n)))) if n else ""
+    k = ui["count"].format(n="<!--S:ktab-->%d<!--/S:ktab-->" % article_count(lang, tb))
+    return ('<nav class="kt-tabs" aria-label="%s"><a href="#latest">%s <b>%s</b></a>%s</nav>\n'
+            % (attr(ui["tabs_aria"]), esc(ui["tab_k"]), k, pr))
 
 
 def sec_paths(lang, tb):
@@ -547,6 +679,7 @@ SCRIPT = r"""<script>
     var v=norm(q.value), shown=0;
     rows.forEach(function(r,i){var hit=!v||keys[i].indexOf(v)!==-1;r.classList.toggle('is-hidden',!hit);if(hit&&v)shown++;});
     blocks.forEach(function(b){b.classList.toggle('is-empty',!!v&&!b.querySelector('.kt-r:not(.is-hidden)'));});
+    var rel=document.getElementById('releases'); if(rel) rel.classList.toggle('is-empty',!!v&&!rel.querySelector('.kt-r:not(.is-hidden)'));
     folds.forEach(function(f,i){ if(v){ if(!(i in was)) was[i]=f.open; f.open=true; } else if(i in was){ f.open=was[i]; delete was[i]; } });
     document.documentElement.classList.toggle('kh-q',!!v);
     if(cnt) cnt.textContent=v?(shown+(document.documentElement.lang==='en'?'':(document.documentElement.lang.indexOf('zh')===0?'篇':'件'))):'';
@@ -570,7 +703,8 @@ def region(lang, tb=None):
     tb = tb or table()
     art = ART.read_text(encoding="utf-8").strip()
     parts = [BEGIN, "<!-- この区画は scripts/build_knowledge_toc.py が表 scripts/data/knowledge_toc.json から組む。手で直さない。 -->",
-             art, '<div class="kt">', sec_new(lang, tb), sec_map(lang, tb), sec_start(lang, tb), sec_shelves(lang, tb), sec_paths(lang, tb),
+             art, '<div class="kt">', sec_tabs(lang, tb), sec_new(lang, tb), sec_map(lang, tb), sec_start(lang, tb), sec_shelves(lang, tb),
+             sec_releases(lang, tb) + sec_paths(lang, tb),
              "</div>", SCRIPT, END]
     return "\n".join(parts)
 
@@ -579,6 +713,13 @@ CSS = r"""<style>
 /* ナレッジの目次（scripts/build_knowledge_toc.py が書く） */
 .kt{--kt-ink:#0B1530;--kt-body:#24304A;--kt-mut:#4A5568;--kt-line:#E3E8F2;--kt-navy:#1F2A48;--kt-acc:#5B32B5;font-family:var(--m-cjk,'Noto Sans JP','Noto Sans SC',sans-serif);color:var(--kt-body);padding-top:30px}
 .kt-sec{margin:0 0 44px}
+.kt-tabs{display:flex;gap:8px;margin:-12px 0 26px}
+.kt .kt-tabs a{font-size:15px;font-weight:800;line-height:1.5;color:var(--kt-navy);background:#fff;border:1px solid #C9D0DC;border-radius:999px;padding:6px 18px;white-space:nowrap}
+.kt .kt-tabs a:first-child{color:#fff;background:var(--kt-navy);border-color:var(--kt-navy)}
+.kt-tabs b{font-size:13px;font-weight:700;opacity:.8;margin-left:4px}
+.kt .kt-tabs a:hover{border-color:var(--kt-acc);color:var(--kt-acc)}
+.kt .kt-tabs a:first-child:hover{color:#fff;background:var(--kt-acc)}
+#latest,#releases{scroll-margin-top:110px}
 .kt .kt-h2{font-size:22px!important;line-height:1.4;font-weight:800;color:var(--kt-ink);margin:0 0 6px;letter-spacing:.01em}
 .kt .kt-h2.kt-h2s{font-size:17px!important;margin-top:22px!important}
 .kt-sub{font-size:14px;color:var(--kt-mut);margin:0 0 14px;line-height:1.6}
@@ -642,6 +783,17 @@ CSS = r"""<style>
 .kt-nd{display:flex;align-items:center;gap:8px;margin:0 0 5px}
 .kt-nw time{font-size:13px;font-weight:700;color:var(--kt-mut)}
 .kt-nt{font-size:14.5px;font-weight:800;line-height:1.5;color:var(--kt-ink);flex:1}
+.kt-ns{display:block;font-size:12.5px;font-weight:700;color:var(--kt-mut);margin-top:8px}
+.kt-pp{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;color:var(--kt-mut);background:#F4F7FD;border-radius:999px;padding:0 8px;margin-left:7px;vertical-align:1px;white-space:nowrap}
+.kt-prbox{background:#fff;border:1px solid var(--kt-line);border-radius:14px;padding:4px 18px}
+.kt-prl{list-style:none;margin:0;padding:0}
+.kt-r.kt-pr:first-child{border-top:0}
+.kt-r.kt-pr a{display:flex;gap:16px;align-items:baseline;font-size:14px}
+.kt-r.kt-pr a:hover{color:var(--kt-acc)}
+.kt-pr time{flex:0 0 6.6em;font-size:13px;font-weight:700;color:var(--kt-mut);font-variant-numeric:tabular-nums}
+.kt-pr span{min-width:0;overflow-wrap:anywhere}
+.kt-prm{border-top:1px solid #EEF1F6;margin:0;padding:10px 0 8px;font-size:14px;font-weight:700}
+.kt .kt-prm a{color:var(--kt-acc)}
 .kt-nb{display:inline-block;font-size:12px;font-weight:800;line-height:1.5;color:#fff;background:#C2410C;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px;white-space:nowrap}
 .kt-nd .kt-nb{margin-right:0}
 .kt-xb{display:inline-block;font-size:12px;font-weight:800;line-height:1.5;color:#0F7A52;background:#E6F4EE;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px;white-space:nowrap}
@@ -660,7 +812,7 @@ CSS = r"""<style>
 .kt-doors a:hover{border-color:var(--kt-acc);color:var(--kt-acc)}
 .kt a{text-decoration:none!important}
 .kt .is-hidden,.kt .is-empty{display:none!important}
-.kh-q .kt-mapsec,.kh-q .kt-start,.kh-q .kt-new,.kh-q .kt-paths,.kh-q .kt-fold summary{display:none}
+.kh-q .kt-mapsec,.kh-q .kt-start,.kh-q .kt-new,.kh-q .kt-paths,.kh-q .kt-tabs,.kh-q .kt-prm,.kh-q .kt-fold summary{display:none}
 .kh-q .kt-grid{grid-template-columns:1fr}
 .kh-none{display:none;padding:22px;border:1px dashed var(--kt-line,#E3E8F2);border-radius:12px;color:#5B667A;font-size:14px;text-align:center;margin:0 0 16px}
 .kh-none.show{display:block}
@@ -690,6 +842,11 @@ CSS = r"""<style>
   .kt-r a{padding-top:6px;padding-bottom:6px;font-size:14.5px}
   .kt-r.kt-c a{font-size:13.5px}
   .kt-sec{margin-bottom:36px}
+  .kt-tabs{margin:-14px 0 22px}
+  .kt .kt-tabs a{font-size:14px;padding:6px 14px}
+  .kt-prbox{padding:4px 12px}
+  .kt-r.kt-pr a{flex-direction:column;gap:1px}
+  .kt-pr time{flex:none}
   .kt-path{padding:10px 12px}
   .kt .kt-path h3{margin-bottom:6px}
   .kt .kt-h2{font-size:20px!important}
@@ -733,6 +890,7 @@ def main():
         src = p.read_text(encoding="utf-8")
         new = apply(lang, src, tb)
         n = sum(len(rows_of(lang, th)) for th in tb["themes"])
+        print("%s: ナレッジ %d本・プレスリリース %d本（段に %d行）" % (name, article_count(lang, tb), len(release_items(lang, tb)), len(release_rows(lang, tb))))
         print("%s: テーマ %d・行 %d・本編 %d%s" % (name, len([t for t in tb["themes"] if rows_of(lang, t)]), n, len(hub_cards(lang, tb)),
                                           "" if new == src else "（変わる）"))
         if write and new != src:

@@ -1097,7 +1097,7 @@ def main() -> int:
         def add_toc_row(s):   # 2026-12-19 から、コラムを足す人は目次の表に 1 行足して gen_knowledge_jsonld.py --write を回す
             tb = json.loads(s)
             th = next(t for t in tb["themes"] if t["id"] == "cat-market")
-            th["rows"].insert(0, {"slug": "selftest", "main": True, "num": "99", "t": {"ja": "selftest のコラム"}})
+            th["rows"].insert(0, {"slug": "selftest", "main": True, "num": "99", "kind": "knowledge", "t": {"ja": "selftest のコラム"}})
             return json.dumps(tb, ensure_ascii=False, indent=1) + "\n"
         ledger3 = tmp / "ledger3"; (ledger3 / "ledger").mkdir(parents=True)
         def cooldown(structure, expr="sorted(b.cooldown_pages(structure=%s))"):
