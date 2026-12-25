@@ -668,6 +668,22 @@ def linkify(escaped, lang="ja"):
     return URL_IN_TEXT.sub(one, escaped)
 
 
+# 月号の売上の地図の節（1月号から）: 売上の頁の住所を文字のまま出さず、中身が分かる押せる札4つにする（2026-12-25 中島「目立たなくておせない…もっとみせて」）。前に出した号の頁は変えない。
+EARN_GO_FROM = "2027-01"
+EARN_URL_RE = re.compile(r"\s*[:：]?\s*https://www\.scix\.co\.jp/(?:en/)?column-bess-earnings(?![\w-])")
+EARN_GO = {"ja": ("全部、無料・登録なしで見られます", "", [("-day", "30分ごとの動きと稼ぎ（毎日）"), ("", "月ごとの売上と、手元に残る額"), ("-skill", "売上を出した計算の式"), ("-markets", "蓄電池が稼ぐ仕組み")]),
+           "en": ("All of it is free to view, with no sign-up", "/en", [("-day", "Every 30 minutes, day by day"), ("", "Monthly revenue, and what is left in hand"), ("-skill", "The formulas behind the revenue"), ("-markets", "How a battery earns money")])}
+EARN_GO_CSS = ("<style>.rp-earn{margin:14px 0 6px}.rp-earn p{font-weight:800;margin:0 0 8px}.rp-earn div{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}"
+               ".rp-body .rp-earn a{display:block;padding:13px 16px;border:2px solid #1D4ED8;border-radius:10px;background:#fff;color:#1D4ED8;font-weight:800;line-height:1.4;text-decoration:none}"
+               ".rp-body .rp-earn a:hover{background:#EAF0FE}</style>")
+
+
+def earn_go(lang):
+    head, pre, rows = EARN_GO[lang]
+    return EARN_GO_CSS + '<div class="rp-earn"><p>%s</p><div>%s</div></div>' % (esc(head), "".join(
+        '<a data-cta="report-earn-%s" href="%s/column-bess-earnings%s">%s &rarr;</a>' % (k.strip("-") or "month", pre, k, esc(x)) for k, x in rows))
+
+
 def render_section(sec, figs, month_key, used, lang="ja"):
     src_pre = "出典:" if lang == "ja" else "Source"
     ln = (lambda t: linkify(esc(t), lang)) if OUTLOOK_SEC_RE.search(sec["title"]) else esc
@@ -684,7 +700,10 @@ def render_section(sec, figs, month_key, used, lang="ja"):
     prev_fig = False
     while i < len(items):
         kind, txt = items[i]
-        if kind == "p":
+        if kind == "p" and month_key >= EARN_GO_FROM and EARN_URL_RE.search(txt):
+            out.append(f"<p>{ln(EARN_URL_RE.sub('', txt).rstrip('。.') + ('.' if lang == 'en' else '。'))}</p>" + earn_go(lang))
+            prev_fig = False
+        elif kind == "p":
             out.append(f"<p>{ln(txt)}</p>")
             prev_fig = False
         elif kind == "li":
@@ -957,15 +976,17 @@ ENTRY = {'ja': {'title': '市場リサーチ｜市場ノート 見通しと月�
 # 札は2つの行き先を持つので、札全体をリンクにせず（div）、下に2本のリンクを並べる。
 PILLAR_CARD_JA = ('<li><div class="rs-card rs-pl"><b><span class="nb">2MW の蓄電所は、</span><span class="nb">どこで、いくら稼げるか</span></b>'
                   '<span>2MW・8MWh の蓄電所1基が、9つの管区でいくら稼げるかを、当社が公表データから計算した頁です。月ごとの地図、毎日の売上、'
-                  '市場を選んで比べる棒の図があります（1日の売上は毎日、ほかは毎月更新）。</span>'
-                  '<span class="rs-go"><a href="/column-bess-earnings">地図と売上を見る &rarr;</a><a href="/research/earnings">管区と市場を選んで比べる &rarr;</a></span></div></li>')
+                  '市場を選んで比べる棒の図があります（1日の売上は毎日、ほかは毎月更新）。全部、無料・登録なしで見られます。</span>'
+                  '<span class="rs-go"><a data-cta="hub-earn-month" href="/column-bess-earnings">月ごとの売上の地図 &rarr;</a><a data-cta="hub-earn-day" href="/column-bess-earnings-day">30分ごとの動きと稼ぎ &rarr;</a>'
+                  '<a data-cta="hub-earn-skill" href="/column-bess-earnings-skill">計算の式を全部 &rarr;</a><a data-cta="hub-earn-markets" href="/column-bess-earnings-markets">蓄電池が稼ぐ仕組み &rarr;</a><a data-cta="hub-earn-compare" href="/research/earnings">管区と市場を選んで比べる &rarr;</a></span></div></li>')
 PILLAR_CARD_EN = ('<li><div class="rs-card rs-pl"><b><span class="nb">Where, and how much,</span> <span class="nb">can a 2MW battery</span> <span class="nb">storage plant earn?</span></b>'
                   '<span>What one 2MW / 8MWh battery storage plant can earn in each of Japan\'s nine grid areas, calculated by us from published data: '
-                  'a monthly map, daily revenue, and bars you can change by choosing markets (daily revenue is updated every day, the rest monthly).</span>'
-                  '<span class="rs-go"><a href="/en/column-bess-earnings">See the map and revenue &rarr;</a><a href="/en/research/earnings">Compare areas and markets &rarr;</a></span></div></li>')
+                  'a monthly map, daily revenue, and bars you can change by choosing markets (daily revenue is updated every day, the rest monthly). All free, with no sign-up.</span>'
+                  '<span class="rs-go"><a data-cta="hub-earn-month" href="/en/column-bess-earnings">Monthly revenue map &rarr;</a><a data-cta="hub-earn-day" href="/en/column-bess-earnings-day">Every 30 minutes, day by day &rarr;</a>'
+                  '<a data-cta="hub-earn-skill" href="/en/column-bess-earnings-skill">All the formulas &rarr;</a><a data-cta="hub-earn-markets" href="/en/column-bess-earnings-markets">How a battery earns money &rarr;</a><a data-cta="hub-earn-compare" href="/en/research/earnings">Compare areas and markets &rarr;</a></span></div></li>')
 PILLAR_CSS = ('.rp-body .rs-card .rs-go{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:14px}\n'
-              '.rp-body .rs-card .rs-go a{font-size:.86rem;font-weight:700;color:#0F7A52;border-bottom-color:transparent;text-decoration:none}\n'
-              '.rp-body .rs-card .rs-go a:hover{text-decoration:underline}\n'
+              '.rp-body .rs-card .rs-go a{display:block;padding:9px 12px;border:2px solid #1D4ED8;border-radius:9px;background:#fff;font-size:.88rem;font-weight:700;line-height:1.4;color:#1D4ED8;text-decoration:none}\n'
+              '.rp-body .rs-card .rs-go a:hover{background:#EAF0FE}\n'
               '.rs-card.rs-pl:hover{transform:none;box-shadow:0 8px 22px rgba(31,42,72,.08)}\n')
 for _l in ENTRY:
     if PILLAR_CSS not in ENTRY[_l]["css"]:

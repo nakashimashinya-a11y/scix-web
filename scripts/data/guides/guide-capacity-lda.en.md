@@ -6,7 +6,7 @@ h1: Capacity Market, LDA, Tolling and Full Merchant — How a Battery's Long-Ter
 description: Japan capacity market prices, LDA 20-year income and award rates, tolling and full merchant, in one guide.
 columns: en/column-capacity-market, en/column-capacity-market-battery, en/column-capacity-market-rules, en/column-lda, en/column-lda-rounds, en/column-auction, en/column-merchant, en/column-long-term-contract
 published: 2026-11-22
-modified: 2026-12-20
+modified: 2026-12-24
 ---
 
 ## @tldr
@@ -128,7 +128,7 @@ While both fall under the "capacity market" framework, the main auction and the 
 
 The column's decision framework is four questions. Existing asset? Main auction only (the LDA is not open to it). Under 30MW? Main auction only. Need project finance? Prioritize the LDA. Can you bear market price volatility risk (and do you have market operations capability)? Main auction plus 3-market full merchant; if you want to limit risk, the LDA.
 
-A plant that wins the LDA cannot bid in the main or additional auctions during its 20 years (except for the fiscal year it starts running). A plant that won the main auction cannot, as a rule, bid in the LDA. If unsuccessful in the LDA, it can bid in the main or additional auctions. For projects over 30MW, a "two-stage" approach — bid in the LDA first and switch to full merchant if unsuccessful — is also an option.
+A plant that wins the LDA cannot bid in the main or additional auctions during its 20 years (except for the fiscal year it starts running). A battery plant that won the main or an additional auction cannot bid in the LDA (the main auction guidelines also contain an exception, so check with OCCTO before applying). If unsuccessful in the LDA, it can bid in the main or additional auctions. For projects over 30MW, a "two-stage" approach — bid in the LDA first and switch to full merchant if unsuccessful — is also an option.
 
 With long-term contracts included, the questions to ask are: which of merchant, tolling, floor or LDA; over how many years; at what price; and who is the counterparty. And whichever of the main auction and the LDA you take part in, whether you can secure a suitable site with low grid connection costs is the biggest variable in profitability.
 
@@ -155,7 +155,7 @@ A scheme the government created in FY2023 as part of the capacity market, manage
 Running a battery project solely on market revenue from JEPX, the balancing market and the capacity market, without fixed-income contracts such as the LDA. "Merchant" means having no long-term fixed-price contract, so whatever is sold in the market becomes revenue as it is; bearing that price fluctuation yourself is called "merchant risk."
 
 ### Can a battery take part in both the main auction and the LDA?
-A plant that wins the LDA cannot bid in the main or additional auctions during its 20 years (except for the fiscal year it starts running). A plant that won the main auction cannot, as a rule, bid in the LDA. If unsuccessful in the LDA, it can bid in the main or additional auctions.
+A plant that wins the LDA cannot bid in the main or additional auctions during its 20 years (except for the fiscal year it starts running). A battery plant that won the main or an additional auction cannot bid in the LDA (the main auction guidelines also contain an exception, so check with OCCTO before applying). If unsuccessful in the LDA, it can bid in the main or additional auctions.
 
 ## @next
 

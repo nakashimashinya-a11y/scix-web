@@ -111,6 +111,7 @@ TAGS = BLOCK + "\n" + LI_BLOCK
 # LinkedIn のタグを置かない頁（入力のフォームの頁・送信の後の頁・404）。ほかに has_entry_form に当たる頁も外す
 LI_SKIP_PAGES = {
     "contact.html", "en/contact.html", "zh-contact.html",
+    "request.html", "en/request.html", "zh-request.html",
     "sell-form.html", "fund.html",
     "thanks.html", "en/thanks.html", "zh-thanks.html",
     "404.html",

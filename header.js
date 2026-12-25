@@ -79,6 +79,7 @@
     else if (path === '/zh-qa') loc = '/qa';
     else if (path === '/zh-glossary') loc = '/glossary';
     else if (path === '/zh-contact') loc = '/contact';
+    else if (path === '/zh-request') loc = '/request';   // 探している条件を送る（scripts/build_request_page.py）
     else if (path === '/zh-thanks') loc = '/thanks';
     else if (path === '/zh-primer') loc = '/primer';
     else if (path === '/zh-company') loc = '/company';
@@ -100,7 +101,7 @@
   // ページの側（色と絵）を <html data-side> に付ける。theme.css が帯の色・札の色・冒頭の絵を側ごとに替える
   // （2026-11-15: 蓄電所マーケットと同じ配色にそろえた。買う＝青・売る＝橙・読む＝紫）
   var side = loc === '/' ? 'home'
-    : /^\/(transfer|projects|investors|market-data|fund|grid-storage|for\/)/.test(loc) ? 'buy'
+    : /^\/(transfer|projects|investors|market-data|fund|grid-storage|request$|for\/)/.test(loc) ? 'buy'
     : /^\/(sourcing|sell-form|partners)/.test(loc) ? 'sell'
     : /^\/(knowledge|column-|guide-|report|research|glossary|qa|faq|primer|market-entry|citation)/.test(loc) ? 'read'
     : 'co';
@@ -125,6 +126,7 @@
     '/market-data': { en: '/en/market-data', zh: '/zh-market-data' },
     '/glossary': { en: '/en/glossary', zh: '/zh-glossary' },
     '/contact': { en: '/en/contact', zh: '/zh-contact' },
+    '/request': { en: '/en/request', zh: '/zh-request' },
     '/thanks': { en: '/en/thanks', zh: '/zh-thanks' },
     '/primer': { en: '/en/primer', zh: '/zh-primer' },
     '/market-entry-guide': { en: '/en/market-entry-guide', zh: '/zh' },
@@ -497,6 +499,26 @@
     'html[lang^=zh] .scix-dd-head{font-family:"Inter Tight",' + ZH_FONT + '}';
   // 〜1100px の言葉の切り替え（国旗だけ・見た目は高さ 26px のまま）: 押せる所を上下に広げて 38px に（2026-11-23）
   css += '\n@media(max-width:' + BP + 'px){.scix-lang a{position:relative}.scix-lang a::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}}';
+
+  // 読み物の頁の、幅 1000px 未満の帯だけに出す小さな入口「売り案件」（2026-12-24・data-placement="headerlink"）。
+  // 読み物の宣伝は中身を全部読み終えた後ろにだけ置く（O16-72）ので、本文・題・要約・図の近くには足さない。帯の中＝言葉の切り替えと三本線の間に1つだけ。帯の高さ（52px）は変えない。
+  // 出す頁: コラム・柱の頁・ナレッジ・用語集・よくある質問・市場リサーチ（日英中）。トップ・/lp・/contact・/sell-form・会社の頁などには出さない（HTML にも書かない）。
+  // 狭い幅では、この頁だけ（.has-hl）国旗と左右の余白を少し詰める＝320px でも ロゴ → 国旗 → 入口 → 三本線 が1段に並ぶ（ロゴの大きさは変えない）。規則の頭に .scix-header を付けるのは、英語の国旗の規則（html[lang="en"] .scix-lang a）に負けないため。
+  // 段の境目は、字の読み込みが遅れて太い代わりの字（英語は 9px 広い）で出ている間も、ロゴと国旗が触れない所に置いてある（試験 selftest_header.mjs の 2b が両方の字で見る）。
+  // 行き先はマーケットの公開の一覧（/・英語と中国語は /en）。押した数は GA4 の market_click・placement=headerlink（どの頁かは from_path）、マーケットの来訪の印は src=site-headerlink（-en・-zh）。
+  var READ_RX = /^\/(?:knowledge|glossary|qa|faq|research)$|^\/(?:column-|guide-|research\/)/;
+  var showHl = READ_RX.test(loc);
+  css += '\n.scix-hl{display:none}' +
+    '\n@media(max-width:999px){' +
+    '.scix-header.has-hl .scix-lang{margin-right:8px}' +
+    '.scix-header.has-hl a.scix-hl{display:inline-flex;align-items:center;position:relative;flex:0 0 auto;height:30px;margin:0 12px 0 0;padding:0 10px;border:1.5px solid #C9D2E3;border-radius:999px;background:#fff;color:#1F2A48;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;text-decoration:none}' +
+    '.scix-header.has-hl a.scix-hl::after{content:"";position:absolute;left:-3px;right:-5px;top:-9px;bottom:-9px}' +   // 押せる所は、見た目より上下に広い（45px ほど）
+    '.scix-header.has-hl a.scix-hl:focus-visible{outline:3px solid #C2560A;outline-offset:2px}' +
+    '}' +
+    '\n@media(max-width:479px){.scix-header.has-hl .scix-lang a{padding:4px 5px}.scix-header.has-hl .scix-flag{width:24px;height:16px}.scix-header.has-hl a.scix-hl{height:28px;margin-right:10px;padding:0 8px;font-size:12px}}' +
+    '\n@media(max-width:389px){.scix-header.has-hl .scix-lang a{padding:4px}.scix-header.has-hl .scix-flag{width:22px;height:15px}}' +
+    '\n@media(max-width:374px){.scix-header.has-hl .scix-header-inner{padding:0 16px}}' +
+    '\n@media(max-width:359px){.scix-header.has-hl .scix-header-inner{padding:0 12px}.scix-header.has-hl .scix-lang{margin-right:6px}.scix-header.has-hl .scix-lang a{padding:4px 3px}.scix-header.has-hl .scix-flag{width:20px;height:13px}.scix-header.has-hl a.scix-hl{margin-right:8px;padding:0 5px;font-size:11px}}';
   // 中国語の頁で Noto Sans SC を読んでいない頁（zh-faq・zh-glossary・zh-qa）には、帯の字のためにここで読む
   if (isZh && !document.querySelector('link[href*="Noto+Sans+SC"]')) {
     var scLink = document.createElement('link');
@@ -900,11 +922,15 @@
     '</div>'
   ].join('\n');
 
+  // 読み物の頁の帯の入口（幅 1000px 未満だけ・見た目と決まりは上の .scix-hl）
+  var headLink = showHl ? '  <a class="scix-hl" target="_top" data-placement="headerlink" href="https://dealroom.scix.co.jp/' + (isJa ? '' : 'en') + '" aria-label="' +
+    (isEn ? 'For sale: battery storage projects on Chikudensho Market' : (isZh ? '出售项目（蓄电所市场的列表・英文）' : '売り案件（蓄電所マーケットの一覧）')) + '">' + (isEn ? 'For sale' : (isZh ? '出售项目' : '売り案件')) + '</a>' : '';
+
   var burgerLabel = isEn ? 'Open menu' : (isZh ? '开启菜单' : 'メニューを開く');
   var navLabel = isEn ? 'Main navigation' : (isZh ? '主导航' : 'メインナビゲーション');
 
   var header = document.createElement('header');
-  header.className = 'scix-header' + (isJa ? ' is-ja' : '');   // 日本語は名前が長いので、狭い幅（1101〜1279）で名前を枠の上の縁の見出しにする（CSS の .is-ja）
+  header.className = 'scix-header' + (isJa ? ' is-ja' : '') + (showHl ? ' has-hl' : '');   // 日本語は名前が長いので、狭い幅（1101〜1279）で名前を枠の上の縁の見出しにする（CSS の .is-ja）
   header.id = 'scix-header';
   header.innerHTML = [
     '<div class="scix-header-overlay" id="scix-header-overlay"></div>',
@@ -917,6 +943,7 @@
     '  </nav>',
        authHtml('scix-auth'),
        langSwitch,
+       headLink,
     '  <button class="scix-header-burger" id="scix-header-burger" aria-label="' + burgerLabel + '" aria-expanded="false" aria-controls="scix-header-nav">',
     '    <span></span><span></span><span></span>',
     '  </button>',
@@ -938,7 +965,7 @@
 
   // Floating contact CTA (mobile only; hidden on the contact/sell-form/thanks pages themselves)
   // 売主向けのページ（案件・権利を売る話）だけ、売却査定のフォームへ直行させる。
-  if (!/contact|sell-form|thanks/.test(path)) {
+  if (!/contact|sell-form|thanks|request$/.test(path)) {
     var isSellPage = ['/sourcing', '/partners', '/column-transfer', '/column-options', '/column-pricing'].indexOf(path) !== -1;
     var fcta = document.createElement('a');
     fcta.className = 'scix-float-cta';
@@ -957,7 +984,7 @@
   // blastmail_sync.py がブラストメールへ登録）。置き場所: <div data-scix-newsletter> があればそこ、
   // 無ければ JA コラムの末尾（関連記事の下・フッターの上）。コラムの1記事1CTA（案件/フォーム）とは別物＝更新通知。
   var NL_API = 'https://dealroom.scix.co.jp/api/newsletter';
-  var NL_SKIP = /^\/(contact|sell-form|thanks|privacy)$/;
+  var NL_SKIP = /^\/(contact|request|sell-form|thanks|privacy)$/;
   if (isJa && !NL_SKIP.test(loc)) {
     var nlCss = [
       '.scix-nl{max-width:760px;margin:40px auto 0;padding:26px 26px 22px;background:linear-gradient(118deg,#D4C6FF 0%,#EFE8FF 52%,#FFDDF0 100%);color:#0B1530;border-radius:24px;box-shadow:0 14px 32px rgba(31,42,72,.12);font-family:"Noto Sans JP",sans-serif;box-sizing:border-box}',
@@ -1460,7 +1487,7 @@
   //      コラム col-<slug>／市場ノート report・report-<YYYY-MM>／ナレッジの一覧 knowledge／トップ top／ほかは site-<頁>。英語は末尾に -en、中国語は -zh。
   //      頁を読み込んだ時点では href を変えない（検索エンジンが読むリンクは今のまま）。
   //  7b. GA4: マーケットへのリンクが押されたら market_click を1回（from_path・src_mark・placement＝header/card/hero/body/end/footer・link_path。
-  //      画面が差し込む置き場は strip（案件の帯＝7g）と area-row（その帯の中の管区の1行）。
+  //      画面が差し込む置き場は strip（案件の帯＝7g）と area-row（その帯の中の管区の1行）。読み物の頁のスマホの帯の入口「売り案件」は headerlink（.scix-hl・2026-12-24）。
   //      COLUMN 56 の8頁と毎朝の頁の、中身を読み終えた所の管区ごとの売り案件の帯は earn-area（/earn-road.js＝7i・2026-12-16）。
   //      コラムの頁の HTML に焼いた売り案件への1行の入口は col-end（scripts/add_column_market_entry.py・2026-12-02）。
   //      前からの dr2_promo_click・dr2_register_click（各頁の onclick）は内訳として残し、legacy_event・legacy_target に写す＝マーケットへの送客は market_click だけで数える（足さない）。
@@ -1509,13 +1536,16 @@
     // col-end＝コラムの本文の終わりの、話に合う売り案件の頁への1行の入口（HTML に焼いてある・scripts/add_column_market_entry.py・2026-12-02。
     // リンクには焼いた時に ?src=<頁の印>&pos=end が付いている＝7a は替えない）。どれも出所の印は STRIP_MARK、GA4 の placement はこの値。
     // earn-area＝稼ぎの頁を読み終えた所の、管区ごとの売り案件の帯（/earn-road.js・7i・2026-12-16）。topic-band＝同じ部品の話題の帯（7i の TOPIC_COL・2026-12-17）。
-    var OWN_PLACEMENT = { 'strip': 1, 'area-row': 1, 'col-end': 1, 'earn-area': 1, 'topic-band': 1 };
+    // headerlink＝読み物の頁の、幅 1000px 未満の帯の入口「売り案件」（.scix-hl・2026-12-24）。これだけは出所の印も入口の名（site-headerlink）＝マーケットの来訪の表で、この入口から来た人が分かる
+    var OWN_PLACEMENT = { 'strip': 1, 'area-row': 1, 'col-end': 1, 'earn-area': 1, 'topic-band': 1, 'headerlink': 1 };
+    var HL_MARK = 'site-headerlink' + langSfx;
     function ownPlacement(a) {
       var h = a && a.closest ? a.closest('[data-placement]') : null, v = h ? h.getAttribute('data-placement') : '';
       return OWN_PLACEMENT[v] === 1 ? v : '';
     }
     function markOf(a) {
       if (!a || !a.closest) return MARK;
+      if (a.closest('[data-placement="headerlink"]')) return HL_MARK;
       if (ownPlacement(a)) return STRIP_MARK;
       return a.closest('[data-placement="card"]') ? CARD_MARK : MARK;
     }
@@ -1882,11 +1912,19 @@
       '/column-bess-tax-basics': 'tax', '/column-bess-tax-basics-timing': 'tax', '/column-bess-tax-basics-threshold': 'tax', '/column-bess-tax-basics-entity': 'tax', '/column-bess-tax-basics-holding': 'tax',
       '/column-bess-tax-basics-choice': 'tax', '/column-bess-tax-basics-subsidy': 'tax', '/column-bess-tax-basics-prefecture': 'tax', '/column-bess-tax-basics-town': 'tax', '/column-bess-tax-basics-company': 'tax'
     };
+    //   ・管区を選ぶ帯を、制度・税・工事のコラムにも（2026-12-24・AREA_COL の10本・日・英・中）: 稼ぎのコラムと同じ帯を、本文の箱が全部終わった後ろに出す。印は data-placement="earn-area"。
+    //     土地の持ち主向けの4本には入れない（O16-5）。低圧のコラムは、並ぶのがほとんど高圧の案件なので入れない（終わりの1行が低圧の一覧へ）。
+    //     true＝もう動いている蓄電所をカードに出さない（/column-tax: 動いている蓄電所を買う時は即時償却の対象外）
+    var AREA_COL = {
+      '/column-noise': false, '/column-tax': true, '/column-cubicle-transformer': false, '/column-construction-cost': false, '/column-capacity-market': false,
+      '/column-eprx': false, '/column-cubicle-transformer-cubicle': false, '/column-contract-flow': false, '/column-om': false, '/column-study-reply': false
+    };
+    function areaCol(p) { return Object.prototype.hasOwnProperty.call(AREA_COL, p); }
     function topicOf(p) { p = String(p || ''); return Object.prototype.hasOwnProperty.call(TOPIC_COL, p) ? TOPIC_COL[p] : ''; }
     function earnPage(p, zh) {                                                    // p＝言葉の違いを外した道（loc）。'' ＝出さない・'col'・'flash'・'topic'
       p = String(p || '').replace(/\/index$/, '');
       if (topicOf(p)) return 'topic';
-      if (EARN_COL_RX.test(p)) return 'col';
+      if (EARN_COL_RX.test(p) || areaCol(p)) return 'col';
       if (p === '/research/flash' && !zh) return 'flash';
       return '';
     }
@@ -1894,6 +1932,7 @@
     var earnNow = earnPage(loc, isZh);
     if (earnNow) {
       window.SCIX_EARN = { lang: isEn ? 'en' : (isZh ? 'zh' : 'ja'), page: earnNow, topic: topicOf(loc) };
+      if (areaCol(loc) && AREA_COL[loc]) window.SCIX_EARN.ahead = true;
       var loadEarn = function () {
         try { var se = document.createElement('script'); se.src = '/earn-road.js'; se.async = true; document.body.appendChild(se); } catch (err) { /* 帯が無くても頁はそのまま */ }
       };

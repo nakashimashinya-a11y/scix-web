@@ -1,85 +1,87 @@
 ﻿as_of,table,category,breakdown,value,unit,base,note,source
-2026-12-24,Overall,Projects listed for sale,,300,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,Overall,Total capacity,,2478,MW,282,Excludes 18 projects without a MW value,https://www.scix.co.jp/en/market-data
-2026-12-24,Overall,Total energy,,6253,MWh,239,Excludes 61 projects without a MWh value,https://www.scix.co.jp/en/market-data
-2026-12-24,By grid area,Chubu,,76,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By grid area,Kyushu,,76,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By grid area,Tokyo,,68,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By grid area,Tohoku,,31,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By grid area,Kansai,,25,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By grid area,Chugoku,,17,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By grid area,Other,,7,projects,300,Grid areas with fewer than 5 projects combined,https://www.scix.co.jp/en/market-data
-2026-12-24,By prefecture (top 10),Saitama,,31,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By prefecture (top 10),Gifu,,28,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By prefecture (top 10),Fukuoka,,18,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By prefecture (top 10),Shizuoka,,17,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By prefecture (top 10),Saga,,15,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By prefecture (top 10),Kumamoto,,15,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By prefecture (top 10),Wakayama,,14,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By prefecture (top 10),Miyazaki,,13,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By prefecture (top 10),Mie,,12,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By prefecture (top 10),Niigata,,11,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By prefecture (top 10),Other,,126,projects,300,The other 31 prefectures (and projects whose prefecture is under review),https://www.scix.co.jp/en/market-data
-2026-12-24,By voltage class,High voltage,,246,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By voltage class,Extra-high voltage,,51,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By voltage class,Low voltage,,3,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By structure,Completed-build handover,,190,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By structure,Transfer of rights,,109,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By structure,Under review,,1,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By status,Grid connection study answered,,219,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By status,Grid cost confirmed,,69,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,By status,Grid-connected,,12,projects,300,,https://www.scix.co.jp/en/market-data
-2026-12-24,Voltage class × structure,High voltage,Transfer of rights,61,projects,246,,https://www.scix.co.jp/en/market-data
-2026-12-24,Voltage class × structure,High voltage,Completed-build handover,185,projects,246,,https://www.scix.co.jp/en/market-data
-2026-12-24,Voltage class × structure,High voltage,Under review,0,projects,246,,https://www.scix.co.jp/en/market-data
-2026-12-24,Voltage class × structure,Extra-high voltage,Transfer of rights,47,projects,51,,https://www.scix.co.jp/en/market-data
-2026-12-24,Voltage class × structure,Extra-high voltage,Completed-build handover,3,projects,51,,https://www.scix.co.jp/en/market-data
-2026-12-24,Voltage class × structure,Extra-high voltage,Under review,1,projects,51,,https://www.scix.co.jp/en/market-data
-2026-12-24,Voltage class × structure,Other,Transfer of rights,1,projects,3,Voltage classes with fewer than 5 projects combined,https://www.scix.co.jp/en/market-data
-2026-12-24,Voltage class × structure,Other,Completed-build handover,2,projects,3,Voltage classes with fewer than 5 projects combined,https://www.scix.co.jp/en/market-data
-2026-12-24,Voltage class × structure,Other,Under review,0,projects,3,Voltage classes with fewer than 5 projects combined,https://www.scix.co.jp/en/market-data
-2026-12-24,By size,Under 2 MW,,56,projects,282,Excludes 18 projects without a MW value,https://www.scix.co.jp/en/market-data
-2026-12-24,By size,2 to under 10 MW,,179,projects,282,Excludes 18 projects without a MW value,https://www.scix.co.jp/en/market-data
-2026-12-24,By size,10 to under 30 MW,,15,projects,282,Excludes 18 projects without a MW value,https://www.scix.co.jp/en/market-data
-2026-12-24,By size,30 MW or more,,32,projects,282,Excludes 18 projects without a MW value,https://www.scix.co.jp/en/market-data
-2026-12-24,Median size by voltage class,High voltage,,2,MW (median),230,,https://www.scix.co.jp/en/market-data
-2026-12-24,Median size by voltage class,Extra-high voltage,,45.7,MW (median),49,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection (bands),Within 6 months,,25,projects,130,Excludes 170 projects without a figure; start point as written in the utility's answer,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection (bands),7–12 months,,25,projects,130,Excludes 170 projects without a figure; start point as written in the utility's answer,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection (bands),13–24 months,,37,projects,130,Excludes 170 projects without a figure; start point as written in the utility's answer,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection (bands),25 months or more,,43,projects,130,Excludes 170 projects without a figure; start point as written in the utility's answer,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by structure,Transfer of rights,median,25,months,77,Groups with fewer than 5 figures (1 projects) excluded,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by structure,Transfer of rights,Within 6 months,8,projects,77,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by structure,Transfer of rights,7–12 months,7,projects,77,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by structure,Transfer of rights,13–24 months,22,projects,77,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by structure,Transfer of rights,25 months or more,40,projects,77,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by structure,Completed-build handover,median,9.5,months,52,Groups with fewer than 5 figures (1 projects) excluded,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by structure,Completed-build handover,Within 6 months,17,projects,52,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by structure,Completed-build handover,7–12 months,18,projects,52,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by structure,Completed-build handover,13–24 months,15,projects,52,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by structure,Completed-build handover,25 months or more,2,projects,52,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by voltage class,High voltage,median,12,months,90,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by voltage class,High voltage,Within 6 months,25,projects,90,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by voltage class,High voltage,7–12 months,25,projects,90,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by voltage class,High voltage,13–24 months,31,projects,90,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by voltage class,High voltage,25 months or more,9,projects,90,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by voltage class,Extra-high voltage,median,32.5,months,40,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by voltage class,Extra-high voltage,Within 6 months,0,projects,40,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by voltage class,Extra-high voltage,7–12 months,0,projects,40,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by voltage class,Extra-high voltage,13–24 months,6,projects,40,,https://www.scix.co.jp/en/market-data
-2026-12-24,Months to grid connection by voltage class,Extra-high voltage,25 months or more,34,projects,40,,https://www.scix.co.jp/en/market-data
-2026-12-24,Planned COD (Japanese fiscal half-year),FY2026 H2 (Oct–Mar),,23,projects,130,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
-2026-12-24,Planned COD (Japanese fiscal half-year),FY2027 H1 (Apr–Sep),,43,projects,130,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
-2026-12-24,Planned COD (Japanese fiscal half-year),FY2027 H2 (Oct–Mar),,29,projects,130,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
-2026-12-24,Planned COD (Japanese fiscal half-year),FY2028 H1 (Apr–Sep),,19,projects,130,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
-2026-12-24,Planned COD (Japanese fiscal half-year),FY2028 H2 (Oct–Mar),,7,projects,130,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
-2026-12-24,Planned COD (Japanese fiscal half-year),FY2029 H1 (Apr–Sep),,3,projects,130,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
-2026-12-24,Planned COD (Japanese fiscal half-year),FY2029 H2 (Oct–Mar),,4,projects,130,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
-2026-12-24,Planned COD (Japanese fiscal half-year),FY2030 H1 (Apr–Sep),,1,projects,130,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
-2026-12-24,Planned COD (Japanese fiscal half-year),FY2030 H2 (Oct–Mar),,1,projects,130,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
-2026-12-24,Month first listed,2026-06,,24,projects,300,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
-2026-12-24,Month first listed,2026-07,,11,projects,300,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
-2026-12-24,Month first listed,2026-09,,17,projects,300,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
-2026-12-24,Month first listed,2026-10,,35,projects,300,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
-2026-12-24,Month first listed,2026-11,,102,projects,300,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
-2026-12-24,Month first listed,2026-12,,111,projects,300,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
+2026-12-25,Overall,Projects listed for sale,,318,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,Overall,Total capacity,,2517,MW,300,Excludes 18 projects without a MW value,https://www.scix.co.jp/en/market-data
+2026-12-25,Overall,Total energy,,6399,MWh,257,Excludes 61 projects without a MWh value,https://www.scix.co.jp/en/market-data
+2026-12-25,By grid area,Tokyo,,91,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By grid area,Kyushu,,76,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By grid area,Chubu,,72,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By grid area,Tohoku,,32,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By grid area,Kansai,,25,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By grid area,Chugoku,,15,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By grid area,Other,,7,projects,318,Grid areas with fewer than 5 projects combined,https://www.scix.co.jp/en/market-data
+2026-12-25,By prefecture (top 10),Saitama,,46,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By prefecture (top 10),Gifu,,27,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By prefecture (top 10),Shizuoka,,18,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By prefecture (top 10),Fukuoka,,18,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By prefecture (top 10),Tochigi,,15,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By prefecture (top 10),Saga,,15,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By prefecture (top 10),Kumamoto,,15,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By prefecture (top 10),Wakayama,,14,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By prefecture (top 10),Niigata,,13,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By prefecture (top 10),Miyazaki,,13,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By prefecture (top 10),Other,,124,projects,318,The other 31 prefectures (and projects whose prefecture is under review),https://www.scix.co.jp/en/market-data
+2026-12-25,By voltage class,High voltage,,264,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By voltage class,Extra-high voltage,,51,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By voltage class,Low voltage,,3,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By structure,Completed-build handover,,181,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By structure,Transfer of rights,,136,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By structure,Under review,,1,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By status,Grid connection study answered,,219,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By status,Grid cost confirmed,,87,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,By status,Grid-connected,,12,projects,318,,https://www.scix.co.jp/en/market-data
+2026-12-25,Voltage class × structure,High voltage,Transfer of rights,88,projects,264,,https://www.scix.co.jp/en/market-data
+2026-12-25,Voltage class × structure,High voltage,Completed-build handover,176,projects,264,,https://www.scix.co.jp/en/market-data
+2026-12-25,Voltage class × structure,High voltage,Under review,0,projects,264,,https://www.scix.co.jp/en/market-data
+2026-12-25,Voltage class × structure,Extra-high voltage,Transfer of rights,47,projects,51,,https://www.scix.co.jp/en/market-data
+2026-12-25,Voltage class × structure,Extra-high voltage,Completed-build handover,3,projects,51,,https://www.scix.co.jp/en/market-data
+2026-12-25,Voltage class × structure,Extra-high voltage,Under review,1,projects,51,,https://www.scix.co.jp/en/market-data
+2026-12-25,Voltage class × structure,Other,Transfer of rights,1,projects,3,Voltage classes with fewer than 5 projects combined,https://www.scix.co.jp/en/market-data
+2026-12-25,Voltage class × structure,Other,Completed-build handover,2,projects,3,Voltage classes with fewer than 5 projects combined,https://www.scix.co.jp/en/market-data
+2026-12-25,Voltage class × structure,Other,Under review,0,projects,3,Voltage classes with fewer than 5 projects combined,https://www.scix.co.jp/en/market-data
+2026-12-25,By size,Under 2 MW,,57,projects,300,Excludes 18 projects without a MW value,https://www.scix.co.jp/en/market-data
+2026-12-25,By size,2 to under 10 MW,,196,projects,300,Excludes 18 projects without a MW value,https://www.scix.co.jp/en/market-data
+2026-12-25,By size,10 to under 30 MW,,15,projects,300,Excludes 18 projects without a MW value,https://www.scix.co.jp/en/market-data
+2026-12-25,By size,30 MW or more,,32,projects,300,Excludes 18 projects without a MW value,https://www.scix.co.jp/en/market-data
+2026-12-25,Median size by voltage class,High voltage,,2,MW (median),248,,https://www.scix.co.jp/en/market-data
+2026-12-25,Median size by voltage class,Extra-high voltage,,45.7,MW (median),49,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection (bands),Within 6 months,,28,projects,149,Excludes 169 projects without a figure; start point as written in the utility's answer,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection (bands),7–12 months,,28,projects,149,Excludes 169 projects without a figure; start point as written in the utility's answer,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection (bands),13–24 months,,42,projects,149,Excludes 169 projects without a figure; start point as written in the utility's answer,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection (bands),25 months or more,,51,projects,149,Excludes 169 projects without a figure; start point as written in the utility's answer,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by structure,Transfer of rights,median,24,months,99,Groups with fewer than 5 figures (1 projects) excluded,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by structure,Transfer of rights,Within 6 months,12,projects,99,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by structure,Transfer of rights,7–12 months,11,projects,99,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by structure,Transfer of rights,13–24 months,28,projects,99,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by structure,Transfer of rights,25 months or more,48,projects,99,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by structure,Completed-build handover,median,10,months,49,Groups with fewer than 5 figures (1 projects) excluded,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by structure,Completed-build handover,Within 6 months,16,projects,49,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by structure,Completed-build handover,7–12 months,17,projects,49,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by structure,Completed-build handover,13–24 months,14,projects,49,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by structure,Completed-build handover,25 months or more,2,projects,49,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by voltage class,High voltage,median,12,months,108,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by voltage class,High voltage,Within 6 months,28,projects,108,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by voltage class,High voltage,7–12 months,28,projects,108,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by voltage class,High voltage,13–24 months,36,projects,108,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by voltage class,High voltage,25 months or more,16,projects,108,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by voltage class,Extra-high voltage,median,32,months,41,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by voltage class,Extra-high voltage,Within 6 months,0,projects,41,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by voltage class,Extra-high voltage,7–12 months,0,projects,41,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by voltage class,Extra-high voltage,13–24 months,6,projects,41,,https://www.scix.co.jp/en/market-data
+2026-12-25,Months to grid connection by voltage class,Extra-high voltage,25 months or more,35,projects,41,,https://www.scix.co.jp/en/market-data
+2026-12-25,Planned COD (Japanese fiscal half-year),FY2026 H2 (Oct–Mar),,23,projects,154,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
+2026-12-25,Planned COD (Japanese fiscal half-year),FY2027 H1 (Apr–Sep),,44,projects,154,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
+2026-12-25,Planned COD (Japanese fiscal half-year),FY2027 H2 (Oct–Mar),,30,projects,154,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
+2026-12-25,Planned COD (Japanese fiscal half-year),FY2028 H1 (Apr–Sep),,25,projects,154,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
+2026-12-25,Planned COD (Japanese fiscal half-year),FY2028 H2 (Oct–Mar),,12,projects,154,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
+2026-12-25,Planned COD (Japanese fiscal half-year),FY2029 H1 (Apr–Sep),,6,projects,154,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
+2026-12-25,Planned COD (Japanese fiscal half-year),FY2029 H2 (Oct–Mar),,7,projects,154,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
+2026-12-25,Planned COD (Japanese fiscal half-year),FY2030 H1 (Apr–Sep),,2,projects,154,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
+2026-12-25,Planned COD (Japanese fiscal half-year),FY2030 H2 (Oct–Mar),,2,projects,154,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
+2026-12-25,Planned COD (Japanese fiscal half-year),FY2031 H1 (Apr–Sep),,2,projects,154,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
+2026-12-25,Planned COD (Japanese fiscal half-year),FY2032 H2 (Oct–Mar),,1,projects,154,Only projects with a future planned date (grid-connected excluded),https://www.scix.co.jp/en/market-data
+2026-12-25,Month first listed,2026-06,,20,projects,318,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
+2026-12-25,Month first listed,2026-07,,9,projects,318,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
+2026-12-25,Month first listed,2026-09,,17,projects,318,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
+2026-12-25,Month first listed,2026-10,,30,projects,318,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
+2026-12-25,Month first listed,2026-11,,102,projects,318,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
+2026-12-25,Month first listed,2026-12,,140,projects,318,"Reflects when we added projects to the list, not market growth",https://www.scix.co.jp/en/market-data
