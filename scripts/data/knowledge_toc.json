@@ -1540,6 +1540,16 @@
       ],
       "rows": [
         {
+          "slug": "price-by-area",
+          "main": true,
+          "num": "60",
+          "t": {
+            "ja": "電気の値段は、地域でどれだけ違うか",
+            "en": "How power prices differ by area",
+            "zh": "各地区的电价相差多少"
+          }
+        },
+        {
           "slug": "bess-earnings",
           "main": true,
           "num": "56",
