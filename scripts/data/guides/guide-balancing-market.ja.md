@@ -7,7 +7,7 @@ h1_sub: 商品・取引実績・上限価格・飽和を、1ページで
 description: 需給調整市場について当社が書いたコラム24本の全体ガイドです。5つの商品と運営する取引所、9エリアの数字、2026年の前日取引化と上限10円、もう一枚の天井「一定額」、蓄電池は飽和したのかまで、要点を知りたい順に並べて各コラムへ案内します。
 columns: column-balancing-market, column-balancing-market-primary, column-balancing-market-future, column-balancing-market-penalty, column-eprx, column-area-data, column-day-ahead, column-price-cap, column-bidding-ceiling-market, column-bidding-ceiling, column-bidding-ceiling-law, column-bidding-ceiling-calc, column-bidding-ceiling-monitoring, column-balancing-saturation, column-balancing-saturation-volume, column-balancing-saturation-supply, column-balancing-saturation-floor, column-aggregator-fee, column-aggregators, column-aggregators-roster, column-aggregators-volume, column-aggregators-pricing, column-aggregators-switching, column-aggregators-overseas, column-aggregators-models, column-aggregators-contract, column-aggregators-self
 published: 2026-11-22
-modified: 2026-12-20
+modified: 2026-12-26
 ---
 
 ## @lead
@@ -44,7 +44,7 @@ EPRXは取引実績を公表していて、どの商品が・どの管区で・�
 
 - 一次調整力：全国の平均は2.90円。九州4.43円・北海道4.07円が高く、四国は1.13円でした。
 - オフライン枠（一次調整力のうち、専用線を引かない枠）：全国2.80円。関西5.96円・北海道5.48円が高く、東京は1.19円でした。
-- 複合商品：全国2.47円。九州3.57円・東北3.27円が高く、四国は0.91円でした。
+- 複合商品（一次〜三次①の落札をまとめた集計）：全国2.47円。九州3.57円・東北3.27円が高く、四国は0.91円でした。
 - 二次調整力①：九州の6.82円が、9つの管区・4つの商品で一番高い値でした。
 
 一次・複合の上限は10円で、どの管区も、上限よりずっと下で決まっています。申し込みは、11月の全国で、一次調整力が買う量の134%、複合商品が153%、オフライン枠が98%でした。
