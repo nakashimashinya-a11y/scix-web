@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!-- Google Analytics（scripts/build_ga_tag.py が全頁に入れる・手で直さない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNNK8MP9N9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var cfg = {}, q = null, mk = false;
+    // 本番（www.scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）からは送らない
+    try { if (location.hostname !== 'www.scix.co.jp' || navigator.webdriver) window['ga-disable-G-SNNK8MP9N9'] = true; }
+    catch (e) { window['ga-disable-G-SNNK8MP9N9'] = true; }
+    // 社内の印（?internal=1 で付く・?internal=0 で外れる・header.js の 7c と同じ鍵）。印のある端末だけ traffic_type を付ける
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try {
+      if (q === '1') localStorage.setItem('scix_internal', '1');
+      else if (q === '0') localStorage.removeItem('scix_internal');
+      mk = localStorage.getItem('scix_internal') === '1';
+    } catch (e) { mk = q === '1'; }
+    if (mk) cfg.traffic_type = 'internal';
+    gtag('js', new Date());
+    gtag('config', 'G-SNNK8MP9N9', cfg);
+  })();
+</script>
+<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
+<script>
+  (function () {
+    var h = '', q = null, mk = false;
+    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
+    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
+    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
+    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
+    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
+    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
+    if (q === '1' || mk) return;
+    function hasEntryForm() {
+      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
+      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest && el.closest('.scix-nl')) continue;
+        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
+        if (el.closest && el.closest('form[role="search"]')) continue;
+        return true;
+      }
+      return false;
+    }
+    function load() {
+      try { if (hasEntryForm()) return; } catch (e) { return; }
+      window._linkedin_partner_id = '10484516';
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
+      b.type = 'text/javascript'; b.async = true;
+      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      s.parentNode.insertBefore(b, s);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- scripts/build_templates.py が scripts/data/templates/template-jichitai.md から作る頁（手で直さない） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{--navy:#1F2A48;--navy-light:#2D3A5C;--accent:#C49A3C;--accent-light:#D4AF5C;--green:#1A7A4C;--text:#1F2A48;--text-light:#666666;--light-bg:#F7F7F7;--border:#E6E6E6;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--text);line-height:1.95;background:var(--white);font-size:15.5px}
+.article-header{background:linear-gradient(165deg,#141B30 0%,var(--navy) 45%,var(--navy-light) 100%);padding:72px 24px 64px;text-align:center;position:relative}
+.article-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent)}
+.header-inner{max-width:720px;margin:0 auto}
+.header-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.header-tag{display:inline-block;padding:4px 14px;background:rgba(196,154,60,0.15);color:var(--accent-light);font-size:12px;font-weight:600;letter-spacing:0.08em;border-radius:2px}
+.header-date{font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:.05em}
+.article-header h1{font-size:clamp(22px,4vw,32px);font-weight:600;color:var(--white);line-height:1.55;margin-bottom:16px}
+.article-header h1 em{font-style:normal;color:var(--accent-light)}
+.header-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85;max-width:560px;margin:0 auto}
+.article-body{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+h2{font-size:1.35em;font-weight:600;color:var(--navy);margin:48px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--accent);line-height:1.5}
+h3{font-size:1.05em;font-weight:600;color:var(--navy);margin:28px 0 10px;line-height:1.5}
+p{margin-bottom:20px}
+ul,ol{margin:0 0 20px 1.4em}
+li{margin-bottom:8px}
+.highlight-box{background:var(--light-bg);border-left:4px solid var(--accent);padding:24px 28px;margin:28px 0;border-radius:0 6px 6px 0;font-size:.95em;line-height:2}
+.highlight-box .box-label{font-weight:700;color:var(--navy);margin-bottom:6px}
+.highlight-box ul{margin-bottom:0}
+.source{font-size:.78em;color:var(--text-light);margin:-8px 0 20px}
+.table-wrap{overflow-x:auto;margin:28px 0}
+.comparison-table{width:100%;border-collapse:collapse;font-size:.88em}
+.comparison-table th{background:var(--navy);color:#fff;padding:12px 16px;text-align:left;font-weight:500;font-size:.88em}
+.comparison-table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+.comparison-table tr:nth-child(even){background:var(--light-bg)}
+.guide-more{font-size:.9em;background:var(--light-bg);border:1px solid var(--border);border-radius:6px;padding:10px 16px}
+.guide-more a,.guide-go a,.article-body p a,.article-body li a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent)}
+.guide-go{font-weight:600}
+.guide-toc{margin:28px 0;padding:16px 22px;border:1px solid var(--border);border-radius:6px;font-size:.92em}
+.guide-toc .box-label{font-weight:700;margin-bottom:6px}
+.guide-toc ol{margin:0 0 0 1.4em}
+.guide-toc li{margin-bottom:2px}
+.guide-toc a{color:var(--navy);text-decoration:none}
+.cta-btn{display:inline-block;background:var(--accent);color:#1F2A48;padding:12px 28px;border-radius:4px;font-weight:700;font-size:.92em;text-decoration:none}
+.guide-cols ul{list-style:none;margin:0;padding:0}
+.guide-cols li{border-bottom:1px solid var(--border);margin:0;padding:10px 0}
+.guide-cols li a{color:var(--navy);font-weight:600;text-decoration:none}
+.guide-cols .note{font-size:.85em;color:var(--text-light)}
+.faq-item{border-bottom:1px solid var(--border);padding:20px 0}
+.faq-item:last-child{border-bottom:none}
+.faq-q{font-weight:700;color:var(--navy);margin-bottom:10px}
+.faq-q::before{content:'Q. ';color:var(--accent)}
+.faq-a{font-size:.95em;color:var(--text)}
+.faq-a p:last-child{margin-bottom:0}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.88em;font-weight:500;margin-bottom:32px}
+.cta-section{background:linear-gradient(160deg,var(--navy),var(--navy-light));padding:40px 28px;border-radius:8px;margin-top:48px}
+.cta-section h2{color:#fff;border-bottom:0;margin:0 0 16px;padding:0}
+.cta-section p,.cta-section li{color:rgba(255,255,255,.8)}
+@media(max-width:768px){.article-body{padding:32px 16px 60px}h2{font-size:1.2em}.comparison-table{font-size:.8em}.comparison-table th,.comparison-table td{padding:8px 10px}}
+
+.tp-wrap{max-width:1072px;margin:0 auto;padding:40px 24px 72px}
+.tp-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+.tp-jump li{margin:0}
+.tp-jump a{display:inline-block;padding:8px 16px;border:1px solid #C9D2E3;border-radius:999px;background:#fff;color:#1F2A48;font-size:14px;font-weight:700;line-height:1.5;text-decoration:none}
+.tp-jump a:hover{border-color:var(--acc-2);color:var(--acc-2)}
+.tp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 8px;padding:0;list-style:none}
+.tp-grid li{margin:0;padding:0;list-style:none}
+.tp-card{display:flex;flex-direction:column;height:100%;padding:18px 20px;border:1px solid #DCE3EF;border-radius:16px;background:#fff;color:#1F2A48;text-decoration:none}
+.tp-card:hover{border-color:var(--acc-2);box-shadow:0 6px 18px rgba(31,42,72,.08)}
+.tp-card b{display:block;margin:0 0 4px;font-size:16.5px;font-weight:800;line-height:1.5;color:#0B1530}
+.tp-card span{display:block;font-size:14px;line-height:1.7;color:#4A5568}
+.tp-card i{display:block;margin-top:auto;padding-top:10px;font-style:normal;font-size:13px;font-weight:700;color:var(--acc-2)}
+.tp-dl{margin:0 0 32px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden}
+.tp-dl li{margin:0;padding:0;list-style:none;border-top:1px solid #E8EDF5}
+.tp-dl li:first-child{border-top:0}
+.article-body .tp-dl a{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 18px;border:0;color:#1F2A48;text-decoration:none}
+.article-body .tp-dl a:hover{background:var(--acc-soft)}
+.tp-kind{padding:3px 0;border-radius:6px;background:#EAF1FF;color:#1D4ED8;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5}
+.tp-kind.x{background:#E3F6EC;color:#0F7A52}
+.tp-kind.z{background:#1F2A48;color:#fff}
+.tp-dl b{display:block;font-size:15.5px;font-weight:800;line-height:1.5;color:#0B1530}
+.tp-dl small{display:block;font-size:13.5px;font-weight:400;line-height:1.6;color:#4A5568}
+.tp-go{font-size:13.5px;font-weight:800;color:var(--acc-2);white-space:nowrap}
+.tp-note{margin:40px 0 0;font-size:13.5px;line-height:1.85;color:#4A5568}
+.tp-more{margin:36px 0 0;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.9}
+.tp-more a{color:var(--acc-2);font-weight:700}
+@media(max-width:900px){.tp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tp-wrap{padding:28px 16px 56px}.tp-grid{grid-template-columns:minmax(0,1fr)}.article-body .tp-dl a{grid-template-columns:54px minmax(0,1fr);padding:14px}.tp-go{grid-column:2}}
+</style>
+<title>蓄電所の事業計画書・近隣説明の報告書の書式（Word・無料）｜サイエンスエックス</title>
+<meta name="description" content="蓄電所（系統用蓄電池）の相談を受けた市町村向けに、事前の相談票、事業の計画書、近隣への説明の報告書、着工や持ち主交代の届、非公開の申出書の5つを用意しました。条例が無い町でもお願いとして使えます。登録なし・無料。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.scix.co.jp/template-jichitai">
+<link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/template-jichitai">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/template-jichitai">
+<meta property="og:type" content="website">
+<meta property="og:title" content="蓄電所の事業計画書・近隣説明の報告書の書式（Word・無料）｜サイエンスエックス">
+<meta property="og:description" content="蓄電所（系統用蓄電池）の相談を受けた市町村向けに、事前の相談票、事業の計画書、近隣への説明の報告書、着工や持ち主交代の届、非公開の申出書の5つを用意しました。条例が無い町でもお願いとして使えます。登録なし・無料。">
+<meta property="og:url" content="https://www.scix.co.jp/template-jichitai">
+<meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<meta property="og:site_name" content="ScienceX">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="蓄電所の事業計画書・近隣説明の報告書の書式（Word・無料）｜サイエンスエックス">
+<meta name="twitter:description" content="蓄電所（系統用蓄電池）の相談を受けた市町村向けに、事前の相談票、事業の計画書、近隣への説明の報告書、着工や持ち主交代の届、非公開の申出書の5つを用意しました。条例が無い町でもお願いとして使えます。登録なし・無料。">
+<meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.scix.co.jp/template-jichitai#webpage",
+  "url": "https://www.scix.co.jp/template-jichitai",
+  "name": "蓄電所の事業計画書・近隣説明の報告書の書式（Word・無料）｜サイエンスエックス",
+  "description": "蓄電所（系統用蓄電池）の相談を受けた市町村向けに、事前の相談票、事業の計画書、近隣への説明の報告書、着工や持ち主交代の届、非公開の申出書の5つを用意しました。条例が無い町でもお願いとして使えます。登録なし・無料。",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://www.scix.co.jp/#website",
+    "url": "https://www.scix.co.jp/",
+    "name": "ScienceX"
+  },
+  "author": {
+    "@type": "Organization",
+    "@id": "https://www.scix.co.jp/#organization",
+    "name": "ScienceX",
+    "alternateName": [
+      "サイエンスエックス",
+      "サイエンスエックス株式会社"
+    ],
+    "url": "https://www.scix.co.jp/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.scix.co.jp/img/logo-navy.png"
+    }
+  },
+  "publisher": {
+    "@id": "https://www.scix.co.jp/#organization"
+  },
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "isAccessibleForFree": true,
+  "breadcrumb": {
+    "@id": "https://www.scix.co.jp/template-jichitai#breadcrumb"
+  },
+  "hasPart": [
+    {
+      "@type": "DigitalDocument",
+      "name": "蓄電所の事前の相談票",
+      "url": "https://www.scix.co.jp/files/forms/jichitai-01-sodan.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "蓄電所の事業の計画書",
+      "url": "https://www.scix.co.jp/files/forms/jichitai-02-keikakusho.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "蓄電所の近隣への説明の報告書",
+      "url": "https://www.scix.co.jp/files/forms/jichitai-03-setsumei.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "蓄電所の着工・完成・変更・交代・廃止の届",
+      "url": "https://www.scix.co.jp/files/forms/jichitai-04-todoke.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "公開しないでほしい所の申出書",
+      "url": "https://www.scix.co.jp/files/forms/jichitai-05-hikoukai.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://www.scix.co.jp/template-jichitai#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://www.scix.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "書式・手引き",
+      "item": "https://www.scix.co.jp/templates"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "事業者に出してもらう書類の1式",
+      "item": "https://www.scix.co.jp/template-jichitai"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script src="/header.js"></script>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:760px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/" style="color:#555555;text-decoration:none">ホーム</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/templates" style="color:#555555;text-decoration:none">書式・手引き</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">事業者に出してもらう書類の1式</span></nav>
+<div class="article-header">
+  <div class="header-inner">
+    <div class="header-meta">
+      <span class="header-tag">書式・無料・登録なし</span>
+    </div>
+    <h1>事業者に出してもらう書類の1式</h1>
+    <p class="header-desc">蓄電所の相談が来た時に、町が事業者に書いてもらう書式を5つそろえました。条例や要綱が無い町でも、町からの「お願い」としてそのまま使えます。【市町村名】を町の名前に書き換えて使ってください。</p>
+  </div>
+</div>
+<div class="article-body">
+<a target="_top" href="/templates" class="back-link">← 書式・手引きの一覧</a>
+
+<ul class="tp-dl">
+<li><a href="/files/forms/jichitai-all.zip" download="事業者に出してもらう書類の1式.zip" data-cta="download" data-cta-target="jichitai-all"><span class="tp-kind z">まとめて</span><span><b>事業者に出してもらう書類の1式</b><small>5点をまとめて落とす</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/jichitai-01-sodan.docx" download="蓄電所の事前の相談票.docx" data-cta="download" data-cta-target="jichitai-01-sodan"><span class="tp-kind">Word</span><span><b>蓄電所の事前の相談票</b><small>最初に来た日に、1枚で概要を書いてもらう</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/jichitai-02-keikakusho.docx" download="蓄電所の事業の計画書.docx" data-cta="download" data-cta-target="jichitai-02-keikakusho"><span class="tp-kind">Word</span><span><b>蓄電所の事業の計画書</b><small>近くの方に説明する前に、設備・土地・音・安全・工事・撤去を書いてもらう</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/jichitai-03-setsumei.docx" download="蓄電所の近隣への説明の報告書.docx" data-cta="download" data-cta-target="jichitai-03-setsumei"><span class="tp-kind">Word</span><span><b>蓄電所の近隣への説明の報告書</b><small>説明した範囲・日・人数と、出た意見と答えを出してもらう</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/jichitai-04-todoke.docx" download="蓄電所の着工・完成・変更・交代・廃止の届.docx" data-cta="download" data-cta-target="jichitai-04-todoke"><span class="tp-kind">Word</span><span><b>蓄電所の着工・完成・変更・交代・廃止の届</b><small>1枚の型で、当てはまるものに印を付けて出してもらう</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/jichitai-05-hikoukai.docx" download="公開しないでほしい所の申出書.docx" data-cta="download" data-cta-target="jichitai-05-hikoukai"><span class="tp-kind">Word</span><span><b>公開しないでほしい所の申出書</b><small>営業の秘密などを、事業者に先に申し出てもらう</small></span><span class="tp-go">落とす ↓</span></a></li>
+</ul>
+
+<div class="highlight-box">
+<div class="box-label">3行で言うと</div>
+<ul><li>町が事業者に出してもらう書式5つ（Word）。条例が無くても「お願い」として使えます。</li><li>計画書の後ろに、国や県の法律の手続きが当たるかを書いてもらう別紙を付けています。</li><li>非公開の申出書は、公開の判断が町の情報公開条例によることを書いています。</li></ul>
+</div>
+
+<h2>いつ、だれが使うか</h2>
+<ul><li>町の環境・企画・都市計画の担当の方が、事業者に渡します。</li><li>相談票は最初に来た日、計画書は近くの方に説明する前、説明の報告書は説明が一区切りした後です。</li><li>届は、工事を始める時、完成した時、内容を変える時、持ち主が替わる時、やめる時に出してもらいます。</li><li>申出書は、事業者が非公開を望む所がある時だけ出してもらいます。</li></ul>
+<h2>埋め方</h2>
+<ol><li>【市町村名】を町の名前に書き換えます。</li><li>届の上にある「町が出す時期のめやす」の【　】に、町の日数を入れます。決まりが無い町は、空のままにせず、ほかの市の例を参考に決めてください。</li><li>町に条例や要綱があるときは、その項目を足してから配ります。</li><li>事業者には、分からない欄は「未定」と書いてもらい、決まったら出し直してもらいます。</li></ol>
+<h2>気をつける事</h2>
+<ul><li>この書式は許可や同意の書類ではありません。町の約束や承認を意味する文は入れていません。</li><li>条例が無い町では、提出は事業者の協力によるものです。出さないことを理由に不利益な扱いをしないでください（町の行政手続条例を確かめてください。国の法律では行政手続法32条が同じ考え方です）。</li><li>消防の届出や保安規程の届出など、法律で決まった様式がある手続きは、この書式の代わりになりません。</li><li>事業者の情報を公開するかどうかは、町の情報公開条例で決まります。申出書は参考の材料で、非公開の約束ではありません。</li><li>近くの方の個人の名前は、報告書に書かないようにしています。</li></ul>
+
+<section id="faq">
+<h2>よくある質問</h2>
+<div class="faq-item">
+  <div class="faq-q">条例が無い町でも使えますか。</div>
+  <div class="faq-a"><p>使えます。どの紙にも、町からの「お願い」で、許可や同意を意味しないことを書いています。義務を課すには条例が必要です。</p></div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">事業者に全部の欄を埋めてもらう必要はありますか。</div>
+  <div class="faq-a"><p>分かる範囲で構いません。決まっていない欄は「未定」と書いてもらい、決まった時に出し直してもらいます。</p></div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">消防への届出はこの書式でできますか。</div>
+  <div class="faq-a"><p>できません。蓄電池設備の届出は、町の火災予防条例の様式で消防へ出します。国の条例の例では、蓄電池容量が20kWhを超える設備が届出の対象です。町の条例で確かめてください。</p></div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">非公開を申し出られたら、町は応じなければなりませんか。</div>
+  <div class="faq-a"><p>応じる義務が生じるものではありません。開示の請求があったときに、町の情報公開条例に沿って町が判断します。</p></div>
+</div>
+</section>
+
+<h2>出典</h2>
+<div class="tp-src"><ul><li><a href="https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf" target="_blank" rel="noopener">福島市系統用蓄電池設備に関するガイドライン（令和8年5月）</a></li><li><a href="https://www.city.hamamatsu.shizuoka.jp/documents/13411/youkou.pdf" target="_blank" rel="noopener">浜松市適正な蓄電池設備の設置等に関する要綱（2025年12月1日施行）</a></li><li><a href="https://www.city.hamamatsu.shizuoka.jp/shin-ene/new_ene/index.html" target="_blank" rel="noopener">浜松市の再生可能エネルギーと蓄電池の頁（開発許可の扱いを含む）</a></li><li><a href="https://www.city.kure.lg.jp/uploaded/attachment/115989.pdf" target="_blank" rel="noopener">呉市系統用蓄電池設備の設置及び運用等に関する要綱（2026年12月4日施行）</a></li><li><a href="https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf" target="_blank" rel="noopener">湖西市再生可能エネルギー発電設備等の適正な設置に関する条例に基づく手続きについて（湖西市環境課・令和8年2月発行）</a></li><li><a href="https://www.city.gotemba.lg.jp/kurashi/kanri/assets/uploads/2026/04/jourei.pdf" target="_blank" rel="noopener">御殿場市の条例（2026年10月1日施行）</a></li><li><a href="https://www.city.kobe.lg.jp/a66958/business/kaihatsu/plan/sp.html" target="_blank" rel="noopener">神戸市の条例と規則の頁（蓄電所は2025年7月1日施行）</a></li><li><a href="https://www.fdma.go.jp/laws/laws/items/20260331_joureirei.pdf" target="_blank" rel="noopener">消防庁 火災予防条例（例）（2026年3月31日版。第13条・第44条）</a></li><li><a href="https://www.fdma.go.jp/laws/tutatsu/items/251223_yobou_1.pdf" target="_blank" rel="noopener">消防庁 消防予第558号（2025年12月23日。UL 1973・UL 9540の追加）</a></li><li><a href="https://www.meti.go.jp/meti_lib/report/2025FY/080825/report_202608251639_0.pdf" target="_blank" rel="noopener">資源エネルギー庁の定置用蓄電システムの調査報告書（2026年3月31日。安全の規格の名前）</a></li><li><a href="https://www.osti.gov/servlets/purl/3453390" target="_blank" rel="noopener">米サンディア国立研究所の報告書（2025年10月。UL 9540Aは試験の方法）</a></li><li><a href="https://laws.e-gov.go.jp/law/405AC0000000088" target="_blank" rel="noopener">行政手続法 第3条・第32条（e-Gov法令検索）</a></li><li><a href="https://laws.e-gov.go.jp/law/411AC0000000042" target="_blank" rel="noopener">行政機関の保有する情報の公開に関する法律 第5条・第13条（国の機関の法律。町は町の条例によります）</a></li><li><a href="https://laws.e-gov.go.jp/law/339AC0000000170" target="_blank" rel="noopener">電気事業法 第27条の27・第42条・第43条・第48条（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/407M50000400077" target="_blank" rel="noopener">電気事業法施行規則 別表第二（出力1万kW以上か容量8万kWh以上の区切り）（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/326AC1000000249" target="_blank" rel="noopener">森林法 第10条の2・第10条の8（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/326CO0000000276" target="_blank" rel="noopener">森林法施行令 第2条の3（林地開発の面積の区切り）（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/326M50010000054" target="_blank" rel="noopener">森林法施行規則 第9条（伐採の届出の時期）（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/414AC0000000053" target="_blank" rel="noopener">土壌汚染対策法 第4条（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/414M60001000029" target="_blank" rel="noopener">土壌汚染対策法施行規則 第22条（3,000㎡の区切り）（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/325AC0100000214" target="_blank" rel="noopener">文化財保護法 第93条（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/416AC0000000110" target="_blank" rel="noopener">景観法 第16条・第18条（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/343AC0000000100" target="_blank" rel="noopener">都市計画法 第4条・第29条（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/343AC0000000098" target="_blank" rel="noopener">騒音規制法 第5条・第14条・第21条（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/343CO0000000324" target="_blank" rel="noopener">騒音規制法施行令 別表第一（定格7.5kW以上の送風機など）（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/351AC0000000064" target="_blank" rel="noopener">振動規制法 第14条（e-Gov法令検索。2026年12月25日に確認）</a></li><li><a href="https://laws.e-gov.go.jp/law/336AC0000000191" target="_blank" rel="noopener">宅地造成及び特定盛土等規制法 第11条・第12条・第27条・第29条・第30条（e-Gov法令検索。2026年12月25日に確認）</a></li></ul></div>
+<p class="tp-note">この書式は、だれでも無料で使えます。自分の会社に合わせて直して使ってください。法律の助言ではないので、使う前に、弁護士など専門の方と、市町村や電力会社の窓口で確かめてください。使った結果について、当社は責任を負えません。</p>
+</div>
+
+<!-- ScienceX Footer — self-contained -->
+<style>
+  .scix-footer * { margin: 0; padding: 0; box-sizing: border-box; }
+  .scix-footer { background-color: #1F2A48; color: rgba(255,255,255, 0.85); font-family: 'Noto Sans JP', sans-serif; font-weight: 300; font-size: 12.5px; line-height: 1.9; padding: 44px 28px 32px; width: 100%; }
+  .scix-footer-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .scix-footer-logo img { height: 48px; width: auto; display: block; opacity: 0.95; }
+  .scix-footer-info { text-align: center; }
+  .scix-footer-copyright { font-size: 11px; letter-spacing: 0.04em; color: rgba(255,255,255, 0.55); margin-top: 20px; }
+  .scix-footer-company { font-size: 12.5px; line-height: 2; color: rgba(255,255,255, 0.8); }
+  .scix-footer-company .company-name { font-weight: 500; font-size: 13.5px; color: rgba(255,255,255, 0.92); margin-bottom: 2px; }
+  .scix-footer-company .representative { margin-top: 4px; color: rgba(255,255,255, 0.6); font-size: 12px; }
+  .scix-footer-company a { color: rgba(255,255,255, 0.8); text-decoration: none; transition: color 0.2s ease; }
+  .scix-footer-company a:hover { color: #C49A3C; }
+  .scix-footer-divider { width: 60px; border: none; border-top: 1px solid rgba(255,255,255, 0.12); margin: 0 auto; }
+</style>
+<footer class="scix-footer">
+  <div class="scix-footer-inner">
+    <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
+      <img width="300" height="118" src="/img/logo-white.png" alt="ScienceX サイエンスエックス株式会社" loading="lazy" />
+    </a>
+    <hr class="scix-footer-divider" />
+    <div class="scix-footer-info">
+      <div class="scix-footer-company">
+        <div class="company-name">サイエンスエックス株式会社</div>
+        〒103-0016 東京都中央区日本橋小網町8-2<br>
+        BIZMARKS日本橋茅場町<br>
+        TEL: <a href="tel:0366913484">03-6691-3484</a><br>
+        MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
+        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+      </div>
+      <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
+        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
+        <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
+        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
+        <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
+        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
+        <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
+        <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
+        <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
+        <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
+        <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
+        <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
+        <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
+        <!-- scix-ft-dest:begin -->
+        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
+        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
+        <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
+        <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
+        <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>
+        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
+        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
+        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
+        <!-- scix-ft-dest:end -->
+        <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
+      </div>
+      <div class="scix-footer-copyright">
+        &copy; 2025–2026 Science X Inc. All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
