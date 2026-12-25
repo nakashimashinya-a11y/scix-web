@@ -41,9 +41,9 @@ DATA = os.path.join(ROOT, "research", "earnings", "data.json")
 PATH = {"ja": "/research/earnings", "en": "/en/research/earnings"}
 AREA_ORDER = ["北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州"]   # 決まった順（値で並べ替えない）
 COMBOS = ["%d%d%d%d" % (p, c, s, w) for p in (1, 0) for c in (1, 0) for s in (1, 0) for w in (1, 0)][:-1]   # 一次・複合・二次三次・卸 の on/off（"0000" は持たない）
-# 色は COLUMN 56 の円グラフと同じ（一次 #257de0・複合 #00b894・二次三次 #f47230〔二次②の色〕・卸 #4a4a4a・容量 #e3e3e3 に #8A8A8A の斜線）。
-# dataviz の validate_palette.js で検査: 青・緑・橙は色の弱い型でも見分けられる（差 12.6 以上）・灰の卸は「灰に見える」のが狙い・容量は斜線で見分ける。
-C_P, C_C, C_S, C_W, C_K, C_K2 = "#257de0", "#00b894", "#f47230", "#4a4a4a", "#e3e3e3", "#8A8A8A"
+# 色は COLUMN 56 の円グラフと同じ（一次 #257de0・複合 #00b894・二次三次 #f47230〔二次②の色〕・卸 #4a4a4a・容量 #0E7490）。合計は紫紅 #B0247E・画面の操作は紺 #1F2A48（2026-12-25 1つの色は1つの意味）。
+# dataviz の validate_palette.js で検査: 青・緑・橙は色の弱い型でも見分けられる（差 12.6 以上）・灰の卸は「灰に見える」のが狙い・容量は青緑で、棒の右端に並ぶ。
+C_P, C_C, C_S, C_W, C_K, C_K2 = "#257de0", "#00b894", "#f47230", "#4a4a4a", "#0E7490", "#0E7490"
 SOURCES = [
     ("https://www.eprx.or.jp/information/results.php", eprx_credit.credit("ja") + "（EPRX 取引結果）", eprx_credit.credit("en") + " (EPRX trading results)"),
     ("https://www.jepx.jp/", "日本卸電力取引所（JEPX）スポット市場 取引結果", "JEPX day-ahead spot results"),
@@ -215,18 +215,18 @@ html[lang="en"] .er-wrap{--tw:6.6em}
 .er-chk input:checked~.tick::after{content:"\\2713"}
 .er-chk input:not(:checked)~.sw{opacity:.35}
 .er-chk:has(input:not(:checked)){color:#8C8C8C;border-color:#E3E8F2}
-.er-chk input:focus-visible~.tick{outline:2px solid #F97316;outline-offset:2px}
+.er-chk input:focus-visible~.tick{outline:2px solid #1F2A48;outline-offset:2px}
 .er-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
 .er-tab{padding:9px 16px;border:1.5px solid #D2DCF2;border-radius:10px;background:#fff;font:inherit;font-size:.9rem;font-weight:700;color:#1F2A48;cursor:pointer}
 .er-tab[aria-selected="true"]{background:#1F2A48;border-color:#1F2A48;color:#fff}
-.er-tab:focus-visible,.er-nav button:focus-visible,.er-area:focus-visible,.er-nav select:focus-visible{outline:2px solid #F97316;outline-offset:2px}
+.er-tab:focus-visible,.er-nav button:focus-visible,.er-area:focus-visible,.er-nav select:focus-visible{outline:2px solid #1F2A48;outline-offset:2px}
 .er-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
 .er-nav button{width:40px;height:40px;border:1.5px solid #D2DCF2;border-radius:10px;background:#fff;font-size:1rem;color:#1F2A48;cursor:pointer}
 .er-nav button:disabled{opacity:.35;cursor:default}
 .er-nav select{height:40px;padding:0 10px;border:1.5px solid #D2DCF2;border-radius:10px;background:#fff;font:inherit;font-size:.95rem;font-weight:700;color:#1F2A48}
 .er-areas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .er-area{padding:7px 12px;border:1.5px solid #D2DCF2;border-radius:999px;background:#fff;font:inherit;font-size:.86rem;font-weight:700;color:#1F2A48;cursor:pointer}
-.er-area[aria-pressed="true"]{background:#257de0;border-color:#257de0;color:#fff}
+.er-area[aria-pressed="true"]{background:#1F2A48;border-color:#1F2A48;color:#fff}
 .er-card{background:#fff;border:1px solid #E3E8F2;border-radius:18px;box-shadow:0 8px 22px rgba(31,42,72,.06);padding:18px 18px 12px;position:relative}
 .er-cap{font-size:.95rem;font-weight:700;color:#1F2A48;margin:0 0 2px}
 .er-sub{font-size:.8rem;color:var(--text-3);margin:0 0 8px}
@@ -235,17 +235,17 @@ html[lang="en"] .er-wrap{--tw:6.6em}
 .er-ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;transition:left .4s ease}
 .er-rows{list-style:none;padding:0;margin:0}
 .er-row{display:grid;grid-template-columns:var(--lw) 1fr var(--tw);gap:8px;align-items:center;min-height:34px;padding:3px 0;border-radius:8px;cursor:default;outline:none}
-.er-row:hover,.er-row:focus-visible,.er-row.on{background:#F3F6FD}
-.er-row:focus-visible{box-shadow:0 0 0 2px #F97316}
+.er-row:hover,.er-row:focus-visible,.er-row.on{background:#EEF0F5}
+.er-row:focus-visible{box-shadow:0 0 0 2px #1F2A48}
 .er-lab{font-size:.86rem;font-weight:700;color:#1F2A48;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
 .er-track{position:relative;height:22px}
 .er-grid{position:absolute;top:-3px;bottom:-3px;width:1px;background:#EEF1F6;transition:left .4s ease}
 .er-zero{position:absolute;top:-5px;bottom:-5px;width:1.5px;background:#9AA6BF;transition:left .4s ease}
 .er-seg{position:absolute;top:0;height:100%;transition:left .4s ease,width .4s ease;border-right:1px solid #fff}
 .er-seg.s0{background:#257de0}.er-seg.s1{background:#00b894}.er-seg.s2{background:#f47230}.er-seg.s3{background:#4a4a4a}
-.er-seg.s4,.er-chk .sw.s4{background:repeating-linear-gradient(135deg,#e3e3e3 0 3px,#8A8A8A 3px 4.2px)}
+.er-seg.s4,.er-chk .sw.s4{background:#0E7490}
 .er-chk .sw.s0{background:#257de0}.er-chk .sw.s1{background:#00b894}.er-chk .sw.s2{background:#f47230}.er-chk .sw.s3{background:#4a4a4a}
-.er-tot{font-size:.86rem;font-weight:700;color:#1F2A48;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.er-tot{font-size:.86rem;font-weight:700;color:#B0247E;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .er-tip{position:absolute;z-index:5;pointer-events:none;background:#fff;border:1px solid #D2DCF2;border-radius:12px;box-shadow:0 12px 28px rgba(31,42,72,.16);padding:10px 14px;font-size:.82rem;line-height:1.7;min-width:200px;opacity:0;transition:opacity .12s}
 .er-tip.show{opacity:1}
 .er-tip .h{font-weight:700;color:#1F2A48;margin-bottom:2px}
@@ -254,7 +254,7 @@ html[lang="en"] .er-wrap{--tw:6.6em}
 .er-tip .r b{margin-left:auto;font-variant-numeric:tabular-nums;color:#1F2A48}
 .er-tip .r.off{color:#B0B6C0}
 .er-tip .r.off b{color:#B0B6C0;font-weight:400}
-.er-tip .t{border-top:1px solid #E3E8F2;margin-top:4px;padding-top:4px;font-weight:700;display:flex}
+.er-tip .t{border-top:1px solid #E3E8F2;margin-top:4px;padding-top:4px;font-weight:700;display:flex;color:#B0247E}
 .er-tip .t b{margin-left:auto}
 .er-hint{font-size:.78rem;color:var(--text-3);margin:8px 0 0}
 .er-notes{max-width:760px;padding-left:1.2em;margin:0;font-size:.86rem;line-height:1.9;color:#24304A}
@@ -271,7 +271,7 @@ JS = r"""
 var D=JSON.parse(document.getElementById('er-data').textContent);
 var L=JSON.parse(document.getElementById('er-text').textContent);
 var EN=document.documentElement.lang==='en';
-var COL=['#257de0','#00b894','#f47230','#4a4a4a','repeating-linear-gradient(135deg,#e3e3e3 0 3px,#8A8A8A 3px 4.2px)'];
+var COL=['#257de0','#00b894','#f47230','#4a4a4a','#0E7490'];
 var COMBOS=D.combos;
 var NK=5;
 var on=[true,true,true,true,true];
