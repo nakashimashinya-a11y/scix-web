@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-26",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 317,
+  "projectCount": 316,
   "projects": [
+    {
+      "id": "HV-824",
+      "area": "九州",
+      "pref": "宮崎県",
+      "voltage": "高圧",
+      "mw": 2.0,
+      "mwh": 8.0,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": 5,
+      "leadBasis": "unspecified",
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "完成渡し",
+      "firstSeen": "2026-12-26",
+      "updatedAt": null
+    },
     {
       "id": "HV-822",
       "area": "東京",
@@ -2725,23 +2742,6 @@
       "updatedAt": "2026-11-20"
     },
     {
-      "id": "HV-601",
-      "area": "東京",
-      "pref": "栃木県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 8,
-      "leadBasis": "unspecified",
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-11-20",
-      "updatedAt": null
-    },
-    {
       "id": "SHV-596",
       "area": "九州",
       "pref": "佐賀県",
@@ -4882,23 +4882,6 @@
       "scheme": "完成渡し",
       "firstSeen": "2026-07-20",
       "updatedAt": null
-    },
-    {
-      "id": "HV-283",
-      "area": "九州",
-      "pref": "大分県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.1,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "負担金確定",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-07-20",
-      "updatedAt": "2026-11-22"
     },
     {
       "id": "HV-279",
