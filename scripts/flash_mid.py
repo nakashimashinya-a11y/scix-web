@@ -37,7 +37,18 @@ MAJOR = 5             # 需給実績がこの数の管区でそろった最新�
 WIN = 3               # 図3の「高い時間帯」の長さ（時間）
 LV_Q = (0.15, 0.35, 0.55, 0.75, 0.90, 0.97)
 LV_NICE = [0.3, 0.5, 0.7, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 60, 80, 100, 150, 200]
-LV_COL = ["#EAF1FD", "#CBDCF9", "#A3C0F2", "#7399E6", "#4470D2", "#2546A0", "#122457"]      # 1つの色の濃さ（濃いほど高い・明るさの順がそのまま段の順）
+# 色（2026-12-25 1つの色は1つの意味）: 待機の種類は市場の色、電気の値段（卸電力市場）は濃い灰
+TYPE_COL = {"1-0": "#257de0", "1-1": "#257de0", "2-1": "#f47230", "2-2": "#f47230", "3-1": "#6a4ce2", "3-2": "#f2a600", "4-0": "#00b894", "j": "#4a4a4a"}
+
+
+def shades(col):
+    """1つの色の濃さ7段（濃いほど高い・明るさの順がそのまま段の順）。5段目がその色のまま、後の2段は黒に寄せる。"""
+    v = [int(col[i:i + 2], 16) for i in (1, 3, 5)]
+    mix = lambda to, t: "#%02x%02x%02x" % tuple(round(x + (to - x) * t) for x in v)  # noqa: E731
+    return [mix(255, 0.90), mix(255, 0.74), mix(255, 0.54), mix(255, 0.28), col, mix(0, 0.34), mix(0, 0.64)]
+
+
+LV_COL = {c: shades(x) for c, x in TYPE_COL.items()}
 _CACHE = {}
 
 
@@ -430,7 +441,7 @@ def figs23(S, mk, lang, codes, shorts, last=None):
     pym = _iso(ym + "-01", -1)[:7]
     pdays = [x for x in sorted(have) if x[:7] == pym]
     pfull = len(pdays) == _d(_iso(ym + "-01", -1)).day                     # 前の月は、全部の日がそろう時だけ平均を書く
-    out = {"x": xs, "d": [int(x[8:]) for x in xs], "w": [_d(x).weekday() for x in xs], "o": "".join("1" if is_off(x) else "0" for x in xs), "m0": m0,
+    out = {"x": xs, "d": [int(x[8:]) for x in xs], "w": [_d(x).weekday() for x in xs], "o": "".join("1" if is_off(x) else "0" for x in xs), "hd": "".join("1" if is_off(x) and _d(x).weekday() < 5 else "0" for x in xs), "m0": m0,
            "m": mon_word(ym, lang), "pm": mon_word(pym, lang), "last": day_word(last, lang), "v": {}, "r": {}, "g": {}, "c": {}, "k": {}, "h": {}, "t2": {}, "t3": {}}
 
     def month_avg(c, a, ds):
@@ -535,7 +546,7 @@ def build(d, lang, codes, shorts):
             got[k] = None
     if not any(got.values()):
         return None
-    return dict(got, ja=1 if lang == "ja" else 0, short=shorts, w=words(lang, got["f1"], got["e"], got["j"]), n=notes(lang, got["f1"], got["e"], got["j"]), col=LV_COL)
+    return dict(got, ja=1 if lang == "ja" else 0, short=shorts, w=words(lang, got["f1"], got["e"], got["j"]), n=notes(lang, got["f1"], got["e"], got["j"]), col=LV_COL, tc=TYPE_COL)
 
 
 def section(d, lang, codes, shorts):
@@ -591,7 +602,7 @@ CSS = """
 .fl-mid .m2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .fl-mid .mh{font-size:.88rem;color:var(--text-2);margin:0 0 8px;line-height:1.6}
 .fl-mid .mc{min-width:0;touch-action:pan-y;cursor:crosshair;border-radius:6px;-webkit-user-select:none;user-select:none}
-.fl-mid .mc:focus-visible{outline:3px solid #C2560A;outline-offset:3px}
+.fl-mid .mc:focus-visible{outline:3px solid #1F2A48;outline-offset:3px}
 .fl-mid .mc svg{display:block;width:100%;height:auto}
 .fl-mid .mc svg text{font-family:"Noto Sans JP","Hiragino Sans",sans-serif}
 .fl-mid .mx{background:#F5F8FC;border:1px solid #D6DEEA;border-radius:10px;padding:9px 12px;font-size:.84rem;line-height:1.45;color:var(--text-2)}
@@ -615,7 +626,11 @@ JS = r"""
 (function(){
   var box=document.getElementById('fl-mid-data'),R=document.getElementById('fl-mid');if(!box||!R)return;var M;try{M=JSON.parse(box.textContent);}catch(e){return;}
   var W=M.w,JA=!!M.ja,NS='http://www.w3.org/2000/svg',cur=null,at={},hd=[null,null];
-  var C={p:'#1B2A4A',u:'#7D8694',up:'#E3A3A6',dn:'#CFE0F2',s:'#7C93C0',m:'#3B4556',o:'#EBCB86',ol:'#B0862B',g:'#E6E9EF',t:'#4A5568',of:'#A9B9D8'};
+  // 色: 電気の値段＝濃い灰・待機＝その種類の色（tc）・使う量＝青灰・太陽光＝茶・選んだ所の印＝紺
+  var C={p:'#4a4a4a',n:'#1F2A48',u:'#7D8694',up:'#EBC9CC',dn:'#D9DEE6',m:'#7A8AA8',o:'#DCC5AF',ol:'#94602F',g:'#E6E9EF',t:'#4A5568'};
+  function tc(k){return M.tc[k]||C.n;}
+  function mix(c,to,t){return '#'+[1,3,5].map(function(i){var v=parseInt(c.substr(i,2),16);return ('0'+Math.round(v+(to-v)*t).toString(16)).slice(-2);}).join('');}
+  function dcol(F,i){return F.o.charAt(i)!=='1'?C.t:(F.w[i]===5&&F.hd.charAt(i)!=='1')?'#1D4ED8':'#C81E1E';}      // 日付の字: 土曜＝青・日曜と祝日＝赤
   function id(s){return document.getElementById(s);}
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
   function tx(p,x,y,s,o){o=o||{};var t=el('text',{x:x,y:y,'font-size':o.fs||11,fill:o.fill||C.t,'text-anchor':o.a||'middle','font-weight':o.fw||400},p);t.textContent=s;return t;}
@@ -642,7 +657,7 @@ JS = r"""
     var sb=(F.s[cur.code]||{})[cur.area]||null,w=wid(h),n=w<520,LM=n?34:44,RM=8,pwid=w-LM-RM,P1=n?130:158,P2=n?74:88,P3=n?92:108,cap=20,gap=10,hasM=!!A.m,y1=cap,y2=y1+P1+gap+cap,y3=y2+P2+gap+cap,bot=hasM?y3+P3:y2+P2,H=bot+22,s=svg(h,w,H),k,i;
     function X(t){return LM+t/24*pwid;}
     function KX(k){return X(k/2+0.25);}
-    function pan(y,ht,top,t){tx(s,2,y-7,t,{a:'start',fs:n?11:12,fw:700,fill:C.p});[0,0.5,1].forEach(function(r){var yy=y+ht-ht*r;el('line',{x1:LM,x2:w-RM,y1:yy,y2:yy,stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,yy+(r===1?8:r?4:0),tk(top*r),{a:'end',fs:10});});
+    function pan(y,ht,top,t){tx(s,2,y-7,t,{a:'start',fs:n?11:12,fw:700,fill:C.n});[0,0.5,1].forEach(function(r){var yy=y+ht-ht*r;el('line',{x1:LM,x2:w-RM,y1:yy,y2:yy,stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,yy+(r===1?8:r?4:0),tk(top*r),{a:'end',fs:10});});
       for(var q=3;q<24;q+=3)if(!n||q%6===0)el('line',{x1:X(q),x2:X(q),y1:y,y2:y+ht,stroke:C.g,'stroke-width':1},s);}
     // 上: 電気の値段と、ふだん
     var u=A.u,mx=Math.max.apply(null,A.p.concat(u||[])),top=nice(mx*1.04);function Y(v){return y1+P1-v/top*P1;}
@@ -654,27 +669,27 @@ JS = r"""
     // 中: 待機の値段（1時間ごとの平均）
     var bars=[],t2=1;if(sb){t2=nice(Math.max.apply(null,sb.map(function(v){return v||0;}).concat([0.1]))*1.04);}
     pan(y2,P2,t2,(n?M.short[cur.code]+(JA?'（待機）の値段・円/kW・30分':' standby, yen/kW·30 min'):W.s+(JA?'｜':' | ')+M.short[cur.code]));
-    if(sb){for(i=0;i<24;i++){if(!ok(sb[i])){el('circle',{cx:X(i+0.5),cy:y2+P2-4,r:1.6,fill:'#9AA4B2'},s);bars.push(null);continue;}var bh=Math.max(1.5,sb[i]/t2*P2),bw=Math.min(24,pwid/24-2);bars.push(el('path',{d:rb(X(i+0.5)-bw/2,y2+P2-bh,bw,bh),fill:C.s},s));}}
+    if(sb){for(i=0;i<24;i++){if(!ok(sb[i])){el('circle',{cx:X(i+0.5),cy:y2+P2-4,r:1.6,fill:'#9AA4B2'},s);bars.push(null);continue;}var bh=Math.max(1.5,sb[i]/t2*P2),bw=Math.min(24,pwid/24-2);bars.push(el('path',{d:rb(X(i+0.5)-bw/2,y2+P2-bh,bw,bh),fill:mix(tc(cur.code),255,.42)},s));}}
     else tx(s,LM+pwid/2,y2+P2/2+4,W.nd,{fs:12});
     // 下: 電気を使う量と、太陽光の発電
     var t3=1,q1=id('mid-q1');q1.hidden=!A.n;q1.textContent=!A.n?'':(JA?'電気を使う量と太陽光の発電: ':'Electricity use and solar output: ')+(A.n||'');
     if(hasM){t3=nice(Math.max.apply(null,A.m.concat(A.o))*1.04);var Y3=function(v){return y3+P3-v/t3*P3;};
-      tx(s,2,y3-7,W.m,{a:'start',fs:n?11:12,fw:700,fill:C.p});[0,0.5,1].forEach(function(r){var yy=y3+P3-P3*r;el('line',{x1:LM,x2:w-RM,y1:yy,y2:yy,stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,yy+(r===1?8:r?4:0),JA?tk(t3*r):String(+(t3*r/100).toFixed(1)),{a:'end',fs:10});});
+      tx(s,2,y3-7,W.m,{a:'start',fs:n?11:12,fw:700,fill:C.n});[0,0.5,1].forEach(function(r){var yy=y3+P3-P3*r;el('line',{x1:LM,x2:w-RM,y1:yy,y2:yy,stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,yy+(r===1?8:r?4:0),JA?tk(t3*r):String(+(t3*r/100).toFixed(1)),{a:'end',fs:10});});
       for(k=3;k<24;k+=3)if(!n||k%6===0)el('line',{x1:X(k),x2:X(k),y1:y3,y2:y3+P3,stroke:C.g,'stroke-width':1},s);
       var so=A.o.map(function(v,k){return [KX(k),Y3(v)];});el('path',{d:'M'+KX(0).toFixed(1)+' '+(y3+P3)+'L'+line(so).slice(1)+'L'+KX(47).toFixed(1)+' '+(y3+P3)+'Z',fill:C.o},s);
       el('path',{d:line(so),fill:'none',stroke:C.ol,'stroke-width':1.3},s);el('path',{d:line(A.m.map(function(v,k){return [KX(k),Y3(v)];})),fill:'none',stroke:C.m,'stroke-width':2.2,'stroke-linejoin':'round'},s);}
     for(k=0;k<=24;k+=n?6:3)tx(s,X(k),bot+15,JA?k+'時':k+':00',{fs:10.5,a:k===0?'start':k===24?'end':'middle'});
-    var vl=el('path',{fill:'none',stroke:'#C2560A','stroke-width':1.5},s),c1=el('circle',{r:4.5,fill:C.p,stroke:'#fff','stroke-width':2},s),c3=hasM?el('circle',{r:4.5,fill:C.m,stroke:'#fff','stroke-width':2},s):null;
+    var vl=el('path',{fill:'none',stroke:C.n,'stroke-width':1.5},s),c1=el('circle',{r:4.5,fill:C.p,stroke:'#fff','stroke-width':2},s),c3=hasM?el('circle',{r:4.5,fill:C.m,stroke:'#fff','stroke-width':2},s):null;
     var key='1'+cur.area;if(at.k1!==key){at.k1=key;at.i1=A.i;}
     function show(){var i=at.i1,x=KX(i),hh=Math.floor(i/2),o=[],d;vl.setAttribute('d',[[y1,P1],[y2,P2]].concat(hasM?[[y3,P3]]:[]).map(function(q){return 'M'+x.toFixed(1)+' '+q[0]+'v'+q[1];}).join(''));c1.setAttribute('cx',x);c1.setAttribute('cy',Y(A.p[i]));if(c3){c3.setAttribute('cx',x);c3.setAttribute('cy',Y3(A.m[i]));}
-      bars.forEach(function(b,k){if(b)b.setAttribute('fill',k===hh?C.p:C.s);});
+      bars.forEach(function(b,k){if(b)b.setAttribute('fill',k===hh?tc(cur.code):mix(tc(cur.code),255,.42));});
       function row(a,b){o.push([a,b]);}
       row(W.bp,yn(A.p[i],JA?'/kWh':'/kWh'));if(u){d=Math.round((A.p[i]-u[i])*100)/100;row(W.bd,Math.abs(d)<0.005?W.eq:yn(Math.abs(d))+(JA?' ':' ')+(d>0?W.hi:W.lo));}
       row(W.bs+(JA?'（'+hh+'時台）':' ('+hr(hh)+')'),sb?(ok(sb[hh])?yn(sb[hh]):W.nb):W.ny);var ny=cur.area==='all'?W.na:W.ny;row(W.bm,hasM?pw(A.m[i]):ny);row(W.bo,hasM?pw(A.o[i]):ny);
       var t=hhmm(i)+(JA?'〜':'–')+hhmm(i+1);id('mid-x1').innerHTML='<p class="h">'+t+'</p>'+o.map(function(q){return '<div class="r"><span>'+esc(q[0])+'</span><b>'+esc(q[1])+'</b></div>';}).join('');
       sl(h,W.as,0,47,i,t+' '+o.map(function(q){return q[0]+' '+q[1];}).join(JA?'、':', '));}
     g1={show:show,n:48,pick:function(x){return Math.max(0,Math.min(47,Math.floor((x*w-LM)/pwid*48)));}};show();
-    id('mid-l1').innerHTML='<span>'+sw('height:0;border-top:3px solid '+C.p)+W.bp+'</span>'+(u?'<span>'+sw('width:22px;height:0;border-radius:0;border-top:2px dashed '+C.u)+W.u+'</span><span>'+sw('background:'+C.up)+W.up+'</span><span>'+sw('background:'+C.dn)+W.dn+'</span>':'')+'<span>'+sw('background:'+C.s)+W.bs+'</span>'+(hasM?'<span>'+sw('height:0;border-top:3px solid '+C.m)+W.bm+'</span><span>'+sw('background:'+C.o+';border-top:2px solid '+C.ol)+W.bo+'</span>':'');}
+    id('mid-l1').innerHTML='<span>'+sw('height:0;border-top:3px solid '+C.p)+W.bp+'</span>'+(u?'<span>'+sw('width:22px;height:0;border-radius:0;border-top:2px dashed '+C.u)+W.u+'</span><span>'+sw('background:'+C.up)+W.up+'</span><span>'+sw('background:'+C.dn)+W.dn+'</span>':'')+'<span>'+sw('background:'+mix(tc(cur.code),255,.42))+W.bs+'</span>'+(hasM?'<span>'+sw('height:0;border-top:3px solid '+C.m)+W.bm+'</span><span>'+sw('background:'+C.o+';border-top:2px solid '+C.ol)+W.bo+'</span>':'');}
   function rb(x,y,w,h){var r=Math.min(3,w/2,h);return 'M'+x.toFixed(1)+' '+(y+h).toFixed(1)+'v'+(-(h-r)).toFixed(1)+'q0 '+(-r)+' '+r+' '+(-r)+'h'+(w-2*r).toFixed(1)+'q'+r+' 0 '+r+' '+r+'v'+(h-r).toFixed(1)+'z';}
   function sl(h,lab,a,b,v,t){h.setAttribute('role','slider');h.setAttribute('aria-label',lab);h.setAttribute('aria-valuemin',a);h.setAttribute('aria-valuemax',b);h.setAttribute('aria-valuenow',v);h.setAttribute('aria-valuetext',t);}
 
@@ -684,20 +699,20 @@ JS = r"""
   // 図2: 今月の毎日の値段と、先月の平均
   var g2=null;
   function f2_(){var q=src(),fig=id('mid-f2'),h=id('mid-c2');fig.hidden=!q;if(!q)return;id('mid-t2').textContent=q.t2;id('mid-n2').textContent=M.n['2'+cur.mk]||'';
-    var F=q.F,v=q.v,N=v.length,w=wid(h),n=w<430,LM=n?30:38,RM=n?6:8,P=window.innerWidth>=980?Math.max(230,Math.min(390,N*14+30)):n?170:250,y0=22,H=y0+P+(F.m0?34:20),pwid=w-LM-RM,sl_=pwid/N,mx=Math.max.apply(null,v.map(function(z){return z||0;}).concat([q.r||0,0.1])),top=nice(mx*1.08),s=svg(h,w,H),i;
+    var F=q.F,v=q.v,N=v.length,w=wid(h),n=w<430,LM=n?30:38,RM=n?6:8,P=window.innerWidth>=980?Math.max(230,Math.min(390,N*14+30)):n?170:250,y0=22,H=y0+P+(F.m0?34:20),pwid=w-LM-RM,sl_=pwid/N,mx=Math.max.apply(null,v.map(function(z){return z||0;}).concat([q.r||0,0.1])),top=nice(mx*1.08),s=svg(h,w,H),dc=tc(cur.mk==='e'?cur.code:'j'),of=mix(dc,255,.55),i;
     function Y(z){return y0+P-z/top*P;}function X(i){return LM+(i+0.5)*sl_;}
     tx(s,2,11,unit(),{a:'start',fs:10.5});
     [0,0.5,1].forEach(function(r){el('line',{x1:LM,x2:w-RM,y1:Y(top*r),y2:Y(top*r),stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,Y(top*r)+4,tk(top*r),{a:'end',fs:10});});
-    var bw=Math.max(3,Math.min(24,sl_-2)),B=v.map(function(z,i){if(!ok(z)){el('circle',{cx:X(i),cy:y0+P-4,r:1.6,fill:'#9AA4B2'},s);return null;}var bh=Math.max(1.5,z/top*P);return el('path',{d:rb(X(i)-bw/2,y0+P-bh,bw,bh),fill:F.o.charAt(i)==='1'?C.of:'#3F5C94'},s);});
-    if(ok(q.r)){el('line',{x1:LM,x2:w-RM,y1:Y(q.r),y2:Y(q.r),stroke:'#fff','stroke-width':3,opacity:.6},s);el('line',{x1:LM,x2:w-RM,y1:Y(q.r),y2:Y(q.r),stroke:'#8A6420','stroke-width':1.8,'stroke-dasharray':'6 4'},s);}
-    var st=sl_>=17?1:sl_>=9?2:5;for(i=0;i<N;i++)if((F.m0?i<F.m0?i%st===0:(F.d[i]-1)%st===0:(F.d[i]-1)%st===0))tx(s,X(i),y0+P+14,F.d[i],{fs:10});
+    var bw=Math.max(3,Math.min(24,sl_-2)),B=v.map(function(z,i){if(!ok(z)){el('circle',{cx:X(i),cy:y0+P-4,r:1.6,fill:'#9AA4B2'},s);return null;}var bh=Math.max(1.5,z/top*P);return el('path',{d:rb(X(i)-bw/2,y0+P-bh,bw,bh),fill:F.o.charAt(i)==='1'?of:dc},s);});
+    if(ok(q.r)){el('line',{x1:LM,x2:w-RM,y1:Y(q.r),y2:Y(q.r),stroke:'#fff','stroke-width':3,opacity:.6},s);el('line',{x1:LM,x2:w-RM,y1:Y(q.r),y2:Y(q.r),stroke:'#222B3A','stroke-width':1.8,'stroke-dasharray':'6 4'},s);}
+    var st=sl_>=17?1:sl_>=9?2:5;for(i=0;i<N;i++)if((F.m0?i<F.m0?i%st===0:(F.d[i]-1)%st===0:(F.d[i]-1)%st===0))tx(s,X(i),y0+P+14,F.d[i],{fs:10,fill:dcol(F,i)});
     if(F.m0){var dx=LM+F.m0*sl_;divide(s,F,dx,y0-4,y0+P+30);tx(s,dx-5,y0+P+29,F.pm,{a:'end',fs:10.5,fw:700});tx(s,dx+5,y0+P+29,F.m,{a:'start',fs:10.5,fw:700});}
-    var mk=el('path',{fill:'none',stroke:'#C2560A','stroke-width':2},s),lb=tx(s,0,0,'',{fs:11.5,fw:800,fill:C.p});lb.setAttribute('stroke','#fff');lb.setAttribute('stroke-width','4');lb.setAttribute('paint-order','stroke');
+    var mk=el('path',{fill:'none',stroke:C.n,'stroke-width':2},s),lb=tx(s,0,0,'',{fs:11.5,fw:800,fill:C.n});lb.setAttribute('stroke','#fff');lb.setAttribute('stroke-width','4');lb.setAttribute('paint-order','stroke');
     var key=cur.mk;if(at.k2!==key){at.k2=key;at.i2=N-1;}
     function show(){var i=at.i2,z=v[i],y=ok(z)?Y(z):y0+P-8;mk.setAttribute('d','M'+(X(i)-bw/2-1.5)+' '+(y0+P)+'V'+(y-1.5)+'H'+(X(i)+bw/2+1.5)+'V'+(y0+P)+'Z');lb.textContent=ok(z)?f2(z):'';var tw=17;lb.setAttribute('x',Math.max(LM+tw,Math.min(w-RM-tw,X(i))));lb.setAttribute('y',y-6);
       var t=dayw(F,i)+' '+(ok(z)?yn(z):W.nb)+(F.o.charAt(i)==='1'?(JA?'・':' · ')+W.of:'');id('mid-x2').textContent=t;sl(h,W.a2,0,N-1,i,t);}
     g2={show:show,n:N,pick:function(x){return Math.max(0,Math.min(N-1,Math.floor((x*w-LM)/sl_)));}};show();
-    id('mid-l2').innerHTML='<span>'+sw('background:#3F5C94')+W.wk+'</span><span>'+sw('background:'+C.of)+W.of+'</span>'+(ok(q.r)?'<span>'+sw('width:22px;height:0;border-radius:0;border-top:2px dashed #8A6420')+F.pm+W.av+' '+yn(q.r)+'</span>':'');}
+    id('mid-l2').innerHTML='<span>'+sw('background:'+dc)+W.wk+'</span><span>'+sw('background:'+of)+W.of+'</span>'+(ok(q.r)?'<span>'+sw('width:22px;height:0;border-radius:0;border-top:2px dashed #222B3A')+F.pm+W.av+' '+yn(q.r)+'</span>':'');}
 
   // 図3: 日×時間の色の表（段だけを持つ）
   var g3=null;
@@ -705,20 +720,20 @@ JS = r"""
   function f3(){var q=src(),fig=id('mid-f3'),h=id('mid-c3');fig.hidden=!q;if(!q)return;id('mid-t3').textContent=q.t3;id('mid-n3').textContent=M.n['3'+cur.mk]||'';
     var F=q.F,N=F.x.length,w=wid(h),n=w<430,LM=n?34:44,RM=4,ch=n?14:Math.max(13,Math.min(18,Math.floor(300/N))),y0=26,cw=(w-LM-RM)/24,H=y0+N*ch+20,s=svg(h,w,H),i,k,l,D={},L=q.g.length,c;
     for(i=0;i<N;i++){for(k=0;k<24;k++){c=q.s.charAt(i*25+k);if(c==='.'){el('circle',{cx:LM+(k+0.5)*cw,cy:y0+(i+0.5)*ch,r:1.3,fill:'#9AA4B2'},s);continue;}D[c]=(D[c]||'')+'M'+(LM+k*cw).toFixed(1)+' '+(y0+i*ch)+'h'+(cw-1).toFixed(1)+'v'+(ch-1)+'h'+(-(cw-1)).toFixed(1)+'z';}
-      tx(s,LM-5,y0+(i+0.5)*ch+3.8,F.d[i]+' '+W.wd[F.w[i]].slice(0,n?2:3),{a:'end',fs:n?9:9.5,fw:F.o.charAt(i)==='1'?800:400,fill:F.o.charAt(i)==='1'?'#8A6420':C.t});}
+      tx(s,LM-5,y0+(i+0.5)*ch+3.8,F.d[i]+' '+W.wd[F.w[i]].slice(0,n?2:3),{a:'end',fs:n?9:9.5,fw:F.o.charAt(i)==='1'?800:400,fill:dcol(F,i)});}
     for(l=0;l<=L;l++)if(D[l])el('path',{d:D[l],fill:col(l,L)},s);
-    if(F.m0)el('line',{x1:2,x2:w-RM,y1:y0+F.m0*ch-0.5,y2:y0+F.m0*ch-0.5,stroke:'#1B2A4A','stroke-width':1.5},s);
-    if(q.h>=0){var xa=LM+q.h*cw,xb=LM+(q.h+3)*cw-1;el('path',{d:'M'+xa+' '+(y0-3)+'v-5H'+xb+'v5',fill:'none',stroke:'#C2560A','stroke-width':2},s);var tw=JA?66:78;tx(s,Math.max(LM+tw,Math.min(w-RM-tw,(xa+xb)/2)),y0-12,W.w3,{fs:10.5,fw:700,fill:'#8F3F06'});}
+    if(F.m0)el('line',{x1:2,x2:w-RM,y1:y0+F.m0*ch-0.5,y2:y0+F.m0*ch-0.5,stroke:C.n,'stroke-width':1.5},s);
+    if(q.h>=0){var xa=LM+q.h*cw,xb=LM+(q.h+3)*cw-1;el('path',{d:'M'+xa+' '+(y0-3)+'v-5H'+xb+'v5',fill:'none',stroke:C.n,'stroke-width':2},s);var tw=JA?66:78;tx(s,Math.max(LM+tw,Math.min(w-RM-tw,(xa+xb)/2)),y0-12,W.w3,{fs:10.5,fw:700,fill:C.n});}
     for(k=0;k<=24;k+=n?6:3)tx(s,LM+k*cw,H-5,JA?k+'時':k+':00',{fs:10.5,a:k===24?'end':k===0?'start':'middle'});
-    var mk=el('rect',{width:cw+1,height:ch+1,fill:'none',stroke:'#C2560A','stroke-width':2.2},s);
+    var mk=el('rect',{width:cw+1,height:ch+1,fill:'none',style:'filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)',stroke:C.n,'stroke-width':2.2},s);
     var key=cur.mk+q.c+cur.area;if(at.k3!==key){at.k3=key;at.i3=q.k?q.k.slice():[N-1,17];}
     function show(){var a=at.i3,c=q.s.charAt(a[0]*25+a[1]);mk.setAttribute('x',LM+a[1]*cw-1);mk.setAttribute('y',y0+a[0]*ch-1);
       var top=q.k&&q.k[0]===a[0]&&q.k[1]===a[1];id('mid-x3').textContent=dayw(F,a[0])+' '+hr(a[1])+(JA?'は ':': ')+(c==='.'?W.nb:rg(q.g,+c))+(top?(JA?'（いちばん高い時間）':' (the dearest hour)'):'');}
     g3={show:show,n:N,pick2:function(x,y){return [Math.max(0,Math.min(N-1,Math.floor((y*H-y0)/ch))),Math.max(0,Math.min(23,Math.floor((x*w-LM)/cw)))];}};
     h.setAttribute('role','group');h.setAttribute('aria-label',W.a3);show();
-    var lg='';for(l=0;l<=L;l++)lg+='<span>'+sw('background:'+col(l,L)+';border:1px solid #9FB0CC')+esc(rg(q.g,l))+'</span>';
+    var lg='';for(l=0;l<=L;l++)lg+='<span>'+sw('background:'+col(l,L)+';border:1px solid #B7BDC7')+esc(rg(q.g,l))+'</span>';
     if(q.s.indexOf('.')>=0)lg+='<span>'+sw('width:5px;height:5px;border-radius:3px;background:#9AA4B2')+W.no+'</span>';id('mid-l3').innerHTML=lg;}
-  function col(l,L){var K=M.col;return K[L>=K.length-1?l:Math.round(l*(K.length-1)/L)];}
+  function col(l,L){var K=M.col[cur.mk==='e'?cur.code:'j'];return K[L>=K.length-1?l:Math.round(l*(K.length-1)/L)];}
 
   function pos(h,ev){var r=h.querySelector('svg').getBoundingClientRect();return [(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height];}
   function wire(i,fn,key){var h=id('mid-c'+i),dn=false;function go(ev){if(!h.querySelector('svg'))return;try{fn(pos(h,ev));}catch(e){}}

@@ -351,7 +351,7 @@ def fig_sections(d, lang, figs, ver):
     many_e, many_j = n_all > 1, len(jd) > 1
     if J:
         lead = ("一次調整力は、周波数の変化を受けてすぐに出力を変える、いちばん速い種類の待機で、蓄電池がよく使われます。左が一次調整力の全体（蓄電池向けの枠の分を含む）、右がそのうちの蓄電池向けの枠です。"
-                "棒は日ごとの「申し込み ÷ 買う量」です。売り手の申し込みの量を、送配電会社が買う量で割った数です。金の棒は100%以上の日で、申し込みが買う量と同じか、それより多かった日です。線は日ごとの値段（平均）です。")
+                "棒は日ごとの「申し込み ÷ 買う量」です。売り手の申し込みの量を、送配電会社が買う量で割った数です。濃い青の棒は100%以上の日で、申し込みが買う量と同じか、それより多かった日です。線は日ごとの値段（平均）です。")
         fact = "%sの一次調整力は、送配電会社が買う量100に対して、申し込みが%s%sでした。値段（平均）は%s円%sでした。" % (
             EP, f(er["1-0"]["ratio"], 1, "%"), "（前月の全日は%s）" % f(p10.get("ratio"), 1, "%") if p10 else "", f(er["1-0"]["price"]),
             "（前月は%s円）" % f(p10.get("price")) if p10 else "")
@@ -360,11 +360,11 @@ def fig_sections(d, lang, figs, ver):
         if off:
             fact += "一次調整力（蓄電池向けの枠）は、買う量100に対して、申し込みが%s、値段（平均）が%s円%s。" % (f(er["1-1"]["ratio"], 1, ""), f(er["1-1"]["price"]),
                                                                    "で、100%%以上の日は%d日でした" % over("1-1") if many_e else "でした")
-        cap = "一次調整力の「申し込み ÷ 買う量」（棒）と値段（線）（%s・日ごと。左が一次調整力の全体、右がそのうちの蓄電池向けの枠。金の棒は100%%以上の日）" % EPY
+        cap = "一次調整力の「申し込み ÷ 買う量」（棒）と値段（線）（%s・日ごと。左が一次調整力の全体、右がそのうちの蓄電池向けの枠。濃い青の棒は100%%以上の日）" % EPY
         ttl = "一次調整力の「申し込み ÷ 買う量」と値段（1日から毎日）"
     else:
         lead = ("Primary reserve is the fastest type of standby, responding to frequency changes within seconds, and batteries are widely used for it. The left panel is the whole of primary reserve (including the battery category); the right panel is the battery category within it. "
-                "Bars show daily “offers ÷ volume sought”: offers divided by the volume the grid company sets out to buy. Gold bars are days at 100% or higher. The line is the daily average price.")
+                "Bars show daily “offers ÷ volume sought”: offers divided by the volume the grid company sets out to buy. Dark blue bars are days at 100% or higher. The line is the daily average price.")
         fact = "For %s, primary reserve had %s offers for every 100 sought%s. The average price was %s yen%s." % (
             EP, f(er["1-0"]["ratio"], 1, "%"), " (last month, all days: %s)" % f(p10.get("ratio"), 1, "%") if p10 else "", f(er["1-0"]["price"]),
             " (last month: %s yen)" % f(p10.get("price")) if p10 else "")
@@ -373,7 +373,7 @@ def fig_sections(d, lang, figs, ver):
         if off:
             fact += " Primary reserve (battery category): %s offers for every 100 sought, average price %s yen%s." % (f(er["1-1"]["ratio"], 1, ""), f(er["1-1"]["price"]),
                                                                                               ", 100%% or higher on %d days" % over("1-1") if many_e else "")
-        cap = "Offers ÷ volume sought (bars) and average price (line) for primary reserve (%s, daily; the whole of it on the left, the battery category within it on the right; gold bars are days at 100%% or higher)" % EPY
+        cap = "Offers ÷ volume sought (bars) and average price (line) for primary reserve (%s, daily; the whole of it on the left, the battery category within it on the right; dark blue bars are days at 100%% or higher)" % EPY
         ttl = "Primary reserve: offers ÷ volume sought, and price, every day from the 1st"
     out.append(("e1", E1 + ttl, body(lead, fact, "e1", cap, src_e)))
     # ---- 図2 商品ごとの値段（日ごと）
@@ -475,13 +475,13 @@ def fig_sections(d, lang, figs, ver):
     hi, lo = _best(av), _best(av, False)
     jpm = (j.get("prev") or {}).get("month") or ""
     if J:
-        lead = "全国の値段（システムプライス）と9つの管区の平均の値段を、今月ここまで（紺）と前月の全日（灰）で並べました。"
+        lead = "全国の値段（システムプライス）と9つの管区の平均の値段を、今月ここまで（濃い灰）と前月の全日（薄い灰）で並べました。"
         fact = "%sの平均が9つの管区でいちばん高いのは%sの%s円/kWh、いちばん安いのは%sの%s円/kWhでした。" % (JP, an(hi[0]), f(hi[1]), an(lo[0]), f(lo[1]))
-        cap, ttl = "電気の値段（卸電力市場）の平均（円/kWh）。紺が%s、灰が%s（全日）" % (JPY, mon_ja(jpm) if jpm else "前月"), "管区ごとの平均の値段（今月ここまでと前月）"
+        cap, ttl = "電気の値段（卸電力市場）の平均（円/kWh）。濃い灰が%s、薄い灰が%s（全日）" % (JPY, mon_ja(jpm) if jpm else "前月"), "管区ごとの平均の値段（今月ここまでと前月）"
     else:
-        lead = "Average prices for the national price (system price) and the 9 areas: this month so far (navy) and last month, all days (grey)."
+        lead = "Average prices for the national price (system price) and the 9 areas: this month so far (dark grey) and last month, all days (light grey)."
         fact = "For %s, among the 9 areas the average was highest in %s (%s yen/kWh) and lowest in %s (%s yen/kWh)." % (JP, an(hi[0]), f(hi[1]), an(lo[0]), f(lo[1]))
-        cap, ttl = "Average JEPX price (yen/kWh). Navy is %s; grey is %s (all days)" % (JPY, mon_en(jpm) if jpm else "last month"), "Average price by area (month so far and last month)"
+        cap, ttl = "Average JEPX price (yen/kWh). Dark grey is %s; light grey is %s (all days)" % (JPY, mon_en(jpm) if jpm else "last month"), "Average price by area (month so far and last month)"
     out.append(("j3", E2 + ttl, body(lead, fact, "j3", cap, src_j)))
     # ---- 図10 1日の形（今月ここまで）
     cv = list(enumerate((j["mtd"].get("curve") or {}).get("東京") or []))
@@ -927,7 +927,7 @@ SCSS = """
 .fl-pick button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .fl-lead{font-size:clamp(1.02rem,2.4vw,1.15rem);line-height:1.8;color:var(--navy);font-weight:600;margin:6px 0 12px}
 .fl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0}
-.fl-card{background:#fff;border:1px solid var(--border);border-top:4px solid #C49A3C;border-radius:12px;padding:10px 12px}
+.fl-card{background:#fff;border:1px solid var(--border);border-top:4px solid #1F2A48;border-radius:12px;padding:10px 12px}
 .fl-card .n{font-size:.86rem;font-weight:800;color:var(--navy);margin-bottom:4px}
 .fl-card .r{font-size:.84rem;color:var(--text-2);line-height:1.6}
 .fl-card .r b{font-size:1.12rem;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -944,7 +944,7 @@ SCSS = """
 .fl-tip{position:fixed;z-index:50;max-width:min(330px,calc(100vw - 16px));padding:6px 9px;border-radius:8px;background:#1B2A4A;color:#fff;font-size:.8rem;line-height:1.5;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:pre-line}
 .fl-tl{list-style:none;margin:6px 0;padding:0;border-left:3px solid #D2DCF2}
 .fl-tl li{position:relative;margin:0 0 8px;padding:2px 0 2px 16px;line-height:1.6}
-.fl-tl li:before{content:"";position:absolute;left:-7px;top:9px;width:11px;height:11px;border-radius:6px;background:#C49A3C}
+.fl-tl li:before{content:"";position:absolute;left:-7px;top:9px;width:11px;height:11px;border-radius:6px;background:#5C6B8A}
 .fl-tl li.m{font-weight:800;color:var(--navy);padding-left:12px}
 .fl-tl li.m:before{background:var(--navy);top:8px}
 .fl-tl .d{display:inline-block;min-width:5.2em;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -972,6 +972,10 @@ AREA_JS = r"""
   function setq(n,v,def){try{var u=new URL(location.href);if(v===def)u.searchParams.delete(n);else u.searchParams.set(n,v);history.replaceState(null,'',u.toString());}catch(e){}}
   var DEFC=D.hm?(D.hm['1-0']?'1-0':D.codes.filter(function(c){return D.hm[c];})[0]):null;
   var cur={area:'all',code:null};
+  // 色（1つの色は1つの意味・2026-12-25）: 待機の種類は市場の色（c＝線と塗り・m＝白い地に置く字と細い線）。実際＝塗り・見通し＝同じ色の薄い塗りと点線の縁と白抜きの点。
+  // 全国・前の日に出した見通し＝灰。電気の値段（卸電力市場）＝濃い灰。申し込まれた量＝薄い青灰
+  var PC={'1':['#257de0','#14599F'],'2':['#f47230','#A8430C'],'3-1':['#6a4ce2','#4A2FB5'],'3-2':['#f2a600','#6B4400'],'4':['#00b894','#00695A']},JC='#4a4a4a',URI='#B4BECF',KON='#1F2A48',OLD='#6E7683';
+  function pc(c){var q=PC[c]||PC[String(c).charAt(0)]||[KON,KON];return {c:q[0],m:q[1]};}
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a){e.setAttribute(k,a[k]);}if(p)p.appendChild(e);return e;}
   function tx(p,x,y,s,o){var t=el('text',{x:x,y:y,'font-size':(o&&o.fs)||11,fill:(o&&o.fill)||'#222B3A','text-anchor':(o&&o.a)||'start','font-weight':(o&&o.fw)||400},p);t.textContent=s;return t;}
   function md(s){var m=+s.slice(5,7),d=+s.slice(8,10);return JA?(m+'/'+d):(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+d);}
@@ -1013,42 +1017,42 @@ AREA_JS = r"""
     var host=document.querySelector('.fl-cmp');if(!host||!D.hm)return;var keep=host.querySelector('.fl-cpn');host.innerHTML='';var CL=D.cmpL||{};
     D.codes.filter(function(c){return D.hm[c];}).forEach(function(c){
       var p=document.createElement('div');p.className='fl-cp'+(c===cur.code?' on':'');p.setAttribute('data-code',c);host.appendChild(p);
-      var Q=(D.wq||{})[c],QM=D.qmax||5,W=Math.max(280,Math.min(640,Math.round(p.clientWidth||340))),n=D.slugs.length,Lm=30,R=8,T=34,PH=150,RS=Q?60:0,y0=T+PH,yb=y0+62+RS,H=Q?yb+18:y0+44,cw=(W-Lm-R)/n,nar=cw<44;
+      var K=pc(c),Q=(D.wq||{})[c],QM=D.qmax||5,W=Math.max(280,Math.min(640,Math.round(p.clientWidth||340))),n=D.slugs.length,Lm=30,R=8,T=34,PH=150,RS=Q?60:0,y0=T+PH,yb=y0+62+RS,H=Q?yb+18:y0+44,cw=(W-Lm-R)/n,nar=cw<44;
       var vals=[],nat=D.hm[c].all||{},anyO=false,anyT=false;D.slugs.forEach(function(k){var x=D.hm[c][k]||{};if(x.a7!=null)vals.push(x.a7);if(x.y!=null)vals.push(x.y);if(x.t){vals.push(x.t[0],x.t[2]);anyO=anyT=true;}if(x.w){vals.push(x.w[0],x.w[2]);anyO=true;}});
       if(nat.a7!=null)vals.push(nat.a7);
       var svg=svgBox(W,H,D.names[c]+(JA?'・9管区の実際と見通し':': actual and outlook in 9 areas'));p.appendChild(svg);
       // 頭: 左に商品の名前、右に全国（点線の見本と、直近7日の平均）。名前が長い時は字を小さくして入れる
       var nw=0;if(nat.a7!=null){var nl=tx(svg,W-R,20,(JA?'全国 ':'Japan ')+yen(nat.a7),{fs:10.5,a:'end',fw:700,fill:'#3D4658'});try{nw=nl.getComputedTextLength();}catch(e){nw=80;}
         el('line',{x1:W-R-nw-22,x2:W-R-nw-5,y1:16.5,y2:16.5,stroke:'#222B3A','stroke-dasharray':'4 3','stroke-width':1.2},svg);nw+=30;}
-      var tt=tx(svg,8,20,D.names[c],{fs:14,fw:800,fill:'#1B2A4A'}),room=W-R-8-nw;try{var tl=tt.getComputedTextLength();if(tl>room){if(14*room/tl>=11)tt.setAttribute('font-size',(14*room/tl).toFixed(1));else{tt.textContent=D.sn[c];tt.setAttribute('font-size',12.5);}}}catch(e){}
+      var tt=tx(svg,8,20,D.names[c],{fs:14,fw:800,fill:KON}),room=W-R-8-nw;try{var tl=tt.getComputedTextLength();if(tl>room){if(14*room/tl>=11)tt.setAttribute('font-size',(14*room/tl).toFixed(1));else{tt.textContent=D.sn[c];tt.setAttribute('font-size',12.5);}}}catch(e){}
       if(!vals.length){tx(svg,W/2,T+PH/2,JA?'数字がありません':'No data',{fs:11,a:'middle',fill:'#8A94A8'});return;}
       var nt=nice2(Math.max.apply(null,vals)||1),top=nt[0];
       function Y(v){return T+PH*(1-Math.min(v,top)/top);}
       grid(svg,Lm,R,T,H-y0,W,H,top,nt[1],null,10);
       if(!anyO)tx(svg,W-R-2,T+11,CL.nop,{fs:10,a:'end',fill:'#8A94A8'});
-      tx(svg,Lm-4,y0+25,CL.r7,{fs:9,a:'end',fill:'#3D4658'});if(anyT)tx(svg,Lm-4,y0+37,CL.rt,{fs:9,a:'end',fill:'#8A6420'});
+      tx(svg,Lm-4,y0+25,CL.r7,{fs:9,a:'end',fill:'#3D4658'});if(anyT)tx(svg,Lm-4,y0+37,CL.rt,{fs:9,a:'end',fill:K.m});
       if(Q){el('line',{x1:Lm,x2:W-R,y1:yb,y2:yb,stroke:'#C9CDD3','stroke-width':0.8},svg);tx(svg,Lm,y0+52,CL.qh,{fs:10.5,fw:600,fill:'#555E6E'});}
       D.slugs.forEach(function(k,i){var x=D.hm[c][k]||{},cx=Lm+cw*(i+0.5),g=el('g',{'class':'fl-ca'+(k===cur.area?' on':''),'data-area':k,'data-code':c,tabindex:0,role:'button'},svg);
-        el('rect',{x:cx-cw/2+1,y:T-4,width:cw-2,height:H-T+2,rx:4,fill:'#1B2A4A','fill-opacity':0,'class':'fl-cah'},g);
+        el('rect',{x:cx-cw/2+1,y:T-4,width:cw-2,height:H-T+2,rx:4,fill:KON,'fill-opacity':0,'class':'fl-cah'},g);
         // 左から、過ぎた7日（棒と、最新の1日の横線）→ あす（小さい点と細い線）→ これから1週間（点と帯）
         var bw=Math.min(18,cw*0.30),bx=cx-cw*0.44,ot=cx+cw*0.06,ow=cx+cw*0.30,hb=nar?3.5:4.5,hc=nar?2.5:3;
-        if(x.a7!=null)el('rect',{x:bx,y:Y(x.a7),width:bw,height:Math.max(0.8,y0-Y(x.a7)),fill:'#8FA0C2',rx:1.5,'class':'fl-cb'},g);
-        if(x.y!=null){if(x.a7!=null&&x.y>x.a7)el('line',{x1:bx+bw/2,x2:bx+bw/2,y1:Y(x.a7),y2:Y(x.y),stroke:'#1B2A4A','stroke-width':1.1,'class':'fl-cyc'},g);
-          el('line',{x1:bx-2,x2:bx+bw+2,y1:Y(x.y),y2:Y(x.y),stroke:'#1B2A4A','stroke-width':2.2,'class':'fl-cy'},g);}
-        if(x.t){el('line',{x1:ot,x2:ot,y1:Y(x.t[2]),y2:Y(x.t[1]),stroke:'#8A6420','stroke-width':1.5,'class':'fl-ct'},g);
-          [1,2].forEach(function(q){el('line',{x1:ot-hc,x2:ot+hc,y1:Y(x.t[q]),y2:Y(x.t[q]),stroke:'#8A6420','stroke-width':1.3},g);});
-          el('circle',{cx:ot,cy:Y(x.t[0]),r:nar?2.4:2.8,fill:'#6B4A12',stroke:'#fff','stroke-width':0.6,'class':'fl-ctm'},g);}
-        if(x.w){el('rect',{x:ow-hb,y:Y(x.w[2]),width:hb*2,height:Math.max(1,Y(x.w[1])-Y(x.w[2])),fill:'#C49A3C','fill-opacity':0.4,rx:2,'class':'fl-cwb'},g);
-          el('circle',{cx:ow,cy:Y(x.w[0]),r:nar?3.2:3.8,fill:'#C49A3C',stroke:'#fff','stroke-width':0.8,'class':'fl-cwm'},g);}
+        if(x.a7!=null)el('rect',{x:bx,y:Y(x.a7),width:bw,height:Math.max(0.8,y0-Y(x.a7)),fill:K.c,'fill-opacity':0.62,rx:1.5,'class':'fl-cb'},g);
+        if(x.y!=null){if(x.a7!=null&&x.y>x.a7)el('line',{x1:bx+bw/2,x2:bx+bw/2,y1:Y(x.a7),y2:Y(x.y),stroke:K.m,'stroke-width':1.1,'class':'fl-cyc'},g);
+          el('line',{x1:bx-2,x2:bx+bw+2,y1:Y(x.y),y2:Y(x.y),stroke:K.m,'stroke-width':2.2,'class':'fl-cy'},g);}
+        if(x.t){el('line',{x1:ot,x2:ot,y1:Y(x.t[2]),y2:Y(x.t[1]),stroke:K.m,'stroke-width':1.5,'class':'fl-ct'},g);
+          [1,2].forEach(function(q){el('line',{x1:ot-hc,x2:ot+hc,y1:Y(x.t[q]),y2:Y(x.t[q]),stroke:K.m,'stroke-width':1.3},g);});
+          el('circle',{cx:ot,cy:Y(x.t[0]),r:nar?2.4:2.8,fill:'#fff',stroke:K.m,'stroke-width':1.3,'class':'fl-ctm'},g);}
+        if(x.w){el('rect',{x:ow-hb,y:Y(x.w[2]),width:hb*2,height:Math.max(1,Y(x.w[1])-Y(x.w[2])),fill:K.c,'fill-opacity':0.2,stroke:K.c,'stroke-width':0.8,'stroke-dasharray':'2 1.5',rx:2,'class':'fl-cwb'},g);
+          el('circle',{cx:ow,cy:Y(x.w[0]),r:nar?3.2:3.8,fill:'#fff',stroke:K.c,'stroke-width':1.8,'class':'fl-cwm'},g);}
         tx(g,cx,y0+13,(JA||cw>=50)?D.full[k]:D.short[k],{fs:nar?10:(JA?11:10.5),a:'middle',fw:600,fill:'#3D4658'});
-        if(x.a7!=null)tx(g,cx,y0+25,f2(x.a7),{fs:nar?9.5:10.5,a:'middle',fw:700,fill:'#1B2A4A'}).setAttribute('class','fl-cv7');
-        if(x.t)tx(g,cx,y0+37,f2(x.t[0]),{fs:nar?9.5:10.5,a:'middle',fw:700,fill:'#8A6420'}).setAttribute('class','fl-cvt');
+        if(x.a7!=null)tx(g,cx,y0+25,f2(x.a7),{fs:nar?9.5:10.5,a:'middle',fw:700,fill:'#222B3A'}).setAttribute('class','fl-cv7');
+        if(x.t)tx(g,cx,y0+37,f2(x.t[0]),{fs:nar?9.5:10.5,a:'middle',fw:700,fill:K.m}).setAttribute('class','fl-cvt');
         var w=Q?Q[k]:null;
         if(w&&w.r!=null){var hh=RS*Math.min(w.r,QM)/QM,ya=hh*Math.max(0,Math.min(1,w.a||0)),rw=Math.min(18,cw*0.42);
-          el('rect',{x:cx-rw/2,y:yb-hh,width:rw,height:Math.max(0.8,hh),fill:'#C49A3C','fill-opacity':0.32,'class':'fl-cq'},g);
-          if(ya>0)el('rect',{x:cx-rw/2,y:yb-ya,width:rw,height:Math.max(0.8,ya),fill:'#C49A3C','class':'fl-cqa'},g);
-          if(w.r>QM)el('path',{d:'M'+(cx-4)+' '+(yb-RS)+'L'+cx+' '+(yb-RS-6)+'L'+(cx+4)+' '+(yb-RS)+'Z',fill:'#C49A3C','fill-opacity':0.6,'class':'fl-cqo'},g);
-          tx(g,cx,yb+12,nar?w.s:w.l,{fs:9.5,a:'middle',fw:600,fill:'#6B4A12'}).setAttribute('class','fl-cvq');}
+          el('rect',{x:cx-rw/2,y:yb-hh,width:rw,height:Math.max(0.8,hh),fill:URI,'class':'fl-cq'},g);
+          if(ya>0)el('rect',{x:cx-rw/2,y:yb-ya,width:rw,height:Math.max(0.8,ya),fill:K.c,'class':'fl-cqa'},g);
+          if(w.r>QM)el('path',{d:'M'+(cx-4)+' '+(yb-RS)+'L'+cx+' '+(yb-RS-6)+'L'+(cx+4)+' '+(yb-RS)+'Z',fill:'#7D8596','class':'fl-cqo'},g);
+          tx(g,cx,yb+12,nar?w.s:w.l,{fs:9.5,a:'middle',fw:600,fill:'#3D4658'}).setAttribute('class','fl-cvq');}
         else if(w&&w.z)tx(g,cx,yb+12,'—',{fs:10,a:'middle',fw:700,fill:'#8A94A8'}).setAttribute('class','fl-cvz');
         tip(g,cmpTip(c,k));});
       if(nat.a7!=null)el('line',{x1:Lm,x2:W-R,y1:Y(nat.a7),y2:Y(nat.a7),stroke:'#222B3A','stroke-dasharray':'4 3','stroke-width':1,'pointer-events':'none','class':'fl-cnl'},svg);
@@ -1063,7 +1067,7 @@ AREA_JS = r"""
   // (b) 選んだ商品の、管区ごとの推移と見通し: 9管区の小さな図（縦の目盛りは共通）。実際の線・全国の線（灰色＝比べる相手）・前の日の時点の見通し・破線＝今日・これからの幅
   //     全国そのものの図は「全国の流れ」に1回だけ（同じ図を2回出さない）。10枚目の箱は、そこへの案内
   function small(){
-    var host=document.querySelector('.fl-sm:not(.fl-jsm)');if(!host||!D.areas)return;host.innerHTML='';var c=cur.code,keys=D.slugs,N=(D.areas.all||{})[c]||{};
+    var host=document.querySelector('.fl-sm:not(.fl-jsm)');if(!host||!D.areas)return;host.innerHTML='';var c=cur.code,K=pc(c),keys=D.slugs,N=(D.areas.all||{})[c]||{};
     var vals=[],his=[],mw=0;keys.forEach(function(k){var S=(D.areas[k]||{})[c];if(!S)return;(S.h||[]).forEach(function(v){if(v!=null)vals.push(v);});
       (S.w||[]).forEach(function(w){vals.push(w[0],w[1]);his.push(w[2]);});mw=Math.max(mw,(S.w||[]).length);if(S.t){vals.push(S.t[0],S.t[1]);his.push(S.t[2]);}});
     (N.h||[]).forEach(function(v){if(v!=null)vals.push(v);});
@@ -1072,20 +1076,20 @@ AREA_JS = r"""
     function X(j){return L+(j+0.5)*cw;} function Y(v){return T+(H-T-B)*(1-Math.min(v,top)/top);}
     function line(arr,d0){var o=d0?dnum(d0)-t0:0,d='',pen=false;(arr||[]).forEach(function(v,i){var j=o+i;if(v==null||j<0||j>=fo){pen=false;return;}d+=(pen?'L':'M')+X(j).toFixed(1)+' '+Y(v).toFixed(1);pen=true;});return d;}
     keys.forEach(function(k){var S=(D.areas[k]||{})[c]||{},on=(k===cur.area),btn=document.createElement('button');btn.type='button';btn.className='fl-smp';btn.setAttribute('data-area',k);btn.setAttribute('aria-pressed',on?'true':'false');
-      var svg=svgBox(W,H,D.full[k]+' '+D.names[c]);tx(svg,6,16,D.full[k],{fs:13,fw:800,fill:'#1B2A4A'});
+      var svg=svgBox(W,H,D.full[k]+' '+D.names[c]);tx(svg,6,16,D.full[k],{fs:13,fw:800,fill:KON});
       grid(svg,L,R,T,B,W,H,top,nt[1],null,10);
       var hist=S.h||[],o=S.d0?dnum(S.d0)-t0:0,weeks=S.w||[],tom=S.t;
       var dn=line(N.h,N.d0);if(dn)el('path',{d:dn,fill:'none',stroke:'#A9B0BD','stroke-width':1.2,'class':'fl-nref'},svg);
-      try{var dp=(S.p&&S.pk==='line')?line(S.p,S.d0):'';if(dp)el('path',{d:dp,fill:'none',stroke:'#5B7DB1','stroke-width':1.4,'stroke-dasharray':'3 2','class':'fl-pl'},svg);}catch(e){}
+      try{var dp=(S.p&&S.pk==='line')?line(S.p,S.d0):'';if(dp)el('path',{d:dp,fill:'none',stroke:OLD,'stroke-width':1.4,'stroke-dasharray':'3 2','class':'fl-pl'},svg);}catch(e){}
       weeks.forEach(function(w,q){var x0=X(fo+7*q)-cw/2,x1=X(fo+7*q+6)+cw/2;
-        tip(el('rect',{x:x0,y:Y(w[2]),width:x1-x0,height:Math.max(0.5,Y(w[1])-Y(w[2])),fill:'#C49A3C','fill-opacity':0.3,'class':'fl-band'},svg),D.full[k]+(JA?' '+(q+1)+'週先 ':', week '+(q+1)+': ')+yen(w[0])+rng(w));
-        el('line',{x1:x0,x2:x1,y1:Y(w[0]),y2:Y(w[0]),stroke:'#B0832C','stroke-width':2,'class':'fl-mid'},svg);});
-      if(tom){var xt=X(fo);el('line',{x1:xt,x2:xt,y1:Y(tom[2]),y2:Y(tom[1]),stroke:'#8A6420','stroke-width':1.8,'class':'fl-tom'},svg);
-        tip(el('circle',{cx:xt,cy:Y(tom[0]),r:3.4,fill:'#8A6420'},svg),D.full[k]+(JA?' '+D.tw+' ':', '+D.tw+': ')+yen(tom[0])+rng(tom));}
+        tip(el('rect',{x:x0,y:Y(w[2]),width:x1-x0,height:Math.max(0.5,Y(w[1])-Y(w[2])),fill:K.c,'fill-opacity':0.18,stroke:K.c,'stroke-width':0.7,'stroke-dasharray':'2 2','class':'fl-band'},svg),D.full[k]+(JA?' '+(q+1)+'週先 ':', week '+(q+1)+': ')+yen(w[0])+rng(w));
+        el('line',{x1:x0,x2:x1,y1:Y(w[0]),y2:Y(w[0]),stroke:K.c,'stroke-width':2,'stroke-dasharray':'4 2','class':'fl-mid'},svg);});
+      if(tom){var xt=X(fo);el('line',{x1:xt,x2:xt,y1:Y(tom[2]),y2:Y(tom[1]),stroke:K.m,'stroke-width':1.8,'class':'fl-tom'},svg);
+        tip(el('circle',{cx:xt,cy:Y(tom[0]),r:3.4,fill:'#fff',stroke:K.m,'stroke-width':1.6},svg),D.full[k]+(JA?' '+D.tw+' ':', '+D.tw+': ')+yen(tom[0])+rng(tom));}
       var d=line(hist,S.d0),lasti=-1;hist.forEach(function(v,i){var j=o+i;if(v!=null&&j>=0&&j<fo)lasti=i;});
-      if(d)el('path',{d:d,fill:'none',stroke:'#1B2A4A','stroke-width':1.7,'class':'fl-hist'},svg);
+      if(d)el('path',{d:d,fill:'none',stroke:K.c,'stroke-width':1.7,'class':'fl-hist'},svg);
       hist.forEach(function(v,i){var j=o+i;if(v==null||j<0||j>=fo)return;var pv=(S.p&&S.pk==='line')?S.p[i]:null;
-        tip(el('circle',{cx:X(j),cy:Y(v),r:i===lasti?2.6:4,fill:'#1B2A4A','fill-opacity':i===lasti?1:0,'class':'fl-hp'},svg),D.full[k]+' '+md(addDays(S.d0,i))+' '+yen(v)+(pv!=null?((JA?'（その前の日に出した見通し ':' (outlook published the day before: ')+yen(pv)+(JA?'）':')')):''));});
+        tip(el('circle',{cx:X(j),cy:Y(v),r:i===lasti?2.6:4,fill:K.c,'fill-opacity':i===lasti?1:0,'class':'fl-hp'},svg),D.full[k]+' '+md(addDays(S.d0,i))+' '+yen(v)+(pv!=null?((JA?'（その前の日に出した見通し ':' (outlook published the day before: ')+yen(pv)+(JA?'）':')')):''));});
       var xb=X(fo)-cw/2;el('line',{x1:xb,x2:xb,y1:T,y2:H-B,stroke:'#222B3A','stroke-dasharray':'3 3','stroke-width':0.9},svg);
       tx(svg,L,H-6,md(addDays(D.anchor||D.today,-27)),{fs:10});tx(svg,xb,H-6,md(D.anchor||D.today),{fs:10,a:'middle'});
       if(!d)tx(svg,(L+W-R)/2,(T+H-B)/2,JA?'数字がありません':'No data',{fs:10.5,a:'middle',fill:'#8A94A8'});
@@ -1100,17 +1104,17 @@ AREA_JS = r"""
     var nt=nice(mx*1.06),top=nt[0],n=P.x.length,W=200,H=150,L=30,R=6,T=24,B=20,cw=(W-L-R)/n;
     function X(j){return L+(j+0.5)*cw;} function Y(v){return T+(H-T-B)*(1-Math.min(v,top)/top);}
     keys.forEach(function(k){var on=(k===cur.area),btn=document.createElement('button');btn.type='button';btn.className='fl-smp';btn.setAttribute('data-area',k);btn.setAttribute('aria-pressed',on?'true':'false');
-      var svg=svgBox(W,H,D.full[k]+' JEPX');tx(svg,6,16,D.full[k],{fs:13,fw:800,fill:'#1B2A4A'});grid(svg,L,R,T,B,W,H,top,nt[1],null,10);
-      [['s','#C49A3C',P.ns],['a','#1B2A4A',P.na]].forEach(function(q){var arr=((P[q[0]]||{})[k]||[]),d='',pen=false;arr.forEach(function(v,i){if(v==null){pen=false;return;}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true;});
-        if(d)el('path',{d:d,fill:'none',stroke:q[1],'stroke-width':1.6,'class':'fl-jl'},svg);
+      var svg=svgBox(W,H,D.full[k]+' JEPX');tx(svg,6,16,D.full[k],{fs:13,fw:800,fill:KON});grid(svg,L,R,T,B,W,H,top,nt[1],null,10);
+      [['s','#8F8F8F',P.ns,'3 2'],['a',JC,P.na,'none']].forEach(function(q){var arr=((P[q[0]]||{})[k]||[]),d='',pen=false;arr.forEach(function(v,i){if(v==null){pen=false;return;}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true;});
+        if(d)el('path',{d:d,fill:'none',stroke:q[1],'stroke-width':1.6,'stroke-dasharray':q[3],'class':'fl-jl'},svg);
         arr.forEach(function(v,i){if(v==null)return;tip(el('circle',{cx:X(i),cy:Y(v),r:n<3?2.8:3.6,fill:q[1],'fill-opacity':n<3?1:0,'class':'fl-hp'},svg),D.full[k]+' '+md(P.x[i])+' '+q[2]+' '+f2(v));});});
       if(P.m0>0){var xm=X(P.m0)-cw/2;el('line',{x1:xm,x2:xm,y1:T,y2:H-B,stroke:'#B9BFCA','stroke-width':0.9,'class':'fl-m0'},svg);}
       tx(svg,L,H-6,md(P.x[0]),{fs:10});if(n>1)tx(svg,W-R,H-6,md(P.x[n-1]),{fs:10,a:'end'});
       btn.appendChild(svg);host.appendChild(btn);});
   }
-  // 全国の流れ: 商品ごとに、今月1日からの値段の線＋右へ見通しの幅（あす・週）、下に応札倍率の棒（金＝100%以上）
+  // 全国の流れ: 商品ごとに、今月1日からの値段の線＋右へ見通しの幅（あす・週）、下に応札倍率の棒（濃い＝100%以上）
   function natp(host,c,N){
-    var W=320,H=238,L=40,R=10,T=28,B=20,RB=44,GAP=20,x=N.x||[],p=N.p||[],r=N.r||[],weeks=N.w||[],tom=N.t;if(!x.length)return;
+    var K=pc(c),W=320,H=238,L=40,R=10,T=28,B=20,RB=44,GAP=20,x=N.x||[],p=N.p||[],r=N.r||[],weeks=N.w||[],tom=N.t;if(!x.length)return;
     var t0=dnum(x[0]),o=Math.max(x.length,dnum(D.anchor||D.today)-t0+1),F=weeks.length?7*weeks.length:(tom?4:0),n=o+F,PB=B+RB+GAP;
     var svg=svgBox(W,H,D.names[c]);tx(svg,8,18,D.names[c],{fs:13.5,fw:700});
     var vals=[],his=[];p.forEach(function(v){if(v!=null)vals.push(v);});weeks.forEach(function(w){vals.push(w[0],w[1]);his.push(w[2]);});if(tom){vals.push(tom[0],tom[1]);his.push(tom[2]);}
@@ -1118,22 +1122,22 @@ AREA_JS = r"""
     function X(i){return L+(i+0.5)*cw;} function Y(v){return T+(H-T-PB)*(1-Math.min(v,top)/top);}
     grid(svg,L,R,T,PB,W,H,top,nt[1]);
     try{var A=((D.areas||{}).all||{})[c];if(A&&A.p&&A.pk==='band'&&A.d0){var ao=dnum(A.d0)-t0;A.p.forEach(function(v,i){var q=ao+i;if(!v||q<0||q>=x.length)return;var a=p[q];
-        tip(el('rect',{x:X(q)-cw/2,y:Y(v[2]),width:cw,height:Math.max(0.5,Y(v[1])-Y(v[2])),fill:'#5B7DB1','fill-opacity':0.24,'shape-rendering':'crispEdges','class':'fl-pb'},svg),
+        tip(el('rect',{x:X(q)-cw/2,y:Y(v[2]),width:cw,height:Math.max(0.5,Y(v[1])-Y(v[2])),fill:OLD,'fill-opacity':0.24,'shape-rendering':'crispEdges','class':'fl-pb'},svg),
           md(x[q])+(JA?' その前の日に出した見通し ':': outlook published the day before ')+yen(v[0])+rng(v)+(a!=null?((JA?'・実際 ':'; actual ')+yen(a)):''));});}}catch(e){}
     weeks.forEach(function(w,k){var x0=X(o+7*k)-cw/2,x1=X(o+7*k+6)+cw/2;
-      tip(el('rect',{x:x0,y:Y(w[2]),width:x1-x0,height:Math.max(0.5,Y(w[1])-Y(w[2])),fill:'#C49A3C','fill-opacity':0.3,'class':'fl-band'},svg),(JA?(k+1)+'週先 ':'Week '+(k+1)+': ')+yen(w[0])+rng(w));
-      el('line',{x1:x0,x2:x1,y1:Y(w[0]),y2:Y(w[0]),stroke:'#B0832C','stroke-width':2.2,'class':'fl-mid'},svg);});
-    if(tom){var xt=X(o);el('line',{x1:xt,x2:xt,y1:Y(tom[2]),y2:Y(tom[1]),stroke:'#8A6420','stroke-width':2,'class':'fl-tom'},svg);tip(el('circle',{cx:xt,cy:Y(tom[0]),r:4,fill:'#8A6420'},svg),(JA?D.tw+' ':D.twc+': ')+yen(tom[0])+rng(tom));}
+      tip(el('rect',{x:x0,y:Y(w[2]),width:x1-x0,height:Math.max(0.5,Y(w[1])-Y(w[2])),fill:K.c,'fill-opacity':0.18,stroke:K.c,'stroke-width':0.7,'stroke-dasharray':'2 2','class':'fl-band'},svg),(JA?(k+1)+'週先 ':'Week '+(k+1)+': ')+yen(w[0])+rng(w));
+      el('line',{x1:x0,x2:x1,y1:Y(w[0]),y2:Y(w[0]),stroke:K.c,'stroke-width':2.2,'stroke-dasharray':'4 2','class':'fl-mid'},svg);});
+    if(tom){var xt=X(o);el('line',{x1:xt,x2:xt,y1:Y(tom[2]),y2:Y(tom[1]),stroke:K.m,'stroke-width':2,'class':'fl-tom'},svg);tip(el('circle',{cx:xt,cy:Y(tom[0]),r:4,fill:'#fff',stroke:K.m,'stroke-width':1.8},svg),(JA?D.tw+' ':D.twc+': ')+yen(tom[0])+rng(tom));}
     var d='',pen=false;p.forEach(function(v,i){if(v==null){pen=false;return;}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true;
-      tip(el('circle',{cx:X(i),cy:Y(v),r:2.3,fill:'#1B2A4A','class':'fl-lp'},svg),md(x[i])+' '+yen(v));});
-    if(d)el('path',{d:d,fill:'none',stroke:'#1B2A4A','stroke-width':1.7,'class':'fl-hist'},svg);
+      tip(el('circle',{cx:X(i),cy:Y(v),r:2.3,fill:K.c,'class':'fl-lp'},svg),md(x[i])+' '+yen(v));});
+    if(d)el('path',{d:d,fill:'none',stroke:K.c,'stroke-width':1.7,'class':'fl-hist'},svg);
     if(F){var xb=X(o)-cw/2;el('line',{x1:xb,x2:xb,y1:T,y2:H-B,stroke:'#222B3A','stroke-dasharray':'3 3','stroke-width':1},svg);}
     // 応札倍率（棒）
     var rv=r.filter(function(v){return v!=null;});
     if(rv.length){var rt=Math.max(120,Math.max.apply(null,rv)*1.08),y0=H-B,yT=H-B-RB;function YR(v){return y0-(y0-yT)*Math.min(v,rt)/rt;}
       tx(svg,L-5,YR(100)+3.5,'100%',{fs:9.5,a:'end',fill:'#555E6E'});
       el('line',{x1:L,x2:W-R,y1:y0,y2:y0,stroke:'#C9CDD3','stroke-width':0.8},svg);
-      r.forEach(function(v,i){if(v==null)return;tip(el('rect',{x:X(i)-cw*0.36,y:YR(v),width:cw*0.72,height:Math.max(0.6,y0-YR(v)),fill:v>=100?'#C49A3C':'#9AA3B5','class':'fl-rb'},svg),md(x[i])+(JA?' 買う量100に対して、申し込みは ':' offers per 100 sought: ')+(Math.round(v*10)/10)+'');});
+      r.forEach(function(v,i){if(v==null)return;tip(el('rect',{x:X(i)-cw*0.36,y:YR(v),width:cw*0.72,height:Math.max(0.6,y0-YR(v)),fill:K.c,'fill-opacity':v>=100?1:0.36,'class':'fl-rb'},svg),md(x[i])+(JA?' 買う量100に対して、申し込みは ':' offers per 100 sought: ')+(Math.round(v*10)/10)+'');});
       el('line',{x1:L,x2:X(o-1)+cw/2,y1:YR(100),y2:YR(100),stroke:'#222B3A','stroke-dasharray':'3 3','stroke-width':0.8},svg);}
     if(N.m0>0){var xm=X(N.m0)-cw/2;el('line',{x1:xm,x2:xm,y1:T,y2:H-B,stroke:'#B9BFCA','stroke-width':0.9,'class':'fl-m0'},svg);tx(svg,xm-2,T+9,md(x[N.m0]),{fs:9.5,fill:'#6B7280',a:'end'});}
     var xtd=F?X(o)-cw/2:0;if(!F||xtd-L>46)tx(svg,L,H-6,md(x[0]),{fs:11});if(F)tx(svg,Math.max(xtd,L+14),H-6,md(D.anchor||D.today),{fs:11,a:'middle'});if(weeks.length)tx(svg,W-R,H-6,md(addDays(D.anchor||D.today,F)),{fs:11,a:'end'});else if(!F)tx(svg,W-R,H-6,md(x[x.length-1]),{fs:11,a:'end'});
@@ -1148,7 +1152,7 @@ AREA_JS = r"""
     for(var k=0;k<4;k++){var m=new Date((t0+1)*864e5);m.setUTCDate(1);m.setUTCMonth(m.getUTCMonth()+k+1);var s=m.toISOString().slice(0,10);if(dnum(s)>t1)break;
       el('line',{x1:X(s),x2:X(s),y1:T,y2:H-20,stroke:'#E6E8EC','stroke-width':1},svg);tx(svg,X(s)+3,T+8,JA?(+s.slice(5,7))+'月':md(s).split(' ')[0],{fs:11,fw:700,fill:'#6B7280'});}
     tx(svg,L,H-6,md(D.today),{fs:11});tx(svg,W-R,H-6,md(addDays(D.today,90)),{fs:11,a:'end'});
-    var cols={need:'#1B2A4A',rule:'#7A5C9E',cap:'#7A5C9E',holiday:'#C49A3C',auction:'#2F9E8F'},prevX=-99,up=0;
+    var cols={need:'#1F2A48',rule:'#6F7C0D',cap:'#6F7C0D',holiday:'#DC2626',auction:'#7A1020'},prevX=-99,up=0;
     items.forEach(function(it,i){var x=X(it.d);up=(x-prevX<18)?(up+1)%2:0;prevX=x;var y=axisY+(up?18:0);
       var g=tip(el('g',{'class':'fl-tlm'},svg),md(it.d)+' '+it.t+(it.w?('：'+it.w):''));el('circle',{cx:x,cy:y,r:8,fill:cols[it.k]||'#555E6E'},g);
       var n=el('text',{x:x,y:y+3.5,'font-size':10,'text-anchor':'middle',fill:'#fff','font-weight':700},g);n.textContent=String(i+1);});
@@ -1165,10 +1169,10 @@ AREA_JS = r"""
     grid(svg,L,R,T,B,W,H,top,nt[1],function(g){return Math.round(g).toLocaleString();});var gw=(W-L-R)/n,bw=Math.min(28,gw*0.32);
     N.rows.forEach(function(r,i){var cx=L+gw*(i+0.5);
       tip(el('rect',{x:cx-bw-2,y:Y(r[1]),width:bw,height:H-B-Y(r[1]),fill:'#B8BDC6','class':'fl-nb'},svg),r[0]+' '+N.from+' '+Math.round(r[1]).toLocaleString()+'MW');
-      tip(el('rect',{x:cx+2,y:Y(r[2]),width:bw,height:H-B-Y(r[2]),fill:'#1B2A4A','class':'fl-nb'},svg),r[0]+' '+N.to+' '+Math.round(r[2]).toLocaleString()+'MW');
-      var dv=Math.round(r[2]-r[1]);tx(svg,cx+2+bw/2,Y(r[2])-4,(dv>0?'+':dv<0?'−':'±')+Math.abs(dv).toLocaleString(),{fs:10.5,a:'middle',fw:700,fill:dv>0?'#B0832C':'#3A6EA5'});
+      tip(el('rect',{x:cx+2,y:Y(r[2]),width:bw,height:H-B-Y(r[2]),fill:KON,'class':'fl-nb'},svg),r[0]+' '+N.to+' '+Math.round(r[2]).toLocaleString()+'MW');
+      var dv=Math.round(r[2]-r[1]);tx(svg,cx+2+bw/2,Y(r[2])-4,(dv>0?'+':dv<0?'−':'±')+Math.abs(dv).toLocaleString(),{fs:10.5,a:'middle',fw:700,fill:dv>0?'#15803D':dv<0?'#DC2626':'#222B3A'});
       tx(svg,cx,H-B+14,r[3],{fs:10.5,a:'middle'});});
-    var lg=el('g',{},svg);el('rect',{x:W-210,y:8,width:10,height:10,fill:'#B8BDC6'},lg);tx(lg,W-196,17,N.from,{fs:10.5});el('rect',{x:W-110,y:8,width:10,height:10,fill:'#1B2A4A'},lg);tx(lg,W-96,17,N.to,{fs:10.5});
+    var lg=el('g',{},svg);el('rect',{x:W-210,y:8,width:10,height:10,fill:'#B8BDC6'},lg);tx(lg,W-196,17,N.from,{fs:10.5});el('rect',{x:W-110,y:8,width:10,height:10,fill:KON},lg);tx(lg,W-96,17,N.to,{fs:10.5});
     host.appendChild(svg);
   }
   // 点の図: 横に項目（商品か、全国＋9エリア）、点＝期間ごとの値。項目に管区の印（keys）があれば、選んだ管区を濃く
@@ -1179,8 +1183,8 @@ AREA_JS = r"""
     var gw=(W-L-R)/n;P.cats.forEach(function(c,i){var cx=L+gw*(i+0.5),k=P.keys?P.keys[i]:null,g=el('g',(k&&k!=='all')?{'data-area':k}:{},svg);
       el('line',{x1:cx,x2:cx,y1:T,y2:H-B,stroke:'#F0F1F4','stroke-width':1},g);tx(g,cx,H-B+15,c,{fs:11,a:'middle'});
       P.series.forEach(function(s,j){var v=s.v[i];if(v==null)return;var x=cx+(j-(P.series.length-1)/2)*Math.min(13,gw/4);
-        tip(el('circle',{cx:x,cy:Y(v),r:j===0?5:4.2,fill:s.c,stroke:'#fff','stroke-width':0.8,'class':'fl-dp'},g),c+' '+s.n+' '+P.fmt.replace('{v}',(Math.round(v*100)/100).toString()));});});
-    var lx=L;P.series.forEach(function(s){el('circle',{cx:lx+5,cy:H-12,r:4.5,fill:s.c},svg);tx(svg,lx+13,H-8,s.n,{fs:10.5});lx+=Math.max(90,s.n.length*(JA?11:6.2)+30);});
+        tip(el('circle',{cx:x,cy:Y(v),r:j===0?5:4.2,fill:s.o?'#fff':(P.cc&&j===0)?pc(P.cc[i]).c:s.c,stroke:s.o?s.c:'#fff','stroke-width':s.o?2:0.8,'class':'fl-dp'},g),c+' '+s.n+' '+P.fmt.replace('{v}',(Math.round(v*100)/100).toString()));});});
+    var lx=L;P.series.forEach(function(s){el('circle',s.o?{cx:lx+5,cy:H-12,r:4.5,fill:'#fff',stroke:s.c,'stroke-width':2}:{cx:lx+5,cy:H-12,r:4.5,fill:s.c},svg);tx(svg,lx+13,H-8,s.n,{fs:10.5});lx+=Math.max(90,s.n.length*(JA?11:6.2)+30);});
     host.appendChild(svg);
   }
   // なぜ高い・なぜ安い（#why）: 商品の切り替え（並べる図・小さな図と同じ選び口）と、選んだ管区の行の印
@@ -1544,7 +1548,7 @@ def sched_list(S, lang, outs=True):
 
 def sched_block(S, lang, slug, outs=True):
     J = lang == "ja"
-    return ('<div class="fl-alg"><span><i style="background:#1B2A4A"></i>%s</span><span><i style="background:#7A5C9E"></i>%s</span><span><i style="background:#C49A3C"></i>%s</span><span><i style="background:#2F9E8F"></i>%s</span><span><i style="background:#8A94A8"></i>%s</span></div>' %
+    return ('<div class="fl-alg"><span><i style="background:#1F2A48"></i>%s</span><span><i style="background:#6F7C0D"></i>%s</span><span><i style="background:#DC2626"></i>%s</span><span><i style="background:#7A1020"></i>%s</span><span><i style="background:#8A94A8"></i>%s</span></div>' %
             tuple(esc(x) for x in (("必要量", "決まり", "祝日・年末年始", "入札の日程", "大きい発電所の停止（始まり〜終わり）") if J else
                                    ("Required volumes", "Rules", "Holidays", "Auctions", "Large plant outages (start to end)")))
             + '<div class="fl-wide fl-tlc" data-area="%s"></div>' % slug + sched_list(S, lang, outs)
@@ -1566,8 +1570,11 @@ BASE_EN = {"level1": "the previous day's value", "level3": "the average of the l
 OUTAGE_CSV = "balancing-outages.csv"
 TRACK_MIN = 14                  # 実際に出した見通しの成績の1文を出し始める数（行の数 track.n と、あすの見通しを比べた受渡日の数の両方）
 INK, MUTE = "#222B3A", "#555E6E"
-PAST_COL = "#5B7DB1"            # 前の日の時点の見通し（図に重ねる色）
-FUEL_COL = {"揚水": "#2F9E8F", "火力": "#1B2A4A", "原子力": "#C49A3C", "その他": "#8A94A8"}
+PAST_COL = "#6E7683"            # 前の日の時点の見通し（図に重ねる色）
+FUEL_COL = {"揚水": "#97A616", "火力": "#7A8AA8", "原子力": "#7A1020", "その他": "#C9CED8"}      # 市場の色を使わない（月報・速報の図の FUEL_COL と同じ）
+KEY_COL = "#5F646D"             # 種類ごとに色が違う図の、共通の見出しの見本（形と濃さだけを言う）
+KON = "#1F2A48"                 # 紺: 必要量・画面の操作
+SAT_COL, SUN_COL = "#1D4ED8", "#C81E1E"      # 日付の字（土曜／日曜と祝日）
 FUEL_LOW = {"揚水": "pumped hydro", "火力": "thermal", "原子力": "nuclear", "その他": "other"}
 SHORT_JA = {"北海道": "北海道", "東北": "東北", "東京": "東京", "中部": "中部", "北陸": "北陸", "関西": "関西", "中国": "中国", "四国": "四国", "九州": "九州"}
 SHORT_EN = {"北海道": "HKD", "東北": "THK", "東京": "TKY", "中部": "CBU", "北陸": "HKR", "関西": "KNS", "中国": "CGK", "四国": "SKK", "九州": "KYS"}
@@ -1582,9 +1589,9 @@ WSCSS = """
 .fl-why .h small{font-weight:400;color:var(--text-3)}
 .fl-why ul{list-style:none;margin:0;padding:0}
 .fl-why li{margin:0 0 4px}
-.fl-why i{font-style:normal;display:inline-block;font-size:.7rem;font-weight:700;color:#fff;background:#1B2A4A;border-radius:4px;padding:0 5px;margin-right:5px;line-height:1.55;white-space:nowrap}
-.fl-why ul.w i{background:#7A5C9E}
-.fl-wn{margin:10px 0 6px;padding:10px 14px;border-left:4px solid #7A5C9E;background:#F8F6FB;border-radius:0 10px 10px 0;font-size:.9rem;line-height:1.7}
+.fl-why i{font-style:normal;display:inline-block;font-size:.7rem;font-weight:700;color:#fff;background:#1F2A48;border-radius:4px;padding:0 5px;margin-right:5px;line-height:1.55;white-space:nowrap}
+.fl-why ul.w i{background:#5C6B8A}
+.fl-wn{margin:10px 0 6px;padding:10px 14px;border-left:4px solid #5C6B8A;background:#F6F7FA;border-radius:0 10px 10px 0;font-size:.9rem;line-height:1.7}
 .fl-wn .h{font-weight:800;color:var(--navy);margin:0 0 4px;font-size:.88rem}
 .fl-wn ul{margin:0;padding-left:1.1em}
 .fl-wn li{margin:0 0 4px}
@@ -2045,8 +2052,8 @@ def svg_outages(og, cal, today, lang):
         c = hol.get(dt.isoformat())
         off = bool(c.get("holiday")) if c else dt.weekday() >= 5
         if off:
-            out.append('<rect x="%.1f" y="27" width="%.1f" height="%.1f" fill="#F6F1E2"/>' % (L + i * dw, dw, H - 31))
-        out.append(st(L + (i + 0.5) * dw, 22, str(dt.day), 9, "#B0832C" if off else MUTE, "middle", 700 if i == 0 else ""))
+            out.append('<rect x="%.1f" y="27" width="%.1f" height="%.1f" fill="#EEF0F4"/>' % (L + i * dw, dw, H - 31))
+        out.append(st(L + (i + 0.5) * dw, 22, str(dt.day), 9, (SAT_COL if dt.weekday() == 5 and not (c or {}).get("name") else SUN_COL) if off else MUTE, "middle", 700 if i == 0 else ""))
         if i == 0 or dt.day == 1:
             out.append(st(L + i * dw + 1, 10, ("%d月" % dt.month) if J else MONTHS_EN[dt.month - 1][:3], 9.5, INK, "", 700))
     out.append('<line x1="%d" x2="%d" y1="27" y2="27" stroke="#9AA3B5" stroke-width="1"/>' % (L, W - R))
@@ -2055,7 +2062,7 @@ def svg_outages(og, cal, today, lang):
     for grp, ttl, col in ((P, "揚水" if J else "Pumped hydro", FUEL_COL["揚水"]), (Q, "火力・原子力ほか" if J else "Thermal, nuclear and other", FUEL_COL["火力"])):
         if not grp:
             continue
-        out.append(st(L + 4, y + 13, ttl, 10.5, col, "", 700))
+        out.append(st(L + 4, y + 13, ttl, 10.5, INK, "", 700))
         y += 18
         for ln in grp:
             lab, tip = lane_text(ln, lang, today, end)
@@ -2194,7 +2201,7 @@ def svg_weather(wx, lang):
     for j, dt in enumerate(dates):
         wd = datetime.date.fromisoformat(dt).weekday()
         out.append(st(LB + (j + 0.5) * cw, 12, smd(dt, lang), 9, INK, "middle", 700))
-        out.append(st(LB + (j + 0.5) * cw, 23, WD_JA[wd] if J else WD_EN[wd], 8.5, "#B0832C" if wd >= 5 else MUTE, "middle"))
+        out.append(st(LB + (j + 0.5) * cw, 23, WD_JA[wd] if J else WD_EN[wd], 8.5, SAT_COL if wd == 5 else SUN_COL if wd == 6 else MUTE, "middle"))
     for r, a in enumerate(areas):
         by = {x.get("date"): x for x in wx[a] if isinstance(x, dict)}
         y = T + r * rh
@@ -2247,7 +2254,7 @@ def svg_calendar(cal, lang):
         dt = datetime.date.fromisoformat(x["date"])
         wd = dt.weekday()
         cat = "hol" if (x.get("name") or (x.get("holiday") and wd < 5)) else "we" if wd >= 5 else "wd"
-        fill, ink = {"wd": ("#F1F3F8", INK), "we": ("#F3E3BF", "#6B4E12"), "hol": ("#C49A3C", "#FFFFFF")}[cat]
+        fill, ink = {"wd": ("#F4F5F8", INK), "we": ("#E1E4EA", SAT_COL if wd == 5 else "#C81E1E"), "hol": ("#FBDCDC", "#C81E1E")}[cat]
         kind = {"wd": "平日" if J else "weekday", "we": "土日" if J else "weekend", "hol": (x.get("name") or "祝日") if J else HOLIDAY_EN.get(x.get("name") or "", "public holiday")}[cat]
         tip = "%s %s" % (dw(x["date"], lang), kind)
         if i == 0 or dt.day == 1:
@@ -2289,7 +2296,7 @@ def svg_reserve(rs, lang):
         gp = ['<g data-area="%s">' % AREA_SLUG[a]]
         if num_ok(v):
             tip = ("%s %s 電気の余裕が10%%を切る区切り %d（1日の%d区切りのうち）" % (a, smd(x["date"], lang), v, ns)) if J else "%s, %s: %d of %d half-hour periods below 10%%" % (AREA_EN[a], smd(x["date"], lang), v, ns)
-            gp.append(tipped('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#3A6EA5" class="fl-rs"' % (cx - gw * 0.31, Y(v), gw * 0.62, max(0.5, Y(0) - Y(v))), tip))
+            gp.append(tipped('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#5C6B8A" class="fl-rs"' % (cx - gw * 0.31, Y(v), gw * 0.62, max(0.5, Y(0) - Y(v))), tip))
             gp.append(st(cx, Y(v) - 3, "%d" % v, 9, INK, "middle", 700))
         gp.append(st(cx, H - 7, SHORT_JA[a] if J else SHORT_EN[a], 9.5, INK, "middle"))
         out.append("".join(gp) + "</g>")
@@ -2305,8 +2312,8 @@ def svg_seat(seat, lang):
     W, H, L, R, T, B = 340, 186, 34, 8, 36, 22
     Y = lambda v: T + (H - T - B) * (1 - min(max(v, 0.0), 100.0) / 100.0)  # noqa: E731
     n1, n2 = ("枠が埋まっていた30分の区切りの割合", "値段（平均）÷値段の上限") if J else ("Share of periods with category full", "Average price ÷ cap")
-    out = ['<rect x="6" y="7" width="10" height="10" fill="#1B2A4A"/>', st(19, 16, n1, 9.5),
-           '<circle cx="%.1f" cy="12" r="4.2" fill="#C49A3C"/>' % (30 + tw(n1, 9.5)), st(37 + tw(n1, 9.5), 16, n2, 9.5)]
+    out = ['<rect x="6" y="7" width="10" height="10" fill="#257de0"/>', st(19, 16, n1, 9.5),
+           '<circle cx="%.1f" cy="12" r="4.2" fill="#222B3A"/>' % (30 + tw(n1, 9.5)), st(37 + tw(n1, 9.5), 16, n2, 9.5)]
     for g in (0, 25, 50, 75, 100):
         out.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#E6E8EC" stroke-width="0.7"/>' % (L, W - R, Y(g), Y(g)))
         out.append(st(L - 4, Y(g) + 3.5, "%d%%" % g, 9, INK, "end"))
@@ -2319,9 +2326,9 @@ def svg_seat(seat, lang):
             p1 = round(fs * 100)
             tip = (("%s 枠の大きさ %sMW・枠が埋まっていた30分の区切り %d%%" % (a, _r(q, 1) if num_ok(q) else "—", p1)) + ("・値段（平均）÷値段の上限 %d%%" % round(rr * 100) if num_ok(rr) else "")) if J else \
                   (("%s: battery category %s MW, full in %d%% of 30-minute periods" % (AREA_EN[a], _r(q, 1) if num_ok(q) else "—", p1)) + (", average price ÷ price cap %d%%" % round(rr * 100) if num_ok(rr) else ""))
-            gp.append(tipped('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#1B2A4A" class="fl-sb"' % (cx - gw * 0.31, Y(p1), gw * 0.62, max(0.8, Y(0) - Y(p1))), tip))
+            gp.append(tipped('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#257de0" class="fl-sb"' % (cx - gw * 0.31, Y(p1), gw * 0.62, max(0.8, Y(0) - Y(p1))), tip))
             if num_ok(rr):
-                gp.append(tipped('<circle cx="%.1f" cy="%.1f" r="4.2" fill="#C49A3C" stroke="#fff" stroke-width="1" class="fl-sd"' % (cx, Y(rr * 100)), tip))
+                gp.append(tipped('<circle cx="%.1f" cy="%.1f" r="4.2" fill="#222B3A" stroke="#fff" stroke-width="1" class="fl-sd"' % (cx, Y(rr * 100)), tip))
             if num_ok(q):
                 gp.append(st(cx, min(Y(p1), Y(rr * 100) if num_ok(rr) else 999) - 7, _r(q, 1), 8.5, MUTE, "middle"))
         gp.append(st(cx, H - 7, SHORT_JA[a] if J else SHORT_EN[a], 9.5, INK, "middle"))
@@ -2385,7 +2392,7 @@ def materials(d, L, lang, seat=True):
         if g1:
             left = '<div class="fl-mg fl-hl">%s%s%s</div>' % (
                 g1, alg([(FUEL_COL["揚水"], "揚水" if J else "Pumped hydro"), (FUEL_COL["火力"], "火力" if J else "Thermal"), (FUEL_COL["原子力"], "原子力" if J else "Nuclear"),
-                         (FUEL_COL["その他"], "その他" if J else "Other"), ("#F6F1E2", "土日・祝日" if J else "Weekends and holidays"), ("", "左端の破線＝今日" if J else "dashed line at the left = today")]),
+                         (FUEL_COL["その他"], "その他" if J else "Other"), ("#EEF0F4", "土日・祝日" if J else "Weekends and holidays"), ("", "左端の破線＝今日" if J else "dashed line at the left = today")]),
                 area_outage_lines(ln, lang, og.get("by_area_next7")))
         t = ["<p>%s</p>" % esc(("これから14日に掛かる発電所の停止です。1本が1つの号機で、200MW以上の物だけです。揚水発電所と、火力・原子力ほかを、出力の大きい順に%d本まで出しています。"
                                  "棒は停止の始まりから復旧の予定までです。色の薄い棒は、出力を下げて運転すること（出力低下）です。" % len(sh)) if J else
@@ -2422,7 +2429,7 @@ def materials(d, L, lang, seat=True):
         g = svg_calendar(ctx.get("calendar"), lang)
         if not g:
             return ""
-        t = [alg([("#F1F3F8", "平日" if J else "Weekday"), ("#F3E3BF", "土日" if J else "Weekend"), ("#C49A3C", "祝日" if J else "Public holiday")]),
+        t = [alg([("#F4F5F8;border:1px solid #D9DCE3", "平日" if J else "Weekday"), ("#E1E4EA", "土日" if J else "Weekend"), ("#FBDCDC", "祝日" if J else "Public holiday")]),
              "<p>%s</p>" % esc("三次調整力②は、休日は平日より安くなる動きが続いています。送配電会社が買う量は同じで、売り手の申し込みが多くなるためです。" if J else
                                "Tertiary reserve 2 has kept being cheaper on holidays than on weekdays. The volume the grid company buys is the same, while more is offered."),
              src_note(o, ["calendar"], lang)]
@@ -2546,7 +2553,7 @@ NCSS = """
 #today,#outlook,#national,#jepx,#schedule,#accuracy,#drivers,#columns,#asof{scroll-margin-top:96px}
 #outlook .rp-body,#national .rp-body,#jepx .rp-body,#schedule .rp-body,#columns .rp-body{max-width:1120px}
 #outlook .rp-fig,#national .rp-fig,#jepx .rp-fig{max-width:860px}
-.rp-body h3{font-size:1.08rem;color:var(--navy);margin:28px 0 8px;padding-left:10px;border-left:4px solid #C49A3C;line-height:1.5}
+.rp-body h3{font-size:1.08rem;color:var(--navy);margin:28px 0 8px;padding-left:10px;border-left:4px solid #1F2A48;line-height:1.5}
 .rp-body h3 small{font-weight:600;color:var(--text-2);font-size:.86rem}
 .rp-body h3 .fl-cnh{color:#1B2A4A;background:#EEF1F7;border-radius:6px;padding:1px 8px;margin-left:2px}
 .hero .fl-one{font-size:1rem;line-height:1.8;margin:8px 0 10px;max-width:860px}
@@ -2567,7 +2574,7 @@ NCSS = """
 .fl-today .go{display:inline-block;margin-left:6px;font-size:.84rem;font-weight:700;white-space:nowrap}
 .fl-today .w{display:block;font-size:.86rem;color:var(--text-2);line-height:1.7;margin-top:2px}
 .fl-key{font-size:.86rem;color:var(--text-2);line-height:1.7;margin:2px 0 8px;max-width:980px}
-#today h2.fl-h2s{font-size:1.05rem!important;color:var(--navy);margin:24px 0 6px!important;padding:0 0 0 10px!important;border:0!important;border-left:4px solid #C49A3C!important;background:none!important;line-height:1.5!important}
+#today h2.fl-h2s{font-size:1.05rem!important;color:var(--navy);margin:24px 0 6px!important;padding:0 0 0 10px!important;border:0!important;border-left:4px solid #1F2A48!important;background:none!important;line-height:1.5!important}
 #today h2.fl-h2s:before,#today h2.fl-h2s:after{display:none!important}
 /* 並べる図・札は、冒頭の札と同じ幅（1024px）まで使う。文と1枚の図は、サイトの決まりどおり 860px（theme.css） */
 html:has(.rp-fig) section.md .rp-body > :is(.fl-sm,.fl-colh,.fl-natp,.fl-cols,.fl-nat,.fl-ad,.fl-meth,.fl-pc,.fl-cmp,.fl-pick,.fl-alg,.fl-why){max-width:none!important}
@@ -2579,11 +2586,11 @@ html:has(.rp-fig) section.md .rp-body > :is(.fl-sm,.fl-colh,.fl-natp,.fl-cols,.f
 .fl-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 6px}
 @media(max-width:760px){.fl-cmp{grid-template-columns:minmax(0,1fr)}}
 .fl-cp{background:#fff;border:1.5px solid var(--border);border-radius:10px;min-width:0;overflow:hidden}
-.fl-cp.on{border-color:#8FA0C2}
+.fl-cp.on{border-color:#1F2A48}
 .fl-cp svg{display:block;width:100%;height:auto}
 .fl-ca{cursor:pointer}.fl-ca:focus{outline:none}
 .fl-ca:hover .fl-cah{fill-opacity:.04}.fl-ca.on .fl-cah{fill-opacity:.09}
-.fl-ca:focus-visible .fl-cah{stroke:#C49A3C;stroke-width:2}
+.fl-ca:focus-visible .fl-cah{stroke:#1F2A48;stroke-width:2}
 .fl-alg.fl-cl{font-size:.82rem;gap:5px 16px;margin:6px 0 8px}
 .fl-alg svg{display:inline-block;width:16px;height:14px;margin-right:4px;vertical-align:middle}
 .fl-cl .nb{white-space:nowrap}
@@ -2819,11 +2826,11 @@ NEWS_CSS = """
 .fl-today ol.fl-mvs>li:first-child,.fl-today ul.fl-ahs>li:first-child{border-top:0;padding-top:2px}
 .fl-mvs .n{font-weight:800;color:var(--navy)}
 .fl-mvs .p{display:inline-block;margin-left:6px;font-weight:800;white-space:nowrap}
-.fl-mvs .p.up{color:#B4232C}
-.fl-mvs .p.dn{color:#1F5FA8}
+.fl-mvs .p.up{color:#15803D}
+.fl-mvs .p.dn{color:#DC2626}
 .fl-mvs .t,.fl-ahs .t{display:block;font-size:.88rem;color:var(--text);line-height:1.7;margin-top:2px}
 .fl-mvs .s,.fl-ahs .e{display:block;font-size:.84rem;color:var(--text-2);line-height:1.7;margin-top:2px}
-.fl-cert{display:inline-block;font-size:.7rem;font-weight:800;color:#8A6420;background:#FBF4E4;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.fl-cert{display:inline-block;font-size:.7rem;font-weight:800;color:#3B4556;background:#EEF0F5;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
 .fl-cert.u{color:#5B6472;background:#EEF0F4;margin:0 0 0 8px}
 .fl-news .fl-nat2{display:block;font-size:.9rem;margin-top:4px}
 .fl-nd{margin:2px 0 4px;font-size:.84rem;color:var(--text-2)}
@@ -3226,7 +3233,7 @@ WCSS = """
 .fl-wr{display:grid;grid-template-columns:4.6em 1fr 1.3fr;gap:3px 10px;align-items:center;padding:8px 6px 9px;border-top:1px solid #EEF0F4;cursor:pointer;border-left:3px solid transparent}
 .fl-en .fl-wh,.fl-en .fl-wr{grid-template-columns:5.6em 1fr 1.3fr}
 .fl-wr:hover{background:#FAFBFD}
-.fl-wr.on{background:#F3F6FD;border-left-color:#C49A3C}
+.fl-wr.on{background:#EEF0F5;border-left-color:#1F2A48}
 .fl-wr .a{font-weight:800;color:var(--navy);font-size:.92rem;white-space:nowrap}
 .fl-wb{display:grid;grid-template-columns:1fr 4em;align-items:center;gap:6px;min-width:0}
 .fl-en .fl-wb{grid-template-columns:1fr 4.6em}
@@ -3234,15 +3241,15 @@ WCSS = """
 .fl-wb i{display:block;height:100%;border-radius:3px;flex:none}
 .fl-wb b{font-size:.8rem;color:var(--navy);white-space:nowrap;font-weight:700}
 .fl-wb b.g{color:var(--text-2);font-weight:500;grid-column:1/-1}
-.fl-wp i{background:#1B2A4A}
+.fl-wp i{background:var(--tc,#1F2A48)}
 .fl-wq .z{background:#F4F5F8;border-radius:3px}
 .fl-wq .z::after{content:"";position:absolute;left:20%;top:-3px;bottom:-3px;width:2px;background:#222B3A}
-.fl-wq i.y{background:#C49A3C;border-radius:3px 0 0 3px}
-.fl-wq i.n{background:rgba(196,154,60,.32);border-radius:0 3px 3px 0}
+.fl-wq i.y{background:var(--tc,#1F2A48);border-radius:3px 0 0 3px}
+.fl-wq i.n{background:#B4BECF;border-radius:0 3px 3px 0}
 .fl-wq i.y:last-child{border-radius:3px}
 .fl-wr .t{grid-column:1/-1;font-size:.84rem;line-height:1.65;color:var(--text);margin:0}
 .fl-wr .t .g{color:var(--text-2)}
-.fl-wk{display:inline-block;font-size:.7rem;font-weight:800;color:#8A6420;background:#FBF4E4;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.fl-wk{display:inline-block;font-size:.7rem;font-weight:800;color:#3B4556;background:#EEF0F5;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
 .fl-cw{margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:.8rem;line-height:1.6;color:var(--text-2)}
 .fl-cw b{color:var(--navy)}
 @media (max-width:600px){.fl-wh,.fl-wr,.fl-en .fl-wh,.fl-en .fl-wr{grid-template-columns:1fr 1fr;gap:4px 12px}.fl-wh span:first-child{display:none}.fl-wr .a{grid-column:1/-1}.fl-wb b{font-size:.76rem}}
@@ -3259,7 +3266,7 @@ WHY_CSS_V2 = """
 .fl-wu>summary{cursor:pointer;padding:7px 0;font-size:.88rem;line-height:1.55;color:var(--text)}
 .fl-wu>summary b{color:var(--navy);font-weight:800}
 .fl-wu>summary .ar{margin-left:4px}
-.fl-wu>summary .fl-wun{margin-left:8px;font-size:.76rem;font-weight:700;color:#8A6420;overflow-wrap:anywhere}
+.fl-wu>summary .fl-wun{margin-left:8px;font-size:.76rem;font-weight:700;color:#3B4556;overflow-wrap:anywhere}
 .fl-wu>summary .fl-wun.z{color:var(--text-2);font-weight:500}
 .fl-wu .b{padding:0 0 8px;font-size:.86rem;line-height:1.7}
 .fl-wu .b p{margin:0 0 5px}
@@ -3862,7 +3869,7 @@ def why_rows_html(W, c, lang, sel="all", bars=True):
     head = '<div class="fl-wh" aria-hidden="true"><span></span><span>%s</span><span>%s</span></div>' % (
         esc("値段：円（1kW・30分あたり）" if J else "Price (yen per kW, per 30 minutes)"),
         esc("申し込み ÷ 買う量（濃い＝買われた分・縦の線＝1倍・0〜5倍）" if J else "Offers ÷ volume sought (dark = bought; line = 1×; 0–5×)"))
-    return '%s<ol class="fl-wl" aria-label="%s">%s</ol>' % (head, esc(("%s・管区ごとの値段と、申し込み÷買う量" % (PROD_JA.get(c, c))) if J else "%s: price and offers ÷ volume sought by area" % PROD_EN.get(c, c)), "".join(li))
+    return '%s<ol class="fl-wl" style="--tc:%s" aria-label="%s">%s</ol>' % (head, flash_mid.TYPE_COL.get(c, KON), esc(("%s・管区ごとの値段と、申し込み÷買う量" % (PROD_JA.get(c, c))) if J else "%s: price and offers ÷ volume sought by area" % PROD_EN.get(c, c)), "".join(li))
 
 
 def why_block(d, lang, bars=True):
@@ -4112,15 +4119,15 @@ def cmp_legend(lang, labs, ratio, has_t=True, has_w=True, compact=False):
         if _TW["mix"] and t:                             # 種類ごとの日付で長くなる日は、途中で折ってよい（幅の狭い画面からはみ出さない）
             return "<span>%s</span>" % esc(("（%s）" if J else " (%s)") % t)
         return ('<span class="nb">%s</span>' % esc(("（%s）" if J else " (%s)") % t)) if t else ""
-    it = [(sv('<rect x="4" y="3" width="8" height="11" rx="1.5" fill="#8FA0C2"/>'), esc("棒＝直近7日の平均" if J else "Bar = last 7 days, average") + per("a7", "実際・" if J else "actual; ")),
-          (sv('<rect x="5" y="8" width="6" height="6" rx="1" fill="#8FA0C2"/><line x1="8" x2="8" y1="3" y2="8" stroke="#1B2A4A" stroke-width="1.1"/><line x1="2" x2="14" y1="3" y2="3" stroke="#1B2A4A" stroke-width="2.2"/>'),
+    it = [(sv('<rect x="4" y="3" width="8" height="11" rx="1.5" fill="#5F646D" fill-opacity=".62"/>'), esc("棒＝直近7日の平均" if J else "Bar = last 7 days, average") + per("a7", "実際・" if J else "actual; ")),
+          (sv('<rect x="5" y="8" width="6" height="6" rx="1" fill="#5F646D" fill-opacity=".62"/><line x1="8" x2="8" y1="3" y2="8" stroke="#222B3A" stroke-width="1.1"/><line x1="2" x2="14" y1="3" y2="3" stroke="#222B3A" stroke-width="2.2"/>'),
            esc("横線＝最新の1日" if J else "Line = latest day") + per("y", "実際・" if J else "actual; "))]
     if has_t:
-        it.append((sv('<line x1="8" x2="8" y1="1.5" y2="12.5" stroke="#8A6420" stroke-width="1.5"/><line x1="5" x2="11" y1="1.5" y2="1.5" stroke="#8A6420" stroke-width="1.3"/>'
-                      '<line x1="5" x2="11" y1="12.5" y2="12.5" stroke="#8A6420" stroke-width="1.3"/><circle cx="8" cy="7" r="2.6" fill="#6B4A12" stroke="#fff" stroke-width=".6"/>'),
+        it.append((sv('<line x1="8" x2="8" y1="1.5" y2="12.5" stroke="#222B3A" stroke-width="1.5"/><line x1="5" x2="11" y1="1.5" y2="1.5" stroke="#222B3A" stroke-width="1.3"/>'
+                      '<line x1="5" x2="11" y1="12.5" y2="12.5" stroke="#222B3A" stroke-width="1.3"/><circle cx="8" cy="7" r="2.6" fill="#fff" stroke="#222B3A" stroke-width="1.3"/>'),
                    esc(("小さい点と細い線＝%sの見通しと幅" % tw_name(lang)) if J else "Small dot and thin line = %s outlook and range" % ("tomorrow's" if tw_is_tom() else "next day's")) + per("t")))
     if has_w:
-        it.append((sv('<rect x="3.5" y="1" width="9" height="12" rx="2" fill="#C49A3C" fill-opacity=".4"/><circle cx="8" cy="7" r="3.6" fill="#C49A3C" stroke="#fff" stroke-width=".8"/>'),
+        it.append((sv('<rect x="3.5" y="1" width="9" height="12" rx="2" fill="#5F646D" fill-opacity=".2" stroke="#5F646D" stroke-width=".8" stroke-dasharray="2 1.5"/><circle cx="8" cy="7" r="3.6" fill="#fff" stroke="#5F646D" stroke-width="1.8"/>'),
                    esc("点と帯＝これから1週間の見通しと幅" if J else "Dot and band = outlook and range, next 7 days") + per("w")))
     it.append((sv('<line x1="0" x2="16" y1="7" y2="7" stroke="#222B3A" stroke-width="1.4" stroke-dasharray="4 3"/>'), esc("点線＝全国（直近7日の平均）" if J else "Dotted line = Japan as a whole (last 7 days, average)")))
     if not compact:
@@ -4129,7 +4136,7 @@ def cmp_legend(lang, labs, ratio, has_t=True, has_w=True, compact=False):
         if has_t or has_w:
             it.append(("", esc("見通しの印のない管区＝見通しを出していない所" if J else "No outlook mark = no outlook shown for that area")))
     if ratio:
-        it.append((sv('<rect x="4" y="2" width="8" height="12" fill="#C49A3C" fill-opacity=".32"/><rect x="4" y="7" width="8" height="7" fill="#C49A3C"/>'),
+        it.append((sv('<rect x="4" y="2" width="8" height="12" fill="#B4BECF"/><rect x="4" y="7" width="8" height="7" fill="#5F646D"/>'),
                    esc(("下の段＝申し込み ÷ 買う量（濃い＝買われた分・点線＝1倍・▲＝%g倍を超える・—＝買う量がほぼ0）" % WHY_BAR_MAX) if J else
                        "Lower part = offers ÷ volume sought (dark = bought; dotted line = 1×; ▲ = above %g×; — = the grid company in that area seeks almost no volume)" % WHY_BAR_MAX)))
     out = '<div class="fl-alg fl-cl">%s</div>' % "".join("<span>%s%s</span>" % (chip, t) for chip, t in it)
@@ -4244,7 +4251,7 @@ def sec_outlook(d, lang, L, F, data):
         pl = ""
         if any(x.get("p") for k, a in areas.items() if k != "all" for x in a.values()):   # 前の日の時点の「あす」の見通し（予実）を重ねている時だけ、色の見出しに足す
             pl = '<span><i style="background:none;border-top:2px dotted %s;height:0"></i>%s</span>' % (PAST_COL, esc("その前の日に出した見通し（点線）" if J else "Outlook published the day before (dotted)"))
-        p.append('<div class="fl-alg"><span><i style="background:#1B2A4A"></i>%s</span><span><i style="background:#A9B0BD;height:3px"></i>%s</span>%s<span><i style="background:rgba(196,154,60,.3)"></i>%s</span><span><i style="background:#8A6420;width:6px;border-radius:3px"></i>%s</span><span>%s</span></div>' %
+        p.append('<div class="fl-alg"><span><i style="background:#5F646D;height:3px"></i>%s</span><span><i style="background:#A9B0BD;height:2px"></i>%s</span>%s<span><i style="background:rgba(95,100,109,.18);border:1px dashed #5F646D"></i>%s</span><span><i style="background:#fff;border:2px solid #5F646D;width:8px;height:8px;border-radius:8px"></i>%s</span><span>%s</span></div>' %
                  ((esc("その管区の実際（直近4週）" if J else "Actual in the area (last 4 weeks)"), esc("全国（比べる相手）" if J else "Japan as a whole (for comparison)"), pl) + tuple(esc(x) for x in (("この先の見通しと幅（帯1つが1週ぶん）", "%sの見通しと幅" % tw_name(lang), anchor_word(lang)) if J else
                                                                                                      ("Outlook and range ahead (each band is one week)", "%s's outlook and range" % tw_name(lang, True), anchor_word(lang))))))
         p.append('<div class="fl-sm"></div>')
@@ -4297,12 +4304,12 @@ def sec_national(d, lang, L, F, data, e_note):
                                                          "Only the daily charts just below run %s. The other charts and figures stop at %s, the last day for which all seven types are in." % (upto(d, lang), md_en(e["latest_day"]))))
     p.append("<h3>%s</h3>" % esc(("待機の種類ごとの値段と、申し込み ÷ 買う量（今月1日から毎日）" + ("と、これからの見通し" if L else "")) if J else
                                  ("Price and offers ÷ volume sought, by type of standby, every day from the 1st" + (", with the outlook ahead" if L else ""))))
-    leg = [("#1B2A4A", "値段（平均・日ごと・円（1kW・30分あたり））" if J else "Price (average, daily; yen per 1 kW per 30 min)")]
+    leg = [(KEY_COL + ";height:3px", "値段（平均・日ごと・円（1kW・30分あたり））" if J else "Price (average, daily; yen per 1 kW per 30 min)")]
     if L:
-        leg += [("rgba(196,154,60,.3)", "この先の見通しと幅（帯1つが1週ぶん）" if J else "Outlook and range ahead (each band is one week)"), ("#8A6420", ("%sの見通しと幅" % tw_name(lang)) if J else "%s's outlook and range" % tw_name(lang, True)), ("", anchor_word(lang))]
+        leg += [("rgba(95,100,109,.18);border:1px dashed #5F646D", "この先の見通しと幅（帯1つが1週ぶん）" if J else "Outlook and range ahead (each band is one week)"), ("#fff;border:2px solid #5F646D;width:8px;height:8px;border-radius:8px", ("%sの見通しと幅" % tw_name(lang)) if J else "%s's outlook and range" % tw_name(lang, True)), ("", anchor_word(lang))]
         if any(isinstance(x, dict) and x.get("p") for x in ((data.get("areas") or {}).get("all") or {}).values()):   # 予実（前の日の時点の「あす」の見通しの幅）を重ねている時
             leg.insert(1, (PAST_COL + "59", "その前の日に出した見通しの幅" if J else "Range of the outlook published the day before"))
-    leg += [("#9AA3B5", "申し込み ÷ 買う量（下の棒）" if J else "Offers ÷ volume sought (bars below)"), ("#C49A3C", "申し込み ÷ 買う量が100%以上の日" if J else "days when offers ÷ volume sought was 100% or higher")]
+    leg += [(KEY_COL + "5C", "申し込み ÷ 買う量（下の棒）" if J else "Offers ÷ volume sought (bars below)"), (KEY_COL, "申し込み ÷ 買う量が100%以上の日" if J else "days when offers ÷ volume sought was 100% or higher")]
     p.append(alg(leg))
     p.append('<div class="fl-ach fl-natp"></div>')
     # 数字の1文: 「今月の動き3つ」に在る数字（今月ここまでの応札倍率と平均落札価格・前月）は繰り返さない。ここは、日ごとの図から読む事だけ
@@ -4346,7 +4353,7 @@ def sec_jepx(d, lang, F, data, j_note, csvl):
     p.append('<p class="md-note">%s</p>' % esc(j_note))
     # 毎日の動き: 全国と9エリアを並べる（前は4エリアだけの線の図が2枚）
     p.append('<h3>%s <small>%s</small></h3>' % (esc("管区ごとの毎日の動き（今月1日から）" if J else "Day by day, by area (from the 1st)"), esc("（縦の目盛りは10枚とも同じ・円/kWh）" if J else "(all 10 panels share one vertical scale; yen/kWh)")))
-    p.append(alg([("#1B2A4A", "日ごとの平均の値段" if J else "Daily average price"), ("#C49A3C", "4時間の値差（その日の高い4時間の平均 − 安い4時間の平均）" if J else "4-hour spread (average of the day's top 4 hours minus bottom 4 hours)")]))
+    p.append(alg([("#4a4a4a;height:3px", "日ごとの平均の値段" if J else "Daily average price"), ("none;border-top:2px dashed #8F8F8F;height:0;border-radius:0", "4時間の値差（その日の高い4時間の平均 − 安い4時間の平均）" if J else "4-hour spread (average of the day's top 4 hours minus bottom 4 hours)")]))
     p.append('<div class="fl-sm fl-jsm"></div>')
     sysd = [(x["date"], val(x, "システム", "avg")) for x in jd]
     hi, lo = _best(sysd), _best(sysd, False)
@@ -4366,8 +4373,8 @@ def sec_jepx(d, lang, F, data, j_note, csvl):
 
 
 # ---- 足りない時の電気の値段（不足インバランス）と、融通の指示（データ側の設定で入る段。入力に鍵が無ければ頁は前と同じ）
-IMB_BINS = [(30, "#EEF1F6", INK, "〜30", "under 30"), (50, "#C9D6EA", INK, "30〜50", "30–50"), (80, "#8FA9CF", INK, "50〜80", "50–80"),
-            (150, "#3A6EA5", "#FFFFFF", "80〜150", "80–150"), (1e9, "#C49A3C", "#FFFFFF", "150以上", "150 or more")]   # (上の境・色・字の色・日本語・英語)  円/kWh
+IMB_BINS = [(30, "#F0F1F4", INK, "〜30", "under 30"), (50, "#DDE1E8", INK, "30〜50", "30–50"), (80, "#B9C2D1", INK, "50〜80", "50–80"),
+            (150, "#5C6B8A", "#FFFFFF", "80〜150", "80–150"), (1e9, "#7A1020", "#FFFFFF", "150以上", "150 or more")]   # (上の境・色・字の色・日本語・英語)  円/kWh
 IC_REASON_EN = {"供給力不足": "shortage of supply capacity", "電源トラブル": "power plant trouble", "風力発電の出力減少": "lower wind output", "太陽光発電の出力減少": "lower solar output",
                 "需要増加": "higher demand"}
 
@@ -4530,7 +4537,7 @@ def svg_interchange(ic, lang):
             iso = "%s-%02d" % (ym, dd)
             r = min(8.0, 3.0 + math.sqrt(c["kw"] / 10000.0) * 1.7)
             tip = ("%s %s 融通の指示 %d件・最大 %sMW" % (a, smd(iso, lang), c["n"], "%g" % round(c["kw"] / 1000.0, 1))) if J else "%s, %s: %d instruction(s), up to %s MW" % (AREA_EN[a], smd(iso, lang), c["n"], "%g" % round(c["kw"] / 1000.0, 1))
-            out.append(tipped('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" fill-opacity="0.85" stroke="#fff" stroke-width="1"' % (L + cw * (dd - 0.5), y + RH / 2.0, r, "#C49A3C" if c["short"] else "#1B2A4A"), tip))
+            out.append(tipped('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" fill-opacity="0.85" stroke="#fff" stroke-width="1"' % (L + cw * (dd - 0.5), y + RH / 2.0, r, "#7A1020" if c["short"] else "#5C6B8A"), tip))
         out.append("</g>")
     base = T + RH * len(AREAS9)
     for t in [1, 5, 10, 15, 20, 25] + ([dim] if dim >= 28 else []):
@@ -4580,7 +4587,7 @@ def interchange_block(d, lang):
         "出典: " if J else "Source: ", esc(ic.get("source_url") or "https://www.occto.or.jp/institution/shiji/index.html"),
         esc("電力広域的運営推進機関（系統情報サービスのお知らせ情報）" if J else "OCCTO (grid information service notices)"), "。当社集計。" if J else ". Aggregated by ScienceX.")
     if fig:
-        leg = alg([("#C49A3C", "要因が「供給力不足」" if J else "Cause: shortage of supply capacity"), ("#1B2A4A", "ほかの要因" if J else "Other causes"), ("", "円が大きいほど量が多い" if J else "Larger circle = larger volume")])
+        leg = alg([("#7A1020", "要因が「供給力不足」" if J else "Cause: shortage of supply capacity"), ("#5C6B8A", "ほかの要因" if J else "Other causes"), ("", "円が大きいほど量が多い" if J else "Larger circle = larger volume")])
         return '<h3>%s</h3><div class="fl-mg fl-hl">%s%s</div>%s%s%s' % (esc(title), fig, leg, "".join(x for x in t if x), note, srcn)
     return "<h3>%s</h3>%s%s%s" % (esc(title), "".join(t), note, srcn)
 
@@ -4694,7 +4701,7 @@ def sec_accuracy(d, lang, L, hm):
     if li:
         p.append("<h3>%s</h3><ul class=\"fl-meth\">%s</ul>" % (esc("待機の種類ごとの、もとの値段（「いまの値段」に使う値）" if J else "By type of standby (the value used as the current level)"), "".join(li)))
     p.append("<h3>%s</h3>" % esc("どれだけ当たっているか" if J else "How often it holds"))
-    dots10 = "".join('<circle cx="%d" cy="11" r="8" fill="%s"/>' % (12 + 22 * i, "#C49A3C" if i < 8 else "#D6D9DF") for i in range(10))
+    dots10 = "".join('<circle cx="%d" cy="11" r="8" fill="%s"/>' % (12 + 22 * i, "#5C6B8A" if i < 8 else "#DDE0E6") for i in range(10))
     p.append('<div class="fl-ten"><svg viewBox="0 0 224 22" role="img" aria-label="%s">%s</svg><span>%s</span></div>' % (
         esc("10回のうち約8回" if J else "about 8 times in 10"), dots10, esc("10回のうち約8回、実際の値が幅の中に入りました（過去の試し）" if J else "About 8 times in 10, the actual value fell inside the range (past tests)")))
     try:
@@ -4705,9 +4712,9 @@ def sec_accuracy(d, lang, L, hm):
     nw = sum(1 for c in hm for k in hm[c] if hm[c][k].get("w"))
     n_all = sum(len(hm[c]) for c in hm)
     p.append("<p>%s</p>" % esc((
-        "見通しと実際の比べ方: 「全国の流れ」の図の薄い青の帯と、「管区ごとの推移と見通し」の図の青い点線は、%sです。紺の実際の線と比べると、外れ方が見えます。"
+        "見通しと実際の比べ方: 「全国の流れ」の図の灰色の帯と、「管区ごとの推移と見通し」の図の灰色の点線は、%sです。色の付いた実際の線と比べると、外れ方が見えます。"
         "待機の種類と範囲（全国と9管区）の組み合わせは、いま%d通りです。そのうち、「%s」の見通しを出しているのは%d、「これから1週間」は%dです。" % (past_label(d, lang, NAT).replace("の幅", ""), n_all, tw_name(lang), nt, nw)) if J else (
-        "Outlook versus actual: the light blue band under “National trend” and the blue dotted line under “Trend and outlook by area” show the %s. Compare them with the navy actual line to see the misses. "
+        "Outlook versus actual: the grey band under “National trend” and the grey dotted line under “Trend and outlook by area” show the %s. Compare them with the coloured actual line to see the misses. "
         "There are %d combinations of type of standby × area (Japan and 9 areas). Of these, a “%s” outlook is shown for %d and a “next 7 days” outlook for %d." % (
             past_label(d, lang, NAT).replace("Range of the ", "").replace("range of the ", ""), n_all, tw_name(lang), nt, nw))))
     p.append('<p class="md-note">%s</p>' % esc(("この見通しは、%sから毎朝出しています。考え方は、日本の市場の決まりと国内の公表データの数え直しから作り、海外の先行研究は日本のデータに当てて確かめています。毎月、出した見通しと実際の差で見直しています。" % d_ja(OUTLOOK_SINCE)) if J else
@@ -4808,17 +4815,17 @@ def act_data(d, lang):
     out = []
     for k, key, ttl, fmt, ref in (("eprx-price", "price", "待機の種類ごとの値段（平均・円（1kW・30分あたり））" if J else "Average price by type of standby (yen per 1 kW per 30 min)", "{v}円" if J else "{v} yen", None),
                                   ("eprx-ratio", "ratio", "待機の種類ごとの、申し込み ÷ 買う量（%）" if J else "Offers ÷ volume sought, by type of standby (%)", "{v}%", 100)):
-        ser = [{"n": en[0], "c": "#1B2A4A", "v": [er[c][key] for c in OCODES]}]
+        ser = [{"n": en[0], "c": KEY_COL, "v": [er[c][key] for c in OCODES]}]
         if pr:
             ser.append({"n": en[2], "c": "#B8BDC6", "v": [(pr.get(c) or {}).get(key) for c in OCODES]})
-        out.append({"k": k, "kind": "dots", "title": ttl, "fmt": fmt, "ref": ref, "cats": sn, "series": ser})
+        out.append({"k": k, "kind": "dots", "title": ttl, "fmt": fmt, "ref": ref, "cats": sn, "cc": list(OCODES), "series": ser})
     jn = S3(j["mtd"]["from"], j["day"]["date"], jpm)
     ja, da, pa = j["mtd"]["areas"], j["day"]["areas"], (j.get("prev") or {}).get("areas") or {}
     an = [("全国" if a == "システム" else a) if J else ("Japan" if a == "システム" else AREA_EN[a]) for a in AREAS]
     keys = ["all"] + [AREA_SLUG[a] for a in AREAS9]
     for k, key, ttl in (("jepx-avg", "avg", "管区ごとの平均の値段（円/kWh）" if J else "Average price by area (yen/kWh)"),
                         ("jepx-s4", "s4", "管区ごとの4時間の値差（円/kWh）" if J else "4-hour spread by area (yen/kWh)")):
-        ser = [{"n": jn[1], "c": "#C49A3C", "v": [(da.get(a) or {}).get(key) for a in AREAS]}, {"n": jn[0], "c": "#1B2A4A", "v": [ja[a][key] for a in AREAS]}]
+        ser = [{"n": jn[1], "c": "#4a4a4a", "o": 1, "v": [(da.get(a) or {}).get(key) for a in AREAS]}, {"n": jn[0], "c": "#4a4a4a", "v": [ja[a][key] for a in AREAS]}]
         if pa:
             ser.append({"n": jn[2], "c": "#B8BDC6", "v": [(pa.get(a) or {}).get(key) for a in AREAS]})
         out.append({"k": k, "kind": "dots", "title": ttl, "fmt": "{v}円" if J else "{v} yen", "ref": None, "cats": an, "keys": keys, "series": ser})
@@ -5784,10 +5791,10 @@ EZ_CSS = """
 .fl-ez-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 4px}
 @media (max-width:760px){.fl-ez-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fl-ez-tile{background:#fff;border:1px solid var(--border);border-top:4px solid var(--navy);border-radius:12px;padding:10px 12px}
-.fl-ez-tile.f{border-top-color:#C49A3C}
+.fl-ez-tile.f{border-top-style:dashed}
 .fl-ez-tile .k{font-size:.8rem;font-weight:700;color:var(--text-2);line-height:1.45}
 .fl-ez-tile .b{display:inline-block;font-size:.68rem;font-weight:800;border-radius:4px;padding:0 5px;margin-left:5px;vertical-align:1px;background:#EEF0F4;color:#3B4556}
-.fl-ez-tile.f .b{background:#FBF4E4;color:#8A6420}
+.fl-ez-tile.f .b{background:#fff;color:#3B4556;box-shadow:inset 0 0 0 1px #9AA3B5}
 .fl-ez-tile .v{font-size:clamp(1.25rem,3.6vw,1.6rem);font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.3;margin-top:3px}
 .fl-ez-tile .v small{font-size:.78rem;font-weight:700}
 .fl-ez-tile .s{font-size:.78rem;color:var(--text-2);line-height:1.5;margin-top:2px}
@@ -5800,8 +5807,8 @@ EZ_CSS = """
 .fl-ez-mv li,.fl-ez-ah li{margin:0;padding:7px 0;border-top:1px solid #EEF0F4;font-size:.92rem;line-height:1.65;background:none}
 .fl-ez-mv li:first-child,.fl-ez-ah li:first-child{border-top:0}
 .fl-ez-mv b{color:var(--navy)}
-.fl-ez-mv .up{color:#B4232C;font-weight:800}
-.fl-ez-mv .dn{color:#1F5FA8;font-weight:800}
+.fl-ez-mv .up{color:#15803D;font-weight:800}
+.fl-ez-mv .dn{color:#DC2626;font-weight:800}
 .fl-ez-ah .d{display:inline-block;min-width:9.5em;font-weight:800;color:var(--navy)}
 .fl-ez-ah .e{display:block;font-size:.84rem;color:var(--text-2)}
 .fl-ez-mv li.m,.fl-ez-ah li.m{font-size:.86rem;font-weight:700}
@@ -5920,6 +5927,9 @@ EZ_JS = r"""
   var codes=D.codes.filter(function(c){return Z.e[c];});
   var cur={mk:qp('mk')==='j'?'j':'e',code:(qp('code')&&Z.e[qp('code')])?qp('code'):(Z.e['1-0']?'1-0':codes[0]),area:(qp('area')&&(qp('area')==='all'||D.slugs.indexOf(qp('area'))>=0))?qp('area'):'all'};
   var UNIT=function(){return cur.mk==='e'?(JA?'円/kW・30分':' yen/kW·30 min'):(JA?'円/kWh':' yen/kWh');};
+  // 色: 待機の種類は市場の色（c＝線・m＝白い地に置く字）・卸電力市場は濃い灰。実際＝塗り・見通し＝同じ色の点線と白抜き
+  var PC={'1':['#257de0','#14599F'],'2':['#f47230','#A8430C'],'3-1':['#6a4ce2','#4A2FB5'],'3-2':['#f2a600','#6B4400'],'4':['#00b894','#00695A']};
+  function pc(){return cur.mk!=='e'?['#4a4a4a','#4a4a4a']:PC[cur.code]||PC[cur.code.charAt(0)]||['#1F2A48','#1F2A48'];}
   function name(s){return D.full[s];}
   function row(s){return cur.mk==='e'?((Z.e[cur.code]||{})[s]||null):(Z.j[s]||null);}
   // 点の並び: 需給調整市場＝先月・直近7日・最新の1日・次の日・1週間／卸電力市場＝先月・今月ここまで・直近7日・最新の1日
@@ -5961,29 +5971,29 @@ EZ_JS = r"""
     D.slugs.forEach(function(s,i){var cx=i%cols,ry=Math.floor(i/cols),x0=LM+cx*pw,y0=ry*RH+12,yb=y0+ph,on=(s===cur.area);
       function Y(v){return yb-Math.min(v,top)/top*(ph-8);}
       var g=el('g',{'data-area':s,tabindex:'0',role:'button','aria-label':name(s)},svg);
-      el('rect',{x:x0+1,y:y0-10,width:pw-2,height:RH-4,rx:8,fill:on?'#EEF3FB':'#fff'},g);
+      el('rect',{x:x0+1,y:y0-10,width:pw-2,height:RH-4,rx:8,fill:on?'#EEF0F5':'#fff'},g);
       if(cx===0){[0,top/2,top].forEach(function(v){tx(svg,LM-5,Y(v)+4,(top<10?f2(v).replace(/\.?0+$/,''):Math.round(v)+''),{a:'end',fs:10,fill:'#6B7280'});});}
       [0,top/2,top].forEach(function(v){el('line',{x1:x0+gap/2,x2:x0+pw-gap/2,y1:Y(v),y2:Y(v),stroke:'#EEF0F4','stroke-width':1},g);});
       if(nn(natv))el('line',{x1:x0+gap/2,x2:x0+pw-gap/2,y1:Y(natv),y2:Y(natv),stroke:'#8A93A3','stroke-width':1,'stroke-dasharray':'3 3'},g);
       var P=pts(row(s)),n=xl.length,dx=(pw-gap-16)/(n-1),xs=P.map(function(_,k){return x0+gap/2+8+k*dx;});
-      var col=on?'#1B2A4A':'#5E6B82',fc='#C49A3C';
-      P.forEach(function(q,k){if(q.b){var lo=Math.max(0,q.b[1]),hi=q.b[2];el('rect',{x:xs[k]-4,y:Y(hi),width:8,height:Math.max(2,Y(lo)-Y(hi)),rx:3,fill:on?'rgba(196,154,60,.35)':'rgba(196,154,60,.22)'},g);if(hi>top)tx(g,xs[k],Y(top)-2,'▲',{fs:8,fill:fc});}});
+      var K=pc(),col=K[0],fc=K[0];
+      P.forEach(function(q,k){if(q.b){var lo=Math.max(0,q.b[1]),hi=q.b[2];el('rect',{x:xs[k]-4,y:Y(hi),width:8,height:Math.max(2,Y(lo)-Y(hi)),rx:3,fill:fc,'fill-opacity':on?0.26:0.16},g);if(hi>top)tx(g,xs[k],Y(top)-2,'▲',{fs:8,fill:K[1]});}});
       var a=[],f=[];P.forEach(function(q,k){if(!nn(q.v))return;(q.k==='a'?a:f).push([xs[k],Y(q.v)]);});
       if(a.length>1)el('polyline',{points:a.map(function(p){return p.join(',');}).join(' '),fill:'none',stroke:col,'stroke-width':on?2.5:1.8},g);
       if(a.length&&f.length)el('polyline',{points:[a[a.length-1]].concat(f).map(function(p){return p.join(',');}).join(' '),fill:'none',stroke:fc,'stroke-width':on?2.5:1.8,'stroke-dasharray':'4 3'},g);
-      P.forEach(function(q,k){if(!nn(q.v))return;if(q.k==='a')el('circle',{cx:xs[k],cy:Y(q.v),r:on?4.5:3.5,fill:col},g);else el('rect',{x:xs[k]-4,y:Y(q.v)-4,width:8,height:8,transform:'rotate(45 '+xs[k]+' '+Y(q.v)+')',fill:fc},g);});
+      P.forEach(function(q,k){if(!nn(q.v))return;if(q.k==='a')el('circle',{cx:xs[k],cy:Y(q.v),r:on?4.5:3.5,fill:col},g);else el('rect',{x:xs[k]-4,y:Y(q.v)-4,width:8,height:8,transform:'rotate(45 '+xs[k]+' '+Y(q.v)+')',fill:'#fff',stroke:fc,'stroke-width':1.8},g);});
       var li=cur.mk==='e'?2:3,placed=[];
       function put(k,o){var q=P[k];if(!q||!nn(q.v))return;var s=f2(q.v),w=s.length*o.fs*0.6,x=xs[k],ys=[Y(q.v)-8,Y(q.v)+15];
         for(var i=0;i<ys.length;i++){var y=ys[i];if(y>yb-2)continue;var hit=placed.some(function(p){return Math.abs(p[0]-x)<(p[2]+w)/2+2&&Math.abs(p[1]-y)<o.fs+1;});if(!hit){placed.push([x,y,w]);tx(g,x,y,s,o);return;}}}
-      put(li,{fs:on?11:10,fw:on?700:400,fill:on?'#1B2A4A':'#4B5563'});
-      if(on)[li+1,li-1,li+2,li-2,li+3,li-3].forEach(function(k){if(k>=0&&k<P.length)put(k,{fs:10,fill:P[k].k==='f'?'#8A6420':'#1B2A4A'});});
-      tx(g,x0+pw/2,yb+15,name(s),{fs:12,fw:on?800:600,fill:on?'#1B2A4A':'#374151'});
+      put(li,{fs:on?11:10,fw:on?700:400,fill:on?'#1F2A48':'#4B5563'});
+      if(on)[li+1,li-1,li+2,li-2,li+3,li-3].forEach(function(k){if(k>=0&&k<P.length)put(k,{fs:10,fill:P[k].k==='f'?K[1]:'#1F2A48'});});
+      tx(g,x0+pw/2,yb+15,name(s),{fs:12,fw:on?800:600,fill:on?'#1F2A48':'#374151'});
       });
     var lg=document.getElementById('ez-lg');if(lg)lg.innerHTML='<span>'+(JA?'管区ごとの点は、左から ':'Dots in each area, left to right: ')+xl.join(JA?'・':', ')+'</span>'+(cur.mk==='e'?
-      (JA?'<span><i style="width:9px;height:9px;border-radius:5px;background:#1B2A4A"></i>実際（先月の平均・直近7日の平均・最新の1日）</span><span><i style="width:8px;height:8px;background:#C49A3C;transform:rotate(45deg)"></i>見通し（次の日・これから1週間）と、10回のうち8回ほど入った幅</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>全国（直近7日の平均）</span><span>単位: 円（1kW・30分あたり）・▲は幅が図の上を超える所</span>'
-        :'<span><i style="width:9px;height:9px;border-radius:5px;background:#1B2A4A"></i>Actual (last month, last 7 days, latest day)</span><span><i style="width:8px;height:8px;background:#C49A3C;transform:rotate(45deg)"></i>Outlook (next day, next 7 days) with the range actual prices fell in about 8 times in 10</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>Japan (last 7 days, average)</span><span>Unit: yen per 1 kW per 30 min; ▲ = range runs above the chart</span>')
-      :(JA?'<span><i style="width:9px;height:9px;border-radius:5px;background:#1B2A4A"></i>実際（先月の平均・今月ここまで・直近7日の平均・最新の1日）</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>全国（システムプライス・直近7日の平均）</span><span>単位: 円/kWh</span>'
-        :'<span><i style="width:9px;height:9px;border-radius:5px;background:#1B2A4A"></i>Actual (last month, this month so far, last 7 days, latest day)</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>Japan (system price, last 7 days)</span><span>Unit: yen/kWh</span>'));
+      (JA?'<span><i style="width:9px;height:9px;border-radius:5px;background:'+pc()[0]+'"></i>実際（先月の平均・直近7日の平均・最新の1日）</span><span><i style="width:7px;height:7px;background:#fff;border:2px solid '+pc()[0]+';box-sizing:border-box;transform:rotate(45deg)"></i>見通し（次の日・これから1週間）と、10回のうち8回ほど入った幅</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>全国（直近7日の平均）</span><span>単位: 円（1kW・30分あたり）・▲は幅が図の上を超える所</span>'
+        :'<span><i style="width:9px;height:9px;border-radius:5px;background:'+pc()[0]+'"></i>Actual (last month, last 7 days, latest day)</span><span><i style="width:7px;height:7px;background:#fff;border:2px solid '+pc()[0]+';box-sizing:border-box;transform:rotate(45deg)"></i>Outlook (next day, next 7 days) with the range actual prices fell in about 8 times in 10</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>Japan (last 7 days, average)</span><span>Unit: yen per 1 kW per 30 min; ▲ = range runs above the chart</span>')
+      :(JA?'<span><i style="width:9px;height:9px;border-radius:5px;background:'+pc()[0]+'"></i>実際（先月の平均・今月ここまで・直近7日の平均・最新の1日）</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>全国（システムプライス・直近7日の平均）</span><span>単位: 円/kWh</span>'
+        :'<span><i style="width:9px;height:9px;border-radius:5px;background:'+pc()[0]+'"></i>Actual (last month, this month so far, last 7 days, latest day)</span><span><i style="width:16px;border-top:1px dashed #8A93A3"></i>Japan (system price, last 7 days)</span><span>Unit: yen/kWh</span>'));
     chart.w=host.clientWidth;}
   function press(){all('.fl-ez-mk button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mk')===cur.mk?'true':'false');});
     all('.fl-ez-code button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-code')===cur.code?'true':'false');});
@@ -6307,7 +6317,7 @@ main.e{max-width:720px;margin:0 auto;padding:12px 12px 14px}
 .fl-cp svg{display:block;width:100%;height:auto}
 .fl-ca{cursor:default}.fl-ca:focus{outline:none}
 .fl-ca:hover .fl-cah{fill-opacity:.04}
-.fl-ca:focus-visible .fl-cah{stroke:#C49A3C;stroke-width:2}
+.fl-ca:focus-visible .fl-cah{stroke:#1F2A48;stroke-width:2}
 .fl-alg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:#4A5568;margin:4px 0 6px}
 .fl-alg svg{display:inline-block;width:16px;height:14px;margin-right:4px;vertical-align:middle}
 .fl-cl .nb{white-space:nowrap}
