@@ -109,12 +109,13 @@ def read_shelf(path, codes):
         top = con.execute("select max(date) from jepx_spot").fetchone()[0]
         jl = con.execute(q, (_iso(top, -40),)).fetchone()[0] if top else None
         el = con.execute("select max(date) from eprx_block where code=? and area='全国'", (codes[0],)).fetchone()[0]
+        els = dict(con.execute("select code,max(date) from eprx_block where area='全国' and date>=? group by code", (_iso(el, -40),)).fetchall()) if el else {}   # 種類ごとの最新の日（届く日が違うことがある）
         have = [x for x in (jl, el) if x]
         if not have:
             raise ValueError("棚に値段が無い")
         first = _d(min(have)).replace(day=1)
         start = (first - datetime.timedelta(days=1)).replace(day=1).isoformat()
-        out = {"jl": jl, "el": el, "start": start, "jp": {}, "ju": {}, "ep": {}, "ed": {}}
+        out = {"jl": jl, "el": el, "els": els, "start": start, "jp": {}, "ju": {}, "ep": {}, "ed": {}}
         for a, dy, k, p in con.execute("select area,date,koma,price from jepx_spot where date>=? and price is not null", (start,)):
             a = "全国" if a == "システム" else a
             if a in SLUG and 1 <= k <= 48:
@@ -376,10 +377,43 @@ def title3(lang, what, w, flat=False):
     return ("%sは、高い時間が日によって違い、平均すると%sがいちばん高くなっています。" % (what, span)) if J else "%s: the dear hours vary from day to day; on average the highest are %s." % (what, span)
 
 
-def figs23(S, mk, lang, codes, shorts):
-    """市場 mk（e＝需給調整市場・j＝卸電力市場）の図2と図3の数。"""
+def late_groups(S, codes):
+    """取引所の分が、初めの種類（codes[0]）と違う日まで届いている種類を、日ごとにまとめる: [(日, [種類])]。全部同じ日なら []。"""
+    g = {}
+    for c in codes[1:]:
+        x = (S.get("els") or {}).get(c)
+        if S["el"] and x and x != S["el"]:
+            g.setdefault(x, []).append(c)
+    return sorted(g.items())
+
+
+def figs_e(S, lang, codes, shorts):
+    """需給調整市場の図2と図3。種類ごとに届いた日が違う日は、日ごとに別の組にする（1枚の図の終わりの日と注の日付が、いつも選んだ種類の物になる）。
+    返り: 初めの種類の組。違う日の種類が在る日だけ、組に "eg"（{種類: 何番目の組か}）と "gs"（ほかの組。注 n2・n3 つき）が付く。"""
+    G = late_groups(S, codes)
+    if not G:
+        return figs23(S, "e", lang, codes, shorts)
+    other = [c for _x, cs in G for c in cs]
+    E = figs23(S, "e", lang, [c for c in codes if c not in other], shorts)
+    if not E:
+        return None
+    E["eg"], E["gs"] = {}, []
+    for x, cs in G:
+        F = figs23(S, "e", lang, cs, shorts, last=x)
+        if F:
+            n = notes(lang, None, F, None)
+            F["n2"], F["n3"] = n["2e"], n["3e"]
+            E["eg"].update({c: len(E["gs"]) for c in cs})
+            E["gs"].append(F)
+        else:
+            E["eg"].update({c: -1 for c in cs})
+    return E
+
+
+def figs23(S, mk, lang, codes, shorts, last=None):
+    """市場 mk（e＝需給調整市場・j＝卸電力市場）の図2と図3の数。last＝その組の最後の日（渡さなければ、棚の最新の日）。"""
     J = lang == "ja"
-    last = S["el"] if mk == "e" else S["jl"]
+    last = last or (S["el"] if mk == "e" else S["jl"])
     if not last:
         return None
     if mk == "e":
@@ -493,7 +527,7 @@ def build(d, lang, codes, shorts):
     if not S:
         return None
     got = {}
-    for k, fn in (("f1", lambda: fig1(S, lang, codes, shorts)), ("e", lambda: figs23(S, "e", lang, codes, shorts)), ("j", lambda: figs23(S, "j", lang, codes, shorts))):
+    for k, fn in (("f1", lambda: fig1(S, lang, codes, shorts)), ("e", lambda: figs_e(S, lang, codes, shorts)), ("j", lambda: figs23(S, "j", lang, codes, shorts))):
         try:
             got[k] = fn()
         except Exception as ex:  # noqa: BLE001
@@ -532,7 +566,20 @@ def section(d, lang, codes, shorts):
         '</div>',
         '<details class="fl-c56d"><summary>%s</summary><p>%s</p></details>' % (esc("数の出し方と出典" if J else "How the numbers are made, and sources"), esc(how(lang))),
         '<script type="application/json" id="fl-mid-data">%s</script>' % js,
-        '<script>%s</script>' % JS.strip()])
+        '<script>%s</script>' % (js_groups(JS) if (e or {}).get("eg") else JS).strip()])
+
+
+def js_groups(js):
+    """種類ごとに届いた日が違う日だけ、選んだ種類の組を描くように台本に差し込む（そろった日の台本は1字も変えない）。"""
+    for a, b in (("var F=cur.mk==='e'?M.e:M.j,c=", "var F=cur.mk==='e'?(cur.code in M.e.eg?M.e.gs[M.e.eg[cur.code]]:M.e):M.j,c="),
+                 ("id('mid-n2').textContent=M.n['2'+cur.mk]||'';", "id('mid-n2').textContent=q.F.n2||M.n['2'+cur.mk]||'';"),
+                 ("id('mid-n3').textContent=M.n['3'+cur.mk]||'';", "id('mid-n3').textContent=q.F.n3||M.n['3'+cur.mk]||'';"),
+                 ("var key=cur.mk;if(at.k2!==key)", "var key=cur.mk+q.F.last;if(at.k2!==key)"),
+                 ("var key=cur.mk+q.c+cur.area;", "var key=cur.mk+q.c+cur.area+q.F.last;")):
+        if js.count(a) != 1:
+            raise ValueError("台本に差し込む所が見つからない（%s）" % a[:40])
+        js = js.replace(a, b)
+    return js
 
 
 CSS = """
