@@ -8,7 +8,7 @@ card: 相談票・計画書・説明の報告書・届など5点
 published: 2026-12-25
 modified: 2026-12-25
 order: 10
-zip: files/forms/jichitai-all.zip | 事業者に出してもらう書類の1式.zip
+zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書類の1式.zip
 ---
 
 ## @lead
