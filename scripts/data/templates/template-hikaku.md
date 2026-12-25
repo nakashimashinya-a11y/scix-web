@@ -6,7 +6,7 @@ description: 蓄電所の売り案件を8件まで横に並べて比べるExcel�
 who: 購入者
 card: 8件を並べて総額と1kWh単価を出す
 published: 2026-12-25
-modified: 2026-12-25
+modified: 2026-12-26
 order: 12
 ---
 
@@ -46,5 +46,14 @@ order: 12
 分かっている額を入れ、状態は「回答の額のまま」か「確認中」にします。額がこの先動くかを売り手に聞きます。
 
 ## 出典
-- [接続検討の回答の1年の期限: 発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月版）](https://www.occto.or.jp/assets/access_nagare_20260928.pdf)
-- [消費税がかからない取引（土地の譲渡など）: 国税庁 タックスアンサー No.6201](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6201.htm)
+- [接続検討の回答の1年の期限: 発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月28日）](https://www.occto.or.jp/assets/access_nagare_20260928.pdf)
+- [負担金と工期が回答書のどこに在るか（高圧）: 接続検討回答書の様式 AP8（電力広域的運営推進機関・2026年10月版）](https://www.occto.or.jp/assets/AP8_202610.docx)
+- [同じく特別高圧の読み方: 接続検討回答書の記載例 AK7（電力広域的運営推進機関・2026年10月版）](https://www.occto.or.jp/assets/AK7_kisairei_202610r.pdf)
+- [「その他」に入れる保証金の額: 保証金の算定方法（電力広域的運営推進機関・2026年4月1日からの扱いを記載）](https://www.occto.or.jp/news/access_oshirase_2020_200917_dengen_kentou.html)
+- [残りの負担金をいつ払うか: 工事費負担金の支払い条件の考え方 別紙（電力広域的運営推進機関・2026年3月18日）](https://www.occto.or.jp/assets/260318_koujifutankin_besshi.pdf)
+- [消費税がかからない取引（土地の譲渡など）: 国税庁 タックスアンサー No.6201（2026年4月1日現在）](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6201.htm)
+- [登記の費用の計算: 国税庁 タックスアンサー No.7191 登録免許税の税額表（2026年4月1日現在）](https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7191.htm)
+- [土地や借りる権利の契約書の印紙: 国税庁 タックスアンサー No.7140 印紙税額の一覧表 その1（2026年4月1日現在）](https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7140.htm)
+- [近くの土地の取引の値段: 不動産情報ライブラリ（国土交通省・随時更新）](https://www.reinfolib.mlit.go.jp/)
+- [補助の付いた案件の条件: 系統用蓄電システム等導入支援事業 公募要領（環境共創イニシアチブ・2026年9月）](https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf)
+- [長い契約の付いた案件の条件: 長期脱炭素電源オークションの制度詳細 応札年度2026年度（電力広域的運営推進機関・2026年9月）](https://www.occto.or.jp/assets/20260917_youryou_syousaisetsumei_long.pdf)

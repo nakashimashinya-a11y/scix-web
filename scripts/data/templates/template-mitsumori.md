@@ -6,7 +6,7 @@ description: 蓄電所の工事を頼む時の見積もりのお願い（Word）
 who: 事業者、建設会社
 card: 見積もりのお願いと、範囲・比較の表
 published: 2026-12-25
-modified: 2026-12-25
+modified: 2026-12-26
 order: 22
 zip: files/forms/mitsumori-all.zip | 蓄電所_工事の見積もりの1式.zip
 ---
@@ -38,7 +38,7 @@ zip: files/forms/mitsumori-all.zip | 蓄電所_工事の見積もりの1式.zip
 - 注文する側は、地盤の沈下や地下の埋設物などで工期や金額に響くおそれがあると考える時は、契約を結ぶまでに書面で知らせる決まりです（建設業法第20条の2）。
 - 契約の条件（代金を除く）をできる限り具体的に示し、見積もりの期間を設けます（建設業法第20条第3項）。期間は予定価格で変わります（500万円未満1日以上、500万円以上5,000万円未満10日以上、5,000万円以上15日以上。やむを得ない事情があれば、後の2つは5日以内に限り短くできます。建設業法施行令第5条の9）。
 - 材料費などを、工事に普通必要な額を大きく下回るように変えさせることは、禁じられています（建設業法第20条第6項）。
-- 値上がりや遅れの書面の決まりは、天災などの不可抗力で起きるものが対象です（建設業法第20条の2第2項、同施行規則第13条の16第2項）。
+- 建設会社が値上がりや品不足のおそれを書面で知らせる決まりは、天災や世の中の出来事など、注文する側と建設会社のどちらのせいでもない事で起きるものが対象です（建設業法第20条の2第2項、同施行規則第13条の16第2項、国のガイドライン第8版 6頁）。
 - この紙は見積もりのお願いです。契約は、国の「民間建設工事標準請負契約約款」などを元に別に結びます。
 
 ## @faq
@@ -50,11 +50,26 @@ zip: files/forms/mitsumori-all.zip | 蓄電所_工事の見積もりの1式.zip
 地盤の改良、残土の処分、荷下ろしとクレーン、電力会社との打ち合わせと図の提出、通信の回線、計器の取り付け、所内の電源、試験に使う電気などです。区分表の★を見てください。
 
 ## 出典
-- [建設業法（e-Gov法令検索・2026-12-25確認）](https://laws.e-gov.go.jp/law/324AC0000000100)
-- [建設業法施行令（同）](https://laws.e-gov.go.jp/law/331CO0000000273)
-- [建設業法施行規則（同）](https://laws.e-gov.go.jp/law/324M50004000014)
-- [電気事業法・区分表の工事計画の届出（受理から30日）と接続の届出（e-Gov法令検索・2026-12-25確認）](https://laws.e-gov.go.jp/law/339AC0000000170)
-- [電気事業法施行規則・区分表の1,000kW・1万kWの線（同）](https://laws.e-gov.go.jp/law/407M50000400077)
-- [都市計画法・区分表の開発の許可の扱い（同）](https://laws.e-gov.go.jp/law/343AC0000000100)
-- [都市計画法施行令（同）](https://laws.e-gov.go.jp/law/344CO0000000158)
-- [建設工事標準請負契約約款（国土交通省・約款の改正は2025-12-02）](https://www.mlit.go.jp/totikensangyo/const/1_6_bt_000092.html)
+- [見積依頼書・見積条件書（共通様式1・2）・Excel（国土交通省。国の工事の見積もりの頼み方の様式）](https://www.mlit.go.jp/common/001226308.xlsx)
+- [見積書 様式3（配電盤・制御盤など）・Excel（国土交通省・様式にR7.11）](https://www.mlit.go.jp/common/001033876.xlsx)
+- [見積書 様式4（直流電源装置・蓄電池）・Excel（国土交通省・様式にR7.11）](https://www.mlit.go.jp/common/001033877.xlsx)
+- [公共建築工事見積標準書式の頁（国土交通省・設備は2026-03-11改定。様式の新しい版を確かめる）](https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_mitumori_syosiki.htm)
+- [公共建築工事内訳書標準書式の頁（国土交通省・設備は2026-03-11改定。内訳の並べ方）](https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_utiwakesyo_syosiki.htm)
+- [建設工事の見積書様式例 徹底書き方ガイド（運用編）（国土交通省・2026-03。材料費と労務費を分けた書き方）](https://roumuhi.mlit.go.jp/mlit-files/20260326_01.pdf)
+- [建設工事標準請負契約約款の頁（国土交通省・約款の改正は2025-12-02。工事の大きさに合う約款を選ぶ）](https://www.mlit.go.jp/totikensangyo/const/1_6_bt_000092.html)
+- [民間建設工事標準請負契約約款（甲）・Word（国土交通省・2025-12-02改正）](https://www.mlit.go.jp/totikensangyo/const/content/001499467.doc)
+- [民間建設工事標準請負契約約款（甲）の新旧対照表（国土交通省・2025-12-02改正）](https://www.mlit.go.jp/totikensangyo/const/content/001971697.pdf)
+- [発注者・受注者間における建設業法令遵守ガイドライン（第8版）（国土交通省・2026-01。注文する側のしてよい事とだめな事）](https://www.mlit.go.jp/totikensangyo/const/content/001979929.pdf)
+- [労務費に関する基準（中央建設業審議会・2025-12-02）](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/const/content/001971712.pdf)
+- [系統用蓄電池の開発許可制度上の取扱いに関する質疑応答について（国土交通省・国都計第137号・2026-12-16。区分表の開発の許可の行）](https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf)
+- [蓄電池の仕様書のひな形・英語・Word（米エネルギー省 FEMP・2025年版。Lithium-ion Battery Storage Technical Specifications）](https://www.energy.gov/sites/default/files/2026-03/technical-specifications-lithium-ion-battery-storage_2025.docx)
+- [蓄電池を買う前の確認の一覧・英語・Word（米エネルギー省 FEMP・2023-02。Battery Energy Storage System Procurement Checklist）](https://www.energy.gov/sites/default/files/2025-02/battery-energy-storage-system-procurement-checklist-feb-2023.docx)
+- [建設業法（e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/324AC0000000100)
+- [建設業法施行令（第5条の9 見積もりの期間。e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/331CO0000000273)
+- [建設業法施行規則（第13条の16・第13条の17。e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/324M50004000014)
+- [電気事業法（区分表の工事計画の届出と接続の届出。e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/339AC0000000170)
+- [電気事業法施行規則（区分表の1,000kWの線と、送風機などの工事計画の届出。e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/407M50000400077)
+- [騒音規制法施行令（別表第一。7.5kW以上の送風機など。e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/343CO0000000324)
+- [振動規制法施行令（別表第一。7.5kW以上の圧縮機。e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/351CO0000000280)
+- [都市計画法（区分表の開発の許可。e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/343AC0000000100)
+- [都市計画法施行令（第1条・第21条。e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/344CO0000000158)

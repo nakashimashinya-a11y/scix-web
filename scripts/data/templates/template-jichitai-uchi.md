@@ -6,7 +6,7 @@ description: 蓄電所（系統用蓄電池）の相談を受けた市町村の�
 who: 自治体
 card: 事業者に訊く事・進み具合の台帳・問い合わせ票
 published: 2026-12-25
-modified: 2026-12-25
+modified: 2026-12-26
 order: 12
 zip: files/forms/jichitai-uchi-all.zip | 蓄電所_役場の中で使う1式.zip
 ---
@@ -31,7 +31,7 @@ zip: files/forms/jichitai-uchi-all.zip | 蓄電所_役場の中で使う1式.zip
 
 ## 埋め方
 1. 確認表の「町の決まり」の欄を先に埋めます。開発許可の扱いと、消防の条例の条番号は早めに確かめます。
-2. 台帳の「設定」に、意見を出せる日数を入れます。入れないと意見の締切は出ません。町の決まりが「開いた日から起算して」と書いているときは、開いた日を1日目に数えるので、日数を1つ減らして入れます。
+2. 台帳の「設定」に、説明会の日に足す日数を入れます。入れないと意見の締切は出ません。町の決まりが「説明会の翌日から30日」なら30、「開いた日から起算して14日」なら、開いた日を1日目に数えるので13です。
 3. 台帳は「次にする事」と「次の期限」を毎回書きます。
 4. 答えの型の【　】は、町の決まりと計画の中身を確かめて書き換えてから使います。
 
@@ -40,6 +40,8 @@ zip: files/forms/jichitai-uchi-all.zip | 蓄電所_役場の中で使う1式.zip
 - 「—」は、読んだ範囲で定めを見つけていないことを示します。定めが無いと確かめたのではありません。
 - 住民への答えでは、町が事業者に代わって「安全です」と請け合わないようにしています。
 - 台帳と受付票には個人の情報が入ることがあります。庁内の決まりに沿って扱ってください。
+- 2027年4月1日から、捨てるリチウム蓄電池の集め方・運び方・処分の国の基準が新しく加わります。撤去の計画を見る時は、新しい基準も確かめてください。
+- 固定資産税の免税点（これより小さい額には税がかからない線）は、機械などの償却資産で、2027年4月1日に150万円から180万円へ上がります。
 
 ## @faq
 ### 台帳の意見の締切はどう計算されますか。
@@ -52,6 +54,29 @@ zip: files/forms/jichitai-uchi-all.zip | 蓄電所_役場の中で使う1式.zip
 範囲や期間の考え方の例として使えます。町の条例や要綱を作る時は、法制の担当や弁護士に確かめてください。
 
 ## 出典
+- [国土交通省 系統用蓄電池の開発許可制度上の取扱いに関する質疑応答（国都計第137号・2026年12月16日）](https://www.mlit.go.jp/toshi/city_plan/content/002050719.pdf)
+- [国土交通省 系統用蓄電池の開発許可制度上の取扱いについて（国都計第7号・2025年4月8日）](https://www.mlit.go.jp/toshi/city_plan/content/001883478.pdf)
+- [大津市 系統用蓄電池の開発許可取扱いフロー（2026年10月）](https://www.city.otsu.lg.jp/material/files/group/24/newhurou20261027.pdf)
+- [国土交通省 蓄電池を収納する専用コンテナの建築基準法の取扱い（国住指第4846号・2013年3月29日）](https://www.mlit.go.jp/common/001014057.pdf)
+- [消防庁 火災予防条例（例）（2026年3月31日版。第13条・第44条）](https://www.fdma.go.jp/laws/laws/items/20260331_joureirei.pdf)
+- [消防庁 改正火災予防条例（例）の運用等について（消防予第332号・2023年5月31日。火が出る・燃え広がるのを防ぐ規格の一覧）](https://www.fdma.go.jp/laws/tutatsu/items/3d9170d6f53881e638afae8b22f52dd70746c9fe.pdf)
+- [消防庁 蓄電池設備の基準の告示（令和5年消防庁告示第7号）を載せた報道資料（2023年5月31日）](https://www.fdma.go.jp/pressrelease/houdou/items/230531_yobou.pdf)
+- [消防庁 消防予第558号（2025年12月23日。UL 1973・UL 9540の追加）](https://www.fdma.go.jp/laws/tutatsu/items/251223_yobou_1.pdf)
+- [消防庁 リチウムイオン蓄電池の貯蔵及び取扱いに係る運用（消防危第200号・2024年7月2日。電解液が危険物に当たる時の扱い）](https://www.fdma.go.jp/laws/tutatsu/items/240702_kiho_200.pdf)
+- [情報処理推進機構（IPA） JC-STARの頁（通信の守りのラベルの説明と、取った製品）](https://www.ipa.go.jp/security/jc-star/index.html)
+- [情報処理推進機構（IPA） JC-STAR 適合ラベル取得申請の手引（JSM-02-A・2025年3月。★の数の違い）](https://www.ipa.go.jp/security/jc-star/begoj90000003563-att/JSM-02-A.pdf)
+- [電力広域的運営推進機関 発電設備等に関する系統アクセスの流れ（2026年9月28日）](https://www.occto.or.jp/assets/access_nagare_20260928.pdf)
+- [資源エネルギー庁 廃棄等費用積立ガイドライン（2026年4月改定。いわき市の頁に在る写し。対象は太陽光と風力）](https://www.city.iwaki.lg.jp/www/contents/1528936137529/simple/guideline_haiki_hiyou_2026.pdf)
+- [環境省 廃棄物処理法施行令の改正の発表（リチウム蓄電池の処理の基準。2027年4月1日施行）](https://www.env.go.jp/press/press_05963.html)
+- [総務省 地方税法の改正の通知（2026年4月1日。償却資産の免税点）](https://www.soumu.go.jp/main_content/001069033.pdf)
+- [福島市 主な関係法令等の手続及び窓口（県と市の窓口の表）](https://www.city.fukushima.fukushima.jp/material/files/group/20/tantoumadoguchi.pdf)
+- [湖西市 設置を予定する事業者への頁（関係各課の持ち回り表つき。2026年12月1日更新）](https://www.city.kosai.shizuoka.jp/soshikiichiran/kankyoka/gyomuannai/1_1/17246.html)
+- [湖西市 設置をしている事業者への頁（年1回の稼働の報告。2026年9月17日更新）](https://www.city.kosai.shizuoka.jp/soshikiichiran/kankyoka/gyomuannai/1_1/17251.html)
+- [湖西市 再生可能エネルギー発電設備等の条例（2026年4月1日改正施行）](https://www.city.kosai.shizuoka.jp/section/reiki/reiki_honbun/g322RG00001158.html)
+- [湖西市 同じ条例の施行規則（2026年4月1日改正施行。10mと騒音の基準、意見書の期間）](https://www.city.kosai.shizuoka.jp/section/reiki/reiki_honbun/g322RG00001172.html)
+- [湖西市 手続きの流れの資料（2026年2月。対象の大きさ・市街化調整区域の扱い）](https://www.city.kosai.shizuoka.jp/material/files/group/12/R804_kosai_saiene_flow_02.pdf)
+- [御殿場市 条例の案内の頁（系統用蓄電池の問い合わせの段つき。条例は2026年10月1日施行）](https://www.city.gotemba.lg.jp/kurashi/b-11/b-11-4/19935.html)
+- [太田市農業委員会 農地転用を伴う蓄電池施設の取り扱いの頁（2026年1月9日施行）](https://www.city.ota.gunma.jp/page/1055733.html)
 - [福島市系統用蓄電池設備に関するガイドライン（令和8年5月）](https://www.city.fukushima.fukushima.jp/material/files/group/20/guide.pdf)
 - [福島市の低圧の系統用蓄電池の扱い（50kW未満の範囲）](https://www.city.fukushima.fukushima.jp/material/files/group/20/teiatsu.pdf)
 - [浜松市適正な蓄電池設備の設置等に関する要綱（2025年12月1日施行）](https://www.city.hamamatsu.shizuoka.jp/documents/13411/youkou.pdf)
@@ -70,30 +95,29 @@ zip: files/forms/jichitai-uchi-all.zip | 蓄電所_役場の中で使う1式.zip
 - [太田市農業委員会の取扱い（2026年1月9日施行）](https://www.city.ota.gunma.jp/uploaded/attachment/37480.pdf)
 - [さくら市のお願い（2026年8月13日更新）](https://www.city.tochigi-sakura.lg.jp/life/000014/000121/000599/p004879.html)
 - [大津市の開発許可の取扱い（2026年10月29日更新）](https://www.city.otsu.lg.jp/b/kk/73620.html)
-- [消防庁 火災予防条例（例）（2026年3月31日版。第13条・第44条）](https://www.fdma.go.jp/laws/laws/items/20260331_joureirei.pdf)
-- [消防庁 消防予第558号（2025年12月23日。UL 1973・UL 9540の追加）](https://www.fdma.go.jp/laws/tutatsu/items/251223_yobou_1.pdf)
 - [資源エネルギー庁の定置用蓄電システムの調査報告書（2026年3月31日。安全の規格の名前）](https://www.meti.go.jp/meti_lib/report/2025FY/080825/report_202608251639_0.pdf)
 - [米サンディア国立研究所の報告書（2025年10月。UL 9540Aは試験の方法）](https://www.osti.gov/servlets/purl/3453390)
 - [消防庁「電気施設等における警防活動時等の留意事項について」（2024年4月26日）](https://www.fdma.go.jp/laws/tutatsu/items/23bab9ff197a3806c371fb28f9130c43360543dd.pdf)
 - [電気設備に関する技術基準を定める省令 第27条の2（e-Gov法令検索）](https://laws.e-gov.go.jp/law/409M50000400052)
 - [行政手続法 第3条・第32条（e-Gov法令検索）](https://laws.e-gov.go.jp/law/405AC0000000088)
-- [電気事業法 第27条の27・第42条・第43条・第48条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/339AC0000000170)
-- [電気事業法施行規則 別表第二（出力1万kW以上か容量8万kWh以上の区切り）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/407M50000400077)
-- [森林法 第10条の2・第10条の8（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/326AC1000000249)
-- [森林法施行令 第2条の3（林地開発の面積の区切り）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/326CO0000000276)
-- [森林法施行規則 第9条（伐採の届出の時期）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/326M50010000054)
-- [土壌汚染対策法 第4条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/414AC0000000053)
-- [土壌汚染対策法施行規則 第22条（3,000㎡の区切り）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/414M60001000029)
-- [文化財保護法 第93条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/325AC0100000214)
-- [景観法 第16条・第18条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/416AC0000000110)
-- [都市計画法 第4条・第29条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/343AC0000000100)
-- [騒音規制法 第5条・第14条・第21条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/343AC0000000098)
-- [騒音規制法施行令 別表第一（定格7.5kW以上の送風機など）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/343CO0000000324)
-- [振動規制法 第14条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/351AC0000000064)
-- [宅地造成及び特定盛土等規制法 第11条・第12条・第27条・第29条・第30条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/336AC0000000191)
-- [消防法（危険物の許可・届出）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/323AC1000000186)
-- [建築基準法 第6条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/325AC0000000201)
-- [農地法 第4条・第5条（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/327AC0000000229)
+- [電気事業法 第27条の27・第28条の3・第42条・第43条・第48条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/339AC0000000170)
+- [電気事業法施行規則 第3条の4・第45条の19・第45条の27・第45条の28・第52条・別表第二・別表第四（工事計画の区切り、接続の届出、主任技術者の外部への委託）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/407M50000400077)
+- [森林法 第10条の2・第10条の8（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/326AC1000000249)
+- [森林法施行令 第2条の3（林地開発の面積の区切り）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/326CO0000000276)
+- [森林法施行規則 第9条（伐採の届出の時期）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/326M50010000054)
+- [土壌汚染対策法 第4条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/414AC0000000053)
+- [土壌汚染対策法施行規則 第22条（3,000㎡と900㎡の区切り）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/414M60001000029)
+- [文化財保護法 第93条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/325AC0100000214)
+- [景観法 第16条・第18条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/416AC0000000110)
+- [都市計画法 第4条・第29条・第43条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/343AC0000000100)
+- [騒音規制法 第5条・第12条・第14条・第21条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/343AC0000000098)
+- [騒音規制法施行令 別表第一（定格7.5kW以上の送風機など）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/343CO0000000324)
+- [振動規制法 第14条・第18条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/351AC0000000064)
+- [宅地造成及び特定盛土等規制法 第11条・第12条・第27条・第29条・第30条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/336AC0000000191)
+- [消防法（危険物の許可・届出）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/323AC1000000186)
+- [建築基準法 第6条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/325AC0000000201)
+- [農地法 第4条・第5条（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/327AC0000000229)
 - [河川法（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/339AC0000000167)
-- [地方税法（固定資産税の償却資産）（e-Gov法令検索。2026年12月25日に確認）](https://laws.e-gov.go.jp/law/325AC0000000226)
-- [電力広域的運営推進機関の系統への接続の流れ](https://www.occto.or.jp/assets/access_nagare_20260724.pdf)
+- [地方税法（固定資産税の償却資産）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/325AC0000000226)
+- [地方自治法 第14条第2項（条例が無いと義務を課せない）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/322AC0000000067)
+- [米ニューヨーク州（NYSERDA） 蓄電池の手引（英語。2026年1月。町の条例のひな形・許可の様式・検査の表。スターマンド町の頁に在る写し）](https://townofstarmandny.gov/wp-content/uploads/2026/02/Energy-Storage-System-Guidebook.pdf)
