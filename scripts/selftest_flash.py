@@ -6,21 +6,25 @@
   節の並びが きょうの要点 → 管区を並べて見る → 全国の流れ → 卸電気 →（見通しの段がある日）予定と材料 → 見通しの決め方 → コラム → データの時点／
   番号の札と目次が節と同じ順／表は0／頁に出す作ってある図は4枚（e4・e5・e6・j4。卸電気の毎日の動きは、頁の台本が10エリアの小さな図で描く）／報道発表の道具が「今月の動き3つ」を読める／
   台本に渡す数字（fl-area-data）が入力のまま・出していない見通しは入れない／月の初め・前月なし・一次オフラインなし・材料の欠けた日でも落ちない／
-  図や日ごとの数字の無い入力は焼かない。"""
+  図や日ごとの数字の無い入力は焼かない／「1日と今月の動き」の段（flash_mid・棚が無い日・管区の実績が遅れた日・月の初め）。"""
 from __future__ import annotations  # launchd の python3 は 3.9
 
+import contextlib
 import copy
 import datetime
 import html as htmllib
+import io
 import json
 import os
 import re
 import shutil
+import sqlite3
 import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_flash as b  # noqa: E402
+import flash_mid as fm  # noqa: E402
 
 CODES = [("1-0", "一次調整力"), ("1-1", "一次調整力（オフライン枠）"), ("2-1", "二次調整力①"), ("2-2", "二次調整力②"),
          ("3-1", "三次調整力①"), ("3-2", "三次調整力②"), ("4-0", "複合商品")]
@@ -282,6 +286,7 @@ def check_moves(html, moves):
 def main():
     _c56 = tempfile.mkdtemp()                                          # 地図の段（COLUMN 56 の図1）: 本物の地図を読まない＝試験の頭は空の置き場（地図の試験は c56map_tests）
     c56map_use(os.path.join(_c56, "none"))
+    fm.SHELF = os.path.join(_c56, "none.sqlite")                       # 本物の棚を読まない（「1日と今月の動き」の段の試験は mid_tests）
     # 1) ふつうの月の途中
     d = make()
     for lang in ("ja", "en"):
@@ -407,6 +412,7 @@ def main():
     area_why_v2_tests(d)
     area_reasons_tests(d)
     movers_tests(d)
+    mid_tests()
     print("ok")
 
 
@@ -1809,6 +1815,158 @@ def area_why_v2_tests(d):
     for v in ("true", 1, False):
         W4["events"]["v2"] = v
         assert not b.why_v2(W4), v
+
+
+def mid_shelf(path, last="2026-12-25", jk={}, short={}, el=None, jl=None, start="2026-11-01"):
+    """小さな棚を作る。jk＝管区→需給実績の最後の日（それより後は無い）・short＝(管区, 日)→その日の届いた個数。値は (日, 時刻) から決まる式（下の want_* と同じ）。"""
+    if os.path.exists(path):
+        os.remove(path)
+    con = sqlite3.connect(path)
+    con.execute("create table jepx_spot (date text, koma int, area text, price real)")
+    con.execute("create table area_jukyu (date text, koma int, area text, demand real, solar real)")
+    con.execute("create table eprx_block (date text, blk int, nblk int, code text, area text, status text, avg_price_res real, won_mw_res real)")
+    J, U, E = [], [], []
+    x = datetime.date.fromisoformat(start)
+    while x.isoformat() <= last:
+        iso = x.isoformat()
+        for i, a in enumerate(["システム"] + fm.AREAS):
+            if iso <= (jl or last):
+                J += [(iso, k, a, mid_price(iso, k, i)) for k in range(1, 49)]
+            if i and iso <= jk.get(a, _day(last, -2)):
+                U += [(iso, k, a, 10000.0 * i, 500.0 * i if 16 <= k <= 32 else 0.0) for k in range(1, short.get((a, iso), 48) + 1)]
+            if iso <= (el or last):
+                for c in ("1-0", "3-2"):                                  # 棚に無い種類が在っても落ちない事も、ここで見る
+                    if c == "3-2" and a == "四国":                     # 1回も買われない組
+                        E += [(iso, k, 48, c, "四国", "prompt", 0.0, 0.0) for k in range(1, 49)]
+                        continue
+                    E += [(iso, k, 48, c, "全国" if not i else a, "prompt", (4.0 if 35 <= k <= 40 else 1.0) + (1.0 if k % 2 else 0.0), 30.0 if k % 2 else 10.0) for k in range(1, 49)]
+        x += datetime.timedelta(days=1)
+    con.executemany("insert into jepx_spot values (?,?,?,?)", J)
+    con.executemany("insert into area_jukyu values (?,?,?,?,?)", U)
+    con.executemany("insert into eprx_block values (?,?,?,?,?,?,?,?)", E)
+    con.commit()
+    con.close()
+
+
+def _day(iso, n):
+    return (datetime.date.fromisoformat(iso) + datetime.timedelta(days=n)).isoformat()
+
+
+def mid_price(iso, k, i):
+    """平日 10円＋管区の番号・休日 6円＋番号。12/23 の 17時30分（36個目）だけ 9円高い。"""
+    return (6.0 if fm.is_off(iso) else 10.0) + i + (9.0 if (iso == "2026-12-23" and k == 36) else 0.0)
+
+
+def mid_data(html):
+    return json.loads(re.search(r'<script type="application/json" id="fl-mid-data">(.*?)</script>', html, re.S).group(1))
+
+
+def mid_tests():
+    """「1日と今月の動きを、図で見る」（flash_mid・2026-12-25）: ふつうの日／管区の実績が遅れた日／届きかけの日／月の初め／棚が無い・古い・壊れた日。"""
+    # 祝日（決まりから計算）: 振替休日・祝日に挟まれた日・年をまたぐ
+    H = {x.isoformat() for y in (2026, 2027, 2032) for x in fm.holidays(y)}
+    assert {"2026-05-06", "2026-09-21", "2026-09-22", "2026-09-23", "2026-11-23", "2027-01-01", "2027-01-11", "2027-03-21", "2027-03-22", "2032-09-21"} <= H and "2026-12-23" not in H and "2026-12-25" not in H
+    dd = make(e_month="2026-12", e_days=25, j_month="2026-12", j_days=25)
+    dd["eprx"]["latest_day"] = dd["jepx"]["latest_day"] = "2026-12-25"
+    with tempfile.TemporaryDirectory() as t:
+        keep, fm.SHELF = fm.SHELF, os.path.join(t, "s.sqlite")
+
+        def go(lang="ja", x=None, **kw):
+            fm._CACHE.clear()
+            if kw is not None and "skip" not in kw:
+                mid_shelf(fm.SHELF, **kw)
+            h = b.render(x or dd, lang, "2026-12-25", "2026-11", figs())[0]
+            if 'id="mid"' in h:                                          # 検査はこの段だけを見る（頁の全部は、ほかの試験と焼く時の検査が見る）
+                m = h[h.index('<h3 id="mid">'):h.index("</script>", h.index("window.flMid="))]
+                assert "None" not in m and not re.search(r"(?i)\bnan\b|undefined", m), "mid"
+                assert not b.safety([m], None if lang == "ja" else b.brp.FORBIDDEN_EN)
+            return h
+        # 1) 北海道の実績だけ遅れ・24日は途中まで届いた日 → 図1は 12/23 のまま（古い方へ落とさない）、北海道と全国は下の段だけ出さない
+        part = {(a, "2026-12-24"): 30 for a in fm.AREAS}
+        jk = dict({a: "2026-12-24" for a in fm.AREAS}, **{"北海道": "2026-12-20"})
+        for lang in ("ja", "en"):
+            J = lang == "ja"
+            h = go(lang, jk=jk, short=part)
+            ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
+            assert ez.count('<h3 id="mid">') == 1 and ez.index('id="ez-chart"') < ez.index('id="ez-lg"') < ez.index('id="mid"'), "置き場所は、9つの管区の図のすぐ後"
+            if 'class="fl-ez-mv"' in ez:
+                assert ez.index('id="mid"') < ez.index('class="fl-ez-mv"')
+            assert ez.count('<figure class="mg ') == 3 and ez.count('class="mt"') == 3 and "<table" not in h and "fl-ez-row" not in ez.split('id="mid"')[1], "図は3枚・ボタンの列を足さない"
+            assert "window.flMid(cur)" in h and h.count("fl-mid{") >= 1 and b.eprx_credit.credit(lang)[:20] in htmllib.unescape(ez.split('id="mid"')[1])
+            assert 'id="more">' in h and '<details class="fl-more" id="more" open' not in h, "くわしくは畳んだまま"
+            M = mid_data(h)
+            F = M["f1"]
+            assert F["iso"] == "2026-12-23" and set(F["a"]) == set(["all"] + fm.SLUGS) and F["un"] == 10 and not F["off"], (F["iso"], F["un"])
+            assert F["a"]["tokyo"]["p"][35] == 22.0 and F["a"]["tokyo"]["u"] == [13.0] * 48 and F["a"]["tokyo"]["i"] == 35, "ふだん＝前の14日の平日の真ん中"
+            assert F["a"]["tokyo"]["m"] == [3000] * 48 and F["a"]["tokyo"]["o"][20] == 150, "MW → 万kW"
+            for s_ in ("hokkaido", "all"):
+                assert "m" not in F["a"][s_] and F["a"][s_]["n"], s_
+            assert ("12月20日まで" if J else "up to Dec 20") in F["a"]["hokkaido"]["n"] and ("北海道" if J else "Hokkaido") in F["a"]["all"]["n"]
+            assert F["s"]["1-0"]["tokyo"][3] == 1.75 and F["s"]["1-0"]["tokyo"][18] == 4.75, "1時間の平均は、買われた量で重みを付ける（30MW と 10MW）"
+            tt = F["t"]["1-0"]["tokyo"]
+            assert tt == ("12月23日（水）の東京は、17時30分の電気がふだんより9.0円高く、待機（一次調整力）は17時台がいちばん高くなりました。" if J else
+                          "Dec 23 (Wed), Tokyo: electricity at 17:30 cost 9.0 yen/kWh more than usual, and standby (Primary) was dearest between 17:00 and 18:00."), tt
+            assert ("買われませんでした" if J else "no standby") in F["t"]["3-2"]["shikoku"] and F["s"]["3-2"]["shikoku"] == [None] * 24
+            E = M["e"]
+            assert len(E["x"]) == 25 and E["m0"] == 0 and E["o"][4:6] == "11" and E["r"]["1-0"]["tokyo"] == E["v"]["1-0"]["tokyo"][0]
+            assert ("ほぼ同じ" if J else "about the same") in E["t2"]["1-0"]["tokyo"] and E["v"]["3-2"]["shikoku"] == [None] * 25
+            for F_ in (M["e"], M["j"]):                                       # 日×時間は段の字だけ（値を渡さない）・1日24字・段は7つまで
+                for c, A in F_["c"].items():
+                    assert 1 <= len(F_["g"][c]) <= 6 and F_["g"][c] == sorted(set(F_["g"][c]))
+                    for s_, v in A.items():
+                        assert re.fullmatch(r"[0-6.]{24}(\|[0-6.]{24}){%d}" % (len(F_["x"]) - 1), v), (c, s_)
+            assert E["h"]["1-0"]["tokyo"] == 17 and E["h"]["3-2"]["shikoku"] == -1 and ("25日のうち25日" if J else "25 of 25") in E["t3"]["1-0"]["tokyo"], E["t3"]["1-0"]["tokyo"]
+            w = M["j"]["v"]["j"]["tokyo"]
+            assert w[0] == 13.0 and w[4] == 9.0 and ("電気の値段" if J else "electricity price") in M["j"]["t2"]["j"]["tokyo"]
+            # 重さ（月の終わりの31日でも 200KB まで）と、30分ごとの待機の値段の列を渡していない事
+            sect = ez[ez.index('<h3 id="mid">'):ez.index("</script>", ez.index("window.flMid=")) + 9]
+            assert len(sect.encode("utf-8")) + 24 * 1024 < 200 * 1024, len(sect.encode("utf-8"))
+            assert all(len(v) == 24 for A in F["s"].values() for v in A.values()), "待機は1時間ごとの平均だけ"
+            for k in ("1", "2", "3"):
+                assert re.search(r'id="mid-t%s">[^<]{12,}<' % k, ez) and re.search(r'id="mid-n%s">[^<]*%s' % (k, "12月2" if J else "Dec 2"), ez), ("題と日付が焼いてある", k)
+        # 2) 全部の管区がそろった日: 全国は9つの合計
+        M = mid_data(go())
+        assert M["f1"]["iso"] == "2026-12-23" and M["f1"]["a"]["all"]["m"] == [45000] * 48 and "n" not in M["f1"]["a"]["all"]
+        # 3) 実績が半分より多くの管区で遅れた時だけ、そろう日まで戻る。10日より前にしか無ければ、値段の最新の日で、下の段は出さない
+        M = mid_data(go(jk=dict({a: "2026-12-23" for a in fm.AREAS}, **{a: "2026-12-21" for a in fm.AREAS[:5]})))
+        assert M["f1"]["iso"] == "2026-12-21"
+        M = mid_data(go(jk={a: "2026-12-01" for a in fm.AREAS}))
+        assert M["f1"]["iso"] == "2026-12-25" and all("m" not in v and v["n"] for v in M["f1"]["a"].values())
+        # 4) 月の初め: 前の月の終わりの日を足して14日。題は「ここまで2日の平均」・平均は今月の日だけ・見出しの注が月をまたいだと言う
+        d2 = copy.deepcopy(dd)
+        d2["eprx"]["latest_day"] = d2["jepx"]["latest_day"] = "2027-01-02"
+        for lang in ("ja", "en"):
+            h = go(lang, x=d2, last="2027-01-02")
+            E = mid_data(h)["e"]
+            assert E["x"][0] == "2026-12-20" and len(E["x"]) == 14 and E["m0"] == 12 and E["m"] == ("1月" if lang == "ja" else "Jan"), E["x"]
+            assert ("ここまで2日の平均" if lang == "ja" else "(2 days)") in E["t2"]["1-0"]["tokyo"] and ("12月の終わりの12日" if lang == "ja" else "last 12 days of Dec") in h
+        assert mid_data(go(x=d2, last="2027-01-02"))["f1"]["iso"] == "2026-12-31"
+        # 5) 棚の日付が頁の束と違う: 新しい・少し古い時は棚の日付を書く／4日より古い市場はその図だけ抜く／両方古い・棚が無い・壊れた時は段ごと抜けて頁は焼ける
+        M = mid_data(go(el="2026-12-24"))
+        assert M["e"]["last"] == "12月24日（木）" and M["j"]["last"] == "12月25日（金）"
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            M = mid_data(go(el="2026-12-18"))
+            assert M["e"] is None and M["j"] and M["f1"]["s"] == {} and M["f1"]["t"]["1-0"]["tokyo"].endswith("9.0円高くなりました。"), M["f1"]["t"]["1-0"]["tokyo"]
+            assert "その市場の図を出さない" in out.getvalue()
+            M = mid_data(go(jl="2026-12-18"))
+            assert M["f1"] is None and M["j"] is None and M["e"]
+            for bad in ("old", "none", "broken", "empty"):
+                if bad == "old":
+                    h = go(el="2026-12-10", jl="2026-12-10", last="2026-12-10")
+                else:
+                    if os.path.exists(fm.SHELF):
+                        os.remove(fm.SHELF)
+                    if bad == "broken":
+                        open(fm.SHELF, "wb").write(b"not a database" * 100)
+                    if bad == "empty":
+                        mid_shelf(fm.SHELF, last="2026-10-01")          # 1行も無い棚
+                    n0 = len(out.getvalue())
+                    h = go(skip=1)
+                    assert len(out.getvalue()) > n0, ("黙らない", bad)
+                assert 'id="mid"' not in h and 'id="ez-chart"' in h and ".fl-mid" not in h, bad
+        fm.SHELF = keep
+        fm._CACHE.clear()
 
 
 def six_check():

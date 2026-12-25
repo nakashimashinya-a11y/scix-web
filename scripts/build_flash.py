@@ -52,6 +52,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_reports as brp  # noqa: E402  head・CSS・禁止の語・発行者を共用する
 import build_market_data as bmd  # noqa: E402
+import flash_mid  # noqa: E402  「ひと目で」の中の段「1日と今月の動きを、図で見る」（3枚の図・元は市場データの棚）
 import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
 
 BASE = bmd.BASE
@@ -4934,6 +4935,13 @@ def sec_easy(d, lang, L, latest_issue, data, hm):
     p.append('<div class="fl-ez-chart" id="ez-chart"><p class="md-note">%s</p></div>' % esc(
         "この図は、ページの中のプログラム（JavaScript）が描きます。" if J else "This chart is drawn by a script on the page."))
     p.append('<div class="fl-ez-lg" id="ez-lg"></div>')
+    try:                                                # 「ひと目で」と「くわしく」の間の段（2026-12-25 中島「間ぐらいの感じが良いよね」）。作れない日は、この段だけ抜く
+        mid = flash_mid.section(d, lang, codes, ez["short"])
+    except Exception as ex:  # noqa: BLE001
+        print("注: 「1日と今月の動き」の段を作れなかった＝この段だけ抜く: %s" % str(ex)[:150])
+        mid = ""
+    if mid:
+        p.append(mid)
     mv, mday, mprev, mn = ez_moves(d)
     if mv:
         p.append('<h3>%s</h3>' % esc(("%sの値段で、前の日から大きく動いた所" % dw(mday, lang)) if J else "Biggest moves on %s from the day before" % dw(mday, lang)))
@@ -5705,7 +5713,7 @@ EZ_JS = r"""
     all('.fl-ez-code button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-code')===cur.code?'true':'false');});
     all('.fl-ez-area button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-area')===cur.area?'true':'false');});
     var cr=document.querySelector('.fl-ez-code');if(cr)cr.style.display=cur.mk==='e'?'':'none';}
-  function redraw(){press();try{tiles();}catch(e){}try{diff();}catch(e){}try{chart();}catch(e){}}
+  function redraw(){press();try{tiles();}catch(e){}try{diff();}catch(e){}try{chart();}catch(e){}try{if(window.flMid)window.flMid(cur);}catch(e){}}
   function pickArea(s){cur.area=s;setq('area',s,'all');try{if(window.flSetArea)window.flSetArea(s);}catch(e){}redraw();}
   all('.fl-ez-mk button',function(b){b.addEventListener('click',function(){cur.mk=b.getAttribute('data-mk');setq('mk',cur.mk,'e');redraw();});});
   all('.fl-ez-code button',function(b){b.addEventListener('click',function(){cur.code=b.getAttribute('data-code');setq('code',cur.code,'1-0');try{if(window.flSetCode)window.flSetCode(cur.code);}catch(e){}redraw();});});
@@ -5921,7 +5929,7 @@ def render(d, lang, modified, latest_issue, figs, outlook=True):
     else:
         h = brp.page_head_en(title, desc, PATH_EN, js, PATH)
     core = body.split(footer)[0]                    # 下の帯（会社の住所）を除いた中身＝禁止の語を見る相手
-    return h.replace("</style>", CSS + SCSS + WSCSS + NCSS + WCSS + (WHY_CSS_V2 if why_v2(why_of(d)) else "") + (NEWS_CSS if movers_of(d) else "") + (EZ_CSS if ez_html else "") + "</style>", 1) + body, moves, week_of(d), core
+    return h.replace("</style>", CSS + SCSS + WSCSS + NCSS + WCSS + (WHY_CSS_V2 if why_v2(why_of(d)) else "") + (NEWS_CSS if movers_of(d) else "") + (EZ_CSS if ez_html else "") + (flash_mid.CSS if 'id="fl-mid"' in ez_html else "") + "</style>", 1) + body, moves, week_of(d), core
 
 
 def csv_daily(d, lang):
