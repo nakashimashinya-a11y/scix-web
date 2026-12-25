@@ -1899,8 +1899,9 @@ def mid_tests():
             assert F["iso"] == "2026-12-23" and set(F["a"]) == set(["all"] + fm.SLUGS) and F["un"] == 10 and not F["off"], (F["iso"], F["un"])
             assert F["a"]["tokyo"]["p"][35] == 22.0 and F["a"]["tokyo"]["u"] == [13.0] * 48 and F["a"]["tokyo"]["i"] == 35, "ふだん＝前の14日の平日の真ん中"
             assert F["a"]["tokyo"]["m"] == [3000] * 48 and F["a"]["tokyo"]["o"][20] == 150, "MW → 万kW"
-            for s_ in ("hokkaido", "all"):
-                assert "m" not in F["a"][s_] and F["a"][s_]["n"], s_
+            assert "m" not in F["a"]["hokkaido"] and F["a"]["hokkaido"]["n"]
+            assert F["a"]["all"]["m"] == [sum(F["a"][s_]["m"][k] for s_ in fm.SLUGS if s_ != "hokkaido") for k in range(48)], "遅れた管区がある日の全国は、届いた管区だけの合計"
+            assert ("北海道を除く8つの管区の合計" if J else "total of 8 areas, without Hokkaido") in F["a"]["all"]["n"]
             assert ("12月20日まで" if J else "up to Dec 20") in F["a"]["hokkaido"]["n"] and ("北海道" if J else "Hokkaido") in F["a"]["all"]["n"]
             assert F["s"]["1-0"]["tokyo"][3] == 1.75 and F["s"]["1-0"]["tokyo"][18] == 4.75, "1時間の平均は、買われた量で重みを付ける（30MW と 10MW）"
             tt = F["t"]["1-0"]["tokyo"]

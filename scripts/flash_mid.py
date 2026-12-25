@@ -251,13 +251,18 @@ def fig1(S, lang, codes, shorts):
         un = max(un, n if u else 0)
         r = {"p": p, "u": u}
         if a == "全国":
-            if not miss:
-                r["m"] = [int(round(sum(S["ju"][x][dy][0][k] for x in AREAS) / 10.0)) for k in range(48)]
-                r["o"] = [int(round(sum(S["ju"][x][dy][1][k] for x in AREAS) / 10.0)) for k in range(48)]
-            else:
+            have = [x for x in AREAS if x not in miss]
+            if len(have) >= MAJOR:                    # 遅れている管区があっても、届いた管区の合計を出し、除いた管区の名前を注に書く
+                r["m"] = [int(round(sum(S["ju"][x][dy][0][k] for x in have) / 10.0)) for k in range(48)]
+                r["o"] = [int(round(sum(S["ju"][x][dy][1][k] for x in have) / 10.0)) for k in range(48)]
+            if miss:
                 nm = "・".join(miss) if J else ", ".join(NAME_EN[x] for x in miss)
-                r["n"] = ("全国の合計は、9つの管区がそろった日だけ出します。%sの%sの分は、まだ公表が届いていません。上の管区のボタンを押すと、届いている管区の分が見られます。" % (nm, day_word(dy, lang, False)) if J else
-                          "The total for Japan is shown only when all nine areas are in. The %s figures for %s have not been published yet. Choose an area above to see the areas that are in." % (day_word(dy, lang, False), nm))
+                if "m" in r:
+                    r["n"] = ("%sを除く%dつの管区の合計です。%sの%sの分は、まだ公表が届いていません。" % (nm, len(have), nm, day_word(dy, lang, False)) if J else
+                              "This is the total of %d areas, without %s. The %s figures for %s have not been published yet." % (len(have), nm, day_word(dy, lang, False), nm))
+                else:
+                    r["n"] = ("%sの%sの分は、まだ公表が届いていません。" % (nm, day_word(dy, lang, False)) if J else
+                              "The %s figures for %s have not been published yet." % (day_word(dy, lang, False), nm))
         elif a not in miss:
             r["m"] = [int(round(x / 10.0)) for x in S["ju"][a][dy][0]]
             r["o"] = [int(round(x / 10.0)) for x in S["ju"][a][dy][1]]
@@ -474,10 +479,10 @@ def notes(lang, F1, E, Jx):
 def how(lang):
     J = lang == "ja"
     if J:
-        return ("待機の値段は、買われた量が多い時ほど重く数えた平均です。電気の値段は、30分ごとの値段の単純な平均です。全国を選んだ時は、電気の値段は全国のシステムプライス、待機は全国の平均、使う量と太陽光は9つの管区の合計です。"
+        return ("待機の値段は、買われた量が多い時ほど重く数えた平均です。電気の値段は、30分ごとの値段の単純な平均です。全国を選んだ時は、電気の値段は全国のシステムプライス、待機は全国の平均、使う量と太陽光は9つの管区の合計です（公表が遅れている管区がある日は、届いた管区だけの合計で、図の下に除いた管区を書きます）。"
                 "日と時間の図の「高い3時間」は、並べた日の平均がいちばん高い、続いた3時間です。題のかっこの中は、その日のいちばん高い時間が、この3時間に入った日の数です。色の境は、全部の管区の値段から、きりのよい数で決めています。過去の値段で、先の値段を約束する物ではありません。"
                 "出典: %s（速報値）・日本卸電力取引所（JEPX）「スポット市場 取引結果」・各一般送配電事業者「エリア需給実績」。当社集計。" % eprx_credit.credit("ja"))
-    return ("Standby prices are averages weighted by the volume bought. Electricity prices are simple averages of the half-hourly prices. For Japan as a whole, electricity is the system price, standby is the national average, and use and solar are the sum of the nine areas. "
+    return ("Standby prices are averages weighted by the volume bought. Electricity prices are simple averages of the half-hourly prices. For Japan as a whole, electricity is the system price, standby is the national average, and use and solar are the sum of the nine areas (when an area is late, the sum of the areas that are in, with the missing area named under the chart). "
             "In the day-by-hour chart, the marked hours are the three consecutive hours with the highest average over the days shown; the count in the title is the number of days whose dearest hour fell in them. Colour steps are round numbers set from the prices of all areas. Past prices are not a promise of future prices. "
             "Sources: %s (preliminary); Japan Electric Power Exchange (JEPX), spot market trading results; each general transmission and distribution operator, area supply and demand results. Aggregated by ScienceX." % eprx_credit.credit("en"))
 
@@ -605,7 +610,7 @@ JS = r"""
     if(sb){for(i=0;i<24;i++){if(!ok(sb[i])){el('circle',{cx:X(i+0.5),cy:y2+P2-4,r:1.6,fill:'#9AA4B2'},s);bars.push(null);continue;}var bh=Math.max(1.5,sb[i]/t2*P2),bw=Math.min(24,pwid/24-2);bars.push(el('path',{d:rb(X(i+0.5)-bw/2,y2+P2-bh,bw,bh),fill:C.s},s));}}
     else tx(s,LM+pwid/2,y2+P2/2+4,W.nd,{fs:12});
     // 下: 電気を使う量と、太陽光の発電
-    var t3=1,q1=id('mid-q1');q1.hidden=hasM;q1.textContent=hasM?'':(JA?'電気を使う量と太陽光の発電: ':'Electricity use and solar output: ')+(A.n||'');
+    var t3=1,q1=id('mid-q1');q1.hidden=!A.n;q1.textContent=!A.n?'':(JA?'電気を使う量と太陽光の発電: ':'Electricity use and solar output: ')+(A.n||'');
     if(hasM){t3=nice(Math.max.apply(null,A.m.concat(A.o))*1.04);var Y3=function(v){return y3+P3-v/t3*P3;};
       tx(s,2,y3-7,W.m,{a:'start',fs:n?11:12,fw:700,fill:C.p});[0,0.5,1].forEach(function(r){var yy=y3+P3-P3*r;el('line',{x1:LM,x2:w-RM,y1:yy,y2:yy,stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,yy+(r===1?8:r?4:0),JA?tk(t3*r):String(+(t3*r/100).toFixed(1)),{a:'end',fs:10});});
       for(k=3;k<24;k+=3)if(!n||k%6===0)el('line',{x1:X(k),x2:X(k),y1:y3,y2:y3+P3,stroke:C.g,'stroke-width':1},s);
