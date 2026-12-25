@@ -134,6 +134,9 @@ T = {
         "more": "どの管区でどう稼ぐか、手元にいくら残るかは、",
         "more_link": "「2MW の蓄電所は、どこで、いくら稼げるか」",
         "more_end": " で詳しく書いています。",
+        "bid": "申し込む値段を上げると、買われる回数がどれだけ減ったかは、",
+        "bid_link": "「値段の上限」の図",
+        "bid_end": " で、管区と月を選んで見られます。",
         "cite": "数字と図は、出典（サイエンスエックス「管区ごとの、蓄電所の毎月の売上」）を書けばそのままお使いいただけます（<a href=\"/press\">引用・転載ガイド</a>）。",
         "noscript": "この頁の棒の図は JavaScript で描いています。",
         "total": "合計",
@@ -184,6 +187,9 @@ T = {
         "more": "How each area earns, and what is left after charges: ",
         "more_link": "“Where, and how much, can a 2MW battery storage plant earn?”",
         "more_end": ".",
+        "bid": "How much less often offers were bought at higher prices, by area and month: ",
+        "bid_link": "the figure under “The price cap”",
+        "bid_end": ".",
         "cite": "Figures may be used as they are with the source credited (ScienceX, “Monthly revenue of a battery storage plant, by grid area”; <a href=\"/en/press\">citation guide</a>).",
         "noscript": "The bar chart on this page is drawn with JavaScript.",
         "total": "Total",
@@ -495,6 +501,7 @@ def render(d, lang):
   <h2 class="md-h">{_esc(t["notes_h"])}</h2>
   <ul class="er-notes">{notes}</ul>
   <p class="er-more">{_esc(t["more"])}<a href="{COLUMN[lang]}">{_esc(t["more_link"])}</a>{_esc(t["more_end"])}</p>
+  <p class="er-more">{_esc(t["bid"])}<a href="{COLUMN[lang]}-markets#f56-bought">{_esc(t["bid_link"])}</a>{_esc(t["bid_end"])}</p>
   <h3 class="md-h" style="font-size:1rem;margin-top:22px">{_esc(t["src_h"])}</h3>
   <ul class="er-src">{srcs}</ul>
   <p class="md-note" style="margin-top:14px">{t["cite"]}</p>
