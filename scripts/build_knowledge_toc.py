@@ -31,7 +31,7 @@
   印の付いた記事はテーマの棚・棚の「◯本」・「全N記事」・新着・はじめての3本・ItemList・トップの新着に出さず、「プレスリリース」の段
   （報道資料室の配信済みの本 scripts/data/newsroom/releases.json と合わせて新しい順に RELEASE_N 行）に出す。
   住所・sitemap・feed・llms.txt は変えない。公開日が KIND_SINCE 以降の1頁の本編に kind が無ければ組まずに止める（ナレッジとして出すなら "knowledge"）。
-  段と札の数は <!--S:krel-->・<!--S:kreln-->・<!--S:kcount--> の中に置く（報道資料室に本が増えるだけの日は、焼き直しの差分として扱える）。
+  段と札の数は <!--S:krel-->・<!--S:kreln-->・<!--S:ktab--> の中に置く（報道資料室に本が増えるだけの日は、焼き直しの差分として扱える）。
 """
 import datetime
 import hashlib
@@ -621,7 +621,7 @@ def sec_tabs(lang, tb):
     ui = tb["ui"][lang]
     n = len(release_items(lang, tb))
     pr = ('<a href="#releases">%s <b><!--S:kreln-->%s<!--/S:kreln--></b></a>' % (esc(ui["rel_h"]), esc(ui["count"].format(n=n)))) if n else ""
-    k = ui["count"].format(n="<!--S:kcount-->%d<!--/S:kcount-->" % article_count(lang, tb))
+    k = ui["count"].format(n="<!--S:ktab-->%d<!--/S:ktab-->" % article_count(lang, tb))
     return ('<nav class="kt-tabs" aria-label="%s"><a href="#latest">%s <b>%s</b></a>%s</nav>\n'
             % (attr(ui["tabs_aria"]), esc(ui["tab_k"]), k, pr))
 
