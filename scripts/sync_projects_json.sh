@@ -100,6 +100,11 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --ab
            commit -q -m "chore(report): 月報を /research に反映（scripts/build_reports.py による自動発行）" \
       && git push -q origin main && log "OK 月報を /research に公開した" \
       || log "NG 月報の commit/push に失敗（commit が手元に残っていれば次回の冒頭で出し直す）"
+  elif [ "$RC" = "3" ]; then
+    # 号が1本も見えない＝置き場（外付けの Drive）を読めていない。黙って前の版のままにしない（2026-12-25: 前の日の引っ越しの後、朝の3回とも素通りした）
+    MSG="会社サイトの同期が、市場ノートの月号（Drive の _作成物/<YYYYMM>_月報/）を1本も読めない。/research の月号とエリアの頁は前の版のまま。"
+    log "NG $MSG"
+    "$HOME/.openclaw/bin/python3" "$HOME/.openclaw/workspace/bin/action_log.py" append --job projects-json --text "$MSG" >/dev/null 2>&1 || true
   elif [ "$RC" != "0" ]; then
     # 例外で落ちた時（rc 1 など）も黙らない（2026-12-01: 号の一覧の変数の衝突で落ちたのに、記録に1行も残らなかった）
     log "NG 月報を焼けなかった（build_reports.py rc=$RC・/tmp/ai.scix.projects-json.err を見る）。/research は前の版のまま"
@@ -159,7 +164,8 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ -f "$ER_FLAG" ] && [ 
     git checkout -q -- research/earnings/data.json 2>/dev/null
     log "NG 管区ごとの毎月の売上の新しい月を作れなかった（area_earnings_combos.py rc=$RC・/tmp/ai.scix.projects-json.out）。/research/earnings は前の版のまま"
   elif ! git diff --quiet -- research/earnings/data.json; then
-    if python3 scripts/build_earnings.py && python3 scripts/build_reports.py && python3 scripts/build_llms_txt.py && python3 scripts/selftest_earnings.py; then
+    # 月号が見えない時（rc 3）も、売上の新しい月は出す（月号の段の NG は上で残している）
+    if python3 scripts/build_earnings.py && { python3 scripts/build_reports.py || [ "$?" = "3" ]; } && python3 scripts/build_llms_txt.py && python3 scripts/selftest_earnings.py; then
       git add $ER_PATHS \
         && git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" \
              commit -q -m "chore(report): 管区ごとの、蓄電所の毎月の売上に新しい月を足す（scripts/build_earnings.py による自動発行）" \

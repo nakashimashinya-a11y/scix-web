@@ -1211,8 +1211,9 @@ def main():
     check = "--check" in sys.argv
     months = find_months()
     if not months:
-        print("月報が見つからない（Drive の _作成物/<YYYYMM>_月報/）。何もしない。")
-        return 0
+        # 号は消えない＝1本も無いのは、置き場（外付けの Drive）が見えていない時。0 で返すと、頁が古いまま「変化なし」で終わる（2026-12-25）
+        print("月報が見つからない（Drive の _作成物/<YYYYMM>_月報/）。何も書かずに rc 3 で返す。")
+        return 3
     docs, hits = {}, []
     for m in months:
         md_text = open(m["md"], encoding="utf-8").read()
