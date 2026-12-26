@@ -484,7 +484,7 @@
       var map = document.getElementById('f56-map');
       if (map) {
         map.addEventListener('click', function (e) {
-          var t = e.target, g = t && t.closest ? t.closest('svg [data-i]') : null;
+          var t = e.target, g = t && t.closest ? t.closest('svg [data-i], .sim-row[data-i]') : null;   // 地図・①の道具の管区の棒
           // 狭い幅の地図の行（g.nr）は、名前と額の間の空いた所を押すと行に当たらない＝押した高さの行を拾う
           if (!g && t && t.closest && t.closest('svg.c56nsvg')) {
             var rs = map.querySelectorAll('svg.c56nsvg g.nr[data-i]');

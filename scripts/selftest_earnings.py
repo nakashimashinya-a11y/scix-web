@@ -67,7 +67,7 @@ for page, lang, other in ((ja, "ja", "en"), (en, "en", "ja")):
     ok(f'<link rel="canonical" href="{E.BASE}{E.PATH[lang]}">' in page, f"{lang}: canonical")
     ok(f'hreflang="{other}" href="{E.BASE}{E.PATH[other]}"' in page, f"{lang}: hreflang の相手")
     ok("<table" not in page, f"{lang}: 表を使っている")
-    ok(not re.search(r'<script[^>]+src="(?!/header\.js|https://www\.googletagmanager\.com/gtag/js)', page), f"{lang}: 外の JS を読んでいる（全頁共通の header.js と Google タグのほか）")
+    ok(not re.search(r'<script[^>]+src="(?!/header\.js|/sim\.js|/sim-earn\.js|https://www\.googletagmanager\.com/gtag/js)', page), f"{lang}: 外の JS を読んでいる（全頁共通の header.js・道具の sim.js と sim-earn.js・Google タグのほか）")
     ok('id="er-data"' in page and "application/ld+json" in page, f"{lang}: 埋め込みの数か構造化データが無い")
     ok("dealroom.scix.co.jp" in page, f"{lang}: 蓄電所マーケットへの案内が無い")
     ok(E.COLUMN[lang] in page, f"{lang}: COLUMN 56 への案内が無い")

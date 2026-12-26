@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""「売上シミュレーション」の画面の部品（2026-12-27）。
+
+中島さん 2026-12-27「全体的に地味な部品で全然わからない。いまは解析ツールになっているから、解析ツールのボタンとして配置してくれ」
+「２MWの蓄電所は市場リサーチともコラムとも違う。この位置づけ（売上シミュレーション）」「ネガポジをやるやらないも選択肢に入れて」。
+
+ここが持つ物（読むのは2つ: scripts/build_earnings.py＝/research/earnings・作業域の column56/台本/c56build.py＝/column-bess-earnings の8頁）:
+  tabs(lang, cur)      上の札（道具5枚＋区切り＋「この計算について」3枚）
+  tool(lang, d, ...)   ①「試算する」＝操作盤＋1行の答え＋地図＋9管区の棒。最新の月・全部の市場の数で焼く（JavaScript が動かない時はこの絵がそのまま見える）
+  panel(inner, lang)   ほかの頁の図の操作盤の箱
+  open_summary(t, lang)  開く所（details）の見出し
+見た目は theme.css の末尾の sim-。動きは /sim.js（管区と月の引き継ぎ・札の横送り）と /sim-earn.js（①の道具・data.json を後から読む）。
+数の元は research/earnings/data.json だけ（形は版3: c・cap・combos_ng0・net・net_ng0・cap_net。版2 の時はネガポジと手元の切り替えを隠す）。
+守る線（公開リポジトリ・O16-19）: 公表データの集計だけ。
+"""
+from __future__ import annotations  # launchd・CI の python3 は 3.9
+
+import html
+import json
+import math
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AREAS = [("hokkaido", "北海道", "Hokkaido", "北海道"), ("tohoku", "東北", "Tohoku", "东北"), ("tokyo", "東京", "Tokyo", "东京"),
+         ("chubu", "中部", "Chubu", "中部"), ("hokuriku", "北陸", "Hokuriku", "北陆"), ("kansai", "関西", "Kansai", "关西"),
+         ("chugoku", "中国", "Chugoku", "中国"), ("shikoku", "四国", "Shikoku", "四国"), ("kyushu", "九州", "Kyushu", "九州")]
+LI = {"ja": 1, "en": 2, "zh": 3}
+# 市場の色は作業域の column56/台本/iro.py と同じ（1つの色は1つの意味）
+COL = ["#257de0", "#00b894", "#f47230", "#4a4a4a", "#0E7490"]
+C0, C1 = (0xF9, 0xE3, 0xF0), (0xB0, 0x24, 0x7E)     # 売上の合計の色の薄い端・濃い端（地図）
+NET = "#B0247E"                                       # 手元に残る額の棒（市場に分けない額＝売上の合計の色）
+BASE_PATH = {"ja": "/column-bess-earnings", "en": "/en/column-bess-earnings", "zh": "/zh-column-bess-earnings"}
+NAME = {"ja": "売上シミュレーション", "en": "Revenue simulator", "zh": "收益模拟"}
+HOME = {"ja": ("ホーム", "/"), "en": ("Home", "/en"), "zh": ("首页", "/zh")}
+MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+# ---------------------------------------------------------------- 上の札
+# (住所の終わり, 名前 日英中, 色, 字の色, 絵)。前の5つが道具、後の3つが「この計算について」
+TABS = [
+    ("", ("試算する", "Simulate", "试算"), "#2563EB", "#1D4ED8",
+     '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'),
+    ("-areas", ("毎月", "Monthly", "每月"), "#0891B2", "#0E7490", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+    ("-day", ("1日", "Day", "一天"), "#F59E0B", "#B45309",
+     '<circle cx="8.5" cy="9" r="3.2"/><path d="M8.5 2.6v1.4M2.4 9h1.4M4.2 4.7l1 1M12.8 4.7l-1 1M4.2 13.3l1-1"/><path d="M21 17.2A5.6 5.6 0 1 1 15 10.1a4.4 4.4 0 0 0 6 7.1z"/>'),
+    ("-sources", ("中身", "Mix", "构成"), "#10B981", "#047857", '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5M12 12l-6 6"/>'),
+    ("-build", ("これから", "Outlook", "今后"), "#7C3AED", "#6D28D9", '<path d="M3 12h15M13 6l6 6-6 6"/><circle cx="5" cy="12" r="1.6"/><circle cx="10" cy="12" r="1.6"/>'),
+    ("-markets", ("しくみ", "Basics", "原理"), "#64748B", "#475569", '<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>'),
+    ("-skill", ("数式", "Formulas", "公式"), "#64748B", "#475569", '<path d="M18 5H6.5l6 7-6 7H18"/>'),
+    ("-actuals", ("計算の確かめ", "Accuracy check", "计算验证"), "#64748B", "#475569", '<path d="M4 12.5l5 5L20 6.5"/>'),
+]
+NTOOL = 5
+ABOUT = {"ja": "この計算について", "en": "About the numbers", "zh": "关于本计算"}
+
+W = {
+    "ja": dict(
+        panel="操作盤", hint="押すと、下の図がその場で変わります", month="月", area="管区", prev="前の月", next="次の月", on="入", off="切", open="開く", close="閉じる",
+        g_month="月", g_mkt="出す市場", g_ng="充電しながら待機も売る", g_ng_s="（ネガポジ）", g_view="見る額",
+        presets=["全部", "一次＋卸だけ", "卸だけ"], ng=["やる", "やらない"], view=["売上", "手元に残る額"],
+        view_s=["料金を引く前", "送電の料金などを引いた後"],
+        mk=["一次調整力", "複合商品", "二次・三次調整力", "卸電力市場", "容量市場"],
+        mk_s=["いちばん速く動く待機", "待機をまとめて売る", "少しゆっくり動く待機", "安く充電し、高く売る", "数年先に、出せる力"],
+        wait="待機＝電気が足りない時や余る時に備えて、すぐ動ける状態で待つこと",
+        ng_why="卸電力市場と、待機の市場（一次・複合・二次三次）を両方入れた時だけ選べます。",
+        ng_ok="充電している間も、待機の代金を受け取るやり方です。",
+        reset="はじめに戻す", copy="この選び方のリンクを写す", copied="写しました",
+        ans="{m}は、<b>{a}</b>がいちばん多く <strong>月{v}</strong>", ans_net="{m}に手元に残る額は、<b>{a}</b>がいちばん多く <strong>月{v}</strong>",
+        low="いちばん少ないのは{a}で、月{v}です。", less="全部の市場に出した時より 月{v} 少ない（9管区の平均）", more="全部の市場に出した時より 月{v} 多い（9管区の平均）",
+        same="全部の市場に出した時と、ほぼ同じです（9管区の平均）", none="市場を1つ以上入れてください。",
+        cap="管区ごとの、1か月の売上", sub="当社の計算・2MW・8MWh の蓄電所1基・料金を引く前・税抜",
+        cap_net="管区ごとの、1か月の手元に残る額", sub_net="当社の計算・2MW・8MWh の蓄電所1基・送電の料金、再エネ賦課金、取引所の手数料、止まる日の分を引いた後・税抜",
+        lg="色が濃いほど多い", bars_h="管区を押すと、毎月の額が下に開きます", diff_h="全部の市場との差", ref="黒い線＝全部の市場に出した時の額",
+        det="{a}の、毎月の売上", det_net="{a}の、毎月の手元に残る額", det_s="上で選んだ市場のまま・{r}・単位は万円", det_sum="12か月の合計", det_n="{n}か月の合計", close_b="閉じる",
+        go="{a}を、ほかの図で見る", go_l=["毎月", "1日", "中身"], minus="−",
+        note="市場は、一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場・容量市場です。待機を売るだけで、待機中は電気を出さなかった場合の額です（卸電力市場の充電と放電は入っています）。"
+             "容量市場は、どの月も2027年度向け追加の値段で落札した場合の額（月113〜147万円）です。2026年3月13日までは待機の申し込みが3時間ごとでした。市場を増やすと、かえって額が減る月や管区があります（前の日までに分かる値段だけで決める計算のため）。",
+        src="出典: 電力需給調整力取引所・日本卸電力取引所・電力広域的運営推進機関の公表データから当社が集計",
+        aria="日本地図と棒の図。{m}の1か月の額を管区ごとに示す。{vals}。", err="数を読めませんでした。頁を開き直してください。", noscript="",
+    ),
+    "en": dict(
+        panel="Controls", hint="Tap to change the chart below", month="Month", area="Area", prev="Previous month", next="Next month", on="On", off="Off", open="Open", close="Close",
+        g_month="Month", g_mkt="Markets to sell in", g_ng="Sell standby while charging", g_ng_s="", g_view="Amount to show",
+        presets=["All", "Primary + wholesale", "Wholesale only"], ng=["Yes", "No"], view=["Revenue", "Left in hand"],
+        view_s=["before charges", "after grid charges and other costs"],
+        mk=["Primary reserve", "Composite product", "Secondary / tertiary", "Wholesale market", "Capacity market"],
+        mk_s=["The fastest standby", "Several standbys as one", "Slower standby", "Charge cheap, sell high", "Capacity, years ahead"],
+        wait="Standby = being paid to stay ready in case the grid runs short of or has too much power",
+        ng_why="Available only when the wholesale market and at least one standby market are both on.",
+        ng_ok="The battery is also paid for standby while it is charging.",
+        reset="Reset", copy="Copy a link to this view", copied="Copied",
+        ans="{m}: <b>{a}</b> earns the most, <strong>{v} a month</strong>", ans_net="{m}: <b>{a}</b> keeps the most, <strong>{v} a month</strong>",
+        low="The lowest is {a}, at {v} a month.", less="{v} a month less than selling in every market (average of the 9 areas)", more="{v} a month more than selling in every market (average of the 9 areas)",
+        same="About the same as selling in every market (average of the 9 areas)", none="Turn on at least one market.",
+        cap="Monthly revenue by area", sub="Our calculation · one 2MW / 8MWh battery · before charges · excluding tax",
+        cap_net="Money left in hand per month, by area", sub_net="Our calculation · one 2MW / 8MWh battery · after grid charges, the renewable levy, exchange fees and days out of service · excluding tax",
+        lg="Darker = more", bars_h="Tap an area to see it month by month", diff_h="vs all markets", ref="Black line = selling in every market",
+        det="{a}: revenue month by month", det_net="{a}: money left in hand month by month", det_s="With the markets chosen above · {r} · ¥ million", det_sum="12-month total", det_n="{n}-month total", close_b="Close",
+        go="See {a} in other charts", go_l=["Monthly", "Day", "Mix"], minus="−",
+        note="Markets: Primary, Secondary 2, Tertiary 1, Tertiary 2 and composite reserve products, the wholesale market and the capacity market. The figures assume the battery only sells standby and is not asked to deliver power while on standby (wholesale charging and discharging are included). "
+             "The capacity market is added as the same amount every month (¥1.13M–¥1.47M), assuming a contract at the additional auction price for fiscal 2027. Until March 13, 2026, standby was offered in 3-hour blocks. In some months and areas, adding a market lowers the total, because each day is planned only with prices known the day before.",
+        src="Source: aggregated by ScienceX from data published by the Electric Power Reserve Exchange, the Japan Electric Power Exchange and the Organization for Cross-regional Coordination of Transmission Operators",
+        aria="Map of Japan and bar chart of the monthly amount by area for {m}. {vals}.", err="Could not load the figures. Please reload the page.", noscript="",
+    ),
+    "zh": dict(
+        panel="操作面板", hint="点一下，下面的图马上变化", month="月份", area="分区", prev="上个月", next="下个月", on="开", off="关", open="展开", close="收起",
+        g_month="月份", g_mkt="参加的市场", g_ng="充电时也出售待命", g_ng_s="（负正调节）", g_view="查看的金额",
+        presets=["全部", "只有一次＋批发", "只有批发"], ng=["做", "不做"], view=["销售额", "到手金额"],
+        view_s=["扣除费用之前", "扣除输电费用等之后"],
+        mk=["一次调频", "复合商品", "二次・三次备用", "批发电力市场", "容量市场"],
+        mk_s=["动作最快的待命", "几种待命合在一起", "动作稍慢的待命", "便宜时充，贵时卖", "几年后的供电能力"],
+        wait="待命＝为电力不足或过剩做准备，保持随时可以动作的状态",
+        ng_why="只有同时选了批发电力市场和待命的市场（一次、复合、二次三次）时才能选择。",
+        ng_ok="充电期间也收取待命费用的做法。",
+        reset="恢复初始", copy="复制这个选择的链接", copied="已复制",
+        ans="{m}，<b>{a}</b>最多，<strong>每月{v}</strong>", ans_net="{m}的到手金额，<b>{a}</b>最多，<strong>每月{v}</strong>",
+        low="最少的是{a}，每月{v}。", less="比参加全部市场时 每月少{v}（9个分区的平均）", more="比参加全部市场时 每月多{v}（9个分区的平均）",
+        same="与参加全部市场时大致相同（9个分区的平均）", none="请至少打开一个市场。",
+        cap="各分区每月的销售额", sub="本公司的计算・2MW・8MWh 的储能电站1座・扣除费用之前・不含税",
+        cap_net="各分区每月的到手金额", sub_net="本公司的计算・2MW・8MWh 的储能电站1座・扣除输电费用、可再生能源附加费、交易所手续费和停机日之后・不含税",
+        lg="颜色越深，金额越多", bars_h="点击分区，下面会展开每个月的金额", diff_h="与全部市场的差", ref="黑线＝参加全部市场时的金额",
+        det="{a}每个月的销售额", det_net="{a}每个月的到手金额", det_s="按上面选择的市场・{r}・单位：万日元", det_sum="12个月合计", det_n="{n}个月合计", close_b="收起",
+        go="用其他图查看{a}", go_l=["每月", "一天", "构成"], minus="−",
+        note="市场包括一次调频、二次调频②、三次备用①、三次备用②、复合商品、批发电力市场和容量市场。金额按只出售待命、待命期间不送出电力计算（批发电力市场的充放电计算在内）。"
+             "容量市场每个月都按2027年度追加拍卖的价格中标计算（每月113〜147万日元）。2026年3月13日之前，待命按每3小时申报。有些月份和分区，增加市场后金额反而减少（因为只用前一天之前知道的价格来决定）。",
+        src="来源：本公司根据电力供需调整力交易所、日本批发电力交易所、电力广域运营推进机关的公布数据汇总",
+        aria="日本地图和条形图。按分区表示{m}1个月的金额。{vals}。", err="无法读取数字，请重新打开页面。", noscript="",
+    ),
+}
+
+
+def esc(t):
+    return html.escape(str(t), quote=False)
+
+
+def attr(t):
+    return html.escape(str(t), quote=True)
+
+
+def tint(hx, a=0.13):
+    r, g, b = (int(hx[i:i + 2], 16) for i in (1, 3, 5))
+    return "#%02X%02X%02X" % tuple(round(255 - (255 - c) * a) for c in (r, g, b))
+
+
+def rnd(v):
+    return int(math.floor(v + 0.5))
+
+
+def money(v, lang):
+    """万円の数 → その言葉の書き方（sim-earn.js の money と同じ）。"""
+    n = rnd(v)
+    s = "−" if n < 0 else ""
+    n = abs(n)
+    if lang == "en":
+        return "%s¥%.2fM" % (s, n / 100.0)
+    return "%s%s%s" % (s, format(n, ","), "万円" if lang == "ja" else "万日元")
+
+
+def ym_label(ym, lang, short=False):
+    y, m = int(ym[:4]), int(ym[5:7])
+    if lang == "en":
+        return "%s %d" % (MN[m - 1][:3] if short else MN[m - 1], y)
+    return "%d年%d月" % (y, m)
+
+
+# ---------------------------------------------------------------- 部品
+def icon(paths, size=18):
+    return ('<svg viewBox="0 0 24 24" width="%d" height="%d" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>' % (size, size, paths))
+
+
+def tabs(lang, cur="", cls="sim-tabs"):
+    """上の札。cur＝いまの頁の住所の終わり（/research/earnings は ""＝①が光る）。"""
+    j = LI[lang] - 1
+    li = []
+    for k, (suf, names, c, cd, ic) in enumerate(TABS):
+        if k == NTOOL:
+            li.append('<li class="sim-tabs-sep"><span>%s</span></li>' % esc(ABOUT[lang]))
+        here = ' aria-current="page"' if suf == cur else ""
+        li.append('<li%s><a class="sim-tab" target="_top" href="%s%s" data-sim-link style="--c:%s;--cd:%s;--cl:%s"%s><span class="sim-tab-i">%s</span><span class="sim-tab-t">%s</span></a></li>'
+                  % (' class="sim-tabs-sub"' if k >= NTOOL else "", BASE_PATH[lang], suf, c, cd, tint(c), here, icon(ic), esc(names[j])))
+    return '<nav class="%s" aria-label="%s"><ul>%s</ul></nav>' % (cls, attr(NAME[lang]), "".join(li))
+
+
+def panel(inner, lang, cls=""):
+    """ほかの頁の図の操作盤の箱（中身はその図の選ぶ所）。JavaScript が動かない時は出ない（図の c56js か、道具の sim-js が付いた時だけ見える）。"""
+    w = W[lang]
+    return ('<div class="sim-panel%s"><div class="sim-panel-h"><b>%s</b><span>%s</span></div><div class="sim-panel-b">%s</div></div>'
+            % (" " + cls if cls else "", esc(w["panel"]), esc(w["hint"]), inner))
+
+
+def open_summary(text_html, lang):
+    w = W[lang]
+    return ('<span class="sim-open-t">%s</span><span class="sim-open-i"><span class="o">＋ %s</span><span class="c">− %s</span></span>'
+            % (text_html, esc(w["open"]), esc(w["close"])))
+
+
+def seg(name, labels, on=0, subs=None, cls=""):
+    """つながった切り替え（1つだけ選ぶ）。"""
+    b = "".join('<button type="button" data-v="%d" aria-pressed="%s"><span class="t">%s</span>%s</button>'
+                % (i, "true" if i == on else "false", esc(x), '<small>%s</small>' % esc(subs[i]) if subs else "") for i, x in enumerate(labels))
+    return '<div class="sim-seg%s" data-seg="%s" role="group">%s</div>' % (" " + cls if cls else "", name, b)
+
+
+def month_box(lang, months, cur):
+    w = W[lang]
+    opts = "".join('<option value="%s"%s>%s</option>' % (m, " selected" if m == cur else "", esc(ym_label(m, lang, True))) for m in months)
+    return ('<div class="sim-month"><button type="button" class="sim-prev" aria-label="%s">◀</button><select class="sim-ym" aria-label="%s">%s</select>'
+            '<button type="button" class="sim-next" aria-label="%s">▶</button></div>' % (attr(w["prev"]), attr(w["month"]), opts, attr(w["next"])))
+
+
+# ---------------------------------------------------------------- 数（sim-earn.js の calc と同じ式）
+ALL = "1111"
+
+
+def calc(r, key, cap, ng=True, view=0):
+    """管区1つ分 → (5つの内訳か None, 合計)。view 0＝売上・1＝手元（合計だけ）。"""
+    works = key[3] == "1" and key[:3] != "000"
+    if view:
+        net = (r["net_ng0"][key] if (not ng and works) else r["net"][key]) + (r["cap_net"] if cap else 0)
+        return None, net
+    s = [0, 0, 0, 0] if key == "0000" else ((r["combos_ng0"] if (not ng and works) else r["c"])[key])
+    s = list(s) + [r["cap"] if cap else 0]
+    return s, sum(s)
+
+
+def fill(v, lo, hi):
+    t = 0.0 if hi <= lo else max(0.0, min(1.0, (v - lo) / (hi - lo)))
+    return "#%02X%02X%02X" % tuple(rnd(a + (b - a) * t) for a, b in zip(C0, C1))
+
+
+def nice_top(v):
+    for s in (50, 100, 200, 250, 500, 1000):
+        if v / s <= 5:
+            return s * max(1, math.ceil(v / s)), s
+    return 1000 * math.ceil(v / 1000), 1000
+
+
+# ---------------------------------------------------------------- 地図
+# 名前と額の字の置き場（x, y, 引き出し線の先か None）。形は scripts/data/sim_map.json（今までの図1 と同じ形）
+LAB = [(262, 80, None), (255, 126, None), (238, 196, (200, 190)), (204, 240, (155, 200)), (96, 134, (137, 166)),
+       (158, 270, (117, 208)), (34, 187, (68, 210)), (96, 277, (88, 232)), (30, 292, None)]
+
+
+def map_svg(lang, vals):
+    polys = json.load(open(os.path.join(ROOT, "scripts/data/sim_map.json"), encoding="utf-8"))
+    lo, hi = min(vals), max(vals)
+    o = ['<svg class="sim-map" viewBox="-6 0 306 312" role="img" aria-hidden="true">']
+    o.append('<g transform="translate(1.6 2.2)" fill="#1F2A48" opacity=".14">%s</g>' % "".join('<polygon points="%s"/>' % p for ps in polys for p in ps))
+    for i, ps in enumerate(polys):
+        o.append('<g class="sim-a" data-i="%d" fill="%s">%s</g>' % (i, fill(vals[i], lo, hi), "".join('<polygon points="%s"/>' % p for p in ps)))
+    for i, (x, y, to) in enumerate(LAB):
+        if to:
+            o.append('<path class="sim-ld" d="M%s %sL%s %s"/><circle class="sim-dt" cx="%s" cy="%s" r="1.9"/>' % (x, y - (4 if to[1] > y else 16), to[0], to[1], to[0], to[1]))
+    for i, (x, y, to) in enumerate(LAB):
+        o.append('<g class="sim-l" data-i="%d"><text x="%s" y="%s">%s</text><text class="v" x="%s" y="%s">%s</text></g>'
+                 % (i, x, y - 8, esc(AREAS[i][LI[lang]]), x, y + 5, esc(money(vals[i], lang))))
+    o.append("</svg>")
+    return "".join(o)
+
+
+def switch(k, lang):
+    w = W[lang]
+    return ('<button type="button" class="sim-sw" role="switch" aria-checked="true" data-k="%d" style="--c:%s"><span class="n"><i aria-hidden="true"></i>%s</span>'
+            '<span class="s">%s</span><span class="tg" aria-hidden="true"><em class="on">%s</em><em class="off">%s</em></span></button>'
+            % (k, COL[k], esc(w["mk"][k]).replace("・三次", "・三次<wbr>"), esc(w["mk_s"][k]), esc(w["on"]), esc(w["off"])))
+
+
+def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
+    """①の道具。d＝data.json。最新の月（ym を渡せばその月）・全部の市場・売上で焼く。"""
+    w = W[lang]
+    ym = ym if ym in d["months"] else d["months"][-1]
+    rows = d["data"][ym]
+    segs = [calc(r, ALL, True)[0] for r in rows]
+    vals = [sum(s) for s in segs]
+    top, _ = nice_top(max(vals))
+    hi, lo = max(range(9), key=lambda i: vals[i]), min(range(9), key=lambda i: vals[i])
+    num = lambda n, t, s="": '<p class="sim-lb"><span class="no" aria-hidden="true">%d</span>%s%s</p>' % (n, esc(t), '<small>%s</small>' % esc(s) if s else "")
+    grid = ('<div class="sim-grid">'
+            '<div class="sim-g sim-g1">' + num(1, w["g_month"]) + month_box(lang, d["months"], ym) + "</div>"
+            + '<div class="sim-g sim-g2">' + num(2, w["g_mkt"], w["wait"]) + seg("preset", w["presets"], cls="sim-preset") + "</div>"
+            + '<div class="sim-sws">%s</div>' % "".join(switch(k, lang) for k in range(5))
+            + '<div class="sim-g sim-gn" hidden>' + num(3, w["g_ng"], w["g_ng_s"]) + seg("ng", w["ng"]) + '<p class="sim-why"></p></div>'
+            + '<div class="sim-g sim-gv" hidden>' + num(4, w["g_view"]) + seg("view", w["view"], subs=w["view_s"]) + "</div>"
+            + '<div class="sim-acts"><button type="button" class="sim-btn sim-copy">%s</button><button type="button" class="sim-btn sim-reset">%s</button></div></div>' % (esc(w["copy"]), esc(w["reset"])))
+    li = []
+    for i, s in enumerate(segs):
+        pos, bars = 0.0, ""
+        for k in range(5):
+            wd = max(0.0, s[k]) / top * 100
+            bars += '<i class="s" style="left:%.2f%%;width:%.2f%%;background:%s"></i>' % (pos, wd, COL[k])
+            pos += wd
+        li.append('<li class="sim-row" data-i="%d"><button type="button" aria-expanded="false"><span class="nm">%s</span><span class="tr">%s<i class="ref" hidden></i></span>'
+                  '<b class="v">%s</b><span class="d"></span></button></li>' % (i, esc(AREAS[i][LI[lang]]), bars, esc(money(vals[i], lang))))
+    vals_t = ("、" if lang != "en" else "; ").join("%s %s" % (AREAS[i][LI[lang]], money(vals[i], lang)) for i in range(9))
+    lg = "".join('<span><i style="background:%s"></i>%s</span>' % (COL[k], esc(w["mk"][k])) for k in range(5))
+    text = {k: w[k] for k in ("ans", "ans_net", "low", "less", "more", "same", "none", "cap", "sub", "cap_net", "sub_net", "ng_why", "ng_ok", "det", "det_net", "det_s",
+                              "det_sum", "det_n", "go", "go_l", "copied", "copy", "close_b", "err", "aria", "mk")}
+    ans = w["ans"].format(m=ym_label(ym, lang), a=esc(AREAS[hi][LI[lang]]), v=esc(money(vals[hi], lang)))
+    low = w["low"].format(a=AREAS[lo][LI[lang]], v=money(vals[lo], lang))
+    out = ['<figure class="c56fig sim-tool" id="%s" data-sim-tool data-lang="%s" data-src="/research/earnings/data.json" data-base="%s">' % (fig_id, lang, BASE_PATH[lang]),
+           '<figcaption class="c56cap"><b class="ft-t">%s</b>　<span class="ft-s">%s</span></figcaption>' % (esc(w["cap"]), esc(w["sub"])),
+           panel(grid, lang, "sim-panel-tool"),
+           '<div class="sim-ans" role="status"><p class="a">%s</p><p class="b">%s</p></div>' % (ans, esc(low)),
+           '<div class="sim-out"><div class="sim-mapbox">%s<p class="sim-lg"><span>%s</span><i style="background:linear-gradient(90deg,#F9E3F0,#B0247E)"></i></p></div>' % (map_svg(lang, vals), esc(w["lg"])),
+           '<div class="sim-bars"><p class="sim-bars-h">%s</p><p class="sim-keys">%s</p><ol class="sim-rows">%s</ol><p class="sim-ref" hidden><i></i>%s</p></div></div>'
+           % (esc(w["bars_h"]), lg, "".join(li), esc(w["ref"])),
+           '<div class="sim-detail" hidden></div>',
+           '<p class="c56ft">%s</p><p class="c56ft">%s</p>' % (esc(w["note"]), esc(w["src"])),
+           '<p class="sim-sr">%s</p>' % esc(w["aria"].format(m=ym_label(ym, lang), vals=vals_t)),
+           '<script type="application/json" class="sim-text">%s</script>' % json.dumps(text, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
+           "</figure>"]
+    return "\n".join(out)
+
+
+SCRIPTS = '<script src="/sim.js" defer></script>'
+SCRIPTS_TOOL = '<script src="/sim.js" defer></script>\n<script src="/sim-earn.js" defer></script>'
+
+
+def load():
+    with open(os.path.join(ROOT, "research/earnings/data.json"), encoding="utf-8") as fh:
+        return json.load(fh)
