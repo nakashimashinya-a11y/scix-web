@@ -65,18 +65,13 @@
       root.classList.toggle('none', none);
       $('.ft-t').textContent = st.view ? T.cap_net : T.cap; $('.ft-s').textContent = st.view ? T.sub_net : T.sub;
       var aEl = $('.sim-ans .a'), bEl = $('.sim-ans .b');
-      var hEl = $('.sim-ans .h'), best = $('.sim-best');
-      if (none) { aEl.textContent = T.none; bEl.textContent = ''; hEl.hidden = true; best.hidden = true; det.hidden = true; dockText(); return; }
+      if (none) { aEl.textContent = T.none; bEl.textContent = ''; det.hidden = true; dockText(); return; }
       var X = R.map(function (r) { return calc(r, st.m, st.ng, st.view); }), all = R.map(function (r) { return calc(r, '11111', true, st.view).t; });
       var v = X.map(function (x) { return x.t; }), hi = 0, lo = 0, df = 0, ch = changed();
       for (i = 1; i < 9; i++) { if (v[i] > v[hi]) hi = i; if (v[i] < v[lo]) lo = i; }
       for (i = 0; i < 9; i++) df += (v[i] - all[i]) / 9;
       aEl.innerHTML = fill(st.view ? T.ans_net : T.ans, { m: ymL(st.ym), a: names[hi], v: money(v[hi]) });
       bEl.textContent = !ch ? fill(T.low, { a: names[lo], v: money(v[lo]) }) : rnd(Math.abs(df)) === 0 ? T.same : fill(df < 0 ? T.less : T.more, { v: money(Math.abs(df)) });
-      // 「やらない」方が多い月・市場を減らした方が多い月だけ、訳を1行
-      var ngOn = st.ng || !w ? null : mean(R, st.m, true) , hint = ngOn !== null && rnd(mean(R, st.m, false) - ngOn) > 0 ? T.h_ng : ch && rnd(df) > 0 ? T.h_mkt : '';
-      hEl.textContent = hint; hEl.hidden = !hint;
-      showBest(R, best);
       dockText();
       // 目盛り: その月の「全部の市場」と今の選び方の、大きい方に合わせる（市場を切ると棒が縮んで見える）
       var top = nice(Math.max.apply(null, v.concat(all))), bot = Math.min.apply(null, v.concat(0)); bot = rnd(bot) < 0 ? -nice(-bot) : 0;
@@ -101,27 +96,6 @@
       $$('.sim-l').forEach(function (g) { g.querySelector('.v').textContent = money(v[+g.getAttribute('data-i')]); });
       $('.sim-sr').textContent = fill(T.aria.replace('{vals}', names.map(function (n, k) { return n + ' ' + money(v[k]); }).join(lang === 'en' ? '; ' : '、')), { m: ymL(st.ym) });
       detail();
-    }
-    function mean(R, m, ng) { var t = 0; for (var i = 0; i < 9; i++) t += calc(R[i], m, ng, st.view).t / 9; return t; }
-    function pname(m, ng) {
-      var on = T.mk.filter(function (_, k) { return m.charAt(k) === '1'; });
-      return (m === '11111' ? T.p_all : on.length === 1 ? fill(T.p_only, { x: on[0] }) : on.join(T.p_sep)) + (!ng && works(m) ? T.p_ng : '');
-    }
-    // その月に、いちばん多かった選び方（市場32通り×ネガポジ。管区を開いている時はその管区・いない時は9管区の平均）
-    function showBest(R, el) {
-      var b = null, i, m, g, t;
-      if (!v3) { el.hidden = true; return; }
-      for (i = 1; i < 32; i++) {
-        m = ('0000' + i.toString(2)).slice(-5);
-        for (g = 0; g < (works(m) ? 2 : 1); g++) {
-          t = open >= 0 ? calc(R[open], m, !g, st.view).t : mean(R, m, !g);
-          if (!b || t > b.t + 1e-9) b = { m: m, ng: !g, t: t };
-        }
-      }
-      var who = open >= 0 ? names[open] : T.best_w, same = b.m === st.m && (b.ng === st.ng || !works(b.m));
-      el.innerHTML = '<p>' + (same ? fill(T.best_on, { w: who }) : fill(T.best, { w: who, p: pname(b.m, b.ng), v: money(b.t) })) + '<small>' + T.best_n + '</small></p>' +
-        (same ? '' : '<button type="button" class="sim-btn" data-m="' + b.m + '" data-ng="' + (b.ng ? 1 : 0) + '">' + T.best_b + '</button>');
-      el.hidden = false;
     }
     // 狭い画面: 操作盤が見えていて答えが画面の外の時だけ、画面の下の帯に答えを出す（「相談する」の丸いボタンは帯の上へ上げる）
     var dock = $('.sim-dock');
@@ -202,7 +176,6 @@
       });
       rows.forEach(function (li, k) { li.querySelector('button').addEventListener('click', function () { pick(k, true); }); });
       $('.sim-map').addEventListener('click', function (e) { var g = e.target.closest('[data-i]'); if (g) pick(+g.getAttribute('data-i'), true); });
-      $('.sim-best').addEventListener('click', function (e) { var b = e.target.closest('button[data-m]'); if (!b) return; set({ m: b.getAttribute('data-m'), ng: b.getAttribute('data-ng') === '1' }); $('.sim-reset').focus({ preventScroll: true }); });
       dock.addEventListener('click', function () {
         var y = $('.sim-ans').getBoundingClientRect().top + scrollY - 130;
         window.scrollTo({ top: y, behavior: window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });

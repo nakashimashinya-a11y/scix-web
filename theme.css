@@ -1700,12 +1700,6 @@ html[lang="en"] .sim-sw .n{font-size:13.5px}
 .sim-ans .a b{font-weight:800}
 .sim-ans .a strong{font-size:1.24em;font-weight:900;color:#0B1530;white-space:nowrap}
 .sim-ans .b{font-size:14.5px;line-height:1.6;font-weight:700;color:#24304A}
-.sim-ans .h{margin-top:3px!important;font-size:13px;line-height:1.6;color:#4A5568}
-.sim-ans .h[hidden]{display:none}
-.sim-best{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:10px 0 0;padding:10px 14px;border-radius:12px;border:1px solid #CFE0FF;background:#fff;font-family:var(--m-cjk);color:#0B1530}
-.sim-best[hidden]{display:none}
-.sim-best p{flex:1 1 320px;margin:0!important;font-size:14.5px;line-height:1.6;font-weight:700}
-.sim-best small{display:block;font-size:12.5px;font-weight:500;color:#4A5568}
 figure.sim-tool details.sim-how{margin:12px 0 0}
 figure.sim-tool details.sim-how>summary{font-size:14px;min-height:44px}
 figure.sim-tool details.sim-how .c56ft{margin:8px 4px 0;font-size:12.5px;line-height:1.75;color:#4A5568}

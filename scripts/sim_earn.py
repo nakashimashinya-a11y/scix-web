@@ -68,9 +68,7 @@ W = {
         ans="{m}は、<b>{a}</b>がいちばん多く <strong>月{v}</strong>", ans_net="{m}に手元に残る額は、<b>{a}</b>がいちばん多く <strong>月{v}</strong>",
         low="いちばん少ないのは{a}で、月{v}です。", less="全部の市場に出した時より 月{v} 少ない（9管区の平均）", more="全部の市場に出した時より 月{v} 多い（9管区の平均）",
         same="全部の市場に出した時と、ほぼ同じです（9管区の平均）", none="市場を1つ以上入れてください。",
-        how="数え方（この額の決まりと出どころ）", see="結果を見る", h_ng="前の日までの値段で決めて動かす計算なので、やらない方が多くなる月もあります。", h_mkt="前の日までの値段で決めて動かす計算なので、市場を減らした方が多くなる月もあります。",
-        best="この月に、いちばん多かった選び方（{w}）: <b>{p}</b> で 月{v}", best_w="9管区の平均", best_on="いまの選び方が、この月でいちばん多い選び方です（{w}）。", best_b="この選び方にする", best_n="終わった月を後から見た結果です。これからの月も同じとは限りません。",
-        p_only="{x}だけ", p_all="全部の市場", p_ng="（充電中は待機を売らない）", p_sep="＋",
+        how="数え方（この額の決まりと出どころ）", see="結果を見る",
         cap="管区ごとの、1か月の売上", sub="当社の計算・2MW・8MWh の蓄電所1基・料金を引く前・税抜",
         cap_net="管区ごとの、1か月の手元に残る額", sub_net="当社の計算・2MW・8MWh の蓄電所1基・送電の料金、再エネ賦課金、取引所の手数料、止まる日の分を引いた後・税抜",
         lg="色が濃いほど多い", bars_h="管区を押すと、毎月の額が下に開きます", diff_h="全部の市場との差", ref="黒い線＝全部の市場に出した時の額",
@@ -95,9 +93,7 @@ W = {
         ans="{m}: <b>{a}</b> earns the most, <strong>{v} a month</strong>", ans_net="{m}: <b>{a}</b> keeps the most, <strong>{v} a month</strong>",
         low="The lowest is {a}, at {v} a month.", less="{v} a month less than selling in every market (average of the 9 areas)", more="{v} a month more than selling in every market (average of the 9 areas)",
         same="About the same as selling in every market (average of the 9 areas)", none="Turn on at least one market.",
-        how="How this is counted, and sources", see="See the result", h_ng="Each day is planned with prices known the day before, so in some months not doing it earns more.", h_mkt="Each day is planned with prices known the day before, so in some months fewer markets earn more.",
-        best="What earned the most this month ({w}): <b>{p}</b>, {v} a month", best_w="average of the 9 areas", best_on="Your current choice earned the most this month ({w}).", best_b="Use this choice", best_n="This looks back at a month that has ended. Coming months may differ.",
-        p_only="{x} only", p_all="all markets", p_ng=" (no standby while charging)", p_sep=" + ",
+        how="How this is counted, and sources", see="See the result",
         cap="Monthly revenue by area", sub="Our calculation · one 2MW / 8MWh battery · before charges · excluding tax",
         cap_net="Money left in hand per month, by area", sub_net="Our calculation · one 2MW / 8MWh battery · after grid charges, the renewable levy, exchange fees and days out of service · excluding tax",
         lg="Darker = more", bars_h="Tap an area to see it month by month", diff_h="vs all markets", ref="Black line = selling in every market",
@@ -122,9 +118,7 @@ W = {
         ans="{m}，<b>{a}</b>最多，<strong>每月{v}</strong>", ans_net="{m}的到手金额，<b>{a}</b>最多，<strong>每月{v}</strong>",
         low="最少的是{a}，每月{v}。", less="比参加全部市场时 每月少{v}（9个分区的平均）", more="比参加全部市场时 每月多{v}（9个分区的平均）",
         same="与参加全部市场时大致相同（9个分区的平均）", none="请至少打开一个市场。",
-        how="计算方法（金额的规则和来源）", see="查看结果", h_ng="这是用前一天之前知道的价格来决定的计算，所以有的月份不做反而更多。", h_mkt="这是用前一天之前知道的价格来决定的计算，所以有的月份减少市场反而更多。",
-        best="这个月金额最多的选择（{w}）：<b>{p}</b>，每月{v}", best_w="9个分区的平均", best_on="现在的选择就是这个月最多的选择（{w}）。", best_b="改用这个选择", best_n="这是月份结束后回头看的结果，今后的月份不一定相同。",
-        p_only="只有{x}", p_all="全部市场", p_ng="（充电时不出售待命）", p_sep="＋",
+        how="计算方法（金额的规则和来源）", see="查看结果",
         cap="各分区每月的销售额", sub="本公司的计算・2MW・8MWh 的储能电站1座・扣除费用之前・不含税",
         cap_net="各分区每月的到手金额", sub_net="本公司的计算・2MW・8MWh 的储能电站1座・扣除输电费用、可再生能源附加费、交易所手续费和停机日之后・不含税",
         lg="颜色越深，金额越多", bars_h="点击分区，下面会展开每个月的金额", diff_h="与全部市场的差", ref="黑线＝参加全部市场时的金额",
@@ -304,17 +298,16 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
     vals_t = ("、" if lang != "en" else "; ").join("%s %s" % (AREAS[i][LI[lang]], money(vals[i], lang)) for i in range(9))
     lg = "".join('<span><i style="background:%s"></i>%s</span>' % (COL[k], esc(w["mk"][k])) for k in range(5))
     text = {k: w[k] for k in ("ans", "ans_net", "low", "less", "more", "same", "none", "cap", "sub", "cap_net", "sub_net", "ng_why", "ng_ok", "det", "det_net", "det_s",
-                              "h_ng", "h_mkt", "best", "best_w", "best_on", "best_b", "best_n", "p_only", "p_all", "p_ng", "p_sep", "det_sum", "det_n", "go", "go_l", "copied", "copy", "close_b", "err", "aria", "mk")}
+                              "det_sum", "det_n", "go", "go_l", "copied", "copy", "close_b", "err", "aria")}
     ans = w["ans"].format(m=ym_label(ym, lang), a=esc(AREAS[hi][LI[lang]]), v=esc(money(vals[hi], lang)))
     low = w["low"].format(a=AREAS[lo][LI[lang]], v=money(vals[lo], lang))
     out = ['<figure class="c56fig sim-tool" id="%s" data-sim-tool data-lang="%s" data-src="/research/earnings/data.json" data-base="%s">' % (fig_id, lang, BASE_PATH[lang]),
            '<figcaption class="c56cap"><b class="ft-t">%s</b>　<span class="ft-s">%s</span></figcaption>' % (esc(w["cap"]), esc(w["sub"])),
            panel(grid, lang, "sim-panel-tool"),
-           '<div class="sim-ans" role="status"><p class="a">%s</p><p class="b">%s</p><p class="h" hidden></p></div>' % (ans, esc(low)),
+           '<div class="sim-ans" role="status"><p class="a">%s</p><p class="b">%s</p></div>' % (ans, esc(low)),
            '<div class="sim-out"><div class="sim-mapbox">%s<p class="sim-lg"><span>%s</span><i style="background:linear-gradient(90deg,#F9E3F0,#B0247E)"></i></p></div>' % (map_svg(lang, vals), esc(w["lg"])),
            '<div class="sim-bars"><p class="sim-bars-h">%s</p><p class="sim-keys">%s</p><ol class="sim-rows">%s</ol><p class="sim-ref" hidden><i></i>%s</p></div></div>'
            % (esc(w["bars_h"]), lg, "".join(li), esc(w["ref"])),
-           '<div class="sim-best" hidden></div>',
            '<div class="sim-detail" hidden></div>',
            '<details class="sim-open sim-how"><summary>%s</summary><p class="c56ft">%s</p><p class="c56ft">%s</p></details>' % (open_summary(esc(w["how"]), lang), esc(w["note"]), esc(w["src"])),
            '<button type="button" class="sim-dock" hidden><span class="x"></span><span class="go">%s ↓</span></button>' % esc(w["see"]),
