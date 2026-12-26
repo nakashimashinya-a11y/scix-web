@@ -7,7 +7,7 @@
        （中島「２MWの蓄電所は市場リサーチともコラムとも違う。この位置づけ（売上シミュレーション）にしたらもっと変わる。トップからのメニューも別入口？」）。
        ・市場リサーチの引き出しは「見通し（毎日更新）」「月号（毎月1日）」の2つ。役割: 市場リサーチ＝市場の値段／売上シミュレーション＝その値段で 2MW・8MWh の蓄電所がいくら稼ぐか。
        ・売上の頁（/column-bess-earnings とその下・/research/earnings）では「売上シミュレーション」が光る。
-       ・幅: 札が1つ増えた分、1439px 以下は「会社案内・お問い合わせ」を「会社・問合せ」と短く書き、蓄電所マーケットの名前を枠の上の縁に出す幅を 1199px 以下から 1279px 以下に広げた（畳む幅 1100px は変えない）。
+       ・幅: 札が1つ増えた分、1439px 以下は「会社案内・お問い合わせ」を「会社・問合せ」と短く書き、1200〜1279px は買いたい・売りたいの絵を外した（畳む幅 1100px は変えない）。
 
      2026-11-23: 上の帯を「ロゴ固定＋蓄電所マーケットのまとまり」に組み替えた（中島「サブメニューを押さないと展開しないのが動きが嫌だ」「サイエンスエックスのロゴは左上固定で変えずに…」「買いたい売りたいが他のメニューとならびすぎ…会社の主体は蓄電所マーケット」）。
        ・左上は ScienceX のロゴ（/img/logo-navy.webp・高さ38px）で固定。蓄電所マーケット側の帯も同じ画像・同じ位置・同じ大きさにする（行き先は会社サイトのトップ・英語は /en）。
@@ -218,7 +218,7 @@
     '.scix-en-tag{font-size:.66em;font-weight:800;color:#5B667A;border:1px solid #C9D2E3;border-radius:999px;padding:0 6px;margin-left:5px;line-height:1.6;white-space:nowrap}',
     '/* 外の札（ナレッジ・市場リサーチ・会社案内・お問い合わせ）は絵を付けない＝まとまりの中の札だけが絵つきで一段強い（畳んだメニューの中は絵を戻す） */',
     '.scix-header-nav > a .scix-ic,.scix-header-nav > .scix-nav-dd > .scix-nav-main .scix-ic{display:none}',
-    '/* 幅ごとの値（広い→狭い）。基本は 1360px 前後の値／≥1600 は一回り大きく／≥1440 は外の札の余白を広げ／≤1359 はログインを人の印だけに／≤1299 は外の札の余白を詰め／≤1279 は買いたい・売りたいを詰め（1101〜1279 だけ名前を枠の上の縁の見出しにする） */',
+    '/* 幅ごとの値（広い→狭い）。基本は 1360px 前後の値／≥1600 は一回り大きく／≥1440 は外の札の余白を広げ／≤1359 はログインを人の印だけに／≤1299 は外の札の余白を詰め／≤1279 は買いたい・売りたいを詰め（1200〜1279 は絵を外す・1101〜1199 だけ名前を枠の上の縁の見出しにする） */',
     '@media(min-width:1101px){.scix-header-inner .scix-lang .scix-flag{width:23px;height:15px}.scix-header-inner .scix-lang{margin-left:10px}}',
     '@media(min-width:1440px){.scix-header-nav{--px:10px}.scix-mg-name{font-size:14.5px}.scix-mg .scix-nav-main{font-size:16px;padding:0 9px 0 8px}.scix-mg .scix-ic{width:22px;height:22px}.scix-header-inner .scix-lang .scix-flag{width:26px;height:17px}.scix-header-inner .scix-lang{margin-left:14px}}',
     '@media(min-width:1600px){.scix-header-nav{--fs:15px;--px:12px;margin-left:18px}.scix-nav-sep{margin:0 8px 0 10px}.scix-mg-name{font-size:14.5px;gap:8px;padding:0 13px 0 7px}.scix-mg-mark{width:27px;height:27px}.scix-mg .scix-nav-main{font-size:16.5px;gap:7px;padding:0 11px 0 10px}.scix-mg .scix-ic{width:23px;height:23px}}',
@@ -226,14 +226,14 @@
     '@media(min-width:1101px) and (max-width:1299px){.scix-header-nav{--px:8px}}',
     '@media(min-width:1101px) and (max-width:1359px){.scix-header-nav{--fs:13.5px;--px:6px;margin-left:8px}.scix-nav-sep{margin:0 4px 0 6px}}',
     '@media(min-width:1101px) and (max-width:1159px){.scix-header-nav{--px:4px}}',
-    '/* 全言語とも 1280px から名前を枠の中に置き、1101〜1279 だけ枠の上の縁の見出し（12px・帯の中に収める）にする */',
-    '@media(min-width:1101px) and (max-width:1279px){.scix-header .scix-mg-name{position:absolute;left:13px;top:-7px;height:auto;gap:5px;padding:0 6px;background:#fff;font-size:12px;font-weight:800;color:#3A4663}.scix-header .scix-mg-name::after{display:none}.scix-header .scix-mg-mark{width:15px;height:15px}.scix-header .scix-mg .scix-nav-main{font-size:15.5px;gap:6px;padding:0 8px 0 7px}.scix-header .scix-mg .scix-ic{width:20px;height:20px}}',
+    '/* 全言語とも 1200px から名前を枠の中に置き、1101〜1199 だけ枠の上の縁の見出し（12px・帯の中に収める）にする */',
+    '@media(min-width:1101px) and (max-width:1199px){.scix-header .scix-mg-name{position:absolute;left:13px;top:-7px;height:auto;gap:5px;padding:0 6px;background:#fff;font-size:12px;font-weight:800;color:#3A4663}.scix-header .scix-mg-name::after{display:none}.scix-header .scix-mg-mark{width:15px;height:15px}.scix-header .scix-mg .scix-nav-main{font-size:15.5px;gap:6px;padding:0 8px 0 7px}.scix-header .scix-mg .scix-ic{width:20px;height:20px}}',
     '/* 高さ 52px の帯に合わせたまとまりの大きさ（蓄電所マーケットの dr2.css の「ノートの画面に合わせた上の帯」と同じ値）。ロゴの大きさと位置は変えない */',
     '@media(min-width:1101px){.scix-mg{height:40px;padding:0 4px;border-radius:13px}.scix-mg > .scix-nav-dd{height:32px}.scix-mg .scix-nav-main{height:32px;padding:0 8px 0 7px;font-size:14.5px;border-radius:10px}.scix-mg-name{padding:0 10px 0 5px;font-size:13.5px}.scix-mg-mark{width:22px;height:22px}.scix-mg .scix-ic{width:18px;height:18px}.scix-mg .scix-nav-dd-menu{top:calc(100% + 10px)}.scix-nav-sep{height:22px}}',
     '@media(min-width:1360px){.scix-auth a.scix-login{padding:6px 12px 6px 10px}.scix-auth a.scix-mk{padding:8px 16px;font-size:14px}}',
     '@media(min-width:1101px) and (max-width:1359px){.scix-auth a.scix-login{padding:7px 9px}.scix-auth a.scix-mk{padding:8px 14px}}',
     '@media(min-width:1440px){.scix-mg .scix-nav-main{font-size:15px}.scix-mg .scix-ic{width:19px;height:19px}}',
-    '@media(min-width:1101px) and (max-width:1279px){.scix-header .scix-mg-name{top:-6px}}',
+    '@media(min-width:1101px) and (max-width:1199px){.scix-header .scix-mg-name{top:-6px}}',
     '.scix-header-nav a:focus-visible,.scix-nav-dd-toggle:focus-visible,.scix-mg-name:focus-visible{outline:2px solid #F97316;outline-offset:2px}',
 
     '/* === Dropdown groups (買いたい / 売りたい / ナレッジ / 市場リサーチ) === */',
@@ -377,7 +377,9 @@
     '  .scix-header .scix-lang a{padding:3px 6px}',
     '  .scix-header-inner .scix-lang .scix-flag{width:21px;height:14px}',
     '}',
-    '@media(min-width:' + (BP + 1) + 'px) and (max-width:1279px){.scix-header .scix-mg{height:32px}.scix-header .scix-mg-name{top:-6px;font-size:12px}.scix-header .scix-mg-mark{width:14px;height:14px}}'
+    '@media(min-width:' + (BP + 1) + 'px) and (max-width:1199px){.scix-header .scix-mg{height:32px}.scix-header .scix-mg-name{top:-6px;font-size:12px}.scix-header .scix-mg-mark{width:14px;height:14px}.scix-header .scix-mg .scix-nav-main{padding-top:7px}}',
+    '/* 1200〜1279: 名前は枠の中のまま、買いたい・売りたいの絵だけ外す（札「売上シミュレーション」を足した分・2026-12-27） */',
+    '@media(min-width:1200px) and (max-width:1279px){.scix-header .scix-mg .scix-ic{display:none}.scix-header-nav{--px:5px}}'
   ].join('\n');
 
   // --------------- 1b. 下の帯（footer.scix-footer を組み替えた形・2026-11-23） ---------------
