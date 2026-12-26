@@ -165,4 +165,4 @@ Grid-scale BESS projects in Japan that hold a connection study response are for 
 
 ### If you are selling
 If you hold a project with a connection study response, we either buy the project ourselves or introduce you to a buyer. Projects awarded in the LDA are not covered.
-→ [Talk to us about selling (form in Japanese)](/sell-form) · [Contact us in English](/en/contact)
+→ [Talk to us about selling (form in Japanese)](/sourcing) · [Contact us in English](/en/contact)

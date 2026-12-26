@@ -254,7 +254,7 @@
       "guides": [
         {
           "href": {
-            "ja": "/grid-storage"
+            "ja": "/qa"
           },
           "label": {
             "ja": "系統用蓄電池とは"
@@ -262,12 +262,10 @@
         },
         {
           "href": {
-            "en": "/en/primer",
-            "zh": "/zh-primer"
+            "en": "/en/market-entry-guide"
           },
           "label": {
-            "en": "Japan grid-scale storage: a primer",
-            "zh": "日本电网级储能入门"
+            "en": "Japan BESS market entry guide"
           }
         },
         {
@@ -2804,18 +2802,18 @@
       "links": [
         {
           "href": {
-            "ja": "/guide-reading-buyers",
-            "en": "/en/guide-reading-buyers"
+            "ja": "/guide-buy-sell",
+            "en": "/en/guide-buy-sell"
           },
           "label": {
-            "ja": "読む順の案内",
-            "en": "Reading order"
+            "ja": "案件の売買",
+            "en": "Buying and selling projects"
           }
         },
         {
           "href": {
-            "ja": "/guide-reading-risk-check",
-            "en": "/en/guide-reading-risk-check"
+            "ja": "/guide-siting-risk",
+            "en": "/en/guide-siting-risk"
           },
           "label": {
             "ja": "買う前のリスクの確かめ",
@@ -2839,10 +2837,10 @@
       "links": [
         {
           "href": {
-            "ja": "/guide-reading-sellers"
+            "ja": "/guide-sell-documents"
           },
           "label": {
-            "ja": "読む順の案内"
+            "ja": "売る時にそろえる資料"
           }
         },
         {
@@ -2850,7 +2848,7 @@
             "ja": "/sourcing"
           },
           "label": {
-            "ja": "売るまでの流れ"
+            "ja": "無料の売却査定"
           }
         }
       ]
@@ -2873,7 +2871,7 @@
             "ja": "/guide-reading-tax-rules"
           },
           "label": {
-            "ja": "読む順の案内"
+            "ja": "税と制度を読む順"
           }
         },
         {
@@ -2920,26 +2918,6 @@
       "label": {
         "ja": "市場リサーチ",
         "en": "Market research"
-      }
-    },
-    {
-      "href": {
-        "ja": "/guide-reading-basics",
-        "en": "/en/guide-reading-basics"
-      },
-      "label": {
-        "ja": "読む順の案内：はじめて",
-        "en": "Reading order: the basics"
-      }
-    },
-    {
-      "href": {
-        "ja": "/guide-reading-balancing",
-        "en": "/en/guide-reading-balancing"
-      },
-      "label": {
-        "ja": "読む順の案内：需給調整市場",
-        "en": "Reading order: the balancing market"
       }
     },
     {

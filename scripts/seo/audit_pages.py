@@ -92,7 +92,7 @@ def column_block_issues(rel, raw):
     tail = raw[i:] if i >= 0 else ""
     f = re.search(r"<!-- ScienceX Footer|<style>\s*\.scix-footer|<footer", tail)
     tail = tail[: f.start()] if f else tail
-    if not re.search(r'href="[^"]*(?:dealroom\.scix\.co\.jp|contact|sell-form)[^"]*"', tail):
+    if not re.search(r'href="[^"]*(?:dealroom\.scix\.co\.jp|contact|sourcing)[^"]*"', tail):
         out.append(("コラムに末尾の導線が無い（add_column_entrances.py）", ""))
     want = "/en/company" if rel.startswith("en/") else ("/zh-company" if rel.startswith("zh-") else "/company")
     if i >= 0 and f'class="ab-name"><a href="{want}"' not in raw:

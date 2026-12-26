@@ -59,10 +59,9 @@ html[data-side=form] {--acc:#0C8599;--acc-2:#0B6B7A;--acc-soft:#E3F5F8;--h1:#A5E
 html[data-side=co]   {--acc:#2563EB;--acc-2:#1D4ED8;--acc-soft:#EAF1FF;--h1:#C7D9FF;--h2:#FFE1EF;--h3:#FFE8B0;--art:url(/img/market/hero.svg)}
 
 /* ページごとの冒頭の絵（同じ絵を何ページも使い回さない・2026-11-15 訪問者の目で歩いた点検） */
-html:is([data-page="/contact"],[data-page="/faq"],[data-page="/qa"],[data-page="/thanks"]){--art:url(/img/site/talk.svg)}
+html:is([data-page="/contact"],[data-page="/qa"],[data-page="/thanks"]){--art:url(/img/site/talk.svg)}
 html:is([data-page="/company"],[data-page="/press"],[data-page="/citation"]){--art:url(/img/site/check.svg)}
 html:is([data-page="/partners"],[data-page="/for/dealers"]){--art:url(/img/site/hand.svg)}
-html:is([data-page="/sell-form"]){--art:url(/img/site/hello.svg)}
 html:is([data-page="/privacy"]){--art:url(/img/site/secret.svg)}
 
 /* ---------- 0. 地と字 ---------- */

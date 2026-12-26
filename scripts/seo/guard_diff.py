@@ -91,7 +91,7 @@
   - マニフェストの各変更に pages・hypothesis（仮説）・kpi（何が増えれば成功か）・measure（いつ何で測るか）が要る。
     rationale には根拠の数字が要る。class は hub-order / top-order / cta-route / funnel-block / nav
   - **収益ページ・フォームへの導線を減らさない**: 変更したファイルごとに、href が FUNNEL_TARGETS（/contact・/projects・
-    /transfer・/investors・/fund・/sourcing・/sell-form と EN/ZH のフォーム）か蓄電所マーケット（MARKET_HOSTS の頁と、
+    /transfer・/investors・/fund・/sourcing と EN/ZH のフォーム）か蓄電所マーケット（MARKET_HOSTS の頁と、
     vercel.json でマーケットへ 308 する /projects・/projects-<管内>・/en/projects＝1つの行き先 MARKET に数える）を指す <a> の本数が、変更前より
     減っていたら止める（行き先の付け替えは可＝/projects → https://dealroom.scix.co.jp/ は同じ行き先）。人の目が入らない分、「流れを良くする変更が導線を消す」事故を機械で止める
   - マニフェストの changes が 0 件なのに差分がある（焼き直しだけが残っている）なら止める＝中身のない公開をしない
@@ -119,7 +119,7 @@ from common import BASE, file_to_url, path_of  # noqa: E402
 
 REPO = Path(os.environ.get("SCIX_WEB_REPO", Path.cwd()))
 ALLOWED_HTML = re.compile(r"^(en/)?[a-z0-9-]+\.html$|^zh-[a-z0-9-]+\.html$")
-FORBIDDEN = {"docs/seo-change-log.md", "fund.html", "contact.html", "request.html", "en/request.html", "zh-request.html", "sell-form.html", "thanks.html", "privacy.html", "404.html",
+FORBIDDEN = {"docs/seo-change-log.md", "fund.html", "contact.html", "request.html", "en/request.html", "zh-request.html", "sourcing.html", "thanks.html", "privacy.html", "404.html",
              "en/contact.html", "en/thanks.html", "en/projects.html", "zh-contact.html", "zh-thanks.html",
              "en/privacy.html", "zh-privacy.html",   # O16-29 の privacy の英中（2026-12-26 まで日本語だけが入っていた）
              "projects.json", "feed.xml", "projects-feed.xml", "vercel.json", "robots.txt", "README.md", "CLAUDE.md"}
@@ -149,7 +149,7 @@ STRUCT_NET_RATIO = 0.25          # 並べ替えを除いた正味の書き換え
 STRUCT_NET_DELETE = 0.15         # 正味の削除
 HERO_TOPS = {"index.html", "en/index.html", "zh.html"}
 # 収益ページとフォームへの導線（構成レビューでは、変更したファイルごとにこの本数を減らさない）
-FUNNEL_TARGETS = {"/contact", "/projects", "/transfer", "/investors", "/fund", "/sourcing", "/sell-form",
+FUNNEL_TARGETS = {"/contact", "/projects", "/transfer", "/investors", "/fund", "/sourcing",
                   "/en/contact", "/zh-contact"}
 # 買い手の入口は蓄電所マーケットの一覧（CLAUDE.md の O16-6）。会社サイトの /projects は 2026-11-25 からマーケットへ 308（vercel.json）で、
 # site_path がリダイレクトをたどると自サイトの外の URL になり、マーケットの住所への直のリンクは自サイトの外＝どちらも 0 本に数えていた。

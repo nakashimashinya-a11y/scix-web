@@ -35,7 +35,8 @@ const server = http.createServer(async (req, res) => {
     posted.push(JSON.parse(Buffer.concat(body).toString('utf8')));
     res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"ok":true,"success":true}');
   }
-  for (const c of [p, p + '.html', path.join(p, 'index.html')]) {
+  const q = p === '/sell-form' ? '/sourcing' : p;   // vercel.json の rewrites と同じ（/sell-form は /sourcing と同じ1枚を開く）
+  for (const c of [q, q + '.html', path.join(q, 'index.html')]) {
     const f = path.join(ROOT, c);
     if (f.startsWith(ROOT) && fs.existsSync(f) && fs.statSync(f).isFile()) { res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' }); return fs.createReadStream(f).pipe(res); }
   }
@@ -90,6 +91,13 @@ for (const url of ['/contact?type=sell', '/en/contact?type=sell', '/zh-contact?t
     if (url !== '/sell-form') ok(at + '「売りたい」が選ばれている', await evalJs(`(document.querySelector('input[name=inquiry]:checked') || {}).dataset?.intent === 'seller'`));
   }
 }
+// 売る方の1枚を普通に開いた時（/sourcing）: 同じ欄と資料の箱・自分でマーケットに出す方への1行は出る
+for (const [w, m] of [[1280, false], [375, true]]) {
+  await size(w, m); await go('/sourcing'); const at = `[/sourcing ${w}] `;
+  ok(at + '売る方の欄と資料の箱が出る', await shown('input[name="price_man"]') && await shown('.scxu-box') && await shown('.scxu-want'));
+  ok(at + '横にはみ出さない', await evalJs('document.documentElement.scrollWidth <= document.documentElement.clientWidth'));
+  ok(at + '自分で出す方への1行', await evalJs(`!!document.querySelector('#selfSell a[href*="dealroom.scix.co.jp"]')`));
+}
 // ---- 2. 普通の開き方: 用件は3つ・売る方の欄は出ない・資料の箱はどの用件でも ----
 for (const url of ['/contact', '/en/contact', '/zh-contact']) {
   await size(1280, false); await go(url); const at = `[${url}] `;
@@ -109,7 +117,7 @@ const fill = `(() => { const set = (n, v) => { const e = document.querySelector(
   document.querySelector('input[name=price_tax][value="税込"]').click(); document.querySelector('input[name=stage][value=built]').click();
   document.querySelector('select[name=grid_stage]').value = '本回答あり'; document.querySelector('[data-ik=yy]').value = '2027'; document.querySelector('[data-ik=mm]').value = '06';
   return document.querySelector('form').checkValidity(); })()`;
-for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['/en/contact?type=sell', '/en/thanks?intent=seller'], ['/zh-contact?type=sell', '/zh-thanks?intent=seller'], ['/sell-form', '/thanks?intent=seller']]) {
+for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['/en/contact?type=sell', '/en/thanks?intent=seller'], ['/zh-contact?type=sell', '/zh-thanks?intent=seller'], ['/sell-form', '/thanks?intent=seller'], ['/sourcing', '/thanks?intent=seller']]) {
   await size(1280, false); await go(url); const at = `[${url} 送信] `;
   ok(at + '空のままは送れない', !(await evalJs(`document.querySelector('form').checkValidity()`)));
   ok(at + 'そろえば送れる形', await evalJs(fill));
@@ -123,10 +131,11 @@ for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['
   await sleep(800); await noMarket(at + 'お礼の頁: ');
 }
 // ---- 4. 古い欄が残っていない・回し先 ----
-const sell = fs.readFileSync(path.join(ROOT, 'sell-form.html'), 'utf8');
-ok('[sell-form] 古い欄と上限の字が無い', !/name="(case_count|sale_form|grid_stage|deposit_status|seller_role|other_broker|uploaded_files)"|15MB|手数料/.test(sell));
-ok('[sell-form] 静的な HTML にも市場の名前と行き先が無い', !/蓄電所マーケット|ベスマ|DealRoom|href="https:\/\/dealroom/.test(sell));
+const sell = fs.readFileSync(path.join(ROOT, 'sourcing.html'), 'utf8');
+ok('[sourcing] 古い欄と上限の字が無い', !/name="(case_count|sale_form|grid_stage|deposit_status|seller_role|other_broker|uploaded_files)"|15MB|手数料/.test(sell));
+ok('[sourcing] 静的な HTML にも市場の名前と行き先が無い', !/蓄電所マーケット|ベスマ|DealRoom|href="https:\/\/dealroom/.test(sell));
 const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+ok('[vercel.json] /sell-form は /sourcing と同じ1枚を開く（住所は変えない）', (vercel.rewrites || []).some((r) => r.source === '/sell-form' && r.destination === '/sourcing') && !vercel.redirects.some((r) => r.source === '/sell-form') && !fs.existsSync(path.join(ROOT, 'sell-form.html')));
 ok('[vercel.json] /en/sell-form の回し先', (vercel.redirects.find((r) => r.source === '/en/sell-form') || {}).destination === '/en/contact?type=sell');
 
 console.log(`${pass}/${all} 通過`);

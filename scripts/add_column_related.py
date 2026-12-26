@@ -48,14 +48,14 @@ LANGS = {
 EXTRA = {
     "en": [
         (r"^(balancing-market|price-cap|eprx|bidding-ceiling.*|somosomo-14)$", "/en/column-day-ahead"),
-        (r"^(transfer|foreign-investor|buyer-structures)$", "/en/faq"),
-        (r"^(foreign-investor|revenue|cashflow|financing|trading)$", "/en/primer"),
+        (r"^(transfer|foreign-investor|buyer-structures)$", "/en/qa"),
+        (r"^(foreign-investor|revenue|cashflow|financing|trading)$", "/en/market-entry-guide"),
         (r"^(bidding-ceiling-calc|bidding-ceiling-law|bidding-ceiling-market)$", "/en/column-bidding-ceiling-monitoring"),
         (r"^(lda|auction|merchant|revenue|regional-revenue|long-term-contract|somosomo-10)$", "/en/column-capacity-market"),
     ],
     "zh": [
         (r"^(transfer|construction-cost|pricing|financing|options|buyer-check)$", "/zh-column-project-price"),
-        (r"^(foreign-investor|revenue|cashflow|financing|trading)$", "/zh-primer"),
+        (r"^(foreign-investor|revenue|cashflow|financing|trading)$", "/zh-guide-japan-bess-market"),
         (r"^(balancing-saturation-floor|balancing-saturation-supply|balancing-saturation-volume)$", "/zh-column-balancing-saturation"),
         (r"^(bidding-ceiling-calc|bidding-ceiling-law|bidding-ceiling-market)$", "/zh-column-bidding-ceiling-monitoring"),
     ],

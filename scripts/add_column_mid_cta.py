@@ -21,7 +21,7 @@ import column_blocks as cb
 GUIDE_RE = re.compile(r"(?:<!-- scix-guide: [^>]*-->\n?)?<aside data-scix-guide\b[^>]*>.*?</aside>\n?", re.S)
 P_RE = re.compile(r"[ \t]*<p\b[^>]*>.*?</p>\n?", re.S)
 # 宣伝の段＝マーケット・売却査定・自社の案内の頁（買う・投資・売る）へ送る段
-AD_RE = re.compile(r'href="(?:https://dealroom\.scix\.co\.jp[^"]*|/sell-form[^"]*|/transfer|/investors|/sourcing|/fund)"')
+AD_RE = re.compile(r'href="(?:https://dealroom\.scix\.co\.jp[^"]*|/sourcing[^"]*|/transfer|/investors|/sourcing|/fund)"')
 
 
 def apply(r, s):

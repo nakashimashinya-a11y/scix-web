@@ -202,11 +202,11 @@ def drop_one_funnel_link(s):
 
 
 def reroute_one_funnel_link(s):
-    """収益ページへのリンクの行き先を 1 本だけ付け替える（/contact → /sell-form。本数は変わらない）。
+    """収益ページへのリンクの行き先を 1 本だけ付け替える（/contact → /sourcing。本数は変わらない）。
     /projects は 2026-11-25 から蓄電所マーケットへの 308（vercel.json）で、マーケットの住所への直のリンクと同じ1つの行き先（MARKET）に
     数える（その付け替えは下の「蓄電所マーケット」の試験で見る）。"""
     assert 'href="/contact"' in s, "/contact へのリンクが無い（selftest を直す）"
-    return s.replace('href="/contact"', 'href="/sell-form"', 1)
+    return s.replace('href="/contact"', 'href="/sourcing"', 1)
 
 
 def hero_below_next_section(s):
@@ -331,7 +331,7 @@ def add_article_section(s):
 def nav_swap(s):
     """上の帯の「ナレッジ」の引き出し（日本語）の中で /qa と /glossary の順を入れ替える（ナビ定義＝GROUP_PAGES 〜 var nav = […]; の変更）。
     下の帯の列（COLS）はナビ定義の外なので、ここで触らない（触ると「ナビ以外の変更」として止まるのが正しい）。"""
-    a = "      ['/qa',        '入門Q&amp;A（24問）'],\n"
+    a = "      ['/qa',        '系統用蓄電池とは（入門Q&amp;A）'],\n"
     b = "      ['/glossary',  '用語集'],\n"   # 2026-12-06 から後ろに蓄電池関連の会社・団体の1本が続く（両方とも行末は「,」）
     assert a + b in s, "header.js のナビ定義が想定と違う（selftest を直す）"
     return s.replace(a + b, b + a, 1)
@@ -430,7 +430,7 @@ def main() -> int:
         c.guard("収益ページへのリンクを、収益ページでない行き先に付け替えた（＝1 本減った）", {"changes": [dict(hub(), **{"class": "funnel-block"})]},
                 False, "導線が減っている", ref="selftest-quiet")
         edit(repo, "knowledge.html", outside_toc(reroute_one_funnel_link))
-        c.guard("行き先の付け替え（/contact → /sell-form・本数は同じ）は通す", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, True,
+        c.guard("行き先の付け替え（/contact → /sourcing・本数は同じ）は通す", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, True,
                 "経路: 自動公開", ref="selftest-quiet")
         edit(repo, "knowledge.html", lambda s: s.replace('</body>', '<p><a href="/investors?ref=hub#top">投資家の方へ</a></p>\n</body>', 1))
         c.guard("導線を 1 本足す（?query・#hash つきでも数える）", {"changes": [dict(hub(), **{"class": "funnel-block"})]}, True,

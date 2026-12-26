@@ -92,8 +92,8 @@ more: Related: [Prices and money after the ¥10 cap](/en/column-price-cap-after)
 ## @next
 
 - **To buy a project**: projects for sale are listed on Chikudensho Market, open to view without registration; prices and documents follow a free registration. → [Chikudensho Market](https://dealroom.scix.co.jp/en)
-- **To sell a project**: if you hold a project with a connection study response, we buy it ourselves or connect you with a buyer. → [Contact us](/en/contact) ・ [Free sale valuation (Japanese page)](/sell-form)
-- **Start from the basics**: [Japan Grid-Scale Storage — A Primer for Overseas Investors](/en/primer) ・ [Glossary](/en/glossary)
+- **To sell a project**: if you hold a project with a connection study response, we buy it ourselves or connect you with a buyer. → [Contact us](/en/contact) ・ [Free sale valuation (Japanese page)](/sourcing)
+- **Start from the basics**: [Japan Grid-Scale Storage — A Primer for Overseas Investors](/en/market-entry-guide) ・ [Glossary](/en/glossary)
 
 ## @faq
 

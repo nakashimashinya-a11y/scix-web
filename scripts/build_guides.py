@@ -39,6 +39,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
 
 DATA = os.path.join(ROOT, "scripts", "data", "guides")
+READING = json.load(open(os.path.join(DATA, "_reading.json"), encoding="utf-8"))   # 題ごとのガイドの終わりに畳んで出す、読む順の並び
 BASE = "https://www.scix.co.jp"
 MARKET = "dealroom.scix.co.jp"
 ORG_ID = BASE + "/#organization"
@@ -54,7 +55,7 @@ L = {
         back="← ナレッジ一覧に戻る", tag="ガイド", date_label="作成", upd_label="更新", tldr="3行で言うと", toc="この頁の目次",
         faq="よくある質問", cols="このテーマのコラム（{n}本）", next="次にすること", logo_alt="ScienceX",
         contact=("ご質問・個別のご相談は", "お問い合わせ", "/contact", "から。"),
-        cols_note="各コラムに、数字の集計の窓と出典があります。",
+        cols_note="各コラムに、数字の集計の窓と出典があります。", more="もっと読む（読む順・{n}本）",
     ),
     "en": dict(
         html_lang="en", in_lang="en", hreflang="en", og_locale="en_US", og_img="/img/ogp-m-en.png", font=FONT_JA,
@@ -62,7 +63,7 @@ L = {
         back="← Back to Knowledge", tag="Guide", date_label="Published", upd_label="Updated", tldr="In three lines", toc="On this page",
         faq="Frequently asked questions", cols="Columns in this guide ({n})", next="What to do next", logo_alt="ScienceX",
         contact=("Questions are welcome through the", "contact form", "/en/contact", "."),
-        cols_note="Each column gives the data window and sources for its figures.",
+        cols_note="Each column gives the data window and sources for its figures.", more="More, in reading order ({n})",
     ),
     "zh": dict(
         html_lang="zh-CN", in_lang="zh-CN", hreflang="zh-CN", og_locale="zh_CN", og_img="/img/ogp-m-zh.png", font=FONT_ZH,
@@ -152,7 +153,7 @@ def cta_target(href: str) -> str:
     if MARKET in href:
         return "market"
     h = href.split("#")[0].split("?")[0]
-    if h == "/sell-form":
+    if h == "/sourcing":
         return "sell_form"
     if h in ("/contact", "/en/contact", "/zh-contact"):
         return "contact"
@@ -326,6 +327,7 @@ li{margin-bottom:8px}
 .guide-cols ul{list-style:none;margin:0;padding:0}
 .guide-cols li{border-bottom:1px solid var(--border);margin:0;padding:10px 0}
 .guide-cols li a{color:var(--navy);font-weight:600;text-decoration:none}
+.guide-rest{margin:16px 0 0}.guide-rest summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}.guide-rest h3{font-size:1em;margin:18px 0 4px}
 .guide-cols .note{font-size:.85em;color:var(--text-light)}
 .faq-item{border-bottom:1px solid var(--border);padding:20px 0}
 .faq-item:last-child{border-bottom:none}
@@ -384,6 +386,21 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
         items.append((p, t))
     cols_html = "\n".join(f'<li>{a_tag(html.escape(t), p, None)}</li>' for p, t in items)
     ctx["links"] += [p for p, _ in items]
+    # 読む順の並び（2026-12-26 に /guide-reading-<名> をここへまとめた・上の一覧に無い本だけを畳んで出す）
+    more_html, n_more, had = "", 0, {p for p, _ in items}
+    for head, cols in READING.get(slug, {}).get(lg, []):
+        lis = []
+        for cs in cols:
+            p = path_of(cs, lg)
+            t = short_title(page_title(p, generated)) if file_of(p) else ""
+            if t and p not in had:
+                had.add(p)
+                lis.append(f"<li>{a_tag(html.escape(t), p, None)}</li>")
+                ctx["links"].append(p)
+        n_more += len(lis)
+        more_html += f"<h3>{html.escape(head)}</h3>\n<ul>\n" + "\n".join(lis) + "\n</ul>\n" if lis else ""
+    if more_html:
+        more_html = f'<details class="guide-rest"><summary>{html.escape(c["more"].format(n=n_more))}</summary>\n{more_html}</details>\n'
 
     # よくある質問（画面に出す。FAQPage は付けない）
     ctx["where"] = f"{slug}.{lg} faq"
@@ -511,7 +528,7 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
 <ul>
 {cols_html}
 </ul>
-</section>
+{more_html}</section>
 
 <section id="faq">
 <h2>{e(c['faq'])}</h2>

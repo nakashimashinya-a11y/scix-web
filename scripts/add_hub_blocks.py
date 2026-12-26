@@ -284,10 +284,11 @@ def apply_qa(path: str, src: str) -> str:
                      f'<div class="a">{ans}</div><div class="cols">📖 関連コラム: {links}</div></div>')
         toc.append(f'<li><a href="#{qid}">{html.escape(q)}</a></li>')
     body = f'\n<h2 class="sec" id="sec-more">{sec_title}</h2>' + "".join(items) + "\n"
-    src = insert_before(src, '\n\n<div class="cta-section" style="margin-top:56px', wrap("qa-more", body),
+    src = insert_before(src, '\n\n<div class="cta-section">', wrap("qa-more", body),
                         after_from='id="q24"', path=path)
     src = insert_before(src, "</ol></nav>", wrap("qa-toc", "".join(toc)), path=path)
-    return src
+    more = f'\n<h2 class="sec" id="topics">テーマごとに、くわしく読む</h2>{PILLAR_CSS}\n{pillar_cards("ja")}\n'   # 2026-12-26: 前の /grid-storage（系統用蓄電池とは）の案内をここへ
+    return insert_before(src, '\n\n<div class="cta-section">', wrap("pillars", more), after_from='id="q24"', path=path)
 
 
 # ---------------------------------------------------------------- 柱と連載の区画
@@ -368,39 +369,10 @@ def pillar_cards(lang: str) -> str:
     return f'<ul class="g-pillars">{lis}</ul>'
 
 
-def apply_grid_storage(path: str, src: str) -> str:
-    body = ("\n<!-- PILLARS -->\n<section class=\"section\" id=\"pillars\" data-src=\"/knowledge\">" + PILLAR_CSS +
-            "\n  <div class=\"wrap\">\n"
-            "    <h2 class=\"head\">テーマごとに、<em>くわしく読む。</em></h2>\n"
-            "    <p class=\"lead\">このページは「系統用蓄電池とは」の入口です。ここから先は、テーマごとに続けて読めるページに分けています。</p>\n"
-            f"    {pillar_cards('ja')}\n"
-            "    <h3 style=\"margin:34px 0 0;font-size:1.1rem;color:#1F2A48\">連載「蓄電池の、そもそも」</h3>\n"
-            "    <p style=\"margin:6px 0 0\">なぜ日本に蓄電池が要るのかを、電力の仕組みから順に答える連載です。</p>\n"
-            f"    {somo_list('ja')}\n"
-            "  </div>\n</section>\n")
-    return insert_before(src, "\n<!-- FAQ -->", wrap("pillars", body), path=path)
-
-
-def apply_primer(path: str, src: str, lang: str) -> str:
-    if lang == "en":
-        h2, lead, h3, sub = ("Japan BESS by topic",
-                             "This primer is the entry point. The pages below go deeper, one topic at a time.",
-                             "Battery Storage, From First Principles",
-                             "A series that answers, from how the grid works, why Japan needs batteries.")
-    else:
-        h2, lead, h3, sub = ("按主题深入阅读",
-                             "本页是入门。下面的页面按主题逐一深入。",
-                             "系列「储能的根本」",
-                             "从电力系统的运作出发，依次回答日本为什么需要储能。")
-    body = (f'\n<h2 id="topics" data-src="/{"en/knowledge" if lang == "en" else "zh-knowledge"}">{h2}</h2>{PILLAR_CSS}\n'
-            f"<p>{lead}</p>\n{pillar_cards(lang)}\n<h3>{h3}</h3>\n<p>{sub}</p>\n{somo_list(lang)}\n")
-    return insert_before(src, '\n<div class="cta-box">', wrap("pillars", body), path=path)
-
-
 # /knowledge の分類ごとに、柱への1行（並びとナビは変えない）
 KNOW_LINES = {
     "ja": {
-        "basics": [("/grid-storage", "系統用蓄電池とは")],
+        "basics": [("/qa", "系統用蓄電池とは")],
         "market": [("/guide-balancing-market", "需給調整市場"), ("/guide-capacity-lda", "容量市場とLDA・長期契約"), ("/guide-revenue-cost", "収益と費用")],
         "rules": [("/column-investment-tax", "税（即時償却）"), ("/column-subsidies", "補助金"), ("/column-study-reply", "接続検討と系統連系"), ("/column-jcstar", "JC-STAR")],
         "deal": [("/guide-buy-sell", "案件の売買")],
@@ -408,7 +380,7 @@ KNOW_LINES = {
         "tech": [("/guide-siting-risk", "立地と運用のリスク"), ("/column-jcstar", "JC-STAR")],
     },
     "en": {
-        "basics": [("/en/primer", "Japan grid-scale storage: a primer"), ("/en/guide-japan-bess-market", "Japan BESS market overview")],
+        "basics": [("/en/market-entry-guide", "Japan BESS market entry guide"), ("/en/guide-japan-bess-market", "Japan BESS market overview")],
         "land": [("/en/guide-siting-risk", "Siting and operating risks")],
         "market": [("/en/guide-balancing-market", "Balancing market"), ("/en/guide-capacity-lda", "Capacity market, LDA and long-term contracts"), ("/en/guide-revenue-cost", "Revenue and costs")],
         "rules": [("/en/column-jcstar", "JC-STAR")],
@@ -416,7 +388,7 @@ KNOW_LINES = {
         "tech": [("/en/guide-siting-risk", "Siting and operating risks"), ("/en/column-jcstar", "JC-STAR")],
     },
     "zh": {
-        "basics": [("/zh-primer", "日本电网级储能入门"), ("/zh-guide-japan-bess-market", "日本电网侧储能市场概览")],
+        "basics": [("/zh-guide-japan-bess-market", "日本电网侧储能市场概览")],
         "land": [("/zh-guide-siting-risk", "选址与运营风险")],
         "market": [("/zh-guide-balancing-market", "辅助服务市场"), ("/zh-guide-capacity-lda", "容量市场与LDA・长期合同"), ("/zh-guide-revenue-cost", "收益与费用")],
         "rules": [("/zh-column-jcstar", "JC-STAR")],
@@ -502,17 +474,8 @@ CTA_PAGES = [
     ("zh-knowledge.html", "zh", None, '<a class="cta-btn" href="/zh-contact">申请保密演示文稿 →</a>', None),
     ("en/qa.html", "en", None, 'en/contact" class="cta-btn">Contact us →</a>', '<div class="cta-section">'),
     ("zh-qa.html", "zh", None, 'zh-contact" class="cta-btn">联系我们 →</a>', '<div class="cta-section">'),
-    ("en/primer.html", "en", None, 'class="cta-btn">Start a confidential conversation →</a>', '<div class="cta-box">'),
-    ("zh-primer.html", "zh", None, 'class="cta-btn">开始保密沟通 →</a>', '<div class="cta-box">'),
     ("en/company.html", "en", None, 'href="/en/contact" class="btn-primary">Contact us →</a>', '<section class="cta" id="contact">'),
     ("en/market-entry-guide.html", "en", None, 'href="/en/contact" class="cta-button">Contact us →</a>', '<div class="cta-box">'),
-]
-# 今ある行き先がマーケットのリンクに、data-cta の印を付ける（無いときだけ・何度回しても同じ）
-ATTR_MARKS = [
-    ("en/faq.html", '<a class="f-sub" target="_top" href="https://dealroom.scix.co.jp/en">',
-     '<a class="f-sub" data-cta="hub-end" target="_top" href="https://dealroom.scix.co.jp/en">'),
-    ("en/faq.html", '<a href="https://dealroom.scix.co.jp/en/register" target="_top">',
-     '<a href="https://dealroom.scix.co.jp/en/register" data-cta="faq-register" target="_top">'),
 ]
 CONTACT_PAGES = [("en/contact.html", "en"), ("zh-contact.html", "zh")]
 
@@ -529,7 +492,7 @@ def apply_cta(path: str, src: str, lang: str, mid: str | None, end: str | None, 
 
 CRUMB_STYLE = ("max-width:1100px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;"
                "font-size:12.5px;line-height:1.6;color:#8C8C8C")
-CRUMB_PAGES = ["en/knowledge.html", "zh-knowledge.html", "en/faq.html"]
+CRUMB_PAGES = ["en/knowledge.html", "zh-knowledge.html"]
 
 
 def breadcrumb_items(src: str):
@@ -562,8 +525,8 @@ def apply_crumb(path: str, src: str) -> str:
 
 # ---------------------------------------------------------------- JSON-LD の @id（指令5）
 
-LD_PAGES = ["glossary.html", "grid-storage.html", "qa.html", "company.html", "en/faq.html", "en/glossary.html", "en/knowledge.html", "en/primer.html", "en/qa.html",
-            "zh-glossary.html", "zh-knowledge.html", "zh-primer.html", "zh-qa.html",
+LD_PAGES = ["glossary.html", "qa.html", "company.html", "en/glossary.html", "en/knowledge.html", "en/qa.html",
+            "zh-glossary.html", "zh-knowledge.html", "zh-qa.html",
             "en/company.html", "en/contact.html", "zh-contact.html", "en/market-entry-guide.html"]
 # en/projects.html は scripts/build_market_data.py が全体を書く（@id と末尾の導線はそちらで出す）
 LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
@@ -721,10 +684,6 @@ def build(path: str, src: str) -> str:
         src = apply_glossary(path, src)
     if path == "qa.html":
         src = apply_qa(path, src)
-    if path == "grid-storage.html":
-        src = apply_grid_storage(path, src)
-    if path in ("en/primer.html", "zh-primer.html"):
-        src = apply_primer(path, src, "en" if path.startswith("en/") else "zh")
     if path in ("knowledge.html", "en/knowledge.html", "zh-knowledge.html"):
         src = apply_knowledge(path, src, {"knowledge.html": "ja", "en/knowledge.html": "en"}.get(path, "zh"))
     for p, lang, mid, end, end_from in CTA_PAGES:
@@ -733,9 +692,6 @@ def build(path: str, src: str) -> str:
     for p, lang in CONTACT_PAGES:
         if p == path:
             src = insert_before(src, '<!-- ===== MAIN CONTENT ===== -->', wrap("cta-contact", contact_market(lang) + "\n"), path=path)
-    for p, old, new in ATTR_MARKS:
-        if p == path:
-            src = src.replace(old, new)
     if path in CRUMB_PAGES:
         src = apply_crumb(path, src)
     if path in LD_PAGES:
@@ -746,8 +702,7 @@ def build(path: str, src: str) -> str:
 
 
 def targets():
-    t = set(GLOSS) | {"qa.html", "grid-storage.html", "en/primer.html", "zh-primer.html",
-                      "knowledge.html", "en/knowledge.html", "zh-knowledge.html"}
+    t = set(GLOSS) | {"qa.html", "knowledge.html", "en/knowledge.html", "zh-knowledge.html"}
     t |= {p for p, *_ in CTA_PAGES} | {p for p, _ in CONTACT_PAGES} | set(CRUMB_PAGES) | set(LD_PAGES) | set(PERSON_ADD)
     return sorted(t)
 

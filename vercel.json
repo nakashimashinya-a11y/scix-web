@@ -108,6 +108,10 @@
       "destination": "/fund"
     },
     {
+      "source": "/sell-form",
+      "destination": "/sourcing"
+    },
+    {
       "source": "/api/contact",
       "destination": "https://dealroom.scix.co.jp/api/web-contact"
     }
@@ -266,16 +270,6 @@
     {
       "source": "/en/projects",
       "destination": "https://dealroom.scix.co.jp/en?src=site-projects-en",
-      "permanent": true
-    },
-    {
-      "source": "/for/major",
-      "destination": "https://dealroom.scix.co.jp/?src=site-for-major",
-      "permanent": true
-    },
-    {
-      "source": "/for/sme",
-      "destination": "https://dealroom.scix.co.jp/catalog/voltage/high-voltage?src=site-for-sme",
       "permanent": true
     },
     {
@@ -450,12 +444,12 @@
     },
     {
       "source": "/蓄電池用地査定依頼",
-      "destination": "/sell-form",
+      "destination": "/sourcing",
       "permanent": true
     },
     {
       "source": "/%E8%93%84%E9%9B%BB%E6%B1%A0%E7%94%A8%E5%9C%B0%E6%9F%BB%E5%AE%9A%E4%BE%9D%E9%A0%BC",
-      "destination": "/sell-form",
+      "destination": "/sourcing",
       "permanent": true
     },
     {
@@ -555,7 +549,7 @@
     },
     {
       "source": "/primer",
-      "destination": "/en/primer",
+      "destination": "/en/market-entry-guide",
       "permanent": true
     },
     {
@@ -661,6 +655,111 @@
     {
       "source": "/en/%E3%82%BD%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E5%B0%8E%E5%85%A5%E4%BA%8B%E4%BE%8B",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/grid-storage",
+      "destination": "/qa",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/qa",
+      "permanent": true
+    },
+    {
+      "source": "/en/faq",
+      "destination": "/en/qa",
+      "permanent": true
+    },
+    {
+      "source": "/zh-faq",
+      "destination": "/zh-qa",
+      "permanent": true
+    },
+    {
+      "source": "/guide-reading-balancing",
+      "destination": "/guide-balancing-market",
+      "permanent": true
+    },
+    {
+      "source": "/en/guide-reading-balancing",
+      "destination": "/en/guide-balancing-market",
+      "permanent": true
+    },
+    {
+      "source": "/guide-reading-buyers",
+      "destination": "/guide-buy-sell",
+      "permanent": true
+    },
+    {
+      "source": "/en/guide-reading-buyers",
+      "destination": "/en/guide-buy-sell",
+      "permanent": true
+    },
+    {
+      "source": "/guide-reading-sellers",
+      "destination": "/guide-sell-documents",
+      "permanent": true
+    },
+    {
+      "source": "/guide-reading-risk-check",
+      "destination": "/guide-siting-risk",
+      "permanent": true
+    },
+    {
+      "source": "/en/guide-reading-risk-check",
+      "destination": "/en/guide-siting-risk",
+      "permanent": true
+    },
+    {
+      "source": "/guide-reading-basics",
+      "destination": "/qa",
+      "permanent": true
+    },
+    {
+      "source": "/en/guide-reading-basics",
+      "destination": "/en/qa",
+      "permanent": true
+    },
+    {
+      "source": "/lp/sell",
+      "destination": "/sourcing",
+      "permanent": true
+    },
+    {
+      "source": "/lp/buy",
+      "destination": "https://dealroom.scix.co.jp/",
+      "permanent": true
+    },
+    {
+      "source": "/en/lp/sell",
+      "destination": "/en/contact?type=sell",
+      "permanent": true
+    },
+    {
+      "source": "/en/lp/buy",
+      "destination": "https://dealroom.scix.co.jp/en",
+      "permanent": true
+    },
+    {
+      "source": "/for/major",
+      "destination": "https://dealroom.scix.co.jp/",
+      "permanent": true
+    },
+    {
+      "source": "/for/sme",
+      "destination": "https://dealroom.scix.co.jp/catalog/voltage/high-voltage",
+      "permanent": true
+    },
+    {
+      "source": "/en/primer",
+      "destination": "/en/market-entry-guide",
+      "permanent": true
+    },
+    {
+      "source": "/zh-primer",
+      "destination": "/zh-guide-japan-bess-market",
       "permanent": true
     }
   ]

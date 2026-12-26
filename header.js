@@ -24,7 +24,7 @@
      2026-10-18: 案件を売る・買うを中心にする方針に合わせた。
        売る ▾ から「土地を売る・貸す」(/land) を外し、売却査定のフォーム
        (/sell-form) を入れた。/land と /sourcing-criteria は /sourcing へ 301。
-       スマホの追従ボタンは、売主向けのページだけ /sell-form（売却査定）。
+       スマホの追従ボタンは、売主向けのページだけ /sourcing（売却査定）。
      2026-09-17 (2): ナレッジ moved to the first slot as its own two-column
        menu (テーマで読む / はじめての方). GA4 shows /knowledge is the #1
        next click from the top page and from column pages, and the #2 most
@@ -81,11 +81,9 @@
     else if (path === '/zh-contact') loc = '/contact';
     else if (path === '/zh-request') loc = '/request';   // 探している条件を送る（scripts/build_request_page.py）
     else if (path === '/zh-thanks') loc = '/thanks';
-    else if (path === '/zh-primer') loc = '/primer';
     else if (path === '/zh-company') loc = '/company';
     else if (path === '/zh-nakashima') loc = '/nakashima';   // 代表の頁（scripts/build_person.py）
     else if (path === '/zh-privacy') loc = '/privacy';
-    else if (path === '/zh-faq') loc = '/faq';
     else if (path === '/zh-market-data') loc = '/market-data';
     else if (path.indexOf('/zh-column-') === 0) loc = '/column-' + path.slice('/zh-column-'.length);
     else if (path.indexOf('/zh-guide-') === 0) loc = '/guide-' + path.slice('/zh-guide-'.length);   // 柱の頁（scripts/build_guides.py）
@@ -101,10 +99,10 @@
   // ページの側（色と絵）を <html data-side> に付ける。theme.css が帯の色・札の色・冒頭の絵を側ごとに替える
   // （2026-11-15: 蓄電所マーケットと同じ配色にそろえた。買う＝青・売る＝橙・読む＝紫）
   var side = loc === '/' ? 'home'
-    : /^\/(transfer|projects|investors|market-data|fund|grid-storage|request$|for\/)/.test(loc) ? 'buy'
+    : /^\/(transfer|projects|investors|market-data|fund|request$)/.test(loc) ? 'buy'
     : /^\/(sourcing|sell-form|partners)/.test(loc) ? 'sell'
     : /^\/template/.test(loc) ? 'form'   // 書式・手引き（/templates と /template-…・2026-12-25）
-    : /^\/(knowledge|column-|guide-|report|research|glossary|qa|faq|primer|market-entry|citation)/.test(loc) ? 'read'
+    : /^\/(knowledge|column-|guide-|report|research|glossary|qa|market-entry|citation)/.test(loc) ? 'read'
     : 'co';
   if (/^\/(projects|market-data)/.test(loc)) side = 'deal';
   document.documentElement.setAttribute('data-side', side);
@@ -115,22 +113,19 @@
   var JA_ONLY_COLUMNS = [];
   // Columns with an English page but no Chinese page yet: the 简中 link goes to the Chinese knowledge hub.
   var NO_ZH_COLUMNS = [];
-  // Pages with no Japanese counterpart. /grid-storage is the closest JA page
-  // (it is the "what is grid-scale storage" explainer these two translate).
-  var NO_JA_PAGE = { '/primer': '/grid-storage', '/market-entry-guide': '/grid-storage' };
+  // Pages with no Japanese counterpart. /qa is the closest JA page (what grid-scale storage is).
+  var NO_JA_PAGE = { '/market-entry-guide': '/qa' };
   // Pages that exist in all three languages under language-specific slugs.
   var TRILINGUAL = {
     '/': { en: '/en', zh: '/zh' },
     '/knowledge': { en: '/en/knowledge', zh: '/zh-knowledge' },
     '/qa': { en: '/en/qa', zh: '/zh-qa' },
-    '/faq': { en: '/en/faq', zh: '/zh-faq' },
     '/market-data': { en: '/en/market-data', zh: '/zh-market-data' },
     '/glossary': { en: '/en/glossary', zh: '/zh-glossary' },
     '/contact': { en: '/en/contact', zh: '/zh-contact' },
     '/request': { en: '/en/request', zh: '/zh-request' },
     '/thanks': { en: '/en/thanks', zh: '/zh-thanks' },
-    '/primer': { en: '/en/primer', zh: '/zh-primer' },
-    '/market-entry-guide': { en: '/en/market-entry-guide', zh: '/zh' },
+    '/market-entry-guide': { en: '/en/market-entry-guide', zh: '/zh-guide-japan-bess-market' },
     '/press': { en: '/en/press', zh: '/zh' },
     '/newsroom': { en: '/en/newsroom', zh: '/zh' },   // 報道資料室（scripts/build_newsroom.py・中国語の頁は無いので中国語のトップへ）
     '/company': { en: '/en/company', zh: '/zh-company' },
@@ -451,7 +446,7 @@
     'footer.scix-ft .scix-ft-flag{display:block;flex-shrink:0;width:26px;height:17px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}',
     'footer.scix-ft .scix-ft-lang a.active .scix-ft-flag{box-shadow:0 0 0 2px #fff}',
     'footer.scix-ft .scix-ft-copy{margin:14px 0 0;padding:0;color:#6B7280;font-size:12px;line-height:1.6}',
-    // 免責の段（/fund・/grid-storage の頁の下の帯にあった物）: 下の帯の上に、本文と同じ幅で置く
+    // 免責の段（/fund の頁の下の帯にあった物）: 下の帯の上に、本文と同じ幅で置く
     '.scix-ft-disc{box-sizing:border-box;max-width:1240px;margin:56px auto 0;padding:0 24px;color:#4A5568;font-family:' + FT_FONT + ';font-size:12px;line-height:1.8;text-align:left}',
     '.scix-ft-disc-in{padding:16px 18px;background:#fff;border:1px solid #E3E8F2;border-left:3px solid #D2DCF2;border-radius:0 10px 10px 0}',
     '.scix-ft-disc .scix-ft-disc-h{margin:0 0 6px;padding:0;color:#1F2A48;font-size:12.5px;font-weight:900}',
@@ -611,9 +606,9 @@
 
   // Pages that light up each group (beyond the links listed inside it).
   var GROUP_PAGES = {
-    knowledge: ['/knowledge', '/qa', '/grid-storage', '/glossary', '/column-somosomo', '/primer', '/market-entry-guide'],
-    buy:   ['/transfer', '/fund', '/investors', '/for/sme', '/for/major', '/market-data'],
-    sell:  ['/sourcing', '/sell-form', '/partners', '/for/dealers'],
+    knowledge: ['/knowledge', '/qa', '/glossary', '/column-somosomo', '/market-entry-guide'],
+    buy:   ['/transfer', '/fund', '/investors', '/market-data'],
+    sell:  ['/sourcing', '/sell-form', '/partners'],
     co: ['/company', '/contact', '/nakashima', '/newsroom', '/privacy'],   // 日本語の「会社案内・お問い合わせ」の引き出し（2026-12-25）
     research: ['/research']   // 2026-11-25: 市場の頁は /research の下へ（入口＝月号の一覧）。2026-11-23: 市場の頁は速報（/research/flash）と月号（/research/<月>）の2本だけ。売り案件の市場データは「買いたい」へ戻した
   };
@@ -686,8 +681,8 @@
     mgroup(
       '<a href="' + MKT + '/" class="scix-nav-main scix-top-buy" data-k="buy">' + ic('buy') + '<span>買いたい</span></a>' +
       ddNav('sell', '売りたい', MKT + '/needs', [
-      [MKT + '/start/sell', '蓄電所を出す（無料）'],
-      ['/sell-form',        '当社に無料で売却査定']
+      [MKT + '/sell-start', '蓄電所を出す（無料）'],
+      ['/sourcing',         '当社に無料で売却査定']
     ], 'sell')
     ),
     SEP,
@@ -695,7 +690,7 @@
     // 2026-12-06 中島「役立つサイトを掲載したら…上のメニューにだしてもいいよね」→「この形で作る」: 4つ目に蓄電所マーケットの「蓄電池関連の会社・団体」（上段の札は足さない＝O16-27）
     ddNav('knowledge', 'ナレッジ', '/knowledge', [
       ['/knowledge', 'すべての記事（毎週更新）', 'scix-dd-all'],
-      ['/qa',        '入門Q&amp;A（24問）'],
+      ['/qa',        '系統用蓄電池とは（入門Q&amp;A）'],
       ['/glossary',  '用語集'],
       [MKT + '/partners', '蓄電池関連の会社・団体']
     ], 'book'),
@@ -973,13 +968,21 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sellLinks); else sellLinks();
 
+  // 2026-12-26: 売る方の1枚（/sourcing・/sell-form は同じ頁を開く別の入口＝vercel.json の rewrites）。/sourcing で開いた時だけ「自分で出す」の入口を足す
+  // （資料を頼む売る方へメールで渡す /sell-form には、頁の HTML にも画面にも市場の名前と行き先を出さない＝SELLER_VIEW）。
+  function selfSell() {
+    var p = SELLER_VIEW ? null : document.getElementById('selfSell');
+    if (p && !p.firstChild) p.innerHTML = '<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="hero-register-sell" data-cta-target="market">自分で蓄電所マーケットに出す方はこちら →</a>';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', selfSell); else selfSell();
+
   // Floating contact CTA (mobile only; hidden on the contact/sell-form/thanks pages themselves)
   // 売主向けのページ（案件・権利を売る話）だけ、売却査定のフォームへ直行させる。
-  if (!/contact|sell-form|thanks|request$/.test(path)) {
-    var isSellPage = ['/sourcing', '/partners', '/column-transfer', '/column-options', '/column-pricing'].indexOf(path) !== -1;
+  if (!/contact|sell-form|thanks|request$|^\/sourcing$/.test(path)) {
+    var isSellPage = ['/partners', '/column-transfer', '/column-options', '/column-pricing'].indexOf(path) !== -1;
     var fcta = document.createElement('a');
     fcta.className = 'scix-float-cta';
-    fcta.href = isSellPage ? '/sell-form' : (isZh ? '/zh-contact' : (isEn ? '/en/contact' : '/contact'));
+    fcta.href = isSellPage ? '/sourcing' : (isZh ? '/zh-contact' : (isEn ? '/en/contact' : '/contact'));
     fcta.setAttribute('target', '_top');
     fcta.setAttribute('aria-label', isSellPage ? '無料で売却査定' : (isEn ? 'Contact us' : (isZh ? '咨询' : 'ご相談・お問い合わせ')));
     fcta.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' + (isSellPage ? '無料で売却査定' : (isEn ? 'Contact' : (isZh ? '咨询' : '相談する')));
@@ -994,7 +997,7 @@
   // blastmail_sync.py がブラストメールへ登録）。置き場所: <div data-scix-newsletter> があればそこ、
   // 無ければ JA コラムの末尾（関連記事の下・フッターの上）。コラムの1記事1CTA（案件/フォーム）とは別物＝更新通知。
   var NL_API = 'https://dealroom.scix.co.jp/api/newsletter';
-  var NL_SKIP = /^\/(contact|request|sell-form|thanks|privacy)$/;
+  var NL_SKIP = /^\/(contact|request|sell-form|sourcing|thanks|privacy)$/;
   if (isJa && !NL_SKIP.test(loc)) {
     var nlCss = [
       '.scix-nl{max-width:760px;margin:40px auto 0;padding:26px 26px 22px;background:linear-gradient(118deg,#D4C6FF 0%,#EFE8FF 52%,#FFDDF0 100%);color:#0B1530;border-radius:24px;box-shadow:0 14px 32px rgba(31,42,72,.12);font-family:var(--m-cjk,"Noto Sans JP",sans-serif);box-sizing:border-box}',
@@ -1639,7 +1642,7 @@
       if (u.hostname !== window.location.hostname) return 'external';
       var p = u.pathname.replace(/\.html$/, '');
       if (/^\/(?:en\/|zh-)?contact$/.test(p)) return 'contact';
-      if (/^\/(?:en\/)?sell-form$/.test(p)) return 'sell_form';
+      if (/^\/(?:sell-form|sourcing)$/.test(p)) return 'sell_form';   // 2026-12-26: 査定のフォームは売る方の1枚（/sourcing）の中
       return (cleanMark('site-' + p.replace(/^\/+/, '')) || 'site').slice(0, 64);
     }
     function onCta(e) {
@@ -1864,21 +1867,21 @@
     //   毎朝の頁 /research/flash には出さない（頁の終わりに 7i の帯がある＝同じ案件の帯を2つ並べない）。
     // 2026-11-25（2）: GA4（日本・直近7日）で、表示が多いのにマーケットへ送れていない帯の無い頁へ広げた（コラムの半分の比べは変えない）。
     //   ・会社案内 /company（表示はトップの次・読み終わりまで送る人が6割）… 「3つの入口」のすぐ後に案件の帯
-    //   ・買い手向けの頁 /transfer・/investors・/for/major・/for/sme と、読み物の残り /qa・/faq・/glossary・柱の頁 /guide-<slug> … 終わりに案件の帯
-    //   ・売りたい方の頁 /sourcing … 「売り方は2つ」のすぐ後に、買主のリクエストの帯（kind=needs・マーケットのログイン前の口 /api/open/needs の決まった選択肢の行だけ）
-    //   出さない頁: /grid-storage（案件の一覧を置かない＝O16-16）・/fund（O16-14）・入力のフォームの頁と送信後の頁・/market-data・/partners・報道の頁・方針の頁・広告の着地の頁・英語・中国語・トップ。
+    //   ・買い手向けの頁 /transfer・/investors と、読み物の残り /qa・/glossary・柱の頁 /guide-<slug> … 終わりに案件の帯
+    //   ・売りたい方の頁 /sourcing … 頁の終わりに、買主のリクエストの帯（kind=needs・マーケットのログイン前の口 /api/open/needs の決まった選択肢の行だけ）
+    //   出さない頁: /fund（O16-14）・入力のフォームの頁（/sourcing の買主のリクエストの帯は別）と送信後の頁・/market-data・/partners・報道の頁・方針の頁・英語・中国語・トップ。
     //   2026-11-25（2b）: 売り案件の市場データ /market-data にも案件の帯（置き場は 2026-12-17 から中身の終わり）。
     //   （上の「出さない頁」の /market-data はこの行で改めた。）
-    var STRIP_DEAL_PAGES = ['/company', '/transfer', '/investors', '/for/major', '/for/sme', '/qa', '/faq', '/glossary', '/market-data'];
+    var STRIP_DEAL_PAGES = ['/company', '/transfer', '/investors', '/qa', '/glossary', '/market-data'];
     // 2026-11-25（3）: 英語の頁と、送信後の頁にも出す。
-    //   ・英語の頁（stripKindEn）: 日本語で帯を出した頁に当たる英語の頁（/en/knowledge・/en/research とその下・英語のコラム全部・/en/company・/en/qa・/en/faq・/en/glossary・/en/market-data・
-    //     柱の頁 /en/guide-<slug>）と、海外の買い手向けの読み物 /en/market-entry-guide・/en/primer に、英語の案件の帯（カードの口 ?lang=en が英語の名前と場所を返す）。
+    //   ・英語の頁（stripKindEn）: 日本語で帯を出した頁に当たる英語の頁（/en/knowledge・/en/research とその下・英語のコラム全部・/en/company・/en/qa・/en/glossary・/en/market-data・
+    //     柱の頁 /en/guide-<slug>）と、海外の買い手向けの読み物 /en/market-entry-guide に、英語の案件の帯（カードの口 ?lang=en が英語の名前と場所を返す）。
     //     英語のコラムは全部に出す（半分の比べは日本語のコラムだけ）。土地の持ち主向けの記事には出さない。英語のトップ /en（もうカードがある）・報道の頁・方針の頁・
-    //     広告の着地の頁（頁の中の台本が utm を足す作りで、主ボタンと副のリンクの数を決めてある）・入力のフォームの頁には出さない。
+    //     入力のフォームの頁には出さない。
     //     買主のリクエストの口は英語を返さないので、英語の頁に買主のリクエストの帯は出さない。中国語の頁は、カードの口に中国語が無いので出さない。
     //   ・送信後の頁 /thanks: 案件の帯。売却の相談の送信後（?intent=seller）には出さない（2026-12-24・資料を頼んだ売る方には市場の行き先を見せない＝SELLER_VIEW）。ファンドの申込の送信後（直前の頁が /fund）と、古い ?type=land には出さない。
     //     /en/thanks は英語の案件の帯。/zh-thanks には出さない。送信後の頁に新しい計測の札やイベントは足していない（帯のリンクは、ほかの頁と同じ market_click だけ）。
-    var STRIP_DEAL_PAGES_EN = ['/company', '/qa', '/faq', '/glossary', '/market-data', '/market-entry-guide', '/primer', '/thanks'];
+    var STRIP_DEAL_PAGES_EN = ['/company', '/qa', '/glossary', '/market-data', '/market-entry-guide', '/thanks'];
     // 2026-12-02: コラム（日・英）からは帯を外した。日本語のコラムの半分で比べた結果、帯のある側 594→10（1.7%）・無い側 664→14（2.1%）で差が無かった。
     //   代わりに、コラムの本文の終わりに、話に合う売り案件の頁への1行の入口を HTML に焼く（scripts/add_column_market_entry.py・placement col-end。読み始めの1行は 2026-12-17 にやめた）。
     function thanksKind() {                                                       // 送信後の頁（日本語）: 用件と直前の頁で決める
@@ -1990,7 +1993,7 @@
     // 英語・中国語の「買う」の列は1段目と同じ1本しか無いので、中身は空（前の下の帯から足す物があれば出す・空なら列ごと出さない）。会社の列の Home・首页 はロゴと同じなので外した。
     var COLS = isZh ? [
       { k: 'buy', h: '购买', items: [['/zh-market-data', '市场数据']] },
-      { k: 'knowledge', h: '洞见', items: [['/zh-knowledge', '洞见'], ['/zh-qa', '问答'], ['/zh-faq', '常见问题'], ['/zh-glossary', '术语表']] },
+      { k: 'knowledge', h: '洞见', items: [['/zh-knowledge', '洞见'], ['/zh-qa', '问答'], ['/zh-glossary', '术语表']] },
       { k: 'research', h: '市场研究', items: [['/en/research/flash', '市场研究' + TAG], ['/zh-column-bess-earnings', '2MW 的储能电站，在哪里、能赚多少'], [MKT + '/en/benchmark', '各地区储能电站收益（最高与平均）' + TAG]] },
       { k: 'co', h: '公司', items: [['/zh-company', '公司介绍'], ['/zh-contact', '联系我们'], [MKT + '/en/partners', '储能相关企业与机构' + TAG], ['@privacy', '隐私政策']] }
     ] : isEn ? [
@@ -2002,9 +2005,9 @@
     ] : [
       // 2026-11-23（O16-72）: 列ごとに4つまで。上の帯から外した行き先の受け皿。売りたいの列の先頭は「蓄電所を出す（無料）」
       { k: 'buy', h: '買いたい', items: [['/transfer', '買うまでの流れ・買い方3つ'], ['/fund', 'ファンドで持つ'], ['/investors', '系統用蓄電池への投資'], ['/market-data', '系統用蓄電池の売り案件 市場データ']] },
-      { k: 'sell', h: '売りたい', items: [[MKT + '/start/sell', '蓄電所を出す（無料）'], ['/sell-form', '当社に無料で売却査定'], ['/sourcing', '売るまでの流れ'], ['/partners', '案件・投資家を紹介する']] },
+      { k: 'sell', h: '売りたい', items: [[MKT + '/sell-start', '蓄電所を出す（無料）'], ['/sourcing', '当社に無料で売却査定'], ['/partners', '案件・投資家を紹介する']] },
       // 2026-12-25: 書式・手引き（/templates）を入れ、上の帯の引き出しにある入門Q&A を外した（列は4つまで＝O16-72）
-      { k: 'knowledge', h: 'ナレッジ・書式', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/templates', '書式・手引き'], ['/grid-storage', '蓄電池事業のしくみ'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
+      { k: 'knowledge', h: 'ナレッジ・書式', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/templates', '書式・手引き'], ['/qa', '系統用蓄電池とは（入門Q&A）'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
       // 2026-12-20: 上の帯と同じ3つ（見通し・月号・2MW の蓄電所）＋マーケットの管区ごとの稼ぎ。列は4つまでなので、推移の市場データ（/research/data）は見通し・月号・入口の頁の中から
       { k: 'research', h: '市場リサーチ', items: [['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）'], ['/column-bess-earnings', '2MW の蓄電所は、どこで、いくら稼げるか'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']] },
       // 2026-12-05 中島「せめてここには出さないと」: マーケットの「蓄電池関連の会社・団体」（相互リンクの相手を分野ごとに載せた頁）への入口を会社の列に
@@ -2017,7 +2020,7 @@
       if (/needs$|\/(en\/)?(sourcing|sell-form|partners)$/.test(n)) return 'sell';
       if (/^dealroom\.scix\.co\.jp|\/(en\/)?(transfer|investors|fund|projects)$|^\/for\/|market-data$/.test(n)) return 'buy';
       if (/research/.test(n)) return 'research';
-      if (/templates?|knowledge|qa$|faq$|glossary|grid-storage|primer|market-entry|guide-|column-/.test(n)) return 'knowledge';
+      if (/templates?|knowledge|qa$|glossary|market-entry|guide-|column-/.test(n)) return 'knowledge';
       return 'co';
     }
     function flagSvg(code) {   // 上の帯の国旗と同じ絵。英国旗の clipPath の id は上の帯（scix-flag-uk）と重ならない名前にする
@@ -2025,7 +2028,7 @@
     }
     function ftIc(k) { return ic(k).replace('class="scix-ic"', 'class="scix-ft-ic"'); }
 
-    // 形の違う下の帯（/fund・/grid-storage・契約の流れの記事 日英＝class の無い <footer>）: 頁の言葉から、ほかの頁と同じ形の会社の行・著作権を作る。
+    // 形の違う下の帯（/fund・契約の流れの記事 日英＝class の無い <footer>）: 頁の言葉から、ほかの頁と同じ形の会社の行・著作権を作る。
     // 中身は頁の静的 HTML の言葉そのまま（社名・住所・TEL・MAIL・代表者・著作権・免責）。TEL・MAIL が文字だけの頁はリンクにする（ほかの頁と同じ）。
     function esc(t) { return t.replace(/[&<>]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]; }); }
     function linkContact(line) {

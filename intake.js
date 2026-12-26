@@ -34,7 +34,7 @@
       filesDown: 'いま資料の箱を開けません。お手数ですが、資料は <a href="mailto:s@scix.co.jp">s@scix.co.jp</a> へお送りください。',
       waiting: '上げ終わったら送ります…',
       failed: '上がっていないファイルがあります。上の一覧を確かめてください。このまま送る時は、もう一度「送る」のボタンを押してください。',
-      message: 'ひとこと', messagePh: ''
+      more: 'システム構成と場所（資料にあれば不要）', message: 'ひとこと', messagePh: ''
     },
     en: {
       req: '*', opt: ' (optional)',
@@ -58,7 +58,7 @@
       filesDown: 'The upload box is unavailable right now. Please email your documents to <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>.',
       waiting: 'Will send when the upload finishes…',
       failed: 'Some files were not uploaded. Please check the list above. To send anyway, press the send button again.',
-      message: 'Note', messagePh: ''
+      more: 'System and location (skip if in your documents)', message: 'Note', messagePh: ''
     },
     zh: {
       req: '*', opt: '（选填）',
@@ -82,7 +82,7 @@
       filesDown: '目前无法打开上传框。请将资料发送至 <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>。',
       waiting: '上传完成后自动提交…',
       failed: '有文件未上传成功，请查看上方列表。如仍要提交，请再次点击提交按钮。',
-      message: '留言', messagePh: ''
+      more: '系统构成与地点（资料中已有可不填）', message: '留言', messagePh: ''
     }
   };
 
@@ -100,7 +100,10 @@
     '.ik-block .ik-ym{margin-top:12px}',
     '.ik-block .ik-ym select{width:auto;min-width:104px}',
     '.ik-hint{display:block;margin-top:6px;font-size:12px;line-height:1.7;color:var(--text-secondary,#5B667A)}',
-    '.ik-sub{margin:0 0 12px}',
+    '.ik-more>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--navy,#1F2A48);padding:2px 0}',
+    '.ik-more[open]>summary{margin-bottom:14px}',
+    '.ik-sub{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px}',
+    '.ik-sub>.ik-sub-label{margin:0;min-width:5.5em}',
     '.ik-sub-label{display:block;font-size:13px;color:var(--navy,#1F2A48);margin:0 0 6px}',
     '.ik-files-down{margin:0;padding:12px 16px;border:1px solid #E6E6E6;border-left:3px solid var(--gold,#C49A3C);border-radius:8px;background:#FFFBF3;font-size:13px;line-height:1.8}',
     '.ik-files-wait{margin:0;font-size:13px;color:var(--text-secondary,#5B667A)}',
@@ -157,14 +160,15 @@
       '<div class="ik-block form-group"><label class="ik-label">' + esc(t.grid) + optMark(t) + '</label>' +
         '<div class="ik-row"><select name="grid_stage" aria-label="' + esc(t.grid) + '">' + grids + '</select></div>' +
         '<small class="ik-hint">' + esc(t.gridHint) + '</small></div>' +
-      // システム構成
-      '<div class="ik-block form-group"><label class="ik-label">' + esc(t.system) + optMark(t) + '</label>' +
-        '<input type="text" name="system" maxlength="300" placeholder="' + esc(t.systemPh) + '" aria-label="' + esc(t.system) + '">' +
-        '<small class="ik-hint">' + esc(t.blank) + '</small></div>' +
+      // システム構成・場所（資料に書いてあれば要らない＝畳む・2026-12-26）
+      '<details class="ik-block ik-more form-group"><summary>' + esc(t.more) + '</summary>' +
+      '<div class="ik-block form-group"><label class="ik-label">' + esc(t.system) + '</label>' +
+        '<input type="text" name="system" maxlength="300" placeholder="' + esc(t.systemPh) + '" aria-label="' + esc(t.system) + '"></div>' +
       // ④ 場所
-      '<div class="ik-block form-group"><label class="ik-label">' + esc(t.location) + optMark(t) + '</label>' +
+      '<div class="ik-block form-group"><label class="ik-label">' + esc(t.location) + '</label>' +
         '<input type="text" name="location" maxlength="500" placeholder="' + esc(t.locationPh) + '" aria-label="' + esc(t.location) + '">' +
         '<small class="ik-hint">' + esc(t.blank) + '</small></div>' +
+      '</details>' +
       // ⑤ 買い手への出し方
       '<fieldset class="ik-block form-group" data-ik="show"><legend>' + esc(t.show) + '</legend>' +
         '<div class="ik-sub"><span class="ik-sub-label">' + esc(t.showCompany) + '</span>' + radios('show_company', [['yes', t.companyYes], ['no', t.companyNo]], 'yes', false) + '</div>' +

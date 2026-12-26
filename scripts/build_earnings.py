@@ -439,7 +439,7 @@ MARKET_BOX = {
     <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">蓄電所マーケットの案件一覧が開きます。登録なしで見られます。価格と資料は無料登録のあとです。</p>
   </div>
   <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E6E6E6">
-    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:0">買う側の手順は <a target="_top" href="https://www.scix.co.jp/transfer" style="color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C">案件を買う</a>（資料・QA・面談・書面・条件合意・契約の順と、確かめる項目）。接続検討の回答が出た案件をお持ちで売りたい方は <a target="_top" href="https://www.scix.co.jp/sell-form" style="color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C">案件の無料査定を依頼する</a> へ。</p>
+    <p style="color:#555555;font-size:12.5px;line-height:1.85;margin:0">買う側の手順は <a target="_top" href="https://www.scix.co.jp/transfer" style="color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C">案件を買う</a>（資料・QA・面談・書面・条件合意・契約の順と、確かめる項目）。接続検討の回答が出た案件をお持ちで売りたい方は <a target="_top" href="https://www.scix.co.jp/sourcing" style="color:#1F2A48;font-weight:600;text-decoration:none;border-bottom:1px solid #C49A3C">案件の無料査定を依頼する</a> へ。</p>
   </div>
 </div>
 """,

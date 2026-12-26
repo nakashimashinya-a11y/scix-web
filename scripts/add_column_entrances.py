@@ -24,7 +24,7 @@ MARKET = "https://dealroom.scix.co.jp/"
 # 買う話のコラムの末尾に、蓄電所マーケットの今ある案件（登録なし）を電圧・エリアで絞った入口を1行（2026-11-21 中島「SEO対策…やって公開、実行」）。
 # 行き先は絞り込みの検索（?voltage=・?area=）でなく、マーケットの静的な入口の頁 /catalog/voltage/<…>・/catalog/area/<…>（正規の住所が自分・
 # 件数0の入口は404になるので、projects.json に1件も無い電圧・エリアはマーケットのトップ / へ落とす＝2026-11-22 中島「Seo 対策も徹底してやって」）。
-# 売る話のコラムには出さない（主ボタンは /sell-form＝O16-43）。
+# 売る話のコラムには出さない（主ボタンは /sourcing＝O16-43）。
 FILTERS = [("voltage", "特別高圧", "extra-high-voltage"), ("voltage", "高圧", "high-voltage"),
            ("area", "北海道", "hokkaido"), ("area", "東北", "tohoku"), ("area", "東京", "tokyo"), ("area", "中部", "chubu"),
            ("area", "北陸", "hokuriku"), ("area", "関西", "kansai"), ("area", "中国", "chugoku"), ("area", "四国", "shikoku"),
@@ -44,18 +44,17 @@ BEGIN = "<!-- scix-entrances:begin -->"
 END = "<!-- scix-entrances:end -->"
 DOORS = {
     "overseas": ("/en", "海外の投資家の方へ", "English page"),
-    "major": ("https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage", "大手事業者・電力・商社の方へ", "特別高圧の案件を見る"),   # 前は /for/major（12/17 からマーケットへ転送）＝転送を挟まず、案件の一覧へ直に
+    "major": ("https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage", "大手事業者・電力・商社の方へ", "特別高圧の案件を見る"),
     "sme": ("https://dealroom.scix.co.jp/catalog/voltage/high-voltage", "事業会社の方へ（高圧1件から）", "高圧の案件を見る"),
     "dealers": ("/partners", "案件・投資家をご紹介いただける方へ", "紹介の窓口"),   # 前は /for/dealers（2026-11-23 /partners#dealers へ寄せて転送）
     # 売る話のコラム（2026-11-15 売り手の目で歩いた点検＝売る話の末尾が買う入口だけで、どれが自分向けか迷う）
-    "sell": ("/sell-form", "無料で売却査定を依頼する", "5行で届きます"),
-    "sourcing": ("/sourcing", "売るまでの流れと、用意するもの", "案件・権利を売る"),
+    "sell": ("/sourcing", "無料で売却査定を依頼する", "5行で届きます"),
     "msell": ("https://dealroom.scix.co.jp/needs", "蓄電所マーケットで自分で売る", "売りたい方へ"),
 }
 # 話題 → 入口3つ（上から順に近い）。どれにも当たらなければ既定。
 RULES = [
     (r"transfer|^pricing$|study-reply|development",
-     ["sell", "sourcing", "msell"]),
+     ["sell", "msell"]),
     (r"foreign|jcstar|eprx|merchant|trading|day-ahead|capacity|balancing|price-cap|regional-revenue|auction|nonfirm|long-term",
      ["overseas", "major", "sme"]),
     (r"financing|buyer|options|investment-tax|tax|cashflow|insurance|om\b|equipment|construction|low-voltage|pricing|project-price|contract|transfer|revenue",
@@ -112,7 +111,7 @@ def doors_for(name):
 
 def block(name, ps):
     seller = doors_for(name)[0] == "sell"
-    btn_href, btn_text, btn_ev = ("/sell-form", "無料で売却査定を依頼する →", "column_end_sell") if seller else (REG, "蓄電所マーケットに無料登録 →", "column_end")
+    btn_href, btn_text, btn_ev = ("/sourcing", "無料で売却査定を依頼する →", "column_end_sell") if seller else (REG, "蓄電所マーケットに無料登録 →", "column_end")
     cards = "".join(
         '<a target="_top" href="%s" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;'
         'text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">%s'

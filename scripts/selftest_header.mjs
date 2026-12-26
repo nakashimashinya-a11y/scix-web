@@ -217,12 +217,12 @@ for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
     }
   }
   const guide = fs.readdirSync(ROOT).filter((f) => /^guide-[a-z0-9-]+\.html$/.test(f)).sort()[0].slice(0, -5), issue = fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).sort().slice(-1)[0];
-  for (const [lg, url] of [['ja', '/knowledge'], ['ja', '/' + guide], ['ja', '/glossary'], ['ja', '/qa'], ['ja', '/faq'], ['ja', '/research'], ['ja', '/research/' + issue], ['ja', '/research/flash'], ['ja', '/research/data'], ['ja', '/research/survey'], ['ja', '/column-bess-earnings'], ['en', '/en/knowledge'], ['en', '/en/research/flash'], ['zh', '/zh-knowledge'], ['zh', '/zh-qa']]) {
+  for (const [lg, url] of [['ja', '/knowledge'], ['ja', '/' + guide], ['ja', '/glossary'], ['ja', '/qa'], ['ja', '/research'], ['ja', '/research/' + issue], ['ja', '/research/flash'], ['ja', '/research/data'], ['ja', '/research/survey'], ['ja', '/column-bess-earnings'], ['en', '/en/knowledge'], ['en', '/en/research/flash'], ['zh', '/zh-knowledge'], ['zh', '/zh-qa']]) {
     const p = await page({ w: 390, h: 700, mobile: true }); await p.go(BASE + url); const s = await p.eval(HL);
     ok(`[入口 ${url} 390px] 読み物の頁には出る`, seen(s, lg), JSON.stringify(s));
     await p.close();
   }
-  for (const url of ['/', '/en', '/zh', '/contact', '/en/contact', '/zh-contact', '/sell-form', '/company', '/transfer', '/sourcing', '/investors', '/market-data', '/newsroom', '/lp/buy', '/lp/sell']) {
+  for (const url of ['/', '/en', '/zh', '/contact', '/en/contact', '/zh-contact', '/sell-form', '/company', '/transfer', '/sourcing', '/investors', '/market-data', '/newsroom']) {
     if (![url, url + '.html', url + '/index.html'].some((f) => { try { return fs.statSync(path.join(ROOT, f)).isFile(); } catch { return false; } }) && url !== '/') continue;   // 倉に無い頁は見ない
     const p = await page({ w: 390, h: 700, mobile: true });
     await p.S('Page.navigate', { url: BASE + url }); for (let i = 0; i < 40; i++) { await sleep(250); try { if (await p.eval(`document.readyState === 'complete'`)) break; } catch { /* まだ */ } } await sleep(400);

@@ -67,7 +67,7 @@ more: 音の計算のしかたは → [](/column-noise-distance)
 
 ## @market
 
-近所への説明が済んだ蓄電所を売りたい方は → [蓄電所を出す（無料）](https://dealroom.scix.co.jp/start/sell)
+近所への説明が済んだ蓄電所を売りたい方は → [蓄電所を出す（無料）](https://dealroom.scix.co.jp/sell-start)
 
 ## 出典
 

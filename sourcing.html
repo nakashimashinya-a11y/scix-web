@@ -26,43 +26,6 @@
     gtag('config', 'G-SNNK8MP9N9', cfg);
   })();
 </script>
-<!-- LinkedIn Insight タグ（scripts/build_ga_tag.py が入力の欄の無い公開の頁にだけ入れる・手で直さない） -->
-<script>
-  (function () {
-    var h = '', q = null, mk = false;
-    // 本番（www.scix.co.jp・scix.co.jp）以外の住所と、自動操作のブラウザ（navigator.webdriver）では読まない
-    try { h = location.hostname; if (navigator.webdriver) return; } catch (e) { return; }
-    if (h !== 'www.scix.co.jp' && h !== 'scix.co.jp') return;
-    // 社内の印（GA の区画と同じ鍵 scix_internal・?internal=1）のある端末では読まない
-    try { q = new URLSearchParams(location.search).get('internal'); } catch (e) { q = null; }
-    try { mk = localStorage.getItem('scix_internal') === '1'; } catch (e) { mk = false; }
-    if (q === '1' || mk) return;
-    function hasEntryForm() {
-      // 入力のフォーム（お問い合わせ・売却の相談など）のある頁では読まない。記事の検索の欄と、メールのお知らせの箱（.scix-nl）は除く
-      var els = document.querySelectorAll('form, textarea, input[type="email"], input[type="tel"], input[type="password"]');
-      for (var i = 0; i < els.length; i++) {
-        var el = els[i];
-        if (el.closest && el.closest('.scix-nl')) continue;
-        if (el.tagName === 'FORM' && el.getAttribute('role') === 'search') continue;
-        if (el.closest && el.closest('form[role="search"]')) continue;
-        return true;
-      }
-      return false;
-    }
-    function load() {
-      try { if (hasEntryForm()) return; } catch (e) { return; }
-      window._linkedin_partner_id = '10484516';
-      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
-      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
-      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
-      var s = document.getElementsByTagName('script')[0], b = document.createElement('script');
-      b.type = 'text/javascript'; b.async = true;
-      b.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
-      s.parentNode.insertBefore(b, s);
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
-  })();
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>系統用蓄電池・蓄電所の案件を売りたい方へ｜売却・買取・仲介｜サイエンスエックス</title>
@@ -71,824 +34,228 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"></noscript>
 <style>
-:root {
-  --navy: #1F2A48;
-  --navy-light: #2D3A5C;
-  --gold: #C49A3C;
-  --gold-light: #D4AD5A;
-  --green: #1A7A4C;
-  --green-dark: #156B41;
-  --white: #FFFFFF;
-  --off-white: #F5F5F3;
-  --light-gray: #F0F0EE;
-  --text-primary: #1F2A48;
-  --text-secondary: #555555;
-  --text-light: #8C8C8C;
-  --border: #E6E6E6;
-  --font-sans: 'Noto Sans JP', sans-serif;
-  --font-serif: 'Noto Sans JP', sans-serif;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: 16px; }
-body {
-  font-family: var(--font-sans);
-  color: var(--text-primary);
-  background: var(--white);
-  line-height: 1.8;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-
-.section-label {
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 12px;
-}
-
-.section-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-  font-weight: 600;
-  color: var(--navy);
-  line-height: 1.5;
-  margin-bottom: 16px;
-}
-
-.section-subtitle {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  line-height: 1.9;
-  max-width: 640px;
-}
-
-.hero {
-  padding: 80px 0 100px;
-  background: linear-gradient(160deg, var(--white) 0%, var(--off-white) 50%, #EEEEEC 100%);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -100px;
-  right: -200px;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(196,154,60,0.06) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.hero .container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.hero-content { animation: fadeInUp 0.8s ease both; }
-
-.hero-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 2px;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 24px;
-}
-
-.hero-label::before {
-  content: '';
-  width: 24px;
-  height: 1px;
-  background: var(--gold);
-}
-
-.hero h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.5;
-  margin-bottom: 24px;
-}
-
-.hero h1 em { font-style: normal; color: var(--gold); }
-
-.hero-desc {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  line-height: 2;
-  margin-bottom: 36px;
-}
-
-.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 32px;
-  background: var(--green);
-  color: var(--white);
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: 4px;
-  transition: all 0.3s ease;
-}
-
-.btn-primary:hover {
-  background: var(--green-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(26,122,76,0.25);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 32px;
-  background: transparent;
-  color: var(--navy);
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-decoration: none;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  transition: all 0.3s ease;
-}
-
-.btn-secondary:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-.hero-visual { position: relative; animation: fadeInUp 0.8s 0.2s ease both; }
-
-.hero-card {
-  background: var(--white);
-  border-radius: 8px;
-  padding: 36px;
-  box-shadow: 0 8px 40px rgba(31,42,72,0.08);
-  border: 1px solid rgba(31,42,72,0.06);
-}
-
-.hero-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-}
-
-.stat-item { text-align: center; }
-
-.stat-number {
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.2;
-}
-
-.stat-number span {
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: var(--text-secondary);
-}
-
-.stat-label {
-  font-size: 0.72rem;
-  color: var(--text-light);
-  margin-top: 4px;
-  letter-spacing: 0.5px;
-}
-
-.hero-card-divider { height: 1px; background: var(--border); margin: 28px 0; }
-
-.hero-card-note {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  text-align: center;
-  line-height: 1.8;
-}
-
-.hero-card-note strong { color: var(--gold); font-weight: 600; }
-
-.credibility-bar { padding: 40px 0; background: var(--navy); }
-
-.cred-inner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 48px;
-  flex-wrap: wrap;
-}
-
-.cred-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: rgba(255,255,255,0.7);
-  font-size: 0.78rem;
-  letter-spacing: 0.5px;
-}
-
-.cred-icon {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: rgba(196,154,60,0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.6rem;
-  color: var(--gold);
-}
-
-.business { padding: 100px 0; background: var(--white); }
-
-.business-header { text-align: center; margin-bottom: 60px; }
-.business-header .section-subtitle { margin: 0 auto; }
-
-.business-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-}
-
-.biz-card {
-  background: var(--off-white);
-  border-radius: 8px;
-  padding: 48px 40px;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.4s ease;
-  border: 1px solid transparent;
-  text-decoration: none;
-  color: inherit;
-  display: block;
-}
-
-.biz-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(31,42,72,0.08);
-}
-
-.biz-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 4px; height: 100%;
-  background: var(--gold);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.biz-card:hover::before { opacity: 1; }
-
-.biz-badge {
-  display: inline-block;
-  padding: 4px 12px;
-  background: rgba(196,154,60,0.12);
-  color: var(--gold);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  border-radius: 3px;
-  margin-bottom: 20px;
-}
-
-.biz-badge.core { background: rgba(26,122,76,0.1); color: var(--green); }
-
-.biz-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--navy);
-  margin-bottom: 8px;
-  line-height: 1.5;
-}
-
-.biz-card-en {
-  font-size: 0.72rem;
-  color: var(--text-light);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-}
-
-.biz-card p {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  line-height: 1.9;
-  margin-bottom: 24px;
-}
-
-.biz-features { display: flex; flex-wrap: wrap; gap: 8px; }
-
-.biz-feature-tag {
-  padding: 4px 12px;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  font-size: 0.72rem;
-  color: var(--text-secondary);
-}
-
-.biz-card-arrow {
-  position: absolute;
-  bottom: 40px; right: 40px;
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  background: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
-  border: 1px solid var(--border);
-}
-
-.biz-card:hover .biz-card-arrow {
-  background: var(--gold);
-  color: var(--white);
-  border-color: var(--gold);
-}
-
-.strengths { padding: 100px 0; background: var(--navy); color: var(--white); }
-.strengths .section-label { color: var(--gold); }
-.strengths .section-title { color: var(--white); }
-.strengths .section-subtitle { color: rgba(255,255,255,0.6); }
-.strengths-header { text-align: center; margin-bottom: 60px; }
-.strengths-header .section-subtitle { margin: 0 auto; }
-
-.strengths-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-
-.strength-card {
-  padding: 36px 28px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 8px;
-  transition: all 0.3s ease;
-}
-
-.strength-card:hover {
-  background: rgba(255,255,255,0.07);
-  border-color: rgba(196,154,60,0.3);
-}
-
-.strength-num {
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--gold);
-  line-height: 1;
-  margin-bottom: 16px;
-  opacity: 0.7;
-}
-
-.strength-card h4 {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-
-.strength-card p {
-  font-size: 0.82rem;
-  color: rgba(255,255,255,0.55);
-  line-height: 1.9;
-}
-
-/* off-white 背景の strengths セクション（濃紺用の白文字を、明るい背景向けに上書き） */
-.strengths[style*="off-white"]{color:var(--text,#1F2A48)}
-.strengths[style*="off-white"] .section-title{color:var(--navy,#1F2A48)}
-.strengths[style*="off-white"] .section-subtitle{color:var(--text-secondary,#555555)}
-.strengths[style*="off-white"] .strength-card{background:var(--white,#fff);border-color:var(--border,#E6E6E6)}
-.strengths[style*="off-white"] .strength-card:hover{background:var(--white,#fff);border-color:rgba(196,154,60,0.45)}
-.strengths[style*="off-white"] .strength-card h4{color:var(--navy,#1F2A48)}
-.strengths[style*="off-white"] .strength-card p{color:var(--text-secondary,#555555)}
-.strengths[style*="off-white"] p{color:var(--text-secondary,#555555)}
-.strengths[style*="off-white"] h3{color:var(--navy,#1F2A48)}
-
-.company { padding: 100px 0; background: var(--off-white); }
-.company-header { text-align: center; margin-bottom: 60px; }
-.company-header .section-subtitle { margin: 0 auto; }
-
-.company-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: start;
-}
-
-.company-table {
-  background: var(--white);
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.company-row {
-  display: grid;
-  grid-template-columns: 140px 1fr;
-  border-bottom: 1px solid var(--border);
-}
-
-.company-row:last-child { border-bottom: none; }
-
-.company-row dt {
-  padding: 16px 20px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: rgba(31,42,72,0.02);
-}
-
-.company-row dd {
-  padding: 16px 20px;
-  font-size: 0.85rem;
-  color: var(--text-primary);
-  line-height: 1.7;
-}
-
-.officer-section {
-  background: var(--white);
-  border-radius: 8px;
-  padding: 36px;
-  border: 1px solid var(--border);
-}
-
-.officer-section h3 {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--navy);
-  margin-bottom: 28px;
-}
-
-.officer-item {
-  display: flex;
-  gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.officer-item:last-child { border-bottom: none; }
-
-.officer-role {
-  flex-shrink: 0;
-  width: 100px;
-  font-size: 0.75rem;
-  color: var(--text-light);
-  padding-top: 2px;
-}
-
-.officer-name {
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--navy);
-}
-
-.officer-title {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  margin-top: 2px;
-}
-
-.news { padding: 80px 0; background: var(--white); }
-
-.news-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 40px;
-}
-
-.news-list { list-style: none; }
-
-.news-item {
-  display: flex;
-  align-items: baseline;
-  gap: 24px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--border);
-  transition: background 0.2s ease;
-}
-
-.news-item:hover {
-  background: var(--off-white);
-  margin: 0 -12px;
-  padding: 20px 12px;
-}
-
-.news-date {
-  flex-shrink: 0;
-  font-size: 0.78rem;
-  color: var(--text-light);
-  font-variant-numeric: tabular-nums;
-}
-
-.news-tag {
-  flex-shrink: 0;
-  padding: 2px 10px;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  border-radius: 3px;
-  background: rgba(31,42,72,0.06);
-  color: var(--navy);
-}
-
-.news-tag.bss { background: rgba(26,122,76,0.1); color: var(--green); }
-.news-tag.info { background: rgba(196,154,60,0.1); color: var(--gold); }
-
-.news-text { font-size: 0.88rem; color: var(--text-primary); }
-
-.news-text a { color: inherit; text-decoration: none; }
-.news-text a:hover { color: var(--gold); }
-
-.cta {
-  padding: 80px 0;
-  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%);
-  text-align: center;
-}
-
-.cta h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 3vw, 1.8rem);
-  color: var(--white);
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-
-.cta p {
-  font-size: 0.88rem;
-  color: rgba(255,255,255,0.55);
-  margin-bottom: 36px;
-  line-height: 1.8;
-}
-
-.cta .btn-primary {
-  background: var(--gold);
-  font-size: 0.9rem;
-  padding: 16px 40px;
-}
-
-.cta .btn-primary:hover {
-  background: var(--gold-light);
-  box-shadow: 0 4px 20px rgba(196,154,60,0.35);
-}
-
-.site-footer { padding: 60px 0 40px; background: #141B30; }
-
-.footer-inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 40px;
-  align-items: start;
-  margin-bottom: 40px;
-}
-
-.footer-brand .logo-mark {
-  font-family: var(--font-sans);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--white);
-}
-
-.footer-brand .logo-mark span { color: var(--gold); }
-
-.footer-address {
-  margin-top: 12px;
-  font-size: 0.75rem;
-  color: rgba(255,255,255,0.35);
-  line-height: 1.8;
-}
-
-.footer-links { display: flex; gap: 28px; }
-
-.footer-links a {
-  font-size: 0.78rem;
-  color: rgba(255,255,255,0.45);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.footer-links a:hover { color: var(--gold); }
-
-.footer-bottom {
-  padding-top: 24px;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  font-size: 0.68rem;
-  color: rgba(255,255,255,0.25);
-  letter-spacing: 0.5px;
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.fade-in {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.fade-in.visible { opacity: 1; transform: translateY(0); }
-
-@media (max-width: 768px) {
-  .hero { padding: 60px 0 60px; }
-  .hero .container { grid-template-columns: 1fr; gap: 40px; }
-  .business-grid { grid-template-columns: 1fr; }
-  .strengths-grid { grid-template-columns: 1fr; }
-  .company-grid { grid-template-columns: 1fr; }
-  .hero-stats { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .stat-number { font-size: 1.6rem; }
-  .cred-inner { gap: 24px; }
-  .news-item { flex-direction: column; gap: 8px; }
-  .footer-inner { grid-template-columns: 1fr; }
-  .footer-links { flex-wrap: wrap; gap: 16px; }
-  .hero-actions { flex-direction: column; }
-  .btn-primary, .btn-secondary { text-align: center; justify-content: center; }
-  .biz-card-arrow { display: none; }
-  .knowledge-grid { grid-template-columns: 1fr !important; }
-  .k-card { padding: 20px; }
-  .k-card h4 { font-size: 0.95rem; }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-  .knowledge-grid { grid-template-columns: repeat(2, 1fr) !important; }
-}
-
-.knowledge { padding: 80px 0; background: var(--off-white); }
-.knowledge-header { margin-bottom: 40px; }
-.knowledge-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-.k-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 24px;
-  position: relative;
-  transition: all 0.3s ease;
-  overflow: hidden;
-}
-.k-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 3px;
-  background: var(--gold);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.k-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(31,42,72,0.08);
-  border-color: var(--gold);
-}
-.k-card:hover::before { opacity: 1; }
-.k-num {
-  font-family: var(--font-serif);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--gold);
-  letter-spacing: 1px;
-  margin-bottom: 10px;
-}
-.k-tag {
-  display: inline-block;
-  padding: 2px 8px;
-  background: rgba(31,42,72,0.05);
-  color: var(--navy);
-  font-size: 0.65rem;
-  font-weight: 600;
-  border-radius: 3px;
-  margin-left: 8px;
-}
-.k-card h4 {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.6;
-  margin-bottom: 10px;
-}
-.k-desc {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  line-height: 1.8;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.k-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 32px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--gold);
-  text-decoration: none;
-  transition: color 0.3s;
-}
-.k-more:hover { color: var(--gold-light); }
-
-/* ---- 2026-09-05 増補で追加 ---- */
-.author-box{background:var(--off-white,#F5F5F3);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:20px 24px;margin:0 auto 40px;max-width:860px;font-size:.88rem;line-height:1.9}
-.author-box .ab-label{font-size:.78rem;font-weight:700;color:var(--gold,#C49A3C);letter-spacing:.08em;margin-bottom:6px}
-.author-box .ab-name{font-weight:700;color:var(--navy,#1F2A48)}
-.author-box .ab-dates{font-size:.8rem;color:var(--text-light,#8C8C8C);margin-top:8px}
-.flow-list{list-style:none;counter-reset:flow;max-width:840px;margin:0 auto;padding:0}
-.flow-list li{counter-increment:flow;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--border,#E6E6E6);font-size:.9rem;line-height:1.9;color:var(--text-secondary,#555555)}
-.flow-list li:last-child{border-bottom:none}
-.flow-list li::before{content:counter(flow,decimal-leading-zero);font-family:var(--font-serif);font-size:1.5rem;font-weight:700;color:var(--gold,#C49A3C);opacity:.8;line-height:1.3}
-.flow-list li strong{color:var(--navy,#1F2A48);font-weight:600;font-size:.95rem}
-.prep-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;max-width:960px;margin:0 auto}
-.prep-card{background:var(--white,#fff);border:1px solid var(--border,#E6E6E6);border-radius:8px;padding:28px 30px}
-.prep-card h4{font-size:1rem;font-weight:600;color:var(--navy,#1F2A48);margin:0 0 14px}
-.prep-card ul{margin:0;padding-left:1.25em;font-size:.86rem;line-height:1.9;color:var(--text-secondary,#555555)}
-.prep-card li{margin-bottom:6px}
-.prep-card p{margin:14px 0 0;font-size:.86rem;line-height:1.9;color:var(--text-secondary,#555555)}
-@media (max-width:768px){.prep-grid{grid-template-columns:1fr}.flow-list li{grid-template-columns:40px 1fr}}
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #1F2A48;
+    --navy-deep: #141B30;
+    --navy-light: #2D3A5C;
+    --gold: #C49A3C;
+    --gold-light: #D4AF5C;
+    --gold-pale: rgba(196,154,60, 0.08);
+    --green: #1A7A4C;
+    --red: #C04848;
+    --white: #FFFFFF;
+    --off-white: #F5F5F3;
+    --gray-100: #F3F3F1;
+    --gray-300: #D0D0D0;
+    --gray-500: #888888;
+    --gray-700: #444444;
+    --text-primary: #1F2A48;
+    --text-secondary: #555555;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--text-primary);
+    background: var(--white);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== HERO SECTION ===== */
+  .contact-hero {
+    background: var(--navy);
+    padding: 80px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(196,154,60, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(26,122,76, 0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .contact-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .hero-inner { text-align: center; position: relative; z-index: 1; }
+  .hero-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px; font-weight: 500; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .hero-label::before, .hero-label::after {
+    content: ''; width: 24px; height: 1px; background: var(--gold); opacity: 0.5;
+  }
+  .hero-title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 36px; font-weight: 600; color: var(--white);
+    margin-bottom: 16px; letter-spacing: 2px;
+  }
+  .hero-subtitle {
+    font-size: 15px; color: rgba(255,255,255, 0.65);
+    font-weight: 300; line-height: 1.9; max-width: 600px; margin: 0 auto;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .contact-main { padding: 64px 0 80px; background: var(--off-white); }
+
+  /* ===== FORM SECTION ===== */
+  .form-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 48px 44px;
+    box-shadow: 0 1px 3px rgba(31,42,72, 0.04), 0 8px 32px rgba(31,42,72, 0.06);
+    border: 1px solid rgba(31,42,72, 0.06);
+  }
+  .form-card h2 {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .form-card .form-lead {
+    font-size: 14px; color: var(--text-secondary);
+    margin-bottom: 28px; line-height: 1.8;
+  }
+
+  .form-group { margin-bottom: 24px; }
+  .form-group label {
+    display: block;
+    font-size: 13px; font-weight: 500;
+    color: var(--navy); margin-bottom: 8px; letter-spacing: 0.5px;
+  }
+  .form-group label .required { color: var(--gold); margin-left: 4px; font-size: 11px; }
+  .form-group label .optional { color: var(--gray-500); margin-left: 6px; font-size: 11px; font-weight: 400; }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: 14px 16px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px; color: var(--text-primary);
+    background: var(--off-white);
+    border: 1.5px solid var(--gray-300);
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--gold);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(196,154,60, 0.1);
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder {
+    color: var(--gray-500); font-size: 14px;
+  }
+  .form-group textarea { min-height: 120px; resize: vertical; }
+  .form-help {
+    display: block; font-size: 12px; color: var(--gray-500);
+    margin-top: 6px; line-height: 1.7;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+
+  /* Submit Button */
+  .submit-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 10px; width: 100%; padding: 16px 32px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px; font-weight: 500; letter-spacing: 1px;
+    color: var(--white); background: var(--navy);
+    border: none; border-radius: 8px; cursor: pointer;
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+    margin-top: 8px;
+  }
+  .submit-btn::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0); transition: transform 0.3s ease;
+  }
+  .submit-btn:hover {
+    background: var(--navy-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(31,42,72, 0.2);
+  }
+  .submit-btn:hover::before { transform: scaleX(1); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .submit-btn svg { width: 18px; height: 18px; transition: transform 0.3s ease; }
+  .submit-btn:hover svg { transform: translateX(3px); }
+  .form-note {
+    text-align: center; font-size: 12px; color: var(--gray-500);
+    margin-top: 16px; line-height: 1.7;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .form-card { padding: 36px 28px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-title { font-size: 28px; }
+  }
+  @media (max-width: 600px) {
+    .contact-hero { padding: 60px 0 44px; }
+    .contact-main { padding: 40px 0 60px; }
+    .container { padding: 0 20px; }
+    .form-card { padding: 28px 20px; }
+  }
+
+  /* ===== 売る方の1枚（2026-12-26・/sourcing と /sourcing を1つに） ===== */
+  .contact-main { padding: 28px 0 8px; }
+  .form-card { max-width: 820px; margin: 0 auto; scroll-margin-top: 84px; }
+  .form-group textarea { min-height: 76px; }
+  .form-lead .required { color: #C2560A; font-weight: 700; margin: 0 2px; }
+  .form-card .optional { display: none; }   /* 必須の印だけで足りる */
+  .hero-self { margin-top: 14px; font-size: 14px; min-height: 1.8em; }
+  html[data-scix-seller] .hero-self { display: none; }
+  .sl { padding: 44px 0 0; }
+  .sl .sl-in { max-width: 820px; margin: 0 auto; }
+  .sl h2 { font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.5; margin-bottom: 14px; }
+  .sl-flow { list-style: none; counter-reset: f; background: #fff; border-radius: 18px; padding: 8px 24px; box-shadow: 0 2px 10px rgba(11,21,48,.05); }
+  .sl-flow li { counter-increment: f; display: grid; grid-template-columns: 34px 244px 1fr; gap: 14px; align-items: baseline; padding: 13px 0; font-size: 14px; line-height: 1.75; color: var(--text-secondary); }
+  .sl-flow li + li { border-top: 1px solid var(--gray-100); }
+  .sl-flow li::before { content: counter(f); width: 28px; height: 28px; line-height: 28px; border-radius: 50%; background: var(--m-orange, #C2560A); color: #fff; font-weight: 700; font-size: 13px; text-align: center; }
+  .sl-flow b { font-size: 15px; color: var(--navy); }
+  .sl-faq > div { padding: 14px 0; border-top: 1px solid #E6E6E6; }
+  .sl-faq h3 { font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.6; }
+  .sl-faq p, .sl-more { font-size: 14px; line-height: 1.85; color: var(--text-secondary); }
+  .sl-more { margin-top: 16px; }
+  .sl-more a, .sl-faq a { color: var(--navy); font-weight: 600; }
+  .sl-by { padding: 32px 0 48px; font-size: 13px; color: var(--text-secondary); text-align: center; }
+  @media (max-width: 700px) {
+    .sl-flow { padding: 4px 16px; }
+    .sl-flow li { grid-template-columns: 34px 1fr; gap: 2px 10px; }
+    .sl-flow li span { grid-column: 2; }
+  }
 </style>
-<meta name="description" content="系統用蓄電池（蓄電所）の案件・権利・稼働中の蓄電所の買取と売却査定、売買の仲介。接続検討の回答が出た案件を、当社が買い取るか、全国の買い手へつなぎます。査定は無料で、必要なのは希望の価格・渡し方・時期の3つだけです。報酬は成約したときだけ。土地だけの買取はしていません。">
+<meta name="description" content="系統用蓄電池（蓄電所）の案件・権利・稼働中の蓄電所の買取と売却査定、売買の仲介。接続検討の回答が出た案件を、当社が買い取るか、買い手へつなぎます。査定は無料で、この頁のフォームから送れます。必須は連絡先と、希望の価格・渡し方・時期だけ。土地だけの買取はしていません。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/sourcing">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/sourcing">
 <meta property="og:type" content="website">
 <meta property="og:title" content="系統用蓄電池・蓄電所の案件を売りたい方へ｜売却・買取・仲介｜サイエンスエックス">
-<meta property="og:description" content="系統用蓄電池（蓄電所）の案件・権利・稼働中の蓄電所の買取と売却査定、売買の仲介。接続検討の回答が出た案件を、当社が買い取るか、全国の買い手へつなぎます。査定は無料で、必要なのは希望の価格・渡し方・時期の3つだけです。報酬は成約したときだけ。土地だけの買取はしていません。">
+<meta property="og:description" content="系統用蓄電池（蓄電所）の案件・権利・稼働中の蓄電所の買取と売却査定、売買の仲介。接続検討の回答が出た案件を、当社が買い取るか、買い手へつなぎます。査定は無料で、この頁のフォームから送れます。必須は連絡先と、希望の価格・渡し方・時期だけ。土地だけの買取はしていません。">
 <meta property="og:url" content="https://www.scix.co.jp/sourcing">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="系統用蓄電池・蓄電所の案件を売りたい方へ｜売却・買取・仲介｜サイエンスエックス">
-<meta name="twitter:description" content="系統用蓄電池（蓄電所）の案件・権利・稼働中の蓄電所の買取と売却査定、売買の仲介。接続検討の回答が出た案件を、当社が買い取るか、全国の買い手へつなぎます。査定は無料で、必要なのは希望の価格・渡し方・時期の3つだけです。報酬は成約したときだけ。土地だけの買取はしていません。">
+<meta name="twitter:description" content="系統用蓄電池（蓄電所）の案件・権利・稼働中の蓄電所の買取と売却査定、売買の仲介。接続検討の回答が出た案件を、当社が買い取るか、買い手へつなぎます。査定は無料で、この頁のフォームから送れます。必須は連絡先と、希望の価格・渡し方・時期だけ。土地だけの買取はしていません。">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://www.scix.co.jp/#organization",
-  "name": "ScienceX",
-  "legalName": "サイエンスエックス株式会社",
-  "alternateName": [
-    "サイエンスエックス",
-    "Science X Inc.",
-    "Science X"
-  ],
-  "url": "https://www.scix.co.jp",
-  "logo": "https://www.scix.co.jp/img/logo-navy.png",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Nihonbashi Koamicho 8-2, BIZMARKS Nihonbashi Kayabacho",
-    "addressLocality": "Chuo-ku",
-    "addressRegion": "Tokyo",
-    "postalCode": "103-0016",
-    "addressCountry": "JP"
-  },
-  "telephone": "+81-3-6691-3484",
-  "email": "s@scix.co.jp",
-  "founder": {
-    "@type": "Person",
-    "@id": "https://www.scix.co.jp/company#shinya-nakashima",
-    "name": "中島 晋也",
-    "alternateName": "Shinya Nakashima",
-    "jobTitle": "代表取締役",
-    "honorificSuffix": "Ph.D. (Eng.)"
-  },
-  "description": "系統用蓄電池（BESS・蓄電所）の案件の売買を行う会社。案件を売りたい方からは当社が買い取るか買い手へつなぎ、買いたい方には接続検討の回答が出た案件を、蓄電所マーケットで登録なしで案件名・県と市区町村・規模・電力の手続きの段・写真まで公開しています。土地だけの買取・賃借はしていません。"
-}
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -930,17 +297,6 @@ body {
   "url": "https://www.scix.co.jp/sourcing"
 }
 </script>
-<style>
-/* よくある質問（2026-10-18・答えは畳まずに見せる＝検索エンジンと AI が読める形） */
-.faq{padding:80px 0;background:#fff;border-top:1px solid var(--border,#E6E6E6)}
-.faq-header{text-align:center;margin-bottom:36px}
-.faq-list{max-width:860px;margin:0 auto}
-.faq-item{border-top:1px solid var(--border,#E6E6E6);padding:20px 4px}
-.faq-item:last-child{border-bottom:1px solid var(--border,#E6E6E6)}
-.faq-item h3{font-family:var(--font-serif,'Noto Sans JP',sans-serif);font-size:1.05rem;color:var(--navy,#1F2A48);line-height:1.6;margin:0 0 8px}
-.faq-item p{font-size:.88rem;color:var(--text-secondary,#555555);line-height:1.9;margin:0}
-@media (max-width:768px){.faq{padding:56px 0}}
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -956,34 +312,26 @@ body {
     },
     {
       "@type": "Question",
-      "name": "当社が買い取るのと、買い手につなぐのとでは、何が違いますか。",
+      "name": "買い取りと、買い手へのつなぎは、何が違いますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "当社が買う場合は、契約の相手が当社で、手数料はありません。つなぐ場合は、契約は売主様と買い手が直接結び、当社は間に立ちます。報酬は成約したときだけです。"
+        "text": "買い取りは、当社が契約の相手です。つなぐ場合は、売主様と買い手が直接契約し、当社は間に立ちます。どちらになるかは、最初の返事でお伝えします。"
       }
     },
     {
       "@type": "Question",
-      "name": "査定に費用はかかりますか。",
+      "name": "費用はかかりますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "かかりません。成約するまで、費用をいただくことはありません。料率は、最初の返事に書きます。"
+        "text": "査定は無料です。報酬は成約したときだけで、率は最初の返事に書きます。当社が買い取る場合、報酬はかかりません。"
       }
     },
     {
       "@type": "Question",
-      "name": "売主の名前や案件の場所は、買い手に知られますか。",
+      "name": "社名や場所は、買い手に知られますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "社名を出すかどうかは、売主様が選べます。出さない時は、面談の日時が決まった買い手にだけお伝えします。登録なしで見えるのは、案件名・県と市区町村・規模・電力の手続きの段・写真までです。くわしい所在地・価格・資料（名前・口座などを消した版）は、秘密保持の誓約をして登録した買い手が見られます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "ほかの会社にも相談していますが、依頼できますか。",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "できます。同じ案件が別の経路で届いたときは、売主様に確かめて窓口を1つにします。"
+        "text": "社名も住所・地番も、出すかどうかを選べます。出さない時は、面談の日時が決まった買い手にだけお伝えします。"
       }
     },
     {
@@ -991,7 +339,7 @@ body {
       "name": "間に仲介が入っている案件でも、扱ってもらえますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "売主本人か、売主と直接話せる仲介の方からお預かりします。間に他社が重なった案件は、条件がずれやすいため扱っていません。"
+        "text": "売主本人か、売主と直接話せる仲介の方からお預かりします。"
       }
     },
     {
@@ -1000,22 +348,6 @@ body {
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "工事費負担金が大きければ下がり、連系が早ければ上がり、稼働していれば売上の分が乗ります。くわしくは系統権（開発権）とはに書いています。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "稼働中の蓄電所を売却したいとき、何から始めればいいですか。",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "査定フォームで「運転中」を選び、希望の価格を入れて送ってください。売上の記録と、運用・保守の契約書があれば、一緒に上げてください。市場に参加するための資格は自動では買い手に移らないので、その扱いも最初の返事に書きます。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "売却までに、どのくらいの期間がかかりますか。",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "案件と電力会社で変わります。どこでお金が動くかは蓄電所の売買はどう進むかに書いています。"
       }
     }
   ]
@@ -1026,233 +358,237 @@ body {
 <body>
 <script src="/header.js"></script>
 <nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1100px;margin:0 auto;padding:14px 32px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/" style="color:#555555;text-decoration:none">ホーム</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">案件・権利を売る</span></nav>
+<!-- 売る方の1枚（2026-12-26 中島「もっとシンプルにしよう。売りたい画面と統合でもよくない？」）。
+     /sourcing はこの1枚を開く別の入口（vercel.json の rewrites）で、資料を頼む売る方へメールで渡す住所。
+     この HTML には当社の市場の名前と行き先を書かない（/sourcing で開いた時だけ、header.js が「自分で出す」の入口を1つ足す）。 -->
+<section class="contact-hero"><div class="container"><div class="hero-inner">
+  <div class="hero-label">売りたい方へ</div>
+  <h1 class="hero-title">系統用蓄電池（蓄電所）の案件の買取・売却</h1>
+  <p class="hero-subtitle">接続検討の回答が出た案件、連系承諾済みの権利、稼働している蓄電所を、当社が買い取るか、買い手におつなぎします。査定は無料です。</p>
+  <p class="hero-self" id="selfSell"></p>
+</div></div></section>
 
-<!-- HERO -->
-<section class="hero"><div class="container">
-  <div class="hero-content">
-    <div class="hero-label">売りたい方へ</div>
-    <h1>系統用蓄電池（蓄電所）の案件の買取・売却</h1>
-    <p class="hero-desc">当社が買い取るか、買い手におつなぎします。接続検討の回答が出た案件、連系承諾済みの権利、稼働している蓄電所をお持ちの方へ。売却査定は無料です。</p>
-    <div class="hero-actions">
-      <a target="_top" href="/sell-form" class="btn-primary">無料で売却査定を依頼 →</a>
-      <a target="_top" href="https://dealroom.scix.co.jp/register?side=sell" class="btn-secondary" data-cta="hero-register-sell" data-cta-target="market">自分で蓄電所マーケットに出す →</a>
-    </div>
-    <p class="hero-sublinks"><a href="#ways">売り方は2つ</a>　｜　<a href="#prepare">用意するもの</a>　｜　<a href="#faq">よくあるご質問</a></p>
-  </div>
-  <div class="hero-visual"><div class="hero-card">
-    <div class="hero-stats">
-      <div class="stat-item"><div class="stat-number">買取<span> ／ 仲介</span></div><div class="stat-label">見立ては最初の返事で</div></div>
-      <div class="stat-item"><div class="stat-number">売主<span> 直接</span></div><div class="stat-label">間に他社が入った案件は扱わない</div></div>
-      <div class="stat-item"><div class="stat-number">3つ<span> だけ</span></div><div class="stat-label">必須は、価格・渡し方・時期</div></div>
-      <div class="stat-item"><div class="stat-number">成功<span> 報酬</span></div><div class="stat-label">料率は最初の返事で</div></div>
-    </div>
-    <div class="hero-card-divider"></div>
-    <div class="hero-card-note"><strong>買う見込みがあるか、つなぐ形か、足りない書類を、最初の返事に書きます。</strong></div>
-  </div></div>
-</div></section>
+<section class="contact-main"><div class="container">
+  <div class="form-card" id="form">
+    <h2>無料の売却査定</h2>
+    <p class="form-lead">必須は<span class="required">*</span>の所だけです。</p>
+    <form id="sellForm" action="/api/contact" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label>お名前<span class="required">*</span></label>
+              <input type="text" name="name" placeholder="山田 太郎" required>
+            </div>
+            <div class="form-group">
+              <label>会社名<span class="required">*</span></label>
+              <input type="text" name="company" placeholder="株式会社○○（個人の方は「個人」）" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>メールアドレス<span class="required">*</span></label>
+              <input type="email" name="email" placeholder="yamada@example.co.jp" required>
+            </div>
+            <div class="form-group">
+              <label>電話番号</label>
+              <input type="tel" name="phone" placeholder="090-0000-0000">
+            </div>
+          </div>
 
-<!-- ===== 売り方は2つ（2026-11-15 売り手の目で歩いた点検＝売る入口が3つあり違いが分からない）。書いたのはこのサイトとマーケットで約束済みの事実だけ。料金の率は書かない（サイトの決まり） ===== -->
-<section class="ways" id="ways"><div class="container">
-  <div class="ways-head"><div class="section-label">売り方は2つ</div><h2 class="section-title">任せるか、自分で出すか。</h2></div>
-  <div class="ways-grid">
-    <a class="way sx" target="_top" href="/sell-form" onclick="window.gtag&&gtag('event','cta_click',{target:'ways_sx'})"><img src="/img/site/talk.svg" alt="" width="260" height="170"><b>サイエンスエックスに任せる</b><span>無料の売却査定から。当社が買い取るか、買い手におつなぎします。どちらになるかは、最初の返事でお伝えします。</span><em>無料で売却査定を依頼 →</em></a>
-    <a class="way mk" target="_top" href="https://dealroom.scix.co.jp/needs" onclick="window.gtag&&gtag('event','dr2_register_click',{target:'ways_market'})"><img src="/img/market/sell.svg" alt="" width="260" height="170"><b>蓄電所マーケットで、自分で売る</b><span>価格・渡し方・時期を入れて、画面で確かめて公開します。買主のリクエストにも提案できます。出すのは無料で、利用料は売れたときだけです。</span><em>マーケットで売る →</em></a>
-  </div>
-</div></section>
+          <!-- 売る方の欄と資料の箱（中身は /intake.js） -->
+          <div id="sellerFields" hidden></div>
+          <div id="fileBox"></div>
 
-<!-- 1. 扱う案件（2026-12-26 短くした・同じ話の段「わたしたちの立ち位置」「最初に見る所」は、ここと「用意するもの」とよくある質問にまとめた） -->
-<section class="strengths" id="what"><div class="container">
-  <div class="strengths-header"><div class="section-label">扱う案件</div>
-  <h2 class="section-title">接続検討の回答が出た案件からお預かりします</h2>
-  <p class="section-subtitle">売主本人か、売主と直接話せる仲介の方からお預かりします。土地だけの買取・お借り受けは、承っていません。</p></div>
-  <div class="strengths-grid">
-    <div class="strength-card"><div class="strength-num">01</div><h4>権利譲渡（開発中）</h4><p>接続検討の回答書と用地の権利を、建てる前に手放す形です。</p></div>
-    <div class="strength-card"><div class="strength-num">02</div><h4>完成渡し</h4><p>建った状態で引き渡す形です。</p></div>
-    <div class="strength-card"><div class="strength-num">03</div><h4>稼働中の案件</h4><p>通電して市場に参加している蓄電所です。</p></div>
-  </div>
-  <p style="text-align:center;margin-top:32px;font-size:0.9rem;color:rgba(255,255,255,0.7);line-height:2;">
-    買い手に案件がどう見えるかは <a target="_top" href="https://dealroom.scix.co.jp/" style="color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">蓄電所マーケットの案件一覧</a> に、いま売りに出ている件数と連系の見込みは <a target="_top" href="/market-data" style="color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">売り案件の市場データ</a> に。
-  </p>
-</div></section>
-
-<!-- 2. 用意するもの -->
-<section class="strengths" id="prepare" style="background:var(--off-white);padding:80px 0;"><div class="container">
-  <div class="strengths-header" style="margin-bottom:36px;"><div class="section-label">用意するもの</div>
-  <h2 class="section-title">必須は3つ。資料は、ある物だけで大丈夫です</h2>
-  <p class="section-subtitle">査定フォームで、その場で資料を上げられます。</p></div>
-  <div class="prep-grid">
-    <div class="prep-card"><h4>入れるもの</h4>
-      <ul>
-        <li>お名前・会社名・メールアドレス</li>
-        <li>希望の価格（税抜か税込か）</li>
-        <li>渡し方：土地と権利で売る／建てて渡す／完工済み／運転中</li>
-        <li>時期：連系か完工の予定の年と月</li>
-      </ul>
-    </div>
-    <div class="prep-card"><h4>あれば上げる資料</h4>
-      <ul>
-        <li>接続検討の回答書（契約申込みの回答があればそれも）</li>
-        <li>登記簿と公図。土地を借りる時は契約書</li>
-        <li>工事費負担金の請求書・領収書</li>
-        <li>配置図・工程表・機器の仕様書</li>
-        <li>稼働中なら、売上の記録と、運用・保守の契約書</li>
-      </ul>
-    </div>
-  </div>
-  <p style="text-align:center;margin-top:32px;font-size:0.9rem;color:var(--text-secondary);line-height:2;">
-    売る形ごとの資料の一覧は <a target="_top" href="/guide-sell-documents" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">売るときに用意する資料</a> に。値段が何で決まるかは <a target="_top" href="/column-pricing" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">系統権（開発権）とは</a> に、売り出しの値段の中央値は <a target="_top" href="/column-project-price" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">蓄電所は、いくらで買えるのか</a> に、買う側がどこを見ているかは <a target="_top" href="/transfer" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">案件を買う</a> に。
-  </p>
-</div></section>
-
-<!-- 3. 流れ -->
-<section class="strengths" id="flow"><div class="container">
-  <div class="strengths-header" style="margin-bottom:36px;"><div class="section-label">流れ</div>
-  <h2 class="section-title">査定から名義変更まで</h2>
-  <p class="section-subtitle">先に秘密保持契約を結びたい方は、フォームの「ひとこと」にお書きください。</p></div>
-  <div class="strengths-grid">
-    <div class="strength-card"><div class="strength-num">01</div><h4>査定を依頼する</h4><p>原則1営業日以内に、代表の中島がお返事します。</p></div>
-    <div class="strength-card"><div class="strength-num">02</div><h4>買い取りか、おつなぎかを決める</h4><p>書類を工学博士が確かめ、当社が買う条件か、買い手への出し方をお示しします。</p></div>
-    <div class="strength-card"><div class="strength-num">03</div><h4>買い手に見せる</h4><p>名前・口座などを消した版を当社が作り、蓄電所マーケットに載せます。</p></div>
-    <div class="strength-card"><div class="strength-num">04</div><h4>買い手と面談する</h4><p>オンライン（Zoom）で、当社が同席します。</p></div>
-    <div class="strength-card"><div class="strength-num">05</div><h4>契約と手付</h4><p>金額と条件を書面にして、売買契約を結びます。</p></div>
-    <div class="strength-card"><div class="strength-num">06</div><h4>名義変更と残金</h4><p>電力会社の名義変更が終わったら、残金を受け取ります。</p></div>
-  </div>
-  <p style="text-align:center;margin-top:32px;font-size:0.9rem;color:rgba(255,255,255,0.7);line-height:2;">
-    どこでお金が動くかは <a target="_top" href="/column-trading" style="color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">蓄電所の売買はどう進むか</a> に、権利で手放す手続きは <a target="_top" href="/column-transfer" style="color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">開発権を譲る手続き</a> に、電力会社の手続きと期日は <a target="_top" href="/column-contract-flow" style="color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">契約申込みから運転開始まで</a> に。
-  </p>
-</div></section>
-
-<!-- 4. つまずきやすい所 -->
-<section class="strengths" id="blockers" style="background:var(--off-white);"><div class="container">
-  <div class="strengths-header"><div class="section-label">つまずきやすい所</div>
-  <h2 class="section-title">先に分かっていると、早く進みます</h2></div>
-  <div class="strengths-grid">
-    <div class="strength-card"><div class="strength-num">01</div><h4>負担金が未払いで、期限が近い</h4><p>支払いの期限と回答書の日付は、買い手が最初に見る所です。</p></div>
-    <div class="strength-card"><div class="strength-num">02</div><h4>土地の権利が固まっていない</h4><p>電力の権利だけでは、買い手は動けません。地権者の同意を先にそろえます。</p></div>
-    <div class="strength-card"><div class="strength-num">03</div><h4>住宅が近い</h4><p>機器のファンは夜も止まりません。家までの距離と、境界での音の見込みを、買い手は先に見ます。</p></div>
-  </div>
-  <p style="text-align:center;margin-top:32px;font-size:0.9rem;color:var(--text-secondary);line-height:2;">
-    開発を続けるか手放すかの判断は <a target="_top" href="/column-options" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">回答を取ったが建てない時の3つの道</a> に。他社の案件や買い手をご紹介いただける方は <a target="_top" href="/partners" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">紹介・提携のページ</a> へ。
-  </p>
-</div></section>
-
-<!-- よくある質問（2026-10-18・FAQPage の JSON-LD と同じ文） -->
-<section class="faq" id="faq"><div class="container">
-  <div class="faq-header"><div class="section-label">よくある質問</div><h2 class="section-title">案件を売るときに、よくいただくご質問</h2></div>
-  <div class="faq-list">
-      <div class="faq-item"><h3>系統用蓄電池の案件は、どの段階から売れますか。</h3><p>接続検討の回答が出た案件からです。権利譲渡（開発中）、完成渡し、稼働中の蓄電所のどれでも扱います。土地だけの買取・お借り受けと、長期脱炭素電源オークション（LDA）で落札した案件は、承っていません。</p></div>
-      <div class="faq-item"><h3>当社が買い取るのと、買い手につなぐのとでは、何が違いますか。</h3><p>当社が買う場合は、契約の相手が当社で、手数料はありません。つなぐ場合は、契約は売主様と買い手が直接結び、当社は間に立ちます。報酬は成約したときだけです。</p></div>
-      <div class="faq-item"><h3>査定に費用はかかりますか。</h3><p>かかりません。成約するまで、費用をいただくことはありません。料率は、最初の返事に書きます。</p></div>
-      <div class="faq-item"><h3>売主の名前や案件の場所は、買い手に知られますか。</h3><p>社名を出すかどうかは、売主様が選べます。出さない時は、面談の日時が決まった買い手にだけお伝えします。登録なしで見えるのは、案件名・県と市区町村・規模・電力の手続きの段・写真までです。くわしい所在地・価格・資料（名前・口座などを消した版）は、秘密保持の誓約をして登録した買い手が見られます。</p></div>
-      <div class="faq-item"><h3>ほかの会社にも相談していますが、依頼できますか。</h3><p>できます。同じ案件が別の経路で届いたときは、売主様に確かめて窓口を1つにします。</p></div>
-      <div class="faq-item"><h3>間に仲介が入っている案件でも、扱ってもらえますか。</h3><p>売主本人か、売主と直接話せる仲介の方からお預かりします。間に他社が重なった案件は、条件がずれやすいため扱っていません。</p></div>
-      <div class="faq-item"><h3>蓄電池（案件）の買取価格は、何で決まりますか。</h3><p>工事費負担金が大きければ下がり、連系が早ければ上がり、稼働していれば売上の分が乗ります。くわしくは<a target="_top" href="/column-pricing">系統権（開発権）とは</a>に書いています。</p></div>
-      <div class="faq-item"><h3>稼働中の蓄電所を売却したいとき、何から始めればいいですか。</h3><p>査定フォームで「運転中」を選び、希望の価格を入れて送ってください。売上の記録と、運用・保守の契約書があれば、一緒に上げてください。市場に参加するための資格は自動では買い手に移らないので、その扱いも最初の返事に書きます。</p></div>
-      <div class="faq-item"><h3>売却までに、どのくらいの期間がかかりますか。</h3><p>案件と電力会社で変わります。どこでお金が動くかは<a target="_top" href="/column-trading">蓄電所の売買はどう進むか</a>に書いています。</p></div>
+          <div class="form-group">
+            <label>ひとこと</label>
+            <textarea name="message" placeholder="先にNDAを結びたい時や、ご質問など"></textarea>
+          </div>
+          <input type="hidden" name="persona" id="personaField" value="seller">
+          <input type="hidden" name="_subject" id="subjectField" value="【お問い合わせ｜売却・査定】">
+          <input type="hidden" name="_form" value="sell">
+          <input type="text" name="_honey" style="display:none">
+          <button type="submit" class="submit-btn" id="submitBtn">
+            査定を依頼する
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <p class="form-note">いただいた情報は、査定とご連絡にだけ使います（<a href="/privacy" target="_top" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>）。</p>
+        </form>
   </div>
 </div></section>
 
-<section class="cta" id="contact"><div class="container">
-  <h2>まずは無料で売却査定から</h2>
-  <p>原則1営業日以内に、代表の中島がお返事します。<br>買い取るか、おつなぎか・手数料の率・足りない書類を、最初の返事に書きます。</p>
-  <a target="_top" href="/sell-form" class="btn-primary">無料で売却査定を依頼 →</a>
-  <p style="margin-top:20px;font-size:0.75rem;color:rgba(255,255,255,0.35);">s@scix.co.jp ｜ 03-6691-3484</p>
-</div></section>
+<section class="sl" id="flow"><div class="container"><div class="sl-in">
+  <h2>査定から名義変更まで</h2>
+  <ol class="sl-flow">
+      <li><b>査定を依頼する</b><span>原則1営業日以内に、代表の中島がお返事します。</span></li>
+      <li><b>買い取りか、おつなぎかを決める</b><span>書類を工学博士が確かめ、当社が買う条件か、買い手への出し方をお示しします。</span></li>
+      <li><b>買い手に見せる</b><span>名前・口座などを消した版を、当社が作って見せます。</span></li>
+      <li><b>買い手と面談する</b><span>オンライン（Zoom）で、当社が同席します。</span></li>
+      <li><b>契約と手付</b><span>金額と条件を書面にして、売買契約を結びます。</span></li>
+      <li><b>名義変更と残金</b><span>電力会社の名義変更が終わったら、残金を受け取ります。</span></li>
+  </ol>
+  <p class="sl-more">くわしく: <a target="_top" href="/guide-sell-documents">売るときに用意する資料</a> ／ <a target="_top" href="/column-trading">蓄電所の売買はどう進むか</a> ／ <a target="_top" href="/column-transfer">開発権を譲る手続き</a> ／ <a target="_top" href="/column-options">回答を取ったが建てない時の3つの道</a></p>
+</div></div></section>
 
-<section style="padding:40px 0;">
-<div class="container"><div class="author-box">
-  <div class="ab-label">このページの監修</div>
-  <div><span class="ab-name">中島 晋也</span>（サイエンスエックス株式会社 代表取締役・工学博士）</div>
-  <p style="margin:6px 0 0">系統用蓄電池の案件の売買の実務と、案件の技術確認の経験に基づいて執筆・監修しています。数字は一次資料または当社の公開データ記事に出典があるもののみ載せています。</p>
-  <div class="ab-dates">公開 2026-05-31　／　最終更新 2026-12-26</div>
-</div></div>
-</section>
+<section class="sl" id="faq"><div class="container"><div class="sl-in">
+  <h2>よくある質問</h2>
+  <div class="sl-faq">
+      <div><h3>系統用蓄電池の案件は、どの段階から売れますか。</h3><p>接続検討の回答が出た案件からです。権利譲渡（開発中）、完成渡し、稼働中の蓄電所のどれでも扱います。土地だけの買取・お借り受けと、長期脱炭素電源オークション（LDA）で落札した案件は、承っていません。</p></div>
+      <div><h3>買い取りと、買い手へのつなぎは、何が違いますか。</h3><p>買い取りは、当社が契約の相手です。つなぐ場合は、売主様と買い手が直接契約し、当社は間に立ちます。どちらになるかは、最初の返事でお伝えします。</p></div>
+      <div><h3>費用はかかりますか。</h3><p>査定は無料です。報酬は成約したときだけで、率は最初の返事に書きます。当社が買い取る場合、報酬はかかりません。</p></div>
+      <div><h3>社名や場所は、買い手に知られますか。</h3><p>社名も住所・地番も、出すかどうかを選べます。出さない時は、面談の日時が決まった買い手にだけお伝えします。</p></div>
+      <div><h3>間に仲介が入っている案件でも、扱ってもらえますか。</h3><p>売主本人か、売主と直接話せる仲介の方からお預かりします。</p></div>
+      <div><h3>蓄電池（案件）の買取価格は、何で決まりますか。</h3><p>工事費負担金が大きければ下がり、連系が早ければ上がり、稼働していれば売上の分が乗ります。くわしくは<a target="_top" href="/column-pricing">系統権（開発権）とは</a>に書いています。</p></div>
+  </div>
+  <p class="sl-by">監修 中島 晋也（サイエンスエックス株式会社 代表取締役・工学博士）　公開 2026-05-31　最終更新 2026-12-26</p>
+</div></div></section>
+
+<script src="/intake.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('sellForm');
+  var submitBtn = document.getElementById('submitBtn');
+  var personaField = document.getElementById('personaField');
+  var intake = window.ScixIntake.mount({ lang: 'ja', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
+  intake.setSeller(true);
+
+  // 入力を素のオブジェクトにする（Object.fromEntries の無い古いブラウザでも動く書き方）
+  function formToObject(f) {
+    var out = {};
+    for (var i = 0; i < f.elements.length; i++) {
+      var el = f.elements[i];
+      var t = (el.type || '').toLowerCase();
+      if (!el.name || el.disabled) continue;
+      if (t === 'submit' || t === 'button' || t === 'reset' || t === 'file') continue;
+      if ((t === 'radio' || t === 'checkbox') && !el.checked) continue;
+      out[el.name] = el.value;
+    }
+    return out;
+  }
+
+  // 送信は同じドメインの /api/contact へ（vercel.json の rewrite で DR2 の受け口へ中継）。
+  // 失敗・例外・25秒の無応答は、メールで送る導線に切り替える（「送信中...」のまま止めない）。
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var originalBtnHTML = submitBtn.innerHTML;
+    var data = {};
+    var settled = false;
+    var timer = null;
+
+    function fail(reason) {
+      if (timer) clearTimeout(timer);
+      if (settled) return;
+      settled = true;
+      try { if (typeof gtag === 'function') gtag('event', 'form_error', { form_type: 'sell', reason: reason }); } catch (_) {}
+      showMailFallback(form, data);
+      submitBtn.innerHTML = originalBtnHTML;
+      submitBtn.style.opacity = '1';
+      submitBtn.disabled = false;
+    }
+
+    submitBtn.innerHTML = '送信中...';
+    submitBtn.style.opacity = '0.7';
+    submitBtn.disabled = true;
+
+    intake.whenUploaded(function (text) { submitBtn.innerHTML = text; }, function () {
+    submitBtn.innerHTML = '送信中...';
+    try {
+      data = intake.collect(formToObject(form));
+      timer = setTimeout(function () { fail('timeout'); }, 25000);
+      fetch(form.action, {
+        method: 'POST',
+        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('http_' + res.status);
+          return res.json();
+        })
+        .then(function (resp) {
+          if (resp && (resp.success === true || resp.success === 'true')) {
+            if (timer) clearTimeout(timer);
+            settled = true;
+            try { if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_type: 'sell', intent: 'seller', lead_type: personaField.value, page_lang: (document.documentElement.lang || 'ja'), transport_type: 'beacon' }); } catch (_) {}
+            window.location.href = '/thanks?intent=seller';
+          } else {
+            throw new Error('response');
+          }
+        })
+        .catch(function (err) {
+          var m = String((err && err.message) || '');
+          fail(/^(http_\d+|response)$/.test(m) ? m : 'network');
+        });
+    } catch (err) {
+      fail('exception');
+    }
+    }, function () { submitBtn.innerHTML = originalBtnHTML; submitBtn.style.opacity = '1'; submitBtn.disabled = false; });
+  });
+
+  // 送信先サーバー(FormSubmit)障害時でも相談を取りこぼさない退避導線
+  function showMailFallback(form, data) {
+    var TO = 's@scix.co.jp';
+    var labels = { persona:'種別', name:'お名前', company:'会社名', email:'メール', phone:'電話', message:'ひとこと' };
+    Object.keys(intake.labels).forEach(function (k) { labels[k] = intake.labels[k]; });
+    var lines = [];
+    Object.keys(data).forEach(function (k) {
+      if (k.charAt(0) === '_') return;
+      var v = data[k];
+      if (v === undefined || v === null || String(v) === '') return;
+      lines.push((labels[k] || k) + ': ' + v);
+    });
+    var body = lines.join('\n');
+    var subject = '売却・査定のご相談（' + (data.name || '') + (data.company ? ' / ' + data.company : '') + '）';
+    var mailto = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var box = document.getElementById('formFallback');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'formFallback';
+      box.style.cssText = 'margin-top:20px;padding:18px 20px;border:1px solid #E6E6E6;border-left:3px solid #C49A3C;border-radius:8px;background:#FFFBF3;color:#1F2A48;font-size:0.9rem;line-height:1.85;';
+      form.appendChild(box);
+    }
+    box.innerHTML = '送信サーバーが一時的に応答していません。お手数ですが、下のボタンからメールでお送りください（ご入力内容は本文に自動で入ります）。<br>または <a href="mailto:' + TO + '" style="color:#C49A3C;font-weight:600;">' + TO + '</a> ／ TEL <a href="tel:0366913484" style="color:#C49A3C;font-weight:600;">03-6691-3484</a> まで直接ご連絡ください。<div style="margin-top:14px;"><a href="' + mailto + '" style="display:inline-block;padding:13px 30px;background:#C49A3C;color:#ffffff;text-decoration:none;border-radius:4px;font-weight:600;">&#9993; メールで送信する</a></div>';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+})();
+</script>
+
+
 
 <!-- ScienceX Footer — Wix HTML embed用 self-contained -->
 <style>
 
-  .scix-footer * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
+  .scix-footer * { margin: 0; padding: 0; box-sizing: border-box; }
   .scix-footer {
-    background-color: #1F2A48;
-    color: rgba(255,255,255, 0.85);
-    font-family: 'Noto Sans JP', sans-serif;
-    font-weight: 300;
-    font-size: 12.5px;
-    line-height: 1.9;
-    padding: 44px 28px 32px;
-    width: 100%;
+    background-color: #1F2A48; color: rgba(255,255,255, 0.85);
+    font-family: 'Noto Sans JP', sans-serif; font-weight: 300;
+    font-size: 12.5px; line-height: 1.9; padding: 44px 28px 32px; width: 100%;
   }
-
-  .scix-footer-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 28px;
-  }
-
-  .scix-footer-logo img {
-    height: 48px;
-    width: auto;
-    display: block;
-    opacity: 0.95;
-  }
-
-  .scix-footer-info {
-    text-align: center;
-  }
-
+  .scix-footer-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .scix-footer-logo img { height: 48px; width: auto; display: block; opacity: 0.95; }
+  .scix-footer-info { text-align: center; }
   .scix-footer-copyright {
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    color: rgba(255,255,255, 0.55);
-    margin-top: 20px;
+    font-size: 11px; letter-spacing: 0.04em;
+    color: rgba(255,255,255, 0.55); margin-top: 20px;
   }
-
-  .scix-footer-company {
-    font-size: 12.5px;
-    line-height: 2;
-    color: rgba(255,255,255, 0.8);
-  }
-
+  .scix-footer-company { font-size: 12.5px; line-height: 2; color: rgba(255,255,255, 0.8); }
   .scix-footer-company .company-name {
-    font-weight: 500;
-    font-size: 13.5px;
-    color: rgba(255,255,255, 0.92);
-    margin-bottom: 2px;
+    font-weight: 500; font-size: 13.5px;
+    color: rgba(255,255,255, 0.92); margin-bottom: 2px;
   }
-
   .scix-footer-company .representative {
-    margin-top: 4px;
-    color: rgba(255,255,255, 0.6);
-    font-size: 12px;
+    margin-top: 4px; color: rgba(255,255,255, 0.6); font-size: 12px;
   }
-
   .scix-footer-company a {
-    color: rgba(255,255,255, 0.8);
-    text-decoration: none;
+    color: rgba(255,255,255, 0.8); text-decoration: none;
     transition: color 0.2s ease;
   }
-
-  .scix-footer-company a:hover {
-    color: #C49A3C;
-  }
-
+  .scix-footer-company a:hover { color: #C49A3C; }
   .scix-footer-divider {
-    width: 60px;
-    border: none;
-    border-top: 1px solid rgba(255,255,255, 0.12);
-    margin: 0 auto;
+    width: 60px; border: none;
+    border-top: 1px solid rgba(255,255,255, 0.12); margin: 0 auto;
   }
 </style>
 
 <footer class="scix-footer">
   <div class="scix-footer-inner">
-
     <a href="https://www.scix.co.jp/" class="scix-footer-logo" aria-label="ScienceX ホーム">
       <img width="300" height="118"
         src="/img/logo-white.png"
@@ -1260,9 +596,7 @@ body {
         loading="lazy"
       />
     </a>
-
     <hr class="scix-footer-divider" />
-
     <div class="scix-footer-info">
       <div class="scix-footer-company">
         <div class="company-name">サイエンスエックス株式会社</div>
@@ -1273,11 +607,8 @@ body {
         <div class="representative">代表取締役 中島 晋也（工学博士）</div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
-        <a href="/grid-storage" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池事業のしくみ</a>
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
-        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
-        <a href="/sell-form" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
@@ -1285,23 +616,14 @@ body {
         <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
         <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
         <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
-        <!-- scix-ft-dest:begin -->
-        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/start/sell" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
-        <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>
-        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
-        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
-        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
-        <!-- scix-ft-dest:end -->
         <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
       </div>
       <div class="scix-footer-copyright">
         &copy; 2025–2026 Science X Inc. All Rights Reserved.
       </div>
     </div>
-
   </div>
 </footer>
 </body>

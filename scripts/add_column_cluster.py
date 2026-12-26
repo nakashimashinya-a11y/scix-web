@@ -13,7 +13,7 @@
 
 プレスリリースの記事（目次の表の "kind": "release"・2026-12-26）は、本文末の1行は置き、柱の頁のパンくずの段は置かない（画面は ホーム › ナレッジ › プレスリリース › 題）。
 まとまり9個は、2026-11-22 のコラムの棚卸し（U4_clusters.csv）のとおり。柱の頁は新しい5本（scripts/build_guides.py）と、
-今ある4本（/column-jcstar・/grid-storage〔英語は /en/primer・中国語は /zh-primer〕・/column-study-reply・/column-tax）。
+今ある4本（/column-jcstar・/qa〔英語は /en/market-entry-guide・中国語は /zh-guide-japan-bess-market〕・/column-study-reply・/column-tax）。
 
     python3 scripts/add_column_cluster.py            # 書き換える
     python3 scripts/add_column_cluster.py --check    # 書き換えずに、ずれているかだけ見る（ずれていれば 1）
@@ -71,7 +71,7 @@ CLUSTERS = {
            "noise noise-distance noise-local noise-measure noise-schedule hazard-eal land-zoning land-value land-buyback land-lease land-contract land-permit land-farmland land-tax land-size land-distance four-labels om bess-insurance om-engineer om-workload om-downtime om-replace om-network om-fire bess-insurance-amount bess-insurance-bi bess-insurance-claim hazard-eal-calc hazard-eal-quake hazard-eal-check "
            "cubicle-transformer cubicle-transformer-cubicle cubicle-transformer-transformer cubicle-transformer-siting "
            "cubicle-transformer-law cubicle-transformer-supply cubicle-transformer-future cubicle-transformer-protection cubicle-transformer-standards cubicle-transformer-ehv cubicle-transformer-efficiency cubicle-transformer-life cubicle-transformer-inrush cubicle-transformer-grounding cubicle-transformer-clearance cubicle-transformer-disaster cubicle-transformer-oil cubicle-transformer-renewal cubicle-transformer-world cubicle-transformer-import cubicle-transformer-monitoring cubicle-transformer-sst"),
-    "C9": ({"ja": "/grid-storage", "en": "/en/primer", "zh": "/zh-primer"},
+    "C9": ({"ja": "/qa", "en": "/en/market-entry-guide", "zh": "/zh-guide-japan-bess-market"},
            " ".join(["somosomo somosomo-2 somosomo-3 somosomo-4 somosomo-5 somosomo-6 somosomo-7 somosomo-nuclear somosomo-8 somosomo-9 somosomo-10 somosomo-11 somosomo-12 somosomo-13 somosomo-14 somosomo-15 somosomo-16 somosomo-17 somosomo-18 somosomo-19 somosomo-20"] + [f"somosomo-{i}" for i in range(2, 21)])),
 }
 LABEL = {"ja": "このテーマの全体像: ", "en": "The big picture on this topic: ", "zh": "本主题的全貌："}
