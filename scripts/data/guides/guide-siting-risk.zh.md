@@ -1,7 +1,7 @@
 ---
 slug: guide-siting-risk
 lang: zh
-title: 储能电站的噪声与选址风险｜灾害·运维·保险｜ScienceX
+title: 日本储能电站的噪声与选址风险｜灾害·运维·保险｜ScienceX
 h1: 电网侧储能电站的噪声与选址风险 —— 灾害·运维·保险，一页看全
 description: 日本电网侧储能电站的噪声纠纷、淹没等灾害（EAL）、停运时直流侧由谁来修、保险怎么配，以及购买前的现场核查。依本公司专栏汇成一页。
 columns: zh-column-four-labels, zh-column-noise, zh-column-hazard-eal, zh-column-om, zh-column-bess-insurance, zh-column-buyer-check

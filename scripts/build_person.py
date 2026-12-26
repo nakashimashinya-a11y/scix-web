@@ -100,9 +100,9 @@ T = {
     ),
     "en": dict(
         html_lang="en", og_locale="en_US", home=("Home", "/en"),
-        title="Shinya Nakashima, Ph.D. | Balancing Market and BESS Deals | ScienceX",
+        title="Shinya Nakashima, Ph.D. | Japan Balancing Market, BESS | ScienceX",
         desc=("Shinya Nakashima, Ph.D. (Eng.), head of Science X Inc., reads Japan's balancing market prices and battery storage deals "
-              "through published data. Topics, data, media coverage and career."),
+              "through published data."),
         label="Representative Director, Ph.D. (Eng.)", name="Shinya Nakashima", yomi="中島 晋也（なかしま しんや）",
         lead="An engineer with a Ph.D. who reads Japan's balancing market prices and battery storage deals through published numbers.",
         org="Representative Director, Science X Inc.", li="LinkedIn ↗",
@@ -153,7 +153,7 @@ T = {
     ),
     "zh": dict(
         html_lang="zh-CN", og_locale="zh_CN", home=("首页", "/zh"),
-        title="中岛晋也（工学博士）｜辅助服务市场与储能电站买卖｜ScienceX",
+        title="中岛晋也（工学博士）｜日本辅助服务市场与储能买卖｜ScienceX",
         desc=("Science X Inc. 代表董事、工学博士中岛晋也的介绍页。他用公开的数字解读日本辅助服务市场的价格与储能电站的买卖。"
               "可讲的主题、持续发布的数据、媒体报道、经历，以及采访与演讲的联系方式。"),
         label="代表董事・工学博士", name="中岛晋也", yomi="中島 晋也（なかしま しんや）／ Shinya Nakashima",

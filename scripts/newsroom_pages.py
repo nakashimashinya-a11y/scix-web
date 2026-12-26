@@ -520,7 +520,10 @@ def render_page(r: dict, body: dict, c: dict) -> str:
     url = BASE + path
     list_path = "/en/newsroom" if lg == "en" else "/newsroom"
     title = r["title"]
-    desc = describe(body)
+    # 検索の題と説明を別に決めた本（英語の頁なのに配信の題が日本語から始まる物）。頁の h1 と NewsArticle の headline は配信の題のまま。
+    desc = r.get("head_desc") or describe(body)
+    head_title = r.get("head_title") or f"{title}{g['pipe']}{g['brand']}"
+    og_title = r.get("head_title") or title
     date = c["date"](r["date"], lg)
     published = body.get("published") or f"{r['date']}T00:00:00{JST}"
     posted = body.get("posted") or r["date"]
@@ -579,13 +582,13 @@ def render_page(r: dict, body: dict, c: dict) -> str:
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- scripts/build_newsroom.py が scripts/data/newsroom/ の releases.json と body/{r['id']}.json から作る頁（手で直さない） -->
-<title>{e(title)}{e(g['pipe'])}{e(g['brand'])}</title>
+<title>{e(head_title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{url}">
 {alts}
 <meta property="og:type" content="article">
-<meta property="og:title" content="{e(title)}">
+<meta property="og:title" content="{e(og_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{li['og_locale']}">
@@ -594,7 +597,7 @@ def render_page(r: dict, body: dict, c: dict) -> str:
 <meta property="article:published_time" content="{published}">
 <meta property="article:modified_time" content="{modified_dt}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:title" content="{e(og_title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{og_img}">
 <link rel="alternate" type="application/rss+xml" title="ScienceX" href="/feed.xml">

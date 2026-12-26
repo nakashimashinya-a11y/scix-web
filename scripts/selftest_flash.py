@@ -44,7 +44,7 @@ TITLES = {  # 題・説明・h1（render の中の文字列と同じ＝変えた
     ("en", "old"): ("Daily Outlook: Japan EPRX and JEPX figures | ScienceX",
                     "Japan's latest EPRX balancing and JEPX wholesale figures, re-fetched every morning: daily charts from the 1st of the month in the same format as the "
                     "monthly issue, plus tables for the month so far, the latest day and last month."),
-    ("en", "v2o"): ("Japan Balancing Market Outlook by Area, Daily EPRX/JEPX | ScienceX",
+    ("en", "v2o"): ("Japan Balancing Market Outlook by Area: EPRX, JEPX | ScienceX",
                     "Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and 1–4 weeks ahead, plus daily EPRX "
                     "and JEPX figures. Sources and CSV."),
 }

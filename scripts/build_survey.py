@@ -541,7 +541,7 @@ def texts(d, lang):
         ]
     else:
         ym = en_ym(d["issue"])
-        title = f"Chikudensho Market Survey, {MON[int(d['issue'][5:7]) - 1]} {d['issue'][:4]}: Japan BESS Listings | ScienceX"   # 題70字・説明155字の内
+        title = f"Japan BESS Listings, {MON[int(d['issue'][5:7]) - 1]} {d['issue'][:4]} | Chikudensho Market Survey"   # 題65字・説明155字の内
         sub = f"{nl} battery storage projects are for sale. Apply all of one buyer's conditions and a median of {all_med} remain."
         desc = (f"As of {en_day(d['asOf'])}: of {nl} battery storage projects for sale in Japan, a median of {all_med} meet "
                 f"all conditions of one buyer request. Charts and CSV.")

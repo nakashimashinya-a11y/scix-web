@@ -1,9 +1,9 @@
 ---
 slug: guide-capacity-lda
 lang: en
-title: Japan Capacity Market, LDA & Tolling Guide | ScienceX
+title: Japan Capacity Market, LTDA (LDA) & Tolling Guide | ScienceX
 h1: Capacity Market, LDA, Tolling and Full Merchant — How a Battery's Long-Term Revenue Is Built in Japan
-description: Japan capacity market prices, LDA 20-year income and award rates, tolling and full merchant, in one guide.
+description: Japan capacity market prices, LTDA (LDA) 20-year income and award rates, tolling and full merchant contracts for grid batteries, in one guide.
 columns: en/column-capacity-market, en/column-capacity-market-battery, en/column-capacity-market-rules, en/column-lda, en/column-lda-rounds, en/column-auction, en/column-merchant, en/column-long-term-contract
 published: 2026-11-22
 modified: 2026-12-26
