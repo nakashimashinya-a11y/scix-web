@@ -6,8 +6,9 @@ name: Python 3.9 で全スクリプトが import できるか
 # 2026-09-20 に web-metrics と web-weekly が初回走行でこれで落ちた。ここで先に止める。
 
 on:
+  # PR は全部で走らせる: Vercel の下見を止めたので（vercel.json の git.deploymentEnabled・2026-12-26 中島「止める」・1日の配信の上限を本番に使う）、
+  # 頁だけの PR に付く検査がこれ1つになる。検査が1つも無いと press_after.py merge が待ち続けて止まる
   pull_request:
-    paths: ['scripts/**']
   push:
     branches: [main]
     paths: ['scripts/**']
