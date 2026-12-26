@@ -268,7 +268,7 @@
 
   @media (max-width: 900px) {
     .contact-grid { grid-template-columns: 1fr; }
-    .sidebar { order: -1; }
+    .sidebar { order: 1; }
     .form-card { padding: 36px 28px; }
     .form-row { grid-template-columns: 1fr; }
     .hero-title { font-size: 28px; }
@@ -388,7 +388,7 @@
             <label>Inquiry Type<span class="required">*</span></label>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Sell (project / rights)" data-intent="seller" required>Sell (project / rights)</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Buy" data-intent="buyer">Buy</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Other (media, suppliers, partnership, referral)" data-intent="other">Other (media, suppliers, partnership, referral)</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Other (investment, media, suppliers, partnership, referral)" data-intent="other">Other (investment, media, suppliers, partnership, referral)</span>
             <p class="inquiry-error" id="inquiryError" role="alert" hidden>Please choose one inquiry type.</p>
           </div>
 
@@ -589,8 +589,28 @@ function formToObject(form) {
   return out;
 }
 
+// 送れなかった時: 入れた物を消さずに、同じ中身をメールで送れるようにする（日本語の頁の showMailFallback と同じ役）
+function showMailFallback(form) {
+  var data = intake.collect(formToObject(form)), lines = [];
+  for (var k in data) {
+    if (k.charAt(0) === '_' || /^(persona|intent|pid|source_page|upload_batch)$/.test(k) || !data[k]) continue;
+    lines.push((intake.labels[k] || k) + ': ' + data[k]);
+  }
+  var box = document.getElementById('formFallback');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'formFallback';
+    box.setAttribute('role', 'alert');
+    box.style.cssText = 'margin-top:20px;padding:18px 20px;border:1px solid #E6E6E6;border-left:4px solid #C2560A;border-radius:8px;background:#FFFBF3;color:#1F2A48;font-size:15px;line-height:1.8';
+    form.appendChild(box);
+  }
+  box.innerHTML = '<p style="margin:0 0 10px">Our server did not respond, so your message has not been sent. Everything you typed is still in the form.</p><a class="submit-btn" style="display:inline-flex;width:auto;text-decoration:none">Send the same details by email →</a><p style="margin:10px 0 0">Or write to <a href="mailto:s@scix.co.jp" style="color:#1F2A48;font-weight:700">s@scix.co.jp</a></p>';
+  box.querySelector('a').href = 'mailto:s@scix.co.jp?subject=' + encodeURIComponent('Inquiry (' + (data.company || data.name || '') + ')') + '&body=' + encodeURIComponent(lines.join('\n'));
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 // 送信は同じドメインの /api/contact へ（vercel.json の rewrite で DR2 の受け口へ中継）。
-// 失敗・例外・25秒の無応答は知らせてメールを案内する（「Submitting...」のまま止めない）。
+// 失敗・例外・25秒の無応答は、メールで送る道に切り替える（「Submitting...」のまま止めない）。
 document.getElementById('contactForm').addEventListener('submit', function(e) {
   e.preventDefault();
   var form = this;
@@ -604,7 +624,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
     if (settled) return;
     settled = true;
     try { if (window.gtag) gtag('event', 'form_error', { form_type: 'contact', reason: reason }); } catch (_) {}
-    alert('Submission failed. Please try again, or email us at s@scix.co.jp.\n(' + reason + ')');
+    showMailFallback(form);
     btn.innerHTML = origHTML;
     btn.style.opacity = '1';
     btn.disabled = false;
@@ -639,6 +659,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
         try {
           if (window.gtag) gtag('event', 'generate_lead', { form_type: 'contact', intent: _intent, page_lang: (document.documentElement.lang || 'en'), transport_type: 'beacon' });
         } catch (e) {}
+        try { sessionStorage.setItem('scix_reply_to', form.elements.email.value.trim()); } catch (e) {}   // お礼の頁に、お返事の宛先を出すため（このタブの中だけ）
         window.location.href = '/en/thanks' + (_intent === 'seller' ? '?intent=seller' : '');
       } else {
         throw new Error('response');

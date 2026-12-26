@@ -3,11 +3,11 @@
    送る頁（/request・/en/request・/zh-request）: 住所の記号で欄を選んだ形にし、お問い合わせと同じ受け口 /api/contact へ送る。 */
 (function () {
   var TXT = {
-    ja: { none: '条件を1つ以上選ぶか、ひとことをお書きください。', busy: '送信中...', doneH: '条件を受け付けました', done: '条件に合う案件を3件まで選び、原則1営業日以内に、書いていただいたメールアドレスへお返しします。', more: '売り案件の一覧を見る →', url: 'https://dealroom.scix.co.jp/',
+    ja: { none: '条件を1つ以上選ぶか、ひとことをお書きください。', busy: '送信中...', doneH: '条件を受け付けました', done: '条件に合う案件を3件まで選び、原則1営業日以内に、書いていただいたメールアドレスへお返しします。', to: 'お返事の宛先: ', late: '受付の自動メールはお送りしていません。1営業日を過ぎても届かない時や、宛先が違っている時は、s@scix.co.jp へお知らせください。', more: '売り案件の一覧を見る →', url: 'https://dealroom.scix.co.jp/',
       fail: '送信サーバーが一時的に応答していません。お手数ですが、下のリンクからメールでお送りください（書いていただいた内容は本文に入ります）。', mail: 'メールで送る →' },
-    en: { none: 'Please choose at least one condition or write a short note.', busy: 'Sending...', doneH: 'We have received your criteria', done: 'We will pick up to three matching projects and reply to your email, normally within one business day.', more: 'Browse projects for sale →', url: 'https://dealroom.scix.co.jp/en',
+    en: { none: 'Please choose at least one condition or write a short note.', busy: 'Sending...', doneH: 'We have received your criteria', done: 'We will pick up to three matching projects and reply to your email, normally within one business day.', to: 'We will reply to: ', late: 'We do not send an automatic confirmation email. If the address is wrong, or you have not heard from us after one business day, please write to s@scix.co.jp.', more: 'Browse projects for sale →', url: 'https://dealroom.scix.co.jp/en',
       fail: 'Our server is not responding right now. Please use the link below to send the same details by email.', mail: 'Send by email →' },
-    zh: { none: '请至少选择一个条件，或填写补充说明。', busy: '发送中...', doneH: '已收到您的条件', done: '我们最多挑选3个符合条件的项目，原则上在1个工作日内回复到您填写的邮箱。', more: '查看在售项目（英文）→', url: 'https://dealroom.scix.co.jp/en',
+    zh: { none: '请至少选择一个条件，或填写补充说明。', busy: '发送中...', doneH: '已收到您的条件', done: '我们最多挑选3个符合条件的项目，原则上在1个工作日内回复到您填写的邮箱。', to: '回复邮箱：', late: '我们不会自动发送确认邮件。如果邮箱有误，或超过1个工作日仍未收到回复，请联系 s@scix.co.jp。', more: '查看在售项目（英文）→', url: 'https://dealroom.scix.co.jp/en',
       fail: '服务器暂时没有响应。请点击下方链接，用邮件发送相同内容。', mail: '用邮件发送 →' }
   };
   var LANG_JA = { ja: '日本語', en: '英語', zh: '中国語' };
@@ -106,7 +106,10 @@
           var d = document.getElementById('rqDone'), h = document.createElement('h2'), p = document.createElement('p'), a = document.createElement('a');
           h.textContent = tx.doneH; p.textContent = tx.done; a.textContent = tx.more; a.href = tx.url; a.target = '_top'; a.className = 'rq-go';
           a.setAttribute('data-cta', 'request-done'); a.setAttribute('data-cta-target', 'market');
-          d.appendChild(h); d.appendChild(p); d.appendChild(a);
+          var t = document.createElement('p'), l = document.createElement('p');
+          t.textContent = tx.to; t.appendChild(document.createElement('b')).textContent = email; t.style.overflowWrap = 'anywhere';
+          l.textContent = tx.late;
+          d.appendChild(h); d.appendChild(p); d.appendChild(t); d.appendChild(l); d.appendChild(a);
           form.hidden = true; d.hidden = false; d.focus();
           try { d.scrollIntoView({ block: 'center' }); } catch (e) {}
         })

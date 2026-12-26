@@ -29,7 +29,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>お問い合わせありがとうございます | ScienceX</title>
-<meta name="description" content="お問い合わせを受け付けました。内容を確認の上、担当よりご連絡いたします。">
+<meta name="description" content="お問い合わせを受け付けました。内容を確認の上、代表の中島よりメールでお返事します。">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://www.scix.co.jp/thanks">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/thanks">
@@ -38,14 +38,14 @@
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/thanks">
 <meta property="og:type" content="website">
 <meta property="og:title" content="お問い合わせありがとうございます | ScienceX">
-<meta property="og:description" content="お問い合わせを受け付けました。内容を確認の上、担当よりご連絡いたします。">
+<meta property="og:description" content="お問い合わせを受け付けました。内容を確認の上、代表の中島よりメールでお返事します。">
 <meta property="og:url" content="https://www.scix.co.jp/thanks">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="お問い合わせありがとうございます | ScienceX">
-<meta name="twitter:description" content="お問い合わせを受け付けました。内容を確認の上、担当よりご連絡いたします。">
+<meta name="twitter:description" content="お問い合わせを受け付けました。内容を確認の上、代表の中島よりメールでお返事します。">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -313,6 +313,10 @@
       justify-content: center;
     }
   }
+  /* お返事の宛先と、届かない時の知らせ方 */
+  .reply-note { margin: 0 0 24px; padding: 14px 18px; border-radius: 12px; background: #FFF6EC; color: #1F2A48; font-size: 15px; line-height: 1.8; text-align: left; }
+  .reply-note b { overflow-wrap: anywhere; }
+  .reply-note a { color: #1F2A48; font-weight: 700; }
 </style>
 <link rel="stylesheet" href="/theme.css">
 </head>
@@ -330,19 +334,24 @@
     </div>
 
     <h1>お問い合わせありがとうございます</h1>
-    <p class="lead">お問い合わせ内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、担当よりご連絡いたします。</p>
+    <p class="lead">お問い合わせ内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、代表の中島よりメールでお返事します。</p>
 
     <div class="divider"></div>
+
+    <div class="reply-note">
+      <p id="replyTo" hidden style="margin:0 0 6px">お返事の宛先: <b></b><br>違っている時は、もう一度お送りください。</p>
+      <p style="margin:0">受付の自動メールはお送りしていません。1営業日を過ぎてもお返事が届かない時は、迷惑メールの箱をご確認のうえ、<a href="mailto:s@scix.co.jp">s@scix.co.jp</a> か <a href="tel:0366913484">03-6691-3484</a> へお知らせください。</p>
+    </div>
 
     <div class="next-steps">
       <h3>今後の流れ</h3>
       <div class="step-item">
         <span class="step-num">1</span>
-        <span class="step-text">内容を確認の上、<strong>担当者よりメールまたはお電話</strong>でご連絡いたします</span>
+        <span class="step-text">いただいた内容を読み、<strong>メール</strong>でお返事します</span>
       </div>
       <div class="step-item">
         <span class="step-num">2</span>
-        <span class="step-text">ご要望に応じて<strong>詳細資料・収支シミュレーション</strong>をお送りします</span>
+        <span class="step-text">ご要望に応じて<strong>資料</strong>をお送りします</span>
       </div>
       <div class="step-item">
         <span class="step-num">3</span>
@@ -355,14 +364,24 @@
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         トップページへ戻る
       </a>
-      <a href="https://www.scix.co.jp/transfer" class="btn-secondary">
+      <a href="https://www.scix.co.jp/company" class="btn-secondary">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        系統蓄電池事業を見る
+        会社案内を見る
       </a>
     </div>
 
   </div>
 </main>
+
+<script>
+// お返事の宛先（問い合わせの頁が、このタブの控えに置いた物）を出して、控えは消す
+(function () {
+  var v = '';
+  try { v = sessionStorage.getItem('scix_reply_to') || ''; sessionStorage.removeItem('scix_reply_to'); } catch (e) {}
+  var p = document.getElementById('replyTo');
+  if (v && p) { p.querySelector('b').textContent = v; p.hidden = false; }
+})();
+</script>
 
 <script>
 // 送信後の案内を用件別に差し替える。
@@ -377,18 +396,18 @@
   var P = {
     buyer: {
       h: 'お問い合わせありがとうございました',
-      lead: '内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、代表の中島よりご返信します。',
+      lead: '内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、代表の中島よりメールでご返信します。',
       steps: [
         ['ご関心の案件について、<strong>公開していない情報</strong>を含めてお返しします', ''],
         ['ご希望の管内・規模・連系の時期をうかがい、<strong>合う案件を他にもお出しします</strong>', ''],
         ['価格と資料は、蓄電所マーケットの<strong>無料登録</strong>（秘密保持の誓約に同意）のあとにご覧いただけます', ''],
-        ['ご希望があれば、<strong>売主とのオンライン面談（Zoom）</strong>を当社が組みます。質問はその場で片づきます', '']
+        ['ご希望があれば、<strong>売主とのオンライン面談（Zoom）</strong>を当社が組みます。質問は、その場で売主に聞けます', '']
       ],
       sub: ['https://dealroom.scix.co.jp/', '蓄電所マーケットで案件を見る →']
     },
     investor: {
       h: 'お問い合わせありがとうございました',
-      lead: '内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、代表の中島よりご返信します。',
+      lead: '内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、代表の中島よりメールでご返信します。',
       steps: [
         ['ご検討の形（<strong>1棟で持つ／まとめて出資する</strong>）をうかがいます', ''],
         ['決算期と受電の時期から、<strong>間に合う案件</strong>を絞ってご案内します', ''],
@@ -398,17 +417,17 @@
     },
     seller: {
       h: 'お問い合わせありがとうございました',
-      lead: '内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、代表の中島よりご返信します。',
+      lead: '内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、代表の中島よりメールでご返信します。',
       steps: [
-        ['所在地・出力・概算の工事費負担金から、<strong>机上で確認</strong>します', ''],
-        ['お出しいただきたい書類（接続検討の回答書・登記・負担金の証憑など）を<strong>一覧でお送りします</strong>', ''],
-        ['売主様と直接お話しできることを条件に、<strong>買い手にお声がけ</strong>します', '']
+        ['いただいた内容と資料を読んで、<strong>当社が買い取るか、買い手におつなぎするか</strong>をお返事します', ''],
+        ['まだ足りない書類（接続検討の回答書・登記・工事費負担金の支払いの控えなど）があれば、<strong>一覧にしてお願いします</strong>', ''],
+        ['進めると決まったら、<strong>買い手にお声がけ</strong>し、面談の日程をご相談します', '']
       ],
       sub: ['/company', '会社案内を見る']   // 2026-12-24: 売る方の画面には市場の行き先を出さない（資料を頼んだ未登録の方も通る）
     },
     other: {
       h: 'お問い合わせありがとうございました',
-      lead: '内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、代表の中島よりご返信します。',
+      lead: '内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、代表の中島よりメールでご返信します。',
       steps: [
         ['ご提案・ご紹介の内容を確認します', ''],
         ['お取り組みの形と、<strong>すでにある実績</strong>をうかがいます', ''],
