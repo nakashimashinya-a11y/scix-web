@@ -51,7 +51,7 @@
       ]
     },
     {
-      "source": "/(en/)?research/(.*)\\.png",
+      "source": "/research/(.*)\\.(png|svg|webp)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "source": "/(en/)?research/(.*)\\.svg",
+      "source": "/en/research/(.*)\\.(png|svg|webp)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -96,11 +96,20 @@
       ]
     },
     {
-      "source": "/header.js",
+      "source": "/(header|site-cards|earn-road|market-strip).js",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
+          "value": "public, max-age=600, stale-while-revalidate=3600"
+        }
+      ]
+    },
+    {
+      "source": "/(theme|market-promo).css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600, stale-while-revalidate=3600"
         }
       ]
     }

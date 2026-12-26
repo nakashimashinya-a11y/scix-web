@@ -4,7 +4,7 @@
      Single source of truth for all pages.
 
      2026-11-23: 上の帯を「ロゴ固定＋蓄電所マーケットのまとまり」に組み替えた（中島「サブメニューを押さないと展開しないのが動きが嫌だ」「サイエンスエックスのロゴは左上固定で変えずに…」「買いたい売りたいが他のメニューとならびすぎ…会社の主体は蓄電所マーケット」）。
-       ・左上は ScienceX のロゴ（/img/logo-navy.png・高さ38px）で固定。蓄電所マーケット側の帯も同じ画像・同じ位置・同じ大きさにする（行き先は会社サイトのトップ・英語は /en）。
+       ・左上は ScienceX のロゴ（/img/logo-navy.webp・高さ38px）で固定。蓄電所マーケット側の帯も同じ画像・同じ位置・同じ大きさにする（行き先は会社サイトのトップ・英語は /en）。
        ・ロゴのすぐ右に、角丸の1つの枠（.scix-mg）で「蓄電所マーケット」のまとまり: 印と名前（マーケットのトップへ）→ 買いたい → 売りたい。ほかの札より一段強い。
        ・細い区切りのあと、ナレッジ・市場リサーチ・会社案内・お問い合わせを一段軽く（普通の太さ・地色なし・絵なし）。
        ・引き出しのある札（買いたい・売りたい・ナレッジ・市場リサーチ）は、札そのものが頁へのリンク。マウス（hover あり・広い帯）は合わせると開き押すと頁へ、
@@ -516,14 +516,6 @@
     '\n@media(max-width:389px){.scix-header.has-hl .scix-lang a{padding:4px}.scix-header.has-hl .scix-flag{width:22px;height:15px}}' +
     '\n@media(max-width:374px){.scix-header.has-hl .scix-header-inner{padding:0 16px}}' +
     '\n@media(max-width:359px){.scix-header.has-hl .scix-header-inner{padding:0 12px}.scix-header.has-hl .scix-lang{margin-right:6px}.scix-header.has-hl .scix-lang a{padding:4px 3px}.scix-header.has-hl .scix-flag{width:20px;height:13px}.scix-header.has-hl a.scix-hl{margin-right:8px;padding:0 5px;font-size:11px}}';
-  // 中国語の頁で Noto Sans SC を読んでいない頁（zh-faq・zh-glossary・zh-qa）には、帯の字のためにここで読む
-  if (isZh && !document.querySelector('link[href*="Noto+Sans+SC"]')) {
-    var scLink = document.createElement('link');
-    scLink.rel = 'stylesheet';
-    scLink.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800;900&display=swap';
-    document.head.appendChild(scLink);
-  }
-
   // 2026-11-23 ログインの持ち越し（中島「サイエンスのTOPに行くとログアウトする仕様はおかしい。ログインしたままにして。」・中身は下の 2b）:
   // 蓄電所マーケットにログイン中の人は、上の帯・畳んだメニュー・下の帯の「ログイン」「無料で登録」を、人の印（頭文字）と名前・ログアウトに替える。
   // 印（localStorage）がある間（data-mkt-signed="guess"）は「ログイン」「無料で登録」を見えなくし（幅は保つ）、答えで決め直す。登録を促す一行（.hm-pr）と一覧の帯（tr.pj-band）はログイン中は出さない。
@@ -940,7 +932,7 @@
   header.innerHTML = [
     '<div class="scix-header-overlay" id="scix-header-overlay"></div>',
     '<div class="scix-header-inner">',
-    '  <a href="' + logoHref + '" class="scix-header-logo"><img src="/img/logo-navy.png" alt="ScienceX" width="91" height="36" decoding="async"></a>',
+    '  <a href="' + logoHref + '" class="scix-header-logo"><img src="/img/logo-navy.webp" alt="ScienceX" width="91" height="36" decoding="async"></a>',
     '  <nav class="scix-header-nav" id="scix-header-nav" aria-label="' + navLabel + '">',
          nav[0],   // 蓄電所マーケットのまとまり（畳んだメニューでは一番上）
          authHtml('scix-auth-m'),   // 畳んだメニューだけ（広い帯では右端の .scix-auth）
@@ -2207,7 +2199,7 @@
       ft.classList.add('scix-ft');
       ft.innerHTML = '<div class="scix-ft-in">' +
         '<div class="scix-ft-top">' +
-          '<a href="' + logoHref + '" class="scix-ft-logo"><img src="/img/logo-navy.png" alt="ScienceX" width="97" height="38" loading="lazy" decoding="async"></a>' +
+          '<a href="' + logoHref + '" class="scix-ft-logo"><img src="/img/logo-navy.webp" alt="ScienceX" width="97" height="38" loading="lazy" decoding="async"></a>' +
           mg + auth +
         '</div>' +
         '<nav class="scix-ft-cols n' + Math.min(Math.max(ncol, 2), 5) + '" aria-label="' + (isEn ? 'Site map' : (isZh ? '网站导航' : 'サイトの案内')) + '">' + colsHtml + '</nav>' +

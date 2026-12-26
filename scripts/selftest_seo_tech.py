@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""頁の技術の側の部品の自己検査（x-default・図を軽くする・報道資料室のリンクの今の行き先・前後の発表・書式の頁の並び）。ネットは使わない。
+"""頁の技術の側の部品の自己検査（x-default・図を軽くする・報道資料室のリンクの今の行き先・前後の発表・書式の頁の並び・字の形の読み込みの本数）。ネットは使わない。
 
     python3 scripts/selftest_seo_tech.py
 """
+import glob
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -49,6 +51,23 @@ def main() -> int:
     hub, items = bt.load()
     sib = {x["slug"]: bt.siblings(x["slug"], hub["stages"]) for x in items}
     ok(all(v and k not in v and len(v) == len(set(v)) for k, v in sib.items()), "書式: どの頁にも、前後の仕事の書式がある（自分・重なりは無い）")
+
+    # 字の形（2026-12-26 1頁で 120〜140本を読んでいたのをやめた）: 日本語・中国語の字は端末の物・Google から読むのは数字と見出しの Inter Tight と、theme.css の Noto の2本（数字・英字／矢印）だけ
+    root = os.path.dirname(HERE)
+    bad = []
+    for base, dirs, files in os.walk(root):
+        dirs[:] = [x for x in dirs if not x.startswith(".") and x not in ("node_modules", "__pycache__")]
+        for f in files:
+            if f.endswith((".html", ".js", ".css")) or (f.endswith(".py") and base.startswith(HERE)):
+                s = open(os.path.join(base, f), encoding="utf-8", errors="ignore").read()
+                if re.search(r"fonts\.googleapis\.com/css2?\?[^\"'\s)]*Noto|family=Noto\+Sans", s) and f != os.path.basename(__file__):
+                    bad.append(os.path.relpath(os.path.join(base, f), root))
+    ok(not bad, "字の形: 日本語・中国語の字を Google から読む行が無い" + ("（%d枚: %s）" % (len(bad), "・".join(bad[:5])) if bad else ""))
+    css = open(os.path.join(root, "theme.css"), encoding="utf-8").read()
+    urls = set(re.findall(r"url\((https://fonts\.gstatic\.com/[^)]+)\)", css))
+    ok(len(urls) == 2 and all("unicode-range" in x for x in re.findall(r"@font-face\{[^}]*url\([^}]*\}", css)), "字の形: theme.css が読む字体は2本（数字・英字と矢印）だけ")
+    half = [f for f in glob.glob(os.path.join(root, "img/kn/*/*.webp")) if not os.path.exists(os.path.join(os.path.dirname(f), "480", os.path.basename(f)))]
+    ok(not half, "札の絵: 全部に半分の大きさの版がある（無い物 %d枚）" % len(half))
 
     ok(sp.shrink(b"x" * 10, "/nonexistent") == b"x" * 10, "図: 小さい物は触らない")
     try:

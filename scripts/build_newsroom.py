@@ -123,7 +123,7 @@ FILES = {"ja": "newsroom.html", "en": "en/newsroom.html"}
 NG = re.compile(r"手数料|利回り|IRR|成約|取扱高|取扱件数|先行買取|仕入|販売価格|売値|日本最大|業界初|No\.?\s?1|唯一|もうか|儲か|お得|確実|"
                 r"commission|brokerage fee|yield|track record|largest in Japan|first in the industry|guaranteed", re.I)
 
-FONT = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+FONT = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"
 
 L = {
     "ja": dict(

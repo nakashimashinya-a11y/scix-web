@@ -17,6 +17,31 @@
    ページの <style> の色の変数（--navy・--gold・--accent・--off-white…）も、ここで新しい色に置き換える。
    ====================================================== */
 
+/* 日本語の字は端末に入っている物を使う（Mac・iPhone＝ヒラギノ、Windows＝Noto・游ゴシック・メイリオ、Android＝Noto）。2026-12-26 まで Google から1頁 120〜140本・約1.2MB を読み、
+   届くたびに頁を組み直していた。名前「Noto Sans JP」は頁の側でそのまま使ってよい。数字・英字と矢印だけは Noto の2本を読む（端末の数字は幅が約1割広く、図の札からはみ出すため）。
+   数字と見出しの Inter Tight は各頁の頭で1本。日本語・中国語の字を Google から読む行を足さない（確かめ＝scripts/selftest_seo_tech.py）。中国語（Noto Sans SC）も同じ形（PingFang SC・Microsoft YaHei）。 */
+@font-face{font-family:"Noto Sans JP";font-weight:400;font-style:normal;src:local("Noto Sans JP"),local("NotoSansJP-Regular"),local("Noto Sans CJK JP"),local("NotoSansCJKjp-Regular"),local("HiraginoSans-W4"),local("HiraginoSans-W3"),local("YuGothic-Medium"),local("Yu Gothic Medium"),local("Meiryo")}
+@font-face{font-family:"Noto Sans JP";font-weight:500;font-style:normal;src:local("Noto Sans JP Medium"),local("NotoSansJP-Medium"),local("NotoSansCJKjp-Medium"),local("HiraginoSans-W5"),local("HiraginoSans-W4"),local("HiraginoSans-W3"),local("YuGothic-Medium"),local("Yu Gothic Medium"),local("Meiryo")}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-style:normal;src:local("Noto Sans JP Bold"),local("NotoSansJP-Bold"),local("NotoSansCJKjp-Bold"),local("HiraginoSans-W7"),local("HiraginoSans-W6"),local("YuGothic-Bold"),local("Yu Gothic Bold"),local("Meiryo Bold"),local("Meiryo-Bold")}
+@font-face{font-family:"Noto Sans JP";font-weight:800 900;font-style:normal;src:local("Noto Sans JP Black"),local("NotoSansJP-Black"),local("NotoSansCJKjp-Black"),local("HiraginoSans-W8"),local("HiraginoSans-W7"),local("HiraginoSans-W6"),local("YuGothic-Bold"),local("Yu Gothic Bold"),local("Meiryo Bold"),local("Meiryo-Bold")}
+@font-face{font-family:"Noto Sans JP";font-weight:400;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFYwQgP-FVthw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Noto Sans JP";font-weight:400;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFowwII2lcnk-AFfrgQrvWXpdFg3KXxAMsKMbdN.107.woff2) format("woff2");unicode-range:U+2192}
+@font-face{font-family:"Noto Sans JP";font-weight:500;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFYwQgP-FVthw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Noto Sans JP";font-weight:500;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFowwII2lcnk-AFfrgQrvWXpdFg3KXxAMsKMbdN.107.woff2) format("woff2");unicode-range:U+2192}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFYwQgP-FVthw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFowwII2lcnk-AFfrgQrvWXpdFg3KXxAMsKMbdN.107.woff2) format("woff2");unicode-range:U+2192}
+@font-face{font-family:"Noto Sans JP";font-weight:800 900;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFYwQgP-FVthw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Noto Sans JP";font-weight:800 900;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFowwII2lcnk-AFfrgQrvWXpdFg3KXxAMsKMbdN.107.woff2) format("woff2");unicode-range:U+2192}
+@font-face{font-family:"Noto Sans SC";font-weight:400;font-style:normal;src:local("Noto Sans SC"),local("NotoSansSC-Regular"),local("NotoSansCJKsc-Regular"),local("PingFangSC-Regular"),local("HiraginoSansGB-W3"),local("Microsoft YaHei"),local("MicrosoftYaHei")}
+@font-face{font-family:"Noto Sans SC";font-weight:500;font-style:normal;src:local("Noto Sans SC Medium"),local("NotoSansSC-Medium"),local("NotoSansCJKsc-Medium"),local("PingFangSC-Medium"),local("HiraginoSansGB-W3"),local("Microsoft YaHei"),local("MicrosoftYaHei")}
+@font-face{font-family:"Noto Sans SC";font-weight:700 900;font-style:normal;src:local("Noto Sans SC Bold"),local("NotoSansSC-Bold"),local("NotoSansCJKsc-Bold"),local("PingFangSC-Semibold"),local("HiraginoSansGB-W6"),local("Microsoft YaHei Bold"),local("MicrosoftYaHei-Bold")}
+@font-face{font-family:"Noto Sans SC";font-weight:400;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFYwQgP-FVthw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Noto Sans SC";font-weight:400;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFowwII2lcnk-AFfrgQrvWXpdFg3KXxAMsKMbdN.107.woff2) format("woff2");unicode-range:U+2192}
+@font-face{font-family:"Noto Sans SC";font-weight:500;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFYwQgP-FVthw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Noto Sans SC";font-weight:500;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFowwII2lcnk-AFfrgQrvWXpdFg3KXxAMsKMbdN.107.woff2) format("woff2");unicode-range:U+2192}
+@font-face{font-family:"Noto Sans SC";font-weight:700 900;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFYwQgP-FVthw.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Noto Sans SC";font-weight:700 900;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFowwII2lcnk-AFfrgQrvWXpdFg3KXxAMsKMbdN.107.woff2) format("woff2");unicode-range:U+2192}
+
 :root{
   --m-bg:#FFFCF5;
   --m-ink:#0B1530; --m-body:#24304A; --m-muted:#4A5568; --m-line:#E3E8F2;
@@ -487,7 +512,7 @@ section:not(:is(.hero,.cta,.f-hero,.kh,.contact-hero,.legal-hero,.article-header
 .scix-footer{background:#fff!important;background-image:none!important;margin-top:56px!important;padding:0!important;border:0!important;border-top:2px solid #1F2A48!important;border-radius:0!important;box-shadow:none!important;color:#24304A!important;font-weight:400!important;text-align:left!important}
 .scix-footer::before{display:none!important}
 .scix-footer-inner{max-width:none!important;margin:0!important;padding:34px 24px 22px!important;display:grid!important;gap:14px!important;justify-items:start!important;align-items:start!important}
-.scix-footer-logo{display:block!important;width:97px!important;height:38px!important;background:url(/img/logo-navy.png) no-repeat left center/auto 38px!important;font-size:0!important;line-height:0!important;color:transparent!important;overflow:hidden!important;text-decoration:none!important}
+.scix-footer-logo{display:block!important;width:97px!important;height:38px!important;background:url(/img/logo-navy.webp) no-repeat left center/auto 38px!important;font-size:0!important;line-height:0!important;color:transparent!important;overflow:hidden!important;text-decoration:none!important}
 .scix-footer-logo img,.scix-footer-logo .x{display:none!important}
 .scix-footer-divider{display:none!important}
 .scix-footer-info{text-align:left!important;display:flex!important;flex-direction:column!important;gap:12px!important}

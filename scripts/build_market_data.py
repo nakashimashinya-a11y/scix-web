@@ -454,7 +454,7 @@ FOOTER = """<footer class="scix-footer">
   </div>
 </footer>"""
 
-FONTS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"
 
 
 def head(title, desc, path, jsonld, robots="index,follow,max-image-preview:large"):
@@ -1916,7 +1916,7 @@ NEEDS_ZH = {"権利渡し": "权利转让", "完成渡し": "完工交付", "高
 NEEDS_ZH_FIELD = {"sale_type": "购买方式", "voltage": "电压", "grid_area": "希望的区域（可多选，累计）",
                   "cod": "希望的投运时间", "grid_stage": "电力手续阶段"}
 GROWTH_NOTE_ZH = "上线项目数量的增加，反映的是我们将项目录入一览的工作节奏（有些日子是集中录入），并不代表市场的增长。"
-FONTS_ZH = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+FONTS_ZH = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"
 
 
 def _zh_label(kind, v, table=False):
