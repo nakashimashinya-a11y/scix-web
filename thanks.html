@@ -158,14 +158,14 @@
     letter-spacing: 1px;
   }
 
-  .thanks-card .lead {
+  .thanks-card .thanks-lead {
     font-size: 15px;
     color: var(--text-secondary);
     line-height: 1.9;
     margin-bottom: 36px;
   }
 
-  .thanks-card .lead strong {
+  .thanks-card .thanks-lead strong {
     color: var(--navy);
     font-weight: 500;
   }
@@ -334,13 +334,13 @@
     </div>
 
     <h1>お問い合わせありがとうございます</h1>
-    <p class="lead">お問い合わせ内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、代表の中島よりメールでお返事します。</p>
+    <p class="thanks-lead"><!-- class を lead にしない: パソコンで header.js が「続きを読む」に畳み、返事の時期が隠れる -->お問い合わせ内容を受け付けました。<br>原則<strong>1営業日以内</strong>に、代表の中島よりメールでお返事します。</p>
 
     <div class="divider"></div>
 
     <div class="reply-note">
       <p id="replyTo" hidden style="margin:0 0 6px">お返事の宛先: <b></b><br>違っている時は、もう一度お送りください。</p>
-      <p style="margin:0">受付の自動メールはお送りしていません。1営業日を過ぎてもお返事が届かない時は、迷惑メールの箱をご確認のうえ、<a href="mailto:s@scix.co.jp">s@scix.co.jp</a> か <a href="tel:0366913484">03-6691-3484</a> へお知らせください。</p>
+      <p style="margin:0">受付の自動メールはお送りしていません。1営業日を過ぎてもお返事が届かない時は、迷惑メールの箱をご確認のうえ、<a href="mailto:s@scix.co.jp">s@scix.co.jp</a> か <a href="tel:0366913484" style="white-space:nowrap">03-6691-3484</a> へお知らせください。</p>
     </div>
 
     <div class="next-steps">
@@ -446,7 +446,7 @@
 
   var h1 = card.querySelector('h1');
   if (h1) h1.textContent = c.h;
-  var lead = card.querySelector('.lead');
+  var lead = card.querySelector('.thanks-lead');
   if (lead) lead.innerHTML = c.lead;
 
   var ns = card.querySelector('.next-steps');
