@@ -121,9 +121,10 @@ REPO = Path(os.environ.get("SCIX_WEB_REPO", Path.cwd()))
 ALLOWED_HTML = re.compile(r"^(en/)?[a-z0-9-]+\.html$|^zh-[a-z0-9-]+\.html$")
 FORBIDDEN = {"docs/seo-change-log.md", "fund.html", "contact.html", "request.html", "en/request.html", "zh-request.html", "sell-form.html", "thanks.html", "privacy.html", "404.html",
              "en/contact.html", "en/thanks.html", "en/projects.html", "zh-contact.html", "zh-thanks.html",
+             "en/privacy.html", "zh-privacy.html",   # O16-29 の privacy の英中（2026-12-26 まで日本語だけが入っていた）
              "projects.json", "feed.xml", "projects-feed.xml", "vercel.json", "robots.txt", "README.md", "CLAUDE.md"}
 FORBIDDEN_PREFIX = ("scripts/", ".github/", "img/", "files/", "notes/", ".claude/", "docs/new-mac-setup.md",
-                    "market-data.html", "zh-market-data.html", "projects-")   # 2026-10-29 市場データと管内別の一覧は毎朝の同期が焼き直す生成物
+                    "market-data.html", "en/market-data.html", "zh-market-data.html", "projects-")   # 2026-10-29 市場データと管内別の一覧は毎朝の同期が焼き直す生成物
 HUBS = {"knowledge.html", "en/knowledge.html", "zh-knowledge.html", "index.html", "en/index.html", "zh.html"}
 MAX_EXISTING = 12
 MAX_NEW = 0                      # 新規ファイルは週次・構成レビューとも 0（サイトの決まり。コラムを書くのは代表）
@@ -928,6 +929,33 @@ def unlisted_hub_edits(changed: list, listed: set) -> list:
     return out
 
 
+def forbidden_file(path: str) -> bool:
+    return path in FORBIDDEN or path.startswith(FORBIDDEN_PREFIX)
+
+
+def frozen_pages(structure: bool = False) -> dict:
+    """14 日の凍結中の頁（ブリーフ 9 節と同じ build_brief.cooldown_pages）。確かめられなければ例外（黙って凍結ゼロにしない）。"""
+    import build_brief as bb  # noqa: PLC0415 — 読み込みは定数の定義だけ（API も台帳の書き込みも無い）
+    bb.REPO = REPO            # 検査と同じリポジトリの履歴を読む（common.REPO は SCIX_WEB_REPO が無いと ~/projects/scix-web を指す）
+    if not sh("git", "rev-parse", "--verify", "HEAD").strip():
+        raise RuntimeError(f"git の HEAD を読めない（{REPO}）")
+    if not (bb.LEDGER / "ledger").is_dir():
+        raise FileNotFoundError(f"変更台帳の置き場が無い（{bb.LEDGER / 'ledger'}）")
+    return bb.cooldown_pages(structure=structure, strict=True)   # git log の失敗も例外にする
+
+
+def editable_pages() -> dict:
+    """この検査が通す形の頁 {頁: ファイル}: 今ある HTML のうち、ALLOWED_HTML に合い、触ってはいけないファイルでないもの。"""
+    out = {}
+    for f in sh("git", "ls-files", "--", "*.html").splitlines():
+        u = file_to_url(f)
+        if u and ALLOWED_HTML.match(f) and not forbidden_file(f):
+            out[path_of(u)] = f
+    if not out:
+        raise RuntimeError(f"頁の一覧を読めない（{REPO}）")
+    return out
+
+
 def cooldown_problems(entries: list, changed: list, structure: bool, rollback_why: dict, unlisted=()) -> list:
     """サイトの決まり: 14 日以内に変えたページ（ブリーフ 9 節「今週触らないページ」）は変えない。
     数え方は build_brief.cooldown_pages() と同じ（REPO の HEAD までのコミット＋変更台帳）。いま検査している未コミットの差分は、
@@ -967,13 +995,7 @@ def cooldown_problems(entries: list, changed: list, structure: bool, rollback_wh
     if not (targets or hub_cards):
         return []
     try:
-        import build_brief as bb  # noqa: PLC0415 — 読み込みは定数の定義だけ（API も台帳の書き込みも無い）
-        bb.REPO = REPO            # 検査と同じリポジトリの履歴を読む（common.REPO は SCIX_WEB_REPO が無いと ~/projects/scix-web を指す）
-        if not sh("git", "rev-parse", "--verify", "HEAD").strip():
-            raise RuntimeError(f"git の HEAD を読めない（{REPO}）")
-        if not (bb.LEDGER / "ledger").is_dir():
-            raise FileNotFoundError(f"変更台帳の置き場が無い（{bb.LEDGER / 'ledger'}）")
-        cd = bb.cooldown_pages(structure=structure, strict=True)   # git log の失敗も例外にする（黙って凍結ゼロにしない）
+        cd = frozen_pages(structure)
     except Exception as ex:  # noqa: BLE001
         return [f"凍結ページを確かめられないので止める（O16-37）: {str(ex)[:160]}"]
     out = []
@@ -1214,7 +1236,7 @@ def main() -> int:
         problems.append(VERCEL_UNREADABLE)
         routes = ({}, {})
     for path in changed + added:
-        if path in FORBIDDEN or path.startswith(FORBIDDEN_PREFIX):
+        if forbidden_file(path):
             problems.append(f"触ってはいけないファイル: {path}"); continue
         if path in added:
             continue   # 新規ファイルは上で止めてある（中身は見ない）

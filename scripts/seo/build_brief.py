@@ -282,6 +282,11 @@ def _git_window(strict):
     return commits
 
 
+def is_auto_title(e: dict) -> bool:
+    """手の PR の題の変更を、register_title_changes.py が自動で記帳した行か（register_new_pages.py の行も source は manual-auto）。"""
+    return e.get("source") == "manual-auto" and e.get("class") == "title"
+
+
 def cooldown_pages(structure=False, strict=False):
     """直近14日に、その頁だけの中身を人か自動が変えたページ（案件一覧の自動同期などの chore( は除く）。今週は触らない。
 
@@ -289,6 +294,8 @@ def cooldown_pages(structure=False, strict=False):
     リンクの行き先・画像。下の帯・パンくず・全頁共通の区画・同期の区画・CSS と script は除く）が変わった時だけ数える＝
     下の帯に 1 行足しただけのコミットで全頁を凍結しない（2026-12-16）。前後を比べられない時（足した・消したファイル・マージ・
     読めない blob）は変えた側に数える。変更台帳（ledger/changes.jsonl）の変更は、今までどおり中身を見ずに全部数える。
+    ただし題の変更の自動の記帳（register_title_changes.py の行）は数えない: 同じコミットを上の git の履歴で数えている。台帳は日の単位・
+    git は時刻の単位なので、両方で数えると凍結が最長 1 日伸び、数えないと決めた chore( のコミットまで凍結になる。
 
     strict=True（公開前の検査 guard_diff.py から呼ぶとき）: git log・git cat-file が失敗したら例外を上げる（出力が空のまま
     「凍結ゼロ」で通さない）。ブリーフから呼ぶとき（strict=False）は今までどおり落とさずに続ける。
@@ -341,6 +348,8 @@ def cooldown_pages(structure=False, strict=False):
             blobs.close()
     for e in read_jsonl(LEDGER / "ledger" / "changes.jsonl"):
         day = safe_d(e.get("date"))
+        if is_auto_title(e):
+            continue
         if day and (today() - day).days <= COOLDOWN_DAYS:
             for p in e.get("pages") or []:
                 if st is not None and p in st.HUB_TOP_PAGES and not st.is_structure_entry(e):
@@ -769,10 +778,15 @@ def render(days=28, for_latest=False, structure=False):
         L.append("| 変更日 | id | 種別 | ページ | commit | 要約 | 2週後 | 4週後 |\n|---|---|---|---|---|---|---|---|")
         ledger = [e for e in read_jsonl(LEDGER / "ledger" / "changes.jsonl")
                   if safe_d(e.get("date")) and (today() - safe_d(e["date"])).days <= 60]
-        auto_new = [e for e in ledger if e.get("source") == "manual-auto"]
+        auto_title = [e for e in ledger if is_auto_title(e)]
+        auto_new = [e for e in ledger if e.get("source") == "manual-auto" and not is_auto_title(e)]
+        def verdicts(e):
+            return [(e.get("measured") or {}).get(k, {}).get("verdict") for k in ("14", "28") if (e.get("measured") or {}).get(k)]
         for e in sorted(ledger, key=lambda x: x["date"], reverse=True):
-            if e.get("source") == "manual-auto":
+            if e in auto_new:
                 continue  # 新規ページの自動記帳は下に件数だけ（個別は 10 節）
+            if is_auto_title(e) and "worse" not in verdicts(e):
+                continue  # 手の PR の題の変更は本数が多い＝worse の行だけ表に出し、残りは下に件数だけ
             m = e.get("measured") or {}
             def vs(k):
                 x = m.get(k)
@@ -798,6 +812,15 @@ def render(days=28, for_latest=False, structure=False):
             L.append(f"新規ページの自動記帳（手動 PR で足したページ・register_new_pages.py）: {len(auto_new)} 件。"
                      + "／".join(f"{k}日後 " + "・".join(f"{v} {n}" for v, n in sorted(t.items())) for k, t in sorted(tally.items()))
                      + "。個別は 10 節。\n")
+        if auto_title:
+            tally = {}
+            for e in auto_title:
+                v = (verdicts(e) or ["未"])[-1]
+                tally[v] = tally.get(v, 0) + 1
+            L.append(f"手の PR の題・説明の変更の自動記帳（register_title_changes.py・id が title- の行）: {len(auto_title)} 行。いちばん新しい判定 "
+                     + "・".join(f"{v} {n}" for v, n in sorted(tally.items()))
+                     + "。表に出すのは worse の行だけ。**この行の worse は、題・説明だけを検索語の入る字に直す**（class=title／description）。"
+                       "同じコミットで本文も書き直していることが多いので、コミットごとの差し戻し（class=rollback）はしない。\n")
         not_shown, below = ramp_needs_care(ledger, pages)
         if not_shown:
             L.append("**要手当て（新規ページ・判定は not-shown で、直近28日も表示ゼロ）**: "
