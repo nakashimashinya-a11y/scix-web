@@ -25,6 +25,8 @@
 | 周期 | 何が | 誰が | 場所 |
 |---|---|---|---|
 | 毎日 07:10 | GSC（検索語×ページ・端末・国）・GA4（着地・回遊・内部遷移・イベント）・本番 HTML の健診を台帳に蓄積。**手動 PR で足した新規ページを変更台帳へ自動で記帳**（`register_new_pages.py`）。**自動で公開したのに変更台帳に無いコミットの拾い直し**（`register_auto_commits.py`＝push のあとの記帳が失敗した回）。期限が来た変更の効果測定。**サイトの変更はしない** | launchd `ai.scix.web-metrics` → `scripts/seo/collect_daily.py` | 台帳 Drive `9_システム/scix-web解析/` |
+| 毎日 07:10（同じ収集の中・2026-12-26〜） | **題か説明を替えた手の PR を変更台帳へ自動で記帳**（`register_title_changes.py`。origin/main の直近 28 日・1 コミット 1 行・6 頁以上なら前 28 日のクリックが多い 5 頁を 1 頁 1 行でも足す）。数字だけの違い・足したばかりの頁・記帳済みの頁は拾わない。`source: "manual-auto"`・`class: "title"`＝2 週後・4 週後にいつもの前後比較。14 日の凍結は伸びない。ブリーフ 8 節の表に出すのは worse の行だけ | `collect_daily.py` の中 | `ledger/changes.jsonl`（id `title-<コミットの頭8字>[-<頁>]`） |
+| 月〜土 06:00 の回の前（2026-12-26〜） | **直せる頁が 0 の日は Claude を起こさない**: 検査が通す形で 14 日の凍結中でない頁を `fixable_pages.py` が数え（数え方は `guard_diff.py` と `build_brief.cooldown_pages` のまま）、0 なら行動ログに 1 行（いちばん早く明ける日つき）と 0 件のマニフェストを残して rc 0 で終わる。数えられない時は今までどおり起こす。日曜の週次と構成レビューは今のまま | `weekly_run.sh` の `MODE=daily` | `weekly/<日付>/changes.json` |
 | 月〜土 06:00（2026-12-16〜） | **毎日の小さい回**（`MODE=daily`）: 日曜と同じ手順で、1 日 2 件・3 頁まで（`guard_diff.py --profile daily` が止める）。表示が多いのにクリックが少ない語（ブリーフ 5e・5b・5d）を先に。Telegram には出さず行動ログに 1 行。タグ `auto/daily-<日付>`（origin にあればその日の 2 回目は何もしない） | 同じ launchd `ai.scix.web-weekly`（毎朝 06:00）→ `weekly_run.sh`（`MODE` を渡さなければ曜日で決める） | 作業ツリー `~/projects/.scix-web-weekly`・台帳 `weekly/<日付>/` |
 | 日曜 06:00 | 台帳からブリーフ → Claude（Opus）が **既存ページ** を判断・編集（新しいページは作らない） → 機械の検査 → 通ったものだけ commit/push（Vercel が公開。**2 コミット**: 中身 `auto(seo): …` と、記帳 `chore(seo-log): …`＝sitemap の lastmod・変更日台帳）→ IndexNow → Telegram 3 行＋「✍️ 今週書くなら」（コラム主題の提案。マニフェスト `column_ideas`） | launchd `ai.scix.web-weekly` → `scripts/seo/weekly_run.sh` | 作業ツリー `~/projects/.scix-web-weekly` |
 | 月の第 1 日曜（週次の直後） | **構成レビュー**: 台帳からブリーフ（通常の節＋構成用の S1〜S8）→ Claude（Opus）が構成の変更を 1〜3 件に絞って編集 → 機械の検査（`--profile structure`）→ **通れば週次と同じ手順で自動公開**（最新の origin/main へ載せ直し → push → タグ `auto/structure-YYYY-MM` → 変更台帳に `source: structure` で記帳）→ Telegram 3 行。**ナビ（`header.js`）を含む回だけ** 公開せず、枝 `auto/structure-YYYY-MM` へ push して PR（マージされたら翌朝の収集が記帳＝`register_structure_merges.py`） | 同じ launchd `ai.scix.web-weekly` → `weekly_run.sh` が続けて `MODE=structure` を 1 回（新しい plist なし） | 作業ツリー `~/projects/.scix-web-structure`・台帳 `weekly/<日付>/structure/`・`ledger/changes.jsonl`（PR の経路は `ledger/proposals.jsonl`） |
@@ -138,6 +140,9 @@ python3 scripts/seo/register_structure_merges.py --dry  # PR の経路（ナビ�
 python3 scripts/seo/selftest_keyword_map.py            # 言葉と受ける頁の表（docs/keyword-page-map.md・keyword_page_map.json）と週報 12f の検査（正の頁の実在・表と束の一致・束の振り分け・割れの数え方・合成の行で 12f が出る）
 python3 scripts/seo/selftest_structure.py               # 検査（新規ファイル 0・導線の本数・ヒーロー・入れ子・本文の量・公開欄の件数・経路・凍結と差し戻し・規則の番号で止めるもの）とマージの記帳の合成テスト（複製の中で。本物に触らない）
 python3 scripts/seo/selftest_publish.py                 # weekly_run.sh を偽の origin とスタブ（claude・openclaw・gh・curl）で一周: 2 コミット・差し戻しが衝突しない・記帳の失敗と拾い直し
+python3 scripts/seo/register_title_changes.py           # 題か説明を替えたコミットのうち、変更台帳に無いものを書かずに一覧（--write で足す・--days N）
+SCIX_WEB_REPO=$PWD python3 scripts/seo/fixable_pages.py # 今日、自動の回が直せる頁の数と、いちばん早く明ける日
+python3 scripts/seo/selftest_title_changes.py           # 上の 2 つの自己試験（合成の git と台帳。本物に触らない）
 python3 scripts/seo/register_auto_commits.py --dry      # 自動で公開したのに変更台帳に無いコミット（記帳の失敗）を、書かずに一覧
 # weekly_run.sh を本物に触らずに試す向き先: SCIX_WEB_REPO（複製のリポジトリ。origin も複製に）・SCIX_WEB_LEDGER・SCIX_WEB_STATE（ロック）・
 #   SCIX_WEB_WT／SCIX_WEB_WT_STRUCTURE（作業ツリー）・NO_COLLECT=1（API を叩かない）。claude・openclaw・gh・curl は PATH の先頭にスタブを置く

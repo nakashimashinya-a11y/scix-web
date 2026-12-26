@@ -358,6 +358,19 @@ def _squash(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def head_texts(text: str) -> tuple:
+    """(題, 説明, robots)。<head> だけを見る（本文の SVG にも <title> がある）。空白をそろえ、実体参照は戻す。無ければ空。"""
+    b = text.find("<body")
+    head = text[:b] if b >= 0 else text
+    m = _TITLE_RE.search(head)
+    metas = {}
+    for tag, rest in _HEAD_TAG_RE.findall(head):
+        if tag.lower() == "meta":
+            a = _attrs(rest)
+            metas.setdefault((a.get("name") or "").lower(), _squash(a.get("content", "")))
+    return (_squash(html.unescape(m.group(1))) if m else "", metas.get("description", ""), metas.get("robots", "").lower())
+
+
 def page_own_content(text: str) -> str:
     """読み手と検索エンジンが見る、その頁だけの中身（O16-37 で「変えた」と数える物）。2 つの版でこれが同じなら、その差は共通の部品だけ。
 

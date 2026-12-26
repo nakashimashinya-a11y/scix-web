@@ -49,6 +49,8 @@ jobs:
           PY
       - name: 案件一覧の「連系の見込み」の読み取り規則（自己検査）
         run: python3 scripts/build_projects_json.py --selftest
+      - name: 題を替えたコミットの自動の記帳と、直せる頁の数え方（合成の git と台帳。ネットは使わない）
+        run: python3 scripts/seo/selftest_title_changes.py
       - name: 市場データに足した集計の段（小さい区分のまとめ・控えと頁の一致。ネットは使わない）
         run: python3 scripts/selftest_market_more.py
       - name: 読む順のガイド（生成器の中身の自己検査。書いてある頁が古いのは知らせるだけ・ネットは使わない）

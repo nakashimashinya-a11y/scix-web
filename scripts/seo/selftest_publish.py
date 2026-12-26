@@ -20,6 +20,8 @@ IndexNow（scripts/ping_indexnow.py）は複製の中で何もしないスクリ
      外から来た鍵は消す。~/.claude を渡されたら Claude を起こさずに止まる
   6. 月〜土の毎日の小さい回（2026-12-16〜）: MODE を渡さなければ曜日で決まる（日曜は週次のまま）・検査は --profile daily・
      タグ auto/daily-<日付>・Telegram に出さず行動ログに 1 行・同じ日の 2 回目は Claude を起こさずに何もしない
+  7. 毎日の回で直せる頁が 0 の日（2026-12-26〜）: Claude を起こさず、行動ログに 1 行・0 件のマニフェスト・rc 0・鍵と作業ツリーの
+     片づけ。1 頁でも在れば起こす・数えられなければ起こす・日曜の週次は 0 頁でも起こす
 """
 from __future__ import annotations  # launchd の python3 は 3.9
 import datetime
@@ -313,6 +315,51 @@ def main() -> int:
         check("日曜（MODE なし）: 今までどおり週次（Telegram に週次の知らせ・検査は --profile weekly）",
               r.returncode == 0 and "週次自動更新" in tg and "OK 既存" in (ledger / "weekly" / str(TODAY) / "guard.log").read_text(encoding="utf-8"),
               (r.stdout + r.stderr).strip().splitlines()[-1] if (r.stdout + r.stderr).strip() else "")
+        # ---- 3c. 直せる頁が 0 の日（2026-12-26〜）: 合成の台帳の 1 行で全部の頁を凍結する
+        led_keep = led_file.read_text(encoding="utf-8")
+        pages = [("/" + f[:-5]) for f in git(repo, "ls-files", "--", "*.html").splitlines()]
+        pages += ["/", "/en"]
+        spare = "/column-lda"   # 1 頁だけ空ける時の頁
+        def freeze(ps):
+            row = {"id": "selftest-freeze", "date": str(TODAY - datetime.timedelta(days=4)), "source": "manual", "class": "body",
+                   "commit": "selftest", "pages": ps, "summary": "selftest: 全部の頁を凍結", "measured": {}}
+            led_file.write_text(led_keep + json.dumps(row, ensure_ascii=False) + "\n", encoding="utf-8")
+        def drop_daily_tag():
+            run(["git", "push", "-q", "origin", f":refs/tags/auto/daily-{TODAY}"], repo)
+            run(["git", "tag", "-d", f"auto/daily-{TODAY}"], repo)
+        man_file = ledger / "weekly" / str(TODAY) / "changes.json"
+        thaw = str(TODAY + datetime.timedelta(days=11))   # 4 日前＋14 日＋1
+        drop_daily_tag(); freeze(pages)
+        c0, o_before = n_claude(), git(origin, "rev-parse", "refs/heads/main")
+        r, tg, al = daily_run("3")
+        man = json.loads(man_file.read_text(encoding="utf-8"))
+        check("直せる頁が 0 の日: Claude を起こさず rc 0・何も公開しない・Telegram なし",
+              r.returncode == 0 and n_claude() == c0 and git(origin, "rev-parse", "refs/heads/main") == o_before and tg.strip() == "",
+              (r.stdout + r.stderr).strip()[-160:])
+        check("直せる頁が 0 の日: 行動ログに 1 行（明ける日つき）・マニフェストは 0 件",
+              al.count("----") == 1 and "直せる頁が0＝Claude を起こさず終わり" in al and thaw in al and man["changes"] == []
+              and thaw in man["no_change_reason"], al)
+        check("直せる頁が 0 の日: 鍵と作業ツリーを片づける", not (state / "web_weekly.lock").exists() and not (tmp / "wt-weekly").exists())
+        fail_py = bin_ / "python3"   # 数える道具だけが落ちる python3
+        fail_py.write_text('#!/bin/bash\ncase "$*" in *fixable_pages.py*) echo "selftest: 数えられない" >&2; exit 1;; esac\nexec /usr/bin/python3 "$@"\n',
+                           encoding="utf-8")
+        fail_py.chmod(0o755)
+        freeze([p for p in pages if p != spare])
+        r, tg, al = daily_run("3")
+        fail_py.unlink()
+        check("直せる頁を数えられない日: 今までどおり Claude を起こす（ログに残す）",
+              r.returncode == 0 and n_claude() == c0 + 1 and "直せる頁を数えられなかった" in r.stdout, (r.stdout + r.stderr).strip()[-160:])
+        led_keep = "".join(l + "\n" for l in led_file.read_text(encoding="utf-8").splitlines() if "selftest-freeze" not in l)
+        spare = "/column-merchant"   # 上の回で /column-lda は変わった＝別の 1 頁を空ける
+        drop_daily_tag(); freeze([p for p in pages if p != spare])
+        r, tg, al = daily_run("3")
+        man = json.loads(man_file.read_text(encoding="utf-8"))
+        check("直せる頁が 1 頁の日: Claude を起こして公開する",
+              r.returncode == 0 and n_claude() == c0 + 2 and "fixable=1 " in r.stdout and man["changes"][0]["pages"] == [spare] and "公開済み" in al,
+              (r.stdout + r.stderr).strip()[-160:])
+        led_file.write_text("".join(l + "\n" for l in led_file.read_text(encoding="utf-8").splitlines() if "selftest-freeze" not in l),
+                            encoding="utf-8")   # 後ろの場面は、全部を凍結した行の無い台帳で続ける
+
         bad_mode = run(["/bin/bash", repo / "scripts" / "seo" / "weekly_run.sh"], repo, env=dict(base_env, MODE="hourly"))
         check("MODE は auto・weekly・daily・structure だけ（ほかは止まる）", bad_mode.returncode == 2 and "MODE は" in bad_mode.stderr,
               bad_mode.stderr.strip()[:120])
