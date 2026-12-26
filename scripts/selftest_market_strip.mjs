@@ -101,7 +101,7 @@ const BASE = `http://127.0.0.1:${server.address().port}`;
 // ---- Chrome を DevTools の口で動かす ----
 const port = 9800 + Math.floor(Math.random() * 500);
 const udir = fs.mkdtempSync(path.join(os.tmpdir(), 'scix-strip-test-'));
-const chrome = spawn(chromeBin, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${udir}`, '--no-first-run', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(chromeBin, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${udir}`, '--no-first-run', '--use-mock-keychain', '--password-store=basic', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 closeWithMe(chrome, udir);
 let wsUrl = '';
 for (let i = 0; i < 80 && !wsUrl; i++) { await sleep(250); try { wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl; } catch { /* まだ */ } }

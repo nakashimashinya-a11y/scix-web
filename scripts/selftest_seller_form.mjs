@@ -47,7 +47,7 @@ const BASE = `http://127.0.0.1:${server.address().port}`;
 
 const port = 9300 + Math.floor(Math.random() * 500);
 const udir = fs.mkdtempSync(path.join(os.tmpdir(), 'scix-seller-test-'));
-const chrome = spawn(chromeBin, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${udir}`, '--no-first-run', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(chromeBin, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${udir}`, '--no-first-run', '--use-mock-keychain', '--password-store=basic', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 closeWithMe(chrome, udir);
 let wsUrl = '';
 for (let i = 0; i < 80 && !wsUrl; i++) { await sleep(250); try { wsUrl = (await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl; } catch { /* まだ */ } }
@@ -128,6 +128,8 @@ for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['
   ok(at + '受け口へ1回送る', posted.length === before + 1, String(posted.length - before));
   ok(at + '中身の形', d.price_man === '12000' && d.price_tax === '税込' && d.stage === 'built' && d.stage_ym === '2027-06' && d.grid_stage === '本回答あり' && d.show_company === 'yes' && !('show_landowner' in d) && d.upload_batch === 'batch-test' && d.persona === 'seller' && !Object.keys(d).some((k) => /^want_|fiscal_month/.test(k)), JSON.stringify(d));
   ok(at + 'お礼の頁へ', at2 === thanks, at2);
+  // 市場の入口を外すのは header.js（読み終わった後）。住所が替わっただけで測ると、混んだ Mac では外す前の HTML を読む＝読み終わりを待つ（2026-12-26）
+  for (let i = 0; i < 60; i++) { try { if (await evalJs(`document.readyState === 'complete' && !!document.querySelector('header.scix-header')`)) break; } catch { /* まだ */ } await sleep(200); }
   await sleep(800); await noMarket(at + 'お礼の頁: ');
 }
 // ---- 4. 古い欄が残っていない・回し先 ----
