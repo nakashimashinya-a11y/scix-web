@@ -1049,7 +1049,7 @@ body {
       "name": "卖方名称和项目地点会被买方知道吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "是否公开公司名称，由卖方选择。不公开时，只在面谈时间确定后告知该买方。无需注册可见的地点仅到县与市。详细所在地与资料（已删除名称与账户等信息的版本）在免费注册后可见。"
+        "text": "卖方的公司名称，原则上会加在储能电站的名称前（也可以不加）。只有登录后的用户才能看到。无需注册可见的地点仅到县与市。门牌号、地号与资料（已删除名称与账户等信息的版本），只向免费注册并同意保密承诺书的用户展示。"
       }
     }
   ]
@@ -1126,6 +1126,7 @@ body {
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/market-promo.css">
 <script src="/site-cards.js" defer></script>
+<script src="/top-tools.js" defer></script>
 </head>
 <body>
 <script src="/header.js"></script>
@@ -1181,6 +1182,49 @@ body {
   </div>
 </section>
 
+<!-- ===== 道具の入口（2026-12-27）: 案件のカードと「探している条件を送る」の下・ナレッジの上。棒は /top-tools.js が /research/earnings/data.json の最新の月から出す（読めない時は棒も注も出さない） ===== -->
+<style>
+/* 道具の入口（売上シミュレーション・市場リサーチ）。案件のカードより目立たせない＝白い札2枚・色は濃紺と緑だけ */
+.tt{padding:34px 0 38px;background:var(--white);border-bottom:1px solid var(--border)}
+.tt-in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start}
+.tt-card{background:#fff;border:1px solid #D2DCF2;border-top:4px solid #1E3A8A;border-radius:16px;padding:20px 22px 22px}
+.tt-card.is-mkt{border-top-color:#138A62}
+.tt .tt-h{margin:0 0 2px;font-size:1.18rem;font-weight:900;line-height:1.5;color:#1F2A48;letter-spacing:0;text-align:left}
+.tt-card.is-mkt .tt-h{font-size:1.05rem}
+.tt-l{margin:0 0 12px;font-size:.95rem;line-height:1.75;color:#3A4663;word-break:auto-phrase}
+.tt-cap{margin:0 0 6px;font-size:.86rem;font-weight:700;color:#1F2A48}
+.tt-bars{list-style:none;margin:0 0 6px;padding:0;max-width:600px}
+.tt-bars li{display:grid;grid-template-columns:4.4em minmax(0,1fr) 6.6em;gap:10px;align-items:center;margin:0;padding:1px 0;font-size:.86rem;line-height:1.5;color:#1F2A48}
+.tt-t{display:block;height:11px;background:#EEF2FA;border-radius:4px;overflow:hidden}
+.tt-t i{display:block;height:100%;background:#8FA9DC;border-radius:4px}
+.tt-bars li:first-child .tt-t i{background:#1E3A8A}
+.tt-bars b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tt-note{margin:0 0 14px;font-size:.75rem;line-height:1.65;color:#5B667A}
+.tt-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 24px;border:2px solid #1E3A8A;border-radius:12px;background:#1E3A8A;color:#fff;font-size:1rem;font-weight:800;line-height:1.4;text-decoration:none}
+.tt-go:hover{background:#16306F}
+.is-mkt .tt-go{background:#fff;border-color:#138A62;color:#0F6B4A;font-size:.95rem;padding:8px 18px}
+.is-mkt .tt-go:hover{background:#E9F7F0}
+.tt-go:focus-visible{outline:3px solid #F97316;outline-offset:2px}
+@media (max-width:860px){.tt{padding:24px 0 28px}.tt-in{grid-template-columns:minmax(0,1fr);gap:14px}.tt-card{padding:18px 16px 20px}.tt-go{width:100%}}
+</style>
+<section class="tt" id="top-tools">
+  <div class="container tt-in">
+    <div class="tt-card">
+      <h2 class="tt-h">收益模拟</h2>
+      <p class="tt-l">2MW 的储能电站，在哪里、能赚多少</p>
+      <div data-earn-bars hidden>
+        <p class="tt-note">以上为一座 2MW・8MWh 储能电站参加全部市场时的金额（扣除费用前・不含税）。由本公司依据公布数据计算，并非实际运行记录。辅助服务市场的数字：依据一般社団法人電力需給調整力取引所（EPRX，电力供需调整力交易所）《需給調整市場 取引実績データ》，由 ScienceX（サイエンスエックス株式会社）加工。其他数字来自日本批发电力交易所、电力广域运营推进机关的公布数据。</p>
+      </div>
+      <a class="tt-go" target="_top" data-cta="top-earn" href="/zh-column-bess-earnings">开始试算 →</a>
+    </div>
+    <div class="tt-card is-mkt">
+      <h2 class="tt-h">市场研究</h2>
+      <p class="tt-l">今日展望：每天更新电力市场的价格在今后一周会怎样变化（英文页面）。</p>
+      <a class="tt-go" target="_top" data-cta="top-research" href="/en/research/flash">查看展望 →</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 洞见（中国語でよく読まれている JC-STAR と EPRX を先に） ===== -->
 <section class="knowledge-top" id="knowledge">
   <div class="container">
@@ -1229,7 +1273,6 @@ body {
     </div>
     <div class="kt-foot">
       <a target="_top" href="/zh-knowledge" class="k-more">查看全部洞见（按主题）→</a>
-      <a target="_top" href="/zh-column-bess-earnings" class="k-more">2MW 的储能电站，在哪里、能赚多少（各分区地图）→</a>
       <span>执笔者是每天阅读项目文件的工学博士。<a target="_top" href="#about">关于我们 →</a></span>
     </div>
   </div>
@@ -1388,7 +1431,7 @@ body {
     <div class="hello-grid">
       <div class="hello-card"><img src="/img/site/talk.svg" alt="" width="260" height="170" loading="lazy"><b>咨询与估价均免费</b><span>报酬只在成交时收取。洽谈过程中不收取任何费用。</span></div>
       <div class="hello-card"><img src="/img/site/hello.svg" alt="" width="260" height="170" loading="lazy"><b>1个工作日内回复</b><span>文件尚未齐备，也可以咨询。</span></div>
-      <div class="hello-card"><img src="/img/site/secret.svg" alt="" width="260" height="170" loading="lazy"><b>可以先不透露公司名称</b><span>在会谈时间确定之前，不会向对方透露公司名称。</span></div>
+      <div class="hello-card"><img src="/img/site/secret.svg" alt="" width="260" height="170" loading="lazy"><b>买方可以先不透露公司名称</b><span>在会谈时间确定之前，不会向卖方透露贵公司的名称。</span></div>
       <div class="hello-card"><img src="/img/site/hand.svg" alt="" width="260" height="170" loading="lazy"><b>合同由卖方与买方直接签订</b><span>本公司不以合同当事人的名义介入。本公司不承包建设。</span></div>
     </div>
     <div class="hello-go">
@@ -1456,7 +1499,7 @@ body {
       <div class="faq-item"><h3>购买项目之前，需要先签保密协议吗？</h3><p>不需要。项目名称、所在县市、规模、照片等，在蓄电所市场无需注册即可查看。价格、资料与问答在免费注册（在注册页面同意保密承诺，无需签署纸质文件）后可见。</p></div>
       <div class="faq-item"><h3>需要支付手续费吗？</h3><p>报酬只在成交时收取。费率在第一次介绍时告知。由本公司收购的方式不收手续费。</p></div>
       <div class="faq-item"><h3>海外的企业也能购买吗？</h3><p>可以。持有架构按个案商议。另外，日本《外汇及外国贸易法》将电气业列为指定行业，海外资本的收购很可能成为事前申报的对象；这道手续须在交割前走通。详见<a href="/zh-column-foreign-investor">《外国公司购买日本的储能电站之前》</a>。</p></div>
-      <div class="faq-item"><h3>卖方名称和项目地点会被买方知道吗？</h3><p>是否公开公司名称，由卖方选择。不公开时，只在面谈时间确定后告知该买方。无需注册可见的地点仅到县与市。详细所在地与资料（已删除名称与账户等信息的版本）在免费注册后可见。</p></div>
+      <div class="faq-item"><h3>卖方名称和项目地点会被买方知道吗？</h3><p>卖方的公司名称，原则上会加在储能电站的名称前（也可以不加）。只有登录后的用户才能看到。无需注册可见的地点仅到县与市。门牌号、地号与资料（已删除名称与账户等信息的版本），只向免费注册并同意保密承诺书的用户展示。</p></div>
     </div>
   </div>
 </section>

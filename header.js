@@ -3,6 +3,12 @@
      ScienceX — Shared Navigation Header (JP + EN + 简中)
      Single source of truth for all pages.
 
+     2026-12-27: 「売上シミュレーション」（/column-bess-earnings・英 /en/column-bess-earnings・中 /zh-column-bess-earnings）を独立の札にし、ナレッジと市場リサーチの間に置いた
+       （中島「２MWの蓄電所は市場リサーチともコラムとも違う。この位置づけ（売上シミュレーション）にしたらもっと変わる。トップからのメニューも別入口？」）。
+       ・市場リサーチの引き出しは「見通し（毎日更新）」「月号（毎月1日）」の2つ。役割: 市場リサーチ＝市場の値段／売上シミュレーション＝その値段で 2MW・8MWh の蓄電所がいくら稼ぐか。
+       ・売上の頁（/column-bess-earnings とその下・/research/earnings）では「売上シミュレーション」が光る。
+       ・幅: 札が1つ増えた分、1439px 以下は「会社案内・お問い合わせ」を「会社・問合せ」と短く書き、蓄電所マーケットの名前を枠の上の縁に出す幅を 1199px 以下から 1279px 以下に広げた（畳む幅 1100px は変えない）。
+
      2026-11-23: 上の帯を「ロゴ固定＋蓄電所マーケットのまとまり」に組み替えた（中島「サブメニューを押さないと展開しないのが動きが嫌だ」「サイエンスエックスのロゴは左上固定で変えずに…」「買いたい売りたいが他のメニューとならびすぎ…会社の主体は蓄電所マーケット」）。
        ・左上は ScienceX のロゴ（/img/logo-navy.webp・高さ38px）で固定。蓄電所マーケット側の帯も同じ画像・同じ位置・同じ大きさにする（行き先は会社サイトのトップ・英語は /en）。
        ・ロゴのすぐ右に、角丸の1つの枠（.scix-mg）で「蓄電所マーケット」のまとまり: 印と名前（マーケットのトップへ）→ 買いたい → 売りたい。ほかの札より一段強い。
@@ -92,9 +98,9 @@
     loc = path;
   }
   var isCol = loc.indexOf('/column-') === 0;
-  // 2026-12-20: 「2MW の蓄電所は、どこで、いくら稼げるか」の8頁（住所は /column-… のまま）は市場リサーチの柱。メニューはナレッジでなく市場リサーチを光らせる
+  // 2026-12-27: 「2MW の蓄電所は、どこで、いくら稼げるか」の8頁（住所は /column-… のまま）と /research/earnings は「売上シミュレーション」。メニューはナレッジでも市場リサーチでもなく、この札を光らせる
   var isC56 = /^\/column-bess-earnings(?:-[a-z]+)?$/.test(loc);
-  var isEarn = isC56 || loc === '/research/earnings';   // 柱の中の1枚（管区と市場を選ぶ棒の図）
+  var isEarn = isC56 || loc === '/research/earnings';   // 同じ道具の中の1枚（管区と市場を選ぶ棒の図）
 
   // ページの側（色と絵）を <html data-side> に付ける。theme.css が帯の色・札の色・冒頭の絵を側ごとに替える
   // （2026-11-15: 蓄電所マーケットと同じ配色にそろえた。買う＝青・売る＝橙・読む＝紫）
@@ -181,6 +187,10 @@
     '.scix-nav-dd[data-group=sell],.scix-mg a.scix-top-sell{--pc:#C2560A}',
     '.scix-nav-dd[data-group=research],.scix-header-nav > a[data-page="/research"]{--pc:#138A62}',
     '.scix-header-nav > a[data-page="/templates"]{--pc:#0B7285}',
+    '.scix-header-nav > a[data-page="/column-bess-earnings"]{--pc:#1E3A8A}',
+    '/* 会社案内・お問い合わせ: 1439px 以下の広い帯だけ短い言い方（.scix-w-s）。畳んだメニューと 1440px 以上は長い言い方（.scix-w-l） */',
+    '.scix-w-s{display:none}',
+    '@media(min-width:1101px) and (max-width:1439px){.scix-w-l{display:none}.scix-w-s{display:inline}}',
     '.scix-header-nav > a:hover,.scix-header-nav > .scix-nav-dd > .scix-nav-main:hover,.scix-header-nav > .scix-nav-dd.open > .scix-nav-main{background:#F3F5FA;box-shadow:inset 0 -4px 0 var(--pc)}',
     '.scix-header-nav > a.active,.scix-header-nav > .scix-nav-dd > .scix-nav-main.active{color:var(--pc);font-weight:700;background:none;box-shadow:inset 0 -4px 0 var(--pc)}',
     '.scix-nav-sep{align-self:center;flex:0 0 auto;width:1px;height:28px;margin:0 6px 0 8px;background:#D5DCEA}',
@@ -208,21 +218,22 @@
     '.scix-en-tag{font-size:.66em;font-weight:800;color:#5B667A;border:1px solid #C9D2E3;border-radius:999px;padding:0 6px;margin-left:5px;line-height:1.6;white-space:nowrap}',
     '/* 外の札（ナレッジ・市場リサーチ・会社案内・お問い合わせ）は絵を付けない＝まとまりの中の札だけが絵つきで一段強い（畳んだメニューの中は絵を戻す） */',
     '.scix-header-nav > a .scix-ic,.scix-header-nav > .scix-nav-dd > .scix-nav-main .scix-ic{display:none}',
-    '/* 幅ごとの値（広い→狭い）。基本は 1360px 前後の値／≥1600 は一回り大きく／≥1440 は外の札の余白を広げ／≤1359 はログインを人の印だけに／≤1299 は外の札の余白を詰め／≤1279 は買いたい・売りたいを詰め（1101〜1199 だけ名前を枠の上の縁の見出しにする） */',
+    '/* 幅ごとの値（広い→狭い）。基本は 1360px 前後の値／≥1600 は一回り大きく／≥1440 は外の札の余白を広げ／≤1359 はログインを人の印だけに／≤1299 は外の札の余白を詰め／≤1279 は買いたい・売りたいを詰め（1101〜1279 だけ名前を枠の上の縁の見出しにする） */',
     '@media(min-width:1101px){.scix-header-inner .scix-lang .scix-flag{width:23px;height:15px}.scix-header-inner .scix-lang{margin-left:10px}}',
     '@media(min-width:1440px){.scix-header-nav{--px:10px}.scix-mg-name{font-size:14.5px}.scix-mg .scix-nav-main{font-size:16px;padding:0 9px 0 8px}.scix-mg .scix-ic{width:22px;height:22px}.scix-header-inner .scix-lang .scix-flag{width:26px;height:17px}.scix-header-inner .scix-lang{margin-left:14px}}',
     '@media(min-width:1600px){.scix-header-nav{--fs:15px;--px:12px;margin-left:18px}.scix-nav-sep{margin:0 8px 0 10px}.scix-mg-name{font-size:14.5px;gap:8px;padding:0 13px 0 7px}.scix-mg-mark{width:27px;height:27px}.scix-mg .scix-nav-main{font-size:16.5px;gap:7px;padding:0 11px 0 10px}.scix-mg .scix-ic{width:23px;height:23px}}',
     '@media(min-width:1101px) and (max-width:1359px){.scix-auth a.scix-login{padding:8px 10px}.scix-auth a.scix-login span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.scix-auth{gap:8px;margin-left:10px}.scix-auth a.scix-mk{padding:9px 15px;font-size:14px}}',
     '@media(min-width:1101px) and (max-width:1299px){.scix-header-nav{--px:8px}}',
-    '@media(min-width:1101px) and (max-width:1279px){.scix-header-nav{--fs:13.5px;--px:6px;margin-left:8px}.scix-nav-sep{margin:0 4px 0 6px}}',
-    '/* 全言語とも 1200px から名前を枠の中に置き、1101〜1199 だけ枠の上の縁の見出し（12px・帯の中に収める）にする */',
-    '@media(min-width:1101px) and (max-width:1199px){.scix-header .scix-mg-name{position:absolute;left:13px;top:-7px;height:auto;gap:5px;padding:0 6px;background:#fff;font-size:12px;font-weight:800;color:#3A4663}.scix-header .scix-mg-name::after{display:none}.scix-header .scix-mg-mark{width:15px;height:15px}.scix-header .scix-mg .scix-nav-main{font-size:15.5px;gap:6px;padding:0 8px 0 7px}.scix-header .scix-mg .scix-ic{width:20px;height:20px}}',
+    '@media(min-width:1101px) and (max-width:1359px){.scix-header-nav{--fs:13.5px;--px:6px;margin-left:8px}.scix-nav-sep{margin:0 4px 0 6px}}',
+    '@media(min-width:1101px) and (max-width:1159px){.scix-header-nav{--px:4px}}',
+    '/* 全言語とも 1280px から名前を枠の中に置き、1101〜1279 だけ枠の上の縁の見出し（12px・帯の中に収める）にする */',
+    '@media(min-width:1101px) and (max-width:1279px){.scix-header .scix-mg-name{position:absolute;left:13px;top:-7px;height:auto;gap:5px;padding:0 6px;background:#fff;font-size:12px;font-weight:800;color:#3A4663}.scix-header .scix-mg-name::after{display:none}.scix-header .scix-mg-mark{width:15px;height:15px}.scix-header .scix-mg .scix-nav-main{font-size:15.5px;gap:6px;padding:0 8px 0 7px}.scix-header .scix-mg .scix-ic{width:20px;height:20px}}',
     '/* 高さ 52px の帯に合わせたまとまりの大きさ（蓄電所マーケットの dr2.css の「ノートの画面に合わせた上の帯」と同じ値）。ロゴの大きさと位置は変えない */',
     '@media(min-width:1101px){.scix-mg{height:40px;padding:0 4px;border-radius:13px}.scix-mg > .scix-nav-dd{height:32px}.scix-mg .scix-nav-main{height:32px;padding:0 8px 0 7px;font-size:14.5px;border-radius:10px}.scix-mg-name{padding:0 10px 0 5px;font-size:13.5px}.scix-mg-mark{width:22px;height:22px}.scix-mg .scix-ic{width:18px;height:18px}.scix-mg .scix-nav-dd-menu{top:calc(100% + 10px)}.scix-nav-sep{height:22px}}',
     '@media(min-width:1360px){.scix-auth a.scix-login{padding:6px 12px 6px 10px}.scix-auth a.scix-mk{padding:8px 16px;font-size:14px}}',
     '@media(min-width:1101px) and (max-width:1359px){.scix-auth a.scix-login{padding:7px 9px}.scix-auth a.scix-mk{padding:8px 14px}}',
     '@media(min-width:1440px){.scix-mg .scix-nav-main{font-size:15px}.scix-mg .scix-ic{width:19px;height:19px}}',
-    '@media(min-width:1101px) and (max-width:1199px){.scix-header .scix-mg-name{top:-6px}}',
+    '@media(min-width:1101px) and (max-width:1279px){.scix-header .scix-mg-name{top:-6px}}',
     '.scix-header-nav a:focus-visible,.scix-nav-dd-toggle:focus-visible,.scix-mg-name:focus-visible{outline:2px solid #F97316;outline-offset:2px}',
 
     '/* === Dropdown groups (買いたい / 売りたい / ナレッジ / 市場リサーチ) === */',
@@ -240,9 +251,6 @@
     '/* two-column menu (ナレッジ): テーマで読む | はじめての方 */',
     '.scix-nav-dd-menu.scix-dd-wide{min-width:560px;flex-direction:row;gap:12px;padding:10px 12px 12px}',
     '.scix-nav-dd-menu.scix-dd-wide.scix-dd-3{min-width:720px;max-width:calc(100vw - 240px)}',
-    '/* 市場リサーチの引き出し: 3つ目「2MW の蓄電所は、どこで、いくら稼げるか」（英語は長い）は2行に折る＝引き出しが右の「ログイン」の手前まで広がらない（2026-12-20） */',
-    '@media(min-width:1101px){.scix-nav-dd[data-group=research] > .scix-nav-dd-menu{max-width:min(340px,calc(100vw - 24px))}}',
-    '.scix-nav-dd[data-group=research] .scix-nav-dd-menu a{word-break:auto-phrase;text-wrap:balance}',
     '.scix-dd-col{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}',
     '.scix-dd-col+.scix-dd-col{border-left:1px solid #E3E8F2;padding-left:12px}',
     '.scix-dd-head{font-family:"Inter Tight","Noto Sans JP",sans-serif;font-size:.72rem;font-weight:900;letter-spacing:.04em;color:#C2560A;padding:6px 12px 4px;white-space:nowrap}',
@@ -369,7 +377,7 @@
     '  .scix-header .scix-lang a{padding:3px 6px}',
     '  .scix-header-inner .scix-lang .scix-flag{width:21px;height:14px}',
     '}',
-    '@media(min-width:' + (BP + 1) + 'px) and (max-width:1199px){.scix-header .scix-mg{height:32px}.scix-header .scix-mg-name{top:-6px;font-size:12px}.scix-header .scix-mg-mark{width:14px;height:14px}}'
+    '@media(min-width:' + (BP + 1) + 'px) and (max-width:1279px){.scix-header .scix-mg{height:32px}.scix-header .scix-mg-name{top:-6px;font-size:12px}.scix-header .scix-mg-mark{width:14px;height:14px}}'
   ].join('\n');
 
   // --------------- 1b. 下の帯（footer.scix-footer を組み替えた形・2026-11-23） ---------------
@@ -586,6 +594,7 @@
     book: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
     buy: '<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
     sell: '<path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
+    sim: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M9 12v.1M12 12v.1M15 12v.1M9 16v.1M12 16v.1M15 16v.1"/>',   // 計算機（売上シミュレーション）
     chart: '<path d="M3 20h18"/><path d="M6 16v-5M11 16V6M16 16v-8"/>',
     co: '<path d="M5 21V4h10v17M15 9h4v12M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/>',
     mail: '<rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/>',
@@ -639,12 +648,11 @@
       ['/zh-qa',        '问答', '', '/qa'],
       [MKT + '/en/partners', '储能相关企业与机构' + EN_TAG]
     ], 'book'),
-    // 2026-12-20 中島「２MW蓄電池ってさ、コラムというより毎日更新しているから位置づけ違うよね。市場リサーチに近いよね」→「ぜんぶやって」:
-    // 中国語の市场研究も引き出しにして、市場ノート（英語の頁）2つと、中国語の頁のある「2MW 的储能电站，在哪里、能赚多少」を置く（札そのものは今のまま英語の見通しへ）
+    // 売上シミュレーション（2026-12-27）: 独立の札。市场研究は市場ノート（英語の頁）の2つ（札そのものは英語の見通しへ）
+    '<a href="/zh-column-bess-earnings" data-page="/column-bess-earnings">' + ic('sim') + '<span>收益模拟</span></a>',
     ddNav('research', '市场研究', '/en/research/flash', [
       ['/en/research/flash', '市场笔记 每日展望' + EN_TAG, '', '/research/flash'],
-      ['/en/research',       '市场笔记 月刊（每月1日）' + EN_TAG, '', '/research'],
-      ['/zh-column-bess-earnings', '2MW 的储能电站，在哪里、能赚多少', '', '/column-bess-earnings']
+      ['/en/research',       '市场笔记 月刊（每月1日）' + EN_TAG, '', '/research']
     ], 'chart'),
     '<a href="/zh-company" data-page="/company">' + ic('co') + '<span>公司介绍</span></a>',
     '<a href="/zh-contact" data-page="/contact">' + ic('mail') + '<span>联系我们</span></a>'
@@ -660,10 +668,10 @@
       ['/en/market-entry-guide', 'Entry Guide', '', '/market-entry-guide'],
       [MKT + '/en/partners',     'Battery storage companies']
     ], 'book'),
+    '<a href="/en/column-bess-earnings" data-page="/column-bess-earnings">' + ic('sim') + '<span>Revenue Simulator</span></a>',
     ddNav('research', 'Market Research', '/en/research/flash', [
       ['/en/research/flash', 'Market Notes: Daily Outlook', '', '/research/flash'],
-      ['/en/research',       'Market Notes: Monthly Issue (on the 1st)', '', '/research'],
-      ['/en/column-bess-earnings', 'Where, and how much, can a 2MW battery storage plant earn?', '', '/column-bess-earnings']
+      ['/en/research',       'Market Notes: Monthly Issue (on the 1st)', '', '/research']
     ], 'chart'),
     '<a href="/en/company" data-page="/company">' + ic('co') + '<span>Company</span></a>',
     '<a href="/en/contact" data-page="/contact">' + ic('mail') + '<span>Contact</span></a>'
@@ -686,20 +694,19 @@
       ['/glossary',  '用語集'],
       [MKT + '/partners', '蓄電池関連の会社・団体']
     ], 'book'),
+    // 売上シミュレーション（2026-12-27 中島「この位置づけ（売上シミュレーション）にしたらもっと変わる。トップからのメニューも別入口？」）: 独立の札。引き出しは付けない（頁の中の札で①試算する〜⑤これからへ）
+    '<a href="/column-bess-earnings" data-page="/column-bess-earnings">' + ic('sim') + '<span>売上シミュレーション</span></a>',
     // 市場リサーチ: 札そのものは速報の頁 /research/flash へ（2026-11-29・それまでは月号の入口 /research）。引き出しの中の札は、行き先の h1 と同じ言葉（O16-27）。
     // 2026-11-23 中島「メニュー多いのは良くない。シンプルに。速報で毎日の最新データ。毎月１日の前月最新データがいい。」＝引き出しは速報と月号の2つだけ。
     // 号をまたいだ推移（/research/data）は速報・月号の頁の中から、売り案件の市場データ（/market-data）は「買いたい」の引き出しへ。
     ddNav('research', '市場リサーチ', '/research/flash', [
       ['/research/flash', '市場ノート 見通し（毎日更新）'],
-      ['/research',       '市場ノート 月号（毎月1日）'],
-      // 2026-12-20 中島「２MW蓄電池ってさ、コラムというより毎日更新しているから位置づけ違うよね。市場リサーチに近いよね」→「ぜんぶやって」:
-      // 「2MW の蓄電所は、どこで、いくら稼げるか」（8頁・住所は /column-bess-earnings のまま）をナレッジのコラムから市場リサーチの柱へ。字は頁の h1（O16-27）。引き出しはこの3つまで（O16-72）
-      ['/column-bess-earnings', '2MW の蓄電所は、どこで、いくら稼げるか']
+      ['/research',       '市場ノート 月号（毎月1日）']
     ], 'chart'),
     // 2026-12-25 中島「このテンプレート集は多分実務で使うからコラムとは別だよね。どうホームページにする？」→「作って」: 実務で使う物の棚 /templates（scripts/build_templates.py）。
     // 札の数は増やさない（O16-72）: 会社案内とお問い合わせを1つの引き出しにまとめて、空いた所へ。引き出しは付けない（書式を足しても、この帯は変えなくてよい）。書式は日本語だけなので、英語・中国語の帯は今のまま
     '<a href="/templates" data-page="/templates">' + ic('doc') + '<span>書式・手引き</span></a>',
-    ddNav('co', '会社案内・お問い合わせ', '/company', [
+    ddNav('co', '<span class="scix-w-l">会社案内・お問い合わせ</span><span class="scix-w-s">会社・問合せ</span>', '/company', [
       ['/company', '会社案内'],
       ['/contact', 'お問い合わせ']
     ], 'co')
@@ -1270,7 +1277,7 @@
       var menu = dd.querySelector('.scix-nav-dd-menu');
       var pages = GROUP_PAGES[key] || [];
       var holdsCurrent = pages.indexOf(loc) !== -1 || (key === 'knowledge' && isCol && !isC56) ||
-        (key === 'research' && (loc === '/research' || loc.indexOf('/research/') === 0 || isC56));   // 市場ノートの号は「市場リサーチ」が光る（2026-11-22）
+        (key === 'research' && (loc === '/research' || (loc.indexOf('/research/') === 0 && !isEarn)));   // 市場ノートの号は「市場リサーチ」が光る（2026-11-22）
       if (holdsCurrent) {
         toggle.classList.add('active');
         dd.classList.add('is-current');
@@ -1986,13 +1993,13 @@
     var COLS = isZh ? [
       { k: 'buy', h: '购买', items: [['/zh-market-data', '市场数据']] },
       { k: 'knowledge', h: '洞见', items: [['/zh-knowledge', '洞见'], ['/zh-qa', '问答'], ['/zh-glossary', '术语表']] },
-      { k: 'research', h: '市场研究', items: [['/en/research/flash', '市场研究' + TAG], ['/zh-column-bess-earnings', '2MW 的储能电站，在哪里、能赚多少'], [MKT + '/en/benchmark', '各地区储能电站收益（最高与平均）' + TAG]] },
+      { k: 'research', h: '收益・市场研究', items: [['/zh-column-bess-earnings', '收益模拟'], ['/en/research/flash', '市场笔记 每日展望' + TAG], ['/en/research', '市场笔记 月刊（每月1日）' + TAG], [MKT + '/en/benchmark', '各地区储能电站收益（最高与平均）' + TAG]] },
       { k: 'co', h: '公司', items: [['/zh-company', '公司介绍'], ['/zh-contact', '联系我们'], [MKT + '/en/partners', '储能相关企业与机构' + TAG], ['@privacy', '隐私政策']] }
     ] : isEn ? [
       { k: 'buy', h: 'Buy', items: [['/en/market-data', 'Japan BESS Projects for Sale: Market Data']] },
       { k: 'knowledge', h: 'Knowledge', items: [['/en/knowledge', 'Knowledge'], ['/en/qa', 'Q&amp;A'], ['/en/glossary', 'Glossary'], ['/en/market-entry-guide', 'Market Entry Guide']] },
       // 2026-11-23: 市場リサーチは速報と月号の2本だけ（上の帯と同じ）。/en/market-data は行き先の title の言葉で「Buy」の列へ（O16-27）
-      { k: 'research', h: 'Market Research', items: [['/en/research/flash', 'Market Notes: Daily Outlook'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)'], ['/en/column-bess-earnings', 'Where, and how much, can a 2MW battery storage plant earn?'], [MKT + '/en/benchmark', 'BESS Revenue by Area (best and typical)']] },
+      { k: 'research', h: 'Revenue &amp; Market Research', items: [['/en/column-bess-earnings', 'Revenue Simulator'], ['/en/research/flash', 'Market Notes: Daily Outlook'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)'], [MKT + '/en/benchmark', 'BESS Revenue by Area (best and typical)']] },
       { k: 'co', h: 'Company', items: [['/en/company', 'Company'], ['/en/contact', 'Contact'], [MKT + '/en/partners', 'Battery storage companies'], ['@privacy', 'Privacy Policy']] }
     ] : [
       // 2026-11-23（O16-72）: 列ごとに4つまで。上の帯から外した行き先の受け皿。売りたいの列の先頭は「蓄電所を出す（無料）」
@@ -2000,8 +2007,8 @@
       { k: 'sell', h: '売りたい', items: [[MKT + '/sell-start', '蓄電所を出す（無料）'], ['/sourcing', '当社に無料で売却査定'], ['/partners', '案件・投資家を紹介する']] },
       // 2026-12-25: 書式・手引き（/templates）を入れ、上の帯の引き出しにある入門Q&A を外した（列は4つまで＝O16-72）
       { k: 'knowledge', h: 'ナレッジ・書式', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/templates', '書式・手引き'], ['/qa', '系統用蓄電池とは（入門Q&A）'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
-      // 2026-12-20: 上の帯と同じ3つ（見通し・月号・2MW の蓄電所）＋マーケットの管区ごとの稼ぎ。列は4つまでなので、推移の市場データ（/research/data）は見通し・月号・入口の頁の中から
-      { k: 'research', h: '市場リサーチ', items: [['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）'], ['/column-bess-earnings', '2MW の蓄電所は、どこで、いくら稼げるか'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']] },
+      // 2026-12-27: 上の帯と同じ並び（売上シミュレーション → 市場リサーチの見通し・月号）＋マーケットの管区ごとの稼ぎ。列は4つまでなので、推移の市場データ（/research/data）は見通し・月号・入口の頁の中から
+      { k: 'research', h: '売上・市場リサーチ', items: [['/column-bess-earnings', '売上シミュレーション'], ['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']] },
       // 2026-12-05 中島「せめてここには出さないと」: マーケットの「蓄電池関連の会社・団体」（相互リンクの相手を分野ごとに載せた頁）への入口を会社の列に
       { k: 'co', h: '会社', items: [['/company', '会社案内'], ['/contact', 'お問い合わせ'], [MKT + '/partners', '蓄電池関連の会社・団体'], ['@privacy', 'プライバシーポリシー']] }
     ];
@@ -2011,7 +2018,7 @@
       var n = normHref(href);
       if (/needs$|\/(en\/)?(sourcing|sell-form|partners)$/.test(n)) return 'sell';
       if (/^dealroom\.scix\.co\.jp|\/(en\/)?(transfer|investors|fund|projects)$|^\/for\/|market-data$/.test(n)) return 'buy';
-      if (/research/.test(n)) return 'research';
+      if (/research|column-bess-earnings/.test(n)) return 'research';
       if (/templates?|knowledge|qa$|glossary|market-entry|guide-|column-/.test(n)) return 'knowledge';
       return 'co';
     }

@@ -928,8 +928,10 @@ SCSS = """
 #outlook h3,#schedule h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px}
 .fl-pick{display:none;flex-wrap:wrap;gap:6px}
 .fl-js .fl-pick{display:flex}
-.fl-pick button{font:inherit;font-size:.9rem;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer}
-.fl-pick button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fl-pick button{font:inherit;font-size:.92rem;font-weight:700;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-pick button[aria-pressed="true"]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.fl-pick button[aria-pressed="true"]::before{content:"✓ "}
+.fl-pick button:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-lead{font-size:clamp(1.02rem,2.4vw,1.15rem);line-height:1.8;color:var(--navy);font-weight:600;margin:6px 0 12px}
 .fl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0}
 .fl-card{background:#fff;border:1px solid var(--border);border-top:4px solid #1F2A48;border-radius:12px;padding:10px 12px}
@@ -3281,7 +3283,6 @@ WHY_CSS_V2 = """
 .fl-wu .b .sz{font-size:.8rem;color:var(--text-2)}
 .fl-wu .b .h{font-weight:800;color:var(--navy);margin-right:6px}
 .fl-wd{margin:8px 0 10px;max-width:980px}
-.fl-wd>summary{cursor:pointer;font-size:.88rem;font-weight:700;color:var(--navy);padding:4px 0}
 .fl-wd p{font-size:.88rem;line-height:1.75;color:var(--text-2);margin:4px 0 6px}
 .fl-wr .t .fl-wnum{display:block;font-size:.76rem;line-height:1.55;color:var(--text-2);margin-top:2px}
 .fl-cws{margin:4px 0 0}
@@ -5199,7 +5200,7 @@ def sec_easy(d, lang, L, latest_issue, data, hm):
     c56 = c56map_html(d, lang)                          # 管区ごとの1か月の売上の小さな地図（月を選べる）を頭に（2026-12-15 中島「日本地図の（先月）をTOPにここにも月の切り替えボタン入れて」
     if c56:                                             # 「この日本地図と月の稼ぎがないとナンのための今日や明日の数字カ理解できない」）
         p.append(c56)
-    p.append('<div class="fl-ez-ctl">')
+    p.append('<div class="fl-ez-ctl"><p class="say">%s</p>' % esc("押すと、下の数字と図が替わります" if J else "Tap one and the numbers and charts below change"))
     p.append('<div class="fl-ez-row fl-ez-mk" role="group" aria-label="%s"><button type="button" data-mk="e" aria-pressed="true">%s</button><button type="button" data-mk="j" aria-pressed="false">%s</button></div>' % (
         esc("市場" if J else "Market"), esc("需給調整市場" if J else "Balancing market"), esc("卸電力市場" if J else "Wholesale market")))
     p.append('<div class="fl-ez-row fl-ez-code" role="group" aria-label="%s">%s</div>' % (
@@ -5422,11 +5423,11 @@ def c56map_html(d, lang):
     if J:
         lead = ("2MW・8MWh の蓄電所1基が、1か月に売り上げる額を、公表データから当社が計算しました（料金を引く前・税抜）。"
                 "いちばん多いのは%s（%s）、いちばん少ないのは%s（%s）です。" % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
-        more = "くわしくは「2MW の蓄電所は、どこで、いくら稼げるか」（20か月の動き・手元に残る額・市場ごとの内訳）→"
+        more = "売上シミュレーションで試算する（月と市場を選ぶ・手元に残る額も）→"
     else:
         lead = ("What one 2MW / 8MWh battery takes in over a month, calculated by ScienceX from published data (before charges, excluding tax). "
                 "Highest: %s (%s). Lowest: %s (%s)." % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
-        more = "More in “Where, and how much, can a 2MW battery storage plant earn?” (20 months, money left in hand, by market) →"
+        more = "Try the Revenue Simulator (choose a month and the markets, and see what is left in hand) →"
     # 数え方の断り（2026-12-16 中島「30分残す形に直す」「市場レポートも更新して」）: 売り切った電池はほとんどの待機を売れない（継続時間30分の決まり）
     keep = ("電池には、いつも30分ぶんの電気を残す数え方です（電気を売り切ると、次に充電するまで、ほとんどの種類の待機を売れないため）。" if J else
             "The battery always keeps 30 minutes of electricity in this count, because once it is empty it cannot sell most kinds of standby until it charges again.")
@@ -5624,24 +5625,26 @@ def band_html(b, i, top, lang, yest):
 
 
 def earn_cards(lang, n_months, day_q, last_yest, last):
-    """行き先4つの札（4つ目は 2026-12-25 中島「実際の蓄電所との比べより、仕組みのほうがいい」で -markets）。数は c56_counts と地図の月の数（字で焼かない）。"""
+    """「売上シミュレーション」への行き先4つの札と、市場ノート（市場の値段）との役割の違いを1回で言う1行（2026-12-27）。（4つ目は 2026-12-25 中島「実際の蓄電所との比べより、仕組みのほうがいい」で -markets）。数は c56_counts と地図の月の数（字で焼かない）。"""
     J, n, base = lang == "ja", c56_counts(), C56_PATH[lang]
     y0, m0 = (int(n["first"][:4]), int(n["first"][5:7])) if n["first"] else (0, 0)
     if J:
         span = ("%d年%d月から%sまで毎日・9つの管区ぜんぶ" % (y0, m0, "昨日" if last_yest else "%d月%d日" % (int(last[5:7]), int(last[8:])))) if y0 and last else "毎日・9つの管区ぜんぶ"
-        cs = [("day", day_q, "30分ごとの動きと稼ぎ", "%d日ぶん" % n["days"] if n["days"] else "毎日ぶん", span),
-              ("month", "", "月ごとの売上と、手元に残る額", "%dか月ぶん" % n_months, "9つの管区の地図・送電の料金などを引いた後の額も"),
+        cs = [("day", day_q, "1日の、30分ごとの動きと稼ぎ", "%d日ぶん" % n["days"] if n["days"] else "毎日ぶん", span),
+              ("month", "", "試算する（月と市場を選ぶ）", "%dか月ぶん" % n_months, "9つの管区の売上と、送電の料金などを引いた後に手元に残る額"),
               ("skill", "", "売上を出した計算の式", "%dの式を全部" % n["eq"] if n["eq"] else "式を全部", "市場で売る値段の決め方から、元が取れる年数まで"),
               ("markets", "", "蓄電池が稼ぐ仕組み", "%dつの市場" % n["mk"] if n["mk"] else "図で説明", "どの市場で、何を売って、お金を受け取るか")]
-        head, see = "全部、無料・登録なしで見られます", "見る →"
+        head, see = "売上シミュレーション（全部、無料・登録なし）", "見る →"
+        role = "市場の値段は、この頁で。その値段で 2MW の蓄電所がいくら稼ぐかは、売上シミュレーションで。"
     else:
         span = ("Every day from %s %d to %s, all 9 areas" % (MON_EN3[m0 - 1], y0, "yesterday" if last_yest else "%d %s" % (int(last[8:]), MON_EN3[int(last[5:7]) - 1]))) if y0 and last else "Every day, all 9 areas"
         cs = [("day", day_q, "What it did and earned every 30 minutes", "%d days" % n["days"] if n["days"] else "Every day", span),
-              ("month", "", "Monthly revenue, and what is left in hand", "%d months" % n_months, "A map of all 9 areas, before and after charges"),
+              ("month", "", "Try it: choose a month and the markets", "%d months" % n_months, "Revenue in all 9 areas, and what is left after charges"),
               ("skill", "", "The formulas behind the revenue", "All %d formulas" % n["eq"] if n["eq"] else "Every formula", "From how bids are priced to years to pay back"),
               ("markets", "", "How a battery earns money", "%d markets" % n["mk"] if n["mk"] else "In pictures", "What it sells in each market, and how it is paid")]
-        head, see = "All of it is free to view, with no sign-up", "View →"
-    return '<div class="go"><p class="gh">%s</p><div class="gs">%s</div></div>' % (esc(head), "".join(
+        head, see = "Revenue Simulator (all free, with no sign-up)", "View →"
+        role = "Market prices: on this page. What a 2MW battery earns at those prices: the Revenue Simulator."
+    return '<div class="go"><p class="gh">%s</p><p class="gr">%s</p><div class="gs">%s</div></div>' % (esc(head), esc(role), "".join(
         '<a data-cta="flash-earn-%s" data-cta-target="earn-%s" href="%s%s%s"><b>%s</b><strong>%s</strong><span>%s</span><em>%s</em></a>' % (
             k, k, base, "" if k == "month" else "-" + k, esc(q), esc(t_), esc(num), esc(s), esc(see)) for k, q, t_, num, s in cs))
 
@@ -5791,9 +5794,12 @@ EZ_CSS = """
 .fl-ez-ctl{display:flex;flex-direction:column;gap:8px;margin:6px 0 8px}
 .fl-ez-row{display:none;flex-wrap:wrap;gap:6px}
 .fl-js .fl-ez-row{display:flex}
-.fl-ez-row button{font:inherit;font-size:.88rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer;line-height:1.3}
-.fl-ez-row button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.fl-ez-mk button{font-size:.95rem;padding:8px 16px}
+.fl-ez-row button{font:inherit;font-size:.92rem;font-weight:700;min-height:44px;padding:8px 14px;border-radius:12px;line-height:1.3;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-ez-row button[aria-pressed="true"]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.fl-ez-row button[aria-pressed="true"]::before{content:"✓ "}
+.fl-ez-row button:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+.fl-ez-mk button{font-size:.98rem;padding:8px 18px}
+.fl-ez-ctl .say{margin:0;font-size:.86rem;font-weight:700;color:#1D4ED8}
 .fl-ez-hint{font-size:.85rem;color:var(--text-2);margin:0;line-height:1.6}
 .fl-easy ul.fl-ez-kinds,.rp-body ul.fl-ez-kinds{list-style:none;margin:2px 0 0;padding:0;font-size:.82rem;color:var(--text-2);line-height:1.55;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px 18px}
 .fl-ez-kinds li{margin:0;padding:0}
@@ -5834,17 +5840,18 @@ EZ_CSS = """
 .fl-c56m{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "mp ld" "bd bd" "go go";grid-template-rows:auto auto 1fr auto auto;gap:4px 18px;align-items:start;background:#F5F8FC;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:4px 0 4px}
 .fl-c56m .mc{grid-area:mc;display:none;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 2px}
 .fl-c56m.on .mc{display:flex}
-.fl-c56m .mc button{min-width:40px;min-height:36px;border:1px solid #9FB3D6;border-radius:8px;background:#fff;color:#1F2A48;font-weight:700;cursor:pointer;padding:0 10px}
-.fl-c56m .mc button:disabled{opacity:.35;cursor:default}
-.fl-c56m .mc select{min-height:36px;border:1px solid #9FB3D6;border-radius:8px;background:#fff;color:#1F2A48;font-weight:700;padding:0 8px;cursor:pointer}
+.fl-c56m .mc button{min-width:44px;min-height:44px;border-radius:12px;font-weight:700;padding:0 12px;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-c56m .mc button:disabled{background:#F1F4F9;border-color:#D3DAE6;color:#6B7688;box-shadow:none;cursor:default}
+.fl-c56m .mc select{min-height:44px;border-radius:12px;font-weight:700;padding:0 10px;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
 .fl-c56m .mc button:focus-visible,.fl-c56m .mc select:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56m .mc .sb{font-size:.78rem;color:var(--text-2);line-height:1.5}
 .fl-c56m .mc .g{display:inline-flex;gap:6px;align-items:center}
 .fl-c56m .mc .g[hidden],.fl-c56m .go a[hidden]{display:none}
-.fl-c56m .mc .tb{display:inline-flex;border:1px solid #9FB3D6;border-radius:9px;overflow:hidden;background:#fff}
-.fl-c56m .mc .tb button{min-width:64px;border:0;border-radius:0;color:#1F2A48;background:#fff}
-.fl-c56m .mc .tb button+button{border-left:1px solid #9FB3D6}
-.fl-c56m .mc .tb button[aria-selected="true"]{background:#1F2A48;color:#fff}
+.fl-c56m .mc .tb{display:inline-flex;border:2px solid #7EA2EE;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-c56m .mc .tb button{min-width:68px;min-height:40px;border:0;border-radius:0;color:#1F2A48;background:#fff;box-shadow:none}
+.fl-c56m .mc .tb button+button{border-left:2px solid #7EA2EE}
+.fl-c56m .mc .tb button[aria-selected="true"]{background:#1D4ED8;color:#fff}
+.fl-c56m .mc .tb button[aria-selected="true"]::before{content:"✓ "}
 .fl-c56m .mc .sb{flex-basis:100%}
 .fl-c56m .mp{grid-area:mp}
 .fl-c56m .sd{grid-area:sd}
@@ -5896,7 +5903,8 @@ EZ_CSS = """
 .fl-c56m.ap li:focus-visible{outline:3px solid #C2560A;outline-offset:-2px}
 .fl-c56m.ap svg .pg{cursor:pointer}
 .fl-c56m .go{grid-area:go;margin:10px 0 2px;min-width:0}
-.fl-c56m .gh{margin:0 0 6px;font-size:1rem;font-weight:800;color:var(--navy);line-height:1.45}
+.fl-c56m .gh{margin:0 0 2px;font-size:1.08rem;font-weight:800;color:var(--navy);line-height:1.45}
+.fl-c56m .gr{margin:0 0 8px;font-size:.92rem;line-height:1.6;color:var(--navy)}
 .fl-c56m .gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .fl-c56m .gs a{display:flex;flex-direction:column;gap:3px;padding:12px;border:2px solid #1D4ED8;border-radius:12px;background:#fff;color:var(--navy)!important;text-decoration:none!important;line-height:1.4}
 .fl-c56m .gs a:hover{background:#EAF0FE}
@@ -5907,17 +5915,23 @@ EZ_CSS = """
 .fl-c56m .gs a:hover em{background:#1E3FAE}
 .fl-c56m .bl:focus-visible,.fl-c56m .go a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56d{margin:0 0 10px}
-.fl-c56d summary{cursor:pointer;font-size:.8rem;font-weight:700;color:#1F2A48;padding:4px 2px}
+.fl-c56d summary,.fl-wd>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;box-sizing:border-box;padding:6px 8px 6px 14px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1F2A48;font-size:.88rem;font-weight:700;line-height:1.5;cursor:pointer;list-style:none}
+.fl-c56d summary::-webkit-details-marker,.fl-wd>summary::-webkit-details-marker{display:none}
+.fl-c56d summary::after,.fl-wd>summary::after{content:"＋ 開く";flex:none;padding:3px 10px;border-radius:8px;background:#1D4ED8;color:#fff;font-size:.8rem;white-space:nowrap}
+.fl-c56d[open] summary::after,.fl-wd[open]>summary::after{content:"− 閉じる"}
+:lang(en) .fl-c56d summary::after,:lang(en) .fl-wd>summary::after{content:"+ Open"}
+:lang(en) .fl-c56d[open] summary::after,:lang(en) .fl-wd[open]>summary::after{content:"− Close"}
+.fl-c56d summary:focus-visible,.fl-wd>summary:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56d p{font-size:.78rem;color:var(--text-2);line-height:1.65;margin:4px 2px 0}
 @media (max-width:600px){.fl-c56m{grid-template-columns:40% minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "ld ld" "bd bd" "go go";grid-template-rows:auto;gap:4px 10px;padding:8px 10px}.fl-c56m ul{grid-template-columns:1fr}.fl-c56m li{padding:4px 0;font-size:.86rem}.fl-c56m .mc .sb{flex-basis:100%}.fl-c56m .bl{grid-template-columns:minmax(0,1fr);gap:6px;padding:8px}.fl-c56m .br{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}.fl-c56m .bv{font-size:1.2rem;margin-right:auto}.fl-c56m .bb{margin:0}.fl-c56m .gs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fl-c56m .gs a{padding:10px}.fl-c56m .gs strong{font-size:1.1rem}}
 .fl-ez-go{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .fl-more{margin:0}
 .fl-more>summary{list-style:none;cursor:pointer;padding:6px 0 22px}
 .fl-more>summary::-webkit-details-marker{display:none}
-.fl-more>summary .fl-mb{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid var(--navy);border-radius:12px;padding:14px 18px;background:#fff;color:var(--navy)}
+.fl-more>summary .fl-mb{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #7EA2EE;border-radius:12px;padding:14px 18px;background:#EAF1FF;color:#1F2A48;box-shadow:0 3px 0 rgba(29,78,216,.16)}
 .fl-more>summary .fl-mb b{font-size:1.05rem}
 .fl-more>summary .fl-mb span{font-size:.84rem;color:var(--text-2);font-weight:600}
-.fl-more>summary .fl-mb i{font-style:normal;font-size:1.2rem;transition:transform .2s}
+.fl-more>summary .fl-mb i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#1D4ED8;color:#fff;font-style:normal;font-size:1.2rem;transition:transform .2s}
 .fl-more[open]>summary .fl-mb i{transform:rotate(180deg)}
 .fl-more>summary:hover .fl-mb{background:#F4F6FA}
 .fl-more-top{padding-top:4px}

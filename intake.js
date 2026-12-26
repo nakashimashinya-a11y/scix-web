@@ -22,11 +22,15 @@
       year: '年', month: '月', yearPh: '年', monthPh: '月',
       system: 'システム構成', systemPh: '蓄電池と PCS のメーカー・容量など', blank: '資料にあれば空で大丈夫です',
       location: '場所', locationPh: 'Google マップのリンク、または 緯度,経度',
-      show: '買い手への出し方',
-      showCompany: '社名', showAddress: '住所・地番',
-      companyYes: '出す', companyNo: '出さない',
-      addressYes: '出す', addressNo: '出さない（買い手には市区町村まで）',
-      showNote: '「出さない」物は、面談の日時が決まった買い手にだけお見せします。',
+      show: '蓄電所の名前に、会社の名前を付ける', nmRec: 'おすすめ',
+      nmWhen: '査定のあと、当社のサイトに載せて買い手を探す時の名前です。',
+      nmWhy: ['「御社の社名＋◯◯蓄電所」の名前で載ります', 'だれの蓄電所か分かるので、買い手が安心して検討できます'],
+      nmFx: '社名のある蓄電所は、無い蓄電所の<b>約{r}倍</b> 見られています', nmFxNote: '{from}〜{to}・高圧の建てて渡す蓄電所どうし・1件あたりの平均',
+      nmOn: '社名あり', nmOff: '社名なし', nmCo: '御社名', nmSite: '◯◯蓄電所', nmSpec: '◯◯県◯◯市　2MW・8MWh',
+      nmSee: '社名が見えるのは、登録した買い手だけです。ほかの会社の蓄電所の時は、持ち主の了解を確かめてから付けます。',
+      nmNo: '社名を付けずに載せる', nmNoNow: '社名を付けずに載せます', nmYes: '社名を付けて載せる（おすすめ）',
+      addrNote: 'ログイン前の頁に出るのは、市区町村まで。番地と地番は、登録して誓約書に同意した買い手にだけ見せます。',
+      showCompany: '社名を付ける', showAddress: '住所・地番',
       grid: '電力の手続き', gridPh: '選んでください', gridHint: 'いま済んでいる、いちばん先の段を選んでください。',
       grids: ['接続検討の回答はまだ', '接続検討の回答あり', '保証金 支払済', '本回答あり', '工事費負担金 支払済', '完工済み', '需給調整市場 参加済み'],
       files: '資料',
@@ -46,11 +50,15 @@
       year: 'Year', month: 'Month', yearPh: 'Year', monthPh: 'Month',
       system: 'System', systemPh: 'Battery and PCS maker, capacity, etc.', blank: 'Leave blank if it is in your documents',
       location: 'Location', locationPh: 'Google Maps link, or latitude,longitude',
-      show: 'What buyers can see',
-      showCompany: 'Company name', showAddress: 'Address and lot number',
-      companyYes: 'Show', companyNo: 'Hide',
-      addressYes: 'Show', addressNo: 'Hide (buyers see the city or town only)',
-      showNote: 'Hidden items are shown only to a buyer once a meeting with you is set.',
+      show: 'Show your company name', nmRec: 'Recommended',
+      nmWhen: 'This is the name we use after the valuation, when we list the project on our site to find a buyer.',
+      nmWhy: ['It is listed as “Your company + site name”', 'Buyers know whose site it is, so they can consider it with confidence'],
+      nmFx: 'Sites with a company name are viewed <b>about {r} times</b> as often as sites without one', nmFxNote: '{from} to {to}, high-voltage sites built and handed over, average per site',
+      nmOn: 'With your name', nmOff: 'Without', nmCo: 'Your company', nmSite: 'XX Battery Storage', nmSpec: 'XX City, XX Prefecture · 2MW / 8MWh',
+      nmSee: 'Only registered buyers see the name. If the site belongs to another company, we add the name after we check that the owner agrees.',
+      nmNo: 'List without a company name', nmNoNow: 'Listed without a company name', nmYes: 'Add the company name (recommended)',
+      addrNote: 'Pages open to everyone show the city or town only. The street address and lot number are shown only to buyers who have registered and accepted the confidentiality pledge.',
+      showCompany: 'Company name on the listing', showAddress: 'Address and lot number',
       grid: 'Grid procedure', gridPh: 'Please choose', gridHint: 'Choose the furthest step already completed.',
       grids: ['No grid study reply yet', 'Grid study reply received', 'Deposit paid', 'Final reply received', 'Grid connection cost paid', 'Construction completed', 'In the balancing market'],
       files: 'Documents',
@@ -70,11 +78,15 @@
       year: '年', month: '月', yearPh: '年', monthPh: '月',
       system: '系统构成', systemPh: '电池与 PCS 的厂家、容量等', blank: '资料中已有的，可以留空',
       location: '位置', locationPh: 'Google 地图链接，或 纬度,经度',
-      show: '向买方展示的内容',
-      showCompany: '公司名称', showAddress: '地址与地号',
-      companyYes: '显示', companyNo: '不显示',
-      addressYes: '显示', addressNo: '不显示（买方只看到市区町村）',
-      showNote: '选择“不显示”的内容，仅在与买方的面谈时间确定后才提供给该买方。',
+      show: '在储能电站的名称前加上公司名称', nmRec: '推荐',
+      nmWhen: '这是估价之后，在本公司网站上刊登项目、寻找买方时使用的名称。',
+      nmWhy: ['以“贵公司名称＋◯◯储能电站”的名称刊登', '买方知道是哪家公司的储能电站，可以放心考虑'],
+      nmFx: '有公司名称的储能电站，浏览次数约为没有名称的<b>{r}倍</b>', nmFxNote: '{from}〜{to}・高压且建成后交付的储能电站之间・每个项目的平均值',
+      nmOn: '有公司名称', nmOff: '无公司名称', nmCo: '贵公司名称', nmSite: '◯◯储能电站', nmSpec: '◯◯县◯◯市　2MW・8MWh',
+      nmSee: '只有已注册的买方才能看到公司名称。如果是其他公司的储能电站，我们会先确认所有者同意，再加上名称。',
+      nmNo: '不加公司名称刊登', nmNoNow: '不加公司名称刊登', nmYes: '加上公司名称（推荐）',
+      addrNote: '登录前的页面只显示到市区町村。门牌号与地号，只向已注册并同意保密承诺书的买方展示。',
+      showCompany: '加上公司名称', showAddress: '地址与地号',
       grid: '电力手续', gridPh: '请选择', gridHint: '请选择目前已完成的最后一步。',
       grids: ['尚未取得接入系统研究答复', '已取得接入系统研究答复', '保证金已支付', '已取得正式答复', '并网工程费分摊已支付', '已完工', '已参加辅助服务市场'],
       files: '资料',
@@ -102,8 +114,30 @@
     '.ik-hint{display:block;margin-top:6px;font-size:12px;line-height:1.7;color:var(--text-secondary,#5B667A)}',
     '.ik-more>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--navy,#1F2A48);padding:2px 0}',
     '.ik-more[open]>summary{margin-bottom:14px}',
-    '.ik-sub{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px}',
-    '.ik-sub>.ik-sub-label{margin:0;min-width:5.5em}',
+    '.ik-nm-rec{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:#FFF1E3;color:#A8480A;font-size:12px;font-weight:800;vertical-align:1px}',
+    '.ik-nm-when{margin:-4px 0 8px!important}',
+    '.ik-nm{padding:14px 16px;border:2px solid #7EA2EE;border-radius:12px;background:#F6F9FF}',
+    '.ik-nm[hidden]{display:none!important}',
+    '.ik-nm-why{list-style:none;margin:0 0 12px;padding:0}',
+    '.ik-nm-why li{position:relative;margin:0 0 4px;padding:0 0 0 24px;font-size:14.5px;line-height:1.65;color:#1F2A48}',
+    '.ik-nm-why li::before{content:"✓";position:absolute;left:2px;top:0;color:#0F7A52;font-weight:900}',
+    '.ik-nm-why li[hidden]{display:none}',
+    '.ik-nm-why small{display:block;font-size:12px;color:var(--text-secondary,#5B667A)}',
+    '.ik-nm-cards{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:start;max-width:560px}',
+    '.ik-nm-c{min-width:0;border:1px solid #D5DAE5;border-radius:10px;background:#fff;overflow:hidden;opacity:.75}',
+    '.ik-nm-c.on{border:2px solid #1D4ED8;opacity:1;box-shadow:0 6px 16px rgba(29,78,216,.16)}',
+    '.ik-nm-cap{display:block;padding:3px 10px;background:#EEF1F6;color:#3A4663;font-size:12px;font-weight:700}',
+    '.ik-nm-c.on .ik-nm-cap{background:#1D4ED8;color:#fff}',
+    '.ik-nm-c svg{display:block;width:100%;height:56px}',
+    '.ik-nm-c b{display:block;padding:8px 10px 0;font-size:14.5px;line-height:1.45;color:#1F2A48;overflow-wrap:anywhere}',
+    '.ik-nm-c em{font-style:normal;color:#1D4ED8}',
+    '.ik-nm-spec{display:block;padding:2px 10px 10px;font-size:12px;line-height:1.5;color:#5B667A}',
+    '.ik-nm-no{min-height:32px;margin:6px 0 0;padding:4px 0;border:0;background:none;color:#4A5568;font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}',
+    '.ik-nm-off{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border-color:#D5DAE5;background:#F7F8FA;font-size:14px}',
+    '.ik-nm-yes{min-height:44px;padding:8px 16px;border:2px solid #1D4ED8;border-radius:10px;background:#1D4ED8;color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}',
+    '.ik-nm button:focus-visible{outline:3px solid #C2560A;outline-offset:2px}',
+    '.ik-nm-addr{margin:10px 0 0;font-size:13px;line-height:1.75;color:#1F2A48}',
+    '@media(max-width:480px){.ik-nm{padding:12px}.ik-nm-c b{font-size:13.5px;padding:7px 8px 0}.ik-nm-spec{padding:2px 8px 8px;font-size:11.5px}.ik-nm-cards{gap:8px}}',
     '.ik-sub-label{display:block;font-size:13px;color:var(--navy,#1F2A48);margin:0 0 6px}',
     '.ik-files-down{margin:0;padding:12px 16px;border:1px solid #E6E6E6;border-left:3px solid var(--gold,#C49A3C);border-radius:8px;background:#FFFBF3;font-size:13px;line-height:1.8}',
     '.ik-files-wait{margin:0;font-size:13px;color:var(--text-secondary,#5B667A)}',
@@ -129,6 +163,24 @@
       return '<label class="ik-choice"><input type="radio" name="' + name + '" value="' + esc(o[0]) + '"' +
         (checked === o[0] ? ' checked' : '') + (required ? ' required' : '') + '><span>' + esc(o[1]) + '</span></label>';
     }).join('') + '</div>';
+  }
+
+  /* 載った時のカードの見本（on＝社名あり）。絵は飾り・大きさは例 */
+  function sample(t, on) {
+    return '<div class="ik-nm-c' + (on ? ' on' : '') + '"><span class="ik-nm-cap">' + esc(on ? t.nmOn : t.nmOff) + '</span>' +
+      '<svg viewBox="0 0 160 56" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="160" height="56" fill="#DCEBFF"/><rect y="38" width="160" height="18" fill="#CFE6C8"/>' +
+      '<g fill="#fff" stroke="#8AA0C6" stroke-width="1.2"><rect x="35" y="23" width="26" height="20" rx="2"/><rect x="67" y="23" width="26" height="20" rx="2"/><rect x="99" y="23" width="26" height="20" rx="2"/></g></svg>' +
+      '<b>' + (on ? '<em data-ik="nmco">' + esc(t.nmCo) + '</em> ' : '') + esc(t.nmSite) + '</b><span class="ik-nm-spec">' + esc(t.nmSpec) + '</span></div>';
+  }
+  /* 会社名の欄の字 → 見本に出す社名（会社の形・使えない字を外す・20字まで）。名前として使えなければ '' */
+  function shortCo(v) {
+    var x = String(v || '');
+    if (x.normalize) x = x.normalize('NFKC');
+    x = x.replace(/株式会社|有限会社|合同会社|合資会社|一般社団法人|\((?:株|有|同)\)|股份有限公司|有限公司|(?:,?\s*(?:co\.?,?\s*ltd|inc|corp|corporation|limited|ltd|llc|k\.k)\b\.?)+\s*$/gi, ' ')
+      .replace(/[|<>"`\\{}[\]]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s,、。・.\-]+|[\s,、。・\-]+$/g, '');
+    if (x.length > 20) x = x.slice(0, 20).replace(/([A-Za-z]) [A-Za-z]*$/, '$1');   // 長い英字の社名は、語の途中で切らない
+    x = x.trim();
+    return x.length < 2 || /^(?:個人|个人|individual|personal|none|なし|無し)$/i.test(x) || /@|https?:|www\./i.test(x) ? '' : x;
   }
 
   // 電力の手続きの段の値（蓄電所マーケットの登録の画面 /sell の GRID と同じ7つ・並びは T.*.grids と同じ）
@@ -169,11 +221,16 @@
         '<input type="text" name="location" maxlength="500" placeholder="' + esc(t.locationPh) + '" aria-label="' + esc(t.location) + '">' +
         '<small class="ik-hint">' + esc(t.blank) + '</small></div>' +
       '</details>' +
-      // ⑤ 買い手への出し方
-      '<fieldset class="ik-block form-group" data-ik="show"><legend>' + esc(t.show) + '</legend>' +
-        '<div class="ik-sub"><span class="ik-sub-label">' + esc(t.showCompany) + '</span>' + radios('show_company', [['yes', t.companyYes], ['no', t.companyNo]], 'yes', false) + '</div>' +
-        '<div class="ik-sub"><span class="ik-sub-label">' + esc(t.showAddress) + '</span>' + radios('show_address', [['yes', t.addressYes], ['no', t.addressNo]], 'yes', false) + '</div>' +
-        '<small class="ik-hint">' + esc(t.showNote) + '</small>' +
+      // ⑤ 載せる時の名前（2026-12-27）: 社名は「付ける」が初めの値。訳と見本を見せ、付けない道は小さく残す。住所・地番は選ばせない（いつも yes を送り、だれに見えるかを1行で言う）
+      '<fieldset class="ik-block form-group" data-ik="show"><legend>' + esc(t.show) + '<span class="ik-nm-rec">' + esc(t.nmRec) + '</span></legend>' +
+        '<input type="hidden" name="show_company" value="yes"><input type="hidden" name="show_address" value="yes">' +
+        '<small class="ik-hint ik-nm-when">' + esc(t.nmWhen) + '</small>' +
+        '<div class="ik-nm" data-ik="nmon"><ul class="ik-nm-why"><li>' + t.nmWhy.map(esc).join('</li><li>') + '</li><li data-ik="nmfx" hidden></li></ul>' +
+          '<div class="ik-nm-cards" aria-hidden="true">' + sample(t, true) + sample(t, false) + '</div>' +
+          '<small class="ik-hint">' + esc(t.nmSee) + '</small>' +
+          '<button type="button" class="ik-nm-no" data-nm="no">' + esc(t.nmNo) + '</button></div>' +
+        '<div class="ik-nm ik-nm-off" data-ik="nmoff" hidden><span>' + esc(t.nmNoNow) + '</span><button type="button" class="ik-nm-yes" data-nm="yes">' + esc(t.nmYes) + '</button></div>' +
+        '<p class="ik-nm-addr">' + esc(t.addrNote) + '</p>' +
       '</fieldset>';
   }
 
@@ -238,6 +295,38 @@
       if (e.target && e.target.name === 'stage') syncYm();
     });
 
+    // 載せる時の名前: 付ける・付けないの切り替え／会社名の欄に入れた字を、見本にその場で出す
+    var showCo = sellerEl.querySelector('input[name="show_company"]');
+    var nmOn = sellerEl.querySelector('[data-ik="nmon"]'), nmOff = sellerEl.querySelector('[data-ik="nmoff"]');
+    sellerEl.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-nm]') : null;
+      if (!b) return;
+      var on = b.getAttribute('data-nm') === 'yes';
+      showCo.value = on ? 'yes' : 'no';
+      nmOn.hidden = !on; nmOff.hidden = on;
+      var next = sellerEl.querySelector(on ? '[data-nm="no"]' : '[data-nm="yes"]');
+      if (next) next.focus({ preventScroll: true });
+    });
+    var form = sellerEl.closest ? sellerEl.closest('form') : null;
+    var coField = form && form.querySelector('input[name="company"]');
+    function drawCo() { sellerEl.querySelector('[data-ik="nmco"]').textContent = shortCo(coField && coField.value) || t.nmCo; }
+    if (coField) { coField.addEventListener('input', drawCo); coField.addEventListener('change', drawCo); }
+    drawCo();
+    // 社名のある蓄電所が何倍見られているか（毎日の実測）。売る方の欄を出した時に1回だけ読む。ratio が無い・読めない時は、数の行を出さない
+    var fxAsked = false;
+    function askFx() {
+      if (fxAsked || typeof fetch !== 'function') return;
+      fxAsked = true;
+      fetch(API_BASE + '/api/name-effect', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        var r = j && j.ratio, day = /^\d{4}-\d{2}-\d{2}$/;
+        if (typeof r !== 'number' || !isFinite(r) || r <= 1 || !day.test(j.from || '') || !day.test(j.to || '')) return;
+        var li = sellerEl.querySelector('[data-ik="nmfx"]');
+        var d = function (x) { return lang === 'en' ? x : x.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日'); };
+        li.innerHTML = t.nmFx.replace('{r}', String(Math.round(r * 10) / 10)) + '<small>' + esc(t.nmFxNote.replace('{from}', d(j.from)).replace('{to}', lang !== 'en' && j.to.slice(0, 4) === j.from.slice(0, 4) ? d(j.to).slice(5) : d(j.to))) + '</small>';
+        li.hidden = false;
+      }).catch(function () { /* 数の行が無いだけ */ });
+    }
+
     // 箱: 部品を受け口の住所から読み込む。読み込めない時はメールの案内を出す
     filesEl.classList.add('ik-block', 'form-group', 'ik-files');
     filesEl.setAttribute('data-seller', '0');
@@ -273,6 +362,7 @@
       var els = sellerEl.querySelectorAll('input, select');
       for (var i = 0; i < els.length; i++) els[i].disabled = !isSeller;
       syncYm();
+      if (isSeller) askFx();
     }
     function setStageValue(v) {
       var r = sellerEl.querySelector('input[name="stage"][value="' + v + '"]');
