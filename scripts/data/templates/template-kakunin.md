@@ -55,7 +55,7 @@ zip: files/forms/kakunin-all.zip | 蓄電所_買う前の確認の1式.zip
 ## 出典
 - [発電設備等に関する系統アクセスの流れ（電力広域的運営推進機関・2026年9月28日。回答の1年、承諾から1か月と2か月、土地の書類が要る案件）](https://www.occto.or.jp/assets/access_nagare_20260928.pdf)
 - [接続検討回答書（高圧版）の様式 AP8（電力広域的運営推進機関・2026年10月版。工期は負担金の入金の後から）](https://www.occto.or.jp/assets/AP8_202610.docx)
-- [接続検討回答書（高圧版）の記載例（電力広域的運営推進機関・2025年4月版。充電の制限と、放電の制御の書き方）](https://www.occto.or.jp/assets/access/kentou/files/AP8_kisairei_202504.pdf)
+- [接続検討回答書（高圧版）の記載例（電力広域的運営推進機関・2025年4月版。充電の制限と放電の制御の書き方が載る版で、今の版は2026年10月版）](https://www.occto.or.jp/assets/access/kentou/files/AP8_kisairei_202504.pdf)
 - [接続検討回答書（特別高圧版）の記載例 AK7（電力広域的運営推進機関・2026年10月版）](https://www.occto.or.jp/assets/AK7_kisairei_202610r.pdf)
 - [契約申込みなどの保証金の算定方法（電力広域的運営推進機関・2026年4月1日からの扱いを記載。系統用蓄電池は10%）](https://www.occto.or.jp/news/access_oshirase_2020_200917_dengen_kentou.html)
 - [工事費負担金の支払い条件の考え方 別紙（電力広域的運営推進機関・2026年3月18日更新。分割の1回目50%以上）](https://www.occto.or.jp/assets/260318_koujifutankin_besshi.pdf)
