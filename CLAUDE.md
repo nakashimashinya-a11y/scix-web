@@ -60,6 +60,7 @@
 - ローカル確認は `python3 -m http.server 3847`。詳細は `docs/new-mac-setup.md`。
 - ヘッダーは header.js の共通部品を使い、各ページに直書きしない `O16-55`
 - ナビは上段に項目を増やさず既存の引き出しに入れ（ファンドは「買う」の中）、ラベルは行き先の title・h1 と揃える `O16-27`
+- 日本語・中国語の字の形は端末の物を使う（名前「Noto Sans JP」「Noto Sans SC」を `theme.css` の @font-face が端末の字体に割り当てる）。頁の頭で Google から読むのは Inter Tight 1本だけにし、Noto を読む行を足さない（2026-12-26 1頁で140本・約1.2MBを読んで遅かった。確かめ `scripts/selftest_seo_tech.py`） `O16-75`
 - 画像はリポジトリの img/ に置き、外部サイト（Wix など）に直リンクしない `O16-56`
 - 手で既存ページを変えたら sitemap の lastmod を直し、変更台帳に記帳し、公開後に検索エンジンへ通知する `O16-57`
   - 題か説明を直した PR の前に `python3 scripts/seo/lost_words.py` を通す（検索で来ている語が題と説明から落ちた所を出す。残すか落とすかを決めてから出し、出た数は PR・コミットに写さない）

@@ -45,8 +45,8 @@ MARKET = "dealroom.scix.co.jp"
 ORG_ID = BASE + "/#organization"
 SITE_ID = BASE + "/#website"
 
-FONT_JA = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
-FONT_ZH = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+FONT_JA = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"
+FONT_ZH = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600..800&display=swap"
 
 L = {
     "ja": dict(

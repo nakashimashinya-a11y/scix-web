@@ -312,8 +312,14 @@ def kpic(lang, slug, cat, load=LAZY):
     img = ROOT / "img/kn" / lang / ("column-%s.webp" % slug)
     if img.exists():
         ver = hashlib.sha256(img.read_bytes()).hexdigest()[:8]
-        return ('<!--kpic--><span class="kpic" data-cat="%s"><img src="/%s?v=%s" alt=""%s decoding="async" '
-                'width="960" height="600"></span><!--/kpic-->' % (cat, img.relative_to(ROOT).as_posix(), ver, load))
+        src = "/%s?v=%s" % (img.relative_to(ROOT).as_posix(), ver)
+        half = img.parent / "480" / img.name            # 札の大きさに合う半分の絵（kn_thumbs.py が一緒に作る）
+        ss = ""
+        if half.exists():
+            hv = hashlib.sha256(half.read_bytes()).hexdigest()[:8]
+            ss = ' srcset="/%s?v=%s 480w, %s 960w" sizes="(max-width:760px) 46vw, 260px"' % (half.relative_to(ROOT).as_posix(), hv, src)
+        return ('<!--kpic--><span class="kpic" data-cat="%s"><img src="%s"%s alt=""%s decoding="async" '
+                'width="960" height="600"></span><!--/kpic-->' % (cat, src, ss, load))
     return ""
 
 

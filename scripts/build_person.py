@@ -330,7 +330,6 @@ def render(lg: str) -> str:
     font, css, fam = NR.FONT, NR.CSS + CSS, "'Noto Sans JP',sans-serif"
     if lg == "zh":
         zfam = "'Noto Sans SC'," + fam
-        font = font.replace("&display=swap", "&family=Noto+Sans+SC:wght@400;500;700;900&display=swap")
         css, fam = css.replace(fam, zfam), zfam
     crumb = (f'<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1100px;margin:0 auto;padding:14px 24px 0;'
              f"font-family:{fam};font-size:12.5px;line-height:1.6;color:#8C8C8C\">"

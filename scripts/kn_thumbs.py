@@ -7,7 +7,7 @@
 
 - 記事の一覧は gen_knowledge_jsonld.hub_cards（目次の表 scripts/data/knowledge_toc.json の本編）から取る＝表に1行足せば絵の対象にもなる。
 - 絵は記事の最初の図（<figure> の中の図。無ければ本文のいちばん大きな図の svg）を、題・注・操作の部品を隠して撮り、
-  白地の 16:10（960×600）に収めて img/kn/<ja|en|zh>/<記事の名前>.webp に置く。
+  白地の 16:10（960×600）に収めて img/kn/<ja|en|zh>/<記事の名前>.webp に置く。札に出す半分の大きさ（480×300）を同じ所の 480/ に置く（2026-12-26 札は幅200〜280pxなのに960の絵を読んでいた）。
 - 図の無い記事は絵を作らない（目次の新着は絵なしで題だけ出す）。
 - 図の中身が変わった時だけ撮り直す（img/kn/manifest.json に図の HTML の印を持つ）。
 - 撮るのは手元の作業木（自分で起こす http.server）。本番の頁は読まない。
@@ -108,7 +108,9 @@ window.fit = async (src, pad) => {
     const w = im.width * s, h = im.height * s;
     x.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h);
   }
-  return c.toDataURL('image/webp', 0.82);
+  const s2 = document.createElement('canvas'); s2.width = c.width / 2; s2.height = c.height / 2;   // 一覧の札に出す半分の大きさ
+  const y = s2.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(c, 0, 0, s2.width, s2.height);
+  return [c.toDataURL('image/webp', 0.82), s2.toDataURL('image/webp', 0.82)];
 };
 </script></body></html>""" % (W, H)
 
@@ -188,10 +190,13 @@ def main() -> int:
                 el.scroll_into_view_if_needed()
                 pg.wait_for_timeout(300)
                 png = el.screenshot()
-                url = fit.evaluate("([s,p]) => window.fit(s,p)",
+                url, half = fit.evaluate("([s,p]) => window.fit(s,p)",
                                    ["data:image/png;base64," + base64.b64encode(png).decode(), PAD])
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.write_bytes(base64.b64decode(url.split(",", 1)[1]))
+                small = dst.parent / "480" / dst.name
+                small.parent.mkdir(exist_ok=True)
+                small.write_bytes(base64.b64decode(half.split(",", 1)[1]))
                 manifest[key] = h
                 made += 1
                 print(f"作った {dst.relative_to(ROOT)}  {dst.stat().st_size // 1024}KB")

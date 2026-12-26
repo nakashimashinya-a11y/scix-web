@@ -3,7 +3,7 @@
 //   CHROME_BIN=/path/to/chrome node …            # Chrome の場所を指す（無ければ試験は飛ばす）
 // 見ること:
 //  ・幅 320〜1920 × 日本語・英語・中国語: 帯の高さ（広い帯 44px・畳んだ形 52px）・頁が横に広がらない・札が折れない・広い帯（1101〜）は ロゴ → まとまり → 外の札 → ログイン → 言葉の切り替え の順で重ならず右にはみ出さない・畳んだメニュー（〜1100）は ロゴ → 言葉の切り替え → burger が1段
-//  ・左上のロゴは3つの言葉とも同じ画像（/img/logo-navy.png）・まとまりの名前は蓄電所マーケットのトップへ
+//  ・左上のロゴは3つの言葉とも同じ画像（/img/logo-navy.webp）・まとまりの名前は蓄電所マーケットのトップへ
 //  ・引き出しのある札（日本語: 買いたい・売りたい・ナレッジ・市場リサーチ／英語: ナレッジ・市場リサーチ）の動き:
 //      マウス＝合わせると開く・下ろす途中で閉じない・押すと頁へ（preventDefault されない）・離れると閉じる（押して固定されない）・別の札に合わせると前の札は閉じる・外を押すと閉じる
 //      指（hover なし）と畳んだメニュー＝1回目の押下で開き（頁は移らない）・2回目で頁へ
@@ -116,7 +116,7 @@ for (const [lg, url, logoHref] of PAGES) for (const w of WIDTHS) {
   ok(at + '頁が横に広がらない', m.scrollW <= m.W, `${m.scrollW}>${m.W}`);
   ok(at + '並び・はみ出し・折れ', m.bad.length === 0, m.bad.join(' / '));
   ok(at + '札の字の大きさがそろっている（広い帯は全部 14px・畳んだ形は外の札どうし、側の札どうし）', w > 1100 ? [...m.fsSide, ...m.fsOuter].every((x) => x === 14) : m.fsSide.length === 1 && m.fsOuter.length === 1, `側=${m.fsSide} 外=${m.fsOuter}`);
-  ok(at + 'ロゴは ScienceX の紺の版で固定・行き先は会社サイトのトップ', m.logoSrc === '/img/logo-navy.png' && m.logoHref === logoHref, `${m.logoSrc} ${m.logoHref}`);
+  ok(at + 'ロゴは ScienceX の紺の版で固定・行き先は会社サイトのトップ', m.logoSrc === '/img/logo-navy.webp' && m.logoHref === logoHref, `${m.logoSrc} ${m.logoHref}`);
   ok(at + 'まとまりの名前はマーケットのトップへ・買いたい／売りたいの2つ', /dealroom\.scix\.co\.jp\/(en)?$/.test(m.nameHref) && m.mgLinks === 2, `${m.nameHref} ${m.mgLinks}`);
   await p.close();
 }
