@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-26",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 315,
+  "projectCount": 314,
   "projects": [
     {
       "id": "HV-824",
@@ -3709,23 +3709,6 @@
       "scheme": "権利譲渡",
       "firstSeen": "2026-11-05",
       "updatedAt": "2026-12-18"
-    },
-    {
-      "id": "HV-505",
-      "area": "東京",
-      "pref": "埼玉県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": 9,
-      "leadBasis": "apply",
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-11-05",
-      "updatedAt": "2026-12-09"
     },
     {
       "id": "HV-504",
