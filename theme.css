@@ -1583,6 +1583,7 @@ nav.sim-tabs a.sim-tab[aria-current="page"] .sim-tab-i{background:var(--c);color
 nav.sim-tabs .sim-tabs-sep{align-items:center;margin:4px 2px 8px 10px;padding-left:14px;border-left:2px solid #CBD5E1}
 nav.sim-tabs .sim-tabs-sep span{font-size:11.5px;line-height:1.35;font-weight:700;color:#4A5568;max-width:4.6em}
 html[lang="en"] nav.sim-tabs .sim-tabs-sep span{max-width:6em}
+html[lang^="zh"] nav.sim-tabs .sim-tabs-sep span{max-width:3.2em}
 nav.sim-tabs .sim-tabs-sub a.sim-tab{font-size:13px;font-weight:700;padding:3px 9px 5px 6px;gap:5px;color:#4A5568}
 nav.sim-tabs .sim-tabs-sub .sim-tab-i{width:24px;height:24px;border-radius:7px}
 nav.sim-tabs .sim-tabs-sub svg{width:14px;height:14px}
@@ -1621,7 +1622,7 @@ nav.sim-tabs.more-l::before{left:0;background:linear-gradient(90deg,#fff 20%,rgb
 .sim-seg>button:hover{background:var(--sim-soft)}
 .sim-seg>button[aria-pressed="true"]{z-index:1;background:var(--sim-blue);border-color:var(--sim-blue);color:#fff}
 .sim-seg>button[aria-pressed="true"] small{color:#DCE7FD}
-.sim-seg>button[aria-pressed="true"] .t::before,.sim-seg>button.sim-t[aria-pressed="true"]::before{content:"✓ "}
+.sim-seg>button[aria-pressed="true"] .t::before,.sim-seg>button.sim-t[aria-pressed="true"]::before{content:"✓";margin-right:.35em}
 .sim-seg>button.sim-t[aria-pressed="true"]{flex-direction:row}
 .sim-seg>button:disabled{cursor:not-allowed;background:#F1F4F9;border-color:#D3DAE6;color:#6B7688}
 .sim-seg>button:disabled[aria-pressed="true"]{background:#CBD5E1;border-color:#B7C2D3;color:#334155}
@@ -1672,7 +1673,7 @@ html[lang="en"] .sim-sw .n{font-size:13.5px}
 .sim-headrow .er-updrow{margin:0}
 .sim-label{display:inline-block;padding:2px 11px;border-radius:999px;background:var(--sim-navy);color:#fff;font-size:12.5px;line-height:1.7;font-weight:800}
 .sim-head .container{max-width:1180px}
-@media(min-width:760px){.sim-head .container{padding-left:0;padding-right:0;width:min(1180px,calc(100vw - 48px))}}
+@media(min-width:760px){.sim-head .container{padding-left:0!important;padding-right:0!important;max-width:none!important;width:min(1180px,calc(100vw - 48px))!important;margin-left:auto!important;margin-right:auto!important}}
 .sim-body{padding:8px 0 30px}
 .sim-body>figure.sim-tool{margin:0 auto;padding:12px 14px 14px;border:1px solid #DCE6FA;border-radius:16px;background:#F5F8FF;box-sizing:border-box}
 .sim-body .c56cap{margin:0 0 6px;font-family:var(--m-cjk);font-size:13px;line-height:1.6;color:#4A5568}
@@ -1740,6 +1741,7 @@ ol.sim-rows,.article-body ol.sim-rows{list-style:none;margin:0;padding:0}
 .sim-row::before,.sim-row::marker{content:none}
 .sim-row button{display:grid;grid-template-columns:4.6em minmax(0,1fr) 6.4em;align-items:center;gap:10px;width:100%;min-height:38px;margin:0;padding:3px 8px;border:0;border-radius:9px;background:none;font-family:inherit;color:#0B1530;text-align:left;cursor:pointer}
 .sim-tool.diff .sim-row button{grid-template-columns:4.6em minmax(0,1fr) 6.2em 6.6em}
+html[lang="en"] .sim-row button{grid-template-columns:6.4em minmax(0,1fr) 5.4em}html[lang="en"] .sim-tool.diff .sim-row button{grid-template-columns:6.4em minmax(0,1fr) 5.4em 5.6em}
 .sim-row button:hover{background:var(--sim-soft)}
 .sim-row.on button{background:var(--sim-soft);box-shadow:inset 0 0 0 2px var(--sim-blue)}
 .sim-row .nm{font-size:14px;font-weight:800;white-space:nowrap}
@@ -1821,7 +1823,7 @@ ol.sim-cols{gap:1px}.sim-cols b{margin:0 -14px;font-size:12px;letter-spacing:-.0
 body .article-header.c56head.sim-top{--w:1040px;width:min(var(--w),calc(100vw - 48px))!important;max-width:none!important;padding:8px 0 0!important}
 body .article-header.c56head.sim-top.sim-wide{--w:1180px}
 body nav.sim-tabs~nav[data-scix-breadcrumb]{max-width:none!important;width:min(1040px,calc(100vw - 48px))!important;padding:10px 0 0!important;box-sizing:border-box}
-body nav.sim-tabs~nav[data-scix-breadcrumb]:has(+.sim-wide){width:min(1180px,calc(100vw - 48px))!important}
+body nav.sim-tabs~nav[data-scix-breadcrumb]:is(:has(+.sim-wide),:has(+.sim-head)){width:min(1180px,calc(100vw - 48px))!important}
 @media(min-width:860px){.sim-top~.c56top>h3.c56msgtop{width:min(1040px,calc(100vw - 48px));margin-left:calc((100% - min(1040px,100vw - 48px))/2)}.c56top>figure.sim-tool{margin-left:calc((100% - min(1180px,100vw - 48px))/2)!important}}
 .sim-month select{text-align:center!important;text-align-last:center!important}
 body .article-header.c56head.sim-top .header-num{display:inline-block!important;padding:2px 11px!important;border-radius:999px!important;background:var(--sim-navy)!important;color:#fff!important;font-size:12.5px!important;line-height:1.7!important;font-weight:800!important}

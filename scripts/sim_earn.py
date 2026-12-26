@@ -96,7 +96,7 @@ W = {
         low="The lowest is {a}, at {v} a month.", less="{v} a month less than selling in every market (average of the 9 areas)", more="{v} a month more than selling in every market (average of the 9 areas)",
         same="About the same as selling in every market (average of the 9 areas)", none="Turn on at least one market.",
         how="How this is counted, and sources", see="See the result", h_ng="Each day is planned with prices known the day before, so in some months not doing it earns more.", h_mkt="Each day is planned with prices known the day before, so in some months fewer markets earn more.",
-        best="Highest choice this month ({w}): <b>{p}</b>, {v} a month", best_w="average of the 9 areas", best_on="Your current choice is the highest for this month ({w}).", best_b="Use this choice", best_n="This looks back at a month that has ended. Coming months may differ.",
+        best="What earned the most this month ({w}): <b>{p}</b>, {v} a month", best_w="average of the 9 areas", best_on="Your current choice earned the most this month ({w}).", best_b="Use this choice", best_n="This looks back at a month that has ended. Coming months may differ.",
         p_only="{x} only", p_all="all markets", p_ng=" (no standby while charging)", p_sep=" + ",
         cap="Monthly revenue by area", sub="Our calculation · one 2MW / 8MWh battery · before charges · excluding tax",
         cap_net="Money left in hand per month, by area", sub_net="Our calculation · one 2MW / 8MWh battery · after grid charges, the renewable levy, exchange fees and days out of service · excluding tax",
@@ -248,7 +248,7 @@ def nice_top(v):
 # ---------------------------------------------------------------- 地図
 # 名前と額の字の置き場（x, y, 引き出し線の先か None）。形は scripts/data/sim_map.json（今までの図1 と同じ形）
 LAB = [(262, 80, None), (255, 126, None), (238, 196, (200, 190)), (204, 240, (155, 200)), (96, 134, (137, 166)),
-       (158, 270, (117, 208)), (34, 187, (68, 210)), (96, 277, (88, 232)), (30, 292, None)]
+       (166, 270, (117, 208)), (34, 187, (68, 210)), (96, 277, (88, 232)), (30, 292, None)]
 
 
 def map_svg(lang, vals):
