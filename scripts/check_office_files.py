@@ -21,8 +21,6 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# 長い手引きは表が多く、頭の行の決まりを付けない作り。27枚の全部を本物の Word で見て、割れも残りも無かった（2026-12-26）
-SEEN = {"shichoson-02-tebiki.docx"}
 HIGH = 6800   # 高さ 120mm 以上の行（図や写真を貼る大きな欄）は、割れてもよい（単位は 1/20 ポイント）
 
 
@@ -73,7 +71,7 @@ def docx_errs(z: zipfile.ZipFile) -> list:
 
 
 def errs_of(path: str) -> list:
-    if not path.endswith((".xlsx", ".docx")) or os.path.basename(path) in SEEN:
+    if not path.endswith((".xlsx", ".docx")):
         return []
     with zipfile.ZipFile(path) as z:
         return [f"{os.path.basename(path)}: {e}" for e in (xlsx_errs(z) if path.endswith(".xlsx") else docx_errs(z))]
