@@ -791,7 +791,7 @@ def render(d: dict, lg: str, media: dict | None = None) -> str:
             f'    <div class="nr-meta"><time datetime="{r["date"]}">{e(disp_date(r["date"], lg))}</time><span class="nr-kind">{e(oname)}</span>{lang_tag}</div>\n'
             f'    <a class="nr-t" href="{e(t_href)}"{t_rel} lang="{rl}">{e(r["title"])}</a>\n'
             f'    <p class="nr-links"><a href="{e(r["url"])}" rel="noopener">{e(read.format(oname))}</a>'
-            f'<a href="{e(rel)}"{rel_ext}>{e(c["related"])}</a></p>\n'
+            f'<a href="{e(rel)}"{rel_ext}>{e(related_label(rel, c["related"]))}</a></p>\n'
             f"  </li>")
     rel_html = "\n".join(lis) if lis else f'  <li>{e(c["none"])}</li>'
 
@@ -970,6 +970,19 @@ def page_title_of(page: str) -> str:
     m = re.search(r"<title>(.*?)</title>", open(f, encoding="utf-8").read(), re.S) if f else None
     t = html.unescape(m.group(1)).strip() if m else ""
     return re.split(r"\s*[｜|]\s*", t)[0] if t else page
+
+
+def related_label(rel: str, fallback: str) -> str:
+    """一覧の「関係する頁」の札の字。自社の頁は行き先の題を出す（どこへ行くかが押す前に分かるように）。マーケットの頁は決まった名前。"""
+    if is_local(rel):
+        t = page_title_of(rel)
+        return f"{t} →" if t and t != rel else fallback
+    if rel.startswith("https://dealroom.scix.co.jp"):
+        path, en = urllib.parse.urlsplit(rel).path, "Related" in fallback
+        kind = next((v for k, v in (("/needs", ("買主のリクエスト", "buyer requests")), ("/how", ("使い方", "how it works")),
+                                    ("/catalog/", ("案件の一覧", "projects for sale"))) if k in path), None)
+        return (f"Chikudensho Market: {kind[1]} →" if kind else "Chikudensho Market →") if en else (f"蓄電所マーケット（{kind[0]}） →" if kind else "蓄電所マーケット →")
+    return fallback
 
 
 def page_csvs(page: str) -> list:
