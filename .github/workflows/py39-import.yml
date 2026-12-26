@@ -65,3 +65,13 @@ jobs:
         run: python3 scripts/add_column_dates.py --check
       - name: 書式・手引きの棚（頁・sitemap・まとめて落とす zip が文のデータと同じか・無いファイルが無いか。ネットは使わない）
         run: python3 scripts/build_templates.py --check
+      - name: 題と説明を替えた時に落ちた検索の語（合成の git と台帳。ネットは使わない）
+        run: python3 scripts/seo/selftest_lost_words.py
+      - name: 健診（時間切れの読み直し・切れたリンクと転送を指すリンク・検索に出たのに開けない住所。合成のサイト。ネットは使わない）
+        run: python3 scripts/seo/selftest_health.py
+      - name: 頁の技術の側の部品（x-default・報道資料室のリンクの今の行き先・書式の頁の並び。ネットは使わない）
+        run: python3 scripts/selftest_seo_tech.py
+      - name: 言葉の対のある頁に x-default があるか（sitemap も。ネットは使わない）
+        run: python3 scripts/xdefault.py --check
+      - name: 台本が名指しで開く頁が全部在るか（頁を消した時に、毎月の組み直しが落ちるのを防ぐ・ネットは使わない）
+        run: python3 scripts/selftest_gone_pages.py

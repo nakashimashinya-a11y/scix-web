@@ -117,7 +117,7 @@ more: 完整指南：[](/zh-guide-buy-sell)・专栏：[](/zh-column-buyer-struc
 
 ## @next
 
-- **想买项目的一方** → [蓄电所市场的在售项目（英文页面）](https://dealroom.scix.co.jp/en)
+- **想买项目的一方** → [蓄电所市场的在售项目（英文页面）](https://dealroom.scix.co.jp/en)・[发送您想找的条件](/zh-request)（最多回复3个符合的项目）
 - **想卖项目的一方**：如持有已取得接入系统研究答复的项目，本公司收购，或为您对接买方。→ [联系我们](/zh-contact)
 - **继续阅读**：[](/zh-knowledge)・[](/zh-qa)
 

@@ -118,6 +118,10 @@ h3{font-weight:800}
 .article-header h1{font-size:clamp(26px,3.8vw,40px)!important;margin-bottom:16px!important;text-align:left!important}
 .article-header .header-desc{margin:0!important;max-width:680px!important;font-size:1rem}
 .article-header :is(.header-num,.header-date){color:var(--m-muted)!important;font-family:var(--m-num)!important;font-weight:700}
+/* スマホ: 番号・組・日付の行は、あとから着く字体（Noto Sans JP）に替えない。字の幅が変わって2行→1行になり、本文がまるごと上へ動く（CLS 0.24・2026-12-26 実測） */
+@media(max-width:700px){.article-header .header-meta>*,.article-header .header-meta>* *{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang SC","Noto Sans CJK JP",Roboto,sans-serif!important}
+  html body .article-header .header-meta.header-meta.header-meta{column-gap:8px!important}
+  html body .article-header .header-meta.header-meta.header-meta>*{font-size:11px!important}}
 
 /* 古い型のコラム（.column-container・.container に題を直に置く型）: 上に側の色の淡い帯 */
 :is(.column-container,.container:has(> .column-meta),.wrap:has(> h1)):has(> h1){

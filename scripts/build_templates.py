@@ -171,10 +171,30 @@ def zip_bytes(d: dict) -> bytes:
     return buf.getvalue()
 
 
-def pic(f: dict) -> str:
+def webp_dims(path: str) -> str:
+    """WebP の幅と高さを width・height の属性にする（読む前に場所を取る＝頁がずれない）。読めなければ空。"""
+    with open(path, "rb") as fh:
+        b = fh.read(30)
+    if b[:4] != b"RIFF" or b[8:12] != b"WEBP":
+        return ""
+    if b[12:16] == b"VP8 ":
+        w, h = int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+    elif b[12:16] == b"VP8L":
+        n = int.from_bytes(b[21:25], "little")
+        w, h = (n & 0x3FFF) + 1, (n >> 14 & 0x3FFF) + 1
+    else:
+        w, h = int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
+    return f' width="{w}" height="{h}"'
+
+
+LAZY = ' loading="lazy"'
+
+
+def pic(f: dict, lazy: bool = True) -> str:
     """書式の1頁目の小さい絵。まだ無い物は、種類の札だけの白い紙。"""
     b = TH.base(f["path"])
-    img = f'<img src="/img/forms/p/{e(b)}.webp" alt="" loading="lazy" decoding="async">' if os.path.isfile(os.path.join(TH.OUT, b + ".webp")) else ""
+    p = os.path.join(TH.OUT, b + ".webp")
+    img = f'<img src="/img/forms/p/{e(b)}.webp"{webp_dims(p)} alt=""{LAZY if lazy else ""} decoding="async">' if os.path.isfile(p) else ""
     return f'<span class="tp-pg">{img}<u{" class=x" if f["ext"] == ".xlsx" else ""}>{KIND.get(f["ext"], "")}</u></span>'
 
 
@@ -196,10 +216,11 @@ def kinds(d: dict) -> str:
 def dl_html(d: dict) -> str:
     rows = []
     for f in ([d["zip"]] if d.get("zip") else []) + d["files"]:
+        first = f is d["files"][0]   # 開いた画面に入る1枚目は、後回し（lazy）にしない
         cls = {".xlsx": " x", ".zip": " z"}.get(f["ext"], "")
         kind = "まとめて" if f["ext"] == ".zip" else KIND.get(f["ext"], "")
         name = re.sub(r"\.[a-z]+$", "", f["name"]).replace("_", " ")
-        p = '<span class="tp-pg tp-zip" aria-hidden="true">🗂️</span>' if f["ext"] == ".zip" else re.sub(r"<u.*?</u>", "", pic(f))
+        p = '<span class="tp-pg tp-zip" aria-hidden="true">🗂️</span>' if f["ext"] == ".zip" else re.sub(r"<u.*?</u>", "", pic(f, not first))
         rows.append(f'<li><a href="/{e(f["path"])}" download="{e(f["name"])}" data-cta="download" data-cta-target="{mark(f)}">{p}'
                     f'<span class="tp-kind{cls}">{kind}</span><span><b>{e(name)}</b><small>{e(f["what"])}</small></span><span class="tp-go">落とす ↓</span></a></li>')
     return '<ul class="tp-dl">\n' + "\n".join(rows) + "\n</ul>"
@@ -381,7 +402,18 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
     return body, links + ["/contact"]
 
 
-def render_item(d: dict, generated: dict) -> tuple[str, list, list]:
+def siblings(slug: str, stages: list) -> list:
+    """同じ段と、その前後の段の書式（自分を除く・並びは棚の順）。1つの紙を使う人が、次に要る紙へ進むための並び。"""
+    at = next(i for i, st in enumerate(stages) if slug in st["sets"])
+    return [x for st in stages[max(0, at - 1):at + 2] for x in st["sets"] if x != slug]
+
+
+def also_html(d: dict, hub: dict, h1: dict) -> str:
+    rows = "\n".join(f'<li><a href="/{x}" target="_top">{e(h1[x])}</a>（{e(hub["names"].get(x, ""))}）</li>' for x in siblings(d["slug"], hub["stages"]) if x in h1)
+    return f'\n<h2>前後の仕事で使う書式</h2>\n<ul>\n{rows}\n</ul>\n' if rows else ""
+
+
+def render_item(d: dict, generated: dict, hub: dict, h1: dict) -> tuple[str, list, list]:
     me = "/" + d["slug"]
     ctx = {"generated": generated, "errors": [], "links": [], "where": d["slug"], "cta": None}
     sec = {k: v for k, v in d["sections"] if k.startswith("@")}
@@ -403,7 +435,7 @@ def render_item(d: dict, generated: dict) -> tuple[str, list, list]:
     page = (head(d["title"], d["description"], me, d["slug"] + ".md", lds) + crumb(trail) + "\n" + hero("書式・無料・登録なし", d["h1"], lead) +
             f'<div class="article-body">\n<a target="_top" href="{HUB}" class="back-link">← 書式・手引きの一覧</a>\n\n{dl_html(d)}\n\n'
             f'<div class="highlight-box">\n<div class="box-label">3行で言うと</div>\n{tldr}\n</div>\n\n{body}\n\n'
-            + (f'<section id="faq">\n<h2>よくある質問</h2>\n{faq}\n</section>\n' if faqs else "") + src_html +
+            + (f'<section id="faq">\n<h2>よくある質問</h2>\n{faq}\n</section>\n' if faqs else "") + also_html(d, hub, h1) + src_html +
             f'\n<p class="tp-note">{e(NOTE)}</p>\n' + (f'<div class="tp-more">{mk}</div>\n' if mk else "") + f"</div>\n\n{footer()}\n</body>\n</html>\n")
     return page, ctx["errors"], ctx["links"]
 
@@ -462,7 +494,7 @@ def build() -> tuple[dict, list]:
     out["templates.html"] = page
     for d in items:
         d["_made"] = made
-        page, er, links = render_item(d, generated)
+        page, er, links = render_item(d, generated, hub, {x["slug"]: x["h1"] for x in items})
         rel = d["slug"] + ".html"
         errs += er + check(rel, page, links, d)
         out[rel] = page

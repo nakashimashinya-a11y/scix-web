@@ -6,6 +6,7 @@
 下の帯は静的なので、そこへ足す。JS が動く人の見た目は変わらない: header.js の下の帯は、静的な帯の中身を
 「前の下の帯のリンク」として読み、1段目と列にもう出す行き先は重ねない（O16-70）ので、ここで足す行き先は全部
 header.js の列・1段目に前からある物だけにしてある（足した結果は header.js の帯の中身が変わらない）。
+代表者の行は代表の頁（/nakashima）へ結ぶ（header.js の下の帯と同じ・2026-12-26）。
 上の帯の札の数・並び・行き先は変えない（O16-26）。言葉の切り替えは head の hreflang にある。
 
   python3 scripts/footer_destinations.py          # 全頁（と、下の帯の部品・生成器の下の帯）に足す。何度回しても同じ
@@ -92,6 +93,17 @@ def add(s):
     return s[:m.start(2)] + body + s[m.end(2):], lang
 
 
+REP = re.compile(r'(<div class="representative">)((?:(?!<a\b|</div>).)+)(</div>)', re.S)
+PERSON = {"ja": "/nakashima", "en": "/en/nakashima", "zh": "/zh-nakashima"}
+
+
+def person(s, lang):
+    """下の帯の代表者の行を、代表の頁（scripts/build_person.py）へ結ぶ。header.js の下の帯も同じ行を同じ頁へ結ぶので、見た目は変わらない（2026-12-26）。"""
+    if lang not in PERSON:
+        return s
+    return REP.sub(lambda m: '%s<a href="%s">%s</a>%s' % (m.group(1), PERSON[lang], m.group(2).strip(), m.group(3)), s)
+
+
 def targets(skip=()):
     out = []
     for f in glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
@@ -114,9 +126,9 @@ def main():
         s = open(f, encoding="utf-8").read()
         if f.endswith(".py"):
             # 生成器の下の帯（FOOTER・EN_FOOTER・ZH_FOOTER の三つの文字列）。文字列ごとに足す
-            out = re.sub(r'(?s)(<footer class="scix-footer">.*?</footer>)', lambda m: add(m.group(1))[0], s)
+            out = re.sub(r'(?s)(<footer class="scix-footer">.*?</footer>)', lambda m: person(*add(m.group(1))), s)
         else:
-            out = add(s)[0]
+            out = person(*add(s))
         if out != s:
             changed += 1
             if check:
