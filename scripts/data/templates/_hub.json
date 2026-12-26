@@ -26,7 +26,7 @@
       "head": "自治体（市町村の担当の方）",
       "id": "jichitai",
       "say": "市町村の担当の方",
-      "what": "事業者に出してもらう紙と、役場の中で使う紙"
+      "what": "最初に読む手引きと、事業者に出してもらう紙、役場の中で使う紙"
     },
     {
       "who": "建設会社",
@@ -77,10 +77,11 @@
     {
       "name": "市町村の窓口で使う",
       "sets": [
+        "template-shichoson",
         "template-jichitai",
         "template-jichitai-uchi"
       ],
-      "when": "市町村が事業者に出してもらう紙と、役場の中で使う紙"
+      "when": "担当の方が最初に読む手引きと、事業者に出してもらう紙、役場の中で使う紙"
     },
     {
       "name": "工事を頼む・進める",
@@ -121,6 +122,7 @@
     "template-tochi": "土地と接続を調べる",
     "template-kinrin": "近所の家を回る",
     "template-setsumeikai": "住民説明会を開く",
+    "template-shichoson": "相談が来たら最初に読む手引き",
     "template-jichitai": "事業者に出してもらう紙",
     "template-jichitai-uchi": "役場の中で使う紙",
     "template-mitsumori": "工事の見積もりを取る",
