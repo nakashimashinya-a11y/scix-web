@@ -3,29 +3,37 @@
   "title": "蓄電所の書式・ひな形・手引き（無料・登録なし）｜サイエンスエックス",
   "h1": "書式・手引き",
   "description": "系統用蓄電池（蓄電所）を建てる・動かす・売り買いする・地元で受け入れる時の書式を、だれでも無料・登録なしで落とせます。近隣への説明、工事の見積もりと工程、検査、運転と撤去、売買と引き渡し、自治体の様式。Word と Excel で、直して使えます。",
-  "lead": "蓄電所を建てる・動かす・売り買いする・地元で受け入れる時に使う紙を、{N}点そろえました。どれも無料で、登録は要りません。Word と Excel なので、自分の会社の名前で直して使えます。主に高圧（出力2,000kW弱）の屋外のコンテナ型を想定しています。特別高圧で使う時は、欄を足してください。",
+  "lead": "蓄電所の仕事で使う紙を、{N}点そろえました。無料で、登録も要りません。Word と Excel なので、自分の所に合わせて直して使えます。",
   "published": "2026-12-25",
   "modified": "2026-12-25",
   "groups": [
     {
       "who": "事業者",
       "head": "事業者（開発する・売る会社）",
-      "id": "jigyosha"
+      "id": "jigyosha",
+      "say": "売る会社・開発する会社",
+      "what": "土地を探す所から、工事、運転、売る所まで"
     },
     {
       "who": "購入者",
       "head": "購入者（買う会社）",
-      "id": "konyusha"
+      "id": "konyusha",
+      "say": "買う会社",
+      "what": "買う前の確かめから、運転と撤去まで"
     },
     {
       "who": "自治体",
       "head": "自治体（市町村の担当の方）",
-      "id": "jichitai"
+      "id": "jichitai",
+      "say": "市町村の担当の方",
+      "what": "事業者に出してもらう紙と、役場の中で使う紙"
     },
     {
       "who": "建設会社",
       "head": "建設会社（建てる会社）",
-      "id": "kensetsu"
+      "id": "kensetsu",
+      "say": "建てる会社",
+      "what": "地元への説明から、見積もり、工事、完成まで"
     }
   ],
   "links": [
@@ -36,7 +44,8 @@
       "href": "/guide-sell-documents",
       "name": "売る時にそろえる資料の一覧",
       "card": "土地と権利・これから建てる・完成品",
-      "kind": "手引き"
+      "kind": "手引き",
+      "stage": 6
     },
     {
       "who": [
@@ -44,8 +53,9 @@
       ],
       "href": "/column-bess-earnings",
       "name": "2MW の蓄電所は、どこで、いくら稼げるか",
-      "card": "9つの管区の売上を毎日計算",
-      "kind": "数字"
+      "card": "9つの管区の売上を毎月計算",
+      "kind": "数字",
+      "stage": 6
     }
   ],
   "stages": [
@@ -53,21 +63,24 @@
       "name": "土地と接続を調べる",
       "sets": [
         "template-tochi"
-      ]
+      ],
+      "when": "候補の土地を見つけてから、電力会社に契約を申し込むまで"
     },
     {
       "name": "地元に説明する",
       "sets": [
         "template-kinrin",
         "template-setsumeikai"
-      ]
+      ],
+      "when": "近所の家を回る時と、説明会を開く時"
     },
     {
-      "name": "市町村に相談・届け出をする",
+      "name": "市町村の窓口で使う",
       "sets": [
         "template-jichitai",
         "template-jichitai-uchi"
-      ]
+      ],
+      "when": "市町村が事業者に出してもらう紙と、役場の中で使う紙"
     },
     {
       "name": "工事を頼む・進める",
@@ -75,13 +88,15 @@
         "template-mitsumori",
         "template-kouji",
         "template-kansei"
-      ]
+      ],
+      "when": "見積もりを取る所から、完成して受け取るまで"
     },
     {
       "name": "動かす・撤去する",
       "sets": [
         "template-unten"
-      ]
+      ],
+      "when": "運転を始めてから、片づけるまで"
     },
     {
       "name": "売る・買う",
@@ -90,13 +105,32 @@
         "template-baikyaku",
         "template-kakunin",
         "template-hikaku"
-      ]
+      ],
+      "when": "資料を見せる前の約束から、買う前の確かめまで"
     },
     {
       "name": "引き渡す",
       "sets": [
         "template-hikiwatashi"
-      ]
+      ],
+      "when": "お金を払い、名義を替え、その後を確かめるまで"
     }
-  ]
+  ],
+  "scope": "主に高圧（出力2,000kW弱）の屋外のコンテナ型を想定しています。特別高圧で使う時は、欄を足してください。",
+  "names": {
+    "template-tochi": "土地と接続を調べる",
+    "template-kinrin": "近所の家を回る",
+    "template-setsumeikai": "住民説明会を開く",
+    "template-jichitai": "事業者に出してもらう紙",
+    "template-jichitai-uchi": "役場の中で使う紙",
+    "template-mitsumori": "工事の見積もりを取る",
+    "template-kouji": "工事を進める",
+    "template-kansei": "工事を検査して受け取る",
+    "template-unten": "運転中の備えと撤去",
+    "template-nda": "資料を見せる前の秘密保持契約書",
+    "template-baikyaku": "売る時に渡す紙",
+    "template-kakunin": "買う前に確かめる",
+    "template-hikaku": "案件を比べる",
+    "template-hikiwatashi": "引き渡しと名義の切り替え"
+  }
 }

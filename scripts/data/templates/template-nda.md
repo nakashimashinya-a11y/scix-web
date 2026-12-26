@@ -16,7 +16,7 @@ modified: 2026-12-26
 
 ## @files
 
-- files/forms/himitsu-hoji-keiyakusho.docx | 秘密保持契約書_ひな形.docx | 売る会社と買う会社が、お互いに守る形。A4 で1枚
+- files/forms/himitsu-hoji-keiyakusho.docx | 秘密保持契約書_ひな形.docx | 売る会社と買う会社が、お互いに守る形（NDA）。A4 で1枚
 
 ## @tldr
 

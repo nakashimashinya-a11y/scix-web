@@ -124,41 +124,79 @@ li{margin-bottom:8px}
 @media(max-width:768px){.article-body{padding:32px 16px 60px}h2{font-size:1.2em}.comparison-table{font-size:.8em}.comparison-table th,.comparison-table td{padding:8px 10px}}
 
 .tp-wrap{max-width:1072px;margin:0 auto;padding:40px 24px 72px}
-.tp-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
-.tp-jump li{margin:0}
-.tp-jump a{display:inline-block;padding:8px 16px;border:1px solid #C9D2E3;border-radius:999px;background:#fff;color:#1F2A48;font-size:14px;font-weight:700;line-height:1.5;text-decoration:none}
-.tp-jump a:hover{border-color:var(--acc-2);color:var(--acc-2)}
-.tp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 8px;padding:0;list-style:none}
-.tp-grid li{margin:0;padding:0;list-style:none}
-.tp-card{display:flex;flex-direction:column;height:100%;padding:18px 20px;border:1px solid #DCE3EF;border-radius:16px;background:#fff;color:#1F2A48;text-decoration:none}
-.tp-card:hover{border-color:var(--acc-2);box-shadow:0 6px 18px rgba(31,42,72,.08)}
-.tp-card b{display:block;margin:0 0 4px;font-size:16.5px;font-weight:800;line-height:1.5;color:#0B1530}
-.tp-card span{display:block;font-size:14px;line-height:1.7;color:#4A5568}
-.tp-card i{display:block;margin-top:auto;padding-top:10px;font-style:normal;font-size:13px;font-weight:700;color:var(--acc-2)}
 .tp-wrap h2{scroll-margin-top:84px}
-.tp-card em{display:block;margin-top:2px;font-style:normal;font-size:12.5px;line-height:1.6;color:#667085}
-.tp-read{margin:6px 0 0;font-size:14px;line-height:1.8;color:#4A5568}
+html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
+@media(min-width:1100px){html[data-page="/templates"] body .article-header:not(.x-top)::before{width:clamp(300px,29vw,400px)!important;height:94%!important}html[data-page="/templates"] body .article-header.fit-tight:not(.x-top)::before{display:block!important}html[data-page="/templates"] .article-header .header-desc{max-width:540px!important;text-wrap:pretty}}
+.tp-q{margin:0 0 14px;font-size:21px;font-weight:900;line-height:1.5;color:#0B1530}
+.tp-who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 14px;padding:0;list-style:none}
+.tp-who li{margin:0;padding:0;list-style:none}
+.tp-who button{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:14px 12px 16px;border:2px solid #DCE3EF;border-radius:20px;background:#fff;color:#1F2A48;font:inherit;text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.tp-who button:hover{border-color:var(--acc);box-shadow:0 8px 20px rgba(31,42,72,.10);transform:translateY(-2px)}
+.tp-who button[aria-pressed=true]{border-color:var(--acc-2);background:var(--acc-soft);box-shadow:0 0 0 2px var(--acc-2) inset}
+.tp-who img{width:92px;height:92px}
+.tp-who b{display:block;margin:8px 0 2px;font-size:16.5px;font-weight:900;line-height:1.4;color:#0B1530}
+.tp-who span{display:block;font-size:13px;line-height:1.6;color:#4A5568}
+.tp-find{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 34px}
+.tp-find input{flex:1 1 320px;min-width:0;height:50px;padding:0 18px;border:2px solid #C9D2E3;border-radius:999px;background:#fff;color:#0B1530;font:inherit;font-size:16px}
+.tp-find input:focus{outline:0;border-color:var(--acc-2);box-shadow:0 0 0 3px var(--acc-soft)}
+.tp-now{margin:0;font-size:14.5px;font-weight:700;color:#1F2A48}
+.tp-clear{padding:8px 16px;border:1px solid #C9D2E3;border-radius:999px;background:#fff;color:var(--acc-2);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.tp-wrap [hidden]{display:none!important}
+.tp-dan h2,.tp-dan p,.tp-who span{word-break:auto-phrase;text-wrap:balance}
+.tp-road{margin:0;padding:0;list-style:none}
+.tp-road>li{position:relative;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;margin:0;padding:0 0 32px;list-style:none}
+.tp-road>li::before{content:"";position:absolute;left:115px;top:20px;bottom:0;width:0;border-left:4px dotted #A9D8DF}
+.tp-road>li.last::before{display:none}
+.tp-dan{position:relative;align-self:start;padding:0 0 8px;background:var(--m-bg,#FFFCF5);text-align:center}
+.tp-dan img{display:block;width:232px;height:auto;margin:0 auto}
+.tp-dan i{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 0 4px;border-radius:50%;background:var(--acc-2);color:#fff;font-style:normal;font-size:17px;font-weight:900;line-height:1}
+.tp-dan h2{margin:0!important;padding:0!important;border:0!important;font-size:19px!important;line-height:1.45!important;color:#0B1530}
+.tp-dan h2::before,.tp-dan h2::after{display:none!important}
+.tp-dan p{margin:4px 0 0;font-size:13.5px;line-height:1.7;color:#4A5568}
+.tp-sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.tp-set{display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid #DCE3EF;border-radius:20px;background:#fff;color:#1F2A48;text-decoration:none;box-shadow:0 4px 14px rgba(31,42,72,.05);transition:border-color .15s,box-shadow .15s,transform .15s}
+.tp-set:hover{border-color:var(--acc);box-shadow:0 12px 26px rgba(31,42,72,.13);transform:translateY(-2px)}
+.tp-set.wide{grid-column:1/-1}
+.tp-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tp-top b{font-size:18px;font-weight:900;line-height:1.45;color:#0B1530}
+.tp-top em{flex:0 0 auto;font-style:normal;font-size:14px;font-weight:800;color:var(--acc-2)}
+.tp-top em strong{font-size:22px;font-weight:900}
+.tp-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.tp-set.wide .tp-pics{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tp-pic{display:flex;flex-direction:column;min-width:0}
+.tp-set:not(.wide) .tp-pic:nth-child(n+4){display:none}
+.tp-pg{position:relative;display:block;overflow:hidden;aspect-ratio:1/1.18;border:1px solid #D3DBE8;border-radius:8px;background:#fff}
+.tp-pg img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.tp-pg u{position:absolute;right:5px;bottom:5px;padding:1px 7px;border-radius:5px;background:#1D4ED8;color:#fff;font-size:11.5px;font-weight:800;line-height:1.6;text-decoration:none}
+.tp-pg u.x{background:#0F7A52}
+.tp-pic small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#24304A}
+.tp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:auto;padding-top:12px}
+.tp-foot span{flex:1 1 0;min-width:0;font-size:12.5px;line-height:1.5;color:#667085}
+.tp-foot strong{flex:0 0 auto;white-space:nowrap;padding:6px 14px;border-radius:999px;background:var(--acc-soft);color:var(--acc-2);font-size:14px;font-weight:800;line-height:1.5}
+.tp-set:hover .tp-foot strong{background:var(--acc-2);color:#fff}
+.tp-read{grid-column:1/-1;margin:0;font-size:14px;line-height:1.8;color:#4A5568}
 .tp-read a{color:var(--acc-2);font-weight:700}
-.tp-dan{margin:0 0 8px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden;counter-reset:dan}
-.tp-dan li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:0;padding:12px 18px;border-top:1px solid #E8EDF5;list-style:none;counter-increment:dan}
-.tp-dan li:first-child{border-top:0}
-.tp-dan b{flex:0 0 15em;font-size:15px;font-weight:800;line-height:1.6;color:#0B1530}
-.tp-dan b::before{content:counter(dan) ". ";color:var(--acc-2)}
-.tp-dan a{font-size:14.5px;font-weight:700;line-height:1.7;color:var(--acc-2);text-decoration:none}
-.tp-dan a:hover,.tp-all a:hover{text-decoration:underline}
-.tp-all{columns:2;column-gap:36px;margin:0}
+.tp-names{margin:0 0 8px;border:1px solid #DCE3EF;border-radius:20px;background:#fff}
+.tp-names summary{padding:16px 22px;font-size:16.5px;font-weight:900;line-height:1.6;color:#0B1530;cursor:pointer}
+.tp-all{columns:2;column-gap:36px;margin:0;padding:4px 22px 18px}
 .tp-all>div{break-inside:avoid;margin:0 0 22px}
 .tp-all b{font-size:15.5px;font-weight:800;line-height:1.6}
 .tp-all b a{color:#0B1530;text-decoration:none}
 .tp-all ul{margin:4px 0 0;padding:0;list-style:none}
-.tp-all li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:5px 0;border-top:1px solid #E8EDF5;font-size:14px;line-height:1.6;list-style:none}
+.tp-all li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:6px 0;border-top:1px solid #E8EDF5;font-size:14.5px;line-height:1.6;list-style:none}
 .tp-all li a{color:#1F2A48;text-decoration:none}
-.tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:700;color:#667085}
+.tp-all a:hover{text-decoration:underline}
+.tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:800;color:#1D4ED8}
+.tp-all li i.x{color:#0F7A52}
+.tp-none{margin:0 0 24px;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.8}
 .tp-dl{margin:0 0 32px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden}
 .tp-dl li{margin:0;padding:0;list-style:none;border-top:1px solid #E8EDF5}
 .tp-dl li:first-child{border-top:0}
-.article-body .tp-dl a{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 18px;border:0;color:#1F2A48;text-decoration:none}
+.article-body .tp-dl a{display:grid;grid-template-columns:76px 62px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 18px;border:0;color:#1F2A48;text-decoration:none}
 .article-body .tp-dl a:hover{background:var(--acc-soft)}
+.article-body .tp-dl .tp-pg{width:76px}
+.article-body .tp-dl .tp-pg img{margin:0;border-radius:0;box-shadow:none}
+.article-body .tp-dl .tp-zip{display:flex;align-items:center;justify-content:center;border:0;background:var(--acc-soft);aspect-ratio:auto;height:54px;font-size:26px}
 .tp-kind{padding:3px 0;border-radius:6px;background:#EAF1FF;color:#1D4ED8;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5}
 .tp-kind.x{background:#E3F6EC;color:#0F7A52}
 .tp-kind.z{background:#1F2A48;color:#fff}
@@ -168,8 +206,12 @@ li{margin-bottom:8px}
 .tp-note{margin:40px 0 0;font-size:13.5px;line-height:1.85;color:#4A5568}
 .tp-more{margin:36px 0 0;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.9}
 .tp-more a{color:var(--acc-2);font-weight:700}
-@media(max-width:900px){.tp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.tp-wrap{padding:28px 16px 56px}.tp-grid{grid-template-columns:minmax(0,1fr)}.tp-all{columns:1}.tp-dan b{flex-basis:100%}.article-body .tp-dl a{grid-template-columns:54px minmax(0,1fr);padding:14px}.tp-go{grid-column:2}}
+@media(max-width:1000px){.tp-set.wide .tp-pics{grid-template-columns:repeat(4,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+5){display:none}}
+@media(max-width:860px){.tp-who{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-road>li{grid-template-columns:minmax(0,1fr);gap:14px}.tp-road>li::before{display:none}
+.tp-dan{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left}.tp-dan img{grid-row:1/4;width:132px}.tp-dan i{align-self:end}.tp-dan p{align-self:start}}
+@media(max-width:600px){.tp-wrap{padding:28px 16px 56px}.tp-who button{padding:10px 8px 12px}.tp-who img{width:72px;height:72px}.tp-who b{font-size:15.5px}.tp-find input{flex-basis:100%}
+.tp-sets{grid-template-columns:minmax(0,1fr)}.tp-set.wide .tp-pics{grid-template-columns:repeat(3,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+4){display:none}.tp-all{columns:1;padding:4px 16px 14px}
+.article-body .tp-dl a{grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:14px}.article-body .tp-dl .tp-pg{grid-row:1/4;width:64px;align-self:start}.tp-kind{justify-self:start;padding:3px 12px}.tp-go{grid-column:2}}
 </style>
 <title>蓄電所の緊急連絡先・点検記録・撤去費用の積立表のひな形（Word・Excel・無料）｜サイエンスエックス</title>
 <meta name="description" content="動いている蓄電所の備えに使う書式14点を無料で配ります。緊急の時の連絡先と動き方、点検と停止の記録、停電の作業の票、消防に渡す情報票、保守の分担、月の報告、事故の時系列、容量の測り直し、運用を任せる会社と保険の比べ、災害の前と後の点検、保安規程の聞き取り、撤去の費用と台帳です。Word と Excel で、直して使えます。登録は不要です。">
@@ -373,21 +415,21 @@ li{margin-bottom:8px}
 <a target="_top" href="/templates" class="back-link">← 書式・手引きの一覧</a>
 
 <ul class="tp-dl">
-<li><a href="/files/forms/unten-all.zip" download="蓄電所_運転中の備えの1式.zip" data-cta="download" data-cta-target="unten-all"><span class="tp-kind z">まとめて</span><span><b>蓄電所 運転中の備えの1式</b><small>14点をまとめて落とす</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-01-kinkyu.docx" download="緊急のときの連絡先と動き方.docx" data-cta="download" data-cta-target="unten-01-kinkyu"><span class="tp-kind">Word</span><span><b>緊急のときの連絡先と動き方</b><small>現地に貼る1枚</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-02-tenken.xlsx" download="点検と停止の記録.xlsx" data-cta="download" data-cta-target="unten-02-tenken"><span class="tp-kind x">Excel</span><span><b>点検と停止の記録</b><small>点検の結果と、止まった時間と理由</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-03-tekkyo.xlsx" download="撤去の計画と費用の積み立て.xlsx" data-cta="download" data-cta-target="unten-03-tekkyo"><span class="tp-kind x">Excel</span><span><b>撤去の計画と費用の積み立て</b><small>撤去の時期、見積もり、毎月の積立額</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-04-shobo.docx" download="消防に渡す蓄電所の情報票.docx" data-cta="download" data-cta-target="unten-04-shobo"><span class="tp-kind">Word</span><span><b>消防に渡す蓄電所の情報票</b><small>入り方・止める所・水・電池の種類を、消防に2枚で伝える</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-05-hoshu.xlsx" download="蓄電所の保守を頼む範囲と対応時間の表.xlsx" data-cta="download" data-cta-target="unten-05-hoshu"><span class="tp-kind x">Excel</span><span><b>蓄電所の保守を頼む範囲と対応時間の表</b><small>だれが、何を、何時間以内にするかの抜けを見つける</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-06-geppou.xlsx" download="蓄電所の月の運転と保守の報告.xlsx" data-cta="download" data-cta-target="unten-06-geppou"><span class="tp-kind x">Excel</span><span><b>蓄電所の月の運転と保守の報告</b><small>充電と放電の量・稼働率・残った作業を月に1回まとめる</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-07-jiko.docx" download="蓄電所の事故・故障の時系列と国への報告の下書き.docx" data-cta="download" data-cta-target="unten-07-jiko"><span class="tp-kind">Word</span><span><b>蓄電所の事故・故障の時系列と国への報告の下書き</b><small>起きた順に書き、報告の期限と書く事をそろえる</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-08-youryou.xlsx" download="蓄電所の容量と効率の測り直しと保証の記録.xlsx" data-cta="download" data-cta-target="unten-08-youryou"><span class="tp-kind x">Excel</span><span><b>蓄電所の容量と効率の測り直しと保証の記録</b><small>保証の線と測った値を年ごとに比べ、知らせる期限を見る</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-09-yukisaki.xlsx" download="蓄電所の撤去の完了と電池の行き先の台帳.xlsx" data-cta="download" data-cta-target="unten-09-yukisaki"><span class="tp-kind x">Excel</span><span><b>蓄電所の撤去の完了と電池の行き先の台帳</b><small>手続き・管理票・冷媒・電池の行き先を最後まで追う</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-10-unyou.xlsx" download="蓄電所の運用を任せる会社の質問票と比べる表.xlsx" data-cta="download" data-cta-target="unten-10-unyou"><span class="tp-kind x">Excel</span><span><b>蓄電所の運用を任せる会社の質問票と比べる表</b><small>3〜5社に同じ31の質問を渡し、答えと料金の形を同じ条件で並べる</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-11-hoken.xlsx" download="蓄電所の保険の見積もりに渡す設備の情報と補償を比べる表.xlsx" data-cta="download" data-cta-target="unten-11-hoken"><span class="tp-kind x">Excel</span><span><b>蓄電所の保険の見積もりに渡す設備の情報と補償を比べる表</b><small>保険の会社に渡す35の項目と、出る・出ないの比べ</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-12-saigai.xlsx" download="蓄電所の大雨・地震・台風・火災の前と後の点検表.xlsx" data-cta="download" data-cta-target="unten-12-saigai"><span class="tp-kind x">Excel</span><span><b>蓄電所の大雨・地震・台風・火災の前と後の点検表</b><small>現地に行ってよいかを先に決め、前・後・動かす前を確かめる</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-13-hoan.docx" download="蓄電所の保安規程を作るための聞き取りの紙.docx" data-cta="download" data-cta-target="unten-13-hoan"><span class="tp-kind">Word</span><span><b>蓄電所の保安規程を作るための聞き取りの紙</b><small>規程に定める9つの事の、いまの答えと未定を2枚で渡す</small></span><span class="tp-go">落とす ↓</span></a></li>
-<li><a href="/files/forms/unten-14-teiden.docx" download="停電して作業する時の許可と打ち合わせの票.docx" data-cta="download" data-cta-target="unten-14-teiden"><span class="tp-kind">Word</span><span><b>停電して作業する時の許可と打ち合わせの票</b><small>切る所・残る電気・始めてよい・戻してよいを、1つの作業に1枚で残す</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-all.zip" download="蓄電所_運転中の備えの1式.zip" data-cta="download" data-cta-target="unten-all"><span class="tp-pg tp-zip" aria-hidden="true">🗂️</span><span class="tp-kind z">まとめて</span><span><b>蓄電所 運転中の備えの1式</b><small>14点をまとめて落とす</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-01-kinkyu.docx" download="緊急のときの連絡先と動き方.docx" data-cta="download" data-cta-target="unten-01-kinkyu"><span class="tp-pg"><img src="/img/forms/p/unten-01-kinkyu.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind">Word</span><span><b>緊急のときの連絡先と動き方</b><small>現地に貼る1枚</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-02-tenken.xlsx" download="点検と停止の記録.xlsx" data-cta="download" data-cta-target="unten-02-tenken"><span class="tp-pg"><img src="/img/forms/p/unten-02-tenken.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind x">Excel</span><span><b>点検と停止の記録</b><small>点検の結果と、止まった時間と理由</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-03-tekkyo.xlsx" download="撤去の計画と費用の積み立て.xlsx" data-cta="download" data-cta-target="unten-03-tekkyo"><span class="tp-pg"><img src="/img/forms/p/unten-03-tekkyo.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind x">Excel</span><span><b>撤去の計画と費用の積み立て</b><small>撤去の時期、見積もり、毎月の積立額</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-04-shobo.docx" download="消防に渡す蓄電所の情報票.docx" data-cta="download" data-cta-target="unten-04-shobo"><span class="tp-pg"><img src="/img/forms/p/unten-04-shobo.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind">Word</span><span><b>消防に渡す蓄電所の情報票</b><small>入り方・止める所・水・電池の種類を、消防に2枚で伝える</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-05-hoshu.xlsx" download="蓄電所の保守を頼む範囲と対応時間の表.xlsx" data-cta="download" data-cta-target="unten-05-hoshu"><span class="tp-pg"><img src="/img/forms/p/unten-05-hoshu.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind x">Excel</span><span><b>蓄電所の保守を頼む範囲と対応時間の表</b><small>だれが、何を、何時間以内にするかの抜けを見つける</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-06-geppou.xlsx" download="蓄電所の月の運転と保守の報告.xlsx" data-cta="download" data-cta-target="unten-06-geppou"><span class="tp-pg"><img src="/img/forms/p/unten-06-geppou.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind x">Excel</span><span><b>蓄電所の月の運転と保守の報告</b><small>充電と放電の量・稼働率・残った作業を月に1回まとめる</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-07-jiko.docx" download="蓄電所の事故・故障の時系列と国への報告の下書き.docx" data-cta="download" data-cta-target="unten-07-jiko"><span class="tp-pg"><img src="/img/forms/p/unten-07-jiko.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind">Word</span><span><b>蓄電所の事故・故障の時系列と国への報告の下書き</b><small>起きた順に書き、報告の期限と書く事をそろえる</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-08-youryou.xlsx" download="蓄電所の容量と効率の測り直しと保証の記録.xlsx" data-cta="download" data-cta-target="unten-08-youryou"><span class="tp-pg"><img src="/img/forms/p/unten-08-youryou.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind x">Excel</span><span><b>蓄電所の容量と効率の測り直しと保証の記録</b><small>保証の線と測った値を年ごとに比べ、知らせる期限を見る</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-09-yukisaki.xlsx" download="蓄電所の撤去の完了と電池の行き先の台帳.xlsx" data-cta="download" data-cta-target="unten-09-yukisaki"><span class="tp-pg"><img src="/img/forms/p/unten-09-yukisaki.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind x">Excel</span><span><b>蓄電所の撤去の完了と電池の行き先の台帳</b><small>手続き・管理票・冷媒・電池の行き先を最後まで追う</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-10-unyou.xlsx" download="蓄電所の運用を任せる会社の質問票と比べる表.xlsx" data-cta="download" data-cta-target="unten-10-unyou"><span class="tp-pg"><img src="/img/forms/p/unten-10-unyou.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind x">Excel</span><span><b>蓄電所の運用を任せる会社の質問票と比べる表</b><small>3〜5社に同じ31の質問を渡し、答えと料金の形を同じ条件で並べる</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-11-hoken.xlsx" download="蓄電所の保険の見積もりに渡す設備の情報と補償を比べる表.xlsx" data-cta="download" data-cta-target="unten-11-hoken"><span class="tp-pg"><img src="/img/forms/p/unten-11-hoken.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind x">Excel</span><span><b>蓄電所の保険の見積もりに渡す設備の情報と補償を比べる表</b><small>保険の会社に渡す35の項目と、出る・出ないの比べ</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-12-saigai.xlsx" download="蓄電所の大雨・地震・台風・火災の前と後の点検表.xlsx" data-cta="download" data-cta-target="unten-12-saigai"><span class="tp-pg"><img src="/img/forms/p/unten-12-saigai.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind x">Excel</span><span><b>蓄電所の大雨・地震・台風・火災の前と後の点検表</b><small>現地に行ってよいかを先に決め、前・後・動かす前を確かめる</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-13-hoan.docx" download="蓄電所の保安規程を作るための聞き取りの紙.docx" data-cta="download" data-cta-target="unten-13-hoan"><span class="tp-pg"><img src="/img/forms/p/unten-13-hoan.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind">Word</span><span><b>蓄電所の保安規程を作るための聞き取りの紙</b><small>規程に定める9つの事の、いまの答えと未定を2枚で渡す</small></span><span class="tp-go">落とす ↓</span></a></li>
+<li><a href="/files/forms/unten-14-teiden.docx" download="停電して作業する時の許可と打ち合わせの票.docx" data-cta="download" data-cta-target="unten-14-teiden"><span class="tp-pg"><img src="/img/forms/p/unten-14-teiden.webp" alt="" loading="lazy" decoding="async"></span><span class="tp-kind">Word</span><span><b>停電して作業する時の許可と打ち合わせの票</b><small>切る所・残る電気・始めてよい・戻してよいを、1つの作業に1枚で残す</small></span><span class="tp-go">落とす ↓</span></a></li>
 </ul>
 
 <div class="highlight-box">
