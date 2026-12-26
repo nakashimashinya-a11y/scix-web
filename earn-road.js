@@ -37,6 +37,10 @@
      4. どれも無ければ「全国」＝写真のある物を先に、新しく売りに出た順の3枚（件数の一番多い管区は、地図で一番少ない額の管区と重なる事があり、
         読んだ直後に出すと話が食い違う。どの管区の読者にも当てはまる新着にして、管区は札で選んでもらう。稼ぎの多い管区を先に出す事もしない＝
         収益で案件をすすめる言い方になる。IP などから地域を当てる事もしない）。
+     ・式の頁（/column-bess-earnings-skill・日英中・2026-12-24）だけは、全国の時の見出しと3枚を、読んだ話の続きにする＝その頁の計算と同じ大きさ
+       （出力1.9〜2MW・容量7.5〜8.7MWh＝高圧の「2MW・8MWh」の案件のほとんどが入る幅）の案件を、もう動いている物から並べ、見出しの下に1段の説明を足す。
+       説明は「式に入れる買う値段は案件ごとに違う」まで＝元が取れる年数や稼ぎで案件をすすめない。同じ大きさの出せる案件が3件に満たなければ、ほかの頁と同じ形。
+       管区の札・管区を選んだ時の形・主のボタン・印（earn-area）は、ほかの頁と同じ。どの頁かは、式の箱（#f56-math）が在るかで見る。
      ・頁の図で管区を選び直すと、帯も替わる（地図の管区を押す・図2の札・-day の図の札・毎朝の頁の「ひと目で」の札と図の枠・「くわしく見る」の中の管区の札と図）。
        帯の札で選んでも図は替えない。
      ・見出しは「◯◯で、いま売りに出ている蓄電所（N件）」（N は札・主のボタンと同じ＝一覧に並ぶ全部の数。事実の言い方だけ・先の値段や収益はすすめない）。
@@ -65,6 +69,7 @@
   var SHOW = 3, TIMEOUT_MS = 5000;
   var AHEAD = PAGE === 'col' && CFG.ahead === true;   // もう動いている蓄電所をカードに出さない頁（/column-tax・header.js の AREA_COL）
   var WHERE = PAGE === 'topic' ? 'topic-band' : 'earn-area';
+  var SAME = PAGE === 'col' && !!document.getElementById('f56-math');   // 式の頁（/column-bess-earnings-skill）＝全国の時だけ、計算と同じ大きさの案件を出す（頭の説明）
 
   // 管区の決まった順（北海道→九州・値段や件数で並べ替えない＝2026-11-30 中島）。値は口の area（日本語の短い名前）
   var AREAS = [['hokkaido', '北海道'], ['tohoku', '東北'], ['tokyo', '東京'], ['chubu', '中部'], ['hokuriku', '北陸'],
@@ -87,6 +92,8 @@
       steps: { study: '接続検討 回答あり', apply: '発電調整 申込済', deposit: '保証金 支払済', ms: 'MS番号あり', approval: '本回答あり', cost: '負担金 支払済', complete: '完工済み', market: '需給調整参加済み' },
       ym: function (y, m) { return y + '年' + m + '月'; },
       headAll: '全国で、新しく売りに出た蓄電所',
+      same: { head: ['この計算と同じ大きさの蓄電所が、', 'いま売りに出ています'],
+        lead: function (run) { return '出力2MW・容量8MWh 前後の案件です。' + (run ? 'もう動いている蓄電所から並べています。' : '') + 'D の式に入れる「買う値段」は、案件ごとに違います。'; } },
       headArea: function (a) { return [a + 'で、', 'いま売りに出ている蓄電所']; }, headN: function (n) { return '（' + n + '件）'; },
       group: '管区を選ぶ', all: '全国',
       goArea: function (a, n) { return a + 'の案件を見る（' + n + '件）→'; },
@@ -115,6 +122,8 @@
       steps: { study: 'Connection study answered', apply: 'Generation-adjustment application filed', deposit: 'Deposit paid', ms: 'Application number issued', approval: 'Formal reply received', cost: 'Construction cost paid', complete: 'Completed', market: 'In the balancing market' },
       ym: function (y, m) { return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y; },
       headAll: 'Newly listed battery storage projects in Japan',
+      same: { head: 'Battery storage projects for sale, the same size as in this calculation',
+        lead: function (run) { return 'These projects are about 2MW and 8MWh. ' + (run ? 'Plants already operating come first. ' : '') + 'The purchase price in formula D differs from project to project.'; } },
       headArea: function (a) { return ['Battery storage projects for sale in ' + a]; }, headN: function (n) { return ' (' + n + ')'; },
       group: 'Choose an area', all: 'All Japan',
       goArea: function (a, n) { return 'See ' + n + ' project' + (n === 1 ? '' : 's') + ' in ' + a + ' →'; },
@@ -143,6 +152,8 @@
       steps: { study: '已取得接入系统研究答复', apply: '已提交发电调整申请', deposit: '保证金已支付', ms: '已取得受理编号', approval: '已取得正式答复', cost: '并网工程费分摊已支付', complete: '已竣工', market: '已参与调整力市场' },
       ym: function (y, m) { return y + '年' + m + '月'; },
       headAll: '日本全国新上架的储能电站',
+      same: { head: ['与本页计算规模相同的储能电站，', '正在出售'],
+        lead: function (run) { return '这些项目的功率约2MW、容量约8MWh。' + (run ? '已在运行的电站排在前面。' : '') + '公式 D 中的“购买价格”，每个项目都不同。'; } },
       headArea: function (a) { return [a + '区域', '正在出售的储能电站']; }, headN: function (n) { return '（' + n + '个）'; },
       group: '选择区域', all: '全国',
       goArea: function (a, n) { return '查看' + a + '区域的项目（' + n + '个）→'; },
@@ -206,6 +217,8 @@
     var e = c.codEst && typeof c.codEst === 'object' ? c.codEst : null, k = stepKey(c);
     return e ? (e.kind === 'market' || e.kind === 'running') : !!(k === 'market' || k === 'complete' || (c.op && c.op.running));
   }
+  // 式の頁の計算（出力2MW・容量8MWh）と同じ大きさか（1.9〜2MW・7.5〜8.7MWh＝マーケットの枝 size-2mw8mwh-20261223 の「2MW・8MWh級」と同じ線。変える時は両方そろえる）
+  function sameSize(c) { var w = Number(c.mw), h = Number(c.capacityMwh); return w >= 1.9 && w <= 2 && h >= 7.5 && h <= 8.7; }
   // 運転開始の見込みの年月（'YYYY-MM'・分からなければ空）。口の op.cod、無ければ codEst の ym＝カードに出る月と同じ元
   function startYm(c) {
     var m = String((c.op && c.op.cod) || (c.codEst && c.codEst.ym) || '').match(/^20\d{2}-(?:0[1-9]|1[0-2])/);
@@ -335,8 +348,9 @@
     var ym = startYm(c);
     return !isRun(c) && !!ym && ym >= ymAhead(TAX_AHEAD);
   }
-  // 写真のある物を先に。全国は新しく売りに出た順（firstSeen の新しい順・同じなら口の並び）、管区は口の並び（マーケットの一覧の既定の並び）のまま
-  function top3(rows, newest) {
+  // 写真のある物を先に。全国は新しく売りに出た順（firstSeen の新しい順・同じなら口の並び）、管区は口の並び（マーケットの一覧の既定の並び）のまま。
+  // runFirst（式の頁の全国）は、もう動いている物を先に・同じなら口の並び
+  function top3(rows, newest, runFirst) {
     var r = rows.slice();
     r.sort(function (a, b) {
       var pa = hasPhoto(a.c) ? 0 : 1, pb = hasPhoto(b.c) ? 0 : 1;
@@ -345,6 +359,7 @@
         var fa = String(a.c.firstSeen || '').slice(0, 10), fb = String(b.c.firstSeen || '').slice(0, 10);
         if (fa !== fb) return fa < fb ? 1 : -1;
       }
+      if (runFirst && isRun(a.c) !== isRun(b.c)) return isRun(a.c) ? -1 : 1;
       return a.i - b.i;
     });
     var out = [];
@@ -365,7 +380,7 @@
   var STYLE =
     '.ear{container:ear/inline-size;margin:40px auto 8px;padding:18px 18px 16px;background:#fff;border:1px solid #DDE3EC;border-radius:14px;box-sizing:border-box;font-family:var(--m-cjk,"Noto Sans JP","Noto Sans SC","Hiragino Sans",sans-serif);color:var(--m-ink,#1F2A48)}' +
     '.ear{width:min(1040px,calc(100% - 32px))}' +
-    '.ear-t .ear-h{margin:0 0 6px}' +
+    '.ear-t .ear-h,.ear-h.ear-hl{margin:0 0 6px}' +   // すぐ下に1段の説明（.ear-lead）が付く見出し
     '.ear-lead{margin:0 0 12px!important;font-size:14px;line-height:1.75;color:#4A5568}' +
     '.ear-h{margin:0 0 10px;font-size:1.15rem;font-weight:900;line-height:1.45;color:var(--m-ink,#1F2A48);letter-spacing:.01em}' +
     '.ear-hp{display:inline-block}' +   // 見出しの塊（狭い幅では塊の間で折れる＝言葉の途中で折れない）
@@ -555,7 +570,9 @@
     var chips = chipHtml(-1, d.total, ai < 0);
     for (var i = 0; i < AREAS.length; i++) chips += chipHtml(i, d.byArea[i].n, ai === i);
     var mid = '', go;
-    var cards = rows.length ? top3(rows, ai < 0) : [];
+    var same = SAME && ai < 0 ? rows.filter(function (r) { return sameSize(r.c); }) : [];   // 式の頁の全国だけ。3件に満たなければ、ほかの頁と同じ形
+    if (same.length < SHOW) same = null;
+    var cards = same ? top3(same, false, true) : rows.length ? top3(rows, ai < 0) : [];
     if (cards.length) {
       for (var k = 0; k < cards.length; k++) mid += cardHtml(cards[k]);
       mid = '<div class="sc-grid ear-grid">' + mid + '</div>';
@@ -570,9 +587,10 @@
     }
     // 見出し: 「◯◯で、いま売りに出ている蓄電所（N件）」。N は札・主のボタンと同じ数（一覧に並ぶ全部の数）。0件の管区は件数を書かない（下の文が言う）
     //   日本語・中国語は2つの塊（狭い幅では塊の間で折れる）、英語は1つの塊（空白で折れる）。件数の字は前の言葉から離れない
-    var hp = ai < 0 ? [] : L.headArea(name), head = ai < 0 ? esc(L.headAll) : '';
+    var hp = ai < 0 ? [] : L.headArea(name), head = same ? chunks(L.same.head) : ai < 0 ? esc(L.headAll) : '';
     for (var h = 0; h < hp.length; h++) head += '<span class="ear-hp">' + esc(hp[h]) + (h === hp.length - 1 && n > 0 ? '<span class="ear-hn">' + esc(L.headN(n)) + '</span>' : '') + '</span>';
-    box.innerHTML = '<div class="ear-h" role="heading" aria-level="2">' + head + '</div>' +
+    box.innerHTML = '<div class="ear-h' + (same ? ' ear-hl' : '') + '" role="heading" aria-level="2">' + head + '</div>' +
+      (same ? '<p class="ear-lead">' + esc(L.same.lead(isRun(cards[0]))) + '</p>' : '') +
       '<div class="ear-chips" role="group" aria-label="' + esc(L.group) + '">' + chips + '</div>' + mid +
       '<div class="ear-ft">' + go + '<p class="ear-reg">' + esc(L.reg) + ' <a target="_top" href="' + esc(REG_HREF) + '">' + esc(L.regLink) + '</a></p></div>' +
       '<p class="ear-sr" role="status" aria-live="polite">' + esc(L.status(ai < 0 ? L.all : name, n)) + '</p>';
