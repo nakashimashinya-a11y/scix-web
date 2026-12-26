@@ -23,11 +23,12 @@
       system: 'システム構成', systemPh: '蓄電池と PCS のメーカー・容量など', blank: '資料にあれば空で大丈夫です',
       location: '場所', locationPh: 'Google マップのリンク、または 緯度,経度',
       show: '買い手への出し方',
-      showCompany: '案件の名前に御社の名前を出す', showAddress: '住所・地番', showOwner: '地権者名',
-      companyNo: '出さない', companyYes: '出す（「御社名○○発電所」の形）',
+      showCompany: '社名', showAddress: '住所・地番',
+      companyYes: '出す', companyNo: '出さない',
       addressYes: '出す', addressNo: '出さない（買い手には市区町村まで）',
-      ownerNo: '出さない', ownerYes: '出す',
-      showNote: '「出さない」物は、面談が決まった買い手にだけお見せします。',
+      showNote: '「出さない」物は、面談の日時が決まった買い手にだけお見せします。',
+      grid: '電力の手続き', gridPh: '選んでください', gridHint: 'いま済んでいる、いちばん先の段を選んでください。',
+      grids: ['接続検討の回答はまだ', '接続検討の回答あり', '保証金 支払済', '本回答あり', '工事費負担金 支払済', '完工済み', '需給調整市場 参加済み'],
       files: '資料',
       filesLoading: '資料の箱を読み込んでいます…',
       filesDown: 'いま資料の箱を開けません。お手数ですが、資料は <a href="mailto:s@scix.co.jp">s@scix.co.jp</a> へお送りください。',
@@ -46,11 +47,12 @@
       system: 'System', systemPh: 'Battery and PCS maker, capacity, etc.', blank: 'Leave blank if it is in your documents',
       location: 'Location', locationPh: 'Google Maps link, or latitude,longitude',
       show: 'What buyers can see',
-      showCompany: 'Your company name in the project name', showAddress: 'Address and lot number', showOwner: "Landowner's name",
-      companyNo: 'Hide', companyYes: 'Show (e.g. "Your Company XX Power Station")',
+      showCompany: 'Company name', showAddress: 'Address and lot number',
+      companyYes: 'Show', companyNo: 'Hide',
       addressYes: 'Show', addressNo: 'Hide (buyers see the city or town only)',
-      ownerNo: 'Hide', ownerYes: 'Show',
       showNote: 'Hidden items are shown only to a buyer once a meeting with you is set.',
+      grid: 'Grid procedure', gridPh: 'Please choose', gridHint: 'Choose the furthest step already completed.',
+      grids: ['No grid study reply yet', 'Grid study reply received', 'Deposit paid', 'Final reply received', 'Grid connection cost paid', 'Construction completed', 'In the balancing market'],
       files: 'Documents',
       filesLoading: 'Loading the upload box…',
       filesDown: 'The upload box is unavailable right now. Please email your documents to <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>.',
@@ -69,11 +71,12 @@
       system: '系统构成', systemPh: '电池与 PCS 的厂家、容量等', blank: '资料中已有的，可以留空',
       location: '位置', locationPh: 'Google 地图链接，或 纬度,经度',
       show: '向买方展示的内容',
-      showCompany: '在项目名称中显示贵公司名称', showAddress: '地址与地号', showOwner: '土地权利人姓名',
-      companyNo: '不显示', companyYes: '显示（如“贵公司名 ○○电站”）',
+      showCompany: '公司名称', showAddress: '地址与地号',
+      companyYes: '显示', companyNo: '不显示',
       addressYes: '显示', addressNo: '不显示（买方只看到市区町村）',
-      ownerNo: '不显示', ownerYes: '显示',
-      showNote: '选择“不显示”的内容，仅在与买方约定会面后才提供给该买方。',
+      showNote: '选择“不显示”的内容，仅在与买方的面谈时间确定后才提供给该买方。',
+      grid: '电力手续', gridPh: '请选择', gridHint: '请选择目前已完成的最后一步。',
+      grids: ['尚未取得接入系统研究答复', '已取得接入系统研究答复', '保证金已支付', '已取得正式答复', '并网工程费分摊已支付', '已完工', '已参加辅助服务市场'],
       files: '资料',
       filesLoading: '正在载入上传框…',
       filesDown: '目前无法打开上传框。请将资料发送至 <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>。',
@@ -125,7 +128,12 @@
     }).join('') + '</div>';
   }
 
+  // 電力の手続きの段の値（蓄電所マーケットの登録の画面 /sell の GRID と同じ7つ・並びは T.*.grids と同じ）
+  var GRID = ['接続検討の回答前', '接続検討結果あり', '保証金支払済', '本回答あり', '工事負担金支払済', '完工済み', '需給調整参加済み'];
+
   function sellerHtml(t) {
+    var grids = '<option value="">' + esc(t.gridPh) + '</option>';
+    for (var g = 0; g < GRID.length; g++) grids += '<option value="' + GRID[g] + '">' + esc(t.grids[g]) + '</option>';
     var now = new Date().getFullYear();
     var years = '<option value="">' + esc(t.yearPh) + '</option>';
     for (var y = now - 1; y <= now + 9; y++) years += '<option value="' + y + '">' + y + '</option>';
@@ -145,7 +153,11 @@
           '<div class="ik-row"><select data-ik="yy" aria-label="' + esc(t.year) + '" disabled>' + years + '</select>' +
           '<select data-ik="mm" aria-label="' + esc(t.month) + '" disabled>' + months + '</select></div></div>' +
       '</fieldset>' +
-      // ③ システム構成
+      // ③ 電力の手続き（いまの段）
+      '<div class="ik-block form-group"><label class="ik-label">' + esc(t.grid) + optMark(t) + '</label>' +
+        '<div class="ik-row"><select name="grid_stage" aria-label="' + esc(t.grid) + '">' + grids + '</select></div>' +
+        '<small class="ik-hint">' + esc(t.gridHint) + '</small></div>' +
+      // システム構成
       '<div class="ik-block form-group"><label class="ik-label">' + esc(t.system) + optMark(t) + '</label>' +
         '<input type="text" name="system" maxlength="300" placeholder="' + esc(t.systemPh) + '" aria-label="' + esc(t.system) + '">' +
         '<small class="ik-hint">' + esc(t.blank) + '</small></div>' +
@@ -155,9 +167,8 @@
         '<small class="ik-hint">' + esc(t.blank) + '</small></div>' +
       // ⑤ 買い手への出し方
       '<fieldset class="ik-block form-group" data-ik="show"><legend>' + esc(t.show) + '</legend>' +
-        '<div class="ik-sub"><span class="ik-sub-label">' + esc(t.showCompany) + '</span>' + radios('show_company', [['no', t.companyNo], ['yes', t.companyYes]], 'no', false) + '</div>' +
+        '<div class="ik-sub"><span class="ik-sub-label">' + esc(t.showCompany) + '</span>' + radios('show_company', [['yes', t.companyYes], ['no', t.companyNo]], 'yes', false) + '</div>' +
         '<div class="ik-sub"><span class="ik-sub-label">' + esc(t.showAddress) + '</span>' + radios('show_address', [['yes', t.addressYes], ['no', t.addressNo]], 'yes', false) + '</div>' +
-        '<div class="ik-sub"><span class="ik-sub-label">' + esc(t.showOwner) + '</span>' + radios('show_landowner', [['no', t.ownerNo], ['yes', t.ownerYes]], 'no', false) + '</div>' +
         '<small class="ik-hint">' + esc(t.showNote) + '</small>' +
       '</fieldset>';
   }
@@ -341,7 +352,7 @@
       stage: function () { return stageNow; },
       labels: {
         price_man: t.price + '（' + t.priceUnit + '）', price_tax: t.taxEx + '/' + t.taxIn, stage: t.stage, stage_ym: t.stage + ' ' + t.year + '-' + t.month,
-        system: t.system, location: t.location, show_company: t.showCompany, show_address: t.showAddress, show_landowner: t.showOwner, upload_batch: t.files
+        system: t.system, location: t.location, show_company: t.showCompany, show_address: t.showAddress, grid_stage: t.grid, upload_batch: t.files
       }
     };
   }

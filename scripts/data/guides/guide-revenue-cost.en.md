@@ -6,7 +6,7 @@ h1: Grid battery revenue and cost in Japan — revenue stacking, the nine areas,
 description: Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit (November 2026), cost per kWh, IRR and DSCR.
 columns: en/column-bess-earnings, en/column-bess-earnings-areas, en/column-revenue, en/column-regional-revenue, en/column-construction-cost, en/column-biz, en/column-cashflow
 published: 2026-11-22
-modified: 2026-12-23
+modified: 2026-12-26
 show_modified: yes
 ---
 
@@ -30,14 +30,14 @@ more: Read more: [How much does a battery storage plant earn? — Stacking earni
 
 ## How much it earns — the area decides
 
-ScienceX calculated, from published data, what one 2 MW / 8 MWh battery storage plant earned in one month — November 2026 — when offered to all markets (Primary Reserve, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2, the composite product and the wholesale power market) plus the capacity market (“How much can a 2MW battery storage plant earn?”).
+ScienceX calculated, from published data, what one 2 MW / 8 MWh battery storage plant earned in one month — November 2026 — when offered to all markets (Primary Reserve, Secondary Reserve 2, Tertiary Reserve 1, Tertiary Reserve 2, the composite product and the wholesale power market; Secondary Reserve 1, which needs a dedicated communication line, is not included) plus the capacity market (“How much can a 2MW battery storage plant earn?”).
 
 - Revenue was ¥16.38 million in Hokkaido, ¥12.36 million in Tohoku, ¥5.83 million in Tokyo, ¥9.34 million in Chubu, ¥12.20 million in Hokuriku, ¥13.65 million in Kansai, ¥9.37 million in Chugoku, ¥7.69 million in Shikoku and ¥15.13 million in Kyushu (excluding tax, before charges). Multiplied by 12, that is roughly ¥70 million a year in Tokyo and ¥200 million in Hokkaido. The figure moves every month, so read the annual number as a rough guide only.
 - What you keep, after transmission charges, the renewable energy surcharge, exchange fees and stopped days, is ¥14.52 million in Hokkaido, ¥10.86 million in Tohoku, ¥4.72 million in Tokyo, ¥8.14 million in Chubu, ¥10.85 million in Hokuriku, ¥12.08 million in Kansai, ¥8.12 million in Chugoku, ¥6.49 million in Shikoku and ¥13.76 million in Kyushu. The aggregator's fee is not subtracted.
 - Of this, the capacity market part is ¥1.13–1.47 million per month.
 - One year earlier, in November 2025, counted the same way, revenue was ¥14.20 million in Hokkaido, ¥56.40 million in Tohoku, ¥48.45 million in Tokyo, ¥57.00 million in Chubu, ¥52.25 million in Hokuriku, ¥44.46 million in Kansai, ¥56.68 million in Chugoku, ¥52.35 million in Shikoku and ¥54.80 million in Kyushu. It has fallen sharply over the year in the 8 areas other than Hokkaido. In that time the price cap on standby was cut twice in 2026, and standby came to be bought the day before, in 30-minute slots.
 - The biggest source of revenue differs by area. In Kansai, 73% of revenue comes from Primary Reserve; in Hokkaido, 46% from Tertiary Reserve 2. In Tohoku and Kyushu the largest source is Secondary Reserve 2: 40% in Tohoku and 51% in Kyushu.
-- Capacity is credited not on nameplate kW but on expected capacity = installed capacity × derating coefficient. A 4-hour unit is credited at 61–91% of its output, depending on area and month (Tokyo 61–81%; COLUMN 28-2).
+- Capacity is credited not on nameplate kW but on expected capacity = installed capacity × derating coefficient. A 4-hour unit is credited at 61–91% of its output, depending on area and month (Tokyo 61–81%; see [How much can a battery storage plant receive from the capacity market?](/en/column-capacity-market-battery)).
 
 “How much can a 2MW battery storage plant earn?” gives revenue and the breakdown for each area; its page “How much will your plant earn?” lets you move between months and compare the areas.
 
@@ -98,7 +98,7 @@ more: Related: [Prices and money after the ¥10 cap](/en/column-price-cap-after)
 ## @faq
 
 ### How much does a grid battery earn in Japan?
-On ScienceX's calculation for November 2026, one 2 MW / 8 MWh unit offered to all markets and the capacity market earned ¥5.83 million (Tokyo) to ¥16.38 million (Hokkaido) in a month before charges, depending on the area. What you keep, after transmission charges, the renewable energy surcharge, exchange fees and stopped days, is ¥4.72 million (Tokyo) to ¥14.52 million (Hokkaido). Multiplied by 12, that is roughly ¥70 million to ¥200 million a year. A year earlier, in November 2025, the same count gave ¥14.20 million to ¥57.00 million. The aggregator's fee is not subtracted.
+On ScienceX's calculation for November 2026, one 2 MW / 8 MWh unit offered to all markets and the capacity market earned ¥5.83 million (Tokyo) to ¥16.38 million (Hokkaido) in a month before charges, and kept ¥4.72 million (Tokyo) to ¥14.52 million (Hokkaido), with the aggregator's fee not subtracted. A year earlier, in November 2025, the same count gave revenue of ¥14.20 million to ¥57.00 million: it varies widely by area and month.
 more: Read more: [](/en/column-bess-earnings)
 
 ### What is battery revenue stacking?

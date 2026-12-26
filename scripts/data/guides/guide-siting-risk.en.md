@@ -51,7 +51,7 @@ Communications are the most exposed. A "comms fault" on the EMS means different 
 
 A stop costs more than lost trading. By our calculation, a 2 MW plant stopped for one day loses about ¥190,000–¥550,000 of revenue at November 2026 levels. In the capacity market, maintenance filed in advance as a planned outage counts at parity, while a sudden unplanned outage counts at 5x (excluding normal nights and holidays). O&M is a design matter before COD; in practice, start assembling it roughly six months before interconnection.
 
-Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc. On 26 December 2026 we corrected the revenue figures from our calculation (we stopped counting the exchange's "composite" table as a separate product, and now count it as bids submitted together). Details are in "[Where, and how much, can a 2MW battery storage plant earn?](/en/column-bess-earnings)".
+Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc. On 26 December 2026 we corrected the revenue figures from our calculation (see "[Where, and how much, can a 2MW battery storage plant earn?](/en/column-bess-earnings)").
 
 more: Read more → [Maintaining and replacing equipment at a battery storage plant ― when it stops, who fixes it?](/en/column-om) / [What a battery storage plant loses when it stops](/en/column-om-downtime) / [When a battery storage plant loses communications, who fixes it?](/en/column-om-network)
 
@@ -77,7 +77,7 @@ more: Read more → [Is that “accepted” status real? — check the grid righ
 
 ## @next
 
-- **If you are buying** — projects that hold a connection study response are for sale on Chikudensho Market, open to view without registration: project name, prefecture and city, scale, voltage, how to buy, procedural stage, expected start of operation and photos. For each project we write up and hand over the distance to occupied buildings and the expected noise at the site boundary.
+- **If you are buying** — projects that hold a connection study response are for sale on Chikudensho Market, open to view without registration: project name, prefecture and city, scale, voltage, how to buy, procedural stage, expected start of operation and photos. We show the distance to occupied buildings for each project.
   → [See projects on Chikudensho Market](https://dealroom.scix.co.jp/en)
 - **If you are selling** — we either buy the project ourselves or introduce you to a buyer. We take projects that hold a connection study response, rights with interconnection approval, and operating storage plants. We do not buy or lease land alone.
   → [Request a free sale assessment](/en/contact)
@@ -86,16 +86,24 @@ more: Read more → [Is that “accepted” status real? — check the grid righ
 
 ### How loud is a grid-scale battery storage site?
 
-Published spec sheets give examples of 75 dB or less at 1 m for a battery container and 65 dB at 10 m for a PCS. For the single PCS in our example, the sound needs about 100 m to fall to 45 dB at night, and more units need more distance. Night-time limits are 40–65 dB. (→ /en/column-noise)
+Published spec sheets give examples of 75 dB or less at 1 m for a battery container and 65 dB at 10 m for a PCS. For the single PCS in our example, the sound needs about 100 m to fall to 45 dB at night, and more units need more distance. Night-time limits are 40–65 dB.
+
+more: Read more → [](/en/column-noise)
 
 ### How do you prevent noise trouble at a battery storage site?
 
-Weigh four measures at the design stage — low-noise equipment, layout, sound barriers and operating-hour control — and check the boundary level with a simulation. Walls and layout are hard to change once the plant is built. Since insufficient explanation is the biggest reason disputes escalate, hold briefings, set up a contact point and monitor after start-up. (→ /en/column-noise)
+Weigh four measures at the design stage — low-noise equipment, layout, sound barriers and operating-hour control — and check the boundary level with a simulation. Walls and layout are hard to change once the plant is built. Since insufficient explanation is the biggest reason disputes escalate, hold briefings, set up a contact point and monitor after start-up.
+
+more: Read more → [](/en/column-noise)
 
 ### Can a site inside a flood hazard area still be used?
 
-Color alone doesn't decide it. Read inundation depths by probability from the multi-stage maps and compare the EAL with the cost of raising the site and the insurance terms. The building-collapse inundation zone and the Special Landslide Hazard Zone, however, are a veto. (→ /en/column-hazard-eal)
+Color alone doesn't decide it. Read inundation depths by probability from the multi-stage maps and compare the EAL with the cost of raising the site and the insurance terms. The building-collapse inundation zone and the Special Landslide Hazard Zone, however, are a veto.
+
+more: Read more → [](/en/column-hazard-eal)
 
 ### What insurance does a battery storage plant need?
 
-The solar "movables + BI" package may fall short as it stands; whether the plant's main equipment is covered is decided by the "items not covered" clause. Get quotes for six covers (property, machinery, BI, liability, cyber, theft) from two or more agents or brokers that have insured batteries before, with the sum insured at the rebuild cost. (→ /en/column-bess-insurance)
+The solar "movables + BI" package may fall short as it stands; whether the plant's main equipment is covered is decided by the "items not covered" clause. Get quotes for six covers (property, machinery, BI, liability, cyber, theft) from two or more agents or brokers that have insured batteries before, with the sum insured at the rebuild cost.
+
+more: Read more → [](/en/column-bess-insurance)

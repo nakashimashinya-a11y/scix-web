@@ -61,9 +61,9 @@ T = {
         few="If fewer than three projects match exactly, we send close ones and tell you what differs.",
         sell='Selling a project? <a target="_top" href="/en/contact">Contact us</a>.', home="Home"),
     "zh": dict(
-        h="发送您想找的条件", lead="我们最多挑选3个符合条件的项目，用邮件回复您。无需登记。", area="区域（可多选）", any="不限", go="下一步 →",
-        title="发送您想找的条件 ｜ ScienceX — 日本电网侧储能项目", desc="选择您想在日本购买的电网侧储能项目的区域、电压、取得方式、规模、投运时间与预算，我们最多挑选3个符合条件的在售项目，原则上在1个工作日内用邮件回复。无需登记。",
-        label="想买的一方", sub="我们最多挑选3个符合条件的项目，原则上在1个工作日内用邮件回复您。无需登记。", cond="条件", you="回复到哪里",
+        h="发送您想找的条件", lead="我们最多挑选3个符合条件的项目，用邮件回复您。无需注册。", area="区域（可多选）", any="不限", go="下一步 →",
+        title="发送您想找的条件 ｜ ScienceX — 日本电网侧储能项目", desc="选择您想在日本购买的电网侧储能项目的区域、电压、取得方式、规模、投运时间与预算，我们最多挑选3个符合条件的在售项目，原则上在1个工作日内用邮件回复。无需注册。",
+        label="想买的一方", sub="我们最多挑选3个符合条件的项目，原则上在1个工作日内用邮件回复您。无需注册。", cond="条件", you="回复到哪里",
         email="邮箱", company="公司名称", company_ph="○○有限公司（个人请填“个人”）", note="补充说明（选填）", note_ph="例：希望一次购买两个项目", send="发送条件 →",
         priv='您提供的信息仅用于回复本次咨询。详见<a href="/zh-privacy" target="_top" style="color:inherit;text-decoration:underline">隐私政策</a>。',
         few="如果完全符合的项目不足3个，我们会发送相近的项目，并说明不同之处。",
