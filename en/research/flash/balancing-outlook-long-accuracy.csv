@@ -1,55 +1,55 @@
 ﻿"Source: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc. Reference values calculated automatically by Science X Inc. from EPRX trading results (https://www.eprx.or.jp/information/results.php) and requirement tables (https://www.eprx.or.jp/information/requirements_table.php) and the Cabinet Office holiday list (https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html); only outlooks whose ranges held in past tests (https://www.scix.co.jp/en/research/flash)"
 area,product,n_tomorrow,cover_tomorrow,n_independent_week1,cover_week1
-Japan (national),Primary reserve,187,0.830,27,0.795
-Japan (national),Battery category,187,0.773,,
-Japan (national),Secondary reserve 1,187,0.830,27,0.848
-Japan (national),Secondary reserve 2,187,0.851,27,0.819
-Japan (national),Tertiary reserve 1,187,0.825,27,0.883
-Japan (national),Tertiary reserve 2,,,27,0.871
-Japan (national),Composite product,187,0.840,27,0.819
-Hokkaido,Primary reserve,194,0.826,27,0.702
-Hokkaido,Battery category,194,0.891,27,0.819
-Hokkaido,Secondary reserve 1,194,0.848,27,0.708
-Hokkaido,Secondary reserve 2,194,0.788,27,0.702
+Japan (national),Primary reserve,188,0.830,27,0.797
+Japan (national),Battery category,188,0.773,,
+Japan (national),Secondary reserve 1,188,0.830,27,0.849
+Japan (national),Secondary reserve 2,188,0.851,27,0.820
+Japan (national),Tertiary reserve 1,188,0.825,27,0.884
+Japan (national),Tertiary reserve 2,,,27,0.872
+Japan (national),Composite product,188,0.840,27,0.820
+Hokkaido,Primary reserve,194,0.826,27,0.703
+Hokkaido,Battery category,194,0.891,27,0.820
+Hokkaido,Secondary reserve 1,194,0.848,27,0.709
+Hokkaido,Secondary reserve 2,194,0.788,27,0.703
 Hokkaido,Tertiary reserve 1,194,0.750,,
 Hokkaido,Composite product,194,0.788,,
-Tohoku,Primary reserve,194,0.707,27,0.713
-Tohoku,Secondary reserve 1,193,0.847,27,0.825
-Tohoku,Secondary reserve 2,194,0.859,27,0.819
-Tohoku,Tertiary reserve 1,194,0.848,27,0.807
-Tohoku,Composite product,194,0.799,27,0.784
+Tohoku,Primary reserve,194,0.707,27,0.715
+Tohoku,Secondary reserve 1,193,0.847,27,0.826
+Tohoku,Secondary reserve 2,194,0.859,27,0.820
+Tohoku,Tertiary reserve 1,194,0.848,27,0.808
+Tohoku,Composite product,194,0.799,27,0.779
 Tokyo,Primary reserve,194,0.745,,
-Tokyo,Secondary reserve 1,194,0.745,27,0.737
+Tokyo,Secondary reserve 1,194,0.745,27,0.733
 Tokyo,Secondary reserve 2,193,0.781,,
 Tokyo,Tertiary reserve 1,194,0.750,,
 Tokyo,Composite product,194,0.712,,
-Chubu,Primary reserve,194,0.902,27,0.819
-Chubu,Battery category,194,0.826,27,0.749
-Chubu,Secondary reserve 1,194,0.826,27,0.854
-Chubu,Secondary reserve 2,194,0.842,27,0.865
-Chubu,Tertiary reserve 1,194,0.821,27,0.889
-Chubu,Composite product,194,0.891,27,0.836
+Chubu,Primary reserve,194,0.902,27,0.820
+Chubu,Battery category,194,0.826,27,0.744
+Chubu,Secondary reserve 1,194,0.826,27,0.855
+Chubu,Secondary reserve 2,194,0.842,27,0.866
+Chubu,Tertiary reserve 1,194,0.821,27,0.890
+Chubu,Composite product,194,0.891,27,0.837
 Hokuriku,Primary reserve,194,0.875,,
-Hokuriku,Battery category,191,0.834,27,0.828
-Hokuriku,Composite product,194,0.848,27,0.754
-Kansai,Primary reserve,194,0.864,27,0.807
-Kansai,Battery category,,,27,0.813
-Kansai,Tertiary reserve 1,193,0.820,27,0.772
-Kansai,Composite product,194,0.788,27,0.702
-Chugoku,Primary reserve,194,0.875,27,0.801
-Chugoku,Battery category,194,0.864,27,0.754
-Chugoku,Secondary reserve 1,192,0.857,27,0.813
-Chugoku,Secondary reserve 2,194,0.875,27,0.754
-Chugoku,Tertiary reserve 1,193,0.885,27,0.766
-Chugoku,Composite product,194,0.886,27,0.713
-Shikoku,Primary reserve,194,0.826,27,0.772
-Shikoku,Secondary reserve 1,194,0.804,27,0.772
-Shikoku,Secondary reserve 2,194,0.777,27,0.772
-Shikoku,Tertiary reserve 1,194,0.842,27,0.760
+Hokuriku,Battery category,191,0.834,27,0.829
+Hokuriku,Composite product,194,0.848,27,0.756
+Kansai,Primary reserve,194,0.864,27,0.802
+Kansai,Battery category,,,27,0.808
+Kansai,Tertiary reserve 1,193,0.820,27,0.767
+Kansai,Composite product,194,0.788,27,0.703
+Chugoku,Primary reserve,194,0.875,27,0.802
+Chugoku,Battery category,194,0.864,27,0.756
+Chugoku,Secondary reserve 1,192,0.857,27,0.814
+Chugoku,Secondary reserve 2,194,0.875,27,0.756
+Chugoku,Tertiary reserve 1,193,0.885,27,0.767
+Chugoku,Composite product,194,0.886,27,0.715
+Shikoku,Primary reserve,194,0.826,27,0.773
+Shikoku,Secondary reserve 1,194,0.804,27,0.773
+Shikoku,Secondary reserve 2,194,0.777,27,0.773
+Shikoku,Tertiary reserve 1,194,0.842,27,0.762
 Shikoku,Composite product,194,0.810,,
-Kyushu,Primary reserve,194,0.853,27,0.848
-Kyushu,Battery category,194,0.880,27,0.754
-Kyushu,Secondary reserve 1,193,0.874,27,0.889
-Kyushu,Secondary reserve 2,194,0.891,27,0.889
+Kyushu,Primary reserve,194,0.853,27,0.849
+Kyushu,Battery category,194,0.880,27,0.756
+Kyushu,Secondary reserve 1,193,0.874,27,0.890
+Kyushu,Secondary reserve 2,194,0.891,27,0.890
 Kyushu,Tertiary reserve 1,194,0.859,,
-Kyushu,Composite product,194,0.842,27,0.889
+Kyushu,Composite product,194,0.842,27,0.890
