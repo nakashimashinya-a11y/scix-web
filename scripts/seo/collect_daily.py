@@ -16,7 +16,7 @@ AI 経由（既定のチャネル AI Assistant か、参照元が AI の名前�
 収集のあと、origin/main に足された新規ページを変更台帳へ自動で記帳し（register_new_pages.py）、月1回の構成レビューの
 提案がマージされていればそれも記帳し（register_structure_merges.py）、自動で公開したのに変更台帳に無いコミット
 （push のあとの記帳が失敗した回）を拾い直し（register_auto_commits.py）、手の PR が題か説明を替えたコミットを足し
-（register_title_changes.py）、期限が来た変更を計測する。
+（register_title_changes.py）、題と説明から検索の語が落ちた頁を見つけ（lost_words.py・ブリーフの 5f）、期限が来た変更を計測する。
 GA4 のトークンが無ければ GA4 だけ飛ばす（他は止めない）。
 """
 import argparse
@@ -28,6 +28,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -308,15 +309,140 @@ def fetch(url: str):
         return 0, url, str(e)
 
 
+class _NoFollow(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):   # 転送を自分で数えるので、ついて行かない
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoFollow)
+MARKET = "https://dealroom.scix.co.jp"
+OWN_HOSTS = (HOST, HOST[len("www."):], MARKET[len("https://"):])   # リンクの行き先を見る自分のサイト（会社サイトと蓄電所マーケット）
+RETRY_WAIT = (5, 15, 30)   # 時間切れ（HTTP 0）と 5xx を読み直すまでの秒。1回の時間切れを「落ちている」と書かない
+RETRY_MAX = 30             # 読み直す頁の上限。これより多く読めない朝は、頁でなく本番かこちらの回線が止まっている＝読み直さずにそう書く
+STOP_AFTER = 5             # リンクの行き先が続けてこの本数読めなければ、残りを開かない（止められている時に叩き続けない）
+GONE_DAYS = 28             # 検索に出た住所を見る日数
+GONE_LINES = 20            # 問題の一覧に1行ずつ出す本数（残りは本数だけ。全部は rec["search_gone"]）
+
+
+def flaky(status: int) -> bool:
+    return status == 0 or status >= 500
+
+
+def fetch_patient(url: str, fetch=fetch, wait=RETRY_WAIT):
+    """読めなければ間をあけて読み直す。返り値は fetch と同じ3つ。"""
+    got = fetch(url)
+    for w in wait:
+        if not flaky(got[0]):
+            break
+        time.sleep(w)
+        got = fetch(url)
+    return got
+
+
+def hop(url: str):
+    """転送について行かずに1回だけ開く。(status, 転送先)"""
+    req = urllib.request.Request(urllib.parse.quote(url, safe=":/?&=%#+,~@"), headers={"User-Agent": UA})
+    try:
+        with _OPENER.open(req, timeout=25) as res:
+            return res.status, ""
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Location") or ""
+    except Exception:  # noqa: BLE001
+        return 0, ""
+
+
+def probe(url: str, hop=hop, wait=RETRY_WAIT) -> dict:
+    """{first: 最初の status, last: 行き着いた先の status, final: 行き着いた住所, hops: 転送の数}"""
+    cur, first, hops = url, None, 0
+    while True:
+        st, loc = hop(cur)
+        for w in wait:
+            if not flaky(st):
+                break
+            time.sleep(w)
+            st, loc = hop(cur)
+        first = st if first is None else first
+        if st in (301, 302, 303, 307, 308) and loc and hops < 6:
+            cur, hops = urllib.parse.urljoin(cur, loc), hops + 1
+            continue
+        return {"first": first, "last": st, "final": cur, "hops": hops}
+
+
+def own_link(href: str):
+    """自分のサイト（会社サイトか蓄電所マーケット）へのリンクなら、? と # を落とした住所。ほかは None。"""
+    href = href.strip()
+    if href.startswith("/") and not href.startswith("//"):
+        href = BASE + href
+    u = urllib.parse.urlsplit(href)
+    if u.scheme not in ("http", "https") or u.netloc not in OWN_HOSTS:
+        return None
+    return f"{u.scheme}://{u.netloc}{u.path or '/'}"
+
+
+def link_issues(targets: dict, probe=probe, sleep: float = 0.2):
+    """{行き先の住所: [張っている頁]} を1本ずつ開き、切れ・転送を指すリンクを返す。(切れの一覧, 転送の一覧, 問題の行)"""
+    broken, moved, issues, dead = [], [], [], 0
+    for url, srcs in sorted(targets.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        r = probe(url)
+        time.sleep(sleep)
+        dead = dead + 1 if flaky(r["last"]) else 0
+        if dead >= STOP_AFTER:
+            issues.append(f"リンクの行き先が続けて {dead} 本読めない: 残りは見ていない（本番かこちらの回線）")
+            break
+        rec = {"link": path_of(url), "status": r["last"], "from": srcs[:5], "pages": len(srcs)}
+        where = f"{len(srcs)}ページから。例 {srcs[0]}"
+        if r["last"] != 200:
+            broken.append(rec)
+            issues.append(f"内部リンク {path_of(url)} が HTTP {r['last']}（{where}）")
+        elif r["hops"]:
+            moved.append({**rec, "to": path_of(r["final"])})
+            issues.append(f"内部リンク {path_of(url)} が転送を指す → {path_of(r['final'])}（{where}）")
+    return broken, moved, issues
+
+
+def searched_pages(days: int = GONE_DAYS) -> dict:
+    """直近 days 日の検索に出た住所 {頁: [表示, クリック]}（台帳から）。"""
+    out = {}
+    for f in sorted((LEDGER / "gsc").glob("????-??-??.json"))[-days:]:
+        for r in (jload(f) or {}).get("pages", []):
+            v = out.setdefault(r["page"], [0, 0])
+            v[0] += r["impressions"]
+            v[1] += r["clicks"]
+    return out
+
+
+def gone_issues(searched: dict, known: set, probe=probe, sleep: float = 0.2):
+    """検索に出たのに今は開けない住所。410（わざと消した頁）は数えない。([{page, status, impressions, clicks}], 問題の行)"""
+    gone, dead, stopped = [], 0, False
+    for page, (imp, clk) in sorted(searched.items(), key=lambda kv: (-kv[1][0], kv[0])):
+        if page in known:
+            continue
+        r = probe(BASE + page if page.startswith("/") else page)
+        time.sleep(sleep)
+        dead = dead + 1 if flaky(r["last"]) else 0
+        if dead >= STOP_AFTER:
+            stopped = True
+            break
+        if r["last"] not in (200, 410):
+            gone.append({"page": page, "status": r["last"], "impressions": imp, "clicks": clk})
+    issues = [f"検索に出た住所が HTTP {g['status']}: {g['page']}（{GONE_DAYS}日の表示 {g['impressions']}・クリック {g['clicks']}）" for g in gone[:GONE_LINES]]
+    if len(gone) > GONE_LINES:
+        issues.append(f"検索に出た住所が開けない: ほか {len(gone) - GONE_LINES} 本（控えの search_gone に全部）")
+    if stopped:
+        issues.append(f"検索に出た住所が続けて {dead} 本読めない: 残りは見ていない（本番かこちらの回線）")
+    return gone, issues
+
+
 def collect_health(sleep: float = 0.5) -> dict:
-    st, _, xml = fetch(BASE + "/sitemap.xml")
+    st, _, xml = fetch_patient(BASE + "/sitemap.xml")
     if st != 200:
         log(f"健診: sitemap.xml が {st}")
         return {}
     locs = re.findall(r"<loc>([^<]+)</loc>", xml)
-    pages, titles = [], {}
-    for url in locs:
-        st, final, body = fetch(url)
+    pages, titles, links, again = [], {}, {}, []
+
+    def read(url, got):
+        st, final, body = got
         rec = {"url": path_of(url), "status": st}
         if st == 200 and body:
             m = Meta(); m.feed(body)
@@ -332,16 +458,40 @@ def collect_health(sleep: float = 0.5) -> dict:
                 "internal_links": sorted({path_of(h) for h in m.links if h.startswith("/") and not h.startswith("//")}),
             })
             titles.setdefault(rec["title"], []).append(rec["url"])
-        elif final != url:
-            rec["redirect_to"] = final
-        pages.append(rec)
+            for h in {own_link(h) for h in m.links} - {None}:
+                links.setdefault(h, []).append(rec["url"])
+        if st and path_of(final) != path_of(url):
+            rec["redirect_to"] = path_of(final)
+        return rec
+
+    dead = 0
+    for url in locs:
+        got = fetch(url) if dead < 2 * STOP_AFTER else (0, url, "")   # 続けて読めなければ、残りは開かない（1頁25秒の時間切れを全頁ぶん待たない）
+        dead = dead + 1 if flaky(got[0]) else 0
         time.sleep(sleep)
+        if flaky(got[0]):      # 読めなかった頁だけ、全部を読み終えてから間をあけて読み直す（1回の時間切れを「落ちている」と書かない）
+            again.append((len(pages), url))
+        pages.append(read(url, got))
+    cut_off = len(again) > RETRY_MAX
+    if cut_off:
+        log(f"健診: {len(again)}ページが読めない。本番かこちらの回線が止まっているので、読み直さない")
+        again = []
+    for i, url in again:
+        pages[i] = read(url, fetch_patient(url))
+    if again:
+        log(f"健診: 1回で読めなかった {len(again)}ページを読み直した（まだ読めない {sum(flaky(pages[i]['status']) for i, _ in again)}）")
     issues = []
+    if cut_off:
+        issues.append(f"{sum(flaky(p['status']) for p in pages)}ページ: HTTP 0 か 5xx（本番かこちらの回線が止まっている。頁ごとには書かない）")
     for p in pages:
         u = p["url"]
-        if p["status"] != 200:
-            issues.append(f"{u}: HTTP {p['status']}")
+        if cut_off and flaky(p["status"]):
             continue
+        if p["status"] != 200:
+            issues.append(f"{u}: HTTP {p['status']}" + (f"（{len(RETRY_WAIT) + 1}回読み直しても開けない）" if flaky(p["status"]) else ""))
+            continue
+        if p.get("redirect_to"):
+            issues.append(f"{u}: sitemap に載せているのに転送される → {p['redirect_to']}")
         if not p["title"]:
             issues.append(f"{u}: title が無い")
         if p["desc_len"] is None:
@@ -365,31 +515,22 @@ def collect_health(sleep: float = 0.5) -> dict:
     for t, us in titles.items():
         if len(us) > 1:
             issues.append(f"title 重複「{t[:40]}」: {' '.join(us)}")
-    # 内部リンク切れ（sitemap に無く、GETしても200でないもの）
+    # リンクの行き先（sitemap の頁は上で開いた。残りの住所と、蓄電所マーケットの頁を1本ずつ開く）
     known = {p["url"] for p in pages}
-    targets = {}
-    for p in pages:
-        for l in p.get("internal_links", []):
-            if l not in known:
-                targets.setdefault(l, []).append(p["url"])
-    broken = []
-    for l, srcs in sorted(targets.items()):
-        if l.startswith(("/img/", "/files/")):
-            continue
-        st, final, _ = fetch(BASE + l)
-        time.sleep(sleep)
-        if st != 200:
-            broken.append({"link": l, "status": st, "from": srcs[:5]})
-            issues.append(f"内部リンク {l} が HTTP {st}（{len(srcs)}ページから）")
+    targets = {h: us for h, us in links.items()
+               if not (h.startswith(BASE + "/") and (path_of(h) in known or path_of(h).startswith(("/img/", "/files/"))))}
+    broken, moved, link_rows = ([], [], []) if cut_off else link_issues(targets)
+    gone, gone_rows = ([], []) if cut_off else gone_issues(searched_pages(), known)
+    issues = [i for i in issues if ": HTTP " in i] + link_rows + gone_rows + [i for i in issues if ": HTTP " not in i]   # ブリーフは上から 40 件＝開けない物を先に
     # 被リンク数（サイト内でそのページを指すページ数）
     inbound = {}
     for p in pages:
         for l in set(p.get("internal_links", [])):
             inbound[l] = inbound.get(l, 0) + 1
     rec = {"date": str(today()), "checked_at": time.strftime("%F %T"), "n": len(pages),
-           "issues": issues, "broken_links": broken, "inbound": inbound, "pages": pages}
+           "issues": issues, "broken_links": broken, "moved_links": moved, "search_gone": gone, "inbound": inbound, "pages": pages}
     jdump(LEDGER / "health" / f"{today()}.json", rec)
-    log(f"健診: {len(pages)}ページ・問題 {len(issues)}件")
+    log(f"健診: {len(pages)}ページ・問題 {len(issues)}件（リンク切れ {len(broken)}・転送を指すリンク {len(moved)}・検索に出たのに開けない住所 {len(gone)}）")
     return rec
 
 
@@ -473,6 +614,12 @@ def main() -> int:
                 log(f"題の変更を記帳: {e['id']} {len(e['pages'])}頁 {e['summary'][:80]}")
         except Exception as e:  # noqa: BLE001
             log(f"題の変更の記帳で失敗: {e}"); rc = 1
+    try:
+        import lost_words
+        rows = lost_words.published()
+        log(f"題と説明から落ちた検索の語: {len(rows)} か所" + "".join(f"\n    {lost_words.line(r)}" for r in rows[:5]))
+    except Exception as e:  # noqa: BLE001
+        log(f"題と説明から落ちた語の見張りで失敗: {e}"); rc = 1
     if not a.no_measure:
         try:
             import measure_changes

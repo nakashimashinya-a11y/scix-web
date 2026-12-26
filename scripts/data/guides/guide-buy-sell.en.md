@@ -146,6 +146,7 @@ more: Read more → [You got a connection study reply but will not build — 3 p
 
 **If you are buying** — battery storage projects for sale are listed on Chikudensho Market (English screens). For each project you can see the project name, prefecture and city, size, expected connection timing, grid procedure stage and photos without registering; prices and documents are available after free registration.
 → [See projects for sale on Chikudensho Market](https://dealroom.scix.co.jp/en)
+→ [Send us your criteria](/en/request) — we pick up to three matching projects and reply by email. No registration needed.
 
 **If you are selling** — send us five things: the location (prefecture and service area), the output, how you want to sell, the stage of the connection study response and the status of the cost contribution. Our first reply tells you whether we are likely to buy it ourselves or would introduce you to a buyer, and which documents are missing. There are no fees until a deal closes.
 → [Contact us](/en/contact)

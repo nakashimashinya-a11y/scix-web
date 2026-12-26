@@ -27,6 +27,7 @@ import re
 import urllib.parse
 from html.parser import HTMLParser
 
+import xdefault
 import eprx_credit  # 取引所（EPRX）の公表データの、決まった出典の字
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "eprx_credit.json"), encoding="utf-8") as _f:
@@ -70,6 +71,39 @@ def clean_url(url: str) -> str:
     if host in OWN_HOSTS:
         return path + ("?" + query if query else "") + ("#" + u.fragment if u.fragment else "")
     return urllib.parse.urlunsplit(("https" if host == MARKET_HOST else u.scheme, u.netloc, path, query, u.fragment))
+
+
+# 蓄電所マーケットの側で住所が変わった頁（前の道 → 今の道）。配信した本の中の古い住所を、押した時に今の頁へ直に着くようにする
+MARKET_MOVED = {"/start/buy": "/", "/start/sell": "/sell-start"}
+_OWN_MOVED = None
+
+
+def own_moved() -> dict:
+    """会社サイトの中の転送（vercel.json の redirects のうち、決まった住所から自社の頁への物）。"""
+    global _OWN_MOVED
+    if _OWN_MOVED is None:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "vercel.json"), encoding="utf-8") as fh:
+            _OWN_MOVED = {r["source"]: r["destination"] for r in json.load(fh).get("redirects") or []
+                          if not re.search(r"[:*(]", r["source"]) and not r.get("has") and not r.get("missing")}
+    return _OWN_MOVED
+
+
+def live_href(href: str) -> str:
+    """配信した本の中のリンクの、今の行き先。頁をまとめて住所が変わっていれば、転送を挟まず今の頁を指す（字と本文のデータは配信のまま）。"""
+    for _ in range(5):
+        u = urllib.parse.urlsplit(href)
+        if href.startswith("/"):
+            to = own_moved().get(u.path.rstrip("/") or "/")
+        elif u.netloc.lower() == MARKET_HOST:
+            to = MARKET_MOVED.get(u.path.rstrip("/"))
+            to = to and MARKET + to
+        else:
+            to = None
+        if not to:
+            return href
+        t = urllib.parse.urlsplit(to)
+        href = clean_url(urllib.parse.urlunsplit((t.scheme or "https", t.netloc or OWN_HOSTS[0], t.path, t.query or u.query, t.fragment or u.fragment)))
+    return href
 
 
 def shown_url(href: str) -> str:
@@ -460,7 +494,7 @@ def market_entry(r: dict, body: dict, lg: str) -> str:
         cand.append(r["page"])
     top = MARKET + ("/en" if lg == "en" else "/")
     pick = ""
-    for c in cand:
+    for c in map(live_href, cand):
         u = urllib.parse.urlsplit(c)
         if u.path.rstrip("/") not in ("", "/en"):
             pick = c
@@ -478,8 +512,9 @@ def _runs_html(runs: list) -> str:
         if isinstance(x, str):
             out.append(e(x))
         else:
-            ext = "" if x["href"].startswith("/") else ' rel="noopener"'
-            out.append(f'<a href="{e(x["href"])}"{ext}>{e(x["text"])}</a>')
+            href = live_href(x["href"])
+            ext = "" if href.startswith("/") else ' rel="noopener"'
+            out.append(f'<a href="{e(href)}"{ext}>{e(x["text"])}</a>')
     return "".join(out)
 
 
@@ -551,7 +586,10 @@ def render_page(r: dict, body: dict, c: dict) -> str:
     alts = f'<link rel="alternate" hreflang="{lg}" href="{url}">'
     if alt:
         alts += f'\n<link rel="alternate" hreflang="{"ja" if lg == "en" else "en"}" href="{BASE}{alt}">'
+        alts = xdefault.head(alts)
     alt_line = f'<p class="pr-back"><a href="{alt}">{e(g["other_lang"])}</a></p>\n' if alt else ""
+    word = {"prev": "Previous: ", "next": "Next: "} if lg == "en" else {"prev": "前の発表: ", "next": "次の発表: "}
+    near = "".join(f'<p class="pr-back">{word[k]}<a href="{e(h)}">{e(t)}</a></p>\n' for k, h, t in c.get("around") or [])
     og_img = BASE + (image["src"] if image else li["og_img"])
     crumb = (f'<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1100px;margin:0 auto;padding:14px 24px 0;'
              f"font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C\">"
@@ -647,7 +685,7 @@ def render_page(r: dict, body: dict, c: dict) -> str:
 <p>{e(li['ct_who'])}<br>{li['ct_line']}</p>
 <p class="md-more"><a href="{g['ct_more'][1]}">{e(g['ct_more'][0])}</a></p>
 </div>
-{alt_line}<p class="pr-back"><a href="{g['back'][1]}">{e(g['back'][0])}</a></p>
+{alt_line}{near}<p class="pr-back"><a href="{g['back'][1]}">{e(g['back'][0])}</a></p>
 </div></section>
 {c['footer']}
 </body>

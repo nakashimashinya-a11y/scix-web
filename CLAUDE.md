@@ -62,6 +62,7 @@
 - ナビは上段に項目を増やさず既存の引き出しに入れ（ファンドは「買う」の中）、ラベルは行き先の title・h1 と揃える `O16-27`
 - 画像はリポジトリの img/ に置き、外部サイト（Wix など）に直リンクしない `O16-56`
 - 手で既存ページを変えたら sitemap の lastmod を直し、変更台帳に記帳し、公開後に検索エンジンへ通知する `O16-57`
+  - 題か説明を直した PR の前に `python3 scripts/seo/lost_words.py` を通す（検索で来ている語が題と説明から落ちた所を出す。残すか落とすかを決めてから出し、出た数は PR・コミットに写さない）
   - sitemap の lastmod は変更したページだけ手で更新する
   - 通知は `python3 scripts/ping_indexnow.py /path1 /path2`（Bing 等。Google は GSC の URL 検査から手動で）
   - 記帳のしかたは `docs/seo-automation.md`（公開の変更日台帳は `docs/seo-change-log.md`）

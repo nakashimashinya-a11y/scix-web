@@ -37,6 +37,11 @@ AREA_RE = re.compile(r"regional-revenue|area-data")
 # 決算が3月以外の読み手にはマーケットの一覧の「こだわり」の「運転開始の見込み」を案内する。案件の数・税の効果は書かない）。
 TAX_RE = re.compile(r"^(investment-)?tax(-.+)?$")
 COD_PATH = "catalog/cod/by-2028-03"
+# 買う人のコラムには、条件を送って当社に探してもらう頁（/request・scripts/build_request_page.py）への1行（2026-12-26 その頁への入口がトップの1本だけだった）。
+REQ_RE = re.compile(r"^(bess-buyer-questions|buyer-|trading$|project-price(-area|-forms)?$|fit-solar-buyer$|financing|foreign-investor|construction-cost$)")
+REQ = {"ja": ("当社に探してもらう：", "/request", "探している条件を送る", "（合う案件を3件まで選び、メールでお返しします。登録は要りません）"),
+       "en": ("Let us look for you: ", "/en/request", "Send us your criteria", " (we pick up to three matching projects and reply by email; no registration needed)"),
+       "zh": ("由我们为您寻找：", "/zh-request", "发送您想找的条件", "（我们会挑选最多3个符合的项目，用邮件回复；无需注册）")}
 REPORT = ("/research/flash", "蓄電所の市場ノート")   # 2026-11-29 中島「全部速報に変えて」＝入口の案内は速報へ（月号の一覧を名指しする所は /research のまま）
 REPORT_DATA = ("/research/data", "蓄電所の市場データ")
 REPORT_AREAS = [("/research/area/tokyo", "東京エリアの市場データ"), ("/research/area/kyushu", "九州エリアの市場データ")]
@@ -102,6 +107,15 @@ def cod_line(name):
             '（もう運転している案件も含みます。ほかの月は、一覧の「こだわり」の「運転開始の見込み」で絞れます）</p>\n')
 
 
+def req_line(name, lang):
+    """買う人のコラムの、探している条件を送る頁への1行（無ければ空）。"""
+    if not REQ_RE.search(name):
+        return ""
+    lead, href, label, tail = REQ[lang]
+    return ('  <p style="margin:10px 0 0;font-size:13px;line-height:2.1;color:#555555">' + lead
+            + '<a target="_top" href="' + href + '" data-cta="end" data-cta-target="request" style="color:#1F2A48;font-weight:700">' + label + '</a>' + tail + '</p>\n')
+
+
 def doors_for(name):
     for pat, keys in RULES:
         if re.search(pat, name):
@@ -129,6 +143,7 @@ def block(name, ps):
                        % (filter_href(k, v, slug, ps), v + ("" if k == "voltage" else "エリア"))
                        for k, v, slug in FILTERS)
            + "</p>\n")
+        + req_line(name, "ja")
         + cod_line(name)
         + data_line(name)
         + '  <p style="margin:18px 0 0;text-align:center"><a target="_top" href="' + btn_href + '" '
@@ -199,6 +214,7 @@ def block_intl(lang, name, end_cta):
         '<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:%s">\n' % L["font"]
         + '  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">%s</h3>\n' % L["h"]
         + '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">' + cards + "</div>\n"
+        + req_line(name, lang)
         + cod_line_intl(L, name)
         + "</div>\n" + END + "\n"
     )

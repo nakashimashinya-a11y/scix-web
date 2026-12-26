@@ -310,7 +310,7 @@ def render(lg: str) -> str:
     person = person_ld(lg)
     ld_page = {"@context": "https://schema.org", "@type": "ProfilePage", "@id": url + "#webpage", "url": url,
                "name": c["title"], "description": c["desc"], "inLanguage": c["html_lang"],
-               "datePublished": PUBLISHED, "dateModified": MODIFIED,
+               "datePublished": PUBLISHED + "T00:00:00+09:00", "dateModified": MODIFIED + "T00:00:00+09:00",   # ProfilePage は日だけだと「日時の値が無効」になる
                "isPartOf": {"@type": "WebSite", "@id": NR.SITE_ID, "url": BASE + "/", "name": "ScienceX"},
                "breadcrumb": {"@id": url + "#breadcrumb"},
                "mainEntity": person}

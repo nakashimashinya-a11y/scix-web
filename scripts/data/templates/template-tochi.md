@@ -17,7 +17,7 @@ zip: files/forms/tochi-all.zip | 蓄電所_土地と接続を調べる時の1式
 ## @files
 - files/forms/tochi-01-shitashirabe.xlsx | 土地の下調べの表.xlsx | 候補を4か所まで並べ、地主に会う前と契約の前の27項目で比べる
 - files/forms/tochi-02-setsuzoku.xlsx | 接続検討の回答を読み解く表.xlsx | 回答書の番号の順に写すと、申込みの期限と保証金の目安が出る
-- files/forms/tochi-03-tetsuzuki.xlsx | 許認可と電気の手続きの当てはめ表.xlsx | 26の問いに答えると、25の手続きを「要る・要らない・窓口で確かめる」に分ける
+- files/forms/tochi-03-tetsuzuki.xlsx | 許認可と電気の手続きの当てはめ表.xlsx | 27の問いに答えると、26の手続きを「要る・要らない・窓口で確かめる」に分ける
 - files/forms/tochi-04-shobo.docx | 消防へ相談に行く時の紙.docx | 電解液の量・離れ・水・入口を1枚で伝え、裏に答えを書く
 - files/forms/tochi-05-jinushi.docx | 地主が確かめる紙・地主に訊く紙.docx | 表は地主が会社に訊く事、裏は会社が地主に訊く事
 
@@ -108,8 +108,8 @@ zip: files/forms/tochi-all.zip | 蓄電所_土地と接続を調べる時の1式
 - [埋蔵文化財（文化庁）](https://www.bunka.go.jp/seisaku/bunkazai/shokai/maizo.html)
 - [登記情報提供サービス（民事法務協会）](https://www1.touki.or.jp/)
 - [系統情報サービス等（電力広域的運営推進機関）](https://www.occto.or.jp/keitoujouhou/index.html)
-- [都市計画法 第29条](https://laws.e-gov.go.jp/law/343AC0000000100)
-- [都市計画法施行令 第1条・第19条・第22条の2](https://laws.e-gov.go.jp/law/344CO0000000158)
+- [都市計画法 第29条・第58条の2](https://laws.e-gov.go.jp/law/343AC0000000100)
+- [都市計画法施行令 第1条・第19条・第22条の2・第38条の4](https://laws.e-gov.go.jp/law/344CO0000000158)
 - [建築基準法 第2条・第6条](https://laws.e-gov.go.jp/law/325AC0000000201)
 - [農地法 第4条・第5条・第18条](https://laws.e-gov.go.jp/law/327AC0000000229)
 - [農業振興地域の整備に関する法律 第13条・第15条の2](https://laws.e-gov.go.jp/law/344AC0000000058)

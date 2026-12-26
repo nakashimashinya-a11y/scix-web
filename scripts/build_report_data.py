@@ -24,6 +24,10 @@ import json
 import urllib.parse
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 
 SHOW_EPRX = os.environ.get("SCIX_REPORT_DATA_EPRX") == "1"
 AREA_PAGES = [("東京", "tokyo"), ("九州", "kyushu")]   # エリアの頁を作るエリア（9つに広げるときはここに足す）
@@ -1225,4 +1229,4 @@ def sitemap_add(text, entries, base):
             text = pat.sub(lambda _m: new, text, count=1)
         else:
             add += new
-    return text.replace("</urlset>", add + "</urlset>", 1) if add else text
+    return xdefault.sitemap(text.replace("</urlset>", add + "</urlset>", 1) if add else text)
