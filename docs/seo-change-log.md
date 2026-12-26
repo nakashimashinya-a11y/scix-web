@@ -10,6 +10,7 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-27 | /column-balancing-saturation-grid（/en/・/zh- も） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: 東京と中部の線が広がる年を 2027年度末→2031年11月 に、線を4本→5本（中国地方と九州・2039年3月）に直した（第106回 広域系統整備委員会 資料4）。東北と東京の流せる量の見込み（2028・2031・2034年度）を足した。国の入札で落札した蓄電池の地域ごとの量を、公表の地域ごとの落札量から計算し直した（東京は0MWでなく約130MW）。図1・図2・注・出典も。 |
 | 2026-12-27 | /column-world-bess（/en/・/zh- も） | 言葉を正確にした（class: body。題・説明・住所は変えていない）: 図3と本文の「日本の蓄電池は…増えた」を「日本で蓄電池が夕方に出した割合は…増えた」に。数字の扱いに GW と kWh の説明を足した。 |
 | 2026-12-27 | /column-world-bess・/en/column-world-bess・/zh-column-world-bess（新しい頁・プレスリリースの段）と、その入口（近い話題の1行）を足した /column-somosomo・/column-balancing-stats-abroad-cases・/column-balancing-saturation-supply・/column-aggregators-overseas（日英中） | 中島さんの指示 2026-12-27（図を多く・やさしい言葉で・事実を確かめる）。世界の蓄電所と日本を、夕方の電気・つなぐ申し込み・1年の増え方・1人あたりの4章・図12枚で。表は置かず、元の数は Excel で渡す |
 | 2026-12-27 | 事実の言い切りの訂正（class: body。題・h1・住所は変えていない。説明は /column-tax と /column-bess-tax-basics-threshold〔日英〕だけ）: /column-land-zoning・-land-farmland・-buyer-check-site・-transfer・-merchant・-bess-tax-basics（-choice・-threshold・-timing も）・-tax・-buyer-structures-spc・/glossary・/qa（日英中の、当たる頁）・/guide-siting-risk・/guide-reading-tax-rules・/investors | 原本の字より強く書いていた所を、原本の範囲に直した: 調整区域は「置けない・許可できない」と書く自治体が15のうち9つ／名義の変更で時計を止める定めは見当たらない、まで／税の合計が同じなのは税の率が同じ時／税制改正大綱は12月に決まった物として書く／容量市場の約19%は計算の置き方を添える。14日以内の書き直しだが、誤りの訂正なので当てた |
