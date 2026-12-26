@@ -1,7 +1,8 @@
 /* 売上シミュレーションの頁に共通の動き（2026-12-27）。
    1. 選んだ管区と月を、ほかの札（頁）へ引き継ぐ: 住所の ?area=tokyo&ym=2026-11 → この訪問の間の控え（sessionStorage・タブを閉じれば消える）→ 図。
       管区の控えの鍵は earn-road.js（頁の終わりの帯）と同じ scix-earn-area。無い管区・無い月は、黙って図の今の形のまま。
-   2. 上の札を、いまいる札が見える所へ寄せる。
+   2. 年表の過ぎた予定を隠す。
+   3. 上の札を、いまいる札が見える所へ寄せる。
    図の台本は替えない: 図の「管区の札」「月の選ぶ所」を外から押すだけ。①の道具（sim-earn.js）は window.SIM を使う。 */
 (function () {
   'use strict';
@@ -101,6 +102,10 @@
   document.querySelectorAll('details.sim-open').forEach(function (d) {
     d.addEventListener('toggle', function () { if (d.open) window.dispatchEvent(new Event('resize')); });
   });
+
+  // ---- 年表（これから）: 過ぎた予定を隠す（組み直しを待たずに落ちる）
+  var now = new Date(), today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  document.querySelectorAll('.sim-plan [data-until]').forEach(function (x) { if (x.getAttribute('data-until') < today) x.hidden = true; });
 
   // ---- 上の札: いまいる札を見える所へ（読み手が触ったら、もう動かさない）
   var u = document.querySelector('nav.sim-tabs ul'), cur = u && u.querySelector('[aria-current]');

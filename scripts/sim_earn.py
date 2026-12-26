@@ -10,6 +10,7 @@
   tool(lang, d, ...)   ①「試算する」＝操作盤＋1行の答え＋地図＋9管区の棒。最新の月・全部の市場の数で焼く（JavaScript が動かない時はこの絵がそのまま見える）
   panel(inner, lang)   ほかの頁の図の操作盤の箱
   open_summary(t, lang)  開く所（details）の見出し
+  plan(lang, day)      ⑤これから の年表（元は scripts/data/sim_plan.json）
 見た目は theme.css の末尾の sim-。動きは /sim.js（管区と月の引き継ぎ・札の横送り）と /sim-earn.js（①の道具・data.json を後から読む）。
 数の元は research/earnings/data.json だけ（形は版3: c・cap・combos_ng0・net・net_ng0・cap_net。版2 の時はネガポジと手元の切り替えを隠す）。
 守る線（公開リポジトリ・O16-19）: 公表データの集計だけ。
@@ -67,6 +68,9 @@ W = {
         ans="{m}は、<b>{a}</b>がいちばん多く <strong>月{v}</strong>", ans_net="{m}に手元に残る額は、<b>{a}</b>がいちばん多く <strong>月{v}</strong>",
         low="いちばん少ないのは{a}で、月{v}です。", less="全部の市場に出した時より 月{v} 少ない（9管区の平均）", more="全部の市場に出した時より 月{v} 多い（9管区の平均）",
         same="全部の市場に出した時と、ほぼ同じです（9管区の平均）", none="市場を1つ以上入れてください。",
+        how="数え方（この額の決まりと出どころ）", see="結果を見る", h_ng="前の日までの値段で決めて動かす計算なので、やらない方が多くなる月もあります。", h_mkt="前の日までの値段で決めて動かす計算なので、市場を減らした方が多くなる月もあります。",
+        best="この月に、いちばん多かった選び方（{w}）: <b>{p}</b> で 月{v}", best_w="9管区の平均", best_on="いまの選び方が、この月でいちばん多い選び方です（{w}）。", best_b="この選び方にする", best_n="終わった月を後から見た結果です。これからの月も同じとは限りません。",
+        p_only="{x}だけ", p_all="全部の市場", p_ng="（充電中は待機を売らない）", p_sep="＋",
         cap="管区ごとの、1か月の売上", sub="当社の計算・2MW・8MWh の蓄電所1基・料金を引く前・税抜",
         cap_net="管区ごとの、1か月の手元に残る額", sub_net="当社の計算・2MW・8MWh の蓄電所1基・送電の料金、再エネ賦課金、取引所の手数料、止まる日の分を引いた後・税抜",
         lg="色が濃いほど多い", bars_h="管区を押すと、毎月の額が下に開きます", diff_h="全部の市場との差", ref="黒い線＝全部の市場に出した時の額",
@@ -91,6 +95,9 @@ W = {
         ans="{m}: <b>{a}</b> earns the most, <strong>{v} a month</strong>", ans_net="{m}: <b>{a}</b> keeps the most, <strong>{v} a month</strong>",
         low="The lowest is {a}, at {v} a month.", less="{v} a month less than selling in every market (average of the 9 areas)", more="{v} a month more than selling in every market (average of the 9 areas)",
         same="About the same as selling in every market (average of the 9 areas)", none="Turn on at least one market.",
+        how="How this is counted, and sources", see="See the result", h_ng="Each day is planned with prices known the day before, so in some months not doing it earns more.", h_mkt="Each day is planned with prices known the day before, so in some months fewer markets earn more.",
+        best="Highest choice this month ({w}): <b>{p}</b>, {v} a month", best_w="average of the 9 areas", best_on="Your current choice is the highest for this month ({w}).", best_b="Use this choice", best_n="This looks back at a month that has ended. Coming months may differ.",
+        p_only="{x} only", p_all="all markets", p_ng=" (no standby while charging)", p_sep=" + ",
         cap="Monthly revenue by area", sub="Our calculation · one 2MW / 8MWh battery · before charges · excluding tax",
         cap_net="Money left in hand per month, by area", sub_net="Our calculation · one 2MW / 8MWh battery · after grid charges, the renewable levy, exchange fees and days out of service · excluding tax",
         lg="Darker = more", bars_h="Tap an area to see it month by month", diff_h="vs all markets", ref="Black line = selling in every market",
@@ -115,6 +122,9 @@ W = {
         ans="{m}，<b>{a}</b>最多，<strong>每月{v}</strong>", ans_net="{m}的到手金额，<b>{a}</b>最多，<strong>每月{v}</strong>",
         low="最少的是{a}，每月{v}。", less="比参加全部市场时 每月少{v}（9个分区的平均）", more="比参加全部市场时 每月多{v}（9个分区的平均）",
         same="与参加全部市场时大致相同（9个分区的平均）", none="请至少打开一个市场。",
+        how="计算方法（金额的规则和来源）", see="查看结果", h_ng="这是用前一天之前知道的价格来决定的计算，所以有的月份不做反而更多。", h_mkt="这是用前一天之前知道的价格来决定的计算，所以有的月份减少市场反而更多。",
+        best="这个月金额最多的选择（{w}）：<b>{p}</b>，每月{v}", best_w="9个分区的平均", best_on="现在的选择就是这个月最多的选择（{w}）。", best_b="改用这个选择", best_n="这是月份结束后回头看的结果，今后的月份不一定相同。",
+        p_only="只有{x}", p_all="全部市场", p_ng="（充电时不出售待命）", p_sep="＋",
         cap="各分区每月的销售额", sub="本公司的计算・2MW・8MWh 的储能电站1座・扣除费用之前・不含税",
         cap_net="各分区每月的到手金额", sub_net="本公司的计算・2MW・8MWh 的储能电站1座・扣除输电费用、可再生能源附加费、交易所手续费和停机日之后・不含税",
         lg="颜色越深，金额越多", bars_h="点击分区，下面会展开每个月的金额", diff_h="与全部市场的差", ref="黑线＝参加全部市场时的金额",
@@ -294,22 +304,105 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
     vals_t = ("、" if lang != "en" else "; ").join("%s %s" % (AREAS[i][LI[lang]], money(vals[i], lang)) for i in range(9))
     lg = "".join('<span><i style="background:%s"></i>%s</span>' % (COL[k], esc(w["mk"][k])) for k in range(5))
     text = {k: w[k] for k in ("ans", "ans_net", "low", "less", "more", "same", "none", "cap", "sub", "cap_net", "sub_net", "ng_why", "ng_ok", "det", "det_net", "det_s",
-                              "det_sum", "det_n", "go", "go_l", "copied", "copy", "close_b", "err", "aria", "mk")}
+                              "h_ng", "h_mkt", "best", "best_w", "best_on", "best_b", "best_n", "p_only", "p_all", "p_ng", "p_sep", "det_sum", "det_n", "go", "go_l", "copied", "copy", "close_b", "err", "aria", "mk")}
     ans = w["ans"].format(m=ym_label(ym, lang), a=esc(AREAS[hi][LI[lang]]), v=esc(money(vals[hi], lang)))
     low = w["low"].format(a=AREAS[lo][LI[lang]], v=money(vals[lo], lang))
     out = ['<figure class="c56fig sim-tool" id="%s" data-sim-tool data-lang="%s" data-src="/research/earnings/data.json" data-base="%s">' % (fig_id, lang, BASE_PATH[lang]),
            '<figcaption class="c56cap"><b class="ft-t">%s</b>　<span class="ft-s">%s</span></figcaption>' % (esc(w["cap"]), esc(w["sub"])),
            panel(grid, lang, "sim-panel-tool"),
-           '<div class="sim-ans" role="status"><p class="a">%s</p><p class="b">%s</p></div>' % (ans, esc(low)),
+           '<div class="sim-ans" role="status"><p class="a">%s</p><p class="b">%s</p><p class="h" hidden></p></div>' % (ans, esc(low)),
            '<div class="sim-out"><div class="sim-mapbox">%s<p class="sim-lg"><span>%s</span><i style="background:linear-gradient(90deg,#F9E3F0,#B0247E)"></i></p></div>' % (map_svg(lang, vals), esc(w["lg"])),
            '<div class="sim-bars"><p class="sim-bars-h">%s</p><p class="sim-keys">%s</p><ol class="sim-rows">%s</ol><p class="sim-ref" hidden><i></i>%s</p></div></div>'
            % (esc(w["bars_h"]), lg, "".join(li), esc(w["ref"])),
+           '<div class="sim-best" hidden></div>',
            '<div class="sim-detail" hidden></div>',
-           '<p class="c56ft">%s</p><p class="c56ft">%s</p>' % (esc(w["note"]), esc(w["src"])),
+           '<details class="sim-open sim-how"><summary>%s</summary><p class="c56ft">%s</p><p class="c56ft">%s</p></details>' % (open_summary(esc(w["how"]), lang), esc(w["note"]), esc(w["src"])),
+           '<button type="button" class="sim-dock" hidden><span class="x"></span><span class="go">%s ↓</span></button>' % esc(w["see"]),
            '<p class="sim-sr">%s</p>' % esc(w["aria"].format(m=ym_label(ym, lang), vals=vals_t)),
            '<script type="application/json" class="sim-text">%s</script>' % json.dumps(text, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
            "</figure>"]
     return "\n".join(out)
+
+
+# ---------------------------------------------------------------- ほかの頁への道と、ほかの頁の図の札の字
+# 市場の値段の頁（市場リサーチの見通し）への1本の道（中国語の見通しの頁は無いので英語の頁へ）
+CROSS = {"ja": ("市場の値段の見通しを見る（市場リサーチ）→", "/research/flash"), "en": ("See the market price outlook (Market Research) →", "/en/research/flash"),
+         "zh": ("查看市场价格展望（市场研究・英文）→", "/en/research/flash")}
+HUB_CAP = {"ja": "月と市場を選んで、9つの管区を比べる", "en": "Pick a month and markets, compare the 9 areas", "zh": "选择月份和市场，比较9个分区"}
+
+# ---------------------------------------------------------------- ⑤これから: 予定の年表
+# 元は scripts/data/sim_plan.json（1件1行・日英中・出どころ）。過ぎた予定は until（その日まで出す）で落とす: 組む時に落とし、読む時も /sim.js が data-until で隠す。
+PLAN_KIND = {"需給調整": ("#257de0", "待機の市場", "Standby market", "待命的市场"), "卸": ("#4a4a4a", "卸電力市場", "Wholesale market", "批发电力市场"),
+             "容量": ("#0E7490", "容量市場", "Capacity market", "容量市场"), "料金": ("#9A3412", "送電の料金", "Grid charges", "输电费用"),
+             "条件": ("#6D28D9", "建てる条件", "Building rules", "建设条件")}
+PLAN_EFF = {"up": ("▲", "上がる", "Up", "增加"), "down": ("▼", "下がる", "Down", "减少"), "both": ("▲▼", "どちらもありうる", "Could go either way", "两种可能都有"),
+            "rule": ("■", "条件が変わる", "Rules change", "条件改变")}
+PW = {
+    "ja": dict(h="これから、稼ぎが変わる予定", lead="いつ、何が変わり、蓄電所の稼ぎにどう効くかを、日付の順に並べました。", eff="稼ぎへの効き", src="もとの資料", y="{y}年",
+               aria="{y0}年から{y1}年までの線の上の、{w}の所", undated="時期が決まっていない物", ut="待機の値段の上限", uw="この先の見直しの時期は未定",
+               ud="待機の値段には上限があり、市場の様子で見直されます。2026年9月1日に下がりました（10円）。次に変わる時期は決まっていません。",
+               note="予定は公表資料から当社がまとめました（{d}に確認）。過ぎた予定は自動で消えます。効きは、2MW・8MWh の蓄電所の売上や費用に向けた当社の見方です。", d="%d年%d月%d日",
+               flash="毎日・毎週の細かい予定と値段の見通しは、市場リサーチへ"),
+    "en": dict(h="What is due to change earnings", lead="What changes, when, and what it means for a battery's earnings, in date order.", eff="Effect on earnings", src="Source (Japanese)", y="{y}",
+               aria="Position of “{w}” on a line from {y0} to {y1}", undated="No date set", ut="Price cap on standby", uw="Timing of the next review not decided",
+               ud="Standby prices have a cap, which is reviewed as the market changes. It was lowered on September 1, 2026 (to ¥10). No date is set for the next change.",
+               note="Compiled by ScienceX from published documents (checked {d}). Past items drop off automatically. The effect is our own view for the revenue and costs of a 2MW / 8MWh battery.", d="",
+               flash="Day-to-day events and the price outlook are in Market Research"),
+    "zh": dict(h="今后会改变收益的事项", lead="按日期顺序列出什么时候、什么会改变，以及对储能电站收益的影响。", eff="对收益的影响", src="原始资料（日文）", y="{y}年",
+               aria="在{y0}年到{y1}年的线上，{w}的位置", undated="时间未定的事项", ut="待命价格的上限", uw="下一次调整的时间未定",
+               ud="待命价格设有上限，会根据市场情况调整。2026年9月1日已下调（10日元）。下一次变动的时间尚未确定。",
+               note="本公司根据公开资料整理（{d}确认）。已过去的事项会自动消失。影响是本公司对2MW・8MWh储能电站的销售额和费用的看法。", d="%d年%d月%d日",
+               flash="每天、每周的细节事项和价格展望，请看市场研究（英文）"),
+}
+
+
+def plan_items(day=None):
+    import datetime
+    day = str(day or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date())[:10]
+    with open(os.path.join(ROOT, "scripts/data/sim_plan.json"), encoding="utf-8") as fh:
+        rows = json.load(fh)
+    return sorted((x for x in rows if x["until"] >= day), key=lambda x: (x["date"], x["until"], x["id"]))
+
+
+def _pos(day, y0, n):
+    y, m, d = (int(x) for x in day.split("-"))
+    return max(0.0, min(100.0, (y - y0 + (m - 1 + (d - 1) / 31.0) / 12.0) / n * 100))
+
+
+def plan(lang, day=None):
+    """年表（図）。1件＝いつ・線の上の場所・何が・効き。過ぎた物（until が day より前）は出さない。"""
+    w, j, rows = PW[lang], LI[lang], plan_items(day)
+    if not rows:
+        return ""
+    y0, y1 = min(int(x["date"][:4]) for x in rows), max(int(x["until"][:4]) for x in rows)
+    n = y1 - y0 + 1
+    ys = "".join("<i>%s</i>" % esc(w["y"].format(y=y)) for y in range(y0, y1 + 1))
+    o = ['<section class="sim-plan" id="plan" style="--n:%d">' % n, '<h2 class="sim-h2">%s</h2>' % esc(w["h"]), '<p class="sim-plan-lead">%s</p>' % esc(w["lead"])]
+    used = [k for k in ("up", "down", "both", "rule") if any(x["effect"] == k for x in rows)]
+    o.append('<p class="sim-plan-keys"><b>%s</b>%s</p>' % (esc(w["eff"]), "".join('<span class="sim-eff e-%s"><i aria-hidden="true">%s</i>%s</span>' % (k, PLAN_EFF[k][0], esc(PLAN_EFF[k][j])) for k in used)))
+    o.append('<div class="sim-plan-ax" aria-hidden="true"><span></span><span class="yr">%s</span><span></span><span></span></div>' % ys)
+    o.append('<ol class="sim-plan-l">')
+    for x in rows:
+        c, kind = PLAN_KIND[x["market"]][0], PLAN_KIND[x["market"]][j]
+        a, b = _pos(x["date"], y0, n), _pos(x["until"], y0, n)
+        mark = ('<i class="bar" style="left:%.2f%%;width:%.2f%%"></i>' % (a, b - a)) if x["until"] != x["date"] else '<i class="dot" style="left:%.2f%%"></i>' % a
+        o.append('<li data-until="%s" style="--c:%s"><div class="w"><b>%s</b><span class="k">%s</span></div>'
+                 '<div class="tk" role="img" aria-label="%s"><span class="ln">%s</span><span class="yr" aria-hidden="true">%s</span></div>'
+                 '<div class="b"><h3>%s</h3><p>%s</p><a href="%s" target="_blank" rel="noopener" title="%s">%s ↗</a></div>'
+                 '<div class="e e-%s"><span class="sim-eff e-%s"><i aria-hidden="true">%s</i>%s</span><p>%s</p></div></li>'
+                 % (x["until"], c, esc(x["date_text_" + lang]), esc(kind), attr(w["aria"].format(y0=y0, y1=y1, w=x["date_text_" + lang])), mark, ys,
+                    esc(x["title_" + lang]), esc(x["what_" + lang]), attr(x["source_url"]), attr(x["source_title"]), esc(w["src"]),
+                    x["effect"], x["effect"], PLAN_EFF[x["effect"]][0], esc(PLAN_EFF[x["effect"]][j]), esc(x["effect_" + lang])))
+    o.append("</ol>")
+    c, kind = PLAN_KIND["需給調整"][0], PLAN_KIND["需給調整"][j]
+    o.append('<div class="sim-plan-u" style="--c:%s"><p class="t"><b>%s</b><span class="k">%s</span></p><p><b>%s</b>（%s）<br>%s</p></div>'.replace("（%s）", " (%s)" if lang == "en" else "（%s）")
+             % (c, esc(w["undated"]), esc(kind), esc(w["ut"]), esc(w["uw"]), esc(w["ud"])))
+    y, m, dd = (int(t) for t in max(x["checked"] for x in rows).split("-"))
+    ds = "%s %d, %d" % (MN[m - 1], dd, y) if lang == "en" else w["d"] % (y, m, dd)
+    o.append('<p class="sim-plan-n">%s</p>' % esc(w["note"].format(d=ds)))
+    o.append('<p class="sim-plan-go"><a class="sim-btn" target="_top" href="%s">%s →</a></p>' % (CROSS[lang][1], esc(w["flash"])))
+    o.append("</section>")
+    return "\n".join(o)
 
 
 SCRIPTS = '<script src="/sim.js" defer></script>'
