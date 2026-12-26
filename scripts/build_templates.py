@@ -30,6 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_guides as G  # noqa: E402
 import build_ga_tag as ga_tag  # noqa: E402
+import build_template_thumbs as TH  # noqa: E402
 
 DATA = os.path.join(ROOT, "scripts", "data", "templates")
 BASE = G.BASE
@@ -41,41 +42,79 @@ e = lambda s: html.escape(s, quote=True)  # noqa: E731
 
 CSS = """
 .tp-wrap{max-width:1072px;margin:0 auto;padding:40px 24px 72px}
-.tp-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
-.tp-jump li{margin:0}
-.tp-jump a{display:inline-block;padding:8px 16px;border:1px solid #C9D2E3;border-radius:999px;background:#fff;color:#1F2A48;font-size:14px;font-weight:700;line-height:1.5;text-decoration:none}
-.tp-jump a:hover{border-color:var(--acc-2);color:var(--acc-2)}
-.tp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 8px;padding:0;list-style:none}
-.tp-grid li{margin:0;padding:0;list-style:none}
-.tp-card{display:flex;flex-direction:column;height:100%;padding:18px 20px;border:1px solid #DCE3EF;border-radius:16px;background:#fff;color:#1F2A48;text-decoration:none}
-.tp-card:hover{border-color:var(--acc-2);box-shadow:0 6px 18px rgba(31,42,72,.08)}
-.tp-card b{display:block;margin:0 0 4px;font-size:16.5px;font-weight:800;line-height:1.5;color:#0B1530}
-.tp-card span{display:block;font-size:14px;line-height:1.7;color:#4A5568}
-.tp-card i{display:block;margin-top:auto;padding-top:10px;font-style:normal;font-size:13px;font-weight:700;color:var(--acc-2)}
 .tp-wrap h2{scroll-margin-top:84px}
-.tp-card em{display:block;margin-top:2px;font-style:normal;font-size:12.5px;line-height:1.6;color:#667085}
-.tp-read{margin:6px 0 0;font-size:14px;line-height:1.8;color:#4A5568}
+html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
+@media(min-width:1100px){html[data-page="/templates"] body .article-header:not(.x-top)::before{width:clamp(300px,29vw,400px)!important;height:94%!important}html[data-page="/templates"] .article-header .header-desc{max-width:540px!important;text-wrap:pretty}}
+.tp-q{margin:0 0 14px;font-size:21px;font-weight:900;line-height:1.5;color:#0B1530}
+.tp-who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 14px;padding:0;list-style:none}
+.tp-who li{margin:0;padding:0;list-style:none}
+.tp-who button{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:14px 12px 16px;border:2px solid #DCE3EF;border-radius:20px;background:#fff;color:#1F2A48;font:inherit;text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.tp-who button:hover{border-color:var(--acc);box-shadow:0 8px 20px rgba(31,42,72,.10);transform:translateY(-2px)}
+.tp-who button[aria-pressed=true]{border-color:var(--acc-2);background:var(--acc-soft);box-shadow:0 0 0 2px var(--acc-2) inset}
+.tp-who img{width:92px;height:92px}
+.tp-who b{display:block;margin:8px 0 2px;font-size:16.5px;font-weight:900;line-height:1.4;color:#0B1530}
+.tp-who span{display:block;font-size:13px;line-height:1.6;color:#4A5568}
+.tp-find{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 34px}
+.tp-find input{flex:1 1 320px;min-width:0;height:50px;padding:0 18px;border:2px solid #C9D2E3;border-radius:999px;background:#fff;color:#0B1530;font:inherit;font-size:16px}
+.tp-find input:focus{outline:0;border-color:var(--acc-2);box-shadow:0 0 0 3px var(--acc-soft)}
+.tp-now{margin:0;font-size:14.5px;font-weight:700;color:#1F2A48}
+.tp-clear{padding:8px 16px;border:1px solid #C9D2E3;border-radius:999px;background:#fff;color:var(--acc-2);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.tp-wrap [hidden]{display:none!important}
+.tp-dan h2,.tp-dan p,.tp-who span{word-break:auto-phrase;text-wrap:balance}
+.tp-road{margin:0;padding:0;list-style:none}
+.tp-road>li{position:relative;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;margin:0;padding:0 0 32px;list-style:none}
+.tp-road>li::before{content:"";position:absolute;left:115px;top:20px;bottom:0;width:0;border-left:4px dotted #A9D8DF}
+.tp-road>li.last::before{display:none}
+.tp-dan{position:relative;align-self:start;padding:0 0 8px;background:var(--m-bg,#FFFCF5);text-align:center}
+.tp-dan img{display:block;width:232px;height:auto;margin:0 auto}
+.tp-dan i{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 0 4px;border-radius:50%;background:var(--acc-2);color:#fff;font-style:normal;font-size:17px;font-weight:900;line-height:1}
+.tp-dan h2{margin:0!important;padding:0!important;border:0!important;font-size:19px!important;line-height:1.45!important;color:#0B1530}
+.tp-dan h2::before,.tp-dan h2::after{display:none!important}
+.tp-dan p{margin:4px 0 0;font-size:13.5px;line-height:1.7;color:#4A5568}
+.tp-sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.tp-set{display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid #DCE3EF;border-radius:20px;background:#fff;color:#1F2A48;text-decoration:none;box-shadow:0 4px 14px rgba(31,42,72,.05);transition:border-color .15s,box-shadow .15s,transform .15s}
+.tp-set:hover{border-color:var(--acc);box-shadow:0 12px 26px rgba(31,42,72,.13);transform:translateY(-2px)}
+.tp-set.wide{grid-column:1/-1}
+.tp-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tp-top b{font-size:18px;font-weight:900;line-height:1.45;color:#0B1530}
+.tp-top em{flex:0 0 auto;font-style:normal;font-size:14px;font-weight:800;color:var(--acc-2)}
+.tp-top em strong{font-size:22px;font-weight:900}
+.tp-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.tp-set.wide .tp-pics{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tp-pic{display:flex;flex-direction:column;min-width:0}
+.tp-set:not(.wide) .tp-pic:nth-child(n+4){display:none}
+.tp-pg{position:relative;display:block;overflow:hidden;aspect-ratio:1/1.18;border:1px solid #D3DBE8;border-radius:8px;background:#fff}
+.tp-pg img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.tp-pg u{position:absolute;right:5px;bottom:5px;padding:1px 7px;border-radius:5px;background:#1D4ED8;color:#fff;font-size:11.5px;font-weight:800;line-height:1.6;text-decoration:none}
+.tp-pg u.x{background:#0F7A52}
+.tp-pic small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#24304A}
+.tp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:auto;padding-top:12px}
+.tp-foot span{flex:1 1 0;min-width:0;font-size:12.5px;line-height:1.5;color:#667085}
+.tp-foot strong{flex:0 0 auto;white-space:nowrap;padding:6px 14px;border-radius:999px;background:var(--acc-soft);color:var(--acc-2);font-size:14px;font-weight:800;line-height:1.5}
+.tp-set:hover .tp-foot strong{background:var(--acc-2);color:#fff}
+.tp-read{grid-column:1/-1;margin:0;font-size:14px;line-height:1.8;color:#4A5568}
 .tp-read a{color:var(--acc-2);font-weight:700}
-.tp-dan{margin:0 0 8px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden;counter-reset:dan}
-.tp-dan li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:0;padding:12px 18px;border-top:1px solid #E8EDF5;list-style:none;counter-increment:dan}
-.tp-dan li:first-child{border-top:0}
-.tp-dan b{flex:0 0 15em;font-size:15px;font-weight:800;line-height:1.6;color:#0B1530}
-.tp-dan b::before{content:counter(dan) ". ";color:var(--acc-2)}
-.tp-dan a{font-size:14.5px;font-weight:700;line-height:1.7;color:var(--acc-2);text-decoration:none}
-.tp-dan a:hover,.tp-all a:hover{text-decoration:underline}
-.tp-all{columns:2;column-gap:36px;margin:0}
+.tp-names{margin:0 0 8px;border:1px solid #DCE3EF;border-radius:20px;background:#fff}
+.tp-names summary{padding:16px 22px;font-size:16.5px;font-weight:900;line-height:1.6;color:#0B1530;cursor:pointer}
+.tp-all{columns:2;column-gap:36px;margin:0;padding:4px 22px 18px}
 .tp-all>div{break-inside:avoid;margin:0 0 22px}
 .tp-all b{font-size:15.5px;font-weight:800;line-height:1.6}
 .tp-all b a{color:#0B1530;text-decoration:none}
 .tp-all ul{margin:4px 0 0;padding:0;list-style:none}
-.tp-all li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:5px 0;border-top:1px solid #E8EDF5;font-size:14px;line-height:1.6;list-style:none}
+.tp-all li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:6px 0;border-top:1px solid #E8EDF5;font-size:14.5px;line-height:1.6;list-style:none}
 .tp-all li a{color:#1F2A48;text-decoration:none}
-.tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:700;color:#667085}
+.tp-all a:hover{text-decoration:underline}
+.tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:800;color:#1D4ED8}
+.tp-all li i.x{color:#0F7A52}
+.tp-none{margin:0 0 24px;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.8}
 .tp-dl{margin:0 0 32px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden}
 .tp-dl li{margin:0;padding:0;list-style:none;border-top:1px solid #E8EDF5}
 .tp-dl li:first-child{border-top:0}
-.article-body .tp-dl a{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 18px;border:0;color:#1F2A48;text-decoration:none}
+.article-body .tp-dl a{display:grid;grid-template-columns:76px 62px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 18px;border:0;color:#1F2A48;text-decoration:none}
 .article-body .tp-dl a:hover{background:var(--acc-soft)}
+.article-body .tp-dl .tp-pg{width:76px}
+.article-body .tp-dl .tp-pg img{margin:0;border-radius:0;box-shadow:none}
+.article-body .tp-dl .tp-zip{display:flex;align-items:center;justify-content:center;border:0;background:var(--acc-soft);aspect-ratio:auto;height:54px;font-size:26px}
 .tp-kind{padding:3px 0;border-radius:6px;background:#EAF1FF;color:#1D4ED8;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5}
 .tp-kind.x{background:#E3F6EC;color:#0F7A52}
 .tp-kind.z{background:#1F2A48;color:#fff}
@@ -85,13 +124,17 @@ CSS = """
 .tp-note{margin:40px 0 0;font-size:13.5px;line-height:1.85;color:#4A5568}
 .tp-more{margin:36px 0 0;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.9}
 .tp-more a{color:var(--acc-2);font-weight:700}
-@media(max-width:900px){.tp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.tp-wrap{padding:28px 16px 56px}.tp-grid{grid-template-columns:minmax(0,1fr)}.tp-all{columns:1}.tp-dan b{flex-basis:100%}.article-body .tp-dl a{grid-template-columns:54px minmax(0,1fr);padding:14px}.tp-go{grid-column:2}}
+@media(max-width:1000px){.tp-set.wide .tp-pics{grid-template-columns:repeat(4,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+5){display:none}}
+@media(max-width:860px){.tp-who{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-road>li{grid-template-columns:minmax(0,1fr);gap:14px}.tp-road>li::before{display:none}
+.tp-dan{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left}.tp-dan img{grid-row:1/4;width:132px}.tp-dan i{align-self:end}.tp-dan p{align-self:start}}
+@media(max-width:600px){.tp-wrap{padding:28px 16px 56px}.tp-who button{padding:10px 8px 12px}.tp-who img{width:72px;height:72px}.tp-who b{font-size:15.5px}.tp-find input{flex-basis:100%}
+.tp-sets{grid-template-columns:minmax(0,1fr)}.tp-set.wide .tp-pics{grid-template-columns:repeat(3,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+4){display:none}.tp-all{columns:1;padding:4px 16px 14px}
+.article-body .tp-dl a{grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:14px}.article-body .tp-dl .tp-pg{grid-row:1/4;width:64px;align-self:start}.tp-kind{justify-self:start;padding:3px 12px}.tp-go{grid-column:2}}
 """
 
 
 def split_who(s: str) -> list:
-    return [x.strip() for x in re.split(r"[、,]", s) if x.strip()]
+    return [x.strip() for x in re.split(r"[、,・]", s) if x.strip()]
 
 
 def read_file_line(s: str) -> dict:
@@ -128,6 +171,21 @@ def zip_bytes(d: dict) -> bytes:
     return buf.getvalue()
 
 
+def pic(f: dict) -> str:
+    """書式の1頁目の小さい絵。まだ無い物は、種類の札だけの白い紙。"""
+    b = TH.base(f["path"])
+    img = f'<img src="/img/forms/p/{e(b)}.webp" alt="" loading="lazy" decoding="async">' if os.path.isfile(os.path.join(TH.OUT, b + ".webp")) else ""
+    return f'<span class="tp-pg">{img}<u{" class=x" if f["ext"] == ".xlsx" else ""}>{KIND.get(f["ext"], "")}</u></span>'
+
+
+def label(f: dict) -> str:
+    return re.sub(r"^[0-9]{2} |[.][a-z]+$", "", f["name"].replace("_", " "))
+
+
+def mark(f: dict) -> str:
+    return re.sub(r"[^a-z0-9-]", "", os.path.splitext(os.path.basename(f["path"]))[0].lower())
+
+
 def kinds(d: dict) -> str:
     n: dict = {}
     for f in d["files"]:
@@ -140,10 +198,10 @@ def dl_html(d: dict) -> str:
     for f in ([d["zip"]] if d.get("zip") else []) + d["files"]:
         cls = {".xlsx": " x", ".zip": " z"}.get(f["ext"], "")
         kind = "まとめて" if f["ext"] == ".zip" else KIND.get(f["ext"], "")
-        label = re.sub(r"\.[a-z]+$", "", f["name"]).replace("_", " ")
-        mark = re.sub(r"[^a-z0-9-]", "", os.path.splitext(os.path.basename(f["path"]))[0].lower())
-        rows.append(f'<li><a href="/{e(f["path"])}" download="{e(f["name"])}" data-cta="download" data-cta-target="{mark}">'
-                    f'<span class="tp-kind{cls}">{kind}</span><span><b>{e(label)}</b><small>{e(f["what"])}</small></span><span class="tp-go">落とす ↓</span></a></li>')
+        name = re.sub(r"\.[a-z]+$", "", f["name"]).replace("_", " ")
+        p = '<span class="tp-pg tp-zip" aria-hidden="true">🗂️</span>' if f["ext"] == ".zip" else re.sub(r"<u.*?</u>", "", pic(f))
+        rows.append(f'<li><a href="/{e(f["path"])}" download="{e(f["name"])}" data-cta="download" data-cta-target="{mark(f)}">{p}'
+                    f'<span class="tp-kind{cls}">{kind}</span><span><b>{e(name)}</b><small>{e(f["what"])}</small></span><span class="tp-go">落とす ↓</span></a></li>')
     return '<ul class="tp-dl">\n' + "\n".join(rows) + "\n</ul>"
 
 
@@ -229,51 +287,97 @@ def footer() -> str:
     return open(os.path.join(G.DATA, "_parts", "footer.ja.part"), encoding="utf-8").read().rstrip("\n")
 
 
+JS = """
+(function(){
+  var q=function(s,r){return [].slice.call((r||document).querySelectorAll(s))}, who='', box=document.getElementById('tp-kw');
+  var norm=function(s){return (s||'').normalize('NFKC').toLowerCase().replace(/[\\u30a1-\\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})};
+  function draw(){
+    var kw=norm(box.value).split(/\\s+/).filter(Boolean), n=0, last=null;
+    q('.tp-road>li').forEach(function(li){
+      var on=[];
+      q('.tp-set',li).forEach(function(c){ var ok=!who||(' '+c.getAttribute('data-who')+' ').indexOf(' '+who+' ')>=0; c.hidden=!ok; c.classList.remove('wide'); if(ok){on.push(c); n+=+c.getAttribute('data-n')} });
+      q('.tp-read',li).forEach(function(p){ p.hidden=!!who&&(' '+p.getAttribute('data-who')+' ').indexOf(' '+who+' ')<0 });
+      if(on.length%2) on[0].classList.add('wide');
+      li.hidden=!on.length||!!kw.length; li.classList.remove('last'); if(on.length) last=li;
+    });
+    if(last) last.classList.add('last');
+    var det=document.getElementById('zenbu'), hit=0;
+    q('.tp-all>div').forEach(function(d){
+      var any=0, set=norm(d.getAttribute('data-k'));
+      q('li',d).forEach(function(li){ var t=norm(li.textContent+' '+li.getAttribute('data-k'))+' '+set, ok=kw.every(function(k){return t.indexOf(k)>=0}); li.hidden=!ok; if(ok) any++ });
+      d.hidden=!any; hit+=any;
+    });
+    if(kw.length) det.open=true; else if(det.getAttribute('data-auto')) det.open=false;
+    det.setAttribute('data-auto', kw.length?'1':''); det.hidden=!!kw.length&&!hit;
+    document.getElementById('tp-none').hidden=!(kw.length&&!hit);
+    q('.tp-who button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-who')===who)) });
+    var name=who&&document.querySelector('.tp-who button[data-who="'+who+'"] b').textContent;
+    document.getElementById('tp-now').textContent=kw.length?'「'+box.value.trim()+'」の書式 '+hit+'点':(who?name+'が使う書式 '+n+'点':'全部で '+n+'点');
+    document.getElementById('tp-clear').hidden=!who&&!kw.length;
+  }
+  q('.tp-who button').forEach(function(b){ b.addEventListener('click',function(){ var w=b.getAttribute('data-who'); who=who===w?'':w; box.value=''; draw(); try{history.replaceState(null,'',who?'#'+b.id:location.pathname+location.search)}catch(_){}} ) });
+  box.addEventListener('input',draw);
+  document.getElementById('tp-clear').addEventListener('click',function(){ who=''; box.value=''; draw(); try{history.replaceState(null,'',location.pathname+location.search)}catch(_){} });
+  var h=location.hash&&document.getElementById(location.hash.slice(1));
+  if(h&&h.getAttribute('data-who')) who=h.getAttribute('data-who');
+  if(location.hash==='#zenbu') document.getElementById('zenbu').open=true;
+  draw();
+})();
+"""
+
+
 def render_hub(hub: dict, items: list) -> tuple[str, list]:
-    links, secs, jump, listed = [], [], [], []
-    first: dict = {}   # 同じ1式が2つ目の組に出る時は「同じ物」と書く
+    """棚: 使う人を選ぶ → 段ごとに、場面の絵と、書式の1頁目が見える札 → 名前の一覧（畳む・探すと開く）。同じ1式は1回だけ出す（2026-12-26 中島「すごく画面がそっけない。わかりにくい」）。"""
+    links, listed, road = [], [], []
     by = {d["slug"]: d for d in items}
-    for g in hub["groups"]:
-        cards = []
-        for d in items:
-            if g["who"] in d["who"]:
-                cards.append((d["order"], "/" + d["slug"], d["h1"], d["card"], kinds(d)))
-        if not cards:
-            continue   # 書式の無い組は出さない
-        cards.sort(key=lambda t: t[0])
-        lis = "\n".join(f'<li><a class="tp-card" href="{e(h)}" target="_top"><b>{e(n)}</b><span>{e(c)}</span><i>{e(k)} →</i>'
-                        + (f'<em>{e(first[h])}の欄と同じ物です</em>' if h in first else "") + "</a></li>" for _, h, n, c, k in cards)
-        for _, h, *_r in cards:
-            first.setdefault(h, g["who"])
-        yomu = [x for x in hub["links"] if g["who"] in x["who"]]   # 落とす物でない頁は、札と分けて1行で置く
-        secs.append(f'<h2 id="{g["id"]}">{e(g["head"])}</h2>\n<ul class="tp-grid">\n{lis}\n</ul>' + "".join(
-            f'\n<p class="tp-read">{e(x["kind"])}: <a href="{e(x["href"])}" target="_top">{e(x["name"])}</a>（{e(x["card"])}）</p>' for x in yomu))
-        cards += [(900, x["href"], x["name"], "", "") for x in yomu]
-        jump.append(f'<li><a href="#{g["id"]}">{e(g["who"])}</a></li>')
-        for _, h, n, *_r in cards:
-            links.append(h)
-            if (h, n) not in listed:
-                listed.append((h, n))
-    stages = [(st["name"], [by[x] for x in st["sets"] if x in by]) for st in hub["stages"]]
     left = set(by) - {x for st in hub["stages"] for x in st["sets"]}
     assert not left, f"_hub.json の stages に無い1式: {sorted(left)}"
-    dan = '<h2 id="dan">いまの段から選ぶ</h2>\n<ol class="tp-dan">\n' + "\n".join(
-        f'<li><b>{e(n)}</b>' + "".join(f'<a href="/{d["slug"]}" target="_top">{e(d["h1"])}</a>' for d in ds) + "</li>" for n, ds in stages if ds) + "\n</ol>"
+    gid = {x["who"]: x["id"] for x in hub["groups"]}
+    lost = sorted({w for d in items for w in d["who"]} - set(gid))
+    assert not lost, f"_hub.json の groups に無い使う人: {lost}"
+    say = {x["who"]: x["say"] for x in hub["groups"]}
+    stages = [(i, st, [by[x] for x in st["sets"] if x in by]) for i, st in enumerate(hub["stages"], 1)]
+    stages = [x for x in stages if x[2]]
+    for i, st, ds in stages:
+        cards = []
+        for j, d in enumerate(ds):
+            name = hub["names"].get(d["slug"], d["h1"])
+            pics = "".join(f'<span class="tp-pic">{pic(f)}<small>{e(re.sub("^蓄電所の", "", label(f)))}</small></span>' for f in sorted(d["files"], key=lambda f: "使い方" in f["name"])[:6])
+            wide = " wide" if len(ds) % 2 and j == 0 else ""
+            cards.append(f'<a class="tp-set{wide}" href="/{d["slug"]}" target="_top" data-who="{" ".join(gid[w] for w in d["who"])}" data-n="{len(d["files"])}">'
+                         f'<span class="tp-top"><b>{e(name)}</b><em><strong>{len(d["files"])}</strong>点</em></span><span class="tp-pics">{pics}</span>'
+                         f'<span class="tp-foot"><span>使う人: {e("、".join(say[w] for w in d["who"]))}</span><strong>中を見て落とす →</strong></span></a>')
+            links.append("/" + d["slug"])
+            listed.append(("/" + d["slug"], d["h1"]))
+        yomu = [x for x in hub["links"] if x["stage"] == i]   # 落とす物でない頁は、札と分けて1行で置く
+        for x in yomu:
+            links.append(x["href"])
+            listed.append((x["href"], x["name"]))
+        cards += [f'<p class="tp-read" data-who="{" ".join(gid[w] for w in x["who"])}">{e(x["kind"])}: <a href="{e(x["href"])}" target="_top">{e(x["name"])}</a>（{e(x["card"])}）</p>' for x in yomu]
+        road.append(f'<li{" class=last" if i == stages[-1][0] else ""}>\n<div class="tp-dan"><img src="/img/forms/dan-{i}.svg" width="260" height="170" alt=""{"" if i == 1 else " loading=lazy"}><i>{i}</i><h2 id="dan-{i}">{e(st["name"])}</h2><p>{e(st["when"])}</p></div>\n'
+                    f'<div class="tp-sets">\n' + "\n".join(cards) + "\n</div>\n</li>")
+    who = "\n".join(f'<li><button type="button" id="{x["id"]}" data-who="{x["id"]}" aria-pressed="false"><img src="/img/forms/hito-{x["id"]}.svg" width="120" height="120" alt=""><b>{e(x["say"])}</b><span>{e(x["what"])}</span></button></li>'
+                    for x in hub["groups"] if any(x["who"] in d["who"] for d in items))
     num = sum(len(d["files"]) for d in items)
-    zen = f'<h2 id="zenbu">全部の書式（{num}点）</h2>\n<div class="tp-all">\n' + "\n".join(
-        f'<div><b><a href="/{d["slug"]}" target="_top">{e(d["h1"])}</a></b>\n<ul>' + "".join(
-            f'<li><a href="/{e(f["path"])}" download="{e(f["name"])}" data-cta="download" data-cta-target="{re.sub(r"[^a-z0-9-]", "", os.path.splitext(os.path.basename(f["path"]))[0].lower())}">'
-            f'{e(re.sub(r"^[0-9]{2} |[.][a-z]+$", "", f["name"].replace("_", " ")))}</a><i>{KIND.get(f["ext"], "")}</i></li>' for f in d["files"]) + "</ul></div>"
-        for d in {d["slug"]: d for _, ds in stages for d in ds}.values()) + "\n</div>"
+    zen = "\n".join(
+        f'<div data-k="{e(d["h1"])} {e(hub["names"].get(d["slug"], ""))}"><b><a href="/{d["slug"]}" target="_top">{e(d["h1"])}</a></b>\n<ul>' + "".join(
+            f'<li data-k="{e(f["what"])}"><a href="/{e(f["path"])}" download="{e(f["name"])}" data-cta="download" data-cta-target="{mark(f)}">'
+            f'{e(label(f))}</a><i{" class=x" if f["ext"] == ".xlsx" else ""}>{KIND.get(f["ext"], "")}</i></li>' for f in d["files"]) + "</ul></div>"
+        for d in {d["slug"]: d for _, _, ds in stages for d in ds}.values())
+    main = (f'<p class="tp-q">どの立場で使いますか？</p>\n<ul class="tp-who">\n{who}\n</ul>\n'
+            f'<div class="tp-find"><input id="tp-kw" type="search" autocomplete="off" aria-label="書式の名前で探す" placeholder="名前で探す（例: 同意書、工程表、見積もり）"><p class="tp-now" id="tp-now" aria-live="polite">全部で {num}点</p><button type="button" class="tp-clear" id="tp-clear" hidden>全部を見る</button></div>\n'
+            '<p class="tp-none" id="tp-none" hidden>その名前の書式は、まだありません。短い言葉で探し直すか、お問い合わせから教えてください。</p>\n'
+            '<ol class="tp-road">\n' + "\n".join(road) + "\n</ol>\n\n"
+            f'<details class="tp-names" id="zenbu"><summary>名前の一覧から、すぐ落とす（{num}点）</summary>\n<div class="tp-all">\n{zen}\n</div>\n</details>')
     trail = [("ホーム", "/"), (hub["h1"], "")]
     lds = ld_common(hub["title"], hub["description"], HUB, hub, trail, "CollectionPage")
     lds[0]["mainEntity"] = {"@id": BASE + HUB + "#itemlist"}
     lds.append({"@context": "https://schema.org", "@type": "ItemList", "@id": BASE + HUB + "#itemlist", "name": hub["h1"], "numberOfItems": len(listed),
                 "itemListElement": [{"@type": "ListItem", "position": i, "url": BASE + h, "name": n} for i, (h, n) in enumerate(listed, 1)]})
     body = (head(hub["title"], hub["description"], HUB, "", lds) + crumb(trail) + "\n" + hero("無料・登録なし", hub["h1"], hub["lead"].replace("{N}", str(num))) +
-            '<div class="tp-wrap">\n' + f'<ul class="tp-jump" aria-label="使う人で選ぶ">\n{chr(10).join(jump)}\n<li><a href="#zenbu">全部の書式</a></li>\n</ul>\n' + dan + "\n\n" + "\n\n".join(secs) + "\n\n" + zen +
+            '<div class="tp-wrap">\n' + main +
             '\n\n<p class="tp-more">ほしい書式が無い時は、<a href="/contact" target="_top" data-cta="end" data-cta-target="contact">お問い合わせ</a>から教えてください。どんな場面で使うかを1行で書いていただければ、足す順を決める参考にします。</p>\n'
-            f'<p class="tp-note">{e(NOTE)}</p>\n</div>\n\n{footer()}\n</body>\n</html>\n')
+            f'<p class="tp-note">{e(hub["scope"])}{e(NOTE)}</p>\n</div>\n<script>{JS}</script>\n\n{footer()}\n</body>\n</html>\n')
     return body, links + ["/contact"]
 
 
@@ -369,6 +473,10 @@ def build() -> tuple[dict, list]:
 
 
 def main() -> int:
+    if "--check" not in sys.argv:
+        ng = TH.make([f["path"] for d in load()[1] for f in d["files"]])   # 書式の1頁目の絵。足りない物だけ
+        if ng:
+            print(f"絵の足りない書式 {len(ng)}点（種類の札だけの紙の絵で出す）: {', '.join(ng[:5])}")
     out, errs = build()
     drift = []
     for r, p in out.items():
