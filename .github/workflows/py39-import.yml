@@ -65,3 +65,5 @@ jobs:
         run: python3 scripts/add_column_dates.py --check
       - name: 書式・手引きの棚（頁・sitemap・まとめて落とす zip が文のデータと同じか・無いファイルが無いか。ネットは使わない）
         run: python3 scripts/build_templates.py --check
+      - name: 台本が名指しで開く頁が全部在るか（頁を消した時に、毎月の組み直しが落ちるのを防ぐ・ネットは使わない）
+        run: python3 scripts/selftest_gone_pages.py
