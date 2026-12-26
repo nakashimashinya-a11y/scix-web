@@ -1715,7 +1715,7 @@ figure.sim-tool details.sim-how .c56ft{margin:8px 4px 0;font-size:12.5px;line-he
 .sim-dock b{font-size:14px;font-weight:900}
 .sim-dock i{font-size:11.5px;font-weight:600;color:#24304A}
 .sim-dock .go{flex:none;padding:7px 10px;border-radius:9px;background:var(--sim-blue);color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}
-html.sim-docked .scix-float-cta{bottom:84px}
+html.sim-docked .scix-float-cta{bottom:98px}
 /* --- 地図と棒 --- */
 .sim-out{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:14px;align-items:start;padding:12px;border-radius:12px;background:#fff;border:1px solid var(--border,#E6E6E6)}
 .sim-tool.none .sim-out{display:none}

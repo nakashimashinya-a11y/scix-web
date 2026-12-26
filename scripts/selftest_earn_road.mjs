@@ -351,9 +351,9 @@ for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-ea
       s.ids.every((id) => DATA.normal[dl].cards.find((c) => c.id === id).area === AREA_JA[ai]) && s.head === HEAD[lang](ALL[lang][ai + 1], n), JSON.stringify(s));
   }
   // 地図の管区を押す（広い地図の札の箱・多角形）
-  let s = await after(p, `document.querySelector('#f56-map svg.c56wsvg polygon.pg[data-i="5"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  let s = await after(p, `document.querySelector('#f56-map .sim-map .sim-a[data-i="5"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
   ok(`[${url}] 地図の関西を押すと、帯も関西`, s.area === 'kansai' && s.chips[6].endsWith('*'), JSON.stringify(s.chips));
-  s = await after(p, `document.querySelector('#f56-map svg.c56wsvg g.lb[data-i="1"] rect').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  s = await after(p, `document.querySelector('#f56-map .sim-map .sim-l[data-i="1"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
   ok(`[${url}] 地図の東北の札を押すと、帯も東北`, s.area === 'tohoku', s.area);
   s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="-1"]').click()`);
   ok(`[${url}] 全国の札に戻せる`, s.area === 'all' && s.go === GO_ALL[lang](N(DATA.normal, dl, -1)), s.area + ' ' + s.go);
@@ -362,7 +362,7 @@ for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-ea
 if (mine()) {
   // 狭い幅の地図の行（名前と額の間の空いた所）を押す
   const p = await page({ w: 390, h: 844, mobile: true }); await p.go(BASE + '/column-bess-earnings');
-  const s = await after(p, `(() => { const g = document.querySelector('#f56-map svg.c56nsvg g.nr[data-i="6"]'); g.scrollIntoView({ block: 'center' }); const r = g.getBoundingClientRect(); const x = r.left + r.width * 0.55, y = r.top + r.height / 2; const t = document.elementFromPoint(x, y); t.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x, clientY: y })); })()`);
+  const s = await after(p, `(() => { const g = document.querySelector('#f56-map .sim-row[data-i="6"]'); g.scrollIntoView({ block: 'center' }); const r = g.getBoundingClientRect(); const x = r.left + r.width * 0.55, y = r.top + r.height / 2; const t = document.elementFromPoint(x, y); t.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x, clientY: y })); })()`);
   ok('[/column-bess-earnings 390px] 狭い地図の中国の行を押すと、帯も中国', s.area === 'chugoku', s.area);
   ok('[/column-bess-earnings 390px] 頁が横に広がらない', s.scrollW <= s.W, JSON.stringify([s.scrollW, s.W]));
   await p.close();
@@ -432,7 +432,7 @@ for (const [url, lang] of [['/research/flash', 'ja'], ['/en/research/flash', 'en
   await p.close();
 }
 
-// ---- 3d. COLUMN 56 の頁の間で、選んだ管区を持ち越す（この訪問の間だけ・毎朝の頁は持ち越さない・図に管区が出ている頁は図の管区）（2026-12-18）----
+// ---- 3d. COLUMN 56 の頁の間で、選んだ管区を持ち越す（この訪問の間だけ・毎朝の頁は持ち越さない・図に管区が出ている頁は図にも引き継ぐ＝/sim.js）（2026-12-18・12-27）----
 for (const [pre, lang] of [['/', 'ja'], ['/en/', 'en'], ['/zh-', 'zh']]) {
   if (!mine()) continue;
   const dl = lang === 'ja' ? 'ja' : 'en';
@@ -441,7 +441,7 @@ for (const [pre, lang] of [['/', 'ja'], ['/en/', 'en'], ['/zh-', 'zh']]) {
   await p.go(BASE + pre + 'column-bess-earnings-sources'); s = await p.eval(STATE);
   ok(`[${pre}column-bess-earnings → -sources] 帯の札で選んだ九州が、次の頁で最初から出る`, s.area === 'kyushu' && s.head === HEAD[lang](ALL[lang][9], N(DATA.normal, dl, 8)) && s.chips[9].endsWith('*') && /catalog\/area\/kyushu$/.test(s.goHref), JSON.stringify([s.area, s.head, s.goHref]));
   await p.go(BASE + pre + 'column-bess-earnings-areas'); s = await p.eval(STATE);
-  ok(`[→ ${pre}column-bess-earnings-areas] 図に管区が出ている頁は、図の管区（北海道）`, s.area === 'hokkaido', s.area);
+  ok(`[→ ${pre}column-bess-earnings-areas] 図に管区が出ている頁は、図も帯も、選んだ九州を引き継ぐ（2026-12-27 /sim.js）`, s.area === 'kyushu', s.area);
   s = await after(p, `document.querySelectorAll('#f56-year .mc button.ar')[3].click()`);   // 図2で中部
   await p.go(BASE + pre + 'column-bess-earnings-skill'); s = await p.eval(STATE);
   ok(`[→ ${pre}column-bess-earnings-skill] 図2で選んだ中部が、次の頁で最初から出る`, s.area === 'chubu', s.area);
@@ -458,7 +458,7 @@ for (const [pre, lang] of [['/', 'ja'], ['/en/', 'en'], ['/zh-', 'zh']]) {
 if (mine()) {
   // 地図で選んだ管区も持ち越す。別のタブ（別の訪問）には持ち越さない
   const p = await page(); await p.go(BASE + '/column-bess-earnings');
-  await after(p, `document.querySelector('#f56-map svg.c56wsvg polygon.pg[data-i="5"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  await after(p, `document.querySelector('#f56-map .sim-map .sim-a[data-i="5"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
   await p.go(BASE + '/column-bess-earnings-markets'); const s = await p.eval(STATE);
   ok('[/column-bess-earnings の地図で関西 → -markets] 次の頁で最初から関西', s.area === 'kansai', s.area);
   const q = await page(); await q.go(BASE + '/column-bess-earnings-markets'); const s2 = await q.eval(STATE);

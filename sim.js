@@ -74,10 +74,24 @@
     try {
       figs().forEach(function (f) {
         if (!f.querySelector('.sim-panel')) return;
+        if (f.id === 'f56-day') { later(f); return; }
         if (st.area >= 0) setArea(f, st.area);
         if (st.ym) setMonth(f, st.ym);
       });
     } finally { applying = false; }
+  }
+  // 1日の図は数を後から読むので、読み終わった印（data-ready）を待って1度だけ合わせる（住所に ?d= がある時は、その日の月のまま）
+  function later(f) {
+    var run = function () {
+      var st = SIM.get(), api = f.__f56, s = monthSel(f), i, has = false;
+      if (f.getAttribute('data-ready') !== '1' || !api || !api.go || q('d')) return;
+      for (i = 0; s && i < s.options.length; i++) if (ymOf(s.options[i]) === st.ym) has = true;
+      var now = api.state(), a = st.area >= 0 ? st.area : now.a, m = has ? st.ym : now.ym;
+      if (a !== now.a || m !== now.ym) api.go(AREAS[a], m);
+    };
+    if (f.getAttribute('data-ready') === '1') { run(); return; }
+    var ob = new MutationObserver(function () { if (f.getAttribute('data-ready')) { ob.disconnect(); run(); } });
+    ob.observe(f, { attributes: true, attributeFilter: ['data-ready'] });
   }
   // 読み手が図で選んだ物を覚える
   document.addEventListener('click', function (e) {
