@@ -1,7 +1,7 @@
 ---
 slug: guide-capacity-lda
 lang: zh
-title: 容量市场主拍卖、LDA、容量租赁与全市场型 — 日本储能收入指南｜ScienceX
+title: 日本容量市场、LDA与容量租赁指南｜储能的长期收入｜ScienceX
 h1: 容量市场主拍卖、LDA、容量租赁与全市场型 — 日本储能的长期收入如何组合
 description: 日本容量市场主拍卖的价格变迁、长期脱碳电源拍卖（LDA）的20年固定收入与中标率、容量租赁（Tolling）合约与全市场型的含义，以本公司8篇洞见汇成一页指南。
 columns: zh-column-capacity-market, zh-column-capacity-market-battery, zh-column-capacity-market-rules, zh-column-lda, zh-column-lda-rounds, zh-column-auction, zh-column-merchant, zh-column-long-term-contract

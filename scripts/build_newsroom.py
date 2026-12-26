@@ -82,7 +82,7 @@ import newsroom_pages as NP  # noqa: E402  1本ごとの頁（取り出し・載
 DATA = os.path.join(ROOT, "scripts", "data", "newsroom", "releases.json")
 BODY_DIR = os.path.join(ROOT, "scripts", "data", "newsroom", "body")   # 1本ごとの本文（<id>.json）
 PAGE_DIRS = ("newsroom", "en/newsroom")                                # 1本ごとの頁の置き場（この台本だけが書く）
-REC_KEYS = {"id", "date", "outlet", "url", "title", "page", "lang", "alt", "nopage"}   # nopage＝1本の頁にしない訳（一覧の行だけ）
+REC_KEYS = {"id", "date", "outlet", "url", "title", "page", "lang", "alt", "nopage", "head_title", "head_desc"}   # nopage＝1本の頁にしない訳（一覧の行だけ）・head_*＝検索の題と説明を配信の題と別にする本
 BODY_KEYS = {"id", "source", "published", "posted", "modified", "title", "subtitle", "blocks", "image", "market", "allow", "files"}   # files＝計算の元の Excel と PDF（newsroom_files.py）
 MEDIA = os.path.join(ROOT, "scripts", "data", "newsroom", "media.json")   # メディアでの紹介（当社の発表をもとに媒体が書いた記事の行）
 MEDIA_KEYS = {"id", "date", "outlet", "title", "url", "release", "lang", "allow"}   # release＝元になった当社の発表の id・allow は本文と同じ形
@@ -191,7 +191,7 @@ L = {
     ),
     "en": dict(
         html_lang="en", hreflang="en", og_locale="en_US", og_img="/img/ogp-m-en.png", home=("Home", "/en"),
-        title="Newsroom | Press Releases, Company Facts, Media Contact | ScienceX",
+        title="Newsroom | Press Releases, Company Facts, Contact | ScienceX",
         desc=("ScienceX newsroom: press releases, company facts, the founder's profile, logos, photos, charts and data (CSV), "
               "and the contact for interviews and media."),
         h1="Newsroom", label="For journalists and editors",

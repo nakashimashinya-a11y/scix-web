@@ -6080,7 +6080,7 @@ def render(d, lang, modified, latest_issue, figs, outlook=True):
         desc = ("Japan's latest EPRX balancing and JEPX wholesale figures, re-fetched every morning: daily charts from the 1st of the month in the same format as the "
                 "monthly issue, plus tables for the month so far, the latest day and last month.")
         if sv and (modified or "") >= HEAD_V2_FROM:
-            title = "Japan Balancing Market Outlook by Area, Daily EPRX/JEPX | ScienceX"
+            title = "Japan Balancing Market Outlook by Area: EPRX, JEPX | ScienceX"
             desc = ("Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and 1–4 weeks ahead, plus daily EPRX "
                     "and JEPX figures. Sources and CSV.")
         crumbs = bmd.nav_crumbs([("Home", "/en"), ("Market Notes", "/en/research"), ("Daily Outlook", PATH_EN)])
@@ -6607,8 +6607,8 @@ def embed_howto(d, figs, lang):
         footer = bmd.FOOTER
         sect_lab = "図の埋め込み"
     else:
-        title = "Put ScienceX Market Charts on Your Site | Free, Updated Every Morning"
-        desc = ("Embed ScienceX's Daily Outlook charts (Japan's balancing market by area and JEPX wholesale prices) on your site for free. "
+        title = "Embed Japan Power Market Charts Free: EPRX, JEPX | ScienceX"
+        desc = ("Put charts of Japan's balancing market by area and JEPX wholesale prices on your site for free. "
                 "Updated each morning.")
         name, label, h1 = "Put the charts on your site", "Free, and updated automatically every morning", "Put our market charts on your own site"
         one = ("Put charts of Japan's balancing market by area and the JEPX wholesale electricity market on your own site, blog or intranet page with one line of code. "

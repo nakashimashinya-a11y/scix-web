@@ -147,9 +147,9 @@ T = {
         "minus": "マイナス",
     },
     "en": {
-        "title": "Monthly Revenue of a Battery Storage Plant by Grid Area in Japan | ScienceX",
-        "desc": ("What one 2MW / 8MWh battery storage plant earns each month in each of Japan's nine grid areas (our calculation, selling into every market, before charges). "
-                 "Tick primary reserve, composite product, secondary and tertiary reserve, wholesale power and capacity market to grow or shrink the coloured bars. Updated monthly from EPRX, JEPX and OCCTO data."),
+        "title": "Japan BESS Revenue by Grid Area, Monthly (2MW/8MWh) | ScienceX",
+        "desc": ("What one 2MW / 8MWh battery storage plant earns each month in each of Japan's nine grid areas, by market. "
+                 "Our calculation, before charges, updated monthly."),
         "h1": "Monthly revenue of a battery storage plant, by grid area",
         "label": "Market Research",
         "upd": "Updated monthly",

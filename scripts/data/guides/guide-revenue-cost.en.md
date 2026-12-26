@@ -3,7 +3,7 @@ slug: guide-revenue-cost
 lang: en
 title: Battery Revenue Stacking and Cost in Japan | ScienceX
 h1: Grid battery revenue and cost in Japan — revenue stacking, the nine areas, build cost and 20-year cash flow
-description: Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit (November 2026), cost per kWh, IRR and DSCR.
+description: Battery revenue stacking in Japan: JEPX, balancing and capacity markets, monthly revenue by area for a 2 MW / 8 MWh unit, cost per kWh, IRR and DSCR.
 columns: en/column-bess-earnings, en/column-bess-earnings-areas, en/column-revenue, en/column-regional-revenue, en/column-construction-cost, en/column-biz, en/column-cashflow
 published: 2026-11-22
 modified: 2026-12-26
