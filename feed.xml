@@ -8,7 +8,7 @@
 <atom:link href="https://www.scix.co.jp/feed.xml" rel="self" type="application/rss+xml"/>
 <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0900</lastBuildDate>
 <item>
-<title>電気の値段は、地域でどれだけ違うか ― 2026年度の東京は、四国の1.8倍</title>
+<title>電気の値段（卸電力）の地域差</title>
 <link>https://www.scix.co.jp/column-price-by-area</link>
 <description>蓄電所は、建てる時も買う時も、はじめに「どこに置くか」を決めます。その材料になる電気の値段を、取引所の公表から、2016年4月までさかのぼって数え直しました。</description>
 <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
@@ -36,7 +36,7 @@
 <guid isPermaLink="true">https://www.scix.co.jp/column-land-size</guid>
 </item>
 <item>
-<title>電線まで遠い土地は、いくら不利か ― 1mの単価と、土地に払える額の引き算</title>
+<title>蓄電池用地から電線までの距離</title>
 <link>https://www.scix.co.jp/column-land-distance</link>
 <description>蓄電所をつなぐ電線の工事は、電力会社がします。払うのは、蓄電所を建てる会社です（工事費負担金）。その分だけ、土地に払えるお金が減ります。この頁では、距離を円に直してみます。</description>
 <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
@@ -169,35 +169,35 @@
 <guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats-tertiary2</guid>
 </item>
 <item>
-<title>値段が一度に動く日は、前もって分かるか ― 決まりの変わり目は資料に先に出る</title>
+<title>需給調整市場の値段が一度に動く日</title>
 <link>https://www.scix.co.jp/column-balancing-stats-schedule</link>
 <description>日々の上がり下がりは読めません（54-4）。けれども、値段が一度に大きく動く日は、決まりの変わり目でした。変わり目は、前もって公開の資料に出ていました。</description>
 <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats-schedule</guid>
 </item>
 <item>
-<title>蓄電池向けの枠の値段は、なぜ下がったか ― 申し込みが買う量を超えた後に</title>
+<title>一次調整力の蓄電池向けの枠、値段はなぜ下がったか</title>
 <link>https://www.scix.co.jp/column-balancing-stats-offline-price</link>
 <description>蓄電池向けの枠（一次調整力のオフライン枠）の値段は、2026年に大きく下がりました。下がったのは、申し込みが買う量を超えた後でした。超えた時期は、西と東で4か月ずれています。</description>
 <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats-offline-price</guid>
 </item>
 <item>
-<title>蓄電池向けの枠は、どの管区で埋まっているか ― 東京・中部・九州は埋まりがち</title>
+<title>需給調整市場の蓄電池向けの枠</title>
 <link>https://www.scix.co.jp/column-balancing-stats-offline</link>
 <description>蓄電池の多くは、一次調整力の中の「オフライン枠」に申し込みます。この頁では蓄電池向けの枠と呼びます。枠の大きさは管区ごとに決まっていて、埋まり方も管区で違います。</description>
 <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats-offline</guid>
 </item>
 <item>
-<title>中部から九州の値段の訳 ― 北陸と関西はほかの管区から買い、中部と四国は売る</title>
+<title>需給調整市場の中部から九州の値段</title>
 <link>https://www.scix.co.jp/column-balancing-stats-areas-west</link>
 <description>中部から九州の6つの管区は、一次調整力では同じ範囲（西）で買われます。同じ範囲の中なら、ほかの管区の申し込みも買えます。数は2026年12月1日〜21日の一次調整力です（速報）。量は、30分ひと区切り（1コマ）ごとの平均です。1MWは1,000kWです。値段は、1kWを1コマ待たせた時の円です。値段は2つあります。</description>
 <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
 <guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats-areas-west</guid>
 </item>
 <item>
-<title>北海道・東北・東京の値段の訳 ― 北海道は数件で決まり、東京は安い申し込みが多い</title>
+<title>需給調整市場の北海道・東北・東京の値段</title>
 <link>https://www.scix.co.jp/column-balancing-stats-areas-east</link>
 <description>管区の値段は、買う量・申し込み・ほかの管区から買えるかの3つで決まります（54-7）。この頁では、東の3つの管区を1つずつ見ます。数は2026年12月1日〜21日の一次調整力です（速報）。量は、30分ひと区切り（1コマ）ごとの平均です。1MWは1,000kWです。値段は、1kWを1コマ待たせた時の円です。</description>
 <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
@@ -211,7 +211,7 @@
 <guid isPermaLink="true">https://www.scix.co.jp/column-balancing-stats-abroad-cases</guid>
 </item>
 <item>
-<title>即時償却の実務2 ― 契約・検収・申告と、売る時・入れ替える時</title>
+<title>蓄電所の即時償却の契約・検収・申告</title>
 <link>https://www.scix.co.jp/column-tax-contract</link>
 <description>見積もりと年数が決まったら、次は契約です（45-4）。この頁では、契約から売るまで、仕事の順につまずく所と、国の答えを並べます。</description>
 <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>

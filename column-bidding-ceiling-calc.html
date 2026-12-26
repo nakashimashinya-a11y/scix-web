@@ -295,8 +295,8 @@ figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;
 @media(min-width:601px) and (max-width:900px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block;max-width:560px;margin:0 auto}}
 @media(max-width:600px){figure.c57fig .c57w{display:none}figure.c57fig .c57n{display:block}figure.c57fig{padding:10px}.c57top{padding:8px 16px 0}body .article-header.c57head{padding:4px 16px 0!important}body .article-header.c57head h1{font-size:18px!important;line-height:1.4!important}.c57top h2.c57ans{font-size:16px;margin:0 0 8px}figure.c57wip .c57wipbox{min-height:180px}}
 </style>
-<title>一定額を公表値で数える ― 2MW・8MWhは1年目1.47円、2年目1.03〜1.71円｜サイエンスエックス</title>
-<meta name="description" content="申し込みの値段の天井は、3つの和です。ほかで稼げた分（逸失利益）、固定費のうち待機の代金で取り戻してよい分（一定額）、手数料です。この頁は、まん中の一定額を数えます。ガイドラインの式に、国や電力会社が公表している数だけを入れました。東京の出力2MW・8MWhの蓄電所です。アグリゲーターを通して、一次の蓄電池だけの枠に出す前提です。">
+<title>需給調整市場の一定額の計算例｜2MW/8MWhの蓄電所で1年目1.47円｜サイエンスエックス</title>
+<meta name="description" content="需給調整市場の「一定額」を、国や電力会社が公表している数だけで計算しました。東京の2MW/8MWhの蓄電所で、1年目1.47円、2年目1.03〜1.71円、18年目から0.33円です。式に入れた建設費・固定資産税・発電側課金の額を見ます。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/column-bidding-ceiling-calc">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/column-bidding-ceiling-calc">
@@ -304,23 +304,23 @@ figure.c57wip .c57wipbox{display:flex;align-items:center;justify-content:center;
 <link rel="alternate" hreflang="zh-CN" href="https://www.scix.co.jp/zh-column-bidding-ceiling-calc">
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/column-bidding-ceiling-calc">
 <meta property="og:type" content="article">
-<meta property="og:title" content="一定額を公表値で数える ― 2MW・8MWhは1年目1.47円、2年目1.03〜1.71円｜サイエンスエックス">
-<meta property="og:description" content="申し込みの値段の天井は、3つの和です。ほかで稼げた分（逸失利益）、固定費のうち待機の代金で取り戻してよい分（一定額）、手数料です。この頁は、まん中の一定額を数えます。ガイドラインの式に、国や電力会社が公表している数だけを入れました。東京の出力2MW・8MWhの蓄電所です。アグリゲーターを通して、一次の蓄電池だけの枠に出す前提です。">
+<meta property="og:title" content="需給調整市場の一定額の計算例｜2MW/8MWhの蓄電所で1年目1.47円｜サイエンスエックス">
+<meta property="og:description" content="需給調整市場の「一定額」を、国や電力会社が公表している数だけで計算しました。東京の2MW/8MWhの蓄電所で、1年目1.47円、2年目1.03〜1.71円、18年目から0.33円です。式に入れた建設費・固定資産税・発電側課金の額を見ます。">
 <meta property="og:url" content="https://www.scix.co.jp/column-bidding-ceiling-calc">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="一定額を公表値で数える ― 2MW・8MWhは1年目1.47円、2年目1.03〜1.71円｜サイエンスエックス">
-<meta name="twitter:description" content="申し込みの値段の天井は、3つの和です。ほかで稼げた分（逸失利益）、固定費のうち待機の代金で取り戻してよい分（一定額）、手数料です。この頁は、まん中の一定額を数えます。ガイドラインの式に、国や電力会社が公表している数だけを入れました。東京の出力2MW・8MWhの蓄電所です。アグリゲーターを通して、一次の蓄電池だけの枠に出す前提です。">
+<meta name="twitter:title" content="需給調整市場の一定額の計算例｜2MW/8MWhの蓄電所で1年目1.47円｜サイエンスエックス">
+<meta name="twitter:description" content="需給調整市場の「一定額」を、国や電力会社が公表している数だけで計算しました。東京の2MW/8MWhの蓄電所で、1年目1.47円、2年目1.03〜1.71円、18年目から0.33円です。式に入れた建設費・固定資産税・発電側課金の額を見ます。">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="article:published_time" content="2026-10-04">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "一定額を公表値で数える ― 2MW・8MWhは1年目1.47円、2年目1.03〜1.71円｜サイエンスエックス",
-  "description": "申し込みの値段の天井は、3つの和です。ほかで稼げた分（逸失利益）、固定費のうち待機の代金で取り戻してよい分（一定額）、手数料です。この頁は、まん中の一定額を数えます。ガイドラインの式に、国や電力会社が公表している数だけを入れました。東京の出力2MW・8MWhの蓄電所です。アグリゲーターを通して、一次の蓄電池だけの枠に出す前提です。",
+  "headline": "需給調整市場の一定額の計算例｜2MW/8MWhの蓄電所で1年目1.47円｜サイエンスエックス",
+  "description": "需給調整市場の「一定額」を、国や電力会社が公表している数だけで計算しました。東京の2MW/8MWhの蓄電所で、1年目1.47円、2年目1.03〜1.71円、18年目から0.33円です。式に入れた建設費・固定資産税・発電側課金の額を見ます。",
   "author": {
     "@type": "Person",
     "@id": "https://www.scix.co.jp/company#shinya-nakashima",
