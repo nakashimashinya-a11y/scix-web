@@ -66,6 +66,11 @@ def main() -> int:
     css = open(os.path.join(root, "theme.css"), encoding="utf-8").read()
     urls = set(re.findall(r"url\((https://fonts\.gstatic\.com/[^)]+)\)", css))
     ok(len(urls) == 2 and all("unicode-range" in x for x in re.findall(r"@font-face\{[^}]*url\([^}]*\}", css)), "字の形: theme.css が読む字体は2本（数字・英字と矢印）だけ")
+    first = re.findall(r'src:local\("([^"]+)"\)', css)
+    ok(first and all(x.startswith(("Hiragino", "PingFang")) for x in first), "字の形: 端末の字体は Mac・iPhone の名前を先に探す（外れを先に探すと最初の表示が遅れる）")
+    ok(all("unicode-range:U+0100-" in x for x in re.findall(r"@font-face\{[^}]*src:local\([^}]*\}", css)), "字の形: 端末の日本語の字体を英数字に使わない（使うと、英数字の字体が届いた時に行が詰まって頁がずれる）")
+    links = [h["value"] for r in json.load(open(os.path.join(root, "vercel.json"), encoding="utf-8"))["headers"] for h in r["headers"] if h["key"] == "Link"]
+    ok(len(links) == 1 and links[0][1:links[0].index(">")] in urls and "crossorigin" in links[0], "字の形: vercel.json で先に取る字体は theme.css の英数字の1本と同じ物")
     half = [f for f in glob.glob(os.path.join(root, "img/kn/*/*.webp")) if not os.path.exists(os.path.join(os.path.dirname(f), "480", os.path.basename(f)))]
     ok(not half, "札の絵: 全部に半分の大きさの版がある（無い物 %d枚）" % len(half))
 
