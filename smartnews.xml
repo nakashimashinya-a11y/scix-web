@@ -4,12 +4,94 @@
 <title>サイエンスエックス ナレッジ</title>
 <link>https://www.scix.co.jp/knowledge</link>
 <description>系統用蓄電池の制度・市場・売買の解説</description>
-<pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+<pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
 <language>ja</language>
 <copyright>© Science X Inc.</copyright>
 <ttl>60</ttl>
 <snf:logo><url>https://www.scix.co.jp/img/press/logo-navy-700x100.png</url></snf:logo>
 <snf:darkModeLogo><url>https://www.scix.co.jp/img/press/logo-white-700x100.png</url></snf:darkModeLogo>
+<item>
+<title>世界の蓄電所と日本</title>
+<link>https://www.scix.co.jp/column-world-bess</link>
+<guid>https://www.scix.co.jp/column-world-bess</guid>
+<description><![CDATA[蓄電所は、世界でどれだけ使われているのか。夕方に出した電気、つなぐ申し込み、1年の増え方、1人あたりの大きさの4つで、日本を米国・ドイツ・オーストラリア・英国とくらべました。図12枚と、元の数の Excel つきです。]]></description>
+<pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="世界の蓄電所と日本" />
+<p>カリフォルニアでは2025年、夕方に使う電気の15%を、蓄電池が出しました。同じ時間の日本は、約0.05%です。ただし日本の割合は、2025年11月から2026年11月までの1年で、約5倍に増えました。</p>
+<p>このページでは、日本の蓄電所を、米国・ドイツ・オーストラリア・英国とくらべます。蓄電所は、電線に直接つなぎ、電気をためて出す大きな蓄電池です。見るのは、夕方の電気・つなぐ申し込み・1年の増え方・1人あたりの大きさの4つです。日本がいま、どのあたりにいるかが分かります。</p>
+<h2>1. 夕方の電気 ― カリフォルニアは15%、日本は約0.05%</h2>
+<p>太陽光発電は、昼に電気を作り、日が沈むと止まります。一方で、家の明かりや料理の電気は、日が沈んでからも使います。昼の電気を蓄電池にためておけば、夕方に使えます。</p>
+<figure><figcaption><span>図2</span>　昼の太陽光の電気をためて、日が沈んだ町へ送る</figcaption>
+
+<p>カリフォルニアの2025年の平均です。絵の大きさは、量を表していません。出どころ: <a href="https://www.caiso.com/documents/2025-special-report-on-battery-storage-oct-28-2026.pdf">CAISO の報告書</a>（2026年10月28日）。</p></figure>
+<p>カリフォルニアの電力網の運営機関は、太陽光が多い昼に、蓄電池がまとまった量の電気をためると報告しています。その電気を、使う人の多い夕方に出しています。</p>
+<p>日本で同じ役目を多く受け持つのは、揚水発電所です。2025年の夕方は、使う電気の約3.5%を出しました。蓄電池の約0.05%の、70倍あまりです。</p>
+<figure><figcaption><span>図3</span>　日本の夕方の蓄電池は、2026年の秋に大きく増えた</figcaption>
+
+<p>17時から22時に使う電気のうち、蓄電池が出した割合です。濃い色は、くらべた2つの11月です。沖縄は入りません。出どころ: 送配電会社9社の公表の記録。数は当社の計算です。</p></figure>
+<p>日本の蓄電池は、2026年の秋に大きく増えました。11月どうしをくらべると、0.061%から0.31%へ、約5倍です。割合はまだ小さく、約330軒に1軒分です。</p>
+<h2>2. つなぐ申し込み ― 日本もドイツも、つながった量の約270倍</h2>
+<p>蓄電所を建てる人は、まず送配電会社（電線を持つ会社）に、つなげるかどうかを調べてもらいます。次に契約を申し込み、工事をして、電線につなぎます。この「調べてもらう申し込み」の量を、つながった量で割りました。</p>
+<figure><figcaption><span>図4</span>　つなぐ申し込みは、日本もドイツも、つながった量の約270倍</figcaption>
+
+<p>2025年末ごろの数です。「申し込み」に数える段と、大きさの下限は、国どうしでそろえていません。ドイツの申し込みは「7億kWを超える」という数なので、倍率はもっと大きいこともあります。出どころ: <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf">資源エネルギー庁の資料</a>（2026年11月20日）、<a href="https://www.dena.de/fileadmin/dena/Publikationen/PDFs/2026/Analyse_Grossbatteriespeicher_UA.pdf">dena の報告書</a>（2026年2月）、<a href="https://eta-publications.lbl.gov/sites/default/files/2026-06/queued_up_2026_edition.pdf">ローレンス・バークレー国立研究所の報告書</a>（2026年6月）、<a href="https://www.osti.gov/servlets/purl/3827017">オークリッジ国立研究所の報告書</a>（2026年9月1日）。倍率は当社の計算です。</p></figure>
+<p>2025年末の日本の申し込みは、1億7,280万kWです。2025年度の夏に、日本じゅうでいちばん多く電気を使った時の、約1億5,900万kWを超えています。その時つながっていたのは、64万kWでした。</p>
+<p>申し込みは、「建てます」という約束ではありません。ドイツのエネルギー機関は、申し込みの多くを、重なった申し込みか、建つ見込みの小さい計画と見ています。米国では、2000〜2020年の申し込みのうち、2025年末までに動き始めたのは、出力の大きさで13%でした。この13%は、発電所も入れた全部の数です。</p>
+<figure><figcaption><span>図5</span>　日本の申し込みは2億kWを超え、つながったのは169万kW</figcaption>
+
+<p>2026年9月末の数です。四角の広さが量を表します。高圧以上（工場や大きな施設と同じ、高い電圧の線）につなぐ蓄電池の、全国の数です。中部と中国地方は8月末の値です。出どころ: <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf">資源エネルギー庁の資料</a>（2026年11月20日）。</p></figure>
+<p>日本で契約を申し込む段まで進んだのは、4,352万kWです。調べてもらう申し込みの、約5分の1にあたります。</p>
+<figure><figcaption><span>図6</span>　日本の倍率は、1年あまりで約4分の1になった</figcaption>
+
+<p>どれも月の末の数です。申し込みも増えましたが、つながった量がそれより速く増えました。出どころ: <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf">資源エネルギー庁の資料</a>（2026年11月20日）。倍率は当社の計算です。</p></figure>
+<p>日本の倍率は、2025年6月末の552倍から、2026年9月末の132倍まで下がりました。申し込みが減ったのではありません。2025年末からの9か月で、申し込みは約1.3倍、つながった量は約2.6倍になりました。</p>
+<h2>3. 1年の増え方 ― オーストラリア3.4倍、日本2.3倍</h2>
+<figure><figcaption><span>図7</span>　夕方に出した電気は、オーストラリアで3.4倍、日本で2.3倍</figcaption>
+
+<p>16時から21時に、大きな蓄電池が出した電気の1日平均です。7〜9月どうしをくらべました。同じ月でも、日本は夏、オーストラリアは冬です。出どころ: <a href="https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q3-2026.pdf">AEMO の報告書</a>（2026年10月）、送配電会社9社の公表の記録。倍率と日本の数は当社の計算です。</p></figure>
+<p>オーストラリアの東部と南部の大きな蓄電池は、2026年7〜9月の夕方に、1日平均1,090万kWhを出しました。夕方に作った電気の8.0%です。ガスの発電（5.1%）を、3か月ごとの数で初めて上回りました。</p>
+<p>日本の蓄電池は、1日平均で約76万kWhです。夕方に使う電気の、約0.13%にあたります。日本の平均的な家庭が1日に使う電気に直すと、オーストラリアは約99万世帯分、日本は約7万世帯分です。</p>
+<figure><figcaption><span>図8</span>　オーストラリアは、大きな蓄電所と、家の蓄電池の2つでためる</figcaption>
+
+<p>しくみの絵です。絵の大きさは、量を表していません。出どころ: <a href="https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q3-2026.pdf">AEMO の報告書</a>（2026年10月）。</p></figure>
+<p>オーストラリアは、国が家の蓄電池に補助を出しています。補助を受けた家の蓄電池は、2026年9月末に約48万台になりました。見本の家を調べた分析では、太陽光と蓄電池のある家が夕方に電線から買う電気は、太陽光だけの家より約4分の3少ない量でした。</p>
+<figure><figcaption><span>図9</span>　日本の蓄電池は、18時ごろの山が1年で約2.4倍の高さになった</figcaption>
+
+<p>7〜9月の平均です。色の付いた所が、くらべた16時から21時です。沖縄は入りません。出どころ: 送配電会社9社の公表の記録。数は当社の計算です。</p></figure>
+<p>日本の蓄電池も、夕方に集中して電気を出しています。いちばん多く出す時の大きさは、11万kWから26万kWになりました。</p>
+<h2>4. 1人あたりの大きさ ― 米国128W、英国108W、日本5W</h2>
+<p>人口の違う国の量は、そのまま並べても、大きいのか小さいのかが分かりません。そこで、つながった蓄電池の大きさを人口で割りました。Wは、一度に出せる電気の大きさです。1,000Wで1kWになります。</p>
+<figure><figcaption><span>図10</span>　つながった蓄電池を1人分に直すと、米国128W、英国108W、日本5W</figcaption>
+
+<p>数える蓄電池の範囲は、国どうしでそろえていません。英国は主に5,000kW以上、日本は高圧以上の物です。揚水発電所は、どの国にも入れていません。出どころ: <a href="https://assets.publishing.service.gov.uk/media/6a3ea00d30b491f55b3c4b3d/Grid-scale_battery_storage_statistics.pdf">英国政府の統計</a>（2026年6月30日）、<a href="https://www.osti.gov/servlets/purl/3827017">オークリッジ国立研究所の報告書</a>（2026年9月1日）、<a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf">資源エネルギー庁の資料</a>（2026年11月20日）、人口は <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest">英国</a>（2026年10月1日）・<a href="https://www.census.gov/newsroom/press-releases/2026/population-growth-slows.html">米国</a>（2026年1月27日）・<a href="https://www.stat.go.jp/data/jinsui/new.html">日本</a>（2026年12月21日）の統計。割り算は当社の計算です。</p></figure>
+<p>英国では、2025年の1年だけで230万kWが新しくつながりました。日本で2026年9月末までにつながった全部の、169万kWより多い量です。</p>
+<figure><figcaption><span>図11</span>　つながった蓄電池を人口で割ると、1人分の大きさになる</figcaption>
+
+<p>日本の2026年9月末の数です。家の中の蓄電池は入りません。絵の大きさは、量を表していません。出どころ: <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf">資源エネルギー庁の資料</a>（2026年11月20日）、<a href="https://www.stat.go.jp/data/jinsui/new.html">総務省の人口推計</a>（2026年12月21日）。割り算は当社の計算です。</p></figure>
+<figure><figcaption><span>図12</span>　日本の1人分は、1年9か月で約10倍になった</figcaption>
+
+<p>どれも月の末の数です。高圧以上の蓄電池を数えています。出どころ: <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf">資源エネルギー庁の資料</a>（2026年11月20日）、<a href="https://www.stat.go.jp/data/jinsui/new.html">総務省の人口推計</a>（2026年12月21日）。割り算は当社の計算です。</p></figure>
+<p>日本の1人分は、2024年12月末の1.4Wから、2026年9月末の13.8Wへ増えました。</p>
+<h2>この数字の読み方</h2>
+<p>割合や倍率の大きさは、良し悪しの順番ではありません。太陽光や風力の量も、ほかの発電所の種類も、国によって違います。このページでは、その違いまではくらべていません。</p>
+<p>日本がこの先、ほかの国と同じになると示す数でもありません。1つ1つの蓄電所の収入を示す数でもありません。</p>
+<h2>自分の計画で確かめること</h2>
+<ul><li>「申し込みが多い」という話だけで、混み具合を決めません。契約の申し込みまで進んだ量と、つながった量も見ます。</li><li>買う候補の案件が、調べてもらう段か、契約の段か、つながった段かを、送配電会社の書面で確かめます。</li><li>「◯倍に増えた」と聞いたら、もとの量を訊きます。もとが小さいほど、倍率は大きくなりやすいからです。</li><li>海外の稼ぎ方の話を聞いたら、日本の市場の決まりでも同じことができるかを確かめます。</li></ul>
+<p>つながる蓄電池が増えた後、海外で「待機の値段」がどう動いたかは「<a href="https://www.scix.co.jp/column-balancing-stats-abroad-cases">海外で蓄電池が増えた後、待機の値段はどうなったか</a>」にあります。日本の2MW（2,000kW）の蓄電所の稼ぎは「<a href="https://www.scix.co.jp/column-bess-earnings">2MW の蓄電所は、どこで、いくら稼げるか</a>」にあります。</p>
+<h2>数字の扱い</h2>
+<p>図の元の数と計算の式を、1つの Excel にまとめました。<br /><a href="https://www.scix.co.jp/files/market-data/world-bess-2026.xlsx">元の数と式をダウンロード（Excel）</a></p>
+<ul><li>日本の夕方の数は、送配電会社9社が公表する30分ごとの記録を、当社が足しました。「蓄電池」の欄に入っている分です。沖縄は入りません。四国は、2025年7月2日まで蓄電池の欄が空です。</li><li>カリフォルニアの15%は、運営機関の報告書の数です。家の軒数は、丸める前の割合（日本は0.0471%）で計算しました。</li><li>第1章の夕方は17時〜22時、第3章の夕方は16時〜21時です。くらべる国の報告書の時間に合わせました。</li><li>割合は、オーストラリアが発電した電気、日本とカリフォルニアが使った電気に対する数です。</li><li>日本の申し込みは「接続検討」（つなげるかを調べてもらう段）の量です。国の資料も、全部がつながるわけではないと書いています。米国の申し込みは、7億4,900万kWのほぼ全部が蓄電池です。</li><li>英国の人口は2025年の年央、米国の人口は2025年7月1日の数です。日本は、2025年と2026年の12月の数を使いました。</li><li>家庭の電気の量は、環境省の調査の1年4,008kWh（2025年4月からの1年・速報）を365で割りました。</li><li>全部、過去の数です。これからの量を示すものではありません。</li></ul>
+<h2>出典</h2>
+<ul><li>カリフォルニアの電力網の運営機関（CAISO）市場監視部門「2025 Special Report on Battery Storage」2026年10月28日 <a href="https://www.caiso.com/documents/2025-special-report-on-battery-storage-oct-28-2026.pdf">https://www.caiso.com/documents/2025-special-report-on-battery-storage-oct-28-2026.pdf</a></li><li>ドイツのエネルギー機関（dena）「Analyse Großbatteriespeicher」2026年2月 <a href="https://www.dena.de/fileadmin/dena/Publikationen/PDFs/2026/Analyse_Grossbatteriespeicher_UA.pdf">https://www.dena.de/fileadmin/dena/Publikationen/PDFs/2026/Analyse_Grossbatteriespeicher_UA.pdf</a></li><li>ドイツの連邦ネットワーク庁 SMARD 蓄電池の申し込みの解説 2026年8月20日 <a href="https://www.smard.de/page/home/topic-article/444/221208/entwicklung-bei-uenb-und-vnb">https://www.smard.de/page/home/topic-article/444/221208/entwicklung-bei-uenb-und-vnb</a></li><li>米国のローレンス・バークレー国立研究所「Queued Up: 2026 Edition」2026年6月 <a href="https://eta-publications.lbl.gov/sites/default/files/2026-06/queued_up_2026_edition.pdf">https://eta-publications.lbl.gov/sites/default/files/2026-06/queued_up_2026_edition.pdf</a></li><li>米国のオークリッジ国立研究所「U.S. Hydropower Market Report (2026 Edition)」2026年9月1日（蓄電池のつながった量） <a href="https://www.osti.gov/servlets/purl/3827017">https://www.osti.gov/servlets/purl/3827017</a></li><li>オーストラリアの電力網の運営機関（AEMO）「Quarterly Energy Dynamics Q3 2026」2026年10月 <a href="https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q3-2026.pdf">https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q3-2026.pdf</a></li><li>英国政府のエネルギー省（DESNZ）「Grid-scale battery storage statistics」2026年6月30日 <a href="https://assets.publishing.service.gov.uk/media/6a3ea00d30b491f55b3c4b3d/Grid-scale_battery_storage_statistics.pdf">https://assets.publishing.service.gov.uk/media/6a3ea00d30b491f55b3c4b3d/Grid-scale_battery_storage_statistics.pdf</a></li><li>資源エネルギー庁 次世代電力系統ワーキンググループ 資料2 2026年11月20日 <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf">https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf</a></li><li>電力広域的運営推進機関「全国及び供給区域ごとの需要想定（2026年度）」2026年1月21日（2025年度の夏の最大の電気） <a href="https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf">https://www.occto.or.jp/assets/news/juyousoutei/260121_juyousoutei_r1.pdf</a></li><li>英国の国家統計局（ONS）人口の推計 2026年10月1日 <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest">https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest</a></li><li>米国の国勢調査局 人口の推計 2026年1月27日 <a href="https://www.census.gov/newsroom/press-releases/2026/population-growth-slows.html">https://www.census.gov/newsroom/press-releases/2026/population-growth-slows.html</a></li><li>総務省統計局「人口推計」2026年12月21日 <a href="https://www.stat.go.jp/data/jinsui/new.html">https://www.stat.go.jp/data/jinsui/new.html</a></li><li>環境省「令和7年度 家庭部門のCO2排出実態統計調査」速報値 2026年10月 <a href="https://www.env.go.jp/content/000437254.pdf">https://www.env.go.jp/content/000437254.pdf</a></li><li>エリア需給実績（一般送配電事業者9社）2025年1月〜2026年11月。当社が数えました</li></ul>
+
+</div>
+<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-world-bess">https://www.scix.co.jp/column-world-bess</a></p>]]></content:encoded>
+<category>世界の蓄電所と、日本のいま,系統用蓄電池,蓄電所</category>
+<dc:creator>中島 晋也</dc:creator>
+<dc:language>ja</dc:language>
+<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
+<media:status>active</media:status>
+</item>
 <item>
 <title>電気の値段（卸電力）の地域差</title>
 <link>https://www.scix.co.jp/column-price-by-area</link>
@@ -1109,61 +1191,6 @@
 
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-cubicle-transformer-efficiency">https://www.scix.co.jp/column-cubicle-transformer-efficiency</a></p>]]></content:encoded>
-<category>蓄電所の設備,系統用蓄電池,蓄電所</category>
-<dc:creator>中島 晋也</dc:creator>
-<dc:language>ja</dc:language>
-<media:thumbnail url="https://www.scix.co.jp/img/ogp-m.png" />
-<media:status>active</media:status>
-</item>
-<item>
-<title>キュービクルと変圧器の災害対策 ― 地震・浸水・雪・塩で守る所</title>
-<link>https://www.scix.co.jp/column-cubicle-transformer-disaster</link>
-<guid>https://www.scix.co.jp/column-cubicle-transformer-disaster</guid>
-<description><![CDATA[キュービクルと変圧器の災害対策は、土地の災害を先に伝え、震度・かさ上げ・さび止めを注文書に書くことです。地震の留め方、水の線（箱の底から15cm）、雪と塩、仕様を足した時の値段と日数を見ます。]]></description>
-<pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
-<content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="キュービクルと変圧器の災害対策 ― 地震・浸水・雪・塩で守る所" />
-<p>電池の火事への備えは、よく話に出ます。受変電の箱の備えは、後回しになりがちです。けれど、箱が水に浸かれば、電池が無事でも売上は0円です。</p>
-<h2>1. 地震は、足元の留め方と上の揺れで決まります</h2>
-<p>箱や変圧器の強さは、設計用標準震度という数で頼みます。どれだけの横揺れに耐える留め方をするか、という数です。天気予報の「震度5強」とは別の物です。</p>
-<p>箱を作る日東工業は、2026年8月の技術資料で範囲を示しています。標準の品は、この数が1.0です。地面に直に置くなら、いちばん上の耐震のクラスでも1.0で足ります。ビルの屋上なら2.0が要ります。蓄電所は地面に置くので、標準の品で足りることが多くなります。</p>
-<figure><figcaption><span>図2</span>　地面に置くか屋上に置くかで、要る数は2倍違う</figcaption>
-
-<p>同じいちばん上のクラスで、1階は1.0、中間の階は1.5、屋上は2.0。</p></figure>
-<p>気をつけるのは、変圧器の重さです。同じ資料の範囲は、箱の中の変圧器が500kVA（kVAは変圧器の大きさの単位）以下の時です。750kVA以上を箱に載せる時は、試験で確かめられないので対応できない、としています。これは日東工業の箱の話です。ほかの会社の範囲は、同じ問いで訊きます。</p>
-<p>外に置く2,000kVAの変圧器は、基礎に留めるボルトが命綱です。5トンの重さが横へ動くと、つないだ電線がちぎれます。電線には、少したるみのある曲がる導体を使い、揺れを逃がします。</p>
-<p>上の揺れも抑えます。変圧器の下に、振動を消すゴムを敷くことがあります。このゴムがあると、地震で上が大きく振れます。箱の中に入れた変圧器を強く守る時は、上をワイヤーや鉄の金具で箱に留めます。</p>
-<p>静岡県のように、1.2倍で計算する地域もあります。注文書には、数と一緒に、置く市町村を書きます。</p>
-<h2>2. 水は、箱の底から15cmが1つの線です</h2>
-<p>キュービクルは、密閉の箱に見えて、熱を逃がす口があります。水は中へ入ります。</p>
-<p>東京の基準では、電気の通る所を、箱の底から15cm以上の高さに付けます。逆に言えば、それより深い水が入ると、電気の通る所に届くおそれがあります。国の省令も、変電設備を、水が入るおそれのない位置に置くよう求めています。市町村が条例を作る時の基準です。</p>
-<figure><figcaption><span>図3</span>　箱の底から15cm。水がここを超えると止まる</figcaption>
-
-<p>土台を上げた分だけ、線も上がります。</p></figure>
-<p>手は、土台を高くすることです。市町村の浸水の地図で、想定の深さを見ます。50cmの水が来る土地で、土台が20cmなら、水は箱の中へ30cm入ります。土台を高くすると、点検の人が立つ台も要ります。扉の前に同じ高さの床を作るお金まで、見積もりに入れます。</p>
-<p>一度浸かった箱は、乾かしても元に戻りません。泥の中の塩分と水気が、部品の間に残るからです。箱ごと替えると、特殊な仕様なら6〜10か月待ちます（<a href="https://www.scix.co.jp/column-cubicle-transformer-supply">55-6</a>）。かさ上げで損がどれだけ減るかは、<a href="https://www.scix.co.jp/column-hazard-eal-calc">36-2</a> に計算があります。</p>
-<h2>3. 雪と塩は、注文の前に住所を伝えます</h2>
-<p>日本電機工業会は2026年3月に、太陽光むけの変圧器の選び方を出しました。屋外で電圧を上げる点は、蓄電所も同じです。薦めている事を、4つに直します。</p>
-<ul><li>置く場所の住所と環境を、メーカーに伝えます。海の近く・雪の多い所・さびやすい所は、とくに書きます。</li><li>さび止めを指定します。例えば、変圧器のタンクを溶融亜鉛めっきにします。鉄を亜鉛の湯に浸けて守る方法です。</li><li>塩の来る所では、箱の中に入れて塩害用のフィルターを付けるか、建物の中に置きます。</li><li>届いてから動かすまでの間も、保管して点検します。</li></ul>
-<p>雪は、換気の口をふさぎます。積もる高さより上に口があるか、屋根の雪が落ちる所に扉が無いかを見ます。扉の前に雪が積もると、事故の日に開きません。</p>
-<p>塩は、ゆっくり効きます。電気の通る所の表面に塩と湿気が付くと、電気が表面を伝って流れます。はじめは小さな音や焦げた跡です。見回りで見つければ、拭き取りで済みます。海の近くでは、この掃除を年の計画に入れます。</p>
-<p>災害の後に電気を戻す順も、先に決めておきます。水が引いても、すぐにスイッチを入れません。箱の中がぬれたまま入れると、電気が水を伝って流れ、機器を壊します。電気主任技術者（電気の安全を見る資格の人）が、乾き具合と、電気が漏れないかを測ります。入れてよいと言うまで待ちます。電話の番号と順番を、1枚の紙にして箱の扉の内側に貼ります。</p>
-<h2>4. 仕様を足すと、値段と日数が動きます</h2>
-<p>塩や寒さの仕様は、標準の品ではありません。小川電機は、塩害や寒い土地の仕様なら、納期をさらに1〜2か月長く見るよう薦めています。</p>
-<p>足す仕様は、注文の前に全部決めます。工場で組み始めてから「海が近い」と伝えると、作り直しになります。費用は、安い順に「場所を変える」「土台を上げる」「仕様を足す」です。土地を選ぶ段階なら、いちばん安い手が使えます。</p>
-<p>保険も合わせて見ます。地震と津波は、ふつうの火災保険では出ません（<a href="https://www.scix.co.jp/column-hazard-eal-quake">36-3</a>）。水や雪の損は、契約の中身で変わります。対策の図面を保険の会社に見せ、保険料が変わるかを訊きます。</p>
-<h2>自分の会社で確かめること</h2>
-<ul><li>施工会社に、設計用標準震度の数と、変圧器を留めるボルトの計算書をもらいます。</li><li>市町村の浸水の地図で深さを見て、施工会社に、土台の高さと電気の通る所の高さを足した図を頼みます。</li><li>メーカーに、置く住所を伝え、塩・雪・寒さの仕様で、値段がいくら、納期が何か月増えるかを訊きます。</li></ul>
-<p>置き場が決まったら、役所への手続きです。どこへ、いつまでに出すかを、<a href="https://www.scix.co.jp/column-cubicle-transformer-law">55-5</a> で1枚の地図にします。</p>
-
-<p><b>COLUMN 55</b>この連載は22本です。いま読んだのは13本目です。</p><a href="https://www.scix.co.jp/column-cubicle-transformer-law"><span><span>次に読む　55-5 法律</span><span>蓄電所の設備にかかる法律</span></span><span>→</span></a><ul><li><a href="https://www.scix.co.jp/column-cubicle-transformer"><span><span>COLUMN 55 全体</span><span>蓄電所の受変電設備とPCS</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-cubicle"><span><span>55-2 箱の役目</span><span>蓄電所のキュービクルとは</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-protection"><span><span>55-8 単独運転</span><span>単独運転とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-standards"><span><span>55-9 JIS・認定</span><span>キュービクルのJISとIEC、推奨品と認定品</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-ehv"><span><span>55-10 特別高圧</span><span>特別高圧の蓄電所の受変電設備</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-transformer"><span><span>55-3 損失</span><span>2,000kVAの変圧器の損失</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-efficiency"><span><span>55-13 省エネ基準</span><span>トップランナー変圧器の2026年4月の基準</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-life"><span><span>55-11 寿命</span><span>油入変圧器の寿命は何年か</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-inrush"><span><span>55-12 突入電流</span><span>励磁突入電流とは</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-grounding"><span><span>55-17 接地</span><span>変圧器のB種接地と混触防止板</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-siting"><span><span>55-4 搬入</span><span>変圧器とキュービクルの搬入</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-clearance"><span><span>55-15 離隔</span><span>キュービクルの離隔距離と点検の広さ</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-disaster"><span><span>55-14 災害<span>いまの頁</span></span><span>キュービクルと変圧器の災害対策</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-law"><span><span>55-5 法律</span><span>蓄電所の設備にかかる法律</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-oil"><span><span>55-16 油とPCB</span><span>トランスの絶縁油は危険物か</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-renewal"><span><span>55-18 替え時</span><span>キュービクルと変圧器の点検と替え時</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-supply"><span><span>55-6 納期</span><span>変圧器とキュービクルの納期</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-world"><span><span>55-19 世界の不足</span><span>世界の変圧器不足</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-import"><span><span>55-20 海外製</span><span>海外製の変圧器とキュービクル</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-future"><span><span>55-7 一体型</span><span>キュービクルとPCSと変圧器は1つの箱になるか</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-monitoring"><span><span>55-21 監視</span><span>変圧器とキュービクルを止めずに見る</span></span></a></li><li><a href="https://www.scix.co.jp/column-cubicle-transformer-sst"><span><span>55-22 次の形</span><span>変圧器の次の形</span></span></a></li></ul>
-
-<h2>数字の扱い</h2>
-<ul><li>震度の数と範囲は、日東工業のBQ-2026-10（2026年8月）。耐震クラスSで、地階と1階が1.0、中間階が1.5、上層階・屋上が2.0。元は日本建築センターの「建築設備耐震設計・施工指針 2014年度版」。箱の全体が重いと、この表から外れる場合がある。端子の揺れは、油入の変圧器で片側30mm以内に抑える指針がある。</li><li>静岡県の1.2は、同じ資料が引く「静岡県建築構造設計指針」の地震地域係数。</li><li>上を留める話は、同じ資料の、防振ゴム付きの変圧器を耐震強化で納める時の説明（50kVA以下は除く）。</li><li>15cmは、東京消防庁の告示（昭和50年第11号）。同じか、それより上の水を防ぐ手立てがあれば、この限りでないとも書く。水が入らない位置は、対象火気設備等の省令の第16条第5号。水の例は、50cm−20cm＝30cmの引き算。</li><li>1〜2か月は、小川電機の記事（2026年2月4日）。</li><li>「元に戻りません」は、浸かった箱は替えるのが基本という当社の見方。使えるかの判断は、メーカーと主任技術者がする。</li></ul>
-<h2>出典</h2>
-<ul><li>2026トップランナー変圧器搭載時の耐震仕様 BQ-2026-10（日東工業・2026年8月）<a href="https://ntec.nito.co.jp/news/pdf/0000005358.pdf">https://ntec.nito.co.jp/news/pdf/0000005358.pdf</a></li><li>キュービクル式変電設備等の基準（昭和50年10月1日 消防庁告示第11号・東京都例規集）<a href="https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00004303.html">https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00004303.html</a></li><li>対象火気設備等の条例の基準を定める省令 第16条第5号（e-Gov 法令検索）<a href="https://laws.e-gov.go.jp/law/414M60000008024">https://laws.e-gov.go.jp/law/414M60000008024</a></li><li>太陽光発電用昇圧変圧器の選定にあたっての留意事項（日本電機工業会・2026-03-05）<a href="https://www.jema-net.or.jp/engineering/transformer/s9lkug0000004xa4-att/selectionnotesforPVs.pdf">https://www.jema-net.or.jp/engineering/transformer/s9lkug0000004xa4-att/selectionnotesforPVs.pdf</a></li><li>キュービクルの納期の推移（小川電機 電材ゼウス・2026-02-04）<a href="https://denzai-zeus.com/ogawa-news/kyu-bikurunouki3">https://denzai-zeus.com/ogawa-news/kyu-bikurunouki3</a></li><li>2026年3月現在の最新キュービクルの納期（小川電機 電材ゼウス・2026-03-18）<a href="https://denzai-zeus.com/ogawa-news/saisinkyu-bikurunouki">https://denzai-zeus.com/ogawa-news/saisinkyu-bikurunouki</a></li></ul>
-
-</div>
-<p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-cubicle-transformer-disaster">https://www.scix.co.jp/column-cubicle-transformer-disaster</a></p>]]></content:encoded>
 <category>蓄電所の設備,系統用蓄電池,蓄電所</category>
 <dc:creator>中島 晋也</dc:creator>
 <dc:language>ja</dc:language>
