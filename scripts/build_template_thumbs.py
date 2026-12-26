@@ -13,10 +13,12 @@ import glob
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,6 +42,16 @@ def sha(path: str) -> str:
 def stale(paths: list) -> list:
     m = manifest()
     return [p for p in paths if m.get(base(p)) != sha(p) or not os.path.isfile(os.path.join(OUT, base(p) + ".webp"))]
+
+
+def howto_first(path: str) -> bool:
+    """Excel の1枚目のシートの名前が「使い方」か（頁の文は書式の題で始まる物があり、文だけでは分からない）。"""
+    try:
+        with zipfile.ZipFile(path) as z:
+            m = re.search(r'<sheet [^>]*name="([^"]+)"', z.read("xl/workbook.xml").decode("utf-8"))
+        return bool(m) and m.group(1).startswith("使い方")
+    except (OSError, KeyError, zipfile.BadZipFile):
+        return False
 
 
 def face(pngs: list, out: str) -> bool:
@@ -93,8 +105,9 @@ def make(paths: list, pdf_dir: str = "") -> list:
                 subprocess.run([pp, "-r", "110", "-png", "-f", "1", "-l", "4" if p.endswith(".xlsx") else "1", pdf, os.path.join(t, "p")], capture_output=True)
             pngs = sorted(glob.glob(os.path.join(t, "p-*.png")))
             if p.endswith(".xlsx") and len(pngs) > 1:   # 「使い方」のシートでなく、書き込む表を見せる
+                first = howto_first(os.path.join(ROOT, p))
                 txt = subprocess.run([shutil.which("pdftotext") or "true", "-l", "4", "-layout", pdf, "-"], capture_output=True, text=True).stdout.split("\f")
-                pngs = [x for i, x in enumerate(pngs) if i >= len(txt) or not txt[i].strip().startswith("使い方")] or pngs
+                pngs = [x for i, x in enumerate(pngs) if not (first and i == 0) and (i >= len(txt) or not txt[i].strip().startswith("使い方"))] or pngs
             ok = face(pngs, os.path.join(t, "o.png"))
             ok = ok and not subprocess.run([cw, "-quiet", "-q", "72", os.path.join(t, "o.png"), "-o", os.path.join(OUT, b + ".webp")], capture_output=True).returncode
             return sha(p) if ok else ""

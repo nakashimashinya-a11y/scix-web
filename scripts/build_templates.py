@@ -316,7 +316,7 @@ JS = """
     document.getElementById('tp-clear').hidden=!who&&!kw.length;
   }
   q('.tp-who button').forEach(function(b){ b.addEventListener('click',function(){ var w=b.getAttribute('data-who'); who=who===w?'':w; box.value=''; draw(); try{history.replaceState(null,'',who?'#'+b.id:location.pathname+location.search)}catch(_){}} ) });
-  box.addEventListener('input',draw);
+  box.addEventListener('input',function(){ if(box.value.trim()&&who){ who=''; try{history.replaceState(null,'',location.pathname+location.search)}catch(_){} } draw() });
   document.getElementById('tp-clear').addEventListener('click',function(){ who=''; box.value=''; draw(); try{history.replaceState(null,'',location.pathname+location.search)}catch(_){} });
   var h=location.hash&&document.getElementById(location.hash.slice(1));
   if(h&&h.getAttribute('data-who')) who=h.getAttribute('data-who');
