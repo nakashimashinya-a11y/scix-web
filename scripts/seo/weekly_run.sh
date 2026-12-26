@@ -333,9 +333,9 @@ run_structure() {
   git reset -q 2>/dev/null
   N_CHANGES="$(mj 'c=j.get("changes"); print(len(c) if isinstance(c, list) else 0)' 2>/dev/null)"
   case "$N_CHANGES" in ''|*[!0-9]*) fail "マニフェスト changes.json を読めない（JSON が壊れている）" ;; esac
-  if [ "$N_CHANGES" = "0" ] || ! git status --porcelain --untracked-files=all | grep -q . ; then
+  if [ "$N_CHANGES" = "0" ] || [ -z "$(git status --porcelain --untracked-files=all)" ]; then
     REASON="$(mj 'print(j.get("no_change_reason") or "理由の記載なし")' 2>/dev/null)"
-    if [ "$N_CHANGES" = "0" ] && git status --porcelain --untracked-files=all | grep -q . ; then
+    if [ "$N_CHANGES" = "0" ] && [ -n "$(git status --porcelain --untracked-files=all)" ]; then
       log "マニフェストは 0 件。作業ツリーに残っている差分は焼き直しだけ＝公開も PR もしない: $(git status --porcelain --untracked-files=all | head -5 | tr '\n' ' ')"
     fi
     log "今月は構成の変更なし: $REASON"
@@ -350,7 +350,7 @@ run_structure() {
     || fail "検査で止めた: $(grep -- '^ -' "$RUN_DIR/guard.log" | head -5 | tr '\n' ' ')"
   ROUTE="publish"
   grep -q '^経路: 自動公開' "$RUN_DIR/guard.log" || ROUTE="pr"
-  git status --porcelain --untracked-files=all -- header.js | grep -q . && ROUTE="pr"
+  [ -z "$(git status --porcelain --untracked-files=all -- header.js)" ] || ROUTE="pr"
   [ "$(mj 'print(int(any(c.get("class") == "nav" or "header.js" in (c.get("files") or []) for c in j.get("changes") or [])))' 2>/dev/null)" = "0" ] || ROUTE="pr"
   log "検査 OK。経路: ${ROUTE}（$(grep '^経路:' "$RUN_DIR/guard.log" | tail -1)）"
   TITLE="$(mj 'print(str(j.get("proposal_title") or (j.get("summary_lines") or ["構成の見直し"])[0])[:64])')"
@@ -533,7 +533,8 @@ run_claude "$PROMPT" "$WT/scripts/seo/weekly_prompt.md"
 [ -s "$RUN_DIR/changes.json" ] || fail "マニフェスト changes.json が無い"
 cd "$WT" || fail "作業ツリーへ移動できない"
 git reset -q 2>/dev/null   # Claude が git add していても、こちらで add し直す
-if ! git status --porcelain --untracked-files=all | grep -q . ; then
+# 差分の有無は変数に受けて見る（`| grep -q .` は、変わったファイルが多いと pipefail の下で「差分なし」と読む）
+if [ -z "$(git status --porcelain --untracked-files=all)" ]; then
   REASON="$(mj 'print(j.get("no_change_reason") or "理由の記載なし")' 2>/dev/null)"
   log "今回（${LABEL}）は変更なし: $REASON / $(idea_line)"
   applog "scix.co.jp ${LABEL} ${TODAY}: 変更なし（${REASON}）"
