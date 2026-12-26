@@ -529,6 +529,19 @@
 <script>
 var intake = window.ScixIntake.mount({ lang: 'en', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
 
+// 上の箱は買う方向けの案内なので、「売りたい」を選んだ時は売る方向けの文に替える（別の用件を選び直したら戻す）
+var boxHtml = null;
+function topBox(selling) {
+  var box = document.querySelector('.scix-hub-cta[data-cta="contact-market"]');
+  if (!box) return;
+  if (boxHtml === null) boxHtml = box.innerHTML;
+  if (!selling) { box.innerHTML = boxHtml; return; }
+  var p = box.querySelectorAll('p'), a = box.querySelector('a.btn-primary');
+  if (p[0]) p[0].textContent = 'Selling a project';
+  if (p[1]) p[1].textContent = 'Choose “Sell” below and tell us your asking price, and how and when you would hand the project over. If you have the connection study reply, please attach it. We buy the project ourselves or introduce a buyer.';
+  if (a) a.remove();
+}
+
 function toggleChip(el) {
   var chips = document.querySelectorAll('.chip');
   for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
@@ -536,6 +549,7 @@ function toggleChip(el) {
   var input = el.querySelector('input');
   input.checked = true;
   intake.choose(input.getAttribute('data-intent') || 'other');
+  topBox(input.getAttribute('data-intent') === 'seller');
   setInquiryMissing(false);
 }
 
