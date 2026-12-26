@@ -72,7 +72,7 @@ CLUSTERS = {
            "cubicle-transformer cubicle-transformer-cubicle cubicle-transformer-transformer cubicle-transformer-siting "
            "cubicle-transformer-law cubicle-transformer-supply cubicle-transformer-future cubicle-transformer-protection cubicle-transformer-standards cubicle-transformer-ehv cubicle-transformer-efficiency cubicle-transformer-life cubicle-transformer-inrush cubicle-transformer-grounding cubicle-transformer-clearance cubicle-transformer-disaster cubicle-transformer-oil cubicle-transformer-renewal cubicle-transformer-world cubicle-transformer-import cubicle-transformer-monitoring cubicle-transformer-sst"),
     "C9": ({"ja": "/qa", "en": "/en/market-entry-guide", "zh": "/zh-guide-japan-bess-market"},
-           " ".join(["somosomo somosomo-2 somosomo-3 somosomo-4 somosomo-5 somosomo-6 somosomo-7 somosomo-nuclear somosomo-8 somosomo-9 somosomo-10 somosomo-11 somosomo-12 somosomo-13 somosomo-14 somosomo-15 somosomo-16 somosomo-17 somosomo-18 somosomo-19 somosomo-20"] + [f"somosomo-{i}" for i in range(2, 21)])),
+           " ".join(["world-bess somosomo somosomo-2 somosomo-3 somosomo-4 somosomo-5 somosomo-6 somosomo-7 somosomo-nuclear somosomo-8 somosomo-9 somosomo-10 somosomo-11 somosomo-12 somosomo-13 somosomo-14 somosomo-15 somosomo-16 somosomo-17 somosomo-18 somosomo-19 somosomo-20"] + [f"somosomo-{i}" for i in range(2, 21)])),
 }
 LABEL = {"ja": "このテーマの全体像: ", "en": "The big picture on this topic: ", "zh": "本主题的全貌："}
 FONT = {"ja": "'Noto Sans JP',sans-serif", "en": "'Noto Sans JP',sans-serif", "zh": "'Noto Sans SC','Noto Sans JP',sans-serif"}

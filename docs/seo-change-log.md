@@ -10,6 +10,8 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-27 | /column-world-bess・/en/column-world-bess・/zh-column-world-bess（新しい頁・プレスリリースの段）と、その入口（近い話題の1行）を足した /column-somosomo・/column-balancing-stats-abroad-cases・/column-balancing-saturation-supply・/column-aggregators-overseas（日英中） | 中島さんの指示 2026-12-27（図を多く・やさしい言葉で・事実を確かめる）。世界の蓄電所と日本を、夕方の電気・つなぐ申し込み・1年の増え方・1人あたりの4章・図12枚で。表は置かず、元の数は Excel で渡す |
+| 2026-12-27 | 事実の言い切りの訂正（class: body。題・h1・住所は変えていない。説明は /column-tax と /column-bess-tax-basics-threshold〔日英〕だけ）: /column-land-zoning・-land-farmland・-buyer-check-site・-transfer・-merchant・-bess-tax-basics（-choice・-threshold・-timing も）・-tax・-buyer-structures-spc・/glossary・/qa（日英中の、当たる頁）・/guide-siting-risk・/guide-reading-tax-rules・/investors | 原本の字より強く書いていた所を、原本の範囲に直した: 調整区域は「置けない・許可できない」と書く自治体が15のうち9つ／名義の変更で時計を止める定めは見当たらない、まで／税の合計が同じなのは税の率が同じ時／税制改正大綱は12月に決まった物として書く／容量市場の約19%は計算の置き方を添える。14日以内の書き直しだが、誤りの訂正なので当てた |
 | 2026-12-27 | /glossary・/qa（どちらも /en/・用語集は /zh- も）・/guide-siting-risk・/column-om-downtime（/en/・/zh- も） | 誤りの訂正（class: body。題・説明・h1 は変えていない）: 調整区域の審査の基準について「公表した自治体は、まだ見当たらない」「今は許可が見込めません」の言い切りを、定めていない自治体が多い・市の条例の許可も要る市がある、に直した。止まった日の損の頁は、売上の低い月が季節だけでは決まらない事を足した。 | 
 | 2026-12-27 | /column-land-zoning（/en/・/zh- も） | 誤りの訂正（class: body。題・住所は変えていない・英語と中国語は説明も）: 「許可の基準を作った自治体は見つかりません」を直した。市の条例で許可の決まりを作った市（桐生市・神戸市）が在ったため。図2の札・答えの見出し・本文3段・数字の扱い・出典を直した。 | 
 | 2026-12-26 | /column-somosomo-16・/column-balancing-saturation-grid（どちらも /en/・/zh- も） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: somosomo-16 は、電池がふえると安く貯めて高く売る差が縮んだ豪州の実績を足し、3・4・7章と図1の字を直した。saturation-grid は、同時市場の「2030年代の前半を目安に」が国の資料に無い年なので外し、今の進め方に替えた |
