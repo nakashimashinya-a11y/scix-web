@@ -1561,6 +1561,16 @@
       ],
       "rows": [
         {
+          "slug": "world-bess",
+          "main": true,
+          "kind": "release",
+          "t": {
+            "ja": "世界の蓄電所と、日本をくらべる",
+            "en": "Japan's grid batteries and the world",
+            "zh": "世界的储能电站，与日本相比"
+          }
+        },
+        {
           "slug": "price-by-area",
           "main": true,
           "kind": "release",
