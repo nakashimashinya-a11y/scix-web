@@ -365,7 +365,7 @@
     <div class="hero-inner">
       <div class="hero-label">Contact</div>
       <h1 class="hero-title">Contact Us</h1>
-      <p class="hero-subtitle">For questions about grid-scale battery development rights, document requests, and more.<br>We will respond within 1 business day.<br><span style="opacity:0.75;">Tokyo (JST, UTC+9) · replies within Japan business hours</span></p>
+      <p class="hero-subtitle">Questions about buying, selling or investing in grid-scale battery projects.<br>As a rule, we reply within one business day.<br><span style="opacity:0.75;">Tokyo (JST, UTC+9) · replies within Japan business hours</span></p>
     </div>
   </div>
 </section>
@@ -381,13 +381,12 @@
       <!-- FORM -->
       <div class="form-card">
         <h2>Inquiry Form</h2>
-        <p class="form-lead">Please fill in the form below. A representative will contact you after reviewing your inquiry.</p>
 
         <form id="contactForm" action="/api/contact" method="POST">
           <!-- Inquiry Type -->
           <div class="inquiry-types">
             <label>Inquiry Type<span class="required">*</span></label>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Sell (project / land / rights)" data-intent="seller" required>Sell (project / land / rights)</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Sell (project / rights)" data-intent="seller" required>Sell (project / rights)</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Buy" data-intent="buyer">Buy</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="Other (media, suppliers, partnership, referral)" data-intent="other">Other (media, suppliers, partnership, referral)</span>
             <p class="inquiry-error" id="inquiryError" role="alert" hidden>Please choose one inquiry type.</p>

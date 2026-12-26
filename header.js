@@ -785,7 +785,8 @@
     [/Register free to see prices and documents?/g, 'See prices and documents'],
     [/Register (?:on|for) Chikudensho Market/g, 'Open Chikudensho Market'],
     [/Sign up free/g, 'Go to Chikudensho Market'],
-    [/免费注册蓄电所市场/g, '打开蓄电所市场']
+    [/免费注册蓄电所市场/g, '打开蓄电所市场'],
+    [/蓄电所市场免费注册后查看/g, '蓄电所市场查看']
   ];
   function mktCtaText() {
     if (!MKT_ME || !document.body) return;

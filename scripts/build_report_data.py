@@ -562,9 +562,9 @@ def jepx_section(data, lang, base, latest_doc, csv_href, area_order, area_names)
     src = src_line(data["latest"]["iss"]["src"].get("jepx", ""), [("JEPX スポット市場" if lang == "ja" else "JEPX spot market", JEPX_URL)], lang)
     src2 = src_line(data["latest"]["iss"]["src"].get("spread", ""), [("JEPX スポット市場" if lang == "ja" else "JEPX spot market", JEPX_URL)], lang)
     dl = f'<a class="rd-dl" href="{csv_href}" download>{"CSV をダウンロード（月×エリア・全指標）" if lang == "ja" else "Download CSV (month × area, all measures)"}</a>'
-    h = {"ja": ("②卸電気（JEPX）｜エリア別の月平均と値差", "エリアごとの推移", f"月平均（{unit}）", f"4時間の値差（{unit}）", f"2時間の値差（{unit}）",
+    h = {"ja": ("卸電気（JEPX）｜エリア別の月平均と値差", "エリアごとの推移", f"月平均（{unit}）", f"4時間の値差（{unit}）", f"2時間の値差（{unit}）",
                 f"{ym_label(last)}のエリア別の数字（{unit}）", "定義"),
-         "en": ("② Wholesale electricity (JEPX): monthly averages and spreads by area", "Trend by area", f"Monthly average ({unit})",
+         "en": ("Wholesale electricity (JEPX): monthly averages and spreads by area", "Trend by area", f"Monthly average ({unit})",
                 f"4-hour spread ({unit})", f"2-hour spread ({unit})", f"Figures by area for {ym_label(last, 'en')} ({unit})", "Definitions")}[lang]
     issue_link = f'<a href="{base}/{rec_last["issue"]}#s{rec_last.get("sec") or "17"}">{esc(issue_label(rec_last["issue"], lang))}</a>'
     latest = latest_jepx_sentence(lang, last, area_names[sysn], v(last, sysn, "avg"), v(last, sysn, "s4"), unit, "JEPX スポット市場" if lang == "ja" else "JEPX spot market")
@@ -628,7 +628,7 @@ def cap_lda_section(data, lang, base, latest_doc, csv_cap, csv_lda, area_only=No
         cap_latest = latest_cap_sentence("ja", rows[-1][0], area_only, rows[-1][j], area_only, rows[-1][j], unit, "OCCTO", area_only=area_only)
         note = "（このエリアの列を抜き出して表と図にしました）"
         return f"""<section class="md" id="capacity"><div class="container rp-body">
-  <h2 class="md-h">③容量市場（OCCTO）｜{esc(area_only)}のエリアプライス</h2>
+  <h2 class="md-h">容量市場（OCCTO）｜{esc(area_only)}のエリアプライス</h2>
   {cap_latest}
   <p>{esc(intro)}</p>
   <div class="rd-two"><div class="rd-card"><h3>実需給年度ごとの約定価格（{esc(unit)}）</h3>{chart}</div><div>{tbl}</div></div>
@@ -662,10 +662,10 @@ def cap_lda_section(data, lang, base, latest_doc, csv_cap, csv_lda, area_only=No
              "en": "Battery and pumped hydro capacity in the Long-Term Decarbonization Power Source Auction (10,000 kW)"}
     lda_tbl = table([esc(x) for x in lh], [[esc(c) for c in r] for r in lrows], [["", "", f"lda|{r[0]}|{r[1]}"] for r in lrows], caption=H_LDA[lang]) if lang == "ja" else \
         table([esc(x) for x in lh], [[esc(c) for c in r] for r in lrows], [["", "", f"lda|{i}"] for i, r in enumerate(lrows)], caption=H_LDA[lang])
-    H = {"ja": ("③容量市場（OCCTO）｜メインオークションと長期脱炭素電源オークション", f"メインオークションのエリアプライス（{unit}）",
+    H = {"ja": ("容量市場（OCCTO）｜メインオークションと長期脱炭素電源オークション", f"メインオークションのエリアプライス（{unit}）",
                 f"{last[0]}のエリアプライス（{unit}）", "長期脱炭素電源オークションの蓄電池・揚水の約定容量（万kW）",
                 "CSV をダウンロード（エリアプライス）", "CSV をダウンロード（約定容量）", "載った号"),
-         "en": ("③ Capacity market (OCCTO): main auction and the Long-Term Decarbonization Power Source Auction",
+         "en": ("Capacity market (OCCTO): main auction and the Long-Term Decarbonization Power Source Auction",
                 f"Main auction area prices ({unit})", f"Area prices for {last[0]} ({unit})",
                 "Battery and pumped hydro capacity in the Long-Term Decarbonization Power Source Auction (10,000 kW)",
                 "Download CSV (area prices)", "Download CSV (contracted capacity)", "Issue")}[lang]
@@ -695,7 +695,7 @@ def eprx_section(data, lang, base, latest_doc, csv_href, months):
     """①需給調整市場。SHOW_EPRX のときは推移の表と図、出さないときは号へのリンクだけ。"""
     sec3 = sec_by(latest_doc, r"^①")
     intro = sentences(first_p(sec3), 1, lang)
-    head_t = "①需給調整市場（EPRX）" if lang == "ja" else "① Balancing market (EPRX)"
+    head_t = "需給調整市場（EPRX）" if lang == "ja" else "Balancing market (EPRX)"
     if not SHOW_EPRX:
         links = "".join(f'<a href="{base}/{m["key"]}#s{data.get("secmap", {}).get(m["key"]) or "17"}">{esc(issue_label(m["key"], lang))}</a>'
                         for m in months)
@@ -885,7 +885,7 @@ def render_data(br, data, months, lang, has_en):
         if SHOW_EPRX:
             desc = "需給調整市場（EPRX）の商品ごとの応札倍率・平均落札価格、" + desc
         label = "毎月更新・出典つき・CSV あり"
-        toc = [("#jepx", "②卸電気"), ("#capacity", "③容量市場")] + ([("#eprx", "①需給調整市場")])
+        toc = [("#jepx", "卸電気"), ("#capacity", "容量市場")] + ([("#eprx", "需給調整市場")])
         crumbs = [("ホーム", "/"), ("市場ノート", "/research"), ("市場データ", path)]
         cite = br.bmd.cite_html("ja", h1, br.BASE + path, _MOD["date"],
                                 '<p>数字は公表データと当社の記録の集計です。値差は1kWh あたりの価格の差で、実際の収益を示すものではありません。'
@@ -901,7 +901,7 @@ def render_data(br, data, months, lang, has_en):
         if len(desc) > 155:
             desc = desc[:154].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
         label = "Updated monthly · Sources cited · CSV"
-        toc = [("#jepx", "② Wholesale (JEPX)"), ("#capacity", "③ Capacity (OCCTO)"), ("#eprx", "① Balancing (EPRX)")]
+        toc = [("#jepx", "Wholesale (JEPX)"), ("#capacity", "Capacity (OCCTO)"), ("#eprx", "Balancing (EPRX)")]
         crumbs = [("Home", "/en"), ("Market Notes", "/en/research"), ("Market data", path)]
         cite = br.bmd.cite_html("en", h1, br.BASE + path, _MOD["date"],
                                 '<p>The figures are tallies of published data and our own records. The price spread is a difference in price per kWh and does not show actual revenue. '
@@ -954,17 +954,16 @@ EN_CTA = """<section class="cta"><div class="container">
 
 
 def area_quotes(months, docs, area):
-    """号の②③の節の文のうち、そのエリアに触れた文（言い換えない）と、その節へのリンク。①は SHOW_EPRX のときだけ。"""
+    """いちばん新しい号（months の先頭）の②③の節の文のうち、そのエリアに触れた文（言い換えない）と、その節へのリンク。①は SHOW_EPRX のときだけ。
+    前の号の数字は同じ頁の表と図にあるので、抜き書きは重ねない。"""
     out = []
     pat = r"^[②③]" + ("|^①" if SHOW_EPRX else "")
-    for i, m in enumerate(months):
+    for m in months[:1]:
         doc = docs.get(m["key"])
         if not doc:
             continue
         for s in doc["sections"]:
             if not re.search(pat, s["title"]):
-                continue
-            if i and s["title"].startswith("③"):      # 容量市場は年1回の公表で毎号同じ数字＝いちばん新しい号の文だけ
                 continue
             for k, t in s["items"]:
                 if k != "p":
@@ -999,7 +998,7 @@ def projects_block(br, area, slug):
     volt = s["volt"].most_common()
     return f"""<section class="md" id="projects"><div class="container rp-body">
   <h2 class="md-h">このエリアでいま公開している案件 {n}件</h2>
-  <p>{esc(area)}エリア（{esc(dict((a, o) for a, _, o in br.bmd.AREAS).get(area, ""))}管内）で当社が扱う、接続検討の回答が出た系統用蓄電池（蓄電所）の案件です。所在県・電圧・規模・連系の見込み・進み具合・取得の形までは登録なしでご覧いただけます。価格と資料は蓄電所マーケットで、無料登録のあとに見られます。</p>
+  <p>{esc(area)}エリア（{esc(dict((a, o) for a, _, o in br.bmd.AREAS).get(area, ""))}管内）で当社が扱う、接続検討の回答が出た系統用蓄電池（蓄電所）の案件です。案件名・県と市区町村・写真・電圧・渡し方・規模・運転開始の時期・手続きの段は、蓄電所マーケットで登録なしでご覧いただけます。価格と資料は、無料登録のあとに見られます。</p>
   <div class="rd-kpi">
     <div><b>{n}<small>件</small></b><span>販売中の案件</span></div>
     <div><b>{s['mw']:,}<small>MW</small></b><span>出力が分かる{n_mw}件の合計（容量が分かる{n_mwh}件で{s['mwh']:,}MWh）</span></div>
@@ -1062,7 +1061,7 @@ def render_area(br, data, months, docs, area, slug):
     quotes = area_quotes(months, docs, area)
     qhtml = ""
     if quotes:
-        qhtml = ('<section class="md" id="notes"><div class="container rp-body"><h2 class="md-h">号の中の、' + esc(area) + 'に触れた記述</h2><ul class="rd-quote">'
+        qhtml = ('<section class="md" id="notes"><div class="container rp-body"><h2 class="md-h">最新の号の、' + esc(area) + 'に触れた記述</h2><ul class="rd-quote">'
                  + "".join(f'<li>{esc(t)}<a href="{base}/{k}#s{n}">{esc(issue_label(k))}・{esc(re.sub(r"^[①②③]", "", tt))} →</a></li>'
                            for k, n, tt, t in quotes) + "</ul></div></section>")
     title = f"{area}エリアの市場データ｜卸電気の月平均・値差と容量市場の約定価格（月ごと）｜サイエンスエックス"
@@ -1081,10 +1080,10 @@ def render_area(br, data, months, docs, area, slug):
   <h1>{esc(area)}エリアの市場データ</h1>
   <p>{esc(area_lead)}</p>
   <p class="md-note">{esc(ym_label(first))}〜{esc(ym_label(last))}・最新は{esc(issue_label(data['latest']['key']))}（発行 {esc(br.jp_date(latest_doc['issued']))}）</p>
-  <div class="rd-toc"><a href="#jepx">②卸電気</a><a href="#capacity">③容量市場</a>{'<a href="#notes">号の中の記述</a>' if quotes else ''}<a href="#projects">このエリアの案件</a></div>
+  <div class="rd-toc"><a href="#jepx">卸電気</a><a href="#capacity">容量市場</a>{'<a href="#notes">最新の号の記述</a>' if quotes else ''}<a href="#projects">このエリアの案件</a></div>
 </div></section>
 <section class="md" id="jepx"><div class="container rp-body">
-  <h2 class="md-h">②卸電気（JEPX）｜{esc(area)}のエリアプライスと値差</h2>
+  <h2 class="md-h">卸電気（JEPX）｜{esc(area)}のエリアプライスと値差</h2>
   {latest_jepx_sentence("ja", last, area, v(last, "avg"), v(last, "s4"), unit, "JEPX スポット市場")}
   <p>{esc(intro)}</p>
   {kpi(kp)}

@@ -65,7 +65,7 @@
       fresh0: '今天已向卖方确认在售', freshN: function (n) { return n + ' 天前已向卖方确认在售'; },
       confirmed: function (md) { return '卖方确认 ' + md; },
       volt: { '低圧': '低压', '高圧': '高压', '特別高圧': '特别高压' },
-      sale: { '完成渡し': '竣工后转让', '権利渡し': '权利转让', '権利譲渡': '权利转让' },
+      sale: { '完成渡し': '完工交付', '権利渡し': '权利转让', '権利譲渡': '权利转让' },
       steps: { study: '已取得接入系统研究答复', apply: '已提交发电调整申请', deposit: '保证金已支付', ms: '已取得受理编号', approval: '已取得正式答复', cost: '并网工程费分摊已支付', complete: '已竣工', market: '已参与调整力市场' },
       ym: function (y, m) { return y + '年' + m + '月'; },
       ask: '价格面议', askSub: '价格个别告知', nego: '可议价', perKw: function (u) { return '每kW ' + (u >= 10000 ? (Math.round(u / 1000) / 10).toLocaleString('zh-CN') + '万日元' : Math.round(u).toLocaleString('zh-CN') + '日元'); },

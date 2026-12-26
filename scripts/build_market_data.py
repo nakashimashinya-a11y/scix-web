@@ -267,7 +267,7 @@ def _mw_chart_ja(rows):
     svg = weekly_svg(ok, "a", "b", "合計MW", "", "販売中の合計出力（MW）の週ごとの推移", "MW")
     gone = len(rows) - len(ok)
     if gone:
-        svg += f'<p class="md-note">値の欠けた{gone}週は図に出していません（表は「—」）。</p>'
+        svg += f'<p class="md-note">出力の値が空の案件が多い{gone}週は、図に出していません（表は「—」）。</p>'
     return svg
 
 
@@ -284,10 +284,6 @@ def weekly_section_ja(rows, generated):
         f'<tr><th scope="row"><time datetime="{r["week"]}">{_esc(_short(r["week"]))}</time>{"（途中）" if i == len(rows) - 1 else ""}</th><td class="n">{r["n"]}</td><td class="n">{_mwcell(r)}</td>'
         f'<td class="n">{r["hv"]}</td><td class="n">{r["ehv"]}</td><td class="n">{r["rights"]}</td><td class="n">{r["built"]}</td>'
         f'<td class="n">{r["new"]}</td></tr>' for i, r in enumerate(rows))
-    nmw = sum(1 for r in rows if not r["mw_ok"])
-    mw_note = (f"合計MWは、出力の値が空の案件が多い週（{nmw}週）を表で「—」にし、図からも外しています。"
-               "値の欠けで増減して見える週を、規模の推移として出さないためです。") if nmw else ""
-    last_mw = f"・{last['mw']:,}MW" if last["mw_ok"] else ""
     return f"""<section class="md"><div class="container">
   <div class="section-label">週ごとの推移</div>
   <h2 class="md-h">販売中の件数と規模の、週ごとの推移</h2>
@@ -297,7 +293,7 @@ def weekly_section_ja(rows, generated):
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">合計出力（MW）</h3>{_mw_chart_ja(rows)}</div>
   </div>
   <div class="md-scroll"><table class="md-t"><caption>販売中の件数と合計出力の週ごとの推移（直近{len(rows)}週・高圧と特別高圧・権利譲渡と完成渡しの内訳）</caption><thead><tr>{_ths(["週（月曜）", "件数", "合計MW", "高圧", "特別高圧", "権利譲渡", "完成渡し", "新しく載った件"])}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">図の件数は高圧と特別高圧の積み上げです。電圧が未設定の案件（直近は{last["other_v"]}件）は図に入らず、表の件数には入ります。{mw_note}「新しく載った件」は、その週に一覧へ載った案件の数です。{GROWTH_NOTE}取得の形が確認中の案件は、権利譲渡・完成渡しの列に入りません。当社の観測で、日本の市場全体の数ではありません。価格・案件名・所在地は載せていません。毎朝この表を作り直しています（直近は{last["n"]}件{last_mw}）。</p>
+  <p class="md-note">図は高圧と特別高圧の件数です（電圧が未設定の{last["other_v"]}件は、表の件数にだけ入ります）。取得の形が確認中の案件は、権利譲渡・完成渡しの列に入りません。当社の観測で、市場全体の数ではありません。</p>
 </div></section>
 """
 
@@ -316,7 +312,7 @@ def weekly_section_en(rows, generated):
   <p class="md-lead">Number and total capacity of the projects visible to buyers at the end of each week (Monday-start weeks, last {len(rows)}). The latest week is partial, as of {_esc(generated)}.</p>
   {weekly_svg(rows, "hv", "ehv", "High voltage", "Extra-high voltage", "Listed projects per week (high voltage and extra-high voltage)", "projects")}
   <div class="md-scroll"><table class="md-t"><caption>Listed projects and total capacity by week (last {len(rows)} weeks, by voltage class and structure)</caption><thead><tr>{_ths(["Week of", "Projects", "Total MW", "High voltage", "Extra-high", "Transfer of rights", "Completed-build", "New listings"])}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">The chart stacks high voltage and extra-high voltage; projects without a voltage ({last["other_v"]} in the latest week) are not in the chart but are in the table counts. {"Total MW is shown as &ldquo;&mdash;&rdquo; for weeks when many projects had no capacity value, so that gaps in the data are not read as a change in market size. " if any(not r["mw_ok"] for r in rows) else ""}{GROWTH_NOTE_EN} ScienceX&rsquo;s own listings, not statistics for the whole Japanese market. Projects whose structure is under review are not in the last two structure columns. No prices, sites or names are published here.</p>
+  <p class="md-note">The chart shows high voltage and extra-high voltage; projects without a voltage ({last["other_v"]} in the latest week) are counted in the table only. {"Total MW is shown as &ldquo;&mdash;&rdquo; for weeks when many projects had no capacity value. " if any(not r["mw_ok"] for r in rows) else ""}Projects whose structure is under review are not in the last two columns. These are ScienceX&rsquo;s own listings, not the whole Japanese market.</p>
 </div></section>
 """
 
@@ -1063,7 +1059,7 @@ def section_lead_by_scheme(x, s, lang):
   <h2 class="md-h">連系までの月数を、取得の形ごとに</h2>
   <p class="md-lead">接続検討回答書に書かれた「連系までにかかる月数」がある{k}件を、取得の形ごとに数えました（全{n}件のうち{n - k}件は月数が無く、数えていません）。{f"電圧で分けると、中央値は{vmed}です。" if vmed else ""}</p>
   <div class="md-scroll"><table class="md-t"><caption>取得の形ごとの、回答書の連系までの月数（中央値と区分ごとの件数・月数のある{k}件）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">月数は回答書の記載のままで、起点（工事費負担金の入金からなど）が書かれているのは{k - s['basis'].get('unspecified', 0)}件です（内訳は上の「月数の起点」）。運転開始の予定日から数えた月数ではありません。{other}</p>
+  <p class="md-note">運転開始の予定日から数えた月数ではありません。{other}</p>
 </div></section>
 """
     if lang == "zh":
@@ -1074,7 +1070,7 @@ def section_lead_by_scheme(x, s, lang):
   <h2 class="md-h">按取得方式看并网所需月数</h2>
   <p class="md-lead">将接入系统研究答复书中写明“并网所需月数”的{k}个项目，按取得方式统计（全部{n}个项目中有{n - k}个没有月数，未计入）。{f"按电压区分，中位数为：{vmed}。" if vmed else ""}</p>
   <div class="md-scroll"><table class="md-t"><caption>答复书所载并网所需月数，按取得方式统计（中位数与各区间项目数，有月数的{k}个项目）</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">月数以答复书的记载为准，其中写明起点（如自并网工程费分摊款支付起算）的有{k - s['basis'].get('unspecified', 0)}个（明细见上方“月数的起点”）。这不是自预计投运日起算的月数。{other}</p>
+  <p class="md-note">这不是自预计投运日起算的月数。{other}</p>
 </div></section>
 """
     vmed = "; ".join(f"{_vl(r['k'], lang).lower()} {_g(r['med'])} months ({r['n']} projects)" for r in x["lead_v"])
@@ -1085,7 +1081,7 @@ def section_lead_by_scheme(x, s, lang):
   <h2 class="md-h">Months to grid connection, by structure</h2>
   <p class="md-lead">The {k} projects whose grid connection study answer states the months needed to connect, counted by structure ({n - k} of the {n} projects have no figure and are not counted).{f" By voltage class, the median is {vmed}." if vmed else ""}</p>
   <div class="md-scroll"><table class="md-t"><caption>Months to grid connection stated in the utility&rsquo;s answer, by structure (median and counts per band, {k} projects with a figure)</caption><thead><tr>{_ths(head)}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">The months are as written in the utility&rsquo;s answer; {k - s['basis'].get('unspecified', 0)} of them state a start point (such as payment of the grid construction cost). These are not months from the planned commercial operation date.{other}</p>
+  <p class="md-note">These are not months from the planned commercial operation date.{other}</p>
 </div></section>
 """
 
@@ -1962,7 +1958,7 @@ def weekly_section_zh(rows, generated):
         f'<tr><th scope="row"><time datetime="{r["week"]}">{_esc(_short(r["week"]))}</time>{"（统计中）" if i == len(rows) - 1 else ""}</th><td class="n">{r["n"]}</td><td class="n">{_mwcell(r)}</td>'
         f'<td class="n">{r["hv"]}</td><td class="n">{r["ehv"]}</td><td class="n">{r["rights"]}</td><td class="n">{r["built"]}</td>'
         f'<td class="n">{r["new"]}</td></tr>' for i, r in enumerate(rows))
-    mw_note = ("合计MW在输出功率数值缺失较多的周显示为“—”，以免把数据缺失误读为市场规模的变化。"
+    mw_note = ("输出功率数值缺失较多的周，合计MW显示为“—”。"
                if any(not r["mw_ok"] for r in rows) else "")
     return f"""<section class="md" id="weekly"><div class="container">
   <div class="section-label">每周变化</div>
@@ -1970,7 +1966,7 @@ def weekly_section_zh(rows, generated):
   <p class="md-lead">每周末买方可见的项目数与合计输出功率（以周一为起点的周，最近{len(rows)}周）。最新一周为截至{_esc(generated)}的统计中数字。</p>
   {weekly_svg(rows, "hv", "ehv", "高压", "特别高压", "每周在售项目数（高压与特别高压）", "个")}
   <div class="md-scroll"><table class="md-t"><caption>每周在售项目数与合计输出功率（最近{len(rows)}周，按电压类别与取得方式）</caption><thead><tr>{_ths(["周（周一）", "项目数", "合计MW", "高压", "特别高压", "权利转让", "完工交付", "新增项目"])}</tr></thead><tbody>{body}</tbody></table></div>
-  <p class="md-note">图中为高压与特别高压的叠加；未设定电压的项目（最新一周为{last["other_v"]}个）不在图中，但计入表中的项目数。{mw_note}{GROWTH_NOTE_ZH}这是 ScienceX 自身挂牌的项目，并非日本全市场的统计。取得方式待确认的项目不计入最后两列。此处不公布价格、所在地与名称。</p>
+  <p class="md-note">图中为高压与特别高压的项目数（最新一周未设定电压的{last["other_v"]}个项目只计入表中）。{mw_note}取得方式待确认的项目不计入最后两列。这是 ScienceX 自身挂牌的项目，并非日本全市场的统计。</p>
 </div></section>
 """
 

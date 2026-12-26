@@ -216,7 +216,7 @@ CARD_TEXT = {
            "status": {"接続検討回答済": "Connection study answered", "負担金確定": "Grid cost confirmed", "連系済": "Grid-connected"}},
     "zh": {"vol": {"高圧": "高压", "特別高圧": "特别高压", "低圧": "低压"}, "pick": "新上架", "none": "所在县待确认",
            "name": lambda pref, v, mw: f"{pref}的{v}项目", "loc": lambda pref, area: f"{pref}（{area}区域）" if area else pref,
-           "scheme": {"完成渡し": "竣工后转让", "権利譲渡": "权利转让", "権利渡し": "权利转让"},
+           "scheme": {"完成渡し": "完工交付", "権利譲渡": "权利转让", "権利渡し": "权利转让"},
            "out": "输出功率", "cap": "容量", "cod": "并网预期", "now": "电力手续",
            "status": {"接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费已确定", "連系済": "已并网"}},
 }

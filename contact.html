@@ -667,7 +667,7 @@
     <div class="hero-inner">
       <div class="hero-label">お問い合わせ</div>
       <h1 class="hero-title">お問い合わせ</h1>
-      <p class="hero-subtitle">系統用蓄電池の案件の取得・売却、投資に関するご質問・資料請求など、<br>お問い合わせください。原則1営業日以内にご返信いたします。</p>
+      <p class="hero-subtitle">系統用蓄電池の案件の売買や投資について、お問い合わせください。<br>原則1営業日以内にお返事します。</p>
     </div>
   </div>
 </section>
@@ -680,14 +680,13 @@
       <!-- FORM -->
       <div class="form-card">
         <h2>お問い合わせフォーム</h2>
-        <p class="form-lead">以下のフォームにご記入ください。内容を確認の上、担当よりご連絡いたします。</p>
-        <p class="form-lead" data-not-seller style="margin-top:-6px;">連系時期・検討の順・蓄電所マーケットの登録・価格などは、先に<a href="/faq" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none;">よくあるご質問</a>でお答えしています。</p>
+        <p class="form-lead" data-not-seller >連系の時期・登録・価格などは、<a href="/faq" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none;">よくあるご質問</a>にもまとめています。</p>
 
         <form id="contactForm" action="/api/contact" method="POST">
           <!-- Inquiry Type -->
           <div class="inquiry-types">
             <label>ご用件<span class="required">*</span></label>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="売りたい（案件・土地・権利）" data-intent="seller" required>売りたい（案件・土地・権利）</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="売りたい（案件・権利）" data-intent="seller" required>売りたい（案件・権利）</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="買いたい" data-intent="buyer">買いたい</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="その他（取材・業者・協業・ご紹介）" data-intent="other">その他（取材・業者・協業・ご紹介）</span>
             <p class="inquiry-error" id="inquiryError" role="alert" hidden>ご用件を1つ選んでください。</p>
@@ -883,7 +882,7 @@
           <ul class="expect-list">
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span>原則<strong style="color:var(--navy);">1営業日以内</strong>に担当よりご返信</span>
+              <span>原則<strong style="color:var(--navy);">1営業日以内</strong>にお返事</span>
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>

@@ -70,6 +70,7 @@ F = {
         desc_head="{h1}。当社のコラム{n}本を、読む順に並べた案内です。", desc_tail="の順。", desc_more="ほか。", sec_join="、",
         lead="当社のコラム{n}本を、読む順に並べました。",
         note="各コラムの下の文は、そのコラムの紹介文をそのまま引いています。日付は各コラムの公開日と更新日です。",
+        note_ref="紹介文でほかの回を番号で指した所は、頁の名前に替えています。",
         pub="公開", mod="更新", prev="前の回", list_name="読む順（コラム{n}本）",
         pillar="あわせて読む案内", others="ほかの読む順のガイド", next="次にすること",
         market={"buy": "いま売りに出ている案件は、蓄電所マーケットで登録なしで見られます。",
@@ -85,6 +86,7 @@ F = {
         desc_head="{h1} {n} ScienceX columns in reading order: ", desc_tail=".", desc_more="; and more.", sec_join="; ",
         lead="{n} ScienceX columns, in reading order.",
         note="The text under each column is that column's own summary, quoted unchanged. Dates are each column's publication and last-update dates.",
+        note_ref=" Where a summary points to another column by its number, we show that page's name instead.",
         pub="Published", mod="Updated", prev="Earlier column", list_name="Reading order ({n} columns)",
         pillar="Related guides", others="Other reading guides", next="What to do next",
         market={"buy": "To see how this applies to real projects, browse the ones on sale now.",
@@ -92,6 +94,12 @@ F = {
         sell=None,
         contact=("Questions are welcome through the", "contact form", "/en/contact", "."),
     ),
+}
+
+# 紹介文の下に添える一言（紹介文の件数だけ読むと合わなく見えるもの）
+COL_NOTE = {
+    ("column-bess-buyer-questions", "ja"): "この連載では、1件に用件が2つあれば両方に数えています。分類を足すと203件を超えます。",
+    ("column-bess-buyer-questions", "en"): "In this series a question with two points is counted under both, so the categories add up to more than 203.",
 }
 
 CSS_MORE = """.rg-note{font-size:.88em;color:var(--text-light);margin:0 0 24px}
@@ -146,6 +154,45 @@ def column(col: str, lang: str) -> dict | None:
                 desc=html.unescape(d.group(1)).strip() if d else "",
                 pub=dp.group(1) if dp else "", mod=dm.group(1) if dm else "")
     return _COLS[key]
+
+
+# 紹介文の中で、ほかの回を番号だけで指した所（「（49）」「（COLUMN 14）」「39 で見ます」）。この頁の通し番号とは違うので、頁の名前に替える
+REF_PAREN = {"ja": re.compile(r"（(?:COLUMN )?(\d{2}(?:-\d{1,2})?)）"), "en": re.compile(r"\((?:COLUMN )?(\d{2}(?:-\d{1,2})?)\)")}
+REF_BARE_JA = re.compile(r" ?(?<![\d.,-])(\d{2}(?:-\d{1,2})?)"
+                         r"(?=(?:、[^。0-9]{0,30}は \d{2}(?:-\d{1,2})?)? (?:で見|にあります|にまとめ|で挙げた)) ?")
+_NUMS: dict = {}
+
+
+def column_numbers(lang: str) -> dict:
+    """コラムの番号（頁の上の COLUMN 49-3）→ コラム名。"""
+    if lang not in _NUMS:
+        d = os.path.join(ROOT, "" if lang == "ja" else "en")
+        out = {}
+        for f in sorted(os.listdir(d)):
+            if re.match(r"^column-[a-z0-9-]+\.html$", f):
+                m = re.search(r'class="header-num">COLUMN ([\d-]+)<', open(os.path.join(d, f), encoding="utf-8").read())
+                if m:
+                    out[m.group(1)] = f[:-5]
+        _NUMS[lang] = out
+    return _NUMS[lang]
+
+
+def name_refs(quote: str, lang: str) -> str:
+    """番号の参照を、リンクの付いた頁の名前に替える。名前は題の「―」より前（同じ物が2本ある時は題の全部）。quote は HTML にした後の字。"""
+    def link(m: re.Match, left: str, right: str) -> str:
+        col = column_numbers(lang).get(m.group(1))
+        c = column(col, lang) if col else None
+        if not c:
+            return m.group(0)
+        short = c["title"].split(" ― ")[0]
+        same = [x for x in column_numbers(lang).values() if column(x, lang)["title"].split(" ― ")[0] == short]
+        name = html.escape(c["title"] if len(same) > 1 else short, quote=True)
+        return f'{left}<a target="_top" href="{c["path"]}">{name}</a>{right}'
+
+    if lang == "ja":
+        quote = REF_PAREN[lang].sub(lambda m: link(m, "（", "）"), quote)
+        return REF_BARE_JA.sub(lambda m: link(m, "「", "」"), quote)
+    return REF_PAREN[lang].sub(lambda m: link(m, "(", ")"), quote)
 
 
 def page_title(path: str) -> str:
@@ -275,6 +322,7 @@ def render(g: dict, lang: str, data: dict, projects: list) -> tuple[str, list, d
 
     # 並び（番号は見出しをまたいで通し）
     toc, body, items, prevs, no = [], [], [], [], 0
+    named = False   # 紹介文の番号の参照を頁の名前に替えたか（替えた頁だけ、そう断る）
     for i, (head, rows) in enumerate(secs, 1):
         hid = f"r{i}"
         toc.append(f'<li><a href="#{hid}">{e(head)}</a></li>')
@@ -288,10 +336,14 @@ def render(g: dict, lang: str, data: dict, projects: list) -> tuple[str, list, d
                 prev_html = "".join(
                     f'\n  <p class="rg-prev">{e(c["prev"])}: <a target="_top" href="{p["path"]}">{e(p["title"])}</a>'
                     f'（{e(c["pub"])} <time datetime="{p["pub"]}">{p["pub"]}</time>）</p>' for p in ps)
+            quote = name_refs(e(col["desc"]), lang)
+            named = named or quote != e(col["desc"])
+            add = COL_NOTE.get((col["col"], lang))
+            add_html = f'  <p class="rg-meta">{e(add)}</p>\n' if add else ""
             lis.append(
                 f'<li id="c{no}">\n  <span class="rg-no" aria-hidden="true">{no}</span>\n'
                 f'  <p class="rg-title"><a target="_top" href="{col["path"]}">{e(col["title"])}</a></p>\n'
-                f'  <blockquote class="rg-quote" cite="{BASE}{col["path"]}">{e(col["desc"])}</blockquote>\n'
+                f'  <blockquote class="rg-quote" cite="{BASE}{col["path"]}">{quote}</blockquote>\n{add_html}'
                 f'  <p class="rg-meta">{e(c["pub"])} <time datetime="{col["pub"]}">{col["pub"]}</time>・{e(c["mod"])} '
                 f'<time datetime="{col["mod"]}">{col["mod"]}</time>・{BASE}{col["path"]}</p>{prev_html}\n</li>')
         body.append(f'<h2 id="{hid}">{i}. {e(head)}</h2>\n<ol class="rg-list" start="{no - len(rows) + 1}">\n' + "\n".join(lis) + "\n</ol>")
@@ -414,7 +466,7 @@ def render(g: dict, lang: str, data: dict, projects: list) -> tuple[str, list, d
 <div class="article-body" data-scix-reading-guide="{slug}">
 <a target="_top" href="{c['kn'][1]}" class="back-link">{e(c['back'])}</a>
 
-<p class="rg-note">{e(c['note'])}</p>
+<p class="rg-note">{e(c['note'] + (c['note_ref'] if named else ''))}</p>
 
 <nav class="guide-toc" aria-label="{e(c['toc'])}">
 <div class="box-label">{e(c['toc'])}</div>
