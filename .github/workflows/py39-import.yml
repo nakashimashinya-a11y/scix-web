@@ -73,3 +73,5 @@ jobs:
         run: python3 scripts/selftest_seo_tech.py
       - name: 言葉の対のある頁に x-default があるか（sitemap も。ネットは使わない）
         run: python3 scripts/xdefault.py --check
+      - name: 台本が名指しで開く頁が全部在るか（頁を消した時に、毎月の組み直しが落ちるのを防ぐ・ネットは使わない）
+        run: python3 scripts/selftest_gone_pages.py
