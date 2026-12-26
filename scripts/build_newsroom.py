@@ -77,6 +77,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
 import newsroom_files as NF  # noqa: E402  計算の元のファイル（Excel と PDF）の検査と置き場
+import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 import newsroom_pages as NP  # noqa: E402  1本ごとの頁（取り出し・載せない物の検査・頁）
 
 DATA = os.path.join(ROOT, "scripts", "data", "newsroom", "releases.json")
@@ -958,7 +959,7 @@ def sitemap_pages(sm: str, d: dict) -> str:
         return sm
     m = re.search(r"  <url><loc>%s</loc>.*?</url>\n" % re.escape(BASE + PATHS["en"]), sm)
     at = m.end() if m else sm.index("</urlset>")
-    return sm[:at] + "".join(lines) + sm[at:]
+    return xdefault.sitemap(sm[:at] + "".join(lines) + sm[at:])
 
 
 # ---------------------------------------------------------------- 書く・見る
@@ -987,6 +988,15 @@ def page_csvs(page: str) -> list:
     return out[:MAX_CSV]
 
 
+def around(d: dict, r: dict) -> list:
+    """同じ言葉の、ひとつ前と次の発表 [(前か次か, 住所, 題)]。1本の頁へ、室の一覧のほかからも行ける道。"""
+    rows = sorted((o for o in d.get("releases", []) if lang_of(o) == lang_of(r) and has_page(o)), key=lambda o: (o["date"], o["id"]))
+    at = next((i for i, o in enumerate(rows) if o["id"] == r["id"]), None)
+    if at is None:
+        return []
+    return [(k, NP.page_path(rows[i]), rows[i]["title"]) for k, i in (("prev", at - 1), ("next", at + 1)) if 0 <= i < len(rows)]
+
+
 def page_ctx(d: dict, r: dict, b: dict) -> dict:
     """1本ごとの頁に渡す部品（言葉・見た目・関係する頁とデータ・図・対の言葉の頁）。"""
     lg = lang_of(r)
@@ -1000,7 +1010,7 @@ def page_ctx(d: dict, r: dict, b: dict) -> dict:
     return {"L": c, "css": CSS, "ga": ga_tag.TAGS, "font": FONT,
             "footer": open(os.path.join(PARTS, f"footer.{lg}.part"), encoding="utf-8").read().rstrip("\n"),
             "org_id": ORG_ID, "outlet_name": OUTLETS[r["outlet"]][0], "date": disp_date, "related": related,
-            "files": NF.rows(b, ROOT), "image": b.get("image"), "alt_path": NP.page_path(alt) if alt and has_page(alt) else ""}
+            "files": NF.rows(b, ROOT), "image": b.get("image"), "around": around(d, r), "alt_path": NP.page_path(alt) if alt and has_page(alt) else ""}
 
 
 def page_problems(text: str, r: dict, b: dict) -> list:

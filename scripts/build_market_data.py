@@ -48,6 +48,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from inject_stats import BAND_EVERY, NEW_DAYS, _esc, cod_bucket, cod_sort_key, cod_text, is_new  # noqa: E402
 import market_data_more as more  # noqa: E402  2026-11-25 足した集計の段（カードの段・土地・見た人の数・管内×規模・管内×運転開始・リクエストと売り物）
+import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 from build_ga_tag import TAGS as GA_BLOCK  # noqa: E402  全頁と同じ GA の区画（本番以外・自動操作は送らない・社内の印）と LinkedIn のタグ（入力のフォームの無い頁）
 
 BASE = "https://www.scix.co.jp"
@@ -423,14 +424,13 @@ FOOTER = """<footer class="scix-footer">
         BIZMARKS日本橋茅場町<br>
         TEL: <a href="tel:0366913484">03-6691-3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表取締役 中島 晋也（工学博士）</div>
+        <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
         <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
         <a href="/market-data" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">売り案件の市場データ</a>
         <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
-        <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利の売却査定</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
@@ -497,7 +497,14 @@ def head(title, desc, path, jsonld, robots="index,follow,max-image-preview:large
 """
 
 
+def usage_url(lang):
+    """利用の決まり（出典を書けば使える範囲と、控えてほしい事）が書いてある頁の住所。中国語の頁は無いので英語の頁。"""
+    return BASE + ("/press#scope" if lang == "ja" else "/en/press#scope")
+
+
 def ld(obj):
+    if obj.get("@type") == "Dataset" and "license" not in obj:
+        obj = {**obj, "license": usage_url(obj.get("inLanguage"))}
     return '<script type="application/ld+json">\n' + json.dumps(obj, ensure_ascii=False, indent=1) + '\n</script>'
 
 
@@ -1364,7 +1371,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
     ja_alt = f'<link rel="alternate" hreflang="ja" href="{BASE}{path}">'
     h = h.replace(ja_alt, ja_alt + f'\n<link rel="alternate" hreflang="en" href="{BASE}/en/market-data">'
                   f'\n<link rel="alternate" hreflang="zh-CN" href="{BASE}/zh-market-data">', 1)
-    return h + body
+    return xdefault.head(h) + body
 
 
 def render_area(ps_all, area, slug, operator, today, generated):
@@ -1523,7 +1530,7 @@ EN_FOOTER = """<footer class="scix-footer">
         BIZMARKS Nihonbashi Kayabacho<br>
         TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+        <div class="representative"><a href="/en/nakashima">Shinya Nakashima, Ph.D. (Eng.), Representative Director</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>
@@ -1876,7 +1883,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
 </body>
 </html>
 """
-    return en_head(title, desc, path, jsonld, "/market-data") + body
+    return xdefault.head(en_head(title, desc, path, jsonld, "/market-data")) + body
 
 
 # ---------------------------------------------------------------- 中国語（簡体字）の市場データ（zh-market-data.html）
@@ -1991,7 +1998,7 @@ ZH_FOOTER = """<footer class="scix-footer">
         BIZMARKS日本桥茅场町<br>
         TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">代表董事 中岛晋也（工学博士）</div>
+        <div class="representative"><a href="/zh-nakashima">代表董事 中岛晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/zh" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">首页</a>
@@ -2149,7 +2156,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
 </html>
 """
     body = body.replace("'Noto Sans JP',sans-serif", "'Noto Sans SC','Noto Sans JP',sans-serif")
-    return zh_head(title, desc, path, jsonld) + body
+    return xdefault.head(zh_head(title, desc, path, jsonld)) + body
 
 
 def drop_projects_sitemap():
@@ -2200,8 +2207,8 @@ def sync_md_sitemap(text, generated):
     else:
         text = text.replace(line["ja"], line["ja"] + line["en"], 1)
     if pat["zh-CN"].search(text):
-        return pat["zh-CN"].sub(lambda _m: line["zh-CN"], text, count=1)
-    return text.replace(line["en"], line["en"] + line["zh-CN"], 1)
+        return xdefault.sitemap(pat["zh-CN"].sub(lambda _m: line["zh-CN"], text, count=1))
+    return xdefault.sitemap(text.replace(line["en"], line["en"] + line["zh-CN"], 1))
 
 
 def main():

@@ -55,6 +55,7 @@ import build_reports as brp  # noqa: E402  head・CSS・禁止の語・発行者
 import build_market_data as bmd  # noqa: E402
 import flash_mid  # noqa: E402  「ひと目で」の中の段「1日と今月の動きを、図で見る」（3枚の図・元は市場データの棚）
 import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
+import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 
 BASE = bmd.BASE
 SRC = os.environ.get("SCIX_FLASH_JSON", os.path.join(os.path.expanduser("~"), ".openclaw", "workspace", "state", "market_flash", "latest.json"))
@@ -100,7 +101,11 @@ MONTHS_EN = brp.MONTHS_EN
 JEPX_URL = "https://www.jepx.jp/"
 EPRX_URL = "https://www.eprx.or.jp/information/results.php"
 
+CV_JS = """<script>/* 頁の中のリンク・戻る・読み直しの時は、飛び先がずれないように全部の段を先に並べる */(function(){var d=document.documentElement;function a(){d.classList.add('fl-all');}var n=null;try{n=performance.getEntriesByType('navigation')[0];}catch(e){}if(location.hash||(n&&n.type!=='navigate'))a();window.addEventListener('hashchange',a);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href*="#"]'))a();},true);})();</script>
+"""
 CSS = """
+/* 画面の外の段は、近づくまで配置を計算しない（スマホで開いた時に3秒止まる仕事を減らす・2026-12-26 実測）。字は HTML に在るまま＝検索と頁内の検索には出る */
+@supports(content-visibility:auto){@media screen{html:not(.fl-all) section.md{content-visibility:auto;contain-intrinsic-size:auto 1400px}}}
 .rp-body p,.rp-body li{overflow-wrap:anywhere}
 .fl-pair{font-size:1.02rem;line-height:1.8;color:var(--navy);margin:6px 0 4px}.fl-pair b{color:#0F7A52}
 .fl-mk{max-width:1100px;margin:28px 0 0;padding:20px 24px;background:#F3F6FD;border:1.5px solid #D2DCF2;border-radius:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
@@ -1015,16 +1020,19 @@ AREA_JS = r"""
     return D.full[k]+' '+D.names[c]+'\n'+b.join('\n');}
   function cmp(){
     var host=document.querySelector('.fl-cmp');if(!host||!D.hm)return;var keep=host.querySelector('.fl-cpn');host.innerHTML='';var CL=D.cmpL||{};
-    D.codes.filter(function(c){return D.hm[c];}).forEach(function(c){
-      var p=document.createElement('div');p.className='fl-cp'+(c===cur.code?' on':'');p.setAttribute('data-code',c);host.appendChild(p);
-      var K=pc(c),Q=(D.wq||{})[c],QM=D.qmax||5,W=Math.max(280,Math.min(640,Math.round(p.clientWidth||340))),n=D.slugs.length,Lm=30,R=8,T=34,PH=150,RS=Q?60:0,y0=T+PH,yb=y0+62+RS,H=Q?yb+18:y0+44,cw=(W-Lm-R)/n,nar=cw<44;
+    // 箱を全部置いてから幅を1回だけ読み、字の幅は画面の外で測る（1枚ごとに読むと、頁ぜんぶの配置を20回計算し直す＝スマホで3秒止まる・2026-12-26）
+    var ps=D.codes.filter(function(c){return D.hm[c];}).map(function(c){var p=document.createElement('div');p.className='fl-cp'+(c===cur.code?' on':'');p.setAttribute('data-code',c);host.appendChild(p);return p;});
+    var pw=ps.map(function(p){return p.clientWidth;}),mc=null;try{mc=document.createElement('canvas').getContext('2d');mc.fam=getComputedStyle(host).fontFamily;}catch(e){}
+    function tlen(s,fs,fw){if(!mc)return s.length*fs;mc.font=fw+' '+fs+'px '+mc.fam;return mc.measureText(s).width;}
+    ps.forEach(function(p,pi){var c=p.getAttribute('data-code');
+      var K=pc(c),Q=(D.wq||{})[c],QM=D.qmax||5,W=Math.max(280,Math.min(640,Math.round(pw[pi]||340))),n=D.slugs.length,Lm=30,R=8,T=34,PH=150,RS=Q?60:0,y0=T+PH,yb=y0+62+RS,H=Q?yb+18:y0+44,cw=(W-Lm-R)/n,nar=cw<44;
       var vals=[],nat=D.hm[c].all||{},anyO=false,anyT=false;D.slugs.forEach(function(k){var x=D.hm[c][k]||{};if(x.a7!=null)vals.push(x.a7);if(x.y!=null)vals.push(x.y);if(x.t){vals.push(x.t[0],x.t[2]);anyO=anyT=true;}if(x.w){vals.push(x.w[0],x.w[2]);anyO=true;}});
       if(nat.a7!=null)vals.push(nat.a7);
       var svg=svgBox(W,H,D.names[c]+(JA?'・9管区の実際と見通し':': actual and outlook in 9 areas'));p.appendChild(svg);
       // 頭: 左に商品の名前、右に全国（点線の見本と、直近7日の平均）。名前が長い時は字を小さくして入れる
-      var nw=0;if(nat.a7!=null){var nl=tx(svg,W-R,20,(JA?'全国 ':'Japan ')+yen(nat.a7),{fs:10.5,a:'end',fw:700,fill:'#3D4658'});try{nw=nl.getComputedTextLength();}catch(e){nw=80;}
+      var nw=0;if(nat.a7!=null){var nl=tx(svg,W-R,20,(JA?'全国 ':'Japan ')+yen(nat.a7),{fs:10.5,a:'end',fw:700,fill:'#3D4658'});nw=tlen(nl.textContent,10.5,700);
         el('line',{x1:W-R-nw-22,x2:W-R-nw-5,y1:16.5,y2:16.5,stroke:'#222B3A','stroke-dasharray':'4 3','stroke-width':1.2},svg);nw+=30;}
-      var tt=tx(svg,8,20,D.names[c],{fs:14,fw:800,fill:KON}),room=W-R-8-nw;try{var tl=tt.getComputedTextLength();if(tl>room){if(14*room/tl>=11)tt.setAttribute('font-size',(14*room/tl).toFixed(1));else{tt.textContent=D.sn[c];tt.setAttribute('font-size',12.5);}}}catch(e){}
+      var tt=tx(svg,8,20,D.names[c],{fs:14,fw:800,fill:KON}),room=W-R-8-nw;var tl=tlen(D.names[c],14,800);if(tl>room){if(14*room/tl>=11)tt.setAttribute('font-size',(14*room/tl).toFixed(1));else{tt.textContent=D.sn[c];tt.setAttribute('font-size',12.5);}}
       if(!vals.length){tx(svg,W/2,T+PH/2,JA?'数字がありません':'No data',{fs:11,a:'middle',fill:'#8A94A8'});return;}
       var nt=nice2(Math.max.apply(null,vals)||1),top=nt[0];
       function Y(v){return T+PH*(1-Math.min(v,top)/top);}
@@ -4768,7 +4776,7 @@ def _finite(x):
 # 種類ごとに日が違う日（束に eprx.ahead の在る日）だけ、頁の台本に差し込む字。そろった日の頁は1字も変えない。差し込む所の字が台本に無ければ例外（render が、先に届いた分なしの頁で焼き直す）
 KIND_JS = (("function cmpTip(c,k){", "function KD(c){return (D.k&&D.k[c])||D;}\n  function cmpTip(c,k){"),
            ("L=D.cmpL||{},b=[];", "L=KD(c).cmpL||{},b=[];"),
-           ("    D.codes.filter(function(c){return D.hm[c];}).forEach(function(c){\n", "    D.codes.filter(function(c){return D.hm[c];}).forEach(function(c){CL=KD(c).cmpL||{};\n"),
+           ("    ps.forEach(function(p,pi){var c=p.getAttribute('data-code');\n", "    ps.forEach(function(p,pi){var c=p.getAttribute('data-code');CL=KD(c).cmpL||{};\n"),
     ("var t1=dnum(D.anchor||D.today),t0=t1-27,", "var AN=KD(c).anchor||D.today,t1=dnum(AN),t0=t1-27,"),
     ("(JA?' '+D.tw+' ':', '+D.tw+': ')", "(JA?' '+KD(c).tw+' ':', '+KD(c).tw+': ')"),
     ("tx(svg,L,H-6,md(addDays(D.anchor||D.today,-27)),{fs:10});tx(svg,xb,H-6,md(D.anchor||D.today),{fs:10,a:'middle'});", "tx(svg,L,H-6,md(addDays(AN,-27)),{fs:10});tx(svg,xb,H-6,md(AN),{fs:10,a:'middle'});"),
@@ -6174,7 +6182,7 @@ def render(d, lang, modified, latest_issue, figs, outlook=True):
         "".join("<li>%s</li>" % c for c in chips), esc("このページの段" if J else "Sections on this page"), toc)
     if ez_html:     # ひと目で見る段がある頁: 頭は名前・更新の日時・1文だけ。時点の札と段の目次は「くわしく」の頭へ（2026-12-08 中島「簡単に見る部分が混ざっていて全部マニアックになっている」）
         # 2026-12-15 中島「ヘッダーが厚すぎでNotePCではいらない」: 頭は名前と更新の日時の1段だけ（1文の説明は「ひと目で」の言葉と同じなので頭には置かない）
-        hero = ('<section class="hero fl-hz" id="flhero"><div class="container">\n  <div class="section-label">%s</div>\n  <h1>%s</h1>\n%s</div></section>') % (
+        hero = CV_JS + ('<section class="hero fl-hz" id="flhero"><div class="container">\n  <div class="section-label">%s</div>\n  <h1>%s</h1>\n%s</div></section>') % (
             esc(label), esc(name), upd_html(d, lang, short=True))
     else:
         hero = ('<section class="hero"><div class="container">\n  <div class="section-label">%s</div>\n  <h1>%s</h1>\n%s  <p class="fl-one">%s</p>\n%s</div></section>') % (
@@ -6273,7 +6281,7 @@ def sitemap_rows(text, modified):
             text = pat.sub(lambda _m: new, text, count=1)
         else:
             add += new
-    return text.replace("</urlset>", add + "</urlset>", 1) if add else text
+    return xdefault.sitemap(text.replace("</urlset>", add + "</urlset>", 1) if add else text)
 
 
 def safety(texts, rules=None):

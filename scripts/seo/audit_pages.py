@@ -34,6 +34,12 @@
              scripts/data の要点・よくある質問のデータがある頁に、その区画が無い・
              Article の author が /company の Person（@id）の参照でない・著者の欄の氏名に会社案内へのリンクが無い
              （注意＝--strict に数えない: 要点の枠が無いコラム・画面に「よくある質問」が無いコラム。上位31本の後の回で埋める）
+  2026-12-26 に足した物（技術の側の総点検）:
+  hreflang   言葉の対がある頁に x-default が無い（scripts/xdefault.py）。日本語だけ・英語だけの頁は付けない物なので、数だけを頭の行に出す
+  リンク     自社の頁へのリンクが、vercel.json の転送の元か、無い頁を指している
+  img        画面に出す写真・絵（svg のほか）に width・height が無い
+  Dataset    license（利用の決まりが書いてある頁＝/press#scope）が無い
+  ProfilePage dateModified・datePublished に時刻と時差が無い（検索の検査が「日時の値が無効」にする）
 「注意」（title・description の長さ）は --strict の判定に数えない（全頁の見直しが済むまでの目安）。
 
 使い方:
@@ -50,6 +56,7 @@ import os
 import re
 import sys
 import unicodedata
+import urllib.parse
 from collections import defaultdict
 from html.parser import HTMLParser
 
@@ -110,7 +117,7 @@ class Head(HTMLParser):
         self.title = None; self._in_title = False; self._buf = []
         self.desc = None; self.canonical = None; self.robots = ""
         self.h1 = 0; self.og = {}; self.alts = {}; self.ld = []; self._in_ld = False
-        self.img_noalt = []
+        self.img_noalt = []; self.img_nodim = []; self.links = []
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
@@ -137,6 +144,12 @@ class Head(HTMLParser):
         elif tag == "img":
             if "alt" not in a:
                 self.img_noalt.append(a.get("src", "")[:80])
+            src = a.get("src", "")
+            if src and not src.startswith("data:") and not re.search(r"\.svg(?:$|\?)", src) and not (a.get("width") and a.get("height")) \
+                    and "aspect-ratio" not in a.get("style", ""):
+                self.img_nodim.append(src[:80])
+        elif tag == "a" and a.get("href"):
+            self.links.append(a["href"])
 
     def handle_endtag(self, tag):
         if tag == "title" and self._in_title:
@@ -168,6 +181,31 @@ def file_of(url: str) -> str | None:
         if os.path.isfile(os.path.join(ROOT, cand)):
             return cand
     return None
+
+
+def own_path(href: str) -> str | None:
+    """自社の頁へのリンクの道（# と ? を落とした /… ）。よその頁・頁の中だけのリンクは None。"""
+    if href.startswith(BASE):
+        href = href[len(BASE):] or "/"
+    if not href.startswith("/") or href.startswith("//"):
+        return None
+    p = re.split(r"[?#]", href)[0]
+    return p.rstrip("/") or "/"
+
+
+_REWRITES = None
+
+
+def exists(path: str) -> bool:
+    """その道が、頁・ファイル・vercel.json の rewrites のどれかに在るか。"""
+    global _REWRITES
+    if _REWRITES is None:
+        try:
+            v = json.load(open(os.path.join(ROOT, "vercel.json"), encoding="utf-8"))
+        except (OSError, ValueError):
+            v = {}
+        _REWRITES = {r.get("source") for r in v.get("rewrites") or []}
+    return path in _REWRITES or bool(file_of(BASE + path)) or os.path.isfile(os.path.join(ROOT, urllib.parse.unquote(path).lstrip("/")))
 
 
 def ld_types(blocks):
@@ -341,6 +379,18 @@ def main():
             other = info.get(f)
             if isinstance(other, Head) and other.alts and me.rstrip("/") not in {u.rstrip("/") for u in other.alts.values()}:
                 issues["hreflang が対になっていない"].append((rel, f"{lang} → {f}"))
+        if len(h.alts) > 1 and "x-default" not in h.alts:
+            issues["言葉の対がある頁に x-default が無い（scripts/xdefault.py）"].append((rel, ""))
+        for href in sorted(set(h.links)):
+            to = own_path(href)
+            if to is None:
+                continue
+            if (BASE + to if to != "/" else BASE + "/") in moved:
+                issues["中のリンクが転送の元の住所を指している"].append((rel, href))
+            elif not exists(to):
+                issues["中のリンクの行き先が無い"].append((rel, href))
+        for src in h.img_nodim:
+            issues["img の width・height 無し"].append((rel, src))
         types, bad = ld_types(h.ld)
         if bad:
             issues["JSON-LD が読めない"].append((rel, f"{bad} 個"))
@@ -367,6 +417,10 @@ def main():
                 for q in o.get("mainEntity", []):
                     if norm_text(q.get("name", "")) not in body:
                         issues["FAQPage の問いが本文に無い"].append((rel, q.get("name", "")[:50]))
+            if t == "Dataset" and not o.get("license"):
+                issues["Dataset に license が無い（利用の決まりの頁＝/press#scope）"].append((rel, str(o.get("name", ""))[:40]))
+            if t == "ProfilePage" and any(o.get(k) and not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)", o[k]) for k in ("dateModified", "datePublished")):
+                issues["ProfilePage の日時に時刻と時差が無い"].append((rel, str(o.get("dateModified"))))
             if t == "Article":
                 a, pub = o.get("author") or {}, o.get("publisher") or {}
                 if isinstance(a, dict) and "@id" not in a:
@@ -479,7 +533,8 @@ def main():
     if as_json:
         print(json.dumps({k: v for k, v in issues.items()}, ensure_ascii=False, indent=1))
     else:
-        print(f"頁 {len(info)} 本・sitemap {len(sm_locs)} 本")
+        solo = sum(1 for h in info.values() if isinstance(h, Head) and len(h.alts) == 1)
+        print(f"頁 {len(info)} 本・sitemap {len(sm_locs)} 本・言葉の対が無いので x-default を付けない頁 {solo} 本")
         for k in sorted(issues, key=lambda k: -len(issues[k])):
             print(f"\n## {k}（{len(issues[k])}）" + ("（注意・--strict に数えない）" if k in ADVISORY else ""))
             for rel, d in issues[k][:400]:

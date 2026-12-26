@@ -118,7 +118,7 @@ Chikudensho Market is our marketplace for grid-scale battery projects in Japan, 
 
 ## @next
 
-- **If you are buying** → [Chikudensho Market](https://dealroom.scix.co.jp/en)
+- **If you are buying** → [Chikudensho Market](https://dealroom.scix.co.jp/en) · [Send us your criteria](/en/request) and we reply with up to three matching projects
 - **If you are selling** — if you hold a project with a connection study response, we either buy it ourselves or introduce you to a buyer. → [Contact us](/en/contact)
 - **To read further** — [](/en/market-entry-guide) · [](/en/knowledge) · [](/en/qa)
 

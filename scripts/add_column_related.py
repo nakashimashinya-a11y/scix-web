@@ -52,6 +52,7 @@ EXTRA = {
         (r"^(foreign-investor|revenue|cashflow|financing|trading)$", "/en/market-entry-guide"),
         (r"^(bidding-ceiling-calc|bidding-ceiling-law|bidding-ceiling-market)$", "/en/column-bidding-ceiling-monitoring"),
         (r"^(lda|auction|merchant|revenue|regional-revenue|long-term-contract|somosomo-10)$", "/en/column-capacity-market"),
+        (r"^(foreign-investor.*|transfer|buyer-structures|trading|biz|balancing-market|revenue)$", "/en/guide-japan-bess-market"),
     ],
     "zh": [
         (r"^(transfer|construction-cost|pricing|financing|options|buyer-check)$", "/zh-column-project-price"),
