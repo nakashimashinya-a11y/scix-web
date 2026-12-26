@@ -80,6 +80,8 @@ def lost(q: str, old: str, new: str) -> list:
     runs += [cur] if cur else []
     parts = []
     for r in runs:
+        if _KANA_ONLY.match(q[r[0]:r[-1] + 1]):   # 「マーチャントとは」→「マーチャントと…」は「は」が切れただけ。語は落ちていない
+            continue
         i = r[0]
         while r[-1] + 1 - i < 3 and len(r) == 1 and i - 1 in had and q[i - 1] != " ":   # 「蓄電池」→「蓄電所」は「池」だけが残るので、前の字から戻して語にする
             i -= 1
