@@ -54,6 +54,7 @@ for (let i = 0; i < 80 && !wsUrl; i++) { await sleep(250); try { wsUrl = (await 
 if (!wsUrl) { chrome.kill(); server.close(); console.error('Chrome の口が開かない'); process.exit(1); }
 const ws = new WebSocket(wsUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
 let seq = 0; const waiting = new Map(); let onPaused = null;
+let nameEffect = { ratio: null };   // 社名のある蓄電所が何倍見られているかの口（/api/name-effect）の作り物の答え
 ws.onmessage = (ev) => { const m = JSON.parse(ev.data); if (m.id && waiting.has(m.id)) { const { res, rej } = waiting.get(m.id); waiting.delete(m.id); m.error ? rej(new Error(m.error.message)) : res(m.result); } else if (m.method === 'Fetch.requestPaused' && onPaused) onPaused(m.params); };
 const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++seq; waiting.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params, sessionId })); setTimeout(() => { if (waiting.has(id)) { waiting.delete(id); rej(new Error('timeout ' + method)); } }, 60000); });
 
@@ -63,6 +64,7 @@ const S = (m, p) => send(m, p, sessionId);
 onPaused = (p) => {
   const u = new URL(p.request.url), id = p.requestId;
   if (u.pathname === '/js/scix-uploader.js') return S('Fetch.fulfillRequest', { requestId: id, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'text/javascript; charset=utf-8' }], body: Buffer.from(UPLOADER).toString('base64') }).catch(() => {});
+  if (u.pathname === '/api/name-effect') return S('Fetch.fulfillRequest', { requestId: id, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'application/json' }, { name: 'Access-Control-Allow-Origin', value: '*' }], body: Buffer.from(JSON.stringify(nameEffect)).toString('base64') }).catch(() => {});
   return S('Fetch.failRequest', { requestId: id, errorReason: 'BlockedByClient' }).catch(() => {});
 };
 await S('Fetch.enable', { patterns: [{ urlPattern: 'https://dealroom.scix.co.jp/*' }, { urlPattern: '*googletagmanager*' }, { urlPattern: '*licdn*' }] });
@@ -98,6 +100,20 @@ for (const [w, m] of [[1280, false], [375, true]]) {
   ok(at + '横にはみ出さない', await evalJs('document.documentElement.scrollWidth <= document.documentElement.clientWidth'));
   ok(at + '自分で出す方への1行', await evalJs(`!!document.querySelector('#selfSell a[href*="dealroom.scix.co.jp"]')`));
 }
+// ---- 1b. 載せる時の名前（2026-12-27）: 社名は付けるが初めの値・見本に会社名がその場で出る・付けない道・住所の選択肢は無い（yes を送る）・数の行は口の答えが使える時だけ ----
+for (const [url, own, co, short] of [['/sourcing', '御社名', '株式会社みらい蓄電', 'みらい蓄電'], ['/en/contact?type=sell', 'Your company', 'Mirai Storage Co., Ltd.', 'Mirai Storage'], ['/zh-contact?type=sell', '贵公司名称', '未来储能有限公司', '未来储能']]) {
+  await size(1280, false); const at = `[${url} 載せる名前] `;
+  for (const [ratio, shows] of [[1.6, true], [null, false]]) {
+    nameEffect = { ratio, n_named: 30, n_other: 100, from: '2026-12-22', to: '2026-12-27' }; await go(url); await sleep(300);
+    const s = await evalJs(`(() => { const f = document.querySelector('[data-ik=show]'), q = (x) => f.querySelector(x); return { fx: q('[data-ik=nmfx]').getClientRects().length > 0, txt: q('[data-ik=nmfx]').textContent, co: q('[data-ik=nmco]').textContent, sc: q('[name=show_company]').value, sa: q('[name=show_address]').value, radios: f.querySelectorAll('input:not([type=hidden])').length }; })()`);
+    ok(at + `数の行は比がある時だけ（${ratio}）`, s.fx === shows && (!shows || /1\.6/.test(s.txt)), JSON.stringify(s));
+    ok(at + '初めは社名あり・住所は yes・選ぶ丸は無い', s.sc === 'yes' && s.sa === 'yes' && s.radios === 0 && s.co === own, JSON.stringify(s));
+  }
+  const type = (v) => evalJs(`(() => { const c = document.querySelector('input[name=company]'); c.value = ${JSON.stringify(v)}; c.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelector('[data-ik=nmco]').textContent; })()`);
+  ok(at + '会社名が見本に出る（会社の形は外す）', (await type(co)) === short); ok(at + '「個人」は社名にしない', (await type('個人')) === own);
+  const val = (b) => evalJs(`(() => { document.querySelector('[data-nm=${b}]').click(); return document.querySelector('[name=show_company]').value; })()`);
+  ok(at + '付けない道と戻す道', (await val('no')) === 'no' && (await shown('[data-nm=yes]')) && !(await shown('[data-nm=no]')) && (await val('yes')) === 'yes' && (await shown('[data-nm=no]')));
+}
 // ---- 2. 普通の開き方: 用件は3つ・売る方の欄は出ない・資料の箱はどの用件でも ----
 for (const url of ['/contact', '/en/contact', '/zh-contact']) {
   await size(1280, false); await go(url); const at = `[${url}] `;
@@ -126,7 +142,7 @@ for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['
   let at2 = ''; for (let i = 0; i < 40; i++) { await sleep(250); try { at2 = await evalJs('location.pathname + location.search'); } catch { /* 移る途中 */ } if (at2 === thanks) break; }
   const d = posted[posted.length - 1] || {};
   ok(at + '受け口へ1回送る', posted.length === before + 1, String(posted.length - before));
-  ok(at + '中身の形', d.price_man === '12000' && d.price_tax === '税込' && d.stage === 'built' && d.stage_ym === '2027-06' && d.grid_stage === '本回答あり' && d.show_company === 'yes' && !('show_landowner' in d) && d.upload_batch === 'batch-test' && d.persona === 'seller' && !Object.keys(d).some((k) => /^want_|fiscal_month/.test(k)), JSON.stringify(d));
+  ok(at + '中身の形', d.price_man === '12000' && d.price_tax === '税込' && d.stage === 'built' && d.stage_ym === '2027-06' && d.grid_stage === '本回答あり' && d.show_company === 'yes' && d.show_address === 'yes' && !('show_landowner' in d) && d.upload_batch === 'batch-test' && d.persona === 'seller' && !Object.keys(d).some((k) => /^want_|fiscal_month/.test(k)), JSON.stringify(d));
   ok(at + 'お礼の頁へ', at2 === thanks, at2);
   // 市場の入口を外すのは header.js（読み終わった後）。住所が替わっただけで測ると、混んだ Mac では外す前の HTML を読む＝読み終わりを待つ（2026-12-26）
   for (let i = 0; i < 60; i++) { try { if (await evalJs(`document.readyState === 'complete' && !!document.querySelector('header.scix-header')`)) break; } catch { /* まだ */ } await sleep(200); }

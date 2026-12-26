@@ -166,8 +166,10 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 #outlook h3,#schedule h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px}
 .fl-pick{display:none;flex-wrap:wrap;gap:6px}
 .fl-js .fl-pick{display:flex}
-.fl-pick button{font:inherit;font-size:.9rem;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer}
-.fl-pick button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fl-pick button{font:inherit;font-size:.92rem;font-weight:700;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-pick button[aria-pressed="true"]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.fl-pick button[aria-pressed="true"]::before{content:"✓ "}
+.fl-pick button:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-lead{font-size:clamp(1.02rem,2.4vw,1.15rem);line-height:1.8;color:var(--navy);font-weight:600;margin:6px 0 12px}
 .fl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0}
 .fl-card{background:#fff;border:1px solid var(--border);border-top:4px solid #1F2A48;border-radius:12px;padding:10px 12px}
@@ -355,7 +357,6 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 .fl-wu .b .sz{font-size:.8rem;color:var(--text-2)}
 .fl-wu .b .h{font-weight:800;color:var(--navy);margin-right:6px}
 .fl-wd{margin:8px 0 10px;max-width:980px}
-.fl-wd>summary{cursor:pointer;font-size:.88rem;font-weight:700;color:var(--navy);padding:4px 0}
 .fl-wd p{font-size:.88rem;line-height:1.75;color:var(--text-2);margin:4px 0 6px}
 .fl-wr .t .fl-wnum{display:block;font-size:.76rem;line-height:1.55;color:var(--text-2);margin-top:2px}
 .fl-cws{margin:4px 0 0}
@@ -396,9 +397,12 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 .fl-ez-ctl{display:flex;flex-direction:column;gap:8px;margin:6px 0 8px}
 .fl-ez-row{display:none;flex-wrap:wrap;gap:6px}
 .fl-js .fl-ez-row{display:flex}
-.fl-ez-row button{font:inherit;font-size:.88rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer;line-height:1.3}
-.fl-ez-row button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.fl-ez-mk button{font-size:.95rem;padding:8px 16px}
+.fl-ez-row button{font:inherit;font-size:.92rem;font-weight:700;min-height:44px;padding:8px 14px;border-radius:12px;line-height:1.3;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-ez-row button[aria-pressed="true"]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.fl-ez-row button[aria-pressed="true"]::before{content:"✓ "}
+.fl-ez-row button:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+.fl-ez-mk button{font-size:.98rem;padding:8px 18px}
+.fl-ez-ctl .say{margin:0;font-size:.86rem;font-weight:700;color:#1D4ED8}
 .fl-ez-hint{font-size:.85rem;color:var(--text-2);margin:0;line-height:1.6}
 .fl-easy ul.fl-ez-kinds,.rp-body ul.fl-ez-kinds{list-style:none;margin:2px 0 0;padding:0;font-size:.82rem;color:var(--text-2);line-height:1.55;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px 18px}
 .fl-ez-kinds li{margin:0;padding:0}
@@ -439,17 +443,18 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 .fl-c56m{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "mp ld" "bd bd" "go go";grid-template-rows:auto auto 1fr auto auto;gap:4px 18px;align-items:start;background:#F5F8FC;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:4px 0 4px}
 .fl-c56m .mc{grid-area:mc;display:none;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 2px}
 .fl-c56m.on .mc{display:flex}
-.fl-c56m .mc button{min-width:40px;min-height:36px;border:1px solid #9FB3D6;border-radius:8px;background:#fff;color:#1F2A48;font-weight:700;cursor:pointer;padding:0 10px}
-.fl-c56m .mc button:disabled{opacity:.35;cursor:default}
-.fl-c56m .mc select{min-height:36px;border:1px solid #9FB3D6;border-radius:8px;background:#fff;color:#1F2A48;font-weight:700;padding:0 8px;cursor:pointer}
+.fl-c56m .mc button{min-width:44px;min-height:44px;border-radius:12px;font-weight:700;padding:0 12px;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-c56m .mc button:disabled{background:#F1F4F9;border-color:#D3DAE6;color:#6B7688;box-shadow:none;cursor:default}
+.fl-c56m .mc select{min-height:44px;border-radius:12px;font-weight:700;padding:0 10px;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
 .fl-c56m .mc button:focus-visible,.fl-c56m .mc select:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56m .mc .sb{font-size:.78rem;color:var(--text-2);line-height:1.5}
 .fl-c56m .mc .g{display:inline-flex;gap:6px;align-items:center}
 .fl-c56m .mc .g[hidden],.fl-c56m .go a[hidden]{display:none}
-.fl-c56m .mc .tb{display:inline-flex;border:1px solid #9FB3D6;border-radius:9px;overflow:hidden;background:#fff}
-.fl-c56m .mc .tb button{min-width:64px;border:0;border-radius:0;color:#1F2A48;background:#fff}
-.fl-c56m .mc .tb button+button{border-left:1px solid #9FB3D6}
-.fl-c56m .mc .tb button[aria-selected="true"]{background:#1F2A48;color:#fff}
+.fl-c56m .mc .tb{display:inline-flex;border:2px solid #7EA2EE;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-c56m .mc .tb button{min-width:68px;min-height:40px;border:0;border-radius:0;color:#1F2A48;background:#fff;box-shadow:none}
+.fl-c56m .mc .tb button+button{border-left:2px solid #7EA2EE}
+.fl-c56m .mc .tb button[aria-selected="true"]{background:#1D4ED8;color:#fff}
+.fl-c56m .mc .tb button[aria-selected="true"]::before{content:"✓ "}
 .fl-c56m .mc .sb{flex-basis:100%}
 .fl-c56m .mp{grid-area:mp}
 .fl-c56m .sd{grid-area:sd}
@@ -501,7 +506,8 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 .fl-c56m.ap li:focus-visible{outline:3px solid #C2560A;outline-offset:-2px}
 .fl-c56m.ap svg .pg{cursor:pointer}
 .fl-c56m .go{grid-area:go;margin:10px 0 2px;min-width:0}
-.fl-c56m .gh{margin:0 0 6px;font-size:1rem;font-weight:800;color:var(--navy);line-height:1.45}
+.fl-c56m .gh{margin:0 0 2px;font-size:1.08rem;font-weight:800;color:var(--navy);line-height:1.45}
+.fl-c56m .gr{margin:0 0 8px;font-size:.92rem;line-height:1.6;color:var(--navy)}
 .fl-c56m .gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .fl-c56m .gs a{display:flex;flex-direction:column;gap:3px;padding:12px;border:2px solid #1D4ED8;border-radius:12px;background:#fff;color:var(--navy)!important;text-decoration:none!important;line-height:1.4}
 .fl-c56m .gs a:hover{background:#EAF0FE}
@@ -512,17 +518,23 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 .fl-c56m .gs a:hover em{background:#1E3FAE}
 .fl-c56m .bl:focus-visible,.fl-c56m .go a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56d{margin:0 0 10px}
-.fl-c56d summary{cursor:pointer;font-size:.8rem;font-weight:700;color:#1F2A48;padding:4px 2px}
+.fl-c56d summary,.fl-wd>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;box-sizing:border-box;padding:6px 8px 6px 14px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1F2A48;font-size:.88rem;font-weight:700;line-height:1.5;cursor:pointer;list-style:none}
+.fl-c56d summary::-webkit-details-marker,.fl-wd>summary::-webkit-details-marker{display:none}
+.fl-c56d summary::after,.fl-wd>summary::after{content:"＋ 開く";flex:none;padding:3px 10px;border-radius:8px;background:#1D4ED8;color:#fff;font-size:.8rem;white-space:nowrap}
+.fl-c56d[open] summary::after,.fl-wd[open]>summary::after{content:"− 閉じる"}
+:lang(en) .fl-c56d summary::after,:lang(en) .fl-wd>summary::after{content:"+ Open"}
+:lang(en) .fl-c56d[open] summary::after,:lang(en) .fl-wd[open]>summary::after{content:"− Close"}
+.fl-c56d summary:focus-visible,.fl-wd>summary:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56d p{font-size:.78rem;color:var(--text-2);line-height:1.65;margin:4px 2px 0}
 @media (max-width:600px){.fl-c56m{grid-template-columns:40% minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "ld ld" "bd bd" "go go";grid-template-rows:auto;gap:4px 10px;padding:8px 10px}.fl-c56m ul{grid-template-columns:1fr}.fl-c56m li{padding:4px 0;font-size:.86rem}.fl-c56m .mc .sb{flex-basis:100%}.fl-c56m .bl{grid-template-columns:minmax(0,1fr);gap:6px;padding:8px}.fl-c56m .br{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}.fl-c56m .bv{font-size:1.2rem;margin-right:auto}.fl-c56m .bb{margin:0}.fl-c56m .gs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fl-c56m .gs a{padding:10px}.fl-c56m .gs strong{font-size:1.1rem}}
 .fl-ez-go{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .fl-more{margin:0}
 .fl-more>summary{list-style:none;cursor:pointer;padding:6px 0 22px}
 .fl-more>summary::-webkit-details-marker{display:none}
-.fl-more>summary .fl-mb{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid var(--navy);border-radius:12px;padding:14px 18px;background:#fff;color:var(--navy)}
+.fl-more>summary .fl-mb{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #7EA2EE;border-radius:12px;padding:14px 18px;background:#EAF1FF;color:#1F2A48;box-shadow:0 3px 0 rgba(29,78,216,.16)}
 .fl-more>summary .fl-mb b{font-size:1.05rem}
 .fl-more>summary .fl-mb span{font-size:.84rem;color:var(--text-2);font-weight:600}
-.fl-more>summary .fl-mb i{font-style:normal;font-size:1.2rem;transition:transform .2s}
+.fl-more>summary .fl-mb i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#1D4ED8;color:#fff;font-style:normal;font-size:1.2rem;transition:transform .2s}
 .fl-more[open]>summary .fl-mb i{transform:rotate(180deg)}
 .fl-more>summary:hover .fl-mb{background:#F4F6FA}
 .fl-more-top{padding-top:4px}
@@ -727,7 +739,7 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 <div class="sd"><p class="ml">2026年12月26日（土）・昨日</p><ul><li data-i="0"><i style="background:#B0247E"></i><b>北海道</b><span>55.5万円</span></li><li data-i="1"><i style="background:#DD9AC4"></i><b>東北</b><span>28.0万円</span></li><li data-i="2"><i style="background:#F2D0E5"></i><b>東京</b><span>15.4万円</span></li><li data-i="3"><i style="background:#F6DAEB"></i><b>中部</b><span>13.1万円</span></li><li data-i="4"><i style="background:#D88DBD"></i><b>北陸</b><span>31.1万円</span></li><li data-i="5"><i style="background:#F7DDEC"></i><b>関西</b><span>12.3万円</span></li><li data-i="6"><i style="background:#F5D9EA"></i><b>中国</b><span>13.3万円</span></li><li data-i="7"><i style="background:#F9E3F0"></i><b>四国</b><span>11.0万円</span></li><li data-i="8"><i style="background:#BE4894"></i><b>九州</b><span>47.1万円</span></li></ul></div>
 <p class="ld">昨日は、いちばん多いのが北海道（55.5万円）、いちばん少ないのが四国（11.0万円）でした。</p>
 <div class="bd" id="fl-band"><p class="bh">昨日（12月26日）、いちばん多かった北海道の蓄電所は、30分ごとに何をして、いくら稼いだか</p><a class="bl" data-cta="flash-earn-band" data-cta-target="earn-day" href="/column-bess-earnings-day?d=2026-12-26&amp;a=hokkaido" aria-label="北海道のこの日の、30分ごとの動きと稼ぎを見る"><span class="bp"><svg class="bs" viewBox="0 0 576 96" aria-hidden="true" focusable="false"><defs><pattern id="flb-st" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="#FFFFFF" fill-opacity=".85"/></pattern></defs><g class="bg"><path class="g" d="M0 0v96M144 0v96M288 0v96M432 0v96M576 0v96"/><path class="c" color="#f2a600" d="M2 3.5h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm96 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm60 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8z"/><path class="c" color="#257de0" d="M134 3.5h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm180 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8zm12 0h8v19h-8z"/><path class="z0" d="M0 76h576"/><path class="b" color="#257de0" d="M138 76V67.1M150 76V67.1M162 76V67.3M174 76V67.5M186 76V67.2M198 76V67.7M210 76V68.4M390 76V67.3M402 76V67.3M414 76V67.2M426 76V67"/><path class="b" color="#f2a600" d="M438 76V43.7M462 76V45M486 76V39.7M498 76V40M522 76V41.3M546 76V39.7"/></g></svg><span class="bx" aria-hidden="true"><i>0時</i><i>6時</i><i>12時</i><i>18時</i><i>24時</i></span></span><span class="br"><span class="ba">北海道</span><b class="bv">55.5万円</b><span class="bb">この日をくわしく見る →</span></span></a><p class="bk"><span><i style="background:#257de0"></i><i style="background:#f47230"></i><i style="background:#6a4ce2"></i><i style="background:#f2a600"></i><i style="background:#00b894"></i>頼まれるのを待つ＝待機（待つだけでお金を受け取れます。色は待機の種類）</span><span><i style="background:#9AA0AE"></i>電気を買ってためる</span><span><i style="background:#4a4a4a"></i>ためた電気を売る</span><span><i style="background:repeating-linear-gradient(45deg,#257de0 0 3.6px,rgba(255,255,255,.85) 3.6px 6px)"></i>電気をためながら、待機もする</span><span><i style="background:#E9EDF3;border:1px solid #C5CCD8"></i>何もしない</span></p><p class="bn"><span>色の下の棒＝その30分の稼ぎ（下向きは、電気を買うのに払ったお金）。</span> <span class="bt">30分ごとの稼ぎを足すと53.0万円です。これに、容量市場（4年先の電気の供給力を買う市場）の1日ぶんを足し、動かすための電気代を引いた55.5万円が、上の地図の額です。</span> <span>公表データからの当社の計算で、実際の運用の記録ではありません。</span><span class="bi"> 上の管区の名前を押すと、その管区の1日に替わります。</span></p></div>
-<div class="go"><p class="gh">全部、無料・登録なしで見られます</p><div class="gs"><a data-cta="flash-earn-day" data-cta-target="earn-day" href="/column-bess-earnings-day?d=2026-12-26&amp;a=hokkaido"><b>30分ごとの動きと稼ぎ</b><strong>635日ぶん</strong><span>2025年4月から昨日まで毎日・9つの管区ぜんぶ</span><em>見る →</em></a><a data-cta="flash-earn-month" data-cta-target="earn-month" href="/column-bess-earnings"><b>月ごとの売上と、手元に残る額</b><strong>20か月ぶん</strong><span>9つの管区の地図・送電の料金などを引いた後の額も</span><em>見る →</em></a><a data-cta="flash-earn-skill" data-cta-target="earn-skill" href="/column-bess-earnings-skill"><b>売上を出した計算の式</b><strong>25の式を全部</strong><span>市場で売る値段の決め方から、元が取れる年数まで</span><em>見る →</em></a><a data-cta="flash-earn-markets" data-cta-target="earn-markets" href="/column-bess-earnings-markets"><b>蓄電池が稼ぐ仕組み</b><strong>3つの市場</strong><span>どの市場で、何を売って、お金を受け取るか</span><em>見る →</em></a></div></div>
+<div class="go"><p class="gh">売上シミュレーション（全部、無料・登録なし）</p><p class="gr">市場の値段は、この頁で。その値段で 2MW の蓄電所がいくら稼ぐかは、売上シミュレーションで。</p><div class="gs"><a data-cta="flash-earn-day" data-cta-target="earn-day" href="/column-bess-earnings-day?d=2026-12-26&amp;a=hokkaido"><b>1日の、30分ごとの動きと稼ぎ</b><strong>635日ぶん</strong><span>2025年4月から昨日まで毎日・9つの管区ぜんぶ</span><em>見る →</em></a><a data-cta="flash-earn-month" data-cta-target="earn-month" href="/column-bess-earnings"><b>試算する（月と市場を選ぶ）</b><strong>20か月ぶん</strong><span>9つの管区の売上と、送電の料金などを引いた後に手元に残る額</span><em>見る →</em></a><a data-cta="flash-earn-skill" data-cta-target="earn-skill" href="/column-bess-earnings-skill"><b>売上を出した計算の式</b><strong>25の式を全部</strong><span>市場で売る値段の決め方から、元が取れる年数まで</span><em>見る →</em></a><a data-cta="flash-earn-markets" data-cta-target="earn-markets" href="/column-bess-earnings-markets"><b>蓄電池が稼ぐ仕組み</b><strong>3つの市場</strong><span>どの市場で、何を売って、お金を受け取るか</span><em>見る →</em></a></div></div>
 </div>
 <details class="fl-c56d"><summary>数の出し方と出典</summary><p>2MW は家庭およそ600軒ぶんの電気の大きさ、8MWh はためられる電気の量です。3つの市場は、需給調整市場・卸電力市場・容量市場です。需給調整市場（一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品）と卸電力市場の全部に出し、待機を売るだけで、実際には電気を出さなかった場合の額です。容量市場（4年先の電気の供給力を買う市場）は、どの月も、2027年度向けの追加オークションの値段で買われた場合の額（月113〜147万円）を足しています。電池には、いつも30分ぶんの電気を残す数え方です（電気を売り切ると、次に充電するまで、ほとんどの種類の待機を売れないため）。　出典: 電力需給調整力取引所・日本卸電力取引所・電力広域的運営推進機関の公表データから当社が集計 1日の売上＝その日の30分ごとの稼ぎの合計から、一次調整力で動かすための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。</p></details>
 <script>//<![CDATA[
@@ -759,7 +771,7 @@ if(B){[].forEach.call(LS,function(l){var k=+l.getAttribute('data-i');l.setAttrib
 l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pickA(k);}});});
 [].forEach.call(PG,function(l){l.addEventListener('click',function(){pickA(+l.getAttribute('data-i'));});});R.className+=' ap';}draw();})();
 //]]></script>
-<div class="fl-ez-ctl">
+<div class="fl-ez-ctl"><p class="say">押すと、下の数字と図が替わります</p>
 <div class="fl-ez-row fl-ez-mk" role="group" aria-label="市場"><button type="button" data-mk="e" aria-pressed="true">需給調整市場</button><button type="button" data-mk="j" aria-pressed="false">卸電力市場</button></div>
 <div class="fl-ez-row fl-ez-code" role="group" aria-label="待機の種類"><button type="button" data-code="1-0" aria-pressed="true">一次調整力</button><button type="button" data-code="1-1" aria-pressed="false">蓄電池向けの枠</button><button type="button" data-code="4-0" aria-pressed="false">複合商品</button><button type="button" data-code="2-1" aria-pressed="false">二次調整力①</button><button type="button" data-code="2-2" aria-pressed="false">二次調整力②</button><button type="button" data-code="3-1" aria-pressed="false">三次調整力①</button><button type="button" data-code="3-2" aria-pressed="false">三次調整力②</button></div>
 <p class="fl-ez-hint" id="ez-hint">需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。値段は、1kW の設備を30分待機させた時の額です（円/kW・30分）。いま選んでいる種類: 一次調整力＝電気の乱れに10秒以内で応える力。</p>

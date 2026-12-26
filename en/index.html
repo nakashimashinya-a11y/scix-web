@@ -886,6 +886,7 @@ body {
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/market-promo.css">
 <script src="/site-cards.js" defer></script>
+<script src="/top-tools.js" defer></script>
 </head>
 <body>
 <script src="/header.js"></script>
@@ -941,6 +942,49 @@ body {
   </div>
 </section>
 
+<!-- ===== 道具の入口（2026-12-27）: 案件のカードと「探している条件を送る」の下・ナレッジの上。棒は /top-tools.js が /research/earnings/data.json の最新の月から出す（読めない時は棒も注も出さない） ===== -->
+<style>
+/* 道具の入口（売上シミュレーション・市場リサーチ）。案件のカードより目立たせない＝白い札2枚・色は濃紺と緑だけ */
+.tt{padding:34px 0 38px;background:var(--white);border-bottom:1px solid var(--border)}
+.tt-in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start}
+.tt-card{background:#fff;border:1px solid #D2DCF2;border-top:4px solid #1E3A8A;border-radius:16px;padding:20px 22px 22px}
+.tt-card.is-mkt{border-top-color:#138A62}
+.tt .tt-h{margin:0 0 2px;font-size:1.18rem;font-weight:900;line-height:1.5;color:#1F2A48;letter-spacing:0;text-align:left}
+.tt-card.is-mkt .tt-h{font-size:1.05rem}
+.tt-l{margin:0 0 12px;font-size:.95rem;line-height:1.75;color:#3A4663;word-break:auto-phrase}
+.tt-cap{margin:0 0 6px;font-size:.86rem;font-weight:700;color:#1F2A48}
+.tt-bars{list-style:none;margin:0 0 6px;padding:0;max-width:600px}
+.tt-bars li{display:grid;grid-template-columns:4.9em minmax(0,1fr) 4.6em;gap:10px;align-items:center;margin:0;padding:1px 0;font-size:.86rem;line-height:1.5;color:#1F2A48}
+.tt-t{display:block;height:11px;background:#EEF2FA;border-radius:4px;overflow:hidden}
+.tt-t i{display:block;height:100%;background:#8FA9DC;border-radius:4px}
+.tt-bars li:first-child .tt-t i{background:#1E3A8A}
+.tt-bars b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tt-note{margin:0 0 14px;font-size:.75rem;line-height:1.65;color:#5B667A}
+.tt-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 24px;border:2px solid #1E3A8A;border-radius:12px;background:#1E3A8A;color:#fff;font-size:1rem;font-weight:800;line-height:1.4;text-decoration:none}
+.tt-go:hover{background:#16306F}
+.is-mkt .tt-go{background:#fff;border-color:#138A62;color:#0F6B4A;font-size:.95rem;padding:8px 18px}
+.is-mkt .tt-go:hover{background:#E9F7F0}
+.tt-go:focus-visible{outline:3px solid #F97316;outline-offset:2px}
+@media (max-width:860px){.tt{padding:24px 0 28px}.tt-in{grid-template-columns:minmax(0,1fr);gap:14px}.tt-card{padding:18px 16px 20px}.tt-go{width:100%}}
+</style>
+<section class="tt" id="top-tools">
+  <div class="container tt-in">
+    <div class="tt-card">
+      <h2 class="tt-h">Revenue Simulator</h2>
+      <p class="tt-l">Where, and how much, can a 2MW battery storage plant earn?</p>
+      <div data-earn-bars hidden>
+        <p class="tt-note">One 2MW / 8MWh battery storage plant selling into every market, before charges and excluding tax. Our calculation from published data, not a record of an actual plant. Balancing market figures: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc. Other figures from data published by JEPX and OCCTO.</p>
+      </div>
+      <a class="tt-go" target="_top" data-cta="top-earn" href="/en/column-bess-earnings">Try it →</a>
+    </div>
+    <div class="tt-card is-mkt">
+      <h2 class="tt-h">Market Research</h2>
+      <p class="tt-l">Today's outlook: how prices in Japan's power markets may move over the coming week, updated every day.</p>
+      <a class="tt-go" target="_top" data-cta="top-research" href="/en/research/flash">See the outlook →</a>
+    </div>
+  </div>
+</section>
+
 <!-- INSIGHTS -->
 <section class="knowledge" id="insights">
   <div class="container">
@@ -986,7 +1030,7 @@ body {
 </div></div></section>
 <!--/R:latest-->
 
-<p class="rp-links" style="max-width:1080px;margin:-8px auto 0;padding:0 28px;font-size:.9rem;line-height:1.9;"><span style="color:var(--m-muted)">Market data: </span><a target="_top" data-cta="top-earn" href="/en/column-bess-earnings" style="display:inline-block;padding:6px 14px;margin:2px 4px 2px 0;border:2px solid #1D4ED8;border-radius:9px;background:#fff;color:#1D4ED8;font-weight:700;text-decoration:none;line-height:1.5">Where, and how much, can a 2MW battery storage plant earn? (daily revenue up to yesterday and every formula, free) →</a> <a target="_top" href="/en/research/data">Battery Storage Market Data</a></p>
+<p class="rp-links" style="max-width:1080px;margin:-8px auto 0;padding:0 28px;font-size:.9rem;line-height:1.9;"><span style="color:var(--m-muted)">Market data: </span><a target="_top" href="/en/research/data">Battery Storage Market Data</a></p>
 
 <section class="strengths" id="why" style="background:var(--off-white);">
   <div class="container">
@@ -1127,7 +1171,7 @@ body {
       </div>
       <div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:22px 2px;">
         <dt style="font-weight:600;color:var(--navy);font-size:1rem;margin-bottom:8px;">Typical process &amp; timing?</dt>
-        <dd style="margin:0;font-size:0.92rem;color:var(--text-secondary);line-height:1.85;">Browse projects on <a target="_top" href="https://dealroom.scix.co.jp/en">Chikudensho Market</a> (no sign-up) → register free to see prices, documents and Q&amp;A → meet the seller online (company names are exchanged once the meeting date is set) → contract directly with the seller, then the transfer of the grid connection and settlement. Timing depends on the project.</dd>
+        <dd style="margin:0;font-size:0.92rem;color:var(--text-secondary);line-height:1.85;">Browse projects on <a target="_top" href="https://dealroom.scix.co.jp/en">Chikudensho Market</a> (no sign-up) → register free to see prices, documents and Q&amp;A → meet the seller online (your company name goes to the seller only once the meeting date is set) → contract directly with the seller, then the transfer of the grid connection and settlement. Timing depends on the project.</dd>
       </div>
     </dl>
     <p style="margin-top:18px;font-size:.9rem;"><a target="_top" href="/en/qa">More frequently asked questions →</a></p>

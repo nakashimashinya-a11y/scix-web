@@ -166,8 +166,10 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 #outlook h3,#schedule h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px}
 .fl-pick{display:none;flex-wrap:wrap;gap:6px}
 .fl-js .fl-pick{display:flex}
-.fl-pick button{font:inherit;font-size:.9rem;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer}
-.fl-pick button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fl-pick button{font:inherit;font-size:.92rem;font-weight:700;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-pick button[aria-pressed="true"]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.fl-pick button[aria-pressed="true"]::before{content:"✓ "}
+.fl-pick button:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-lead{font-size:clamp(1.02rem,2.4vw,1.15rem);line-height:1.8;color:var(--navy);font-weight:600;margin:6px 0 12px}
 .fl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0}
 .fl-card{background:#fff;border:1px solid var(--border);border-top:4px solid #1F2A48;border-radius:12px;padding:10px 12px}
