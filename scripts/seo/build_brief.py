@@ -735,6 +735,15 @@ def render(days=28, for_latest=False, structure=False):
         L.append("\n直すのは題・説明・要点の枠（本文と h1 は変えない）。同じ語が複数の頁に分かれているときは、どの頁が受けるかを先に決める。")
     else:
         L.append("なし")
+    L.append("\n### 5f. 題と説明を替えて、検索の語が落ちた頁（直近56日・表示の多い順）\n")
+    try:
+        import lost_words
+        rows = lost_words.published()
+        L += ["- ⚠️ " + lost_words.line(r) for r in rows[:lim]] or ["なし"]
+        if rows:
+            L.append(f"\n全部で {len(rows)} か所。戻すなら題か説明にその語を入れる（本文に在る事だけ）。戻した頁は次の朝に消える。一覧は `python3 scripts/seo/lost_words.py --published`。")
+    except Exception as e:  # noqa: BLE001 — ここが落ちてもブリーフは出す（落ちた事は書く）
+        L.append(f"見られなかった: {type(e).__name__}: {e}")
     L.append("")
 
     # 6. 行動
@@ -920,6 +929,10 @@ def brief_json(days=28, structure=False):
 
 
 def main() -> int:
+    odd = [x for x in sys.argv[1:] if x not in ("--structure", "--stdout")]
+    if odd:   # 知らない引数で、台帳の今日のブリーフを書き直さない
+        print(f"使い方: build_brief.py [--structure] [--stdout]（知らない引数: {' '.join(odd)}）", file=sys.stderr)
+        return 2
     structure = "--structure" in sys.argv
     text = render(structure=structure)
     if "--stdout" in sys.argv:
