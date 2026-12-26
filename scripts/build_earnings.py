@@ -12,7 +12,7 @@
   cap（容量市場）はどの月も同じ額（「2MW の蓄電所は、どこで、いくら稼げるか」と同じ・2027年度向け追加オークションの約定価格で落札した場合）。
 2026-12-20 中島「２MW蓄電池ってさ、コラムというより毎日更新しているから位置づけ違うよね。市場リサーチに近いよね」→「ぜんぶやって」:
   この頁は、市場リサーチの柱「2MW の蓄電所は、どこで、いくら稼げるか」（/column-bess-earnings の8頁）の1枚。頭に8頁と同じタブ（nav.sxtabs・見た目は
-  theme.css）を出し、パンくずは ホーム › 市場リサーチ › 2MWの蓄電所は、いくら稼げるか › この頁。頭の札に「毎月更新」と更新日（data.json を作った日）。住所は変えない。
+  theme.css）を出し、パンくずは ホーム › 市場リサーチ › 2MW の蓄電所は、どこで、いくら稼げるか › この頁。頭の札に「毎月更新」と更新日（data.json を作った日）。住所は変えない。
 置く物（全文を書き直す・手で直さない）:
   research/earnings/index.html・en/research/earnings/index.html（数は頁に埋め込む・JS は頁の中だけ・外の部品を読まない）
   sitemap.xml の2行（日英の hreflang つき・無ければ足す・lastmod は data.json の新しい月が変わった日）
@@ -64,7 +64,7 @@ PILLAR_TABS = [
     (None, "選んで比べる", "Compare", "#0D9488", "#0F766E", '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/>'
      '<circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'),
 ]
-PILLAR = {"ja": ("2MWの蓄電所は、いくら稼げるか", "/column-bess-earnings"), "en": ("How much can a 2MW battery storage plant earn?", "/en/column-bess-earnings")}
+PILLAR = {"ja": ("2MW の蓄電所は、どこで、いくら稼げるか", "/column-bess-earnings"), "en": ("How much can a 2MW battery storage plant earn?", "/en/column-bess-earnings")}
 
 
 def _tint(hx, a=0.13):
@@ -107,7 +107,7 @@ T = {
         "view_area": "管区を選んで、月ごとに見る",
         "prev": "前の月", "next": "次の月", "month_sel": "月",
         "unit": "万円/月",
-        "crumb": [("ホーム", "/"), ("市場リサーチ", "/research"), ("2MWの蓄電所は、いくら稼げるか", "/column-bess-earnings"), ("管区ごとの、蓄電所の毎月の売上", "/research/earnings")],
+        "crumb": [("ホーム", "/"), ("市場リサーチ", "/research"), ("2MW の蓄電所は、どこで、いくら稼げるか", "/column-bess-earnings"), ("管区ごとの、蓄電所の毎月の売上", "/research/earnings")],
         "notes_h": "数え方と出どころ",
         "notes": [
             "当社の計算です。毎日、前の日までに分かっている値段で札を出したとして数えています。需給調整市場の札の値段は、前の7日の同じ時間帯の平均落札価格です。"
