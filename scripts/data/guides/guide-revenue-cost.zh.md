@@ -3,7 +3,7 @@ slug: guide-revenue-cost
 lang: zh
 title: 日本电网侧储能的收益与价格｜三大收益来源·分区·建设成本｜ScienceX
 h1: 日本电网侧储能的收益与价格 — 三大收益来源、所在分区、建设成本与20年现金流
-description: 一页读懂日本电网侧储能的收益与价格：JEPX套利、辅助服务市场、容量市场的收益叠加（revenue stacking），各分区1个月的销售额（2026年11月・2MW/8MWh），每1kWh的建设成本，规模差异，以及IRR与DSCR的看法。
+description: 一页读懂日本电网侧储能的收益与价格：JEPX套利、辅助服务市场、容量市场的收益叠加，各分区1个月的销售额（2MW/8MWh），每1kWh的建设成本，规模差异，以及IRR与DSCR的看法。
 columns: zh-column-bess-earnings, zh-column-bess-earnings-areas, zh-column-revenue, zh-column-regional-revenue, zh-column-construction-cost, zh-column-biz, zh-column-cashflow
 published: 2026-11-22
 modified: 2026-12-26

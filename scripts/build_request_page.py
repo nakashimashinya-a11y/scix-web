@@ -54,7 +54,7 @@ T = {
         sell='案件を売りたい方は<a target="_top" href="/sourcing">売却査定</a>へ。', home="ホーム"),
     "en": dict(
         h="Send us your criteria", lead="We pick up to three matching projects and reply by email. No registration needed.", area="Grid areas (any number)", any="Any", go="Next →",
-        title="Send us your criteria | ScienceX — battery storage projects in Japan", desc="Choose the grid area, voltage, sale type, size, timing and budget of the battery storage project you want in Japan. We pick up to three matching projects and reply by email, normally within one business day. No registration needed.",
+        title="Send your criteria: Japan battery storage projects | ScienceX", desc="Choose area, voltage, size, timing and budget for a battery storage project in Japan. We email up to three matches, normally within one business day.",
         label="For buyers", sub="We pick up to three matching projects and reply by email, normally within one business day. No registration needed.", cond="Your criteria", you="Where we reply",
         email="Email", company="Company", company_ph="Example Ltd. (or “Individual”)", note="Anything else (optional)", note_ph="e.g. We would like to buy two sites together", send="Send criteria →",
         priv='Your information will only be used to respond to your inquiry. See our <a href="/en/privacy" target="_top" style="color:inherit;text-decoration:underline">Privacy Policy</a>.',

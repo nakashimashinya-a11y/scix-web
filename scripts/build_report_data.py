@@ -894,8 +894,8 @@ def render_data(br, data, months, lang, has_en):
     else:
         h1 = "Battery Storage Market Data"
         mk = "balancing, wholesale and capacity markets" if SHOW_EPRX else "wholesale power and capacity markets"
-        title = ("Battery Storage Market Data: EPRX, JEPX and capacity | ScienceX" if SHOW_EPRX
-                 else "Battery Storage Market Data: JEPX spot and capacity prices | ScienceX")
+        title = ("Japan Battery Market Data: EPRX, JEPX and Capacity | ScienceX" if SHOW_EPRX
+                 else "Japan Battery Market Data: JEPX Spot, Capacity Prices | ScienceX")
         desc = (f"JEPX spot prices by area, monthly from {ym_label(first, 'en')} to {ym_label(last, 'en')}: averages, daytime, evening, "
                 f"4-hour and 2-hour spreads. Capacity market prices. Sources cited, CSV.")
         if len(desc) > 155:
