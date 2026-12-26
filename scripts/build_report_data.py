@@ -878,10 +878,10 @@ def render_data(br, data, months, lang, has_en):
     if lang == "ja":
         h1 = "蓄電所の市場データ"
         mk = "需給調整市場・卸電気・容量市場" if SHOW_EPRX else "卸電気・容量市場"
-        title = f"蓄電所の市場データ｜{mk}の月ごとの推移（エリア別・前月差・CSV）｜サイエンスエックス"
-        desc = (f"卸電気（JEPX）のエリア別の月平均・日中・夕方・4時間と2時間の値差を{ym_label(first)}〜{ym_label(last)}の月ごとに表と図で。"
+        title = "JEPXの価格推移を月別・エリア別に｜蓄電所の市場データ（CSV）｜サイエンスエックス"
+        desc = (f"JEPX（卸電力市場）の価格推移を、{ym_label(first)}〜{ym_label(last)}の月別・エリア別に表とグラフで。"
                 f"{ym_label(last)}の{sysn}の月平均は{rows_last[sysn]['avg']}円/kWh、4時間の値差は{rows_last[sysn]['s4']}円/kWh。"
-                "容量市場のエリアプライスと長期脱炭素電源オークションの約定容量も。出典つき・CSV あり。")
+                "容量市場のエリアプライスも。出典つき、CSV あり。")
         if SHOW_EPRX:
             desc = "需給調整市場（EPRX）の商品ごとの応札倍率・平均落札価格、" + desc
         label = "毎月更新・出典つき・CSV あり"
@@ -918,7 +918,7 @@ def render_data(br, data, months, lang, has_en):
     based = [JEPX_URL] + sorted(capu.values()) + sorted(ldau.values()) + ([EPRX_URL] if SHOW_EPRX else [])
     ds_desc = desc if len(desc) >= 50 else desc + " " + lead
     jsonld = "\n".join([
-        dataset_ld(br, title.split("｜")[0].split(" | ")[0] + (f"（{mk}）" if lang == "ja" else f" ({mk})"), ds_desc, path, csvs,
+        dataset_ld(br, (h1 if lang == "ja" else title.split(" | ")[0]) + (f"（{mk}）" if lang == "ja" else f" ({mk})"), ds_desc, path, csvs,
                    f"{first}/{last}", lang, based, "日本" if lang == "ja" else "Japan", variables_measured(lang)),
         br.bmd.ld(br.bmd.crumbs([(n, br.BASE + u) for n, u in crumbs])),
     ])
@@ -1064,9 +1064,9 @@ def render_area(br, data, months, docs, area, slug):
         qhtml = ('<section class="md" id="notes"><div class="container rp-body"><h2 class="md-h">最新の号の、' + esc(area) + 'に触れた記述</h2><ul class="rd-quote">'
                  + "".join(f'<li>{esc(t)}<a href="{base}/{k}#s{n}">{esc(issue_label(k))}・{esc(re.sub(r"^[①②③]", "", tt))} →</a></li>'
                            for k, n, tt, t in quotes) + "</ul></div></section>")
-    title = f"{area}エリアの市場データ｜卸電気の月平均・値差と容量市場の約定価格（月ごと）｜サイエンスエックス"
-    desc = (f"{area}エリアの卸電気（JEPX）の月平均・日中・夕方・4時間と2時間の値差を{ym_label(first)}〜{ym_label(last)}の月ごとに表と図で。"
-            f"{ym_label(last)}の月平均は{v(last, 'avg')}円/kWh、4時間の値差は{v(last, 's4')}円/kWh。容量市場のエリアプライスと、このエリアの公開案件の件数も。")
+    title = f"{area}エリアプライスの推移（JEPX・月ごと）｜月平均・値差と容量市場｜サイエンスエックス"
+    desc = (f"{area}のエリアプライス（JEPX・卸電力市場）の月平均・日中・夕方の値段と値差を、{ym_label(first)}〜{ym_label(last)}の月ごとに表と図で。"
+            f"{ym_label(last)}の月平均は{v(last, 'avg')}円/kWh、4時間の値差は{v(last, 's4')}円/kWh。容量市場のエリアプライスと、公開案件の件数も。")
     jsonld = "\n".join([
         dataset_ld(br, f"{area}エリアの卸電気の月ごとの数字", desc, path, [("JEPX", "/research/data/jepx-spot-monthly.csv")],
                    f"{first}/{last}", "ja", [JEPX_URL], f"{area}エリア", variables_measured("ja", lda=False)),
