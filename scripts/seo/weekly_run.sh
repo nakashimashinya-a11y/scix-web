@@ -4,6 +4,7 @@
 #   「これは毎日SEOや最適化するように自動化して」）。MODE を渡さなければ曜日で決める（SCIX_WEB_DOW は試験用）。手で MODE=weekly／daily を渡せばその回。
 #   毎日の回は週次と同じ手順で、違うのは: 検査の量（guard_diff.py --profile daily）・頼み文の先頭の 1 行・タグ auto/daily-<日付>・
 #   Telegram に何も出さない（公開しても行動ログの applog に 1 行だけ）・同じ日に 2 回目は走らない（origin に今日のタグがあれば何もしない＝1 日の上限を守る）。
+#   直せる頁（検査が通す形で 14 日の凍結中でない頁）が 0 の日は Claude を起こさずに終える（fixable_pages.py・下の 2b）。
 #   置き場（weekly/<日付>）・鍵（LOCK）は週次と共用（日曜と平日で日付が重ならない。手で同じ日に両方を回すと置き場は後の回が上書きする）。
 #
 # 2026-09-19 新設（検査を通れば承認なしで自動公開する）。
@@ -501,6 +502,25 @@ git worktree remove --force "$WT" >/dev/null 2>&1; rm -rf "$WT"; git worktree pr
 git worktree add -q --detach "$WT" "$BASE_REF" || fail "worktree を作れない（${BASE_REF}）"
 BASE_SHA="$(git -C "$WT" rev-parse HEAD)"
 [ -f "$WT/scripts/seo/guard_diff.py" ] || fail "$BASE_REF に scripts/seo が無い"
+
+# 2b. 毎日の回だけ: 直せる頁（検査が通す形で、14 日の凍結中でない頁）が 0 なら Claude を起こさずに終える（2026-12-26〜。
+#    12/21〜12/26 は 6 日つづけて 0 頁なのに毎朝起こしていた）。数えられなかった時は今までどおり起こす（黙って飛ばさない）。
+#    日曜の週次と構成レビューは今のまま（主題の提案・ハブの登録漏れ・差し戻しがある）
+if [ "$MODE" = "daily" ]; then
+  FIXABLE="$(cd "$WT" && SCIX_WEB_REPO="$WT" python3 scripts/seo/fixable_pages.py 2>>"$RUN_DIR/collect.log")" || FIXABLE=""
+  case "$FIXABLE" in
+    "fixable=0 "*)
+      REASON="直せる頁が0＝Claude を起こさず終わり・いちばん早く明けるのは ${FIXABLE##*next=}"
+      # 朝の点検はマニフェストの有無で「回が最後まで行ったか」を見る＝0 件のマニフェストを残す
+      python3 -c 'import json,sys; json.dump({"week": sys.argv[2], "summary_lines": [], "no_change_reason": sys.argv[3], "column_ideas": [], "changes": []}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False)' \
+        "$RUN_DIR/changes.json" "$TODAY" "$REASON" || log "0 件のマニフェストを書けない（続行）"
+      log "今回（${LABEL}）は変更なし: ${REASON}（${FIXABLE}）"
+      applog "scix.co.jp ${LABEL} ${TODAY}: 変更なし（${REASON}）"
+      cleanup; exit 0 ;;
+    "fixable="*) log "直せる頁を数えた: $FIXABLE" ;;
+    *) log "直せる頁を数えられなかった（collect.log）。今までどおり Claude を起こす" ;;
+  esac
+fi
 
 # 3. Claude が判断して編集する（起動の条件は上の run_claude）
 PROMPT="今週（${TODAY}）の自動更新を実行してください。ブリーフ: $RUN_DIR/brief.md 。マニフェストの出力先: $RUN_DIR/changes.json 。作業ディレクトリ（リポジトリ）: $WT 。"
