@@ -76,6 +76,8 @@ NEEDS_JSON = f"{CSV_DIR}/buyer-requests.json"
 NEEDS_API = "https://dealroom.scix.co.jp/api/open/needs"
 NEEDS_PAGE = "https://dealroom.scix.co.jp/needs"
 NEEDS_PAGE_EN = "https://dealroom.scix.co.jp/en/needs"
+COD_PAGE = "https://dealroom.scix.co.jp/catalog/cod/by-2028-03"             # 時期で探す入口（マーケット）
+COD_PAGE_EHV = "https://dealroom.scix.co.jp/catalog/cod/ehv-by-2030-03"
 GROWTH_NOTE = "掲載の件数の増え方は、当社が一覧に載せた作業の波（まとめて載せた日がある）で、市場の伸びを表すものではありません。"
 GROWTH_NOTE_EN = ("Growth in the number of listings reflects when we added projects to the list (some were added in batches), "
                   "not growth of the market.")
@@ -948,6 +950,23 @@ def _list_ja(items):
     return "・".join(items)
 
 
+def cod_links(lang):
+    """頁の中身を全部読み終えた後ろ（引用のしかたの段の最後）に置く1段落〔途中には置かない＝2026-12-17 の決まり〕: 時期で探すマーケットの入口2つ（登録なしで読める頁）。
+    件数は書かない（マーケットの一覧は、回答書の工期から出した見込みの月も入れるので、この頁の数と合わない）。中国語はマーケットに頁が無い＝英語の頁へ。"""
+    a, b = COD_PAGE, COD_PAGE_EHV
+    if lang == "ja":
+        return (f'<p>時期から案件を探す時は、蓄電所マーケットの<a href="{a}" target="_top">2028年3月までに運転開始の見込みの一覧</a>と、'
+                f'<a href="{b}" target="_top">特別高圧で2030年3月までの一覧</a>が、登録なしで見られます'
+                '（回答書の工期から出した見込みの月も入れた一覧なので、件数はこの頁と違います）。</p>')
+    a, b = a.replace(".jp/", ".jp/en/"), b.replace(".jp/", ".jp/en/")
+    if lang == "zh":
+        return (f'<p>如需按时间查找项目，可在蓄电所市场查看<a href="{a}" target="_top">预计2028年3月前投运的项目</a>与'
+                f'<a href="{b}" target="_top">预计2030年3月前投运的特别高压项目</a>（英文页面，无需注册；这些一览也包含本公司根据答复书工期推算的月份，因此数量与本页不同）。</p>')
+    return (f'<p>To browse by date, Chikudensho Market lists <a href="{a}" target="_top">projects expected to start by March 2028</a> and '
+            f'<a href="{b}" target="_top">extra-high-voltage projects by March 2030</a> '
+            '(no sign-up needed; those lists also include months we estimated from the study answer, so the counts differ from this page).</p>')
+
+
 def section_voltage_scheme(x, lang):
     cols = x["scols"]
     J = lang == "ja"
@@ -1356,7 +1375,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
 </div></section>
 {more.sections(ps, today, cs, nd, "ja")}{section_needs(nd, "ja")}
 {section_download("ja", generated, len(weekly) >= 2, bool(nd and nd.get("n")), "系統用蓄電池の売り案件 市場データ", BASE + path,
-                  '<p>数字の読み方は <a href="/column-project-price">蓄電所は、いくらで買えるのか</a>（取得価格の中央値）と <a href="/column-study-reply">接続検討回答書とは</a> に。</p>')}
+                  '<p>数字の読み方は <a href="/column-project-price">蓄電所は、いくらで買えるのか</a>（取得価格の中央値）と <a href="/column-study-reply">接続検討回答書とは</a> に。</p>' + cod_links("ja"))}
 {CTA}{FOOTER}
 </body>
 </html>
@@ -1872,7 +1891,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
 </div></section>
 {more.sections(ps, today, cs, nd, "en")}{section_needs(nd, "en")}
 {section_download("en", generated, len(weekly) >= 2, bool(nd and nd.get("n")), name, BASE + path,
-                  '<p>The full project list in English is on <a href="https://dealroom.scix.co.jp/en" target="_top">Chikudensho Market</a>; market prices (JEPX, capacity market) are on <a href="/en/research/data">Battery Storage Market Data</a>.</p>')}
+                  '<p>The full project list in English is on <a href="https://dealroom.scix.co.jp/en" target="_top">Chikudensho Market</a>; market prices (JEPX, capacity market) are on <a href="/en/research/data">Battery Storage Market Data</a>.</p>' + cod_links("en"))}
 {EN_CTA_MD}{EN_FOOTER}
 </body>
 </html>
@@ -2144,7 +2163,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
 </div></section>
 {section_needs(nd, "zh")}
 {section_download("zh", generated, len(weekly) >= 2, bool(nd and nd.get("n")), name, BASE + path,
-                  '<p>项目一览请见<a href="https://dealroom.scix.co.jp/en" target="_top">蓄电所市场（英文页面）</a>；市场价格（JEPX、容量市场）请见<a href="/en/research/data">Battery Storage Market Data（英文页面）</a>。</p>')}
+                  '<p>项目一览请见<a href="https://dealroom.scix.co.jp/en" target="_top">蓄电所市场（英文页面）</a>；市场价格（JEPX、容量市场）请见<a href="/en/research/data">Battery Storage Market Data（英文页面）</a>。</p>' + cod_links("zh"))}
 {ZH_CTA_MD}{ZH_FOOTER}
 </body>
 </html>
