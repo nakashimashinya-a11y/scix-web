@@ -18,7 +18,7 @@ Article・FAQPage・HowTo は付けない（FAQPage は 2026-05-07 に Google �
     ## @next   末尾の導線
     ## @faq    「### 問い」＋答え
 本文の書式: 段落・「- 」の並び（字下げの行は続き）・「1. 」の番号の並び・| の表・### の小見出し・**太字**・[字](住所)・裸の URL・
-「→ [字](住所)」の行（ボタン風のリンク）・「出典:」「Sources:」「出处：」で始まる行（出典の行）。
+「→ [字](住所)」の行（ボタン風のリンク）・「@fig: 名」の行（_parts/fig-<名>.<言葉>.part の絵）・「出典:」「Sources:」「出处：」で始まる行（出典の行）。
 
     python3 scripts/build_guides.py          # 頁を書く
     python3 scripts/build_guides.py --check  # 書かずに、頁がデータとずれていないか・決まりに触れていないかを見る（あれば 1）
@@ -223,6 +223,10 @@ def blocks(lines: list, ctx: dict) -> str:
         s = ln.strip()
         if not s:
             flush(); i += 1; continue
+        if s.startswith("@fig: "):   # 絵の部品（_parts/fig-<名>.<言葉>.part）をそのまま入れる
+            flush()
+            out.append(open(os.path.join(DATA, "_parts", f"fig-{s[6:].strip()}.{ctx['lang']}.part"), encoding="utf-8").read().strip())
+            i += 1; continue
         if s.startswith("more: "):
             flush()
             out.append('<p class="guide-more">' + inline(s[6:], ctx) + "</p>")
@@ -353,7 +357,7 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
     slug = d["slug"]
     me = path_of(slug, lg)
     url = BASE + me
-    ctx = {"generated": generated, "errors": [], "links": [], "where": f"{slug}.{lg}", "cta": None}
+    ctx = {"generated": generated, "lang": lg, "errors": [], "links": [], "where": f"{slug}.{lg}", "cta": None}
     secs = d["sections"]
     sec = {k: v for k, v in secs if k.startswith("@")}
     chapters = [(k, v) for k, v in secs if not k.startswith("@")]

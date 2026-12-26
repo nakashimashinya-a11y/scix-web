@@ -69,6 +69,15 @@
       ]
     },
     {
+      "source": "/files/scix-nda-(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/newsroom/files/(.*)\\.xlsx",
       "headers": [
         {

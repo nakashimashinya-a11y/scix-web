@@ -5183,9 +5183,9 @@ def first_words_html(lang):
     J = lang == "ja"
     a = ("言葉: 待機＝頼まれたらすぐ出力を変えられる状態で待つこと（待つだけでお金を受け取れます）／MW＝電気の大きさ（1MW は家庭およそ300軒ぶん）／管区＝電力会社ごとの地域（9つ）／速報値＝取引のすぐ後に出る値（あとで少し直ることがあります）。くわしくは、下の「<a href=\"#words\">このページの言葉</a>」に。" if J else
          "Terms: standby = being ready to change output the moment you are asked (you are paid just for waiting); MW = size of electricity (1 MW is about 300 homes); area = the region of each power company (nine in all); preliminary = the figure published right after trading (it may be corrected slightly later). More in <a href=\"#words\">Words used on this page</a>.")
-    b = ("3つの市場: 需給調整市場（EPRX）は待機を売り買いする市場、卸電力市場（JEPX）は電気そのものを売り買いする市場、容量市場は4年先の電気の供給力を前もって買う市場です。" if J else
-         "The three markets: the balancing market (EPRX) trades standby, the wholesale market (JEPX) trades electricity itself, and the capacity market buys electricity supply capacity four years ahead.")
-    return '<p class="fl-key fl-first">%s<br>%s</p>' % (a, esc(b))
+    b = ("3つの市場: <a href=\"/column-balancing-market\" target=\"_top\">需給調整市場</a>（EPRX）は待機を売り買いする市場、卸電力市場（JEPX）は電気そのものを売り買いする市場、容量市場は4年先の電気の供給力を前もって買う市場です。" if J else
+         "The three markets: the <a href=\"/en/column-balancing-market\" target=\"_top\">balancing market</a> (EPRX) trades standby, the wholesale market (JEPX) trades electricity itself, and the capacity market buys electricity supply capacity four years ahead.")
+    return '<p class="fl-key fl-first">%s<br>%s</p>' % (a, b)
 
 
 def sec_easy(d, lang, L, latest_issue, data, hm):
