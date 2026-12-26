@@ -25,7 +25,7 @@ more: Read more: [How capacity market clearing prices have moved — a market th
 
 ## What the LDA (Long-Term Decarbonized Power Source Auction) is
 
-The government created the LDA in FY2023 as part of the capacity market, and OCCTO manages it. A winner's revenue has two tiers, "defensive" and "offensive." Defensive revenue covers fixed costs such as construction, personnel and maintenance, and is paid at a fixed amount by OCCTO for 20 years, with annual adjustments based on core CPI. Offensive revenue is the profit from JEPX, the balancing market, the non-fossil value market and so on. The auction is multi-price: each winner's bid price becomes its contract price.
+The government created [the LDA](/en/column-lda) in FY2023 as part of the capacity market, and OCCTO manages it. A winner's revenue has two tiers, "defensive" and "offensive." Defensive revenue covers fixed costs such as construction, personnel and maintenance, and is paid at a fixed amount by OCCTO for 20 years, with annual adjustments based on core CPI. Offensive revenue is the profit from JEPX, the balancing market, the non-fossil value market and so on. The auction is multi-price: each winner's bid price becomes its contract price.
 
 Market profit is partly refunded. What is known as the "90% refund rule" is actually three tiers, at refund rates of 95%, 90% and 85%. Only market trading profit is subject to refunds; 100% of the LDA fixed income stays with the operator.
 
@@ -35,7 +35,7 @@ more: Read more: [What is the LDA (Long-Term Decarbonized Power Source Auction)?
 
 ## What a tolling contract is — fixing revenue with a long-term contract
 
-A tolling contract hands the storage asset's capacity and dispatch rights to a counterparty (the offtaker) for a fixed fee, and the offtaker takes on the market-price risk. In Japan the term is used almost interchangeably with "offtake contract," and the structure is the same as a thermal-plant toll (a commissioned-processing arrangement).
+A [tolling contract](/en/column-long-term-contract) hands the storage asset's capacity and dispatch rights to a counterparty (the offtaker) for a fixed fee, and the offtaker takes on the market-price risk. In Japan the term is used almost interchangeably with "offtake contract," and the structure is the same as a thermal-plant toll (a commissioned-processing arrangement).
 
 Because a battery does not generate net electricity, a PPA that sells a fixed volume of energy (kWh) at a fixed price does not map onto it. What a long-term storage contract fixes is not energy, but capacity and dispatch rights. Who carries the market-price risk is the single axis on which these contracts can be read.
 

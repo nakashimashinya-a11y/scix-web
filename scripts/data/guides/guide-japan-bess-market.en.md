@@ -114,6 +114,15 @@ more: The full guide: [](/en/guide-buy-sell) · Columns: [](/en/column-buyer-str
 
 Chikudensho Market is our marketplace for grid-scale battery projects in Japan, with English screens. Without registering you can see each listed project's prefecture, size, voltage, sale type, procedural stage and expected start of operation. Prices and documents are available after a free registration, in which the confidentiality undertaking is agreed on screen.
 
+A purchase from abroad starts in this order:
+
+1. Look through the listed projects without registering.
+2. Register free. You agree to the confidentiality undertaking on screen, and no signed paper is needed.
+3. See the price, the detailed location and the documents. Send questions, a price you have in mind, or a request for a meeting without giving your company name.
+4. Meet the seller online (Zoom). Once the date is set, both sides are told each other's company name and who will attend.
+
+How the deal runs after that, from the letter of intent to the balance, is in the [guide to buying and selling](/en/guide-buy-sell).
+
 → [See projects for sale on Chikudensho Market](https://dealroom.scix.co.jp/en)
 
 ## @next
