@@ -265,7 +265,7 @@
 <content:encoded><![CDATA[<img src="https://www.scix.co.jp/img/ogp-m.png" alt="電線まで遠い土地は、いくら不利か ― 1mの単価と、土地に払える額の引き算" />
 <p>蓄電所をつなぐ電線の工事は、電力会社がします。払うのは、蓄電所を建てる会社です（工事費負担金）。その分だけ、土地に払えるお金が減ります。この頁では、距離を円に直してみます。</p>
 <h2>1. 高圧の電線は、1mで1,000円〜4万円です</h2>
-<p>2MWより小さい蓄電所は、原則として電柱の高圧の電線につなぎます。電力広域的運営推進機関は、電線の工事の標準の単価を2026年3月10日に公表しました。全国の10の電力会社が、近ごろの回答の実績などから作った数です。</p>
+<p>2MWより小さい蓄電所は、原則として電柱の高圧の電線につなぎます。この頁で高圧につなぐ「2MW」と書くのは、2,000kW未満に抑えた蓄電所です。電力広域的運営推進機関は、電線の工事の標準の単価を2026年3月10日に公表しました。全国の10の電力会社が、近ごろの回答の実績などから作った数です。</p>
 <ul><li>電線: 1mで1,000円〜4万円。</li><li>電柱（コンクリート）: 1本9万〜60万円。</li><li>自動で切る開閉器: 1台52万〜232万円。</li></ul>
 <p>電線は、50mなら5万〜200万円です。300mなら30万〜1,200万円、1kmなら100万〜4,000万円です。</p>
 <p>同じ1mで幅があるのは、電線の太さと場所が違うからです。山あいより街の中が高く、風や雪の強い所、海に近い所も高くなります。</p>
@@ -275,7 +275,7 @@
 
 <p>電柱は100万〜4,000万円、地面の下は4,400万〜2.8億円です。鉄塔は1.4億〜6.7億円です。</p></figure>
 <p>街の中などで、高圧の電線を地面の下に通すことがあります。管を埋める工事が1mで4万〜23万円、電線が4,000円〜5万円です。足すと、1mで4万4,000円〜28万円です。途中に人が入る穴（マンホール）を造ると、1か所230万〜4,000万円が加わります。</p>
-<p>2MW以上の蓄電所は、特別高圧の電線につなぎます。6万6千ボルトや7万7千ボルトの電線を鉄塔で引くと、1kmで1.4億〜6.7億円です。変電所の側でも、電線を受ける設備に6,000万〜2.9億円かかります。</p>
+<p>2,000kW以上の蓄電所は、特別高圧の電線につなぎます。6万6千ボルトや7万7千ボルトの電線を鉄塔で引くと、1kmで1.4億〜6.7億円です。変電所の側でも、電線を受ける設備に6,000万〜2.9億円かかります。</p>
 <p>大きい蓄電所ほど、鉄塔や変電所への近さが額に効きます。</p>
 <h2>3. 変電所の隣でも、100万円と7,000万円に分かれました</h2>
 <figure><figcaption><span>図3</span>　変電所の近くの2MWで、電力会社が見込んだ工事費負担金</figcaption>
@@ -293,7 +293,7 @@
 
 <p>6.7億円から、機械と工事の5.76億円と負担金を引いた例です。土地に払えるのは、残りの一部です。</p></figure>
 <p>2MW・8MWhの蓄電所で、例を1つ計算します。</p>
-<p>まず、売上の見込みです。2026年11月の1基の手元に残る額は、9つの地域の真ん中で月1,085万円でした（「<a href="https://www.scix.co.jp/column-bess-earnings">2MWの蓄電所は、いくら稼げるか</a>」）。1年続くと、約1億3,000万円です。</p>
+<p>まず、売上の見込みです。2026年11月の1基の手元に残る額は、9つの地域の真ん中で月1,085万円でした（「<a href="https://www.scix.co.jp/column-bess-earnings">2MW の蓄電所は、どこで、いくら稼げるか</a>」）。1年続くと、約1億3,000万円です。</p>
 <p>次に、全体にかけるお金です。完成した蓄電所の売り出しの値段は、真ん中が6.7億円です（<a href="https://www.scix.co.jp/column-project-price">49</a>）。土地と負担金を含む額で、上の手元に残る額の約5.1年分です。</p>
 <p>そこから、機械と工事の5.76億円を引きます。国の補助事業の平均で数えた額です（<a href="https://www.scix.co.jp/column-construction-cost-extra">40-3</a>）。残りは9,400万円です。最後に、負担金を引きます。</p>
 <ul><li>負担金100万円: 残りは9,300万円。</li><li>負担金3,400万円: 残りは6,000万円。</li><li>負担金7,000万円: 残りは2,400万円。</li><li>負担金1億円: 600万円足りません。</li></ul>
@@ -311,7 +311,7 @@
 <h2>数字の扱い</h2>
 <ul><li>単価は、1回線・高圧の電線と電柱の「標準的な単価」の幅（万円/m・万円/本・万円/台）。1mの単価に長さを掛けたのが、50m・300m・1kmの額。電柱と開閉器は足していない。</li><li>単価には、電圧調整器・通信装置・計量器・調査測量費・用地取得費・設計費が入っていない。実際の額は、接続検討の回答で決まる。</li><li>地面の下の1mは、管路4.0万〜23.0万円と高圧ケーブル0.4万〜5.0万円を足した幅。マンホールは入れていない。</li><li>鉄塔の1kmは、7万7千・6万6千ボルトの2回線の単価1.4億〜6.7億円。1回線の鉄塔は、その80〜95%ほど。変電所の側の設備は、同じ電圧の1回線で0.6億〜2.9億円（空気で絶縁する変電所とガスで絶縁する変電所を合わせた幅）。</li><li>変圧器の1億〜4.7億円は、7万7千〜2万2千ボルトを6,600ボルトに変える変圧器1台の単価（空気で絶縁する変電所は1.0億〜3.5億円・ガスは1.0億〜4.7億円）。</li><li>図3の額は、電力会社の募集の紙の目安。接続の工事だけの額で、上の電線を太くする工事などは入っていない。札幌市東区は2023年1月・税込。札幌市白石区・芽室町・福島町は2023年9月・税抜。舟橋村は2026年6月・税抜。</li><li>苫小牧市の額は2023年1月の募集の目安・税込。充電を抑える装置（充電制御装置）の9,000万円ほどは、ほかの蓄電所の会社と分け合うことがある。</li><li>募集の紙は、2MWを高圧につなぐ大きさとして書いている。連系の区分では、2,000kW未満が原則として高圧（<a href="https://www.scix.co.jp/column-land-value">32</a>）。</li><li>1kWあたり1万7,000円・10万円は、国の委託の調べ（2026年3月）の数（<a href="https://www.scix.co.jp/column-grid">04</a>）。3,400万円は1万7,000円×2,000kW、2億円は10万円×2,000kWの計算。</li><li>月1,085万円は、当社の計算の「手元に残る額」（売上から送電の料金などを引いた額・税抜）で、2026年11月の9つの地域の真ん中（北陸）。運転を任せる会社への支払い・保守・保険・税は引いていない。1年分は、1,085万円×12か月＝1億3,020万円。毎月動くので、1年続くとは限らない。</li><li>6.7億円は、当社が2026年1月〜9月に見た、高圧2MW級の完成渡しの売り出しの値段の真ん中（<a href="https://www.scix.co.jp/column-project-price">49</a>）。約5.1年分は、6.7億円÷1億3,020万円。</li><li>5.76億円は、1kWhあたり7万2,000円×8,000kWh（<a href="https://www.scix.co.jp/column-construction-cost-extra">40-3</a>）。残りの9,400万円は、6.7億円−5.76億円。8,000万円は、1万円×8,000kWh。</li><li>図4は、引き算のしくみを見せる例。土地の値段の見積もりではない。</li><li>2026年12月26日に、当社の計算の売上の数を直しました（取引所の「複合」の表を別の商品として数えていたのをやめ、まとめて申し込んだ時の数え方に替えました）。くわしくは「<a href="https://www.scix.co.jp/column-bess-earnings">2MW の蓄電所は、どこで、いくら稼げるか</a>」。</li></ul>
 <h2>出典</h2>
-<ul><li>送変電設備の標準的な単価の公表について（電力広域的運営推進機関・2026年3月10日。計画評価及び検証小委員会 2026年4月23日 資料1 の別紙）<a href="https://www.occto.or.jp/assets/iinkai/kouikikeitouseibi_hyouka/11/hyouka_11_01_01.pdf">https://www.occto.or.jp/assets/iinkai/kouikikeitouseibi_hyouka/11/hyouka_11_01_01.pdf</a></li><li>系統用蓄電池向けの土地貸付（第1回）に係る応募要領（北海道電力ネットワーク・2023年1月）<a href="https://www.hepco.co.jp/network/con_service/public_document/storage_battery_land_lease/pdf/app_guidelines.pdf">https://www.hepco.co.jp/network/con_service/public_document/storage_battery_land_lease/pdf/app_guidelines.pdf</a></li><li>系統用蓄電池向けの土地貸付（第2回）に係る応募要領（北海道電力ネットワーク・2023年9月28日）<a href="https://www.hepco.co.jp/network/con_service/public_document/storage_battery_land_lease/pdf/app_guidelines_lease_02.pdf">https://www.hepco.co.jp/network/con_service/public_document/storage_battery_land_lease/pdf/app_guidelines_lease_02.pdf</a></li><li>系統用蓄電池向けの土地貸付（第2回）に係る募集要綱（北陸電力送配電・2026年6月12日）<a href="https://www.rikuden.co.jp/nw_chikudenchi/attach/chikudenchikoubo2026-01.pdf">https://www.rikuden.co.jp/nw_chikudenchi/attach/chikudenchikoubo2026-01.pdf</a></li><li>調達単価及び工事費負担金工事の分析 53〜55頁（電力・ガス取引監視等委員会・2019年3月）<a href="https://www.egc.meti.go.jp/info/public/pdf/20190328001h.pdf">https://www.egc.meti.go.jp/info/public/pdf/20190328001h.pdf</a></li><li>2MWの蓄電所は、いくら稼げるか（サイエンスエックス・2026年11月の数）</li></ul>
+<ul><li>送変電設備の標準的な単価の公表について（電力広域的運営推進機関・2026年3月10日。計画評価及び検証小委員会 2026年4月23日 資料1 の別紙）<a href="https://www.occto.or.jp/assets/iinkai/kouikikeitouseibi_hyouka/11/hyouka_11_01_01.pdf">https://www.occto.or.jp/assets/iinkai/kouikikeitouseibi_hyouka/11/hyouka_11_01_01.pdf</a></li><li>系統用蓄電池向けの土地貸付（第1回）に係る応募要領（北海道電力ネットワーク・2023年1月）<a href="https://www.hepco.co.jp/network/con_service/public_document/storage_battery_land_lease/pdf/app_guidelines.pdf">https://www.hepco.co.jp/network/con_service/public_document/storage_battery_land_lease/pdf/app_guidelines.pdf</a></li><li>系統用蓄電池向けの土地貸付（第2回）に係る応募要領（北海道電力ネットワーク・2023年9月28日）<a href="https://www.hepco.co.jp/network/con_service/public_document/storage_battery_land_lease/pdf/app_guidelines_lease_02.pdf">https://www.hepco.co.jp/network/con_service/public_document/storage_battery_land_lease/pdf/app_guidelines_lease_02.pdf</a></li><li>系統用蓄電池向けの土地貸付（第2回）に係る募集要綱（北陸電力送配電・2026年6月12日）<a href="https://www.rikuden.co.jp/nw_chikudenchi/attach/chikudenchikoubo2026-01.pdf">https://www.rikuden.co.jp/nw_chikudenchi/attach/chikudenchikoubo2026-01.pdf</a></li><li>調達単価及び工事費負担金工事の分析 53〜55頁（電力・ガス取引監視等委員会・2019年3月）<a href="https://www.egc.meti.go.jp/info/public/pdf/20190328001h.pdf">https://www.egc.meti.go.jp/info/public/pdf/20190328001h.pdf</a></li><li>2MW の蓄電所は、どこで、いくら稼げるか（サイエンスエックス・2026年11月の数）</li></ul>
 
 </div>
 <p>元の記事（図表つき）: <a href="https://www.scix.co.jp/column-land-distance">https://www.scix.co.jp/column-land-distance</a></p>]]></content:encoded>
@@ -586,7 +586,7 @@
 <h2>4. 油の試験で、替える年を前もって読みます</h2>
 <p>変圧器の中の紙は、熱で少しずつ弱ります。油に溶けたガスを測ると、紙の傷みと、中で起きている異常が分かります。採る油は少しで、結果は紙で残ります（<a href="https://www.scix.co.jp/column-cubicle-transformer-life">55-11</a>）。</p>
 <p>1年目の値が、比べる元になります。買ってすぐの年に、1度測っておきます。その後は、主任技術者（電気の安全を見る資格の人）と決めた間隔で同じ場所から採ります。急に増えた年が、替える話を始める年です。</p>
-<p>替えるには、半年から1年近くかかります。標準の型で約3〜6か月、混触防止板（<a href="https://www.scix.co.jp/column-cubicle-transformer-grounding">55-17</a>）を入れるなど特殊な型はそれより長くなります（<a href="https://www.scix.co.jp/column-cubicle-transformer-supply">55-6</a>）。壊れてから頼むと、その間ずっと止まります。例えば6か月止まると、37.8万円×183日で約6,900万円です。変圧器の値段より大きな損になることがあります。</p>
+<p>蓄電所の変圧器を替えるには、半年から1年近くかかります。標準の型なら約3〜6か月ですが、蓄電所むけは混触防止板（<a href="https://www.scix.co.jp/column-cubicle-transformer-grounding">55-17</a>）を入れるなどの特殊な型になり、それより長くなります（<a href="https://www.scix.co.jp/column-cubicle-transformer-supply">55-6</a>）。壊れてから頼むと、その間ずっと止まります。例えば6か月止まると、37.8万円×183日で約6,900万円です。変圧器の値段より大きな損になることがあります。</p>
 <p>だから、20年の予定表には3本の線を引きます。部品を替える年、油を測る年、変圧器を注文する年です。注文の年は、替える年の1年前に置きます。</p>
 <p>お金は、一度に出さないように積みます。部品ごとの見積もりを、買う時に今の値段で1度もらいます。それを替える年までの年数で割ると、毎年いくら残せばよいかが出ます。値段は上がってきているので、5年ごとに見積もりを取り直します。</p>
 <p>点検の紙は、売る時の値段にも効きます。買う側は、記録の無い設備を、替えが要る物として値段を引きます。測った値が20年分そろっていれば、あと何年使えそうかを、数字で示せます。</p>
@@ -915,7 +915,7 @@
 <p>自分で直接輸入すると、自分が輸入する会社になります。どういう扱いになるかを、先に経済産業省へ訊きます。国内の会社が輸入した物を買えば、この話はその会社の仕事です。</p>
 <p>損失の表ももらいます。待機中に食べる電気が1,000W違うと、1年で約15万円、20年で約306万円です。安い見積もりとの差が、これより小さいこともあります。</p>
 <h2>4. 50Hzか60Hzかと、地面へのつなぎを図面で見ます</h2>
-<p>日本の電気は、東が50Hz、西が60Hzです。変圧器は、どちらかに合わせて作ります。60Hz専用の品を50Hzで使うと、鉄の芯に無理がかかり、熱くなります。中古の機械を東から西へ動かす時も、ここを見ます。</p>
+<p>日本の電気は、東が50Hz、西が60Hzです。変圧器は、どちらかに合わせて作ります。60Hz専用の品を50Hzで使うと、鉄の芯に無理がかかり、熱くなります。中古の機械を東と西の間で動かす時も、ここを見ます。</p>
 <p>60Hzの地域で使うなら、損の数も60Hzの値でもらいます。日立産機システムの2,000kVAでは、待機中に失う電気が50Hzで453W、60Hzで519Wでした。</p>
 <p>地面へのつなぎは、国ごとに考え方が違います。日本では、低い側の中性点をつなぐか、間に金属の板を入れます（<a href="https://www.scix.co.jp/column-cubicle-transformer-grounding">55-17</a>）。海外の標準の品には、この板が無いことがあります。後から入れることはできません。注文書に「混触防止板あり」と書き、図面で場所を確かめます。</p>
 <p>名板の言葉も見ます。点検の人が20年読む物なので、日本語か、訳の札を付けてもらいます。</p>
