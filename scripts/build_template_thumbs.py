@@ -99,8 +99,11 @@ def make(paths: list, pdf_dir: str = "") -> list:
         with tempfile.TemporaryDirectory() as t:
             pdf = os.path.join(pdf_dir, b + ".pdf") if pdf_dir else ""
             if not (pdf and os.path.isfile(pdf)):
-                subprocess.run([PY, TOOL, os.path.join(ROOT, p), "--outdir", t], capture_output=True)
-                pdf = os.path.join(t, b + ".pdf")
+                if p.endswith(".pdf"):   # PDF の書式は、そのまま1頁目を使う
+                    pdf = os.path.join(ROOT, p)
+                else:
+                    subprocess.run([PY, TOOL, os.path.join(ROOT, p), "--outdir", t], capture_output=True)
+                    pdf = os.path.join(t, b + ".pdf")
             if os.path.isfile(pdf):
                 subprocess.run([pp, "-r", "110", "-png", "-f", "1", "-l", "4" if p.endswith(".xlsx") else "1", pdf, os.path.join(t, "p")], capture_output=True)
             pngs = sorted(glob.glob(os.path.join(t, "p-*.png")))
