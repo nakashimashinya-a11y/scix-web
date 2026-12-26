@@ -232,7 +232,7 @@ for (const [slug, topic] of Object.entries(TOPICS)) for (const lang of ['ja', 'e
     // 主のボタンは、見出しの N件の一覧へ（2026-12-18: jcstar は全国の一覧 → 一覧を「保証金 支払済から後ろ」で絞った住所 ?stage=deposit・言葉は見出しと同じ件数）。balancing は前のまま
     const TGO = { jcstar: { ja: `保証金まで支払済みの案件を見る（${n}件）→`, en: `See the ${n} projects with the deposit paid →`, zh: `查看保证金已支付的项目（${n}个）→` },
       balancing: { ja: `参加済みの案件を見る（${n}件）→`, en: `See the plants in the market (${n}) →`, zh: `查看已参与市场的项目（${n}个）→` },
-      tax: { ja: `完成渡しの案件を見る（${n}件）→`, en: `See the ${n} projects sold on completion →`, zh: `查看竣工后转让的项目（${n}个）→` } };
+      tax: { ja: `完成渡しの案件を見る（${n}件）→`, en: `See the ${n} projects sold on completion →`, zh: `查看完工交付的项目（${n}个）→` } };
     const THREF = { jcstar: (en || '/') + '?stage=deposit', balancing: en + '/catalog/stage/market', tax: en + '/catalog/type/completed' };
     ok(at + '主のボタンは1つ・行き先は見出しの件数の一覧', s.gos === 1 && s.href === 'https://dealroom.scix.co.jp' + THREF[topic], JSON.stringify([s.go, s.href]));
     ok(at + '主のボタンの言葉は見出しと同じ件数', s.go === TGO[topic][lang] && s.head.includes(String(n)), JSON.stringify([s.go, s.head]));

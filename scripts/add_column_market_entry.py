@@ -78,7 +78,7 @@ LINK = {
            "/catalog/stage/market": "plants already operating, for sale", "/catalog/cod/by-2028-03": "projects expected to start by March 2028",
            "/catalog/cod/ehv-by-2030-03": "extra-high-voltage projects expected to start by March 2030",
            "/catalog/pref/hokkaido": "projects for sale in Hokkaido"},
-    "zh": {"/": "在售项目", "/needs": "买方的求购需求", "/catalog/type/completed": "竣工交付的在售项目", "/catalog/type/rights": "权利转让的在售项目",
+    "zh": {"/": "在售项目", "/needs": "买方的求购需求", "/catalog/type/completed": "完工交付的在售项目", "/catalog/type/rights": "权利转让的在售项目",
            "/catalog/voltage/extra-high-voltage": "特别高压的在售项目", "/catalog/voltage/high-voltage": "高压的在售项目",
            "/catalog/voltage/low-voltage": "低压的在售项目", "/catalog/stage/market": "已在运行的在售储能电站",
            "/catalog/cod/by-2028-03": "预计2028年3月前开始运行的在售项目", "/catalog/cod/ehv-by-2030-03": "预计2030年3月前开始运行的特别高压在售项目", "/catalog/pref/hokkaido": "北海道的在售项目"},

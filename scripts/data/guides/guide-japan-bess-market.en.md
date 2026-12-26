@@ -7,7 +7,7 @@ h1_sub: Revenue, grid connection, ways to buy, market data and projects for sale
 description: Japan’s grid-scale battery (BESS) market on one page: three revenue markets, grid connection, ways to buy, market data and projects for sale.
 columns: en/column-revenue, en/column-balancing-market, en/column-eprx, en/column-capacity-market, en/column-lda, en/column-merchant, en/column-development, en/column-grid, en/column-grid-rules, en/column-nonfirm, en/column-buyer-structures, en/column-transfer, en/column-buyer-check, en/column-foreign-investor, en/column-jcstar
 published: 2026-11-23
-modified: 2026-12-20
+modified: 2026-12-26
 ---
 
 ## @lead
@@ -107,9 +107,8 @@ more: The full guide: [](/en/guide-buy-sell) · Columns: [](/en/column-buyer-str
 ## Market data and the monthly Market Notes
 
 - **[Market data](/en/market-data)** — the projects we list, counted by grid area, prefecture, voltage, structure, size and expected connection. Recounted every morning; tables also as CSV. No prices.
-- **[Battery Storage Market Notes](/en/research)** — a monthly report on the balancing, JEPX and capacity markets from published data, with sources and a PDF. Each issue is named after the month it is published: the [November 2026 issue](/en/research/2026-11) covers October 2026.
+- **[Battery Storage Market Notes](/en/research)** — a monthly report on the balancing, JEPX and capacity markets from published data, with sources and a PDF. Each issue is named after the month it is published: the [December 2026 issue](/en/research/2026-12) covers November 2026.
 - **[Market data for the Notes](/en/research/data)** — the series behind the Notes, as CSV.
-- **[Market research](/en/research)** — the entry page for both.
 
 ## Projects for sale on Chikudensho Market
 
@@ -119,7 +118,7 @@ Chikudensho Market is our marketplace for grid-scale battery projects in Japan, 
 
 ## @next
 
-- **If you are buying** — the projects we list are on Chikudensho Market, open to view without registration; prices and documents follow a free registration. → [Chikudensho Market](https://dealroom.scix.co.jp/en)
+- **If you are buying** → [Chikudensho Market](https://dealroom.scix.co.jp/en)
 - **If you are selling** — if you hold a project with a connection study response, we either buy it ourselves or introduce you to a buyer. → [Contact us](/en/contact)
 - **To read further** — [](/en/market-entry-guide) · [](/en/knowledge) · [](/en/qa)
 

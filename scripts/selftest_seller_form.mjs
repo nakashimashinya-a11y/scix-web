@@ -107,7 +107,7 @@ for (const url of ['/contact', '/en/contact', '/zh-contact']) {
 const fill = `(() => { const set = (n, v) => { const e = document.querySelector('[name="' + n + '"]'); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
   set('name', '試験'); set('company', '個人'); set('email', 'test@example.test'); set('price_man', '１億2,000万円');
   document.querySelector('input[name=price_tax][value="税込"]').click(); document.querySelector('input[name=stage][value=built]').click();
-  document.querySelector('[data-ik=yy]').value = '2027'; document.querySelector('[data-ik=mm]').value = '06';
+  document.querySelector('select[name=grid_stage]').value = '本回答あり'; document.querySelector('[data-ik=yy]').value = '2027'; document.querySelector('[data-ik=mm]').value = '06';
   return document.querySelector('form').checkValidity(); })()`;
 for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['/en/contact?type=sell', '/en/thanks?intent=seller'], ['/zh-contact?type=sell', '/zh-thanks?intent=seller'], ['/sell-form', '/thanks?intent=seller']]) {
   await size(1280, false); await go(url); const at = `[${url} 送信] `;
@@ -118,7 +118,7 @@ for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['
   let at2 = ''; for (let i = 0; i < 40; i++) { await sleep(250); try { at2 = await evalJs('location.pathname + location.search'); } catch { /* 移る途中 */ } if (at2 === thanks) break; }
   const d = posted[posted.length - 1] || {};
   ok(at + '受け口へ1回送る', posted.length === before + 1, String(posted.length - before));
-  ok(at + '中身の形', d.price_man === '12000' && d.price_tax === '税込' && d.stage === 'built' && d.stage_ym === '2027-06' && d.upload_batch === 'batch-test' && d.persona === 'seller' && !Object.keys(d).some((k) => /^want_|fiscal_month/.test(k)), JSON.stringify(d));
+  ok(at + '中身の形', d.price_man === '12000' && d.price_tax === '税込' && d.stage === 'built' && d.stage_ym === '2027-06' && d.grid_stage === '本回答あり' && d.show_company === 'yes' && !('show_landowner' in d) && d.upload_batch === 'batch-test' && d.persona === 'seller' && !Object.keys(d).some((k) => /^want_|fiscal_month/.test(k)), JSON.stringify(d));
   ok(at + 'お礼の頁へ', at2 === thanks, at2);
   await sleep(800); await noMarket(at + 'お礼の頁: ');
 }

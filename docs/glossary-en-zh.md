@@ -49,7 +49,7 @@
 | 高圧 | high voltage (HV) | 同上 | 高压（日本的电压分类） |
 | 低圧 | low voltage (LV) | 同上 | 低压 |
 | 名義変更（申込者の地位を買主へ移す） | transfer of applicant status (assignment of contractual status) | — | 申请人地位转让（名義変更） |
-| 権利渡し／完成渡し | sale of development rights / sale on completion | — | 权利转让／竣工后转让 |
+| 権利渡し／完成渡し | sale of development rights / sale on completion | — | 权利转让／完工交付 |
 | 蓄電所マーケット | Chikudensho Market（初出は our marketplace for grid-scale BESS projects を添える） | 当社のサービス名 | 蓄电所市场（Chikudensho Market） |
 | 管区・エリア「中国」 | Chugoku | — | 中国地区（日本本州西部） |
 | 1兆8,506億円 | ¥1.8506 trillion（表示どおり。丸めない） | — | 1.8506万亿日元 |

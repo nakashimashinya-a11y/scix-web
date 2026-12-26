@@ -6,14 +6,14 @@ h1: Buying and selling a battery storage plant in Japan — ways to buy, price, 
 description: Battery storage plants in Japan: four sale stages, four ways to buy, what sets price, transfer steps and checks.
 columns: en/column-trading, en/column-transfer, en/column-pricing, en/column-buyer-structures, en/column-project-price, en/column-buyer-check, en/column-financing, en/column-foreign-investor, en/column-options
 published: 2026-11-22
-modified: 2026-11-23
+modified: 2026-12-26
 ---
 
 ## @tldr
 
 - A battery storage plant in Japan is sold at one of four stages — land, rights with a connection study response, interconnection approved, or operating — and there are four ways to buy it: completed asset, rights transfer, SPC equity, or an operating asset.
 - What moves the price is connection and the grid cost contribution, not the service area; the gap between rights and a completed plant is mostly construction cost.
-- Before you buy, check "approved" against paper, and do not pay a deposit while even one Red is visible. A seller decides before the connection study response turns one year old.
+- Before you buy, check "approved" against paper, and do not pay a deposit while even one stop sign is showing. A seller decides before the connection study response turns one year old.
 
 ## What is for sale comes in four stages
 
@@ -66,7 +66,7 @@ more: Read more → [What does it cost to buy a battery storage plant?](/en/colu
 ## The sequence — from listing to transfer of applicant status
 
 1. The project is listed on Chikudensho Market — project name, prefecture and city, size, grid procedure stage and photos, viewable without registering.
-2. Free registration — the confidentiality undertaking is agreed on screen; prices and documents become visible.
+2. Free registration (you agree to the confidentiality undertaking on screen) — prices, the detailed location and documents become visible. Without giving your company name, you can send questions, a price you have in mind and a request for a meeting (Zoom) with the seller.
 3. Full disclosure of the due diligence package — connection study response, registry, cost contribution receipts, system configuration, JC-STAR, draft agreement.
 4. Letter of intent with price and terms — the first point at which you stand ahead of other buyers.
 5. Deposit — paid once the agreement spells out what happens if the contract application response changes the terms.
@@ -81,7 +81,7 @@ more: Read more → [How does a battery storage plant change hands?](/en/column-
 
 At the end of September 2026, 1.69 GW of grid-scale storage (high voltage and above) was connected in Japan, against about 222 GW accepted for connection studies. Most projects offered to buyers are not yet power plants: they are land, grid paperwork and a business plan.
 
-Two rules carry the whole check. Treat what the seller says ("agreed with the TSO", "already paid") as a claim until a third-party document — a TSO letter, a bank record, a registry — backs it. And if even one stop sign shows (only a study response, no bank record, the two-month deadline after approval running out), stop before the deposit.
+Two rules carry the whole check. Treat what the seller says ("agreed with the TSO", "already paid") as a claim until a third-party document — a TSO letter, a bank record, a registry — backs it. And if even one stop sign shows (no bank record, the two-month deadline after approval running out), stop before the deposit.
 
 The rights stage has three steps: connection study answered → contract application filed (receipt notice) → interconnection approved (approval notice). A project described as "approved" that can only show a study response stops there. The columns split the checks into four: the grid papers, the land and the site, the batteries and power contracts, and the deposit, cancellation and removal. They run in two passes: desk screening before the deposit, and a full investigation before closing.
 
@@ -91,15 +91,15 @@ more: Read more → [Is that “accepted” status real? — check the grid righ
 
 Sellers frequently want settlement within about a month, while a corporate loan takes one and a half to two months and project finance six months to a year (our field observation). Cash dominates not because debt is unavailable, but because it does not arrive in time.
 
-Battery equipment can be taken as collateral — for example through a security assignment over aggregate movables. What decides whether debt is available is not the collateral but the contract: how much of the revenue is fixed, and for how long. Five archetypes of domestic debt were disclosed between 2023 and 2026. Project finance on a single site is structurally disadvantaged: its fixed costs — due diligence, documentation, agency work — cannot be absorbed into the interest rate on a project of a few hundred million yen. The practical designs are cash first and refinancing once operating, locking in a long-term contract before raising debt, or leasing.
+A battery plant can be pledged as collateral. What decides whether debt is available is how much of the revenue is fixed by contract, and for how long. Five archetypes of domestic debt were disclosed between 2023 and 2026. Project finance on a single site is structurally disadvantaged: its fixed costs — due diligence, documentation, agency work — cannot be absorbed into the interest rate on a project of a few hundred million yen. The practical designs are cash first and refinancing once operating, locking in a long-term contract before raising debt, or leasing.
 
 more: Read more → [Why are battery storage plants bought with cash? — What full equity means](/en/column-financing)
 
 ## For overseas investors — the gates to clear before you buy
 
-"If we order from a Japanese EPC, will the plant get built?" The equipment, yes. But to run as a business a plant also needs four things beyond the hardware: the grid capacity to connect, the land to host that capacity, the regulation governing foreign capital entering Japan's electricity sector, and a route to move capital out of the home country. Grid capacity sits with the developers who already hold it; it is not something an EPC can sell.
+If you order from a Japanese EPC, the equipment gets built. Grid capacity, however, sits with the developers who already hold it; it is not something an EPC can sell.
 
-The column walks through six gates in order: whether the funds can leave the source country; FEFTA (the electricity business is a designated sector, so plan on prior notification; from 4 January 2027 the takeover of a foreign parent is covered too; in electricity the core sectors are grid companies and companies of 50 MW or more, which a 2 MW-class asset does not reach); scarce grid capacity and land; buying rights or a completed asset; how equipment marks the exit (JC-STAR and the U.S. lists); and land and tax, including the Important Land Survey Act. If the first gate does not open, nothing downstream can move.
+A foreign company checks six things in order: getting the funds out of the home country, the FEFTA notification, grid capacity and land, how to buy, equipment (JC-STAR and the U.S. lists), and land and tax. If the funding route does not open, nothing downstream can move.
 
 more: Read more → [Before a foreign company buys a battery storage plant in Japan — 6 gates](/en/column-foreign-investor) · [Notification under FEFTA — notify in advance, and from January 2027 parent company takeovers too](/en/column-foreign-investor-fefta)
 

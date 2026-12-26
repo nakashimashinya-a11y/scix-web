@@ -7,7 +7,7 @@ h1_sub: 收益、并网、购买方式、市场数据与在售项目
 description: 一页读懂日本电网侧储能（BESS）市场：三个收益市场、并网手续的顺序、项目的取得方式、外汇法的问题、每月的数据与在售项目的入口。
 columns: zh-column-revenue, zh-column-balancing-market, zh-column-eprx, zh-column-capacity-market, zh-column-lda, zh-column-merchant, zh-column-development, zh-column-grid, zh-column-grid-rules, zh-column-nonfirm, zh-column-buyer-structures, zh-column-transfer, zh-column-buyer-check, zh-column-foreign-investor, zh-column-jcstar
 published: 2026-11-23
-modified: 2026-12-20
+modified: 2026-12-26
 ---
 
 ## @lead
@@ -107,18 +107,17 @@ more: 完整指南：[](/zh-guide-buy-sell)・专栏：[](/zh-column-buyer-struc
 ## 市场数据与每月的市场笔记
 
 - **[市场数据](/zh-market-data)** — 本公司所列项目，按分区、都道府县、电压、形式、规模与预计并网时间统计。每天早上重新统计，不含价格。
-- **[Battery Storage Market Notes（英文页面）](/en/research)** — 依据公开数据，按月整理辅助服务市场、JEPX与容量市场的报告，附出处与PDF。每期以发行月份命名：[2026年11月号（英文页面）](/en/research/2026-11)收录2026年10月的市场。
-- **[Market research（英文页面）](/en/research)** — 两者的入口。
+- **[Battery Storage Market Notes（英文页面）](/en/research)** — 依据公开数据，按月整理辅助服务市场、JEPX与容量市场的报告，附出处与PDF。每期以发行月份命名：[2026年12月号（英文页面）](/en/research/2026-12)收录2026年11月的市场。
 
 ## 蓄电所市场的在售项目
 
-蓄电所市场（Chikudensho Market）是本公司面向日本电网侧储能项目的交易平台，画面有日文和英文，中文读者请用英文画面。无需登记，即可查看所列各项目的项目名称、所在县市、规模、电压、出售形式、手续阶段、照片与预计投运时间。价格与资料在免费登记后可见，登记时在画面上同意保密承诺。
+蓄电所市场（Chikudensho Market）是本公司面向日本电网侧储能项目的交易平台，画面有日文和英文，中文读者请用英文画面。无需注册，即可查看所列各项目的项目名称、所在县市、规模、电压、出售形式、手续阶段、照片与预计投运时间。价格与资料在免费注册后可见，登记时在画面上同意保密承诺。
 
 → [在蓄电所市场查看在售项目（英文页面）](https://dealroom.scix.co.jp/en)
 
 ## @next
 
-- **想买项目的一方**：本公司所列项目可在蓄电所市场免登记浏览；价格与资料在免费登记后可见。蓄电所市场的画面只有日文和英文，中文读者请用英文画面。→ [蓄电所市场的在售项目（英文页面）](https://dealroom.scix.co.jp/en)
+- **想买项目的一方** → [蓄电所市场的在售项目（英文页面）](https://dealroom.scix.co.jp/en)
 - **想卖项目的一方**：如持有已取得接入系统研究答复的项目，本公司收购，或为您对接买方。→ [联系我们](/zh-contact)
 - **继续阅读**：[](/zh-primer)・[](/zh-knowledge)・[](/zh-qa)
 
@@ -145,4 +144,4 @@ more: 详细阅读：[](/zh-guide-buy-sell)
 more: 详细阅读：[](/zh-column-development)
 
 ### 价格在哪里看？
-本网站不刊登价格。各所列项目的价格与资料，在蓄电所市场免费登记后可见。
+本网站不刊登价格。各所列项目的价格与资料，在蓄电所市场免费注册后可见。

@@ -482,7 +482,7 @@
       <div class="hero-label">売却査定</div>
       <h1 class="hero-title">系統用蓄電池の案件・権利の売却査定</h1>
       <p class="hero-subtitle">接続検討の回答が出た案件、連系承諾済みの権利、稼働している蓄電所をお持ちの方へ。<br>原則1営業日以内に代表（中島）よりご連絡いたします。査定は無料です。</p>
-      <p style="text-align:center;margin-top:14px;font-size:13px;"><a target="_top" href="/sourcing" style="color:#D4AD5A;text-decoration:none;border-bottom:1px solid rgba(212,173,90,0.4);">お送りいただく前に：売るまでの流れと、最初に見る書類 →</a></p>
+      <p style="text-align:center;margin-top:14px;font-size:13px;"><a target="_top" href="/sourcing" style="color:#D4AD5A;text-decoration:none;border-bottom:1px solid rgba(212,173,90,0.4);">売るまでの流れと、用意するもの →</a></p>
     </div>
   </div>
 </section>
@@ -491,13 +491,13 @@
 <section class="st-wrap" aria-labelledby="stHead">
   <div class="container">
     <h2 class="st-head" id="stHead">何を送ると、何が返るか</h2>
-    <p class="st-lead">お手元の案件に近い形を選んでください。送る物は、1つからで大丈夫です。<a class="st-skip" href="#formCard">すぐにフォームを書く ↓</a></p>
+    <p class="st-lead">お手元の案件に近い形を選んでください。資料は、ある物だけで大丈夫です。<a class="st-skip" href="#formCard">すぐにフォームを書く ↓</a></p>
     <div class="st-grid">
       <button type="button" class="st-card" data-stage="land" aria-pressed="false" style="--st:var(--m-blue,#1D4ED8);--st-soft:var(--m-blue-soft,#EAF1FF)">
         <span class="st-name">土地と権利</span>
         <span class="st-when">回答は出たが、自分では建てない</span>
-        <span class="st-k">送る物</span>
-        <span class="st-list" role="list"><span role="listitem">接続検討の回答書</span><span role="listitem">土地の登記か、借りる契約書</span><span role="listitem">希望の価格</span></span>
+        <span class="st-k">あれば送る資料</span>
+        <span class="st-list" role="list"><span role="listitem">接続検討の回答書</span><span role="listitem">土地の登記か、借りる契約書</span><span role="listitem">負担金の請求書か領収書</span></span>
         <span class="st-k">返る物</span>
         <span class="st-list" role="list"><span role="listitem">買い手が先に訊く所</span><span role="listitem">回答の期限の残り</span><span role="listitem">足りない書類</span></span>
         <span class="st-pick">この形で書く ↓</span>
@@ -505,7 +505,7 @@
       <button type="button" class="st-card" data-stage="build" aria-pressed="false" style="--st:var(--m-orange,#C2560A);--st-soft:var(--m-orange-soft,#FFF1E3)">
         <span class="st-name">これから建てる</span>
         <span class="st-when">建てて渡す。まだ建っていない</span>
-        <span class="st-k">送る物</span>
+        <span class="st-k">あれば送る資料</span>
         <span class="st-list" role="list"><span role="listitem">回答書と、負担金の支払いの控え</span><span role="listitem">着工から引き渡しまでの工程表</span><span role="listitem">機器の型式（決まっていれば）</span></span>
         <span class="st-k">返る物</span>
         <span class="st-list" role="list"><span role="listitem">つながる日と、工程が合っているか</span><span role="listitem">買い手と決めた方がよい物</span><span role="listitem">足りない書類</span></span>
@@ -514,7 +514,7 @@
       <button type="button" class="st-card" data-stage="built" aria-pressed="false" style="--st:var(--m-green,#0F7A52);--st-soft:var(--m-green-soft,#E3F6EC)">
         <span class="st-name">完成品</span>
         <span class="st-when">建った蓄電所、動いている蓄電所</span>
-        <span class="st-k">送る物</span>
+        <span class="st-k">あれば送る資料</span>
         <span class="st-list" role="list"><span role="listitem">電力会社との契約か、回答書</span><span role="listitem">機器の一覧と、保証書</span><span role="listitem">動いていれば、月ごとの精算書</span></span>
         <span class="st-k">返る物</span>
         <span class="st-list" role="list"><span role="listitem">買い手へ移す時に、同意が要る契約</span><span role="listitem">実績の数字の見せ方</span><span role="listitem">足りない書類</span></span>
@@ -533,7 +533,7 @@
       <!-- FORM -->
       <div class="form-card" id="formCard">
         <h2>査定依頼フォーム</h2>
-        <p class="form-lead">わかる範囲で構いません。最初の連絡は5行で足ります。</p>
+        <p class="form-lead">必須は、お名前・会社名・メールアドレスと、希望の価格・渡し方・時期です。資料は、その場で上げられます。</p>
         <p class="form-note-land" style="margin:-4px 0 22px;padding:12px 16px;border-left:3px solid var(--gold);background:#FBF8F1;font-size:0.85rem;line-height:1.8;color:var(--navy);">土地だけの買取・お借り受け・査定は、承っていません。電力会社の接続検討の回答が出た案件から、お預かりします。</p>
 
         <form id="sellForm" action="/api/contact" method="POST">
@@ -617,7 +617,7 @@
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span>最初の返事に、<strong style="color:var(--navy);">買い手が先に訊く所と、足りない書類</strong>を書きます。当社が買うか、買い手につなぐかの見立ても書きます</span>
+              <span>最初の返事に、<strong style="color:var(--navy);">買い手が先に訊く所と、足りない書類</strong>を書きます</span>
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -655,14 +655,6 @@
               <div class="ci-value">〒103-0016<br>東京都中央区日本橋小網町8-2<br>BIZMARKS日本橋茅場町</div>
             </div>
           </div>
-        </div>
-
-        <!-- Confidential -->
-        <div class="confidential-note">
-          <div class="lock-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-          </div>
-          <p><strong>秘密厳守で対応いたします</strong><br>お預かりした案件情報・添付書類は厳重に管理し、ご許可なく第三者への開示は一切いたしません。</p>
         </div>
 
       </div>

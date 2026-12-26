@@ -100,7 +100,7 @@ def main() -> int:
             a = re.search(r'<p class="rg-title"><a target="_top" href="([^"]+)">(.*?)</a></p>', li, re.S)
             q = re.search(r'<blockquote class="rg-quote" cite="([^"]+)">(.*?)</blockquote>', li, re.S)
             ok(bool(a) and a.group(1) == rg.col_path(col, lang) and html.unescape(a.group(2)) == src["title"], f"{rel} {col}: 題と住所がコラムの頁と同じ")
-            ok(bool(q) and html.unescape(q.group(2)) == src["desc"] and q.group(1) == rg.BASE + rg.col_path(col, lang), f"{rel} {col}: 紹介文がコラムの頁と一字ずつ同じ")
+            ok(bool(q) and html.unescape(q.group(2)) == html.unescape(rg.name_refs(html.escape(src["desc"], quote=True), lang)) and q.group(1) == rg.BASE + rg.col_path(col, lang), f"{rel} {col}: 紹介文がコラムの頁と一字ずつ同じ（番号の参照だけ頁の名前）")
             times = re.findall(r'<time datetime="(\d{4}-\d{2}-\d{2})">(\d{4}-\d{2}-\d{2})</time>', li.split('<p class="rg-prev">')[0])
             ok(times == [(src["pub"], src["pub"]), (src["mod"], src["mod"])], f"{rel} {col}: 公開日と更新日がコラムの頁と同じ")
             ok(rg.BASE + rg.col_path(col, lang) + "</p>" in li, f"{rel} {col}: 住所が画面に出ている")
@@ -114,7 +114,7 @@ def main() -> int:
         rest = re.sub(r"<nav data-scix-breadcrumb.*?</nav>", " ", rest, flags=re.S)
         rest = text(rest)
         dest = i["dest"]
-        allowed = [c["tag"], c["made"] + " " + data["published"].replace("-", "."), g[lang]["h1"], c["lead"].format(n=i["n"]), c["back"], c["note"],
+        allowed = [c["tag"], c["made"] + " " + data["published"].replace("-", "."), g[lang]["h1"], c["lead"].format(n=i["n"]), c["back"], c["note"] + c["note_ref"], c["note"],
                    c["toc"], c["next"], c["market"]["sell" if dest == "/needs" else "buy"], entry.LINK_FMT[lang] % entry.LINK[lang][dest],
                    c["contact"][0], c["contact"][1], c["contact"][3]]
         if g.get("sell_form") and c["sell"]:

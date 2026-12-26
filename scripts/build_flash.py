@@ -1858,8 +1858,8 @@ def why_card(d, L, lang, c, a, S):
     if S.get("weeks") and num_ok(nw) and num_ok(cw) and nw > 0:
         bits.append(("1週間の見通しは、重ならない%d回分の試しのうち約%d割が幅の中に入りました" % (nw, round(cw * 10))) if J else "For the one-week outlook, about %d in 10 of %d non-overlapping 7-day periods fell inside the range" % (round(cw * 10), nw))
     if bits:
-        ins.append(("幅", "幅は、過去の試しの外れ方から決めています。%s。" % "。".join(bits)) if J else
-                   ("Range", "The range comes from the errors in past tests. %s." % ". ".join(bits)))
+        ins.append(("幅", "幅は、過去の試しの外れ方から決めています。値段の上限を超える分は、上限で切っています。%s。" % "。".join(bits)) if J else
+                   ("Range", "The range comes from the errors in past tests and is cut off at the upper price limit. %s." % ". ".join(bits)))
     # 気をつける予定（式に入れていない）
     if per:
         sw = table_switch(L, c, a, per)
@@ -3359,11 +3359,15 @@ def why_cap_note(W, lang):
     if J:
         t = "値段の上限の近くの申し込みが買われた割合とは、次の数え方です。買われた申し込みがあった30分ごとの区切りのうち、その管区でいちばん高く買われた値段が、値段の上限の99%以上だった区切りの割合です。値段の上限は" + "、".join(
             "%sが%s円" % ("・".join(v), _wcapv(k)) for k, v in sorted(grp.items(), key=lambda kv: -kv[0])) + "で、三次調整力②には値段の上限がありません。"
+        if num_ok(caps.get("2-2")) or num_ok(caps.get("3-1")):      # 7.21円の上限より高い値段が出る訳（二次②・三次①の数字には複合商品の申し込みも入る）
+            t += "二次調整力②と三次調整力①の数字には、上限が10円の複合商品の申し込みも入るので、7.21円より高い値段も出ます。"
         if off:
             t += "%sは、この割合を出していません。" % "・".join(off)
         return t
     t = ("Share of 30-minute periods in which offers near the price cap were bought: among the periods in which something was bought, the share in which the highest price paid in the area was at least 99% of the cap. The cap is " +
          "; ".join("%s yen for %s" % (_wcapv(k), ", ".join(v)) for k, v in sorted(grp.items(), key=lambda kv: -kv[0])) + "; tertiary reserve 2 has no cap.")
+    if num_ok(caps.get("2-2")) or num_ok(caps.get("3-1")):
+        t += " Figures for secondary reserve 2 and tertiary reserve 1 also include composite-product offers, which are capped at 10 yen, so prices above 7.21 yen can appear."
     if off:
         t += " This share is not shown for %s." % ", ".join(off)
     return t
