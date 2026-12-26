@@ -71,6 +71,7 @@
 <link rel="canonical" href="https://www.scix.co.jp/en/research/flash">
 <link rel="alternate" hreflang="en" href="https://www.scix.co.jp/en/research/flash">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/research/flash">
+<link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/en/research/flash">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Japan Balancing Market Outlook by Area: EPRX, JEPX | ScienceX">
 <meta property="og:description" content="Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and 1–4 weeks ahead, plus daily EPRX and JEPX figures. Sources and CSV.">
@@ -154,6 +155,8 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .rp-table tbody tr:nth-child(even){background:var(--off-white)}
 .rp-nav{margin-top:14px;font-size:.86rem}.rp-nav a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}.rp-nav-sep{margin:0 10px;color:var(--text-3)}
 
+/* 画面の外の段は、近づくまで配置を計算しない（スマホで開いた時に3秒止まる仕事を減らす・2026-12-26 実測）。字は HTML に在るまま＝検索と頁内の検索には出る */
+@supports(content-visibility:auto){@media screen{html:not(.fl-all) section.md{content-visibility:auto;contain-intrinsic-size:auto 1400px}}}
 .rp-body p,.rp-body li{overflow-wrap:anywhere}
 .fl-pair{font-size:1.02rem;line-height:1.8;color:var(--navy);margin:6px 0 4px}.fl-pair b{color:#0F7A52}
 .fl-mk{max-width:1100px;margin:28px 0 0;padding:20px 24px;background:#F3F6FD;border:1.5px solid #D2DCF2;border-radius:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
@@ -672,7 +675,8 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
    "unitText": "JPY/kW per 30 min"
   }
  ],
- "mainEntityOfPage": "https://www.scix.co.jp/en/research/flash"
+ "mainEntityOfPage": "https://www.scix.co.jp/en/research/flash",
+ "license": "https://www.scix.co.jp/en/press#scope"
 }
 </script>
 <script type="application/ld+json">
@@ -706,6 +710,7 @@ a.fl-smn b{color:var(--navy);font-size:.95rem}a.fl-smn i{font-style:normal;font-
 <body>
 <script src="/header.js"></script>
 <nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1100px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/research" style="color:#555555;text-decoration:none">Market Notes</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">Daily Outlook</span></nav>
+<script>/* 頁の中のリンク・戻る・読み直しの時は、飛び先がずれないように全部の段を先に並べる */(function(){var d=document.documentElement;function a(){d.classList.add('fl-all');}var n=null;try{n=performance.getEntriesByType('navigation')[0];}catch(e){}if(location.hash||(n&&n.type!=='navigate'))a();window.addEventListener('hashchange',a);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href*="#"]'))a();},true);})();</script>
 <section class="hero fl-hz" id="flhero"><div class="container">
   <div class="section-label">Updated daily (outlook)</div>
   <h1>Battery Storage Market Notes: Daily Outlook</h1>
@@ -1520,16 +1525,19 @@ l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.prev
     return D.full[k]+' '+D.names[c]+'\n'+b.join('\n');}
   function cmp(){
     var host=document.querySelector('.fl-cmp');if(!host||!D.hm)return;var keep=host.querySelector('.fl-cpn');host.innerHTML='';var CL=D.cmpL||{};
-    D.codes.filter(function(c){return D.hm[c];}).forEach(function(c){
-      var p=document.createElement('div');p.className='fl-cp'+(c===cur.code?' on':'');p.setAttribute('data-code',c);host.appendChild(p);
-      var K=pc(c),Q=(D.wq||{})[c],QM=D.qmax||5,W=Math.max(280,Math.min(640,Math.round(p.clientWidth||340))),n=D.slugs.length,Lm=30,R=8,T=34,PH=150,RS=Q?60:0,y0=T+PH,yb=y0+62+RS,H=Q?yb+18:y0+44,cw=(W-Lm-R)/n,nar=cw<44;
+    // 箱を全部置いてから幅を1回だけ読み、字の幅は画面の外で測る（1枚ごとに読むと、頁ぜんぶの配置を20回計算し直す＝スマホで3秒止まる・2026-12-26）
+    var ps=D.codes.filter(function(c){return D.hm[c];}).map(function(c){var p=document.createElement('div');p.className='fl-cp'+(c===cur.code?' on':'');p.setAttribute('data-code',c);host.appendChild(p);return p;});
+    var pw=ps.map(function(p){return p.clientWidth;}),mc=null;try{mc=document.createElement('canvas').getContext('2d');mc.fam=getComputedStyle(host).fontFamily;}catch(e){}
+    function tlen(s,fs,fw){if(!mc)return s.length*fs;mc.font=fw+' '+fs+'px '+mc.fam;return mc.measureText(s).width;}
+    ps.forEach(function(p,pi){var c=p.getAttribute('data-code');
+      var K=pc(c),Q=(D.wq||{})[c],QM=D.qmax||5,W=Math.max(280,Math.min(640,Math.round(pw[pi]||340))),n=D.slugs.length,Lm=30,R=8,T=34,PH=150,RS=Q?60:0,y0=T+PH,yb=y0+62+RS,H=Q?yb+18:y0+44,cw=(W-Lm-R)/n,nar=cw<44;
       var vals=[],nat=D.hm[c].all||{},anyO=false,anyT=false;D.slugs.forEach(function(k){var x=D.hm[c][k]||{};if(x.a7!=null)vals.push(x.a7);if(x.y!=null)vals.push(x.y);if(x.t){vals.push(x.t[0],x.t[2]);anyO=anyT=true;}if(x.w){vals.push(x.w[0],x.w[2]);anyO=true;}});
       if(nat.a7!=null)vals.push(nat.a7);
       var svg=svgBox(W,H,D.names[c]+(JA?'・9管区の実際と見通し':': actual and outlook in 9 areas'));p.appendChild(svg);
       // 頭: 左に商品の名前、右に全国（点線の見本と、直近7日の平均）。名前が長い時は字を小さくして入れる
-      var nw=0;if(nat.a7!=null){var nl=tx(svg,W-R,20,(JA?'全国 ':'Japan ')+yen(nat.a7),{fs:10.5,a:'end',fw:700,fill:'#3D4658'});try{nw=nl.getComputedTextLength();}catch(e){nw=80;}
+      var nw=0;if(nat.a7!=null){var nl=tx(svg,W-R,20,(JA?'全国 ':'Japan ')+yen(nat.a7),{fs:10.5,a:'end',fw:700,fill:'#3D4658'});nw=tlen(nl.textContent,10.5,700);
         el('line',{x1:W-R-nw-22,x2:W-R-nw-5,y1:16.5,y2:16.5,stroke:'#222B3A','stroke-dasharray':'4 3','stroke-width':1.2},svg);nw+=30;}
-      var tt=tx(svg,8,20,D.names[c],{fs:14,fw:800,fill:KON}),room=W-R-8-nw;try{var tl=tt.getComputedTextLength();if(tl>room){if(14*room/tl>=11)tt.setAttribute('font-size',(14*room/tl).toFixed(1));else{tt.textContent=D.sn[c];tt.setAttribute('font-size',12.5);}}}catch(e){}
+      var tt=tx(svg,8,20,D.names[c],{fs:14,fw:800,fill:KON}),room=W-R-8-nw;var tl=tlen(D.names[c],14,800);if(tl>room){if(14*room/tl>=11)tt.setAttribute('font-size',(14*room/tl).toFixed(1));else{tt.textContent=D.sn[c];tt.setAttribute('font-size',12.5);}}
       if(!vals.length){tx(svg,W/2,T+PH/2,JA?'数字がありません':'No data',{fs:11,a:'middle',fill:'#8A94A8'});return;}
       var nt=nice2(Math.max.apply(null,vals)||1),top=nt[0];
       function Y(v){return T+PH*(1-Math.min(v,top)/top);}
@@ -1843,7 +1851,7 @@ l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.prev
         BIZMARKS Nihonbashi Kayabacho<br>
         TEL: <a href="tel:+81366913484">+81 3 6691 3484</a><br>
         MAIL: <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>
-        <div class="representative">Shinya Nakashima, Ph.D. (Eng.), Representative Director</div>
+        <div class="representative"><a href="/en/nakashima">Shinya Nakashima, Ph.D. (Eng.), Representative Director</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
         <a href="/en" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">Home</a>

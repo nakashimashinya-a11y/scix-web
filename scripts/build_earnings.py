@@ -34,6 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_market_data as bmd  # noqa: E402  頭・下の帯・パンくず・JSON-LD の型は市場リサーチのほかの頁と同じ物
 import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
+import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 from inject_stats import _esc  # noqa: E402
 
 BASE = bmd.BASE
@@ -426,7 +427,7 @@ def page_head(lang, d):
     if lang == "en":
         h = (h.replace('<html lang="ja">', '<html lang="en">', 1).replace('content="ja_JP"', 'content="en_US"', 1)
              .replace(f"{BASE}/img/ogp-m.png", f"{BASE}/img/ogp-m-en.png"))
-    return h.replace("</style>", CSS + "</style>", 1)
+    return xdefault.head(h).replace("</style>", CSS + "</style>", 1)
 
 
 MARKET_BOX = {
@@ -538,7 +539,7 @@ def sync_sitemap(text, d):
             text = pat.sub(lambda _m, ln=ln: ln, text, count=1)
         else:
             text = text.replace("</urlset>", ln + "</urlset>", 1)
-    return text
+    return xdefault.sitemap(text)
 
 
 def outputs(d):

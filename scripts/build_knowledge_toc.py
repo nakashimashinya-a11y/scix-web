@@ -304,13 +304,16 @@ def page_desc(lang, slug):
 
 
 # ---------------------------------------------------------------- 絵
-def kpic(lang, slug, cat):
-    """記事の札の絵（gen_knowledge_jsonld と同じ形＝週次の検査が焼き直しとして扱える形）。"""
+LAZY = ' loading="lazy"'
+
+
+def kpic(lang, slug, cat, load=LAZY):
+    """記事の札の絵（gen_knowledge_jsonld と同じ形＝週次の検査が焼き直しとして扱える形）。load: 最初の画面に入る絵だけ、後回し（lazy）にしない。"""
     img = ROOT / "img/kn" / lang / ("column-%s.webp" % slug)
     if img.exists():
         ver = hashlib.sha256(img.read_bytes()).hexdigest()[:8]
-        return ('<!--kpic--><span class="kpic" data-cat="%s"><img src="/%s?v=%s" alt="" loading="lazy" decoding="async" '
-                'width="960" height="600"></span><!--/kpic-->' % (cat, img.relative_to(ROOT).as_posix(), ver))
+        return ('<!--kpic--><span class="kpic" data-cat="%s"><img src="/%s?v=%s" alt=""%s decoding="async" '
+                'width="960" height="600"></span><!--/kpic-->' % (cat, img.relative_to(ROOT).as_posix(), ver, load))
     return ""
 
 
@@ -562,9 +565,9 @@ def latest_html(lang, tb=None):
     cards.sort(key=lambda c: (c["date"], int(re.match(r"\d+", c["num"] or "0").group(0)) if re.match(r"\d+", c["num"] or "") else 0), reverse=True)
     fresh = new_slugs(lang, tb)
     out = []
-    for c in cards[:NEW_N]:
+    for i, c in enumerate(cards[:NEW_N]):
         key = re.sub(r"^(kn-)?cat-", "", c["cat"])
-        pic = kpic(lang, c["slug"], key)
+        pic = kpic(lang, c["slug"], key, "" if i else ' fetchpriority="high"')   # 頁の一番上の絵（スマホの低速の回線で、出るまで7秒かかっていた）
         pages, figs = series_size(lang, c["slug"], tb)
         size = ('<span class="kt-ns">%s</span>' % esc(tb["ui"][lang]["series"].format(p=pages, f=figs))) if pages > 1 else ""
         out.append('<a class="kt-nw" href="%s">%s<span class="kt-nd">%s<time datetime="%s">%s</time></span><span class="kt-nt">%s</span>%s</a>'

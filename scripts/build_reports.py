@@ -68,6 +68,8 @@ def modified_of(path, issued, text=None):
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_market_data as bmd  # noqa: E402  head / FOOTER / CSS / ld / crumbs / nav_crumbs / ORG を共用する
 import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
+import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
+import shrink_png  # noqa: E402  月報の図を、住所と寸法を変えずに軽くする
 import build_report_data as brd  # noqa: E402  市場データ（/research/data）とエリアの頁（/research/area/<slug>）
 
 HOME = os.path.expanduser("~")
@@ -566,7 +568,7 @@ def page_head(title, desc, path, jsonld, en_path=None):
     if en_path:
         ja = f'<link rel="alternate" hreflang="ja" href="{BASE}{path}">'
         assert ja in h
-        h = h.replace(ja, ja + f'\n<link rel="alternate" hreflang="en" href="{BASE}{en_path}">', 1)
+        h = xdefault.head(h.replace(ja, ja + f'\n<link rel="alternate" hreflang="en" href="{BASE}{en_path}">', 1))
     return h.replace("</style>", EXTRA_CSS + "</style>", 1)
 
 
@@ -579,7 +581,7 @@ def page_head_en(title, desc, path, jsonld, ja_path):
                   f'<link rel="alternate" hreflang="en" href="{url}">\n<link rel="alternate" hreflang="ja" href="{BASE}{ja_path}">')
          .replace('content="ja_JP"', 'content="en_US"')
          .replace(f"{BASE}/img/ogp-m.png", f"{BASE}/img/ogp-m-en.png"))
-    return h.replace("</style>", EXTRA_CSS + "</style>", 1)
+    return xdefault.head(h).replace("</style>", EXTRA_CSS + "</style>", 1)
 
 
 def en_date(iso):
@@ -1203,9 +1205,7 @@ def sitemap_add(text, rows, en_rows=()):
             text = pat.sub(lambda _m: new, text, count=1)   # 既にある行は同じ形に（日本語の行に hreflang="en" が足されるだけ）
         else:
             add += new
-    if not add:
-        return text
-    return text.replace("</urlset>", add + "</urlset>", 1)
+    return xdefault.sitemap(text.replace("</urlset>", add + "</urlset>", 1) if add else text)
 
 
 def main():
@@ -1262,9 +1262,9 @@ def main():
                 files[f"{d}/{name}"] = csv_bytes(crows, src, m["key"], "ja")
             files[f"{d}/scix-bess-monthly-{m['key']}.pdf"] = open(m["pdf"], "rb").read()
             for n, p in figs.items():
-                files[f"{d}/f{n}.png"] = open(p, "rb").read()
+                files[f"{d}/f{n}.png"] = shrink_png.shrink(open(p, "rb").read(), os.path.join(ROOT, d, f"f{n}.png"))
             for n, p in page_imgs.items():
-                files[f"{d}/p{n}.png"] = open(p, "rb").read()
+                files[f"{d}/p{n}.png"] = shrink_png.shrink(open(p, "rb").read(), os.path.join(ROOT, d, f"p{n}.png"))
             s1 = moves_sec(doc)
             moves = [t for k, t in (s1["items"] if s1 else []) if k == "li" and not t.startswith("出典:")]
             y, mo = m["key"].split("-")
@@ -1293,7 +1293,7 @@ def main():
                 files[f"{d}/{name}"] = csv_bytes(crows, src, m["key"], "en")
             files[f"{d}/scix-bess-monthly-{m['key']}-en.pdf"] = open(m["en_pdf"], "rb").read()
             for n, p in figs.items():
-                files[f"{d}/f{n}.png"] = open(p, "rb").read()
+                files[f"{d}/f{n}.png"] = shrink_png.shrink(open(p, "rb").read(), os.path.join(ROOT, d, f"f{n}.png"))
             s1 = moves_sec(doc)
             moves = [t for k, t in (s1["items"] if s1 else []) if k == "li" and not t.startswith("Source")]
             en_rows.append({"key": m["key"], "issued": doc["issued"], "title_h": doc["title"], "lead": " ".join(moves[:2]) or doc["intro"]})
