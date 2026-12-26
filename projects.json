@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-26",
+  "generatedAt": "2026-12-27",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 300,
+  "projectCount": 301,
   "projects": [
     {
       "id": "HV-824",
@@ -631,6 +631,23 @@
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-12-22",
+      "updatedAt": null
+    },
+    {
+      "id": "HV-779",
+      "area": "中国",
+      "pref": "島根県",
+      "voltage": "高圧",
+      "mw": 1.96,
+      "mwh": 8.1,
+      "cod": null,
+      "codYm": null,
+      "leadMonths": null,
+      "leadBasis": null,
+      "live": false,
+      "status": "接続検討回答済",
+      "scheme": "完成渡し",
+      "firstSeen": "2026-12-27",
       "updatedAt": null
     },
     {
@@ -4315,12 +4332,12 @@
       "cod": null,
       "codYm": null,
       "leadMonths": 18,
-      "leadBasis": "unspecified",
+      "leadBasis": "payment",
       "live": false,
       "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-09-25",
-      "updatedAt": null
+      "updatedAt": "2026-12-27"
     },
     {
       "id": "HV-363",
@@ -4436,10 +4453,10 @@
       "leadMonths": 4,
       "leadBasis": "unspecified",
       "live": false,
-      "status": "負担金確定",
+      "status": "接続検討回答済",
       "scheme": "完成渡し",
       "firstSeen": "2026-11-02",
-      "updatedAt": "2026-12-25"
+      "updatedAt": "2026-12-27"
     },
     {
       "id": "SHV-346",
