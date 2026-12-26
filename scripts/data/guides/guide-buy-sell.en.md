@@ -75,6 +75,21 @@ more: Read more → [What does it cost to buy a battery storage plant?](/en/colu
 
 A buyer in a hurry should submit the letter of intent early; a seller in a hurry should have the step 3 package ready from the start. We could not find any rule in the utilities' terms on how many days the change of the holder's name takes, so split the payment between the application and its completion. Whether you buy assets, SPC equity or the whole business changes tax treatment, how the Construction Business Act applies and how contracts carry over.
 
+### In what order do the letter of intent, deposit and balance come?
+
+First the letter of intent, then the deposit, then the contract and the name change, then the balance. Money starts to move at the deposit.
+
+@fig: deal
+
+- **Letter of intent (LOI)** — a paper that states your price and conditions and says you want to buy. On its own it is not a contract. In one court case over land, a letter of intent to buy and a letter of consent to sell had been exchanged, and the court held that no sale had been made (Osaka High Court, April 26, 1990).
+- **Deposit** — write the refund terms and the refund date into the contract before you pay. Under Article 557 of the Civil Code, until the other side has started to perform, the buyer can withdraw by giving up the deposit, and the seller can withdraw by paying double the amount.
+- **Financing clause** — an agreement that, if the loan is refused, the buyer gets the deposit back and can leave the contract. It does not apply automatically, so write it into the contract.
+- **Balance** — for rights, hold it until the name has moved. For a completed handover, hold it until the plant is connected or has passed its performance test.
+
+Sources: Civil Code, Article 557 (earnest money) ([e-Gov, Japanese](https://laws.e-gov.go.jp/law/129AC0000000089))
+
+more: Read more → [](/en/column-buyer-check-contract) · [](/en/column-buyer-structures-payment)
+
 more: Read more → [How does a battery storage plant change hands?](/en/column-trading) · [How to transfer development rights](/en/column-transfer)
 
 ## Checks before you buy — is that "approved" for real?
@@ -84,6 +99,20 @@ At the end of September 2026, 1.69 GW of grid-scale storage (high voltage and ab
 Two rules carry the whole check. Treat what the seller says ("agreed with the TSO", "already paid") as a claim until a third-party document — a TSO letter, a bank record, a registry — backs it. And if even one stop sign shows (no bank record, the two-month deadline after approval running out), stop before the deposit.
 
 The rights stage has three steps: connection study answered → contract application filed (receipt notice) → interconnection approved (approval notice). A project described as "approved" that can only show a study response stops there. The columns split the checks into four: the grid papers, the land and the site, the batteries and power contracts, and the deposit, cancellation and removal. They run in two passes: desk screening before the deposit, and a full investigation before closing.
+
+### What records should you see before buying an operating plant?
+
+Look at the monthly records, not the total sales for a year. Ask the seller for these 5.
+
+- Awarded trades in each market, and the monthly settlement statements from the aggregator
+- The days the plant stopped, and why
+- The date of the last battery capacity test, how it was measured, and the energy that came out (kWh)
+- The years left on the battery warranty, and the usage it assumes
+- The operating contract with the aggregator
+
+"Annual sales" changes with the months it is taken from. Ask whether it is 3 winter months multiplied by 4, or the total of 12 months.
+
+more: Read more → [](/en/column-buyer-structures-track) · [](/en/column-buyer-check-equipment)
 
 more: Read more → [Is that “accepted” status real? — check the grid rights on paper before you buy](/en/column-buyer-check) · [Earnest money, cancellation and removal — does the contract give your money back if things stop?](/en/column-buyer-check-contract)
 
