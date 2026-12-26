@@ -16,6 +16,15 @@
       ]
     },
     {
+      "source": "/((?!embed/|en/embed/)[^.]*)",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFYwQgP-FVthw.woff2>; rel=preload; as=font; type=\"font/woff2\"; crossorigin"
+        }
+      ]
+    },
+    {
       "source": "/(embed|en/embed)/(.*)",
       "headers": [
         {
