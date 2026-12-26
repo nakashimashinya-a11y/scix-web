@@ -1309,7 +1309,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
 
 <section class="md"><div class="container">
   <div class="section-label">エリア別</div>
-  <h2 class="md-h">管内別の件数と規模</h2>
+  <h2 class="md-h">管内別の件数と規模（東京電力管内・関西電力管内など）</h2>
   <p class="md-lead">一般送配電事業者の管内ごとの件数です。管内名を押すと、その管内の案件一覧に移ります。</p>
   <div class="md-grid">
     <div>{bar_rows(area_pairs, s['n'])}</div>
