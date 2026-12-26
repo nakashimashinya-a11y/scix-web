@@ -5,7 +5,7 @@ Google は IndexNow に参加していないので、Google 側は Search Consol
 「URL検査 → インデックス登録をリクエスト」が必要。これはその他の検索エンジン用。
 
     python3 scripts/ping_indexnow.py --changed-since main   # ブランチの差分から自動で拾う
-    python3 scripts/ping_indexnow.py /qa /grid-storage      # URLを直接指定
+    python3 scripts/ping_indexnow.py /qa /qa      # URLを直接指定
     python3 scripts/ping_indexnow.py --sitemap              # sitemap の全URL（初回のみ推奨）
 
 デプロイ「後」に実行すること。まだ本番に出ていないURLを送っても意味がない。

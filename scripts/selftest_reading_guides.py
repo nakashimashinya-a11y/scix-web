@@ -81,8 +81,16 @@ def main() -> int:
     for i in infos:
         if i["lang"] == "ja":
             placed |= set(i["items"]) | set(i["prev"])
-    ok(placed == all_cols, f"日本語のコラム全部（{len(all_cols)}本）が並んでいる・足りない {sorted(all_cols - placed)[:5]}・余る {sorted(placed - all_cols)[:5]}")
-    ok(4 <= len(data["guides"]) <= 8, "頁の数は4〜8")
+    ok(placed and placed <= all_cols, f"並べているのは今あるコラムだけ・余る {sorted(placed - all_cols)[:5]}")
+    # 2026-12-26: 柱の頁へまとめた並び（_reading.json）も、今あるコラムだけ・見出しと本がそろう・柱の頁に畳んで出ている
+    moved = json.load(open(os.path.join(ROOT, "scripts", "data", "guides", "_reading.json"), encoding="utf-8"))
+    for slug, langs in moved.items():
+        for lang, secs in langs.items():
+            page = open(os.path.join(ROOT, ("en/" if lang == "en" else "") + slug + ".html"), encoding="utf-8").read()
+            cols = [x for _h, cs in secs for x in cs]
+            ok(all(h and cs for h, cs in secs) and set(cols) <= all_cols and len(cols) == len(set(cols)), f"{slug}.{lang}: 並びの形")
+            miss = [x for x in cols if os.path.isfile(rg.col_file(x, lang)) and f'href="{rg.col_path(x, lang)}"' not in page]
+            ok(not miss and page.count('<details class="guide-rest">') == 1, f"{slug}.{lang}: 読む順の並びが柱の頁にある・足りない {miss[:5]}")
 
     by = {(i["slug"], i["lang"]): i for i in infos}
     for i in infos:

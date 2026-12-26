@@ -54,7 +54,7 @@ UA = "scix-web-metrics/1.0 (+https://www.scix.co.jp/company)"
 
 # 収益ページ（問い合わせに直結する着地・遷移先）。優先は 案件の買い手・売り手 ＞ 投資家。
 # 土地だけの買取・賃借はしない（2026-10-18）ので /land は無い（/sourcing へ 301）。
-COMMERCIAL = ["/projects", "/transfer", "/sourcing", "/sell-form", "/investors", "/fund",
+COMMERCIAL = ["/projects", "/transfer", "/sourcing", "/investors", "/fund",
               "/contact", "/en/contact", "/zh-contact"]
 
 # GA4 の機械らしい群（2026-11-22・指示4／指示5）。本体の数から引かず、別枠に数える（collect_daily.py の mix・build_brief.py の 13 節）。

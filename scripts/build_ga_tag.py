@@ -112,7 +112,7 @@ TAGS = BLOCK + "\n" + LI_BLOCK
 LI_SKIP_PAGES = {
     "contact.html", "en/contact.html", "zh-contact.html",
     "request.html", "en/request.html", "zh-request.html",
-    "sell-form.html", "fund.html",
+    "sourcing.html", "fund.html",
     "thanks.html", "en/thanks.html", "zh-thanks.html",
     "404.html",
 }

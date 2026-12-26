@@ -51,7 +51,7 @@ T = {
         email="メールアドレス", company="会社名", company_ph="株式会社○○（個人は「個人」）", note="ひとこと（任意）", note_ph="例: 太陽光の跡地に近い所を希望／2基まとめて買いたい", send="条件を送る →",
         priv='お預かりした情報は、ご連絡のためにのみ使用いたします。詳しくは<a href="/privacy" target="_top" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>をご覧ください。',
         few="条件にぴったりの案件が3件に足りない時は、近い案件を、どこが違うかを添えてお返しします。",
-        sell='案件を売りたい方は<a target="_top" href="/sell-form">売却査定</a>へ。', home="ホーム"),
+        sell='案件を売りたい方は<a target="_top" href="/sourcing">売却査定</a>へ。', home="ホーム"),
     "en": dict(
         h="Send us your criteria", lead="We pick up to three matching projects and reply by email. No registration needed.", area="Grid areas (any number)", any="Any", go="Next →",
         title="Send us your criteria | ScienceX — battery storage projects in Japan", desc="Choose the grid area, voltage, sale type, size, timing and budget of the battery storage project you want in Japan. We pick up to three matching projects and reply by email, normally within one business day. No registration needed.",

@@ -29,7 +29,7 @@ A starting point for anyone looking at Japan's grid-scale battery storage (BESS)
 
 Sources: Agency for Natural Resources and Energy (ANRE), "Responding to grid-related issues for grid-scale batteries", 14th Next-Generation Power Grid Working Group, Document 2 (November 20, 2026), pp.2–5 — [PDF, Japanese](https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf)
 
-more: The basics in one place: [](/en/primer) · [](/en/glossary)
+more: The basics in one place: [](/en/market-entry-guide) · [](/en/glossary)
 
 ## Markets and rules — where the revenue comes from
 

@@ -14,7 +14,9 @@
 決まり:
   ・同じ話題に新旧があるコラムは新しい方を並べ、古い方は「前の回」として小さく添える（データの prev）。
   ・英語の頁は、英語の頁があるコラムだけを並べる（日本語だけのコラムは英語の頁から落とす）。
-  ・土地の持ち主向けの4本（column_blocks.LAND）のうち用地の値段・貸し借りの3本は、案件を開発して売る人の頁の
+  ・2026-12-26: 買う人・売る人・リスク・需給調整市場・はじめての5本は、同じ話の柱の頁（/guide-buy-sell・/guide-sell-documents・
+    /guide-siting-risk・/guide-balancing-market）と /qa へまとめた（並びは scripts/data/guides/_reading.json・柱の頁の終わりに畳んで出る）。残るのは税と制度の1本。
+  ・土地の持ち主向けの4本（column_blocks.LAND）のうち用地の値段・貸し借りの3本は、柱の頁 /guide-sell-documents の
     「用地の条件」にだけ並べる（市街化調整区域の1本は、柱の頁 /guide-siting-risk と同じく買う前の確かめにも並べる）。
     土地の持ち主を呼ぶ題・導線は作らない（O16-5）。4本とも英語の頁には出さない。
   ・蓄電所マーケットへのリンクの印は ?src=site-<頁の名>（英語は -en）。header.js の pageMark と同じ形で、
@@ -57,7 +59,7 @@ COL_RX = re.compile(r"^column-[a-z0-9-]+$")
 # 題の終わりの会社名（「｜サイエンスエックス」「｜サイエンスエックス ナレッジ」「| ScienceX」）は落とす。ほかの字は題のまま
 SUFFIX_RX = re.compile(r"\s*(｜|\|)\s*(サイエンスエックス|ScienceX|Science X)(\s*ナレッジ|\s+Knowledge)?\s*$")
 LAND_COLS = {"column-" + s for s in cb.LAND}
-SELLER_SLUG = "guide-reading-sellers"   # 用地の値段・貸し借りの3本を並べてよいただ1つの頁（案件を開発して売る人）
+SELLER_SLUG = "guide-sell-documents"   # 用地の値段・貸し借りの3本を並べてよいただ1つの頁（売る時の資料のガイド＝build_guides.py。この生成器の頁には並べない）
 LAND_SELLER_ONLY = LAND_COLS - {"column-land-zoning"}   # 市街化調整区域の1本は、柱の頁 /guide-siting-risk と同じく買う前の確かめにも並べる
 
 # 生成器の決まった枠の字（ここに説明の文を足さない）
@@ -566,7 +568,7 @@ def sitemap_text(data: dict) -> str:
 
 
 def check_data(data: dict) -> list:
-    """データの形: 書いてよい鍵だけ（説明の文を足す置き場を作らない）・住所の形・同じ頁の中の重なり・全コラムを並べたか。"""
+    """データの形: 書いてよい鍵だけ（説明の文を足す置き場を作らない）・住所の形・同じ頁の中の重なり。全部のコラムの一覧は /knowledge が持つ。"""
     errs = []
     if set(data) - {"_note", "published", "modified", "guides"}:
         errs.append(f"データに決まっていない鍵: {sorted(set(data) - {'_note', 'published', 'modified', 'guides'})}")
@@ -608,8 +610,8 @@ def check_data(data: dict) -> list:
     releases = release_columns()
     if placed & releases:
         errs.append(f"プレスリリースの記事は読む順に並べない: {sorted(placed & releases)}")
-    if all_cols - placed:
-        errs.append(f"どの頁にも並べていないコラム: {sorted(all_cols - placed)}")
+    if placed - all_cols:
+        errs.append(f"並べられないコラム: {sorted(placed - all_cols)}")
     return errs
 
 

@@ -27,7 +27,7 @@ STYLE = "color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px soli
 DEST = {
     "ja": [
         (MKT + "/needs", "蓄電所マーケットで売りたい方"),
-        (MKT + "/start/sell", "蓄電所を出す（無料）"),
+        (MKT + "/sell-start", "蓄電所を出す（無料）"),
         ("/research/flash", "市場ノート 見通し（毎日更新）"),
         ("/research", "市場ノート 月号（毎月1日）"),
         (MKT + "/benchmark", "管区ごとの蓄電所の稼ぎ（最高値・平均）"),

@@ -212,7 +212,7 @@ GA4 の管理画面（カスタム定義）で登録が要る物（代表）: �
 | 札 | scix.co.jp（日本語） | マーケット |
 |---|---|---|
 | 買いたい | 札＝マーケットの `/`（引き出し無し・2026-11-23 O16-72） | `/` |
-| 売りたい | 札＝マーケットの `/needs`・▾＝蓄電所を出す（無料）マーケットの `/start/sell`・当社に無料で売却査定 /sell-form | `/needs`（今の sell） |
+| 売りたい | 札＝マーケットの `/needs`・▾＝蓄電所を出す（無料）マーケットの `/sell-start`・当社に無料で売却査定 /sourcing | `/needs`（今の sell） |
 | ナレッジ | 引き出しは3つ（/knowledge・/qa・/glossary） | `https://www.scix.co.jp/knowledge` |
 | 市場リサーチ | 引き出しは2つ（速報 /research/flash・月号 /research。2026-11-23 中島「メニュー多いのは良くない。シンプルに」）。/research/data・/market-data・/transfer・/fund などは下の帯の列（列ごとに4つまで） | `https://www.scix.co.jp/research` |
 | 会社案内 | /company | `https://www.scix.co.jp/company` |

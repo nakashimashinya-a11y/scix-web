@@ -16,7 +16,7 @@
 //  ・価格の字が出ない・携帯の幅で頁が横に広がらない・トップのカード（#top-cards）は今のまま
 //  ・2026-11-25（2）: 会社案内（「3つの入口」のすぐ後）・買い手向けの頁・読み物の残り・柱の頁に案件の帯、売りたい方の頁（「売り方は2つ」のすぐ後）に買主のリクエストの帯
 //    （札3枚・決まった選択肢の行だけ＝口に価格や自由に書いた文の行があっても出さない・番号の形が違う物と行の足りない物は使わない・押すと /needs へ）。
-//    /grid-storage・/fund・/partners・報道の頁・方針の頁・広告の着地の頁・中国語の頁には出さない
+//    /fund・/partners・報道の頁・方針の頁・中国語の頁には出さない
 //  ・2026-11-25（3）: 英語の頁（ナレッジ・市場ノート・英語のコラム全部・会社案内・Q&A・FAQ・用語集・柱の頁・海外の買い手向けの読み物・送信後）に英語の案件の帯
 //    （見出しとリンクは英語・カードの口は ?lang=en・行き先は /deal?id=…&lang=en と /en・印は末尾 -en・帯の中に日本語の字が出ない・英語の名前が返らない物は使わない）。
 //    英語のトップ・報道と方針と広告の着地・英語の土地の記事・中国語の頁には出さない。/en/market-data は日本語と同じく集計の段の後ろ。
@@ -188,13 +188,13 @@ const LAND = new Set(['land-buyback', 'land-lease', 'land-value', 'land-zoning']
 const evenSum = (slug) => [...slug].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 2 === 0;
 const wasOn = colSlugs.filter((x) => !LAND.has(x) && evenSum(x)), wasOff = colSlugs.filter((x) => !LAND.has(x) && !evenSum(x));
 const guides = fs.readdirSync(ROOT).filter((f) => /^guide-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5)).sort();
-const MORE = ['/company', '/transfer', '/investors', '/for/major', '/for/sme', '/qa', '/faq', '/glossary', '/market-data', ...guides];   // 2026-11-25（2）（2b）で足した、案件の帯の頁
+const MORE = ['/company', '/transfer', '/investors', '/qa', '/glossary', '/market-data', ...guides];   // 2026-11-25（2）（2b）で足した、案件の帯の頁
 const YES = ['/research', '/research/data', '/knowledge', ...fs.readdirSync(path.join(ROOT, 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1).map((d) => '/research/' + d), ...MORE];
 const zhCol = fs.readdirSync(ROOT).filter((f) => /^zh-column-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5)).sort();
 const NO = ['/', '/en', '/zh', '/contact', '/sell-form', '/column-' + wasOff[0], '/column-' + wasOn[0], '/column-' + wasOn[wasOn.length - 1], '/column-land-value', '/column-land-buyback',
-  '/grid-storage', '/fund', '/partners', '/press', '/newsroom', '/privacy', '/lp/sell', '/lp/buy', '/thanks?type=land',
-  '/en/contact', '/en/press', '/en/newsroom', '/en/privacy', '/en/lp/buy', '/en/lp/sell', '/en/column-land-value', '/en/column-' + wasOn[0], '/en/column-' + wasOff[0],
-  '/zh-company', '/zh-knowledge', '/zh-qa', '/zh-faq', '/zh-thanks', '/zh-contact', '/zh-market-data', zhCol[0], zhCol[zhCol.length - 1]]
+  '/fund', '/partners', '/press', '/newsroom', '/privacy', '/thanks?type=land',
+  '/en/contact', '/en/press', '/en/newsroom', '/en/privacy', '/en/column-land-value', '/en/column-' + wasOn[0], '/en/column-' + wasOff[0],
+  '/zh-company', '/zh-knowledge', '/zh-qa', '/zh-thanks', '/zh-contact', '/zh-market-data', zhCol[0], zhCol[zhCol.length - 1]]
   .filter((u) => u && (u.length < 4 || fs.existsSync(path.join(ROOT, u.slice(1).split('?')[0] + '.html')) || fs.existsSync(path.join(ROOT, u.slice(1).split('?')[0], 'index.html'))));
 for (const url of YES) {
   if (!mine()) continue;
@@ -218,7 +218,7 @@ for (const url of YES) {
 if (mine()) {
   const p = await page(); await p.go(BASE + '/sourcing'); const s = await p.eval(STATE); const at = '[/sourcing] ';
   ok(at + '買主のリクエストの帯が1つ・札3枚・見出し・一覧へのリンク', s.n === 1 && s.kind === 'needs' && s.ncards === 3 && s.cards === 0 && s.head === 'いま買主が探している蓄電所' && s.moreNeeds, JSON.stringify(s));
-  ok(at + '「売り方は2つ」の段のすぐ後', s.prev === 'ways' && s.next === 'what', `${s.prev} / ${s.next}`);
+  ok(at + '頁の中身を全部読み終えた後ろ（よくある質問の後・下の帯の前）', /scix-footer/.test(s.next) && await p.eval(`(() => { const w = document.querySelector('.mks-wrap'); return ['form', 'flow', 'faq'].every((x) => !!(document.getElementById(x).compareDocumentPosition(w) & 4)); })()`), `${s.prev} / ${s.next}`);
   ok(at + '番号の形が違う物・行の足りない物は使わない（口の並びの頭から）', REAL_NEEDS || JSON.stringify(s.nids) === JSON.stringify(['TW-1', 'TW-4', 'TW-5']), JSON.stringify(s.nids));
   ok(at + '決まった選択肢の行だけ（価格・自由に書いた文・属性の売上は出さない）', !s.price && !/売却価格|自由に書いた文|試験の売上|補足/.test(s.text) && s.placement === 'strip', s.text.slice(0, 300));
   if (!REAL_NEEDS) {
@@ -241,7 +241,7 @@ const enCols = fs.readdirSync(path.join(ROOT, 'en')).filter((f) => /^column-[a-z
 const enColOn = enCols.filter((x) => !LAND.has(x));
 const enGuides = fs.readdirSync(path.join(ROOT, 'en')).filter((f) => /^guide-[a-z0-9-]+\.html$/.test(f)).map((f) => '/en/' + f.slice(0, -5)).sort();
 const YES_EN = ['/en/knowledge', '/en/research', '/en/research/data', ...fs.readdirSync(path.join(ROOT, 'en', 'research')).filter((d) => /^\d{4}-\d{2}$/.test(d)).slice(-1).map((d) => '/en/research/' + d),
-  '/en/company', '/en/qa', '/en/faq', '/en/glossary', '/en/market-data', ...enGuides, '/en/market-entry-guide', '/en/primer', '/en/thanks'];
+  '/en/company', '/en/qa', '/en/glossary', '/en/market-data', ...enGuides, '/en/market-entry-guide', '/en/thanks'];
 for (const url of YES_EN) {
   if (!mine()) continue;
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
@@ -270,8 +270,8 @@ if (mine()) {
   const p = await page(); await p.go(BASE + '/en/knowledge');
   const got = await p.eval(`(${JSON.stringify(enCols)}).filter((x) => window.SCIX_STRIP_KIND_EN('/column-' + x) === 'deals')`);
   ok('英語のコラムには出さない（2026-12-02）', got.length === 0 && enColOn.length > 0, `${got.length}/${enColOn.length}/${enCols.length}`);
-  const other = await p.eval(`['/', '/contact', '/press', '/newsroom', '/privacy', '/lp/buy', '/lp/sell', '/sourcing', '/transfer'].filter((x) => window.SCIX_STRIP_KIND_EN(x) !== '')`);
-  ok('英語で出さない頁（トップ・フォーム・報道・方針・広告の着地）', other.length === 0, JSON.stringify(other));
+  const other = await p.eval(`['/', '/contact', '/press', '/newsroom', '/privacy', '/sourcing', '/transfer'].filter((x) => window.SCIX_STRIP_KIND_EN(x) !== '')`);
+  ok('英語で出さない頁（トップ・フォーム・報道・方針）', other.length === 0, JSON.stringify(other));
   await p.close();
 }
 // ---- 1d. 送信後の頁 ----
@@ -343,7 +343,7 @@ for (const cards of ['fail', 'empty']) for (const url of ['/research/' + fs.read
 
 // ---- 4. 印と GA4 ----
 for (const [url, mark] of [['/research', 'site-research'], ['/knowledge', 'knowledge'],
-  ['/company', 'site-company'], ['/market-data', 'site-market-data'], ['/en/market-data', 'site-market-data-en'], ['/sourcing', 'site-sourcing'], ['/for/major', 'site-for-major'], [guides[0], 'site-' + guides[0].slice(1)], ['/qa', 'site-qa'],
+  ['/company', 'site-company'], ['/market-data', 'site-market-data'], ['/en/market-data', 'site-market-data-en'], ['/sourcing', 'site-sourcing'], [guides[0], 'site-' + guides[0].slice(1)], ['/qa', 'site-qa'],
   ['/thanks', 'site-thanks'], ['/en/thanks', 'site-thanks-en'], ['/en/company', 'site-company-en'], ['/en/knowledge', 'knowledge-en'], ['/en/research', 'site-research-en'],
   [enGuides[0], 'site-' + enGuides[0].slice('/en/'.length) + '-en'], ['/en/market-entry-guide', 'site-market-entry-guide-en']]) {
   if (!mine()) continue;
@@ -368,8 +368,8 @@ for (const [url, mark] of [['/research', 'site-research'], ['/knowledge', 'knowl
 }
 
 // ---- 5. 携帯の幅 ----
-for (const url of ['/research', '/knowledge', '/company', '/market-data', '/en/market-data', '/sourcing', '/qa', '/for/major', guides[0], '/faq',
-  '/thanks', '/en/thanks', '/en/company', '/en/knowledge', '/en/market-entry-guide', '/en/primer', '/en/qa']) {
+for (const url of ['/research', '/knowledge', '/company', '/market-data', '/en/market-data', '/sourcing', '/qa', guides[0],
+  '/thanks', '/en/thanks', '/en/company', '/en/knowledge', '/en/market-entry-guide', '/en/qa']) {
   if (!mine()) continue;
   const p = await page({ w: 375, h: 812, mobile: true }); await p.go(BASE + url); const s = await p.eval(STATE);
   ok(`[${url} 375px] 帯が出る・頁が横に広がらない`, s.n === 1 && (url === '/sourcing' ? s.ncards === 3 : s.cards === 4) && s.scrollW <= s.W, JSON.stringify(s));
