@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_guides as G  # noqa: E402
 import build_ga_tag as ga_tag  # noqa: E402
 import build_template_thumbs as TH  # noqa: E402
+import check_office_files as CO  # noqa: E402
 
 DATA = os.path.join(ROOT, "scripts", "data", "templates")
 BASE = G.BASE
@@ -461,6 +462,8 @@ def check(rel: str, page: str, links: list, d: dict | None) -> list:
         for f in d["files"]:
             if not os.path.isfile(os.path.join(ROOT, f["path"])):
                 errs.append(f"{rel}: ファイルが無い {f['path']}")
+            else:   # 本物の Word・Excel でだけ出る壊れ（かっこの数・窓枠の跡・行の割れ）
+                errs += [f"{rel}: {e}" for e in CO.errs_of(os.path.join(ROOT, f["path"]))]
         if not d["files"] or not d["who"]:
             errs.append(f"{rel}: 落とす物か、だれの棚かが無い")
     return errs
