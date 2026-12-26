@@ -386,7 +386,7 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
             f'<li data-k="{e(f["what"])}"><a href="/{e(f["path"])}" download="{e(f["name"])}" data-cta="download" data-cta-target="{mark(f)}">'
             f'{e(label(f))}</a><i{" class=x" if f["ext"] == ".xlsx" else ""}>{KIND.get(f["ext"], "")}</i></li>' for f in d["files"]) + "</ul></div>"
         for d in {d["slug"]: d for _, _, ds in stages for d in ds}.values())
-    main = (f'<p class="tp-q">どの立場で使いますか？</p>\n<ul class="tp-who">\n{who}\n</ul>\n'
+    main = (f'<p class="tp-q">どの立場で使いますか？</p>\n<ul class="tp-who">\n{who}\n</ul>\n<p class="tp-more">{e(hub["groups_note"])}</p>\n'
             f'<div class="tp-find"><input id="tp-kw" type="search" autocomplete="off" aria-label="書式の名前で探す" placeholder="名前で探す（例: 同意書、工程表、見積もり）"><p class="tp-now" id="tp-now" aria-live="polite">全部で {num}点</p><button type="button" class="tp-clear" id="tp-clear" hidden>全部を見る</button></div>\n'
             '<p class="tp-none" id="tp-none" hidden>その名前の書式は、まだありません。短い言葉で探し直すか、お問い合わせから教えてください。</p>\n'
             '<ol class="tp-road">\n' + "\n".join(road) + "\n</ol>\n\n"
