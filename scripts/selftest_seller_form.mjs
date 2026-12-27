@@ -107,7 +107,7 @@ for (const [url, own, co, short] of [['/sourcing', '御社名', '株式会社み
   for (const [ratio, shows] of [[1.6, true], [null, false]]) {
     nameEffect = { ratio, n_named: 30, n_other: 100, from: '2026-12-22', to: '2026-12-27' }; await go(url); await sleep(300);
     const s = await evalJs(`(() => { const f = document.querySelector('[data-ik=show]'), q = (x) => f.querySelector(x); return { fx: q('[data-ik=nmfx]').getClientRects().length > 0, txt: q('[data-ik=nmfx]').textContent, co: q('[data-ik=nmco]').textContent, sc: q('[name=show_company]:checked').value, sa: q('[name=show_address]').value, radios: f.querySelectorAll('input[type=radio][name=show_company]').length, tax: (document.querySelector('[name=price_tax]:checked') || {}).value }; })()`);
-    ok(at + `数の行は比がある時だけ（${ratio}）`, s.fx === shows && (!shows || /1\.6/.test(s.txt)), JSON.stringify(s));
+    ok(at + `数の行は比がある時だけ・件数と期間は口の返事のまま（${ratio}）`, s.fx === shows && (!shows || (/1\.6/.test(s.txt) && /30\D+100/.test(s.txt) && /12\D+22/.test(s.txt) && /27/.test(s.txt))), JSON.stringify(s));
     ok(at + '初めは社名あり・住所は yes・見本の札は2枚・税抜が初めの値', s.sc === 'yes' && s.sa === 'yes' && s.radios === 2 && s.co === own && s.tax === '税抜', JSON.stringify(s));
   }
   const type = (v) => evalJs(`(() => { const c = document.querySelector('input[name=company]'); c.value = ${JSON.stringify(v)}; c.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelector('[data-ik=nmco]').textContent; })()`);

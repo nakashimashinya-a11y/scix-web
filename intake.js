@@ -27,11 +27,11 @@
       show: '蓄電所の名前に、会社の名前を付ける', nmRec: 'おすすめ',
       nmWhen: '査定のあと、当社のサイトに載せて買い手を探す時の名前です。',
       nmWhy: ['「御社の社名＋◯◯蓄電所」の名前で載ります', 'だれの蓄電所か分かるので、買い手が安心して検討できます'],
-      nmFx: '社名のある蓄電所は、無い蓄電所の<b>約{r}倍</b> 見られています', nmFxNote: '{from}〜{to}・高圧の建てて渡す蓄電所どうし・1件あたりの平均',
+      nmFx: '社名のある蓄電所は、無い蓄電所の<b>約{r}倍</b> 見られています', nmFxNote: '{from}〜{to}・高圧の建てて渡す蓄電所どうし、{a}件と{b}件の1件あたりの平均。場所や時期の違いも入っています。',
       nmPick: '社名を付けるかを選んでください', nmOn: '社名を付ける', nmOff: '社名を付けない', nmCo: '御社名', nmSite: '◯◯蓄電所', nmSpec: '◯◯県◯◯市　2MW・8MWh',
       nmSee: '社名が見えるのは、登録した買い手だけです。ほかの会社の蓄電所の時は、持ち主の了解を確かめてから付けます。',
       nmNoNow: '買い手には「◯◯蓄電所」とだけ出ます。社名は出ません。',
-      addrNote: 'ログイン前の頁に出るのは、市区町村まで。番地と地番は、登録して誓約書に同意した買い手にだけ見せます。',
+      addrNote: '番地と地番が見えるのは、登録してログインした人だけです。ログイン前の頁に出るのは、町の名前までです。',
       showCompany: '社名を付ける', showAddress: '住所・地番',
       grid: '電力の手続き', gridPh: '選んでください', gridHint: 'いま済んでいる、いちばん先の段を選んでください。', gridAuto: '電力の手続き: {g}（自動で入りました）',
       grids: ['接続検討の回答はまだ', '接続検討の回答あり', '保証金 支払済', '本回答あり', '工事費負担金 支払済', '完工済み', '需給調整市場 参加済み'],
@@ -57,11 +57,11 @@
       show: 'Show your company name', nmRec: 'Recommended',
       nmWhen: 'This is the name we use after the valuation, when we list the project on our site to find a buyer.',
       nmWhy: ['It is listed as “Your company + site name”', 'Buyers know whose site it is, so they can consider it with confidence'],
-      nmFx: 'Sites with a company name are viewed <b>about {r} times</b> as often as sites without one', nmFxNote: '{from} to {to}, high-voltage sites built and handed over, average per site',
+      nmFx: 'Sites with a company name are viewed <b>about {r} times</b> as often as sites without one', nmFxNote: '{from} to {to}. Average per site: {a} and {b} high-voltage sites sold as built plants. Differences in place and timing are included.',
       nmPick: 'Choose whether to add your company name', nmOn: 'Add the name', nmOff: 'Do not add it', nmCo: 'Your company', nmSite: 'XX Battery Storage', nmSpec: 'XX City, XX Prefecture · 2MW / 8MWh',
       nmSee: 'Only registered buyers see the name. If the site belongs to another company, we add the name after we check that the owner agrees.',
       nmNoNow: 'Buyers see “XX Battery Storage” only. Your company name is not shown.',
-      addrNote: 'Pages open to everyone show the city or town only. The street address and lot number are shown only to buyers who have registered and accepted the confidentiality pledge.',
+      addrNote: 'Only registered users who are logged in see the street and lot number. Public pages show only the town name.',
       showCompany: 'Company name on the listing', showAddress: 'Address and lot number',
       grid: 'Grid procedure', gridPh: 'Please choose', gridHint: 'Choose the furthest step already completed.', gridAuto: 'Grid procedure: {g} (filled in for you)',
       grids: ['No grid study reply yet', 'Grid study reply received', 'Deposit paid', 'Final reply received', 'Grid connection cost paid', 'Construction completed', 'In the balancing market'],
@@ -87,11 +87,11 @@
       show: '在储能电站的名称前加上公司名称', nmRec: '推荐',
       nmWhen: '这是估价之后，在本公司网站上刊登项目、寻找买方时使用的名称。',
       nmWhy: ['以“贵公司名称＋◯◯储能电站”的名称刊登', '买方知道是哪家公司的储能电站，可以放心考虑'],
-      nmFx: '有公司名称的储能电站，浏览次数约为没有名称的<b>{r}倍</b>', nmFxNote: '{from}〜{to}・高压且建成后交付的储能电站之间・每个项目的平均值',
+      nmFx: '有公司名称的储能电站，浏览次数约为没有名称的<b>{r}倍</b>', nmFxNote: '{from}〜{to}・高压且建成后交付的储能电站之间（{a}个与{b}个）・每个项目的平均值。其中也包含地点和时期的差异。',
       nmPick: '请选择是否加上公司名称', nmOn: '加上公司名称', nmOff: '不加公司名称', nmCo: '贵公司名称', nmSite: '◯◯储能电站', nmSpec: '◯◯县◯◯市　2MW・8MWh',
       nmSee: '只有已注册的买方才能看到公司名称。如果是其他公司的储能电站，我们会先确认所有者同意，再加上名称。',
       nmNoNow: '买方只会看到“◯◯储能电站”，不显示公司名称。',
-      addrNote: '登录前的页面只显示到市区町村。门牌号与地号，只向已注册并同意保密承诺书的买方展示。',
+      addrNote: '只有注册并登录的人才能看到门牌号和地号。登录前的页面只显示到町名。',
       showCompany: '加上公司名称', showAddress: '地址与地号',
       grid: '电力手续', gridPh: '请选择', gridHint: '请选择目前已完成的最后一步。', gridAuto: '电力手续：{g}（已自动填写）',
       grids: ['尚未取得接入系统研究答复', '已取得接入系统研究答复', '保证金已支付', '已取得正式答复', '并网工程费分摊已支付', '已完工', '已参加辅助服务市场'],
@@ -368,10 +368,10 @@
       fxAsked = true;
       fetch(API_BASE + '/api/name-effect', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
         var r = j && j.ratio, day = /^\d{4}-\d{2}-\d{2}$/;
-        if (typeof r !== 'number' || !isFinite(r) || r <= 1 || !day.test(j.from || '') || !day.test(j.to || '')) return;
+        if (typeof r !== 'number' || !isFinite(r) || r <= 1 || !day.test(j.from || '') || !day.test(j.to || '') || !(j.n_named > 0) || !(j.n_other > 0)) return;
         var li = sellerEl.querySelector('[data-ik="nmfx"]');
         var d = function (x) { return lang === 'en' ? x : x.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日'); };
-        li.innerHTML = t.nmFx.replace('{r}', String(Math.round(r * 10) / 10)) + '<small>' + esc(t.nmFxNote.replace('{from}', d(j.from)).replace('{to}', lang !== 'en' && j.to.slice(0, 4) === j.from.slice(0, 4) ? d(j.to).slice(5) : d(j.to))) + '</small>';
+        li.innerHTML = t.nmFx.replace('{r}', String(Math.round(r * 10) / 10)) + '<small>' + esc(t.nmFxNote.replace('{a}', String(j.n_named)).replace('{b}', String(j.n_other)).replace('{from}', d(j.from)).replace('{to}', lang !== 'en' && j.to.slice(0, 4) === j.from.slice(0, 4) ? d(j.to).slice(5) : d(j.to))) + '</small>';
         li.hidden = false;
       }).catch(function () { /* 数の行が無いだけ */ });
     }
