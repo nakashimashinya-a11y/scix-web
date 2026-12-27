@@ -25,6 +25,7 @@ CC, CD, CI = "#9AA0AE", "#4a4a4a", "#E9EDF3"
 
 T = {
     "ja": dict(
+        nb="買われなかった", free="無料・登録なし。毎朝、昨日の分まで更新",
         mode=["1日", "1か月", "自分の値段で申し込む"], g_view="見方", by_t="買われた割合で見る", sum_t="この月のまとめを見る", h_day="30分ごとの動き", h_mon="1か月の、毎日の動き", h_bid="日と値段ごとの、受け取る額", h_by="日と値段ごとの、買われた割合",
         foot_bid="2MW の蓄電池1基・待機の電気代を引いた後・税抜。当社の計算です（実際の結果ではありません）。", sep="・", colon="：", lp="（", rp="）", y_price="電気の値段", lg_p="電気の値段（JEPX）", lg_cut="枠からはみ出した30分（押すと額が出ます）", b_ask="{d}に{k}を {x}で申し込んだ時",
         b_zero="この日は、どの値段でも買われませんでした", b_lgy="受け取る額（濃いほど多い・灰色は0円以下）", b_lgp="買われた割合（濃いほど多い）", g_d="日", g_m="月", loss="この日は、電気を買った額が売った額より多くなりました。売り買いする時間は前の日の朝に決めるので、値段の動きが前の日と違うと、こうなる日があります。",
@@ -46,6 +47,7 @@ T = {
               "「自分の値段で申し込む」は、その商品だけに2MWを1日じゅう同じ値段で申し込んだ時の額です。1回の額＝値段×2,000kW×買われた割合で、30分を1回と数え、買われた回を足してから、待機のための電気代を引きます（1回も買われない日はマイナスになります）。電気の売り買いと容量市場の額は入れていません。取引のあった30分が6回より少ない日と、日数が10日に足りない時刻は出していません。需給調整市場の公表の速報値で数えました。後から見ていちばん多かった値段は、申し込む時には分かりません。"],
         src="出典：{eprx}。日本卸電力取引所（JEPX）「スポット市場 取引結果」・電力広域的運営推進機関「容量市場 約定結果（2025〜2027年度）」・気象庁「過去の気象データ」・各一般送配電事業者「エリア需給実績」"),
     "en": dict(
+        nb="not bought", free="Free, no sign-up. Yesterday added daily",
         mode=["One day", "One month", "Name your price"], g_view="View", by_t="Show the share bought", sum_t="See this month in summary", h_day="Every 30 minutes", h_mon="Every day of the month",
         h_bid="Amount paid, by day and price", h_by="Share bought, by day and price", foot_bid="One 2MW battery, after electricity for standby, excluding tax. Our calculation, not actual results.", sep=" · ", colon=": ", lp=" (",
         rp=")", y_price="Power price", lg_p="Power price (JEPX)", lg_cut="Runs past the frame (tap for the amount)", b_ask="{k} offered at {x} on {d}", b_zero="Nothing was bought at any price on this day",
@@ -74,6 +76,7 @@ T = {
               "“Name your price” offers 2MW of one product at one price all day. Each slot pays price × 2,000 kW × the share bought; one slot is 30 minutes. The slots bought are added up and the electricity used for standby is taken off, so a day with nothing bought is negative. Power trading and the capacity market are not included. Days with fewer than 6 traded slots, and times with fewer than 10 days, are not shown. Counted from the preliminary results published for the balancing market. The best price in hindsight is not known when offers are made."],
         src="Sources: {eprx} Also: Japan Electric Power Exchange (JEPX), spot market trading results; Organization for Cross-regional Coordination of Transmission Operators, capacity market auction results (fiscal 2025 to 2027); Japan Meteorological Agency, past weather data; each general transmission and distribution operator, area supply and demand results"),
     "zh": dict(
+        nb="未成交", free="免费，无需注册。每天早上更新到前一天",
         mode=["一天", "一个月", "用自己的价格申报"], g_view="查看方式", by_t="按成交比例查看", sum_t="查看本月汇总", h_day="每30分钟的动作", h_mon="一个月里每天的动作", h_bid="按日期和价格，收到的金额", h_by="按日期和价格，成交的比例", foot_bid="2MW 的储能电池1座・已扣除待命电费・不含税。本公司的计算（不是实际结果）。", sep="・",
         colon="：", lp="（", rp="）", y_price="电力价格", lg_p="电力价格（JEPX）", lg_cut="超出图框的30分钟（点击可看金额）", b_ask="{d}以{x}申报{k}", b_zero="这一天，任何价格都没有成交", b_lgy="收到的金额（颜色越深越多，灰色为0日元以下）", b_lgp="成交比例（颜色越深越高）", g_d="日期", g_m="月份",
         loss="这一天，买电的金额超过了卖电的金额。买卖的时段在前一天早上就已定好，所以当价格走势与前一天不同时，就会出现这样的日子。", err="无法读取数据。请再点一次，或重新打开页面。", price_hi="{v}日元", t_price="电力价格", kwh="{v}日元/kWh", g_kind="申报的商品", g_price="自己的价格", g_price_s="（每kW・30分钟）", price="{v}日元",
@@ -118,7 +121,7 @@ def credit(lang):
     return m.credit(lang).rstrip("。.")
 
 
-STATIC = ("note", "src", "g_d", "g_m", "g_kind", "g_price", "g_price_s", "g_view", "by_t", "sum_t", "p_minus", "p_plus", "b_lgb", "b_lgx", "how", "mode")      # 頁に焼くだけの字（台本へは渡さない）
+STATIC = ("free", "note", "src", "g_d", "g_m", "g_kind", "g_price", "g_price_s", "g_view", "by_t", "sum_t", "p_minus", "p_plus", "b_lgb", "b_lgx", "how", "mode")      # 頁に焼くだけの字（台本へは渡さない）
 
 
 def config(S, lang):
@@ -133,7 +136,12 @@ def about(S, lang):
     """数え方と出どころ（「この計算の説明を読む」の中に置く）。"""
     w, esc = T[lang], S.esc
     return ('<h2 id="how">%s</h2>\n<ul class="c56notes">%s</ul>\n<p class="c56ft">%s</p>\n'
-            % (esc(w["how"]), "".join("<li>%s</li>" % esc(x) for x in w["note"]), esc(w["src"].format(eprx=credit(lang)))))
+            % (esc(w["how"]), "".join("<li>%s</li>" % esc(x) for x in w["note"][:1] + [S.W[lang]["real"]] + w["note"][1:]), esc(w["src"].format(eprx=credit(lang)))))
+
+
+def free(lang):
+    """題の横の1行（幅が足りない画面では、頁の下の1行の終わりに出す）。"""
+    return T[lang]["free"]
 
 
 def tool(S, lang, base=None):
@@ -173,7 +181,7 @@ def tool(S, lang, base=None):
          '<div class="dy-one"><div class="dy-ch">%s</div><p class="dy-slot" aria-live="off">%s</p><div class="dy-ft"><p class="sim-keys">%s</p><p class="dy-wx">%s</p></div></div>' % (B["ch"], B["slot"], B["key"], B["sky"]),
          '<div class="dy-mon" hidden><p class="dy-gslot">%s</p><div class="dy-grid"></div><p class="sim-keys"></p></div>' % esc(w["g_hint"]),
          '<div class="dy-bid" hidden><p class="dy-gslot">%s</p><div class="bg"></div><p class="sim-keys bl"><span><i></i><span class="nm">%s</span></span><span>%s</span><span>%s</span></p></div></div></div>' % (esc(w["b_hint"]), esc(w["b_lgy"]), esc(w["b_lgb"]), esc(w["b_lgx"])),
-         '<p class="sim-foot"><span class="t">%s</span> <a target="_top" href="%s%s" data-sim-link>%s</a> <span class="sim-upd"></span></p>' % (esc(W["foot"]), S.BASE_PATH[lang], S.TABS[S.NTOOL][0], esc(S.ABOUT[lang])),
+         '<p class="sim-foot"><span class="t">%s</span> %s <span class="sim-upd"></span> <span class="dy-free">%s</span></p>' % (esc(W["foot"]), S.foot_links(lang), esc(w["free"])),
          '<details class="sim-read dy-sum" hidden><summary>%s</summary><div class="bs"></div></details>' % esc(w["sum_t"]),
          '<script type="application/json" class="sim-text">%s</script>' % json.dumps(C, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
          "</figure>"]
