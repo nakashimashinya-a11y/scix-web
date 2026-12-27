@@ -1910,8 +1910,7 @@ html[lang="en"] .sim-row button{grid-template-columns:6.4em minmax(0,1fr) 5.4em}
 .sim-row button:hover{background:var(--sim-soft)}
 .sim-row.on button{background:var(--sim-soft);box-shadow:inset 0 0 0 2px var(--sim-blue)}
 .sim-row .nm{font-size:14px;font-weight:800;white-space:nowrap}
-.sim-js .sim-row .nm::after{content:" ▾";color:var(--sim-blue);font-size:12px}
-.sim-js .sim-row.on .nm::after{content:" ▴"}
+.sim-js .sim-row .nm::after{content:" ›";color:var(--sim-blue)}
 .sim-row .tr{position:relative;display:block;height:24px;border-left:1px solid #94A3B8;background:#F6F8FB;border-radius:0 4px 4px 0}
 .sim-row .tr.neg{border-left:0}
 .sim-row .tr.neg::before{content:"";position:absolute;top:-2px;bottom:-2px;left:var(--z);width:1px;background:#475569;z-index:2}
@@ -1926,9 +1925,9 @@ html[lang="en"] .sim-row button{grid-template-columns:6.4em minmax(0,1fr) 5.4em}
 .sim-ref[hidden]{display:none}
 .sim-ref i{width:3px;height:13px;border-radius:2px;background:#0B1530;vertical-align:-2px}
 .sim-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* --- 管区を押した時に開く、毎月の棒 --- */
+/* --- 選んでいる管区の、毎月の棒（いつも出す。数を読む前は高さだけ取る） --- */
 .sim-detail{margin:12px 0 0;padding:14px 16px 16px;border:2px solid var(--sim-blue);border-radius:14px;background:#fff;font-family:var(--m-cjk)}
-.sim-detail[hidden]{display:none}
+.sim-detail:empty{display:none}.sim-js .sim-detail:empty{display:block;min-height:362px}
 .sim-detail p{margin:0}
 .sim-detail .h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
 .sim-detail .t{flex:1 1 280px;font-size:18px;line-height:1.45;font-weight:800;color:#0B1530}
