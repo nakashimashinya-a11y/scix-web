@@ -109,7 +109,7 @@
     var bd = document.querySelector('.sim-bd'), dk = document.querySelector('.sim-dk'), H = document.documentElement;
     if (!bd || !dk) return;
     var fig = bd.closest('.sim-w'), res = fig.querySelector('.sim-res'), txt = dk.querySelector('.x'), y0 = 0, narrow = window.matchMedia('(max-width:767px)');
-    var plain = !fig.matches('[data-sim-tool],[data-sim-day],.sim-page');
+    var plain = !fig.matches('.sim-page');
     // 1枚の板を、頁の何か所かの段（.sim-w.sim-page・その段で効く物＝data-sim-use）で使う頁（市場リサーチの見通し）。段の外では、板は付いてこない
     var zones = fig.matches('.sim-page') ? [].slice.call(document.querySelectorAll('.sim-w.sim-page')) : [fig], seen = [], zone = fig;
     function enter(z) {
@@ -162,7 +162,7 @@
     d.addEventListener('toggle', function () { if (d.open) window.dispatchEvent(new Event('resize')); });
   });
 
-  // ---- 年表（これから）: 過ぎた予定を隠す（組み直しを待たずに落ちる）
+  // ---- 「これからどうなる？」の表: 過ぎた予定を隠す（組み直しを待たずに落ちる）
   var now = new Date(), today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
   document.querySelectorAll('.sim-plan [data-until]').forEach(function (x) { if (x.getAttribute('data-until') < today) x.hidden = true; });
   // 予定の表の題を押すと、畳んである全部の予定を開いて、その予定の所へ（住所の #p-… で来た時も）
