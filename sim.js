@@ -1,5 +1,5 @@
 /* 売上ラボの8頁に共通の動き（2026-12-27）。
-   1. 選んだ管区と月を、ほかの札（頁）へ引き継ぐ: 住所の ?area=tokyo&ym=2026-11 → この訪問の間の控え（sessionStorage・タブを閉じれば消える）→ 図。
+   1. 選んだ管区と月（と、市場・ネガポジ・見る額）を、ほかの札（頁）へ引き継ぐ: 住所の ?area=tokyo&ym=2026-11 → この訪問の間の控え（sessionStorage・タブを閉じれば消える）→ 図。
       管区の控えの鍵は earn-road.js（頁の終わりの帯）と同じ scix-earn-area。無い管区・無い月は、黙って図の今の形のまま。
    2. スマホ（横767以下）の引き出し: 下の帯「条件を変える」で条件の板を下から出す。開いている間も、画面の上に答えが見える。
    3. 年表の過ぎた予定を隠す。
@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var AREAS = ['hokkaido', 'tohoku', 'tokyo', 'chubu', 'hokuriku', 'kansai', 'chugoku', 'shikoku', 'kyushu'];
-  var K = { area: 'scix-earn-area', ym: 'scix-sim-ym' };
+  var K = { area: 'scix-earn-area', ym: 'scix-sim-ym', m: 'scix-sim-m', ng: 'scix-sim-ng', v: 'scix-sim-v' };
   var MN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
   function store(k, v) { try { if (v) sessionStorage.setItem(K[k], v); else sessionStorage.removeItem(K[k]); } catch (e) { /* 覚えられなくても図はそのまま */ } }
   function read(k) { try { return sessionStorage.getItem(K[k]) || ''; } catch (e) { return ''; } }
@@ -35,6 +35,9 @@
       if ('ym' in o) store('ym', okM(o.ym || ''));
       links();
     },
+    // 選んだ市場（m＝5桁の入切）・ネガポジ（ng）・見る額（v）も、この訪問の間 覚える（①と③が使う。空の字＝はじめの形）
+    keep: function (o) { for (var k in o) store(k, o[k]); },
+    kept: function () { return { m: read('m'), ng: read('ng'), v: read('v') }; },
     links: links
   };
   links();

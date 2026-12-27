@@ -28,7 +28,9 @@ PY, TOOL = os.path.expanduser("~/.openclaw/bin/python3"), os.path.expanduser("~/
 
 
 def base(path: str) -> str:
-    return os.path.splitext(os.path.basename(path))[0]
+    """絵の名前。同じ名前の Excel が横に在る Word は「-word」を付ける（1つの絵を2点が取り合い、組み直すたびに入れ替わらないように）。"""
+    b, x = os.path.splitext(os.path.basename(path))
+    return b + "-word" if x == ".docx" and os.path.isfile(os.path.join(ROOT, os.path.dirname(path), b + ".xlsx")) else b
 
 
 def manifest() -> dict:
@@ -103,7 +105,7 @@ def make(paths: list, pdf_dir: str = "") -> list:
                     pdf = os.path.join(ROOT, p)
                 else:
                     subprocess.run([PY, TOOL, os.path.join(ROOT, p), "--outdir", t], capture_output=True)
-                    pdf = os.path.join(t, b + ".pdf")
+                    pdf = os.path.join(t, os.path.splitext(os.path.basename(p))[0] + ".pdf")
             if os.path.isfile(pdf):
                 subprocess.run([pp, "-r", "110", "-png", "-f", "1", "-l", "4" if p.endswith(".xlsx") else "1", pdf, os.path.join(t, "p")], capture_output=True)
             pngs = sorted(glob.glob(os.path.join(t, "p-*.png")))
