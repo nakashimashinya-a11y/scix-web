@@ -525,7 +525,7 @@ def plan(lang, day=None):
 
 # ---------------------------------------------------------------- 頁から読む物（中身の印つき）
 # 前の見た目・前の台本が、来たことのある人のブラウザに残っていても、頁と必ずそろうように、住所に中身の印を付ける
-FILES = ("sim.css", "sim.js", "sim-earn.js", "sim-day.js")
+FILES = ("sim.css", "sim.js", "sim-earn.js", "sim-day.js", "research-tool.js")
 
 
 def ver(name):
@@ -550,8 +550,8 @@ def pages():
 
 
 def shared():
-    """同じ sim.css・sim.js を読むほかの頁（市場ノート 見通し）。見た目を直した回に、こちらの印も同じ回で打つ。"""
-    return [p for p in ("research/flash/index.html", "en/research/flash/index.html") if os.path.exists(os.path.join(ROOT, p))]
+    """同じ sim.css・sim.js を読むほかの頁（市場リサーチの入口・市場ノート 見通し）。見た目を直した回に、こちらの印も同じ回で打つ。"""
+    return [p for p in ("research/index.html", "en/research/index.html", "research/flash/index.html", "en/research/flash/index.html") if os.path.exists(os.path.join(ROOT, p))]
 
 
 def stamp(write=True):
