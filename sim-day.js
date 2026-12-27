@@ -1,0 +1,282 @@
+/* 売上ラボ ③「1日」の道具（2026-12-27）。/column-bess-earnings-day（日英中）が使う。
+   中島さん「１日の売上シュミレーションもほしいいね」。見せ方は2つ: 「1日」＝30分ごとに何をしていくら稼いだか／「1か月をならべる」＝日×時刻の色の表。
+   数の元は /research/bess-day/<YYYY-MM>.json（毎朝、昨日の分が足される）。ここでは数を作らない: 額はその日の合計（a[2]）と30分ごとの稼ぎ（a[1]）をそのまま出し、足すだけ。
+     days[].a[管区] = [48字（していた事: 1〜5 待機の商品・a〜e 充電しながら待機・C 充電・D 放電・- なし）, 30分ごとの稼ぎ（円）48個, その日の売上（円）, 天気の言葉, 天気の種類, [平均,最高,最低], 日照, 雨, 太陽光MWh, …]
+   描く所（draw…）は字を返すだけの関数で、頁に焼く時も scripts/sim_day.py が node で同じ物を動かす（焼いた絵＝動いた後の絵）。C＝字と色の設定。 */
+(function () {
+  'use strict';
+  function kit(C) {
+    var K = {};
+    function rnd(v) { return Math.floor(v + 0.5 + 1e-9); }
+    function fx(v) { var n = Math.floor(v * 10 + 0.5); return Math.floor(n / 10) + (n % 10 ? '.' + (n % 10) : ''); }
+    function f1(v) { var n = Math.floor(Math.abs(v) * 10 + 0.5); return (v < 0 && n ? '−' : '') + Math.floor(n / 10) + '.' + (n % 10); }
+    function grp(n) { return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+$)/g, ','); }
+    function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function fm(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : m; }); }
+    // 0.1万円まで（英語は千円まで）
+    function tenth(yen) { var t = rnd(Math.abs(yen) / 1000), neg = yen < 0 && t ? '−' : ''; return C.lang === 'en' ? neg + grp(t) : neg + grp(Math.floor(t / 10)) + '.' + (t % 10); }
+    function dayVal(yen) { return fm(C.sv, { v: tenth(yen) }).replace('¥−', '−¥'); }
+    function moneyMan(man) { var s = man < 0 ? '−' : ''; return C.lang === 'en' ? s + '¥' + (Math.abs(man) / 100).toFixed(2) + 'M' : s + grp(man) + C.unit; }
+    function yen(e) { return (e < 0 ? '−' : '') + fm(C.yen, { n: grp(e) }); }
+    function pd(iso) { var q = iso.split('-'); return { y: +q[0], m: +q[1], d: +q[2] }; }
+    function wd(iso) { var p = pd(iso); return (new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay() + 6) % 7; }
+    function dt(iso, s) { var p = pd(iso); return fm(s, { y: p.y, m: p.m, d: p.d, w: C.wd[wd(iso)], MM: C.MM[p.m - 1], mm: C.MM[p.m - 1].slice(0, 3) }); }
+    function nDays(ym) { return new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).getUTCDate(); }
+    function hm(k) { return Math.floor(k / 2) + ':' + (k % 2 ? '30' : '00'); }
+    function days(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
+    function has(v) { return v !== null && v !== undefined; }
+    function pi(c) { var i = '12345'.indexOf(c); return i >= 0 ? i : 'abcde'.indexOf(c); }      // 待機の商品の番号
+    function neg(c) { return 'abcde'.indexOf(c) >= 0; }
+    function col(c) { var i = pi(c); return i >= 0 ? C.pc[i] : c === 'C' ? C.cc : c === 'D' ? C.cd : C.ci; }
+    function act(c) { var i = pi(c); return i < 0 ? (c === 'C' ? C.act_c : c === 'D' ? C.act_d : C.act_i) : fm(neg(c) ? C.act_n : C.act_w, { p: C.pn[i] }); }
+    function sw(c, pat) { return '<i class="q" style="background:' + (pat ? 'repeating-linear-gradient(45deg,' + c + ' 0 3.6px,rgba(255,255,255,.85) 3.6px 6px)' : c) + (c === C.ci ? ';border:1px solid #C5CCD8' : '') + '"></i>'; }
+    function wcls(iso, hol) { var w = wd(iso); return w === 6 || hol ? ' su' : w === 5 ? ' sa' : ''; }
+    function holN(x) { return x.hol ? x.hol[C.li] : ''; }
+    function vals(M, j) { return M.days[j].a.map(function (x) { return x[2]; }); }
+    function sum(M, a) { var s = 0; M.days.forEach(function (x) { s += x.a[a][2]; }); return s; }
+    // 同じ字で出る額は同じ順位にする
+    function rank(M, j, a) { var v = vals(M, j).map(function (x) { return rnd(x / 1000); }), n = 1; v.forEach(function (x) { if (x > v[a]) n++; }); return { n: n, tie: v.filter(function (x) { return x === v[a]; }).length > 1 }; }
+    function top(M, j) { var v = vals(M, j); return v.indexOf(Math.max.apply(null, v)); }
+    function best(a) { var b = 0, k; for (k = 1; k < 48; k++) if (a[1][k] > a[1][b]) b = k; return b; }
+
+    // ---------------- 答え（1日）と内訳の棒
+    // 足すとその日の売上になる: 待機の代金・充電しながらの待機・電気の売り買い・容量市場の1日ぶん・待機のための電気代
+    function mix(M, j, a) {
+      var x = M.days[j].a[a], y = [0, 0, 0], tot = 0, cap = Math.round((M.cap_man[C.jn[a]] || 0) * 1e4 / nDays(M.ym)), k, c;
+      for (k = 0; k < 48; k++) { c = x[0].charAt(k); y[neg(c) ? 1 : pi(c) >= 0 ? 0 : 2] += x[1][k]; tot += x[1][k]; }
+      return [{ t: C.mx[0], c: C.mc[0], y: y[0] }, { t: C.mx[1], c: C.mc[0], p: 1, y: y[1] }, { t: C.mx[2], c: C.mc[1], y: y[2] }, { t: C.mx[3], c: C.mc[2], y: cap }, { t: C.mx[4], c: C.mc[3], y: x[2] - tot - cap }];
+    }
+    function mixHTML(M, j, a) {
+      var L = mix(M, j, a).filter(function (x) { return rnd(Math.abs(x.y) / 100); }), up = 0;
+      L.forEach(function (x) { if (x.y > 0) up += x.y; });
+      return '<div class="mx" aria-hidden="true">' + L.filter(function (x) { return x.y > 0; }).map(function (x) { return '<i style="width:' + (x.y / up * 100).toFixed(2) + '%;background:' + (x.p ? 'repeating-linear-gradient(45deg,' + x.c + ' 0 3.6px,rgba(255,255,255,.7) 3.6px 6px)' : x.c) + '"></i>'; }).join('') + '</div>' +
+        '<ul class="ml">' + L.map(function (x) { return '<li>' + sw(x.c, x.p) + esc(x.t) + ' <b>' + esc(dayVal(x.y)) + '</b></li>'; }).join('') + '</ul>';
+    }
+    function ansHTML(M, j, a, last, isY) {
+      var x = M.days[j], r = rank(M, j, a), h = holN(x), av = sum(M, a) / M.days.length;
+      return '<p class="a"><span class="d">' + esc(dt(x.d, C.fdate)) + (h ? '<i class="hol">' + esc(h) + '</i>' : '') + (x.d === last ? '<i class="tg">' + esc(isY ? C.tag_y : C.tag_l) + '</i>' : '') + '</span> <span class="n"><b>' + esc(C.N[a]) + '</b> <strong>' + esc(dayVal(x.a[a][2])) + '</strong></span></p>' +
+        '<p class="b">' + esc(fm(r.tie ? C.rank_t : C.rank, { n: C.lang === 'en' ? C.ord[r.n - 1] : r.n })) + '<span class="sp">' + esc(fm(C.avg, { m: +M.ym.slice(5), MM: C.MM[+M.ym.slice(5) - 1], v: dayVal(av) })) + '</span></p>' + mixHTML(M, j, a);
+    }
+    // ---------------- 答え（1か月）
+    function monHTML(M, a) {
+      var v = M.days.map(function (x) { return x.a[a][2]; }), hi = v.indexOf(Math.max.apply(null, v)), lo = v.indexOf(Math.min.apply(null, v)), m = +M.ym.slice(5), o = { a: C.N[a], y: M.ym.slice(0, 4), m: m, MM: C.MM[m - 1] };
+      return '<p class="a"><span class="d">' + esc(fm(C.mlabel, o)) + '</span> <span class="n"><b>' + esc(C.N[a]) + '</b> <strong>' + esc(moneyMan(rnd(sum(M, a) / 1e4))) + '</strong></span>' + (M.complete ? '' : ' <small>' + esc(fm(C.upto, { d: +M.upto.slice(8), mm: C.MM[m - 1].slice(0, 3) })) + '</small>') + '</p>' +
+        '<p class="b">' + esc(fm(C.mhi, { d: dt(M.days[hi].d, C.md), v: dayVal(v[hi]) })) + '<span class="sp">' + esc(fm(C.mlo, { d: dt(M.days[lo].d, C.md), v: dayVal(v[lo]) })) + '</span></p>';
+    }
+    // ---------------- 1日の図（同じ時刻の目盛りで重ねる: していた事の帯・30分ごとの稼ぎの棒）
+    // 棒の目盛りは、その管区のその月の毎日で同じ（日を替えると、多い日と少ない日のちがいが棒の高さで分かる）
+    function scale(M, a) { var mp = 1, mn = 0; M.days.forEach(function (x) { x.a[a][1].forEach(function (e) { if (e > mp) mp = e; if (-e > mn) mn = -e; }); }); return { mp: mp, mn: mn }; }
+    var UP = 104, DN = 26, BH = 24, GAP = 7;
+    function ticks(mp) { var S = [5000, 10000, 20000, 50000, 100000, 200000, 500000, 1e6], i = 0, t = [], v; while (i < S.length - 1 && mp / S[i] > 3.3) i++; for (v = S[i]; v <= mp; v += S[i]) t.push(v); return t; }
+    function tickS(v) { return C.lang === 'en' ? '¥' + grp(v / 1000) + 'k' : fm(C.tick, { v: v / 1e4 }); }
+    function paths(codes, box) {      // 色ごとに1本の path（軽くする）。box(k) が「M…z」を返す
+      var seg = {}, o = '', pat = '', k, c, q;
+      for (k = 0; k < 48; k++) { c = codes.charAt(k); q = col(c); seg[q] = (seg[q] || '') + box(k); if (neg(c)) pat += box(k); }
+      for (q in seg) o += '<path fill="' + q + '" d="' + seg[q] + '"/>';
+      return o + (pat ? '<path fill="url(#dy-st)" d="' + pat + '"/>' : '');
+    }
+    function chart(M, j, a) {
+      var x = M.days[j].a[a], S = scale(M, a), dn = S.mn > 0 ? DN : 4, s = Math.min(UP / S.mp, S.mn > 0 ? DN / S.mn : 1e9), T = ticks(S.mp), z = BH + GAP + UP, H = z + dn, g = '', o, seg = {}, k, e, h, c, q;
+      for (k = 0; k <= 24; k += 3) g += 'M' + k * 20 + ' 0v' + H;
+      T.forEach(function (t) { g += 'M0 ' + fx(z - t * s) + 'h480'; });
+      o = '<svg viewBox="0 0 480 ' + H + '" height="' + H + '" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="' + g + '"/>' + paths(x[0], function (i) { return 'M' + (i * 10 + 0.4) + ' 0h9.2v' + BH + 'h-9.2z'; });
+      for (k = 0; k < 48; k++) { e = x[1][k]; if (!e) continue; h = Math.max(Math.abs(e) * s, 1.5); c = x[0].charAt(k); q = col(c); seg[q] = (seg[q] || '') + 'M' + (k * 10 + 1.2) + ' ' + fx(e > 0 ? z - h : z) + 'h7.6v' + fx(h) + 'h-7.6z'; }
+      for (q in seg) o += '<path fill="' + q + '" d="' + seg[q] + '"/>';
+      o += '<path class="z" d="M0 ' + z + 'h480"/></svg>';
+      return '<div class="yx" aria-hidden="true"><b style="top:0">' + esc(C.y_band) + '</b><b class="y2" style="top:' + (BH + GAP) + 'px">' + esc(C.y_bar) + '</b>' + T.filter(function (t) { return t * s < UP - 34; }).map(function (t) { return '<i style="top:' + fx(z - t * s) + 'px">' + esc(tickS(t)) + '</i>'; }).join('') + '<i style="top:' + z + 'px">0</i></div>' +
+        '<div class="pl" tabindex="0" role="slider" aria-label="' + esc(C.slot_aria) + '" aria-valuemin="0" aria-valuemax="47" aria-valuenow="0">' + o + '<span class="cur" aria-hidden="true"></span></div><span></span>' + hours();
+    }
+    function hours() { var o = '', h; for (h = 0; h <= 24; h += 3) o += '<i class="h' + h + '" style="left:' + h / 24 * 100 + '%">' + esc(h % 6 ? String(h) : fm(C.hour, { h: h })) + '</i>'; return '<div class="hx" aria-hidden="true">' + o + '</div>'; }
+    // 触れた30分の中身（決まった1か所に出す）
+    function slotHTML(M, j, a, k, isBest) {
+      var x = M.days[j].a[a], c = x[0].charAt(k);
+      return '<b class="t">' + hm(k) + '〜' + hm(k + 1) + '</b><span>' + sw(col(c), neg(c)) + esc(act(c)) + '</span><span class="e">' + esc(C.t_earn) + ' <b>' + esc(yen(x[1][k])) + '</b></span>' + (isBest ? '<small>' + esc(C.best) + '</small>' : '');
+    }
+    // ---------------- 天気
+    var WI = { s: '<circle cx="16" cy="16" r="6.5" fill="#F59E0B"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>',
+      c: '<path d="M9.5 25a6 6 0 0 1-.6-12 8 8 0 0 1 15.2 1.6A5.3 5.3 0 0 1 23.5 25z" fill="#94A3B8"/>',
+      r: '<path d="M9.5 19.5a5.5 5.5 0 0 1-.6-11 8 8 0 0 1 15.2 1.5 4.8 4.8 0 0 1-.6 9.5z" fill="#7C8CA5"/><path d="M11 23l-1.5 5M17 23l-1.5 5M23 23l-1.5 5" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>',
+      n: '<path d="M9.5 19.5a5.5 5.5 0 0 1-.6-11 8 8 0 0 1 15.2 1.5 4.8 4.8 0 0 1-.6 9.5z" fill="#94A3B8"/><g fill="#38A3E0"><circle cx="10" cy="25" r="2"/><circle cx="16.5" cy="28" r="2"/><circle cx="22.5" cy="24.5" r="2"/></g>',
+      f: '<path d="M5 10h22M5 16h22M5 22h22" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>' };
+    function skyHTML(M, j, a, last) {
+      var x = M.days[j].a[a], t = x[5], wait = days(M.days[j].d, last) <= C.WAIT;
+      function tile(k, v, s, ic) { return '<li>' + (ic || '') + '<span><small>' + esc(C[k]) + '</small><b>' + esc(v) + '</b>' + (s ? '<em>' + esc(s) + '</em>' : '') + '</span></li>'; }
+      return tile('k_wx', x[3] ? x[3][C.li] : wait ? C.wait : C.none, '', WI[x[4]] ? '<svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true" focusable="false">' + WI[x[4]] + '</svg>' : '') +
+        tile('k_temp', t ? fm(C.temp, { a: f1(t[0]) }) : '—', t ? fm(C.temp2, { h: f1(t[1]), l: f1(t[2]) }) : '') +
+        tile('k_sun', has(x[6]) ? fm(C.sun, { s: fx(x[6]) }) : '—', C.k_rain + ' ' + (has(x[7]) ? fm(C.rain, { r: fx(x[7]) }) : '—')) +
+        tile('k_pv', has(x[8]) ? fm(C.pv, { v: grp(rnd(x[8])) }) : wait ? C.wait : C.none, C.pv_s);
+    }
+    // ---------------- その月の毎日の棒
+    function barsHTML(M, a, j) {
+      var v = M.days.map(function (x) { return x.a[a][2]; }), mx = Math.max.apply(null, v.concat(1)), mn = Math.max(0, -Math.min.apply(null, v)), zb = mn ? Math.max(mn / (mx + mn) * 100, 3) : 0, n = nDays(M.ym), o = '', d, i = {}, iso, x, h, s, k;
+      M.days.forEach(function (y, q) { i[+y.d.slice(8)] = q; });
+      for (d = 1; d <= n; d++) {
+        iso = M.ym + '-' + (d < 10 ? '0' : '') + d; k = i[d];
+        if (k === undefined) { o += '<span class="cb na' + wcls(iso) + '"><span class="bw"></span><span class="dn">' + d + '</span></span>'; continue; }
+        x = M.days[k]; s = v[k]; h = Math.max(s > 0 ? s / mx * (100 - zb) : mn ? -s / mn * zb : 0, 1.5);
+        o += '<button type="button" class="cb' + wcls(iso, x.hol) + (k === j ? ' on' : '') + '" data-j="' + k + '" aria-pressed="' + (k === j) + '" aria-label="' + esc(dt(iso, C.rdate) + ' ' + dayVal(s)) + '" title="' + esc(dt(iso, C.rdate) + ' ' + dayVal(s)) + '"><span class="bw"><i class="br' + (s < 0 ? ' ng' : '') + '" style="bottom:' + fx(s < 0 ? Math.max(zb - h, 0) : zb) + '%;height:' + fx(h) + '%"></i></span><span class="dn">' + d + '</span></button>';
+      }
+      return '<p class="dh">' + esc(fm(C.bars_h, { a: C.N[a], m: +M.ym.slice(5), MM: C.MM[+M.ym.slice(5) - 1] })) + '<small>' + esc(C.bars_s) + '</small></p><div class="mcs" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' + o + '</div>';
+    }
+    // ---------------- 1か月をならべる（日×48の30分の色の表）
+    function gridHTML(M, a, j) {
+      var n = M.days.length, v = M.days.map(function (x) { return x.a[a][2]; }), mx = Math.max.apply(null, v.concat(1)), seg = {}, pat = '', lab = '', bar = '', k, c, q, cnt = [], g = '', sh = '', y, ord = [];
+      M.days.forEach(function (x, r) {
+        for (k = 0; k < 48; k++) {
+          c = x.a[a][0].charAt(k); q = col(c); var b = 'M' + (k * 10 + 0.4) + ' ' + (r * 10 + 0.5) + 'h9.2v9h-9.2z'; seg[q] = (seg[q] || '') + b; if (neg(c)) pat += b;
+          cnt[k] = cnt[k] || {}; cnt[k][q] = (cnt[k][q] || 0) + 1;
+        }
+        lab += '<i class="' + (wcls(x.d, x.hol) + (r === j ? ' on' : '')).trim() + '">' + esc(dt(x.d, C.gday)) + '</i>';
+        bar += '<i' + (r === j ? ' class="on"' : '') + '><s style="width:' + fx(Math.max(v[r], 0) / mx * 100) + '%"></s><b>' + esc(dayVal(v[r])) + '</b></i>';
+      });
+      for (q in seg) g += '<path fill="' + q + '" d="' + seg[q] + '"/>';
+      ord = C.pc.concat([C.cd, C.cc, C.ci]);
+      for (k = 0; k < 48; k++) { y = 100; ord.forEach(function (w) { var h = (cnt[k][w] || 0) / n * 100; if (h) { y -= h; sh += '<path fill="' + w + '" d="M' + (k * 10 + 0.4) + ' ' + y.toFixed(2) + 'h9.2v' + h.toFixed(2) + 'h-9.2z"/>'; } }); }
+      return '<div class="gt" style="--n:' + n + '"><span></span>' + hours() + '<span class="gh">' + esc(C.g_day) + '</span>' +
+        '<div class="gl" aria-hidden="true">' + lab + '</div><div class="gp" tabindex="0" role="application" aria-label="' + esc(C.g_aria) + '"><svg viewBox="0 0 480 ' + n * 10 + '" preserveAspectRatio="none" aria-hidden="true">' + g + (pat ? '<path fill="url(#dy-st)" d="' + pat + '"/>' : '') + '</svg><span class="gc" aria-hidden="true"></span></div><div class="gb" aria-hidden="true">' + bar + '</div>' +
+        '<span class="gs">' + esc(C.g_share) + '</span><div class="gq" aria-hidden="true"><svg viewBox="0 0 480 100" preserveAspectRatio="none">' + sh + '</svg></div><span class="gs2">' + esc(C.g_share2) + '</span></div>';
+    }
+    // ---------------- この月の全部の日の行（開いた時に描く）
+    function rowsHTML(M, a, last, isY) {
+      var S = scale(M, a), dn = S.mn > 0 ? 18 : 2, s = Math.min(46 / S.mp, S.mn > 0 ? 18 / S.mn : 1e9), H = 76 + dn;
+      return M.days.map(function (x, j) {
+        var y = x.a[a], h = holN(x), g = '', o, seg = {}, k, e, q, b, t = y[5], wait = days(x.d, last) <= C.WAIT;
+        for (k = 0; k <= 24; k += 6) g += 'M' + k * 20 + ' 0v' + H;
+        o = '<path class="g" d="' + g + '"/>' + paths(y[0], function (i) { return 'M' + (i * 10 + 0.4) + ' 0h9.2v22h-9.2z'; });
+        for (k = 0; k < 48; k++) { e = y[1][k]; if (!e) continue; b = Math.max(Math.abs(e) * s, 0.8); q = col(y[0].charAt(k)); seg[q] = (seg[q] || '') + 'M' + (k * 10 + 1.4) + ' ' + fx(e > 0 ? 76 - b : 76) + 'h7.2v' + fx(b) + 'h-7.2z'; }
+        for (q in seg) o += '<path fill="' + q + '" d="' + seg[q] + '"/>';
+        return '<div class="drow" data-j="' + j + '"><div class="nm"><span class="dt' + wcls(x.d, x.hol) + '">' + esc(dt(x.d, C.rdate)) + '</span>' + (h ? '<span class="hol">' + esc(h) + '</span>' : '') + (x.d === last ? '<span class="tg">' + esc(isY ? C.tag_y : C.tag_l) + '</span>' : '') + '</div><div class="sv">' + esc(dayVal(y[2])) + '</div><div class="wx">' +
+          '<span><b>' + esc(C.k_wx) + '</b> ' + esc(y[3] ? y[3][C.li] : wait ? C.wait : C.none) + '</span><span><b>' + esc(C.k_temp) + '</b> ' + (t ? esc(fm(C.temp, { a: f1(t[0]) }) + ' ' + fm(C.temp2p, { h: f1(t[1]), l: f1(t[2]) })) : '—') + '</span>' +
+          '<span><b>' + esc(C.k_sun) + '</b> ' + esc(has(y[6]) ? fm(C.sun, { s: fx(y[6]) }) : '—') + ' <b>' + esc(C.k_rain) + '</b> ' + esc(has(y[7]) ? fm(C.rain, { r: fx(y[7]) }) : '—') + '</span><span><b>' + esc(C.k_pv) + '</b> ' + esc(has(y[8]) ? fm(C.pv, { v: grp(rnd(y[8])) }) : wait ? C.wait : C.none) + '</span></div>' +
+          '<div class="dm"><svg viewBox="0 0 480 ' + H + '" height="' + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(dt(x.d, C.rdate) + ' ' + dayVal(y[2])) + '">' + o + '<path class="z" d="M0 76h480"/></svg>' + (j === M.days.length - 1 || j % 7 === 6 ? hours() : '') + '</div></div>';
+      }).join('');
+    }
+    function dayOpts(M, j, last, isY) { return M.days.map(function (x, k) { return '<option value="' + k + '"' + (k === j ? ' selected' : '') + '>' + esc(dt(x.d, C.dopt) + (x.d === last ? isY ? C.dopt_y : '' : '')) + '</option>'; }).join(''); }
+    function monOpts(ms, ym) { return ms.map(function (m) { return '<option value="' + m + '"' + (m === ym ? ' selected' : '') + '>' + esc(dt(m + '-01', C.mopt)) + '</option>'; }).join(''); }
+    function fills(M, j) { var v = vals(M, j), hi = Math.max.apply(null, v), lo = Math.min.apply(null, v), A = [249, 227, 240], B = [176, 36, 126]; return v.map(function (x) { var t = hi > lo ? (x - lo) / (hi - lo) : 0; return '#' + A.map(function (c, k) { return ('0' + rnd(c + (B[k] - c) * t).toString(16)).slice(-2); }).join('').toUpperCase(); }); }
+    [['rnd', rnd], ['fm', fm], ['dt', dt], ['hm', hm], ['esc', esc], ['col', col], ['neg', neg], ['act', act], ['sw', sw], ['dayVal', dayVal], ['yen', yen], ['vals', vals], ['sum', sum], ['mix', mix], ['top', top], ['best', best], ['rank', rank], ['ansHTML', ansHTML], ['monHTML', monHTML], ['chart', chart], ['slotHTML', slotHTML], ['skyHTML', skyHTML],
+      ['barsHTML', barsHTML], ['gridHTML', gridHTML], ['rowsHTML', rowsHTML], ['dayOpts', dayOpts], ['monOpts', monOpts], ['fills', fills], ['scale', scale]].forEach(function (x) { K[x[0]] = x[1]; });
+    return K;
+  }
+  if (typeof document === 'undefined') { module.exports = kit; return; }      // node（焼く時・試験）
+
+  // ================================================================ 動き
+  function start(R) {
+    var C = JSON.parse(R.querySelector('.sim-text').textContent), K = kit(C), base = R.getAttribute('data-src'), $ = function (s) { return R.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(R.querySelectorAll(s)); };
+    var cache = {}, idx = null, M = null, j = 0, a = 0, k = -1, hov = -1, mode = 0, busy = false, drawnRows = '', drawnGrid = '', cell = null;
+    var selM = $('.dy-m .sim-ym'), selD = $('.dy-d select'), mP = $('.dy-m .sim-prev'), mN = $('.dy-m .sim-next'), dP = $('.dy-d .sim-prev'), dN = $('.dy-d .sim-next'), abs = $$('.ab'), one = $('.dy-one'), mon = $('.dy-mon'), all = $('details.dy-all'), slot = $('.dy-slot'), copy = $('.sim-copy'), last = $('.sim-reset');
+    function yest() { return new Date(Date.now() + 9 * 3600e3 - 864e5).toISOString().slice(0, 10); }
+    function isY() { return idx.last === yest(); }
+    function get(ym) {
+      if (!cache[ym]) {
+        cache[ym] = fetch(base + ym + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { if (!d || d.ym !== ym || !d.days || !d.days.length) throw new Error('bad'); return d; });
+        cache[ym].catch(function () { delete cache[ym]; });
+      }
+      return cache[ym];
+    }
+    function url() { return location.origin + location.pathname + '?d=' + M.days[j].d + '&a=' + window.SIM.AREAS[a] + (mode ? '&view=month' : ''); }
+    function addr() { try { history.replaceState(history.state, '', url() + location.hash); } catch (e) { /* 住所を替えられなくても図はそのまま */ } }
+    function setSlot(n, pin) {
+      var b = K.best(M.days[j].a[a]), pl = $('.dy-ch .pl'), cur = $('.dy-ch .cur');
+      if (pin) k = n; else hov = n;
+      n = hov >= 0 ? hov : k >= 0 ? k : b;
+      cur.style.left = n / 48 * 100 + '%'; slot.innerHTML = K.slotHTML(M, j, a, n, n === b && M.days[j].a[a][1][b] > 0);
+      pl.setAttribute('aria-valuenow', n); pl.setAttribute('aria-valuetext', K.hm(n) + '–' + K.hm(n + 1) + ' ' + K.act(M.days[j].a[a][0].charAt(n)) + ' ' + K.yen(M.days[j].a[a][1][n]));
+    }
+    function setCell(r, c) {
+      cell = r < 0 ? null : { r: r, c: c };
+      var g = $('.gc'), s = $('.dy-gslot'); if (!g) return;
+      g.style.display = cell ? 'block' : 'none';
+      if (!cell) { s.textContent = C.g_hint; return; }
+      g.style.left = c / 48 * 100 + '%'; g.style.top = r / M.days.length * 100 + '%'; g.style.height = 100 / M.days.length + '%';
+      var x = M.days[r], q = x.a[a][0].charAt(c);
+      s.innerHTML = '<b class="t">' + K.esc(K.dt(x.d, C.md)) + ' ' + K.hm(c) + '〜' + K.hm(c + 1) + '</b><span>' + K.sw(K.col(q), K.neg(q)) + K.esc(K.act(q)) + '</span><span class="e">' + K.esc(C.t_earn) + ' <b>' + K.esc(K.yen(x.a[a][1][c])) + '</b></span>';
+    }
+    function rows() { if (!all.open || !M) return; var key = M.ym + a + M.days.length; if (drawnRows !== key) { drawnRows = key; $('.drows').innerHTML = K.rowsHTML(M, a, idx.last, isY()); } $$('.drow').forEach(function (x, n) { x.classList.toggle('on', n === j); }); }
+    function draw() {
+      var y = isY(), f = K.fills(M, j), mi = idx.months.indexOf(M.ym), foc = document.activeElement, fj = foc && foc.classList && foc.classList.contains('cb') ? foc.getAttribute('data-j') : null;
+      hov = -1;
+      selM.innerHTML = K.monOpts(idx.months, M.ym); selD.innerHTML = K.dayOpts(M, j, idx.last, y);
+      mP.disabled = mi <= 0; mN.disabled = mi >= idx.months.length - 1; dP.disabled = mi <= 0 && j === 0; dN.disabled = last.disabled = M.days[j].d === idx.last;
+      abs.forEach(function (b, n) { b.setAttribute('aria-pressed', n === a ? 'true' : 'false'); });
+      $$('[data-seg="mode"] button').forEach(function (b, n) { b.setAttribute('aria-pressed', n === mode ? 'true' : 'false'); });
+      $('.sim-ans').innerHTML = mode ? K.monHTML(M, a) : K.ansHTML(M, j, a, idx.last, y);
+      R.classList.toggle('mon', !!mode); one.hidden = !!mode; mon.hidden = !mode;
+      if (mode) { var key = M.ym + a + j; if (drawnGrid !== key) { drawnGrid = key; $('.dy-grid').innerHTML = K.gridHTML(M, a, j); } setCell(-1); }
+      else {
+        $('.dy-ch').innerHTML = K.chart(M, j, a); setSlot(-1); $('.dy-sky').innerHTML = K.skyHTML(M, j, a, idx.last); $('.dy-bars').innerHTML = K.barsHTML(M, a, j);
+        $$('.sim-a').forEach(function (g) { var n = +g.getAttribute('data-i'); g.setAttribute('fill', f[n]); g.classList.toggle('on', n === a); });
+        $$('.sim-l').forEach(function (g) { g.querySelector('.v').textContent = K.dayVal(M.days[j].a[+g.getAttribute('data-i')][2]); });
+      }
+      all.querySelector('.sim-open-t').textContent = K.fm(C.all, { n: M.days.length });
+      rows(); R.setAttribute('data-d', M.days[j].d);
+      if (window.SIM.dock) window.SIM.dock([K.dt(mode ? M.ym + '-01' : M.days[j].d, mode ? C.mlabel : C.md), C.N[a]].join(C.lang === 'en' ? ' · ' : '・'));
+      if (fj !== null) { var b = $('.cb[data-j="' + (j) + '"]'); if (b) b.focus({ preventScroll: true }); }
+    }
+    // na＝管区・ym＝月・want＝日の番号（YYYY-MM-DD の日。無い日はその月の最後の日）
+    function go(na, ym, want, quiet) {
+      if (busy) return Promise.resolve(false);
+      var set = function (d) {
+        var n = d.days.length - 1; d.days.forEach(function (x, q) { if (+x.d.slice(8) === want) n = q; });
+        if (d !== M || n !== j) k = -1;
+        M = d; j = n; a = na; busy = false; R.removeAttribute('aria-busy'); draw();
+        window.SIM.set(quiet ? { ym: M.ym } : { area: a, ym: M.ym }); if (!quiet) { addr(); flash(); } near(); return true;
+      };
+      if (M && M.ym === ym) return Promise.resolve(set(M));
+      busy = true; R.setAttribute('aria-busy', 'true');
+      return get(ym).then(set, function () { busy = false; R.removeAttribute('aria-busy'); return false; });
+    }
+    function flash() { var e = $('.sim-ans'); e.classList.remove('chg'); void e.offsetWidth; e.classList.add('chg'); }
+    function near() { [-1, 1].forEach(function (q) { var m = idx.months[idx.months.indexOf(M.ym) + q]; if (m && (q < 0 || j > M.days.length - 4)) get(m).catch(function () { /* 先読みは、だめでもよい */ }); }); }      // となりの月を先に読む
+    function day() { return +M.days[j].d.slice(8); }
+    function step(d) { var n = j + d; if (n >= 0 && n < M.days.length) return go(a, M.ym, +M.days[n].d.slice(8)); var m = idx.months[idx.months.indexOf(M.ym) + d]; return m ? go(a, m, d > 0 ? 1 : 99) : Promise.resolve(false); }
+    function month(d) { var m = idx.months[idx.months.indexOf(M.ym) + d]; return m ? go(a, m, day()) : Promise.resolve(false); }
+    function setMode(n) { mode = n; draw(); addr(); }
+    function at(e, s) { return e.target.closest ? e.target.closest(s) : null; }
+    function slotOf(e, el) { var r = el.getBoundingClientRect(); return Math.max(0, Math.min(47, Math.floor((e.clientX - r.left) / r.width * 48))); }
+    function rowOf(e, el) { var r = el.getBoundingClientRect(); return Math.max(0, Math.min(M.days.length - 1, Math.floor((e.clientY - r.top) / r.height * M.days.length))); }
+    function openCell(r, c) { mode = 0; k = c; var keep = c; go(a, M.ym, +M.days[r].d.slice(8)).then(function () { setSlot(keep, true); $('.dy-ch .pl').focus({ preventScroll: true }); var t = $('.sim-res').getBoundingClientRect().top; if (t < 0) window.scrollBy(0, t - 60); }); }
+    function bind() {
+      mP.addEventListener('click', function () { month(-1); }); mN.addEventListener('click', function () { month(1); }); dP.addEventListener('click', function () { step(-1); }); dN.addEventListener('click', function () { step(1); });
+      selM.addEventListener('change', function () { go(a, selM.value, day()); }); selD.addEventListener('change', function () { go(a, M.ym, +M.days[+selD.value].d.slice(8)); });
+      last.addEventListener('click', function () { get(idx.last.slice(0, 7)).then(function (m) { mode = 0; go(K.top(m, m.days.length - 1), idx.last.slice(0, 7), 99); }); });
+      abs.forEach(function (b, n) { b.addEventListener('click', function () { go(n, M.ym, day()); }); });
+      $('.sim-map').addEventListener('click', function (e) { var g = at(e, '[data-i]'); if (g) go(+g.getAttribute('data-i'), M.ym, day()); });
+      $('[data-seg="mode"]').addEventListener('click', function (e) { var b = at(e, 'button'); if (b) setMode(+b.getAttribute('data-v')); });
+      $('.dy-bars').addEventListener('click', function (e) { var b = at(e, 'button.cb'); if (b) go(a, M.ym, +M.days[+b.getAttribute('data-j')].d.slice(8)); });
+      var ch = $('.dy-ch'), gr = $('.dy-grid');
+      ch.addEventListener('pointermove', function (e) { var p = at(e, '.pl'); if (p && (e.pointerType === 'mouse' || e.buttons)) setSlot(slotOf(e, p)); });
+      ch.addEventListener('pointerleave', function () { setSlot(-1); });
+      ch.addEventListener('click', function (e) { var p = at(e, '.pl'); if (p) setSlot(slotOf(e, p), true); });
+      ch.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], n = +$('.dy-ch .pl').getAttribute('aria-valuenow'); if (e.key === 'Home') n = 0; else if (e.key === 'End') n = 47; else if (d) n = Math.max(0, Math.min(47, n + d)); else return; hov = -1; setSlot(n, true); e.preventDefault(); });
+      gr.addEventListener('pointermove', function (e) { var p = at(e, '.gp'); if (e.pointerType !== 'mouse') return; if (p) setCell(rowOf(e, p), slotOf(e, p)); });
+      gr.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') setCell(-1); });
+      gr.addEventListener('click', function (e) { var p = at(e, '.gp'), q = p || at(e, '.gl,.gb'); if (p) openCell(rowOf(e, p), slotOf(e, p)); else if (q) { mode = 0; go(a, M.ym, +M.days[rowOf(e, q)].d.slice(8)); } });
+      gr.addEventListener('keydown', function (e) {
+        var c = cell || { r: j, c: 24 }, d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
+        if (e.key === 'Enter' && cell) { e.preventDefault(); openCell(c.r, c.c); return; }
+        if (!d) return; e.preventDefault(); setCell(Math.max(0, Math.min(M.days.length - 1, c.r + d[0])), Math.max(0, Math.min(47, c.c + d[1])));
+      });
+      gr.addEventListener('focusin', function (e) { if (e.target.matches('.gp:focus-visible')) setCell(cell ? cell.r : j, cell ? cell.c : 24); });
+      all.addEventListener('toggle', rows);
+      copy.addEventListener('click', function () {
+        var u = url(), done = function () { copy.textContent = '✓ ' + C.copied; setTimeout(function () { copy.textContent = C.cp; }, 2200); };
+        var old = function () { var t = document.createElement('textarea'); t.value = u; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(t); t.select(); try { if (document.execCommand('copy')) done(); } catch (e) { /* 写せない時は字を替えない */ } t.remove(); copy.focus(); };
+        copy.setAttribute('data-url', u);
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, old); else old();
+      });
+    }
+    function q(n) { var m = String(location.search).match(new RegExp('[?&]' + n + '=([^&#]*)')); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
+    // 絵は頁に焼いてある。数を読めた時だけ板を動かす（読めない時は焼いた日の絵のまま、板を消す）
+    fetch(base + 'index.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (ix) {
+      if (!ix || !ix.months || !ix.last) throw new Error('bad'); idx = ix;
+      // 日: ?d=（無い日は見ない）→ ?ym= の月の最後の日 → いちばん新しい日。管区: ?a= か ?area= → 控え → その日いちばん多い管区
+      var d = q('d'), s = window.SIM.get(), ym = q('ym'), w = 99, na = window.SIM.AREAS.indexOf(q('a') || q('area'));
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d <= ix.last && ix.months.indexOf(d.slice(0, 7)) >= 0) { ym = d.slice(0, 7); w = +d.slice(8); } else if (ix.months.indexOf(ym) < 0) ym = ix.last.slice(0, 7);
+      if (na < 0) na = s.area; if (q('view') === 'month') mode = 1;
+      return get(ym).then(function (m) { bind(); return go(na < 0 ? K.top(m, w > 31 ? m.days.length - 1 : Math.max(0, m.days.findIndex(function (x) { return +x.d.slice(8) === w; }))) : na, ym, w, true); });
+    }).then(function (ok) { if (!ok) throw new Error('bad'); R.setAttribute('data-ready', '1'); R.__sim = { go: go, step: step, url: url, kit: K, state: function () { return { a: a, ym: M.ym, d: M.days[j].d, mode: mode, slot: k, last: idx.last }; }, month: function () { return M; } }; })
+      .catch(function (e) { if (!M) { R.classList.add('sim-off'); R.setAttribute('data-ready', '0'); } if (window.console) console.warn('sim-day', e); });
+  }
+  document.querySelectorAll('[data-sim-day]').forEach(start);
+})();
