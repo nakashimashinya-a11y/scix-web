@@ -151,6 +151,13 @@ for (const url of ['/contact', '/en/contact', '/zh-contact']) {
   }
   ok(at + '上の帯の市場の入口は残る', await evalJs(`!!document.querySelector('.scix-mg')`));
 }
+// ---- 需給調整市場 参加済み: 市場に参加した年月を訊く（2026-12-28 中島「いつから需給調整市場に参加したかしりたい」）----
+for (const [url, word] of [['/contact?type=sell', '市場に参加した年月'], ['/en/contact?type=sell', 'Month it joined the balancing market'], ['/zh-contact?type=sell', '参加市场的年月']]) {
+  await size(1280, false); await go(url);
+  const r = await evalJs(`(() => { const q = (s) => document.querySelector(s), pick = (v) => q('input[name=stage][value=' + v + ']').click(); pick('built'); q('[data-ik=yy]').value = String(new Date().getFullYear() - 2); q('[data-ik=mm]').value = '03'; pick('running');
+    return { shown: !q('[data-ik=ym]').hidden, word: q('[data-ik=ymlabel]').textContent, req: q('[data-ik=yy]').required, kept: q('[data-ik=yy]').value + q('[data-ik=mm]').value, past: !q('[data-ik=yy] option[value="' + (new Date().getFullYear() - 2) + '"]').disabled }; })()`);
+  ok(`[${url} 参加した月] 欄が出て必須・前の月は持ち越さない・過ぎた年を選べる`, r.shown && r.word === word && r.req && r.kept === '' && r.past, JSON.stringify(r));
+}
 // ---- 3. 送る中身 ----
 const fill = `(() => { const set = (n, v) => { const e = document.querySelector('[name="' + n + '"]'); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
   set('name', '試験'); set('company', '個人'); set('email', 'test@example.test'); set('price_man', '１億2,000万円');

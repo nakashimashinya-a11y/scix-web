@@ -380,7 +380,7 @@
 - [アグリゲーターとの委託契約で決める7つの事｜サイエンスエックス](https://www.scix.co.jp/column-aggregators-contract): 運用会社（アグリゲーター）に任せる契約は、「アグリゲーション契約」「運用委託契約」などと呼ばれます。名前だけでは、だれが札を出し、だれが損をかぶるかは決まりません。この頁では、契約に書く7つの事を、順に見ます。
 - [自分で取引会員になる ― 需給調整市場と卸電力市場の費用と手順｜サイエンスエックス](https://www.scix.co.jp/column-aggregators-self): 運用会社（アグリゲーター）に任せず、持ち主が自分で市場に出る道もあります。手数料はかかりませんが、毎日の札と、手続きと費用が持ち主に残ります。この頁では、自分で出る時の費用と手順を見ます。
 - [蓄電池（蓄電所）開発の流れ｜土地・接続検討・建設をどの順でするか｜サイエンスエックス](https://www.scix.co.jp/column-development): 系統用蓄電池（蓄電所）の開発は、土地を押さえ、電力会社の接続検討・契約申込み・工事費の契約を通り、建設して動かす仕事です。いちばん長いのは系統接続（電力会社の手続き）で、承諾までの目安は約11か月。役所の許可と機械を選ぶ時期も見ます。
-- [蓄電池特措（揚水特措）とは ― 充電の託送料金は、失われた分だけ｜サイエンスエックス](https://www.scix.co.jp/column-contracts-tariff): 託送料金は、電力会社の電線を使う料金です。電気を使う側は、最大の電力（kW）と使った量（kWh）に応じて払います。これを蓄電池の充電にそのままかけると、困ることがあります。
+- [蓄電池特措（揚水特措）とは ― 充電の託送料金は、失われた分だけ｜サイエンスエックス](https://www.scix.co.jp/column-contracts-tariff): 蓄電池特措（揚水特措）は、充電の託送料金を、失われる分だけにする決まりです。放電の側には発電側課金がかかります。東京の2MWの例では、合わせて1年に約362万円です。申し出ないと約1,821万円です。
 - [蓄電池の発電側課金 ― kWの分だけ払い、kWhの分は払わない｜サイエンスエックス](https://www.scix.co.jp/column-contracts-charge): 発電側課金は、電気を電線に出す側も、電線の費用の一部を払う決まりです。2024年4月に始まりました。電力会社の約款では「系統連系受電サービス料金」と呼びます。それまで、電線の費用は小売の会社だけが払っていました。電線を使う発電の側にも一部を求め、負担を公平にする狙いです。
 - [接続検討の申込み｜申込書など出す書類・料金と、返ってくる回答書｜サイエンスエックス](https://www.scix.co.jp/column-contracts-study): 接続検討は、蓄電所（系統用蓄電池）を電線につなげるかを、電力会社が調べる手続きです。料金は東京電力パワーグリッドで1回22万円（税込）、回答は受け付けから原則3か月です。申込書などの出す書類、回答書の9項目、1社の数の上限を見ます。
 - [蓄電所のつなぐ承諾から運転開始まで｜2つの期日と国への届け出｜サイエンスエックス](https://www.scix.co.jp/column-contracts-startup): 蓄電所は、つなぐ承諾が出てもすぐには動かせません。工事費負担金の契約は1か月以内、土地の書類は2か月以内。系統コード、使い始める前とつないだ後の届け出まで、出す先と期日を順に見ます。
@@ -602,7 +602,7 @@
 - [Battery aggregator contract in Japan: 7 terms to settle](https://www.scix.co.jp/en/column-aggregators-contract): What to write in a battery aggregator contract in Japan: name, fee base, penalty charges, operating rules, data, review and termination.
 - [Joining EPRX and JEPX yourself: costs and steps in Japan](https://www.scix.co.jp/en/column-aggregators-self): Trading a battery without an aggregator: EPRX, Japan's balancing market, has no joining or annual fee; JEPX charges ¥720,000 a year from April 2027. Steps and lead times.
 - [BESS development in Japan: steps to grid connection | ScienceX](https://www.scix.co.jp/en/column-development): Developing a battery storage plant in Japan: what to do, and in what order. The utility's procedure is the backbone; expect about 11 months to acceptance.
-- [Wheeling charges on battery charging in Japan | ScienceX](https://www.scix.co.jp/en/column-contracts-tariff): Japan's special measure for batteries (as for pumped storage): wheeling charges on charged power apply only to what is lost, about 8% in the example.
+- [Wheeling charges on battery charging in Japan | ScienceX](https://www.scix.co.jp/en/column-contracts-tariff): Japan's special measure for batteries cuts wheeling charges on charging to the part lost. With the generation-side charge added, a 2MW Tokyo example pays about ¥3.62 million a year, not ¥18.21 million.
 - [Generation-side charge for batteries in Japan | ScienceX](https://www.scix.co.jp/en/column-contracts-charge): Japan's generation-side charge for battery storage: you pay only the kW part, not the kWh part. In Tokyo, about ¥1.20 million a year per 1,000kW.
 - [Grid connection study for batteries in Japan | ScienceX](https://www.scix.co.jp/en/column-contracts-study): How a grid connection study works for battery storage in Japan: submit drawings and the operating pattern, and a 9-item reply comes in 3 months as a rule.
 - [BESS in Japan: from grid acceptance to operation | ScienceX](https://www.scix.co.jp/en/column-contracts-startup): After grid acceptance in Japan: the contribution contract within 1 month, the land documents within 2 months, and safety filings for every battery plant.
@@ -814,7 +814,7 @@
 - [日本储能融资的债务规模测算（Debt Sizing）｜ScienceX](https://www.scix.co.jp/zh-column-financing-review): 储能电站的收益，随市场价格变动。银行把这个收益估得低一些，来决定贷款金额。本页来看贷款金额怎样决定，以及给银行看的数字怎样选。
 - [日本储能电站要签的5份合同｜ScienceX](https://www.scix.co.jp/zh-column-contracts): 储能电站在电价便宜时买电充电，在电价高时放电卖出。它要借用电线、买卖电力、提交计划、在市场上报价。每一步，都需要另一份合同。
 - [日本储能电站开发流程：从土地到并网｜ScienceX](https://www.scix.co.jp/zh-column-development): 储能电站的开发，就是拿下土地，取得接入输配电公司（拥有电线的电力公司）电网的权利，再建成并运行。其中，输配电公司手续的顺序和期限，决定了整体的速度。
-- [日本储能充电的托送费：储能特措（抽蓄特措）｜ScienceX](https://www.scix.co.jp/zh-column-contracts-tariff): 在日本，储能电站充入电力的托送费（日文：託送料金），只按损耗的部分收，示例中约8%。这就是储能特措，也叫抽蓄特措。本页看每年的差额和申请的时间。
+- [日本储能充电的托送费：储能特措（抽蓄特措）｜ScienceX](https://www.scix.co.jp/zh-column-contracts-tariff): 在日本，使用储能特措（抽蓄特措），充电的托送费（日文：託送料金）只按损耗的部分收。放电一侧另付发电侧计费。东京2MW的示例，合计1年约362万日元，不申请则约1,821万日元。
 - [日本储能的发电侧计费：只付kW部分｜ScienceX](https://www.scix.co.jp/zh-column-contracts-charge): 日本的发电侧计费（日文：発電側課金），是送电的一方也承担一部分电线费用的规定。储能只付kW部分，不付kWh部分。在东京，每1,000kW一年约120万日元。
 - [日本储能接入系统研究：文件与答复书｜ScienceX](https://www.scix.co.jp/zh-column-contracts-study): 接入系统研究（日文：接続検討），是由输配电公司调查储能电站能否接入电线的手续。它也是储能电站开发中，第一笔要花钱的手续。这里来看要交的文件、收到的答复书，以及每家公司件数的上限。
 - [日本储能电站从并网承诺到开始运行｜ScienceX](https://www.scix.co.jp/zh-column-contracts-startup): 日本储能电站拿到并网承诺后，1个月内签工程费分摊的合同，2个月内交土地文件。不论规模，所有储能电站都要做安全申报。每项的提交对象和期限都是定好的。
