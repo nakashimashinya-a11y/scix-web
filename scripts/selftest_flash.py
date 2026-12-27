@@ -511,7 +511,7 @@ def market_only(html, lang, name):
     txt = htmllib.unescape(visible_text(body))
     hit = SALES_AMT.search(txt)
     assert not hit, (name, "1基の売上の額らしい字", txt[max(0, hit.start() - 40):hit.end() + 20])
-    # 入口の「月と管区を選んで見る」（research_tool.py・id="tool"）の中の図は、市場の値段と量の図なので部品の名前（c56svg）を許す。額はこの中も上で見ている
+    # 入口の「過去の月を選んで見る」（research_tool.py・id="tool"）の中の図は、市場の値段と量の図なので部品の名前（c56svg）を許す。額はこの中も上で見ている
     out = re.sub(r'(?s)<section class="md" id="tool">.*?</section>', "", body, count=1) if name in ("research/index.html", "en/research/index.html") else body
     for k in SALES_MAP:
         assert k not in (out if k == "c56svg" else body), (name, "売上の地図か道具", k)

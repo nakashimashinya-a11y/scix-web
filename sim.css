@@ -441,7 +441,7 @@ nav.sim-rail{position:fixed;top:var(--sim-top);left:0;z-index:90;box-sizing:bord
 nav.sim-rail li+li{margin-top:3px}
 nav.sim-rail li.sub{margin-top:5px;padding-top:4px;border-top:1px solid #DCE3EE}
 .sim-on :not(.sim-off)>.sim-pk{position:fixed;top:calc(var(--sim-top) + var(--sim-nav));left:0;z-index:90;display:block;box-sizing:border-box;width:var(--sim-rail);max-height:calc(100vh - var(--sim-top) - var(--sim-nav));padding:16px 0 12px 16px;overflow:hidden auto;overscroll-behavior:auto;scrollbar-width:thin}
-.sim-pk .pk+.pk{margin-top:14px}.sim-pk .pk+.pk-more{margin-top:4px}
+.sim-pk .pk+.pk{margin-top:14px}.sim-pk .pk+.pk-more{margin-top:4px}.sim-pk .pk+.pk-net{margin-top:8px}
 }
 @media(min-width:768px) and (max-width:1023px){nav.sim-rail{padding-left:10px}.sim-on :not(.sim-off)>.sim-pk{padding-left:10px}nav.sim-rail a,html[lang="en"] nav.sim-rail a{padding:4px 10px;font-size:14px}}
 @media(min-width:768px) and (pointer:coarse){.sim-ch button,.sim-tg,.pk-more>summary,.sim-pk .sim-seg>button,.sim-pk .sim-month :is(button,select){min-height:44px}}
@@ -542,7 +542,7 @@ figure.sim-v svg.sim-map{flex:1 1 auto;min-height:0;height:100%}
 @media(max-width:767px){
 .sim-on figure.c56fig.sim-v:not(.sim-off){display:flex!important;flex-direction:column}
 .sim-on .sim-v:not(.sim-off,.sim-rd)>.sim-pk{display:contents}
-.sim-v:not(.sim-rd)>.sim-pk>.pk{order:2}.sim-v:not(.sim-rd)>.sim-two{order:3}.sim-v:not(.sim-rd)>.sim-pk>.pk-more{order:4;margin:4px 0 0}.sim-v:not(.sim-rd)>.sim-foot{order:5}
+.sim-v:not(.sim-rd)>.sim-pk>.pk{order:2}.sim-v:not(.sim-rd)>.sim-two{order:3}.sim-v:not(.sim-rd)>.sim-pk>:is(.pk-net,.pk-more){order:4;margin:4px 0 0}.sim-v:not(.sim-rd)>.sim-foot{order:5}
 .sim-v .pk>.sim-lb{display:none}
 .sim-a1{gap:0 10px;min-height:0;padding:4px 2px 6px}
 .sim-a1 .n{font-size:20px}.sim-a1 strong{font-size:31px}.sim-a1 .w{flex:1 1 100%;font-size:13px}.sim-a1 .df{font-size:14px}
