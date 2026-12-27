@@ -1696,11 +1696,11 @@ html body .kt nav.kt-doors a:hover{background:#EAF1FF}
 html body .kt nav.kt-doors a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 html body .strength-num.num-wide{width:auto!important;padding:0 16px!important;border-radius:999px!important;white-space:nowrap;display:inline-flex!important;align-items:center}
 nav.sxtabs a.sxa{min-height:44px;box-sizing:border-box}
-/* 書類を落とすリンク（箇条の中の1行）と、管区ごとの小さなグラフの題（押すと管区の頁） */
-html body .article-body :is(li,p)>a[download]{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;max-width:100%;box-sizing:border-box;margin:3px 0;padding:6px 14px 6px 12px!important;border:2px solid #7EA2EE!important;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-weight:800;line-height:1.5;text-decoration:none!important}
-html body .article-body :is(li,p)>a[download]::before{content:"";flex:none;width:17px;height:17px;background:#1D4ED8;-webkit-mask:var(--bt-dl) center/contain no-repeat;mask:var(--bt-dl) center/contain no-repeat}
-html body .article-body :is(li,p)>a[download]:hover,html body .rd-sm figcaption a:hover{background:#EAF1FF!important}
-html body .article-body :is(li,p)>a[download]:focus-visible,html body .rd-sm figcaption a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+/* 書類を落とすリンク（箇条の中の1行。書式の頁の、絵のある行には当てない）と、管区ごとの小さなグラフの題（押すと管区の頁） */
+html body .article-body :is(li,p)>a[download]:not(:has(img)){display:inline-flex!important;align-items:center;gap:8px;min-height:44px;max-width:100%;box-sizing:border-box;margin:3px 0;padding:6px 14px 6px 12px!important;border:2px solid #7EA2EE!important;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-weight:800;line-height:1.5;text-decoration:none!important}
+html body .article-body :is(li,p)>a[download]:not(:has(img))::before{content:"";flex:none;width:17px;height:17px;background:#1D4ED8;-webkit-mask:var(--bt-dl) center/contain no-repeat;mask:var(--bt-dl) center/contain no-repeat}
+html body .article-body :is(li,p)>a[download]:not(:has(img)):hover,html body .rd-sm figcaption a:hover{background:#EAF1FF!important}
+html body .article-body :is(li,p)>a[download]:not(:has(img)):focus-visible,html body .rd-sm figcaption a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 html body .rd-sm figcaption a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:4px 14px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;text-decoration:none!important}
 html body .rd-sm figcaption a::after{content:"→";margin-left:7px}
 /* 問い合わせのフォーム: 選ぶ欄は青い枠と下向きの印、エリアは押すと塗りになる札 */
