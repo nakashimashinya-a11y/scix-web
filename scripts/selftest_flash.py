@@ -284,9 +284,7 @@ def check_moves(html, moves):
 
 
 def main():
-    _c56 = tempfile.mkdtemp()                                          # 地図の段（COLUMN 56 の図1）: 本物の地図を読まない＝試験の頭は空の置き場（地図の試験は c56map_tests）
-    c56map_use(os.path.join(_c56, "none"))
-    fm.SHELF = os.path.join(_c56, "none.sqlite")                       # 本物の棚を読まない（「1日と今月の動き」の段の試験は mid_tests）
+    fm.SHELF = os.path.join(tempfile.mkdtemp(), "none.sqlite")                       # 本物の棚を読まない（「1日と今月の動き」の段の試験は mid_tests）
     # 1) ふつうの月の途中
     d = make()
     for lang in ("ja", "en"):
@@ -401,7 +399,7 @@ def main():
         os.remove(os.path.join(t, "figs", "en", "j5.svg"))
         got, why = b.load_figs(d, os.path.join(t, "figs"))
         assert got == {} and "j5" in why, why
-    c56map_tests(d)
+    market_only_tests(d)
     column_tests(d)
     simple_tests(d)
     embed_tests(d)
@@ -465,224 +463,60 @@ def area_reasons_tests(d):
     b.render(y5, "en", "2026-11-24", "2026-11", allf)
 
 
-C56_REV = {"北海道": 1181, "東北": 1578, "東京": 945, "中部": 864, "北陸": 778, "関西": 691, "中国": 845, "四国": 487, "九州": 1577}   # 合成の額（最多と最少が1つに決まる）
+# 市場リサーチの頁＝市場の値段だけ（2026-12-27 役割の分け）。1基の売上の額（◯万円・¥◯M）と売上の地図は「売上シミュレーション」だけに置く
+SALES_AMT = re.compile(r"[\d,.]+\s*万円|¥\s*[\d,.]+\s*(?:M\b|million)|\d{2,3},\d{3}\s*円")
+SALES_MAP = ('id="c56map"', 'class="fl-c56', 'id="fl-c56m"', 'id="fl-band"', "data-sim-tool", 'class="pg"', "/sim-earn.js", "c56svg")
 
 
-def c56map_fixture(root, month="2026-10", reader_last=None, rev=None, drop=None, reader_rev=None):
-    """合成の地図（meta.json と日英の SVG）と、合成の 出せるデータ.json（月の並びと 1_売上_20か月 だけ）。"""
-    rev = dict(rev or C56_REV)
-    last = reader_last or month
-    rd = {"月": ["2025-04", last], "1_売上_20か月": {"2025-04": {a: 1 for a in C56_REV}, last: dict(reader_rev or C56_REV)}}
-    json.dump(rd, open(os.path.join(root, "reader.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    meta = {"month": month, "label": {"ja": "%d年%d月" % (int(month[:4]), int(month[5:])), "en": "Oct 2026"}, "rev": rev,
-            "text": {"ja": {"note": "注の字。", "words": "卸＝卸電力市場", "src": "出典: 合成"}, "en": {"note": "Note.", "words": "Words.", "src": "Source: test"}}}
-    json.dump(meta, open(os.path.join(root, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
+def market_only(html, lang, name):
+    """1基の売上の額・売上の地図・売上を選ぶ道具が無い。売上シミュレーションへの道は、頁の中（共通の帯を除く）で1か所に1本。"""
+    J = lang == "ja"
+    body = html.split("</head>", 1)[-1].split('<footer class="scix-footer"')[0]
+    txt = htmllib.unescape(visible_text(body))
+    hit = SALES_AMT.search(txt)
+    assert not hit, (name, "1基の売上の額らしい字", txt[max(0, hit.start() - 40):hit.end() + 20])
+    for k in SALES_MAP:
+        assert k not in body, (name, "売上の地図か道具", k)
+    # 台本に渡す数字と、題・説明・構造化データにも、売上の額を持たせない
+    head = htmllib.unescape(re.sub(r"(?s)<style.*?</style>", " ", html.split("</head>", 1)[0]))
+    for part, t in [("頭", head)] + [("台本", x) for x in re.findall(r"(?s)<script[^>]*>(.*?)</script>", body)]:
+        hit = SALES_AMT.search(t)
+        assert not hit, (name, part + "に1基の売上の額らしい字", t[max(0, hit.start() - 40):hit.end() + 20])
+    roads = re.findall(r'href="((?:/en)?/column-bess-earnings[^"]*)"', body)
+    assert len(roads) <= 1 and not any("research/earnings" in x for x in re.findall(r'href="([^"]*)"', body)), (name, "売上シミュレーションへの道は1本", roads)
+    return roads
+
+
+def market_only_tests(d):
+    """焼いた頁と、リポジトリに在る市場リサーチの頁（見通し・入口・貼れる図）を見る。"""
+    x = with_simple(d)
+    allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
     for lang in ("ja", "en"):
-        os.makedirs(os.path.join(root, lang), exist_ok=True)
-        for k in ("wide", "narrow"):
-            if drop == (lang, k):
-                continue
-            t = "".join("<text>%s</text>" % b.c56_money(v, lang) for v in rev.values())
-            open(os.path.join(root, lang, k + ".svg"), "w", encoding="utf-8").write(
-                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" class="c56svg c56%ssvg">%s</svg>' % (k[0], t))
-
-
-def c56mini_fixture(root, mrev=None, nomini=None):
-    """小さな地図の合成: 大きな地図の合成に、月ごとの数（2025-04 と 2026-10）と mini.svg を足す。mrev＝meta の月ごとの額を差し替える（合わない日の試し）。"""
-    c56map_fixture(root)
-    meta = json.load(open(os.path.join(root, "meta.json"), encoding="utf-8"))
-    rd = json.load(open(os.path.join(root, "reader.json"), encoding="utf-8"))
-    months = []
-    for ym in rd["月"]:
-        rv = dict((mrev or {}).get(ym) or rd["1_売上_20か月"][ym])
-        months.append({"ym": ym, "rev": rv, "fill": {a: "#336699" for a in rv}, "lo": min(rv.values()), "hi": max(rv.values())})
-    lab = {"ja": {"2025-04": "2025年4月", "2026-10": "2026年10月"}, "en": {"2025-04": "Apr 2025", "2026-10": "Oct 2026"}}
-    meta["months"] = months
-    meta["months_text"] = {lg: [{"ym": m["ym"], "label": lab[lg][m["ym"]], "amt": [b.c56_money(rd["1_売上_20か月"][m["ym"]][a], lg) for a in C56_REV],
-                                 "lo": b.c56_money(m["lo"], lg), "hi": b.c56_money(m["hi"], lg)} for m in months] for lg in ("ja", "en")}
-    json.dump(meta, open(os.path.join(root, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    for lg in ("ja", "en"):
-        if nomini == lg:
+        J = lang == "ja"
+        h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
+        assert market_only(h, lang, "render") == [b.EARN_DAY[lang]], "道は1本・1日の頁へ"
+        ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
+        order = [ez.index(k) for k in ('class="fl-key fl-first"', 'class="fl-ez-ctl"', 'id="ez-tiles"', 'id="ez-chart"', 'id="ez-lg"', 'class="fl-road"')]
+        assert order == sorted(order), ("頭の並び: 言葉 → 選ぶ所 → 値段の4枚 → 9つの管区 → 売上への道", order)
+        assert h.count('class="fl-is"') == 1 and ("市場の値段" if J else "prices") in h.split('class="fl-is">')[1].split("</p>")[0], "頭のひと言＝市場の値段の頁"
+        for k in ("c56map", "fl-c56m", "fl-band"):                       # 昔のリンクの印で開いた人は「1日」へ
+            assert re.search(r"\^#\([^)]*\b%s\b[^)]*\)\$/\.test\(location\.hash\)\)location\.replace\('%s'\)" % (k, re.escape(b.EARN_DAY[lang])), h), k
+    # 検査そのものが見つけられる事（額・地図・2本目の道を足した頁は落ちる）
+    ok = b.render(x, "ja", "2026-11-24", "2026-11", allf)[0]
+    for bad in ("<p>北海道 1,410万円</p>", "<p>昨日は 708,000円</p>", '<svg class="c56svg"></svg>', '<a href="/column-bess-earnings">x</a>'):
+        try:
+            market_only(ok.replace("</main>", bad + "</main>") if "</main>" in ok else ok.replace('<footer class="scix-footer"', bad + '<footer class="scix-footer"', 1), "ja", "bad")
+        except AssertionError:
             continue
-        pg = "".join('<polygon class="pg" data-i="%d" points="0,0 1,1 0,1" fill="#336699"/>' % i for i in range(9))
-        open(os.path.join(root, lg, "mini.svg"), "w", encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" aria-label="x">%s</svg>' % pg)
-
-
-def c56map_use(root):
-    b.C56MAP_DIR, b.C56_DATA = root, os.path.join(root, "reader.json")
-    b._C56.clear()
-
-
-def band_fixture(root, spoil=None):
-    """小さな地図の合成に、直近3日の日ごとの売上（30分ごとの動きと稼ぎつき）を足す。spoil＝最後の日の元を壊す（short＝47個・amt＝地図の額と違う）。返り: (元の置き場, 日の並び, 元の数)。"""
-    c56mini_fixture(root)
-    meta = json.load(open(os.path.join(root, "meta.json"), encoding="utf-8"))
-    earn = os.path.join(root, "earn")
-    os.makedirs(earn)
-    ds = [(b.datetime.date.today() - b.datetime.timedelta(days=n)).isoformat() for n in (3, 2, 1)]
-    src = {}
-    for n, day in enumerate(ds):
-        for i, a in enumerate(C56_REV):
-            c = ("1a2b3c4d5eCD-" * 5)[i:i + 48]
-            y = [(k * 137 + i * 911 + n * 53) % 9000 - (2500 if c[k] in "Cabcde" else 0) for k in range(48)]
-            y[7] = 0
-            src.setdefault(day[:7], {}).setdefault(a, {})[day] = {"c": c, "y": y, "sales": sum(y) + 24000 + (90000 if a == "九州" else 0)}
-    meta["days"] = [{"d": day, "rev": {a: src[day[:7]][a][day]["sales"] for a in C56_REV}, "fill": {a: "#336699" for a in C56_REV}, "lo": 1, "hi": 2} for day in ds]
-    meta["days_text"] = {lg: [{"d": x_["d"], "label": x_["d"], "amt": [b.band_money(x_["rev"][a], lg) for a in b.AREAS[1:]], "lo": "1", "hi": "2"} for x_ in meta["days"]] for lg in ("ja", "en")}
-    if spoil == "short":
-        src[ds[-1][:7]]["東京"][ds[-1]]["y"].pop()
-    if spoil == "amt":
-        for lg in ("ja", "en"):
-            meta["days_text"][lg][-1]["amt"][2] = "1"
-    for ym, ar in src.items():
-        json.dump({"areas": ar}, open(os.path.join(earn, ym + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
-    json.dump(meta, open(os.path.join(root, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    return earn, ds, src
-
-
-def band_tests(x, allf):
-    """30分ごとの動きの帯（2026-12-25）: 48の色と稼ぎが元と1つずつ同じ・合計の文・入口の日と管区・元が壊れた日は帯を出さずに入口だけ残す。"""
-    keep = b.C56_DAY_EARN
-    try:
-        for spoil in (None, "short", "amt"):
-            with tempfile.TemporaryDirectory() as t:
-                earn, ds, src = band_fixture(t, spoil)
-                b.C56_DAY_EARN = earn
-                c56map_use(t)
-                for lang in ("ja", "en"):
-                    J = lang == "ja"
-                    h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
-                    ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
-                    tops = [i for i, a in enumerate(b.AREAS[1:]) if src[ds[-1][:7]][a][ds[-1]]["sales"] == max(r[ds[-1]]["sales"] for r in src[ds[-1][:7]].values())]
-                    q = "%s-day?d=%s&amp;a=%s" % (b.C56_PATH[lang], ds[-1], b.BAND_KEYS[tops[0]])
-                    assert 'data-cta="flash-earn-day"' in ez and 'href="%s"' % q in ez, "札の入口は、その日・いちばん多い管区へ"
-                    assert ("3日ぶん" if J else "3 days") in ez, "日の数は元から数える"
-                    if spoil:
-                        assert 'id="fl-band"' not in ez and '"b":{"d"' not in ez, ("元が壊れた日は帯を出さない", spoil)
-                        continue
-                    bd = ez.split('id="fl-band"')[1].split('<div class="go">')[0]
-                    assert 'data-cta="flash-earn-band"' in bd and 'href="%s"' % q in bd
-                    r = src[ds[-1][:7]][b.AREAS[1:][tops[0]]][ds[-1]]
-                    cells, bars = {}, {}
-                    for cl, col, dd in re.findall(r'<path class="(c|b)" color="([^"]+)" d="([^"]+)"', bd):
-                        if cl == "c":
-                            pos = 0.0
-                            for s in dd.split("z")[:-1]:
-                                v = float(re.match(r"[Mm]([\d.]+) ", s).group(1))
-                                pos = v if s[0] == "M" else pos + v
-                                assert round((pos - 2) / 12) not in cells
-                                cells[round((pos - 2) / 12)] = col
-                        else:
-                            for px, v in re.findall(r"M([\d.]+) 76V([\d.]+)", dd):
-                                bars[round((float(px) - 6) / 12)] = 76 - float(v)
-                    assert [cells[k] for k in range(48)] == [b.band_col(c) for c in r["c"]], "48の色が元と同じ"
-                    ys = [y for q_ in src[ds[-1][:7]][b.AREAS[1:][tops[0]]].values() for y in q_["y"]]
-                    sc = b.band_scale(max(1, max(ys)), max(0, -min(ys)))
-                    for k, y in enumerate(r["y"]):
-                        assert (k in bars) == bool(y) and (not y or abs(bars[k] - (1 if y > 0 else -1) * max(abs(y) * sc, 0.8)) < 0.06), ("48の稼ぎが元と同じ", k)
-                    txt = visible_text(bd)
-                    assert b.band_money(sum(r["y"]), lang) in txt and b.band_money(r["sales"], lang) in txt, "帯の合計と地図の額"
-                    assert ("実際の運用の記録ではありません" if J else "not a record of an actual plant") in txt
-                    assert not re.search("コマ|札|席|約定|応札|COLUMN 56", txt), "説明なしの業界の言葉が無い"
-                    assert ("昨日" if J else "Yesterday") in txt and not b.safety([ez], None if J else b.brp.FORBIDDEN_EN)
-    finally:
-        b.C56_DAY_EARN = keep
-
-
-def c56map_tests(d):
-    """管区ごとの1か月の売上の地図（COLUMN 56 の図1・2026-12-14 中島「このコラムの図１を…flash に最新を出したほうがいいよね」）:
-    「ひと目で見る」の最後（予定の後・リンクの前）に出る／額が 出せるデータ.json の最後の月と同じ／月や額が合わない・絵が無い日は段を落とす（頁は落ちない）。"""
-    keep = (b.C56MAP_DIR, b.C56_DATA)
-    try:
-        x = with_simple(d)
-        allf = figs(list(b.OFIG_NAMES) + list(b.LFIG_NAMES))
-        with tempfile.TemporaryDirectory() as t:
-            c56map_fixture(t)
-            c56map_use(t)
-            for lang in ("ja", "en"):
-                J = lang == "ja"
-                h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
-                ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
-                assert ez.count('<h3 id="c56map">') == 1 and h.count('class="fl-c56"') == 1, "地図の段が1つ"
-                assert ("先月（2026年10月）、2MW の蓄電所1基は管区でいくら売り上げたか" if J else "Last month (Oct 2026): revenue of one 2MW battery, by area") in ez
-                fig = ez.split('class="fl-c56"')[1].split("</figure>")[0]
-                assert fig.count("<svg") == 2 and 'class="w"' in fig and 'class="n"' in fig, "広い画面と狭い画面の絵"
-                for a, v in C56_REV.items():
-                    assert fig.count(htmllib.escape(b.c56_money(v, lang), quote=False)) == 2, (lang, a, v)     # 額は 出せるデータ.json の最後の月と同じ
-                lead = htmllib.unescape(ez.split('<h3 id="c56map">')[1].split("</p>")[0])
-                assert (("いちばん多いのは東北・九州（1,600万円前後でほぼ並ぶ）、いちばん少ないのは四国（487万円）です。" if J else "Highest: Tohoku and Kyushu (almost level at around ¥16M). Lowest: Shikoku (¥4.87M).") in lead), lead
-                assert ('href="%s"' % b.C56_PATH[lang]) in ez, "COLUMN 56 へのリンク"
-                i = ez.index('<h3 id="c56map">')
-                # 2026-12-15 中島「日本地図の（先月）をTOPに」: 地図は「ひと目で」の頭（市場の切り替え・数字の札・図の前）
-                assert i < ez.index('class="fl-ez-ctl"'), "地図は「ひと目で」の頭"
-                for s_ in ("ez-chart", "ez-tiles"):
-                    assert i < ez.index('id="%s"' % s_), s_
-                assert not b.safety([ez], None if J else b.brp.FORBIDDEN_EN), "公開してはいけない語が無い"
-            # 同じ額の管区は全部並べる（2026-10 の本当の数は 東北と九州が 1,578万円で同じ）
-            c56map_fixture(t, rev=dict(C56_REV, 九州=1578), reader_rev=dict(C56_REV, 九州=1578))
-            c56map_use(t)
-            for lang in ("ja", "en"):
-                h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
-                lead = htmllib.unescape(h.split('<h3 id="c56map">')[1].split("</p>")[0])
-                assert (("いちばん多いのは東北と九州（1,578万円）、いちばん少ないのは四国（487万円）です。" if lang == "ja"
-                         else "Highest: Tohoku and Kyushu (¥15.78M). Lowest: Shikoku (¥4.87M).") in lead), lead
-            # 1位と2位の差が1%以上ある月は、いちばん多い管区を1つ書く（1%より小さい月は「ほぼ並ぶ」＝上の組・12/27）
-            assert b.c56_top(dict(C56_REV, 九州=1500), "ja") == "東北（1,578万円）" and b.c56_top(dict(C56_REV, 九州=1500), "en") == "Tohoku (¥15.78M)"
-            # 先月でない月（作るのが遅れた月）は月の名前で
-            c56map_fixture(t, month="2026-09", reader_last="2026-09")
-            c56map_use(t)
-            h = b.render(x, "ja", "2026-11-24", "2026-11", allf)[0]
-            assert '<h3 id="c56map">2026年9月、2MW の蓄電所1基は管区でいくら売り上げたか</h3>' in h
-        # 月を選べる小さな地図（2026-12-15 中島「ここにも月の切り替えボタン入れて」「この日本地図のは小さくするかな？」）
-        with tempfile.TemporaryDirectory() as t:
-            c56mini_fixture(t)
-            c56map_use(t)
-            for lang in ("ja", "en"):
-                J = lang == "ja"
-                h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
-                ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
-                assert ez.count('id="fl-c56m"') == 1 and 'class="fl-c56"' not in ez, "小さな地図が1つ（大きな地図は出さない）"
-                blk = ez.split('id="fl-c56m"')[1].split("</div>\n<details")[0]
-                assert blk.count("<option") == 2 and re.search(r'<option value="1" selected>%s' % re.escape("2026年10月（先月）" if J else "Oct 2026 (last month)"), blk), "最新の月（先月）を選んだ形"
-                assert blk.count('<li data-i=') == 9 and blk.count('class="pg"') >= 9
-                for a, v in C56_REV.items():
-                    assert htmllib.escape(b.c56_money(v, lang), quote=False) in blk, (lang, a)
-                lead = htmllib.unescape(blk.split('<p class="ld">')[1].split("</p>")[0])
-                assert lead == ("2026年10月（先月）は、いちばん多いのが東北・九州（1,600万円前後でほぼ並ぶ）、いちばん少ないのが四国（487万円）でした。" if J else
-                                "Oct 2026 (last month): highest Tohoku and Kyushu (almost level at around ¥16M), lowest Shikoku (¥4.87M)."), lead
-                js = ez.split('id="fl-c56m"')[1].split("<script>")[1].split("</script>")[0]
-                assert '"m":[' in js and "2025年4月" in js if J else "Apr 2025" in js
-                assert ez.index('id="fl-c56m"') < ez.index('class="fl-ez-ctl"'), "小さな地図は「ひと目で」の頭"
-                # 2026-12-25 中島「目立たなくておせない…もっとみせて」: 売上の頁への入口は、中身が分かる札4つ（数は出している物から数える）
-                gobox = ez.split('<div class="go">')[1].split("</div></div>")[0]
-                assert gobox.count("<a ") == 4 and gobox.count("<em>") == 4 and "くわしくは" not in gobox and "-actuals" not in gobox, "売上の頁への入口は札4つ（比べの頁は札にしない）"
-                for k, tail in (("day", "-day"), ("month", ""), ("skill", "-skill"), ("markets", "-markets")):
-                    assert 'data-cta="flash-earn-%s"' % k in gobox and 'href="%s%s"' % (b.C56_PATH[lang], tail) in gobox, ("入口の行き先と数える印", k)
-                assert ("2か月ぶん" if J else "2 months") in gobox and ("無料・登録なし" if J else "free") in gobox, "月の数は地図の月から数える"
-                assert 'id="fl-band"' not in ez, "日ごとの数が無い日は、帯を出さない（嘘の帯を出さない）"
-                assert not b.safety([ez], None if J else b.brp.FORBIDDEN_EN), "公開してはいけない語が無い"
-        band_tests(x, allf)
-        for kw in (dict(mrev={"2025-04": dict(C56_REV, 東京=2)}), dict(nomini="en")):        # 月ごとの額が合わない・小さな絵が無い日は大きな地図に戻す
-            with tempfile.TemporaryDirectory() as t:
-                c56mini_fixture(t, **kw)
-                c56map_use(t)
-                h = b.render(x, "en", "2026-11-24", "2026-11", allf)[0]
-                assert 'id="fl-c56m"' not in h and 'class="fl-c56"' in h, ("小さな地図を使えない日は大きな地図", kw)
-        bad = [dict(reader_last="2026-11"), dict(rev=dict(C56_REV, 東京=946)), dict(drop=("en", "narrow"))]
-        for kw in bad:
-            with tempfile.TemporaryDirectory() as t:
-                c56map_fixture(t, **kw)
-                c56map_use(t)
-                for lang in ("ja", "en"):
-                    h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
-                    assert 'id="c56map"' not in h and 'class="fl-c56"' not in h and 'id="easy"' in h, ("合わない日は段を落とす", kw)
-        with tempfile.TemporaryDirectory() as t:
-            c56map_use(os.path.join(t, "none"))
-            h = b.render(x, "ja", "2026-11-24", "2026-11", allf)[0]
-            assert 'id="c56map"' not in h and 'id="easy"' in h, "地図が無くても頁は焼ける"
-    finally:
-        b.C56MAP_DIR, b.C56_DATA = keep
-        b._C56.clear()
+        raise SystemExit("検査が見つけられない: " + bad)
+    root = b.ROOT
+    pages = ["research/flash/index.html", "en/research/flash/index.html", "research/index.html", "en/research/index.html", "research/embed.html", "en/research/embed.html"]
+    for base in ("embed/flash", "en/embed/flash"):
+        for dp, _dn, fn in os.walk(os.path.join(root, base)):
+            pages += [os.path.relpath(os.path.join(dp, f), root) for f in sorted(fn) if f.endswith(".html")]
+    assert len(pages) > 10, pages
+    for p in pages:
+        market_only(open(os.path.join(root, p), encoding="utf-8").read(), "en" if p.startswith("en/") else "ja", p)
 
 
 def cmp_same_tests():
@@ -1065,7 +899,7 @@ def simple_tests(d):
         assert "コマ" not in re.sub(r"(?s)<script.*?</script>", "", html).replace("「コマ」です", "") and "コマ" not in b.WORDS_NOTE_JA, "文の中に「コマ」を使わない（正式名の対応表の1回だけ）"
         # 2026-12-20 素人の目・第2便: 先頭の図の前の言葉と3つの市場・値段の幅の意味・図の説明の言葉をほどく・同じ注を繰り返さない
         fw = re.search(r'<p class="fl-key fl-first">(.*?)</p>', html)
-        assert fw and ('id="c56map"' not in html or html.index('class="fl-key fl-first"') < html.index('id="c56map"')), "言葉と3つの市場の2行は、先頭の図より前に"
+        assert fw and html.index('class="fl-key fl-first"') < html.index('class="fl-ez-ctl"'), "言葉と3つの市場の2行は、選ぶ所と図より前に"
         assert ('href="#words"' in fw.group(1)) and ("待機＝頼まれたらすぐ出力を変えられる状態で待つこと" if J else "standby = being ready to change output") in htmllib.unescape(fw.group(1)), "待機・MW・管区・速報値と、くわしくの行き先"
         assert ("容量市場は4年先の電気の供給力を前もって買う市場" if J else "capacity market buys electricity supply capacity four years ahead") in htmllib.unescape(fw.group(1)), "3つの市場"
         vt_all = htmllib.unescape(visible_text(b.flash_plain(html, "ja" if J else "en")))
@@ -1073,10 +907,6 @@ def simple_tests(d):
         if J:
             assert "過去の試し（昔のデータで同じ方法の見通しを出し、あとで実際の値と比べたもの）" in vt_all and "真ん中の値＝日ごとの値段を小さい順に並べた" in vt_all, "過去の試しと真ん中の値を初めて出る所で言う"
         assert not re.search(r"この値段は、[^。<>]{1,10}にある発電所や蓄電池の申し込みのうち、買われた分の平均です。" if J else r" It is the average price of the offers bought from power plants and batteries located there\.", vt_all), "管区の箱ごとに繰り返さない（頭の説明に1回）"
-        ok_note = b.c56note_plain("全部の市場（一次調整力）に出し、待機を売るだけで。容量市場は、その月の年度の値段で落札した場合の額（月113〜147万円）を足しています。" if J else
-                                   "All markets are used. The capacity market is included at the amount you would receive if won at the price for the fiscal year of that month (¥1.13–1.47M a month).", "ja" if J else "en")
-        assert ("月113〜147万円" if J else "¥1.13–1.47M a month") in ok_note and ("落札" if J else "if won") not in ok_note and ("何年も先" if J else "years ahead") in ok_note and ("その月の年度" if J else "fiscal year of that month") in ok_note, "地図の注: 月の額はそのまま・落札を使わない"
-        assert b.c56note_plain("月の額が読めない注", "ja") == "月の額が読めない注", "読めない時は元の注のまま"
         fp = b.flash_plain("北陸の電気が23円を超え、北海道では、余裕（広域予備率）が10%を切る30分が、1日48回のうち5回から42回に増えます。余裕が10%を切る時間は、三次調整力②の必要量に、小さい方の数字を使う決まりです。"
                            "確かめた大きさ: x。差は0.065円で、偶然でも出る大きさでした。中部で、X発電所が、また動ける予定です（発電情報公開システム＝発電所の停止の届け出の公開）。東京で、Y発電所が、また動ける予定です（発電情報公開システム＝発電所の停止の届け出の公開）。"
                            "の足し引き（あす: 2.17円→2.47円）", "ja") if J else None

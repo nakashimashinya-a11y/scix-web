@@ -70,7 +70,7 @@ async function open(url, js) {
 }
 
 const PG = ['', '-day', '-areas', '-markets', '-sources', '-build', '-actuals', '-skill'];
-const LIST = [['ja', '/research/earnings'], ['en', '/en/research/earnings']];
+const LIST = [];
 for (const [l, pre] of [['ja', '/'], ['en', '/en/'], ['zh', '/zh-']]) for (const p of PG) LIST.push([l, `${pre}column-bess-earnings${p}`]);
 for (const [l, url] of LIST) {
   ok(`[${url}] 頁が在る`, fs.existsSync(path.join(ROOT, url + '.html')) || fs.existsSync(path.join(ROOT, url, 'index.html')));

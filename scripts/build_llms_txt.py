@@ -127,8 +127,6 @@ def issue_key(url):
         return (0, 1)
     if p == "/column-bess-earnings":                 # 2MW の蓄電所の柱（2026-12-20）: 入口 → 選んで比べる → 7つの頁（上の帯の3つ目）
         return (0, 2)
-    if p == "/research/earnings":
-        return (0, 3)
     if p.startswith("/column-bess-earnings-"):
         return (0, 4)
     m = re.search(r"^/research/(\d{4})-(\d{2})$", p)

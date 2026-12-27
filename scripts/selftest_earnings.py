@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""「管区ごとの、蓄電所の毎月の売上」（scripts/build_earnings.py）の検査（2026-12-13 新設・ネットは使わない）。
+"""「売上シミュレーション」の元（research/earnings/data.json・scripts/build_earnings.py）の検査（2026-12-13 新設・ネットは使わない）。
 
 見ること:
   1. data.json の形: 管区は決まった順の9つ・月は続いている・組み合わせは15（一次・複合・二次三次・卸の on/off・"0000" は持たない）・値は数・容量市場は管区ごとに決まった数でどの月も同じ（COLUMN 56 の CAPV）。
      外した色の分は0、卸だけの組は需給調整の分が0。全部 on と COLUMN 56 の 2026年11月の売上（容量を足した額）が9管区で合う。
-  2. 頁が data.json から焼いた物と同じこと（--check と同じ）・日英の hreflang と canonical・sitemap の2行・/research の入口の札。
-  3. 頁に出さない物: 表（<table>）・決めた言葉で使わない語・案件や売主をにおわせる語・外の JS。
+  2. 頁（/research/earnings・英）は「試算する」へ送った（2026-12-27）: 転送が在る・頁のファイルが無い・data.json は送らない・sitemap と llms.txt とサイトの中のリンクに前の住所が残っていない。
 使い方: python3 scripts/selftest_earnings.py   （合わなければ 1）
 """
 from __future__ import annotations
@@ -65,27 +64,29 @@ for ym, rows in d["data"].items():
             lim = [-1.0, -1.0, -1.0, -10.0 if k == "1111" else -25.0]
             ok(all(x > y for x, y in zip(v, lim)), f"{ym} {i} {k}: 目に見えるマイナス {v}")
 
-# 2. 頁と sitemap
-for name, text in E.outputs(d).items():
-    ok(read(name) == text, f"{name} が data.json から焼いた物と違う（python3 scripts/build_earnings.py を流す）")
-ja, en = read("research/earnings/index.html"), read("en/research/earnings/index.html")
-for page, lang, other in ((ja, "ja", "en"), (en, "en", "ja")):
-    ok(f'<html lang="{lang}">' in page, f"{lang}: html lang")
-    ok(f'<link rel="canonical" href="{E.BASE}{E.PATH[lang]}">' in page, f"{lang}: canonical")
-    ok(f'hreflang="{other}" href="{E.BASE}{E.PATH[other]}"' in page, f"{lang}: hreflang の相手")
-    ok("<table" not in page, f"{lang}: 表を使っている")
-    ok(not re.search(r'<script[^>]+src="(?!/header\.js|/sim\.js|/sim-earn\.js|https://www\.googletagmanager\.com/gtag/js)', page), f"{lang}: 外の JS を読んでいる（全頁共通の header.js・道具の sim.js と sim-earn.js・Google タグのほか）")
-    ok('id="er-data"' in page and "application/ld+json" in page, f"{lang}: 埋め込みの数か構造化データが無い")
-    ok("dealroom.scix.co.jp" in page, f"{lang}: 蓄電所マーケットへの案内が無い")
-    ok(E.COLUMN[lang] in page, f"{lang}: COLUMN 56 への案内が無い")
-body_ja = ja.split('<footer class="scix-footer">')[0]   # 全頁共通の下の帯の字は見ない
-for w in ("呼ばれる", "呼ばれない", "決まった手順", "実際の蓄電池", "最高値", "つまり", "売主", "仕入", "成約", "地番"):
-    ok(w not in body_ja, f"ja: 使わない語「{w}」")
-sm = read("sitemap.xml")
-for lang in ("ja", "en"):
-    ok(f"<loc>{E.BASE}{E.PATH[lang]}</loc>" in sm, f"sitemap に {E.PATH[lang]} が無い")
-ok('href="/research/earnings"' in read("research/index.html"), "/research の入口に札が無い（python3 scripts/build_reports.py）")
-ok('href="/en/research/earnings"' in read("en/research/index.html"), "/en/research の入口に札が無い（python3 scripts/build_reports.py）")
+# 2. 頁は「試算する」へ送った（2026-12-27）。data.json だけが元の住所に残る
+import subprocess  # noqa: E402
+
+red = json.loads(read("vercel.json"))["redirects"]
+for src, dst in E.MOVED.items():
+    ok([r for r in red if r["source"] == src] == [{"source": src, "destination": dst, "permanent": True}], f"{src} の転送が vercel.json に無いか違う")
+    ok(not os.path.exists(os.path.join(ROOT, src.lstrip("/"), "index.html")) and not os.path.exists(os.path.join(ROOT, src.lstrip("/") + ".html")), f"{src} の頁が残っている（転送より先に古い頁が出る・焼き直さない）")
+    ok(os.path.exists(os.path.join(ROOT, dst.lstrip("/") + ".html")), f"{dst} の頁が無い")
+    ok(f"<loc>https://www.scix.co.jp{src}</loc>" not in read("sitemap.xml") and f"scix.co.jp{src})" not in read("llms.txt"), f"sitemap か llms.txt に {src} が残っている")
+for r in red:                                          # 道具の元は送らない（末尾まで一致の形だけ・:path* や正規の形で巻き込まない）
+    rx = re.sub(r":\w+\*", ".*", re.sub(r":\w+(?![\w*])", "[^/]+", r["source"]))
+    try:
+        hit = re.fullmatch(rx, "/research/earnings/data.json")
+    except re.error:
+        hit = None
+    ok(not hit, f"data.json を送ってしまう転送: {r['source']}")
+# 頁の中のリンクに、前の住所が残っていない（data.json を読む台本は別）
+tracked = subprocess.run(["git", "ls-files", "-z", "*.html", "*.js", "*.txt", "*.xml"], cwd=ROOT, capture_output=True, text=True).stdout.split("\0")
+RX = re.compile(r"/research/earnings(?![\w/-])")
+for name in tracked:
+    if name and os.path.exists(os.path.join(ROOT, name)):
+        t = re.sub(r"(?m)^\s*//.*$|(?<=[;{}\s])// .*$|/\*.*?\*/", "", read(name), flags=re.S) if name.endswith(".js") else read(name)
+        ok(not RX.search(t), f"{name} に /research/earnings へのリンクが残っている（/column-bess-earnings へ）")
 
 if bad:
     print("NG", len(bad))
