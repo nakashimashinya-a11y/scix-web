@@ -10,6 +10,9 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-27 | /column-long-term-contract・/column-lda-rounds・/column-biz・/column-grid-space・/column-foreign-investor（どれも /en/・/zh- も）・/research/flash・/research/2026-12（日英） | 小さい直し（class: body）: 改定案の頁番号 18→13頁・中部の空き容量は「地図の画面で見る形」・外為法の届け出の免除を足した・曇りの日の買う量は約4割→1.24倍 |
+| 2026-12-27 | /column-somosomo-7（日英中） | 言い切りを国の決まりの言い方に（class: body＋説明・答え）: 原発は「昼に出力を下げない」→「下げるのはいちばん最後」。題・h1・住所は変えていない |
+| 2026-12-27 | /column-bidding-ceiling・/column-bidding-ceiling-law・/column-somosomo-nuclear・/column-world-bess・/column-noise-schedule・/column-balancing-stats-connections（どれも /en/・/zh- も） | 誤りの訂正（class: body。題・h1・住所は変えていない）: 取引所の上限は「全員に同じ10円」でなく種類でちがう（二次②・三次①は7.21円・三次②は上限なし）／止まっている原発は12月9日の一覧で3基・東海第二の工事は2029年2月に終わる予定・北海道の「約3分の1」を削除／日本の夏の最大の電気は1億6,260万kW／石巻と湖西の説明会の日を1日直した／休みの日の二次①の申し込みを数え直した |
 | 2026-12-27 | /column-low-voltage-utilities（日英中） | 事実の直し: オーナーの承諾書が基本なのは「6社」でなく10社とも。図1・1〜3章・答え・出典を直し、英語と中国語は説明文も直した。題は変えない |
 | 2026-12-27 | /column-balancing-stats-connections・/column-balancing-stats-tertiary2・/column-somosomo-5・/column-balancing-saturation-pumped（どれも /en/・/zh- も） | 誤りの訂正（class: body＋connections は答えの見出しと説明も・題と h1 と住所は変えていない）: 「発電機が戻った時に同じだけ戻った」は東京で合わず（112MW 減り、24日は15日より218MW 増）・枠は3月13日が411.9MW・2026年10月から北海道・東北・東京の備えの計算が変わった（広域機関 第62回 資料4 32頁）。図を1枚足した。三次②の曇りの日は「約4割多い」を公表データから数え直して1.24倍に。 |
 | 2026-12-27 | /column-aggregators・/column-aggregators-roster・/column-balancing-market・/column-eprx（どれも /en/・/zh- も） | 誤りの訂正（class: body。題・h1・住所は変えていない・zh の column-aggregators だけ説明の1句も）: 需給調整市場の取引会員は157社（11月25日）→158社（12月22日時点の一覧）、会員だけの会社は41→42社。数の元の無い「任せる持ち主が多くいます」を「任せることができます」に。図2の字も替えた。 |
