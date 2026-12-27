@@ -26,6 +26,7 @@ T = {
     "ja": dict(
         mode=["1日", "1か月をならべる", "自分の値段で申し込む"], g_d="日", g_m="月", g_a="管区", last="戻す", last_t="いちばん新しい日・いちばん多い管区・全部の市場に戻す", pa="前の管区", na="次の管区", cp="リンクを写す", cp_t="この日と管区のリンクを写す", copied="写しました",
         cap="1日の売上と、30分ごとの動き", sub="当社の計算（実際の結果ではありません）・2MW・8MWh の蓄電所1基・{k}・料金を引く前・税抜", k_all="全部の市場", k_some="選んだ市場だけ",
+        mcap="1か月の、毎日の売上と30分ごとの動き",
         bcap="1つの商品だけに、自分の値段で1日じゅう申し込んだら", bsub="当社の計算（実際の結果ではありません）・2MW・待機の電気代を引いた後・税抜",
         less="全部の市場に出した時より {v} 少ない", more="全部の市場に出した時より {v} 多い", same="全部の市場に出した時と同じ", few="（次の日の値段は前もって分からないので、出す市場が少ない方が多くなることもあります）", nomk="市場を1つ以上入れてください。", err="数を読めませんでした。もう一度押すか、頁を開き直してください。",
         y_price="電気の値段", price_hi="最高 {v}円", t_price="電気の値段", kwh="{v}円", lg_p="線＝電気の値段（JEPX・1kWh）",
@@ -56,6 +57,7 @@ T = {
     "en": dict(
         mode=["One day", "Whole month", "Name your price"], g_d="Day", g_m="Month", g_a="Area", last="Reset", last_t="Back to the latest day, the area that earned the most, and all markets", pa="Previous area", na="Next area", cp="Copy link", cp_t="Copy a link to this day and area", copied="Copied",
         cap="One day of revenue, every 30 minutes", sub="Our calculation, not actual results · 2MW / 8MWh · {k} · before charges · excluding tax", k_all="all markets", k_some="selected markets",
+        mcap="Every day, every 30 minutes",
         bcap="One product, offered all day at your price", bsub="Our calculation, not actual results · 2MW · after electricity for standby · excluding tax",
         less="{v} less than selling in all markets", more="{v} more than selling in all markets", same="Same as selling in all markets", few=" (tomorrow's prices are not known in advance, so fewer markets can sometimes earn more)", nomk="Turn on at least one market.", err="The numbers could not be loaded. Tap again or reload the page.",
         y_price="Price", price_hi="high ¥{v}", t_price="Power price", kwh="¥{v}/kWh", lg_p="Line = power price (JEPX, per kWh)",
@@ -86,6 +88,7 @@ T = {
     "zh": dict(
         mode=["一天", "整月排列", "用自己的价格申报"], g_d="日期", g_m="月份", g_a="分区", last="恢复", last_t="恢复到最新一天、销售额最多的分区和全部市场", pa="上一个分区", na="下一个分区", cp="复制链接", cp_t="复制这一天和分区的链接", copied="已复制",
         cap="一天的销售额和每30分钟的动作", sub="本公司的计算（不是实际结果）・2MW・8MWh 的储能电站1座・{k}・扣除费用之前・不含税", k_all="全部市场", k_some="仅所选市场",
+        mcap="一个月里，每天的销售额和每30分钟的动作",
         bcap="只对一种商品，用自己的价格全天申报", bsub="本公司的计算（不是实际结果）・2MW・已扣除待命电费・不含税",
         less="比在全部市场申报时少 {v}", more="比在全部市场申报时多 {v}", same="与在全部市场申报时相同", few="（第二天的价格无法事先知道，所以申报的市场较少时，有时反而更多）", nomk="请至少打开一个市场。", err="无法读取数据。请再点一次，或重新打开页面。",
         y_price="电力价格", price_hi="{v}日元", t_price="电力价格", kwh="{v}日元/kWh", lg_p="线＝电力价格（JEPX・每kWh）",
@@ -189,7 +192,7 @@ def tool(S, lang, base=None):
          '<svg class="pdef" aria-hidden="true" focusable="false" width="0" height="0"><defs><pattern id="dy-st" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="#fff" fill-opacity=".85"/></pattern></defs></svg>',
          S.board(lang, inner, [("sim-copy", w["cp"], w["cp_t"]), ("sim-reset", w["last"], w["last_t"])], "%s・%s" % (B["md"], S.AREAS[B["a"]][S.LI[lang]])),
          '<div class="sim-res">',
-         '<div class="dy-top">%s<figcaption class="c56cap"><b class="dy-cap">%s</b>　<span class="dy-sub">%s</span></figcaption></div>' % (S.seg("mode", w["mode"], cls="dy-mode"), esc(w["cap"]), "".join("<span>%s</span>" % esc(x) for x in re.split(r"(?<=・)|(?<= · )", w["sub"].format(k=w["k_all"])))),
+         '<div class="dy-top">%s<figcaption class="c56cap"><b class="dy-cap">%s</b>　<span class="dy-sub">%s</span></figcaption></div>' % (S.seg("mode", w["mode"], cls="dy-mode"), esc(w["cap"]), "".join("<span>%s</span>" % esc(re.sub(r" · $", "\u00a0·\u00a0", x)) for x in re.split(r"(?<=・)|(?<= · )", w["sub"].format(k=w["k_all"])))),
          '<div class="sim-ans" role="status">%s</div>' % B["ans"],
          '<div class="dy-one"><div class="dy-l"><div class="dy-ch">%s</div><p class="dy-slot" aria-live="off">%s</p>%s<ul class="dy-sky">%s</ul></div>' % (ch, B["slot"], lg1, B["sky"]),
          '<div class="dy-r"><p class="dh">%s</p>%s</div><div class="dy-bars">%s</div></div>' % (esc(w["map_h"]), S.map_svg(lang, B["vals"], lambda v: B["txt"][B["vals"].index(v)]).replace('class="sim-a" data-i="%d"' % B["a"], 'class="sim-a on" data-i="%d"' % B["a"]), B["bars"]),
