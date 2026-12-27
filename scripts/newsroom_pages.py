@@ -496,7 +496,8 @@ def market_entry(r: dict, body: dict, lg: str) -> str:
     pick = ""
     for c in map(live_href, cand):
         u = urllib.parse.urlsplit(c)
-        if u.path.rstrip("/") not in ("", "/en"):
+        # ボタンの字は「蓄電所マーケットで案件を見る」なので、案件の一覧でない頁（使い方・買主のリクエスト・登録・売る方の入口）は選ばない
+        if u.path.rstrip("/") not in ("", "/en") and "/catalog/" in u.path:
             pick = c
             break
     u = urllib.parse.urlsplit(pick or top)

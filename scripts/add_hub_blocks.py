@@ -107,7 +107,7 @@ GLOSS = {
                  "JC-STAR はジェイシースターと読み、カタカナで「JCスター」、ハイフンを省いて「JCSTAR」とも書かれます。どれも、IPA が運営する IoT 機器のセキュリティのラベリング制度のことです。",
                  "/column-jcstar", "JC-STAR（JCスター）とは", "/column-jcstar /glossary#term-JCSTAR"),
                 ("term-development-permit", "開発許可（都市計画法）", "かいはつきょか",
-                 "都市計画法で、開発行為や、市街化調整区域での第一種特定工作物の新設に要る許可。国土交通省は2025年4月8日の技術的助言（国都計第7号）で、電気事業の用に供する電気工作物に当たらず危険物を含む系統用蓄電池は、第一種特定工作物に当たり得ると整理しました。発電事業に当たるかは、同じ会社が持つ設備の出力の合計（1万kW超）で決まります。2MWの1基だけなら発電事業に当たらないので、正面から開発許可を求めることになる場合が多くなります。",
+                 "都市計画法の許可。建物などのために土地の区画や形を変える工事の前に、都道府県か市から受けます。市街化調整区域では、危険物を含む蓄電池などを、造成をせずに置くだけでも必要なことがあります。発電事業か送配電の事業に使う蓄電所は、必要ありません。発電事業に当たるのは、条件に合う設備を同じ会社の分だけ足し、小売などに使う電力が1万kWを超える時です。2MWの蓄電所を1か所だけ持つ会社は当たりません。",
                  "/column-land-permit", "系統用蓄電池に開発許可は要るか", "/column-land-zoning /qa#q6"),
             ],
             "c-4": [
@@ -283,7 +283,9 @@ def apply_qa(path: str, src: str) -> str:
         items.append(f'<div class="qa" id="{qid}" data-src="{html.escape(srcs)}"><h3>{html.escape(q)}</h3>'
                      f'<div class="a">{ans}</div><div class="cols">📖 関連コラム: {links}</div></div>')
         toc.append(f'<li><a href="#{qid}">{html.escape(q)}</a></li>')
-    body = f'\n<h2 class="sec" id="sec-more">{sec_title}</h2>' + "".join(items) + "\n"
+    # 2026-12-27: 章ごとに畳む（ほかの4章と同じ形。見た目と、#q26 で来た人に開いて見せる台本は頁の側）
+    body = (f'\n<details class="qa-ch"><summary data-o="開く" data-c="閉じる"><h2 class="sec" id="sec-more">{sec_title}<small>{len(items)}の質問</small></h2></summary>'
+            + "".join(items) + '\n<a class="qa-back" href="#chapters">↑ 章の一覧へ戻る</a></details>\n')
     src = insert_before(src, '\n\n<div class="cta-section">', wrap("qa-more", body),
                         after_from='id="q24"', path=path)
     src = insert_before(src, "</ol></nav>", wrap("qa-toc", "".join(toc)), path=path)
@@ -456,14 +458,15 @@ def end_btn(lang: str) -> str:
 
 def contact_market(lang: str) -> str:
     if lang == "en":
-        h, p, b = ("Before you write", "The projects themselves are listed on Chikudensho Market, with no registration needed to browse. If you have a question, please use the form below.",
+        h, p, b = ("Before you write", "The projects themselves are listed on Chikudensho Market, with no registration needed to browse. If you tell us what you are looking for, we pick up to three matching projects and reply by email: [[/en/request|Send us your criteria]]. For any other question, please use the form below.",
                    "See projects on Chikudensho Market →")
     else:
-        h, p, b = ("联系之前", "在售的项目本身已刊登在蓄电所市场，浏览无需注册。如有疑问，请使用下方的表单。", "在蓄电所市场查看项目 →")
+        h, p, b = ("联系之前", "在售的项目本身已刊登在蓄电所市场，浏览无需注册。把想找的条件发给我们，我们会挑选最多3个符合的项目，用邮件回复：[[/zh-request|发送您想找的条件]]。其他疑问，请使用下方的表单。", "在蓄电所市场查看项目 →")
+    p = re.sub(r"\[\[(.+?)\|(.+?)\]\]", r'<a target="_top" href="\1" style="color:#1F2A48;font-weight:700">\2</a>', html.escape(p))
     return (f'\n<aside class="scix-hub-cta" data-cta="contact-market" style="box-sizing:border-box;width:calc(100% - 32px);max-width:760px;margin:28px auto 8px;padding:20px 24px;'
             f'background:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(31,42,72,.08);border-left:6px solid #F97316">'
             f'<p style="margin:0 0 4px;font-weight:800;color:#1F2A48">{html.escape(h)}</p>'
-            f'<p style="margin:0;color:#4A5468;font-size:.92rem;line-height:1.8">{html.escape(p)}</p>'
+            f'<p style="margin:0;color:#4A5468;font-size:.92rem;line-height:1.8">{p}</p>'
             f'<a class="btn-primary" target="_top" href="{MARKET_EN}" style="{BTN}">{html.escape(b)}</a></aside>\n')
 
 
@@ -708,6 +711,8 @@ def targets():
 
 
 def main() -> int:
+    if [a for a in sys.argv[1:] if a != "--check"]:   # 知らない引数で書き換えない
+        raise SystemExit("使い方: python3 scripts/add_hub_blocks.py [--check]")
     check = "--check" in sys.argv
     need = []
     for rel in targets():

@@ -368,7 +368,7 @@
     <div class="hero-cta">
       <a class="btn btn-gold" href="#contact">法人のお問い合わせ <span class="arr">→</span></a>
       <a class="btn btn-ghost" href="#value">二つの価値を見る</a>
-      <a class="btn btn-ghost" href="/investors" target="_top">投資の考え方・審査プロセスはこちら <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="/investors" target="_top">投資のかたち3つと、確かめる書類を見る <span class="arr">→</span></a>
     </div>
 
     <div class="gap">
@@ -860,6 +860,7 @@
           if (result && (result.success === true || result.success === 'true')) {
             if (timer) clearTimeout(timer);
             settled = true;
+            try { sessionStorage.setItem('scix_reply_to', data.email || ''); } catch (e) {}
             window.location.href = '/thanks';
           } else {
             throw new Error('response');

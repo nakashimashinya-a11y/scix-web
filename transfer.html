@@ -1002,6 +1002,11 @@ body {
 }
 </script>
 <link rel="stylesheet" href="/theme.css">
+<style>
+/* 言葉の札（2026-12-27）: 「売主 直接」のように切れていた言葉を、読んで分かる1文に。数字用の大きな字のままだと入らないので字を下げる */
+.hero-stats.hero-stats.hero-stats.hero-stats .stat-item .stat-number.is-words{font-family:var(--m-cjk,'Noto Sans JP',sans-serif)!important;font-size:1.02rem!important;line-height:1.35!important;word-break:keep-all!important;overflow-wrap:anywhere!important;letter-spacing:0!important;white-space:normal!important;overflow:visible!important;font-weight:800!important}
+@media(max-width:600px){.hero-stats.hero-stats.hero-stats.hero-stats .stat-item .stat-number.is-words{font-size:.86rem!important}}
+</style>
 </head>
 <body>
 <script src="/header.js"></script>
@@ -1022,9 +1027,9 @@ body {
   </div>
   <div class="hero-visual"><div class="hero-card">
     <div class="hero-stats">
-      <div class="stat-item"><div class="stat-number">売主<span> 直接</span></div><div class="stat-label">売主（権利者）と面談できます</div></div>
-      <div class="stat-item"><div class="stat-number">成功<span> 報酬</span></div><div class="stat-label">料率は初回に明示</div></div>
-      <div class="stat-item"><div class="stat-number">建設<span> 非請負</span></div><div class="stat-label">EPCとは直接ご契約</div></div>
+      <div class="stat-item"><div class="stat-number is-words">売主と<wbr>直接話せる</div><div class="stat-label">売主（権利者）とオンラインで面談できます</div></div>
+      <div class="stat-item"><div class="stat-number is-words">手数料は<wbr>成立した時だけ</div><div class="stat-label">率は、最初のお返事でお伝えします</div></div>
+      <div class="stat-item"><div class="stat-number is-words">工事は御社が<wbr>選んだ会社と契約</div><div class="stat-label">当社は建設を請け負いません</div></div>
       <div class="stat-item"><div class="stat-number">価格・資料<span> 登録後</span></div><div class="stat-label">蓄電所マーケットで（無料）</div></div>
     </div>
     <div class="hero-card-divider"></div>
@@ -1043,6 +1048,7 @@ body {
     <div class="strength-card"><div class="strength-num">03</div><h4>稼働中を買う</h4><p>すでに市場に入っている案件です。売上の実績が見えるぶん、高くなります。</p></div>
   </div>
   <p style="text-align:center;margin-top:32px;font-size:0.95rem;line-height:2.1;">大きさで探す: <a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/extra-high-voltage" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">特別高圧の蓄電所（2,000kW以上）</a>　／　<a target="_top" href="https://dealroom.scix.co.jp/catalog/voltage/high-voltage" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">高圧の蓄電所（2,000kW未満）</a></p>
+  <p style="text-align:center;margin-top:20px;font-size:0.95rem;line-height:2.1;">合う案件が見つからない時は、2つの頼み方があります。<br><a target="_top" href="/request" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">探している条件を送る</a>（登録なし。当社が合う案件を3件まで選び、メールでお返しします）<br><a target="_top" href="https://dealroom.scix.co.jp/register?next=%2Fneed-edit" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">ほしい蓄電所をリクエストする</a>（無料登録が要ります。条件を載せて、売主からの提案を待ちます）</p>
   <p style="text-align:center;margin-top:32px;font-size:0.9rem;color:var(--text-secondary);line-height:2.1;">買う前に読む4本:
     <a target="_top" href="/column-trading" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">売買はどう進むか（順番と書類）</a>　／　
     <a target="_top" href="/column-buyer-structures" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);">買い方ごとの手続きと、止まった時に戻る物</a>　／　

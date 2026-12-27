@@ -200,7 +200,8 @@ def t_page():
     ok('href="https://dealroom.scix.co.jp/catalog/area/chugoku?src=newsroom" data-cta="body"' in text, "話題に合う蓄電所マーケットの入口（本文が指す入口）")
     ok('href="/research/flash/jepx-daily.csv" download' in text and "当サイトへの掲載" in text, "関係するデータ（CSV）・当サイトへ載せた日")
     ok("utm_" not in text and "prcdn" not in text and "link_counter" not in text, "計測の印・配信先の画像・数え口が頁に無い")
-    ok(NP.market_entry(rec(page="https://dealroom.scix.co.jp/needs"), {"blocks": []}, "ja") == "https://dealroom.scix.co.jp/needs?src=newsroom", "入口: 関係する頁がマーケット")
+    ok(NP.market_entry(rec(page="https://dealroom.scix.co.jp/needs"), {"blocks": []}, "ja") == "https://dealroom.scix.co.jp/?src=newsroom", "入口: ボタンの字は「案件を見る」なので、案件の一覧でない頁（買主のリクエスト）は選ばずトップ")
+    ok(NP.market_entry(rec(page="https://dealroom.scix.co.jp/catalog/type/rights"), {"blocks": []}, "ja") == "https://dealroom.scix.co.jp/catalog/type/rights?src=newsroom", "入口: 関係する頁がマーケットの案件の一覧")
     ok(NP.market_entry(r, {"blocks": []}, "ja") == "https://dealroom.scix.co.jp/?src=newsroom" and NP.market_entry(r, {"blocks": []}, "en") == "https://dealroom.scix.co.jp/en?src=newsroom", "入口: 無ければトップ")
     ok(NP.market_entry(r, {"blocks": [], "market": "https://dealroom.scix.co.jp/catalog/voltage/ehv"}, "ja").endswith("/catalog/voltage/ehv?src=newsroom"), "入口: 本で決めた入口が先")
 

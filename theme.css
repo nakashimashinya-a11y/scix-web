@@ -651,6 +651,7 @@ section :is(p,li,dd,td) a:not([class]):not([style*="color"]){color:var(--m-blue)
 .sc-gs .bar{height:7px;border-radius:999px;background:#E9EDF3;overflow:hidden}
 .sc-gs .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5B8DF6,#2563EB)}
 .sc-gs .now{font-size:12.5px;line-height:1.5;color:#333A4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){html[lang=en] .sc-gs .now{white-space:normal}}   /* 英語は長くて切れるので折り返す */
 .sc-gs.none .now{color:#7A8496}
 .sc-ft{margin-top:auto;padding-top:8px;border-top:1px solid #F1F4F9;font-size:12px;color:#5B667A}
 .sc-ft .seen{font-weight:700;color:#1E3A8A}
