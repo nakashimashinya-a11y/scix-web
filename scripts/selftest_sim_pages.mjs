@@ -6,6 +6,7 @@
 //   ⑤部品が1つ無い頁でも、操作盤ごと消えない ⑥頁が読む sim.css・sim.js・sim-earn.js・sim-day.js の印（?v=）が、いまのファイルの中身と同じ
 //   ⑦1280×590（小さいノートPC）で、条件の板が全部・答え・図が下へ動かさずに見え、市場を1つ切ると答えと図の額が動く ⑧「1日」の額が research/bess-day の元の数と同じ
 //   ⑨スマホ（390×760）で横にはみ出さず、「条件を変える」で引き出しが開き、上40%に答えが残る ⑩台本が動かない時は、条件の板を出さず、焼いた図が残る
+//   ⑪どの入口から来ても同じ画面 ⑫「1日」の市場の入/切・ネガポジ・自分の値段の額が、research/bess-day/sim の元の数と全部の日で同じ ⑬「1日」の新しい板を実際に押して、額・住所・控えが替わる
 //   ⑪毎月の棒がいつも出て、どの入口から来ても、選んだ物（月・管区・市場・ネガポジ・見る額）が同じなら同じ画面
 import http from 'node:http';
 import fs from 'node:fs';
@@ -78,7 +79,9 @@ const sign = (f) => createHash('md5').update(fs.readFileSync(path.join(ROOT, f))
 const PG = ['', '-day', '-areas', '-markets', '-sources', '-build', '-actuals', '-skill'];
 const LIST = [];
 for (const [l, pre] of [['ja', '/'], ['en', '/en/'], ['zh', '/zh-']]) for (const p of PG) LIST.push([l, `${pre}column-bess-earnings${p}`]);
-const todo = [...LIST], one = async ([l, url]) => {
+// 分けて流す時: PART=pages（①〜⑥）・shape（⑦〜⑪）・day（⑫⑬）。何も付けなければ全部
+const PART = (p) => !process.env.PART || process.env.PART === p;
+const todo = PART('pages') ? [...LIST] : [], one = async ([l, url]) => {
   ok(`[${url}] 頁が在る`, fs.existsSync(path.join(ROOT, url + '.html')) || fs.existsSync(path.join(ROOT, url, 'index.html')));
   const a = await open(url, false), s0 = await a.ev(NUMS); await a.close();
   const b = await open(url, true), s1 = await b.ev(NUMS), at = `[${url}] `;
@@ -100,14 +103,14 @@ const todo = [...LIST], one = async ([l, url]) => {
   await b.close(url.replace(/\//g, '_'));
 };
 await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length) await one(todo.shift()); }));      // 4頁ずつ並べて開く（1つの Chrome の中）
-{ const c = await open('/__cut/column-bess-earnings', true), r = await c.ev(`(() => { const r = document.querySelector('[data-sim-tool]'); return [r.dataset.ready, r.classList.contains('sim-js'), r.querySelectorAll('.sim-row .v').length]; })()`);
+if (PART('pages')) { const c = await open('/__cut/column-bess-earnings', true), r = await c.ev(`(() => { const r = document.querySelector('[data-sim-tool]'); return [r.dataset.ready, r.classList.contains('sim-js'), r.querySelectorAll('.sim-row .v').length]; })()`);
   ok('部品が1つ無い頁でも、操作盤が動く', r[0] === '1' && r[1] && r[2] === 9 && !c.logs.length, JSON.stringify(r) + c.logs.join('/')); await c.close(); }
 
 
 // ⑦〜⑩ 画面の形
 const BDL = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/bess-day/index.json'), 'utf8')).last, BDM = JSON.parse(fs.readFileSync(path.join(ROOT, `research/bess-day/${BDL.slice(0, 7)}.json`), 'utf8'));
 const dayMoney = (y, l) => { const t = Math.floor(Math.abs(y) / 1000 + 0.5 + 1e-9), s = y < 0 && t ? '−' : ''; return l === 'en' ? `${s}¥${t.toLocaleString('en-US')}k` : `${s}${Math.floor(t / 10).toLocaleString('en-US')}.${t % 10}${l === 'ja' ? '万円' : '万日元'}`; };
-await Promise.all([['ja', '/'], ['en', '/en/'], ['zh', '/zh-']].map(async ([l, pre]) => {
+if (PART('shape')) await Promise.all([['ja', '/'], ['en', '/en/'], ['zh', '/zh-']].map(async ([l, pre]) => {
   const u = pre + 'column-bess-earnings', at = `[${u}] `;
   { const c = await open(u, true, 1280, 590);
     const r = await c.ev(`(async () => { const q = (s) => document.querySelector(s), b = q('.sim-bd'), y = (e) => e.getBoundingClientRect(), v = () => [...document.querySelectorAll('.sim-row .v')].map((e) => e.textContent).join(); const o = { board: y(b).bottom <= innerHeight && b.scrollHeight <= b.clientHeight + 1, top: y(b).top > 40, ans: y(q('.sim-ans')).bottom < innerHeight, rows: [...document.querySelectorAll('.sim-row')].filter((e) => y(e).bottom <= innerHeight + 12).length, map: y(q('.sim-map')).bottom < innerHeight };
@@ -127,7 +130,7 @@ await Promise.all([['ja', '/'], ['en', '/en/'], ['zh', '/zh-']].map(async ([l, p
 
 // ⑪どの入口から来ても同じ画面（中島さん 2026-12-27「売上ラボのボタン、試算するのボタンを押した時画面違う。この毎月の棒グラフほしい」）
 //   毎月の棒グラフは、管区を押していなくても出る（はじめは、いちばん多い管区）。管区を押した後は、メニューの「売上ラボ」からでも、上の札の「試算する」からでも、その管区のまま
-{ const SEE = `(() => { const r = document.querySelector('[data-sim-tool]'), d = r.querySelector('.sim-detail'), s = r.__sim.state(); return { st: JSON.stringify(s), open: s.open, h: d.offsetHeight, bars: d.querySelectorAll('.sim-cols li').length, t: d.innerText, on: [...r.querySelectorAll('.sim-row')].findIndex((x) => x.classList.contains('on')), close: r.querySelectorAll('.sim-close').length }; })()`;
+if (PART('shape')) { const SEE = `(() => { const r = document.querySelector('[data-sim-tool]'), d = r.querySelector('.sim-detail'), s = r.__sim.state(); return { st: JSON.stringify(s), open: s.open, h: d.offsetHeight, bars: d.querySelectorAll('.sim-cols li').length, t: d.innerText, on: [...r.querySelectorAll('.sim-row')].findIndex((x) => x.classList.contains('on')), close: r.querySelectorAll('.sim-close').length }; })()`;
   await Promise.all([['ja', '/column-bess-earnings', '/column-bess-earnings-areas'], ['en', '/en/column-bess-earnings', '/en/column-bess-earnings-areas'], ['zh', '/zh-column-bess-earnings', '/zh-column-bess-earnings-areas']].map(async ([l, url, tab]) => {
     const p = await open(url, true), at = `[${url}] `, s0 = await p.ev(SEE), top = REV.indexOf(Math.max(...REV));
     ok(at + '毎月の棒グラフが、押さなくても出ている', s0.h > 200 && s0.bars === 12 && s0.open === top && s0.on === top, JSON.stringify(s0));
@@ -153,6 +156,62 @@ await Promise.all([['ja', '/'], ['en', '/en/'], ['zh', '/zh-']].map(async ([l, p
     await p.close();
   }));
 }
+
+// ⑫「1日」の数: 部品（/sim-day.js の kit）が出す額を、元のファイルから別に引いた額と、全部の月・日・管区・選び方で照らす（ブラウザは使わない）
+const BD = path.join(ROOT, 'research/bess-day'), J = (f) => JSON.parse(fs.readFileSync(path.join(BD, f + '.json'), 'utf8')), IX = J('index'), SIX = J('sim/index');
+ok('「1日」の月の並びと最後の日が、2つの置き場で同じ', JSON.stringify([IX.months, IX.last]) === JSON.stringify([SIX.months, SIX.last]), JSON.stringify([IX.last, SIX.last]));
+const box = { exports: null }; new Function('module', 'document', fs.readFileSync(path.join(ROOT, 'sim-day.js'), 'utf8').replace("typeof document === 'undefined'", 'true'))(box);
+const DC = Object.fromEntries([['ja', 'column-bess-earnings-day'], ['en', 'en/column-bess-earnings-day'], ['zh', 'zh-column-bess-earnings-day']].map(([l, f]) => [l, JSON.parse(fs.readFileSync(path.join(ROOT, f + '.html'), 'utf8').match(/<script type="application\/json" class="sim-text">(.*?)<\/script>/s)[1])]));
+if (PART('day')) { const K = box.exports(DC.ja), C36 = '0123456789ABCDEFGHIJKL'; let cnt = 0, bidN = 0; const miss = [];
+  for (const ym of IX.months) {
+    const M = J(ym), S = J('sim/' + ym), B = J(`sim/${ym}-bid`), P = J(`sim/${ym}-jepx`);
+    if (JSON.stringify(M.days.map((x) => x.d)) !== JSON.stringify(S.days.map((x) => x.d)) || B.days.length !== M.days.length || P.days.length !== M.days.length) miss.push(ym + ' 日の数');
+    M.days.forEach((x, t) => x.a.forEach((y, a) => { const k = S.days[t].a[a], z = k.k[C36.indexOf(k.i[S.sets.indexOf('1111')])]; if (z[0] !== y[0] || JSON.stringify(z[1]) !== JSON.stringify(y[1]) || z[2] !== y[2]) miss.push(`${x.d} ${a} 全部の市場が、軽いファイルと違う`); }));
+    for (let n = 0; n < 32; n++) for (const ng of [true, false]) {
+      const m = n.toString(2).padStart(5, '0'), key = m.slice(0, 4), cap = m[4] === '1', V = K.conv(M, S, m, ng), z = S.sets_ng0.indexOf(key), q = !ng && z >= 0 ? 15 + z : S.sets.indexOf(key), sum = Array(9).fill(0);
+      V.days.forEach((x, t) => x.a.forEach((y, a) => {
+        const k = S.days[t].a[a], act = q < 0 ? null : k.k[C36.indexOf(k.i[q])], w = act ? (cap ? act[2] : act[3]) : cap ? S.cap_day[a] : 0; cnt++; sum[a] += y[2];
+        if (y[2] !== w || y[0].length !== 48 || y[1].length !== 48 || (act && (y[0] !== act[0] || act[4].reduce((p, c) => p + c, 0) !== act[3])) || K.mix(V, t, a).reduce((p, c) => p + c.y, 0) !== w) miss.push(`${x.d} ${m} ${ng} ${a}: ${y[2]}≠${w}`);
+      }));
+      // 月の合計: 元は足してから1円に丸め、こちらは1日ずつ丸めた物を足す＝1日あたり0.5円までは丸めの差
+      if (q >= 0) sum.forEach((v, a) => { if (Math.abs(v - S.sum[a][q] - (cap ? V.days.reduce((p, _, t) => p + S.days[t].a[a].k[C36.indexOf(S.days[t].a[a].i[q])][2] - S.days[t].a[a].k[C36.indexOf(S.days[t].a[a].i[q])][3], 0) : 0)) > V.days.length / 2) miss.push(`${ym} ${m} ${ng} ${a} 月の合計`); });
+    }
+    B.a.forEach((A, a) => A.forEach((X, q) => { for (let x = 1; x <= K.topOf(B, q); x++) { let s = 0, all = 0; B.days.forEach((d, t) => { const e = K.bidDay(B, t, a, q, x); bidN++; if (X.p[t] === null ? e.st !== 1 : x > d.top[q] ? e.st !== 2 : e.st !== 0 || e.y !== X.y[t][x - 1] || e.p !== X.p[t][x - 1]) miss.push(`${d.d} ${a} ${q} ${x}円`); if (!e.st) { s += e.y; all++; } });
+      if (X.m && all === X.m.days && Math.abs(s - X.m.y[x - 1]) > all / 2) miss.push(`${ym} ${a} ${q} ${x}円 月の合計 ${s}≠${X.m.y[x - 1]}`); } }));
+  }
+  ok('「1日」の選び方ごとの額と、自分の値段の額が、元の数と同じ', cnt > 300000 && bidN > 500000 && !miss.length, miss.length + '件 ' + miss.slice(0, 4).join(' ｜ '));
+  console.log(`⑫ 照らした数: 市場の選び方 ${cnt.toLocaleString()}・自分の値段 ${bidN.toLocaleString()}（${IX.months.length}か月）`); }
+
+// ⑬「1日」の板を押す
+if (PART('day')) await Promise.all([['ja', '/'], ['en', '/en/'], ['zh', '/zh-']].map(async ([l, pre]) => {
+  const u = pre + 'column-bess-earnings-day', at = `[${u}] `, K = box.exports(DC[l]), ym = IX.last.slice(0, 7), M = J(ym), S = J('sim/' + ym), B = J(`sim/${ym}-bid`), t = M.days.length - 1;
+  const p = await open(u, true, 1280, 590), W = 'await new Promise((r) => setTimeout(r, 60)); for (let i = 0; i < 60 && R.hasAttribute("aria-busy"); i++) await new Promise((r) => setTimeout(r, 50));';
+  const act = (js) => p.ev(`(async () => { const R = document.querySelector('[data-sim-day]'), q = (s) => R.querySelector(s), qa = (s) => [...R.querySelectorAll(s)]; ${js}; ${W} const y = (e) => e && e.getBoundingClientRect(); return { s: R.__sim.state(), v: (q('.sim-ans .n strong') || {}).textContent, t: q('.sim-ans').innerText, b: y(q('.sim-bd')).bottom, c: y(q('.sim-ans')).bottom, g: (y(q('.dy-one:not([hidden]) .pl') || q('.dy-bid .gp')) || {}).top, h: innerHeight, url: location.href, u: R.__sim.url(), y: scrollY, o: document.documentElement.scrollWidth - innerWidth }; })()`);
+  const val = (m, ng, a) => K.dayVal(K.conv(M, S, m, ng).days[t].a[a][2]);
+  let r = await act(`q('.dy-a select').selectedIndex = 0; q('.dy-a select').dispatchEvent(new Event('change', { bubbles: true }))`);
+  ok(at + '管区を選ぶ・板と答えと図が 1280×590 に入る', r.s.a === 0 && r.v === val('11111', true, 0) && r.b <= r.h && r.c < r.h && r.g < r.h - 150 && r.y === 0 && r.o <= 0, JSON.stringify(r));
+  r = await act(`qa('.sim-sw')[2].click()`); ok(at + '市場を1つ切ると、その選び方の額', r.s.m === '11011' && r.v === val('11011', true, 0) && r.url === r.u && /m=11011/.test(r.url) && r.t.length > 30, JSON.stringify(r));
+  r = await act(`qa('[data-seg="ng"] button')[1].click()`); ok(at + 'ネガポジをやらない', !r.s.ng && r.v === val('11011', false, 0) && /ng=0/.test(r.url), JSON.stringify(r)); const link = r.url;
+  r = await act(`qa('.sim-sw')[4].click()`); ok(at + '容量市場を切る', r.v === val('11010', false, 0), JSON.stringify(r));
+  r = await act(`qa('[data-seg="preset"] button')[2].click(); await new Promise((r) => setTimeout(r, 60)); qa('.sim-sw')[3].click()`); ok(at + '全部切ると、1つ以上入れてと出る', r.s.m === '00000' && !r.v && r.t.trim() === DC[l].nomk, JSON.stringify(r));
+  r = await act(`q('.sim-reset').click()`); const v = M.days[t].a.map((x) => x[2]), top = v.indexOf(Math.max(...v)); ok(at + '戻す', r.s.m === '11111' && r.s.ng && r.s.a === top && r.v === val('11111', true, top), JSON.stringify(r));
+  // 自分の値段
+  r = await act(`qa('[data-seg="mode"] button')[2].click(); await new Promise((r) => setTimeout(r, 300)); q('.dy-a select').selectedIndex = 1; q('.dy-a select').dispatchEvent(new Event('change', { bubbles: true }))`);
+  const X = B.a[1][0], bx = X.m ? X.m.b[0] : 5; ok(at + '自分の値段: はじめは、その月にいちばん多かった値段', r.s.mode === 2 && r.s.x === bx && r.v === (X.y[t] ? K.dayVal(X.y[t][bx - 1]) : '—') && r.b <= r.h && r.c < r.h && r.g < r.h - 150 && r.o <= 0, JSON.stringify(r));
+  r = await act(`q('.dy-gx input').value = 3; q('.dy-gx input').dispatchEvent(new Event('input', { bubbles: true })); q('.dy-gx .pu').click()`); ok(at + 'つまみと＋で4円', r.s.x === 4 && r.v === (X.y[t] ? K.dayVal(X.y[t][3]) : '—') && /view=bid/.test(r.url) && /x=4/.test(r.url), JSON.stringify(r));
+  r = await act(`{ const g = q('.dy-bid .gp'), b = g.getBoundingClientRect(); g.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.left + b.width * 6.5 / K0(), clientY: b.top + b.height * 1.5 / ${M.days.length} })); function K0() { return +q('.dy-gx input').max; } }`);
+  ok(at + '表の1ますを押すと、その日とその値段', r.s.d === ym + '-02' && r.s.x === 7 && r.v === (X.y[1] ? K.dayVal(X.y[1][6]) : '—'), JSON.stringify(r));
+  r = await act(`qa('[data-seg="kind"] button')[4].click(); await new Promise((r) => setTimeout(r, 60)); qa('[data-seg="by"] button')[1].click()`); ok(at + '商品と、色で見る物を替える', r.s.kind === '4' && r.s.by === 1 && r.s.x === (B.a[1][4].m ? B.a[1][4].m.b[0] : 5) && /k=4/.test(r.url) && /c=p/.test(r.url), JSON.stringify(r));
+  const z = JSON.stringify(r.s), zu = r.url; ok(at + '台本のエラー0', p.logs.length === 0, p.logs.join(' / ')); await p.close();
+  const w = await open(zu.replace(BASE, ''), true), ws1 = await w.ev(`JSON.stringify({ ...document.querySelector('[data-sim-day]').__sim.state(), slot: -1 })`); ok(at + '写したリンクで同じ画面（自分の値段）', ws1 === JSON.stringify({ ...JSON.parse(z), slot: -1 }), ws1 + ' ≠ ' + z);
+  await w.ev(`location.href = ${JSON.stringify(link)}`); await sleep(900); for (let i = 0; i < 40; i++) { try { if (await w.ev(`document.querySelector('[data-sim-day]').dataset.ready === '1'`)) break; } catch { /* 移る途中 */ } await sleep(150); }
+  const e = await w.ev(`[document.querySelector('.sim-ans .n strong').textContent, sessionStorage.getItem('scix-sim-m'), sessionStorage.getItem('scix-sim-ng')]`); ok(at + '写したリンクで同じ額・選んだ市場を「試算する」と同じ控えに覚える', e[0] === val('11011', false, 0) && e[1] === '11011' && e[2] === '0', JSON.stringify(e)); await w.close();
+  // 上限が月の途中で下がった月（2026-03）と、取引の少ない日
+  const M3 = J('sim/2026-03-bid'), low = M3.days.findIndex((d) => d.top[0] < K.topOf(M3, 0)), g = await open(`${u}?view=bid&d=${M3.days[low].d}&a=tokyo&k=1&x=${K.topOf(M3, 0)}`, true), gt = await g.ev(`document.querySelector('.sim-ans').innerText`); ok(at + 'その日の上限より高い値段では、申し込めないと出る', low > 0 && gt.includes('—') && gt.includes(K.yn(M3.days[low].top[0])), gt);
+  let f = null; for (const m of IX.months.slice().reverse()) { const b = J(`sim/${m}-bid`); b.a.forEach((A, a) => A.forEach((Y, q) => Y.p.forEach((x, n) => { if (!f && x === null) f = [b.days[n].d, a, b.kinds[q][0]]; }))); if (f) break; }
+  if (f) { await g.ev(`location.href = '${u}?view=bid&d=${f[0]}&a=${['hokkaido', 'tohoku', 'tokyo', 'chubu', 'hokuriku', 'kansai', 'chugoku', 'shikoku', 'kyushu'][f[1]]}&k=${f[2]}'`); await sleep(1200); const h = await g.ev(`[document.querySelector('.sim-ans').innerText, document.querySelectorAll('.dy-bid .ov em').length]`); ok(at + '取引が少ない日は、出していないと書く', h[0].includes('—') && h[1] > 0, JSON.stringify([f, h])); }
+  ok(at + '台本のエラー0（2）', !g.logs.length, g.logs.join('/')); await g.close();
+}));
 
 ws.close(); srv.close();
 console.log(bad.length ? `NG ${bad.length}／${n}` : `OK 売上ラボの頁 ${LIST.length} 本（${n} の確かめ・${LAST}）`);
