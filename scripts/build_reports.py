@@ -670,20 +670,14 @@ def linkify(escaped, lang="ja"):
     return URL_IN_TEXT.sub(one, escaped)
 
 
-# 月号の売上の地図の節（1月号から）: 売上の頁の住所を文字のまま出さず、中身が分かる押せる札4つにする（2026-12-25 中島「目立たなくておせない…もっとみせて」）。前に出した号の頁は変えない。
+# 月号の「今月の動き3つ」の終わりの、売上ラボへの道の行（1月号から・作業域の monthly_report.py の LAB_ROAD_JA）: 住所を文字のまま出さず、市場リサーチの入口と同じ形の道1本（EARN_ROAD）にする。
+# 2026-12-27 中島「リサーチとシュミレーション。…役割分けたほうがスッキリするよね」＝月号に1基の売上の額と地図は出さない。前に出した号の頁は変えない。
 EARN_GO_FROM = "2027-01"
-EARN_URL_RE = re.compile(r"\s*[:：]?\s*https://www\.scix\.co\.jp/(?:en/)?column-bess-earnings(?![\w-])")
-EARN_GO = {"ja": ("売上ラボ（全部、無料・登録なし）", "", [("", "試算する（月と市場を選ぶ）"), ("-day", "1日の、30分ごとの動きと稼ぎ"), ("-skill", "売上を出した計算の式"), ("-markets", "蓄電池が稼ぐ仕組み")]),
-           "en": ("Revenue Lab (all free, with no sign-up)", "/en", [("", "Try it: choose a month and the markets"), ("-day", "Every 30 minutes of a day"), ("-skill", "The formulas behind the revenue"), ("-markets", "How a battery earns money")])}
-EARN_GO_CSS = ("<style>.rp-earn{margin:14px 0 6px}.rp-earn p{font-weight:800;margin:0 0 8px}.rp-earn div{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}"
-               ".rp-body .rp-earn a{display:block;padding:13px 16px;border:2px solid #1D4ED8;border-radius:10px;background:#fff;color:#1D4ED8;font-weight:800;line-height:1.4;text-decoration:none}"
-               ".rp-body .rp-earn a:hover{background:#EAF0FE}</style>")
+EARN_URL_RE = re.compile(r"https://www\.scix\.co\.jp/(?:en/)?column-bess-earnings(?![\w-])")
 
 
 def earn_go(lang):
-    head, pre, rows = EARN_GO[lang]
-    return EARN_GO_CSS + '<div class="rp-earn"><p>%s</p><div>%s</div></div>' % (esc(head), "".join(
-        '<a data-cta="report-earn-%s" href="%s/column-bess-earnings%s">%s &rarr;</a>' % (k.strip("-") or "month", pre, k, esc(x)) for k, x in rows))
+    return "<style>%s</style>%s" % (ROAD_CSS.replace("\n", ""), EARN_ROAD[lang].strip().replace("hub-earn", "report-earn"))
 
 
 def render_section(sec, figs, month_key, used, lang="ja"):
@@ -703,7 +697,7 @@ def render_section(sec, figs, month_key, used, lang="ja"):
     while i < len(items):
         kind, txt = items[i]
         if kind == "p" and month_key >= EARN_GO_FROM and EARN_URL_RE.search(txt):
-            out.append(f"<p>{ln(EARN_URL_RE.sub('', txt).rstrip('。.') + ('.' if lang == 'en' else '。'))}</p>" + earn_go(lang))
+            out.append(earn_go(lang))
             prev_fig = False
         elif kind == "p":
             out.append(f"<p>{ln(txt)}</p>")
