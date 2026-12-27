@@ -192,6 +192,10 @@ def main() -> int:
               common.page_own_content(base) == common.page_own_content(base.replace("</footer>", '<a href="/y">y</a></footer>')))
         check("page_own_content: 本文の 1 字は数える",
               common.page_own_content(base) != common.page_own_content(base.replace("蓄電所の話", "蓄電池の話")))
+        no, linked = '<a class="c57x" href="/column-a">1-1</a>', '<a class="c57x" href="/column-a">1-1<span class="c57t">「題」</span></a>'
+        check("page_own_content: 番号のリンクに機械が付けた題は数えない（行き先を替えれば数える）",
+              common.page_own_content(base.replace("蓄電所の話", "蓄電所の話" + no)) == common.page_own_content(base.replace("蓄電所の話", "蓄電所の話" + linked))
+              != common.page_own_content(base.replace("蓄電所の話", "蓄電所の話" + linked.replace("column-a", "column-b"))))
         check("page_own_content: 閉じていない共通の区画は外さない（迷う物は凍結する側）",
               common.page_own_content(base.replace("<!-- scix-entrances:end -->", "")) !=
               common.page_own_content(base.replace("<!-- scix-entrances:end -->", "").replace("この話題に近い入口", "別の入口")))
