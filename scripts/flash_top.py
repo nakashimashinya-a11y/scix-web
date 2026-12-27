@@ -272,7 +272,7 @@ def svg(lang, D, code, slug, today, w=SVG_W, h=SVG_H):
         y = Y(q[2]) - 9
         y = Y(q[1]) + 18 if y <= T + 12 or (s < 18 and Y(q[1]) + 18 < h - B - 4) else y      # 狭い画面では、青い札と並ばないように帯の下へ
         if wk or not fut:
-            tx(L + (na + NFWD / 2.0 + .5) * s if wk else X(na) + 26, min(y, h - B - 6), t["wk"].format(v="%.2f" % q[0]) if wk else t["yen"].format(v="%.2f" % q[0]), "v", f=ink)
+            tx(L + (na + NFWD / 2.0 + .5) * s if wk else X(na) + 42, min(y, h - B - 6), t["wk"].format(v="%.2f" % q[0]) if wk else t["yen"].format(v="%.2f" % q[0]), "v", f=ink)
     elif not jj:
         for k, x in enumerate(t["wk_no"]):
             tx(L + (na + NFWD / 2.0) * s, T + (h - T - B) * .45 + k * 17, x, "no")

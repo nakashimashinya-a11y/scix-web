@@ -96,7 +96,7 @@
     var g = S.w || S.t, gv = S.w ? r[2] : r[1];
     if (g) {
       y = Y(g[2]) - 9; if (y <= T + 12 || (sw < 18 && Y(g[1]) + 18 < h - B - 4)) y = Y(g[1]) + 18;      // 狭い画面では、青い札と並ばないように帯の下へ
-      if (S.w || !fut) tx(S.w ? L + (na + NF / 2 + 0.5) * sw : X(na) + 26, Math.min(y, h - B - 6), S.w ? fill(t.wk, { v: f2(gv[0]) }) : fill(t.yen, { v: f2(gv[0]) }), 'v', '', ink);
+      if (S.w || !fut) tx(S.w ? L + (na + NF / 2 + 0.5) * sw : X(na) + 42, Math.min(y, h - B - 6), S.w ? fill(t.wk, { v: f2(gv[0]) }) : fill(t.yen, { v: f2(gv[0]) }), 'v', '', ink);
     } else if (!jj) t.wk_no.forEach(function (z, k) { tx(L + (na + NF / 2) * sw, T + (h - T - B) * 0.45 + k * 17, z, 'no'); });
     o += tag;
     var stp = Math.max(1, Math.ceil((JA ? 44 : 52) / sw)), at = [];
