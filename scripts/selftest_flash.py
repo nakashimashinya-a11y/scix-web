@@ -496,8 +496,8 @@ def market_only_tests(d):
         h = b.render(x, lang, "2026-11-24", "2026-11", allf)[0]
         assert market_only(h, lang, "render") == [b.EARN_DAY[lang]], "道は1本・1日の頁へ"
         ez = h.split('id="easy"')[1].split('<details class="fl-more"')[0]
-        order = [ez.index(k) for k in ('class="fl-key fl-first"', 'class="fl-ez-ctl"', 'id="ez-tiles"', 'id="ez-chart"', 'id="ez-lg"', 'class="fl-road"')]
-        assert order == sorted(order), ("頭の並び: 言葉 → 選ぶ所 → 値段の4枚 → 9つの管区 → 売上への道", order)
+        order = [ez.index(k) for k in ('class="sim-bd"', 'id="ez-tiles"', 'id="ez-chart"', 'id="ez-lg"', 'class="fl-key fl-first"', 'class="fl-road"')]
+        assert order == sorted(order), ("頭の並び: 選ぶ所（左の板） → 値段の4枚 → 9つの管区 → 言葉の説明（開く所） → 売上への道", order)
         assert h.count('class="fl-is"') == 1 and ("市場の値段" if J else "prices") in h.split('class="fl-is">')[1].split("</p>")[0], "頭のひと言＝市場の値段の頁"
         for k in ("c56map", "fl-c56m", "fl-band"):                       # 昔のリンクの印で開いた人は「1日」へ
             assert re.search(r"\^#\([^)]*\b%s\b[^)]*\)\$/\.test\(location\.hash\)\)location\.replace\('%s'\)" % (k, re.escape(b.EARN_DAY[lang])), h), k
@@ -888,7 +888,7 @@ def simple_tests(d):
         assert html.count('<section id="words">') == 1 and html.index('<section id="words">') < html.index('id="today"'), "このページの言葉は、ページの頭のすぐ下に1回（2026-12-01）"
         # 2026-12-20 素人の目: 種類の早見7つ（速さは「くわしく」の札と同じ字）・値段の単位・確かさの印の意味・kW と kWh
         kinds = re.findall(r'(?s)<ul class="fl-ez-kinds".*?</ul>', html)
-        n_btn = len(re.findall(r'<button type="button" data-code="', re.search(r'(?s)<div class="fl-ez-row fl-ez-code".*?</div>', html).group(0)))
+        n_btn = len(re.findall(r'<button type="button" data-code="', re.search(r'(?s)<div class="sim-seg fl-ez-code".*?</div>', html).group(0)))
         assert len(kinds) == 1 and kinds[0].count("<li>") == n_btn >= 5, "種類のボタンと同じ数の早見が1つ"
         for c_ in ("1-0", "2-1", "2-2", "3-1", "3-2"):
             if '<button type="button" data-code="%s"' % c_ in html:
@@ -899,7 +899,11 @@ def simple_tests(d):
         assert "コマ" not in re.sub(r"(?s)<script.*?</script>", "", html).replace("「コマ」です", "") and "コマ" not in b.WORDS_NOTE_JA, "文の中に「コマ」を使わない（正式名の対応表の1回だけ）"
         # 2026-12-20 素人の目・第2便: 先頭の図の前の言葉と3つの市場・値段の幅の意味・図の説明の言葉をほどく・同じ注を繰り返さない
         fw = re.search(r'<p class="fl-key fl-first">(.*?)</p>', html)
-        assert fw and html.index('class="fl-key fl-first"') < html.index('class="fl-ez-ctl"'), "言葉と3つの市場の2行は、選ぶ所と図より前に"
+        assert fw and re.search(r'(?s)<details class="fl-kd"><summary>[^<]*</summary><p class="fl-key fl-first">', html), "言葉と3つの市場の2行は、結果の図の後ろの、開く所に（2026-12-27 左に選ぶ所・右にいきなり結果）"
+        # 左の板（1枚）が付いてくる段: ひと目で（市場・種類・管区）／管区を並べて見る（種類・管区）／卸電力市場と、予定と材料（管区）。段の中に、別の選ぶ所を残さない
+        assert re.findall(r'<div class="sim-w sim-page" data-sim-use="([^"]*)">', html) == ["mk code area", "code area", "area", "area"], "板が付いてくる段"
+        assert html.count('class="sim-bd"') == 1 and html.count('class="sim-dk"') == 1 and "fl-pn" not in html.split("</style>")[-1] and "<!--zone" not in html and "<!--pn" not in html, "選ぶ所は板1枚だけ"
+        assert ('href="%s"' % b.sim_earn.ver("sim.css")) in html and ('src="%s"' % b.sim_earn.ver("sim.js")) in html, "sim.css・sim.js は中身の印つきの住所で読む"
         assert ('href="#words"' in fw.group(1)) and ("待機＝頼まれたらすぐ出力を変えられる状態で待つこと" if J else "standby = being ready to change output") in htmllib.unescape(fw.group(1)), "待機・MW・管区・速報値と、くわしくの行き先"
         assert ("容量市場は4年先の電気の供給力を前もって買う市場" if J else "capacity market buys electricity supply capacity four years ahead") in htmllib.unescape(fw.group(1)), "3つの市場"
         vt_all = htmllib.unescape(visible_text(b.flash_plain(html, "ja" if J else "en")))
@@ -1586,7 +1590,7 @@ def area_why_v2_tests(d):
         assert ("なぜ高い・なぜ安い｜管区ごとの理由（直近7日）" if J else "Why high, why low | reasons by area (last 7 days)") in o and o.count('<h3 id="why">') == 1, lang
         assert o.count('<details class="fl-wu">') == 2 and "欄が欠けた札" not in o and "<script>" not in o.split('id="why"')[1], lang       # 欠けた札は出さない・行き先の印は字を確かめる
         assert '<span class="fl-wun z">' in o and ("こうなると、こう動く" if J else "When this happens, this moves") in o and "<table" not in o.split('id="why"')[1].split("<h3")[0], lang
-        assert o.count('class="fl-wd"') == 1 and o.index("fl-wus") < o.index('fl-wpc') < o.index('class="fl-wd"') < o.index('class="md-note"', o.index('class="fl-wd"')), lang
+        assert o.count('class="fl-wd"') == 1 and o.index("fl-wus") < o.index('class="fl-wc"') < o.index('class="fl-wd"') < o.index('class="md-note"', o.index('class="fl-wd"')), lang
         assert ("揚水が計画停止中" if J else "Contracted pumped storage out") in o and ("安い申し込みから買われる" if J else "Cheapest offers are bought") not in o.split('id="why"')[1].split("<h3")[0], lang
         assert ("関西は、契約の揚水が止まっています。" if J else "In Kansai, contracted pumped storage is out.") in o and "fl-wnum" in o, lang
         assert ("この7日の理由は、まだ分かっていません。" if J else "The reason for these 7 days is not yet understood.") in o, lang
