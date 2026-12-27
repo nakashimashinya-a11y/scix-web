@@ -10,6 +10,7 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-27 | /research/flash・/research（どちらも /en/ も）・/research/earnings（/en/ も・転送）・/qa（日英中）・/nakashima（日英中）・トップの2枚の札（日英中）・全頁共通のメニューと下の帯 | class: structure＋body。市場リサーチ＝市場の値段、売上シミュレーション＝1基がいくら稼ぐか、に役割を分けた。見通しの頁の頭にあった1基の売上の地図・30分の帯・4つの入口を外し（1日の分は /column-bess-earnings-day へ）、売上への道を1本だけにした。同じ道具が2つの住所に在った /research/earnings は /column-bess-earnings へ308（data.json の住所はそのまま）。/research の札は見通しと月号の2枚、説明の「いくら稼げるか」の1句を市場の値段の言い方に。見通しの題・説明・h1 は変えていない | 今回 | 転送の後、/column-bess-earnings に前の頁の分の表示と順位が移るかを見る | 2027-01-10 | |
 | 2026-12-27 | /column-om-fire・/column-om-network・/column-om・/column-bess-insurance-claim・/column-low-voltage-safety・/guide-siting-risk（どれも /en/・/zh- も）・/qa・/en/qa・/zh-qa | 条件を足した（class: body。題・説明・h1・住所は変えていない。om-fire だけ3章の見出しの文も）: 火や煙・警報の時は国より先に119番、通信が切れた時は切れる前の警報を見る（当社の目安）。国へ報告する事故は、電池だけでなく PCS・変圧器・遮断器が壊れて止まった時も（電気関係報告規則 第1条・第3条）。書き直した点は om-fire と om-network に付けた。 |
 | 2026-12-27 | /column-foreign-investor-tax・/column-foreign-investor（どれも /en/・/zh- も） | 抜けを足した（class: body）: 外国に本店がある会社が日本の土地・建物を買うか借りた後の、20日以内の報告（外為法 第55条の3）。 |
 | 2026-12-27 | /column-contracts-study・/column-development・/column-construction-cost-extra・/column-contract-flow・/column-grid（どれも /en/・/zh- も） | 条件を足した（class: body）: 接続検討の料金22万円（税込）は10の電力会社で同じ額、国の会議で引き上げの話が出ている。工事費負担金は、工事の後の精算で増えることも減ることもある。 |
