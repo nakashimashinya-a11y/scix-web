@@ -462,29 +462,26 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
 CROSS = {"ja": ("市場の値段の見通しを見る（市場リサーチ）→", "/research/flash"), "en": ("See the market price outlook (Market Research) →", "/en/research/flash"),
          "zh": ("查看市场价格展望（市场研究・英文）→", "/en/research/flash")}
 
-# ---------------------------------------------------------------- ⑤これから: 予定の年表
+# ---------------------------------------------------------------- ⑤これから: 予定の表
 # 元は scripts/data/sim_plan.json（1件1行・日英中・出どころ）。過ぎた予定は until（その日まで出す）で落とす: 組む時に落とし、読む時も /sim.js が data-until で隠す。
-PLAN_KIND = {"需給調整": ("#257de0", "待機の市場", "Standby market", "待命的市场"), "卸": ("#4a4a4a", "卸電力市場", "Wholesale market", "批发电力市场"),
-             "容量": ("#0E7490", "容量市場", "Capacity market", "容量市场"), "料金": ("#9A3412", "送電の料金", "Grid charges", "输电费用"),
-             "条件": ("#6D28D9", "建てる条件", "Building rules", "建设条件")}
-PLAN_EFF = {"up": ("▲", "上がる", "Up", "增加"), "down": ("▼", "下がる", "Down", "减少"), "both": ("▲▼", "どちらもありうる", "Could go either way", "两种可能都有"),
-            "rule": ("■", "条件が変わる", "Rules change", "条件改变")}
+PLAN_EFF = {"up", "down", "both", "rule"}      # 稼ぎへの効き: 増える・減る・どちらもありうる・条件が変わる
+PLAN_TOP = 5      # はじめの画面に出す数（近い順）
 PW = {
-    "ja": dict(h="これから、稼ぎが変わる予定", lead="いつ、何が変わり、蓄電所の稼ぎにどう効くかを、日付の順に並べました。", eff="稼ぎへの効き", src="もとの資料", y="{y}年",
-               aria="{y0}年から{y1}年までの線の上の、{w}の所", undated="時期が決まっていない物", ut="待機の値段の上限", uw="この先の見直しの時期は未定",
+    "ja": dict(h="これから、稼ぎが変わる予定", a_open="増えるか減るかは、まだ決まっていません", a_up="増えそうです", a_down="減りそうです", up="増えそうな物が{n}つ", up0="増えると決まった物は無し", down="減るかもしれない物が{n}つ", down0="減ると決まった物は無し",
+               a_w="{x}。", c=("いつ（予定）", "何が変わる", "稼ぎはどうなる"), more="全部の予定を見る", src="もとの資料", eff="稼ぎは", sep="、",
+               foot="公表された資料から当社がまとめました。効きは、2MW・8MWh の蓄電所で見た当社の見方です。", ut="待機の値段の上限", uw="次に変わる時期は未定",
                ud="待機の値段には上限があり、市場の様子で見直されます。2026年9月1日に下がりました（10円）。次に変わる時期は決まっていません。",
-               note="予定は公表資料から当社がまとめました（{d}に確認）。過ぎた予定は自動で消えます。効きは、2MW・8MWh の蓄電所の売上や費用に向けた当社の見方です。", d="%d年%d月%d日",
-               flash="毎日・毎週の細かい予定と値段の見通しは、市場リサーチへ"),
-    "en": dict(h="What is due to change earnings", lead="What changes, when, and what it means for a battery's earnings, in date order.", eff="Effect on earnings", src="Source (Japanese)", y="{y}",
-               aria="Position of “{w}” on a line from {y0} to {y1}", undated="No date set", ut="Price cap on standby", uw="Timing of the next review not decided",
+               note="予定は{d}に確かめました。過ぎた予定は自動で消えます。", d="%d年%d月%d日", flash="毎日・毎週の細かい予定と値段の見通しは、市場リサーチへ", where="どこに建てるかの説明を読む"),
+    "en": dict(h="What is due to change earnings", a_open="Up or down is not yet decided", a_up="Likely to rise", a_down="Likely to fall", up="{n} change could raise earnings", up0="none is certain to raise them", down="{n} change could lower earnings", down0="none is certain to lower them",
+               a_w="{x}.", c=("When (planned)", "What changes", "Effect on earnings"), more="See all the planned changes", src="Source (Japanese)", eff="Earnings:", sep="; ",
+               foot="Compiled by ScienceX from published documents. The effect is our own view for a 2MW / 8MWh battery.", ut="Price cap on standby", uw="No date set",
                ud="Standby prices have a cap, which is reviewed as the market changes. It was lowered on September 1, 2026 (to ¥10). No date is set for the next change.",
-               note="Compiled by ScienceX from published documents (checked {d}). Past items drop off automatically. The effect is our own view for the revenue and costs of a 2MW / 8MWh battery.", d="",
-               flash="Day-to-day events and the price outlook are in Market Research"),
-    "zh": dict(h="今后会改变收益的事项", lead="按日期顺序列出什么时候、什么会改变，以及对储能电站收益的影响。", eff="对收益的影响", src="原始资料（日文）", y="{y}年",
-               aria="在{y0}年到{y1}年的线上，{w}的位置", undated="时间未定的事项", ut="待命价格的上限", uw="下一次调整的时间未定",
+               note="Checked {d}. Past items drop off automatically.", d="", flash="Day-to-day events and the price outlook are in Market Research", where="Read more on where to build"),
+    "zh": dict(h="今后会改变收益的事项", a_open="会增加还是减少，尚未确定", a_up="可能增加", a_down="可能减少", up="可能增加收益的有{n}项", up0="没有确定会增加收益的", down="可能减少收益的有{n}项", down0="没有确定会减少收益的",
+               a_w="{x}。", c=("时间（预定）", "什么会改变", "对收益的影响"), more="查看全部事项", src="原始资料（日文）", eff="对收益：", sep="，",
+               foot="本公司根据公开资料整理。影响是本公司对2MW・8MWh储能电站的看法。", ut="待命价格的上限", uw="下一次变动时间未定",
                ud="待命价格设有上限，会根据市场情况调整。2026年9月1日已下调（10日元）。下一次变动的时间尚未确定。",
-               note="本公司根据公开资料整理（{d}确认）。已过去的事项会自动消失。影响是本公司对2MW・8MWh储能电站的销售额和费用的看法。", d="%d年%d月%d日",
-               flash="每天、每周的细节事项和价格展望，请看市场研究（英文）"),
+               note="事项于{d}确认。已过去的会自动消失。", d="%d年%d月%d日", flash="每天、每周的细节事项和价格展望，请看市场研究（英文）", where="阅读关于在哪里建的说明"),
 }
 
 
@@ -493,47 +490,39 @@ def plan_items(day=None):
     day = str(day or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date())[:10]
     with open(os.path.join(ROOT, "scripts/data/sim_plan.json"), encoding="utf-8") as fh:
         rows = json.load(fh)
+    bad = [x["id"] for x in rows if x["effect"] not in PLAN_EFF]
+    if bad:
+        raise SystemExit("sim_plan.json の effect が決まりの4つでない: %s" % bad)
     return sorted((x for x in rows if x["until"] >= day), key=lambda x: (x["date"], x["until"], x["id"]))
 
 
-def _pos(day, y0, n):
-    y, m, d = (int(x) for x in day.split("-"))
-    return max(0.0, min(100.0, (y - y0 + (m - 1 + (d - 1) / 31.0) / 12.0) / n * 100))
+def plan_answer(lang, rows):
+    """答えの1行: 予定の表の「効き」を数えて言う（数えた事のほかは言わない）。"""
+    w, n = PW[lang], {k: sum(x["effect"] == k for x in rows) for k in PLAN_EFF}
+    a = "a_open" if n["both"] or (n["up"] and n["down"]) or not (n["up"] or n["down"]) else "a_up" if n["up"] else "a_down"
+    x = w["sep"].join(w[k].format(n=n[k]) if n[k] else w[k + "0"] for k in ("down", "up"))
+    return '<strong class="tx">%s</strong> <span class="w">%s</span>' % (esc(w[a]), esc(w["a_w"].format(x=x)))
 
 
 def plan(lang, day=None):
-    """年表（図）。1件＝いつ・線の上の場所・何が・効き。過ぎた物（until が day より前）は出さない。"""
-    w, j, rows = PW[lang], LI[lang], plan_items(day)
+    """「これからどうなる？」のはじめの画面: 答え1行・近い順の5つ（いつ／何が変わる／稼ぎはどうなる）・残りとくわしい事は「全部の予定を見る」の中。過ぎた物（until が day より前）は出さない。
+    when_*・short_*＝表の1行に入る短い言い方（無い行は、くわしい方の字を使う）。"""
+    w, rows = PW[lang], plan_items(day)
     if not rows:
         return ""
-    y0, y1 = min(int(x["date"][:4]) for x in rows), max(int(x["until"][:4]) for x in rows)
-    n = y1 - y0 + 1
-    ys = "".join("<i>%s</i>" % esc(w["y"].format(y=y)) for y in range(y0, y1 + 1))
-    o = ['<section class="sim-plan" id="plan" style="--n:%d">' % n, '<h2 class="sim-h2">%s</h2>' % esc(w["h"]), '<p class="sim-plan-lead">%s</p>' % esc(w["lead"])]
-    used = [k for k in ("up", "down", "both", "rule") if any(x["effect"] == k for x in rows)]
-    o.append('<p class="sim-plan-keys"><b>%s</b>%s</p>' % (esc(w["eff"]), "".join('<span class="sim-eff e-%s"><i aria-hidden="true">%s</i>%s</span>' % (k, PLAN_EFF[k][0], esc(PLAN_EFF[k][j])) for k in used)))
-    o.append('<div class="sim-plan-ax" aria-hidden="true"><span></span><span class="yr">%s</span><span></span><span></span></div>' % ys)
-    o.append('<ol class="sim-plan-l">')
-    for x in rows:
-        c, kind = PLAN_KIND[x["market"]][0], PLAN_KIND[x["market"]][j]
-        a, b = _pos(x["date"], y0, n), _pos(x["until"], y0, n)
-        mark = ('<i class="bar" style="left:%.2f%%;width:%.2f%%"></i>' % (a, b - a)) if x["until"] != x["date"] else '<i class="dot" style="left:%.2f%%"></i>' % a
-        o.append('<li data-until="%s" style="--c:%s"><div class="w"><b>%s</b><span class="k">%s</span></div>'
-                 '<div class="tk" role="img" aria-label="%s"><span class="ln">%s</span><span class="yr" aria-hidden="true">%s</span></div>'
-                 '<div class="b"><h3>%s</h3><p>%s</p><a href="%s" target="_blank" rel="noopener" title="%s">%s ↗</a></div>'
-                 '<div class="e e-%s"><span class="sim-eff e-%s"><i aria-hidden="true">%s</i>%s</span><p>%s</p></div></li>'
-                 % (x["until"], c, esc(x["date_text_" + lang]), esc(kind), attr(w["aria"].format(y0=y0, y1=y1, w=x["date_text_" + lang])), mark, ys,
-                    esc(x["title_" + lang]), esc(x["what_" + lang]), attr(x["source_url"]), attr(x["source_title"]), esc(w["src"]),
-                    x["effect"], x["effect"], PLAN_EFF[x["effect"]][0], esc(PLAN_EFF[x["effect"]][j]), esc(x["effect_" + lang])))
-    o.append("</ol>")
-    c, kind = PLAN_KIND["需給調整"][0], PLAN_KIND["需給調整"][j]
-    o.append('<div class="sim-plan-u" style="--c:%s"><p class="t"><b>%s</b><span class="k">%s</span></p><p><b>%s</b>（%s）<br>%s</p></div>'.replace("（%s）", " (%s)" if lang == "en" else "（%s）")
-             % (c, esc(w["undated"]), esc(kind), esc(w["ut"]), esc(w["uw"]), esc(w["ud"])))
     y, m, dd = (int(t) for t in max(x["checked"] for x in rows).split("-"))
     ds = "%s %d, %d" % (MN[m - 1], dd, y) if lang == "en" else w["d"] % (y, m, dd)
-    o.append('<p class="sim-plan-n">%s</p>' % esc(w["note"].format(d=ds)))
-    o.append('<p class="sim-plan-go"><a class="sim-btn" target="_top" href="%s">%s →</a></p>' % (CROSS[lang][1], esc(w["flash"])))
-    o.append("</section>")
+    o = ['<section class="sim-plan" id="plan">', '<p class="sim-a1">%s</p>' % plan_answer(lang, rows), '<div class="sim-card">', '<p class="pl-h" aria-hidden="true">%s</p>' % "".join("<span>%s</span>" % esc(x) for x in w["c"]), '<ol class="pl-t">']
+    for x in rows[:PLAN_TOP]:
+        o.append('<li data-until="%s"><span class="w">%s</span><a href="#p-%s">%s</a><span class="e">%s</span></li>'
+                 % (x["until"], esc(x.get("when_" + lang) or x["date_text_" + lang]), x["id"], esc(x["title_" + lang]), esc(x.get("short_" + lang) or x["effect_" + lang])))
+    o += ["</ol>", "</div>", '<details class="sim-read"><summary>%s</summary>' % esc(w["more"]), '<ol class="pl-l">']
+    for x in rows:
+        o.append('<li id="p-%s" data-until="%s"><p class="w">%s</p><div><h3>%s</h3><p>%s</p><p><b>%s</b> %s <a href="%s" target="_blank" rel="noopener" title="%s">%s ↗</a></p></div></li>'
+                 % (x["id"], x["until"], esc(x["date_text_" + lang]), esc(x["title_" + lang]), esc(x["what_" + lang]), esc(w["eff"]), esc(x["effect_" + lang]), attr(x["source_url"]), attr(x["source_title"]), esc(w["src"])))
+    o.append('<li><p class="w">%s</p><div><h3>%s</h3><p>%s</p></div></li>' % (esc(w["uw"]), esc(w["ut"]), esc(w["ud"])))
+    o += ["</ol>", '<p class="pl-n">%s <a target="_top" href="%s">%s →</a></p>' % (esc(w["note"].format(d=ds)), CROSS[lang][1], esc(w["flash"])), "</details>",
+          '<p class="sim-foot"><span class="t">%s</span> <span class="sim-upd"></span></p>' % esc(w["foot"]), "</section>"]
     return "\n".join(o)
 
 

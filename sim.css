@@ -136,47 +136,36 @@ body .article-header.c56head.sim-top h1 .sim-h1s{display:inline-block;font-size:
 body .article-header.c56head.sim-top .sim-intro{margin:4px 0 0!important;font-size:15.5px!important;line-height:1.75!important;color:#24304A!important}
 body.article-page .sim-h2,.sim-h2{margin:26px 0 10px;padding:0;border:0;font-family:var(--m-cjk);font-size:clamp(19px,2vw,24px);line-height:1.45;font-weight:900;color:#0B1530}
 .sim-h2::before,.sim-h2::after{display:none!important}
-.sim-h2#where{width:min(1040px,calc(100vw - var(--sim-rail) - 48px));margin:40px auto 0;padding:0;box-sizing:border-box;scroll-margin-top:130px}
 .sim-f-area,.sim-f-wide{flex:1 1 100%}
-/* --- 年表（これから） --- */
-.sim-plan{width:min(1180px,calc(100vw - var(--sim-rail) - 48px));margin:14px auto 0;font-family:var(--m-cjk);color:#0B1530}
-.sim-plan p{margin:0}
-.sim-plan .sim-h2{margin-top:10px}
-.sim-plan-lead{font-size:15px;line-height:1.75;color:#24304A}
-.sim-plan-keys{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:10px 0 12px!important;font-size:13.5px}
-.sim-eff{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;font-size:13.5px;line-height:1.5;font-weight:800;background:#FFF1DC;color:#8A4B00;box-shadow:inset 0 0 0 1.5px #E9A94A}
-.sim-eff i{font-style:normal;font-size:11px;letter-spacing:-.1em}
-.sim-eff.e-up{background:#E3F6EC;color:#0B6B45;box-shadow:inset 0 0 0 1.5px #55B98A}
-.sim-eff.e-down{background:#FDEAE8;color:#A32018;box-shadow:inset 0 0 0 1.5px #E58A82}
-.sim-eff.e-rule{background:#EFEAFB;color:#4C1D95;box-shadow:inset 0 0 0 1.5px #A78BDA}
-.sim-plan-ax,ol.sim-plan-l>li{display:grid;grid-template-columns:178px 260px minmax(0,1fr) 300px;gap:0 20px}
-.sim-plan .yr{display:flex}
-.sim-plan .yr i{flex:1 1 0;font-style:normal;font-size:12.5px;line-height:1.5;font-weight:700;color:#4A5568;text-align:left;padding-left:4px;border-left:1px solid #B7C2D3}
-.sim-plan-ax{padding:0 14px}
-ol.sim-plan-l{list-style:none;margin:0;padding:0;border:1px solid #DCE6FA;border-radius:14px;background:#fff;overflow:hidden}
-ol.sim-plan-l>li{margin:0;padding:14px;border-left:6px solid var(--c);border-top:1px solid #E3EAF6}
-ol.sim-plan-l>li[hidden]{display:none}
-ol.sim-plan-l>li:first-child{border-top:0}
-ol.sim-plan-l>li::before{content:none}
-ol.sim-plan-l>li:nth-child(even){background:#FAFCFF}
-.sim-plan .w b{display:block;font-size:15px;line-height:1.5;font-weight:900}
-.sim-plan .k{display:inline-block;margin-top:5px;padding:1px 9px;border-radius:6px;background:var(--c);color:#fff;font-size:12px;line-height:1.7;font-weight:800}
-.sim-plan .tk{position:relative;align-self:stretch;min-height:44px;margin:-14px 0;background:repeating-linear-gradient(90deg,#DCE3EE 0 1px,transparent 1px calc(100%/var(--n)))}
-.sim-plan .tk .yr{display:none}
-.sim-plan .tk .ln{position:absolute;left:0;right:0;top:36px;height:4px;border-radius:2px;background:#E3EAF6}
-.sim-plan .tk .bar{position:absolute;top:-6px;height:16px;border-radius:8px;background:var(--c)}
-.sim-plan .tk .dot{position:absolute;top:-7px;width:18px;height:18px;margin-left:-9px;box-sizing:border-box;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px var(--c)}
-.sim-plan .b h3{margin:0 0 3px;padding:0;border:0;font-size:16.5px;line-height:1.45;font-weight:900;color:#0B1530}
-.sim-plan .b h3::before,.sim-plan .b h3::after{content:none}
-.sim-plan .b p,.sim-plan .e p{font-size:14px;line-height:1.7;color:#24304A}
-.sim-plan .e p{margin-top:5px}
-.sim-plan .b a{display:inline-flex;align-items:center;min-height:28px;font-size:12.5px;font-weight:700;color:var(--sim-blue);text-decoration:underline}
-.sim-plan-u{display:grid;grid-template-columns:184px minmax(0,1fr);gap:4px 20px;margin:12px 0 0;padding:14px 14px 14px 18px;border:2px dashed #B7C2D3;border-radius:14px;background:#fff;font-size:14px;line-height:1.7;color:#24304A}
-.sim-plan-u .t b{display:block;font-size:15px;font-weight:900;color:#0B1530}
-.sim-plan-n{margin:10px 0 0!important;font-size:13px;line-height:1.75;color:#4A5568}
-.sim-plan-go{margin:12px 0 0!important}
-@media(max-width:1000px){.sim-plan-ax{display:none}ol.sim-plan-l>li{grid-template-columns:minmax(0,1fr);gap:8px}.sim-plan .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.sim-plan .k{margin:0}.sim-plan .tk{margin:0;min-height:42px}.sim-plan .tk .ln{top:10px}.sim-plan .tk .yr{display:flex;position:absolute;left:0;right:0;bottom:0}.sim-plan .tk .yr i{border-left:0;font-size:11.5px}.sim-plan-u{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){body .article-header.c56head.sim-top,body .article-header.c56head.sim-top.sim-wide{padding:6px 14px 0!important;width:auto!important}body .sim-bar>nav[data-scix-breadcrumb]{width:auto!important;padding:10px 14px 0!important}body .article-header.c56head.sim-top .header-upd{border:0!important;padding-left:0!important}body .article-header.c56head.sim-top .header-meta::before{content:"";order:1;flex-basis:100%;height:0}body .article-header.c56head.sim-top .header-meta>:is(.header-date,.header-upd){order:2}body .article-header.c56head.sim-top .sim-intro{font-size:14px!important}.sim-plan{width:auto;margin:10px 12px 0}ol.sim-plan-l>li{padding:11px 11px 12px}.sim-h2#where{width:auto;padding:0 14px;margin-top:30px}.sim-plan-go .sim-btn{width:100%}}
+/* --- 「これからどうなる？」: 答え1行・近い順の表・畳んだ全部の予定。幅は「どこに建てるか」の図とそろえる --- */
+.sim-plan,.sim-h2#where{box-sizing:border-box;width:min(1528px,calc(100vw - var(--sim-rail) - 32px));margin:0 auto;font-family:var(--m-cjk);color:#0B1530}
+.sim-h2#where{margin-top:22px;padding:0 2px;scroll-margin-top:130px}
+.sim-plan :is(p,ol,h3){margin:0;padding:0}
+.sim-plan .sim-a1 strong.tx{font-size:28px;line-height:1.3}
+.sim-plan ol{list-style:none}.sim-plan ol>li{margin:0}.sim-plan ol>li::before{content:none}.sim-plan li[hidden]{display:none}
+.pl-h,.pl-t>li{display:grid;grid-template-columns:minmax(0,22fr) minmax(0,36fr) minmax(0,42fr);gap:0 20px;align-items:center}
+.sim-plan .pl-h{padding-bottom:7px;font-size:13px;line-height:1.5;font-weight:700;color:#4A5568}
+.pl-t>li{min-height:50px;padding:5px 0;border-top:1px solid #DDE3EC;font-size:16px;line-height:1.45}
+.pl-t .w{font-weight:800}.pl-t .e{font-weight:600;color:#24304A}
+.pl-t a{font-weight:900;color:var(--sim-blue);text-decoration:underline;text-underline-offset:3px}
+.pl-l{border-radius:14px;background:#fff}
+.pl-l>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 20px;padding:14px 18px;border-top:1px solid #DDE3EC;font-size:14.5px;line-height:1.75;color:#24304A;scroll-margin-top:90px}
+.pl-l>li:first-child{border-top:0}.pl-l>li:target{background:var(--sim-soft)}
+.pl-l .w{font-weight:800;color:#0B1530}
+.sim-plan .pl-l h3{border:0;font-size:16.5px;line-height:1.5;font-weight:900;color:#0B1530}.pl-l h3::before,.pl-l h3::after{content:none}
+.sim-plan :is(.pl-l,.pl-n) a{font-weight:700;color:var(--sim-blue);text-decoration:underline;text-underline-offset:3px}
+.sim-plan .pl-n{padding:10px 2px;font-size:13px;line-height:1.75;color:#4A5568}
+@media(max-width:767px){.sim-plan,.sim-h2#where{width:auto;margin:0 12px}.sim-h2#where{margin-top:20px}.sim-plan .sim-a1 strong.tx{font-size:19px;white-space:normal}html[lang="en"] .sim-plan .sim-a1 strong.tx{font-size:23px}
+.sim-plan .pl-h{display:none}.pl-t>li{grid-template-columns:minmax(0,1fr);gap:1px;padding:9px 0;font-size:15px}.pl-t>li:first-child{border-top:0}.pl-t .w{font-size:13px;color:#4A5568}.pl-t a{display:block;padding:2px 0;font-size:16px}
+.pl-l>li{grid-template-columns:minmax(0,1fr);padding:12px 14px}}
+@media(min-width:768px) and (max-width:1023px){.pl-t>li{font-size:14.5px}.sim-plan .pl-t .w{font-size:14px}}
+@media(max-width:1023px){.sim-plan .sim-a1{padding-bottom:10px}}
+/* 「どこに建てるか」: 文1つと図1つ */
+.sim-plan~.c56top{padding-top:0!important}
+.sim-plan~.c56top details.sim-open>summary{justify-content:flex-start;min-height:40px;padding:4px 2px;border:0;background:none;box-shadow:none;font-size:14px}.sim-plan~.c56top .sim-open-i{padding:0;background:none;color:var(--sim-blue)}
+.sim-plan~.c56top>h3.c56msgtop:has(+figure.c56big){width:auto;max-width:none;margin:2px 2px 10px;transform:none;font-size:17px}
+.sim-plan~.c56top>figure.c56fig.c56big{width:auto!important;max-width:1180px;margin:0!important;transform:none}
+@media(max-width:700px){body .article-header.c56head.sim-top,body .article-header.c56head.sim-top.sim-wide{padding:6px 14px 0!important;width:auto!important}body .sim-bar>nav[data-scix-breadcrumb]{width:auto!important;padding:10px 14px 0!important}body .article-header.c56head.sim-top .header-upd{border:0!important;padding-left:0!important}body .article-header.c56head.sim-top .header-meta::before{content:"";order:1;flex-basis:100%;height:0}body .article-header.c56head.sim-top .header-meta>:is(.header-date,.header-upd){order:2}body .article-header.c56head.sim-top .sim-intro{font-size:14px!important}ol.sim-plan-l>li{padding:11px 11px 12px}.sim-plan-go .sim-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){[class*="sim-"],[class*="sim-"]::after,.sim-map .sim-a{transition:none!important}}
 @media print{.sim-panel{display:none!important}}
 
