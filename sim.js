@@ -165,6 +165,11 @@
   // ---- 「これからどうなる？」の表: 過ぎた予定を隠す（組み直しを待たずに落ちる）
   var now = new Date(), today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
   document.querySelectorAll('.sim-plan [data-until]').forEach(function (x) { if (x.getAttribute('data-until') < today) x.hidden = true; });
+  // はじめの画面の表は、過ぎた分だけ次の予定を出して、いつも同じ数（data-n）にする
+  document.querySelectorAll('.sim-plan .pl-t').forEach(function (t) {
+    var left = +t.getAttribute('data-n') || 5;
+    t.querySelectorAll('li').forEach(function (x) { x.hidden = x.getAttribute('data-until') < today || left < 1; if (!x.hidden) left -= 1; });
+  });
   // 予定の表の題を押すと、畳んである全部の予定を開いて、その予定の所へ（住所の #p-… で来た時も）
   function openPlan() { var m = /^#p-[\w-]+$/.exec(location.hash), e = m && document.getElementById(m[0].slice(1)), d = e && e.closest('details'); if (d && !d.open) { d.open = true; e.scrollIntoView(); } }
   if (document.querySelector('.sim-plan')) { window.addEventListener('hashchange', openPlan); openPlan(); document.querySelector('.sim-plan').addEventListener('click', function (e) { var a = e.target.closest('.pl-t a'); if (a && a.hash === location.hash) { e.preventDefault(); location.hash = ''; location.hash = a.hash; } }); }
