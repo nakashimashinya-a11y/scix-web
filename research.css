@@ -71,7 +71,8 @@ figure.fl-v .fl-road b{color:var(--sim-blue);font-weight:800;text-decoration:und
 /* 大きい図は、狭い画面では横に送る（字を9px以上に） */
 .fl-xs{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 @media(min-width:1024px){
-.fl-v .sim-two{height:clamp(330px,calc(100vh - var(--sim-top) - 218px),600px)}
+.fl-v .sim-two{grid-template-rows:minmax(0,1fr);height:clamp(330px,calc(100vh - var(--sim-top) - 222px),600px)}
+.fl-v .sim-card{min-height:0}
 .fl-ln{position:relative}
 figure.sim-v .fl-ln svg{position:absolute;inset:0;height:100%}
 .fl-pn.cd{display:none!important}
