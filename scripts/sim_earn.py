@@ -318,6 +318,50 @@ def note(lang, d):
     return W[lang]["note"].format(c0=rnd(min(c)), c1=rnd(max(c)), e0="%.2f" % (min(c) / 100), e1="%.2f" % (max(c) / 100))
 
 
+# 数え方の細かい所（「試算する」の「数え方」の中の箇条。2026-12-27 に /research/earnings の頁から移した文のうち、ほかの頁に無かった物）
+HOW = {
+    "ja": ["待機の代金は、待機を売るだけの額です。待機中に指示で電気を出すと、この額より少なくなります。",
+           "一次調整力は、専用線が無くても出せる「オフライン」の枠です。複合商品は、一次調整力・二次調整力②・三次調整力①の3つに、1つの値段でまとめて申し込む形です。二次・三次調整力は、二次調整力②・三次調整力①・三次調整力②を別々に出した分の合計です。どれも、アグリゲーター（電池をまとめて動かす会社）の「簡易指令」というしくみが要ります。",
+           "卸電力市場を外すと、毎日すべての時間を待機に出したとして数えます。卸電力市場だけにすると、毎日1回、安い時間に充電し、高い時間に放電したとして数えます（待機を売らないので、4時間ぶんを使い切ります）。",
+           "待機のための電気代は、待機に出した日は毎日引いています。棒の中では、選んだ市場のうち、その月にいちばん大きい色から引いています。量と単価は「数式」の頁にあります。",
+           "一次調整力は、その管区に申し込みが1つも無い時間もあります。その時も、前もって見えていた値段で申し込み、一緒に買われる地域で通る時だけ、その値段で数えます。",
+           "「充電しながら待機も売る」を「やらない」にすると、充電している時間は待機に出さない形で数え直した額になります。卸電力市場と、待機の市場を両方入れた時だけ変わります。",
+           "「手元に残る額」は、売上から、送電の料金・再エネ賦課金・取引所の手数料・止まる日（点検や故障）の分・待機のための電気代を引いた額です。アグリゲーターへの手数料・保守・保険・土地代・税・建てるお金は引いていません。容量市場からは何も引いていません。送電の料金は、市場に出さなくても毎月かかるので、選ぶ市場が少ないと、0より小さくなる月や管区があります。"],
+    "en": ["Standby revenue is the payment for standing by only. If the battery is told to deliver electricity while on standby, the amount would be lower than shown.",
+           "Primary reserve here is the “offline” slot, which needs no dedicated line. The composite product is one bid at one price for three kinds of standby: primary reserve, secondary reserve 2 and tertiary reserve 1. Secondary / tertiary is the total of secondary reserve 2, tertiary reserve 1 and tertiary reserve 2, each sold separately. All of them need the simplified dispatch system of an aggregator (a company that runs batteries as a group).",
+           "With the wholesale market off, every hour of every day goes to standby. With only the wholesale market on, the battery charges once a day in cheap hours and discharges in dear hours (it uses the full 4 hours, as it sells no standby).",
+           "The electricity cost for standby is deducted for every day with standby. In the bars, it is taken from whichever chosen market is largest that month. The quantity and price are on the Formulas page.",
+           "In some hours an area has no primary reserve bids of its own. We still bid at a price based on what was already published, and count it at that price only when it clears in the group of areas that buy together.",
+           "Set “Sell standby while charging” to “No” to see the amount when the battery offers no standby during the hours it charges. It only changes the figure when the wholesale market and at least one standby market are both on.",
+           "“Left in hand” is revenue minus grid charges, the renewable energy surcharge, exchange fees, days out of service (inspection or faults) and the electricity cost for standby. Aggregator fees, maintenance, insurance, land, taxes and the cost of building are not deducted, and nothing is deducted from the capacity market. Grid charges are due every month even with no sales, so with few markets chosen the figure can fall below zero in some months and areas."],
+    "zh": ["待命的收入只是出售待命所得的金额。如果在待命期间按指令放电，金额会低于这里显示的数字。",
+           "一次调频是不需要专用线路也能参加的“离线”名额。复合商品是用一个价格，同时申报一次调频、二次调频②、三次备用①这三种待命。二次・三次备用是二次调频②、三次备用①、三次备用②分别出售的合计。这些都需要聚合商（把多个电池一起运行的公司）的“简易指令”系统。",
+           "关闭批发电力市场时，按每天所有时间都用于待命来计算。只打开批发电力市场时，按每天一次、在便宜的时间充电、在贵的时间放电来计算（因为不出售待命，所以用满4小时的电量）。",
+           "待命所需的电费，在有待命的日子每天都扣除。在条形图中，从所选市场里当月金额最大的颜色中扣除。用量和单价见“公式”页。",
+           "有些时间，某个分区连一份一次调频的申报都没有。这时也按事先能看到的价格申报，只有在一起采购的地区中能成交时，才按该价格计算。",
+           "把“充电时也出售待命”设为“不做”，就会显示充电的时间不出售待命时重新计算的金额。只有同时打开批发电力市场和至少一个待命的市场时，数字才会改变。",
+           "“到手金额”是从销售额中扣除输电费用、可再生能源附加费、交易所手续费、停运日（检修或故障）的部分以及待命所需电费后的金额。没有扣除付给聚合商的手续费、维护、保险、土地费用、税和建设费用。容量市场的收入没有扣除任何费用。输电费用即使不参加市场也每月都要支付，所以选择的市场较少时，有些月份或分区会低于0。"],
+}
+SOURCES = ["https://www.eprx.or.jp/information/results.php", "https://www.jepx.jp/", "https://www.occto.or.jp/market-board/market/"]
+
+
+def dataset(lang, d):
+    """「試算する」の頁の頭に入れる、数の元（data.json）の構造化データ（検索の機械が読む字）。"""
+    base, w = "https://www.scix.co.jp", {
+        "ja": ("管区ごとの、蓄電所の毎月の売上", "2MW・8MWh の蓄電所1基が、9つの管区で毎月いくら売り上げるかを当社が計算しました（全部の市場に出した場合・料金を引く前・税抜）。一次調整力・複合商品・二次・三次調整力・卸電力市場・容量市場の入り切りで変わる額も入っています。EPRX・JEPX・OCCTO の公表データから毎月更新。",
+               "日本（9つの管区）", "EPRX・JEPX・OCCTO の公表データから当社が計算（2MW・8MWh の蓄電所1基・料金を引く前）", "サイエンスエックス", "出典: サイエンスエックス「%s」%s"),
+        "en": ("Monthly revenue of a battery storage plant in Japan, by grid area", "What one 2MW / 8MWh battery storage plant earns each month in each of Japan's nine grid areas, by market. Our calculation, before charges, excluding tax, updated monthly.",
+               "Japan (9 grid areas)", "Calculated by ScienceX from EPRX, JEPX and OCCTO published data (one 2MW / 8MWh plant, before charges)", "Science X Inc.", "Source: ScienceX, “%s”, %s"),
+        "zh": ("日本各分区储能电站的每月销售额", "本公司计算的一座2MW・8MWh储能电站在日本9个分区每月的销售额（按市场分别列出，扣除费用之前，不含税）。根据EPRX、JEPX、OCCTO的公开数据每月更新。",
+               "日本（9个分区）", "本公司根据EPRX、JEPX、OCCTO的公开数据计算（一座2MW・8MWh储能电站，扣除费用之前）", "Science X Inc.", "来源：ScienceX“%s”%s")}[lang]
+    url, org = base + BASE_PATH[lang], {"@type": "Organization", "name": w[4], "url": base + "/"}
+    o = {"@context": "https://schema.org", "@type": "Dataset", "@id": url + "#dataset", "name": w[0], "description": w[1], "url": url, "inLanguage": lang, "creator": org, "publisher": org,
+         "isAccessibleForFree": True, "dateModified": (d.get("built_at") or d["months"][-1])[:10], "temporalCoverage": "%s/%s" % (d["months"][0], d["months"][-1]),
+         "spatialCoverage": {"@type": "Place", "name": w[2]}, "measurementTechnique": w[3], "isBasedOn": SOURCES,
+         "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": base + "/research/earnings/data.json"}], "creditText": w[5] % (w[0], url)}
+    return '<script type="application/ld+json" data-sim-dataset>%s</script>' % json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
 # ---------------------------------------------------------------- 地図
 # 名前と額の字の置き場（x, y, 引き出し線の先か None）。形は scripts/data/sim_map.json（今までの図1 と同じ形）
 LAB = [(262, 80, None), (255, 126, None), (238, 196, (200, 190)), (204, 240, (155, 200)), (96, 134, (137, 166)),
@@ -389,8 +433,8 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
            % (esc(w["bars_h"]), lg, "".join(li), esc(w["ref"])),
            '<p class="sim-real"><b>%s</b> %s <a target="_top" href="%s-actuals">%s →</a></p>' % (esc(w["real"]), esc(w["real_s"]), BASE_PATH[lang], esc(w["real_l"])),
            '<div class="sim-detail" hidden></div>',
-           '<details class="sim-open sim-how"><summary>%s</summary><p class="c56ft">%s</p><p class="c56ft">%s</p><p class="c56ft">%s</p></details>'
-           % (open_summary(esc(w["how"]), lang), esc(note(lang, d)), esc(w["shikoku"]), esc(w["src"])),
+           '<details class="sim-open sim-how"><summary>%s</summary><p class="c56ft">%s</p><p class="c56ft">%s</p><ul class="c56notes">%s</ul><p class="c56ft">%s</p></details>'
+           % (open_summary(esc(w["how"]), lang), esc(note(lang, d)), esc(w["shikoku"]), "".join("<li>%s</li>" % esc(x) for x in HOW[lang]), esc(w["src"])),
            '<p class="sim-sr">%s</p>' % esc(w["aria"].format(m=ym_label(ym, lang), vals=vals_t)),
            '<script type="application/json" class="sim-text">%s</script>' % json.dumps(text, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
            "</div>", "</figure>"]
