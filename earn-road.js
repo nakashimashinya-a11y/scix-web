@@ -504,7 +504,7 @@
       var day = document.getElementById('f56-day');
       if (day && typeof window.MutationObserver === 'function') {
         var was = day.getAttribute('data-a'), picked = false;   // 読み手が板か地図を触った後の替わりだけ、持ち越す管区として覚える
-        ['click', 'change'].forEach(function (v) { day.addEventListener(v, function (e) { if (e.target && e.target.closest && e.target.closest('.dy-a,.sim-map [data-i]')) picked = true; }, true); });
+        ['click', 'change'].forEach(function (v) { day.addEventListener(v, function (e) { if (e.target && e.target.closest && e.target.closest('.sim-map [data-i]')) picked = true; }, true); });
         try {
           new window.MutationObserver(function () { var v = day.getAttribute('data-a'), i = parseInt(v, 10); if (v !== was) { was = v; if (i >= 0 && i < AREAS.length) set(i, picked); } }).observe(day, { attributes: true, attributeFilter: ['data-a'] });
         } catch (e) { /* 見られなくても帯はそのまま */ }
