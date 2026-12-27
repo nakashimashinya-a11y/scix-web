@@ -457,7 +457,14 @@ def plan(lang, day=None):
 
 
 SCRIPTS = '<script src="/sim.js" defer></script>'
-SCRIPTS_TOOL = '<script src="/sim.js" defer></script>\n<script src="/sim-earn.js" defer></script>'
+def _ver(name):
+    """台本の中身の印（前に来た人のブラウザに残る古い台本と、新しい頁が混ざらないように、住所に付ける）。"""
+    import hashlib
+    with open(os.path.join(ROOT, name), "rb") as fh:
+        return "/%s?v=%s" % (name, hashlib.md5(fh.read()).hexdigest()[:8])
+
+
+SCRIPTS_TOOL = '<script src="/sim.js" defer></script>\n<script src="%s" defer></script>' % _ver("sim-earn.js")
 
 
 def load():
