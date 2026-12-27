@@ -2514,6 +2514,7 @@
     c.async = true; c.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
     document.head.appendChild(c);
   }
-  if (document.readyState === 'complete') clarityTag(); else window.addEventListener('load', clarityTag);
+  // 頁の字が出た時に読む（絵まで待つと、すぐ帰った人が抜ける）。LinkedIn の側は先に登録した同じ合図で動くので、印はもう付いている。load は念のための2回目（2度は読まない）
+  if (document.readyState !== 'complete') { document.addEventListener('DOMContentLoaded', clarityTag); window.addEventListener('load', clarityTag); } else clarityTag();
 
 })();
