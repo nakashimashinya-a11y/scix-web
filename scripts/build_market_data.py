@@ -1046,6 +1046,68 @@ def section_size(x, lang):
 """
 
 
+def coming_year(today):
+    """「何年に動き出す」の年。10月からは次の年を出す（1〜9月は今の年）。"""
+    return today.year + 1 if today.month >= 10 else today.year
+
+
+def year_stats(ps, today):
+    """その年（1月〜12月）のうちに運転開始の予定の案件の数。もう運転している案件と、予定の月が過ぎた案件は入れない。"""
+    y, ym0 = coming_year(today), today.strftime("%Y-%m")
+    w = [p for p in ps if (p.get("codYm") or "")[:4] == str(y) and p["codYm"] >= ym0 and not p.get("live")]
+    return {"y": y, "n": len(w), "q": Counter((int(p["codYm"][5:7]) - 1) // 3 for p in w),
+            "area": Counter(p.get("area") for p in w if p.get("area")), "pref": Counter(p.get("pref") for p in w if p.get("pref")),
+            "scheme": Counter(p.get("scheme") or "確認中" for p in w)}
+
+
+YEAR_MIN = 20       # 1年の件数がこれ未満なら段を出さない
+YEAR_KEEP = 5       # 5件より少ない管内は「その他」にまとめる（管内×年度の表と同じ）
+YEAR_ENTRY = {2027: "by-2028-03"}   # その年の案件が並ぶ、蓄電所マーケットの入口の頁（在る年だけ。無い年はつながない）
+
+
+def section_year(ps, s, today, lang):
+    """「◯年に動き出す予定の売り案件」の段（3か月ごと・管内ごと・取得の形の棒。日・英）。数は公開の一覧だけ・価格や案件名は出さない。"""
+    t = year_stats(ps, today)
+    if t["n"] < YEAR_MIN:
+        return ""
+    y, n, ja = t["y"], t["n"], lang == "ja"
+    H = '<h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">'
+    qn = ["1〜3月", "4〜6月", "7〜9月", "10〜12月"] if ja else ["Jan–Mar", "Apr–Jun", "Jul–Sep", "Oct–Dec"]
+    q = [(qn[i], t["q"][i]) for i in range(4) if t["q"][i]]
+    area, _small = merge_small(t["area"], YEAR_KEEP)
+    top = t["pref"].most_common(2)
+    lead = top and top[0][1] >= YEAR_KEEP and (len(top) < 2 or top[0][1] > top[1][1])
+    L = lambda kind, pairs: pairs if ja else [(_en_label(kind, k), v) for k, v in pairs]
+    if ja:
+        head_, h2 = "動き出す年", f"{y}年に動き出す予定の売り案件は{n}件"
+        txt = (f"運転開始の予定の月が決まっている{s['ym_known']}件のうち、{y}年の1月から12月までに動き出す予定の案件です。"
+               + (f"県では、{_esc(top[0][0])}が{top[0][1]}件でいちばん多くなっています。" if lead else "") + "予定の月は、売りに出している会社の資料にある日付です。")
+        names = ("3か月ごと", "管内ごと", "取得の形")
+        note = f"上の図の「年度」は4月はじまりですが、ここは1月から12月までの1年で数えています。{YEAR_KEEP}件より少ない管内は「その他」にまとめました。当社の観測で、市場全体の数ではありません。"
+    else:
+        head_, h2 = "Start year", f"{n} listed projects plan to start operating in {y}"
+        txt = (f"Of the {s['ym_known']} projects with a planned operation month, these plan to start between January and December {y}. "
+               + (f"By prefecture, {_esc(_en_label('pref', top[0][0]))} has the most, with {top[0][1]}. " if lead else "") + "The planned months come from the sellers&rsquo; documents.")
+        names = ("By quarter", "By grid area", "By structure")
+        note = f"The chart above uses Japanese fiscal years, which start in April; this one uses the calendar year. Grid areas with fewer than {YEAR_KEEP} projects are grouped as &ldquo;Other&rdquo;. These are ScienceX&rsquo;s own listings, not the whole Japanese market."
+    ent = YEAR_ENTRY.get(y)
+    link = ("" if not ent else
+            f'  <p style="margin-top:12px;font-weight:700"><a href="https://dealroom.scix.co.jp/catalog/cod/{ent}" target="_top">{y + 1}年3月までに動き出す見込みの案件を、1件ずつ見る →</a></p>\n' if ja else
+            f'  <p style="margin-top:12px;font-weight:700"><a href="https://dealroom.scix.co.jp/en/catalog/cod/{ent}" target="_top">See the projects expected to start by March {y + 1} &rarr;</a></p>\n')
+    return f"""<section class="md" id="start-{y}"><div class="container">
+  <div class="section-label">{head_}</div>
+  <h2 class="md-h">{h2}</h2>
+  <p class="md-lead">{txt}</p>
+  <div class="md-grid">
+    <div>{H}{names[0]}</h3>{bar_rows(q, n, lang=lang)}
+      {H.replace("margin-bottom:6px", "margin:14px 0 6px")}{names[2]}</h3>{bar_rows(L("scheme", t["scheme"].most_common()), n, lang=lang)}</div>
+    <div>{H}{names[1]}</h3>{bar_rows(L("area", area), n, lang=lang)}</div>
+  </div>
+  <p class="md-note">{note}</p>
+{link}</div></section>
+"""
+
+
 def section_lead_by_scheme(x, s, lang):
     J = lang == "ja"
     n, k = x["n"], x["n_lead"]
@@ -1353,7 +1415,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
       <h3 style="font-size:.95rem;color:var(--navy);margin:14px 0 6px">月数の起点</h3>{bar_rows(basis_pairs, len(s['lead']))}</div>
   </div>
 </div></section>
-{section_lead_by_scheme(x, s, "ja")}
+{section_year(ps, s, today, "ja")}{section_lead_by_scheme(x, s, "ja")}
 {weekly_section_ja(weekly, generated)}
 <section class="md"><div class="container">
   <div class="section-label">新着</div>
@@ -1869,7 +1931,7 @@ def render_en_market(ps, today, generated, weekly=(), nd=None, cs=None):
       {H3B}Start point of the months</h3>{bar_rows(basis_pairs, len(s['lead']), lang="en")}</div>
   </div>
 </div></section>
-{section_lead_by_scheme(x, s, "en")}
+{section_year(ps, s, today, "en")}{section_lead_by_scheme(x, s, "en")}
 {weekly_section_en(weekly, generated)}
 <section class="md"><div class="container">
   <div class="section-label">New listings</div>
