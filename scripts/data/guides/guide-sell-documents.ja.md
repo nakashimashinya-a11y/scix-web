@@ -7,7 +7,7 @@ h1_sub: 土地と権利・これから建てる・完成品の3つに分けた�
 description: 系統用蓄電池（蓄電所）を売る会社が、買い手に出す資料を、売る形ごとに一覧にしました。土地と権利で7つ、これから建てる形で4つを追加、完成品で9つです。どこで手に入るか、買い手が何を見るか、先に来る期限、最初に入れる3つまでを1ページで。
 columns: column-project-price-seller, column-bess-buyer-questions, column-bess-buyer-questions-grid, column-bess-buyer-questions-land, column-bess-buyer-questions-equipment, column-bess-buyer-questions-operating, column-options, column-transfer, column-trading
 published: 2026-12-24
-modified: 2026-12-26
+modified: 2026-12-27
 ---
 
 ## @lead
@@ -69,7 +69,7 @@ PCS は、直流（電池の電気）と交流（電線の電気）を変える�
 
 **機器を替える時は、先に電力会社へ聞きます。** 申込書の中身が変わると、もう一度の接続検討が必要なことがあります。契約申込みの後に替えると、前の申込みが取り消されることもあります。答えは、書面でもらっておきます。
 
-**契約申込みの受付の日を、資料の1枚目に書きます。** 国のガイドラインの改定案では、電力会社が2027年4月1日以降に受け付ける契約申込みから、JC-STAR の★1を取った機器が必要です（高圧と特別高圧）。JC-STAR は、通信する機器の安全を示す、国の制度のラベルです。まだ案なので、決まった中身は電力会社に確かめてください。
+**契約申込みの受付の日を、資料の1枚目に書きます。** 国のガイドラインの改定案では、電力会社が2027年4月1日以降に受け付ける契約申込みから、JC-STAR の★1を取った機器が必要です（高圧と特別高圧。通信を使わなくても、通信できる機器なら入ります）。JC-STAR は、通信する機器の安全を示す、国の制度のラベルです。まだ案なので、決まった中身は電力会社に確かめてください。
 
 more: くわしくは → [](/column-bess-buyer-questions-equipment)・[](/column-jcstar)・[](/column-buyer-structures-payment)
 
