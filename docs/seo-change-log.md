@@ -10,6 +10,7 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-27 | /column-low-voltage-utilities（日英中） | 事実の直し: オーナーの承諾書が基本なのは「6社」でなく10社とも。図1・1〜3章・答え・出典を直し、英語と中国語は説明文も直した。題は変えない |
 | 2026-12-27 | /column-balancing-stats-connections・/column-balancing-stats-tertiary2・/column-somosomo-5・/column-balancing-saturation-pumped（どれも /en/・/zh- も） | 誤りの訂正（class: body＋connections は答えの見出しと説明も・題と h1 と住所は変えていない）: 「発電機が戻った時に同じだけ戻った」は東京で合わず（112MW 減り、24日は15日より218MW 増）・枠は3月13日が411.9MW・2026年10月から北海道・東北・東京の備えの計算が変わった（広域機関 第62回 資料4 32頁）。図を1枚足した。三次②の曇りの日は「約4割多い」を公表データから数え直して1.24倍に。 |
 | 2026-12-27 | /column-aggregators・/column-aggregators-roster・/column-balancing-market・/column-eprx（どれも /en/・/zh- も） | 誤りの訂正（class: body。題・h1・住所は変えていない・zh の column-aggregators だけ説明の1句も）: 需給調整市場の取引会員は157社（11月25日）→158社（12月22日時点の一覧）、会員だけの会社は41→42社。数の元の無い「任せる持ち主が多くいます」を「任せることができます」に。図2の字も替えた。 |
 | 2026-12-27 | /column-om-downtime・/column-bess-earnings-areas・/column-buyer-structures-track・/column-day-ahead・/column-balancing-market-future（どれも /en/・/zh- も） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: 2026年3月14日から「買う量が減った」の言い切りを、減った物（蓄電池向けの枠 1,201→507MW）と増えた物（複合商品 2,754→3,822MW）に分けた。取引所の結果から当社が数えた。売上が下がった訳に枠の縮みを足した（om-downtime）。 |
