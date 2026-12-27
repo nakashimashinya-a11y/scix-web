@@ -426,7 +426,7 @@ figure.sim-dy .sim-pk .sim-pick select{width:100%;min-height:38px;border:1.5px s
 .px-r input::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--sim-blue);box-shadow:0 1px 5px rgba(11,21,48,.45)}
 @media(min-width:1024px){.sim-dy[data-mode="1"] .sim-two,.sim-dy[data-mode="2"] .sim-two{height:auto;align-items:start}.sim-dy[data-mode="1"] svg.sim-map,.sim-dy[data-mode="2"] svg.sim-map{height:clamp(300px,calc(100vh - var(--sim-top) - 230px),560px)}
 .sim-dy .sim-ch{gap:5px}.sim-dy .sim-ch button{min-height:34px}}
-@media(min-width:768px) and (max-width:1023px){.dy-ch{height:330px;flex:none}}
+@media(min-width:768px) and (max-width:1023px){.dy-ch{height:330px;flex:none}html figure .sim-pk .pk-m .sim-month select{padding:0 1px;font-size:14px;letter-spacing:-.02em}}
 /* 日・管区・市場を替えて見本や天気の行の数が替わっても、図の高さが替わらないように、行の場所を取っておく */
 .sim-dy .dy-ft .sim-keys{min-height:0}
 @media(min-width:768px){.sim-dy .dy-ft{min-height:85px}}
