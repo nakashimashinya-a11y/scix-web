@@ -886,6 +886,7 @@ body {
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/market-promo.css">
 <script src="/site-cards.js" defer></script>
+<script src="/top-tools.js" defer></script>
 </head>
 <body>
 <script src="/header.js"></script>
@@ -896,7 +897,7 @@ body {
   <div class="container">
     <div class="hm-head">
       <h1>Grid-scale battery storage projects for sale in Japan</h1>
-      <p class="hm-line"><b><a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="top-name" data-cta-target="market">Chikudensho Market</a></b>　<span class="nw"><!--S:count-->301<!--/S:count--> projects · updated <!--S:date-->2026-12-27<!--/S:date--></span>　<span class="hm-pr">Prices and documents open after free registration</span></p>
+      <p class="hm-line"><b><a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en" data-cta="top-name" data-cta-target="market">Chikudensho Market</a></b>　<span class="nw"><!--S:count-->293<!--/S:count--> projects · updated <!--S:date-->2026-12-27<!--/S:date--></span>　<span class="hm-pr">Prices and documents open after free registration</span></p>
       <p class="hm-op">Operated by ScienceX | <a class="hm-lk" target="_top" href="/en/company">Company</a> | <a class="hm-lk" target="_top" href="/en/contact">Contact</a></p>
     </div>
     <div class="hm-volts" role="group" aria-label="Filter by voltage">
@@ -919,7 +920,7 @@ body {
 <article class="sc" data-id="HV-814"><div class="sc-img" data-v="hv"><img class="art" src="/img/market/deals.svg" width="640" height="360" alt="" loading="lazy" decoding="async"><div class="sc-tl"><span class="sc-new">New</span></div></div><div class="sc-body"><h3 class="sc-name"><a class="sc-lk" target="_top" href="https://dealroom.scix.co.jp/en/catalog/HV-814" data-placement="card">High voltage project in Saitama</a></h3><div class="sc-loc">Saitama (Tokyo area)</div><div class="sc-tags"><span class="vtag hv">High voltage</span><span class="atag">Rights transfer</span><span class="atag sc-idtag">HV-814</span></div><div class="sc-spec" style="--n:3"><div><small>Output</small><b>2<i class="u"> MW</i></b></div><div><small>Capacity</small><b>8.1<i class="u"> MWh</i></b></div><div><small>Grid connection</small><b>Aug 2029</b></div></div><div class="sc-gs"><div class="bar"><i style="width:75%"></i></div><span class="now">Grid procedure: <b>Grid cost confirmed</b></span></div></div></article>
 <!--/S:cards--></div>
     <div class="hm-more">
-      <a class="hm-go" target="_top" href="https://dealroom.scix.co.jp/en">See all projects (<!--S:count-->301<!--/S:count-->) →</a>
+      <a class="hm-go" target="_top" href="https://dealroom.scix.co.jp/en">See all projects (<!--S:count-->293<!--/S:count-->) →</a>
     </div>
     <!--RQ:top（scripts/build_request_page.py が焼く・手で直さない）-->
     <div class="rq" id="request" data-rq="top">
@@ -937,7 +938,70 @@ body {
     </div>
     <script defer src="/request.js"></script>
     <!--/RQ:top-->
-    <p class="hm-sell">Selling a project? <a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en/needs">See buyer requests<span class="n" data-mk="needs"></span> →</a> | <a class="hm-lk" target="_top" href="/en/contact">Contact us →</a></p>
+<style>
+/* 売りたい方の道（2026-12-27）: 自分で載せる・当社に査定・買主のリクエストの違いを1行ずつ。押せる所と分かるよう、札の全面を押せる */
+.hm-sell2{margin:14px 0 0;padding:14px 16px 16px;border:1px solid #F3D3B4;border-radius:16px;background:#FFF9F2}
+.hm-sell2>b{display:block;margin:0 0 10px;font-size:1rem;color:#1F2A48}
+.hm-sell2 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero-market .hm-sell2.hm-sell2 ul li a{text-decoration:none!important}
+.hero-market .hm-sell2 a strong{text-decoration:underline;text-underline-offset:3px}
+.hero-market .hm-sell2 a{display:block;height:100%;min-height:44px;padding:11px 14px;border:2px solid #C2560A;border-radius:12px;background:#fff;color:#1F2A48;text-decoration:none;box-shadow:0 3px 8px rgba(194,86,10,.12);box-sizing:border-box}
+.hero-market .hm-sell2 a:hover{background:#FFF3E6}
+.hero-market .hm-sell2 a:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.hm-sell2 strong{display:block;font-size:.98rem;line-height:1.5;color:#A8480A}
+.hm-sell2 a>span{display:block;margin-top:3px;font-size:.84rem;line-height:1.6;color:#4A5468}
+@media(max-width:860px){.hm-sell2 ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <div class="hm-sell2">
+      <b>Selling a project?</b>
+      <ul>
+        <li><a target="_top" href="/en/contact?intent=seller" onclick="window.gtag&&gtag('event','cta_click',{target:'en_top_sell_form'})"><strong>Ask us for a free valuation →</strong><span>Send the details and your documents. We tell you whether we buy the project ourselves or introduce a buyer.</span></a></li>
+        <li><a target="_top" href="https://dealroom.scix.co.jp/en/needs" data-cta="top-sell-needs" data-cta-target="market"><strong>See buyer requests<span class="n" data-mk="needs" style="display:inline;margin:0;font-size:inherit;color:inherit"></span> →</strong><span>What buyers say they are looking for.</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 道具の入口（2026-12-27）: 案件のカードと「探している条件を送る」の下・ナレッジの上。棒は /top-tools.js が /research/earnings/data.json の最新の月から出す（読めない時は棒も注も出さない） ===== -->
+<style>
+/* 道具の入口（売上シミュレーション・市場リサーチ）。案件のカードより目立たせない＝白い札2枚・色は濃紺と緑だけ */
+.tt{padding:34px 0 38px;background:var(--white);border-bottom:1px solid var(--border)}
+.tt-in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.tt-card{background:#fff;border:1px solid #D2DCF2;border-top:4px solid #1E3A8A;border-radius:16px;padding:20px 22px 22px}
+.tt-card.is-mkt{border-top-color:#138A62}
+.tt .tt-h{margin:0 0 2px;font-size:1.18rem;font-weight:900;line-height:1.5;color:#1F2A48;letter-spacing:0;text-align:left}
+.tt-card.is-mkt .tt-h{font-size:1.05rem}
+.tt-l{margin:0 0 12px;font-size:.95rem;line-height:1.75;color:#3A4663;word-break:auto-phrase}
+.tt-cap{margin:0 0 6px;font-size:.86rem;font-weight:700;color:#1F2A48}
+.tt-bars{list-style:none;margin:0 0 6px;padding:0;max-width:600px}
+.tt-bars li{display:grid;grid-template-columns:4.9em minmax(0,1fr) 4.6em;gap:10px;align-items:center;margin:0;padding:1px 0;font-size:.86rem;line-height:1.5;color:#1F2A48}
+.tt-t{display:block;height:11px;background:#EEF2FA;border-radius:4px;overflow:hidden}
+.tt-t i{display:block;height:100%;background:#8FA9DC;border-radius:4px}
+.tt-bars li.is-max .tt-t i{background:#1E3A8A}
+.tt-bars b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tt-note{margin:0 0 14px;font-size:.75rem;line-height:1.65;color:#5B667A}
+.tt-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 24px;border:2px solid #1E3A8A;border-radius:12px;background:#1E3A8A;color:#fff;font-size:1rem;font-weight:800;line-height:1.4;text-decoration:none}
+.tt-go:hover{background:#16306F}
+.is-mkt .tt-go{background:#fff;border-color:#138A62;color:#0F6B4A;font-size:.95rem;padding:8px 18px}
+.is-mkt .tt-go:hover{background:#E9F7F0}
+.tt-go:focus-visible{outline:3px solid #F97316;outline-offset:2px}
+@media (max-width:860px){.tt{padding:24px 0 28px}.tt-in{grid-template-columns:minmax(0,1fr);gap:14px}.tt-card{padding:18px 16px 20px}.tt-go{width:100%}}
+</style>
+<section class="tt" id="top-tools">
+  <div class="container tt-in">
+    <div class="tt-card">
+      <h2 class="tt-h">Revenue Simulator</h2>
+      <p class="tt-l">Where, and how much, can a 2MW battery storage plant earn?</p>
+      <div data-earn-bars hidden>
+        <p class="tt-note">One 2MW / 8MWh battery storage plant selling into every market, before charges and excluding tax. Our calculation from published data, not a record of an actual plant. Balancing market figures: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc. Other figures from data published by JEPX and OCCTO.</p>
+      </div>
+      <a class="tt-go" target="_top" data-cta="top-earn" href="/en/column-bess-earnings">Try it →</a>
+    </div>
+    <div class="tt-card is-mkt">
+      <h2 class="tt-h">Market Research</h2>
+      <p class="tt-l">Today's outlook: how prices in Japan's power markets may move over the coming week, updated every day.</p>
+      <a class="tt-go" target="_top" data-cta="top-research" href="/en/research/flash">See the outlook →</a>
+    </div>
   </div>
 </section>
 
@@ -986,7 +1050,7 @@ body {
 </div></div></section>
 <!--/R:latest-->
 
-<p class="rp-links" style="max-width:1080px;margin:-8px auto 0;padding:0 28px;font-size:.9rem;line-height:1.9;"><span style="color:var(--m-muted)">Market data: </span><a target="_top" data-cta="top-earn" href="/en/column-bess-earnings" style="display:inline-block;padding:6px 14px;margin:2px 4px 2px 0;border:2px solid #1D4ED8;border-radius:9px;background:#fff;color:#1D4ED8;font-weight:700;text-decoration:none;line-height:1.5">Where, and how much, can a 2MW battery storage plant earn? (daily revenue up to yesterday and every formula, free) →</a> <a target="_top" href="/en/research/data">Battery Storage Market Data</a></p>
+<p class="rp-links" style="max-width:1080px;margin:-8px auto 0;padding:0 28px;font-size:.9rem;line-height:1.9;"><span style="color:var(--m-muted)">Market data: </span><a target="_top" href="/en/research/data">Battery Storage Market Data</a></p>
 
 <section class="strengths" id="why" style="background:var(--off-white);">
   <div class="container">
@@ -1127,7 +1191,7 @@ body {
       </div>
       <div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:22px 2px;">
         <dt style="font-weight:600;color:var(--navy);font-size:1rem;margin-bottom:8px;">Typical process &amp; timing?</dt>
-        <dd style="margin:0;font-size:0.92rem;color:var(--text-secondary);line-height:1.85;">Browse projects on <a target="_top" href="https://dealroom.scix.co.jp/en">Chikudensho Market</a> (no sign-up) → register free to see prices, documents and Q&amp;A → meet the seller online (company names are exchanged once the meeting date is set) → contract directly with the seller, then the transfer of the grid connection and settlement. Timing depends on the project.</dd>
+        <dd style="margin:0;font-size:0.92rem;color:var(--text-secondary);line-height:1.85;">Browse projects on <a target="_top" href="https://dealroom.scix.co.jp/en">Chikudensho Market</a> (no sign-up) → register free to see prices, documents and Q&amp;A → meet the seller online (your company name goes to the seller only once the meeting date is set) → contract directly with the seller, then the transfer of the grid connection and settlement. Timing depends on the project.</dd>
       </div>
     </dl>
     <p style="margin-top:18px;font-size:.9rem;"><a target="_top" href="/en/qa">More frequently asked questions →</a></p>

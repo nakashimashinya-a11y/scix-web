@@ -555,7 +555,7 @@
       grid-template-columns: 1fr;
     }
     .sidebar {
-      order: -1;
+      order: 1;
     }
     .form-card {
       padding: 36px 28px;
@@ -680,7 +680,7 @@
       <!-- FORM -->
       <div class="form-card">
         <h2>お問い合わせフォーム</h2>
-        <p class="form-lead" data-not-seller >連系の時期・登録・価格などは、<a href="/qa" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none;">よくあるご質問</a>にもまとめています。</p>
+        <p class="form-lead" data-not-seller >買うまでの流れとよくある質問は<a href="/transfer#faq" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none;">案件を買う</a>に、蓄電池の仕組みと費用は<a href="/qa" style="color:var(--navy);border-bottom:1px solid var(--gold);text-decoration:none;">はじめてのQ&amp;A</a>にまとめています。</p>
 
         <form id="contactForm" action="/api/contact" method="POST">
           <!-- Inquiry Type -->
@@ -688,7 +688,7 @@
             <label>ご用件<span class="required">*</span></label>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="売りたい（案件・権利）" data-intent="seller" required>売りたい（案件・権利）</span>
             <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="買いたい" data-intent="buyer">買いたい</span>
-            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="その他（取材・業者・協業・ご紹介）" data-intent="other">その他（取材・業者・協業・ご紹介）</span>
+            <span class="chip" onclick="toggleChip(this)"><input type="radio" name="inquiry" value="その他（投資・取材・業者・協業・ご紹介）" data-intent="other">その他（投資・取材・業者・協業・ご紹介）</span>
             <p class="inquiry-error" id="inquiryError" role="alert" hidden>ご用件を1つ選んでください。</p>
           </div>
 
@@ -739,7 +739,15 @@
 
           <!-- 買い手のときだけ出す条件（すべて任意・required は付けない） -->
           <div id="buyerNewFields" style="display:none;">
-            <p data-not-seller style="margin:0 0 16px;padding:12px 16px;background:#F5F5F3;border-left:4px solid #C49A3C;border-radius:4px;font-size:0.9rem;line-height:1.8;color:#1F2A48">今売りに出ている案件は、<a target="_top" href="https://dealroom.scix.co.jp/" data-cta="contact" data-cta-target="market" style="color:#1F2A48;font-weight:600">蓄電所マーケット</a>で登録なしで見られます（案件名・県と市区町村・規模・電力の手続きの段・写真まで。価格と資料は無料の登録のあと）。条件を出しておきたい方は、<a target="_top" href="https://dealroom.scix.co.jp/register?next=%2Fneed-edit" rel="nofollow" style="color:#1F2A48;font-weight:600">ほしい蓄電所をリクエスト</a>できます。<a target="_top" href="/request" style="color:#1F2A48;font-weight:600">探している条件を送る</a>と、合う案件を3件まで選んで、メールでお返しします（登録は要りません）。このフォームからのご相談も承ります。</p>
+            <div data-not-seller style="margin:0 0 16px;padding:12px 16px;background:#F5F5F3;border-left:4px solid #C49A3C;border-radius:4px;font-size:0.9rem;line-height:1.8;color:#1F2A48">
+              <p style="margin:0 0 6px;font-weight:700">お急ぎの方は、こちらが早道です</p>
+              <ul style="margin:0;padding-left:1.2em">
+                <li style="margin:0 0 4px"><a target="_top" href="https://dealroom.scix.co.jp/" data-cta="contact" data-cta-target="market" style="color:#1F2A48;font-weight:700">蓄電所マーケットで案件を見る</a>（登録なし。価格と資料は無料の登録のあと）</li>
+                <li style="margin:0 0 4px"><a target="_top" href="/request" style="color:#1F2A48;font-weight:700">探している条件を送る</a>（登録なし。当社が合う案件を3件まで選び、メールでお返しします）</li>
+                <li style="margin:0"><a target="_top" href="https://dealroom.scix.co.jp/register?next=%2Fneed-edit" rel="nofollow" style="color:#1F2A48;font-weight:700">ほしい蓄電所をリクエスト</a>（無料の登録が要ります。条件を載せて、売主からの提案を待ちます）</li>
+              </ul>
+              <p style="margin:6px 0 0">ほかのご相談は、このまま下へお進みください。</p>
+            </div>
             <div class="form-row">
               <div class="form-group">
                 <label>電圧</label>
@@ -882,11 +890,19 @@
           <ul class="expect-list">
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span>原則<strong style="color:var(--navy);">1営業日以内</strong>にお返事</span>
+              <span>原則<strong style="color:var(--navy);">1営業日以内</strong>に、メールでお返事</span>
             </li>
-            <li>
+            <li data-only="other" hidden>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span>ご要望に応じて<strong style="color:var(--navy);">詳細資料・収支シミュレーション</strong>をご提供</span>
+              <span>ご提案・営業のご連絡には、必要な時だけお返事します</span>
+            </li>
+            <li data-only="seller" hidden>
+              <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>いただいた内容と資料を読み、<strong style="color:var(--navy);">当社が買い取るか、買い手におつなぎするか</strong>をお返事</span>
+            </li>
+            <li data-not-seller>
+              <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>ご要望に応じて<strong style="color:var(--navy);">資料</strong>をご提供</span>
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -939,6 +955,7 @@
   </div>
 </section>
 
+<script src="/form-keep.js"></script>
 <script src="/intake.js"></script>
 <script>
 var intake = window.ScixIntake.mount({ lang: 'ja', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
@@ -1030,6 +1047,10 @@ function syncConditionalFields(intent) {
       var intentField0 = document.getElementById('intentField');
       if (intentField0 && alias[key]) intentField0.value = key;
       if (key === 'owner') syncConditionalFields('owner');
+      if (key === 'investor') {   // 「投資の相談をする」から来た方: 何を書けばよいかを、ひとことの欄に出す
+        var im = document.querySelector('textarea[name="message"]');
+        if (im) im.setAttribute('placeholder', '分かる範囲でお書きください。\n（例：決算月は3月。蓄電所を1棟、自社で持つことを考えています。予算は◯億円まで）');
+      }
     }
     else { syncConditionalFields(intent); }
   }
@@ -1068,6 +1089,9 @@ function syncConditionalFields(intent) {
   } catch (e) {}
   f.value = v.substring(0, 200);
 })();
+
+// 入力の控え（/form-keep.js）を戻す。住所に用件の印がある時は、その用件のまま
+intake.keep(document.querySelector('input[name="inquiry"]:checked') ? ['inquiry'] : []);
 
 // 入力を素のオブジェクトにする（Object.fromEntries の無い古いブラウザでも動く書き方）
 function formToObject(form) {
@@ -1147,6 +1171,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
              /用地|Land/i.test(_v) ? 'land' : 'other');
           if (window.gtag) gtag('event', 'generate_lead', { form_type: 'contact', intent: _intent, page_lang: (document.documentElement.lang || 'ja'), transport_type: 'beacon' });
         } catch (e) {}
+        intake.sent();   // お礼の頁へ、番号・写し・お返事の宛先を渡す（/intake.js）
         window.location.href = '/thanks?intent=' + encodeURIComponent(_intent || 'other');
       } else {
         throw new Error('response');

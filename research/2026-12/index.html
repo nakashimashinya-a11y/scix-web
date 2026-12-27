@@ -106,8 +106,8 @@ body{font-family:var(--sans);color:var(--text);background:var(--white);line-heig
 section.md{padding:40px 0;border-top:1px solid var(--border)}
 h2.md-h{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--navy);margin-bottom:10px}
 .md-lead{font-size:.92rem;color:var(--text-2);margin-bottom:18px;max-width:760px}
-.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:9.5em 1fr 8.5em;align-items:center;gap:10px;font-size:.88rem;padding:4px 0}
-.md-bar-l{color:var(--text)}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
+.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:1fr 8.5em;align-items:center;gap:2px 10px;font-size:.88rem;padding:4px 0}
+.md-bar-l{color:var(--text);grid-column:1/-1}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
 .md-bar-v{color:var(--text-2);text-align:right}.md-bar-v small{color:var(--text-3);font-size:.8em;margin-left:2px}
 .md-note{font-size:.84rem;color:var(--text-3);margin-top:8px}
 .md-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px}
@@ -134,7 +134,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .md-t tbody th{background:none;color:var(--text);font-weight:500}.md-t caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--text-3);padding:0 0 6px}
 .cite p{margin:4px 0}.cite .cite-line{margin:8px 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:6px;overflow-wrap:anywhere}.cite .cite-meta{font-size:.8rem;color:var(--text-3);overflow-wrap:anywhere}
 .md-dl{list-style:none;padding:0;margin:0 0 6px;max-width:760px}.md-dl li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}.md-dl a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}.md-dl small{display:block;color:var(--text-3);font-size:.8rem}
-@media(max-width:640px){.md-bar{grid-template-columns:7em 1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
+@media(max-width:640px){.md-bar{grid-template-columns:1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
 
 .rp-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--border);max-width:900px}
 .rp-list li{padding:18px 0;border-bottom:1px solid var(--border)}
@@ -556,7 +556,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 <p>【出来事7】電気の余裕（広域予備率）が小さい日の見込み（12月6日〜12月11日）</p>
 <ul><li>何が起きるか: 電気の余裕（広域予備率）は、使う量に対して、発電の余力が何%あるかです。電力広域的運営推進機関が、週間の見通しを出しています（11月26日更新・12月11日まで）。その見通しで、その日のいちばん小さい値が10%を下回る日が、北海道で12月6日〜12月11日、東北・東京で12月8日・12月9日にあります。</li><li>それで何が動くか: 三次調整力②の、送配電会社が買う量です。あさっての電気を使う量と発電の計画で、電気の余裕（広域予備率）が小さくなりそうな時間帯（10%を切りそうな時間帯）があります。その時間帯は、決まりで、三次調整力②の必要量が小さい方の決め方に替わり、買う量が減ります。電気の余裕が小さい時に、市場で買う待機が増えるとは限りません。</li><li>確かめた大きさ: そういう時間帯では、三次調整力②の買う量が、約60%少なくなりました（2026年3月14日〜8月は −61%、9〜11月は −56%）。</li><li>確かさ: 買う量が減ることは、確かです（決まりで決まります）。週間の見通しは、あさっての計画を作るまでに、変わることがあります。</li></ul>
 <p>【出来事8】天気と季節（気象庁の1か月予報）</p>
-<ul><li>何が起きるか: 気象庁の1か月予報（11月26日発表・11月28日からの1か月）では、気温が平年より高い確率が、北日本で40%、東日本で70%、西日本で70%です。</li><li>それで何が動くか: 天気は、電気を使う量と、太陽光発電の出力を変えます。それが電気の値段（卸電力市場の値段）を変え、火力発電所と揚水発電所の申し込みにも及びます。三次調整力②の買う量は、前の日の太陽光発電の予測の大きさで決まります。だから、空模様で変わります。</li><li>確かめた大きさ: 三次調整力②の昼の買う量を、晴れの日と比べました（2024年7月〜2026年8月・全国）。曇りの日は約40%多く（+40〜+44%）、雨の日は10%ほど少なめ（−11〜−15%）でした。2026年9〜11月は、この動きが見えていません。管区ごとに数えると、直近の月まで同じ動きが続いているのは、東京・九州です。</li><li>確かさ: 冬の気温と、待機の値段の結びつきは、まだ分かっていません。今の取引のしかた（2026年3月14日から）では、この冬が初めてだからです。気温が高いか低いかで、値段がどちらに動くかは、書けません。</li></ul>
+<ul><li>何が起きるか: 気象庁の1か月予報（11月26日発表・11月28日からの1か月）では、気温が平年より高い確率が、北日本で40%、東日本で70%、西日本で70%です。</li><li>それで何が動くか: 天気は、電気を使う量と、太陽光発電の出力を変えます。それが電気の値段（卸電力市場の値段）を変え、火力発電所と揚水発電所の申し込みにも及びます。三次調整力②の買う量は、前の日の太陽光発電の予測の大きさで決まります。だから、空模様で変わります。</li><li>確かめた大きさ: 三次調整力②の1日の買う量を、晴れの日と比べました（2024年7月〜2026年8月・全国）。曇りの日は1.24倍、雨の日は7%ほど少なめでした。2026年9〜11月は、曇りの日が1.08倍で、差が小さくなりました。管区ごとに数えると、直近の月まで同じ動きが続いているのは、東京・九州です。</li><li>確かさ: 冬の気温と、待機の値段の結びつきは、まだ分かっていません。今の取引のしかた（2026年3月14日から）では、この冬が初めてだからです。気温が高いか低いかで、値段がどちらに動くかは、書けません。</li></ul>
 <p>待機には、反応の速さで種類があります。市場の資料では、待機の種類を「商品」と呼びます。いちばん速いのが一次調整力で、いちばんゆっくりなのが三次調整力②です。一次調整力の蓄電池向けの枠は、専用の通信線を引かなくても参加できる枠です（正式には「オフライン枠」）。複合商品は、いくつかの種類をまとめて売る申し込みです。見通しは、当社が公表データから機械で計算した参考の値です。将来の値段や量を約束するものではなく、投資や入札の判断の助言でもありません。蓄電所1か所の収益を示すものでもありません。</p>
 <ul><li>日ごとの最新の値と幅、きょうの理由は、毎朝のページ「市場ノート 見通し」: <a href="/research/flash">https://www.scix.co.jp/research/flash</a></li><li>結びつきのくわしい説明: ナレッジ「54-6 「えっ」と思う結びつき」（<a href="/column-balancing-stats-connections">https://www.scix.co.jp/column-balancing-stats-connections</a>）。</li><li>読み方: ナレッジの「需給調整市場の数字の読み方」（<a href="/column-balancing-stats-daily">https://www.scix.co.jp/column-balancing-stats-daily</a>）。</li><li>蓄電所の売り案件は、当社の蓄電所マーケット（<a href="https://dealroom.scix.co.jp" rel="noopener" target="_blank">https://dealroom.scix.co.jp</a>）で一覧できます。</li></ul>
 </div></section>

@@ -59,7 +59,7 @@ T = {
         email="Email", company="Company", company_ph="Example Ltd. (or “Individual”)", note="Anything else (optional)", note_ph="e.g. We would like to buy two sites together", send="Send criteria →",
         priv='Your information will only be used to respond to your inquiry. See our <a href="/en/privacy" target="_top" style="color:inherit;text-decoration:underline">Privacy Policy</a>.',
         few="If fewer than three projects match exactly, we send close ones and tell you what differs.",
-        sell='Selling a project? <a target="_top" href="/en/contact">Contact us</a>.', home="Home"),
+        sell='Selling a project? <a target="_top" href="/en/contact?intent=seller">Contact us</a>.', home="Home"),
     "zh": dict(
         h="发送您想找的条件", lead="我们最多挑选3个符合条件的项目，用邮件回复您。无需注册。", area="区域（可多选）", any="不限", go="下一步 →",
         title="发送您想找的条件 ｜ ScienceX — 日本电网侧储能项目", desc="选择您想在日本购买的电网侧储能项目的区域、电压、取得方式、规模、投运时间与预算，我们最多挑选3个符合条件的在售项目，原则上在1个工作日内用邮件回复。无需注册。",
@@ -67,7 +67,7 @@ T = {
         email="邮箱", company="公司名称", company_ph="○○有限公司（个人请填“个人”）", note="补充说明（选填）", note_ph="例：希望一次购买两个项目", send="发送条件 →",
         priv='您提供的信息仅用于回复本次咨询。详见<a href="/zh-privacy" target="_top" style="color:inherit;text-decoration:underline">隐私政策</a>。',
         few="如果完全符合的项目不足3个，我们会发送相近的项目，并说明不同之处。",
-        sell='想出售项目？请<a target="_top" href="/zh-contact">联系我们</a>。', home="首页"),
+        sell='想出售项目？请<a target="_top" href="/zh-contact?intent=seller">联系我们</a>。', home="首页"),
 }
 E = lambda s: html.escape(s, quote=True)  # noqa: E731
 
@@ -145,7 +145,7 @@ def page(lang):
         {cond_block(lang)}</div>
         <h2 class="rq-h2b">{E(t["you"])}</h2>
         <div class="form-row">
-          <div class="form-group"><label for="rqEmail">{E(t["email"])}<span class="required">*</span></label><input type="email" id="rqEmail" name="email" autocomplete="email" placeholder="yamada@example.co.jp" required></div>
+          <div class="form-group"><label for="rqEmail">{E(t["email"])}<span class="required">*</span></label><input type="email" id="rqEmail" name="email" autocomplete="email" placeholder="{"yamada@example.co.jp" if lang == "ja" else "you@example.com"}" required></div>
           <div class="form-group"><label for="rqCompany">{E(t["company"])}<span class="required">*</span></label><input type="text" id="rqCompany" name="company" autocomplete="organization" placeholder="{E(t["company_ph"])}" required></div>
         </div>
         <div class="form-group"><label for="rqNote">{E(t["note"])}</label><textarea id="rqNote" name="note" rows="3" maxlength="2000" placeholder="{E(t["note_ph"])}"></textarea></div>
@@ -159,6 +159,7 @@ def page(lang):
     <p class="rq-foot">{E(t["few"])}<br>{t["sell"]}</p>
   </div>
 </section>
+<script src="/form-keep.js"></script>
 <script src="/request.js"></script>
 
 {m.group(0)}

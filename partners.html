@@ -909,6 +909,11 @@ body {
 }
 </script>
 <link rel="stylesheet" href="/theme.css">
+<style>
+/* 言葉の札（2026-12-27）: 「売主 直接」のように切れていた言葉を、読んで分かる1文に。数字用の大きな字のままだと入らないので字を下げる */
+.hero-stats.hero-stats.hero-stats.hero-stats .stat-item .stat-number.is-words{font-family:var(--m-cjk,'Noto Sans JP',sans-serif)!important;font-size:1.02rem!important;line-height:1.35!important;word-break:keep-all!important;overflow-wrap:anywhere!important;letter-spacing:0!important;white-space:normal!important;overflow:visible!important;font-weight:800!important}
+@media(max-width:600px){.hero-stats.hero-stats.hero-stats.hero-stats .stat-item .stat-number.is-words{font-size:.86rem!important}}
+</style>
 </head>
 <body>
 <script src="/header.js"></script>
@@ -927,10 +932,10 @@ body {
   </div>
   <div class="hero-visual"><div class="hero-card">
     <div class="hero-stats">
-      <div class="stat-item"><div class="stat-number">成功<span> 報酬</span></div><div class="stat-label">動いたときだけ</div></div>
-      <div class="stat-item"><div class="stat-number">書面<span> 先行</span></div><div class="stat-label">紹介の前に取り決め</div></div>
-      <div class="stat-item"><div class="stat-number">提携用<span> URL</span></div><div class="stat-label">ご紹介を記録</div></div>
-      <div class="stat-item"><div class="stat-number">直接<span> 契約</span></div><div class="stat-label">売主と買主が</div></div>
+      <div class="stat-item"><div class="stat-number is-words">報酬は<wbr>成立した時だけ</div><div class="stat-label">紹介の段階では、お金のやり取りはありません</div></div>
+      <div class="stat-item"><div class="stat-number is-words">先に<wbr>書面で決める</div><div class="stat-label">紹介の前に、率と支払いの時期を取り決めます</div></div>
+      <div class="stat-item"><div class="stat-number is-words">御社用の<wbr>リンクを発行</div><div class="stat-label">だれのご紹介かを記録します</div></div>
+      <div class="stat-item"><div class="stat-number is-words">契約は<wbr>売主と買主で</div><div class="stat-label">当社は間に入って契約しません</div></div>
     </div>
     <div class="hero-card-divider"></div>
     <div class="hero-card-note">料率と負担者は案件の建て付けで変わります。<br><strong>最初のご案内で金額を明示します。</strong></div>
