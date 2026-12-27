@@ -31,11 +31,11 @@
 
 - [日本电网侧储能在售项目 市场数据｜ScienceX](https://www.scix.co.jp/zh-market-data): ScienceX 挂牌的日本电网侧储能（蓄电池）在售项目293个、合计约2,331MW，按分区、都道府县、电压、取得方式、规模与并网所需月数统计。可下载CSV。不含价格。每天更新。
 
-## 市場リサーチと売上シミュレーション: 市場ノート・市場データ・2MW の蓄電所の売上（Market research and the 2MW revenue simulator）
+## 市場リサーチと売上ラボ: 市場ノート・市場データ・2MW の蓄電所の売上（Market research and the 2MW Revenue Lab）
 
 ### 日本語
 
-- [蓄電所の市場リサーチ｜需給調整市場・卸電力の見通しと月号｜サイエンスエックス](https://www.scix.co.jp/research): 蓄電所（系統用蓄電池）の市場を数字で見る入口です。需給調整市場と卸電力市場の見通しを毎日出す「市場ノート 見通し」、前の月の数字を毎月1日にまとめる月号の2つ。2MW の蓄電所が管区ごとにいくら稼げるかの「売上シミュレーション」へもここから。出典つき、CSV と PDF あり。
+- [蓄電所の市場リサーチ｜需給調整市場・卸電力の見通しと月号｜サイエンスエックス](https://www.scix.co.jp/research): 蓄電所（系統用蓄電池）の市場を数字で見る入口です。需給調整市場と卸電力市場の見通しを毎日出す「市場ノート 見通し」、前の月の数字を毎月1日にまとめる月号の2つ。待機の値段・電気の値段・売り買いの量を、管区ごとに見られます。出典つき、CSV と PDF あり。
 - [需給調整市場の見通しと価格推移｜電力市場価格（JEPX）も毎日更新｜サイエンスエックス](https://www.scix.co.jp/research/flash): 需給調整市場（EPRX）の落札価格の見通し（あすと、これから1〜4週間）を、商品ごと・管区ごとに毎日出します。平均落札価格・応札倍率の推移、電力市場価格（JEPX のエリア価格）と4時間の値差も、公表データから毎日更新。出典つき、CSV あり。
 - [見通し（全国と管区ごと・あすと週）](https://www.scix.co.jp/research/flash/balancing-outlook-long.csv)
 - [売り手の申し込みと買う量（管区ごと・直近7日）](https://www.scix.co.jp/research/flash/balancing-area-why.csv)
@@ -44,8 +44,7 @@
 - [発電所の停止（これから14日・200MW以上）](https://www.scix.co.jp/research/flash/balancing-outages.csv)
 - [見通し（全国・あす）](https://www.scix.co.jp/research/flash/balancing-outlook.csv)
 - [見通しの幅に入った割合（過去の試し）](https://www.scix.co.jp/research/flash/balancing-outlook-long-accuracy.csv)
-- [蓄電所の売上シミュレーション｜2MWの蓄電所は、どこで、いくら稼げるか｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings): 2MW の蓄電所の売上は、管区で月561万〜1,449万円（2026年11月）。いちばん大きい北陸・九州・北海道・関西（月1,400万円前後でほぼ並びます）と、いちばん小さい東京（月561万円）では、約2.6倍ちがいます。
-- [管区ごとの、蓄電所の毎月の売上｜売上シミュレーション｜サイエンスエックス](https://www.scix.co.jp/research/earnings): 2MW・8MWh の蓄電所1基が、9つの管区で毎月いくら売り上げるかを当社が計算しました（全部の市場に出した場合・料金を引く前）。一次調整力・複合商品・二次・三次調整力・卸電力市場・容量市場のスイッチを入れたり切ったりすると、地図と棒がその場で変わります。EPRX・JEPX・OCCTO の公表データから毎月更新。
+- [売上ラボ｜蓄電所の売上シミュレーション（2MWは、どこで、いくら稼げるか）｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings): 2MW の蓄電所の売上は、管区で月561万〜1,449万円（2026年11月）。いちばん大きい北陸・九州・北海道・関西（月1,400万円前後でほぼ並びます）と、いちばん小さい東京（月561万円）では、約2.6倍ちがいます。
 - [あなたの蓄電所はいくら稼ぐか｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-areas): 管区を選ぶと、2026年11月までの12か月の毎月の売上が出ます。12か月の合計は、管区で約1.4億〜4.7億円でした。待機の値段の上限が2回下がった事も合わせて見ます。
 - [蓄電所の1日（毎日の売上と、その日の天気）｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-day): 蓄電所の売上は、日によって大きく変わります。管区を選ぶと、その月の毎日の売上が、その日の天気と並んで出ます。電池にいつも30分ぶんの電気を残す事も書きました。
 - [蓄電所はどの市場で稼ぐか｜9つの管区の売上の中身｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-sources): 売上の中身は管区でちがい、2026年11月の稼ぎ頭の市場は9管区で3通りでした。需給調整市場・卸電力市場・容量市場の売上の中身を、管区ごとのグラフで見ます。
@@ -83,7 +82,7 @@
 
 ### English
 
-- [Japan BESS Market Research: Daily Outlook, Reports | ScienceX](https://www.scix.co.jp/en/research): Japan battery storage market research: a daily outlook of EPRX prices by area, JEPX figures, monthly Market Notes, and what a 2MW battery earns by area.
+- [Japan BESS Market Research: Daily Outlook, Reports | ScienceX](https://www.scix.co.jp/en/research): Japan battery storage market research: a daily outlook of EPRX prices by area, JEPX wholesale figures, and monthly Market Notes with sources, CSV and PDF.
 - [Japan Balancing Market Outlook by Area: EPRX, JEPX | ScienceX](https://www.scix.co.jp/en/research/flash): Outlook for Japan's EPRX balancing market prices by product and area, for tomorrow and 1–4 weeks ahead, plus daily EPRX and JEPX figures. Sources and CSV.
 - [outlook (national and by area, tomorrow and weeks)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long.csv)
 - [offers and volume sought (by area, last 7 days)](https://www.scix.co.jp/en/research/flash/balancing-area-why.csv)
@@ -92,8 +91,7 @@
 - [power plant outages (next 14 days, 200 MW or more)](https://www.scix.co.jp/en/research/flash/balancing-outages.csv)
 - [outlook (national, tomorrow)](https://www.scix.co.jp/en/research/flash/balancing-outlook.csv)
 - [share of actual values inside the outlook range (past tests)](https://www.scix.co.jp/en/research/flash/balancing-outlook-long-accuracy.csv)
-- [BESS revenue simulator for Japan: 2MW plant, by area | ScienceX](https://www.scix.co.jp/en/column-bess-earnings): A 2MW battery storage plant in Japan earns ¥5.61M–¥14.49M a month by area (November 2026, our calculation). Hokuriku, Kyushu, Hokkaido and Kansai are nearly level at the top, Tokyo the smallest.
-- [Japan BESS Revenue by Grid Area, Monthly (2MW/8MWh) | ScienceX](https://www.scix.co.jp/en/research/earnings): What one 2MW / 8MWh battery storage plant earns each month in each of Japan's nine grid areas, by market. Our calculation, before charges, updated monthly.
+- [Revenue Lab: BESS revenue simulator for Japan (2MW, by area) | ScienceX](https://www.scix.co.jp/en/column-bess-earnings): A 2MW battery storage plant in Japan earns ¥5.61M–¥14.49M a month by area (November 2026, our calculation). Hokuriku, Kyushu, Hokkaido and Kansai are nearly level at the top, Tokyo the smallest.
 - [BESS revenue in Japan: pick your grid area | ScienceX](https://www.scix.co.jp/en/column-bess-earnings-areas): Pick a grid area in Japan to see a 2MW battery's revenue for each of the 12 months to November 2026. The 12-month total was about ¥140M–¥470M by area.
 - [A day at a battery storage plant in Japan: revenue, weather](https://www.scix.co.jp/en/column-bess-earnings-day): Battery storage revenue in Japan changes a lot from day to day. Pick a grid area to see each day of a month beside that day's weather, from published data.
 - [BESS revenue mix in Japan by grid area and market | ScienceX](https://www.scix.co.jp/en/column-bess-earnings-sources): Which markets a battery storage plant earns in differs across Japan. In November 2026 the top-earning market took 3 forms across the 9 grid areas.
@@ -129,7 +127,7 @@
 
 ### 中文
 
-- [储能电站收益模拟｜2MW储能电站在日本能赚多少｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings): 2MW储能电站月销售额按分区为561万〜1,449万日元（2026年11月）。最大的北陆、九州、北海道、关西（大致相同，每月1,400万日元左右）与最小的东京（每月561万日元），相差约2.6倍。
+- [收益实验室｜储能电站收益模拟（2MW在日本能赚多少）｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings): 2MW储能电站月销售额按分区为561万〜1,449万日元（2026年11月）。最大的北陆、九州、北海道、关西（大致相同，每月1,400万日元左右）与最小的东京（每月561万日元），相差约2.6倍。
 - [日本储能电站收益：按分区看每月销售额｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings-areas): 选择日本的分区，就会显示2MW储能电站到2026年11月为止12个月每月的销售额。12个月合计，各分区约1.4亿〜4.7亿日元（本公司计算）。
 - [日本储能电站的一天：每天的销售额与天气｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings-day): 日本储能电站的销售额每天变化很大。选择分区，就会把2MW储能电站该月每天的销售额和当天的天气放在一起显示。数值由本公司用公布数据计算。
 - [日本储能电站在哪些市场赚钱：按分区比较｜ScienceX](https://www.scix.co.jp/zh-column-bess-earnings-sources): 日本储能电站销售额的构成因分区而异。2026年11月收入最多的市场，9个分区共有3种。本页按分区比较批发电力、辅助服务和容量市场的比例。
