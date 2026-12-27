@@ -1629,6 +1629,11 @@ nav.sim-tabs.more-l::before{left:0;background:linear-gradient(90deg,#fff 20%,rgb
 .sim-seg>button:disabled[aria-pressed="true"]{background:#CBD5E1;border-color:#B7C2D3;color:#334155}
 .sim-gn.dis .sim-seg{box-shadow:none}
 .sim-why{margin:5px 0 0;font-size:12px;line-height:1.5;color:#4A5568}
+.sim-ws{margin:8px 0 0!important;max-width:620px;padding:7px 11px;border-left:4px solid #4a4a4a;background:#fff;border-radius:0 8px 8px 0;font-size:13px;line-height:1.65;color:#24304A}
+.sim-ws[hidden]{display:none}
+.sim-real{margin:0 0 12px!important;padding:0 4px;font-size:13.5px;line-height:1.7;color:#24304A}
+.sim-real b{font-weight:800}
+.sim-real a{font-weight:700;white-space:nowrap}
 /* 管区の9枚（つながった形のまま、狭い画面では5枚ずつの2段） */
 .sim-seg.sim-areas>button{padding:5px 13px}
 @media(max-width:700px){.sim-seg.sim-areas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;box-shadow:none;background:none}.sim-seg.sim-areas>button{margin:0;border-radius:10px;padding:4px 2px;font-size:14px;box-shadow:0 3px 0 rgba(29,78,216,.16)}.sim-seg.sim-areas>button[aria-pressed="true"]::before{content:none!important}html[lang="en"] .sim-seg.sim-areas>button{font-size:12.5px}}

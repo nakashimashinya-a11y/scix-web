@@ -30,6 +30,16 @@
       s = s.concat(cap ? r.cap : 0);
       return { s: s, t: s[0] + s[1] + s[2] + s[3] + s[4] };
     }
+    // 1位と2位の差が1%より小さい時は「ほぼ並ぶ」（sim_earn.py の lead() と同じ決まり）
+    function lead(v) {
+      var o = v.map(function (_, i) { return i; }).sort(function (a, b) { return v[b] - v[a] || a - b; }), top = v[o[0]];
+      if (rnd(top) < 10 || (top - v[o[1]]) / top >= 0.01) return null;
+      var g = o.filter(function (i) { return v[i] >= top * 0.95; });
+      if (g.length > 5) g = o.filter(function (i) { return v[i] >= top * 0.99; });
+      var a = g.reduce(function (s, i) { return s + v[i]; }, 0) / g.length, u = Math.pow(10, String(rnd(a)).length - 2);
+      return { g: g, v: rnd(a / u) * u };
+    }
+    function joinN(n) { return n.length > 1 ? n.slice(0, -1).join(T.sep[0]) + T.sep[1] + n[n.length - 1] : n[0]; }
     function first() { return { ym: D.months[D.months.length - 1], m: '11111', ng: true, view: 0 }; }
     function isFirst() { var f = first(); return st.ym === f.ym && st.m === f.m && st.ng && !st.view; }
     function changed() { return st.m !== '11111' || (!st.ng && works(st.m)); }
@@ -62,6 +72,7 @@
       gn.querySelectorAll('button').forEach(function (b) { b.disabled = !w; });
       gn.querySelector('.sim-why').textContent = w ? T.ng_ok : T.ng_why;
       $('.sim-reset').disabled = isFirst();
+      $('.sim-ws').hidden = st.m !== '00010';
       root.classList.toggle('none', none);
       $('.ft-t').textContent = st.view ? T.cap_net : T.cap; $('.ft-s').textContent = st.view ? T.sub_net : T.sub;
       var aEl = $('.sim-ans .a'), bEl = $('.sim-ans .b');
@@ -70,7 +81,9 @@
       var v = X.map(function (x) { return x.t; }), hi = 0, lo = 0, df = 0, ch = changed();
       for (i = 1; i < 9; i++) { if (v[i] > v[hi]) hi = i; if (v[i] < v[lo]) lo = i; }
       for (i = 0; i < 9; i++) df += (v[i] - all[i]) / 9;
-      aEl.innerHTML = fill(st.view ? T.ans_net : T.ans, { m: ymL(st.ym), a: names[hi], v: money(v[hi]) });
+      var g = lead(v);
+      aEl.innerHTML = g ? fill(st.view ? T.ans_net_tie : T.ans_tie, { m: ymL(st.ym), a: joinN(g.g.map(function (k) { return names[k]; })), v: lang === 'en' ? '¥' + g.v / 100 + 'M' : money(g.v) })
+        : fill(st.view ? T.ans_net : T.ans, { m: ymL(st.ym), a: names[hi], v: money(v[hi]) });
       bEl.textContent = !ch ? fill(T.low, { a: names[lo], v: money(v[lo]) }) : rnd(Math.abs(df)) === 0 ? T.same : fill(df < 0 ? T.less : T.more, { v: money(Math.abs(df)) });
       dockText();
       // 目盛り: その月の「全部の市場」と今の選び方の、大きい方に合わせる（市場を切ると棒が縮んで見える）
@@ -133,7 +146,8 @@
       var q = '?area=' + window.SIM.AREAS[open] + '&ym=' + st.ym;
       det.innerHTML = '<div class="h"><p class="t">' + fill(st.view ? T.det_net : T.det, { a: names[open] }) + '<small>' + fill(T.det_s, { r: ymL(ms[0]) + (lang === 'en' ? ' to ' : '〜') + ymL(ms[ms.length - 1]) }) + '</small></p>' +
         '<p class="sum">' + (ms.length === 12 ? T.det_sum : fill(T.det_n, { n: ms.length })) + '<b>' + oku + '</b></p><button type="button" class="sim-btn sim-close">× ' + T.close_b + '</button></div>' +
-        '<ol class="sim-cols" style="--z:' + z + '%">' + cols + '</ol><div class="go"><span>' + fill(T.go, { a: names[open] }) + '</span>' +
+        '<ol class="sim-cols" style="--z:' + z + '%">' + cols + '</ol>' +
+        (open === 7 && (st.m.charAt(1) === '1' || st.m.charAt(2) === '1') ? '<p class="sim-why">' + T.shikoku + '</p>' : '') + '<div class="go"><span>' + fill(T.go, { a: names[open] }) + '</span>' +
         LINKS.map(function (l, k) { return '<a class="sim-btn" target="_top" href="' + base + l + q + '">' + T.go_l[k] + ' →</a>'; }).join('') + '</div>';
       det.hidden = false;
     }
