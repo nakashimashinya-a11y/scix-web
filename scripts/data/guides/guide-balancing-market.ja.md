@@ -7,7 +7,7 @@ h1_sub: 商品・取引実績・上限価格・飽和を、1ページで
 description: 需給調整市場について当社が書いたコラム27本の全体ガイドです。5つの商品と運営する取引所、9エリアの数字、2026年の前日取引化と上限10円、もう一枚の天井「一定額」、蓄電池は飽和したのかまで、要点を知りたい順に並べて各コラムへ案内します。
 columns: column-balancing-market, column-balancing-market-primary, column-balancing-market-future, column-balancing-market-penalty, column-eprx, column-area-data, column-day-ahead, column-price-cap, column-bidding-ceiling-market, column-bidding-ceiling, column-bidding-ceiling-law, column-bidding-ceiling-calc, column-bidding-ceiling-monitoring, column-balancing-saturation, column-balancing-saturation-volume, column-balancing-saturation-supply, column-balancing-saturation-floor, column-aggregator-fee, column-aggregators, column-aggregators-roster, column-aggregators-volume, column-aggregators-pricing, column-aggregators-switching, column-aggregators-overseas, column-aggregators-models, column-aggregators-contract, column-aggregators-self
 published: 2026-11-22
-modified: 2026-12-26
+modified: 2026-12-27
 ---
 
 ## @lead
@@ -92,7 +92,7 @@ more: くわしくは: [もう一枚の天井「一定額」](/column-bidding-ce
 当社がEPRXとJEPXの公表データと審議会の一次資料から数えた答えは、「小さな席は埋まり始めた。部屋はまだ広い」です。
 
 - 募集量は3分の1になっていません。2026年度を2025年度で割ると、必要量は0.55、市場に出た一次調整力（全体）の募集量は0.71、いちばん大きい複合商品は0.97です。半分以下になったのは蓄電池の席、オフライン枠（0.45・全国で約500MW/コマ）で、オフライン枠を除く分は0.99です。複合が見込み（5割増）ほど増えなかったのは、市場の外で確保した分があるためです（揚水発電の随意契約が合計266万kW）。
-- 蓄電池だけの枠（オフライン枠・一次調整力の内数）の空き（募集量のうち落札されなかった割合）は、4〜6月の67.9%から8月に52%、11月に38%へ下がりました。申し込みは全部は買われないので、申し込みが枠の98%でも空きは残ります。11月は東京・中部・九州で枠より申し込みが多く、北陸・北海道・四国はまだ少しです。枠の外の複合は火力・揚水と同じ札で競う席で、複合で落札された量のうち蓄電池は12月1〜20日で12.0%です。
+- 蓄電池だけの枠（オフライン枠・一次調整力の内数）の空き（募集量のうち落札されなかった割合）は、4〜6月の67.9%から8月に52%、11月に38%へ下がりました。申し込みは全部は買われないので、申し込みが枠の98%でも空きは残ります。11月は東京・中部・九州で枠より申し込みが多く、北陸・北海道・四国はまだ少しです。枠の外の複合は火力・揚水と同じ札で競う席で、落札された量のうち蓄電池は12月1〜20日で3.7%です（枠の分も入れた複合の全体では12.0%）。
 - 来る量は申込の一部です。契約申込は4,352万kW、つながって動いているのは169万kW（いずれも2026年9月末）で、約4%です。事業者自身の計画では2030年度に631万kWで、市場が募る待機の量（2026年11月は全国で30分ごとに約410万kW）の約1.5倍です。
 - 値段がどこで止まるかは、まだ見えません。卸で放電する8つの30分の額は管区で6.11〜10.24円（2026年9月1日〜12月20日）ですが、蓄電池だけの枠の10〜12月の値段は全国で2〜3円と、その下にいます。「火力の3円」も床ではありません。
 
