@@ -281,42 +281,11 @@ details.c56more[open] .c56morein{background:none;border-top:0;padding:0 0 8px}
 a.back-link.c56back{display:inline-flex;margin:18px 0 0}
 figure.c56wip .c56wipbox{display:flex;align-items:center;justify-content:center;min-height:200px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
 .article-header .header-meta{flex-wrap:wrap}
-.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
-.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+:is(.article-body,.sim-read)>:is(ul,ol):not([class]){margin:0 0 22px;padding-left:1.4em}
+:is(.article-body,.sim-read)>:is(ul,ol):not([class])>li{margin:0 0 8px}
 .c56top{max-width:760px;margin:0 auto;padding:12px 24px 0}
 .c56top figure.c56fig{margin:0}
 .c56top+.article-body{padding-top:24px}
-/* 固定の帯（12/14・P82 で色と絵）: サイトの頭の帯（見える高さ 52px・広い画面 44px）の下に張り付く。8頁へ飛ぶ。頁ごとに自分の色（--c 色・--cd 字の色・--cl 薄い地） */
-nav.c56strip{position:sticky;top:52px;z-index:900;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);box-shadow:0 3px 10px rgba(31,42,72,.08)}
-@media(min-width:1101px){nav.c56strip{top:44px}}
-nav.c56strip ul{position:relative;list-style:none;margin:0 auto;padding:6px 8px 0;display:flex;gap:4px;width:max-content;max-width:100%;box-sizing:border-box;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-nav.c56strip ul::-webkit-scrollbar{display:none}
-nav.c56strip li{flex:0 0 auto;margin:0;padding:0}
-nav.c56strip a.c56sa{display:flex;flex-direction:row;align-items:center;gap:7px;padding:3px 10px 5px;font-size:13px;line-height:1.3;font-weight:800;color:var(--m-navy,#1F2A48);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;transition:transform .15s,background-color .15s}
-nav.c56strip .c56sb{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--cl);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);transition:box-shadow .15s,transform .15s}
-nav.c56strip svg.c56ic{flex:0 0 auto;width:18px;height:18px}
-nav.c56strip a.c56sa:hover{color:var(--cd);background:var(--cl)}
-nav.c56strip a.c56sa:hover .c56sb{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--c),0 4px 9px rgba(31,42,72,.18)}
-nav.c56strip a.c56sa:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
-nav.c56strip a.c56sa[aria-current="page"]{color:var(--cd);border-bottom-color:var(--c);background:var(--cl)}
-nav.c56strip a.c56sa[aria-current="page"] .c56sb{background:var(--c);color:#fff;box-shadow:0 3px 8px rgba(31,42,72,.2)}
-/* サムネイル: 各頁の本命の図の下。ほかの7頁へ（上の線と印に、その頁の色） */
-nav.c56thumbs{margin:14px 0 4px}
-nav.c56thumbs .c56thl{font-size:12px;font-weight:700;color:var(--text-light);margin:0 0 6px;line-height:1.5}
-nav.c56thumbs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-nav.c56thumbs li{margin:0;padding:0;min-width:0}
-a.c56th{display:block;text-decoration:none;color:var(--m-navy,#1F2A48);font-size:11.5px;line-height:1.45;font-weight:600}
-a.c56th img,a.c56th .c56thi{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:top;background:#fff;border:1px solid var(--border);border-top:4px solid var(--c);border-radius:6px;box-sizing:border-box;transition:transform .15s,box-shadow .15s}
-a.c56th .c56thi{display:flex;align-items:center;justify-content:center;color:var(--c);background:var(--cl)}
-a.c56th svg.c56icbig{width:34px;height:34px}
-a.c56th .c56thc{display:block;margin-top:4px;word-break:break-word}
-a.c56th .c56thk{display:flex;align-items:center;gap:3px;color:var(--cd);font-weight:800;font-size:11px;margin:0 0 1px}
-a.c56th svg.c56icsm{width:13px;height:13px;flex:0 0 auto}
-a.c56th:hover img,a.c56th:hover .c56thi{border-color:var(--c);transform:translateY(-2px);box-shadow:0 5px 12px rgba(31,42,72,.15)}
-a.c56th:hover .c56thc{color:var(--cd)}
-@media(min-width:801px){nav.c56thumbs{width:min(1040px,calc(100vw - var(--sim-rail,0px) - 64px));margin-left:50%;transform:translateX(-50%)}}
-@media(max-width:800px){nav.c56thumbs ul{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}nav.c56thumbs li{flex:0 0 128px}}
-@media(max-width:600px){nav.c56strip a.c56sa{flex-direction:column;gap:2px;padding:2px 6px 3px;font-size:10.5px;border-radius:7px 7px 0 0}nav.c56strip .c56sb{width:28px;height:28px;border-radius:8px}nav.c56strip svg.c56ic{width:17px;height:17px}nav.c56strip ul{padding:5px 4px 0;gap:1px;margin:0}}
 .c56band{margin:8px 0 24px}
 .c56band figure.c56fig{margin:0}
 .article-body a.c56x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
@@ -426,21 +395,21 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "每月",
+      "name": "每月的表",
       "item": "https://www.scix.co.jp/zh-column-bess-earnings-areas"
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/theme.css">
-<link rel="stylesheet" href="/sim.css?v=b1e3bfe8">
+<link rel="stylesheet" href="/sim.css?v=1ef63e2d">
 <script>document.documentElement.classList.add("sim-on")</script>
 </head>
 <body>
 <script src="/header.js"></script>
-<nav class="sim-tabs" aria-label="收益实验室"><ul><li><a class="sim-tab" target="_top" href="/zh-column-bess-earnings" data-sim-link style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="sim-tab-t">试算</span></a></li><li><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-areas" data-sim-link style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5" aria-current="page"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sim-tab-t">每月</span></a></li><li><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-day" data-sim-link style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="9" r="3.2"/><path d="M8.5 2.6v1.4M2.4 9h1.4M4.2 4.7l1 1M12.8 4.7l-1 1M4.2 13.3l1-1"/><path d="M21 17.2A5.6 5.6 0 1 1 15 10.1a4.4 4.4 0 0 0 6 7.1z"/></svg></span><span class="sim-tab-t">一天</span></a></li><li><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-sources" data-sim-link style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5M12 12l-6 6"/></svg></span><span class="sim-tab-t">构成</span></a></li><li><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-build" data-sim-link style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h15M13 6l6 6-6 6"/><circle cx="5" cy="12" r="1.6"/><circle cx="10" cy="12" r="1.6"/></svg></span><span class="sim-tab-t">今后</span></a></li><li class="sim-tabs-sep"><span>关于本计算</span></li><li class="sim-tabs-sub"><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-markets" data-sim-link style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><span class="sim-tab-t">原理</span></a></li><li class="sim-tabs-sub"><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-skill" data-sim-link style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 5H6.5l6 7-6 7H18"/></svg></span><span class="sim-tab-t">公式</span></a></li><li class="sim-tabs-sub"><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-actuals" data-sim-link style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="sim-tab-t">计算验证</span></a></li></ul></nav>
+<nav class="sim-rail has-sub" aria-label="收益实验室"><ul><li><a target="_top" href="/zh-column-bess-earnings" data-sim-link>在哪里，赚多少？</a></li><li><a target="_top" href="/zh-column-bess-earnings-day" data-sim-link>一天的动作</a></li><li><a target="_top" href="/zh-column-bess-earnings-build" data-sim-link>今后会怎样？</a></li><li class="sub"><a target="_top" href="/zh-column-bess-earnings-markets" data-sim-link aria-current="true">计算方法</a></li></ul></nav>
 <div class="sim-bar sim-app">
-<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1040px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-column-bess-earnings" style="color:#555555;text-decoration:none">收益实验室</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">每月</span></nav>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1040px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-column-bess-earnings" style="color:#555555;text-decoration:none">收益实验室</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">每月的表</span></nav>
 <div class="article-header c56head sim-top">
   <div class="header-inner">
     <div class="header-meta">
@@ -451,13 +420,14 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
     <h1>你的储能电站能赚多少</h1>
   </div>
 </div>
+<nav class="sim-subs" aria-label="计算方法的页面"><a target="_top" href="/zh-column-bess-earnings-markets" data-sim-link>原理</a><a target="_top" href="/zh-column-bess-earnings-skill" data-sim-link>公式</a><a target="_top" href="/zh-column-bess-earnings-actuals" data-sim-link>计算验证</a><a target="_top" href="/zh-column-bess-earnings-areas" data-sim-link aria-current="page">每月的表</a><a target="_top" href="/zh-column-bess-earnings-sources" data-sim-link>各市场的圆图</a></nav>
 </div>
 <div class="c56top">
-<figure class="c56fig sim-w c56big" id="f56-year">
-<div class="sim-bd" id="sim-bd" role="group" aria-label="条件"><div class="sim-bd-h"><b>条件</b><button type="button" class="sim-x">收起</button></div><div class="sim-bd-b"><div class="sim-g"><p class="sim-lb">分区</p><div class="sim-seg sim-areas abs" role="group" aria-label="分区"><button type="button" class="tg ar sim-t" aria-pressed="true">北海道</button><button type="button" class="tg ar sim-t" aria-pressed="false">东北</button><button type="button" class="tg ar sim-t" aria-pressed="false">东京</button><button type="button" class="tg ar sim-t" aria-pressed="false">中部</button><button type="button" class="tg ar sim-t" aria-pressed="false">北陆</button><button type="button" class="tg ar sim-t" aria-pressed="false">关西</button><button type="button" class="tg ar sim-t" aria-pressed="false">中国</button><button type="button" class="tg ar sim-t" aria-pressed="false">四国</button><button type="button" class="tg ar sim-t" aria-pressed="false">九州</button></div></div><div class="sim-g"><p class="sim-lb">期间</p><div class="sim-seg two col" role="group"><button type="button" class="tg pe" aria-pressed="true"><span class="t">最近12个月</span><small>2025年12月〜2026年11月</small></button><button type="button" class="tg pe" aria-pressed="false"><span class="t">之前的12个月</span><small>2024年12月〜2025年11月</small></button></div></div></div></div><button type="button" class="sim-dk" aria-expanded="false" aria-controls="sim-bd"><span class="go">更改条件</span><span class="x"></span></button>
+<figure class="c56fig sim-v sim-rd c56big" id="f56-year">
+<div class="sim-pk"><div class="pk"><p class="sim-lb">分区</p><div class="sim-seg sim-areas abs" role="group" aria-label="分区"><button type="button" class="tg ar sim-t" aria-pressed="true">北海道</button><button type="button" class="tg ar sim-t" aria-pressed="false">东北</button><button type="button" class="tg ar sim-t" aria-pressed="false">东京</button><button type="button" class="tg ar sim-t" aria-pressed="false">中部</button><button type="button" class="tg ar sim-t" aria-pressed="false">北陆</button><button type="button" class="tg ar sim-t" aria-pressed="false">关西</button><button type="button" class="tg ar sim-t" aria-pressed="false">中国</button><button type="button" class="tg ar sim-t" aria-pressed="false">四国</button><button type="button" class="tg ar sim-t" aria-pressed="false">九州</button></div></div><div class="pk"><p class="sim-lb">期间</p><div class="sim-seg col" role="group"><button type="button" class="tg pe" aria-pressed="true"><span class="t">最近12个月</span><small>2025年12月〜2026年11月</small></button><button type="button" class="tg pe" aria-pressed="false"><span class="t">之前的12个月</span><small>2024年12月〜2025年11月</small></button></div></div></div>
 <div class="sim-res">
 <h3 class="c56msg c56msgtop">最近12个月的销售额，各分区约1.4亿〜4.7亿日元</h3>
-<figcaption class="c56cap"><span class="c56fn">图2</span>　<b class="ft-t">各分区每月的销售额（按市场）</b>　<span class="ft-s">全部市场＋容量・2MW・8MWh 的储能电站1座・本公司的计算・扣除费用之前・不含税・单位 万日元</span></figcaption>
+<p class="sim-all" hidden>此图为全部市场、扣除费用前的金额。</p><figcaption class="c56cap"><span class="c56fn">图2</span>　<b class="ft-t">各分区每月的销售额（按市场）</b>　<span class="ft-s">全部市场＋容量・2MW・8MWh 的储能电站1座・本公司的计算・扣除费用之前・不含税・单位 万日元</span></figcaption>
 <style>/*<![CDATA[*/#f56-year{position:relative}
 #f56-year .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#4A5568;margin:2px 2px 8px;line-height:1.5}
 #f56-year .lg span{display:inline-flex;align-items:center;gap:6px}
@@ -611,7 +581,6 @@ paint();
 //]]></script>
 </div>
 </figure>
-<nav class="c56thumbs" aria-label="其他页面的图"><p class="c56thl">其他页面的图</p><ul><li><a class="c56th" target="_top" href="/zh-column-bess-earnings" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sim-thp"><img src="/img/column56/t0-zh.png?v=13f74f68" width="320" height="185" loading="lazy" decoding="async" alt="2MW 的储能电站，在哪里、能赚多少"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>试算</b>选择月份和市场，比较9个分区</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-day" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sim-thp"><img src="/img/column56/t2-zh.png?v=60222fab" width="320" height="240" loading="lazy" decoding="async" alt="储能电站的一天（每天的销售额和当天的天气）"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="9" r="3.2"/><path d="M8.5 2.6v1.4M2.4 9h1.4M4.2 4.7l1 1M12.8 4.7l-1 1M4.2 13.3l1-1"/><path d="M21 17.2A5.6 5.6 0 1 1 15 10.1a4.4 4.4 0 0 0 6 7.1z"/></svg>一天</b>储能电站的一天（每天的销售额和当天的天气）</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-sources" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sim-thp"><img src="/img/column56/t3-zh.png?v=e9fcdd2b" width="320" height="240" loading="lazy" decoding="async" alt="在哪些市场赚钱"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5M12 12l-6 6"/></svg>构成</b>在哪些市场赚钱</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-build" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sim-thp"><img src="/img/column56/t5-zh.png?v=96165362" width="320" height="240" loading="lazy" decoding="async" alt="今后会改变收益的事项，以及在哪里建"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h15M13 6l6 6-6 6"/><circle cx="5" cy="12" r="1.6"/><circle cx="10" cy="12" r="1.6"/></svg>今后</b>今后会改变收益的事项，以及在哪里建</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-markets" style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-thp"><img src="/img/column56/t7-zh.png?v=f1dfa2fa" width="320" height="240" loading="lazy" decoding="async" alt="储能电池赚钱的3个市场是怎样运作的"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>原理</b>储能电池赚钱的3个市场是怎样运作的</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-skill" style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-thp"><img src="/img/column56/t6-zh.png?v=47cfce93" width="320" height="240" loading="lazy" decoding="async" alt="本公司的计算方法 ── 数学公式"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 5H6.5l6 7-6 7H18"/></svg>公式</b>本公司的计算方法 ── 数学公式</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-actuals" style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-thp"><img src="/img/column56/t4-zh.png?v=1813f37f" width="320" height="193" loading="lazy" decoding="async" alt="计算验证 ── 与实际运行的储能电站比较"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>计算验证</b>计算验证 ── 与实际运行的储能电站比较</span></a></li></ul></nav>
 </div>
 <div class="article-body">
 <!-- c56-body:begin -->
@@ -653,13 +622,6 @@ paint();
     <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">将打开咨询表单。请先选择购买、出售或其他，再在留言栏写明您关注的设备或项目。蓄电所市场的画面只有日文和英文，中文读者请用英文画面：<a target="_top" href="https://dealroom.scix.co.jp/en" style="color:#1F2A48">蓄电所市场的在售项目（英文页面）</a>。</p>
   </div>
 </div>
-
-<!-- scix-entrances:begin -->
-<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
-  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">下一步</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">蓄电所市场的在售项目（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">无需注册即可查看 →</span></a><a target="_top" href="/zh-contact?intent=seller" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">想出售项目，请联系我们<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">由本公司收购，或为您引荐买家 →</span></a><a target="_top" href="/zh-knowledge" data-cta="end" data-cta-target="site-zh-knowledge" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">洞见：日本电网级储能的制度、收益、市场结构<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">全部文章 →</span></a></div>
-</div>
-<!-- scix-entrances:end -->
 
 <!-- ScienceX Footer — self-contained (zh-CN) -->
 <style>
@@ -725,6 +687,6 @@ paint();
     </div>
   </div>
 </footer>
-<script src="/sim.js?v=69b5aff1" defer></script>
+<script src="/sim.js?v=b1921221" defer></script>
 </body>
 </html>

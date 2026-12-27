@@ -279,42 +279,11 @@ details.c56more[open] .c56morein{background:none;border-top:0;padding:0 0 8px}
 a.back-link.c56back{display:inline-flex;margin:18px 0 0}
 figure.c56wip .c56wipbox{display:flex;align-items:center;justify-content:center;min-height:200px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
 .article-header .header-meta{flex-wrap:wrap}
-.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
-.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+:is(.article-body,.sim-read)>:is(ul,ol):not([class]){margin:0 0 22px;padding-left:1.4em}
+:is(.article-body,.sim-read)>:is(ul,ol):not([class])>li{margin:0 0 8px}
 .c56top{max-width:760px;margin:0 auto;padding:12px 24px 0}
 .c56top figure.c56fig{margin:0}
 .c56top+.article-body{padding-top:24px}
-/* 固定の帯（12/14・P82 で色と絵）: サイトの頭の帯（見える高さ 52px・広い画面 44px）の下に張り付く。8頁へ飛ぶ。頁ごとに自分の色（--c 色・--cd 字の色・--cl 薄い地） */
-nav.c56strip{position:sticky;top:52px;z-index:900;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);box-shadow:0 3px 10px rgba(31,42,72,.08)}
-@media(min-width:1101px){nav.c56strip{top:44px}}
-nav.c56strip ul{position:relative;list-style:none;margin:0 auto;padding:6px 8px 0;display:flex;gap:4px;width:max-content;max-width:100%;box-sizing:border-box;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-nav.c56strip ul::-webkit-scrollbar{display:none}
-nav.c56strip li{flex:0 0 auto;margin:0;padding:0}
-nav.c56strip a.c56sa{display:flex;flex-direction:row;align-items:center;gap:7px;padding:3px 10px 5px;font-size:13px;line-height:1.3;font-weight:800;color:var(--m-navy,#1F2A48);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;transition:transform .15s,background-color .15s}
-nav.c56strip .c56sb{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--cl);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);transition:box-shadow .15s,transform .15s}
-nav.c56strip svg.c56ic{flex:0 0 auto;width:18px;height:18px}
-nav.c56strip a.c56sa:hover{color:var(--cd);background:var(--cl)}
-nav.c56strip a.c56sa:hover .c56sb{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--c),0 4px 9px rgba(31,42,72,.18)}
-nav.c56strip a.c56sa:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
-nav.c56strip a.c56sa[aria-current="page"]{color:var(--cd);border-bottom-color:var(--c);background:var(--cl)}
-nav.c56strip a.c56sa[aria-current="page"] .c56sb{background:var(--c);color:#fff;box-shadow:0 3px 8px rgba(31,42,72,.2)}
-/* サムネイル: 各頁の本命の図の下。ほかの7頁へ（上の線と印に、その頁の色） */
-nav.c56thumbs{margin:14px 0 4px}
-nav.c56thumbs .c56thl{font-size:12px;font-weight:700;color:var(--text-light);margin:0 0 6px;line-height:1.5}
-nav.c56thumbs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-nav.c56thumbs li{margin:0;padding:0;min-width:0}
-a.c56th{display:block;text-decoration:none;color:var(--m-navy,#1F2A48);font-size:11.5px;line-height:1.45;font-weight:600}
-a.c56th img,a.c56th .c56thi{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:top;background:#fff;border:1px solid var(--border);border-top:4px solid var(--c);border-radius:6px;box-sizing:border-box;transition:transform .15s,box-shadow .15s}
-a.c56th .c56thi{display:flex;align-items:center;justify-content:center;color:var(--c);background:var(--cl)}
-a.c56th svg.c56icbig{width:34px;height:34px}
-a.c56th .c56thc{display:block;margin-top:4px;word-break:break-word}
-a.c56th .c56thk{display:flex;align-items:center;gap:3px;color:var(--cd);font-weight:800;font-size:11px;margin:0 0 1px}
-a.c56th svg.c56icsm{width:13px;height:13px;flex:0 0 auto}
-a.c56th:hover img,a.c56th:hover .c56thi{border-color:var(--c);transform:translateY(-2px);box-shadow:0 5px 12px rgba(31,42,72,.15)}
-a.c56th:hover .c56thc{color:var(--cd)}
-@media(min-width:801px){nav.c56thumbs{width:min(1040px,calc(100vw - var(--sim-rail,0px) - 64px));margin-left:50%;transform:translateX(-50%)}}
-@media(max-width:800px){nav.c56thumbs ul{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}nav.c56thumbs li{flex:0 0 128px}}
-@media(max-width:600px){nav.c56strip a.c56sa{flex-direction:column;gap:2px;padding:2px 6px 3px;font-size:10.5px;border-radius:7px 7px 0 0}nav.c56strip .c56sb{width:28px;height:28px;border-radius:8px}nav.c56strip svg.c56ic{width:17px;height:17px}nav.c56strip ul{padding:5px 4px 0;gap:1px;margin:0}}
 .c56band{margin:8px 0 24px}
 .c56band figure.c56fig{margin:0}
 .article-body a.c56x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
@@ -424,21 +393,21 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Outlook",
+      "name": "What comes next?",
       "item": "https://www.scix.co.jp/en/column-bess-earnings-build"
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/theme.css">
-<link rel="stylesheet" href="/sim.css?v=b1e3bfe8">
+<link rel="stylesheet" href="/sim.css?v=1ef63e2d">
 <script>document.documentElement.classList.add("sim-on")</script>
 </head>
 <body>
 <script src="/header.js"></script>
-<nav class="sim-tabs" aria-label="Revenue Lab"><ul><li><a class="sim-tab" target="_top" href="/en/column-bess-earnings" data-sim-link style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="sim-tab-t">Simulate</span></a></li><li><a class="sim-tab" target="_top" href="/en/column-bess-earnings-areas" data-sim-link style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sim-tab-t">Monthly</span></a></li><li><a class="sim-tab" target="_top" href="/en/column-bess-earnings-day" data-sim-link style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="9" r="3.2"/><path d="M8.5 2.6v1.4M2.4 9h1.4M4.2 4.7l1 1M12.8 4.7l-1 1M4.2 13.3l1-1"/><path d="M21 17.2A5.6 5.6 0 1 1 15 10.1a4.4 4.4 0 0 0 6 7.1z"/></svg></span><span class="sim-tab-t">Day</span></a></li><li><a class="sim-tab" target="_top" href="/en/column-bess-earnings-sources" data-sim-link style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5M12 12l-6 6"/></svg></span><span class="sim-tab-t">Mix</span></a></li><li><a class="sim-tab" target="_top" href="/en/column-bess-earnings-build" data-sim-link style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD" aria-current="page"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h15M13 6l6 6-6 6"/><circle cx="5" cy="12" r="1.6"/><circle cx="10" cy="12" r="1.6"/></svg></span><span class="sim-tab-t">Outlook</span></a></li><li class="sim-tabs-sep"><span>About the numbers</span></li><li class="sim-tabs-sub"><a class="sim-tab" target="_top" href="/en/column-bess-earnings-markets" data-sim-link style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><span class="sim-tab-t">Basics</span></a></li><li class="sim-tabs-sub"><a class="sim-tab" target="_top" href="/en/column-bess-earnings-skill" data-sim-link style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 5H6.5l6 7-6 7H18"/></svg></span><span class="sim-tab-t">Formulas</span></a></li><li class="sim-tabs-sub"><a class="sim-tab" target="_top" href="/en/column-bess-earnings-actuals" data-sim-link style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="sim-tab-t">Accuracy check</span></a></li></ul></nav>
+<nav class="sim-rail" aria-label="Revenue Lab"><ul><li><a target="_top" href="/en/column-bess-earnings" data-sim-link>Where, and how much?</a></li><li><a target="_top" href="/en/column-bess-earnings-day" data-sim-link>One day</a></li><li><a target="_top" href="/en/column-bess-earnings-build" data-sim-link aria-current="page">What comes next?</a></li></ul></nav>
 <div class="sim-bar">
-<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1180px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/column-bess-earnings" style="color:#555555;text-decoration:none">Revenue Lab</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">Outlook</span></nav>
+<nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1180px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans JP',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/en" style="color:#555555;text-decoration:none">Home</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/en/column-bess-earnings" style="color:#555555;text-decoration:none">Revenue Lab</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">What comes next?</span></nav>
 <div class="article-header c56head sim-top sim-wide">
   <div class="header-inner">
     <div class="header-meta">
@@ -534,7 +503,6 @@ R.__f56={tip:function(i){showTip(i,null);},state:function(){return {tip:tipI};}}
 })();
 //]]></script>
 </figure>
-<nav class="c56thumbs" aria-label="Figures on the other pages"><p class="c56thl">Figures on the other pages</p><ul><li><a class="c56th" target="_top" href="/en/column-bess-earnings" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sim-thp"><img src="/img/column56/t0-en.png?v=8f3e56fc" width="320" height="184" loading="lazy" decoding="async" alt="Where, and how much, can a 2MW battery storage plant earn?"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Simulate</b>Pick a month and markets, compare the 9 areas</span></a></li><li><a class="c56th" target="_top" href="/en/column-bess-earnings-areas" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sim-thp"><img src="/img/column56/t1-en.png?v=b2e7dc12" width="320" height="240" loading="lazy" decoding="async" alt="How much will your plant earn?"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Monthly</b>How much will your plant earn?</span></a></li><li><a class="c56th" target="_top" href="/en/column-bess-earnings-day" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sim-thp"><img src="/img/column56/t2-en.png?v=a2ca1eb0" width="320" height="240" loading="lazy" decoding="async" alt="A day at the plant (each day&#x27;s revenue and that day&#x27;s weather)"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="9" r="3.2"/><path d="M8.5 2.6v1.4M2.4 9h1.4M4.2 4.7l1 1M12.8 4.7l-1 1M4.2 13.3l1-1"/><path d="M21 17.2A5.6 5.6 0 1 1 15 10.1a4.4 4.4 0 0 0 6 7.1z"/></svg>Day</b>A day at the plant (each day's revenue and that day's weather)</span></a></li><li><a class="c56th" target="_top" href="/en/column-bess-earnings-sources" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sim-thp"><img src="/img/column56/t3-en.png?v=29d18762" width="320" height="240" loading="lazy" decoding="async" alt="Which markets does it earn in?"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5M12 12l-6 6"/></svg>Mix</b>Which markets does it earn in?</span></a></li><li><a class="c56th" target="_top" href="/en/column-bess-earnings-markets" style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-thp"><img src="/img/column56/t7-en.png?v=768c32f5" width="320" height="240" loading="lazy" decoding="async" alt="The 3 markets where a battery earns"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>Basics</b>The 3 markets where a battery earns</span></a></li><li><a class="c56th" target="_top" href="/en/column-bess-earnings-skill" style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-thp"><img src="/img/column56/t6-en.png?v=5ed02875" width="320" height="240" loading="lazy" decoding="async" alt="How we calculate — the formulas"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 5H6.5l6 7-6 7H18"/></svg>Formulas</b>How we calculate — the formulas</span></a></li><li><a class="c56th" target="_top" href="/en/column-bess-earnings-actuals" style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-thp"><img src="/img/column56/t4-en.png?v=a66785dc" width="320" height="218" loading="lazy" decoding="async" alt="Accuracy check: our figures beside operating plants"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>Accuracy check</b>Accuracy check: our figures beside operating plants</span></a></li></ul></nav>
 </div>
 <div class="article-body">
 <!-- c56-body:begin -->
@@ -650,13 +618,6 @@ hook();
   </div>
 </div>
 
-<!-- scix-entrances:begin -->
-<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans JP',sans-serif">
-  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">Where to go next</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Projects for sale on Chikudensho Market<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">No registration to browse →</span></a><a target="_top" href="/en/contact?intent=seller" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Selling a project? Contact us<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">We buy it or introduce a buyer →</span></a><a target="_top" href="/en/knowledge" data-cta="end" data-cta-target="site-en/knowledge" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">Knowledge — regulation, technology and business<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">All columns →</span></a></div>
-</div>
-<!-- scix-entrances:end -->
-
 <!-- ScienceX Footer — self-contained for Wix HTML embed -->
 <style>
 
@@ -739,15 +700,6 @@ hook();
   }
 </style>
 
-<div data-scix-related style="max-width:760px;margin:44px auto 0;padding:18px 24px 4px;border-top:1px solid #E6E6E6;font-family:'Noto Sans JP',sans-serif">
-  <div style="font-size:12px;color:#8C8C8C;letter-spacing:.08em;margin-bottom:6px">Related reading</div>
-  <a target="_top" href="/en/column-balancing-stats" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">What sets prices in Japan's balancing market? — Two things move them: the volume to buy and the offers →</a>
-  <a target="_top" href="/en/column-balancing-stats-quantity" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">How is the volume to buy in Japan's balancing market (what the grid operator buys) decided? — What is left after the required volume minus the part outside the market →</a>
-  <a target="_top" href="/en/column-balancing-stats-bids" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Price caps in Japan's balancing market, and the prices of offers — ¥10 for Primary Reserve, and two kinds of seller →</a>
-  <a target="_top" href="/en/column-balancing-stats-daily" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">How do daily prices move with the previous day and the day of the week? — The level stays near yesterday's; the direction cannot be read →</a>
-  <a target="_top" href="/en/column-balancing-stats-abroad" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">Do rules of thumb from abroad apply to Japan's balancing market? — Of 11, none applied as they were →</a>
-  <a target="_top" href="/en/column-balancing-stats-connections" style="display:block;color:#1F2A48;text-decoration:none;font-weight:600;font-size:14.5px;padding:6px 0">When one nuclear unit stops, how does Japan's balancing market move? — Three paths by which distant events reach it →</a>
-</div>
 
 <footer class="scix-footer">
   <div class="scix-footer-inner">
@@ -798,6 +750,6 @@ hook();
 
   </div>
 </footer>
-<script src="/sim.js?v=69b5aff1" defer></script>
+<script src="/sim.js?v=b1921221" defer></script>
 </body>
 </html>
