@@ -566,8 +566,8 @@ def section(d, lang, codes, shorts):
     return "\n".join([
         '<h3 id="mid">%s</h3>' % esc("1日と今月の動きを、図で見る" if J else "One day and this month, in charts"),
         '<div class="fl-mid" id="fl-mid">',
-        '<p class="mh">%s</p>' % esc("上のボタンで管区・待機の種類・市場を替えると、ここの図も替わります。図に触れると、その時刻やその日の数字が出ます。" if J else
-                                      "Change the area, type of standby or market with the buttons above and these charts change too. Point at a chart to read the figures for that time or day."),
+        '<p class="mh">%s</p>' % esc("市場・待機の種類・管区を替えると、ここの図も替わります。図に触れると、その時刻やその日の数字が出ます。" if J else
+                                      "Change the market, type of standby or area and these charts change too. Point at a chart to read the figures for that time or day."),
         fig("1", '<div class="mw"><div class="mc" id="mid-c1" tabindex="0"></div><div class="mx" id="mid-x1"></div></div><p class="mq" id="mid-q1" hidden></p>'),
         '<div class="m2">',
         fig("2", '<div class="mc" id="mid-c2" tabindex="0"></div><p class="mo" id="mid-x2"></p>'),

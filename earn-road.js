@@ -444,7 +444,7 @@
       var ar = document.querySelectorAll('#f56-year button.ar'), dy = document.getElementById('f56-day');
       return ar.length === AREAS.length ? pressedOf(ar) : dy && dy.hasAttribute('data-a') ? parseInt(dy.getAttribute('data-a'), 10) : -1;
     }
-    var on = document.querySelector('#easy .fl-ez-area button[aria-pressed="true"]');
+    var on = document.querySelector('.fl-ez-area button[aria-pressed="true"]');
     return on ? areaOfSlug(on.getAttribute('data-area')) : -1;
   }
   // COLUMN 56 の頁の間で、読み手が自分で選んだ管区（地図・図の札・帯の札・印つきのリンク）を持ち越す。この訪問の間だけ（sessionStorage＝タブを閉じれば消える・端末には残さない）。
@@ -512,14 +512,14 @@
       return;
     }
     var pick = function (b) { var v = b.getAttribute('data-area'); if (v === 'all' || areaOfSlug(v) >= 0) set(v === 'all' ? -1 : areaOfSlug(v), true); };
-    var grp = document.querySelector('#easy .fl-ez-area');
+    var grp = document.querySelector('.fl-ez-area');
     if (grp) grp.addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('button[data-area]') : null;
       if (b) pick(b);
     });
     // 「ひと目で」の図の枠を押した時・「くわしく見る」の中の管区の札や図で選んだ時も、帯が替わる（どれも札の群れの押されている札が替わる）
     watch(grp, pick);
-    var more = document.querySelectorAll('.fl-pick');
+    var more = document.querySelectorAll('.fl-pick');   // 左の板が無い形の頁（ひと目で見る段を作れなかった日）だけに在る
     for (var w = 0; w < more.length; w++) watch(more[w], pick);
   }
 
