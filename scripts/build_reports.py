@@ -68,7 +68,9 @@ def modified_of(path, issued, text=None):
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_market_data as bmd  # noqa: E402  head / FOOTER / CSS / ld / crumbs / nav_crumbs / ORG を共用する
 import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
-import research_tool  # noqa: E402  入口の「月と管区を選んで見る」（図は作業域の c56build.py が毎月 scripts/data/research_tool.json に書く）
+import flash_top  # noqa: E402  市場リサーチの行き先3つの名前と左の列
+import sim_earn  # noqa: E402  見た目と台本の住所の印（ver）
+import research_tool  # noqa: E402  入口の「過去の月を選んで見る」（図は作業域の c56build.py が毎月 scripts/data/research_tool.json に書く）
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 import shrink_png  # noqa: E402  月報の図を、住所と寸法を変えずに軽くする
 import build_report_data as brd  # noqa: E402  市場データ（/research/data）とエリアの頁（/research/area/<slug>）
@@ -969,68 +971,65 @@ def backnumber_note(rows, lang):
             'From the December 2026 issue, each issue comes out on the 1st of the month (the next business day if the 1st is a holiday) with the previous month\'s figures.</p>')
 
 
-# ---------------------------------------------------------------- 入口の頁 /research（2026-11-25）
-# 中島さんの 11/23 の決めで作った入口（速報と月号の2枚の札・市場データへの1行・蓄電所マーケットへの案内・引用の案内）の頭を、字と並びのまま持つ。
-# 前の手書きの research.html・en/research.html から写した（リンクの先だけ新しい住所。「月号を読む →」は下の月号の一覧の段 #monthly へ）。
-# 手書きの頁はもう無い＝頭を直すときはここを直す。
-ENTRY = {'ja': {'title': '蓄電所の市場リサーチ｜需給調整市場・卸電力の見通しと月号｜サイエンスエックス', 'desc': '蓄電所（系統用蓄電池）の市場を数字で見る入口です。需給調整市場と卸電力市場の見通しを毎日出す「市場ノート 見通し」、前の月の数字を毎月1日にまとめる月号の2つ。待機の値段・電気の値段・売り買いの量を、管区ごとに見られます。出典つき、CSV と PDF あり。', 'css': '\n.rp-body ul.rs-cards{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1100px}\n.rs-cards li{margin:0}\n.rp-body a.rs-card{border-bottom-color:transparent}\n.rs-card{display:flex;flex-direction:column;height:100%;padding:22px 22px 20px;background:#fff;border:1px solid #E3E8F2;border-top:5px solid #138A62;border-radius:18px;box-shadow:0 8px 22px rgba(31,42,72,.08);text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}\n.rs-card:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(31,42,72,.15)}\n.rs-card:focus-visible{outline:2px solid #F97316;outline-offset:3px}\n.rs-card.rs-deal{border-top-color:#10B981}\n.rs-card b{display:block;text-wrap:balance;font-size:1.12rem;line-height:1.55;color:#1F2A48;margin-bottom:8px}\n.rs-card b .nb{display:inline;white-space:nowrap;font:inherit;line-height:inherit;color:inherit}\n.rs-card span{display:block;font-size:.9rem;line-height:1.85;color:#24304A}\n.rs-card em{display:block;margin-top:auto;padding-top:14px;font-style:normal;font-size:.86rem;font-weight:700;color:#0F7A52}\n.rs-mk{max-width:1100px;margin:28px 0 0;padding:20px 24px;background:#F3F6FD;border:1.5px solid #D2DCF2;border-radius:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}\n.rs-mk p{flex:1 1 320px;font-size:.92rem;line-height:1.85;color:#24304A;margin:0}\n.rp-body .rs-mk a.rs-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;background:#D4610A;color:#fff;font-weight:900;font-size:.95rem;border:0;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px rgba(212,97,10,.30);white-space:nowrap}\n.rp-body .rs-mk a.rs-btn:hover{background:#EF7A1A;color:#fff}\n@media(max-width:640px){.rs-mk{padding:18px}.rp-body .rs-mk a.rs-btn{width:100%;white-space:normal;text-align:center;line-height:1.5;text-wrap:balance;padding:13px 16px}}\n', 'body': '<section class="hero"><div class="container">\n  <div class="section-label">数字で見る</div>\n  <h1>市場リサーチ</h1>\n  <p>蓄電所（系統用蓄電池）の市場を、値段と売り買いの量で見るページです。</p>\n</div></section>\n<section class="md"><div class="container rp-body">\n  <ul class="rs-cards"><li><a class="rs-card" href="/research/flash"><b><span class="nb">市場ノート 見通し</span> <span class="nb">（毎日更新）</span></b><span>需給調整市場（EPRX）を待機の種類と管区で並べたます目と、あす・これから1週間の見通し（理由つき）。全国の流れと卸電力市場（JEPX）の毎日の図、これからの予定と見通しの材料、読み解くコラム。公表された最新のデータを毎日取り直して出します。</span><em>見通しを見る &rarr;</em></a></li><li><a class="rs-card" href="/research#monthly"><b><span class="nb">市場ノート 月号</span> <span class="nb">（毎月1日）</span></b><span>前の月の全日の数字を、需給調整市場（EPRX）・卸電力市場（JEPX）・容量市場（OCCTO）の順に図でまとめた号です。出典つき、PDF あり。</span><em>月号を読む &rarr;</em></a></li></ul>\n  <p class="md-note" style="margin-top:14px">号をまたいだ月ごとの推移と CSV は<a href="/research/data">市場データ</a>、当社の蓄電所マーケットに載る売り案件の集計は<a href="/market-data">系統用蓄電池の売り案件 市場データ</a>にあります。</p>\n  <div class="rs-mk"><p>売り案件そのものは、蓄電所マーケットで登録なしで一覧できます（価格と資料は無料の登録のあと）。</p><a class="rs-btn" href="https://dealroom.scix.co.jp/" data-cta="body" data-cta-target="market">蓄電所マーケットで案件を見る</a></div>\n  <p class="md-note" style="margin-top:18px">図表や数値は、出典を明記すればそのままお使いいただけます（<a href="/press">引用・転載ガイド</a>）。</p>'}, 'en': {'title': 'Japan BESS Market Research: Daily Outlook, Reports | ScienceX', 'desc': "Japan battery storage market research: a daily outlook of EPRX prices by area, JEPX wholesale figures, and monthly Market Notes with sources, CSV and PDF.", 'css': '\n.rp-body ul.rs-cards{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1100px}\n.rs-cards li{margin:0}\n.rp-body a.rs-card{border-bottom-color:transparent}\n.rs-card{display:flex;flex-direction:column;height:100%;padding:22px 22px 20px;background:#fff;border:1px solid #E3E8F2;border-top:5px solid #138A62;border-radius:18px;box-shadow:0 8px 22px rgba(31,42,72,.08);text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}\n.rs-card:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(31,42,72,.15)}\n.rs-card:focus-visible{outline:2px solid #F97316;outline-offset:3px}\n.rs-card.rs-deal{border-top-color:#10B981}\n.rs-card b{display:block;text-wrap:balance;font-size:1.12rem;line-height:1.55;color:#1F2A48;margin-bottom:8px}\n.rs-card span{display:block;font-size:.9rem;line-height:1.85;color:#24304A}\n.rs-card em{display:block;margin-top:auto;padding-top:14px;font-style:normal;font-size:.86rem;font-weight:700;color:#0F7A52}\n.rs-mk{max-width:1100px;margin:28px 0 0;padding:20px 24px;background:#F3F6FD;border:1.5px solid #D2DCF2;border-radius:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}\n.rs-mk p{flex:1 1 320px;font-size:.92rem;line-height:1.85;color:#24304A;margin:0}\n.rp-body .rs-mk a.rs-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;background:#D4610A;color:#fff;font-weight:900;font-size:.95rem;border:0;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px rgba(212,97,10,.30);white-space:nowrap}\n.rp-body .rs-mk a.rs-btn:hover{background:#EF7A1A;color:#fff}\n@media(max-width:640px){.rs-mk{padding:18px}.rp-body .rs-mk a.rs-btn{width:100%;white-space:normal;text-align:center;line-height:1.5;text-wrap:balance;padding:13px 16px}}\n', 'body': '<section class="hero"><div class="container">\n  <div class="section-label">In figures</div>\n  <h1>Market Research</h1>\n  <p>Prices and trading volumes in Japan\'s battery storage markets, in figures.</p>\n</div></section>\n<section class="md"><div class="container rp-body">\n  <ul class="rs-cards"><li><a class="rs-card" href="/en/research/flash"><b><span class="nb">Market Notes:</span> <span class="nb">Daily Outlook</span></b><span>The balancing market (EPRX) as a product × area grid, with the outlook for tomorrow and the next 7 days and the reasons behind it. Daily charts of the national trend and JEPX wholesale power, the upcoming schedule and inputs, and columns that explain the numbers. Re-fetched from the latest published data every day.</span><em>See the Daily Outlook &rarr;</em></a></li><li><a class="rs-card" href="/en/research#monthly"><b><span class="nb">Market Notes:</span> <span class="nb">Monthly Issue (on the 1st)</span></b><span>The whole previous month in charts: the balancing market (EPRX), wholesale power (JEPX) and the capacity market (OCCTO). Sources cited, PDF available.</span><em>Read the Market Notes &rarr;</em></a></li></ul>\n  <p class="md-note" style="margin-top:14px">Month-by-month figures across issues, with CSV, are on <a href="/en/research/data">Market Data</a>; counts of projects listed on our marketplace are on <a href="/en/market-data">Japan BESS Projects for Sale: Market Data</a>.</p>\n  <div class="rs-mk"><p>The projects themselves are listed at Chikudensho Market, without registration (prices and documents after free registration).</p><a class="rs-btn" href="https://dealroom.scix.co.jp/en" data-cta="body" data-cta-target="market">Browse projects at Chikudensho Market</a></div>\n  <p class="md-note" style="margin-top:18px">Figures may be used as they are with the source credited (<a href="/en/press">Citation guide</a>).</p>'}}
+# ---------------------------------------------------------------- 入口の頁 /research（2026-11-25・組み直し 2026-12-27 中島さん「もっとシンプルにして」）
+# 並び: 行き先3つの札（1言ずつ）→ 月号の一覧（題と1行）→ 売上ラボへの道 → ほかのデータへのリンクを1段 → 蓄電所マーケットへの案内（頁の終わり）。
+# 「過去の月を選んで見る」（research_tool.py・#tool）は、押した時だけ開く。行き先の名前は左の列（flash_top.W の go）と同じ。見た目は /research.css。
+ENTRY = {
+    "ja": {"title": "蓄電所の市場リサーチ｜需給調整市場・卸電力の見通しと月号｜サイエンスエックス",
+           "desc": "蓄電所（系統用蓄電池）の市場を数字で見る入口です。需給調整市場と卸電力市場の見通しを毎日出す「市場ノート 見通し」、前の月の数字を毎月1日にまとめる月号の2つ。待機の値段・電気の値段・売り買いの量を、管区ごとに見られます。出典つき、CSV と PDF あり。",
+           "h1": "市場リサーチ", "lead": "蓄電所（系統用蓄電池）の市場を、値段と売り買いの量で見るページです。",
+           "cards": ("毎日更新。これから1週間の見通しも", "いちばん新しい%sを読む", "月と管区を選ぶと、図が替わる"),
+           "list": "月号の一覧", "road": ("この値段で、蓄電所はいくら稼ぐ？", "売上ラボで見る →", "/column-bess-earnings"),
+           "more": "ほかのデータ", "links": (("/research/data", "市場データ（月ごとの推移・CSV）"), ("/market-data", "売り案件の市場データ"), ("/research/survey", "蓄電所マーケット調べ"), ("/press", "図と数の引用のしかた")),
+           "mk": ("売り案件そのものは、蓄電所マーケットで登録なしで一覧できます（価格と資料は無料の登録のあと）。", "https://dealroom.scix.co.jp/", "蓄電所マーケットで案件を見る")},
+    "en": {"title": "Japan BESS Market Research: Daily Outlook, Reports | ScienceX",
+           "desc": "Japan battery storage market research: a daily outlook of EPRX prices by area, JEPX wholesale figures, and monthly Market Notes with sources, CSV and PDF.",
+           "h1": "Market Research", "lead": "Prices and trading volumes in Japan's battery storage markets, in figures.",
+           "cards": ("Updated daily, with the 7-day outlook", "Read the latest, %s", "Pick a month and an area"),
+           "list": "Monthly issues", "road": ("How much does a battery plant earn at these prices?", "See the Revenue Lab →", "/en/column-bess-earnings"),
+           "more": "More data", "links": (("/en/research/data", "Market Data (month by month, CSV)"), ("/en/market-data", "Projects for sale: data"), ("/en/research/survey", "Chikudensho Market Survey"), ("/en/press", "How to cite")),
+           "mk": ("The projects themselves are listed at Chikudensho Market, without registration (prices and documents after free registration).", "https://dealroom.scix.co.jp/en", "Browse projects at Chikudensho Market")},
+}
 
 
-# 売上ラボへの道は、札にせず1行だけ（2026-12-27 中島「リサーチとシュミレーション。…役割分けたほうがスッキリするよね」）。
-# 市場リサーチ＝市場の値段（見通しと月号の2枚が主）／売上ラボ＝その値段で蓄電所1基がいくら稼ぐか。形は見通しの頁の道（build_flash.earn_road）と同じ。
-EARN_ROAD = {
-    "ja": '  <p class="rs-road"><a data-cta="hub-earn" href="/column-bess-earnings"><span>この値段で、蓄電所はいくら稼ぐ？</span><b>売上ラボで試算する &rarr;</b></a></p>',
-    "en": '  <p class="rs-road"><a data-cta="hub-earn" href="/en/column-bess-earnings"><span>How much does a battery plant earn at these prices?</span><b>Try it in the Revenue Lab &rarr;</b></a></p>'}
-ROAD_CSS = ('.rp-body .rs-road{margin:18px 0 0;max-width:1100px}\n'
-            '.rp-body .rs-road a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;min-height:48px;box-sizing:border-box;padding:9px 10px 9px 16px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1F2A48;font-size:.98rem;font-weight:700;line-height:1.5;text-decoration:none!important;box-shadow:0 3px 0 rgba(29,78,216,.16)}\n'
-            '.rp-body .rs-road a:hover{background:#EAF1FF}\n'
-            '.rp-body .rs-road b{padding:8px 14px;border-radius:9px;background:#1D4ED8;color:#fff;font-size:.92rem;font-weight:800;line-height:1.4;white-space:nowrap}\n'
-            '.rp-body .rs-road a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}\n'
-            '@media(max-width:600px){.rp-body .rs-road a{padding:12px}.rp-body .rs-road b{flex:1 1 100%;text-align:center}}\n')
-for _l in ENTRY:
-    if ROAD_CSS not in ENTRY[_l]["css"]:
-        ENTRY[_l]["css"] += ROAD_CSS
+def entry_cards(lang, rows):
+    """行き先3つの札。2枚目は、いちばん新しい号へ直に。3枚目は、図の材料が在る時だけ。"""
+    e, go, base = ENTRY[lang], flash_top.W[lang]["go"], "/research" if lang == "ja" else "/en/research"
+    y, m = rows[0]["key"].split("-")
+    issue = f"{y}年{int(m)}月号" if lang == "ja" else f"{MONTHS_EN[int(m) - 1]} {y}"
+    urls = [base + "/flash", f"{base}/{rows[0]['key']}"] + ([base + "#tool"] if research_tool.data(lang) else [])
+    says = [e["cards"][0], e["cards"][1] % issue, e["cards"][2]]
+    return '<ul class="rs-cards">%s</ul>' % "".join('<li><a class="rs-card" href="%s"><b><span class="nb">%s</span></b><span>%s</span></a></li>' % (u, esc(t), esc(x)) for u, t, x in zip(urls, go, says))
 
 
-def entry_body(lang):
-    """入口の頭（ENTRY の body）。東京・九州のエリアの市場データ（焼いた頁だけ）は、市場データの行のすぐ下に1行で足す。"""
-    b = ENTRY[lang]["body"]
-    b = b.replace("</li></ul>", "</li></ul>\n" + EARN_ROAD[lang], 1)      # 2枚の札のすぐ下に、売上ラボへの道を1行
-    areas = [(h, t) for h, t, _ in DATA_LINKS[lang] if "/area/" in h and h.lstrip("/") + "/index.html" in DATA_PAGES]
-    if areas:
-        note = ('  <p class="md-note">エリアごとの数字は ' + "・".join(f'<a href="{h}">{esc(t)}</a>' for h, t in areas) + ' に。</p>') if lang == "ja" else \
-               ('  <p class="md-note">By area: ' + " / ".join(f'<a href="{h}">{esc(t)}</a>' for h, t in areas) + '.</p>')
-        key = '<a href="/research/data">' if lang == "ja" else '<a href="/en/research/data">'
-        lines = b.split("\n")
-        k = next(n for n, l in enumerate(lines) if key in l)
-        lines.insert(k + 1, note)
-        b = "\n".join(lines)
-    # 毎月の定点「蓄電所マーケット調べ」（scripts/build_survey.py が焼く・焼いた頁がある時だけ）は、市場データの行の段の終わりに1行で足す（2026-12-06）
-    sv = "research/survey/index.html" if lang == "ja" else "en/research/survey/index.html"
-    if os.path.isfile(os.path.join(ROOT, sv)):
-        note = ('  <p class="md-note">蓄電所マーケットの売り案件と買主のリクエストを、月に1回、時点を決めて数える定点は <a href="/research/survey">蓄電所マーケット調べ</a> に。</p>'
-                if lang == "ja" else
-                '  <p class="md-note">A monthly fixed-date count of the listings and buyer requests on Chikudensho Market: <a href="/en/research/survey">Chikudensho Market Survey</a>.</p>')
-        key = '<div class="rs-mk">'
-        lines = b.split("\n")
-        k = next((n for n, l in enumerate(lines) if key in l), None)
-        if k is not None:
-            lines.insert(k, note)
-            b = "\n".join(lines)
-    return b
+def entry_links(lang):
+    """ほかのデータへのリンク（1段）。エリアの市場データと定点調べは、焼いた頁が在る時だけ。"""
+    e = ENTRY[lang]
+    ls = [x for x in e["links"] if "/survey" not in x[0] or os.path.isfile(os.path.join(ROOT, x[0].lstrip("/"), "index.html"))]
+    ls[1:1] = [(h, t) for h, t, _ in DATA_LINKS[lang] if "/area/" in h and h.lstrip("/") + "/index.html" in DATA_PAGES]
+    return '<p class="rs-links"><b>%s</b>%s</p>' % (esc(e["more"]), "".join('<a href="%s">%s</a>' % (h, esc(t)) for h, t in ls))
 
 
-def tool_css(lang):
-    return research_tool.CSS if research_tool.data(lang) else ""
-
-
-def entry_split(lang):
-    """入口の頭を (案内の箱を除いた頭, 蓄電所マーケットへの案内の箱) に分ける。箱は月号の一覧の後ろ＝頁の終わりに置く
-    （2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）。写真つきの帯（/market-strip.js）が差された時は、台本がこの箱を隠す（data-mk-end）。"""
-    lines = entry_body(lang).split("\n")
-    mk = [l for l in lines if '<div class="rs-mk">' in l]
-    top = "\n".join(l for l in lines if l not in mk).replace("</a></li></ul>", "</a></li>" + research_tool.card(lang) + "</ul>", 1)
-    return top, "\n".join(mk).replace('<div class="rs-mk">', '<div class="rs-mk" data-mk-end style="margin-top:28px">')
+def entry_page(lang, rows):
+    """入口の中身（パンくずと下の帯の間）。案内の箱は頁の終わり（2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）。写真つきの帯（/market-strip.js）が差された時は、台本がこの箱を隠す（data-mk-end）。"""
+    J = lang == "ja"
+    e, base = ENTRY[lang], "/research" if J else "/en/research"
+    li = "".join('<li><a class="t" href="%s/%s">%s</a><span class="d">%s</span></li>' % (base, r["key"], esc(r["title_h"]), (
+        "%s・発行 %s・PDF あり" % (esc(data_label_ja(r["key"])), jp_date(r["issued"])) if J else "%s &middot; published %s &middot; PDF" % (esc(data_label_en(r["key"])), en_date(r["issued"])))) for r in rows)
+    return f"""<section class="hero rs-hero"><div class="container"><h1>{esc(e["h1"])}</h1><p>{esc(e["lead"])}</p></div></section>
+<section class="md rs-top"><div class="container rp-body">
+{entry_cards(lang, rows)}
+</div></section>
+<section class="md" id="monthly"><div class="container rp-body">
+  <h2 class="md-h">{esc(e["list"])}</h2>
+  <ul class="rp-list rs-list">{li}</ul>
+  {backnumber_note(rows, lang)}
+  <p class="rs-road"><a data-cta="hub-earn" href="{e["road"][2]}"><span>{esc(e["road"][0])}</span><b>{esc(e["road"][1])}</b></a></p>
+  {entry_links(lang)}
+</div></section>
+{research_tool.section(lang)}<section class="md rs-end"><div class="container rp-body">
+<div class="rs-mk" data-mk-end><p>{esc(e["mk"][0])}</p><a class="rs-btn" href="{e["mk"][1]}" data-cta="body" data-cta-target="market">{esc(e["mk"][2])}</a></div>
+</div></section>"""
 
 
 def entry_jsonld(lang, rows):
@@ -1049,53 +1048,23 @@ def entry_jsonld(lang, rows):
 
 
 def render_index_en(rows):
-    """入口の頁 /en/research（頭は ENTRY["en"]・その下に月号の一覧の段 #monthly）。"""
-    path = "/en/research"
-    e = ENTRY["en"]
-    head, mk = entry_split("en")
-    li = "".join(
-        f'<li><a class="t" href="/en/research/{r["key"]}">{esc(r["title_h"])}</a>'
-        f'<div class="d">Published {en_date(r["issued"])} &middot; {esc(data_label_en(r["key"]))} &middot; PDF available</div><p>{esc(r["lead"])}</p></li>' for r in rows)
-    body = f"""{bmd.nav_crumbs([("Home", "/en"), ("Market Research", path)])}
-{head}
-</div></section>
-{research_tool.section("en")}<section class="md" id="monthly"><div class="container rp-body">
-  <h2 class="md-h">Monthly issues</h2>
-  {month_strip([r["key"] for r in rows], "", "en")}
-  <ul class="rp-list">{li}</ul>
-  {backnumber_note(rows, "en")}
-{mk}
-</div></section>
-{bmd.EN_FOOTER}
-</body>
-</html>
-"""
-    return page_head_en(e["title"], e["desc"], path, entry_jsonld("en", rows), "/research").replace("</style>", e["css"] + tool_css("en") + "</style>\n" + research_tool.head("en"), 1) + body
+    """入口の頁 /en/research。"""
+    return _index("en", rows, page_head_en(ENTRY["en"]["title"], ENTRY["en"]["desc"], "/en/research", entry_jsonld("en", rows), "/research"), [("Home", "/en"), ("Market Research", "/en/research")], bmd.EN_FOOTER)
 
 
 def render_index(rows, has_en=False):
-    """入口の頁 /research（頭は ENTRY["ja"]・その下に月号の一覧の段 #monthly・新しい号が上）。"""
-    path = "/research"
-    e = ENTRY["ja"]
-    head, mk = entry_split("ja")
-    li = "".join(
-        f'<li><a class="t" href="/research/{r["key"]}">{esc(r["title_h"])}</a>'
-        f'<div class="d">発行 {jp_date(r["issued"])}・{esc(data_label_ja(r["key"]))}・PDF あり</div><p>{esc(koma_plain(r["lead"]))}</p></li>' for r in rows)
-    body = f"""{bmd.nav_crumbs([("ホーム", "/"), ("市場リサーチ", path)])}
-{head}
-</div></section>
-{research_tool.section("ja")}<section class="md" id="monthly"><div class="container rp-body">
-  <h2 class="md-h">月号の一覧</h2>
-  {month_strip([r["key"] for r in rows])}
-  <ul class="rp-list">{li}</ul>
-  {backnumber_note(rows, "ja")}
-{mk}
-</div></section>
-{bmd.FOOTER}
+    """入口の頁 /research（新しい号が上）。"""
+    return _index("ja", rows, page_head(ENTRY["ja"]["title"], ENTRY["ja"]["desc"], "/research", entry_jsonld("ja", rows), "/en/research" if has_en else None), [("ホーム", "/"), ("市場リサーチ", "/research")], bmd.FOOTER)
+
+
+def _index(lang, rows, head, crumbs, footer):
+    css = research_tool.head(lang) or '<link rel="stylesheet" href="%s">\n' % sim_earn.ver("research.css")
+    return head.replace("</style>", "</style>\n" + css, 1) + f"""{bmd.nav_crumbs(crumbs)}
+{entry_page(lang, rows)}
+{footer}
 </body>
 </html>
 """
-    return page_head(e["title"], e["desc"], path, entry_jsonld("ja", rows), "/en/research" if has_en else None).replace("</style>", e["css"] + tool_css("ja") + "</style>\n" + research_tool.head("ja"), 1) + body
 
 
 # ---------------------------------------------------------------- トップの「今月の月報」の札（2026-11-03: 目立たなかったため追加）

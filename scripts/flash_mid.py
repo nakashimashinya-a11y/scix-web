@@ -20,6 +20,7 @@ import os
 import sqlite3
 
 import eprx_credit
+import flash_top
 
 SHELF = os.environ.get("SCIX_FLASH_SHELF") or os.path.join(os.path.expanduser("~"), ".openclaw", "workspace", "state", "market_data.sqlite")
 AREAS = ["北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州"]
@@ -35,8 +36,6 @@ STALE = 3             # 棚の最新の日が、頁の束の最新の日より�
 LAG_MAX = 10          # 需給実績がそろう日を、電気の値段の最新の日からこの日数までさかのぼって探す
 MAJOR = 5             # 需給実績がこの数の管区でそろった最新の日を、図1の日にする
 WIN = 3               # 図3の「高い時間帯」の長さ（時間）
-LV_Q = (0.15, 0.35, 0.55, 0.75, 0.90, 0.97)
-LV_NICE = [0.3, 0.5, 0.7, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 60, 80, 100, 150, 200]
 # 色（2026-12-25 1つの色は1つの意味）: 待機の種類は市場の色、電気の値段（卸電力市場）は濃い灰
 TYPE_COL = {"1-0": "#257de0", "1-1": "#257de0", "2-1": "#f47230", "2-2": "#f47230", "3-1": "#6a4ce2", "3-2": "#f2a600", "4-0": "#00b894", "j": "#4a4a4a"}
 
@@ -48,6 +47,8 @@ def shades(col):
     return [mix(255, 0.90), mix(255, 0.74), mix(255, 0.54), mix(255, 0.28), col, mix(0, 0.34), mix(0, 0.64)]
 
 
+# 図1の縦の目盛り（動かさない・2026-12-27）: 電気の値段 0〜60円（30分ごと。2026年6〜12月の約10万回で、越えたのは14回）／使う量と太陽光 9つの管区は 0〜6,000万kW の同じ目盛り（いちばん大きい東京で約5,650）・全国は 0〜18,000万kW（約16,300）
+FIX = {"p": 60, "m": 6000, "ma": 18000}
 LV_COL = {c: shades(x) for c, x in TYPE_COL.items()}
 _CACHE = {}
 
@@ -314,18 +315,9 @@ def month_days(last, have):
     return pre + cur, len(pre)
 
 
-def edges(vals):
-    """色の段の境（全部の管区の値から・きりのよい数。管区を替えても色の意味は同じ）。"""
-    v = sorted(x for x in vals if x is not None)
-    if not v:
-        return []
-    out = []
-    for q in LV_Q:
-        x = v[min(len(v) - 1, int(q * len(v)))]
-        e = min(LV_NICE, key=lambda c: abs(c - x) / c)
-        if (not out or e > out[-1]) and v[0] < e <= v[-1]:
-            out.append(e)
-    return out
+def edges(c):
+    """色の段の境（決まった数）。管区・日を替えても、同じ値段は同じ段（2026-12-27 中島さん「自動スケールだと比較できない」）。c＝待機の種類か "j"（卸電力）。"""
+    return {"j": [10, 15, 20, 25, 30, 40], "3-2": [1, 3, 5, 10, 20, 50]}.get(c, [1, 2, 3, 5, 7, 9])
 
 
 def lv(x, es):
@@ -454,8 +446,8 @@ def figs23(S, mk, lang, codes, shorts, last=None):
         return sum(v) / len(v) if v else None
     for c in codes:
         rows = {a: [H.get(c, {}).get(a, {}).get(x) or [None] * 24 for x in xs] for a in SLUG}
-        es = edges([z for a in SLUG for r in rows[a] for z in r])
-        if not es:
+        es = edges(c)
+        if not any(z is not None for a in SLUG for r in rows[a] for z in r):
             continue
         out["g"][c] = es
         for a, s in SLUG.items():
@@ -546,7 +538,8 @@ def build(d, lang, codes, shorts):
             got[k] = None
     if not any(got.values()):
         return None
-    return dict(got, ja=1 if lang == "ja" else 0, short=shorts, w=words(lang, got["f1"], got["e"], got["j"]), n=notes(lang, got["f1"], got["e"], got["j"]), col=LV_COL, tc=TYPE_COL)
+    return dict(got, ja=1 if lang == "ja" else 0, short=shorts, w=words(lang, got["f1"], got["e"], got["j"]), n=notes(lang, got["f1"], got["e"], got["j"]), col=LV_COL, tc=TYPE_COL,
+                fx={"e": {c: flash_top.TOP.get(c, flash_top.TOP["e"])[0] for c in codes}, "j": flash_top.TOP["j"][0], **FIX})
 
 
 def section(d, lang, codes, shorts):
@@ -641,7 +634,6 @@ JS = r"""
   function yn(v,u){return f2(v)+(JA?'円':' yen')+(u||'');}
   function hhmm(k){return Math.floor(k/2)+':'+(k%2?'30':'00');}
   function hr(h){return JA?h+'時台':h+':00–'+(h+1)+':00';}
-  function nice(v){if(!(v>0))return 1;var e=Math.pow(10,Math.floor(Math.log(v)/Math.LN10+1e-9)),m=v/e,L=[1,1.5,2,2.5,3,4,5,6,8,10],i;for(i=0;i<L.length;i++)if(m<=L[i]+1e-9)return L[i]*e;return 10*e;}
   function tk(v){return v>=1000?cm(Math.round(v)):String(+v.toFixed(2));}
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   function sw(st){return '<i style="'+st+'"></i>';}
@@ -660,20 +652,20 @@ JS = r"""
     function pan(y,ht,top,t){tx(s,2,y-7,t,{a:'start',fs:n?11:12,fw:700,fill:C.n});[0,0.5,1].forEach(function(r){var yy=y+ht-ht*r;el('line',{x1:LM,x2:w-RM,y1:yy,y2:yy,stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,yy+(r===1?8:r?4:0),tk(top*r),{a:'end',fs:10});});
       for(var q=3;q<24;q+=3)if(!n||q%6===0)el('line',{x1:X(q),x2:X(q),y1:y,y2:y+ht,stroke:C.g,'stroke-width':1},s);}
     // 上: 電気の値段と、ふだん
-    var u=A.u,mx=Math.max.apply(null,A.p.concat(u||[])),top=nice(mx*1.04);function Y(v){return y1+P1-v/top*P1;}
+    var u=A.u,top=M.fx.p;function Y(v){return y1+P1-Math.min(v,top)/top*P1;}
     pan(y1,P1,top,W.p);
     if(u){var pts=[],a,b,r;for(k=0;k<48;k++){pts.push([KX(k),A.p[k],u[k]]);if(k<47){a=A.p[k]-u[k];b=A.p[k+1]-u[k+1];if(a*b<0){r=a/(a-b);pts.push([KX(k)+r*(KX(k+1)-KX(k)),u[k]+r*(u[k+1]-u[k]),u[k]+r*(u[k+1]-u[k])]);}}}
       [['dn',Math.min],['up',Math.max]].forEach(function(z){var fw=pts.map(function(q){return [q[0],Y(z[1](q[1],q[2]))];}),bk=pts.map(function(q){return [q[0],Y(q[2])];}).reverse();el('path',{d:line(fw)+'L'+line(bk).slice(1)+'Z',fill:C[z[0]]},s);});
       el('path',{d:line(u.map(function(v,k){return [KX(k),Y(v)];})),fill:'none',stroke:C.u,'stroke-width':1.5,'stroke-dasharray':'5 3'},s);}
     el('path',{d:line(A.p.map(function(v,k){return [KX(k),Y(v)];})),fill:'none',stroke:C.p,'stroke-width':2.2,'stroke-linejoin':'round'},s);
     // 中: 待機の値段（1時間ごとの平均）
-    var bars=[],t2=1;if(sb){t2=nice(Math.max.apply(null,sb.map(function(v){return v||0;}).concat([0.1]))*1.04);}
+    var bars=[],t2=1;if(sb){t2=M.fx.e[cur.code]||10;}
     pan(y2,P2,t2,(n?M.short[cur.code]+(JA?'（待機）の値段・円/kW・30分':' standby, yen/kW·30 min'):W.s+(JA?'｜':' | ')+M.short[cur.code]));
-    if(sb){for(i=0;i<24;i++){if(!ok(sb[i])){el('circle',{cx:X(i+0.5),cy:y2+P2-4,r:1.6,fill:'#9AA4B2'},s);bars.push(null);continue;}var bh=Math.max(1.5,sb[i]/t2*P2),bw=Math.min(24,pwid/24-2);bars.push(el('path',{d:rb(X(i+0.5)-bw/2,y2+P2-bh,bw,bh),fill:mix(tc(cur.code),255,.42)},s));}}
+    if(sb){for(i=0;i<24;i++){if(!ok(sb[i])){el('circle',{cx:X(i+0.5),cy:y2+P2-4,r:1.6,fill:'#9AA4B2'},s);bars.push(null);continue;}var bh=Math.max(1.5,Math.min(1,sb[i]/t2)*P2),bw=Math.min(24,pwid/24-2);bars.push(el('path',{d:rb(X(i+0.5)-bw/2,y2+P2-bh,bw,bh),fill:mix(tc(cur.code),255,.42)},s));}}
     else tx(s,LM+pwid/2,y2+P2/2+4,W.nd,{fs:12});
     // 下: 電気を使う量と、太陽光の発電
     var t3=1,q1=id('mid-q1');q1.hidden=!A.n;q1.textContent=!A.n?'':(JA?'電気を使う量と太陽光の発電: ':'Electricity use and solar output: ')+(A.n||'');
-    if(hasM){t3=nice(Math.max.apply(null,A.m.concat(A.o))*1.04);var Y3=function(v){return y3+P3-v/t3*P3;};
+    if(hasM){t3=cur.area==='all'?M.fx.ma:M.fx.m;var Y3=function(v){return y3+P3-v/t3*P3;};
       tx(s,2,y3-7,W.m,{a:'start',fs:n?11:12,fw:700,fill:C.n});[0,0.5,1].forEach(function(r){var yy=y3+P3-P3*r;el('line',{x1:LM,x2:w-RM,y1:yy,y2:yy,stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,yy+(r===1?8:r?4:0),JA?tk(t3*r):String(+(t3*r/100).toFixed(1)),{a:'end',fs:10});});
       for(k=3;k<24;k+=3)if(!n||k%6===0)el('line',{x1:X(k),x2:X(k),y1:y3,y2:y3+P3,stroke:C.g,'stroke-width':1},s);
       var so=A.o.map(function(v,k){return [KX(k),Y3(v)];});el('path',{d:'M'+KX(0).toFixed(1)+' '+(y3+P3)+'L'+line(so).slice(1)+'L'+KX(47).toFixed(1)+' '+(y3+P3)+'Z',fill:C.o},s);
@@ -699,7 +691,7 @@ JS = r"""
   // 図2: 今月の毎日の値段と、先月の平均
   var g2=null;
   function f2_(){var q=src(),fig=id('mid-f2'),h=id('mid-c2');fig.hidden=!q;if(!q)return;id('mid-t2').textContent=q.t2;id('mid-n2').textContent=M.n['2'+cur.mk]||'';
-    var F=q.F,v=q.v,N=v.length,w=wid(h),n=w<430,LM=n?30:38,RM=n?6:8,P=window.innerWidth>=980?Math.max(230,Math.min(390,N*14+30)):n?170:250,y0=22,H=y0+P+(F.m0?34:20),pwid=w-LM-RM,sl_=pwid/N,mx=Math.max.apply(null,v.map(function(z){return z||0;}).concat([q.r||0,0.1])),top=nice(mx*1.08),s=svg(h,w,H),dc=tc(cur.mk==='e'?cur.code:'j'),of=mix(dc,255,.55),i;
+    var F=q.F,v=q.v,N=v.length,w=wid(h),n=w<430,LM=n?30:38,RM=n?6:8,P=window.innerWidth>=980?Math.max(230,Math.min(390,N*14+30)):n?170:250,y0=22,H=y0+P+(F.m0?34:20),pwid=w-LM-RM,sl_=pwid/N,top=cur.mk==='e'?(M.fx.e[cur.code]||10):M.fx.j,s=svg(h,w,H),dc=tc(cur.mk==='e'?cur.code:'j'),of=mix(dc,255,.55),i;
     function Y(z){return y0+P-z/top*P;}function X(i){return LM+(i+0.5)*sl_;}
     tx(s,2,11,unit(),{a:'start',fs:10.5});
     [0,0.5,1].forEach(function(r){el('line',{x1:LM,x2:w-RM,y1:Y(top*r),y2:Y(top*r),stroke:r?C.g:'#9AA4B2','stroke-width':1},s);tx(s,LM-5,Y(top*r)+4,tk(top*r),{a:'end',fs:10});});
