@@ -72,6 +72,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-who b{display:block;margin:8px 0 2px;font-size:16.5px;font-weight:900;line-height:1.4;color:#0B1530}
 .tp-who span{display:block;font-size:13px;line-height:1.6;color:#4A5568}
 .tp-find{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 34px}
+.tp-more+.tp-find{margin-top:20px}
 .tp-find input{flex:1 1 320px;min-width:0;height:50px;padding:0 18px;border:2px solid #C9D2E3;border-radius:999px;background:#fff;color:#0B1530;font:inherit;font-size:16px}
 .tp-find input:focus{outline:0;border-color:var(--acc-2);box-shadow:0 0 0 3px var(--acc-soft)}
 .tp-now{margin:0;font-size:14.5px;font-weight:700;color:#1F2A48}
