@@ -6,13 +6,13 @@ h1: Capacity Market, LDA, Tolling and Full Merchant — How a Battery's Long-Ter
 description: Japan capacity market prices, LTDA (LDA) 20-year income and award rates, tolling and full merchant contracts for grid batteries, in one guide.
 columns: en/column-capacity-market, en/column-capacity-market-battery, en/column-capacity-market-rules, en/column-lda, en/column-lda-rounds, en/column-auction, en/column-merchant, en/column-long-term-contract
 published: 2026-11-22
-modified: 2026-12-26
+modified: 2026-12-27
 ---
 
 ## @tldr
 
 - The capacity market main auction uses contracts of in principle one year, so the clearing price moves every year. The LDA (Long-Term Decarbonized Power Source Auction) is open only to new construction, replacement and renovation, and pays fixed income for 20 years in principle.
-- A tolling contract hands a storage asset's capacity and dispatch rights to a counterparty for a fixed fee. Every domestic offtake we could confirm was 20 years.
+- A tolling contract hands a storage asset's capacity and dispatch rights to a counterparty for a fixed fee. Of 11 published Japanese agreements, the 7 that gave a term all run about 20 years, and all 7 are with Tokyo Gas.
 - Full merchant means running on market revenue alone, without fixed-income contracts. 2MW/8MWh-class high-voltage projects cannot meet the LDA minimum bid capacity (30MW), so they are 100% full merchant type.
 
 ## What the capacity market main auction is
@@ -96,13 +96,13 @@ more: Read more: [Batteries in the Long-Term Decarbonized Power Source Auction �
 
 ## How long contracts run, and who is signing them
 
-Every domestic offtake we could confirm was 20 years, in line with the 20-year tenors of the capacity market and the LDA. The 10-year floor contract is a different form from offtake, and overseas tolling ranges from 5 to 15 years. Because tenor sets the loan tenor, the floor's 10 years is a constraint in project finance design.
+We found 11 published offtake agreements in Japan as of December 2026. The 7 that gave a term all run about 20 years, and all 7 are with Tokyo Gas. The other 4 did not publish a term. The 20 years is in line with the 20-year tenors of the capacity market and the LDA. The 10-year floor contract is a different form from offtake, and overseas tolling ranges from 5 to 15 years. Because tenor sets the loan tenor, the floor's 10 years is a constraint in project finance design.
 
-On the side that takes dispatch rights for a fixed fee over 20 years, Tokyo Gas has published by far the most (Hirohara 30 MW, Ishikari 30 MW, Ashiya 50 MW, and about 190 MW with HDRE (HD Renewable Energy), added in April 2026). In other forms, MIRARTH and PowerX have announced tolling, and Bison and Englehart CTP Japan's first 10-year floor (agreed in principle). Domestic unit prices are not disclosed.
+On the side that takes dispatch rights for a fixed fee over 20 years, Tokyo Gas has published by far the most (Hirohara 30 MW, Ishikari 30 MW, Ashiya 50 MW, and, added in 2026, about 190 MW with HDRE (HD Renewable Energy), Ojiya 49 MW, Fukushima 49.7 MW and Miyazaki Prefecture 49.1 MW). At high voltage, PowerX has taken on 2 plants, in Aikawa and in Tsu, Mie. Bison and Engelhart CTP have announced Japan's first 10-year floor (heads of terms). Domestic unit prices are not disclosed.
 
 The financing precedents are now all in place, all arranged by MUFG Bank: Hirohara, a fixed-revenue type built on offtake as the credit base (Japan's first storage PF); Ishikari, an offtake type; and Tanagawa, a full-merchant non-recourse deal repaid from market revenue alone (a Japanese first).
 
-Sources: Tokyo Gas (2024-04-24 / 2025-06-30), HDRE (2026-04-16), MIRARTH (2025-09-08), Kyodo PR Wire (Bison, 2025-07-07).
+Sources: Tokyo Gas (2024-04-24 / 2025-06-30), HDRE (2026-04-16), Mizuho Securities and others (Ojiya, 2026-04-17), Hexa Energy Service (2026-07-28 / 2026-12-24), MIRARTH (2025-09-08), PowerX (2026-03-19), Kyodo PR Wire (Bison, 2025-07-07).
 
 more: Read more: [What is a tolling agreement?](/en/column-long-term-contract)
 
@@ -137,7 +137,7 @@ more: Read more: [The capacity market's main auction and the LDA — which can a
 ## @faq
 
 ### What is a tolling contract?
-An arrangement in which the owner hands a storage asset's capacity and dispatch rights to a counterparty (the offtaker) for a fixed fee, and the offtaker takes on the market-price risk. In Japan it is used almost interchangeably with "offtake contract." Every domestic offtake we could confirm was 20 years.
+An arrangement in which the owner hands a storage asset's capacity and dispatch rights to a counterparty (the offtaker) for a fixed fee, and the offtaker takes on the market-price risk. In Japan it is used almost interchangeably with "offtake contract." The 7 Japanese agreements that published a term all run about 20 years. Another 4 did not publish one (as of December 2026).
 
 ### How have Japan's capacity market clearing prices moved?
 The overall average unit price (after the deduction for transitional measures) was ¥9,534/kW in Round 1 (delivery year FY2024), ¥3,109 in Round 2, ¥5,226 in Round 3, ¥7,847 in Round 4, ¥11,134 in Round 5 and ¥13,303/kW in Round 6 (delivery year FY2029). After a sharp fall in Round 2, prices rose four rounds in a row, and the total contracted amount in Round 6, approximately ¥2.2094 trillion, is the highest on record. Round 7 (fiscal 2030) results are expected in January 2027.
