@@ -977,8 +977,8 @@ ENTRY = {'ja': {'title': '蓄電所の市場リサーチ｜需給調整市場・
 # 売上ラボへの道は、札にせず1行だけ（2026-12-27 中島「リサーチとシュミレーション。…役割分けたほうがスッキリするよね」）。
 # 市場リサーチ＝市場の値段（見通しと月号の2枚が主）／売上ラボ＝その値段で蓄電所1基がいくら稼ぐか。形は見通しの頁の道（build_flash.earn_road）と同じ。
 EARN_ROAD = {
-    "ja": '  <p class="rs-road"><a data-cta="hub-earn" href="/column-bess-earnings"><span>この値段で蓄電所がいくら稼ぐかは、</span><b>売上ラボで &rarr;</b></a></p>',
-    "en": '  <p class="rs-road"><a data-cta="hub-earn" href="/en/column-bess-earnings"><span>What a battery plant earns at these prices:</span><b>Revenue Lab &rarr;</b></a></p>'}
+    "ja": '  <p class="rs-road"><a data-cta="hub-earn" href="/column-bess-earnings"><span>この値段で、蓄電所はいくら稼ぐ？</span><b>売上ラボで試算する &rarr;</b></a></p>',
+    "en": '  <p class="rs-road"><a data-cta="hub-earn" href="/en/column-bess-earnings"><span>How much does a battery plant earn at these prices?</span><b>Try it in the Revenue Lab &rarr;</b></a></p>'}
 ROAD_CSS = ('.rp-body .rs-road{margin:18px 0 0;max-width:1100px}\n'
             '.rp-body .rs-road a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;min-height:48px;box-sizing:border-box;padding:9px 10px 9px 16px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1F2A48;font-size:.98rem;font-weight:700;line-height:1.5;text-decoration:none!important;box-shadow:0 3px 0 rgba(29,78,216,.16)}\n'
             '.rp-body .rs-road a:hover{background:#EAF1FF}\n'

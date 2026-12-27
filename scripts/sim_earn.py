@@ -17,7 +17,7 @@
   open_summary(t, lang)  開く所（details）の見出し
   plan(lang, day)      ⑤これから の年表（元は scripts/data/sim_plan.json）
 見た目は /sim.css。動きは /sim.js（管区と月の引き継ぎ・引き出し）・/sim-earn.js（①・data.json を後から読む）・/sim-day.js（③）。
-頁からは、どれも中身の印（?v=…）を付けた住所で読む（ver()）。見た目か台本を直したら `python3 scripts/sim_earn.py stamp` で24頁の印を打ち直す（selftest_sim_pages.mjs が、印と中身が同じかを見る）。
+頁からは、どれも中身の印（?v=…）を付けた住所で読む（ver()）。見た目か台本を直したら `python3 scripts/sim_earn.py stamp` で24頁と見通しの頁の印を打ち直す（selftest_sim_pages.mjs が、印と中身が同じかを見る）。
 数の元は research/earnings/data.json だけ（形は版3: c・cap・combos_ng0・net・net_ng0・cap_net。版2 の時はネガポジと手元の切り替えを隠す）。
 守る線（公開リポジトリ・O16-19）: 公表データの集計だけ。
 """
@@ -549,10 +549,15 @@ def pages():
     return ["%scolumn-bess-earnings%s.html" % (p, t[0]) for p in ("", "en/", "zh-") for t in TABS]
 
 
+def shared():
+    """同じ sim.css・sim.js を読むほかの頁（市場リサーチの入口・市場ノート 見通し）。見た目を直した回に、こちらの印も同じ回で打つ。"""
+    return [p for p in ("research/index.html", "en/research/index.html", "research/flash/index.html", "en/research/flash/index.html") if os.path.exists(os.path.join(ROOT, p))]
+
+
 def stamp(write=True):
-    """24頁の印を、いまのファイルの中身に合わせる。→ 印が違っていた頁。"""
+    """24頁と、同じ部品を読む見通しの頁の印を、いまのファイルの中身に合わせる。→ 印が違っていた頁。"""
     bad = []
-    for p in pages() + ["research/index.html", "en/research/index.html"]:      # 市場リサーチの入口も同じ部品（research_tool.py）
+    for p in pages() + shared():
         f = os.path.join(ROOT, p)
         with open(f, encoding="utf-8") as fh:
             s = fh.read()
