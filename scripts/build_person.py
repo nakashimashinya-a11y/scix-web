@@ -38,7 +38,7 @@ FILES = {"ja": "nakashima.html", "en": "en/nakashima.html", "zh": "zh-nakashima.
 COMPANY = {"ja": "company.html", "en": "en/company.html", "zh": "zh-company.html"}
 PHOTO = "/img/nakashima.png"
 LINKEDIN = "https://www.linkedin.com/in/dr-shinya-nakashima"
-MODIFIED = "2026-12-19"   # 頁の文を直したらこの日を替える（sitemap の lastmod と dateModified）
+MODIFIED = "2026-12-27"   # 頁の文を直したらこの日を替える（sitemap の lastmod と dateModified）
 PUBLISHED = "2026-12-19"
 # 頁に書かない語（言い切り・実績・取引の数字）。媒体の記事の題は媒体の字のままなので見ない
 NG = re.compile(r"第一人者|No\.?\s?1|日本一|業界初|唯一|成約|取扱高|取扱件数|先行買取|手数料|利回り|宅建|免許|管理センター|"
@@ -82,8 +82,8 @@ T = {
              "前の月の公表データを取り直して、毎月1日に1冊にまとめています。",
              "/research"),
             ("管区ごとの売上の地図",
-             "2MW の蓄電所1基の売上を、公表データから当社が計算し、地域ごとに1日・1か月の額を地図で見られます。",
-             "/research/flash#c56map"),
+             "2MW の蓄電所1基の売上を、公表データから当社が計算し、地域ごとの1日の額を地図で見られます。",
+             "/column-bess-earnings-day"),
         ],
         nb_open="開く →",
         md_h="媒体で紹介された記事",
@@ -135,8 +135,8 @@ T = {
              "Each month's published data, collected again and put together in one issue on the 1st of the next month.",
              "/en/research"),
             ("Revenue map by area",
-             "A map of the revenue we calculate for one 2MW battery plant from published data, per day and per month, in each area.",
-             "/en/research/flash#c56map"),
+             "A map of the revenue we calculate for one 2MW battery plant from published data, day by day, in each area.",
+             "/en/column-bess-earnings-day"),
         ],
         nb_open="Open →",
         md_h="In the media",
@@ -187,9 +187,9 @@ T = {
             ("市场笔记：月刊（每月1日，英文）",
              "重新收集上个月的公开数据，于每月1日汇编成一期。",
              "/en/research"),
-            ("各地区营收地图（英文）",
-             "本公司根据公开数据计算一座 2MW 储能电站的营收，用地图查看各地区每天、每月的金额。",
-             "/en/research/flash#c56map"),
+            ("各地区营收地图",
+             "本公司根据公开数据计算一座 2MW 储能电站的营收，用地图查看各地区每天的金额。",
+             "/zh-column-bess-earnings-day"),
         ],
         nb_open="打开 →",
         md_h="媒体报道",
