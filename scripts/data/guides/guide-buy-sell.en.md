@@ -130,7 +130,7 @@ If you order from a Japanese EPC, the equipment gets built. Grid capacity, howev
 
 A foreign company checks six things in order: getting the funds out of the home country, the FEFTA notification, grid capacity and land, how to buy, equipment (JC-STAR and the U.S. lists), and land and tax. If the funding route does not open, nothing downstream can move.
 
-more: Read more → [Before a foreign company buys a battery storage plant in Japan — 6 gates](/en/column-foreign-investor) · [Notification under FEFTA — notify in advance, and from January 2027 parent company takeovers too](/en/column-foreign-investor-fefta)
+more: Read more → [Before a foreign company buys a battery storage plant in Japan — 6 gates](/en/column-foreign-investor) · [Notification under FEFTA — notify in advance, and from February 2027 parent company takeovers too](/en/column-foreign-investor-fefta)
 
 ## If you hold a connection study response and will not build
 
