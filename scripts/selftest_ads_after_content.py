@@ -59,7 +59,7 @@ for rel in ("research/flash/index.html", "en/research/flash/index.html"):
 for rel in ("research/index.html", "en/research/index.html"):
     h = read(rel)
     body = h[h.index('<section class="hero'):h.index("<footer")]
-    ok("[%s] 蓄電所マーケットへの案内は、月号の一覧の後ろの1つだけ" % rel, body.count('href="https://dealroom.scix.co.jp') == 1 and body.index('<ul class="rp-list">') < body.index("data-mk-end"))
+    ok("[%s] 蓄電所マーケットへの案内は、月号の一覧の後ろの1つだけ" % rel, body.count('href="https://dealroom.scix.co.jp') == 1 and body.index('<ul class="rp-list rs-list">') < body.index("data-mk-end"))
 
 hj, ms, er, sc = read("header.js"), read("market-strip.js"), read("earn-road.js"), read("site-cards.js")
 code = lambda s: re.sub(r"(?m)^\s*//[^\n]*|/\*.*?\*/", "", s, flags=re.S)

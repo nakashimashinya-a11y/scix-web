@@ -336,136 +336,86 @@ html[lang="en"] .sim-bd .sim-seg.sim-areas>button{font-size:13.5px}
 .sim-drawer .sim-res>.c56cap,.sim-drawer .sim-res>.lg{display:none!important}
 }
 /* ======================================================
-   「1日」の道具（.sim-dy・作り手 scripts/sim_day.py・動き /sim-day.js）
+   「1日の動き」（.sim-dy・作り手 scripts/sim_day.py・動き /sim-day.js）。答え・地図・箱・下の1行の形は「どこで、いくら？」（.sim-v）と同じ
    ====================================================== */
 .sim-dy .pdef{position:absolute;width:0;height:0;overflow:hidden;border:0}
+.sim-dy [hidden]{display:none!important}
 .sim-dy .q{display:inline-block;flex:none;width:12px;height:12px;margin-right:5px;border-radius:3px;box-sizing:border-box;vertical-align:-1px}
-.sim-dy .sim-bd .sim-g.in>.sim-lb{min-width:1.8em}
-html[lang="en"] .sim-dy .sim-bd .sim-g.in>.sim-lb{min-width:3.4em}
-.dy-top{display:flex;align-items:center;gap:5px 14px;margin:0 0 6px}
-.dy-top .c56cap{margin:0!important}
-.dy-sub>span{display:inline-block}
-.dy-mode{flex:none;box-shadow:none}
-.dy-mode>button{min-height:36px!important;padding:3px 14px!important;font-size:14px!important;border-width:1.5px!important;white-space:nowrap}
-.sim-dy .sim-ans{margin:0 0 8px;padding:5px 14px 7px}
-.sim-dy .sim-ans .a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;font-size:18px;line-height:1.35}
-.sim-dy .sim-ans .d{font-size:15px;font-weight:700;color:#24304A}
-.sim-dy .sim-ans .n{font-size:21px;white-space:nowrap}
-.sim-dy .sim-ans .n strong{margin-left:.25em;font-size:1.32em}
-.sim-dy .sim-ans small{font-size:13px;font-weight:700;color:#24304A}
-.sim-dy .sim-ans .b{font-size:13.5px;line-height:1.5}
-.sim-dy .sim-ans .b{display:flex;flex-wrap:wrap;gap:0 18px}
-.sim-dy .sim-ans .sp{display:inline-block}
-.sim-dy .sim-res :is(.tg,.hol){display:inline-block;margin-left:7px;padding:0 9px;border-radius:999px;background:var(--sim-navy);color:#fff;font-size:12px;line-height:1.7;font-weight:800;font-style:normal;vertical-align:1px}
-.sim-dy .sim-res .hol{background:#C81E1E}
-.sim-dy .mx{display:flex;height:11px;margin:5px 0 3px;border-radius:4px;overflow:hidden;background:#fff}.sim-dy .mx[hidden]{display:none}
-.sim-dy .mx i{display:block;box-shadow:inset -1.5px 0 0 #fff}
-.sim-dy ul.ml{display:flex;flex-wrap:wrap;gap:0 14px;margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.6;color:#24304A}
-.sim-dy ul.ml li{margin:0;padding:0;white-space:nowrap}
-.sim-dy ul.ml li::before,.sim-dy ul.dy-sky li::before{content:none}
-.sim-dy ul.ml b{color:#0B1530;font-variant-numeric:tabular-nums}
-.dy-one{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:0 14px;align-items:start}
-.dy-one[hidden],.dy-mon[hidden],.dy-bid[hidden]{display:none}
-.dy-l,.dy-r,.dy-mon,.dy-bars,.dy-bid .b1,.dy-bid .bs{min-width:0;padding:8px 10px;border:1px solid var(--border,#E6E6E6);border-radius:12px;background:#fff;box-sizing:border-box}
-.dy-r{padding:7px 8px}
-.dy-bars{grid-column:1/-1;margin-top:10px}
-.sim-dy .dh{margin:0 0 5px!important;font-size:13px!important;line-height:1.45;font-weight:800;color:#0B1530}
-.sim-dy .dh small{margin-left:10px;font-size:12px;font-weight:600;color:#4A5568}
-.sim-dy .dy-r .sim-map{display:block;width:100%;height:auto;border:0;border-radius:8px;background:#F4F8FD}
-.sim-dy .sim-map text{font-size:14px;stroke-width:3.4}.sim-dy .sim-map text.v{font-size:14px}
-.sim-dy .sim-map .sim-a.on{stroke:#0B1530;stroke-width:2.6}
+.sim-dy .dy-loss{margin:-2px 2px 8px;font-size:13.5px;line-height:1.5;font-weight:600;color:#24304A}
+html[lang="en"] .sim-dy .dy-loss{font-size:13px;letter-spacing:-.01em}
+.sim-dy :is(.dy-one,.dy-mon,.dy-bid){display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0}
 /* 30分ごとの図 */
-.dy-ch{display:grid;grid-template-columns:74px minmax(0,1fr)}
+.dy-ch{position:relative;flex:1 1 auto;min-height:0;display:grid;grid-template:minmax(0,1fr) 17px / 78px minmax(0,1fr)}
+html[lang="en"] .dy-ch{grid-template-columns:86px minmax(0,1fr)}
 .dy-ch .yx{position:relative;font-size:12px;line-height:1.2;color:#4A5568}
 .dy-ch .yx b{position:absolute;left:0;font-weight:700;color:#24304A;white-space:nowrap}
 .dy-ch .yx b:first-child{line-height:24px}
 .dy-ch .yx b small{display:block;font-size:12px;font-weight:600;color:#4A5568}
+.dy-ch .yx i{position:absolute;right:6px;font-style:normal;transform:translateY(-50%);white-space:nowrap}
+.dy-ch .yx i.hi{transform:translateY(20%)}
+.dy-ch .pl{position:relative;min-height:0;cursor:crosshair;touch-action:pan-y;border-radius:4px}
+.dy-ch .pl:focus-visible,.gp:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+.sim-dy :is(.dy-ch,.gt) svg{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:none}
+.sim-dy svg .g{fill:none;stroke:#E1E5EC;stroke-width:1px;vector-effect:non-scaling-stroke}
+.sim-dy svg .z{fill:none;stroke:#7D8694;stroke-width:1px;vector-effect:non-scaling-stroke}
+.sim-dy svg .gh{fill:#D5DAE3}
 .sim-dy svg .pr{fill:none;stroke:#0F766E;stroke-width:1.8px;vector-effect:non-scaling-stroke}
 .sim-dy svg .pa{fill:#0F766E;fill-opacity:.1}
-.sim-dy .dy-lg .ln{display:inline-block;width:16px;height:0;margin-right:5px;border-top:2.5px solid #0F766E;vertical-align:4px}
-.sim-dy .sim-ans .cp{color:#1D4ED8;font-weight:800}
-.sim-dy .sim-ans .cp small{font-size:12px;font-weight:600;color:#4A5568}
-.sim-dy .sim-ans .w{font-size:16px;font-weight:700}
-.sim-dy .sim-ans .b.k{font-size:12.5px;color:#4A5568}
-.sim-dy .sim-ans .w{margin-top:3px!important;font-size:12.5px;line-height:1.5;font-weight:600;color:#24304A}
-.dy-ch .yx i{position:absolute;right:6px;font-style:normal;transform:translateY(-50%);white-space:nowrap}
-.dy-ch .pl{position:relative;cursor:crosshair;touch-action:pan-y;border-radius:4px}
-.dy-ch .pl:focus-visible,.gp:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
-.sim-dy .dy-ch svg,.sim-dy .gt svg,.sim-dy .dm svg{display:block;width:100%;max-width:none;margin:0;border:0;border-radius:0;background:none}
-.sim-dy .dy-ch svg{height:auto}
-.sim-dy svg .g{fill:none;stroke:#E6E9EF;stroke-width:1px;vector-effect:non-scaling-stroke}
-.sim-dy svg .z{fill:none;stroke:#7D8694;stroke-width:1px;vector-effect:non-scaling-stroke}
+.sim-dy .sim-keys .ln{width:16px;height:0;border-radius:0;border-top:2.5px solid #0F766E;vertical-align:4px}
 .dy-ch .cur{position:absolute;top:-2px;bottom:0;width:calc(100%/48);box-sizing:border-box;border:2px solid #0B1530;border-radius:3px;pointer-events:none}
+/* 選んだ所の額（青い札・①の選んだ月と同じ）。30分の棒・色の表のます・値段ごとの棒の、すぐ上に出す */
+.sim-dy .tg{position:absolute;z-index:3;box-sizing:border-box;height:24px;margin-bottom:4px;padding:0 7px;border-radius:7px;background:var(--sim-blue);color:#fff;font-size:15px;line-height:24px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
+.sim-dy .gn{position:absolute;inset:0;pointer-events:none}
 .sim-dy .hx{position:relative;height:17px;font-size:12px;line-height:17px;color:#4A5568}
 .sim-dy .hx i{position:absolute;top:1px;font-style:normal;transform:translateX(-50%);white-space:nowrap}
 .sim-dy .hx .h0{transform:none}.sim-dy .hx .h24{transform:translateX(-100%)}
-.sim-dy :is(.dy-slot,.dy-gslot){display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;min-height:32px;margin:5px 0 6px!important;padding:3px 11px;border-radius:8px;background:var(--sim-soft);font-size:13.5px!important;line-height:1.45;color:#0B1530}
+.sim-dy .px .e{transform:translateX(-85%)}
+.sim-dy :is(.dy-slot,.dy-gslot){display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:0 14px;box-sizing:border-box;min-height:32px;margin:5px 0 6px;padding:3px 11px;border-radius:8px;background:var(--sim-soft);font-size:13.5px;line-height:1.45;color:#0B1530}
 .sim-dy :is(.dy-slot,.dy-gslot) .t{font-weight:900;font-variant-numeric:tabular-nums}
-.sim-dy :is(.dy-slot,.dy-gslot) .e b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
-.sim-dy .dy-slot small{font-size:12px;font-weight:700;color:#1D4ED8}
-.sim-dy .dy-gslot{margin-top:0!important}
-.sim-dy .dy-lg{display:flex;flex-wrap:wrap;gap:0 11px;margin:0!important;font-size:12px!important;line-height:1.65;color:#4A5568}
-.sim-dy .dy-lg b{color:#24304A}
-.sim-dy .dy-lg span{white-space:nowrap}
-.sim-dy ul.dy-sky{display:grid;grid-template-columns:1.25fr 1.1fr .8fr 1.05fr;gap:6px;margin:8px 0 0;padding:0;list-style:none}
-.sim-dy .dy-sky li{display:flex;align-items:center;gap:7px;min-width:0;margin:0;padding:5px 9px;border:1px solid #E3EAF6;border-radius:9px;background:#FAFCFF}
-.sim-dy .dy-sky svg{flex:none;width:28px;height:28px;border:0;background:none}
-.sim-dy .dy-sky small,.sim-dy .dy-sky em{display:block;font-size:12px;line-height:1.35;font-style:normal;font-weight:600;color:#4A5568}
-.sim-dy .dy-sky b{display:block;font-size:14px;line-height:1.3;font-weight:800;color:#0B1530}
-/* その月の毎日の棒 */
-.dy-bars .mcs{display:grid}
-.dy-bars .cb{display:flex;flex-direction:column;min-width:0;margin:0;padding:0;border:0;background:none;color:#1F2A48;font:inherit;cursor:pointer}
-.dy-bars span.cb{cursor:default}
-.dy-bars .bw{position:relative;display:block;height:66px;border-bottom:1px solid #C9D2E0}
-.dy-bars .br{position:absolute;left:14%;right:14%;display:block;background:#DFA9CB;border-radius:2px 2px 0 0}
-.dy-bars .br.ng{background:#94A0B3}
-.dy-bars .cb.on .br,.dy-bars button.cb:hover .br{background:#B0247E}
-.dy-bars .cb.on .bw{background:#F3F6FC}
-.dy-bars button.cb:focus-visible{outline:3px solid #C2560A;outline-offset:1px}
-.dy-bars .dn{display:block;padding-top:4px;text-align:center;font-size:12px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
-.dy-bars .cb.on .dn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
-.sim-dy .sa .dn,.sim-dy .dt.sa,.gl .sa{color:#1D4ED8}
-.sim-dy .su .dn,.sim-dy .dt.su,.gl .su{color:#C81E1E}
-.dy-bars .na .dn{opacity:.45}
-/* 1か月をならべる */
-.gt{--h:clamp(14px,calc((100vh - 292px)/31),20px);display:grid;grid-template-columns:64px minmax(0,1fr) 154px;gap:0 7px;align-items:stretch}
+.sim-dy .dy-slot small{font-size:12px;font-weight:700;color:var(--sim-blue)}
+.sim-dy .dy-wx{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:3px;font-size:12.5px;line-height:1.6;color:#4A5568}
+.sim-dy .dy-wx b{color:#24304A}
+/* 1か月（日×時刻）と、自分の値段（日×値段）の色の表 */
+.gt{--h:clamp(13px,calc((100vh - var(--sim-top) - 314px)/31),20px);display:grid;grid-template-columns:64px minmax(0,1fr) 154px;gap:0 7px;align-items:stretch}
 html[lang="en"] .gt{grid-template-columns:52px minmax(0,1fr) 150px}
 html[lang^="zh"] .gt{grid-template-columns:74px minmax(0,1fr) 164px}
-.gt :is(.gh,.gs,.gs2){font-size:12px;line-height:17px;font-weight:700;color:#4A5568}
+.gt .gh{font-size:12px;line-height:17px;font-weight:700;color:#4A5568;white-space:nowrap}
 .gl i,.gb i{display:block;height:var(--h);font:700 12px/var(--h) var(--m-cjk);font-style:normal;white-space:nowrap;text-align:right;color:#24304A;font-variant-numeric:tabular-nums}
+.gl .sa{color:#1D4ED8}.gl .su{color:#C81E1E}
 .gl .on{background:var(--sim-navy);color:#fff;border-radius:3px;padding-right:2px}
 .gp{position:relative;height:calc(var(--n)*var(--h));cursor:pointer;background:#fff}
-.sim-dy .gp svg,.sim-dy .gq svg{height:100%!important}
-.gc{position:absolute;display:none;width:calc(100%/48);box-sizing:border-box;border:2px solid #0B1530;box-shadow:0 0 0 1.5px #fff;pointer-events:none}
+.gc{position:absolute;display:none;box-sizing:border-box;border:2px solid #0B1530;box-shadow:0 0 0 1.5px #fff;pointer-events:none}
 .gl,.gb{cursor:pointer}
-.gb i{position:relative;text-align:right}
+.gb i{position:relative}
 .gb s{position:absolute;left:0;top:2px;bottom:2px;display:block;width:calc((100% - 68px)*var(--w));background:#DFA9CB;border-radius:0 3px 3px 0;text-decoration:none}
 .gb .on s{background:#B0247E}
-.gb b{position:relative}.gb b.mi{color:#B42318}
-.gq{height:42px;margin-top:5px;border:1px solid #E3EAF6}
-.gt .gs,.gt .gs2{margin-top:5px;line-height:1.35}
-.dy-mon .dy-lg{margin-top:7px!important}
-/* 自分の値段で申し込む: 左に 日×値段 の色の表、右に 時刻ごとの割合と、値段ごとの月の合計 */
-.dy-bid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 14px;align-items:start}
+.gb b{position:relative}.gb .on b{margin-right:-4px;padding:0 4px;border-radius:4px;background:var(--sim-blue);color:#fff}.gb i:not(.on) b.mi{color:#B42318}
+:is(.dy-mon,.dy-bid)>.sim-keys{margin-top:7px}
+.sim-dy .dy-gslot{margin-top:2px}
 .bd.gt{grid-template-columns:64px minmax(0,1fr) 138px}
 html[lang="en"] .bd.gt{grid-template-columns:52px minmax(0,1fr) 124px}html[lang^="zh"] .bd.gt{grid-template-columns:74px minmax(0,1fr) 146px}
 .bd .ov{position:absolute;inset:0;pointer-events:none}
 .bd .ov em{position:absolute;left:0;right:0;height:var(--h);overflow:hidden;background:#EEF1F6;color:#4A5568;font:600 12px/var(--h) var(--m-cjk);text-align:center;white-space:nowrap}
 .bd .ov u{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#0B1530;box-shadow:0 0 0 1.5px #fff}
 .bd .gx{position:absolute;top:0;bottom:0;box-sizing:border-box;border:2px solid #0B1530;border-width:0 2px;pointer-events:none}
-.dy-bid .dh.s2{margin-top:12px!important}.dy-bid .dh small{display:block;margin-left:0}
+.bd.sh .gb s{background:#A9C1F5}.bd.sh .gb .on s{background:#1D4ED8}
+.sim-dy .sim-keys.bl i{width:54px;height:10px;background:linear-gradient(90deg,#F9E3F0,#B0247E)}
+/* この月のまとめ（畳んだ中）: 時刻ごとの割合と、値段ごとの月の合計 */
+.dy-sum .bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px;padding:12px 16px;border-radius:14px;background:#fff}
+.dy-sum ul.bl2{grid-column:1/-1;margin:0 0 8px;padding:0;list-style:none;font-size:14px;line-height:1.7}
+.dy-sum ul.bl2 li{margin:0;padding:0}.dy-sum ul.bl2 li::before{content:none}
+.sim-dy .dh{margin:0 0 5px;font-size:13px;line-height:1.45;font-weight:800;color:#0B1530}
+.sim-dy .dh small{display:block;font-size:12px;font-weight:600;color:#4A5568}
 .bh{display:grid;grid-template-columns:34px minmax(0,1fr)}
 .bh .by{position:relative;font-size:12px;line-height:1}.bh .by i{position:absolute;right:5px;font-style:normal;color:#4A5568;transform:translateY(-50%)}.bh .by i:first-child{transform:none}.bh .by i:last-child{transform:translateY(-100%)}
-.sim-dy .bh svg,.sim-dy .bm svg{display:block;width:100%;height:104px;max-width:none;margin:0;border:0;border-radius:0;background:none}
-.sim-dy .bm svg{height:92px}.bm{cursor:pointer}
-.bh .hx i:nth-child(even){display:none}.sim-dy .px .e{transform:translateX(-85%)}
-.bd.sh .gb s{background:#A9C1F5}.bd.sh .gb .on s{background:#1D4ED8}
-.sim-dy .bn{margin:4px 0!important;font-size:12.5px!important;color:#4A5568}
-.dy-lg.bl{margin-top:7px!important}.dy-lg.bl i{display:inline-block;width:54px;height:10px;margin-right:6px;border-radius:3px;background:linear-gradient(90deg,#F9E3F0,#B0247E);vertical-align:-1px}
-.sim-bd .sim-seg.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:none}
-.sim-bd .sim-seg.two2>button{margin:0;border-radius:8px}
-html[lang="en"] .sim-bd .sim-seg.two2>button{padding:2px 1px;font-size:12px;letter-spacing:-.03em}
-.dy-gx .sim-lb{display:flex;align-items:baseline}.dy-gx .px-v{margin-left:auto;font-size:21px;line-height:1.1;font-weight:900;color:#0B1530;font-variant-numeric:tabular-nums}
+.sim-dy :is(.bh,.bm) svg{display:block;width:100%;height:104px;max-width:none;margin:0;border:0;border-radius:0;background:none}
+.bm{position:relative;cursor:pointer}.sim-dy .bm .gn{inset:0 0 auto;height:104px}.sim-dy .bm{padding-top:26px}.sim-dy .bm .gn{top:26px}
+.bh .hx i:nth-child(even){display:none}
+.sim-dy .bn{margin:4px 0;font-size:12.5px;color:#4A5568}
+/* 左の列: 日と月・値段のつまみ */
+.dy-when>div+div{margin-top:8px}
+figure.sim-dy .sim-pk .sim-pick select{width:100%;min-height:38px;border:1.5px solid #CBD5E1;border-radius:9px;font-size:14px}
+.dy-gx .sim-lb{display:flex;align-items:baseline;flex-wrap:wrap}.sim-dy .dy-gx .sim-lb small{margin:0;font-size:12px;font-weight:600;letter-spacing:-.03em}.dy-gx .px-v{margin-left:auto;font-size:20px;line-height:1.1;font-weight:900;color:#0B1530;font-variant-numeric:tabular-nums}
 .px-r{display:flex;align-items:center;gap:8px}
 .px-r button{flex:0 0 38px;box-sizing:border-box;height:36px;margin:0;padding:0;border:1.5px solid var(--sim-line);border-radius:9px;background:#fff;color:var(--sim-blue);font:800 19px/1 var(--m-cjk);cursor:pointer}
 .px-r button:hover{background:var(--sim-soft)}.px-r button:disabled{background:#F1F4F9;border-color:#D3DAE6;color:#6B7688;cursor:default}
@@ -474,48 +424,32 @@ html[lang="en"] .sim-bd .sim-seg.two2>button{padding:2px 1px;font-size:12px;lett
 .px-r input::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--sim-blue) var(--p,50%),#D3DDF0 var(--p,50%))}
 .px-r input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border:3px solid #fff;border-radius:50%;background:var(--sim-blue);box-shadow:0 1px 5px rgba(11,21,48,.45)}
 .px-r input::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--sim-blue);box-shadow:0 1px 5px rgba(11,21,48,.45)}
-.sim-dy .sim-why:empty{display:none}
-/* 全部の日の行 */
-.sim-dy .drow{display:grid;grid-template-columns:190px minmax(0,1fr) 118px;grid-template-areas:"nm dm sv" "wx dm sv";grid-template-rows:auto 1fr;gap:2px 16px;padding:10px 8px;border-top:1px solid #E3EAF6}
-.sim-dy .drow.on{background:var(--sim-soft);box-shadow:inset 4px 0 0 var(--sim-navy)}
-.sim-dy .nm{grid-area:nm}
-.sim-dy .dt{font-size:15px;font-weight:800}
-.sim-dy .sv{grid-area:sv;align-self:center;text-align:right;font-size:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sim-dy .wx{grid-area:wx;font-size:12.5px;line-height:1.5}
-.sim-dy .wx>span{display:block}
-.sim-dy .wx b{color:#5B6676}
-.sim-dy .dm{grid-area:dm;min-width:0}
-.sim-dy details>.c56ft{margin:8px 4px 0;font-size:12.5px;line-height:1.75;color:#4A5568}
-@media(min-width:768px) and (max-width:1439px){.sim-dy .dy-slot{min-height:50px;align-content:center}}
-@media(max-width:1180px){.dy-one{grid-template-columns:minmax(0,1fr) 236px}.dy-bid{grid-template-columns:minmax(0,1fr) 250px}.sim-dy ul.dy-sky{grid-template-columns:1fr 1fr}}
-@media(max-width:1023px){.dy-one,.dy-bid{grid-template-columns:minmax(0,1fr)}.dy-bid .bs{margin-top:10px}.dy-r{margin-top:10px}.dy-r .sim-map{max-width:340px;margin:0 auto}.dy-top{flex-wrap:wrap}}
-@media(min-width:1440px){.dy-one,.dy-bid{grid-template-columns:minmax(0,1fr) 340px;gap:0 18px}.sim-dy .sim-map text,.sim-dy .sim-map text.v{font-size:13px}}
+@media(min-width:1024px){.sim-dy[data-mode="1"] .sim-two,.sim-dy[data-mode="2"] .sim-two{height:auto;align-items:start}.sim-dy[data-mode="1"] svg.sim-map,.sim-dy[data-mode="2"] svg.sim-map{height:clamp(300px,calc(100vh - var(--sim-top) - 230px),560px)}
+.sim-dy .sim-ch{gap:5px}.sim-dy .sim-ch button{min-height:34px}}
+@media(min-width:768px) and (max-width:1023px){.dy-ch{height:330px;flex:none}html figure .sim-pk .pk-m .sim-month select{padding:0 1px;font-size:14px;letter-spacing:-.02em}}
+/* 日・管区・市場を替えて見本や天気の行の数が替わっても、図の高さが替わらないように、行の場所を取っておく */
+.sim-dy .dy-ft .sim-keys{min-height:0}
+@media(min-width:768px){.sim-dy .dy-ft{min-height:85px}}
+@media(min-width:768px) and (max-width:1439px){.sim-dy .dy-slot{min-height:50px}}
+@media(min-width:768px) and (max-width:1279px){.sim-dy .dy-ft{min-height:125px}}
 @media(max-width:767px){
-.dy-top{display:block;margin-bottom:7px}.dy-mode{margin-bottom:6px}.dy-mode>button{min-height:44px!important}
-.sim-dy .sim-ans{padding:6px 10px 7px}.sim-dy .sim-ans .d{font-size:14px}.sim-dy .sim-ans .n{font-size:19px}.sim-dy .sim-ans .b{font-size:12.5px}
-.dy-l,.dy-mon,.dy-bars,.dy-bid .b1,.dy-bid .bs{padding:8px 7px}
-.dy-ch{grid-template-columns:minmax(0,1fr)}
-.dy-ch .yx{position:absolute;z-index:1;pointer-events:none;width:calc(100% - 40px)}
-.dy-ch{position:relative}.dy-ch>span,.dy-ch .yx b{display:none}
-.dy-ch .yx{inset:0 auto 17px 0;width:auto}.dy-ch .yx i{left:1px;right:auto;padding:0 3px;color:#24304A;font-weight:600;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff;transform:translateY(-100%)}
-.dy-ch .yx i:last-child{display:none}
-.sim-dy .hx i:nth-child(even){display:none}
-.sim-dy :is(.dy-slot,.dy-gslot){gap:0 10px;align-content:center;height:68px;box-sizing:border-box}
-.sim-dy ul.dy-sky{grid-template-columns:1fr 1fr}
-.dy-bars .bw{height:60px}.dy-bars .dn{font-size:12px;letter-spacing:-.06em}.dy-bars .cb:nth-child(even) .dn{visibility:hidden}.dy-bars .cb.on .dn{visibility:visible!important}.dy-bars .cb.on+.cb .dn,.dy-bars .cb:has(+.cb.on) .dn{visibility:hidden}
-.dy-bars .mcs .cb{min-height:82px}
+.sim-dy .sim-a1{order:0}.sim-on .sim-dy .dy-loss{order:0;margin:0 2px 8px;font-size:13px}
+.sim-dy>.sim-pk>.dy-when{order:1;margin:0 0 8px}
+.sim-dy>.sim-pk>:is(.dy-gk,.dy-gx){order:2;margin:0 0 8px}
+figure.sim-dy:not(.sim-rd)>.sim-pk>.dy-gv{order:4;margin:4px 0 8px}.sim-dy>.dy-sum{order:6}
+figure.sim-dy .dy-gx>.sim-lb{display:flex}figure.sim-dy .sim-pk .sim-pick select{min-height:46px}
+html[lang] .sim-dy .sim-keys{min-height:0}html[lang="en"] .sim-dy .dy-slot{height:88px}
+.dy-ch,html[lang="en"] .dy-ch{grid-template:250px 17px / minmax(0,1fr)}.dy-ch>span,.dy-ch .yx b{display:none}
+.dy-ch .yx{position:absolute;z-index:1;pointer-events:none;inset:0 auto 17px 0}
+.dy-ch .yx i{left:1px;right:auto;padding:0 3px;color:#24304A;font-weight:600;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff;transform:translateY(-100%)}.dy-ch .yx i.hi:not(.tp){transform:translateY(-100%)}.dy-ch .yx i.tp{transform:none}
+.dy-ch .yx i:last-child,.sim-dy .hx i:nth-child(even){display:none}
+.sim-dy :is(.dy-slot,.dy-gslot){gap:0 10px;height:68px}.sim-dy .dy-bid .dy-gslot{height:auto;min-height:50px}
 .gt,html[lang="en"] .gt,html[lang^="zh"] .gt{--h:15px;grid-template-columns:auto minmax(0,1fr) auto;gap:0 4px}
 .bd.gt,html[lang="en"] .bd.gt,html[lang^="zh"] .bd.gt{grid-template-columns:auto minmax(0,1fr) auto}
-.px-r button{flex-basis:46px;height:46px}.px-r input{height:46px}.bd .ov em{font-size:12px}
-.gb i{min-width:0}.gb s{display:none}.gb i b{font-size:12px;letter-spacing:-.03em}
-.gt .gs,.gt .gs2,.gt .gh{max-width:4.4em;white-space:normal;line-height:1.25}
-.sim-dy .drow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm sv" "wx wx" "dm dm";grid-template-rows:auto;gap:4px 10px;padding:11px 4px}
-.sim-dy .wx>span{display:inline}.sim-dy .wx>span+span::before{content:" · ";color:#9AA3B2}
-.sim-drawer .sim-dy :is(.dy-top,.mx,ul.ml,.dy-lg,.dy-sky){display:none!important}
-.sim-drawer .sim-dy .sim-ans{margin-bottom:5px}
-.sim-dy .dy-bid .dy-gslot{height:auto;min-height:50px}.sim-drawer .sim-dy .dy-bid .dy-gslot,.sim-drawer .sim-dy .sim-ans .b.k{display:none}
-.sim-bd :is(.dy-gk,.dy-gx){order:-1}
-.sim-drawer .sim-dy .dy-l{padding:5px 7px}
+.px-r button{flex-basis:46px;height:46px}.px-r input{height:46px}
+.gb i{min-width:0}.gb s{display:none}.gb i b{letter-spacing:-.03em}
+.gt .gh{max-width:4.4em;white-space:normal;line-height:1.25}
+.dy-sum .bs{grid-template-columns:minmax(0,1fr);padding:12px 10px}
 }
 @media print{.sim-bd,.sim-dk{display:none!important}body{padding-left:0!important}}
 @media(prefers-reduced-motion:reduce){.sim-bd,.sim-dk,.sim-ans.chg{transition:none!important;animation:none!important}}
@@ -565,6 +499,11 @@ html[lang="en"] .sim-pk .sim-seg.sim-areas>button{font-size:12.5px}
 .sim-pk .sim-month :is(button,select){min-height:38px;border:1.5px solid #CBD5E1!important}
 .sim-pk .sim-month button{flex:0 0 38px;font-size:13px}
 figure .sim-pk .sim-month select{padding:0 6px;font-size:14px;background-image:none}
+/* 月を選ぶ（①の左の列のいちばん上）: 矢印は青い大きなボタン・真ん中は押すと一覧 */
+.sim-pk .pk-m .sim-month button{flex:0 0 46px;min-height:46px;border-color:var(--sim-blue)!important;background:var(--sim-blue);color:#fff;font-size:17px}
+.sim-pk .pk-m .sim-month button:hover{background:var(--sim-navy);border-color:var(--sim-navy)!important}
+.sim-pk .pk-m .sim-month button:disabled{background:#E6EBF3;border-color:#CBD5E1!important;color:#98A4B7}
+figure .sim-pk .pk-m .sim-month select{min-height:46px;padding:0 4px;border-color:var(--sim-blue)!important;font-size:16px;font-weight:900}
 @media(min-width:768px){
 nav.sim-rail{position:fixed;top:var(--sim-top);left:0;z-index:90;box-sizing:border-box;width:var(--sim-rail);height:var(--sim-nav);padding:14px 0 0 16px}
 :root{--sim-nav:154px}:root:has(nav.has-sub){--sim-nav:202px}
@@ -611,10 +550,6 @@ figure.c56fig.sim-v,figure.c56fig.c56big.sim-v{width:auto!important;max-width:no
 .sim-card{box-sizing:border-box;min-width:0;padding:12px 16px 14px;border-radius:14px;background:#fff;box-shadow:0 3px 14px rgba(31,42,72,.09);border-top:4px solid var(--sim-blue)}
 .sim-card.c2{border-top-color:#D9682B;display:flex;flex-direction:column}
 .sim-card .h{display:flex;align-items:center;gap:6px;min-height:34px;font-size:15.5px;line-height:1.35;font-weight:800}
-.sim-card .h .t{margin-right:8px}
-.sim-card .h button{flex:none;width:34px;height:34px;margin:0;padding:0;border:1.5px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--sim-blue);font-size:12px;line-height:1;cursor:pointer}
-.sim-card .h button:hover{background:var(--sim-soft);border-color:var(--sim-blue)}
-.sim-card .h button:disabled{color:#B4BECD;border-color:#E3E8F0;background:#fff;cursor:default}
 .sim-card :is(button,.sim-a):focus-visible{outline:3px solid #C2560A;outline-offset:1px}
 figure.sim-v svg.sim-map{display:block;width:100%;height:auto;border:0;border-radius:0;background:none}
 .sim-v .sim-map text{font-size:13px;stroke:#fff;stroke-width:3.4}.sim-v .sim-map text.v{font-size:14px}
@@ -622,19 +557,33 @@ html[lang^="zh"] .sim-v .sim-map text.v{font-size:12.6px}
 .sim-v .sim-a.on{stroke:#0B1530;stroke-width:2}
 .sim-keys{display:flex;flex-wrap:wrap;gap:2px 14px;min-height:20px;font-size:12.5px;line-height:1.6;font-weight:600;color:#24304A}
 .sim-keys i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:3px;vertical-align:-1px}
-ol.sim-cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex:1 1 auto;min-height:280px;margin:8px 0 0;padding:0;list-style:none}
+/* 毎月の棒: 目盛りの線（.sim-ax）は、棒の箱（.p）と同じ高さの所に敷く。上 30px＝額の字・下 43px＝月と年 */
+.sim-bars{position:relative;display:flex;flex:1 1 auto;min-height:280px;margin-top:8px}
+.sim-ax{position:absolute;top:30px;bottom:43px;left:0;right:0}
+.sim-ax i{position:absolute;left:0;right:0;height:0;border-top:1px solid #DDE3EC}
+.sim-ax i:first-child{border-color:#94A3B8}
+.sim-ax span{position:absolute;left:0;top:2px;font:600 12px/1.2 var(--m-cjk);color:#5B6677;font-variant-numeric:tabular-nums}
+ol.sim-cols{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex:1 1 auto;margin:0;padding:0 0 0 42px;list-style:none}
+html[lang="en"] ol.sim-cols{padding-left:26px}
 ol.sim-cols li{display:flex;min-width:0;margin:0;padding:0}
 ol.sim-cols li::before{content:none}
 .sim-cols button{display:flex;flex-direction:column;width:100%;margin:0;padding:4px 0;border:0;border-radius:9px;background:none;font-family:inherit;color:#0B1530;text-align:center;cursor:pointer}
-.sim-cols button:hover{background:#F3F6FC}
-.sim-cols li.on button{background:var(--sim-soft);box-shadow:inset 0 0 0 2px var(--sim-blue)}
-.sim-cols b{flex:none;font-size:13px;line-height:1.5;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sim-cols li.on b{font-size:11px;line-height:19.5px;color:var(--sim-blue)}
-.sim-cols .p{position:relative;flex:1 1 auto;display:block;min-height:0}
-.sim-cols .p::after{content:"";position:absolute;left:0;right:0;bottom:var(--z);height:1px;background:#94A3B8}
-.sim-cols .p i{position:absolute;left:16%;right:16%;display:block;box-shadow:inset 0 1.5px 0 #fff}
-.sim-cols em{flex:none;margin-top:5px;font-style:normal;font-size:13px;line-height:1.35;font-weight:700}
-.sim-cols small{flex:none;min-height:15px;font-size:12px;line-height:15px;color:#4A5568}
+.sim-cols button:hover{background:rgba(29,78,216,.04)}
+.sim-cols li.on button{background:rgba(29,78,216,.08);box-shadow:inset 0 0 0 2px var(--sim-blue)}
+/* 額の字は、棒のすぐ上（全部でない時は灰色の棒の上に重なる）。選んだ月は、青い札に白い字 */
+.sim-cols b{position:absolute;left:50%;z-index:1;transform:translateX(-50%);height:20px;margin-bottom:1px;font-size:13px;line-height:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 3px #fff,0 0 3px #fff;transition:bottom .3s ease}
+.sim-cols li.on b{z-index:2;height:24px;margin-bottom:4px;padding:0 7px;border-radius:7px;background:var(--sim-blue);color:#fff;font-size:16px;line-height:24px;font-weight:900;text-shadow:none}
+.sim-cols .p{position:relative;flex:1 1 auto;display:block;min-height:0;margin-top:26px}
+.sim-cols .p :is(i,u){position:absolute;left:16%;right:16%;display:block;transition:height .3s ease,bottom .3s ease}
+.sim-cols .p i{box-shadow:inset 0 1.5px 0 #fff}
+.sim-cols .p u{bottom:.99%;background:#D5DAE3;opacity:0}
+.sim-cols.part .p u{opacity:1}
+.sim-cols em{flex:none;height:18px;margin-top:6px;font-style:normal;font-size:13px;line-height:18px;font-weight:700}
+.sim-cols small{flex:none;height:15px;font-size:12px;line-height:15px;color:#4A5568}
+.sim-keys i.gr{background:#D5DAE3}
+.sim-a1 .df{font-size:17px;line-height:1.4;font-weight:800;color:#B42318}
+.sim-a1 .df.up{color:#0F7A52}
+@media(prefers-reduced-motion:reduce){.sim-cols .p :is(i,u,b){transition:none!important}}
 .sim-foot{padding:10px 2px 0;font-size:13px;line-height:1.6;color:#4A5568}
 figure .sim-foot a{margin:0 6px;font-weight:700;color:var(--sim-blue)!important;text-decoration:underline;text-underline-offset:3px}
 .sim-foot .sim-upd{white-space:nowrap;font-size:12px}
@@ -643,9 +592,21 @@ figure .sim-foot a{margin:0 6px;font-weight:700;color:var(--sim-blue)!important;
 @media(min-width:1024px){
 .sim-two{grid-template-columns:minmax(0,38fr) minmax(0,62fr);height:clamp(380px,calc(100vh - var(--sim-top) - 164px),640px)}
 .sim-card.c1{display:flex;flex-direction:column}
+.sim-a1{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;height:64px;min-height:0;padding:0 2px 6px}
+.sim-a1 :is(.n,strong){grid-row:1/3}.sim-a1 .n{padding-top:8px}
+.sim-a1 .w{grid-column:3;grid-row:1/3;line-height:1.35}
+.sim-a1 .df{grid-column:3;grid-row:1;font-size:16px;line-height:1.35}
+.sim-a1 .df~.w,.sim-a1:has(.df) .w{grid-row:2;font-size:13px}
 figure.sim-v svg.sim-map{flex:1 1 auto;min-height:0;height:100%}
-ol.sim-cols{min-height:0}
+
+.sim-bars{min-height:0}
 }
+/* 色の見本の行の数が替わっても、棒の箱の高さが替わらないように、行の場所を取っておく */
+@media(max-width:1279px){.sim-keys{min-height:42px;align-content:start}}
+@media(min-width:1024px) and (max-width:1199px){.sim-cols b{visibility:hidden;font-size:12px}.sim-cols li.on b{font-size:15px;padding:0 5px}.sim-cols li:is(.k,.on) b{visibility:visible}ol.sim-cols{padding-left:36px}}
+@media(min-width:1024px) and (max-width:1365px){html[lang="en"] .sim-tg{font-size:12.5px}}
+@media(min-width:768px) and (max-width:1439px){html[lang="en"] .sim-keys{min-height:42px;align-content:start}}
+@media(max-width:767px){html[lang="en"] .sim-keys{min-height:62px}}
 @media(min-width:768px) and (max-width:1023px){figure.sim-v:not(.sim-rd) svg.sim-map{max-height:430px}}
 @media(max-width:767px){
 .sim-on figure.c56fig.sim-v:not(.sim-off){display:flex!important;flex-direction:column}
@@ -653,15 +614,14 @@ ol.sim-cols{min-height:0}
 .sim-v:not(.sim-rd)>.sim-pk>.pk{order:2}.sim-v:not(.sim-rd)>.sim-two{order:3}.sim-v:not(.sim-rd)>.sim-pk>.pk-more{order:4;margin:4px 0 0}.sim-v:not(.sim-rd)>.sim-foot{order:5}
 .sim-v .pk>.sim-lb{display:none}
 .sim-a1{gap:0 10px;min-height:0;padding:4px 2px 6px}
-.sim-a1 .n{font-size:20px}.sim-a1 strong{font-size:31px}.sim-a1 .w{flex:1 1 100%;font-size:13px}
+.sim-a1 .n{font-size:20px}.sim-a1 strong{font-size:31px}.sim-a1 .w{flex:1 1 100%;font-size:13px}.sim-a1 .df{font-size:14px}
 .sim-ch{flex-direction:row;gap:6px;margin:0 0 10px}
 .sim-ch button{flex:1 1 auto;width:auto;min-height:44px;padding:3px 6px;font-size:13.5px;text-align:center}
 .sim-two{gap:12px}
 .sim-card{padding:8px 10px 10px}
-.sim-card .h button{width:44px;height:44px}
 .sim-card.c1 .h{min-height:26px}
-ol.sim-cols{height:300px;min-height:0;margin-top:4px}
-.sim-cols b{visibility:hidden;font-size:12px;margin:0 -12px}.sim-cols li:is(.k,.on) b{visibility:visible}
+.sim-bars{height:300px;min-height:0;margin-top:4px}ol.sim-cols{padding-left:36px}.sim-ax span{font-size:12px;letter-spacing:-.03em}
+.sim-cols b{visibility:hidden;font-size:12px}.sim-cols li.on b{padding:0 5px}.sim-cols li:is(.k,.on) b{visibility:visible}
 .sim-cols em{font-size:12px}.sim-cols em span{display:none}
 .sim-cols small{margin:0 -8px}.sim-cols li:first-child:has(+.j) small{visibility:hidden}
 .pk-more>summary{min-height:44px;font-size:15px}

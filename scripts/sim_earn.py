@@ -13,7 +13,7 @@
   picks(inner)         左の列の、行き先の下に置く選ぶ所。choose()＝縦に並ぶ1つだけ選ぶ札・more()＝「細かく選ぶ ＋」・toggle()＝入/切
   tool(lang, d, ...)   ①「どこで、いくら？」。最新の月・全部の市場の数で焼く（JavaScript が動かない時はこの絵がそのまま見える）
   about(lang, d)       ①の数え方と但し書き（畳んだ説明の中に置く）
-  day_tool(lang)       ③「1日の動き」（中身は scripts/sim_day.py と /sim-day.js）
+  day_tool(lang)・day_about(lang)  「1日の動き」と、その数え方（中身は scripts/sim_day.py と /sim-day.js）
   plan(lang, day)      「これからどうなる？」の予定（元は scripts/data/sim_plan.json）
   board()・panel()・seg()・month_box()  市場リサーチの頁の条件の板と、読む頁の図の操作盤（build_flash.py・research_tool.py も使う）
 見た目は /sim.css。動きは /sim.js（管区と月の引き継ぎ）・/sim-earn.js（①・data.json を後から読む）・/sim-day.js（③）。
@@ -71,8 +71,8 @@ W = {
         g_mkt="電気を売る市場", presets=["全部", "一次＋卸だけ", "卸だけ"], mk=["一次調整力", "複合商品", "二次・三次調整力", "卸電力市場", "容量市場"],
         s_ng="充電しながら待機も売る", s_net="料金を引いた後の額で見る", ng_why="卸と待機の市場を両方入れた時だけ選べます",
         # 答えの1行・図の題・下の1行
-        v="月 {v}", when="{m}・{r}", net="料金を引いた後", r_n="9つの管区で{n}番", r_tie="（{a}も、ほぼ同じ額）", sep="・", sep2="・", all_h="この図は、市場を全部入れた、料金を引く前の額です。",
-        map_h="場所を選ぶ", bars_h="{a}の、毎月の売上（万円）", bars_net="{a}の、毎月の手元に残る額（万円）", none="市場を1つ以上入れてください。",
+        v="月 {v}", when="{m}・{r}", net="料金を引いた後", r_1="9つの管区で1番", r_n="9つの管区で{n}番目", r_tie="（{a}も、ほぼ同じ額）", sep="・", sep2="・", all_h="この図は、市場を全部入れた、料金を引く前の額です。",
+        map_h="場所を選ぶ", bars_h="{a}の、毎月の売上（万円）", bars_net="{a}の、毎月の手元に残る額（万円）", less="全部の市場より {v} 少ない", more_v="全部の市場より {v} 多い", g_all="全部の市場に出した時", g_net="全部の市場に出した時の、料金を引く前の額", none="市場を1つ以上入れてください。",
         foot="2MW・8MWh の蓄電所1基・料金を引く前・税抜。実際の蓄電所は、この計算の約7割です。", foot_net="2MW・8MWh の蓄電所1基・送電の料金などを引いた後・税抜。実際の売上は、この計算の約7割です。", read="この計算の説明を読む",
         aria="日本地図。{m}の1か月の額を管区ごとに示す。{vals}。", err="数を読めませんでした。頁を開き直してください。",
         # 畳んだ説明
@@ -90,8 +90,8 @@ W = {
         reset="Reset", copy="Copy a link to this view", copied="Copied", more="More options", sub="Pages on how we calculate",
         g_mkt="Markets to sell in", presets=["All", "Primary + wholesale", "Wholesale only"], mk=["Primary reserve", "Composite product", "Secondary / tertiary", "Wholesale market", "Capacity market"],
         s_ng="Sell standby while charging", s_net="Show what is left after charges", ng_why="Needs wholesale + a standby market",
-        v="{v} a month", when="{m} · {r}", net="after charges", r_n="{n} of the 9 areas", r_tie=" ({a} nearly equal)", sep=", ", sep2=" and ", all_h="This chart uses all markets, before charges.",
-        map_h="Pick a place", bars_h="{a}: revenue each month (¥ million)", bars_net="{a}: left after charges, each month (¥ million)", none="Turn on at least one market.",
+        v="{v} a month", when="{m} · {r}", net="after charges", r_1="1st of the 9 areas", r_n="{n} of the 9 areas", r_tie=" ({a} nearly equal)", sep=", ", sep2=" and ", all_h="This chart uses all markets, before charges.",
+        map_h="Pick a place", bars_h="{a}: revenue each month (¥ million)", bars_net="{a}: left after charges, each month (¥ million)", less="{v} less than all markets", more_v="{v} more than all markets", g_all="Selling in all markets", g_net="All markets, before charges", none="Turn on at least one market.",
         foot="One 2MW / 8MWh battery, before charges, excluding tax. Real plants earn about 70% of this figure.", foot_net="One 2MW / 8MWh battery, after grid charges and other costs, excluding tax. Real revenue is about 70% of our calculation.", read="Read how this is calculated",
         aria="Map of Japan with the monthly amount by area for {m}. {vals}.", err="Could not load the figures. Please reload the page.",
         how="How this is counted, and sources",
@@ -108,8 +108,8 @@ W = {
         reset="恢复初始", copy="复制这个选择的链接", copied="已复制", more="详细选择", sub="计算方法的页面",
         g_mkt="卖电的市场", presets=["全部", "只有一次＋批发", "只有批发"], mk=["一次调频", "复合商品", "二次・三次备用", "批发电力市场", "容量市场"],
         s_ng="充电时也出售待命", s_net="查看扣除费用后的金额", ng_why="批发和待命的市场都打开时才能选择",
-        v="每月 {v}", when="{m}・{r}", net="扣除费用后", r_n="9个分区中第{n}", r_tie="（{a}也几乎相同）", sep="、", sep2="、", all_h="此图为全部市场、扣除费用前的金额。",
-        map_h="选择地点", bars_h="{a}每个月的销售额（万日元）", bars_net="{a}每个月的到手金额（万日元）", none="请至少打开一个市场。",
+        v="每月 {v}", when="{m}・{r}", net="扣除费用后", r_1="9个分区中第1", r_n="9个分区中第{n}", r_tie="（{a}也几乎相同）", sep="、", sep2="、", all_h="此图为全部市场、扣除费用前的金额。",
+        map_h="选择地点", bars_h="{a}每个月的销售额（万日元）", bars_net="{a}每个月的到手金额（万日元）", less="比全部市场少 {v}", more_v="比全部市场多 {v}", g_all="在全部市场出售时", g_net="在全部市场出售、扣除费用前", none="请至少打开一个市场。",
         foot="2MW・8MWh 的储能电站1座・扣除费用之前・不含税。实际的储能电站约为本计算的七成。", foot_net="2MW・8MWh 的储能电站1座・扣除输电费用等之后・不含税。实际的销售额约为本计算的七成。", read="阅读计算说明",
         aria="日本地图。按分区表示{m}1个月的金额。{vals}。", err="无法读取数字，请重新打开页面。",
         how="计算方法（金额的规则和来源）",
@@ -130,11 +130,6 @@ def esc(t):
 
 def attr(t):
     return html.escape(str(t), quote=True)
-
-
-def tint(hx, a=0.13):
-    r, g, b = (int(hx[i:i + 2], 16) for i in (1, 3, 5))
-    return "#%02X%02X%02X" % tuple(round(255 - (255 - c) * a) for c in (r, g, b))
 
 
 def rnd(v):
@@ -251,7 +246,7 @@ def month_box(lang, months, cur):
     w = W[lang]
     opts = "".join('<option value="%s"%s>%s</option>' % (m, " selected" if m == cur else "", esc(ym_label(m, lang, True))) for m in months)
     return ('<div class="sim-month"><button type="button" class="sim-prev" aria-label="%s">◀</button><select class="sim-ym" aria-label="%s">%s</select>'
-            '<button type="button" class="sim-next" aria-label="%s">▶</button></div>' % (attr(w["prev"]), attr(w["month"]), opts, attr(w["next"])))
+            '<button type="button" class="sim-next" aria-label="%s"%s>▶</button></div>' % (attr(w["prev"]), attr(w["month"]), opts, attr(w["next"]), " disabled" if cur == months[-1] else ""))
 
 
 # ---------------------------------------------------------------- 数（sim-earn.js の calc と同じ式）
@@ -274,11 +269,12 @@ def fill(v, lo, hi):
     return "#%02X%02X%02X" % tuple(rnd(a + (b - a) * t) for a, b in zip(C0, C1))
 
 
-def nice_top(v):
-    for s in (50, 100, 200, 250, 500, 1000):
-        if v / s <= 5:
-            return s * max(1, math.ceil(v / s)), s
-    return 1000 * math.ceil(v / 1000), 1000
+def axis(d):
+    """毎月の棒の目盛り → (上の端, 刻み)。全部の月・9つの管区の「全部の市場・売上」のいちばん多い額を、切りのよい数に上げた物。
+    市場・待機・見る額・管区・月を替えても動かさない（増えた・減ったが、棒の高さで分かるように・2026-12-27）。sim-earn.js の axis() と同じ。"""
+    big = max(calc(r, ALL, True)[1] for rows in d["data"].values() for r in rows)
+    step = next((x for x in (100, 200, 500, 1000, 2000, 5000, 10000) if big / x <= 4), 20000)
+    return step * math.ceil(big / step), step
 
 
 def lead(v):
@@ -296,7 +292,7 @@ def rank(lang, v, i):
     """「9つの管区で◯番」。ほぼ並ぶ組の中の管区は、並ぶ相手を名前で添える（1つの管区だけを言い切らない）。"""
     w, g = W[lang], lead(v)
     k = sorted(range(len(v)), key=lambda j: (-v[j], j)).index(i)
-    t = w["r_n"].format(n=ORD[k] if lang == "en" else k + 1)
+    t = w["r_n"].format(n=ORD[k] if lang == "en" else k + 1) if k else w["r_1"]
     if g and i in g:
         a = [AREAS[j][LI[lang]] for j in g if j != i]
         t += w["r_tie"].format(a=w["sep"].join(a[:-1]) + (w["sep2"] if len(a) > 1 else "") + a[-1])
@@ -369,11 +365,11 @@ LAB = [(262, 80, None), (255, 126, None), (238, 196, (200, 190)), (204, 240, (15
        (166, 270, (117, 208)), (34, 187, (68, 210)), (96, 277, (88, 232)), (30, 292, None)]
 
 
-def map_svg(lang, vals, fmt=None, on=-1):
-    """9つの管区の地図（色が濃いほど多い）。on＝選んでいる管区。押す所は管区の形と名前・キーでは管区の形。"""
+def map_svg(lang, vals, fmt=None, on=-1, top=None):
+    """9つの管区の地図（色が濃いほど多い・薄い端は0・濃い端は top〔無ければ、いちばん多い管区〕）。on＝選んでいる管区。押す所は管区の形と名前・キーでは管区の形。"""
     fmt = fmt or (lambda v: money(v, lang))
     polys = json.load(open(os.path.join(ROOT, "scripts/data/sim_map.json"), encoding="utf-8"))
-    lo, hi = min(vals), max(vals)
+    lo, hi = 0, top or max(vals)
     o = ['<svg class="sim-map" viewBox="-6 0 306 312" role="group" aria-label="%s">' % attr(W[lang]["map_h"])]
     o.append('<g transform="translate(1.6 2.2)" fill="#1F2A48" opacity=".14">%s</g>' % "".join('<polygon points="%s"/>' % p for ps in polys for p in ps))
     for i, ps in enumerate(polys):
@@ -389,48 +385,40 @@ def map_svg(lang, vals, fmt=None, on=-1):
     return "".join(o)
 
 
-def switch(k, lang):
-    """sim_day.py の板が使う、市場の入/切。"""
-    w = W[lang]
-    return ('<button type="button" class="sim-sw" role="switch" aria-checked="true" data-k="%d" style="--c:%s"><span class="n"><i aria-hidden="true"></i>%s</span>'
-            '<span class="tg" aria-hidden="true"><em class="on">%s</em><em class="off">%s</em></span></button>' % (k, COL[k], esc(w["mk"][k]), esc(w["on"]), esc(w["off"])))
-
-
-def cols(lang, d, ym, i, key=ALL, cap=True, ng=True, view=0):
-    """毎月の棒（12か月）→ (li の並びの HTML, 棒に出ている市場の番号)。sim-earn.js の bars() と同じ形。いちばん多い月が、枠の高さいっぱい。"""
+def cols(lang, d, ym, i):
+    """毎月の棒（12か月・全部の市場）→ (HTML, 棒に出ている市場の番号)。台本は、この同じ棒の高さだけを替える（sim-earn.js の bars()）。
+    1つの月の中: u＝全部の市場に出した時の高さ（灰色・全部でない時だけ見える）・i が5つの市場と、手元に残る額の順。"""
     ms = d["months"]
     n, mi = len(ms), ms.index(ym)
     end = n - 1 if mi >= n - 12 else mi
     ms = ms[max(0, end - 11):end + 1]
-    X = [calc(d["data"][m][i], key, cap, ng, view) for m in ms]
+    X = [calc(d["data"][m][i], ALL, True) for m in ms]
     T = [x[1] for x in X]
-    top, bot = max(max(T), 0) or 1, min(min(T), 0)
-    span, z = top - bot, -bot / (top - bot) * 100
+    top, step = axis(d)
+    pc = lambda v: "%.2f" % (v / (top * 1.01) * 100)      # 下の1%は、0より少ない月のための場所（いつも同じ）  # noqa: E731
+    z = top * 0.01
     show = []
     for k in (ms.index(ym), T.index(max(T)), T.index(min(T)), len(T) - 1):      # 狭い画面で額の字を出す月（隣どうしは先の物だけ）
         if not any(abs(q - k) < 2 for q in show):
             show.append(k)
     out, used = [], set()
     for k, (segs, t) in enumerate(X):
-        L, pos, neg, h = segs or [t], z, z, ""
-        for j, x in enumerate(L):
-            if abs(rnd(x)) < 1:
-                continue
-            c = COL[j] if segs else NET
-            used.add(j if segs else -1)
-            hh = abs(x) / span * 100
-            if x < 0:
-                neg -= hh
-            h += '<i style="bottom:%.2f%%;height:%.2f%%;background:%s"></i>' % (pos if x > 0 else neg, hh, c)
-            if x > 0:
-                pos += hh
+        pos, neg, h = z, z, '<u style="height:%s%%"></u>' % pc(t)
+        for j, x in enumerate(segs + [0]):
+            x = 0 if abs(rnd(x)) < 1 else x
+            if x:
+                used.add(j)
+            neg -= max(0, -x)
+            h += '<i style="bottom:%s%%;height:%s%%;background:%s"></i>' % (pc(pos if x >= 0 else neg), pc(abs(x)), (COL + [NET])[j])
+            pos += max(0, x)
         m, y = int(ms[k][5:]), ms[k][:4]
         num = ("−" if rnd(t) < 0 else "") + ("%.1f" % (abs(rnd(t)) / 100.0) if lang == "en" else format(abs(rnd(t)), ","))
         on = ms[k] == ym
-        out.append('<li class="%s"><button type="button" data-ym="%s" aria-pressed="%s" aria-label="%s %s"><b>%s</b><span class="p">%s</span><em>%s</em><small>%s</small></button></li>'
+        out.append('<li class="%s"><button type="button" data-ym="%s" aria-pressed="%s" aria-label="%s %s"><span class="p"><b style="bottom:%s%%">%s</b>%s</span><em>%s</em><small>%s</small></button></li>'
                    % (" ".join(c for c, f in (("on", on), ("k", k in show), ("j", m == 1)) if f), ms[k], "true" if on else "false", ym_label(ms[k], lang), money(t, lang),
-                      "▼" if on else num, h, MN[m - 1][:3] if lang == "en" else "%d<span>月</span>" % m, y if k == 0 or m == 1 else ""))
-    return '<ol class="sim-cols" style="--z:%.2f%%">%s</ol>' % (z, "".join(out)), sorted(used)
+                      pc(pos), num, h, MN[m - 1][:3] if lang == "en" else "%d<span>月</span>" % m, y if k == 0 or m == 1 else ""))
+    ax = "".join('<i style="bottom:%s%%"><span>%s</span></i>' % (pc(z + v), "%d" % (v / 100) if lang == "en" else format(v, ",")) for v in range(0, top + 1, step))
+    return '<div class="sim-bars"><div class="sim-ax" aria-hidden="true">%s</div><ol class="sim-cols">%s</ol></div>' % (ax, "".join(out)), sorted(used)
 
 
 def keys(lang, used):
@@ -453,17 +441,16 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
     a = max(range(9), key=lambda i: vals[i])
     bars, used = cols(lang, d, ym, a)
     vals_t = ("; " if lang == "en" else "、").join("%s %s" % (AREAS[i][j], money(vals[i], lang)) for i in range(9))
-    text = {k: w[k] for k in ("mk", "v", "when", "net", "r_n", "r_tie", "sep", "sep2", "bars_h", "bars_net", "none", "foot", "foot_net", "ng_why", "aria", "err")}
-    pick = picks(pk(w["g_mkt"], choose("preset", w["presets"]))
+    text = {k: w[k] for k in ("mk", "v", "when", "net", "r_1", "r_n", "r_tie", "less", "more_v", "g_all", "g_net", "sep", "sep2", "bars_h", "bars_net", "none", "foot", "foot_net", "ng_why", "aria", "err")}
+    pick = picks(pk(w["month"], month_box(lang, d["months"], ym), "pk-m") + pk(w["g_mkt"], choose("preset", w["presets"]))
                  + more(lang, "".join(toggle("mk", w["mk"][k], COL[k], data='data-k="%d"' % k) for k in range(5)) + toggle("ng", w["s_ng"]) + toggle("net", w["s_net"], on=False)))
-    arrow = lambda c, t, x: '<button type="button" class="%s" aria-label="%s">%s</button>' % (c, attr(t), x)  # noqa: E731
     return "\n".join([
         '<figure class="c56fig sim-v" id="%s" data-sim-tool data-lang="%s" data-src="/research/earnings/data.json" data-base="%s">' % (fig_id, lang, BASE_PATH[lang]),
         pick,
         '<p class="sim-a1" role="status">%s</p>' % answer(lang, ym, vals, a),
         '<div class="sim-two"><div class="sim-card c1"><p class="h">%s</p>%s</div>' % (esc(w["map_h"]), map_svg(lang, vals, on=a)),
-        '<div class="sim-card c2"><p class="h"><span class="t">%s</span>%s%s</p><p class="sim-keys">%s</p>%s</div></div>'
-        % (esc(w["bars_h"].format(a=AREAS[a][j])), arrow("sim-prev", w["prev"], "◀"), arrow("sim-next", w["next"], "▶"), keys(lang, used), bars),
+        '<div class="sim-card c2"><p class="h"><span class="t">%s</span></p><p class="sim-keys">%s</p>%s</div></div>'
+        % (esc(w["bars_h"].format(a=AREAS[a][j])), keys(lang, used), bars),
         '<p class="sim-foot"><span class="t">%s</span> <a target="_top" href="%s%s" data-sim-link>%s</a> <span class="sim-upd"></span></p>' % (esc(w["foot"]), BASE_PATH[lang], TABS[NTOOL][0], esc(ABOUT[lang])),
         '<p class="sim-sr">%s</p>' % esc(w["aria"].format(m=ym_label(ym, lang), vals=vals_t)),
         '<script type="application/json" class="sim-text">%s</script>' % json.dumps(text, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
@@ -597,13 +584,22 @@ def stamp(write=True):
     return bad
 
 
-def day_tool(lang, base=None):
-    """③「1日」（scripts/sim_day.py）。"""
+def _day():
     import importlib.util
     sp = importlib.util.spec_from_file_location("sim_day", os.path.join(ROOT, "scripts/sim_day.py"))
     m = importlib.util.module_from_spec(sp)
     sp.loader.exec_module(m)
-    return m.tool(sys.modules.get(__name__) or _self(), lang, base)
+    return m
+
+
+def day_tool(lang, base=None):
+    """「1日の動き」（scripts/sim_day.py）。"""
+    return _day().tool(sys.modules.get(__name__) or _self(), lang, base)
+
+
+def day_about(lang):
+    """「1日の動き」の数え方と出どころ（「この計算の説明を読む」の中に置く）。"""
+    return _day().about(sys.modules.get(__name__) or _self(), lang)
 
 
 def _self():
