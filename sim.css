@@ -565,6 +565,11 @@ html[lang="en"] .sim-pk .sim-seg.sim-areas>button{font-size:12.5px}
 .sim-pk .sim-month :is(button,select){min-height:38px;border:1.5px solid #CBD5E1!important}
 .sim-pk .sim-month button{flex:0 0 38px;font-size:13px}
 figure .sim-pk .sim-month select{padding:0 6px;font-size:14px;background-image:none}
+/* 月を選ぶ（①の左の列のいちばん上）: 矢印は青い大きなボタン・真ん中は押すと一覧 */
+.sim-pk .pk-m .sim-month button{flex:0 0 46px;min-height:46px;border-color:var(--sim-blue)!important;background:var(--sim-blue);color:#fff;font-size:17px}
+.sim-pk .pk-m .sim-month button:hover{background:var(--sim-navy);border-color:var(--sim-navy)!important}
+.sim-pk .pk-m .sim-month button:disabled{background:#E6EBF3;border-color:#CBD5E1!important;color:#98A4B7}
+figure .sim-pk .pk-m .sim-month select{min-height:46px;padding:0 4px;border-color:var(--sim-blue)!important;font-size:16px;font-weight:900}
 @media(min-width:768px){
 nav.sim-rail{position:fixed;top:var(--sim-top);left:0;z-index:90;box-sizing:border-box;width:var(--sim-rail);height:var(--sim-nav);padding:14px 0 0 16px}
 :root{--sim-nav:154px}:root:has(nav.has-sub){--sim-nav:202px}
@@ -611,10 +616,6 @@ figure.c56fig.sim-v,figure.c56fig.c56big.sim-v{width:auto!important;max-width:no
 .sim-card{box-sizing:border-box;min-width:0;padding:12px 16px 14px;border-radius:14px;background:#fff;box-shadow:0 3px 14px rgba(31,42,72,.09);border-top:4px solid var(--sim-blue)}
 .sim-card.c2{border-top-color:#D9682B;display:flex;flex-direction:column}
 .sim-card .h{display:flex;align-items:center;gap:6px;min-height:34px;font-size:15.5px;line-height:1.35;font-weight:800}
-.sim-card .h .t{margin-right:8px}
-.sim-card .h button{flex:none;width:34px;height:34px;margin:0;padding:0;border:1.5px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--sim-blue);font-size:12px;line-height:1;cursor:pointer}
-.sim-card .h button:hover{background:var(--sim-soft);border-color:var(--sim-blue)}
-.sim-card .h button:disabled{color:#B4BECD;border-color:#E3E8F0;background:#fff;cursor:default}
 .sim-card :is(button,.sim-a):focus-visible{outline:3px solid #C2560A;outline-offset:1px}
 figure.sim-v svg.sim-map{display:block;width:100%;height:auto;border:0;border-radius:0;background:none}
 .sim-v .sim-map text{font-size:13px;stroke:#fff;stroke-width:3.4}.sim-v .sim-map text.v{font-size:14px}
@@ -622,9 +623,9 @@ html[lang^="zh"] .sim-v .sim-map text.v{font-size:12.6px}
 .sim-v .sim-a.on{stroke:#0B1530;stroke-width:2}
 .sim-keys{display:flex;flex-wrap:wrap;gap:2px 14px;min-height:20px;font-size:12.5px;line-height:1.6;font-weight:600;color:#24304A}
 .sim-keys i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:3px;vertical-align:-1px}
-/* 毎月の棒: 目盛りの線（.sim-ax）は、棒の箱（.p）と同じ高さの所に敷く。上 24px＝額の字・下 43px＝月と年 */
+/* 毎月の棒: 目盛りの線（.sim-ax）は、棒の箱（.p）と同じ高さの所に敷く。上 30px＝額の字・下 43px＝月と年 */
 .sim-bars{position:relative;display:flex;flex:1 1 auto;min-height:280px;margin-top:8px}
-.sim-ax{position:absolute;top:24px;bottom:43px;left:0;right:0}
+.sim-ax{position:absolute;top:30px;bottom:43px;left:0;right:0}
 .sim-ax i{position:absolute;left:0;right:0;height:0;border-top:1px solid #DDE3EC}
 .sim-ax i:first-child{border-color:#94A3B8}
 .sim-ax span{position:absolute;left:0;top:2px;font:600 12px/1.2 var(--m-cjk);color:#5B6677;font-variant-numeric:tabular-nums}
@@ -635,9 +636,10 @@ ol.sim-cols li::before{content:none}
 .sim-cols button{display:flex;flex-direction:column;width:100%;margin:0;padding:4px 0;border:0;border-radius:9px;background:none;font-family:inherit;color:#0B1530;text-align:center;cursor:pointer}
 .sim-cols button:hover{background:rgba(29,78,216,.04)}
 .sim-cols li.on button{background:rgba(29,78,216,.08);box-shadow:inset 0 0 0 2px var(--sim-blue)}
-.sim-cols b{flex:none;height:20px;font-size:13px;line-height:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sim-cols li.on b{font-size:11px;color:var(--sim-blue)}
-.sim-cols .p{position:relative;flex:1 1 auto;display:block;min-height:0}
+/* 額の字は、棒のすぐ上（全部でない時は灰色の棒の上に重なる）。選んだ月は、青い札に白い字 */
+.sim-cols b{position:absolute;left:50%;z-index:1;transform:translateX(-50%);height:20px;margin-bottom:1px;font-size:13px;line-height:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 3px #fff,0 0 3px #fff;transition:bottom .3s ease}
+.sim-cols li.on b{z-index:2;height:24px;margin-bottom:4px;padding:0 7px;border-radius:7px;background:var(--sim-blue);color:#fff;font-size:16px;line-height:24px;font-weight:900;text-shadow:none}
+.sim-cols .p{position:relative;flex:1 1 auto;display:block;min-height:0;margin-top:26px}
 .sim-cols .p :is(i,u){position:absolute;left:16%;right:16%;display:block;transition:height .3s ease,bottom .3s ease}
 .sim-cols .p i{box-shadow:inset 0 1.5px 0 #fff}
 .sim-cols .p u{bottom:.99%;background:#D5DAE3;opacity:0}
@@ -647,7 +649,7 @@ ol.sim-cols li::before{content:none}
 .sim-keys i.gr{background:#D5DAE3}
 .sim-a1 .df{font-size:17px;line-height:1.4;font-weight:800;color:#B42318}
 .sim-a1 .df.up{color:#0F7A52}
-@media(prefers-reduced-motion:reduce){.sim-cols .p :is(i,u){transition:none!important}}
+@media(prefers-reduced-motion:reduce){.sim-cols .p :is(i,u,b){transition:none!important}}
 .sim-foot{padding:10px 2px 0;font-size:13px;line-height:1.6;color:#4A5568}
 figure .sim-foot a{margin:0 6px;font-weight:700;color:var(--sim-blue)!important;text-decoration:underline;text-underline-offset:3px}
 .sim-foot .sim-upd{white-space:nowrap;font-size:12px}
@@ -667,7 +669,7 @@ figure.sim-v svg.sim-map{flex:1 1 auto;min-height:0;height:100%}
 }
 /* 色の見本の行の数が替わっても、棒の箱の高さが替わらないように、行の場所を取っておく */
 @media(max-width:1279px){.sim-keys{min-height:42px;align-content:start}}
-@media(min-width:1024px) and (max-width:1199px){.sim-cols b{visibility:hidden;font-size:12px;margin:0 -8px}.sim-cols li:is(.k,.on) b{visibility:visible}ol.sim-cols{padding-left:36px}}
+@media(min-width:1024px) and (max-width:1199px){.sim-cols b{visibility:hidden;font-size:12px}.sim-cols li.on b{font-size:15px;padding:0 5px}.sim-cols li:is(.k,.on) b{visibility:visible}ol.sim-cols{padding-left:36px}}
 @media(min-width:1024px) and (max-width:1365px){html[lang="en"] .sim-tg{font-size:12.5px}}
 @media(min-width:768px) and (max-width:1439px){html[lang="en"] .sim-keys{min-height:42px;align-content:start}}
 @media(max-width:767px){html[lang="en"] .sim-keys{min-height:62px}}
@@ -683,10 +685,9 @@ figure.sim-v svg.sim-map{flex:1 1 auto;min-height:0;height:100%}
 .sim-ch button{flex:1 1 auto;width:auto;min-height:44px;padding:3px 6px;font-size:13.5px;text-align:center}
 .sim-two{gap:12px}
 .sim-card{padding:8px 10px 10px}
-.sim-card .h button{width:44px;height:44px}
 .sim-card.c1 .h{min-height:26px}
 .sim-bars{height:300px;min-height:0;margin-top:4px}ol.sim-cols{padding-left:36px}.sim-ax span{font-size:12px;letter-spacing:-.03em}
-.sim-cols b{visibility:hidden;font-size:12px;margin:0 -12px}.sim-cols li:is(.k,.on) b{visibility:visible}
+.sim-cols b{visibility:hidden;font-size:12px}.sim-cols li.on b{padding:0 5px}.sim-cols li:is(.k,.on) b{visibility:visible}
 .sim-cols em{font-size:12px}.sim-cols em span{display:none}
 .sim-cols small{margin:0 -8px}.sim-cols li:first-child:has(+.j) small{visibility:hidden}
 .pk-more>summary{min-height:44px;font-size:15px}
