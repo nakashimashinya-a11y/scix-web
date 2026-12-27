@@ -5427,17 +5427,16 @@ def c56map_html(d, lang):
     else:
         h = ("Last month (%s): revenue of one 2MW battery, by area" % lab) if ym == prev else "%s: revenue of one 2MW battery, by area" % lab
     w = m["want"]
-    hi_, lo_ = max(w.values()), min(w.values())
-    tops = [a for a in w if w[a] == hi_]                                 # 同じ額の管区は全部並べる（2026-10 は東北と九州が同じ額）
+    lo_ = min(w.values())                                                # いちばん多い側は c56_top（同じ額・ほぼ並ぶ管区は全部並べる）
     bots = [a for a in w if w[a] == lo_]
     nm = (lambda xs: "と".join(xs)) if J else (lambda xs: " and ".join(AREA_EN[a] for a in xs))
     if J:
         lead = ("2MW・8MWh の蓄電所1基が、1か月に売り上げる額を、公表データから当社が計算しました（料金を引く前・税抜）。"
-                "いちばん多いのは%s（%s）、いちばん少ないのは%s（%s）です。" % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
+                "いちばん多いのは%s、いちばん少ないのは%s（%s）です。" % (c56_top(w, lang), nm(bots), c56_money(lo_, lang)))
         more = "売上シミュレーションで試算する（月と市場を選ぶ・手元に残る額も）→"
     else:
         lead = ("What one 2MW / 8MWh battery takes in over a month, calculated by ScienceX from published data (before charges, excluding tax). "
-                "Highest: %s (%s). Lowest: %s (%s)." % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
+                "Highest: %s. Lowest: %s (%s)." % (c56_top(w, lang), nm(bots), c56_money(lo_, lang)))
         more = "Try the Revenue Simulator (choose a month and the markets, and see what is left in hand) →"
     # 数え方の断り（2026-12-16 中島「30分残す形に直す」「市場レポートも更新して」）: 売り切った電池はほとんどの待機を売れない（継続時間30分の決まり）
     keep = ("電池には、いつも30分ぶんの電気を残す数え方です（電気を売り切ると、次に充電するまで、ほとんどの種類の待機を売れないため）。" if J else
@@ -5469,17 +5468,41 @@ def c56note_plain(note, lang):
             "The capacity market (which buys supply capacity four years ahead) is included at the amount you would receive if bought at the price of the additional auction for fiscal 2027 (¥%s a month), the same in every month." % m.group(1))
 
 
+def c56_lead(rev):
+    """1位と2位の差が1%より小さい月だけ、ほぼ並ぶ管区（いちばん多い額の5%以内・多い順）と、平均を上から2けたにまるめた額（作業域 column56/c56_text.py の lead() と同じ決まり・2026-12-27）。ほかは None。"""
+    o = sorted(rev, key=lambda a: (-rev[a], AREAS.index(a)))
+    top = rev[o[0]]
+    if top < 10 or rev[o[1]] == top or (top - rev[o[1]]) / top >= 0.01:
+        return None
+    g = [a for a in o if rev[a] >= top * 0.95]
+    if len(g) > 5:
+        g = [a for a in o if rev[a] >= top * 0.99]
+    m = sum(rev[a] for a in g) / len(g)
+    u = 10 ** (len(str(int(m + 0.5))) - 2)
+    return g, int(m / u + 0.5) * u
+
+
+def c56_top(rev, lang):
+    """月の売上の「いちばん多い管区（額）」の字。ほぼ並ぶ月は、並ぶ管区と「◯万円前後」。"""
+    J, t = lang == "ja", c56_lead(rev)
+    if t:
+        xs = t[0] if J else [AREA_EN[a] for a in t[0]]
+        return ("ほぼ並ぶ%s（%s前後）" % ("・".join(xs), c56_money(t[1], lang))) if J else "%s, almost level (around ¥%gM)" % (", ".join(xs[:-1]) + " and " + xs[-1], t[1] / 100)
+    hi_ = max(rev.values())
+    xs = [a if J else AREA_EN[a] for a in AREAS[1:] if rev.get(a) == hi_]
+    return ("%s（%s）" if J else "%s (%s)") % (("と" if J else " and ").join(xs), c56_money(hi_, lang))
+
+
 def c56mini_lead(row, months_ja_en, lang, prev):
     """月ごとの1文（いちばん多い・少ない管区。同じ額は全部）。"""
     J = lang == "ja"
     rev = row["rev"]
-    hi_, lo_ = max(rev.values()), min(rev.values())
-    tops = [a for a in AREAS[1:] if rev[a] == hi_]
+    lo_ = min(rev.values())
     bots = [a for a in AREAS[1:] if rev[a] == lo_]
     lab = months_ja_en["label"] + (("（先月）" if J else " (last month)") if row["ym"] == prev else "")
     if J:
-        return "%sは、いちばん多いのが%s（%s）、いちばん少ないのが%s（%s）でした。" % (lab, "と".join(tops), c56_money(hi_, lang), "と".join(bots), c56_money(lo_, lang))
-    return "%s: highest %s (%s), lowest %s (%s)." % (lab, " and ".join(AREA_EN[a] for a in tops), c56_money(hi_, lang), " and ".join(AREA_EN[a] for a in bots), c56_money(lo_, lang))
+        return "%sは、いちばん多いのが%s、いちばん少ないのが%s（%s）でした。" % (lab, c56_top(rev, lang), "と".join(bots), c56_money(lo_, lang))
+    return "%s: highest %s, lowest %s (%s)." % (lab, c56_top(rev, lang), " and ".join(AREA_EN[a] for a in bots), c56_money(lo_, lang))
 
 
 def c56day_lead(row, lang, yest):

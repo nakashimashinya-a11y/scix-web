@@ -9,7 +9,7 @@
   作るのは ~/.openclaw/workspace/bin/area_earnings_combos.py（このリポジトリの外・道具 area_benchmark.py の「平均的」と同じ決め方）。
   data.json の形: {"months": [YYYY-MM…], "areas": [{"ja","en"}×9], "data": {YYYY-MM: [{"cap": 万円, "c": {"PCSW": [一次, 複合, 二次三次, 卸]}}×9]}}
   PCSW は 一次調整力・複合商品・二次三次調整力（二次②・三次①・三次②）・卸電力市場 の on(1)/off(0)（"0000" は持たない・15通り）。
-  cap（容量市場）はどの月も同じ額（「2MW の蓄電所は、どこで、いくら稼げるか」と同じ・2027年度向け追加オークションの約定価格で落札した場合）。
+  cap（容量市場）は、その月の年度の約定価格で落札した場合の額（「2MW の蓄電所は、どこで、いくら稼げるか」と同じ・版16〔2026-12-27〕から月ごとに違う）。
 2026-12-27 中島「２MWの蓄電所は市場リサーチともコラムとも違う。この位置づけ（売上シミュレーション）」「全体的に地味な部品で全然わからない。いまは解析ツールになっているから、解析ツールのボタンとして配置してくれ」:
   この頁は「売上シミュレーション」の①「試算する」（/column-bess-earnings）と同じ道具を置き、数え方と出どころの文を全部残す頁。頭の札（道具5枚＋この計算について3枚・①が光る）と
   道具は scripts/sim_earn.py（8頁を組む column56/台本/c56build.py と同じ物）、動きは /sim.js・/sim-earn.js、見た目は theme.css の末尾の sim-。住所は変えない。
@@ -75,9 +75,12 @@ T = {
             "二次・三次調整力は、二次調整力②・三次調整力①・三次調整力②を、それぞれ別に出した分の合計です。どれも、アグリゲーターの簡易指令の仕組みが要ります。",
             "卸電力市場を外した時は、毎日すべての時間を需給調整市場の待機に出したとして数えています。卸電力市場だけの時は、需給調整市場に出さず、"
             "毎日1回、安い時間に充電して高い時間に放電したとして数えています（待機を売らないので、4時間ぶんを使い切ります）。",
-            "電池を動かしておくために毎日卸電力市場から買う電気（1kW あたり1日 0.386kWh・その月の卸電力市場の平均の値段）は、"
-            "一次調整力か複合商品に出した日の分だけ、選んだ色のうち、その月にいちばん大きい色から引いています。二次・三次調整力と卸電力市場だけの日は引いていません。",
-            "容量市場は、2027年度向けの追加オークションの約定価格（管区ごとの値）で落札できた場合の額です。電池の期待容量（2,000kW・4時間の調整係数）で数え、どの月も同じ額です（「2MW の蓄電所は、どこで、いくら稼げるか」と同じ数です）。",
+            "待機のための電気代（蓄電所のメーターで受ける量で、1kW あたり1日 0.366kWh。卸電力市場でも充電・放電した日は 0.276kWh。その日の卸電力市場の平均の値段で、送電の途中で消える分も買う）は、"
+            "待機に出した日は毎日（どの市場の待機でも）、選んだ色のうち、その月にいちばん大きい色から引いています。卸電力市場だけで動かした日は引いていません。",
+            "充電した電気のうち、放電で売れるのは83%としています（動いている蓄電所の実績と、外の資料の間の数）。送電の途中で消える電気（管区ごとに3.2〜5.2%）も、買う電気に足しています。",
+            "一次調整力は、その管区に札が1本も無い時間もあります。その時も、見えていた値段で札を出し、一緒に買われる地域で通る時だけ、その札の値段で数えます。",
+            "容量市場の額は、その月の年度（4月〜翌年3月）の値段で落札した場合の額です。2025年度は、追加の取引があった北海道・東京・九州ではその値段、ほかの6つの管区ではメインの取引の値段です。2026年度は、9つの管区とも追加の取引の値段です。電池は4時間しか電気を出せないので、決まりのとおり管区ごとに割り引いてあります（「2MW の蓄電所は、どこで、いくら稼げるか」と同じ数です）。",
+            "待機に出した後、実際に呼ばれて出した電気の分は、数えていません。電気の小売の会社に払う基本料金（契約による）と、何もしない日に買う電気の代金は、引いていません。",
             "送電の料金・再エネ賦課金・取引所の手数料・止まる日（点検や故障）と、アグリゲーターへの手数料は引いていません。税抜です。",
             "毎月、前の月の公表データがそろったあとに、新しい月を足します。",
             "2026年12月16日に、計算を直しました。それまでは、卸電力市場で電気を売り切った後の電池の残りを見ずに、待機を売れる形で数えていました。電池にいつも30分ぶんの電気を残す形に替え、2025年4月からの全部の月を数え直しました。",
@@ -86,7 +89,7 @@ T = {
             "2026年12月26日に、複合商品を二重に数えていた点を直し、2025年4月からの全部の月を数え直しました。"
             "直近12か月（2025年12月〜2026年11月）の合計は、北海道で約6%下がり、ほかの8つの管区の変わりは0.5%以内です。"
             "月ごとでは、北海道で最大約44%、ほかの管区で最大約9%動きました。",
-            "2026年12月27日に、足しても良くならない市場を使わない形に直し、2026年3月13日までの週ごとの取引の間は、申し込みの締め切りに見えていた結果だけで決める形に直しました。2025年4月からの全部の月を数え直しました。直近12か月（2025年12月〜2026年11月）の売上の合計は、9つの管区を合わせるとほぼ同じです。北海道と四国が約4%下がり、北陸が約2%上がり、ほかの6つの管区の変わりは1.3%以内です。20か月の合計では、9つの管区を合わせて約0.9%、北海道は約8%下がりました。月ごとでは、いちばん下がったのは北海道の2025年10月（約26%）、いちばん上がったのは北陸の2026年11月（約20%）です。",
+            "2026年12月27日に、売上の計算を直しました。足して良くなる市場だけを使い、申し込みの締め切りに見えていた値段だけで決め、待機に出した日は毎日電気代を引きます。容量市場は、その月の年度の値段にしました。動いている蓄電所の実績などに合わせて、充電した電気のうち使える割合（85%→83%）などの数も替えました。2025年4月からの20か月を数え直し、全部の市場に出す時の売上の合計は、直近12か月で約1.4%、20か月で約2.5%減りました。手元に残る額の合計は、直近12か月で約1.0%増え、20か月で約0.4%減りました。替えた数の一覧は、「2MW の蓄電所は、どこで、いくら稼げるか」の「計算を直した記録」にあります。",
         ],
         "src_h": "出どころ",
         "more": "どの管区でどう稼ぐか、手元にいくら残るかは、",
@@ -121,10 +124,13 @@ T = {
             "Primary Reserve is the offline slot of primary reserve, which needs no dedicated line. A composite product offers several kinds of reserve, from primary reserve to tertiary reserve 1, in one bid. The battery in this calculation combines three: primary reserve, secondary reserve 2 and tertiary reserve 1 (not secondary reserve 1). We place one bid at one price for all three, and if any one of them clears, we count the 2MW once. The bid price is the highest of the three products' averages over the previous 7 days. "
             "Secondary & tertiary reserve is the total of secondary reserve 2, tertiary reserve 1 and tertiary reserve 2, each sold separately. All of them need an aggregator's simplified dispatch system.",
             "With the wholesale market off, every hour of every day goes to standing by in the balancing market. With only the wholesale market on, the battery charges once in cheap hours and discharges in dear hours each day, with no balancing market (it uses the full 4 hours, as it sells no standby).",
-            "The electricity bought every day from the wholesale market to keep the battery running (0.386 kWh per kW per day, at that month's average wholesale price) "
-            "is deducted only for the days when the plant offers Primary Reserve or Composite product, from whichever chosen market is largest that month. It is not deducted on days with only Secondary & tertiary reserve and wholesale power.",
-            "Capacity market is the amount if the plant wins at the clearing price of the supplementary auction for fiscal 2027 (area price). It is counted on the battery's expected capacity (2,000 kW × the 4-hour adjustment factor) "
-            "and is the same every month (the same figure as in “Where, and how much, can a 2MW battery storage plant earn?”).",
+            "The electricity cost for standby (0.366 kWh per kW per day at the plant's meter, or 0.276 kWh on days that also charge and discharge in the wholesale market; at that day's average wholesale price, including the electricity lost on the way through the grid) "
+            "is deducted for every day the plant offers standby (in any market), from whichever chosen market is largest that month. It is not deducted on days that use only wholesale power.",
+            "We assume 83% of the charged electricity can be sold on discharge (between the record of operating plants and outside sources). Electricity lost on the way through the grid (3.2–5.2% by area) is added to the electricity bought.",
+            "In some hours an area has no Primary Reserve bids of its own. We still place our bid at prices already published, and count it at that bid only when it clears in the group of areas that buy together.",
+            "The capacity market amount is what you would receive if the plant won at the price for the fiscal year of that month (April to March). For FY2025 we use the additional auction's price in Hokkaido, Tokyo and Kyushu, where one was held, and the main auction's price in the other six areas. For FY2026 we use the additional auction's price in all nine areas. "
+            "Because a battery can deliver for only 4 hours, the amount is reduced by area as the rules require (the same figure as in “Where, and how much, can a 2MW battery storage plant earn?”).",
+            "We do not count the electricity actually delivered when the plant is called while on standby. We do not deduct the basic charge paid to the electricity retailer (depends on the contract) or the cost of electricity bought on days when nothing is done.",
             "Network charges, the renewable energy surcharge, exchange fees, days out of service (inspection or faults) and aggregator fees are not deducted. Excluding tax.",
             "A new month is added each month once the previous month's published data are complete.",
             "We corrected the calculation on 16 December 2026. Until then, we counted standby as sold without checking how much electricity was left after the battery had sold out in the wholesale market. We changed it so that the battery always keeps 30 minutes' worth of electricity, and recounted every month from April 2025.",
@@ -133,7 +139,7 @@ T = {
             "We corrected the calculation on 26 December 2026: composite-product awards had been counted twice. We recounted every month from April 2025. "
             "Over the latest 12 months (December 2025 to November 2026), the total fell by about 6% in Hokkaido and changed by no more than 0.5% in the other eight areas. "
             "In single months the change was up to about 44% in Hokkaido and about 9% elsewhere.",
-            "We corrected the calculation on 27 December 2026: a market that does not improve the result is no longer used, and for the period of weekly trading (until 13 March 2026) we decide using only results already published when the offer closed. We recounted every month from April 2025. Over the latest 12 months (December 2025 to November 2026), total revenue for the nine areas together is almost unchanged: Hokkaido and Shikoku fell by about 4%, Hokuriku rose by about 2%, and the other six areas changed by no more than 1.3%. Over all 20 months, the nine areas together fell by about 0.9%, and Hokkaido by about 8%. The largest changes in a single month were Hokkaido in October 2025 (down about 26%) and Hokuriku in November 2026 (up about 20%).",
+            "We corrected the calculation on 27 December 2026. We use only markets that improve the result, decide using only prices already published when bidding closed, and deduct the electricity cost for standby on every day with standby. The capacity market now uses the price for the fiscal year of each month. We also updated figures such as the share of charged electricity that can be used (85% to 83%), based mainly on records from operating plants. We recounted all 20 months from April 2025. With all markets, total revenue fell by about 1.4% over the latest 12 months and about 2.5% over 20 months. Total money left in hand rose by about 1.0% over the latest 12 months and fell by about 0.4% over 20 months. The full list of changed figures is in the “Record of corrections to the calculation” in “Where, and how much, can a 2MW battery storage plant earn?”.",
         ],
         "src_h": "Sources",
         "more": "How each area earns, and what is left after charges: ",
@@ -149,10 +155,10 @@ T = {
 # data.json が版3（ネガポジ・手元に残る額の欄がある）の時だけ足す文
 NOTES_V3 = {
     "ja": ["「充電しながら待機も売る」を「やらない」にすると、充電している時間は待機に出さない形で数え直した額になります。卸電力市場と、待機の市場（一次・複合・二次・三次）を両方入れた時だけ変わります。",
-           "「手元に残る額」は、売上から、送電の料金・再エネ賦課金・取引所の手数料・止まる日（点検や故障）の分・電池を動かしておくために買う電気の代金を引いた額です。"
+           "「手元に残る額」は、売上から、送電の料金・再エネ賦課金・取引所の手数料・止まる日（点検や故障）の分・待機のための電気代を引いた額です。"
            "アグリゲーターへの手数料・保守・保険・土地代・税・建てるお金は引いていません。容量市場からは何も引いていません。送電の料金は市場に出さなくても毎月かかるので、選ぶ市場が少ないと、0より小さくなる月や管区があります。"],
     "en": ["Set “Sell standby while charging” to “No” to see the amount when the battery offers no standby during the hours it charges. It only changes the figure when the wholesale market and at least one standby market are both on.",
-           "“Left in hand” is revenue minus grid charges, the renewable energy surcharge, exchange fees, days out of service (inspection or faults) and the electricity bought to keep the battery running. "
+           "“Left in hand” is revenue minus grid charges, the renewable energy surcharge, exchange fees, days out of service (inspection or faults) and the electricity cost for standby. "
            "Aggregator fees, maintenance, insurance, land, taxes and the cost of building are not deducted, and nothing is deducted from the capacity market. Grid charges are due every month even with no sales, so with few markets chosen the figure can fall below zero in some months and areas."],
 }
 
