@@ -282,6 +282,7 @@ html[lang="en"] .dy-ch{grid-template-columns:86px minmax(0,1fr)}
 .dy-ch .yx b{position:absolute;left:0;font-weight:700;color:#24304A;white-space:nowrap}
 .dy-ch .yx b:first-child{line-height:24px}
 .dy-ch .yx b small{display:block;font-size:12px;font-weight:600;color:#4A5568}
+.dy-ch .yx b:nth-of-type(3){transform:translateY(-100%)}   /* 「稼ぎ（30分）」は線の上に置く（いちばん上の目盛りと重ねない） */
 .dy-ch .yx i{position:absolute;right:6px;font-style:normal;transform:translateY(-50%);white-space:nowrap}
 .dy-ch .yx i.hi{transform:translateY(20%)}
 .dy-ch .pl{position:relative;min-height:0;cursor:crosshair;touch-action:pan-y;border-radius:4px}
