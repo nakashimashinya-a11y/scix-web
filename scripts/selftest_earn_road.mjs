@@ -398,9 +398,9 @@ for (const [url, lang] of [['/column-bess-earnings-day', 'ja'], ['/en/column-bes
   await p.eval(`document.querySelector('#f56-day .sim-map .sim-a[data-i="3"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
   s = await dayIs(p, 3);
   ok(`[${url}] 図の地図で中部を押すと、帯も中部`, s.area === 'chubu', s.area);
-  await p.eval(`(() => { const x = document.querySelector('#f56-day .dy-a select'); x.selectedIndex = 5; x.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await p.eval(`(() => { document.querySelector('#f56-day .sim-map .sim-a[data-i="5"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); })()`);
   s = await dayIs(p, 5);
-  ok(`[${url}] 図の板で関西を選ぶと、帯も関西`, s.area === 'kansai' && s.head === HEAD[lang](ALL[lang][6], N(DATA.normal, dl, 5)) && /catalog\/area\/kansai$/.test(s.goHref) && s.go === AREA_GO[lang](ALL[lang][6], N(DATA.normal, dl, 5)), JSON.stringify([s.area, s.head, s.go, s.goHref]));
+  ok(`[${url}] 図の地図で関西を押すと、帯も関西`, s.area === 'kansai' && s.head === HEAD[lang](ALL[lang][6], N(DATA.normal, dl, 5)) && /catalog\/area\/kansai$/.test(s.goHref) && s.go === AREA_GO[lang](ALL[lang][6], N(DATA.normal, dl, 5)), JSON.stringify([s.area, s.head, s.go, s.goHref]));
   s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="8"]').click()`);
   ok(`[${url}] 帯の札で九州（図は関西のまま）`, s.area === 'kyushu' && (await p.eval(DAY_A)) === 5, s.area);
   await p.eval(`document.querySelector('#f56-day .dy-m .sim-prev').click()`);   // 前の月へ（図が描き直され、押されている札は関西のまま書き直される）

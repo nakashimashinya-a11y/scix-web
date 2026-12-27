@@ -13,7 +13,7 @@
   picks(inner)         左の列の、行き先の下に置く選ぶ所。choose()＝縦に並ぶ1つだけ選ぶ札・more()＝「細かく選ぶ ＋」・toggle()＝入/切
   tool(lang, d, ...)   ①「どこで、いくら？」。最新の月・全部の市場の数で焼く（JavaScript が動かない時はこの絵がそのまま見える）
   about(lang, d)       ①の数え方と但し書き（畳んだ説明の中に置く）
-  day_tool(lang)       ③「1日の動き」（中身は scripts/sim_day.py と /sim-day.js）
+  day_tool(lang)・day_about(lang)  「1日の動き」と、その数え方（中身は scripts/sim_day.py と /sim-day.js）
   plan(lang, day)      「これからどうなる？」の予定（元は scripts/data/sim_plan.json）
   board()・panel()・seg()・month_box()  市場リサーチの頁の条件の板と、読む頁の図の操作盤（build_flash.py・research_tool.py も使う）
 見た目は /sim.css。動きは /sim.js（管区と月の引き継ぎ）・/sim-earn.js（①・data.json を後から読む）・/sim-day.js（③）。
@@ -130,11 +130,6 @@ def esc(t):
 
 def attr(t):
     return html.escape(str(t), quote=True)
-
-
-def tint(hx, a=0.13):
-    r, g, b = (int(hx[i:i + 2], 16) for i in (1, 3, 5))
-    return "#%02X%02X%02X" % tuple(round(255 - (255 - c) * a) for c in (r, g, b))
 
 
 def rnd(v):
@@ -390,13 +385,6 @@ def map_svg(lang, vals, fmt=None, on=-1, top=None):
     return "".join(o)
 
 
-def switch(k, lang):
-    """sim_day.py の板が使う、市場の入/切。"""
-    w = W[lang]
-    return ('<button type="button" class="sim-sw" role="switch" aria-checked="true" data-k="%d" style="--c:%s"><span class="n"><i aria-hidden="true"></i>%s</span>'
-            '<span class="tg" aria-hidden="true"><em class="on">%s</em><em class="off">%s</em></span></button>' % (k, COL[k], esc(w["mk"][k]), esc(w["on"]), esc(w["off"])))
-
-
 def cols(lang, d, ym, i):
     """毎月の棒（12か月・全部の市場）→ (HTML, 棒に出ている市場の番号)。台本は、この同じ棒の高さだけを替える（sim-earn.js の bars()）。
     1つの月の中: u＝全部の市場に出した時の高さ（灰色・全部でない時だけ見える）・i が5つの市場と、手元に残る額の順。"""
@@ -597,13 +585,22 @@ def stamp(write=True):
     return bad
 
 
-def day_tool(lang, base=None):
-    """③「1日」（scripts/sim_day.py）。"""
+def _day():
     import importlib.util
     sp = importlib.util.spec_from_file_location("sim_day", os.path.join(ROOT, "scripts/sim_day.py"))
     m = importlib.util.module_from_spec(sp)
     sp.loader.exec_module(m)
-    return m.tool(sys.modules.get(__name__) or _self(), lang, base)
+    return m
+
+
+def day_tool(lang, base=None):
+    """「1日の動き」（scripts/sim_day.py）。"""
+    return _day().tool(sys.modules.get(__name__) or _self(), lang, base)
+
+
+def day_about(lang):
+    """「1日の動き」の数え方と出どころ（「この計算の説明を読む」の中に置く）。"""
+    return _day().about(sys.modules.get(__name__) or _self(), lang)
 
 
 def _self():
