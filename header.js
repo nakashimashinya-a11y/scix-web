@@ -3,10 +3,10 @@
      ScienceX — Shared Navigation Header (JP + EN + 简中)
      Single source of truth for all pages.
 
-     2026-12-27: 「売上シミュレーション」（/column-bess-earnings・英 /en/column-bess-earnings・中 /zh-column-bess-earnings）を独立の札にし、ナレッジと市場リサーチの間に置いた
+     2026-12-27: 「売上ラボ」（/column-bess-earnings・英 /en/column-bess-earnings・中 /zh-column-bess-earnings）を独立の札にし、ナレッジと市場リサーチの間に置いた
        （中島「２MWの蓄電所は市場リサーチともコラムとも違う。この位置づけ（売上シミュレーション）にしたらもっと変わる。トップからのメニューも別入口？」）。
-       ・市場リサーチの引き出しは「見通し（毎日更新）」「月号（毎月1日）」の2つ。役割: 市場リサーチ＝市場の値段／売上シミュレーション＝その値段で 2MW・8MWh の蓄電所がいくら稼ぐか。
-       ・売上の頁（/column-bess-earnings とその下）では「売上シミュレーション」が光る。
+       ・市場リサーチの引き出しは「見通し（毎日更新）」「月号（毎月1日）」の2つ。役割: 市場リサーチ＝市場の値段／売上ラボ＝その値段で 2MW・8MWh の蓄電所がいくら稼ぐか。
+       ・売上の頁（/column-bess-earnings とその下）では「売上ラボ」が光る。
        ・幅: 札が1つ増えた分、1439px 以下は「会社案内・お問い合わせ」を「会社・問合せ」と短く書き、1200〜1279px は買いたい・売りたいの絵を外した（畳む幅 1100px は変えない）。
 
      2026-11-23: 上の帯を「ロゴ固定＋蓄電所マーケットのまとまり」に組み替えた（中島「サブメニューを押さないと展開しないのが動きが嫌だ」「サイエンスエックスのロゴは左上固定で変えずに…」「買いたい売りたいが他のメニューとならびすぎ…会社の主体は蓄電所マーケット」）。
@@ -98,7 +98,7 @@
     loc = path;
   }
   var isCol = loc.indexOf('/column-') === 0;
-  // 2026-12-27: 「2MW の蓄電所は、どこで、いくら稼げるか」の8頁（住所は /column-… のまま）は「売上シミュレーション」。メニューはナレッジでも市場リサーチでもなく、この札を光らせる
+  // 2026-12-27: 「2MW の蓄電所は、どこで、いくら稼げるか」の8頁（住所は /column-… のまま）は「売上ラボ」。メニューはナレッジでも市場リサーチでもなく、この札を光らせる
   var isC56 = /^\/column-bess-earnings(?:-[a-z]+)?$/.test(loc);
   var isEarn = isC56;   // /research/earnings は 2026-12-27 に「試算する」（/column-bess-earnings）へ送った
 
@@ -384,7 +384,7 @@
     '  .scix-header-inner .scix-lang .scix-flag{width:21px;height:14px}',
     '}',
     '@media(min-width:' + (BP + 1) + 'px) and (max-width:1199px){.scix-header .scix-mg{height:32px}.scix-header .scix-mg-name{top:-6px;font-size:12px}.scix-header .scix-mg-mark{width:14px;height:14px}.scix-header .scix-mg .scix-nav-main{padding-top:7px}}',
-    '/* 1200〜1279: 名前は枠の中のまま、買いたい・売りたいの絵だけ外す（札「売上シミュレーション」を足した分・2026-12-27） */',
+    '/* 1200〜1279: 名前は枠の中のまま、買いたい・売りたいの絵だけ外す（札「売上ラボ」を足した分・2026-12-27） */',
     '@media(min-width:1200px) and (max-width:1279px){.scix-header .scix-mg .scix-ic{display:none}.scix-header-nav{--px:5px}}',
     // 2026-12-27: 英語の「Sell」にも引き出しの印が付いた分、1200〜1239px は帯が詰まって右の組に重なる。この幅の英語だけ印を外す（引き出しは同じに開く）
     '@media(min-width:1200px) and (max-width:1239px){html[lang="en"] .scix-header .scix-mg .scix-dd-caret{display:none}}',
@@ -614,7 +614,7 @@
     book: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
     buy: '<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
     sell: '<path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
-    sim: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M9 12v.1M12 12v.1M15 12v.1M9 16v.1M12 16v.1M15 16v.1"/>',   // 計算機（売上シミュレーション）
+    sim: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M9 12v.1M12 12v.1M15 12v.1M9 16v.1M12 16v.1M15 16v.1"/>',   // 計算機（売上ラボ）
     chart: '<path d="M3 20h18"/><path d="M6 16v-5M11 16V6M16 16v-8"/>',
     co: '<path d="M5 21V4h10v17M15 9h4v12M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/>',
     mail: '<rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/>',
@@ -673,8 +673,8 @@
       ['/zh-qa',        '问答', '', '/qa'],
       [MKT + '/en/partners', '储能相关企业与机构' + EN_TAG]
     ], 'book'),
-    // 売上シミュレーション（2026-12-27）: 独立の札。市场研究は市場ノート（英語の頁）の2つ（札そのものは英語の見通しへ）
-    '<a href="/zh-column-bess-earnings" data-page="/column-bess-earnings" data-sub="1座电站能赚多少">' + ic('sim') + '<span>收益模拟</span></a>',
+    // 売上ラボ（2026-12-27）: 独立の札。市场研究は市場ノート（英語の頁）の2つ（札そのものは英語の見通しへ）
+    '<a href="/zh-column-bess-earnings" data-page="/column-bess-earnings" data-sub="1座电站能赚多少">' + ic('sim') + '<span>收益实验室</span></a>',
     ddNav('research', '市场研究', '/en/research/flash', [
       ['/en/research/flash', '市场笔记 每日展望' + EN_TAG, '', '/research/flash'],
       ['/en/research',       '市场笔记 月刊（每月1日）' + EN_TAG, '', '/research']
@@ -696,7 +696,7 @@
       ['/en/market-entry-guide', 'Entry Guide', '', '/market-entry-guide'],
       [MKT + '/en/partners',     'Battery storage companies']
     ], 'book'),
-    '<a href="/en/column-bess-earnings" data-page="/column-bess-earnings" data-sub="What one battery plant earns">' + ic('sim') + '<span>Revenue Simulator</span></a>',
+    '<a href="/en/column-bess-earnings" data-page="/column-bess-earnings" data-sub="What one battery plant earns">' + ic('sim') + '<span>Revenue Lab</span></a>',
     ddNav('research', 'Market Research', '/en/research/flash', [
       ['/en/research/flash', 'Market Notes: Daily Outlook', '', '/research/flash'],
       ['/en/research',       'Market Notes: Monthly Issue (on the 1st)', '', '/research']
@@ -723,8 +723,8 @@
       ['/glossary',  '用語集'],
       [MKT + '/partners', '蓄電池関連の会社・団体']
     ], 'book'),
-    // 売上シミュレーション（2026-12-27 中島「この位置づけ（売上シミュレーション）にしたらもっと変わる。トップからのメニューも別入口？」）: 独立の札。引き出しは付けない（頁の中の札で①試算する〜⑤これからへ）
-    '<a href="/column-bess-earnings" data-page="/column-bess-earnings" data-sub="1基がいくら稼ぐか">' + ic('sim') + '<span>売上シミュレーション</span></a>',
+    // 売上ラボ（2026-12-27 中島「この位置づけ（売上シミュレーション）にしたらもっと変わる。トップからのメニューも別入口？」）: 独立の札。引き出しは付けない（頁の中の札で①試算する〜⑤これからへ）
+    '<a href="/column-bess-earnings" data-page="/column-bess-earnings" data-sub="1基がいくら稼ぐか">' + ic('sim') + '<span>売上ラボ</span></a>',
     // 市場リサーチ: 札そのものは速報の頁 /research/flash へ（2026-11-29・それまでは月号の入口 /research）。引き出しの中の札は、行き先の h1 と同じ言葉（O16-27）。
     // 2026-11-23 中島「メニュー多いのは良くない。シンプルに。速報で毎日の最新データ。毎月１日の前月最新データがいい。」＝引き出しは速報と月号の2つだけ。
     // 号をまたいだ推移（/research/data）は速報・月号の頁の中から、売り案件の市場データ（/market-data）は「買いたい」の引き出しへ。
@@ -2025,14 +2025,14 @@
     var COLS = isZh ? [
       { k: 'buy', h: '购买', items: [['/zh-market-data', '市场数据']] },
       { k: 'knowledge', h: '洞见', items: [['/zh-knowledge', '洞见'], ['/zh-qa', '问答'], ['/zh-glossary', '术语表']] },
-      { k: 'research', h: '收益模拟', n: '1座电站能赚多少', items: [['/zh-column-bess-earnings', '收益模拟'], [MKT + '/en/benchmark', '各地区储能电站收益（最高与平均）' + TAG]],
+      { k: 'research', h: '收益实验室', n: '1座电站能赚多少', items: [['/zh-column-bess-earnings', '收益实验室'], [MKT + '/en/benchmark', '各地区储能电站收益（最高与平均）' + TAG]],
         h2: '市场研究', n2: '市场的价格与展望', items2: [['/en/research/flash', '市场笔记 每日展望' + TAG], ['/en/research', '市场笔记 月刊（每月1日）' + TAG]] },
       { k: 'co', h: '公司', items: [['/zh-company', '公司介绍'], ['/zh-contact', '联系我们'], [MKT + '/en/partners', '储能相关企业与机构' + TAG], ['@privacy', '隐私政策']] }
     ] : isEn ? [
       { k: 'buy', h: 'Buy', items: [['/en/market-data', 'Japan BESS Projects for Sale: Market Data']] },
       { k: 'knowledge', h: 'Knowledge', items: [['/en/knowledge', 'Knowledge'], ['/en/qa', 'Q&amp;A'], ['/en/glossary', 'Glossary'], ['/en/market-entry-guide', 'Market Entry Guide']] },
       // 2026-11-23: 市場リサーチは速報と月号の2本だけ（上の帯と同じ）。/en/market-data は行き先の title の言葉で「Buy」の列へ（O16-27）
-      { k: 'research', h: 'Revenue Simulator', n: 'What one battery plant earns', items: [['/en/column-bess-earnings', 'Revenue Simulator'], [MKT + '/en/benchmark', 'BESS Revenue by Area (best and typical)']],
+      { k: 'research', h: 'Revenue Lab', n: 'What one battery plant earns', items: [['/en/column-bess-earnings', 'Revenue Lab'], [MKT + '/en/benchmark', 'BESS Revenue by Area (best and typical)']],
         h2: 'Market Research', n2: 'Market prices and the outlook', items2: [['/en/research/flash', 'Market Notes: Daily Outlook'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)']] },
       { k: 'co', h: 'Company', items: [['/en/company', 'Company'], ['/en/contact', 'Contact'], [MKT + '/en/partners', 'Battery storage companies'], ['@privacy', 'Privacy Policy']] }
     ] : [
@@ -2041,8 +2041,8 @@
       { k: 'sell', h: '売りたい', items: [[MKT + '/sell-start', '蓄電所を出す（無料）'], ['/sourcing', '当社に無料で売却査定'], ['/partners', '案件・投資家を紹介する']] },
       // 2026-12-25: 書式・手引き（/templates）を入れ、上の帯の引き出しにある入門Q&A を外した（列は4つまで＝O16-72）
       { k: 'knowledge', h: 'ナレッジ・書式', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/templates', '書式・手引き'], ['/qa', '系統用蓄電池とは（入門Q&A）'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
-      // 2026-12-27: 1つの列に小見出しを2つ（h・h2）。売上シミュレーション＝1基がいくら稼ぐか（マーケットの管区ごとの稼ぎもこちら）／市場リサーチ＝市場の値段と見通し。混ぜて1つの見出しにしない。行き先は2つ合わせて4つまでなので、推移の市場データ（/research/data）は見通し・月号・入口の頁の中から
-      { k: 'research', h: '売上シミュレーション', n: '1基がいくら稼ぐか', items: [['/column-bess-earnings', '売上シミュレーション'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']],
+      // 2026-12-27: 1つの列に小見出しを2つ（h・h2）。売上ラボ＝1基がいくら稼ぐか（マーケットの管区ごとの稼ぎもこちら）／市場リサーチ＝市場の値段と見通し。混ぜて1つの見出しにしない。行き先は2つ合わせて4つまでなので、推移の市場データ（/research/data）は見通し・月号・入口の頁の中から
+      { k: 'research', h: '売上ラボ', n: '1基がいくら稼ぐか', items: [['/column-bess-earnings', '売上ラボ'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']],
         h2: '市場リサーチ', n2: '市場の値段と見通し', items2: [['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）']] },
       // 2026-12-05 中島「せめてここには出さないと」: マーケットの「蓄電池関連の会社・団体」（相互リンクの相手を分野ごとに載せた頁）への入口を会社の列に
       { k: 'co', h: '会社', items: [['/company', '会社案内'], ['/contact', 'お問い合わせ'], [MKT + '/partners', '蓄電池関連の会社・団体'], ['@privacy', 'プライバシーポリシー']] }

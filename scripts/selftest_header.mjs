@@ -121,12 +121,12 @@ for (const [lg, url, logoHref] of PAGES) for (const w of WIDTHS) {
   await p.close();
 }
 
-// ---- 1b. 売上シミュレーションの札（2026-12-27）: 市場リサーチのすぐ左・行き先・売上の頁ではこの札だけが光る・市場リサーチの引き出しは2つ ----
+// ---- 1b. 売上ラボの札（2026-12-27）: 市場リサーチのすぐ左・行き先・売上の頁ではこの札だけが光る・市場リサーチの引き出しは2つ ----
 {
   const SIM = `(() => { const nav = document.querySelector('.scix-header-nav'), a = nav.querySelector(':scope > a[data-page="/column-bess-earnings"]'), rs = nav.querySelector('.scix-nav-dd[data-group=research]');
     return { href: a && a.getAttribute('href'), text: a && a.textContent.trim(), next: !!a && a.nextElementSibling === rs, on: !!a && a.classList.contains('active'), rsOn: rs.querySelector('.scix-nav-dd-toggle').classList.contains('active'), knOn: !!nav.querySelector('.scix-nav-dd[data-group=knowledge] .active'),
       note: (rs.querySelector('.scix-nav-dd-menu .scix-dd-head') || {}).textContent || '', sub: a && a.dataset.sub || '', menu: [...rs.querySelectorAll('.scix-nav-dd-menu a')].map((x) => x.getAttribute('href')) }; })()`;
-  const S3 = { ja: ['売上シミュレーション', '/column-bess-earnings', '/research'], en: ['Revenue Simulator', '/en/column-bess-earnings', '/en/research'], zh: ['收益模拟', '/zh-column-bess-earnings', '/en/research'] };
+  const S3 = { ja: ['売上ラボ', '/column-bess-earnings', '/research'], en: ['Revenue Lab', '/en/column-bess-earnings', '/en/research'], zh: ['收益实验室', '/zh-column-bess-earnings', '/en/research'] };
   const p = await page({ w: 1280 });
   for (const [lg, url, sim, rsOn] of [['ja', '/', 0, 0], ['ja', '/column-bess-earnings', 1, 0], ['en', '/en/column-bess-earnings', 1, 0], ['zh', '/zh-column-bess-earnings', 1, 0], ['ja', '/column-bess-earnings-day', 1, 0], ['ja', '/research/flash', 0, 1], ['en', '/en/research', 0, 1]]) {
     await p.go(BASE + url); const s = await p.eval(SIM), at = `[売上の札 ${url}] `;
@@ -317,7 +317,7 @@ for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
       ok(at + '行き先は帯の中で1回（マーケットのトップだけ2回）', m.dups.length === 0, m.dups.join(' '));
       ok(at + '列の言葉は上の帯と食い違わない', m.words.length === 0, m.words.join(' / '));
       ok(at + '列ごとに4つまで（O16-72）', m.colMax <= 4, String(m.colMax));
-      ok(at + '売上シミュレーションと市場リサーチは別の小見出し（混ぜない）', m.rs.length === 2 && m.rsn === 2 && m.rs.join('|') === ({ '/en': 'Revenue Simulator|Market Research', '/zh': '收益模拟|市场研究' }[url] || '売上シミュレーション|市場リサーチ'), m.rs.join('|'));
+      ok(at + '売上ラボと市場リサーチは別の小見出し（混ぜない）', m.rs.length === 2 && m.rsn === 2 && m.rs.join('|') === ({ '/en': 'Revenue Lab|Market Research', '/zh': '收益实验室|市场研究' }[url] || '売上ラボ|市場リサーチ'), m.rs.join('|'));
       if (url === '/column-aggregators-switching' || url === '/fund') ok(at + '売りたいの列の先頭は「蓄電所を出す（無料）」', m.sellFirst === '蓄電所を出す（無料）', m.sellFirst);
       if (w > 1100) ok(at + '格子は列の数と同じ（空いた列を残さない）', m.tracks === m.ncol, `${m.tracks}/${m.ncol}`);
       if (w > 720) {

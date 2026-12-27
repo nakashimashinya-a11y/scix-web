@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""「売上シミュレーション」の元（research/earnings/data.json・scripts/build_earnings.py）の検査（2026-12-13 新設・ネットは使わない）。
+"""「売上ラボ」の元（research/earnings/data.json・scripts/build_earnings.py）の検査（2026-12-13 新設・ネットは使わない）。
 
 見ること:
   1. data.json の形: 管区は決まった順の9つ・月は続いている・組み合わせは15（一次・複合・二次三次・卸の on/off・"0000" は持たない）・値は数・容量市場は管区ごとに決まった数でどの月も同じ（COLUMN 56 の CAPV）。
