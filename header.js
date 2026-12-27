@@ -379,7 +379,9 @@
     '}',
     '@media(min-width:' + (BP + 1) + 'px) and (max-width:1199px){.scix-header .scix-mg{height:32px}.scix-header .scix-mg-name{top:-6px;font-size:12px}.scix-header .scix-mg-mark{width:14px;height:14px}.scix-header .scix-mg .scix-nav-main{padding-top:7px}}',
     '/* 1200〜1279: 名前は枠の中のまま、買いたい・売りたいの絵だけ外す（札「売上シミュレーション」を足した分・2026-12-27） */',
-    '@media(min-width:1200px) and (max-width:1279px){.scix-header .scix-mg .scix-ic{display:none}.scix-header-nav{--px:5px}}'
+    '@media(min-width:1200px) and (max-width:1279px){.scix-header .scix-mg .scix-ic{display:none}.scix-header-nav{--px:5px}}',
+    // 2026-12-27: 英語の「Sell」にも引き出しの印が付いた分、1200〜1239px は帯が詰まって右の組に重なる。この幅の英語だけ印を外す（引き出しは同じに開く）
+    '@media(min-width:1200px) and (max-width:1239px){html[lang="en"] .scix-header .scix-mg .scix-dd-caret{display:none}}'
   ].join('\n');
 
   // --------------- 1b. 下の帯（footer.scix-footer を組み替えた形・2026-11-23） ---------------
@@ -621,7 +623,7 @@
   // 買う・売るの中は当社の窓口（流れ・査定・ファンド・紹介）だけにする。市場ノートは上の段だけ（ナレッジの中に重ねない）。
   // 地域別の案件一覧（/projects・/projects-<管内>・/en/projects）は 2026-11-25 にやめ、蓄電所マーケットの写真つきの一覧へ 308（vercel.json）。
   // 2026-11-22: 上の帯は蓄電所マーケット（platform-nav.js）と同じ並び: 買いたい・売りたい・ナレッジ・市場リサーチ・会社案内・お問い合わせ＋右端のログイン・無料で登録。
-  // 「買いたい」「売りたい」はマーケットへ直接（日本語の売りたいは買主のリクエストの一覧 /needs）。中国語の画面はマーケットに無いので英語の画面へ。
+  // 「買いたい」はマーケットへ直接・日本語の「売りたい」の札そのものは買主のリクエストの一覧 /needs へ（英語・中国語の札は下の SELL_FORM へ）。中国語の画面はマーケットに無いので英語の画面へ。
   // 札の言葉と行き先は、2つのリポジトリで同じ表を手で写す（片方の実行時にもう片方を読む形は、落ちたとき帯が欠けるので採らない）。
   var MKT = 'https://dealroom.scix.co.jp';
   // 2026-12-27: 英語・中国語の「Sell」「出售」は、売る方の欄を開いた問い合わせのフォームへ（前は買主のリクエストの一覧に着き、売る人のフォームを自分で探すしかなかった）。買主のリクエストは下の帯の列に残す
@@ -644,7 +646,10 @@
   var nav = isZh ? [
     mgroup(
       '<a href="' + MKT + '/en" class="scix-nav-main scix-top-buy" data-k="buy">' + ic('buy') + '<span>购买</span></a>' +
-      '<a href="' + SELL_FORM + '" class="scix-nav-main scix-top-sell" data-k="sell">' + ic('sell') + '<span>出售</span></a>'
+      ddNav('sell', '出售', SELL_FORM, [
+        [MKT + '/en/needs', '买方需求' + EN_TAG],
+        [SELL_FORM,         '免费出售估价']
+      ], 'sell')
     ),
     SEP,
     ddNav('knowledge', '洞见', '/zh-knowledge', [
@@ -663,7 +668,10 @@
   ] : isEn ? [
     mgroup(
       '<a href="' + MKT + '/en" class="scix-nav-main scix-top-buy" data-k="buy">' + ic('buy') + '<span>Buy</span></a>' +
-      '<a href="' + SELL_FORM + '" class="scix-nav-main scix-top-sell" data-k="sell">' + ic('sell') + '<span>Sell</span></a>'
+      ddNav('sell', 'Sell', SELL_FORM, [
+        [MKT + '/en/needs', 'Buyer requests'],
+        [SELL_FORM,         'Free valuation']
+      ], 'sell')
     ),
     SEP,
     ddNav('knowledge', 'Knowledge', '/en/knowledge', [
@@ -681,10 +689,11 @@
     '<a href="/en/contact" data-page="/contact">' + ic('mail') + '<span>Contact</span></a>'
   ] : [
     // 2026-11-23 中島「メニュー多いのは良くない。シンプルに。」（共通ルール O16-72）: 買いたいは引き出し無しでマーケットの一覧へ直行。
-    // 売りたいの引き出しは2つ（マーケットに自分で出す・当社に査定）。外した行き先（/transfer・/fund・/investors・/sourcing・/partners・/market-data ほか）は下の帯の列に。
+    // 売りたいの引き出しは3つ（買主のリクエスト・マーケットに自分で出す・当社に査定＝蓄電所マーケットの帯と同じ並び・2026-12-27）。英語・中国語は2つ（買主のリクエスト・当社に査定）。外した行き先（/transfer・/fund・/investors・/sourcing・/partners・/market-data ほか）は下の帯の列に。
     mgroup(
       '<a href="' + MKT + '/" class="scix-nav-main scix-top-buy" data-k="buy">' + ic('buy') + '<span>買いたい</span></a>' +
       ddNav('sell', '売りたい', MKT + '/needs', [
+      [MKT + '/needs',      '買主のリクエスト'],
       [MKT + '/sell-start', '蓄電所を出す（無料）'],
       ['/sourcing',         '当社に無料で売却査定']
     ], 'sell')
@@ -1486,7 +1495,7 @@
     if (a.classList.contains('scix-header-logo')) group = 'logo';
     else if (a.classList.contains('scix-mg-name')) group = 'market';   // まとまりの名前（蓄電所マーケットのトップへ・2026-11-23）
     else if (a.classList.contains('scix-cta') || a.classList.contains('scix-mk') || a.classList.contains('scix-login')) group = 'cta';   // 蓄電所マーケットのボタン（無料で登録・ログイン）も cta に数える（2026-11-15）
-    else if (a.classList.contains('scix-top-buy') || a.classList.contains('scix-top-sell')) group = a.getAttribute('data-k') || 'top';   // 英語・中国語の買う・売る（引き出しなし）
+    else if (a.classList.contains('scix-top-buy') || a.classList.contains('scix-top-sell')) group = a.getAttribute('data-k') || 'top';   // 英語・中国語の買う（引き出しなし・売るは引き出し）
     else if (a.closest('.scix-lang')) group = 'lang';
     else if (a.closest('.scix-nav-dd')) group = a.closest('.scix-nav-dd').getAttribute('data-group') || 'group';
     else group = 'top';
