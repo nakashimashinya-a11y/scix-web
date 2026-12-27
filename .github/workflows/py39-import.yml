@@ -76,3 +76,5 @@ jobs:
         run: python3 scripts/xdefault.py --check
       - name: 台本が名指しで開く頁が全部在るか（頁を消した時に、毎月の組み直しが落ちるのを防ぐ・ネットは使わない）
         run: python3 scripts/selftest_gone_pages.py
+      - name: 目次の札の絵の撮る所（撮り漏らすと古い数の絵が残る・ネットもブラウザも使わない）
+        run: python3 scripts/selftest_kn_thumbs.py
