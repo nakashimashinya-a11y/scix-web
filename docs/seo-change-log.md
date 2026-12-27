@@ -10,6 +10,7 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-27 | /research/flash・/research/2026-12（どちらも /en/ も・月報の PDF も） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: 電気の大きさを家の軒数に言い換える物差しを、出どころの無い目安（1MW＝家庭およそ300軒・1万kW＝3,000軒）から、環境省の統計（1世帯の年4,008kWh・令和7年度の速報値）をならした数に替えた（1MW＝およそ2,200軒・1万kW＝2万2,000軒）。作る台本（build_flash.py・flash_mid.py・build_reports.py）も同じ。 |
 | 2026-12-27 | /research/flash・/research（どちらも /en/ も）・/research/earnings（/en/ も・転送）・/qa（日英中）・/nakashima（日英中）・トップの2枚の札（日英中）・全頁共通のメニューと下の帯 | class: structure＋body。市場リサーチ＝市場の値段、売上ラボ（前の名前は売上シミュレーション）＝1基がいくら稼ぐか、に役割を分けた。メニュー・足もと・トップの札の名前を「売上ラボ／Revenue Lab／收益实验室」に。見通しの頁の頭にあった1基の売上の地図・30分の帯・4つの入口を外し（1日の分は /column-bess-earnings-day へ）、売上への道を1本だけにした。同じ道具が2つの住所に在った /research/earnings は /column-bess-earnings へ308（data.json の住所はそのまま）。/research の札は見通しと月号の2枚、説明の「いくら稼げるか」の1句を市場の値段の言い方に。見通しの題・説明・h1 は変えていない | 今回 | 転送の後、/column-bess-earnings に前の頁の分の表示と順位が移るかを見る | 2027-01-10 | |
 | 2026-12-27 | /column-grid-charging（/en/・/zh- も） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: 事故の時に充電を止める装置は「2023年9月から使われています」でなく、「2023年9月に広域機関の会議で報告された形」（広域系統整備委員会 第70回 資料4・第84回 資料4の2頁）。表の「2023年9月から」は、広域機関の資料の適用の字どおりなのでそのまま |
 | 2026-12-27 | /column-om-fire・/column-om-network・/column-om・/column-bess-insurance-claim・/column-low-voltage-safety・/guide-siting-risk（どれも /en/・/zh- も）・/qa・/en/qa・/zh-qa | 条件を足した（class: body。題・説明・h1・住所は変えていない。om-fire だけ3章の見出しの文も）: 火や煙・警報の時は国より先に119番、通信が切れた時は切れる前の警報を見る（当社の目安）。国へ報告する事故は、電池だけでなく PCS・変圧器・遮断器が壊れて止まった時も（電気関係報告規則 第1条・第3条）。書き直した点は om-fire と om-network に付けた。 |
