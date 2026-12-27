@@ -51,6 +51,7 @@ import build_guides as G  # noqa: E402
 import build_ga_tag as ga_tag  # noqa: E402
 import build_template_thumbs as TH  # noqa: E402
 import check_office_files as CO  # noqa: E402
+import templates_minaoshi as MN  # noqa: E402  # 「元の決まりを、◯年◯月◯日に全部見直しました」（毎月の見直しの回が _minaoshi.json を書いた後だけ出る）
 
 DATA = os.path.join(ROOT, "scripts", "data", "templates")
 BASE = G.BASE
@@ -774,12 +775,13 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
     who = "\n".join(f'<li><button type="button" id="{x["id"]}" data-who="{x["id"]}" aria-pressed="false"><img src="/img/forms/hito-{x["id"]}.svg" width="120" height="120" alt=""><b>{e(x["say"])}</b><span>{e(x["what"])}</span></button></li>'
                     for x in groups)
     num = sum(len(d["files"]) for d in items)
+    mina = MN.hub_box(MN.load(DATA), hub["_labels"])
     zen = "\n".join(
         f'<div data-k="{e(d["h1"])} {e(hub["names"].get(d["slug"], ""))}"><b><a href="/{d["slug"]}" target="_top">{e(d["h1"])}</a></b>\n<ul>' + "".join(
             f'<li data-k="{e((f["what"] + " " + f["omomi"]).strip())}">{a_dl(f)}{dot(f)}{e(label(f))}</a><i{kcls(f)}>{KIND.get(f["ext"], "")}</i></li>' for f in d["files"]) + "</ul></div>"
         for d in {d["slug"]: d for _, _, ds in stages for d in ds}.values())
     mk = '<p class="tp-mk">' + "　".join(f"{v[0]} {w}" for w, v in OMOMI.items()) + "</p>\n" if any(d["weighted"] for d in items) else ""
-    main = (f'<p class="tp-q">どの立場で使いますか？</p>\n<ul class="tp-who{" n5" if len(groups) == 5 else ""}">\n{who}\n</ul>\n<p class="tp-more">{e(hub["groups_note"])}</p>\n'
+    main = (f'<p class="tp-q">どの立場で使いますか？</p>\n<ul class="tp-who{" n5" if len(groups) == 5 else ""}">\n{who}\n</ul>\n<p class="tp-more">{e(hub["groups_note"])}</p>\n{mina}'
             f'<div class="tp-find"><input id="tp-kw" type="search" autocomplete="off" aria-label="書式の名前で探す" placeholder="名前で探す（例: 同意書、工程表、見積もり）"><p class="tp-now" id="tp-now" aria-live="polite">全部で {num}点</p><button type="button" class="tp-clear" id="tp-clear" hidden>全部を見る</button></div>\n'
             '<p class="tp-none" id="tp-none" hidden>その名前の書式は、まだありません。短い言葉で探し直すか、お問い合わせから教えてください。</p>\n'
             '<ol class="tp-road">\n' + "\n".join(road) + "\n</ol>\n\n"
@@ -790,7 +792,7 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
     lds.append({"@context": "https://schema.org", "@type": "ItemList", "@id": BASE + HUB + "#itemlist", "name": hub["h1"], "numberOfItems": len(listed),
                 "itemListElement": [{"@type": "ListItem", "position": i, "url": BASE + h, "name": n} for i, (h, n) in enumerate(listed, 1)]})
     css = CSS_OMOMI_HUB if any(d["weighted"] or d["mazu"] for d in items) else ""
-    body = (head(hub["title"], hub["description"], HUB, "", lds, css) + crumb(trail) + "\n" + hero("無料・登録なし", hub["h1"], hub["lead"].replace("{N}", str(num))) +
+    body = (head(hub["title"], hub["description"], HUB, "", lds, css + (MN.CSS if mina else "")) + crumb(trail) + "\n" + hero("無料・登録なし", hub["h1"], hub["lead"].replace("{N}", str(num))) +
             '<div class="tp-wrap">\n' + main +
             '\n\n<p class="tp-more">ほしい書式が無い時は、<a href="/contact" target="_top" data-cta="end" data-cta-target="contact">お問い合わせ</a>から教えてください。どんな場面で使うかを1行で書いていただければ、足す順を決める参考にします。</p>\n'
             f'<p class="tp-note">{e(hub["scope"])}{e(NOTE)}</p>\n</div>\n<script>{JS}</script>\n\n{footer()}\n</body>\n</html>\n')
@@ -855,11 +857,12 @@ def render_item(d: dict, generated: dict, hub: dict, h1: dict) -> tuple[str, lis
                           "inLanguage": "ja", "isAccessibleForFree": True} for f in d["files"]]
     new = d["weighted"] or bool(d["mazu"]) or any(k["name"] for k in d["kumi"])
     dl = mazu_html(d) + kumi_html(d, G.blocks(sec.get("@omomi", []), ctx)) if new else dl_html(d)
-    page = (head(d["title"], d["description"], me, d["slug"] + ".md", lds, (CSS_OMOMI if new else "") + (CSS_FOLD if folds else "") + (CSS_YOMU if says else ""), quiet) + crumb(trail) + "\n" + hero("書式・無料・登録なし", d["h1"], lead) +
+    mina = MN.item_line(MN.load(DATA), hub["_labels"], {d["slug"] + ".md"} | {os.path.basename(f["path"]) for f in d["files"]})
+    page = (head(d["title"], d["description"], me, d["slug"] + ".md", lds, (CSS_OMOMI if new else "") + (CSS_FOLD if folds else "") + (CSS_YOMU if says else "") + (MN.CSS if mina else ""), quiet) + crumb(trail) + "\n" + hero("書式・無料・登録なし", d["h1"], lead) +
             f'<div class="article-body">\n<a target="_top" href="{HUB}" class="back-link">← 書式・手引きの一覧</a>\n\n{yomu_html(says)}{dl}\n\n'
             f'<div class="highlight-box">\n<div class="box-label">3行で言うと</div>\n{tldr}\n</div>\n\n{body}\n\n{folds}' + ("\n\n" if folds else "")
             + (f'<section id="faq">\n<h2>よくある質問</h2>\n{faq}\n</section>\n' if faqs else "") + also_html(d, hub, h1) + src_html +
-            f'\n<p class="tp-note">{e(NOTE)}</p>\n' + (f'<div class="tp-more">{mk}</div>\n' if mk else "") + "</div>\n" + (f"<script>{JS_FOLD}</script>\n" if folds else "") + f"\n{footer(quiet)}\n</body>\n</html>\n")
+            f'\n{mina}<p class="tp-note">{e(NOTE)}</p>\n' + (f'<div class="tp-more">{mk}</div>\n' if mk else "") + "</div>\n" + (f"<script>{JS_FOLD}</script>\n" if folds else "") + f"\n{footer(quiet)}\n</body>\n</html>\n")
     if quiet and not says:
         ctx["errors"].append(f"{d['slug']}: 契約書の類の頁なのに、@lead に「{YOMU}」からの注意書きが無い（枠が出ない）")
     if quiet and (mk or MKT_RX.search(page)):
@@ -928,7 +931,9 @@ def mark_errs(out: dict, links: dict) -> list:
 
 def build() -> tuple[dict, list]:
     hub, items = load()
-    hub["modified"] = max([hub["modified"]] + [d["modified"] for d in items])
+    mi = MN.load(DATA)
+    hub["modified"] = max([hub["modified"], mi["date"] if mi else ""] + [d["modified"] for d in items])
+    hub["_labels"] = MN.labels(items, label)
     made = ["templates.html"] + [d["slug"] + ".html" for d in items]
     generated = {"/" + d["slug"]: G.SUFFIX_RX.sub("", d["title"]) for d in items}
     out: dict = {}
