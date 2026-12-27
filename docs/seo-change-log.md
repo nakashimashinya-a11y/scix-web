@@ -10,6 +10,7 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-27 | sitemap.xml（日付だけ・15行）・/research/2026-12 と /en/research/2026-12（日付だけ）・scripts/sync_sitemap_lastmod.py・scripts/seo/audit_pages.py・scripts/sync_projects_json.sh | 検査と日付の仕組みだけ（class: tech。題・説明・本文・リンク・住所は変えていない）: sitemap の日付が頁の中の日付より先に進んでいた17頁をそろえた。作り手が頁を焼き直すと頁の日付だけが戻るのが訳だったので、朝の同期が毎日そろえる（`--dated`）。マーケットの管区の入口は売り案件が0件でも開くようになったので、検査は「マーケットに無い名前の入口」だけを止める。 |
 | 2026-12-27 | /column-balancing-market-primary（日英中） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: 1MW未満を束ねた参加は「オフラインだけ」でなく、専用線でも入れる（蓄電池の取扱いガイド 第3版の2026年12月22日の修正・スライド24）。図1の広い絵と細い絵・図の読み上げの文・本文・数字の扱い・出典・書き直した点。 |
 | 2026-12-27 | /column-aggregators-self・/column-balancing-saturation・/column-balancing-saturation-supply・/column-bidding-ceiling-law・/column-biz・/column-contracts・/column-day-ahead・/column-eprx・/column-somosomo-4・/column-contract-flow・/column-revenue-payment（どれも /en/・/zh- も） | 出典の版だけ（class: body）: 蓄電池の取扱いガイドは2026年12月22日に修正された版へ、東京電力パワーグリッドの託送供給等約款は2026年11月1日実施の版へ。引いている中身が今の版でも同じことを確かめた。 |
 | 2026-12-27 | /column-foreign-investor-tax・/column-foreign-investor（どれも /en/・/zh- も） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: 重要土地の届け出は、200㎡以上の土地だけでなく建物の売り買いも当たる。tax には、2026年12月18日に公布された改正（規制区域の中の売り買いは許可・借りる時は届け出・始まる日は未定）を足した。答え・図1・本文・書き直した点。 |
