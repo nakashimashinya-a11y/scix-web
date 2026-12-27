@@ -20,7 +20,7 @@
       groups: ['これから建てる', 'もう建っている'],
       stages: { land: '土地と権利で売る', build: '建てて渡す', built: '完工済み', running: '需給調整市場 参加済み' },
       stageSubs: { land: '買い手が建てます', build: '御社が建てて、できた蓄電所を渡します', built: '卸電力市場に参加（需給調整市場は、これから）', running: '卸電力市場にも参加' },
-      ymLabel: { land: '連系の予定', build: '完工の予定', built: '連系した年月' },
+      ymLabel: { land: '連系の予定', build: '完工の予定', built: '連系した年月', running: '市場に参加した年月' },
       year: '年', month: '月', yearPh: '年', monthPh: '月', when: '時期', unitY: '年', unitM: '月',
       system: 'システム構成', systemPh: '蓄電池と PCS のメーカー・容量など', blank: '資料にあれば空で大丈夫です',
       location: '場所', locationPh: 'Google マップのリンク、または 緯度,経度',
@@ -50,7 +50,7 @@
       groups: ['Not built yet', 'Already built'],
       stages: { land: 'Sell the land and rights', build: 'Build and hand over', built: 'Built', running: 'In the balancing market' },
       stageSubs: { land: 'The buyer builds', build: 'You build it and hand over the finished plant', built: 'Trading in the wholesale market (balancing market to follow)', running: 'Also trading wholesale' },
-      ymLabel: { land: 'Expected grid connection', build: 'Expected completion', built: 'Month it was connected to the grid' },
+      ymLabel: { land: 'Expected grid connection', build: 'Expected completion', built: 'Month it was connected to the grid', running: 'Month it joined the balancing market' },
       year: 'Year', month: 'Month', yearPh: 'Year', monthPh: 'Month', when: 'When', unitY: ' /', unitM: '',
       system: 'System', systemPh: 'Battery and PCS maker, capacity, etc.', blank: 'Leave blank if it is in your documents',
       location: 'Location', locationPh: 'Google Maps link, or latitude,longitude',
@@ -80,7 +80,7 @@
       groups: ['尚未建设', '已经建成'],
       stages: { land: '出售土地与权利', build: '建成后交付', built: '已完工', running: '已参加辅助服务市场' },
       stageSubs: { land: '由买方建设', build: '由贵公司建设，交付建成的储能电站', built: '已参加电力批发市场（辅助服务市场今后参加）', running: '也参加电力批发市场' },
-      ymLabel: { land: '预计并网', build: '预计完工', built: '并网的年月' },
+      ymLabel: { land: '预计并网', build: '预计完工', built: '并网的年月', running: '参加市场的年月' },
       year: '年', month: '月', yearPh: '年', monthPh: '月', when: '时间', unitY: '年', unitM: '月',
       system: '系统构成', systemPh: '电池与 PCS 的厂家、容量等', blank: '资料中已有的，可以留空',
       location: '位置', locationPh: 'Google 地图链接，或 纬度,经度',
@@ -326,12 +326,14 @@
 
     function syncYm() {
       var picked = sellerEl.querySelector('input[name="stage"]:checked');
+      var was = stageNow;
       stageNow = picked ? picked.value : '';
+      if (was && (was === 'running') !== (stageNow === 'running')) yy.value = mm.value = '';   // 市場に参加した月と、完工・連系の月は別の事＝持ち越さない
       var need = !!t.ymLabel[stageNow];
       ymBox.hidden = !need;
-      // 過ぎた年は「完工済み」の時だけ選べる（これからの予定に、昔の年を並べない）
+      // 過ぎた年は、もう建っている2つの時だけ選べる（これからの予定に、昔の年を並べない）
       var y0 = new Date().getFullYear();
-      for (var o = 1; o < yy.options.length; o++) yy.options[o].hidden = yy.options[o].disabled = stageNow === 'built' ? Number(yy.options[o].value) > y0 + 1 : Number(yy.options[o].value) < y0 - 1;
+      for (var o = 1; o < yy.options.length; o++) yy.options[o].hidden = yy.options[o].disabled = stageNow === 'built' || stageNow === 'running' ? Number(yy.options[o].value) > y0 + 1 : Number(yy.options[o].value) < y0 - 1;
       if (yy.selectedIndex > 0 && yy.options[yy.selectedIndex].disabled) yy.value = '';
       // 電力の手続き: 建てる前の2つだけ選ぶ。もう建っている2つは自動で入れて、1行で見せる
       var auto = GRID_AUTO[stageNow], gridSel = gridBox.querySelector('select');
