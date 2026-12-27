@@ -100,6 +100,7 @@
     if (e.target === monthSel(f)) SIM.set({ ym: ymOf(e.target.options[e.target.selectedIndex]) });
     if (e.target.matches('select.sa') && e.target.options.length === 9) SIM.set({ area: e.target.selectedIndex });
   });
+  SIM.apply = apply;                                                  // 図を1枚ずつ見せる頁（市場リサーチの入口）が、図を替えた時に呼ぶ
   if (figs().length) apply();
 
   // ---- スマホの引き出し（条件の板 .sim-bd と、下の帯 .sim-dk）

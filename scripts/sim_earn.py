@@ -525,7 +525,7 @@ def plan(lang, day=None):
 
 # ---------------------------------------------------------------- 頁から読む物（中身の印つき）
 # 前の見た目・前の台本が、来たことのある人のブラウザに残っていても、頁と必ずそろうように、住所に中身の印を付ける
-FILES = ("sim.css", "sim.js", "sim-earn.js", "sim-day.js")
+FILES = ("sim.css", "sim.js", "sim-earn.js", "sim-day.js", "research-tool.js")
 
 
 def ver(name):
@@ -552,7 +552,7 @@ def pages():
 def stamp(write=True):
     """24頁の印を、いまのファイルの中身に合わせる。→ 印が違っていた頁。"""
     bad = []
-    for p in pages():
+    for p in pages() + ["research/index.html", "en/research/index.html"]:      # 市場リサーチの入口も同じ部品（research_tool.py）
         f = os.path.join(ROOT, p)
         with open(f, encoding="utf-8") as fh:
             s = fh.read()

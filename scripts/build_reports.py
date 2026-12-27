@@ -68,6 +68,7 @@ def modified_of(path, issued, text=None):
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_market_data as bmd  # noqa: E402  head / FOOTER / CSS / ld / crumbs / nav_crumbs / ORG を共用する
 import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
+import research_tool  # noqa: E402  入口の「月と管区を選んで見る」（図は作業域の c56build.py が毎月 scripts/data/research_tool.json に書く）
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 import shrink_png  # noqa: E402  月報の図を、住所と寸法を変えずに軽くする
 import build_report_data as brd  # noqa: E402  市場データ（/research/data）とエリアの頁（/research/area/<slug>）
@@ -1017,12 +1018,17 @@ def entry_body(lang):
     return b
 
 
+def tool_css(lang):
+    return research_tool.CSS if research_tool.data(lang) else ""
+
+
 def entry_split(lang):
     """入口の頭を (案内の箱を除いた頭, 蓄電所マーケットへの案内の箱) に分ける。箱は月号の一覧の後ろ＝頁の終わりに置く
     （2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）。写真つきの帯（/market-strip.js）が差された時は、台本がこの箱を隠す（data-mk-end）。"""
     lines = entry_body(lang).split("\n")
     mk = [l for l in lines if '<div class="rs-mk">' in l]
-    return "\n".join(l for l in lines if l not in mk), "\n".join(mk).replace('<div class="rs-mk">', '<div class="rs-mk" data-mk-end style="margin-top:28px">')
+    top = "\n".join(l for l in lines if l not in mk).replace("</a></li></ul>", "</a></li>" + research_tool.card(lang) + "</ul>", 1)
+    return top, "\n".join(mk).replace('<div class="rs-mk">', '<div class="rs-mk" data-mk-end style="margin-top:28px">')
 
 
 def entry_jsonld(lang, rows):
@@ -1051,7 +1057,7 @@ def render_index_en(rows):
     body = f"""{bmd.nav_crumbs([("Home", "/en"), ("Market Research", path)])}
 {head}
 </div></section>
-<section class="md" id="monthly"><div class="container rp-body">
+{research_tool.section("en")}<section class="md" id="monthly"><div class="container rp-body">
   <h2 class="md-h">Monthly issues</h2>
   {month_strip([r["key"] for r in rows], "", "en")}
   <ul class="rp-list">{li}</ul>
@@ -1062,7 +1068,7 @@ def render_index_en(rows):
 </body>
 </html>
 """
-    return page_head_en(e["title"], e["desc"], path, entry_jsonld("en", rows), "/research").replace("</style>", e["css"] + "</style>", 1) + body
+    return page_head_en(e["title"], e["desc"], path, entry_jsonld("en", rows), "/research").replace("</style>", e["css"] + tool_css("en") + "</style>\n" + research_tool.head("en"), 1) + body
 
 
 def render_index(rows, has_en=False):
@@ -1076,7 +1082,7 @@ def render_index(rows, has_en=False):
     body = f"""{bmd.nav_crumbs([("ホーム", "/"), ("市場リサーチ", path)])}
 {head}
 </div></section>
-<section class="md" id="monthly"><div class="container rp-body">
+{research_tool.section("ja")}<section class="md" id="monthly"><div class="container rp-body">
   <h2 class="md-h">月号の一覧</h2>
   {month_strip([r["key"] for r in rows])}
   <ul class="rp-list">{li}</ul>
@@ -1087,7 +1093,7 @@ def render_index(rows, has_en=False):
 </body>
 </html>
 """
-    return page_head(e["title"], e["desc"], path, entry_jsonld("ja", rows), "/en/research" if has_en else None).replace("</style>", e["css"] + "</style>", 1) + body
+    return page_head(e["title"], e["desc"], path, entry_jsonld("ja", rows), "/en/research" if has_en else None).replace("</style>", e["css"] + tool_css("ja") + "</style>\n" + research_tool.head("ja"), 1) + body
 
 
 # ---------------------------------------------------------------- トップの「今月の月報」の札（2026-11-03: 目立たなかったため追加）
