@@ -10,6 +10,12 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-27 | /column-om-fire・/column-om-network・/column-om・/column-bess-insurance-claim・/column-low-voltage-safety・/guide-siting-risk（どれも /en/・/zh- も）・/qa・/en/qa・/zh-qa | 条件を足した（class: body。題・説明・h1・住所は変えていない。om-fire だけ3章の見出しの文も）: 火や煙・警報の時は国より先に119番、通信が切れた時は切れる前の警報を見る（当社の目安）。国へ報告する事故は、電池だけでなく PCS・変圧器・遮断器が壊れて止まった時も（電気関係報告規則 第1条・第3条）。書き直した点は om-fire と om-network に付けた。 |
+| 2026-12-27 | /column-foreign-investor-tax・/column-foreign-investor（どれも /en/・/zh- も） | 抜けを足した（class: body）: 外国に本店がある会社が日本の土地・建物を買うか借りた後の、20日以内の報告（外為法 第55条の3）。 |
+| 2026-12-27 | /column-contracts-study・/column-development・/column-construction-cost-extra・/column-contract-flow・/column-grid（どれも /en/・/zh- も） | 条件を足した（class: body）: 接続検討の料金22万円（税込）は10の電力会社で同じ額、国の会議で引き上げの話が出ている。工事費負担金は、工事の後の精算で増えることも減ることもある。 |
+| 2026-12-27 | /column-om-workload・/column-om（どれも /en/・/zh- も） | 条件を足した（class: body）: 受変電の設備の点検を3か月に1回にできるのは、見張りの仕組みがある時だけでなく、決まった条件に合う設備の時も（告示249号 第3条・第4条）。 |
+| 2026-12-27 | /column-noise-schedule・/column-noise-local（どれも /en/・/zh- も） | 抜けを足した（class: body）: 湖西市は、事業届の前に農地転用を除くほかの手続きを全部済ませる。近所の同意書を開発許可の審査で出させるのは「行き過ぎ」（国土交通省の指針 p.63）。 |
+| 2026-12-27 | /column-equipment・/column-world-bess・/glossary・/guide-japan-bess-market（どれも /en/・/zh- も。guide-japan-bess-market は英中だけ）・/guide-sell-documents | 言葉の訂正（class: body）: JC-STAR★1 の対象は「通信する機器」でなく「通信できる機器」（通信を使わない予定でも、その働きがあれば入る）。 |
 | 2026-12-27 | /column-world-bess（/en/・/zh- も） | class: body（本文の数句だけ）。図にしか無かった数を本文にも書いた: 第10章に日本の2025年度の約125万kW、第14章に2024年の約5.5倍と日本の約2.7倍。題・説明・見出し・図は変えていない | | | | |
 | 2026-12-27 | /column-bess-earnings ほか売上シミュレーションの8頁（/en/・/zh- も）・/research/earnings（/en/ も）・/research/flash の売上の地図（/en/ も）・当社の計算の売上の数を引くコラム35本（/en/・/zh- も）・/qa・/guide-revenue-cost・/guide-siting-risk・/guide-buy-sell・/knowledge（/en/・/zh- の在る所も）・llms.txt | 当社の計算の売上の数を直した（class: body。住所は変えていない。題と h1 は /column-hazard-eal-calc だけ、説明は数を書いていた頁だけ、数が替わる）: 足しても良くならない市場は使わず、申し込みの締め切りに見えていた値段だけで決める形に。待機に出した日は毎日電気代を引き、容量市場はその月の年度の値段に。充電した電気の使える割合なども実績に合わせた。2025年4月からの20か月を数え直した。2026年11月は管区で月561万〜1,449万円（前は583万〜1,638万円）・北陸・九州・北海道・関西が1,400万円前後でほぼ並ぶ。前の直しの記録は開くボタンに畳んだ。 |
 | 2026-12-27 | /column-world-bess（/en/・/zh- も） | class: body＋説明。国ごとの話7つ（第8〜14章: ニュージーランド・カナダのオンタリオ州・韓国・イタリア・ドバイ・ドイツ・オーストラリア）を足した。図22〜36。導入の後に、頁の中の目次を足した。元の数の Excel をもう1本（world-bess-countries-2026・日英中）と、注・出典を足した。説明の「図21枚」→「図36枚」。題・h1・住所・第1〜7章は変えていない | | | | |
