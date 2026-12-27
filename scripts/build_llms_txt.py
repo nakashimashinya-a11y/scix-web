@@ -45,7 +45,7 @@ MARKET = {
 # 区画: (鍵, 見出し)。頁の振り分けは section_of()。
 SECTIONS = [
     ("data", "売り案件の市場データ（Market data: BESS projects for sale in Japan）"),
-    ("notes", "市場リサーチと売上シミュレーション: 市場ノート・市場データ・2MW の蓄電所の売上（Market research and the 2MW revenue simulator）"),
+    ("notes", "市場リサーチと売上ラボ: 市場ノート・市場データ・2MW の蓄電所の売上（Market research and the 2MW Revenue Lab）"),
     ("market", "蓄電所マーケット・登録なしで見られる案件の一覧（Chikudensho Market: project list without registration, prices after registration）"),
     ("pillar", "柱の頁（Guides and main pages）"),
     ("form", "書式・手引き: 蓄電所の売買と開発で使う書式（Templates for BESS projects in Japan, Japanese only, free download）"),
@@ -127,8 +127,6 @@ def issue_key(url):
         return (0, 1)
     if p == "/column-bess-earnings":                 # 2MW の蓄電所の柱（2026-12-20）: 入口 → 選んで比べる → 7つの頁（上の帯の3つ目）
         return (0, 2)
-    if p == "/research/earnings":
-        return (0, 3)
     if p.startswith("/column-bess-earnings-"):
         return (0, 4)
     m = re.search(r"^/research/(\d{4})-(\d{2})$", p)

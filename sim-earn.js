@@ -1,4 +1,4 @@
-/* 売上シミュレーション ①「試算する」の動き（2026-12-27）。/column-bess-earnings（日英中）と /research/earnings（日英）で同じ物を使う。
+/* 売上ラボ ①「試算する」の動き（2026-12-27）。/column-bess-earnings（日英中）と /research/earnings（日英）で同じ物を使う。
    絵の骨は scripts/sim_earn.py の tool() が最新の月で焼いてある。ここは data.json を後から読み、選んだ物で書き直すだけ。
    数の式は sim_earn.py の calc() と同じ（受け渡しの形は版3: c・cap・combos_ng0・net・net_ng0・cap_net。版2 の時はネガポジと手元の切り替えを出さない）。
    足した後に四捨五入する（先に丸めて足さない）。 */

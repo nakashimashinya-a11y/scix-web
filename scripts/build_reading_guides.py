@@ -45,6 +45,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import add_column_market_entry as entry  # noqa: E402  マーケットの入口の表（DEST・LINK・live_dest・SITE_MARK_RX）
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
+from lab_name import link_name  # noqa: E402  「売上ラボ」へのリンクの字（題に残した探される言葉を外す）
 import build_guides as pillar  # noqa: E402  柱の頁の見た目（CSS・下の帯）と、書かない語の表
 import column_blocks as cb  # noqa: E402  土地の持ち主向けの4本（LAND）
 
@@ -152,7 +153,7 @@ def column(col: str, lang: str) -> dict | None:
             dm = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})', s)
             _COLS[key] = dict(
                 col=col, path=col_path(col, lang),
-                title=SUFFIX_RX.sub("", html.unescape(t.group(1)).strip()) if t else "",
+                title=link_name(SUFFIX_RX.sub("", html.unescape(t.group(1)).strip())) if t else "",
                 desc=html.unescape(d.group(1)).strip() if d else "",
                 pub=dp.group(1) if dp else "", mod=dm.group(1) if dm else "")
     return _COLS[key]
@@ -204,7 +205,7 @@ def page_title(path: str) -> str:
         return ""
     s = open(os.path.join(ROOT, f), encoding="utf-8").read()
     m = re.search(r"<title>(.*?)</title>", s, re.S)
-    return SUFFIX_RX.sub("", html.unescape(m.group(1)).strip()) if m else ""
+    return link_name(SUFFIX_RX.sub("", html.unescape(m.group(1)).strip())) if m else ""
 
 
 def release_columns() -> set:

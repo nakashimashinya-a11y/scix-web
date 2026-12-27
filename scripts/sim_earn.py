@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""「売上シミュレーション」の画面の部品（2026-12-27）。
+"""「売上ラボ」の画面の部品（2026-12-27）。
 
 中島さん 2026-12-27「全体的に地味な部品で全然わからない。いまは解析ツールになっているから、解析ツールのボタンとして配置してくれ」
 「２MWの蓄電所は市場リサーチともコラムとも違う。この位置づけ（売上シミュレーション）」「ネガポジをやるやらないも選択肢に入れて」。
@@ -32,7 +32,7 @@ COL = ["#257de0", "#00b894", "#f47230", "#4a4a4a", "#0E7490"]
 C0, C1 = (0xF9, 0xE3, 0xF0), (0xB0, 0x24, 0x7E)     # 売上の合計の色の薄い端・濃い端（地図）
 NET = "#B0247E"                                       # 手元に残る額の棒（市場に分けない額＝売上の合計の色）
 BASE_PATH = {"ja": "/column-bess-earnings", "en": "/en/column-bess-earnings", "zh": "/zh-column-bess-earnings"}
-NAME = {"ja": "売上シミュレーション", "en": "Revenue simulator", "zh": "收益模拟"}
+NAME = {"ja": "売上ラボ", "en": "Revenue Lab", "zh": "收益实验室"}
 HOME = {"ja": ("ホーム", "/"), "en": ("Home", "/en"), "zh": ("首页", "/zh")}
 MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 

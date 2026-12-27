@@ -276,6 +276,16 @@
       "permanent": true
     },
     {
+      "source": "/research/earnings",
+      "destination": "/column-bess-earnings",
+      "permanent": true
+    },
+    {
+      "source": "/en/research/earnings",
+      "destination": "/en/column-bess-earnings",
+      "permanent": true
+    },
+    {
       "source": "/report",
       "destination": "/research/flash",
       "permanent": true

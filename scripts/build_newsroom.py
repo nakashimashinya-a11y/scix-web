@@ -76,6 +76,7 @@ import urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
+from lab_name import link_name  # noqa: E402  「売上ラボ」へのリンクの字（題に残した探される言葉を外す）
 import newsroom_files as NF  # noqa: E402  計算の元のファイル（Excel と PDF）の検査と置き場
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 import newsroom_pages as NP  # noqa: E402  1本ごとの頁（取り出し・載せない物の検査・頁）
@@ -969,7 +970,7 @@ def page_title_of(page: str) -> str:
     f = page_file(page)
     m = re.search(r"<title>(.*?)</title>", open(f, encoding="utf-8").read(), re.S) if f else None
     t = html.unescape(m.group(1)).strip() if m else ""
-    return re.split(r"\s*[｜|]\s*", t)[0] if t else page
+    return link_name(re.split(r"\s*[｜|]\s*", t)[0]) if t else page
 
 
 def related_label(rel: str, fallback: str) -> str:
