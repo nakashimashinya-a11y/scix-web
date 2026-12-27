@@ -2502,4 +2502,17 @@
   // 面談は問い合わせへの返信で候補日時を出して決める。各ページの予約ボタンも同時に削除した。
   // 復活させるときは Zoom 側の予約ページを用意してからにする。
 
+  // --------------- 7. Microsoft Clarity（画面のどこを押し、どこで帰ったかの記録・2026-12-27） ---------------
+  // LinkedIn のタグ（各頁の頭・入力のフォームの無い公開の頁・本番・自動操作と社内を除く）が読まれた頁でだけ読む＝同じ関所。CLARITY_ID が空の間は何も読まない。
+  // 名前・メールアドレスは渡さない（identify・set を呼ばない）。隠す設定は管理画面で Strict から始める。蓄電所マーケットの側は同じ番号を li-insight.js に置く。
+  var CLARITY_ID = '';
+  function clarityTag() {
+    if (!/^[a-z0-9]{6,20}$/.test(CLARITY_ID) || window.clarity || !window._linkedin_partner_id) return;
+    window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var c = document.createElement('script');
+    c.async = true; c.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+    document.head.appendChild(c);
+  }
+  if (document.readyState === 'complete') clarityTag(); else window.addEventListener('load', clarityTag);
+
 })();
