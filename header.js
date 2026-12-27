@@ -1004,6 +1004,19 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', selfSell); else selfSell();
 
+  // 2026-12-27: 押す所の終わりの矢印（→・↗）だけが次の行に落ちないように、前の字とくっつける（書式の頁は別の作りなので触らない）
+  function arrowKeep() {
+    if (/^\/(templates|template-)/.test(location.pathname)) return;
+    var as = document.querySelectorAll('a,summary');
+    for (var i = 0; i < as.length; i++) {
+      var n = as[i].lastChild;
+      while (n && n.nodeType === 1) n = n.lastChild;
+      if (!n || n.nodeType !== 3 || !/\S\s*[→↗]\s*$/.test(n.data)) continue;
+      n.data = n.data.replace(/(\S)(\s*)([→↗]\s*)$/, function (m, c, sp, ar) { return c + (sp ? '\u00a0' : '\u2060') + ar; });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrowKeep); else arrowKeep();
+
   // Floating contact CTA (mobile only; hidden on the contact/sell-form/thanks pages themselves)
   // 売主向けのページ（案件・権利を売る話）だけ、売却査定のフォームへ直行させる。
   if (!/contact|sell-form|thanks|request$|^\/sourcing$/.test(path)) {

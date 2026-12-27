@@ -1678,11 +1678,12 @@ nav.sxfoot a.sxf-a[aria-current="page"] .sxb{background:var(--c);color:#fff}
 
 /* --- 9. 残りの押す所・選ぶ所（2026-12-27・全部の頁を数えて残っていた物） ---
    1行だけで立つ「→」の行き先はボタンに。文の途中・一覧・目次・出典のリンクは、読む物なのでリンクのまま。
-   手で書く頁で同じ形にしたい時は、a に class="bt-go" を付ける。 */
-html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go){display:inline-flex!important;align-items:center;gap:8px;min-height:44px;max-width:100%;box-sizing:border-box;margin:0;padding:7px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-family:var(--m-cjk);font-size:14.5px!important;line-height:1.5!important;font-weight:800!important;letter-spacing:0!important;text-align:left;text-decoration:none!important;overflow-wrap:anywhere;word-break:auto-phrase;text-wrap:pretty;opacity:1}
-html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go):hover{background:#EAF1FF!important}
-html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go):active{transform:translateY(2px)}
-html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go):focus-visible{outline:3px solid #C2560A!important;outline-offset:2px}
+   手で書く頁で同じ形にしたい時は、a に class="bt-go" を付ける。
+   a[style$=…] は、コラムの末尾の案内の枠に1行で立つ行き先（日英中 196か所・細い金の下線で書いてあった物）。 */
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go,a[style$="#C49A3C;padding-bottom:2px"]){display:inline-flex!important;align-items:center;gap:8px;min-height:44px;max-width:100%;box-sizing:border-box;margin:0;padding:7px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-family:var(--m-cjk);font-size:14.5px!important;line-height:1.5!important;font-weight:800!important;letter-spacing:0!important;text-align:left;text-decoration:none!important;overflow-wrap:anywhere;word-break:auto-phrase;text-wrap:pretty;opacity:1}
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go,a[style$="#C49A3C;padding-bottom:2px"]):hover{background:#EAF1FF!important}
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go,a[style$="#C49A3C;padding-bottom:2px"]):active{transform:translateY(2px)}
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go,a[style$="#C49A3C;padding-bottom:2px"]):focus-visible{outline:3px solid #C2560A!important;outline-offset:2px}
 html body .cta .cta-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 html body .cta .container p.cta-sub>a{display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;margin:0!important;padding:7px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-size:14.5px;line-height:1.5;font-weight:800;text-align:left;text-decoration:none!important}
 html body .cta .container p.cta-sub>a:hover{background:#EAF1FF}
@@ -1691,8 +1692,12 @@ html body .pr-back{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;m
 html body .strength-card>a{margin-top:12px}
 html body .hero-self>a{margin-bottom:8px}
 html body .bt-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-/* とても狭い画面（英語・350px まで）で更新日が次の行に送られた時、行の頭の縦線を出さない */
-@media(max-width:350px){html:lang(en) body .sim-top .header-upd{margin-left:-.75em;clip-path:inset(0 0 0 .45em)}}
+/* 記事の頭の更新日が次の行に送られた時、行の頭の「｜」を出さない（続いている時は今までどおり出る） */
+html body .article-header .header-meta{clip-path:inset(-40px -100vw -40px 0)}
+html body .article-header .header-date:has(+.header-upd){margin-right:1.3em}
+html body .article-header .header-date+.header-upd{margin-left:-1.3em}
+html:lang(en) body .article-header .header-date:has(+.header-upd){margin-right:.52em}
+html:lang(en) body .article-header .header-date+.header-upd{margin-left:-.52em}
 /* 頁の中の行き先の札（報道資料室・ナレッジの入口・連載のタブ） */
 html body .container ul.nr-toc{gap:9px 9px!important}
 html body .container ul.nr-toc a{display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;padding:6px 14px!important;border:2px solid #7EA2EE!important;border-radius:12px!important;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-size:14px!important;line-height:1.4;font-weight:800;text-decoration:none!important}
