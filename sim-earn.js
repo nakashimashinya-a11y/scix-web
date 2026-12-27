@@ -99,7 +99,7 @@
         });
         e.className = [on ? 'on' : '', show.indexOf(k) >= 0 ? 'k' : '', m === 1 ? 'j' : ''].filter(Boolean).join(' ');
         b.setAttribute('data-ym', ms[k]); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', ymL(ms[k]) + ' ' + money(x.t));
-        f += z; b.querySelector('b').style.bottom = pc(grey && f > pos && f - pos < top * 0.1 ? f : pos);      // 額の字は棒のすぐ上。灰色との差が小さい時は、灰色を隠さないように灰色の上
+        f += z; b.querySelector('b').style.bottom = pc(grey && f > pos && f - pos < top * 0.1 ? f : pos);      // 額の字は棒のすぐ上。点線の枠との差が小さい時は、枠を隠さないように枠の上
         b.querySelector('b').textContent = (rnd(x.t) < 0 ? '−' : '') + (lang === 'en' ? (a / 100).toFixed(1) : comma(a));
         b.querySelector('em').innerHTML = lang === 'en' ? MN[m - 1].slice(0, 3) : m + '<span>月</span>';
         b.querySelector('small').textContent = k === 0 || m === 1 ? ms[k].slice(0, 4) : '';

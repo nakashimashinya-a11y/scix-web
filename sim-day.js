@@ -113,7 +113,7 @@
     function tag(t, n, cols, y) { var w = cols / 6, p = n < w ? (n + .5) / w * 50 : n > cols - 1 - w ? 100 - (cols - n - .5) / w * 50 : 50; return '<b class="tg" style="left:' + ((n + .5) / cols * 100).toFixed(2) + '%;bottom:' + y.toFixed(2) + '%;transform:translateX(-' + p.toFixed(1) + '%)">' + esc(t) + '</b>'; }
     // 選んだ30分の枠と、その棒のすぐ上の額（払った30分は、0の線のすぐ上）
     function curHTML(M, j, a, n, F) { var S = sc(F), e = M.days[j].a[a][1][n], y = (S.d + Math.max(0, Math.min(e, S.u))) / (S.u + S.d) * (H - Y0 - 1) + 1; return '<span class="cur" style="left:' + n / 48 * 100 + '%"></span>' + tag(yen(e), n, 48, y / H * 100); }
-    // F＝全部の市場の月（目盛りの元・M と違う時は、その日の棒を後ろに灰色で）・P＝その日の電気の値段・pt＝その月の値段の目盛り・n＝選んだ30分
+    // F＝全部の市場の月（目盛りの元・M と違う時は、その日の棒より足りない分を点線の枠で）・P＝その日の電気の値段・pt＝その月の値段の目盛り・n＝選んだ30分
     function chart(M, j, a, P, F, pt, n) {
       F = F || M; var x = M.days[j].a[a], S = sc(F), s = (H - Y0 - 1) / (S.u + S.d), z = Y0 + S.u * s, st = S.u > 4e4 ? 2e4 : 1e4, T = [], g = '', o, seg = {}, k, e, h, q, up_ = '', dn = '', l = '', y, pc = function (v) { return (v / H * 100).toFixed(2) + '%'; };
       function bar(e) { h = Math.max(Math.min(Math.abs(e), e > 0 ? S.u : S.d) * s, 1.5); return 'M' + (k * 10 + 1.2) + ' ' + fx(e > 0 ? z - h : z) + 'h7.6v' + fx(h) + 'h-7.6z'; }
@@ -121,7 +121,7 @@
       for (k = 0; k <= 24; k += 3) g += 'M' + k * 20 + ' 0v' + H;
       T.forEach(function (t) { g += 'M0 ' + fx(z - t * s) + 'h480'; });
       o = '<svg viewBox="0 0 480 ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="' + g + '"/>' + paths(x[0], function (i) { return 'M' + (i * 10 + 0.4) + ' 0h9.2v' + BH + 'h-9.2z'; });
-      if (F !== M) { y = F.days.filter(function (q) { return q.d === M.days[j].d; })[0].a[a][1]; e = ''; for (k = 0; k < 48; k++) if (y[k] > 0) e += bar(y[k]); o += '<path class="gh" d="' + e + '"/>'; }
+      if (F !== M) { y = F.days.filter(function (q) { return q.d === M.days[j].d; })[0].a[a][1]; e = ''; for (k = 0; k < 48; k++) { q = Math.max(0, Math.min(x[1][k], S.u)) * s; h = Math.min(y[k], S.u) * s; if (h - q > 2) e += 'M' + (k * 10 + 1.2) + ' ' + fx(z - q) + 'V' + fx(z - h) + 'h7.6V' + fx(z - q); } o += '<path class="gh" d="' + e + '"/>'; }
       for (k = 0; k < 48; k++) { e = x[1][k]; if (!e) continue; q = col(x[0].charAt(k)); seg[q] = (seg[q] || '') + bar(e); if (e > S.u) up_ += 'M' + (k * 10 + 2) + ' ' + (Y0 + 8) + 'l3 -6l3 6z'; if (-e > S.d) dn += 'M' + (k * 10 + 2) + ' ' + (H - 9) + 'l3 6l3 -6z'; }
       for (q in seg) o += '<path fill="' + q + '" d="' + seg[q] + '"/>';
       if (up_ || dn) o += '<path fill="#fff" d="' + up_ + dn + '"/>';
@@ -140,7 +140,7 @@
       ds.forEach(function (x) { for (var k = 0; k < 48; k++) { var c = x.a[a][0].charAt(k), e = x.a[a][1][k]; u[col(c)] = c; ng = ng || neg(c); cut = cut || (S && (e > S.u || -e > S.d)); } });
       C.pc.concat([C.cc, C.cd, C.ci]).forEach(function (q, i) { if (u[q]) o += '<span>' + sw(q) + esc(i < 5 ? C.pn[i] : act('CD-'.charAt(i - 5))) + '</span>'; });
       if (ng) o += '<span>' + sw(C.pc[0], true) + esc(C.lg_n) + '</span>';
-      if (j >= 0) o += (P ? '<span><i class="ln"></i>' + esc(C.lg_p) + '</span>' : '') + (F && F !== M ? '<span>' + sw('#D5DAE3') + esc(C.g_all) + '</span>' : '') + (cut ? '<span>▲ ' + esc(C.lg_cut) + '</span>' : '');
+      if (j >= 0) o += (P ? '<span><i class="ln"></i>' + esc(C.lg_p) + '</span>' : '') + (F && F !== M ? '<span><i class="gr"></i>' + esc(C.g_all) + '</span>' : '') + (cut ? '<span>▲ ' + esc(C.lg_cut) + '</span>' : '');
       return o;
     }
     function hours() { var o = '', h; for (h = 0; h <= 24; h += 3) o += '<i class="h' + h + '" style="left:' + h / 24 * 100 + '%">' + esc(h % 6 ? String(h) : fm(C.hour, { h: h })) + '</i>'; return '<div class="hx" aria-hidden="true">' + o + '</div>'; }

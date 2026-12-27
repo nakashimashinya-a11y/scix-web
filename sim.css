@@ -289,7 +289,7 @@ html[lang="en"] .dy-ch{grid-template-columns:86px minmax(0,1fr)}
 .sim-dy :is(.dy-ch,.gt) svg{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:none}
 .sim-dy svg .g{fill:none;stroke:#E1E5EC;stroke-width:1px;vector-effect:non-scaling-stroke}
 .sim-dy svg .z{fill:none;stroke:#7D8694;stroke-width:1px;vector-effect:non-scaling-stroke}
-.sim-dy svg .gh{fill:#D5DAE3}
+.sim-dy svg .gh{fill:none;stroke:#7C879B;stroke-width:1.3px;stroke-dasharray:3 2.2;vector-effect:non-scaling-stroke}
 .sim-dy svg .pr{fill:none;stroke:#0F766E;stroke-width:1.8px;vector-effect:non-scaling-stroke}
 .sim-dy svg .pa{fill:#0F766E;fill-opacity:.1}
 .sim-dy .sim-keys .ln{width:16px;height:0;border-radius:0;border-top:2.5px solid #0F766E;vertical-align:4px}
@@ -507,11 +507,12 @@ ol.sim-cols li::before{content:none}
 .sim-cols .p{position:relative;flex:1 1 auto;display:block;min-height:0;margin-top:26px}
 .sim-cols .p :is(i,u){position:absolute;left:16%;right:16%;display:block;transition:height .3s ease,bottom .3s ease}
 .sim-cols .p i{box-shadow:inset 0 1.5px 0 #fff}
-.sim-cols .p u{bottom:.99%;background:#D5DAE3;opacity:0}
+/* 全部の市場に出した時の高さは、塗らずに点線の枠だけ（塗ると、実際にある売上に見える・2026-12-27 中島さん） */
+.sim-cols .p u{bottom:.99%;box-sizing:border-box;border:1.5px dashed #7C879B;border-bottom:0;border-radius:3px 3px 0 0;background:none;opacity:0}
 .sim-cols.part .p u{opacity:1}
 .sim-cols em{flex:none;height:18px;margin-top:6px;font-style:normal;font-size:13px;line-height:18px;font-weight:700}
 .sim-cols small{flex:none;height:15px;font-size:12px;line-height:15px;color:#4A5568}
-.sim-keys i.gr{background:#D5DAE3}
+.sim-keys i.gr{box-sizing:border-box;width:14px;border:1.5px dashed #7C879B;background:none}
 .sim-a1 .df{font-size:17px;line-height:1.4;font-weight:800;color:#B42318}
 .sim-a1 .df.up{color:#0F7A52}
 @media(prefers-reduced-motion:reduce){.sim-cols .p :is(i,u,b){transition:none!important}}

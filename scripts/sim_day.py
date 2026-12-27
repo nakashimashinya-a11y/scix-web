@@ -136,7 +136,7 @@ def about(S, lang):
     """数え方と出どころ（「この計算の説明を読む」の中に置く）。"""
     w, esc = T[lang], S.esc
     return ('<h2 id="how">%s</h2>\n<ul class="c56notes">%s</ul>\n<p class="c56ft">%s</p>\n'
-            % (esc(w["how"]), "".join("<li>%s</li>" % esc(x) for x in w["note"]), esc(w["src"].format(eprx=credit(lang)))))
+            % (esc(w["how"]), "".join("<li>%s</li>" % esc(x) for x in w["note"][:1] + [S.W[lang]["real"]] + w["note"][1:]), esc(w["src"].format(eprx=credit(lang)))))
 
 
 def free(lang):
@@ -181,7 +181,7 @@ def tool(S, lang, base=None):
          '<div class="dy-one"><div class="dy-ch">%s</div><p class="dy-slot" aria-live="off">%s</p><div class="dy-ft"><p class="sim-keys">%s</p><p class="dy-wx">%s</p></div></div>' % (B["ch"], B["slot"], B["key"], B["sky"]),
          '<div class="dy-mon" hidden><p class="dy-gslot">%s</p><div class="dy-grid"></div><p class="sim-keys"></p></div>' % esc(w["g_hint"]),
          '<div class="dy-bid" hidden><p class="dy-gslot">%s</p><div class="bg"></div><p class="sim-keys bl"><span><i></i><span class="nm">%s</span></span><span>%s</span><span>%s</span></p></div></div></div>' % (esc(w["b_hint"]), esc(w["b_lgy"]), esc(w["b_lgb"]), esc(w["b_lgx"])),
-         '<p class="sim-foot"><span class="t">%s</span> <a target="_top" href="%s%s" data-sim-link>%s</a> <span class="sim-upd"></span> <span class="dy-free">%s</span></p>' % (esc(W["foot"]), S.BASE_PATH[lang], S.TABS[S.NTOOL][0], esc(S.ABOUT[lang]), esc(w["free"])),
+         '<p class="sim-foot"><span class="t">%s</span> %s <span class="sim-upd"></span> <span class="dy-free">%s</span></p>' % (esc(W["foot"]), S.foot_links(lang), esc(w["free"])),
          '<details class="sim-read dy-sum" hidden><summary>%s</summary><div class="bs"></div></details>' % esc(w["sum_t"]),
          '<script type="application/json" class="sim-text">%s</script>' % json.dumps(C, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
          "</figure>"]

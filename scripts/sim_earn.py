@@ -61,6 +61,13 @@ TABS = [
 ]
 NTOOL = 3
 ABOUT = {"ja": "計算のしかた", "en": "How we calculate", "zh": "计算方法"}
+# 図の下の1行のリンク（計算の数式。中島さん 2026-12-27「計算の仕方が仕組みにリンクされているけど、計算式が正しいのでは」）
+FOOT_LINKS = [("-skill", ("計算の数式", "Formulas", "计算公式"))]
+
+
+def foot_links(lang):
+    return " ".join('<a target="_top" href="%s%s" data-sim-link>%s</a>' % (BASE_PATH[lang], t, esc(n[LI[lang] - 1])) for t, n in FOOT_LINKS)
+
 
 W = {
     "ja": dict(
@@ -73,12 +80,12 @@ W = {
         # 答えの1行・図の題・下の1行
         v="月 {v}", when="{m}・{r}", net="料金を引いた後", r_1="9つの管区で1番", r_n="9つの管区で{n}番目", r_tie="（{a}も、ほぼ同じ額）", sep="・", sep2="・", all_h="この図は、市場を全部入れた、料金を引く前の額です。",
         map_h="場所を選ぶ", bars_h="{a}の、毎月の売上（万円）", bars_net="{a}の、毎月の手元に残る額（万円）", less="全部の市場より {v} 少ない", more_v="全部の市場より {v} 多い", g_all="全部の市場に出した時", g_net="全部の市場に出した時の、料金を引く前の額", none="市場を1つ以上入れてください。",
-        foot="2MW・8MWh の蓄電所1基・料金を引く前・税抜。実際の蓄電所は、この計算の約7割です。", foot_net="2MW・8MWh の蓄電所1基・送電の料金などを引いた後・税抜。実際の売上は、この計算の約7割です。", read="この計算の説明を読む",
+        foot="2MW・8MWh の蓄電所1基が、毎日休まず動いた時の売上の計算です（税抜・送電の料金などを引く前）。", foot_net="2MW・8MWh の蓄電所1基の、送電の料金や止まる日の分を引いて、手元に残る額の計算です（税抜）。", read="この計算の説明を読む",
         aria="日本地図。{m}の1か月の額を管区ごとに示す。{vals}。", err="数を読めませんでした。頁を開き直してください。",
         # 畳んだ説明
         how="数え方（この額の決まりと出どころ）",
         ws="需給調整市場に参加するまで（当社の目安で完工から約3か月・手続きの進み方で変わります）は、「卸だけ」の額が目安です。動き始めの1〜3週間はほとんど稼げず、最初の月はこの額の6割ほどの例があります。",
-        real="実際の蓄電所の売上は、この計算より低めです（同じ市場に出した計算とくらべて、真ん中の月で約7割）。「計算の確かめ」の図に出していない月（動き始めの月など）もふくめた数です。",
+        real="当社の計算は、毎日休まず動いた形で数えています。点検や故障で止まった日の分は、実際の売上の方が低くなります。動いている蓄電所とくらべた記録は「計算の確かめ」の頁にあります。くらべたのは、一次調整力と卸電力市場だけに出している数か所です。全部の市場に出した計算が、実際とどれくらい合うかは、まだ確かめていません。",
         shikoku="四国では、二次調整力②と三次調整力①・②に蓄電池がすぐには参加できず、電力会社の準備が済むまで待つ事があります。その間は、この額より低くなります。",
         few="出す市場を減らした方が、全部に出した時より多くなる月や管区もあります。次の日の値段は前もって分からないので、出す市場が少ない方が、たまたま多くなる月があります（決め方は「数式」の頁）。",
         note="市場は、一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場・容量市場です。待機（電気が足りない時や余る時に備えて、すぐ動ける状態で待つこと）を売るだけで、待機中は電気を出さなかった場合の額です（卸電力市場の充電と放電は入っています）。"
@@ -92,11 +99,11 @@ W = {
         s_ng="Sell standby while charging", s_net="Show what is left after charges", ng_why="Needs wholesale + a standby market",
         v="{v} a month", when="{m} · {r}", net="after charges", r_1="1st of the 9 areas", r_n="{n} of the 9 areas", r_tie=" ({a} nearly equal)", sep=", ", sep2=" and ", all_h="This chart uses all markets, before charges.",
         map_h="Pick a place", bars_h="{a}: revenue each month (¥ million)", bars_net="{a}: left after charges, each month (¥ million)", less="{v} less than all markets", more_v="{v} more than all markets", g_all="Selling in all markets", g_net="All markets, before charges", none="Turn on at least one market.",
-        foot="One 2MW / 8MWh battery, before charges, excluding tax. Real plants earn about 70% of this figure.", foot_net="One 2MW / 8MWh battery, after grid charges and other costs, excluding tax. Real revenue is about 70% of our calculation.", read="Read how this is calculated",
+        foot="Our calculation of sales for one 2MW / 8MWh battery running every day (excluding tax, before grid charges).", foot_net="Our calculation of what one 2MW / 8MWh battery keeps after grid charges and stopped days (excluding tax).", read="Read how this is calculated",
         aria="Map of Japan with the monthly amount by area for {m}. {vals}.", err="Could not load the figures. Please reload the page.",
         how="How this is counted, and sources",
         ws="Until a plant joins the balancing market (about 3 months after completion by our estimate; it depends on how the procedures go), “Wholesale only” is the guide. Plants earn very little in their first 1–3 weeks, and in some cases the first month came to about 60% of this amount.",
-        real="Operating plants have earned less than this calculation: in the middle month, about 70% of our figure for the same markets. That includes months not shown in the accuracy-check chart, such as the first months of operation.",
+        real="Our calculation assumes the battery runs every day, so actual sales are lower for days stopped by maintenance or faults. The “Accuracy check” page compares it with batteries in operation. Those are a few plants that offer only in primary reserve and the wholesale market; we have not yet checked how closely the all-market figure matches actual results.",
         shikoku="In Shikoku, batteries may not be able to join Secondary Reserve 2 and Tertiary Reserve 1 and 2 right away; they may have to wait until the power company has prepared its system. Until then, the amount is lower than this.",
         few="In some months and areas, selling in fewer markets earns more than selling in every market. Tomorrow's prices cannot be known in advance, so fewer markets sometimes happen to earn more (see the Formulas page for how we decide).",
         note="Markets: Primary, Secondary 2, Tertiary 1, Tertiary 2 and composite reserve products, the wholesale market and the capacity market. Standby means being paid to stay ready in case the grid runs short of or has too much power. The figures assume the battery only sells standby and is not asked to deliver power while on standby (wholesale charging and discharging are included). "
@@ -110,11 +117,11 @@ W = {
         s_ng="充电时也出售待命", s_net="查看扣除费用后的金额", ng_why="批发和待命的市场都打开时才能选择",
         v="每月 {v}", when="{m}・{r}", net="扣除费用后", r_1="9个分区中第1", r_n="9个分区中第{n}", r_tie="（{a}也几乎相同）", sep="、", sep2="、", all_h="此图为全部市场、扣除费用前的金额。",
         map_h="选择地点", bars_h="{a}每个月的销售额（万日元）", bars_net="{a}每个月的到手金额（万日元）", less="比全部市场少 {v}", more_v="比全部市场多 {v}", g_all="在全部市场出售时", g_net="在全部市场出售、扣除费用前", none="请至少打开一个市场。",
-        foot="2MW・8MWh 的储能电站1座・扣除费用之前・不含税。实际的储能电站约为本计算的七成。", foot_net="2MW・8MWh 的储能电站1座・扣除输电费用等之后・不含税。实际的销售额约为本计算的七成。", read="阅读计算说明",
+        foot="这是2MW・8MWh储能电站1座每天不停运行时的销售额计算值（不含税・扣除输电费用等之前）。", foot_net="这是2MW・8MWh储能电站1座扣除输电费用和停机日之后的到手金额计算值（不含税）。", read="阅读计算说明",
         aria="日本地图。按分区表示{m}1个月的金额。{vals}。", err="无法读取数字，请重新打开页面。",
         how="计算方法（金额的规则和来源）",
         ws="在参加辅助服务市场之前（按本公司估计，完工后约3个月，视手续进度而定），请以“只有批发”的金额为参考。刚开始运行的1〜3周几乎赚不到钱，有的电站第一个月只有这个金额的六成左右。",
-        real="实际储能电站的销售额低于本计算（与参加相同市场的计算相比，居中的月份约为七成）。其中也包括“计算验证”的图中没有列出的月份（例如刚开始运行的月份）。",
+        real="本公司的计算以每天不停运行为前提。因检修或故障停运的日子，实际销售额会更低。与正在运行的储能电站对比的记录，见“计算验证”页面。对比的是只参加一次调频和批发市场的几座储能电站；参加全部市场的计算与实际相差多少，目前还没有验证。",
         shikoku="在四国，储能电池可能无法马上参加二次调频②和三次备用①・②，需要等到电力公司做好准备。在此期间，金额会低于这个数字。",
         few="有些月份和分区，参加的市场较少时反而比参加全部市场时更多。第二天的价格无法事先知道，所以有些月份参加的市场较少，反而碰巧更多（决定方法见“公式”页）。",
         note="市场包括一次调频、二次调频②、三次备用①、三次备用②、复合商品、批发电力市场和容量市场。待命是指为电力不足或过剩做准备，保持随时可以动作的状态。金额按只出售待命、待命期间不送出电力计算（批发电力市场的充放电计算在内）。"
@@ -167,7 +174,7 @@ def tabs(lang, cur=""):
     j = LI[lang] - 1
     items = [(BASE_PATH[lang] + t[0], t[1][j]) for t in TABS]
     about_ = cur in [t[0] for t in TABS[NTOOL:]]
-    return rail(NAME[lang], items[:NTOOL], BASE_PATH[lang] + cur, (ABOUT[lang], items[NTOOL][0], True) if about_ else None)
+    return rail(NAME[lang], items[:NTOOL], BASE_PATH[lang] + cur, (ABOUT[lang], BASE_PATH[lang] + "-skill", True) if about_ else None)
 
 
 def subs(lang, cur):
@@ -387,7 +394,7 @@ def map_svg(lang, vals, fmt=None, on=-1, top=None):
 
 def cols(lang, d, ym, i):
     """毎月の棒（12か月・全部の市場）→ (HTML, 棒に出ている市場の番号)。台本は、この同じ棒の高さだけを替える（sim-earn.js の bars()）。
-    1つの月の中: u＝全部の市場に出した時の高さ（灰色・全部でない時だけ見える）・i が5つの市場と、手元に残る額の順。"""
+    1つの月の中: u＝全部の市場に出した時の高さ（点線の枠・全部でない時だけ見える）・i が5つの市場と、手元に残る額の順。"""
     ms = d["months"]
     n, mi = len(ms), ms.index(ym)
     end = n - 1 if mi >= n - 12 else mi
@@ -451,7 +458,7 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
         '<div class="sim-two"><div class="sim-card c1"><p class="h">%s</p>%s</div>' % (esc(w["map_h"]), map_svg(lang, vals, on=a)),
         '<div class="sim-card c2"><p class="h"><span class="t">%s</span></p><p class="sim-keys">%s</p>%s</div></div>'
         % (esc(w["bars_h"].format(a=AREAS[a][j])), keys(lang, used), bars),
-        '<p class="sim-foot"><span class="t">%s</span> <a target="_top" href="%s%s" data-sim-link>%s</a> <span class="sim-upd"></span></p>' % (esc(w["foot"]), BASE_PATH[lang], TABS[NTOOL][0], esc(ABOUT[lang])),
+        '<p class="sim-foot"><span class="t">%s</span> %s <span class="sim-upd"></span></p>' % (esc(w["foot"]), foot_links(lang)),
         '<p class="sim-sr">%s</p>' % esc(w["aria"].format(m=ym_label(ym, lang), vals=vals_t)),
         '<script type="application/json" class="sim-text">%s</script>' % json.dumps(text, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         "</figure>"])
