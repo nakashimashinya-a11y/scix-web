@@ -5436,11 +5436,11 @@ EZ_JS = r"""
   function pickCode(c){cur.code=c;setq('code',c,'1-0');try{if(window.flSetCode)window.flSetCode(c);}catch(e){}changed();}
   // 「くわしく」の図や行を押して替わった時も、板と上の数字を同じ物に
   window.flEz=function(a,c){if((!a||a===cur.area)&&(!c||c===cur.code||!Z.e[c]))return;if(a)cur.area=a;if(c&&Z.e[c])cur.code=c;toLab();redraw();};
-  window.flPick=function(s){pickArea(s===cur.area?'all':s);};      // 最初の画面の地図（/flash.js）が呼ぶ
+  window.flPick=pickArea;      // 最初の画面の地図（/flash.js）が呼ぶ。同じ管区をもう1度押しても、その管区のまま（売上ラボの地図と同じ。全国へは「全国」のボタン・2026-12-28）
   all('.fl-ez-mk button',function(b){b.addEventListener('click',function(){cur.mk=b.getAttribute('data-mk');setq('mk',cur.mk,'e');changed();});});
   all('.fl-ez-code button',function(b){b.addEventListener('click',function(){pickCode(b.getAttribute('data-code'));});});
   all('.fl-ez-area button',function(b){b.addEventListener('click',function(){pickArea(b.getAttribute('data-area'));});});
-  var host=document.getElementById('ez-chart');if(host){function hit(ev){var g=ev.target.closest&&ev.target.closest('[data-area]');if(!g)return;if(ev.type==='keydown'){if(ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();}var s=g.getAttribute('data-area');pickArea(s===cur.area?'all':s);}
+  var host=document.getElementById('ez-chart');if(host){function hit(ev){var g=ev.target.closest&&ev.target.closest('[data-area]');if(!g)return;if(ev.type==='keydown'){if(ev.key!=='Enter'&&ev.key!==' ')return;ev.preventDefault();}pickArea(g.getAttribute('data-area'));}
     host.addEventListener('click',hit);host.addEventListener('keydown',hit);var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(host.clientWidth!==chart.w)chart();},200);});}
   redraw();if(cur.area!=='all')toLab();
   // くわしく（#more）: 印（#outlook など）で来た時・頁の中のリンクを押した時は、その段まで開いてから飛ぶ。開いた時は、畳まれていた間に描いた図の幅を描き直させる

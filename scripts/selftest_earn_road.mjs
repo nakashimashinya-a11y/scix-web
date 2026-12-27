@@ -427,7 +427,11 @@ for (const [url, lang] of [['/research/flash', 'ja'], ['/en/research/flash', 'en
   let s = await after(p, `document.querySelector('#ez-chart [data-area="tokyo"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
   ok(`[${url}] 「くわしく見る」の9つの管区の図で東京の枠を押すと、帯も東京（見出しに件数）`, s.area === 'tokyo' && s.head === HEAD[lang](ALL[lang][3], N(DATA.normal, dl, 2)) && /catalog\/area\/tokyo$/.test(s.goHref), JSON.stringify([s.area, s.head, s.goHref]));
   s = await after(p, `document.querySelector('#ez-chart [data-area="tokyo"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
-  ok(`[${url}] 同じ枠をもう1度押すと全国に戻り、帯も全国`, s.area === 'all' && s.head === HEAD_ALL[lang], s.area);
+  ok(`[${url}] 同じ枠をもう1度押しても、その管区のまま（売上ラボの地図と同じ・2026-12-28）`, s.area === 'tokyo' && s.head === HEAD[lang](ALL[lang][3], N(DATA.normal, dl, 2)), s.area);
+  s = await after(p, `document.querySelector('#fl-top .sim-map [data-i="8"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); document.querySelector('#fl-top .sim-map [data-i="8"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  ok(`[${url}] 最初の画面の地図を2度押しても、その管区のまま`, s.area === 'kyushu', s.area);
+  s = await after(p, `document.querySelector('.fl-ez-area [data-area="all"]').click()`);
+  ok(`[${url}] 「全国」のボタンで全国に戻り、帯も全国`, s.area === 'all' && s.head === HEAD_ALL[lang], s.area);
   s = await after(p, `document.querySelector('#outlook .fl-wr[data-area="chubu"]').click()`);
   ok(`[${url}] 「くわしく見る」の中の理由の行で中部を押すと、帯も中部`, s.area === 'chubu', s.area);
   s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="8"]').click()`);

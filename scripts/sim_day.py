@@ -26,7 +26,7 @@ CC, CD, CI = "#9AA0AE", "#4a4a4a", "#E9EDF3"
 T = {
     "ja": dict(
         nb="買われなかった", free="無料・登録なし。毎朝、昨日の分まで更新",
-        mode=["1日", "1か月", "自分の値段で申し込む"], g_view="見方", by_t="買われた割合で見る", sum_t="この月のまとめを見る", h_day="30分ごとの動き", h_mon="1か月の、毎日の動き", h_bid="日と値段ごとの、受け取る額", h_by="日と値段ごとの、買われた割合",
+        mode=["1日", "1か月", "自分の値段"], g_view="見方", by_t="買われた割合で見る", sum_t="この月のまとめを見る", h_day="30分ごとの動き", h_mon="1か月の、毎日の動き", h_bid="日と値段ごとの、受け取る額", h_by="日と値段ごとの、買われた割合",
         foot_bid="2MW の蓄電池1基・待機の電気代を引いた後・税抜。当社の計算です（実際の結果ではありません）。", sep="・", colon="：", lp="（", rp="）", y_price="電気の値段", lg_p="電気の値段（JEPX）", lg_cut="枠からはみ出した30分（押すと額が出ます）", b_ask="{d}に{k}を {x}で申し込んだ時",
         b_zero="この日は、どの値段でも買われませんでした", b_lgy="受け取る額（濃いほど多い・灰色は0円以下）", b_lgp="買われた割合（濃いほど多い）", g_d="日", g_m="月", loss="この日は、電気を買った額が売った額より多くなりました。売り買いする時間は前の日の朝に決めるので、値段の動きが前の日と違うと、こうなる日があります。",
         err="数を読めませんでした。もう一度押すか、頁を開き直してください。", price_hi="最高 {v}円", t_price="電気の値段", kwh="{v}円", g_kind="申し込む商品", g_price="自分の値段", g_price_s="（1kW・30分）", price="{v}円", p_minus="1円下げる", p_plus="1円上げる",
@@ -35,7 +35,7 @@ T = {
         b_noh="この月は、時刻ごとの割合を出せる日数（{n}日）がありません", b_m="値段ごとの、{m}月の合計", b_m2="いちばん多いのは {x}・押すと替わります", b_hint="1つ押すと、その日・その値段に替わります", b_aria="日と値段の色の表。矢印のキーで動かし、Enter でその日と値段を選ぶ", b_lgb="黒い点＝その日、後から見ていちばん多かった値段",
         b_lgx="白＝その日の値段の上限より上", fdate="{y}年{m}月{d}日（{w}）", rdate="{m}月{d}日（{w}）", md="{m}月{d}日", mlabel="{y}年{m}月", dopt="{d}日（{w}）", mopt="{y}年{m}月", gday="{d}日（{w}）", wd=["月", "火", "水", "木", "金", "土", "日"], tag_y="昨日",
         tag_l="最新の日", sv="{v}万円", unit="万円", yen="{n}円", hour="{h}時", tick="{v}万円", rank="9つの管区で{n}番目", rank_t="9つの管区で{n}番目（同じ額の管区あり）", paid="（電気を買った代金を引いた後）", upto="（{d}日まで）", y_band="していた事", y_bar="稼ぎ（30分）",
-        slot_aria="時刻を選ぶ（左右の矢印のキーで30分ずつ）", best="この日の最高", pn=["一次調整力", "二次調整力②", "三次調整力①", "三次調整力②", "複合商品"], act_w="{p}の待機", act_n="充電しながら、{p}の待機", act_c="電気を買って充電", act_d="電気を売る（放電）", act_i="何もしない",
+        slot_aria="時刻を選ぶ（左右の矢印のキーで30分ずつ）", best="この日の最高", best_go="この日の最高 {t} を見る", pn=["一次調整力", "二次調整力②", "三次調整力①", "三次調整力②", "複合商品"], act_w="{p}の待機", act_n="充電しながら、{p}の待機", act_c="電気を買って充電", act_d="電気を売る（放電）", act_i="何もしない",
         k_wx="天気", k_temp="気温", k_sun="日照", k_rain="雨", k_pv="太陽光", wait="公表待ち", none="記録なし", temp="{a}℃", temp2p="（最高 {h}・最低 {l}）", sun="{s}時間", rain="{r}mm", pv="{v}MWh", lg_n="模様＝充電しながら待機も売る（ネガポジ）", g_day="1日の売上",
         g_aria="日と時刻の色の表。矢印のキーで動かし、Enter でその日を開く", g_hint="1つ押すと、その日・その時刻がくわしく開きます", how="数え方と出どころ",
         note=["その日の売上＝30分ごとの稼ぎ（1日に48回）の合計から、待機のための電気代を引き、容量市場の月の額を日数で割った額を足した額です。月の日を全部足すと、その月の売上になります。",
@@ -48,7 +48,7 @@ T = {
         src="出典：{eprx}。日本卸電力取引所（JEPX）「スポット市場 取引結果」・電力広域的運営推進機関「容量市場 約定結果（2025〜2027年度）」・気象庁「過去の気象データ」・各一般送配電事業者「エリア需給実績」"),
     "en": dict(
         nb="not bought", free="Free, no sign-up. Yesterday added daily",
-        mode=["One day", "One month", "Name your price"], g_view="View", by_t="Show the share bought", sum_t="See this month in summary", h_day="Every 30 minutes", h_mon="Every day of the month",
+        mode=["Day", "Month", "My price"], g_view="View", by_t="Show the share bought", sum_t="See this month in summary", h_day="Every 30 minutes", h_mon="Every day of the month",
         h_bid="Amount paid, by day and price", h_by="Share bought, by day and price", foot_bid="One 2MW battery, after electricity for standby, excluding tax. Our calculation, not actual results.", sep=" · ", colon=": ", lp=" (",
         rp=")", y_price="Power price", lg_p="Power price (JEPX)", lg_cut="Runs past the frame (tap for the amount)", b_ask="{k} offered at {x} on {d}", b_zero="Nothing was bought at any price on this day",
         b_lgy="Amount paid (darker = more, grey = zero or below)", b_lgp="Share bought (darker = more)", g_d="Day", g_m="Month",
@@ -63,7 +63,7 @@ T = {
         b_lgx="White = above that day's price cap", fdate="{w}, {MM} {d}, {y}", rdate="{w} {d} {mm}", md="{d} {mm}", mlabel="{MM} {y}", dopt="{w} {d}", mopt="{mm} {y}", gday="{w} {d}",
         wd=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], tag_y="Yesterday", tag_l="Latest day", sv="¥{v}k", unit="", yen="¥{n}", hour="{h}:00", tick="", rank="{n} of the 9 areas", rank_t="{n} of the 9 areas (tied)",
         paid=" (after the cost of the power bought)", upto="(up to {d} {mm})", y_band="Activity", y_bar="Per 30 min", slot_aria="Choose a time (left and right arrow keys move by 30 minutes)",
-        best="Best of the day", pn=["Primary Reserve", "Secondary Reserve 2", "Tertiary Reserve 1", "Tertiary Reserve 2", "Composite product"], act_w="Standby: {p}", act_n="Charging + standby: {p}",
+        best="Best of the day", best_go="See the day’s best, {t}", pn=["Primary Reserve", "Secondary Reserve 2", "Tertiary Reserve 1", "Tertiary Reserve 2", "Composite product"], act_w="Standby: {p}", act_n="Charging + standby: {p}",
         act_c="Buying power to charge", act_d="Selling power", act_i="Idle", k_wx="Weather", k_temp="Temperature", k_sun="Sunshine", k_rain="Rain", k_pv="Solar", wait="not yet out", none="no record", temp="{a}°C",
         temp2p=" (high {h}, low {l})", sun="{s} h", rain="{r} mm", pv="{v} MWh", lg_n="Pattern = standby sold while charging", g_day="Revenue",
         g_aria="Colour table of days and times. Move with the arrow keys, press Enter to open the day", g_hint="Tap a cell to open that day and time in detail", how="How this is counted, and sources",
@@ -77,14 +77,14 @@ T = {
         src="Sources: {eprx} Also: Japan Electric Power Exchange (JEPX), spot market trading results; Organization for Cross-regional Coordination of Transmission Operators, capacity market auction results (fiscal 2025 to 2027); Japan Meteorological Agency, past weather data; each general transmission and distribution operator, area supply and demand results"),
     "zh": dict(
         nb="未成交", free="免费，无需注册。每天早上更新到前一天",
-        mode=["一天", "一个月", "用自己的价格申报"], g_view="查看方式", by_t="按成交比例查看", sum_t="查看本月汇总", h_day="每30分钟的动作", h_mon="一个月里每天的动作", h_bid="按日期和价格，收到的金额", h_by="按日期和价格，成交的比例", foot_bid="2MW 的储能电池1座・已扣除待命电费・不含税。本公司的计算（不是实际结果）。", sep="・",
+        mode=["一天", "一个月", "自定价格"], g_view="查看方式", by_t="按成交比例查看", sum_t="查看本月汇总", h_day="每30分钟的动作", h_mon="一个月里每天的动作", h_bid="按日期和价格，收到的金额", h_by="按日期和价格，成交的比例", foot_bid="2MW 的储能电池1座・已扣除待命电费・不含税。本公司的计算（不是实际结果）。", sep="・",
         colon="：", lp="（", rp="）", y_price="电力价格", lg_p="电力价格（JEPX）", lg_cut="超出图框的30分钟（点击可看金额）", b_ask="{d}以{x}申报{k}", b_zero="这一天，任何价格都没有成交", b_lgy="收到的金额（颜色越深越多，灰色为0日元以下）", b_lgp="成交比例（颜色越深越高）", g_d="日期", g_m="月份",
-        loss="这一天，买电的金额超过了卖电的金额。买卖的时段在前一天早上就已定好，所以当价格走势与前一天不同时，就会出现这样的日子。", err="无法读取数据。请再点一次，或重新打开页面。", price_hi="{v}日元", t_price="电力价格", kwh="{v}日元/kWh", g_kind="申报的商品", g_price="自己的价格", g_price_s="（每kW・30分钟）", price="{v}日元",
+        loss="这一天，买电的金额超过了卖电的金额。买卖的时段在前一天早上就已定好，所以当价格走势与前一天不同时，就会出现这样的日子。", err="无法读取数据。请再点一次，或重新打开页面。", price_hi="{v}日元", t_price="电力价格", kwh="{v}日元/kWh", g_kind="申报的商品", g_price="自己的价格", g_price_s="（kW·30分钟）", price="{v}日元",
         p_minus="降低1日元", p_plus="提高1日元", b_p="{n}次中有{p}%成交", b_best="事后看收益最多的价格 {x}（成交{n}次）", b_mon="{m}月的{n}天合计 {v}", b_mbest="收益最多的价格是{x}，{v}（成交{n}次）", b_nomon="这个月没有成交足够多的日子，因此不显示合计",
         b_firm="数据中混有2MW无法申报的大宗价格，这里是剔除后保守计算的数字。", b_few="这一天交易较少（不足{n}次），因此不显示", b_few1="这一天交易较少，因此不显示", b_over="这一天的价格上限是{v}，无法用这个价格申报", b_coly="{x}时的金额", b_colp="{x}时的比例", b_h="以{x}成交的比例（按时刻）", b_h2="占{m}月的天数",
         b_noh="这个月可显示按时刻比例的天数不足（{n}天）", b_m="各价格下{m}月的合计", b_m2="最多的是{x}・点击可切换到该价格", b_hint="点击一格，切换到那一天那个价格", b_aria="日期和价格的颜色表。用方向键移动，按 Enter 选择那一天和价格", b_lgb="黑点＝当天事后看收益最多的价格", b_lgx="白色＝高于当天的价格上限", fdate="{y}年{m}月{d}日（{w}）",
         rdate="{m}月{d}日（{w}）", md="{m}月{d}日", mlabel="{y}年{m}月", dopt="{d}日（{w}）", mopt="{y}年{m}月", gday="{d}日 {w}", wd=["周一", "周二", "周三", "周四", "周五", "周六", "周日"], tag_y="昨天", tag_l="最新的一天", sv="{v}万日元", unit="万日元", yen="{n}日元",
-        hour="{h}时", tick="{v}万", rank="9个分区中第{n}", rank_t="9个分区中第{n}（有金额相同的分区）", paid="（已扣除买电费用）", upto="（至{d}日）", y_band="动作", y_bar="收益(30分)", slot_aria="选择时刻（用左右方向键每次移动30分钟）", best="当天最多",
+        hour="{h}时", tick="{v}万", rank="9个分区中第{n}", rank_t="9个分区中第{n}（有金额相同的分区）", paid="（已扣除买电费用）", upto="（至{d}日）", y_band="动作", y_bar="收益(30分)", slot_aria="选择时刻（用左右方向键每次移动30分钟）", best="当天最多", best_go="看当天最高 {t}",
         pn=["一次调频", "二次调频②", "三次备用①", "三次备用②", "复合商品"], act_w="待命：{p}", act_n="充电的同时待命：{p}", act_c="买电充电", act_d="卖电（放电）", act_i="不运行", k_wx="天气", k_temp="气温", k_sun="日照", k_rain="降水", k_pv="光伏", wait="待公布", none="无记录",
         temp="{a}℃", temp2p="（最高 {h}・最低 {l}）", sun="{s}小时", rain="{r}mm", pv="{v}MWh", lg_n="花纹＝充电时也出售待命（负正调节）", g_day="一天的销售额", g_aria="日期和时刻的颜色表。用方向键移动，按 Enter 打开那一天", g_hint="点击一格，查看那一天那个时刻的详情", how="计算方法和来源",
         note=["这一天的销售额＝每30分钟收益（1天48次）的合计，减去待命所需的电费，再加上容量市场的月金额除以天数的金额。把当月每一天相加，就是当月的销售额。",
@@ -135,7 +135,7 @@ def config(S, lang):
 def about(S, lang):
     """数え方と出どころ（「この計算の説明を読む」の中に置く）。"""
     w, esc = T[lang], S.esc
-    return ('<h2 id="how">%s</h2>\n<ul class="c56notes">%s</ul>\n<p class="c56ft">%s</p>\n'
+    return S.link_check(lang, '<h2 id="how">%s</h2>\n<ul class="c56notes">%s</ul>\n<p class="c56ft">%s</p>\n'
             % (esc(w["how"]), "".join("<li>%s</li>" % esc(x) for x in w["note"][:1] + [S.W[lang]["real"]] + w["note"][1:]), esc(w["src"].format(eprx=credit(lang)))))
 
 
@@ -177,11 +177,12 @@ def tool(S, lang, base=None):
          '<p class="sim-a1" role="status">%s</p>' % B["ans"],
          '<p class="dy-loss"%s>%s</p>' % ("" if B["loss"] else " hidden", B["loss"]),
          '<div class="sim-two"><div class="sim-card c1"><p class="h">%s</p>%s</div>' % (esc(W["map_h"]), S.map_svg(lang, B["vals"], lambda v: B["txt"][B["vals"].index(v)], B["a"], B["top"])),
-         '<div class="sim-card c2"><p class="h"><span class="t">%s</span></p>' % esc(w["h_day"]),
+         '<div class="sim-card c2"><p class="h"><span class="t">%s</span><button type="button" class="dy-best"></button></p>' % esc(w["h_day"]),
          '<div class="dy-one"><div class="dy-ch">%s</div><p class="dy-slot" aria-live="off">%s</p><div class="dy-ft"><p class="sim-keys">%s</p><p class="dy-wx">%s</p></div></div>' % (B["ch"], B["slot"], B["key"], B["sky"]),
          '<div class="dy-mon" hidden><p class="dy-gslot">%s</p><div class="dy-grid"></div><p class="sim-keys"></p></div>' % esc(w["g_hint"]),
          '<div class="dy-bid" hidden><p class="dy-gslot">%s</p><div class="bg"></div><p class="sim-keys bl"><span><i></i><span class="nm">%s</span></span><span>%s</span><span>%s</span></p></div></div></div>' % (esc(w["b_hint"]), esc(w["b_lgy"]), esc(w["b_lgb"]), esc(w["b_lgx"])),
-         '<p class="sim-foot"><span class="t">%s</span> %s <span class="sim-upd"></span> <span class="dy-free">%s</span></p>' % (esc(W["foot"]), S.foot_links(lang), esc(w["free"])),
+         '<p class="sim-foot"><span class="t">%s</span> <span class="sim-upd"></span> <span class="dy-free">%s</span></p>' % (esc(W["foot"]), esc(w["free"])),
+         S.formula_cta(lang),
          '<details class="sim-read dy-sum" hidden><summary>%s</summary><div class="bs"></div></details>' % esc(w["sum_t"]),
          '<script type="application/json" class="sim-text">%s</script>' % json.dumps(C, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
          "</figure>"]
