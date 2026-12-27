@@ -87,9 +87,9 @@ W = {
         ws="需給調整市場に参加するまでは、「卸だけ」の額が目安です。前もって申し込んであっても、電気が来た後に約3〜6か月かかります（審査だけが残る時で約3か月〔当社の目安〕、契約の話し合いも残る時は約6か月）。動き始めの1〜3週間は、ほとんど稼げません。",
         real="当社の計算は、毎日休まず動いた形で数えています。点検や故障で止まった日の分は、実際の売上の方が低くなります。動いている蓄電所とくらべた記録は「計算の確かめ」の頁にあります。くらべたのは、一次調整力と卸電力市場だけに出している数か所です。全部の市場に出した計算が、実際とどれくらい合うかは、まだ確かめていません。",
         shikoku="四国では、二次調整力②と三次調整力①・②に蓄電池がすぐには参加できず、電力会社の準備が済むまで待つ事があります。その間は、この額より低くなります。",
-        few="出す市場を減らした方が、全部に出した時より多くなる月や管区もあります。次の日の値段は前もって分からないので、出す市場が少ない方が、たまたま多くなる月があります（決め方は「数式」の頁）。",
+        few="市場を足しても、額が変わらない月があります。その月は、足した市場を使わない方が多く稼げたためです（決め方は「数式」の頁）。",
         note="市場は、一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場・容量市場です。待機（電気が足りない時や余る時に備えて、すぐ動ける状態で待つこと）を売るだけで、待機中は電気を出さなかった場合の額です（卸電力市場の充電と放電は入っています）。"
-             "容量市場は、その月の年度の値段で落札した場合の額（月{c0}〜{c1}万円）です。2026年3月13日までは待機の申し込みが3時間ごとでした。選んだ市場のうち、どれに出すかは、前の日までの値段で見込んで決めます。見込みが外れて、市場を減らした方が売上が多くなる月もあります。",
+             "容量市場は、その月の年度の値段で落札した場合の額（月{c0}〜{c1}万円）です。2026年3月13日までは待機の申し込みが3時間ごとでした。選んだ市場の中の組み合わせを月ごとに全部くらべ、その月にいちばん多く稼げた組み合わせの額を出しています。組み合わせは月が終わった後に選ぶので、前もって決める時より少し高めです。毎日の動かし方は、前の日までの値段だけで決めています。",
         src="出典: " + credit("ja") + "。日本卸電力取引所・電力広域的運営推進機関の公表データも合わせて集計",
     ),
     "en": dict(
@@ -105,9 +105,9 @@ W = {
         ws="Until a plant joins the balancing market, “Wholesale only” is the guide. Even if you applied in advance, this takes about 3–6 months after the plant is energized (about 3 months if only the screening remains, by our estimate; about 6 months if contract talks also remain). Plants earn very little in their first 1–3 weeks.",
         real="Our calculation assumes the battery runs every day, so actual sales are lower for days stopped by maintenance or faults. The “Accuracy check” page compares it with batteries in operation. Those are a few plants that offer only in primary reserve and the wholesale market; we have not yet checked how closely the all-market figure matches actual results.",
         shikoku="In Shikoku, batteries may not be able to join Secondary Reserve 2 and Tertiary Reserve 1 and 2 right away; they may have to wait until the power company has prepared its system. Until then, the amount is lower than this.",
-        few="In some months and areas, selling in fewer markets earns more than selling in every market. Tomorrow's prices cannot be known in advance, so fewer markets sometimes happen to earn more (see the Formulas page for how we decide).",
+        few="In some months, turning a market on does not change the amount. That month, the battery would have earned more without using it (see the Formulas page for how we decide).",
         note="Markets: Primary, Secondary 2, Tertiary 1, Tertiary 2 and composite reserve products, the wholesale market and the capacity market. Standby means being paid to stay ready in case the grid runs short of or has too much power. The figures assume the battery only sells standby and is not asked to deliver power while on standby (wholesale charging and discharging are included). "
-             "The capacity market is added as the amount for a plant that won at the price for the fiscal year of that month (¥{e0}M–¥{e1}M a month). Until March 13, 2026, standby was offered in 3-hour blocks. Of the markets you choose, the ones used each day are picked from prices known by the day before. Some months that guess misses, and fewer markets would have earned more.",
+             "The capacity market is added as the amount for a plant that won at the price for the fiscal year of that month (¥{e0}M–¥{e1}M a month). Until March 13, 2026, standby was offered in 3-hour blocks. For each month we compare every combination of the markets you choose and show the one that earned the most. The combination is picked after the month has ended, so the amount is slightly higher than a choice made in advance. Each day's operation is decided only from prices known by the day before.",
         src="Source: " + credit("en") + " Data published by the Japan Electric Power Exchange and the Organization for Cross-regional Coordination of Transmission Operators is also used",
     ),
     "zh": dict(
@@ -123,9 +123,9 @@ W = {
         ws="在参加辅助服务市场之前，请以“只有批发”的金额为参考。即使提前申请，通电后也需要约3〜6个月（只剩审查时约3个月〔本公司估计〕，还需协商合同时约6个月）。刚开始运行的1〜3周几乎赚不到钱。",
         real="本公司的计算以每天不停运行为前提。因检修或故障停运的日子，实际销售额会更低。与正在运行的储能电站对比的记录，见“计算验证”页面。对比的是只参加一次调频和批发市场的几座储能电站；参加全部市场的计算与实际相差多少，目前还没有验证。",
         shikoku="在四国，储能电池可能无法马上参加二次调频②和三次备用①・②，需要等到电力公司做好准备。在此期间，金额会低于这个数字。",
-        few="有些月份和分区，参加的市场较少时反而比参加全部市场时更多。第二天的价格无法事先知道，所以有些月份参加的市场较少，反而碰巧更多（决定方法见“公式”页）。",
+        few="有些月份即使增加市场，金额也不变。因为那个月不使用所增加的市场，反而赚得更多（决定方法见“公式”页）。",
         note="市场包括一次调频、二次调频②、三次备用①、三次备用②、复合商品、批发电力市场和容量市场。待命是指为电力不足或过剩做准备，保持随时可以动作的状态。金额按只出售待命、待命期间不送出电力计算（批发电力市场的充放电计算在内）。"
-             "容量市场按该月所属年度的价格中标计算（每月{c0}〜{c1}万日元）。2026年3月13日之前，待命按每3小时申报。在所选的市场中每天用哪些，是按前一天为止的价格预估来决定的。也有预估落空、市场少一些反而销售额更高的月份。",
+             "容量市场按该月所属年度的价格中标计算（每月{c0}〜{c1}万日元）。2026年3月13日之前，待命按每3小时申报。在所选的市场中，我们逐月比较所有组合，显示当月赚得最多的组合的金额。组合是在月份结束后选出的，所以比事先决定时略高。每天的运行只用前一天为止的价格来决定。",
         src="来源：" + credit("zh") + "。并使用日本批发电力交易所、电力广域运营推进机关的公布数据",
     ),
 }

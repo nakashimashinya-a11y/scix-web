@@ -34,7 +34,7 @@ def read(p):
 
 # 1. data.json
 CAPV = {2025: [179, 47, 37, 45, 48, 44, 47, 48, 65], 2026: [113, 126, 96, 117, 116, 111, 117, 117, 114]}      # COLUMN 56 の容量市場（万円/月・北海道〜九州）。月の属する年度（4月〜翌年3月）の値段。年度が替わったら1行足す
-REV_1111 = dict(zip(E.AREA_ORDER, [1410, 1225, 561, 844, 1449, 1385, 902, 738, 1445]))   # COLUMN 56 の 2026年11月の売上（12/27 版16・申し込みの締め切りに見えていた値段だけで決める形）（全部の市場＋容量・料金を引く前）
+REV_1111 = dict(zip(E.AREA_ORDER, [1414, 1232, 561, 864, 1449, 1399, 902, 739, 1445]))   # COLUMN 56 の 2026年11月の売上（12/28 版17・選んだ市場の中の、その月にいちばん多い組）（全部の市場＋容量・料金を引く前）
 d = E.load()
 ok([a["ja"] for a in d["areas"]] == E.AREA_ORDER, "管区の並び")
 ok(len(E.COMBOS) == 15 and sorted(d["data"][d["months"][0]][0]["c"]) == sorted(E.COMBOS), "組み合わせが15通りでない")
@@ -63,6 +63,16 @@ for ym, rows in d["data"].items():
             # 引き間違いを見つけるための線なので、待機の3色は前のまま −1.0、卸だけ、全部の市場は −10、一部の市場の組は −25 まで通す
             lim = [-1.0, -1.0, -1.0, -10.0 if k == "1111" else -25.0]
             ok(all(x > y for x, y in zip(v, lim)), f"{ym} {i} {k}: 目に見えるマイナス {v}")
+        # 版17（2026-12-28 中島「数え直して公開」）: 市場を足して減る事は無い（売上も、料金の後も、充電中の待機を外した時も）。0.05 は書き出しの丸め
+        for ng0 in (False, True):
+            T = {"売上": {k: sum((r["combos_ng0"] if ng0 and k in r["combos_ng0"] else r["c"])[k]) for k in r["c"]}, "手元": {k: (r["net_ng0"] if ng0 and k in r["net_ng0"] else r["net"])[k] for k in r["net"]}}
+            for what, t in T.items():
+                for x in t:
+                    for y in t:
+                        if x != y and all(p <= q for p, q in zip(x, y)):
+                            ok(t[y] >= t[x] - 0.06, f"{ym} {i} {what}{'・充電中の待機なし' if ng0 else ''}: 市場を足すと減る（{x} {t[x]} → {y} {t[y]}）")
+        for k in r["combos_ng0"]:
+            ok(sum(r["c"][k]) >= sum(r["combos_ng0"][k]) - 0.06 and r["net"][k] >= r["net_ng0"][k] - 0.06, f"{ym} {i} {k}: 充電中の待機を入れると減る")
 
 # 2. 頁は「試算する」へ送った（2026-12-27）。data.json だけが元の住所に残る
 import subprocess  # noqa: E402
