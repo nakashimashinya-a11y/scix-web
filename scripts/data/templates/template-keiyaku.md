@@ -19,22 +19,25 @@ zip: files/forms/keiyaku-all.zip | 蓄電所_売買契約書のひな形の1式.
 
 ## @files
 ### はじめに開く紙 | どの紙を使うかを、弁護士に確かめる前に
-- files/forms/keiyaku-00-tsukaikata.docx | 蓄電所の売買契約書_使い方.docx | どの紙がどの場面の物か、契約の前に決めておく10の事、【A】【B】の違い、だれに確かめるか、言葉の説明
+- files/forms/keiyaku-00-tsukaikata.docx | 蓄電所の売買契約書_使い方.docx | どの紙がどの場面の物か、契約の前に決めておく10の事、【A】【B】の違い、だれに確かめるか、言葉の説明 | 必須 | 場面に合わない紙を使わずに済みます
 ### 土地の契約 | 蓄電所を建てる土地を、買う時と借りる時
-- files/forms/keiyaku-01-tochi-baibai.docx | 土地1_蓄電所用地の売買契約書_解説つき.docx | 土地を買う時。条ごとの解説つき
-- files/forms/keiyaku-01-tochi-baibai-kinyu.docx | 土地1_蓄電所用地の売買契約書_記入用.docx | 同じ契約書の、解説の無い版
-- files/forms/keiyaku-02-tochi-kariru.docx | 土地2_蓄電所用地の賃貸借・地上権設定契約書_解説つき.docx | 土地を借りる時。条ごとの解説つき
-- files/forms/keiyaku-02-tochi-kariru-kinyu.docx | 土地2_蓄電所用地の賃貸借・地上権設定契約書_記入用.docx | 同じ契約書の、解説の無い版
+- files/forms/keiyaku-01-tochi-baibai.docx | 土地1_蓄電所用地の売買契約書_解説つき.docx | 土地を買う時。条ごとの解説つき | 場合による | 土地を買う時だけ
+- files/forms/keiyaku-01-tochi-baibai-kinyu.docx | 土地1_蓄電所用地の売買契約書_記入用.docx | 同じ契約書の、解説の無い版 | 場合による | 土地を買う契約書に、書き込む時だけ
+- files/forms/keiyaku-02-tochi-kariru.docx | 土地2_蓄電所用地の賃貸借・地上権設定契約書_解説つき.docx | 土地を借りる時。条ごとの解説つき | 場合による | 土地を借りる時だけ
+- files/forms/keiyaku-02-tochi-kariru-kinyu.docx | 土地2_蓄電所用地の賃貸借・地上権設定契約書_記入用.docx | 同じ契約書の、解説の無い版 | 場合による | 土地を借りる契約書に、書き込む時だけ
 ### 蓄電所の契約（本体） | 建つ前・完成させて渡す・もう建っている、の3つの段で分かれます
-- files/forms/keiyaku-03-kenri.docx | 本体1_権利等の売買契約書_解説つき.docx | まだ建っていない蓄電所の、権利と資料を売る時。条ごとの解説つき
-- files/forms/keiyaku-03-kenri-kinyu.docx | 本体1_権利等の売買契約書_記入用.docx | 同じ契約書の、解説の無い版
-- files/forms/keiyaku-04-kansei-watashi.docx | 本体2_完成させて渡す売買契約書_解説つき.docx | 売主が自分の計画で建て、完成させて渡す時。条ごとの解説つき
-- files/forms/keiyaku-04-kansei-watashi-kinyu.docx | 本体2_完成させて渡す売買契約書_記入用.docx | 同じ契約書の、解説の無い版
-- files/forms/keiyaku-05-dekiagari.docx | 本体3_できあがった物の売買契約書_解説つき.docx | もう建って、電力会社の線につながっている時。条ごとの解説つき
-- files/forms/keiyaku-05-dekiagari-kinyu.docx | 本体3_できあがった物の売買契約書_記入用.docx | 同じ契約書の、解説の無い版
+- files/forms/keiyaku-03-kenri.docx | 本体1_権利等の売買契約書_解説つき.docx | まだ建っていない蓄電所の、権利と資料を売る時。条ごとの解説つき | 場合による | まだ建っていない蓄電所の時だけ
+- files/forms/keiyaku-03-kenri-kinyu.docx | 本体1_権利等の売買契約書_記入用.docx | 同じ契約書の、解説の無い版 | 場合による | 権利の契約書に、書き込む時だけ
+- files/forms/keiyaku-04-kansei-watashi.docx | 本体2_完成させて渡す売買契約書_解説つき.docx | 売主が自分の計画で建て、完成させて渡す時。条ごとの解説つき | 場合による | 売主が完成させて渡す時だけ
+- files/forms/keiyaku-04-kansei-watashi-kinyu.docx | 本体2_完成させて渡す売買契約書_記入用.docx | 同じ契約書の、解説の無い版 | 場合による | 完成させて渡す契約書に、書き込む時だけ
+- files/forms/keiyaku-05-dekiagari.docx | 本体3_できあがった物の売買契約書_解説つき.docx | もう建って、電力会社の線につながっている時。条ごとの解説つき | 場合による | もう建っている蓄電所の時だけ
+- files/forms/keiyaku-05-dekiagari-kinyu.docx | 本体3_できあがった物の売買契約書_記入用.docx | 同じ契約書の、解説の無い版 | 場合による | できあがった物の契約書に、書き込む時だけ
 ### 市場に参加して動いている時 | 需給調整市場などで、もう売上が出ている蓄電所
-- files/forms/keiyaku-06-untenchu-tokuyaku.docx | 本体3に足す_運転中の特約_解説つき.docx | 売上と費用の分け方、市場の登録の引き継ぎ。本体3に足す紙。解説つき
-- files/forms/keiyaku-06-untenchu-tokuyaku-kinyu.docx | 本体3に足す_運転中の特約_記入用.docx | 同じ特約の、解説の無い版
+- files/forms/keiyaku-06-untenchu-tokuyaku.docx | 本体3に足す_運転中の特約_解説つき.docx | 売上と費用の分け方、市場の登録の引き継ぎ。本体3に足す紙。解説つき | 場合による | もう市場に出ている時だけ
+- files/forms/keiyaku-06-untenchu-tokuyaku-kinyu.docx | 本体3に足す_運転中の特約_記入用.docx | 同じ特約の、解説の無い版 | 場合による | 運転中の特約に、書き込む時だけ
+
+## @omomi
+「必須」は、はじめに開く「使い方」の1点だけです。契約書のひな形は、国の法律で決まった様式ではないので、「必須」はありません。使うかどうかは、弁護士に確かめて、使う人が決めます。
 
 ## @tldr
 - 土地の契約と、蓄電所の契約を分けています。税と免許の決まりが、土地と設備で違うためです。
