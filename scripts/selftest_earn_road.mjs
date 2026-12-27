@@ -313,8 +313,8 @@ for (const [url, lang, kind, slug] of PAGES) {
   const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
   const dl = lang === 'ja' ? 'ja' : 'en';
   // 図2（-areas）は北海道が押されている。図（-day）はいちばん新しい日にいちばん多い管区＝日ごとに替わるので、図の板で押されている札を読む
-  const on = slug === 'column-bess-earnings-areas' ? 0 : slug === 'column-bess-earnings-day' ? await p.eval(`[...document.querySelectorAll('#f56-day button.ab')].findIndex((b) => b.getAttribute('aria-pressed') === 'true')`) : -1;
-  if (slug === 'column-bess-earnings-day') ok(at + '図の板で管区が1つ押されている', on >= 0 && on < 9, String(on));
+  const on = slug === 'column-bess-earnings-areas' ? 0 : slug === 'column-bess-earnings-day' ? await p.eval(`+document.querySelector('#f56-day').getAttribute('data-a')`) : -1;
+  if (slug === 'column-bess-earnings-day') ok(at + '図に管区が1つ出ている', on >= 0 && on < 9, String(on));
   ok(at + '帯が1つ・印は earn-area', s.n === 1 && s.placement === 'earn-area', JSON.stringify(s));
   ok(at + (kind === 'col' ? '本文の箱の後ろ（ほかの頁の図より下）・すぐ後ろの同じ案内の箱は隠す・近い入口の箱は残る' : '「くわしく見る」の後ろ・文字の案内は隠す'), kind === 'col' ? (s.afterArt && s.thumbsFirst && (KEEP_CTA.has(url) ? !s.nextSame && s.nextShown : s.nextHidden) && s.entrances === true) : (s.prevMore && s.nextHidden && JSON.stringify(s.flmk) === '["none"]'), JSON.stringify(s));
   ok(at + '管区の札は全国＋9管区（決まった順・件数・選んだ札）', JSON.stringify(s.chips) === JSON.stringify(chipsWant(lang, 'normal', on)), JSON.stringify(s.chips));
@@ -399,9 +399,9 @@ for (const [url, lang] of [['/column-bess-earnings-day', 'ja'], ['/en/column-bes
   await p.eval(`document.querySelector('#f56-day .sim-map .sim-a[data-i="3"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
   s = await dayIs(p, 3);
   ok(`[${url}] 図の地図で中部を押すと、帯も中部`, s.area === 'chubu', s.area);
-  await p.eval(`document.querySelector('#f56-day button.ab[data-i="5"]').click()`);
+  await p.eval(`(() => { const x = document.querySelector('#f56-day .dy-a select'); x.selectedIndex = 5; x.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   s = await dayIs(p, 5);
-  ok(`[${url}] 図の札で関西を押すと、帯も関西`, s.area === 'kansai' && s.head === HEAD[lang](ALL[lang][6], N(DATA.normal, dl, 5)) && /catalog\/area\/kansai$/.test(s.goHref) && s.go === AREA_GO[lang](ALL[lang][6], N(DATA.normal, dl, 5)), JSON.stringify([s.area, s.head, s.go, s.goHref]));
+  ok(`[${url}] 図の板で関西を選ぶと、帯も関西`, s.area === 'kansai' && s.head === HEAD[lang](ALL[lang][6], N(DATA.normal, dl, 5)) && /catalog\/area\/kansai$/.test(s.goHref) && s.go === AREA_GO[lang](ALL[lang][6], N(DATA.normal, dl, 5)), JSON.stringify([s.area, s.head, s.go, s.goHref]));
   s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="8"]').click()`);
   ok(`[${url}] 帯の札で九州（図は関西のまま）`, s.area === 'kyushu' && (await p.eval(DAY_A)) === 5, s.area);
   await p.eval(`document.querySelector('#f56-day .dy-m .sim-prev').click()`);   // 前の月へ（図が描き直され、押されている札は関西のまま書き直される）
