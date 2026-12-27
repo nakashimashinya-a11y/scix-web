@@ -286,7 +286,8 @@ ol.sim-plan-l>li:nth-child(even){background:#FAFCFF}
 @media(min-width:1440px){:root{--sim-rail:180px}}
 /* 道の分だけ頁を右へ寄せる（幅いっぱいに広げる物は 100vw から --sim-rail を引く） */
 body{padding-left:var(--sim-rail)!important}
-@media(min-width:801px){figure.c56fig.c56big,nav.c56thumbs{width:min(1040px,calc(100vw - var(--sim-rail) - 64px))!important}}
+@media(min-width:801px){.c56top>h3.c56msgtop:has(+figure.c56big){width:min(1040px,calc(100vw - var(--sim-rail) - 64px));margin-left:50%;transform:translateX(-50%)}
+figure.c56fig.c56big,nav.c56thumbs{width:min(1040px,calc(100vw - var(--sim-rail) - 64px))!important}}
 /* --- 左の道（横1024以上） --- */
 @media(min-width:1024px){
 nav.sim-tabs{position:fixed;top:var(--sim-top);left:0;bottom:0;width:var(--sim-rail);box-sizing:border-box;z-index:900;overflow:hidden auto;scrollbar-width:none;background:var(--sim-navy);border:0;box-shadow:1px 0 0 rgba(11,21,48,.35)}
@@ -363,6 +364,7 @@ figure .sim-bd .sim-month select{min-height:36px;font-size:14.5px;border-width:1
 .sim-bd .sim-seg.col>button{min-height:42px;border-radius:0}
 .sim-bd .sim-seg.col>*+*{margin:-1.5px 0 0}
 .sim-bd .sim-seg.col>:first-child{border-radius:9px 9px 0 0}.sim-bd .sim-seg.col>:last-child{border-radius:0 0 9px 9px}
+.sim-bd .sim-preset>button:first-child{flex:0 0 58px}
 /* 9つの管区は 3×3 */
 .sim-bd .sim-seg.sim-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:none}
 .sim-bd .sim-seg.sim-areas>button{margin:0;padding:2px;border-radius:8px;font-size:13.5px}
@@ -675,6 +677,8 @@ html[lang="en"] .sim-bd .sim-seg.two2>button{padding:2px 1px;font-size:12px;lett
 .sim-dy .wx>span{display:inline}.sim-dy .wx>span+span::before{content:" · ";color:#9AA3B2}
 .sim-drawer .sim-dy :is(.dy-top,.mx,ul.ml,.dy-lg,.dy-sky){display:none!important}
 .sim-drawer .sim-dy .sim-ans{margin-bottom:5px}
+.sim-dy .dy-bid .dy-gslot{height:auto;min-height:50px}.sim-drawer .sim-dy .dy-bid .dy-gslot,.sim-drawer .sim-dy .sim-ans .b.k{display:none}
+.sim-bd :is(.dy-gk,.dy-gx){order:-1}
 .sim-drawer .sim-dy .dy-l{padding:5px 7px}
 }
 @media print{.sim-bd,.sim-dk{display:none!important}body{padding-left:0!important}nav.sim-tabs{display:none}}
