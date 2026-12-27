@@ -3812,7 +3812,7 @@ def why_rules_html(W, lang):
         if ahead:
             b.append('<p><span class="h">%s</span>%s</p>' % (esc("これから1週間" if J else "Next 7 days"), esc(ahead)))
         if href:
-            b.append('<p><a href="%s">%s</a></p>' % (href, esc(("くわしくは → " + pg[1]) if J else ("More → " + pg[2]))))
+            b.append('<p><a class="bt-go" href="%s">%s</a></p>' % (href, esc(("くわしくは → " + pg[1]) if J else ("More → " + pg[2]))))
         cards.append('<details class="fl-wu"><summary><b>%s</b><span class="ar">%s</span>%s</summary><div class="b">%s</div></details>' % (
             esc(title), esc("→ " + arrow), ('<span class="fl-wun%s">%s</span>' % (" z" if zero else "", esc(nsh))) if nsh else "", "".join(b)))
     if not cards:

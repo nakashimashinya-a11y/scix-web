@@ -473,8 +473,8 @@ def contact_market(lang: str) -> str:
 # (頁, 言葉, 途中の目印〔前に置く〕, 末尾の目印〔後に置く〕, 末尾の目印を探し始める所)
 # 2026-12-17: 途中の箱（cta-mid）は全部やめた＝途中の目印は None（中島「ナレッジの価値をなくしてまで広告しない」）。末尾のボタンだけ残す
 CTA_PAGES = [
-    ("en/knowledge.html", "en", None, 'href="/en/contact" class="cb">Contact Us →</a>', '<div class="cta">'),
-    ("zh-knowledge.html", "zh", None, '<a class="cta-btn" href="/zh-contact">申请保密演示文稿 →</a>', None),
+    ("en/knowledge.html", "en", None, 'href="/en/contact" class="cb">Contact us →</a>', '<div class="cta">'),
+    ("zh-knowledge.html", "zh", None, '<a class="cta-btn" href="/zh-contact">联系我们 →</a>', None),
     ("en/qa.html", "en", None, 'en/contact" class="cta-btn">Contact us →</a>', '<div class="cta-section">'),
     ("zh-qa.html", "zh", None, 'zh-contact" class="cta-btn">联系我们 →</a>', '<div class="cta-section">'),
     ("en/company.html", "en", None, 'href="/en/contact" class="btn-primary">Contact us →</a>', '<section class="cta" id="contact">'),

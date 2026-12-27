@@ -141,7 +141,7 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ "$(git rev-parse --ab
   fi
 fi
 
-# 管区ごとの、蓄電所の日ごとの売上と、その日の天気・太陽光（/research/bess-day/・売上シミュレーションの「1日」/column-bess-earnings-day が読む）。
+# 管区ごとの、蓄電所の日ごとの売上と、その日の天気・太陽光（/research/bess-day/・COLUMN 56-2 の図3 と /research/flash の地図の「1日」が読む）。
 # 2026-12-17 中島「先月いくら売り上げたかだけじゃなく、昨日の売上を出して」「全部の日にちを出す。…その日の天気・気温・太陽光の発電量・曜日とかだす。
 # これって先月じゃなくて昨日まで出せるよね毎日。」。数は作業域の launchd ai.scix.market-day（bin/market_day_context.py・market_day_earnings.py）が
 # 毎朝と昼すぎに state/market_day/ に昨日の分まで作る。ここは JSON に書き出して出すだけ（月の売上の数と合わない月があれば書き出しが止まる＝前の版のまま）。

@@ -80,7 +80,7 @@ more: Read more → [Is that “accepted” status real? — check the grid righ
 - **If you are buying** — projects that hold a connection study response are for sale on Chikudensho Market, open to view without registration: project name, prefecture and city, scale, voltage, how to buy, procedural stage, expected start of operation and photos. We show the distance to occupied buildings for each project.
   → [See projects on Chikudensho Market](https://dealroom.scix.co.jp/en)
 - **If you are selling** — we either buy the project ourselves or introduce you to a buyer. We take projects that hold a connection study response, rights with interconnection approval, and operating storage plants. We do not buy or lease land alone.
-  → [Request a free sale assessment](/en/contact)
+  → [Request a free sale valuation](/en/contact?intent=seller)
 
 ## @faq
 
