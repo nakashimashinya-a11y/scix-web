@@ -106,8 +106,20 @@
   (function () {
     var bd = document.querySelector('.sim-bd'), dk = document.querySelector('.sim-dk'), H = document.documentElement;
     if (!bd || !dk) return;
-    var fig = bd.closest('figure'), res = fig.querySelector('.sim-res'), txt = dk.querySelector('.x'), y0 = 0, narrow = window.matchMedia('(max-width:767px)');
-    var plain = !fig.matches('[data-sim-tool],[data-sim-day]');
+    var fig = bd.closest('.sim-w'), res = fig.querySelector('.sim-res'), txt = dk.querySelector('.x'), y0 = 0, narrow = window.matchMedia('(max-width:767px)');
+    var plain = !fig.matches('[data-sim-tool],[data-sim-day],.sim-page');
+    // 1枚の板を、頁の何か所かの段（.sim-w.sim-page・その段で効く物＝data-sim-use）で使う頁（市場リサーチの見通し）。段の外では、板は付いてこない
+    var zones = fig.matches('.sim-page') ? [].slice.call(document.querySelectorAll('.sim-w.sim-page')) : [fig], seen = [], zone = fig;
+    function enter(z) {
+      if (!z || !z.matches('.sim-page')) return;
+      zone = z; res = z.querySelector('.sim-res');
+      var use = (z.getAttribute('data-sim-use') || '').split(' ');
+      bd.querySelectorAll('.sim-g[data-g]').forEach(function (g) { g.hidden = use.indexOf(g.getAttribute('data-g')) < 0; });
+      // 広い画面は、板そのものを今の段の左へ移す（引き出しの時は画面の下に固定なので、動かさない）
+      var home = narrow.matches ? zones[0] : z, had = bd.contains(document.activeElement) ? document.activeElement : null;
+      if (bd.parentNode !== home) { home.insertBefore(bd, home.firstChild); if (had) had.focus({ preventScroll: true }); }
+      SIM.use = use; window.dispatchEvent(new Event('sim-zone'));
+    }
     SIM.dock = function (t) { txt.textContent = t; };
     // ほかの頁の図（毎月・中身）は、押してある札と月の字をそのまま並べる
     function now() {
@@ -121,19 +133,26 @@
       if (on === H.classList.contains('sim-drawer')) return;
       if (on) y0 = scrollY;
       H.classList.toggle('sim-drawer', on); dk.setAttribute('aria-expanded', on ? 'true' : 'false');
-      if (on) { window.scrollTo(0, Math.max(0, res.getBoundingClientRect().top + scrollY - 56)); bd.querySelector('.sim-x').focus({ preventScroll: true }); }
+      if (on) {
+        var t = res.getBoundingClientRect().top;
+        if (!fig.matches('.sim-page') || t > 120) window.scrollTo(0, Math.max(0, t + scrollY - 56));   // 段の長い頁は、いま見ている図のまま開く
+        bd.querySelector('.sim-x').focus({ preventScroll: true });
+      }
       else { if (Math.abs(scrollY - y0) > 40 && y0 < scrollY) window.scrollTo(0, y0); dk.focus({ preventScroll: true }); }
       window.dispatchEvent(new Event('sim-drawer'));
     }
     dk.addEventListener('click', function () { open(true); });
     bd.querySelector('.sim-x').addEventListener('click', function () { open(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && H.classList.contains('sim-drawer')) open(false); });
-    narrow.addEventListener('change', function () { if (!narrow.matches) { H.classList.remove('sim-drawer'); dk.setAttribute('aria-expanded', 'false'); } });
+    narrow.addEventListener('change', function () { enter(zone); if (!narrow.matches) { H.classList.remove('sim-drawer'); dk.setAttribute('aria-expanded', 'false'); } });
     // 帯は、図が見えている間だけ出す（読み物の所では、じゃまをしない）
-    if (window.IntersectionObserver) new IntersectionObserver(function (es) {
-      var on = es[es.length - 1].isIntersecting; dk.classList.toggle('away', !on); H.classList.toggle('sim-dkon', on && narrow.matches);
+    var io = window.IntersectionObserver && new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var k = seen.indexOf(e.target); if (k >= 0) seen.splice(k, 1); if (e.isIntersecting) seen.push(e.target); });
+      var on = seen.length > 0; if (on && seen.indexOf(res) < 0) enter(seen[0].closest('.sim-w')); dk.classList.toggle('away', !on); H.classList.toggle('sim-dkon', on && narrow.matches);
       if (!on && H.classList.contains('sim-drawer')) open(false);
-    }, { rootMargin: '-60px 0px -90px 0px' }).observe(res);
+    }, { rootMargin: '-60px 0px -90px 0px' });
+    if (io) zones.forEach(function (z) { io.observe(z.querySelector('.sim-res')); });
+    enter(fig);
   })();
 
   // ---- 開く所を開いた時に、中の図を正しい幅で描き直させる

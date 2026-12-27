@@ -284,6 +284,8 @@ ol.sim-plan-l>li:nth-child(even){background:#FAFCFF}
 @media(min-width:1101px){:root{--sim-top:44px}}
 @media(min-width:1024px){:root{--sim-rail:72px}}
 @media(min-width:1440px){:root{--sim-rail:180px}}
+/* 道の無い頁（板だけを使う頁＝市場リサーチ）は、寄せない */
+:root:not(:has(nav.sim-tabs)){--sim-rail:0px}
 /* 道の分だけ頁を右へ寄せる（幅いっぱいに広げる物は 100vw から --sim-rail を引く） */
 body{padding-left:var(--sim-rail)!important}
 @media(min-width:801px){figure.c56fig.c56big,nav.c56thumbs{width:min(1040px,calc(100vw - var(--sim-rail) - 64px))!important}}
@@ -414,12 +416,14 @@ html[lang="en"] .sim-tool .sim-ans .a{font-size:clamp(16.6px,1.3vw,22px)}
 }
 @media(min-width:768px){
 figure.c56fig.sim-w{display:block}
-.sim-on figure.c56fig.sim-w:not(.sim-off){display:grid;grid-template-columns:272px minmax(0,1fr);gap:0 16px;align-items:start}
+.sim-on :is(figure.c56fig,.sim-page).sim-w:not(.sim-off){display:grid;grid-template-columns:272px minmax(0,1fr);gap:0 16px;align-items:start}
+.sim-page>.sim-res{grid-column:2}
 .sim-on .sim-bd{position:sticky;top:calc(var(--sim-top) + 8px);max-height:calc(100vh - var(--sim-top) - 16px);overflow:hidden auto;overscroll-behavior:auto;scrollbar-width:thin}
 }
 @media(min-width:768px) and (max-width:1023px){
-.sim-on figure.c56fig.sim-w:not(.sim-off){grid-template-columns:248px minmax(0,1fr);gap:0 12px}
+.sim-on :is(figure.c56fig,.sim-page).sim-w:not(.sim-off){grid-template-columns:248px minmax(0,1fr);gap:0 12px}
 .sim-on .sim-bd{top:calc(var(--sim-top) + 62px);max-height:calc(100vh - var(--sim-top) - 70px)}
+.sim-on .sim-page>.sim-bd{top:calc(var(--sim-top) + 8px);max-height:calc(100vh - var(--sim-top) - 16px)}
 .sim-tool .sim-out{grid-template-columns:minmax(0,1fr)}
 .sim-tool .sim-mapbox{order:2;width:100%;max-width:380px;margin:0 auto}
 .sim-bd :is(.sim-month) button{flex-basis:32px!important}
@@ -521,8 +525,8 @@ html[lang^="zh"] .sim-tool .sim-map text.v{font-size:12.6px}
 .sim-dy .sim-ans .sp{display:inline-block}
 .sim-dy :is(.tg,.hol){display:inline-block;margin-left:7px;padding:0 9px;border-radius:999px;background:var(--sim-navy);color:#fff;font-size:12px;line-height:1.7;font-weight:800;font-style:normal;vertical-align:1px}
 .sim-dy .hol{background:#C81E1E}
-.mx{display:flex;height:11px;margin:5px 0 3px;border-radius:4px;overflow:hidden;background:#fff}
-.mx i{display:block;box-shadow:inset -1.5px 0 0 #fff}
+.sim-dy .mx{display:flex;height:11px;margin:5px 0 3px;border-radius:4px;overflow:hidden;background:#fff}
+.sim-dy .mx i{display:block;box-shadow:inset -1.5px 0 0 #fff}
 .sim-dy ul.ml{display:flex;flex-wrap:wrap;gap:0 14px;margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.6;color:#24304A}
 .sim-dy ul.ml li{margin:0;padding:0;white-space:nowrap}
 .sim-dy ul.ml li::before,.sim-dy ul.dy-sky li::before{content:none}
