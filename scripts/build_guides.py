@@ -366,6 +366,8 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
     # 冒頭
     lead = sec.get("@lead")
     head_desc = " ".join(x.strip() for x in lead if x.strip()) if lead else desc
+    # 冒頭の段の [字](住所) もリンクにする（字のまま出ていた・2026-12-27）。濃い地なので色は周りの字に合わせる
+    head_html = inline(head_desc, ctx).replace("<a ", '<a style="color:inherit;text-decoration:underline" ')
     h1_html = html.escape(h1) + (f'<br><em>{html.escape(d["h1_sub"])}</em>' if d.get("h1_sub") else "")
     tldr = blocks(sec.get("@tldr", []), ctx)
 
@@ -506,7 +508,7 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
       <time class="header-date" datetime="{d['published']}">{e(c['date_label'])} {date_disp}</time>{upd_html}
     </div>
     <h1>{h1_html}</h1>
-    <p class="header-desc">{e(head_desc)}</p>
+    <p class="header-desc">{head_html}</p>
   </div>
 </div>
 <div class="article-body">
