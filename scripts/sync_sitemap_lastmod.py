@@ -5,6 +5,12 @@ Run from the repo root after publishing or editing pages:
 
     python3 scripts/sync_sitemap_lastmod.py          # report only
     python3 scripts/sync_sitemap_lastmod.py --write  # apply
+    python3 scripts/sync_sitemap_lastmod.py --dated [--write]   # only pages that carry a JSON-LD dateModified
+
+`--dated` never falls back to the git date, so it is safe right after a site-wide
+sweep. The morning sync (scripts/sync_projects_json.sh) runs it before the commit:
+a page rebuilt by its generator keeps the generator's date, and a hand-made stamp in
+the sitemap would otherwise stay one step ahead of the page (2026-12-27).
 
 A page that carries a JSON-LD dateModified uses that date (so lastmod and
 dateModified stay identical; 2026-11-22). Pages without one fall back to the
@@ -37,8 +43,11 @@ def url_to_file(url: str) -> Path | None:
         return Path("index.html")
     if path == "/en":
         return Path("en/index.html")
-    candidate = Path(path.lstrip("/") + ".html")
-    return candidate if candidate.exists() else None
+    # /column-x -> column-x.html, /research/flash -> research/flash/index.html
+    for candidate in (Path(path.lstrip("/") + ".html"), Path(path.lstrip("/")) / "index.html"):
+        if candidate.exists():
+            return candidate
+    return None
 
 
 def modified_date(path: Path) -> str | None:
@@ -59,7 +68,7 @@ def git_date(path: Path) -> str | None:
 
 
 def main() -> int:
-    write = "--write" in sys.argv
+    write, dated = "--write" in sys.argv, "--dated" in sys.argv
     text = SITEMAP.read_text(encoding="utf-8")
     block = re.compile(
         r"(<loc>(?P<url>[^<]+)</loc>.*?<lastmod>)(?P<date>[^<]+)(</lastmod>)",
@@ -75,7 +84,7 @@ def main() -> int:
         if f is None:
             unresolved.append(url)
             return m.group(0)
-        new = modified_date(f) or git_date(f)
+        new = modified_date(f) or (None if dated else git_date(f))
         if not new or new == m.group("date"):
             return m.group(0)
         changes.append((url, m.group("date"), new))
