@@ -20,6 +20,7 @@
     function dayVal(yen) { return fm(C.sv, { v: tenth(yen) }).replace('¥−', '−¥'); }
     function moneyMan(man) { var s = man < 0 ? '−' : ''; return C.lang === 'en' ? s + '¥' + (Math.abs(man) / 100).toFixed(2) + 'M' : s + grp(man) + C.unit; }
     function yen(e) { return (e < 0 ? '−' : '') + fm(C.yen, { n: grp(e) }); }
+    function nb(t) { return (t.match(/.+?(?:・| · |$)/g) || []).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join(''); }      // 折れる所を、句の切れ目だけにする
     function pd(iso) { var q = iso.split('-'); return { y: +q[0], m: +q[1], d: +q[2] }; }
     function wd(iso) { var p = pd(iso); return (new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay() + 6) % 7; }
     function dt(iso, s) { var p = pd(iso); return fm(s, { y: p.y, m: p.m, d: p.d, w: C.wd[wd(iso)], MM: C.MM[p.m - 1], mm: C.MM[p.m - 1].slice(0, 3) }); }
@@ -43,10 +44,14 @@
 
     // ---------------- 選んだ市場の月: 元の月 M と同じ形に、計算ずみの1日（S）を入れ替える。m＝5桁（一次・複合・二次と三次・卸・容量）の入1切0、ng＝ネガポジをやる
     var KS = '0123456789ABCDEFGHIJKL', Z48 = []; for (var z4 = 0; z4 < 48; z4++) Z48.push(0);
+    // 内訳の元（円）[一次, 複合, 二次と三次, 卸, 待機の電気代]: 充電しながらの待機も、待機の代金と電気を買った代金に分かれている
+    function split(M, S, q) { var by = {}; S.days.forEach(function (d) { by[d.d] = d; }); return M.days.filter(function (x) { return by[x.d]; }).map(function (x) { return by[x.d].a.map(function (t) { return q < 0 ? [0, 0, 0, 0, 0] : t.k[KS.indexOf(t.i.charAt(q))][4]; }); }); }
+    function hasN(M, j, a) { return /[a-e]/.test(M.days[j].a[a][0]); }
     function conv(M, S, m, ng) {
       var key = m.slice(0, 4), cap = m.charAt(4) === '1', n0 = S.sets_ng0.indexOf(key), q = !ng && n0 >= 0 ? 15 + n0 : S.sets.indexOf(key), by = {}, o = {}, k;
       S.days.forEach(function (d) { by[d.d] = d; });
       for (k in M) o[k] = M[k];
+      o.bk = split(M, S, q);
       if (!cap) o.cap_man = {};
       o.days = M.days.filter(function (x) { return by[x.d]; }).map(function (x) {
         return { d: x.d, hol: x.hol, a: x.a.map(function (y, i) {
@@ -59,9 +64,11 @@
     // 全部の市場に出した時とのちがい（v・w＝円）
     function cmp(v, w, f) { var g = v - w; return '<span class="sp cp">' + (rnd(Math.abs(g) / f) ? esc(fm(g < 0 ? C.less : C.more, { v: f > 1000 ? moneyMan(rnd(Math.abs(g) / 1e4)) : dayVal(Math.abs(g)) })) + (g > 0 ? '<small>' + esc(C.few) + '</small>' : '') : esc(C.same)) + '</span>'; }
     // ---------------- 答え（1日）と内訳の棒
-    // 足すとその日の売上になる: 待機の代金・充電しながらの待機・電気の売り買い・容量市場の1日ぶん・待機のための電気代
+    // 足すとその日の売上になる: 待機の代金・電気の売り買い（売った額−買った額）・容量市場の1日ぶん・待機のための電気代
+    // 充電しながら待機した日は、内訳の元（M.bk）が要る。無い時だけ「充電しながらの待機」を1つの物として出す
     function mix(M, j, a) {
       var x = M.days[j].a[a], y = [0, 0, 0], tot = 0, cap = Math.round((M.cap_man[C.jn[a]] || 0) * 1e4 / nDays(M.ym)), k, c;
+      if (M.bk) { k = M.bk[j][a]; return [{ t: C.mx[0], c: C.mc[0], y: k[0] + k[1] + k[2] }, { t: C.mx[2], c: C.mc[1], y: k[3] }, { t: C.mx[3], c: C.mc[2], y: x[2] - k[0] - k[1] - k[2] - k[3] - k[4] }, { t: C.mx[4], c: C.mc[3], y: k[4] }]; }
       for (k = 0; k < 48; k++) { c = x[0].charAt(k); y[neg(c) ? 1 : pi(c) >= 0 ? 0 : 2] += x[1][k]; tot += x[1][k]; }
       return [{ t: C.mx[0], c: C.mc[0], y: y[0] }, { t: C.mx[1], c: C.mc[0], p: 1, y: y[1] }, { t: C.mx[2], c: C.mc[1], y: y[2] }, { t: C.mx[3], c: C.mc[2], y: cap }, { t: C.mx[4], c: C.mc[3], y: x[2] - tot - cap }];
     }
@@ -114,7 +121,7 @@
     // 触れた30分の中身（決まった1か所に出す）
     function slotHTML(M, j, a, k, isBest, P) {
       var x = M.days[j].a[a], c = x[0].charAt(k);
-      return '<b class="t">' + hm(k) + '〜' + hm(k + 1) + '</b><span>' + sw(col(c), neg(c)) + esc(act(c)) + '</span><span class="e">' + esc(C.t_earn) + ' <b>' + esc(yen(x[1][k])) + '</b></span>' + (P ? '<span>' + esc(C.t_price) + ' <b>' + esc(fm(C.kwh, { v: String(P[k]) })) + '</b></span>' : '') + (isBest ? '<small>' + esc(C.best) + '</small>' : '');
+      return '<b class="t">' + hm(k) + '〜' + hm(k + 1) + '</b><span>' + sw(col(c), neg(c)) + esc(act(c)) + '</span><span class="e">' + esc(C.t_earn) + ' <b>' + esc(yen(x[1][k])) + '</b>' + (neg(c) ? esc(C.paid) : '') + '</span>' + (P ? '<span>' + esc(C.t_price) + ' <b>' + esc(fm(C.kwh, { v: String(P[k]) })) + '</b></span>' : '') + (isBest ? '<small>' + esc(C.best) + '</small>' : '');
     }
     // ---------------- 天気
     var WI = { s: '<circle cx="16" cy="16" r="6.5" fill="#F59E0B"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>',
@@ -233,7 +240,7 @@
     function monOpts(ms, ym) { return ms.map(function (m) { return '<option value="' + m + '"' + (m === ym ? ' selected' : '') + '>' + esc(dt(m + '-01', C.mopt)) + '</option>'; }).join(''); }
     function fills(M, j) { var v = vals(M, j), hi = Math.max.apply(null, v), lo = Math.min.apply(null, v), A = [249, 227, 240], B = [176, 36, 126]; return v.map(function (x) { var t = hi > lo ? (x - lo) / (hi - lo) : 0; return '#' + A.map(function (c, k) { return ('0' + rnd(c + (B[k] - c) * t).toString(16)).slice(-2); }).join('').toUpperCase(); }); }
     [['rnd', rnd], ['fm', fm], ['dt', dt], ['hm', hm], ['esc', esc], ['col', col], ['neg', neg], ['act', act], ['sw', sw], ['dayVal', dayVal], ['yen', yen], ['vals', vals], ['sum', sum], ['mix', mix], ['top', top], ['best', best], ['rank', rank], ['ansHTML', ansHTML], ['monHTML', monHTML], ['chart', chart], ['slotHTML', slotHTML], ['skyHTML', skyHTML],
-      ['barsHTML', barsHTML], ['gridHTML', gridHTML], ['rowsHTML', rowsHTML], ['dayOpts', dayOpts], ['monOpts', monOpts], ['fills', fills], ['scale', scale], ['conv', conv], ['kn', kn], ['topOf', topOf], ['yn', yn], ['bidDay', bidDay], ['bidAns', bidAns], ['bidGrid', bidGrid], ['bidSide', bidSide], ['bidCell', bidCell]].forEach(function (x) { K[x[0]] = x[1]; });
+      ['barsHTML', barsHTML], ['gridHTML', gridHTML], ['rowsHTML', rowsHTML], ['dayOpts', dayOpts], ['monOpts', monOpts], ['fills', fills], ['scale', scale], ['conv', conv], ['split', split], ['hasN', hasN], ['nb', nb], ['kn', kn], ['topOf', topOf], ['yn', yn], ['bidDay', bidDay], ['bidAns', bidAns], ['bidGrid', bidGrid], ['bidSide', bidSide], ['bidCell', bidCell]].forEach(function (x) { K[x[0]] = x[1]; });
     return K;
   }
   if (typeof document === 'undefined') { module.exports = kit; return; }      // node（焼く時・試験）
@@ -310,7 +317,7 @@
       var y = isY(), f = K.fills(M, j), foc = document.activeElement, fj = foc && foc.classList && foc.classList.contains('cb') ? foc.getAttribute('data-j') : null, F = plain() ? null : raw, z = none();
       hov = -1; if (mode === 2 && B) price0();
       board(y);
-      $('.dy-cap').textContent = mode === 2 ? C.bcap : C.cap; $('.dy-sub').textContent = mode === 2 ? C.bsub : K.fm(C.sub, { k: st.m === PRE[0] ? C.k_all : C.k_some });
+      $('.dy-cap').textContent = mode === 2 ? C.bcap : C.cap; $('.dy-sub').innerHTML = K.nb(mode === 2 ? C.bsub : K.fm(C.sub, { k: st.m === PRE[0] ? C.k_all : C.k_some }));
       $('.sim-ans').innerHTML = z ? '<p class="a">' + K.esc(C.nomk) + '</p>' : mode === 2 ? K.bidAns(B, bt(), a, bid.q, bid.x) : mode ? K.monHTML(M, a, F) : K.ansHTML(M, j, a, idx.last, y, F);
       R.classList.toggle('mon', mode === 1); one.hidden = !!mode || z; mon.hidden = mode !== 1 || z; own.hidden = mode !== 2; all.hidden = mode === 2 || z;
       if (mode === 2) drawBid();
@@ -330,10 +337,14 @@
     // na＝管区・ym＝月・want＝日の番号（YYYY-MM-DD の日。無い日はその月の最後の日）。先に要るファイルを読み、全部そろってから替える
     function go(na, ym, want, quiet) {
       var me = ++busy, md = mode, m = st.m, ng = st.ng, pl = plain(); R.setAttribute('aria-busy', 'true');
-      return Promise.all([get(ym), pl ? null : get('sim/' + ym), md === 2 ? get('sim/' + ym + '-bid') : null]).then(function (x) {
+      return get(ym).then(function (d) {      // 充電しながら待機した日が在る月は、内訳を分けるために sim/ も読む（読めなければ、分けずに出す）
+        var ng1 = pl && md === 0 && d.days.some(function (x) { return /[a-e]/.test(x.a[na][0]) && (+x.d.slice(8) === want || want > 31); });
+        return Promise.all([d, !pl ? get('sim/' + ym) : ng1 && !d.bk ? get('sim/' + ym).catch(function () { return null; }) : null, md === 2 ? get('sim/' + ym + '-bid') : null]);
+      }).then(function (x) {
         if (me !== busy) return false;      // 後から押した方だけを描く
         var n, d;
         if (!M || raw !== x[0] || M.key !== m + ng) { d = pl ? x[0] : K.conv(x[0], x[1], m, ng); d.key = m + ng; if (pl) d.key = m + true; raw = x[0]; } else d = M;
+        if (pl && x[1] && !x[0].bk && x[1].days.length === x[0].days.length) x[0].bk = K.split(x[0], x[1], x[1].sets.indexOf('1111'));
         if (md === 2) B = x[2];
         n = d.days.length - 1; d.days.forEach(function (y, q) { if (+y.d.slice(8) === want) n = q; });
         if (!M || M.ym !== d.ym || n !== j) k = -1;

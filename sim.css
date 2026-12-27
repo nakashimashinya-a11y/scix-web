@@ -510,6 +510,7 @@ html[lang="en"] .sim-dy .sim-bd .sim-g.in>.sim-lb{min-width:3.4em}
 html[lang^="zh"] .sim-tool .sim-map text.v{font-size:12.6px}
 .dy-top{display:flex;align-items:center;gap:5px 14px;margin:0 0 6px}
 .dy-top .c56cap{margin:0!important}
+.dy-sub>span{display:inline-block}
 .dy-mode{flex:none;box-shadow:none}
 .dy-mode>button{min-height:36px!important;padding:3px 14px!important;font-size:14px!important;border-width:1.5px!important;white-space:nowrap}
 .sim-dy .sim-ans{margin:0 0 8px;padding:5px 14px 7px}
