@@ -502,10 +502,10 @@ def notes(lang, F1, E, Jx):
         kind = ("土日・祝日" if F1["off"] else "平日") if J else ("weekends and holidays" if F1["off"] else "weekdays")
         if J:
             n["1"] = "%sの分です。値段と、電気を使う量の両方が公表された、いちばん新しい日を出しています。" % F1["day"] + (
-                "「ふだん」は、その前の%d日のうち%sの%d日で、同じ時刻の値段の真ん中を取った値です。" % (USUAL_DAYS, kind, F1["un"]) if F1["un"] else "") + "1万kW は、家庭およそ3,000軒が同時に使う電気の大きさです（目安）。"
+                "「ふだん」は、その前の%d日のうち%sの%d日で、同じ時刻の値段の真ん中を取った値です。" % (USUAL_DAYS, kind, F1["un"]) if F1["un"] else "") + "1万kW は、平均的な家およそ2万2,000軒が、ならして使う電気の大きさです（環境省の統計から当社が計算）。"
         else:
             n["1"] = "%s: the latest day for which both prices and electricity use have been published. " % F1["day"] + (
-                "“Usual” is the middle price at the same time of day on the %d %s in the 14 days before. " % (F1["un"], kind) if F1["un"] else "") + "1 GW is roughly what 300,000 homes use at the same moment (a rough guide)."
+                "“Usual” is the middle price at the same time of day on the %d %s in the 14 days before. " % (F1["un"], kind) if F1["un"] else "") + "1 GW is roughly the electricity 2.2 million average homes in Japan use, spread evenly over the year (our calculation from Ministry of the Environment statistics)."
     for k, F in (("e", E), ("j", Jx)):
         if not F:
             continue
