@@ -91,9 +91,9 @@ figure.sim-v .fl-ln svg{position:absolute;inset:0;height:100%}
 .fl-v .sim-card .h{flex-wrap:wrap}
 .fl-line .hd{font-size:12px}
 #more svg.fl-svg text[font-size="10"]{font-size:11.5px}#more svg.fl-svg text:is([font-size="10.5"],[font-size="11"]){font-size:12px}
-.fl-mg:has(>svg[aria-label^="Calendar"]){overflow-x:auto}.fl-mg>svg[aria-label^="Calendar"]{min-width:430px}
 figure .fl-xs>svg,.fl-mg .fl-xs>:is(svg,img){min-width:var(--xs,620px)}
 }
-@media(max-width:389px){.fl-mg{overflow-x:auto}.fl-mg>svg{min-width:362px}}
+@media(max-width:389px){:is(.fl-mg,.fl-hl:not(.fl-wide)){overflow-x:auto}:is(.fl-mg,.fl-hl:not(.fl-wide))>svg{min-width:362px}}
+@media(max-width:767px){.fl-mg:has(>svg[aria-label^="Calendar"]){overflow-x:auto}.fl-mg>svg[aria-label^="Calendar"]{min-width:430px}}
 @media(prefers-reduced-motion:reduce){.fl-v .sim-a{transition:none}}
 @media print{.fl-more>summary{display:none}}

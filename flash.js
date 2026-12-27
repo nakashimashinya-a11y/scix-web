@@ -134,7 +134,7 @@
     $('.sim-keys').innerHTML = keys(c, s);
     $('.fl-w').innerHTML = '<b>' + esc(c === 'j' ? t.why_j : t.why) + '</b> <span>' + esc(c === 'j' ? t.mech_j : (D.why[c] || {})[s] || t.mech) + '</span>';
     line(move);
-    root.setAttribute('data-ready', '1');
+    root.setAttribute('data-area', s); root.setAttribute('data-ready', '1');      // data-area は、頁の終わりの帯（/earn-road.js）が読む
   }
   function start() {
     if (D) return true;
