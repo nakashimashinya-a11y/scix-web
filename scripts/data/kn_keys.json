@@ -27,7 +27,7 @@
  "column-lda": {"ja": ["20年", "決まった収入が入る仕組み"], "en": ["20 years", "How the fixed income works"], "zh": ["20年", "固定收入的机制"]},
  "column-merchant": {"ja": ["20%", "LDA の落札率"], "en": ["20%", "LDA award rate"], "zh": ["20%", "LDA 的中标率"]},
  "column-noise": {"ja": ["40〜65dB", "夜の規制の値（区域ごと）"], "en": ["40–65 dB", "Night-time limits by zone"], "zh": ["40〜65dB", "各区域的夜间标准"]},
- "column-nonfirm": {"ja": ["3番目", "混んだ時に止める、蓄電池の放電の順番"], "en": ["third", "Battery discharging in the order of stopping"], "zh": ["第3", "拥堵时停止的顺序里，储能放电的位置"]},
+ "column-nonfirm": {"ja": ["1番目か3番目", "混んだ時に止める、蓄電池の放電の順番"], "en": ["first or third", "Battery discharging in the order of stopping"], "zh": ["第1或第3", "拥堵时停止的顺序里，储能放电的位置"]},
  "column-options": {"ja": ["3つ", "回答を取って事業にしない時"], "en": ["Three", "options if you won't build"], "zh": ["3个选项", "取得答复但不推进时"]},
  "column-pricing": {"ja": ["系統権", "値段は何で決まるか"], "en": ["Grid rights", "what sets their price"], "zh": ["系统权", "价格由什么决定"]},
  "column-revenue": {"ja": ["3つ", "卸・需給調整・容量の市場を重ねる"], "en": ["Three", "markets stacked: JEPX, balancing, capacity"], "zh": ["三个市场", "批发、调整力、容量的组合"]},
