@@ -1723,28 +1723,3 @@ html body .bt-areas label:has(input:checked)::before{content:"✓"}
 html body .bt-areas label:focus-within{outline:3px solid #C2560A;outline-offset:2px}
 html body label.consent{align-items:center;min-height:44px;cursor:pointer}
 html body label.consent input{width:24px;height:24px;margin:0;cursor:pointer}
-
-/* ======================================================
-   操作盤の箱（sim-panel）— 市場リサーチの見通し（/research/flash）が使う分だけ。
-   売上ラボ（/column-bess-earnings*）の部品は /sim.css（頁から中身の印つきの住所で読む）。ここには足さない。
-   ====================================================== */
-:root{--sim-navy:#1F2A48;--sim-blue:#1D4ED8;--sim-line:#7EA2EE;--sim-soft:#EAF1FF}
-.sim-panel{display:none;margin:4px 0 14px;border:2px solid var(--sim-navy);border-radius:14px;background:#fff;box-shadow:0 8px 22px rgba(31,42,72,.13);font-family:var(--m-cjk);color:var(--sim-navy);text-align:left}
-.c56js>.sim-panel,.sim-js>.sim-panel{display:block}
-.sim-panel-h{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;padding:7px 14px;background:var(--sim-navy);color:#fff;border-radius:11px 11px 0 0}
-.sim-panel-h b{font-size:15px;line-height:1.4;font-weight:800;color:#fff}
-.sim-panel-h b::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;border-radius:50%;border:3px solid #7FB0FF;box-sizing:border-box;background:#fff;vertical-align:-1px}
-.sim-panel-h span{font-size:13px;line-height:1.5;color:#DCE7FD}
-.sim-panel-b{padding:12px 14px 14px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end}
-.sim-lb{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 6px;font-size:14px;line-height:1.4;font-weight:800;color:var(--sim-navy)}
-.sim-lb small{font-size:12px;font-weight:700;color:#4A5568}
-.sim-lb .no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:7px;border-radius:50%;background:var(--sim-navy);color:#fff;font:700 12px/1 var(--m-num,sans-serif)}
-.sim-f{min-width:0}
-.sim-panel :is(button,select,input):focus-visible{outline:3px solid #C2560A;outline-offset:2px}
-@media(max-width:700px){
-.sim-panel{margin:2px 0 10px;border-radius:12px}
-.sim-panel-h{padding:5px 11px;border-radius:9px 9px 0 0;gap:0 9px}.sim-panel-h b{font-size:14px}.sim-panel-h span{font-size:11.5px}
-.sim-panel-b{padding:9px 9px 11px;gap:10px}.sim-f{flex:1 1 100%}
-.sim-lb{margin:0 0 4px;font-size:13px}.sim-lb .no{display:none}
-}
-@media print{.sim-panel{display:none!important}}
