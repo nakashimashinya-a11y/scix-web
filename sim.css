@@ -528,7 +528,7 @@ html[lang^="zh"] .sim-tool .sim-map text.v{font-size:12.6px}
 .sim-dy .sim-ans .sp{display:inline-block}
 .sim-dy .sim-res :is(.tg,.hol){display:inline-block;margin-left:7px;padding:0 9px;border-radius:999px;background:var(--sim-navy);color:#fff;font-size:12px;line-height:1.7;font-weight:800;font-style:normal;vertical-align:1px}
 .sim-dy .sim-res .hol{background:#C81E1E}
-.sim-dy .mx{display:flex;height:11px;margin:5px 0 3px;border-radius:4px;overflow:hidden;background:#fff}
+.sim-dy .mx{display:flex;height:11px;margin:5px 0 3px;border-radius:4px;overflow:hidden;background:#fff}.sim-dy .mx[hidden]{display:none}
 .sim-dy .mx i{display:block;box-shadow:inset -1.5px 0 0 #fff}
 .sim-dy ul.ml{display:flex;flex-wrap:wrap;gap:0 14px;margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.6;color:#24304A}
 .sim-dy ul.ml li{margin:0;padding:0;white-space:nowrap}
@@ -557,6 +557,7 @@ html[lang^="zh"] .sim-tool .sim-map text.v{font-size:12.6px}
 .sim-dy .sim-ans .cp small{font-size:12px;font-weight:600;color:#4A5568}
 .sim-dy .sim-ans .w{font-size:16px;font-weight:700}
 .sim-dy .sim-ans .b.k{font-size:12.5px;color:#4A5568}
+.sim-dy .sim-ans .w{margin-top:3px!important;font-size:12.5px;line-height:1.5;font-weight:600;color:#24304A}
 .dy-ch .yx i{position:absolute;right:6px;font-style:normal;transform:translateY(-50%);white-space:nowrap}
 .dy-ch .pl{position:relative;cursor:crosshair;touch-action:pan-y;border-radius:4px}
 .dy-ch .pl:focus-visible,.gp:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
@@ -610,7 +611,7 @@ html[lang^="zh"] .gt{grid-template-columns:74px minmax(0,1fr) 164px}
 .gb i{position:relative;text-align:right}
 .gb s{position:absolute;left:0;top:2px;bottom:2px;display:block;width:calc((100% - 68px)*var(--w));background:#DFA9CB;border-radius:0 3px 3px 0;text-decoration:none}
 .gb .on s{background:#B0247E}
-.gb b{position:relative}
+.gb b{position:relative}.gb b.mi{color:#B42318}
 .gq{height:42px;margin-top:5px;border:1px solid #E3EAF6}
 .gt .gs,.gt .gs2{margin-top:5px;line-height:1.35}
 .dy-mon .dy-lg{margin-top:7px!important}
@@ -666,7 +667,7 @@ html[lang="en"] .sim-bd .sim-seg.two2>button{padding:2px 1px;font-size:12px;lett
 .dy-ch{grid-template-columns:minmax(0,1fr)}
 .dy-ch .yx{position:absolute;z-index:1;pointer-events:none;width:calc(100% - 40px)}
 .dy-ch{position:relative}.dy-ch>span,.dy-ch .yx b{display:none}
-.dy-ch .yx{inset:0 auto 17px 0;width:auto}.dy-ch .yx i{left:1px;right:auto;padding:0 3px;background:rgba(255,255,255,.82);border-radius:3px;transform:translateY(-100%)}
+.dy-ch .yx{inset:0 auto 17px 0;width:auto}.dy-ch .yx i{left:1px;right:auto;padding:0 3px;color:#24304A;font-weight:600;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff;transform:translateY(-100%)}
 .dy-ch .yx i:last-child{display:none}
 .sim-dy .hx i:nth-child(even){display:none}
 .sim-dy :is(.dy-slot,.dy-gslot){gap:0 10px;align-content:center;height:68px;box-sizing:border-box}

@@ -75,8 +75,17 @@
     function mixHTML(M, j, a) {
       var L = mix(M, j, a).filter(function (x) { return rnd(Math.abs(x.y) / 100); }), up = 0;
       L.forEach(function (x) { if (x.y > 0) up += x.y; });
-      return '<div class="mx" aria-hidden="true">' + L.filter(function (x) { return x.y > 0; }).map(function (x) { return '<i style="width:' + (x.y / up * 100).toFixed(2) + '%;background:' + (x.p ? 'repeating-linear-gradient(45deg,' + x.c + ' 0 3.6px,rgba(255,255,255,.7) 3.6px 6px)' : x.c) + '"></i>'; }).join('') + '</div>' +
+      return (up ? '<div class="mx" aria-hidden="true">' : '<div class="mx" hidden>') + L.filter(function (x) { return x.y > 0; }).map(function (x) { return '<i style="width:' + (x.y / up * 100).toFixed(2) + '%;background:' + (x.p ? 'repeating-linear-gradient(45deg,' + x.c + ' 0 3.6px,rgba(255,255,255,.7) 3.6px 6px)' : x.c) + '"></i>'; }).join('') + '</div>' +
         '<ul class="ml">' + L.map(function (x) { return '<li>' + sw(x.c, x.p) + esc(x.t) + ' <b>' + esc(dayVal(x.y)) + '</b></li>'; }).join('') + '</ul>';
+    }
+    // 電気の売り買いがマイナスの日に、訳を1行。前の日の値段で同じ時間に売り買いしたら黒字だった日（＝当てが外れた日）だけに出す。ほかの訳の日・前の日の値段が無い日には出さない
+    // Y＝前の日の30分ごとの値段。1回の充電で買う電気は、1回に売れる電気の 1.25〜1.27倍（充電と送電で減る分）なので、多い方で見る
+    function trade(M, j, a) { var x = M.days[j].a[a], s = 0, k; if (M.bk) return M.bk[j][a][3]; if (hasN(M, j, a)) return 0; for (k = 0; k < 48; k++) if ('CD'.indexOf(x[0].charAt(k)) >= 0) s += x[1][k]; return s; }
+    function lossy(M, j, a) { var t = trade(M, j, a); return t < 0 && rnd(-t / 1000) > 0; }
+    function lossHTML(M, j, a, Y) {
+      var c = M.days[j].a[a][0], s = 0, k, q; if (!Y || !lossy(M, j, a)) return '';
+      for (k = 0; k < 48; k++) { q = c.charAt(k); if (q === 'D') s += Y[k]; else if (q === 'C' || neg(q)) s -= Y[k] * 1.271; }
+      return s > 0 ? '<p class="w">' + esc(C.loss) + '</p>' : '';
     }
     function ansHTML(M, j, a, last, isY, F) {
       var x = M.days[j], r = rank(M, j, a), h = holN(x), av = sum(M, a) / M.days.length;
@@ -90,9 +99,9 @@
         '<p class="b">' + esc(fm(C.mhi, { d: dt(M.days[hi].d, C.md), v: dayVal(v[hi]) })) + '<span class="sp">' + esc(fm(C.mlo, { d: dt(M.days[lo].d, C.md), v: dayVal(v[lo]) })) + '</span>' + (F ? cmp(sum(M, a), sum(F, a), 1e4) : '') + '</p>';
     }
     // ---------------- 1日の図（同じ時刻の目盛りで重ねる: していた事の帯・30分ごとの稼ぎの棒）
-    // 棒の目盛りは、その管区のその月の毎日で同じ（日を替えると、多い日と少ない日のちがいが棒の高さで分かる）
+    // 棒のいちばん上は、その管区のその月の最高で同じ（日を替えると、多い日と少ない日のちがいが棒の高さで分かる）
     function scale(M, a) { var mp = 1, mn = 0; M.days.forEach(function (x) { x.a[a][1].forEach(function (e) { if (e > mp) mp = e; if (-e > mn) mn = -e; }); }); return { mp: mp, mn: mn }; }
-    // 上（稼ぎ）と下（充電に払った分）で TH を分け合う: 下が大きい月は、0の線が上へ動く
+    // 上（稼ぎ・その月の最高まで）と下（その日に充電で払った分だけ）で TH を分け合う。払った分の無い日は、下を空けない
     var TH = 120, BH = 24, GAP = 7, PH = 30;      // PH＝電気の値段の線の高さ
     function ticks(mp, s) { var S = [5000, 10000, 20000, 50000, 100000, 200000, 500000, 1e6], i = 0, t = [], v; while (i < S.length - 1 && (mp / S[i] > 3.3 || S[i] * s < 17)) i++; for (v = S[i]; v <= mp; v += S[i]) t.push(v); return t; }
     function tickS(v) { return C.lang === 'en' ? '¥' + grp(v / 1000) + 'k' : fm(C.tick, { v: v / 1e4 }); }
@@ -103,7 +112,7 @@
       return o + (pat ? '<path fill="url(#dy-st)" d="' + pat + '"/>' : '');
     }
     function chart(M, j, a, P) {
-      var x = M.days[j].a[a], S = scale(M, a), s = TH / (S.mp + S.mn), T = ticks(S.mp, s), z = BH + GAP + PH + GAP + S.mp * s, H = z + Math.max(S.mn * s, 4), g = '', o, seg = {}, k, e, h, c, q, pc = function (y) { return (y / H * 100).toFixed(2) + '%'; }, hi = P ? Math.max.apply(null, P.concat(0)) : 0, w = BH + GAP + PH, l = '';
+      var x = M.days[j].a[a], S = scale(M, a), low = Math.max(0, -Math.min.apply(null, x[1])), s = TH / (S.mp + low), T = ticks(S.mp, s), z = BH + GAP + PH + GAP + S.mp * s, H = z + Math.max(low * s, 4), g = '', o, seg = {}, k, e, h, c, q, pc = function (y) { return (y / H * 100).toFixed(2) + '%'; }, hi = P ? Math.max.apply(null, P.concat(0)) : 0, w = BH + GAP + PH, l = '';
       for (k = 0; k <= 24; k += 3) g += 'M' + k * 20 + ' 0v' + H;
       T.forEach(function (t) { g += 'M0 ' + fx(z - t * s) + 'h480'; });
       H = Math.round(H); z = +z.toFixed(1); o = '<svg viewBox="0 0 480 ' + H + '" height="' + H + '" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="' + g + '"/>' + paths(x[0], function (i) { return 'M' + (i * 10 + 0.4) + ' 0h9.2v' + BH + 'h-9.2z'; });
@@ -158,7 +167,7 @@
           cnt[k] = cnt[k] || {}; cnt[k][q] = (cnt[k][q] || 0) + 1;
         }
         lab += '<i class="' + (wcls(x.d, x.hol) + (r === j ? ' on' : '')).trim() + '">' + esc(dt(x.d, C.gday)) + '</i>';
-        bar += '<i' + (r === j ? ' class="on"' : '') + '><s style="--w:' + (Math.max(v[r], 0) / mx).toFixed(3) + '"></s><b>' + esc(dayVal(v[r])) + '</b></i>';
+        bar += '<i' + (r === j ? ' class="on"' : '') + '><s style="--w:' + (Math.max(v[r], 0) / mx).toFixed(3) + '"></s><b' + (v[r] < 0 ? ' class="mi"' : '') + '>' + esc(dayVal(v[r])) + '</b></i>';
       });
       for (q in seg) g += '<path fill="' + q + '" d="' + seg[q] + '"/>';
       ord = C.pc.concat([C.cd, C.cc, C.ci]);
@@ -218,7 +227,7 @@
           ov += '<u style="left:' + ((X.b[r][0] - .5) / T * 100).toFixed(2) + '%;top:' + ((r + .5) / n * 100).toFixed(2) + '%"></u>';
         }
         lab += '<i class="' + (wcls(d.d, 0) + (r === t ? ' on' : '')).trim() + '">' + esc(dt(d.d, C.gday)) + '</i>';
-        bar += '<i' + (r === t ? ' class="on"' : '') + '><s style="--w:' + (Math.max(v, 0) / top1).toFixed(3) + '"></s><b>' + esc(e.st ? '—' : by ? e.p + '%' : dayVal(e.y)) + '</b></i>';
+        bar += '<i' + (r === t ? ' class="on"' : '') + '><s style="--w:' + (Math.max(v, 0) / top1).toFixed(3) + '"></s><b' + (v < 0 ? ' class="mi"' : '') + '>' + esc(e.st ? '—' : by ? e.p + '%' : dayVal(e.y)) + '</b></i>';
       });
       for (c in seg) g += '<path fill="' + c + '" d="' + seg[c] + '"/>';
       return '<div class="gt bd' + (by ? ' sh' : '') + '" style="--n:' + n + '"><span></span>' + prAx(T) + '<span class="gh">' + esc(fm(by ? C.b_colp : C.b_coly, { x: yn(x) })) + '</span>' +
@@ -239,7 +248,7 @@
     function dayOpts(M, j, last, isY) { return M.days.map(function (x, k) { return '<option value="' + k + '"' + (k === j ? ' selected' : '') + '>' + esc(dt(x.d, C.dopt) + (x.d === last ? isY ? C.dopt_y : '' : '')) + '</option>'; }).join(''); }
     function monOpts(ms, ym) { return ms.map(function (m) { return '<option value="' + m + '"' + (m === ym ? ' selected' : '') + '>' + esc(dt(m + '-01', C.mopt)) + '</option>'; }).join(''); }
     function fills(M, j) { var v = vals(M, j), hi = Math.max.apply(null, v), lo = Math.min.apply(null, v), A = [249, 227, 240], B = [176, 36, 126]; return v.map(function (x) { var t = hi > lo ? (x - lo) / (hi - lo) : 0; return '#' + A.map(function (c, k) { return ('0' + rnd(c + (B[k] - c) * t).toString(16)).slice(-2); }).join('').toUpperCase(); }); }
-    [['rnd', rnd], ['fm', fm], ['dt', dt], ['hm', hm], ['esc', esc], ['col', col], ['neg', neg], ['act', act], ['sw', sw], ['dayVal', dayVal], ['yen', yen], ['vals', vals], ['sum', sum], ['mix', mix], ['top', top], ['best', best], ['rank', rank], ['ansHTML', ansHTML], ['monHTML', monHTML], ['chart', chart], ['slotHTML', slotHTML], ['skyHTML', skyHTML],
+    [['rnd', rnd], ['fm', fm], ['dt', dt], ['hm', hm], ['esc', esc], ['col', col], ['neg', neg], ['act', act], ['sw', sw], ['dayVal', dayVal], ['yen', yen], ['vals', vals], ['sum', sum], ['mix', mix], ['top', top], ['best', best], ['rank', rank], ['ansHTML', ansHTML], ['lossHTML', lossHTML], ['lossy', lossy], ['monHTML', monHTML], ['chart', chart], ['slotHTML', slotHTML], ['skyHTML', skyHTML],
       ['barsHTML', barsHTML], ['gridHTML', gridHTML], ['rowsHTML', rowsHTML], ['dayOpts', dayOpts], ['monOpts', monOpts], ['fills', fills], ['scale', scale], ['conv', conv], ['split', split], ['hasN', hasN], ['nb', nb], ['kn', kn], ['topOf', topOf], ['yn', yn], ['bidDay', bidDay], ['bidAns', bidAns], ['bidGrid', bidGrid], ['bidSide', bidSide], ['bidCell', bidCell]].forEach(function (x) { K[x[0]] = x[1]; });
     return K;
   }
@@ -349,11 +358,20 @@
         n = d.days.length - 1; d.days.forEach(function (y, q) { if (+y.d.slice(8) === want) n = q; });
         if (!M || M.ym !== d.ym || n !== j) k = -1;
         M = d; j = n; a = na; R.removeAttribute('aria-busy'); draw();
-        window.SIM.set(quiet ? { ym: M.ym } : { area: a, ym: M.ym }); if (!quiet) { addr(); flash(); } near(); line(); return true;
+        window.SIM.set(quiet ? { ym: M.ym } : { area: a, ym: M.ym }); if (!quiet) { addr(); flash(); } near(); line(); why(); return true;
       }, function (e) { if (me === busy) { R.removeAttribute('aria-busy'); if (M) { $('.sim-ans').innerHTML = '<p class="a">' + K.esc(C.err) + '</p>'; } } if (!M) throw e; return false; });
     }
     // 電気の値段の線は、図を描いた後に読む（読めなければ線だけ出ない）
     function line() { if (J && J.ym === M.ym) return; var ym = M.ym; get('sim/' + ym + '-jepx').then(function (d) { if (M.ym !== ym) return; J = d; J.ym = ym; if (!mode && !none()) { var foc = document.activeElement === $('.dy-ch .pl'); $('.dy-ch').innerHTML = K.chart(M, j, a, P()); setSlot(-1); if (foc) $('.dy-ch .pl').focus({ preventScroll: true }); } }, function () { /* 線だけ出ない */ }); }
+    // 売り買いがマイナスの日の訳（前の日の値段は、月の1日だけ前の月のファイルから）
+    function why() {
+      if (mode || none() || !K.lossy(M, j, a)) return;
+      var d = new Date(Date.parse(M.days[j].d) - 864e5).toISOString().slice(0, 10), ym = d.slice(0, 7), M0 = M, j0 = j, a0 = a; if (idx.months.indexOf(ym) < 0) return;
+      get('sim/' + ym + '-jepx').then(function (P) {
+        if (M !== M0 || j !== j0 || a !== a0 || mode || none() || $('.sim-ans .w')) return;
+        var y = P.days.filter(function (x) { return x.d === d; })[0]; if (y) $('.sim-ans').insertAdjacentHTML('beforeend', K.lossHTML(M, j, a, y.a[a]));
+      }, function () { /* 訳の1行だけ出ない */ });
+    }
     function flash() { var e = $('.sim-ans'); e.classList.remove('chg'); void e.offsetWidth; e.classList.add('chg'); }
     function near() { [-1, 1].forEach(function (q) { var m = idx.months[idx.months.indexOf(M.ym) + q]; if (m && (q < 0 || j > M.days.length - 4)) get(m).catch(function () { /* 先読みは、だめでもよい */ }); }); }      // となりの月を先に読む
     function day() { return +M.days[j].d.slice(8); }
