@@ -242,6 +242,8 @@ def main():
             n = p[len(L["pre"]):-len(".html")]
             jobs.append((p, lambda s2, n=n, lang=lang: block_intl(lang, n, has_end_cta(s2))))
     for p, blk in jobs:
+        if "column-bess-earnings" in p:      # 売上ラボの8頁: 案件への案内は1つだけ（2026-12-27 中島「もっとシンプルにして」）
+            continue
         s = open(p, encoding="utf-8").read()
         out = insert(p, s, blk)
         if out is None:

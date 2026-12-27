@@ -281,42 +281,11 @@ details.c56more[open] .c56morein{background:none;border-top:0;padding:0 0 8px}
 a.back-link.c56back{display:inline-flex;margin:18px 0 0}
 figure.c56wip .c56wipbox{display:flex;align-items:center;justify-content:center;min-height:200px;background:#fff;border:1px dashed var(--border);border-radius:8px;color:var(--text-light);font-weight:700}
 .article-header .header-meta{flex-wrap:wrap}
-.article-body>ul:not([class]),.article-body>ol:not([class]){margin:0 0 22px;padding-left:1.4em}
-.article-body>ul:not([class])>li,.article-body>ol:not([class])>li{margin:0 0 8px}
+:is(.article-body,.sim-read)>:is(ul,ol):not([class]){margin:0 0 22px;padding-left:1.4em}
+:is(.article-body,.sim-read)>:is(ul,ol):not([class])>li{margin:0 0 8px}
 .c56top{max-width:760px;margin:0 auto;padding:12px 24px 0}
 .c56top figure.c56fig{margin:0}
 .c56top+.article-body{padding-top:24px}
-/* 固定の帯（12/14・P82 で色と絵）: サイトの頭の帯（見える高さ 52px・広い画面 44px）の下に張り付く。8頁へ飛ぶ。頁ごとに自分の色（--c 色・--cd 字の色・--cl 薄い地） */
-nav.c56strip{position:sticky;top:52px;z-index:900;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);box-shadow:0 3px 10px rgba(31,42,72,.08)}
-@media(min-width:1101px){nav.c56strip{top:44px}}
-nav.c56strip ul{position:relative;list-style:none;margin:0 auto;padding:6px 8px 0;display:flex;gap:4px;width:max-content;max-width:100%;box-sizing:border-box;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-nav.c56strip ul::-webkit-scrollbar{display:none}
-nav.c56strip li{flex:0 0 auto;margin:0;padding:0}
-nav.c56strip a.c56sa{display:flex;flex-direction:row;align-items:center;gap:7px;padding:3px 10px 5px;font-size:13px;line-height:1.3;font-weight:800;color:var(--m-navy,#1F2A48);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;transition:transform .15s,background-color .15s}
-nav.c56strip .c56sb{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--cl);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);transition:box-shadow .15s,transform .15s}
-nav.c56strip svg.c56ic{flex:0 0 auto;width:18px;height:18px}
-nav.c56strip a.c56sa:hover{color:var(--cd);background:var(--cl)}
-nav.c56strip a.c56sa:hover .c56sb{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--c),0 4px 9px rgba(31,42,72,.18)}
-nav.c56strip a.c56sa:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
-nav.c56strip a.c56sa[aria-current="page"]{color:var(--cd);border-bottom-color:var(--c);background:var(--cl)}
-nav.c56strip a.c56sa[aria-current="page"] .c56sb{background:var(--c);color:#fff;box-shadow:0 3px 8px rgba(31,42,72,.2)}
-/* サムネイル: 各頁の本命の図の下。ほかの7頁へ（上の線と印に、その頁の色） */
-nav.c56thumbs{margin:14px 0 4px}
-nav.c56thumbs .c56thl{font-size:12px;font-weight:700;color:var(--text-light);margin:0 0 6px;line-height:1.5}
-nav.c56thumbs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-nav.c56thumbs li{margin:0;padding:0;min-width:0}
-a.c56th{display:block;text-decoration:none;color:var(--m-navy,#1F2A48);font-size:11.5px;line-height:1.45;font-weight:600}
-a.c56th img,a.c56th .c56thi{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:top;background:#fff;border:1px solid var(--border);border-top:4px solid var(--c);border-radius:6px;box-sizing:border-box;transition:transform .15s,box-shadow .15s}
-a.c56th .c56thi{display:flex;align-items:center;justify-content:center;color:var(--c);background:var(--cl)}
-a.c56th svg.c56icbig{width:34px;height:34px}
-a.c56th .c56thc{display:block;margin-top:4px;word-break:break-word}
-a.c56th .c56thk{display:flex;align-items:center;gap:3px;color:var(--cd);font-weight:800;font-size:11px;margin:0 0 1px}
-a.c56th svg.c56icsm{width:13px;height:13px;flex:0 0 auto}
-a.c56th:hover img,a.c56th:hover .c56thi{border-color:var(--c);transform:translateY(-2px);box-shadow:0 5px 12px rgba(31,42,72,.15)}
-a.c56th:hover .c56thc{color:var(--cd)}
-@media(min-width:801px){nav.c56thumbs{width:min(1040px,calc(100vw - var(--sim-rail,0px) - 64px));margin-left:50%;transform:translateX(-50%)}}
-@media(max-width:800px){nav.c56thumbs ul{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}nav.c56thumbs li{flex:0 0 128px}}
-@media(max-width:600px){nav.c56strip a.c56sa{flex-direction:column;gap:2px;padding:2px 6px 3px;font-size:10.5px;border-radius:7px 7px 0 0}nav.c56strip .c56sb{width:28px;height:28px;border-radius:8px}nav.c56strip svg.c56ic{width:17px;height:17px}nav.c56strip ul{padding:5px 4px 0;gap:1px;margin:0}}
 .c56band{margin:8px 0 24px}
 .c56band figure.c56fig{margin:0}
 .article-body a.c56x{color:var(--m-navy,#1F2A48);font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent,#C49A3C)}
@@ -433,12 +402,12 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 }
 </script>
 <link rel="stylesheet" href="/theme.css">
-<link rel="stylesheet" href="/sim.css?v=9027ecd7">
+<link rel="stylesheet" href="/sim.css?v=b4e0f339">
 <script>document.documentElement.classList.add("sim-on")</script>
 </head>
 <body>
 <script src="/header.js"></script>
-<nav class="sim-tabs" aria-label="收益实验室"><ul><li><a class="sim-tab" target="_top" href="/zh-column-bess-earnings" data-sim-link style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="sim-tab-t">试算</span></a></li><li><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-areas" data-sim-link style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="sim-tab-t">每月</span></a></li><li><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-day" data-sim-link style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="9" r="3.2"/><path d="M8.5 2.6v1.4M2.4 9h1.4M4.2 4.7l1 1M12.8 4.7l-1 1M4.2 13.3l1-1"/><path d="M21 17.2A5.6 5.6 0 1 1 15 10.1a4.4 4.4 0 0 0 6 7.1z"/></svg></span><span class="sim-tab-t">一天</span></a></li><li><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-sources" data-sim-link style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5M12 12l-6 6"/></svg></span><span class="sim-tab-t">构成</span></a></li><li><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-build" data-sim-link style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h15M13 6l6 6-6 6"/><circle cx="5" cy="12" r="1.6"/><circle cx="10" cy="12" r="1.6"/></svg></span><span class="sim-tab-t">今后</span></a></li><li class="sim-tabs-sep"><span>关于本计算</span></li><li class="sim-tabs-sub"><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-markets" data-sim-link style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><span class="sim-tab-t">原理</span></a></li><li class="sim-tabs-sub"><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-skill" data-sim-link style="--c:#64748B;--cd:#475569;--cl:#EBEDF0" aria-current="page"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 5H6.5l6 7-6 7H18"/></svg></span><span class="sim-tab-t">公式</span></a></li><li class="sim-tabs-sub"><a class="sim-tab" target="_top" href="/zh-column-bess-earnings-actuals" data-sim-link style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-tab-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="sim-tab-t">计算验证</span></a></li></ul></nav>
+<nav class="sim-rail has-sub" aria-label="收益实验室"><ul><li><a target="_top" href="/zh-column-bess-earnings" data-sim-link>在哪里，赚多少？</a></li><li><a target="_top" href="/zh-column-bess-earnings-day" data-sim-link>一天的动作</a></li><li><a target="_top" href="/zh-column-bess-earnings-build" data-sim-link>今后会怎样？</a></li><li class="sub"><a target="_top" href="/zh-column-bess-earnings-markets" data-sim-link aria-current="true">计算方法</a></li></ul></nav>
 <div class="sim-bar">
 <nav data-scix-breadcrumb aria-label="breadcrumb" style="max-width:1040px;margin:0 auto;padding:14px 24px 0;font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.6;color:#8C8C8C"><a href="/zh" style="color:#555555;text-decoration:none">首页</a><span style="color:#C49A3C;margin:0 7px">›</span><a href="/zh-column-bess-earnings" style="color:#555555;text-decoration:none">收益实验室</a><span style="color:#C49A3C;margin:0 7px">›</span><span style="color:#8C8C8C">公式</span></nav>
 <div class="article-header c56head sim-top">
@@ -451,6 +420,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
     <h1>本公司的计算方法 ── 数学公式</h1>
   </div>
 </div>
+<nav class="sim-subs" aria-label="计算方法的页面"><a target="_top" href="/zh-column-bess-earnings-markets" data-sim-link>原理</a><a target="_top" href="/zh-column-bess-earnings-skill" data-sim-link aria-current="page">公式</a><a target="_top" href="/zh-column-bess-earnings-actuals" data-sim-link>计算验证</a><a target="_top" href="/zh-column-bess-earnings-areas" data-sim-link>每月的表</a><a target="_top" href="/zh-column-bess-earnings-sources" data-sim-link>各市场的圆图</a></nav>
 </div>
 <div class="c56top">
 <h3 class="c56msg c56msgtop">四组公式：在截止前决定、按市场决定的价格计算、扣除费用、求出年数</h3>
@@ -518,7 +488,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <li>使用批发市场的日子（φ＝1）的收益，是下面3项相加的金额。<ul><li>批发差价收益：把放电的7个30分钟的价格合计乘以 0.83（充电的电中放电时能卖出的比例 η）。充电的7个30分钟的价格合计，因为输电途中损耗的电也要买，所以乘以 b（九州为 1.0331），再从前者中减去。结果乘以 0.5。因为以 1kW 运行30分钟，电量是 0.5kWh。</li><li>在批发市场既不充电也不放电的30分钟里，待命收到的金额。</li><li>决定在充电期间也待命的日子，在充电的30分钟里叠加出售待命所收到的金额（Nega-Posi・ν＝1）。</li></ul></li>
 <li>一整天待命的日子（φ＝0），把48个30分钟全部由待命收到的金额加起来。</li>
 <li>待命收到的金额：如果那天被买到的报价中最高的价格不低于本公司的报价价格，就是报价价格。本公司的价格更高时，只有在与其他分区合在一起采购的范围内，输配电公司要买的量还不够时，才算作被买到，否则买不到，为0日元。被买到的量不足1台的份额时，只能拿到可得的部分（式(9)〜(12)）。一次调频中，该分区一个报价也没有时，也按本公司的价格报价，只有在一起采购的范围内被买入时才计算。复合商品，只要一起报价的3种待命中有1种被买到，就按报价价格收到1次。</li>
-</ol><p class="swh ex">例如：九州・2026年11月30日（星期一）</p><ul class="exl"><li>按 A 的决定，这一天也使用批发市场（φ＝1）。</li><li>在11月29日10点截止前，用11月29日交割部分的价格，充电和放电各选了7个30分钟：充电在10时半〜14时，放电在17时〜19时和21时〜22时半。截止后决定的11月30日批发价格（每 1kWh），充电的30分钟是 10.01日元・9.32日元・9.14日元・7.24日元・5.01日元・9.59日元・10.66日元，合计 60.97日元。</li><li>放电的30分钟是 44.30日元・44.04日元・37.77日元・37.00日元・30.08日元・30.18日元・38.46日元，合计 261.83日元。</li><li>批发差价收益是 0.5×（0.83×261.83日元 − 1.0331×60.97日元）＝77.17日元（每 1kW），2MW 时是 154,333日元。</li><li>待命收到的金额，包括在充电期间叠加出售的部分，2MW 时是 343,232日元。10时半〜11时半和12时〜13时半没有被买到（这段时间的待命为0日元）。</li><li>合计，这一天在市场上的收益 2MW 时是 497,565日元。在“一天”页的图3中选择九州的11月30日，可以看到同一天每30分钟的变化。</li><li>这一天报了待命，所以要减去待命用电费。当天也在批发市场充放电时，每 1kW 为 0.276kWh，乘以当天的批发平均价格和 b：0.276kWh×27.79日元×1.0331×2,000kW＝15,847日元。图3的销售额 52.0万日元，再加上容量市场1天的份额（38,000日元），即 497,565日元 − 15,847日元 ＋ 38,000日元＝519,718日元。</li></ul></div>
+</ol><p class="swh ex">例如：九州・2026年11月30日（星期一）</p><ul class="exl"><li>按 A 的决定，这一天也使用批发市场（φ＝1）。</li><li>在11月29日10点截止前，用11月29日交割部分的价格，充电和放电各选了7个30分钟：充电在10时半〜14时，放电在17时〜19时和21时〜22时半。截止后决定的11月30日批发价格（每 1kWh），充电的30分钟是 10.01日元・9.32日元・9.14日元・7.24日元・5.01日元・9.59日元・10.66日元，合计 60.97日元。</li><li>放电的30分钟是 44.30日元・44.04日元・37.77日元・37.00日元・30.08日元・30.18日元・38.46日元，合计 261.83日元。</li><li>批发差价收益是 0.5×（0.83×261.83日元 − 1.0331×60.97日元）＝77.17日元（每 1kW），2MW 时是 154,333日元。</li><li>待命收到的金额，包括在充电期间叠加出售的部分，2MW 时是 343,232日元。10时半〜11时半和12时〜13时半没有被买到（这段时间的待命为0日元）。</li><li>合计，这一天在市场上的收益 2MW 时是 497,565日元。在“一天的动作”页的图3中选择九州的11月30日，可以看到同一天每30分钟的变化。</li><li>这一天报了待命，所以要减去待命用电费。当天也在批发市场充放电时，每 1kW 为 0.276kWh，乘以当天的批发平均价格和 b：0.276kWh×27.79日元×1.0331×2,000kW＝15,847日元。图3的销售额 52.0万日元，再加上容量市场1天的份额（38,000日元），即 497,565日元 − 15,847日元 ＋ 38,000日元＝519,718日元。</li></ul></div>
 <p class="sg">C. 到手金额（扣除费用后）</p>
 <div class="sr"><div class="eq"><div class="mw ml"><div class="grp"><math display="block" class="l1"><mrow><mrow><msup><mi>M</mi><mo>′</mo></msup><mo>=</mo><mi>α</mi><munderover><mo>∑</mo><mrow><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow></mrow><mrow><mi>N</mi></mrow></munderover><msubsup><mi>G</mi><mrow><mi>d</mi></mrow><mo>′</mo></msubsup><mo>−</mo><mi>F</mi><mo>−</mo><munder><mo>∑</mo><mrow><mi>d</mi></mrow></munder><mrow><mo>(</mo><mn>0.366</mn><mo>−</mo><mn>0.090</mn><msubsup><mi>φ</mi><mrow><mi>d</mi></mrow><mo>′</mo></msubsup><mo>)</mo></mrow><msubsup><mi>δ</mi><mrow><mi>d</mi></mrow><mo>′</mo></msubsup><mrow><mo>(</mo><mi>b</mi><msub><mover accent="true"><mi>λ</mi><mo stretchy="false">‾</mo></mover><mi>d</mi></msub><mo>+</mo><mi>κ</mi><mo>)</mo></mrow></mrow></mrow></math></div></div><span class="no">(20)</span></div><p class="sx">一个月的收益乘以运行率，再扣除每月固定费用和待命用电费</p></div>
 <div class="sw"><p class="swh">用文字来读</p><ol>
@@ -539,7 +509,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <li>建设费用的参考，在国家的调查中。2025年度获国家补助金选中的高压（不满2MW）储能电站的平均值是：储能电池设备每 1kWh 6.5万日元，施工每 1kWh 0.7万日元。不满10MWh的储能电站平均值也相同。8MWh 约5.8亿日元。接入电网工程的负担金和土地费用，不在这次调查的项目中。</li>
 </ol><p class="swh ex">例如（为说明式子的读法而设的假想数字）</p><ul class="exl"><li>如果购买价格是 6亿日元，每年留下的金额是 8,000万日元，那么 6亿日元÷8,000万日元＝7.5年。</li></ul></div>
 </div>
-<p class="lead">这里是前一天决定次日报价的公式（A）、用这些报价计算专栏数字（“每月”页）的公式（B）、扣除费用后计算到手金额的公式（C）、以及收回成本年数的公式（D）。每个分区的式子形式相同，省略分区的记号 a。金额按每 1kW 的日元（不含税）计算，2MW 的储能电站1座乘以 2,000。A・B 是扣除输电费用等之前的数字。</p>
+<p class="lead">这里是前一天决定次日报价的公式（A）、用这些报价计算专栏数字（“每月的表”页）的公式（B）、扣除费用后计算到手金额的公式（C）、以及收回成本年数的公式（D）。每个分区的式子形式相同，省略分区的记号 a。金额按每 1kW 的日元（不含税）计算，2MW 的储能电站1座乘以 2,000。A・B 是扣除输电费用等之前的数字。</p>
 <h4>记号</h4>
 <div class="sy">
 <span class="k"><math><mrow><mi>t</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>47</mn><mo>}</mo></mrow></mrow></math></span><span class="v">30分钟的时段（每天48个）。从2026年3月14日起，待命也是每30分钟报价，所以用时段 t 来写</span>
@@ -603,7 +573,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <div class="eq"><div class="mw"><math display="block"><mrow><msub><mi>φ</mi><mi>d</mi></msub><mo>=</mo><mrow><mi>𝟙</mi><mrow><mo>[</mo><mi mathvariant="normal">W</mi><mo>∈</mo><msubsup><mi>Ω</mi><mi>d</mi><mo>∗</mo></msubsup><mo>]</mo></mrow></mrow><mo>,</mo><mspace width="0.8em"/><msub><mi>ν</mi><mi>d</mi></msub><mo>=</mo><mrow><mi>𝟙</mi><mrow><mo>[</mo><mi mathvariant="normal">N</mi><mo>∈</mo><msubsup><mi>Ω</mi><mi>d</mi><mo>∗</mo></msubsup><mo>]</mo></mrow></mrow></mrow></math></div><span class="no">(8)</span></div>
 <p class="say">决定使用批发市场的日子（φ=1），在批发市场充电和放电，其余时间待命。决定不使用的日子（φ=0），一整天待命。充电期间的待命，也只在决定使用的日子（ν=1）叠加。</p>
 <div class="part">B. 事后，按市场决定的价格计算（页面上的数字）</div>
-<p class="plead">页面上的数字（“每月”页），是假设每天按 A 的公式报价，再按截止后市场决定的价格计算出来的。批发市场的价格在前一天10点截止后决定。选定的30分钟，视为不限价格报价，并按决定的价格买卖。</p>
+<p class="plead">页面上的数字（“每月的表”页），是假设每天按 A 的公式报价，再按截止后市场决定的价格计算出来的。批发市场的价格在前一天10点截止后决定。选定的30分钟，视为不限价格报价，并按决定的价格买卖。</p>
 <h4>6. 是否被买入，以及收到的金额</h4>
 <div class="eq"><div class="mw"><math display="block"><mrow><msub><mi>S</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mrow><mi>𝟙</mi><mrow><mo>[</mo><msub><mi>W</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>≥</mo><msub><mi>B</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mspace width="0.4em"/><mo>∧</mo><mspace width="0.4em"/><msub><mi>B</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><mi>U</mi><mo>≤</mo><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>]</mo></mrow></mrow></mrow></math></div><span class="no">(9)</span></div>
 <p class="say">报价全部被买入，并且还有1台的余量时，视为本公司的1台也全部被买入。</p>
@@ -650,7 +620,6 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <div class="eq"><div class="mw"><math display="block"><mrow><msup><mi>T</mi><mi>j</mi></msup><mo>=</mo><mrow><mo stretchy="true">{</mo><mtable columnspacing="0.2em" rowspacing="0.4em"><mtr><mtd columnalign="left"><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>I</mi></mrow><mrow><msup><mi>Z</mi><mi>j</mi></msup></mrow></mfrac></mstyle></mrow></mtd><mtd columnalign="left"><mrow><mo rspace="0.6em">,</mo><mrow><msup><mi>Z</mi><mi>j</mi></msup><mo>&gt;</mo><mn>0</mn></mrow></mrow></mtd></mtr><mtr><mtd columnalign="left"><mrow><mi mathvariant="normal">∞</mi></mrow></mtd><mtd columnalign="left"><mrow><mo rspace="0.6em">,</mo><mrow><msup><mi>Z</mi><mi>j</mi></msup><mo>≤</mo><mn>0</mn></mrow></mrow></mtd></mtr></mtable></mrow><mo>,</mo><mspace width="0.8em"/><mi>j</mi><mo>∈</mo><mrow><mo>{</mo><mo>−</mo><mo>,</mo><mn>0</mn><mo>,</mo><mo>+</mo><mo>}</mo></mrow></mrow></math></div><span class="no">(25)</span></div>
 <p class="say">用购买价格 I（万日元）除以每年留下的金额。每年留下的金额为0以下时，收不回成本。不包括借款利息・税・折旧・电池劣化・土地费用。</p>
 </div></figure>
-<nav class="c56thumbs" aria-label="其他页面的图"><p class="c56thl">其他页面的图</p><ul><li><a class="c56th" target="_top" href="/zh-column-bess-earnings" style="--c:#2563EB;--cd:#1D4ED8;--cl:#E3EBFC"><span class="sim-thp"><img src="/img/column56/t0-zh.png?v=13f74f68" width="320" height="185" loading="lazy" decoding="async" alt="2MW 的储能电站，在哪里、能赚多少"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>试算</b>选择月份和市场，比较9个分区</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-areas" style="--c:#0891B2;--cd:#0E7490;--cl:#DFF1F5"><span class="sim-thp"><img src="/img/column56/t1-zh.png?v=45589849" width="320" height="238" loading="lazy" decoding="async" alt="你的储能电站能赚多少"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>每月</b>你的储能电站能赚多少</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-day" style="--c:#F59E0B;--cd:#B45309;--cl:#FEF2DF"><span class="sim-thp"><img src="/img/column56/t2-zh.png?v=60222fab" width="320" height="240" loading="lazy" decoding="async" alt="储能电站的一天（每天的销售额和当天的天气）"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="9" r="3.2"/><path d="M8.5 2.6v1.4M2.4 9h1.4M4.2 4.7l1 1M12.8 4.7l-1 1M4.2 13.3l1-1"/><path d="M21 17.2A5.6 5.6 0 1 1 15 10.1a4.4 4.4 0 0 0 6 7.1z"/></svg>一天</b>储能电站的一天（每天的销售额和当天的天气）</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-sources" style="--c:#10B981;--cd:#047857;--cl:#E0F6EF"><span class="sim-thp"><img src="/img/column56/t3-zh.png?v=e9fcdd2b" width="320" height="240" loading="lazy" decoding="async" alt="在哪些市场赚钱"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5M12 12l-6 6"/></svg>构成</b>在哪些市场赚钱</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-build" style="--c:#7C3AED;--cd:#6D28D9;--cl:#EEE5FD"><span class="sim-thp"><img src="/img/column56/t5-zh.png?v=96165362" width="320" height="240" loading="lazy" decoding="async" alt="今后会改变收益的事项，以及在哪里建"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h15M13 6l6 6-6 6"/><circle cx="5" cy="12" r="1.6"/><circle cx="10" cy="12" r="1.6"/></svg>今后</b>今后会改变收益的事项，以及在哪里建</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-markets" style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-thp"><img src="/img/column56/t7-zh.png?v=f1dfa2fa" width="320" height="240" loading="lazy" decoding="async" alt="储能电池赚钱的3个市场是怎样运作的"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>原理</b>储能电池赚钱的3个市场是怎样运作的</span></a></li><li><a class="c56th" target="_top" href="/zh-column-bess-earnings-actuals" style="--c:#64748B;--cd:#475569;--cl:#EBEDF0"><span class="sim-thp"><img src="/img/column56/t4-zh.png?v=1813f37f" width="320" height="193" loading="lazy" decoding="async" alt="计算验证 ── 与实际运行的储能电站比较"></span><span class="c56thc"><b class="c56thk"><svg class="c56ic c56icsm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>计算验证</b>计算验证 ── 与实际运行的储能电站比较</span></a></li></ul></nav>
 </div>
 <div class="article-body">
 <!-- c56-body:begin -->
@@ -669,7 +638,7 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
 <h2 id="s3">没有包含的部分</h2>
 <p>聚合商的手续费・维护・保险・土地租金・税・借款利息・电池的劣化・付给售电公司的基本费用（视合同而定）・什么都不做的日子买电的费用，以及待命期间接到指令放电时的结算、和那时电池电量减少的影响，都没有包含。容量市场是加上按该月所属年度的价格中标时的金额，如果没有中标，就会少这部分（2026年11月，各分区每月96万〜126万日元）。</p>
 <p>保养费用的参考，列2个。国家在决定长期拍卖的上限价格时的计算中，把维修费用按 2MW 每年1,000万日元计。美国的国家实验室，连同增补衰减电池的费用，每年按建设费用的4%计。按上面图中“D. 收回成本的年数”写的<a class="c56x" target="_top" href="/zh-column-construction-cost">建设费用参考</a>（8MWh 约5.8亿日元）计算，每年约2,300万日元。聚合商的手续费・保险・土地租金，另外计。</p>
-<p>在电网空余容量不足的地方，有的储能电站是在拥堵的时间停止或减少充电的条件下接入的。本计算是随时都能充电的形式。有条件的储能电站的收益，可能比计算的少（“今后”页）。</p>
+<p>在电网空余容量不足的地方，有的储能电站是在拥堵的时间停止或减少充电的条件下接入的。本计算是随时都能充电的形式。有条件的储能电站的收益，可能比计算的少（“今后会怎样？”页）。</p>
 <h3>待命期间接到指令放电的部分</h3>
 <p>提交给国家研讨会的测算（2024年11月，三菱综合研究所）也没有计入这部分。一座电站会接到多少指令没有公布，只有三次备用②的整个市场的数据。</p>
 <p>三次备用②弥补太阳能发电比前一天预测少的部分。不足的量在9个分区相当于所确保量的约2〜5成（九州2026年4〜10月为45%）。</p>
@@ -709,13 +678,6 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
     <p style="color:#8C8C8C;font-size:12.5px;line-height:1.8;margin:10px 0 0">将打开咨询表单。请先选择购买、出售或其他，再在留言栏写明您关注的设备或项目。蓄电所市场的画面只有日文和英文，中文读者请用英文画面：<a target="_top" href="https://dealroom.scix.co.jp/en" style="color:#1F2A48">蓄电所市场的在售项目（英文页面）</a>。</p>
   </div>
 </div>
-
-<!-- scix-entrances:begin -->
-<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:'Noto Sans SC','Noto Sans JP',sans-serif">
-  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">下一步</h3>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><a target="_top" href="https://dealroom.scix.co.jp/en" data-cta="end" data-cta-target="market" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">蓄电所市场的在售项目（英文页面）<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">无需注册即可查看 →</span></a><a target="_top" href="/zh-contact?intent=seller" data-cta="end" data-cta-target="contact" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">想出售项目，请联系我们<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">由本公司收购，或为您引荐买家 →</span></a><a target="_top" href="/zh-knowledge" data-cta="end" data-cta-target="site-zh-knowledge" style="display:block;padding:14px 16px;border:1px solid #E6E6E6;background:#fff;text-decoration:none;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.6">洞见：日本电网级储能的制度、收益、市场结构<span style="display:block;font-weight:400;font-size:12px;color:#8C8C8C">全部文章 →</span></a></div>
-</div>
-<!-- scix-entrances:end -->
 
 <!-- ScienceX Footer — self-contained (zh-CN) -->
 <style>
@@ -781,6 +743,6 @@ figure.c56fig .c56n svg{max-width:400px;margin:0 auto}
     </div>
   </div>
 </footer>
-<script src="/sim.js?v=69b5aff1" defer></script>
+<script src="/sim.js?v=5f33df46" defer></script>
 </body>
 </html>
