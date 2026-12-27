@@ -475,8 +475,10 @@ def market_only(html, lang, name):
     txt = htmllib.unescape(visible_text(body))
     hit = SALES_AMT.search(txt)
     assert not hit, (name, "1基の売上の額らしい字", txt[max(0, hit.start() - 40):hit.end() + 20])
+    # 入口の「月と管区を選んで見る」（research_tool.py・id="tool"）の中の図は、市場の値段と量の図なので部品の名前（c56svg）を許す。額はこの中も上で見ている
+    out = re.sub(r'(?s)<section class="md" id="tool">.*?</section>', "", body, count=1) if name in ("research/index.html", "en/research/index.html") else body
     for k in SALES_MAP:
-        assert k not in body, (name, "売上の地図か道具", k)
+        assert k not in (out if k == "c56svg" else body), (name, "売上の地図か道具", k)
     # 台本に渡す数字と、題・説明・構造化データにも、売上の額を持たせない
     head = htmllib.unescape(re.sub(r"(?s)<style.*?</style>", " ", html.split("</head>", 1)[0]))
     for part, t in [("頭", head)] + [("台本", x) for x in re.findall(r"(?s)<script[^>]*>(.*?)</script>", body)]:
@@ -517,6 +519,14 @@ def market_only_tests(d):
     assert len(pages) > 10, pages
     for p in pages:
         market_only(open(os.path.join(root, p), encoding="utf-8").read(), "en" if p.startswith("en/") else "ja", p)
+    ent = open(os.path.join(root, "research/index.html"), encoding="utf-8").read()                        # 入口でも、板の外の地図と、板の中の額は見つける
+    for bad, where in (('<svg class="c56svg"></svg>', '<section class="md" id="monthly">'), ("<p>北海道 1,410万円</p>", '<section class="md" id="tool">')):
+        assert ent.count(where) == 1, where
+        try:
+            market_only(ent.replace(where, bad + where if "monthly" in where else where + bad), "ja", "research/index.html")
+        except AssertionError:
+            continue
+        raise SystemExit("検査が入口で見つけられない: " + bad)
 
 
 def cmp_same_tests():

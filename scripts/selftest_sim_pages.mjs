@@ -171,7 +171,7 @@ if (PART('day')) { const K = box.exports(DC.ja), C36 = '0123456789ABCDEFGHIJKL';
       const m = n.toString(2).padStart(5, '0'), key = m.slice(0, 4), cap = m[4] === '1', V = K.conv(M, S, m, ng), z = S.sets_ng0.indexOf(key), q = !ng && z >= 0 ? 15 + z : S.sets.indexOf(key), sum = Array(9).fill(0);
       V.days.forEach((x, t) => x.a.forEach((y, a) => {
         const k = S.days[t].a[a], act = q < 0 ? null : k.k[C36.indexOf(k.i[q])], w = act ? (cap ? act[2] : act[3]) : cap ? S.cap_day[a] : 0; cnt++; sum[a] += y[2];
-        if (y[2] !== w || y[0].length !== 48 || y[1].length !== 48 || (act && (y[0] !== act[0] || act[4].reduce((p, c) => p + c, 0) !== act[3])) || K.mix(V, t, a).reduce((p, c) => p + c.y, 0) !== w) miss.push(`${x.d} ${m} ${ng} ${a}: ${y[2]}≠${w}`);
+        if (y[2] !== w || y[0].length !== 48 || y[1].length !== 48 || (act && (y[0] !== act[0] || act[4].reduce((p, c) => p + c, 0) !== act[3])) || K.mix(V, t, a).reduce((p, c) => p + c.y, 0) !== w || (act && (K.mix(V, t, a)[1].y !== act[4][3] || K.mix(V, t, a)[0].y !== act[4][0] + act[4][1] + act[4][2])) || (cap && Math.abs(K.mix(V, t, a)[2].y - S.cap_day[a]) > 1)) miss.push(`${x.d} ${m} ${ng} ${a}: ${y[2]}≠${w}`);
       }));
       // 月の合計: 元は足してから1円に丸め、こちらは1日ずつ丸めた物を足す＝1日あたり0.5円までは丸めの差
       if (q >= 0) sum.forEach((v, a) => { if (Math.abs(v - S.sum[a][q] - (cap ? V.days.reduce((p, _, t) => p + S.days[t].a[a].k[C36.indexOf(S.days[t].a[a].i[q])][2] - S.days[t].a[a].k[C36.indexOf(S.days[t].a[a].i[q])][3], 0) : 0)) > V.days.length / 2) miss.push(`${ym} ${m} ${ng} ${a} 月の合計`); });
@@ -195,6 +195,9 @@ if (PART('day')) await Promise.all([['ja', '/'], ['en', '/en/'], ['zh', '/zh-']]
   r = await act(`qa('.sim-sw')[4].click()`); ok(at + '容量市場を切る', r.v === val('11010', false, 0), JSON.stringify(r));
   r = await act(`qa('[data-seg="preset"] button')[2].click(); await new Promise((r) => setTimeout(r, 60)); qa('.sim-sw')[3].click()`); ok(at + '全部切ると、1つ以上入れてと出る', r.s.m === '00000' && !r.v && r.t.trim() === DC[l].nomk, JSON.stringify(r));
   r = await act(`q('.sim-reset').click()`); const v = M.days[t].a.map((x) => x[2]), top = v.indexOf(Math.max(...v)); ok(at + '戻す', r.s.m === '11111' && r.s.ng && r.s.a === top && r.v === val('11111', true, top), JSON.stringify(r));
+  { let f = null; for (const mm of IX.months.slice().reverse()) { const N = J(mm); N.days.forEach((x) => x.a.forEach((y, a) => { if (!f && /[a-e]/.test(y[0])) f = [x.d, a, mm]; })); if (f) break; }
+    if (f) { const Sx = J('sim/' + f[2]), k = Sx.days.find((x) => x.d === f[0]).a[f[1]], c4 = k.k['0123456789ABCDEFGHIJKL'.indexOf(k.i[Sx.sets.indexOf('1111')])][4], w4 = K.dayVal(c4[0] + c4[1] + c4[2]);
+      const s4 = await p.ev(`(async () => { const R = document.querySelector('[data-sim-day]'); await R.__sim.go(${f[1]}, '${f[2]}', ${+f[0].slice(8)}); return R.querySelector('ul.ml').innerText; })()`); ok(at + '充電しながら待機した日の内訳で、待機の代金と電気の売り買いが分かれている', s4.includes(w4) && s4.includes(DC[l].mx[2]) && !s4.includes(DC[l].mx[1]), JSON.stringify([f, w4, s4])); await act(`q('.sim-reset').click()`); } }
   // 自分の値段
   r = await act(`qa('[data-seg="mode"] button')[2].click(); await new Promise((r) => setTimeout(r, 300)); q('.dy-a select').selectedIndex = 1; q('.dy-a select').dispatchEvent(new Event('change', { bubbles: true }))`);
   const X = B.a[1][0], bx = X.m ? X.m.b[0] : 5; ok(at + '自分の値段: はじめは、その月にいちばん多かった値段', r.s.mode === 2 && r.s.x === bx && r.v === (X.y[t] ? K.dayVal(X.y[t][bx - 1]) : '—') && r.b <= r.h && r.c < r.h && r.g < r.h - 150 && r.o <= 0, JSON.stringify(r));
