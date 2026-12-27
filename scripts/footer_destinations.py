@@ -77,7 +77,7 @@ def add(s):
     if not lang:
         return s, None
     have = set(h.replace("https://www.scix.co.jp", "").split("#")[0].rstrip("/") or "/" for h in re.findall(r'href="([^"]+)"', body))
-    seller_page = 'id="sellForm"' in s
+    seller_page = 'id="sellForm"' in s or "<html lang=\"ja\" data-quiet>" in s   # 契約書のひな形の類の頁（build_templates.py の quiet）も、市場の行き先を足さない
     items = [(h, t) for h, t in DEST[lang] if not (seller_page and h.startswith(MKT)) and (h.replace("https://www.scix.co.jp", "").rstrip("/") or "/") not in have]
     if not items:
         return s[:m.start(2)] + body + s[m.end(2):], lang

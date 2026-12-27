@@ -223,3 +223,4 @@ zip: files/forms/jichitai-all.zip | 蓄電所_事業者に出してもらう書�
 - [農業振興地域の整備に関する法律 第13条（農用地区域から外す手続き）（e-Gov法令検索。2026年12月26日に確認）](https://laws.e-gov.go.jp/law/344AC0000000058)
 - [最高裁 昭和60年7月16日の判決（話し合いが続いているとの理由だけで、建築の確認を止めた例。蓄電所の例ではありません）](https://www.courts.go.jp/assets/hanrei/hanrei-pdf-52658.pdf)
 - [国土交通省 建設工事公衆災害防止対策要綱（土木工事編・令和元年9月2日の告示第496号。第10 付近居住者等への周知）](https://www.pref.saitama.lg.jp/documents/249603/03-06.pdf)
+| 事業者と、協定を結ぶかを考える | [蓄電所の協定書のひな形](/template-kyotei) |

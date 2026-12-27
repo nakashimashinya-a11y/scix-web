@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""書式・手引きの棚の絵（段ごとの場面7枚 dan-1〜7・使う人4枚 hito-*）を img/forms/ に書く。
+"""書式・手引きの棚の絵（段ごとの場面8枚 dan-1〜8・使う人5枚 hito-*）を img/forms/ に書く。
 
 人・紙・電池の箱・鍵は、サイトの挿絵（img/site・img/market）と同じ形。色と形を直す時は、ここを直して回す。
     python3 scripts/build_template_art.py
@@ -66,6 +66,19 @@ def hall(x, y, s):
              f'<circle cx="55" cy="25" r="8" fill="#fff" stroke="{K}" stroke-width="2.5"/><path d="M55 20 V25 L59 27" stroke="{K}" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="47" y="56" width="16" height="24" rx="2" fill="{K}"/>{win}')
 
 
+def bank(x, y, s):
+    """柱の並ぶ銀行の建物（幅104・高さ84）。屋根の丸は円の印。"""
+    cols = "".join(f'<rect x="{i}" y="36" width="10" height="34" fill="#fff" stroke="{K}" stroke-width="2.5"/>' for i in (12, 34, 60, 82))
+    return g(x, y, s, f'<rect x="8" y="34" width="88" height="38" fill="#BCD4FF"/><rect x="47" y="46" width="10" height="26" fill="{K}"/>{cols}'
+             f'<path d="M2 34 L52 4 L102 34Z" fill="#FFE27A" stroke="{K}" stroke-width="3" stroke-linejoin="round"/><circle cx="52" cy="23" r="8" fill="#fff" stroke="{K}" stroke-width="2"/>'
+             f'<path d="M48.5 18.5 L52 23 L55.5 18.5 M52 23 V28.5 M49 24.5 H55" stroke="{K}" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+             f'<rect x="0" y="70" width="104" height="7" rx="2" fill="#fff" stroke="{K}" stroke-width="2.5"/><rect x="-5" y="77" width="114" height="7" rx="2" fill="#fff" stroke="{K}" stroke-width="2.5"/>')
+
+
+def coins(x, y, s):
+    return g(x, y, s, "".join(f'<ellipse cx="0" cy="{-7 * i}" rx="15" ry="5.5" fill="#FFC845" stroke="{K}" stroke-width="2.5"/>' for i in range(4)))
+
+
 def crane(x, y, s):
     """左の下が車・腕は右上。先の鉤は (96, 0)。"""
     return g(x, y, s, f'<path d="M22 78 L90 -6" stroke="#F2A20D" stroke-width="10" stroke-linecap="round"/><path d="M22 78 L90 -6" stroke="{K}" stroke-width="2" stroke-dasharray="5 7"/>'
@@ -128,6 +141,7 @@ ART = {
                  + '<path d="M204 20 A17 17 0 1 0 222 44 A14 14 0 0 1 204 20Z" fill="#7C8FD9"/>' + box(20, 82, 0.92) + box(112, 90, 0.8, "#2563EB") + person(222, 92, 0.76, "#0C8599", hat="#FFD23F", item="", face=-1) + tick(112, 74, 0.9)),
     "dan-6": svg("#FFE4EC", ground("#F6CBD9") + person(42, 88, 0.84, "#F2811D") + person(220, 88, 0.84, "#2563EB", face=-1) + sheet(80, 82, 1.0, -4) + sheet(134, 78, 1.0, 4) + lens(134, 92, 0.95) + tag(98, 22, 0.95)),
     "dan-7": svg("#E3F6EC", ground("#BFE5CF") + box(76, 86, 0.98) + person(46, 86, 0.86, "#F2811D") + person(214, 86, 0.86, "#2563EB", face=-1) + key(120, 56, 1.15, 0) + star(92, 30, 0.7) + star(176, 26, 0.8, "#1FAE7A")),
+    "dan-8": svg("#FFF6D0", ground("#F1E2A6") + bank(18, 60, 1.02) + person(150, 90, 0.8, "#0B6B7A") + box(180, 108, 0.56) + sheet(176, 52, 1.0, 5) + lens(214, 78, 0.8) + coins(132, 46, 0.8)),
 }
 V = "70 0 120 120"
 HITO = {
@@ -135,6 +149,7 @@ HITO = {
     "hito-konyusha": svg("", f'<circle cx="130" cy="60" r="58" fill="#DCEBFF"/>' + person(118, 60, 0.82, "#2563EB") + tag(142, 70, 0.62), V),
     "hito-jichitai": svg("", f'<circle cx="130" cy="60" r="58" fill="#EFE8FF"/>' + hall(116, 60, 0.6) + person(106, 62, 0.78, "#7C4DDB"), V),
     "hito-kensetsu": svg("", f'<circle cx="130" cy="60" r="58" fill="#FFF1CF"/>' + person(118, 62, 0.82, "#0C8599", hat="#FFD23F") + sheet(140, 70, 0.8, 4), V),
+    "hito-ginko": svg("", f'<circle cx="130" cy="60" r="58" fill="#FFF3C4"/>' + bank(116, 58, 0.62) + person(106, 62, 0.78, "#0B6B7A"), V),
 }
 
 

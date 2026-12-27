@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""書式の頁の重み（必須・できれば・場合による）・場面の組・頭の帯・zip のフォルダの自己検査。ネットは使わず、頁も書かない。
+"""書式の頁の重み（必須・できれば・場合による）・場面の組・頭の帯・zip のフォルダ・契約書の類の枠の自己検査。ネットは使わず、頁も書かない。
 
     python3 scripts/selftest_templates.py     （CI では selftest_seo_tech.py が呼ぶ）
 """
 from __future__ import annotations
 
 import io
+import json
 import os
 import re
 import shutil
@@ -84,6 +85,35 @@ def run(ok) -> None:
                 ok(len(got) == 1 and want in got[0], f"書式の畳む段: 止める＝{want}" + ("" if len(got) == 1 else f"（{got}）"))
             put(good + "\n## 開いた章\n見える字\n")
             ok(not re.search(r"tp-(fold|motto|in)\b", bt.build()[0]["template-tochi.html"]), "書式の畳む段: @motto の無い頁は前と同じ形")
+
+            # 契約書の類の頁（_hub.json の quiet）: 頭の注意書きは枠・当社の宣伝は出さない
+            hub_path = os.path.join(t, "_hub.json")
+            keep = open(hub_path, encoding="utf-8").read()
+            plain = bt.build()[0]["template-tochi.html"]
+            ok("data-quiet>" not in plain and 'class="tp-yomu"' not in plain and "dealroom.scix.co.jp" in plain, "書式の契約書の類: ほかの頁は、足もとの案内も形も前と同じ")
+            h = json.loads(keep)
+            h["quiet"] = ["template-tochi"]
+            with open(hub_path, "w", encoding="utf-8") as fh:
+                json.dump(h, fh, ensure_ascii=False)
+            put("## @lead\n1行の説明。はじめに読んでください。一般的な見本です。弁護士に確かめてください。\n" + good)
+            out, errs = bt.build()
+            page = out["template-tochi.html"]
+            ok(not errs and '<html lang="ja" data-quiet>' in page and '<p class="header-desc">1行の説明。</p>' in page and page.count("<li>一般的な見本です。</li>") == 1
+               and page.index('class="tp-yomu"') < page.index('class="tp-mazu'), "書式の契約書の類: 注意書きが、落とす物より前の枠に1文ずつ出る" + "".join("／" + x for x in errs))
+            ok(not bt.MKT_RX.search(page) and 'href="/contact"' in page and 'href="/company"' in page, "書式の契約書の類: 市場・売買の行き先が無く、会社とお問い合わせは残る")
+            put(good)
+            ok(any("注意書きが無い" in x for x in bt.build()[1]), "書式の契約書の類: 注意書きの無い頁は止める")
+            put("## @lead\nはじめに読んでください。見本です。\n" + good + "\n## @market\n- [蓄電所マーケット](https://dealroom.scix.co.jp/)\n")
+            ok(any("宣伝の行き先" in x for x in bt.build()[1]), "書式の契約書の類: 宣伝の段（@market）は止める")
+            with open(hub_path, "w", encoding="utf-8") as fh:
+                fh.write(keep)
+
+            ok(bt.split_who("自治体、銀行・リース") == ["自治体", "銀行・リース"] and bt.split_who("事業者・購入者") == ["事業者", "購入者"], "書式の使う人: 「銀行・リース」は1つの組")
+            sl = {"path": "files/forms/x.pptx", "ext": ".pptx", "omomi": ""}
+            ok(bt.pic(sl).endswith("<u class=p>PowerPoint</u></span>"), "書式の種類: PowerPoint の札")
+            gs = {x["who"]: x for x in json.loads(keep)["groups"]}
+            ok(all(os.path.isfile(os.path.join(bt.ROOT, "img/forms", f"hito-{x['id']}.svg")) for x in gs.values())
+               and all(os.path.isfile(os.path.join(bt.ROOT, "img/forms", f"dan-{i}.svg")) for i in range(1, len(json.loads(keep)["stages"]) + 1)), "書式の棚: 使う人と段の絵が全部在る")
 
             many = "\n".join(row(i, "できれば") for i in range(8))
             bad = [

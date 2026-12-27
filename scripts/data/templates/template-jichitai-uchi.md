@@ -237,3 +237,4 @@ zip: files/forms/jichitai-uchi-all.zip | 蓄電所_役場の中で使う1式.zip
 - [官報（破産などの公告を見るページ。2026-12-26確認）](https://www.kanpo.go.jp/)
 - [総務省 太陽光発電設備の調査の事例集（2024年3月。連絡がつかない持ち主を、土地の登記や国の役所からたどった例。2026-12-26確認）](https://www.soumu.go.jp/main_content/000937213.pdf)
 - [東京電力パワーグリッド 託送供給等約款（2026年9月。45条。危ない時に電力会社が電気を止めることがある決まりの例。2026-12-26確認）](https://www.tepco.co.jp/pg/consignment/notification/pdf/takusou_yakkan20260911.pdf)
+| 事業者と、協定を結ぶかを考える | [蓄電所の協定書のひな形](/template-kyotei) |

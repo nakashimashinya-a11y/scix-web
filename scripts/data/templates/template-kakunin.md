@@ -214,3 +214,5 @@ zip: files/forms/kakunin-all.zip | 蓄電所_買う前の確認の1式.zip
 - [補助金等に係る予算の執行の適正化に関する法律 第22条（補助金で買った設備を売る時の承認）](https://laws.e-gov.go.jp/law/330AC0000000179)
 
 - くわしい読み方: [その「承諾済み」は本物か](/column-buyer-check) ／ [蓄電所を買う人は、売り手に何を聞いているか](/column-bess-buyer-questions) ／ [25トンの蓄電池は、その道を通れるか](/column-bess-buyer-questions-site)
+| 希望の価格と日程を、売る会社へ紙で伝える | [購入の意向書のひな形](/template-ikousho) |
+| 契約書の中身を話し始める | [蓄電所の売買契約書のひな形](/template-keiyaku) |

@@ -130,6 +130,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 @media(min-width:1100px){html[data-page="/templates"] body .article-header:not(.x-top)::before{width:clamp(300px,29vw,400px)!important;height:94%!important}html[data-page="/templates"] body .article-header.fit-tight:not(.x-top)::before{display:block!important}html[data-page="/templates"] .article-header .header-desc{max-width:540px!important;text-wrap:pretty}}
 .tp-q{margin:0 0 14px;font-size:21px;font-weight:900;line-height:1.5;color:#0B1530}
 .tp-who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 14px;padding:0;list-style:none}
+.tp-who.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .tp-who li{margin:0;padding:0;list-style:none}
 .tp-who button{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:14px 12px 16px;border:2px solid #DCE3EF;border-radius:20px;background:#fff;color:#1F2A48;font:inherit;text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
 .tp-who button:hover{border-color:var(--acc);box-shadow:0 8px 20px rgba(31,42,72,.10);transform:translateY(-2px)}
@@ -144,7 +145,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-now{margin:0;font-size:14.5px;font-weight:700;color:#1F2A48}
 .tp-clear{padding:8px 16px;border:1px solid #C9D2E3;border-radius:999px;background:#fff;color:var(--acc-2);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .tp-wrap [hidden]{display:none!important}
-.tp-dan h2,.tp-dan p,.tp-who span{word-break:auto-phrase;text-wrap:balance}
+.tp-dan h2,.tp-dan p,.tp-who span,.tp-who b,.tp-top b{word-break:auto-phrase;text-wrap:balance}
 .tp-road{margin:0;padding:0;list-style:none}
 .tp-road>li{position:relative;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;margin:0;padding:0 0 32px;list-style:none}
 .tp-road>li::before{content:"";position:absolute;left:115px;top:20px;bottom:0;width:0;border-left:4px dotted #A9D8DF}
@@ -171,6 +172,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-pg img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 .tp-pg u{position:absolute;right:5px;bottom:5px;padding:1px 7px;border-radius:5px;background:#1D4ED8;color:#fff;font-size:11.5px;font-weight:800;line-height:1.6;text-decoration:none}
 .tp-pg u.x{background:#0F7A52}
+.tp-pg u.p{background:#B7410E}
 .tp-pic small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#24304A}
 .tp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:auto;padding-top:12px}
 .tp-foot span{flex:1 1 0;min-width:0;font-size:12.5px;line-height:1.5;color:#667085}
@@ -190,6 +192,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-all a:hover{text-decoration:underline}
 .tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:800;color:#1D4ED8}
 .tp-all li i.x{color:#0F7A52}
+.tp-all li i.p{color:#B7410E}
 .tp-none{margin:0 0 24px;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.8}
 .tp-dl{margin:0 0 32px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden}
 .tp-dl li{margin:0;padding:0;list-style:none;border-top:1px solid #E8EDF5}
@@ -201,6 +204,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .article-body .tp-dl .tp-zip{display:flex;align-items:center;justify-content:center;border:0;background:var(--acc-soft);aspect-ratio:auto;height:54px;font-size:26px}
 .tp-kind{padding:3px 0;border-radius:6px;background:#EAF1FF;color:#1D4ED8;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5}
 .tp-kind.x{background:#E3F6EC;color:#0F7A52}
+.tp-kind.p{background:#FCEBE1;color:#A33A0B}
 .tp-kind.z{background:#1F2A48;color:#fff}
 .tp-dl b{display:block;font-size:15.5px;font-weight:800;line-height:1.5;color:#0B1530}
 .tp-dl small{display:block;font-size:13.5px;font-weight:400;line-height:1.6;color:#4A5568}
@@ -209,9 +213,11 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-more{margin:36px 0 0;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.9}
 .tp-more a{color:var(--acc-2);font-weight:700}
 @media(max-width:1000px){.tp-set.wide .tp-pics{grid-template-columns:repeat(4,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+5){display:none}}
+@media(max-width:1000px){.tp-who.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.tp-who.n5 li{grid-column:span 2}.tp-who.n5 li:nth-child(n+4){grid-column:span 3}}
 @media(max-width:860px){.tp-who{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-road>li{grid-template-columns:minmax(0,1fr);gap:14px}.tp-road>li::before{display:none}
 .tp-dan{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left}.tp-dan img{grid-row:1/4;width:132px}.tp-dan i{align-self:end}.tp-dan p{align-self:start}}
-@media(max-width:600px){html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;height:50px!important}.tp-wrap{padding:28px 16px 56px}.tp-who button{padding:10px 8px 12px}.tp-who img{width:72px;height:72px}.tp-who b{font-size:15.5px}.tp-find input{flex-basis:100%}
+@media(max-width:600px){.tp-who.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-who.n5 li,.tp-who.n5 li:nth-child(n+4){grid-column:auto}.tp-who.n5 li:last-child{grid-column:1/-1}.tp-who.n5 li:last-child button{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;text-align:left}.tp-who.n5 li:last-child img{grid-row:1/3}.tp-who.n5 li:last-child b{align-self:end;margin-top:0}.tp-who.n5 li:last-child span{align-self:start}
+html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;height:50px!important}.tp-wrap{padding:28px 16px 56px}.tp-who button{padding:10px 8px 12px}.tp-who img{width:72px;height:72px}.tp-who b{font-size:15.5px}.tp-find input{flex-basis:100%}
 .tp-sets{grid-template-columns:minmax(0,1fr)}.tp-set.wide .tp-pics{grid-template-columns:repeat(3,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+4){display:none}.tp-all{columns:1;padding:4px 16px 14px}
 .article-body .tp-dl a{grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:14px}.article-body .tp-dl .tp-pg{grid-row:1/4;width:64px;align-self:start}.tp-kind{justify-self:start;padding:3px 12px}.tp-go{grid-column:2}}
 
@@ -531,14 +537,16 @@ details.faq-item>.faq-a{padding:0 0 18px}
 <div class="tp-in">
 <ul>
 <li><a href="/template-unten" target="_top">運転中の備えの1式</a>（運転中の備えと撤去）</li>
-<li><a href="/template-nda" target="_top">秘密保持契約書のひな形</a>（資料を見せる前の秘密保持契約書）</li>
+<li><a href="/template-nda" target="_top">秘密保持契約書のひな形</a>（資料を見せる前の約束（秘密保持契約書））</li>
+<li><a href="/template-ikousho" target="_top">購入の意向書のひな形</a>（買いたい条件を伝える（購入の意向書））</li>
 <li><a href="/template-baikyaku" target="_top">売る時に渡す書類の1式</a>（売る時に渡す紙）</li>
 <li><a href="/template-hikaku" target="_top">案件を比べる表</a>（案件を比べる）</li>
+<li><a href="/template-keiyaku" target="_top">蓄電所の売買契約書のひな形</a>（売買契約書を作る）</li>
 <li><a href="/template-hikiwatashi" target="_top">引き渡しと名義の変更の1式</a>（引き渡しと名義の変更）</li>
 </ul>
 </div></details>
 
-<details class="tp-fold" id="shutten"><summary><h3>出典（元の資料 73本）</h3></summary>
+<details class="tp-fold" id="shutten"><summary><h3>出典（元の資料 75本）</h3></summary>
 <div class="tp-in">
 <div class="tp-src"><p>期限や広さの数は、2026年12月25日から27日に、法令と公開資料で確かめました。地域と会社で違うので、契約の前に、電力会社と役所の窓口で聞きます。</p>
 <h4>電力会社の手続き</h4>
@@ -551,9 +559,10 @@ details.faq-item>.faq-a{padding:0 0 18px}
 <ul><li><a href="https://www.ktr.mlit.go.jp/ktr_content/content/000783880.pdf" target="_blank" rel="noopener">大型車両や重い物を積む車の通行の手引き（国土交通省 関東地方整備局・2025年4月版。許可と確認の取り方）</a></li><li><a href="https://laws.e-gov.go.jp/law/336CO0000000265" target="_blank" rel="noopener">車両制限令 第3条（道の重さの上限）</a></li><li><a href="https://laws.e-gov.go.jp/law/327AC1000000180" target="_blank" rel="noopener">道路法 第47条の2・第47条の10（超える時の許可と確認）</a></li><li><a href="https://power-x.jp/newsroom/2026-10-26" target="_blank" rel="noopener">蓄電池のコンテナの重さ約25トン（国内メーカーの発表・2026年10月26日）</a></li></ul>
 <h4>契約を移す時と、持ち主が替わる時</h4>
 <ul><li><a href="https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_kakuhokeiyaku_2024-2029.pdf" target="_blank" rel="noopener">容量確保契約約款 第26条（電力広域的運営推進機関。容量市場の契約を移す時の同意と、売り手の成績が続く事）</a></li><li><a href="https://www.occto.or.jp/assets/various/capacity-market/youryou_faq/20261201_youryou_main_faq.pdf" target="_blank" rel="noopener">容量市場のよくある質問 2-1-4・2-1-6（電力広域的運営推進機関・2026年12月1日。移す前の相談と、買う会社の登録）</a></li><li><a href="https://www.occto.or.jp/assets/various/capacity-market/youryou_faq/20261015_youryou_long_faq.pdf" target="_blank" rel="noopener">長期脱炭素電源オークションのよくある質問 No.28・No.110〜112（電力広域的運営推進機関・2026年10月15日。およそ1か月の見込み）</a></li><li><a href="https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_koufukitei.pdf" target="_blank" rel="noopener">系統用蓄電池の補助の交付規程 第24条・第25条（環境共創イニシアチブ・令和7年度補正。承認と、お金を納める事）</a></li><li><a href="https://www.eprx.or.jp/contact/jukyuchoseishijo/faq.html" target="_blank" rel="noopener">よくあるご質問（電力需給調整力取引所。札を出す取引会員を替える手続き）</a></li><li><a href="https://www.city.kosai.shizuoka.jp/material/files/group/12/kosaishisaieneannnai20260327.pdf" target="_blank" rel="noopener">湖西市の条例に基づく手続きについて（湖西市環境課・2026年2月。持ち主が替わった時の届出）</a></li><li><a href="https://www.city.gotemba.lg.jp/kurashi/kanri/assets/uploads/2026/04/93b60f86e0807fa563906e7bb565f60e.pdf" target="_blank" rel="noopener">御殿場市の再生可能エネルギー発電事業の条例の手引き（2026年4月・7月改訂。持ち主が替わった時の届出）</a></li><li><a href="https://www.city.kobe.lg.jp/documents/80763/20260803164408.pdf" target="_blank" rel="noopener">神戸市太陽光発電施設等の適正な設置及び維持管理に関する条例 第2条・第18条（対象の大きさと、持ち主が替わった時の届出）</a></li><li><a href="https://laws.e-gov.go.jp/law/324AC0000000228" target="_blank" rel="noopener">外国為替及び外国貿易法 第26条・第27条（外国の会社や人が関わる時の届と、待つ日）</a></li><li><a href="https://laws.e-gov.go.jp/law/355CO0000000261" target="_blank" rel="noopener">対内直接投資等に関する政令（2026年の改正の附則。対象が広がるのは2027年2月3日からの取引）</a></li><li><a href="https://laws.e-gov.go.jp/law/330AC0000000179" target="_blank" rel="noopener">補助金等に係る予算の執行の適正化に関する法律 第22条（補助金で買った設備を売る時の承認）</a></li></ul>
-<ul><li>くわしい読み方: <a href="/column-buyer-check" target="_top">その「承諾済み」は本物か</a> ／ <a href="/column-bess-buyer-questions" target="_top">蓄電所を買う人は、売り手に何を聞いているか</a> ／ <a href="/column-bess-buyer-questions-site" target="_top">25トンの蓄電池は、その道を通れるか</a></li></ul></div>
+<ul><li>くわしい読み方: <a href="/column-buyer-check" target="_top">その「承諾済み」は本物か</a> ／ <a href="/column-bess-buyer-questions" target="_top">蓄電所を買う人は、売り手に何を聞いているか</a> ／ <a href="/column-bess-buyer-questions-site" target="_top">25トンの蓄電池は、その道を通れるか</a></li></ul>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">希望の価格と日程を、売る会社へ紙で伝える</th><th scope="col"><a href="/template-ikousho" target="_top">購入の意向書のひな形</a></th></tr></thead><tbody><tr><td>契約書の中身を話し始める</td><td><a href="/template-keiyaku" target="_top">蓄電所の売買契約書のひな形</a></td></tr></tbody></table></div></div>
 </div></details>
-<p class="tp-note">この書式は、だれでも無料で使えます。自分の会社に合わせて直して使ってください。法律の助言ではないので、使う前に、弁護士など専門の方と、市町村や電力会社の窓口で確かめてください。使った結果について、当社は責任を負えません。</p>
+<p class="tp-note">この書式は、だれでも無料で使えます。自分の会社に合わせて直して使ってください。一般的な見本で、法律の助言ではありません。使う前に、弁護士など専門の方と、市町村や電力会社の窓口で確かめてください。</p>
 </div>
 <script>
 (function(){

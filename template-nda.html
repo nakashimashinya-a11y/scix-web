@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-quiet>
 <head>
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -130,6 +130,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 @media(min-width:1100px){html[data-page="/templates"] body .article-header:not(.x-top)::before{width:clamp(300px,29vw,400px)!important;height:94%!important}html[data-page="/templates"] body .article-header.fit-tight:not(.x-top)::before{display:block!important}html[data-page="/templates"] .article-header .header-desc{max-width:540px!important;text-wrap:pretty}}
 .tp-q{margin:0 0 14px;font-size:21px;font-weight:900;line-height:1.5;color:#0B1530}
 .tp-who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 14px;padding:0;list-style:none}
+.tp-who.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .tp-who li{margin:0;padding:0;list-style:none}
 .tp-who button{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:14px 12px 16px;border:2px solid #DCE3EF;border-radius:20px;background:#fff;color:#1F2A48;font:inherit;text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
 .tp-who button:hover{border-color:var(--acc);box-shadow:0 8px 20px rgba(31,42,72,.10);transform:translateY(-2px)}
@@ -144,7 +145,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-now{margin:0;font-size:14.5px;font-weight:700;color:#1F2A48}
 .tp-clear{padding:8px 16px;border:1px solid #C9D2E3;border-radius:999px;background:#fff;color:var(--acc-2);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .tp-wrap [hidden]{display:none!important}
-.tp-dan h2,.tp-dan p,.tp-who span{word-break:auto-phrase;text-wrap:balance}
+.tp-dan h2,.tp-dan p,.tp-who span,.tp-who b,.tp-top b{word-break:auto-phrase;text-wrap:balance}
 .tp-road{margin:0;padding:0;list-style:none}
 .tp-road>li{position:relative;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;margin:0;padding:0 0 32px;list-style:none}
 .tp-road>li::before{content:"";position:absolute;left:115px;top:20px;bottom:0;width:0;border-left:4px dotted #A9D8DF}
@@ -171,6 +172,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-pg img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 .tp-pg u{position:absolute;right:5px;bottom:5px;padding:1px 7px;border-radius:5px;background:#1D4ED8;color:#fff;font-size:11.5px;font-weight:800;line-height:1.6;text-decoration:none}
 .tp-pg u.x{background:#0F7A52}
+.tp-pg u.p{background:#B7410E}
 .tp-pic small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#24304A}
 .tp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:auto;padding-top:12px}
 .tp-foot span{flex:1 1 0;min-width:0;font-size:12.5px;line-height:1.5;color:#667085}
@@ -190,6 +192,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-all a:hover{text-decoration:underline}
 .tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:800;color:#1D4ED8}
 .tp-all li i.x{color:#0F7A52}
+.tp-all li i.p{color:#B7410E}
 .tp-none{margin:0 0 24px;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.8}
 .tp-dl{margin:0 0 32px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden}
 .tp-dl li{margin:0;padding:0;list-style:none;border-top:1px solid #E8EDF5}
@@ -201,6 +204,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .article-body .tp-dl .tp-zip{display:flex;align-items:center;justify-content:center;border:0;background:var(--acc-soft);aspect-ratio:auto;height:54px;font-size:26px}
 .tp-kind{padding:3px 0;border-radius:6px;background:#EAF1FF;color:#1D4ED8;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5}
 .tp-kind.x{background:#E3F6EC;color:#0F7A52}
+.tp-kind.p{background:#FCEBE1;color:#A33A0B}
 .tp-kind.z{background:#1F2A48;color:#fff}
 .tp-dl b{display:block;font-size:15.5px;font-weight:800;line-height:1.5;color:#0B1530}
 .tp-dl small{display:block;font-size:13.5px;font-weight:400;line-height:1.6;color:#4A5568}
@@ -209,9 +213,11 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-more{margin:36px 0 0;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.9}
 .tp-more a{color:var(--acc-2);font-weight:700}
 @media(max-width:1000px){.tp-set.wide .tp-pics{grid-template-columns:repeat(4,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+5){display:none}}
+@media(max-width:1000px){.tp-who.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.tp-who.n5 li{grid-column:span 2}.tp-who.n5 li:nth-child(n+4){grid-column:span 3}}
 @media(max-width:860px){.tp-who{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-road>li{grid-template-columns:minmax(0,1fr);gap:14px}.tp-road>li::before{display:none}
 .tp-dan{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left}.tp-dan img{grid-row:1/4;width:132px}.tp-dan i{align-self:end}.tp-dan p{align-self:start}}
-@media(max-width:600px){html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;height:50px!important}.tp-wrap{padding:28px 16px 56px}.tp-who button{padding:10px 8px 12px}.tp-who img{width:72px;height:72px}.tp-who b{font-size:15.5px}.tp-find input{flex-basis:100%}
+@media(max-width:600px){.tp-who.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-who.n5 li,.tp-who.n5 li:nth-child(n+4){grid-column:auto}.tp-who.n5 li:last-child{grid-column:1/-1}.tp-who.n5 li:last-child button{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;text-align:left}.tp-who.n5 li:last-child img{grid-row:1/3}.tp-who.n5 li:last-child b{align-self:end;margin-top:0}.tp-who.n5 li:last-child span{align-self:start}
+html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;height:50px!important}.tp-wrap{padding:28px 16px 56px}.tp-who button{padding:10px 8px 12px}.tp-who img{width:72px;height:72px}.tp-who b{font-size:15.5px}.tp-find input{flex-basis:100%}
 .tp-sets{grid-template-columns:minmax(0,1fr)}.tp-set.wide .tp-pics{grid-template-columns:repeat(3,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+4){display:none}.tp-all{columns:1;padding:4px 16px 14px}
 .article-body .tp-dl a{grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:14px}.article-body .tp-dl .tp-pg{grid-row:1/4;width:64px;align-self:start}.tp-kind{justify-self:start;padding:3px 12px}.tp-go{grid-column:2}}
 
@@ -306,23 +312,32 @@ details.faq-item>summary::after{content:"＋";position:absolute;right:4px;top:15
 details.faq-item[open]>summary::after{content:"－"}
 details.faq-item>.faq-a{padding:0 0 18px}
 @media(max-width:600px){.tp-fold>summary{padding:12px 14px}.article-body .tp-fold>summary h3{font-size:15.5px}.tp-in{padding:2px 14px 6px}.tp-in .comparison-table.w3{min-width:540px}.tp-in .comparison-table.w5{min-width:720px}}
+
+.tp-yomu{margin:0 0 34px;padding:18px 24px 16px;border:3px solid #C2560A;border-radius:18px;background:#FFF6E9}
+.article-body .tp-yomu h2{background:none!important;display:flex;align-items:center;gap:10px;margin:0 0 8px!important;padding:0!important;border:0!important;font-size:21px!important;line-height:1.45!important;color:#8A3A05}
+.article-body .tp-yomu h2::before{content:"!";flex:0 0 auto;position:static!important;display:flex!important;align-items:center;justify-content:center;width:30px!important;height:30px!important;margin:0!important;border-radius:50%!important;background:#C2560A!important;color:#fff;font-size:19px;font-weight:900;line-height:1}
+.article-body .tp-yomu h2::after{display:none!important}
+.article-body .tp-yomu ul{columns:2;column-gap:34px;margin:0;padding:0;list-style:none}
+.article-body .tp-yomu li{position:relative;break-inside:avoid;margin:0;padding:4px 0 4px 16px;list-style:none;font-size:15px;line-height:1.7;color:#1F2A48;word-break:auto-phrase;text-wrap:pretty}
+.article-body .tp-yomu li::before{content:"";position:absolute;left:0;top:.95em;width:7px;height:7px;border-radius:50%;background:#C2560A}
+@media(max-width:760px){.tp-yomu{padding:16px 16px 12px}.article-body .tp-yomu h2{font-size:19px!important}.article-body .tp-yomu ul{columns:1}.article-body .tp-yomu li{font-size:14.5px;line-height:1.65}}
 </style>
-<title>蓄電所の秘密保持契約書のひな形（Word・無料）｜サイエンスエックス</title>
-<meta name="description" content="系統用蓄電池（蓄電所）の案件の資料を、売る会社と買う会社がお互いに見せる前に結ぶ、秘密保持契約書（NDA）のひな形です。Word で1枚、無料・登録なしで落とせます。先に見る2つの条と、直す時に弁護士に聞く所も書きました。">
+<title>蓄電所の秘密保持契約書のひな形5点（Word・無料）｜サイエンスエックス</title>
+<meta name="description" content="系統用蓄電池（蓄電所）の案件の資料を見せる前に結ぶ、秘密保持契約書（NDA）のひな形です。お互い・買う会社の誓約書・3者・工事と機器の4つと、違いを並べた表。Word で、無料・登録なしで落とせます。条ごとに、何が書いてあるか、なぜ要るかの解説付きです。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/template-nda">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/template-nda">
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/template-nda">
 <meta property="og:type" content="website">
-<meta property="og:title" content="蓄電所の秘密保持契約書のひな形（Word・無料）｜サイエンスエックス">
-<meta property="og:description" content="系統用蓄電池（蓄電所）の案件の資料を、売る会社と買う会社がお互いに見せる前に結ぶ、秘密保持契約書（NDA）のひな形です。Word で1枚、無料・登録なしで落とせます。先に見る2つの条と、直す時に弁護士に聞く所も書きました。">
+<meta property="og:title" content="蓄電所の秘密保持契約書のひな形5点（Word・無料）｜サイエンスエックス">
+<meta property="og:description" content="系統用蓄電池（蓄電所）の案件の資料を見せる前に結ぶ、秘密保持契約書（NDA）のひな形です。お互い・買う会社の誓約書・3者・工事と機器の4つと、違いを並べた表。Word で、無料・登録なしで落とせます。条ごとに、何が書いてあるか、なぜ要るかの解説付きです。">
 <meta property="og:url" content="https://www.scix.co.jp/template-nda">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="蓄電所の秘密保持契約書のひな形（Word・無料）｜サイエンスエックス">
-<meta name="twitter:description" content="系統用蓄電池（蓄電所）の案件の資料を、売る会社と買う会社がお互いに見せる前に結ぶ、秘密保持契約書（NDA）のひな形です。Word で1枚、無料・登録なしで落とせます。先に見る2つの条と、直す時に弁護士に聞く所も書きました。">
+<meta name="twitter:title" content="蓄電所の秘密保持契約書のひな形5点（Word・無料）｜サイエンスエックス">
+<meta name="twitter:description" content="系統用蓄電池（蓄電所）の案件の資料を見せる前に結ぶ、秘密保持契約書（NDA）のひな形です。お互い・買う会社の誓約書・3者・工事と機器の4つと、違いを並べた表。Word で、無料・登録なしで落とせます。条ごとに、何が書いてあるか、なぜ要るかの解説付きです。">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <script type="application/ld+json">
 {
@@ -330,8 +345,8 @@ details.faq-item>.faq-a{padding:0 0 18px}
   "@type": "WebPage",
   "@id": "https://www.scix.co.jp/template-nda#webpage",
   "url": "https://www.scix.co.jp/template-nda",
-  "name": "蓄電所の秘密保持契約書のひな形（Word・無料）｜サイエンスエックス",
-  "description": "系統用蓄電池（蓄電所）の案件の資料を、売る会社と買う会社がお互いに見せる前に結ぶ、秘密保持契約書（NDA）のひな形です。Word で1枚、無料・登録なしで落とせます。先に見る2つの条と、直す時に弁護士に聞く所も書きました。",
+  "name": "蓄電所の秘密保持契約書のひな形5点（Word・無料）｜サイエンスエックス",
+  "description": "系統用蓄電池（蓄電所）の案件の資料を見せる前に結ぶ、秘密保持契約書（NDA）のひな形です。お互い・買う会社の誓約書・3者・工事と機器の4つと、違いを並べた表。Word で、無料・登録なしで落とせます。条ごとに、何が書いてあるか、なぜ要るかの解説付きです。",
   "inLanguage": "ja",
   "isPartOf": {
     "@type": "WebSite",
@@ -365,8 +380,36 @@ details.faq-item>.faq-a{padding:0 0 18px}
   "hasPart": [
     {
       "@type": "DigitalDocument",
-      "name": "秘密保持契約書 ひな形",
+      "name": "秘密保持の書式の使い分け",
+      "url": "https://www.scix.co.jp/files/forms/himitsu-00-tsukaiwake.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "秘密保持契約書 お互い ひな形",
       "url": "https://www.scix.co.jp/files/forms/himitsu-hoji-keiyakusho.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "秘密保持誓約書 買う会社が出す ひな形",
+      "url": "https://www.scix.co.jp/files/forms/himitsu-02-seiyakusho.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "秘密保持契約書 3者 ひな形",
+      "url": "https://www.scix.co.jp/files/forms/himitsu-03-sansha.docx",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "秘密保持契約書 工事と機器 ひな形",
+      "url": "https://www.scix.co.jp/files/forms/himitsu-04-kouji.docx",
       "inLanguage": "ja",
       "isAccessibleForFree": true
     }
@@ -411,16 +454,23 @@ details.faq-item>.faq-a{padding:0 0 18px}
       <span class="header-tag">書式・無料・登録なし</span>
     </div>
     <h1>秘密保持契約書のひな形</h1>
-    <p class="header-desc">売る会社と買う会社が、番地・土地の書類・接続検討の回答書を見せる前に結ぶ、契約書のひな形です。まず開くのは、この1枚の第1条と第2条だけです。</p>
+    <p class="header-desc">番地、図面、電力会社の回答書などを見せる前に、「ほかに見せない」「決めた事のほかに使わない」と約束する紙（NDA）です。だれとだれの約束かで4つに分けました。</p>
   </div>
 </div>
 <div class="article-body">
 <a target="_top" href="/templates" class="back-link">← 書式・手引きの一覧</a>
 
-<div class="tp-mazu n1" role="region" aria-labelledby="mazu">
-<h2 id="mazu">急ぐ人は、この<b>1点</b>だけ</h2>
+<div class="tp-yomu" role="note" aria-labelledby="yomu">
+<h2 id="yomu">はじめに読んでください</h2>
 <ul>
-<li><a href="/files/forms/himitsu-hoji-keiyakusho.docx" download="秘密保持契約書_ひな形.docx" data-cta="download-first" data-cta-target="himitsu-hoji-keiyakusho"><span class="tp-pg"><img src="/img/forms/p/himitsu-hoji-keiyakusho.webp" width="360" height="425" alt="" decoding="async"><u>Word</u></span><span class="tp-mz"><b>秘密保持契約書 ひな形</b><small>結ぶ前に渡した資料は、守る約束がありません。後で取り戻せません。</small></span><span class="tp-btn">Word を落とす ↓</span></a></li>
+<li>このひな形は、どなたにも同じ物を無料で配る、一般的な見本です。</li>
+<li>法律の相談や、あなたの契約への助言ではありません。</li>
+<li>当社は弁護士ではなく、弁護士の確認も受けていません。</li>
+<li>中身の相談、作成、直し、相手との交渉は受けていません。</li>
+<li>署名する前に、弁護士に確かめてください。</li>
+<li>税、登記、許可は、税理士、司法書士、役所に確かめてください。</li>
+<li>もめている件や、もめる事が避けられない件には使わず、弁護士に相談してください。</li>
+<li>法律は変わるので、版の日付も見てください。</li>
 </ul>
 </div>
 
@@ -431,59 +481,91 @@ details.faq-item>.faq-a{padding:0 0 18px}
 <div><dt><i class="tp-tag w2">○ できれば</i></dt><dd>無くても進む。あると、後のもめ事ややり直しが減る</dd></div>
 <div><dt><i class="tp-tag w3">△ 場合による</i></dt><dd>当てはまる時だけ要る。どんな時かは、名前の上に書いてある</dd></div>
 </dl>
+<p>この頁のひな形に「必須」はありません。国の法律で決まった様式ではないからです。使うかどうかは、弁護士に確かめて、使う人が決めます。</p>
 </div>
 
 <div class="tp-gr">
-<h3>資料を見せる前<span>1点</span></h3>
-<p>番地・接続検討の回答書・図面を渡す前に結びます。場所を伏せた概要だけの段では、まだ要りません</p>
+<h3>4つの違いを見る<span>1点</span></h3>
+<p>4つのひな形の、守る人・守られる情報・見せてよい相手・守る期間を並べた表です</p>
 <ul class="tp-dl">
-<li class="w1"><a href="/files/forms/himitsu-hoji-keiyakusho.docx" download="秘密保持契約書_ひな形.docx" data-cta="download" data-cta-target="himitsu-hoji-keiyakusho"><span class="tp-pg"><img src="/img/forms/p/himitsu-hoji-keiyakusho.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w1">● 必須</i><em>番地や接続検討の回答書が広まると、取り戻せません</em></span><b>秘密保持契約書 ひな形</b><small>売る会社と買う会社が、お互いに守る形（NDA）。A4 で1枚</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w2"><a href="/files/forms/himitsu-00-tsukaiwake.docx" download="秘密保持の書式の使い分け.docx" data-cta="download" data-cta-target="himitsu-00-tsukaiwake"><span class="tp-pg"><img src="/img/forms/p/himitsu-00-tsukaiwake.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w2">○ できれば</i><em>4つの違いを、1つの表で見られます</em></span><b>秘密保持の書式の使い分け</b><small>どんな場面のために作ったかと、4つの違いの表。銀行に見せる時の文と、紙で結ぶ時の文の例</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+</ul>
+</div>
+<div class="tp-gr">
+<h3>案件の資料を見せる前<span>3点</span></h3>
+<p>売る会社と買う会社の間で使う形です</p>
+<ul class="tp-dl">
+<li class="w3"><a href="/files/forms/himitsu-hoji-keiyakusho.docx" download="秘密保持契約書_お互い_ひな形.docx" data-cta="download" data-cta-target="himitsu-hoji-keiyakusho"><span class="tp-pg"><img src="/img/forms/p/himitsu-hoji-keiyakusho.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>両方の会社が、自分の資料を見せる場面</em></span><b>秘密保持契約書 お互い ひな形</b><small>①売る会社と買う会社が、お互いに守る契約書</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/himitsu-02-seiyakusho.docx" download="秘密保持誓約書_買う会社が出す_ひな形.docx" data-cta="download" data-cta-target="himitsu-02-seiyakusho"><span class="tp-pg"><img src="/img/forms/p/himitsu-02-seiyakusho.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>買う会社だけが、資料を受け取る場面</em></span><b>秘密保持誓約書 買う会社が出す ひな形</b><small>②買う会社だけが守る。買う会社が1枚で出す</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/himitsu-03-sansha.docx" download="秘密保持契約書_3者_ひな形.docx" data-cta="download" data-cta-target="himitsu-03-sansha"><span class="tp-pg"><img src="/img/forms/p/himitsu-03-sansha.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>間に紹介する会社がいて、資料がその会社を通る場面</em></span><b>秘密保持契約書 3者 ひな形</b><small>③売る会社・紹介する会社・買う会社の全員が守る契約書</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+</ul>
+</div>
+<div class="tp-gr">
+<h3>工事や機器の見積もりを頼む前<span>1点</span></h3>
+<p>図面や仕様書を見せる時の形です</p>
+<ul class="tp-dl">
+<li class="w3"><a href="/files/forms/himitsu-04-kouji.docx" download="秘密保持契約書_工事と機器_ひな形.docx" data-cta="download" data-cta-target="himitsu-04-kouji"><span class="tp-pg"><img src="/img/forms/p/himitsu-04-kouji.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>建設会社やメーカーに、図面を見せる場面</em></span><b>秘密保持契約書 工事と機器 ひな形</b><small>④事業者と、建設会社・メーカーが、お互いに守る契約書</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
 </ul>
 </div>
 
 <div class="highlight-box">
 <div class="box-label">3行で言うと</div>
-<ul><li>埋めるのは、青い字の【　】だけです。両方の会社名・住所・代表者名と、裁判所の名前を書きます。</li><li>渡す資料には、名前の頭に「秘密」と入れます。書いていない資料は守られません。</li><li>銀行や工事会社にも見せる予定があれば、契約を結ぶ前に、第2条第2項に書き足します。</li></ul>
+<ul><li>4つとも、所在地、価格、関係者の名前、電力会社の書類は、「秘密」と書き忘れても守る形です。</li><li>守る期間は、契約（検討）の間と、終わってから3年です。年数は書き替えられます。</li><li>案件を売り買いする約束や、工事を注文する約束は、入っていません。</li></ul>
 </div>
 
-<h2>急ぐ人は</h2>
-<ol><li>青い字の【　】を埋めます。最初の文に両方の会社の正式な名前、第7条第2項に裁判所の名前、最後の欄に両方の住所・会社名・代表者名を書きます。</li><li>第2条第2項を見て、資料を見せる相手が「自社の役員・従業員と、弁護士などの外部の顧問」だけかを確かめます。</li><li>電子署名のサービスで、両方が署名します。両方の署名が終わった日から、約束が始まります。</li><li>資料の名前の頭に「秘密」と入れて送ります。</li></ol>
-<h2>うちには要らない物の決め方</h2>
-<div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">こういう時</th><th scope="col">要らない物</th></tr></thead><tbody><tr><td>場所を伏せた概要だけを話す段</td><td>この契約書は、まだ要りません。番地や接続検討の回答書を見せる前に結びます</td></tr><tr><td>相手から、別の書式が届いた</td><td>このひな形。秘密になる情報の決め方・見せてよい相手・守る年数・裁判所の4つを、下の表と見くらべます</td></tr></tbody></table></div>
-<h2>条ごとの見方</h2>
-<div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">条（重み）</th><th scope="col">ふつうはここまで</th><th scope="col">もっと求められる時</th></tr></thead><tbody><tr><td>第1条 秘密になる情報（<strong>必須</strong>）</td><td>資料の名前か頁の頭に「秘密」と入れます。口や画面で伝えた事は、14日以内にメールで「秘密です」と知らせます</td><td>数が多い時は、送るメールの1行目にも「この資料は全部秘密です」と書きます。足りるかは弁護士に聞きます</td></tr><tr><td>第2条第2項 見せてよい相手（<strong>必須</strong>）</td><td>自社の役員・従業員と、外部の顧問（弁護士など）だけに見せるなら、このままです</td><td>銀行・投資家・共同で買う会社・工事会社に見せる時は、結ぶ前に、相手の種類を書き足します</td></tr><tr><td>第3条 返す・消す（<strong>できれば</strong>）</td><td>話が終わったら「資料を消してください」とメールし、返事を残します</td><td>大事な資料は、消した証明の紙を求めます</td></tr><tr><td>第5条 守る期間（<strong>できれば</strong>）</td><td>売り買いが3年のうちに終わるなら、このままです</td><td>3年より長くかかる案件は、年数を相談します</td></tr><tr><td>第7条第1項 約束を破った時（<strong>できれば</strong>）</td><td>このままです。破った会社は、出た損を払います</td><td>額を先に決めたい時は、弁護士に聞きます</td></tr><tr><td>第7条第2項 裁判所（<strong>できれば</strong>）</td><td>自社に近い裁判所を書き、相手に聞きます。決まらなければ、例のままでかまいません</td><td>相手が海外の会社の時は、弁護士に聞きます</td></tr><tr><td>第4条 知的財産権・第6条 反社会的勢力（<strong>場合による</strong>）</td><td>このままです。相手が「消したい・替えたい」と言わなければ、見なくてかまいません</td><td>言われた時は、答える前に弁護士に聞きます</td></tr><tr><td>第8条 電子契約（<strong>場合による</strong>）</td><td>電子署名で結ぶなら、このままです</td><td>紙に印を押して結ぶ時は、第8条とその下の文を、紙で2通作る形に替えます。文は弁護士に作ってもらいます</td></tr></tbody></table></div>
-<h2>気をつける事</h2>
-<ul><li>売る会社の資料も、買う会社の資料も、同じ決まりで守ります。</li><li>接続検討の回答書を見せる時は、渡してよいかを電力会社にも確かめます。</li><li>契約の前に渡してよいのは、「蓄電所の案件 概要書」の1枚目までです（県と市町村・大きさ・価格・手続きの段）。番地・受付番号・登記簿・接続検討の回答書は、契約を結んだ後に渡します。</li></ul>
+<h2>4つの違い</h2>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col"></th><th scope="col">だれが守るか</th><th scope="col">見せてよい相手</th><th scope="col">その紙だけの決まり</th></tr></thead><tbody><tr><td>① お互い</td><td>売る会社と買う会社</td><td>役員・従業員・外部の顧問</td><td>なし</td></tr><tr><td>② 誓約書</td><td>買う会社だけ</td><td>①に加え、融資や出資を検討する金融機関・買う主体になる関係会社</td><td>売る会社の署名が無くても、資料を見せた時に約束が成り立つ</td></tr><tr><td>③ 3者</td><td>売る・紹介する・買う会社の全員</td><td>②と同じ</td><td>紹介する会社は、許された情報だけを渡す</td></tr><tr><td>④ 工事と機器</td><td>事業者と、建設会社・メーカー</td><td>①に加え、下請け・メーカー・銀行・保険の会社・電力会社・役所など（見せてよい物を分けて書く）</td><td>単価をほかの建設会社に見せない。図面をほかの工事に使わない</td></tr></tbody></table></div>
+<p>4つとも、見せた相手が約束を破った時は、見せた会社が責任を負う形です。</p>
+<h2>条ごとに、何が書いてあるか（①③④）</h2>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">条</th><th scope="col">何が書いてあるか</th><th scope="col">なぜ要るか</th></tr></thead><tbody><tr><td>第1条 秘密情報の定義</td><td>何を「秘密」と呼ぶか。口で話した事は、14日以内に書面で知らせると守られる</td><td>後で「聞いていない」「秘密と思わなかった」ともめないため</td></tr><tr><td>第2条 秘密保持義務</td><td>使ってよい目的と、見せてよい相手。役所や裁判所に求められた時の扱い</td><td>情報がどこまで広がるかを、先に決めるため</td></tr><tr><td>第3条 返還・廃棄</td><td>終わった後の返し方と捨て方。残してよい物（法令で残す書類、自動で作られる控え）</td><td>終わった後も、資料は相手の手元に残るため</td></tr><tr><td>第4条 知的財産権</td><td>見せても、図面や特許を使う権利は渡さない。④には、契約しなかった建設会社の図面の扱いもある</td><td>見せた事と、使ってよい事を分けるため</td></tr><tr><td>第5条 有効期間</td><td>契約の長さと、終わった後に守る年数</td><td>期間を書かないと、いつまで守るかで読み方が割れるため</td></tr><tr><td>第6条 反社会的勢力の排除</td><td>暴力団などと関わりが無い事と、違った時の扱い</td><td>東京都の条例（第18条2項）が、契約の書面に入れるよう努める事を、事業者に求めているため</td></tr><tr><td>第7条 一般条項</td><td>約束を破った時の償い、日本の法律で読む事、裁判所</td><td>争いになった時の場所と決まりを、先に決めるため</td></tr><tr><td>第8条 電子契約</td><td>電子署名で結ぶ形と、成り立つ日</td><td>約束がいつ始まるかをはっきりさせるため</td></tr></tbody></table></div>
+<h2>Word の中の作り</h2>
+<p>①から④の Word は、1頁目の題の上に、注意書きと「先に読む所」の枠があります。本文の後ろには、条ごとの解説の紙が付いています。枠と、解説の紙と、紙の下の小さい字は、清書の時に消します。青い字の【　】は書き込む所、□は選ぶ所です。</p>
 <h2>次に見る頁</h2>
-<div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">あなたは</th><th scope="col">次に見る頁</th></tr></thead><tbody><tr><td>売る会社</td><td><a href="/template-baikyaku" target="_top">売る時に渡す書類の1式</a></td></tr><tr><td>買う会社（土地と許可を調べる）</td><td><a href="/template-tochi" target="_top">土地と接続を調べる時の1式</a></td></tr><tr><td>買う会社（買うと決めた）</td><td><a href="/template-hikiwatashi" target="_top">引き渡しと名義の変更の1式</a></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">仕事</th><th scope="col">頁</th></tr></thead><tbody><tr><td>買いたい条件を紙で伝える</td><td><a href="/template-ikousho" target="_top">購入の意向書</a></td></tr><tr><td>売買の契約書を見る</td><td><a href="/template-keiyaku" target="_top">蓄電所の売買契約書</a></td></tr><tr><td>売る時に渡す書類をそろえる</td><td><a href="/template-baikyaku" target="_top">売る時に渡す書類の1式</a></td></tr><tr><td>土地と許可を調べる</td><td><a href="/template-tochi" target="_top">土地と接続を調べる時の1式</a></td></tr><tr><td>工事の見積もりを取る</td><td><a href="/template-mitsumori" target="_top">工事の見積もりを取る時の1式</a></td></tr></tbody></table></div>
 <p class="guide-more">売り買いの流れは → <a href="/guide-buy-sell" target="_top">系統用蓄電池（蓄電所）の売買・買取ガイド｜買い方・価格・進め方</a></p>
 
 <div class="tp-motto">
 <h2 id="kuwashiku">くわしい説明</h2>
 
-<details class="tp-fold"><summary><h3>守られる期間</h3></summary>
+<details class="tp-fold"><summary><h3>守る期間の数え方</h3></summary>
 <div class="tp-in">
-<ul><li>契約の期間は1年です。終わる日の1か月前までに、どちらかが書面で「終わりにする」と言わなければ、1年ずつ延びます。</li><li>資料を守る約束は、資料を受け取った日から3年続きます。</li></ul>
+<ul><li>契約は1年です。終わる日の1か月前までに、どちらかが書面で「終わりにする」と言わなければ、1年ずつ延びます。</li><li>秘密を守る約束は、契約が続いている間と、終わった日から3年です。②の誓約書は、検討の間と、検討を終えた日から3年です。</li><li>期間が過ぎると、この契約では、秘密を守る約束が無くなります。3年の所は、もっと長い年数に書き替えられます。</li><li>個人の名前や連絡先は、期間が過ぎた後も、個人情報の法律に従って扱います。</li></ul>
 </div></details>
-<details class="tp-fold"><summary><h3>弁護士に聞く所（3つ）</h3></summary>
+<details class="tp-fold"><summary><h3>公益通報を妨げない1文を入れた訳</h3></summary>
 <div class="tp-in">
-<ul><li>守る3年と、契約が1年ずつ延びる決まりを、どう重ねて読むか。契約が3年より長く続いた時に、はじめに渡した資料も守られるか。</li><li>接続検討の回答書に「第三者への開示を禁止します」とあり、終わりの日が書いていない時に、3年で足りるか。資料がもれて損害が出れば、賠償の責任が生じる可能性がある、と書いてある回答書もあります。</li><li>条の文を消す時と、書き足す時の言い方。</li></ul>
+<p>2026年12月1日から、正当な理由なく「公益通報をしない」と約束させる事が法律で禁じられ、その約束は無効になりました（公益通報者保護法11条の2）。秘密保持の紙が、通報を止める物と読まれないように、「法律で守られる公益通報と、警察その他の役所への申告を妨げない」と書いています。</p>
+</div></details>
+<details class="tp-fold"><summary><h3>③で決めていない事（紹介の報酬）</h3></summary>
+<div class="tp-in">
+<ul><li>紹介の報酬は、③には書いていません。決めていなくても、紹介を仕事にする会社は、相当な報酬を請求できる事があります（商法512条）。払うかどうか、払う人、額、払う時、売る会社と買う会社が直接に連絡してよいかは、別の書面で決める事柄です。</li><li>土地や建物の売り買いの仲立ちに当たる時は、宅地建物取引業の免許が要る事があり、その時は報酬にも上限があります（宅地建物取引業法12条・46条）。</li></ul>
+</div></details>
+<details class="tp-fold"><summary><h3>④に、無償の図面の1文を入れた訳</h3></summary>
+<div class="tp-in">
+<p>見積もりの段階で、詳しい図面をただで出すよう一方的に求める事は、国の指針が、法律の問題になり得る例に挙げています（2026年6月24日の確定版）。④には、見積もりに要る範囲を超えて求めない、と書いています。</p>
+</div></details>
+<details class="tp-fold"><summary><h3>このひな形に入っていない事</h3></summary>
+<div class="tp-in">
+<ul><li>約束を破った時の、決まった額の違約金</li><li>紹介の報酬と、直接に連絡してよいか（③）</li><li>外国の法律や、外国の裁判所で決める形</li><li>相手の会社の人を引き抜かない約束、同じ事業をしない約束</li></ul>
+<p>これらを足すかどうかは、弁護士に確かめてください。</p>
 </div></details>
 </div>
 
 <section id="faq">
 <h2>よくある質問</h2>
-<details class="faq-item" open><summary class="faq-q">全部しないといけませんか</summary>
-  <div class="faq-a"><p>いいえ。必ず見るのは、第1条（資料の名前に「秘密」と入れる）と、第2条第2項（見せてよい相手）の2つです。ほかの条は、上の表の「ふつうはここまで」のとおりなら、直さずに使えます。場所を伏せた概要だけを話す段では、この契約書はまだ要りません。</p></div>
+<details class="faq-item" open><summary class="faq-q">契約書の中身を相談できますか</summary>
+  <div class="faq-a"><p>できません。当社は弁護士ではないので、契約書の中身の相談、作成、直し、相手との交渉は、有料でも無料でも受けていません。弁護士か、弁護士会の法律相談に相談してください。</p></div>
 </details>
-<details class="faq-item"><summary class="faq-q">誓約書とは何が違いますか</summary>
-  <div class="faq-a"><p>誓約書は、資料を受け取る側だけが出す紙です。秘密保持契約書は、両方の会社が守る約束です。買う会社も自社の計画や資金の話をする時は、秘密保持契約書を使います。</p></div>
+<details class="faq-item"><summary class="faq-q">誓約書と契約書は何が違いますか</summary>
+  <div class="faq-a"><p>誓約書は、資料を受け取る側だけが約束する紙です。秘密保持契約書は、両方の会社が約束する紙です。②の誓約書は、売る会社の署名が無くても、受け取って資料を見せた時に約束が成り立つ、と書いています。</p></div>
 </details>
-<details class="faq-item"><summary class="faq-q">契約の前に、どこまで話してよいですか</summary>
-  <div class="faq-a"><p>「蓄電所の案件 概要書」の1枚目までです（県と市町村・大きさ・価格・手続きの段）。番地・受付番号・登記簿・接続検討の回答書は、契約を結んだ後に渡します。接続検討の回答書には「第三者への開示を禁止します」と書いてあることがあります。秘密保持契約を結んだ後でも、渡してよいかを電力会社に確かめてから出します。</p></div>
+<details class="faq-item"><summary class="faq-q">接続検討の回答書を見せてよいですか</summary>
+  <div class="faq-a"><p>回答書に「第三者への開示を禁止します」と書いてある事があります。秘密保持の紙を結んだ後でも、見せてよいかは、その電力会社に確かめてください。</p></div>
 </details>
-<details class="faq-item"><summary class="faq-q">相手から別の書式が届きました</summary>
-  <div class="faq-a"><p>どちらの書式を使ってもかまいません。秘密になる情報の決め方・見せてよい相手・守る年数・裁判所の4つを、上の表と見くらべます。</p></div>
+<details class="faq-item"><summary class="faq-q">電子契約でなく、紙で結ぶ時の文はありますか</summary>
+  <div class="faq-a"><p>「秘密保持の書式の使い分け」の終わりに、第8条を紙で結ぶ形に替えた文の例があります。</p></div>
+</details>
+<details class="faq-item"><summary class="faq-q">直して使ったり、人に渡したりしてよいですか</summary>
+  <div class="faq-a"><p>はい。だれでも、申し込みなしに、無料で使えます。写す、直す、自分の書面にする、人に渡す、のどれもかまいません。約束の紙として使う時は、出どころを書かなくてかまいません。ひな形として配り直す時は、出どころ（サイエンスエックス株式会社のひな形である事と、版の日付）と、直した所を書いてください。直した物を、当社が確かめた物のようには書かないでください。</p></div>
 </details>
 </section>
 
@@ -491,19 +573,20 @@ details.faq-item>.faq-a{padding:0 0 18px}
 <div class="tp-in">
 <ul>
 <li><a href="/template-unten" target="_top">運転中の備えの1式</a>（運転中の備えと撤去）</li>
+<li><a href="/template-ikousho" target="_top">購入の意向書のひな形</a>（買いたい条件を伝える（購入の意向書））</li>
 <li><a href="/template-baikyaku" target="_top">売る時に渡す書類の1式</a>（売る時に渡す紙）</li>
 <li><a href="/template-kakunin" target="_top">買う前の確認の1式</a>（買う前に確かめる）</li>
 <li><a href="/template-hikaku" target="_top">案件を比べる表</a>（案件を比べる）</li>
+<li><a href="/template-keiyaku" target="_top">蓄電所の売買契約書のひな形</a>（売買契約書を作る）</li>
 <li><a href="/template-hikiwatashi" target="_top">引き渡しと名義の変更の1式</a>（引き渡しと名義の変更）</li>
 </ul>
 </div></details>
 
-<details class="tp-fold" id="shutten"><summary><h3>出典（元の資料 4本）</h3></summary>
+<details class="tp-fold" id="shutten"><summary><h3>出典（元の資料 10本）</h3></summary>
 <div class="tp-in">
-<div class="tp-src"><ul><li><a href="https://www.energia.co.jp/nw/service/retailer/keitou/process/pdf/kaitou_setsumei.pdf" target="_blank" rel="noopener">接続検討回答書の説明（中国電力ネットワーク。賠償の責任が生じる可能性の1文）</a></li><li><a href="https://www.inpit.go.jp/content/100874792.docx" target="_blank" rel="noopener">秘密保持契約書の参考の書式1（両方が守る形。工業所有権情報・研修館）</a></li><li><a href="https://www.inpit.go.jp/content/100874793.docx" target="_blank" rel="noopener">秘密保持契約書の参考の書式2（片方だけが守る形。工業所有権情報・研修館）</a></li><li><a href="https://www.keishicho.metro.tokyo.lg.jp/kurashi/anzen/tsuiho/haijo_seitei/haijo_jourei.files/jourei.pdf" target="_blank" rel="noopener">東京都暴力団排除条例 第18条（契約に、反社会的勢力の時に解除できる決まりを入れるよう努める。警視庁）</a></li></ul></div>
+<div class="tp-src"><ul><li><a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000316651" target="_blank" rel="noopener">秘密保持契約書のひな形（知的財産権・ノウハウ・データの取引の指針の附属資料。公正取引委員会・中小企業庁・特許庁・2026年6月24日）</a></li><li><a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000316650" target="_blank" rel="noopener">知的財産権・ノウハウ・データの適切な取引のための優越的地位の濫用等に関する指針（事例1-7 図面の無償提供。同・2026年6月24日）</a></li><li><a href="https://www.inpit.go.jp/content/100874792.docx" target="_blank" rel="noopener">秘密保持契約書の参考の書式1（両方が守る形。工業所有権情報・研修館）</a></li><li><a href="https://www.inpit.go.jp/content/100874793.docx" target="_blank" rel="noopener">秘密保持契約書の参考の書式2（片方だけが守る形。工業所有権情報・研修館）</a></li><li><a href="https://laws.e-gov.go.jp/law/416AC0000000122" target="_blank" rel="noopener">公益通報者保護法 第11条の2（e-Gov 法令検索）</a></li><li><a href="https://laws.e-gov.go.jp/law/129AC0000000089" target="_blank" rel="noopener">民法 第522条・第527条（契約が成り立つ時。e-Gov 法令検索）</a></li><li><a href="https://laws.e-gov.go.jp/law/132AC0000000048" target="_blank" rel="noopener">商法 第512条（報酬の請求。e-Gov 法令検索）</a></li><li><a href="https://laws.e-gov.go.jp/law/327AC1000000176" target="_blank" rel="noopener">宅地建物取引業法 第12条・第46条（e-Gov 法令検索）</a></li><li><a href="https://www.reiki.metro.tokyo.lg.jp/reiki/reiki_honbun/g101RG00004199.html" target="_blank" rel="noopener">東京都暴力団排除条例 第18条（契約の書面に入れるよう努める事。東京都例規集）</a></li><li><a href="https://www.energia.co.jp/nw/service/retailer/keitou/process/pdf/kaitou_setsumei.pdf" target="_blank" rel="noopener">接続検討回答書の説明（中国電力ネットワーク。賠償の責任が生じる可能性の1文）</a></li></ul></div>
 </div></details>
-<p class="tp-note">この書式は、だれでも無料で使えます。自分の会社に合わせて直して使ってください。法律の助言ではないので、使う前に、弁護士など専門の方と、市町村や電力会社の窓口で確かめてください。使った結果について、当社は責任を負えません。</p>
-<div class="tp-more"><p>秘密保持契約の前でも、価格を除いた売り案件の一覧は見られます → <a href="https://dealroom.scix.co.jp/" target="_top" data-cta="end" data-cta-target="market">蓄電所マーケットで売り案件を見る（登録なし）</a></p></div>
+<p class="tp-note">この書式は、だれでも無料で使えます。自分の会社に合わせて直して使ってください。一般的な見本で、法律の助言ではありません。使う前に、弁護士など専門の方と、市町村や電力会社の窓口で確かめてください。</p>
 </div>
 <script>
 (function(){
@@ -546,25 +629,14 @@ details.faq-item>.faq-a{padding:0 0 18px}
         <div class="representative"><a href="/nakashima">代表取締役 中島 晋也（工学博士）</a></div>
       </div>
       <div class="scix-footer-nav" style="margin-top:18px;font-size:12px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;">
-        <a href="/transfer" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件を買う</a>
-        <a href="https://dealroom.scix.co.jp/" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケット</a>
-        <a href="/sourcing" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">案件・権利を売る</a>
         <a href="/knowledge" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ナレッジ</a>
         <a href="/qa" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">入門Q&amp;A</a>
         <a href="/glossary" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">用語集</a>
         <a href="/company" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">会社案内</a>
         <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">お問い合わせ</a>
-        <a href="/investors" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池への投資</a>
-        <a href="/fund" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">系統用蓄電池ファンド</a>
         <!-- scix-ft-dest:begin -->
-        <a href="https://dealroom.scix.co.jp/needs" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所マーケットで売りたい方</a>
-        <a href="https://dealroom.scix.co.jp/sell-start" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電所を出す（無料）</a>
         <a href="/research/flash" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 見通し（毎日更新）</a>
         <a href="/research" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">市場ノート 月号（毎月1日）</a>
-        <a href="https://dealroom.scix.co.jp/benchmark" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">管区ごとの蓄電所の稼ぎ（最高値・平均）</a>
-        <a href="https://dealroom.scix.co.jp/partners" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">蓄電池関連の会社・団体</a>
-        <a href="https://dealroom.scix.co.jp/login" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">ログイン</a>
-        <a href="https://dealroom.scix.co.jp/register" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">無料で登録</a>
         <!-- scix-ft-dest:end -->
         <a href="/privacy" style="color:rgba(255,255,255,0.7);text-decoration:none;border-bottom:1px solid rgba(196,154,60,0.4);">プライバシーポリシー</a>
       </div>

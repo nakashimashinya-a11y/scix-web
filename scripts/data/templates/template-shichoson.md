@@ -187,3 +187,4 @@ order: 8
 - [総務省消防庁「火災予防条例（例）」2026年3月31日版](https://www.fdma.go.jp/laws/laws/items/20260331_joureirei.pdf)
 - [e-Gov法令検索「行政手続法」3条3項・32条（町の行政指導は、町の行政手続条例による）](https://laws.e-gov.go.jp/law/405AC0000000088)・[「地方自治法」14条](https://laws.e-gov.go.jp/law/322AC0000000067)・[「地方税法」350条](https://laws.e-gov.go.jp/law/325AC0000000226)・[「地方交付税法」14条](https://laws.e-gov.go.jp/law/325AC0000000211)
 - ほかの出どころ（合わせて113）は、手引きの最後の章に番号とリンクで載せています。
+| 事業者と、協定を結ぶかを考える | [蓄電所の協定書のひな形](/template-kyotei) |

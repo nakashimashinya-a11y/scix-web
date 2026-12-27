@@ -130,6 +130,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 @media(min-width:1100px){html[data-page="/templates"] body .article-header:not(.x-top)::before{width:clamp(300px,29vw,400px)!important;height:94%!important}html[data-page="/templates"] body .article-header.fit-tight:not(.x-top)::before{display:block!important}html[data-page="/templates"] .article-header .header-desc{max-width:540px!important;text-wrap:pretty}}
 .tp-q{margin:0 0 14px;font-size:21px;font-weight:900;line-height:1.5;color:#0B1530}
 .tp-who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 14px;padding:0;list-style:none}
+.tp-who.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .tp-who li{margin:0;padding:0;list-style:none}
 .tp-who button{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:14px 12px 16px;border:2px solid #DCE3EF;border-radius:20px;background:#fff;color:#1F2A48;font:inherit;text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
 .tp-who button:hover{border-color:var(--acc);box-shadow:0 8px 20px rgba(31,42,72,.10);transform:translateY(-2px)}
@@ -144,7 +145,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-now{margin:0;font-size:14.5px;font-weight:700;color:#1F2A48}
 .tp-clear{padding:8px 16px;border:1px solid #C9D2E3;border-radius:999px;background:#fff;color:var(--acc-2);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .tp-wrap [hidden]{display:none!important}
-.tp-dan h2,.tp-dan p,.tp-who span{word-break:auto-phrase;text-wrap:balance}
+.tp-dan h2,.tp-dan p,.tp-who span,.tp-who b,.tp-top b{word-break:auto-phrase;text-wrap:balance}
 .tp-road{margin:0;padding:0;list-style:none}
 .tp-road>li{position:relative;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;margin:0;padding:0 0 32px;list-style:none}
 .tp-road>li::before{content:"";position:absolute;left:115px;top:20px;bottom:0;width:0;border-left:4px dotted #A9D8DF}
@@ -171,6 +172,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-pg img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 .tp-pg u{position:absolute;right:5px;bottom:5px;padding:1px 7px;border-radius:5px;background:#1D4ED8;color:#fff;font-size:11.5px;font-weight:800;line-height:1.6;text-decoration:none}
 .tp-pg u.x{background:#0F7A52}
+.tp-pg u.p{background:#B7410E}
 .tp-pic small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#24304A}
 .tp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:auto;padding-top:12px}
 .tp-foot span{flex:1 1 0;min-width:0;font-size:12.5px;line-height:1.5;color:#667085}
@@ -190,6 +192,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-all a:hover{text-decoration:underline}
 .tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:800;color:#1D4ED8}
 .tp-all li i.x{color:#0F7A52}
+.tp-all li i.p{color:#B7410E}
 .tp-none{margin:0 0 24px;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.8}
 .tp-dl{margin:0 0 32px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden}
 .tp-dl li{margin:0;padding:0;list-style:none;border-top:1px solid #E8EDF5}
@@ -201,6 +204,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .article-body .tp-dl .tp-zip{display:flex;align-items:center;justify-content:center;border:0;background:var(--acc-soft);aspect-ratio:auto;height:54px;font-size:26px}
 .tp-kind{padding:3px 0;border-radius:6px;background:#EAF1FF;color:#1D4ED8;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5}
 .tp-kind.x{background:#E3F6EC;color:#0F7A52}
+.tp-kind.p{background:#FCEBE1;color:#A33A0B}
 .tp-kind.z{background:#1F2A48;color:#fff}
 .tp-dl b{display:block;font-size:15.5px;font-weight:800;line-height:1.5;color:#0B1530}
 .tp-dl small{display:block;font-size:13.5px;font-weight:400;line-height:1.6;color:#4A5568}
@@ -209,9 +213,11 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-more{margin:36px 0 0;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.9}
 .tp-more a{color:var(--acc-2);font-weight:700}
 @media(max-width:1000px){.tp-set.wide .tp-pics{grid-template-columns:repeat(4,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+5){display:none}}
+@media(max-width:1000px){.tp-who.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.tp-who.n5 li{grid-column:span 2}.tp-who.n5 li:nth-child(n+4){grid-column:span 3}}
 @media(max-width:860px){.tp-who{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-road>li{grid-template-columns:minmax(0,1fr);gap:14px}.tp-road>li::before{display:none}
 .tp-dan{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left}.tp-dan img{grid-row:1/4;width:132px}.tp-dan i{align-self:end}.tp-dan p{align-self:start}}
-@media(max-width:600px){html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;height:50px!important}.tp-wrap{padding:28px 16px 56px}.tp-who button{padding:10px 8px 12px}.tp-who img{width:72px;height:72px}.tp-who b{font-size:15.5px}.tp-find input{flex-basis:100%}
+@media(max-width:600px){.tp-who.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-who.n5 li,.tp-who.n5 li:nth-child(n+4){grid-column:auto}.tp-who.n5 li:last-child{grid-column:1/-1}.tp-who.n5 li:last-child button{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;text-align:left}.tp-who.n5 li:last-child img{grid-row:1/3}.tp-who.n5 li:last-child b{align-self:end;margin-top:0}.tp-who.n5 li:last-child span{align-self:start}
+html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;height:50px!important}.tp-wrap{padding:28px 16px 56px}.tp-who button{padding:10px 8px 12px}.tp-who img{width:72px;height:72px}.tp-who b{font-size:15.5px}.tp-find input{flex-basis:100%}
 .tp-sets{grid-template-columns:minmax(0,1fr)}.tp-set.wide .tp-pics{grid-template-columns:repeat(3,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+4){display:none}.tp-all{columns:1;padding:4px 16px 14px}
 .article-body .tp-dl a{grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:14px}.article-body .tp-dl .tp-pg{grid-row:1/4;width:64px;align-self:start}.tp-kind{justify-self:start;padding:3px 12px}.tp-go{grid-column:2}}
 
@@ -564,6 +570,7 @@ details.faq-item>.faq-a{padding:0 0 18px}
 <li><a href="/template-shichoson" target="_top">「うちの町に蓄電所を建てたい」と言われたら</a>（相談が来たら最初に読む手引き）</li>
 <li><a href="/template-jichitai" target="_top">事業者に出してもらう書類の1式</a>（事業者に出してもらう紙）</li>
 <li><a href="/template-jichitai-uchi" target="_top">役場の中で使う1式</a>（役場の中で使う紙）</li>
+<li><a href="/template-kyotei" target="_top">蓄電所の協定書のひな形</a>（市町村・自治会と約束を文にする（協定書））</li>
 <li><a href="/template-kouji" target="_top">工事の進め方の1式</a>（工事を進める）</li>
 <li><a href="/template-kansei" target="_top">工事の検査と完成の1式</a>（工事を検査して受け取る）</li>
 <li><a href="/template-unten" target="_top">運転中の備えの1式</a>（運転中の備えと撤去）</li>
@@ -581,7 +588,7 @@ details.faq-item>.faq-a{padding:0 0 18px}
 <h4>書式の元と、補助金の例</h4>
 <ul><li><a href="https://www.mlit.go.jp/common/001226308.xlsx" target="_blank" rel="noopener">見積依頼書・見積条件書（共通様式1・2）・Excel（国土交通省。国の工事の見積もりの頼み方の様式）</a></li><li><a href="https://www.mlit.go.jp/common/001033876.xlsx" target="_blank" rel="noopener">見積書 様式3（配電盤・制御盤など）・Excel（国土交通省・様式にR7.11）</a></li><li><a href="https://www.mlit.go.jp/common/001033877.xlsx" target="_blank" rel="noopener">見積書 様式4（直流電源装置・蓄電池）・Excel（国土交通省・様式にR7.11）</a></li><li><a href="https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_mitumori_syosiki.htm" target="_blank" rel="noopener">公共建築工事見積標準書式の頁（国土交通省・設備は2026-03-11改定。様式の新しい版を確かめる）</a></li><li><a href="https://www.mlit.go.jp/gobuild/kijun_touitukijyun_s_utiwakesyo_syosiki.htm" target="_blank" rel="noopener">公共建築工事内訳書標準書式の頁（国土交通省・設備は2026-03-11改定。内訳の並べ方）</a></li><li><a href="https://roumuhi.mlit.go.jp/mlit-files/20260326_01.pdf" target="_blank" rel="noopener">建設工事の見積書様式例 徹底書き方ガイド（運用編）（国土交通省・2026-03。材料費と労務費を分けた書き方）</a></li><li><a href="https://www.mlit.go.jp/common/001226711.pdf" target="_blank" rel="noopener">公共建築工事見積標準書式 設備工事編（国土交通省・2026-03改定・内訳の分け方の参考）</a></li><li><a href="https://www.energy.gov/sites/default/files/2026-03/technical-specifications-lithium-ion-battery-storage_2025.docx" target="_blank" rel="noopener">蓄電池の仕様書のひな形・英語・Word（米エネルギー省 FEMP・2025年版。Lithium-ion Battery Storage Technical Specifications）</a></li><li><a href="https://www.energy.gov/sites/default/files/2025-02/battery-energy-storage-system-procurement-checklist-feb-2023.docx" target="_blank" rel="noopener">蓄電池を買う前の確認の一覧・英語・Word（米エネルギー省 FEMP・2023-02。Battery Energy Storage System Procurement Checklist）</a></li><li><a href="https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf" target="_blank" rel="noopener">系統用蓄電システムの補助金 公募要領（環境共創イニシアチブ・令和7年度補正。3社の見積もりの決まりは22・29・32・34頁）</a></li></ul></div>
 </div></details>
-<p class="tp-note">この書式は、だれでも無料で使えます。自分の会社に合わせて直して使ってください。法律の助言ではないので、使う前に、弁護士など専門の方と、市町村や電力会社の窓口で確かめてください。使った結果について、当社は責任を負えません。</p>
+<p class="tp-note">この書式は、だれでも無料で使えます。自分の会社に合わせて直して使ってください。一般的な見本で、法律の助言ではありません。使う前に、弁護士など専門の方と、市町村や電力会社の窓口で確かめてください。</p>
 </div>
 <script>
 (function(){

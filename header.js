@@ -60,15 +60,20 @@
     (/^\/(en\/)?contact$|^\/zh-contact$/.test(path) && (/[?&]type=sell(&|$)/.test(window.location.search) || window.location.hash === '#sell')) ||
     (/^\/(en\/)?thanks$|^\/zh-thanks$/.test(path) && /[?&]intent=seller(&|$)/.test(window.location.search));
   if (SELLER_VIEW) document.documentElement.setAttribute('data-scix-seller', '1');
+  // 2026-12-27: 契約書のひな形の類の頁（<html data-quiet>・scripts/build_templates.py が付ける）は、足もとの帯の市場・売買の行き先と、スマホの固定のボタンを出さない（上の帯は、どの頁も同じまま）
+  var QUIET = document.documentElement.hasAttribute('data-quiet');
   function sellerScrub(root) {
-    if (!SELLER_VIEW || !root) return;
+    if (!root || !(SELLER_VIEW || (QUIET && root.nodeName === 'FOOTER'))) return;
     var drop = function (el) { if (el && el.parentNode) el.parentNode.removeChild(el); };
     var els = root.querySelectorAll('.scix-mg, .scix-nav-sep, .scix-auth, .scix-auth-m, .scix-ft-mg, .scix-ft-auth');
     for (var i = 0; i < els.length; i++) drop(els[i]);
     var as = root.querySelectorAll('a[href*="dealroom.scix.co.jp"]');
     for (var j = 0; j < as.length; j++) drop(as[j].parentNode && as[j].parentNode.nodeName === 'LI' ? as[j].parentNode : as[j]);
+    if (QUIET) { var side = root.querySelectorAll('.scix-ft-col.is-buy, .scix-ft-col.is-sell'); for (var q = 0; q < side.length; q++) drop(side[q]); }
     var cols = root.querySelectorAll('.scix-ft-col');   // 中身が無くなった列は出さない
     for (var k = 0; k < cols.length; k++) if (!cols[k].querySelector('a')) drop(cols[k]);
+    var grid = root.querySelector('.scix-ft-cols');
+    if (QUIET && grid) grid.className = 'scix-ft-cols n' + Math.max(grid.children.length, 2);
   }
   // trailingSlash is false, so '/en/' would cost a 308 on every EN page.
   var logoHref = isZh ? '/zh' : (isEn ? '/en' : '/');
@@ -1025,7 +1030,7 @@
 
   // Floating contact CTA (mobile only; hidden on the contact/sell-form/thanks pages themselves)
   // 売主向けのページ（案件・権利を売る話）だけ、売却査定のフォームへ直行させる。
-  if (!/contact|sell-form|thanks|request$|^\/sourcing$/.test(path)) {
+  if (!QUIET && !/contact|sell-form|thanks|request$|^\/sourcing$/.test(path)) {
     var isSellPage = ['/partners', '/column-transfer', '/column-options', '/column-pricing'].indexOf(path) !== -1;
     var fcta = document.createElement('a');
     fcta.className = 'scix-float-cta';

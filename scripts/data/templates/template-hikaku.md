@@ -100,3 +100,4 @@ order: 12
 - [近くの土地の取引の値段: 不動産情報ライブラリ（国土交通省・随時更新）](https://www.reinfolib.mlit.go.jp/)
 - [補助の付いた案件の条件: 系統用蓄電システム等導入支援事業 公募要領（環境共創イニシアチブ・2026年9月）](https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf)
 - [長い契約の付いた案件の条件: 長期脱炭素電源オークションの制度詳細 応札年度2026年度（電力広域的運営推進機関・2026年9月）](https://www.occto.or.jp/assets/20260917_youryou_syousaisetsumei_long.pdf)
+| 1件に決めて、希望の価格と日程を紙で伝える | [購入の意向書のひな形](/template-ikousho) |
