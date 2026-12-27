@@ -108,6 +108,7 @@ figure .fl-xs>svg,.fl-mg .fl-xs>:is(svg,img){min-width:var(--xs,620px)}
 /* ======================================================
    入口 /research（日英）: 行き先3つの札 → 月号の一覧 → ほかのデータ1段。「過去の月を選んで見る」（#tool）は、押した時だけ開く（html.rt-open）
    ====================================================== */
+html:has(#tool){scroll-behavior:auto!important}
 html:has(#tool):not(.rt-open){--sim-rail:0px}
 html:has(#tool):not(.rt-open) nav.rs-rail,.rt-on:not(.rt-open) #tool{display:none}
 .rt-open :is(.rs-hero,.rs-top,#monthly),.rt-open body>nav[data-scix-breadcrumb]{display:none!important}

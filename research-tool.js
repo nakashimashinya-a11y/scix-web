@@ -82,6 +82,13 @@
     if (!was || !hash.ran) [0, 60].forEach(function (t) { setTimeout(function () { window.scrollTo({ top: 0, behavior: 'instant' }); }, t); });      // ブラウザが印の所まで送った後に、頁の頭へ戻す
   }
   window.addEventListener('hashchange', hash);
+  // 入口の札（#tool）を押した時は、ブラウザに印の所まで送らせず、その場で開いて頁の頭を見せる
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest && e.target.closest('a[href$="#tool"]');
+    if (!l || l.pathname !== location.pathname || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); if (location.hash !== '#tool') history.pushState(null, '', '#tool'); hash();
+  });
+  window.addEventListener('popstate', hash);
   if (SIM.get().area >= 0) whole = false;
   hash(); hash.ran = true;
   // 開いた時は、ブラウザが印の所まで送る前の、頁の頭から見せる
