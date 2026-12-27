@@ -5427,17 +5427,16 @@ def c56map_html(d, lang):
     else:
         h = ("Last month (%s): revenue of one 2MW battery, by area" % lab) if ym == prev else "%s: revenue of one 2MW battery, by area" % lab
     w = m["want"]
-    hi_, lo_ = max(w.values()), min(w.values())
-    tops = [a for a in w if w[a] == hi_]                                 # 同じ額の管区は全部並べる（2026-10 は東北と九州が同じ額）
+    lo_ = min(w.values())                                                # いちばん多い側は c56_top（同じ額・ほぼ並ぶ管区は全部並べる）
     bots = [a for a in w if w[a] == lo_]
     nm = (lambda xs: "と".join(xs)) if J else (lambda xs: " and ".join(AREA_EN[a] for a in xs))
     if J:
         lead = ("2MW・8MWh の蓄電所1基が、1か月に売り上げる額を、公表データから当社が計算しました（料金を引く前・税抜）。"
-                "いちばん多いのは%s（%s）、いちばん少ないのは%s（%s）です。" % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
+                "いちばん多いのは%s、いちばん少ないのは%s（%s）です。" % (c56_top(w, lang), nm(bots), c56_money(lo_, lang)))
         more = "売上シミュレーションで試算する（月と市場を選ぶ・手元に残る額も）→"
     else:
         lead = ("What one 2MW / 8MWh battery takes in over a month, calculated by ScienceX from published data (before charges, excluding tax). "
-                "Highest: %s (%s). Lowest: %s (%s)." % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
+                "Highest: %s. Lowest: %s (%s)." % (c56_top(w, lang), nm(bots), c56_money(lo_, lang)))
         more = "Try the Revenue Simulator (choose a month and the markets, and see what is left in hand) →"
     # 数え方の断り（2026-12-16 中島「30分残す形に直す」「市場レポートも更新して」）: 売り切った電池はほとんどの待機を売れない（継続時間30分の決まり）
     keep = ("電池には、いつも30分ぶんの電気を残す数え方です（電気を売り切ると、次に充電するまで、ほとんどの種類の待機を売れないため）。" if J else
@@ -5455,7 +5454,7 @@ def c56map_html(d, lang):
 
 def c56note_plain(note, lang):
     """地図の「数の出し方」の注（作業域 make_map_part.py の meta の note＝COLUMN 56 と共用）を、頁の言葉にほどいて置き直す。
-    月の額（月113〜147万円）が読めなければ元の注のまま。「落札」「追加の値段」は、買われた・追加オークションの値段に。"""
+    月の額（月37〜179万円）が読めなければ元の注のまま。"""
     if not note:
         return note
     J = lang == "ja"
@@ -5464,22 +5463,46 @@ def c56note_plain(note, lang):
         return note
     if J:
         return ("需給調整市場（一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品）と卸電力市場の全部に出し、待機を売るだけで、実際には電気を出さなかった場合の額です。"
-                "容量市場（4年先の電気の供給力を買う市場）は、どの月も、2027年度向けの追加オークションの値段で買われた場合の額（月%s）を足しています。" % m.group(1))
+                "容量市場（何年も先の電気の供給力を買う市場）は、その月の年度（4月〜翌年3月）の値段で買われた場合の額（月%s）を足しています。" % m.group(1))
     return ("The balancing market (Primary, Secondary 2, Tertiary 1, Tertiary 2 and composite products) and the wholesale market are all used, selling standby only and never actually delivering power. "
-            "The capacity market (which buys supply capacity four years ahead) is included at the amount you would receive if bought at the price of the additional auction for fiscal 2027 (¥%s a month), the same in every month." % m.group(1))
+            "The capacity market (which buys supply capacity years ahead) is included at the amount you would receive if bought at the price for the fiscal year of that month, April to March (¥%s a month)." % m.group(1))
+
+
+def c56_lead(rev):
+    """1位と2位の差が1%より小さい月だけ、ほぼ並ぶ管区（いちばん多い額の5%以内・多い順）と、平均を上から2けたにまるめた額（作業域 column56/c56_text.py の lead() と同じ決まり・2026-12-27）。ほかは None。"""
+    o = sorted(rev, key=lambda a: (-rev[a], AREAS.index(a)))
+    top = rev[o[0]]
+    if top < 10 or rev[o[1]] == top or (top - rev[o[1]]) / top >= 0.01:
+        return None
+    g = [a for a in o if rev[a] >= top * 0.95]
+    if len(g) > 5:
+        g = [a for a in o if rev[a] >= top * 0.99]
+    m = sum(rev[a] for a in g) / len(g)
+    u = 10 ** (len(str(int(m + 0.5))) - 2)
+    return g, int(m / u + 0.5) * u
+
+
+def c56_top(rev, lang):
+    """月の売上の「いちばん多い管区（額）」の字。ほぼ並ぶ月は、並ぶ管区と「◯万円前後でほぼ並ぶ」。"""
+    J, t = lang == "ja", c56_lead(rev)
+    if t:
+        xs = t[0] if J else [AREA_EN[a] for a in t[0]]
+        return ("%s（%s前後でほぼ並ぶ）" % ("・".join(xs), c56_money(t[1], lang))) if J else "%s (almost level at around ¥%gM)" % (", ".join(xs[:-1]) + " and " + xs[-1], t[1] / 100)
+    hi_ = max(rev.values())
+    xs = [a if J else AREA_EN[a] for a in AREAS[1:] if rev.get(a) == hi_]
+    return ("%s（%s）" if J else "%s (%s)") % (("と" if J else " and ").join(xs), c56_money(hi_, lang))
 
 
 def c56mini_lead(row, months_ja_en, lang, prev):
     """月ごとの1文（いちばん多い・少ない管区。同じ額は全部）。"""
     J = lang == "ja"
     rev = row["rev"]
-    hi_, lo_ = max(rev.values()), min(rev.values())
-    tops = [a for a in AREAS[1:] if rev[a] == hi_]
+    lo_ = min(rev.values())
     bots = [a for a in AREAS[1:] if rev[a] == lo_]
     lab = months_ja_en["label"] + (("（先月）" if J else " (last month)") if row["ym"] == prev else "")
     if J:
-        return "%sは、いちばん多いのが%s（%s）、いちばん少ないのが%s（%s）でした。" % (lab, "と".join(tops), c56_money(hi_, lang), "と".join(bots), c56_money(lo_, lang))
-    return "%s: highest %s (%s), lowest %s (%s)." % (lab, " and ".join(AREA_EN[a] for a in tops), c56_money(hi_, lang), " and ".join(AREA_EN[a] for a in bots), c56_money(lo_, lang))
+        return "%sは、いちばん多いのが%s、いちばん少ないのが%s（%s）でした。" % (lab, c56_top(rev, lang), "と".join(bots), c56_money(lo_, lang))
+    return "%s: highest %s, lowest %s (%s)." % (lab, c56_top(rev, lang), " and ".join(AREA_EN[a] for a in bots), c56_money(lo_, lang))
 
 
 def c56day_lead(row, lang, yest):
@@ -5606,11 +5629,11 @@ def band_title(iso, area, top, lang, yest):
 
 MON_EN3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 BAND_T = {
-    "ja": {"sum": "30分ごとの稼ぎを足すと{y}です。これに、容量市場（4年先の電気の供給力を買う市場）の1日ぶんを足し、動かすための電気代を引いた{s}が、上の地図の額です。", "calc": "公表データからの当社の計算で、実際の運用の記録ではありません。",
+    "ja": {"sum": "30分ごとの稼ぎを足すと{y}です。これに、容量市場（何年も先の電気の供給力を買う市場）の1日ぶんを足し、待機のための電気代を引いた{s}が、上の地図の額です。", "calc": "公表データからの当社の計算で、実際の運用の記録ではありません。",
            "see": "この日をくわしく見る", "go": "{a}のこの日の、30分ごとの動きと稼ぎを見る", "hint": "上の管区の名前を押すと、その管区の1日に替わります",
            "lg": ("頼まれるのを待つ＝待機（待つだけでお金を受け取れます。色は待機の種類）", "電気を買ってためる", "ためた電気を売る", "電気をためながら、待機もする", "何もしない"),
            "bar": "色の下の棒＝その30分の稼ぎ（下向きは、電気を買うのに払ったお金）", "hr": "{h}時"},
-    "en": {"sum": "The 30-minute earnings add up to {y}. Adding one day of the capacity market (which buys supply four years ahead) and subtracting the cost of power to run gives {s}, the amount on the map.", "calc": "Our calculation from published data, not a record of an actual plant.",
+    "en": {"sum": "The 30-minute earnings add up to {y}. Adding one day of the capacity market (which buys supply years ahead) and subtracting the electricity cost for standby gives {s}, the amount on the map.", "calc": "Our calculation from published data, not a record of an actual plant.",
            "see": "See this day in full", "go": "See every 30 minutes of this day in {a}", "hint": "Choose an area above to change this strip",
            "lg": ("On standby (paid just to wait; colour = type of standby)", "Buying power to charge", "Selling stored power", "Charging while on standby", "Idle"),
            "bar": "Bars below = earnings in that half hour (downward = paid to buy power)", "hr": "{h}:00"}}
@@ -5775,8 +5798,8 @@ def c56mini_html(m, lang, prev, foot):
     go = earn_cards(lang, len(months), day_q, bool(drows) and drows[-1]["d"] == yest, drows[-1]["d"] if drows else "")
     day_note = ""
     if drows:
-        day_note = (" 1日の売上＝その日の30分ごとの稼ぎの合計から、一次調整力で動かすための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。" if J else
-                    " Revenue per day = the 48 half-hour earnings of that day, minus the power bought to run Primary Reserve, plus the monthly capacity-market amount divided by the days in the month. Adding up all the days of a month gives the monthly revenue.")
+        day_note = (" 1日の売上＝その日の30分ごとの稼ぎの合計から、待機のための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。" if J else
+                    " Revenue per day = the 48 half-hour earnings of that day, minus the electricity cost for standby, plus the monthly capacity-market amount divided by the days in the month. Adding up all the days of a month gives the monthly revenue.")
     return "\n".join([
         '<h3 id="c56map">%s</h3>' % esc(h),
         '<div class="fl-c56m" id="fl-c56m">',
