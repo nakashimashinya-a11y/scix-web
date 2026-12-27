@@ -1,6 +1,6 @@
 /* 売上ラボ ①「どこで、いくら？」の動き（2026-12-27）。/column-bess-earnings（日英中）が使う。
    絵は scripts/sim_earn.py の tool() が、最新の月・いちばん多い管区・全部の市場で焼いてある。ここは data.json を後から読み、選んだ物で書き直すだけ。
-   数の式と形は sim_earn.py と同じ（calc・lead・rank・cols）。足した後に四捨五入する（先に丸めて足さない）。
+   数の式と形は sim_earn.py と同じ（calc・lead・rank・cols・mix）。足した後に四捨五入する（先に丸めて足さない）。
    選ぶ物: 管区（地図）・月（棒か ◀ ▶）・市場（3つの札か、細かく選ぶ）・充電しながらの待機・料金を引いた後の額。 */
 (function () {
   'use strict';
@@ -34,7 +34,7 @@
     function gap(v) {
       if (!part()) return '';
       var r = D.data[st.ym][open], g = rnd(st.view ? r.net['1111'] + r.cap_net : full(r)) - rnd(v);
-      return g ? '<b class="df' + (g < 0 ? ' up' : '') + '">' + fill(g > 0 ? T.less : T.more_v, { v: money(Math.abs(g)) }) + '</b> ' : '';
+      return '<b class="df' + (g > 0 ? '' : g ? ' up' : ' eq') + '">' + (g ? fill(g > 0 ? T.less : T.more_v, { v: money(Math.abs(g)) }) : T.same) + '</b> ';
     }
     function order(v) { return v.map(function (_, i) { return i; }).sort(function (a, b) { return v[b] - v[a] || a - b; }); }
     // 1位と2位の差が1%より小さい時は「ほぼ並ぶ」（sim_earn.py の lead() と同じ決まり）
@@ -78,10 +78,21 @@
       while (k < S.length - 1 && big / S[k] > 4) k++;
       return S[k] * Math.ceil(big / S[k]);
     }
-    // 毎月の棒（選んだ月が直近12か月の中なら直近12か月・前なら選んだ月までの12か月）。焼いてある同じ棒の高さだけを替える（動いて見える）
+    // 選んだ月の中身: 選んだ市場ごとの額（色の見本も兼ねる）。0の市場が在る時だけ、訳を1行（sim_earn.py の mix() と同じ）
+    function mix(x) {
+      if (!x.s) return '';
+      var zero = false, one = st.m.replace(/0/g, '').length < 2, h = '<b>' + fill(T.mix, { m: ymL(st.ym) }) + '</b>';
+      x.s.forEach(function (y, k) {
+        if (st.m.charAt(k) !== '1') return;
+        var z = !rnd(y); zero = zero || z;
+        h += '<span' + (z ? ' class="z"' : '') + '><i style="background:' + COL[k] + '"></i>' + T.mk[k] + (one ? '' : ' <em>' + (z ? T.nil : money(y)) + '</em>') + '</span>';      // 1つだけの時は、上の額と同じなので書かない
+      });
+      return h + (zero && !one ? '<small>' + T.zero + '</small>' : '');
+    }
+    // 毎月の棒: いつも12か月（選んだ月が直近12か月の中なら直近12か月・前なら選んだ月までの12か月・数のある初めの月に近い時は初めの12か月）。焼いてある同じ棒の高さだけを替える（動いて見える）
     function bars() {
-      var n = D.months.length, mi = D.months.indexOf(st.ym), end = mi >= n - 12 ? n - 1 : mi, ms = D.months.slice(Math.max(0, end - 11), end + 1), li = $$('.sim-cols li');
-      var X = ms.map(function (m) { return calc(D.data[m][open]); }), V = X.map(function (x) { return x.t; }), z = top * 0.01, used = [], show = [], grey = part() || st.view;
+      var n = D.months.length, mi = D.months.indexOf(st.ym), from = mi >= n - 12 ? n - 12 : Math.max(0, mi - 11), ms = D.months.slice(from, from + 12), li = $$('.sim-cols li');
+      var X = ms.map(function (m) { return calc(D.data[m][open]); }), V = X.map(function (x) { return x.t; }), z = top * 0.01, show = [], grey = part() || st.view;
       function pc(v) { return (v / (top * 1.01) * 100).toFixed(2) + '%'; }
       [ms.indexOf(st.ym), V.indexOf(Math.max.apply(null, V)), V.indexOf(Math.min.apply(null, V)), V.length - 1].forEach(function (k) {
         if (!show.some(function (q) { return Math.abs(q - k) < 2; })) show.push(k);      // 狭い画面で額の字を出す月
@@ -94,7 +105,6 @@
         e.querySelector('u').style.height = pc(f);
         (x.s ? x.s.concat(0) : [0, 0, 0, 0, 0, x.t]).forEach(function (y, j) {
           if (Math.abs(rnd(y)) < 1) y = 0;
-          if (y && j < 5 && used.indexOf(j) < 0) used.push(j);
           neg -= Math.max(0, -y); box[j].style.bottom = pc(y >= 0 ? pos : neg); box[j].style.height = pc(Math.abs(y)); pos += Math.max(0, y);
         });
         e.className = [on ? 'on' : '', show.indexOf(k) >= 0 ? 'k' : '', m === 1 ? 'j' : ''].filter(Boolean).join(' ');
@@ -104,7 +114,7 @@
         b.querySelector('em').innerHTML = lang === 'en' ? MN[m - 1].slice(0, 3) : m + '<span>月</span>';
         b.querySelector('small').textContent = k === 0 || m === 1 ? ms[k].slice(0, 4) : '';
       });
-      $('.sim-keys').innerHTML = used.sort().map(function (k) { return '<span><i style="background:' + COL[k] + '"></i>' + T.mk[k] + '</span>'; }).join('') + (grey ? '<span><i class="gr"></i>' + (st.view ? T.g_net : T.g_all) + '</span>' : '');
+      $('.sim-keys').innerHTML = mix(X[ms.indexOf(st.ym)]) + (grey ? '<span><i class="gr"></i>' + (st.view ? T.g_net : T.g_all) + '</span>' : '');
     }
     function url() {      // m はいつも書く（受け取った人の、前の選び方と混ざらない）
       return location.origin + location.pathname + '?ym=' + st.ym + '&area=' + window.SIM.AREAS[open] + '&m=' + st.m + (st.ng ? '' : '&ng=0') + (st.view ? '&v=net' : '');
