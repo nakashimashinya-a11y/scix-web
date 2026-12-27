@@ -336,6 +336,8 @@ _AD_BOX_RE = re.compile(r"<aside\b[^>]*\b(?:data-scix-guide|data-scix-guide-cta=
 _SHARED_REGION_RE = re.compile(r"<!--\s*(%s):begin\s*-->.*?<!--\s*\1:end\s*-->" % "|".join(re.escape(x) for x in SHARED_REGIONS), re.S)
 # 同期・焼き直しが書く区画: <!--S:…-->（scripts/inject_stats.py・ナレッジの件数と新着）と <!--R:…-->（scripts/build_reports.py の最新号）
 _GENERATED_RE = re.compile(r"<!--([A-Z]):([a-z]+)-->.*?<!--/\1:\2-->", re.S)
+# 番号のリンクに機械が付けた、行き先の頁の題（scripts/add_link_names.py・2026-12-27）。行き先の題が変わると全部の頁で一度に変わる＝その頁の中身の変更に数えない
+_LINK_NAME_RE = re.compile(r"<span class=\"c57t\">[^<]*</span>")
 _SITE_FOOTER_RE = re.compile(r"<footer\b[^>]*\bclass=\"scix-footer\"[^>]*>.*?</footer\s*>", re.S | re.I)   # 下の帯（全頁共通）
 _CRUMB_RE = re.compile(r"<nav\b[^>]*\bdata-scix-breadcrumb\b[^>]*>.*?</nav\s*>", re.S | re.I)          # パンくず（題とまとまりから作る）
 _UNSEEN_RE = re.compile(r"<(script|style|noscript|template)\b.*?</\1\s*>", re.S | re.I)
@@ -396,6 +398,7 @@ def page_own_content(text: str) -> str:
     body = _UNSEEN_RE.sub(" ", body)
     body = _GENERATED_RE.sub(" ", body)
     body = _SHARED_REGION_RE.sub(" ", body)
+    body = _LINK_NAME_RE.sub("", body)
     body = _AD_BOX_RE.sub(" ", body)
     body = _SITE_FOOTER_RE.sub(" ", body)
     body = _CRUMB_RE.sub(" ", body)
