@@ -89,7 +89,7 @@ W = {
         shikoku="四国では、二次調整力②と三次調整力①・②に蓄電池がすぐには参加できず、電力会社の準備が済むまで待つ事があります。その間は、この額より低くなります。",
         few="出す市場を減らした方が、全部に出した時より多くなる月や管区もあります。次の日の値段は前もって分からないので、出す市場が少ない方が、たまたま多くなる月があります（決め方は「数式」の頁）。",
         note="市場は、一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場・容量市場です。待機（電気が足りない時や余る時に備えて、すぐ動ける状態で待つこと）を売るだけで、待機中は電気を出さなかった場合の額です（卸電力市場の充電と放電は入っています）。"
-             "容量市場は、その月の年度の値段で落札した場合の額（月{c0}〜{c1}万円）です。2026年3月13日までは待機の申し込みが3時間ごとでした。選んだ市場は、足して良くなる日だけ使います。",
+             "容量市場は、その月の年度の値段で落札した場合の額（月{c0}〜{c1}万円）です。2026年3月13日までは待機の申し込みが3時間ごとでした。選んだ市場のうち、どれに出すかは、前の日までの値段で見込んで決めます。見込みが外れて、市場を減らした方が売上が多くなる月もあります。",
         src="出典: " + credit("ja") + "。日本卸電力取引所・電力広域的運営推進機関の公表データも合わせて集計",
     ),
     "en": dict(
@@ -107,7 +107,7 @@ W = {
         shikoku="In Shikoku, batteries may not be able to join Secondary Reserve 2 and Tertiary Reserve 1 and 2 right away; they may have to wait until the power company has prepared its system. Until then, the amount is lower than this.",
         few="In some months and areas, selling in fewer markets earns more than selling in every market. Tomorrow's prices cannot be known in advance, so fewer markets sometimes happen to earn more (see the Formulas page for how we decide).",
         note="Markets: Primary, Secondary 2, Tertiary 1, Tertiary 2 and composite reserve products, the wholesale market and the capacity market. Standby means being paid to stay ready in case the grid runs short of or has too much power. The figures assume the battery only sells standby and is not asked to deliver power while on standby (wholesale charging and discharging are included). "
-             "The capacity market is added as the amount for a plant that won at the price for the fiscal year of that month (¥{e0}M–¥{e1}M a month). Until March 13, 2026, standby was offered in 3-hour blocks. A market you choose is used only on days when adding it helps.",
+             "The capacity market is added as the amount for a plant that won at the price for the fiscal year of that month (¥{e0}M–¥{e1}M a month). Until March 13, 2026, standby was offered in 3-hour blocks. Of the markets you choose, the ones used each day are picked from prices known by the day before. Some months that guess misses, and fewer markets would have earned more.",
         src="Source: " + credit("en") + " Data published by the Japan Electric Power Exchange and the Organization for Cross-regional Coordination of Transmission Operators is also used",
     ),
     "zh": dict(
@@ -125,7 +125,7 @@ W = {
         shikoku="在四国，储能电池可能无法马上参加二次调频②和三次备用①・②，需要等到电力公司做好准备。在此期间，金额会低于这个数字。",
         few="有些月份和分区，参加的市场较少时反而比参加全部市场时更多。第二天的价格无法事先知道，所以有些月份参加的市场较少，反而碰巧更多（决定方法见“公式”页）。",
         note="市场包括一次调频、二次调频②、三次备用①、三次备用②、复合商品、批发电力市场和容量市场。待命是指为电力不足或过剩做准备，保持随时可以动作的状态。金额按只出售待命、待命期间不送出电力计算（批发电力市场的充放电计算在内）。"
-             "容量市场按该月所属年度的价格中标计算（每月{c0}〜{c1}万日元）。2026年3月13日之前，待命按每3小时申报。所选的市场，只在加进来以后成绩变好的日子使用。",
+             "容量市场按该月所属年度的价格中标计算（每月{c0}〜{c1}万日元）。2026年3月13日之前，待命按每3小时申报。在所选的市场中每天用哪些，是按前一天为止的价格预估来决定的。也有预估落空、市场少一些反而销售额更高的月份。",
         src="来源：" + credit("zh") + "。并使用日本批发电力交易所、电力广域运营推进机关的公布数据",
     ),
 }
@@ -449,8 +449,10 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
     bars, used = cols(lang, d, ym, a)
     vals_t = ("; " if lang == "en" else "、").join("%s %s" % (AREAS[i][j], money(vals[i], lang)) for i in range(9))
     text = {k: w[k] for k in ("mk", "v", "when", "net", "r_1", "r_n", "r_tie", "less", "more_v", "g_all", "g_net", "sep", "sep2", "bars_h", "bars_net", "none", "foot", "foot_net", "ng_why", "aria", "err")}
+    # 「料金を引いた後」は額が全部替わるので、畳む所の外でいつも見せる（12/28 中島さん「ボタンの押し方によって数字が変わる」＝閉じた所に隠れたまま効いていた）
     pick = picks(pk(w["month"], month_box(lang, d["months"], ym), "pk-m") + pk(w["g_mkt"], choose("preset", w["presets"]))
-                 + more(lang, "".join(toggle("mk", w["mk"][k], COL[k], data='data-k="%d"' % k) for k in range(5)) + toggle("ng", w["s_ng"]) + toggle("net", w["s_net"], on=False)))
+                 + '<div class="pk pk-net">%s</div>' % toggle("net", w["s_net"], on=False)
+                 + more(lang, "".join(toggle("mk", w["mk"][k], COL[k], data='data-k="%d"' % k) for k in range(5)) + toggle("ng", w["s_ng"])))
     return "\n".join([
         '<figure class="c56fig sim-v" id="%s" data-sim-tool data-lang="%s" data-src="/research/earnings/data.json" data-base="%s">' % (fig_id, lang, BASE_PATH[lang]),
         pick,

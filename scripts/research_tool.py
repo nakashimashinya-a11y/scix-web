@@ -27,10 +27,10 @@ MARK = ("<!--RT-->", "<!--/RT-->")      # 道具の区画（毎月 put が中だ
 VIEWS = (  # (図の id, 効く組)
     ("f56-room2", "ym"), ("f56-cap", "all"), ("f56-bought", "area ym x"), ("f56-boughth", "area ym x"), ("f56-bundle", "area ym"))
 W = {
-    "ja": {"h": "過去の月と管区を選んで見る", "view": "見る物", "area": "管区", "ym": "月", "x": "値段", "read": "この図の説明を読む", "src": "出典: ",
+    "ja": {"h": "過去の月を選んで見る", "view": "見る物", "area": "管区", "ym": "月", "x": "値段", "read": "この図の説明を読む", "src": "出典: ",
            "name": ("買う量と売りたい量", "上限の値段なら", "いくらなら", "何時なら", "まとめた申し込み"),
            "all": "この図は、東京・中部・九州の全部の月を1枚で見る物です。月と管区は選びません。"},
-    "en": {"h": "Choose a past month and an area", "view": "Chart", "area": "Area", "ym": "Month", "x": "Price", "read": "Read about this chart", "src": "Source: ",
+    "en": {"h": "Choose a past month", "view": "Chart", "area": "Area", "ym": "Month", "x": "Price", "read": "Read about this chart", "src": "Source: ",
            "name": ("Amount to buy and offered", "At the price cap", "At what price", "At what hour", "Bundled offers"),
            "all": "This chart shows every month for Tokyo, Chubu and Kyushu at once, so there is no month or area to choose."},
 }

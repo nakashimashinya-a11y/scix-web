@@ -149,7 +149,7 @@
       if (o.v === 'net') st.view = 1;
       open = s.area >= 0 ? s.area : order(vals())[0];      // 管区をまだ選んでいない時は、いまの選び方でいちばん多い管区
       keep(); bind(); draw();
-      if (PRE.indexOf(st.m) < 0 || (!st.ng && works(st.m)) || st.view) $('.pk-more').open = true;      // 3つの選び方と違う組で開いた時は、細かく選ぶ所を開いて見せる
+      if (PRE.indexOf(st.m) < 0 || (!st.ng && works(st.m))) $('.pk-more').open = true;      // 3つの選び方と違う組で開いた時は、細かく選ぶ所を開いて見せる
       root.setAttribute('data-ready', '1');
       root.__sim = { state: function () { return { ym: st.ym, m: st.m, ng: st.ng, view: st.view, open: open, v3: true }; }, url: url };
     }
