@@ -153,6 +153,7 @@ body .sim-bar.sim-app .article-header.c56head.sim-top .header-num{display:none!i
 body .sim-bar.sim-app>nav[data-scix-breadcrumb]{order:1;flex:none;width:auto!important;margin:0!important;padding:0!important;font-size:12px!important}
 body .sim-app .article-header.c56head.sim-top h1{order:2;flex:0 1 auto;font-size:17px!important;line-height:1.4!important;margin:0!important}
 body .sim-app .article-header.c56head.sim-top h1 .sim-h1s{font-size:.86em}
+body .sim-app .article-header.c56head.sim-top p.sim-h1s{order:2;flex:0 1 auto;margin:0!important;font-size:14.6px!important;line-height:1.4!important;font-weight:700;color:#24304A}
 body .sim-app .article-header.c56head.sim-top .header-meta{order:3;flex:none;margin:0 0 0 auto!important}
 }
 @media(min-width:768px) and (max-width:1100px){body .sim-app .article-header.c56head.sim-top .header-date,body .sim-app .article-header.c56head.sim-top .header-upd{font-size:12px!important}}
@@ -566,3 +567,9 @@ details.sim-read[open]>summary::after{content:"－"}
 details.sim-read>summary:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .c56top+.article-body:has(>details.sim-read){padding-top:6px;padding-bottom:0}
 @media(min-width:768px){.sim-app~.article-body:has(>details.sim-read){margin-left:0;padding-left:18px}}
+/* 「1日の動き」の題の横の1行: 広い画面は題と同じ行・入らない幅では下の1行の終わり */
+.sim-foot .dy-free{display:none}
+@media(max-width:1199px){body .sim-app .article-header.c56head.sim-top p.dy-free{display:none}.sim-foot .dy-free{display:inline}}
+html[lang="en"] body .sim-app .article-header.c56head.sim-top p.dy-free{font-size:13px!important}
+@media(max-width:1359px){html[lang="en"] body .sim-app .article-header.c56head.sim-top p.dy-free{display:none}html[lang="en"] .sim-foot .dy-free{display:inline}}
+.sim-dy .nb{font-weight:900;color:#B4232A}

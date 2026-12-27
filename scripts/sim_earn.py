@@ -591,6 +591,10 @@ def day_about(lang):
     return _day().about(sys.modules.get(__name__) or _self(), lang)
 
 
+def day_free(lang):
+    return _day().free(lang)
+
+
 def _self():
     import types
     return types.SimpleNamespace(**globals())
