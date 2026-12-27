@@ -7,7 +7,7 @@ h1_sub: 土地と権利・これから建てる・完成品の3つに分けた�
 description: 系統用蓄電池（蓄電所）を売る会社が、買い手に出す資料を、売る形ごとに一覧にしました。土地と権利で7つ、これから建てる形で4つを追加、完成品で9つです。どこで手に入るか、買い手が何を見るか、先に来る期限、最初に入れる3つまでを1ページで。
 columns: column-project-price-seller, column-bess-buyer-questions, column-bess-buyer-questions-grid, column-bess-buyer-questions-land, column-bess-buyer-questions-equipment, column-bess-buyer-questions-operating, column-options, column-transfer, column-trading
 published: 2026-12-24
-modified: 2026-12-26
+modified: 2026-12-27
 ---
 
 ## @lead
@@ -106,7 +106,7 @@ more: くわしくは → [](/column-bess-buyer-questions-operating)
 
 連系承諾は、契約申込みに電力会社が「承諾」と答える紙です。電力会社が承諾を知らせると、電線につなぐ予約が決まります。土地の書類を2か月以内に出す決まりは、電力会社が2026年10月1日以降に契約申込みを受け付けた案件から始まりました。接続検討の申込みの日では決まりません。FIT・FIP（再エネの電気を国の制度で売る仕組み）を使う予定の電源には、この決まりはありません。
 
-売り買いの途中でも、期限が延びる決まりは見つかりませんでした。買い手を探すのにも日数がかかります。回答の日から1年が近い案件は、売る・自分で契約を申し込む・取り下げるのどれにするかを、先に決めます。
+売り買いの途中だから期限が延びる、という決まりは、全国の手続きの資料（2026年9月版）にはありません。ただし土地の書類は、遅れる合理的な理由があると電力会社が認めると、電力会社が決める日まで延びます。買い手を探すのにも日数がかかります。回答の日から1年が近い案件は、売る・自分で契約を申し込む・取り下げるのどれにするかを、先に決めます。
 
 more: くわしくは → [](/column-bess-buyer-questions-grid)・[](/column-options)
 

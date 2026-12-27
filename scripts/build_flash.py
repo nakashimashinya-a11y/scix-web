@@ -5629,11 +5629,11 @@ def band_title(iso, area, top, lang, yest):
 
 MON_EN3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 BAND_T = {
-    "ja": {"sum": "30分ごとの稼ぎを足すと{y}です。これに、容量市場（4年先の電気の供給力を買う市場）の1日ぶんを足し、動かすための電気代を引いた{s}が、上の地図の額です。", "calc": "公表データからの当社の計算で、実際の運用の記録ではありません。",
+    "ja": {"sum": "30分ごとの稼ぎを足すと{y}です。これに、容量市場（何年も先の電気の供給力を買う市場）の1日ぶんを足し、待機のための電気代を引いた{s}が、上の地図の額です。", "calc": "公表データからの当社の計算で、実際の運用の記録ではありません。",
            "see": "この日をくわしく見る", "go": "{a}のこの日の、30分ごとの動きと稼ぎを見る", "hint": "上の管区の名前を押すと、その管区の1日に替わります",
            "lg": ("頼まれるのを待つ＝待機（待つだけでお金を受け取れます。色は待機の種類）", "電気を買ってためる", "ためた電気を売る", "電気をためながら、待機もする", "何もしない"),
            "bar": "色の下の棒＝その30分の稼ぎ（下向きは、電気を買うのに払ったお金）", "hr": "{h}時"},
-    "en": {"sum": "The 30-minute earnings add up to {y}. Adding one day of the capacity market (which buys supply four years ahead) and subtracting the cost of power to run gives {s}, the amount on the map.", "calc": "Our calculation from published data, not a record of an actual plant.",
+    "en": {"sum": "The 30-minute earnings add up to {y}. Adding one day of the capacity market (which buys supply years ahead) and subtracting the electricity cost for standby gives {s}, the amount on the map.", "calc": "Our calculation from published data, not a record of an actual plant.",
            "see": "See this day in full", "go": "See every 30 minutes of this day in {a}", "hint": "Choose an area above to change this strip",
            "lg": ("On standby (paid just to wait; colour = type of standby)", "Buying power to charge", "Selling stored power", "Charging while on standby", "Idle"),
            "bar": "Bars below = earnings in that half hour (downward = paid to buy power)", "hr": "{h}:00"}}
@@ -5798,8 +5798,8 @@ def c56mini_html(m, lang, prev, foot):
     go = earn_cards(lang, len(months), day_q, bool(drows) and drows[-1]["d"] == yest, drows[-1]["d"] if drows else "")
     day_note = ""
     if drows:
-        day_note = (" 1日の売上＝その日の30分ごとの稼ぎの合計から、一次調整力で動かすための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。" if J else
-                    " Revenue per day = the 48 half-hour earnings of that day, minus the power bought to run Primary Reserve, plus the monthly capacity-market amount divided by the days in the month. Adding up all the days of a month gives the monthly revenue.")
+        day_note = (" 1日の売上＝その日の30分ごとの稼ぎの合計から、待機のための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。" if J else
+                    " Revenue per day = the 48 half-hour earnings of that day, minus the electricity cost for standby, plus the monthly capacity-market amount divided by the days in the month. Adding up all the days of a month gives the monthly revenue.")
     return "\n".join([
         '<h3 id="c56map">%s</h3>' % esc(h),
         '<div class="fl-c56m" id="fl-c56m">',
