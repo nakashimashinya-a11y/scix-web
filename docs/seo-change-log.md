@@ -10,6 +10,7 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-27 | /research/flash・/research/2026-12（どちらも /en/ も・月報の PDF も） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: 電気の大きさを家の軒数に言い換える物差しを、出どころの無い目安（1MW＝家庭およそ300軒・1万kW＝3,000軒）から、環境省の統計（1世帯の年4,008kWh・令和7年度の速報値）をならした数に替えた（1MW＝およそ2,200軒・1万kW＝2万2,000軒）。作る台本（build_flash.py・flash_mid.py・build_reports.py）も同じ。 |
 | 2026-12-27 | /column-long-term-contract-japan・/guide-capacity-lda（どれも /en/・/zh- も） | 誤りの訂正（class: body。題・h1・住所は変えていない。説明の文は件数の所だけ）: 国内の長期の契約の例を7件から11件に。年数を公表した7件はどれも約20年で、相手は全部 東京ガス。公表の無い例が4件（愛川・三重県津市・Bison の4か所・九州の Juniper）。2026年12月24日公表の宮崎県の例を足した。固定が10年の商品と、最低額だけを保証する契約は別の形、も足した。新しい章「「20年が相場」とは、まだ言えません」。書き直した点を付けた。 |
 | 2026-12-27 | /column-noise-distance（/en/・/zh- も） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: 夜の40デシベルは「静かな住宅地」でなく、療養施設などが集まり特に静けさが要る地域の夜の基準（住宅地の夜は45デシベル。環境基準・平成10年環境庁告示第64号）。図の札と本文を直し、距離の計算はそのまま。書き直した点を付けた。 |
 | 2026-12-27 | /column-construction-cost・/column-construction-cost-quote・/column-construction-cost-yen・/column-construction-cost-extra・/column-project-price・/column-bidding-ceiling・/guide-revenue-cost（どれも /en/・/zh- も） | 誤りの訂正（class: body。題・h1・住所は変えていない）: 2025年度の平均6.7万円に「税抜」と書いていたが、2025年度の報告書に税の断りは無い（「税除く」は2024年度の報告書の字）。断りが無い、に直した。補助金の公募要領は消費税を対象の外としている事を -extra に足した。目次の札の絵も撮り直した。 |
