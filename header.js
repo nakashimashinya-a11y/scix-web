@@ -993,7 +993,7 @@
   // （資料を頼む売る方へメールで渡す /sell-form には、頁の HTML にも画面にも市場の名前と行き先を出さない＝SELLER_VIEW）。
   function selfSell() {
     var p = SELLER_VIEW ? null : document.getElementById('selfSell');
-    if (p && !p.firstChild) p.innerHTML = '<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="hero-register-sell" data-cta-target="market">自分で載せる（無料・約5分）→</a><br>ご自身で蓄電所の頁を作り、蓄電所マーケットに載せる形です。下のフォームは、当社が資料を読んでお返事する査定です。';
+    if (p && !p.firstChild) p.innerHTML = '<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="hero-register-sell" data-cta-target="market">自分で蓄電所を出す（無料・約5分）→</a><br>ご自身で蓄電所の頁を作り、蓄電所マーケットに載せる形です。下のフォームは、当社が資料を読んでお返事する査定です。';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', selfSell); else selfSell();
 
