@@ -575,7 +575,7 @@ def section(d, lang, codes, shorts):
         '</div>',
         '<noscript><p class="md-note">%s</p></noscript>' % esc("この図は、ページの中のプログラム（JavaScript）が描きます。" if J else "These charts are drawn by a script on the page."),
         '</div>',
-        '<details class="fl-c56d"><summary>%s</summary><p>%s</p></details>' % (esc("数の出し方と出典" if J else "How the numbers are made, and sources"), esc(how(lang))),
+        '<details class="fl-kd"><summary>%s</summary><p>%s</p></details>' % (esc("数の出し方と出典" if J else "How the numbers are made, and sources"), esc(how(lang))),
         '<script type="application/json" id="fl-mid-data">%s</script>' % js,
         '<script>%s</script>' % (js_groups(JS) if (e or {}).get("eg") else JS).strip()])
 

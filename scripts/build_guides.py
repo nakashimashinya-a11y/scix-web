@@ -37,6 +37,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
+from lab_name import link_name  # noqa: E402  「売上ラボ」へのリンクの字（題に残した探される言葉を外す）
 
 DATA = os.path.join(ROOT, "scripts", "data", "guides")
 READING = json.load(open(os.path.join(DATA, "_reading.json"), encoding="utf-8"))   # 題ごとのガイドの終わりに畳んで出す、読む順の並び
@@ -143,7 +144,7 @@ def page_title(p: str, generated: dict) -> str:
         if f:
             s = open(os.path.join(ROOT, f), encoding="utf-8").read()
             m = re.search(r"<title>(.*?)</title>", s, re.S)
-            t = SUFFIX_RX.sub("", html.unescape(m.group(1)).strip()) if m else ""
+            t = link_name(SUFFIX_RX.sub("", html.unescape(m.group(1)).strip())) if m else ""
         _TITLES[key] = t
     return _TITLES[key]
 

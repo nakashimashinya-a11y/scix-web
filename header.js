@@ -3,10 +3,10 @@
      ScienceX — Shared Navigation Header (JP + EN + 简中)
      Single source of truth for all pages.
 
-     2026-12-27: 「売上シミュレーション」（/column-bess-earnings・英 /en/column-bess-earnings・中 /zh-column-bess-earnings）を独立の札にし、ナレッジと市場リサーチの間に置いた
+     2026-12-27: 「売上ラボ」（/column-bess-earnings・英 /en/column-bess-earnings・中 /zh-column-bess-earnings）を独立の札にし、ナレッジと市場リサーチの間に置いた
        （中島「２MWの蓄電所は市場リサーチともコラムとも違う。この位置づけ（売上シミュレーション）にしたらもっと変わる。トップからのメニューも別入口？」）。
-       ・市場リサーチの引き出しは「見通し（毎日更新）」「月号（毎月1日）」の2つ。役割: 市場リサーチ＝市場の値段／売上シミュレーション＝その値段で 2MW・8MWh の蓄電所がいくら稼ぐか。
-       ・売上の頁（/column-bess-earnings とその下・/research/earnings）では「売上シミュレーション」が光る。
+       ・市場リサーチの引き出しは「見通し（毎日更新）」「月号（毎月1日）」の2つ。役割: 市場リサーチ＝市場の値段／売上ラボ＝その値段で 2MW・8MWh の蓄電所がいくら稼ぐか。
+       ・売上の頁（/column-bess-earnings とその下）では「売上ラボ」が光る。
        ・幅: 札が1つ増えた分、1439px 以下は「会社案内・お問い合わせ」を「会社・問合せ」と短く書き、1200〜1279px は買いたい・売りたいの絵を外した（畳む幅 1100px は変えない）。
 
      2026-11-23: 上の帯を「ロゴ固定＋蓄電所マーケットのまとまり」に組み替えた（中島「サブメニューを押さないと展開しないのが動きが嫌だ」「サイエンスエックスのロゴは左上固定で変えずに…」「買いたい売りたいが他のメニューとならびすぎ…会社の主体は蓄電所マーケット」）。
@@ -98,9 +98,9 @@
     loc = path;
   }
   var isCol = loc.indexOf('/column-') === 0;
-  // 2026-12-27: 「2MW の蓄電所は、どこで、いくら稼げるか」の8頁（住所は /column-… のまま）と /research/earnings は「売上シミュレーション」。メニューはナレッジでも市場リサーチでもなく、この札を光らせる
+  // 2026-12-27: 「2MW の蓄電所は、どこで、いくら稼げるか」の8頁（住所は /column-… のまま）は「売上ラボ」。メニューはナレッジでも市場リサーチでもなく、この札を光らせる
   var isC56 = /^\/column-bess-earnings(?:-[a-z]+)?$/.test(loc);
-  var isEarn = isC56 || loc === '/research/earnings';   // 同じ道具の中の1枚（管区と市場を選ぶ棒の図）
+  var isEarn = isC56;   // /research/earnings は 2026-12-27 に「試算する」（/column-bess-earnings）へ送った
 
   // ページの側（色と絵）を <html data-side> に付ける。theme.css が帯の色・札の色・冒頭の絵を側ごとに替える
   // （2026-11-15: 蓄電所マーケットと同じ配色にそろえた。買う＝青・売る＝橙・読む＝紫）
@@ -257,6 +257,7 @@
     '.scix-dd-col{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}',
     '.scix-dd-col+.scix-dd-col{border-left:1px solid #E3E8F2;padding-left:12px}',
     '.scix-dd-head{font-family:"Inter Tight","Noto Sans JP",sans-serif;font-size:.72rem;font-weight:900;letter-spacing:.04em;color:#C2560A;padding:6px 12px 4px;white-space:nowrap}',
+    '.scix-nav-dd[data-group="research"] .scix-nav-dd-menu .scix-dd-head{font-size:.75rem;color:#0F7A52}',
     '.scix-nav-dd-menu a.scix-dd-all{font-weight:900;color:#1F2A48}',
 
     '/* === Language switcher (next to the nav; flags + names) === */',
@@ -354,7 +355,9 @@
     '  .scix-nav-dd-menu.scix-dd-wide{min-width:0;flex-direction:column;gap:0;padding:2px 0}',
     '  .scix-nav-dd-menu.scix-dd-wide.scix-dd-3{min-width:0;max-width:none}',
     '  .scix-dd-col+.scix-dd-col{border-left:none;padding-left:0;margin-top:2px}',
-    '  .scix-dd-head{padding:10px 12px 2px 28px;font-size:.66rem}',
+    '  .scix-dd-head{padding:10px 12px 2px 28px;font-size:.75rem}',
+    '  .scix-header-nav > a[data-sub]{flex-wrap:wrap;row-gap:0}',
+    '  .scix-header-nav > a[data-sub]::after{content:attr(data-sub);flex:1 0 100%;margin:0;padding:0 0 0 28px;box-sizing:border-box;color:#4A5568;font-size:.75rem;font-weight:600;line-height:1.4}',
     '  .scix-header-burger{display:block}',
     '}',
     '/* 2026-12-13: パソコンの上の帯を 52px→44px にし、中の部品（ロゴ・蓄電所マーケットの枠・札・登録・言語）も一回り小さくする（ノートの画面で帯が大きすぎた） */',
@@ -381,7 +384,7 @@
     '  .scix-header-inner .scix-lang .scix-flag{width:21px;height:14px}',
     '}',
     '@media(min-width:' + (BP + 1) + 'px) and (max-width:1199px){.scix-header .scix-mg{height:32px}.scix-header .scix-mg-name{top:-6px;font-size:12px}.scix-header .scix-mg-mark{width:14px;height:14px}.scix-header .scix-mg .scix-nav-main{padding-top:7px}}',
-    '/* 1200〜1279: 名前は枠の中のまま、買いたい・売りたいの絵だけ外す（札「売上シミュレーション」を足した分・2026-12-27） */',
+    '/* 1200〜1279: 名前は枠の中のまま、買いたい・売りたいの絵だけ外す（札「売上ラボ」を足した分・2026-12-27） */',
     '@media(min-width:1200px) and (max-width:1279px){.scix-header .scix-mg .scix-ic{display:none}.scix-header-nav{--px:5px}}',
     // 2026-12-27: 英語の「Sell」にも引き出しの印が付いた分、1200〜1239px は帯が詰まって右の組に重なる。この幅の英語だけ印を外す（引き出しは同じに開く）
     '@media(min-width:1200px) and (max-width:1239px){html[lang="en"] .scix-header .scix-mg .scix-dd-caret{display:none}}',
@@ -443,6 +446,9 @@
     // 見出しと同じ言葉の1本目（英語の Knowledge など）は見出しそのものをリンクにして、同じ言葉を2つ並べない
     'footer.scix-ft .scix-ft-col .scix-ft-h a{display:inline;margin:0;padding:0;color:inherit;font:inherit;text-decoration:none;border:0;background:none}',
     'footer.scix-ft .scix-ft-col .scix-ft-h a:hover{color:var(--tc);text-decoration:underline;text-underline-offset:3px}',
+    'footer.scix-ft .scix-ft-h.is-2{margin-top:16px}',
+    'footer.scix-ft .scix-ft-col.is-research .scix-ft-h:not(.is-2)::before{background:#1E3A8A}',
+    'footer.scix-ft .scix-ft-n{margin:-2px 0 2px 12px;padding:0;color:#4A5568;font-size:12px;font-weight:500;line-height:1.5}',
     'footer.scix-ft .scix-ft-col ul{list-style:none;margin:0;padding:0}',
     'footer.scix-ft .scix-ft-col li{list-style:none;margin:0;padding:0;background:none;border:0}',
     'footer.scix-ft .scix-ft-col li::before{content:none}',
@@ -583,7 +589,7 @@
   //   マウス（hover のできる端末・広い帯）＝合わせると開き、押すと頁へ行く／指・畳んだメニュー＝1回目の押下で開き（頁は移らない）、開いている札をもう一度押すと頁へ行く。
   //   キーボード＝Enter は頁へ・↓ で開いて最初のリンクへ・Esc で閉じる（動きは下の 3b）。
   //   買いたい・売りたい・ナレッジ・市場リサーチの全部が同じ形（割りボタン〔▾ だけが開く形〕は作らない）。
-  function ddNav(key, label, href, items, icon) {
+  function ddNav(key, label, href, items, icon, note) {   // note＝引き出しの頭に置く、何の頁かの小さい字（リンクではない）
     var wide = !!(items.length && items[0] && items[0].items);
     var out = '<div class="scix-nav-dd" data-group="' + key + '">' +
       '<a class="scix-nav-main scix-nav-dd-toggle" href="' + href + '" aria-haspopup="true" aria-expanded="false" aria-controls="scix-dd-' + key + '">' +
@@ -597,6 +603,7 @@
         out += '</div>';
       }
     } else {
+      if (note) out += '<div class="scix-dd-head">' + note + '</div>';
       for (var i = 0; i < items.length; i++) out += ddLink(items[i]);
     }
     return out + '</div></div>';
@@ -607,7 +614,7 @@
     book: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
     buy: '<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
     sell: '<path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
-    sim: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M9 12v.1M12 12v.1M15 12v.1M9 16v.1M12 16v.1M15 16v.1"/>',   // 計算機（売上シミュレーション）
+    sim: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M9 12v.1M12 12v.1M15 12v.1M9 16v.1M12 16v.1M15 16v.1"/>',   // 計算機（売上ラボ）
     chart: '<path d="M3 20h18"/><path d="M6 16v-5M11 16V6M16 16v-8"/>',
     co: '<path d="M5 21V4h10v17M15 9h4v12M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/>',
     mail: '<rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/>',
@@ -666,12 +673,12 @@
       ['/zh-qa',        '问答', '', '/qa'],
       [MKT + '/en/partners', '储能相关企业与机构' + EN_TAG]
     ], 'book'),
-    // 売上シミュレーション（2026-12-27）: 独立の札。市场研究は市場ノート（英語の頁）の2つ（札そのものは英語の見通しへ）
-    '<a href="/zh-column-bess-earnings" data-page="/column-bess-earnings">' + ic('sim') + '<span>收益模拟</span></a>',
+    // 売上ラボ（2026-12-27）: 独立の札。市场研究は市場ノート（英語の頁）の2つ（札そのものは英語の見通しへ）
+    '<a href="/zh-column-bess-earnings" data-page="/column-bess-earnings" data-sub="1座电站能赚多少">' + ic('sim') + '<span>收益实验室</span></a>',
     ddNav('research', '市场研究', '/en/research/flash', [
       ['/en/research/flash', '市场笔记 每日展望' + EN_TAG, '', '/research/flash'],
       ['/en/research',       '市场笔记 月刊（每月1日）' + EN_TAG, '', '/research']
-    ], 'chart'),
+    ], 'chart', '市场的价格与展望'),
     '<a href="/zh-company" data-page="/company">' + ic('co') + '<span>公司介绍</span></a>',
     '<a href="/zh-contact" data-page="/contact">' + ic('mail') + '<span>联系我们</span></a>'
   ] : isEn ? [
@@ -689,11 +696,11 @@
       ['/en/market-entry-guide', 'Entry Guide', '', '/market-entry-guide'],
       [MKT + '/en/partners',     'Battery storage companies']
     ], 'book'),
-    '<a href="/en/column-bess-earnings" data-page="/column-bess-earnings">' + ic('sim') + '<span>Revenue Simulator</span></a>',
+    '<a href="/en/column-bess-earnings" data-page="/column-bess-earnings" data-sub="What one battery plant earns">' + ic('sim') + '<span>Revenue Lab</span></a>',
     ddNav('research', 'Market Research', '/en/research/flash', [
       ['/en/research/flash', 'Market Notes: Daily Outlook', '', '/research/flash'],
       ['/en/research',       'Market Notes: Monthly Issue (on the 1st)', '', '/research']
-    ], 'chart'),
+    ], 'chart', 'Market prices and the outlook'),
     '<a href="/en/company" data-page="/company">' + ic('co') + '<span>Company</span></a>',
     '<a href="/en/contact" data-page="/contact">' + ic('mail') + '<span>Contact</span></a>'
   ] : [
@@ -716,15 +723,15 @@
       ['/glossary',  '用語集'],
       [MKT + '/partners', '蓄電池関連の会社・団体']
     ], 'book'),
-    // 売上シミュレーション（2026-12-27 中島「この位置づけ（売上シミュレーション）にしたらもっと変わる。トップからのメニューも別入口？」）: 独立の札。引き出しは付けない（頁の中の札で①試算する〜⑤これからへ）
-    '<a href="/column-bess-earnings" data-page="/column-bess-earnings">' + ic('sim') + '<span>売上シミュレーション</span></a>',
+    // 売上ラボ（2026-12-27 中島「この位置づけ（売上シミュレーション）にしたらもっと変わる。トップからのメニューも別入口？」）: 独立の札。引き出しは付けない（頁の中の札で①試算する〜⑤これからへ）
+    '<a href="/column-bess-earnings" data-page="/column-bess-earnings" data-sub="1基がいくら稼ぐか">' + ic('sim') + '<span>売上ラボ</span></a>',
     // 市場リサーチ: 札そのものは速報の頁 /research/flash へ（2026-11-29・それまでは月号の入口 /research）。引き出しの中の札は、行き先の h1 と同じ言葉（O16-27）。
     // 2026-11-23 中島「メニュー多いのは良くない。シンプルに。速報で毎日の最新データ。毎月１日の前月最新データがいい。」＝引き出しは速報と月号の2つだけ。
     // 号をまたいだ推移（/research/data）は速報・月号の頁の中から、売り案件の市場データ（/market-data）は「買いたい」の引き出しへ。
     ddNav('research', '市場リサーチ', '/research/flash', [
       ['/research/flash', '市場ノート 見通し（毎日更新）'],
       ['/research',       '市場ノート 月号（毎月1日）']
-    ], 'chart'),
+    ], 'chart', '市場の値段と見通し'),
     // 2026-12-25 中島「このテンプレート集は多分実務で使うからコラムとは別だよね。どうホームページにする？」→「作って」: 実務で使う物の棚 /templates（scripts/build_templates.py）。
     // 札の数は増やさない（O16-72）: 会社案内とお問い合わせを1つの引き出しにまとめて、空いた所へ。引き出しは付けない（書式を足しても、この帯は変えなくてよい）。書式は日本語だけなので、英語・中国語の帯は今のまま
     '<a href="/templates" data-page="/templates">' + ic('doc') + '<span>書式・手引き</span></a>',
@@ -2031,13 +2038,15 @@
     var COLS = isZh ? [
       { k: 'buy', h: '购买', items: [['/zh-market-data', '市场数据']] },
       { k: 'knowledge', h: '洞见', items: [['/zh-knowledge', '洞见'], ['/zh-qa', '问答'], ['/zh-glossary', '术语表']] },
-      { k: 'research', h: '收益・市场研究', items: [['/zh-column-bess-earnings', '收益模拟'], ['/en/research/flash', '市场笔记 每日展望' + TAG], ['/en/research', '市场笔记 月刊（每月1日）' + TAG], [MKT + '/en/benchmark', '各地区储能电站收益（最高与平均）' + TAG]] },
+      { k: 'research', h: '收益实验室', n: '1座电站能赚多少', items: [['/zh-column-bess-earnings', '收益实验室'], [MKT + '/en/benchmark', '各地区储能电站收益（最高与平均）' + TAG]],
+        h2: '市场研究', n2: '市场的价格与展望', items2: [['/en/research/flash', '市场笔记 每日展望' + TAG], ['/en/research', '市场笔记 月刊（每月1日）' + TAG]] },
       { k: 'co', h: '公司', items: [['/zh-company', '公司介绍'], ['/zh-contact', '联系我们'], [MKT + '/en/partners', '储能相关企业与机构' + TAG], ['@privacy', '隐私政策']] }
     ] : isEn ? [
       { k: 'buy', h: 'Buy', items: [['/en/market-data', 'Japan BESS Projects for Sale: Market Data']] },
       { k: 'knowledge', h: 'Knowledge', items: [['/en/knowledge', 'Knowledge'], ['/en/qa', 'Q&amp;A'], ['/en/glossary', 'Glossary'], ['/en/market-entry-guide', 'Market Entry Guide']] },
       // 2026-11-23: 市場リサーチは速報と月号の2本だけ（上の帯と同じ）。/en/market-data は行き先の title の言葉で「Buy」の列へ（O16-27）
-      { k: 'research', h: 'Revenue &amp; Market Research', items: [['/en/column-bess-earnings', 'Revenue Simulator'], ['/en/research/flash', 'Market Notes: Daily Outlook'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)'], [MKT + '/en/benchmark', 'BESS Revenue by Area (best and typical)']] },
+      { k: 'research', h: 'Revenue Lab', n: 'What one battery plant earns', items: [['/en/column-bess-earnings', 'Revenue Lab'], [MKT + '/en/benchmark', 'BESS Revenue by Area (best and typical)']],
+        h2: 'Market Research', n2: 'Market prices and the outlook', items2: [['/en/research/flash', 'Market Notes: Daily Outlook'], ['/en/research', 'Market Notes: Monthly Issue (on the 1st)']] },
       { k: 'co', h: 'Company', items: [['/en/company', 'Company'], ['/en/contact', 'Contact'], [MKT + '/en/partners', 'Battery storage companies'], ['@privacy', 'Privacy Policy']] }
     ] : [
       // 2026-11-23（O16-72）: 列ごとに4つまで。上の帯から外した行き先の受け皿。売りたいの列の先頭は「蓄電所を出す（無料）」
@@ -2045,8 +2054,9 @@
       { k: 'sell', h: '売りたい', items: [[MKT + '/sell-start', '蓄電所を出す（無料）'], ['/sourcing', '当社に無料で売却査定'], ['/partners', '案件・投資家を紹介する']] },
       // 2026-12-25: 書式・手引き（/templates）を入れ、上の帯の引き出しにある入門Q&A を外した（列は4つまで＝O16-72）
       { k: 'knowledge', h: 'ナレッジ・書式', items: [['/knowledge', 'すべての記事（毎週更新）'], ['/templates', '書式・手引き'], ['/qa', '系統用蓄電池とは（入門Q&A）'], ['/column-somosomo', '蓄電池の、そもそも（連載20本）']] },
-      // 2026-12-27: 上の帯と同じ並び（売上シミュレーション → 市場リサーチの見通し・月号）＋マーケットの管区ごとの稼ぎ。列は4つまでなので、推移の市場データ（/research/data）は見通し・月号・入口の頁の中から
-      { k: 'research', h: '売上・市場リサーチ', items: [['/column-bess-earnings', '売上シミュレーション'], ['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']] },
+      // 2026-12-27: 1つの列に小見出しを2つ（h・h2）。売上ラボ＝1基がいくら稼ぐか（マーケットの管区ごとの稼ぎもこちら）／市場リサーチ＝市場の値段と見通し。混ぜて1つの見出しにしない。行き先は2つ合わせて4つまでなので、推移の市場データ（/research/data）は見通し・月号・入口の頁の中から
+      { k: 'research', h: '売上ラボ', n: '1基がいくら稼ぐか', items: [['/column-bess-earnings', '売上ラボ'], [MKT + '/benchmark', '管区ごとの蓄電所の稼ぎ（最高値・平均）']],
+        h2: '市場リサーチ', n2: '市場の値段と見通し', items2: [['/research/flash', '市場ノート 見通し（毎日更新）'], ['/research', '市場ノート 月号（毎月1日）']] },
       // 2026-12-05 中島「せめてここには出さないと」: マーケットの「蓄電池関連の会社・団体」（相互リンクの相手を分野ごとに載せた頁）への入口を会社の列に
       { k: 'co', h: '会社', items: [['/company', '会社案内'], ['/contact', 'お問い合わせ'], [MKT + '/partners', '蓄電池関連の会社・団体'], ['@privacy', 'プライバシーポリシー']] }
     ];
@@ -2141,7 +2151,8 @@
       var TOP = [logoHref, MG.href, isJa ? MKT + '/' : MKT + '/en', isJa ? MKT + '/needs' : SELL_FORM, AUTH.login, AUTH.reg];
       for (var tp = 0; tp < TOP.length; tp++) have[normHref(TOP[tp])] = 1;
       for (var c = 0; c < COLS.length; c++) {
-        var col = { k: COLS[c].k, h: COLS[c].h, items: [] };
+        var col = { k: COLS[c].k, h: COLS[c].h, n: COLS[c].n || '', items: [], h2: COLS[c].h2 || '', n2: COLS[c].n2 || '', items2: COLS[c].items2 || [] };
+        for (var j2 = 0; j2 < col.items2.length; j2++) have[normHref(col.items2[j2][0])] = 1;
         for (var j = 0; j < COLS[c].items.length; j++) {
           var href = COLS[c].items[j][0] === '@privacy' ? privacy : COLS[c].items[j][0];
           col.items.push([href, COLS[c].items[j][1]]);
@@ -2156,7 +2167,7 @@
         for (var q = 0; q < cols.length; q++) if (cols[q].k === want) put = cols[q];
         if (!put) put = cols[cols.length - 1];
         have[nh] = 1;
-        if (put.items.length >= 4) continue;   // 2026-11-23（O16-72）: 列ごとに4つまで。前の下の帯の行き先でも、列が埋まっていれば足さない
+        if (put.items.length + put.items2.length >= 4) continue;   // 2026-11-23（O16-72）: 列ごとに4つまで。前の下の帯の行き先でも、列が埋まっていれば足さない
         put.items.push([olds[o][0], olds[o][1]]);
       }
 
@@ -2205,6 +2216,13 @@
       // 2段目
       var colsHtml = '', ncol = 0;
       function plain(h) { return h.replace(/<span class="scix-en-tag">[^<]*<\/span>/g, '').replace(/<[^>]*>/g, '').replace(/^\s+|\s+$/g, ''); }
+      function ftGroup(hid, head, note, its, cls) {   // 小見出し（＋何の頁かの小さい字）と行き先の並び
+        var h = '<h2 class="scix-ft-h' + (cls || '') + '" id="' + hid + '">' + head + '</h2>' + (note ? '<p class="scix-ft-n">' + note + '</p>' : '');
+        if (!its.length) return h;
+        h += '<ul aria-labelledby="' + hid + '">';
+        for (var ci = 0; ci < its.length; ci++) h += '<li><a href="' + its[ci][0] + '">' + its[ci][1] + '</a></li>';
+        return h + '</ul>';
+      }
       for (var cc = 0; cc < cols.length; cc++) {
         var its = cols[cc].items.slice();
         if (!its.length) continue;
@@ -2212,13 +2230,8 @@
         // 1本目が見出しと同じ言葉なら、見出しそのものをその頁へのリンクにして1本目を外す（同じ言葉を2つ並べない）
         if (plain(its[0][1]) === plain(head)) { head = '<a href="' + its[0][0] + '">' + its[0][1] + '</a>'; its.shift(); }
         ncol++;
-        colsHtml += '<div class="scix-ft-col is-' + cols[cc].k + '"><h2 class="scix-ft-h" id="' + hid + '">' + head + '</h2>';
-        if (its.length) {
-          colsHtml += '<ul aria-labelledby="' + hid + '">';
-          for (var ci = 0; ci < its.length; ci++) colsHtml += '<li><a href="' + its[ci][0] + '">' + its[ci][1] + '</a></li>';
-          colsHtml += '</ul>';
-        }
-        colsHtml += '</div>';
+        colsHtml += '<div class="scix-ft-col is-' + cols[cc].k + '">' + ftGroup(hid, head, cols[cc].n, its) +
+          (cols[cc].h2 ? ftGroup(hid + '2', cols[cc].h2, cols[cc].n2, cols[cc].items2, ' is-2') : '') + '</div>';
       }
 
       // 3段目の言葉の切り替え（行き先は上の帯と同じ）
