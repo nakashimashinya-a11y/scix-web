@@ -315,6 +315,8 @@ git diff --quiet -- zh-company.html || STAMP="$STAMP zh-company.html"
 for f in $MD_FILES; do git diff --quiet -- "$f" || STAMP="$STAMP $f"; done
 # shellcheck disable=SC2086
 [ -n "$STAMP" ] && { python3 scripts/seo/stamp_sitemap.py $STAMP >/dev/null 2>&1 || log "sitemap の lastmod 更新に失敗（続行）"; }
+# 作り手が頁を焼き直すと頁の dateModified は作り手の日に戻り、手で進めた sitemap の lastmod だけが先の日で残る。頁の日に揃える（日付の在る頁だけ・2026-12-27）
+python3 scripts/sync_sitemap_lastmod.py --dated --write >/dev/null 2>&1 || log "sitemap の日付を頁に揃える段に失敗（続行）"
 # shellcheck disable=SC2086
 git add projects.json index.html en/index.html zh.html company.html en/company.html zh-company.html sitemap.xml feed.xml projects-feed.xml smartnews.xml $MD_FILES llms.txt || fail "git add に失敗"
 # 公開リポジトリのコミット文には案件ID・件数の増減・項目名を書かない（共通ルール サイトの決まり・2026-11-20 点検 W-01）。

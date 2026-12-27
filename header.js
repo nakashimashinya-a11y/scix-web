@@ -221,6 +221,8 @@
     '/* 幅ごとの値（広い→狭い）。基本は 1360px 前後の値／≥1600 は一回り大きく／≥1440 は外の札の余白を広げ／≤1359 はログインを人の印だけに／≤1299 は外の札の余白を詰め／≤1279 は買いたい・売りたいを詰め（1200〜1279 は絵を外す・1101〜1199 だけ名前を枠の上の縁の見出しにする） */',
     '@media(min-width:1101px){.scix-header-inner .scix-lang .scix-flag{width:23px;height:15px}.scix-header-inner .scix-lang{margin-left:10px}}',
     '@media(min-width:1440px){.scix-header-nav{--px:10px}.scix-mg-name{font-size:14.5px}.scix-mg .scix-nav-main{font-size:16px;padding:0 9px 0 8px}.scix-mg .scix-ic{width:22px;height:22px}.scix-header-inner .scix-lang .scix-flag{width:26px;height:17px}.scix-header-inner .scix-lang{margin-left:14px}}',
+    // 開く印を「∨」にして8.5px広がった分、ログイン中の人の 1440px で右の組に当たる。この幅だけ札の余白を1px詰める（2026-12-27）
+    '@media(min-width:1440px) and (max-width:1519px){.scix-header-nav{--px:9px}}',
     '@media(min-width:1600px){.scix-header-nav{--fs:15px;--px:12px;margin-left:18px}.scix-nav-sep{margin:0 8px 0 10px}.scix-mg-name{font-size:14.5px;gap:8px;padding:0 13px 0 7px}.scix-mg-mark{width:27px;height:27px}.scix-mg .scix-nav-main{font-size:16.5px;gap:7px;padding:0 11px 0 10px}.scix-mg .scix-ic{width:23px;height:23px}}',
     '@media(min-width:1101px) and (max-width:1359px){.scix-auth a.scix-login{padding:8px 10px}.scix-auth a.scix-login span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.scix-auth{gap:8px;margin-left:10px}.scix-auth a.scix-mk{padding:9px 15px;font-size:14px}}',
     '@media(min-width:1101px) and (max-width:1299px){.scix-header-nav{--px:8px}}',
@@ -239,10 +241,11 @@
     '/* === Dropdown groups (買いたい / 売りたい / ナレッジ / 市場リサーチ) === */',
     '/* 2026-11-23: 引き出しのある札は全部「札そのものが頁へのリンク」＋合わせると開く（マウス）／1回目で開き2回目で頁へ（指・畳んだメニュー）。割りボタン（▾ だけが開く形）は作らない */',
     '.scix-nav-dd-toggle{display:inline-flex;align-items:center}',
-    '.scix-dd-caret{font-size:.7em;transition:transform .25s;opacity:.85;margin-left:1px}',
+    /* 開く印は「∨」（線2px・蓄電所マーケットの dr2.css と同じ形）。字の ▾ は点にしか見えなかった（2026-12-27）。自分の札にくっつけ、隣の札との間を空ける */
+    '.scix-dd-caret{flex:none;box-sizing:border-box;width:8px;height:8px;margin:-4px 3px 0 -3px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;font-size:0;transform:rotate(45deg);transition:transform .25s}',
     '.scix-nav-dd-menu{position:absolute;top:100%;left:0;min-width:224px;width:max-content;max-width:calc(100vw - 24px);background:#fff;border:0;border-radius:18px;padding:8px;display:none;flex-direction:column;gap:2px;box-shadow:0 18px 40px rgba(31,42,72,.18);z-index:10003}',
     '.scix-nav-dd.open > .scix-nav-dd-menu{display:flex}',
-    '.scix-nav-dd.open .scix-dd-caret{transform:rotate(180deg)}',
+    '.scix-nav-dd.open .scix-dd-caret{margin-top:4px;transform:rotate(225deg)}',
     '.scix-mg .scix-nav-dd-menu{top:calc(100% + 14px)}',
     '/* 札と引き出しの間のすき間は、引き出しの一部の透明な橋でふさぐ（マウスを下ろす途中で閉じない） */',
     '.scix-nav-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}',
@@ -336,7 +339,7 @@
     '  .scix-auth-m a.scix-login{justify-content:center;padding:12px 20px;font-size:.95rem}',
     '  .scix-auth-m a.scix-mk{padding:13px 20px;font-size:.95rem}',
     '  .scix-nav-dd{flex-direction:column;align-items:stretch}',
-    '  .scix-nav-dd-toggle .scix-dd-caret{margin-left:auto;font-size:.8em}',
+    '  .scix-nav-dd-toggle .scix-dd-caret{width:10px;height:10px;margin-left:auto;margin-right:6px}',
     '  .scix-nav-dd-menu{position:static;display:none;border:none;box-shadow:none;background:#FFF1E3;padding:2px 0;min-width:0;width:auto;max-width:none;border-radius:14px;margin-top:4px}',
     '  .scix-mg .scix-nav-dd-menu{top:auto}',
     '  .scix-nav-dd-menu::before{display:none}',
@@ -381,7 +384,13 @@
     '/* 1200〜1279: 名前は枠の中のまま、買いたい・売りたいの絵だけ外す（札「売上シミュレーション」を足した分・2026-12-27） */',
     '@media(min-width:1200px) and (max-width:1279px){.scix-header .scix-mg .scix-ic{display:none}.scix-header-nav{--px:5px}}',
     // 2026-12-27: 英語の「Sell」にも引き出しの印が付いた分、1200〜1239px は帯が詰まって右の組に重なる。この幅の英語だけ印を外す（引き出しは同じに開く）
-    '@media(min-width:1200px) and (max-width:1239px){html[lang="en"] .scix-header .scix-mg .scix-dd-caret{display:none}}'
+    '@media(min-width:1200px) and (max-width:1239px){html[lang="en"] .scix-header .scix-mg .scix-dd-caret{display:none}}',
+    // 日本語の 1200px は「∨」にして8.5px広がった分、右の組に当たる。この幅だけ印の前後を詰める（2026-12-27）
+    '@media(min-width:1200px) and (max-width:1239px){.scix-header .scix-dd-caret{margin-left:-5px;margin-right:1px}}',
+    // ログイン中（名前が出る）の 1360〜1439px も右の組に当たる分だけ、札の余白を1px詰める
+    '@media(min-width:1360px) and (max-width:1439px){.scix-header .scix-header-nav{--px:5px}}',
+    // 英語の 1101〜1199px は、枠の上の縁に乗る「Chikudensho Market」が枠より長く、右へはみ出していた。この幅だけ名前の前の小さな絵を外し、枠を名前の長さ（162px）まで広げる（それより広げると 1101px で右の組に当たる）
+    '@media(min-width:1101px) and (max-width:1199px){html[lang="en"] .scix-header .scix-mg-name .scix-mg-mark{display:none}html[lang="en"] .scix-header .scix-mg{min-width:162px}}'
   ].join('\n');
 
   // --------------- 1b. 下の帯（footer.scix-footer を組み替えた形・2026-11-23） ---------------

@@ -24,7 +24,7 @@
   robots     index の頁に max-image-preview:large が無い
   sitemap    hreflang が頁の中と違う（x-default を含む）・lastmod が頁の dateModified と違う
   llms.txt   sitemap の頁の題を全部載せていない
-  入口リンク コラムの末尾の蓄電所マーケットの入口が絞り込みの検索（?area=・?voltage=）・件数0の入口を指している
+  入口リンク コラムの末尾の蓄電所マーケットの入口が絞り込みの検索（?area=・?voltage=）・マーケットに無い名前の入口を指している
   市場データ 表に caption・th scope・time が無い・「いちばん新しい行の1文」の数字が表に無い・月報の img に width・height が無い
   対の頁     英語・中国語のコラムに「あわせて読む」・用語集へのリンクが無い（日本語の対にあるものだけ）
   GA の区画  全 html（404・thanks も）の gtag の区画が scripts/build_ga_tag.py の形でない・無い・2個ある（2026-11-22 指示4＝計測のノイズ）
@@ -244,21 +244,14 @@ def ld_objects(blocks):
                 yield o
 
 
-def projects_counts():
-    try:
-        ps = json.load(open(os.path.join(ROOT, "projects.json"), encoding="utf-8"))["projects"]
-    except (OSError, ValueError, KeyError):
-        return {}, {}
-    area, volt = {}, {}
-    for x in ps:
-        area[x.get("area")] = area.get(x.get("area"), 0) + 1
-        volt[x.get("voltage")] = volt.get(x.get("voltage"), 0) + 1
-    return area, volt
+# マーケットに在る入口の名前。売り案件が0件の入口も 200 で「いまはありません・買主のリクエスト・ほかの管区」を返す（2026-12-27 に本番の13か所を開いて確かめた。前は404）
+MARKET_ENTRY = {"area": {"hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu", "okinawa"},
+                "voltage": {"extra-high-voltage", "high-voltage", "low-voltage"}}
 
 
-AREA_SLUG = {"hokkaido": "北海道", "tohoku": "東北", "tokyo": "東京", "chubu": "中部", "hokuriku": "北陸", "kansai": "関西",
-             "chugoku": "中国", "shikoku": "四国", "kyushu": "九州"}
-VOLT_SLUG = {"extra-high-voltage": "特別高圧", "high-voltage": "高圧", "low-voltage": "低圧"}   # 低圧の入口はマーケットの /catalog/voltage/low-voltage（2026-12-02 コラムの1行の入口から）
+def missing_entries(raw):
+    """頁の中のマーケットの入口のうち、マーケットに無い名前（開くと404）。"""
+    return [f"{kind}/{slug}" for kind, slug in re.findall(r"dealroom\.scix\.co\.jp/catalog/(area|voltage)/([a-z-]+)", raw) if slug not in MARKET_ENTRY[kind]]
 
 
 def pages():
@@ -441,12 +434,8 @@ def main():
             issues["robots に max-image-preview:large 無し"].append((rel, ""))
         if re.search(r"catalog\?(?:area|voltage)=", raw):
             issues["マーケットの絞り込み検索（?area=・?voltage=）へのリンク"].append((rel, ""))
-        if rel.startswith(("column-", "zh-column-", "en/column-")) or rel.startswith("research/area/"):
-            area_n, volt_n = projects_counts()
-            for kind, slug in re.findall(r"dealroom\.scix\.co\.jp/catalog/(area|voltage)/([a-z-]+)", raw):
-                n = (area_n if kind == "area" else volt_n).get((AREA_SLUG if kind == "area" else VOLT_SLUG).get(slug), 0)
-                if not n:
-                    issues["件数0の入口を指している（入口は404）"].append((rel, f"{kind}/{slug}"))
+        for x in missing_entries(raw):
+            issues["マーケットに無い入口を指している（入口は404）"].append((rel, x))
         if rel.startswith(("research/", "en/research/")) and "<table" in raw:
             n_tab = raw.count("<table")
             if raw.count("<caption>") < n_tab or len(re.findall(r'<th scope="(?:col|row)"', raw)) < n_tab or "<time " not in raw:

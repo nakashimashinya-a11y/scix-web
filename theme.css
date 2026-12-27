@@ -668,12 +668,12 @@ section :is(p,li,dd,td) a:not([class]):not([style*="color"]){color:var(--m-blue)
 .hero-market .rq .rq-p{margin:0 0 12px;font-size:.92rem;line-height:1.7}
 .rq-l{display:block;margin:0 0 5px;font-size:.8rem;font-weight:800;line-height:1.4;color:#5B667A}
 .rq-chips{display:flex;flex-wrap:wrap;gap:8px}
-button.rq-chip{min-height:40px;padding:6px 15px;border:1.5px solid #CBD3E1;border-radius:999px;background:#fff;color:#1F2A48;font:inherit;font-size:.92rem;font-weight:700;line-height:1.4;cursor:pointer}
-button.rq-chip:hover{border-color:#1D4ED8}
+button.rq-chip{min-height:44px;padding:6px 15px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1D4ED8;box-shadow:0 3px 0 rgba(29,78,216,.16);font:inherit;font-size:.92rem;font-weight:800;line-height:1.4;cursor:pointer}
+button.rq-chip:hover{background:#EAF1FF;border-color:#1D4ED8}
 button.rq-chip[aria-pressed="true"]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
 .rq-sels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0 0;align-items:end}
 .rq-sel{display:block;min-width:0;margin:0}
-.rq-sel select{display:block;width:100%;min-width:0;height:44px;padding:0 8px;border:1.5px solid #CBD3E1;border-radius:12px;background:#fff;color:#1F2A48;font:inherit;font-size:16px;font-weight:700;text-overflow:ellipsis}
+.rq-sel select{display:block;width:100%;min-width:0;height:46px;padding:0 8px;border:2px solid #7EA2EE!important;border-radius:12px;background:#fff;color:#1F2A48;font:inherit;font-size:16px;font-weight:700;text-overflow:ellipsis}
 .rq-go{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--m-go);color:#fff!important;font-size:.95rem;font-weight:900;line-height:1.35;text-align:center;text-decoration:none!important;box-shadow:0 8px 18px rgba(234,88,12,.32)}
 .rq-go:hover{filter:brightness(.94)}
 #rqDone .rq-go{display:inline-flex;padding:10px 26px}
@@ -1506,6 +1506,113 @@ button.fit-more:focus-visible{outline:3px solid #F97316;outline-offset:2px;borde
   .fit-slim .hero-stats .stat-number *{font-size:11px!important}
 }
 
+/* ======================================================
+   押す所・選ぶ所・開く所の形（読み物・市場リサーチ・案内の頁）— 2026-12-27
+   中島さん「クリックするとページ展開するとか、全体的に地味な部品で全然わからない。解析ツールのボタンとして配置してくれ」。
+   決まりは売上シミュレーションの部品（下の sim- の段）と同じ: 高さ44px以上・青い枠・影／いま選んでいる物は塗りつぶし＋✓／開く所は横いっぱいの札に「＋ 開く／− 閉じる」。
+   頁の HTML は触らず、いまの名前（class）に見た目だけを当てる＝台本が毎日・毎月組み直しても元に戻らない。見通しの頁（fl-）の分は scripts/build_flash.py の中。
+   ====================================================== */
+/* --- 1. 押すボタン（落とす・写す・印刷・続きを出す・頁の中の行き先・エリアの頁） --- */
+html body :is(.qs-card .qs-btn,.jcl-fold .jcl-btn,.em-code button,.rp-body .rd-dl,.rd-links a,.container .rd-toc a,.container nav.g-toc a,.kt nav.kt-tabs a,.kt nav.kt-bar.kh-bar a,.kt p.kt-chips a,.kh nav.kt-tabs a){display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:44px;box-sizing:border-box;padding:6px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px!important;background:#fff!important;color:#1D4ED8!important;font-family:var(--m-cjk);font-size:14px;line-height:1.35;font-weight:800;text-decoration:none!important;box-shadow:0 3px 0 rgba(29,78,216,.16)!important;cursor:pointer;transition:background-color .15s,color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+html body :is(.qs-card .qs-btn,.jcl-fold .jcl-btn,.em-code button,.rp-body .rd-dl,.rd-links a,.container .rd-toc a,.container nav.g-toc a,.kt nav.kt-tabs a,.kt nav.kt-bar.kh-bar a,.kt p.kt-chips a):hover{background:#EAF1FF!important}
+html body :is(.qs-card .qs-btn,.jcl-fold .jcl-btn,.em-code button,.rp-body .rd-dl):active{transform:translateY(2px)}
+html body :is(.qs-card .qs-btn,.jcl-fold .jcl-btn,.em-code button,.rp-body .rd-dl,.rd-links a,.container .rd-toc a,.container nav.g-toc a,.kt nav.kt-tabs a,.kt nav.kt-bar.kh-bar a,.kt p.kt-chips a,.bt-dl):focus-visible{outline:3px solid #C2560A!important;outline-offset:2px}
+html body .jcl-fold .jcl-btn[hidden]{display:none!important}
+html body :is(.kt nav.kt-tabs a:first-child,.kt nav.kt-bar.kh-bar a.on){background:#1D4ED8!important;border-color:#1D4ED8!important;color:#fff!important}
+html body .kt nav.kt-bar.kh-bar a.on::before,html body .kt nav.kt-tabs a:first-child::before{content:"✓"}
+html body .kt nav.kt-bar.kh-bar{padding:6px 2px 9px}
+@media (max-width:360px){html body :is(.kt,.kh) nav.kt-tabs a{padding-left:8px!important;padding-right:8px!important;min-width:0;white-space:normal!important}html body .kt-newg{grid-template-columns:minmax(0,1fr)}html body .kt-newg .kt-nw{min-width:0}}
+html body .kt nav.kt-bar.kh-bar a{padding:6px 13px!important}
+html body .kt p.kt-chips a{padding:6px 14px!important}
+html body .container nav.g-toc{gap:8px}
+/* 落とす・印刷・写すの絵 */
+html body :is(.rp-body .rd-dl,.qs-card .qs-btn,.em-code button)::before{content:"";flex:none;width:17px;height:17px;background:#1D4ED8;-webkit-mask:var(--bt-i) center/contain no-repeat;mask:var(--bt-i) center/contain no-repeat}
+:root{--bt-dl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M4 20h16'/%3E%3C/svg%3E");--bt-pr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z'/%3E%3C/svg%3E");--bt-cp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9h11v12H9zM5 15H4V3h11v1'/%3E%3C/svg%3E")}
+.rd-dl{--bt-i:var(--bt-dl)}.qs-btn{--bt-i:var(--bt-pr)}.em-code button{--bt-i:var(--bt-cp)}
+/* 表（CSV）・画像・PDF を落とす字のリンク → 落とすボタン */
+html body :is(.container ul.md-dl li>a,.container ul.nr-dl a:is([href$=".png"],[href$=".jpg"],[href$=".csv"],[href$=".json"],[href$=".pdf"]),.container p.md-note a[href$=".csv"]){display:inline-flex!important;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;margin:3px 0;padding:6px 14px 6px 12px!important;border:2px solid #7EA2EE!important;border-radius:12px;background:#fff;color:#1D4ED8!important;font-size:14px;line-height:1.45;font-weight:800;text-decoration:none!important;box-shadow:0 3px 0 rgba(29,78,216,.16);vertical-align:middle}
+html body :is(.container ul.md-dl li>a,.container ul.nr-dl a:is([href$=".png"],[href$=".jpg"],[href$=".csv"],[href$=".json"],[href$=".pdf"]),.container p.md-note a[href$=".csv"])::before{content:"";flex:none;width:17px;height:17px;background:#1D4ED8;-webkit-mask:var(--bt-dl) center/contain no-repeat;mask:var(--bt-dl) center/contain no-repeat}
+html body :is(.container ul.md-dl li>a,.container ul.nr-dl a:is([href$=".png"],[href$=".jpg"],[href$=".csv"],[href$=".json"],[href$=".pdf"]),.container p.md-note a[href$=".csv"]):hover{background:#EAF1FF}
+html body :is(.container ul.md-dl li>a,.container ul.nr-dl a,.container p.md-note a[href$=".csv"]):focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+/* --- 2. 開く所: 横いっぱいの札＋右に「＋ 開く／− 閉じる」 --- */
+html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)>summary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:48px;box-sizing:border-box;margin:0;padding:8px 12px 8px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px;background:#fff;color:#1D4ED8!important;font-family:var(--m-cjk);font-size:15px;line-height:1.5;font-weight:800;list-style:none;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16);transition:background-color .15s}
+html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)>summary::-webkit-details-marker{display:none}
+html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)>summary::before{content:none}
+html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)>summary::after{content:"＋ 開く";position:static;flex:none;margin-left:auto;padding:5px 11px;border-radius:9px;background:#1D4ED8;color:#fff;font-family:var(--m-cjk);font-size:13px;line-height:1.4;font-weight:800;white-space:nowrap;transform:none!important}
+html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)[open]>summary::after{content:"− 閉じる"}
+html:lang(en) body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)>summary::after{content:"+ Open"}
+html:lang(en) body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)[open]>summary::after{content:"− Close"}
+html:lang(zh) body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)>summary::after{content:"＋ 展开"}
+html:lang(zh) body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)[open]>summary::after{content:"− 收起"}
+html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)>summary:hover,html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)[open]>summary{background:#EAF1FF}
+html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)>summary:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+html body .kt details.kt-fold>summary .o{display:inline!important}
+html body .kt details.kt-fold>summary .c{display:none!important}
+html body .kt details.kt-fold>summary{margin:8px 0 4px}
+html body .kt details.kt-fold>summary .kt-nb{margin:0 0 0 8px}
+html body .kh-q .kt details.kt-fold>summary,html body.kh-q .kt details.kt-fold>summary,html body .kt.kh-q details.kt-fold>summary{display:none!important}   /* 記事を探している間は、開く札を出さない */
+html body .faq details.qa{border:0!important;margin:0 0 10px}
+html body .faq details.qa>.ans{padding:12px 16px 14px}
+/* 題の下の「続きを読む」 */
+html body .fit-more-p button.fit-more{position:relative;display:inline-flex;align-items:center;min-height:32px!important;height:auto!important;padding:3px 13px!important;border:2px solid #7EA2EE;border-radius:10px;background:#fff;color:#1D4ED8;font-size:13px!important;line-height:1.5!important;font-weight:800;text-decoration:none;box-shadow:0 2px 0 rgba(29,78,216,.16)}
+html body .fit-more-p button.fit-more::after{content:"";position:absolute;inset:-8px -6px}
+html body .fit-more-p button.fit-more:hover{background:#EAF1FF}
+html body .fit-slim .fit-more-p button.fit-more{margin:-9px 0 0}   /* 行の高さ（22px）は変えない＝頭の高さの計算が動かない */
+/* --- 2b. 計算の道具（/column-somosomo-20 の図2）: 操作盤の頭・管区の切り替え・つまみ。狭い画面では答えを上に貼り付け、つまみを動かす間も見えるようにする --- */
+html body figure.csomo-calc .cc-box{padding-top:0;border:2px solid #1F2A48;border-radius:14px;background:#fff;box-shadow:0 8px 22px rgba(31,42,72,.13)}
+html body figure.csomo-calc .cc-box::before{content:"条件を選ぶ：押すと、下の年数がその場で変わります";display:block;margin:0 -20px 14px;padding:8px 16px;border-radius:11px 11px 0 0;background:#1F2A48;color:#fff;font-family:var(--m-cjk);font-size:14.5px;line-height:1.5;font-weight:800}
+html:lang(en) body figure.csomo-calc .cc-box::before{content:"Controls: tap or drag, and the payback years change at once"}
+html:lang(zh) body figure.csomo-calc .cc-box::before{content:"选择条件：点一下，下面的年数马上变化"}
+html body figure.csomo-calc .cc-areas{gap:6px}
+html body figure.csomo-calc .cc-areas button{min-height:46px;border:2px solid #7EA2EE;border-radius:11px;color:#1D4ED8;font-weight:800;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+html body figure.csomo-calc :is(.cc-areas,.cc-tk) button:hover{background:#EAF1FF}
+html body figure.csomo-calc .cc-areas button[aria-pressed=true]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+html body figure.csomo-calc .cc-areas button[aria-pressed=true]::before{content:"✓ "}
+html body figure.csomo-calc :is(.cc-areas button,.cc-tk button,.cc-row input):focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+html body figure.csomo-calc .cc-row label{align-items:center}
+html body figure.csomo-calc .cc-row label b{padding:4px 12px;border-radius:10px;background:#EAF1FF;color:#1F2A48;font-size:19px;font-variant-numeric:tabular-nums}
+html body figure.csomo-calc .cc-row input[type=range]{-webkit-appearance:none;appearance:none;height:44px;margin:0;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;cursor:pointer}
+html body figure.csomo-calc .cc-row input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:#BFD2F8}
+html body figure.csomo-calc .cc-row input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#BFD2F8}
+html body figure.csomo-calc .cc-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border:4px solid #fff;border-radius:50%;background:#1D4ED8;box-shadow:0 0 0 2px #1D4ED8,0 3px 6px rgba(11,21,48,.3)}
+html body figure.csomo-calc .cc-row input[type=range]::-moz-range-thumb{width:22px;height:22px;border:4px solid #fff;border-radius:50%;background:#1D4ED8;box-shadow:0 0 0 2px #1D4ED8,0 3px 6px rgba(11,21,48,.3)}
+html body figure.csomo-calc .cc-tk{gap:8px;align-items:center}
+html body figure.csomo-calc .cc-tk button{min-height:44px;padding:5px 13px;border:2px solid #7EA2EE;border-radius:11px;color:#1D4ED8;font-weight:800;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+html body figure.csomo-calc .cc-out .cc-main{background:#FFF6E6;border:2px solid #F2C27A}
+@media(max-width:700px){html body figure.csomo-calc .cc-box{display:flex;flex-direction:column}html body figure.csomo-calc .cc-box::before{order:-2;margin:0 -12px 8px;padding:7px 10px;font-size:12.5px;letter-spacing:-.01em}html body figure.csomo-calc .cc-out{order:-1;position:sticky;top:108px;z-index:5;grid-template-columns:1fr 1fr .82fr;gap:5px;margin:0 -6px 12px;padding:5px;border-radius:12px;background:#fff;box-shadow:0 6px 14px rgba(31,42,72,.16)}html body figure.csomo-calc .cc-out div{padding:5px 7px;min-width:0}html body figure.csomo-calc .cc-out span{font-size:11.5px;line-height:1.35}html body figure.csomo-calc .cc-out output{font-size:13.5px;letter-spacing:-.02em}html body figure.csomo-calc .cc-out .cc-main output{font-size:18px}html body figure.csomo-calc .cc-areas{grid-template-columns:repeat(5,minmax(0,1fr))}html body figure.csomo-calc .cc-areas button::before{content:none!important}html:lang(en) body figure.csomo-calc .cc-areas button{font-size:12px}}
+/* --- 2c. 問い合わせの用件を選ぶ札（/contact・英中） --- */
+html body .inquiry-types span.chip{min-height:46px;box-sizing:border-box;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1D4ED8;font-size:14px;font-weight:800;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+html body .inquiry-types span.chip:hover{background:#EAF1FF}
+html body .inquiry-types span.chip.active{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+html body .inquiry-types span.chip.active::before{content:"✓";margin-right:6px}
+html body .inquiry-types.is-missing span.chip{border-color:#C0392B}
+/* --- 3. 市場ノートの月号を選ぶ札（scripts/build_reports.py の month_strip） --- */
+html body .rp-msw{width:min(1024px,calc(100vw - 32px))!important;max-width:none!important;margin:0 auto!important;padding:14px 0 0!important;box-sizing:border-box}
+.rp-ms{margin:0 0 6px;font-family:var(--m-cjk)}
+.rp-ms-in{display:flex;align-items:center;gap:12px;padding:10px 14px;border:2px solid #1F2A48;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(31,42,72,.1)}
+.rp-ms-h{flex:none;margin:0!important;font-size:15px;line-height:1.4;font-weight:800;color:#1F2A48}
+.rp-ms ul{position:relative;display:flex;gap:7px;flex:1 1 auto;min-width:0;margin:0;padding:3px 3px 7px;list-style:none;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#7EA2EE #EAF1FF}
+.rp-ms li{flex:0 0 auto;margin:0;padding:0;list-style:none}
+.rp-ms li::before{content:none}
+html body .rp-ms li a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;min-height:50px;box-sizing:border-box;padding:4px 10px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1D4ED8!important;font-size:15px;line-height:1.3;font-weight:800;text-decoration:none!important;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.rp-ms li a small{font-size:11.5px;line-height:1.35;font-weight:700;color:#4A5568}
+html body .rp-ms li a:hover{background:#EAF1FF}
+html body .rp-ms li a:focus-visible{outline:3px solid #C2560A;outline-offset:1px}
+html body .rp-ms li a[aria-current]{background:#1D4ED8;border-color:#1D4ED8;color:#fff!important}
+.rp-ms li a[aria-current] small{color:#DCE7FD}
+.rp-ms li a[aria-current] b::before{content:"✓ "}
+.rp-ms li a b{font-weight:800;white-space:nowrap}
+.md .rp-ms{margin:0 0 16px}
+@media(max-width:700px){.rp-ms-in{flex-direction:column;align-items:stretch;gap:5px;padding:9px 10px}}
+@media print{.rp-ms{display:none}}
+/* 月号の一覧の札: 札のどこを押しても号が開く＋見えるボタン */
+html body .rp-list li:has(>a.t){position:relative}
+html body .rp-list li:has(>a.t)>a.t::before{content:"";position:absolute;inset:0;border-radius:inherit}
+html body .rp-list li:has(>a.t)::after{content:"この号を読む →";display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;margin-top:10px;padding:6px 18px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1D4ED8;font-family:var(--m-cjk);font-size:14px;font-weight:800;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+html:lang(en) body .rp-list li:has(>a.t)::after{content:"Read this issue →"}
+html body .rp-list li:has(>a.t):hover::after{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+@media(prefers-reduced-motion:reduce){html body :is(.qs-btn,.jcl-btn,.em-code button,.rd-dl,summary){transition:none!important}}
+
 /* 連載のコラムの頁を選ぶタブ（scripts/add_column_series_tabs.py が頁の頭に置く nav.sxtabs）— 2026-12-18
    COLUMN 56 のタブ（頁の中の nav.c56strip）と同じ形・大きさ・色。ヘッダーの下に貼り付く。
    頁の幅を超える連載（COLUMN 48 の20頁）は横に送れ、送れる側にだけ ‹ › の札が出る。 */
@@ -1523,11 +1630,12 @@ nav.sxtabs a.sxa:hover .sxb{transform:translateY(-2px);box-shadow:inset 0 0 0 1.
 nav.sxtabs a.sxa:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
 nav.sxtabs a.sxa[aria-current="page"]{color:var(--cd);border-bottom-color:var(--c);background:var(--cl)}
 nav.sxtabs a.sxa[aria-current="page"] .sxb{background:var(--c);color:#fff;box-shadow:0 3px 8px rgba(31,42,72,.2)}
-nav.sxtabs button.sxgo{display:none;position:absolute;top:0;bottom:0;z-index:2;width:44px;margin:0;border:0;padding:0;font:700 26px/1 var(--m-cjk);color:var(--m-navy,#1F2A48);cursor:pointer}
-nav.sxtabs button.sxgo[data-d="l"]{left:0;text-align:left;padding-left:8px;background:linear-gradient(90deg,#fff 50%,rgba(255,255,255,0))}
-nav.sxtabs button.sxgo[data-d="r"]{right:0;text-align:right;padding-right:8px;background:linear-gradient(270deg,#fff 50%,rgba(255,255,255,0))}
+nav.sxtabs button.sxgo{display:none;position:absolute;top:3px;bottom:auto;z-index:2;width:44px;height:44px;margin:0;border:2px solid #7EA2EE;border-radius:12px;padding:0 0 4px;font:800 26px/1 var(--m-cjk);color:#1D4ED8;background:#fff;cursor:pointer;box-shadow:0 0 0 4px #fff,0 0 14px 12px #fff}
+nav.sxtabs button.sxgo:hover{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+nav.sxtabs button.sxgo[data-d="l"]{left:4px}
+nav.sxtabs button.sxgo[data-d="r"]{right:4px}
 nav.sxtabs.sxl button.sxgo[data-d="l"],nav.sxtabs.sxr button.sxgo[data-d="r"]{display:block}
-@media(max-width:600px){nav.sxtabs a.sxa{flex-direction:column;gap:2px;padding:2px 6px 3px;font-size:10.5px;border-radius:7px 7px 0 0}nav.sxtabs .sxb{width:28px;height:28px;border-radius:8px}nav.sxtabs svg.sxic{width:17px;height:17px}nav.sxtabs ul{padding:5px 4px 0;gap:1px;margin:0}nav.sxtabs button.sxgo{width:32px;font-size:22px}}
+@media(max-width:600px){nav.sxtabs a.sxa{flex-direction:column;gap:2px;padding:2px 6px 3px;font-size:10.5px;border-radius:7px 7px 0 0}nav.sxtabs .sxb{width:28px;height:28px;border-radius:8px}nav.sxtabs svg.sxic{width:17px;height:17px}nav.sxtabs ul{padding:5px 4px 0;gap:1px;margin:0}nav.sxtabs button.sxgo{top:5px;width:44px;font-size:22px}}
 @media print{nav.sxtabs{display:none}}
 
 /* 連載のコラムの頁の終わりの札（scripts/add_column_series_tabs.py が本文を読み終えた所に置く nav.sxfoot）— 2026-12-18
