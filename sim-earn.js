@@ -4,7 +4,7 @@
    選ぶ物: 管区（地図）・月（棒か ◀ ▶）・市場（3つの札か、細かく選ぶ）・充電しながらの待機・料金を引いた後の額。 */
 (function () {
   'use strict';
-  var COL = ['#257de0', '#00b894', '#f47230', '#4a4a4a', '#0E7490'], NET = '#B0247E';
+  var COL = ['#257de0', '#00b894', '#f47230', '#4a4a4a', '#0E7490'];
   var PRE = ['11111', '10010', '00010'];
   var A = { ja: ['北海道', '東北', '東京', '中部', '北陸', '関西', '中国', '四国', '九州'], zh: ['北海道', '东北', '东京', '中部', '北陆', '关西', '中国', '四国', '九州'],
     en: ['Hokkaido', 'Tohoku', 'Tokyo', 'Chubu', 'Hokuriku', 'Kansai', 'Chugoku', 'Shikoku', 'Kyushu'] };
@@ -19,7 +19,7 @@
     var lang = root.getAttribute('data-lang'), T = JSON.parse(root.querySelector('.sim-text').textContent), names = A[lang];
     // 部品が1つ無いだけで道具ごと止まらないように、無い部品は頁に出ない空の札で受ける
     var $ = function (s) { return root.querySelector(s) || document.createElement('button'); }, $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
-    var D = null, st = null, open = -1, two = $('.sim-two');
+    var D = null, st = null, open = -1, top = 1, two = $('.sim-two');
     function money(v) { var n = rnd(v), s = n < 0 ? '−' : ''; n = Math.abs(n); return s + (lang === 'en' ? '¥' + (n / 100).toFixed(2) + 'M' : comma(n) + (lang === 'ja' ? '万円' : '万日元')); }
     function ymL(ym) { var y = ym.slice(0, 4), m = +ym.slice(5); return lang === 'en' ? MN[m - 1] + ' ' + y : y + '年' + m + '月'; }
     function calc(r) {
@@ -27,6 +27,14 @@
       if (st.view) return { s: null, t: (no ? r.net_ng0 : r.net)[key] + (cap ? r.cap_net : 0) };
       var s = (key === '0000' ? [0, 0, 0, 0] : (no ? r.combos_ng0 : r.c)[key]).concat(cap ? r.cap : 0);
       return { s: s, t: s[0] + s[1] + s[2] + s[3] + s[4] };
+    }
+    function full(r) { return r.c['1111'].reduce(function (a, b) { return a + b; }, 0) + r.cap; }      // 全部の市場・売上
+    function part() { return st.m !== PRE[0] || (!st.ng && works(st.m)); }
+    // 全部の市場でない時だけ: 全部の市場に出した時との差（見る額は同じ物どうし）
+    function gap(v) {
+      if (!part()) return '';
+      var r = D.data[st.ym][open], g = rnd(st.view ? r.net['1111'] + r.cap_net : full(r)) - rnd(v);
+      return g ? '<b class="df' + (g < 0 ? ' up' : '') + '">' + fill(g > 0 ? T.less : T.more_v, { v: money(Math.abs(g)) }) + '</b> ' : '';
     }
     function order(v) { return v.map(function (_, i) { return i; }).sort(function (a, b) { return v[b] - v[a] || a - b; }); }
     // 1位と2位の差が1%より小さい時は「ほぼ並ぶ」（sim_earn.py の lead() と同じ決まり）
@@ -37,7 +45,7 @@
       return g.length > 5 ? o.filter(function (i) { return v[i] >= top * 0.99; }) : g;
     }
     function rank(v, i) {
-      var g = lead(v), k = order(v).indexOf(i), t = fill(T.r_n, { n: lang === 'en' ? ORD[k] : k + 1 }), a;
+      var g = lead(v), k = order(v).indexOf(i), t = k ? fill(T.r_n, { n: lang === 'en' ? ORD[k] : k + 1 }) : T.r_1, a;
       if (!g || g.indexOf(i) < 0) return t;
       a = g.filter(function (j) { return j !== i; }).map(function (j) { return names[j]; });      // ほぼ並ぶ時は、並ぶ相手を名前で添える
       return t + fill(T.r_tie, { a: a.slice(0, -1).join(T.sep) + (a.length > 1 ? T.sep2 : '') + a[a.length - 1] });
@@ -51,11 +59,11 @@
       $('.sim-tg.net').setAttribute('aria-checked', st.view ? 'true' : 'false');
       two.hidden = none; $('.sim-foot .t').textContent = st.view ? T.foot_net : T.foot;
       if (none) { $('.sim-a1').textContent = T.none; $('.sim-sr').textContent = ''; return; }
-      var v = vals(), hi = Math.max.apply(null, v), lo = Math.min.apply(null, v), C0 = [249, 227, 240], C1 = [176, 36, 126];
-      $('.sim-a1').innerHTML = '<b class="n">' + names[open] + '</b> <strong>' + fill(T.v, { v: money(v[open]) }) + '</strong> <span class="w">' +
+      var v = vals(), hi = Math.max.apply(null, D.data[st.ym].map(full)), C0 = [249, 227, 240], C1 = [176, 36, 126];
+      $('.sim-a1').innerHTML = '<b class="n">' + names[open] + '</b> <strong>' + fill(T.v, { v: money(v[open]) }) + '</strong> ' + gap(v[open]) + '<span class="w">' +
         fill(T.when, { m: ymL(st.ym), r: st.view ? fill(T.when, { m: T.net, r: rank(v, open) }) : rank(v, open) }) + '</span>';
       $$('.sim-a').forEach(function (g) {
-        var k = +g.getAttribute('data-i'), t = hi > lo ? (v[k] - lo) / (hi - lo) : 0;
+        var k = +g.getAttribute('data-i'), t = Math.max(0, Math.min(1, v[k] / hi));      // 濃い端＝この月の「全部の市場・売上」のいちばん多い管区・薄い端＝0（市場を減らすと地図が薄くなる）
         g.setAttribute('fill', 'rgb(' + C0.map(function (c, j) { return rnd(c + (C1[j] - c) * t); }).join(',') + ')');
         g.classList.toggle('on', k === open); g.setAttribute('aria-pressed', k === open ? 'true' : 'false');
       });
@@ -63,33 +71,39 @@
       $('.sim-sr').textContent = fill(T.aria, { m: ymL(st.ym), vals: names.map(function (n, k) { return n + ' ' + money(v[k]); }).join(lang === 'en' ? '; ' : '、') });
       bars();
     }
-    // 毎月の棒（選んだ月が直近12か月の中なら直近12か月・前なら選んだ月までの12か月）。いちばん多い月が、枠の高さいっぱい
+    // 毎月の棒の目盛りの上の端（sim_earn.py の axis() と同じ）: 何を選んでも動かない
+    function axis() {
+      var big = 0, k = 0, S = [100, 200, 500, 1000, 2000, 5000, 10000, 20000], m;
+      for (m in D.data) D.data[m].forEach(function (r) { big = Math.max(big, full(r)); });
+      while (k < S.length - 1 && big / S[k] > 4) k++;
+      return S[k] * Math.ceil(big / S[k]);
+    }
+    // 毎月の棒（選んだ月が直近12か月の中なら直近12か月・前なら選んだ月までの12か月）。焼いてある同じ棒の高さだけを替える（動いて見える）
     function bars() {
-      var n = D.months.length, mi = D.months.indexOf(st.ym), end = mi >= n - 12 ? n - 1 : mi, ms = D.months.slice(Math.max(0, end - 11), end + 1);
-      var X = ms.map(function (m) { return calc(D.data[m][open]); }), V = X.map(function (x) { return x.t; });
-      var top = Math.max(0, Math.max.apply(null, V)) || 1, bot = Math.min(0, Math.min.apply(null, V)), z = -bot / (top - bot) * 100, used = [], show = [];
+      var n = D.months.length, mi = D.months.indexOf(st.ym), end = mi >= n - 12 ? n - 1 : mi, ms = D.months.slice(Math.max(0, end - 11), end + 1), li = $$('.sim-cols li');
+      var X = ms.map(function (m) { return calc(D.data[m][open]); }), V = X.map(function (x) { return x.t; }), z = top * 0.01, used = [], show = [], grey = part() || st.view;
+      function pc(v) { return (v / (top * 1.01) * 100).toFixed(2) + '%'; }
       [ms.indexOf(st.ym), V.indexOf(Math.max.apply(null, V)), V.indexOf(Math.min.apply(null, V)), V.length - 1].forEach(function (k) {
         if (!show.some(function (q) { return Math.abs(q - k) < 2; })) show.push(k);      // 狭い画面で額の字を出す月
       });
       $('.sim-prev').disabled = mi <= 0; $('.sim-next').disabled = mi >= n - 1;
       $('.c2 .t').textContent = fill(st.view ? T.bars_net : T.bars_h, { a: names[open] });
-      $('.sim-cols').style.setProperty('--z', z + '%');
-      $('.sim-cols').innerHTML = X.map(function (x, k) {
-        var pos = z, neg = z, h = '';
-        (x.s || [x.t]).forEach(function (y, j) {
-          if (Math.abs(rnd(y)) < 1) return;
-          var hh = Math.abs(y) / (top - bot) * 100;
-          if (y < 0) neg -= hh;
-          if (x.s && used.indexOf(j) < 0) used.push(j);
-          h += '<i style="bottom:' + (y > 0 ? pos : neg).toFixed(2) + '%;height:' + hh.toFixed(2) + '%;background:' + (x.s ? COL[j] : NET) + '"></i>';
-          if (y > 0) pos += hh;
+      $('.sim-cols').classList.toggle('part', !!grey);
+      X.forEach(function (x, k) {
+        var pos = z, neg = z, e = li[k], b = e.firstElementChild, box = b.querySelectorAll('.p i'), m = +ms[k].slice(5), a = Math.abs(rnd(x.t)), on = ms[k] === st.ym;
+        e.querySelector('u').style.height = pc(full(D.data[ms[k]][open]));
+        (x.s ? x.s.concat(0) : [0, 0, 0, 0, 0, x.t]).forEach(function (y, j) {
+          if (Math.abs(rnd(y)) < 1) y = 0;
+          if (y && j < 5 && used.indexOf(j) < 0) used.push(j);
+          neg -= Math.max(0, -y); box[j].style.bottom = pc(y >= 0 ? pos : neg); box[j].style.height = pc(Math.abs(y)); pos += Math.max(0, y);
         });
-        var m = +ms[k].slice(5), a = Math.abs(rnd(x.t)), on = ms[k] === st.ym;
-        return '<li class="' + [on ? 'on' : '', show.indexOf(k) >= 0 ? 'k' : '', m === 1 ? 'j' : ''].filter(Boolean).join(' ') + '"><button type="button" data-ym="' + ms[k] + '" aria-pressed="' + on + '" aria-label="' + ymL(ms[k]) + ' ' + money(x.t) + '"><b>' +
-          (on ? '▼' : (rnd(x.t) < 0 ? '−' : '') + (lang === 'en' ? (a / 100).toFixed(1) : comma(a))) + '</b><span class="p">' + h + '</span><em>' + (lang === 'en' ? MN[m - 1].slice(0, 3) : m + '<span>月</span>') +
-          '</em><small>' + (k === 0 || m === 1 ? ms[k].slice(0, 4) : '') + '</small></button></li>';
-      }).join('');
-      $('.sim-keys').innerHTML = used.sort().map(function (k) { return '<span><i style="background:' + COL[k] + '"></i>' + T.mk[k] + '</span>'; }).join('');
+        e.className = [on ? 'on' : '', show.indexOf(k) >= 0 ? 'k' : '', m === 1 ? 'j' : ''].filter(Boolean).join(' ');
+        b.setAttribute('data-ym', ms[k]); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', ymL(ms[k]) + ' ' + money(x.t));
+        b.querySelector('b').textContent = on ? '▼' : (rnd(x.t) < 0 ? '−' : '') + (lang === 'en' ? (a / 100).toFixed(1) : comma(a));
+        b.querySelector('em').innerHTML = lang === 'en' ? MN[m - 1].slice(0, 3) : m + '<span>月</span>';
+        b.querySelector('small').textContent = k === 0 || m === 1 ? ms[k].slice(0, 4) : '';
+      });
+      $('.sim-keys').innerHTML = used.sort().map(function (k) { return '<span><i style="background:' + COL[k] + '"></i>' + T.mk[k] + '</span>'; }).join('') + (grey ? '<span><i class="gr"></i>' + (st.view ? T.g_net : T.g_all) + '</span>' : '');
     }
     function url() {      // m はいつも書く（受け取った人の、前の選び方と混ざらない）
       return location.origin + location.pathname + '?ym=' + st.ym + '&area=' + window.SIM.AREAS[open] + '&m=' + st.m + (st.ng ? '' : '&ng=0') + (st.view ? '&v=net' : '');
@@ -123,7 +137,7 @@
     }
     function param(n) { var m = String(location.search).match(new RegExp('[?&]' + n + '=([^&#]*)')); return m ? m[1] : ''; }
     function go(j) {
-      D = j; st = { ym: D.months[D.months.length - 1], m: '11111', ng: true, view: 0 };
+      D = j; top = axis(); st = { ym: D.months[D.months.length - 1], m: '11111', ng: true, view: 0 };
       var s = window.SIM.get();
       if (s.ym && D.months.indexOf(s.ym) >= 0) st.ym = s.ym;
       // 住所に印が在れば住所だけ・無ければ、この訪問で前に選んだ物
