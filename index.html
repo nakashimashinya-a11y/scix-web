@@ -1078,7 +1078,7 @@ body {
       "name": "売主名や案件の場所は、買い手に知られますか。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "社名を出すかどうかは、売主様が選べます。出さない時は、面談の日時が決まった買い手にだけお伝えします。登録なしで見える場所は、県と市区町村までです。くわしい所在地と資料（名前・口座などを消した版）は、無料登録のあとに見られます。"
+        "text": "売主様の社名は、蓄電所の名前に付けて出すのが基本です（付けずに載せることもできます）。見えるのは、ログインした方だけです。登録なしで見える場所は、町の名前までです。番地と地番が見えるのは、登録してログインした方だけです。資料（名前・口座などを消した版）は、無料で登録してログインしたあとに見られます。"
       }
     }
   ]
@@ -1087,6 +1087,7 @@ body {
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/market-promo.css">
 <script src="/site-cards.js" defer></script>
+<script src="/top-tools.js" defer></script>
 </head>
 <body>
 <script src="/header.js"></script>
@@ -1140,7 +1141,71 @@ body {
     </div>
     <script defer src="/request.js"></script>
     <!--/RQ:top-->
-    <p class="hm-sell">売りたい方｜<a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/needs">買主のリクエスト<span class="n" data-mk="needs"></span>を見る →</a>｜<a class="hm-lk" target="_top" href="/sourcing" onclick="window.gtag&&gtag('event','cta_click',{target:'top_sell_form'})">当社に無料で売却査定 →</a></p>
+<style>
+/* 売りたい方の道（2026-12-27）: 自分で載せる・当社に査定・買主のリクエストの違いを1行ずつ。押せる所と分かるよう、札の全面を押せる */
+.hm-sell2{margin:14px 0 0;padding:14px 16px 16px;border:1px solid #F3D3B4;border-radius:16px;background:#FFF9F2}
+.hm-sell2>b{display:block;margin:0 0 10px;font-size:1rem;color:#1F2A48}
+.hm-sell2 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hero-market .hm-sell2.hm-sell2 ul li a{text-decoration:none!important}
+.hero-market .hm-sell2 a strong{text-decoration:underline;text-underline-offset:3px}
+.hero-market .hm-sell2 a{display:block;height:100%;min-height:44px;padding:11px 14px;border:2px solid #C2560A;border-radius:12px;background:#fff;color:#1F2A48;text-decoration:none;box-shadow:0 3px 8px rgba(194,86,10,.12);box-sizing:border-box}
+.hero-market .hm-sell2 a:hover{background:#FFF3E6}
+.hero-market .hm-sell2 a:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.hm-sell2 strong{display:block;font-size:.98rem;line-height:1.5;color:#A8480A}
+.hm-sell2 a>span{display:block;margin-top:3px;font-size:.84rem;line-height:1.6;color:#4A5468}
+@media(max-width:860px){.hm-sell2 ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <div class="hm-sell2">
+      <b>売りたい方</b>
+      <ul>
+        <li><a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="top-sell-self" data-cta-target="market"><strong>自分で載せる（無料・約5分） →</strong><span>ご自身で蓄電所の頁を作り、蓄電所マーケットに載せます。</span></a></li>
+        <li><a target="_top" href="/sourcing" onclick="window.gtag&&gtag('event','cta_click',{target:'top_sell_form'})"><strong>当社に無料で売却査定 →</strong><span>内容と資料を送るだけ。当社が買い取るか、買い手におつなぎするかをお返事します。</span></a></li>
+        <li><a target="_top" href="https://dealroom.scix.co.jp/needs" data-cta="top-sell-needs" data-cta-target="market"><strong>買主のリクエスト<span class="n" data-mk="needs" style="display:inline;margin:0;font-size:inherit;color:inherit"></span>を見る →</strong><span>買いたい方が、探している蓄電所の条件を出しています。</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 道具の入口（2026-12-27）: 案件のカードと「探している条件を送る」の下・ナレッジの上。棒は /top-tools.js が /research/earnings/data.json の最新の月から出す（読めない時は棒も注も出さない） ===== -->
+<style>
+/* 道具の入口（売上シミュレーション・市場リサーチ）。案件のカードより目立たせない＝白い札2枚・色は濃紺と緑だけ */
+.tt{padding:34px 0 38px;background:var(--white);border-bottom:1px solid var(--border)}
+.tt-in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.tt-card{background:#fff;border:1px solid #D2DCF2;border-top:4px solid #1E3A8A;border-radius:16px;padding:20px 22px 22px}
+.tt-card.is-mkt{border-top-color:#138A62}
+.tt .tt-h{margin:0 0 2px;font-size:1.18rem;font-weight:900;line-height:1.5;color:#1F2A48;letter-spacing:0;text-align:left}
+.tt-card.is-mkt .tt-h{font-size:1.05rem}
+.tt-l{margin:0 0 12px;font-size:.95rem;line-height:1.75;color:#3A4663;word-break:auto-phrase}
+.tt-cap{margin:0 0 6px;font-size:.86rem;font-weight:700;color:#1F2A48}
+.tt-bars{list-style:none;margin:0 0 6px;padding:0;max-width:600px}
+.tt-bars li{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.6em;gap:10px;align-items:center;margin:0;padding:1px 0;font-size:.86rem;line-height:1.5;color:#1F2A48}
+.tt-t{display:block;height:11px;background:#EEF2FA;border-radius:4px;overflow:hidden}
+.tt-t i{display:block;height:100%;background:#8FA9DC;border-radius:4px}
+.tt-bars li.is-max .tt-t i{background:#1E3A8A}
+.tt-bars b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tt-note{margin:0 0 14px;font-size:.75rem;line-height:1.65;color:#5B667A}
+.tt-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 24px;border:2px solid #1E3A8A;border-radius:12px;background:#1E3A8A;color:#fff;font-size:1rem;font-weight:800;line-height:1.4;text-decoration:none}
+.tt-go:hover{background:#16306F}
+.is-mkt .tt-go{background:#fff;border-color:#138A62;color:#0F6B4A;font-size:.95rem;padding:8px 18px}
+.is-mkt .tt-go:hover{background:#E9F7F0}
+.tt-go:focus-visible{outline:3px solid #F97316;outline-offset:2px}
+@media (max-width:860px){.tt{padding:24px 0 28px}.tt-in{grid-template-columns:minmax(0,1fr);gap:14px}.tt-card{padding:18px 16px 20px}.tt-go{width:100%}}
+</style>
+<section class="tt" id="top-tools">
+  <div class="container tt-in">
+    <div class="tt-card">
+      <h2 class="tt-h">売上シミュレーション</h2>
+      <p class="tt-l">2MW の蓄電所は、どこで、いくら稼げるか</p>
+      <div data-earn-bars hidden>
+        <p class="tt-note">2MW・8MWh の蓄電所1基を、全部の市場に出した時の額です（料金を引く前・税抜）。公表データからの当社の計算で、実際の運用の記録ではありません。需給調整市場の数字: 一般社団法人電力需給調整力取引所『需給調整市場 取引実績データ』を基にサイエンスエックス株式会社にて加工。ほかは日本卸電力取引所・電力広域的運営推進機関の公表データから。</p>
+      </div>
+      <a class="tt-go" target="_top" data-cta="top-earn" href="/column-bess-earnings">試算する →</a>
+    </div>
+    <div class="tt-card is-mkt">
+      <h2 class="tt-h">市場リサーチ</h2>
+      <p class="tt-l">きょうの見通し。電気の市場の値段が、あすから1週間でどう動くかを、毎日出しています。</p>
+      <a class="tt-go" target="_top" data-cta="top-research" href="/research/flash">見通しを見る →</a>
+    </div>
   </div>
 </section>
 
@@ -1246,7 +1311,7 @@ body {
 </div></div></section>
 <!--/R:latest-->
 
-<p class="rp-links" style="max-width:1080px;margin:-8px auto 0;padding:0 28px;font-size:.9rem;line-height:1.9;"><span style="color:var(--m-muted)">市場データ：</span><a target="_top" data-cta="top-earn" href="/column-bess-earnings" style="display:inline-block;padding:6px 14px;margin:2px 4px 2px 0;border:2px solid #1D4ED8;border-radius:9px;background:#fff;color:#1D4ED8;font-weight:700;text-decoration:none;line-height:1.5">2MW の蓄電所は、どこで、いくら稼げるか（昨日までの毎日の売上と、計算の式まで無料）→</a> <a target="_top" href="/research/data">蓄電所の市場データ</a>｜<a target="_top" href="/market-data">系統用蓄電池の売り案件 市場データ</a></p>
+<p class="rp-links" style="max-width:1080px;margin:-8px auto 0;padding:0 28px;font-size:.9rem;line-height:1.9;"><span style="color:var(--m-muted)">市場データ：</span><a target="_top" href="/research/data">蓄電所の市場データ</a>｜<a target="_top" href="/market-data">系統用蓄電池の売り案件 市場データ</a></p>
 
 <!-- ===== 買うまでの流れ ===== -->
 <section class="strengths" id="flow">
@@ -1301,7 +1366,7 @@ body {
     <div class="sellflow-header">
       <div class="section-label">売る</div>
       <h2 class="section-title">売るまでの流れ</h2>
-      <p class="section-subtitle">成約するまで、費用はいただきません。ご自身で<a target="_top" href="https://dealroom.scix.co.jp/register?side=sell" data-cta="sellflow" data-cta-target="market_register_sell">蓄電所マーケットに出す</a>こともできます。</p>
+      <p class="section-subtitle">成約するまで、費用はいただきません。下は、当社に査定を頼む時の流れです。ご自身で蓄電所の頁を作る方は<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="sellflow" data-cta-target="market_sell_start">自分で載せる（無料・約5分）</a>へ。</p>
     </div>
     <div class="sellflow-grid">
       <div class="sellflow-card"><div class="sellflow-num">01</div><h4>査定を依頼する</h4><p>必須は、お名前などの連絡先と、希望の価格・渡し方・時期です。資料は、ある物だけで大丈夫です。</p></div>
@@ -1431,7 +1496,7 @@ body {
     <div class="hello-grid">
       <div class="hello-card"><img src="/img/site/talk.svg" alt="" width="260" height="170" loading="lazy"><b>相談も査定も無料</b><span>報酬は成約したときだけです。ご検討の途中で費用はいただきません。</span></div>
       <div class="hello-card"><img src="/img/site/hello.svg" alt="" width="260" height="170" loading="lazy"><b>1営業日以内にお返事</b><span>書類がそろっていなくても、ご相談いただけます。</span></div>
-      <div class="hello-card"><img src="/img/site/secret.svg" alt="" width="260" height="170" loading="lazy"><b>社名は伏せて始められます</b><span>面談の日時が決まるまで、社名を出さずに進められます。</span></div>
+      <div class="hello-card"><img src="/img/site/secret.svg" alt="" width="260" height="170" loading="lazy"><b>買いたい方は、社名を伏せて始められます</b><span>面談の日時が決まるまで、売主に社名をお伝えしません。</span></div>
       <div class="hello-card"><img src="/img/site/hand.svg" alt="" width="260" height="170" loading="lazy"><b>契約は売主と買主が直接</b><span>当社は名義を挟みません。建設は請け負いません。</span></div>
     </div>
     <div class="credibility-bar">
@@ -1464,7 +1529,7 @@ body {
       <div class="faq-item"><h3>どの段階の案件なら扱ってもらえますか。</h3><p>接続検討の回答が出た案件からです。連系承諾済みの権利、完成渡しの案件、稼働している蓄電所も扱います。土地だけの買取・お借り受けと、長期脱炭素電源オークション（LDA）で落札した案件は、承っていません。</p></div>
       <div class="faq-item"><h3>案件を買うのに、先に秘密保持契約が要りますか。</h3><p>要りません。案件名・県と市区町村・規模・写真などは、蓄電所マーケットで登録なしで見られます。価格・資料・質疑は、無料登録（登録画面で秘密保持の誓約に同意・書面の署名は要りません）のあとに見られます。</p></div>
       <div class="faq-item"><h3>手数料はかかりますか。</h3><p>報酬は、成約したときだけです。料率は、最初のご案内でお伝えします。当社が買い取る形では、手数料はありません。</p></div>
-      <div class="faq-item"><h3>売主名や案件の場所は、買い手に知られますか。</h3><p>社名を出すかどうかは、売主様が選べます。出さない時は、面談の日時が決まった買い手にだけお伝えします。登録なしで見える場所は、県と市区町村までです。くわしい所在地と資料（名前・口座などを消した版）は、無料登録のあとに見られます。</p></div>
+      <div class="faq-item"><h3>売主名や案件の場所は、買い手に知られますか。</h3><p>売主様の社名は、蓄電所の名前に付けて出すのが基本です（付けずに載せることもできます）。見えるのは、ログインした方だけです。登録なしで見える場所は、町の名前までです。番地と地番が見えるのは、登録してログインした方だけです。資料（名前・口座などを消した版）は、無料で登録してログインしたあとに見られます。</p></div>
     </div>
   </div>
 </section>

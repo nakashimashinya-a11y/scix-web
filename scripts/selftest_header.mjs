@@ -108,7 +108,7 @@ const MEASURE = `(() => {
   return o;
 })()`;
 const PAGES = [['ja', '/', '/'], ['en', '/en', '/en'], ['zh', '/zh', '/zh']];
-const WIDTHS = (process.env.WIDTHS || '320,375,420,768,1024,1100,1101,1150,1199,1200,1280,1366,1440,1920').split(',').map(Number);
+const WIDTHS = (process.env.WIDTHS || '320,375,420,768,1024,1100,1101,1150,1180,1199,1200,1279,1280,1366,1440,1920').split(',').map(Number);
 for (const [lg, url, logoHref] of PAGES) for (const w of WIDTHS) {
   const p = await page({ w, h: 700, mobile: w < 500 }); await p.go(BASE + url);
   const m = await p.eval(MEASURE); const at = `[${lg} ${w}px] `;
@@ -118,6 +118,22 @@ for (const [lg, url, logoHref] of PAGES) for (const w of WIDTHS) {
   ok(at + '札の字の大きさがそろっている（広い帯は全部 14px・畳んだ形は外の札どうし、側の札どうし）', w > 1100 ? [...m.fsSide, ...m.fsOuter].every((x) => x === 14) : m.fsSide.length === 1 && m.fsOuter.length === 1, `側=${m.fsSide} 外=${m.fsOuter}`);
   ok(at + 'ロゴは ScienceX の紺の版で固定・行き先は会社サイトのトップ', m.logoSrc === '/img/logo-navy.webp' && m.logoHref === logoHref, `${m.logoSrc} ${m.logoHref}`);
   ok(at + 'まとまりの名前はマーケットのトップへ・買いたい／売りたいの2つ', /dealroom\.scix\.co\.jp\/(en)?$/.test(m.nameHref) && m.mgLinks === 2, `${m.nameHref} ${m.mgLinks}`);
+  await p.close();
+}
+
+// ---- 1b. 売上シミュレーションの札（2026-12-27）: 市場リサーチのすぐ左・行き先・売上の頁ではこの札だけが光る・市場リサーチの引き出しは2つ ----
+{
+  const SIM = `(() => { const nav = document.querySelector('.scix-header-nav'), a = nav.querySelector(':scope > a[data-page="/column-bess-earnings"]'), rs = nav.querySelector('.scix-nav-dd[data-group=research]');
+    return { href: a && a.getAttribute('href'), text: a && a.textContent.trim(), next: !!a && a.nextElementSibling === rs, on: !!a && a.classList.contains('active'), rsOn: rs.querySelector('.scix-nav-dd-toggle').classList.contains('active'), knOn: !!nav.querySelector('.scix-nav-dd[data-group=knowledge] .active'),
+      menu: [...rs.querySelectorAll('.scix-nav-dd-menu a')].map((x) => x.getAttribute('href')) }; })()`;
+  const S3 = { ja: ['売上シミュレーション', '/column-bess-earnings', '/research'], en: ['Revenue Simulator', '/en/column-bess-earnings', '/en/research'], zh: ['收益模拟', '/zh-column-bess-earnings', '/en/research'] };
+  const p = await page({ w: 1280 });
+  for (const [lg, url, sim, rsOn] of [['ja', '/', 0, 0], ['ja', '/column-bess-earnings', 1, 0], ['en', '/en/column-bess-earnings', 1, 0], ['zh', '/zh-column-bess-earnings', 1, 0], ['ja', '/research/earnings', 1, 0], ['ja', '/research/flash', 0, 1], ['en', '/en/research', 0, 1]]) {
+    await p.go(BASE + url); const s = await p.eval(SIM), at = `[売上の札 ${url}] `;
+    ok(at + '市場リサーチのすぐ左・名前と行き先', s.next && s.text === S3[lg][0] && s.href === S3[lg][1], JSON.stringify(s));
+    ok(at + '市場リサーチの引き出しは見通しと月号の2つ', s.menu.length === 2 && /\/research\/flash$/.test(s.menu[0]) && s.menu[1] === S3[lg][2], JSON.stringify(s.menu));
+    ok(at + '光る札', s.on === !!sim && s.rsOn === !!rsOn && !(sim && s.knOn), JSON.stringify(s));
+  }
   await p.close();
 }
 
@@ -136,7 +152,7 @@ const tapLink = async (p, r) => { await p.eval('window.__dp = []'); await tap(p,
 const openMenu = async (p) => { const b = await stillRect(p, '#scix-header-burger'); await tap(p, b.x, b.y); for (let i = 0; i < 60 && !(await p.eval(`document.getElementById('scix-header').classList.contains('scix-header-open')`)); i++) await sleep(50); };
 
 for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
-  const groups = lg === 'ja' ? ['sell', 'knowledge', 'research', 'co'] : ['knowledge', 'research'];   // 2026-11-23（O16-72）: 日本語の買いたいは引き出しの無い札（マーケットの一覧へ直行）
+  const groups = lg === 'ja' ? ['sell', 'knowledge', 'research', 'co'] : ['sell', 'knowledge', 'research'];   // 2026-11-23（O16-72）: 日本語の買いたいは引き出しの無い札（マーケットの一覧へ直行）
   const sel = (g) => `.scix-nav-dd[data-group=${g}] .scix-nav-dd-toggle`;
   {   // マウス（1440・hover あり）
     const p = await page({ w: 1440 }); await p.go(BASE + url); await watch(p); const at = `[マウス ${lg}] `;

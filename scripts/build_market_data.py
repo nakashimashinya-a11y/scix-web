@@ -53,16 +53,17 @@ from build_ga_tag import TAGS as GA_BLOCK  # noqa: E402  全頁と同じ GA の�
 
 BASE = "https://www.scix.co.jp"
 MIN_INDEX = 5   # 管内の件数がこれ未満なら noindex
+# 管区の並びは、どの表・図も 北海道→九州（沖縄は要る所だけ最後）
 AREAS = [
+    ("北海道", "hokkaido", "北海道電力ネットワーク"),
+    ("東北", "tohoku", "東北電力ネットワーク"),
     ("東京", "tokyo", "東京電力パワーグリッド"),
     ("中部", "chubu", "中部電力パワーグリッド"),
-    ("九州", "kyushu", "九州電力送配電"),
+    ("北陸", "hokuriku", "北陸電力送配電"),
     ("関西", "kansai", "関西電力送配電"),
     ("中国", "chugoku", "中国電力ネットワーク"),
-    ("東北", "tohoku", "東北電力ネットワーク"),
-    ("北海道", "hokkaido", "北海道電力ネットワーク"),
-    ("北陸", "hokuriku", "北陸電力送配電"),
     ("四国", "shikoku", "四国電力送配電"),
+    ("九州", "kyushu", "九州電力送配電"),
 ]
 OUTPUTS = ["market-data.html", "en/market-data.html", "zh-market-data.html"]   # 2026-11-25 管内別の一覧 projects-<slug>.html と en/projects.html はやめた（蓄電所マーケットへ 308・vercel.json）
 
@@ -380,8 +381,8 @@ body{font-family:var(--sans);color:var(--text);background:var(--white);line-heig
 section.md{padding:40px 0;border-top:1px solid var(--border)}
 h2.md-h{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--navy);margin-bottom:10px}
 .md-lead{font-size:.92rem;color:var(--text-2);margin-bottom:18px;max-width:760px}
-.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:9.5em 1fr 8.5em;align-items:center;gap:10px;font-size:.88rem;padding:4px 0}
-.md-bar-l{color:var(--text)}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
+.md-bars{max-width:760px}.md-bar{display:grid;grid-template-columns:1fr 8.5em;align-items:center;gap:2px 10px;font-size:.88rem;padding:4px 0}
+.md-bar-l{color:var(--text);grid-column:1/-1}.md-bar-t{height:12px;background:#EFECE6;border-radius:3px;overflow:hidden}.md-bar-f{display:block;height:100%;background:var(--gold)}
 .md-bar-v{color:var(--text-2);text-align:right}.md-bar-v small{color:var(--text-3);font-size:.8em;margin-left:2px}
 .md-note{font-size:.84rem;color:var(--text-3);margin-top:8px}
 .md-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px}
@@ -408,7 +409,7 @@ table.md-t{border-collapse:collapse;font-size:.88rem;max-width:760px;width:100%}
 .md-t tbody th{background:none;color:var(--text);font-weight:500}.md-t caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--text-3);padding:0 0 6px}
 .cite p{margin:4px 0}.cite .cite-line{margin:8px 0;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:6px;overflow-wrap:anywhere}.cite .cite-meta{font-size:.8rem;color:var(--text-3);overflow-wrap:anywhere}
 .md-dl{list-style:none;padding:0;margin:0 0 6px;max-width:760px}.md-dl li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}.md-dl a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}.md-dl small{display:block;color:var(--text-3);font-size:.8rem}
-@media(max-width:640px){.md-bar{grid-template-columns:7em 1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
+@media(max-width:640px){.md-bar{grid-template-columns:1fr 7em;font-size:.82rem}.hero{padding:48px 0 32px}}
 """
 
 FOOTER = """<footer class="scix-footer">
@@ -527,7 +528,7 @@ EN_ORG = {"@type": "Organization", "@id": BASE + "/#organization", "name": "Scie
 
 CTA = """<section class="cta"><div class="container">
   <h2>案件そのものは、蓄電所マーケットでご覧いただけます</h2>
-  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、最初の連絡は5行で足ります。</p>
+  <p>今ある案件は、登録なしで蓄電所マーケットで見られます。価格と資料は、無料登録のあとで見られます（登録画面で秘密保持の誓約に同意いただきます）。売りたい方は、査定は無料で、必須は連絡先と、希望の価格・渡し方・時期だけです。</p>
   <a class="btn-primary" href="https://dealroom.scix.co.jp/" target="_top">蓄電所マーケットで案件を見る →</a>
   <a class="btn-secondary" href="/sourcing">案件・権利の売却査定（無料）</a>
 </div></section>
