@@ -1094,8 +1094,8 @@ def section_year(ps, s, today, lang):
         note = f"The chart above uses Japanese fiscal years, which start in April; this one uses the calendar year. Grid areas with fewer than {YEAR_KEEP} projects are grouped as &ldquo;Other&rdquo;. These are ScienceX&rsquo;s own listings, not the whole Japanese market."
     ent = YEAR_ENTRY.get(y)
     link = ("" if not ent else
-            f'  <p style="margin-top:12px;font-weight:700"><a href="https://dealroom.scix.co.jp/catalog/cod/{ent}" target="_top">{y + 1}年3月までに動き出す見込みの案件を、1件ずつ見る →</a></p>\n' if ja else
-            f'  <p style="margin-top:12px;font-weight:700"><a href="https://dealroom.scix.co.jp/en/catalog/cod/{ent}" target="_top">See the projects expected to start by March {y + 1} &rarr;</a></p>\n')
+            f'  <p style="margin-top:12px;font-weight:700"><a class="bt-go" href="https://dealroom.scix.co.jp/catalog/cod/{ent}" target="_top">{y + 1}年3月までに動き出す見込みの案件を、1件ずつ見る →</a></p>\n' if ja else
+            f'  <p style="margin-top:12px;font-weight:700"><a class="bt-go" href="https://dealroom.scix.co.jp/en/catalog/cod/{ent}" target="_top">See the projects expected to start by March {y + 1} &rarr;</a></p>\n')
     return f"""<section class="md" id="start-{y}"><div class="container">
   <div class="section-label">{head_}</div>
   <h2 class="md-h">{h2}</h2>
