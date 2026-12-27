@@ -60,10 +60,10 @@
     (/^\/(en\/)?contact$|^\/zh-contact$/.test(path) && (/[?&]type=sell(&|$)/.test(window.location.search) || window.location.hash === '#sell')) ||
     (/^\/(en\/)?thanks$|^\/zh-thanks$/.test(path) && /[?&]intent=seller(&|$)/.test(window.location.search));
   if (SELLER_VIEW) document.documentElement.setAttribute('data-scix-seller', '1');
-  // 2026-12-27: 契約書のひな形の類の頁（<html data-quiet>・scripts/build_templates.py が付ける）は、足もとの帯の市場・売買の行き先と、スマホの固定のボタンを出さない（上の帯は、どの頁も同じまま）
+  // 2026-12-27: 契約書のひな形の類の頁（<html data-quiet>・scripts/build_templates.py が付ける）は、上の帯・足もとの帯の市場・売買・登録の行き先と、スマホの固定のボタンを出さない（無料のひな形から有償のサービスへ誘わない）
   var QUIET = document.documentElement.hasAttribute('data-quiet');
   function sellerScrub(root) {
-    if (!root || !(SELLER_VIEW || (QUIET && root.nodeName === 'FOOTER'))) return;
+    if (!root || !(SELLER_VIEW || QUIET)) return;
     var drop = function (el) { if (el && el.parentNode) el.parentNode.removeChild(el); };
     var els = root.querySelectorAll('.scix-mg, .scix-nav-sep, .scix-auth, .scix-auth-m, .scix-ft-mg, .scix-ft-auth');
     for (var i = 0; i < els.length; i++) drop(els[i]);
