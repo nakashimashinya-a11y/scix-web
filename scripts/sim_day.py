@@ -26,6 +26,7 @@ T = {
     "ja": dict(
         mode=["1日", "1か月をならべる", "自分の値段で申し込む"], g_d="日", g_m="月", g_a="管区", last="戻す", last_t="いちばん新しい日・いちばん多い管区・全部の市場に戻す", pa="前の管区", na="次の管区", cp="リンクを写す", cp_t="この日と管区のリンクを写す", copied="写しました",
         cap="1日の売上と、30分ごとの動き", sub="当社の計算（実際の結果ではありません）・2MW・8MWh の蓄電所1基・{k}・料金を引く前・税抜", k_all="全部の市場", k_some="選んだ市場だけ",
+        loss="この日は、電気を買った額が売った額より多くなりました。売り買いする時間は前の日の朝に決めるので、値段の動きが前の日と違うと、こうなる日があります。",
         mcap="1か月の、毎日の売上と30分ごとの動き",
         bcap="1つの商品だけに、自分の値段で1日じゅう申し込んだら", bsub="当社の計算（実際の結果ではありません）・2MW・待機の電気代を引いた後・税抜",
         less="全部の市場に出した時より {v} 少ない", more="全部の市場に出した時より {v} 多い", same="全部の市場に出した時と同じ", few="（次の日の値段は前もって分からないので、出す市場が少ない方が多くなることもあります）", nomk="市場を1つ以上入れてください。", err="数を読めませんでした。もう一度押すか、頁を開き直してください。",
@@ -51,12 +52,13 @@ T = {
               "全部の市場（一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場）に出し、待機を売るだけで待機中は電気を出さなかった場合（卸電力市場の充電と放電は入っています）の額で、料金を引く前です（容量市場は、その月の年度の値段で落札した場合の額）。2026年3月13日までは待機の申し込みが3時間ごとでした。",
               "帯に色があっても、待機が買われなかった30分は稼ぎが0で、棒が出ません。ネガポジは別の市場ではなく、充電している間も待機を売るやり方で、売った待機の市場の色に模様を重ねています。充電しながら待機も売った30分の棒は、待機の代金から、充電に買った電気の代金を引いた額です（上の内訳では、この2つを分けています）。",
               "毎朝、昨日の分を足します。天気の言葉は気象庁が昼すぎに出すので、朝は空のことがあります。北海道と九州の太陽光の発電量は、数日遅れて出ることがあります。気温は、その日を通した値と、その日の最高・最低です。天気・気温・日照は管区の代表の地点（札幌・仙台・東京・名古屋・富山・大阪・広島・高松・福岡）、太陽光の発電量は各送配電会社のエリア需給実績です。",
-              "市場を切ると、残した市場だけで計算し直した額に替わります（同じ計算のしかた。容量市場を切ると、その1日ぶんだけが減ります）。使う市場はその日の値段を見ずに、前の日までの成績で決めています。",
+              "市場を切ると、残した市場だけで計算し直した額に替わります（同じ計算のしかた。容量市場を切ると、その1日ぶんだけが減ります）。使う市場はその日の値段を見ずに、前の日までの成績で決めています。電気を売り買いする時間も、前の日の値段を見て先に決めます。値段の動きが前の日と違った日は、電気を買った額が売った額より多くなることがあります。",
               "「自分の値段で申し込む」は、その商品だけに2MWを1日じゅう同じ値段で申し込んだ時の額です。1回の額＝値段×2,000kW×買われた割合で、30分を1回と数え、買われた回を足してから、待機のための電気代を引きます（1回も買われない日はマイナスになります）。電気の売り買いと容量市場の額は入れていません。取引のあった30分が6回より少ない日と、日数が10日に足りない時刻は出していません。需給調整市場の公表の速報値で数えました。後から見ていちばん多かった値段は、申し込む時には分かりません。"],
         src="出典：{eprx}。日本卸電力取引所（JEPX）「スポット市場 取引結果」・電力広域的運営推進機関「容量市場 約定結果（2025〜2027年度）」・気象庁「過去の気象データ」・各一般送配電事業者「エリア需給実績」"),
     "en": dict(
         mode=["One day", "Whole month", "Name your price"], g_d="Day", g_m="Month", g_a="Area", last="Reset", last_t="Back to the latest day, the area that earned the most, and all markets", pa="Previous area", na="Next area", cp="Copy link", cp_t="Copy a link to this day and area", copied="Copied",
         cap="One day of revenue, every 30 minutes", sub="Our calculation, not actual results · 2MW / 8MWh · {k} · before charges · excluding tax", k_all="all markets", k_some="selected markets",
+        loss="On this day, the power bought cost more than the power sold earned. The hours to buy and sell are set the morning before, so this can happen when prices move differently from the day before.",
         mcap="Every day, every 30 minutes",
         bcap="One product, offered all day at your price", bsub="Our calculation, not actual results · 2MW · after electricity for standby · excluding tax",
         less="{v} less than selling in all markets", more="{v} more than selling in all markets", same="Same as selling in all markets", few=" (tomorrow's prices are not known in advance, so fewer markets can sometimes earn more)", nomk="Turn on at least one market.", err="The numbers could not be loaded. Tap again or reload the page.",
@@ -82,12 +84,13 @@ T = {
               "The battery sells in every market (Primary, Secondary 2, Tertiary 1, Tertiary 2, composite products and the wholesale market), sells standby only and never delivers power while on standby (wholesale charging and discharging are included). Amounts are before charges, and the capacity market is counted as if won at the price for the fiscal year of that month. Until March 13, 2026, standby was offered in 3-hour blocks.",
               "A coloured slot with no bar means standby was offered but not bought, so it earned nothing. Selling standby while charging is not a separate market; it is drawn as a pattern over the colour of the market sold in. In those slots the bar is the standby pay minus the cost of the power bought to charge (the breakdown at the top keeps the two apart).",
               "Yesterday is added every morning. The Japan Meteorological Agency publishes the weather words in the early afternoon, so they can be blank in the morning. Solar output for Hokkaido and Kyushu can appear a few days late. Temperature is for the whole day, with that day's high and low. Weather is for one city per area (Sapporo, Sendai, Tokyo, Nagoya, Toyama, Osaka, Hiroshima, Takamatsu, Fukuoka); solar output is from each grid operator's area supply and demand results.",
-              "Turning a market off recalculates the day with the remaining markets, using the same method (turning off the capacity market only removes its daily share). Markets are chosen from results up to the day before, without seeing that day's prices.",
+              "Turning a market off recalculates the day with the remaining markets, using the same method (turning off the capacity market only removes its daily share). Markets are chosen from results up to the day before, without seeing that day's prices. The hours to buy and sell power are also set in advance, from the day before's prices, so when prices move differently the power bought can cost more than the power sold earned.",
               "“Name your price” offers 2MW of one product at one price all day. Each slot pays price × 2,000 kW × the share bought; one slot is 30 minutes. The slots bought are added up and the electricity used for standby is taken off, so a day with nothing bought is negative. Power trading and the capacity market are not included. Days with fewer than 6 traded slots, and times with fewer than 10 days, are not shown. Counted from the preliminary results published for the balancing market. The best price in hindsight is not known when offers are made."],
         src="Sources: {eprx} Also: Japan Electric Power Exchange (JEPX), spot market trading results; Organization for Cross-regional Coordination of Transmission Operators, capacity market auction results (fiscal 2025 to 2027); Japan Meteorological Agency, past weather data; each general transmission and distribution operator, area supply and demand results"),
     "zh": dict(
         mode=["一天", "整月排列", "用自己的价格申报"], g_d="日期", g_m="月份", g_a="分区", last="恢复", last_t="恢复到最新一天、销售额最多的分区和全部市场", pa="上一个分区", na="下一个分区", cp="复制链接", cp_t="复制这一天和分区的链接", copied="已复制",
         cap="一天的销售额和每30分钟的动作", sub="本公司的计算（不是实际结果）・2MW・8MWh 的储能电站1座・{k}・扣除费用之前・不含税", k_all="全部市场", k_some="仅所选市场",
+        loss="这一天，买电的金额超过了卖电的金额。买卖的时段在前一天早上就已定好，所以当价格走势与前一天不同时，就会出现这样的日子。",
         mcap="一个月里，每天的销售额和每30分钟的动作",
         bcap="只对一种商品，用自己的价格全天申报", bsub="本公司的计算（不是实际结果）・2MW・已扣除待命电费・不含税",
         less="比在全部市场申报时少 {v}", more="比在全部市场申报时多 {v}", same="与在全部市场申报时相同", few="（第二天的价格无法事先知道，所以申报的市场较少时，有时反而更多）", nomk="请至少打开一个市场。", err="无法读取数据。请再点一次，或重新打开页面。",
@@ -113,7 +116,7 @@ T = {
               "在全部市场（一次调频・二次调频②・三次备用①・三次备用②・复合商品・批发电力市场）申报，只出售待命、待命期间没有送出电力的情形（批发电力市场的充电和放电计算在内），扣除费用之前（容量市场按该月所属年度的价格中标时的金额计入）。2026年3月13日之前，待命按每3小时申报。",
               "色带有颜色却没有柱的30分钟，表示申报了待命但没有被买入，收益为0。负正调节不是单独的市场，而是在充电的同时也出售待命的做法，用花纹叠在所出售市场的颜色上。充电的同时也出售待命的30分钟，柱形是待命费用减去充电买电费用后的金额（上面的明细把两者分开列出）。",
               "每天早上补上昨天的数据。天气的文字由日本气象厅在午后发布，所以早上可能是空白。北海道和九州的光伏发电量有时会晚几天发布。气温是这一天全天的数值，以及这一天的最高和最低。天气、气温和日照为各分区的代表地点（札幌・仙台・东京・名古屋・富山・大阪・广岛・高松・福冈），光伏发电量为各输配电公司的区域供需实绩。",
-              "关闭某个市场后，会切换为只用其余市场重新计算的金额（计算方法相同；关闭容量市场时，只减去它一天的份额）。使用哪个市场，是根据前一天为止的成绩决定的，并不看当天的价格。",
+              "关闭某个市场后，会切换为只用其余市场重新计算的金额（计算方法相同；关闭容量市场时，只减去它一天的份额）。使用哪个市场，是根据前一天为止的成绩决定的，并不看当天的价格。买卖电力的时段，也是看前一天的价格事先定好的。如果当天的价格走势与前一天不同，买电的金额有时会超过卖电的金额。",
               "“用自己的价格申报”是只对这一种商品，以同一价格全天申报2MW时的金额。每次的金额＝价格×2,000kW×成交比例，以30分钟为1次，把成交的次数相加后，再扣除待命所需的电费（一次都没有成交的日子为负数）。不含电力买卖和容量市场的金额。有交易的30分钟不足6次的日子，以及不足10天的时刻不显示。根据需求调整市场公布的速报值计算。事后看收益最多的价格，在申报时是无法知道的。"],
         src="来源：{eprx}。日本批发电力交易所（JEPX）“现货市场交易结果”、电力广域运营推进机关“容量市场中标结果（2025〜2027年度）”、日本气象厅“过去的气象数据”、各一般输配电公司“区域供需实绩”"),
 }
@@ -122,8 +125,8 @@ ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"]
 NODE = r"""
 const fs = require('fs'), q = JSON.parse(fs.readFileSync(0, 'utf8')), src = fs.readFileSync(q.js, 'utf8'), m = { exports: null };
 new Function('module', 'document', src.replace("typeof document === 'undefined'", 'true'))(m);
-const K = m.exports(q.C), M = q.M, j = M.days.length - 1, a = K.top(M, j), b = K.best(M.days[j].a[a]), PD = q.J && q.J.days.filter((x) => x.d === M.days[j].d)[0], P = PD ? PD.a[a] : null; if (q.S) M.bk = K.split(M, q.S, q.S.sets.indexOf('1111'));
-console.log(JSON.stringify({ a, d: M.days[j].d, ans: K.ansHTML(M, j, a, q.last, false), ch: K.chart(M, j, a, P), slot: K.slotHTML(M, j, a, b, M.days[j].a[a][1][b] > 0, P), cur: b / 48 * 100, sky: K.skyHTML(M, j, a, q.last), bars: K.barsHTML(M, a, j),
+const K = m.exports(q.C), M = q.M, j = M.days.length - 1, a = K.top(M, j), b = K.best(M.days[j].a[a]), PD = q.J && q.J.days.filter((x) => x.d === M.days[j].d)[0], P = PD ? PD.a[a] : null, YD = q.J && j ? q.J.days.filter((x) => x.d === M.days[j - 1].d)[0] : null; if (q.S) M.bk = K.split(M, q.S, q.S.sets.indexOf('1111'));
+console.log(JSON.stringify({ a, d: M.days[j].d, ans: K.ansHTML(M, j, a, q.last, false) + K.lossHTML(M, j, a, YD ? YD.a[a] : null), ch: K.chart(M, j, a, P), slot: K.slotHTML(M, j, a, b, M.days[j].a[a][1][b] > 0, P), cur: b / 48 * 100, sky: K.skyHTML(M, j, a, q.last), bars: K.barsHTML(M, a, j),
   days: K.dayOpts(M, j, q.last, false), mons: K.monOpts(q.months, M.ym), vals: K.vals(M, j), txt: K.vals(M, j).map(K.dayVal), md: K.dt(M.days[j].d, q.C.md) }));
 """
 

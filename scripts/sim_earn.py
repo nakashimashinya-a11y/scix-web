@@ -103,7 +103,7 @@ W = {
         mk=["Primary reserve", "Composite product", "Secondary / tertiary", "Wholesale market", "Capacity market"],
         mk_s=["The fastest standby", "Several standbys as one", "Slower standby", "Charge cheap, sell high", "Capacity, years ahead"],
         wait="Standby = being paid to stay ready in case the grid runs short of or has too much power",
-        ng_why="Needs wholesale and a standby market on",
+        ng_why="Needs wholesale + a standby market",
         ng_ok="Paid for standby even while charging",
         reset="Reset", copy="Copy a link to this view", copied="Copied",
         ans="{m}: <b>{a}</b> earns the most, <strong>{v} a month</strong>", ans_net="{m}: <b>{a}</b> keeps the most, <strong>{v} a month</strong>",
