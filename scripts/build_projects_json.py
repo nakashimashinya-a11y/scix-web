@@ -403,6 +403,9 @@ def derive_status(p, today):
     dep = str(p.get("depositStatus") or "").strip()
     if dep in ("支払済", "入金済"):
         return "負担金確定"
+    # 低圧（50kW未満）には接続検討の手続きが無く、契約の申込みから始まる（資源エネルギー庁 2026-10-06 資料2 15ページ）。回答済みとは書かない
+    if norm_voltage(p.get("voltage")) == "低圧":
+        return "接続検討なし（低圧）"
     # それ以外は dealroom 在庫の前提である「接続検討回答済」を保守的に表示
     return "接続検討回答済"
 
@@ -589,6 +592,8 @@ def selftest():
         ({"marketJoinDate": "済", "depositStatus": "支払済"}, ("連系済", True)),
         ({"depositStatus": "支払済"}, ("負担金確定", False)),
         ({"status": "販売中", "operationStartDate": "2027-10"}, ("接続検討回答済", False)),
+        ({"voltage": "低圧", "status": "販売中"}, ("接続検討なし（低圧）", False)),
+        ({"voltage": "低圧", "completionDate": "2026-05-20"}, ("連系済", True)),
     ]
     for src, want in st_cases:
         r = to_public(dict({"id": "HV-0", "voltage": "高圧"}, **src), t)
