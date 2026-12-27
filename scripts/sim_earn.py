@@ -551,7 +551,7 @@ def pages():
 
 def shared():
     """同じ sim.css・sim.js を読むほかの頁（市場ノート 見通し）。見た目を直した回に、こちらの印も同じ回で打つ。"""
-    return [p for p in ("research/flash/index.html", "en/research/flash/index.html", "zh/research/flash/index.html") if os.path.exists(os.path.join(ROOT, p))]
+    return [p for p in ("research/flash/index.html", "en/research/flash/index.html") if os.path.exists(os.path.join(ROOT, p))]
 
 
 def stamp(write=True):
