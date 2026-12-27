@@ -36,7 +36,7 @@ def read(p):
 # 1. data.json
 CAPV = [134, 146, 113, 141, 142, 138, 145, 147, 138]      # COLUMN 56 の容量市場（万円/月・北海道〜九州）
 CAPV = dict(zip(E.AREA_ORDER, CAPV))
-REV_1111 = dict(zip(E.AREA_ORDER, [1638, 1236, 583, 934, 1220, 1365, 937, 769, 1513]))   # COLUMN 56 の 2026年11月の売上（12/26 複合の数え方の直しの後）（全部の市場＋容量・料金を引く前）
+REV_1111 = dict(zip(E.AREA_ORDER, [1462, 1350, 638, 915, 1467, 1421, 947, 793, 1520]))   # COLUMN 56 の 2026年11月の売上（12/27 版16・足して良くなる市場だけを使う形）（全部の市場＋容量・料金を引く前）
 d = E.load()
 ok([a["ja"] for a in d["areas"]] == E.AREA_ORDER, "管区の並び")
 ok(len(E.COMBOS) == 15 and sorted(d["data"][d["months"][0]][0]["c"]) == sorted(E.COMBOS), "組み合わせが15通りでない")
@@ -56,7 +56,10 @@ for ym, rows in d["data"].items():
             for j in range(4):
                 if k[j] == "0":
                     ok(v[j] == 0, f"{ym} {i} {k}: 外した色 {j} に値 {v[j]}")
-            ok(min(v) > -1.0, f"{ym} {i} {k}: 目に見えるマイナス {v}")
+            # 版16（2026-12-27）: 一部の市場だけの組では、卸が月の計で少しマイナスになる月がある（値段を見る前に決めるため。いちばん大きくて −5.8万円）。
+            # 引き間違いを見つけるための線なので、全部の市場と待機の3色は前のまま −1.0、一部の市場の組の卸だけ −10 まで通す
+            lim = [-1.0, -1.0, -1.0, -1.0 if k == "1111" else -10.0]
+            ok(all(x > y for x, y in zip(v, lim)), f"{ym} {i} {k}: 目に見えるマイナス {v}")
 
 # 2. 頁と sitemap
 for name, text in E.outputs(d).items():

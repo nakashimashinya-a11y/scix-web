@@ -75,7 +75,7 @@ W = {
         det="{a}の、毎月の売上", det_net="{a}の、毎月の手元に残る額", det_s="上で選んだ市場のまま・{r}・単位は万円", det_sum="12か月の合計", det_n="{n}か月の合計", close_b="閉じる",
         go="{a}を、ほかの図で見る", go_l=["毎月", "1日", "中身"], minus="−",
         note="市場は、一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場・容量市場です。待機を売るだけで、待機中は電気を出さなかった場合の額です（卸電力市場の充電と放電は入っています）。"
-             "容量市場は、どの月も2027年度向け追加の値段で落札した場合の額（月113〜147万円）です。2026年3月13日までは待機の申し込みが3時間ごとでした。市場を増やすと、かえって額が減る月や管区があります（前の日までに分かる値段だけで決める計算のため）。",
+             "容量市場は、どの月も2027年度向け追加の値段で落札した場合の額（月113〜147万円）です。2026年3月13日までは待機の申し込みが3時間ごとでした。選んだ市場は、足して良くなる日だけ使います。",
         src="出典: 電力需給調整力取引所・日本卸電力取引所・電力広域的運営推進機関の公表データから当社が集計",
         aria="日本地図と棒の図。{m}の1か月の額を管区ごとに示す。{vals}。", err="数を読めませんでした。頁を開き直してください。", noscript="",
     ),
@@ -100,7 +100,7 @@ W = {
         det="{a}: revenue month by month", det_net="{a}: money left in hand month by month", det_s="With the markets chosen above · {r} · ¥ million", det_sum="12-month total", det_n="{n}-month total", close_b="Close",
         go="See {a} in other charts", go_l=["Monthly", "Day", "Mix"], minus="−",
         note="Markets: Primary, Secondary 2, Tertiary 1, Tertiary 2 and composite reserve products, the wholesale market and the capacity market. The figures assume the battery only sells standby and is not asked to deliver power while on standby (wholesale charging and discharging are included). "
-             "The capacity market is added as the same amount every month (¥1.13M–¥1.47M), assuming a contract at the additional auction price for fiscal 2027. Until March 13, 2026, standby was offered in 3-hour blocks. In some months and areas, adding a market lowers the total, because each day is planned only with prices known the day before.",
+             "The capacity market is added as the same amount every month (¥1.13M–¥1.47M), assuming a contract at the additional auction price for fiscal 2027. Until March 13, 2026, standby was offered in 3-hour blocks. A market you choose is used only on days when adding it helps.",
         src="Source: aggregated by ScienceX from data published by the Electric Power Reserve Exchange, the Japan Electric Power Exchange and the Organization for Cross-regional Coordination of Transmission Operators",
         aria="Map of Japan and bar chart of the monthly amount by area for {m}. {vals}.", err="Could not load the figures. Please reload the page.", noscript="",
     ),
@@ -125,7 +125,7 @@ W = {
         det="{a}每个月的销售额", det_net="{a}每个月的到手金额", det_s="按上面选择的市场・{r}・单位：万日元", det_sum="12个月合计", det_n="{n}个月合计", close_b="收起",
         go="用其他图查看{a}", go_l=["每月", "一天", "构成"], minus="−",
         note="市场包括一次调频、二次调频②、三次备用①、三次备用②、复合商品、批发电力市场和容量市场。金额按只出售待命、待命期间不送出电力计算（批发电力市场的充放电计算在内）。"
-             "容量市场每个月都按2027年度追加拍卖的价格中标计算（每月113〜147万日元）。2026年3月13日之前，待命按每3小时申报。有些月份和分区，增加市场后金额反而减少（因为只用前一天之前知道的价格来决定）。",
+             "容量市场每个月都按2027年度追加拍卖的价格中标计算（每月113〜147万日元）。2026年3月13日之前，待命按每3小时申报。所选的市场，只在加进来以后成绩变好的日子使用。",
         src="来源：本公司根据电力供需调整力交易所、日本批发电力交易所、电力广域运营推进机关的公布数据汇总",
         aria="日本地图和条形图。按分区表示{m}1个月的金额。{vals}。", err="无法读取数字，请重新打开页面。", noscript="",
     ),

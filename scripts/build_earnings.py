@@ -64,11 +64,11 @@ T = {
         "crumb": [("ホーム", "/"), ("売上シミュレーション", "/column-bess-earnings"), ("管区ごとの、蓄電所の毎月の売上", "/research/earnings")],
         "notes_h": "数え方と出どころ",
         "notes": [
-            "当社の計算です。毎日、前の日までに分かっている値段で札を出したとして数えています。需給調整市場の札の値段は、前の7日の同じ時間帯の平均落札価格です。"
+            "当社の計算です。毎日、札の締め切りの時に見えていた値段だけで決めて、札を出したとして数えています。市場は、足して良くなる物だけを使います（直近20日の成績で比べ、足した形が5%以上良い時だけ）。需給調整市場の札の値段は、前の7日の同じ時間帯の平均落札価格です。"
             "札の値段が、その管区で落札されたいちばん高い値段を超えた時は、ほかの管区とまとめて買う範囲で、まだ買う量が足りない時だけ落札されたとして数えます。"
-            "卸電力市場で充電し放電する時間は、前の日の値段で決めます（1日に1回まで）。",
+            "卸電力市場で充電し放電する時間は、締め切りの時に見えていたいちばん新しい日の値段で決めます（1日に1回まで）。",
             "待機に出す間は、電池にいつも30分ぶん（1MWh）の電気を残します。待機の多くは、指示が来たら30分続けて電気を出せることが、売る時の決まりだからです。卸電力市場で充電し放電するのは、残りの3時間半ぶんです。",
-            "最初の表示は、全部の市場（一次調整力・複合商品・二次・三次調整力・卸電力市場）に出し、容量市場でも落札できた場合です。「2MW の蓄電所は、どこで、いくら稼げるか」の「全部の市場」と同じ数です。市場を切ると、その市場に出さなかった場合の額に変わります。市場を増やすと、かえって額が減る月や管区があります（前の日までに分かる値段だけで札を決める計算のため）。",
+            "最初の表示は、全部の市場（一次調整力・複合商品・二次・三次調整力・卸電力市場）に出し、容量市場でも落札できた場合です。「2MW の蓄電所は、どこで、いくら稼げるか」の「全部の市場」と同じ数です。市場を切ると、その市場に出さなかった場合の額に変わります。スイッチを入れた市場でも、足して良くならない日は使いません。",
             "一次調整力・複合商品・二次・三次調整力の分は、待機の代金です。待機を売るだけで、電気を出さなかった場合の額で、指示で電気を出し入れした分の代金は入れていません。待機中に電気を出すと、その分は少なくなります。",
             "卸電力市場で充電しながら、同じ時間に待機にも出す形（ネガポジ）で数えています。",
             "一次調整力は、専用線が無くても出せる一次調整力のオフライン枠です。複合商品は、一次調整力から三次調整力①までのいくつかを、まとめて1つの申し込みで出す商品です。この計算の蓄電池は、一次調整力・二次調整力②・三次調整力①の3つをまとめます（二次調整力①は入れていません）。1つの値段で3つにまとめて札を出し、どれか1つで落札されれば、2MW を1回だけ数えます。札の値段は、3つの商品の前の7日の平均のうち、いちばん高い値段です。"
@@ -76,7 +76,7 @@ T = {
             "卸電力市場を外した時は、毎日すべての時間を需給調整市場の待機に出したとして数えています。卸電力市場だけの時は、需給調整市場に出さず、"
             "毎日1回、安い時間に充電して高い時間に放電したとして数えています（待機を売らないので、4時間ぶんを使い切ります）。",
             "電池を動かしておくために毎日卸電力市場から買う電気（1kW あたり1日 0.386kWh・その月の卸電力市場の平均の値段）は、"
-            "一次調整力か複合商品を選んだ時に、選んだ色のうち、その月にいちばん大きい色から引いています。二次・三次調整力と卸電力市場だけの時は引いていません。",
+            "一次調整力か複合商品に出した日の分だけ、選んだ色のうち、その月にいちばん大きい色から引いています。二次・三次調整力と卸電力市場だけの日は引いていません。",
             "容量市場は、2027年度向けの追加オークションの約定価格（管区ごとの値）で落札できた場合の額です。電池の期待容量（2,000kW・4時間の調整係数）で数え、どの月も同じ額です（「2MW の蓄電所は、どこで、いくら稼げるか」と同じ数です）。",
             "送電の料金・再エネ賦課金・取引所の手数料・止まる日（点検や故障）と、アグリゲーターへの手数料は引いていません。税抜です。",
             "毎月、前の月の公表データがそろったあとに、新しい月を足します。",
@@ -86,6 +86,7 @@ T = {
             "2026年12月26日に、複合商品を二重に数えていた点を直し、2025年4月からの全部の月を数え直しました。"
             "直近12か月（2025年12月〜2026年11月）の合計は、北海道で約6%下がり、ほかの8つの管区の変わりは0.5%以内です。"
             "月ごとでは、北海道で最大約44%、ほかの管区で最大約9%動きました。",
+            "2026年12月27日に、足しても良くならない市場を使わない形に直し、2026年3月13日までの週ごとの取引の間は、申し込みの締め切りに見えていた結果だけで決める形に直しました。2025年4月からの全部の月を数え直しました。直近12か月（2025年12月〜2026年11月）の売上の合計は、9つの管区を合わせるとほぼ同じです。北海道と四国が約4%下がり、北陸が約2%上がり、ほかの6つの管区の変わりは1.3%以内です。20か月の合計では、9つの管区を合わせて約0.9%、北海道は約8%下がりました。月ごとでは、いちばん下がったのは北海道の2025年10月（約26%）、いちばん上がったのは北陸の2026年11月（約20%）です。",
         ],
         "src_h": "出どころ",
         "more": "どの管区でどう稼ぐか、手元にいくら残るかは、",
@@ -109,11 +110,11 @@ T = {
         "crumb": [("Home", "/en"), ("Revenue simulator", "/en/column-bess-earnings"), ("Monthly revenue by grid area", "/en/research/earnings")],
         "notes_h": "How we count, and sources",
         "notes": [
-            "This is our calculation. Each day we assume bids are placed using only prices known by the day before. The bid price in the balancing market is the "
-            "average clearing price of the same time block over the previous 7 days. When a bid is above the top price cleared in that area, we count it as cleared only when the wider range bought together with other areas is still short of its volume. The hours to charge and discharge in the wholesale market are set from the previous day's prices (at most once a day).",
+            "This is our calculation. Each day we decide using only prices already published when bidding closed, and assume the bids are placed that way. We use a market only when adding it makes the result better (at least 5% better over the latest 20 days). The bid price in the balancing market is the "
+            "average clearing price of the same time block over the previous 7 days. When a bid is above the top price cleared in that area, we count it as cleared only when the wider range bought together with other areas is still short of its volume. The hours to charge and discharge in the wholesale market are set from the prices of the newest day published when bidding closed (at most once a day).",
             "While standing by, the battery always keeps 30 minutes' worth of electricity (1MWh), because most kinds of standby must be able to keep delivering for 30 minutes once instructed. What it charges and discharges in the wholesale market is the remaining three and a half hours' worth.",
             "The first view is the plant selling into every market (primary reserve, composite product, secondary and tertiary reserve, wholesale power) and also winning in the capacity market. "
-            "It is the same figure as “every market” in “Where, and how much, can a 2MW battery storage plant earn?”. Turning a market off shows what the plant earns without it. Adding a market can lower the amount in some months and areas (the calculation sets bids using only prices known by the day before).",
+            "It is the same figure as “every market” in “Where, and how much, can a 2MW battery storage plant earn?”. Turning a market off shows what the plant earns without it. Even when a market is on, we do not use it on days when adding it does not help.",
             "Primary Reserve, Composite product and Secondary & tertiary reserve revenue is the payment for standing by. It assumes the plant only stands by and delivers no energy; "
             "payment for energy delivered on instruction is not included. Delivering energy while standing by would reduce these amounts.",
             "We count the battery as charging in the wholesale market while standing by in the balancing market at the same time (“nega-posi”).",
@@ -121,7 +122,7 @@ T = {
             "Secondary & tertiary reserve is the total of secondary reserve 2, tertiary reserve 1 and tertiary reserve 2, each sold separately. All of them need an aggregator's simplified dispatch system.",
             "With the wholesale market off, every hour of every day goes to standing by in the balancing market. With only the wholesale market on, the battery charges once in cheap hours and discharges in dear hours each day, with no balancing market (it uses the full 4 hours, as it sells no standby).",
             "The electricity bought every day from the wholesale market to keep the battery running (0.386 kWh per kW per day, at that month's average wholesale price) "
-            "is deducted, when Primary Reserve or Composite product is on, from whichever chosen market is largest that month. It is not deducted when only Secondary & tertiary reserve and wholesale power are on.",
+            "is deducted only for the days when the plant offers Primary Reserve or Composite product, from whichever chosen market is largest that month. It is not deducted on days with only Secondary & tertiary reserve and wholesale power.",
             "Capacity market is the amount if the plant wins at the clearing price of the supplementary auction for fiscal 2027 (area price). It is counted on the battery's expected capacity (2,000 kW × the 4-hour adjustment factor) "
             "and is the same every month (the same figure as in “Where, and how much, can a 2MW battery storage plant earn?”).",
             "Network charges, the renewable energy surcharge, exchange fees, days out of service (inspection or faults) and aggregator fees are not deducted. Excluding tax.",
@@ -132,6 +133,7 @@ T = {
             "We corrected the calculation on 26 December 2026: composite-product awards had been counted twice. We recounted every month from April 2025. "
             "Over the latest 12 months (December 2025 to November 2026), the total fell by about 6% in Hokkaido and changed by no more than 0.5% in the other eight areas. "
             "In single months the change was up to about 44% in Hokkaido and about 9% elsewhere.",
+            "We corrected the calculation on 27 December 2026: a market that does not improve the result is no longer used, and for the period of weekly trading (until 13 March 2026) we decide using only results already published when the offer closed. We recounted every month from April 2025. Over the latest 12 months (December 2025 to November 2026), total revenue for the nine areas together is almost unchanged: Hokkaido and Shikoku fell by about 4%, Hokuriku rose by about 2%, and the other six areas changed by no more than 1.3%. Over all 20 months, the nine areas together fell by about 0.9%, and Hokkaido by about 8%. The largest changes in a single month were Hokkaido in October 2025 (down about 26%) and Hokuriku in November 2026 (up about 20%).",
         ],
         "src_h": "Sources",
         "more": "How each area earns, and what is left after charges: ",
@@ -152,6 +154,11 @@ NOTES_V3 = {
     "en": ["Set “Sell standby while charging” to “No” to see the amount when the battery offers no standby during the hours it charges. It only changes the figure when the wholesale market and at least one standby market are both on.",
            "“Left in hand” is revenue minus grid charges, the renewable energy surcharge, exchange fees, days out of service (inspection or faults) and the electricity bought to keep the battery running. "
            "Aggregator fees, maintenance, insurance, land, taxes and the cost of building are not deducted, and nothing is deducted from the capacity market. Grid charges are due every month even with no sales, so with few markets chosen the figure can fall below zero in some months and areas."],
+}
+
+FIXED = {
+    "ja": (re.compile(r"(20\d\d年\d+月\d+日)に、"), "計算を直した記録（%d回・いちばん新しいのは %s）"),
+    "en": (re.compile(r"We corrected the calculation on (\d+ [A-Z][a-z]+ 20\d\d)"), "Record of corrections to the calculation (%d; latest %s)"),
 }
 
 CSS = """
@@ -262,7 +269,12 @@ MARKET_BOX = {
 def render(d, lang):
     J = lang == "ja"
     t = T[lang]
-    notes = "".join(f"<li>{_esc(n)}</li>" for n in t["notes"] + (NOTES_V3[lang] if (d.get("schema") or 0) >= 3 else []))
+    # 計算を直した記録（日付で始まる行）は、開くボタンに畳む。新しい順・中身は全部残す（2026-12-27）
+    fix = [n for n in t["notes"] if FIXED[lang][0].match(n)]
+    notes = "".join(f"<li>{_esc(n)}</li>" for n in [n for n in t["notes"] if n not in fix] + (NOTES_V3[lang] if (d.get("schema") or 0) >= 3 else []))
+    day = FIXED[lang][0].match(fix[-1]).group(1)
+    fixed = (f'<details class="sim-open sim-fixed" id="fixed"><summary>{sim.open_summary(_esc(FIXED[lang][1] % (len(fix), day)), lang)}</summary>'
+             + '<ul class="er-notes">' + "".join(f"<li>{_esc(n)}</li>" for n in fix[::-1]) + "</ul></details>")
     srcs = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{_esc(a if J else b)}</a></li>' for u, a, b in SOURCES)
     other = PATH["en" if J else "ja"]
     lm = modified(d)
@@ -281,6 +293,7 @@ def render(d, lang):
 <section class="md"><div class="container">
   <h2 class="md-h">{_esc(t["notes_h"])}</h2>
   <ul class="er-notes">{notes}</ul>
+  {fixed}
   <p class="er-more">{_esc(t["more"])}<a href="{COLUMN[lang]}">{_esc(t["more_link"])}</a>{_esc(t["more_end"])}</p>
   <p class="er-more">{_esc(t["bid"])}<a href="{COLUMN[lang]}-markets#f56-bought">{_esc(t["bid_link"])}</a>{_esc(t["bid_end"])}</p>
   <h3 class="md-h" style="font-size:1rem;margin-top:22px">{_esc(t["src_h"])}</h3>
