@@ -673,8 +673,8 @@ def linkify(escaped, lang="ja"):
 # 月号の売上の地図の節（1月号から）: 売上の頁の住所を文字のまま出さず、中身が分かる押せる札4つにする（2026-12-25 中島「目立たなくておせない…もっとみせて」）。前に出した号の頁は変えない。
 EARN_GO_FROM = "2027-01"
 EARN_URL_RE = re.compile(r"\s*[:：]?\s*https://www\.scix\.co\.jp/(?:en/)?column-bess-earnings(?![\w-])")
-EARN_GO = {"ja": ("売上シミュレーション（全部、無料・登録なし）", "", [("", "試算する（月と市場を選ぶ）"), ("-day", "1日の、30分ごとの動きと稼ぎ"), ("-skill", "売上を出した計算の式"), ("-markets", "蓄電池が稼ぐ仕組み")]),
-           "en": ("Revenue Simulator (all free, with no sign-up)", "/en", [("", "Try it: choose a month and the markets"), ("-day", "Every 30 minutes of a day"), ("-skill", "The formulas behind the revenue"), ("-markets", "How a battery earns money")])}
+EARN_GO = {"ja": ("売上ラボ（全部、無料・登録なし）", "", [("", "試算する（月と市場を選ぶ）"), ("-day", "1日の、30分ごとの動きと稼ぎ"), ("-skill", "売上を出した計算の式"), ("-markets", "蓄電池が稼ぐ仕組み")]),
+           "en": ("Revenue Lab (all free, with no sign-up)", "/en", [("", "Try it: choose a month and the markets"), ("-day", "Every 30 minutes of a day"), ("-skill", "The formulas behind the revenue"), ("-markets", "How a battery earns money")])}
 EARN_GO_CSS = ("<style>.rp-earn{margin:14px 0 6px}.rp-earn p{font-weight:800;margin:0 0 8px}.rp-earn div{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}"
                ".rp-body .rp-earn a{display:block;padding:13px 16px;border:2px solid #1D4ED8;border-radius:10px;background:#fff;color:#1D4ED8;font-weight:800;line-height:1.4;text-decoration:none}"
                ".rp-body .rp-earn a:hover{background:#EAF0FE}</style>")
@@ -982,8 +982,8 @@ ENTRY = {'ja': {'title': '蓄電所の市場リサーチ｜需給調整市場・
 # 売上シミュレーションへの道は、札にせず1行だけ（2026-12-27 中島「リサーチとシュミレーション。…役割分けたほうがスッキリするよね」）。
 # 市場リサーチ＝市場の値段（見通しと月号の2枚が主）／売上シミュレーション＝その値段で蓄電所1基がいくら稼ぐか。形は見通しの頁の道（build_flash.earn_road）と同じ。
 EARN_ROAD = {
-    "ja": '  <p class="rs-road"><a data-cta="hub-earn" href="/column-bess-earnings"><span>この値段で蓄電所がいくら稼ぐかは、</span><b>売上シミュレーションで &rarr;</b></a></p>',
-    "en": '  <p class="rs-road"><a data-cta="hub-earn" href="/en/column-bess-earnings"><span>What a battery plant earns at these prices:</span><b>Revenue Simulator &rarr;</b></a></p>'}
+    "ja": '  <p class="rs-road"><a data-cta="hub-earn" href="/column-bess-earnings"><span>この値段で蓄電所がいくら稼ぐかは、</span><b>売上ラボで &rarr;</b></a></p>',
+    "en": '  <p class="rs-road"><a data-cta="hub-earn" href="/en/column-bess-earnings"><span>What a battery plant earns at these prices:</span><b>Revenue Lab &rarr;</b></a></p>'}
 ROAD_CSS = ('.rp-body .rs-road{margin:18px 0 0;max-width:1100px}\n'
             '.rp-body .rs-road a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;min-height:48px;box-sizing:border-box;padding:9px 10px 9px 16px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1F2A48;font-size:.98rem;font-weight:700;line-height:1.5;text-decoration:none!important;box-shadow:0 3px 0 rgba(29,78,216,.16)}\n'
             '.rp-body .rs-road a:hover{background:#EAF1FF}\n'
