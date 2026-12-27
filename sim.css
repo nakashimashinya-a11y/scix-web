@@ -149,8 +149,7 @@ html[lang="en"] .sim-row button{grid-template-columns:6.4em minmax(0,1fr) 5.4em}
 .sim-row button:hover{background:var(--sim-soft)}
 .sim-row.on button{background:var(--sim-soft);box-shadow:inset 0 0 0 2px var(--sim-blue)}
 .sim-row .nm{font-size:14px;font-weight:800;white-space:nowrap}
-.sim-js .sim-row .nm::after{content:" ▾";color:var(--sim-blue);font-size:12px}
-.sim-js .sim-row.on .nm::after{content:" ▴"}
+.sim-js .sim-row .nm::after{content:" ›";color:var(--sim-blue)}
 .sim-row .tr{position:relative;display:block;height:24px;border-left:1px solid #94A3B8;background:#F6F8FB;border-radius:0 4px 4px 0}
 .sim-row .tr.neg{border-left:0}
 .sim-row .tr.neg::before{content:"";position:absolute;top:-2px;bottom:-2px;left:var(--z);width:1px;background:#475569;z-index:2}
@@ -165,9 +164,9 @@ html[lang="en"] .sim-row button{grid-template-columns:6.4em minmax(0,1fr) 5.4em}
 .sim-ref[hidden]{display:none}
 .sim-ref i{width:3px;height:13px;border-radius:2px;background:#0B1530;vertical-align:-2px}
 .sim-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* --- 管区を押した時に開く、毎月の棒 --- */
+/* --- 選んでいる管区の、毎月の棒（いつも出す。数を読む前は高さだけ取る） --- */
 .sim-detail{margin:12px 0 0;padding:14px 16px 16px;border:2px solid var(--sim-blue);border-radius:14px;background:#fff;font-family:var(--m-cjk)}
-.sim-detail[hidden]{display:none}
+.sim-detail:empty,.sim-detail[hidden]{display:none}.sim-js .sim-detail:empty{display:block;min-height:300px}
 .sim-detail p{margin:0}
 .sim-detail .h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
 .sim-detail .t{flex:1 1 280px;font-size:18px;line-height:1.45;font-weight:800;color:#0B1530}
@@ -218,7 +217,7 @@ details.sim-open[open] .sim-open-i .c{display:inline}
 html[lang^="zh"] .sim-row button,html[lang^="zh"] .sim-tool.diff .sim-row button{grid-template-columns:4.1em minmax(0,1fr) 6.3em}
 html[lang="en"] .sim-row .nm{font-size:12px}html[lang="en"] .sim-row button,html[lang="en"] .sim-tool.diff .sim-row button{grid-template-columns:5.6em minmax(0,1fr) 5em}
 .sim-detail{padding:11px 9px 12px}.sim-detail .t{font-size:16px}
-ol.sim-cols{gap:1px}.sim-cols b{margin:0 -14px;font-size:12px;letter-spacing:-.02em;visibility:hidden;white-space:nowrap}.sim-cols li.k b{visibility:visible}.sim-cols em{font-size:11px}.sim-cols small{font-size:10px}.sim-cols .p{height:130px}.sim-cols button{padding:3px 0}
+ol.sim-cols{gap:1px}.sim-cols b{margin:0 -14px;font-size:12px;letter-spacing:-.02em;visibility:hidden;white-space:nowrap}.sim-cols li.k b{visibility:visible}.sim-cols em{font-size:12px;white-space:nowrap}.sim-cols em span{display:none}.sim-cols small{margin:0 -6px;font-size:12px;letter-spacing:-.04em}html[lang="en"] .sim-cols em{font-size:12px;letter-spacing:-.05em}.sim-cols .p{height:130px}.sim-cols button{padding:3px 0}
 .sim-detail .go>span{flex:1 1 100%}.sim-detail .go .sim-btn{flex:1 1 0;padding:6px 8px}
 }
 /* --- 札の頁の頭と幅（column-bess-earnings*） --- */
@@ -398,6 +397,21 @@ html[lang="en"] .sim-bd .sim-seg.sim-areas>button{font-size:12.5px}
 .sim-tool .sim-ws{margin:0 0 8px!important;max-width:none}
 .sim-tool .sim-real{margin:7px 2px 0!important;font-size:13px;line-height:1.6}
 @media(min-width:1440px){.sim-tool .sim-out{gap:22px;padding:12px 16px}.sim-tool .sim-row button{min-height:38px}.sim-tool .sim-row .tr{height:26px}}
+/* 毎月の棒: 小さいノートPC（高さ660まで）は見出しが、横1500・高さ800からは棒の全部が、下へ動かさずに見える */
+.sim-tool .sim-detail{margin:10px 0 0;padding:9px 16px 14px}
+.sim-tool .sim-detail .h{align-items:flex-start}
+.sim-tool .sim-detail .t{font-size:17px;line-height:1.4}
+html[lang="en"] .sim-tool .sim-ans .a{font-size:clamp(16.6px,1.3vw,22px)}
+@media(min-width:1024px) and (max-height:660px){.sim-tool .sim-row button{min-height:32px}.sim-tool .sim-row .tr{height:20px}.sim-tool .sim-out{padding:6px 10px}}
+@media(min-width:1500px) and (max-height:1000px){
+.sim-tool .sim-out{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;padding:8px 16px}
+.sim-tool .sim-row button{min-height:32px}.sim-tool .sim-row .tr{height:22px}
+.sim-tool .sim-detail .sum{display:flex;align-items:baseline;gap:10px}
+.sim-tool .sim-detail .t small{display:inline;margin-left:14px}
+.sim-tool .sim-cols{margin-top:4px}
+.sim-tool .sim-cols .p{height:clamp(104px,calc(100vh - 724px),190px)}
+.sim-tool .sim-cols button{padding:2px}
+}
 @media(min-width:768px){
 figure.c56fig.sim-w{display:block}
 .sim-on figure.c56fig.sim-w:not(.sim-off){display:grid;grid-template-columns:272px minmax(0,1fr);gap:0 16px;align-items:start}
@@ -568,7 +582,7 @@ html[lang^="zh"] .sim-tool .sim-map text.v{font-size:12.6px}
 .sim-dy .su .dn,.sim-dy .dt.su,.gl .su{color:#C81E1E}
 .dy-bars .na .dn{opacity:.45}
 /* 1か月をならべる */
-.gt{--h:clamp(12px,calc((100vh - 292px)/31),20px);display:grid;grid-template-columns:64px minmax(0,1fr) 154px;gap:0 7px;align-items:stretch}
+.gt{--h:clamp(14px,calc((100vh - 292px)/31),20px);display:grid;grid-template-columns:64px minmax(0,1fr) 154px;gap:0 7px;align-items:stretch}
 html[lang="en"] .gt{grid-template-columns:52px minmax(0,1fr) 150px}
 html[lang^="zh"] .gt{grid-template-columns:74px minmax(0,1fr) 164px}
 .gt :is(.gh,.gs,.gs2){font-size:12px;line-height:17px;font-weight:700;color:#4A5568}

@@ -109,7 +109,7 @@
         var d = q1(li, '.d'), g = rnd(v[k]) - rnd(all[k]);
         d.textContent = !ch ? '' : (g > 0 ? '＋' : g < 0 ? '−' : '±') + money(Math.abs(g));
         d.className = 'd' + (ch && g ? (g > 0 ? ' up' : ' dn') : '');
-        q1(li, 'button').setAttribute('aria-expanded', k === open ? 'true' : 'false');
+        q1(li, 'button').setAttribute('aria-pressed', k === open ? 'true' : 'false');
         li.classList.toggle('on', k === open);
       });
       root.classList.toggle('diff', ch); $('.sim-ref').hidden = !ch;
@@ -135,9 +135,8 @@
       if (st.view) s.push(T.view[1]);
       if (window.SIM.dock) window.SIM.dock(s.join(lang === 'en' ? ' · ' : '・'));
     }
-    // 管区を押した時: その管区の12か月（選んだ月が直近12か月の中なら直近12か月・前なら選んだ月までの12か月）
+    // 毎月の棒グラフ（いつも出す）: 選んでいる管区の12か月（選んだ月が直近12か月の中なら直近12か月・前なら選んだ月までの12か月）
     function detail() {
-      if (open < 0) { det.hidden = true; return; }
       var n = D.months.length, mi = D.months.indexOf(st.ym), end = mi >= n - 12 ? n - 1 : mi, from = Math.max(0, end - 11), ms = D.months.slice(from, end + 1);
       var X = ms.map(function (m) { return calc(D.data[m][open], st.m, st.ng, st.view); }), sum = 0, top = 0, bot = 0;
       X.forEach(function (x) { sum += x.t; top = Math.max(top, x.t); bot = Math.min(bot, x.t); });
@@ -154,25 +153,33 @@
           if (rnd(L[j]) >= 0) { h += '<i style="bottom:' + p + '%;height:' + H(L[j]) + '%;background:' + (x.s ? COL[j] : NET) + '"></i>'; p += H(L[j]); }
           else if (bot < 0) { ng -= H(-L[j]); h += '<i style="bottom:' + ng + '%;height:' + H(-L[j]) + '%;background:' + (x.s ? COL[j] : NET) + '"></i>'; }
         }
-        var m = +ms[k].slice(5), y = ms[k].slice(0, 4), lab = lang === 'en' ? MN[m - 1].slice(0, 3) : m + '月';
+        var m = +ms[k].slice(5), y = ms[k].slice(0, 4), lab = lang === 'en' ? MN[m - 1].slice(0, 3) : m + '<span>月</span>';
         return '<li class="' + (ms[k] === st.ym ? 'on ' : '') + (show.indexOf(k) >= 0 ? 'k' : '') + '"><button type="button" data-ym="' + ms[k] + '" aria-label="' + ymL(ms[k]) + ' ' + money(x.t) + '"><b>' +
           (rnd(x.t) < 0 ? '−' : '') + (lang === 'en' ? (Math.abs(rnd(x.t)) / 100).toFixed(1) : comma(Math.abs(rnd(x.t)))) + '</b><span class="p">' + h + '</span><em>' + lab + '</em><small>' + (k === 0 || m === 1 ? y : '') + '</small></button></li>';
       }).join('');
       var big = Math.abs(rnd(sum)), oku = lang === 'en' ? money(sum) : (sum < 0 ? '−' : '') + (big >= 10000 ? Math.floor(big / 10000) + (lang === 'ja' ? '億' : '亿') : '') + comma(big % 10000) + (lang === 'ja' ? '万円' : '万日元');
       var q = '?area=' + window.SIM.AREAS[open] + '&ym=' + st.ym;
       det.innerHTML = '<div class="h"><p class="t">' + fill(st.view ? T.det_net : T.det, { a: names[open] }) + '<small>' + fill(T.det_s, { r: ymL(ms[0]) + (lang === 'en' ? ' to ' : '〜') + ymL(ms[ms.length - 1]) }) + '</small></p>' +
-        '<p class="sum">' + (ms.length === 12 ? T.det_sum : fill(T.det_n, { n: ms.length })) + '<b>' + oku + '</b></p><button type="button" class="sim-btn sim-close">× ' + T.close_b + '</button></div>' +
+        '<p class="sum">' + (ms.length === 12 ? T.det_sum : fill(T.det_n, { n: ms.length })) + '<b>' + oku + '</b></p></div>' +
         '<ol class="sim-cols" style="--z:' + z + '%">' + cols + '</ol>' +
         (open === 7 && (st.m.charAt(1) === '1' || st.m.charAt(2) === '1') ? '<p class="sim-why">' + T.shikoku + '</p>' : '') + '<div class="go"><span>' + fill(T.go, { a: names[open] }) + '</span>' +
         LINKS.map(function (l, k) { return '<a class="sim-btn" target="_top" href="' + base + l + q + '">' + T.go_l[k] + ' →</a>'; }).join('') + '</div>';
       det.hidden = false;
     }
-    function set(o, keep) { for (var k in o) st[k] = o[k]; if (o.ym && !keep) window.SIM.set({ ym: o.ym }); draw(); }
+    // 選んだ物は、この訪問の間 覚える（札を行き来しても、どの入口から来ても、同じ画面になる）
+    function keep() { window.SIM.keep({ m: st.m === '11111' ? '' : st.m, ng: st.ng ? '' : '0', v: st.view ? 'net' : '' }); }
+    function set(o) { for (var k in o) st[k] = o[k]; if (o.ym) window.SIM.set({ ym: o.ym }); keep(); draw(); }
+    // 管区をまだ選んでいない時の棒グラフ: いまの選び方で、いちばん多い管区
+    function most() {
+      var b = 0, v = D.data[st.ym].map(function (a) { return calc(a, st.m, st.ng, st.view).t; });
+      v.forEach(function (x, k) { if (x > v[b]) b = k; });
+      return b;
+    }
     function pick(i, scroll) {
-      open = open === i && scroll !== 'keep' ? -1 : i;
-      if (open >= 0) window.SIM.set({ area: open });
+      open = i;
+      window.SIM.set({ area: open });
       draw();
-      if (open >= 0 && scroll === true) {
+      if (scroll === true) {
         var r = det.getBoundingClientRect();
         if (r.top > innerHeight - 220) det.scrollIntoView({ block: 'nearest', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
       }
@@ -180,8 +187,7 @@
     function url() {
       var s = [];
       s.push('ym=' + st.ym);
-      if (open >= 0) s.push('area=' + window.SIM.AREAS[open]);
-      if (st.m !== '11111') s.push('m=' + st.m);
+      s.push('area=' + window.SIM.AREAS[open], 'm=' + st.m);      // m はいつも書く（受け取った人の覚えている選び方と混ざらない）
       if (!st.ng) s.push('ng=0');
       if (st.view) s.push('v=net');
       return location.origin + location.pathname + '?' + s.join('&') + '#' + root.id;
@@ -197,7 +203,7 @@
         var n = b.parentNode.getAttribute('data-seg'), i = +b.getAttribute('data-v');
         set(n === 'preset' ? { m: PRE[i] } : n === 'ng' ? { ng: i === 0 } : { view: i });
       });
-      $('.sim-reset').addEventListener('click', function () { st = first(); open = -1; prev = null; window.SIM.set({ ym: '', area: -1 }); draw(); flash(); $('.sim-prev').focus(); });
+      $('.sim-reset').addEventListener('click', function () { st = first(); open = most(); prev = null; window.SIM.set({ ym: '', area: -1 }); keep(); draw(); flash(); $('.sim-prev').focus(); });
       // 市場の説明は、触れた（か、キーで選んだ）時に板の中の決まった1か所に出す
       var tip = $('.sim-tipl'), say = function (b) { var n = b && q1(b, '.n').textContent, t = b && q1(b, '.s').textContent; tip.textContent = b ? n + (lang === 'en' ? ': ' : '＝') + t : T.wait; };
       sws.forEach(function (b) {
@@ -213,7 +219,6 @@
       rows.forEach(function (li, k) { q1(li, 'button').addEventListener('click', function () { pick(k, true); }); });
       $('.sim-map').addEventListener('click', function (e) { var g = e.target.closest('[data-i]'); if (g) pick(+g.getAttribute('data-i'), true); });
       det.addEventListener('click', function (e) {
-        if (e.target.closest('.sim-close')) { var k = open; open = -1; draw(); q1(rows[k], 'button').focus(); return; }
         var b = e.target.closest('button[data-ym]');
         if (b) { var ym = b.getAttribute('data-ym'); set({ ym: ym }); var nb = det.querySelector('button[data-ym="' + ym + '"]'); if (nb) nb.focus(); }
       });
@@ -225,10 +230,12 @@
       st = first();
       var s = window.SIM.get();
       if (s.ym && D.months.indexOf(s.ym) >= 0) st.ym = s.ym;
-      if (/^[01]{5}$/.test(param('m'))) st.m = param('m');
-      if (v3 && param('ng') === '0') st.ng = false;
-      if (v3 && param('v') === 'net') st.view = 1;
-      if (param('area') && s.area >= 0) open = s.area;
+      // 住所に m が在れば住所だけ・無ければ、この訪問で前に選んだ物
+      var o = /^[01]{5}$/.test(param('m')) || param('ng') || param('v') ? { m: param('m'), ng: param('ng'), v: param('v') } : window.SIM.kept();
+      if (/^[01]{5}$/.test(o.m)) st.m = o.m;
+      if (v3 && o.ng === '0') st.ng = false;
+      if (v3 && o.v === 'net') st.view = 1;
+      open = s.area >= 0 ? s.area : most(); keep();
       $('.sim-gn').hidden = $('.sim-gv').hidden = !v3; root.classList.toggle('v3', v3);
       bind(); draw();
       root.setAttribute('data-ready', '1');

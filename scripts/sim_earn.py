@@ -43,6 +43,7 @@ NET = "#B0247E"                                       # 手元に残る額の棒
 BASE_PATH = {"ja": "/column-bess-earnings", "en": "/en/column-bess-earnings", "zh": "/zh-column-bess-earnings"}
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from lab_name import NAME  # noqa: E402  見せる名前の元
+from eprx_credit import credit  # noqa: E402  取引所が示した決まりの出典の字
 HOME = {"ja": ("ホーム", "/"), "en": ("Home", "/en"), "zh": ("首页", "/zh")}
 MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
@@ -86,12 +87,12 @@ W = {
         how="数え方（この額の決まりと出どころ）", see="結果を見る",
         cap="管区ごとの、1か月の売上", sub="当社の計算・2MW・8MWh の蓄電所1基・料金を引く前・税抜",
         cap_net="管区ごとの、1か月の手元に残る額", sub_net="当社の計算・2MW・8MWh の蓄電所1基・送電の料金、再エネ賦課金、取引所の手数料、止まる日の分を引いた後・税抜",
-        lg="色が濃いほど多い", bars_h="管区を押すと、毎月の額が下に開きます", diff_h="全部の市場との差", ref="黒い線＝全部の市場に出した時の額",
-        det="{a}の、毎月の売上", det_net="{a}の、毎月の手元に残る額", det_s="上で選んだ市場のまま・{r}・単位は万円", det_sum="12か月の合計", det_n="{n}か月の合計", close_b="閉じる",
+        lg="色が濃いほど多い", bars_h="管区を押すと、下の毎月の棒グラフがその管区に替わります", diff_h="全部の市場との差", ref="黒い線＝全部の市場に出した時の額",
+        det="{a}の、毎月の売上", det_net="{a}の、毎月の手元に残る額", det_s="上で選んだ市場のまま・{r}・単位は万円", det_sum="12か月の合計", det_n="{n}か月の合計",
         go="{a}を、ほかの図で見る", go_l=["毎月", "1日", "中身"], minus="−",
         note="市場は、一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品・卸電力市場・容量市場です。待機を売るだけで、待機中は電気を出さなかった場合の額です（卸電力市場の充電と放電は入っています）。"
              "容量市場は、その月の年度の値段で落札した場合の額（月{c0}〜{c1}万円）です。2026年3月13日までは待機の申し込みが3時間ごとでした。選んだ市場は、足して良くなる日だけ使います。",
-        src="出典: 電力需給調整力取引所・日本卸電力取引所・電力広域的運営推進機関の公表データから当社が集計",
+        src="出典: " + credit("ja") + "。日本卸電力取引所・電力広域的運営推進機関の公表データも合わせて集計",
         aria="日本地図と棒の図。{m}の1か月の額を管区ごとに示す。{vals}。", err="数を読めませんでした。頁を開き直してください。", noscript="",
     ),
     "en": dict(
@@ -106,7 +107,7 @@ W = {
         ng_ok="Paid for standby even while charging",
         reset="Reset", copy="Copy a link to this view", copied="Copied",
         ans="{m}: <b>{a}</b> earns the most, <strong>{v} a month</strong>", ans_net="{m}: <b>{a}</b> keeps the most, <strong>{v} a month</strong>",
-        ans_tie="{m}: <b>{a}</b> are almost level, at around <strong>{v} a month</strong>", ans_net_tie="{m}: <b>{a}</b> keep almost the same amount, around <strong>{v} a month</strong>", sep=[", ", " and "],
+        ans_tie="{m}: <b>{a}</b> lead, at about <strong>{v} a month</strong>", ans_net_tie="{m}: <b>{a}</b> keep the most, about <strong>{v} a month</strong>", sep=[", ", " and "],
         pre_s=["", "", "about the first 3 months"],
         ws="This is how a plant earns until it joins the balancing market (about 3 months after completion by our estimate; it depends on how the procedures go). Plants earn very little in their first 1–3 weeks, and in some cases the first month came to about 60% of this amount.",
         real="Operating plants have earned less than this calculation: in the middle month, about 70% of our figure for the same markets.", real_s="That includes months not shown in the accuracy-check chart, such as the first months of operation.", real_l="See the accuracy check",
@@ -116,12 +117,12 @@ W = {
         how="How this is counted, and sources", see="See the result",
         cap="Monthly revenue by area", sub="Our calculation · one 2MW / 8MWh battery · before charges · excluding tax",
         cap_net="Money left in hand per month, by area", sub_net="Our calculation · one 2MW / 8MWh battery · after grid charges, the renewable levy, exchange fees and days out of service · excluding tax",
-        lg="Darker = more", bars_h="Tap an area to see it month by month", diff_h="vs all markets", ref="Black line = selling in every market",
-        det="{a}: revenue month by month", det_net="{a}: money left in hand month by month", det_s="With the markets chosen above · {r} · ¥ million", det_sum="12-month total", det_n="{n}-month total", close_b="Close",
+        lg="Darker = more", bars_h="Tap an area to switch the monthly chart below", diff_h="vs all markets", ref="Black line = selling in every market",
+        det="{a}: revenue month by month", det_net="{a}: money left in hand month by month", det_s="With the markets chosen above · {r} · ¥ million", det_sum="12-month total", det_n="{n}-month total",
         go="See {a} in other charts", go_l=["Monthly", "Day", "Mix"], minus="−",
         note="Markets: Primary, Secondary 2, Tertiary 1, Tertiary 2 and composite reserve products, the wholesale market and the capacity market. The figures assume the battery only sells standby and is not asked to deliver power while on standby (wholesale charging and discharging are included). "
              "The capacity market is added as the amount for a plant that won at the price for the fiscal year of that month (¥{e0}M–¥{e1}M a month). Until March 13, 2026, standby was offered in 3-hour blocks. A market you choose is used only on days when adding it helps.",
-        src="Source: aggregated by ScienceX from data published by the Electric Power Reserve Exchange, the Japan Electric Power Exchange and the Organization for Cross-regional Coordination of Transmission Operators",
+        src="Source: " + credit("en") + " Data published by the Japan Electric Power Exchange and the Organization for Cross-regional Coordination of Transmission Operators is also used",
         aria="Map of Japan and bar chart of the monthly amount by area for {m}. {vals}.", err="Could not load the figures. Please reload the page.", noscript="",
     ),
     "zh": dict(
@@ -146,12 +147,12 @@ W = {
         how="计算方法（金额的规则和来源）", see="查看结果",
         cap="各分区每月的销售额", sub="本公司的计算・2MW・8MWh 的储能电站1座・扣除费用之前・不含税",
         cap_net="各分区每月的到手金额", sub_net="本公司的计算・2MW・8MWh 的储能电站1座・扣除输电费用、可再生能源附加费、交易所手续费和停机日之后・不含税",
-        lg="颜色越深，金额越多", bars_h="点击分区，下面会展开每个月的金额", diff_h="与全部市场的差", ref="黑线＝参加全部市场时的金额",
-        det="{a}每个月的销售额", det_net="{a}每个月的到手金额", det_s="按上面选择的市场・{r}・单位：万日元", det_sum="12个月合计", det_n="{n}个月合计", close_b="收起",
+        lg="颜色越深，金额越多", bars_h="点击分区，下面的每月柱状图会切换到该分区", diff_h="与全部市场的差", ref="黑线＝参加全部市场时的金额",
+        det="{a}每个月的销售额", det_net="{a}每个月的到手金额", det_s="按上面选择的市场・{r}・单位：万日元", det_sum="12个月合计", det_n="{n}个月合计",
         go="用其他图查看{a}", go_l=["每月", "一天", "构成"], minus="−",
         note="市场包括一次调频、二次调频②、三次备用①、三次备用②、复合商品、批发电力市场和容量市场。金额按只出售待命、待命期间不送出电力计算（批发电力市场的充放电计算在内）。"
              "容量市场按该月所属年度的价格中标计算（每月{c0}〜{c1}万日元）。2026年3月13日之前，待命按每3小时申报。所选的市场，只在加进来以后成绩变好的日子使用。",
-        src="来源：本公司根据电力供需调整力交易所、日本批发电力交易所、电力广域运营推进机关的公布数据汇总",
+        src="来源：" + credit("zh") + "。并使用日本批发电力交易所、电力广域运营推进机关的公布数据",
         aria="日本地图和条形图。按分区表示{m}1个月的金额。{vals}。", err="无法读取数字，请重新打开页面。", noscript="",
     ),
 }
@@ -206,7 +207,7 @@ def tabs(lang, cur="", cls="sim-tabs"):
             li.append('<li class="sim-tabs-sep"><span>%s</span></li>' % esc(ABOUT[lang]))
         here = ' aria-current="page"' if suf == cur else ""
         li.append('<li%s><a class="sim-tab" target="_top" href="%s%s" data-sim-link style="--c:%s;--cd:%s;--cl:%s"%s><span class="sim-tab-i">%s</span><span class="sim-tab-t">%s</span></a></li>'
-                  % (' class="sim-tabs-sub"' if k >= NTOOL else "", BASE_PATH[lang], suf, c, cd, tint(c), here, icon(ic), esc(names[j])))
+                  % (' class="sim-tabs-sub"' if k >= NTOOL else "", BASE_PATH[lang], suf, c, cd, tint(c), here, icon(ic), esc(names[j]).replace("計算の確かめ", "計算の<wbr>確かめ")))
     return '<nav class="%s" aria-label="%s"><ul>%s</ul></nav>' % (cls, attr(NAME[lang]), "".join(li))
 
 
@@ -414,12 +415,12 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
             wd = max(0.0, s[k]) / top * 100
             bars += '<i class="s" style="left:%.2f%%;width:%.2f%%;background:%s"></i>' % (pos, wd, COL[k])
             pos += wd
-        li.append('<li class="sim-row" data-i="%d"><button type="button" aria-expanded="false"><span class="nm">%s</span><span class="tr">%s<i class="ref" hidden></i></span>'
+        li.append('<li class="sim-row" data-i="%d"><button type="button" aria-pressed="false"><span class="nm">%s</span><span class="tr">%s<i class="ref" hidden></i></span>'
                   '<b class="v">%s</b><span class="d"></span></button></li>' % (i, esc(AREAS[i][LI[lang]]), bars, esc(money(vals[i], lang))))
     vals_t = ("、" if lang != "en" else "; ").join("%s %s" % (AREAS[i][LI[lang]], money(vals[i], lang)) for i in range(9))
     lg = "".join('<span><i style="background:%s"></i>%s</span>' % (COL[k], esc(w["mk"][k])) for k in range(5))
     text = {k: w[k] for k in ("ans", "ans_net", "ans_tie", "ans_net_tie", "sep", "shikoku", "low", "less", "more", "same", "pv_up", "pv_dn", "wait", "presets", "ng", "view", "mk", "g_ng", "cp", "few", "few_l", "none", "cap", "sub", "cap_net", "sub_net", "ng_why", "ng_ok", "det", "det_net", "det_s",
-                              "det_sum", "det_n", "go", "go_l", "copied", "copy", "close_b", "err", "aria")}
+                              "det_sum", "det_n", "go", "go_l", "copied", "copy", "err", "aria")}
     ans = answer(lang, ym, vals)
     low = w["low"].format(a=AREAS[lo][LI[lang]], v=money(vals[lo], lang))
     out = ['<figure class="c56fig sim-w sim-tool" id="%s" data-sim-tool data-lang="%s" data-src="/research/earnings/data.json" data-base="%s">' % (fig_id, lang, BASE_PATH[lang]),
@@ -431,8 +432,8 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
            '<div class="sim-out"><div class="sim-mapbox">%s<p class="sim-lg"><span>%s</span><i style="background:linear-gradient(90deg,#F9E3F0,#B0247E)"></i></p></div>' % (map_svg(lang, vals), esc(w["lg"])),
            '<div class="sim-bars"><p class="sim-bars-h">%s</p><p class="sim-keys">%s</p><ol class="sim-rows">%s</ol><p class="sim-ref" hidden><i></i>%s</p></div></div>'
            % (esc(w["bars_h"]), lg, "".join(li), esc(w["ref"])),
+           '<div class="sim-detail"></div>',      # 毎月の棒はいつも出す（中身は /sim-earn.js・中島さん 2026-12-27「この毎月の棒グラフほしい」）
            '<p class="sim-real"><b>%s</b> %s <a target="_top" href="%s-actuals">%s →</a></p>' % (esc(w["real"]), esc(w["real_s"]), BASE_PATH[lang], esc(w["real_l"])),
-           '<div class="sim-detail" hidden></div>',
            '<details class="sim-open sim-how"><summary>%s</summary><p class="c56ft">%s</p><p class="c56ft">%s</p><ul class="c56notes">%s</ul><p class="c56ft">%s</p></details>'
            % (open_summary(esc(w["how"]), lang), esc(note(lang, d)), esc(w["shikoku"]), "".join("<li>%s</li>" % esc(x) for x in HOW[lang]), esc(w["src"])),
            '<p class="sim-sr">%s</p>' % esc(w["aria"].format(m=ym_label(ym, lang), vals=vals_t)),
