@@ -181,7 +181,7 @@ def tool(S, lang, base=None):
              + g("in dy-m", S.lb(w["g_m"]) + pick("sim-ym", B["mons"], w["g_m"], W["prev"], W["next"]))
              + g("in dy-a", S.lb(w["g_a"]) + pick("sim-area", areas, w["g_a"], w["pa"], w["na"]))
              + g("dy-gm", S.lb(W["g_mkt"]) + S.seg("preset", W["presets"], cls="sim-preset") + '<div class="sim-sws">%s</div>' % "".join(S.switch(k, lang) for k in range(5)))
-             + g("sim-gn", S.lb(W["g_ng"], W["g_ng_s"]) + S.seg("ng", W["ng"]) + '<p class="sim-why"></p>')
+             + g("sim-gn", S.lb(W["s_ng"]) + S.seg("ng", {"ja": ["やる", "やらない"], "en": ["Yes", "No"], "zh": ["做", "不做"]}[lang]) + '<p class="sim-why"></p>')
              + g("dy-gk", S.lb(w["g_kind"]) + S.seg("kind", kinds, cls="two2"), True)
              + g("dy-gx", '<p class="sim-lb">%s<small>%s</small><b class="px-v"></b></p><div class="px-r"><button type="button" class="mi" aria-label="%s">−</button><input type="range" min="1" max="10" step="1" value="5" aria-label="%s"><button type="button" class="pu" aria-label="%s">＋</button></div>'
                  % (esc(w["g_price"]), esc(w["g_price_s"]), attr(w["p_minus"]), attr(w["g_price"]), attr(w["p_plus"])), True)
