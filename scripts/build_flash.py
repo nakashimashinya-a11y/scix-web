@@ -5454,7 +5454,7 @@ def c56map_html(d, lang):
 
 def c56note_plain(note, lang):
     """地図の「数の出し方」の注（作業域 make_map_part.py の meta の note＝COLUMN 56 と共用）を、頁の言葉にほどいて置き直す。
-    月の額（月113〜147万円）が読めなければ元の注のまま。「落札」「追加の値段」は、買われた・追加オークションの値段に。"""
+    月の額（月37〜179万円）が読めなければ元の注のまま。"""
     if not note:
         return note
     J = lang == "ja"
@@ -5463,9 +5463,9 @@ def c56note_plain(note, lang):
         return note
     if J:
         return ("需給調整市場（一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品）と卸電力市場の全部に出し、待機を売るだけで、実際には電気を出さなかった場合の額です。"
-                "容量市場（4年先の電気の供給力を買う市場）は、どの月も、2027年度向けの追加オークションの値段で買われた場合の額（月%s）を足しています。" % m.group(1))
+                "容量市場（何年も先の電気の供給力を買う市場）は、その月の年度（4月〜翌年3月）の値段で落札した場合の額（月%s）を足しています。" % m.group(1))
     return ("The balancing market (Primary, Secondary 2, Tertiary 1, Tertiary 2 and composite products) and the wholesale market are all used, selling standby only and never actually delivering power. "
-            "The capacity market (which buys supply capacity four years ahead) is included at the amount you would receive if bought at the price of the additional auction for fiscal 2027 (¥%s a month), the same in every month." % m.group(1))
+            "The capacity market (which buys supply capacity years ahead) is included at the amount you would receive if you won at the price for the fiscal year of that month, April to March (¥%s a month)." % m.group(1))
 
 
 def c56_lead(rev):
