@@ -441,7 +441,7 @@
   // 頁の図に出ている管区。図2（-areas）の管区の札・図（-day＝蓄電所の1日）の管区の札・毎朝の頁の「ひと目で」の管区の札（どれも決まった順に9つ）
   function figureArea() {
     if (PAGE === 'col') {
-      var ar = document.querySelectorAll('#f56-year .mc button.ar'), ab = document.querySelectorAll('#f56-day .abs button.ab');
+      var ar = document.querySelectorAll('#f56-year button.ar'), ab = document.querySelectorAll('#f56-day button.ab');
       return ar.length === AREAS.length ? pressedOf(ar) : ab.length === AREAS.length ? pressedOf(ab) : -1;
     }
     var on = document.querySelector('#easy .fl-ez-area button[aria-pressed="true"]');
@@ -496,15 +496,16 @@
           if (i >= 0 && i < AREAS.length) set(i, true);
         });
       }
-      var ar = document.querySelectorAll('#f56-year .mc button.ar');
+      var ar = document.querySelectorAll('#f56-year button.ar');
       if (ar.length === AREAS.length) {
         for (var k = 0; k < ar.length; k++) (function (i) { ar[i].addEventListener('click', function () { set(i, true); }); })(k);
       }
       // 図（-day）の管区の札: 図は月のデータを読み終えてから替わる（?a=・前に選んだ管区で開いた時も、帯より後に替わる事がある）＝押されている札の替わりを見る
-      var abs = document.querySelector('#f56-day .abs');
+      var day = document.getElementById('f56-day'), abs = day && day.querySelector('button.ab');
+      if (abs) abs = abs.parentNode;
       if (abs && abs.querySelectorAll('button.ab').length === AREAS.length) {
-        var picked = false;   // 読み手が札を押した後の替わりだけ、持ち越す管区として覚える
-        abs.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('button.ab')) picked = true; });
+        var picked = false;   // 読み手が札・地図・管区の棒を押した後の替わりだけ、持ち越す管区として覚える
+        day.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('button.ab,.sim-map [data-i]')) picked = true; }, true);
         watch(abs, function (b) { var i = parseInt(b.getAttribute('data-i'), 10); if (i >= 0 && i < AREAS.length) set(i, picked); });
       }
       return;
