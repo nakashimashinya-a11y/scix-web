@@ -1669,6 +1669,54 @@ nav.sxfoot a.sxf-a[aria-current="page"] .sxb{background:var(--c);color:#fff}
 @media(max-width:600px){nav.sxfoot{margin:36px 0 32px;padding:16px 12px 12px;border-radius:14px}nav.sxfoot ul{grid-template-columns:1fr;gap:6px}nav.sxfoot a.sxf-next{gap:11px;padding:12px 12px 12px 10px}nav.sxfoot a.sxf-next .sxb{width:42px;height:42px}nav.sxfoot .sxf-t{font-size:15.5px}nav.sxfoot .sxf-ar{font-size:24px}nav.sxfoot p.sxf-lb{font-size:13px}}
 @media print{nav.sxfoot{display:none}}
 
+/* --- 9. 残りの押す所・選ぶ所（2026-12-27・全部の頁を数えて残っていた物） ---
+   1行だけで立つ「→」の行き先はボタンに。文の途中・一覧・目次・出典のリンクは、読む物なのでリンクのまま。
+   手で書く頁で同じ形にしたい時は、a に class="bt-go" を付ける。 */
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go){display:inline-flex!important;align-items:center;gap:8px;min-height:44px;max-width:100%;box-sizing:border-box;margin:0;padding:7px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-family:var(--m-cjk);font-size:14.5px!important;line-height:1.5!important;font-weight:800!important;letter-spacing:0!important;text-align:left;text-decoration:none!important;overflow-wrap:anywhere;word-break:auto-phrase;text-wrap:pretty;opacity:1}
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go):hover{background:#EAF1FF!important}
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go):active{transform:translateY(2px)}
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go):focus-visible{outline:3px solid #C2560A!important;outline-offset:2px}
+html body .cta .cta-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+html body .cta .container p.cta-sub>a{display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;margin:0!important;padding:7px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-size:14.5px;line-height:1.5;font-weight:800;text-align:left;text-decoration:none!important}
+html body .cta .container p.cta-sub>a:hover{background:#EAF1FF}
+html body .cta .container p.cta-sub>a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+html body .pr-back{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px}
+html body .strength-card>a{margin-top:12px}
+html body .hero-self>a{margin-bottom:8px}
+html body .bt-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* とても狭い画面（英語・350px まで）で更新日が次の行に送られた時、行の頭の縦線を出さない */
+@media(max-width:350px){html:lang(en) body .sim-top .header-upd{margin-left:-.75em;clip-path:inset(0 0 0 .45em)}}
+/* 頁の中の行き先の札（報道資料室・ナレッジの入口・連載のタブ） */
+html body .container ul.nr-toc{gap:9px 9px!important}
+html body .container ul.nr-toc a{display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;padding:6px 14px!important;border:2px solid #7EA2EE!important;border-radius:12px!important;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-size:14px!important;line-height:1.4;font-weight:800;text-decoration:none!important}
+html body .container ul.nr-toc a:hover{background:#EAF1FF}
+html body .container ul.nr-toc a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+html body .kt nav.kt-doors a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;border:2px solid #7EA2EE;border-radius:12px;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-weight:800}
+html body .kt nav.kt-doors a:hover{background:#EAF1FF}
+html body .kt nav.kt-doors a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+html body .strength-num.num-wide{width:auto!important;padding:0 16px!important;border-radius:999px!important;white-space:nowrap;display:inline-flex!important;align-items:center}
+nav.sxtabs a.sxa{min-height:44px;box-sizing:border-box}
+/* 書類を落とすリンク（箇条の中の1行）と、管区ごとの小さなグラフの題（押すと管区の頁） */
+html body .article-body :is(li,p)>a[download]{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;max-width:100%;box-sizing:border-box;margin:3px 0;padding:6px 14px 6px 12px!important;border:2px solid #7EA2EE!important;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-weight:800;line-height:1.5;text-decoration:none!important}
+html body .article-body :is(li,p)>a[download]::before{content:"";flex:none;width:17px;height:17px;background:#1D4ED8;-webkit-mask:var(--bt-dl) center/contain no-repeat;mask:var(--bt-dl) center/contain no-repeat}
+html body .article-body :is(li,p)>a[download]:hover,html body .rd-sm figcaption a:hover{background:#EAF1FF!important}
+html body .article-body :is(li,p)>a[download]:focus-visible,html body .rd-sm figcaption a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+html body .rd-sm figcaption a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:4px 14px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;text-decoration:none!important}
+html body .rd-sm figcaption a::after{content:"→";margin-left:7px}
+/* 問い合わせのフォーム: 選ぶ欄は青い枠と下向きの印、エリアは押すと塗りになる札 */
+html body :is(.form-group,.ik-block,.ik-row) select{-webkit-appearance:none;appearance:none;min-height:48px;padding:10px 38px 10px 14px!important;border:2px solid #7EA2EE!important;border-radius:12px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D4ED8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") right 13px center/16px no-repeat!important;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1F2A48;font-size:16px;font-weight:700;cursor:pointer}
+html body :is(.form-group,.ik-block,.ik-row) select:hover{border-color:#1D4ED8!important}
+html body :is(.form-group,.ik-block,.ik-row) select:focus-visible{outline:3px solid #C2560A!important;outline-offset:2px}
+html body .bt-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px}
+html body .bt-areas label{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;box-sizing:border-box;margin:0;padding:6px 8px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8;font-size:15px;line-height:1.3;font-weight:800;letter-spacing:0;cursor:pointer}
+html body .bt-areas label:hover{background:#EAF1FF}
+html body .bt-areas input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+html body .bt-areas label:has(input:checked){background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+html body .bt-areas label:has(input:checked)::before{content:"✓"}
+html body .bt-areas label:focus-within{outline:3px solid #C2560A;outline-offset:2px}
+html body label.consent{align-items:center;min-height:44px;cursor:pointer}
+html body label.consent input{width:24px;height:24px;margin:0;cursor:pointer}
+
 /* ======================================================
    売上シミュレーションの操作の部品（sim-）— 2026-12-27
    中島さん「全体的に地味な部品で全然わからない。いまは解析ツールになっているから、解析ツールのボタンとして配置してくれ」。
@@ -1741,7 +1789,9 @@ nav.sim-tabs.more-l::before{left:0;background:linear-gradient(90deg,#fff 20%,rgb
 .sim-ws[hidden]{display:none}
 .sim-real{margin:0 0 12px!important;padding:0 4px;font-size:13.5px;line-height:1.7;color:#24304A}
 .sim-real b{font-weight:800}
-.sim-real a{font-weight:700;white-space:nowrap}
+figure .sim-real a,figure .sim-ans .c a{font-weight:700;white-space:nowrap;color:var(--sim-blue)!important;text-decoration:underline;text-underline-offset:3px}
+.sim-ans .c{margin-top:5px!important;padding-top:5px;border-top:1px dashed #F2C27A;font-size:13.5px;line-height:1.7;color:#24304A}
+.sim-ans .c[hidden]{display:none}
 /* 管区の9枚（つながった形のまま、狭い画面では5枚ずつの2段） */
 .sim-seg.sim-areas>button{padding:5px 13px}
 @media(max-width:700px){.sim-seg.sim-areas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;box-shadow:none;background:none}.sim-seg.sim-areas>button{margin:0;border-radius:10px;padding:4px 2px;font-size:14px;box-shadow:0 3px 0 rgba(29,78,216,.16)}.sim-seg.sim-areas>button[aria-pressed="true"]::before{content:none!important}html[lang="en"] .sim-seg.sim-areas>button{font-size:12.5px}}
@@ -1983,6 +2033,6 @@ ol.sim-plan-l>li:nth-child(even){background:#FAFCFF}
 .sim-plan-n{margin:10px 0 0!important;font-size:13px;line-height:1.75;color:#4A5568}
 .sim-plan-go{margin:12px 0 0!important}
 @media(max-width:1000px){.sim-plan-ax{display:none}ol.sim-plan-l>li{grid-template-columns:minmax(0,1fr);gap:8px}.sim-plan .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.sim-plan .k{margin:0}.sim-plan .tk{margin:0;min-height:42px}.sim-plan .tk .ln{top:10px}.sim-plan .tk .yr{display:flex;position:absolute;left:0;right:0;bottom:0}.sim-plan .tk .yr i{border-left:0;font-size:11.5px}.sim-plan-u{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){body .article-header.c56head.sim-top,body .article-header.c56head.sim-top.sim-wide{padding:6px 14px 0!important;width:auto!important}body nav.sim-tabs~nav[data-scix-breadcrumb],body nav.sim-tabs~nav[data-scix-breadcrumb]:has(+.sim-wide){width:auto!important;padding:10px 14px 0!important}body .article-header.c56head.sim-top .header-upd{border:0!important;padding-left:0!important}body .article-header.c56head.sim-top .sim-intro{font-size:14px!important}.sim-plan{width:auto;margin:10px 12px 0}ol.sim-plan-l>li{padding:11px 11px 12px}.sim-h2#where{width:auto;padding:0 14px;margin-top:30px}.sim-plan-go .sim-btn{width:100%}}
+@media(max-width:700px){body .article-header.c56head.sim-top,body .article-header.c56head.sim-top.sim-wide{padding:6px 14px 0!important;width:auto!important}body nav.sim-tabs~nav[data-scix-breadcrumb],body nav.sim-tabs~nav[data-scix-breadcrumb]:has(+.sim-wide){width:auto!important;padding:10px 14px 0!important}body .article-header.c56head.sim-top .header-upd{border:0!important;padding-left:0!important}body .article-header.c56head.sim-top .header-meta::before{content:"";order:1;flex-basis:100%;height:0}body .article-header.c56head.sim-top .header-meta>:is(.header-date,.header-upd){order:2}body .article-header.c56head.sim-top .sim-intro{font-size:14px!important}.sim-plan{width:auto;margin:10px 12px 0}ol.sim-plan-l>li{padding:11px 11px 12px}.sim-h2#where{width:auto;padding:0 14px;margin-top:30px}.sim-plan-go .sim-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){[class*="sim-"],[class*="sim-"]::after,.sim-row .tr i.s,.sim-map .sim-a{transition:none!important}}
 @media print{.sim-panel{display:none!important}}
