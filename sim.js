@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var AREAS = ['hokkaido', 'tohoku', 'tokyo', 'chubu', 'hokuriku', 'kansai', 'chugoku', 'shikoku', 'kyushu'];
-  var K = { area: 'scix-earn-area', ym: 'scix-sim-ym', m: 'scix-sim-m', ng: 'scix-sim-ng', v: 'scix-sim-v' };
+  var K = { area: 'scix-earn-area', ym: 'scix-sim-ym', m: 'scix-sim-m', ng: 'scix-sim-ng', v: 'scix-sim-v', day: 'scix-sim-day' };
   var MN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
   function store(k, v) { try { if (v) sessionStorage.setItem(K[k], v); else sessionStorage.removeItem(K[k]); } catch (e) { /* 覚えられなくても図はそのまま */ } }
   function read(k) { try { return sessionStorage.getItem(K[k]) || ''; } catch (e) { return ''; } }
@@ -34,9 +34,9 @@
       if ('ym' in o) store('ym', okM(o.ym || ''));
       links();
     },
-    // 選んだ市場（m＝5桁の入切）・ネガポジ（ng）・見る額（v）も、この訪問の間 覚える（①と③が使う。空の字＝はじめの形）
+    // 選んだ市場（m＝5桁の入切）・ネガポジ（ng）・見る額（v）も、この訪問の間 覚える（①と③が使う。空の字＝はじめの形）。day＝③で見ていた日・見方・30分・値段（住所の印の形のまま。ほかの札へ行って戻っても、同じ画面）
     keep: function (o) { for (var k in o) store(k, o[k]); },
-    kept: function () { return { m: read('m'), ng: read('ng'), v: read('v') }; },
+    kept: function () { return { m: read('m'), ng: read('ng'), v: read('v'), day: read('day') }; },
     links: links
   };
   links();
