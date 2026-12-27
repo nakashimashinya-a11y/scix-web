@@ -1,8 +1,8 @@
 // 市場リサーチの「選んで見る」頁を、本物の Chrome（ヘッドレス）で開いて確かめる試験（2026-12-27）。
 // 中島さん「NotePC考えると、左にメニューがあったほうが良くない。縦だと狭いよね…切り替えながら結果見るから重要」＝選ぶ所と結果が、下へ動かさずに一緒に見えるかを見張る。
 //   node scripts/selftest_research_tools.mjs        ONLY=flash（か calc・tool）…1つの頁だけ   SHOTS=/dir …画像も撮る   （Chrome が無ければ飛ばす）
-// 見ること: ①5つのPCの画面で、条件の板が全部・結果の頭が見え、横にはみ出さず、台本の誤り0 ②全部のボタンで、結果の数が頁の元の数字（JSON）と同じ・画面が動かない
-//   ③「くわしく」でも、選んだ物が効く段の間だけ板が付いてくる・図を押すと板も替わる ④スマホの引き出し（上40%に結果が残る） ⑤キーボードだけで選べる ⑥台本が動かない時 ⑦住所の印・戻す・リンクを写す
+// 見ること: ①PCの画面で、選ぶ所・答え・図2つ・なぜの文が下へ動かさずに見える ②全部の選び方で、数が頁の元の数字（JSON）と同じ・目盛りと色が動かない ③焼いた絵と台本の絵が同じ
+//   ④「くわしく」は押した段だけ・印で来ればその段 ⑤スマホの並びと字の大きさ ⑥キーボードだけで選べる ⑦台本が動かない時
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -56,63 +56,85 @@ const sign = (f) => createHash('md5').update(fs.readFileSync(path.join(ROOT, f))
 const PC = [[1280, 590], [1280, 660], [1366, 625], [1536, 730], [1920, 940]], SP = [[390, 760], [375, 560]];
 const jobs = [];
 
-// ---- 見通し（/research/flash・日英）
+// ---- 見通し（/research/flash・日英）: 答え1つ・選ぶ所は左の1列・図は2つ（地図と折れ線）・なぜの文。残りは「くわしく見る」
+const LINE = `const Z=JSON.parse(q('#fl-area-data').textContent).ez,V=Z.v,f2=(v)=>v.toFixed(2),lab=()=>qa('.fl-line text.ax').filter((t)=>!t.textContent.startsWith('▲')).map((t)=>t.textContent).join(),hues=()=>qa('.sim-map .sim-a').map((g)=>g.getAttribute('fill')).join();`;
 for (const [l, url] of [['ja', '/research/flash'], ['en', '/en/research/flash']]) {
   if (process.env.ONLY && process.env.ONLY !== 'flash') break;
   const at = `[${url}] `, nm = `flash-${l}`;
   const html = fs.readFileSync(fileOf(url), 'utf8');
-  for (const f of ['sim.css', 'sim.js']) ok(at + f + ' の印が、いまのファイルの中身と同じ', html.includes(`"/${f}?v=${sign(f)}"`));
-  for (const [w, h] of PC) jobs.push(async () => {
+  for (const f of ['sim.css', 'sim.js', 'research.css', 'flash.js']) ok(at + f + ' の印が、いまのファイルの中身と同じ', html.includes(`"/${f}?v=${sign(f)}"`));
+  for (const [w, h] of [[1280, 720], [1366, 700], [1536, 730], [1920, 940], [800, 760]]) jobs.push(async () => {
     const p = await open(url, w, h);
-    const r = await p.ev(`const b=q('.sim-bd');return {over:document.documentElement.scrollWidth-innerWidth,board:y(b).bottom<=innerHeight&&b.scrollHeight<=b.clientHeight+1&&y(b).width>240,left:y(b).right<=y(q('#ez-tiles')).left,tiles:y(q('#ez-tiles')).bottom<=innerHeight,chart:y(q('#ez-chart svg')).top<innerHeight-150,all:y(q('#ez-chart svg')).bottom<=innerHeight,small:qa('#easy *').filter((e)=>e.offsetParent&&!e.closest('svg')&&[...e.childNodes].some((c)=>c.nodeType===3&&c.data.trim())&&parseFloat(getComputedStyle(e).fontSize)<11).map((e)=>e.outerHTML.slice(0,90))}`);
-    ok(at + `${w}×${h} で、条件の板・4つの数・9管区の図が、下へ動かさずに見える`, r.over <= 0 && r.board && r.left && r.tiles && r.chart && (h < 650 || r.all) && !r.small.length && !p.logs.length, JSON.stringify(r) + p.logs.join('/'));
+    const r = await p.ev(`const wide=innerWidth>=1024;return {over:document.documentElement.scrollWidth-innerWidth,pk:y(q('.sim-pk')).bottom<=innerHeight+1&&q('.sim-pk').scrollHeight<=q('.sim-pk').clientHeight+1&&y(q('.sim-pk')).right<=y(q('.sim-a1')).left+1,a:y(q('.sim-a1')).top>=44,map:y(q('.sim-map')).bottom<=innerHeight,line:!wide||y(q('.fl-line')).bottom<=innerHeight,why:!wide||y(q('.fl-w')).bottom<=innerHeight,one:qa('#easy svg').filter((x)=>x.getBoundingClientRect().height).length,
+      small:[...qa('#easy *,.sim-rail *,.fl-top *').filter((e)=>e.offsetParent&&!e.closest('svg')&&[...e.childNodes].some((c)=>c.nodeType===3&&c.data.trim())&&parseFloat(getComputedStyle(e).fontSize)<12).map((e)=>e.outerHTML.slice(0,90)),...qa('.fl-line text').filter((t)=>parseFloat(getComputedStyle(t).fontSize)*t.getScreenCTM().d<11.5).map((t)=>t.textContent)]}`);
+    ok(at + `${w}×${h} で、選ぶ所・答え・地図・折れ線・なぜの文が、下へ動かさずに見える`, r.over <= 0 && r.pk && r.a && r.map && r.line && r.why && r.one === 2 && !r.small.length && !p.logs.length, JSON.stringify(r) + p.logs.join('/'));
     await p.shot(`${nm}-${w}x${h}`); await p.close();
   });
-  jobs.push(async () => {   // 全部のボタン
-    const p = await open(url, 1280, 590);
-    const r = await p.ev(`const Z=JSON.parse(q('#fl-area-data').textContent).ez,bad=[],f2=(v)=>(Math.round(v*100)/100).toFixed(2);let k=0;
-      const see=(row,what)=>{k++;const t=q('#ez-tiles').textContent;if(row&&row[3]!=null&&!t.includes(f2(row[3])))bad.push(what);if(scrollY)bad.push('動いた '+what);};
-      for(const c of qa('.fl-ez-code button')){c.click();for(const a of qa('.fl-ez-area button')){a.click();const s=a.dataset.area;see((Z.e[c.dataset.code]||{})[s],c.dataset.code+' '+s);
-        if(a.getAttribute('aria-pressed')!=='true'||c.getAttribute('aria-pressed')!=='true'||qa('.fl-ez-area [aria-pressed=true]').length!==1)bad.push('印 '+s);if(!q('#ez-sel').textContent.includes(Z.short[c.dataset.code]))bad.push('名前 '+s);}}
-      q('[data-mk=j]').click();for(const a of qa('.fl-ez-area button')){a.click();see(Z.j[a.dataset.area],'j '+a.dataset.area);}const hid=!q('.fl-ez-code').offsetParent;const u=location.search;
-      const cut=qa('#ez-chart svg g').filter((g)=>{const R=g.querySelector('rect').getBBox();return [...g.querySelectorAll('text')].some((t)=>{const B=t.getBBox();return B.x<R.x-2||B.x+B.width>R.x+R.width+2;});}).length;
-      q('.sim-reset').click();return {k,bad,hid,u,cut,back:location.search,sel:q('#ez-sel').textContent,off:q('.sim-reset').disabled}`);
-    ok(at + '全部のボタン（種類×管区・卸×管区）で、数が元の数字と同じ・画面が動かない', r.k === 80 && !r.bad?.length && r.hid && /mk=j/.test(r.u) && /area=kyushu/.test(r.u), r);
-    ok(at + '卸の図の数字が、となりの枠に切られない', r.cut === 0, r.cut);
-    ok(at + '「戻す」で、はじめの形と住所に戻る', r.back === '' && r.off === true, r);
-    const c = await p.ev(`let got='';Object.defineProperty(navigator,'clipboard',{value:{writeText:(t)=>{got=t;return Promise.resolve();}},configurable:true});q('.fl-ez-area [data-area=tokyo]').click();q('.sim-copy').click();await nap(80);return [got,q('.sim-copy').textContent,document.querySelector('.fl-road a').getAttribute('href')]`);
-    ok(at + '「リンクを写す」と、売上ラボへの道に管区が入る', /\?area=tokyo$/.test(c[0]) && c[1].startsWith('✓') && /area=tokyo/.test(c[2]) && !p.logs.length, JSON.stringify(c) + p.logs.join('/'));
-    await p.close();
+  jobs.push(async () => {   // 焼いた絵と、台本の絵が同じ（数は1画素の10分の1まで）
+    const k = await open(url, 1366, 700, false), base = await k.ev(`return [q('.fl-line').outerHTML,q('.sim-map').outerHTML,q('.sim-a1').innerHTML.trim(),q('.sim-keys').innerHTML,q('.fl-w').innerHTML,qa('.sim-pk').every((e)=>!e.offsetHeight),document.documentElement.scrollWidth-innerWidth]`); await k.close();
+    const p = await open(url, 1366, 700);
+    const r = await p.ev(`const D=JSON.parse(q('#fl-area-data').textContent);window.flTop.day(D.today);const t=document.createElement('div');t.innerHTML=window.flTop.svg('1-0','all',660,372);return [t.firstChild.outerHTML,q('.sim-map').outerHTML,q('.sim-a1').innerHTML.trim(),q('.sim-keys').innerHTML,q('.fl-w').innerHTML]`);
+    const nums = (s) => s.match(/-?\d+(?:\.\d+)?/g).map(Number), text = (s) => s.replace(/-?\d+(?:\.\d+)?/g, '#');
+    ok(at + '焼いた折れ線と台本の折れ線が同じ', text(base[0]) === text(r[0]) && nums(base[0]).every((v, i) => Math.abs(v - nums(r[0])[i]) <= 0.11), [base[0].slice(0, 200), r[0]?.slice(0, 200)]);
+    ok(at + '焼いた地図・答え・色の見本・なぜの文と、台本の物が同じ', [1, 2, 3, 4].every((i) => base[i] === r[i]), [1, 2, 3, 4].filter((i) => base[i] !== r[i]).map((i) => [base[i].slice(0, 160), r[i].slice(0, 160)]));
+    ok(at + '台本が動かない時は、選ぶ所を出さず、答えと2つの図が残る', base[5] && base[6] <= 0, base.slice(5)); await p.close();
   });
-  jobs.push(async () => {   // くわしく: 段ごとの板
-    const p = await open(url + '?area=tokyo', 1280, 660);
-    const r = await p.ev(`q('#more').open=true;await nap(200);const b=q('.sim-bd'),o={};const st=()=>({use:b.parentNode.dataset.simUse,seen:y(b).top>=40&&y(b).bottom<=innerHeight+1,g:qa('.sim-bd .sim-g').filter((g)=>g.offsetParent).map((g)=>g.dataset.g).join(' ')});
-      await go('#grid',300);o.a=st();const c=q('.fl-ez-code [data-code="3-2"]'),t0=y(c).top;c.click();await nap(250);o.mv=Math.abs(y(c).top-t0);o.why=qa('.fl-wc').filter((e)=>!e.hidden).map((e)=>e.dataset.code).join();o.on=qa('.fl-cp.on').map((e)=>e.dataset.code).join();
-      await go('#why',300);q('.fl-wc:not([hidden]) .fl-wr[data-area="kansai"]').click();await nap(200);o.sync=[q('.fl-ez-area [aria-pressed=true]').dataset.area,q('.fl-an').textContent,location.search];o.b=st();
-      await go('#national',200);o.nat=y(b).bottom<44||y(b).top>innerHeight;await go('#jepx',400);o.j=st();await go('#schedule',400);o.s=st();await go('#columns',100);o.col=y(b).bottom<44||y(b).top>innerHeight;await go('#easy',0);o.e=st();return o`);
-    ok(at + '「くわしく」でも、選んだ物が効く段だけ板が付いてくる', r.a?.use === 'code area' && r.a.seen && r.a.g === 'code area' && r.b.seen && r.nat && r.j.use === 'area' && r.j.g === 'area' && r.j.seen && r.s.use === 'area' && r.s.seen && r.col && r.e.use === 'mk code area' && r.e.g === 'mk code area', r);
-    ok(at + '「くわしく」で種類を替えると、図の印と理由が替わり、押した所が動かない', r.mv <= 1 && r.why === '3-2' && r.on === '3-2', r);
-    ok(at + '理由の行を押すと、板も同じ管区に', r.sync?.[0] === 'kansai' && /area=kansai/.test(r.sync[2]) && !p.logs.length, JSON.stringify(r.sync) + p.logs.join('/'));
-    await p.close();
+  jobs.push(async () => {   // 全部の選び方: 数・目盛り・色
+    const p = await open(url, 1366, 700);
+    const r = await p.ev(`${LINE}document.documentElement.style.scrollBehavior='auto';const bad=[],ax={},seen={},today=window.flTop.state().today,add=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10),tom=add(today,1);let k=0;
+      const val=(c,s)=>{const K=c==='j'?V.j:V.e[c],R=K.a[s],n=(Date.parse(tom)-Date.parse(K.ld))/864e5;if(n<=0)return R[0][R[0].length-1+n];if(n===1&&R[1])return R[1][0];return undefined;};
+      const see=(c,s)=>{k++;const w=c+' '+s,any=[...window.SIM.AREAS,'all'].some((x)=>val(c,x)!==undefined),t=q('.sim-a1').textContent,v=val(c,s);if(any&&v!=null&&!t.includes(f2(v)))bad.push('答え '+w+' '+t);
+        const L=lab();ax[c]=ax[c]||L;if(ax[c]!==L)bad.push('目盛り '+w);const H=hues();seen[c]=seen[c]||H;if(seen[c]!==H)bad.push('地図の色 '+w);
+        qa('.sim-l').forEach((g)=>{const x=val(c,window.SIM.AREAS[+g.dataset.i]),z=g.querySelector('.v').textContent;if(any&&(x==null?z!=='—':!z.includes(f2(x))))bad.push('地図 '+w+' '+z);});
+        const n=q('.fl-w span').textContent;if(!n||/undefined|NaN/.test(q('#easy').textContent))bad.push('なぜ '+w);if(scrollY)bad.push('動いた '+w);if(!q('.sim-a.on')!==(s==='all'))bad.push('印 '+w);
+        const b=q('.fl-line').getBoundingClientRect();if(qa('.fl-line text').some((e)=>{const z=e.getBoundingClientRect();return z.left<b.left-1||z.right>b.right+1||z.top<b.top-1||z.bottom>b.bottom+1;}))bad.push('字が切れる '+w);};
+      const areas=['all',...window.SIM.AREAS],pickA=(s)=>s==='all'?q('.fl-ez-area button').click():window.flTop.state().cur.area===s||q('.sim-a[data-i="'+window.SIM.AREAS.indexOf(s)+'"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
+      const mm=window.matchMedia;window.matchMedia=(x)=>/reduced/.test(x)?{matches:true}:mm.call(window,x);      // 数を見る間は、線を動かさない
+      for(const c of qa('.fl-ez-code button')){c.click();for(const s of areas){pickA(s);see(c.dataset.code,s);}}q('[data-mk=j]').click();for(const s of areas){pickA(s);see('j',s);}
+      const o={k,n:bad.length,bad:bad.slice(0,6),ax:Object.entries(ax).map(([c,x])=>c+'='+x),hid:!q('.fl-ez-code').offsetParent,u:location.search};q('[data-mk=e]').click();q('.fl-ez-code button').click();pickA('all');o.back=location.search;
+      const cy=(v)=>{const K=V.e['1-0'].a;for(const s of areas){const i=K[s][0].findIndex((x)=>x!=null&&Math.abs(x-v)<.005);if(i>=0)return [s,i];}};      // 同じ値段は、どの選び方でも同じ高さ
+      const Y={};for(const c of ['1-0','2-1'])for(const s of areas){V.e[c].a[s][0].forEach((v,i)=>{if(v==null)return;const m=window.flTop.svg(c,s,660,372).match(/<circle[^>]*cy="([\\d.]+)"/g);const j=V.e[c].a[s][0].slice(0,i).filter((x)=>x!=null).length,h=+m[j].match(/cy="([\\d.]+)/)[1];if(Y[v]!==undefined&&Math.abs(Y[v]-h)>.11)o.h='高さ '+c+s+v;Y[v]=h;});}return o`);
+    const std = r.ax?.filter((x) => !/^(3-2|j)=/.test(x)).map((x) => x.split('=')[1]);
+    ok(at + '全部の選び方（種類×管区・卸×管区）で、答え・地図・なぜの文が元の数と合い、画面が動かない', r.k >= 80 && r.n === 0 && r.hid && /mk=j/.test(r.u) && r.back === '', r);
+    ok(at + '目盛りは、管区と種類を替えても動かない（三次調整力②だけ別・同じ値段は同じ高さ）', std?.length === 6 && new Set(std).size === 1 && /^0,2,4,6,8,10,/.test(std[0]) && r.ax.some((x) => /^3-2=0,20,40,60,80,/.test(x)) && r.ax.some((x) => /^j=0,10,20,30,40,50,/.test(x)) && !r.h, [r.ax, r.h]);
+    ok(at + '台本の誤り0', !p.logs.length, p.logs.join('/')); await p.close();
   });
-  for (const [w, h] of SP) jobs.push(async () => {   // スマホ
+  jobs.push(async () => {   // 「あす」の言い方・線の動き・道と住所
+    const p = await open(url + '?area=tokyo&code=4-0', 1366, 700);
+    const r = await p.ev(`${LINE}const o={},ld=V.e['1-0'].ld,add=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10),T=()=>q('.sim-a1 strong').textContent;o.on=q('.sim-a.on').dataset.i+q('.fl-ez-code [aria-pressed=true]').dataset.code;o.road=q('.fl-road a').getAttribute('href');q('.fl-ez-area button').click();q('.fl-ez-code button').click();
+      window.flTop.day(add(ld,-1));o.set=[T(),f2(V.e['1-0'].a.all[0].at(-1)),q('.c1 .t').textContent];window.flTop.day(ld);o.out=[T(),V.e['1-0'].a.all[1]?f2(V.e['1-0'].a.all[1][0]):'',q('.c1 .t').textContent];window.flTop.day(add(ld,9));o.old=[T(),q('.sim-a1 .w').textContent];
+      const cy=()=>+q('.fl-line circle:nth-last-of-type(1)').getAttribute('cy');q('.sim-a[data-i="0"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));const a=cy();await nap(120);const b=cy();await nap(500);const c=cy();o.mv=[a,b,c];o.tr=getComputedStyle(q('.sim-a')).transitionDuration;return o`);
+    const W = l === 'ja' ? ['あす', 'きょう'] : ['Tomorrow', 'Today'];
+    ok(at + '住所の印で同じ選び方が開き、売上ラボへの道に管区が付く', r.on === '24-0' && /area=tokyo/.test(r.road), r);
+    ok(at + '「あす」は読む日の次の日: 決まった値段 → 見通し → 古い時は日付だけ', r.set?.[0].startsWith(W[0]) && r.set[0].includes(r.set[1]) && (!r.out[1] || (r.out[0].startsWith(W[0]) && r.out[0].includes(r.out[1]))) && !r.old[0].includes(W[0]) && !r.old[0].includes(W[1]) && /12|\d/.test(r.old[1]), r);
+    ok(at + '線は0.3秒で動く', r.mv && (r.mv[0] === r.mv[2] || r.mv[1] !== r.mv[0]) && r.tr === '0.3s' && !p.logs.length, JSON.stringify(r) + p.logs.join('/')); await p.close();
+  });
+  jobs.push(async () => {   // くわしく: 題だけの目次・押した段だけ・印で来た時
+    const p = await open(url + '?area=tokyo#why', 1280, 720);
+    const r = await p.ev(`await nap(1300);const o={at:Math.round(y(q('#why')).top),open:qa('.fl-tp').map((x)=>+x.open).join('')};q('.fl-ez-code [data-code="3-2"]').click();await nap(500);o.why=qa('.fl-wc').filter((e)=>!e.hidden).map((e)=>e.dataset.code).join();q('.fl-wc:not([hidden]) .fl-wr[data-area="kansai"]').click();await nap(500);o.sync=[q('.sim-a.on').dataset.i,location.search];
+      const T=qa('.fl-tp>summary');T[1].click();await nap(300);o.one=qa('.fl-tp').map((x)=>+x.open).join('');o.pk=y(q('.sim-pk')).top>=40&&y(q('.sim-pk')).bottom<=innerHeight+1;o.nine=y(q('#ez-chart svg')).width>500;const P=()=>[...qa('#ez-chart svg text')].slice(0,3).map((t)=>t.textContent).join();q('.fl-ez-code [data-code="1-0"]').click();const a=P();q('.fl-ez-code [data-code="4-0"]').click();o.same=a===P();
+      const sm=()=>qa('.fl-sm svg').length&&[...q('.fl-sm svg').querySelectorAll('text')].map((t)=>t.textContent).filter((t)=>/^\\d+$/.test(t)).join();T[0].click();await nap(300);const s1=sm();q('.fl-ez-code [data-code="1-0"]').click();await nap(200);o.sm=[s1,sm()];
+      o.over=[];for(const t of T){if(!t.parentNode.open)t.click();await nap(120);if(document.documentElement.scrollWidth>innerWidth)o.over.push(t.textContent.trim());}
+      q('#more').open=false;location.hash='#schedule';await nap(1200);o.h=[q('#more').open,q('#schedule').closest('details').open,Math.round(y(q('#schedule')).top)];return o`);
+    ok(at + '印（#why・#schedule）で来ると、その段まで開いて頭から見える', r.at >= 40 && r.at < 200 && r.open === '1000000' && r.h?.[0] && r.h[1] && r.h[2] >= 40 && r.h[2] < 200, r);
+    ok(at + '題を押すと、その段だけが開く・左の選ぶ所は残る・横にはみ出さない', r.one === '0100000' && r.pk && r.nine && !r.over.length, r);
+    ok(at + '「くわしく」の中でも、選んだ種類と管区がそろい、目盛りは動かない', r.why === '3-2' && r.sync?.[0] === '5' && /area=kansai/.test(r.sync[1]) && r.same && r.sm[0] === r.sm[1] && !p.logs.length, JSON.stringify(r) + p.logs.join('/')); await p.close();
+  });
+  for (const [w, h] of [[390, 844], [375, 667]]) jobs.push(async () => {   // スマホ
     const p = await open(url, w, h);
-    const r = await p.ev(`const b=q('.sim-bd'),d=q('.sim-dk'),o={over:document.documentElement.scrollWidth-innerWidth,shut:getComputedStyle(b).visibility,dock:y(d).bottom<=innerHeight+1&&y(d).top<innerHeight};d.click();await till(()=>getComputedStyle(b).visibility==='visible'&&y(b).top/innerHeight<.43&&y(q('#ez-tiles')).top>=40&&y(q('#ez-tiles')).top+60<y(b).top);await nap(350);o.top=y(b).top/innerHeight;o.tile=y(q('#ez-tiles')).top>=40&&y(q('#ez-tiles')).top+60<y(b).top;
-      const t=q('#ez-tiles').textContent;q('[data-code="3-2"]').click();await nap(60);o.chg=t!==q('#ez-tiles').textContent;o.tall=qa('.sim-bd button').filter((x)=>x.offsetParent&&y(x).height<43.5).map((x)=>x.textContent);o.txt=d.querySelector('.x').textContent;return o`);
-    await p.shot(`${nm}-${w}x${h}-open`); await p.key('Escape', 'Escape', 27);
-    const e = await p.ev(`const b=q('.sim-bd');await till(()=>getComputedStyle(b).visibility==='hidden');const o={end:getComputedStyle(b).visibility};q('#more').open=true;await go('#area-pick',60);const y0=scrollY;q('.sim-dk').click();await nap(350);o.stay=Math.abs(scrollY-y0);o.g=qa('.sim-bd .sim-g').filter((g)=>g.offsetParent).map((g)=>g.dataset.g).join(' ');q('.fl-ez-area [data-area=kyushu]').click();await nap(150);o.an=qa('.fl-ad').filter((x)=>!x.hidden).map((x)=>x.dataset.area).join();o.over=document.documentElement.scrollWidth-innerWidth;return o`);
-    ok(at + `スマホ ${w}×${h} の引き出し（上に数が残る・押すと替わる・押す所44px）`, r.over <= 0 && r.shut === 'hidden' && r.dock && r.top >= 0.399 && r.tile && r.chg && !r.tall.length && e.end === 'hidden', JSON.stringify([r, e]));
-    ok(at + `スマホ ${w}×${h} の「くわしく」では、見ている所のまま開く`, e.stay <= 1 && e.g === 'code area' && /kyushu/.test(e.an) && e.over <= 0 && !p.logs.length, JSON.stringify(e) + p.logs.join('/'));
-    await p.close();
+    const r = await p.ev(`const T=['.sim-rail','.sim-a1','.sim-pk','.c1','.c2','.fl-w','.fl-road'].map((s)=>y(q(s)).top),o={over:document.documentElement.scrollWidth-innerWidth,ord:T.every((t,i)=>!i||t>T[i-1]),map:y(q('.sim-map')).top<innerHeight*.72,pk:y(q('.sim-pk')).height<70,fix:!qa('body *').some((e)=>getComputedStyle(e).position==='fixed'&&e.getBoundingClientRect().height&&e.getBoundingClientRect().top>innerHeight/2&&!e.closest('header,.scix-header-nav,.scix-float-cta')),
+      low:qa('#easy button,.sim-rail a').filter((x)=>x.offsetParent&&y(x).height<43.5).map((x)=>x.textContent)};q('.fl-ez-code [data-code="3-2"]').click();await nap(400);o.chg=q('.sim-a1').textContent;q('#more').open=true;o.tiny=[];qa('.fl-tp').forEach((t)=>t.removeAttribute('name'));qa('.fl-tp').forEach((t)=>{t.open=true;});dispatchEvent(new Event('resize'));await nap(900);
+      qa('svg text').forEach((t)=>{if(!t.getBoundingClientRect().width||t.closest('header,footer'))return;const f=parseFloat(getComputedStyle(t).fontSize)*t.getScreenCTM().d;if(f<8.95)o.tiny.push(f.toFixed(1)+' '+t.textContent+' '+(t.ownerSVGElement.getAttribute('aria-label')||''));});o.tiny=o.tiny.slice(0,4);o.over2=document.documentElement.scrollWidth-innerWidth;return o`);
+    await p.shot(`${nm}-${w}`);
+    ok(at + `スマホ ${w}×${h}: 答え → 選ぶ1段 → 地図 → 折れ線 → なぜ の順・貼り付く帯なし・押す所44px`, r.over <= 0 && r.ord && r.map && r.pk && r.fix && !r.low.length && (l === 'ja' ? /三次調整力②/ : /Tertiary 2/).test(r.chg), r);
+    ok(at + `スマホ ${w}×${h}: 「くわしく」の図の字も9px以上・横にはみ出さない`, !r.tiny?.length && r.over2 <= 0 && !p.logs.length, JSON.stringify(r) + p.logs.join('/')); await p.close();
   });
   jobs.push(async () => {   // キーボードだけ
-    const p = await open(url, 1280, 590);
-    let hit = ''; for (let i = 0; i < 80; i++) { await p.key('Tab', 'Tab', 9); hit = await p.ev(`const a=document.activeElement;return a.dataset.area==='tokyo'&&a.closest('.sim-bd')?getComputedStyle(a).outlineStyle+getComputedStyle(a).outlineWidth:''`); if (hit) break; }
+    const p = await open(url, 1280, 720);
+    let hit = ''; for (let i = 0; i < 80; i++) { await p.key('Tab', 'Tab', 9); hit = await p.ev(`const a=document.activeElement;return a.matches('.sim-a[data-i="2"]')?getComputedStyle(a).outlineStyle:''`); if (hit) break; }
     await p.key('Enter', 'Enter', 13);
-    const r = await p.ev(`await nap(100);return [q('.fl-ez-area [aria-pressed=true]').dataset.area,document.activeElement.dataset.area]`);
-    ok(at + 'キーボードだけで管区を選べ、いまいる所が見える', /^solid3px/.test(hit) && r[0] === 'tokyo' && r[1] === 'tokyo', JSON.stringify([hit, r])); await p.close();
-    const k = await open(url, 1280, 590, false), m = await k.ev(`return {bd:qa('.sim-bd,.sim-dk').every((e)=>!e.offsetHeight),tiles:qa('.fl-ez-tile').length,over:document.documentElement.scrollWidth-innerWidth,w:y(q('#ez-tiles')).width}`);
-    ok(at + '台本が動かない時は、板を出さず4つの数が残る', m.bd && m.tiles === 4 && m.over <= 0 && m.w > 900, m); await k.close();
+    const r = await p.ev(`await nap(400);return [q('.sim-a.on')?.dataset.i,document.activeElement.dataset.i,location.search]`);
+    ok(at + 'キーボードだけで地図の管区を選べ、いまいる所が見える', hit === 'solid' && r[0] === '2' && r[1] === '2' && /area=tokyo/.test(r[2]), JSON.stringify([hit, r])); await p.close();
   });
 }
 

@@ -60,7 +60,7 @@ figure.fl-v .fl-road b{color:var(--sim-blue);font-weight:800;text-decoration:und
 .fl-tp section.md{padding-top:14px!important;padding-bottom:22px!important;content-visibility:visible!important}
 #more .section-label{display:none!important}
 .fl-tp:has(>section.md:only-of-type) section.md>.container>.md-h:first-of-type{position:absolute;width:1px;height:1px;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#easy,#more,#today,#outlook,#national,#jepx,#columns,#asof,#fl-now,#inputs,#schedule,#accuracy{scroll-margin-top:72px}
+#easy,#more,#today,#outlook,#national,#jepx,#columns,#asof,#fl-now,#inputs,#schedule,#accuracy,#why,#grid,#area-pick,#drivers,#words,#mid{scroll-margin-top:72px}
 /* 大きい図は、狭い画面では横に送る（字を9px以上に） */
 .fl-xs{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 @media(min-width:1024px){
@@ -94,5 +94,6 @@ figure.sim-v .fl-ln svg{position:absolute;inset:0;height:100%}
 .fl-mg:has(>svg[aria-label^="Calendar"]){overflow-x:auto}.fl-mg>svg[aria-label^="Calendar"]{min-width:430px}
 figure .fl-xs>svg,.fl-mg .fl-xs>:is(svg,img){min-width:var(--xs,620px)}
 }
+@media(max-width:389px){.fl-mg{overflow-x:auto}.fl-mg>svg{min-width:362px}}
 @media(prefers-reduced-motion:reduce){.fl-v .sim-a{transition:none}}
 @media print{.fl-more>summary{display:none}}

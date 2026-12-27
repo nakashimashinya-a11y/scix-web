@@ -5208,8 +5208,8 @@ def top_data(d, L, lang, codes, short):
             s = series(d, L, c, a) if L and c in (L.get("show") or {}) else {}
             h, d0 = s.get("hist") or [], s.get("d0")
             m = {(datetime.date.fromisoformat(d0) + datetime.timedelta(days=i)).isoformat(): v for i, v in enumerate(h)} if is_day(d0) else {}
-            if not m and a == NAT:                      # 見通しの束の無い日: 今月の日ごとから（全国だけ）
-                m = {x.get("date"): dig(x, "rows", c, "price") for x in d["eprx"].get("daily") or []}
+            if a == NAT:                                # 全国の今月の分は、頁のほかの図と同じ日ごとの表から（見通しの束の無い日も出る）
+                m.update({x.get("date"): dig(x, "rows", c, "price") for x in kview(d, L, c)[0]["eprx"].get("daily") or []})
             v = [_ez(m.get(flash_top.add(ld, k - flash_top.NACT + 1))) for k in range(flash_top.NACT)]
             w7 = [x for x in (m.get(flash_top.add(ld, -k)) for k in range(7)) if num_ok(x)]
             t3 = lambda q: [_ez(q["mid"]), _ez(q["lo80"]), _ez(q["hi80"])]  # noqa: E731
