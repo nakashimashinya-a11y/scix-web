@@ -180,7 +180,10 @@ if (PART('day')) { const K = box.exports(DC.ja), C36 = '0123456789ABCDEFGHIJKL';
       if (X.m && all === X.m.days && Math.abs(s - X.m.y[x - 1]) > all / 2) miss.push(`${ym} ${a} ${q} ${x}円 月の合計 ${s}≠${X.m.y[x - 1]}`); } }));
   }
   ok('「1日」の選び方ごとの額と、自分の値段の額が、元の数と同じ', cnt > 300000 && bidN > 500000 && !miss.length, miss.length + '件 ' + miss.slice(0, 4).join(' ｜ '));
-  console.log(`⑫ 照らした数: 市場の選び方 ${cnt.toLocaleString()}・自分の値段 ${bidN.toLocaleString()}（${IX.months.length}か月）`); }
+  console.log(`⑫ 照らした数: 市場の選び方 ${cnt.toLocaleString()}・自分の値段 ${bidN.toLocaleString()}（${IX.months.length}か月）`);
+  // 1日の棒の図: 0の線の下に空けるのは、その日に充電で払った分だけ（払っていない日に、下が空いて棒が小さくならない）・上はその月の最高まで
+  const ng = []; let cn = 0; for (const ym of IX.months.slice(-3)) { const M = J(ym); M.days.forEach((x, t) => x.a.forEach((y, a) => { const h = K.chart(M, t, a), H = +h.match(/viewBox="0 0 480 ([\d.]+)"/)[1], z = +h.match(/class="z" d="M0 ([\d.]+)h/)[1], up = Math.max(1, ...M.days.map((d) => Math.max(...d.a[a][1]))), lo = Math.max(0, ...y[1].map((e) => -e)), w = Math.max(lo * 120 / (up + lo), 4); cn++; if (Math.abs(H - z - w) > 1) ng.push(`${x.d} ${a}: 下 ${(H - z).toFixed(1)}≠${w.toFixed(1)}`); })); }
+  ok('1日の棒の図は、0の線の下をその日に払った分だけ空ける', cn > 300 && !ng.length, `${cn} ${ng.slice(0, 3).join(' ｜ ')}`); }
 
 // ⑬「1日」の板を押す
 if (PART('day')) await Promise.all([['ja', '/'], ['en', '/en/'], ['zh', '/zh-']].map(async ([l, pre]) => {

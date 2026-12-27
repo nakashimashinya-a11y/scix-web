@@ -90,9 +90,9 @@
         '<p class="b">' + esc(fm(C.mhi, { d: dt(M.days[hi].d, C.md), v: dayVal(v[hi]) })) + '<span class="sp">' + esc(fm(C.mlo, { d: dt(M.days[lo].d, C.md), v: dayVal(v[lo]) })) + '</span>' + (F ? cmp(sum(M, a), sum(F, a), 1e4) : '') + '</p>';
     }
     // ---------------- 1日の図（同じ時刻の目盛りで重ねる: していた事の帯・30分ごとの稼ぎの棒）
-    // 棒の目盛りは、その管区のその月の毎日で同じ（日を替えると、多い日と少ない日のちがいが棒の高さで分かる）
+    // 棒のいちばん上は、その管区のその月の最高で同じ（日を替えると、多い日と少ない日のちがいが棒の高さで分かる）
     function scale(M, a) { var mp = 1, mn = 0; M.days.forEach(function (x) { x.a[a][1].forEach(function (e) { if (e > mp) mp = e; if (-e > mn) mn = -e; }); }); return { mp: mp, mn: mn }; }
-    // 上（稼ぎ）と下（充電に払った分）で TH を分け合う: 下が大きい月は、0の線が上へ動く
+    // 上（稼ぎ・その月の最高まで）と下（その日に充電で払った分だけ）で TH を分け合う。払った分の無い日は、下を空けない
     var TH = 120, BH = 24, GAP = 7, PH = 30;      // PH＝電気の値段の線の高さ
     function ticks(mp, s) { var S = [5000, 10000, 20000, 50000, 100000, 200000, 500000, 1e6], i = 0, t = [], v; while (i < S.length - 1 && (mp / S[i] > 3.3 || S[i] * s < 17)) i++; for (v = S[i]; v <= mp; v += S[i]) t.push(v); return t; }
     function tickS(v) { return C.lang === 'en' ? '¥' + grp(v / 1000) + 'k' : fm(C.tick, { v: v / 1e4 }); }
@@ -103,7 +103,7 @@
       return o + (pat ? '<path fill="url(#dy-st)" d="' + pat + '"/>' : '');
     }
     function chart(M, j, a, P) {
-      var x = M.days[j].a[a], S = scale(M, a), s = TH / (S.mp + S.mn), T = ticks(S.mp, s), z = BH + GAP + PH + GAP + S.mp * s, H = z + Math.max(S.mn * s, 4), g = '', o, seg = {}, k, e, h, c, q, pc = function (y) { return (y / H * 100).toFixed(2) + '%'; }, hi = P ? Math.max.apply(null, P.concat(0)) : 0, w = BH + GAP + PH, l = '';
+      var x = M.days[j].a[a], S = scale(M, a), low = Math.max(0, -Math.min.apply(null, x[1])), s = TH / (S.mp + low), T = ticks(S.mp, s), z = BH + GAP + PH + GAP + S.mp * s, H = z + Math.max(low * s, 4), g = '', o, seg = {}, k, e, h, c, q, pc = function (y) { return (y / H * 100).toFixed(2) + '%'; }, hi = P ? Math.max.apply(null, P.concat(0)) : 0, w = BH + GAP + PH, l = '';
       for (k = 0; k <= 24; k += 3) g += 'M' + k * 20 + ' 0v' + H;
       T.forEach(function (t) { g += 'M0 ' + fx(z - t * s) + 'h480'; });
       H = Math.round(H); z = +z.toFixed(1); o = '<svg viewBox="0 0 480 ' + H + '" height="' + H + '" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="' + g + '"/>' + paths(x[0], function (i) { return 'M' + (i * 10 + 0.4) + ' 0h9.2v' + BH + 'h-9.2z'; });

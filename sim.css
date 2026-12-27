@@ -666,7 +666,7 @@ html[lang="en"] .sim-bd .sim-seg.two2>button{padding:2px 1px;font-size:12px;lett
 .dy-ch{grid-template-columns:minmax(0,1fr)}
 .dy-ch .yx{position:absolute;z-index:1;pointer-events:none;width:calc(100% - 40px)}
 .dy-ch{position:relative}.dy-ch>span,.dy-ch .yx b{display:none}
-.dy-ch .yx{inset:0 auto 17px 0;width:auto}.dy-ch .yx i{left:1px;right:auto;padding:0 3px;background:rgba(255,255,255,.82);border-radius:3px;transform:translateY(-100%)}
+.dy-ch .yx{inset:0 auto 17px 0;width:auto}.dy-ch .yx i{left:1px;right:auto;padding:0 3px;color:#24304A;font-weight:600;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff;transform:translateY(-100%)}
 .dy-ch .yx i:last-child{display:none}
 .sim-dy .hx i:nth-child(even){display:none}
 .sim-dy :is(.dy-slot,.dy-gslot){gap:0 10px;align-content:center;height:68px;box-sizing:border-box}
