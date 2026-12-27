@@ -15,7 +15,9 @@
 
   function start(root) {
     var lang = root.getAttribute('data-lang'), T = JSON.parse(root.querySelector('.sim-text').textContent), names = A[lang], base = root.getAttribute('data-base');
-    var $ = function (s) { return root.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+    // 部品が1つ無いだけで操作盤ごと消えないように、無い部品は頁に出ない空の札で受ける（部品だけ新しく頁が古い時も動く）
+    var q1 = function (el, s) { return el.querySelector(s) || document.createElement('button'); };
+    var $ = function (s) { return q1(root, s); }, $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
     var D = null, v3 = false, st = null, open = -1;
     var sel = $('.sim-ym'), sws = $$('.sim-sw'), rows = $$('.sim-row'), det = $('.sim-detail');
     function money(v) { var n = rnd(v), s = n < 0 ? '−' : ''; n = Math.abs(n); return s + (lang === 'en' ? '¥' + (n / 100).toFixed(2) + 'M' : comma(n) + (lang === 'ja' ? '万円' : '万日元')); }
@@ -48,7 +50,7 @@
     // 棒1本: 0より小さい切れは左へ伸ばす
     function bar(tr, x, lo, top, ref) {
       var P = function (v) { return (v - lo) / (top - lo) * 100; }, segs = tr.querySelectorAll('i.s'), list = x.s || [x.t, 0, 0, 0, 0], pos = 0, neg = 0;
-      for (var k = 0; k < 5; k++) {
+      for (var k = 0; k < 5 && segs[k]; k++) {
         var v = list[k];
         if (lo === 0 && v < 0) v = 0;
         var a = v >= 0 ? pos : neg + v, b = v >= 0 ? pos + v : neg;
@@ -70,7 +72,7 @@
       var w = works(st.m), gn = $('.sim-gn');
       gn.classList.toggle('dis', !w);
       gn.querySelectorAll('button').forEach(function (b) { b.disabled = !w; });
-      gn.querySelector('.sim-why').textContent = w ? T.ng_ok : T.ng_why;
+      q1(gn, '.sim-why').textContent = w ? T.ng_ok : T.ng_why;
       $('.sim-reset').disabled = isFirst();
       $('.sim-ws').hidden = st.m !== '00010';
       root.classList.toggle('none', none);
@@ -89,12 +91,12 @@
       // 目盛り: その月の「全部の市場」と今の選び方の、大きい方に合わせる（市場を切ると棒が縮んで見える）
       var top = nice(Math.max.apply(null, v.concat(all))), bot = Math.min.apply(null, v.concat(0)); bot = rnd(bot) < 0 ? -nice(-bot) : 0;
       rows.forEach(function (li, k) {
-        bar(li.querySelector('.tr'), X[k], bot, top, ch ? all[k] : null);
-        li.querySelector('.v').textContent = money(v[k]);
-        var d = li.querySelector('.d'), g = rnd(v[k]) - rnd(all[k]);
+        bar(q1(li, '.tr'), X[k], bot, top, ch ? all[k] : null);
+        q1(li, '.v').textContent = money(v[k]);
+        var d = q1(li, '.d'), g = rnd(v[k]) - rnd(all[k]);
         d.textContent = !ch ? '' : (g > 0 ? '＋' : g < 0 ? '−' : '±') + money(Math.abs(g));
         d.className = 'd' + (ch && g ? (g > 0 ? ' up' : ' dn') : '');
-        li.querySelector('button').setAttribute('aria-expanded', k === open ? 'true' : 'false');
+        q1(li, 'button').setAttribute('aria-expanded', k === open ? 'true' : 'false');
         li.classList.toggle('on', k === open);
       });
       root.classList.toggle('diff', ch); $('.sim-ref').hidden = !ch;
@@ -106,13 +108,13 @@
         g.setAttribute('fill', 'rgb(' + C0.map(function (c, j) { return rnd(c + (C1[j] - c) * t); }).join(',') + ')');
         g.classList.toggle('on', k === open);
       });
-      $$('.sim-l').forEach(function (g) { g.querySelector('.v').textContent = money(v[+g.getAttribute('data-i')]); });
+      $$('.sim-l').forEach(function (g) { q1(g, '.v').textContent = money(v[+g.getAttribute('data-i')]); });
       $('.sim-sr').textContent = fill(T.aria.replace('{vals}', names.map(function (n, k) { return n + ' ' + money(v[k]); }).join(lang === 'en' ? '; ' : '、')), { m: ymL(st.ym) });
       detail();
     }
     // 狭い画面: 操作盤が見えていて答えが画面の外の時だけ、画面の下の帯に答えを出す（「相談する」の丸いボタンは帯の上へ上げる）
     var dock = $('.sim-dock');
-    function dockText() { dock.querySelector('.x').innerHTML = '<b>' + $('.sim-ans .a').textContent + '</b><i>' + $('.sim-ans .b').textContent + '</i>'; }
+    function dockText() { q1(dock, '.x').innerHTML = '<b>' + $('.sim-ans .a').textContent + '</b><i>' + $('.sim-ans .b').textContent + '</i>'; }
     function dockTick() {
       var p = $('.sim-panel').getBoundingClientRect(), a = $('.sim-ans').getBoundingClientRect(), H = innerHeight;
       var on = innerWidth <= 700 && p.top < H - 120 && p.bottom > 60 && a.top > H - 60;
@@ -175,7 +177,7 @@
       $('.sim-prev').addEventListener('click', function () { var i = D.months.indexOf(st.ym); if (i > 0) set({ ym: D.months[i - 1] }); });
       $('.sim-next').addEventListener('click', function () { var i = D.months.indexOf(st.ym); if (i < D.months.length - 1) set({ ym: D.months[i + 1] }); });
       sws.forEach(function (b, k) { b.addEventListener('click', function () { var m = st.m.split(''); m[k] = m[k] === '1' ? '0' : '1'; set({ m: m.join('') }); }); });
-      root.querySelector('.sim-panel').addEventListener('click', function (e) {
+      $('.sim-panel').addEventListener('click', function (e) {
         var b = e.target.closest('[data-seg] button');
         if (!b || b.disabled) return;
         var n = b.parentNode.getAttribute('data-seg'), i = +b.getAttribute('data-v');
@@ -188,7 +190,7 @@
         b.setAttribute('data-url', u);
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, old); else old();
       });
-      rows.forEach(function (li, k) { li.querySelector('button').addEventListener('click', function () { pick(k, true); }); });
+      rows.forEach(function (li, k) { q1(li, 'button').addEventListener('click', function () { pick(k, true); }); });
       $('.sim-map').addEventListener('click', function (e) { var g = e.target.closest('[data-i]'); if (g) pick(+g.getAttribute('data-i'), true); });
       dock.addEventListener('click', function () {
         var y = $('.sim-ans').getBoundingClientRect().top + scrollY - 130;
@@ -196,7 +198,7 @@
       });
       window.addEventListener('scroll', dockTick, { passive: true }); window.addEventListener('resize', dockTick);
       det.addEventListener('click', function (e) {
-        if (e.target.closest('.sim-close')) { var k = open; open = -1; draw(); rows[k].querySelector('button').focus(); return; }
+        if (e.target.closest('.sim-close')) { var k = open; open = -1; draw(); q1(rows[k], 'button').focus(); return; }
         var b = e.target.closest('button[data-ym]');
         if (b) { var ym = b.getAttribute('data-ym'); set({ ym: ym }); var nb = det.querySelector('button[data-ym="' + ym + '"]'); if (nb) nb.focus(); }
       });
@@ -204,7 +206,7 @@
     function param(n) { var m = String(location.search).match(new RegExp('[?&]' + n + '=([^&#]*)')); return m ? m[1] : ''; }
     function go(j) {
       D = j; v3 = (j.schema || 0) >= 3 && !!j.data[j.months[j.months.length - 1]][0].net;
-      if (sel.options.length !== D.months.length) sel.innerHTML = D.months.map(function (m) { var l = ymL(m); return '<option value="' + m + '">' + (lang === 'en' ? l.slice(0, 3) + l.slice(l.indexOf(' ')) : l) + '</option>'; }).join('');
+      if (sel.options && sel.options.length !== D.months.length) sel.innerHTML = D.months.map(function (m) { var l = ymL(m); return '<option value="' + m + '">' + (lang === 'en' ? l.slice(0, 3) + l.slice(l.indexOf(' ')) : l) + '</option>'; }).join('');
       st = first();
       var s = window.SIM.get();
       if (s.ym && D.months.indexOf(s.ym) >= 0) st.ym = s.ym;

@@ -34,9 +34,8 @@ def read(p):
 
 
 # 1. data.json
-CAPV = [134, 146, 113, 141, 142, 138, 145, 147, 138]      # COLUMN 56 の容量市場（万円/月・北海道〜九州）
-CAPV = dict(zip(E.AREA_ORDER, CAPV))
-REV_1111 = dict(zip(E.AREA_ORDER, [1462, 1350, 638, 915, 1467, 1421, 947, 793, 1520]))   # COLUMN 56 の 2026年11月の売上（12/27 版16・足して良くなる市場だけを使う形）（全部の市場＋容量・料金を引く前）
+CAPV = {2025: [179, 47, 37, 45, 48, 44, 47, 48, 65], 2026: [113, 126, 96, 117, 116, 111, 117, 117, 114]}      # COLUMN 56 の容量市場（万円/月・北海道〜九州）。月の属する年度（4月〜翌年3月）の値段。年度が替わったら1行足す
+REV_1111 = dict(zip(E.AREA_ORDER, [1410, 1225, 561, 844, 1449, 1385, 902, 738, 1445]))   # COLUMN 56 の 2026年11月の売上（12/27 版16・申し込みの締め切りに見えていた値段だけで決める形）（全部の市場＋容量・料金を引く前）
 d = E.load()
 ok([a["ja"] for a in d["areas"]] == E.AREA_ORDER, "管区の並び")
 ok(len(E.COMBOS) == 15 and sorted(d["data"][d["months"][0]][0]["c"]) == sorted(E.COMBOS), "組み合わせが15通りでない")
@@ -50,15 +49,20 @@ for a, b in zip(ms, ms[1:]):
     ok(b == nxt, f"月が飛んでいる: {a} → {b}")
 for ym, rows in d["data"].items():
     for i, r in enumerate(rows):
-        ok(isinstance(r["cap"], (int, float)) and r["cap"] == CAPV[E.AREA_ORDER[i]], f"{ym} {i} 容量市場の値が COLUMN 56 の CAPV と違う")
+        fy, cs = int(ym[:4]) - (int(ym[5:]) < 4), d["cap_source"][ym][E.AREA_ORDER[i]]
+        # 出どころ（その年度の取引の値段 × 調整係数 ÷ 12か月 × 2,000kW）から計算し直した額と、控えの額の両方と照らす
+        ok(cs["fy"] == fy, f"{ym} {i} 容量市場の年度が違う: {cs}")
+        ok(isinstance(r["cap"], (int, float)) and r["cap"] == round(cs["price"] * cs["coef"] / 100 / 12 * 2000 / 1e4), f"{ym} {i} 容量市場の値が、値段と調整係数からの計算と違う: {r['cap']} {cs}")
+        if fy in CAPV:
+            ok(r["cap"] == CAPV[fy][i], f"{ym} {i} 容量市場の値が COLUMN 56 の CAPV と違う")
         for k, v in r["c"].items():
             ok(len(v) == 4 and all(isinstance(x, (int, float)) for x in v), f"{ym} {i} {k} 数でない")
             for j in range(4):
                 if k[j] == "0":
                     ok(v[j] == 0, f"{ym} {i} {k}: 外した色 {j} に値 {v[j]}")
-            # 版16（2026-12-27）: 一部の市場だけの組では、卸が月の計で少しマイナスになる月がある（値段を見る前に決めるため。いちばん大きくて −5.8万円）。
-            # 引き間違いを見つけるための線なので、全部の市場と待機の3色は前のまま −1.0、一部の市場の組の卸だけ −10 まで通す
-            lim = [-1.0, -1.0, -1.0, -1.0 if k == "1111" else -10.0]
+            # 版16（2026-12-27）: 動かし方を、値段が決まる前に決めるので、卸が月の計で少しマイナスになる月がある（全部の市場でいちばん大きくて −8.4万円・一部の市場の組で −19.4万円）。
+            # 引き間違いを見つけるための線なので、待機の3色は前のまま −1.0、卸だけ、全部の市場は −10、一部の市場の組は −25 まで通す
+            lim = [-1.0, -1.0, -1.0, -10.0 if k == "1111" else -25.0]
             ok(all(x > y for x, y in zip(v, lim)), f"{ym} {i} {k}: 目に見えるマイナス {v}")
 
 # 2. 頁と sitemap

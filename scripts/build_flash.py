@@ -5463,9 +5463,9 @@ def c56note_plain(note, lang):
         return note
     if J:
         return ("需給調整市場（一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品）と卸電力市場の全部に出し、待機を売るだけで、実際には電気を出さなかった場合の額です。"
-                "容量市場（何年も先の電気の供給力を買う市場）は、その月の年度（4月〜翌年3月）の値段で落札した場合の額（月%s）を足しています。" % m.group(1))
+                "容量市場（何年も先の電気の供給力を買う市場）は、その月の年度（4月〜翌年3月）の値段で買われた場合の額（月%s）を足しています。" % m.group(1))
     return ("The balancing market (Primary, Secondary 2, Tertiary 1, Tertiary 2 and composite products) and the wholesale market are all used, selling standby only and never actually delivering power. "
-            "The capacity market (which buys supply capacity years ahead) is included at the amount you would receive if you won at the price for the fiscal year of that month, April to March (¥%s a month)." % m.group(1))
+            "The capacity market (which buys supply capacity years ahead) is included at the amount you would receive if bought at the price for the fiscal year of that month, April to March (¥%s a month)." % m.group(1))
 
 
 def c56_lead(rev):
@@ -5483,11 +5483,11 @@ def c56_lead(rev):
 
 
 def c56_top(rev, lang):
-    """月の売上の「いちばん多い管区（額）」の字。ほぼ並ぶ月は、並ぶ管区と「◯万円前後」。"""
+    """月の売上の「いちばん多い管区（額）」の字。ほぼ並ぶ月は、並ぶ管区と「◯万円前後でほぼ並ぶ」。"""
     J, t = lang == "ja", c56_lead(rev)
     if t:
         xs = t[0] if J else [AREA_EN[a] for a in t[0]]
-        return ("ほぼ並ぶ%s（%s前後）" % ("・".join(xs), c56_money(t[1], lang))) if J else "%s, almost level (around ¥%gM)" % (", ".join(xs[:-1]) + " and " + xs[-1], t[1] / 100)
+        return ("%s（%s前後でほぼ並ぶ）" % ("・".join(xs), c56_money(t[1], lang))) if J else "%s (almost level at around ¥%gM)" % (", ".join(xs[:-1]) + " and " + xs[-1], t[1] / 100)
     hi_ = max(rev.values())
     xs = [a if J else AREA_EN[a] for a in AREAS[1:] if rev.get(a) == hi_]
     return ("%s（%s）" if J else "%s (%s)") % (("と" if J else " and ").join(xs), c56_money(hi_, lang))
