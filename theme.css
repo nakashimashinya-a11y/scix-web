@@ -1678,11 +1678,12 @@ nav.sxfoot a.sxf-a[aria-current="page"] .sxb{background:var(--c);color:#fff}
 
 /* --- 9. 残りの押す所・選ぶ所（2026-12-27・全部の頁を数えて残っていた物） ---
    1行だけで立つ「→」の行き先はボタンに。文の途中・一覧・目次・出典のリンクは、読む物なのでリンクのまま。
-   手で書く頁で同じ形にしたい時は、a に class="bt-go" を付ける。 */
-html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go){display:inline-flex!important;align-items:center;gap:8px;min-height:44px;max-width:100%;box-sizing:border-box;margin:0;padding:7px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-family:var(--m-cjk);font-size:14.5px!important;line-height:1.5!important;font-weight:800!important;letter-spacing:0!important;text-align:left;text-decoration:none!important;overflow-wrap:anywhere;word-break:auto-phrase;text-wrap:pretty;opacity:1}
-html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go):hover{background:#EAF1FF!important}
-html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go):active{transform:translateY(2px)}
-html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go):focus-visible{outline:3px solid #C2560A!important;outline-offset:2px}
+   手で書く頁で同じ形にしたい時は、a に class="bt-go" を付ける。
+   a[style$=…] は、コラムの末尾の案内の枠に1行で立つ行き先（日英中 196か所・細い金の下線で書いてあった物）。 */
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go,a[style$="#C49A3C;padding-bottom:2px"]){display:inline-flex!important;align-items:center;gap:8px;min-height:44px;max-width:100%;box-sizing:border-box;margin:0;padding:7px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-family:var(--m-cjk);font-size:14.5px!important;line-height:1.5!important;font-weight:800!important;letter-spacing:0!important;text-align:left;text-decoration:none!important;overflow-wrap:anywhere;word-break:auto-phrase;text-wrap:pretty;opacity:1}
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go,a[style$="#C49A3C;padding-bottom:2px"]):hover{background:#EAF1FF!important}
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go,a[style$="#C49A3C;padding-bottom:2px"]):active{transform:translateY(2px)}
+html body :is(.md-more>a,.pr-back>a,.guide-go>a.bt-go,.sellflow-more>a,.sec-more>a,.kt-prm>a,.strength-card>a,a.k-more,.knowledge-top .kt-paths a,.fl-ez-mv li.m>a,.fl-ez-ah li.m>a,.hero-self>a,.hm-new>a,a.bt-go,a[style$="#C49A3C;padding-bottom:2px"]):focus-visible{outline:3px solid #C2560A!important;outline-offset:2px}
 html body .cta .cta-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 html body .cta .container p.cta-sub>a{display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;margin:0!important;padding:7px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-size:14.5px;line-height:1.5;font-weight:800;text-align:left;text-decoration:none!important}
 html body .cta .container p.cta-sub>a:hover{background:#EAF1FF}
@@ -1691,8 +1692,12 @@ html body .pr-back{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;m
 html body .strength-card>a{margin-top:12px}
 html body .hero-self>a{margin-bottom:8px}
 html body .bt-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-/* とても狭い画面（英語・350px まで）で更新日が次の行に送られた時、行の頭の縦線を出さない */
-@media(max-width:350px){html:lang(en) body .sim-top .header-upd{margin-left:-.75em;clip-path:inset(0 0 0 .45em)}}
+/* 記事の頭の更新日が次の行に送られた時、行の頭の「｜」を出さない（続いている時は今までどおり出る） */
+html body .article-header .header-meta{clip-path:inset(-40px -100vw -40px 0)}
+html body .article-header .header-date:has(+.header-upd){margin-right:1.3em}
+html body .article-header .header-date+.header-upd{margin-left:-1.3em}
+html:lang(en) body .article-header .header-date:has(+.header-upd){margin-right:.52em}
+html:lang(en) body .article-header .header-date+.header-upd{margin-left:-.52em}
 /* 頁の中の行き先の札（報道資料室・ナレッジの入口・連載のタブ） */
 html body .container ul.nr-toc{gap:9px 9px!important}
 html body .container ul.nr-toc a{display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;padding:6px 14px!important;border:2px solid #7EA2EE!important;border-radius:12px!important;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-size:14px!important;line-height:1.4;font-weight:800;text-decoration:none!important}
@@ -1723,28 +1728,3 @@ html body .bt-areas label:has(input:checked)::before{content:"✓"}
 html body .bt-areas label:focus-within{outline:3px solid #C2560A;outline-offset:2px}
 html body label.consent{align-items:center;min-height:44px;cursor:pointer}
 html body label.consent input{width:24px;height:24px;margin:0;cursor:pointer}
-
-/* ======================================================
-   操作盤の箱（sim-panel）— 市場リサーチの見通し（/research/flash）が使う分だけ。
-   売上ラボ（/column-bess-earnings*）の部品は /sim.css（頁から中身の印つきの住所で読む）。ここには足さない。
-   ====================================================== */
-:root{--sim-navy:#1F2A48;--sim-blue:#1D4ED8;--sim-line:#7EA2EE;--sim-soft:#EAF1FF}
-.sim-panel{display:none;margin:4px 0 14px;border:2px solid var(--sim-navy);border-radius:14px;background:#fff;box-shadow:0 8px 22px rgba(31,42,72,.13);font-family:var(--m-cjk);color:var(--sim-navy);text-align:left}
-.c56js>.sim-panel,.sim-js>.sim-panel{display:block}
-.sim-panel-h{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;padding:7px 14px;background:var(--sim-navy);color:#fff;border-radius:11px 11px 0 0}
-.sim-panel-h b{font-size:15px;line-height:1.4;font-weight:800;color:#fff}
-.sim-panel-h b::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;border-radius:50%;border:3px solid #7FB0FF;box-sizing:border-box;background:#fff;vertical-align:-1px}
-.sim-panel-h span{font-size:13px;line-height:1.5;color:#DCE7FD}
-.sim-panel-b{padding:12px 14px 14px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end}
-.sim-lb{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 6px;font-size:14px;line-height:1.4;font-weight:800;color:var(--sim-navy)}
-.sim-lb small{font-size:12px;font-weight:700;color:#4A5568}
-.sim-lb .no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:7px;border-radius:50%;background:var(--sim-navy);color:#fff;font:700 12px/1 var(--m-num,sans-serif)}
-.sim-f{min-width:0}
-.sim-panel :is(button,select,input):focus-visible{outline:3px solid #C2560A;outline-offset:2px}
-@media(max-width:700px){
-.sim-panel{margin:2px 0 10px;border-radius:12px}
-.sim-panel-h{padding:5px 11px;border-radius:9px 9px 0 0;gap:0 9px}.sim-panel-h b{font-size:14px}.sim-panel-h span{font-size:11.5px}
-.sim-panel-b{padding:9px 9px 11px;gap:10px}.sim-f{flex:1 1 100%}
-.sim-lb{margin:0 0 4px;font-size:13px}.sim-lb .no{display:none}
-}
-@media print{.sim-panel{display:none!important}}
