@@ -114,12 +114,14 @@
     }
     // 狭い画面: 操作盤が見えていて答えが画面の外の時だけ、画面の下の帯に答えを出す（「相談する」の丸いボタンは帯の上へ上げる）
     var dock = $('.sim-dock');
-    function dockText() { q1(dock, '.x').innerHTML = '<b>' + $('.sim-ans .a').textContent + '</b><i>' + $('.sim-ans .b').textContent + '</i>'; }
+    function dockText() { q1(dock, '.x').innerHTML = '<b>' + $('.sim-ans .a').textContent + '</b><i>' + $('.sim-ans .b').textContent + '</i>'; dockLift(); }
+    // 答えの文が長い月は帯が高くなる。「相談する」の丸いボタンが重ならないよう、帯の高さを渡す（theme.css の --sim-dock-h）
+    function dockLift() { if (!dock.hidden) document.documentElement.style.setProperty('--sim-dock-h', Math.ceil(dock.getBoundingClientRect().height) + 'px'); }
     function dockTick() {
       var p = $('.sim-panel').getBoundingClientRect(), a = $('.sim-ans').getBoundingClientRect(), H = innerHeight;
       var on = innerWidth <= 700 && p.top < H - 120 && p.bottom > 60 && a.top > H - 60;
       if (dock.hidden === !on) return;
-      dock.hidden = !on; document.documentElement.classList.toggle('sim-docked', on);
+      dock.hidden = !on; document.documentElement.classList.toggle('sim-docked', on); dockLift();
     }
     // 管区を押した時: その管区の12か月（選んだ月が直近12か月の中なら直近12か月・前なら選んだ月までの12か月）
     function detail() {
@@ -196,7 +198,7 @@
         var y = $('.sim-ans').getBoundingClientRect().top + scrollY - 130;
         window.scrollTo({ top: y, behavior: window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
       });
-      window.addEventListener('scroll', dockTick, { passive: true }); window.addEventListener('resize', dockTick);
+      window.addEventListener('scroll', dockTick, { passive: true }); window.addEventListener('resize', function () { dockTick(); dockLift(); });
       det.addEventListener('click', function (e) {
         if (e.target.closest('.sim-close')) { var k = open; open = -1; draw(); q1(rows[k], 'button').focus(); return; }
         var b = e.target.closest('button[data-ym]');
