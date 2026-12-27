@@ -1,13 +1,14 @@
-/* 売上ラボの頁に共通の動き（2026-12-27）。
-   1. 選んだ管区と月を、ほかの札（頁）へ引き継ぐ: 住所の ?area=tokyo&ym=2026-11 → この訪問の間の控え（sessionStorage・タブを閉じれば消える）→ 図。
+/* 売上ラボの8頁に共通の動き（2026-12-27）。
+   1. 選んだ管区と月（と、市場・ネガポジ・見る額）を、ほかの札（頁）へ引き継ぐ: 住所の ?area=tokyo&ym=2026-11 → この訪問の間の控え（sessionStorage・タブを閉じれば消える）→ 図。
       管区の控えの鍵は earn-road.js（頁の終わりの帯）と同じ scix-earn-area。無い管区・無い月は、黙って図の今の形のまま。
-   2. 年表の過ぎた予定を隠す。
-   3. 上の札を、いまいる札が見える所へ寄せる。
-   図の台本は替えない: 図の「管区の札」「月の選ぶ所」を外から押すだけ。①の道具（sim-earn.js）は window.SIM を使う。 */
+   2. スマホ（横767以下）の引き出し: 下の帯「条件を変える」で条件の板を下から出す。開いている間も、画面の上に答えが見える。
+   3. 年表の過ぎた予定を隠す。
+   4. 道の札を、いまいる札が見える所へ寄せる。
+   図の台本は替えない: 図の「管区の札」「月の選ぶ所」を外から押すだけ。①と③の道具（sim-earn.js・sim-day.js）は window.SIM を使う。 */
 (function () {
   'use strict';
   var AREAS = ['hokkaido', 'tohoku', 'tokyo', 'chubu', 'hokuriku', 'kansai', 'chugoku', 'shikoku', 'kyushu'];
-  var K = { area: 'scix-earn-area', ym: 'scix-sim-ym' };
+  var K = { area: 'scix-earn-area', ym: 'scix-sim-ym', m: 'scix-sim-m', ng: 'scix-sim-ng', v: 'scix-sim-v' };
   var MN = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
   function store(k, v) { try { if (v) sessionStorage.setItem(K[k], v); else sessionStorage.removeItem(K[k]); } catch (e) { /* 覚えられなくても図はそのまま */ } }
   function read(k) { try { return sessionStorage.getItem(K[k]) || ''; } catch (e) { return ''; } }
@@ -34,6 +35,9 @@
       if ('ym' in o) store('ym', okM(o.ym || ''));
       links();
     },
+    // 選んだ市場（m＝5桁の入切）・ネガポジ（ng）・見る額（v）も、この訪問の間 覚える（①と③が使う。空の字＝はじめの形）
+    keep: function (o) { for (var k in o) store(k, o[k]); },
+    kept: function () { return { m: read('m'), ng: read('ng'), v: read('v') }; },
     links: links
   };
   links();
@@ -50,8 +54,8 @@
     return '';
   }
   var applying = false;
-  function monthSel(fig) { return fig.querySelector('.sim-panel select.sm-sel, .sim-panel select.sm'); }
-  function areaBtns(fig) { var b = fig.querySelectorAll('.sim-panel button.ar, .sim-panel button.ab'); return b.length >= 9 ? b : null; }
+  function monthSel(fig) { return fig.querySelector(':is(.sim-panel,.sim-bd) :is(select.sm-sel,select.sm)'); }
+  function areaBtns(fig) { var b = fig.querySelectorAll(':is(.sim-panel,.sim-bd) :is(button.ar,button.ab)'); return b.length >= 9 ? b : null; }
   function setMonth(fig, ym) {
     var s = monthSel(fig);
     if (!s) return;
@@ -64,40 +68,26 @@
   function setArea(fig, a) {
     var b = areaBtns(fig);
     if (b && b[a] && b[a].getAttribute('aria-pressed') !== 'true') b[a].click();
-    var s = fig.querySelector('.sim-panel select.sa');
+    var s = fig.querySelector(':is(.sim-panel,.sim-bd) select.sa');
     if (s && s.options.length === 9 && s.selectedIndex !== a) { s.selectedIndex = a; s.dispatchEvent(new Event('change', { bubbles: true })); }
   }
-  function figs() { return document.querySelectorAll('figure.c56fig:not([data-sim-tool])'); }
+  function figs() { return document.querySelectorAll('figure.c56fig:not([data-sim-tool],[data-sim-day])'); }
   function apply() {
     var st = SIM.get();
     applying = true;
     try {
       figs().forEach(function (f) {
-        if (!f.querySelector('.sim-panel')) return;
-        if (f.id === 'f56-day') { later(f); return; }
+        if (!f.querySelector('.sim-panel,.sim-bd')) return;
         if (st.area >= 0) setArea(f, st.area);
         if (st.ym) setMonth(f, st.ym);
       });
     } finally { applying = false; }
   }
-  // 1日の図は数を後から読むので、読み終わった印（data-ready）を待って1度だけ合わせる（住所に ?d= がある時は、その日の月のまま）
-  function later(f) {
-    var run = function () {
-      var st = SIM.get(), api = f.__f56, s = monthSel(f), i, has = false;
-      if (f.getAttribute('data-ready') !== '1' || !api || !api.go || q('d')) return;
-      for (i = 0; s && i < s.options.length; i++) if (ymOf(s.options[i]) === st.ym) has = true;
-      var now = api.state(), a = st.area >= 0 ? st.area : now.a, m = has ? st.ym : now.ym;
-      if (a !== now.a || m !== now.ym) api.go(AREAS[a], m);
-    };
-    if (f.getAttribute('data-ready') === '1') { run(); return; }
-    var ob = new MutationObserver(function () { if (f.getAttribute('data-ready')) { ob.disconnect(); run(); } });
-    ob.observe(f, { attributes: true, attributeFilter: ['data-ready'] });
-  }
   // 読み手が図で選んだ物を覚える
   document.addEventListener('click', function (e) {
     if (applying) return;
-    var t = e.target.closest ? e.target.closest('.sim-panel button') : null;
-    var f = t && t.closest('figure.c56fig:not([data-sim-tool])');
+    var t = e.target.closest ? e.target.closest(':is(.sim-panel,.sim-bd) button') : null;
+    var f = t && t.closest('figure.c56fig:not([data-sim-tool],[data-sim-day])');
     if (!f) return;
     var b = areaBtns(f), i = b ? Array.prototype.indexOf.call(b, t) : -1;
     if (i >= 0 && i < 9) SIM.set({ area: i });
@@ -105,12 +95,46 @@
   });
   document.addEventListener('change', function (e) {
     if (applying || !e.target.closest) return;
-    var f = e.target.closest('figure.c56fig:not([data-sim-tool])');
-    if (!f || !e.target.closest('.sim-panel')) return;
+    var f = e.target.closest('figure.c56fig:not([data-sim-tool],[data-sim-day])');
+    if (!f || !e.target.closest('.sim-panel,.sim-bd')) return;
     if (e.target === monthSel(f)) SIM.set({ ym: ymOf(e.target.options[e.target.selectedIndex]) });
     if (e.target.matches('select.sa') && e.target.options.length === 9) SIM.set({ area: e.target.selectedIndex });
   });
   if (figs().length) apply();
+
+  // ---- スマホの引き出し（条件の板 .sim-bd と、下の帯 .sim-dk）
+  (function () {
+    var bd = document.querySelector('.sim-bd'), dk = document.querySelector('.sim-dk'), H = document.documentElement;
+    if (!bd || !dk) return;
+    var fig = bd.closest('figure'), res = fig.querySelector('.sim-res'), txt = dk.querySelector('.x'), y0 = 0, narrow = window.matchMedia('(max-width:767px)');
+    var plain = !fig.matches('[data-sim-tool],[data-sim-day]');
+    SIM.dock = function (t) { txt.textContent = t; };
+    // ほかの頁の図（毎月・中身）は、押してある札と月の字をそのまま並べる
+    function now() {
+      var s = [];
+      bd.querySelectorAll('button[aria-pressed="true"]').forEach(function (b) { s.push((b.querySelector('.t') || b).textContent); });
+      bd.querySelectorAll('select').forEach(function (x) { if (x.selectedIndex >= 0) s.push(x.options[x.selectedIndex].textContent); });
+      SIM.dock(s.join(document.documentElement.lang === 'en' ? ' · ' : '・'));
+    }
+    if (plain) { now(); ['click', 'change'].forEach(function (v) { bd.addEventListener(v, function () { setTimeout(now, 0); }); }); }
+    function open(on) {
+      if (on === H.classList.contains('sim-drawer')) return;
+      if (on) y0 = scrollY;
+      H.classList.toggle('sim-drawer', on); dk.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) { window.scrollTo(0, Math.max(0, res.getBoundingClientRect().top + scrollY - 56)); bd.querySelector('.sim-x').focus({ preventScroll: true }); }
+      else { if (Math.abs(scrollY - y0) > 40 && y0 < scrollY) window.scrollTo(0, y0); dk.focus({ preventScroll: true }); }
+      window.dispatchEvent(new Event('sim-drawer'));
+    }
+    dk.addEventListener('click', function () { open(true); });
+    bd.querySelector('.sim-x').addEventListener('click', function () { open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && H.classList.contains('sim-drawer')) open(false); });
+    narrow.addEventListener('change', function () { if (!narrow.matches) { H.classList.remove('sim-drawer'); dk.setAttribute('aria-expanded', 'false'); } });
+    // 帯は、図が見えている間だけ出す（読み物の所では、じゃまをしない）
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) {
+      var on = es[es.length - 1].isIntersecting; dk.classList.toggle('away', !on); H.classList.toggle('sim-dkon', on && narrow.matches);
+      if (!on && H.classList.contains('sim-drawer')) open(false);
+    }, { rootMargin: '-60px 0px -90px 0px' }).observe(res);
+  })();
 
   // ---- 開く所を開いた時に、中の図を正しい幅で描き直させる
   document.querySelectorAll('details.sim-open').forEach(function (d) {
