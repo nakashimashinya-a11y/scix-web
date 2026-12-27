@@ -369,7 +369,7 @@ if (mine()) {
 }
 if (mine()) {
   const p = await page(); await p.go(BASE + '/column-bess-earnings-areas');
-  const s = await after(p, `document.querySelectorAll('#f56-year .mc button.ar')[3].click()`);
+  const s = await after(p, `document.querySelectorAll('#f56-year button.ar')[3].click()`);
   ok('[/column-bess-earnings-areas] 図2で中部を押すと、帯も中部', s.area === 'chubu', s.area);
   await p.close();
 }
@@ -385,7 +385,7 @@ for (const url of ['/research/flash', '/en/research/flash']) {
 
 // ---- 3b. 図（-day＝蓄電所の1日）の管区について行く（2026-12-18）----
 // 図は月のデータを読んでから替わる＝帯は「押されている札」の替わりを見る。図の描き直し（月を替える）では、帯の札で選んだ管区を戻さない
-const DAY_A = `(() => { const R = document.getElementById('f56-day'), s = R && R.__f56 ? R.__f56.state() : null; return s && !s.busy && R.getAttribute('data-ready') === '1' ? s.a : -1; })()`;
+const DAY_A = `(() => { const R = document.getElementById('f56-day'), s = R && R.__sim ? R.__sim.state() : null; return s && !s.busy && R.getAttribute('data-ready') === '1' ? s.a : -1; })()`;
 async function dayIs(p, a) { for (let i = 0; i < 40; i++) { if ((await p.eval(DAY_A)) === a) break; await sleep(150); } await sleep(250); return p.eval(STATE); }
 for (const [url, lang] of [['/column-bess-earnings-day', 'ja'], ['/en/column-bess-earnings-day', 'en'], ['/zh-column-bess-earnings-day', 'zh']]) {
   if (!mine()) continue;
@@ -393,12 +393,12 @@ for (const [url, lang] of [['/column-bess-earnings-day', 'ja'], ['/en/column-bes
   const p = await page(); await p.go(BASE + url);
   let s = await dayIs(p, 0);
   ok(`[${url}] 最初は図に出ている北海道（見出しに件数）`, s.area === 'hokkaido' && s.head === HEAD[lang](ALL[lang][1], N(DATA.normal, dl, 0)) && /catalog\/pref\/hokkaido$/.test(s.goHref), JSON.stringify([s.area, s.head, s.goHref]));
-  await p.eval(`document.querySelector('#f56-day .abs button.ab[data-i="5"]').click()`);
+  await p.eval(`document.querySelector('#f56-day .sim-areas button.ab[data-i="5"]').click()`);
   s = await dayIs(p, 5);
   ok(`[${url}] 図の札で関西を押すと、帯も関西`, s.area === 'kansai' && s.head === HEAD[lang](ALL[lang][6], N(DATA.normal, dl, 5)) && /catalog\/area\/kansai$/.test(s.goHref) && s.go === AREA_GO[lang](ALL[lang][6], N(DATA.normal, dl, 5)), JSON.stringify([s.area, s.head, s.go, s.goHref]));
   s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="8"]').click()`);
   ok(`[${url}] 帯の札で九州（図は関西のまま）`, s.area === 'kyushu' && (await p.eval(DAY_A)) === 5, s.area);
-  await p.eval(`document.querySelector('#f56-day .bp').click()`);   // 前の月へ（図が描き直され、押されている札は関西のまま書き直される）
+  await p.eval(`document.querySelector('#f56-day .dy-m .sim-prev').click()`);   // 前の月へ（図が描き直され、押されている札は関西のまま書き直される）
   for (let i = 0; i < 40; i++) { await sleep(150); if ((await p.eval(DAY_A)) === 5) break; }
   await sleep(300); s = await p.eval(STATE);
   ok(`[${url}] 図の月を替えても、帯の札で選んだ九州のまま`, s.area === 'kyushu', s.area);
@@ -442,7 +442,7 @@ for (const [pre, lang] of [['/', 'ja'], ['/en/', 'en'], ['/zh-', 'zh']]) {
   ok(`[${pre}column-bess-earnings → -sources] 帯の札で選んだ九州が、次の頁で最初から出る`, s.area === 'kyushu' && s.head === HEAD[lang](ALL[lang][9], N(DATA.normal, dl, 8)) && s.chips[9].endsWith('*') && /catalog\/area\/kyushu$/.test(s.goHref), JSON.stringify([s.area, s.head, s.goHref]));
   await p.go(BASE + pre + 'column-bess-earnings-areas'); s = await p.eval(STATE);
   ok(`[→ ${pre}column-bess-earnings-areas] 図に管区が出ている頁は、図も帯も、選んだ九州を引き継ぐ（2026-12-27 /sim.js）`, s.area === 'kyushu', s.area);
-  s = await after(p, `document.querySelectorAll('#f56-year .mc button.ar')[3].click()`);   // 図2で中部
+  s = await after(p, `document.querySelectorAll('#f56-year button.ar')[3].click()`);   // 図2で中部
   await p.go(BASE + pre + 'column-bess-earnings-skill'); s = await p.eval(STATE);
   ok(`[→ ${pre}column-bess-earnings-skill] 図2で選んだ中部が、次の頁で最初から出る`, s.area === 'chubu', s.area);
   if (lang !== 'zh') {
