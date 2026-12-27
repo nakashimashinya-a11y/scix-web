@@ -1267,7 +1267,7 @@ def section_download(lang, generated, has_weekly, has_needs, name, url, extra=""
 def variables_ja():
     P = lambda n, u=None: {"@type": "PropertyValue", "name": n, **({"unitText": u} if u else {})}  # noqa: E731
     return [P("販売中の案件の件数", "件"), P("合計出力", "MW"), P("合計容量", "MWh"), P("管内（一般送配電事業者の供給区域）"), P("都道府県"),
-            P("電圧区分（高圧・特別高圧・低圧）"), P("取得の形（権利譲渡・完成渡し）"), P("進み具合（接続検討回答済・負担金確定・連系済）"),
+            P("電圧区分（高圧・特別高圧・低圧）"), P("取得の形（権利譲渡・完成渡し）"), P("進み具合（接続検討回答済・負担金確定・連系済。低圧は接続検討なし）"),
             P("規模の区分", "MW"), P("連系までの月数（接続検討回答書の記載・中央値と区分）", "か月"), P("運転開始の予定（年度・半期）"),
             P("掲載月"), P("週ごとの件数と合計出力", "件・MW")]
 
@@ -1524,7 +1524,7 @@ EN_PREF = {
     "沖縄県": "Okinawa",
 }
 EN_VOLT = {"高圧": "High voltage", "特別高圧": "Extra-high voltage", "低圧": "Low voltage"}
-EN_STATUS = {"接続検討回答済": "Grid connection study answered", "負担金確定": "Grid cost confirmed", "連系済": "Grid-connected"}
+EN_STATUS = {"接続検討なし（低圧）": "No grid study needed (low voltage)", "接続検討回答済": "Grid connection study answered", "負担金確定": "Grid cost confirmed", "連系済": "Grid-connected"}
 EN_SCHEME = {"完成渡し": "Completed-build handover", "権利譲渡": "Transfer of rights"}
 EN_LEAD = {"payment": "about {n} months after grid cost payment", "apply": "about {n} months after connection application",
            "contract": "about {n} months after contract", "unspecified": "about {n} months of grid work"}
@@ -1970,7 +1970,7 @@ ZH_PREF = {
 }
 ZH_VOLT = {"高圧": "高压", "特別高圧": "特别高压", "低圧": "低压"}
 ZH_SCHEME = {"権利譲渡": "权利转让", "完成渡し": "完工交付"}
-ZH_STATUS = {"接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费分摊已确定", "連系済": "已并网"}
+ZH_STATUS = {"接続検討なし（低圧）": "低压无需接入系统研究", "接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费分摊已确定", "連系済": "已并网"}
 ZH_SIZE = {"2MW未満": "不足2MW", "2〜10MW未満": "2MW以上、不足10MW", "10〜30MW未満": "10MW以上、不足30MW", "30MW以上": "30MW以上"}
 ZH_BAND = {"6か月以内": "6个月以内", "7〜12か月": "7–12个月", "13〜24か月": "13–24个月", "25か月以上": "25个月以上"}
 ZH_BASIS = {"payment": "自并网工程费分摊款支付起", "apply": "自提出并网申请起", "contract": "自签约起", "unspecified": "本公司数据中没有起算点"}
