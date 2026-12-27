@@ -160,6 +160,16 @@ def cta_target(href: str) -> str:
     return ""
 
 
+def go_line(x: str) -> str:
+    """「→ [行き先]（ひとこと）」の1行: 行き先（・で並べた分も）を押すボタンに、ひとことは後ろの字のまま。"""
+    x = re.sub(r"^→\s*", "", x)
+    m = re.match(r"((?:<a [^>]*>.*?</a>(?:\s*·\s*)?)+)(.*)$", x, re.S)
+    if not m:
+        return '<p class="guide-go">→ ' + x + "</p>"
+    btns = [re.sub(r"\s*→?</a>$", " →</a>", b.replace("<a ", '<a class="bt-go" ', 1)) for b in re.findall(r"<a [^>]*>.*?</a>", m.group(1), re.S)]
+    return '<p class="guide-go">' + " ".join(btns) + (" " + m.group(2).lstrip() if m.group(2).strip() else "") + "</p>"
+
+
 def a_tag(text: str, href: str, cta: str | None, cls: str = "") -> str:
     attrs = [f'href="{html.escape(href, quote=True)}"']
     if href.startswith("http") and MARKET not in href and "www.scix.co.jp" not in href:
@@ -233,7 +243,7 @@ def blocks(lines: list, ctx: dict) -> str:
             i += 1; continue
         if s.startswith("→ "):
             flush()
-            out.append('<p class="guide-go">' + inline(s, ctx) + "</p>")
+            out.append(go_line(inline(s, ctx)))
             i += 1; continue
         if re.match(r"^(出典|Sources|出处)\s*[:：]", s):
             flush()
@@ -366,6 +376,8 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
     # 冒頭
     lead = sec.get("@lead")
     head_desc = " ".join(x.strip() for x in lead if x.strip()) if lead else desc
+    # 冒頭の段の [字](住所) もリンクにする（字のまま出ていた・2026-12-27）。濃い地なので色は周りの字に合わせる
+    head_html = inline(head_desc, ctx).replace("<a ", '<a style="color:inherit;text-decoration:underline" ')
     h1_html = html.escape(h1) + (f'<br><em>{html.escape(d["h1_sub"])}</em>' if d.get("h1_sub") else "")
     tldr = blocks(sec.get("@tldr", []), ctx)
 
@@ -506,7 +518,7 @@ def render(d: dict, langs: set, generated: dict) -> tuple[str, list, list]:
       <time class="header-date" datetime="{d['published']}">{e(c['date_label'])} {date_disp}</time>{upd_html}
     </div>
     <h1>{h1_html}</h1>
-    <p class="header-desc">{e(head_desc)}</p>
+    <p class="header-desc">{head_html}</p>
   </div>
 </div>
 <div class="article-body">

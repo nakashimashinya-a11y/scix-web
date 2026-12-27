@@ -923,15 +923,12 @@ PROD_HINT = {"1-0": ("電気の乱れに10秒以内で応える力", "responds t
              "2-2": ("5分以内に応える力（指令に合わせて）", "responds within 5 minutes, following dispatch"),
              "3-1": ("15分以内に応える力", "responds within 15 minutes"),
              "3-2": ("60分以内に応える力（太陽光などの読み違いを埋める）", "responds within 60 minutes, covering solar and other forecast errors")}
+# 選ぶボタンの2行目（PROD_HINT を短くした字）
+PROD_TAG = {"1-0": ("10秒以内", "within 10 s"), "1-1": ("専用線なしの分", "no private line"), "4-0": ("まとめて1つ", "one joint offer"),
+            "2-1": ("5分・周波数", "5 min, frequency"), "2-2": ("5分・指令", "5 min, dispatch"), "3-1": ("15分以内", "within 15 min"), "3-2": ("60分以内", "within 60 min")}
 SCSS = """
 #outlook,#schedule,#accuracy,#drivers{scroll-margin-top:96px}   /* 印（#outlook など）に着いた時に、上の帯が見出しを隠さない（蓄電所マーケットのエリアのページから ?area=<slug>#outlook で来る） */
 #outlook h3,#schedule h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px}
-.fl-pick{display:none;flex-wrap:wrap;gap:6px}
-.fl-js .fl-pick{display:flex}
-.fl-pick button{font:inherit;font-size:.92rem;font-weight:700;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
-.fl-pick button[aria-pressed="true"]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
-.fl-pick button[aria-pressed="true"]::before{content:"✓ "}
-.fl-pick button:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-lead{font-size:clamp(1.02rem,2.4vw,1.15rem);line-height:1.8;color:var(--navy);font-weight:600;margin:6px 0 12px}
 .fl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0}
 .fl-card{background:#fff;border:1px solid var(--border);border-top:4px solid #1F2A48;border-radius:12px;padding:10px 12px}
@@ -962,7 +959,6 @@ SCSS = """
 .fl-alg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--text-2);margin:4px 0}
 .fl-alg i{display:inline-block;width:16px;height:9px;margin-right:4px;vertical-align:middle;border-radius:2px}
 .fl-ad{margin:10px 0;border:1px solid var(--border);border-radius:10px;padding:6px 12px;background:#fff}
-.fl-ad>summary{cursor:pointer;font-weight:800;color:var(--navy);padding:6px 0}
 .fl-js .fl-ad{border:0;padding:0;background:none}
 .fl-js .fl-ad>summary{display:none}
 """   # 見通しの段がある日だけ足す（無い日は前と同じ頁）
@@ -1200,7 +1196,7 @@ AREA_JS = r"""
   // なぜ高い・なぜ安い（#why）: 商品の切り替え（並べる図・小さな図と同じ選び口）と、選んだ管区の行の印
   function whyShow(c){if(!document.querySelector('.fl-wc[data-code="'+c+'"]'))return;all('.fl-wc',function(e){e.hidden=e.getAttribute('data-code')!==c;});
     all('.fl-wpc button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-code')===c?'true':'false');});}
-  function whyArea(){all('.fl-wr',function(e){if(e.getAttribute('data-area')===cur.area)e.classList.add('on');else e.classList.remove('on');});}
+  function whyArea(){all('.fl-wr',function(e){var o=e.getAttribute('data-area')===cur.area;e.classList.toggle('on',o);e.setAttribute('aria-pressed',o?'true':'false');});}
   var drawn={};
   function draw(slug){if(drawn[slug])return;drawn[slug]=1;
     var S=(D.sched||{})[slug];if(S){var h1=document.querySelector('.fl-tlc[data-area="'+slug+'"]');if(h1)timeline(h1,S);var h2=document.querySelector('.fl-nbc[data-area="'+slug+'"]');if(h2)needbars(h2,S.need);}}
@@ -2590,8 +2586,6 @@ NCSS = """
 html:has(.rp-fig) section.md .rp-body > :is(.fl-sm,.fl-colh,.fl-natp,.fl-cols,.fl-nat,.fl-ad,.fl-meth,.fl-pc,.fl-cmp,.fl-pick,.fl-alg,.fl-why){max-width:none!important}
 #today .rp-three{max-width:980px;font-size:.94rem}
 .fl-pc,.fl-wpc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
-.fl-pc button,.fl-wpc button{font:inherit;font-size:.84rem;font-weight:700;padding:6px 11px;border-radius:999px;border:1.5px solid #C9CDD3;background:#fff;color:var(--navy);cursor:pointer}
-.fl-pc button[aria-pressed="true"],.fl-wpc button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 /* 9管区を並べる図（1枚＝1商品）: 幅の広い画面は2列・狭い画面は1列。押さなくても全部の商品が見える */
 .fl-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 6px}
 @media(max-width:760px){.fl-cmp{grid-template-columns:minmax(0,1fr)}}
@@ -2608,9 +2602,10 @@ html:has(.rp-fig) section.md .rp-body > :is(.fl-sm,.fl-colh,.fl-natp,.fl-cols,.f
 .fl-sm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0}
 @media(max-width:980px){.fl-sm{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.fl-sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.fl-smp{display:block;padding:0;margin:0;border:1.5px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;min-width:0;overflow:hidden}
+.fl-smp{display:flex;flex-direction:column;justify-content:flex-start;padding:0;margin:0;border:2px solid #7EA2EE;border-radius:12px;box-shadow:0 3px 0 rgba(29,78,216,.16);background:#fff;cursor:pointer;min-width:0;overflow:hidden}
 .fl-smp svg{display:block;width:100%;height:auto}
-.fl-smp[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+.fl-smp:hover{background:#F5F8FF}
+.fl-smp[aria-pressed="true"]{border-color:#1D4ED8;box-shadow:0 0 0 2px #1D4ED8}
 .fl-natp{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 .fl-sub{font-size:.92rem;color:var(--text-2);margin:2px 0 8px;line-height:1.75}
 .fl-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:18px 0 6px;max-width:1120px}
@@ -2844,7 +2839,6 @@ NEWS_CSS = """
 .fl-cert.u{color:#5B6472;background:#EEF0F4;margin:0 0 0 8px}
 .fl-news .fl-nat2{display:block;font-size:.9rem;margin-top:4px}
 .fl-nd{margin:2px 0 4px;font-size:.84rem;color:var(--text-2)}
-.fl-nd>summary{cursor:pointer;font-weight:700;color:var(--navy)}
 .fl-nd p{margin:4px 0 0;line-height:1.7}
 @media (max-width:600px){.fl-news .fl-nh{font-size:.96rem}.fl-mvs .p{display:block;margin-left:0}}
 """
@@ -3240,11 +3234,13 @@ WCSS = """
 .fl-why .fl-wpc{margin:6px 0 10px}
 .fl-wl{margin:0;padding:0;list-style:none}
 .fl-wh{display:grid;grid-template-columns:4.6em 1fr 1.3fr;gap:2px 10px;font-size:.74rem;color:var(--text-2);padding:0 6px 4px;line-height:1.35}
-.fl-wr{display:grid;grid-template-columns:4.6em 1fr 1.3fr;gap:3px 10px;align-items:center;padding:8px 6px 9px;border-top:1px solid #EEF0F4;cursor:pointer;border-left:3px solid transparent}
+.fl-wr{display:grid;grid-template-columns:5.8em 1fr 1.3fr;gap:3px 10px;align-items:center;padding:8px 6px 9px;border-top:1px solid #EEF0F4;cursor:pointer;border-left:3px solid transparent}
 .fl-en .fl-wh,.fl-en .fl-wr{grid-template-columns:5.6em 1fr 1.3fr}
-.fl-wr:hover{background:#FAFBFD}
-.fl-wr.on{background:#EEF0F5;border-left-color:#1F2A48}
-.fl-wr .a{font-weight:800;color:var(--navy);font-size:.92rem;white-space:nowrap}
+.fl-wr:hover{background:#F5F8FF}
+.fl-wr.on{background:#EAF1FF;border-left-color:#1D4ED8}
+.fl-wr .a{display:flex;align-items:center;justify-content:center;align-self:start;min-height:44px;box-sizing:border-box;padding:4px 6px;border:2px solid #7EA2EE;border-radius:11px;background:#fff;color:#1D4ED8;font-weight:800;font-size:.92rem;line-height:1.3;white-space:nowrap;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-wr.on .a{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.fl-wr.on .a::before{content:"✓ ";white-space:pre}
 .fl-wb{display:grid;grid-template-columns:1fr 4em;align-items:center;gap:6px;min-width:0}
 .fl-en .fl-wb{grid-template-columns:1fr 4.6em}
 .fl-wb .z{position:relative;height:14px;display:flex;min-width:0}
@@ -3262,9 +3258,9 @@ WCSS = """
 .fl-wk{display:inline-block;font-size:.7rem;font-weight:800;color:#3B4556;background:#EEF0F5;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
 .fl-cw{margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:.8rem;line-height:1.6;color:var(--text-2)}
 .fl-cw b{color:var(--navy)}
-@media (max-width:600px){.fl-wh,.fl-wr,.fl-en .fl-wh,.fl-en .fl-wr{grid-template-columns:1fr 1fr;gap:4px 12px}.fl-wh span:first-child{display:none}.fl-wr .a{grid-column:1/-1}.fl-wb b{font-size:.76rem}}
-.fl-wl.fl-wt .fl-wr,.fl-en .fl-wl.fl-wt .fl-wr{grid-template-columns:4.6em 1fr;align-items:start;gap:2px 10px;padding:7px 6px 8px}
-.fl-en .fl-wl.fl-wt .fl-wr{grid-template-columns:5.6em 1fr}
+@media (max-width:600px){.fl-wh,.fl-wr,.fl-en .fl-wh,.fl-en .fl-wr{grid-template-columns:1fr 1fr;gap:4px 12px}.fl-wh span:first-child{display:none}.fl-wr .a{grid-column:1/-1;justify-self:start;min-width:8em}.fl-wb b{font-size:.76rem}}
+.fl-wl.fl-wt .fl-wr,.fl-en .fl-wl.fl-wt .fl-wr{grid-template-columns:5.8em 1fr;align-items:start;gap:2px 14px;padding:7px 6px 8px}
+.fl-en .fl-wl.fl-wt .fl-wr{grid-template-columns:6.8em 1fr}
 .fl-wl.fl-wt .fl-wr .t{grid-column:auto}
 @media (max-width:600px){.fl-wl.fl-wt .fl-wr,.fl-en .fl-wl.fl-wt .fl-wr{grid-template-columns:minmax(0,1fr)}}
 """
@@ -3272,23 +3268,22 @@ WCSS = """
 WHY_CSS_V2 = """
 .fl-wuh{font-size:.95rem;color:var(--navy);margin:14px 0 6px;font-weight:800}
 .fl-wus{margin:0 0 12px;max-width:980px}
-.fl-wu{border:1px solid var(--border);border-radius:10px;background:#fff;margin:0 0 6px;padding:0 12px}
-.fl-wu>summary{cursor:pointer;padding:7px 0;font-size:.88rem;line-height:1.55;color:var(--text)}
-.fl-wu>summary b{color:var(--navy);font-weight:800}
+.fl-wu{margin:0 0 9px}
+.fl-wu>summary b{color:#1D4ED8;font-weight:800}
 .fl-wu>summary .ar{margin-left:4px}
 .fl-wu>summary .fl-wun{margin-left:8px;font-size:.76rem;font-weight:700;color:#3B4556;overflow-wrap:anywhere}
 .fl-wu>summary .fl-wun.z{color:var(--text-2);font-weight:500}
-.fl-wu .b{padding:0 0 8px;font-size:.86rem;line-height:1.7}
+.fl-wu .b{padding:9px 14px 6px;font-size:.86rem;line-height:1.7}
 .fl-wu .b p{margin:0 0 5px}
 .fl-wu .b .sz{font-size:.8rem;color:var(--text-2)}
 .fl-wu .b .h{font-weight:800;color:var(--navy);margin-right:6px}
-.fl-wd{margin:8px 0 10px;max-width:980px}
+.fl-wd{margin:8px 0 10px}
 .fl-wd p{font-size:.88rem;line-height:1.75;color:var(--text-2);margin:4px 0 6px}
 .fl-wr .t .fl-wnum{display:block;font-size:.76rem;line-height:1.55;color:var(--text-2);margin-top:2px}
 .fl-cws{margin:4px 0 0}
 .fl-cws .h{display:block;font-size:.74rem;font-weight:800;color:var(--navy)}
 .fl-cws.r{font-size:.76rem}
-@media (max-width:600px){.fl-wu{padding:0 10px}.fl-wu>summary{font-size:.82rem;padding:6px 0}.fl-wu>summary .fl-wun{font-size:.72rem;margin-left:6px}}
+@media (max-width:600px){.fl-wu>summary .fl-wun{font-size:.72rem;margin-left:6px}}
 """
 WHY_KIND_JA = {"tiny": "申し込みがごく少ない", "pick": "安い申し込みから買われる", "cheap": "申し込みが多く、ほぼ買われる", "short": "申し込みが足りない", "plain": "", "noreq": "買う量がほぼ0", "none": "買われた申し込みなし"}
 WHY_KIND_EN = {"tiny": "Very few offers", "pick": "Cheapest offers are bought", "cheap": "Many offers, nearly all bought", "short": "Offers fall short", "plain": "",
@@ -3938,8 +3933,9 @@ def why_block(d, lang, bars=True):
                                                   "(choose a type of standby to switch; tapping an area in the panels above switches too)."))
     first = "1-0" if "1-0" in codes else codes[0]
     p.append('<div class="fl-why%s">' % ("" if J else " fl-en"))
-    p.append('<div class="fl-pc fl-wpc" role="group" aria-label="%s">%s</div>' % (esc("待機の種類" if J else "Type of standby"), "".join(
-        '<button type="button" data-code="%s" aria-pressed="%s">%s</button>' % (c, "true" if c == first else "false", esc(SHORTP_JA[c] if J else SHORTP_EN[c])) for c in codes)))
+    p.append(panel("待機の種類を選ぶ" if J else "Choose a type of standby", "押すと、下の管区ごとの理由がその場で替わります" if J else "Tap to change the reasons below",
+                   '<div class="fl-pc fl-wpc" role="group" aria-label="%s">%s</div>' % (esc("待機の種類" if J else "Type of standby"), "".join(
+                       '<button type="button" data-code="%s" aria-pressed="%s">%s</button>' % (c, "true" if c == first else "false", esc(SHORTP_JA[c] if J else SHORTP_EN[c])) for c in codes))))
     for c in codes:
         pr = dig(W, "area_reasons", "product", c, lang) if why_areas(W) else None       # この商品の決まり（買う量の決め方・通っている電源の種類・ほかの管区から買えるか）
         prh = ('<details class="fl-wd"><summary>%s</summary><p>%s</p></details>' % (
@@ -4158,11 +4154,18 @@ def cmp_legend(lang, labs, ratio, has_t=True, has_w=True, compact=False):
     return out
 
 
+def panel(title, hint, body):
+    """操作盤の箱（濃紺の頭・白い中身）。見た目は theme.css の sim-panel（売上シミュレーションと同じ部品）＋ EZ_CSS の .fl-pn。台本が動かない時は出さない。
+    2026-12-27 中島「全体的に地味な部品で全然わからない…解析ツールのボタンとして配置してくれ」。"""
+    return '<div class="sim-panel fl-pn"><div class="sim-panel-h"><b>%s</b><span>%s</span></div><div class="sim-panel-b">%s</div></div>' % (esc(title), esc(hint), body)
+
+
 def area_buttons(lang):
     J = lang == "ja"
     btn = ['<button type="button" data-area="all" aria-pressed="true">%s</button>' % esc("全国" if J else "Japan")]
     btn += ['<button type="button" data-area="%s" aria-pressed="false">%s</button>' % (slug, esc(a if J else AREA_EN[a])) for a, slug in AREA_SLUG.items()]
-    return '<div class="fl-pick" role="group" aria-label="%s">%s</div>' % (esc("管区" if J else "Area"), "".join(btn))
+    return panel("管区を選ぶ" if J else "Choose an area", "押すと、下の数字と理由がその場で替わります" if J else "Tap to change the figures and reasons below",
+                 '<div class="fl-pick" role="group" aria-label="%s">%s</div>' % (esc("管区" if J else "Area"), "".join(btn)))
 
 
 def seat_block(d, lang):
@@ -4259,8 +4262,9 @@ def sec_outlook(d, lang, L, F, data):
         p.append('<h3>%s<span class="fl-cn fl-cnh">%s</span> <small>%s</small></h3>' % (esc("管区ごとの推移と見通し：" if J else "Trend and outlook by area: "),
                                                     esc(PROD_JA["1-0"] if J else PROD_EN["1-0"]),
                                                     esc("（9管区・縦の目盛りは9枚とも同じ・すぐ下のボタンで種類を替えられます）" if J else "(9 areas; all panels share one vertical scale; switch the type with the buttons just below)")))
-        p.append('<div class="fl-pc" role="group" aria-label="%s">%s</div>' % (esc("待機の種類" if J else "Type of standby"), "".join(
-            '<button type="button" data-code="%s" aria-pressed="%s">%s</button>' % (c, "true" if c == "1-0" else "false", esc(SHORTP_JA[c] if J else SHORTP_EN[c])) for c in SIMPLE_ORDER if c in hm)))
+        p.append(panel("待機の種類を選ぶ" if J else "Choose a type of standby", "押すと、下の9枚の図がその場で替わります" if J else "Tap to change the nine charts below",
+                       '<div class="fl-pc" role="group" aria-label="%s">%s</div>' % (esc("待機の種類" if J else "Type of standby"), "".join(
+                           '<button type="button" data-code="%s" aria-pressed="%s">%s</button>' % (c, "true" if c == "1-0" else "false", esc(SHORTP_JA[c] if J else SHORTP_EN[c])) for c in SIMPLE_ORDER if c in hm))))
         pl = ""
         if any(x.get("p") for k, a in areas.items() if k != "all" for x in a.values()):   # 前の日の時点の「あす」の見通し（予実）を重ねている時だけ、色の見出しに足す
             pl = '<span><i style="background:none;border-top:2px dotted %s;height:0"></i>%s</span>' % (PAST_COL, esc("その前の日に出した見通し（点線）" if J else "Outlook published the day before (dotted)"))
@@ -5200,25 +5204,22 @@ def sec_easy(d, lang, L, latest_issue, data, hm):
     c56 = c56map_html(d, lang)                          # 管区ごとの1か月の売上の小さな地図（月を選べる）を頭に（2026-12-15 中島「日本地図の（先月）をTOPにここにも月の切り替えボタン入れて」
     if c56:                                             # 「この日本地図と月の稼ぎがないとナンのための今日や明日の数字カ理解できない」）
         p.append(c56)
-    p.append('<div class="fl-ez-ctl"><p class="say">%s</p>' % esc("押すと、下の数字と図が替わります" if J else "Tap one and the numbers and charts below change"))
-    p.append('<div class="fl-ez-row fl-ez-mk" role="group" aria-label="%s"><button type="button" data-mk="e" aria-pressed="true">%s</button><button type="button" data-mk="j" aria-pressed="false">%s</button></div>' % (
-        esc("市場" if J else "Market"), esc("需給調整市場" if J else "Balancing market"), esc("卸電力市場" if J else "Wholesale market")))
-    p.append('<div class="fl-ez-row fl-ez-code" role="group" aria-label="%s">%s</div>' % (
-        esc("待機の種類" if J else "Type of standby"),
-        "".join('<button type="button" data-code="%s" aria-pressed="%s">%s</button>' % (c, "true" if c == "1-0" else "false", esc(ez["short"][c])) for c in codes)))
-    p.append('<p class="fl-ez-hint" id="ez-hint">%s</p>' % esc(
-        ("需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。値段は、1kW の設備を30分待機させた時の額です（円/kW・30分）。いま選んでいる種類: 一次調整力＝%s。" % PROD_HINT["1-0"][0]) if J else
-        "In the balancing market, grid companies buy “standby” from power plants and batteries. Price = what 1 kW of standby earns for 30 minutes (yen per kW per 30 minutes). Selected: primary reserve = %s." % PROD_HINT["1-0"][1]))
-    # 7つの種類の早見（今は選んだ1つだけが上の1行に出ていた＝2026-12-20 素人の目）。速さは PROD_HINT（「くわしく」の各札と同じ字）をそのまま使う
-    p.append('<ul class="fl-ez-kinds" aria-label="%s">%s</ul>' % (
-        esc("7つの種類の早見" if J else "The seven kinds at a glance"),
-        "".join('<li><b>%s</b>＝%s</li>' % (esc(ez["short"][c]), esc(PROD_HINT[c][0].replace("（蓄電池向けの枠）", ""))) for c in codes) if J else      # 蓄電池向けの枠だけは、名前が頭に出るので説明の中の名前を落とす
-        "".join('<li><b>%s</b> = %s</li>' % (esc(ez["short"][c]), esc(PROD_HINT[c][1].replace("the battery category: ", ""))) for c in codes)))
-    p.append('<div class="fl-ez-row fl-ez-area" role="group" aria-label="%s">%s</div>' % (
-        esc("管区" if J else "Area"),
-        '<button type="button" data-area="all" aria-pressed="true">%s</button>' % esc("全国" if J else "Japan") +
-        "".join('<button type="button" data-area="%s" aria-pressed="false">%s</button>' % (s, esc(a if J else AREA_EN[a])) for a, s in AREA_SLUG.items())))
-    p.append('</div>')
+    f = lambda lab, row: '<div class="sim-f"><p class="sim-lb">%s</p>%s</div>' % (esc(lab), row)
+    p.append('<div class="fl-ez-ctl">%s</div>' % panel(
+        "市場と管区を選ぶ" if J else "Choose a market and an area", "押すと、下の数字と図がその場で替わります" if J else "Tap to change the numbers and charts below",
+        f("市場" if J else "Market",
+          '<div class="fl-ez-row fl-ez-mk" role="group" aria-label="%s"><button type="button" data-mk="e" aria-pressed="true">%s</button><button type="button" data-mk="j" aria-pressed="false">%s</button></div>' % (
+              esc("市場" if J else "Market"), esc("需給調整市場" if J else "Balancing market"), esc("卸電力市場" if J else "Wholesale market")))
+        + f("待機の種類" if J else "Type of standby",
+            '<div class="fl-ez-row fl-ez-code" role="group" aria-label="%s">%s</div>' % (
+                esc("待機の種類" if J else "Type of standby"),
+                "".join('<button type="button" data-code="%s" aria-pressed="%s"><span>%s</span><small>%s</small></button>' % (
+                    c, "true" if c == "1-0" else "false", esc(ez["short"][c]), esc(PROD_TAG[c][0 if J else 1])) for c in codes)))
+        + f("管区" if J else "Area",
+            '<div class="fl-ez-row fl-ez-area" role="group" aria-label="%s">%s</div>' % (
+                esc("管区" if J else "Area"),
+                '<button type="button" data-area="all" aria-pressed="true">%s</button>' % esc("全国" if J else "Japan") +
+                "".join('<button type="button" data-area="%s" aria-pressed="false">%s</button>' % (s, esc(a if J else AREA_EN[a])) for a, s in AREA_SLUG.items())))))
     p.append('<p class="fl-ez-sel" id="ez-sel">%s</p>' % esc("全国・一次調整力" if J else "Japan · Primary reserve"))
     p.append('<div class="fl-ez-tiles" id="ez-tiles">%s</div>' % ez_tiles_html(ez, lang))
     if ez.get("k"):                                     # 遅れた種類を選んだ時だけ出る1行（台本が替える）
@@ -5226,6 +5227,16 @@ def sec_easy(d, lang, L, latest_issue, data, hm):
         p.append('<p class="fl-ez-late" id="ez-late" style="margin:8px 0 0;font-size:.92rem;font-weight:700;line-height:1.7;color:#7A4A00"%s>%s</p>' % ("" if nt else " hidden", esc(nt)))
     p.append('<p class="fl-ez-unit" id="ez-unit">%s</p>' % esc(
         "値段の単位 円/kW・30分 ＝ 1kW を30分待機させた時の額です。" if J else "Unit: yen per kW per 30 minutes = what 1 kW of standby earns for 30 minutes."))
+    # 言葉の説明は、選ぶ所と結果の間に挟まず、結果のすぐ下に置く（スマホで、押した所と替わる数字が同じ画面に入るように＝2026-12-27）
+    p.append('<p class="fl-ez-hint" id="ez-hint">%s</p>' % esc(
+        ("需給調整市場は、送配電会社が発電所や蓄電池の「待機」を買う市場です。値段は、1kW の設備を30分待機させた時の額です（円/kW・30分）。いま選んでいる種類: 一次調整力＝%s。" % PROD_HINT["1-0"][0]) if J else
+        "In the balancing market, grid companies buy “standby” from power plants and batteries. Price = what 1 kW of standby earns for 30 minutes (yen per kW per 30 minutes). Selected: primary reserve = %s." % PROD_HINT["1-0"][1]))
+    # 7つの種類の早見（今は選んだ1つだけが上の1行に出ていた＝2026-12-20 素人の目）。速さは PROD_HINT（「くわしく」の各札と同じ字）をそのまま使う
+    p.append('<details class="fl-c56d"><summary>%s</summary><ul class="fl-ez-kinds" aria-label="%s">%s</ul></details>' % (
+        esc("7つの待機の種類は、何が違うか" if J else "How the seven types of standby differ"),
+        esc("7つの種類の早見" if J else "The seven kinds at a glance"),
+        "".join('<li><b>%s</b>＝%s</li>' % (esc(ez["short"][c]), esc(PROD_HINT[c][0].replace("（蓄電池向けの枠）", ""))) for c in codes) if J else      # 蓄電池向けの枠だけは、名前が頭に出るので説明の中の名前を落とす
+        "".join('<li><b>%s</b> = %s</li>' % (esc(ez["short"][c]), esc(PROD_HINT[c][1].replace("the battery category: ", ""))) for c in codes)))
     p.append('<h3>%s</h3>' % esc("9つの管区を並べる" if J else "Nine areas side by side"))
     p.append('<p class="fl-ez-diff" id="ez-diff"></p>')
     p.append('<div class="fl-ez-chart" id="ez-chart"><p class="md-note">%s</p></div>' % esc(
@@ -5416,17 +5427,16 @@ def c56map_html(d, lang):
     else:
         h = ("Last month (%s): revenue of one 2MW battery, by area" % lab) if ym == prev else "%s: revenue of one 2MW battery, by area" % lab
     w = m["want"]
-    hi_, lo_ = max(w.values()), min(w.values())
-    tops = [a for a in w if w[a] == hi_]                                 # 同じ額の管区は全部並べる（2026-10 は東北と九州が同じ額）
+    lo_ = min(w.values())                                                # いちばん多い側は c56_top（同じ額・ほぼ並ぶ管区は全部並べる）
     bots = [a for a in w if w[a] == lo_]
     nm = (lambda xs: "と".join(xs)) if J else (lambda xs: " and ".join(AREA_EN[a] for a in xs))
     if J:
         lead = ("2MW・8MWh の蓄電所1基が、1か月に売り上げる額を、公表データから当社が計算しました（料金を引く前・税抜）。"
-                "いちばん多いのは%s（%s）、いちばん少ないのは%s（%s）です。" % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
+                "いちばん多いのは%s、いちばん少ないのは%s（%s）です。" % (c56_top(w, lang), nm(bots), c56_money(lo_, lang)))
         more = "売上シミュレーションで試算する（月と市場を選ぶ・手元に残る額も）→"
     else:
         lead = ("What one 2MW / 8MWh battery takes in over a month, calculated by ScienceX from published data (before charges, excluding tax). "
-                "Highest: %s (%s). Lowest: %s (%s)." % (nm(tops), c56_money(hi_, lang), nm(bots), c56_money(lo_, lang)))
+                "Highest: %s. Lowest: %s (%s)." % (c56_top(w, lang), nm(bots), c56_money(lo_, lang)))
         more = "Try the Revenue Simulator (choose a month and the markets, and see what is left in hand) →"
     # 数え方の断り（2026-12-16 中島「30分残す形に直す」「市場レポートも更新して」）: 売り切った電池はほとんどの待機を売れない（継続時間30分の決まり）
     keep = ("電池には、いつも30分ぶんの電気を残す数え方です（電気を売り切ると、次に充電するまで、ほとんどの種類の待機を売れないため）。" if J else
@@ -5444,7 +5454,7 @@ def c56map_html(d, lang):
 
 def c56note_plain(note, lang):
     """地図の「数の出し方」の注（作業域 make_map_part.py の meta の note＝COLUMN 56 と共用）を、頁の言葉にほどいて置き直す。
-    月の額（月113〜147万円）が読めなければ元の注のまま。「落札」「追加の値段」は、買われた・追加オークションの値段に。"""
+    月の額（月37〜179万円）が読めなければ元の注のまま。"""
     if not note:
         return note
     J = lang == "ja"
@@ -5453,22 +5463,46 @@ def c56note_plain(note, lang):
         return note
     if J:
         return ("需給調整市場（一次調整力・二次調整力②・三次調整力①・三次調整力②・複合商品）と卸電力市場の全部に出し、待機を売るだけで、実際には電気を出さなかった場合の額です。"
-                "容量市場（4年先の電気の供給力を買う市場）は、どの月も、2027年度向けの追加オークションの値段で買われた場合の額（月%s）を足しています。" % m.group(1))
+                "容量市場（何年も先の電気の供給力を買う市場）は、その月の年度（4月〜翌年3月）の値段で買われた場合の額（月%s）を足しています。" % m.group(1))
     return ("The balancing market (Primary, Secondary 2, Tertiary 1, Tertiary 2 and composite products) and the wholesale market are all used, selling standby only and never actually delivering power. "
-            "The capacity market (which buys supply capacity four years ahead) is included at the amount you would receive if bought at the price of the additional auction for fiscal 2027 (¥%s a month), the same in every month." % m.group(1))
+            "The capacity market (which buys supply capacity years ahead) is included at the amount you would receive if bought at the price for the fiscal year of that month, April to March (¥%s a month)." % m.group(1))
+
+
+def c56_lead(rev):
+    """1位と2位の差が1%より小さい月だけ、ほぼ並ぶ管区（いちばん多い額の5%以内・多い順）と、平均を上から2けたにまるめた額（作業域 column56/c56_text.py の lead() と同じ決まり・2026-12-27）。ほかは None。"""
+    o = sorted(rev, key=lambda a: (-rev[a], AREAS.index(a)))
+    top = rev[o[0]]
+    if top < 10 or rev[o[1]] == top or (top - rev[o[1]]) / top >= 0.01:
+        return None
+    g = [a for a in o if rev[a] >= top * 0.95]
+    if len(g) > 5:
+        g = [a for a in o if rev[a] >= top * 0.99]
+    m = sum(rev[a] for a in g) / len(g)
+    u = 10 ** (len(str(int(m + 0.5))) - 2)
+    return g, int(m / u + 0.5) * u
+
+
+def c56_top(rev, lang):
+    """月の売上の「いちばん多い管区（額）」の字。ほぼ並ぶ月は、並ぶ管区と「◯万円前後でほぼ並ぶ」。"""
+    J, t = lang == "ja", c56_lead(rev)
+    if t:
+        xs = t[0] if J else [AREA_EN[a] for a in t[0]]
+        return ("%s（%s前後でほぼ並ぶ）" % ("・".join(xs), c56_money(t[1], lang))) if J else "%s (almost level at around ¥%gM)" % (", ".join(xs[:-1]) + " and " + xs[-1], t[1] / 100)
+    hi_ = max(rev.values())
+    xs = [a if J else AREA_EN[a] for a in AREAS[1:] if rev.get(a) == hi_]
+    return ("%s（%s）" if J else "%s (%s)") % (("と" if J else " and ").join(xs), c56_money(hi_, lang))
 
 
 def c56mini_lead(row, months_ja_en, lang, prev):
     """月ごとの1文（いちばん多い・少ない管区。同じ額は全部）。"""
     J = lang == "ja"
     rev = row["rev"]
-    hi_, lo_ = max(rev.values()), min(rev.values())
-    tops = [a for a in AREAS[1:] if rev[a] == hi_]
+    lo_ = min(rev.values())
     bots = [a for a in AREAS[1:] if rev[a] == lo_]
     lab = months_ja_en["label"] + (("（先月）" if J else " (last month)") if row["ym"] == prev else "")
     if J:
-        return "%sは、いちばん多いのが%s（%s）、いちばん少ないのが%s（%s）でした。" % (lab, "と".join(tops), c56_money(hi_, lang), "と".join(bots), c56_money(lo_, lang))
-    return "%s: highest %s (%s), lowest %s (%s)." % (lab, " and ".join(AREA_EN[a] for a in tops), c56_money(hi_, lang), " and ".join(AREA_EN[a] for a in bots), c56_money(lo_, lang))
+        return "%sは、いちばん多いのが%s、いちばん少ないのが%s（%s）でした。" % (lab, c56_top(rev, lang), "と".join(bots), c56_money(lo_, lang))
+    return "%s: highest %s, lowest %s (%s)." % (lab, c56_top(rev, lang), " and ".join(AREA_EN[a] for a in bots), c56_money(lo_, lang))
 
 
 def c56day_lead(row, lang, yest):
@@ -5595,11 +5629,11 @@ def band_title(iso, area, top, lang, yest):
 
 MON_EN3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 BAND_T = {
-    "ja": {"sum": "30分ごとの稼ぎを足すと{y}です。これに、容量市場（4年先の電気の供給力を買う市場）の1日ぶんを足し、動かすための電気代を引いた{s}が、上の地図の額です。", "calc": "公表データからの当社の計算で、実際の運用の記録ではありません。",
+    "ja": {"sum": "30分ごとの稼ぎを足すと{y}です。これに、容量市場（何年も先の電気の供給力を買う市場）の1日ぶんを足し、待機のための電気代を引いた{s}が、上の地図の額です。", "calc": "公表データからの当社の計算で、実際の運用の記録ではありません。",
            "see": "この日をくわしく見る", "go": "{a}のこの日の、30分ごとの動きと稼ぎを見る", "hint": "上の管区の名前を押すと、その管区の1日に替わります",
            "lg": ("頼まれるのを待つ＝待機（待つだけでお金を受け取れます。色は待機の種類）", "電気を買ってためる", "ためた電気を売る", "電気をためながら、待機もする", "何もしない"),
            "bar": "色の下の棒＝その30分の稼ぎ（下向きは、電気を買うのに払ったお金）", "hr": "{h}時"},
-    "en": {"sum": "The 30-minute earnings add up to {y}. Adding one day of the capacity market (which buys supply four years ahead) and subtracting the cost of power to run gives {s}, the amount on the map.", "calc": "Our calculation from published data, not a record of an actual plant.",
+    "en": {"sum": "The 30-minute earnings add up to {y}. Adding one day of the capacity market (which buys supply years ahead) and subtracting the electricity cost for standby gives {s}, the amount on the map.", "calc": "Our calculation from published data, not a record of an actual plant.",
            "see": "See this day in full", "go": "See every 30 minutes of this day in {a}", "hint": "Choose an area above to change this strip",
            "lg": ("On standby (paid just to wait; colour = type of standby)", "Buying power to charge", "Selling stored power", "Charging while on standby", "Idle"),
            "bar": "Bars below = earnings in that half hour (downward = paid to buy power)", "hr": "{h}:00"}}
@@ -5756,19 +5790,23 @@ def c56mini_html(m, lang, prev, foot):
             "true" if mode == "m" else "false", esc("1か月" if J else "Per month")))
         ctrl.append(nav("d", opts_d, "日" if J else "Day", "前の日" if J else "Previous day", "次の日" if J else "Next day"))
     ctrl.append(nav("m", opts_m, "月" if J else "Month", "前の月" if J else "Previous month", "次の月" if J else "Next month"))
-    ctrl.append('<span class="lg">%s <span class="bar" aria-hidden="true"></span> <span class="lo">%s</span>〜<span class="hi">%s</span></span>' % (
+    ky = []                                             # 色の見方と前提は、選ぶ所の箱の外（地図のすぐ上）
+    ky.append('<span class="lg">%s <span class="bar" aria-hidden="true"></span> <span class="lo">%s</span>〜<span class="hi">%s</span></span>' % (
         esc("色が濃いほど多い" if J else "Darker = more"), esc(cur["lo"]), esc(cur["hi"])))
-    ctrl.append('<span class="sb">%s</span>' % esc(sub_d if mode == "d" else sub_m))
+    ky.append('<span class="sb">%s</span>' % esc(sub_d if mode == "d" else sub_m))
     day_q = ("?d=%s&a=%s" % (drows[-1]["d"], BAND_KEYS[i0])) if drows else ""
     go = earn_cards(lang, len(months), day_q, bool(drows) and drows[-1]["d"] == yest, drows[-1]["d"] if drows else "")
     day_note = ""
     if drows:
-        day_note = (" 1日の売上＝その日の30分ごとの稼ぎの合計から、一次調整力で動かすための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。" if J else
-                    " Revenue per day = the 48 half-hour earnings of that day, minus the power bought to run Primary Reserve, plus the monthly capacity-market amount divided by the days in the month. Adding up all the days of a month gives the monthly revenue.")
+        day_note = (" 1日の売上＝その日の30分ごとの稼ぎの合計から、待機のための電気代を引き、容量市場の月の額を日数で割って足した額です。月の日を全部足すと1か月の売上になります。" if J else
+                    " Revenue per day = the 48 half-hour earnings of that day, minus the electricity cost for standby, plus the monthly capacity-market amount divided by the days in the month. Adding up all the days of a month gives the monthly revenue.")
     return "\n".join([
         '<h3 id="c56map">%s</h3>' % esc(h),
         '<div class="fl-c56m" id="fl-c56m">',
-        '<div class="mc" role="group" aria-label="%s">%s</div>' % (esc("選ぶ" if J else "Choose"), "".join(ctrl)),
+        '<div class="mc" role="group" aria-label="%s"><p class="mh"><b>%s</b><span>%s</span></p>%s</div>' % (
+            esc("選ぶ" if J else "Choose"), esc(("日と月を選ぶ" if drows else "月を選ぶ") if J else ("Choose a day or a month" if drows else "Choose a month")),
+            esc("押すと、下の地図と額がその場で替わります" if J else "Tap to change the map and amounts below"), "".join(ctrl)),
+        '<div class="ky">%s</div>' % "".join(ky),
         '<div class="mp">%s</div>' % svg,
         '<div class="sd"><p class="ml">%s</p><ul>%s</ul></div>' % (esc(cur["l"]), lis),
         '<p class="ld">%s</p>' % esc(cur["h"]),
@@ -5791,17 +5829,30 @@ EZ_CSS = """
 #easy .md-h{margin-top:6px!important}
 #easy,#more,#today,#outlook,#national,#jepx,#columns,#asof{scroll-margin-top:96px}
 .fl-easy .md-h{margin-bottom:6px}
-.fl-ez-ctl{display:flex;flex-direction:column;gap:8px;margin:6px 0 8px}
-.fl-ez-row{display:none;flex-wrap:wrap;gap:6px}
-.fl-js .fl-ez-row{display:flex}
-.fl-ez-row button{font:inherit;font-size:.92rem;font-weight:700;min-height:44px;padding:8px 14px;border-radius:12px;line-height:1.3;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
-.fl-ez-row button[aria-pressed="true"]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
-.fl-ez-row button[aria-pressed="true"]::before{content:"✓ "}
-.fl-ez-row button:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
-.fl-ez-mk button{font-size:.98rem;padding:8px 18px}
-.fl-ez-ctl .say{margin:0;font-size:.86rem;font-weight:700;color:#1D4ED8}
-.fl-ez-hint{font-size:.85rem;color:var(--text-2);margin:0;line-height:1.6}
-.fl-easy ul.fl-ez-kinds,.rp-body ul.fl-ez-kinds{list-style:none;margin:2px 0 0;padding:0;font-size:.82rem;color:var(--text-2);line-height:1.55;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px 18px}
+.fl-ez-ctl{margin:14px 0 8px}
+/* 操作盤（sim-panel）の中の選ぶ所: つながった切り替え（広い画面）／枚の札（狭い画面） */
+.fl-pn{margin:6px 0 12px}
+html:has(.rp-fig) section.md .rp-body > .fl-pn{max-width:none!important}
+.fl-js .fl-pn{display:block}
+.fl-ez-ctl .fl-pn{margin:0}
+.fl-pn .sim-panel-b{display:flex;flex-flow:column;align-items:stretch;gap:11px}
+.fl-pn .sim-lb{margin:0 0 5px}
+.fl-pn :is(.fl-ez-row,.fl-pc,.fl-pick){display:flex;margin:0;gap:0;border-radius:12px;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-pn :is(.fl-ez-row,.fl-pc,.fl-pick) button{position:relative;flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:46px;margin:0 0 0 -2px;padding:5px 9px;border:2px solid #7EA2EE;border-radius:0;background:#fff;color:#1D4ED8;font:800 .92rem/1.3 var(--m-cjk);text-align:center;cursor:pointer;transition:background-color .15s}
+.fl-pn :is(.fl-ez-row,.fl-pc,.fl-pick) button:first-child{margin-left:0;border-radius:12px 0 0 12px}
+.fl-pn :is(.fl-ez-row,.fl-pc,.fl-pick) button:last-child{border-radius:0 12px 12px 0}
+.fl-pn button small{display:block;font-size:.72rem;line-height:1.35;font-weight:600;color:#4A5568}
+.fl-pn button:hover{background:#EAF1FF!important}
+.fl-pn button[aria-pressed="true"]{z-index:1;background:#1D4ED8!important;border-color:#1D4ED8!important;color:#fff!important}
+.fl-pn button[aria-pressed="true"] small{color:#DCE7FD}
+.fl-pn button[aria-pressed="true"]:not(:has(span))::before,.fl-pn button[aria-pressed="true"] span::before{content:"✓ "}
+.fl-pn button[aria-pressed="true"]:not(:has(span)){flex-direction:row;gap:.3em}
+.fl-pn button:focus-visible{z-index:2;outline:3px solid #C2560A;outline-offset:2px}
+.fl-ez-mk{max-width:460px}
+@media (max-width:820px){.fl-pn :is(.fl-ez-code,.fl-pc,.fl-pick,.fl-ez-area){display:grid;gap:6px;box-shadow:none}.fl-pn :is(.fl-ez-code,.fl-pc){grid-template-columns:repeat(3,minmax(0,1fr))}.fl-pn :is(.fl-pick,.fl-ez-area){grid-template-columns:repeat(5,minmax(0,1fr))}.fl-pn :is(.fl-ez-code,.fl-pc,.fl-pick,.fl-ez-area) button{margin:0!important;padding:3px 2px;border-radius:10px!important;box-shadow:0 3px 0 rgba(29,78,216,.16);font-size:.86rem}.fl-pn :is(.fl-pick,.fl-ez-area) button::before{content:none!important}:lang(en) .fl-pn :is(.fl-pick,.fl-ez-area){grid-template-columns:repeat(4,minmax(0,1fr))}.fl-pn .sim-panel-b{gap:8px}.fl-pn .sim-lb{margin-bottom:3px}.fl-ez-mk{max-width:none}}
+@media (max-width:600px){:lang(en) .fl-pn button{font-size:.78rem!important}}
+.fl-ez-hint{font-size:.85rem;color:var(--text-2);margin:0 0 6px;line-height:1.6}
+.fl-easy ul.fl-ez-kinds,.rp-body ul.fl-ez-kinds{list-style:none;margin:6px 4px 0;padding:0;font-size:.82rem;color:var(--text-2);line-height:1.55;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px 18px}
 .fl-ez-kinds li{margin:0;padding:0}
 .fl-ez-kinds b{color:var(--navy)}
 .fl-ez-unit{font-size:.8rem;color:var(--text-2);margin:2px 0 6px;line-height:1.5}
@@ -5837,22 +5888,32 @@ EZ_CSS = """
 .fl-c56 .n svg{max-width:400px;margin:0 auto}
 .fl-c56 figcaption{font-size:.78rem;color:var(--text-2);line-height:1.65;margin:8px 2px 0}
 @media (max-width:600px){.fl-c56 .w{display:none}.fl-c56 .n{display:block}.fl-c56{padding:6px}}
-.fl-c56m{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "mp ld" "bd bd" "go go";grid-template-rows:auto auto 1fr auto auto;gap:4px 18px;align-items:start;background:#F5F8FC;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:4px 0 4px}
-.fl-c56m .mc{grid-area:mc;display:none;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 2px}
+.fl-c56m{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-areas:"mc mc" "ky ky" "mp sd" "mp ld" "bd bd" "go go";grid-template-rows:auto auto auto 1fr auto auto;gap:4px 18px;align-items:start;background:#F5F8FC;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:4px 0 4px}
+.fl-c56m .mc{grid-area:mc;display:none;flex-wrap:wrap;gap:9px 14px;align-items:center;margin:0 0 4px;padding:0 12px 12px;border:2px solid #1F2A48;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(31,42,72,.11);overflow:hidden}
 .fl-c56m.on .mc{display:flex}
-.fl-c56m .mc button{min-width:44px;min-height:44px;border-radius:12px;font-weight:700;padding:0 12px;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
-.fl-c56m .mc button:disabled{background:#F1F4F9;border-color:#D3DAE6;color:#6B7688;box-shadow:none;cursor:default}
-.fl-c56m .mc select{min-height:44px;border-radius:12px;font-weight:700;padding:0 10px;border:2px solid #7EA2EE;background:#fff;color:#1F2A48;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16)}
-.fl-c56m .mc button:focus-visible,.fl-c56m .mc select:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
-.fl-c56m .mc .sb{font-size:.78rem;color:var(--text-2);line-height:1.5}
-.fl-c56m .mc .g{display:inline-flex;gap:6px;align-items:center}
-.fl-c56m .mc .g[hidden],.fl-c56m .go a[hidden]{display:none}
-.fl-c56m .mc .tb{display:inline-flex;border:2px solid #7EA2EE;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16)}
-.fl-c56m .mc .tb button{min-width:68px;min-height:40px;border:0;border-radius:0;color:#1F2A48;background:#fff;box-shadow:none}
-.fl-c56m .mc .tb button+button{border-left:2px solid #7EA2EE}
-.fl-c56m .mc .tb button[aria-selected="true"]{background:#1D4ED8;color:#fff}
+.fl-c56m .mh{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;box-sizing:content-box;margin:0 -12px;padding:6px 12px;background:#1F2A48;color:#fff;line-height:1.5}
+.fl-c56m .mh b{font-size:.95rem;font-weight:800;color:#fff}
+.fl-c56m .mh b::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;border-radius:50%;border:3px solid #7FB0FF;box-sizing:border-box;background:#fff;vertical-align:-1px}
+.fl-c56m .mh span{font-size:.82rem;color:#DCE7FD}
+.fl-c56m .mc button{min-height:48px;margin:0;padding:0 12px;border:2px solid #7EA2EE;background:#fff;color:#1D4ED8;font:800 1rem/1.2 var(--m-cjk);cursor:pointer;transition:background-color .15s}
+.fl-c56m .mc button:hover{background:#EAF1FF}
+.fl-c56m .mc button:disabled{background:#F1F4F9;border-color:#D3DAE6;color:#94A0B3;cursor:default}
+.fl-c56m .mc .tb{display:flex;flex:0 1 auto;border-radius:12px;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-c56m .mc .tb button{flex:1 1 auto;min-width:96px;border-radius:12px 0 0 12px}
+.fl-c56m .mc .tb button+button{margin-left:-2px;border-radius:0 12px 12px 0}
+.fl-c56m .mc .tb button[aria-selected="true"]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
 .fl-c56m .mc .tb button[aria-selected="true"]::before{content:"✓ "}
-.fl-c56m .mc .sb{flex-basis:100%}
+.fl-c56m .mc .g{display:flex;flex:0 1 380px;min-width:0;align-items:stretch;border-radius:12px;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-c56m .mc .g[hidden],.fl-c56m .go a[hidden]{display:none}
+.fl-c56m .mc .g button{flex:0 0 52px;padding:0;border-radius:12px 0 0 12px}
+.fl-c56m .mc .g button:last-child{border-radius:0 12px 12px 0}
+.fl-c56m .mc .g button:hover:not(:disabled){background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.fl-c56m .mc select{appearance:none;-webkit-appearance:none;flex:1 1 0;width:0;min-width:0;min-height:48px;margin:0 -2px;padding:0 26px 0 8px;border:2px solid #7EA2EE!important;border-radius:0!important;color:#1F2A48;font:800 1rem/1.2 var(--m-cjk);text-align:center;text-align-last:center;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D4ED8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center!important}
+@media (min-width:601px){:lang(en) .fl-c56m .mc select{font-size:.94rem;letter-spacing:-.01em}}
+.fl-c56m .mc select:hover{background-color:#EAF1FF!important}
+.fl-c56m .mc button:focus-visible,.fl-c56m .mc select:focus-visible{position:relative;z-index:2;outline:3px solid #C2560A;outline-offset:-3px}
+.fl-c56m .ky{grid-area:ky;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin:0 0 4px}
+.fl-c56m .ky .sb{font-size:.78rem;color:var(--text-2);line-height:1.5}
 .fl-c56m .mp{grid-area:mp}
 .fl-c56m .sd{grid-area:sd}
 .fl-c56m .mp svg{display:block;width:100%;height:auto}
@@ -5861,8 +5922,8 @@ EZ_CSS = """
 @media(prefers-reduced-motion:reduce){.fl-c56m .mp svg .pg{transition:none}}
 .fl-c56m .ml{margin:0 0 4px;font-weight:800;color:var(--navy)}
 .fl-c56m.on .ml{display:none}
-.fl-c56m ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
-.fl-c56m li{display:flex;align-items:center;gap:6px;margin:0;padding:7px 0;border-top:1px solid #E3E8F2;background:none;font-size:.92rem;line-height:1.3}
+.fl-c56m ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 9px}
+.fl-c56m li{display:flex;align-items:center;gap:6px;margin:0;padding:5px 11px;min-height:44px;box-sizing:border-box;border:1px solid #D5DEEE;border-radius:11px;background:#fff;font-size:.92rem;line-height:1.3}
 .fl-c56m li i{width:12px;height:12px;border-radius:2px;border:1px solid #9AA4B2;flex:none}
 .fl-c56m li b{font-weight:800;color:var(--text)}
 .fl-c56m li span{margin-left:auto;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -5897,9 +5958,13 @@ EZ_CSS = """
 .fl-c56m .bn{font-weight:500;margin:3px 0 0;font-size:.78rem;color:#4A5568;line-height:1.6}
 .fl-c56m .bi{display:none}
 .fl-c56m.ap .bi{display:inline}
-.fl-c56m.ap li{cursor:pointer}
-.fl-c56m.ap li[aria-pressed="true"]{background:#EEF0F5;box-shadow:inset 0 -3px 0 #1F2A48}
-.fl-c56m.ap li:hover{background:#EEF0F5}
+.fl-c56m.ap li{cursor:pointer;border:2px solid #7EA2EE;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+.fl-c56m.ap li b{color:#1D4ED8}
+.fl-c56m.ap li:hover{background:#EAF1FF}
+.fl-c56m.ap li[aria-pressed="true"]{background:#1D4ED8;border-color:#1D4ED8}
+.fl-c56m.ap li[aria-pressed="true"] :is(b,span){color:#fff}
+.fl-c56m.ap li[aria-pressed="true"] b::before{content:"✓ "}
+.fl-c56m.ap li[aria-pressed="true"] i{border-color:#fff}
 .fl-c56m.ap li:focus-visible{outline:3px solid #C2560A;outline-offset:-2px}
 .fl-c56m.ap svg .pg{cursor:pointer}
 .fl-c56m .go{grid-area:go;margin:10px 0 2px;min-width:0}
@@ -5915,15 +5980,16 @@ EZ_CSS = """
 .fl-c56m .gs a:hover em{background:#1E3FAE}
 .fl-c56m .bl:focus-visible,.fl-c56m .go a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56d{margin:0 0 10px}
-.fl-c56d summary,.fl-wd>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;box-sizing:border-box;padding:6px 8px 6px 14px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1F2A48;font-size:.88rem;font-weight:700;line-height:1.5;cursor:pointer;list-style:none}
-.fl-c56d summary::-webkit-details-marker,.fl-wd>summary::-webkit-details-marker{display:none}
-.fl-c56d summary::after,.fl-wd>summary::after{content:"＋ 開く";flex:none;padding:3px 10px;border-radius:8px;background:#1D4ED8;color:#fff;font-size:.8rem;white-space:nowrap}
-.fl-c56d[open] summary::after,.fl-wd[open]>summary::after{content:"− 閉じる"}
-:lang(en) .fl-c56d summary::after,:lang(en) .fl-wd>summary::after{content:"+ Open"}
-:lang(en) .fl-c56d[open] summary::after,:lang(en) .fl-wd[open]>summary::after{content:"− Close"}
-.fl-c56d summary:focus-visible,.fl-wd>summary:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+:is(.fl-c56d,.fl-wd,.fl-wu,.fl-nd,.fl-ad)>summary{position:relative;display:block;min-height:48px;box-sizing:border-box;margin:0;padding:11px 104px 10px 14px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1D4ED8;font-size:.92rem;font-weight:800;line-height:1.55;cursor:pointer;list-style:none;box-shadow:0 3px 0 rgba(29,78,216,.16)}
+:is(.fl-c56d,.fl-wd,.fl-wu,.fl-nd,.fl-ad)>summary::-webkit-details-marker{display:none}
+:is(.fl-c56d,.fl-wd,.fl-wu,.fl-nd,.fl-ad)>summary::after{content:"＋ 開く";position:absolute;right:9px;top:50%;transform:translateY(-50%);padding:4px 10px;border-radius:9px;background:#1D4ED8;color:#fff;font-size:.8rem;font-weight:800;line-height:1.5;white-space:nowrap}
+:is(.fl-c56d,.fl-wd,.fl-wu,.fl-nd,.fl-ad)[open]>summary::after{content:"− 閉じる"}
+:lang(en) :is(.fl-c56d,.fl-wd,.fl-wu,.fl-nd,.fl-ad)>summary::after{content:"+ Open"}
+:lang(en) :is(.fl-c56d,.fl-wd,.fl-wu,.fl-nd,.fl-ad)[open]>summary::after{content:"− Close"}
+:is(.fl-c56d,.fl-wd,.fl-wu,.fl-nd,.fl-ad)>summary:hover,:is(.fl-c56d,.fl-wd,.fl-wu,.fl-nd,.fl-ad)[open]>summary{background:#EAF1FF}
+:is(.fl-c56d,.fl-wd,.fl-wu,.fl-nd,.fl-ad)>summary:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .fl-c56d p{font-size:.78rem;color:var(--text-2);line-height:1.65;margin:4px 2px 0}
-@media (max-width:600px){.fl-c56m{grid-template-columns:40% minmax(0,1fr);grid-template-areas:"mc mc" "mp sd" "ld ld" "bd bd" "go go";grid-template-rows:auto;gap:4px 10px;padding:8px 10px}.fl-c56m ul{grid-template-columns:1fr}.fl-c56m li{padding:4px 0;font-size:.86rem}.fl-c56m .mc .sb{flex-basis:100%}.fl-c56m .bl{grid-template-columns:minmax(0,1fr);gap:6px;padding:8px}.fl-c56m .br{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}.fl-c56m .bv{font-size:1.2rem;margin-right:auto}.fl-c56m .bb{margin:0}.fl-c56m .gs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fl-c56m .gs a{padding:10px}.fl-c56m .gs strong{font-size:1.1rem}}
+@media (max-width:600px){.fl-c56m{grid-template-columns:40% minmax(0,1fr);grid-template-areas:"mc mc" "ky ky" "mp ld" "sd sd" "bd bd" "go go";grid-template-rows:auto;gap:4px 10px;padding:8px 8px}.fl-c56m .ld{align-self:center}.fl-c56m ul{gap:6px}.fl-c56m li{flex-wrap:wrap;gap:0 4px;padding:3px 6px 4px;font-size:.84rem;min-height:50px;align-content:center}.fl-c56m li i{width:10px;height:10px}.fl-c56m li span{flex:1 0 100%;margin:0;font-size:.92rem}.fl-c56m .mh{padding:5px 12px}.fl-c56m .mc{gap:8px;padding:0 9px 10px}.fl-c56m .mh{margin:0 -9px}.fl-c56m .mc .tb,.fl-c56m .mc .g{flex:1 1 100%}.fl-c56m .mc .g button{flex-basis:46px}.fl-c56m .mc select{font-size:13px;font-feature-settings:"palt";padding:0 19px 0 3px;background-position:right 6px center!important}.fl-c56m .bl{grid-template-columns:minmax(0,1fr);gap:6px;padding:8px}.fl-c56m .br{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}.fl-c56m .bv{font-size:1.2rem;margin-right:auto}.fl-c56m .bb{margin:0}.fl-c56m .gs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fl-c56m .gs a{padding:10px}.fl-c56m .gs strong{font-size:1.1rem}}
 .fl-ez-go{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .fl-more{margin:0}
 .fl-more>summary{list-style:none;cursor:pointer;padding:6px 0 22px}
@@ -5931,8 +5997,11 @@ EZ_CSS = """
 .fl-more>summary .fl-mb{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid #7EA2EE;border-radius:12px;padding:14px 18px;background:#EAF1FF;color:#1F2A48;box-shadow:0 3px 0 rgba(29,78,216,.16)}
 .fl-more>summary .fl-mb b{font-size:1.05rem}
 .fl-more>summary .fl-mb span{font-size:.84rem;color:var(--text-2);font-weight:600}
-.fl-more>summary .fl-mb i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#1D4ED8;color:#fff;font-style:normal;font-size:1.2rem;transition:transform .2s}
-.fl-more[open]>summary .fl-mb i{transform:rotate(180deg)}
+.fl-more>summary .fl-mb i{flex:none;padding:8px 14px;border-radius:9px;background:#1D4ED8;color:#fff;font-style:normal;font-size:.92rem;font-weight:800;line-height:1.4;white-space:nowrap}
+.fl-more>summary .fl-mb i em{font-style:normal}
+.fl-more>summary .fl-mb i .c,.fl-more[open]>summary .fl-mb i .o{display:none}
+.fl-more[open]>summary .fl-mb i .c{display:inline}
+.fl-more>summary:focus-visible .fl-mb{outline:3px solid #C2560A;outline-offset:2px}
 .fl-more>summary:hover .fl-mb{background:#F4F6FA}
 .fl-more-top{padding-top:4px}
 @media (max-width:600px){.fl-ez-ah .d{display:block;min-width:0}.fl-more>summary .fl-mb span{display:none}}
@@ -6024,7 +6093,7 @@ EZ_JS = r"""
   function press(){all('.fl-ez-mk button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mk')===cur.mk?'true':'false');});
     all('.fl-ez-code button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-code')===cur.code?'true':'false');});
     all('.fl-ez-area button',function(b){b.setAttribute('aria-pressed',b.getAttribute('data-area')===cur.area?'true':'false');});
-    var cr=document.querySelector('.fl-ez-code');if(cr)cr.style.display=cur.mk==='e'?'':'none';}
+    var cr=document.querySelector('.fl-ez-code');cr=cr&&(cr.closest('.sim-f')||cr);if(cr)cr.style.display=cur.mk==='e'?'':'none';}
   function redraw(){press();try{tiles();}catch(e){}try{diff();}catch(e){}try{chart();}catch(e){}try{if(window.flMid)window.flMid(cur);}catch(e){}}
   function pickArea(s){cur.area=s;setq('area',s,'all');try{if(window.flSetArea)window.flSetArea(s);}catch(e){}redraw();}
   all('.fl-ez-mk button',function(b){b.addEventListener('click',function(){cur.mk=b.getAttribute('data-mk');setq('mk',cur.mk,'e');redraw();});});
@@ -6210,10 +6279,11 @@ def render(d, lang, modified, latest_issue, figs, outlook=True):
         sections = sections.replace("\n" + script, "")
         easy = '<section class="md fl-easy" id="easy"><div class="container rp-body">\n<h2 class="md-h">%s</h2>\n%s\n</div></section>' % (
             esc("ひと目で見る｜あす・1週間・昨日と先月・管区の違い" if J else "At a glance | next day, next 7 days, yesterday and last month, areas"), ez_html)
-        more_btn = ('<summary><div class="container"><div class="fl-mb"><div><b>%s</b><br><span>%s</span></div><i aria-hidden="true">▼</i></div></div></summary>' % (
+        more_btn = ('<summary><div class="container"><div class="fl-mb"><div><b>%s</b><br><span>%s</span></div><i aria-hidden="true"><em class="o">%s</em><em class="c">%s</em></i></div></div></summary>' % (
             esc("くわしく見る" if J else "More detail"),
             esc("値段が動いた訳・管区ごとの理由と決まり・全国の流れ・卸電力の時間帯・発電所の停止や天気などの材料・見通しの確かさ・言葉の説明・CSV" if J else
-                "Why prices moved, area reasons and rules, national trend, wholesale by hour, plant outages and weather, how well the outlook holds, word list, CSV")))
+                "Why prices moved, area reasons and rules, national trend, wholesale by hour, plant outages and weather, how well the outlook holds, word list, CSV"),
+            "＋ 開く" if J else "+ Open", "− 閉じる" if J else "− Close"))
         body = f"""{crumbs}
 {hero}
 {easy}
@@ -6574,8 +6644,7 @@ HOW_CSS = """
 .em-prev iframe{display:block;width:100%;border:0}
 .em-code{max-width:720px}
 .em-code pre{background:#0F1A33;color:#E8EEFB;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.8rem;line-height:1.7;margin:8px 0 0;white-space:pre-wrap;word-break:break-all}
-.em-code button{font:inherit;font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;margin-top:6px}
-.em-code button:hover{background:var(--navy);color:#fff}
+.em-code button{margin-top:8px}   /* ボタンの形は theme.css の「押すボタン」 */
 """
 # 貼る側の頁に置く、高さを自動で合わせる台本（図の頁が送る {scixEmbed:1, height} だけを受け取り、送った iframe の高さだけを変える）
 HOW_RESIZE = ("<script>window.addEventListener('message',function(e){var d=e.data;if(!d||d.scixEmbed!==1)return;var h=Number(d.height);if(!(h>0&&h<5000))return;"
