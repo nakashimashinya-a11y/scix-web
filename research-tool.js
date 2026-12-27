@@ -79,7 +79,7 @@
     H.classList.toggle('rt-open', on);
     if (!on) return;
     open(v ? id : cur);
-    if (!was || !hash.ran) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!was || !hash.ran) [0, 60].forEach(function (t) { setTimeout(function () { window.scrollTo({ top: 0, behavior: 'instant' }); }, t); });      // ブラウザが印の所まで送った後に、頁の頭へ戻す
   }
   window.addEventListener('hashchange', hash);
   if (SIM.get().area >= 0) whole = false;

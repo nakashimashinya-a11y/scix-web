@@ -140,7 +140,7 @@ html body .rp-body ul.rp-list.rs-list li:has(>a.t)::after{content:"→";min-heig
 .rp-body .rs-mk a.rs-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;background:#D4610A;color:#fff;font-weight:900;font-size:.95rem;border:0;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px rgba(212,97,10,.30);white-space:nowrap}
 .rp-body .rs-mk a.rs-btn:hover{background:#EF7A1A;color:#fff}
 /* --- 過去の月を選んで見る（左の列で選び、右に図を1枚） --- */
-#tool{padding:10px 0 20px!important;content-visibility:visible!important}
+#tool{scroll-margin-top:300px;padding:10px 0 20px!important;content-visibility:visible!important}
 #tool .container{box-sizing:border-box!important;width:min(1528px,calc(100vw - var(--sim-rail) - 32px))!important;max-width:none!important;padding:0!important;margin:0 auto!important}
 #tool .rs-tool{font-family:var(--m-cjk)}
 #tool .rs-tool>.md-h{margin:0 0 2px;padding:0;border:0;font-size:14px;line-height:1.5;font-weight:700;color:#4A5568}
@@ -185,7 +185,7 @@ html body .rp-body ul.rp-list.rs-list li:has(>a.t)::after{content:"→";min-heig
 /* 背の高い図は、題から図の終わりと1文までが1画面に入る幅まで（--ar＝図の横÷縦） */
 #tool .c56w{max-width:calc(max(var(--rt-min,420px),100vh - var(--rt-used,232px)) * var(--ar,2))}
 #tool [data-v="f56-bought"]{--rt-used:320px;--rt-min:300px}
-:lang(en) #tool [data-v="f56-bundle"]{--rt-used:256px}
+:lang(en) #tool [data-v="f56-bundle"]{--rt-used:256px;--rt-min:408px}
 #tool [data-v="f56-bought"] .st>div{padding:4px 14px}
 #tool [data-v="f56-bought"] .st span{display:inline-block;margin-right:10px}
 #tool [data-v="f56-bought"] .st strong{font-size:22px}
