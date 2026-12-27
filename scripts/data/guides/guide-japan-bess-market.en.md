@@ -61,7 +61,7 @@ more: The full guide: [](/en/guide-revenue-cost)
 
 ### Equipment — JC-STAR ★1
 
-A Grid Code revision that would require JC-STAR ★1 products (PCS, EMS, gateways and other devices capable of IP communication, not the battery cells) is in motion: from 1 April 2027 at extra-high and high voltage, keyed to the day the contract application is accepted. The draft guideline was open for public comment in October and November 2026, and on 27 November at least 6 grid companies applied to add ★1 to their wheeling terms; the government's review is still to come.
+A Grid Code revision that would require JC-STAR ★1 products (PCS, EMS, gateways and other devices capable of IP communication, not the battery cells) is in motion: from 1 April 2027 at extra-high and high voltage, keyed to the day the contract application is accepted. The draft guideline was open for public comment in October and November 2026, and on 27 November at least 6 grid companies applied to add ★1 to their wheeling terms; on 24 December, the government's commission answered that it had no objection to the changes at all 10 companies. Check on the day you use this whether they have been approved.
 
 more: Read more: [](/en/column-jcstar)
 
@@ -73,7 +73,7 @@ Our development column runs four tracks side by side — land, the utility, the 
 
 On the grid side the order is: connection study → contract application → connection approval → cost contribution contract (within one month of approval) → construction → connection. Three rules shape the timing today:
 
-- A connection study response lapses one year after the response date if no contract application is filed.
+- A connection study response lapses one year after the response date if no contract application has been accepted by then.
 - For contract applications accepted from October 1, 2026 (FIT and FIP sources excluded), documents proving the right to use the site are due in principle within two months of connection approval, or the connection reservation is cancelled.
 - From August 1, 2026, each transmission and distribution company caps the number of connection studies per company for grid-scale batteries.
 
@@ -150,7 +150,7 @@ In a transfer of rights you buy the land rights and the grid position and build 
 more: Read more: [](/en/guide-buy-sell)
 
 ### How long does it take to develop a grid-scale battery in Japan?
-In our development column, the utility's steps take about 11 months from the paperwork to connection acceptance, longer when applications pile up; the construction period after that is stated in the study reply and varies widely by site. A connection study response lapses one year after the response date if no contract application is filed.
+In our development column, the utility's steps take about 11 months from the paperwork to connection acceptance, longer when applications pile up; the construction period after that is stated in the study reply and varies widely by site. A connection study response lapses one year after the response date if no contract application has been accepted by then.
 more: Read more: [](/en/column-development)
 
 ### Where are prices shown?

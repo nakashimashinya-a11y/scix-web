@@ -14,6 +14,9 @@
   - files/forms/a.docx | 名前.docx | 何に使うか | 必須 | 訳や条件   ← 重みは 必須・できれば・場合による の3つだけ。場合による には条件が要る（「農地がある時だけ」）
   ## @mazu     頭の帯「急ぐ人は、この○点だけ」。- files/forms/a.docx | なぜ要るか1行（4点まで・@files に在る物だけ）
   ## @omomi    3つの言葉の意味は重みがあれば決まり文で出る。この頁だけの一言を足す時に書く（無くてよい）
+契約書の類（_hub.json の quiet に書いた頁）は、頭の注意書きを枠で出し、当社の宣伝を出さない:
+  ## @lead     「はじめに読んでください。」より前＝題の下の1行（無ければ card の文）、後ろ＝頁の頭の枠に1文ずつ出る。この言葉が無ければ --check が止める
+  @market は書けない。蓄電所マーケット・売り買いの相談の行き先は、足もとの帯と、スマホの固定のボタンからも外れる（<html data-quiet> を header.js が見る）
 組の中は 必須→できれば→場合による の順に並べ直す。まとめて落とす zip は、重みごとのフォルダに分ける。
 
 畳む段（2026-12-27。開いた時に見える字を6,000字までにして、残りを消さずに置く）。無い頁は前と同じ形で出る:
@@ -48,13 +51,15 @@ import build_guides as G  # noqa: E402
 import build_ga_tag as ga_tag  # noqa: E402
 import build_template_thumbs as TH  # noqa: E402
 import check_office_files as CO  # noqa: E402
+import templates_minaoshi as MN  # noqa: E402  # 「元の決まりを、◯年◯月◯日に全部見直しました」（毎月の見直しの回が _minaoshi.json を書いた後だけ出る）
 
 DATA = os.path.join(ROOT, "scripts", "data", "templates")
 BASE = G.BASE
 HUB = "/templates"
-KIND = {".docx": "Word", ".xlsx": "Excel", ".pdf": "PDF", ".zip": "まとめて（zip）"}
-NOTE = ("この書式は、だれでも無料で使えます。自分の会社に合わせて直して使ってください。法律の助言ではないので、"
-        "使う前に、弁護士など専門の方と、市町村や電力会社の窓口で確かめてください。使った結果について、当社は責任を負えません。")
+KIND = {".docx": "Word", ".xlsx": "Excel", ".pptx": "PowerPoint", ".pdf": "PDF", ".zip": "まとめて（zip）"}
+KCLS = {".xlsx": "x", ".pptx": "p", ".zip": "z"}   # 種類の札の色（Word と PDF は青のまま）
+NOTE = ("この書式は、だれでも無料で使えます。自分の会社に合わせて直して使ってください。一般的な見本で、法律の助言ではありません。"
+        "使う前に、弁護士など専門の方と、市町村や電力会社の窓口で確かめてください。")
 e = lambda s: html.escape(s, quote=True)  # noqa: E731
 
 CSS = """
@@ -64,6 +69,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 @media(min-width:1100px){html[data-page="/templates"] body .article-header:not(.x-top)::before{width:clamp(300px,29vw,400px)!important;height:94%!important}html[data-page="/templates"] body .article-header.fit-tight:not(.x-top)::before{display:block!important}html[data-page="/templates"] .article-header .header-desc{max-width:540px!important;text-wrap:pretty}}
 .tp-q{margin:0 0 14px;font-size:21px;font-weight:900;line-height:1.5;color:#0B1530}
 .tp-who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 14px;padding:0;list-style:none}
+.tp-who.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .tp-who li{margin:0;padding:0;list-style:none}
 .tp-who button{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:14px 12px 16px;border:2px solid #DCE3EF;border-radius:20px;background:#fff;color:#1F2A48;font:inherit;text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
 .tp-who button:hover{border-color:var(--acc);box-shadow:0 8px 20px rgba(31,42,72,.10);transform:translateY(-2px)}
@@ -78,7 +84,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-now{margin:0;font-size:14.5px;font-weight:700;color:#1F2A48}
 .tp-clear{padding:8px 16px;border:1px solid #C9D2E3;border-radius:999px;background:#fff;color:var(--acc-2);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .tp-wrap [hidden]{display:none!important}
-.tp-dan h2,.tp-dan p,.tp-who span{word-break:auto-phrase;text-wrap:balance}
+.tp-dan h2,.tp-dan p,.tp-who span,.tp-who b,.tp-top b{word-break:auto-phrase;text-wrap:balance}
 .tp-road{margin:0;padding:0;list-style:none}
 .tp-road>li{position:relative;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;margin:0;padding:0 0 32px;list-style:none}
 .tp-road>li::before{content:"";position:absolute;left:115px;top:20px;bottom:0;width:0;border-left:4px dotted #A9D8DF}
@@ -105,6 +111,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-pg img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 .tp-pg u{position:absolute;right:5px;bottom:5px;padding:1px 7px;border-radius:5px;background:#1D4ED8;color:#fff;font-size:11.5px;font-weight:800;line-height:1.6;text-decoration:none}
 .tp-pg u.x{background:#0F7A52}
+.tp-pg u.p{background:#B7410E}
 .tp-pic small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#24304A}
 .tp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:auto;padding-top:12px}
 .tp-foot span{flex:1 1 0;min-width:0;font-size:12.5px;line-height:1.5;color:#667085}
@@ -124,6 +131,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-all a:hover{text-decoration:underline}
 .tp-all li i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:800;color:#1D4ED8}
 .tp-all li i.x{color:#0F7A52}
+.tp-all li i.p{color:#B7410E}
 .tp-none{margin:0 0 24px;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.8}
 .tp-dl{margin:0 0 32px;padding:0;list-style:none;border:1px solid #DCE3EF;border-radius:16px;background:#fff;overflow:hidden}
 .tp-dl li{margin:0;padding:0;list-style:none;border-top:1px solid #E8EDF5}
@@ -135,6 +143,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .article-body .tp-dl .tp-zip{display:flex;align-items:center;justify-content:center;border:0;background:var(--acc-soft);aspect-ratio:auto;height:54px;font-size:26px}
 .tp-kind{padding:3px 0;border-radius:6px;background:#EAF1FF;color:#1D4ED8;font-size:12.5px;font-weight:800;text-align:center;line-height:1.5}
 .tp-kind.x{background:#E3F6EC;color:#0F7A52}
+.tp-kind.p{background:#FCEBE1;color:#A33A0B}
 .tp-kind.z{background:#1F2A48;color:#fff}
 .tp-dl b{display:block;font-size:15.5px;font-weight:800;line-height:1.5;color:#0B1530}
 .tp-dl small{display:block;font-size:13.5px;font-weight:400;line-height:1.6;color:#4A5568}
@@ -143,9 +152,11 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-more{margin:36px 0 0;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;line-height:1.9}
 .tp-more a{color:var(--acc-2);font-weight:700}
 @media(max-width:1000px){.tp-set.wide .tp-pics{grid-template-columns:repeat(4,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+5){display:none}}
+@media(max-width:1000px){.tp-who.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.tp-who.n5 li{grid-column:span 2}.tp-who.n5 li:nth-child(n+4){grid-column:span 3}}
 @media(max-width:860px){.tp-who{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-road>li{grid-template-columns:minmax(0,1fr);gap:14px}.tp-road>li::before{display:none}
 .tp-dan{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left}.tp-dan img{grid-row:1/4;width:132px}.tp-dan i{align-self:end}.tp-dan p{align-self:start}}
-@media(max-width:600px){html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;height:50px!important}.tp-wrap{padding:28px 16px 56px}.tp-who button{padding:10px 8px 12px}.tp-who img{width:72px;height:72px}.tp-who b{font-size:15.5px}.tp-find input{flex-basis:100%}
+@media(max-width:600px){.tp-who.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-who.n5 li,.tp-who.n5 li:nth-child(n+4){grid-column:auto}.tp-who.n5 li:last-child{grid-column:1/-1}.tp-who.n5 li:last-child button{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;text-align:left}.tp-who.n5 li:last-child img{grid-row:1/3}.tp-who.n5 li:last-child b{align-self:end;margin-top:0}.tp-who.n5 li:last-child span{align-self:start}
+html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;height:50px!important}.tp-wrap{padding:28px 16px 56px}.tp-who button{padding:10px 8px 12px}.tp-who img{width:72px;height:72px}.tp-who b{font-size:15.5px}.tp-find input{flex-basis:100%}
 .tp-sets{grid-template-columns:minmax(0,1fr)}.tp-set.wide .tp-pics{grid-template-columns:repeat(3,minmax(0,1fr))}.tp-set.wide .tp-pic:nth-child(n+4){display:none}.tp-all{columns:1;padding:4px 16px 14px}
 .article-body .tp-dl a{grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:14px}.article-body .tp-dl .tp-pg{grid-row:1/4;width:64px;align-self:start}.tp-kind{justify-self:start;padding:3px 12px}.tp-go{grid-column:2}}
 """
@@ -265,6 +276,19 @@ JS_FOLD = """
   addEventListener('hashchange',go); go();
 })();
 """
+# 契約書の類の頁の、頭の注意書きの枠（いちばん先に目に入る所に、開いたまま出す）
+CSS_YOMU = """
+.tp-yomu{margin:0 0 34px;padding:18px 24px 16px;border:3px solid #C2560A;border-radius:18px;background:#FFF6E9}
+.article-body .tp-yomu h2{background:none!important;display:flex;align-items:center;gap:10px;margin:0 0 8px!important;padding:0!important;border:0!important;font-size:21px!important;line-height:1.45!important;color:#8A3A05}
+.article-body .tp-yomu h2::before{content:"!";flex:0 0 auto;position:static!important;display:flex!important;align-items:center;justify-content:center;width:30px!important;height:30px!important;margin:0!important;border-radius:50%!important;background:#C2560A!important;color:#fff;font-size:19px;font-weight:900;line-height:1}
+.article-body .tp-yomu h2::after{display:none!important}
+.article-body .tp-yomu ul{columns:2;column-gap:34px;margin:0;padding:0;list-style:none}
+.article-body .tp-yomu li{position:relative;break-inside:avoid;margin:0;padding:4px 0 4px 16px;list-style:none;font-size:15px;line-height:1.7;color:#1F2A48;word-break:auto-phrase;text-wrap:pretty}
+.article-body .tp-yomu li::before{content:"";position:absolute;left:0;top:.95em;width:7px;height:7px;border-radius:50%;background:#C2560A}
+@media(max-width:760px){.tp-yomu{padding:16px 16px 12px}.article-body .tp-yomu h2{font-size:19px!important}.article-body .tp-yomu ul{columns:1}.article-body .tp-yomu li{font-size:14.5px;line-height:1.65}}
+"""
+YOMU = "はじめに読んでください。"
+MKT_RX = re.compile(r'href="(?:https://dealroom\.scix\.co\.jp[^"]*|/(?:transfer|sourcing|sell-form|partners|investors|fund|request|projects)(?:[#?/][^"]*)?)"')
 CSS_OMOMI_HUB = """
 .tp-1st{margin:7px 0 0;font-size:13.5px;font-weight:800;line-height:1.5;color:var(--acc-2)}
 .tp-1st+.tp-pics{margin-top:6px}
@@ -279,7 +303,8 @@ CSS_OMOMI_HUB = """
 
 
 def split_who(s: str) -> list:
-    return [x.strip() for x in re.split(r"[、,・]", s) if x.strip()]
+    """使う人を「、」か「・」で区切る。「銀行・リース」は組の名前なので切らない。"""
+    return [x.strip().replace("＋", "・") for x in re.split(r"[、,・]", s.replace("銀行・リース", "銀行＋リース")) if x.strip()]
 
 
 def read_file_line(s: str) -> dict:
@@ -478,12 +503,16 @@ def webp_dims(path: str) -> str:
 LAZY = ' loading="lazy"'
 
 
+def kcls(f: dict) -> str:
+    return f" class={KCLS[f['ext']]}" if f["ext"] in KCLS else ""
+
+
 def pic(f: dict, lazy: bool = True) -> str:
     """書式の1頁目の小さい絵。まだ無い物は、種類の札だけの白い紙。"""
     b = TH.base(f["path"])
     p = os.path.join(TH.OUT, b + ".webp")
     img = f'<img src="/img/forms/p/{e(b)}.webp"{webp_dims(p)} alt=""{LAZY if lazy else ""} decoding="async">' if os.path.isfile(p) else ""
-    return f'<span class="tp-pg">{img}<u{" class=x" if f["ext"] == ".xlsx" else ""}>{KIND.get(f["ext"], "")}</u></span>'
+    return f'<span class="tp-pg">{img}<u{kcls(f)}>{KIND.get(f["ext"], "")}</u></span>'
 
 
 def label(f: dict) -> str:
@@ -509,7 +538,7 @@ def dl_html(d: dict) -> str:
     rows = []
     for f in ([d["zip"]] if d.get("zip") else []) + d["files"]:
         first = f is d["files"][0]   # 開いた画面に入る1枚目は、後回し（lazy）にしない
-        cls = {".xlsx": " x", ".zip": " z"}.get(f["ext"], "")
+        cls = " " + KCLS[f["ext"]] if f["ext"] in KCLS else ""
         kind = "まとめて" if f["ext"] == ".zip" else KIND.get(f["ext"], "")
         name = re.sub(r"\.[a-z]+$", "", f["name"]).replace("_", " ")
         p = '<span class="tp-pg tp-zip" aria-hidden="true">🗂️</span>' if f["ext"] == ".zip" else re.sub(r"<u.*?</u>", "", pic(f, not first))
@@ -557,7 +586,7 @@ def kumi_html(d: dict, note: str) -> str:
             li = f'<li class="{OMOMI[f["omomi"]][1]}">' if f["omomi"] in OMOMI else "<li>"
             t = tag(f["omomi"]) + (f'<em>{e(f["why"])}</em>' if f["why"] else "")
             t = f'<span class="tp-tags">{t}</span>' if t else ""
-            x = " x" if f["ext"] == ".xlsx" else ""
+            x = " " + KCLS[f["ext"]] if f["ext"] in KCLS else ""
             rows.append(f'{li}{a_dl(f)}{re.sub("<u.*?</u>", "", pic(f))}<span>{t}<b>{e(no_ext(f))}</b><small>{e(f["what"])}</small></span>'
                         f'<span class="tp-go"><span class="tp-kind{x}">{KIND.get(f["ext"], "")}</span>落とす ↓</span></a></li>')
         h = (f'<h3>{e(k["name"])}<span>{len(k["files"])}点</span></h3>\n' if k["name"] else "") + (f'<p>{e(k["when"])}</p>\n' if k["when"] else "")
@@ -571,11 +600,11 @@ def kumi_html(d: dict, note: str) -> str:
     return f'<div class="tp-bar"><h2 id="zenbu">{title}</h2>{zp}</div>\n{imi}' + "\n".join(out)
 
 
-def head(title: str, desc: str, me: str, slug_note: str, lds: list, css: str = "") -> str:
+def head(title: str, desc: str, me: str, slug_note: str, lds: list, css: str = "", quiet: bool = False) -> str:
     c = G.L["ja"]
     url = BASE + me
     return f"""<!DOCTYPE html>
-<html lang="ja">
+<html lang="ja"{" data-quiet" if quiet else ""}>
 <head>
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -649,8 +678,25 @@ def ld_common(title: str, desc: str, me: str, d: dict, trail: list, typ: str) ->
     return [page, bc]
 
 
-def footer() -> str:
-    return open(os.path.join(G.DATA, "_parts", "footer.ja.part"), encoding="utf-8").read().rstrip("\n")
+def footer(quiet: bool = False) -> str:
+    s = open(os.path.join(G.DATA, "_parts", "footer.ja.part"), encoding="utf-8").read().rstrip("\n")
+    return "\n".join(x for x in s.split("\n") if not MKT_RX.search(x)) if quiet else s
+
+
+def lead_split(d: dict, lead: str) -> tuple[str, list]:
+    """契約書の類の頁の @lead を、題の下の1行と、頭の枠に出す注意書き（1文ずつ）に分ける。"""
+    line, mark_, rest = lead.partition(YOMU)
+    if not mark_:
+        return lead, []
+    line = line.strip() or d.get("card", "").strip().rstrip("。") + "。"
+    return line, [x.strip() + "。" for x in rest.split("。") if x.strip()]
+
+
+def yomu_html(says: list) -> str:
+    if not says:
+        return ""
+    return (f'<div class="tp-yomu" role="note" aria-labelledby="yomu">\n<h2 id="yomu">はじめに読んでください</h2>\n<ul>\n'
+            + "\n".join(f"<li>{e(x)}</li>" for x in says) + "\n</ul>\n</div>\n\n")
 
 
 JS = """
@@ -725,15 +771,17 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
         cards += [f'<p class="tp-read" data-who="{" ".join(gid[w] for w in x["who"])}">{e(x["kind"])}: <a href="{e(x["href"])}" target="_top">{e(x["name"])}</a>（{e(x["card"])}）</p>' for x in yomu]
         road.append(f'<li{" class=last" if i == stages[-1][0] else ""}>\n<div class="tp-dan"><img src="/img/forms/dan-{i}.svg" width="260" height="170" alt=""{"" if i == 1 else " loading=lazy"}><i>{i}</i><h2 id="dan-{i}">{e(st["name"])}</h2><p>{e(st["when"])}</p></div>\n'
                     f'<div class="tp-sets">\n' + "\n".join(cards) + "\n</div>\n</li>")
+    groups = [x for x in hub["groups"] if any(x["who"] in d["who"] for d in items)]
     who = "\n".join(f'<li><button type="button" id="{x["id"]}" data-who="{x["id"]}" aria-pressed="false"><img src="/img/forms/hito-{x["id"]}.svg" width="120" height="120" alt=""><b>{e(x["say"])}</b><span>{e(x["what"])}</span></button></li>'
-                    for x in hub["groups"] if any(x["who"] in d["who"] for d in items))
+                    for x in groups)
     num = sum(len(d["files"]) for d in items)
+    mina = MN.hub_box(MN.load(DATA), hub["_labels"])
     zen = "\n".join(
         f'<div data-k="{e(d["h1"])} {e(hub["names"].get(d["slug"], ""))}"><b><a href="/{d["slug"]}" target="_top">{e(d["h1"])}</a></b>\n<ul>' + "".join(
-            f'<li data-k="{e((f["what"] + " " + f["omomi"]).strip())}">{a_dl(f)}{dot(f)}{e(label(f))}</a><i{" class=x" if f["ext"] == ".xlsx" else ""}>{KIND.get(f["ext"], "")}</i></li>' for f in d["files"]) + "</ul></div>"
+            f'<li data-k="{e((f["what"] + " " + f["omomi"]).strip())}">{a_dl(f)}{dot(f)}{e(label(f))}</a><i{kcls(f)}>{KIND.get(f["ext"], "")}</i></li>' for f in d["files"]) + "</ul></div>"
         for d in {d["slug"]: d for _, _, ds in stages for d in ds}.values())
     mk = '<p class="tp-mk">' + "　".join(f"{v[0]} {w}" for w, v in OMOMI.items()) + "</p>\n" if any(d["weighted"] for d in items) else ""
-    main = (f'<p class="tp-q">どの立場で使いますか？</p>\n<ul class="tp-who">\n{who}\n</ul>\n<p class="tp-more">{e(hub["groups_note"])}</p>\n'
+    main = (f'<p class="tp-q">どの立場で使いますか？</p>\n<ul class="tp-who{" n5" if len(groups) == 5 else ""}">\n{who}\n</ul>\n<p class="tp-more">{e(hub["groups_note"])}</p>\n{mina}'
             f'<div class="tp-find"><input id="tp-kw" type="search" autocomplete="off" aria-label="書式の名前で探す" placeholder="名前で探す（例: 同意書、工程表、見積もり）"><p class="tp-now" id="tp-now" aria-live="polite">全部で {num}点</p><button type="button" class="tp-clear" id="tp-clear" hidden>全部を見る</button></div>\n'
             '<p class="tp-none" id="tp-none" hidden>その名前の書式は、まだありません。短い言葉で探し直すか、お問い合わせから教えてください。</p>\n'
             '<ol class="tp-road">\n' + "\n".join(road) + "\n</ol>\n\n"
@@ -744,7 +792,7 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
     lds.append({"@context": "https://schema.org", "@type": "ItemList", "@id": BASE + HUB + "#itemlist", "name": hub["h1"], "numberOfItems": len(listed),
                 "itemListElement": [{"@type": "ListItem", "position": i, "url": BASE + h, "name": n} for i, (h, n) in enumerate(listed, 1)]})
     css = CSS_OMOMI_HUB if any(d["weighted"] or d["mazu"] for d in items) else ""
-    body = (head(hub["title"], hub["description"], HUB, "", lds, css) + crumb(trail) + "\n" + hero("無料・登録なし", hub["h1"], hub["lead"].replace("{N}", str(num))) +
+    body = (head(hub["title"], hub["description"], HUB, "", lds, css + (MN.CSS if mina else "")) + crumb(trail) + "\n" + hero("無料・登録なし", hub["h1"], hub["lead"].replace("{N}", str(num))) +
             '<div class="tp-wrap">\n' + main +
             '\n\n<p class="tp-more">ほしい書式が無い時は、<a href="/contact" target="_top" data-cta="end" data-cta-target="contact">お問い合わせ</a>から教えてください。どんな場面で使うかを1行で書いていただければ、足す順を決める参考にします。</p>\n'
             f'<p class="tp-note">{e(hub["scope"])}{e(NOTE)}</p>\n</div>\n<script>{JS}</script>\n\n{footer()}\n</body>\n</html>\n')
@@ -785,6 +833,8 @@ def render_item(d: dict, generated: dict, hub: dict, h1: dict) -> tuple[str, lis
     ctx = {"generated": generated, "errors": [], "links": [], "where": d["slug"], "cta": None}
     sec = {k: v for k, v in d["sections"] if k.startswith("@")}
     lead = " ".join(x.strip() for x in sec.get("@lead", []) if x.strip()) or d["description"]
+    quiet = d["slug"] in hub.get("quiet", [])
+    lead, says = lead_split(d, lead) if quiet else (lead, [])
     src = [v for k, v in d["sections"] if k == "出典"]
     body = "\n".join(f"<h2>{e(k)}</h2>\n" + G.blocks(v, ctx) for k, v in d["open"])
     folds = motto_html(d, ctx)
@@ -807,11 +857,16 @@ def render_item(d: dict, generated: dict, hub: dict, h1: dict) -> tuple[str, lis
                           "inLanguage": "ja", "isAccessibleForFree": True} for f in d["files"]]
     new = d["weighted"] or bool(d["mazu"]) or any(k["name"] for k in d["kumi"])
     dl = mazu_html(d) + kumi_html(d, G.blocks(sec.get("@omomi", []), ctx)) if new else dl_html(d)
-    page = (head(d["title"], d["description"], me, d["slug"] + ".md", lds, (CSS_OMOMI if new else "") + (CSS_FOLD if folds else "")) + crumb(trail) + "\n" + hero("書式・無料・登録なし", d["h1"], lead) +
-            f'<div class="article-body">\n<a target="_top" href="{HUB}" class="back-link">← 書式・手引きの一覧</a>\n\n{dl}\n\n'
+    mina = MN.item_line(MN.load(DATA), hub["_labels"], {d["slug"] + ".md"} | {os.path.basename(f["path"]) for f in d["files"]})
+    page = (head(d["title"], d["description"], me, d["slug"] + ".md", lds, (CSS_OMOMI if new else "") + (CSS_FOLD if folds else "") + (CSS_YOMU if says else "") + (MN.CSS if mina else ""), quiet) + crumb(trail) + "\n" + hero("書式・無料・登録なし", d["h1"], lead) +
+            f'<div class="article-body">\n<a target="_top" href="{HUB}" class="back-link">← 書式・手引きの一覧</a>\n\n{yomu_html(says)}{dl}\n\n'
             f'<div class="highlight-box">\n<div class="box-label">3行で言うと</div>\n{tldr}\n</div>\n\n{body}\n\n{folds}' + ("\n\n" if folds else "")
             + (f'<section id="faq">\n<h2>よくある質問</h2>\n{faq}\n</section>\n' if faqs else "") + also_html(d, hub, h1) + src_html +
-            f'\n<p class="tp-note">{e(NOTE)}</p>\n' + (f'<div class="tp-more">{mk}</div>\n' if mk else "") + "</div>\n" + (f"<script>{JS_FOLD}</script>\n" if folds else "") + f"\n{footer()}\n</body>\n</html>\n")
+            f'\n{mina}<p class="tp-note">{e(NOTE)}</p>\n' + (f'<div class="tp-more">{mk}</div>\n' if mk else "") + "</div>\n" + (f"<script>{JS_FOLD}</script>\n" if folds else "") + f"\n{footer(quiet)}\n</body>\n</html>\n")
+    if quiet and not says:
+        ctx["errors"].append(f"{d['slug']}: 契約書の類の頁なのに、@lead に「{YOMU}」からの注意書きが無い（枠が出ない）")
+    if quiet and (mk or MKT_RX.search(page)):
+        ctx["errors"].append(f"{d['slug']}: 契約書の類の頁に、当社の宣伝の行き先がある（{(MKT_RX.search(page) or ['@market'])[0]}）")
     return page, ctx["errors"], ctx["links"]
 
 
@@ -876,7 +931,9 @@ def mark_errs(out: dict, links: dict) -> list:
 
 def build() -> tuple[dict, list]:
     hub, items = load()
-    hub["modified"] = max([hub["modified"]] + [d["modified"] for d in items])
+    mi = MN.load(DATA)
+    hub["modified"] = max([hub["modified"], mi["date"] if mi else ""] + [d["modified"] for d in items])
+    hub["_labels"] = MN.labels(items, label)
     made = ["templates.html"] + [d["slug"] + ".html" for d in items]
     generated = {"/" + d["slug"]: G.SUFFIX_RX.sub("", d["title"]) for d in items}
     out: dict = {}
