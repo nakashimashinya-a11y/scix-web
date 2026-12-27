@@ -561,10 +561,11 @@ def plan(lang, day=None):
         return ""
     y, m, dd = (int(t) for t in max(x["checked"] for x in rows).split("-"))
     ds = "%s %d, %d" % (MN[m - 1], dd, y) if lang == "en" else w["d"] % (y, m, dd)
-    o = ['<section class="sim-plan" id="plan">', '<p class="sim-a1">%s</p>' % plan_answer(lang, rows), '<div class="sim-card">', '<p class="pl-h" aria-hidden="true">%s</p>' % "".join("<span>%s</span>" % esc(x) for x in w["c"]), '<ol class="pl-t">']
-    for x in rows[:PLAN_TOP]:
-        o.append('<li data-until="%s"><span class="w">%s</span><a href="#p-%s">%s</a><span class="e">%s</span></li>'
-                 % (x["until"], esc(x.get("when_" + lang) or x["date_text_" + lang]), x["id"], esc(x["title_" + lang]), esc(x.get("short_" + lang) or x["effect_" + lang])))
+    o = ['<section class="sim-plan" id="plan">', '<p class="sim-a1">%s</p>' % plan_answer(lang, rows), '<div class="sim-card">', '<p class="pl-h" aria-hidden="true">%s</p>' % "".join("<span>%s</span>" % esc(x) for x in w["c"]), '<ol class="pl-t" data-n="%d">' % PLAN_TOP]
+    # 6つ目から後ろは隠して置く: 過ぎた予定が落ちた日に、/sim.js が次の1つを出す（組み直しを待つ間に5つより減らない・2026-12-28）
+    for k, x in enumerate(rows):
+        o.append(('<li data-until="%s">' if k < PLAN_TOP else '<li data-until="%s" hidden>') % x["until"] + '<span class="w">%s</span><a href="#p-%s">%s</a><span class="e">%s</span></li>'
+                 % (esc(x.get("when_" + lang) or x["date_text_" + lang]), x["id"], esc(x["title_" + lang]), esc(x.get("short_" + lang) or x["effect_" + lang])))
     o += ["</ol>", "</div>", '<details class="sim-read"><summary>%s</summary>' % esc(w["more"]), '<ol class="pl-l">']
     for x in rows:
         o.append('<li id="p-%s" data-until="%s"><p class="w">%s</p><div><h3>%s</h3><p>%s</p><p><b>%s</b> %s <a href="%s" target="_blank" rel="noopener" title="%s">%s ↗</a></p></div></li>'

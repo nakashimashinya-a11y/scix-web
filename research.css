@@ -196,6 +196,7 @@ html body .rp-body ul.rp-list.rs-list li:has(>a.t)::after{content:"→";min-heig
 /* 背の高い図は、題から図の終わりと1文までが1画面に入る幅まで（--ar＝図の横÷縦） */
 #tool .c56w{max-width:calc(max(var(--rt-min,420px),100vh - var(--rt-used,232px)) * var(--ar,2))}
 #tool [data-v="f56-bought"]{--rt-used:320px;--rt-min:300px}
+#tool [data-v="f56-boughth"]{--rt-used:262px;--rt-min:330px}
 :lang(en) #tool [data-v="f56-bundle"]{--rt-used:256px;--rt-min:408px}
 #tool [data-v="f56-bought"] .st>div{padding:4px 14px}
 #tool [data-v="f56-bought"] .st span{display:inline-block;margin-right:10px}
