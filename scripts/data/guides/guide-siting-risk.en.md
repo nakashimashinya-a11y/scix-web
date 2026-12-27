@@ -6,7 +6,7 @@ h1: Noise, Hazard and Siting Risk for Grid-Scale Battery Storage in Japan
 description: Battery storage in Japan: night-time noise, flood risk (EAL), DC-side O&M gaps, insurance and site checks before buying.
 columns: en/column-four-labels, en/column-noise, en/column-hazard-eal, en/column-om, en/column-bess-insurance, en/column-buyer-check
 published: 2026-11-22
-modified: 2026-12-26
+modified: 2026-12-27
 ---
 
 ## @tldr
@@ -69,7 +69,7 @@ more: Read more → [Insurance for battery storage plants ― get quotes for six
 
 This is the domain most often missed in desk-based document checks and most bitterly disputed after purchase.
 
-For community consent, open up "we've briefed them": when, to whom, what was explained, with invitations, attendance records, minutes and consent forms — and whose consent it is. For noise, a cutoff like "◯ m from a home and I can buy it" doesn't work. Look instead at three things: a predictive calculation against the night-time standard, whether the mitigation is folded into design and cost, and evidence of resident briefing and adjacent landowners' consent. The walk-away line is a night-time exceedance that mitigation can't resolve.
+For community consent, open up "we've briefed them": when, to whom, what was explained, with invitations, attendance records, minutes and consent forms — and whose consent it is. For noise, a cutoff like "◯ m from a home and I can buy it" doesn't work. Look instead at three things: a predictive calculation against the night-time standard, whether the mitigation is folded into design and cost, and evidence of resident briefing and adjacent landowners' consent (we found no national law that requires this consent; some cities ask for it under their own rules). The walk-away line is a night-time exceedance that mitigation can't resolve.
 
 Check the delivery route too (large battery containers weigh tens of tons and travel on 16-m-class trailers; one 2,000 kVA transformer weighs about 5 to 6 tons), the ground and hazards, and dated site photos. Only when coordinates, parcel number, photo and actual conditions all match can you talk about "that land."
 

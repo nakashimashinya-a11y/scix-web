@@ -10,6 +10,14 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-27 | /column-balancing-market-primary（日英中） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: 1MW未満を束ねた参加は「オフラインだけ」でなく、専用線でも入れる（蓄電池の取扱いガイド 第3版の2026年12月22日の修正・スライド24）。図1の広い絵と細い絵・図の読み上げの文・本文・数字の扱い・出典・書き直した点。 |
+| 2026-12-27 | /column-aggregators-self・/column-balancing-saturation・/column-balancing-saturation-supply・/column-bidding-ceiling-law・/column-biz・/column-contracts・/column-day-ahead・/column-eprx・/column-somosomo-4・/column-contract-flow・/column-revenue-payment（どれも /en/・/zh- も） | 出典の版だけ（class: body）: 蓄電池の取扱いガイドは2026年12月22日に修正された版へ、東京電力パワーグリッドの託送供給等約款は2026年11月1日実施の版へ。引いている中身が今の版でも同じことを確かめた。 |
+| 2026-12-27 | /column-foreign-investor-tax・/column-foreign-investor（どれも /en/・/zh- も） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: 重要土地の届け出は、200㎡以上の土地だけでなく建物の売り買いも当たる。tax には、2026年12月18日に公布された改正（規制区域の中の売り買いは許可・借りる時は届け出・始まる日は未定）を足した。答え・図1・本文・書き直した点。 |
+| 2026-12-27 | /column-bess-buyer-questions-site・/column-noise・/column-noise-schedule（どれも /en/・/zh- も） | 誤りの訂正（class: body）: 冷やす機械の音の届け先は、ふつう市でなく国の産業保安監督部（受理から30日は工事を始められない）。noise と noise-schedule は、根拠の表の番号を別表第四に。 |
+| 2026-12-27 | /column-bess-buyer-questions・/column-bess-buyer-questions-land・/column-buyer-check-site・/column-land-permit（どれも /en/・/zh- も）・/en/column-land-farmland・/zh-column-land-farmland | 条件を足した（class: body）: 役所の答えが書面で出ない時は、聞いた日・課と係・答えをメモに残す。questions-land は、2024年4月1日より前に知っていた相続の登記の期限（2027年3月31日）と、5章の見出しと図1の「市」→「役所」。英と中の check-site・farmland は、開発許可が要る時と要らない時を日本語の頁と同じ中身に。 |
+| 2026-12-27 | /column-om-engineer・/column-contracts-startup（どれも /en/・/zh- も）・/zh-column-cubicle-transformer-law | 条件を足した（class: body）: 主任技術者は工事を始める前までに決める。外に任せる時は、いつまでに承認が要るかを工事の前に監督部に聞く。 |
+| 2026-12-27 | /column-jcstar-2027-nationality・/column-jcstar-2027-existing・/column-land-size（どれも /en/・/zh- も） | 条件を足した（class: body）: JC-STAR の2027年4月からの決まりは「案」と書いた（nationality は図1の日本の札も）。land-size は、消防の許可が要る量の電池なら、周りに幅3m以上などの空き地も要ること。 |
+| 2026-12-27 | /qa・/glossary・/guide-siting-risk（どれも /en/・/zh- も） | 誤りの訂正と条件の追加（class: body。見える文と FAQ・用語の構造化データは同じ文）: 使用前自己確認は蓄電所に無い／捨てる電池の新しい基準は2027年4月1日から／20kWh の消防の届け出は2024年1月1日から／近所の同意を求める国の法律は見つからない／工事計画の届け出が要る例外（音・振動）／開発許可の条件。 |
 | 2026-12-27 | /column-long-term-contract・/column-lda-rounds・/column-biz・/column-grid-space・/column-foreign-investor（どれも /en/・/zh- も）・/research/flash・/research/2026-12（日英） | 小さい直し（class: body）: 改定案の頁番号 18→13頁・中部の空き容量は「地図の画面で見る形」・外為法の届け出の免除を足した・曇りの日の買う量は約4割→1.24倍 |
 | 2026-12-27 | /column-somosomo-7（日英中） | 言い切りを国の決まりの言い方に（class: body＋説明・答え）: 原発は「昼に出力を下げない」→「下げるのはいちばん最後」。題・h1・住所は変えていない |
 | 2026-12-27 | /column-bidding-ceiling・/column-bidding-ceiling-law・/column-somosomo-nuclear・/column-world-bess・/column-noise-schedule・/column-balancing-stats-connections（どれも /en/・/zh- も） | 誤りの訂正（class: body。題・h1・住所は変えていない）: 取引所の上限は「全員に同じ10円」でなく種類でちがう（二次②・三次①は7.21円・三次②は上限なし）／止まっている原発は12月9日の一覧で3基・東海第二の工事は2029年2月に終わる予定・北海道の「約3分の1」を削除／日本の夏の最大の電気は1億6,260万kW／石巻と湖西の説明会の日を1日直した／休みの日の二次①の申し込みを数え直した |
