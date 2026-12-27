@@ -232,6 +232,7 @@ html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;
 .tp-mazu.n2 ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tp-mazu.n4 ul{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tp-mazu.n1 ul{grid-template-columns:minmax(0,1fr)}
+@media(min-width:601px){.tp-mazu.n5 ul{grid-template-columns:repeat(6,minmax(0,1fr))}.tp-mazu.n5 li{grid-column:span 2}.tp-mazu.n5 li:nth-child(n+4){grid-column:span 3}}
 .tp-mazu li{margin:0;padding:0;list-style:none}
 .article-body .tp-mazu a{display:flex;flex-direction:column;height:100%;border:0;color:#1F2A48;font-weight:400;text-decoration:none}
 .article-body .tp-mazu .tp-pg{aspect-ratio:auto;height:172px;border-width:2px}
@@ -244,7 +245,6 @@ html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;
 .article-body .tp-mazu.n1 .tp-pg{grid-row:1/3}
 .tp-mazu.n1 .tp-btn{justify-self:start;min-width:240px}
 .tp-mazu a:hover .tp-btn{background:#9C4306}
-.article-body .tp-rest{margin:0;padding:10px 24px 12px;border-top:1px solid #DCE3EF;background:var(--acc-soft);font-size:14px;line-height:1.7;color:#1F2A48}
 .tp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin:0 0 14px}
 .article-body .tp-bar h2{margin:0!important;font-size:23px!important}
 .article-body .tp-bar a{padding:7px 16px;border:1.5px solid var(--acc-2);border-radius:999px;background:#fff;color:var(--acc-2);font-size:14px;font-weight:800;line-height:1.5;text-decoration:none}
@@ -259,7 +259,7 @@ html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;
 .article-body .tp-gr h3{display:flex;align-items:baseline;gap:10px;margin:0 0 2px;font-size:20px;font-weight:900;line-height:1.45}
 .tp-gr h3 span{font-size:14px;font-weight:800;color:var(--acc-2)}
 .article-body .tp-gr>p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#4A5568}
-.tp-gr>p,.tp-tags em,.tp-mz small,.tp-rest{word-break:auto-phrase;text-wrap:pretty}
+.tp-gr>p,.tp-tags em,.tp-mz small{word-break:auto-phrase;text-wrap:pretty}
 .tp-gr .tp-dl{margin:0}
 .article-body .tp-gr .tp-dl a{grid-template-columns:68px minmax(0,1fr) auto;gap:4px 16px;padding:9px 18px 9px 22px;background:#FBFCFE}
 .article-body .tp-gr .tp-dl a:hover{background:var(--acc-soft)}
@@ -282,7 +282,6 @@ html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;
 .article-body .tp-mazu a,.article-body .tp-mazu.n1 a{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 14px;padding:14px 0}.tp-mazu.n1 .tp-btn{justify-self:stretch;min-width:0}
 .article-body .tp-mazu .tp-pg{grid-row:1/3;align-self:start;height:98px}.article-body .tp-mazu .tp-pg u{right:3px;bottom:3px;padding:0 6px;font-size:11px}
 .tp-mz{margin:0 0 8px}.tp-mz b{font-size:16.5px}.tp-mz small{font-size:13.5px;line-height:1.6}.tp-btn{margin-top:0;padding:7px 10px;font-size:14.5px}
-.article-body .tp-rest{padding:10px 16px 12px;font-size:13.5px}
 .article-body .tp-bar h2{font-size:20px!important}.tp-omomi{padding:10px 12px}.tp-omomi dd{font-size:13px;line-height:1.55}
 .article-body .tp-gr .tp-dl a{grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:11px 12px 11px 16px}.article-body .tp-gr .tp-dl .tp-pg{grid-row:1/3;width:40px}
 .article-body .tp-gr .tp-dl .w1 a{padding:13px 12px 13px 10px}.article-body .tp-gr .tp-dl .w1 .tp-pg{width:52px}
@@ -314,21 +313,21 @@ details.faq-item>.faq-a{padding:0 0 18px}
 @media(max-width:600px){.tp-fold>summary{padding:12px 14px}.article-body .tp-fold>summary h3{font-size:15.5px}.tp-in{padding:2px 14px 6px}.tp-in .comparison-table.w3{min-width:540px}.tp-in .comparison-table.w5{min-width:720px}}
 </style>
 <title>蓄電所の工事の工程表・着工前の確認表・週報（Excel・Word・無料）｜サイエンスエックス</title>
-<meta name="description" content="蓄電所の工事を始める前と、工事の間に使う書式13点です。急ぐ人は、着工前の確認表・緊急の連絡先・工程表・搬入の計画書の4点だけで始められます。必ずする事・できればする事・当てはまる時だけの事に、印と「なぜ要るか」が付いています。質問に答えると、要らない行が灰色になります。無料・登録なし。">
+<meta name="description" content="蓄電所の工事を始める前と、工事の間に使う書式13点です。急ぐ人は、着工前の確認表・緊急の連絡先・工程表・看板の原稿・搬入の計画書の5点だけで始められます。必ずする事・できればする事・当てはまる時だけの事に、印と「なぜ要るか」が付いています。質問に答えると、要らない行が灰色になります。無料・登録なし。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.scix.co.jp/template-kouji">
 <link rel="alternate" hreflang="ja" href="https://www.scix.co.jp/template-kouji">
 <link rel="alternate" hreflang="x-default" href="https://www.scix.co.jp/template-kouji">
 <meta property="og:type" content="website">
 <meta property="og:title" content="蓄電所の工事の工程表・着工前の確認表・週報（Excel・Word・無料）｜サイエンスエックス">
-<meta property="og:description" content="蓄電所の工事を始める前と、工事の間に使う書式13点です。急ぐ人は、着工前の確認表・緊急の連絡先・工程表・搬入の計画書の4点だけで始められます。必ずする事・できればする事・当てはまる時だけの事に、印と「なぜ要るか」が付いています。質問に答えると、要らない行が灰色になります。無料・登録なし。">
+<meta property="og:description" content="蓄電所の工事を始める前と、工事の間に使う書式13点です。急ぐ人は、着工前の確認表・緊急の連絡先・工程表・看板の原稿・搬入の計画書の5点だけで始められます。必ずする事・できればする事・当てはまる時だけの事に、印と「なぜ要るか」が付いています。質問に答えると、要らない行が灰色になります。無料・登録なし。">
 <meta property="og:url" content="https://www.scix.co.jp/template-kouji">
 <meta property="og:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <meta property="og:site_name" content="ScienceX">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="蓄電所の工事の工程表・着工前の確認表・週報（Excel・Word・無料）｜サイエンスエックス">
-<meta name="twitter:description" content="蓄電所の工事を始める前と、工事の間に使う書式13点です。急ぐ人は、着工前の確認表・緊急の連絡先・工程表・搬入の計画書の4点だけで始められます。必ずする事・できればする事・当てはまる時だけの事に、印と「なぜ要るか」が付いています。質問に答えると、要らない行が灰色になります。無料・登録なし。">
+<meta name="twitter:description" content="蓄電所の工事を始める前と、工事の間に使う書式13点です。急ぐ人は、着工前の確認表・緊急の連絡先・工程表・看板の原稿・搬入の計画書の5点だけで始められます。必ずする事・できればする事・当てはまる時だけの事に、印と「なぜ要るか」が付いています。質問に答えると、要らない行が灰色になります。無料・登録なし。">
 <meta name="twitter:image" content="https://www.scix.co.jp/img/ogp-m.png">
 <script type="application/ld+json">
 {
@@ -337,7 +336,7 @@ details.faq-item>.faq-a{padding:0 0 18px}
   "@id": "https://www.scix.co.jp/template-kouji#webpage",
   "url": "https://www.scix.co.jp/template-kouji",
   "name": "蓄電所の工事の工程表・着工前の確認表・週報（Excel・Word・無料）｜サイエンスエックス",
-  "description": "蓄電所の工事を始める前と、工事の間に使う書式13点です。急ぐ人は、着工前の確認表・緊急の連絡先・工程表・搬入の計画書の4点だけで始められます。必ずする事・できればする事・当てはまる時だけの事に、印と「なぜ要るか」が付いています。質問に答えると、要らない行が灰色になります。無料・登録なし。",
+  "description": "蓄電所の工事を始める前と、工事の間に使う書式13点です。急ぐ人は、着工前の確認表・緊急の連絡先・工程表・看板の原稿・搬入の計画書の5点だけで始められます。必ずする事・できればする事・当てはまる時だけの事に、印と「なぜ要るか」が付いています。質問に答えると、要らない行が灰色になります。無料・登録なし。",
   "inLanguage": "ja",
   "isPartOf": {
     "@type": "WebSite",
@@ -501,21 +500,21 @@ details.faq-item>.faq-a{padding:0 0 18px}
       <span class="header-tag">書式・無料・登録なし</span>
     </div>
     <h1>工事の進め方の1式</h1>
-    <p class="header-desc">工事をする会社と、工事を頼む会社の担当者が、工事の契約が決まった時から使う紙です。まず開くのは「着工前の確認表」です。続けて「緊急の連絡先」「工程表」「搬入の計画書」を、必須（●）と、質問に答えて「要る」と出た行だけ書きます。</p>
+    <p class="header-desc">工事をする会社と、工事を頼む会社の担当者が、工事の契約が決まった時から使う紙です。まず開くのは「着工前の確認表」です。続けて「緊急の連絡先」「工程表」「看板の原稿」「搬入の計画書」を、必須（●）と、質問に答えて「要る」と出た行だけ書きます。</p>
   </div>
 </div>
 <div class="article-body">
 <a target="_top" href="/templates" class="back-link">← 書式・手引きの一覧</a>
 
-<div class="tp-mazu n4" role="region" aria-labelledby="mazu">
-<h2 id="mazu">急ぐ人は、この<b>4点</b>だけ</h2>
+<div class="tp-mazu n5" role="region" aria-labelledby="mazu">
+<h2 id="mazu">急ぐ人は、この<b>5点</b>だけ</h2>
 <ul>
 <li><a href="/files/forms/kouji-02-chakkou.xlsx" download="蓄電所の着工前の確認表.xlsx" data-cta="download-first" data-cta-target="kouji-02-chakkou"><span class="tp-pg"><img src="/img/forms/p/kouji-02-chakkou.webp" width="360" height="425" alt="" decoding="async"><u class=x>Excel</u></span><span class="tp-mz"><b>蓄電所の着工前の確認表</b><small>届出を1つ忘れると、工事を始められない日や、止まる日が出ることがあります。</small></span><span class="tp-btn">Excel を落とす ↓</span></a></li>
 <li><a href="/files/forms/kouji-03-taisei.docx" download="蓄電所の施工の体制と緊急の連絡先.docx" data-cta="download-first" data-cta-target="kouji-03-taisei"><span class="tp-pg"><img src="/img/forms/p/kouji-03-taisei.webp" width="360" height="425" alt="" decoding="async"><u>Word</u></span><span class="tp-mz"><b>蓄電所の施工の体制と緊急の連絡先</b><small>火事や感電の時に、電話の番号と、電気を止める場所を探さずに済みます。</small></span><span class="tp-btn">Word を落とす ↓</span></a></li>
 <li><a href="/files/forms/kouji-01-koutei.xlsx" download="蓄電所の工事の工程表.xlsx" data-cta="download-first" data-cta-target="kouji-01-koutei"><span class="tp-pg"><img src="/img/forms/p/kouji-01-koutei.webp" width="360" height="425" alt="" decoding="async"><u class=x>Excel</u></span><span class="tp-mz"><b>蓄電所の工事の工程表</b><small>電気が来る日と機器が届く日が、運転を始める日を決めます。遅れが早く分かります。</small></span><span class="tp-btn">Excel を落とす ↓</span></a></li>
+<li><a href="/files/forms/kouji-12-kanban.docx" download="蓄電所の現地の看板の原稿と書き替えの確かめ.docx" data-cta="download-first" data-cta-target="kouji-12-kanban"><span class="tp-pg"><img src="/img/forms/p/kouji-12-kanban.webp" width="360" height="425" alt="" decoding="async"><u>Word</u></span><span class="tp-mz"><b>蓄電所の現地の看板の原稿と書き替えの確かめ</b><small>危険の知らせと、緊急の電話は、電気が来る日の前までに、必ず出すからです。</small></span><span class="tp-btn">Word を落とす ↓</span></a></li>
 <li><a href="/files/forms/kouji-08-hannyu.docx" download="蓄電所の機器の搬入計画書と受け入れ確認表.docx" data-cta="download-first" data-cta-target="kouji-08-hannyu"><span class="tp-pg"><img src="/img/forms/p/kouji-08-hannyu.webp" width="360" height="425" alt="" decoding="async"><u>Word</u></span><span class="tp-mz"><b>蓄電所の機器の搬入計画書と受け入れ確認表</b><small>クレーンの作業は、やり方と人の配置を、先に決めて知らせる決まりです。</small></span><span class="tp-btn">Word を落とす ↓</span></a></li>
 </ul>
-<p class="tp-rest"><i class="tp-tag w1">● 必須</i> は、ほかに1点あります。その場面が来たら、下の一覧から落としてください。</p>
 </div>
 
 <div class="tp-bar"><h2 id="zenbu">使う場面から選ぶ</h2><a href="/files/forms/kouji-all.zip" download="蓄電所_工事の進め方の1式.zip" data-cta="download" data-cta-target="kouji-all">🗂️ 13点をまとめて落とす ↓</a></div>
@@ -572,7 +571,7 @@ details.faq-item>.faq-a{padding:0 0 18px}
 </div>
 
 <h2>急ぐ人は</h2>
-<ol><li>「着工前の確認表」を開き、7つの質問に答えます。シート「必須だけ」を見て、まだの物から電話します。機器を注文する前なら、組1の5つだけで足ります。</li><li>「緊急の連絡先」の1枚目の、太い枠だけを書き、門の近くと事務所に貼ります。</li><li>「工程表」の組1の9行に、始まりと終わりの日を入れます。余りの日数がマイナスなら、橙（電力会社）と紫（機器）の棒から見直します。</li><li>クレーンを使う日が決まったら、「搬入の計画」を書き、運ぶ会社と現場の人に配ります。</li></ol>
+<ol><li>「着工前の確認表」を開き、7つの質問に答えます。シート「必須だけ」を見て、まだの物から電話します。機器を注文する前なら、組1の5つだけで足ります。</li><li>「緊急の連絡先」の1枚目の、太い枠だけを書き、門の近くと事務所に貼ります。</li><li>「工程表」の組1の9行に、始まりと終わりの日を入れます。余りの日数がマイナスなら、橙（電力会社）と紫（機器）の棒から見直します。</li><li>「看板の原稿」に、危険の知らせと緊急の電話を書きます。電気が来る日の前までに出します。</li><li>クレーンを使う日が決まったら、「搬入の計画」を書き、運ぶ会社と現場の人に配ります。</li></ol>
 <h2>うちには要らない物の決め方</h2>
 <div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">こういう時</th><th scope="col">要らない物</th></tr></thead><tbody><tr><td>工事の会社に、機器の注文も任せる</td><td>納期の管理表と、工場から出す前の確認表。いちばん遅い機器の日だけ、月に1回聞きます（この書式の目安）</td></tr><tr><td>電力会社とのやり取りを、工事の会社か代理の会社に任せる</td><td>電力会社との記録。電気が来る日だけ聞いて、工程表に入れます</td></tr><tr><td>近くに家も塀も無く、細い道も通らない</td><td>工事の前と後の記録。この記録を求める国の決まりは、民間の工事には見つかりませんでした</td></tr><tr><td>工事の中身も、代金も、終わる日も変わらない</td><td>変更の記録は、開かなくて大丈夫です</td></tr><tr><td>工事の会社に、週の報告や搬入の計画の様式がある</td><td>この1式の、週の報告書と搬入の計画書。その様式を使い、終わる日と、決めてほしい事が書いてあるかだけ見ます</td></tr><tr><td>1回で全部払う契約</td><td>出来高と支払いの表</td></tr></tbody></table></div>
 <h2>気をつける事</h2>
@@ -633,7 +632,7 @@ details.faq-item>.faq-a{padding:0 0 18px}
 <section id="faq">
 <h2>よくある質問</h2>
 <details class="faq-item" open><summary class="faq-q">全部しないといけませんか</summary>
-  <div class="faq-a"><p>いいえ。まず使うのは、着工前の確認表・緊急の連絡先・工程表・搬入の計画書の4点です。表の中は、必須（●）と、質問に答えて「要る」と出た行だけで使えます。必須は、しないと法律や条例に合わない・電力会社に止められる・工事が止まる・けがにつながる物です。「できれば」は、無くても進みます。「場合による」は、質問の答えが当てはまる時だけ見ます。</p></div>
+  <div class="faq-a"><p>いいえ。まず使うのは、着工前の確認表・緊急の連絡先・工程表・看板の原稿・搬入の計画書の5点です。表の中は、必須（●）と、質問に答えて「要る」と出た行だけで使えます。必須は、しないと法律や条例に合わない・電力会社に止められる・工事が止まる・けがにつながる物です。「できれば」は、無くても進みます。「場合による」は、質問の答えが当てはまる時だけ見ます。</p></div>
 </details>
 <details class="faq-item"><summary class="faq-q">工程表で最初に入れる行はどれですか</summary>
   <div class="faq-a"><p>組1の9行です。電力会社の工事と受電の日、電池・PCS・変圧器が届く日を先に入れます。ほかの作業は、受電の日と機器が届く日から逆に数えて並べます。</p></div>

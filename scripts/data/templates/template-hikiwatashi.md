@@ -229,7 +229,7 @@ Excel の表は、「はじめに」の質問に答えると、要らない行�
 
 ### 当日の段取りと日割り（05・07）
 - [需給調整市場 取引規程 ver.18（電力需給調整力取引所・2026年7月1日。札の締め切り、料金の知らせと支払いの日）](https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf)
-- [取引規程（日本卸電力取引所。前日の札の締め切り、お金の受け渡しの日）](https://www.jepx.jp/electricpower/outline/pdf/tr_rules.pdf)
+- [取引規程（日本卸電力取引所。前日の札の締め切り、お金の受け渡しの日）](https://www.jepx.jp/)
 - [消費税法基本通達 10-1-6（国税庁。未経過の固定資産税の扱い）](https://www.nta.go.jp/law/tsutatsu/kihon/shohi/10/01.htm)
 - [非課税となる取引 No.6201（国税庁）](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6201.htm)
 - [不動産登記令 第16条（印鑑証明書は作ってから3か月以内）](https://laws.e-gov.go.jp/law/416CO0000000379)

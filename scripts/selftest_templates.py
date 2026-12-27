@@ -36,7 +36,7 @@ def run(ok) -> None:
     real = bt.DATA
     fs = [f["path"] for d in bt.load()[1] for f in d["files"]][:9]   # 本物の書式の住所だけを借りる（中身と重みは見ない）
     row = lambda i, *w: " | ".join((f"- {fs[i]}", f"書式{i}{os.path.splitext(fs[i])[1]}", f"何{i}") + w)  # noqa: E731
-    good = "\n".join(["## @mazu", f"- {fs[1]} | 無いと始まらない", "## @files", "### 使う前 | 最初の日に",
+    good = "\n".join(["## @mazu", f"- {fs[1]} | 無いと始まらない", f"- {fs[3]} | 終わりに要る", "## @files", "### 使う前 | 最初の日に",
                       row(0, "場合による", "農地がある時だけ"), row(1, "必須"), row(2, "できれば"), "### 使った後 | 終わった日に", row(3, "必須", "法律で要る"), row(4, "できれば")])
 
     with tempfile.TemporaryDirectory() as t:
@@ -53,10 +53,10 @@ def run(ok) -> None:
             out, errs = bt.build()
             page, hub = out["template-tochi.html"], out["templates.html"]
             ok(not errs and not bt.omomi_notes(d), "書式の重み: 正しいデータは指摘が無い" + "".join("／" + x for x in errs))
-            ok("この<b>1点</b>だけ" in page and "ほかに1点あります" in page and page.index('class="tp-mazu n1"') < page.index('class="tp-bar"'), "書式の重み: 頭の帯が先に出て、帯に無い必須の数も言う")
+            ok("この<b>2点</b>だけ" in page and page.index('class="tp-mazu n2"') < page.index('class="tp-bar"'), "書式の重み: 頭の帯が先に出て、必須と同じ数を言う")
             ok([f["omomi"] for f in d["files"]] == ["必須", "できれば", "場合による", "必須", "できれば"], "書式の重み: 組の中は 必須→できれば→場合による")
             ok(page.count("<h3>使う前<span>3点</span></h3>") == 1 and '△ 場合による</i><em>農地がある時だけ</em>' in page, "書式の重み: 組の見出しと、札の横の条件が出る")
-            ok('<span class="tp-1st">まずこれだけ 1点</span>' in hub and hub.count('<span class="tp-m ') == 5, "書式の重み: 棚に「まずこれだけ」と、名前の一覧の印が出る")
+            ok('<span class="tp-1st">まずこれだけ 2点</span>' in hub and hub.count('<span class="tp-m ') == 5, "書式の重み: 棚に「まずこれだけ」と、名前の一覧の印が出る")
             z = out["files/forms/tochi-all.zip"]
             info = zipfile.ZipFile(io.BytesIO(z)).infolist()
             ok({i.filename.split("/")[0] for i in info} == {"1_必須", "2_できれば", "3_場合による"} and all(i.flag_bits & 0x800 for i in info) and len(info) == 5,
@@ -121,7 +121,9 @@ def run(ok) -> None:
                 (good.replace(" | 農地がある時だけ", ""), "どんな時かが無い", "条件の無い「場合による」"),
                 (good.replace("- %s | 無いと" % fs[1], "- files/forms/nai.docx | 無いと"), "@files に無い", "@mazu の物が無い"),
                 (good.replace(" | 無いと始まらない", ""), "なぜ要るかが無い", "@mazu に訳が無い"),
-                ("## @mazu\n" + "\n".join(f"- {x} | 訳" for x in fs[:5]) + "\n## @files\n### 前 | 前に\n" + "\n".join(row(i, "必須") for i in range(5)), "4点まで", "@mazu が5点"),
+                ("## @mazu\n" + "\n".join(f"- {x} | 訳" for x in fs[:6]) + "\n## @files\n### 前 | 前に\n" + "\n".join(row(i, "必須") for i in range(6)), "5点まで", "@mazu が6点"),
+                (good.replace(f"- {fs[3]} | 終わりに要る\n", ""), "合わない", "必須なのに「まずこれだけ」に無い物"),
+                (good.replace(f"- {fs[1]} | 無いと始まらない\n- {fs[3]} | 終わりに要る", f"- {fs[3]} | 終わりに要る\n- {fs[1]} | 無いと始まらない"), "合わない", "「まずこれだけ」と必須の並びの違い"),
                 ("## @files\n### 前 | 前に\n" + many, "7点まで", "1つの組が8点"),
                 ("## @files\n" + many, "7点まで", "重みはあるが組が無いまま8点"),
                 (good.replace("## @files\n", "## @files\n" + row(5, "必須") + "\n"), "の前に、落とす物が", "組の前に点がある"),

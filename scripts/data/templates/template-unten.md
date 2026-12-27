@@ -226,7 +226,7 @@ Excel の表は、「はじめに」の質問に答えると、要らない行�
 ### 市場と保険（10・11）
 - [取引規程（需給調整市場・第18版・2026-07-01。第37条 代わりが出せない時の連絡）](https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf)
 - [需給調整市場に係る帳票・データ等の一覧表（電力需給調整力取引所・2026年4月1日。出せなくなった時の届出書は様式23）](https://www.eprx.or.jp/outline/docs/ichiran_260401.pdf)
-- [取引会員規程（日本卸電力取引所 JEPX・2026-12-26確認）](https://www.jepx.jp/electricpower/outline/pdf/memb_rules.pdf)
+- [取引会員規程（日本卸電力取引所 JEPX・2026-12-26確認）](https://www.jepx.jp/)
 - [需給調整市場の蓄電池の取り扱いのガイド（電力需給調整力取引所 EPRX・2026-12-26確認）](https://www.eprx.or.jp/outline/docs/yousuichikudenchi_guide_260314_261222corrected.pdf)
 - [保険法（第4条・第14条・第28条・第29条・第31条・第95条。e-Gov法令検索・2026-12-26確認）](https://laws.e-gov.go.jp/law/420AC0000000056)
 - [企業のための保険ナビ（日本損害保険協会・企業の財産のリスク・2026-12-26確認）](https://www.sonpo.or.jp/sme_insurance/corporate-property/)
