@@ -86,12 +86,19 @@
       o += '<path d="M' + N(x) + ' ' + N(y - 5.5) + 'L' + N(x + 5.5) + ' ' + N(y) + 'L' + N(x) + ' ' + N(y + 5.5) + 'L' + N(x - 5.5) + ' ' + N(y) + 'Z" fill="#fff" stroke="' + C + '" stroke-width="2.2"><title>' +
         esc(fill(t.out, { d: dw(add(q.ld, 1)) }) + '  ' + fill(t.yen, { v: f2(r[1][0]) })) + '</title></path>';
     }
-    if (last >= 0) { y = Y(S.a[last]); tx(Math.min(X(last), w - R - 18) - (sw < 18 ? 9 : 0), y - 11 > T + 10 ? y - 11 : y + 20, f2(a[last]), 'v', '', ink); }
+    // 答えの値は、その点のすぐ上に青い札で（見通しの日なら次の日の見通し・決まった値段の日ならその点）
+    var fut = !!S.t && ti === na, m = fut ? na : ti >= 0 && ti < na && num(a[ti]) ? ti : last, tag = '';
+    if (m >= 0) {
+      var z = f2(fut ? r[1][0] : a[m]), bw = z.length * 9.6 + 13, hi = fut ? S.t[2] : S.a[m], lo = fut ? S.t[1] : S.a[m];
+      x = Math.max(L + 2, Math.min(X(m) - bw / 2, w - R - bw)); y = Y(hi) - (fut ? 8 : 11) - 24; if (y <= T + 1) y = Y(lo) + 10;
+      tag = '<rect class="tg" x="' + N(x) + '" y="' + N(y) + '" width="' + N(bw) + '" height="24" rx="7"/><text class="tv" x="' + N(x + bw / 2) + '" y="' + N(y + 17.6) + '">' + z + '</text>';
+    }
     var g = S.w || S.t, gv = S.w ? r[2] : r[1];
     if (g) {
-      y = Y(g[2]) - 9; if (y <= T + 12) y = Y(g[1]) + 18;
-      tx(S.w ? L + (na + NF / 2 + 0.5) * sw : X(na) + 26, Math.min(y, h - B - 6), S.w ? fill(t.wk, { v: f2(gv[0]) }) : fill(t.yen, { v: f2(gv[0]) }), 'v', '', ink);
+      y = Y(g[2]) - 9; if (y <= T + 12 || (sw < 18 && Y(g[1]) + 18 < h - B - 4)) y = Y(g[1]) + 18;      // 狭い画面では、青い札と並ばないように帯の下へ
+      if (S.w || !fut) tx(S.w ? L + (na + NF / 2 + 0.5) * sw : X(na) + 26, Math.min(y, h - B - 6), S.w ? fill(t.wk, { v: f2(gv[0]) }) : fill(t.yen, { v: f2(gv[0]) }), 'v', '', ink);
     } else if (!jj) t.wk_no.forEach(function (z, k) { tx(L + (na + NF / 2) * sw, T + (h - T - B) * 0.45 + k * 17, z, 'no'); });
+    o += tag;
     var stp = Math.max(1, Math.ceil((JA ? 44 : 52) / sw)), at = [];
     for (i = na - 1; i >= 0; i -= stp) at.push(i);
     if (!jj) for (i = NS - 1; i > na - 2 + stp; i -= stp) at.push(i);

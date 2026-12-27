@@ -256,17 +256,27 @@ def svg(lang, D, code, slug, today, w=SVG_W, h=SVG_H):
         x, y = X(na), Y(f[0])
         o.append('<path d="M%s %sL%s %sL%s %sL%s %sZ" fill="#fff" stroke="%s" stroke-width="2.2"><title>%s</title></path>' % (
             N(x), N(y - 5.5), N(x + 5.5), N(y), N(x), N(y + 5.5), N(x - 5.5), N(y), c, esc("%s  %s" % (t["out"].format(d=dw(add(ld, 1), lang)), t["yen"].format(v="%.2f" % f[0])))))
-    if last >= 0:
-        y = Y(a[last])
-        tx(min(X(last), w - R - 18) - (9 if s < 18 else 0), y - 11 if y - 11 > T + 10 else y + 20, "%.2f" % a[last], "v", f=ink)
+    fut = bool(f) and ti == na                           # 答えの日が見通しの日か（決まった値段の日なら、いちばん新しい点）
+    i = na if fut else (ti if 0 <= ti < na and num(a[ti]) else last)
+    if i >= 0:                                           # 答えの値は、その点のすぐ上に青い札で（中島さん 2026-12-27「数字がないから、地図まで見に行かないといけない」）
+        v, hi, lo = (f[0], f[2], f[1]) if fut else (a[i],) * 3
+        z = "%.2f" % v
+        bw = len(z) * 9.6 + 13
+        x, y = max(L + 2, min(X(i) - bw / 2, w - R - bw)), Y(hi) - (8 if fut else 11) - 24
+        y = y if y > T + 1 else Y(lo) + 10
+        tag = '<rect class="tg" x="%s" y="%s" width="%s" height="24" rx="7"/><text class="tv" x="%s" y="%s">%s</text>' % (N(x), N(y), N(bw), N(x + bw / 2), N(y + 17.6), z)
+    else:
+        tag = ""
     if wk or f:
         q = wk or f
         y = Y(q[2]) - 9
-        y = y if y > T + 12 else Y(q[1]) + 18
-        tx(L + (na + NFWD / 2.0 + .5) * s if wk else X(na) + 26, min(y, h - B - 6), t["wk"].format(v="%.2f" % q[0]) if wk else t["yen"].format(v="%.2f" % q[0]), "v", f=ink)
+        y = Y(q[1]) + 18 if y <= T + 12 or (s < 18 and Y(q[1]) + 18 < h - B - 4) else y      # 狭い画面では、青い札と並ばないように帯の下へ
+        if wk or not fut:
+            tx(L + (na + NFWD / 2.0 + .5) * s if wk else X(na) + 26, min(y, h - B - 6), t["wk"].format(v="%.2f" % q[0]) if wk else t["yen"].format(v="%.2f" % q[0]), "v", f=ink)
     elif not jj:
         for k, x in enumerate(t["wk_no"]):
             tx(L + (na + NFWD / 2.0) * s, T + (h - T - B) * .45 + k * 17, x, "no")
+    o.append(tag)
     need = 44 if lang == "ja" else 52
     stp = max(1, int(-(-need // s)))
     at = [i for i in range(na - 1, -1, -stp)]
