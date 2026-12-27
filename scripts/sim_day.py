@@ -44,7 +44,7 @@ T = {
     "en": dict(
         mode=["One day", "Whole month"], g_d="Day", g_m="Month", g_a="Area", last="Latest day", last_t="Back to the latest day and the area that earned the most", cp="Copy link", cp_t="Copy a link to this day and area", copied="Copied",
         cap="One day of revenue, every 30 minutes", sub="Our calculation, not actual results · one 2MW / 8MWh battery · all markets · before charges · excluding tax",
-        fdate="{w}, {MM} {d}, {y}", rdate="{w} {d} {mm}", md="{d} {mm}", mlabel="{MM} {y}", dopt="{w} {d}", dopt_y=" (yesterday)", mopt="{mm} {y}", gday="{w} {d}", wd=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        fdate="{w}, {MM} {d}, {y}", rdate="{w} {d} {mm}", md="{d} {mm}", mlabel="{MM} {y}", dopt="{w} {d}", dopt_y="", mopt="{mm} {y}", gday="{w} {d}", wd=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
         tag_y="Yesterday", tag_l="Latest day", sv="¥{v}k", unit="", yen="¥{n}", hour="{h}:00", tick="",
         rank="{n} of the 9 areas", rank_t="{n} of the 9 areas (tied)", avg="{MM} average: {v} a day",
         mx=["Standby pay", "Standby while charging", "Buying and selling power", "Capacity market (per day)", "Electricity used for standby"],

@@ -111,7 +111,7 @@
       ]
     },
     {
-      "source": "/(header|site-cards|earn-road|market-strip|sim|sim-earn).js",
+      "source": "/(header|site-cards|earn-road|market-strip|sim|sim-earn|sim-day).js",
       "headers": [
         {
           "key": "Cache-Control",
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "source": "/(theme|market-promo).css",
+      "source": "/(theme|market-promo|sim).css",
       "headers": [
         {
           "key": "Cache-Control",
