@@ -148,6 +148,10 @@
     '/* === ScienceX Header Reset === */',
     '.scix-header,.scix-header *,.scix-header *::before,.scix-header *::after{margin:0;padding:0;box-sizing:border-box}',
 
+    // 英字の代わりの字（端末の物・2026-12-27）: Google の字が届くまでの間・届かない所では、英字が次の Hiragino Sans に落ちて1割広くなり、英語の頁の 1200〜1360px で「Contact」がログインの印の下に潜った。幅の近い字を先に当てる。
+    '@font-face{font-family:"scix-latin";font-weight:400 600;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");unicode-range:U+0000-024F,U+2000-206F}',
+    '@font-face{font-family:"scix-latin";font-weight:700 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold");unicode-range:U+0000-024F,U+2000-206F}',
+
     '/* === Body offset for fixed header === */',
     'body{padding-top:52px!important}',
 
@@ -158,7 +162,7 @@
     '  background:#fff;',
     '  z-index:9999;',
     '  border-bottom:2px solid #1F2A48;',
-    '  font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;',
+    '  font-family:"Noto Sans JP","scix-latin","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;',
     '  font-feature-settings:"palt" 1;',
     '}',
 
@@ -294,6 +298,8 @@
     '  width:28px;height:20px;position:relative;z-index:10002;',
     '  flex-shrink:0;',
     '}',
+    '/* 押せる所は、見た目（28×20）より広い 44×44。右へ多めに広げ、左どなり（国旗・「売り案件」）には重ねない（2026-12-27） */',
+    '.scix-header-burger::after{content:"";position:absolute;left:-4px;right:-12px;top:-12px;bottom:-12px}',
     '.scix-header-burger span{',
     '  display:block;position:absolute;left:0;width:100%;height:2px;',
     '  background:#1F2A48;border-radius:2px;',
@@ -542,7 +548,7 @@
     '\n@media(max-width:479px){.scix-header.has-hl .scix-lang a{padding:4px 5px}.scix-header.has-hl .scix-flag{width:24px;height:16px}.scix-header.has-hl a.scix-hl{height:28px;margin-right:10px;padding:0 8px;font-size:12px}}' +
     '\n@media(max-width:389px){.scix-header.has-hl .scix-lang a{padding:4px}.scix-header.has-hl .scix-flag{width:22px;height:15px}}' +
     '\n@media(max-width:374px){.scix-header.has-hl .scix-header-inner{padding:0 16px}}' +
-    '\n@media(max-width:359px){.scix-header.has-hl .scix-header-inner{padding:0 12px}.scix-header.has-hl .scix-lang{margin-right:6px}.scix-header.has-hl .scix-lang a{padding:4px 3px}.scix-header.has-hl .scix-flag{width:20px;height:13px}.scix-header.has-hl a.scix-hl{margin-right:8px;padding:0 5px;font-size:11px}}';
+    '\n@media(max-width:359px){.scix-header.has-hl .scix-header-inner{padding:0 12px}.scix-header.has-hl .scix-lang{margin-right:6px}.scix-header.has-hl .scix-lang a{padding:4px 3px}.scix-header.has-hl .scix-flag{width:20px;height:13px}.scix-header.has-hl a.scix-hl{margin-right:8px;padding:0 5px;font-size:11px}.scix-header.has-hl a.scix-hl::after{right:-3px}}';
   // 2026-11-23 ログインの持ち越し（中島「サイエンスのTOPに行くとログアウトする仕様はおかしい。ログインしたままにして。」・中身は下の 2b）:
   // 蓄電所マーケットにログイン中の人は、上の帯・畳んだメニュー・下の帯の「ログイン」「無料で登録」を、人の印（頭文字）と名前・ログアウトに替える。
   // 印（localStorage）がある間（data-mkt-signed="guess"）は「ログイン」「無料で登録」を見えなくし（幅は保つ）、答えで決め直す。登録を促す一行（.hm-pr）と一覧の帯（tr.pj-band）はログイン中は出さない。
