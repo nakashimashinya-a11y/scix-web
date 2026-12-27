@@ -6,7 +6,7 @@ description: 蓄電所を作る前に、近所へ説明する時の書式16点�
 who: 事業者、建設会社
 card: 相手の一覧・説明会・要望への対応・協定書の前の整理・音の記録・お知らせの16点
 published: 2026-12-25
-modified: 2026-12-26
+modified: 2026-12-27
 order: 12
 zip: files/forms/setsumeikai-all.zip | 蓄電所_住民説明会の1式.zip
 ---

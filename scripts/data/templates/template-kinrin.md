@@ -8,7 +8,7 @@ card: ご近所を1軒ずつ回る時の説明資料・確認書・同意書・�
 order: 10
 zip: files/kinrin/kinrin-all.zip | 近隣への説明の1式.zip
 published: 2026-12-25
-modified: 2026-12-26
+modified: 2026-12-27
 ---
 
 ## @lead
