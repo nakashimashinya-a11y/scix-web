@@ -440,6 +440,35 @@
           <!-- What sellers fill in (see /intake.js) -->
           <div id="sellerFields" hidden></div>
 
+          <!-- 买方可以填写的栏目（均为选填，与日文页面的三个栏目相同） -->
+          <div id="buyerNewFields" style="display:none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label>电压</label>
+                <select name="want_voltage">
+                  <option value="">请选择</option>
+                  <option>高压</option>
+                  <option>特别高压</option>
+                  <option>均可</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>规模（MW）</label>
+                <input type="text" name="want_mw" placeholder="例：2～10">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>时间（日本财年：4月至次年3月）</label>
+              <select name="want_when">
+                <option value="">请选择</option>
+                <option>本财年内</option>
+                <option>下一财年</option>
+                <option>再下一财年或更晚</option>
+                <option>不限</option>
+              </select>
+            </div>
+          </div>
+
           <!-- File box (every inquiry type) -->
           <div id="fileBox"></div>
 
@@ -558,6 +587,7 @@
 <script src="/intake.js"></script>
 <script>
 var intake = window.ScixIntake.mount({ lang: 'zh', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
+intake.labels.want_voltage = '电压'; intake.labels.want_mw = '规模（MW）'; intake.labels.want_when = '时间（日本财年：4月至次年3月）';   // メールで送る道と、お礼の頁の写しに出す名前
 
 // 上の箱は買う方向けの案内なので、「売りたい」を選んだ時は売る方向けの文に替える（別の用件を選び直したら戻す）
 var boxHtml = null;
@@ -580,6 +610,7 @@ function toggleChip(el) {
   input.checked = true;
   intake.choose(input.getAttribute('data-intent') || 'other');
   topBox(input.getAttribute('data-intent') === 'seller');
+  document.getElementById('buyerNewFields').style.display = input.getAttribute('data-intent') === 'buyer' ? 'block' : 'none';
   setInquiryMissing(false);
 }
 

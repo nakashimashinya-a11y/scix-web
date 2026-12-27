@@ -431,6 +431,35 @@
           <!-- What sellers fill in (see /intake.js) -->
           <div id="sellerFields" hidden></div>
 
+          <!-- What buyers can fill in (all optional; same three fields as the Japanese page) -->
+          <div id="buyerNewFields" style="display:none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Voltage</label>
+                <select name="want_voltage">
+                  <option value="">Please select</option>
+                  <option>High voltage</option>
+                  <option>Extra-high voltage</option>
+                  <option>Either</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Size (MW)</label>
+                <input type="text" name="want_mw" placeholder="e.g. 2 to 10">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Timing (Japanese fiscal year, April to March)</label>
+              <select name="want_when">
+                <option value="">Please select</option>
+                <option>This fiscal year</option>
+                <option>Next fiscal year</option>
+                <option>The year after next, or later</option>
+                <option>No preference</option>
+              </select>
+            </div>
+          </div>
+
           <!-- File box (every inquiry type) -->
           <div id="fileBox"></div>
 
@@ -537,6 +566,7 @@
 <script src="/intake.js"></script>
 <script>
 var intake = window.ScixIntake.mount({ lang: 'en', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
+intake.labels.want_voltage = 'Voltage'; intake.labels.want_mw = 'Size (MW)'; intake.labels.want_when = 'Timing (Japanese fiscal year, April to March)';   // メールで送る道と、お礼の頁の写しに出す名前
 
 // 上の箱は買う方向けの案内なので、「売りたい」を選んだ時は売る方向けの文に替える（別の用件を選び直したら戻す）
 var boxHtml = null;
@@ -559,6 +589,7 @@ function toggleChip(el) {
   input.checked = true;
   intake.choose(input.getAttribute('data-intent') || 'other');
   topBox(input.getAttribute('data-intent') === 'seller');
+  document.getElementById('buyerNewFields').style.display = input.getAttribute('data-intent') === 'buyer' ? 'block' : 'none';
   setInquiryMissing(false);
 }
 
