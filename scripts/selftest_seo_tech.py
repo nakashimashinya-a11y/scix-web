@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""頁の技術の側の部品の自己検査（x-default・図を軽くする・報道資料室のリンクの今の行き先・前後の発表・書式の頁の並び・字の形の読み込みの本数）。ネットは使わない。
+"""頁の技術の側の部品の自己検査（x-default・図を軽くする・報道資料室のリンクの今の行き先・前後の発表・書式の頁の並びと重み・字の形の読み込みの本数）。ネットは使わない。
 
     python3 scripts/selftest_seo_tech.py
 """
@@ -19,6 +19,7 @@ def main() -> int:
     import build_newsroom as bn
     import build_templates as bt
     import newsroom_pages as npg
+    import selftest_templates
     import shrink_png as sp
     import xdefault as xd
     ng = []
@@ -51,6 +52,8 @@ def main() -> int:
     hub, items = bt.load()
     sib = {x["slug"]: bt.siblings(x["slug"], hub["stages"]) for x in items}
     ok(all(v and k not in v and len(v) == len(set(v)) for k, v in sib.items()), "書式: どの頁にも、前後の仕事の書式がある（自分・重なりは無い）")
+
+    selftest_templates.run(ok)   # 書式: 重み・場面の組・「まずこれだけ」の帯・zip のフォルダ
 
     # 字の形（2026-12-26 1頁で 120〜140本を読んでいたのをやめた）: 日本語・中国語の字は端末の物・Google から読むのは数字と見出しの Inter Tight と、theme.css の Noto の2本（数字・英字／矢印）だけ
     root = os.path.dirname(HERE)
