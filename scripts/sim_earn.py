@@ -414,9 +414,9 @@ def cols(lang, d, ym, i):
         m, y = int(ms[k][5:]), ms[k][:4]
         num = ("−" if rnd(t) < 0 else "") + ("%.1f" % (abs(rnd(t)) / 100.0) if lang == "en" else format(abs(rnd(t)), ","))
         on = ms[k] == ym
-        out.append('<li class="%s"><button type="button" data-ym="%s" aria-pressed="%s" aria-label="%s %s"><b>%s</b><span class="p">%s</span><em>%s</em><small>%s</small></button></li>'
+        out.append('<li class="%s"><button type="button" data-ym="%s" aria-pressed="%s" aria-label="%s %s"><span class="p"><b style="bottom:%s%%">%s</b>%s</span><em>%s</em><small>%s</small></button></li>'
                    % (" ".join(c for c, f in (("on", on), ("k", k in show), ("j", m == 1)) if f), ms[k], "true" if on else "false", ym_label(ms[k], lang), money(t, lang),
-                      "▼" if on else num, h, MN[m - 1][:3] if lang == "en" else "%d<span>月</span>" % m, y if k == 0 or m == 1 else ""))
+                      pc(pos), num, h, MN[m - 1][:3] if lang == "en" else "%d<span>月</span>" % m, y if k == 0 or m == 1 else ""))
     ax = "".join('<i style="bottom:%s%%"><span>%s</span></i>' % (pc(z + v), "%d" % (v / 100) if lang == "en" else format(v, ",")) for v in range(0, top + 1, step))
     return '<div class="sim-bars"><div class="sim-ax" aria-hidden="true">%s</div><ol class="sim-cols">%s</ol></div>' % (ax, "".join(out)), sorted(used)
 
@@ -442,16 +442,15 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
     bars, used = cols(lang, d, ym, a)
     vals_t = ("; " if lang == "en" else "、").join("%s %s" % (AREAS[i][j], money(vals[i], lang)) for i in range(9))
     text = {k: w[k] for k in ("mk", "v", "when", "net", "r_1", "r_n", "r_tie", "less", "more_v", "g_all", "g_net", "sep", "sep2", "bars_h", "bars_net", "none", "foot", "foot_net", "ng_why", "aria", "err")}
-    pick = picks(pk(w["g_mkt"], choose("preset", w["presets"]))
+    pick = picks(pk(w["month"], month_box(lang, d["months"], ym), "pk-m") + pk(w["g_mkt"], choose("preset", w["presets"]))
                  + more(lang, "".join(toggle("mk", w["mk"][k], COL[k], data='data-k="%d"' % k) for k in range(5)) + toggle("ng", w["s_ng"]) + toggle("net", w["s_net"], on=False)))
-    arrow = lambda c, t, x: '<button type="button" class="%s" aria-label="%s">%s</button>' % (c, attr(t), x)  # noqa: E731
     return "\n".join([
         '<figure class="c56fig sim-v" id="%s" data-sim-tool data-lang="%s" data-src="/research/earnings/data.json" data-base="%s">' % (fig_id, lang, BASE_PATH[lang]),
         pick,
         '<p class="sim-a1" role="status">%s</p>' % answer(lang, ym, vals, a),
         '<div class="sim-two"><div class="sim-card c1"><p class="h">%s</p>%s</div>' % (esc(w["map_h"]), map_svg(lang, vals, on=a)),
-        '<div class="sim-card c2"><p class="h"><span class="t">%s</span>%s%s</p><p class="sim-keys">%s</p>%s</div></div>'
-        % (esc(w["bars_h"].format(a=AREAS[a][j])), arrow("sim-prev", w["prev"], "◀"), arrow("sim-next", w["next"], "▶"), keys(lang, used), bars),
+        '<div class="sim-card c2"><p class="h"><span class="t">%s</span></p><p class="sim-keys">%s</p>%s</div></div>'
+        % (esc(w["bars_h"].format(a=AREAS[a][j])), keys(lang, used), bars),
         '<p class="sim-foot"><span class="t">%s</span> <a target="_top" href="%s%s" data-sim-link>%s</a> <span class="sim-upd"></span></p>' % (esc(w["foot"]), BASE_PATH[lang], TABS[NTOOL][0], esc(ABOUT[lang])),
         '<p class="sim-sr">%s</p>' % esc(w["aria"].format(m=ym_label(ym, lang), vals=vals_t)),
         '<script type="application/json" class="sim-text">%s</script>' % json.dumps(text, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),

@@ -86,12 +86,12 @@
       [ms.indexOf(st.ym), V.indexOf(Math.max.apply(null, V)), V.indexOf(Math.min.apply(null, V)), V.length - 1].forEach(function (k) {
         if (!show.some(function (q) { return Math.abs(q - k) < 2; })) show.push(k);      // 狭い画面で額の字を出す月
       });
-      $('.sim-prev').disabled = mi <= 0; $('.sim-next').disabled = mi >= n - 1;
+      $('.sim-ym').value = st.ym; $('.sim-prev').disabled = mi <= 0; $('.sim-next').disabled = mi >= n - 1;
       $('.c2 .t').textContent = fill(st.view ? T.bars_net : T.bars_h, { a: names[open] });
       $('.sim-cols').classList.toggle('part', !!grey);
       X.forEach(function (x, k) {
-        var pos = z, neg = z, e = li[k], b = e.firstElementChild, box = b.querySelectorAll('.p i'), m = +ms[k].slice(5), a = Math.abs(rnd(x.t)), on = ms[k] === st.ym;
-        e.querySelector('u').style.height = pc(full(D.data[ms[k]][open]));
+        var pos = z, neg = z, e = li[k], b = e.firstElementChild, box = b.querySelectorAll('.p i'), m = +ms[k].slice(5), a = Math.abs(rnd(x.t)), on = ms[k] === st.ym, f = full(D.data[ms[k]][open]);
+        e.querySelector('u').style.height = pc(f);
         (x.s ? x.s.concat(0) : [0, 0, 0, 0, 0, x.t]).forEach(function (y, j) {
           if (Math.abs(rnd(y)) < 1) y = 0;
           if (y && j < 5 && used.indexOf(j) < 0) used.push(j);
@@ -99,7 +99,8 @@
         });
         e.className = [on ? 'on' : '', show.indexOf(k) >= 0 ? 'k' : '', m === 1 ? 'j' : ''].filter(Boolean).join(' ');
         b.setAttribute('data-ym', ms[k]); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', ymL(ms[k]) + ' ' + money(x.t));
-        b.querySelector('b').textContent = on ? '▼' : (rnd(x.t) < 0 ? '−' : '') + (lang === 'en' ? (a / 100).toFixed(1) : comma(a));
+        f += z; b.querySelector('b').style.bottom = pc(grey && f > pos && f - pos < top * 0.1 ? f : pos);      // 額の字は棒のすぐ上。灰色との差が小さい時は、灰色を隠さないように灰色の上
+        b.querySelector('b').textContent = (rnd(x.t) < 0 ? '−' : '') + (lang === 'en' ? (a / 100).toFixed(1) : comma(a));
         b.querySelector('em').innerHTML = lang === 'en' ? MN[m - 1].slice(0, 3) : m + '<span>月</span>';
         b.querySelector('small').textContent = k === 0 || m === 1 ? ms[k].slice(0, 4) : '';
       });
@@ -122,6 +123,7 @@
     function bind() {
       $('.sim-prev').addEventListener('click', function () { var i = D.months.indexOf(st.ym); if (i > 0) set({ ym: D.months[i - 1] }); });
       $('.sim-next').addEventListener('click', function () { var i = D.months.indexOf(st.ym); if (i < D.months.length - 1) set({ ym: D.months[i + 1] }); });
+      $('.sim-ym').addEventListener('change', function () { if (D.months.indexOf(this.value) >= 0) set({ ym: this.value }); });
       $('.sim-ch').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set({ m: PRE[+b.getAttribute('data-v')], ng: true }); });
       $$('.sim-tg.mk').forEach(function (b, k) { b.addEventListener('click', function () { var m = st.m.split(''); m[k] = m[k] === '1' ? '0' : '1'; set({ m: m.join('') }); }); });
       $('.sim-tg.ng').addEventListener('click', function () { set({ ng: !st.ng }); });
