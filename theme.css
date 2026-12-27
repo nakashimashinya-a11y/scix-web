@@ -1741,7 +1741,9 @@ nav.sim-tabs.more-l::before{left:0;background:linear-gradient(90deg,#fff 20%,rgb
 .sim-ws[hidden]{display:none}
 .sim-real{margin:0 0 12px!important;padding:0 4px;font-size:13.5px;line-height:1.7;color:#24304A}
 .sim-real b{font-weight:800}
-.sim-real a{font-weight:700;white-space:nowrap}
+figure .sim-real a,figure .sim-ans .c a{font-weight:700;white-space:nowrap;color:var(--sim-blue)!important;text-decoration:underline;text-underline-offset:3px}
+.sim-ans .c{margin-top:5px!important;padding-top:5px;border-top:1px dashed #F2C27A;font-size:13.5px;line-height:1.7;color:#24304A}
+.sim-ans .c[hidden]{display:none}
 /* 管区の9枚（つながった形のまま、狭い画面では5枚ずつの2段） */
 .sim-seg.sim-areas>button{padding:5px 13px}
 @media(max-width:700px){.sim-seg.sim-areas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;box-shadow:none;background:none}.sim-seg.sim-areas>button{margin:0;border-radius:10px;padding:4px 2px;font-size:14px;box-shadow:0 3px 0 rgba(29,78,216,.16)}.sim-seg.sim-areas>button[aria-pressed="true"]::before{content:none!important}html[lang="en"] .sim-seg.sim-areas>button{font-size:12.5px}}
@@ -1983,6 +1985,6 @@ ol.sim-plan-l>li:nth-child(even){background:#FAFCFF}
 .sim-plan-n{margin:10px 0 0!important;font-size:13px;line-height:1.75;color:#4A5568}
 .sim-plan-go{margin:12px 0 0!important}
 @media(max-width:1000px){.sim-plan-ax{display:none}ol.sim-plan-l>li{grid-template-columns:minmax(0,1fr);gap:8px}.sim-plan .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.sim-plan .k{margin:0}.sim-plan .tk{margin:0;min-height:42px}.sim-plan .tk .ln{top:10px}.sim-plan .tk .yr{display:flex;position:absolute;left:0;right:0;bottom:0}.sim-plan .tk .yr i{border-left:0;font-size:11.5px}.sim-plan-u{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){body .article-header.c56head.sim-top,body .article-header.c56head.sim-top.sim-wide{padding:6px 14px 0!important;width:auto!important}body nav.sim-tabs~nav[data-scix-breadcrumb],body nav.sim-tabs~nav[data-scix-breadcrumb]:has(+.sim-wide){width:auto!important;padding:10px 14px 0!important}body .article-header.c56head.sim-top .header-upd{border:0!important;padding-left:0!important}body .article-header.c56head.sim-top .sim-intro{font-size:14px!important}.sim-plan{width:auto;margin:10px 12px 0}ol.sim-plan-l>li{padding:11px 11px 12px}.sim-h2#where{width:auto;padding:0 14px;margin-top:30px}.sim-plan-go .sim-btn{width:100%}}
+@media(max-width:700px){body .article-header.c56head.sim-top,body .article-header.c56head.sim-top.sim-wide{padding:6px 14px 0!important;width:auto!important}body nav.sim-tabs~nav[data-scix-breadcrumb],body nav.sim-tabs~nav[data-scix-breadcrumb]:has(+.sim-wide){width:auto!important;padding:10px 14px 0!important}body .article-header.c56head.sim-top .header-upd{border:0!important;padding-left:0!important}body .article-header.c56head.sim-top .header-meta::before{content:"";order:1;flex-basis:100%;height:0}body .article-header.c56head.sim-top .header-meta>:is(.header-date,.header-upd){order:2}body .article-header.c56head.sim-top .sim-intro{font-size:14px!important}.sim-plan{width:auto;margin:10px 12px 0}ol.sim-plan-l>li{padding:11px 11px 12px}.sim-h2#where{width:auto;padding:0 14px;margin-top:30px}.sim-plan-go .sim-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){[class*="sim-"],[class*="sim-"]::after,.sim-row .tr i.s,.sim-map .sim-a{transition:none!important}}
 @media print{.sim-panel{display:none!important}}

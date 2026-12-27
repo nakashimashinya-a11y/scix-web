@@ -78,7 +78,7 @@
       root.classList.toggle('none', none);
       $('.ft-t').textContent = st.view ? T.cap_net : T.cap; $('.ft-s').textContent = st.view ? T.sub_net : T.sub;
       var aEl = $('.sim-ans .a'), bEl = $('.sim-ans .b');
-      if (none) { aEl.textContent = T.none; bEl.textContent = ''; det.hidden = true; dockText(); return; }
+      if (none) { aEl.textContent = T.none; bEl.textContent = ''; $('.sim-ans .c').hidden = true; det.hidden = true; dockText(); return; }
       var X = R.map(function (r) { return calc(r, st.m, st.ng, st.view); }), all = R.map(function (r) { return calc(r, '11111', true, st.view).t; });
       var v = X.map(function (x) { return x.t; }), hi = 0, lo = 0, df = 0, ch = changed();
       for (i = 1; i < 9; i++) { if (v[i] > v[hi]) hi = i; if (v[i] < v[lo]) lo = i; }
@@ -87,6 +87,10 @@
       aEl.innerHTML = g ? fill(st.view ? T.ans_net_tie : T.ans_tie, { m: ymL(st.ym), a: joinN(g.g.map(function (k) { return names[k]; })), v: lang === 'en' ? '¥' + g.v / 100 + 'M' : money(g.v) })
         : fill(st.view ? T.ans_net : T.ans, { m: ymL(st.ym), a: names[hi], v: money(v[hi]) });
       bEl.textContent = !ch ? fill(T.low, { a: names[lo], v: money(v[lo]) }) : rnd(Math.abs(df)) === 0 ? T.same : fill(df < 0 ? T.less : T.more, { v: money(Math.abs(df)) });
+      // 市場を減らした形で「全部」より多い管区が在る時だけ、訳の1行を出す（次の日の値段は前もって分からない）。棒の右の「＋」と同じ数え方
+      var up = st.m === '11111' ? [] : names.filter(function (_, k) { return rnd(v[k]) > rnd(all[k]); }), cEl = $('.sim-ans .c');
+      cEl.hidden = !up.length || !T.few;
+      if (!cEl.hidden) cEl.innerHTML = fill(T.few, { a: joinN(up) }) + ' <a target="_top" href="' + base + '-skill#s5">' + T.few_l + ' →</a>';
       dockText();
       // 目盛り: その月の「全部の市場」と今の選び方の、大きい方に合わせる（市場を切ると棒が縮んで見える）
       var top = nice(Math.max.apply(null, v.concat(all))), bot = Math.min.apply(null, v.concat(0)); bot = rnd(bot) < 0 ? -nice(-bot) : 0;

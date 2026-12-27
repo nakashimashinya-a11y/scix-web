@@ -72,7 +72,7 @@ W = {
         real="実際の蓄電所の売上は、この計算より低めです（同じ市場に出した計算とくらべて、真ん中の月で約7割）。", real_s="「計算の確かめ」の図に出していない月（動き始めの月など）もふくめた数です。", real_l="計算の確かめを見る",
         shikoku="四国では、二次調整力②と三次調整力①・②に蓄電池がすぐには参加できず、電力会社の準備が済むまで待つ事があります。その間は、この額より低くなります。",
         low="いちばん少ないのは{a}で、月{v}です。", less="全部の市場に出した時より 月{v} 少ない（9管区の平均）", more="全部の市場に出した時より 月{v} 多い（9管区の平均）",
-        same="全部の市場に出した時と、ほぼ同じです（9管区の平均）", none="市場を1つ以上入れてください。",
+        same="全部の市場に出した時と、ほぼ同じです（9管区の平均）", few="<b>{a}</b>は、全部に出した時より多くなっています。次の日の値段は前もって分からないので、出す市場が少ない方が、たまたま多くなる月があります。", few_l="決め方を「数式」で見る", none="市場を1つ以上入れてください。",
         how="数え方（この額の決まりと出どころ）", see="結果を見る",
         cap="管区ごとの、1か月の売上", sub="当社の計算・2MW・8MWh の蓄電所1基・料金を引く前・税抜",
         cap_net="管区ごとの、1か月の手元に残る額", sub_net="当社の計算・2MW・8MWh の蓄電所1基・送電の料金、再エネ賦課金、取引所の手数料、止まる日の分を引いた後・税抜",
@@ -102,7 +102,7 @@ W = {
         real="Operating plants have earned less than this calculation: in the middle month, about 70% of our figure for the same markets.", real_s="That includes months not shown in the accuracy-check chart, such as the first months of operation.", real_l="See the accuracy check",
         shikoku="In Shikoku, batteries may not be able to join Secondary Reserve 2 and Tertiary Reserve 1 and 2 right away; they may have to wait until the power company has prepared its system. Until then, the amount is lower than this.",
         low="The lowest is {a}, at {v} a month.", less="{v} a month less than selling in every market (average of the 9 areas)", more="{v} a month more than selling in every market (average of the 9 areas)",
-        same="About the same as selling in every market (average of the 9 areas)", none="Turn on at least one market.",
+        same="About the same as selling in every market (average of the 9 areas)", few="<b>{a}</b> earned more than when selling in every market. Tomorrow's prices cannot be known in advance, so in some months fewer markets happen to earn more.", few_l="See how we decide, in Formulas", none="Turn on at least one market.",
         how="How this is counted, and sources", see="See the result",
         cap="Monthly revenue by area", sub="Our calculation · one 2MW / 8MWh battery · before charges · excluding tax",
         cap_net="Money left in hand per month, by area", sub_net="Our calculation · one 2MW / 8MWh battery · after grid charges, the renewable levy, exchange fees and days out of service · excluding tax",
@@ -132,7 +132,7 @@ W = {
         real="实际储能电站的销售额低于本计算（与参加相同市场的计算相比，居中的月份约为七成）。", real_s="其中也包括“计算验证”的图中没有列出的月份（例如刚开始运行的月份）。", real_l="查看计算验证",
         shikoku="在四国，储能电池可能无法马上参加二次调频②和三次备用①・②，需要等到电力公司做好准备。在此期间，金额会低于这个数字。",
         low="最少的是{a}，每月{v}。", less="比参加全部市场时 每月少{v}（9个分区的平均）", more="比参加全部市场时 每月多{v}（9个分区的平均）",
-        same="与参加全部市场时大致相同（9个分区的平均）", none="请至少打开一个市场。",
+        same="与参加全部市场时大致相同（9个分区的平均）", few="<b>{a}</b>比参加全部市场时更多。第二天的价格无法事先知道，所以有些月份参加的市场较少，反而碰巧更多。", few_l="在“公式”页查看决定方法", none="请至少打开一个市场。",
         how="计算方法（金额的规则和来源）", see="查看结果",
         cap="各分区每月的销售额", sub="本公司的计算・2MW・8MWh 的储能电站1座・扣除费用之前・不含税",
         cap_net="各分区每月的到手金额", sub_net="本公司的计算・2MW・8MWh 的储能电站1座・扣除输电费用、可再生能源附加费、交易所手续费和停机日之后・不含税",
@@ -353,14 +353,14 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
                   '<b class="v">%s</b><span class="d"></span></button></li>' % (i, esc(AREAS[i][LI[lang]]), bars, esc(money(vals[i], lang))))
     vals_t = ("、" if lang != "en" else "; ").join("%s %s" % (AREAS[i][LI[lang]], money(vals[i], lang)) for i in range(9))
     lg = "".join('<span><i style="background:%s"></i>%s</span>' % (COL[k], esc(w["mk"][k])) for k in range(5))
-    text = {k: w[k] for k in ("ans", "ans_net", "ans_tie", "ans_net_tie", "sep", "shikoku", "low", "less", "more", "same", "none", "cap", "sub", "cap_net", "sub_net", "ng_why", "ng_ok", "det", "det_net", "det_s",
+    text = {k: w[k] for k in ("ans", "ans_net", "ans_tie", "ans_net_tie", "sep", "shikoku", "low", "less", "more", "same", "few", "few_l", "none", "cap", "sub", "cap_net", "sub_net", "ng_why", "ng_ok", "det", "det_net", "det_s",
                               "det_sum", "det_n", "go", "go_l", "copied", "copy", "close_b", "err", "aria")}
     ans = answer(lang, ym, vals)
     low = w["low"].format(a=AREAS[lo][LI[lang]], v=money(vals[lo], lang))
     out = ['<figure class="c56fig sim-tool" id="%s" data-sim-tool data-lang="%s" data-src="/research/earnings/data.json" data-base="%s">' % (fig_id, lang, BASE_PATH[lang]),
            '<figcaption class="c56cap"><b class="ft-t">%s</b>　<span class="ft-s">%s</span></figcaption>' % (esc(w["cap"]), esc(w["sub"])),
            panel(grid, lang, "sim-panel-tool"),
-           '<div class="sim-ans" role="status"><p class="a">%s</p><p class="b">%s</p></div>' % (ans, esc(low)),
+           '<div class="sim-ans" role="status"><p class="a">%s</p><p class="b">%s</p><p class="c" hidden></p></div>' % (ans, esc(low)),
            '<p class="sim-real"><b>%s</b> %s <a target="_top" href="%s-actuals">%s →</a></p>' % (esc(w["real"]), esc(w["real_s"]), BASE_PATH[lang], esc(w["real_l"])),
            '<div class="sim-out"><div class="sim-mapbox">%s<p class="sim-lg"><span>%s</span><i style="background:linear-gradient(90deg,#F9E3F0,#B0247E)"></i></p></div>' % (map_svg(lang, vals), esc(w["lg"])),
            '<div class="sim-bars"><p class="sim-bars-h">%s</p><p class="sim-keys">%s</p><ol class="sim-rows">%s</ol><p class="sim-ref" hidden><i></i>%s</p></div></div>'
