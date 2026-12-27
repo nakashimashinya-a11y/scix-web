@@ -116,6 +116,22 @@ for (const [l, url] of [['ja', '/research/flash'], ['en', '/en/research/flash']]
   });
 }
 
+// ---- 回収の年数の計算の道具（コラム48-20 図2・日英中）: 左で動かし、右の年数が一緒に見える
+for (const url of ['/column-somosomo-20', '/en/column-somosomo-20', '/zh-column-somosomo-20']) {
+  if (process.env.ONLY && process.env.ONLY !== 'calc') break;
+  const at = `[${url}] `;
+  for (const [w, h] of [...PC, [1024, 660], [800, 760], ...SP]) jobs.push(async () => {
+    const p = await open(url, w, h);
+    const r = await p.ev(`await go('.cc-box',-100);const B=(s)=>y(q(s)),pc=innerWidth>=1024,o={over:document.documentElement.scrollWidth-innerWidth,out:B('.cc-out').top>=90&&B('.cc-out').bottom<=innerHeight,
+      ctl:pc?B('#cc-m').bottom<=innerHeight:B('.cc-areas').bottom<=innerHeight,side:!pc||B('.cc-areas').right<B('.cc-out').left,bars:!pc||B('.cc-bars').bottom<=innerHeight,cut:qa('.cc-out div,.cc-out output,.cc-tk button').filter((e)=>e.scrollWidth>e.clientWidth+1).length};
+      const t=[q('.cc-main output').textContent];q('.cc-areas [data-a="8"]').click();t.push(q('.cc-main output').textContent);const k=q('#cc-k');k.value=5;k.dispatchEvent(new Event('input',{bubbles:true}));t.push(q('.cc-main output').textContent);
+      if(!pc){await go('#cc-m',-innerHeight+80);o.stay=B('.cc-out').top>=90&&B('.cc-out').bottom<B('#cc-m').top;}o.t=t;o.d=new Set(t).size;return o`);
+    ok(at + `${w}×${h} で、条件を動かしながら回収の年数が見える`, r.over <= 0 && r.out && r.ctl && r.side && r.bars && !r.cut && r.d === 3 && r.stay !== false && !p.logs.length, JSON.stringify(r) + p.logs.join('/'));
+    if (w === 1280) await p.shot(`calc-${url.slice(1, 3) === 'co' ? 'ja' : url.slice(1, 3)}-${w}x${h}`);
+    await p.close();
+  });
+}
+
 let i = 0; const errs = [];
 await Promise.all(Array.from({ length: 4 }, async () => { while (i < jobs.length) { const j = jobs[i++]; try { await j(); } catch (e) { errs.push(e); ok('試験そのものが動く', false, e.stack); } } }));
 ws.close(); srv.close();

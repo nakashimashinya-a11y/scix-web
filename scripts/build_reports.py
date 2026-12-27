@@ -68,6 +68,7 @@ def modified_of(path, issued, text=None):
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_market_data as bmd  # noqa: E402  head / FOOTER / CSS / ld / crumbs / nav_crumbs / ORG を共用する
 import eprx_credit  # noqa: E402  取引所（EPRX）の公表データの、決まった出典の字
+import research_tool  # noqa: E402  入口の「月と管区を選んで見る」（図は作業域の c56build.py が毎月 scripts/data/research_tool.json に書く）
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 import shrink_png  # noqa: E402  月報の図を、住所と寸法を変えずに軽くする
 import build_report_data as brd  # noqa: E402  市場データ（/research/data）とエリアの頁（/research/area/<slug>）
@@ -670,20 +671,14 @@ def linkify(escaped, lang="ja"):
     return URL_IN_TEXT.sub(one, escaped)
 
 
-# 月号の売上の地図の節（1月号から）: 売上の頁の住所を文字のまま出さず、中身が分かる押せる札4つにする（2026-12-25 中島「目立たなくておせない…もっとみせて」）。前に出した号の頁は変えない。
+# 月号の「今月の動き3つ」の終わりの、売上ラボへの道の行（1月号から・作業域の monthly_report.py の LAB_ROAD_JA）: 住所を文字のまま出さず、市場リサーチの入口と同じ形の道1本（EARN_ROAD）にする。
+# 2026-12-27 中島「リサーチとシュミレーション。…役割分けたほうがスッキリするよね」＝月号に1基の売上の額と地図は出さない。前に出した号の頁は変えない。
 EARN_GO_FROM = "2027-01"
-EARN_URL_RE = re.compile(r"\s*[:：]?\s*https://www\.scix\.co\.jp/(?:en/)?column-bess-earnings(?![\w-])")
-EARN_GO = {"ja": ("売上ラボ（全部、無料・登録なし）", "", [("", "試算する（月と市場を選ぶ）"), ("-day", "1日の、30分ごとの動きと稼ぎ"), ("-skill", "売上を出した計算の式"), ("-markets", "蓄電池が稼ぐ仕組み")]),
-           "en": ("Revenue Lab (all free, with no sign-up)", "/en", [("", "Try it: choose a month and the markets"), ("-day", "Every 30 minutes of a day"), ("-skill", "The formulas behind the revenue"), ("-markets", "How a battery earns money")])}
-EARN_GO_CSS = ("<style>.rp-earn{margin:14px 0 6px}.rp-earn p{font-weight:800;margin:0 0 8px}.rp-earn div{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}"
-               ".rp-body .rp-earn a{display:block;padding:13px 16px;border:2px solid #1D4ED8;border-radius:10px;background:#fff;color:#1D4ED8;font-weight:800;line-height:1.4;text-decoration:none}"
-               ".rp-body .rp-earn a:hover{background:#EAF0FE}</style>")
+EARN_URL_RE = re.compile(r"https://www\.scix\.co\.jp/(?:en/)?column-bess-earnings(?![\w-])")
 
 
 def earn_go(lang):
-    head, pre, rows = EARN_GO[lang]
-    return EARN_GO_CSS + '<div class="rp-earn"><p>%s</p><div>%s</div></div>' % (esc(head), "".join(
-        '<a data-cta="report-earn-%s" href="%s/column-bess-earnings%s">%s &rarr;</a>' % (k.strip("-") or "month", pre, k, esc(x)) for k, x in rows))
+    return "<style>%s</style>%s" % (ROAD_CSS.replace("\n", ""), EARN_ROAD[lang].strip().replace("hub-earn", "report-earn"))
 
 
 def render_section(sec, figs, month_key, used, lang="ja"):
@@ -703,7 +698,7 @@ def render_section(sec, figs, month_key, used, lang="ja"):
     while i < len(items):
         kind, txt = items[i]
         if kind == "p" and month_key >= EARN_GO_FROM and EARN_URL_RE.search(txt):
-            out.append(f"<p>{ln(EARN_URL_RE.sub('', txt).rstrip('。.') + ('.' if lang == 'en' else '。'))}</p>" + earn_go(lang))
+            out.append(earn_go(lang))
             prev_fig = False
         elif kind == "p":
             out.append(f"<p>{ln(txt)}</p>")
@@ -1023,12 +1018,17 @@ def entry_body(lang):
     return b
 
 
+def tool_css(lang):
+    return research_tool.CSS if research_tool.data(lang) else ""
+
+
 def entry_split(lang):
     """入口の頭を (案内の箱を除いた頭, 蓄電所マーケットへの案内の箱) に分ける。箱は月号の一覧の後ろ＝頁の終わりに置く
     （2026-12-17 中島「ナレッジの価値をなくしてまで広告しない」）。写真つきの帯（/market-strip.js）が差された時は、台本がこの箱を隠す（data-mk-end）。"""
     lines = entry_body(lang).split("\n")
     mk = [l for l in lines if '<div class="rs-mk">' in l]
-    return "\n".join(l for l in lines if l not in mk), "\n".join(mk).replace('<div class="rs-mk">', '<div class="rs-mk" data-mk-end style="margin-top:28px">')
+    top = "\n".join(l for l in lines if l not in mk).replace("</a></li></ul>", "</a></li>" + research_tool.card(lang) + "</ul>", 1)
+    return top, "\n".join(mk).replace('<div class="rs-mk">', '<div class="rs-mk" data-mk-end style="margin-top:28px">')
 
 
 def entry_jsonld(lang, rows):
@@ -1057,7 +1057,7 @@ def render_index_en(rows):
     body = f"""{bmd.nav_crumbs([("Home", "/en"), ("Market Research", path)])}
 {head}
 </div></section>
-<section class="md" id="monthly"><div class="container rp-body">
+{research_tool.section("en")}<section class="md" id="monthly"><div class="container rp-body">
   <h2 class="md-h">Monthly issues</h2>
   {month_strip([r["key"] for r in rows], "", "en")}
   <ul class="rp-list">{li}</ul>
@@ -1068,7 +1068,7 @@ def render_index_en(rows):
 </body>
 </html>
 """
-    return page_head_en(e["title"], e["desc"], path, entry_jsonld("en", rows), "/research").replace("</style>", e["css"] + "</style>", 1) + body
+    return page_head_en(e["title"], e["desc"], path, entry_jsonld("en", rows), "/research").replace("</style>", e["css"] + tool_css("en") + "</style>\n" + research_tool.head("en"), 1) + body
 
 
 def render_index(rows, has_en=False):
@@ -1082,7 +1082,7 @@ def render_index(rows, has_en=False):
     body = f"""{bmd.nav_crumbs([("ホーム", "/"), ("市場リサーチ", path)])}
 {head}
 </div></section>
-<section class="md" id="monthly"><div class="container rp-body">
+{research_tool.section("ja")}<section class="md" id="monthly"><div class="container rp-body">
   <h2 class="md-h">月号の一覧</h2>
   {month_strip([r["key"] for r in rows])}
   <ul class="rp-list">{li}</ul>
@@ -1093,7 +1093,7 @@ def render_index(rows, has_en=False):
 </body>
 </html>
 """
-    return page_head(e["title"], e["desc"], path, entry_jsonld("ja", rows), "/en/research" if has_en else None).replace("</style>", e["css"] + "</style>", 1) + body
+    return page_head(e["title"], e["desc"], path, entry_jsonld("ja", rows), "/en/research" if has_en else None).replace("</style>", e["css"] + tool_css("ja") + "</style>\n" + research_tool.head("ja"), 1) + body
 
 
 # ---------------------------------------------------------------- トップの「今月の月報」の札（2026-11-03: 目立たなかったため追加）
