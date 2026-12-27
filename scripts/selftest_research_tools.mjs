@@ -138,42 +138,54 @@ for (const [l, url] of [['ja', '/research/flash'], ['en', '/en/research/flash']]
   });
 }
 
-// ---- 入口の「月と管区を選んで見る」（/research・/en/research。図は毎月 column56 の台本が入れる）
+// ---- 入口（/research・/en/research）と「過去の月を選んで見る」（#tool。図は毎月 column56 の台本が入れる）
 const VIEWS = ['f56-room2', 'f56-cap', 'f56-bought', 'f56-boughth', 'f56-bundle'];
 for (const [l, url] of [['ja', '/research'], ['en', '/en/research']]) {
   if (process.env.ONLY && process.env.ONLY !== 'tool') break;
-  const at = `[${url}#tool] `, html = fs.readFileSync(fileOf(url), 'utf8'), sec = html.slice(html.indexOf('<!--RT-->'), html.indexOf('<!--/RT-->'));
-  for (const f of ['sim.css', 'sim.js', 'research-tool.js']) ok(at + f + ' の印が、いまのファイルの中身と同じ', html.includes(`"/${f}?v=${sign(f)}"`));
+  const at = `[${url}] `, html = fs.readFileSync(fileOf(url), 'utf8'), sec = html.slice(html.indexOf('<!--RT-->'), html.indexOf('<!--/RT-->'));
+  for (const f of ['sim.css', 'sim.js', 'research.css', 'research-tool.js']) ok(at + f + ' の印が、いまのファイルの中身と同じ', html.includes(`"/${f}?v=${sign(f)}"`));
   ok(at + '1基の額（万円・¥…M）を置かない（売上ラボの持ち場）', sec.length > 1e5 && !/万円|億円|¥\d[\d.,]*(?:M|K| million)/.test(sec.replace(/<svg.*?<\/svg>/gs, '')));
   ok(at + '前の頁の図の番号が残らない', !/図(?:19|2[0-4])|1つ前の図|Figure (?:19|2[0-4])|figure (?:before|above)/.test(sec));
-  for (const [w, h] of PC) jobs.push(async () => {
+  ok(at + '図5つとも、下の1文・畳んだ説明・取引所の決まった出典が在る', (sec.match(/class="rt-one">[^<]{15,}/g) || []).length === 5 && (sec.match(/<details class="sim-read rt-say">/g) || []).length === 5 && (sec.match(l === 'ja' ? /class="rt-src">出典: 一般社団法人電力需給調整力取引所『/g : /class="rt-src">Source: Based on “/g) || []).length === 5);
+  for (const [w, h] of [[1280, 720], [1366, 700], [1920, 940], [390, 844], [320, 640]]) jobs.push(async () => {   // 入口
     const p = await open(url, w, h);
-    const r = await p.ev(`const out=[];for(const v of ${JSON.stringify(VIEWS)}){q('.rt-views [data-v="'+v+'"]').click();scrollTo({top:y(q('.rs-tool')).top+scrollY-52,behavior:'instant'});await nap(60);const b=y(q('.sim-bd')),f=q('.rt-v.on figure'),s=y([...f.querySelectorAll('.c56w svg')].find((x)=>x.getBoundingClientRect().height>0)),c=y(f.querySelector('.c56cap'));
-      out.push([v,b.bottom<=innerHeight&&b.right<=c.left&&q('.sim-bd').scrollHeight<=q('.sim-bd').clientHeight+1,c.top>=44&&s.bottom<=innerHeight+2,Math.round(s.bottom)-innerHeight,qa('.rt-v').filter((x)=>x.offsetHeight).length===1,document.documentElement.scrollWidth-innerWidth])}
-      return {out,cut:qa('.sim-bd button').filter((x)=>x.offsetParent&&x.scrollWidth>x.clientWidth+1).map((x)=>x.textContent)}`);
-    ok(at + `${w}×${h} で、見る物5つとも、選ぶ所と図の全部が下へ動かさずに見える`, r.out?.length === 5 && r.out.every((x) => x[1] && x[2] && x[4] && x[5] <= 0) && !r.cut.length && !p.logs.length, JSON.stringify(r) + p.logs.join('/'));
-    await p.close();
+    const r = await p.ev(`const L=qa('.rs-list li'),k=L.map((x)=>x.querySelector('a').getAttribute('href').slice(-7)),C=qa('.rs-card').map((a)=>a.getAttribute('href'));return {over:document.documentElement.scrollWidth-innerWidth,C,n:L.length,ord:k.join()===[...k].sort().reverse().join(),new:C[1].endsWith(k[0]),cards:y(qa('.rs-card')[2]).bottom<=innerHeight,list:y(q('#monthly')).top<innerHeight,tool:q('#tool').offsetHeight,rail:q('.rs-rail').offsetHeight,pad:getComputedStyle(document.body).paddingLeft,
+      low:qa('.rs-card,.rs-list a.t').filter((a)=>y(a.closest('li')).height<43.5).length,same:new Set(qa('.rs-links a').map((a)=>a.textContent.trim())).size===qa('.rs-links a').length,h1:qa('h1').length}`);
+    ok(at + `${w}×${h} 入口: 行き先3つ → 月号の一覧（新しい順）が見え、道具は閉じている`, r.over <= 0 && r.C.length === 3 && r.C[0] === url + '/flash' && r.C[2] === url + '#tool' && r.new && r.ord && r.n >= 9 && r.cards && (r.list || h < 700) && !r.tool && !r.rail && r.pad === '0px' && !r.low && r.same && r.h1 === 1 && !p.logs.length, JSON.stringify(r) + p.logs.join('/'));
+    await p.shot(`hub-${l}-${w}`); await p.close();
   });
-  jobs.push(async () => {   // 全部の月×管区
-    const p = await open(url, 1280, 660);
-    const r = await p.ev(`const bad=[];let k=0;const cap=()=>q('.rt-v.on .c56cap').textContent,opt=()=>q('.rt-ym').options[q('.rt-ym').selectedIndex].textContent,mon=(t)=>t.replace(/^(\\w{3})\\w* (\\d{4})$/,'$1 $2');
+  for (const [w, h] of [[1280, 590], [1280, 720], [1366, 700], [1920, 940]]) jobs.push(async () => {
+    const p = await open(url + '#tool', w, h);
+    const r = await p.ev(`const out=[];for(const v of ${JSON.stringify(VIEWS)}){q('.rt-views [data-v="'+v+'"]').click();scrollTo({top:0,behavior:'instant'});await nap(420);const b=q('#tool .sim-pk'),B=y(b),f=q('.rt-v.on figure'),s=y([...f.querySelectorAll('.c56w svg')].find((x)=>x.getBoundingClientRect().height>0)),c=y(f.querySelector('.c56cap'));
+      out.push([v,B.bottom<=innerHeight+1&&B.right<=c.left+1&&b.scrollHeight<=b.clientHeight+1,c.top>=44&&s.bottom<=innerHeight+2,Math.round(s.bottom)-innerHeight,qa('.rt-v').filter((x)=>x.offsetHeight).length===1,document.documentElement.scrollWidth-innerWidth,innerHeight<700||y(f.querySelector('.rt-one')).bottom<=innerHeight+2])}
+      return {out,cut:qa('#tool .sim-pk button').filter((x)=>x.offsetParent&&x.scrollWidth>x.clientWidth+1).map((x)=>x.textContent),hub:q('#monthly').offsetHeight+q('.rs-top').offsetHeight,cur:q('.rs-rail [aria-current]').getAttribute('href')}`);
+    ok(at + `${w}×${h} で、見る物5つとも、選ぶ所・図の全部・下の1文が下へ動かさずに見える`, r.out?.length === 5 && r.out.every((x) => x[1] && x[2] && x[4] && x[5] <= 0 && x[6]) && !r.cut.length && !r.hub && r.cur === url + '#tool' && !p.logs.length, JSON.stringify(r) + p.logs.join('/'));
+    await p.shot(`tool-${l}-${w}x${h}`); await p.close();
+  });
+  jobs.push(async () => {   // 全部の月×管区・目盛り
+    const p = await open(url + '#tool', 1280, 720);
+    const r = await p.ev(`const bad=[];let k=0;const cap=()=>q('.rt-v.on .c56cap').textContent,opt=()=>q('.rt-ym').options[q('.rt-ym').selectedIndex].textContent,mon=(t)=>t.replace(/^(\\w{3})\\w* (\\d{4})$/,'$1 $2');const mm=window.matchMedia;window.matchMedia=(x)=>/reduced/.test(x)?{matches:true}:mm.call(window,x);
+      const ax=()=>[...q('.rt-v.on .c56w svg').querySelectorAll('text')].map((t)=>t.textContent).filter((t)=>/^[\\d,]+0{3}$|^0$/.test(t)).slice(0,6).join(' ');let A0='';
       for(const v of ['f56-room2','f56-bought','f56-boughth','f56-bundle']){q('.rt-views [data-v="'+v+'"]').click();const m=q('.rt-ym').options.length,A=v==='f56-room2'?[null]:qa('.rt-areas button');
         const C=v==='f56-bought'?JSON.parse(q('#f56-bought script').textContent.match(/var C=(\\{.*?\\}),L=C\\.L/s)[1]):0;
         for(let j=0;j<m;j++){q('.rt-ym').selectedIndex=j;q('.rt-ym').dispatchEvent(new Event('change',{bubbles:true}));A.forEach((a,i)=>{k++;if(a)a.click();const t=cap(),w=v+' '+opt()+' '+(a?a.textContent:'');
           if(!t.includes(opt())&&!t.includes(mon(opt())))bad.push('月 '+w+' | '+t.slice(0,90));if(a&&(a.getAttribute('aria-pressed')!=='true'||qa('.rt-areas [aria-pressed=true]').length!==1))bad.push('印 '+w);if(a&&i<9&&!t.includes(a.textContent))bad.push('管区 '+w);
+          if(v==='f56-room2'){A0=A0||ax();if(ax()!==A0)bad.push('目盛り '+w+' '+ax());}
           if(C&&C.S[j][i]){const d=Math.floor(C.S[j][i][9]/10+.5+1e-9),g=q('#f56-bought .v1').textContent;if(d>0&&d<100&&parseInt(g,10)!==d)bad.push('数 '+w+' '+g+'/'+d);}})}
-        if(q('.rt-ym').selectedIndex!==m-1||!q('.sim-bd .sim-next').disabled)bad.push('終わりの月 '+v);}
-      return {k,bad:bad.slice(0,5),n:bad.length}`);
-    ok(at + '全部の月×管区で、図の題・板の印・買われた回数が、選んだ物と元の数に合う', r.k > 400 && r.n === 0 && !p.logs.length, JSON.stringify(r) + p.logs.join('/')); await p.close();
+        if(q('.rt-ym').selectedIndex!==m-1||!q('#tool .sim-next').disabled)bad.push('終わりの月 '+v);}
+      return {k,A0,bad:bad.slice(0,5),n:bad.length}`);
+    ok(at + '全部の月×管区で、図の題・選ぶ所の印・買われた回数が元の数に合い、量の目盛りは動かない', r.k > 400 && r.n === 0 && /^0 1,000 /.test(r.A0) && !p.logs.length, JSON.stringify(r) + p.logs.join('/')); await p.close();
   });
-  jobs.push(async () => {   // 引き継ぎ・値段・リンク
+  jobs.push(async () => {   // 引き継ぎ・値段・リンク・開け閉め
     const p = await open(url + '#f56-bought', 1280, 590);
-    const r = await p.ev(`await nap(1400);const o={first:q('.rt-views [aria-pressed=true]').dataset.v,top:Math.round(y(q('.rs-tool')).top)};q('.rt-areas [data-a="8"]').click();q('.sim-prev').click();const g=q('.rt-x');g.value=3;g.dispatchEvent(new Event('input',{bubbles:true}));
-      const m=q('.rt-ym').value,st=()=>[q('.rt-areas [aria-pressed=true]').dataset.a,q('.rt-ym').options[q('.rt-ym').selectedIndex].textContent,q('.rt-x').value].join();o.a=st();const y0=scrollY;q('[data-v=f56-boughth]').click();o.b=st();o.fig=q('#f56-boughth input[type=range]').value;o.mv=scrollY-y0;
+    const r = await p.ev(`await nap(900);const o={first:q('.rt-views [aria-pressed=true]').dataset.v,top:scrollY};q('.rt-areas [data-a="8"]').click();q('#tool .sim-prev').click();const g=q('.rt-x');g.value=3;g.dispatchEvent(new Event('input',{bubbles:true}));
+      const m=q('.rt-ym').value,st=()=>[q('.rt-areas [aria-pressed=true]').dataset.a,q('.rt-ym').options[q('.rt-ym').selectedIndex].textContent,q('.rt-x').value].join();o.a=st();const y0=scrollY;q('[data-v=f56-boughth]').click();o.b=st();o.fig=q('#f56-boughth input[type=range]').value;o.mv=scrollY-y0;o.url=location.hash;
       q('[data-v=f56-bundle]').click();q('.rt-areas [data-a="9"]').click();o.all=q('.rt-areas [aria-pressed=true]').dataset.a;q('[data-v=f56-bought]').click();o.c=st();q('[data-v=f56-bundle]').click();o.again=q('.rt-areas [aria-pressed=true]').dataset.a;o.keep=JSON.stringify(SIM.get());
-      q('.rt-ym').dispatchEvent(new Event('change'));location.hash='#f56-cap';await nap(500);o.hash=q('.rt-views [aria-pressed=true]').dataset.v;o.say=!!q('.rt-all').offsetParent&&!q('.rt-ym').offsetParent;return o`);
-    ok(at + '前からのリンク（#f56-…）で、その図が開いて頭から見える', r.first === 'f56-bought' && r.top >= 44 && r.top <= 70 && r.hash === 'f56-cap' && r.say, r);
-    ok(at + '管区・月・値段は、図を替えても引き継ぐ（9つの合計も覚える）', r.a === r.b && r.a === r.c && r.a?.startsWith('8,') && r.a.endsWith(',3') && r.fig === '3' && r.mv === 0 && r.all === '9' && r.again === '9' && /"area":8/.test(r.keep) && !p.logs.length, JSON.stringify(r) + p.logs.join('/'));
+      location.hash='#f56-cap';await nap(300);o.hash=q('.rt-views [aria-pressed=true]').dataset.v;o.say=!!q('.rt-all').offsetParent&&!q('.rt-ym').offsetParent&&!q('.rt-x').offsetParent;
+      location.hash='#monthly';await nap(300);o.shut=[q('#tool').offsetHeight,q('#monthly').offsetHeight>200];qa('.rs-card')[2].click();await nap(400);o.re=[q('#tool').offsetHeight>300,scrollY,q('.rs-top').offsetHeight];return o`);
+    ok(at + '前からのリンク（#f56-…）で、その図が開いて頁の頭から見える', r.first === 'f56-bought' && r.top === 0 && r.hash === 'f56-cap' && r.say, r);
+    ok(at + '管区・月・値段は、図を替えても引き継ぐ（9つの合計も覚える）・住所も替わる', r.a === r.b && r.a === r.c && r.a?.startsWith('8,') && r.a.endsWith(',3') && r.fig === '3' && r.mv === 0 && r.all === '9' && r.again === '9' && r.url === '#f56-boughth' && /"area":8/.test(r.keep) && !p.logs.length, JSON.stringify(r) + p.logs.join('/'));
+    ok(at + '月号の一覧の印で閉じ、札を押すとまた開く', r.shut?.[0] === 0 && r.shut[1] && r.re[0] && r.re[1] === 0 && r.re[2] === 0, r);
     await p.close();
     const o = await open((l === 'ja' ? '' : '/en') + '/column-bess-earnings-markets#f56-bundle', 1280, 590), t = await o.ev(`await till(()=>/research/.test(location.pathname)&&window.SIM&&q('.rt-views [aria-pressed=true]'));await nap(300);return [location.pathname,q('.rt-views [aria-pressed=true]')?.dataset.v]`);
     const t2 = Array.isArray(t) ? t : await o.ev(`return [location.pathname,q('.rt-views [aria-pressed=true]')?.dataset.v]`);      // 頁が替わる途中で切れた時は、替わった先で見る
@@ -181,18 +193,17 @@ for (const [l, url] of [['ja', '/research'], ['en', '/en/research']]) {
   });
   for (const [w, h] of SP) jobs.push(async () => {   // スマホ
     const p = await open(url + '#f56-boughth', w, h);
-    const r = await p.ev(`await nap(1300);const b=q('.sim-bd'),d=q('.sim-dk'),o={over:document.documentElement.scrollWidth-innerWidth,shut:getComputedStyle(b).visibility,dock:y(d).bottom<=innerHeight+1&&y(d).top<innerHeight,txt:d.querySelector('.x').textContent};d.click();await till(()=>getComputedStyle(b).visibility==='visible');await nap(300);
-      o.top=y(b).top/innerHeight;o.cap=y(q('.rt-v.on .c56cap')).top;const t=q('.rt-v.on .c56cap').textContent;q('.rt-areas [data-a="0"]').click();o.chg=t!==q('.rt-v.on .c56cap').textContent;o.low=qa('.sim-bd button').filter((x)=>x.offsetParent&&y(x).height<43.5).map((x)=>x.textContent);
+    const r = await p.ev(`await nap(700);const o={over:document.documentElement.scrollWidth-innerWidth,pk:y(q('#tool .sim-pk')).height,cap:y(q('.rt-v.on .c56cap')).top/innerHeight};const t=q('.rt-v.on .c56cap').textContent;q('.rt-areas [data-a="0"]').click();o.chg=t!==q('.rt-v.on .c56cap').textContent;o.low=qa('#tool .sim-pk button,.rs-rail a').filter((x)=>x.offsetParent&&y(x).height<43.5).map((x)=>x.textContent);
       o.wide=[];for(const v of qa('.rt-views button')){v.click();if(document.documentElement.scrollWidth>innerWidth)o.wide.push(v.textContent)}return o`);
-    ok(at + `スマホ ${w}×${h} の引き出し（上に図の題が残る・押すと替わる・押す所44px）`, r.over <= 0 && r.shut === 'hidden' && r.dock && r.txt && r.top >= 0.399 && r.cap >= 44 && r.cap < h * 0.4 && r.chg && !r.low.length && !r.wide.length && !p.logs.length, JSON.stringify(r) + p.logs.join('/')); await p.close();
+    ok(at + `スマホ ${w}×${h}: 選ぶ所の下に、図の題が最初の画面に入る・押すと替わる・押す所44px`, r.over <= 0 && r.pk < 230 && r.cap < 0.75 && r.chg && !r.low.length && !r.wide.length && !p.logs.length, JSON.stringify(r) + p.logs.join('/')); await p.shot(`tool-${l}-${w}`); await p.close();
   });
   jobs.push(async () => {   // キーボードだけ・台本なし
-    const p = await open(url + '#tool', 1280, 590); await sleep(1300);
-    let hit = ''; for (let k = 0; k < 90; k++) { await p.key('Tab', 'Tab', 9); hit = await p.ev(`const a=document.activeElement;return a.dataset.v==='f56-boughth'&&a.closest('.sim-bd')?getComputedStyle(a).outlineStyle+getComputedStyle(a).outlineWidth:''`); if (hit) break; }
+    const p = await open(url + '#tool', 1280, 590); await sleep(500);
+    let hit = ''; for (let k = 0; k < 90; k++) { await p.key('Tab', 'Tab', 9); hit = await p.ev(`const a=document.activeElement;return a.dataset.v==='f56-boughth'&&a.closest('.sim-pk')?getComputedStyle(a).outlineStyle+getComputedStyle(a).outlineWidth:''`); if (hit) break; }
     await p.key('Enter', 'Enter', 13); const r = await p.ev(`await nap(100);return q('.rt-v.on').dataset.v`);
     ok(at + 'キーボードだけで見る物を選べ、いまいる所が見える', /^solid3px/.test(hit) && r === 'f56-boughth', JSON.stringify([hit, r])); await p.close();
-    const k = await open(url, 1280, 590, false), m = await k.ev(`return {bd:qa('.sim-bd,.sim-dk,.rt-lead,#tool .sim-panel').every((e)=>!e.offsetHeight),figs:qa('#tool figure.c56fig').filter((e)=>e.offsetHeight>200).length,over:document.documentElement.scrollWidth-innerWidth}`);
-    ok(at + '台本が動かない時は、板を出さず、最新の月の図が5つ並ぶ', m.bd && m.figs === 5 && m.over <= 0, m); await k.close();
+    const k = await open(url, 1280, 720, false), m = await k.ev(`return {bd:qa('#tool .sim-pk,#tool .sim-panel,.rs-rail').every((e)=>!e.offsetHeight),figs:qa('#tool figure.c56fig').filter((e)=>e.offsetHeight>200).length,over:document.documentElement.scrollWidth-innerWidth}`);
+    ok(at + '台本が動かない時は、選ぶ所を出さず、最新の月の図が5つ並ぶ', m.bd && m.figs === 5 && m.over <= 0, m); await k.close();
   });
 }
 
@@ -205,8 +216,8 @@ for (const url of ['/column-somosomo-20', '/en/column-somosomo-20', '/zh-column-
     const r = await p.ev(`await go('.cc-box',-100);const B=(s)=>y(q(s)),pc=innerWidth>=1024,o={over:document.documentElement.scrollWidth-innerWidth,out:B('.cc-out').top>=90&&B('.cc-out').bottom<=innerHeight,
       ctl:pc?B('#cc-m').bottom<=innerHeight:B('.cc-areas').bottom<=innerHeight,side:!pc||B('.cc-areas').right<B('.cc-out').left,bars:!pc||B('.cc-bars').bottom<=innerHeight,cut:qa('.cc-out div,.cc-out output,.cc-tk button').filter((e)=>e.scrollWidth>e.clientWidth+1).length};
       const t=[q('.cc-main output').textContent];q('.cc-areas [data-a="8"]').click();t.push(q('.cc-main output').textContent);const k=q('#cc-k');k.value=5;k.dispatchEvent(new Event('input',{bubbles:true}));t.push(q('.cc-main output').textContent);
-      if(!pc){await go('#cc-m',-innerHeight+80);o.stay=B('.cc-out').top>=90&&B('.cc-out').bottom<B('#cc-m').top;}o.t=t;o.d=new Set(t).size;return o`);
-    ok(at + `${w}×${h} で、条件を動かしながら回収の年数が見える`, r.over <= 0 && r.out && r.ctl && r.side && r.bars && !r.cut && r.d === 3 && r.stay !== false && !p.logs.length, JSON.stringify(r) + p.logs.join('/'));
+      if(!pc){await go('#cc-m',-innerHeight+80);o.stay=B('.cc-out').top>=90&&B('.cc-out').bottom<B('#cc-m').top;}o.t=t;o.d=new Set(t).size;const W=()=>parseFloat(q('.cc-bars li[data-a="2"] i').style.width)/parseFloat(q('.cc-bars li[data-a="2"] em').textContent.match(/[\\d.]+/)[0]),w0=W();k.value=7;k.dispatchEvent(new Event('input',{bubbles:true}));o.fix=Math.abs(W()-w0)<.06&&Math.abs(w0-5)<.06;return o`);      // 棒の長さは、どの設定でも 1年＝5%（端は20年）
+    ok(at + `${w}×${h} で、条件を動かしながら回収の年数が見える・棒の目盛りは動かない`, r.over <= 0 && r.out && r.ctl && r.side && r.bars && !r.cut && r.d === 3 && r.fix && r.stay !== false && !p.logs.length, JSON.stringify(r) + p.logs.join('/'));
     if (w === 1280) await p.shot(`calc-${url.slice(1, 3) === 'co' ? 'ja' : url.slice(1, 3)}-${w}x${h}`);
     await p.close();
   });

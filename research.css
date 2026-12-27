@@ -97,3 +97,116 @@ figure .fl-xs>svg,.fl-mg .fl-xs>:is(svg,img){min-width:var(--xs,620px)}
 @media(max-width:767px){.fl-mg:has(>svg[aria-label^="Calendar"]){overflow-x:auto}.fl-mg>svg[aria-label^="Calendar"]{min-width:430px}}
 @media(prefers-reduced-motion:reduce){.fl-v .sim-a{transition:none}}
 @media print{.fl-more>summary{display:none}}
+/* ======================================================
+   入口 /research（日英）: 行き先3つの札 → 月号の一覧 → ほかのデータ1段。「過去の月を選んで見る」（#tool）は、押した時だけ開く（html.rt-open）
+   ====================================================== */
+html:has(#tool):not(.rt-open){--sim-rail:0px}
+html:has(#tool):not(.rt-open) nav.rs-rail,.rt-on:not(.rt-open) #tool{display:none}
+.rt-open :is(.rs-hero,.rs-top,#monthly),.rt-open body>nav[data-scix-breadcrumb]{display:none!important}
+html body section.hero.rs-hero{display:block!important;width:min(1024px,calc(100vw - 32px))!important;max-width:none!important;min-height:0!important;margin:0 auto!important;padding:10px 0 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+html body section.hero.rs-hero::before,html body section.hero.rs-hero::after{content:none!important;display:none!important}
+html body section.hero.rs-hero>.container{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+.rs-hero h1{margin:0!important;font-size:24px!important;line-height:1.4!important}
+.rs-hero p{margin:0!important;font-size:14.5px!important;line-height:1.6!important;color:#4A5568!important;max-width:none!important}
+html body section.md.rs-top.rs-top{padding:10px 0 0!important;margin:0!important}
+html body section.md.rs-top+section#monthly{padding:24px 0 20px!important;margin:0!important}
+html body :is(section.md.rs-top,section#monthly)>.container{padding-top:0!important;padding-bottom:0!important}
+.rp-body ul.rs-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:none!important;margin:0;padding:0;list-style:none}
+.rs-cards li{margin:0;padding:0}.rs-cards li::before{content:none}
+.rp-body a.rs-card{display:flex;flex-direction:column;justify-content:center;gap:4px;height:100%;min-height:116px;box-sizing:border-box;padding:18px 22px;border:0;border-top:5px solid #1D4ED8;border-radius:16px;background:#fff;box-shadow:0 4px 16px rgba(31,42,72,.1);color:inherit;text-decoration:none}
+.rs-card b{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:21px;line-height:1.35;font-weight:900;color:#1D4ED8}
+.rs-card b::after{content:"→";flex:none;font-size:20px}
+.rs-card b .nb{white-space:nowrap;font:inherit;color:inherit}
+.rs-card>span{font-size:14px;line-height:1.55;color:#24304A}
+.rp-body a.rs-card:hover{background:#F3F6FC}
+.rp-body a.rs-card:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+html body .rp-body ul.rp-list.rs-list li:has(>a.t)::after{content:"→";min-height:0;margin:0;padding:0;border:0;background:none!important;box-shadow:none;color:#1D4ED8!important;font-size:16px}
+.rp-body .rs-list .d{margin-left:auto!important}
+#monthly{scroll-margin-top:40px}
+#monthly>.container>.md-h{margin-bottom:8px;font-size:20px}
+.rp-body ul.rs-list{display:block!important;gap:0;margin:0!important;border-radius:14px;background:#fff;box-shadow:0 3px 14px rgba(31,42,72,.08);overflow:hidden}
+.rp-body ul.rs-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;margin:0!important;padding:0 20px!important;border:0!important;border-top:1px solid #E3E8F0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.rp-body ul.rs-list li:first-child{border-top:0!important}
+.rp-body .rs-list a.t{display:inline-flex;align-items:center;min-height:46px;font-size:16px!important;font-weight:800!important}
+.rp-body .rs-list .d{margin:0;font-size:13.5px;line-height:1.5;color:#4A5568!important}
+.rp-body .rs-road{margin:18px 0 0;max-width:none}
+.rp-body .rs-road a{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 10px;min-height:44px;font-size:15.5px;font-weight:700;color:#1F2A48!important;text-decoration:none!important;border:0}
+.rp-body .rs-road b{color:#1D4ED8;text-decoration:underline;text-underline-offset:3px}
+.rp-body .rs-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:4px 0 0;max-width:none;font-size:14px;line-height:1.5;color:#4A5568}
+.rp-body .rs-links a{display:inline-flex;align-items:center;min-height:40px}
+.rs-end{padding-top:0!important}
+.rs-mk{max-width:1100px;margin:14px 0 0;padding:20px 24px;background:#F3F6FD;border:1.5px solid #D2DCF2;border-radius:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.rs-mk p{flex:1 1 320px;font-size:.92rem;line-height:1.85;color:#24304A;margin:0}
+.rp-body .rs-mk a.rs-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;background:#D4610A;color:#fff;font-weight:900;font-size:.95rem;border:0;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px rgba(212,97,10,.30);white-space:nowrap}
+.rp-body .rs-mk a.rs-btn:hover{background:#EF7A1A;color:#fff}
+/* --- 過去の月を選んで見る（左の列で選び、右に図を1枚） --- */
+#tool{padding:10px 0 20px!important;content-visibility:visible!important}
+#tool .container{box-sizing:border-box!important;width:min(1528px,calc(100vw - var(--sim-rail) - 32px))!important;max-width:none!important;padding:0!important;margin:0 auto!important}
+#tool .rs-tool{font-family:var(--m-cjk)}
+#tool .rs-tool>.md-h{margin:0 0 2px;padding:0;border:0;font-size:14px;line-height:1.5;font-weight:700;color:#4A5568}
+#tool .rs-tool>.md-h::before{content:none}
+.rt-on #tool .sim-panel{display:none!important}
+.rt-on #tool .rt-v:not(.on){display:none}
+#tool .rt-v+.rt-v{margin-top:44px}.rt-on #tool .rt-v+.rt-v{margin-top:0}
+#tool figure.c56fig{width:auto!important;max-width:none;margin:0;padding:0;transform:none;background:none;border:0}
+#tool .c56cap{margin:0 0 4px;font-size:12.5px;line-height:1.5;color:#4A5568}
+#tool .c56cap b{display:block;margin:0;font-size:17px;line-height:1.45;color:#0B1530}
+#tool .c56cap .ss{display:block}
+#tool .c56w,#tool .c56n{margin:0 auto}
+#tool :is(.c56w,.c56n)>svg{display:block;width:100%;height:auto;background:#fff;border:1px solid #E3E8F2;border-radius:8px;box-sizing:border-box}
+#tool .c56n{display:none}
+#tool .c56fig .lg{margin:2px 2px 4px}
+#tool .rt-one{margin:10px 2px 0;font-size:15.5px;line-height:1.65;font-weight:700;color:#0B1530}
+#tool .rt-src{margin:0 2px;font-size:12px;line-height:1.6;color:#4A5568}
+#tool .rt-say{max-width:1000px}
+#tool .rt-say :is(h3,h4){margin:16px 0 4px;padding:0;border:0;font-size:1.05rem;line-height:1.55;color:#0B1530;font-weight:800}
+#tool .rt-say p{margin:6px 0 0;font-size:.95rem;line-height:1.85;color:#24304A}
+#tool .rt-say .c56ftd>summary{display:none}
+#tool .rt-say .c56own{background:#E3F6EC;border-left:4px solid #0F7A52;padding:10px 14px;border-radius:0 8px 8px 0;margin-top:12px}
+#tool .sim-g[hidden],#tool .sim-g.in[hidden]{display:none}
+#tool .rt-all{margin:0;font-size:13px;line-height:1.6;color:#24304A}
+#tool .rt-views button{min-height:33px;padding:3px 12px}
+#tool .rt-views{gap:5px}
+#tool .sim-g.in{display:flex;align-items:center;gap:8px}
+#tool .sim-g.in>.sim-lb{flex:none;margin:0;min-width:2.4em}
+#tool .sim-month{display:flex;flex:1 1 auto;gap:4px;min-width:0}
+#tool .sim-month select{flex:1 1 auto;min-width:0;min-height:36px;padding:0 4px;border-radius:9px;background:#fff;color:var(--sim-navy);font:700 13.5px/1 var(--m-cjk);text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;border:1.5px solid #CBD5E1;cursor:pointer}
+:lang(en) #tool .sim-g[data-rt="ym"]>.sim-lb{display:none}
+#tool .sim-month button{border:1.5px solid #CBD5E1;flex:0 0 34px;min-height:36px;padding:0;border-radius:9px;background:#fff;color:var(--sim-blue);cursor:pointer}
+#tool .sim-month button:disabled{color:#B4BECD}
+#tool .rt-areas{gap:4px}
+#tool .rt-areas>button{min-height:33px}
+#tool .rt-areas>button:nth-child(10){grid-column:1/-1}
+#tool .rt-xs{display:flex;flex:1 1 auto;align-items:center;gap:8px;min-width:0}
+#tool .rt-xs input{flex:1 1 60px;min-width:0;height:34px;accent-color:var(--sim-blue)}
+#tool .rt-xs output{flex:none;min-width:3.4em;font-size:15px;font-weight:800;text-align:right;color:var(--sim-blue)}
+@media(min-width:768px){
+#tool .sim-pk{padding-top:10px}#tool .sim-pk .pk+.pk{margin-top:9px}#tool .sim-pk .sim-lb{margin-bottom:4px}#tool .sim-pk .sim-g.in>.sim-lb{margin:0}
+/* 背の高い図は、題から図の終わりと1文までが1画面に入る幅まで（--ar＝図の横÷縦） */
+#tool .c56w{max-width:calc(max(var(--rt-min,420px),100vh - var(--rt-used,232px)) * var(--ar,2))}
+#tool [data-v="f56-bought"]{--rt-used:320px;--rt-min:300px}
+:lang(en) #tool [data-v="f56-bundle"]{--rt-used:256px}
+#tool [data-v="f56-bought"] .st>div{padding:4px 14px}
+#tool [data-v="f56-bought"] .st span{display:inline-block;margin-right:10px}
+#tool [data-v="f56-bought"] .st strong{font-size:22px}
+}
+@media(min-width:768px) and (max-height:690px){#tool .rt-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#tool .rt-views button{padding:2px 4px;font-size:12.5px;text-align:center;letter-spacing:-.03em}#tool .rt-views button:first-child{grid-column:1/-1}}
+@media(max-width:767px){
+html body section.hero.rs-hero,html body :is(section.md.rs-top,section#monthly,section.rs-end)>.container{width:calc(100vw - 28px)!important;padding-left:0!important;padding-right:0!important}.rp-body .rs-list .d{flex:1 1 calc(100% - 40px);margin:0!important}.rp-body .rs-list a.t{flex:1 1 100%}
+.rp-body ul.rs-cards{grid-template-columns:1fr;gap:10px}
+.rp-body a.rs-card{min-height:84px;padding:13px 18px}
+.rs-card b{font-size:19px}
+.rp-body ul.rs-list li{padding:6px 14px!important}
+.rp-body .rs-list a.t{min-height:36px}
+.rs-mk{padding:18px}.rp-body .rs-mk a.rs-btn{width:100%;white-space:normal;text-align:center;line-height:1.5;text-wrap:balance;padding:13px 16px}
+#tool .container{width:calc(100vw - 28px)!important}
+#tool .rt-views{flex-direction:row;margin:0 -14px;padding:0 14px 2px;overflow-x:auto;scrollbar-width:none}
+#tool .rt-views button{flex:none;width:auto;min-height:44px;white-space:nowrap}
+#tool .rt-areas{display:flex!important;margin:0 -14px;padding:0 14px 2px;overflow-x:auto;scrollbar-width:none}
+#tool .rt-areas>button{flex:none;min-height:44px;min-width:64px}
+#tool .sim-g[data-rt="area"]>.sim-lb,#tool .sim-g[data-rt="view"]>.sim-lb{display:none}
+#tool .sim-month :is(button,select){min-height:44px}#tool .sim-month button{flex-basis:48px}
+#tool .rt-xs input{height:44px}
+#tool .sim-pk .pk+.pk{margin-top:8px}
+}
+@media(max-width:600px){#tool .c56w{display:none}#tool .c56n{display:block}#tool .c56n svg{max-width:420px;margin:0 auto}#tool .c56cap b{font-size:15.5px}}
