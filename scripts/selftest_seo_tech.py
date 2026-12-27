@@ -74,6 +74,34 @@ def main() -> int:
     half = [f for f in glob.glob(os.path.join(root, "img/kn/*/*.webp")) if not os.path.exists(os.path.join(os.path.dirname(f), "480", os.path.basename(f)))]
     ok(not half, "札の絵: 全部に半分の大きさの版がある（無い物 %d枚）" % len(half))
 
+    # sitemap の日付（2026-12-27）: 置き場の index.html の頁も見る・--dated は日付の無い頁に commit の日を付けない
+    import sync_sitemap_lastmod as sl
+    sys.path.insert(0, os.path.join(HERE, "seo"))
+    import audit_pages as ap
+    here = os.getcwd()
+    with tempfile.TemporaryDirectory() as t:
+        os.chdir(t)
+        try:
+            os.makedirs("research/flash")
+            for p, s in (("research/flash/index.html", '{"dateModified": "2026-12-26"}'), ("column-a.html", '{"dateModified":"2026-12-20T00:00:00+09:00"}'), ("plain.html", "<p>x</p>")):
+                with open(p, "w", encoding="utf-8") as fh:
+                    fh.write(s)
+            with open("sitemap.xml", "w", encoding="utf-8") as fh:
+                fh.write("".join(f"<url><loc>https://www.scix.co.jp/{x}</loc><lastmod>2026-12-27</lastmod></url>\n" for x in ("research/flash", "column-a", "plain")))
+            argv, out = sys.argv, sys.stdout
+            sys.argv, sys.stdout = ["x", "--dated", "--write"], io.StringIO()
+            try:
+                rc = sl.main()
+            finally:
+                sys.argv, sys.stdout = argv, out
+            with open("sitemap.xml", encoding="utf-8") as fh:
+                got = re.findall(r"<lastmod>([^<]+)<", fh.read())
+        finally:
+            os.chdir(here)
+    ok(rc == 0 and got == ["2026-12-26", "2026-12-20", "2026-12-27"], "sitemap: 日付の在る頁だけ、頁の日に揃える（置き場の頁も・日付の無い頁は触らない）")
+    m = "https://dealroom.scix.co.jp/catalog/"
+    ok(ap.missing_entries(f"{m}area/hokkaido {m}voltage/low-voltage") == [] and ap.missing_entries(f"{m}area/hokaido") == ["area/hokaido"], "マーケットの入口: 0件の管区は止めず、無い名前だけ止める")
+
     ok(sp.shrink(b"x" * 10, "/nonexistent") == b"x" * 10, "図: 小さい物は触らない")
     try:
         from PIL import Image, ImageDraw
