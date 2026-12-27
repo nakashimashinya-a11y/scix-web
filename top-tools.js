@@ -17,7 +17,7 @@
     if (lg === 'en') return '¥' + (man / 100).toFixed(2) + 'M';
     return String(man).replace(/\B(?=(\d{3})+$)/g, ',') + (lg === 'zh' ? '万日元' : '万円');
   }
-  function read(j) {   // → { ym, rows: [[名前, 万円], …] }（多い順）。少しでも形が違えば null
+  function read(j) {   // → { ym, rows: [[名前, 万円], …] }（北海道から九州の順＝data.json の並び）。少しでも形が違えば null
     var ym = j && Array.isArray(j.months) ? j.months.slice().sort().pop() : '';
     var cells = j && j.data && j.data[ym], areas = j && j.areas;
     if (!/^\d{4}-\d{2}$/.test(ym || '') || !Array.isArray(cells) || !Array.isArray(areas) || areas.length !== 9 || cells.length !== 9) return null;
@@ -31,11 +31,10 @@
       if (!(v > 0) || !nm) return null;
       rows.push([nm, v]);
     }
-    rows.sort(function (a, b) { return b[1] - a[1]; });
     return { ym: ym, rows: rows };
   }
   function draw(d) {
-    var y = d.ym.slice(0, 4), m = Number(d.ym.slice(5)), max = d.rows[0][1];
+    var y = d.ym.slice(0, 4), m = Number(d.ym.slice(5)), max = Math.max.apply(null, d.rows.map(function (r) { return r[1]; }));
     var cap = document.createElement('p'); cap.className = 'tt-cap';
     cap.textContent = lg === 'en' ? EN_MON[m - 1] + ' ' + y + ': one month of revenue, by area'
       : lg === 'zh' ? y + '年' + m + '月 1个月的销售额（按分区）' : y + '年' + m + '月 1か月の売上（管区ごと）';
@@ -45,6 +44,7 @@
       n.className = 'tt-n'; n.textContent = r[0];
       t.className = 'tt-t'; t.setAttribute('aria-hidden', 'true'); b.style.width = (r[1] / max * 100).toFixed(1) + '%'; t.appendChild(b);
       a.textContent = amount(r[1]);
+      if (r[1] === max) li.className = 'is-max';
       li.appendChild(n); li.appendChild(t); li.appendChild(a); ol.appendChild(li);
     });
     box.insertBefore(ol, box.firstChild); box.insertBefore(cap, ol);

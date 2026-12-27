@@ -53,16 +53,17 @@ from build_ga_tag import TAGS as GA_BLOCK  # noqa: E402  全頁と同じ GA の�
 
 BASE = "https://www.scix.co.jp"
 MIN_INDEX = 5   # 管内の件数がこれ未満なら noindex
+# 管区の並びは、どの表・図も 北海道→九州（沖縄は要る所だけ最後）
 AREAS = [
+    ("北海道", "hokkaido", "北海道電力ネットワーク"),
+    ("東北", "tohoku", "東北電力ネットワーク"),
     ("東京", "tokyo", "東京電力パワーグリッド"),
     ("中部", "chubu", "中部電力パワーグリッド"),
-    ("九州", "kyushu", "九州電力送配電"),
+    ("北陸", "hokuriku", "北陸電力送配電"),
     ("関西", "kansai", "関西電力送配電"),
     ("中国", "chugoku", "中国電力ネットワーク"),
-    ("東北", "tohoku", "東北電力ネットワーク"),
-    ("北海道", "hokkaido", "北海道電力ネットワーク"),
-    ("北陸", "hokuriku", "北陸電力送配電"),
     ("四国", "shikoku", "四国電力送配電"),
+    ("九州", "kyushu", "九州電力送配電"),
 ]
 OUTPUTS = ["market-data.html", "en/market-data.html", "zh-market-data.html"]   # 2026-11-25 管内別の一覧 projects-<slug>.html と en/projects.html はやめた（蓄電所マーケットへ 308・vercel.json）
 

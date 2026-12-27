@@ -152,6 +152,12 @@ def cards_text(cs):
 TIE_ORDER = ["北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州",
              "高圧", "特別高圧", "低圧", "完成渡し", "権利渡し", "権利譲渡", "両方"]
 TIE_LAST = [OTHER, "確認中", NONE_LAND, NONE_STAGE]
+# 行が管区の表・図は、件数の順でなく管区の決まった順（北海道→九州・沖縄は最後・「確認中」はその後）
+AREA_ORDER = TIE_ORDER[:9] + ["沖縄"]
+
+
+def area_key(v):
+    return (AREA_ORDER.index(v), "") if v in AREA_ORDER else (len(AREA_ORDER), str(v))
 
 
 def tie_key(v):
@@ -195,7 +201,8 @@ def _fy(ym):
 def cross(ps, rowkey, colkey, col_order):
     """行×列の件数の表。件数が MIN_GROUP 未満の行は「その他」の行にまとめる。"""
     rows = Counter(rowkey(p) for p in ps)
-    keep = sorted((r for r in rows if rows[r] >= MIN_GROUP), key=lambda r: (-rows[r], tie_key(r)))   # 件数の多い順・同点は決まった順
+    by_area = all(r in AREA_ORDER or r == "確認中" for r in rows)
+    keep = sorted((r for r in rows if rows[r] >= MIN_GROUP), key=area_key if by_area else (lambda r: (-rows[r], tie_key(r))))   # 管区は決まった順・ほかは件数の多い順（同点は決まった順）
     small = [r for r in rows if r not in keep]
     rk = (lambda p: rowkey(p) if rowkey(p) in keep else OTHER)
     t = Counter((rk(p), colkey(p)) for p in ps)
@@ -336,7 +343,7 @@ def section_land(cs, J):
 
 def _view_rows(cs, k):
     g = cs["views"].get(k) or {}
-    keep = sorted((v for v in g if g[v]["n"] >= MIN_GROUP), key=lambda v: (-g[v]["n"], tie_key(v)))   # 件数の多い順・同点は決まった順
+    keep = sorted((v for v in g if g[v]["n"] >= MIN_GROUP), key=area_key if k == "area" else (lambda v: (-g[v]["n"], tie_key(v))))   # 管区は決まった順・ほかは件数の多い順（同点は決まった順）
     small = sorted((v for v in g if v not in keep), key=tie_key)
     rows = [(v, g[v]["n"], g[v]["median"], round(g[v]["sum"] / g[v]["n"], 1)) for v in keep]
     return rows, small
@@ -490,7 +497,7 @@ def needs_supply_rows(ps, nd):
         return []
     want = (nd.get("fields", {}).get("grid_area") or {}).get("values") or {}
     rows = []
-    for a, w in sorted(want.items(), key=lambda t: (-t[1], tie_key(t[0]))):
+    for a, w in sorted(want.items(), key=lambda t: area_key(t[0])):
         if a in ("その他の選択肢", "指定なし"):
             continue
         aps = [p for p in ps if p.get("area") == a]
