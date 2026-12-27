@@ -176,8 +176,11 @@ for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['
 // ---- 3b. 英語・中国語の「Sell」「出售」は、「売りたい」が選ばれた問い合わせへ（2026-12-27） ----
 for (const [url, word, to] of [['/en', 'Sell', '/en/contact?intent=seller'], ['/zh', '出售', '/zh-contact?intent=seller']]) {
   await size(1280, false); await go(url);
-  const hrefs = await evalJs(`[...document.querySelectorAll('header.scix-header a, footer.scix-footer a')].filter((a) => a.textContent.trim() === ${JSON.stringify(word)}).map((a) => a.getAttribute('href'))`);
+  // 上の帯の札は引き出しの印（▾）が付くので、印を外した字で比べる
+  const hrefs = await evalJs(`[...document.querySelectorAll('header.scix-header a, footer.scix-footer a')].filter((a) => a.textContent.replace('▾', '').trim() === ${JSON.stringify(word)}).map((a) => a.getAttribute('href'))`);
   ok(`[${url}] ${word} の行き先`, hrefs.length >= 2 && hrefs.every((h) => h === to), JSON.stringify(hrefs));
+  const menu = await evalJs(`[...document.querySelectorAll('header.scix-header .scix-nav-dd[data-group=sell] .scix-nav-dd-menu a')].map((a) => a.getAttribute('href'))`);
+  ok(`[${url}] ${word} の引き出しは買主のリクエストと査定の2つ`, menu.length === 2 && menu[0] === 'https://dealroom.scix.co.jp/en/needs' && menu[1] === to, JSON.stringify(menu));
 }
 // ---- 4. 古い欄が残っていない・回し先 ----
 const sell = fs.readFileSync(path.join(ROOT, 'sourcing.html'), 'utf8');
