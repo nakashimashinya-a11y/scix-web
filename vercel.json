@@ -111,7 +111,7 @@
       ]
     },
     {
-      "source": "/(header|site-cards|earn-road|market-strip).js",
+      "source": "/(header|site-cards|earn-road|market-strip|sim|sim-earn).js",
       "headers": [
         {
           "key": "Cache-Control",

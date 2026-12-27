@@ -610,7 +610,7 @@ def c56map_tests(d):
                 for a, v in C56_REV.items():
                     assert fig.count(htmllib.escape(b.c56_money(v, lang), quote=False)) == 2, (lang, a, v)     # 額は 出せるデータ.json の最後の月と同じ
                 lead = htmllib.unescape(ez.split('<h3 id="c56map">')[1].split("</p>")[0])
-                assert (("いちばん多いのは東北（1,578万円）、いちばん少ないのは四国（487万円）です。" if J else "Highest: Tohoku (¥15.78M). Lowest: Shikoku (¥4.87M).") in lead), lead
+                assert (("いちばん多いのは東北・九州（1,600万円前後でほぼ並ぶ）、いちばん少ないのは四国（487万円）です。" if J else "Highest: Tohoku and Kyushu (almost level at around ¥16M). Lowest: Shikoku (¥4.87M).") in lead), lead
                 assert ('href="%s"' % b.C56_PATH[lang]) in ez, "COLUMN 56 へのリンク"
                 i = ez.index('<h3 id="c56map">')
                 # 2026-12-15 中島「日本地図の（先月）をTOPに」: 地図は「ひと目で」の頭（市場の切り替え・数字の札・図の前）
@@ -626,6 +626,8 @@ def c56map_tests(d):
                 lead = htmllib.unescape(h.split('<h3 id="c56map">')[1].split("</p>")[0])
                 assert (("いちばん多いのは東北と九州（1,578万円）、いちばん少ないのは四国（487万円）です。" if lang == "ja"
                          else "Highest: Tohoku and Kyushu (¥15.78M). Lowest: Shikoku (¥4.87M).") in lead), lead
+            # 1位と2位の差が1%以上ある月は、いちばん多い管区を1つ書く（1%より小さい月は「ほぼ並ぶ」＝上の組・12/27）
+            assert b.c56_top(dict(C56_REV, 九州=1500), "ja") == "東北（1,578万円）" and b.c56_top(dict(C56_REV, 九州=1500), "en") == "Tohoku (¥15.78M)"
             # 先月でない月（作るのが遅れた月）は月の名前で
             c56map_fixture(t, month="2026-09", reader_last="2026-09")
             c56map_use(t)
@@ -646,8 +648,8 @@ def c56map_tests(d):
                 for a, v in C56_REV.items():
                     assert htmllib.escape(b.c56_money(v, lang), quote=False) in blk, (lang, a)
                 lead = htmllib.unescape(blk.split('<p class="ld">')[1].split("</p>")[0])
-                assert lead == ("2026年10月（先月）は、いちばん多いのが東北（1,578万円）、いちばん少ないのが四国（487万円）でした。" if J else
-                                "Oct 2026 (last month): highest Tohoku (¥15.78M), lowest Shikoku (¥4.87M)."), lead
+                assert lead == ("2026年10月（先月）は、いちばん多いのが東北・九州（1,600万円前後でほぼ並ぶ）、いちばん少ないのが四国（487万円）でした。" if J else
+                                "Oct 2026 (last month): highest Tohoku and Kyushu (almost level at around ¥16M), lowest Shikoku (¥4.87M)."), lead
                 js = ez.split('id="fl-c56m"')[1].split("<script>")[1].split("</script>")[0]
                 assert '"m":[' in js and "2025年4月" in js if J else "Apr 2025" in js
                 assert ez.index('id="fl-c56m"') < ez.index('class="fl-ez-ctl"'), "小さな地図は「ひと目で」の頭"
@@ -1071,9 +1073,9 @@ def simple_tests(d):
         if J:
             assert "過去の試し（昔のデータで同じ方法の見通しを出し、あとで実際の値と比べたもの）" in vt_all and "真ん中の値＝日ごとの値段を小さい順に並べた" in vt_all, "過去の試しと真ん中の値を初めて出る所で言う"
         assert not re.search(r"この値段は、[^。<>]{1,10}にある発電所や蓄電池の申し込みのうち、買われた分の平均です。" if J else r" It is the average price of the offers bought from power plants and batteries located there\.", vt_all), "管区の箱ごとに繰り返さない（頭の説明に1回）"
-        ok_note = b.c56note_plain("全部の市場（一次調整力）に出し、待機を売るだけで。容量市場は、どの月も2027年度向け追加の値段で落札した場合の額（月113〜147万円）を足しています。" if J else
-                                   "All markets are used. The capacity market is included at the amount you would receive if won at the price of the additional auction for fiscal 2027 (¥1.13–1.47M a month), the same in every month.", "ja" if J else "en")
-        assert ("月113〜147万円" if J else "¥1.13–1.47M a month") in ok_note and ("落札" if J else "if won") not in ok_note and ("4年先" if J else "four years ahead") in ok_note, "地図の注: 月の額はそのまま・落札を使わない"
+        ok_note = b.c56note_plain("全部の市場（一次調整力）に出し、待機を売るだけで。容量市場は、その月の年度の値段で落札した場合の額（月113〜147万円）を足しています。" if J else
+                                   "All markets are used. The capacity market is included at the amount you would receive if won at the price for the fiscal year of that month (¥1.13–1.47M a month).", "ja" if J else "en")
+        assert ("月113〜147万円" if J else "¥1.13–1.47M a month") in ok_note and ("落札" if J else "if won") not in ok_note and ("何年も先" if J else "years ahead") in ok_note and ("その月の年度" if J else "fiscal year of that month") in ok_note, "地図の注: 月の額はそのまま・落札を使わない"
         assert b.c56note_plain("月の額が読めない注", "ja") == "月の額が読めない注", "読めない時は元の注のまま"
         fp = b.flash_plain("北陸の電気が23円を超え、北海道では、余裕（広域予備率）が10%を切る30分が、1日48回のうち5回から42回に増えます。余裕が10%を切る時間は、三次調整力②の必要量に、小さい方の数字を使う決まりです。"
                            "確かめた大きさ: x。差は0.065円で、偶然でも出る大きさでした。中部で、X発電所が、また動ける予定です（発電情報公開システム＝発電所の停止の届け出の公開）。東京で、Y発電所が、また動ける予定です（発電情報公開システム＝発電所の停止の届け出の公開）。"
