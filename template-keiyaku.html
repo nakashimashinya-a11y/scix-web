@@ -232,6 +232,7 @@ html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;
 .tp-mazu.n2 ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tp-mazu.n4 ul{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tp-mazu.n1 ul{grid-template-columns:minmax(0,1fr)}
+@media(min-width:601px){.tp-mazu.n5 ul{grid-template-columns:repeat(6,minmax(0,1fr))}.tp-mazu.n5 li{grid-column:span 2}.tp-mazu.n5 li:nth-child(n+4){grid-column:span 3}}
 .tp-mazu li{margin:0;padding:0;list-style:none}
 .article-body .tp-mazu a{display:flex;flex-direction:column;height:100%;border:0;color:#1F2A48;font-weight:400;text-decoration:none}
 .article-body .tp-mazu .tp-pg{aspect-ratio:auto;height:172px;border-width:2px}
@@ -244,7 +245,6 @@ html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;
 .article-body .tp-mazu.n1 .tp-pg{grid-row:1/3}
 .tp-mazu.n1 .tp-btn{justify-self:start;min-width:240px}
 .tp-mazu a:hover .tp-btn{background:#9C4306}
-.article-body .tp-rest{margin:0;padding:10px 24px 12px;border-top:1px solid #DCE3EF;background:var(--acc-soft);font-size:14px;line-height:1.7;color:#1F2A48}
 .tp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin:0 0 14px}
 .article-body .tp-bar h2{margin:0!important;font-size:23px!important}
 .article-body .tp-bar a{padding:7px 16px;border:1.5px solid var(--acc-2);border-radius:999px;background:#fff;color:var(--acc-2);font-size:14px;font-weight:800;line-height:1.5;text-decoration:none}
@@ -259,7 +259,7 @@ html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;
 .article-body .tp-gr h3{display:flex;align-items:baseline;gap:10px;margin:0 0 2px;font-size:20px;font-weight:900;line-height:1.45}
 .tp-gr h3 span{font-size:14px;font-weight:800;color:var(--acc-2)}
 .article-body .tp-gr>p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#4A5568}
-.tp-gr>p,.tp-tags em,.tp-mz small,.tp-rest{word-break:auto-phrase;text-wrap:pretty}
+.tp-gr>p,.tp-tags em,.tp-mz small{word-break:auto-phrase;text-wrap:pretty}
 .tp-gr .tp-dl{margin:0}
 .article-body .tp-gr .tp-dl a{grid-template-columns:68px minmax(0,1fr) auto;gap:4px 16px;padding:9px 18px 9px 22px;background:#FBFCFE}
 .article-body .tp-gr .tp-dl a:hover{background:var(--acc-soft)}
@@ -282,7 +282,6 @@ html[data-side=form] body .article-header:not(.x-top)::before{top:8px!important;
 .article-body .tp-mazu a,.article-body .tp-mazu.n1 a{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 14px;padding:14px 0}.tp-mazu.n1 .tp-btn{justify-self:stretch;min-width:0}
 .article-body .tp-mazu .tp-pg{grid-row:1/3;align-self:start;height:98px}.article-body .tp-mazu .tp-pg u{right:3px;bottom:3px;padding:0 6px;font-size:11px}
 .tp-mz{margin:0 0 8px}.tp-mz b{font-size:16.5px}.tp-mz small{font-size:13.5px;line-height:1.6}.tp-btn{margin-top:0;padding:7px 10px;font-size:14.5px}
-.article-body .tp-rest{padding:10px 16px 12px;font-size:13.5px}
 .article-body .tp-bar h2{font-size:20px!important}.tp-omomi{padding:10px 12px}.tp-omomi dd{font-size:13px;line-height:1.55}
 .article-body .tp-gr .tp-dl a{grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:11px 12px 11px 16px}.article-body .tp-gr .tp-dl .tp-pg{grid-row:1/3;width:40px}
 .article-body .tp-gr .tp-dl .w1 a{padding:13px 12px 13px 10px}.article-body .tp-gr .tp-dl .w1 .tp-pg{width:52px}
@@ -538,41 +537,51 @@ details.faq-item>.faq-a{padding:0 0 18px}
 </div>
 
 <div class="tp-bar"><h2 id="zenbu">使う場面から選ぶ</h2><a href="/files/forms/keiyaku-all.zip" download="蓄電所_売買契約書のひな形の1式.zip" data-cta="download" data-cta-target="keiyaku-all">🗂️ 13点をまとめて落とす ↓</a></div>
+<div class="tp-omomi">
+<dl>
+<div><dt><i class="tp-tag w1">● 必須</i></dt><dd>無いと、法律や決まりに反する・仕事が止まる・大きな損や事故になる</dd></div>
+<div><dt><i class="tp-tag w2">○ できれば</i></dt><dd>無くても進む。あると、後のもめ事ややり直しが減る</dd></div>
+<div><dt><i class="tp-tag w3">△ 場合による</i></dt><dd>当てはまる時だけ要る。どんな時かは、名前の上に書いてある</dd></div>
+</dl>
+<p>まとめて落とすと、この印ごとのフォルダに分かれています。</p>
+<p>「必須」は、はじめに開く「使い方」の1点だけです。契約書のひな形は、国の法律で決まった様式ではないので、「必須」はありません。使うかどうかは、弁護士に確かめて、使う人が決めます。</p>
+</div>
+
 <div class="tp-gr">
 <h3>はじめに開く紙<span>1点</span></h3>
 <p>どの紙を使うかを、弁護士に確かめる前に</p>
 <ul class="tp-dl">
-<li><a href="/files/forms/keiyaku-00-tsukaikata.docx" download="蓄電所の売買契約書_使い方.docx" data-cta="download" data-cta-target="keiyaku-00-tsukaikata"><span class="tp-pg"><img src="/img/forms/p/keiyaku-00-tsukaikata.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>蓄電所の売買契約書 使い方</b><small>どの紙がどの場面の物か、契約の前に決めておく10の事、【A】【B】の違い、だれに確かめるか、言葉の説明</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w1"><a href="/files/forms/keiyaku-00-tsukaikata.docx" download="蓄電所の売買契約書_使い方.docx" data-cta="download" data-cta-target="keiyaku-00-tsukaikata"><span class="tp-pg"><img src="/img/forms/p/keiyaku-00-tsukaikata.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w1">● 必須</i><em>場面に合わない紙を使わずに済みます</em></span><b>蓄電所の売買契約書 使い方</b><small>どの紙がどの場面の物か、契約の前に決めておく10の事、【A】【B】の違い、だれに確かめるか、言葉の説明</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
 </ul>
 </div>
 <div class="tp-gr">
 <h3>土地の契約<span>4点</span></h3>
 <p>蓄電所を建てる土地を、買う時と借りる時</p>
 <ul class="tp-dl">
-<li><a href="/files/forms/keiyaku-01-tochi-baibai.docx" download="土地1_蓄電所用地の売買契約書_解説つき.docx" data-cta="download" data-cta-target="keiyaku-01-tochi-baibai"><span class="tp-pg"><img src="/img/forms/p/keiyaku-01-tochi-baibai.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>土地1 蓄電所用地の売買契約書 解説つき</b><small>土地を買う時。条ごとの解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
-<li><a href="/files/forms/keiyaku-01-tochi-baibai-kinyu.docx" download="土地1_蓄電所用地の売買契約書_記入用.docx" data-cta="download" data-cta-target="keiyaku-01-tochi-baibai-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-01-tochi-baibai-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>土地1 蓄電所用地の売買契約書 記入用</b><small>同じ契約書の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
-<li><a href="/files/forms/keiyaku-02-tochi-kariru.docx" download="土地2_蓄電所用地の賃貸借・地上権設定契約書_解説つき.docx" data-cta="download" data-cta-target="keiyaku-02-tochi-kariru"><span class="tp-pg"><img src="/img/forms/p/keiyaku-02-tochi-kariru.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>土地2 蓄電所用地の賃貸借・地上権設定契約書 解説つき</b><small>土地を借りる時。条ごとの解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
-<li><a href="/files/forms/keiyaku-02-tochi-kariru-kinyu.docx" download="土地2_蓄電所用地の賃貸借・地上権設定契約書_記入用.docx" data-cta="download" data-cta-target="keiyaku-02-tochi-kariru-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-02-tochi-kariru-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>土地2 蓄電所用地の賃貸借・地上権設定契約書 記入用</b><small>同じ契約書の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-01-tochi-baibai.docx" download="土地1_蓄電所用地の売買契約書_解説つき.docx" data-cta="download" data-cta-target="keiyaku-01-tochi-baibai"><span class="tp-pg"><img src="/img/forms/p/keiyaku-01-tochi-baibai.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>土地を買う時だけ</em></span><b>土地1 蓄電所用地の売買契約書 解説つき</b><small>土地を買う時。条ごとの解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-01-tochi-baibai-kinyu.docx" download="土地1_蓄電所用地の売買契約書_記入用.docx" data-cta="download" data-cta-target="keiyaku-01-tochi-baibai-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-01-tochi-baibai-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>土地を買う契約書に、書き込む時だけ</em></span><b>土地1 蓄電所用地の売買契約書 記入用</b><small>同じ契約書の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-02-tochi-kariru.docx" download="土地2_蓄電所用地の賃貸借・地上権設定契約書_解説つき.docx" data-cta="download" data-cta-target="keiyaku-02-tochi-kariru"><span class="tp-pg"><img src="/img/forms/p/keiyaku-02-tochi-kariru.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>土地を借りる時だけ</em></span><b>土地2 蓄電所用地の賃貸借・地上権設定契約書 解説つき</b><small>土地を借りる時。条ごとの解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-02-tochi-kariru-kinyu.docx" download="土地2_蓄電所用地の賃貸借・地上権設定契約書_記入用.docx" data-cta="download" data-cta-target="keiyaku-02-tochi-kariru-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-02-tochi-kariru-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>土地を借りる契約書に、書き込む時だけ</em></span><b>土地2 蓄電所用地の賃貸借・地上権設定契約書 記入用</b><small>同じ契約書の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
 </ul>
 </div>
 <div class="tp-gr">
 <h3>蓄電所の契約（本体）<span>6点</span></h3>
 <p>建つ前・完成させて渡す・もう建っている、の3つの段で分かれます</p>
 <ul class="tp-dl">
-<li><a href="/files/forms/keiyaku-03-kenri.docx" download="本体1_権利等の売買契約書_解説つき.docx" data-cta="download" data-cta-target="keiyaku-03-kenri"><span class="tp-pg"><img src="/img/forms/p/keiyaku-03-kenri.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>本体1 権利等の売買契約書 解説つき</b><small>まだ建っていない蓄電所の、権利と資料を売る時。条ごとの解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
-<li><a href="/files/forms/keiyaku-03-kenri-kinyu.docx" download="本体1_権利等の売買契約書_記入用.docx" data-cta="download" data-cta-target="keiyaku-03-kenri-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-03-kenri-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>本体1 権利等の売買契約書 記入用</b><small>同じ契約書の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
-<li><a href="/files/forms/keiyaku-04-kansei-watashi.docx" download="本体2_完成させて渡す売買契約書_解説つき.docx" data-cta="download" data-cta-target="keiyaku-04-kansei-watashi"><span class="tp-pg"><img src="/img/forms/p/keiyaku-04-kansei-watashi.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>本体2 完成させて渡す売買契約書 解説つき</b><small>売主が自分の計画で建て、完成させて渡す時。条ごとの解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
-<li><a href="/files/forms/keiyaku-04-kansei-watashi-kinyu.docx" download="本体2_完成させて渡す売買契約書_記入用.docx" data-cta="download" data-cta-target="keiyaku-04-kansei-watashi-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-04-kansei-watashi-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>本体2 完成させて渡す売買契約書 記入用</b><small>同じ契約書の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
-<li><a href="/files/forms/keiyaku-05-dekiagari.docx" download="本体3_できあがった物の売買契約書_解説つき.docx" data-cta="download" data-cta-target="keiyaku-05-dekiagari"><span class="tp-pg"><img src="/img/forms/p/keiyaku-05-dekiagari.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>本体3 できあがった物の売買契約書 解説つき</b><small>もう建って、電力会社の線につながっている時。条ごとの解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
-<li><a href="/files/forms/keiyaku-05-dekiagari-kinyu.docx" download="本体3_できあがった物の売買契約書_記入用.docx" data-cta="download" data-cta-target="keiyaku-05-dekiagari-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-05-dekiagari-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>本体3 できあがった物の売買契約書 記入用</b><small>同じ契約書の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-03-kenri.docx" download="本体1_権利等の売買契約書_解説つき.docx" data-cta="download" data-cta-target="keiyaku-03-kenri"><span class="tp-pg"><img src="/img/forms/p/keiyaku-03-kenri.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>まだ建っていない蓄電所の時だけ</em></span><b>本体1 権利等の売買契約書 解説つき</b><small>まだ建っていない蓄電所の、権利と資料を売る時。条ごとの解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-03-kenri-kinyu.docx" download="本体1_権利等の売買契約書_記入用.docx" data-cta="download" data-cta-target="keiyaku-03-kenri-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-03-kenri-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>権利の契約書に、書き込む時だけ</em></span><b>本体1 権利等の売買契約書 記入用</b><small>同じ契約書の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-04-kansei-watashi.docx" download="本体2_完成させて渡す売買契約書_解説つき.docx" data-cta="download" data-cta-target="keiyaku-04-kansei-watashi"><span class="tp-pg"><img src="/img/forms/p/keiyaku-04-kansei-watashi.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>売主が完成させて渡す時だけ</em></span><b>本体2 完成させて渡す売買契約書 解説つき</b><small>売主が自分の計画で建て、完成させて渡す時。条ごとの解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-04-kansei-watashi-kinyu.docx" download="本体2_完成させて渡す売買契約書_記入用.docx" data-cta="download" data-cta-target="keiyaku-04-kansei-watashi-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-04-kansei-watashi-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>完成させて渡す契約書に、書き込む時だけ</em></span><b>本体2 完成させて渡す売買契約書 記入用</b><small>同じ契約書の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-05-dekiagari.docx" download="本体3_できあがった物の売買契約書_解説つき.docx" data-cta="download" data-cta-target="keiyaku-05-dekiagari"><span class="tp-pg"><img src="/img/forms/p/keiyaku-05-dekiagari.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>もう建っている蓄電所の時だけ</em></span><b>本体3 できあがった物の売買契約書 解説つき</b><small>もう建って、電力会社の線につながっている時。条ごとの解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-05-dekiagari-kinyu.docx" download="本体3_できあがった物の売買契約書_記入用.docx" data-cta="download" data-cta-target="keiyaku-05-dekiagari-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-05-dekiagari-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>できあがった物の契約書に、書き込む時だけ</em></span><b>本体3 できあがった物の売買契約書 記入用</b><small>同じ契約書の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
 </ul>
 </div>
 <div class="tp-gr">
 <h3>市場に参加して動いている時<span>2点</span></h3>
 <p>需給調整市場などで、もう売上が出ている蓄電所</p>
 <ul class="tp-dl">
-<li><a href="/files/forms/keiyaku-06-untenchu-tokuyaku.docx" download="本体3に足す_運転中の特約_解説つき.docx" data-cta="download" data-cta-target="keiyaku-06-untenchu-tokuyaku"><span class="tp-pg"><img src="/img/forms/p/keiyaku-06-untenchu-tokuyaku.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>本体3に足す 運転中の特約 解説つき</b><small>売上と費用の分け方、市場の登録の引き継ぎ。本体3に足す紙。解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
-<li><a href="/files/forms/keiyaku-06-untenchu-tokuyaku-kinyu.docx" download="本体3に足す_運転中の特約_記入用.docx" data-cta="download" data-cta-target="keiyaku-06-untenchu-tokuyaku-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-06-untenchu-tokuyaku-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><b>本体3に足す 運転中の特約 記入用</b><small>同じ特約の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-06-untenchu-tokuyaku.docx" download="本体3に足す_運転中の特約_解説つき.docx" data-cta="download" data-cta-target="keiyaku-06-untenchu-tokuyaku"><span class="tp-pg"><img src="/img/forms/p/keiyaku-06-untenchu-tokuyaku.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>もう市場に出ている時だけ</em></span><b>本体3に足す 運転中の特約 解説つき</b><small>売上と費用の分け方、市場の登録の引き継ぎ。本体3に足す紙。解説つき</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
+<li class="w3"><a href="/files/forms/keiyaku-06-untenchu-tokuyaku-kinyu.docx" download="本体3に足す_運転中の特約_記入用.docx" data-cta="download" data-cta-target="keiyaku-06-untenchu-tokuyaku-kinyu"><span class="tp-pg"><img src="/img/forms/p/keiyaku-06-untenchu-tokuyaku-kinyu.webp" width="360" height="425" alt="" loading="lazy" decoding="async"></span><span><span class="tp-tags"><i class="tp-tag w3">△ 場合による</i><em>運転中の特約に、書き込む時だけ</em></span><b>本体3に足す 運転中の特約 記入用</b><small>同じ特約の、解説の無い版</small></span><span class="tp-go"><span class="tp-kind">Word</span>落とす ↓</span></a></li>
 </ul>
 </div>
 

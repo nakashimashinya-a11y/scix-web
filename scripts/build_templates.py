@@ -167,7 +167,7 @@ OMOMI = {
     "できれば": ("○", "w2", "2_できれば", "無くても進む。あると、後のもめ事ややり直しが減る"),
     "場合による": ("△", "w3", "3_場合による", "当てはまる時だけ要る。どんな時かは、名前の上に書いてある"),
 }
-MAZU_MAX, KUMI_MAX = 4, 7
+MAZU_MAX, KUMI_MAX = 5, 7
 FOLD_MAX, MIERU_MAX = 7, 6000   # 1つの組で畳む章の数・開いた時に見える字の数
 
 # 重み・組・帯のある頁にだけ足す（無い頁の HTML を変えない）
@@ -183,6 +183,7 @@ CSS_OMOMI = """
 .tp-mazu.n2 ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tp-mazu.n4 ul{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tp-mazu.n1 ul{grid-template-columns:minmax(0,1fr)}
+@media(min-width:601px){.tp-mazu.n5 ul{grid-template-columns:repeat(6,minmax(0,1fr))}.tp-mazu.n5 li{grid-column:span 2}.tp-mazu.n5 li:nth-child(n+4){grid-column:span 3}}
 .tp-mazu li{margin:0;padding:0;list-style:none}
 .article-body .tp-mazu a{display:flex;flex-direction:column;height:100%;border:0;color:#1F2A48;font-weight:400;text-decoration:none}
 .article-body .tp-mazu .tp-pg{aspect-ratio:auto;height:172px;border-width:2px}
@@ -195,7 +196,6 @@ CSS_OMOMI = """
 .article-body .tp-mazu.n1 .tp-pg{grid-row:1/3}
 .tp-mazu.n1 .tp-btn{justify-self:start;min-width:240px}
 .tp-mazu a:hover .tp-btn{background:#9C4306}
-.article-body .tp-rest{margin:0;padding:10px 24px 12px;border-top:1px solid #DCE3EF;background:var(--acc-soft);font-size:14px;line-height:1.7;color:#1F2A48}
 .tp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin:0 0 14px}
 .article-body .tp-bar h2{margin:0!important;font-size:23px!important}
 .article-body .tp-bar a{padding:7px 16px;border:1.5px solid var(--acc-2);border-radius:999px;background:#fff;color:var(--acc-2);font-size:14px;font-weight:800;line-height:1.5;text-decoration:none}
@@ -210,7 +210,7 @@ CSS_OMOMI = """
 .article-body .tp-gr h3{display:flex;align-items:baseline;gap:10px;margin:0 0 2px;font-size:20px;font-weight:900;line-height:1.45}
 .tp-gr h3 span{font-size:14px;font-weight:800;color:var(--acc-2)}
 .article-body .tp-gr>p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#4A5568}
-.tp-gr>p,.tp-tags em,.tp-mz small,.tp-rest{word-break:auto-phrase;text-wrap:pretty}
+.tp-gr>p,.tp-tags em,.tp-mz small{word-break:auto-phrase;text-wrap:pretty}
 .tp-gr .tp-dl{margin:0}
 .article-body .tp-gr .tp-dl a{grid-template-columns:68px minmax(0,1fr) auto;gap:4px 16px;padding:9px 18px 9px 22px;background:#FBFCFE}
 .article-body .tp-gr .tp-dl a:hover{background:var(--acc-soft)}
@@ -233,7 +233,6 @@ CSS_OMOMI = """
 .article-body .tp-mazu a,.article-body .tp-mazu.n1 a{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 14px;padding:14px 0}.tp-mazu.n1 .tp-btn{justify-self:stretch;min-width:0}
 .article-body .tp-mazu .tp-pg{grid-row:1/3;align-self:start;height:98px}.article-body .tp-mazu .tp-pg u{right:3px;bottom:3px;padding:0 6px;font-size:11px}
 .tp-mz{margin:0 0 8px}.tp-mz b{font-size:16.5px}.tp-mz small{font-size:13.5px;line-height:1.6}.tp-btn{margin-top:0;padding:7px 10px;font-size:14.5px}
-.article-body .tp-rest{padding:10px 16px 12px;font-size:13.5px}
 .article-body .tp-bar h2{font-size:20px!important}.tp-omomi{padding:10px 12px}.tp-omomi dd{font-size:13px;line-height:1.55}
 .article-body .tp-gr .tp-dl a{grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:11px 12px 11px 16px}.article-body .tp-gr .tp-dl .tp-pg{grid-row:1/3;width:40px}
 .article-body .tp-gr .tp-dl .w1 a{padding:13px 12px 13px 10px}.article-body .tp-gr .tp-dl .w1 .tp-pg{width:52px}
@@ -370,15 +369,19 @@ def omomi_errs(d: dict) -> list:
             errs.append(f"@mazu の物が @files に無い: {m['path']}")
         elif not m["why"]:
             errs.append(f"@mazu に、なぜ要るかが無い: {os.path.basename(m['path'])}")
+    # 棚と頁の「まずこれだけ」と、下の一覧の「● 必須」は、同じ物を同じ順に（棚は「まず『必須』だけを選んでください」と言う・2026-12-28）
+    must, first = [f["path"] for f in d["files"] if f["omomi"] == "必須"], [m["path"] for m in d["mazu"] if m["f"]]
+    if must != first and not errs:
+        name = lambda xs: "・".join(os.path.basename(x) for x in xs) or "無し"  # noqa: E731
+        errs.append(f"「まずこれだけ」と「必須」が合わない（物か順）: @mazu＝{name(first)} ／ 必須＝{name(must)}")
     return errs
 
 
 def omomi_notes(d: dict) -> list:
-    """止めないが、書いた人に知らせる事（重みの付け忘れ・必須でない物が「まずこれだけ」に入っている）。"""
+    """止めないが、書いた人に知らせる事（重みの付け忘れ）。「まずこれだけ」と必須のずれは omomi_errs が止める。"""
     if not d["weighted"]:
         return ["@omomi があるのに、重みの付いた物が無い（言葉の意味は出ない）"] if any(k == "@omomi" for k, _ in d["sections"]) else []
-    out = [f"重みの無い物がある: {os.path.basename(f['path'])}" for f in d["files"] if not f["omomi"]]
-    return out + [f"@mazu に、必須でない物がある: {os.path.basename(m['path'])}（{m['f']['omomi']}）" for m in d["mazu"] if m["f"] and m["f"]["omomi"] not in ("必須", "")]
+    return [f"重みの無い物がある: {os.path.basename(f['path'])}" for f in d["files"] if not f["omomi"]]
 
 
 def read_motto(sections: list) -> tuple[list, list]:
@@ -563,7 +566,7 @@ def dot(f: dict) -> str:
 
 
 def mazu_html(d: dict) -> str:
-    """頭の帯「急ぐ人は、この○点だけ」。帯に無い必須があれば、その数を必ず言う（ここに無い物は要らない、と読ませない）。
+    """頭の帯「急ぐ人は、この○点だけ」。帯の物は、下の一覧の「● 必須」と同じ（違えば omomi_errs が止める）。
     section でなく div で囲う（theme.css が、section の中の並びのリンクに下線を引く）。"""
     ms = [m for m in d["mazu"] if m["f"]]
     if not ms:
@@ -571,10 +574,7 @@ def mazu_html(d: dict) -> str:
     lis = "\n".join(
         f'<li>{a_dl(m["f"], "download-first")}{pic(m["f"], False)}<span class="tp-mz"><b>{e(no_ext(m["f"]))}</b><small>{e(m["why"])}</small></span>'
         f'<span class="tp-btn">{KIND.get(m["f"]["ext"], "")} を落とす ↓</span></a></li>' for m in ms)
-    inside = {m["path"] for m in ms}
-    rest = sum(f["omomi"] == "必須" and f["path"] not in inside for f in d["files"])
-    more = f'\n<p class="tp-rest">{tag("必須")} は、ほかに{rest}点あります。その場面が来たら、下の一覧から落としてください。</p>' if rest else ""
-    return f'<div class="tp-mazu n{min(len(ms), MAZU_MAX)}" role="region" aria-labelledby="mazu">\n<h2 id="mazu">急ぐ人は、この<b>{len(ms)}点</b>だけ</h2>\n<ul>\n{lis}\n</ul>{more}\n</div>\n\n'
+    return f'<div class="tp-mazu n{min(len(ms), MAZU_MAX)}" role="region" aria-labelledby="mazu">\n<h2 id="mazu">急ぐ人は、この<b>{len(ms)}点</b>だけ</h2>\n<ul>\n{lis}\n</ul>\n</div>\n\n'
 
 
 def kumi_html(d: dict, note: str) -> str:
