@@ -198,7 +198,9 @@ const NO = ['/', '/en', '/zh', '/contact', '/sell-form', '/column-' + wasOff[0],
   .filter((u) => u && (u.length < 4 || fs.existsSync(path.join(ROOT, u.slice(1).split('?')[0] + '.html')) || fs.existsSync(path.join(ROOT, u.slice(1).split('?')[0], 'index.html'))));
 for (const url of YES) {
   if (!mine()) continue;
-  const p = await page(); await p.go(BASE + url); const s = await p.eval(STATE); const at = `[${url}] `;
+  const p = await page(); await p.go(BASE + url);
+  for (let i = 0; i < 50 && !(await p.eval(`!!document.querySelector('.mks:not(.mks-m) article.sc')`)); i++) await sleep(200);   // Mac が混んでいると 1.2 秒では描き終わらない。出るはずの頁だけ、長くて10秒待つ（2026-12-27）
+  const s = await p.eval(STATE); const at = `[${url}] `;
   ok(at + '帯が1つ・カード4枚・見出し・一覧へのリンク', s.n === 1 && s.cards === 4 && s.head === 'いま売りに出ている蓄電所' && s.more, JSON.stringify(s));
   ok(at + '本文の後・下の帯の前', s.afterH1 && s.beforeFooter, JSON.stringify(s));
   ok(at + '価格の字が無い・入れ物は data-placement=strip', !s.price && s.placement === 'strip', JSON.stringify(s));
