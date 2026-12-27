@@ -217,7 +217,7 @@ details.sim-open[open] .sim-open-i .c{display:inline}
 html[lang^="zh"] .sim-row button,html[lang^="zh"] .sim-tool.diff .sim-row button{grid-template-columns:4.1em minmax(0,1fr) 6.3em}
 html[lang="en"] .sim-row .nm{font-size:12px}html[lang="en"] .sim-row button,html[lang="en"] .sim-tool.diff .sim-row button{grid-template-columns:5.6em minmax(0,1fr) 5em}
 .sim-detail{padding:11px 9px 12px}.sim-detail .t{font-size:16px}
-ol.sim-cols{gap:1px}.sim-cols b{margin:0 -14px;font-size:12px;letter-spacing:-.02em;visibility:hidden;white-space:nowrap}.sim-cols li.k b{visibility:visible}.sim-cols em{font-size:12px;white-space:nowrap}.sim-cols em span{display:none}.sim-cols small{margin:0 -6px;font-size:12px;letter-spacing:-.04em}html[lang="en"] .sim-cols em{font-size:12px;letter-spacing:-.05em}.sim-cols .p{height:130px}.sim-cols button{padding:3px 0}
+ol.sim-cols{gap:1px}.sim-cols b{margin:0 -14px;font-size:12px;letter-spacing:-.02em;visibility:hidden;white-space:nowrap}.sim-cols li.k b{visibility:visible}.sim-cols em{font-size:12px;white-space:nowrap}.sim-cols em span{display:none}.sim-cols small{margin:0 -6px;font-size:12px;letter-spacing:-.04em}.sim-cols li:first-child small{transform:translateX(-5px)}.sim-cols li:nth-child(2) small{transform:translateX(3px)}html[lang="en"] .sim-cols em{font-size:12px;letter-spacing:-.05em}.sim-cols .p{height:130px}.sim-cols button{padding:3px 0}
 .sim-detail .go>span{flex:1 1 100%}.sim-detail .go .sim-btn{flex:1 1 0;padding:6px 8px}
 }
 /* --- 札の頁の頭と幅（column-bess-earnings*） --- */

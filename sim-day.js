@@ -20,7 +20,7 @@
     function dayVal(yen) { return fm(C.sv, { v: tenth(yen) }).replace('¥−', '−¥'); }
     function moneyMan(man) { var s = man < 0 ? '−' : ''; return C.lang === 'en' ? s + '¥' + (Math.abs(man) / 100).toFixed(2) + 'M' : s + grp(man) + C.unit; }
     function yen(e) { return (e < 0 ? '−' : '') + fm(C.yen, { n: grp(e) }); }
-    function nb(t) { return (t.match(/.+?(?:・| · |$)/g) || []).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join(''); }      // 折れる所を、句の切れ目だけにする
+    function nb(t) { return (t.match(/.+?(?:・| · |$)/g) || []).map(function (x) { return '<span>' + esc(x.replace(/ · $/, '\u00a0·\u00a0')) + '</span>'; }).join(''); }      // 折れる所を、句の切れ目だけにする
     function pd(iso) { var q = iso.split('-'); return { y: +q[0], m: +q[1], d: +q[2] }; }
     function wd(iso) { var p = pd(iso); return (new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay() + 6) % 7; }
     function dt(iso, s) { var p = pd(iso); return fm(s, { y: p.y, m: p.m, d: p.d, w: C.wd[wd(iso)], MM: C.MM[p.m - 1], mm: C.MM[p.m - 1].slice(0, 3) }); }
@@ -317,7 +317,7 @@
       var y = isY(), f = K.fills(M, j), foc = document.activeElement, fj = foc && foc.classList && foc.classList.contains('cb') ? foc.getAttribute('data-j') : null, F = plain() ? null : raw, z = none();
       hov = -1; if (mode === 2 && B) price0();
       board(y);
-      $('.dy-cap').textContent = mode === 2 ? C.bcap : C.cap; $('.dy-sub').innerHTML = K.nb(mode === 2 ? C.bsub : K.fm(C.sub, { k: st.m === PRE[0] ? C.k_all : C.k_some }));
+      $('.dy-cap').textContent = mode === 2 ? C.bcap : mode ? C.mcap : C.cap; $('.dy-sub').innerHTML = K.nb(mode === 2 ? C.bsub : K.fm(C.sub, { k: st.m === PRE[0] ? C.k_all : C.k_some }));
       $('.sim-ans').innerHTML = z ? '<p class="a">' + K.esc(C.nomk) + '</p>' : mode === 2 ? K.bidAns(B, bt(), a, bid.q, bid.x) : mode ? K.monHTML(M, a, F) : K.ansHTML(M, j, a, idx.last, y, F);
       R.classList.toggle('mon', mode === 1); one.hidden = !!mode || z; mon.hidden = mode !== 1 || z; own.hidden = mode !== 2; all.hidden = mode === 2 || z;
       if (mode === 2) drawBid();
