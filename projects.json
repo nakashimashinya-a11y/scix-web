@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-27",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 294,
+  "projectCount": 293,
   "projects": [
     {
       "id": "HV-824",
@@ -4491,23 +4491,6 @@
       "scheme": "権利譲渡",
       "firstSeen": "2026-09-05",
       "updatedAt": "2026-10-12"
-    },
-    {
-      "id": "SHV-329",
-      "area": "九州",
-      "pref": "福岡県",
-      "voltage": "特別高圧",
-      "mw": 47.75,
-      "mwh": null,
-      "cod": "2029年度",
-      "codYm": "2029-08",
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "権利譲渡",
-      "firstSeen": "2026-09-05",
-      "updatedAt": "2026-12-12"
     },
     {
       "id": "HV-328",
