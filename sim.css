@@ -363,13 +363,15 @@ html[lang="en"] .dy-ch{grid-template-columns:86px minmax(0,1fr)}
 .sim-dy svg .pa{fill:#0F766E;fill-opacity:.1}
 .sim-dy .sim-keys .ln{width:16px;height:0;border-radius:0;border-top:2.5px solid #0F766E;vertical-align:4px}
 .dy-ch .cur{position:absolute;top:-2px;bottom:0;width:calc(100%/48);box-sizing:border-box;border:2px solid #0B1530;border-radius:3px;pointer-events:none}
+/* 選んだ所の額（青い札・①の選んだ月と同じ）。30分の棒・色の表のます・値段ごとの棒の、すぐ上に出す */
+.sim-dy .tg{position:absolute;z-index:3;box-sizing:border-box;height:24px;margin-bottom:4px;padding:0 7px;border-radius:7px;background:var(--sim-blue);color:#fff;font-size:15px;line-height:24px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
+.sim-dy .gn{position:absolute;inset:0;pointer-events:none}
 .sim-dy .hx{position:relative;height:17px;font-size:12px;line-height:17px;color:#4A5568}
 .sim-dy .hx i{position:absolute;top:1px;font-style:normal;transform:translateX(-50%);white-space:nowrap}
 .sim-dy .hx .h0{transform:none}.sim-dy .hx .h24{transform:translateX(-100%)}
 .sim-dy .px .e{transform:translateX(-85%)}
 .sim-dy :is(.dy-slot,.dy-gslot){display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:0 14px;box-sizing:border-box;min-height:32px;margin:5px 0 6px;padding:3px 11px;border-radius:8px;background:var(--sim-soft);font-size:13.5px;line-height:1.45;color:#0B1530}
 .sim-dy :is(.dy-slot,.dy-gslot) .t{font-weight:900;font-variant-numeric:tabular-nums}
-.sim-dy :is(.dy-slot,.dy-gslot) .e b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
 .sim-dy .dy-slot small{font-size:12px;font-weight:700;color:var(--sim-blue)}
 .sim-dy .dy-wx{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:3px;font-size:12.5px;line-height:1.6;color:#4A5568}
 .sim-dy .dy-wx b{color:#24304A}
@@ -387,7 +389,7 @@ html[lang^="zh"] .gt{grid-template-columns:74px minmax(0,1fr) 164px}
 .gb i{position:relative}
 .gb s{position:absolute;left:0;top:2px;bottom:2px;display:block;width:calc((100% - 68px)*var(--w));background:#DFA9CB;border-radius:0 3px 3px 0;text-decoration:none}
 .gb .on s{background:#B0247E}
-.gb b{position:relative}.gb b.mi{color:#B42318}
+.gb b{position:relative}.gb .on b{margin-right:-4px;padding:0 4px;border-radius:4px;background:var(--sim-blue);color:#fff}.gb i:not(.on) b.mi{color:#B42318}
 :is(.dy-mon,.dy-bid)>.sim-keys{margin-top:7px}
 .sim-dy .dy-gslot{margin-top:2px}
 .bd.gt{grid-template-columns:64px minmax(0,1fr) 138px}
@@ -407,11 +409,11 @@ html[lang="en"] .bd.gt{grid-template-columns:52px minmax(0,1fr) 124px}html[lang^
 .bh{display:grid;grid-template-columns:34px minmax(0,1fr)}
 .bh .by{position:relative;font-size:12px;line-height:1}.bh .by i{position:absolute;right:5px;font-style:normal;color:#4A5568;transform:translateY(-50%)}.bh .by i:first-child{transform:none}.bh .by i:last-child{transform:translateY(-100%)}
 .sim-dy :is(.bh,.bm) svg{display:block;width:100%;height:104px;max-width:none;margin:0;border:0;border-radius:0;background:none}
-.bm{cursor:pointer}
+.bm{position:relative;cursor:pointer}.sim-dy .bm .gn{inset:0 0 auto;height:104px}.sim-dy .bm{padding-top:26px}.sim-dy .bm .gn{top:26px}
 .bh .hx i:nth-child(even){display:none}
 .sim-dy .bn{margin:4px 0;font-size:12.5px;color:#4A5568}
 /* 左の列: 日と月・値段のつまみ */
-.dy-when>div+div{margin-top:9px}.sim-dy .dy-when .sim-lb{margin-bottom:4px}
+.dy-when>div+div{margin-top:8px}
 figure.sim-dy .sim-pk .sim-pick select{width:100%;min-height:38px;border:1.5px solid #CBD5E1;border-radius:9px;font-size:14px}
 .dy-gx .sim-lb{display:flex;align-items:baseline;flex-wrap:wrap}.sim-dy .dy-gx .sim-lb small{margin:0;font-size:12px;font-weight:600;letter-spacing:-.03em}.dy-gx .px-v{margin-left:auto;font-size:20px;line-height:1.1;font-weight:900;color:#0B1530;font-variant-numeric:tabular-nums}
 .px-r{display:flex;align-items:center;gap:8px}
@@ -426,20 +428,20 @@ figure.sim-dy .sim-pk .sim-pick select{width:100%;min-height:38px;border:1.5px s
 .sim-dy .sim-ch{gap:5px}.sim-dy .sim-ch button{min-height:34px}}
 @media(min-width:768px) and (max-width:1023px){.dy-ch{height:330px;flex:none}}
 /* 日・管区・市場を替えて見本や天気の行の数が替わっても、図の高さが替わらないように、行の場所を取っておく */
-@media(min-width:768px){.sim-dy .dy-one .sim-keys{min-height:42px;align-content:start}.sim-dy .dy-wx{min-height:40px;align-content:start}}
+.sim-dy .dy-ft .sim-keys{min-height:0}
+@media(min-width:768px){.sim-dy .dy-ft{min-height:85px}}
 @media(min-width:768px) and (max-width:1439px){.sim-dy .dy-slot{min-height:50px}}
-@media(min-width:768px) and (max-width:1279px){.sim-dy .dy-one .sim-keys{min-height:62px}.sim-dy .dy-wx{min-height:60px}}
+@media(min-width:768px) and (max-width:1279px){.sim-dy .dy-ft{min-height:125px}}
 @media(max-width:767px){
 .sim-dy .sim-a1{order:0}.sim-on .sim-dy .dy-loss{order:0;margin:0 2px 8px;font-size:13px}
-.sim-dy>.sim-pk>.dy-when{order:1;display:flex;gap:8px;margin:0 0 8px}.dy-when>div{flex:1 1 50%;min-width:0}.dy-when>div+div{margin:0}.sim-dy .dy-when .sim-lb{display:none}
-.sim-dy .sim-month button{flex-basis:36px}figure.sim-dy .sim-pk .sim-month select{padding:0 2px;font-size:13px;text-align:center;text-align-last:center}
+.sim-dy>.sim-pk>.dy-when{order:1;margin:0 0 8px}
 .sim-dy>.sim-pk>:is(.dy-gk,.dy-gx){order:2;margin:0 0 8px}
 figure.sim-dy:not(.sim-rd)>.sim-pk>.dy-gv{order:4;margin:4px 0 8px}.sim-dy>.dy-sum{order:6}
 figure.sim-dy .dy-gx>.sim-lb{display:flex}figure.sim-dy .sim-pk .sim-pick select{min-height:46px}
 html[lang] .sim-dy .sim-keys{min-height:0}html[lang="en"] .sim-dy .dy-slot{height:88px}
 .dy-ch,html[lang="en"] .dy-ch{grid-template:250px 17px / minmax(0,1fr)}.dy-ch>span,.dy-ch .yx b{display:none}
 .dy-ch .yx{position:absolute;z-index:1;pointer-events:none;inset:0 auto 17px 0}
-.dy-ch .yx i{left:1px;right:auto;padding:0 3px;color:#24304A;font-weight:600;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff;transform:translateY(-100%)}.dy-ch .yx i.tp{transform:none}
+.dy-ch .yx i{left:1px;right:auto;padding:0 3px;color:#24304A;font-weight:600;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff;transform:translateY(-100%)}.dy-ch .yx i.hi:not(.tp){transform:translateY(-100%)}.dy-ch .yx i.tp{transform:none}
 .dy-ch .yx i:last-child,.sim-dy .hx i:nth-child(even){display:none}
 .sim-dy :is(.dy-slot,.dy-gslot){gap:0 10px;height:68px}.sim-dy .dy-bid .dy-gslot{height:auto;min-height:50px}
 .gt,html[lang="en"] .gt,html[lang^="zh"] .gt{--h:15px;grid-template-columns:auto minmax(0,1fr) auto;gap:0 4px}

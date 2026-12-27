@@ -246,7 +246,7 @@ def month_box(lang, months, cur):
     w = W[lang]
     opts = "".join('<option value="%s"%s>%s</option>' % (m, " selected" if m == cur else "", esc(ym_label(m, lang, True))) for m in months)
     return ('<div class="sim-month"><button type="button" class="sim-prev" aria-label="%s">◀</button><select class="sim-ym" aria-label="%s">%s</select>'
-            '<button type="button" class="sim-next" aria-label="%s">▶</button></div>' % (attr(w["prev"]), attr(w["month"]), opts, attr(w["next"])))
+            '<button type="button" class="sim-next" aria-label="%s"%s>▶</button></div>' % (attr(w["prev"]), attr(w["month"]), opts, attr(w["next"]), " disabled" if cur == months[-1] else ""))
 
 
 # ---------------------------------------------------------------- 数（sim-earn.js の calc と同じ式）
