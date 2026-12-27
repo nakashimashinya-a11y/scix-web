@@ -9,6 +9,7 @@
 //      指（hover なし）と畳んだメニュー＝1回目の押下で開き（頁は移らない）・2回目で頁へ
 //      キーボード＝Enter は頁へ・↓ で開いて最初のリンクへ・Esc で閉じて札へ戻る・aria-expanded が開閉に合う
 //  ・読み物の頁の、幅 1000px 未満の帯の入口「売り案件」（2b・2026-12-24）: 出す頁と出さない頁・320〜999px で ロゴ → 国旗 → 入口 → 三本線 が重ならず1行・1000px から出ない・帯の高さは同じ・行き先と印（headerlink・site-headerlink）
+//  ・三本線の押せる所 44×44、英字の Google の字が届かない時の英語の広い帯（2c・2026-12-27）
 //  ・話題の帯の頁の対応（7i の TOPIC_COL）: 税の連載 COLUMN 57 の全部の頁・前からの2つの話題・渡さない頁
 import http from 'node:http';
 import fs from 'node:fs';
@@ -258,6 +259,21 @@ for (const [lg, url] of [['ja', '/'], ['en', '/en']]) {
     ok(`[入口 ${lg}] メニューを開くと、入口はメニューの下に隠れる（三本線は押せる）`, await p.eval(`(() => { const c = (e) => { const b = e.getBoundingClientRect(); return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); }; const a = document.querySelector('.scix-hl'), g = document.getElementById('scix-header-burger'); return !a.contains(c(a)) && g.contains(c(g)); })()`));
     await p.close();
   }
+}
+
+// ---- 2c. 三本線の押せる所は 44×44（見た目は 28×20・隣の国旗や「売り案件」に重ならない）・英字の Google の字が届かない時も、英語の広い帯で札がログインの印の下に潜らない（2026-12-27） ----
+for (const url of ['/', '/en', '/zh', '/column-jcstar', '/en/column-jcstar']) for (const w of [320, 359, 360, 390, 768, 1100]) {
+  const p = await page({ w, h: 700, mobile: w < 500 }); await p.go(BASE + url);
+  const m = await p.eval(`(() => { const b = document.getElementById('scix-header-burger'), q = b.getBoundingClientRect(), hit = (x, y) => { const e = document.elementFromPoint(x, y); return !!e && b.contains(e); };
+    let l = q.left, r = q.right, t = q.top, d = q.bottom; const y = q.top + 10, x = q.left + 14; while (hit(l - .5, y)) l -= .5; while (hit(r + .5, y)) r += .5; while (hit(x, t - .5)) t -= .5; while (hit(x, d + .5)) d += .5;
+    const n = [...document.querySelectorAll('.scix-lang a, .scix-hl')].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().right); return { w: r - l, h: d - t, look: q.width + 'x' + q.height, gap: l - Math.max(...n) }; })()`);
+  ok(`[三本線 ${url} ${w}px] 押せる所 44×44・見た目 28×20・隣に重ならない`, m.w >= 43.5 && m.h >= 43.5 && m.look === '28x20' && m.gap >= 0, JSON.stringify(m));
+  await p.close();
+}
+for (const url of ['/en', '/en/research', '/en/contact']) for (const signed of [false, true]) for (const w of [1101, 1200, 1280, 1360]) {
+  const p = await page({ w, h: 700, signed }); await p.S('Network.enable'); await p.S('Network.setBlockedURLs', { urls: ['*fonts.googleapis.com*', '*fonts.gstatic.com*'] }); await p.go(BASE + url);
+  const m = await p.eval(MEASURE); ok(`[字が届かない ${url} ${w}px ${signed ? 'ログイン中' : 'ログイン前'}] 並び・はみ出し・折れ`, m.bad.length === 0 && m.scrollW <= m.W, m.bad.join(' / '));
+  await p.close();
 }
 
 // ---- 3. 市場リサーチの入口の頁（/research・/en/research）: 言葉の対・畳んだメニューは全部閉じて始まる・札の題が語の途中で折れない ----

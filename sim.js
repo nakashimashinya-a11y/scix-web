@@ -1,9 +1,8 @@
 /* 売上ラボの8頁に共通の動き（2026-12-27）。
    1. 選んだ管区と月（と、市場・ネガポジ・見る額）を、ほかの札（頁）へ引き継ぐ: 住所の ?area=tokyo&ym=2026-11 → この訪問の間の控え（sessionStorage・タブを閉じれば消える）→ 図。
       管区の控えの鍵は earn-road.js（頁の終わりの帯）と同じ scix-earn-area。無い管区・無い月は、黙って図の今の形のまま。
-   2. スマホ（横767以下）の引き出し: 下の帯「条件を変える」で条件の板を下から出す。開いている間も、画面の上に答えが見える。
-   3. 年表の過ぎた予定を隠す。
-   4. 道の札を、いまいる札が見える所へ寄せる。
+   2. 市場リサーチの頁の条件の板（.sim-bd）: スマホ（横767以下）では、下の帯「条件を変える」で下から出す。売上ラボの頁は使わない。
+   3. 過ぎた予定を隠す。
    図の台本は替えない: 図の「管区の札」「月の選ぶ所」を外から押すだけ。①と③の道具（sim-earn.js・sim-day.js）は window.SIM を使う。 */
 (function () {
   'use strict';
@@ -54,8 +53,8 @@
     return '';
   }
   var applying = false;
-  function monthSel(fig) { return fig.querySelector(':is(.sim-panel,.sim-bd) :is(select.sm-sel,select.sm)'); }
-  function areaBtns(fig) { var b = fig.querySelectorAll(':is(.sim-panel,.sim-bd) :is(button.ar,button.ab)'); return b.length >= 9 ? b : null; }
+  function monthSel(fig) { return fig.querySelector(':is(.sim-panel,.sim-bd,.sim-pk) :is(select.sm-sel,select.sm)'); }
+  function areaBtns(fig) { var b = fig.querySelectorAll(':is(.sim-panel,.sim-bd,.sim-pk) :is(button.ar,button.ab)'); return b.length >= 9 ? b : null; }
   function setMonth(fig, ym) {
     var s = monthSel(fig);
     if (!s) return;
@@ -68,7 +67,7 @@
   function setArea(fig, a) {
     var b = areaBtns(fig);
     if (b && b[a] && b[a].getAttribute('aria-pressed') !== 'true') b[a].click();
-    var s = fig.querySelector(':is(.sim-panel,.sim-bd) select.sa');
+    var s = fig.querySelector(':is(.sim-panel,.sim-bd,.sim-pk) select.sa');
     if (s && s.options.length === 9 && s.selectedIndex !== a) { s.selectedIndex = a; s.dispatchEvent(new Event('change', { bubbles: true })); }
   }
   function figs() { return document.querySelectorAll('figure.c56fig:not([data-sim-tool],[data-sim-day])'); }
@@ -77,7 +76,7 @@
     applying = true;
     try {
       figs().forEach(function (f) {
-        if (!f.querySelector('.sim-panel,.sim-bd')) return;
+        if (!f.querySelector('.sim-panel,.sim-bd,.sim-pk')) return;
         if (st.area >= 0) setArea(f, st.area);
         if (st.ym) setMonth(f, st.ym);
       });
@@ -86,7 +85,7 @@
   // 読み手が図で選んだ物を覚える
   document.addEventListener('click', function (e) {
     if (applying) return;
-    var t = e.target.closest ? e.target.closest(':is(.sim-panel,.sim-bd) button') : null;
+    var t = e.target.closest ? e.target.closest(':is(.sim-panel,.sim-bd,.sim-pk) button') : null;
     var f = t && t.closest('figure.c56fig:not([data-sim-tool],[data-sim-day])');
     if (!f) return;
     var b = areaBtns(f), i = b ? Array.prototype.indexOf.call(b, t) : -1;
@@ -96,12 +95,14 @@
   document.addEventListener('change', function (e) {
     if (applying || !e.target.closest) return;
     var f = e.target.closest('figure.c56fig:not([data-sim-tool],[data-sim-day])');
-    if (!f || !e.target.closest('.sim-panel,.sim-bd')) return;
+    if (!f || !e.target.closest('.sim-panel,.sim-bd,.sim-pk')) return;
     if (e.target === monthSel(f)) SIM.set({ ym: ymOf(e.target.options[e.target.selectedIndex]) });
     if (e.target.matches('select.sa') && e.target.options.length === 9) SIM.set({ area: e.target.selectedIndex });
   });
   SIM.apply = apply;                                                  // 図を1枚ずつ見せる頁（市場リサーチの入口）が、図を替えた時に呼ぶ
   if (figs().length) apply();
+  // 市場・待機・見る額の選びを受け取れない図は、選んである時だけ「全部の市場の額です」の1行を出す（額が替わる訳）
+  (function () { var k = SIM.kept(); if (k.m || k.ng || k.v) document.querySelectorAll('.sim-all').forEach(function (x) { x.hidden = false; }); })();
 
   // ---- スマホの引き出し（条件の板 .sim-bd と、下の帯 .sim-dk）
   (function () {
@@ -164,26 +165,4 @@
   // ---- 年表（これから）: 過ぎた予定を隠す（組み直しを待たずに落ちる）
   var now = new Date(), today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
   document.querySelectorAll('.sim-plan [data-until]').forEach(function (x) { if (x.getAttribute('data-until') < today) x.hidden = true; });
-
-  // ---- 上の札: いまいる札を見える所へ（読み手が触ったら、もう動かさない）
-  var u = document.querySelector('nav.sim-tabs ul'), cur = u && u.querySelector('[aria-current]');
-  if (cur) {
-    var li = cur.parentNode, touched = false;
-    var fit = function () {
-      if (!touched && u.scrollWidth > u.clientWidth + 1) u.scrollLeft = Math.max(0, li.offsetLeft - (u.clientWidth - li.offsetWidth) / 2);
-      edge();
-    };
-    var edge = function () {
-      var n = u.parentNode, over = u.scrollWidth - u.clientWidth;
-      n.classList.toggle('more-r', over > 2 && u.scrollLeft < over - 2);
-      n.classList.toggle('more-l', over > 2 && u.scrollLeft > 2);
-    };
-    ['touchstart', 'wheel', 'pointerdown'].forEach(function (x) { u.addEventListener(x, function () { touched = true; }, { passive: true }); });
-    u.addEventListener('scroll', edge, { passive: true });
-    fit();
-    window.addEventListener('load', fit);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    var w0 = innerWidth;
-    window.addEventListener('resize', function () { if (innerWidth !== w0) { w0 = innerWidth; touched = false; } fit(); });
-  }
 })();

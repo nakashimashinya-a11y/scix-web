@@ -177,7 +177,6 @@ const STATE = `(() => {
     ja: /[\\u3040-\\u30ff\\u3400-\\u9fff]/.test(e.textContent + [...e.querySelectorAll('[alt],[title],[aria-label]')].map((x) => (x.getAttribute('alt') || '') + (x.getAttribute('title') || '') + (x.getAttribute('aria-label') || '')).join('')),
     price: /[0-9]\\s*(億|万)?円|税抜|税込|指値|JPY|¥|日元/.test(e.textContent),
     afterArt: !!prev && prev.matches('.article-body') && !!prev.querySelector('div.author-box'), prevMore: !!prev && prev.id === 'more',
-    thumbsFirst: !document.querySelector('nav.c56thumbs') || !!(document.querySelector('nav.c56thumbs').compareDocumentPosition(e) & 4),
     nextHidden: !!next && (next.matches('section.fl-end') || !!next.querySelector('a[href^="https://dealroom.scix.co.jp"]')) && getComputedStyle(next).display === 'none',
     nextSame: !!next && (next.matches('section.fl-end') || !!next.querySelector('a[href^="https://dealroom.scix.co.jp"]:not([href*="land="])')), nextShown: !!next && next.getClientRects().length > 0,
     entrances: ${ENT} });
@@ -316,7 +315,7 @@ for (const [url, lang, kind, slug] of PAGES) {
   const on = slug === 'column-bess-earnings-areas' ? 0 : slug === 'column-bess-earnings-day' ? await p.eval(`+document.querySelector('#f56-day').getAttribute('data-a')`) : -1;
   if (slug === 'column-bess-earnings-day') ok(at + '図に管区が1つ出ている', on >= 0 && on < 9, String(on));
   ok(at + '帯が1つ・印は earn-area', s.n === 1 && s.placement === 'earn-area', JSON.stringify(s));
-  ok(at + (kind === 'col' ? '本文の箱の後ろ（ほかの頁の図より下）・すぐ後ろの同じ案内の箱は隠す・近い入口の箱は残る' : '「くわしく見る」の後ろ・文字の案内は隠す'), kind === 'col' ? (s.afterArt && s.thumbsFirst && (KEEP_CTA.has(url) ? !s.nextSame && s.nextShown : s.nextHidden) && s.entrances === true) : (s.prevMore && s.nextHidden && JSON.stringify(s.flmk) === '["none"]'), JSON.stringify(s));
+  ok(at + (kind === 'col' ? '本文の箱の後ろ・すぐ後ろの同じ案内の箱は隠す・近い入口の箱は残る（売上ラボの頁は、案件への案内がこの1つだけ）' : '「くわしく見る」の後ろ・文字の案内は隠す'), kind === 'col' ? (s.afterArt && (KEEP_CTA.has(url) ? !s.nextSame && s.nextShown : s.nextHidden) && (s.entrances === true) === !/column-bess-earnings/.test(url)) : (s.prevMore && s.nextHidden && JSON.stringify(s.flmk) === '["none"]'), JSON.stringify(s));
   ok(at + '管区の札は全国＋9管区（決まった順・件数・選んだ札）', JSON.stringify(s.chips) === JSON.stringify(chipsWant(lang, 'normal', on)), JSON.stringify(s.chips));
   ok(at + '口はこの帯の分を1回だけ・' + (dl === 'en' ? '英語の答え' : '日本語の答え'), JSON.stringify(p.asked) === JSON.stringify([dl]), JSON.stringify(p.asked));
   if (on < 0) {
@@ -362,10 +361,10 @@ for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-ea
   await p.close();
 }
 if (mine()) {
-  // 狭い幅の地図の行（名前と額の間の空いた所）を押す
+  // 狭い幅の地図の、管区の名前の字を押す
   const p = await page({ w: 390, h: 844, mobile: true }); await p.go(BASE + '/column-bess-earnings');
-  const s = await after(p, `(() => { const g = document.querySelector('#f56-map .sim-row[data-i="6"]'); g.scrollIntoView({ block: 'center' }); const r = g.getBoundingClientRect(); const x = r.left + r.width * 0.55, y = r.top + r.height / 2; const t = document.elementFromPoint(x, y); t.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x, clientY: y })); })()`);
-  ok('[/column-bess-earnings 390px] 狭い地図の中国の行を押すと、帯も中国', s.area === 'chugoku', s.area);
+  const s = await after(p, `(() => { const g = document.querySelector('#f56-map .sim-map .sim-l[data-i="6"]'); g.scrollIntoView({ block: 'center' }); const r = g.querySelector('.v').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; document.elementFromPoint(x, y).dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x, clientY: y })); })()`);
+  ok('[/column-bess-earnings 390px] 狭い地図の中国の字を押すと、帯も中国', s.area === 'chugoku', s.area);
   ok('[/column-bess-earnings 390px] 頁が横に広がらない', s.scrollW <= s.W, JSON.stringify([s.scrollW, s.W]));
   await p.close();
 }

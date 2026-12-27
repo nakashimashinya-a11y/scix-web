@@ -182,14 +182,14 @@ def render_list(ps, generated_at):
 
 
 def render_new_line(ps):
-    """トップに出す1行。直近の新着があれば件数と ID、無ければ空（行ごと消える）。"""
+    """トップに出す1行。直近の新着があれば件数と ID、無ければ空（行ごと消える）。行き先はマーケットの一覧の新着順（?sort=new）。"""
     import datetime
     today = datetime.date.today()
     fresh = sorted((p for p in ps if is_new(p, today)), key=lambda p: p.get("firstSeen") or "", reverse=True)
     if not fresh:
         return ""
     ids = "・".join(_esc(p.get("id") or "") for p in fresh[:4]) + (" ほか" if len(fresh) > 4 else "")
-    return (f'<a target="_top" href="https://dealroom.scix.co.jp/" style="color:inherit">'
+    return (f'<a target="_top" href="https://dealroom.scix.co.jp/?sort=new" style="color:inherit">'
             f'この{NEW_DAYS}日の新着 {len(fresh)}件（{ids}）</a>')
 
 
