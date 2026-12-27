@@ -93,6 +93,29 @@ for (const [l, url] of LIST) {
 { const c = await open('/__cut/column-bess-earnings', true), r = await c.ev(`(() => { const r = document.querySelector('[data-sim-tool]'); return [r.dataset.ready, r.classList.contains('sim-js'), r.querySelectorAll('.sim-row .v').length]; })()`);
   ok('部品が1つ無い頁でも、操作盤が動く', r[0] === '1' && r[1] && r[2] === 9 && !c.logs.length, JSON.stringify(r) + c.logs.join('/')); await c.close(); }
 
+// ⑥どの入口から来ても同じ画面（中島さん 2026-12-27「売上ラボのボタン、試算するのボタンを押した時画面違う。この毎月の棒グラフほしい」）
+//   毎月の棒グラフは、管区を押していなくても出る（はじめは、いちばん多い管区）。管区を押した後は、メニューの「売上ラボ」からでも、上の札の「試算する」からでも、その管区のまま
+{ const SEE = `(() => { const r = document.querySelector('[data-sim-tool]'), d = r.querySelector('.sim-detail'), s = r.__sim.state(); return { st: JSON.stringify(s), open: s.open, h: d.offsetHeight, bars: d.querySelectorAll('.sim-cols li').length, t: d.innerText, on: [...r.querySelectorAll('.sim-row')].findIndex((x) => x.classList.contains('on')), close: r.querySelectorAll('.sim-close').length }; })()`;
+  for (const [l, url, tab] of [['ja', '/column-bess-earnings', '/column-bess-earnings-areas'], ['en', '/en/column-bess-earnings', '/en/column-bess-earnings-areas'], ['zh', '/zh-column-bess-earnings', '/zh-column-bess-earnings-areas']]) {
+    const p = await open(url, true), at = `[${url}] `, s0 = await p.ev(SEE), top = REV.indexOf(Math.max(...REV));
+    ok(at + '毎月の棒グラフが、押さなくても出ている', s0.h > 200 && s0.bars === 12 && s0.open === top && s0.on === top, JSON.stringify(s0));
+    await p.ev(`document.querySelectorAll('.sim-row button')[8].click()`); const s1 = await p.ev(SEE);
+    ok(at + '管区を押すと、その管区の棒に替わる', s1.open === 8 && s1.t !== s0.t && s1.bars === 12, JSON.stringify(s1));
+    await p.ev(`document.querySelectorAll('.sim-row button')[8].click()`);
+    ok(at + 'もう一度押しても消えない', (await p.ev(SEE)).t === s1.t);
+    // 同じ窓のまま、別の札へ行き、2つの入口から戻る
+    const go = async (js) => { await p.ev(js); await sleep(400); for (let i = 0; i < 60; i++) { try { if (await p.ev(`document.readyState === 'complete' && [...document.querySelectorAll('[data-sim-tool]')].every((x) => x.dataset.ready)`)) break; } catch { /* 移る途中 */ } await sleep(150); } await sleep(300); };
+    await go(`location.href = '${tab}'`);
+    const link = await p.ev(`(document.querySelector('a[data-sim-link][href*="column-bess-earnings?"]') || {}).href || ''`);
+    ok(at + '「試算する」の道に、選んだ管区が付く', /area=kyushu/.test(link), link);
+    await go(`location.href = ${JSON.stringify(link)}`); const a = await p.ev(SEE);
+    await go(`location.href = '${tab}'`); await go(`location.href = '${url}'`); const b = await p.ev(SEE);
+    ok(at + '「試算する」と「売上ラボ」で同じ画面', a.st === b.st && a.t === b.t && a.open === 8 && a.bars === 12, a.st + ' ≠ ' + b.st);
+    ok(at + '閉じるボタンが残っていない・台本のエラー0', !a.close && !b.close && p.logs.length === 0, p.logs.join(' / '));
+    await p.close();
+  }
+}
+
 ws.close(); srv.close();
 console.log(bad.length ? `NG ${bad.length}／${n}` : `OK 売上ラボの頁 ${LIST.length} 本（${n} の確かめ・${LAST}）`);
 process.exit(bad.length ? 1 : 0);
