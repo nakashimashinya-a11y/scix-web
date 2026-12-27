@@ -71,7 +71,7 @@ W = {
         g_mkt="電気を売る市場", presets=["全部", "一次＋卸だけ", "卸だけ"], mk=["一次調整力", "複合商品", "二次・三次調整力", "卸電力市場", "容量市場"],
         s_ng="充電しながら待機も売る", s_net="料金を引いた後の額で見る", ng_why="卸と待機の市場を両方入れた時だけ選べます",
         # 答えの1行・図の題・下の1行
-        v="月 {v}", when="{m}・{r}", net="料金を引いた後", r_top="9つの管区でいちばん多い", r_tie="ほぼ同じ額で並ぶ、上の{n}つの管区の1つ", r_n="9つの管区で{n}番目", r_low="9つの管区でいちばん少ない",
+        v="月 {v}", when="{m}・{r}", net="料金を引いた後", r_n="9つの管区で{n}番", r_tie="（{a}も、ほぼ同じ額）", sep="・", sep2="・", all_h="この図は、市場を全部入れた、料金を引く前の額です。",
         map_h="場所を選ぶ", bars_h="{a}の、毎月の売上（万円）", bars_net="{a}の、毎月の手元に残る額（万円）", none="市場を1つ以上入れてください。",
         foot="2MW・8MWh の蓄電所1基・料金を引く前・税抜。実際の蓄電所は、この計算の約7割です。", foot_net="2MW・8MWh の蓄電所1基・送電の料金などを引いた後・税抜。実際の売上は、この計算の約7割です。", read="この計算の説明を読む",
         aria="日本地図。{m}の1か月の額を管区ごとに示す。{vals}。", err="数を読めませんでした。頁を開き直してください。",
@@ -90,7 +90,7 @@ W = {
         reset="Reset", copy="Copy a link to this view", copied="Copied", more="More options", sub="Pages on how we calculate",
         g_mkt="Markets to sell in", presets=["All", "Primary + wholesale", "Wholesale only"], mk=["Primary reserve", "Composite product", "Secondary / tertiary", "Wholesale market", "Capacity market"],
         s_ng="Sell standby while charging", s_net="Show what is left after charges", ng_why="Needs wholesale + a standby market",
-        v="{v} a month", when="{m} · {r}", net="after charges", r_top="highest of the 9 areas", r_tie="one of the top {n} areas, nearly equal", r_n="{n} of the 9 areas", r_low="lowest of the 9 areas",
+        v="{v} a month", when="{m} · {r}", net="after charges", r_n="{n} of the 9 areas", r_tie=" ({a} nearly equal)", sep=", ", sep2=" and ", all_h="This chart uses all markets, before charges.",
         map_h="Pick a place", bars_h="{a}: revenue each month (¥ million)", bars_net="{a}: left after charges, each month (¥ million)", none="Turn on at least one market.",
         foot="One 2MW / 8MWh battery, before charges, excluding tax. Real plants earn about 70% of this figure.", foot_net="One 2MW / 8MWh battery, after grid charges and other costs, excluding tax. Real revenue is about 70% of our calculation.", read="Read how this is calculated",
         aria="Map of Japan with the monthly amount by area for {m}. {vals}.", err="Could not load the figures. Please reload the page.",
@@ -108,7 +108,7 @@ W = {
         reset="恢复初始", copy="复制这个选择的链接", copied="已复制", more="详细选择", sub="计算方法的页面",
         g_mkt="卖电的市场", presets=["全部", "只有一次＋批发", "只有批发"], mk=["一次调频", "复合商品", "二次・三次备用", "批发电力市场", "容量市场"],
         s_ng="充电时也出售待命", s_net="查看扣除费用后的金额", ng_why="批发和待命的市场都打开时才能选择",
-        v="每月 {v}", when="{m}・{r}", net="扣除费用后", r_top="9个分区中最多", r_tie="金额几乎相同的前{n}个分区之一", r_n="9个分区中第{n}", r_low="9个分区中最少",
+        v="每月 {v}", when="{m}・{r}", net="扣除费用后", r_n="9个分区中第{n}", r_tie="（{a}也几乎相同）", sep="、", sep2="、", all_h="此图为全部市场、扣除费用前的金额。",
         map_h="选择地点", bars_h="{a}每个月的销售额（万日元）", bars_net="{a}每个月的到手金额（万日元）", none="请至少打开一个市场。",
         foot="2MW・8MWh 的储能电站1座・扣除费用之前・不含税。实际的储能电站约为本计算的七成。", foot_net="2MW・8MWh 的储能电站1座・扣除输电费用等之后・不含税。实际的销售额约为本计算的七成。", read="阅读计算说明",
         aria="日本地图。按分区表示{m}1个月的金额。{vals}。", err="无法读取数字，请重新打开页面。",
@@ -185,6 +185,11 @@ def subs(lang, cur):
 def picks(inner):
     """左の列の、行き先の下に置く選ぶ所（台本が動く時だけ出る）。スマホでは、中の物が図の間に並ぶ（display:contents）。"""
     return '<div class="sim-pk">%s</div>' % inner
+
+
+def allnote(lang):
+    """市場や見る額の選びを受け取れない図の頭の1行（ほかの頁で選んである時だけ sim.js が出す）。"""
+    return '<p class="sim-all" hidden>%s</p>' % esc(W[lang]["all_h"])
 
 
 def pk(label, inner, cls=""):
@@ -288,12 +293,14 @@ def lead(v):
 
 
 def rank(lang, v, i):
-    """「9つの管区で◯番目」。ほぼ並ぶ組の中の管区は、番目を言い切らない。"""
+    """「9つの管区で◯番」。ほぼ並ぶ組の中の管区は、並ぶ相手を名前で添える（1つの管区だけを言い切らない）。"""
     w, g = W[lang], lead(v)
     k = sorted(range(len(v)), key=lambda j: (-v[j], j)).index(i)
+    t = w["r_n"].format(n=ORD[k] if lang == "en" else k + 1)
     if g and i in g:
-        return w["r_tie"].format(n=len(g))
-    return w["r_top"] if k == 0 else w["r_low"] if k == len(v) - 1 else w["r_n"].format(n=ORD[k] if lang == "en" else k + 1)
+        a = [AREAS[j][LI[lang]] for j in g if j != i]
+        t += w["r_tie"].format(a=w["sep"].join(a[:-1]) + (w["sep2"] if len(a) > 1 else "") + a[-1])
+    return t
 
 
 ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"]
@@ -446,7 +453,7 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
     a = max(range(9), key=lambda i: vals[i])
     bars, used = cols(lang, d, ym, a)
     vals_t = ("; " if lang == "en" else "、").join("%s %s" % (AREAS[i][j], money(vals[i], lang)) for i in range(9))
-    text = {k: w[k] for k in ("mk", "v", "when", "net", "r_top", "r_tie", "r_n", "r_low", "bars_h", "bars_net", "none", "foot", "foot_net", "ng_why", "aria", "err")}
+    text = {k: w[k] for k in ("mk", "v", "when", "net", "r_n", "r_tie", "sep", "sep2", "bars_h", "bars_net", "none", "foot", "foot_net", "ng_why", "aria", "err")}
     pick = picks(pk(w["g_mkt"], choose("preset", w["presets"]))
                  + more(lang, "".join(toggle("mk", w["mk"][k], COL[k], data='data-k="%d"' % k) for k in range(5)) + toggle("ng", w["s_ng"]) + toggle("net", w["s_net"], on=False)))
     arrow = lambda c, t, x: '<button type="button" class="%s" aria-label="%s">%s</button>' % (c, attr(t), x)  # noqa: E731

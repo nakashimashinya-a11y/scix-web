@@ -37,9 +37,10 @@
       return g.length > 5 ? o.filter(function (i) { return v[i] >= top * 0.99; }) : g;
     }
     function rank(v, i) {
-      var g = lead(v), k = order(v).indexOf(i);
-      if (g && g.indexOf(i) >= 0) return fill(T.r_tie, { n: g.length });
-      return k === 0 ? T.r_top : k === v.length - 1 ? T.r_low : fill(T.r_n, { n: lang === 'en' ? ORD[k] : k + 1 });
+      var g = lead(v), k = order(v).indexOf(i), t = fill(T.r_n, { n: lang === 'en' ? ORD[k] : k + 1 }), a;
+      if (!g || g.indexOf(i) < 0) return t;
+      a = g.filter(function (j) { return j !== i; }).map(function (j) { return names[j]; });      // ほぼ並ぶ時は、並ぶ相手を名前で添える
+      return t + fill(T.r_tie, { a: a.slice(0, -1).join(T.sep) + (a.length > 1 ? T.sep2 : '') + a[a.length - 1] });
     }
     function vals() { return D.data[st.ym].map(function (r) { return calc(r).t; }); }
     function draw() {

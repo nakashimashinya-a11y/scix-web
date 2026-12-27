@@ -187,6 +187,7 @@ ol.sim-plan-l>li:nth-child(even){background:#FAFCFF}
 @media(min-width:768px){:root{--sim-rail:200px}}
 @media(min-width:1024px){:root{--sim-rail:236px}}
 /* 道の無い頁（板だけを使う頁＝市場リサーチ）は、寄せない */
+html:not(:has(nav.sim-rail)){--sim-rail:0px}
 /* 道の分だけ頁を右へ寄せる（幅いっぱいに広げる物は 100vw から --sim-rail を引く） */
 body{padding-left:var(--sim-rail)!important}
 @media(min-width:801px){.c56top>h3.c56msgtop:has(+figure.c56big){width:min(1040px,calc(100vw - var(--sim-rail) - 64px));margin-left:50%;transform:translateX(-50%)}
@@ -588,6 +589,7 @@ nav.sim-rail li.sub{display:none}
 .sim-pk .sim-seg.col{flex-direction:row}
 }
 @media print{nav.sim-rail,.sim-pk{display:none!important}}
+.sim-all{margin:0 0 8px;font-size:13.5px;line-height:1.6;font-weight:700;color:#4A5568}
 /* 読む5頁を行き来する、字だけの1段 */
 .sim-subs{display:flex;flex-wrap:wrap;gap:0 20px;margin:4px auto 6px;font-family:var(--m-cjk);font-size:14px;line-height:1.4;width:min(1040px,calc(100vw - var(--sim-rail) - 48px))}
 .sim-subs a{display:inline-flex;align-items:center;min-height:36px;font-weight:700;color:var(--sim-blue);text-decoration:none;border-bottom:2px solid transparent}
@@ -647,8 +649,8 @@ ol.sim-cols{min-height:0}
 @media(min-width:768px) and (max-width:1023px){figure.sim-v:not(.sim-rd) svg.sim-map{max-height:430px}}
 @media(max-width:767px){
 .sim-on figure.c56fig.sim-v:not(.sim-off){display:flex!important;flex-direction:column}
-.sim-on .sim-v:not(.sim-off)>.sim-pk{display:contents}
-.sim-v>.sim-pk>.pk{order:2}.sim-v>.sim-two{order:3}.sim-v>.sim-pk>.pk-more{order:4;margin:4px 0 0}.sim-v>.sim-foot{order:5}
+.sim-on .sim-v:not(.sim-off,.sim-rd)>.sim-pk{display:contents}
+.sim-v:not(.sim-rd)>.sim-pk>.pk{order:2}.sim-v:not(.sim-rd)>.sim-two{order:3}.sim-v:not(.sim-rd)>.sim-pk>.pk-more{order:4;margin:4px 0 0}.sim-v:not(.sim-rd)>.sim-foot{order:5}
 .sim-v .pk>.sim-lb{display:none}
 .sim-a1{gap:0 10px;min-height:0;padding:4px 2px 6px}
 .sim-a1 .n{font-size:20px}.sim-a1 strong{font-size:31px}.sim-a1 .w{flex:1 1 100%;font-size:13px}

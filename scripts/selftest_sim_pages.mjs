@@ -1,13 +1,12 @@
 // 売上ラボの頁（8頁×日英中）を、本物の Chrome（ヘッドレス）で開いて確かめる試験（2026-12-27）。
 // 部品（sim-earn.js・theme.css）だけ新しく頁が前の版のまま出ると、操作盤が1つも出ない。それを公開の前に止める。
 //   node scripts/selftest_sim_pages.mjs        CHROME_BIN=/path/to/chrome …（Chrome が無ければ飛ばす） SHOTS=/dir … 画像も撮る
-// 見ること: ①操作盤が出る（data-ready・9管区の棒・卸だけのボタンの小さい字） ②台本のエラーと、当社の台本の警告が0
-//   ③台本が動く前の数（HTML に焼いた数）が、動いた後も同じ順で全部残る（図の中の額の字） ④どちらも research/earnings/data.json と同じ（最新の月・全部の市場）
-//   ⑤部品が1つ無い頁でも、操作盤ごと消えない ⑥頁が読む sim.css・sim.js・sim-earn.js・sim-day.js の印（?v=）が、いまのファイルの中身と同じ
-//   ⑦1280×590（小さいノートPC）で、条件の板が全部・答え・図が下へ動かさずに見え、市場を1つ切ると答えと図の額が動く ⑧「1日」の額が research/bess-day の元の数と同じ
-//   ⑨スマホ（390×760）で横にはみ出さず、「条件を変える」で引き出しが開き、上40%に答えが残る ⑩台本が動かない時は、条件の板を出さず、焼いた図が残る
-//   ⑪どの入口から来ても同じ画面 ⑫「1日」の市場の入/切・ネガポジ・自分の値段の額が、research/bess-day/sim の元の数と全部の日で同じ ⑬「1日」の新しい板を実際に押して、額・住所・控えが替わる
-//   ⑪毎月の棒がいつも出て、どの入口から来ても、選んだ物（月・管区・市場・ネガポジ・見る額）が同じなら同じ画面
+//   分けて流す: PART=pages（①〜④）・shape（⑤〜⑧）・day（⑨⑩）
+// 見ること: ①部品が動く・台本のエラーと警告が0・部品が1つ無い頁でも動く ②台本が動く前の数（HTML に焼いた数）が動いた後も同じ順で残り、research/earnings/data.json と同じ
+//   ③頁が読む sim.css・sim.js・sim-earn.js・sim-day.js の印（?v=）が、いまのファイルの中身と同じ ④行き先は3つだけ（読む5頁では、その下に「計算のしかた」）・読む5頁には行き来の1段
+//   ⑤「どこで、いくら？」は 1366×700 と 1280×720 で下の1行まで見え、同じ額が2度出ない（地図と答えの同じ管区は除く） ⑥スマホ（390×760）は横にはみ出さず、答えと地図の上半分が最初の画面に入る
+//   ⑦台本が動かない時も、焼いた図が残る ⑧選んだ物（管区・月・市場・待機・見る額）の額が data.json と同じ（でたらめな60通り）・住所・行き来・マーケットからの道で同じ画面になる
+//   ⑨「1日」の市場の入/切・ネガポジ・自分の値段の額が、research/bess-day/sim の元の数と全部の日で同じ ⑩「1日」を実際に押して、額・住所・控えが替わる
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -27,7 +26,7 @@ const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/earnings/data.jso
 const LAST = D.months.at(-1);
 const rnd = (v) => Math.floor(v + 0.5);
 const REV = D.data[LAST].map((r) => rnd(r.c['1111'].reduce((a, b) => a + b, 0) + r.cap));
-const money = (v, l) => l === 'en' ? '¥' + (v / 100).toFixed(2) + 'M' : v.toLocaleString('en-US') + (l === 'ja' ? '万円' : '万日元');
+const money = (v, l) => (v < 0 ? '−' : '') + (l === 'en' ? '¥' + (Math.abs(v) / 100).toFixed(2) + 'M' : Math.abs(v).toLocaleString('en-US') + (l === 'ja' ? '万円' : '万日元'));
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const srv = http.createServer((q, r) => {
@@ -36,7 +35,7 @@ const srv = http.createServer((q, r) => {
   let f = path.join(ROOT, u); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); if (!path.extname(f)) f += '.html';
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
   let b = fs.readFileSync(f);
-  if (cut) b = Buffer.from(b.toString('utf8').replace(/class="sim-ws"/g, 'class="x-gone"'));   // 頁だけ前の版の時のまね
+  if (cut) b = Buffer.from(b.toString('utf8').replace(/class="sim-prev"/g, 'class="x-gone"'));   // 頁だけ前の版の時のまね
   r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(b);
 });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
@@ -79,7 +78,6 @@ const sign = (f) => createHash('md5').update(fs.readFileSync(path.join(ROOT, f))
 const PG = ['', '-day', '-areas', '-markets', '-sources', '-build', '-actuals', '-skill'];
 const LIST = [];
 for (const [l, pre] of [['ja', '/'], ['en', '/en/'], ['zh', '/zh-']]) for (const p of PG) LIST.push([l, `${pre}column-bess-earnings${p}`]);
-// 分けて流す時: PART=pages（①〜⑥）・shape（⑦〜⑪）・day（⑫⑬）。何も付けなければ全部
 const PART = (p) => !process.env.PART || process.env.PART === p;
 const todo = PART('pages') ? [...LIST] : [], one = async ([l, url]) => {
   ok(`[${url}] 頁が在る`, fs.existsSync(path.join(ROOT, url + '.html')) || fs.existsSync(path.join(ROOT, url, 'index.html')));
@@ -89,12 +87,15 @@ const todo = PART('pages') ? [...LIST] : [], one = async ([l, url]) => {
   // 台本が後から足す字（読み上げの1行・下の帯）は在ってよい。焼いた額が、同じ順で全部残っているかを見る
   const df = s0.map((x) => { const y = s1.find((z) => z[0] === x[0])?.[1] || []; let k = 0; for (const v of y) if (v === x[1][k]) k++; return k === x[1].length ? '' : `${x[0]}: ${k}番目の ${x[1][k]} が動いた後に無い`; }).filter(Boolean);
   ok(at + '台本が動く前の図の額が、動いた後も同じ', s0.length > 0 && df.length === 0, df.join(' ｜ '));
-  if (/research|earnings$/.test(url)) {
-    const R = (await b.ev(`(() => { const r = document.querySelector('[data-sim-tool]'); if (!r) return null; const p = r.querySelector('.sim-bd'), w = r.querySelector('.sim-ws'); return { ready: r.dataset.ready, seen: !!p && p.offsetHeight > 100, v: [...r.querySelectorAll('.sim-row .v')].map((x) => x.textContent.trim()), sw: r.querySelectorAll('.sim-sw').length, ws: !!w }; })()`)) || {};
-    ok(at + '操作盤が出る', R.ready === '1' && R.seen && R.sw === 5 && R.ws, JSON.stringify(R));
-    const want = REV.map((v) => money(v, l));
+  const rail = await b.ev(`(() => { const a = [...document.querySelectorAll('nav.sim-rail a')], here = a.filter((x) => x.hasAttribute('aria-current')); return { h: a.map((x) => new URL(x.href).pathname), cur: here.map((x) => a.indexOf(x)), see: a.map((x) => !!x.offsetHeight), sub: [...document.querySelectorAll('nav.sim-subs a')].map((x) => new URL(x.href).pathname), subcur: document.querySelectorAll('nav.sim-subs a[aria-current]').length, old: document.querySelectorAll('.sim-tabs,.c56thumbs,.c56strip').length }; })()`);
+  const root = url.replace(/earnings.*$/, 'earnings'), pk = PG.indexOf(url.slice(root.length)), main = [root, root + '-day', root + '-build'], read = ['-markets', '-skill', '-actuals', '-areas', '-sources'].map((x) => root + x), mi = main.indexOf(url);
+  ok(at + '行き先は3つと「計算のしかた」だけ', JSON.stringify(rail.h) === JSON.stringify(mi < 0 ? [...main, read[0]] : main) && JSON.stringify(rail.cur) === JSON.stringify([mi < 0 ? 3 : mi]) && rail.see.every(Boolean) && !rail.old, JSON.stringify(rail));
+  ok(at + '読む5頁だけに、行き来の1段', JSON.stringify(rail.sub) === JSON.stringify(mi < 0 ? read : []) && rail.subcur === (mi < 0 ? 1 : 0), JSON.stringify(rail));
+  if (pk === 0) {
+    const R = (await b.ev(`(() => { const r = document.querySelector('[data-sim-tool]'); return { ready: r.dataset.ready, v: [...r.querySelectorAll('.sim-map .sim-l')].sort((x, y) => x.dataset.i - y.dataset.i).map((x) => x.querySelector('.v').textContent.trim()), sw: r.querySelectorAll('.sim-tg').length, ch: r.querySelectorAll('.sim-ch button').length, bars: r.querySelectorAll('.sim-cols li').length }; })()`)) || {};
+    ok(at + '選ぶ所と図が動く', R.ready === '1' && R.sw === 7 && R.ch === 3 && R.bars === 12, JSON.stringify(R));
+    const want = REV.map((v) => money(v, l)), html = fs.readFileSync(path.join(ROOT, url + '.html'), 'utf8');
     ok(at + '9管区の額が data.json と同じ（動いた後）', JSON.stringify(R.v) === JSON.stringify(want), JSON.stringify(R.v) + ' ≠ ' + JSON.stringify(want));
-    const html = fs.readFileSync(fs.existsSync(path.join(ROOT, url + '.html')) ? path.join(ROOT, url + '.html') : path.join(ROOT, url, 'index.html'), 'utf8');
     ok(at + '9管区の額が HTML に焼いてある', want.every((x) => html.includes(x)));
     ok(at + '出典が、取引所の決まりの字（scripts/eprx_credit.py と同じ・部品の字がそのまま頁に在る）', SRC[l] && html.includes(SRC[l]), SRC[l]);
   }
@@ -103,61 +104,77 @@ const todo = PART('pages') ? [...LIST] : [], one = async ([l, url]) => {
   await b.close(url.replace(/\//g, '_'));
 };
 await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length) await one(todo.shift()); }));      // 4頁ずつ並べて開く（1つの Chrome の中）
-if (PART('pages')) { const c = await open('/__cut/column-bess-earnings', true), r = await c.ev(`(() => { const r = document.querySelector('[data-sim-tool]'); return [r.dataset.ready, r.classList.contains('sim-js'), r.querySelectorAll('.sim-row .v').length]; })()`);
-  ok('部品が1つ無い頁でも、操作盤が動く', r[0] === '1' && r[1] && r[2] === 9 && !c.logs.length, JSON.stringify(r) + c.logs.join('/')); await c.close(); }
+if (PART('pages')) { const c = await open('/__cut/column-bess-earnings', true), r = await c.ev(`(() => { const r = document.querySelector('[data-sim-tool]'); return [r.dataset.ready, r.querySelectorAll('.sim-map .v').length]; })()`);
+  ok('部品が1つ無い頁でも、図が動く', r[0] === '1' && r[1] === 9 && !c.logs.length, JSON.stringify(r) + c.logs.join('/')); await c.close(); }
 
-
-// ⑦〜⑩ 画面の形
+// ⑤〜⑦ 画面の形
 const BDL = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/bess-day/index.json'), 'utf8')).last, BDM = JSON.parse(fs.readFileSync(path.join(ROOT, `research/bess-day/${BDL.slice(0, 7)}.json`), 'utf8'));
 const dayMoney = (y, l) => { const t = Math.floor(Math.abs(y) / 1000 + 0.5 + 1e-9), s = y < 0 && t ? '−' : ''; return l === 'en' ? `${s}¥${t.toLocaleString('en-US')}k` : `${s}${Math.floor(t / 10).toLocaleString('en-US')}.${t % 10}${l === 'ja' ? '万円' : '万日元'}`; };
 if (PART('shape')) await Promise.all([['ja', '/'], ['en', '/en/'], ['zh', '/zh-']].map(async ([l, pre]) => {
   const u = pre + 'column-bess-earnings', at = `[${u}] `;
-  { const c = await open(u, true, 1280, 590);
-    const r = await c.ev(`(async () => { const q = (s) => document.querySelector(s), b = q('.sim-bd'), y = (e) => e.getBoundingClientRect(), v = () => [...document.querySelectorAll('.sim-row .v')].map((e) => e.textContent).join(); const o = { board: y(b).bottom <= innerHeight && b.scrollHeight <= b.clientHeight + 1, top: y(b).top > 40, ans: y(q('.sim-ans')).bottom < innerHeight, rows: [...document.querySelectorAll('.sim-row')].filter((e) => y(e).bottom <= innerHeight + 12).length, map: y(q('.sim-map')).bottom < innerHeight };
-      const a0 = q('.sim-ans').textContent, v0 = v(); document.querySelectorAll('.sim-sw')[1].click(); await new Promise((r) => setTimeout(r, 500)); o.moved = a0 !== q('.sim-ans').textContent && v0 !== v(); o.y = scrollY; return o; })()`);
-    ok(at + '1280×590 で、条件の板・答え・図が下へ動かさずに見え、市場を切ると動く', r.board && r.top && r.ans && r.map && r.rows === 9 && r.moved && r.y === 0, JSON.stringify(r)); await c.close(); }
+  for (const [w, h] of [[1366, 700], [1280, 720]]) { const c = await open(u, true, w, h);
+    const r = await c.ev(`(async () => { const q = (s) => document.querySelector(s), y = (e) => e.getBoundingClientRect(), v = () => [...document.querySelectorAll('.sim-map .v')].map((e) => e.textContent).join(); const o = { rail: y(q('nav.sim-rail')).top > 40, pk: y(q('.sim-pk')).bottom <= innerHeight, ans: y(q('.sim-a1')).bottom, map: y(q('.sim-map')).bottom, bars: y(q('.sim-cols')).bottom, foot: y(q('.sim-foot')).bottom, h: innerHeight, over: document.documentElement.scrollWidth - innerWidth };
+      // 同じ額が、画面に2度出ない（地図と答えの同じ管区は除く）。棒の額は単位なしの字なので、数だけにして比べる。選んだ月の棒は、その月の字を出さない
+      const own = q('.sim-a1 strong').textContent.replace(/^(月|毎月|每月)\\s*|\\s*a month$/g, '').trim(), text = q('.sim-a1').innerText + q('.sim-two').innerText;
+      o.own = own; o.n = text.split(own).length - 1; o.on = q('.sim-cols li.on b').textContent; o.once = o.n === 2 && o.on === '▼'; o.fig = [...document.querySelectorAll('.sim-v .sim-card')].filter((e) => e.offsetHeight).length;
+      const a0 = q('.sim-a1').textContent, v0 = v(); document.querySelectorAll('.sim-ch button')[1].click(); await new Promise((r) => setTimeout(r, 300)); o.moved = a0 !== q('.sim-a1').textContent && v0 !== v(); o.y = scrollY; return o; })()`);
+    ok(at + `${w}×${h} で、答え・地図・棒・下の1行まで見え、市場を替えると動く`, r.rail && r.pk && r.ans < r.h && r.map < r.h && r.bars < r.h && r.foot <= r.h && r.over <= 0 && r.moved && r.y === 0, JSON.stringify(r));
+    ok(at + `${w}×${h} 同じ額が2度出ない・図は2つ`, r.once && r.fig === 2, JSON.stringify(r)); await c.close(); }
   { const c = await open(u + '-day', true), a = BDM.days.at(-1).a, v = a.map((x) => x[2]), i = v.indexOf(Math.max(...v)), r = await c.ev(`[document.querySelector('[data-sim-day]').dataset.d, document.querySelector('[data-sim-day] .n strong').textContent, [...document.querySelectorAll('[data-sim-day] .sim-map .v')].map((e) => e.textContent), document.querySelectorAll('[data-sim-day] .sim-bd').length]`);
     ok(at + '「1日」の額が元の数と同じ', r[0] === BDL && r[1] === dayMoney(v[i], l) && JSON.stringify(r[2]) === JSON.stringify(v.map((x) => dayMoney(x, l))) && r[3] === 1, JSON.stringify(r));
     // 1か月をならべる: 右の棒の長さが、額と比例する（いちばん多い日が、いちばん長い）
     const g = await c.ev(`(async () => { document.querySelectorAll('[data-seg="mode"] button')[1].click(); await new Promise((r) => setTimeout(r, 200)); return [...document.querySelectorAll('.gb i')].map((e) => [e.querySelector('s').getBoundingClientRect().width, e.querySelector('s').getBoundingClientRect().right <= e.querySelector('b').getBoundingClientRect().left + 1]); })()`), dv = BDM.days.map((x) => Math.max(0, x.a[i][2])), mx = Math.max(...dv), mw = Math.max(...g.map((x) => x[0]));
     ok(at + '「1か月をならべる」の棒の長さが、額に比例する', g.length === dv.length && mw > 40 && g.every((x, k) => Math.abs(x[0] / mw - dv[k] / mx) < 0.02 && x[1]), JSON.stringify(g.map((x, k) => [(x[0] / mw).toFixed(2), (dv[k] / mx).toFixed(2), x[1]]))); await c.close(); }
-  for (const p of ['', '-day', '-areas', '-sources']) {
+  { const c = await open(u, true, 390, 760), r = await c.ev(`(() => { const y = (s) => document.querySelector(s).getBoundingClientRect(), m = y('.sim-map'); return { over: document.documentElement.scrollWidth - innerWidth, rail: y('nav.sim-rail').height, ans: y('.sim-a1').bottom, half: (m.top + m.bottom) / 2, h: innerHeight, order: [y('nav.sim-rail').top, y('.sim-a1').top, y('.sim-ch').top, y('.sim-map').top, y('.sim-cols').top, y('.pk-more').top, y('.sim-foot').top], dk: [...document.querySelectorAll('.sim-dk,.sim-bd')].filter((e) => e.offsetHeight).length }; })()`);
+    ok(at + ' スマホ: 上から 行き先・答え・市場・地図・棒・細かく選ぶ・下の1行、答えと地図の上半分が最初の画面', r.over <= 0 && r.rail < 60 && r.half <= r.h && r.order.every((x, i) => !i || x > r.order[i - 1]) && !r.dk && !c.logs.length, JSON.stringify(r)); await c.close(); }
+  for (const p of ['-markets', '-areas', '-sources', '-build', '-actuals', '-skill']) { const c = await open(u + p, true, 390, 760), r = await c.ev(`[document.documentElement.scrollWidth - innerWidth, [...document.querySelectorAll('.sim-pk')].filter((e) => !e.closest('.sim-off') && !e.offsetHeight).length]`); ok(at + p + ' スマホで横にはみ出さず、選ぶ所が出ている', r[0] <= 0 && !r[1] && !c.logs.length, JSON.stringify(r) + c.logs.join('/')); await c.close(); }
+  for (const p of ['-day']) {
     const c = await open(u + p, true, 390, 760), r = await c.ev(`(async () => { const q = (s) => document.querySelector(s), o = { over: document.documentElement.scrollWidth - innerWidth, shut: getComputedStyle(q('.sim-bd')).visibility }; const till = async (f) => { for (let i = 0; i < 60 && !f(); i++) await new Promise((r) => setTimeout(r, 50)); }, up = () => q('.sim-bd').getBoundingClientRect().bottom <= innerHeight + 1; q('.sim-dk').click(); await till(up); const t = q('.sim-bd').getBoundingClientRect().top, a = (q('.sim-ans') || q('.sim-res')).getBoundingClientRect(); o.open = getComputedStyle(q('.sim-bd')).visibility; o.top = t / innerHeight; o.ans = a.top >= 0 && a.top < t; q('.sim-x').click(); await till(() => getComputedStyle(q('.sim-bd')).visibility === 'hidden'); o.end = getComputedStyle(q('.sim-bd')).visibility; return o; })()`);
     ok(at + p + ' スマホの引き出し', r.over <= 0 && r.shut === 'hidden' && r.open === 'visible' && r.top >= 0.399 && r.ans && r.end === 'hidden' && !c.logs.length, JSON.stringify(r) + c.logs.join('/')); await c.close();
     const d = await open(u + p, false, 1280, 900), k = await d.ev(`[...document.querySelectorAll('.sim-bd,.sim-dk')].every((e) => !e.offsetHeight) && document.querySelector('.sim-res').offsetHeight > 200`); ok(at + p + ' 台本が動かない時は、板を出さず図が残る', k); await d.close();
   }
+  { const d = await open(u, false, 1280, 900), k = await d.ev(`[document.querySelector('.sim-a1').offsetHeight > 30, document.querySelector('.sim-map').getBoundingClientRect().height > 200, [...document.querySelectorAll('.sim-pk')].every((e) => !e.offsetHeight)]`); ok(at + ' 台本が動かない時は、押しても動かない物を出さず、答えと図が残る', k.every(Boolean), JSON.stringify(k)); await d.close(); }
 }));
 
-// ⑪どの入口から来ても同じ画面（中島さん 2026-12-27「売上ラボのボタン、試算するのボタンを押した時画面違う。この毎月の棒グラフほしい」）
-//   毎月の棒グラフは、管区を押していなくても出る（はじめは、いちばん多い管区）。管区を押した後は、メニューの「売上ラボ」からでも、上の札の「試算する」からでも、その管区のまま
-if (PART('shape')) { const SEE = `(() => { const r = document.querySelector('[data-sim-tool]'), d = r.querySelector('.sim-detail'), s = r.__sim.state(); return { st: JSON.stringify(s), open: s.open, h: d.offsetHeight, bars: d.querySelectorAll('.sim-cols li').length, t: d.innerText, on: [...r.querySelectorAll('.sim-row')].findIndex((x) => x.classList.contains('on')), close: r.querySelectorAll('.sim-close').length }; })()`;
+// ⑧選んだ物が、住所・頁の行き来・マーケットからの道で、同じ画面になる（中島さん 2026-12-27「売上ラボのボタン、試算するのボタンを押した時画面違う。この毎月の棒グラフほしい」）
+if (PART('shape')) { const SEE = `(() => { const r = document.querySelector('[data-sim-tool]'); return { st: JSON.stringify(r.__sim.state()), bars: r.querySelectorAll('.sim-cols li').length, t: r.querySelector('.sim-a1').innerText + r.querySelector('.sim-two').innerText + r.querySelector('.sim-foot').innerText, on: [...r.querySelectorAll('.sim-a')].filter((x) => x.classList.contains('on')).map((x) => +x.dataset.i).join(), ch: [...r.querySelectorAll('.sim-ch button')].findIndex((x) => x.getAttribute('aria-pressed') === 'true'), more: r.querySelector('.pk-more').open, url: location.href, u: r.__sim.url() }; })()`;
+  const want = (ym, m, ng, view) => D.data[ym].map((r) => { const k = m.slice(0, 4), c = m[4] === '1', no = !ng && m[3] === '1' && m.slice(0, 3) !== '000'; return rnd(view ? (no ? r.net_ng0 : r.net)[k] + (c ? r.cap_net : 0) : (no ? r.combos_ng0 : r.c)[k].reduce((a, b) => a + b, 0) + (c ? r.cap : 0)); });
   await Promise.all([['ja', '/column-bess-earnings', '/column-bess-earnings-areas'], ['en', '/en/column-bess-earnings', '/en/column-bess-earnings-areas'], ['zh', '/zh-column-bess-earnings', '/zh-column-bess-earnings-areas']].map(async ([l, url, tab]) => {
-    const p = await open(url, true), at = `[${url}] `, s0 = await p.ev(SEE), top = REV.indexOf(Math.max(...REV));
-    ok(at + '毎月の棒グラフが、押さなくても出ている', s0.h > 200 && s0.bars === 12 && s0.open === top && s0.on === top, JSON.stringify(s0));
-    await p.ev(`document.querySelectorAll('.sim-row button')[8].click()`); const s1 = await p.ev(SEE);
-    ok(at + '管区を押すと、その管区の棒に替わる', s1.open === 8 && s1.t !== s0.t && s1.bars === 12, JSON.stringify(s1));
-    await p.ev(`document.querySelectorAll('.sim-row button')[8].click()`);
-    ok(at + 'もう一度押しても消えない', (await p.ev(SEE)).t === s1.t);
-    // 同じ窓のまま、別の札へ行き、2つの入口から戻る
+    const p = await open(url, true), at = `[${url}] `, s0 = await p.ev(SEE), top = REV.indexOf(Math.max(...REV)), S = (x) => JSON.parse(x.st), same = (x, a, ym, m, ng, view) => x.t.includes(money(want(ym, m, ng, view)[a], l));
+    ok(at + 'はじめは、その月にいちばん多い管区と毎月の棒', s0.bars === 12 && S(s0).open === top && s0.on === String(top) && s0.ch === 0 && !s0.more, JSON.stringify(s0));
+    const tap = (js) => p.ev(`(() => { const r = document.querySelector('[data-sim-tool]'), q = (s) => r.querySelector(s), qa = (s) => [...r.querySelectorAll(s)]; ${js} })()`);
+    await tap(`q('.sim-a[data-i="8"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`); const s1 = await p.ev(SEE);
+    ok(at + '地図を押すと、その管区の答えと棒・住所に替わる', S(s1).open === 8 && s1.on === '8' && s1.t !== s0.t && same(s1, 8, LAST, '11111', true, 0) && s1.url === s1.u && /area=kyushu/.test(s1.url), JSON.stringify(s1));
+    const M9 = D.months.at(-3); await tap(`q('[data-ym="${M9}"]').click()`); const s2 = await p.ev(SEE); ok(at + '棒を押すと、その月に替わる', S(s2).ym === M9 && same(s2, 8, M9, '11111', true, 0) && s2.bars === 12, JSON.stringify(s2));
+    await tap(`q('.sim-prev').click()`); const s3 = await p.ev(SEE); ok(at + '◀ で前の月', S(s3).ym === D.months.at(-4) && same(s3, 8, D.months.at(-4), '11111', true, 0), JSON.stringify(s3)); await tap(`q('[data-ym="${LAST}"]').click()`);
+    await tap(`qa('.sim-ch button')[1].click()`); const s4 = await p.ev(SEE); ok(at + '一次＋卸だけ', S(s4).m === '10010' && s4.ch === 1 && same(s4, 8, LAST, '10010', true, 0), JSON.stringify(s4)); await tap(`qa('.sim-ch button')[0].click()`);
+    // 同じ窓のまま、別の頁へ行き、2つの入口から戻る
     const go = async (js) => { await p.ev(js); await sleep(400); for (let i = 0; i < 60; i++) { try { if (await p.ev(`document.readyState === 'complete' && [...document.querySelectorAll('[data-sim-tool]')].every((x) => x.dataset.ready)`)) break; } catch { /* 移る途中 */ } await sleep(150); } await sleep(300); };
-    await go(`location.href = '${tab}'`);
     const link = await p.ev(`(document.querySelector('a[data-sim-link][href*="column-bess-earnings?"]') || {}).href || ''`);
     ok(at + '「試算する」の道に、選んだ管区が付く', /area=kyushu/.test(link), link);
-    await go(`location.href = ${JSON.stringify(link)}`); const a = await p.ev(SEE);
+    const c0 = await p.ev(SEE); await go(`location.href = '${tab}'`); await go(`location.href = ${JSON.stringify(link)}`); const a = await p.ev(SEE);
     await go(`location.href = '${tab}'`); await go(`location.href = '${url}'`); const b = await p.ev(SEE);
-    ok(at + '「試算する」と「売上ラボ」で同じ画面', a.st === b.st && a.t === b.t && a.open === 8 && a.bars === 12, a.st + ' ≠ ' + b.st);
-    // 出す市場・ネガポジ・見る額も、札を行き来して消えない／「戻す」で、いちばん多い管区の棒を出したまま、はじめの形へ
-    await p.ev(`document.querySelectorAll('.sim-sw')[1].click(); document.querySelectorAll('[data-seg="ng"] button')[1].click(); document.querySelectorAll('[data-seg="view"] button')[1].click()`); const c = await p.ev(SEE);
-    await go(`location.href = '${tab}'`); await go(`location.href = '${url}'`); const d = await p.ev(SEE), dst = JSON.parse(d.st);
-    ok(at + '市場・ネガポジ・見る額も、行き来して同じ画面', c.st === d.st && c.t === d.t && dst.m === '10111' && !dst.ng && dst.view === 1, c.st + ' ≠ ' + d.st);
-    await go(`location.href = '${url}?ym=${LAST}&area=tokyo&m=11111'`); const e = JSON.parse((await p.ev(SEE)).st); ok(at + '写したリンクは、受け取った人が前に選んだ物より先', e.m === '11111' && e.ng && !e.view && e.open === 2, JSON.stringify(e));
-    await p.ev(`document.querySelectorAll('.sim-sw')[1].click(); document.querySelector('.sim-reset').click()`); const f = await p.ev(SEE); ok(at + '「戻す」で、いちばん多い管区の棒が出たまま', f.open === top && f.bars === 12 && f.h > 100, JSON.stringify(f));
-    ok(at + '閉じるボタンが残っていない・台本のエラー0', !a.close && !b.close && p.logs.length === 0, p.logs.join(' / '));
-    await p.close();
+    ok(at + '「試算する」と「売上ラボ」で同じ画面', a.st === b.st && a.t === b.t && c0.t === b.t && S(a).open === 8, a.st + ' ≠ ' + b.st);
+    // 細かく選んだ物も、行き来して消えない。3つの選び方と違う組は、開いたままで、どれも押されていない
+    await tap(`qa('.sim-tg.mk')[1].click(); q('.sim-tg.ng').click(); q('.sim-tg.net').click()`); const c = await p.ev(SEE);
+    await go(`location.href = '${tab}'`); await go(`location.href = '${url}'`); const d = await p.ev(SEE), dst = S(d);
+    ok(at + '市場・待機・見る額も、行き来して同じ画面', c.st === d.st && c.t === d.t && dst.m === '10111' && !dst.ng && dst.view === 1 && d.ch === -1 && d.more && same(d, 8, LAST, '10111', false, 1), c.st + ' ≠ ' + d.st);
+    await go(`location.href = '${url}?ym=${LAST}&area=tokyo&m=11111'`); const e = S(await p.ev(SEE)); ok(at + '写したリンクは、受け取った人が前に選んだ物より先', e.m === '11111' && e.ng && !e.view && e.open === 2, JSON.stringify(e));
+    // でたらめに選んだ60通り（月・市場・待機・見る額・管区）の、地図の9つの額と順位の字
+    let sd = 1227; const rn = (k) => (sd = (sd * 48271) % 2147483647) % k, cases = Array.from({ length: 60 }, () => ({ ym: D.months[D.months.length - 1 - rn(12)], m: (1 + rn(31)).toString(2).padStart(5, '0'), ng: !!rn(2), view: rn(2), a: rn(9) }));
+    const got = await p.ev(`(() => { const r = document.querySelector('[data-sim-tool]'), q = (s) => r.querySelector(s), qa = (s) => [...r.querySelectorAll(s)]; return ${JSON.stringify(cases)}.map((c) => { while (r.__sim.state().ym !== c.ym) { const b = q('[data-ym="' + c.ym + '"]'); (b || q('.sim-next')).click(); }
+      if (r.__sim.state().m === '00000') qa('.sim-ch button')[0].click(); [...c.m].map((x, k) => [x, k]).sort((x, y) => y[0] - x[0]).forEach(([x, k]) => { const b = qa('.sim-tg.mk')[k]; if ((b.getAttribute('aria-checked') === 'true') !== (x === '1')) b.click(); }); const s = r.__sim.state(); if (s.ng !== c.ng && !q('.sim-tg.ng').disabled) q('.sim-tg.ng').click(); if (s.view !== c.view) q('.sim-tg.net').click();
+      q('.sim-a[data-i="' + c.a + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); return [r.__sim.state(), qa('.sim-map .sim-l').sort((x, y) => x.dataset.i - y.dataset.i).map((x) => x.querySelector('.v').textContent), q('.sim-a1').textContent]; }); })()`);
+    const off = got.map(([z, v, t], k) => { const c = cases[k], w = want(c.ym, z.m, z.ng, c.view), o = w.map((_, i) => i).sort((x, y) => w[y] - w[x] || x - y), no = o.indexOf(c.a), nt = l === 'en' ? ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'][no] : (l === 'zh' ? '第' : 'で') + (no + 1);
+      const tie = new Set(w.map((x) => x)).size < 9; return z.m === c.m && z.view === c.view && JSON.stringify(v) === JSON.stringify(w.map((x) => money(x, l))) && t.includes(money(w[c.a], l)) && (tie || t.includes(nt)) ? '' : JSON.stringify([c, v, w, t]); }).filter(Boolean);
+    ok(at + 'でたらめに選んだ60通りの、9つの管区の額と順位が、data.json と同じ', got.length === 60 && !off.length, off.length + '件 ' + off.slice(0, 2).join(' ｜ '));
+    ok(at + '台本のエラー0', p.logs.length === 0, p.logs.join(' / ')); await p.close();
+    const mk = await open(url + '?m=11110&ng=0', true), z = await mk.ev(SEE), zs = S(z); ok(at + 'マーケットからの道（?m=11110&ng=0）', zs.m === '11110' && !zs.ng && z.ch === -1 && z.more && same(z, zs.open, LAST, '11110', false, 0), JSON.stringify(z));
+    await mk.ev(`(() => { for (const b of document.querySelectorAll('.sim-tg.mk[aria-checked="true"]')) b.click(); })()`); const none = await mk.ev(`[document.querySelector('.sim-a1').innerText, document.querySelector('.sim-two').offsetHeight]`); ok(at + '全部切ると、1つ以上入れてと出る', none[0].length > 5 && !none[1], JSON.stringify(none)); await mk.close();
   }));
 }
 
-// ⑫「1日」の数: 部品（/sim-day.js の kit）が出す額を、元のファイルから別に引いた額と、全部の月・日・管区・選び方で照らす（ブラウザは使わない）
+// ⑨「1日」の数: 部品（/sim-day.js の kit）が出す額を、元のファイルから別に引いた額と、全部の月・日・管区・選び方で照らす（ブラウザは使わない）
 const BD = path.join(ROOT, 'research/bess-day'), J = (f) => JSON.parse(fs.readFileSync(path.join(BD, f + '.json'), 'utf8')), IX = J('index'), SIX = J('sim/index');
 ok('「1日」の月の並びと最後の日が、2つの置き場で同じ', JSON.stringify([IX.months, IX.last]) === JSON.stringify([SIX.months, SIX.last]), JSON.stringify([IX.last, SIX.last]));
 const box = { exports: null }; new Function('module', 'document', fs.readFileSync(path.join(ROOT, 'sim-day.js'), 'utf8').replace("typeof document === 'undefined'", 'true'))(box);
@@ -180,7 +197,7 @@ if (PART('day')) { const K = box.exports(DC.ja), C36 = '0123456789ABCDEFGHIJKL';
       if (X.m && all === X.m.days && Math.abs(s - X.m.y[x - 1]) > all / 2) miss.push(`${ym} ${a} ${q} ${x}円 月の合計 ${s}≠${X.m.y[x - 1]}`); } }));
   }
   ok('「1日」の選び方ごとの額と、自分の値段の額が、元の数と同じ', cnt > 300000 && bidN > 500000 && !miss.length, miss.length + '件 ' + miss.slice(0, 4).join(' ｜ '));
-  console.log(`⑫ 照らした数: 市場の選び方 ${cnt.toLocaleString()}・自分の値段 ${bidN.toLocaleString()}（${IX.months.length}か月）`);
+  console.log(`⑨ 照らした数: 市場の選び方 ${cnt.toLocaleString()}・自分の値段 ${bidN.toLocaleString()}（${IX.months.length}か月）`);
   // 売り買いがマイナスの日の訳の1行: 「前の日の値段で同じ時間に売り買いしたら黒字」の日だけに出る。買う電気の倍率は、卸だけの日の額と値段から管区ごとに別に出す
   const PR = {}; for (const ym of IX.months) for (const d of J(`sim/${ym}-jepx`).days) PR[d.d] = d.a; const rr = Array.from({ length: 9 }, () => ({ C: [], D: [] })), W = [0, 0, 0], bad = [];
   for (const ym of IX.months) { const S = J('sim/' + ym), q = S.sets.indexOf('0001'); S.days.forEach((d) => d.a.forEach((t, a) => { const c = t.k[C36.indexOf(t.i[q])]; for (let k = 0; k < 48; k++) if (rr[a][c[0][k]] && PR[d.d][a][k] > 8) rr[a][c[0][k]].push(c[1][k] / PR[d.d][a][k]); })); }
@@ -193,7 +210,7 @@ if (PART('day')) { const K = box.exports(DC.ja), C36 = '0123456789ABCDEFGHIJKL';
   const ng = []; let cn = 0; for (const ym of IX.months.slice(-3)) { const M = J(ym); M.days.forEach((x, t) => x.a.forEach((y, a) => { const h = K.chart(M, t, a), H = +h.match(/viewBox="0 0 480 ([\d.]+)"/)[1], z = +h.match(/class="z" d="M0 ([\d.]+)h/)[1], up = Math.max(1, ...M.days.map((d) => Math.max(...d.a[a][1]))), lo = Math.max(0, ...y[1].map((e) => -e)), w = Math.max(lo * 120 / (up + lo), 4); cn++; if (Math.abs(H - z - w) > 1) ng.push(`${x.d} ${a}: 下 ${(H - z).toFixed(1)}≠${w.toFixed(1)}`); })); }
   ok('1日の棒の図は、0の線の下をその日に払った分だけ空ける', cn > 300 && !ng.length, `${cn} ${ng.slice(0, 3).join(' ｜ ')}`); }
 
-// ⑬「1日」の板を押す
+// ⑩「1日」の板を押す
 if (PART('day')) await Promise.all([['ja', '/'], ['en', '/en/'], ['zh', '/zh-']].map(async ([l, pre]) => {
   const u = pre + 'column-bess-earnings-day', at = `[${u}] `, K = box.exports(DC[l]), ym = IX.last.slice(0, 7), M = J(ym), S = J('sim/' + ym), B = J(`sim/${ym}-bid`), t = M.days.length - 1;
   const p = await open(u, true, 1280, 590), W = 'await new Promise((r) => setTimeout(r, 60)); for (let i = 0; i < 60 && R.hasAttribute("aria-busy"); i++) await new Promise((r) => setTimeout(r, 50));';

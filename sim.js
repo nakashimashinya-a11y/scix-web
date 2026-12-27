@@ -101,6 +101,8 @@
   });
   SIM.apply = apply;                                                  // 図を1枚ずつ見せる頁（市場リサーチの入口）が、図を替えた時に呼ぶ
   if (figs().length) apply();
+  // 市場・待機・見る額の選びを受け取れない図は、選んである時だけ「全部の市場の額です」の1行を出す（額が替わる訳）
+  (function () { var k = SIM.kept(); if (k.m || k.ng || k.v) document.querySelectorAll('.sim-all').forEach(function (x) { x.hidden = false; }); })();
 
   // ---- スマホの引き出し（条件の板 .sim-bd と、下の帯 .sim-dk）
   (function () {
