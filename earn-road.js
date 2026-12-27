@@ -371,9 +371,10 @@
     '.ear-hp{display:inline-block}' +   // 見出しの塊（狭い幅では塊の間で折れる＝言葉の途中で折れない）
     '.ear-hn{font-size:.86em;font-weight:700;color:#5B6676;white-space:nowrap}' +   // 件数の字（札の件数と同じ色）
     '.ear-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0}' +
-    '.ear button.ear-c{min-height:36px;padding:4px 12px;border:1px solid #9FB3D6;border-radius:999px;background:#fff;color:#1F2A48;font-weight:700;font-size:14px;line-height:1.3;font-family:inherit;cursor:pointer;white-space:nowrap}' +
+    '.ear button.ear-c{min-height:44px;padding:5px 14px;border:2px solid #7EA2EE;border-radius:12px;background:#fff;color:#1D4ED8;box-shadow:0 3px 0 rgba(29,78,216,.16);font-weight:800;font-size:14px;line-height:1.3;font-family:inherit;cursor:pointer;white-space:nowrap}' +
     '.ear button.ear-c span{margin-left:5px;font-weight:600;color:#5B6676}' +
-    '.ear button.ear-c[aria-pressed="true"]{background:#2563EB;border-color:#2563EB;color:#fff}' +
+    '.ear button.ear-c[aria-pressed="true"]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}' +
+    '.ear button.ear-c[aria-pressed="true"]::before{content:"✓ "}' +
     '.ear button.ear-c[aria-pressed="true"] span{color:#DCE7FD}' +
     '.ear button.ear-c:focus-visible{outline:3px solid #C2560A;outline-offset:2px}' +
     '.ear-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 0}' +
@@ -484,7 +485,7 @@
       var map = document.getElementById('f56-map');
       if (map) {
         map.addEventListener('click', function (e) {
-          var t = e.target, g = t && t.closest ? t.closest('svg [data-i]') : null;
+          var t = e.target, g = t && t.closest ? t.closest('svg [data-i], .sim-row[data-i]') : null;   // 地図・①の道具の管区の棒
           // 狭い幅の地図の行（g.nr）は、名前と額の間の空いた所を押すと行に当たらない＝押した高さの行を拾う
           if (!g && t && t.closest && t.closest('svg.c56nsvg')) {
             var rs = map.querySelectorAll('svg.c56nsvg g.nr[data-i]');

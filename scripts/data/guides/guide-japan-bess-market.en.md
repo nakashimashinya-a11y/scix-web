@@ -7,7 +7,7 @@ h1_sub: Revenue, grid connection, ways to buy, market data and projects for sale
 description: Japan’s grid-scale battery (BESS) market on one page: three revenue markets, grid connection, ways to buy, market data and projects for sale.
 columns: en/column-revenue, en/column-balancing-market, en/column-eprx, en/column-capacity-market, en/column-lda, en/column-merchant, en/column-development, en/column-grid, en/column-grid-rules, en/column-nonfirm, en/column-buyer-structures, en/column-transfer, en/column-buyer-check, en/column-foreign-investor, en/column-jcstar
 published: 2026-11-23
-modified: 2026-12-26
+modified: 2026-12-27
 ---
 
 ## @lead
@@ -61,7 +61,7 @@ more: The full guide: [](/en/guide-revenue-cost)
 
 ### Equipment — JC-STAR ★1
 
-A Grid Code revision that would require JC-STAR ★1 products (PCS, EMS, gateways and other IP-communicating devices, not the battery cells) is in motion: from 1 April 2027 at extra-high and high voltage, keyed to the day the contract application is accepted. The draft guideline was open for public comment in October and November 2026, and on 27 November at least 6 grid companies applied to add ★1 to their wheeling terms; the government's review is still to come.
+A Grid Code revision that would require JC-STAR ★1 products (PCS, EMS, gateways and other devices capable of IP communication, not the battery cells) is in motion: from 1 April 2027 at extra-high and high voltage, keyed to the day the contract application is accepted. The draft guideline was open for public comment in October and November 2026, and on 27 November at least 6 grid companies applied to add ★1 to their wheeling terms; the government's review is still to come.
 
 more: Read more: [](/en/column-jcstar)
 

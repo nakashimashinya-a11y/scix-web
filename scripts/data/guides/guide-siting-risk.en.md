@@ -6,7 +6,7 @@ h1: Noise, Hazard and Siting Risk for Grid-Scale Battery Storage in Japan
 description: Battery storage in Japan: night-time noise, flood risk (EAL), DC-side O&M gaps, insurance and site checks before buying.
 columns: en/column-four-labels, en/column-noise, en/column-hazard-eal, en/column-om, en/column-bess-insurance, en/column-buyer-check
 published: 2026-11-22
-modified: 2026-12-26
+modified: 2026-12-27
 ---
 
 ## @tldr
@@ -37,7 +37,7 @@ more: Read more → [Noise at battery storage plants — where the sound comes f
 
 A flood hazard map is a life-safety (evacuation) map under the Flood Control Act; what it draws is the worst case at an annual exceedance probability of 1/1000 or less. Use its colors as a yes/no filter and you don't remove risk, you just trade it for another one, such as hillside sites with landslide risk and earthwork.
 
-MLIT publishes flood risk maps that show the depth of water on the same land for rain that comes once in 10, 30, 50 and 100 years, plus the river's planned scale (108 river systems, mainly rivers the national government manages). Combined with the damage ratios in the national flood-control manual (the Flood Control Economic Survey Manual, July 2025 edition), a location hazard becomes an expected annual loss (EAL) in yen. In our example calculation (2 MW / 8 MWh, a rebuild cost of ¥576 million, illustrative probability bands for a riverside site), the EAL comes to about ¥26.6 million a year; raising the equipment base by 1 m cuts it by about 60%, to about ¥10.4 million a year.
+MLIT publishes flood risk maps that show the depth of water on the same land for rain that comes once in 10, 30, 50 and 100 years, plus the river's planned scale (108 river systems, mainly rivers the national government manages). Combined with the damage ratios in the national flood-control manual (the Flood Control Economic Survey Manual, July 2025 edition), a location hazard becomes an expected annual loss (EAL) in yen. In our example calculation (2 MW / 8 MWh, a rebuild cost of ¥576 million, illustrative probability bands for a riverside site), the EAL comes to about ¥26.6 million a year; raising the equipment base by 1 m cuts it by about 60%, to about ¥10.3 million a year.
 
 Two zones stay out however you quantify them: the building-collapse inundation zone and the Special Landslide Hazard Zone. When a candidate address arrives, check those two first on the Overlay Hazard Map; if it falls inside, stop there. A site that survives is checked against 12 items on maps in a single day.
 
@@ -47,11 +47,11 @@ more: Read more → [Measure the disaster risk of a battery storage site by expe
 
 Four parties are involved: the operating company (aggregator), the licensed chief electrical engineer, the equipment manufacturers and the maintenance company. The aggregator faces the market on the assumption the equipment is running, the chief engineer supervises safety, and each manufacturer looks only inside its own equipment. The law includes the battery side in that supervision, but supervising is not repairing: fixing the batteries or the PCS is not among the engineer's duties. The job of first working out whether the battery, the PCS or the EMS is at fault stays empty unless the maintenance contract names someone.
 
-Communications are the most exposed. A "comms fault" on the EMS means different instructions depending on whether the router or the fiber line went down, and if the as-built documentation was never handed over, no one can fix it at the moment of failure.
+Communications are the most exposed. A "comms fault" on the EMS means different instructions depending on whether the router or the fiber line went down, and if the as-built documentation was never handed over, no one can fix it at the moment of failure. If a fire, smoke, gas or temperature alarm came up before the line was lost, or if you cannot tell, call 119 (the fire service) before anyone tries to fix it.
 
-A stop costs more than lost trading. By our calculation, a 2 MW plant stopped for one day loses about ¥190,000–¥550,000 of revenue at November 2026 levels. In the capacity market, maintenance filed in advance as a planned outage counts at parity, while a sudden unplanned outage counts at 5x (excluding normal nights and holidays). O&M is a design matter before COD; in practice, start assembling it roughly six months before interconnection.
+A stop costs more than lost trading. By our calculation, a 2 MW plant stopped for one day loses about ¥190,000–¥480,000 of revenue at November 2026 levels. In the capacity market, maintenance filed in advance as a planned outage counts at parity, while a sudden unplanned outage counts at 5x (excluding normal nights and holidays). O&M is a design matter before COD; in practice, start assembling it roughly six months before interconnection.
 
-Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc. On 26 December 2026 we corrected the revenue figures from our calculation (see "[Where, and how much, can a 2MW battery storage plant earn?](/en/column-bess-earnings)").
+Sources: Based on “Balancing Market Trading Results Data” by Electric Power Reserve eXchange (EPRX), processed by ScienceX Inc. On 26 and 27 December 2026 we corrected the revenue figures from our calculation (see "[Where, and how much, can a 2MW battery storage plant earn?](/en/column-bess-earnings)").
 
 more: Read more → [Maintaining and replacing equipment at a battery storage plant ― when it stops, who fixes it?](/en/column-om) / [What a battery storage plant loses when it stops](/en/column-om-downtime) / [When a battery storage plant loses communications, who fixes it?](/en/column-om-network)
 
@@ -69,7 +69,7 @@ more: Read more → [Insurance for battery storage plants ― get quotes for six
 
 This is the domain most often missed in desk-based document checks and most bitterly disputed after purchase.
 
-For community consent, open up "we've briefed them": when, to whom, what was explained, with invitations, attendance records, minutes and consent forms — and whose consent it is. For noise, a cutoff like "◯ m from a home and I can buy it" doesn't work. Look instead at three things: a predictive calculation against the night-time standard, whether the mitigation is folded into design and cost, and evidence of resident briefing and adjacent landowners' consent. The walk-away line is a night-time exceedance that mitigation can't resolve.
+For community consent, open up "we've briefed them": when, to whom, what was explained, with invitations, attendance records, minutes and consent forms — and whose consent it is. For noise, a cutoff like "◯ m from a home and I can buy it" doesn't work. Look instead at three things: a predictive calculation against the night-time standard, whether the mitigation is folded into design and cost, and evidence of resident briefing and adjacent landowners' consent (we found no national law that requires this consent; some cities ask for it under their own rules). There are two walk-away lines. One is a city or town ordinance that bans battery storage plants at that spot. Takatori Town in Nara Prefecture has banned them within a radius of 100 m of a house where people live since 16 September 2026. The other is a night-time exceedance that mitigation can't fix. Ask the city or town first whether it has a rule on distance from homes.
 
 Check the delivery route too (large battery containers weigh tens of tons and travel on 16-m-class trailers; one 2,000 kVA transformer weighs about 5 to 6 tons), the ground and hazards, and dated site photos. Only when coordinates, parcel number, photo and actual conditions all match can you talk about "that land."
 

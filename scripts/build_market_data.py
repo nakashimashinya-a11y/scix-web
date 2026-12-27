@@ -1061,6 +1061,7 @@ def year_stats(ps, today):
 
 
 YEAR_MIN = 20       # 1年の件数がこれ未満なら段を出さない
+AREA_SEQ = ["北海道", "東北", "東京", "中部", "北陸", "関西", "中国", "四国", "九州", "沖縄"]   # 管内を並べる順（中島さん 2026-11-30「北海道が最初で最後が九州の並びで固定して。全部」）
 YEAR_KEEP = 5       # 5件より少ない管内は「その他」にまとめる（管内×年度の表と同じ）
 YEAR_ENTRY = {2027: "by-2028-03"}   # その年の案件が並ぶ、蓄電所マーケットの入口の頁（在る年だけ。無い年はつながない）
 
@@ -1075,6 +1076,7 @@ def section_year(ps, s, today, lang):
     qn = ["1〜3月", "4〜6月", "7〜9月", "10〜12月"] if ja else ["Jan–Mar", "Apr–Jun", "Jul–Sep", "Oct–Dec"]
     q = [(qn[i], t["q"][i]) for i in range(4) if t["q"][i]]
     area, _small = merge_small(t["area"], YEAR_KEEP)
+    area.sort(key=lambda x: AREA_SEQ.index(x[0]) if x[0] in AREA_SEQ else 99)   # 管内は 北海道 → 九州 の順（件数の順にしない）・「その他」は最後
     top = t["pref"].most_common(2)
     lead = top and top[0][1] >= YEAR_KEEP and (len(top) < 2 or top[0][1] > top[1][1])
     L = lambda kind, pairs: pairs if ja else [(_en_label(kind, k), v) for k, v in pairs]
@@ -1092,8 +1094,8 @@ def section_year(ps, s, today, lang):
         note = f"The chart above uses Japanese fiscal years, which start in April; this one uses the calendar year. Grid areas with fewer than {YEAR_KEEP} projects are grouped as &ldquo;Other&rdquo;. These are ScienceX&rsquo;s own listings, not the whole Japanese market."
     ent = YEAR_ENTRY.get(y)
     link = ("" if not ent else
-            f'  <p style="margin-top:12px;font-weight:700"><a href="https://dealroom.scix.co.jp/catalog/cod/{ent}" target="_top">{y + 1}年3月までに動き出す見込みの案件を、1件ずつ見る →</a></p>\n' if ja else
-            f'  <p style="margin-top:12px;font-weight:700"><a href="https://dealroom.scix.co.jp/en/catalog/cod/{ent}" target="_top">See the projects expected to start by March {y + 1} &rarr;</a></p>\n')
+            f'  <p style="margin-top:12px;font-weight:700"><a class="bt-go" href="https://dealroom.scix.co.jp/catalog/cod/{ent}" target="_top">{y + 1}年3月までに動き出す見込みの案件を、1件ずつ見る →</a></p>\n' if ja else
+            f'  <p style="margin-top:12px;font-weight:700"><a class="bt-go" href="https://dealroom.scix.co.jp/en/catalog/cod/{ent}" target="_top">See the projects expected to start by March {y + 1} &rarr;</a></p>\n')
     return f"""<section class="md" id="start-{y}"><div class="container">
   <div class="section-label">{head_}</div>
   <h2 class="md-h">{h2}</h2>
