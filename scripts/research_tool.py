@@ -25,11 +25,11 @@ MARK = ("<!--RT-->", "<!--/RT-->")      # 道具の区画（毎月 put が中だ
 VIEWS = (  # (図の id, 効く組)
     ("f56-room2", "ym"), ("f56-cap", "all"), ("f56-bought", "area ym x"), ("f56-boughth", "area ym x"), ("f56-bundle", "area ym"))
 W = {
-    "ja": {"h": "月と管区を選んで見る", "lead": "左で選ぶと、右の図がその場で替わります。", "view": "見る物", "area": "管区", "ym": "月", "x": "申し込む値段",
+    "ja": {"h": "月と管区を選んで見る", "lead": "条件を選ぶと、図がその場で替わります。", "view": "見る物", "area": "管区", "ym": "月", "x": "申し込む値段",
            "name": ("買う量と売りたい量", "上限の値段なら", "いくらなら", "何時なら", "まとめた申し込み"),
            "all": "この図は、東京・中部・九州の全部の月を1枚で見る物です。月と管区は選びません。",
            "card": ("月と管区を選んで見る", "（毎月更新）", "待機の買う量と売りたい量、いくらなら・何時なら買われたか、まとめた申し込みの割合。月と管区を選ぶと、図がその場で替わります。", "選んで見る")},
-    "en": {"h": "Choose a month and an area", "lead": "Pick on the left and the chart on the right changes at once.", "view": "Chart", "area": "Area", "ym": "Month", "x": "Offer price",
+    "en": {"h": "Choose a month and an area", "lead": "Change the settings and the chart updates at once.", "view": "Chart", "area": "Area", "ym": "Month", "x": "Offer price",
            "name": ("Amount to buy and offered", "At the price cap", "At what price", "At what hour", "Bundled offers"),
            "all": "This chart shows every month for Tokyo, Chubu and Kyushu at once, so there is no month or area to choose.",
            "card": ("Choose a month and an area", "(updated monthly)", "How much standby is bought and offered, at what price and hour it is bought, and the share of bundled offers. Pick a month and an area and the chart changes at once.", "Open the charts")},
@@ -74,7 +74,7 @@ html:not(.sim-on) #tool .sim-panel,html:not(.rt-on) #tool .rt-lead{display:none}
 @media(min-width:768px) and (max-width:1023px){#tool .sim-bd .rt-views>button{font-size:12px;letter-spacing:-.05em}}
 @media(min-width:601px){
 /* 背の高い図は、選ぶ所と一緒に1画面に入る幅まで（--ar＝図の横÷縦） */
-#tool .c56w{max-width:calc(max(var(--rt-min,440px),100vh - var(--rt-used,170px)) * var(--ar,2))}
+#tool .c56w{max-width:calc(max(var(--rt-min,420px),100vh - var(--rt-used,170px)) * var(--ar,2))}
 #tool [data-v="f56-bought"]{--rt-used:262px;--rt-min:330px}
 #tool [data-v="f56-bought"] .st>div{padding:4px 14px}
 #tool [data-v="f56-bought"] .st span{display:inline-block;margin-right:10px}
