@@ -79,6 +79,7 @@ import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形�
 from lab_name import link_name  # noqa: E402  「売上ラボ」へのリンクの字（題に残した探される言葉を外す）
 import newsroom_files as NF  # noqa: E402  計算の元のファイル（Excel と PDF）の検査と置き場
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
+import build_world_series as WS  # noqa: E402  連載「海外の蓄電池動向」の並び（/column-world-bess の頭）
 import newsroom_pages as NP  # noqa: E402  1本ごとの頁（取り出し・載せない物の検査・頁）
 
 DATA = os.path.join(ROOT, "scripts", "data", "newsroom", "releases.json")
@@ -1093,6 +1094,7 @@ def targets(d: dict) -> dict:
     if bad:
         raise SystemExit("\n".join("頁が決まりに触れる: " + b for b in bad))
     out.update(pages)
+    out.update(WS.targets(d["releases"]))
     out[SITEMAP] = sitemap_pages(sitemap_text(open(SITEMAP, encoding="utf-8").read(), d["modified"]), d)
     return out
 
