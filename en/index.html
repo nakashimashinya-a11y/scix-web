@@ -938,7 +938,27 @@ body {
     </div>
     <script defer src="/request.js"></script>
     <!--/RQ:top-->
-    <p class="hm-sell">Selling a project? <a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en/needs">See buyer requests<span class="n" data-mk="needs"></span> →</a> | <a class="hm-lk" target="_top" href="/en/contact">Contact us →</a></p>
+<style>
+/* 売りたい方の道（2026-12-27）: 自分で載せる・当社に査定・買主のリクエストの違いを1行ずつ。押せる所と分かるよう、札の全面を押せる */
+.hm-sell2{margin:14px 0 0;padding:14px 16px 16px;border:1px solid #F3D3B4;border-radius:16px;background:#FFF9F2}
+.hm-sell2>b{display:block;margin:0 0 10px;font-size:1rem;color:#1F2A48}
+.hm-sell2 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero-market .hm-sell2.hm-sell2 ul li a{text-decoration:none!important}
+.hero-market .hm-sell2 a strong{text-decoration:underline;text-underline-offset:3px}
+.hero-market .hm-sell2 a{display:block;height:100%;min-height:44px;padding:11px 14px;border:2px solid #C2560A;border-radius:12px;background:#fff;color:#1F2A48;text-decoration:none;box-shadow:0 3px 8px rgba(194,86,10,.12);box-sizing:border-box}
+.hero-market .hm-sell2 a:hover{background:#FFF3E6}
+.hero-market .hm-sell2 a:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.hm-sell2 strong{display:block;font-size:.98rem;line-height:1.5;color:#A8480A}
+.hm-sell2 a>span{display:block;margin-top:3px;font-size:.84rem;line-height:1.6;color:#4A5468}
+@media(max-width:860px){.hm-sell2 ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <div class="hm-sell2">
+      <b>Selling a project?</b>
+      <ul>
+        <li><a target="_top" href="/en/contact?intent=seller" onclick="window.gtag&&gtag('event','cta_click',{target:'en_top_sell_form'})"><strong>Ask us for a free valuation →</strong><span>Send the details and your documents. We tell you whether we buy the project ourselves or introduce a buyer.</span></a></li>
+        <li><a target="_top" href="https://dealroom.scix.co.jp/en/needs" data-cta="top-sell-needs" data-cta-target="market"><strong>See buyer requests<span class="n" data-mk="needs" style="display:inline;margin:0;font-size:inherit;color:inherit"></span> →</strong><span>What buyers say they are looking for.</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -946,7 +966,7 @@ body {
 <style>
 /* 道具の入口（売上シミュレーション・市場リサーチ）。案件のカードより目立たせない＝白い札2枚・色は濃紺と緑だけ */
 .tt{padding:34px 0 38px;background:var(--white);border-bottom:1px solid var(--border)}
-.tt-in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start}
+.tt-in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:stretch}
 .tt-card{background:#fff;border:1px solid #D2DCF2;border-top:4px solid #1E3A8A;border-radius:16px;padding:20px 22px 22px}
 .tt-card.is-mkt{border-top-color:#138A62}
 .tt .tt-h{margin:0 0 2px;font-size:1.18rem;font-weight:900;line-height:1.5;color:#1F2A48;letter-spacing:0;text-align:left}

@@ -15,6 +15,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const chromeBin = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean).find((x) => fs.existsSync(x));
 if (!chromeBin) { console.log('SKIP: Chrome が見つからない（CHROME_BIN で指す）'); process.exit(0); }
 
+const STAGES = ['land', 'build', 'built', 'running'];   // 渡し方の4つ（intake.js と同じ字）
 let pass = 0, all = 0;
 const ok = (name, cond, extra = '') => { all++; if (cond) pass++; else console.log('FAIL', name, extra); };
 
@@ -100,19 +101,42 @@ for (const [w, m] of [[1280, false], [375, true]]) {
   ok(at + '横にはみ出さない', await evalJs('document.documentElement.scrollWidth <= document.documentElement.clientWidth'));
   ok(at + '自分で出す方への1行', await evalJs(`!!document.querySelector('#selfSell a[href*="dealroom.scix.co.jp"]')`));
 }
-// ---- 1b. 載せる時の名前（2026-12-27）: 社名は付けるが初めの値・見本に会社名がその場で出る・付けない道・住所の選択肢は無い（yes を送る）・数の行は口の答えが使える時だけ ----
+// ---- 1b. 載せる時の名前（2026-12-27）: 社名は付けるが初めの値・見本に会社名がその場で出る・付けない道・住所の選択肢は無い（yes を送る）・数の行は口の答えが使える時だけ・見本の札2枚から選ぶ ----
 for (const [url, own, co, short] of [['/sourcing', '御社名', '株式会社みらい蓄電', 'みらい蓄電'], ['/en/contact?type=sell', 'Your company', 'Mirai Storage Co., Ltd.', 'Mirai Storage'], ['/zh-contact?type=sell', '贵公司名称', '未来储能有限公司', '未来储能']]) {
   await size(1280, false); const at = `[${url} 載せる名前] `;
   for (const [ratio, shows] of [[1.6, true], [null, false]]) {
     nameEffect = { ratio, n_named: 30, n_other: 100, from: '2026-12-22', to: '2026-12-27' }; await go(url); await sleep(300);
-    const s = await evalJs(`(() => { const f = document.querySelector('[data-ik=show]'), q = (x) => f.querySelector(x); return { fx: q('[data-ik=nmfx]').getClientRects().length > 0, txt: q('[data-ik=nmfx]').textContent, co: q('[data-ik=nmco]').textContent, sc: q('[name=show_company]').value, sa: q('[name=show_address]').value, radios: f.querySelectorAll('input:not([type=hidden])').length }; })()`);
+    const s = await evalJs(`(() => { const f = document.querySelector('[data-ik=show]'), q = (x) => f.querySelector(x); return { fx: q('[data-ik=nmfx]').getClientRects().length > 0, txt: q('[data-ik=nmfx]').textContent, co: q('[data-ik=nmco]').textContent, sc: q('[name=show_company]:checked').value, sa: q('[name=show_address]').value, radios: f.querySelectorAll('input[type=radio][name=show_company]').length, tax: (document.querySelector('[name=price_tax]:checked') || {}).value }; })()`);
     ok(at + `数の行は比がある時だけ（${ratio}）`, s.fx === shows && (!shows || /1\.6/.test(s.txt)), JSON.stringify(s));
-    ok(at + '初めは社名あり・住所は yes・選ぶ丸は無い', s.sc === 'yes' && s.sa === 'yes' && s.radios === 0 && s.co === own, JSON.stringify(s));
+    ok(at + '初めは社名あり・住所は yes・見本の札は2枚・税抜が初めの値', s.sc === 'yes' && s.sa === 'yes' && s.radios === 2 && s.co === own && s.tax === '税抜', JSON.stringify(s));
   }
   const type = (v) => evalJs(`(() => { const c = document.querySelector('input[name=company]'); c.value = ${JSON.stringify(v)}; c.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelector('[data-ik=nmco]').textContent; })()`);
   ok(at + '会社名が見本に出る（会社の形は外す）', (await type(co)) === short); ok(at + '「個人」は社名にしない', (await type('個人')) === own);
-  const val = (b) => evalJs(`(() => { document.querySelector('[data-nm=${b}]').click(); return document.querySelector('[name=show_company]').value; })()`);
-  ok(at + '付けない道と戻す道', (await val('no')) === 'no' && (await shown('[data-nm=yes]')) && !(await shown('[data-nm=no]')) && (await val('yes')) === 'yes' && (await shown('[data-nm=no]')));
+  const val = (b) => evalJs(`(() => { document.querySelector('input[name=show_company][value=${b}]').click(); return document.querySelector('[name=show_company]:checked').value; })()`);
+  ok(at + '付けない道と戻す道', (await val('no')) === 'no' && (await shown('[data-ik=nmoff]')) && !(await shown('[data-ik=nmsee]')) && (await val('yes')) === 'yes' && !(await shown('[data-ik=nmoff]')) && (await shown('[data-ik=nmsee]')));
+}
+// ---- 1c. 渡し方（2026-12-27）: 「これから建てる」2つと「もう建っている」2つ。電力の手続きを選ぶ欄は建てる前の時だけ・建っている時は自動で入る ----
+for (const url of ['/sourcing', '/en/contact?type=sell', '/zh-contact?type=sell']) {
+  await size(1280, false); await go(url); const at = `[${url} 渡し方] `;
+  const pick = (v) => evalJs(`(() => { document.querySelector('input[name=stage][value=${v}]').click(); const vis = (s) => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; }; const f = new FormData(document.querySelector('form')); return { box: vis('[data-ik=gridbox]'), auto: vis('[data-ik=gridauto]'), sent: f.getAll('grid_stage').filter(Boolean) }; })()`);
+  ok(at + '選ぶ札は4つ', (await evalJs(`[...document.querySelectorAll('input[name=stage]')].map((x) => x.value).join(',')`)) === STAGES.join(','));
+  for (const v of STAGES) {
+    const s = await pick(v), before = v === 'land' || v === 'build';
+    ok(at + v + ': 電力の手続きは建てる前の時だけ選ぶ', s.box === before && s.auto === !before && s.sent.length === (before ? 0 : 1), JSON.stringify(s));
+  }
+}
+// ---- 1d. 控え（2026-12-27）: 書きかけは次に開いた時に戻る・名前と連絡先は端末に残さない・「消して、初めから」で消える ----
+for (const url of ['/sourcing', '/en/contact?intent=seller', '/zh-contact?intent=seller']) {
+  await size(1280, false); await go(url); const at = `[${url} 控え] `;
+  await evalJs(`(() => { for (const [n, v] of [['name', '試験太郎'], ['company', '試験会社'], ['email', 'taro@example.test'], ['phone', '09000000000'], ['price_man', '9876']]) { const e = document.querySelector('[name="' + n + '"]'); if (e) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); } } })()`);
+  await sleep(900);
+  const kept = await evalJs(`JSON.stringify([Object.entries(localStorage), Object.entries(sessionStorage)])`);
+  ok(at + '名前と連絡先は端末に残さない', /9876/.test(kept) && !/試験太郎|試験会社|taro@example|09000000000/.test(kept), kept);
+  await go(url);
+  const back = await evalJs(`(() => { const v = (n) => (document.querySelector('[name="' + n + '"]') || {}).value; return { p: v('price_man'), n: v('name'), m: v('email'), c: v('company'), note: !!document.querySelector('.fk-back') }; })()`);
+  ok(at + '次に開くと戻る（名前と連絡先は空）', back.p === '9876' && !back.n && !back.m && !back.c && back.note, JSON.stringify(back));
+  await evalJs(`document.querySelector('.fk-back button').click()`); await sleep(1500);
+  ok(at + '「消して、初めから」で消える', !/9876/.test(await evalJs(`JSON.stringify([Object.entries(localStorage), Object.entries(sessionStorage)])`)) && (await evalJs(`document.querySelector('[name=price_man]').value`)) === '');
 }
 // ---- 2. 普通の開き方: 用件は3つ・売る方の欄は出ない・資料の箱はどの用件でも ----
 for (const url of ['/contact', '/en/contact', '/zh-contact']) {
@@ -130,7 +154,7 @@ for (const url of ['/contact', '/en/contact', '/zh-contact']) {
 // ---- 3. 送る中身 ----
 const fill = `(() => { const set = (n, v) => { const e = document.querySelector('[name="' + n + '"]'); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
   set('name', '試験'); set('company', '個人'); set('email', 'test@example.test'); set('price_man', '１億2,000万円');
-  document.querySelector('input[name=price_tax][value="税込"]').click(); document.querySelector('input[name=stage][value=built]').click();
+  document.querySelector('input[name=price_tax][value="税込"]').click(); document.querySelector('input[name=stage][value=build]').click();
   document.querySelector('select[name=grid_stage]').value = '本回答あり'; document.querySelector('[data-ik=yy]').value = '2027'; document.querySelector('[data-ik=mm]').value = '06';
   return document.querySelector('form').checkValidity(); })()`;
 for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['/en/contact?type=sell', '/en/thanks?intent=seller'], ['/zh-contact?type=sell', '/zh-thanks?intent=seller'], ['/sell-form', '/thanks?intent=seller'], ['/sourcing', '/thanks?intent=seller']]) {
@@ -142,11 +166,18 @@ for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['
   let at2 = ''; for (let i = 0; i < 40; i++) { await sleep(250); try { at2 = await evalJs('location.pathname + location.search'); } catch { /* 移る途中 */ } if (at2 === thanks) break; }
   const d = posted[posted.length - 1] || {};
   ok(at + '受け口へ1回送る', posted.length === before + 1, String(posted.length - before));
-  ok(at + '中身の形', d.price_man === '12000' && d.price_tax === '税込' && d.stage === 'built' && d.stage_ym === '2027-06' && d.grid_stage === '本回答あり' && d.show_company === 'yes' && d.show_address === 'yes' && !('show_landowner' in d) && d.upload_batch === 'batch-test' && d.persona === 'seller' && !Object.keys(d).some((k) => /^want_|fiscal_month/.test(k)), JSON.stringify(d));
+  ok(at + '中身の形', d.price_man === '12000' && d.price_tax === '税込' && d.stage === 'build' && d.stage_ym === '2027-06' && d.grid_stage === '本回答あり' && d.show_company === 'yes' && d.show_address === 'yes' && !('show_landowner' in d) && d.upload_batch === 'batch-test' && d.persona === 'seller' && /^W\d{4}-[0-9A-Z]{4}$/.test(d['受付番号'] || '') && !Object.keys(d).some((k) => /^want_|fiscal_month/.test(k)), JSON.stringify(d));
   ok(at + 'お礼の頁へ', at2 === thanks, at2);
   // 市場の入口を外すのは header.js（読み終わった後）。住所が替わっただけで測ると、混んだ Mac では外す前の HTML を読む＝読み終わりを待つ（2026-12-26）
   for (let i = 0; i < 60; i++) { try { if (await evalJs(`document.readyState === 'complete' && !!document.querySelector('header.scix-header')`)) break; } catch { /* まだ */ } await sleep(200); }
   await sleep(800); await noMarket(at + 'お礼の頁: ');
+  ok(at + 'お礼の頁に、送った物と同じ受付番号と宛先が出る', await evalJs(`document.body.innerText.includes(${JSON.stringify(d['受付番号'] || '無し')}) && document.body.innerText.includes('test@example.test')`));
+}
+// ---- 3b. 英語・中国語の「Sell」「出售」は、「売りたい」が選ばれた問い合わせへ（2026-12-27） ----
+for (const [url, word, to] of [['/en', 'Sell', '/en/contact?intent=seller'], ['/zh', '出售', '/zh-contact?intent=seller']]) {
+  await size(1280, false); await go(url);
+  const hrefs = await evalJs(`[...document.querySelectorAll('header.scix-header a, footer.scix-footer a')].filter((a) => a.textContent.trim() === ${JSON.stringify(word)}).map((a) => a.getAttribute('href'))`);
+  ok(`[${url}] ${word} の行き先`, hrefs.length >= 2 && hrefs.every((h) => h === to), JSON.stringify(hrefs));
 }
 // ---- 4. 古い欄が残っていない・回し先 ----
 const sell = fs.readFileSync(path.join(ROOT, 'sourcing.html'), 'utf8');

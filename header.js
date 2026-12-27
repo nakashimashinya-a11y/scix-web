@@ -621,9 +621,11 @@
   // 買う・売るの中は当社の窓口（流れ・査定・ファンド・紹介）だけにする。市場ノートは上の段だけ（ナレッジの中に重ねない）。
   // 地域別の案件一覧（/projects・/projects-<管内>・/en/projects）は 2026-11-25 にやめ、蓄電所マーケットの写真つきの一覧へ 308（vercel.json）。
   // 2026-11-22: 上の帯は蓄電所マーケット（platform-nav.js）と同じ並び: 買いたい・売りたい・ナレッジ・市場リサーチ・会社案内・お問い合わせ＋右端のログイン・無料で登録。
-  // 「買いたい」「売りたい」はマーケットへ直接（日本語の売りたいは買主のリクエストの一覧 /needs・英語と中国語は /en/needs）。中国語の画面はマーケットに無いので英語の画面へ。
+  // 「買いたい」「売りたい」はマーケットへ直接（日本語の売りたいは買主のリクエストの一覧 /needs）。中国語の画面はマーケットに無いので英語の画面へ。
   // 札の言葉と行き先は、2つのリポジトリで同じ表を手で写す（片方の実行時にもう片方を読む形は、落ちたとき帯が欠けるので採らない）。
   var MKT = 'https://dealroom.scix.co.jp';
+  // 2026-12-27: 英語・中国語の「Sell」「出售」は、売る方の欄を開いた問い合わせのフォームへ（前は買主のリクエストの一覧に着き、売る人のフォームを自分で探すしかなかった）。買主のリクエストは下の帯の列に残す
+  var SELL_FORM = isZh ? '/zh-contact?intent=seller' : '/en/contact?intent=seller';
   var EN_TAG = '<span class="scix-en-tag">英文</span>';
   // 2026-11-23 中島「左上がサイエンスエックスのロゴのときと蓄電所マーケットのロゴの時がある。…サイエンスエックスのロゴは左上固定で変えずに、蓄電所マーケットのロゴは位置が違うんじゃないの？」
   //   「この買いたい売りたいってなんか他のメニューとならびすぎだよね。ここって蓄電所マーケットだよね。ただ、わけないほうがいいか。会社の主体は蓄電所マーケットなんだから」
@@ -642,7 +644,7 @@
   var nav = isZh ? [
     mgroup(
       '<a href="' + MKT + '/en" class="scix-nav-main scix-top-buy" data-k="buy">' + ic('buy') + '<span>购买</span></a>' +
-      '<a href="' + MKT + '/en/needs" class="scix-nav-main scix-top-sell" data-k="sell">' + ic('sell') + '<span>出售</span></a>'
+      '<a href="' + SELL_FORM + '" class="scix-nav-main scix-top-sell" data-k="sell">' + ic('sell') + '<span>出售</span></a>'
     ),
     SEP,
     ddNav('knowledge', '洞见', '/zh-knowledge', [
@@ -661,7 +663,7 @@
   ] : isEn ? [
     mgroup(
       '<a href="' + MKT + '/en" class="scix-nav-main scix-top-buy" data-k="buy">' + ic('buy') + '<span>Buy</span></a>' +
-      '<a href="' + MKT + '/en/needs" class="scix-nav-main scix-top-sell" data-k="sell">' + ic('sell') + '<span>Sell</span></a>'
+      '<a href="' + SELL_FORM + '" class="scix-nav-main scix-top-sell" data-k="sell">' + ic('sell') + '<span>Sell</span></a>'
     ),
     SEP,
     ddNav('knowledge', 'Knowledge', '/en/knowledge', [
@@ -973,7 +975,7 @@
   // （資料を頼む売る方へメールで渡す /sell-form には、頁の HTML にも画面にも市場の名前と行き先を出さない＝SELLER_VIEW）。
   function selfSell() {
     var p = SELLER_VIEW ? null : document.getElementById('selfSell');
-    if (p && !p.firstChild) p.innerHTML = '<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="hero-register-sell" data-cta-target="market">自分で蓄電所マーケットに出す方はこちら →</a>';
+    if (p && !p.firstChild) p.innerHTML = '<a target="_top" href="https://dealroom.scix.co.jp/sell-start" data-cta="hero-register-sell" data-cta-target="market">自分で載せる（無料・約5分）→</a><br>ご自身で蓄電所の頁を作り、蓄電所マーケットに載せる形です。下のフォームは、当社が資料を読んでお返事する査定です。';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', selfSell); else selfSell();
 
@@ -1016,6 +1018,7 @@
       '.scix-nl-note{font-size:.74rem;color:#4A5568;line-height:1.7;margin:10px 0 0}',
       '.scix-nl-note a{color:#5B32B5}',
       '.scix-nl-done{font-size:.95rem;font-weight:800;color:#0F7A52;line-height:1.7}',
+      '.scix-nl-done p{margin:0 0 10px;font-size:.92rem;font-weight:500;color:#24304A}.scix-nl-again{display:inline-flex;align-items:center;min-height:44px;margin:0 0 10px;padding:8px 22px;border-radius:999px;background:#5B32B5;color:#fff!important;font-weight:800;text-decoration:none}',
       '.scix-nl-err{font-size:.82rem;color:#B42318;margin-top:8px}',
       '.scix-nl .scix-nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}',
       '.scix-nl.scix-nl-rp{background:linear-gradient(118deg,#BDEBD6 0%,#E8F8F0 52%,#FFF0D6 100%)}',
@@ -1044,7 +1047,7 @@
       var hp = '  <input type="text" name="_honey" class="scix-nl-hp" tabindex="-1" autocomplete="off">';
       if (slim) {
         return [
-          '<div class="scix-nl-st"><b>月の市場ノートを、メールで受け取る</b><span>毎月1日の月号の要点と、新しい記事の案内をお送りします。</span></div>',
+          '<div class="scix-nl-st"><b>月の市場ノートを、メールで受け取る</b><span>月号の要点と、新しい記事の案内を、まとめてお送りします（不定期）。</span></div>',
           '<form novalidate>', mail, hp, '  <button type="submit">受け取る</button>', '</form>',
           '<p class="scix-nl-note">メールアドレスだけで登録できます。配信は各メールの末尾からいつでも解除できます（<a href="/privacy" target="_top">プライバシーポリシー</a>）。</p>'
         ].join('\n');
@@ -1053,8 +1056,8 @@
         '<div class="scix-nl-label">メールのお知らせ</div>',
         '<h3>' + (isRp ? '月の市場ノートを、メールで受け取る' : '新しい記事と月の市場ノートを、メールで受け取る') + '</h3>',
         '<p>' + (isRp
-          ? '毎月1日に出す月号（需給調整市場・卸電気・容量市場の前月の数字）の要点とリンクをお送りします。新しい記事の案内も届きます。メールアドレスだけで登録できます。'
-          : '新しい記事の要点とリンクと、毎月1日に出す市場ノート（需給調整市場・卸電気・容量市場の数字）の案内をお送りします。メールアドレスだけで登録できます。') + '</p>',
+          ? '月号（需給調整市場・卸電気・容量市場の前月の数字）の要点と、新しい記事の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。'
+          : '新しい記事の要点と、月の市場ノート（需給調整市場・卸電気・容量市場の数字）の案内を、まとめてお送りします（不定期）。メールアドレスだけで登録できます。') + '</p>',
         '<form novalidate>',
         mail,
         '  <input type="text" name="name" class="scix-nl-name" placeholder="お名前（任意）" autocomplete="name" aria-label="お名前（任意）">',
@@ -1109,11 +1112,13 @@
             done.className = 'scix-nl-done';
             done.setAttribute('role', 'status');
             done.setAttribute('tabindex', '-1');
-            done.textContent = res.j.unsubscribed
-              ? 'このアドレスは以前に配信を停止されています。再開をご希望の場合は s@scix.co.jp へ「更新メール再開希望」とお送りください。'
-              : (res.j.already
-                ? 'このアドレスは登録済みです。次の便からお届けします。'
-                : '登録しました。次の便からお届けします。');
+            // 2026-12-27: 登録の後に「いつ・何が届くか」を言う。前に止めた人は、ボタンを押すと宛先と文の入ったメールが開く
+            var what = '新しい記事と月の市場ノートの案内を、まとめてお送りします。送る日は決めていません（不定期）。登録の確認メールは出ません。';
+            if (res.j.unsubscribed) {
+              done.innerHTML = '<p>このアドレスは、前に配信を止めています。まだ登録していません。もう一度受け取るには、下のボタンを押し、開いたメールをそのまま送ってください。</p>' +
+                '<a class="scix-nl-again" href="mailto:s@scix.co.jp?subject=' + encodeURIComponent('更新メール再開希望') + '&body=' + encodeURIComponent('更新メールをもう一度受け取りたいです。\n届け先: ' + email) + '">再開のメールを開く →</a>' +
+                '<p>メールが開かない時は、<b>s@scix.co.jp</b> へ「更新メール再開希望」とお送りください。</p>';
+            } else done.textContent = (res.j.already ? 'このアドレスは、もう登録されています。' : '登録しました。') + what;
             form.parentNode.replaceChild(done, form);
             try { done.focus(); } catch (err) { /* ignore */ }
             try {
@@ -2102,7 +2107,7 @@
 
       // 列を組む（無い列は出さない）。1段目にある行き先は列に重ねない
       var cols = [], have = {};
-      var TOP = [logoHref, MG.href, isJa ? MKT + '/' : MKT + '/en', isJa ? MKT + '/needs' : MKT + '/en/needs', AUTH.login, AUTH.reg];
+      var TOP = [logoHref, MG.href, isJa ? MKT + '/' : MKT + '/en', isJa ? MKT + '/needs' : SELL_FORM, AUTH.login, AUTH.reg];
       for (var tp = 0; tp < TOP.length; tp++) have[normHref(TOP[tp])] = 1;
       for (var c = 0; c < COLS.length; c++) {
         var col = { k: COLS[c].k, h: COLS[c].h, items: [] };
@@ -2160,7 +2165,7 @@
           ? '<a class="scix-ft-side is-buy" href="' + MKT + '/">' + ftIc('buy') + '<span>買いたい</span></a>' +
             '<a class="scix-ft-side is-sell" href="' + MKT + '/needs">' + ftIc('sell') + '<span>売りたい</span></a>'
           : '<a class="scix-ft-side is-buy" href="' + MKT + '/en">' + ftIc('buy') + '<span>' + (isZh ? '购买' : 'Buy') + '</span></a>' +
-            '<a class="scix-ft-side is-sell" href="' + MKT + '/en/needs">' + ftIc('sell') + '<span>' + (isZh ? '出售' : 'Sell') + '</span></a>') +
+            '<a class="scix-ft-side is-sell" href="' + SELL_FORM + '">' + ftIc('sell') + '<span>' + (isZh ? '出售' : 'Sell') + '</span></a>') +
         '</div>';
       var auth = '<div class="scix-ft-auth">' +
         '<a href="' + AUTH.login + '" class="scix-ft-login">' + AUTH_ICON + '<span>' + AUTH.lt + '</span></a>' +

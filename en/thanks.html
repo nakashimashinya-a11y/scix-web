@@ -215,6 +215,8 @@
       <p style="margin:0">We do not send an automatic confirmation email. If you have not heard from us after one business day, please check your spam folder, then write to <a href="mailto:s@scix.co.jp">s@scix.co.jp</a>.</p>
     </div>
 
+    <div id="receipt" hidden></div>
+
     <div class="next-steps">
       <h3>Next Steps</h3>
       <div class="step-item">
@@ -223,7 +225,7 @@
       </div>
       <div class="step-item">
         <span class="step-num">2</span>
-        <span class="step-text"><strong>Detailed materials and financial simulations</strong> are available on Chikudensho Market after free registration</span>
+        <span class="step-text"><strong>Documents</strong> are available on Chikudensho Market after free registration</span>
       </div>
       <div class="step-item">
         <span class="step-num">3</span>
@@ -245,6 +247,7 @@
   </div>
 </main>
 
+<script src="/form-keep.js"></script>
 <script>
 // お返事の宛先（問い合わせの頁が、このタブの控えに置いた物）を出して、控えは消す
 (function () {
@@ -252,6 +255,8 @@
   try { v = sessionStorage.getItem('scix_reply_to') || ''; sessionStorage.removeItem('scix_reply_to'); } catch (e) {}
   var p = document.getElementById('replyTo');
   if (v && p) { p.querySelector('b').textContent = v; p.hidden = false; }
+  // 受付の番号と、送った内容の写し（/form-keep.js）
+  if (window.ScixKeep) window.ScixKeep.show(document.getElementById('receipt'), 'en');
 })();
 </script>
 
@@ -259,10 +264,13 @@
 // 売る方（?intent=seller）には、買う方向けの2番目の段を差し替える
 if (document.documentElement.hasAttribute('data-scix-seller')) {
   var st = document.querySelectorAll('.next-steps .step-text');
-  if (st[1]) st[1].innerHTML = 'We will <strong>read the documents you sent</strong> before we reply';
+  if (st[0]) st[0].innerHTML = 'We read what you sent and tell you <strong>whether we buy the project ourselves or introduce a buyer</strong>';
+  if (st[1]) st[1].innerHTML = 'If any documents are still missing, we <strong>send you a list</strong>';
   var b2 = document.querySelector('.cta-group .btn-secondary');   // 売る方の画面には市場の行き先を出さない
   if (b2) { b2.href = '/en/company'; b2.querySelector('span').textContent = 'About Science X'; }
 }
+// 投資・取材・協業など（?intent=other）: ご提案・営業の方には、返事が無い時もある事を先に言う
+if (/[?&]intent=other(&|$)/.test(location.search)) document.querySelector('.thanks-lead').insertAdjacentHTML('beforeend', '<br>We reply to sales pitches and proposals only when we need to.');
 </script>
 
 

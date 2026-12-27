@@ -480,6 +480,7 @@
   <p class="sl-by">監修 中島 晋也（サイエンスエックス株式会社 代表取締役・工学博士）　公開 2026-05-31　最終更新 2026-12-27</p>
 </div></div></section>
 
+<script src="/form-keep.js"></script>
 <script src="/intake.js"></script>
 <script>
 (function () {
@@ -488,6 +489,7 @@
   var personaField = document.getElementById('personaField');
   var intake = window.ScixIntake.mount({ lang: 'ja', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
   intake.setSeller(true);
+  intake.keep([]);   // 前に入れた内容を戻す（/form-keep.js）
 
   // 入力を素のオブジェクトにする（Object.fromEntries の無い古いブラウザでも動く書き方）
   function formToObject(f) {
@@ -546,6 +548,7 @@
             if (timer) clearTimeout(timer);
             settled = true;
             try { if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_type: 'sell', intent: 'seller', lead_type: personaField.value, page_lang: (document.documentElement.lang || 'ja'), transport_type: 'beacon' }); } catch (_) {}
+            intake.sent();   // お礼の頁へ、番号・写し・お返事の宛先を渡す（/intake.js）
             window.location.href = '/thanks?intent=seller';
           } else {
             throw new Error('response');

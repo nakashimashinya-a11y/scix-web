@@ -479,9 +479,17 @@
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span>我们团队将于 <strong style="color:var(--navy);">1 个工作日内</strong>回复</span>
             </li>
-            <li>
+            <li data-only="other" hidden>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span>可依需求提供<strong style="color:var(--navy);">详细资料与收支模拟</strong></span>
+              <span>推销与提案类的联系，仅在需要时回复</span>
+            </li>
+            <li data-only="seller" hidden>
+              <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>我们会阅读您提供的内容与资料，并告知<strong style="color:var(--navy);">由本公司收购，还是为您引荐买方</strong></span>
+            </li>
+            <li data-not-seller>
+              <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>可依需求提供<strong style="color:var(--navy);">资料</strong></span>
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -546,6 +554,7 @@
   </div>
 </section>
 
+<script src="/form-keep.js"></script>
 <script src="/intake.js"></script>
 <script>
 var intake = window.ScixIntake.mount({ lang: 'zh', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
@@ -609,6 +618,9 @@ function setInquiryMissing(on) {
     }
   } catch (e) {}
 })();
+
+// 入力の控え（/form-keep.js）を戻す。住所に用件の印がある時は、その用件のまま
+intake.keep(document.querySelector('input[name="inquiry"]:checked') ? ['inquiry'] : []);
 
 // 入力を素のオブジェクトにする（Object.fromEntries の無い古いブラウザでも動く書き方）
 function formToObject(form) {
@@ -694,8 +706,8 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
         try {
           if (window.gtag) gtag('event', 'generate_lead', { form_type: 'contact', intent: _intent, page_lang: (document.documentElement.lang || 'zh-CN'), transport_type: 'beacon' });
         } catch (e) {}
-        try { sessionStorage.setItem('scix_reply_to', form.elements.email.value.trim()); } catch (e) {}   // お礼の頁に、お返事の宛先を出すため（このタブの中だけ）
-        window.location.href = '/zh-thanks' + (_intent === 'seller' ? '?intent=seller' : '');
+        intake.sent();   // お礼の頁へ、番号・写し・お返事の宛先を渡す（/intake.js）
+        window.location.href = '/zh-thanks?intent=' + encodeURIComponent(_intent);
       } else {
         throw new Error('response');
       }

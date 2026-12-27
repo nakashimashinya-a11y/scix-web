@@ -892,9 +892,17 @@
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span>原則<strong style="color:var(--navy);">1営業日以内</strong>に、メールでお返事</span>
             </li>
-            <li>
+            <li data-only="other" hidden>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span>ご要望に応じて<strong style="color:var(--navy);">詳細資料・収支シミュレーション</strong>をご提供</span>
+              <span>ご提案・営業のご連絡には、必要な時だけお返事します</span>
+            </li>
+            <li data-only="seller" hidden>
+              <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>いただいた内容と資料を読み、<strong style="color:var(--navy);">当社が買い取るか、買い手におつなぎするか</strong>をお返事</span>
+            </li>
+            <li data-not-seller>
+              <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>ご要望に応じて<strong style="color:var(--navy);">資料</strong>をご提供</span>
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -947,6 +955,7 @@
   </div>
 </section>
 
+<script src="/form-keep.js"></script>
 <script src="/intake.js"></script>
 <script>
 var intake = window.ScixIntake.mount({ lang: 'ja', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
@@ -1081,10 +1090,8 @@ function syncConditionalFields(intent) {
   f.value = v.substring(0, 200);
 })();
 
-// お礼の頁に、お返事の宛先を出すための控え（このタブの中だけ・お礼の頁が読んだら消す）。打ち間違いに、その場で気づけるように
-function keepReplyTo(form) {
-  try { sessionStorage.setItem('scix_reply_to', form.elements.email.value.trim()); } catch (e) {}
-}
+// 入力の控え（/form-keep.js）を戻す。住所に用件の印がある時は、その用件のまま
+intake.keep(document.querySelector('input[name="inquiry"]:checked') ? ['inquiry'] : []);
 
 // 入力を素のオブジェクトにする（Object.fromEntries の無い古いブラウザでも動く書き方）
 function formToObject(form) {
@@ -1164,7 +1171,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
              /用地|Land/i.test(_v) ? 'land' : 'other');
           if (window.gtag) gtag('event', 'generate_lead', { form_type: 'contact', intent: _intent, page_lang: (document.documentElement.lang || 'ja'), transport_type: 'beacon' });
         } catch (e) {}
-        keepReplyTo(form);
+        intake.sent();   // お礼の頁へ、番号・写し・お返事の宛先を渡す（/intake.js）
         window.location.href = '/thanks?intent=' + encodeURIComponent(_intent || 'other');
       } else {
         throw new Error('response');

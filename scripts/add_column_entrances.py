@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""コラム（column-*.html）の末尾に「この話題に近い入口」と非公開案件ページ登録のボタンを足す。
+"""コラム（column-*.html）の末尾に「目的から探す」（前は「この話題に近い入口」）と非公開案件ページ登録のボタンを足す。
 
 コラム本文は触らない。フッターの直前に、印のコメントで囲った1区画を入れる。
 もう入っていれば作り直す（何度走らせても同じ）。
@@ -138,7 +138,7 @@ def block(name, ps):
     return (
         BEGIN + "\n"
         '<div style="max-width:760px;margin:28px auto 0;padding:0 28px;font-family:\'Noto Sans JP\',sans-serif">\n'
-        '  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">この話題に近い入口</h3>\n'
+        '  <h3 style="font-size:14px;color:#8C8C8C;margin:0 0 12px;font-weight:700">目的から探す</h3>\n'
         '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">' + cards + "</div>\n"
         + ("" if seller else
            '  <p style="margin:14px 0 0;font-size:13px;line-height:2.1;color:#555555">今ある案件を見る（登録なし）：'

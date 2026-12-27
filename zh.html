@@ -1001,7 +1001,7 @@ body {
       "name": "想出售电网侧储能项目，应从哪里开始？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "请在出售估价表（日文页面）填写姓名、公司名称、电子邮件，以及期望价格、交付方式、时间后发送。接入系统研究答复书等资料，可当场上传现有的部分。估价免费，由代表中岛回复。"
+        "text": "请在联系我们的表单中选择“出售”，填写姓名、公司名称、电子邮件，以及期望价格、交付方式、时间后发送。接入系统研究答复书等资料，可当场上传现有的部分。估价免费，由代表中岛回复。"
       }
     },
     {
@@ -1178,7 +1178,27 @@ body {
     </div>
     <script defer src="/request.js"></script>
     <!--/RQ:top-->
-    <p class="hm-sell">想卖的一方｜<a class="hm-lk" target="_top" href="https://dealroom.scix.co.jp/en/needs">买方的求购需求<span class="n" data-mk="needs"></span>（英文）→</a>｜<a class="hm-lk" target="_top" href="/sourcing" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_top_sell_form'})">向本公司出售的估价（免费·日文页面）→</a></p>
+<style>
+/* 売りたい方の道（2026-12-27）: 自分で載せる・当社に査定・買主のリクエストの違いを1行ずつ。押せる所と分かるよう、札の全面を押せる */
+.hm-sell2{margin:14px 0 0;padding:14px 16px 16px;border:1px solid #F3D3B4;border-radius:16px;background:#FFF9F2}
+.hm-sell2>b{display:block;margin:0 0 10px;font-size:1rem;color:#1F2A48}
+.hm-sell2 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero-market .hm-sell2.hm-sell2 ul li a{text-decoration:none!important}
+.hero-market .hm-sell2 a strong{text-decoration:underline;text-underline-offset:3px}
+.hero-market .hm-sell2 a{display:block;height:100%;min-height:44px;padding:11px 14px;border:2px solid #C2560A;border-radius:12px;background:#fff;color:#1F2A48;text-decoration:none;box-shadow:0 3px 8px rgba(194,86,10,.12);box-sizing:border-box}
+.hero-market .hm-sell2 a:hover{background:#FFF3E6}
+.hero-market .hm-sell2 a:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.hm-sell2 strong{display:block;font-size:.98rem;line-height:1.5;color:#A8480A}
+.hm-sell2 a>span{display:block;margin-top:3px;font-size:.84rem;line-height:1.6;color:#4A5468}
+@media(max-width:860px){.hm-sell2 ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+    <div class="hm-sell2">
+      <b>想出售的一方</b>
+      <ul>
+        <li><a target="_top" href="/zh-contact?intent=seller" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_top_sell_form'})"><strong>申请免费出售估价 →</strong><span>提交内容与资料即可。我们会答复由本公司收购，还是为您引荐买方。</span></a></li>
+        <li><a target="_top" href="https://dealroom.scix.co.jp/en/needs" data-cta="top-sell-needs" data-cta-target="market"><strong>查看买方的求购需求<span class="n" data-mk="needs" style="display:inline;margin:0;font-size:inherit;color:inherit"></span>（英文页面） →</strong><span>买方列出了正在寻找的储能电站条件。</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -1186,7 +1206,7 @@ body {
 <style>
 /* 道具の入口（売上シミュレーション・市場リサーチ）。案件のカードより目立たせない＝白い札2枚・色は濃紺と緑だけ */
 .tt{padding:34px 0 38px;background:var(--white);border-bottom:1px solid var(--border)}
-.tt-in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start}
+.tt-in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:stretch}
 .tt-card{background:#fff;border:1px solid #D2DCF2;border-top:4px solid #1E3A8A;border-radius:16px;padding:20px 22px 22px}
 .tt-card.is-mkt{border-top-color:#138A62}
 .tt .tt-h{margin:0 0 2px;font-size:1.18rem;font-weight:900;line-height:1.5;color:#1F2A48;letter-spacing:0;text-align:left}
@@ -1339,7 +1359,7 @@ body {
       <div class="sellflow-card"><div class="sellflow-num">05</div><h4>合同与定金</h4><p>把金额与条件写成书面，签订买卖合同。</p></div>
       <div class="sellflow-card"><div class="sellflow-num">06</div><h4>申请人地位转让与尾款</h4><p>电力公司的转让手续完成后，收取尾款。</p></div>
     </div>
-    <p class="sellflow-more"><a target="_top" href="/sourcing">详细了解出售流程（准备事项·常见卡点，日文页面）→</a></p>
+    <p class="sellflow-more"><a target="_top" href="/zh-contact?intent=seller">申请免费出售估价 →</a></p>
   </div>
 </section>
 
@@ -1437,7 +1457,7 @@ body {
     <div class="hello-go">
       <a class="btn-primary" target="_top" href="/zh-contact" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_hello_contact'})">咨询（免费）→</a>
       <a class="btn-secondary" target="_top" href="#wechat">微信咨询 →</a>
-      <a class="btn-secondary" target="_top" href="/sourcing" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_hello_sell'})">向本公司出售的估价（免费·日文页面）→</a>
+      <a class="btn-secondary" target="_top" href="/zh-contact?intent=seller" onclick="window.gtag&&gtag('event','cta_click',{target:'zh_hello_sell'})">向本公司出售的估价（免费）→</a>
     </div>
   </div>
 </section>
@@ -1493,7 +1513,7 @@ body {
     </div>
     <div class="faq-list">
       <div class="faq-item"><h3>ScienceX 是做什么的公司？</h3><p>我们是从事电网侧储能（蓄电所）项目买卖的公司。对想出售的一方，由本公司收购，或为其介绍买方。对想购买的一方，在蓄电所市场销售项目。本公司不承包建设，与特定厂商·EPC 无资本关系。</p></div>
-      <div class="faq-item"><h3>想出售电网侧储能项目，应从哪里开始？</h3><p>请在出售估价表（日文页面）填写姓名、公司名称、电子邮件，以及期望价格、交付方式、时间后发送。接入系统研究答复书等资料，可当场上传现有的部分。估价免费，由代表中岛回复。</p></div>
+      <div class="faq-item"><h3>想出售电网侧储能项目，应从哪里开始？</h3><p>请在联系我们的表单中选择“出售”，填写姓名、公司名称、电子邮件，以及期望价格、交付方式、时间后发送。接入系统研究答复书等资料，可当场上传现有的部分。估价免费，由代表中岛回复。</p></div>
       <div class="faq-item"><h3>ScienceX 会自己收购项目吗？</h3><p>会。由本公司收购，或为您介绍买方，两者之一。会走哪一种，第一次回复时给出初步判断。</p></div>
       <div class="faq-item"><h3>什么阶段的项目可以受理？</h3><p>从取得接入系统研究答复的项目开始。已取得并网承诺（連系承諾）的权利、完工交付的项目、正在运行的储能电站也都受理。单纯土地的收购或租借，以及在长期脱碳电源拍卖（LDA）中标的项目，不予受理。</p></div>
       <div class="faq-item"><h3>购买项目之前，需要先签保密协议吗？</h3><p>不需要。项目名称、所在县市、规模、照片等，在蓄电所市场无需注册即可查看。价格、资料与问答在免费注册（在注册页面同意保密承诺，无需签署纸质文件）后可见。</p></div>
@@ -1527,7 +1547,7 @@ body {
     <p>想出售的一方请从出售估价开始，想购买的一方请前往蓄电所市场。<br>原则上1个工作日内，由代表中岛回复。</p>
     <div class="cta-actions">
       <a target="_top" href="/zh-contact" class="btn-primary">联系我们 →</a>
-      <a target="_top" href="/sourcing" class="btn-primary">免费申请出售估价（日文页面）→</a>
+      <a target="_top" href="/zh-contact?intent=seller" class="btn-primary">免费申请出售估价 →</a>
     </div>
     <p style="margin-top:20px;font-size:0.75rem;color:rgba(255,255,255,0.35);">s@scix.co.jp ｜ +81 3 6691 3484 ｜ 日本·东京</p>
   </div>

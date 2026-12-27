@@ -56,6 +56,28 @@
   } catch (e) { /* 古いブラウザ＝選び直してもらう */ }
   wire(form, function () { err.hidden = true; });
 
+  // 入力の控え（/form-keep.js）。トップで選んだ条件が住所に付いている時は、条件はそちらを使い、ひとことだけ戻す
+  var kept = window.ScixKeep && window.ScixKeep.draft(form, {
+    lang: lang, skip: codes(form).length ? ['_x'] : [],
+    extra: {
+      get: function () { var c = codes(form); return c.length ? c : null; },
+      set: function (saved) {
+        each(saved, function (p) {
+          if (p[0] === 'area') each(form.querySelectorAll('.rq-chip'), function (c) { if (('.' + p[1] + '.').indexOf('.' + c.getAttribute('data-v') + '.') !== -1) c.setAttribute('aria-pressed', 'true'); });
+          else { var s = sel(form, p[0]); if (s) s.value = p[1]; }
+        });
+        return codes(form).length > 0;
+      }
+    }
+  });
+  function copyRows() {   // 受付の写し（画面の言葉のまま）
+    var out = [], a = areas(form), l = form.querySelector('.rq-area .rq-l');
+    if (a.length) out.push([l.textContent, a.map(function (c) { return c.textContent; }).join('・')]);
+    each(KEYS, function (k) { var s = sel(form, k); if (s && s.value) out.push([s.parentNode.querySelector('.rq-l').textContent, s.options[s.selectedIndex].textContent]); });
+    if (val('note')) out.push([form.querySelector('label[for="rqNote"]').textContent, val('note')]);
+    return out;
+  }
+
   function val(n) { return String((form.elements[n] || {}).value || '').trim(); }
   function message() {
     var L = ['【探している条件】（サイトの「探している条件を送る」から）'], a = areas(form);
@@ -79,6 +101,7 @@
       inquiry: '買いたい（条件に合う案件の希望）', name: email.split('@')[0], company: val('company'), email: email,   // お名前の欄は無い＝アドレスの @ の前（名簿の決まり）
       message: message(), _form: 'request', intent: 'buyer', _honey: val('_honey')
     };
+    if (window.ScixKeep) data['受付番号'] = window.ScixKeep.no();
     each(form.querySelectorAll('input[type=hidden]'), function (h) { if (h.name) data[h.name] = h.value; });   // どこから来たか（header.js の 7d が足す隠し欄）
     function fail(reason) {
       if (timer) clearTimeout(timer);
@@ -109,7 +132,10 @@
           var t = document.createElement('p'), l = document.createElement('p');
           t.textContent = tx.to; t.appendChild(document.createElement('b')).textContent = email; t.style.overflowWrap = 'anywhere';
           l.textContent = tx.late;
-          d.appendChild(h); d.appendChild(p); d.appendChild(t); d.appendChild(l); d.appendChild(a);
+          d.appendChild(h); d.appendChild(p); d.appendChild(t); d.appendChild(l);
+          if (window.ScixKeep) { window.ScixKeep.show(d, lang, { no: window.ScixKeep.no(), rows: copyRows() }); if (kept) kept.clear(); }
+          d.appendChild(a);
+          each(document.querySelectorAll('.fk-back'), function (n) { n.parentNode.removeChild(n); });   // 「前に入れた内容を戻しました」の知らせは、送った後には要らない
           form.hidden = true; d.hidden = false; d.focus();
           try { d.scrollIntoView({ block: 'center' }); } catch (e) {}
         })

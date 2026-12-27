@@ -470,9 +470,17 @@
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span>Response from our team within <strong style="color:var(--navy);">1 business day</strong></span>
             </li>
+            <li data-only="other" hidden>
+              <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>We reply to sales pitches and proposals only when we need to</span>
+            </li>
+            <li data-only="seller" hidden>
+              <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>We read what you send and tell you <strong style="color:var(--navy);">whether we buy the project ourselves or introduce a buyer</strong></span>
+            </li>
             <li data-not-seller>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span><strong style="color:var(--navy);">Detailed materials and financial simulations</strong> are available on Chikudensho Market after free registration</span>
+              <span><strong style="color:var(--navy);">Documents</strong> are available on Chikudensho Market after free registration</span>
             </li>
             <li>
               <span class="check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -525,6 +533,7 @@
   </div>
 </section>
 
+<script src="/form-keep.js"></script>
 <script src="/intake.js"></script>
 <script>
 var intake = window.ScixIntake.mount({ lang: 'en', seller: document.getElementById('sellerFields'), files: document.getElementById('fileBox') });
@@ -588,6 +597,9 @@ function setInquiryMissing(on) {
     }
   } catch (e) {}
 })();
+
+// 入力の控え（/form-keep.js）を戻す。住所に用件の印がある時は、その用件のまま
+intake.keep(document.querySelector('input[name="inquiry"]:checked') ? ['inquiry'] : []);
 
 // 入力を素のオブジェクトにする（Object.fromEntries の無い古いブラウザでも動く書き方）
 function formToObject(form) {
@@ -673,8 +685,8 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
         try {
           if (window.gtag) gtag('event', 'generate_lead', { form_type: 'contact', intent: _intent, page_lang: (document.documentElement.lang || 'en'), transport_type: 'beacon' });
         } catch (e) {}
-        try { sessionStorage.setItem('scix_reply_to', form.elements.email.value.trim()); } catch (e) {}   // お礼の頁に、お返事の宛先を出すため（このタブの中だけ）
-        window.location.href = '/en/thanks' + (_intent === 'seller' ? '?intent=seller' : '');
+        intake.sent();   // お礼の頁へ、番号・写し・お返事の宛先を渡す（/intake.js）
+        window.location.href = '/en/thanks?intent=' + encodeURIComponent(_intent);
       } else {
         throw new Error('response');
       }

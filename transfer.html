@@ -1002,6 +1002,11 @@ body {
 }
 </script>
 <link rel="stylesheet" href="/theme.css">
+<style>
+/* 言葉の札（2026-12-27）: 「売主 直接」のように切れていた言葉を、読んで分かる1文に。数字用の大きな字のままだと入らないので字を下げる */
+.hero-stats.hero-stats.hero-stats.hero-stats .stat-item .stat-number.is-words{font-family:var(--m-cjk,'Noto Sans JP',sans-serif)!important;font-size:1.02rem!important;line-height:1.35!important;word-break:keep-all!important;overflow-wrap:anywhere!important;letter-spacing:0!important;white-space:normal!important;overflow:visible!important;font-weight:800!important}
+@media(max-width:600px){.hero-stats.hero-stats.hero-stats.hero-stats .stat-item .stat-number.is-words{font-size:.86rem!important}}
+</style>
 </head>
 <body>
 <script src="/header.js"></script>
@@ -1022,9 +1027,9 @@ body {
   </div>
   <div class="hero-visual"><div class="hero-card">
     <div class="hero-stats">
-      <div class="stat-item"><div class="stat-number">売主<span> 直接</span></div><div class="stat-label">売主（権利者）と面談できます</div></div>
-      <div class="stat-item"><div class="stat-number">成功<span> 報酬</span></div><div class="stat-label">料率は初回に明示</div></div>
-      <div class="stat-item"><div class="stat-number">建設<span> 非請負</span></div><div class="stat-label">EPCとは直接ご契約</div></div>
+      <div class="stat-item"><div class="stat-number is-words">売主と<wbr>直接話せる</div><div class="stat-label">売主（権利者）とオンラインで面談できます</div></div>
+      <div class="stat-item"><div class="stat-number is-words">手数料は<wbr>成立した時だけ</div><div class="stat-label">率は、最初のお返事でお伝えします</div></div>
+      <div class="stat-item"><div class="stat-number is-words">工事は御社が<wbr>選んだ会社と契約</div><div class="stat-label">当社は建設を請け負いません</div></div>
       <div class="stat-item"><div class="stat-number">価格・資料<span> 登録後</span></div><div class="stat-label">蓄電所マーケットで（無料）</div></div>
     </div>
     <div class="hero-card-divider"></div>
