@@ -541,7 +541,7 @@ EXTRA_CSS = """
 .rp-table td{border-bottom:1px solid var(--border);padding:6px 9px;color:var(--text-2);white-space:nowrap}
 .rp-table td.rp-n{text-align:right;font-variant-numeric:tabular-nums}
 .rp-table tbody tr:nth-child(even){background:var(--off-white)}
-.rp-nav{margin-top:14px;font-size:.86rem}.rp-nav a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}.rp-nav-sep{margin:0 10px;color:var(--text-3)}
+.rp-msw{padding-top:14px}
 """
 # 「この号の数字の読み方」の段と、長い URL（前提と用語の出典）の折り返し（号の頁だけ。一覧の頁の head は変えない）。
 # 折り返しが無いと、スマホの幅で「前提と用語」の OCCTO の PDF の URL が文書の幅を 835px に広げていた（2026-11-21 実測）。
@@ -750,22 +750,27 @@ def render_section(sec, figs, month_key, used, lang="ja"):
     return "\n".join(out)
 
 
-def issue_nav(nav, lang="ja"):
-    """前の号・次の号のリンク（nav=(古い月, 新しい月)。無い側は出さない）。2026-11-05 バックナンバー（4月〜）を足したとき。"""
-    older, newer = nav or (None, None)
-    if not older and not newer:
-        return ""
-    def name(k):
+def month_strip(keys, cur="", lang="ja"):
+    """月号を選ぶ札の列（古い号が左・いまの号は塗りつぶし）。頭の札のすぐ下と、入口の月号の一覧の上に置く。見た目は theme.css の .rp-ms。
+    2026-12-27 中島「他のページも月が選べるとか…全体的に地味な部品で全然わからない。解析ツールのボタンとして配置してくれ」＝前の号・次の号の字のリンク（issue_nav）をこれに替えた。"""
+    J = lang == "ja"
+    base = "/research" if J else "/en/research"
+    ks = sorted(keys)
+    lis = []
+    for i, k in enumerate(ks):
         y, mo = k.split("-")
-        return f"{y}年{int(mo)}月号" if lang == "ja" else f"{MONTHS_EN[int(mo) - 1]} {y}"
-    base = "/research" if lang == "ja" else "/en/research"
-    parts = []
-    if older:
-        parts.append(f'<a href="{base}/{older}" rel="prev">← {"前の号" if lang == "ja" else "Previous"}: {esc(name(older))}</a>')
-    if newer:
-        parts.append(f'<a href="{base}/{newer}" rel="next">{"次の号" if lang == "ja" else "Next"}: {esc(name(newer))} →</a>')
-    sep = "｜" if lang == "ja" else "|"   # 英語の号は半角の縦線（全角の「｜」は日本語の約物）
-    return '<p class="rp-nav">' + f'<span class="rp-nav-sep">{sep}</span>'.join(parts) + "</p>"
+        name = f"{int(mo)}月号" if J else MONTHS_EN[int(mo) - 1][:3]
+        full = f"{y}年{int(mo)}月号" if J else f"{MONTHS_EN[int(mo) - 1]} {y} issue"
+        now = ' aria-current="page"' if k == cur else ""
+        rel = ""
+        if cur in ks:
+            rel = ' rel="prev"' if i == ks.index(cur) - 1 else (' rel="next"' if i == ks.index(cur) + 1 else "")
+        lis.append(f'<li><a href="{base}/{k}"{rel}{now} aria-label="{full}"><b>{name}</b><small>{y}{"年" if J else ""}</small></a></li>')
+    # 新しい号（いまの号）が見える所まで、列を送っておく
+    js = ('<script>(function(){var u=document.querySelector(".rp-ms ul"),c=u&&(u.querySelector("[aria-current]")||u.lastElementChild);'
+          'if(c)u.scrollLeft=c.offsetLeft-(u.clientWidth-c.offsetWidth)/2;})();</script>')
+    return (f'<nav class="rp-ms" aria-label="{"月号を選ぶ" if J else "Choose an issue"}"><div class="rp-ms-in"><p class="rp-ms-h">{"月号を選ぶ" if J else "Choose an issue"}</p>'
+            f'<ul>{"".join(lis)}</ul></div></nav>{js}')
 
 
 def render_month(m, doc, figs, page_imgs, has_en=False, nav=None):
@@ -820,8 +825,8 @@ def render_month(m, doc, figs, page_imgs, has_en=False, nav=None):
   <p class="md-note">サイエンスエックス株式会社　発行 {jp_date(doc["issued"])}　A4・全{page_count(m)}ページ</p>
   <div class="rp-btns"><a class="btn-primary" href="{path}/{pdf_name}" download="{NAME}_{key}.pdf">PDF をダウンロード</a>
   <a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/research">これまでの号</a></div>
-  {issue_nav(nav)}
 </div></section>
+<div class="container rp-msw">{month_strip(nav, key)}</div>
 {chr(10).join(secs)}
 {gallery}
 {reading_section("ja", key)}
@@ -886,8 +891,8 @@ def render_month_en(m, doc, figs, nav=None):
   <p class="md-note">Science X Inc. &middot; Published {en_date(doc["issued"])} &middot; A4, {page_count(m, True)} pages</p>
   <div class="rp-btns"><a class="btn-primary" href="{path}/{pdf_name}" download="{pdf_name}">Download the PDF</a>
   <a class="btn-secondary" style="color:var(--navy);border-color:var(--navy)" href="/en/research">All reports</a></div>
-  {issue_nav(nav, "en")}
 </div></section>
+<div class="container rp-msw">{month_strip(nav, key, "en")}</div>
 {chr(10).join(secs)}
 {reading_section("en", key)}
 {data_section("en", key)}
@@ -1073,6 +1078,7 @@ def render_index_en(rows):
 </div></section>
 <section class="md" id="monthly"><div class="container rp-body">
   <h2 class="md-h">Monthly issues</h2>
+  {month_strip([r["key"] for r in rows], "", "en")}
   <ul class="rp-list">{li}</ul>
   {backnumber_note(rows, "en")}
 {mk}
@@ -1097,6 +1103,7 @@ def render_index(rows, has_en=False):
 </div></section>
 <section class="md" id="monthly"><div class="container rp-body">
   <h2 class="md-h">月号の一覧</h2>
+  {month_strip([r["key"] for r in rows])}
   <ul class="rp-list">{li}</ul>
   {backnumber_note(rows, "ja")}
 {mk}
@@ -1253,9 +1260,9 @@ def main():
     DATA_CSVS.clear()
     DATA_CSVS.update(k for k in rd_files if k.endswith(".csv"))
     with tempfile.TemporaryDirectory() as tmp:
-        for i, m in enumerate(months):                   # 新しい月が先
+        for m in months:                                 # 新しい月が先
             doc = docs[m["key"]]
-            nav = (months[i + 1]["key"] if i + 1 < len(months) else None, months[i - 1]["key"] if i > 0 else None)
+            nav = [x["key"] for x in months]             # 月号を選ぶ札（全部の号）
             if not doc["issued"]:
                 print(f"NG {m['key']}: 発行日が MD に無い"); return 2
             set_fig_map(m)                               # 表を使わない号は号の図の番号（_figs.json）
@@ -1285,8 +1292,8 @@ def main():
             files["index.html"] = home.encode("utf-8")
         en_rows = []
         en_months = [m for m in months if m["en_md"]]
-        for i, m in enumerate(en_months):
-            nav_en = (en_months[i + 1]["key"] if i + 1 < len(en_months) else None, en_months[i - 1]["key"] if i > 0 else None)
+        for m in en_months:
+            nav_en = [x["key"] for x in en_months]
             doc = docs[m["key"] + ":en"]
             if not doc["issued"]:
                 print(f"NG {m['key']}: 英語版の発行日（Published …）が MD に無い"); return 2
