@@ -1535,17 +1535,24 @@ html body :is(.container ul.md-dl li>a,.container ul.nr-dl a:is([href$=".png"],[
 html body :is(.container ul.md-dl li>a,.container ul.nr-dl a:is([href$=".png"],[href$=".jpg"],[href$=".csv"],[href$=".json"],[href$=".pdf"]),.container p.md-note a[href$=".csv"]):hover{background:#EAF1FF}
 html body :is(.container ul.md-dl li>a,.container ul.nr-dl a,.container p.md-note a[href$=".csv"]):focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 /* --- 2. 開く所: 横いっぱいの札＋右に「＋ 開く／− 閉じる」 --- */
-html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)>summary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:48px;box-sizing:border-box;margin:0;padding:8px 12px 8px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px;background:#fff;color:#1D4ED8!important;font-family:var(--m-cjk);font-size:15px;line-height:1.5;font-weight:800;list-style:none;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16);transition:background-color .15s}
-html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)>summary::-webkit-details-marker{display:none}
-html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)>summary::before{content:none}
-html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)>summary::after{content:"＋ 開く";position:static;flex:none;margin-left:auto;padding:5px 11px;border-radius:9px;background:#1D4ED8;color:#fff;font-family:var(--m-cjk);font-size:13px;line-height:1.4;font-weight:800;white-space:nowrap;transform:none!important}
-html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)[open]>summary::after{content:"− 閉じる"}
-html:lang(en) body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)>summary::after{content:"+ Open"}
-html:lang(en) body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)[open]>summary::after{content:"− Close"}
-html:lang(zh) body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)>summary::after{content:"＋ 展开"}
-html:lang(zh) body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)[open]>summary::after{content:"− 收起"}
-html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)>summary:hover,html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)[open]>summary{background:#EAF1FF}
-html body :is(details.guide-rest,.kt details.kt-fold,.faq details.qa)>summary:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+html body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa)>summary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:48px;box-sizing:border-box;margin:0;padding:8px 12px 8px 16px!important;border:2px solid #7EA2EE!important;border-radius:12px;background:#fff;color:#1D4ED8!important;font-family:var(--m-cjk);font-size:15px;line-height:1.5;font-weight:800;list-style:none;cursor:pointer;box-shadow:0 3px 0 rgba(29,78,216,.16);transition:background-color .15s}
+html body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa)>summary::-webkit-details-marker{display:none}
+html body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa)>summary::before{content:none}
+html body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)>summary::after{content:"＋ 開く";position:static;flex:none;margin-left:auto;padding:5px 11px;border-radius:9px;background:#1D4ED8;color:#fff;font-family:var(--m-cjk);font-size:13px;line-height:1.4;font-weight:800;white-space:nowrap;transform:none!important}
+html body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)[open]>summary::after{content:"− 閉じる"}
+html:lang(en) body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)>summary::after{content:"+ Open"}
+html:lang(en) body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)[open]>summary::after{content:"− Close"}
+html:lang(zh) body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)>summary::after{content:"＋ 展开"}
+html:lang(zh) body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa,details.qa-ch,details.qa-list)[open]>summary::after{content:"− 收起"}
+html body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa)>summary:hover,html body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa)[open]>summary{background:#EAF1FF}
+html body :is(details.guide-rest,details.tp-fold,details.tp-names,.article-body details.faq-item,.kt details.kt-fold,.faq details.qa)>summary:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
+/* 書式・手引きの頁: 外の枠は外し、開く札だけを枠にする（中の字はそのまま下に出る） */
+html body :is(details.tp-fold,details.tp-names,.article-body details.faq-item){border:0!important;border-radius:0;background:none;margin:0 0 10px;padding:0}
+html body :is(.article-body details.tp-fold,details.tp-fold)>summary h3{flex:1 1 0;min-width:0;margin:0;font-size:15.5px;line-height:1.5;font-weight:800;color:#1D4ED8!important}
+html body :is(details.tp-fold,details.tp-names,.article-body details.faq-item)>summary::after{width:auto;height:auto;top:auto;right:auto;text-align:center}
+html body :is(details.tp-fold,details.tp-names,.article-body details.faq-item)[open]>summary{margin-bottom:6px}
+html body .tp-foot strong{border:2px solid #7EA2EE;border-radius:10px;background:#fff;color:#1D4ED8;box-shadow:0 2px 0 rgba(29,78,216,.16)}
+html body .tp-set:hover .tp-foot strong{background:#EAF1FF;color:#1D4ED8}
 html body .kt details.kt-fold>summary .o{display:inline!important}
 html body .kt details.kt-fold>summary .c{display:none!important}
 html body .kt details.kt-fold>summary{margin:8px 0 4px}
