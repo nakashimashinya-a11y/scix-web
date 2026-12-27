@@ -10,6 +10,7 @@
 - AI概要のスポットは月1回、同じ14語を Chrome（`hl=ja gl=jp pws=0`）で見て下の表に列を足す。
 
 ## 変更（新しいものを上に）
+| 2026-12-27 | /column-grid-charging（/en/・/zh- も） | 誤りの訂正（class: body。題・説明・h1・住所は変えていない）: 事故の時に充電を止める装置は「2023年9月から使われています」でなく、「2023年9月に広域機関の会議で報告された形」（広域系統整備委員会 第70回 資料4・第84回 資料4の2頁）。表の「2023年9月から」は、広域機関の資料の適用の字どおりなのでそのまま |
 | 2026-12-27 | /column-om-fire・/column-om-network・/column-om・/column-bess-insurance-claim・/column-low-voltage-safety・/guide-siting-risk（どれも /en/・/zh- も）・/qa・/en/qa・/zh-qa | 条件を足した（class: body。題・説明・h1・住所は変えていない。om-fire だけ3章の見出しの文も）: 火や煙・警報の時は国より先に119番、通信が切れた時は切れる前の警報を見る（当社の目安）。国へ報告する事故は、電池だけでなく PCS・変圧器・遮断器が壊れて止まった時も（電気関係報告規則 第1条・第3条）。書き直した点は om-fire と om-network に付けた。 |
 | 2026-12-27 | /column-foreign-investor-tax・/column-foreign-investor（どれも /en/・/zh- も） | 抜けを足した（class: body）: 外国に本店がある会社が日本の土地・建物を買うか借りた後の、20日以内の報告（外為法 第55条の3）。 |
 | 2026-12-27 | /column-contracts-study・/column-development・/column-construction-cost-extra・/column-contract-flow・/column-grid（どれも /en/・/zh- も） | 条件を足した（class: body）: 接続検討の料金22万円（税込）は10の電力会社で同じ額、国の会議で引き上げの話が出ている。工事費負担金は、工事の後の精算で増えることも減ることもある。 |
