@@ -1333,7 +1333,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
     half_pairs = sorted(s["half"].items())
     band_order = ["6か月以内", "7〜12か月", "13〜24か月", "25か月以上"]
     band_pairs = [(b, s["bands"][b]) for b in band_order if s["bands"].get(b)]
-    basis_label = {"payment": "工事費負担金の入金から", "apply": "接続契約の申込みから", "contract": "ご契約から", "unspecified": "起点の記載なし（回答書の記載のまま）"}
+    basis_label = {"payment": "工事費負担金の入金から", "apply": "接続契約の申込みから", "contract": "ご契約から", "unspecified": "数え始めが当社のデータに無い"}
     basis_pairs = [(basis_label.get(k, k), v) for k, v in s["basis"].most_common()]
     month_rows = "".join(f'<tr><th scope="row"><time datetime="{_esc(m)}">{_esc(m)}</time></th><td class="n">{n}</td></tr>' for m, n in s["first_seen"])
     pref_rows = "".join(f'<tr><th scope="row">{_esc(p)}</th><td class="n">{n}</td></tr>' for p, n in s["pref"].most_common(10))
@@ -1410,7 +1410,7 @@ def render_market(ps, today, generated, weekly=(), nd=None, cs=None):
 <section class="md"><div class="container">
   <div class="section-label">連系の時期</div>
   <h2 class="md-h">連系の見込み</h2>
-  <p class="md-lead">運転開始の予定が決まっている案件は年度の上期・下期で、決まっていない案件は接続検討回答書に書かれた「連系までにかかる月数」で数えました。予定が決まっているのは{s['ym_known']}件、予定は決まっていないが月数が分かるのは{s['lead_only']}件、時期を確認中が{s['undecided'] - len([1 for p in ps if not p.get('live') and not (p.get('codYm') and p['codYm'] >= today.strftime('%Y-%m')) and isinstance(p.get('leadMonths'), (int, float))])}件です。回答書に月数が書かれているのは、予定の決まっている件も合わせて{len(s['lead'])}件で、「回答書の工期」の図はこの{len(s['lead'])}件を数えています。月数は回答書の記載のままで、起点（工事費負担金の入金からなど）が書かれているのは{len(s['lead']) - s['basis'].get('unspecified', 0)}件です。</p>
+  <p class="md-lead">運転開始の予定が決まっている案件は年度の上期・下期で、決まっていない案件は接続検討回答書に書かれた「連系までにかかる月数」で数えました。予定が決まっているのは{s['ym_known']}件、予定は決まっていないが月数が分かるのは{s['lead_only']}件、時期を確認中が{s['undecided'] - len([1 for p in ps if not p.get('live') and not (p.get('codYm') and p['codYm'] >= today.strftime('%Y-%m')) and isinstance(p.get('leadMonths'), (int, float))])}件です。回答書に月数が書かれているのは、予定の決まっている件も合わせて{len(s['lead'])}件で、「回答書の工期」の図はこの{len(s['lead'])}件を数えています。月数は回答書の記載のままです。数え始め（工事費負担金の入金からなど）まで当社のデータに入っているのは{len(s['lead']) - s['basis'].get('unspecified', 0)}件です。残りは当社のデータに数え始めが無いだけで、回答書に書かれていないという意味ではありません。</p>
   <div class="md-grid">
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">運転開始の予定（年度・半期）</h3>{bar_rows(half_pairs, s['ym_known'])}</div>
     <div><h3 style="font-size:.95rem;color:var(--navy);margin-bottom:6px">回答書の工期（連系までの月数）{f'　中央値 {_g(s["lead_median"])}か月' if s['lead_median'] else ''}</h3>{bar_rows(band_pairs, len(s['lead']))}
@@ -1807,7 +1807,7 @@ def render_en_projects(ps, today, generated, weekly=()):
 
 
 EN_BASIS = {"payment": "From payment of the grid construction cost", "apply": "From the connection application",
-            "contract": "From the contract", "unspecified": "Start point not stated (as written in the answer)"}
+            "contract": "From the contract", "unspecified": "Start point not in our data"}
 EN_CTA_MD = """<section class="cta"><div class="container">
   <h2>See the projects themselves on Chikudensho Market</h2>
   <p>Current listings can be browsed on Chikudensho Market without registering. Prices and documents are shown after free registration, where you agree to a confidentiality undertaking on the registration screen (no signed paper is needed).</p>
@@ -1973,7 +1973,7 @@ ZH_SCHEME = {"権利譲渡": "权利转让", "完成渡し": "完工交付"}
 ZH_STATUS = {"接続検討回答済": "已取得接入系统研究答复", "負担金確定": "并网工程费分摊已确定", "連系済": "已并网"}
 ZH_SIZE = {"2MW未満": "不足2MW", "2〜10MW未満": "2MW以上、不足10MW", "10〜30MW未満": "10MW以上、不足30MW", "30MW以上": "30MW以上"}
 ZH_BAND = {"6か月以内": "6个月以内", "7〜12か月": "7–12个月", "13〜24か月": "13–24个月", "25か月以上": "25个月以上"}
-ZH_BASIS = {"payment": "自并网工程费分摊款支付起", "apply": "自提出并网申请起", "contract": "自签约起", "unspecified": "未注明起点（以答复书记载为准）"}
+ZH_BASIS = {"payment": "自并网工程费分摊款支付起", "apply": "自提出并网申请起", "contract": "自签约起", "unspecified": "本公司数据中没有起算点"}
 NEEDS_ZH = {"権利渡し": "权利转让", "完成渡し": "完工交付", "高圧": "高压", "特別高圧": "特别高压", "高圧・特別高圧": "高压或特别高压", "低圧": "低压",
             "本回答あり（またはその先）": "已收到并网申请的答复（或更后阶段）",
             "保証金支払済（またはその先）": "已支付并网保证金（或更后阶段）",
@@ -2198,7 +2198,7 @@ def render_zh_market(ps, today, generated, weekly=(), nd=None):
 <section class="md"><div class="container">
   <div class="section-label">并网时间</div>
   <h2 class="md-h">预计并网</h2>
-  <p class="md-lead">已定预计投运日的项目按财年（日本的财年自4月起）上、下半期统计；其余项目按接入系统研究答复书中写明的“并网所需月数”统计。已定预计日期的有{s['ym_known']}个，没有预计日期但写明月数的有{s['lead_only']}个，时间待确认的有{undated}个。答复书中写明月数的项目（含已定预计日期的）共{len(s['lead'])}个，“答复书所载并网所需月数”的图统计的就是这{len(s['lead'])}个。月数以答复书的记载为准，其中写明起点（如自并网工程费分摊款支付起算）的有{len(s['lead']) - s['basis'].get('unspecified', 0)}个。</p>
+  <p class="md-lead">已定预计投运日的项目按财年（日本的财年自4月起）上、下半期统计；其余项目按接入系统研究答复书中写明的“并网所需月数”统计。已定预计日期的有{s['ym_known']}个，没有预计日期但写明月数的有{s['lead_only']}个，时间待确认的有{undated}个。答复书中写明月数的项目（含已定预计日期的）共{len(s['lead'])}个，“答复书所载并网所需月数”的图统计的就是这{len(s['lead'])}个。月数以答复书的记载为准。连起算点（如自并网工程费分摊款支付起算）也录入本公司数据的有{len(s['lead']) - s['basis'].get('unspecified', 0)}个。其余只是本公司数据中没有起算点，并不表示答复书没有写明。</p>
   <div class="md-grid">
     <div>{H3}预计投运（财年上、下半期）</h3>{bar_rows(half_pairs, s['ym_known'], lang="zh")}</div>
     <div>{H3}答复书所载并网所需月数{median}</h3>{bar_rows(band_pairs, len(s['lead']), lang="zh")}

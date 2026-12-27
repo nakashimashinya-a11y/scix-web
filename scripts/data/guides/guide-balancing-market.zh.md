@@ -7,7 +7,7 @@ h1_sub: 商品、成交结果、上限价格与饱和，一页读懂
 description: 一页读懂由EPRX（电力供需调整力交易所）运营的日本辅助服务市场：五项商品、9分区成交结果、上限10日元、另一层天花板“一定额”，以及储能是否饱和。
 columns: zh-column-balancing-market, zh-column-balancing-market-primary, zh-column-balancing-market-future, zh-column-balancing-market-penalty, zh-column-eprx, zh-column-area-data, zh-column-day-ahead, zh-column-price-cap, zh-column-bidding-ceiling-market, zh-column-bidding-ceiling, zh-column-bidding-ceiling-law, zh-column-bidding-ceiling-calc, zh-column-bidding-ceiling-monitoring, zh-column-balancing-saturation, zh-column-balancing-saturation-volume, zh-column-balancing-saturation-supply, zh-column-balancing-saturation-floor, zh-column-aggregator-fee, zh-column-aggregators, zh-column-aggregators-roster, zh-column-aggregators-volume, zh-column-aggregators-pricing, zh-column-aggregators-switching, zh-column-aggregators-overseas, zh-column-aggregators-models, zh-column-aggregators-contract, zh-column-aggregators-self
 published: 2026-11-22
-modified: 2026-12-26
+modified: 2026-12-27
 ---
 
 ## @lead
@@ -92,7 +92,7 @@ more: 详见：[另一层天花板：一定额](/zh-column-bidding-ceiling)／[�
 本公司重新通读EPRX与JEPX的公开数据及审议会一手资料并逐一清点，答案是“小的座位已开始被填满，房间仍然很宽”。
 
 - 募集量并没有减到三分之一。2026年度除以2025年度，必要量为0.55，实际投放到市场的一次调频（整体）募集量为0.71，最大的复合商品为0.97。减半的是储能的座位——离线类别（0.45，全国约500MW/时段），离线类别以外的部分为0.99。复合没有像预计（增加五成）那样增加，是因为有一部分在市场之外确保（抽蓄随意合同合计266万kW）。
-- 储能专属额度（离线类别・一次调频的内数）的空余比例（募集量中没有中标的部分），由4〜6月的67.9%降至8月的52%、11月的38%。报价并非全部中标，所以即使报价达到额度的98%，仍有空余。11月，东京・中部・九州的报价多于类别，北陆・北海道・四国还很少。类别之外的复合商品要与火力、抽蓄以同样的报价竞争，在复合商品中标的量里，储能在12月1〜20日占12.0%。
+- 储能专属额度（离线类别・一次调频的内数）的空余比例（募集量中没有中标的部分），由4〜6月的67.9%降至8月的52%、11月的38%。报价并非全部中标，所以即使报价达到额度的98%，仍有空余。11月，东京・中部・九州的报价多于类别，北陆・北海道・四国还很少。类别之外的复合商品要与火力、抽蓄以同样的报价竞争，在中标的量里，储能在12月1〜20日占3.7%（连同专用类别在内的复合商品整体为12.0%）。
 - 真正会来的量，只是申请量的一部分。合同申请4,352万kW，已并网运行169万kW（均为2026年9月末），约4%。按企业自身的计划，2030年度为631万kW，约为市场招标的待命量（2026年11月全国每30分钟约410万kW）的1.5倍。
 - 价格会停在哪里，还看不出来。储能在批发市场放电的8个30分钟的金额，按分区为6.11〜10.24日元（2026年9月1日〜12月20日），但储能专用类别10〜12月的价格全国为2〜3日元，在其之下。“火电的3日元”也不是地板。
 
