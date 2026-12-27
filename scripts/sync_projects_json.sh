@@ -148,7 +148,10 @@ fi
 BD_TOOL="$HOME/.openclaw/workspace/bin/market_day_export.py"
 if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ -f "$BD_TOOL" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] \
    && git diff --quiet -- research/bess-day && git diff --cached --quiet && [ -z "$(git ls-files -o --exclude-standard research/bess-day)" ]; then
-  "$HOME/.openclaw/bin/python3" "$BD_TOOL" --out research/bess-day >>/tmp/ai.scix.projects-json.out 2>&1; RC=$?
+  BD_OUT="$("$HOME/.openclaw/bin/python3" "$BD_TOOL" --out research/bess-day 2>&1)"; RC=$?
+  printf '%s\n' "$BD_OUT" >>/tmp/ai.scix.projects-json.out
+  # 売上の道具の「1日」の画面の数（research/bess-day/sim/・同じ道具が書く）だけが出せなかった時は、日ごとの売上は出して、こちらは前の版のまま残る
+  case "$BD_OUT" in *"NG 1日の道具"*) log "NG 1日の道具の数（/research/bess-day/sim）を出せなかった。前の版のまま: $(printf '%s\n' "$BD_OUT" | grep -m1 'NG 1日の道具' | cut -c1-300)";; esac
   if [ "$RC" != "0" ]; then
     git checkout -q -- research/bess-day 2>/dev/null
     log "NG 日ごとの売上の JSON を書き出せなかった（market_day_export.py rc=$RC・/tmp/ai.scix.projects-json.out）。/research/bess-day は前の版のまま"
