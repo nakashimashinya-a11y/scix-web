@@ -8,6 +8,20 @@
   3. python3 scripts/build_templates.py を回す（棚の札・頁・sitemap・まとめて落とす zip ができる）→ python3 scripts/build_llms_txt.py
 中身の無い棚（who に当たる書式が無い組）は出さない＝「作成中」「近日公開」は書かない。
 
+重みと場面の組（2026-12-27 中島「必須・できれば・あまり必要じゃないけど場合によって、を分けてメリハリつける」「人間は1段で大量に並ぶと嫌になる」）。どれも無くてもよく、無い頁は前と同じ形で出る:
+  ## @files
+  ### 説明する前 | 市の窓口に聞いた後、家を回る前に      ← 場面の組（1つの組は7点まで）
+  - files/forms/a.docx | 名前.docx | 何に使うか | 必須 | 訳や条件   ← 重みは 必須・できれば・場合による の3つだけ。場合による には条件が要る（「農地がある時だけ」）
+  ## @mazu     頭の帯「急ぐ人は、この○点だけ」。- files/forms/a.docx | なぜ要るか1行（4点まで・@files に在る物だけ）
+  ## @omomi    3つの言葉の意味は重みがあれば決まり文で出る。この頁だけの一言を足す時に書く（無くてよい）
+組の中は 必須→できれば→場合による の順に並べ直す。まとめて落とす zip は、重みごとのフォルダに分ける。
+
+畳む段（2026-12-27。開いた時に見える字を6,000字までにして、残りを消さずに置く）。無い頁は前と同じ形で出る:
+  ## @motto 市の決まりの例 | shi      ← この行から後ろの章を、1つずつ畳む。| の後ろは、ほかの頁から飛ぶための印（/template-x#shi。無くてよい）
+  （ここに書いた段落は、組の見出しの下にそのまま出る）
+  ## 章の題                            ← 畳む章。題だけで中身が分かるように書く。1つの組は7つまで
+@motto の在る頁では、よくある質問（1問目だけ開く）・前後の仕事で使う書式・出典も畳む。
+
     python3 scripts/build_templates.py          # 書く
     python3 scripts/build_templates.py --check  # 書かずに、ずれ・決まりに触れた所・無いファイルを見る（あれば 1）
 
@@ -19,11 +33,13 @@ from __future__ import annotations  # launchd の python3 は 3.9
 
 import glob
 import html
+import html.parser
 import io
 import json
 import os
 import re
 import sys
+import unicodedata
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -56,6 +72,7 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .tp-who b{display:block;margin:8px 0 2px;font-size:16.5px;font-weight:900;line-height:1.4;color:#0B1530}
 .tp-who span{display:block;font-size:13px;line-height:1.6;color:#4A5568}
 .tp-find{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 34px}
+.tp-more+.tp-find{margin-top:20px}
 .tp-find input{flex:1 1 320px;min-width:0;height:50px;padding:0 18px;border:2px solid #C9D2E3;border-radius:999px;background:#fff;color:#0B1530;font:inherit;font-size:16px}
 .tp-find input:focus{outline:0;border-color:var(--acc-2);box-shadow:0 0 0 3px var(--acc-soft)}
 .tp-now{margin:0;font-size:14.5px;font-weight:700;color:#1F2A48}
@@ -133,14 +150,279 @@ html[data-side=form][data-page="/templates"]{--art:url(/img/forms/hero.webp)}
 .article-body .tp-dl a{grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:14px}.article-body .tp-dl .tp-pg{grid-row:1/4;width:64px;align-self:start}.tp-kind{justify-self:start;padding:3px 12px}.tp-go{grid-column:2}}
 """
 
+# 重み: ことば → (印, CSS の名, zip のフォルダ, 意味)。増やさない・言い換えない
+OMOMI = {
+    "必須": ("●", "w1", "1_必須", "無いと、法律や決まりに反する・仕事が止まる・大きな損や事故になる"),
+    "できれば": ("○", "w2", "2_できれば", "無くても進む。あると、後のもめ事ややり直しが減る"),
+    "場合による": ("△", "w3", "3_場合による", "当てはまる時だけ要る。どんな時かは、名前の上に書いてある"),
+}
+MAZU_MAX, KUMI_MAX = 4, 7
+FOLD_MAX, MIERU_MAX = 7, 6000   # 1つの組で畳む章の数・開いた時に見える字の数
+
+# 重み・組・帯のある頁にだけ足す（無い頁の HTML を変えない）
+CSS_OMOMI = """
+.tp-tag{display:inline-block;padding:1px 10px;border:1.5px solid var(--acc-2);border-radius:999px;background:#fff;color:var(--acc-2);font-size:12.5px;font-style:normal;font-weight:800;line-height:1.6;white-space:nowrap}
+.tp-tag.w1{background:var(--acc-2);color:#fff}
+.tp-tag.w3{border:1.5px dashed #8590A6;color:#4A5568}
+.tp-mazu{margin:0 0 44px;border:3px solid var(--acc-2);border-radius:22px;background:var(--acc-2);overflow:hidden;box-shadow:0 10px 26px rgba(31,42,72,.10)}
+.article-body .tp-mazu h2{margin:0!important;padding:13px 24px!important;background:var(--acc-2)!important;color:#fff!important;font-size:25px!important;line-height:1.4!important}
+.tp-mazu h2 b{margin:0 2px;color:#FFE27A;font-size:1.34em;font-weight:900}
+.tp-mazu ul{display:grid;gap:20px;margin:0;padding:20px 22px 18px;background:#fff;list-style:none}
+.tp-mazu ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tp-mazu.n2 ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tp-mazu.n4 ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tp-mazu.n1 ul{grid-template-columns:minmax(0,1fr)}
+.tp-mazu li{margin:0;padding:0;list-style:none}
+.article-body .tp-mazu a{display:flex;flex-direction:column;height:100%;border:0;color:#1F2A48;font-weight:400;text-decoration:none}
+.article-body .tp-mazu .tp-pg{aspect-ratio:auto;height:172px;border-width:2px}
+.article-body .tp-mazu .tp-pg img{height:auto;margin:0;border-radius:0;box-shadow:none}
+.tp-mz{display:block;margin:12px 0 12px}
+.tp-mz b{display:block;font-size:17.5px;font-weight:900;line-height:1.45;color:#0B1530}
+.tp-mz small{display:block;margin-top:3px;font-size:14px;line-height:1.65;color:#36425E}
+.tp-btn{display:block;margin-top:auto;padding:9px 12px;border-radius:999px;background:#C2560A;color:#fff;font-size:15px;font-weight:900;line-height:1.5;text-align:center}
+.article-body .tp-mazu.n1 a{display:grid;grid-template-columns:312px minmax(0,1fr);gap:0 22px}
+.article-body .tp-mazu.n1 .tp-pg{grid-row:1/3}
+.tp-mazu.n1 .tp-btn{justify-self:start;min-width:240px}
+.tp-mazu a:hover .tp-btn{background:#9C4306}
+.article-body .tp-rest{margin:0;padding:10px 24px 12px;border-top:1px solid #DCE3EF;background:var(--acc-soft);font-size:14px;line-height:1.7;color:#1F2A48}
+.tp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin:0 0 14px}
+.article-body .tp-bar h2{margin:0!important;font-size:23px!important}
+.article-body .tp-bar a{padding:7px 16px;border:1.5px solid var(--acc-2);border-radius:999px;background:#fff;color:var(--acc-2);font-size:14px;font-weight:800;line-height:1.5;text-decoration:none}
+.article-body .tp-bar a:hover{background:var(--acc-2);color:#fff}
+.tp-omomi{margin:0 0 30px;padding:14px 18px;border-radius:14px;background:var(--acc-soft)}
+.tp-omomi dl{margin:0}
+.tp-omomi div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 12px;align-items:baseline;padding:3px 0}
+.tp-omomi dt{margin:0}
+.tp-omomi dd{margin:0;font-size:14px;line-height:1.65;color:#1F2A48}
+.article-body .tp-omomi p{margin:6px 0 0;font-size:14px;line-height:1.7}
+.tp-gr{margin:0 0 34px}
+.article-body .tp-gr h3{display:flex;align-items:baseline;gap:10px;margin:0 0 2px;font-size:20px;font-weight:900;line-height:1.45}
+.tp-gr h3 span{font-size:14px;font-weight:800;color:var(--acc-2)}
+.article-body .tp-gr>p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#4A5568}
+.tp-gr>p,.tp-tags em,.tp-mz small,.tp-rest{word-break:auto-phrase;text-wrap:pretty}
+.tp-gr .tp-dl{margin:0}
+.article-body .tp-gr .tp-dl a{grid-template-columns:68px minmax(0,1fr) auto;gap:4px 16px;padding:9px 18px 9px 22px;background:#FBFCFE}
+.article-body .tp-gr .tp-dl a:hover{background:var(--acc-soft)}
+.article-body .tp-gr .tp-dl .tp-pg{justify-self:center;width:46px;border-radius:5px}
+.article-body .tp-gr .tp-dl .w1 a{padding:13px 18px 13px 16px;border-left:6px solid var(--acc-2);background:#fff}
+.article-body .tp-gr .tp-dl .w1 a:hover{background:var(--acc-soft)}
+.article-body .tp-gr .tp-dl .w1 .tp-pg{width:68px;border-radius:8px}
+.tp-tags{display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;margin:0 0 3px}
+.tp-tags em{font-size:13px;font-style:normal;font-weight:400;line-height:1.6;color:#36425E}
+.w3 .tp-tags em{font-weight:700;color:#1F2A48}
+.tp-gr .tp-dl b{font-size:15px;font-weight:700}
+.tp-gr .tp-dl .w1 b{font-size:17px;font-weight:900}
+.tp-gr .tp-dl small{font-size:13px}
+.tp-gr .tp-go{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tp-gr .tp-kind{min-width:58px;padding:1px 8px}
+@media(min-width:1100px){.tp-mazu{margin-left:-176px;margin-right:-176px}}
+@media(max-width:600px){.article-body .tp-mazu h2{padding:11px 16px!important;font-size:20px!important}
+.article-body .tp-mazu ul{grid-template-columns:minmax(0,1fr)!important;gap:0;padding:2px 14px}
+.tp-mazu li+li{border-top:1px solid #DCE3EF}
+.article-body .tp-mazu a,.article-body .tp-mazu.n1 a{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 14px;padding:14px 0}.tp-mazu.n1 .tp-btn{justify-self:stretch;min-width:0}
+.article-body .tp-mazu .tp-pg{grid-row:1/3;align-self:start;height:98px}.article-body .tp-mazu .tp-pg u{right:3px;bottom:3px;padding:0 6px;font-size:11px}
+.tp-mz{margin:0 0 8px}.tp-mz b{font-size:16.5px}.tp-mz small{font-size:13.5px;line-height:1.6}.tp-btn{margin-top:0;padding:7px 10px;font-size:14.5px}
+.article-body .tp-rest{padding:10px 16px 12px;font-size:13.5px}
+.article-body .tp-bar h2{font-size:20px!important}.tp-omomi{padding:10px 12px}.tp-omomi dd{font-size:13px;line-height:1.55}
+.article-body .tp-gr .tp-dl a{grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:11px 12px 11px 16px}.article-body .tp-gr .tp-dl .tp-pg{grid-row:1/3;width:40px}
+.article-body .tp-gr .tp-dl .w1 a{padding:13px 12px 13px 10px}.article-body .tp-gr .tp-dl .w1 .tp-pg{width:52px}
+.tp-gr .tp-go{flex-direction:row;gap:10px}}
+"""
+# 畳む段（@motto）のある頁にだけ足す
+CSS_FOLD = """
+.tp-motto{margin:52px 0 0}
+.tp-motto>p{margin:0 0 14px}
+.tp-fold{margin:0 0 10px;border:1px solid #DCE3EF;border-radius:14px;background:#fff}
+.tp-fold[open]{border-color:var(--acc-2)}
+.tp-fold>summary{display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:14px;cursor:pointer;list-style:none}
+.tp-fold>summary::-webkit-details-marker{display:none}
+.tp-fold>summary:hover{background:var(--acc-soft)}
+.tp-fold>summary:focus-visible{outline:3px solid var(--acc-2);outline-offset:2px}
+.article-body .tp-fold>summary h3{flex:1 1 0;min-width:0;margin:0;font-size:16.5px;font-weight:800;line-height:1.6;color:#0B1530;word-break:auto-phrase;text-wrap:pretty}
+.tp-fold>summary::after{content:"＋";flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--acc-soft);color:var(--acc-2);font-size:16px;font-weight:900;line-height:28px;text-align:center}
+.tp-fold[open]>summary::after{content:"－";background:var(--acc-2);color:#fff}
+.tp-in{padding:4px 20px 8px;overflow-wrap:anywhere}
+.tp-in>:first-child{margin-top:8px}
+.article-body .tp-in h4{margin:22px 0 8px;font-size:16px;font-weight:800;line-height:1.6;color:#0B1530}
+.tp-in .table-wrap{margin:12px 0 20px}
+.article-body .comparison-table td a{color:var(--acc-2);font-weight:700}
+.tp-in .comparison-table th,.tp-in .comparison-table td{padding:9px 12px}
+details.faq-item{padding:0}
+details.faq-item>summary.faq-q{margin:0;padding:15px 34px 15px 0;position:relative;cursor:pointer;list-style:none}
+details.faq-item>summary::-webkit-details-marker{display:none}
+details.faq-item>summary::after{content:"＋";position:absolute;right:4px;top:15px;font-weight:900;color:var(--acc-2)}
+details.faq-item[open]>summary::after{content:"－"}
+details.faq-item>.faq-a{padding:0 0 18px}
+@media(max-width:600px){.tp-fold>summary{padding:12px 14px}.article-body .tp-fold>summary h3{font-size:15.5px}.tp-in{padding:2px 14px 6px}.tp-in .comparison-table.w3{min-width:540px}.tp-in .comparison-table.w5{min-width:720px}}
+"""
+# 印刷の時は全部開き、終わったら戻す。#印 で来た時に、その段が畳んであれば開く
+JS_FOLD = """
+(function(){
+  var q=function(s){return [].slice.call(document.querySelectorAll(s))}, was=[];
+  addEventListener('beforeprint',function(){ was=q('.article-body details:not([open])'); was.forEach(function(d){d.open=true}) });
+  addEventListener('afterprint',function(){ was.forEach(function(d){d.open=false}); was=[] });
+  function go(){ var x=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1))), d=x&&x.closest('details'); if(d&&!d.open){d.open=true; x.scrollIntoView()} }
+  addEventListener('hashchange',go); go();
+})();
+"""
+CSS_OMOMI_HUB = """
+.tp-1st{margin:7px 0 0;font-size:13.5px;font-weight:800;line-height:1.5;color:var(--acc-2)}
+.tp-1st+.tp-pics{margin-top:6px}
+.tp-pic.first .tp-pg{border:2px solid var(--acc-2)}
+.tp-m{display:inline-block;width:1.4em;font-weight:800;color:#667085}
+.tp-m.w1{color:var(--acc-2)}
+.tp-all li a:has(.tp-m){padding-left:1.4em;text-indent:-1.4em}
+.tp-all .tp-m{text-indent:0}
+.tp-mk{margin:0;padding:0 22px 8px;font-size:13.5px;line-height:1.7;color:#4A5568}
+@media(max-width:600px){.tp-mk{padding:0 16px 8px}}
+"""
+
 
 def split_who(s: str) -> list:
     return [x.strip() for x in re.split(r"[、,・]", s) if x.strip()]
 
 
 def read_file_line(s: str) -> dict:
-    p, name, what = ([x.strip() for x in s.split("|")] + ["", ""])[:3]
-    return {"path": p, "name": name, "what": what, "ext": os.path.splitext(p)[1].lower()}
+    c = [x.strip() for x in s.split("|")]
+    p, name, what, omomi, why = (c + [""] * 4)[:5]
+    return {"path": p, "name": unicodedata.normalize("NFC", name), "what": what, "ext": os.path.splitext(p)[1].lower(), "omomi": omomi, "why": why, "cols": len(c)}
+
+
+def read_kumi(lines: list) -> list:
+    """@files を場面の組に分ける。「### 名前 | いつ使うか」の無い頁は、名前の無い組1つ。組の中は重みの順（同じ重みは書いた順）。"""
+    out = [{"name": "", "when": "", "files": []}]
+    for x in lines:
+        if x.startswith("### "):
+            name, _, when = x[4:].partition("|")
+            out.append({"name": name.strip(), "when": when.strip(), "files": []})
+        elif x.startswith("- "):
+            out[-1]["files"].append(read_file_line(x[2:]))
+    order = list(OMOMI)
+    for k in out:
+        k["files"].sort(key=lambda f: order.index(f["omomi"]) if f["omomi"] in OMOMI else len(order))
+    return out if out[0]["files"] or len(out) == 1 else out[1:]
+
+
+def read_mazu(lines: list, files: list) -> list:
+    by = {f["path"]: f for f in files}
+    out = []
+    for x in lines:
+        if x.startswith("- "):
+            p, _, why = x[2:].partition("|")
+            out.append({"path": p.strip(), "why": why.strip(), "f": by.get(p.strip())})
+    return out
+
+
+def omomi_errs(d: dict) -> list:
+    """重み・組・帯の書き方の間違い（--check が止める）。"""
+    errs, seen = [], set()
+    named = [k for k in d["kumi"] if k["name"]]
+    for f in d["files"]:
+        w, b = f["omomi"], os.path.basename(f["path"])
+        if w and w not in OMOMI:
+            errs.append(f"重みの言葉は {'・'.join(OMOMI)} の3つだけ: {b}（{w[:20]}）")
+        if w == "場合による" and not f["why"]:
+            errs.append(f"「場合による」なのに、どんな時かが無い: {b}")
+        if f["why"] and not w:
+            errs.append(f"条件や訳だけがあって、重みが無い: {b}")
+        if f["cols"] > 5:
+            errs.append(f"1点の行の | の区切りが多い（5つまで）: {b}")
+        if f["path"] in seen:
+            errs.append(f"同じ物が2回ある: {b}")
+        seen.add(f["path"])
+    for k in d["kumi"]:
+        n = len(k["files"])
+        if n > KUMI_MAX and (named or d["weighted"]):
+            errs.append(f"1つの組は{KUMI_MAX}点まで: {k['name'] or '組の名前が無い所'}（{n}点）")
+        if named and not k["name"]:
+            errs.append(f"場面の組（### の行）の前に、落とす物が{n}点ある")
+        if k["name"] and not n:
+            errs.append(f"落とす物の無い組: {k['name']}")
+    if len(d["mazu"]) > MAZU_MAX:
+        errs.append(f"「急ぐ人は、この○点だけ」は{MAZU_MAX}点まで（{len(d['mazu'])}点）")
+    for m in d["mazu"]:
+        if not m["f"]:
+            errs.append(f"@mazu の物が @files に無い: {m['path']}")
+        elif not m["why"]:
+            errs.append(f"@mazu に、なぜ要るかが無い: {os.path.basename(m['path'])}")
+    return errs
+
+
+def omomi_notes(d: dict) -> list:
+    """止めないが、書いた人に知らせる事（重みの付け忘れ・必須でない物が「まずこれだけ」に入っている）。"""
+    if not d["weighted"]:
+        return ["@omomi があるのに、重みの付いた物が無い（言葉の意味は出ない）"] if any(k == "@omomi" for k, _ in d["sections"]) else []
+    out = [f"重みの無い物がある: {os.path.basename(f['path'])}" for f in d["files"] if not f["omomi"]]
+    return out + [f"@mazu に、必須でない物がある: {os.path.basename(m['path'])}（{m['f']['omomi']}）" for m in d["mazu"] if m["f"] and m["f"]["omomi"] not in ("必須", "")]
+
+
+def read_motto(sections: list) -> tuple[list, list]:
+    """本文の章を、開いて出す章と、畳む組（@motto）に分ける。@motto の後ろの章はその組に入り、ほかの @ の段か出典で組が終わる。"""
+    opened, groups, cur = [], [], None
+    for k, v in sections:
+        if k == "@motto" or k.startswith("@motto "):
+            name, _, mark_ = k[6:].partition("|")
+            cur = {"name": name.strip(), "id": mark_.strip(), "say": v, "chapters": []}
+            groups.append(cur)
+        elif k.startswith("@") or k == "出典":
+            cur = None
+        else:
+            (cur["chapters"] if cur else opened).append((k, v))
+    return opened, groups
+
+
+def motto_errs(d: dict) -> list:
+    """畳む段の書き方の間違い（--check が止める）。"""
+    errs, seen = [], {"mazu", "zenbu", "faq", "shutten"}
+    for g in d["motto"]:
+        n = len(g["chapters"])
+        if not g["name"]:
+            errs.append("@motto に、組の名前が無い")
+        if not n:
+            errs.append(f"@motto の中に、畳む章が無い: {g['name']}")
+        if n > FOLD_MAX:
+            errs.append(f"@motto の1つの組は{FOLD_MAX}つまで: {g['name']}（{n}つ）")
+        if g["id"] and not re.match(r"^[a-z][a-z0-9-]*$", g["id"]):
+            errs.append(f"@motto の印は、小さい英字と数字だけ: {g['id']}")
+        if g["id"] in seen:
+            errs.append(f"@motto の印が、ほかと同じ: {g['id']}")
+        seen.add(g["id"] or f"-{len(seen)}")
+    return errs
+
+
+class _Mieru(html.parser.HTMLParser):
+    """開いた時に見える字だけを拾う（頭の題から、足の前まで。閉じた details は見出しだけ）。"""
+    VOID = ("br", "img", "meta", "link", "input", "hr", "source", "wbr")
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.st, self.on, self.n = [], False, 0
+
+    def handle_starttag(self, t, a):
+        a = dict(a)
+        if t in self.VOID:
+            return
+        self.on = self.on or "article-header" in (a.get("class") or "").split()
+        self.st.append((t, t in ("script", "style", "noscript") or "hidden" in a, t == "details" and "open" not in a))
+
+    def handle_endtag(self, t):
+        for i in range(len(self.st) - 1, -1, -1):
+            if self.st[i][0] == t:
+                del self.st[i:]
+                break
+
+    def handle_comment(self, s):
+        self.on = self.on and "ScienceX Footer" not in s
+
+    def handle_data(self, s):
+        if self.on and not any(x[1] or (x[2] and not any(y[0] == "summary" for y in self.st[i + 1:])) for i, x in enumerate(self.st)):
+            self.n += len(re.sub(r"\s", "", s))
+
+
+def mieru(page: str) -> int:
+    p = _Mieru()
+    p.feed(page)
+    return p.n
 
 
 def load() -> tuple[dict, list]:
@@ -151,7 +433,11 @@ def load() -> tuple[dict, list]:
         d["who"] = split_who(d.get("who", ""))
         d["order"] = int(d.get("order", "50"))
         sec = dict((k, v) for k, v in d["sections"])
-        d["files"] = [read_file_line(x[2:]) for x in sec.get("@files", []) if x.startswith("- ")]
+        d["kumi"] = read_kumi(sec.get("@files", []))
+        d["files"] = [f for k in d["kumi"] for f in k["files"]]
+        d["open"], d["motto"] = read_motto(d["sections"])
+        d["mazu"] = read_mazu(sec.get("@mazu", []), d["files"])
+        d["weighted"] = any(f["omomi"] in OMOMI for f in d["files"])
         if d.get("zip"):
             z = read_file_line(d["zip"])
             z["what"] = f"{len(d['files'])}点をまとめて落とす"
@@ -162,11 +448,12 @@ def load() -> tuple[dict, list]:
 
 
 def zip_bytes(d: dict) -> bytes:
-    """まとめて落とす zip。日付を固定し、中身が同じなら同じ物になる。"""
+    """まとめて落とす zip。日付を固定し、中身が同じなら同じ物になる。重みのある物は、重みごとのフォルダに入れる。
+    日本語の名前には zipfile が UTF-8 の旗（0x800）を付けるので、Mac でも Windows でも同じ字で開く。"""
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
         for f in d["files"]:
-            zi = zipfile.ZipInfo(f["name"], (2026, 1, 1, 0, 0, 0))
+            zi = zipfile.ZipInfo((OMOMI[f["omomi"]][2] + "/" if f["omomi"] in OMOMI else "") + f["name"], (2026, 1, 1, 0, 0, 0))
             zi.external_attr = 0o644 << 16
             z.writestr(zi, open(os.path.join(ROOT, f["path"]), "rb").read())
     return buf.getvalue()
@@ -203,6 +490,10 @@ def label(f: dict) -> str:
     return re.sub(r"^[0-9]{2} |[.][a-z]+$", "", f["name"].replace("_", " "))
 
 
+def no_ext(f: dict) -> str:
+    return re.sub(r"\.[a-z]+$", "", f["name"]).replace("_", " ")
+
+
 def mark(f: dict) -> str:
     return re.sub(r"[^a-z0-9-]", "", os.path.splitext(os.path.basename(f["path"]))[0].lower())
 
@@ -227,7 +518,60 @@ def dl_html(d: dict) -> str:
     return '<ul class="tp-dl">\n' + "\n".join(rows) + "\n</ul>"
 
 
-def head(title: str, desc: str, me: str, slug_note: str, lds: list) -> str:
+def a_dl(f: dict, place: str = "download") -> str:
+    """落とすリンクの頭。place は押された場所の名（帯からか、一覧からかを分けて数える）。"""
+    return f'<a href="/{e(f["path"])}" download="{e(f["name"])}" data-cta="{place}" data-cta-target="{mark(f)}">'
+
+
+def tag(w: str) -> str:
+    return f'<i class="tp-tag {OMOMI[w][1]}">{OMOMI[w][0]} {w}</i>' if w in OMOMI else ""
+
+
+def dot(f: dict) -> str:
+    """名前の一覧に付ける印だけ（意味は一覧の頭に1回）。"""
+    w = f["omomi"]
+    return f'<span class="tp-m {OMOMI[w][1]}" role="img" aria-label="{w}">{OMOMI[w][0]}</span>' if w in OMOMI else ""
+
+
+def mazu_html(d: dict) -> str:
+    """頭の帯「急ぐ人は、この○点だけ」。帯に無い必須があれば、その数を必ず言う（ここに無い物は要らない、と読ませない）。
+    section でなく div で囲う（theme.css が、section の中の並びのリンクに下線を引く）。"""
+    ms = [m for m in d["mazu"] if m["f"]]
+    if not ms:
+        return ""
+    lis = "\n".join(
+        f'<li>{a_dl(m["f"], "download-first")}{pic(m["f"], False)}<span class="tp-mz"><b>{e(no_ext(m["f"]))}</b><small>{e(m["why"])}</small></span>'
+        f'<span class="tp-btn">{KIND.get(m["f"]["ext"], "")} を落とす ↓</span></a></li>' for m in ms)
+    inside = {m["path"] for m in ms}
+    rest = sum(f["omomi"] == "必須" and f["path"] not in inside for f in d["files"])
+    more = f'\n<p class="tp-rest">{tag("必須")} は、ほかに{rest}点あります。その場面が来たら、下の一覧から落としてください。</p>' if rest else ""
+    return f'<div class="tp-mazu n{min(len(ms), MAZU_MAX)}" role="region" aria-labelledby="mazu">\n<h2 id="mazu">急ぐ人は、この<b>{len(ms)}点</b>だけ</h2>\n<ul>\n{lis}\n</ul>{more}\n</div>\n\n'
+
+
+def kumi_html(d: dict, note: str) -> str:
+    """場面の組ごとの落とす物。必須は大きく濃く、ほかは小さく控えめに。"""
+    out = []
+    for k in d["kumi"]:
+        rows = []
+        for f in k["files"]:
+            li = f'<li class="{OMOMI[f["omomi"]][1]}">' if f["omomi"] in OMOMI else "<li>"
+            t = tag(f["omomi"]) + (f'<em>{e(f["why"])}</em>' if f["why"] else "")
+            t = f'<span class="tp-tags">{t}</span>' if t else ""
+            x = " x" if f["ext"] == ".xlsx" else ""
+            rows.append(f'{li}{a_dl(f)}{re.sub("<u.*?</u>", "", pic(f))}<span>{t}<b>{e(no_ext(f))}</b><small>{e(f["what"])}</small></span>'
+                        f'<span class="tp-go"><span class="tp-kind{x}">{KIND.get(f["ext"], "")}</span>落とす ↓</span></a></li>')
+        h = (f'<h3>{e(k["name"])}<span>{len(k["files"])}点</span></h3>\n' if k["name"] else "") + (f'<p>{e(k["when"])}</p>\n' if k["when"] else "")
+        out.append(f'<div class="tp-gr">\n{h}<ul class="tp-dl">\n' + "\n".join(rows) + "\n</ul>\n</div>")
+    z = d.get("zip")
+    zp = f'{a_dl(z)}🗂️ {len(d["files"])}点をまとめて落とす ↓</a>' if z else ""
+    title = "使う場面から選ぶ" if any(k["name"] for k in d["kumi"]) else "全部の書式"
+    imi = ""
+    if d["weighted"]:
+        imi = '<div class="tp-omomi">\n<dl>\n' + "\n".join(f"<div><dt>{tag(w)}</dt><dd>{v[3]}</dd></div>" for w, v in OMOMI.items()) + "\n</dl>\n" + ("<p>まとめて落とすと、この印ごとのフォルダに分かれています。</p>\n" if z else "") + (note + "\n" if note else "") + "</div>\n\n"
+    return f'<div class="tp-bar"><h2 id="zenbu">{title}</h2>{zp}</div>\n{imi}' + "\n".join(out)
+
+
+def head(title: str, desc: str, me: str, slug_note: str, lds: list, css: str = "") -> str:
     c = G.L["ja"]
     url = BASE + me
     return f"""<!DOCTYPE html>
@@ -245,7 +589,7 @@ def head(title: str, desc: str, me: str, slug_note: str, lds: list) -> str:
 <link rel="preload" as="style" href="{c['font']}" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="{c['font']}"></noscript>
 <style>
-{G.CSS % {"family": c["family"]}}{CSS}</style>
+{G.CSS % {"family": c["family"]}}{CSS}{css}</style>
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -364,10 +708,13 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
         cards = []
         for j, d in enumerate(ds):
             name = hub["names"].get(d["slug"], d["h1"])
-            pics = "".join(f'<span class="tp-pic">{pic(f)}<small>{e(re.sub("^蓄電所の", "", label(f)))}</small></span>' for f in sorted(d["files"], key=lambda f: "使い方" in f["name"])[:6])
+            first = [m["f"]["path"] for m in d["mazu"] if m["f"]]   # 「まずこれだけ」の物を先に見せる
+            show = sorted(d["files"], key=lambda f: (first.index(f["path"]) if f["path"] in first else len(first), "使い方" in f["name"]))[:6]
+            pics = "".join(f'<span class="tp-pic{" first" if f["path"] in first else ""}">{pic(f)}<small>{e(re.sub("^蓄電所の", "", label(f)))}</small></span>' for f in show)
+            once = f'<span class="tp-1st">まずこれだけ {len(first)}点</span>' if first else ""
             wide = " wide" if len(ds) % 2 and j == 0 else ""
             cards.append(f'<a class="tp-set{wide}" href="/{d["slug"]}" target="_top" data-who="{" ".join(gid[w] for w in d["who"])}" data-n="{len(d["files"])}">'
-                         f'<span class="tp-top"><b>{e(name)}</b><em><strong>{len(d["files"])}</strong>点</em></span><span class="tp-pics">{pics}</span>'
+                         f'<span class="tp-top"><b>{e(name)}</b><em><strong>{len(d["files"])}</strong>点</em></span>{once}<span class="tp-pics">{pics}</span>'
                          f'<span class="tp-foot"><span>使う人: {e("、".join(say[w] for w in d["who"]))}</span><strong>中を見て落とす →</strong></span></a>')
             links.append("/" + d["slug"])
             listed.append(("/" + d["slug"], d["h1"]))
@@ -383,20 +730,21 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
     num = sum(len(d["files"]) for d in items)
     zen = "\n".join(
         f'<div data-k="{e(d["h1"])} {e(hub["names"].get(d["slug"], ""))}"><b><a href="/{d["slug"]}" target="_top">{e(d["h1"])}</a></b>\n<ul>' + "".join(
-            f'<li data-k="{e(f["what"])}"><a href="/{e(f["path"])}" download="{e(f["name"])}" data-cta="download" data-cta-target="{mark(f)}">'
-            f'{e(label(f))}</a><i{" class=x" if f["ext"] == ".xlsx" else ""}>{KIND.get(f["ext"], "")}</i></li>' for f in d["files"]) + "</ul></div>"
+            f'<li data-k="{e((f["what"] + " " + f["omomi"]).strip())}">{a_dl(f)}{dot(f)}{e(label(f))}</a><i{" class=x" if f["ext"] == ".xlsx" else ""}>{KIND.get(f["ext"], "")}</i></li>' for f in d["files"]) + "</ul></div>"
         for d in {d["slug"]: d for _, _, ds in stages for d in ds}.values())
+    mk = '<p class="tp-mk">' + "　".join(f"{v[0]} {w}" for w, v in OMOMI.items()) + "</p>\n" if any(d["weighted"] for d in items) else ""
     main = (f'<p class="tp-q">どの立場で使いますか？</p>\n<ul class="tp-who">\n{who}\n</ul>\n<p class="tp-more">{e(hub["groups_note"])}</p>\n'
             f'<div class="tp-find"><input id="tp-kw" type="search" autocomplete="off" aria-label="書式の名前で探す" placeholder="名前で探す（例: 同意書、工程表、見積もり）"><p class="tp-now" id="tp-now" aria-live="polite">全部で {num}点</p><button type="button" class="tp-clear" id="tp-clear" hidden>全部を見る</button></div>\n'
             '<p class="tp-none" id="tp-none" hidden>その名前の書式は、まだありません。短い言葉で探し直すか、お問い合わせから教えてください。</p>\n'
             '<ol class="tp-road">\n' + "\n".join(road) + "\n</ol>\n\n"
-            f'<details class="tp-names" id="zenbu"><summary>名前の一覧から、すぐ落とす（{num}点）</summary>\n<div class="tp-all">\n{zen}\n</div>\n</details>')
+            f'<details class="tp-names" id="zenbu"><summary>名前の一覧から、すぐ落とす（{num}点）</summary>\n{mk}<div class="tp-all">\n{zen}\n</div>\n</details>')
     trail = [("ホーム", "/"), (hub["h1"], "")]
     lds = ld_common(hub["title"], hub["description"], HUB, hub, trail, "CollectionPage")
     lds[0]["mainEntity"] = {"@id": BASE + HUB + "#itemlist"}
     lds.append({"@context": "https://schema.org", "@type": "ItemList", "@id": BASE + HUB + "#itemlist", "name": hub["h1"], "numberOfItems": len(listed),
                 "itemListElement": [{"@type": "ListItem", "position": i, "url": BASE + h, "name": n} for i, (h, n) in enumerate(listed, 1)]})
-    body = (head(hub["title"], hub["description"], HUB, "", lds) + crumb(trail) + "\n" + hero("無料・登録なし", hub["h1"], hub["lead"].replace("{N}", str(num))) +
+    css = CSS_OMOMI_HUB if any(d["weighted"] or d["mazu"] for d in items) else ""
+    body = (head(hub["title"], hub["description"], HUB, "", lds, css) + crumb(trail) + "\n" + hero("無料・登録なし", hub["h1"], hub["lead"].replace("{N}", str(num))) +
             '<div class="tp-wrap">\n' + main +
             '\n\n<p class="tp-more">ほしい書式が無い時は、<a href="/contact" target="_top" data-cta="end" data-cta-target="contact">お問い合わせ</a>から教えてください。どんな場面で使うかを1行で書いていただければ、足す順を決める参考にします。</p>\n'
             f'<p class="tp-note">{e(hub["scope"])}{e(NOTE)}</p>\n</div>\n<script>{JS}</script>\n\n{footer()}\n</body>\n</html>\n')
@@ -409,8 +757,26 @@ def siblings(slug: str, stages: list) -> list:
     return [x for st in stages[max(0, at - 1):at + 2] for x in st["sets"] if x != slug]
 
 
+def fold(title: str, inner: str, mark_: str = "") -> str:
+    """1つの章を畳む。中の小見出し（h3）は、章の題（h3）の下になるよう h4 にする。"""
+    i = f' id="{e(mark_)}"' if mark_ else ""
+    # 3列からの表は、スマホで字をつぶさず横に送る（幅は CSS の w3・w5）
+    inner = re.sub(r'<table class="comparison-table">(<thead><tr>.*?</tr>)', lambda m: f'<table class="comparison-table{" w5" if m[1].count("<th ") > 4 else " w3" if m[1].count("<th ") > 2 else ""}">{m[1]}', inner)
+    return f'<details class="tp-fold"{i}><summary><h3>{e(title)}</h3></summary>\n<div class="tp-in">\n{inner.replace("<h3>", "<h4>").replace("</h3>", "</h4>")}\n</div></details>'
+
+
+def motto_html(d: dict, ctx: dict) -> str:
+    out = []
+    for g in d["motto"]:
+        i = f' id="{e(g["id"])}"' if g["id"] else ""
+        out.append(f'<div class="tp-motto">\n<h2{i}>{e(g["name"])}</h2>\n{G.blocks(g["say"], ctx)}\n' + "\n".join(fold(k, G.blocks(v, ctx)) for k, v in g["chapters"]) + "\n</div>")
+    return "\n".join(out)
+
+
 def also_html(d: dict, hub: dict, h1: dict) -> str:
     rows = "\n".join(f'<li><a href="/{x}" target="_top">{e(h1[x])}</a>（{e(hub["names"].get(x, ""))}）</li>' for x in siblings(d["slug"], hub["stages"]) if x in h1)
+    if rows and d["motto"]:
+        return "\n" + fold("前後の仕事で使う書式", f"<ul>\n{rows}\n</ul>") + "\n"
     return f'\n<h2>前後の仕事で使う書式</h2>\n<ul>\n{rows}\n</ul>\n' if rows else ""
 
 
@@ -419,13 +785,19 @@ def render_item(d: dict, generated: dict, hub: dict, h1: dict) -> tuple[str, lis
     ctx = {"generated": generated, "errors": [], "links": [], "where": d["slug"], "cta": None}
     sec = {k: v for k, v in d["sections"] if k.startswith("@")}
     lead = " ".join(x.strip() for x in sec.get("@lead", []) if x.strip()) or d["description"]
-    chapters = [(k, v) for k, v in d["sections"] if not k.startswith("@") and k != "出典"]
     src = [v for k, v in d["sections"] if k == "出典"]
-    body = "\n".join(f"<h2>{e(k)}</h2>\n" + G.blocks(v, ctx) for k, v in chapters)
+    body = "\n".join(f"<h2>{e(k)}</h2>\n" + G.blocks(v, ctx) for k, v in d["open"])
+    folds = motto_html(d, ctx)
     faqs = G.faq_items(sec.get("@faq", []), ctx)
-    faq = "\n".join(f'<div class="faq-item">\n  <div class="faq-q">{e(q)}</div>\n  <div class="faq-a">{a}</div>\n</div>' for q, a in faqs)
+    if folds:
+        faq = "\n".join(f'<details class="faq-item"{" open" if i == 0 else ""}><summary class="faq-q">{e(q)}</summary>\n  <div class="faq-a">{a}</div>\n</details>' for i, (q, a) in enumerate(faqs))
+    else:
+        faq = "\n".join(f'<div class="faq-item">\n  <div class="faq-q">{e(q)}</div>\n  <div class="faq-a">{a}</div>\n</div>' for q, a in faqs)
     tldr = G.blocks(sec.get("@tldr", []), ctx)
     src_html = f'\n<h2>出典</h2>\n<div class="tp-src">{G.blocks(src[0], ctx)}</div>' if src else ""
+    if src and folds:
+        inner = G.blocks(src[0], dict(ctx, links=[]))
+        src_html = "\n" + fold(f"出典（元の資料 {inner.count('<a ')}本）", f'<div class="tp-src">{inner}</div>', "shutten")
     ctx["cta"] = "end"
     mk = G.blocks(sec.get("@market", []), ctx)
     ctx["cta"] = None
@@ -433,11 +805,13 @@ def render_item(d: dict, generated: dict, hub: dict, h1: dict) -> tuple[str, lis
     lds = ld_common(d["title"], d["description"], me, d, trail, "WebPage")
     lds[0]["hasPart"] = [{"@type": "DigitalDocument", "name": re.sub(r"\.[a-z]+$", "", f["name"]).replace("_", " "), "url": BASE + "/" + f["path"],
                           "inLanguage": "ja", "isAccessibleForFree": True} for f in d["files"]]
-    page = (head(d["title"], d["description"], me, d["slug"] + ".md", lds) + crumb(trail) + "\n" + hero("書式・無料・登録なし", d["h1"], lead) +
-            f'<div class="article-body">\n<a target="_top" href="{HUB}" class="back-link">← 書式・手引きの一覧</a>\n\n{dl_html(d)}\n\n'
-            f'<div class="highlight-box">\n<div class="box-label">3行で言うと</div>\n{tldr}\n</div>\n\n{body}\n\n'
+    new = d["weighted"] or bool(d["mazu"]) or any(k["name"] for k in d["kumi"])
+    dl = mazu_html(d) + kumi_html(d, G.blocks(sec.get("@omomi", []), ctx)) if new else dl_html(d)
+    page = (head(d["title"], d["description"], me, d["slug"] + ".md", lds, (CSS_OMOMI if new else "") + (CSS_FOLD if folds else "")) + crumb(trail) + "\n" + hero("書式・無料・登録なし", d["h1"], lead) +
+            f'<div class="article-body">\n<a target="_top" href="{HUB}" class="back-link">← 書式・手引きの一覧</a>\n\n{dl}\n\n'
+            f'<div class="highlight-box">\n<div class="box-label">3行で言うと</div>\n{tldr}\n</div>\n\n{body}\n\n{folds}' + ("\n\n" if folds else "")
             + (f'<section id="faq">\n<h2>よくある質問</h2>\n{faq}\n</section>\n' if faqs else "") + also_html(d, hub, h1) + src_html +
-            f'\n<p class="tp-note">{e(NOTE)}</p>\n' + (f'<div class="tp-more">{mk}</div>\n' if mk else "") + f"</div>\n\n{footer()}\n</body>\n</html>\n")
+            f'\n<p class="tp-note">{e(NOTE)}</p>\n' + (f'<div class="tp-more">{mk}</div>\n' if mk else "") + "</div>\n" + (f"<script>{JS_FOLD}</script>\n" if folds else "") + f"\n{footer()}\n</body>\n</html>\n")
     return page, ctx["errors"], ctx["links"]
 
 
@@ -459,6 +833,7 @@ def check(rel: str, page: str, links: list, d: dict | None) -> list:
     if n > 1:
         errs.append(f"{rel}: 蓄電所マーケットの案内は1つまで（{n}）")
     if d and "files" in d:
+        errs += [f"{rel}: {x}" for x in omomi_errs(d) + motto_errs(d)]
         for f in d["files"]:
             if not os.path.isfile(os.path.join(ROOT, f["path"])):
                 errs.append(f"{rel}: ファイルが無い {f['path']}")
@@ -486,6 +861,19 @@ def sitemap_text(hub: dict, items: list) -> str:
     return sm.replace("</urlset>", block + "\n</urlset>", 1)
 
 
+def mark_errs(out: dict, links: dict) -> list:
+    """頁の中の印（/template-x#shi）が、行き先の頁に在るか。"""
+    errs = []
+    for rel, hs in links.items():
+        for h in sorted({h for h in hs if "#" in h and not h.startswith("http")}):
+            to, _, m = h.partition("#")
+            f = to.strip("/") + ".html" if to else rel
+            page = out.get(f) or (open(os.path.join(ROOT, G.file_of(to)), encoding="utf-8").read() if to and G.file_of(to) else "")
+            if page and m and f'id="{m}"' not in page:
+                errs.append(f"{rel}: 行き先の頁に、その印が無い {h}")
+    return errs
+
+
 def build() -> tuple[dict, list]:
     hub, items = load()
     hub["modified"] = max([hub["modified"]] + [d["modified"] for d in items])
@@ -495,16 +883,17 @@ def build() -> tuple[dict, list]:
     page, links = render_hub(hub, items)
     errs = check("templates.html", page, links, {"_made": made})
     out["templates.html"] = page
+    alinks = {"templates.html": links}
     for d in items:
         d["_made"] = made
         page, er, links = render_item(d, generated, hub, {x["slug"]: x["h1"] for x in items})
         rel = d["slug"] + ".html"
         errs += er + check(rel, page, links, d)
-        out[rel] = page
+        out[rel], alinks[rel] = page, links
         if d.get("zip"):
             out[d["zip"]["path"]] = zip_bytes(d)
     out["sitemap.xml"] = sitemap_text(hub, items)
-    return out, errs
+    return out, errs + mark_errs(out, alinks)
 
 
 def main() -> int:
@@ -522,6 +911,12 @@ def main() -> int:
                 open(fp, "wb").write(b)
     for x in errs:
         print("決まり:", x)
+    for d in load()[1]:
+        for x in omomi_notes(d):
+            print(f"知らせ（止めない）: {d['slug']}.html: {x}")
+        n = mieru(out[d["slug"] + ".html"]) if d["motto"] else 0
+        if n > MIERU_MAX:
+            print(f"知らせ（止めない）: {d['slug']}.html: 開いた時に見える字が{MIERU_MAX:,}字を越えている（{n:,}字）。@motto の後ろへ移す")
     if "--check" in sys.argv:
         for r in drift:
             print(f"ずれ: {r}（python3 scripts/build_templates.py を回す）")
