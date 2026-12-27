@@ -78,13 +78,14 @@ def drop_other(text, vid):
 
 
 def apply(text, v, slug):
-    text = re.sub(re.escape(BEGIN) + r".*?" + re.escape(END) + r"\n?", "", text, flags=re.S)
+    text = re.sub(re.escape(BEGIN) + r".*?" + re.escape(END) + r"\n*", "", text, flags=re.S)
     text = drop_other(text, v["id"])
     if v["id"] in text:
         raise SystemExit("同じ動画がほかの形で頁に残っている（手で外す）: " + slug)
     for a in ANCHORS:
         if text.count(a) == 1:
-            return text.replace(a, block(v) + a)
+            # 連載の札（add_column_series_tabs.py）は前に空の行を1つ置く。ここでも同じにする＝片方を回すともう片方がずれる、を無くす（2026-12-27）
+            return text.replace(a, block(v) + ("\n" if a == ANCHORS[0] else "") + a)
     raise SystemExit("置く所が1つに決まらない: " + slug)
 
 
