@@ -1,4 +1,4 @@
-// 売上シミュレーションの頁（8頁×日英中）と /research/earnings（日英）を、本物の Chrome（ヘッドレス）で開いて確かめる試験（2026-12-27）。
+// 売上ラボの頁（8頁×日英中）と /research/earnings（日英）を、本物の Chrome（ヘッドレス）で開いて確かめる試験（2026-12-27）。
 // 部品（sim-earn.js・theme.css）だけ新しく頁が前の版のまま出ると、操作盤が1つも出ない。それを公開の前に止める。
 //   node scripts/selftest_sim_pages.mjs        CHROME_BIN=/path/to/chrome …（Chrome が無ければ飛ばす） SHOTS=/dir … 画像も撮る
 // 見ること: ①操作盤が出る（data-ready・9管区の棒・卸だけのボタンの小さい字） ②台本のエラーと、当社の台本の警告が0
@@ -94,5 +94,5 @@ for (const [l, url] of LIST) {
   ok('部品が1つ無い頁でも、操作盤が動く', r[0] === '1' && r[1] && r[2] === 9 && !c.logs.length, JSON.stringify(r) + c.logs.join('/')); await c.close(); }
 
 ws.close(); srv.close();
-console.log(bad.length ? `NG ${bad.length}／${n}` : `OK 売上シミュレーションの頁 ${LIST.length} 本（${n} の確かめ・${LAST}）`);
+console.log(bad.length ? `NG ${bad.length}／${n}` : `OK 売上ラボの頁 ${LIST.length} 本（${n} の確かめ・${LAST}）`);
 process.exit(bad.length ? 1 : 0);

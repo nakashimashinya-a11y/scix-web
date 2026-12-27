@@ -463,13 +463,13 @@ def area_reasons_tests(d):
     b.render(y5, "en", "2026-11-24", "2026-11", allf)
 
 
-# 市場リサーチの頁＝市場の値段だけ（2026-12-27 役割の分け）。1基の売上の額（◯万円・¥◯M）と売上の地図は「売上シミュレーション」だけに置く
+# 市場リサーチの頁＝市場の値段だけ（2026-12-27 役割の分け）。1基の売上の額（◯万円・¥◯M）と売上の地図は「売上ラボ」だけに置く
 SALES_AMT = re.compile(r"[\d,.]+\s*万円|¥\s*[\d,.]+\s*(?:M\b|million)|\d{2,3},\d{3}\s*円")
 SALES_MAP = ('id="c56map"', 'class="fl-c56', 'id="fl-c56m"', 'id="fl-band"', "data-sim-tool", 'class="pg"', "/sim-earn.js", "c56svg")
 
 
 def market_only(html, lang, name):
-    """1基の売上の額・売上の地図・売上を選ぶ道具が無い。売上シミュレーションへの道は、頁の中（共通の帯を除く）で1か所に1本。"""
+    """1基の売上の額・売上の地図・売上を選ぶ道具が無い。売上ラボへの道は、頁の中（共通の帯を除く）で1か所に1本。"""
     J = lang == "ja"
     body = html.split("</head>", 1)[-1].split('<footer class="scix-footer"')[0]
     txt = htmllib.unescape(visible_text(body))
@@ -483,7 +483,7 @@ def market_only(html, lang, name):
         hit = SALES_AMT.search(t)
         assert not hit, (name, part + "に1基の売上の額らしい字", t[max(0, hit.start() - 40):hit.end() + 20])
     roads = re.findall(r'href="((?:/en)?/column-bess-earnings[^"]*)"', body)
-    assert len(roads) <= 1 and not any("research/earnings" in x for x in re.findall(r'href="([^"]*)"', body)), (name, "売上シミュレーションへの道は1本", roads)
+    assert len(roads) <= 1 and not any("research/earnings" in x for x in re.findall(r'href="([^"]*)"', body)), (name, "売上ラボへの道は1本", roads)
     return roads
 
 

@@ -8,7 +8,7 @@
 
 画面の形: 左の道（tabs）＋条件の板（board）＋結果（div.sim-res）。横767以下は、結果が上・条件は下からの引き出し（dock が開く）。
 ここが持つ物（読むのは作業域の column56/台本/c56build.py・sim_ui.py・c56_research.py）:
-  NAME                 見せる名前。元は scripts/data/sim_name.json（替えるのは scripts/sim_name.py set …）
+  NAME                 見せる名前。元は scripts/lab_name.py
   tabs(lang, cur)      道（道具5枚＋「この計算について」3枚）。横1024以上は左の縦の帯・下は上の横の帯（見た目は sim.css だけで替わる）
   board(lang, inner)   条件の板と、スマホの下の帯
   tool(lang, d, ...)   ①「試算する」。最新の月・全部の市場の数で焼く（JavaScript が動かない時はこの絵がそのまま見える）
@@ -41,9 +41,8 @@ COL = ["#257de0", "#00b894", "#f47230", "#4a4a4a", "#0E7490"]
 C0, C1 = (0xF9, 0xE3, 0xF0), (0xB0, 0x24, 0x7E)     # 売上の合計の色の薄い端・濃い端（地図）
 NET = "#B0247E"                                       # 手元に残る額の棒（市場に分けない額＝売上の合計の色）
 BASE_PATH = {"ja": "/column-bess-earnings", "en": "/en/column-bess-earnings", "zh": "/zh-column-bess-earnings"}
-with open(os.path.join(ROOT, "scripts/data/sim_name.json"), encoding="utf-8") as _fh:
-    NAMES = json.load(_fh)
-NAME = {k: v["name"] for k, v in NAMES.items()}
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from lab_name import NAME  # noqa: E402  見せる名前の元
 HOME = {"ja": ("ホーム", "/"), "en": ("Home", "/en"), "zh": ("首页", "/zh")}
 MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 

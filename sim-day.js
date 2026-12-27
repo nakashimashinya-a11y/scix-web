@@ -127,7 +127,7 @@
           cnt[k] = cnt[k] || {}; cnt[k][q] = (cnt[k][q] || 0) + 1;
         }
         lab += '<i class="' + (wcls(x.d, x.hol) + (r === j ? ' on' : '')).trim() + '">' + esc(dt(x.d, C.gday)) + '</i>';
-        bar += '<i' + (r === j ? ' class="on"' : '') + '><s style="width:' + fx(Math.max(v[r], 0) / mx * 100) + '%"></s><b>' + esc(dayVal(v[r])) + '</b></i>';
+        bar += '<i' + (r === j ? ' class="on"' : '') + '><s style="--w:' + (Math.max(v[r], 0) / mx).toFixed(3) + '"></s><b>' + esc(dayVal(v[r])) + '</b></i>';
       });
       for (q in seg) g += '<path fill="' + q + '" d="' + seg[q] + '"/>';
       ord = C.pc.concat([C.cd, C.cc, C.ci]);

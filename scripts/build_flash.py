@@ -60,7 +60,7 @@ BASE = bmd.BASE
 SRC = os.environ.get("SCIX_FLASH_JSON", os.path.join(os.path.expanduser("~"), ".openclaw", "workspace", "state", "market_flash", "latest.json"))
 FIG_SRC = os.path.join(os.path.dirname(SRC), "figs")     # <言葉>/<名前>.svg（数字と同じ回に bin/market_flash.py が描く）
 # 役割の分け（2026-12-27 中島「リサーチとシュミレーション。…役割分けたほうがスッキリするよね」）: この頁は「市場の値段」だけ（円/kW・30分、円/kWh、%、MW）。
-# 蓄電所1基の売上の額（万円）と、管区ごとの売上の地図は「売上シミュレーション」（/column-bess-earnings とその下）だけに置き、ここには道を1本だけ付ける（earn_road）。
+# 蓄電所1基の売上の額（万円）と、管区ごとの売上の地図は「売上ラボ」（/column-bess-earnings とその下）だけに置き、ここには道を1本だけ付ける（earn_road）。
 EARN_DAY = {"ja": "/column-bess-earnings-day", "en": "/en/column-bess-earnings-day"}
 FIG_NAMES = ["e1", "e2", "e3", "e4", "e5", "e6", "j1", "j2", "j3", "j4", "j5"]   # 頁に出す順＝図1〜図11（需給調整市場が先）
 FOUR = ["北海道", "東京", "関西", "九州"]               # 図の線に出す4エリア（月号と同じ）
@@ -91,7 +91,7 @@ JEPX_URL = "https://www.jepx.jp/"
 EPRX_URL = "https://www.eprx.or.jp/information/results.php"
 
 def moved_js(lang):
-    """売上の地図の段（#c56map・#fl-c56m・#fl-band）は 2026-12-27 に売上シミュレーションの「1日」へ移した。その印の付いた昔のリンクで開いた人を、そこへ送る。"""
+    """売上の地図の段（#c56map・#fl-c56m・#fl-band）は 2026-12-27 に売上ラボの「1日」へ移した。その印の付いた昔のリンクで開いた人を、そこへ送る。"""
     return ("<script>(function(){function g(){if(/^#(c56map|fl-c56m|fl-band)$/.test(location.hash))location.replace('%s');}g();window.addEventListener('hashchange',g);})();</script>\n" % EARN_DAY[lang])
 
 
@@ -4149,7 +4149,7 @@ def cmp_legend(lang, labs, ratio, has_t=True, has_w=True, compact=False):
 
 
 def panel(title, hint, body):
-    """操作盤の箱（濃紺の頭・白い中身）。見た目は theme.css の sim-panel（売上シミュレーションと同じ部品）＋ EZ_CSS の .fl-pn。台本が動かない時は出さない。
+    """操作盤の箱（濃紺の頭・白い中身）。見た目は theme.css の sim-panel（売上ラボと同じ部品）＋ EZ_CSS の .fl-pn。台本が動かない時は出さない。
     2026-12-27 中島「全体的に地味な部品で全然わからない…解析ツールのボタンとして配置してくれ」。"""
     return '<div class="sim-panel fl-pn"><div class="sim-panel-h"><b>%s</b><span>%s</span></div><div class="sim-panel-b">%s</div></div>' % (esc(title), esc(hint), body)
 
@@ -5232,7 +5232,7 @@ def sec_easy(d, lang, L, latest_issue, data, hm):
     p.append('<div class="fl-ez-chart" id="ez-chart"><p class="md-note">%s</p></div>' % esc(
         "この図は、ページの中のプログラム（JavaScript）が描きます。" if J else "This chart is drawn by a script on the page."))
     p.append('<div class="fl-ez-lg" id="ez-lg"></div>')
-    p.append(earn_road(lang))                           # 売上シミュレーションへの道は、この頁でここ1本だけ
+    p.append(earn_road(lang))                           # 売上ラボへの道は、この頁でここ1本だけ
     try:                                                # 「ひと目で」と「くわしく」の間の段（2026-12-25 中島「間ぐらいの感じが良いよね」）。作れない日は、この段だけ抜く
         mid = flash_mid.section(d, lang, codes, ez["short"])
     except Exception as ex:  # noqa: BLE001
@@ -5274,7 +5274,7 @@ def sec_easy(d, lang, L, latest_issue, data, hm):
 
 
 def earn_road(lang):
-    """9つの管区を並べる図の後ろに置く、売上シミュレーション（1日の頁）への道1本。額も地図も付けない（2026-12-27 役割の分け）。"""
+    """9つの管区を並べる図の後ろに置く、売上ラボ（1日の頁）への道1本。額も地図も付けない（2026-12-27 役割の分け）。"""
     J = lang == "ja"
     return '<p class="fl-road"><a data-cta="flash-earn-day" data-cta-target="earn-day" href="%s"><span>%s</span><b>%s</b></a></p>' % (
         EARN_DAY[lang], esc("この値段で、2MW の蓄電所はいくら稼いだ？" if J else "At these prices, how much did a 2MW battery earn?"),
@@ -5635,7 +5635,7 @@ def render(d, lang, modified, latest_issue, figs, outlook=True):
     toc = "".join('<li><a class="fl-t" href="#%s"><b>%d</b>%s</a></li>' % (sid, i, esc(heads[sid][1])) for i, (sid, _h) in enumerate(parts, 1))
     chips_html = '  <ul class="fl-chips" id="asof-top">%s</ul>\n  <ul class="fl-toc" aria-label="%s">%s</ul>\n' % (
         "".join("<li>%s</li>" % c for c in chips), esc("このページの段" if J else "Sections on this page"), toc)
-    # 頭のひと言: この頁は「市場の値段」の頁（1文・2026-12-27。蓄電所1基の売上は売上シミュレーション）
+    # 頭のひと言: この頁は「市場の値段」の頁（1文・2026-12-27。蓄電所1基の売上は売上ラボ）
     if J:
         is_ = "電気の市場の値段が、いまいくらか、これから1週間どう動きそうかを、毎日出すページです。" if sv else "電気の市場の値段が、いまいくらかを、毎日出すページです。"
     else:

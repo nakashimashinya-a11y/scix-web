@@ -161,7 +161,7 @@ if [ "$DRY_RUN" != "1" ] && [ "$FAST_REMOVE" != "1" ] && [ -f "$BD_TOOL" ] && [ 
   fi
 fi
 
-# 管区ごとの、蓄電所の毎月の売上（「売上シミュレーション」の道具の元 research/earnings/data.json・2026-12-13 中島「各管区で毎月の平均的な売上を確認・比較できるところを作って」）。
+# 管区ごとの、蓄電所の毎月の売上（「売上ラボ」の道具の元 research/earnings/data.json・2026-12-13 中島「各管区で毎月の平均的な売上を確認・比較できるところを作って」）。
 # 頁 /research/earnings は 2026-12-27 に /column-bess-earnings へ送った（頁は無い）。ここで出すのは data.json の1つだけ。
 # 作業域の area_benchmark.py が毎朝 08:20 に前の月の控え（state/area_benchmark/<月>.json）を作る。ここでは、控えがあって頁の data.json に
 # まだ無い月だけを area_earnings_combos.py で作って足し（道具の控えと一致しない月は足さない＝rc 1）、検査を通して出す。
