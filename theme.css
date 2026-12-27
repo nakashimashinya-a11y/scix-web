@@ -1692,13 +1692,11 @@ html body .strength-card>a{margin-top:12px}
 html body .hero-self>a{margin-bottom:8px}
 html body .bt-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 /* 記事の頭の更新日が次の行に送られた時、行の頭の「｜」を出さない（続いている時は今までどおり出る） */
-html body .article-header:not(.sim-top) .header-meta{clip-path:inset(-40px -100vw -40px 0)}
-html body .article-header:not(.sim-top) .header-date:has(+.header-upd){margin-right:1.3em}
-html body .article-header:not(.sim-top) .header-date+.header-upd{margin-left:-1.3em}
-html:lang(en) body .article-header:not(.sim-top) .header-date:has(+.header-upd){margin-right:.52em}
-html:lang(en) body .article-header:not(.sim-top) .header-date+.header-upd{margin-left:-.52em}
-/* とても狭い画面（英語・350px まで）で更新日が次の行に送られた時、行の頭の縦線を出さない */
-@media(max-width:350px){html:lang(en) body .sim-top .header-upd{margin-left:-.75em;clip-path:inset(0 0 0 .45em)}}
+html body .article-header .header-meta{clip-path:inset(-40px -100vw -40px 0)}
+html body .article-header .header-date:has(+.header-upd){margin-right:1.3em}
+html body .article-header .header-date+.header-upd{margin-left:-1.3em}
+html:lang(en) body .article-header .header-date:has(+.header-upd){margin-right:.52em}
+html:lang(en) body .article-header .header-date+.header-upd{margin-left:-.52em}
 /* 頁の中の行き先の札（報道資料室・ナレッジの入口・連載のタブ） */
 html body .container ul.nr-toc{gap:9px 9px!important}
 html body .container ul.nr-toc a{display:inline-flex!important;align-items:center;min-height:44px;box-sizing:border-box;padding:6px 14px!important;border:2px solid #7EA2EE!important;border-radius:12px!important;background:#fff;box-shadow:0 3px 0 rgba(29,78,216,.16);color:#1D4ED8!important;font-size:14px!important;line-height:1.4;font-weight:800;text-decoration:none!important}
