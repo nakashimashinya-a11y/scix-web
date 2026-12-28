@@ -548,7 +548,7 @@
             if (timer) clearTimeout(timer);
             settled = true;
             try { if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_type: 'sell', intent: 'seller', lead_type: personaField.value, page_lang: (document.documentElement.lang || 'ja'), transport_type: 'beacon' }); } catch (_) {}
-            intake.sent();   // お礼の頁へ、番号・写し・お返事の宛先を渡す（/intake.js）
+            intake.sent(resp);   // お礼の頁へ、番号・写し・お返事の宛先・控えのメールが出たかを渡す（/intake.js）
             window.location.href = '/thanks?intent=seller';
           } else {
             throw new Error('response');

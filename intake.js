@@ -435,6 +435,7 @@
       }
       var batch = uploader && uploader.batch ? uploader.batch() : null;
       if (batch) data.upload_batch = batch;
+      data._lang = lang;   // 控えのメールの言葉
       if (window.ScixKeep) data['受付番号'] = window.ScixKeep.no();   // お礼の頁に出す番号と同じ。当社に届く通の本文に出る
       return data;
     }
@@ -500,12 +501,12 @@
     var kept = null;
     function keep(skip) { if (window.ScixKeep && form) kept = window.ScixKeep.draft(form, { lang: lang, skip: skip }); }
     /* 送れた後: 控えを消し、お礼の頁へ番号・写し・お返事の宛先を渡す（このタブの中だけ） */
-    function sent() {
+    function sent(result) {
       try { if (form && form.elements.email) sessionStorage.setItem('scix_reply_to', form.elements.email.value.trim()); } catch (e) { /* 宛先が出ないだけ */ }
       if (!window.ScixKeep || !form) return;
       var rows = window.ScixKeep.lines(form, labels);
       if (gridSet.value && !gridSet.disabled) rows.push([t.grid, t.grids[GRID.indexOf(gridSet.value)]]);
-      window.ScixKeep.sent(rows, uploader && uploader.files ? uploader.files().filter(function (f) { return f.state !== 'error'; }).length : 0);
+      window.ScixKeep.sent(rows, uploader && uploader.files ? uploader.files().filter(function (f) { return f.state !== 'error'; }).length : 0, !!(result && result.receipt === true));
       if (kept) kept.clear();
     }
 
