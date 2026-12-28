@@ -7,7 +7,7 @@
 ④媒体で紹介された記事 ⑤経歴 ⑥取材・寄稿・講演の頼み方。
 
 手で写しを増やさない（同じ元から出す）:
-  - ④は報道資料室と同じ scripts/data/newsroom/media.json（build_newsroom.py の media_entries）。
+  - ④は報道資料室と同じ scripts/data/newsroom/media.json（build_newsroom.py の media_entries）の、編集部の記事（kind が article）だけ。発表の掲載は出さない。
   - ⑤の年表と研究業績は、その言葉の会社案内（/company・/en/company・/zh-company）の「代表略歴」の段から、作るたびに読む（会社案内と食い違わない）。
   - ⑥の窓口は報道資料室（build_newsroom.py の L の ct_line・ct_form）と同じ。中国語は報道資料室が無いので、中国語のお問い合わせと英語の報道資料室へ。
   - 構造化データの Person は、会社案内の Organization.founder（@id https://www.scix.co.jp/company#shinya-nakashima）をそのまま使い、
@@ -289,7 +289,7 @@ def person_ld(lg: str) -> dict:
 
 def media_html(lg: str) -> str:
     e = lambda s: html.escape(s, quote=True)  # noqa: E731
-    rows = NR.media_entries(NR.load_media())
+    rows = [x for x in NR.media_entries(NR.load_media()) if x.get("kind", "article") == "article"]
     lis = []
     for x in rows:
         xl = "en" if x.get("lang") == "en" else "ja"
