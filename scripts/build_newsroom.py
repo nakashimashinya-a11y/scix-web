@@ -53,7 +53,7 @@
     python3 scripts/build_newsroom.py media-add --outlet "媒体の名前" --date 2026-12-10 --kind article \
         --url https://…（媒体の頁の住所） --title "題（媒体の頁の字のまま）" --release <元になった当社の発表の id>
   - 行は scripts/data/newsroom/media.json に持つ: id, date, outlet, title, url, release, lang（英語だけ）, allow, kind。
-    kind は "article"（媒体の記者・編集部が書いた記事）か "carried"（当社の発表がそのまま載った掲載）。kind の無い行は article と読む。
+    kind は "article"（媒体の記者・編集部が書いた記事）か "carried"（当社の発表が、そのまま、または短く書き直されて載った掲載。発表を機械などで書き直して載せる Dellows News もこちら）。kind の無い行は article と読む。
     release は元の発表の id。編集部の記事で1つに決められない時だけ省ける。
   - rows.json は id の無い行の配列（id はこの命令が付ける）。媒体の頁は、探す側がもう読んで確かめた物として読み直さない。
     同じ住所の行がもう在れば、題か日が変わった時だけ書き換える（id は変えない）。受けなかった行は訳を1行ずつ出し、残りは足す。
@@ -105,7 +105,7 @@ MEDIA_KINDS = ("article", "carried")                                   # 編集�
 MEDIA_SHOW = 3                                                         # 媒体ごとの段で、畳まずに見せる行の数
 # 媒体の名前の表（表記ゆれ・英語の頁での名前・並びの順は、ここ1か所）。
 # (頁に出す名前, 英語の頁に出す名前, 段の住所の字, 段の組, ホスト, ほかの書き方)。
-# 段の組＝1 全国紙と通信社（この表の順に頭へ並ぶ）・2 専門の媒体と地方の新聞・3 そのほか（ポータル・発表を機械で書き直して載せる所）。
+# 段の組＝1 全国紙と通信社（この表の順に頭へ並ぶ）・2 専門の媒体と地方の新聞・3 そのほか（ポータル・発表を書き直して載せる所）。
 # 共同通信はホストを書かない（配信の会社「共同通信PRワイヤー」の頁を、通信社の名前で出さないため）。
 # ホストが当たれば名前の書き方によらずその媒体に寄せる（1つのホストに別の媒体が同居する所は、ホストを書かずに名前で寄せる）。表に無い媒体は、行の名前のまま出る。
 OUTLET_NAMES = (
@@ -184,7 +184,7 @@ L = {
         read="{}で読む ↗", related="関係する頁を見る →", ja_only="", en_only="英語", list_name="サイエンスエックスのプレスリリース",
         none="まだありません。",
         med_h="メディアでの紹介",
-        med_lead="「編集部の記事」は、当社の発表をもとに媒体が書いた記事です。「当社の発表の掲載」は、当社の発表がそのまま載った頁です。題を押すと、媒体の頁が開きます。",
+        med_lead="「編集部の記事」は、当社の発表をもとに媒体が書いた記事です。「当社の発表の掲載」は、当社の発表が、そのまま、または短く直して載った頁です。題を押すと、媒体の頁が開きます。",
         med_top="当社の発表が載った媒体", med_kind={"article": "編集部の記事", "carried": "当社の発表の掲載"}, med_n={"article": "編集部の記事 {}本", "carried": "当社の発表の掲載 {}本"}, med_last="最新 {}",
         med_more="ほか{}本を見る", med_src="元の発表 →", med_src_en="元の発表 →", med_lang={"ja": "", "en": "英語"},
         co_h="会社概要", co_more=("会社案内を見る →", "/company"),
@@ -250,7 +250,7 @@ L = {
         read="Read on {} (Japanese) ↗", read_en="Read on {} ↗", related="Related page →", ja_only="In Japanese", en_only="",
         none="None yet.",
         med_h="In the media",
-        med_lead="“Outlet's article” means the outlet wrote it from our release. “Our release, carried” means the page carries our release as it is. Each title opens the page on the outlet's site.",
+        med_lead="“Outlet's article” means the outlet wrote it from our release. “Our release, carried” means the page carries our release, in full or in a shortened form. Each title opens the page on the outlet's site.",
         med_top="Outlets that have carried our releases", med_kind={"article": "Outlet's article", "carried": "Our release, carried"}, med_n={"article": "{} written by the outlet", "carried": "{} carrying our release"}, med_last="Latest: {}",
         med_more="Show {} more", med_src="Our release (Japanese) →", med_src_en="Our release →", med_lang={"ja": "Japanese", "en": ""},
         list_name="Press releases from ScienceX",
