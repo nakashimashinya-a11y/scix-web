@@ -151,6 +151,11 @@
   ],
   "redirects": [
     {
+      "source": "/files/scix-nda-template.docx",
+      "destination": "/files/forms/himitsu-hoji-keiyakusho.docx",
+      "permanent": true
+    },
+    {
       "source": "/column-bess-tax-basics-markets",
       "destination": "/column-bess-tax-basics-holding",
       "permanent": true

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""書式（Word・Excel）の1頁目を小さい絵にして img/forms/p/<名>.webp に置く。棚と書式の頁が使う。
+"""書式（Word・Excel・PowerPoint・PDF）の1頁目を小さい絵にして img/forms/p/<名>.webp に置く。棚と書式の頁が使う。
 
 build_templates.py が書く時に、足りない物・元が変わった物だけを自動で作る（この Mac だけ。Office を PDF にする道具 office_pdf.py と pdftoppm・cwebp が要る）。
 道具の無い所（GitHub の検査など）では何もしない。絵の無い書式は、頁では種類だけの紙の絵になる。
@@ -28,9 +28,9 @@ PY, TOOL = os.path.expanduser("~/.openclaw/bin/python3"), os.path.expanduser("~/
 
 
 def base(path: str) -> str:
-    """絵の名前。同じ名前の Excel が横に在る Word は「-word」を付ける（1つの絵を2点が取り合い、組み直すたびに入れ替わらないように）。"""
+    """絵の名前。同じ名前の Excel・PDF が横に在る Word は「-word」を付ける（1つの絵を2点が取り合い、組み直すたびに入れ替わらないように）。"""
     b, x = os.path.splitext(os.path.basename(path))
-    return b + "-word" if x == ".docx" and os.path.isfile(os.path.join(ROOT, os.path.dirname(path), b + ".xlsx")) else b
+    return b + "-word" if x == ".docx" and any(os.path.isfile(os.path.join(ROOT, os.path.dirname(path), b + y)) for y in (".xlsx", ".pdf")) else b
 
 
 def manifest() -> dict:
@@ -83,6 +83,21 @@ def face(pngs: list, out: str) -> bool:
     return True
 
 
+def slides(pngs: list, out: str) -> bool:
+    """PowerPoint は横長なので、頭の2枚を縦に並べて全部見せる（左の上だけを切り出すと、何の紙か分からない）。"""
+    from PIL import Image
+    if not pngs:
+        return False
+    page, y = Image.new("RGB", (360, 425), "#E8EDF5"), 6
+    for f in pngs[:2]:
+        im = Image.open(f).convert("RGB")
+        im = im.resize((348, max(1, round(348 * im.height / im.width))), Image.LANCZOS)
+        page.paste(im, (6, y))
+        y += im.height + 8
+    page.save(out)
+    return True
+
+
 def make(paths: list, pdf_dir: str = "") -> list:
     """足りない物を作り、作れなかった物を返す。pdf_dir に <名>.pdf が在れば使う。"""
     todo = stale(paths)
@@ -107,13 +122,13 @@ def make(paths: list, pdf_dir: str = "") -> list:
                     subprocess.run([PY, TOOL, os.path.join(ROOT, p), "--outdir", t], capture_output=True)
                     pdf = os.path.join(t, os.path.splitext(os.path.basename(p))[0] + ".pdf")
             if os.path.isfile(pdf):
-                subprocess.run([pp, "-r", "110", "-png", "-f", "1", "-l", "4" if p.endswith(".xlsx") else "1", pdf, os.path.join(t, "p")], capture_output=True)
+                subprocess.run([pp, "-r", "110", "-png", "-f", "1", "-l", "4" if p.endswith(".xlsx") else "2" if p.endswith(".pptx") else "1", pdf, os.path.join(t, "p")], capture_output=True)
             pngs = sorted(glob.glob(os.path.join(t, "p-*.png")))
             if p.endswith(".xlsx") and len(pngs) > 1:   # 「使い方」のシートでなく、書き込む表を見せる
                 first = howto_first(os.path.join(ROOT, p))
                 txt = subprocess.run([shutil.which("pdftotext") or "true", "-l", "4", "-layout", pdf, "-"], capture_output=True, text=True).stdout.split("\f")
                 pngs = [x for i, x in enumerate(pngs) if not (first and i == 0) and (i >= len(txt) or not txt[i].strip().startswith("使い方"))] or pngs
-            ok = face(pngs, os.path.join(t, "o.png"))
+            ok = (slides if p.endswith(".pptx") else face)(pngs, os.path.join(t, "o.png"))
             ok = ok and not subprocess.run([cw, "-quiet", "-q", "72", os.path.join(t, "o.png"), "-o", os.path.join(OUT, b + ".webp")], capture_output=True).returncode
             return sha(p) if ok else ""
 

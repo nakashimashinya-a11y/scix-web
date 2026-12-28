@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""書式の頁の重み（必須・できれば・場合による）・場面の組・頭の帯・zip のフォルダの自己検査。ネットは使わず、頁も書かない。
+"""書式の頁の重み（必須・できれば・場合による）・場面の組・頭の帯・zip のフォルダ・契約書の類の枠の自己検査。ネットは使わず、頁も書かない。
 
     python3 scripts/selftest_templates.py     （CI では selftest_seo_tech.py が呼ぶ）
 """
 from __future__ import annotations
 
 import io
+import json
 import os
 import re
 import shutil
@@ -35,7 +36,7 @@ def run(ok) -> None:
     real = bt.DATA
     fs = [f["path"] for d in bt.load()[1] for f in d["files"]][:9]   # 本物の書式の住所だけを借りる（中身と重みは見ない）
     row = lambda i, *w: " | ".join((f"- {fs[i]}", f"書式{i}{os.path.splitext(fs[i])[1]}", f"何{i}") + w)  # noqa: E731
-    good = "\n".join(["## @mazu", f"- {fs[1]} | 無いと始まらない", "## @files", "### 使う前 | 最初の日に",
+    good = "\n".join(["## @mazu", f"- {fs[1]} | 無いと始まらない", f"- {fs[3]} | 終わりに要る", "## @files", "### 使う前 | 最初の日に",
                       row(0, "場合による", "農地がある時だけ"), row(1, "必須"), row(2, "できれば"), "### 使った後 | 終わった日に", row(3, "必須", "法律で要る"), row(4, "できれば")])
 
     with tempfile.TemporaryDirectory() as t:
@@ -52,10 +53,10 @@ def run(ok) -> None:
             out, errs = bt.build()
             page, hub = out["template-tochi.html"], out["templates.html"]
             ok(not errs and not bt.omomi_notes(d), "書式の重み: 正しいデータは指摘が無い" + "".join("／" + x for x in errs))
-            ok("この<b>1点</b>だけ" in page and "ほかに1点あります" in page and page.index('class="tp-mazu n1"') < page.index('class="tp-bar"'), "書式の重み: 頭の帯が先に出て、帯に無い必須の数も言う")
+            ok("この<b>2点</b>だけ" in page and page.index('class="tp-mazu n2"') < page.index('class="tp-bar"'), "書式の重み: 頭の帯が先に出て、必須と同じ数を言う")
             ok([f["omomi"] for f in d["files"]] == ["必須", "できれば", "場合による", "必須", "できれば"], "書式の重み: 組の中は 必須→できれば→場合による")
             ok(page.count("<h3>使う前<span>3点</span></h3>") == 1 and '△ 場合による</i><em>農地がある時だけ</em>' in page, "書式の重み: 組の見出しと、札の横の条件が出る")
-            ok('<span class="tp-1st">まずこれだけ 1点</span>' in hub and hub.count('<span class="tp-m ') == 5, "書式の重み: 棚に「まずこれだけ」と、名前の一覧の印が出る")
+            ok('<span class="tp-1st">まずこれだけ 2点</span>' in hub and hub.count('<span class="tp-m ') == 5, "書式の重み: 棚に「まずこれだけ」と、名前の一覧の印が出る")
             z = out["files/forms/tochi-all.zip"]
             info = zipfile.ZipFile(io.BytesIO(z)).infolist()
             ok({i.filename.split("/")[0] for i in info} == {"1_必須", "2_できれば", "3_場合による"} and all(i.flag_bits & 0x800 for i in info) and len(info) == 5,
@@ -85,13 +86,44 @@ def run(ok) -> None:
             put(good + "\n## 開いた章\n見える字\n")
             ok(not re.search(r"tp-(fold|motto|in)\b", bt.build()[0]["template-tochi.html"]), "書式の畳む段: @motto の無い頁は前と同じ形")
 
+            # 契約書の類の頁（_hub.json の quiet）: 頭の注意書きは枠・当社の宣伝は出さない
+            hub_path = os.path.join(t, "_hub.json")
+            keep = open(hub_path, encoding="utf-8").read()
+            plain = bt.build()[0]["template-tochi.html"]
+            ok("data-quiet>" not in plain and 'class="tp-yomu"' not in plain and "dealroom.scix.co.jp" in plain, "書式の契約書の類: ほかの頁は、足もとの案内も形も前と同じ")
+            h = json.loads(keep)
+            h["quiet"] = ["template-tochi"]
+            with open(hub_path, "w", encoding="utf-8") as fh:
+                json.dump(h, fh, ensure_ascii=False)
+            put("## @lead\n1行の説明。はじめに読んでください。一般的な見本です。弁護士に確かめてください。\n" + good)
+            out, errs = bt.build()
+            page = out["template-tochi.html"]
+            ok(not errs and '<html lang="ja" data-quiet>' in page and '<p class="header-desc">1行の説明。</p>' in page and page.count("<li>一般的な見本です。</li>") == 1
+               and page.index('class="tp-yomu"') < page.index('class="tp-mazu'), "書式の契約書の類: 注意書きが、落とす物より前の枠に1文ずつ出る" + "".join("／" + x for x in errs))
+            ok(not bt.MKT_RX.search(page) and 'href="/contact"' in page and 'href="/company"' in page, "書式の契約書の類: 市場・売買の行き先が無く、会社とお問い合わせは残る")
+            put(good)
+            ok(any("注意書きが無い" in x for x in bt.build()[1]), "書式の契約書の類: 注意書きの無い頁は止める")
+            put("## @lead\nはじめに読んでください。見本です。\n" + good + "\n## @market\n- [蓄電所マーケット](https://dealroom.scix.co.jp/)\n")
+            ok(any("宣伝の行き先" in x for x in bt.build()[1]), "書式の契約書の類: 宣伝の段（@market）は止める")
+            with open(hub_path, "w", encoding="utf-8") as fh:
+                fh.write(keep)
+
+            ok(bt.split_who("自治体、銀行・リース") == ["自治体", "銀行・リース"] and bt.split_who("事業者・購入者") == ["事業者", "購入者"], "書式の使う人: 「銀行・リース」は1つの組")
+            sl = {"path": "files/forms/x.pptx", "ext": ".pptx", "omomi": ""}
+            ok(bt.pic(sl).endswith("<u class=p>PowerPoint</u></span>"), "書式の種類: PowerPoint の札")
+            gs = {x["who"]: x for x in json.loads(keep)["groups"]}
+            ok(all(os.path.isfile(os.path.join(bt.ROOT, "img/forms", f"hito-{x['id']}.svg")) for x in gs.values())
+               and all(os.path.isfile(os.path.join(bt.ROOT, "img/forms", f"dan-{i}.svg")) for i in range(1, len(json.loads(keep)["stages"]) + 1)), "書式の棚: 使う人と段の絵が全部在る")
+
             many = "\n".join(row(i, "できれば") for i in range(8))
             bad = [
                 (good.replace("| 必須 |", "| 絶対 |"), "3つだけ", "決まりに無い重みの言葉"),
                 (good.replace(" | 農地がある時だけ", ""), "どんな時かが無い", "条件の無い「場合による」"),
                 (good.replace("- %s | 無いと" % fs[1], "- files/forms/nai.docx | 無いと"), "@files に無い", "@mazu の物が無い"),
                 (good.replace(" | 無いと始まらない", ""), "なぜ要るかが無い", "@mazu に訳が無い"),
-                ("## @mazu\n" + "\n".join(f"- {x} | 訳" for x in fs[:5]) + "\n## @files\n### 前 | 前に\n" + "\n".join(row(i, "必須") for i in range(5)), "4点まで", "@mazu が5点"),
+                ("## @mazu\n" + "\n".join(f"- {x} | 訳" for x in fs[:6]) + "\n## @files\n### 前 | 前に\n" + "\n".join(row(i, "必須") for i in range(6)), "5点まで", "@mazu が6点"),
+                (good.replace(f"- {fs[3]} | 終わりに要る\n", ""), "合わない", "必須なのに「まずこれだけ」に無い物"),
+                (good.replace(f"- {fs[1]} | 無いと始まらない\n- {fs[3]} | 終わりに要る", f"- {fs[3]} | 終わりに要る\n- {fs[1]} | 無いと始まらない"), "合わない", "「まずこれだけ」と必須の並びの違い"),
                 ("## @files\n### 前 | 前に\n" + many, "7点まで", "1つの組が8点"),
                 ("## @files\n" + many, "7点まで", "重みはあるが組が無いまま8点"),
                 (good.replace("## @files\n", "## @files\n" + row(5, "必須") + "\n"), "の前に、落とす物が", "組の前に点がある"),

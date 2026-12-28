@@ -60,15 +60,20 @@
     (/^\/(en\/)?contact$|^\/zh-contact$/.test(path) && (/[?&]type=sell(&|$)/.test(window.location.search) || window.location.hash === '#sell')) ||
     (/^\/(en\/)?thanks$|^\/zh-thanks$/.test(path) && /[?&]intent=seller(&|$)/.test(window.location.search));
   if (SELLER_VIEW) document.documentElement.setAttribute('data-scix-seller', '1');
+  // 2026-12-27: 契約書のひな形の類の頁（<html data-quiet>・scripts/build_templates.py が付ける）は、上の帯・足もとの帯の市場・売買・登録の行き先と、スマホの固定のボタンを出さない（無料のひな形から有償のサービスへ誘わない）
+  var QUIET = document.documentElement.hasAttribute('data-quiet');
   function sellerScrub(root) {
-    if (!SELLER_VIEW || !root) return;
+    if (!root || !(SELLER_VIEW || QUIET)) return;
     var drop = function (el) { if (el && el.parentNode) el.parentNode.removeChild(el); };
     var els = root.querySelectorAll('.scix-mg, .scix-nav-sep, .scix-auth, .scix-auth-m, .scix-ft-mg, .scix-ft-auth');
     for (var i = 0; i < els.length; i++) drop(els[i]);
     var as = root.querySelectorAll('a[href*="dealroom.scix.co.jp"]');
     for (var j = 0; j < as.length; j++) drop(as[j].parentNode && as[j].parentNode.nodeName === 'LI' ? as[j].parentNode : as[j]);
+    if (QUIET) { var side = root.querySelectorAll('.scix-ft-col.is-buy, .scix-ft-col.is-sell'); for (var q = 0; q < side.length; q++) drop(side[q]); }
     var cols = root.querySelectorAll('.scix-ft-col');   // 中身が無くなった列は出さない
     for (var k = 0; k < cols.length; k++) if (!cols[k].querySelector('a')) drop(cols[k]);
+    var grid = root.querySelector('.scix-ft-cols');
+    if (QUIET && grid) grid.className = 'scix-ft-cols n' + Math.max(grid.children.length, 2);
   }
   // trailingSlash is false, so '/en/' would cost a 308 on every EN page.
   var logoHref = isZh ? '/zh' : (isEn ? '/en' : '/');
@@ -148,6 +153,10 @@
     '/* === ScienceX Header Reset === */',
     '.scix-header,.scix-header *,.scix-header *::before,.scix-header *::after{margin:0;padding:0;box-sizing:border-box}',
 
+    // 英字の代わりの字（端末の物・2026-12-27）: Google の字が届くまでの間・届かない所では、英字が次の Hiragino Sans に落ちて1割広くなり、英語の頁の 1200〜1360px で「Contact」がログインの印の下に潜った。幅の近い字を先に当てる。
+    '@font-face{font-family:"scix-latin";font-weight:400 600;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");unicode-range:U+0000-024F,U+2000-206F}',
+    '@font-face{font-family:"scix-latin";font-weight:700 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold");unicode-range:U+0000-024F,U+2000-206F}',
+
     '/* === Body offset for fixed header === */',
     'body{padding-top:52px!important}',
 
@@ -158,7 +167,7 @@
     '  background:#fff;',
     '  z-index:9999;',
     '  border-bottom:2px solid #1F2A48;',
-    '  font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;',
+    '  font-family:"Noto Sans JP","scix-latin","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;',
     '  font-feature-settings:"palt" 1;',
     '}',
 
@@ -294,6 +303,8 @@
     '  width:28px;height:20px;position:relative;z-index:10002;',
     '  flex-shrink:0;',
     '}',
+    '/* 押せる所は、見た目（28×20）より広い 44×44。右へ多めに広げ、左どなり（国旗・「売り案件」）には重ねない（2026-12-27） */',
+    '.scix-header-burger::after{content:"";position:absolute;left:-4px;right:-12px;top:-12px;bottom:-12px}',
     '.scix-header-burger span{',
     '  display:block;position:absolute;left:0;width:100%;height:2px;',
     '  background:#1F2A48;border-radius:2px;',
@@ -542,7 +553,7 @@
     '\n@media(max-width:479px){.scix-header.has-hl .scix-lang a{padding:4px 5px}.scix-header.has-hl .scix-flag{width:24px;height:16px}.scix-header.has-hl a.scix-hl{height:28px;margin-right:10px;padding:0 8px;font-size:12px}}' +
     '\n@media(max-width:389px){.scix-header.has-hl .scix-lang a{padding:4px}.scix-header.has-hl .scix-flag{width:22px;height:15px}}' +
     '\n@media(max-width:374px){.scix-header.has-hl .scix-header-inner{padding:0 16px}}' +
-    '\n@media(max-width:359px){.scix-header.has-hl .scix-header-inner{padding:0 12px}.scix-header.has-hl .scix-lang{margin-right:6px}.scix-header.has-hl .scix-lang a{padding:4px 3px}.scix-header.has-hl .scix-flag{width:20px;height:13px}.scix-header.has-hl a.scix-hl{margin-right:8px;padding:0 5px;font-size:11px}}';
+    '\n@media(max-width:359px){.scix-header.has-hl .scix-header-inner{padding:0 12px}.scix-header.has-hl .scix-lang{margin-right:6px}.scix-header.has-hl .scix-lang a{padding:4px 3px}.scix-header.has-hl .scix-flag{width:20px;height:13px}.scix-header.has-hl a.scix-hl{margin-right:8px;padding:0 5px;font-size:11px}.scix-header.has-hl a.scix-hl::after{right:-3px}}';
   // 2026-11-23 ログインの持ち越し（中島「サイエンスのTOPに行くとログアウトする仕様はおかしい。ログインしたままにして。」・中身は下の 2b）:
   // 蓄電所マーケットにログイン中の人は、上の帯・畳んだメニュー・下の帯の「ログイン」「無料で登録」を、人の印（頭文字）と名前・ログアウトに替える。
   // 印（localStorage）がある間（data-mkt-signed="guess"）は「ログイン」「無料で登録」を見えなくし（幅は保つ）、答えで決め直す。登録を促す一行（.hm-pr）と一覧の帯（tr.pj-band）はログイン中は出さない。
@@ -1019,7 +1030,7 @@
 
   // Floating contact CTA (mobile only; hidden on the contact/sell-form/thanks pages themselves)
   // 売主向けのページ（案件・権利を売る話）だけ、売却査定のフォームへ直行させる。
-  if (!/contact|sell-form|thanks|request$|^\/sourcing$/.test(path)) {
+  if (!QUIET && !/contact|sell-form|thanks|request$|^\/sourcing$/.test(path)) {
     var isSellPage = ['/partners', '/column-transfer', '/column-options', '/column-pricing'].indexOf(path) !== -1;
     var fcta = document.createElement('a');
     fcta.className = 'scix-float-cta';
@@ -2495,5 +2506,20 @@
   // 「こちらが主催する会議は必ず Zoom」（2026-08-23 決定）に反する。
   // 面談は問い合わせへの返信で候補日時を出して決める。各ページの予約ボタンも同時に削除した。
   // 復活させるときは Zoom 側の予約ページを用意してからにする。
+
+  // --------------- 7. Microsoft Clarity（画面のどこを押し、どこで帰ったかの記録・2026-12-27） ---------------
+  // LinkedIn のタグ（各頁の頭・入力のフォームの無い公開の頁・本番・自動操作と社内を除く）が読まれた頁でだけ読む＝同じ関所。CLARITY_ID が空の間は何も読まない。
+  // 名前・メールアドレスは渡さない（identify・set を呼ばない）。隠す設定は管理画面で Strict から始める。蓄電所マーケットの側は同じ番号を li-insight.js に置く。
+  var CLARITY_ID = 'zzndbub8cr';
+  function clarityTag() {
+    if (!/^[a-z0-9]{6,20}$/.test(CLARITY_ID) || window.clarity || !window._linkedin_partner_id) return;
+    document.documentElement.setAttribute('data-clarity-mask', 'true');   // 頁の字を全部伏せる（管理画面の設定に頼らない）
+    window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var c = document.createElement('script');
+    c.async = true; c.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+    document.head.appendChild(c);
+  }
+  // 頁の字が出た時に読む（絵まで待つと、すぐ帰った人が抜ける）。LinkedIn の側は先に登録した同じ合図で動くので、印はもう付いている。load は念のための2回目（2度は読まない）
+  if (document.readyState !== 'complete') { document.addEventListener('DOMContentLoaded', clarityTag); window.addEventListener('load', clarityTag); } else clarityTag();
 
 })();

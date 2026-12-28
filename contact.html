@@ -1171,7 +1171,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
              /用地|Land/i.test(_v) ? 'land' : 'other');
           if (window.gtag) gtag('event', 'generate_lead', { form_type: 'contact', intent: _intent, page_lang: (document.documentElement.lang || 'ja'), transport_type: 'beacon' });
         } catch (e) {}
-        intake.sent();   // お礼の頁へ、番号・写し・お返事の宛先を渡す（/intake.js）
+        intake.sent(result);   // お礼の頁へ、番号・写し・お返事の宛先・控えのメールが出たかを渡す（/intake.js）
         window.location.href = '/thanks?intent=' + encodeURIComponent(_intent || 'other');
       } else {
         throw new Error('response');

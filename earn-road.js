@@ -438,13 +438,13 @@
   // ---- 最初に選ぶ管区（無ければ -1＝全国）: 住所の印 → 頁の図に出ている管区 → この訪問で前に選んだ管区 → 全国 ----
   function areaOfSlug(v) { for (var i = 0; i < AREAS.length; i++) if (AREAS[i][0] === v) return i; return -1; }
   function pressedOf(list) { for (var i = 0; i < list.length; i++) if (list[i].getAttribute('aria-pressed') === 'true') return i; return -1; }
-  // 頁の図に出ている管区。図2（-areas）の管区の札・図（-day＝蓄電所の1日）の管区の札・毎朝の頁の「ひと目で」の管区の札（どれも決まった順に9つ）
+  // 頁の図に出ている管区。図2（-areas）の管区の札・図（-day＝蓄電所の1日）の管区の札・毎朝の頁の最初の画面の印（data-area）
   function figureArea() {
     if (PAGE === 'col') {
       var ar = document.querySelectorAll('#f56-year button.ar'), dy = document.getElementById('f56-day');
       return ar.length === AREAS.length ? pressedOf(ar) : dy && dy.hasAttribute('data-a') ? parseInt(dy.getAttribute('data-a'), 10) : -1;
     }
-    var on = document.querySelector('.fl-ez-area button[aria-pressed="true"]');
+    var on = document.querySelector('#fl-top[data-area]') || document.querySelector('.fl-pick button[aria-pressed="true"]');
     return on ? areaOfSlug(on.getAttribute('data-area')) : -1;
   }
   // COLUMN 56 の頁の間で、読み手が自分で選んだ管区（地図・図の札・帯の札・印つきのリンク）を持ち越す。この訪問の間だけ（sessionStorage＝タブを閉じれば消える・端末には残さない）。
@@ -485,7 +485,7 @@
       var map = document.getElementById('f56-map');
       if (map) {
         map.addEventListener('click', function (e) {
-          var t = e.target, g = t && t.closest ? t.closest('svg [data-i], .sim-row[data-i]') : null;   // 地図・①の道具の管区の棒
+          var t = e.target, g = t && t.closest ? t.closest('svg [data-i]') : null;   // 地図
           // 狭い幅の地図の行（g.nr）は、名前と額の間の空いた所を押すと行に当たらない＝押した高さの行を拾う
           if (!g && t && t.closest && t.closest('svg.c56nsvg')) {
             var rs = map.querySelectorAll('svg.c56nsvg g.nr[data-i]');
@@ -504,7 +504,7 @@
       var day = document.getElementById('f56-day');
       if (day && typeof window.MutationObserver === 'function') {
         var was = day.getAttribute('data-a'), picked = false;   // 読み手が板か地図を触った後の替わりだけ、持ち越す管区として覚える
-        ['click', 'change'].forEach(function (v) { day.addEventListener(v, function (e) { if (e.target && e.target.closest && e.target.closest('.dy-a,.sim-map [data-i]')) picked = true; }, true); });
+        ['click', 'change'].forEach(function (v) { day.addEventListener(v, function (e) { if (e.target && e.target.closest && e.target.closest('.sim-map [data-i]')) picked = true; }, true); });
         try {
           new window.MutationObserver(function () { var v = day.getAttribute('data-a'), i = parseInt(v, 10); if (v !== was) { was = v; if (i >= 0 && i < AREAS.length) set(i, picked); } }).observe(day, { attributes: true, attributeFilter: ['data-a'] });
         } catch (e) { /* 見られなくても帯はそのまま */ }
@@ -512,14 +512,13 @@
       return;
     }
     var pick = function (b) { var v = b.getAttribute('data-area'); if (v === 'all' || areaOfSlug(v) >= 0) set(v === 'all' ? -1 : areaOfSlug(v), true); };
-    var grp = document.querySelector('.fl-ez-area');
-    if (grp) grp.addEventListener('click', function (e) {
-      var b = e.target && e.target.closest ? e.target.closest('button[data-area]') : null;
-      if (b) pick(b);
-    });
-    // 「ひと目で」の図の枠を押した時・「くわしく見る」の中の管区の札や図で選んだ時も、帯が替わる（どれも札の群れの押されている札が替わる）
-    watch(grp, pick);
-    var more = document.querySelectorAll('.fl-pick');   // 左の板が無い形の頁（ひと目で見る段を作れなかった日）だけに在る
+    // 毎朝の頁の最初の画面は、選んでいる管区を箱の印 data-area に書く（地図・「全国」・「くわしく見る」の中のどれで選んでも、ここが替わる）
+    var top = document.getElementById('fl-top');
+    if (top && typeof window.MutationObserver === 'function') {
+      var had = top.getAttribute('data-area');
+      try { new window.MutationObserver(function () { var v = top.getAttribute('data-area'); if (v !== had) { had = v; pick(top); } }).observe(top, { attributes: true, attributeFilter: ['data-area'] }); return; } catch (e) { /* 見られない時は、下の札で */ }
+    }
+    var more = document.querySelectorAll('.fl-pick');   // 最初の画面を作れなかった日の頁
     for (var w = 0; w < more.length; w++) watch(more[w], pick);
   }
 

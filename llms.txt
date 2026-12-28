@@ -50,7 +50,7 @@
 - [蓄電所はどの市場で稼ぐか｜9つの管区の売上の中身｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-sources): 売上の中身は管区でちがい、2026年11月の稼ぎ頭の市場は9管区で3通りでした。需給調整市場・卸電力市場・容量市場の売上の中身を、管区ごとのグラフで見ます。
 - [蓄電所の売上の計算の確かめ｜実際に動いた蓄電所と比べる｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-actuals): 動いている4つの蓄電所の実績値を、当社の計算と並べて確かめました。7つの月のうち5つで、実際の売上は当社の計算より低くなりました。数字の扱いと出典も書きました。
 - [蓄電所の稼ぎが変わる予定と、どこに建てるか｜管区ごとの見通し｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-build): 国の機関の見通しで、これから10年に増える太陽光・風力と電気を使う量を、今の蓄電池と並べて管区ごとに見ました。買う前に確かめる、電線につなぐ条件も書きました。
-- [蓄電所の売上の計算のしくみ｜当社が使う4つの数式｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-skill): 申し込みの締め切りまでに分かる公表データだけで決め、市場で決まった値段で数え、料金を引いて手元に残る額と年数を出す式。蓄電所の売上の計算のしくみを、当社が使う4つの数式で見せます。
+- [蓄電所の売上の計算のしくみ｜当社が使う4つの数式｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-skill): 毎日の動きを締め切り前の公表データだけで決め、市場で決まった値段で数え、料金を引いて手元に残る額と年数を出す式。蓄電所の売上の計算のしくみを、当社が使う4つの数式で見せます。
 - [蓄電池が稼ぐ3つの市場のしくみ｜卸電力・需給調整・容量市場｜サイエンスエックス](https://www.scix.co.jp/column-bess-earnings-markets): 蓄電池が稼ぐ市場は3つです。電気を売り買いする卸電力市場（JEPX）、待機を売る需給調整市場、何年も先の出せる力を売る容量市場。安い時に充電して高い時に売る形、待機を申し込む順番とネガポジ、値段の上限、お金の入り方を見ます。
 - [蓄電所の市場ノート 2026年12月号（2026年11月の数字）｜需給調整市場・卸電力市場・容量市場｜サイエンスエックス](https://www.scix.co.jp/research/2026-12): 蓄電所の市場ノート 2026年12月号（2026年11月の数字）。需給調整市場（EPRX）では、一次調整力の値段（平均）が2026年10月（確報値）の3.22円から2026年11月（速報値）の2.90円に、買う量100に対して、申し込みは146.9から134.1に下がりました。
 - [この数字の表（CSV）: 管区 / 2時間の値差（円/kWh） / 4時間の値差（円/kWh） / 4時間の値差が10円以上の日](https://www.scix.co.jp/research/2026-12/data-s15-1.csv)
@@ -206,27 +206,33 @@
 
 ### 日本語
 
-- [蓄電所の書式・ひな形・手引き（無料・登録なし）｜サイエンスエックス](https://www.scix.co.jp/templates): 系統用蓄電池（蓄電所）の書式を、だれでも無料・登録なしでダウンロードできます。建てる時、動かす時、売り買いする時、地元で受け入れる時に使います。近隣への説明、工事の見積もりと工程、検査、運転と撤去、売買と引き渡し、自治体の様式があります。Word と Excel の書式は、直して使えます。
+- [蓄電所の書式・ひな形・手引き（無料・登録なし）｜サイエンスエックス](https://www.scix.co.jp/templates): 系統用蓄電池（蓄電所）の書式を、だれでも無料・登録なしでダウンロードできます。建てる時、動かす時、売り買いする時、地元で受け入れる時に使います。近隣への説明、工事の見積もりと工程、検査、運転と撤去、秘密保持契約書と売買契約書のひな形、引き渡し、自治体の様式と協定書があります。直して使えます。
 - [蓄電所の相談が来た市町村の担当者が最初に読む手引き（PDF・Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-shichoson): 系統用蓄電池（蓄電所）の相談を受けた市町村の担当者の手引きです。はじめに読む4頁、事業者に必ず聞く事10、住民に配る1枚があります。登録なし・無料。
-- [蓄電所の土地と接続を調べる時の書式（下調べ・接続検討・許認可・消防・地主／Word・Excel・無料）｜サイエンスエックス](https://www.scix.co.jp/template-tochi): 系統用蓄電池の土地を探す時の書式5点です。まず使うのは、土地の下調べの表・地主に渡す紙・接続検討の回答を読み解く表の3点だけです。質問に答えると、書かなくてよい行が灰色になります。許認可の当てはめ表と、消防へ相談に行く紙も付いています。Word と Excel で、直して使えます。無料・登録なし。
+- [蓄電所の土地と接続を調べる時の書式（下調べ・接続検討・許認可・消防・地主／Word・Excel・無料）｜サイエンスエックス](https://www.scix.co.jp/template-tochi): 系統用蓄電池の土地を探す時の書式5点です。まず使うのは、土地の下調べの表・地主に渡す紙・接続検討の回答を読み解く表・許認可の当てはめ表の4点だけです。質問に答えると、書かなくてよい行が灰色になります。消防へ相談に行く紙も付いています。Word と Excel で、直して使えます。無料・登録なし。
+- [蓄電所の土地の承諾書・共有者の同意書・通行の承諾書のひな形（Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-tochi-shoudaku): 系統用蓄電池（蓄電所）の土地で使う3つの紙のひな形です。地主に調査や申し込みの承諾をもらう紙、共有者の全員の同意書、隣の土地や私道の通行と工事の承諾書。Word で、無料・登録なし。解説と、電力会社の書類・印紙・相続の登記の注意も付いています。
 - [蓄電所の事業計画書・近隣説明の報告書の書式（Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-jichitai): 蓄電所（系統用蓄電池）の相談を受けた市町村が使う書式です。まず使うのは、相談票・事業の計画書・届の3つです。近隣への説明の報告書、事故・異常の報告書、見せない所の申し出、年1回の状況の報告も付いています。条例が無い町でも、町からのお願いとして使えます。登録なし・無料。
 - [蓄電所を買う前の確認チェックリストと質問票（Excel・Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-kakunin): 系統用蓄電池を買う前に使う3点を無料で配ります。確かめる表は、必須の10個から始めます。聞く相手（売り手・市役所・電力会社など）も、行ごとに書いてあります。売り手への質問票は1枚目の7問、現地の記録は4つと最後のまとめで使えます。ExcelとWordで、登録は要りません。
 - [蓄電所の近隣説明の書式6点｜説明資料・同意書・記録の表（無料）｜サイエンスエックス](https://www.scix.co.jp/template-kinrin): 蓄電所を建てる前に、近くの家や自治会へ説明する時に使う書式6点です。はじめに要るのは、配る説明の紙と、説明の記録の台帳の2点だけです。質問と答え、説明の確認書、同意書、進め方の紙も入っています。Word と Excel で、登録なし・無料で使えます。
 - [系統用蓄電池の案件を比べる表・1kWhあたりの値段の計算（Excel・無料）｜サイエンスエックス](https://www.scix.co.jp/template-hikaku): 蓄電所の売り案件を8件まで横に並べて比べるExcelです。必須の8つを入れると、総額・1kWhあたりの値段・安い順が、いちばん上に出ます。別に払う費用の抜けと、接続検討の回答の期限も分かります。登録は要りません。
 - [蓄電所の相談を受けた時の確認表と台帳（Excel・Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-jichitai-uchi): 蓄電所（系統用蓄電池）の話が来た市町村の担当者のための書式です。まず使うのは、事業者に聞く事の確認表・計画の台帳・住民の問い合わせの受付票の3つです。計画書が届いた後に使う3点と、その時だけ使う5点（現地の確認・意見書・町の決まりの検討など）も付いています。登録なし・無料。
 - [蓄電所の住民説明会のお知らせ・議事録・答えの紙のひな形（Word・Excel・無料）｜サイエンスエックス](https://www.scix.co.jp/template-setsumeikai): 蓄電所を作る前に、近所へ説明する時の書式16点を、無料で配ります。どの会社にも要るのは、工事のお知らせと、問い合わせの記録の2点です。説明会を開く時は、お知らせと記録の2点を足します。持ち帰った質問があれば、答えの紙も使います。Word と Excel で、直して使えます。登録は不要です。
-- [系統用蓄電池・蓄電所を売る時の概要書と資料一覧のひな形（Word・Excel・無料）｜サイエンスエックス](https://www.scix.co.jp/template-baikyaku): 蓄電所の権利や完成品を売る時に使う書式6点です。まず使うのは、資料の一覧・概要書・期限の表の3点だけです。質問に答えると、要らない行が灰色になります。買い手の質問への回答書、運転の実績のまとめ表、地主への説明の紙も付いています。Word と Excel で、直して使えます。無料・登録なし。
-- [蓄電所の秘密保持契約書のひな形（Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-nda): 系統用蓄電池（蓄電所）の案件の資料を、売る会社と買う会社がお互いに見せる前に結ぶ、秘密保持契約書（NDA）のひな形です。Word で1枚、無料・登録なしで落とせます。先に見る2つの条と、直す時に弁護士に聞く所も書きました。
+- [蓄電所の購入の意向書（LOI・買付証明）のひな形（Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-ikousho): 系統用蓄電池（蓄電所）を買いたい会社が、価格・払い方・日程・調べたい事を売る会社に伝える、購入の意向書（LOI・買付証明）のひな形です。まだ約束ではない事と、署名したら守る約束になる事を分けて書いています。Word で、無料・登録なし。解説付きです。
+- [蓄電所の協定書のひな形（市町村・自治会と事業者・Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-kyotei): 系統用蓄電池（蓄電所）の音、火災の時の連絡、撤去と費用の備え、事業者が替わる時の引き継ぎを、文にして約束する協定書のひな形です。市町村と事業者、自治会と事業者の2つ。決裁の前に確かめる事と、条ごとの説明の紙も付いています。Word で、無料・登録なしです。
+- [蓄電所の融資の相談を受けた銀行・リース会社の手引きと確認の表（Word・Excel・PowerPoint・無料）｜サイエンスエックス](https://www.scix.co.jp/template-ginko): 系統用蓄電池（蓄電所）の融資やリースの相談を受けた、銀行・信用金庫・リース会社の担当者の手引きです。相談の日に聞く事、必ず見る12、返済の試し算の表、1時間の勉強会のスライドがあります。登録なし・無料。
+- [系統用蓄電池・蓄電所を売る時の概要書と資料一覧のひな形（Word・Excel・無料）｜サイエンスエックス](https://www.scix.co.jp/template-baikyaku): 蓄電所の権利や完成品を売る時に使う書式6点です。まず使うのは、資料の一覧・期限の表・概要書の3点だけです。質問に答えると、要らない行が灰色になります。買い手の質問への回答書、運転の実績のまとめ表、地主への説明の紙も付いています。Word と Excel で、直して使えます。無料・登録なし。
+- [蓄電所の秘密保持契約書のひな形4点と違いの表（Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-nda): 系統用蓄電池（蓄電所）の案件の資料を見せる前に結ぶ、秘密保持契約書（NDA）のひな形です。お互い・買う会社の誓約書・3者・工事と機器の4つと、違いを並べた表。Word で、無料・登録なしで落とせます。条ごとに、何が書いてあるか、なぜ要るかの解説付きです。
 - [蓄電所の工事の見積もり依頼書と比較表（Word・Excel・無料）｜サイエンスエックス](https://www.scix.co.jp/template-mitsumori): 蓄電所の工事を建設会社に頼む時の書式6点です。まず使うのは「見積もりのお願い」（Word）と「工事の範囲の区分表」（Excel）の2点だけ。質問に答えると、要らない仕事の行が灰色になります。比較表・内訳書・要求仕様書・質問と回答の記録は、使う時だけ。建設業法の見積もりの日数も確かめられます。無料・登録なし。
-- [蓄電所の工事の工程表・着工前の確認表・週報（Excel・Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-kouji): 蓄電所の工事を始める前と、工事の間に使う書式13点です。急ぐ人は、着工前の確認表・緊急の連絡先・工程表・搬入の計画書の4点だけで始められます。必ずする事・できればする事・当てはまる時だけの事に、印と「なぜ要るか」が付いています。質問に答えると、要らない行が灰色になります。無料・登録なし。
+- [蓄電所の工事の工程表・着工前の確認表・週報（Excel・Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-kouji): 蓄電所の工事を始める前と、工事の間に使う書式13点です。急ぐ人は、着工前の確認表・緊急の連絡先・工程表・看板の原稿・搬入の計画書の5点だけで始められます。必ずする事・できればする事・当てはまる時だけの事に、印と「なぜ要るか」が付いています。質問に答えると、要らない行が灰色になります。無料・登録なし。
 - [蓄電所の検査・試運転の確認表と完成図書の一覧（Excel・Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-kansei): 蓄電所の検査と試運転の確認表、受電の日の手順、手直しの一覧、完成図書の一覧、完成の報告書の5点。まず使うのは、確認表と受電の日の手順の2点です。絶縁や接地などの国の値は、原文で確かめて初めから書いてあります。質問に答えると、要らない行が灰色になります。無料・登録なし。
-- [蓄電所の引き渡しチェックリストと名義変更・届出の一覧（Excel・Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-hikiwatashi): 蓄電所の持ち主が替わる時の書式10点を無料で配ります。急ぐ時は3点（払う前の条件・名義と届出・受け取る物）だけで使えます。どれも「必ずする事」から並べています。期限は、法令の原文で確かめた決まりだけを書いています。登録は不要です。
+- [蓄電所の売買契約書のひな形（Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-keiyaku): 系統用蓄電池（蓄電所）を売り買いする時の、契約書のひな形です。土地を買う・借りる契約、建つ前の権利、完成させて渡す形、できあがった蓄電所、市場に参加して動いている時の特約を、場面ごとに分けました。条ごとに、何が書いてあるかと、なぜ要るかの解説つき。Word で、無料・登録なしで落とせます。
+- [蓄電所の引き渡しチェックリストと名義変更・届出の一覧（Excel・Word・無料）｜サイエンスエックス](https://www.scix.co.jp/template-hikiwatashi): 蓄電所の持ち主が替わる時の書式10点を無料で配ります。急ぐ時は3点（払う前の条件・名義と届出・受け取る物）だけで使えます。どれも「必ずする事」から並べています。期限は、法令と電力会社などの資料で確かめ、目安には「目安」と書いています。登録は不要です。
 - [蓄電所の緊急連絡先・点検記録・撤去費用の積立表のひな形（Word・Excel・無料）｜サイエンスエックス](https://www.scix.co.jp/template-unten): 動いている蓄電所の備えに使う書式14点です。まず使うのは、緊急の時の連絡先・保安規程の聞き取り・点検と停止の記録の3点だけです。事故の報告、停電の作業、保険の比較、災害の点検、撤去の費用と電池の行き先は、その場面が来た時に開きます。Word と Excel で、直して使えます。無料で、登録は不要です。
 
 ## プレスリリース（Press releases）
 
 ### 日本語
 
+- [蓄電所（系統用蓄電池）を市街化調整区域に置く許可、桐生市と神戸市は条例に明記　「基準が無い」「置けない」と書く自治体は34　当社が調査｜サイエンスエックス](https://www.scix.co.jp/newsroom/2026-12-28-prtimes-126): 市街化調整区域は、街が広がるのを抑える区域です。蓄電所を置く時の許可の決まりを、300あまりの自治体の公式の頁と、300あまりの条例で調べました。土地を蓄電所に使いたい人と、投資する会社に関わる話です
 - [系統用蓄電池（蓄電所）を計画している会社へ、送電線の計画に使う調べが始まりました　50kW以上なら構想の段階でも対象、2027年2月15日まで｜サイエンスエックス](https://www.scix.co.jp/newsroom/2026-12-25-prtimes-76): 電力広域的運営推進機関の調べで、2021年の次です。国に出す計画に入っていない蓄電所が対象です。答える前に見る5つの点を、蓄電所マーケットの運営会社が整理しました
 - [蓄電所（系統用蓄電池）の2027年カレンダー　1月に20年の入札、4月に機械のラベルの要件、11月に東北と東京をつなぐ送電線の増強が予定｜サイエンスエックス](https://www.scix.co.jp/newsroom/2026-12-25-prtimes-71): 2027年に日付の決まっている事を、国や取引所の公表から月ごとに並べました。1月は、20年決まった額を払う国の入札の申し込みが19〜26日。補助金の決定も1月の予定（蓄電所マーケットの運営会社調べ）
 - [蓄電所（系統用蓄電池）が安く充電できる、電気の値段が0.01円の時間　2025年度は九州で約492時間、東京で約53時間と管区で大きな差｜サイエンスエックス](https://www.scix.co.jp/newsroom/2026-12-25-prtimes-60): 昼に太陽光の電気が大きく余ると、卸電力の値段は0.01円に張り付くことがあります。その時間を、当社が9つの管区ごとに集計。四国は約405時間、東北は約251時間でした（蓄電所マーケットの運営会社調べ）
@@ -376,7 +382,7 @@
 - [アグリゲーターとの委託契約で決める7つの事｜サイエンスエックス](https://www.scix.co.jp/column-aggregators-contract): 運用会社（アグリゲーター）に任せる契約は、「アグリゲーション契約」「運用委託契約」などと呼ばれます。名前だけでは、だれが札を出し、だれが損をかぶるかは決まりません。この頁では、契約に書く7つの事を、順に見ます。
 - [自分で取引会員になる ― 需給調整市場と卸電力市場の費用と手順｜サイエンスエックス](https://www.scix.co.jp/column-aggregators-self): 運用会社（アグリゲーター）に任せず、持ち主が自分で市場に出る道もあります。手数料はかかりませんが、毎日の札と、手続きと費用が持ち主に残ります。この頁では、自分で出る時の費用と手順を見ます。
 - [蓄電池（蓄電所）開発の流れ｜土地・接続検討・建設をどの順でするか｜サイエンスエックス](https://www.scix.co.jp/column-development): 系統用蓄電池（蓄電所）の開発は、土地を押さえ、電力会社の接続検討・契約申込み・工事費の契約を通り、建設して動かす仕事です。いちばん長いのは系統接続（電力会社の手続き）で、承諾までの目安は約11か月。役所の許可と機械を選ぶ時期も見ます。
-- [蓄電池特措（揚水特措）とは ― 充電の託送料金は、失われた分だけ｜サイエンスエックス](https://www.scix.co.jp/column-contracts-tariff): 託送料金は、電力会社の電線を使う料金です。電気を使う側は、最大の電力（kW）と使った量（kWh）に応じて払います。これを蓄電池の充電にそのままかけると、困ることがあります。
+- [蓄電池特措（揚水特措）とは ― 充電の託送料金は、失われた分だけ｜サイエンスエックス](https://www.scix.co.jp/column-contracts-tariff): 蓄電池特措（揚水特措）は、充電の託送料金を、失われる分だけにする決まりです。放電の側には発電側課金がかかります。東京の2MWの例では、合わせて1年に約362万円です。申し出ないと約1,821万円です。
 - [蓄電池の発電側課金 ― kWの分だけ払い、kWhの分は払わない｜サイエンスエックス](https://www.scix.co.jp/column-contracts-charge): 発電側課金は、電気を電線に出す側も、電線の費用の一部を払う決まりです。2024年4月に始まりました。電力会社の約款では「系統連系受電サービス料金」と呼びます。それまで、電線の費用は小売の会社だけが払っていました。電線を使う発電の側にも一部を求め、負担を公平にする狙いです。
 - [接続検討の申込み｜申込書など出す書類・料金と、返ってくる回答書｜サイエンスエックス](https://www.scix.co.jp/column-contracts-study): 接続検討は、蓄電所（系統用蓄電池）を電線につなげるかを、電力会社が調べる手続きです。料金は東京電力パワーグリッドで1回22万円（税込）、回答は受け付けから原則3か月です。申込書などの出す書類、回答書の9項目、1社の数の上限を見ます。
 - [蓄電所のつなぐ承諾から運転開始まで｜2つの期日と国への届け出｜サイエンスエックス](https://www.scix.co.jp/column-contracts-startup): 蓄電所は、つなぐ承諾が出てもすぐには動かせません。工事費負担金の契約は1か月以内、土地の書類は2か月以内。系統コード、使い始める前とつないだ後の届け出まで、出す先と期日を順に見ます。
@@ -540,7 +546,7 @@
 - [Battery storage financing in Japan: why buyers pay cash](https://www.scix.co.jp/en/column-financing): Why battery storage plants in Japan are often bought with cash: sellers want to close fast, and loan reviews cannot keep up. Full equity, then refinancing.
 - [BESS due diligence in Japan: check the grid rights | ScienceX](https://www.scix.co.jp/en/column-buyer-check): Before buying a battery storage project in Japan, see which paper exists: reply, receipt or acceptance. It sets the stage of the grid rights and the price.
 - [Battery storage site risk: expected annual loss (EAL) | ScienceX](https://www.scix.co.jp/en/column-hazard-eal): Measure a battery storage site's flood risk in Japan by expected annual loss (EAL): probability × loss, in yen per year, not the colour of the hazard map.
-- [Battery storage revenue by area in Japan, Sep–Nov 2026 | ScienceX](https://www.scix.co.jp/en/column-regional-revenue): Battery storage revenue in Japan's 9 areas after the ¥10 cap: from September to November 2026, ¥5.33–17.52 million a month by area for a 2MW plant.
+- [Battery storage revenue by area in Japan, Sep–Nov 2026 | ScienceX](https://www.scix.co.jp/en/column-regional-revenue): Battery storage revenue in Japan's 9 areas after the ¥10 cap: from September to November 2026, ¥5.36–18.15 million a month by area for a 2MW plant.
 - [World battery storage trends: Japan vs US, Germany, UK](https://www.scix.co.jp/en/column-world-bess): World battery storage trends: batteries supplied 15% of California's evening power in 2025, about 0.05% of Japan's. Japan vs 10 countries, 36 charts.
 - [Japan electricity prices by area (JEPX): Tokyo vs Shikoku](https://www.scix.co.jp/en/column-price-by-area): JEPX wholesale power prices by area in fiscal 2026: Tokyo averaged ¥23.18 per kWh and Shikoku ¥12.77, a gap of ¥10.41. Why Japan's prices split.
 - [Battery storage depreciation in Japan: 1-year write-off](https://www.scix.co.jp/en/column-tax): Can grid-scale batteries be depreciated in one year in Japan? If the conditions are met, you can expense the full cost. Total tax is the same if tax rates are.
@@ -556,7 +562,7 @@
 - [Battery storage communications failure: who fixes it? | ScienceX](https://www.scix.co.jp/en/column-om-network): When a battery storage plant in Japan loses communications, who fixes it? Receive the communication settings papers and spare equipment at handover.
 - [BESS fires: cases in Japan and abroad, and reporting | ScienceX](https://www.scix.co.jp/en/column-om-fire): Battery storage fires in Japan and abroad, and what to file: batteries above 20kWh with the fire service, accidents with the government within 24 hours.
 - [BESS insurance in Japan: setting the sum insured | ScienceX](https://www.scix.co.jp/en/column-bess-insurance-amount): Set the sum insured for a battery storage plant at the rebuild cost: about ¥580 million for 2MW / 8MWh in Japan. What happens if you insure for too little.
-- [BESS business interruption insurance in Japan | ScienceX](https://www.scix.co.jp/en/column-bess-insurance-bi): Insurance for lost battery storage revenue is set as daily revenue × days to repair. For a 2MW plant in Japan, about ¥350,000 a day is a guide.
+- [BESS business interruption insurance in Japan | ScienceX](https://www.scix.co.jp/en/column-bess-insurance-bi): Insurance for lost battery storage revenue is set as daily revenue × days to repair. For a 2MW plant in Japan, about ¥340,000 a day is a guide.
 - [BESS insurance claims in Japan: after a battery fire | ScienceX](https://www.scix.co.jp/en/column-bess-insurance-claim): After a battery storage accident, insurance pays once the cause and the loss are confirmed. Records to keep beforehand, and the 3-year limit on claims.
 - [BESS flood risk in Japan, in yen: a 2MW example | ScienceX](https://www.scix.co.jp/en/column-hazard-eal-calc): Flood risk of a 2MW battery storage plant by a river in Japan: about ¥26.6 million a year in expected loss, or about ¥10.3 million with the base raised 1m.
 - [Earthquake and tsunami risk for BESS in Japan | ScienceX](https://www.scix.co.jp/en/column-hazard-eal-quake): Basic fire insurance in Japan does not pay for earthquakes or tsunamis. Protect a battery storage plant with a rider, or by choosing the land.
@@ -580,7 +586,7 @@
 - [BESS write-off in Japan: contract, acceptance, filing | ScienceX](https://www.scix.co.jp/en/column-tax-contract): Immediate write-off of battery storage in Japan: place acceptance after the confirmation letter and attach two documents. Tax rises in the year you sell.
 - [What is a battery tolling agreement? Japan explained | ScienceX](https://www.scix.co.jp/en/column-long-term-contract): A battery tolling agreement hands the right to operate a storage plant to another company for a fixed amount each year. What the owner gives up, and gains.
 - [Foreign investment in Japan battery storage: 6 gates | ScienceX](https://www.scix.co.jp/en/column-foreign-investor): What a foreign company must clear to buy a battery storage plant in Japan: money, FEFTA, grid capacity, the stage you buy at, equipment, and land and tax.
-- [JC-STAR in Japan: when batteries need the ★1 label | ScienceX](https://www.scix.co.jp/en/column-jcstar): JC-STAR is Japan's security label for connected devices. For high-voltage batteries and above, ★1 is set for projects accepted on or after 1 April 2027.
+- [JC-STAR in Japan: when batteries need the ★1 label | ScienceX](https://www.scix.co.jp/en/column-jcstar): JC-STAR is Japan's security label for connected devices. For high-voltage batteries and above, ★1 is planned for projects whose contract application is accepted from 1 April 2027.
 - [JC-STAR label holders: 406 products, all ★1 | ScienceX](https://www.scix.co.jp/en/column-jcstar-2027): Who holds the JC-STAR label? Of the 406 entries in the 17 December version, all are ★1, and none are from Huawei, Sungrow or other major Chinese makers.
 - [JC-STAR certified products: 197 batteries, PCS, BMS, EMS](https://www.scix.co.jp/en/column-jcstar-2027-list): JC-STAR certified product list for batteries, PCS, BMS and EMS: 197 entries as of 17 December 2026, 67 of them grid-scale, with registration numbers.
 - [JC-STAR for existing solar with added batteries in Japan](https://www.scix.co.jp/en/column-jcstar-2027-existing): Adding batteries to existing solar in Japan: only the added battery side needs JC-STAR ★1. Existing solar does not, unless you replace its devices.
@@ -596,9 +602,9 @@
 - [Changing battery aggregator in Japan: the plant may stop](https://www.scix.co.jp/en/column-aggregators-switching): Switching battery aggregator in Japan: only 1 company can place offers for a plant, and it cannot offer until a review ends. What to put in the contract.
 - [Battery offtake in Japan: revenue share, floor or tolling](https://www.scix.co.jp/en/column-aggregators-models): Four ways to hand over battery operation: revenue share, minimum guarantee, tolling, or doing it yourself. Published rates in Japan are revenue shares.
 - [Battery aggregator contract in Japan: 7 terms to settle](https://www.scix.co.jp/en/column-aggregators-contract): What to write in a battery aggregator contract in Japan: name, fee base, penalty charges, operating rules, data, review and termination.
-- [Joining EPRX and JEPX yourself: costs and steps in Japan](https://www.scix.co.jp/en/column-aggregators-self): Trading a battery without an aggregator: EPRX, Japan's balancing market, has no joining or annual fee; JEPX charges ¥360,000 a year. Steps and lead times.
+- [Joining EPRX and JEPX yourself: costs and steps in Japan](https://www.scix.co.jp/en/column-aggregators-self): Trading a battery without an aggregator: EPRX, Japan's balancing market, has no joining or annual fee; JEPX charges ¥720,000 a year from April 2027. Steps and lead times.
 - [BESS development in Japan: steps to grid connection | ScienceX](https://www.scix.co.jp/en/column-development): Developing a battery storage plant in Japan: what to do, and in what order. The utility's procedure is the backbone; expect about 11 months to acceptance.
-- [Wheeling charges on battery charging in Japan | ScienceX](https://www.scix.co.jp/en/column-contracts-tariff): Japan's special measure for batteries (as for pumped storage): wheeling charges on charged power apply only to what is lost, about 8% in the example.
+- [Wheeling charges on battery charging in Japan | ScienceX](https://www.scix.co.jp/en/column-contracts-tariff): Japan's special measure for batteries cuts wheeling charges on charging to the part lost. With the generation-side charge added, a 2MW Tokyo example pays about ¥3.62 million a year, not ¥18.21 million.
 - [Generation-side charge for batteries in Japan | ScienceX](https://www.scix.co.jp/en/column-contracts-charge): Japan's generation-side charge for battery storage: you pay only the kW part, not the kWh part. In Tokyo, about ¥1.20 million a year per 1,000kW.
 - [Grid connection study for batteries in Japan | ScienceX](https://www.scix.co.jp/en/column-contracts-study): How a grid connection study works for battery storage in Japan: submit drawings and the operating pattern, and a 9-item reply comes in 3 months as a rule.
 - [BESS in Japan: from grid acceptance to operation | ScienceX](https://www.scix.co.jp/en/column-contracts-startup): After grid acceptance in Japan: the contribution contract within 1 month, the land documents within 2 months, and safety filings for every battery plant.
@@ -651,7 +657,7 @@
 - [Power line cost by distance for battery sites in Japan | ScienceX](https://www.scix.co.jp/en/column-land-distance): What distance from a power line costs a battery site in Japan: high-voltage line on poles runs ¥1 million to ¥40 million per km, for the line alone.
 - [Transferring battery development rights in Japan | ScienceX](https://www.scix.co.jp/en/column-transfer): How to transfer battery storage development rights in Japan: sign separate contracts for the land and the rights, and file a name change with the utility.
 - [Turnkey BESS in Japan: when to pay the price | ScienceX](https://www.scix.co.jp/en/column-buyer-structures-payment): Buying a turnkey battery storage plant in Japan: pay the rest of the price after connection, or after the plant passes its performance test. 7 milestones.
-- [Operating BESS in Japan: which months is the record from?](https://www.scix.co.jp/en/column-buyer-structures-track): Reading the track record of an operating battery plant in Japan: ¥47.93 million a month in winter under the ¥19.51 cap, ¥4.27 million in autumn under ¥10.
+- [Operating BESS in Japan: which months is the record from?](https://www.scix.co.jp/en/column-buyer-structures-track): Reading the track record of an operating battery plant in Japan: ¥47.93 million a month in winter under the ¥19.51 cap, ¥4.34 million in autumn under ¥10.
 - [Buying a BESS SPC in Japan: share deal and liabilities | ScienceX](https://www.scix.co.jp/en/column-buyer-structures-spc): Buying the company that owns a battery storage plant in Japan: no name has to change, but its old liabilities come too. Taxes, and 6 clauses to put in.
 - [BESS site due diligence in Japan: land and permits | ScienceX](https://www.scix.co.jp/en/column-buyer-check-site): Checking the land under a battery storage project in Japan: overlay the registry, cadastral map and layout, then check access, noise and water on site.
 - [BESS due diligence: battery warranty and power contracts](https://www.scix.co.jp/en/column-buyer-check-equipment): Checks on the battery before buying a storage plant in Japan: the fine print of the warranty, and the bundle of contracts for entering the markets.
@@ -740,7 +746,7 @@
 - [Battery storage as an infrastructure asset in Japan | ScienceX](https://www.scix.co.jp/en/column-somosomo-15): A battery storage plant's income mixes fixed income (capacity market, tolling) with income that moves with the markets. Examples from Italy to Japan.
 - [Battery storage revenue outlook in Japan | ScienceX](https://www.scix.co.jp/en/column-somosomo-16): Will battery storage earnings shrink in Japan? The standby price has fallen. Abroad, earnings shifted from ancillary services to wholesale and capacity.
 - [Japan vs Australia, UK and Texas battery markets | ScienceX](https://www.scix.co.jp/en/column-somosomo-17): How battery storage markets in Australia, Britain and Texas differ from Japan's. Abroad, prices fell after batteries grew; in Japan the cap was cut first.
-- [How much battery storage Japan needs by 2040 | ScienceX](https://www.scix.co.jp/en/column-somosomo-18): How much grid-scale battery storage will Japan need? The government's outlook is 2.8–10 million kW in fiscal 2040; applications are already 4 times that.
+- [How much battery storage Japan needs by 2040 | ScienceX](https://www.scix.co.jp/en/column-somosomo-18): How much battery storage will Japan need? The outlook for grid-scale and renewables-paired batteries is 2.8–10 million kW in fiscal 2040; applications are 4 times that.
 - [Battery siting in Japan: frequency, congestion, voltage](https://www.scix.co.jp/en/column-somosomo-19): Is a grid-scale battery the same wherever you put it in Japan? For frequency, yes, within the same area. What differs is line congestion and voltage.
 - [Battery storage payback in Japan: work it out yourself | ScienceX](https://www.scix.co.jp/en/column-somosomo-20): Work out a 2MW battery storage plant's economics in Japan: building costs about ¥580 million, and payback runs about 3–14 years by area. What is left out.
 - [Nuclear restarts in Japan: 15 units, and what is next | ScienceX](https://www.scix.co.jp/en/column-somosomo-nuclear): Nuclear restarts in Japan by area: 15 units are back as of December 2026. Next is Tomari Unit 3, aiming for early 2027. The effect on midday surplus.
@@ -769,7 +775,7 @@
 - [日本储能电站为什么用现金买：融资与审查｜ScienceX](https://www.scix.co.jp/zh-column-financing): 日本储能电站的买卖中，买方只用自己的钱支付的例子很多，因为卖方要求的交割快，贷款审查常常赶不上。本页看用现金买入后，怎样再融资把钱收回。
 - [日本储能电站尽职调查：确认电网接入权｜ScienceX](https://www.scix.co.jp/zh-column-buyer-check): 出售的储能电站，大多还没有运行。买的是土地、电力公司的文件，以及一整套计划。本页看如何用电力公司的文件，确认这项权利真实到什么程度。
 - [日本储能用地的灾害风险：年期望损失（EAL）｜ScienceX](https://www.scix.co.jp/zh-column-hazard-eal): “在浸水区域内，所以放弃。”这是找储能电站用地时最常见的拒绝理由。但光看灾害风险图的颜色，衡量不了20年事业的损失。把损失换算成日元的衡量方法，叫做年期望损失（EAL）。
-- [日本储能电站收益的分区差距（2026年秋）｜ScienceX](https://www.scix.co.jp/zh-column-regional-revenue): 上限变为10日元后的3个月（2026年9〜11月），日本2MW储能电站的每月销售额按分区平均为533万〜1,752万日元。东北和九州较高，四国较低。
+- [日本储能电站收益的分区差距（2026年秋）｜ScienceX](https://www.scix.co.jp/zh-column-regional-revenue): 上限变为10日元后的3个月（2026年9〜11月），日本2MW储能电站的每月销售额按分区平均为536万〜1,815万日元。东北和九州较高，四国较低。
 - [海外储能动向：世界储能电站与日本的对比｜ScienceX](https://www.scix.co.jp/zh-column-world-bess): 连载“海外储能动向”的汇总页。本公司用傍晚供电、接入申请、一年增幅、人均容量、备用的钱、电力过剩的时间、设备安全7把尺子，加上7个国家和地区的事例，把日本与世界相比。附36张图和原始数据Excel。
 - [日本各分区电价（JEPX）：东京与四国的差距｜ScienceX](https://www.scix.co.jp/zh-column-price-by-area): 建或买储能电站，首先要决定“放在哪里”，电价是判断的材料之一。本公司把交易所公布的价格，从2016年4月起重新统计了一遍。
 - [日本储能电站收益叠加：3个市场能赚多少｜ScienceX](https://www.scix.co.jp/zh-column-revenue): 日本储能电站的收益，来自批发电力（JEPX）、辅助服务、容量3个市场的叠加。相加后，2026年11月按分区为每月561万〜1,449万日元。
@@ -797,7 +803,7 @@
 - [日本储能聚合商的手续费：毛额与净额的差别｜ScienceX](https://www.scix.co.jp/zh-column-aggregator-fee): 日本储能聚合商的手续费，常写作“收益的○%”。同样是5%，九州11月按销售额约72万日元，按到手金额约67万日元。本页看计算的基数和其他扣除项目。
 - [日本储能运营合同的4种形式：分成、保底、Tolling｜ScienceX](https://www.scix.co.jp/zh-column-aggregators-models): 储能电站委托运营的4种形式：分成、最低保证、Tolling、自己运营。差别在于市场价格下跌时由谁承担损失。日本公布的费率是分成，英国有付费买下最低保证的例子。
 - [日本储能聚合商合同：要定的7件事｜ScienceX](https://www.scix.co.jp/zh-column-aggregators-contract): 把储能电站委托给日本的聚合商时，合同中要写的7件事：名义、手续费的基数、罚款、运营规则、数据、重新商定、解约。只看合同名称，定不下由谁承担损失。
-- [自己进入日本储能市场：EPRX、JEPX的费用｜ScienceX](https://www.scix.co.jp/zh-column-aggregators-self): 不委托聚合商，储能电站业主自己进入日本市场的费用和步骤：辅助服务市场不收入会费和年费，批发电力市场（JEPX）年费36万日元。手续和每天的报价都由自己做。
+- [自己进入日本储能市场：EPRX、JEPX的费用｜ScienceX](https://www.scix.co.jp/zh-column-aggregators-self): 不委托聚合商，储能电站业主自己进入日本市场的费用和步骤：辅助服务市场不收入会费和年费，批发电力市场（JEPX）年费从2027年4月起为72万日元。手续和每天的报价都由自己做。
 - [EPRX是什么：日本电力供需调整力交易所｜ScienceX](https://www.scix.co.jp/zh-column-eprx): EPRX（电力供需调整力交易所，日文：電力需給調整力取引所）是日本辅助服务市场的交易所。买卖的不是电，而是待命（ΔkW）。本页看手续费、成交结果和储能的参加方式。
 - [日本辅助服务市场各分区价格：EPRX成交结果｜ScienceX](https://www.scix.co.jp/zh-column-area-data): 根据EPRX公布的交易结果，看日本辅助服务市场9个分区的价格。2026年11月，一次调频、离线类别、复合商品的平均价格，在9个分区都低于6日元。
 - [日本储能电站的保险：6种保险与7样资料｜ScienceX](https://www.scix.co.jp/zh-column-bess-insurance): 从交付的那天起，储能电站损坏、起火、被盗的风险就转到了业主身上。施工期间的保险，通常由施工公司投保。本页讲的是开始运转后20年的保险。下面以2MW・8MWh的储能电站来看。
@@ -810,7 +816,7 @@
 - [日本储能融资的债务规模测算（Debt Sizing）｜ScienceX](https://www.scix.co.jp/zh-column-financing-review): 储能电站的收益，随市场价格变动。银行把这个收益估得低一些，来决定贷款金额。本页来看贷款金额怎样决定，以及给银行看的数字怎样选。
 - [日本储能电站要签的5份合同｜ScienceX](https://www.scix.co.jp/zh-column-contracts): 储能电站在电价便宜时买电充电，在电价高时放电卖出。它要借用电线、买卖电力、提交计划、在市场上报价。每一步，都需要另一份合同。
 - [日本储能电站开发流程：从土地到并网｜ScienceX](https://www.scix.co.jp/zh-column-development): 储能电站的开发，就是拿下土地，取得接入输配电公司（拥有电线的电力公司）电网的权利，再建成并运行。其中，输配电公司手续的顺序和期限，决定了整体的速度。
-- [日本储能充电的托送费：储能特措（抽蓄特措）｜ScienceX](https://www.scix.co.jp/zh-column-contracts-tariff): 在日本，储能电站充入电力的托送费（日文：託送料金），只按损耗的部分收，示例中约8%。这就是储能特措，也叫抽蓄特措。本页看每年的差额和申请的时间。
+- [日本储能充电的托送费：储能特措（抽蓄特措）｜ScienceX](https://www.scix.co.jp/zh-column-contracts-tariff): 在日本，使用储能特措（抽蓄特措），充电的托送费（日文：託送料金）只按损耗的部分收。放电一侧另付发电侧计费。东京2MW的示例，合计1年约362万日元，不申请则约1,821万日元。
 - [日本储能的发电侧计费：只付kW部分｜ScienceX](https://www.scix.co.jp/zh-column-contracts-charge): 日本的发电侧计费（日文：発電側課金），是送电的一方也承担一部分电线费用的规定。储能只付kW部分，不付kWh部分。在东京，每1,000kW一年约120万日元。
 - [日本储能接入系统研究：文件与答复书｜ScienceX](https://www.scix.co.jp/zh-column-contracts-study): 接入系统研究（日文：接続検討），是由输配电公司调查储能电站能否接入电线的手续。它也是储能电站开发中，第一笔要花钱的手续。这里来看要交的文件、收到的答复书，以及每家公司件数的上限。
 - [日本储能电站从并网承诺到开始运行｜ScienceX](https://www.scix.co.jp/zh-column-contracts-startup): 日本储能电站拿到并网承诺后，1个月内签工程费分摊的合同，2个月内交土地文件。不论规模，所有储能电站都要做安全申报。每项的提交对象和期限都是定好的。

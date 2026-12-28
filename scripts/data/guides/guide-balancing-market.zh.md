@@ -7,7 +7,7 @@ h1_sub: 商品、成交结果、上限价格与饱和，一页读懂
 description: 一页读懂由EPRX（电力供需调整力交易所）运营的日本辅助服务市场：五项商品、9分区成交结果、上限10日元、另一层天花板“一定额”，以及储能是否饱和。
 columns: zh-column-balancing-market, zh-column-balancing-market-primary, zh-column-balancing-market-future, zh-column-balancing-market-penalty, zh-column-eprx, zh-column-area-data, zh-column-day-ahead, zh-column-price-cap, zh-column-bidding-ceiling-market, zh-column-bidding-ceiling, zh-column-bidding-ceiling-law, zh-column-bidding-ceiling-calc, zh-column-bidding-ceiling-monitoring, zh-column-balancing-saturation, zh-column-balancing-saturation-volume, zh-column-balancing-saturation-supply, zh-column-balancing-saturation-floor, zh-column-aggregator-fee, zh-column-aggregators, zh-column-aggregators-roster, zh-column-aggregators-volume, zh-column-aggregators-pricing, zh-column-aggregators-switching, zh-column-aggregators-overseas, zh-column-aggregators-models, zh-column-aggregators-contract, zh-column-aggregators-self
 published: 2026-11-22
-modified: 2026-12-26
+modified: 2026-12-27
 ---
 
 ## @lead
@@ -92,7 +92,7 @@ more: 详见：[另一层天花板：一定额](/zh-column-bidding-ceiling)／[�
 本公司重新通读EPRX与JEPX的公开数据及审议会一手资料并逐一清点，答案是“小的座位已开始被填满，房间仍然很宽”。
 
 - 募集量并没有减到三分之一。2026年度除以2025年度，必要量为0.55，实际投放到市场的一次调频（整体）募集量为0.71，最大的复合商品为0.97。减半的是储能的座位——离线类别（0.45，全国约500MW/时段），离线类别以外的部分为0.99。复合没有像预计（增加五成）那样增加，是因为有一部分在市场之外确保（抽蓄随意合同合计266万kW）。
-- 储能专属额度（离线类别・一次调频的内数）的空余比例（募集量中没有中标的部分），由4〜6月的67.9%降至8月的52%、11月的38%。报价并非全部中标，所以即使报价达到额度的98%，仍有空余。11月，东京・中部・九州的报价多于类别，北陆・北海道・四国还很少。类别之外的复合商品要与火力、抽蓄以同样的报价竞争，在复合商品中标的量里，储能在12月1〜20日占12.0%。
+- 储能专属额度（离线类别・一次调频的内数）的空余比例（募集量中没有中标的部分），由4〜6月的67.9%降至8月的52%、11月的38%。报价并非全部中标，所以即使报价达到额度的98%，仍有空余。11月，东京・中部・九州的报价多于类别，北陆・北海道・四国还很少。类别之外的复合商品要与火力、抽蓄以同样的报价竞争，在中标的量里，储能在12月1〜20日占3.7%（连同专用类别在内的复合商品整体为12.0%）。
 - 真正会来的量，只是申请量的一部分。合同申请4,352万kW，已并网运行169万kW（均为2026年9月末），约4%。按企业自身的计划，2030年度为631万kW，约为市场招标的待命量（2026年11月全国每30分钟约410万kW）的1.5倍。
 - 价格会停在哪里，还看不出来。储能在批发市场放电的8个30分钟的金额，按分区为6.11〜10.24日元（2026年9月1日〜12月20日），但储能专用类别10〜12月的价格全国为2〜3日元，在其之下。“火电的3日元”也不是地板。
 
@@ -102,7 +102,7 @@ more: 详见：[储能在辅助服务市场饱和了吗](/zh-column-balancing-sa
 
 ## 如何参与 — 交易会员与聚合商
 
-要在辅助服务市场应标，须登记为EPRX的交易会员，并与一般输配电企业签订发电量调整供给合同（除一次调频外还要申报其他商品时，储能电站要单独组成平衡组）。签订发电量调整供给合同的主体与交易会员不必为同一者，可以“业主成为交易会员、运营由聚合商承担”，也可以“聚合商作为交易会员统一参与市场”。作为聚合商参与的公司，须依《电气事业法》向国家备案“特定批发供给事业”（不是许可或登记）；截至2026年12月14日共195家（[聚合商是什么](/zh-column-aggregators)）。
+要在辅助服务市场应标，须登记为EPRX的交易会员，并与一般输配电企业签订发电量调整供给合同（除一次调频外还要申报其他商品时，储能电站要单独组成平衡组）。签订发电量调整供给合同的主体与交易会员不必为同一者，可以“业主成为交易会员、运营由聚合商承担”，也可以“聚合商作为交易会员统一参与市场”。作为聚合商参与的公司，须依《电气事业法》向国家备案“特定批发供给事业”（不是许可或登记；汇集的电力在1,000kW以下时不需要）；截至2026年12月14日共195家（[聚合商是什么](/zh-column-aggregators)）。
 
 前一日交易化之后，48个时段的配分依赖聚合商的运营算法，同一设备的年度收益也会出现差距。费用不能只比费率：同样的费率，计算基准是毛额（总营收）还是净额（市场利润），实得就不同。委托合同要以书面定下7件事：每个市场用谁的名义、手续费的基数、按未达的原因由谁承担罚款、守住电池保修的运营规则、运行与卖出的数据、制度改变时的重新商定、解约与交接（[委托合同中要定的7件事](/zh-column-aggregators-contract)）。
 

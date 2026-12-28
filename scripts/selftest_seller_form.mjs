@@ -28,13 +28,14 @@ const UPLOADER = `window.ScixUploader = { mount: function (host, o) {
 
 // ---- 手元の配信（cleanUrls つき）と作り物の受け口 ----
 const posted = [];
+let receiptAnswer = true;   // 受け口の「控えのメールが本人へ出たか」の答え（null＝欄が無い古い受け口）
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const server = http.createServer(async (req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p === '/api/contact') {
     const body = []; for await (const c of req) body.push(c);
     posted.push(JSON.parse(Buffer.concat(body).toString('utf8')));
-    res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"ok":true,"success":true}');
+    res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ ok: true, success: true, ...(receiptAnswer === null ? {} : { receipt: receiptAnswer }) }));
   }
   const q = p === '/sell-form' ? '/sourcing' : p;   // vercel.json の rewrites と同じ（/sell-form は /sourcing と同じ1枚を開く）
   for (const c of [q, q + '.html', path.join(q, 'index.html')]) {
@@ -151,6 +152,13 @@ for (const url of ['/contact', '/en/contact', '/zh-contact']) {
   }
   ok(at + '上の帯の市場の入口は残る', await evalJs(`!!document.querySelector('.scix-mg')`));
 }
+// ---- 需給調整市場 参加済み: 市場に参加した年月を訊く（2026-12-28 中島「いつから需給調整市場に参加したかしりたい」）----
+for (const [url, word] of [['/contact?type=sell', '市場に参加した年月'], ['/en/contact?type=sell', 'Month it joined the balancing market'], ['/zh-contact?type=sell', '参加市场的年月']]) {
+  await size(1280, false); await go(url);
+  const r = await evalJs(`(() => { const q = (s) => document.querySelector(s), pick = (v) => q('input[name=stage][value=' + v + ']').click(); pick('built'); q('[data-ik=yy]').value = String(new Date().getFullYear() - 2); q('[data-ik=mm]').value = '03'; pick('running');
+    return { shown: !q('[data-ik=ym]').hidden, word: q('[data-ik=ymlabel]').textContent, req: q('[data-ik=yy]').required, kept: q('[data-ik=yy]').value + q('[data-ik=mm]').value, past: !q('[data-ik=yy] option[value="' + (new Date().getFullYear() - 2) + '"]').disabled }; })()`);
+  ok(`[${url} 参加した月] 欄が出て必須・前の月は持ち越さない・過ぎた年を選べる`, r.shown && r.word === word && r.req && r.kept === '' && r.past, JSON.stringify(r));
+}
 // ---- 3. 送る中身 ----
 const fill = `(() => { const set = (n, v) => { const e = document.querySelector('[name="' + n + '"]'); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
   set('name', '試験'); set('company', '個人'); set('email', 'test@example.test'); set('price_man', '１億2,000万円');
@@ -172,6 +180,13 @@ for (const [url, thanks] of [['/contact?type=sell', '/thanks?intent=seller'], ['
   for (let i = 0; i < 60; i++) { try { if (await evalJs(`document.readyState === 'complete' && !!document.querySelector('header.scix-header')`)) break; } catch { /* まだ */ } await sleep(200); }
   await sleep(800); await noMarket(at + 'お礼の頁: ');
   ok(at + 'お礼の頁に、送った物と同じ受付番号と宛先が出る', await evalJs(`document.body.innerText.includes(${JSON.stringify(d['受付番号'] || '無し')}) && document.body.innerText.includes('test@example.test')`));
+  // 控えのメール（2026-12-28）: 出た時だけ「お送りしました」と書く。出なかった・欄の無い時は「お送りしていません」のまま
+  const zl = url.startsWith('/en') ? 'en' : url.startsWith('/zh') ? 'zh' : 'ja', SENT = { ja: '控えを、このアドレスにメールでお送りしました', en: 'We have sent a copy of your submission', zh: '我们已将受理回执发送到此邮箱' }[zl], NOT = { ja: '自動メールはお送りしていません', en: 'We do not send an automatic', zh: '我们不会自动发送' }[zl];
+  ok(at + '控えのメールの言葉', d._lang === zl, String(d._lang));
+  const has = (w) => evalJs(`document.body.innerText.includes(${JSON.stringify(w)})`);
+  ok(at + 'お礼の頁: 控えを送ったと出る', await has(SENT) && !(await has(NOT)));
+  await evalJs(`sessionStorage.setItem('scix_receipt', JSON.stringify({ no: 'W1228-ABCD', rows: [], files: 0, mail: false }))`); await go(thanks);
+  ok(at + 'お礼の頁: 控えが出なかった時は、送ったと書かない', await has(NOT) && !(await has(SENT)));
 }
 // ---- 3b. 英語・中国語の「Sell」「出售」は、「売りたい」が選ばれた問い合わせへ（2026-12-27） ----
 for (const [url, word, to] of [['/en', 'Sell', '/en/contact?intent=seller'], ['/zh', '出售', '/zh-contact?intent=seller']]) {
