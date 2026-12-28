@@ -410,7 +410,8 @@ def dataset(lang, d):
     o = {"@context": "https://schema.org", "@type": "Dataset", "@id": url + "#dataset", "name": w[0], "description": w[1], "url": url, "inLanguage": lang, "creator": org, "publisher": org,
          "isAccessibleForFree": True, "dateModified": (d.get("built_at") or d["months"][-1])[:10], "temporalCoverage": "%s/%s" % (d["months"][0], d["months"][-1]),
          "spatialCoverage": {"@type": "Place", "name": w[2]}, "measurementTechnique": w[3], "isBasedOn": SOURCES,
-         "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": base + "/research/earnings/data.json"}], "creditText": w[5] % (w[0], url)}
+         "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": base + "/research/earnings/data.json"}],
+         "license": base + ("/press#scope" if lang == "ja" else "/en/press#scope"), "creditText": w[5] % (w[0], url)}
     return '<script type="application/ld+json" data-sim-dataset>%s</script>' % json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
