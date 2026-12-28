@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
   "projectCount": 285,
@@ -508,11 +508,11 @@
       "codYm": null,
       "leadMonths": null,
       "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
+      "live": true,
+      "status": "連系済",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-24",
-      "updatedAt": null
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "SHV-789",
@@ -1172,10 +1172,10 @@
       "leadMonths": null,
       "leadBasis": null,
       "live": false,
-      "status": "接続検討回答済",
+      "status": "負担金確定",
       "scheme": "完成渡し",
       "firstSeen": "2026-12-15",
-      "updatedAt": "2026-12-16"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "HV-729",
@@ -4334,10 +4334,10 @@
       "leadMonths": 24,
       "leadBasis": "unspecified",
       "live": false,
-      "status": "負担金確定",
+      "status": "接続検討回答済",
       "scheme": "権利譲渡",
       "firstSeen": "2026-09-11",
-      "updatedAt": "2026-10-27"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "HV-341",
