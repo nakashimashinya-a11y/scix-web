@@ -775,6 +775,7 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
     who = "\n".join(f'<li><button type="button" id="{x["id"]}" data-who="{x["id"]}" aria-pressed="false"><img src="/img/forms/hito-{x["id"]}.svg" width="120" height="120" alt=""><b>{e(x["say"])}</b><span>{e(x["what"])}</span></button></li>'
                     for x in groups)
     num = sum(len(d["files"]) for d in items)
+    must = sum(f["omomi"] == "必須" for d in items for f in d["files"])   # 棚の頭の {M}（「必須」の点数）
     mina = MN.hub_box(MN.load(DATA), hub["_labels"])
     zen = "\n".join(
         f'<div data-k="{e(d["h1"])} {e(hub["names"].get(d["slug"], ""))}"><b><a href="/{d["slug"]}" target="_top">{e(d["h1"])}</a></b>\n<ul>' + "".join(
@@ -792,7 +793,7 @@ def render_hub(hub: dict, items: list) -> tuple[str, list]:
     lds.append({"@context": "https://schema.org", "@type": "ItemList", "@id": BASE + HUB + "#itemlist", "name": hub["h1"], "numberOfItems": len(listed),
                 "itemListElement": [{"@type": "ListItem", "position": i, "url": BASE + h, "name": n} for i, (h, n) in enumerate(listed, 1)]})
     css = CSS_OMOMI_HUB if any(d["weighted"] or d["mazu"] for d in items) else ""
-    body = (head(hub["title"], hub["description"], HUB, "", lds, css + (MN.CSS if mina else "")) + crumb(trail) + "\n" + hero("無料・登録なし", hub["h1"], hub["lead"].replace("{N}", str(num))) +
+    body = (head(hub["title"], hub["description"], HUB, "", lds, css + (MN.CSS if mina else "")) + crumb(trail) + "\n" + hero("無料・登録なし", hub["h1"], hub["lead"].replace("{N}", str(num)).replace("{M}", str(must))) +
             '<div class="tp-wrap">\n' + main +
             '\n\n<p class="tp-more">ほしい書式が無い時は、<a href="/contact" target="_top" data-cta="end" data-cta-target="contact">お問い合わせ</a>から教えてください。どんな場面で使うかを1行で書いていただければ、足す順を決める参考にします。</p>\n'
             f'<p class="tp-note">{e(hub["scope"])}{e(NOTE)}</p>\n</div>\n<script>{JS}</script>\n\n{footer()}\n</body>\n</html>\n')
