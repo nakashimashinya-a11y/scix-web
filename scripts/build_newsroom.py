@@ -104,26 +104,33 @@ MEDIA_KEYS = {"id", "date", "outlet", "title", "url", "release", "lang", "allow"
 MEDIA_KINDS = ("article", "carried")                                   # 編集部・記者の記事／当社の発表の掲載（無い行は article）
 MEDIA_SHOW = 3                                                         # 媒体ごとの段で、畳まずに見せる行の数
 # 媒体の名前の表（表記ゆれ・英語の頁での名前・並びの順は、ここ1か所）。
-# (頁に出す名前, 英語の頁に出す名前, 段の住所の字, 全国紙と通信社か, ホスト, ほかの書き方)。全国紙と通信社は、この表の順に頭へ並ぶ。
+# (頁に出す名前, 英語の頁に出す名前, 段の住所の字, 段の組, ホスト, ほかの書き方)。
+# 段の組＝1 全国紙と通信社（この表の順に頭へ並ぶ）・2 専門の媒体と地方の新聞・3 そのほか（ポータル・発表を機械で書き直して載せる所）。
 # 共同通信はホストを書かない（配信の会社「共同通信PRワイヤー」の頁を、通信社の名前で出さないため）。
 # ホストが当たれば名前の書き方によらずその媒体に寄せる（1つのホストに別の媒体が同居する所は、ホストを書かずに名前で寄せる）。表に無い媒体は、行の名前のまま出る。
 OUTLET_NAMES = (
-    ("朝日新聞デジタル", "The Asahi Shimbun", "asahi", True, ("asahi.com",), ("朝日新聞", "朝日新聞社", "asahi.com")),
-    ("毎日新聞", "The Mainichi Shimbun", "mainichi", True, ("mainichi.jp",), ("毎日新聞デジタル", "毎日新聞社")),
-    ("読売新聞オンライン", "The Yomiuri Shimbun", "yomiuri", True, ("yomiuri.co.jp",), ("読売新聞", "読売新聞社")),
-    ("産経ニュース", "The Sankei Shimbun", "sankei", True, ("sankei.com",), ("産経新聞", "産経新聞社")),
-    ("日本経済新聞", "Nikkei", "nikkei", True, ("nikkei.com",), ("日経新聞", "日経電子版", "日経")),
-    ("時事ドットコム", "Jiji Press", "jiji", True, ("jiji.com",), ("時事通信", "時事通信社", "時事ドットコムニュース")),
-    ("共同通信", "Kyodo News", "kyodo", True, (), ("共同通信社",)),
-    ("環境ビジネスオンライン", "Kankyo Business Online", "kankyo-business", False, ("kankyo-business.jp",), ("環境ビジネス",)),
-    ("メガソーラービジネス plus（日経BP）", "Mega Solar Business plus (Nikkei BP)", "nikkeibp", False, ("project.nikkeibp.co.jp",),
+    ("朝日新聞デジタル", "The Asahi Shimbun", "asahi", 1, ("asahi.com",), ("朝日新聞", "朝日新聞社", "asahi.com")),
+    ("毎日新聞", "The Mainichi Shimbun", "mainichi", 1, ("mainichi.jp",), ("毎日新聞デジタル", "毎日新聞社")),
+    ("読売新聞オンライン", "The Yomiuri Shimbun", "yomiuri", 1, ("yomiuri.co.jp",), ("読売新聞", "読売新聞社")),
+    ("産経ニュース", "The Sankei Shimbun", "sankei", 1, ("sankei.com",), ("産経新聞", "産経新聞社")),
+    ("日本経済新聞", "Nikkei", "nikkei", 1, ("nikkei.com",), ("日経新聞", "日経電子版", "日経")),
+    ("時事ドットコム", "Jiji Press", "jiji", 1, ("jiji.com",), ("時事通信", "時事通信社", "時事ドットコムニュース")),
+    ("共同通信", "Kyodo News", "kyodo", 1, (), ("共同通信社",)),
+    ("環境ビジネスオンライン", "Kankyo Business Online", "kankyo-business", 2, ("kankyo-business.jp",), ("環境ビジネス",)),
+    ("メガソーラービジネス plus（日経BP）", "Mega Solar Business plus (Nikkei BP)", "nikkeibp", 2, ("project.nikkeibp.co.jp",),
      ("日経BP", "メガソーラービジネス", "メガソーラービジネス plus", "日経BP メガソーラービジネス")),
-    ("福島民報", "Fukushima Minpo", "minpo", False, ("minpo.jp",), ("福島民報社",)),
-    ("Infoseekニュース", "Infoseek News", "infoseek", False, ("infoseek.co.jp",), ("Infoseek", "楽天Infoseekニュース")),
-    ("エキサイトニュース", "Excite News", "excite", False, ("excite.co.jp",), ("Excite", "エキサイト", "Exciteニュース")),
-    ("ニコニコニュース", "Niconico News", "nicovideo", False, ("news.nicovideo.jp",), ()),
-    ("イザ！", "iza!", "iza", False, ("iza.ne.jp",), ("iza", "イザ")),
-    ("とれまがニュース", "Toremaga News", "toremaga", False, ("toremaga.com",), ("とれまが",)),
+    ("福島民報", "Fukushima Minpo", "minpo", 2, ("minpo.jp",), ("福島民報社",)),
+    ("Infoseekニュース", "Infoseek News", "infoseek", 3, ("infoseek.co.jp",), ("Infoseek", "楽天Infoseekニュース")),
+    ("エキサイトニュース", "Excite News", "excite", 3, ("excite.co.jp",), ("Excite", "エキサイト", "Exciteニュース")),
+    ("ニコニコニュース", "Niconico News", "nicovideo", 3, ("news.nicovideo.jp",), ()),
+    ("イザ！", "iza!", "iza", 3, ("iza.ne.jp",), ("iza", "イザ")),
+    ("とれまがニュース", "Toremaga News", "toremaga", 3, ("toremaga.com",), ("とれまが",)),
+    ("神戸新聞", "The Kobe Shimbun", "kobe-np", 2, ("kobe-np.co.jp",), ("神戸新聞NEXT", "神戸新聞社")),
+    ("下野新聞", "Shimotsuke Shimbun", "shimotsuke", 2, ("shimotsuke.co.jp",), ("下野新聞社", "下野新聞デジタル")),
+    ("ライブドアニュース", "livedoor News", "livedoor", 3, ("news.livedoor.com",), ("livedoor ニュース", "livedoor NEWS")),
+    ("Mapionニュース", "Mapion News", "mapion", 3, ("mapion.co.jp",), ("Mapion", "マピオンニュース")),
+    ("アットエス（静岡新聞SBS）", "@S (Shizuoka Shimbun SBS)", "at-s", 3, ("at-s.com",), ("アットエス",)),
+    ("Dellows News", "Dellows News", "dellows", 3, ("news.dellows.jp",), ()),
 )
 MEDIA_OWN = ("サイエンスエックス", "ScienceX", "蓄電所マーケット")       # 記事の頁に在るはずの当社の名前（空白を詰めて見る）
 MEDIA_NOT = ("scix.co.jp", "prtimes.jp", "prtimes.com", "value-press.com")   # 媒体として受けないホスト（自社・配信先＝発表そのものの頁）
@@ -814,6 +821,11 @@ def outlet_of(x: dict):
     return next((o for o in OUTLET_NAMES if key in [outlet_key(n) for n in (o[0], *o[5])]), None)
 
 
+def person_rows(m: dict) -> list:
+    """代表の頁（/nakashima）の「媒体の記事」に出す行＝編集部の記事だけ。発表を機械で書き直して載せる所（段の組が3）の行は出さない。"""
+    return [x for x in media_entries(m) if x.get("kind", "article") == "article" and (outlet_of(x) or (0,) * 4)[3] != 3]
+
+
 def host_name(url: str) -> str:
     """住所のホストの、媒体の名前に当たる所（project.nikkeibp.co.jp → nikkeibp）。"""
     labels = [x for x in urllib.parse.urlsplit(url).netloc.lower().split(".") if x not in ("www", "co", "ne", "or", "ac", "go", "com", "net", "org", "jp", "info", "biz")]
@@ -822,20 +834,22 @@ def host_name(url: str) -> str:
 
 def outlet_groups(m: dict) -> list:
     """媒体ごとのまとまり [{name, en, key, rows（新しい順）, articles, carried}]。
-    並び＝全国紙と通信社（表の順）→ 編集部の記事が在る媒体 → 本数の多い順（同じなら新しい方・名前の順）。"""
+    並び＝全国紙と通信社（表の順）→ 専門の媒体と地方の新聞（編集部の記事が在る方が先）→ そのほか。中は本数の多い順（同じなら新しい方・名前の順）。
+    表に無い媒体は、編集部の記事が在るか、名前に「新聞」「新報」「日報」「民報」が在れば2つ目の組、ほかは3つ目。"""
     groups = {}
     for x in media_entries(m):
         o = outlet_of(x)
         g = groups.setdefault(o[0] if o else outlet_key(x["outlet"]),
-                              {"name": o[0] if o else x["outlet"], "en": o[1] if o else x["outlet"], "key": o[2] if o else "", "rank": OUTLET_NAMES.index(o) if o and o[3] else None, "rows": []})
+                              {"name": o[0] if o else x["outlet"], "en": o[1] if o else x["outlet"], "key": o[2] if o else "", "rank": OUTLET_NAMES.index(o) if o and o[3] == 1 else 0, "tier": o[3] if o else 0, "rows": []})
         g["rows"].append(x)
     out = list(groups.values())
     for g in out:
         g["articles"] = sum(1 for x in g["rows"] if x.get("kind", "article") == "article")
         g["carried"] = len(g["rows"]) - g["articles"]
+        g["tier"] = g["tier"] or (2 if g["articles"] or re.search("新聞|新報|日報|民報", g["name"]) else 3)
     out.sort(key=lambda g: g["name"])
     out.sort(key=lambda g: g["rows"][0]["date"], reverse=True)
-    out.sort(key=lambda g: (0, g["rank"], 0) if g["rank"] is not None else (1, 0 if g["articles"] else 1, -len(g["rows"])))
+    out.sort(key=lambda g: (g["tier"], g["rank"], 0 if g["articles"] and g["tier"] == 2 else 1, 0 if g["tier"] == 1 else -len(g["rows"])))
     # 段の住所の字。表に無い媒体はホストの名前から（同じ字になれば、名前の順に番号を足す）
     taken = {o[2] for o in OUTLET_NAMES}
     for g in sorted((g for g in out if not g["key"]), key=lambda g: g["name"]):

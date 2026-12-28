@@ -605,6 +605,12 @@ def t_media():
     ok(len(g[1]["rows"]) == 2 and any(x["name"] == "Infoseekニュース" for x in g) and sum(len(x["rows"]) for x in g) == len(mix), "メディア: 表記ゆれは1つの媒体に寄せる・行は落とさない")
     ok(len([x for x in g if B.outlet_key(x["name"]) == "見本紙"]) == 1 and all(x["name"] != "共同通信" for x in g), "メディア: 空白だけの違いは同じ媒体・配信の会社を通信社の名前で出さない")
     ok(len({x["key"] for x in g}) == len(g) and all(re.fullmatch(r"[a-z0-9-]+", x["key"]) for x in g), "メディア: 段の住所の字は重ならない")
+    g3 = [x["name"] for x in B.outlet_groups({"items": [mk(40 + i, "Dellows News", "news.dellows.jp", "article") for i in range(6)] + [mk(50 + i, "見本ポータル", "portal.example.jp") for i in range(9)]
+                                             + [mk(60, "見本日報", "nippo.example.jp"), mk(61, "環境ビジネス", "www.kankyo-business.jp", "article"), mk(62, "毎日新聞", "mainichi.jp")]})]
+    ok(g3 == ["毎日新聞", "環境ビジネスオンライン", "見本日報", "見本ポータル", "Dellows News"], f"メディア: 書き直しの媒体とポータルは、本数が多くても新聞と専門の媒体の下 {g3}")
+    pr = {x["outlet"] for x in B.person_rows({"items": [mk(70, "Dellows News", "news.dellows.jp", "article"), mk(71, "環境ビジネス", "www.kankyo-business.jp", "article"), mk(72, "毎日新聞", "mainichi.jp"),
+                                                        mk(73, "見本専門紙", "s.example.jp", "article")]})}
+    ok(pr == {"環境ビジネス", "見本専門紙"}, f"メディア: 代表の頁は編集部の記事だけ・書き直しの媒体は出さない {pr}")
     keys = [o[2] for o in B.OUTLET_NAMES]
     names = [B.outlet_key(n) for o in B.OUTLET_NAMES for n in {B.outlet_key(x): x for x in (o[0], *o[5])}]
     ok(len(set(keys)) == len(keys) and len(set(names)) == len(names), "メディア: 媒体の名前の表に、重なりが無い")
