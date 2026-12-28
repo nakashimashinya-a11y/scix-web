@@ -534,5 +534,6 @@ Chrome（Googleログイン済み・`hl=ja&gl=jp&pws=0&num=10`）で見た、sci
 | 2026-12-28 | /column-somosomo-17（日英中） | 誤りの訂正（class: body・題・説明・h1・住所は変えていない）: 「日本の卸電力は0.01円より下がりません」を、日本卸電力取引所（JEPX）の値段の話だと分かる字に直した | なし（事実の訂正） |
 | 2026-12-29 | 需給調整市場の取引の数・取引会員の数を載せている頁の全部（300頁・日英中）。一覧は scripts/add_eprx_terms.py が決まった出典の字で決める | class: other（全頁共通の区画・題・説明・h1・本文の数は変えていない・sitemap の lastmod も進めていない）: 取引所の求めで、免責事項の全文と「ご利用の方は、これに同意いただいたものとします」を下の帯のすぐ前に畳んで載せた（英語・中国語は日本語の原文＋参考の訳）。出典の字が無かった /column-somosomo-14・/column-balancing-stats-abroad-cases・/column-balancing-saturation-pumped（日英中）・/press・/newsroom（日英）・発表の頁4本には出典の1行も足した | なし（出典の表示） |
 | 2026-12-29 | /embed/flash/areas-*（日英・検索に出さない頁） | class: other: 9管区を並べた図が、12/27 から枠と題だけで白く出ていたのを直した（台本の切り出しから部品が1つ外れていた）。同じ抜けは焼く時に止まる | なし（不具合の直し） |
+| 2026-12-29 | /newsroom・/en/newsroom | class: body（題・説明・h1・住所は変えていない）: 「メディアでの紹介」を、媒体の名前を頭に並べて媒体ごとの段に分ける形に替えた。当社の発表がそのまま載った掲載も載せられるようにした（行ごとに「編集部の記事」「当社の発表の掲載」と出す）。llms.txt は、前の題の直しに合わせて焼き直しただけ | なし（見せ方） |
 
 IndexNow（Bing 等）は `python3 scripts/ping_indexnow.py /path…` で送る。 09-17（#86 公開後）送信済み: `/`・`/knowledge`・`/company`・コラム54本（カテゴリパンくずを足した48本＋深掘り子6本）＝57 URL・HTTP 200。09-17 送信済み: `/` と日本語ページ88本（ヘッダー再編 #85 でレンダリング後のナビ文言が変わったページ。EN/ZH は不変なので送っていない）。いずれも HTTP 200。09-05 送信済み: /projects /transfer /sourcing /fund /grid-storage /knowledge /investors /partners /column-trading ほか変更ページ。
