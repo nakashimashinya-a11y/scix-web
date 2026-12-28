@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-28",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 287,
+  "projectCount": 286,
   "projects": [
     {
       "id": "HV-825",
@@ -1567,23 +1567,6 @@
       "scheme": "完成渡し",
       "firstSeen": "2026-12-10",
       "updatedAt": "2026-12-18"
-    },
-    {
-      "id": "HV-692",
-      "area": "九州",
-      "pref": "鹿児島県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": true,
-      "status": "連系済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-12-10",
-      "updatedAt": "2026-12-20"
     },
     {
       "id": "HV-691",
