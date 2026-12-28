@@ -27,7 +27,7 @@
    - 8 節の「構成の変更」の表: これまでに自動公開した構成の変更の、着地セッション・着地リードの前後と判定（better／flat／worse）。**worse だった変更と同じ案は出さない**（差し戻しは週次がやる）
    - 9 節「今週触らないページ」（14日以内に変更済み・効果測定中）。**ハブ・トップの数え方はこのブリーフだけ違う**: 変更台帳の構成系のエントリ（class が hub／hub-order／top-order／nav／rollback＝週次による差し戻し、または構成レビューが公開したもの＝source=structure）に、そのページが測る対象として載っているときだけ凍結する。コラムを足したときのカード・件数・新着・JSON-LD の焼き直しや、title・description の変更では凍結しない（毎週コラムを足すたびに触られるため）。9 節の末尾に「いま凍結中のハブ・トップ」が書いてある
 2. `docs/seo-change-log.md` の先頭 30 行と、`docs/seo-automation.md` の「月1回の構成レビュー」の節
-3. 規則の正本は、このリポジトリの `CLAUDE.md`（O16 の行）と共通ルール（`~/.claude/CLAUDE.md` の O16-7・O16-12・O16-19）。下のメモは背景と例として読む（絶対パス。**必ず読む**。規則と食い違えば規則が正）:
+3. 規則の正本は、このリポジトリの `CLAUDE.md`（O16 の行）と共通ルール（`~/.claude/CLAUDE.md` の O16-7・O16-19）。下のメモは背景と例として読む（絶対パス。**必ず読む**。規則と食い違えば規則が正）:
    - `~/.claude/projects/-Users-dr-shinyanakashima-projects-scix-web/memory/scix-web-knowledge-first-2026-09.md`（いまの構成がなぜこうなっているか。2026-09-17 の再設計の根拠）
    - `~/.claude/projects/-Users-dr-shinyanakashima-projects-scix-web/memory/scix-web-overhaul-decisions-2026-09.md`（中島さんの確定判断11点）
    - `~/.claude/projects/-Users-dr-shinyanakashima-projects-scix-web/memory/scix-web-seo-conventions.md`（JSON-LD・meta・CTA の規約）
@@ -51,7 +51,7 @@ S4（セッション0）・S5（孤立）は、上の型のどれかで入口を
 **ブリーフ 9 節「今週触らないページ」は触らない**（効果測定中）。ハブとトップは、9 節の末尾の「いま凍結中のハブ・トップ」に載っていなければ構成を変えてよい（コラムを足しただけの週は載らない）。載っていれば、そのページの hub-order・top-order・funnel-block は来月に回す（検査も同じ数え方で凍結を当てる＝止まる）。9 節に「参考（凍結ではない）」の行があれば、そのページは台帳に記帳の無い構成の変更が直近にあった＝28 日の数字に変更前の期間が混ざるので、根拠にするならそのことを `rationale` に書く（弱ければ来月に回す）。**S8 で proposed のまま残っている提案と同じ案は出さない**。expired（不採用）と同じ案は、根拠の数字が変わっていなければ出さない。自動公開した変更が worse だったもの（S8・8 節）と同じ案も出さない。
 
 ## 絶対に守ること
-- **「一次情報」「一次ソース」と書かない**（文面スタイル規約の T06-12）。言いたいことに応じて 公表資料／原文／原典／出典 と書く。検査で止まる。
+- **「一次情報」「一次ソース」と書かない**（サイトの検査 `guard_diff.py` の決まり）。言いたいことに応じて 公表資料／原文／原典／出典 と書く。検査で止まる。
 
 - **触らない**: フォーム（contact / sell-form / thanks / privacy）・`/fund`（fund.html）・`projects.json`・`vercel.json`・`robots.txt`・`scripts/`・`.github/`・`img/`・`files/`・**`<!--S:…-->` マーカーの内側**（件数・案件の静的一覧・新着。節ごと動かすのはよいが、中身は 1 文字も変えない）・**`projects.html` の `<script>`**・`docs/seo-change-log.md`。どれも検査で弾かれる
 - **ヒーローより上は変えない**: トップは `<body>` の先頭から `<section class="hero …">`（class が hero で始まる節）の終わりまで、ハブは最初の `</h1>` まで。ハブ・トップの title・description・canonical も変えない
