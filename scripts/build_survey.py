@@ -47,6 +47,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_market_data as bmd  # noqa: E402  頭・下の帯・引用の箱・CSV の型は市場データの頁と同じ物を使う
+import eprx_credit  # noqa: E402  取引所（EPRX）の出典の字と免責事項
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 from inject_stats import _esc  # noqa: E402
 
@@ -893,7 +894,7 @@ def outputs(issues, annuals=None):
         pages["en/research/survey/index.html"] = render_index(issues, "en", annuals)
         with open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8") as fh:
             pages["sitemap.xml"] = sync_sitemap(fh.read(), issues, annuals)
-    return pages
+    return {n: eprx_credit.with_terms_file(n, t) for n, t in pages.items()}   # 取引所の免責事項の全文と同意の1行（決まった出典の字がある頁だけ）
 
 
 def _arg(name):

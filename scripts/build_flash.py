@@ -5751,7 +5751,7 @@ EMBED_AREAS = [("areas-primary", "1-0"), ("areas-battery", "1-1"), ("areas-compo
 # 名前 → 作ってある図（頁の e4・e5・e6・j1・j2・j4）。頁と同じ SVG を使う
 EMBED_STATIC = [("balancing-hours", "e4"), ("balancing-area-range", "e5"), ("balancing-area-bought", "e6"),
                 ("jepx-daily-average", "j1"), ("jepx-daily-spread", "j2"), ("jepx-day-curve", "j4")]
-EMBED_AREA_H = {"ja": 780, "en": 930}   # 9管区の図の、貼るコードの高さ（px・貼る場所の幅が500px以上なら切れない値＝ヘッドレス Chrome の実測。狭い画面は、高さを自動で合わせる台本で）
+EMBED_AREA_H = {"ja": 810, "en": 980}   # 9管区の図の、貼るコードの高さ（px・貼る場所の幅が500px以上なら切れない値＝ヘッドレス Chrome の実測。狭い画面は、高さを自動で合わせる台本で）
 EMBED_CSS = """
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff}
@@ -5822,12 +5822,15 @@ def embed_area_js(name):
     """頁の台本（AREA_JS）から、図の頭の部品・札・「9管区を並べる」の描き方だけを切り出し、1枚の図を描く台本にする（切り出せなければ例外＝焼かない）。"""
     js = AREA_JS.strip()
     i_tip, i_keep = js.index("  // 小さな札"), js.index("  // 押した物が、押した後も")
-    i_n2, i_sel = js.index("  function nice2("), js.index("  function cmpSel(")
+    i_n2, i_sel = js.index("  function fixed("), js.index("  function cmpSel(")
     assert 0 < i_tip < i_keep < i_n2 < i_sel and js.startswith("(function(){") and js.endswith("})();")
     tail = ("  var host=document.querySelector('.fl-cmp');\n"
             "  if(host&&D.hm){try{cmp();}catch(e){}\n"
             "    var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(host.clientWidth!==cmp.w){try{cmp();}catch(e){}}},200);});}\n")
-    return strip_js_comments(js[:i_tip] + js[i_tip:i_keep] + js[i_n2:i_sel] + tail) + (EMBED_HEIGHT_JS % json.dumps(name)) + "\n})();"
+    cut = strip_js_comments(js[:i_tip] + js[i_tip:i_keep] + js[i_n2:i_sel] + tail)
+    miss = [n for n in re.findall(r"^  function (\w+)\(", js, re.M) if re.search(r"(?<![\w.])%s\(" % n, cut) and "function %s(" % n not in cut]
+    assert not miss, "埋め込みの台本が、切り出していない部品を呼ぶ: %s" % miss   # 2026-12-27〜29、fixed が外れて図が白いまま出ていた（例外は描く所で握りつぶすので見えない）
+    return cut + (EMBED_HEIGHT_JS % json.dumps(name)) + "\n})();"
 
 
 def embed_page(lang, name, title, lead, inner, note, src_line, script=""):
@@ -5876,7 +5879,7 @@ def embed_height(kind, ref, figs, lang):
     if kind == "area":
         return EMBED_AREA_H[lang]
     m = re.search(rb'viewBox="0 0 ([\d.]+) ([\d.]+)"', figs[(lang, ref)][:800])
-    return int(math.ceil((696 * float(m.group(2)) / float(m.group(1)) + 190) / 10.0) * 10) if m else 520
+    return int(math.ceil((696 * float(m.group(2)) / float(m.group(1)) + (250 if lang == "en" and ref[0] == "e" else 190)) / 10.0) * 10) if m else 520   # 英語の需給調整市場の図は、免責の1行（2行に折れる）の分も足す
 
 
 # 午後の版（値段は毎日15時すぎ・天気や発電所の停止は朝7時ごろ）の時だけ、頁と貼り方の頁に残る「毎朝」の字を替える（題・説明・注）。
@@ -6264,7 +6267,7 @@ def main():
         files["sitemap.xml"] = sm2.encode("utf-8")
     changed = []
     for rel, data in sorted(files.items()):
-        data = pm_page(dd, rel, data)
+        data = eprx_credit.with_terms_file(rel, pm_page(dd, rel, data))   # 取引所の免責事項の全文と同意の1行（決まった出典の字がある頁だけ）
         p = os.path.join(ROOT, rel)
         old = open(p, "rb").read() if os.path.isfile(p) else None
         if old != data:

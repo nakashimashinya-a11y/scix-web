@@ -1284,6 +1284,7 @@ def main():
 
         changed = []
         for rel, data in sorted(files.items()):
+            data = eprx_credit.with_terms_file(rel, data)   # 取引所の免責事項の全文と同意の1行（決まった出典の字がある頁だけ）
             p = os.path.join(ROOT, rel)
             old = open(p, "rb").read() if os.path.isfile(p) else None
             if old != data:

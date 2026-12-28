@@ -74,6 +74,8 @@ jobs:
         run: python3 scripts/seo/selftest_lost_words.py
       - name: 健診（時間切れの読み直し・切れたリンクと転送を指すリンク・検索に出たのに開けない住所。合成のサイト。ネットは使わない）
         run: python3 scripts/seo/selftest_health.py
+      - name: 取引所の免責事項の全文が、決まった出典の字がある頁の全部にちょうど1つあるか（日本語は原文と一字一句同じ。ネットは使わない）
+        run: python3 scripts/selftest_eprx_terms.py
       - name: 頁の技術の側の部品（x-default・報道資料室のリンクの今の行き先・書式の頁の並び。ネットは使わない）
         run: python3 scripts/selftest_seo_tech.py
       - name: 言葉の対のある頁に x-default があるか（sitemap も。ネットは使わない）

@@ -43,7 +43,7 @@ NET = "#B0247E"                                       # 手元に残る額の棒
 BASE_PATH = {"ja": "/column-bess-earnings", "en": "/en/column-bess-earnings", "zh": "/zh-column-bess-earnings"}
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from lab_name import NAME  # noqa: E402  見せる名前の元
-from eprx_credit import credit  # noqa: E402  取引所が示した決まりの出典の字
+from eprx_credit import credit, with_terms_file  # noqa: E402  取引所が示した決まりの出典の字
 HOME = {"ja": ("ホーム", "/"), "en": ("Home", "/en"), "zh": ("首页", "/zh")}
 MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
@@ -632,6 +632,7 @@ def stamp(write=True):
         with open(f, encoding="utf-8") as fh:
             s = fh.read()
         t = re.sub(r'(?<=")/(%s)\?v=[0-9a-f]{8}(?=")' % "|".join(re.escape(x) for x in FILES), lambda m: ver(m.group(1)), s)
+        t = with_terms_file(p, t)   # 取引所の免責事項（決まった出典の字がある頁だけ）
         if t != s:
             bad.append(p)
             if write:

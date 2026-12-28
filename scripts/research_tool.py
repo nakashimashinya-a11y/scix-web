@@ -127,7 +127,7 @@ def put():
         new = section(lang).rstrip("\n")
         if a < 0 or z < a or s.count(MARK[0]) != 1 or not new:
             raise SystemExit("%s に道具の区画の印が1つに決まらないか、図の材料が無い（先に scripts/build_reports.py）" % rel)
-        t = s[:a] + new + s[z + len(MARK[1]):]
+        t = eprx_credit.with_terms_file(rel, s[:a] + new + s[z + len(MARK[1]):])   # 取引所の免責事項（決まった出典の字がある頁だけ）
         if t != s:
             out.append(rel)
             with open(p, "w", encoding="utf-8") as fh:

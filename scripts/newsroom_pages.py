@@ -31,7 +31,8 @@ import xdefault
 import eprx_credit  # 取引所（EPRX）の公表データの、決まった出典の字
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "eprx_credit.json"), encoding="utf-8") as _f:
-    EPRX_IDS = frozenset(json.load(_f)["newsroom"])
+    _eprx = json.load(_f)
+EPRX_IDS, EPRX_MEMBER_IDS = frozenset(_eprx["newsroom"]), frozenset(_eprx["newsroom_members"])
 
 BASE = "https://www.scix.co.jp"
 MARKET = "https://dealroom.scix.co.jp"
@@ -538,7 +539,10 @@ def body_html(body: dict, image: dict | None, fig_from: str) -> str:
 
 
 def eprx_line(r: dict, lg: str) -> str:
-    """取引所（EPRX）の取引の数を使う発表（scripts/data/eprx_credit.json の newsroom）だけ、本文の下に決まった出典の字を1行。本文の字は配信のまま。"""
+    """取引所（EPRX）の取引の数を使う発表（scripts/data/eprx_credit.json の newsroom）と、取引会員の一覧を数えた発表（同 newsroom_members）だけ、本文の下に決まった出典の字を1行。本文の字は配信のまま。"""
+    if r["id"] in EPRX_MEMBER_IDS:
+        lead, name = ("この発表の取引会員の数: " if lg == "ja" else "Trading member counts in this release: "), "取引会員一覧"
+        return '\n<p class="md-note" style="max-width:820px;margin-top:18px">' + html.escape(lead + eprx_credit.credit(lg, name), quote=True) + "</p>"
     if r["id"] not in EPRX_IDS:
         return ""
     lead = "この発表の需給調整市場の数字: " if lg == "ja" else "Balancing market figures in this release: "
