@@ -60,8 +60,11 @@
       two.hidden = none; $('.sim-foot .t').textContent = st.view ? T.foot_net : T.foot;
       if (none) { $('.sim-a1').textContent = T.none; $('.sim-sr').textContent = ''; return; }
       var v = vals(), hi = Math.max.apply(null, D.data[st.ym].map(full)), C0 = [249, 227, 240], C1 = [176, 36, 126];
+      window.SIM.at = st.ym; window.SIM.links();      // 「毎日」「30分ごと」のリンクは、いま見えている月へ
+      $('.sim-dayl span').textContent = fill(T.day, { m: +st.ym.slice(5), MM: MN[+st.ym.slice(5) - 1] });
       $('.sim-a1').innerHTML = '<b class="n">' + names[open] + '</b> <strong>' + fill(T.v, { v: money(v[open]) }) + '</strong> ' + gap(v[open]) + '<span class="w">' +
         fill(T.when, { m: ymL(st.ym), r: st.view ? fill(T.when, { m: T.net, r: rank(v, open) }) : rank(v, open) }) + '</span>';
+      $('.sim-late').textContent = st.late ? fill(T.late, { m: ymL(st.late) }) : ''; $('.sim-late').hidden = !st.late;
       $$('.sim-a').forEach(function (g) {
         var k = +g.getAttribute('data-i'), t = Math.max(0, Math.min(1, v[k] / hi));      // 濃い端＝この月の「全部の市場・売上」のいちばん多い管区・薄い端＝0（市場を減らすと地図が薄くなる）
         g.setAttribute('fill', 'rgb(' + C0.map(function (c, j) { return rnd(c + (C1[j] - c) * t); }).join(',') + ')');
@@ -123,7 +126,7 @@
     function keep() { window.SIM.keep({ m: st.m === '11111' ? '' : st.m, ng: st.ng ? '' : '0', v: st.view ? 'net' : '' }); }
     function set(o) {
       if ('open' in o) { open = o.open; window.SIM.set({ area: open }); }
-      if (o.ym) { st.ym = o.ym; window.SIM.set({ ym: o.ym }); }
+      if (o.ym) { st.late = ''; st.ym = o.ym; window.SIM.set({ ym: o.ym }); }
       if (o.m) st.m = o.m;
       if ('ng' in o) st.ng = o.ng;
       if ('view' in o) st.view = o.view;
@@ -151,7 +154,7 @@
     function go(j) {
       D = j; top = axis(); st = { ym: D.months[D.months.length - 1], m: '11111', ng: true, view: 0 };
       var s = window.SIM.get();
-      if (s.ym && D.months.indexOf(s.ym) >= 0) st.ym = s.ym;
+      if (s.ym && D.months.indexOf(s.ym) >= 0) st.ym = s.ym; else if (s.ym > st.ym) st.late = s.ym;      // まだ月の途中（毎日・30分ごとだけ在る月）から来た時は、いちばん新しい月を出して、訳を1句
       // 住所に印が在れば住所だけ・無ければ、この訪問で前に選んだ物
       var o = /^[01]{5}$/.test(param('m')) || param('ng') || param('v') ? { m: param('m'), ng: param('ng'), v: param('v') } : window.SIM.kept();
       if (/^[01]{5}$/.test(o.m)) st.m = o.m;
