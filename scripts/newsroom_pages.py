@@ -549,6 +549,15 @@ def eprx_line(r: dict, lg: str) -> str:
     return '\n<p class="md-note" style="max-width:820px;margin-top:18px">' + html.escape(lead + eprx_credit.credit(lg), quote=True) + "</p>"
 
 
+TITLE_MAX = 70                               # 検索の題（<title>）の字数の目安。これを超える時だけ、後ろの社名を落とす（Bing の Site Scan・2026-12-26）
+
+
+def search_title(title: str, pipe: str, brand: str) -> str:
+    """<title> の字。「題＋社名」が TITLE_MAX を超える時は題だけ（題そのものは切らない。h1・og:title・headline は配信の題のまま）。"""
+    full = f"{title}{pipe}{brand}"
+    return full if len(full) <= TITLE_MAX else title
+
+
 def render_page(r: dict, body: dict, c: dict) -> str:
     """プレスリリース1本の頁。c は build_newsroom.py が渡す部品:
     L（一覧の頁の言葉）・css・ga・font・footer・org_id・site_id・outlet_name・date(ymd, lg)・related(href, title, csvs)・image・alt_path・
@@ -562,7 +571,7 @@ def render_page(r: dict, body: dict, c: dict) -> str:
     title = r["title"]
     # 検索の題と説明を別に決めた本（英語の頁なのに配信の題が日本語から始まる物）。頁の h1 と NewsArticle の headline は配信の題のまま。
     desc = r.get("head_desc") or describe(body)
-    head_title = r.get("head_title") or f"{title}{g['pipe']}{g['brand']}"
+    head_title = r.get("head_title") or search_title(title, g["pipe"], g["brand"])
     og_title = r.get("head_title") or title
     date = c["date"](r["date"], lg)
     published = body.get("published") or f"{r['date']}T00:00:00{JST}"
