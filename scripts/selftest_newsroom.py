@@ -616,7 +616,9 @@ def t_media():
     ok(len(set(keys)) == len(keys) and len(set(names)) == len(names), "メディア: 媒体の名前の表に、重なりが無い")
     h = B.media_html({"items": mix}, dict(d, releases=[a]), "ja")
     port = h.split('<h4>見本ポータル', 1)[1].split("</div>", 1)[0]
-    ok(port.split("<details>")[0].count("<li ") == 3 and port.split("<details>")[1].count("<li ") == 2 and "ほか2本を見る" in port, "メディア: 3本まで見せ、残りは畳む（字は HTML に在る）")
+    ok(port.split("<details>")[0].count("<li ") == 1 and port.split("<details>")[1].count("<li ") == 4 and "ほか4本を見る" in port, "メディア: ポータルは1本だけ見せ、残りは畳む（字は HTML に在る）")
+    asa = B.media_html({"items": [mk(80 + i, "朝日新聞", "www.asahi.com") for i in range(5)]}, dict(d, releases=[a]), "ja")
+    ok(asa.split("<details>")[0].count("<li id=") == 3 and "ほか2本を見る" in asa, "メディア: 新聞は3本まで見せ、残りは畳む")
     ok(h.count("<i>当社の発表の掲載</i>") == len(mix) - 1 and "当社の発表の掲載 2本" in h, "メディア: 掲載には「当社の発表の掲載」と出す")
     ok("<img" not in h and big.count("<li id=") == 1500 and len(big.encode()) < 1500 * 700, f"メディア: 1500行でも1行700バイトまで（{len(big.encode()) // 1500}）")
 
