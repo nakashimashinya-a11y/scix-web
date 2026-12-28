@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-28",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 286,
+  "projectCount": 285,
   "projects": [
     {
       "id": "HV-825",
@@ -3386,23 +3386,6 @@
       "scheme": "完成渡し",
       "firstSeen": "2026-11-05",
       "updatedAt": null
-    },
-    {
-      "id": "HV-517",
-      "area": "中部",
-      "pref": "三重県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-11-05",
-      "updatedAt": "2026-12-18"
     },
     {
       "id": "HV-516",
