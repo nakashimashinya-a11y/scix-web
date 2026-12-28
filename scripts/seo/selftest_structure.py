@@ -956,7 +956,7 @@ def main() -> int:
                 "マニフェスト 0: summary: 非公開の禁止語（SYN-1）", ref="selftest-quiet", forbid=SYN_SHOWN)
         #   一覧が無い・式が 0 個・壊れた行 → 止める（黙って通さない）。本番の一覧（~/.config/scix-web/private_banned.tsv）が消えた回と同じ
         edit(repo, "column-auction.html", link)
-        c.guard("週次: 非公開の禁止語一覧が無ければ止める", wk, False, "非公開の禁止語一覧が読めないので止める（O16-7・O16-12）",
+        c.guard("週次: 非公開の禁止語一覧が無ければ止める", wk, False, "非公開の禁止語一覧が読めないので止める（O16-7）",
                 profile="weekly", banned=tmp / "no-such-list.tsv")
         (tmp / "banned_empty.tsv").write_text("# 式なし\n\n", encoding="utf-8")
         edit(repo, "column-auction.html", link)

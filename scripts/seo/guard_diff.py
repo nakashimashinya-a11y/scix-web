@@ -181,7 +181,7 @@ def lead_number(s) -> bool:
 
 
 ICHIJI_RE = re.compile(r"一次情報|一次ソース|[1１]次情報|[1１]次ソース")
-ICHIJI_WHY = "「一次情報」「一次ソース」は書かない（T06-12: 公表資料・原文・原典・出典と書く）"
+ICHIJI_WHY = "「一次情報」「一次ソース」は書かない（公表資料・原文・原典・出典と書く）"
 # サイトの決まり: 自称の「中立」「neutral」を止める。外すのは自称でない決まった書き方だけ: シナリオ名（強気・中立・弱気／「中立：約…」
 # 「中立＝…」・表の見出し <th>中立</th>・「中立」シナリオ／"neutral" scenario）、技術中立、carbon-／climate-／net-／technology-neutral、
 # アンカーの id（#neutral・id="neutral"）。引用符でくくっただけの自称（当社は「中立」の立場・“neutral” party）と
@@ -331,7 +331,7 @@ def public_text_problems(label: str, v) -> list:
 # 一覧が読めないときは止める（公開しない側に倒す）。SCIX_WEB_PRIVATE_BANNED は selftest が合成の一覧を指すためだけのもの
 PRIVATE_BANNED_ENV = "SCIX_WEB_PRIVATE_BANNED"
 PRIVATE_BANNED_DEFAULT = Path.home() / ".config" / "scix-web" / "private_banned.tsv"
-PRIVATE_BANNED_UNREADABLE = "非公開の禁止語一覧が読めないので止める（O16-7・O16-12）"
+PRIVATE_BANNED_UNREADABLE = "非公開の禁止語一覧が読めないので止める（O16-7）"
 PRIVATE_HIDDEN = "（非公開の禁止語に当たるので抜粋は出さない）"
 
 
