@@ -3,15 +3,15 @@
   "columns": [
     "aggregator-fee", "aggregators", "aggregators-contract", "aggregators-pricing", "aggregators-switching", "area-data",
     "balancing-market", "balancing-market-penalty", "balancing-market-primary",
-    "balancing-saturation", "balancing-saturation-floor", "balancing-saturation-grid", "balancing-saturation-supply", "balancing-saturation-volume",
-    "balancing-stats", "balancing-stats-abroad", "balancing-stats-areas", "balancing-stats-areas-east", "balancing-stats-areas-west", "balancing-stats-bids",
+    "balancing-saturation", "balancing-saturation-floor", "balancing-saturation-grid", "balancing-saturation-pumped", "balancing-saturation-supply", "balancing-saturation-volume",
+    "balancing-stats", "balancing-stats-abroad", "balancing-stats-abroad-cases", "balancing-stats-areas", "balancing-stats-areas-east", "balancing-stats-areas-west", "balancing-stats-bids",
     "balancing-stats-connections", "balancing-stats-daily", "balancing-stats-offline", "balancing-stats-offline-price", "balancing-stats-quantity",
     "balancing-stats-schedule", "balancing-stats-tertiary2",
     "bess-earnings", "bess-earnings-actuals", "bess-earnings-areas", "bess-earnings-build", "bess-earnings-day", "bess-earnings-markets", "bess-earnings-skill", "bess-earnings-sources",
     "bess-insurance-bi", "bidding-ceiling", "bidding-ceiling-market", "bidding-ceiling-recovery", "biz", "buyer-structures-track", "cashflow", "day-ahead", "eprx",
     "financing-review", "foreign-investor", "hazard-eal-calc", "land-lease", "long-term-contract", "low-voltage-market", "merchant", "om-downtime",
     "price-cap", "price-cap-after", "price-cap-next", "project-price-area", "regional-revenue", "revenue", "revenue-payment",
-    "somosomo-4", "somosomo-6", "somosomo-9", "somosomo-15", "somosomo-16", "somosomo-17", "somosomo-20"
+    "somosomo-4", "somosomo-6", "somosomo-9", "somosomo-14", "somosomo-15", "somosomo-16", "somosomo-17", "somosomo-20"
   ],
   "members": ["aggregators", "aggregators-roster"],
   "newsroom": [
@@ -25,10 +25,16 @@
     "2026-12-08-prtimes-000000025-000195288",
     "2026-12-08-valuepress-385680",
     "2026-12-09-prtimes-000000021-000195288",
+    "2026-12-09-valuepress-386068",
     "2026-12-14-prtimes-000000041-000195288",
+    "2026-12-15-valuepress-385622",
     "2026-12-16-prtimes-000000039-000195288",
     "2026-12-17-prtimes-000000035-000195288",
     "2026-12-17-valuepress-386745",
     "2026-12-18-prtimes-000000042-000195288"
+  ],
+  "newsroom_members": [
+    "2026-11-25-valuepress-384990",
+    "2026-11-26-prtimes-000000004-000195288"
   ]
 }

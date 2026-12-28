@@ -328,7 +328,8 @@ def path_of(url: str) -> str:
 # あわせて読む scix-related-block・連載の札 scix-series-foot など）は、生成器が書いても読み手が読むその頁の文なので数える。
 # 迷う区画は足さない（凍結する側に倒す）。
 SHARED_REGIONS = ("scix-ft-dest", "scix-entrances", "scix-cluster", "scix-mid-cta", "scix-g:cta-mid", "scix-g:cta-end",
-                  "scix-g:crumb", "scix-entry-top", "scix-entry-end")
+                  "scix-g:crumb", "scix-entry-top", "scix-entry-end",
+                  "scix-eprx-terms")   # scix-eprx-terms＝取引所の免責事項の全文（scripts/eprx_credit.py・出典の字がある頁の全部に同じ字）
 # 2026-12-17 に読み物の全部（日英中）から一度に外した宣伝の箱（中島「ナレッジの価値をなくしてまで広告しない」）。外した回を「頁を変えた」と数えない:
 # 題のすぐ下の1行（scix-entry-top）と終わりの1行（scix-entry-end・よくある質問の後ろへ移した。どちらも上の SHARED_REGIONS）・1つ目の節の後の立場別の箱（用語集への行だけ残した）・柱の頁の冒頭の箱・英語のコラムの途中のマーケットへの行
 _AD_BOX_RE = re.compile(r"<aside\b[^>]*\b(?:data-scix-guide|data-scix-guide-cta=\"top\")(?=[\s>])[^>]*>.*?</aside\s*>"

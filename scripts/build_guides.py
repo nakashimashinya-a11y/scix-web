@@ -37,6 +37,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
+import eprx_credit  # noqa: E402  取引所（EPRX）の出典の字と免責事項
 from lab_name import link_name  # noqa: E402  「売上ラボ」へのリンクの字（題に残した探される言葉を外す）
 
 DATA = os.path.join(ROOT, "scripts", "data", "guides")
@@ -633,7 +634,7 @@ def build() -> tuple[dict, list]:
         page, e, links = render(d, langs[d["slug"]], generated)
         rel = path_of(d["slug"], d["lang"]).lstrip("/") + ".html"
         errs += e + check_page(rel, page, links, d)
-        out[rel] = page
+        out[rel] = eprx_credit.with_terms_file(rel, page)   # 取引所の免責事項の全文と同意の1行（決まった出典の字がある頁だけ）
     order = {"ja": 0, "en": 1, "zh": 2}
     out["sitemap.xml"] = sitemap_text(sorted(datas, key=lambda d: (order[d["lang"]], d["slug"])), langs)
     return out, errs

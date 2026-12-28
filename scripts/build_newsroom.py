@@ -78,6 +78,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_ga_tag as ga_tag  # noqa: E402  GA の区画（全頁で同じ形）
 from lab_name import link_name  # noqa: E402  「売上ラボ」へのリンクの字（題に残した探される言葉を外す）
 import newsroom_files as NF  # noqa: E402  計算の元のファイル（Excel と PDF）の検査と置き場
+import eprx_credit  # noqa: E402  取引所（EPRX）の出典の字と免責事項
 import xdefault  # noqa: E402  hreflang の x-default（言葉の対がある頁だけ）
 import build_world_series as WS  # noqa: E402  連載「海外の蓄電池動向」の並び（/column-world-bess の頭）
 import newsroom_pages as NP  # noqa: E402  1本ごとの頁（取り出し・載せない物の検査・頁）
@@ -797,6 +798,7 @@ def render(d: dict, lg: str, media: dict | None = None) -> str:
             f"  </li>")
     rel_html = "\n".join(lis) if lis else f'  <li>{e(c["none"])}</li>'
 
+    eprx_note = ("題にある需給調整市場の数字: " if lg == "ja" else "Balancing market figures in the titles: ") + eprx_credit.credit(lg) + ("。取引会員の数: " if lg == "ja" else " Trading member counts: ") + eprx_credit.credit(lg, "取引会員一覧")   # 題に取引の数・会員の数がある本が並ぶ
     co = "\n".join(f"<tr><th scope=\"row\">{e(k)}</th><td>{v}</td></tr>" for k, v in c["co_rows"])
     pf = "\n".join(f"<tr><th scope=\"row\">{e(k)}</th><td>{e(v)}</td></tr>" for k, v in c["pf_rows"])
     logos = "\n".join(f'<li><a href="{p}" download>{e(t)}</a></li>' for p, t in c["as_logo"])
@@ -867,6 +869,7 @@ def render(d: dict, lg: str, media: dict | None = None) -> str:
 <ul class="nr-list">
 {rel_html}
 </ul>
+<p class="md-note" style="max-width:860px;margin-top:14px">{e(eprx_note)}</p>
 </div></section>
 <section class="md" id="company"><div class="container md-body">
 <h2 class="md-h">{e(c['co_h'])}</h2>
@@ -1095,6 +1098,7 @@ def targets(d: dict) -> dict:
         raise SystemExit("\n".join("頁が決まりに触れる: " + b for b in bad))
     out.update(pages)
     out.update(WS.targets(d["releases"]))
+    out = {p: eprx_credit.with_terms_file(os.path.relpath(p, ROOT), t) for p, t in out.items()}   # 取引所の免責事項の全文と同意の1行（決まった出典の字がある頁だけ）
     out[SITEMAP] = sitemap_pages(sitemap_text(open(SITEMAP, encoding="utf-8").read(), d["modified"]), d)
     return out
 
