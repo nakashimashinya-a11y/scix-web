@@ -18,16 +18,17 @@
   var qa = okA(q('area')) || okA(q('a')), qm = okM(q('ym')) || okM(String(q('d')).slice(0, 7));
   if (qa) store('area', qa);
   if (qm) store('ym', qm);
+  // 「毎月・毎日・30分ごと」のリンク（data-view）は、いま画面に出ている月（SIM.at）へ行く。ほかの行き先は、人が選んだ月だけを渡す
   function links() {
     var a = okA(read('area')), m = okM(read('ym'));
-    var s = (a ? 'area=' + a : '') + (a && m ? '&' : '') + (m ? 'ym=' + m : '');
     document.querySelectorAll('a[data-sim-link]').forEach(function (x) {
-      var h = x.getAttribute('href').split('?')[0];
+      var h = x.getAttribute('href').split('?')[0], w = x.hasAttribute('data-view'), v = w && x.getAttribute('data-view'), y = (w && okM(SIM.at || '')) || m;
+      var s = [v && 'view=' + v, a && 'area=' + a, y && 'ym=' + y].filter(Boolean).join('&');
       x.setAttribute('href', s ? h + '?' + s : h);
     });
   }
   var SIM = window.SIM = {
-    AREAS: AREAS,
+    AREAS: AREAS, at: '',
     get: function () { return { area: AREAS.indexOf(okA(read('area'))), ym: okM(read('ym')) }; },
     set: function (o) {
       if ('area' in o) store('area', o.area >= 0 ? AREAS[o.area] : '');

@@ -48,23 +48,31 @@ HOME = {"ja": ("ホーム", "/"), "en": ("Home", "/en"), "zh": ("首页", "/zh")
 MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 # ---------------------------------------------------------------- 行き先
-# 左の列のボタン7つ: (住所の終わり, 絵, 名前 日英中, 小さい字 日英中, スマホの短い名前 日英中)
+# 左の列のボタン6つ: (住所の終わり, 絵, 名前 日英中, 小さい字 日英中, スマホの短い名前 日英中)
 # 中島さん 2026-12-28「30分ごととか、需給調整とか卸とか仕組みとか、今まであったの全部亡くなってるけど。ちゃんと詳細も見られるのがめりっと。ボタンを配置して。シンプルに」「これが押せると気付けない」
-# ＝どの頁からも7つ全部が見える・押せる形（絵と枠）にする。畳んだ所や字だけの1段に隠さない。
+# ＝どの頁からも全部が見える・押せる形（絵と枠）にする。畳んだ所や字だけの1段に隠さない。
 GO = [
-    ("", "map", ("どこで、いくら？", "Where, how much?", "在哪里，赚多少？"), ("地図と、毎月の売上", "Map and monthly sales", "地图和每月销售额"), ("どこで", "Where", "哪里")),
-    ("-day", "clock", ("30分ごとの動き", "Every 30 minutes", "每30分钟的动作"), ("1日の売り方と天気", "One day, with weather", "一天的卖法和天气"), ("30分ごと", "30 min", "30分钟")),
+    ("", "map", ("売上を見る", "See the sales", "查看销售额"), ("毎月・毎日・30分ごと", "Monthly, daily, 30-min", "每月・每天・每30分钟"), ("売上", "Sales", "销售额")),
     ("-sources", "pie", ("市場ごとの内訳", "By market", "各市场的构成"), ("一次・複合・卸・容量", "Share of each market", "一次・批发・容量等"), ("市場ごと", "Markets", "各市场")),
-    ("-areas", "bars", ("毎月の内訳", "Month by month", "每月的构成"), ("管区ごとに12か月", "12 months per area", "各分区12个月"), ("毎月", "Months", "每月")),
+    ("-areas", "bars", ("毎月の内訳", "Month by month", "每月的构成"), ("管区ごとに12か月", "12 months per area", "各分区12个月"), ("管区ごと", "By area", "各分区")),
     ("-build", "next", ("これからどうなる？", "What comes next?", "今后会怎样？"), ("制度の予定と建てる所", "Rule changes ahead", "制度变更和选址"), ("これから", "Next", "今后")),
     ("-markets", "book", ("市場のしくみ", "Market basics", "市场的原理"), ("卸電力・需給調整・容量", "What each market buys", "批发・辅助服务・容量"), ("しくみ", "Basics", "原理")),
     ("-skill", "fx", ("計算の数式", "The formulas", "计算公式"), ("4つの式を全部公開", "All four, in full", "4个公式全部公开"), ("数式", "Formulas", "公式")),
 ]
-CHECK = ("-actuals", ("計算の確かめ", "Accuracy check", "计算验证"))      # 7つの外（中島さん 2026-12-27「実績は目立たない感じで」）。数式の頁と、説明の中から行ける
-TABS = [(g[0], g[2]) for g in GO] + [CHECK]      # (住所の終わり, 名前 日英中)＝全部の頁（パンくずも使う）
+# 売上の画面の3つの切り替え（図の上・どの画面でも同じ場所）。中島さん 2026-12-28「30分ごとにいったあと戻るボタンがない。…月の売上、日々の売上って3つの切り替えが本当だよね。知りたいのは 毎月 毎日 30分ごと」
+# (住所の終わり, 見方の印〔?view=〕, 絵, 名前 日英中)。毎日と30分ごとは同じ頁（-day）で、台本が頁を移らずに切り替える。台本が無くても、ただのリンクとして動く
+VIEWS = [
+    ("", "", "bars", ("毎月", "Monthly", "每月")),
+    ("-day", "month", "cal", ("毎日", "Daily", "每天")),
+    ("-day", "30", "clock", ("30分ごと", "30 min", "每30分钟")),
+]
+VIEW_ARIA = ("売上の見方", "Time scale", "查看方式")
+CHECK = ("-actuals", ("計算の確かめ", "Accuracy check", "计算验证"))      # 左の列の外（中島さん 2026-12-27「実績は目立たない感じで」）。数式の頁と、説明の中から行ける
+TABS = [(GO[0][0], GO[0][2]), ("-day", ("毎日・30分ごとの売上", "Daily and 30-min sales", "每天・每30分钟的销售额"))] + [(g[0], g[2]) for g in GO[1:]] + [CHECK]      # (住所の終わり, 名前 日英中)＝全部の頁（パンくずも使う）
 ICON = {
     "map": '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/>',
+    "cal": '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 14h2.5M13.5 14H16M8 17.2h2.5"/>',
     "pie": '<path d="M12 3.5A8.5 8.5 0 1 0 20.5 12H12z"/><path d="M15.5 3.8a8.5 8.5 0 0 1 4.7 4.7h-4.7z"/>',
     "bars": '<path d="M4 20.5h16M6.5 17v-5M12 17V5M17.5 17V9"/>',
     "next": '<path d="M3.5 17l5.5-6 4 3.5 7-8"/><path d="M15.5 6.5H20V11"/>',
@@ -105,7 +113,7 @@ W = {
     "ja": dict(
         # 部品（市場リサーチの頁・読む頁の操作盤も使う）
         panel="操作盤", hint="押すと、下の図がその場で変わります", bd="条件", dk="条件を変える", cp="リンクを写す", rs="戻す", x="閉じる", month="月", area="管区", prev="前の月", next="次の月", on="入", off="切", open="開く", close="閉じる",
-        reset="はじめに戻す", copy="この選び方のリンクを写す", copied="写しました", more="細かく選ぶ", day="この月の30分ごとを見る", mix="{m}の中身", nil="0円", zero="0円の市場は、この月は入れても売上が増えないので、使わない計算です。", same="全部の市場に出した時と同じ額",
+        reset="はじめに戻す", copy="この選び方のリンクを写す", copied="写しました", more="細かく選ぶ", day="{m}月の毎日を見る", late="{m}の合計は、月が終わると出ます。", mix="{m}の中身", nil="0円", zero="0円の市場は、この月は入れても売上が増えないので、使わない計算です。", same="全部の市場に出した時と同じ額",
         # 選ぶ物
         g_mkt="電気を売る市場", presets=["全部", "一次＋卸だけ", "卸だけ"], mk=["一次調整力", "複合商品", "二次・三次調整力", "卸電力市場", "容量市場"],
         s_ng="充電しながら待機も売る（ネガポジ）", s_net="料金を引いた後の額で見る", ng_why="卸と待機の市場を両方入れた時だけ選べます",
@@ -126,7 +134,7 @@ W = {
     ),
     "en": dict(
         panel="Controls", hint="Tap to change the chart below", bd="Settings", dk="Change settings", cp="Copy link", rs="Reset", x="Close", month="Month", area="Area", prev="Previous month", next="Next month", on="On", off="Off", open="Open", close="Close",
-        reset="Reset", copy="Copy a link to this view", copied="Copied", more="More options", day="See this month every 30 minutes", mix="{m}", nil="¥0", zero="¥0 = adding that market would not raise sales that month, so the calculation leaves it out.", same="Same as selling in all markets",
+        reset="Reset", copy="Copy a link to this view", copied="Copied", more="More options", day="See each day of {MM}", late="The {m} total appears once the month ends.", mix="{m}", nil="¥0", zero="¥0 = adding that market would not raise sales that month, so the calculation leaves it out.", same="Same as selling in all markets",
         g_mkt="Markets to sell in", presets=["All", "Primary + wholesale", "Wholesale only"], mk=["Primary reserve", "Composite product", "Secondary / tertiary", "Wholesale market", "Capacity market"],
         s_ng="Sell standby while charging (nega-posi)", s_net="Show what is left after charges", ng_why="Needs wholesale + a standby market",
         v="{v} a month", when="{m} · {r}", net="after charges", r_1="1st of the 9 areas", r_n="{n} of the 9 areas", r_tie=" ({a} nearly equal)", sep=", ", sep2=" and ", all_h="This chart uses all markets, before charges.",
@@ -144,7 +152,7 @@ W = {
     ),
     "zh": dict(
         panel="操作面板", hint="点一下，下面的图马上变化", bd="条件", dk="更改条件", cp="复制链接", rs="恢复", x="收起", month="月份", area="分区", prev="上个月", next="下个月", on="开", off="关", open="展开", close="收起",
-        reset="恢复初始", copy="复制这个选择的链接", copied="已复制", more="详细选择", day="查看这个月每30分钟的动作", mix="{m}的构成", nil="0", zero="金额为0的市场，是因为当月即使加入也不会增加销售额，所以计算中没有使用。", same="与在全部市场出售时相同",
+        reset="恢复初始", copy="复制这个选择的链接", copied="已复制", more="详细选择", day="查看{m}月的每一天", late="{m}的合计在月底之后显示。", mix="{m}的构成", nil="0", zero="金额为0的市场，是因为当月即使加入也不会增加销售额，所以计算中没有使用。", same="与在全部市场出售时相同",
         g_mkt="卖电的市场", presets=["全部", "只有一次＋批发", "只有批发"], mk=["一次调频", "复合商品", "二次・三次备用", "批发电力市场", "容量市场"],
         s_ng="充电时也出售待命（负正交易）", s_net="查看扣除费用后的金额", ng_why="批发和待命的市场都打开时才能选择",
         v="每月 {v}", when="{m}・{r}", net="扣除费用后", r_1="9个分区中第1", r_n="9个分区中第{n}", r_tie="（{a}也几乎相同）", sep="、", sep2="、", all_h="此图为全部市场、扣除费用前的金额。",
@@ -205,9 +213,17 @@ def rail(label, items, cur):
 
 
 def tabs(lang, cur=""):
-    """売上ラボの行き先（7つ）。cur＝いまの頁の住所の終わり。「計算の確かめ」の頁では、数式を選んだ見え方。"""
+    """売上ラボの行き先（6つ）。cur＝いまの頁の住所の終わり。「毎日・30分ごと」の頁では「売上を見る」を、「計算の確かめ」の頁では数式を選んだ見え方。"""
     j = LI[lang] - 1
-    return rail(NAME[lang], [(BASE_PATH[lang] + g[0], g[2][j], g[1], g[3][j], g[4][j]) for g in GO], BASE_PATH[lang] + ("-skill" if cur == CHECK[0] else cur))
+    return rail(NAME[lang], [(BASE_PATH[lang] + g[0], g[2][j], g[1], g[3][j], g[4][j]) for g in GO], BASE_PATH[lang] + {CHECK[0]: "-skill", "-day": ""}.get(cur, cur))
+
+
+def views(lang, cur):
+    """毎月・毎日・30分ごと の切り替え（cur＝0・1・2）。選んだ場所・月・日は、台本が引き継ぐ（sim.js の links()）。"""
+    j = LI[lang] - 1
+    return '<nav class="sim-vw" aria-label="%s">%s</nav>' % (attr(VIEW_ARIA[j]), "".join(
+        '<a target="_top" href="%s%s%s" data-sim-link data-view="%s"%s>%s<span>%s</span></a>'
+        % (BASE_PATH[lang], u, "?view=" + v if v else "", v, ' aria-current="page"' if n == cur else "", icon(k), esc(t[j])) for n, (u, v, k, t) in enumerate(VIEWS)))
 
 
 def check_link(lang):
@@ -487,18 +503,18 @@ def tool(lang, d, fig_id="f56-map", ym=None, cap_html=None):
     vals = [calc(r, ALL, True)[1] for r in d["data"][ym]]
     a = max(range(9), key=lambda i: vals[i])
     vals_t = ("; " if lang == "en" else "、").join("%s %s" % (AREAS[i][j], money(vals[i], lang)) for i in range(9))
-    text = {k: w[k] for k in ("mk", "v", "when", "net", "r_1", "r_n", "r_tie", "less", "more_v", "g_all", "g_net", "sep", "sep2", "bars_h", "bars_net", "mix", "nil", "zero", "same", "none", "foot", "foot_net", "ng_why", "aria", "err")}
+    text = {k: w[k] for k in ("mk", "v", "when", "net", "r_1", "r_n", "r_tie", "less", "more_v", "g_all", "g_net", "sep", "sep2", "bars_h", "bars_net", "mix", "nil", "zero", "same", "none", "foot", "foot_net", "ng_why", "aria", "err", "day", "late")}
     # 「料金を引いた後」は額が全部替わるので、畳む所の外でいつも見せる（12/28 中島さん「ボタンの押し方によって数字が変わる」＝閉じた所に隠れたまま効いていた）
-    pick = picks(pk(w["month"], month_box(lang, d["months"], ym), "pk-m") + pk(w["g_mkt"], choose("preset", w["presets"]))
+    pick = picks(pk(w["month"], month_box(lang, d["months"], ym) + '<p class="sim-late" hidden></p>', "pk-m") + pk(w["g_mkt"], choose("preset", w["presets"]))
                  + '<div class="pk pk-net">%s</div>' % toggle("net", w["s_net"], on=False)
                  + more(lang, "".join(toggle("mk", w["mk"][k], COL[k], data='data-k="%d"' % k) for k in range(5)) + toggle("ng", w["s_ng"])))
     return "\n".join([
         '<figure class="c56fig sim-v" id="%s" data-sim-tool data-lang="%s" data-src="/research/earnings/data.json" data-base="%s">' % (fig_id, lang, BASE_PATH[lang]),
         pick,
-        '<p class="sim-a1" role="status">%s</p>' % answer(lang, ym, vals, a),
+        '<div class="sim-hd">%s<p class="sim-a1" role="status">%s</p></div>' % (views(lang, 0), answer(lang, ym, vals, a)),
         '<div class="sim-two"><div class="sim-card c1"><p class="h">%s</p>%s</div>' % (esc(w["map_h"]), map_svg(lang, vals, on=a)),
-        '<div class="sim-card c2"><p class="h"><span class="t">%s</span><a class="sim-dayl" target="_top" href="%s-day" data-sim-link>%s<i aria-hidden="true">→</i></a></p><p class="sim-keys mix">%s</p>%s</div></div>'
-        % (esc(w["bars_h"].format(a=AREAS[a][j])), BASE_PATH[lang], esc(w["day"]), mix(lang, ym, calc(d["data"][ym][a], ALL, True)[0]), cols(lang, d, ym, a)),
+        '<div class="sim-card c2"><p class="h"><span class="t">%s</span><a class="sim-dayl" target="_top" href="%s-day?view=month" data-sim-link data-view="month"><span>%s</span><i aria-hidden="true">→</i></a></p><p class="sim-keys mix">%s</p>%s</div></div>'
+        % (esc(w["bars_h"].format(a=AREAS[a][j])), BASE_PATH[lang], esc(w["day"].format(m=int(ym[5:]), MM=MN[int(ym[5:]) - 1])), mix(lang, ym, calc(d["data"][ym][a], ALL, True)[0]), cols(lang, d, ym, a)),
         '<p class="sim-foot"><span class="t">%s</span> <span class="sim-upd"></span></p>' % esc(w["foot"]),
         formula_cta(lang),
         '<p class="sim-sr">%s</p>' % esc(w["aria"].format(m=ym_label(ym, lang), vals=vals_t)),
