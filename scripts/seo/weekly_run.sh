@@ -223,13 +223,25 @@ PY
   log "Claude 終了: $(tail -1 "$RUN_DIR/claude_result.md")"
 }
 
+# origin を取る。github.com につながらない時は、1分・2分・4分と空けて4回まで試す（呼ぶ側が || fail を付ける）。
+# きっかけ: 2026-12-28 朝、06:06〜06:11 だけ GitHub につながらず、1回の失敗でその日の回が止まった（直せる頁は 0 だったので実害は無い）。
+fetch_origin() {
+  local n
+  for n in 1 2 3 4; do
+    git fetch -q origin && return 0
+    [ "$n" -lt 4 ] || return 1
+    log "git fetch に失敗（${n}回目）。$((60 * (1 << (n - 1))))秒あけて試し直す"
+    sleep $((60 * (1 << (n - 1))))
+  done
+}
+
 # 公開（週次と、構成レビューの自動公開の経路で共用）。呼ぶ前に: 作業ツリー（cwd）で commit 済み・BASE_SHA＝作業ツリーを切った時点の origin/main。
 # Claude が作業している間（最長90分）に main が進んでいることがある（毎朝06:50 の案件一覧の同期など）。
 # そのまま push すると non-fast-forward で弾かれるので、先に最新の origin/main へ載せ直す。載せ直しで衝突したら公開しない（安全側）。
 # 終わると SHA に **中身のコミット**（auto(seo): ／ auto(structure):）が入っている＝差し戻しで revert する対象。
 # その上に記帳用のコミット（commit_log）が載っていても、タグ・通知・変更台帳の commit は中身のコミットを指す。
 publish_main() {  # $1=タグ名
-  git fetch -q origin || fail "push 前の git fetch"
+  fetch_origin || fail "push 前の git fetch"
   if [ "$(git rev-parse origin/main)" != "$BASE_SHA" ]; then
     log "作業中に main が進んだ（$BASE_SHA → $(git rev-parse --short origin/main)）。載せ直す。"
     git -c user.name="Shinya Nakashima" -c user.email="nakashima.shinya@me.com" rebase -q origin/main \
@@ -304,7 +316,7 @@ run_structure() {
   [ -s "$RUN_DIR/brief.md" ] || fail "ブリーフが空"
 
   # 2. 今月ぶんがもう出ているなら走らせない（1か月に1回だけ。公開済み＝タグ／PR で提案中＝枝）→ 作業ツリー
-  git fetch -q origin || fail "git fetch"
+  fetch_origin || fail "git fetch"
   if [ "$DRY_RUN" != "1" ]; then
     if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
       log "今月の構成レビューは公開済み（タグ ${TAG}）。1か月に1回だけ＝何もしない。"
@@ -497,7 +509,7 @@ python3 scripts/seo/build_brief.py >>"$RUN_DIR/collect.log" 2>&1 || fail "ブリ
 [ -s "$RUN_DIR/brief.md" ] || fail "ブリーフが空"
 
 # 2. 作業ツリー（origin/main の最新。人の未コミット作業と混ぜない）
-git fetch -q origin || fail "git fetch"
+fetch_origin || fail "git fetch"
 git worktree remove --force "$WT" >/dev/null 2>&1; rm -rf "$WT"; git worktree prune >/dev/null 2>&1
 git worktree add -q --detach "$WT" "$BASE_REF" || fail "worktree を作れない（${BASE_REF}）"
 BASE_SHA="$(git -C "$WT" rev-parse HEAD)"
