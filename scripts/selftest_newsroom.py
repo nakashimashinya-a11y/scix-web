@@ -614,6 +614,15 @@ def t_media():
     ok(h.count("<i>当社の発表の掲載</i>") == len(mix) - 1 and "当社の発表の掲載 2本" in h, "メディア: 掲載には「当社の発表の掲載」と出す")
     ok("<img" not in h and big.count("<li id=") == 1500 and len(big.encode()) < 1500 * 700, f"メディア: 1500行でも1行700バイトまで（{len(big.encode()) // 1500}）")
 
+    # 発表の題のままの掲載は、題に額や「相場」が在っても通す（同じ頁の一覧にもう出ている字）。題が違う物・編集部の記事・媒体の名前は、今までどおり見る
+    ng = dict(a, title="蓄電所の売り案件の相場を集計しました　仕入値は1,638万円")
+    nd = dict(d, releases=[ng])
+    pr = lambda **k: B.media_problems({"items": [dict(row, kind="carried", title=ng["title"], release=ng["id"], **k)]}, nd, T)  # noqa: E731
+    ok(B.media_text_problems({"title": ng["title"], "outlet": "x"}) and pr() == [], f"メディア: 一覧と同じ題の掲載は通す {pr()}")
+    more = [B.media_problems({"items": [dict(row, kind=k, title=t, outlet=o, release=ng["id"])]}, nd, T) for k, t, o in
+            (("carried", ng["title"].replace("1,638", "1,641"), "見本紙"), ("article", "相場は1,641万円", "見本紙"), ("carried", ng["title"], "仕入値新聞"))]
+    ok(all(more), f"メディア: 題が違う掲載・編集部の記事・媒体の名前は見る {more}")
+
     # 足す命令（作り物の置き場。ネットにも本物のファイルにも触らない）
     def tool(rows, items=(), drop=(), extra=()):
         store = {"items": copy.deepcopy(list(items))}
@@ -677,6 +686,9 @@ def t_media():
         seen = H.unescape(re.sub(r"<[^>]+>", " ", part))
         for al in [al for x in items for al in x.get("allow", [])]:
             seen = seen.replace(al["text"], " ")
+        for x in items:                                      # 発表の題のままの掲載は、下の一覧にもう出ている字
+            if B.listed_title(x, by_id.get(x.get("release"))):
+                seen = seen.replace(x["title"], " ")
         hit = [w for t in seen.split("\n") for w in NP.body_problems({"title": t, "subtitle": "", "blocks": []})] + ([B.NG.search(seen).group(0)] if B.NG.search(seen) else [])
         ok(hit == [], f"本物のメディアの段（{lg}）: 載せない物 {hit}")
     return len(items)

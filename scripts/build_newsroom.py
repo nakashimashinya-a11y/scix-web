@@ -675,6 +675,11 @@ def title_key(t: str) -> str:
     return squash(unicodedata.normalize("NFKC", t).replace("\u301c", "~"))
 
 
+def listed_title(x: dict, rel: dict | None) -> bool:
+    """発表の題のままの掲載か。その題は、同じ頁の「プレスリリース」の一覧にもう出ている字なので、載せない物の検査で落とさない（媒体の名前と、一覧と違う題は見る）。"""
+    return bool(rel) and x.get("kind") == "carried" and title_key(x.get("title", "")) == title_key(rel.get("title", ""))
+
+
 def media_problems(m: dict, d: dict, today: str | None = None) -> list:
     """メディアでの紹介の行の点検: 形・日付・記事の住所（外の媒体の頁だけ）・元になった当社の発表・載せない物。"""
     today = today or today_jst()
@@ -722,7 +727,7 @@ def media_problems(m: dict, d: dict, today: str | None = None) -> list:
             out.append(f"media {mid}: release は、一覧（releases.json）に在る当社の発表の id: {x.get('release')!r}")
         elif re.fullmatch(r"\d{4}-\d\d-\d\d", date) and date < rel.get("date", ""):
             out.append(f"media {mid}: 記事の日が、元になった発表の配信の日 {rel.get('date')} より前")
-        out += [f"media {mid}: {why}" for why in media_text_problems(x)]
+        out += [f"media {mid}: {why}" for why in media_text_problems(dict(x, title="") if listed_title(x, rel) else x)]
     return out
 
 
