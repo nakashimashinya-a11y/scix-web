@@ -524,6 +524,8 @@ def t_media():
 
     # 行の id
     ok(B.media_id("2026-12-10", "https://project.mihon.co.jp/ms/atcl/19/news/00001/06276/") == "2026-12-10-mihon-06276", "メディア: id（ホストの名前と住所の末尾）")
+    for u in ("https://www.mihon.jp/jc/article?k=000000124.000195288&g=prt", "https://news.mihon.jp/article/prtimes_000000124_000195288/", "https://www.mihon.jp/news/article/Prtimes_2026-12-28-195288-124/"):
+        ok(B.media_id("2026-12-28", u) == "2026-12-28-mihon-124", f"メディア: id（発表の番号が住所に在る掲載） {B.media_id('2026-12-28', u)}")
     ok(B.media_id("2026-12-01", "https://www.mihon-business.jp/news/77219301-ddc2-4ba5", {"2026-12-01-mihon-business-77219301"}) == "2026-12-01-mihon-business-77219301-2",
        "メディア: id が重なれば番号を足す")
 
@@ -588,7 +590,7 @@ def t_media():
     ok('<a href="/newsroom/2026-12-04-prtimes-23">元の発表 →</a>' in sec(ja) and f'<a href="/newsroom#{nop["id"]}">元の発表 →</a>' in sec(ja),
        "メディア: 元の発表へのリンク（1本の頁・頁の無い発表は一覧の行）")
     ok(sec(ja).count("<i>編集部の記事</i>") == 3 and sec(ja).count("<i>編集部の記事・英語</i>") == 1 and "編集部の記事 3本</span><span>最新 2026年12月11日</span>" in sec(ja), "メディア: 日本語の頁の種類の札・本数・最新の日")
-    ok(sec(e2).count("<i>Outlet&#x27;s article (Japanese)</i>") == 3 and "3 written by the outlet</span><span>Latest December 11, 2026</span>" in sec(e2), "メディア: 英語の頁の種類の札・本数・最新の日")
+    ok(sec(e2).count("<i>Outlet&#x27;s article (Japanese)</i>") == 3 and "3 written by the outlet</span><span>Latest: December 11, 2026</span>" in sec(e2), "メディア: 英語の頁の種類の札・本数・最新の日")
     ok('<a href="/newsroom/2026-12-04-prtimes-23">Our release (Japanese) →</a>' in sec(e2)
        and '<a href="/en/newsroom/2026-12-06-prtimes-31">Our release →</a>' in sec(e2) and f'<a href="/en/newsroom#{nop["id"]}">' in sec(e2), "メディア: 英語の頁の、元の発表へのリンク")
 

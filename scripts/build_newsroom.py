@@ -244,7 +244,7 @@ L = {
         none="None yet.",
         med_h="In the media",
         med_lead="“Outlet's article” means the outlet wrote it from our release. “Our release, carried” means the page carries our release as it is. Each title opens the page on the outlet's site.",
-        med_top="Outlets that have carried our releases", med_kind={"article": "Outlet's article", "carried": "Our release, carried"}, med_n={"article": "{} written by the outlet", "carried": "{} carrying our release"}, med_last="Latest {}",
+        med_top="Outlets that have carried our releases", med_kind={"article": "Outlet's article", "carried": "Our release, carried"}, med_n={"article": "{} written by the outlet", "carried": "{} carrying our release"}, med_last="Latest: {}",
         med_more="Show {} more", med_src="Our release (Japanese) →", med_src_en="Our release →", med_lang={"ja": "Japanese", "en": ""},
         list_name="Press releases from ScienceX",
         co_h="Company facts", co_more=("See the company page →", "/en/company"),
@@ -346,20 +346,22 @@ table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
 # 「メディアでの紹介」の段だけの見た目（一覧の頁2本にだけ入れる。1本ごとの頁と代表の頁は CSS だけを使う）
 MO_CSS = """.mo-top{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .mo-top li{min-width:0}
+html body .md-body .mo-top a,html body .md-body .mo-top a *{text-decoration:none!important}
+html body .md-body .mo li a{border-bottom:0!important}
 .md-body .mo-top a{display:block;height:100%;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--navy);text-decoration:none}
 .md-body .mo-top a:hover{border-color:#7EA2EE;background:#F6F9FF}.md-body .mo-top a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .mo-top b{display:block;font-size:1.22rem;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
 .mo-top span{display:block;margin-top:4px;font-size:.78rem;line-height:1.6;color:var(--text-2)}
 .mo{padding-top:26px;scroll-margin-top:72px}
 .mo h4{font-size:1.12rem;font-weight:800;line-height:1.5;color:var(--navy);overflow-wrap:anywhere}
-.mo h4 small{margin-left:10px;font-size:.78rem;font-weight:500;color:var(--text-2)}
+.mo h4 small{display:inline-block;margin-right:10px;font-size:.78rem;font-weight:500;color:var(--text-2)}
 .mo ul{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--border)}
 .mo li{padding:10px 0;border-bottom:1px solid var(--border);font-size:.92rem;line-height:1.7;overflow-wrap:anywhere}
 .mo time{margin-right:10px;font-size:.8rem;color:var(--text-2)}
-.mo li i{display:inline-block;margin:0 10px;font-style:normal;font-size:.74rem;color:var(--text-2)}
+.mo li time+a{margin-right:10px}.mo li i{display:inline-block;margin-right:10px;font-style:normal;font-size:.74rem;color:var(--text-2)}
 .mo li a+i+a{font-size:.8rem;white-space:nowrap}
 .mo summary{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;font-weight:700;color:#1D4ED8;cursor:pointer}.mo details ul{margin-top:0}
-@media(max-width:640px){.mo-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.md-body .mo-top a{padding:12px}.mo-top b{font-size:1.06rem}}
+@media(max-width:640px){.mo-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.md-body .mo-top a{padding:12px}.mo-top b{font-size:1.06rem}.mo li time{display:block}.mo li time+a{display:block;margin-right:0}}
 """
 
 
@@ -876,7 +878,7 @@ def media_html(m: dict, d: dict, lg: str) -> str:
                    f'<span>{e(c["med_last"].format(disp_date(last, lg)))}</span></a></li>')
         rows = [line(x) for x in g["rows"]]
         more = rows[MEDIA_SHOW:]
-        secs.append(f'<div class="mo" id="mo-{g["key"]}"><h4>{name}<small>{e(counts(g))}</small></h4>\n<ul>\n' + "\n".join(rows[:MEDIA_SHOW]) + "\n</ul>\n"
+        secs.append(f'<div class="mo" id="mo-{g["key"]}"><h4>{name} <small>{e(counts(g))}</small></h4>\n<ul>\n' + "\n".join(rows[:MEDIA_SHOW]) + "\n</ul>\n"
                     + (f'<details><summary>{e(c["med_more"].format(len(more)))}</summary><ul>\n' + "\n".join(more) + "\n</ul></details>\n" if more else "")
                     + "</div>\n")
     return (f'<section class="md" id="media"><div class="container md-body">\n'
@@ -1468,7 +1470,8 @@ def cmd_body(a) -> int:
 def media_id(date: str, url: str, taken=()) -> str:
     """記事の行の id（記事の日・媒体のホストの名前・住所の末尾から。例 2026-12-10-nikkeibp-06276）。重なれば -2・-3… を付ける。"""
     u, name = urllib.parse.urlsplit(url), host_name(url)
-    m = re.search(r"[a-z0-9]{1,12}", u.path.rstrip("/").split("/")[-1].lower().replace(".html", ""))
+    pr = re.search(r"0*(\d+)[._]0*195288(?!\d)|195288-0*(\d+)", url)      # 発表の番号が住所に在る掲載は、その番号（住所の末尾がどれも同じ字の媒体がある）
+    m = re.match(r"\d+", pr.group(1) or pr.group(2)) if pr else re.search(r"[a-z0-9]{1,12}", u.path.rstrip("/").split("/")[-1].lower().replace(".html", ""))
     base = f"{date}-{name}" + (f"-{m.group(0)}" if m else "")
     out, n = base, 1
     while out in taken:

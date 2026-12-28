@@ -132,20 +132,22 @@ table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
 @media(max-width:640px){.hero{padding:48px 0 32px}.nr-t th{width:auto;white-space:normal}.nr-t th,.nr-t td{display:block;border-bottom:0;padding:6px 10px}.nr-t tr{display:block;border-bottom:1px solid var(--border)}.rs-mk{padding:18px}.rs-mk a.rs-btn{width:100%;white-space:normal;text-align:center;line-height:1.5;padding:13px 16px}}
 .mo-top{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .mo-top li{min-width:0}
+html body .md-body .mo-top a,html body .md-body .mo-top a *{text-decoration:none!important}
+html body .md-body .mo li a{border-bottom:0!important}
 .md-body .mo-top a{display:block;height:100%;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--navy);text-decoration:none}
 .md-body .mo-top a:hover{border-color:#7EA2EE;background:#F6F9FF}.md-body .mo-top a:focus-visible{outline:3px solid #C2560A;outline-offset:2px}
 .mo-top b{display:block;font-size:1.22rem;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
 .mo-top span{display:block;margin-top:4px;font-size:.78rem;line-height:1.6;color:var(--text-2)}
 .mo{padding-top:26px;scroll-margin-top:72px}
 .mo h4{font-size:1.12rem;font-weight:800;line-height:1.5;color:var(--navy);overflow-wrap:anywhere}
-.mo h4 small{margin-left:10px;font-size:.78rem;font-weight:500;color:var(--text-2)}
+.mo h4 small{display:inline-block;margin-right:10px;font-size:.78rem;font-weight:500;color:var(--text-2)}
 .mo ul{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--border)}
 .mo li{padding:10px 0;border-bottom:1px solid var(--border);font-size:.92rem;line-height:1.7;overflow-wrap:anywhere}
 .mo time{margin-right:10px;font-size:.8rem;color:var(--text-2)}
-.mo li i{display:inline-block;margin:0 10px;font-style:normal;font-size:.74rem;color:var(--text-2)}
+.mo li time+a{margin-right:10px}.mo li i{display:inline-block;margin-right:10px;font-style:normal;font-size:.74rem;color:var(--text-2)}
 .mo li a+i+a{font-size:.8rem;white-space:nowrap}
 .mo summary{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;font-weight:700;color:#1D4ED8;cursor:pointer}.mo details ul{margin-top:0}
-@media(max-width:640px){.mo-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.md-body .mo-top a{padding:12px}.mo-top b{font-size:1.06rem}}
+@media(max-width:640px){.mo-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.md-body .mo-top a{padding:12px}.mo-top b{font-size:1.06rem}.mo li time{display:block}.mo li time+a{display:block;margin-right:0}}
 </style>
 <script type="application/ld+json">
 {
@@ -692,11 +694,11 @@ table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
 <h2 class="md-h">In the media</h2>
 <h3 class="md-s">Outlets that have carried our releases</h3>
 <ul class="mo-top">
-<li><a href="#mo-kankyo-business"><b>Kankyo Business Online</b><span>4 written by the outlet</span><span>Latest December 11, 2026</span></a></li>
-<li><a href="#mo-nikkeibp"><b>Mega Solar Business plus (Nikkei BP)</b><span>1 written by the outlet</span><span>Latest December 10, 2026</span></a></li>
+<li><a href="#mo-kankyo-business"><b>Kankyo Business Online</b><span>4 written by the outlet</span><span>Latest: December 11, 2026</span></a></li>
+<li><a href="#mo-nikkeibp"><b>Mega Solar Business plus (Nikkei BP)</b><span>1 written by the outlet</span><span>Latest: December 10, 2026</span></a></li>
 </ul>
 <p class="md-lead">“Outlet&#x27;s article” means the outlet wrote it from our release. “Our release, carried” means the page carries our release as it is. Each title opens the page on the outlet&#x27;s site.</p>
-<div class="mo" id="mo-kankyo-business"><h4>Kankyo Business Online<small>4 written by the outlet</small></h4>
+<div class="mo" id="mo-kankyo-business"><h4>Kankyo Business Online <small>4 written by the outlet</small></h4>
 <ul>
 <li id="media-2026-12-11-kankyo-business-3186ac11"><time datetime="2026-12-11">December 11, 2026</time><a href="https://www.kankyo-business.jp/news/3186ac11-7fd6-48c9-860b-b77d9aef5941" rel="noopener" lang="ja">系統用蓄電所の連系待ち時間、地域間で格差最大5倍　東北は平均42カ月</a><i>Outlet&#x27;s article (Japanese)</i><a href="/newsroom/2026-12-09-prtimes-29">Our release (Japanese) →</a></li>
 <li id="media-2026-12-10-kankyo-business-84ba6f3f"><time datetime="2026-12-10">December 10, 2026</time><a href="https://www.kankyo-business.jp/news/84ba6f3f-fbc4-4e92-8978-34145913ca51" rel="noopener" lang="ja">蓄電所向け調整力枠、充足率0～96%　中部と関西など地域で大きな偏り</a><i>Outlet&#x27;s article (Japanese)</i><a href="/newsroom/2026-12-08-prtimes-25">Our release (Japanese) →</a></li>
@@ -706,7 +708,7 @@ table.nr-t{border-collapse:collapse;font-size:.9rem;max-width:860px;width:100%}
 <li id="media-2026-12-01-kankyo-business-77219301"><time datetime="2026-12-01">December 1, 2026</time><a href="https://www.kankyo-business.jp/news/77219301-ddc2-4ba5-9000-1ed3aef9558e" rel="noopener" lang="ja">蓄電所、九州は平均13MW規模・関東は平均2.5MW　民間売買サイト公表</a><i>Outlet&#x27;s article (Japanese)</i><a href="/newsroom/2026-11-27-prtimes-3">Our release (Japanese) →</a></li>
 </ul></details>
 </div>
-<div class="mo" id="mo-nikkeibp"><h4>Mega Solar Business plus (Nikkei BP)<small>1 written by the outlet</small></h4>
+<div class="mo" id="mo-nikkeibp"><h4>Mega Solar Business plus (Nikkei BP) <small>1 written by the outlet</small></h4>
 <ul>
 <li id="media-2026-12-10-nikkeibp-06276"><time datetime="2026-12-10">December 10, 2026</time><a href="https://project.nikkeibp.co.jp/ms/atcl/19/news/00001/06276/" rel="noopener" lang="ja">需給調整市場の蓄電池枠、東京81％・中部96％が埋まる</a><i>Outlet&#x27;s article (Japanese)</i><a href="/newsroom/2026-12-08-prtimes-25">Our release (Japanese) →</a></li>
 </ul>
