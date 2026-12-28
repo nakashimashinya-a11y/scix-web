@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-28",
   "schema": 2,
   "source": "dealroom2 (auto-export / public-safe subset)",
-  "projectCount": 290,
+  "projectCount": 288,
   "projects": [
     {
       "id": "HV-825",
@@ -736,23 +736,6 @@
       "updatedAt": null
     },
     {
-      "id": "HV-774",
-      "area": "中部",
-      "pref": "岐阜県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "権利譲渡",
-      "firstSeen": "2026-12-28",
-      "updatedAt": null
-    },
-    {
       "id": "HV-773",
       "area": "東京",
       "pref": "埼玉県",
@@ -1261,23 +1244,6 @@
       "scheme": "完成渡し",
       "firstSeen": "2026-12-15",
       "updatedAt": "2026-12-17"
-    },
-    {
-      "id": "HV-718",
-      "area": "中部",
-      "pref": "岐阜県",
-      "voltage": "高圧",
-      "mw": 2.0,
-      "mwh": 8.0,
-      "cod": null,
-      "codYm": null,
-      "leadMonths": null,
-      "leadBasis": null,
-      "live": false,
-      "status": "接続検討回答済",
-      "scheme": "完成渡し",
-      "firstSeen": "2026-12-28",
-      "updatedAt": null
     },
     {
       "id": "HV-717",
