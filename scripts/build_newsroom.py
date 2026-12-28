@@ -864,7 +864,7 @@ def outlet_groups(m: dict) -> list:
 
 
 def media_html(m: dict, d: dict, lg: str) -> str:
-    """「メディアでの紹介」の段（行が無ければ ""）。頭に媒体の名前（本数・最新の日）を並べ、下に媒体ごとの行（新しい順・4本目からは畳む。字は HTML に在る）。
+    """「メディアでの紹介」の段（行が無ければ ""）。頭に媒体の名前（本数・最新の日）を並べ、下に媒体ごとの行（新しい順・新聞と専門の媒体は4本目から、ポータルは2本目から畳む。字は HTML に在る）。
     1行＝日付・媒体の頁へのリンク（題は媒体の頁の字のまま）・種類の札・元の発表へのリンク。何百行になっても重くないよう、行の印は短くする。"""
     groups = outlet_groups(m)
     if not groups:
@@ -896,8 +896,9 @@ def media_html(m: dict, d: dict, lg: str) -> str:
         top.append(f'<li><a href="#mo-{g["key"]}"><b>{name}</b><span>{e(counts(g))}</span>'
                    f'<span>{e(c["med_last"].format(disp_date(last, lg)))}</span></a></li>')
         rows = [line(x) for x in g["rows"]]
-        more = rows[MEDIA_SHOW:]
-        secs.append(f'<div class="mo" id="mo-{g["key"]}"><h4>{name} <small>{e(counts(g))}</small></h4>\n<ul>\n' + "\n".join(rows[:MEDIA_SHOW]) + "\n</ul>\n"
+        show = 1 if g["tier"] == 3 else MEDIA_SHOW                                # ポータルは同じ題が続くので1本だけ見せる
+        more = rows[show:]
+        secs.append(f'<div class="mo" id="mo-{g["key"]}"><h4>{name} <small>{e(counts(g))}</small></h4>\n<ul>\n' + "\n".join(rows[:show]) + "\n</ul>\n"
                     + (f'<details><summary>{e(c["med_more"].format(len(more)))}</summary><ul>\n' + "\n".join(more) + "\n</ul></details>\n" if more else "")
                     + "</div>\n")
     return (f'<section class="md" id="media"><div class="container md-body">\n'
