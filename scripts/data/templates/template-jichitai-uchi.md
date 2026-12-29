@@ -6,7 +6,7 @@ description: 蓄電所（系統用蓄電池）の話が来た市町村の担当�
 who: 自治体
 card: まずは確認表・台帳・受付票の3点。照会票や現地の確認など、その場面で使う8点も
 published: 2026-12-25
-modified: 2026-12-28
+modified: 2026-12-29
 order: 12
 zip: files/forms/jichitai-uchi-all.zip | 蓄電所_役場の中で使う1式.zip
 ---
@@ -213,7 +213,7 @@ zip: files/forms/jichitai-uchi-all.zip | 蓄電所_役場の中で使う1式.zip
 - [石巻市の条例の本文（2026年4月1日改正施行）](https://www.city.ishinomaki.lg.jp/cont/10301000/chouwajorei/tyouwajourei.pdf)
 - [石巻市の条例の施行規則](https://www.city.ishinomaki.lg.jp/cont/10301000/chouwajorei/tyouwakisoku.pdf)
 - [衆議院 経済産業委員会の議事録（2026年11月25日。蓄電所の国の指針の、骨組みを示した日と、できる予定の時期。経済産業大臣の答え）](https://kokkai.ndl.go.jp/txt/122204080X00820261125/29)
-- [静岡市 条例の骨子の案（まだ条例ではなく、守る義務は無い。2026年11月24日に、市の審議会に出た案。市の予定では、12月に意見を集め、2027年4月1日に始める。2026-12-27確認）](https://www.city.shizuoka.lg.jp/documents/8404/1124-04shiryou2.pdf)
+- [静岡市 条例の骨子の案（まだ条例ではなく、守る義務は無い。2026年12月28日から2027年1月27日まで、市が意見を集める案。市の予定では、2027年7月1日に始める。2026-12-29確認）](https://www.city.shizuoka.lg.jp/documents/59810/kossi.pdf)
 - [浜松市 開発許可制度における系統用蓄電池の取扱い（市街化調整区域では、開発許可が要る蓄電所は、大きさによらず、原則は不許可。1万kWを超える発電事業などに使う物は、許可が要らない。2026年12月27日に確認）](https://www.city.hamamatsu.shizuoka.jp/documents/170409/keitouyou.pdf)
 - [呉市 系統用蓄電池の開発許可制度上の取扱いについて（運用基準。2026年3月1日施行。市街化調整区域は許可の基準が無い）](https://www.city.kure.lg.jp/uploaded/attachment/108225.pdf)
 - [牛久市の条例の施行規則（第5条。質問の受付は2週間以上、答えは原則2週間以内に書面で。2026年12月26日に確認）](https://www.city.ushiku.lg.jp/data/doc/1769730900_doc_349_0.pdf)

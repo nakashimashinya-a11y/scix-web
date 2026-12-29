@@ -6,7 +6,7 @@ description: 動いている蓄電所の備えに使う書式14点です。ま�
 who: 事業者、購入者
 card: まずは3点（緊急の連絡先・保安規程・点検の記録）。事故・停電の作業・災害・保険・撤去は、その時に
 published: 2026-12-25
-modified: 2026-12-28
+modified: 2026-12-29
 order: 40
 zip: files/forms/unten-all.zip | 蓄電所_運転中の備えの1式.zip
 ---

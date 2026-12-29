@@ -6,7 +6,7 @@ description: 蓄電所の工事を建設会社に頼む時の書式6点です。
 who: 事業者、建設会社
 card: まずはお願いと区分表の2点。比較・内訳・仕様・質問の書式も
 published: 2026-12-25
-modified: 2026-12-28
+modified: 2026-12-29
 order: 22
 zip: files/forms/mitsumori-all.zip | 蓄電所_工事の見積もりの1式.zip
 ---

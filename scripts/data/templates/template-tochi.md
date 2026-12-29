@@ -6,7 +6,7 @@ description: 系統用蓄電池の土地を探す時の書式5点です。まず
 who: 事業者・購入者
 card: まずは下調べの表・地主の紙・接続検討の回答を読む表・許認可の表の4点。消防の相談も
 published: 2026-12-26
-modified: 2026-12-28
+modified: 2026-12-29
 order: 8
 zip: files/forms/tochi-all.zip | 蓄電所_土地と接続を調べる時の1式.zip
 ---
@@ -146,7 +146,8 @@ zip: files/forms/tochi-all.zip | 蓄電所_土地と接続を調べる時の1式
 - [次世代電力系統ワーキンググループ 第11回 資料2（資源エネルギー庁・2026年6月10日。同時に申し込める接続検討の数の上限）](https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/011_02_00.pdf)
 - [託送供給等約款（東京電力パワーグリッド・2026年11月1日実施。検討料22万円と、負担金の精算。10の電力会社の約款で検討料は同じ額）](https://www.tepco.co.jp/pg/consignment/notification/pdf/takusou_yakkan20260911.pdf)
 - [次世代電力系統ワーキンググループ 第13回 資料2（資源エネルギー庁・2026年10月6日。検討料を上げる話し合い）](https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/013_02_00.pdf)
-- [次世代電力系統ワーキンググループ 第14回 資料2（資源エネルギー庁・2026年11月20日。事故の時に充電を止める装置の案と、分けて置く時の見方。まだ決まっていない）](https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/014.html)
+- [次世代電力系統ワーキンググループ 第15回 資料2（資源エネルギー庁・2026年12月28日。分けて置く時の見方は、2027年1月7日から後に受け取られた申込みで変わる予定。事故の時に充電を止める装置は、まだ案）](https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/015_02_00.pdf)
+- [次世代電力系統ワーキンググループ 第14回 資料2（資源エネルギー庁・2026年11月20日。太陽光の隣に蓄電池を置く時の見方の、前と後）](https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/pdf/014_02_00.pdf)
 - [工事費負担金の分割払いの考え方（電力広域的運営推進機関・2026年3月18日。系統用蓄電池は1回目に50%以上）](https://www.occto.or.jp/assets/260318_koujifutankin_besshi.pdf)
 - [接続検討回答書（高圧版）の様式 AP8（電力広域的運営推進機関・2026年10月版）](https://www.occto.or.jp/assets/AP8_202610.docx)
 - [接続検討回答書（高圧版）の記載例（電力広域的運営推進機関・2026年10月版。負担金・工期・申込みの条件の書き方）](https://www.occto.or.jp/assets/AP8_kisairei_202610.pdf)
