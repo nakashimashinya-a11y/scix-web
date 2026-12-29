@@ -3,17 +3,18 @@
 //   node scripts/selftest_earn_road.mjs
 //   CHROME_BIN=/path/to/chrome node …   # Chrome の場所を指す（無ければ試験は飛ばす）
 // 見ること:
-//  ・出す頁: COLUMN 56 の8頁と、制度・税・工事の10本と管区ごとの電気の値段（COLUMN 60）の1本（AREA_COLS・2026-12-24・12-25。/column-tax は動いている蓄電所をカードに出さない）（日・英・中）と毎朝の頁（日・英）だけ。ほかのコラム・トップ・市場ノートの入口と月号には出さない（部品も読まない）
+//  ・出す頁: COLUMN 56 の8頁と、制度・税・工事の10本と管区ごとの電気の値段（COLUMN 60）の1本・管区ごとの需給調整市場の値段（/column-area-data）の1本（AREA_COLS・2026-12-24・12-25・12-29。/column-tax は動いている蓄電所をカードに出さない）（日・英・中）と毎朝の頁（日・英）だけ。ほかのコラム・トップ・市場ノートの入口と月号には出さない（部品も読まない）
 //  ・差す所（2026-12-17 中島「この宣伝の位置を下げて、グラフ選択（ほかグラフ）が上」「ナレッジの価値をなくしてまで広告しない」）: コラムは本文の箱（監修の欄まで）の後ろ／
 //    毎朝の頁は「くわしく見る」（#more）の後ろ。すぐ後ろにある同じ案内の箱（scix-column-cta・section.fl-end）は隠す。「この話題に近い入口」の箱は残る
 //  ・カードは材料のそろった案件（口の ready が 1）だけ。件数の字は全部の数。そろった案件の無い管区は、カードを出さず一覧へのボタンだけ
 //  ・中身: 見出し・管区の札10（全国＋9管区・決まった順・件数）・カード3枚（写真のある物を先に・限定と名前の無い物と売却済みは使わない）・主のボタン1つ・登録の一言とリンク
 //  ・最初の管区（2026-12-18）: 住所の印 ?area=（COLUMN 56 の頁）→ 頁の図に出ている管区（図2〔-areas〕・図〔-day〕・毎朝の頁の「ひと目で」の札）→
 //    COLUMN 56 のほかの頁で、この訪問の間に選んだ管区（sessionStorage・毎朝の頁は持ち越さない）→ 全国（新しく売りに出た順）
+//    図の初めの管区（読み手が選んだ物ではない）に出せる案件が1件も無い日は、その管区を使わない（4c・2026-12-29）
 //  ・見出し（2026-12-18）: 「◯◯で、いま売りに出ている蓄電所（N件）」＝N は札・主のボタンと同じ数。0件の管区は件数を書かない。携帯の幅では塊の間で折れる
 //  ・管区を替える: 帯の札・地図の管区（#f56-map の [data-i]）・図2の札・-day の図の札・毎朝の頁の札と図の枠・「くわしく見る」の中の札で替わる。
 //    図の描き直し（月・市場を替える）では、帯の札で選んだ管区を戻さない。行き先はマーケットの管区の入口（北海道は都道府県の入口）
-//  ・件数の無い管区: 「いまありません」と近くの管区の札・主のボタンは全国の一覧
+//  ・件数の無い管区: 「いまありません」と近くの管区の札と、その管区の案件のカード3枚（2026-12-29）・主のボタンは全国の一覧
 //  ・口が読めない・0枚: 何も出さない（毎朝の頁の文字の案内はそのまま）
 //  ・印: 押すと ?src=<頁の印>・GA4 market_click は placement=earn-area・link_path で行き先が分かる
 //  ・英語の帯に日本語の字が無い・中国語の頁は英語の答え（?lang=en）を読む・価格の字が無い・ログイン中は登録の一言を出さない・携帯の幅で横に広がらない
@@ -75,6 +76,7 @@ function topicCards(en) {
 const TAX_N = 17, TAX_IDS = ['TP-21', 'TP-24', 'TP-28'];   // 件数＝完成渡しで売却済みでない物の全部（TP-1〜7・9〜12 の11件と、21・22・23・24・27・28 の6件）
 const taxNone = (en) => ({ cards: topicCards(en).cards.filter((c) => !TAX_IDS.includes(c.id)) });
 const DATA = { taxnone: { ja: taxNone(false), en: taxNone(true) }, thin: { ja: build(false, '', '中国'), en: build(true, '', '中国') }, topic: { ja: topicCards(false), en: topicCards(true) }, normal: { ja: build(false), en: build(true) }, none: { ja: build(false, '四国'), en: build(true, '四国') }, empty: { ja: { cards: [] }, en: { cards: [] } } };
+AREA_JA.forEach((a, k) => { DATA['drop' + k] = { ja: build(false, a), en: build(true, a) }; });   // drop<k>＝その管区だけ0件（図の初めの管区が0件の日の作り物・2026-12-29）
 const N = (data, lang, ai) => data[lang].cards.filter((c) => !c.sold && /^[A-Za-z]{1,6}-\d{1,6}$/.test(c.id) && (ai < 0 || c.area === AREA_JA[ai])).length;
 
 // ---- 同じ確かめを SHARDS 個の組に分けて同時に流す（2026-12-24・selftest_market_strip.mjs と同じ形）。塊ごとの確かめは互いに関係が無い＝分けても中身と数は同じ。
@@ -188,14 +190,14 @@ const ALL_ZH = ['全国', '北海道', '东北', '东京', '中部', '北陆', '
 const ALL = { ja: ['全国', ...AREA_JA], en: ['All Japan', 'Hokkaido', 'Tohoku', 'Tokyo', 'Chubu', 'Hokuriku', 'Kansai', 'Chugoku', 'Shikoku', 'Kyushu'], zh: ALL_ZH };
 const chipsWant = (lang, data, on) => ALL[lang].map((nm, k) => nm + N(DATA[data], lang === 'ja' ? 'ja' : 'en', k - 1) + (k - 1 === on ? '*' : ''));
 
-// 制度・税・工事のコラム10本（2026-12-24）と COLUMN 60（2026-12-25）＝header.js の AREA_COL
-const AREA_COLS = ['column-noise', 'column-tax', 'column-cubicle-transformer', 'column-construction-cost', 'column-capacity-market', 'column-eprx', 'column-cubicle-transformer-cubicle', 'column-contract-flow', 'column-om', 'column-study-reply', 'column-price-by-area'];
+// 制度・税・工事のコラム10本（2026-12-24）と COLUMN 60（2026-12-25）・管区ごとの需給調整市場の値段（2026-12-29）＝header.js の AREA_COL
+const AREA_COLS = ['column-noise', 'column-tax', 'column-cubicle-transformer', 'column-construction-cost', 'column-capacity-market', 'column-eprx', 'column-cubicle-transformer-cubicle', 'column-contract-flow', 'column-om', 'column-study-reply', 'column-price-by-area', 'column-area-data'];
 // ---- 1. 出す頁の決め（header.js の 7i）と、出さない頁 ----
 if (mine()) {
   const p = await page(); await p.go(BASE + '/knowledge');
   const allCols = fs.readdirSync(ROOT).filter((f) => /^column-[a-z0-9-]+\.html$/.test(f)).map((f) => '/' + f.slice(0, -5));
   const got = await p.eval(`(${JSON.stringify(allCols)}).filter((s) => window.SCIX_EARN_PAGE(s, false) === 'col')`);
-  ok('出すコラムは COLUMN 56 の8頁と、制度・税・工事の10本・COLUMN 60 だけ', JSON.stringify(got.sort()) === JSON.stringify([...colSlugs, ...AREA_COLS].map((s) => '/' + s).sort()) && colSlugs.length === 8 && AREA_COLS.length === 11, JSON.stringify(got));
+  ok('出すコラムは COLUMN 56 の8頁と、制度・税・工事の10本・COLUMN 60・管区ごとの市場の値段だけ', JSON.stringify(got.sort()) === JSON.stringify([...colSlugs, ...AREA_COLS].map((s) => '/' + s).sort()) && colSlugs.length === 8 && AREA_COLS.length === 12, JSON.stringify(got));
   ok('土地の持ち主向けの4本には出さない（O16-5）', !got.some((s) => /^\/column-land-(buyback|lease|value|zoning)$/.test(s)), JSON.stringify(got));
   ok('毎朝の頁は日・英だけ（中国語の毎朝の頁は無い）', await p.eval(`window.SCIX_EARN_PAGE('/research/flash', false) === 'flash' && window.SCIX_EARN_PAGE('/research/flash/index', false) === 'flash' && window.SCIX_EARN_PAGE('/research/flash', true) === '' && window.SCIX_EARN_PAGE('/research', false) === '' && window.SCIX_EARN_PAGE('/research/2026-12', false) === ''`));
   await p.close();
@@ -505,7 +507,9 @@ for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-ea
   const dl = lang === 'ja' ? 'ja' : 'en';
   const p = await page({ cards: 'none' }); await p.go(BASE + url);
   const s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="7"]').click()`);
-  ok(`[${url} 四国が0件] 「いまありません」・近くの管区（関西・中国）の札・主のボタンは全国の一覧・カードは無い`, s.area === 'shikoku' && s.ids.length === 0 && s.none.length > 0 &&
+  const nearIds = s.ids.map((id) => DATA.none[dl].cards.find((c) => c.id === id).area);
+  ok(`[${url} 四国が0件] 「いまありません」・近くの管区（関西・中国）の札・その管区の案件のカード3枚・主のボタンは全国の一覧`, s.area === 'shikoku' && s.ids.length === 3 && nearIds.every((a) => a === '関西' || a === '中国') &&
+    new RegExp({ ja: '四国で売りに出ている案件は、いまありません。近くの管区で、いま売りに出ている蓄電所:', en: 'No projects are for sale in Shikoku right now\\.For sale in nearby areas:', zh: '四国区域目前没有在售项目。邻近区域正在出售的储能电站：' }[lang]).test(s.none) &&
     JSON.stringify(s.near) === JSON.stringify([ALL[lang][6] + N(DATA.none, dl, 5), ALL[lang][7] + N(DATA.none, dl, 6)]) && s.go === GO_ALL[lang](N(DATA.none, dl, -1)), JSON.stringify(s));
   ok(`[${url} 四国が0件] 見出しに件数を書かない（「0件」と書かない）`, s.head.indexOf(ALL[lang][8]) >= 0 && !/\d/.test(s.head), s.head);
   const s2 = await after(p, `document.querySelector('section.ear .ear-none button.ear-c').click()`);
@@ -520,6 +524,52 @@ for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-ea
   const p = await page({ cards: 'thin' }); await p.go(BASE + url);
   const s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="6"]').click()`);
   ok(`[${url} 中国はそろった案件が0] カード無し・件数は出る・ボタンは中国の一覧`, s.area === 'chugoku' && s.ids.length === 0 && s.go === AREA_GO[lang](ALL[lang][7], N(DATA.thin, dl, 6)) && /catalog\/area\/chugoku$/.test(s.goHref), JSON.stringify(s));
+  await p.close();
+}
+
+// ---- 4c. 図の初めの管区（読み手が選んだ物ではない）が0件の日（2026-12-29）----
+// -areas は順の先頭の北海道が押された形で開く＝北海道が0件なら、帯は全国の3枚から始める。自分で北海道を押したら「いまありません」と東北の案件。選んだ管区は次の頁へ持ち越す
+for (const [pre, lang] of [['/', 'ja'], ['/en/', 'en'], ['/zh-', 'zh']]) {
+  if (!mine()) continue;
+  const dl = lang === 'ja' ? 'ja' : 'en', url = pre + 'column-bess-earnings-areas';
+  for (const size of [{}, { w: 390, h: 844, mobile: true }]) {
+    const p = await page({ cards: 'drop0', ...size }); await p.go(BASE + url); let s = await p.eval(STATE); const at = `[${url} ${size.w || 1280} 北海道が0件] `;
+    ok(at + '図は北海道のまま、帯は全国の3枚から始まる（「いまありません」で始めない）', s.area === 'all' && s.head === HEAD_ALL[lang] && s.ids.length === 3 && !s.none && s.go === GO_ALL[lang](N(DATA.drop0, dl, -1)), JSON.stringify([s.area, s.head, s.ids, s.none]));
+    s = await after(p, `document.querySelectorAll('#f56-year .abs button.ar')[0].click()`);
+    ok(at + '自分で北海道を押すと「いまありません」と、東北の案件のカード3枚', s.area === 'hokkaido' && s.none.length > 0 && s.ids.length === 3 && s.ids.every((id) => DATA.drop0[dl].cards.find((c) => c.id === id).area === '東北') && JSON.stringify(s.near) === JSON.stringify([ALL[lang][2] + N(DATA.drop0, dl, 1)]) && s.scrollW <= s.W, JSON.stringify([s.area, s.none, s.ids, s.near, s.scrollW]));
+    await p.go(BASE + pre + 'column-bess-earnings-areas'); s = await p.eval(STATE);
+    ok(at + '自分で選んだ北海道は、開き直しても北海道のまま（0件でも、選んだ管区を捨てない）', s.area === 'hokkaido' && s.ids.length === 3, JSON.stringify([s.area, s.ids]));
+    s = await after(p, `document.querySelectorAll('#f56-year .abs button.ar')[2].click()`);
+    ok(at + '東京を押せば、いつもの東京の形', s.area === 'tokyo' && !s.none && s.ids.length === 3 && s.head === HEAD[lang](ALL[lang][3], N(DATA.drop0, dl, 2)), JSON.stringify([s.area, s.head]));
+    await p.close();
+  }
+}
+// 前に自分で選んだ管区があれば、図の初めの管区が0件でも、その管区から。住所の印 ?area=hokkaido で来た時は、0件でも北海道（印は人が選んだ物）
+if (mine()) {
+  const p = await page({ cards: 'drop0' }); await p.go(BASE + '/column-noise');
+  await after(p, `document.querySelector('section.ear button.ear-c[data-a="8"]').click()`);
+  await p.go(BASE + '/column-bess-earnings-areas'); let s = await p.eval(STATE);
+  ok('[/column-noise の帯で九州 → -areas・北海道が0件] 九州から始まる', s.area === 'kyushu' && !s.none, JSON.stringify([s.area, s.none]));
+  await p.close();
+  const q = await page({ cards: 'drop0' }); await q.go(BASE + '/column-bess-earnings-areas?area=hokkaido'); s = await q.eval(STATE);
+  ok('[-areas?area=hokkaido・北海道が0件] 印で来た人には北海道の「いまありません」と東北の3枚', s.area === 'hokkaido' && s.none.length > 0 && s.ids.length === 3, JSON.stringify([s.area, s.none, s.ids]));
+  await q.close();
+}
+// -day: 図の初めの管区は日で替わる＝いまの初めの管区を読んで、その管区だけ0件の答えで開き直す。図が後から0件の管区に替わっても（読み手が押したのでなければ）帯は動かさない
+for (const [url, lang] of [['/column-bess-earnings-day', 'ja'], ['/en/column-bess-earnings-day', 'en'], ['/zh-column-bess-earnings-day', 'zh']]) {
+  if (!mine()) continue;
+  const p0 = await page(); await p0.go(BASE + url); let first = -1; for (let i = 0; i < 40 && first < 0; i++) { first = await p0.eval(DAY_A); if (first < 0) await sleep(150); }
+  await p0.close();
+  const other = first === 3 ? 5 : 3, p = await page({ cards: 'drop' + first }); await p.go(BASE + url); let s = await dayIs(p, first);
+  ok(`[${url} 図の初めの管区が0件] 帯は全国の3枚から始まる`, first >= 0 && s.area === 'all' && s.ids.length === 3 && !s.none, JSON.stringify([first, s.area, s.none]));
+  const t = await after(p, `(() => { const d = document.getElementById('f56-day'); d.setAttribute('data-a', '${other}'); })()`);
+  ok(`[${url}] 図が後から件数のある管区に替わったら、帯もその管区（今のまま）`, t.area === SLUG[other], t.area);
+  const u = await after(p, `(() => { const d = document.getElementById('f56-day'); d.setAttribute('data-a', '${first}'); })()`);
+  ok(`[${url}] 図が後から0件の管区に替わっても、押したのでなければ全国`, u.area === 'all' && u.ids.length === 3, JSON.stringify([u.area, u.none]));
+  await p.eval(`document.querySelector('#f56-day .sim-map .sim-a[data-i="${other}"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`); await dayIs(p, other);
+  await p.eval(`document.querySelector('#f56-day .sim-map .sim-a[data-i="${first}"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`); s = await dayIs(p, first);
+  ok(`[${url}] 自分で地図の0件の管区を押せば、その管区の「いまありません」と近くの案件`, s.area === SLUG[first] && s.none.length > 0 && s.ids.length > 0, JSON.stringify([s.area, s.none, s.ids]));
+  await p.eval(`(() => { try { sessionStorage.removeItem('scix-earn-area'); sessionStorage.removeItem('scix-sim-ym'); } catch (e) {} })()`);
   await p.close();
 }
 
