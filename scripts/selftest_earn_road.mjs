@@ -88,15 +88,15 @@ function mixCards(en) {
 }
 DATA.mix = { ja: mixCards(false), en: mixCards(true) };
 AREA_JA.forEach((a, k) => { DATA['drop' + k] = { ja: build(false, a), en: build(true, a) }; });   // drop<k>＝その管区だけ0件（図の初めの管区が0件の日の作り物・2026-12-29）
-// 式の頁（2b）の作り物: 計算と同じ大きさ（1.9〜2MW・7.5〜8.7MWh）と、その外側・もう動いている物・使わない物を混ぜる。出すのは SZ-2・SZ-3（動いている・境目の大きさ）→ SZ-1（まだ動いていない）
+// 式の頁（2b）の作り物: 計算と同じ大きさ（1.9〜2MW・7.5〜8.7MWh）と、その外側・もう動いている物・使わない物を混ぜる。出すのは SZ-2・SZ-3（動いている・実物の写真・境目の大きさ）→ SZ-16（動いている・航空写真。口の並びでは先頭）
 const RUN = { kind: 'market', ym: ymIn(-6), label: '運転中', labelEn: 'Operating', sub: '', subEn: '' };
 function sizeCards(en, few) {
   const c = (n, mw, capacityMwh, over = {}) => ({ id: 'SZ-' + n, ready: 1, name: en ? 'Size project ' + n : '大きさの案件' + n, pref: '試験県', muni: '試験市', placeEn: 'Test City', area: '九州', voltage: '高圧', saleType: '完成渡し', mw, capacityMwh,
     img: 'cover', viewersTotal: 5, firstSeen: '2026-12-01', gs: null, ...over });
   const on = { codEst: RUN, op: { running: true } };
-  const cards = [c(1, 2, 8), c(2, 1.9, 7.5, on), c(3, 2, 8.7, on), c(4, 1.89, 8, on), c(5, 2, 8.8, on), c(6, 2, 7.4, on), c(7, 2.1, 8, on), c(8, 2, 8, { ...on, ready: 0 }), c(9, 2, 8, { ...on, sold: true }), c(10, 2, 8, { ...on, locked: true }),
+  const cards = [c(16, 2, 8, { ...on, img: 'sat' }), c(1, 2, 8), c(2, 1.9, 7.5, on), c(3, 2, 8.7, on), c(4, 1.89, 8, on), c(5, 2, 8.8, on), c(6, 2, 7.4, on), c(7, 2.1, 8, on), c(8, 2, 8, { ...on, ready: 0 }), c(9, 2, 8, { ...on, sold: true }), c(10, 2, 8, { ...on, locked: true }),
     c(11, null, null, on), c(12, 50, 200, { ...on, voltage: '特別高圧' }), c(13, 2, 8, { ...on, img: '' }), c(14, 2, 8, { firstSeen: '2026-12-20', area: '東京' }), c(15, 30, 120, { firstSeen: '2026-12-22', voltage: '特別高圧', area: '東京' })];
-  return { cards: few ? cards.filter((x) => !['SZ-1', 'SZ-13', 'SZ-14'].includes(x.id)) : cards };   // few＝同じ大きさの出せる案件が2件だけ
+  return { cards: few ? cards.filter((x) => !['SZ-1', 'SZ-13', 'SZ-14', 'SZ-16'].includes(x.id)) : cards };   // few＝同じ大きさの出せる案件が2件だけ
 }
 Object.assign(DATA, { size: { ja: sizeCards(false), en: sizeCards(true) }, sizefew: { ja: sizeCards(false, true), en: sizeCards(true, true) } });
 const N = (data, lang, ai) => data[lang].cards.filter((c) => !c.sold && /^[A-Za-z]{1,6}-\d{1,6}$/.test(c.id) && (ai < 0 || c.area === AREA_JA[ai])).length;
@@ -374,8 +374,8 @@ for (const [url, lang] of [['/' + FORMULA, 'ja'], ['/en/' + FORMULA, 'en'], ['/z
   if (!mine()) continue;
   const dl = lang === 'ja' ? 'ja' : 'en', at = `[${url} 大きさ] `;
   const p = await page({ cards: 'size' }); await p.go(BASE + url); let s = await p.eval(STATE);
-  const all = (x) => x.area === 'all' && x.head === HEAD_SAME[lang] && x.lead === LEAD_SAME[lang](true) && JSON.stringify(x.ids) === JSON.stringify(['SZ-2', 'SZ-3', 'SZ-1']);
-  ok(at + '1.9〜2MW・7.5〜8.7MWh（境目を含む）だけを、写真のある物・もう動いている物から。大きさの違う物・そろわない物・売却済み・限定は出さない', all(s), JSON.stringify([s.area, s.head, s.lead, s.ids]));
+  const all = (x) => x.area === 'all' && x.head === HEAD_SAME[lang] && x.lead === LEAD_SAME[lang](true) && JSON.stringify(x.ids) === JSON.stringify(['SZ-2', 'SZ-3', 'SZ-16']);
+  ok(at + '1.9〜2MW・7.5〜8.7MWh（境目を含む）だけを、もう動いている物から（その中では実物の写真の物が先・航空写真は後）。大きさの違う物・そろわない物・売却済み・限定は出さない', all(s), JSON.stringify([s.area, s.head, s.lead, s.ids]));
   ok(at + '印は earn-area・管区の札は件数つきのまま・主のボタンは全国の一覧（件数は札と同じ）・リンクはカード＋2', s.placement === 'earn-area' && JSON.stringify(s.chips) === JSON.stringify(chipsWant(lang, 'size', -1)) && s.go === GO_ALL[lang](N(DATA.size, dl, -1)) && s.links === 5, JSON.stringify([s.placement, s.chips, s.go, s.links]));
   ok(at + '価格の字が無い・元が取れる年数や稼ぎで案件をすすめない', !s.price && !/元が取れ|稼|利回り|収益|もうか|payback|earn back|profit|yield|return|收回成本|收益|回报/i.test(s.head + s.lead), s.head + s.lead);
   s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="2"]').click()`);

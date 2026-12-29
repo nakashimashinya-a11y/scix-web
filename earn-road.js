@@ -353,7 +353,8 @@
     return !isRun(c) && !!ym && ym >= ymAhead(TAX_AHEAD);
   }
   // 写真のある物を先に。newest＝新しく売りに出た順（firstSeen の新しい順・同じなら口の並び）、無ければ口の並び（マーケットの一覧の既定の並び）のまま。
-  // runFirst（式の頁の全国）は、もう動いている物を先に・同じなら口の並び
+  // runFirst（式の頁の全国）は、もう動いている物を先に・その中では実物の写真の物を先に・同じなら口の並び
+  function runRank(c) { return (isRun(c) ? 0 : 2) + (c.img === 'cover' ? 0 : 1); }
   function order(rows, newest, runFirst) {
     return rows.slice().sort(function (a, b) {
       var pa = hasPhoto(a.c) ? 0 : 1, pb = hasPhoto(b.c) ? 0 : 1;
@@ -362,7 +363,7 @@
         var fa = String(a.c.firstSeen || '').slice(0, 10), fb = String(b.c.firstSeen || '').slice(0, 10);
         if (fa !== fb) return fa < fb ? 1 : -1;
       }
-      if (runFirst && isRun(a.c) !== isRun(b.c)) return isRun(a.c) ? -1 : 1;
+      if (runFirst) { var ra = runRank(a.c), rb = runRank(b.c); if (ra !== rb) return ra - rb; }
       return a.i - b.i;
     });
   }
