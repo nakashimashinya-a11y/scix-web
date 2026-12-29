@@ -36,9 +36,11 @@
         北海道が0件の日は、帯が写真の1枚も無い「いまありません」で始まっていた）。読み手が自分で選んだ管区は、0件でもその管区のまま。
      3. COLUMN 56 のほかの頁で、読み手がこの訪問の間に自分で選んだ管区（地図・図の札・帯の札・1 の印。sessionStorage の scix-earn-area＝タブを閉じれば消える）。
         毎朝の頁は持ち越さない（頁の住所だけで決める＝2026-12-03 中島「誤解しないように」）。
-     4. どれも無ければ「全国」＝写真のある物を先に、新しく売りに出た順の3枚（件数の一番多い管区は、地図で一番少ない額の管区と重なる事があり、
-        読んだ直後に出すと話が食い違う。どの管区の読者にも当てはまる新着にして、管区は札で選んでもらう。稼ぎの多い管区を先に出す事もしない＝
-        収益で案件をすすめる言い方になる。IP などから地域を当てる事もしない）。
+     4. どれも無ければ「全国」の3枚（件数の一番多い管区は、地図で一番少ない額の管区と重なる事があり、読んだ直後に出すと話が食い違う。
+        どの管区の読者にも当てはまる3枚にして、管区は札で選んでもらう。稼ぎの多い管区を先に出す事もしない＝収益で案件をすすめる言い方になる。IP などから地域を当てる事もしない）。
+     ・全国の3枚（2026-12-29・mix3）: 1枚目＝完成した蓄電所の写真があり、もう建っている物（運転中・完工）を、マーケットの一覧の並び（おすすめが先）の先頭から。
+       2枚目＝同じ条件で、別の管区から日替わり。3枚目＝また別の管区の、写真のある、いちばん新しく売りに出た物。足りない時は新しい順で埋める。
+       前は「新しく売りに出た順」だけで、3枚とも同じ県の航空写真になる日があった。実物の写真で建っている案件の方が、よく開かれている。
      ・頁の図で管区を選び直すと、帯も替わる（地図の管区を押す・図2の札・-day の図の札・毎朝の頁の「ひと目で」の札と図の枠・「くわしく見る」の中の管区の札と図）。
        帯の札で選んでも図は替えない。
      ・見出しは「◯◯で、いま売りに出ている蓄電所（N件）」（N は札・主のボタンと同じ＝一覧に並ぶ全部の数。事実の言い方だけ・先の値段や収益はすすめない）。
@@ -88,7 +90,7 @@
       sale: { '完成渡し': '完成渡し', '権利渡し': '権利渡し', '権利譲渡': '権利渡し' },
       steps: { study: '接続検討 回答あり', apply: '発電調整 申込済', deposit: '保証金 支払済', ms: 'MS番号あり', approval: '本回答あり', cost: '負担金 支払済', complete: '完工済み', market: '需給調整参加済み' },
       ym: function (y, m) { return y + '年' + m + '月'; },
-      headAll: '全国で、新しく売りに出た蓄電所',
+      headAll: ['全国で、', 'いま売りに出ている蓄電所'],
       headArea: function (a) { return [a + 'で、', 'いま売りに出ている蓄電所']; }, headN: function (n) { return '（' + n + '件）'; },
       group: '管区を選ぶ', all: '全国',
       goArea: function (a, n) { return a + 'の案件を見る（' + n + '件）→'; },
@@ -116,7 +118,7 @@
       sale: { '完成渡し': 'Sold on completion', '権利渡し': 'Rights transfer', '権利譲渡': 'Rights transfer' },
       steps: { study: 'Connection study answered', apply: 'Generation-adjustment application filed', deposit: 'Deposit paid', ms: 'Application number issued', approval: 'Formal reply received', cost: 'Construction cost paid', complete: 'Completed', market: 'In the balancing market' },
       ym: function (y, m) { return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y; },
-      headAll: 'Newly listed battery storage projects in Japan',
+      headAll: ['Battery storage projects for sale in Japan'],
       headArea: function (a) { return ['Battery storage projects for sale in ' + a]; }, headN: function (n) { return ' (' + n + ')'; },
       group: 'Choose an area', all: 'All Japan',
       goArea: function (a, n) { return 'See ' + n + ' project' + (n === 1 ? '' : 's') + ' in ' + a + ' →'; },
@@ -144,7 +146,7 @@
       sale: { '完成渡し': '完工交付', '権利渡し': '权利转让', '権利譲渡': '权利转让' },
       steps: { study: '已取得接入系统研究答复', apply: '已提交发电调整申请', deposit: '保证金已支付', ms: '已取得受理编号', approval: '已取得正式答复', cost: '并网工程费分摊已支付', complete: '已竣工', market: '已参与调整力市场' },
       ym: function (y, m) { return y + '年' + m + '月'; },
-      headAll: '日本全国新上架的储能电站',
+      headAll: ['日本全国', '正在出售的储能电站'],
       headArea: function (a) { return [a + '区域', '正在出售的储能电站']; }, headN: function (n) { return '（' + n + '个）'; },
       group: '选择区域', all: '全国',
       goArea: function (a, n) { return '查看' + a + '区域的项目（' + n + '个）→'; },
@@ -337,10 +339,9 @@
     var ym = startYm(c);
     return !isRun(c) && !!ym && ym >= ymAhead(TAX_AHEAD);
   }
-  // 写真のある物を先に。全国は新しく売りに出た順（firstSeen の新しい順・同じなら口の並び）、管区は口の並び（マーケットの一覧の既定の並び）のまま
-  function top3(rows, newest) {
-    var r = rows.slice();
-    r.sort(function (a, b) {
+  // 写真のある物を先に。newest＝新しく売りに出た順（firstSeen の新しい順・同じなら口の並び）、無ければ口の並び（マーケットの一覧の既定の並び）のまま
+  function order(rows, newest) {
+    return rows.slice().sort(function (a, b) {
       var pa = hasPhoto(a.c) ? 0 : 1, pb = hasPhoto(b.c) ? 0 : 1;
       if (pa !== pb) return pa - pb;
       if (newest) {
@@ -349,8 +350,22 @@
       }
       return a.i - b.i;
     });
-    var out = [];
-    for (var k = 0; k < r.length && out.length < SHOW; k++) out.push(r[k].c);
+  }
+  function top3(rows, newest) { return order(rows, newest).slice(0, SHOW).map(function (r) { return r.c; }); }
+  // もう建っている蓄電所（運転中・完工して受電済み）
+  function isBuilt(c) { return isRun(c) || !!(c.codEst && c.codEst.kind === 'received'); }
+  // 全国の3枚（頭の説明）: 実物の写真で建っている物2枚（2枚目は日替わり）＋新しく売りに出た物1枚。3枚とも管区を分ける
+  function mix3(rows) {
+    var fresh = order(rows, true), out = [], ids = {}, areas = {};
+    if (!AHEAD) {   // もう動いている物を出さない頁（/column-tax）は、新しい順だけ
+      var built = order(rows.filter(function (r) { return r.c.img === 'cover' && isBuilt(r.c); }), false);
+      if (built.length) add(built[0]);
+      var rest = built.filter(function (r) { return !areas[r.c.area]; });
+      if (rest.length) add(rest[Math.floor((Date.now() + 9 * 3600e3) / 86400e3) % rest.length]);   // 日替わり（日本の日付）
+    }
+    function add(r) { out.push(r.c); ids[r.c.id] = areas[r.c.area] = 1; }
+    for (var pass = 0; pass < 2; pass++)   // 1回目＝管区の重ならない物・2回目＝足りない分を、重なりも許して
+      for (var k = 0; k < fresh.length && out.length < SHOW; k++) if (!ids[fresh[k].c.id] && (pass || !areas[fresh[k].c.area])) add(fresh[k]);
     return out;
   }
 
@@ -564,7 +579,7 @@
     var chips = chipHtml(-1, d.total, ai < 0);
     for (var i = 0; i < AREAS.length; i++) chips += chipHtml(i, d.byArea[i].n, ai === i);
     var mid = '', go;
-    var cards = rows.length ? top3(rows, ai < 0) : [];
+    var cards = ai < 0 ? mix3(rows) : top3(rows, false);
     if (cards.length) {
       for (var k = 0; k < cards.length; k++) mid += cardHtml(cards[k]);
       mid = '<div class="sc-grid ear-grid">' + mid + '</div>';
@@ -580,9 +595,9 @@
         (ncards ? '<div class="sc-grid ear-grid">' + ncards + '</div>' : '');
       go = '<a class="ear-go" target="_top" href="' + esc(hubHref(n > 0 ? ai : -1)) + '">' + esc(n > 0 ? L.goArea(name, n) : L.goAll(d.total)) + '</a>';
     }
-    // 見出し: 「◯◯で、いま売りに出ている蓄電所（N件）」。N は札・主のボタンと同じ数（一覧に並ぶ全部の数）。0件の管区は件数を書かない（下の文が言う）
+    // 見出し: 「◯◯で、いま売りに出ている蓄電所（N件）」（全国も同じ形・2026-12-29）。N は札・主のボタンと同じ数（一覧に並ぶ全部の数）。0件の管区は件数を書かない（下の文が言う）
     //   日本語・中国語は2つの塊（狭い幅では塊の間で折れる）、英語は1つの塊（空白で折れる）。件数の字は前の言葉から離れない
-    var hp = ai < 0 ? [] : L.headArea(name), head = ai < 0 ? esc(L.headAll) : '';
+    var hp = ai < 0 ? L.headAll : L.headArea(name), head = '';
     for (var h = 0; h < hp.length; h++) head += '<span class="ear-hp">' + esc(hp[h]) + (h === hp.length - 1 && n > 0 ? '<span class="ear-hn">' + esc(L.headN(n)) + '</span>' : '') + '</span>';
     box.innerHTML = '<div class="ear-h" role="heading" aria-level="2">' + head + '</div>' +
       '<div class="ear-chips" role="group" aria-label="' + esc(L.group) + '">' + chips + '</div>' + mid +

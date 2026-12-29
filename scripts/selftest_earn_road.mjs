@@ -7,9 +7,9 @@
 //  ・差す所（2026-12-17 中島「この宣伝の位置を下げて、グラフ選択（ほかグラフ）が上」「ナレッジの価値をなくしてまで広告しない」）: コラムは本文の箱（監修の欄まで）の後ろ／
 //    毎朝の頁は「くわしく見る」（#more）の後ろ。すぐ後ろにある同じ案内の箱（scix-column-cta・section.fl-end）は隠す。「この話題に近い入口」の箱は残る
 //  ・カードは材料のそろった案件（口の ready が 1）だけ。件数の字は全部の数。そろった案件の無い管区は、カードを出さず一覧へのボタンだけ
-//  ・中身: 見出し・管区の札10（全国＋9管区・決まった順・件数）・カード3枚（写真のある物を先に・限定と名前の無い物と売却済みは使わない）・主のボタン1つ・登録の一言とリンク
+//  ・中身: 見出し・管区の札10（全国＋9管区・決まった順・件数）・カード3枚（写真のある物を先に・限定と名前の無い物と売却済みは使わない・全国は、実物の写真で建っている物2枚〔2枚目は日替わり〕と新着1枚で管区を分ける＝2c）・主のボタン1つ・登録の一言とリンク
 //  ・最初の管区（2026-12-18）: 住所の印 ?area=（COLUMN 56 の頁）→ 頁の図に出ている管区（図2〔-areas〕・図〔-day〕・毎朝の頁の「ひと目で」の札）→
-//    COLUMN 56 のほかの頁で、この訪問の間に選んだ管区（sessionStorage・毎朝の頁は持ち越さない）→ 全国（新しく売りに出た順）
+//    COLUMN 56 のほかの頁で、この訪問の間に選んだ管区（sessionStorage・毎朝の頁は持ち越さない）→ 全国
 //    図の初めの管区（読み手が選んだ物ではない）に出せる案件が1件も無い日は、その管区を使わない（4c・2026-12-29）
 //  ・見出し（2026-12-18）: 「◯◯で、いま売りに出ている蓄電所（N件）」＝N は札・主のボタンと同じ数。0件の管区は件数を書かない。携帯の幅では塊の間で折れる
 //  ・管区を替える: 帯の札・地図の管区（#f56-map の [data-i]）・図2の札・-day の図の札・毎朝の頁の札と図の枠・「くわしく見る」の中の札で替わる。
@@ -76,6 +76,15 @@ function topicCards(en) {
 const TAX_N = 17, TAX_IDS = ['TP-21', 'TP-24', 'TP-28'];   // 件数＝完成渡しで売却済みでない物の全部（TP-1〜7・9〜12 の11件と、21・22・23・24・27・28 の6件）
 const taxNone = (en) => ({ cards: topicCards(en).cards.filter((c) => !TAX_IDS.includes(c.id)) });
 const DATA = { taxnone: { ja: taxNone(false), en: taxNone(true) }, thin: { ja: build(false, '', '中国'), en: build(true, '', '中国') }, topic: { ja: topicCards(false), en: topicCards(true) }, normal: { ja: build(false), en: build(true) }, none: { ja: build(false, '四国'), en: build(true, '四国') }, empty: { ja: { cards: [] }, en: { cards: [] } } };
+// 全国の3枚（2c）の作り物: 完成した蓄電所の写真（img=cover）で建っている物・航空写真・まだ建っていない物を、口の並び（おすすめが先）で混ぜる
+function mixCards(en) {
+  const c = (n, area, img, est, firstSeen, over = {}) => ({ id: 'MX-' + n, ready: 1, name: en ? 'Mix project ' + n : '混ぜた案件' + n, pref: '試験県', muni: '試験市', placeEn: 'Test City', area, voltage: '高圧', saleType: '完成渡し', mw: 2, capacityMwh: 8,
+    img, viewersTotal: 5, firstSeen, gs: null, codEst: est, op: { running: !!est && est.kind === 'market' }, ...over });
+  const run = { kind: 'market', ym: ymIn(-6), label: '運転中', labelEn: 'Operating', sub: '', subEn: '' }, done = { kind: 'received', ym: ymIn(-1), label: '完工・受電済み', labelEn: 'Completed', sub: '', subEn: '' }, soon = est('date', 12);
+  return { cards: [c(1, '九州', 'sat', soon, '2026-12-10', { recommend: true }), c(2, '東京', 'cover', run, '2026-11-01'), c(3, '東京', 'cover', done, '2026-11-01'), c(4, '東北', 'cover', run, '2026-11-01'), c(5, '中部', 'cover', done, '2026-11-01'),
+    c(6, '中国', 'sat', run, '2026-11-01'), c(7, '関西', 'cover', soon, '2026-12-27'), c(8, '東北', 'sat', soon, '2026-12-28'), c(9, '中部', 'cover', run, '2026-12-30', { ready: 0 }), c(10, '九州', 'cover', run, '2026-12-30', { locked: true }), c(11, '九州', 'cover', run, '2026-12-30', { sold: true })] };
+}
+DATA.mix = { ja: mixCards(false), en: mixCards(true) };
 AREA_JA.forEach((a, k) => { DATA['drop' + k] = { ja: build(false, a), en: build(true, a) }; });   // drop<k>＝その管区だけ0件（図の初めの管区が0件の日の作り物・2026-12-29）
 const N = (data, lang, ai) => data[lang].cards.filter((c) => !c.sold && /^[A-Za-z]{1,6}-\d{1,6}$/.test(c.id) && (ai < 0 || c.area === AREA_JA[ai])).length;
 
@@ -126,7 +135,7 @@ ws.onmessage = (ev) => { const m = JSON.parse(ev.data); if (m.id && waiting.has(
 const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++seq; waiting.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params, sessionId })); setTimeout(() => { if (waiting.has(id)) { waiting.delete(id); rej(new Error('timeout ' + method)); } }, 120000); });
 
 // cards＝'normal'・'none'（四国が0件）・'empty'・'fail'（口が落ちている）。写真は落とす（電圧ごとの絵に替わる）
-async function page({ w = 1280, h = 900, mobile = false, cards = 'normal' } = {}) {
+async function page({ w = 1280, h = 900, mobile = false, cards = 'normal', days = 0 } = {}) {   // days＝頁の時計を何日進めるか（日替わりの確かめ）
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   const S = (m, p) => send(m, p, sessionId);
@@ -144,6 +153,7 @@ async function page({ w = 1280, h = 900, mobile = false, cards = 'normal' } = {}
   });
   await S('Fetch.enable', { patterns: [{ urlPattern: 'https://dealroom.scix.co.jp/*', requestStage: 'Request' }, { urlPattern: '*googletagmanager*', requestStage: 'Request' }, { urlPattern: '*licdn*', requestStage: 'Request' }] });
   await S('Page.enable'); await S('Runtime.enable');
+  if (days) await S('Page.addScriptToEvaluateOnNewDocument', { source: `{ const now = Date.now; Date.now = () => now() + ${days} * 864e5; }` });
   await S('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
   return {
     asked,
@@ -306,7 +316,7 @@ const KEEP_CTA = new Set(['/column-noise', '/column-construction-cost', '/en/col
 for (const s of [...colSlugs, ...AREA_COLS]) PAGES.push(['/' + s, 'ja', 'col', s], ['/en/' + s, 'en', 'col', s], ['/zh-' + s, 'zh', 'col', s]);
 PAGES.push(['/research/flash', 'ja', 'flash', ''], ['/en/research/flash', 'en', 'flash', '']);
 const HEAD = { ja: (a, n) => `${a}で、いま売りに出ている蓄電所（${n}件）`, en: (a, n) => `Battery storage projects for sale in ${a} (${n})`, zh: (a, n) => `${a}区域正在出售的储能电站（${n}个）` };
-const HEAD_ALL = { ja: '全国で、新しく売りに出た蓄電所', en: 'Newly listed battery storage projects in Japan', zh: '日本全国新上架的储能电站' };
+const HEAD_ALL = { ja: (n) => `全国で、いま売りに出ている蓄電所（${n}件）`, en: (n) => `Battery storage projects for sale in Japan (${n})`, zh: (n) => `日本全国正在出售的储能电站（${n}个）` };
 const GO_ALL = { ja: (n) => `全国の案件を見る（${n}件）→`, en: (n) => `See all ${n} projects →`, zh: (n) => `查看全部项目（${n}个）→` };
 const REG = { ja: 'https://dealroom.scix.co.jp/register', en: 'https://dealroom.scix.co.jp/en/register', zh: 'https://dealroom.scix.co.jp/en/register' };
 for (const [url, lang, kind, slug] of PAGES) {
@@ -321,11 +331,11 @@ for (const [url, lang, kind, slug] of PAGES) {
   ok(at + '管区の札は全国＋9管区（決まった順・件数・選んだ札）', JSON.stringify(s.chips) === JSON.stringify(chipsWant(lang, 'normal', on)), JSON.stringify(s.chips));
   ok(at + '口はこの帯の分を1回だけ・' + (dl === 'en' ? '英語の答え' : '日本語の答え'), JSON.stringify(p.asked) === JSON.stringify([dl]), JSON.stringify(p.asked));
   if (on < 0) {
-    // 全国: 写真のある物を先に・新しく売りに出た順。限定・名前なし・売却済み・形の違う物・（英語は）英語の名前の無い物は使わない
+    // 全国: この作り物には建っている物が無い＝写真のある物を先に・新しく売りに出た順で、同じ管区は1枚まで（建っている物の選び方は 2c）。限定・名前なし・売却済み・形の違う物・（英語は）英語の名前の無い物は使わない
     const want = DATA.normal[dl].cards.map((c, i) => ({ c, i })).filter(({ c }) => c.ready === 1 && !c.sold && !c.locked && c.name && /^TS-\d+$/.test(c.id) && !(lang === 'en' && /[\u3040-\u30ff\u3400-\u9fff]/.test(c.name)) && !(lang === 'zh' && /[\u3040-\u30ff]/.test(c.name)))
-      .sort((a, b) => ((a.c.img ? 0 : 1) - (b.c.img ? 0 : 1)) || (a.c.firstSeen < b.c.firstSeen ? 1 : a.c.firstSeen > b.c.firstSeen ? -1 : 0) || a.i - b.i).slice(0, 3).map(({ c }) => c.id);
-    ok(at + '全国の3枚（写真を先に・新しい順・使わない物は外す）', JSON.stringify(s.ids) === JSON.stringify(want), JSON.stringify(s.ids) + ' want ' + JSON.stringify(want));
-    ok(at + '全国の見出しは今のまま（件数を書かない）', s.head === HEAD_ALL[lang], s.head);
+      .sort((a, b) => ((a.c.img ? 0 : 1) - (b.c.img ? 0 : 1)) || (a.c.firstSeen < b.c.firstSeen ? 1 : a.c.firstSeen > b.c.firstSeen ? -1 : 0) || a.i - b.i).filter(({ c }, k, r) => r.findIndex((x) => x.c.area === c.area) === k).slice(0, 3).map(({ c }) => c.id);
+    ok(at + '全国の3枚（写真を先に・新しい順・同じ管区は1枚まで・使わない物は外す）', JSON.stringify(s.ids) === JSON.stringify(want), JSON.stringify(s.ids) + ' want ' + JSON.stringify(want));
+    ok(at + '全国の見出しは、管区の見出しと同じ形（件数は札・主のボタンと同じ）', s.head === HEAD_ALL[lang](N(DATA.normal, dl, -1)), s.head);
     ok(at + '主のボタン1つは全国の一覧へ', s.go === GO_ALL[lang](N(DATA.normal, dl, -1)) && s.goHref === 'https://dealroom.scix.co.jp' + (dl === 'en' ? '/en' : '/'), s.go + ' ' + s.goHref);
   } else {
     ok(at + '見出しは図の管区と件数', s.head === HEAD[lang](ALL[lang][on + 1], N(DATA.normal, dl, on)), s.head);
@@ -337,6 +347,39 @@ for (const [url, lang, kind, slug] of PAGES) {
   if (lang === 'en') ok(at + '帯の中に日本語の字が無い', !s.ja, s.text.slice(0, 300));
   if (lang === 'zh') ok(at + '中国語の言葉', /查看|免费注册/.test(s.text) && !/[ぁ-ん]/.test(s.text.replace(/試験の案件\d+|試験県|試験市/g, '')), s.text.slice(0, 300));
   await p.close();
+}
+
+// ---- 2c. 全国の3枚（2026-12-29）: 1枚目＝実物の写真で建っている物の先頭（口の並び）・2枚目＝別の管区の同じ物を日替わり・3枚目＝また別の管区の、いちばん新しい物 ----
+for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-earnings', 'en'], ['/zh-column-bess-earnings', 'zh'], ['/research/flash', 'ja'], ['/column-noise', 'ja'], ['/en/column-area-data', 'en']]) {
+  if (!mine()) continue;
+  for (const days of [0, 1]) {
+    const p = await page({ cards: 'mix', days }); await p.go(BASE + url); const s = await p.eval(STATE);
+    const day = Math.floor((Date.now() + days * 864e5 + 9 * 3600e3) / 864e5) % 2;   // 2枚目の候補は2件（MX-4・MX-5。MX-3 は1枚目と同じ管区）
+    const want = day === 0 ? ['MX-2', 'MX-4', 'MX-7'] : ['MX-2', 'MX-5', 'MX-8'];
+    ok(`[${url} 全国の3枚・${days}日後] 建っている実物の写真2枚（2枚目は日替わり）＋新着1枚・管区は全部別・見出しに件数`, s.area === 'all' && JSON.stringify(s.ids) === JSON.stringify(want) && s.head === HEAD_ALL[lang](N(DATA.mix, lang === 'ja' ? 'ja' : 'en', -1)), JSON.stringify([s.ids, want, s.head]));
+    if (!days) {
+      const k = await after(p, `document.querySelector('section.ear button.ear-c[data-a="1"]').click()`);
+      ok(`[${url}] 管区を選んだ時の3枚は今のまま（口の並び）`, k.area === 'tohoku' && JSON.stringify(k.ids) === JSON.stringify(['MX-4', 'MX-8']), JSON.stringify(k.ids));
+      const b = await after(p, `document.querySelector('section.ear button.ear-c[data-a="-1"]').click()`);
+      ok(`[${url}] 全国に戻すと、同じ3枚`, JSON.stringify(b.ids) === JSON.stringify(want), JSON.stringify(b.ids));
+    }
+    await p.close();
+  }
+}
+if (mine()) {
+  // もう動いている物を出さない頁（/column-tax）の全国は、建っている物を先に出さず、新しい順・管区を分ける
+  const p = await page({ cards: 'mix' }); await p.go(BASE + '/column-tax'); const s = await p.eval(STATE);
+  ok('[/column-tax 全国の3枚] 運転中を出さない・新しい順・同じ管区は1枚まで', JSON.stringify(s.ids) === JSON.stringify(['MX-8', 'MX-7', 'MX-1']), JSON.stringify(s.ids));
+  await p.close();
+}
+if (mine()) {
+  // 携帯の幅の見出し（件数つきの全国）: 2行まで・塊の途中で折れない
+  for (const [url, lang] of [['/column-bess-earnings', 'ja'], ['/en/column-bess-earnings', 'en'], ['/zh-column-bess-earnings', 'zh']]) {
+    const p = await page({ cards: 'mix', w: 375, h: 812, mobile: true }); await p.go(BASE + url);
+    const r = await p.eval(`(() => { const h = document.querySelector('section.ear .ear-h'); return { lines: Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)), parts: [...h.querySelectorAll('.ear-hp')].map((x) => x.getClientRects().length), n: h.querySelectorAll('.ear-hn').length, sw: document.documentElement.scrollWidth, W: innerWidth }; })()`);
+    ok(`[${url} 375px 全国] 見出しは2行まで・件数の字が1つ・横に広がらない`, r.lines <= 2 && r.n === 1 && r.sw <= r.W && (lang === 'en' ? r.parts.length === 1 : r.parts.length === 2 && r.parts.every((k) => k === 1)), JSON.stringify(r));
+    await p.close();
+  }
 }
 
 // ---- 3. 管区を替える ----
@@ -433,7 +476,7 @@ for (const [url, lang] of [['/research/flash', 'ja'], ['/en/research/flash', 'en
   s = await after(p, `document.querySelector('#fl-top .sim-map [data-i="8"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); document.querySelector('#fl-top .sim-map [data-i="8"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
   ok(`[${url}] 最初の画面の地図を2度押しても、その管区のまま`, s.area === 'kyushu', s.area);
   s = await after(p, `document.querySelector('.fl-ez-area [data-area="all"]').click()`);
-  ok(`[${url}] 「全国」のボタンで全国に戻り、帯も全国`, s.area === 'all' && s.head === HEAD_ALL[lang], s.area);
+  ok(`[${url}] 「全国」のボタンで全国に戻り、帯も全国`, s.area === 'all' && s.head === HEAD_ALL[lang](N(DATA.normal, dl, -1)), s.area);
   s = await after(p, `document.querySelector('#outlook .fl-wr[data-area="chubu"]').click()`);
   ok(`[${url}] 「くわしく見る」の中の理由の行で中部を押すと、帯も中部`, s.area === 'chubu', s.area);
   s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="8"]').click()`);
@@ -464,7 +507,7 @@ for (const [pre, lang] of [['/', 'ja'], ['/en/', 'en'], ['/zh-', 'zh']]) {
   await p.go(BASE + pre + 'column-bess-earnings-build');
   s = await after(p, `document.querySelector('section.ear button.ear-c[data-a="-1"]').click()`);   // 全国に戻す
   await p.go(BASE + pre + 'column-bess-earnings-actuals'); s = await p.eval(STATE);
-  ok(`[→ ${pre}column-bess-earnings-actuals] 全国に戻した後は、次の頁も全国`, s.area === 'all' && s.head === HEAD_ALL[lang], s.area);
+  ok(`[→ ${pre}column-bess-earnings-actuals] 全国に戻した後は、次の頁も全国`, s.area === 'all' && s.head === HEAD_ALL[lang](N(DATA.normal, dl, -1)), s.area);
   await p.close();
 }
 if (mine()) {
@@ -534,7 +577,7 @@ for (const [pre, lang] of [['/', 'ja'], ['/en/', 'en'], ['/zh-', 'zh']]) {
   const dl = lang === 'ja' ? 'ja' : 'en', url = pre + 'column-bess-earnings-areas';
   for (const size of [{}, { w: 390, h: 844, mobile: true }]) {
     const p = await page({ cards: 'drop0', ...size }); await p.go(BASE + url); let s = await p.eval(STATE); const at = `[${url} ${size.w || 1280} 北海道が0件] `;
-    ok(at + '図は北海道のまま、帯は全国の3枚から始まる（「いまありません」で始めない）', s.area === 'all' && s.head === HEAD_ALL[lang] && s.ids.length === 3 && !s.none && s.go === GO_ALL[lang](N(DATA.drop0, dl, -1)), JSON.stringify([s.area, s.head, s.ids, s.none]));
+    ok(at + '図は北海道のまま、帯は全国の3枚から始まる（「いまありません」で始めない）', s.area === 'all' && s.head === HEAD_ALL[lang](N(DATA.drop0, dl, -1)) && s.ids.length === 3 && !s.none && s.go === GO_ALL[lang](N(DATA.drop0, dl, -1)), JSON.stringify([s.area, s.head, s.ids, s.none]));
     s = await after(p, `document.querySelectorAll('#f56-year .abs button.ar')[0].click()`);
     ok(at + '自分で北海道を押すと「いまありません」と、東北の案件のカード3枚', s.area === 'hokkaido' && s.none.length > 0 && s.ids.length === 3 && s.ids.every((id) => DATA.drop0[dl].cards.find((c) => c.id === id).area === '東北') && JSON.stringify(s.near) === JSON.stringify([ALL[lang][2] + N(DATA.drop0, dl, 1)]) && s.scrollW <= s.W, JSON.stringify([s.area, s.none, s.ids, s.near, s.scrollW]));
     await p.go(BASE + pre + 'column-bess-earnings-areas'); s = await p.eval(STATE);
